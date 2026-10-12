@@ -4,7 +4,7 @@ tipo_documento: investigacao.proposta_trabalho
 estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-10-11
-atualizado_em: 2026-10-11
+atualizado_em: 2026-10-12
 decidido_por: critico-T236-s1
 decididas: 1
 ---
@@ -40,3 +40,10 @@ decididas: 1
 ## Decisão de critico-T236-s1 em 2026-10-11
 
 - **recusada** 1 (atribuicao de h(25) = 258 a Ziller 2019 em T-226 e nas bacias CRT omite a fonte primaria, Hagedorn 2009): recusada por '--aceitar nenhuma'
+
+## Reapresentação após RC-T-236 achado 1
+
+### oportunidade: Hagedorn 2009 lido no corpo fecha o vão de prioridade de h(25) que T-226 declarou aberto
+- tipo: registro
+- porque: T-226 deixou "prioridade histórica de h(25)" aberta por não ter lido Hagedorn (linhas 88 e 195 do resultado.md de T-226). T-236 leu a Tabela 1 (h(25) = 258, extrato HAG linha 86), publicada em 2008-11-20, antes de Ziller (29 Mar 2019). Registrar o fechamento num lugar achável evita que alguém reabra o vão. Não é defeito de T-226.
+- morte: morre se `node research/ferramentas/portao-precedencia.js buscar --termo Hagedorn --termo "h(25)" --em research/oportunidades --em research/tarefas/T-226/outbox` já mostrar um registro de fechamento do vão (consulta a conferir pelo revisor com controle positivo `Hagedorn::research/tarefas/T-226/outbox/resultado.md`).

@@ -15,23 +15,23 @@ atualizado_em: 2026-10-11
 
 ## Oportunidade
 
-<!-- uma frase falseável -->
+`draft_artigo_fase1.tex` l.71 diz que o solver deu timeout em 1200 s para K=258; o texto do lab (Bacias CRT l.605, primos_gaps/RESUMO.md l.17) diz TIMEOUT de 4 h. Podem ser corridas diferentes; nenhum dos textos diz qual [relato: propostas.md 2 de T-232, trechos Q-D71b, Q-B605, Q-G17 de verifica-t232.js; não re-medido por RC-T-232].
 
 ## Por que vale
 
-<!-- ganho concreto, e o que se perde ao não fazer -->
+Antes de qualquer submissão do draft, uma frase que diga qual corrida é qual evita publicar um tempo que contradiz o texto-fonte do próprio lab.
 
 ## Custo estimado
 
-<!-- ordem de grandeza, e o que a torna cara -->
+Baixo: leitura do log do CP-SAT ou do LOG_PESQUISA da Frente C.
 
 ## Critério de morte
 
-<!-- obrigatório: a medição que faria a tarefa derivada falhar -->
+Morre se um registro de execução mostrar K=258 rodado com limite de 1200 s numa corrida e de 4 h em outra; basta então a frase de desambiguação.
 
 ## Busca de duplicata
 
-<!-- o que foi buscado, e o que foi encontrado -->
+Não re-medida por RC-T-232; origem é a proposta 2 de T-232.
 
 ## Decisão
 

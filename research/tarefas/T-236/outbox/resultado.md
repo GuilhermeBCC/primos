@@ -8,7 +8,7 @@ tarefa_id: T-236
 ator: cientifico-T236-s1
 bundle_id: bundle:7ff518c6-852b-4520-952a-497007d46a4c
 criado_em: 2026-10-11
-atualizado_em: 2026-10-11
+atualizado_em: 2026-10-12
 ---
 
 # RES-T-236 — Hagedorn 2009, Hajdu-Saradha 2012 e Costello-Watts 2015: quem publica h(25) e com que precedência
@@ -35,9 +35,9 @@ publicou h(25) primeiro.
 
 | fonte | versão lida | ano (cabeçalho) | lida no corpo? | publica h(25)? | valor |
 |---|---|---|---|---|---|
-| Hagedorn, *Computation of Jacobsthal's function h(n) for n < 50* | Math. Comp. 78 (2009), n. 266, pp. 1073-1087 | publicado em 2008-11-20; volume de abril de 2009 | sim [LIDO — texto completo, 1044 linhas; extrato HAG, linhas 59-61] | **sim** | **258** [LIDO — HAG, linha 86, Tabela 1] |
-| Hajdu-Saradha, *Disproof of a conjecture of Jacobsthal* | Math. Comp. 81 (2012), n. 280, pp. 2461-2471 (publicada) | publicado em 2012-03-26 | sim [LIDO — texto completo, 712 linhas; extrato HSA, linha 59] | **não** (varredura: zero para `258`, `257` e `h(25)`) | remete a Hagedorn |
-| Costello-Watts, *An upper bound on Jacobsthal's function* | Math. Comp. 84 (2015), n. 293, pp. 1389-1399 (publicada) | publicado em 2014-11-06 | sim [LIDO — texto completo, 716 linhas; extrato COW, linha 59] | **não** (varredura: zero para `258`, `257` e `h(25)`) | remete a Hagedorn; cita explicitamente h(49) = 742 |
+| Hagedorn, *Computation of Jacobsthal's function h(n) for n < 50* | Math. Comp. 78 (2009), n. 266, pp. 1073-1087 | publicado em 2008-11-20; volume de abril de 2009 | sim [LIDO — texto completo de cópia do Internet Archive, sem conferência byte a byte com o ams.org, 1044 linhas; extrato HAG, linhas 59-61] | **sim** | **258** [LIDO — HAG, linha 86, Tabela 1] |
+| Hajdu-Saradha, *Disproof of a conjecture of Jacobsthal* | Math. Comp. 81 (2012), n. 280, pp. 2461-2471 (publicada) | publicado em 2012-03-26 | sim [LIDO — texto completo de cópia do Internet Archive, sem conferência byte a byte com o ams.org, 712 linhas; extrato HSA, linha 59] | **não** (varredura: zero para `258`, `257` e `h(25)`) | remete a Hagedorn |
+| Costello-Watts, *An upper bound on Jacobsthal's function* | Math. Comp. 84 (2015), n. 293, pp. 1389-1399 (publicada) | publicado em 2014-11-06 | sim [LIDO — texto completo de cópia do Internet Archive, sem conferência byte a byte com o ams.org, 716 linhas; extrato COW, linha 59] | **não** (varredura: zero para `258`, `257` e `h(25)`) | remete a Hagedorn; cita explicitamente h(49) = 742 |
 
 "Não publica" é afirmação sobre a **varredura**, nas condições da seção 5, e não sobre o artigo inteiro: o motor
 foi `RegExp` do Node `v26.7.0` por linha, sem flag `i`; denominador: 712 linhas (Hajdu-Saradha) e 716 linhas
@@ -77,11 +77,13 @@ foi `RegExp` do Node `v26.7.0` por linha, sem flag `i`; denominador: 712 linhas 
   Hagedorn e a coluna h(k) da Tabela 2 de Ziller. Não há conflito de valor.
 - **Ziller-Morack 2017** (extrato de T-226) também imprime h(25) = 258 (linha `25 97 258 128 4`, [LIDO — ZIM,
   linha 216]) e declara seguir a notação de Hagedorn 2009 [LIDO — ZIM, linha 85].
-- **Consequência para T-226:** o resultado de T-226 atribuía a publicação de h(25) = 258 a Ziller 2019 por ser o
-  que o corpo lido então mostrava. A fonte primária lida agora é Hagedorn 2009. O valor não muda (258, logo
-  K_crit(97) = j(P_25) − 1 = 257 pela ponte demonstrada em T-226); muda a atribuição. A conclusão de T-226 (a hipótese
-  aberta do lab perde precedência) fica de pé e ganha uma fonte mais antiga. Não reescrevo T-226: proponho nota datada
-  em `propostas.md`.
+- **Consequência para T-226 (fechamento de vão, não correção):** o resultado de T-226 já declarava a lacuna: dizia
+  que a primeira publicação de h(25) era "provavelmente Hagedorn 2009 — não lido; isso fica como vão" e deixava a
+  prioridade histórica aberta (`sed -n 86,90p` e `sed -n 193,197p research/tarefas/T-226/outbox/resultado.md`, linhas 88
+  e 195). Esta tarefa lê o corpo de Hagedorn e fecha esse vão: a Tabela 1 dele traz h(25) = 258, valor igual ao de Ziller
+  e de Ziller-Morack. O valor não muda (258, logo K_crit(97) = j(P_25) − 1 = 257 pela ponte demonstrada em T-226) e a
+  conclusão de T-226 fica de pé com uma fonte mais antiga. Não há atribuição errada em T-226 a corrigir. Não reescrevo
+  T-226; o registro de fechamento está em `propostas.md`.
 
 ## 3. Cruzamentos numéricos (`outbox/codigo/verifica-trechos.js`, saída em `outbox/tabelas/verifica-trechos.txt`)
 
@@ -142,13 +144,13 @@ controle negativo achava a regex de auditoria; corrigido. Uma de redação da fo
 
 ## 6. Pergunta de transferência (papel, seção 8)
 
-**Sim**, de forma estreita. Estrutura abstrata: "um valor tabelado é atribuído, num registro do repositório, à
-fonte que o reimprime e não à que o calculou". Frentes candidatas: qualquer texto do lab de bacias CRT ou das
-tarefas T-225/T-226 que cite Ziller 2019 como origem de h(k) para 25 ≤ k ≤ 49 (o portão de precedência da
-montagem achou os 153 hits em T-225/T-226, nenhum em REGISTRY/RETRACTIONS/STATE; ver
-`montagem/portao-precedencia.md`). Custo real de testar: uma varredura por `Ziller` e `h(k)` nas mesmas raízes
-(minutos) mais leitura de cada ocorrência. Risco de falsa analogia: Ziller **de fato** calcula H(k) (máximo) até
-k = 43 [LIDO — ZIL, abstract]; a atribuição só está errada para h(k), e só se Ziller não recalculou h(k), coisa que o
+**Sim**, de forma estreita. Estrutura abstrata: "vão de fonte primária declarado numa tarefa anterior, fechado por
+leitura posterior do corpo". Frentes candidatas: outros vãos de fonte primária declarados em entregas de T-225/T-226 ou no
+lab de bacias CRT, e qualquer texto que cite Ziller 2019 como origem de h(k) para 25 ≤ k ≤ 49 sem mencionar Hagedorn
+(o portão de precedência da montagem achou 153 hits em T-225/T-226, nenhum em REGISTRY/RETRACTIONS/STATE; ver
+`montagem/portao-precedencia.md`; não li cada hit). Custo real de testar: uma varredura por `Ziller` e `h(k)` nas
+mesmas raízes mais leitura de cada ocorrência. Risco de falsa analogia: aqui o vão estava declarado; em outros textos
+pode não estar, e Ziller de fato calcula H(k) (máximo) até k = 43 [LIDO — ZIL, abstract]; se Ziller recalculou h(k), o
 extrato não diz.
 
 ## 7. Arquivos

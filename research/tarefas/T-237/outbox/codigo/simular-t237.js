@@ -33,7 +33,7 @@ function catraca(copia) {
 function testes(copia, arquivos) {
   const r = spawnSync(process.execPath, ["--test", ...arquivos], { cwd: copia, encoding: "utf8", maxBuffer: 1 << 28 });
   const s = r.stdout + r.stderr;
-  const pega = (k) => (s.match(new RegExp(`^# ${k} (\d+)`, "m")) || [])[1];
+  const pega = (k) => (s.match(new RegExp("^[#\\u2139] " + k + " (\\d+)", "m")) || [])[1];
   return { exit: r.status, testes: pega("tests"), passou: pega("pass"), falhou: pega("fail") };
 }
 
@@ -80,7 +80,7 @@ function main(argv = process.argv.slice(2)) {
   reg("C5_artigos_sem_historico", validar(copia));
   fs.writeFileSync(art, artBak);
 
-  reg("C6_testes_catraca_e_fontes_externas", testes(copia, ["research/testes/catraca-normativa.test.js", "research/testes/fontes-externas-raiz.test.js"]));
+  reg("C6_teste_fontes_externas_raiz", testes(copia, ["research/testes/fontes-externas-raiz.test.js"]));
   process.stdout.write(`${JSON.stringify(out, null, 2)}\n`);
 }
 

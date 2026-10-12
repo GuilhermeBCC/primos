@@ -188,34 +188,29 @@ function main(raizArg, saidaExtra) {
       for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
         const p = path.join(dir, e.name);
         if (e.isDirectory()) anda(p);
-        else if (/.(md|txt|tex|csv|js)$/.test(e.name)) {
-          let t = fs.readFileSync(p, "utf8").replace(/
-/g, "
-");
-          if (p.includes("fontes-externas")) t = t.split("
-").map((l) => l.replace(/^s*d+| ?/, "")).join("
-");
+        else if (/\.(md|txt|tex|csv|js)$/.test(e.name)) {
+          let t = fs.readFileSync(p, "utf8").replace(/\r\n/g, "\n");
+          if (p.includes("fontes-externas")) t = t.split("\n").map((l) => l.replace(/^\s*\d+\| ?/, "")).join("\n");
           partes.push(t.replace(/<FF>/g, ""));
         }
       }
     })(raiz);
-    return partes.join("
-").replace(/[*]/g, "").replace(/s+/g, " ");
+    return partes.join("\n").replace(/[*]/g, "").replace(/\s+/g, " ");
   }
-  out("
-## B2. citacoes em italico com aspas de nota-datada.md e resultado.md existem no bundle");
+  out("\n## B2. citacoes em italico com aspas de nota-datada.md e resultado.md existem no bundle");
   if (nota || resu) {
     const C = corpus();
     let tot = 0, bad = 0;
+    const cerca = "`".repeat(3);
     for (const [nome, txt] of [["nota-datada.md", nota], ["resultado.md", resu]]) {
-      const semCodigo = txt.replace(/```[sS]*?```/g, "");
-      for (const m of semCodigo.matchAll(/*"([^"]+)"*/g)) {
+      const semCodigo = txt.split(cerca).filter((_, i) => i % 2 === 0).join("\n");
+      for (const m of semCodigo.matchAll(/\*"([^"]+)"\*/g)) {
         tot++;
-        const q = m[1].replace(/[*]/g, "").replace(/s+/g, " ").trim();
+        const q = m[1].replace(/[*]/g, "").replace(/\s+/g, " ").trim();
         if (!C.includes(q)) { bad++; falha("citacao ausente do bundle em " + nome + ": " + q.slice(0, 90)); }
       }
     }
-    out("citacoes *\"...\"* conferidas: " + tot + "; ausentes do corpus do bundle: " + bad + " (corpus: " + Math.round(C.length / 1000) + "k caracteres)");
+    out("citacoes italico-com-aspas conferidas: " + tot + "; ausentes do corpus do bundle: " + bad + " (corpus: " + Math.round(C.length / 1000) + "k caracteres)");
   } else out("(nota-datada.md e resultado.md ainda nao existem)");
 
   // ---------- C. OP-883 ----------

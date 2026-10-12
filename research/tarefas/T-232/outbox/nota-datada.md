@@ -98,13 +98,15 @@ as linhas 77 e 179 estão em branco e as linhas 76 e 178 são os parágrafos cit
 
 ```latex
 % --- dated note T-232 / OP-883 (2026-10-11); addition only, nothing above was changed ---
+% Quotations below are ASCII transliterations of PDF text (exponents restored by reading); the exact lines are in the bundle.
 % "The quadratic upper bound j(P_n#) = O(n^2) was proved by Iwaniec": third-party sources, read as
 % excerpts/extracts (the body of Iwaniec 1978 and 1971 was NOT read), attribute to Iwaniec a bound with a log factor:
 %  - openai/math 021a [read: excerpt], lines 77-79 and 84-85: Iwaniec's work on the error term in the linear
 %    sieve (Acta Arith. 19, 1971, ref. [14]) gives order k^2 log^2 k for the first k primes; his shifted-sieve
 %    argument (Demonstratio Math. 11, 1978, ref. [15], the bibitem Iwaniec78 here) establishes
 %    h(k) << k^2 log^2 k for arbitrary prime sets. Line 87: its Theorem 1.1 "reaches the quadratic scale asked for by"
-%    Jacobsthal. Declared verification: Lean comparator covers the statement; catalogue review "unchecked".
+%    Jacobsthal. Declared verification: a Lean formalization of the statement is described in lean-docs/021.md (line 9);
+%    catalogue review status "unchecked" [reported by RES-T-227, not re-read here].
 %  - Costello-Watts, arXiv:1208.5342v2 [read: extract], lines 21-30: Jacobsthal asked whether h(k) <= C k^2;
 %    "Iwaniec's proof [4] that h(k) <= C (k log k)^2 ... gives our closest approach" ([4] = Demonstratio 1978).
 %  - Hajdu-Saradha preprint [read: extract], lines 63-66: "Iwaniec [5] showed h(r) << r^2 log r" ([5] = Acta Arith. 19,
@@ -122,7 +124,7 @@ as linhas 77 e 179 estão em branco e as linhas 76 e 178 são os parágrafos cit
 ```
 
 **Entrada de histórico:** o draft não tem `.log.md`. Registre o motivo no evento de integração:
-*"nota datada T-232/OP-883: comentario LaTeX em draft_artigo_fase1.tex apos l.76 e l.178; acrescimo, nenhuma linha existente alterada; atribuicao a Iwaniec por terceiros (021a excerto, Costello-Watts extrato, Hajdu-Saradha extrato), corpo de Iwaniec nao lido; razao K_crit/n^2 nao monotona em n=7->8 e n=10->11"*.
+`nota datada T-232/OP-883: comentario LaTeX em draft_artigo_fase1.tex apos l.76 e l.178; acrescimo, nenhuma linha existente alterada; atribuicao a Iwaniec por terceiros (021a excerto, Costello-Watts extrato, Hajdu-Saradha extrato), corpo de Iwaniec nao lido; razao K_crit/n^2 nao monotona em n=7->8 e n=10->11`.
 
 ## 2. OP-886 — três overlays em `research/linhagens/psq/`
 
@@ -262,11 +264,9 @@ registro histórico datado se clarifica com nota, não se reescreve. `RES-T-225`
   `perde-precedencia` 0 → 1; células em `superada|contradita|perde-precedencia` 8 → 9. A célula é "frente C/G,
   sem objetivo (registrada, nao conta)": o que conta para o critério de morte de T-225 (só `003×O6-a`) e o
   veredito `passou` de T-225 não mudam.
-- **Condicional.** A tabelas de Ziller e Ziller–Morack são cálculo exaustivo publicado como pré-print, não
+- **Condicional.** As tabelas de Ziller e Ziller–Morack são cálculo exaustivo publicado como pré-print, não
   certificado formal; os artigos publicados e Hagedorn 2009 não foram lidos (`OP-887`). 021a continua lida por excerto.
 ```
-
-(Na versão aplicada, corrija "A tabelas" para "As tabelas": o script confere trechos, não a gramática da frase.)
 
 **Entrada de histórico para o overlay de Bacias** (a errata é o item final do bloco da nota 2, então
 **não** gera linha própria; a linha 4 acima já a cobre). Se o integrador aplicá-la como bloco separado,

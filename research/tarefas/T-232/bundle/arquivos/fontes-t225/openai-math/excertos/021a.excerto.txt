@@ -1,0 +1,785 @@
+ A quadratic bound for Jacobsthal’s function
+
+ OpenAI
+ September 25, 2026
+
+ Abstract
+
+ Let h(k) be the least integer such that every interval of h(k) consecutive integers
+contains an integer coprime to any prescribed positive integer having at most k distinct
+prime divisors. We prove h(k) ≪ k2/(log log(3k))2, giving an affirmative answer to
+Jacobsthal’s quadratic-bound question.
+
+Contents
+
+1 Introduction 2
+
+2 Sieve and prime-distribution inputs 6
+
+2.1 Small-prime counts in a progression . . . . . . . . . . . . . . . . . . . . . . . 8
+
+3 The decreasing-prime tree 8
+
+3.1 The reference tree . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+
+3.2 Comparison after stopping . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+
+4 Delay functions and the continuous path process 11
+
+4.1 Future integrals for the sieve functions . . . . . . . . . . . . . . . . . . . . . . 12
+
+4.2 Derivative weights and change of measure . . . . . . . . . . . . . . . . . . . . 15
+
+4.3 Regeneration and invariant occupation . . . . . . . . . . . . . . . . . . . . . . 17
+
+4.4 Renewal limits and uniform band estimates . . . . . . . . . . . . . . . . . . . 19
+
+4.5 Visits in a prescribed even-state window . . . . . . . . . . . . . . . . . . . . . 22
+
+5 Passage from harmonic paths to primes 23
+
+[... linhas omitidas 41-99 do texto integral ...]
+1 Introduction
+
+For a positive integer n, let j(n) be the least positive integer m such that every interval of m
+consecutive integers contains an integer coprime to n. Write ω(n) for the number of distinct
+prime divisors of n, with ω(1) = 0, and put
+
+ h(k) = sup j(n), k ≥ 1.
+
+ n≥1
+ ω(n)≤k
+
+The starting point of the interval is arbitrary, and replacing n by the product of its distinct
+prime divisors does not change j(n). Thus h(k) − 1 is the greatest length of an interval that
+can be covered by the divisibility classes of at most k primes.
+
+ Jacobsthal studied this function in a series of papers beginning in 1960 [17]. Erdős
+subsequently recorded Jacobsthal’s question whether h(k) ≪ k2 [3, p. 163, equations (1) and
+(3)]. In Erdős’s notation, C(k)+1 is the maximum of j(n) over integers with exactly k distinct
+prime divisors. This equals our h(k): adjoining prime divisors cannot decrease j(n). We prove
+the following bound, which gives an affirmative answer and a further iterated-logarithmic
+saving.
+
+Theorem 1.1. There is an absolute constant C > 0 such that
+
+ k2 for every integer k ≥ 1.
+ h(k) ≤ C (log log(3k))2
+
+ All logarithms are natural. In particular the theorem gives a uniform quadratic bound
+for arbitrary sets of prime divisors, with no restriction on their sizes or on the interval’s
+translation.
+
+ 2
+Historical context and related work
+
+The development of the upper bound is closely tied to sieve theory. Erdős observed that
+Brun’s method gives h(k) ≪ kC0 for some absolute exponent C0 [3, p. 163]. Iwaniec’s work on
+the error term in the linear sieve gave an estimate of order k2 log2 k when the prime divisors
+are the first k primes [14]; this primorial case is distinguished explicitly in [25, p. 329] and
+[15, pp. 225–226]. Vaughan then proved the uniform estimate
+
+ j(n) ≪ ω(n)2 log(2ω(n)) 4 (n > 1)
+
+[25, Theorem, p. 329]. Iwaniec’s shifted-sieve argument removed two logarithmic factors and
+established h(k) ≪ k2 log2 k for arbitrary prime sets [15, Theorem and Corollary, p. 226].
+
+Theorem 1.1 improves this bound and, in particular, reaches the quadratic scale asked for by
+
+Jacobsthal.
+
+Vaughan explained the exponent 2 through the one-dimensional sieve’s restriction to
+
+moduli near the square root of the interval length [25, p. 329]. In the usual linear-sieve
+
+notation this appears as the vanishing of the lower function f at sieve parameter 2. Our
+
+proof also reaches this limiting parameter. It keeps a boundary contribution that disappears
+
+from the leading linear-sieve term, and then controls the discrepancy between this reference
+
+calculation and the actual prescribed classes. The latter comparison requires the inverse
+
+estimate and the stopped counts developed below; positivity of the reference calculation alone
+
+does not give a lower bound for the original sieve.
+
+A separate question concerns which prime sets give the largest gap. Let pk denote the
+
+kth prime and Pk = k pi. Jacobsthal suggested that j(Pk) = h(k) for every k. Hajdu and
+ i=1
+
+Saradha proved equality for k ≤ 23, but found
+
+ j(P24) = 234 < 236 = h(24)
+
+[11, Theorem 1.2]. Thus the primorial extremality conjecture is distinct from the quadratic-
+bound question, and a theorem only about j(Pk) does not settle the uniform problem. The
+computational literature reflects this distinction. Costello and Watts obtained recursive lower
+bounds for the minimum number of integers coprime to Pk in an interval, and used them
+to compute upper bounds for j(Pk) [2, Theorem 4.4 and Section 5]. Ziller computed the
+maximum over arbitrary prime sets through 43 prime factors [29, Section 3]. These finite
+computations concern explicit values, whereas the constant in Theorem 1.1 is not made
+explicit.
+
+ Primorials nevertheless give the strongest lower bounds relevant to the order of h(k).
+They arise from constructions of long covered intervals, which also produce large gaps between
+consecutive primes. Erdős’s account already places Rankin’s lower-bound construction beside
+Brun’s polynomial upper bound [3, p. 163, equation (2)]. The later construction of Ford,
+Green, Konyagin, Maynard and Tao gives
+
+ j(Pk) ≫ k(log k)2 log log log k (k −→ ∞) (1.1)
+ log log k
+
+[5, Section 1.1]. Indeed, their covered-interval bound at prime cutoff x is
+
+ ≫ x log x log log log x/ log log x;
+
+take x = pk and use pk ∼ k log k. Since j(Pk) ≤ h(k), this supplies a lower bound for the
+uniform maximum as well. It is an existence construction and does not assert the same lower
+
+bound for every integer with k prime divisors. The gap between (1.1) and our upper bound
+remains substantial. Vaughan suggested the stronger possible estimate j(n) ≪ε ω(n)1+ε for
+n > 1 and each fixed ε > 0 [25, p. 329].
+
+ 3
+A quantitative covering estimate
+
+The proof works with one prescribed residue class at each prime below a size cutoff. This is
+another form of the same covering problem: for a finite prime set, the Chinese remainder
+theorem supplies an integer b with b ≡ ap (mod p) at every prime in the set, and
+
+n ̸≡ ap (mod p) for every such p ⇐⇒ gcd n − b, p = 1.
+
+This equivalence explains why arbitrary classes and arbitrary translations occur together; see
+also [11, Lemma 2.1].
+
+ For sufficiently large real z, set
+
+L = log z, z2 L B= L ,
+ Y = L2 , w = (log L)2 ,
+ log w (1.2)
+
+ 1
+ V0 = 1− .
+ p
+ p≤w
+
+Products indexed by a letter explicitly called prime always range over primes. The two cutoffs
+separate the small primes, which are sieved inside arithmetic progressions, from the primes
+in (w, z], which index the expansion used in the proof. The quantity B is the logarithmic
+size of the upper cutoff in base w.
+
+Theorem 1.2. There are absolute constants c > 0 and z0 with the following property. For
+every real z ≥ z0 and every choice of a residue class ap (mod p) for each prime p ≤ z,
+
+#{1 ≤ n ≤ Y : n ≢ ap (mod p) for every p ≤ z} ≥ c Y V0 . (1.3)
+ B2
+
+Mertens’ theorem identifies the size of this lower bound:
+
+ Y V0 ∼ e−γ Y log w (1.4)
+ B2 L2 .
+
+The number of survivors, rather than positivity alone, permits the passage from a prime
+cutoff to a bound in terms of the number of prime divisors. For sufficiently large k, if n has at
+most k distinct prime divisors, apply Theorem 1.2 at a cutoff z = A0k log k/ log log k, where
+A0 is a sufficiently large fixed constant. A progression upper sieve bounds the total number
+of these survivors removed by the remaining divisor primes q > z by O(k(1 + X/ log X)),
+where X = Y /z. The lower bound in (1.4) dominates this loss for that choice of A0, while
+Y ≍ k2/(log log k)2. Section 11 gives the comparison with constants and handles the bounded
+range of k.
+
+ The quantitative estimate also relates to the interval-sieve quantity studied by Banks,
+Ford and Tao [1, Sections 1.3–1.4]. They minimize the survivor count over all choices of
+forbidden classes at primes up to (y/ log y)1/2 in an interval of length y. At that cutoff a
+classical lower sieve gives a bound of or√der y log log y/(log y)2. Theorem 1.2 retains this order
+of magnitude at the larger cutoff z ≍ Y log Y . The classes here are arbitrary; no random
+choice of the forbidden classes is assumed in this theorem.
+
+Outline of the argument
+
+The proof has two parts: a reference calculation for a decreasing-prime expansion, and a
+comparison with the actual residue classes. Section 3 partitions discarded integers by the
+least prime at which they hit a forbidden class. Iteration gives tuples of strictly decreasing
+primes. At even depths the expansion is a lower bound, and at odd depths it is an upper
+
+ 4
+bound. An admission rule limits the progressions retained in this expansion so that each
+is long enough for an absolute upper sieve. Replacing its small-prime count by progression
+coordinate length times V0 defines the reference tree.
+
+ The leading reference term is governed by the classical linear-sieve functions f, F [21,
+Section 21.2.2], with the root tending to the critical parameter 2. The lower exponent
+cutoff leaves a boundary contribution on the smaller scale B−2. Each prime path has weight
+equal to the reciprocal product of its primes. Replacing reciprocal-prime sums by harmonic
+integrals dx/x gives a continuous reference process. To evaluate the boundary contribution,
+Section 4 uses derivative weights of f, F to normalize its transitions to a probability kernel.
+Its regeneration cycles give limiting occupation measures, which Section 5 transfers to prime
+tuples. Section 6 then evaluates the boundary contribution and bounds the losses imposed by
+the admission rule. A positive margin remains after these losses and the negative contribution
+from the root’s small displacement below parameter 2.
+
+ The actual small-prime counts agree with their reference values in long progressions, by
+the fundamental lemma of sieve theory. At a short progression, a large relative discrepancy
+must already be visible along one of the last few edges of its path. Section 7 places these paths
+in boxes in which selected prime factors vary independently. An inverse estimate in Section 8
+shows that many discrepant edges force alignment with one of finitely many rationals A/D:
+a prime p aligns when Dap ≡ A (mod p).
+
+ The inverse step is related to the principle that modular concentration forces algebraic
+structure, developed by Helfgott and Venkatesh and by Walsh [13, 27]. Our argument uses
+partial incidence constraints in a single prime bin and obtains a rational list fixed for the whole
+box. It combines polynomial interpolation with Jarník’s convex-arc lattice-point argument
+[18] and the pair-counting principle of Gallagher’s larger sieve [7]. Variance estimates in
+Section 9 then show that a rational can account for many discrepant endpoints only when its
+effective modulus and intercept are small. The pair-moment calculation is a truncated form
+of mean singular-series averaging [8]; the paper proves the required uniformity and stability
+under the changes of measure used here.
+
+ For the endpoints remaining after this argument, many earlier prime factors align with
+the same rational. Section 10 stops their branches at suitable even nodes. The stop rule
+depends on prime bins in a way that permits one aligned prime to vary over a large subset
+of its bin. Averaging over that prime gives more exact survivors than the reference subtree
+requires. A marked-renewal argument shows that all but an arbitrarily small amount of the
+exceptional path mass reaches one of these stops.
+
+ The comparison identity (3.7) joins these parts. Proposition 6.3 supplies a positive
+reference term; the inverse and variance estimates leave only the endpoints of Corollary 9.3;
+and Propositions 10.5 and 10.6 supply the stopped comparison and its coverage. Section 11
+bounds the total remaining discrepancy, proves Theorem 1.2, and deduces Theorem 1.1.
+
+Conventions
+
+The constants in the proof are absolute after the explicitly stated parameters have been
+chosen. They need not be effective. Whenever a bin width ξ occurs, it is fixed before z tends
+to infinity. Constants independent of sufficiently small fixed ξ do not assert uniformity for a
+width ξ(z) tending to zero. This order matters in the rational-list and stopping arguments.
+
+ We use φ for Euler’s totient, τ for the divisor function, rad(m) for the product of the
+distinct prime divisors of m, and u¯ for a multiplicative inverse in a displayed modulus. All
+rationals A/D used for alignment are reduced, with D > 0.
+
+ 5
+2 Sieve and prime-distribution inputs
+
+We state the forms of the classical estimates used in the proof. Appendix B supplies elementary
+proofs of the Buchstab normalization, the required additive large-sieve bound and the plane-
+curve intersection estimate, and derives the progression upper bound from the fundamental
+lemma. The inverse and stopping arguments in the later sections are proved directly.
+
+Lemma 2.1 (Fundamental lemma of the sieve). Let P be any subset of the primes at most v.
+Suppose that intersection counts for bad conditions indexed by squarefree products l of primes
+in P have the form
+
+ Xg(l) + rl,
+
+where g is multiplicative and
+
+ 2 g(p) < 1, 1
+0 ≤ g(p) ≤ , g(2) ≤ if 2 ∈ P.
+
+ p 2
+
+There are absolute constants c, C > 0 and s0 such that for s ≥ s0 the count avoiding all the
+bad conditions is
+
+  
+
+  
+
+X (1 − g(p)) 1 + O(e−cs)  τ (l)C  . (2.1)
+ + O |rl|
+ 
+
+ p∈P  l≤vs 
+
+ l squarefree 
+
+ p|l⇒p∈P
+
+The same statement holds for nonnegative weighted counts. A local condition that makes the
+sifted set empty may instead be removed from consideration as an exactly empty case.
+
+ This is a standard dimension-two form of the fundamental lemma; see [24, Lemma 2.8,
+p. S137], which records the stronger remainder sum without divisor weights and attributes
+the result to [6, Corollary 6.10]. To check the uniform dimension condition here, put g(p) = 0
+outside P. For p ≥ 3,
+
+ (1 − 2/p)−1 = (1 − 1/p)−2 1 + O(p−2) .
+
+Mertens’ theorem therefore gives
+
+ (1 − g(p))−1 ≤ K log v 2 (2 ≤ u < v)
+ log u
+ u≤p<v
+
+with an absolute K. The factor at 2 is at most 2. The sieve weights depend only on
+intersections of the bad conditions, so their use is not restricted to literal divisibility conditions.
+
+Lemma 2.2 (Prime-distribution estimates). The following estimates will be used, with
+absolute constants unless fixed subscripts indicate a dependence.
+
+(i) There is c > 0 such that
+
+π(v) = li(v) + O v √ , e−γ √
+ (1 − 1/p) =
+ log v e−c log v log v 1 + O(e−c log v) .
+
+ p≤v
+
+Decreasing c absorbs harmless powers of log v.
+
+ 6
+(ii) For every fixed A, M > 0, uniformly for q ≤ (log v)A and (a, q) = 1,
+
+ li(v) v
+ π(v; q, a) = φ(q) + OA,M (log v)M .
+
+The implied constants may be ineffective.
+
+(iii) For (a, q) = 1 and H/q exceeding a suitable absolute constant,
+
+ #{x < p ≤ x + H : p ≡ a (mod q)} ≪ H .
+
+ φ(q) log(H/q)
+
+(iv) Uniformly for v9/10 ≤ H ≤ v as v → ∞,
+ H
+
+ #{v − H < p ≤ v} ≥ (1 − o(1)) .
+ log v
+
+ Part (i) is the classical zero-free-region PNT together with its Mertens product consequence;
+see [16], and the stronger explicit PNT error in [4]. Parts (ii) and (iii) are Siegel–Walfisz and
+Brun–Titchmarsh; see the explicit statements in [9, p. 75] and [10, Theorem 1.4.4, p. 39],
+respectively. Lemma B.4 derives the order bound in part (iii) from the stated sieve input and
+Mertens’ formula. Part (iv) follows from the short-interval PNT of Huxley, for example in
+Heath-Brown’s proof [12, Theorem, p. 1365]. To see that a fixed-exponent version suffices,
+tile an interval of length at least v9/10 by intervals ending at x of length x4/5. Stop before
+the final incomplete tile or before x < v1/2. The lost total length is O(v4/5 + v1/2) = o(H).
+All remaining endpoints tend to infinity uniformly, so the fixed-exponent theorem sums over
+the tiles. Prime powers contribute a negligible amount, and log p ≤ log v gives the stated
+prime-count lower bound.
+
+ We also use the additive large sieve in the following standard form: for distinct reduced
+fractions with denominators at most Q, and coefficients supported on J consecutive integers,
+
+ 2
+
+ bje(aj/q) ≪ (J + Q2) |bj|2, e(t) = e2πit. (2.2)
+
+ q≤Q a mod q j j
+ (a,q)=1
+
+See [20] and [26, Theorem 3]. Lemma B.2 proves the order bound needed here.
+ For the complete Kloosterman sum
+
+ Kl(h, k; N ) = e hu + ku¯
+
+ u mod N N
+
+ (u,N )=1
+
+we use
+
+ | Kl(h, k; N )| ≪ τ (N )(h, k, N )1/2N 1/2. (2.3)
+
+This holds for arbitrary positive moduli, including prime powers, and for noncoprime or zero
+
+frequencies; see [19, Lemma 7.1] and [16, Corollary 11.12, p. 280]. The gcd factor in (2.3)
+
+will be retained in all completions.
+
+The probability input is the nonarithmetic iid key renewal theorem: if positive iid
+
+increments have finite positive mean µ, renewal measure U , and H is directly Riemann
+
+integrable, then
+
+ 1 (2.4)
+ (U ∗ H)(v) −→ H(u) du.
+
+ µR
+
+We apply the usual half-line theorem after translating tests that vanish on a left half-line;
+
+see [23, Section 2.7, Theorem 35]. The regeneration, finite-mean, nonarithmetic and direct-
+
+integrability hypotheses needed here are proved in Section 4. There we also use the classical
+Buchstab limit ωBu(s) → e−γ, with its independent local proof in Lemma B.1; see also [22,
+Section 28.9, p. 236].
+
+ 7
+2.1 Small-prime counts in a progression
+
+Lemma 2.3. Let one forbidden class be given at every prime p ≤ u, where u → ∞. Count
+the points in a progression segment whose coordinate interval has real length J, and whose
+step is coprime to every prime p ≤ u. Put Vsm(u) = p≤u(1 − 1/p). For each fixed η > 0,
+uniformly when J ≥ uη, its sifted count N satisfies
+
+ N ≪η J Vsm(u). (2.5)
+
+There are absolute c1, C1 > 0 and a sufficiently large fixed v0 such that, writing v = logu J,
+
+uniformly for v ≥ v0, N
+ −1
+ ≤ C1e−c1v. (2.6)
+ J Vsm(u)
+
+All estimates are independent of the progression’s initial point, step and forbidden classes.
+
+Proof. For any squarefree l supported on the small primes, the simultaneous bad conditions
+specify one class of the progression coordinate modulo l. Their count is J/l + O(1), with an
+absolute error independent of the step and the classes. Apply Lemma 2.1 at level J1/2. Its
+sieve parameter is v/2, and the remainder sum is
+
+ ≪ J 1/2(1 + log J )C2
+
+for an absolute fixed C2. After division by JVsm(u), this is
+
+ ≪ J −1/2(1 + log J )C2 log u.
+
+For all sufficiently large u this is at most e−c1v uniformly for v ≥ v0, on decreasing c1 and
+increasing v0 if necessary. The relative fundamental-lemma error has the same form. This
+proves (2.6).
+
+ For (2.5), sieve only by primes at most uθ, where 0 < θ < 1 is fixed sufficiently small in
+terms of η. At level J1/2 the sieve parameter is at least η/(2θ) and can therefore be made
+larger than s0. The upper fundamental lemma gives
+
+ N ≪ J Vsm(uθ) + J 1/2(1 + log J )C2 ≪η J Vsm(u),
+
+using Mertens and J ≥ uη. The same calculation covers either endpoint convention and
+nonintegral J, since each intersection still has an O(1) endpoint error.
+
+ We will repeatedly apply (2.5) to short difference pieces created by freezing an interval
+length. If ξ > 0 is fixed and the coordinate length of such a piece is comparable to ξJ, with
+ξJ ≥ uη, its cost is Oη(ξJVsm(u)). The constant does not depend on ξ; the threshold from
+which the length inequality holds may depend on that fixed width. The same observation
+applies to a specified residue subsequence of the piece.
+
+[... linhas omitidas 520-732 do texto integral ...]
+since fe′xt(2) = eγ. Thus a positive reference margin must come from the finite boundary,
+after its discrepancy has been propagated through all larger exponents. To evaluate that
+contribution, we will use the positive derivative weights of f, F to normalize the harmonic
+transitions. The first step is to establish positivity and decay in a form that justifies this
+change of measure.
+
+ Let ρ be the Dickman function, determined by
+
+ρ(u) = 1 (0 ≤ u ≤ 1), uρ′(u) = −ρ(u − 1) (u > 1).
+
+For the unextended functions put c0(s) = Aρ(s − 1) (s ≥ 1).
+ a(s) = 1 − f (s) (s ≥ 0), c(s) = F (s) − 1 (s ≥ 1),
+ s
+[... linhas omitidas 746-1840 do texto integral ...]
+
+ t=jh≥0.97 u≥max(t,KB)
+
+Increasing C′ makes this o(N −1). The first-step majorant gives the same bound, because W0
+is bounded on its extended range. The empty prefix contributes O(B2e−c′′B).
+
+ On K < r ≤ KB, the Dickman lower bounds in Lemma 4.2 bound (5.12) by
+exp(O(KB log(KB + 2))). Even after multiplication by N , the coupling failure contribution
+is negligible, since
+
+ log N + O(KB log(KB + 2)) = o( log w).
+
+On a successful coupling, the reward is bounded by
+[... linhas omitidas 1854-1894 do texto integral ...]
+prime product and controlling the resulting quadrature error. After this error is removed,
+only the cutoff-2 discrepancy remains to be evaluated.
+
+ For an available cutoff b, let V (b) be the product of 1 − 1/p over the available primes
+greater than w. The root cutoff includes its upper endpoint, whereas a cutoff at a previously
+chosen prime excludes that prime. Write Vx for the latter product when the new prime has
+exponent x. The auxiliary cutoff 2 includes the boundary primes w < p ≤ w2. Mertens’
+theorem and Lemma 5.1 give
+
+ V (b) = Cw 1 + O(E(b)) , e−γ (6.1)
+ b Cw = log w V0 −→ 1 (b ≥ 2).
+
+The formula is uniform in these endpoint conventions: excluding an endpoint prime changes
+[... linhas omitidas 1908-1987 do texto integral ...]
+ ϕi(s)
+
+This is smaller than every negative power of log √B. √
+If b > (log B)4, split the exponent interval at b. Above this point E( b) is smaller than
+ √
+ev√ery B−A: indeed b log w ≫ (log B)3/2. B√elow it every relevant next ratio is at least
+s b − 1, and the boundary ratio is at least s b. The Dickman bounds from Lemma 4.2,
+
+together with the backward-ratio bounds there, show that these deviations divided by ϕi(s)
+are smaller than every B−A, uniformly for s ≤ S. One can see the uniformity by comparing
+
+the arguments to s: their separation is at least a constant times (log B)2, while the derivative
+
+[... linhas omitidas 2001-2016 do texto integral ...]
+
+ |Ri(w)(r, b)| = OA(B−A) (r ≥ S/2) (6.6)
+
+withou√t a ratio restriction. In the preceding error estimates split instead at Q =
+(log B) log log B. For x ≥ Q, the PNT saving has exponent at least a constant times
+(log B)(log log B)1/4, and hence beats every B−A. Fo√r x ≤ Q, each relevant argument
+r/x or r/x − 1 is at least a constant times log B/ log log B. The Dickman bound
+ρ(v) ≤ exp(−v log v + O(v)) makes its deviation smaller than every B−A. The endpoint
+
+errors fall into the same alternatives. This proves (6.6).
+
+ 30
+ The total prefix weight is O(B), so (6.6) deals with the high-history prefixes whose
+[... linhas omitidas 2030-2155 do texto integral ...]
+
+ 2eγ ∞ y2ρ(y) 1 ∞ 8
+
+ 0 y+1 dy − − a(t) dt = . (6.13)
+ 32 3
+
+Here are the identities giving the last equality. The Dickman integral equation holds in the form
+
+yρ(y) = y ρ(t) dt also below 1. Integration and Fubini give ∞ yρ(y) dy = ∞ ρ(y) dy.
+ max(0,y−1) 0 0
+ ∞ ∞
+The differential equation gives 0 ρ(y)/(y+1) dy = − 1 ρ′ (t) dt = 1. Thus the decomposition
+
+[... linhas omitidas 2169-3746 do texto integral ...]
+t>2 1 − (t − 1)2 1+ = 1.
+ t(t − 2)
+ t>2
+
+The convergence is uniform for J ≥ wδ: first truncate the convergent divisor series at fixed l,
+and then use J → ∞ uniformly in this range. The diagonal contribution to ES2/(JV0)2 is
+1/(JV0) = o(1), by Mertens’ theorem. This proves the independent-model assertion.
+
+ For the stable version, sum the assumed pair upper bounds and the single-point bounds
+
+to obtain
+ S2 dµ ≤ (1 + O(ζ) + o(1))(JV0)2.
+
+[... linhas omitidas 3760-4443 do texto integral ...]
+ 65
+In a nonzero case, uniformly over subsets of restricted primes,
+
+ 1
+ WE(d0) ≫ log P .
+
+Indeed the product over all 3 ≤ t < P is of this order, by Mertens’ theorem and the convergent
+positive product in the identity
+
+ 1 1 1
+ 1− = 1− 1 − (t − 1)2 .
+ t−1 t
+
+[... linhas omitidas 4457-4479 do texto integral ...]
+one subbin, NI J ◦
+ + .02) log
+ Tp ≥ (1 − γ1 − o(1)) (s◦ P e−γ (.94 − o(1)).
+
+ p∈I
+
+Mertens’ theorem gives Vall(P ) ∼ e−γ/ log P . We have s◦ + .02 ≤ 2.22 eventually, and
+
+ .94
+ > .423.
+
+ 2.22
+
+[... linhas omitidas 4493-4496 do texto integral ...]
+number of subbins and the number of pairs (d0, m) do not accumulate additional errors.
+ For the upper bound, the hit conditions give one ordinary progression of step pq′ and
+
+coordinate length Jp + O(1). Every sieve prime below P is coprime to this step. Apply the
+upper form of Theorem 2.1 using primes up to P θ, for a sufficiently small fixed absolute
+θ > 0, and a level such as P 1/2. The relative sieve parameter is a sufficiently large absolute
+constant; the summed O(1) intersection remainders are P 1/2+o(1), whereas Jp ≥ P 2. Mertens’
+theorem gives
+
+ (1 − 1/t) ≪θ Vall(P ).
+
+ t<P θ
+
+[... linhas omitidas 4510-4898 do texto integral ...]
+11.2 Removing the remaining divisor primes
+
+The factor log w in the survivor estimate allows a cutoff smaller than k log k. We choose it so
+that the loss from the at most k remaining divisor primes is a fixed fraction of the surviving
+count.
+
+Proof of Theorem 1.1. By Theorem 1.2 and Mertens’ formula, there is an absolute c0 > 0
+such that, for every sufficiently large real z, every assignment of one forbidden class at each
+
+prime p ≤ z leaves at least
+
+ Y log w (11.6)
+ c0 L2
+[... linhas omitidas 4912-4936 do texto integral ...]
+
+ Fix a prime divisor q > z of n. Its divisibility class has at most 1 + Y /q ≤ 1 + X
+representatives in the coordinate interval. Enclose them in a progression segment whose
+coordinate length is ⌈X⌉ + 2. Fix a sufficiently small absolute θ > 0 and sieve this segment
+by primes at most Xθ. This cutoff is below z for large k, the step q is invertible modulo
+every sieve prime, and the integers already counted in (11.6) avoid its prescribed class there.
+Lemma 2.3 and Mertens’ formula therefore give
+
+ #{these survivors divisible by q} ≤ C1 X
+ 1+ (11.9)
+ log X
+
+for an absolute C1, uniform in q, A0, the classes, and the translation once the displayed
+[... linhas omitidas 4950-5230 do texto integral ...]
+
+B Elementary forms of four auxiliary estimates
+
+We give the versions of four classical estimates needed in the proof. The Buchstab normaliza-
+tion follows directly from its delay equation; the large-sieve and plane-curve bounds need
+only elementary integration and elimination. The progression upper bound is a consequence
+of Lemma 2.1 and Mertens’ product formula. In particular, the last argument retains the
+fundamental lemma as an input.
+
+B.1 The continuous Buchstab normalization
+
+The normalization used in Lemma 4.1 is the classical one; see [22, Section 28.9, p. 236].
+The following proof uses only the continuous delay equation, independently of the positivity
+[... linhas omitidas 5244-5474 do texto integral ...]
+that proof.
+
+B.4 An order bound for primes in a progression
+
+Brun–Titchmarsh gives a sharper constant than we need; see [10, Theorem 1.4.4]. We derive
+the order bound in Lemma 2.2(iii) from the fundamental lemma, in the form recorded in [24,
+Lemma 2.8], and Mertens’ formula. Working in progression coordinates keeps the remainder
+independent of the modulus.
+
+ 80
+Lemma B.4. There are absolute constants C, J0 > 0 such that, for every integer q ≥ 1,
+every integer a with (a, q) = 1, and every real x and H > 0 with J = H/q ≥ J0,
+
+[... linhas omitidas 5488-5520 do texto integral ...]
+
+ 1 ≤ D(1 + log D)k−1.
+ τk(l) ≤ D  d 
+ l≤D d≤D
+
+In particular, the remainder in (B.5) has no dependence on q.
+ Mertens’ formula gives, for large J,
+
+ (1 − 1/p) = (1 − 1/p) (1 − 1/p)−1 ≪ 1 q ≪ 1 q
+ .
+ log v φ(q) log J φ(q)
+ p≤v p≤v p|q
+
+[... linhas omitidas 5534-5544 do texto integral ...]
+References
+
+ [1] William Banks, Kevin Ford, and Terence Tao. Large prime gaps and probabilis-
+ tic models. Inventiones Mathematicae, 233(3):1471–1518, 2023. Corrected version:
+ arXiv:1908.08613v3 (2025). https://arxiv.org/abs/1908.08613v3.
+
+ [2] Fintan Costello and Paul Watts. An upper bound on Jacobsthal’s function. Math-
+ ematics of Computation, 84(293):1389–1399, 2015. https://doi.org/10.1090/
+ S0025-5718-2014-02896-2.
+
+ 81
+ [3] P. Erdős. On the integers relatively prime to n and on a number-theoretic function
+ considered by Jacobsthal. Mathematica Scandinavica, 10:163–170, 1962. https://doi.
+ org/10.7146/math.scand.a-10523.
+
+ [4] Andrew Fiori, Habiba Kadiri, and Joshua Swidinsky. Sharper bounds for the error
+ term in the prime number theorem. Research in Number Theory, 9(3), 2023. Article
+ 63. https://doi.org/10.1007/s40993-023-00454-w. Author version https://arxiv.
+ org/abs/2206.12557v2.
+
+ [5] Kevin Ford, Ben Green, Sergei Konyagin, James Maynard, and Terence Tao. Long gaps
+ between primes. Journal of the American Mathematical Society, 31(1):65–105, 2018.
+ https://doi.org/10.1090/jams/876.
+
+ [6] John Friedlander and Henryk Iwaniec. Opera de Cribro, volume 57 of American Mathe-
+ matical Society Colloquium Publications. American Mathematical Society, Providence,
+ RI, 2010. https://doi.org/10.1090/coll/057.
+
+ [7] P. X. Gallagher. A larger sieve. Acta Arithmetica, 18:77–81, 1971. https://doi.org/
+ 10.4064/aa-18-1-77-81.
+
+ [8] P. X. Gallagher. On the distribution of primes in short intervals. Mathematika, 23(1):4–9,
+ 1976. https://doi.org/10.1112/S0025579300016442.
+
+ [9] Andrew Granville and K. Soundararajan. The distribution of prime numbers. Undated
+ draft. https://dms.umontreal.ca/~andrew/PDF/PretendBook050111.pdf. Accessed
+ September 25, 2026.
+
+[10] Andrew Granville and K. Soundararajan. Multiplicative number theory: The pretentious
+ approach. Draft, 2014. https://dms.umontreal.ca/~andrew/PDF/Book.To2.5.pdf.
+
+[11] L. Hajdu and N. Saradha. Disproof of a conjecture of Jacobsthal. Math-
+ ematics of Computation, 81(280):2461–2471, 2012. https://doi.org/10.1090/
+ S0025-5718-2012-02581-6.
+
+[12] D. R. Heath-Brown. Prime numbers in short intervals and a generalized Vaughan identity.
+ Canadian Journal of Mathematics, 34(6):1365–1377, 1982. https://doi.org/10.4153/
+ CJM-1982-095-9.
+
+[13] H. A. Helfgott and A. Venkatesh. How small must ill-distributed sets be? In Analytic
+ Number Theory: Essays in Honour of Klaus Roth, pages 224–234. Cambridge University
+ Press, Cambridge, 2009. https://webusers.imj-prg.fr/~harald.helfgott/texts/
+ howsmall.pdf.
+
+[14] Henryk Iwaniec. On the error term in the linear sieve. Acta Arithmetica, 19(1):1–30,
+ 1971. https://doi.org/10.4064/aa-19-1-1-30.
+
+[15] Henryk Iwaniec. On the problem of Jacobsthal. Demonstratio Mathematica, 11(1):225–
+ 231, 1978. https://doi.org/10.1515/dema-1978-0121.
+
+[16] Henryk Iwaniec and Emmanuel Kowalski. Analytic Number Theory, volume 53 of
+ American Mathematical Society Colloquium Publications. American Mathematical Society,
+ Providence, RI, 2004. https://doi.org/10.1090/coll/053.
+
+[17] Ernst Jacobsthal. Über Sequenzen ganzer Zahlen, von denen keine zu n teilerfremd ist.
+ I–III. Norske Vidensk. Selsk. Forh. Trondheim, 33:117–139, 1960.
+
+ 82
+[18] Vojtěch Jarník. Über die Gitterpunkte auf konvexen Kurven. Mathematische Zeitschrift,
+ 24:500–518, 1926. https://dml.cz/handle/10338.dmlcz/500690.
+
+[19] Jared Duker Lichtman. Primes in arithmetic progressions to large moduli, and shifted
+ primes without large prime factors. Preprint, arXiv:2211.09641v1, 2022. https://arxiv.
+ org/abs/2211.09641v1.
+
+[20] H. L. Montgomery and R. C. Vaughan. The large sieve. Mathematika, 20(2):119–134,
+ 1973. https://doi.org/10.1112/S0025579300004708.
+
+[21] Hugh L. Montgomery and Robert C. Vaughan. Multiplicative number theory II: Primes
+ and sieves. Undated author draft. https://personal.science.psu.edu/rcv4/571s25/
+ montgomery-vaughanII.pdf. Accessed September 25, 2026.
+
+[22] Hugh L. Montgomery and Robert C. Vaughan. Multiplicative number theory III. Un-
+ dated draft. https://personal.science.psu.edu/rcv4/571s25/Vol3.pdf. Accessed
+ September 25, 2026.
+
+[23] Richard Serfozo. Basics of Applied Stochastic Processes. Probability and Its Applications.
+ Springer, Berlin, Heidelberg, 2009. https://doi.org/10.1007/978-3-540-89332-5.
+
+[24] Efthymios Sofos. Gaps between prime divisors and analogues in Diophantine geometry.
+ Glasgow Mathematical Journal, 65(S1):S129–S147, 2023. https://doi.org/10.1017/
+ S0017089522000398.
+
+[25] R. C. Vaughan. On the order of magnitude of Jacobsthal’s function. Proceedings of
+ the Edinburgh Mathematical Society, 20(4):329–331, 1977. https://doi.org/10.1017/
+ S0013091500026560.
+
+[26] Robert C. Vaughan. Math 571, chapter 5: The large sieve. Lecture notes, February
+ 2025. Dated February 20, 2025. https://personal.science.psu.edu/rcv4/571s25/
+ Class571-05.pdf.
+
+[27] Miguel N. Walsh. The inverse sieve problem in high dimensions. Duke Mathemati-
+ cal Journal, 161(10):2001–2022, 2012. https://doi.org/10.1215/00127094-1645788;
+ author version https://arxiv.org/abs/1105.1551v2.
+
+[28] Miguel N. Walsh. The algebraicity of ill-distributed sets. Geometric and Functional
+ Analysis, 24(3):959–967, 2014. https://arxiv.org/abs/1307.0259.
+
+[29] Mario Ziller. New computational results on a conjecture of Jacobsthal. Preprint,
+ arXiv:1903.11973v2, 2019. https://arxiv.org/abs/1903.11973v2.
+
+ 83
+

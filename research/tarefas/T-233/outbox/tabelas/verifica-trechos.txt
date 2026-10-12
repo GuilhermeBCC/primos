@@ -1,0 +1,111 @@
+== trechos verbatim na linha declarada
+ok    T1-146  artigos/09_paley_clique_ramsey/preprint_paley_clique_ramsey.tex:146
+ok    T1-forces  artigos/09_paley_clique_ramsey/preprint_paley_clique_ramsey.tex:145
+ok    T2-857  artigos/09_paley_clique_ramsey/preprint_paley_clique_ramsey.tex:857
+ok    T2-858  artigos/09_paley_clique_ramsey/preprint_paley_clique_ramsey.tex:858
+ok    T2-855  artigos/09_paley_clique_ramsey/preprint_paley_clique_ramsey.tex:855
+ok    T-HP  artigos/09_paley_clique_ramsey/preprint_paley_clique_ramsey.tex:968
+ok    R-30a  fontes-legadas/brain/REGISTRY.md:30
+ok    R-30b  fontes-legadas/brain/REGISTRY.md:30
+ok    R-130a  fontes-legadas/brain/REGISTRY.md:130
+ok    R-130b  fontes-legadas/brain/REGISTRY.md:130
+ok    D-lim  research/evidencias/brain/C-081/evidencia.md:46
+ok    D-ret  research/evidencias/brain/C-081/evidencia.md:46
+ok    D-sec-lim  research/evidencias/brain/C-081/evidencia.md:42
+ok    D-sec-prov  research/evidencias/brain/C-081/evidencia.md:48
+ok    A-285  fontes-t225/openai-math/excertos/003a.excerto.txt:285
+ok    A-286  fontes-t225/openai-math/excertos/003a.excerto.txt:286
+ok    A-288  fontes-t225/openai-math/excertos/003a.excerto.txt:288
+ok    A-282  fontes-t225/openai-math/excertos/003a.excerto.txt:282
+ok    A-298  fontes-t225/openai-math/excertos/003a.excerto.txt:298
+ok    A-299  fontes-t225/openai-math/excertos/003a.excerto.txt:299
+ok    B-81  fontes-t225/openai-math/excertos/003b.excerto.txt:81
+ok    B-82  fontes-t225/openai-math/excertos/003b.excerto.txt:82
+ok    L-apps  fontes-t225/openai-math/lean-docs/003.md:12
+ok    F-rev  fontes-t225/openai-math/formalization-extrato.yaml:26
+ok    F-scope  fontes-t225/openai-math/formalization-extrato.yaml:2
+ok    N-ver  fontes-t225/openai-math/README-openai-math.md:7
+ok    N-iss  fontes-t225/openai-math/README-openai-math.md:9
+ok    RC-ank  research/revisoes/RC-T-229-t-229-se-sustenta-direcao-n-p-inferior-x-corolario-1-2-super.md:115
+ok    RC-ank2  research/revisoes/RC-T-229-t-229-se-sustenta-direcao-n-p-inferior-x-corolario-1-2-super.md:116
+ok    MED-853  research/evidencias/externas/MED-C081-omega-exato-ate-1493.md:189
+ok    LAB-29  research/labs/ramsey-paley-clique/lab.md:29
+trechos: 31; ausentes: 0
+== estrutura (igualdade exata da linha)
+ok    E-tex-147  artigos/09_paley_clique_ramsey/preprint_paley_clique_ramsey.tex:147  "same density."
+ok    E-tex-148  artigos/09_paley_clique_ramsey/preprint_paley_clique_ramsey.tex:148  ""
+ok    E-tex-149  artigos/09_paley_clique_ramsey/preprint_paley_clique_ramsey.tex:149  "\\subsection{Our contribution}"
+ok    E-tex-860  artigos/09_paley_clique_ramsey/preprint_paley_clique_ramsey.tex:860  "\\end{proposition}"
+ok    E-tex-861  artigos/09_paley_clique_ramsey/preprint_paley_clique_ramsey.tex:861  ""
+ok    E-tex-862  artigos/09_paley_clique_ramsey/preprint_paley_clique_ramsey.tex:862  "\\begin{remark}"
+ok    E-dos-47  research/evidencias/brain/C-081/evidencia.md:47  ""
+ok    E-dos-49  research/evidencias/brain/C-081/evidencia.md:49  ""
+linhas estruturais: 8; divergentes: 0
+== controle negativo (trecho fabricado tem de dar 0)
+fabricado 'Corollary 1.2. n(p) <= log p' em 003a: 0 linhas (esperado 0: ok)
+== criterio de morte: busca-literal.js (copia do bundle)
+-- preprint 09 (.tex): motor rg-harness (ripgrep 14.1.1 (rev eecfd55deb)); arquivos_varridos 1; ilegiveis 0; controle 'Hanson': null; conclusao: "1 ocorrencia(s) para as consultas declaradas em 1 arquivo(s)"
+   "Ringrose" -> linhas []
+   "n(p)" -> linhas []
+   "nonresidue" -> linhas []
+   "non-residue" -> linhas [125]
+   "OP-106" -> linhas []
+   "OP-894" -> linhas []
+   "T-233" -> linhas []
+   "contested" -> linhas []
+   "false by" -> linhas []
+   "disproved" -> linhas []
+   "retract" -> linhas []
+   "Dated note" -> linhas []
+   "polylog" -> linhas []
+   "Ankeny" -> linhas []
+   "Burgess" -> linhas []
+   "registry" -> linhas []
+   CONTROLE POSITIVO mesmo arquivo, mesmo motor: 'Hanson' -> linhas [968]
+-- REGISTRY.md (arquivo inteiro): motor rg-harness (ripgrep 14.1.1 (rev eecfd55deb)); arquivos_varridos 1; ilegiveis 0; controle 'Graham–Ringrose': null; conclusao: "1 ocorrencia(s) para as consultas declaradas em 1 arquivo(s)"
+   "003a" -> linhas []
+   "openai" -> linhas []
+   "Ankeny" -> linhas []
+   "Corolário 1.2" -> linhas []
+   "Cor. 1.2" -> linhas []
+   "Corollary" -> linhas []
+   "C(log p)" -> linhas []
+   "(log p)^A" -> linhas []
+   "Vinogradov" -> linhas []
+   "n(p) ≤" -> linhas []
+   "n(p) <=" -> linhas []
+   "incondicional" -> linhas [155]
+   "Rodosski" -> linhas []
+   CONTROLE POSITIVO mesmo arquivo, mesmo motor: 'Graham–Ringrose' -> linhas [30,130]
+-- dossie C-081: motor rg-harness (ripgrep 14.1.1 (rev eecfd55deb)); arquivos_varridos 1; ilegiveis 0; controle 'Graham–Ringrose': {"termo":"Graham–Ringrose","arquivo":"research/evidencias/brain/C-081/evidencia.md","derivado":false,"hits":2,"passou":true,"atesta_ausencia":false,"escopo":"funcionamento do instrumento no controle; nao mede equivalencia entre matchers"}; conclusao: "zero ocorrencias devolvidas pelo motor rg-harness para estas consultas em 1 arquivo(s). Controle positivo 'Graham–Ringrose' reencontrado em research/evidencias/brain/C-081/evidencia.md: instrumento operacional, NAO atestado de ausencia. Paridade bidirecional entre matchers nao aferida; trocar de motor pode mudar o resultado, inclusive para consultas ASCII sobre corpus Unicode. O contador de divergencias nao mede linhas omitidas pelo motor."
+   "003a" -> linhas []
+   "openai" -> linhas []
+   "Ankeny" -> linhas []
+   "Corolário 1.2" -> linhas []
+   "Cor. 1.2" -> linhas []
+   "Corollary" -> linhas []
+   "C(log p)" -> linhas []
+   "(log p)^A" -> linhas []
+   "Vinogradov" -> linhas []
+   "n(p) ≤" -> linhas []
+   "n(p) <=" -> linhas []
+   "incondicional" -> linhas []
+   "Rodosski" -> linhas []
+   CONTROLE POSITIVO mesmo arquivo, mesmo motor: 'Graham–Ringrose' -> linhas [40,46]
+== leitura das celulas-alvo (REGISTRY l.30 e l.130): toda ocorrencia de 'n(p)' e de 'polylog', com contexto
+l.30: comprimento 340
+   n(p) [208] ...falso por citação** (Graham–Ringrose via ω ≥ n(p)) — ver `OP-105`/`OP-106` e `research/evi...
+   ocorrencias de 'n(p)': 1
+   polylog [330] ...exato-ate-1493.md`. O alvo vivo é ω(P_p) = O(polylog p)...
+   ocorrencias de 'polylog': 1
+l.130: comprimento 1304
+   n(p) [51] ...1 | Conjectura polilogarítmica empírica: ω₀/ln(p) ≈ 1.17 para 95 primos (p≤1201) | ✅ | `co...
+   n(p) [381] ...cia de C-078), que **executada** imprime ω₀/ln(p) para **5** primos (13,17,29,37,41): a li...
+   n(p) [864] ...=O(log p)* é **falso por citação**: ω(P_p) ≥ n(p) (segmento inicial é clique, 0 violações ...
+   n(p) [952] ...s em 116 primos) e Graham–Ringrose (1990) dá n(p)=Ω(log p·log log log p) para infinitos p ...
+   ocorrencias de 'n(p)': 4
+   polylog [1144] ...rojeto. Sobrevive intacta a conjectura ω = O(polylog p). Fonte: `research/evidencias/exter...
+   ocorrencias de 'polylog': 1
+== leitura do preprint l.140-150 e l.850-865: linhas com palavra de ressalva
+linhas com palavra de ressalva nas duas janelas: 0
+RESULTADO: ok

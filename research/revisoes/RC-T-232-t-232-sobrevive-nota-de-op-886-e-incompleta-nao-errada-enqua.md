@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-232
 ator: critico-T232-s1
 severidade: menor
-estado: aberta
+estado: resolvida
 origem: revisao critica avulsa
 criado_em: 2026-10-11T23:09:54-03:00
-atualizado_em: 2026-10-11T23:09:54-03:00
+atualizado_em: 2026-10-12T10:49:22-03:00
 ---
 
 # RC-T-232 — T-232 sobrevive; nota de OP-886 e incompleta, nao errada: enquadra o valor como pre-prints e nao nomeia nenhum primeiro

@@ -14,23 +14,23 @@ atualizado_em: 2026-10-12
 
 ## Oportunidade
 
-<!-- uma frase falseável -->
+Registrar, num lugar achável, que Hagedorn (Math. Comp. 78, 2009), Tabela 1, publica h(25) = 258, fechando o vão de prioridade que T-226 deixou aberto (resultado.md de T-226, linhas 88 e 195) [LIDO — HAG, linha 86; texto completo de cópia do Internet Archive, sem conferência byte a byte].
 
 ## Por que vale
 
-<!-- ganho concreto, e o que se perde ao não fazer -->
+T-226 deixou "prioridade histórica de h(25)" aberta por não ter lido Hagedorn. T-236 leu a Tabela 1 (publicada em 2008-11-20, antes de Ziller, arXiv 29 mar 2019). Sem o registro, alguém reabre o vão. Não é defeito de T-226. Fonte: T-236/outbox/propostas.md, reapresentação.
 
 ## Custo estimado
 
-<!-- ordem de grandeza, e o que a torna cara -->
+Baixo: uma nota datada de uma linha.
 
 ## Critério de morte
 
-<!-- obrigatório: a medição que faria a tarefa derivada falhar -->
+Morre se `node research/ferramentas/portao-precedencia.js buscar --termo Hagedorn --termo "h(25)" --em research/oportunidades --em research/tarefas/T-226/outbox` mostrar um registro de fechamento do vão (controle positivo: `Hagedorn` em research/tarefas/T-226/outbox/resultado.md). Rodada por integrador-T236-s2 em 2026-10-12: 67 hits, todos menções de T-226 ao vão aberto; nenhum fechamento.
 
 ## Busca de duplicata
 
-<!-- o que foi buscado, e o que foi encontrado -->
+A consulta do critério de morte, acima; sem duplicata de fechamento. OP-887 é a origem da tarefa T-236, não registro de fechamento.
 
 ## Decisão
 

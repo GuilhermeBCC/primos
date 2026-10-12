@@ -37,10 +37,10 @@ Arquivos na outbox (sha256 com LF, `tr -d '\r' < f | sha256sum`; `grep -c $'\r'`
 
 | arquivo | sha256 (LF) | papel |
 |---|---|---|
-| `codigo/sobrepor-nota.js` | `8494235e514b953296b094c0554c8b01ec2ee9e90963421996da608a1abfc8fa` | ferramenta nova, 234 linhas |
-| `codigo/sobrepor-nota.test.js` | `8b26ee6a2e586ae788dfb5f6fbef32a00d0bedc8524b4d634545d5eb84b89c2e` | suite, 23 testes, 223 linhas; testes registrados sob require.main e interface exportada |
+| `codigo/sobrepor-nota.js` | `0d7fb4755bc5f15a62f9ac61f568f31be1c26c2816029e51b83c0232700ebe24` | ferramenta nova, 256 linhas (versao r2) |
+| `codigo/sobrepor-nota.test.js` | `747852b19764bc1a064d025652329c086c5e495215672668231f786ae96d8dcb` | suite, 36 testes, 279 linhas; testes registrados sob require.main e interface exportada |
 | `codigo/rodar-em-copia.js` | `2a2c1791648e6deab4af371073e115ce1da645505f4a47d0e863763215e8adbc` | monta arvore temporaria e roda a suite (nao se instala) |
-| `codigo/mutacoes.js` | `953b242ed7e67ebf3ccf7422d83a135ae831fcc73ed0d3e4a5265c717ede8fc8` | 9 mutacoes contra a suite (nao se instala) |
+| `codigo/mutacoes.js` | `de3746ab22c8cf0270aa5b3aad7ee8efe1c695203fe01ba5692a6f5e87b23a53` | 15 mutacoes contra a suite (nao se instala) |
 
 Aplicacao exata. Cada `sha256sum` e conferido IMEDIATAMENTE antes da escrita que ele protege; divergencia = parar.
 
@@ -48,14 +48,14 @@ Aplicacao exata. Cada `sha256sum` e conferido IMEDIATAMENTE antes da escrita que
    `sha256sum research/ferramentas/metadata.js` == `0d005579c0f2b3a1fa1e719714c90a4faddf86b92db6aad0b7f3688178ccc882`
    (a ferramenta nova `require`-ia os dois; se mudaram, rode a suite antes de instalar).
 2. `test ! -e research/ferramentas/sobrepor-nota.js`; `sha256sum research/tarefas/T-238/outbox/codigo/sobrepor-nota.js` ==
-   `8494235e…8fa`; entao `cp research/tarefas/T-238/outbox/codigo/sobrepor-nota.js research/ferramentas/sobrepor-nota.js`.
+   `0d7fb475…e24`; entao `cp research/tarefas/T-238/outbox/codigo/sobrepor-nota.js research/ferramentas/sobrepor-nota.js`.
 3. `test ! -e research/testes/sobrepor-nota.test.js`; `sha256sum research/tarefas/T-238/outbox/codigo/sobrepor-nota.test.js` ==
-   `8b26ee6a…c2e`; entao `cp` para `research/testes/sobrepor-nota.test.js`.
+   `747852b1…dcb`; entao `cp` para `research/testes/sobrepor-nota.test.js`.
 4. `sha256sum test/run.js` == `6739f1cdac0ed70bdd7ba033ac5f83b931a1c008ed35b720c0062eb323753df0` (medido em 2026-10-11);
    entao, na lista `ARQUIVOS`, inserir depois de `  "research/testes/busca-literal.test.js",` a linha
    `  "research/testes/sobrepor-nota.test.js",` (na copia ficou na l.27; `tabelas/` nao guarda esse diff, so o grep:
    `27:  "research/testes/sobrepor-nota.test.js",`).
-5. Conferir: `node --test research/testes/sobrepor-nota.test.js` (23/23, 0 skip) e `npm test`.
+5. Conferir: `node --test research/testes/sobrepor-nota.test.js` (36/36, 0 skip) e `npm test`.
 6. Historico: `research/ferramentas/sobrepor-nota.js` e o teste sao arquivos novos sob `research/`; se o portao exigir
    `.log.md` (nao conferido, fora do bundle), motivo: "OP-890 / T-238: rota de overlay datado para documento
    preparada/validada existente, corpo verbatim intacto, entrada de historico `extensao`".
@@ -95,9 +95,9 @@ diretorios temporarios.
 
 | medida | comando | resultado |
 |---|---|---|
-| P1, P2, P3 e recusas | `node research/tarefas/T-238/outbox/codigo/rodar-em-copia.js` (arvore temporaria com o layout pos-instalacao, `node --test`) | 23 testes, 23 pass, 0 fail, 0 skip (`tabelas/teste-em-copia.txt`) |
+| P1, P2, P3, recusas e allowlist (r2: 36 testes) | `node research/tarefas/T-238/outbox/codigo/rodar-em-copia.js` (arvore temporaria com o layout pos-instalacao, `node --test`) | 36 testes, 36 pass, 0 fail, 0 skip (`tabelas/teste-em-copia.txt`) |
 | P1 por caso | 4 testes `caso real …` dentro da mesma saida | T-228 A3, T-228 A5, T-227 psq (com `--atualizar-data`) e T-227 C-020 (`antes-de-secao` + `--atualizar-data`): igualdade byte a byte com o documento vivo |
-| P4 | `node research/tarefas/T-238/outbox/codigo/mutacoes.js` | 9 de 9 mutacoes pegas (`tabelas/mutacoes.txt`): posicao +1 byte, log nao gravado, tipo errado no log, aceita `migrada`, nao restaura alvo, duplica bloco, `--simular` escreve, escreve em `fontes-legadas/`, apara o fim do corpo |
+| P4 | `node research/tarefas/T-238/outbox/codigo/mutacoes.js` | 15 de 15 mutacoes pegas (r2; as 9 primeiras abaixo, mais M10-M15 dos novos guardas) (`tabelas/mutacoes.txt`): posicao +1 byte, log nao gravado, tipo errado no log, aceita `migrada`, nao restaura alvo, duplica bloco, `--simular` escreve, escreve em `fontes-legadas/`, apara o fim do corpo |
 | CLI | execucao manual em arvore temporaria, depois `node research/ferramentas/historico.js deriva` na mesma arvore | `entrada: 2`; `0 arquivo(s) mudaram fora do protocolo` (digest do log confere) |
 | `npm test` antes, repo vivo | `npm test` (inicio da sessao) | `tests 396`, `pass 388`, `fail 0`, `skipped 8`, `exit=0` (`tabelas/npm-test-antes.txt`) |
 | `npm test` antes, copia | copia do repositorio sem `.git`, `.claude`, `.rag`, `primesieve_src`, `node_modules` (robocopy) | `tests 396`, `pass 386`, `fail 2`, `skipped 8`, `exit=1` (`tabelas/npm-copia-antes.txt`) |
@@ -115,17 +115,14 @@ os mesmos testes passam (`fail 0`). Delta do candidato na copia: `+23 tests`, `+
    manual tivesse alterado tambem algum byte fora do bloco, a ida-e-volta nao o veria (o "antes" e derivado do "depois").
    O que ela prova: a ferramenta reproduz exatamente a posicao, o prefixo `> ` e a linha em branco que o integrador usou.
    Uma checagem contra `git show <commit>^:caminho` ficou fora do bundle congelado.
-2. **C-020 nao tem linha em `propriedade.md`** (medido: nenhuma linha da tabela tem destino
-   `research/evidencias/brain/C-020/evidencia.md`). A ferramenta devolve `fase: "sem-linha"` e **prossegue**; so recusa
-   `migrada`/`legado`. Alvo errado de digitacao e pego por `ALVO_AUSENTE`; documento existente e sem linha passa. Quem
-   quiser fail-closed troca para recusar `sem-linha`; isso derrubaria o caso C-020.
+2. **C-020 nao tem linha em `propriedade.md`** (medido: nenhuma linha da tabela tem destino `research/evidencias/brain/C-020/evidencia.md`). Por isso a allowlist (secao 6) aceita `sem-linha` SO para `research/evidencias/brain/*/evidencia.md`; em `research/linhagens/**` a linha e obrigatoria. Qualquer outro caminho e recusado, haja ou nao `.log.md`.
 3. **Fase `validada` x `preparada` nao e distinguida**: a ferramenta aceita ambas, como pede a tarefa.
 4. **Alvo com CRLF e recusado** (`.gitattributes` fixa LF); nenhum dos quatro casos tem CR.
 5. **`--atualizar-data` e opcional**. T-228 nao mexeu em `atualizado_em` nos dois psq; T-227 mexeu nos outros dois. A ferramenta
    nao impoe uma das praticas.
 6. **Entrada `extensao` no log cobre so o alvo.** O texto do overlay e do autor da nota, nao da ferramenta; a ferramenta
    nao julga o mérito da nota nem exige a barra do §2.5 de `AGENTS.md` (isso continua sendo o ato do integrador).
-7. **Nao testado**: alvo com BOM, front matter com `---` dentro de string, dois blocos `> **Documento migrado` no mesmo arquivo.
+7. **Nao testado**: front matter com `---` dentro de string, dois blocos `> **Documento migrado` no mesmo arquivo.
 
 ## 5. Classificacao
 
@@ -140,3 +137,21 @@ por ferramenta; risco de falsa analogia: documento gerado por projecao e regener
 Interacao com tarefas paralelas: T-237 altera a norma de superficies (`FONTES-E-ESCRITA.md`); esta tarefa nao a toca.
 A ferramenta le a tabela de propriedade, nao a norma de superficies; uma mudanca de T-237 nao muda o codigo, mas pode
 mudar a lista de alvos legitimos (hoje a ferramenta so recusa `fontes-legadas/`, `migrada` e `legado`).
+
+## 6. Devolucao RC-T-238 (maior) / OP-906 — correcao r2 (2026-10-12)
+
+Bundle remontado `bundle:ffc8831c-6b25-4d30-8e5c-d95e10802837` (inclui o parecer e a OP-906; hashes de PSQ-complexidade
+atualizados porque T-232 acrescentou uma segunda nota ao documento, o que o teste de caso real agora cobre extraindo todas as notas).
+Pre-imagem do git (pergunta 4 do parecer) e do critico; nao refeita aqui.
+
+| achado | correcao | prova |
+|---|---|---|
+| 1 maior: `sem-linha` prosseguia (PAPEIS.md aceito com `--simular`) | `ALLOWLIST` explicita em `sobrepor-nota.js`: `research/linhagens/**.md` (linha obrigatoria, fase preparada ou validada) e `research/evidencias/brain/*/evidencia.md` (sem-linha aceito; se houver linha, preparada ou validada). Fora disso: `FORA_DA_ALLOWLIST`, antes de qualquer outra checagem; `sem-tabela`/`sem-linha` em linhagem: `FASE_NAO_DEMONSTRADA`; fase fora de preparada/validada: `FASE_NAO_PERMITIDA` | 8 testes `allowlist: recusa …` (PAPEIS.md, schema, taxonomia, tarefa, `research/linhagens/../governanca/PAPEIS.md`, `brain/*/outro.md`, `evidencias/outra/…`, `AGENTS.md`), cada um com `.log.md` presente e alvo/log intactos; M10, M11, M14, M15 |
+| 2 menor: `fontes-legadas/` sensivel a caixa | comparacao em minusculas sobre o caminho resolvido, mais `..` e caminho absoluto | teste `Fontes-Legadas/brain/x.md`; M12 |
+| 4 menor: byte invalido virava U+FFFD | leitura com `TextDecoder("utf-8", {fatal:true, ignoreBOM:true})`; gravacao por `Buffer`; `UTF8_INVALIDO` | teste com bytes `FF FE` (alvo intacto byte a byte), teste de BOM preservado; M13 |
+| 3 menor (CR) | inalterado: recusa mantida, 71 de 637 dossies/linhagens no working tree tem CRLF (numero do parecer, nao regenerado aqui) | — |
+
+Medidas (copia exclusiva `scratchpad/t238-r2/copia`, robocopy sem `.git`): `npm test` antes `tests 396, pass 386, fail 2, skipped 8`;
+depois `tests 432, pass 422, fail 2, skipped 8`; os 2 fail sao os mesmos T-174 E3.7/E3.8 (sem `.git` na copia). Delta: +36 tests, +36 pass, 0 novo fail.
+Saidas: `tabelas/npm-copia-antes.txt`, `tabelas/npm-copia-depois.txt`, `tabelas/teste-em-copia.txt`, `tabelas/mutacoes.txt`.
+Nota: a fase de C-020 continua sem linha na tabela; a regra de allowlist para dossies e de caminho, nao de fase.

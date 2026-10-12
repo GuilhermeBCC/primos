@@ -23,7 +23,9 @@
 //      tipo_mudanca `extensao`, e se o log falhar o alvo e restaurado ao estado original.
 //   4. Overlay e DATADO (a primeira linha do texto carrega AAAA-MM-DD) e nao e repetido: bloco
 //      identico ja presente no alvo e recusado, nao duplicado.
-//   5. Fase `migrada`, caminho em `fontes-legadas/` e alvo com CRLF sao recusados.
+//   5. Fail-closed por ALLOWLIST: so research/linhagens/**.md (fase preparada/validada, linha obrigatoria
+//      em propriedade.md) e research/evidencias/brain/*/evidencia.md. Fase migrada/legado, fontes-legadas/
+//      (sem distinguir caixa), alvo com CR e alvo que nao decodifica UTF-8 limpo sao recusados.
 //
 // Dois locais de insercao:
 //   cabecalho       documento de linhagem (`> **Documento migrado — fase preparada.**`): o texto
@@ -45,6 +47,18 @@ const PROJECT_ROOT = path.resolve(__dirname, "..", "..");
 const PROPRIEDADE = path.join(PROJECT_ROOT, "research", "migracao", "propriedade.md");
 const LOCAIS = new Set(["cabecalho", "antes-de-secao"]);
 const MIN_MOTIVO = 20;
+
+// ALLOWLIST explicita (RC-T-238 achado 1, OP-906). Fail-closed: o que nao casa aqui e recusado,
+// mesmo que exista .md com .log.md irmao. Cada entrada diz se exige linha em propriedade.md.
+//   linhagens   documento de linhagem preparado: a linha da tabela e OBRIGATORIA e a fase tem de
+//               ser preparada ou validada.
+//   dossie      research/evidencias/brain/<C-xxx>/evidencia.md (caso C-020): sem linha na tabela e
+//               aceito; se houver linha, a fase tem de ser preparada ou validada.
+const ALLOWLIST = [
+  { nome: "linhagens", rx: /^research\/linhagens\/(?:[^/]+\/)+[^/]+\.md$/, exigeLinha: true },
+  { nome: "dossie", rx: /^research\/evidencias\/brain\/[^/]+\/evidencia\.md$/, exigeLinha: false },
+];
+const FASES_OK = new Set(["preparada", "validada"]);
 
 const sha256 = (texto) => crypto.createHash("sha256").update(texto, "utf8").digest("hex");
 const relativo = (abs, root) => path.relative(root, abs).replace(/\\/g, "/");
@@ -128,16 +142,24 @@ function sobrepor(opts) {
   const alvoAbs = path.resolve(root, opts.alvo || "");
   const alvoRel = relativo(alvoAbs, root);
   if (!alvoRel.endsWith(".md") || alvoRel.endsWith(".log.md")) throw falhar("ALVO_INVALIDO", "o alvo deve ser um .md que nao seja .log.md");
-  if (alvoRel.startsWith("fontes-legadas/") || alvoRel.startsWith("..")) throw falhar("FORA_DA_SUPERFICIE", `recusado: ${alvoRel} esta fora da superficie de overlay (fontes-legadas/ nao se edita)`);
+  // Windows ignora caixa no sistema de arquivos: compara em minusculas (RC-T-238 achado 2).
+  if (alvoRel.toLowerCase().startsWith("fontes-legadas/") || alvoRel.startsWith("..") || path.isAbsolute(alvoRel)) throw falhar("FORA_DA_SUPERFICIE", `recusado: ${alvoRel} esta fora da superficie de overlay (fontes-legadas/ nao se edita)`);
+  const regra = ALLOWLIST.find((r) => r.rx.test(alvoRel));
+  if (!regra) throw falhar("FORA_DA_ALLOWLIST", `recusado: ${alvoRel} nao esta na allowlist (research/linhagens/**.md em fase preparada/validada; research/evidencias/brain/*/evidencia.md). Norma, schemas, tarefas e o resto nao recebem overlay por esta rota`);
   if (!fs.existsSync(alvoAbs)) throw falhar("ALVO_AUSENTE", `alvo inexistente: ${alvoRel}`);
   const logAbs = `${alvoAbs.slice(0, -3)}.log.md`;
   if (!fs.existsSync(logAbs)) throw falhar("LOG_AUSENTE", `historico ausente: ${relativo(logAbs, root)} — o overlay precisa da entrada, nada foi escrito`);
 
   const fase = faseDoAlvo(alvoRel, propriedade);
   if (fase === "migrada") throw falhar("FASE_MIGRADA", `${alvoRel} esta em fase migrada: overlay e rota de preparada/validada; em migrada o documento e editado pela via normal`);
-  if (fase === "legado") throw falhar("FASE_LEGADO", `${alvoRel} esta em fase legado`);
+  if (fase === "sem-tabela" || (fase === "sem-linha" && regra.exigeLinha)) throw falhar("FASE_NAO_DEMONSTRADA", `${alvoRel}: fase ${fase}; a regra ${regra.nome} exige linha em propriedade.md`);
+  if (fase !== "sem-linha" && !FASES_OK.has(fase)) throw falhar("FASE_NAO_PERMITIDA", `${alvoRel} esta em fase ${fase}; so preparada ou validada`);
 
-  const original = fs.readFileSync(alvoAbs, "utf8");
+  // Decodificacao ESTRITA (RC-T-238 achado 4): byte invalido viraria U+FFFD na gravacao. BOM e
+  // preservado (ignoreBOM), e a gravacao abaixo usa Buffer do mesmo texto.
+  let original;
+  try { original = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(fs.readFileSync(alvoAbs)); }
+  catch { throw falhar("UTF8_INVALIDO", `${alvoRel} nao decodifica como UTF-8 limpo; gravar trocaria bytes por U+FFFD`); }
   if (original.includes("\r")) throw falhar("CRLF", "o alvo contem CR; a politica do repositorio e LF (.gitattributes) e a ferramenta nao reescreve fim de linha");
 
   const texto = String(opts.texto || "").replace(/\r\n/g, "\n").replace(/\n+$/, "");
@@ -190,12 +212,12 @@ function sobrepor(opts) {
   };
   if (opts.simular) return resultado;
 
-  fs.writeFileSync(alvoAbs, novo, "utf8");
+  fs.writeFileSync(alvoAbs, Buffer.from(novo, "utf8"));
   try {
     const { numero } = appendHistory(alvoAbs, { motivo, papel, origem, tipo: "extensao", data });
     resultado.entrada = numero;
   } catch (erro) {
-    fs.writeFileSync(alvoAbs, original, "utf8");
+    fs.writeFileSync(alvoAbs, Buffer.from(original, "utf8"));
     throw falhar("LOG_FALHOU", `entrada de historico falhou (${erro.message}); alvo restaurado ao original`);
   }
   return resultado;

@@ -82,7 +82,7 @@ test("cabecalho: so a insercao muda, corpo verbatim com o mesmo sha256, entrada 
 
 test("antes-de-secao: texto entra imediatamente antes do titulo exato, resto intacto", () => {
   const conteudo = "---\nid: DOC-A\natualizado_em: 2026-09-10\n---\n\n# Dossie\n\n## Evidencia\n\nx\n\n## Limitações\n\ny\n";
-  const f = montar({ conteudo, caminho: "research/evidencias/b/evidencia.md" });
+  const f = montar({ conteudo, caminho: "research/evidencias/brain/C-999/evidencia.md" });
   try {
     const texto = "## Nota datada 2026-10-09 — teste\n\nParagrafo.";
     sobrepor(base(f, { local: "antes-de-secao", secao: "## Limitações", texto }));
@@ -92,7 +92,7 @@ test("antes-de-secao: texto entra imediatamente antes do titulo exato, resto int
 
 test("atualizar-data muda so a linha atualizado_em do front matter", () => {
   const conteudo = "---\nid: DOC-A\natualizado_em: 2026-09-10\n---\n\n# D\n\n## Limitações\n\ny\n";
-  const f = montar({ conteudo, caminho: "research/evidencias/b/evidencia.md" });
+  const f = montar({ conteudo, caminho: "research/evidencias/brain/C-999/evidencia.md" });
   try {
     const texto = "## Nota datada 2026-10-11\n\nP.";
     const r = sobrepor(base(f, { local: "antes-de-secao", secao: "## Limitações", texto, atualizarData: true }));
@@ -138,19 +138,66 @@ const RECUSAS = [
   ["cabecalho sem bloco de preparacao", { montagem: { conteudo: "---\nid: X\n---\n\n# Dossie\n" } }, /SEM_CABECALHO_DE_PREPARACAO/],
   ["data invalida", { opts: { data: "11/10/2026" } }, /DATA_INVALIDA/],
   ["caminho em fontes-legadas/", { opts: { alvo: "fontes-legadas/brain/x.md" } }, /FORA_DA_SUPERFICIE/],
+  ["fontes-legadas/ com caixa trocada (Windows ignora caixa)", { opts: { alvo: "Fontes-Legadas/brain/x.md" } }, /FORA_DA_SUPERFICIE/],
+  ["linhagem sem linha em propriedade.md (sem-linha)", { semLinha: true }, /FASE_NAO_DEMONSTRADA/],
+  ["linhagem em fase desconhecida", { montagem: { fase: "rascunho" } }, /FASE_NAO_PERMITIDA/],
+  ["alvo UTF-8 invalido (bytes FF FE)", { bytes: Buffer.from("---\nid: X\n---\n\n> **Documento migrado**\n>\n> - a\n\n---\n\xff\xfe corpo\n", "latin1") }, /UTF8_INVALIDO/],
 ];
 for (const [nome, cfg, padrao] of RECUSAS) {
   test(`recusa: ${nome}`, () => {
     const f = montar(cfg.montagem || {});
     try {
-      const a = fs.readFileSync(f.alvo, "utf8");
+      if (cfg.bytes) fs.writeFileSync(f.alvo, cfg.bytes);
+      if (cfg.semLinha) fs.writeFileSync(f.prop, "| entidade | origem | destino | fase | origem_legada | hash | data |\n|---|---|---|---|---|---|---|\n");
+      const a = fs.readFileSync(f.alvo);
       const l = fs.existsSync(f.log) ? fs.readFileSync(f.log, "utf8") : null;
       assert.throws(() => sobrepor(base(f, cfg.opts || {})), padrao);
-      assert.equal(fs.readFileSync(f.alvo, "utf8"), a, "alvo intacto");
+      assert.ok(fs.readFileSync(f.alvo).equals(a), "alvo intacto, byte a byte");
       if (l !== null) assert.equal(fs.readFileSync(f.log, "utf8"), l, "log intacto");
     } finally { f.limpar(); }
   });
 }
+
+// RC-T-238 achado 1: a ferramenta NAO e canal de escrita em norma. O .log.md existe de proposito,
+// para que a recusa venha da allowlist e nao de LOG_AUSENTE.
+for (const rel of [
+  "research/governanca/PAPEIS.md",
+  "research/schemas/documento.schema.md",
+  "research/taxonomia/estados.md",
+  "research/tarefas/T-999/tarefa.md",
+  "research/linhagens/../governanca/PAPEIS.md",
+  "research/evidencias/brain/C-999/outro.md",
+  "research/evidencias/outra/C-999/evidencia.md",
+  "AGENTS.md",
+]) {
+  test(`allowlist: recusa ${rel}`, () => {
+    const real = path.posix.normalize(rel);
+    const f = montar({ conteudo: "---\nid: N\n---\n\n# Norma\n\n## Limitações\n\nx\n", caminho: real });
+    try {
+      const a = fs.readFileSync(f.alvo, "utf8"); const l = fs.readFileSync(f.log, "utf8");
+      assert.ok(fs.existsSync(f.log), "o log existe, a recusa tem de ser da allowlist");
+      for (const local of ["antes-de-secao", "cabecalho"]) {
+        assert.throws(() => sobrepor(base(f, { alvo: rel, local, secao: "## Limitações", simular: true })), /FORA_DA_ALLOWLIST/);
+      }
+      assert.throws(() => sobrepor(base(f, { alvo: rel, local: "antes-de-secao", secao: "## Limitações" })), /FORA_DA_ALLOWLIST/);
+      assert.equal(fs.readFileSync(f.alvo, "utf8"), a);
+      assert.equal(fs.readFileSync(f.log, "utf8"), l);
+    } finally { f.limpar(); }
+  });
+}
+
+test("BOM e preservado: bytes antes e depois da insercao nao mudam", () => {
+  const conteudo = "﻿---\nid: X\n---\n\n# D\n\n## Limitações\n\ny\n";
+  const f = montar({ conteudo, caminho: "research/evidencias/brain/C-999/evidencia.md" });
+  try {
+    const antes = fs.readFileSync(f.alvo);
+    sobrepor(base(f, { local: "antes-de-secao", secao: "## Limitações", texto: "## Nota datada 2026-10-11\n\nP." }));
+    const depois = fs.readFileSync(f.alvo);
+    const i = antes.indexOf("## Limitações");
+    assert.ok(depois.subarray(0, i).equals(antes.subarray(0, i)));
+    assert.ok(depois.subarray(depois.length - (antes.length - i)).equals(antes.subarray(i)));
+  } finally { f.limpar(); }
+});
 
 test("falha ao gravar o log restaura o alvo ao original", () => {
   const f = montar();
@@ -165,14 +212,19 @@ test("falha ao gravar o log restaura o alvo ao original", () => {
 // ---------------------------------------------------------------------------------------------
 // CASOS REAIS: edicoes manuais dos integradores de T-227 e T-228.
 // ---------------------------------------------------------------------------------------------
+// Extrai TODAS as notas datadas do cabecalho (um documento pode ter recebido varias, em ordem: a
+// segunda de PSQ-complexidade veio de T-232). Cada nota comeca em `>` + `> **Nota datada`.
 function removerBlocoCabecalho(texto) {
   const linhas = texto.split("\n");
-  const i = linhas.findIndex((l) => l.startsWith("> **Nota datada"));
-  if (i < 1 || linhas[i - 1] !== ">") return null;
-  let j = i;
-  while (j < linhas.length && linhas[j].startsWith(">")) j += 1;
-  const nota = linhas.slice(i, j).map((l) => (l === ">" ? "" : l.slice(2))).join("\n");
-  return { pre: [...linhas.slice(0, i - 1), ...linhas.slice(j)].join("\n"), nota };
+  const ini = linhas.map((l, k) => (l.startsWith("> **Nota datada") && linhas[k - 1] === ">" ? k : -1)).filter((k) => k >= 0);
+  if (!ini.length) return null;
+  let fim = ini[0];
+  while (fim < linhas.length && linhas[fim].startsWith(">")) fim += 1;
+  const notas = ini.map((k, n) => {
+    const limite = n + 1 < ini.length ? ini[n + 1] - 1 : fim;
+    return linhas.slice(k, limite).map((l) => (l === ">" ? "" : l.slice(2))).join("\n");
+  });
+  return { pre: [...linhas.slice(0, ini[0] - 1), ...linhas.slice(fim)].join("\n"), notas };
 }
 
 for (const [rotulo, rel, cfg = {}] of [
@@ -192,10 +244,14 @@ for (const [rotulo, rel, cfg = {}] of [
     const f = montar({ conteudo: pre, caminho: alvoAtual });
     try {
       const propViva = path.join(RAIZ_VIVA, "research", "migracao", "propriedade.md");
-      const r = sobrepor({ ...base(f), propriedade: fs.existsSync(propViva) ? propViva : f.prop, texto: tirado.nota, data: cfg.data || "2026-10-11", atualizarData: Boolean(cfg.atualizar) });
+      const dataFinal = atual.match(/^atualizado_em: (.*)$/m)[1];
+      let r;
+      for (const nota of tirado.notas) {
+        r = sobrepor({ ...base(f), propriedade: fs.existsSync(propViva) ? propViva : f.prop, texto: nota, data: cfg.atualizar ? dataFinal : "2026-10-11", atualizarData: Boolean(cfg.atualizar) });
+      }
       assert.equal(fs.readFileSync(f.alvo, "utf8"), atual);
       assert.ok(["preparada", "validada", "sem-linha"].includes(r.fase), r.fase);
-      assert.equal(r.entrada, 2);
+      assert.equal(r.entrada, 1 + tirado.notas.length);
     } finally { f.limpar(); }
   });
 }

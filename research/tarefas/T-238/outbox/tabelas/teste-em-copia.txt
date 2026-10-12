@@ -1,32 +1,45 @@
-✔ cabecalho: so a insercao muda, corpo verbatim com o mesmo sha256, entrada 2 no log (198.382ms)
-✔ antes-de-secao: texto entra imediatamente antes do titulo exato, resto intacto (204.6499ms)
-✔ atualizar-data muda so a linha atualizado_em do front matter (90.7835ms)
-✔ simular nao escreve nada, nem o alvo nem o log (45.9302ms)
-✔ idempotencia: segunda aplicacao do mesmo bloco e recusada e nada muda (118.0465ms)
-✔ recusa: fase migrada (77.1121ms)
-✔ recusa: log ausente (54.5601ms)
-✔ recusa: alvo com CRLF (68.687ms)
-✔ recusa: sem data no texto (17.7544ms)
-✔ recusa: texto com regua --- (36.5846ms)
-✔ recusa: motivo curto (17.3712ms)
-✔ recusa: sem papel (14.9442ms)
-✔ recusa: local invalido (18.6482ms)
-✔ recusa: secao ausente (22.8517ms)
-✔ recusa: secao duplicada (44.8873ms)
-✔ recusa: cabecalho sem bloco de preparacao (45.1901ms)
-✔ recusa: data invalida (21.1724ms)
-✔ recusa: caminho em fontes-legadas/ (17.8149ms)
-✔ falha ao gravar o log restaura o alvo ao original (26.2795ms)
-✔ caso real T-228 A3: ida-e-volta reproduz a edicao manual byte a byte (141.1111ms)
-✔ caso real T-228 A5: ida-e-volta reproduz a edicao manual byte a byte (79.0652ms)
-✔ caso real T-227 psq: ida-e-volta reproduz a edicao manual byte a byte (117.0487ms)
-✔ caso real T-227 C-020: ida-e-volta (antes-de-secao + atualizar-data) reproduz a edicao manual (166.5184ms)
-ℹ tests 23
+✔ cabecalho: so a insercao muda, corpo verbatim com o mesmo sha256, entrada 2 no log (12.6684ms)
+✔ antes-de-secao: texto entra imediatamente antes do titulo exato, resto intacto (12.2717ms)
+✔ atualizar-data muda so a linha atualizado_em do front matter (10.5079ms)
+✔ simular nao escreve nada, nem o alvo nem o log (9.2475ms)
+✔ idempotencia: segunda aplicacao do mesmo bloco e recusada e nada muda (9.0839ms)
+✔ recusa: fase migrada (8.6033ms)
+✔ recusa: log ausente (4.7274ms)
+✔ recusa: alvo com CRLF (7.0075ms)
+✔ recusa: sem data no texto (7.37ms)
+✔ recusa: texto com regua --- (7.2705ms)
+✔ recusa: motivo curto (5.665ms)
+✔ recusa: sem papel (6.1105ms)
+✔ recusa: local invalido (7.6408ms)
+✔ recusa: secao ausente (7.1735ms)
+✔ recusa: secao duplicada (7.3059ms)
+✔ recusa: cabecalho sem bloco de preparacao (7.5487ms)
+✔ recusa: data invalida (5.3787ms)
+✔ recusa: caminho em fontes-legadas/ (5.0876ms)
+✔ recusa: fontes-legadas/ com caixa trocada (Windows ignora caixa) (5.5596ms)
+✔ recusa: linhagem sem linha em propriedade.md (sem-linha) (6.1143ms)
+✔ recusa: linhagem em fase desconhecida (7.5003ms)
+✔ recusa: alvo UTF-8 invalido (bytes FF FE) (6.298ms)
+✔ allowlist: recusa research/governanca/PAPEIS.md (6.369ms)
+✔ allowlist: recusa research/schemas/documento.schema.md (6.0428ms)
+✔ allowlist: recusa research/taxonomia/estados.md (6.2029ms)
+✔ allowlist: recusa research/tarefas/T-999/tarefa.md (10.4691ms)
+✔ allowlist: recusa research/linhagens/../governanca/PAPEIS.md (5.0394ms)
+✔ allowlist: recusa research/evidencias/brain/C-999/outro.md (8.1686ms)
+✔ allowlist: recusa research/evidencias/outra/C-999/evidencia.md (6.4893ms)
+✔ allowlist: recusa AGENTS.md (5.1084ms)
+✔ BOM e preservado: bytes antes e depois da insercao nao mudam (9.687ms)
+✔ falha ao gravar o log restaura o alvo ao original (10.2078ms)
+✔ caso real T-228 A3: ida-e-volta reproduz a edicao manual byte a byte (169.7963ms)
+✔ caso real T-228 A5: ida-e-volta reproduz a edicao manual byte a byte (9.0884ms)
+✔ caso real T-227 psq: ida-e-volta reproduz a edicao manual byte a byte (41.2927ms)
+✔ caso real T-227 C-020: ida-e-volta (antes-de-secao + atualizar-data) reproduz a edicao manual (53.2243ms)
+ℹ tests 36
 ℹ suites 0
-ℹ pass 23
+ℹ pass 36
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 2152.0546
-# copia em C:\Users\guilh\AppData\Local\Temp\t238-copia-3lR9uW ; exit=0
+ℹ duration_ms 893.9771
+# copia em C:\Users\guilh\AppData\Local\Temp\t238-copia-FAGztA ; exit=0

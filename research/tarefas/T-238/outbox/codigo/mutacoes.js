@@ -18,11 +18,17 @@ const MUTACOES = [
   ["M2 nao grava a entrada no log", "const { numero } = appendHistory(alvoAbs, { motivo, papel, origem, tipo: \"extensao\", data });", "const numero = 0;"],
   ["M3 tipo_mudanca errado no log", "tipo: \"extensao\"", "tipo: \"correcao\""],
   ["M4 aceita fase migrada", "if (fase === \"migrada\") throw", "if (false) throw"],
-  ["M5 nao restaura o alvo se o log falhar", "fs.writeFileSync(alvoAbs, original, \"utf8\");\n    throw falhar(\"LOG_FALHOU\"", "throw falhar(\"LOG_FALHOU\""],
+  ["M5 nao restaura o alvo se o log falhar", "fs.writeFileSync(alvoAbs, Buffer.from(original, \"utf8\"));\n    throw falhar(\"LOG_FALHOU\"", "throw falhar(\"LOG_FALHOU\""],
   ["M6 duplica em vez de recusar bloco repetido", "if (original.includes(bloco)) throw", "if (false) throw"],
   ["M7 simular escreve mesmo assim", "if (opts.simular) return resultado;", ""],
-  ["M8 escreve em fontes-legadas/", "alvoRel.startsWith(\"fontes-legadas/\") ||", ""],
+  ["M8 escreve em fontes-legadas/", "alvoRel.toLowerCase().startsWith(\"fontes-legadas/\") ||", ""],
   ["M9 reescreve o corpo (apara espaco final do alvo)", "let novo = original.slice(0, pos) + bloco + original.slice(pos);", "let novo = (original.slice(0, pos) + bloco + original.slice(pos)).replace(/\n+$/, \"\n\");"],
+  ["M10 sem allowlist (norma recebe overlay)", "if (!regra) throw", "if (false) throw"],
+  ["M11 sem-linha prossegue em linhagem", "(fase === \"sem-linha\" && regra.exigeLinha)", "false"],
+  ["M12 guarda de fontes-legadas distingue caixa", "alvoRel.toLowerCase().startsWith", "alvoRel.startsWith"],
+  ["M13 decodificacao tolerante (U+FFFD)", "fatal: true", "fatal: false"],
+  ["M14 allowlist aceita qualquer .md de research/", "rx: /^research\\/linhagens\\/(?:[^/]+\\/)+[^/]+\\.md$/", "rx: /^research\\/.+\\.md$/"],
+  ["M15 aceita fase fora de preparada/validada", "if (fase !== \"sem-linha\" && !FASES_OK.has(fase)) throw", "if (false) throw"],
 ];
 
 function main() {

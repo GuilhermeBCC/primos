@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aberta
+estado: encerrada
 origem: T-228
 criado_em: 2026-10-10
-atualizado_em: 2026-10-10
+atualizado_em: 2026-10-12
 ---
 
 # OP-889 — O texto dos 6 objetivos (README do brain) nao tem superficie viva de escrita

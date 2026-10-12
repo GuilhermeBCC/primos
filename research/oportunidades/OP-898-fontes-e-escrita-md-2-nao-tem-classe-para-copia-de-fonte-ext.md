@@ -4,10 +4,10 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: encerrada
 origem: T-231 (proposta 3 do executor cientifico-T231-s1, confirmada por critico-T231-s1)
 criado_em: 2026-10-11
-atualizado_em: 2026-10-11
+atualizado_em: 2026-10-12
 ---
 
 # OP-898 — FONTES-E-ESCRITA.md 2 nao tem classe para copia de fonte externa e validar.js de T-231 passa a reconhecer fontes-tNNN na raiz

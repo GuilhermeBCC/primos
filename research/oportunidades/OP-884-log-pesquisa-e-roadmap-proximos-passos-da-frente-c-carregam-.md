@@ -4,10 +4,10 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: encerrada
 origem: T-227
 criado_em: 2026-10-09
-atualizado_em: 2026-10-09
+atualizado_em: 2026-10-12
 ---
 
 # OP-884 — LOG_PESQUISA e ROADMAP_PROXIMOS_PASSOS da Frente C carregam validado analiticamente e nao tem superficie para nota

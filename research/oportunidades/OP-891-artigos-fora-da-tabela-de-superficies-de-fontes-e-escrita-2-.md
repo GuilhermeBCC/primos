@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aberta
+estado: encerrada
 origem: T-228
 criado_em: 2026-10-10
-atualizado_em: 2026-10-10
+atualizado_em: 2026-10-12
 ---
 
 # OP-891 — artigos/ fora da tabela de superficies de FONTES-E-ESCRITA 2 e sem historico companheiro

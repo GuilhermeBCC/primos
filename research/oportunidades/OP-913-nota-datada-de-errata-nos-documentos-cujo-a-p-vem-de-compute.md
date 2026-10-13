@@ -4,7 +4,7 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: encerrada
 origem: T-239 proposta 4 (RC-T-239)
 criado_em: 2026-10-13
 atualizado_em: 2026-10-13

@@ -27,6 +27,8 @@ atualizado_em: 2026-08-11
 > - **originalidade:** `nao_avaliada`
 > - **modo_sustentacao:** `evidencia_computacional`
 > - **verificação pendente:** rodar/conferir o(s) artefato(s) citado(s) no corpo: m2_ec_logdetrend_v2.cpp
+>
+> **Nota datada — 2026-10-13 (T-248; origem OP-915 e OP-926; base RES-T-239, RES-T-247, RES-T-245 e RC-T-247).** O programa listado em *Arquivos* (`m2_ec_logdetrend_v2.cpp`, ausente de `fontes-legadas/`, recuperado do git por T-247) tem em `compute_ap` a mesma guarda de `m2_ec_fast.cpp` e consome a_p com erro: 1319 de 1609 primos p ≡ 1 (mod 3), 13 ≤ p < 30000, com tabela idêntica primo a primo à de `m2_ec_fast.cpp` (RES-T-247). O efeito numérico nos valores deste documento (R² 1.000000 do ajuste S₂ ~ μ·π(X), θ por método) **não foi medido**. Dado relacionado, de outro programa: T-245 mediu μ = S₂/π com o sucessor `compute_ap_fast_v2` dentro do modelo nulo a 10⁷ e 10⁸ (efeito de v2: três mudanças juntas; 10⁹ não medido, OP-927), enquanto o código original dá μ ≈ 0,126. Se o R² 1.000000 e a "linearidade exata do drift" dependem desse μ constante, é hipótese, não medição, que mudariam com o sucessor. Esta nota não retrata nem confirma nenhuma linha acima ("O detrending linear está CORRETO", "θ_LIN = 0.893 é consistente com GRH" continuam como estão escritas) e não re-julga o argumento teórico do corpo.
 
 ---
 # OP-011 V2: Detrending Avançado — Resultados (17/mai/2026)

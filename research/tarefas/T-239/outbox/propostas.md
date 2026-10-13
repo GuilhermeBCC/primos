@@ -13,11 +13,11 @@ atualizado_em: 2026-10-12
 > confirmado — propor e barato de proposito; admitir e de outro ator.
 
 ### tarefa: re-medir theta_EC e mu de m2_ec_fast e m2_ec_logdetrend com compute_ap_fast_v2 ate 10^8
-- objetivo: compilar copias de `m2_ec_fast.cpp` e de `m2_ec_logdetrend.cpp` com `compute_ap_fast` trocada por `compute_ap_fast_v2` (T-239/outbox/codigo/compute-ap-sucessor.cpp), rodar a 10^8 e medir se `mu` cai por fator maior que 10 e se `theta_lin` muda mais que 0,05 em relacao ao programa original rodado a 10^8 na mesma maquina
+- objetivo: compilar copias de `m2_ec_fast.cpp` e de `m2_ec_logdetrend.cpp` com `compute_ap_fast` trocada por `compute_ap_fast_v2` (T-239/outbox/codigo/compute-ap-sucessor.cpp), rodar a 10^8 e medir se `mu` cai por fator maior que 10 e se `theta_lin` muda mais que o limiar 0,05 [juizo: limiar escolhido pelo executor] em relacao ao programa original rodado a 10^8 na mesma maquina
 - morte: a tarefa falha se `|theta_lin(v2) - theta_lin(original)| < 0,01` E `mu(v2)/mu(original) > 0,5` a 10^8 (o defeito da guarda nao move o drift que os documentos chamam de secular); duas escalas (10^7 e 10^8) antes de pivotar
 - classe: pesquisa
 - papel: agente-cientifico
-- porque: T-239 mediu `mu_orig/mu_suc = 53,2598` ate 10^6 (outbox/tabelas/medicao-ap-30000.txt, linha EFEITO), e o `mu_linear = 0.12652340` publicado em `resultados_m2_ec_logdetrend_2026-05-17.md` e da mesma ordem que `mu_orig = 0.12853071`; a leitura de que o drift e artefato da guarda e HIPOTESE, nao medida a 10^8
+- porque: T-239 mediu `mu_orig/mu_suc = 53,2598` ate 10^6 (outbox/tabelas/medicao-ap-30000.txt, linha EFEITO), e o `mu_linear = 0.12652340` [relato: resultados_m2_ec_logdetrend_2026-05-17.md, tambem T-087/saida_m2_ec_fast.txt] publicado em `resultados_m2_ec_logdetrend_2026-05-17.md` e da mesma ordem que `mu_orig = 0.12853071`; a leitura de que o drift e artefato da guarda e HIPOTESE, nao medida a 10^8
 
 ### tarefa: terceira tentativa de compute_ap sem ambiguidade de candidato (p=13 e p=181)
 - objetivo: uma funcao `compute_ap_fast_v3` que devolva o `a_p` da curva `y^2=x^3+7` igual a forca bruta nos 1609 primos `p = 1 mod 3`, `13 <= p < 30000`, sem contar pontos por forca bruta, resolvendo os dois casos em que a ordem do grupo dos candidatos compartilha divisor com a do grupo verdadeiro (p=13: N=7 contra 21; p=181: N=208 contra 156, mdc 52)
@@ -39,4 +39,4 @@ atualizado_em: 2026-10-12
 
 ### oportunidade: o defeito da guarda foi sinalizado em T-091/T-092 antes de OP-899 e nao encadeou conserto
 - tipo: registro
-- porque: `T-091/outbox/propostas.md` L22 (relato de varredura, `outbox/tabelas/varredura-consumidores.txt`) ja dizia que a regra de pulo de `m2_ec_fast.cpp:122` nunca testa `c[1]` e devolve 0 em 6589 dos 78498 primos `p <= 10^6`, e `T-092/resultado.md` §1 repete o mecanismo; T-087..T-104 (afetados) foram feitos depois sem consumir essa informacao. A medicao de T-239 reproduz a ordem de grandeza (`a_p` original difere do sucessor em 6593 primos ate 10^6, linha EFEITO) mas nao e a mesma contagem (T-091 compara com `compute_ap` de `m2_ec_detrended.cpp`)
+- porque: `T-091/outbox/propostas.md` L22 (relato de varredura, `outbox/tabelas/varredura-consumidores.txt`) ja dizia que a regra de pulo de `m2_ec_fast.cpp:122` nunca testa `c[1]` e devolve 0 em 6589 dos 78498 primos [relato: T-091/outbox/propostas.md L22] `p <= 10^6`, e `T-092/resultado.md` §1 repete o mecanismo; T-087..T-104 (afetados) foram feitos depois sem consumir essa informacao. A medicao de T-239 reproduz a ordem de grandeza (`a_p` original difere do sucessor em 6593 primos ate 10^6, linha EFEITO) mas nao e a mesma contagem (T-091 compara com `compute_ap` de `m2_ec_detrended.cpp`)

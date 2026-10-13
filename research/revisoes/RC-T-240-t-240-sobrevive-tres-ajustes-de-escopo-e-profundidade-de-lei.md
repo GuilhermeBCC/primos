@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-240
 ator: critico-T240-s1
 severidade: menor
-estado: aberta
+estado: resolvida
 origem: revisao critica avulsa
 criado_em: 2026-10-12T20:54:58-03:00
-atualizado_em: 2026-10-12T20:54:58-03:00
+atualizado_em: 2026-10-12T20:59:53-03:00
 ---
 
 # RC-T-240 — T-240 sobrevive; tres ajustes de escopo e profundidade de leitura

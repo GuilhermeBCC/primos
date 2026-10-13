@@ -18,3 +18,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-10-12T20:54:58-03:00 | revisor-critico | revisao critica avulsa | criacao | parecer RC-T-240 criado para T-240 por critico-T240-s1 | 32b8fa5d03db |
 | 2 | 2026-10-12 | revisor-critico | critico-T240-s1 | correcao | corpo do parecer preenchido: tres achados menores, explicacao rival e o que nao caiu | ae2c01242adc |
+| 3 | 2026-10-12T20:59:53-03:00 | revisor-critico | parecer resolvida por critico-T240-s1 | extensao | resultado.md reentregue: marca de profundidade nas frases de ausencia, tres linhas do draft (23,76,190) e ponteiro para OP-877/021a na l.190; verifica-t240.js 0 falhas | 51e8e2e69141 |

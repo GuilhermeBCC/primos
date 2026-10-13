@@ -14,23 +14,23 @@ atualizado_em: 2026-10-12
 
 ## Oportunidade
 
-<!-- uma frase falseável -->
+Reexecutar os dois scripts recuperados do git em K pequenos de B=97 distingue por medida qual formulacao (orquestrador ou solver_bs_multi) corresponde aos tempos do lab, em vez de por constante de codigo.
 
 ## Por que vale
 
-<!-- ganho concreto, e o que se perde ao não fazer -->
+Nenhum log das corridas de K=258 existe (T-241, extrato S1; historico inteiro conferido em RC-T-241): so reexecutar liga 1200 s ou 4 h a uma formulacao por medida. Ganho: desambiguar uma legenda; pode ser recusada sem perda cientifica. Origem: propostas.md 2 de T-241.
 
 ## Custo estimado
 
-<!-- ordem de grandeza, e o que a torna cara -->
+horas de CPU em maquina compartilhada (agente-cientifico.md 5, OP-440); exige ortools.
 
 ## Critério de morte
 
-<!-- obrigatório: a medição que faria a tarefa derivada falhar -->
+Morre se a reexecucao dos dois modelos em K=255 (9 s no lab) e K=256 mostrar tempos de parede da mesma ordem de grandeza nos dois, de modo que o tempo nao distingue os modelos; ou se ortools nao estiver disponivel.
 
 ## Busca de duplicata
 
-<!-- o que foi buscado, e o que foi encontrado -->
+Nao feita por este ator; conferir OP-904 e OP-905 antes de triar.
 
 ## Decisão
 

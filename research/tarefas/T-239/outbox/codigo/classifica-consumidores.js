@@ -39,6 +39,7 @@ const R = [
   [T(["T-129", "T-136", "T-139", "T-141", "T-173", "T-184", "T-200", "T-214", "T-216", "T-218", "T-230"]), "nao-afetado", "varredura-ou-indice", "indices, arvores, varreduras de termo, testes e pedidos que citam o nome do programa/funcao; nenhum a_p"],
   [/^research\/(ferramentas|governanca|migracao)\//, "nao-afetado", "norma-ou-ferramenta", "cita nome de arquivo em comentario, norma ou ledger; nenhum a_p"],
 ];
+function main() {
 const cont = {}; const out = ["caminho;classe;grupo;evidencia"];
 for (const c of caminhos) {
   const r = R.find(([re]) => re.test(c));
@@ -48,3 +49,6 @@ for (const c of caminhos) {
 }
 console.log(out.join("\n"));
 console.error("total=" + caminhos.length + " " + JSON.stringify(cont));
+}
+module.exports = { main };
+if (require.main === module) main();

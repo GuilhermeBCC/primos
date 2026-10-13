@@ -15,6 +15,7 @@ const fs = require("fs"), crypto = require("crypto");
 const git = (a) => { try { return execFileSync("git", a, { encoding: "utf8", maxBuffer: 1 << 28 }); } catch (e) { if (e.status === 1) return ""; throw e; } };
 const TOKENS = ["m2_ec_fast", "m2fast", "compute_ap_fast", "m2_ec_logdetrend", "6433402.87", "resultados_m2_ec"];
 const EXCL = [/^research\/tarefas\/[^/]+\/bundle\//, /^research\/tarefas\/[^/]+\/eventos\//, /\.log\.md$/, /^research\/projecoes\//, /^research\/rodadas\//, /^research\/migracao\/inventario-bruto\//, /^research\/avaliacoes\//, /^research\/testes\//, /^research\/tarefas\/T-239\//];
+function main() {
 const tracked = git(["ls-files"]).split("\n").filter(Boolean);
 console.log("# varredura-consumidores — T-239");
 console.log("motor: " + execFileSync("git", ["--version"], { encoding: "utf8" }).trim() + " ; git grep -n -F (sem -i), HEAD=" + git(["rev-parse", "HEAD"]).trim());
@@ -47,3 +48,6 @@ for (const f of kept.filter((x) => cls(x) !== "OP/RC (parecer/registro, nao prod
 console.log("\n## excluidos por classe (apenas contagem por classe)\n");
 const byc = {}; for (const f of excl) { const k = EXCL.findIndex((r) => r.test(f)); byc[k] = (byc[k] || 0) + 1; }
 for (const [k, v] of Object.entries(byc)) console.log(String(EXCL[k]) + " : " + v);
+}
+module.exports = { main };
+if (require.main === module) main();

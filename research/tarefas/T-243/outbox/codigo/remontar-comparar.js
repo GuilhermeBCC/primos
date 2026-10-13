@@ -40,7 +40,10 @@ function digestDoBundle(bundle) {
   const arquivos = listar(bundle);
   for (const arquivo of arquivos) {
     const rel = path.relative(bundle, arquivo).split(path.sep).join("/");
-    const texto = fs.readFileSync(arquivo, "utf8").replace(UUID, "<uuid>").replace(CARIMBO, "<t>");
+    // `contexto_sha256` (prova-contexto.md) e o digest de um texto que carrega o uuid do bundle: muda a cada
+    // montagem mesmo com a mesma ferramenta (medido: duas montagens de T-100 com a MESMA arvore divergem so nele).
+    // O conteudo de contexto.md, de onde ele vem, entra na comparacao normalizado.
+    const texto = fs.readFileSync(arquivo, "utf8").replace(/^contexto_sha256: .*$/m, "contexto_sha256: <omitido>").replace(UUID, "<uuid>").replace(CARIMBO, "<t>");
     h.update(`${rel}\n${texto}\n`);
   }
   return { digest: h.digest("hex"), arquivos: arquivos.length };

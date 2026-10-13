@@ -138,7 +138,9 @@ node research/tarefas/T-239/outbox/codigo/classifica-consumidores.js > research/
 ```
 `g++ (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r7) 15.2.0`. O `medicao-ap-30000.txt` foi gerado duas vezes com programa identico nas celulas da matriz (a rodada 1, so a guarda, esta em `tabelas/medicao-ap-rodada1-so-guarda.txt`; ela precede o `compute_ap_fast_v2`). Fonte do gerador: bytes brutos de `m2_ec_fast.cpp` `sha256 = 4a367ad3ab25bb4bfd5e8ddf55ed68ff60121aa396b65d912eac54a692d48e7e`; trecho verbatim (LF) `sha256 = 51bcb184b1bf301965eff75c6d514a7c740d7fbb98f30487bf2fa8af6c1b1559` (`tabelas/gera-medicao-ap-saida.txt`).
 
-Pins (sha256 bruto, arquivos sem CRLF): `gera-medicao-ap.js` `1a51803dd7ef4d2b...`, `main-medicao-ap.inc` `827afb0dfc0cac99...`, `compute-ap-sucessor.cpp` `5642275fe52d5c55...`, `classifica-consumidores.js` `a604fe8e386343b4...`, `medicao-ap-30000.txt` `702412f76552b6a5...`, `classificacao-consumidores.csv` `704d50b311a53c3e...`.
+**Errata (2026-10-13):** `varredura-consumidores.js` e `classifica-consumidores.js` foram embrulhados em `main()` com `module.exports`/`require.main` para passar o portao CODIGO_SEM_INTERFACE; a logica e identica. A copia congelada no bundle e a versao anterior (sha256 `a6e07e066b384944...`); a saida `varredura-consumidores.txt` e o registro congelado de HEAD=50618b6c e nao foi regerada (reexecutar hoje difere ao menos na linha de HEAD). `classifica-consumidores.js` reexecutado reproduz o CSV byte a byte (`cmp`).
+
+Pins (sha256 bruto, arquivos sem CRLF; `classifica-consumidores.js` agora `56cd24d882bd14fa...`, `varredura-consumidores.js` `85578c3b4fb31724...`): `gera-medicao-ap.js` `1a51803dd7ef4d2b...`, `main-medicao-ap.inc` `827afb0dfc0cac99...`, `compute-ap-sucessor.cpp` `5642275fe52d5c55...`, `classifica-consumidores.js` `a604fe8e386343b4...`, `medicao-ap-30000.txt` `702412f76552b6a5...`, `classificacao-consumidores.csv` `704d50b311a53c3e...`.
 
 ## 10. A estrutura abstrata se aplica a outra frente?
 

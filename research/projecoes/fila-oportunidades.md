@@ -12,7 +12,7 @@ atualizado_em: 2026-10-13
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 922.
+Total: 925.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -77,15 +77,12 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-897 | `defeito` | aberta | — | T-231 (proposta 1 do executor cientifico-T231-s1, confirmada por critico-T231-s1) | 2026-10-11 | [[research/oportunidades/OP-897-fontes-t225-openai-math-integral-10-textos-integrais-de-pdfs]] |
 | OP-899 | `defeito` | aberta | — | RC-T-235 achado 1 | 2026-10-11 | [[research/oportunidades/OP-899-compute-ap-fast-em-m2-ec-fast-cpp-nunca-testa-c-0-e-erra-a-p]] |
 | OP-900 | `defeito` | aberta | — | T-234 | 2026-10-11 | [[research/oportunidades/OP-900-pt-main-tex-do-artigo-05-enuncia-o-teorema-1-sem-hipotese-e-]] |
-| OP-901 | `defeito` | aberta | — | T-234 | 2026-10-11 | [[research/oportunidades/OP-901-bundle-instrucoes-md-de-t-234-truncado-no-cifrao-da-montagem]] |
 | OP-902 | `defeito` | aberta | — | T-234 | 2026-10-11 | [[research/oportunidades/OP-902-pt-main-tex-do-artigo-05-nao-compila-amsthm-contra-llncs-def]] |
-| OP-908 | `defeito` | aberta | — | Z-098 (T-231, OP-881); zelador-2026-10-12-s1 promoveu por tocar montar-contexto.js, que T-237 pode remontar | 2026-10-12 | [[research/oportunidades/OP-908-montar-contexto-js-a-porta-nascidonorepositorio-l-377-424-ac]] |
 | OP-910 | `pesquisa` | aberta | — | T-240 / RC-T-240 (proposta 2 confirmada) | 2026-10-12 | [[research/oportunidades/OP-910-hajdu-saradha-2012-atribui-h-r-r-2-log-r-ao-artigo-de-iwanie]] |
 | OP-911 | `defeito` | aberta | — | T-241 (propostas.md 1; RC-T-241) | 2026-10-12 | [[research/oportunidades/OP-911-hagedorn-tabela-1-citada-por-linha-86-em-op-905-e-res-t-236-]] |
 | OP-912 | `pesquisa` | aberta | — | T-241 (propostas.md 2; RC-T-241) | 2026-10-12 | [[research/oportunidades/OP-912-reexecutar-orquestrador-transicao-fase-e-solver-bs-multi-em-]] |
 | OP-913 | `registro` | aberta | — | T-239 proposta 4 (RC-T-239) | 2026-10-13 | [[research/oportunidades/OP-913-nota-datada-de-errata-nos-documentos-cujo-a-p-vem-de-compute]] |
 | OP-914 | `registro` | aberta | — | T-239 proposta 5 (RC-T-239) | 2026-10-13 | [[research/oportunidades/OP-914-o-defeito-da-guarda-foi-sinalizado-em-t-091-e-t-092-mu-53x-6]] |
-| OP-915 | `registro` | aberta | — | RC-T-239 achado A2 | 2026-10-13 | [[research/oportunidades/OP-915-m2-ec-psie-cpp-133-tem-a-mesma-guarda-c-0-de-m2-ec-fast-cpp-]] |
 | OP-916 | `defeito` | aberta | — | T-242 | 2026-10-13 | [[research/oportunidades/OP-916-campos-tarefa-id-e-ator-do-sidecar-fontes-tnnn-nao-estao-na-]] |
 | OP-917 | `pesquisa` | aberta | — | T-242 | 2026-10-13 | [[research/oportunidades/OP-917-guardas-de-pino-e-sidecar-nao-detectam-falsificacao-de-histo]] |
 | OP-918 | `defeito` | aberta | — | T-242 | 2026-10-13 | [[research/oportunidades/OP-918-guardas-de-superficie-t-242-ligar-a-validar-js-ou-transicao-]] |
@@ -94,6 +91,9 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-922 | `defeito` | aberta | — | T-243 | 2026-10-13 | [[research/oportunidades/OP-922-montar-contexto-js-t-243-linha-dentro-de-instrucoes-ainda-en]] |
 | OP-923 | `defeito` | aberta | — | T-243 | 2026-10-13 | [[research/oportunidades/OP-923-fontes-t225-openai-math-integral-layout-txt-alvo-sha256-dos-]] |
 | OP-924 | `registro` | aberta | — | T-247 | 2026-10-13 | [[research/oportunidades/OP-924-t-247-proveniencia-dos-fontes-psie-logdetrend-v2-anterior-ao]] |
+| OP-925 | `pesquisa` | aberta | — | RC-T-245 / T-245 outbox/resultado.md | 2026-10-13 | [[research/oportunidades/OP-925-ablacao-formal-da-guarda-c-0-isolada-de-cornacchia-v2-e-mult]] |
+| OP-926 | `registro` | aberta | — | RC-T-245 / T-245 | 2026-10-13 | [[research/oportunidades/OP-926-consumidores-do-mu-0-12652340-a-10-9-para-a-errata-t-248-lis]] |
+| OP-927 | `pesquisa` | aberta | — | RC-T-245 / T-245 | 2026-10-13 | [[research/oportunidades/OP-927-re-medir-mu-com-a-guarda-corrigida-a-10-9-a-escala-em-que-o-]] |
 
 ## Aceitas
 
@@ -959,11 +959,14 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-895 | `registro` | encerrada | — | T-229 proposta 3, confirmada por critico-T229-s1 | 2026-10-10 | [[research/oportunidades/OP-895-anotar-em-f-03-c-081-que-condicional-a-openai-math-003a-cor-]] |
 | OP-896 | `defeito` | encerrada | — | RC-T-230 | 2026-10-10 | [[research/oportunidades/OP-896-candidato-de-t-230-op-880-faz-termo-sem-comparador-perder-hi]] |
 | OP-898 | `registro` | encerrada | — | T-231 (proposta 3 do executor cientifico-T231-s1, confirmada por critico-T231-s1) | 2026-10-11 | [[research/oportunidades/OP-898-fontes-e-escrita-md-2-nao-tem-classe-para-copia-de-fonte-ext]] |
+| OP-901 | `defeito` | encerrada | — | T-234 | 2026-10-11 | [[research/oportunidades/OP-901-bundle-instrucoes-md-de-t-234-truncado-no-cifrao-da-montagem]] |
 | OP-903 | `pesquisa` | encerrada | — | T-232 / RC-T-232 proposta 1 | 2026-10-11 | [[research/oportunidades/OP-903-vao-de-literatura-corpo-de-iwaniec-1978-e-1971-nunca-lido-at]] |
 | OP-904 | `defeito` | encerrada | — | T-232 / RC-T-232 proposta 2 | 2026-10-11 | [[research/oportunidades/OP-904-draft-da-frente-c-diz-timeout-de-1200-s-em-k-258-e-o-texto-d]] |
 | OP-905 | `registro` | encerrada | — | T-236 | 2026-10-12 | [[research/oportunidades/OP-905-hagedorn-2009-lido-no-corpo-fecha-o-vao-de-prioridade-de-h-2]] |
 | OP-906 | `defeito` | encerrada | — | T-238 | 2026-10-12 | [[research/oportunidades/OP-906-sobrepor-nota-js-t-238-sem-linha-deve-ser-fail-closed-com-al]] |
 | OP-907 | `defeito` | encerrada | — | T-237 (critico-T237-s1) | 2026-10-12 | [[research/oportunidades/OP-907-norma-de-fontes-tnnn-t-237-sem-guarda-de-codigo-para-criador]] |
+| OP-908 | `defeito` | encerrada | — | Z-098 (T-231, OP-881); zelador-2026-10-12-s1 promoveu por tocar montar-contexto.js, que T-237 pode remontar | 2026-10-12 | [[research/oportunidades/OP-908-montar-contexto-js-a-porta-nascidonorepositorio-l-377-424-ac]] |
 | OP-909 | `defeito` | encerrada | — | T-237 reentrega (critico-T237-s1) | 2026-10-12 | [[research/oportunidades/OP-909-objetivos-md-sem-guarda-do-bloco-do-dono-e-notas-de-artigos-]] |
+| OP-915 | `registro` | encerrada | — | RC-T-239 achado A2 | 2026-10-13 | [[research/oportunidades/OP-915-m2-ec-psie-cpp-133-tem-a-mesma-guarda-c-0-de-m2-ec-fast-cpp-]] |
 | OP-919 | `defeito` | encerrada | — | RC-T-239 achado A4 | 2026-10-13 | [[research/oportunidades/OP-919-criterio-de-morte-de-t-245-usa-mu-v2-mu-original-com-denomin]] |
 

@@ -9,13 +9,16 @@ tarefa_id: T-245
 gerado_por: agente-cientifico
 ---
 
-# RES-T-245 — a 10^7 e 10^8, mu(v2) fica dentro do nulo; o criterio de morte NAO dispara
+# RES-T-245 — com v2, mu fica dentro do nulo a 10^7 e 10^8 (10^7 ja tinha precedente em T-213); o criterio de morte NAO dispara
 
 ## 0. Estado e rigor
 
-- **Estado de execucao: `passou`** (controles ok, 40 replicas, ambas as escalas). Rigor R2. `passou` nao prova a hipotese: a hipotese ("o drift publicado e efeito da guarda -c[0]", OP-899) **sobrevive ao teste**; nao fica provada.
+- **Estado de execucao: `passou`** (controles ok, 40 replicas, ambas as escalas). Rigor R2. `passou` nao prova a hipotese: a hipotese ("o drift publicado e efeito da guarda -c[0]", OP-899) **sobrevive ao teste**; nao fica provada. A comparacao aqui e **v2 inteiro** (guarda corrigida + cornacchia_v2 + multiponto, `compute-ap-sucessor.cpp`) contra o original: o resultado e "efeito de v2", nao "efeito da guarda" isolado; a ablacao so-da-guarda em escala fica para OP-925.
 - Criterio de morte (front matter da tarefa, OP-919): exige mu(v2) > p95 do nulo a 10^7 E a 10^8, E |theta_lin(v2) - theta_lin(orig)| < 0,05. A primeira perna e falsa nas duas escalas, logo **nao dispara**.
 - Pre-registro: `tabelas/preregistro.txt`, sha256 (LF) = `e652d6680b1d92249ded1ebae18c78c567c3c93ca44e3ac54aa1d98ea7bf9304` (comando: `tr -d '\r' < preregistro.txt | sha256sum`, calculado ANTES de qualquer corrida; arquivo nao alterado depois).
+- **Precedentes internos (RC-T-245 A1; integrador, evento 000019).** [relato: parecer RC-T-245 e evento 000019; os arquivos NAO estao no bundle de T-245 e nao foram lidos por este ator -- lacuna registrada] (a) `research/tarefas/T-213/outbox/tabelas/diff_10e7.txt` l.17-18: mu_oraculo=-0.00074188 e mu_fast-mu_oraculo=+0.12644050 a 10^7. Esta medicao a 10^7 de v2 (mu=-0,00074189) coincide com esse valor a 1e-8 e **nao e novidade**: e reproducao. (b) `research/tarefas/T-239/outbox/tabelas/medicao-ap-rodada1-so-guarda.txt`: ablacao so-da-guarda a 10^6, que separa a guarda do restante de v2 naquela escala; nada equivalente foi feito a 10^7/10^8. **Contribuicao nova de T-245:** a escala 10^8, o nulo de 40 replicas com sigma/min/max/p95 nas duas escalas, e a comparacao de theta.
+- **Predicao de theta falhou (A3).** O pre-registro (`preregistro.txt` l.4) predisse |theta_lin(v2)-theta_lin(orig)| > 0,05. As quatro diferencas medidas (§4) sao 0,0498 e 0,0310 (theta_lin, 10^7 e 10^8) e 0,0485 e 0,0336 (theta_det): todas <= 0,05, **a predicao falhou nas quatro**. Isso nao e o criterio de morte (cuja perna de theta e < 0,05) mas e predicao pre-registrada refutada.
+- **Comparacao com o mu publicado (A5).** v2 **nao foi medido a 10^9** (OP-927). O mu publicado 0,12652340 e a 10^9; comparar com mu(orig) a 10^7/10^8 (0,12569862; 0,12655748) e so de ordem de grandeza, nao de igualdade.
 - Adotei do ator anterior `gera-copias.js`, `nulo-main.inc`, `oraculo-main.inc` (nunca rodados por ele). Unica alteracao: `nulo-main.inc` ganhou `static const i64 MAX_P=MAXP_VAL;` em escopo de arquivo (o original declara MAX_P local a main; sem isso nao compilava). O controle positivo (seed 0) valida o driver.
 
 ## 1. Montagem (etapa 0, ator s2)
@@ -57,7 +60,7 @@ Nulo (40 replicas, sinais sorteados, |a_p| de v2 preservado):
 Criterio de morte:
 - Perna 1 (mu(v2) > p95 do nulo): 10^7: -0,00074189 < 0,00227564 (falsa); 10^8: 0,00013127 < 0,000834463 (falsa). Tambem |mu(v2)| < p95 de |mu| nulo (mesmos p95, pois todos os p95 acima sao de |mu|=mu).
 - Perna 2 (|theta_lin(v2) - theta_lin(orig)| < 0,05): 10^7: |1,0165-0,9667| = 0,0498 (verdadeira por 0,0002; theta impresso a 4 casas); 10^8: 0,0310 (verdadeira). Para theta_det: 0,0485 e 0,0336.
-- A morte exigia a conjuncao; perna 1 falsa => **nao dispara**. Leitura: a queda de mu com v2 e do tamanho do ruido do nulo; mu(orig) ~0,126 fica a ~100+ sigma do nulo. Isto e coerente com a hipotese da guarda, nao a prova (outras causas de vies que v2 tambem remova nao sao distinguidas aqui).
+- A morte exigia a conjuncao; perna 1 falsa => **nao dispara**. Leitura (efeito de v2, nao da guarda isolada): a queda de mu com v2 e do tamanho do ruido do nulo; mu(orig) ~0,126 fica a ~100+ sigma do nulo. Isto e coerente com a hipotese da guarda, nao a prova (outras causas de vies que v2 tambem remova nao sao distinguidas aqui).
 - Observacao: theta NAO discrimina: o desvio-padrao do theta no nulo (0,13 a 10^7, 0,07 a 10^8) e maior que as diferencas original-v2 (0,03-0,05). Theta e funcao pouco informativa nessa faixa; a diferenca de theta nao e evidencia de nada.
 
 ## 5. Tempo e carga (OP-440; informativo, nao e criterio)

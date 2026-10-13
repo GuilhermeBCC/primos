@@ -18,3 +18,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-10-13T18:26:01-03:00 | revisor-critico | revisao critica avulsa | criacao | parecer RC-T-248 criado para T-248 por critico-T248-s1 | 9572ce7a2ce4 |
 | 2 | 2026-10-13 | revisor-critico | RC-T-248 | correcao | corpo do parecer escrito: reproducao de 10^7, criterio em theta pre-registrado, simulacao dos overlays, tres menores | 2ec3261e71a3 |
+| 3 | 2026-10-13 | revisor-critico | RC-T-248 | correcao | reentrega conferida: nota 1 e nota de logdetrend corrigidas; resultado.md l.52 mantem 'nao e medida de nada' sem marca de juizo; parecer continua aberto | 2ec3261e71a3 |

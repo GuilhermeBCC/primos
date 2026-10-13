@@ -71,6 +71,29 @@ $n$ & $B$ & $K_{crit}$ (solver) & $j(P_n\#)$ (OEIS) & Status at $K_{crit}+1$ & M
 \caption{Cross-validation of $K_{crit}$ against Jacobsthal's function (OEIS A048670). $^*$For $B=97$, the solver timed out at 1200s for $K=258$ rather than proving UNSAT; the value $j(97\#) = 258$ is cited from the OEIS and not independently confirmed by our solver.}
 \label{tab:validation}
 \end{table}
+% --- nota datada T-241 / OP-904 (2026-10-12); acrescimo, nada acima foi alterado ---
+\noindent\emph{Dated note (2026-10-12; T-241, from OP-904). Internal project note, not author text.}
+The caption of Table~\ref{tab:validation} says the solver timed out at 1200~s for $K=258$. The lab texts say
+4~h: Bacias CRT, Experiment~10 (line 605 of the source); \texttt{RESUMO.md} of this same folder (line 24); and the
+Frente~G article (Experiment~9, $K=258$ and $K=260$ ``$>$4~h''; Bacias ``Experiment~10'' and the article's
+``Experiment~9'' are the same experiment). Reading the project records
+[\texttt{research/tarefas/T-241/outbox/codigo/verifica-t241.js}, sections C--E; code recovered with
+\texttt{git show 4dcad5c4}]: (i) the 1200~s is \emph{inferred} to be \texttt{timeout\_sec=1200} (line 97) of
+\texttt{orquestrador\_transicao\_fase.py}, the Frente~C script that records status, wall time and branches (the method
+paragraph, line 48, describes those three); it stops at the first TIMEOUT, its model uses integer phase variables
+with \texttt{OnlyEnforceIf} and does not fix $\phi_2$. (ii) The 4~h is reported for the lab experiment, whose model
+(8 threads, one-hot Boolean variables, $\phi_2$ fixed to $0$) is described only in the Frente~G article (line 271);
+it is \emph{inferred} to resemble \texttt{solver\_bs\_multi.py} by formulation, not by use, since that script targets
+$B=101..109$ with 300~s; no surviving script carries 4~h. (iii) Rival explanation, not excluded: the caption took
+1200~s from the orquestrador constant for a $K=258$ that actually came from the 4~h run; \texttt{RESUMO.md} line 24
+of the same folder says 4~h. So the two limits seem to belong to two different CP-SAT models, but which of them
+produced the $K=258$ TIMEOUT of this table is \emph{not recorded} anywhere found: no log, CSV or output of either run
+exists in the git tree of commit \texttt{4dcad5c4} (0 candidate paths; the reviewer reports the same over the whole git
+history); the attribution rests on a code constant and on text, not on a run record. The Frente~C texts also
+disagree with each other (this caption: 1200~s; \texttt{RESUMO.md} line 24: 4~h). Suggested for the author to decide
+(not applied): state in the caption the limit and the model of the run actually reported, or cite both runs.
+\par
+% --- fim da nota datada T-241 ---
 
 \subsection{Quadratic Scaling}
 The ratio $K_{crit}/n^2$ is bounded and decreasing from 0.583 to 0.411 over the range $n = 6$ to $n = 25$ (Figure~\ref{fig:quadratic}), confirming the quadratic upper bound $K_{crit}(n) = O(n^2)$ consistent with Iwaniec's theorem \cite{Iwaniec78}. The ratio has not stabilized to a constant; it continues to decay slowly, consistent with a refined asymptotic $j(P_n\#) \sim c \cdot n^2 / g(n)$ where $g(n)$ grows slowly (conjecturally logarithmically). Determining the precise form of $g(n)$ remains an open problem.

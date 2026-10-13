@@ -4,10 +4,10 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: encerrada
 origem: T-236
 criado_em: 2026-10-12
-atualizado_em: 2026-10-12
+atualizado_em: 2026-10-13
 ---
 
 # OP-905 — Hagedorn 2009 lido no corpo fecha o vao de prioridade de h(25) que T-226 declarou aberto

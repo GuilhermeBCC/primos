@@ -12,7 +12,7 @@ atualizado_em: 2026-10-13
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 916.
+Total: 917.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -79,11 +79,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-900 | `defeito` | aberta | — | T-234 | 2026-10-11 | [[research/oportunidades/OP-900-pt-main-tex-do-artigo-05-enuncia-o-teorema-1-sem-hipotese-e-]] |
 | OP-901 | `defeito` | aberta | — | T-234 | 2026-10-11 | [[research/oportunidades/OP-901-bundle-instrucoes-md-de-t-234-truncado-no-cifrao-da-montagem]] |
 | OP-902 | `defeito` | aberta | — | T-234 | 2026-10-11 | [[research/oportunidades/OP-902-pt-main-tex-do-artigo-05-nao-compila-amsthm-contra-llncs-def]] |
-| OP-904 | `defeito` | aberta | — | T-232 / RC-T-232 proposta 2 | 2026-10-11 | [[research/oportunidades/OP-904-draft-da-frente-c-diz-timeout-de-1200-s-em-k-258-e-o-texto-d]] |
-| OP-905 | `registro` | aberta | — | T-236 | 2026-10-12 | [[research/oportunidades/OP-905-hagedorn-2009-lido-no-corpo-fecha-o-vao-de-prioridade-de-h-2]] |
-| OP-907 | `defeito` | aberta | — | T-237 (critico-T237-s1) | 2026-10-12 | [[research/oportunidades/OP-907-norma-de-fontes-tnnn-t-237-sem-guarda-de-codigo-para-criador]] |
 | OP-908 | `defeito` | aberta | — | Z-098 (T-231, OP-881); zelador-2026-10-12-s1 promoveu por tocar montar-contexto.js, que T-237 pode remontar | 2026-10-12 | [[research/oportunidades/OP-908-montar-contexto-js-a-porta-nascidonorepositorio-l-377-424-ac]] |
-| OP-909 | `defeito` | aberta | — | T-237 reentrega (critico-T237-s1) | 2026-10-12 | [[research/oportunidades/OP-909-objetivos-md-sem-guarda-do-bloco-do-dono-e-notas-de-artigos-]] |
 | OP-910 | `pesquisa` | aberta | — | T-240 / RC-T-240 (proposta 2 confirmada) | 2026-10-12 | [[research/oportunidades/OP-910-hajdu-saradha-2012-atribui-h-r-r-2-log-r-ao-artigo-de-iwanie]] |
 | OP-911 | `defeito` | aberta | — | T-241 (propostas.md 1; RC-T-241) | 2026-10-12 | [[research/oportunidades/OP-911-hagedorn-tabela-1-citada-por-linha-86-em-op-905-e-res-t-236-]] |
 | OP-912 | `pesquisa` | aberta | — | T-241 (propostas.md 2; RC-T-241) | 2026-10-12 | [[research/oportunidades/OP-912-reexecutar-orquestrador-transicao-fase-e-solver-bs-multi-em-]] |
@@ -93,6 +89,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-916 | `defeito` | aberta | — | T-242 | 2026-10-13 | [[research/oportunidades/OP-916-campos-tarefa-id-e-ator-do-sidecar-fontes-tnnn-nao-estao-na-]] |
 | OP-917 | `pesquisa` | aberta | — | T-242 | 2026-10-13 | [[research/oportunidades/OP-917-guardas-de-pino-e-sidecar-nao-detectam-falsificacao-de-histo]] |
 | OP-918 | `defeito` | aberta | — | T-242 | 2026-10-13 | [[research/oportunidades/OP-918-guardas-de-superficie-t-242-ligar-a-validar-js-ou-transicao-]] |
+| OP-919 | `defeito` | aberta | — | RC-T-239 achado A4 | 2026-10-13 | [[research/oportunidades/OP-919-criterio-de-morte-de-t-245-usa-mu-v2-mu-original-com-denomin]] |
 
 ## Aceitas
 
@@ -959,5 +956,9 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-896 | `defeito` | encerrada | — | RC-T-230 | 2026-10-10 | [[research/oportunidades/OP-896-candidato-de-t-230-op-880-faz-termo-sem-comparador-perder-hi]] |
 | OP-898 | `registro` | encerrada | — | T-231 (proposta 3 do executor cientifico-T231-s1, confirmada por critico-T231-s1) | 2026-10-11 | [[research/oportunidades/OP-898-fontes-e-escrita-md-2-nao-tem-classe-para-copia-de-fonte-ext]] |
 | OP-903 | `pesquisa` | encerrada | — | T-232 / RC-T-232 proposta 1 | 2026-10-11 | [[research/oportunidades/OP-903-vao-de-literatura-corpo-de-iwaniec-1978-e-1971-nunca-lido-at]] |
+| OP-904 | `defeito` | encerrada | — | T-232 / RC-T-232 proposta 2 | 2026-10-11 | [[research/oportunidades/OP-904-draft-da-frente-c-diz-timeout-de-1200-s-em-k-258-e-o-texto-d]] |
+| OP-905 | `registro` | encerrada | — | T-236 | 2026-10-12 | [[research/oportunidades/OP-905-hagedorn-2009-lido-no-corpo-fecha-o-vao-de-prioridade-de-h-2]] |
 | OP-906 | `defeito` | encerrada | — | T-238 | 2026-10-12 | [[research/oportunidades/OP-906-sobrepor-nota-js-t-238-sem-linha-deve-ser-fail-closed-com-al]] |
+| OP-907 | `defeito` | encerrada | — | T-237 (critico-T237-s1) | 2026-10-12 | [[research/oportunidades/OP-907-norma-de-fontes-tnnn-t-237-sem-guarda-de-codigo-para-criador]] |
+| OP-909 | `defeito` | encerrada | — | T-237 reentrega (critico-T237-s1) | 2026-10-12 | [[research/oportunidades/OP-909-objetivos-md-sem-guarda-do-bloco-do-dono-e-notas-de-artigos-]] |
 

@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aberta
+estado: encerrada
 origem: T-237 reentrega (critico-T237-s1)
 criado_em: 2026-10-12
-atualizado_em: 2026-10-12
+atualizado_em: 2026-10-13
 ---
 
 # OP-909 — OBJETIVOS.md sem guarda do bloco do dono e notas de artigos/ de T-228/T-233/T-234 sem .log.md

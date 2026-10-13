@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-242
-estado_operacional: em_conformidade
+estado_operacional: concluida
 papel: agente-cientifico
 classe: plataforma
 prioridade: 1
 criterio_de_morte: a tarefa falha se algum dos controles plantados (bloco do dono alterado sem historico, copia fontes-tNNN divergente, nota em artigos/ sem historico) nao fizer npm run research:preflight falhar, ou se algum teste existente passar a falhar (fonte: saida dos testes da outbox)
 criado_em: 2026-10-12T19:33:30.408Z
-atualizado_em: 2026-10-13T15:46:41.261Z
+atualizado_em: 2026-10-13T15:50:29.621Z
 ---
 
 # T-242 — OP-907, OP-909: guardas de codigo para a norma de T-237 (fontes-tNNN, bloco do dono em OBJETIVOS.md, notas em artigos/)

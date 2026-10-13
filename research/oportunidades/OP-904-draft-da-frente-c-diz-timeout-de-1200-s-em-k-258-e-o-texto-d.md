@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-232 / RC-T-232 proposta 2
 criado_em: 2026-10-11
-atualizado_em: 2026-10-11
+atualizado_em: 2026-10-13
 ---
 
 # OP-904 — Draft da Frente C diz TIMEOUT de 1200 s em K=258 e o texto do lab diz 4 h; nenhum dos dois nomeia a corrida

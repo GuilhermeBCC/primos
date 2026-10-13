@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aberta
+estado: encerrada
 origem: T-237 (critico-T237-s1)
 criado_em: 2026-10-12
-atualizado_em: 2026-10-12
+atualizado_em: 2026-10-13
 ---
 
 # OP-907 — Norma de fontes-tNNN (T-237) sem guarda de codigo para criador, verbatim e licenca; artigos/ sem guarda

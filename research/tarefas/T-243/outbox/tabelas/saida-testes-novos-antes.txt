@@ -1,0 +1,116 @@
+✔ OP-901 controle: instrucoes com cifrao, crase, barras, pipe, Unicode e '---' chegam byte a byte ao bundle (108.4794ms)
+✔ OP-901 controle: plan -> build com instrucao da TAREFA contendo cifrao preserva o texto (3643.7873ms)
+✖ OP-901 plantado: manifesto corrompido por String.replace com '$`' falha fechado e nada e montado (76.5801ms)
+✖ OP-901 plantado: o apostrofo '$' + aspa simples duplica o resto do arquivo e tambem e recusado (67.9452ms)
+✖ OP-901 caso real: o manifesto de T-234 (segunda secao Instrucoes) nao monta mais instrucoes cortadas (69.4608ms)
+✖ OP-908 plantado: copia em fontes-tNNN/ sem cabecalho e recusada (md, txt e js) (97.8195ms)
+✖ OP-908 plantado: sidecar com alvo_sha256 errado, sem alvo ou orfao e recusado (84.7083ms)
+✖ OP-908 plantado: raiz fontes-* fora do padrao da norma (maiuscula, outro nome) e recusada mesmo com cabecalho (75.8336ms)
+✔ OP-908 controle: copia com sidecar valido, front matter proprio, research-meta completo ou o proprio sidecar entra (290.7218ms)
+✔ OP-908 controle: nascido no repositorio sem cabecalho (AGENTS.md, package.json, test/run.js, artigos/) continua entrando (299.9494ms)
+✔ OP-908 caso real: todo arquivo de fontes-t225/ (as copias que entraram sem cabecalho em T-225) continua aceito (8557.9002ms)
+ℹ fontes-t225/: 159 arquivos, 159 conferidos, 0 fora por digest de sidecar divergente do checkout
+ℹ tests 11
+ℹ suites 0
+ℹ pass 5
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13546.0554
+
+✖ failing tests:
+
+test at research\testes\montar-contexto.test.js:123:3
+✖ OP-901 plantado: manifesto corrompido por String.replace com '$`' falha fechado e nada e montado (76.5801ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\t243\base\research\testes\montar-contexto.test.js:129:12)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at research\testes\montar-contexto.test.js:133:3
+✖ OP-901 plantado: o apostrofo '$' + aspa simples duplica o resto do arquivo e tambem e recusado (67.9452ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\t243\base\research\testes\montar-contexto.test.js:137:12)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at research\testes\montar-contexto.test.js:141:3
+✖ OP-901 caso real: o manifesto de T-234 (segunda secao Instrucoes) nao monta mais instrucoes cortadas (69.4608ms)
+  AssertionError [ERR_ASSERTION]: The validation function is expected to return "true". Received false
+  
+  Caught error:
+  
+  Error: Tarefa/papel divergem do manifesto.
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\t243\base\research\testes\montar-contexto.test.js:147:12)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: Tarefa/papel divergem do manifesto.
+        at bundleError (C:\Users\guilh\AppData\Local\Temp\t243\base\research\ferramentas\montar-contexto.js:44:53)
+        at mountContext (C:\Users\guilh\AppData\Local\Temp\t243\base\research\ferramentas\montar-contexto.js:932:95)
+        at Object.montar (C:\Users\guilh\AppData\Local\Temp\t243\base\research\testes\montar-contexto.test.js:90:37)
+        at C:\Users\guilh\AppData\Local\Temp\t243\base\research\testes\montar-contexto.test.js:147:27
+        at getActual (node:assert:580:5)
+        at strict.throws (node:assert:728:24)
+        at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\t243\base\research\testes\montar-contexto.test.js:147:12)
+        at async Test.run (node:internal/test_runner/test:1404:7)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:969:7),
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at research\testes\montar-contexto.test.js:170:3
+✖ OP-908 plantado: copia em fontes-tNNN/ sem cabecalho e recusada (md, txt e js) (97.8195ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception: fontes-t999/nu.md
+      at recusada (C:\Users\guilh\AppData\Local\Temp\t243\base\research\testes\montar-contexto.test.js:160:12)
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\t243\base\research\testes\montar-contexto.test.js:176:117)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at research\testes\montar-contexto.test.js:179:3
+✖ OP-908 plantado: sidecar com alvo_sha256 errado, sem alvo ou orfao e recusado (84.7083ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception: fontes-t999/a.txt
+      at recusada (C:\Users\guilh\AppData\Local\Temp\t243\base\research\testes\montar-contexto.test.js:160:12)
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\t243\base\research\testes\montar-contexto.test.js:183:5)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at research\testes\montar-contexto.test.js:191:3
+✖ OP-908 plantado: raiz fontes-* fora do padrao da norma (maiuscula, outro nome) e recusada mesmo com cabecalho (75.8336ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception: fontes-T998/x.md
+      at recusada (C:\Users\guilh\AppData\Local\Temp\t243\base\research\testes\montar-contexto.test.js:160:12)
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\t243\base\research\testes\montar-contexto.test.js:196:5)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }

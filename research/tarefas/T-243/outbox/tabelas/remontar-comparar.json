@@ -1,0 +1,624 @@
+{
+ "resumo": {
+  "manifestos": 40,
+  "iguais": 36,
+  "ok_nos_dois_e_iguais": 24,
+  "erro_nos_dois_e_igual": 12,
+  "diferentes": [
+   {
+    "tarefa": "T-230",
+    "a": {
+     "estado": "ok",
+     "digest": "89bcd5f6e0c6c1c38b93de87f5448c29736ce9c2a7520ff194271853296778c0",
+     "arquivos": 61
+    },
+    "b": {
+     "estado": "ok",
+     "digest": "4cb18bb4538f9e326d3f0b31822f79bacc696d64f43e9884866630dba4907852",
+     "arquivos": 61
+    }
+   },
+   {
+    "tarefa": "T-231",
+    "a": {
+     "estado": "ok",
+     "digest": "f13d7dde2829a96cc146b25179f877ef09b240bd8e65b4970ef745d48e3db619",
+     "arquivos": 95
+    },
+    "b": {
+     "estado": "ok",
+     "digest": "6ea945b452f6802bb03366e3bba3d92163e221030b825acd005656993744591a",
+     "arquivos": 95
+    }
+   },
+   {
+    "tarefa": "T-234",
+    "a": {
+     "estado": "ok",
+     "digest": "e6769ee8a874b9ee684862d4aa7be7631939407b9ed2814e6e2cf44d8b773ef8",
+     "arquivos": 59
+    },
+    "b": {
+     "estado": "erro",
+     "codigo": "INVALID_MANIFEST",
+     "mensagem": "Manifesto repete a secao '## Instrucoes' (2 vezes): texto colado com padrao especial de String.replace ($ seguido de crase, apostrofo ou &) ou copia duplicada; "
+    }
+   },
+   {
+    "tarefa": "T-238",
+    "a": {
+     "estado": "ok",
+     "digest": "45f376986abcfa833346ed23cd2ff86573c99de83a9147bb9548b474dd1eadf0",
+     "arquivos": 63
+    },
+    "b": {
+     "estado": "ok",
+     "digest": "48b8f9a191f2600df086beb7e0132f4fcdef44a47077998656775657ab4cd9f3",
+     "arquivos": 63
+    }
+   }
+  ]
+ },
+ "linhas": [
+  {
+   "tarefa": "T-008",
+   "igual": true,
+   "a": {
+    "estado": "erro",
+    "codigo": "ENOENT",
+    "mensagem": "ENOENT: no such file or directory, lstat 'C:\\Users\\guilh\\AppData\\Local\\Temp\\t243\\base\\obsidian\\brain\\REGISTRY.md'"
+   },
+   "b": {
+    "estado": "erro",
+    "codigo": "ENOENT",
+    "mensagem": "ENOENT: no such file or directory, lstat 'C:\\Users\\guilh\\AppData\\Local\\Temp\\t243\\cand\\obsidian\\brain\\REGISTRY.md'"
+   }
+  },
+  {
+   "tarefa": "T-015",
+   "igual": true,
+   "a": {
+    "estado": "erro",
+    "codigo": "ENOENT",
+    "mensagem": "ENOENT: no such file or directory, lstat 'C:\\Users\\guilh\\AppData\\Local\\Temp\\t243\\base\\obsidian\\brain\\REGISTRY.md'"
+   },
+   "b": {
+    "estado": "erro",
+    "codigo": "ENOENT",
+    "mensagem": "ENOENT: no such file or directory, lstat 'C:\\Users\\guilh\\AppData\\Local\\Temp\\t243\\cand\\obsidian\\brain\\REGISTRY.md'"
+   }
+  },
+  {
+   "tarefa": "T-034",
+   "igual": true,
+   "a": {
+    "estado": "erro",
+    "codigo": "ENOENT",
+    "mensagem": "ENOENT: no such file or directory, lstat 'C:\\Users\\guilh\\AppData\\Local\\Temp\\t243\\base\\obsidian\\brain\\REGISTRY.md'"
+   },
+   "b": {
+    "estado": "erro",
+    "codigo": "ENOENT",
+    "mensagem": "ENOENT: no such file or directory, lstat 'C:\\Users\\guilh\\AppData\\Local\\Temp\\t243\\cand\\obsidian\\brain\\REGISTRY.md'"
+   }
+  },
+  {
+   "tarefa": "T-041",
+   "igual": true,
+   "a": {
+    "estado": "erro",
+    "codigo": "ENOENT",
+    "mensagem": "ENOENT: no such file or directory, lstat 'C:\\Users\\guilh\\AppData\\Local\\Temp\\t243\\base\\obsidian\\brain\\REGISTRY.md'"
+   },
+   "b": {
+    "estado": "erro",
+    "codigo": "ENOENT",
+    "mensagem": "ENOENT: no such file or directory, lstat 'C:\\Users\\guilh\\AppData\\Local\\Temp\\t243\\cand\\obsidian\\brain\\REGISTRY.md'"
+   }
+  },
+  {
+   "tarefa": "T-048",
+   "igual": true,
+   "a": {
+    "estado": "erro",
+    "codigo": "ENOENT",
+    "mensagem": "ENOENT: no such file or directory, lstat 'C:\\Users\\guilh\\AppData\\Local\\Temp\\t243\\base\\legacy\\brain\\REGISTRY.md'"
+   },
+   "b": {
+    "estado": "erro",
+    "codigo": "ENOENT",
+    "mensagem": "ENOENT: no such file or directory, lstat 'C:\\Users\\guilh\\AppData\\Local\\Temp\\t243\\cand\\legacy\\brain\\REGISTRY.md'"
+   }
+  },
+  {
+   "tarefa": "T-055",
+   "igual": true,
+   "a": {
+    "estado": "erro",
+    "codigo": "HASH_MISMATCH",
+    "mensagem": "Tarefa/hash divergem do manifesto e a fotografia antiga do bundle nao existe."
+   },
+   "b": {
+    "estado": "erro",
+    "codigo": "HASH_MISMATCH",
+    "mensagem": "Tarefa/hash divergem do manifesto e a fotografia antiga do bundle nao existe."
+   }
+  },
+  {
+   "tarefa": "T-063",
+   "igual": true,
+   "a": {
+    "estado": "erro",
+    "codigo": "INVALID_MANIFEST",
+    "mensagem": "Manifesto contradiz a si mesmo: research/migracao/propriedade.md aparece em Arquivos (entra no bundle) e em Exclusoes (declarado fora) ao mesmo tempo."
+   },
+   "b": {
+    "estado": "erro",
+    "codigo": "INVALID_MANIFEST",
+    "mensagem": "Manifesto contradiz a si mesmo: research/migracao/propriedade.md aparece em Arquivos (entra no bundle) e em Exclusoes (declarado fora) ao mesmo tempo."
+   }
+  },
+  {
+   "tarefa": "T-070",
+   "igual": true,
+   "a": {
+    "estado": "erro",
+    "codigo": "ENOENT",
+    "mensagem": "ENOENT: no such file or directory, lstat 'C:\\Users\\guilh\\AppData\\Local\\Temp\\t243\\base\\legacy\\brain\\REGISTRY.md'"
+   },
+   "b": {
+    "estado": "erro",
+    "codigo": "ENOENT",
+    "mensagem": "ENOENT: no such file or directory, lstat 'C:\\Users\\guilh\\AppData\\Local\\Temp\\t243\\cand\\legacy\\brain\\REGISTRY.md'"
+   }
+  },
+  {
+   "tarefa": "T-077",
+   "igual": true,
+   "a": {
+    "estado": "ok",
+    "digest": "ef645a45f836494c16dd969e6fa1cf2f69ce073bf30b1718c676b578a8724bf3",
+    "arquivos": 77
+   },
+   "b": {
+    "estado": "ok",
+    "digest": "ef645a45f836494c16dd969e6fa1cf2f69ce073bf30b1718c676b578a8724bf3",
+    "arquivos": 77
+   }
+  },
+  {
+   "tarefa": "T-084",
+   "igual": true,
+   "a": {
+    "estado": "erro",
+    "codigo": "ENOENT",
+    "mensagem": "ENOENT: no such file or directory, lstat 'C:\\Users\\guilh\\AppData\\Local\\Temp\\t243\\base\\legacy\\brain\\REGISTRY.md'"
+   },
+   "b": {
+    "estado": "erro",
+    "codigo": "ENOENT",
+    "mensagem": "ENOENT: no such file or directory, lstat 'C:\\Users\\guilh\\AppData\\Local\\Temp\\t243\\cand\\legacy\\brain\\REGISTRY.md'"
+   }
+  },
+  {
+   "tarefa": "T-091",
+   "igual": true,
+   "a": {
+    "estado": "erro",
+    "codigo": "INVALID_MANIFEST",
+    "mensagem": "Manifesto contradiz a si mesmo: research/migracao/propriedade.md aparece em Arquivos (entra no bundle) e em Exclusoes (declarado fora) ao mesmo tempo."
+   },
+   "b": {
+    "estado": "erro",
+    "codigo": "INVALID_MANIFEST",
+    "mensagem": "Manifesto contradiz a si mesmo: research/migracao/propriedade.md aparece em Arquivos (entra no bundle) e em Exclusoes (declarado fora) ao mesmo tempo."
+   }
+  },
+  {
+   "tarefa": "T-100",
+   "igual": true,
+   "a": {
+    "estado": "ok",
+    "digest": "ab88e6996637a4004aece6089a18e348fbcf4649a55dc70439c3d949199557ab",
+    "arquivos": 54
+   },
+   "b": {
+    "estado": "ok",
+    "digest": "ab88e6996637a4004aece6089a18e348fbcf4649a55dc70439c3d949199557ab",
+    "arquivos": 54
+   }
+  },
+  {
+   "tarefa": "T-107",
+   "igual": true,
+   "a": {
+    "estado": "erro",
+    "codigo": "CONTEXT_UNRESOLVED",
+    "mensagem": "O manifesto omite 4 dependencia(s) estatica(s) de codigo."
+   },
+   "b": {
+    "estado": "erro",
+    "codigo": "CONTEXT_UNRESOLVED",
+    "mensagem": "O manifesto omite 4 dependencia(s) estatica(s) de codigo."
+   }
+  },
+  {
+   "tarefa": "T-116",
+   "igual": true,
+   "a": {
+    "estado": "erro",
+    "codigo": "CONTEXT_UNRESOLVED",
+    "mensagem": "O manifesto omite 5 dependencia(s) estatica(s) de codigo."
+   },
+   "b": {
+    "estado": "erro",
+    "codigo": "CONTEXT_UNRESOLVED",
+    "mensagem": "O manifesto omite 5 dependencia(s) estatica(s) de codigo."
+   }
+  },
+  {
+   "tarefa": "T-123",
+   "igual": true,
+   "a": {
+    "estado": "ok",
+    "digest": "2137cf46d2fa8428544932b7a963b2513e4277e5afe27a46c6111db7870c8982",
+    "arquivos": 50
+   },
+   "b": {
+    "estado": "ok",
+    "digest": "2137cf46d2fa8428544932b7a963b2513e4277e5afe27a46c6111db7870c8982",
+    "arquivos": 50
+   }
+  },
+  {
+   "tarefa": "T-131",
+   "igual": true,
+   "a": {
+    "estado": "ok",
+    "digest": "19f66f5e385f997e296489240d6423d925a1231daa65476b3078ecd422442868",
+    "arquivos": 44
+   },
+   "b": {
+    "estado": "ok",
+    "digest": "19f66f5e385f997e296489240d6423d925a1231daa65476b3078ecd422442868",
+    "arquivos": 44
+   }
+  },
+  {
+   "tarefa": "T-139",
+   "igual": true,
+   "a": {
+    "estado": "ok",
+    "digest": "8754c466e54564bb74d2451d9e699e009c6679d394aba0108db0e814f9e3c67b",
+    "arquivos": 53
+   },
+   "b": {
+    "estado": "ok",
+    "digest": "8754c466e54564bb74d2451d9e699e009c6679d394aba0108db0e814f9e3c67b",
+    "arquivos": 53
+   }
+  },
+  {
+   "tarefa": "T-148",
+   "igual": true,
+   "a": {
+    "estado": "ok",
+    "digest": "47fe95a4aa82fdcbda8d87be8214a8f9744990bf2277d09065e4efc3fc22a9da",
+    "arquivos": 47
+   },
+   "b": {
+    "estado": "ok",
+    "digest": "47fe95a4aa82fdcbda8d87be8214a8f9744990bf2277d09065e4efc3fc22a9da",
+    "arquivos": 47
+   }
+  },
+  {
+   "tarefa": "T-155",
+   "igual": true,
+   "a": {
+    "estado": "ok",
+    "digest": "2b3cbef40f9220d9b4c404654f53ad543feb4a0bcf10156437e22e42d46d1d5f",
+    "arquivos": 56
+   },
+   "b": {
+    "estado": "ok",
+    "digest": "2b3cbef40f9220d9b4c404654f53ad543feb4a0bcf10156437e22e42d46d1d5f",
+    "arquivos": 56
+   }
+  },
+  {
+   "tarefa": "T-162",
+   "igual": true,
+   "a": {
+    "estado": "ok",
+    "digest": "670c0692210cc424ed3e370c436cbdb50e5ec1e428fd93e7a7358b60f3dd36ee",
+    "arquivos": 59
+   },
+   "b": {
+    "estado": "ok",
+    "digest": "670c0692210cc424ed3e370c436cbdb50e5ec1e428fd93e7a7358b60f3dd36ee",
+    "arquivos": 59
+   }
+  },
+  {
+   "tarefa": "T-170",
+   "igual": true,
+   "a": {
+    "estado": "ok",
+    "digest": "a6c0ce1e9eeb3e38b891c565e4e324805f715d4120effc0053e5c90ca0605fe0",
+    "arquivos": 44
+   },
+   "b": {
+    "estado": "ok",
+    "digest": "a6c0ce1e9eeb3e38b891c565e4e324805f715d4120effc0053e5c90ca0605fe0",
+    "arquivos": 44
+   }
+  },
+  {
+   "tarefa": "T-177",
+   "igual": true,
+   "a": {
+    "estado": "ok",
+    "digest": "5d3387f6e25ceead8f6567fa6309d59a07ceac74f1841465188e82578b7641ed",
+    "arquivos": 44
+   },
+   "b": {
+    "estado": "ok",
+    "digest": "5d3387f6e25ceead8f6567fa6309d59a07ceac74f1841465188e82578b7641ed",
+    "arquivos": 44
+   }
+  },
+  {
+   "tarefa": "T-184",
+   "igual": true,
+   "a": {
+    "estado": "ok",
+    "digest": "25e66ae2d4a5024e1e40874da02969b4ccaba0f933da62f1d91d083d5bfc5081",
+    "arquivos": 47
+   },
+   "b": {
+    "estado": "ok",
+    "digest": "25e66ae2d4a5024e1e40874da02969b4ccaba0f933da62f1d91d083d5bfc5081",
+    "arquivos": 47
+   }
+  },
+  {
+   "tarefa": "T-191",
+   "igual": true,
+   "a": {
+    "estado": "ok",
+    "digest": "7c1ddfeba5c769e0a364e7c7c2ac0259f07d3769e0c6902dc5be3a4f251ab09d",
+    "arquivos": 60
+   },
+   "b": {
+    "estado": "ok",
+    "digest": "7c1ddfeba5c769e0a364e7c7c2ac0259f07d3769e0c6902dc5be3a4f251ab09d",
+    "arquivos": 60
+   }
+  },
+  {
+   "tarefa": "T-198",
+   "igual": true,
+   "a": {
+    "estado": "ok",
+    "digest": "295119138428cd4ad7837b360b3871432c8da0895d77a255487a250ca4ea54db",
+    "arquivos": 55
+   },
+   "b": {
+    "estado": "ok",
+    "digest": "295119138428cd4ad7837b360b3871432c8da0895d77a255487a250ca4ea54db",
+    "arquivos": 55
+   }
+  },
+  {
+   "tarefa": "T-205",
+   "igual": true,
+   "a": {
+    "estado": "ok",
+    "digest": "c361036f7100c6cd3936cad04b3d20b75203901ecd0f41cf0474dc3401be5a70",
+    "arquivos": 56
+   },
+   "b": {
+    "estado": "ok",
+    "digest": "c361036f7100c6cd3936cad04b3d20b75203901ecd0f41cf0474dc3401be5a70",
+    "arquivos": 56
+   }
+  },
+  {
+   "tarefa": "T-212",
+   "igual": true,
+   "a": {
+    "estado": "ok",
+    "digest": "23e8e692e66df576cb8be34fcbd6d918f6b99b3ec9dd8b965a559f73f93cb14d",
+    "arquivos": 55
+   },
+   "b": {
+    "estado": "ok",
+    "digest": "23e8e692e66df576cb8be34fcbd6d918f6b99b3ec9dd8b965a559f73f93cb14d",
+    "arquivos": 55
+   }
+  },
+  {
+   "tarefa": "T-219",
+   "igual": true,
+   "a": {
+    "estado": "ok",
+    "digest": "16933bb71a546b94ce2ff006e58f5e570fdba3a351c07e9a42210ab6d04d8f8e",
+    "arquivos": 52
+   },
+   "b": {
+    "estado": "ok",
+    "digest": "16933bb71a546b94ce2ff006e58f5e570fdba3a351c07e9a42210ab6d04d8f8e",
+    "arquivos": 52
+   }
+  },
+  {
+   "tarefa": "T-225",
+   "igual": true,
+   "a": {
+    "estado": "ok",
+    "digest": "5b8dd5134be27a94f5c6db88aa17f7c99faff215094789f64016cfbc8653c194",
+    "arquivos": 91
+   },
+   "b": {
+    "estado": "ok",
+    "digest": "5b8dd5134be27a94f5c6db88aa17f7c99faff215094789f64016cfbc8653c194",
+    "arquivos": 91
+   }
+  },
+  {
+   "tarefa": "T-226",
+   "igual": true,
+   "a": {
+    "estado": "ok",
+    "digest": "191d88bbeb2ecd7481d810ead2c9f931beacbabcaaf66f9b045f98d0f5cee4b1",
+    "arquivos": 57
+   },
+   "b": {
+    "estado": "ok",
+    "digest": "191d88bbeb2ecd7481d810ead2c9f931beacbabcaaf66f9b045f98d0f5cee4b1",
+    "arquivos": 57
+   }
+  },
+  {
+   "tarefa": "T-227",
+   "igual": true,
+   "a": {
+    "estado": "ok",
+    "digest": "30bfc145e868675fc925d9cbd40e5d5a9ecf3510916be3ea5c9a8ba4128939bc",
+    "arquivos": 66
+   },
+   "b": {
+    "estado": "ok",
+    "digest": "30bfc145e868675fc925d9cbd40e5d5a9ecf3510916be3ea5c9a8ba4128939bc",
+    "arquivos": 66
+   }
+  },
+  {
+   "tarefa": "T-228",
+   "igual": true,
+   "a": {
+    "estado": "ok",
+    "digest": "ad28fbf31be4d308fbd6d7198c143c98190e72778dd232abe9724cfa07ff4849",
+    "arquivos": 71
+   },
+   "b": {
+    "estado": "ok",
+    "digest": "ad28fbf31be4d308fbd6d7198c143c98190e72778dd232abe9724cfa07ff4849",
+    "arquivos": 71
+   }
+  },
+  {
+   "tarefa": "T-229",
+   "igual": true,
+   "a": {
+    "estado": "ok",
+    "digest": "c633b5d88881a03ce31ce74a1c048accb6f324802d046a84bcaccd016a246d1e",
+    "arquivos": 57
+   },
+   "b": {
+    "estado": "ok",
+    "digest": "c633b5d88881a03ce31ce74a1c048accb6f324802d046a84bcaccd016a246d1e",
+    "arquivos": 57
+   }
+  },
+  {
+   "tarefa": "T-230",
+   "igual": false,
+   "a": {
+    "estado": "ok",
+    "digest": "89bcd5f6e0c6c1c38b93de87f5448c29736ce9c2a7520ff194271853296778c0",
+    "arquivos": 61
+   },
+   "b": {
+    "estado": "ok",
+    "digest": "4cb18bb4538f9e326d3f0b31822f79bacc696d64f43e9884866630dba4907852",
+    "arquivos": 61
+   }
+  },
+  {
+   "tarefa": "T-231",
+   "igual": false,
+   "a": {
+    "estado": "ok",
+    "digest": "f13d7dde2829a96cc146b25179f877ef09b240bd8e65b4970ef745d48e3db619",
+    "arquivos": 95
+   },
+   "b": {
+    "estado": "ok",
+    "digest": "6ea945b452f6802bb03366e3bba3d92163e221030b825acd005656993744591a",
+    "arquivos": 95
+   }
+  },
+  {
+   "tarefa": "T-232",
+   "igual": true,
+   "a": {
+    "estado": "ok",
+    "digest": "6c66c81606050e5b997a99712bd34db392f6b9bfefbea6764befa43f2f037a65",
+    "arquivos": 78
+   },
+   "b": {
+    "estado": "ok",
+    "digest": "6c66c81606050e5b997a99712bd34db392f6b9bfefbea6764befa43f2f037a65",
+    "arquivos": 78
+   }
+  },
+  {
+   "tarefa": "T-233",
+   "igual": true,
+   "a": {
+    "estado": "ok",
+    "digest": "cf7698e6d855b80d16fdf6f74263ee74d48ed9f7cf3fd85d5903224c08799ac9",
+    "arquivos": 72
+   },
+   "b": {
+    "estado": "ok",
+    "digest": "cf7698e6d855b80d16fdf6f74263ee74d48ed9f7cf3fd85d5903224c08799ac9",
+    "arquivos": 72
+   }
+  },
+  {
+   "tarefa": "T-234",
+   "igual": false,
+   "a": {
+    "estado": "ok",
+    "digest": "e6769ee8a874b9ee684862d4aa7be7631939407b9ed2814e6e2cf44d8b773ef8",
+    "arquivos": 59
+   },
+   "b": {
+    "estado": "erro",
+    "codigo": "INVALID_MANIFEST",
+    "mensagem": "Manifesto repete a secao '## Instrucoes' (2 vezes): texto colado com padrao especial de String.replace ($ seguido de crase, apostrofo ou &) ou copia duplicada; "
+   }
+  },
+  {
+   "tarefa": "T-237",
+   "igual": true,
+   "a": {
+    "estado": "ok",
+    "digest": "603a1fde4078ab6789bf1231d7c478d70df1054ced7909f7cb745263d5d156f1",
+    "arquivos": 68
+   },
+   "b": {
+    "estado": "ok",
+    "digest": "603a1fde4078ab6789bf1231d7c478d70df1054ced7909f7cb745263d5d156f1",
+    "arquivos": 68
+   }
+  },
+  {
+   "tarefa": "T-238",
+   "igual": false,
+   "a": {
+    "estado": "ok",
+    "digest": "45f376986abcfa833346ed23cd2ff86573c99de83a9147bb9548b474dd1eadf0",
+    "arquivos": 63
+   },
+   "b": {
+    "estado": "ok",
+    "digest": "48b8f9a191f2600df086beb7e0132f4fcdef44a47077998656775657ab4cd9f3",
+    "arquivos": 63
+   }
+  }
+ ]
+}

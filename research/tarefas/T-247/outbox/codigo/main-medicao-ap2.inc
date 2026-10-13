@@ -62,9 +62,7 @@ int main(int argc,char**argv){
         if(a1!=a2) g2++;
         if((double)a1*a1>4.0*(double)p) hasse++;
         if(p%3==2){ n2++; if(a1!=0) ss_viol++; }
-        else if(p%3==1){ if(p==7){ printf("G3 nota: p=7 excluido da checagem CM (27*D*D=1323=3^3*7^2: reducao ruim, curva singular mod 7; a_7=%d)
-",a1); continue; } n1++; if(!cm_ok(p,a1)) { cm_viol++; printf("G3 violacao CM p=%lld a=%d
-",(long long)p,a1); } }
+        else if(p%3==1){ if(p==7){ printf("G3 nota: p=7 excluido da checagem CM (27*D*D=1323=3^3*7^2: reducao ruim, curva singular mod 7; a_7=%d)\n",a1); continue; } n1++; if(!cm_ok(p,a1)) { cm_viol++; printf("G3 violacao CM p=%lld a=%d\n",(long long)p,a1); } }
     }
     printf("G2 tabela-de-quadrados vs Euler, primos 5<=p<%lld: n=%lld discordancias=%lld %s\n",(long long)LIM,(long long)n_all,(long long)g2,g2==0?"OK":"FALHOU");
     printf("G3 Hasse violacoes=%lld %s ; p=2 mod 3: n=%lld a_p!=0: %lld %s ; p=1 mod 3 (inclui 7): n=%lld sem 4p-a^2=3b^2: %lld %s\n",

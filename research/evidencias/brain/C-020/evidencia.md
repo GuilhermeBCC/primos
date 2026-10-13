@@ -173,6 +173,10 @@ célula do legado cita, *"Frente C (K_crit ≈ 0.43·π(B)² no Jacobsthal bound
 Números: `research/tarefas/T-227/outbox/codigo/verifica-t227.js` (saída em
 `research/tarefas/T-227/outbox/tabelas/verifica-t227.txt`).
 
+## Nota datada 2026-10-13 — o corpo de Iwaniec foi lido; errata da nota de T-227 (T-244)
+
+`T-244`, origem `OP-903`, base `RES-T-240` e `RC-T-240`, parecer desta nota `RC-T-244`. Não toca o claim C-020 nem `estado_epistemico`, `rigor` ou `legado_status`. A frase "o corpo de Iwaniec 1978 não foi lido" da nota de `T-227` desta página fica obsoleta: o corpo foi lido `[LIDO — 1978 texto completo, camada OCR, pp. 227-229 só por OCR; 1971 imagens, pp. 1-3 e 28-30, pp. 4-27 não lidas]` e prova `C(r) ≪ r² log² r` para primos arbitrários (1978) e `C₀(r) ≪ r² log² r` para os primeiros (1971), isto é, `h(k) ≪ k² log² k` com `h(k) = j(p₁⋯p_k)` (tradução de `T-240`). A atribuição de 021a fica confirmada; nenhuma cota `r²` sem log aparece nas páginas lidas (afirmação de ausência limitada a elas). O resto da nota de `T-227` não muda, e `OP-877`/021a (`k²/(log log 3k)²`) continua não verificada. Números e trechos: `research/tarefas/T-244/outbox/codigo/verifica-t244.js`.
+
 ## Limitações
 
 Equivalente em fase `preparada`: não é autoritativo e não altera o claim legado. Classificação e equivalência exigem revisão do revisor-integrador.

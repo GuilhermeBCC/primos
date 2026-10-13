@@ -109,6 +109,11 @@ The ratio $K_{crit}/n^2$ is bounded and decreasing from 0.583 to 0.411 over the 
 %     see the note after the Related Work paragraph. A finite table (n <= 25) cannot confirm an
 %     asymptotic bound either way; "confirming" is the author's reading, not a measurement.
 % --- end of dated note ---
+% --- nota datada T-244 / OP-903 (2026-10-13); acrescimo, nada acima foi alterado ---
+\noindent\emph{Dated note (2026-10-13; T-244, from OP-903; internal note, not the author's text).}
+The sentence above, ``confirming the quadratic upper bound $K_{crit}(n) = O(n^2)$ consistent with Iwaniec's theorem'' (also in the abstract), appeals to \cite{Iwaniec78}. The body of that paper was read by this project after the earlier dated notes in this file [read: Iwaniec 1978, full text, OCR layer, pages 227--229 by OCR only; Iwaniec 1971, pages 1--3 and 28--30 by image, pages 4--27 not read]. What it proves carries a logarithmic factor: $C(r) \ll r^2 \log^2 r$ for $r$ arbitrarily chosen primes (Corollary, 1978) and $C_0(r) \ll r^2 \log^2 r$ for the first $r$ primes (Theorem~2, 1971). With $h(k) = j(p_1 \cdots p_k)$ this reads $h(k) \ll k^2 \log^2 k$ (the translation is the project's, not the papers'). The phrase ``the body of Iwaniec 1978 and 1971 was NOT read'' in the source comment after the Related Work paragraph is therefore obsolete; the phrase ``none of the lines read attributes a plain $O(n^2)$ to Iwaniec'' also holds for the pages now read. A finite table with $n \le 25$ is compatible with $n^2 \log^2 n$ as with $n^2$, so it does not discriminate between them; details in the T-244 dated note after the Related Work paragraph.
+\par
+% --- fim da nota datada T-244 ---
 
 \begin{figure}[htbp]
 \centering
@@ -235,6 +240,15 @@ Jacobsthal's function and covering systems have been studied since Erd\H{o}s \ci
 % Suggested rewording for the author to decide (NOT applied): attribute to Iwaniec a bound of order n^2 times a power of log n
 % (as reported by the sources above) and cite the unrestricted O(n^2) question as Jacobsthal's.
 % --- end of dated note ---
+% --- nota datada T-244 / OP-903 (2026-10-13); acrescimo, nada acima foi alterado ---
+\noindent\emph{Dated note (2026-10-13; T-244, from OP-903; internal note, not the author's text).}
+The sentence ``The quadratic upper bound $j(P_n\#) = O(n^2)$ was proved by Iwaniec \cite{Iwaniec78}'' is not supported by the body of that paper, nor by the 1971 paper it builds on [read: Iwaniec 1978, full text, OCR layer, pages 227--229 by OCR only, pages 225, 226, 230 and 231 also by image; Iwaniec 1971, pages 1--3 and 28--30 by image, pages 4--27 not read]. In the papers' notation, $C(r)$ is the maximal length of a run of consecutive integers each divisible by one of $r$ primes chosen arbitrarily, and $C_0(r)$ is the same for the first $r$ primes. (i)~1978, Corollary: $C(r) \ll r^2 \log^2 r$; the Theorem behind it says that every interval of length $c\,(1-1/q_1)^{-1} \cdots (1-1/q_r)^{-1} r^2 \log r$ contains at least $r^2$ integers coprime to $q_1 \cdots q_r$, with $c$ an absolute constant that is not given a value. (ii)~1978, introduction: the paper says that by the sieve method ``the exponent 2 cannot be reduced'' and presents $C(r) \ll r^2$ as Jacobsthal's question, not as its own result; it also records, for the first $r$ primes, $C_0(r) \ll r^2 \log^2 r$ as proved in its reference~[3], and an added-in-proof estimate $C(r) \ll r^2 \log^4 r$ by Vaughan derived from it. (iii)~1971, Theorem~2: $C_0(r) \ll r^2 \log^2 r$, and the paper says that the results of its earlier reference imply only $C_0(r) < r^2 \exp(\log r)^{13/14}$. In the pages read there is no bound without the logarithm, and the 1978 description of the 1971 result has none either (an absence claim that holds for these pages only). The product $\prod (1-1/q_i)^{-1}$ is of order $\log r$ when the $q_i$ are the first $r$ primes (Mertens), which brings the 1978 Theorem back to $r^2 \log^2 r$; this step is the project's, it is not written in the paper.
+\par
+\noindent The third-party sources quoted in the source comment of that paragraph split on the power of the logarithm, and the pages read settle it (for Iwaniec 1971, 6 of about 30 pages were read): the \texttt{openai/math} manuscript 021a and Costello--Watts reproduce $\log^2$, Hajdu--Saradha write $r^2 \log r$ and attribute it to the 1971 paper, whose pages read do not write it (the $\log r$ is in the 1978 Theorem, multiplied by the product above). Hypothesis about the origin of that $\log r$, not tested: the 1978 Theorem cited without its product under the 1971 reference.
+\par
+\noindent This does not decide whether $j(P_n\#) = O(n^2)$ is true. The project records another source, not verified by it (OP-877; \texttt{openai/math} 021a, Lean review status ``unchecked''), that claims $h(k) \le C\,k^2/(\log\log 3k)^2$. Correcting the attribution to Iwaniec therefore does not leave $O(n^2)$ without any support: it removes only this citation as its proof. Suggested for the author to decide (NOT applied): attribute to Iwaniec a bound of order $n^2 \log^2 n$ and present $O(n^2)$ as Jacobsthal's question.
+\par
+% --- fim da nota datada T-244 ---
 
 To our knowledge, the present work is the first to perform \textit{exact enumeration} of the solution set at the Jacobsthal boundary and to characterize its algebraic symmetry structure. The dominant $\mathbb{Z}_2$ degeneracy and the hierarchical prime locking phenomenon do not appear in the existing literature on covering systems or Jacobsthal's function.
 

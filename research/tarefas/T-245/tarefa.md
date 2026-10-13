@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-245
-estado_operacional: em_conformidade
+estado_operacional: concluida
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: a hipotese 'o drift publicado e efeito da guarda -c[0]' e abandonada se, a 10^7 E a 10^8, mu(v2) ficar acima do percentil 95 de mu em >=20 replicas de um modelo nulo na mesma faixa (sinais de a_p sorteados com |a_p| preservado, seeds declaradas) E |theta_lin(v2) - theta_lin(original)| < 0,05; reportar <mu>+-sigma, min e max do nulo; fonte: tabelas da outbox
 criado_em: 2026-10-13T15:45:59.887Z
-atualizado_em: 2026-10-13T21:09:34.061Z
+atualizado_em: 2026-10-13T21:10:26.838Z
 ---
 
 # T-245 — re-medir theta_EC e mu de m2_ec_fast e m2_ec_logdetrend com compute_ap_fast_v2 ate 10^8

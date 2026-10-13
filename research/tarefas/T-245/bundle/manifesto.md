@@ -1,0 +1,38 @@
+---
+id: bundle:e73cf760-4b34-447c-b8e2-45847d4e3bef
+tipo_documento: operacao.manifesto_contexto
+estado_documental: final
+autoria: Guilherme Farias Lima
+gerado_por: agente-cientifico
+bundle_id: bundle:e73cf760-4b34-447c-b8e2-45847d4e3bef
+assembled_at: 2026-10-13T15:54:59.671Z
+tarefa_id: T-245
+papel: agente-cientifico
+limite_bytes: 1000000
+---
+
+# Manifesto do bundle
+
+## Componentes
+
+- tarefa.md
+- papel.md
+- instrucoes.md
+- contexto.md
+- prova-contexto.md
+- manifesto.md
+- arquivos/
+- outbox/
+
+## Outbox permitida
+
+- resultado.md
+- codigo/*.cpp (opcional)
+- codigo/*.js (opcional)
+- codigo/*.py (opcional)
+- codigo/*.sh (opcional)
+- propostas.md (opcional)
+- tabelas/*.csv (opcional)
+- tabelas/*.json (opcional)
+- tabelas/*.tsv (opcional)
+- tabelas/*.txt (opcional)

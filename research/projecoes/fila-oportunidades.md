@@ -12,7 +12,7 @@ atualizado_em: 2026-10-13
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 917.
+Total: 918.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -89,7 +89,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-916 | `defeito` | aberta | — | T-242 | 2026-10-13 | [[research/oportunidades/OP-916-campos-tarefa-id-e-ator-do-sidecar-fontes-tnnn-nao-estao-na-]] |
 | OP-917 | `pesquisa` | aberta | — | T-242 | 2026-10-13 | [[research/oportunidades/OP-917-guardas-de-pino-e-sidecar-nao-detectam-falsificacao-de-histo]] |
 | OP-918 | `defeito` | aberta | — | T-242 | 2026-10-13 | [[research/oportunidades/OP-918-guardas-de-superficie-t-242-ligar-a-validar-js-ou-transicao-]] |
-| OP-919 | `defeito` | aberta | — | RC-T-239 achado A4 | 2026-10-13 | [[research/oportunidades/OP-919-criterio-de-morte-de-t-245-usa-mu-v2-mu-original-com-denomin]] |
+| OP-920 | `defeito` | aberta | — | T-244 (propostas.md, confirmada por RC-T-244) | 2026-10-13 | [[research/oportunidades/OP-920-t-244-grava-papel-revisor-integrador-em-tarefa-md-mas-o-exec]] |
 
 ## Aceitas
 
@@ -961,4 +961,5 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-906 | `defeito` | encerrada | — | T-238 | 2026-10-12 | [[research/oportunidades/OP-906-sobrepor-nota-js-t-238-sem-linha-deve-ser-fail-closed-com-al]] |
 | OP-907 | `defeito` | encerrada | — | T-237 (critico-T237-s1) | 2026-10-12 | [[research/oportunidades/OP-907-norma-de-fontes-tnnn-t-237-sem-guarda-de-codigo-para-criador]] |
 | OP-909 | `defeito` | encerrada | — | T-237 reentrega (critico-T237-s1) | 2026-10-12 | [[research/oportunidades/OP-909-objetivos-md-sem-guarda-do-bloco-do-dono-e-notas-de-artigos-]] |
+| OP-919 | `defeito` | encerrada | — | RC-T-239 achado A4 | 2026-10-13 | [[research/oportunidades/OP-919-criterio-de-morte-de-t-245-usa-mu-v2-mu-original-com-denomin]] |
 

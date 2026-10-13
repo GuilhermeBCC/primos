@@ -1,0 +1,5 @@
+GROUND_TRUTH pi(10^6)=78498 esperado 78498 OK
+CALIBRACAO variante=0 acertos=22 de 79 (p em [13,1000])
+CALIBRACAO variante=1 acertos=79 de 79 (p em [13,1000])
+CALIBRACAO variante=2 acertos=0 de 79 (p em [13,1000])
+CALIBRACAO variante=3 acertos=0 de 79 (p em [13,1000])

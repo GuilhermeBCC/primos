@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aberta
+estado: encerrada
 origem: T-234
 criado_em: 2026-10-11
-atualizado_em: 2026-10-11
+atualizado_em: 2026-10-13
 ---
 
 # OP-901 — bundle/instrucoes.md de T-234 truncado no cifrao da montagem em Conditional on C_k = O(k

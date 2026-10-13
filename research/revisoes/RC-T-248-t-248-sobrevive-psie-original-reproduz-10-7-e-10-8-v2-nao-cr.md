@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-248
 ator: critico-T248-s1
 severidade: menor
-estado: aberta
+estado: resolvida
 origem: revisao critica avulsa
 criado_em: 2026-10-13T18:26:01-03:00
-atualizado_em: 2026-10-13T18:26:01-03:00
+atualizado_em: 2026-10-13T18:31:57-03:00
 ---
 
 # RC-T-248 — T-248 sobrevive: psiE original reproduz 10^7 e 10^8, v2 nao; criterio pre-registrado em theta; tres ressalvas de escopo

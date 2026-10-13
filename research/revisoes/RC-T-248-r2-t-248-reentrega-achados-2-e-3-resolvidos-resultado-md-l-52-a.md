@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-248
 ator: critico-T248-s1
 severidade: menor
-estado: aberta
+estado: resolvida
 origem: revisao critica avulsa
 criado_em: 2026-10-13T18:30:12-03:00
-atualizado_em: 2026-10-13T18:30:12-03:00
+atualizado_em: 2026-10-13T18:31:57-03:00
 ---
 
 # RC-T-248-r2 — T-248 reentrega: achados 2 e 3 resolvidos; resultado.md l.52 ainda afirma juizo como fato

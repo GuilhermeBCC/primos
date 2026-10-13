@@ -25,6 +25,7 @@ const ARQUIVOS = [
   "research/testes/rag-piloto.test.js",
   "research/testes/busca-literal.test.js",
   "research/testes/sobrepor-nota.test.js",
+  "research/testes/montar-contexto.test.js",
   "research/testes/portao-precedencia-comparadores.test.js",
   "research/testes/corpus-semantico.test.js",
   "research/testes/catraca-normativa.test.js",

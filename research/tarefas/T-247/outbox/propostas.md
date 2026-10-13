@@ -30,7 +30,7 @@ decididas: 1
 - porque: o ganho concreto, e o que se perde ao nao fazer
 -->
 
-### tarefa: nota de errata nos dois documentos afetados por a_p defeituoso (psiE e logdetrend_v2)
+### tarefa: nota de errata nos dois documentos que consomem a_p de funcao com 290 erros em 1609 (efeito nos numeros publicados nao medido; errata condicionada a medicao) (psiE e logdetrend_v2)
 - decidido_por: critico-T247-s1
 - objetivo: propor a quem decide, sem retratar claim, uma nota datada em resultados_m2_ec_2026-05-16.md (linhas S1/psi_E/S3) e em resultados_m2_ec_logdetrend_v2_2026-05-17.md dizendo que o produtor tem compute_ap com 290 erros em 1609 primos p=1 mod 3, 13<=p<30000 (T-247/outbox/tabelas/saida-medicao-psiE.txt e saida-medicao-ldv2.txt)
 - morte: a tarefa falha se a re-execucao de psiE a 10^8 com a_p corrigido (compute_ap_fast_v2 de T-239) mantiver S1, psi_E e S3 dentro de 1% dos publicados (o defeito nao move os numeros dos documentos); duas escalas (10^6 e 10^7) antes de pivotar
@@ -40,4 +40,4 @@ decididas: 1
 
 ## Decisão de critico-T247-s1 em 2026-10-13
 
-- **criada** `T-248` — nota de errata nos dois documentos afetados por a_p defeituoso (psiE e logdetrend_v2)
+- **criada** `T-248` — nota de errata nos dois documentos que consomem a_p de funcao com 290 erros em 1609 (efeito nos numeros publicados nao medido; errata condicionada a medicao) (psiE e logdetrend_v2)

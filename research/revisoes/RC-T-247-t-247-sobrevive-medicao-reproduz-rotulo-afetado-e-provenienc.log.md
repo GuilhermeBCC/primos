@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-10-13T17:42:48-03:00 | revisor-critico | OP-915 | criacao | parecer RC-T-247 criado para T-247 por critico-T247-s1 | 81955b33a306 |
+| 2 | 2026-10-13 | revisor-critico | critico-T247-s1 | extensao | corpo do parecer escrito (contrato, achados, rival, o que nao caiu) e correcao 1,423 para 1.423 conforme o documento | 4f6028a40ed3 |

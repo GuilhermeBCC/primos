@@ -5,7 +5,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-04
-// atualizado_em: 2026-10-08
+// atualizado_em: 2026-10-12
 "use strict";
 
 const crypto = require("node:crypto");
@@ -162,6 +162,19 @@ function parseAssemblyManifest(file) {
   if (contradicoes.length) throw bundleError("INVALID_MANIFEST", `Manifesto contradiz a si mesmo: ${contradicoes.join(", ")} aparece em Arquivos (entra no bundle) e em Exclusoes (declarado fora) ao mesmo tempo.`);
   const unresolved = table(parsed.body, "Referencias nao resolvidas");
   const crossReferences = table(parsed.body, "Registro que ja mediu estas entidades");
+  // OP-901 (T-243): cada secao canonica aparece UMA vez. O manifesto de T-234 saiu de um script
+  // externo que fez `String.replace(trecho, texto)` com o texto contendo `$` + crase: no JS, o
+  // padrao `$` + crase na string de substituicao insere TUDO que precede o trecho — aqui, o inicio
+  // do proprio arquivo, com um segundo `## Instrucoes`. `section()` para no proximo `## `, entao
+  // `bundle/instrucoes.md` saiu cortado em "Conditional on $C_k = O(k" sem nenhum erro. `$'` e
+  // `$&` produzem a mesma familia (secoes duplicadas). O gerador desta ferramenta nao interpreta
+  // `$` (nenhum `replace` com texto dinamico), entao a unica defesa possivel aqui e recusar o
+  // manifesto cuja assinatura e secao canonica repetida. Medido em T-243 sobre os manifestos
+  // `research/tarefas/*/manifesto-montagem.md`: so o de T-234 repete secao.
+  for (const titulo of ["Instrucoes", "Arquivos", "Exclusoes", "Referencias nao resolvidas"]) {
+    const ocorrencias = [...parsed.body.matchAll(/^## (.*?)[ \t]*$/gm)].filter((m) => normalize(m[1]) === normalize(titulo)).length;
+    if (ocorrencias > 1) throw bundleError("INVALID_MANIFEST", `Manifesto repete a secao '## ${titulo}' (${ocorrencias} vezes): texto colado com padrao especial de String.replace ($ seguido de crase, apostrofo ou &) ou copia duplicada; section() pararia na segunda e as instrucoes sairiam cortadas. Corrija o manifesto; nada foi montado.`);
+  }
   const instructions = section(parsed.body, "Instrucoes");
   if (!instructions) throw bundleError("INVALID_MANIFEST", "Secao Instrucoes vazia.");
   const outbox = Array.isArray(meta.outbox) ? meta.outbox.map((item, index) => validRelative(item, `outbox[${index}]`)) : [];
@@ -387,7 +400,68 @@ function nascidoNoRepositorio(projectRoot, requested, ownership) {
     real = path.relative(fs.realpathSync.native(projectRoot), fs.realpathSync.native(file)).split(path.sep).join("/");
   } catch { return null; }
   if (real !== requested || raizProibida(real) || noLedger(real)) return null;
+  // OP-908 (T-243): a porta aceitava QUALQUER arquivo do repositorio fora das raizes proibidas, e
+  // foi por ela que `fontes-t225/` entrou na montagem de T-225 com 50 arquivos sem cabecalho
+  // (OP-881). FONTES-E-ESCRITA.md secao 8 fixa o que entra por aqui como copia de fonte externa:
+  // so a raiz `fontes-tNNN/`, e cada arquivo com cabecalho (sidecar `.meta.md` cujo `alvo_sha256`
+  // confere com os bytes, front matter proprio, ou bloco `research-meta` em codigo).
+  //
+  // A guarda NAO e "todo arquivo sem cabecalho": `AGENTS.md`, `package.json`, `test/run.js` e
+  // `artigos/` nao tem cabecalho e sao a classe "nascido no repositorio" legitima (secoes 7 e 8
+  // da norma; medido em T-243 pela coluna `origin=repositorio` das `prova-contexto.md`: varios
+  // caminhos dessa classe, sem cabecalho, ja estao em bundles congelados). Recusar tudo quebraria
+  // a remontagem deles; a norma so exige cabecalho da copia verbatim.
+  const raiz = real.split("/")[0];
+  if (/^fontes-/i.test(raiz)) {
+    if (!RAIZ_COPIA_EXTERNA.test(raiz)) return { recusa: `raiz '${raiz}' nao e classe de FONTES-E-ESCRITA.md secao 8 (so 'fontes-tNNN', minusculas): ${real}` };
+    const falha = cabecalhoDeCopiaExterna(projectRoot, file, real);
+    if (falha) return { recusa: falha };
+  }
   return { origin: "repositorio", file };
+}
+const RAIZ_COPIA_EXTERNA = /^fontes-t\d+$/;
+const SUFIXO_SIDECAR = ".meta.md";
+const EXTENSOES_COM_RESEARCH_META = new Set([".js", ".py", ".c", ".cpp", ".cu", ".wgsl"]);
+const CAMPOS_RESEARCH_META = ["id", "tipo_documento", "estado_documental", "autoria", "criado_em", "atualizado_em"];
+// Espelha `checkCodeHeader` de validar.js (12 primeiras linhas, marcador, seis campos); nao confere
+// o vocabulario de `tipo_documento`, que e do portao, nao da montagem.
+function temBlocoResearchMeta(file) {
+  const head = fs.readFileSync(file, "utf8").split(/\r?\n/).slice(0, 12);
+  const start = head.findIndex((line) => /^\s*(?:\/\/|#)\s*research-meta\s*$/.test(line));
+  if (start === -1) return false;
+  const declarados = new Set();
+  for (const line of head.slice(start + 1)) {
+    const match = line.match(/^\s*(?:\/\/|#)\s*([a-z_]+):\s*(.+?)\s*$/);
+    if (!match) break;
+    declarados.add(match[1]);
+  }
+  return CAMPOS_RESEARCH_META.every((campo) => declarados.has(campo));
+}
+// Devolve null quando a copia tem cabecalho valido, ou o motivo da recusa.
+function cabecalhoDeCopiaExterna(projectRoot, file, relativo) {
+  const nome = path.basename(file);
+  const semCabecalho = `${relativo}: copia em fontes-tNNN/ sem cabecalho — nem sidecar '${nome}${SUFIXO_SIDECAR}', nem front matter, nem bloco 'research-meta' (FONTES-E-ESCRITA.md secao 8, itens 2 e 4)`;
+  const conferirSidecar = (sidecar, alvo) => {
+    let metadata;
+    try { metadata = parseMarkdownFile(sidecar).metadata; } catch (error) { return `${relativo}: sidecar ilegivel (${error.message})`; }
+    if (!metadata) return `${relativo}: sidecar sem front matter`;
+    if (!metadata.alvo || path.resolve(projectRoot, String(metadata.alvo)) !== path.resolve(alvo)) return `${relativo}: 'alvo' do sidecar ausente ou nao casa com o arquivo copiado`;
+    if (!/^[0-9a-f]{64}$/.test(String(metadata.alvo_sha256 || ""))) return `${relativo}: sidecar sem 'alvo_sha256' (64 hex)`;
+    const atual = sha256(fs.readFileSync(alvo));
+    if (atual !== String(metadata.alvo_sha256)) return `${relativo}: copia mudou de bytes — sha256 ${atual} difere do 'alvo_sha256' do sidecar`;
+    return null;
+  };
+  if (nome.endsWith(SUFIXO_SIDECAR)) {
+    const alvo = file.slice(0, -SUFIXO_SIDECAR.length);
+    return fs.existsSync(alvo) ? conferirSidecar(file, alvo) : `${relativo}: sidecar orfao, alvo inexistente`;
+  }
+  const sidecar = `${file}${SUFIXO_SIDECAR}`;
+  if (fs.existsSync(sidecar)) return conferirSidecar(sidecar, file);
+  if (nome.endsWith(".md")) {
+    try { const metadata = parseMarkdownFile(file).metadata; if (metadata?.id && metadata.tipo_documento) return null; } catch { /* sem front matter legivel: cai na recusa */ }
+  }
+  if (EXTENSOES_COM_RESEARCH_META.has(path.extname(nome)) && temBlocoResearchMeta(file)) return null;
+  return semCabecalho;
 }
 
 function resolveSources(spec, projectRoot, ownership) {
@@ -422,6 +496,7 @@ function resolveSources(spec, projectRoot, ownership) {
     const outboxArtifact = outboxCandidate;
     const legada = owner || framework || outboxArtifact ? null : entidadeLegada(projectRoot, requested);
     const nascido = owner || framework || outboxArtifact || legada ? null : nascidoNoRepositorio(projectRoot, requested, ownership);
+    if (nascido?.recusa) { recusar(entity, requested, nascido.recusa, "fonte sem cabecalho recusada pela porta nascido-no-repositorio (OP-908)"); continue; }
     if (!owner && !framework && !outboxArtifact && !legada && !nascido) {
       // Ausencia do manifesto NAO e mais motivo de irresolucao — ver `entidadeLegada` e
       // `nascidoNoRepositorio`. O que sobra aqui e ausencia com caminho que reivindica o lado

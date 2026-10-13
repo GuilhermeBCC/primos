@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-247
-estado_operacional: em_conformidade
+estado_operacional: concluida
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: a tarefa falha se ambas as funcoes acertarem 1609 de 1609 (os dois indeterminados viram nao-afetados e a proposta de nota de errata a eles cai); uma tentativa
 criado_em: 2026-10-13T15:45:59.928Z
-atualizado_em: 2026-10-13T20:47:19.114Z
+atualizado_em: 2026-10-13T20:48:37.442Z
 ---
 
 # T-247 — medir a_p de m2_ec_psiE.cpp e de m2_ec_logdetrend_v2.cpp contra a forca bruta em p = 1 mod 3, 13 <= p < 30000

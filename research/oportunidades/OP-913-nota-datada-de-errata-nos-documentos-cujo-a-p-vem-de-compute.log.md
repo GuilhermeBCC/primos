@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-10-13 | sistema | T-239 proposta 4 (RC-T-239) | criacao | achado em T-239 proposta 4 (RC-T-239): Nota datada de errata nos documentos cujo a_p vem de compute_ap_fast com a guarda -c[0] (resultados_m2_ec 05-14, 05-16, logdetrend 05-17 e saidas de T-087, T-089, T-090, T-093, T-094, T-096, T-097, T-104) | 3fccc6b2f8e9 |
+| 2 | 2026-10-13 | revisor-critico | RC-T-239 | extensao | Corpo preenchido com oportunidade, valor, custo, criterio de morte e busca de duplicata, no lugar dos placeholders do template. | 19a9ff264bab |

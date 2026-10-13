@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-10-13 | sistema | RC-T-239 achado A2 | criacao | achado em RC-T-239 achado A2: m2_ec_psiE.cpp:133 tem a mesma guarda -c[0] de m2_ec_fast.cpp:122 (grep -E com espacos); linhas S1/psi_E/S3 de resultados_m2_ec_2026-05-16 (5,76M primos) tem o mesmo defeito por leitura estatica | 95a660c4d9c9 |
+| 2 | 2026-10-13 | revisor-critico | RC-T-239 | extensao | Corpo preenchido com oportunidade, valor, custo, criterio de morte e busca de duplicata, no lugar dos placeholders do template. | 4d6b76de3018 |

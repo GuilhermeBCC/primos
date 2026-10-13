@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-241
-estado_operacional: resultado_entregue
+estado_operacional: em_conformidade
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 1
 criterio_de_morte: a tarefa falha se nenhum registro de execucao do projeto permitir associar algum dos dois limites a uma corrida concreta (fonte: busca com controle positivo na outbox)
 criado_em: 2026-10-12T19:33:30.303Z
-atualizado_em: 2026-10-13T15:45:49.640Z
+atualizado_em: 2026-10-13T15:46:56.356Z
 ---
 
 # T-241 — OP-904, OP-905: desambiguar o TIMEOUT de K=258 (1200 s vs 4 h) e registrar o fechamento do vao de prioridade de h(25) por Hagedorn 2009

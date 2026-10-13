@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-239
-estado_operacional: resultado_entregue
+estado_operacional: falhou
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 1
 criterio_de_morte: a tarefa falha se o sucessor errar a_p em mais de 0 primos da faixa contra a forca bruta, ou se a auditoria nao conseguir determinar para nenhum artefato consumidor se usou compute_ap_fast (fonte: saidas dos scripts da outbox)
 criado_em: 2026-10-12T19:33:30.082Z
-atualizado_em: 2026-10-13T15:38:28.629Z
+atualizado_em: 2026-10-13T15:47:26.167Z
 ---
 
 # T-239 — OP-899: compute_ap_fast erra a_p (guarda -c[0]); conserto em sucessor e auditoria dos resultados que usaram o a_p

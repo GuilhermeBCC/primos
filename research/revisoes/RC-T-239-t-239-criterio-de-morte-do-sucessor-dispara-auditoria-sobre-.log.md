@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-10-13T12:44:22-03:00 | revisor-critico | revisao critica avulsa | criacao | parecer RC-T-239 criado para T-239 por critico-T239-s1 | bcedc4a6a6d6 |
+| 2 | 2026-10-13 | revisor-critico | T-239 | extensao | Corpo do parecer escrito: reproducao independente, achados A1 a A7, explicacao rival e o que nao caiu. | 1d27a6acaba9 |

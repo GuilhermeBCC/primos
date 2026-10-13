@@ -12,7 +12,7 @@ atualizado_em: 2026-10-13
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 913.
+Total: 916.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -90,6 +90,9 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-913 | `registro` | aberta | — | T-239 proposta 4 (RC-T-239) | 2026-10-13 | [[research/oportunidades/OP-913-nota-datada-de-errata-nos-documentos-cujo-a-p-vem-de-compute]] |
 | OP-914 | `registro` | aberta | — | T-239 proposta 5 (RC-T-239) | 2026-10-13 | [[research/oportunidades/OP-914-o-defeito-da-guarda-foi-sinalizado-em-t-091-e-t-092-mu-53x-6]] |
 | OP-915 | `registro` | aberta | — | RC-T-239 achado A2 | 2026-10-13 | [[research/oportunidades/OP-915-m2-ec-psie-cpp-133-tem-a-mesma-guarda-c-0-de-m2-ec-fast-cpp-]] |
+| OP-916 | `defeito` | aberta | — | T-242 | 2026-10-13 | [[research/oportunidades/OP-916-campos-tarefa-id-e-ator-do-sidecar-fontes-tnnn-nao-estao-na-]] |
+| OP-917 | `pesquisa` | aberta | — | T-242 | 2026-10-13 | [[research/oportunidades/OP-917-guardas-de-pino-e-sidecar-nao-detectam-falsificacao-de-histo]] |
+| OP-918 | `defeito` | aberta | — | T-242 | 2026-10-13 | [[research/oportunidades/OP-918-guardas-de-superficie-t-242-ligar-a-validar-js-ou-transicao-]] |
 
 ## Aceitas
 

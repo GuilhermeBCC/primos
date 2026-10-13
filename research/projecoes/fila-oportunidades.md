@@ -12,7 +12,7 @@ atualizado_em: 2026-10-13
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 925.
+Total: 926.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -94,6 +94,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-925 | `pesquisa` | aberta | — | RC-T-245 / T-245 outbox/resultado.md | 2026-10-13 | [[research/oportunidades/OP-925-ablacao-formal-da-guarda-c-0-isolada-de-cornacchia-v2-e-mult]] |
 | OP-926 | `registro` | aberta | — | RC-T-245 / T-245 | 2026-10-13 | [[research/oportunidades/OP-926-consumidores-do-mu-0-12652340-a-10-9-para-a-errata-t-248-lis]] |
 | OP-927 | `pesquisa` | aberta | — | RC-T-245 / T-245 | 2026-10-13 | [[research/oportunidades/OP-927-re-medir-mu-com-a-guarda-corrigida-a-10-9-a-escala-em-que-o-]] |
+| OP-928 | `pesquisa` | aberta | — | RC-T-248 | 2026-10-13 | [[research/oportunidades/OP-928-nulo-de-theta-para-psie-v2-theta-1-0-em-soma-de-media-zero-c]] |
 
 ## Aceitas
 

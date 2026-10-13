@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-248
-estado_operacional: resultado_entregue
+estado_operacional: em_conformidade
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: a tarefa falha se a re-execucao de psiE a 10^8 com a_p corrigido (compute_ap_fast_v2 de T-239) mantiver S1, psi_E e S3 dentro de 1% dos publicados (o defeito nao move os numeros do documento de 2026-05-16); duas escalas (10^6 e 10^7) antes de pivotar; para os documentos de mu, vale a medicao ja aceita de T-245 (nao re-medir)
 criado_em: 2026-10-13T20:44:11.544Z
-atualizado_em: 2026-10-13T21:22:32.419Z
+atualizado_em: 2026-10-13T21:27:32.501Z
 ---
 
 # T-248 — nota de errata nos dois documentos afetados por a_p defeituoso (psiE e logdetrend_v2)

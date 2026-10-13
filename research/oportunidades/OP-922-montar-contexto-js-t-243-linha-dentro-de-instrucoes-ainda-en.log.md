@@ -18,3 +18,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-10-13 | sistema | T-243 | criacao | achado em T-243: montar-contexto.js (T-243): linha '## ' dentro de ## Instrucoes ainda encerra a secao em silencio e perde o resto das instrucoes; o candidato so recusa titulo canonico repetido | 82b021bc26c3 |
 | 2 | 2026-10-13 | revisor-critico | T-243 | correcao | corpo preenchido com medicao de critico-T243-s1 (reproducao, custo, criterio de morte) | 949ccb8225c7 |
+| 3 | 2026-10-13 | revisor-critico | T-243 | correcao | entrada anterior descrevia corpo preenchido, mas a gravacao nao casou os marcadores; corpo gravado agora com as medicoes de critico-T243-s1 | c5efa01278c0 |

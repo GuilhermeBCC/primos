@@ -5,6 +5,7 @@
 // seed com |a_p| preservado. Uso: nulo.exe <nseeds>
 #include <cstring>
 #include <string>
+static const i64 MAX_P=MAXP_VAL; // T-245 s2: o original declara MAX_P local a main; o driver precisa dele em escopo de arquivo
 static uint64_t sm_state;
 static uint64_t sm_next(){ uint64_t z=(sm_state+=0x9E3779B97F4A7C15ULL); z=(z^(z>>30))*0xBF58476D1CE4E5B9ULL; z=(z^(z>>27))*0x94D049BB133111EBULL; return z^(z>>31); }
 struct Smp{double X; double s2r; i64 pi_x;};

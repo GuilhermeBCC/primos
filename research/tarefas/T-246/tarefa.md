@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-246
-estado_operacional: em_conformidade
+estado_operacional: concluida
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: qualquer divergencia contra a forca bruta nos 1609 primos, ou chamada de forca bruta por `p` dentro da funcao; duas tentativas (teste na torcao quadratica; teste do grupo pelo intervalo de Hasse e o expoente) antes de pivotar
 criado_em: 2026-10-13T15:45:59.901Z
-atualizado_em: 2026-10-13T16:02:25.544Z
+atualizado_em: 2026-10-13T20:38:52.650Z
 ---
 
 # T-246 — terceira tentativa de compute_ap sem ambiguidade de candidato (p=13 e p=181)

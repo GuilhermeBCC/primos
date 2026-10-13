@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-244
 ator: critico-T244-s1
 severidade: menor
-estado: aberta
+estado: resolvida
 origem: revisao critica avulsa
 criado_em: 2026-10-13T12:53:40-03:00
-atualizado_em: 2026-10-13T12:53:40-03:00
+atualizado_em: 2026-10-13T12:59:03-03:00
 ---
 
 # RC-T-244 — T-244 sobrevive; um ajuste de escopo: a divergencia de Hajdu-Saradha resolvida pelo corpo so vale para as paginas lidas e a origem segue hipotese

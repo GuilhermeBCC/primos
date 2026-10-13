@@ -12,7 +12,7 @@ atualizado_em: 2026-10-13
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 918.
+Total: 919.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -90,6 +90,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-917 | `pesquisa` | aberta | — | T-242 | 2026-10-13 | [[research/oportunidades/OP-917-guardas-de-pino-e-sidecar-nao-detectam-falsificacao-de-histo]] |
 | OP-918 | `defeito` | aberta | — | T-242 | 2026-10-13 | [[research/oportunidades/OP-918-guardas-de-superficie-t-242-ligar-a-validar-js-ou-transicao-]] |
 | OP-920 | `defeito` | aberta | — | T-244 (propostas.md, confirmada por RC-T-244) | 2026-10-13 | [[research/oportunidades/OP-920-t-244-grava-papel-revisor-integrador-em-tarefa-md-mas-o-exec]] |
+| OP-921 | `defeito` | aberta | — | T-245 etapa 0, cientifico-T245-s1, 2026-10-13: bundle/prova-contexto.md l.89 e l.95 (grep -n compute-ap bundle/prova-contexto.md) | 2026-10-13 | [[research/oportunidades/OP-921-montar-contexto-build-publica-o-bundle-com-fonte-declarada-e]] |
 
 ## Aceitas
 

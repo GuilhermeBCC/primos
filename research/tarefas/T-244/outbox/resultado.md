@@ -55,18 +55,15 @@ remover de volta devolve o original byte a byte (nenhuma linha existente muda); 
 (as três figuras `codigo/figures/*.png`, que não estão no bundle) e os mesmos 3 com as notas (a primeira versão do bloco A tinha `O(n^2)` fora do modo
 matemático e dava 2 erros a mais; corrigida antes de entregar); o texto do PDF mostra a identificação da nota 2 vezes (visível).
 
-## 3. Compatibilidade com `T-241` (a pedido da ordem)
+## 3. Compatibilidade com `T-241`
 
-`nota-datada.md` §0: ordem **`T-241` primeiro, `T-244` depois**, mas independentes; âncora do draft por texto (a nota de `T-241` desloca as linhas
-abaixo da l.73); `.log.md` do draft criado por quem entrar primeiro e anexado pelo segundo (as duas variantes de entrada estão em §1); nos PSQ,
-`sobrepor-nota.js` acrescenta ao fim e as notas coexistem em qualquer ordem. Nenhum conteúdo se repete: `T-241` trata de K = 258 e Hagedorn.
+`T-241` já está aplicada no draft (visível, com `.log.md` de 2 entradas) e nos PSQ (entrada 5). `nota-datada.md` §0: `T-244` vem depois; âncora do draft por texto; entrada 3 anexada ao `.log.md`; nos PSQ, `sobrepor-nota.js` acrescenta ao fim. Nenhum conteúdo se repete: `T-241` trata de K = 258 e Hagedorn. O bundle guarda o draft anterior a `T-241` (246 linhas); o arquivo vivo tem 269.
 
 ## 4. Anomalias e limites
 
 1. **Papel da tarefa.** `tarefa.md` grava `papel: revisor-integrador` (herdado da proposta de `T-240`); T-240 a T-243 dizem `agente-cientifico`. O `papel.md` do bundle é por isso o do
    integrador e a allowlist teve de ser ampliada na montagem. A execução foi do `agente-cientifico` por ordem direta, escreveu só na `outbox`. Registrado em `propostas.md`.
-2. **A nota de `T-241` ao draft estava proposta como comentário `%` invisível**, e a norma §7.2 pede nota visível com os marcadores
-   `% --- nota datada ... ---`. O parecer dela é que decide (`RC-T-241`); esta tarefa não a edita.
+2. **Forma da nota de `T-241`:** a proposta era comentário `%`, mas a aplicada é visível; sem divergência.
 3. **O dossiê C-020 também carrega a ressalva "corpo de Iwaniec 1978 não foi lido"** (nota de `T-227`, `nota-datada.md` de `T-227` l.168). Não está no bundle; a nota
    extra (§3 de `nota-datada.md`) fica condicionada a `--simular` e a posição **não foi medida** por esta tarefa.
 4. **Posições dos PSQ** (l.31-51, 53-77; 31-74, 76-100) são medições da etapa 0 (2026-10-13), não repetidas na etapa 1; a ferramenta recalcula a posição.

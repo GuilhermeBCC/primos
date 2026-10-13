@@ -1,0 +1,37 @@
+PRE-REGISTRO T-247 (escrito por cientifico-T247-s1 em 2026-10-13, ANTES de compilar ou contar qualquer coisa do programa de medicao)
+
+Fonte da hipotese: OP-915 e RC-T-239 A2 (no bundle); T-239/outbox/tabelas/medicao-ap-30000.txt (no bundle). Nenhum numero abaixo foi medido por mim ainda.
+
+HIPOTESE. Se a `compute_ap_fast` de m2_ec_psiE.cpp (guarda `c[i]==c[0]||c[i]==-c[0]` na l.133) e a `compute_ap` de m2_ec_logdetrend_v2.cpp
+(mesma guarda, l.74 da copia recuperada) tem o mesmo defeito de m2_ec_fast.cpp (candidato -c[0] nunca testado, pois c[1]==-c[0]),
+entao ambas devolvem a_p errado em uma fracao relevante dos primos p = 1 mod 3, 13 <= p < 30000, porque a unica diferenca para a
+compute_ap_fast original e o ponto P (x<200 em vez de varrer ate achar) e, quando o a_p verdadeiro e -c[0], a funcao so pode devolver outro candidato ou 0.
+
+PREDICAO (a medir, nao a assumir). Contra a contagem de pontos por forca bruta (p+1-N, N por tabela de quadrados):
+  P1. controle positivo: a `compute_ap_fast` de m2_ec_fast.cpp, extraida pelo mesmo gerador, acerta 1319 de 1609 (T-239, medicao-ap-30000.txt). [relato: T-239]
+  P2. psiE e logdetrend_v2: acertos proximos de 1319 de 1609 (mesma logica de decisao; as tres usam `cornacchia` original e o teste [p+1-c]P=O com um ponto).
+      Esta predicao e fraca: o ponto P de psiE/logdetrend_v2 e achado por x<200 e o de fast e o mesmo laco; se P coincidir, os acertos coincidem exatamente.
+  P3. as duas copias de psiE (com e sem contador OP-152) coincidem primo a primo (diferem so em contador e printf, lido no diff).
+  P4. a_p = 0 em todo p = 2 mod 3 (guarda inicial `p%3==2` das tres).
+
+CRITERIO DE SUCESSO (hipotese apoiada). Pelo menos uma das duas funcoes erra a_p em pelo menos 1 primo dos 1609 (N medido) contra a forca bruta.
+CRITERIO DE MORTE (abandonada). AMBAS as funcoes acertam todos os primos (1609 de 1609, ou o N medido de N) => os dois indeterminados viram
+nao-afetados e a proposta de nota de errata a eles cai. Uma tentativa; nao iterar. Se so uma acerta todos, o criterio NAO dispara (a outra e afetada).
+Divergencia de a_p so conta se o ground truth do instrumento passar; ground truth falhou => execucao `erro`, nao evidencia.
+
+GROUND TRUTH DO INSTRUMENTO (tem de aparecer no output antes das contagens; falhou algo, nada do programa vale):
+  G1. pi(10^6) = 78498 por crivo proprio do programa de medicao.
+  G2. forca bruta por tabela de quadrados == forca bruta por criterio de Euler (powmod) em TODO primo 5 <= p < 30000; 0 discordancias.
+  G3. |a_p| <= 2 sqrt(p) em todo primo; a_p = 0 em todo p = 2 mod 3; em todo p = 1 mod 3, 4p - a_p^2 = 3 b^2 com b inteiro (propriedade CM
+      de y^2 = x^3 + 7, verificada sem usar nenhuma funcao dos programas sob teste).
+  G4. contagem de p = 1 mod 3 em [13, 30000): reportar o medido (T-239 diz 1609).
+  G5. controle positivo: m2_ec_fast.cpp -> 1319 acertos. Se nao reproduzir, o instrumento extrai/rodar de modo diferente do de T-239 e nada vale.
+
+EXTRACAO. Cada fonte e cortada por texto (cabecalho ate a funcao inclusive); o gerador afirma que o corte aparece byte a byte no .cpp gerado e imprime
+o sha256 do corte. Nenhuma edicao do fonte. O main de contagem e comum e fica DEPOIS do corte. Funcao medida: `compute_ap_fast(i64)` (fast, psiE) e `compute_ap(i64)` (logdetrend_v2).
+
+RIGOR PRETENDIDO. R2 (verificacao computacional exaustiva na faixa declarada contra metodo independente; sem prova formal; nao vale fora da faixa).
+Controles: nao ha estatistica candidata nem dado aleatorio, modelo nulo e seeds nao se aplicam. Estado da maquina e tempo: informativos.
+
+AUDITORIA (parte B): regra afetado / nao-afetado / indeterminado como em T-239; pelo trecho, nao pelo nome. Efeito numerico em S1/psi_E/S3 ate 10^8 e theta (10^9) NAO e medido aqui.
+Tentativas: 1.

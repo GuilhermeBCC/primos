@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-244
-estado_operacional: devolvida
+estado_operacional: resultado_entregue
 papel: revisor-integrador
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: morre se, ao reconferir `verifica-t240.js` contra os extratos de T-240, qualquer das tres formas (T1/T2, T6/T7, T13/T14) nao reencontrar o trecho, ou se as linhas do draft e dos RESUMO ja tiverem nota datada que cita o corpo lido de Iwaniec (conferir com `busca-literal.js buscar --termo "T-240" --em artigos --em research/linhagens` com controle positivo)
 criado_em: 2026-10-12T23:55:42.139Z
-atualizado_em: 2026-10-13T15:56:38.151Z
+atualizado_em: 2026-10-13T15:58:14.561Z
 ---
 
 # T-244 — aplicar nota datada com o corpo de Iwaniec 1971 e 1978 (draft l.23/76/190, dois RESUMO, notas de T-227 e T-232)

@@ -1,0 +1,6 @@
+GROUND_TRUTH pi(10^6)=78498 esperado 78498 OK
+p=13: v3=7 bf=7
+p=181: v3=-26 bf=-26
+RESULTADO primos p=1 mod 3 em [13,100000]: total=4783 divergencias=0 oraculos_discordam=0
+ALVO primos p=1 mod 3 em [13,30000): total=1609 divergencias=0
+TEMPO v3 total=0.010975 s por chamada=2.295e-06 s (n=4783)

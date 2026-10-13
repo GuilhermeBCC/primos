@@ -47,7 +47,7 @@ bloco B: 9 linhas, marcadores ok, chaves e $ balanceados, sem % no corpo
 # E. insercao simulada e compilacao (pasta temporaria)
 ancoras (linhas 1-based do draft de hoje): bloco B depois da l.214; bloco A depois da l.88
 reversivel: sem os blocos o draft volta byte a byte ao original (nenhuma linha existente mudou)
-draft depois: 260 linhas (wc -l), sha256 e088662a4635db2614a47956dda6c8803073ad39b21055593e2c8b8c67baabee
+draft depois: 260 linhas (wc -l), sha256 05f82e1c3fa20078846dd42d0127a87c37fb152b7a130413b15c3a2a53a5fbd8
 motor: MiKTeX-pdfTeX 4.23 (MiKTeX 25.12)
 original: erros 3 [! Package pdftex.def Error: File `codigo/figures/fig3_quadratic_scaling.png' no | ! Package pdftex.def Error: File `codigo/figures/fig1_branches_explosion.png' n | ! Package pdftex.def Error: File `codigo/figures/fig2_solution_collapse.png' no], paginas 8
 com notas: erros 3 [! Package pdftex.def Error: File `codigo/figures/fig3_quadratic_scaling.png' no | ! Package pdftex.def Error: File `codigo/figures/fig1_branches_explosion.png' n | ! Package pdftex.def Error: File `codigo/figures/fig2_solution_collapse.png' no], paginas 10

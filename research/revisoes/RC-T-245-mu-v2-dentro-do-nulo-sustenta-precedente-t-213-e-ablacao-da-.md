@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-245
 ator: critico-T245-s1
 severidade: maior
-estado: aberta
+estado: resolvida
 origem: T-245 outbox/resultado.md
 criado_em: 2026-10-13T18:01:19-03:00
-atualizado_em: 2026-10-13T18:01:19-03:00
+atualizado_em: 2026-10-13T18:09:33-03:00
 ---
 
 # RC-T-245 — mu(v2) dentro do nulo sustenta; precedente T-213 e ablacao da guarda ausentes

@@ -1,0 +1,19 @@
+---
+id: research.historico.revisoes-rc-t-247-t-247-sobrevive-medicao-reproduz-rotulo-afetado-e-provenienc
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/revisoes/RC-T-247-t-247-sobrevive-medicao-reproduz-rotulo-afetado-e-provenienc.md
+criado_em: 2026-10-13T17:42:48-03:00
+atualizado_em: 2026-10-13T17:42:48-03:00
+---
+
+# Histórico — RC-T-247-t-247-sobrevive-medicao-reproduz-rotulo-afetado-e-provenienc.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-10-13T17:42:48-03:00 | revisor-critico | OP-915 | criacao | parecer RC-T-247 criado para T-247 por critico-T247-s1 | 81955b33a306 |

@@ -12,7 +12,7 @@ atualizado_em: 2026-10-12
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 908.
+Total: 910.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -86,6 +86,8 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-908 | `defeito` | aberta | — | Z-098 (T-231, OP-881); zelador-2026-10-12-s1 promoveu por tocar montar-contexto.js, que T-237 pode remontar | 2026-10-12 | [[research/oportunidades/OP-908-montar-contexto-js-a-porta-nascidonorepositorio-l-377-424-ac]] |
 | OP-909 | `defeito` | aberta | — | T-237 reentrega (critico-T237-s1) | 2026-10-12 | [[research/oportunidades/OP-909-objetivos-md-sem-guarda-do-bloco-do-dono-e-notas-de-artigos-]] |
 | OP-910 | `pesquisa` | aberta | — | T-240 / RC-T-240 (proposta 2 confirmada) | 2026-10-12 | [[research/oportunidades/OP-910-hajdu-saradha-2012-atribui-h-r-r-2-log-r-ao-artigo-de-iwanie]] |
+| OP-911 | `defeito` | aberta | — | T-241 (propostas.md 1; RC-T-241) | 2026-10-12 | [[research/oportunidades/OP-911-hagedorn-tabela-1-citada-por-linha-86-em-op-905-e-res-t-236-]] |
+| OP-912 | `pesquisa` | aberta | — | T-241 (propostas.md 2; RC-T-241) | 2026-10-12 | [[research/oportunidades/OP-912-reexecutar-orquestrador-transicao-fase-e-solver-bs-multi-em-]] |
 
 ## Aceitas
 

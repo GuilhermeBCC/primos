@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: pesquisa
 classe_defeito: nao-classificada
-estado: aberta
+estado: encerrada
 origem: T-232 / RC-T-232 proposta 1
 criado_em: 2026-10-11
-atualizado_em: 2026-10-11
+atualizado_em: 2026-10-12
 ---
 
 # OP-903 — Vao de literatura: corpo de Iwaniec 1978 e 1971 nunca lido; atribuicao de cota com log vem so de terceiros (draft Frente C l.178)

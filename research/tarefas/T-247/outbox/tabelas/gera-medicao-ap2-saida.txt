@@ -1,0 +1,17 @@
+nome=fast fonte sha256 (bytes brutos) = 4a367ad3ab25bb4bfd5e8ddf55ed68ff60121aa396b65d912eac54a692d48e7e
+corte verbatim = chars 0..4988 (128 linhas), sha256 do corte = 51bcb184b1bf301965eff75c6d514a7c740d7fbb98f30487bf2fa8af6c1b1559
+funcao medida = compute_ap_fast (definicao unica: "int compute_ap_fast(i64 p){")
+main sha256 = 82aa74b1181084360b4e77a1fc1cc9189acabc8057f2d87a2af0c682c97ef18d
+nome=ldv2 fonte sha256 (bytes brutos) = 3308a384818070cc0426036201e9a33c701e5c3248b5d3579c799f85b4d6daf3
+corte verbatim = chars 0..3767 (78 linhas), sha256 do corte = 6895338ed866152a2548bf828af24e4f0b0e345b49a9bc2697cfd62fe8343c1e
+funcao medida = compute_ap (definicao unica: "int compute_ap(i64 p){")
+main sha256 = 82aa74b1181084360b4e77a1fc1cc9189acabc8057f2d87a2af0c682c97ef18d
+nome=psiE fonte sha256 (bytes brutos) = 56570a3d12a93bceb86aed18fa55b28c4e571b5872bdc17ca21465e583706d9f
+corte verbatim = chars 0..5974 (140 linhas), sha256 do corte = 8712c1617dc3e55136651e2578b6005a791168925a0966599644515e9941638b
+funcao medida = compute_ap_fast (definicao unica: "int compute_ap_fast(i64 p) {")
+main sha256 = 82aa74b1181084360b4e77a1fc1cc9189acabc8057f2d87a2af0c682c97ef18d
+nome=psiEpre fonte sha256 (bytes brutos) = b8b6ea9a7fea1113e893452096dfabfbfa4953be4da0093b7c819e30b45383ab
+corte verbatim = chars 0..5411 (132 linhas), sha256 do corte = 041e423ac9a14d8ca1edaed2166152883f1058f4ca0a9eb188a07cbb6f882bc8
+funcao medida = compute_ap_fast (definicao unica: "int compute_ap_fast(i64 p) {")
+main sha256 = 82aa74b1181084360b4e77a1fc1cc9189acabc8057f2d87a2af0c682c97ef18d
+g++.exe (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r7) 15.2.0

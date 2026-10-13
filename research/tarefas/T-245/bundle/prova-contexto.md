@@ -1,14 +1,14 @@
 ---
-id: bundle:e73cf760-4b34-447c-b8e2-45847d4e3bef:prova-contexto
+id: bundle:43476c6b-1e52-4aed-9d21-e9ff6cb6f6ab:prova-contexto
 tipo_documento: avaliacao.auditoria
 estado_documental: final
 autoria: Guilherme Farias Lima
 gerado_por: agente-cientifico
-bundle_id: bundle:e73cf760-4b34-447c-b8e2-45847d4e3bef
-tarefa_sha256: a6eb8535c7b69ebee2968a25b6b209d6256c0058da7ed3bdff4d2411e5fbdad1
+bundle_id: bundle:43476c6b-1e52-4aed-9d21-e9ff6cb6f6ab
+tarefa_sha256: 4e5eff4ef271dfc7aa5443c4d3911b5003437a19cf442870c905f37ab4ba3e31
 tarefa_contrato_sha256: 47c22f62f32732ea81322eb6c3af5aa612af13f968f5765e0010faf6862e16fc
 manifesto_propriedade_sha256: c7a5753f43a4c39a2a0402675d4d5cc3c7fb102eaf9ceef276cda405cd8add3e
-contexto_sha256: 166c18f9c195b784cea289c12d933b787f1346524730aa3cfcaaa297cc5b795b
+contexto_sha256: a44d35f14ad6d4998efd8f4445999c1d6791faa142e7bdf2dac1e9b9cb02af5d
 ---
 
 # Prova de contexto
@@ -57,6 +57,7 @@ contexto_sha256: 166c18f9c195b784cea289c12d933b787f1346524730aa3cfcaaa297cc5b795
 | research.schemas.oportunidade.v1 | research/schemas/oportunidade.schema.md | research/schemas/oportunidade.schema.md | research |  | 2eb964914fa488abd383572650bd8be9625496d28b8c6ba8d9abc42d78cd2267 | utf-8 | 2eb964914fa488abd383572650bd8be9625496d28b8c6ba8d9abc42d78cd2267 | 3605 | 2eb964914fa488abd383572650bd8be9625496d28b8c6ba8d9abc42d78cd2267 | 3605 | 3cbf8bd9 | 2026-09-07 |
 | artefato:fontes-legadas/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_fast.cpp | fontes-legadas/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_fast.cpp | fontes-legadas/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_fast.cpp | obsidian |  | 4a367ad3ab25bb4bfd5e8ddf55ed68ff60121aa396b65d912eac54a692d48e7e | utf-8 | 4a367ad3ab25bb4bfd5e8ddf55ed68ff60121aa396b65d912eac54a692d48e7e | 13159 | 4a367ad3ab25bb4bfd5e8ddf55ed68ff60121aa396b65d912eac54a692d48e7e | 13159 | 24597b9a | 2026-08-31 |
 | artefato:research/tarefas/T-211/outbox/codigo-recuperado/m2_ec_logdetrend.cpp | research/tarefas/T-211/outbox/codigo-recuperado/m2_ec_logdetrend.cpp | research/tarefas/T-211/outbox/codigo-recuperado/m2_ec_logdetrend.cpp | research | concluida | bcedb551c99ae61b8448f09fb43429ae470752417c10aae88ae26ecb9ea5547a | utf-8 | bcedb551c99ae61b8448f09fb43429ae470752417c10aae88ae26ecb9ea5547a | 13510 | bcedb551c99ae61b8448f09fb43429ae470752417c10aae88ae26ecb9ea5547a | 13510 | 595d5d54 | 2026-10-02 |
+| artefato:research/tarefas/T-239/outbox/codigo/compute-ap-sucessor.cpp | research/tarefas/T-239/outbox/codigo/compute-ap-sucessor.cpp | research/tarefas/T-239/outbox/codigo/compute-ap-sucessor.cpp | research | falhou | 5642275fe52d5c5544eaf0a1da4e1e1d815b8585cae920dddc09c38fc8726327 | utf-8 | 5642275fe52d5c5544eaf0a1da4e1e1d815b8585cae920dddc09c38fc8726327 | 3944 | 5642275fe52d5c5544eaf0a1da4e1e1d815b8585cae920dddc09c38fc8726327 | 3944 | 403613c9 | 2026-10-12 |
 | artefato:research/tarefas/T-235/outbox/codigo/cornacchia-sucessor.cpp | research/tarefas/T-235/outbox/codigo/cornacchia-sucessor.cpp | research/tarefas/T-235/outbox/codigo/cornacchia-sucessor.cpp | research | concluida | 82eb6a18f8195947749a5780808fa0ca638d624c27feb589c979b7eee03dbaa0 | utf-8 | 82eb6a18f8195947749a5780808fa0ca638d624c27feb589c979b7eee03dbaa0 | 4414 | 82eb6a18f8195947749a5780808fa0ca638d624c27feb589c979b7eee03dbaa0 | 4414 | 140e55d7 | 2026-10-11 |
 | artefato:research/tarefas/T-239/outbox/resultado.md | research/tarefas/T-239/outbox/resultado.md | research/tarefas/T-239/outbox/resultado.md | research | falhou | 080bfd114aac26bc6ae49f86ee8a64af050b920c400a45d640ad4031ae87f65b | utf-8 | 080bfd114aac26bc6ae49f86ee8a64af050b920c400a45d640ad4031ae87f65b | 16929 | 080bfd114aac26bc6ae49f86ee8a64af050b920c400a45d640ad4031ae87f65b | 16929 | 9d850782 | 2026-10-13 |
 | artefato:research/tarefas/T-239/outbox/tabelas/medicao-ap-30000.txt | research/tarefas/T-239/outbox/tabelas/medicao-ap-30000.txt | research/tarefas/T-239/outbox/tabelas/medicao-ap-30000.txt | research | falhou | 69cd7dfdc354812f5c939fb99fb8639daa6a3b54039dbdfa5ade047b7f634d1d | utf-8 | 702412f76552b6a564b9b44718505771d43f7d2d0a7c7ca771e0931b79b500bf | 2859 | 69cd7dfdc354812f5c939fb99fb8639daa6a3b54039dbdfa5ade047b7f634d1d | 2819 | 403613c9 | 2026-10-12 |
@@ -71,10 +72,10 @@ contexto_sha256: 166c18f9c195b784cea289c12d933b787f1346524730aa3cfcaaa297cc5b795
 |---|---|
 | tarefa.md | 2126 |
 | papel congelado | 29491 |
-| manifesto de montagem | 15220 |
+| manifesto de montagem | 15226 |
 | instrucoes | 2160 |
-| fontes congeladas | 566167 |
-| totalBytes comparado ao teto | 615164 |
+| fontes congeladas | 570111 |
+| totalBytes comparado ao teto | 619114 |
 
 ## Exclusoes
 
@@ -86,13 +87,11 @@ contexto_sha256: 166c18f9c195b784cea289c12d933b787f1346524730aa3cfcaaa297cc5b795
 | fontes-legadas/.../m2_ec_psiE.cpp, m2_ec_detrended.cpp, m2_ec_logdetrend_v2 | outras compute_ap sem esta guarda ou fonte ausente (T-239 resultado.md §6); fora do objeto |
 | research/tarefas/T-239/outbox/tabelas/varredura-consumidores.txt, classificacao-consumidores.csv | auditoria de consumidores (parte B de T-239); nao e insumo da re-medicao |
 | research/linhagens/psq/*, research/projecoes/, research/tarefas/*/bundle, *.log.md | espelhos, vistas geradas e historicos |
-| research/tarefas/T-239/outbox/codigo/compute-ap-sucessor.cpp | origem_estado ausente; atual falhou |
 
 ## Referencias nao resolvidas
 
 | referencia | motivo |
 |---|---|
-| artefato:research/tarefas/T-239/outbox/codigo/compute-ap-sucessor.cpp | outbox mutavel em falhou; declare origem_estado=falhou na linha do arquivo para congelar conscientemente |
 
 ## Registro que ja mediu estas entidades
 
@@ -103,4 +102,4 @@ contexto_sha256: 166c18f9c195b784cea289c12d933b787f1346524730aa3cfcaaa297cc5b795
 | research/oportunidades/OP-919-criterio-de-morte-de-t-245-usa-mu-v2-mu-original-com-denomin.md | RC-T-239, OP-919 | titulo | OP-919 — Criterio de morte de T-245 usa mu(v2)/mu(original) com denominador no ruido e lim |
 | research/revisoes/RC-T-239-t-239-criterio-de-morte-do-sucessor-dispara-auditoria-sobre-.md | RC-T-239 | titulo | RC-T-239 — T-239: criterio de morte do sucessor dispara; auditoria sobre-conta afetados po |
 
-Total comparado ao teto (`totalBytes`): 615164. Limite: 1000000.
+Total comparado ao teto (`totalBytes`): 619114. Limite: 1000000.

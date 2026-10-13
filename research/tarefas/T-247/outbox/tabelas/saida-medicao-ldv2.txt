@@ -1,0 +1,13 @@
+PROGRAMA SOB TESTE: ldv2
+G1 pi(10^6) = 78498 (esperado 78498) OK
+G3 nota: p=7 excluido da checagem CM (27*D*D=1323=3^3*7^2: reducao ruim, curva singular mod 7; a_7=0)
+G2 tabela-de-quadrados vs Euler, primos 5<=p<30000: n=3243 discordancias=0 OK
+G3 Hasse violacoes=0 OK ; p=2 mod 3: n=1633 a_p!=0: 0 OK ; p=1 mod 3 (exceto p=7): n=1609 sem 4p-a^2=3b^2: 0 OK
+G4 primos p=1 mod 3 com 13<=p<30000 : 1609 (T-239: 1609)
+
+CONTAGEM (p=1 mod 3, 13<=p<30000, N=1609): acertos=1319 erros=290 ; dos erros: devolve 0=287, devolve -verdade=3, outro valor=0 ; verdade==-c[0] (c[0]=2s+t de cornacchia||eisenstein_bf)=288 ; sem representacao=0
+  primeiros erros (p,verdade,obtido): (67,-11,0) (157,-14,0) (181,-26,26) (241,-17,0) (283,-25,0) (307,-19,0) (439,-28,0) (457,-31,0) (577,-35,0) (619,-49,0) (787,-31,0) (907,-59,0)
+INFORMATIVO p=2 mod 3, 11<=p<30000: n=1632 funcao devolve !=0 em 0 primos
+EXTENSAO (informativa, nao e criterio): 13<=p<100000, p=1 mod 3, N=4783: erros=811
+
+tempo (informativo): parede=10.602s cpu=10.602s cpu/parede=1.000

@@ -1,11 +1,11 @@
 ---
-id: bundle:e73cf760-4b34-447c-b8e2-45847d4e3bef
+id: bundle:43476c6b-1e52-4aed-9d21-e9ff6cb6f6ab
 tipo_documento: operacao.manifesto_contexto
 estado_documental: final
 autoria: Guilherme Farias Lima
 gerado_por: agente-cientifico
-bundle_id: bundle:e73cf760-4b34-447c-b8e2-45847d4e3bef
-assembled_at: 2026-10-13T15:54:59.671Z
+bundle_id: bundle:43476c6b-1e52-4aed-9d21-e9ff6cb6f6ab
+assembled_at: 2026-10-13T16:02:41.814Z
 tarefa_id: T-245
 papel: agente-cientifico
 limite_bytes: 1000000

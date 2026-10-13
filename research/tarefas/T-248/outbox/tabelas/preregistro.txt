@@ -1,0 +1,20 @@
+T-248 preregistro (cientifico-T248-s1, 2026-10-13), escrito ANTES de qualquer corrida de m2_ec_psiE.
+
+OBJETO. m2_ec_psiE.cpp (fontes-legadas, bundle/arquivos), compilado (a) VERBATIM = "orig" e (b) com compute_ap_fast trocado por
+compute_ap_fast_v2 (T-239) + cornacchia_v2 (T-235), inseridos antes de `int main(` = "v2". Escalas MAX_P = 10^6, 10^7, 10^8.
+Publicado (resultados_m2_ec_2026-05-16.md, tabela das 3 somas, 5,76M primos ate 10^8): theta S1 = 1.423, theta psi_E = 1.500, theta S3 = 0.918 [relato: leitura da tabela das 3 somas em resultados_m2_ec_2026-05-16.md, linhas 8-10 do documento; tambem em fontes-legadas via sed -n 1,30p].
+Observacao: o documento publica os EXPOENTES theta (regressao log-log do programa), nao as somas. A comparacao de 1% e sobre o theta (relativo: |obs-pub|/pub).
+Tambem reporto os valores finais S1, psi_E, S3 de cada corrida (linha da tabela em X mais proximo do limite) como informativos.
+
+HIPOTESE (do Guilherme, via OP-915/T-247; aqui teste computacional). Se S1, psi_E e S3 do documento foram produzidos por psiE com a_p errado
+em ~18% dos primos p=1 mod 3 (T-239/T-247), entao com a_p correto (v2) os tres theta a 10^8 mudam mais que 1% em relacao ao publicado.
+PREDICAO P1: orig a 10^8 reproduz os theta publicados dentro de 1% nos tres (controle positivo do instrumento e da atribuicao documento->programa).
+PREDICAO P2: v2 a 10^8: |theta - publicado|/publicado > 1% em pelo menos um dos tres; o esperado e que psi_E e S1 (que o documento diz crescerem como X^1.5 e X^1.4) deixem de crescer assim (a_p sem vies), logo theta bem menor que 1.4.
+CONTROLES: pi(10^k) = campo "COMPLETO: N primos" + 2, porque o main de psiE faz `if (p < 5) continue` e portanto nao conta 2 e 3; esperado pi(10^6)=78498, pi(10^7)=664579, pi(10^8)=5761455 [relato: tabela do papel agente-cientifico s3, conferida de novo pela saida].
+SENTINELA do programa (falhas de a_p) reportada. Maquina: %CPU e memoria antes da corrida.
+
+CRITERIO DE MORTE (front matter de T-248): a tarefa FALHA se, a 10^8, S1, psi_E e S3 (theta) com v2 ficarem TODOS dentro de 1% dos publicados.
+Duas escalas (10^6 e 10^7) antes de pivotar: sao corridas tambem, e reportadas; o criterio e lido em 10^8. Tentativa unica por escala; nao itero.
+Se o controle P1 falhar, o resultado de v2 nao vale para o documento: declaro `inconclusivo` para a comparacao e mantenho as notas como "leitura".
+RIGOR PRETENDIDO: R2 (execucao reproduzivel; sem oraculo de a_p nesta escala - a corretude de v2 vem de T-239/T-245).
+LIMITES: um unico produtor (psiE); mu/theta de logdetrend nao sao re-medidos (T-245); 10^9 nao medido (OP-927).

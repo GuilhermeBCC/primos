@@ -34,7 +34,7 @@ em `OP-904` e `OP-905`) vem por último, porque cita as duas.
 ## 1. OP-904 — `artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex`
 
 **Superfície.** Mesmo regime do bloco de `T-232` neste arquivo: não há entrada em `propriedade.md`, vive em
-`artigos/`, e a nota é comentário LaTeX `%` (invisível no PDF; `FONTES-E-ESCRITA.md` §7.2). **Mudança em relação a
+`artigos/`, e a nota é um bloco **visível que compila e aparece no documento**, rotulado como nota datada interna e delimitado pelos dois marcadores exatos `% --- nota datada T-241 / OP-904 (data) ---` e `% --- fim da nota datada T-241 ---` (`FONTES-E-ESCRITA.md` §7.2; precedente conforme: `artigos/05_riemann_geometric_constraint/en/main.tex`, T-228). O `.pdf` versionado ao lado, se houver, fica defasado até o dono recompilar (§7.4). **Compilação de teste** numa cópia na pasta temporária do sistema (o draft com o bloco inserido após o `\end{table}` da `tab:validation`; `pdflatex -interaction=nonstopmode`): `rc=1`, com `Output written on d.pdf (9 pages)`; os únicos erros (`!`) são 3 `pdftex.def` por figuras `codigo/figures/*.png` ausentes da cópia, anteriores ao bloco; nenhum erro vem do bloco. **Mudança em relação a
 `T-232`:** a §7 foi aplicada depois dele (`T-237`) e exige `.log.md` companheiro **no mesmo ato da primeira alteração
 sob a seção** (§7.5). O draft ainda não o tem (`ls` na montagem: só `draft_artigo_fase1.tex` na pasta). Portanto o
 integrador cria `draft_artigo_fase1.tex.log.md` com duas entradas (abaixo). A entrada 1 descreve o arquivo **antes
@@ -82,34 +82,36 @@ produziu o K = 258 da tabela do draft.
    não dizem em quanto tempo o modelo do orquestrador resolveria K = 255..257 (o modelo é outro); `713 <= 1200` é
    compatibilidade numérica, não evidência.
 
-**Onde inserir** (acréscimo de linhas `%`; nenhuma linha existente muda): **logo depois do `\end{table}` da tabela
+**Onde inserir** (acréscimo de um bloco LaTeX visível entre os marcadores; nenhuma linha existente muda): **logo depois do `\end{table}` da tabela
 `tab:validation`** (a de `\label{tab:validation}` e legenda com `timed out at 1200s`), antes da linha em branco que
 precede `\subsection{Quadratic Scaling}`. As linhas 71-75 observadas na montagem valem só para o arquivo congelado:
 **`T-244` também aplica nota neste draft e nos PSQ**, então o integrador acha a âncora por conteúdo e não por número de
 linha.
 
 ```latex
-% --- dated note T-241 / OP-904 (2026-10-12); addition only, nothing above was changed ---
-% The caption of Table tab:validation (line 71) says the solver timed out at 1200 s for K=258. The lab texts say 4 h:
-% Bacias CRT, Experiment 10 (line 605 of the source); RESUMO.md of this same folder (line 24); and the Frente G
-% article (Experiment 9, K=258 and K=260 ">4 h"; Bacias "Experiment 10" and the article's "Experiment 9" are the
-% same experiment). Reading the project records
-% [research/tarefas/T-241/outbox/codigo/verifica-t241.js, sections C-E; code recovered with git show 4dcad5c4]:
-%  - 1200 s: INFERRED to be timeout_sec=1200 (line 97) of orquestrador_transicao_fase.py, the Frente C script that
-%    records status, wall time and branches (the method paragraph, line 48, describes those three). It stops at the
-%    first TIMEOUT. Its model uses integer phase variables with OnlyEnforceIf; it does not fix phi_2.
-%  - 4 h: reported for the lab experiment, whose model (8 threads, one-hot Boolean variables, phi_2 fixed to 0) is
-%    described only in the Frente G article (line 271). INFERRED to resemble solver_bs_multi.py by formulation, not
-%    by use: that script targets B=101..109 with 300 s. No surviving script carries 4 h.
-%  - Rival explanation, not excluded (H1'): the caption took 1200 s from the orquestrador constant for a K=258 that
-%    actually came from the 4 h run; RESUMO.md line 24 of the same folder says 4 h.
-% So the two limits belong to two different CP-SAT models. Which of them produced the K=258 TIMEOUT of this table is
-% NOT recorded anywhere found: no log, CSV or output of either run exists in the git tree of commit 4dcad5c4
-% (0 candidate paths; the reviewer reports the same over the whole git history); the attribution above rests on a code constant and on text, not on a run record.
-% The Frente C texts also disagree with each other (this caption: 1200 s; RESUMO.md line 24: 4 h).
-% Suggested for the author to decide (NOT applied): state in the caption the limit and the model of the run
-% actually reported, or cite both runs.
-% --- end of dated note ---
+% --- nota datada T-241 / OP-904 (2026-10-12); acrescimo, nada acima foi alterado ---
+\noindent\emph{Dated note (2026-10-12; T-241, from OP-904). Internal project note, not author text.}
+The caption of Table~\ref{tab:validation} says the solver timed out at 1200~s for $K=258$. The lab texts say
+4~h: Bacias CRT, Experiment~10 (line 605 of the source); \texttt{RESUMO.md} of this same folder (line 24); and the
+Frente~G article (Experiment~9, $K=258$ and $K=260$ ``$>$4~h''; Bacias ``Experiment~10'' and the article's
+``Experiment~9'' are the same experiment). Reading the project records
+[\texttt{research/tarefas/T-241/outbox/codigo/verifica-t241.js}, sections C--E; code recovered with
+\texttt{git show 4dcad5c4}]: (i) the 1200~s is \emph{inferred} to be \texttt{timeout\_sec=1200} (line 97) of
+\texttt{orquestrador\_transicao\_fase.py}, the Frente~C script that records status, wall time and branches (the method
+paragraph, line 48, describes those three); it stops at the first TIMEOUT, its model uses integer phase variables
+with \texttt{OnlyEnforceIf} and does not fix $\phi_2$. (ii) The 4~h is reported for the lab experiment, whose model
+(8 threads, one-hot Boolean variables, $\phi_2$ fixed to $0$) is described only in the Frente~G article (line 271);
+it is \emph{inferred} to resemble \texttt{solver\_bs\_multi.py} by formulation, not by use, since that script targets
+$B=101..109$ with 300~s; no surviving script carries 4~h. (iii) Rival explanation, not excluded: the caption took
+1200~s from the orquestrador constant for a $K=258$ that actually came from the 4~h run; \texttt{RESUMO.md} line 24
+of the same folder says 4~h. So the two limits seem to belong to two different CP-SAT models, but which of them
+produced the $K=258$ TIMEOUT of this table is \emph{not recorded} anywhere found: no log, CSV or output of either run
+exists in the git tree of commit \texttt{4dcad5c4} (0 candidate paths; the reviewer reports the same over the whole git
+history); the attribution rests on a code constant and on text, not on a run record. The Frente~C texts also
+disagree with each other (this caption: 1200~s; \texttt{RESUMO.md} line 24: 4~h). Suggested for the author to decide
+(not applied): state in the caption the limit and the model of the run actually reported, or cite both runs.
+\par
+% --- fim da nota datada T-241 ---
 ```
 
 **Entradas de histórico** (criar `draft_artigo_fase1.tex.log.md` na mesma pasta, formato de
@@ -120,7 +122,7 @@ porque `T-244` também aplica nota neste draft (valor observado na montagem, só
 
 ```markdown
 | 1 | 2026-10-12 | revisor-integrador | T-241 (OP-904); FONTES-E-ESCRITA §7.5 | criacao | historico companheiro criado no mesmo ato da primeira alteracao sob a secao 7; registra o estado anterior a esta nota, que ja inclui os dois blocos de T-232/OP-883 (aplicados sem .log.md, antes da secao 7 existir) | <digest do arquivo antes da nota, recalculado no ato> |
-| 2 | 2026-10-12 | revisor-integrador | T-241 (OP-904, RC-T-241) | extensao | comentario LaTeX apos a tabela tab:validation: o TIMEOUT de K=258 aparece como 1200 s na legenda (constante timeout_sec=1200 de orquestrador_transicao_fase.py) e como 4 h nos textos do lab (modelo de solver_bs_multi.py); nenhum log das duas corridas existe no git; qual corrida produziu o K=258 da tabela nao esta registrado; acrescimo, nenhuma linha existente alterada | <digest_depois> |
+| 2 | 2026-10-12 | revisor-integrador | T-241 (OP-904, RC-T-241) | extensao | bloco LaTeX visivel (nota datada) apos a tabela tab:validation; o PDF fica defasado ate o dono recompilar (secao 7.4): o TIMEOUT de K=258 aparece como 1200 s na legenda (constante timeout_sec=1200 de orquestrador_transicao_fase.py) e como 4 h nos textos do lab (modelo de solver_bs_multi.py); nenhum log das duas corridas existe no git; qual corrida produziu o K=258 da tabela nao esta registrado; acrescimo, nenhuma linha existente alterada | <digest_depois> |
 ```
 
 ## 2. OP-904 e OP-905 — um bloco por overlay em `research/linhagens/psq/`

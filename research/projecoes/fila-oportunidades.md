@@ -3,8 +3,8 @@ id: research.projecao.fila-oportunidades
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-criado_em: 2026-10-12
-atualizado_em: 2026-10-12
+criado_em: 2026-10-13
+atualizado_em: 2026-10-13
 ---
 
 # Fila de oportunidades — projeção
@@ -12,7 +12,7 @@ atualizado_em: 2026-10-12
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 910.
+Total: 913.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -79,7 +79,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-900 | `defeito` | aberta | — | T-234 | 2026-10-11 | [[research/oportunidades/OP-900-pt-main-tex-do-artigo-05-enuncia-o-teorema-1-sem-hipotese-e-]] |
 | OP-901 | `defeito` | aberta | — | T-234 | 2026-10-11 | [[research/oportunidades/OP-901-bundle-instrucoes-md-de-t-234-truncado-no-cifrao-da-montagem]] |
 | OP-902 | `defeito` | aberta | — | T-234 | 2026-10-11 | [[research/oportunidades/OP-902-pt-main-tex-do-artigo-05-nao-compila-amsthm-contra-llncs-def]] |
-| OP-903 | `pesquisa` | aberta | — | T-232 / RC-T-232 proposta 1 | 2026-10-11 | [[research/oportunidades/OP-903-vao-de-literatura-corpo-de-iwaniec-1978-e-1971-nunca-lido-at]] |
 | OP-904 | `defeito` | aberta | — | T-232 / RC-T-232 proposta 2 | 2026-10-11 | [[research/oportunidades/OP-904-draft-da-frente-c-diz-timeout-de-1200-s-em-k-258-e-o-texto-d]] |
 | OP-905 | `registro` | aberta | — | T-236 | 2026-10-12 | [[research/oportunidades/OP-905-hagedorn-2009-lido-no-corpo-fecha-o-vao-de-prioridade-de-h-2]] |
 | OP-907 | `defeito` | aberta | — | T-237 (critico-T237-s1) | 2026-10-12 | [[research/oportunidades/OP-907-norma-de-fontes-tnnn-t-237-sem-guarda-de-codigo-para-criador]] |
@@ -88,6 +87,9 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-910 | `pesquisa` | aberta | — | T-240 / RC-T-240 (proposta 2 confirmada) | 2026-10-12 | [[research/oportunidades/OP-910-hajdu-saradha-2012-atribui-h-r-r-2-log-r-ao-artigo-de-iwanie]] |
 | OP-911 | `defeito` | aberta | — | T-241 (propostas.md 1; RC-T-241) | 2026-10-12 | [[research/oportunidades/OP-911-hagedorn-tabela-1-citada-por-linha-86-em-op-905-e-res-t-236-]] |
 | OP-912 | `pesquisa` | aberta | — | T-241 (propostas.md 2; RC-T-241) | 2026-10-12 | [[research/oportunidades/OP-912-reexecutar-orquestrador-transicao-fase-e-solver-bs-multi-em-]] |
+| OP-913 | `registro` | aberta | — | T-239 proposta 4 (RC-T-239) | 2026-10-13 | [[research/oportunidades/OP-913-nota-datada-de-errata-nos-documentos-cujo-a-p-vem-de-compute]] |
+| OP-914 | `registro` | aberta | — | T-239 proposta 5 (RC-T-239) | 2026-10-13 | [[research/oportunidades/OP-914-o-defeito-da-guarda-foi-sinalizado-em-t-091-e-t-092-mu-53x-6]] |
+| OP-915 | `registro` | aberta | — | RC-T-239 achado A2 | 2026-10-13 | [[research/oportunidades/OP-915-m2-ec-psie-cpp-133-tem-a-mesma-guarda-c-0-de-m2-ec-fast-cpp-]] |
 
 ## Aceitas
 
@@ -953,5 +955,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-895 | `registro` | encerrada | — | T-229 proposta 3, confirmada por critico-T229-s1 | 2026-10-10 | [[research/oportunidades/OP-895-anotar-em-f-03-c-081-que-condicional-a-openai-math-003a-cor-]] |
 | OP-896 | `defeito` | encerrada | — | RC-T-230 | 2026-10-10 | [[research/oportunidades/OP-896-candidato-de-t-230-op-880-faz-termo-sem-comparador-perder-hi]] |
 | OP-898 | `registro` | encerrada | — | T-231 (proposta 3 do executor cientifico-T231-s1, confirmada por critico-T231-s1) | 2026-10-11 | [[research/oportunidades/OP-898-fontes-e-escrita-md-2-nao-tem-classe-para-copia-de-fonte-ext]] |
+| OP-903 | `pesquisa` | encerrada | — | T-232 / RC-T-232 proposta 1 | 2026-10-11 | [[research/oportunidades/OP-903-vao-de-literatura-corpo-de-iwaniec-1978-e-1971-nunca-lido-at]] |
 | OP-906 | `defeito` | encerrada | — | T-238 | 2026-10-12 | [[research/oportunidades/OP-906-sobrepor-nota-js-t-238-sem-linha-deve-ser-fail-closed-com-al]] |
 

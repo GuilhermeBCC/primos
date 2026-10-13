@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-247
 ator: critico-T247-s1
 severidade: menor
-estado: aberta
+estado: resolvida
 origem: OP-915
 criado_em: 2026-10-13T17:42:48-03:00
-atualizado_em: 2026-10-13T17:42:48-03:00
+atualizado_em: 2026-10-13T17:47:17-03:00
 ---
 
 # RC-T-247 — T-247 sobrevive: medicao reproduz; rotulo afetado e proveniencia da versao precisam de ressalva

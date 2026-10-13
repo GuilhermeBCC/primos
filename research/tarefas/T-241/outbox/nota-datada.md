@@ -8,7 +8,7 @@ tarefa_id: T-241
 ator: cientifico-T241-s1
 bundle_id: bundle:2bb8b04e-107f-47ae-91bc-758986393acb
 criado_em: 2026-10-12
-atualizado_em: 2026-10-12
+atualizado_em: 2026-10-13
 ---
 
 # Notas datadas de T-241 — texto pronto e onde aplicar
@@ -64,9 +64,12 @@ produziu o K = 258 da tabela do draft.
 **Leitura (inferência, não medida).**
 
 1. O `1200 s` é a constante do orquestrador, o script cujos campos de saída (status, tempo, ramos) o método do draft
-   descreve. O `4 h` é o limite do experimento CP-SAT do lab (Bacias, Experimento 10), cuja formulação (8 threads,
-   booleanas one-hot, `phi_2 = 0`) é a de `solver_bs_multi.py` e não a do orquestrador. Nenhum script sobrevivente
-   carrega 4 h.
+   descreve. O `4 h` é o limite do experimento CP-SAT do lab ("Experimento 10" em Bacias §14 = "Experiment 9" no artigo da
+   Frente G, `bacias_compostas_crt.tex` l.268: o mesmo experimento). A formulação (8 threads, 1060 booleanas one-hot,
+   `phi_2 = 0`) está **só** no artigo da Frente G (l.271); Bacias §14 não a descreve (`thread|one-hot|phi_2|ortools`: 0
+   linhas, conferido pelo crítico em `RC-T-241`). Ela se parece com a de `solver_bs_multi.py` e não com a do orquestrador,
+   mas `solver_bs_multi.py` mira B=101..109 com 300 s: a ligação é por **semelhança de formulação, não de uso**, e é
+   inferida. Nenhum script sobrevivente carrega 4 h.
 2. **Não há log nem CSV de nenhuma das duas corridas.** Ligar `1200 s` ao orquestrador é por constante de código; ligar
    `4 h` ao Experimento 10 é por relato em texto. O critério de morte de `OP-904` (*"um registro de execução mostrar
    K=258 rodado com limite de 1200 s numa corrida e de 4 h noutra"*) **não foi atingido**: não há registro de execução
@@ -79,26 +82,30 @@ produziu o K = 258 da tabela do draft.
    não dizem em quanto tempo o modelo do orquestrador resolveria K = 255..257 (o modelo é outro); `713 <= 1200` é
    compatibilidade numérica, não evidência.
 
-**Onde inserir** (acréscimo de linhas `%`; nenhuma linha existente muda): **entre a l.73 (`\end{table}`) e a l.74
-(em branco)** do arquivo congelado, isto é, logo depois da tabela cuja legenda está na l.71 (conferido por
-`sed -n 71,75p` na montagem: l.71 legenda, l.72 `\label{tab:validation}`, l.73 `\end{table}`, l.74 em branco, l.75
-`\subsection{Quadratic Scaling}`). Como o bloco de T-232 começa na l.77, o ponto de inserção anterior a ele não o
-desloca de forma a invalidar nada além dos números de linha dele.
+**Onde inserir** (acréscimo de linhas `%`; nenhuma linha existente muda): **logo depois do `\end{table}` da tabela
+`tab:validation`** (a de `\label{tab:validation}` e legenda com `timed out at 1200s`), antes da linha em branco que
+precede `\subsection{Quadratic Scaling}`. As linhas 71-75 observadas na montagem valem só para o arquivo congelado:
+**`T-244` também aplica nota neste draft e nos PSQ**, então o integrador acha a âncora por conteúdo e não por número de
+linha.
 
 ```latex
 % --- dated note T-241 / OP-904 (2026-10-12); addition only, nothing above was changed ---
 % The caption of Table tab:validation (line 71) says the solver timed out at 1200 s for K=258. The lab texts say 4 h:
 % Bacias CRT, Experiment 10 (line 605 of the source); RESUMO.md of this same folder (line 24); and the Frente G
-% article (Experiment 9, K=258 and K=260 ">4 h"). Reading the project records
+% article (Experiment 9, K=258 and K=260 ">4 h"; Bacias "Experiment 10" and the article's "Experiment 9" are the
+% same experiment). Reading the project records
 % [research/tarefas/T-241/outbox/codigo/verifica-t241.js, sections C-E; code recovered with git show 4dcad5c4]:
-%  - 1200 s is timeout_sec=1200 (line 97) of orquestrador_transicao_fase.py, the Frente C script that records
-%    status, wall time and branches (the method paragraph, line 48, describes exactly those three). It stops at the
+%  - 1200 s: INFERRED to be timeout_sec=1200 (line 97) of orquestrador_transicao_fase.py, the Frente C script that
+%    records status, wall time and branches (the method paragraph, line 48, describes those three). It stops at the
 %    first TIMEOUT. Its model uses integer phase variables with OnlyEnforceIf; it does not fix phi_2.
-%  - 4 h is the limit reported for the lab experiment (8 threads, one-hot Boolean variables, phi_2 fixed to 0), the
-%    model of solver_bs_multi.py. No surviving script carries 4 h; solver_bs_multi.py targets B=101..109 with 300 s.
+%  - 4 h: reported for the lab experiment, whose model (8 threads, one-hot Boolean variables, phi_2 fixed to 0) is
+%    described only in the Frente G article (line 271). INFERRED to resemble solver_bs_multi.py by formulation, not
+%    by use: that script targets B=101..109 with 300 s. No surviving script carries 4 h.
+%  - Rival explanation, not excluded (H1'): the caption took 1200 s from the orquestrador constant for a K=258 that
+%    actually came from the 4 h run; RESUMO.md line 24 of the same folder says 4 h.
 % So the two limits belong to two different CP-SAT models. Which of them produced the K=258 TIMEOUT of this table is
 % NOT recorded anywhere found: no log, CSV or output of either run exists in the git tree of commit 4dcad5c4
-% (0 candidate paths); the attribution above rests on a code constant and on text, not on a run record.
+% (0 candidate paths; the reviewer reports the same over the whole git history); the attribution above rests on a code constant and on text, not on a run record.
 % The Frente C texts also disagree with each other (this caption: 1200 s; RESUMO.md line 24: 4 h).
 % Suggested for the author to decide (NOT applied): state in the caption the limit and the model of the run
 % actually reported, or cite both runs.
@@ -107,11 +114,12 @@ desloca de forma a invalidar nada além dos números de linha dele.
 
 **Entradas de histórico** (criar `draft_artigo_fase1.tex.log.md` na mesma pasta, formato de
 `research/governanca/protocolos/historico-de-arquivo.md`; `digest_depois` = 12 primeiros hex do SHA-256 do arquivo
-com LF, convenção declarada: o arquivo não tem CR, `grep -c` = 0). O digest do arquivo congelado **antes** desta nota é
-`babf8bb551a4` (`sha256sum`, 12 hex; confira de novo antes de aplicar, porque outra nota pode ter entrado):
+com LF, convenção declarada: o arquivo não tem CR, `grep -c` = 0). O `digest_depois` da entrada 1 é o
+digest do arquivo **no instante da aplicação, antes da nota**: o integrador o recalcula no ato (`sha256sum`, 12 hex, LF),
+porque `T-244` também aplica nota neste draft (valor observado na montagem, só como referência: `babf8bb551a4`):
 
 ```markdown
-| 1 | 2026-10-12 | revisor-integrador | T-241 (OP-904); FONTES-E-ESCRITA §7.5 | criacao | historico companheiro criado no mesmo ato da primeira alteracao sob a secao 7; registra o estado anterior a esta nota, que ja inclui os dois blocos de T-232/OP-883 (aplicados sem .log.md, antes da secao 7 existir) | babf8bb551a4 |
+| 1 | 2026-10-12 | revisor-integrador | T-241 (OP-904); FONTES-E-ESCRITA §7.5 | criacao | historico companheiro criado no mesmo ato da primeira alteracao sob a secao 7; registra o estado anterior a esta nota, que ja inclui os dois blocos de T-232/OP-883 (aplicados sem .log.md, antes da secao 7 existir) | <digest do arquivo antes da nota, recalculado no ato> |
 | 2 | 2026-10-12 | revisor-integrador | T-241 (OP-904, RC-T-241) | extensao | comentario LaTeX apos a tabela tab:validation: o TIMEOUT de K=258 aparece como 1200 s na legenda (constante timeout_sec=1200 de orquestrador_transicao_fase.py) e como 4 h nos textos do lab (modelo de solver_bs_multi.py); nenhum log das duas corridas existe no git; qual corrida produziu o K=258 da tabela nao esta registrado; acrescimo, nenhuma linha existente alterada | <digest_depois> |
 ```
 
@@ -136,8 +144,8 @@ linha carrega a data). Substitua `{LINHAS}` e `{ESPECÍFICO}` conforme o alvo (a
 ```markdown
 **Nota datada 2026-10-12 — o `TIMEOUT` de K = 258 aparece com dois limites no acervo (1200 s no draft da Frente C, 4 h no lab) e os registros achados não dizem se é a mesma corrida; Hagedorn 2009, lido no corpo por `T-236`, publica h(25) = 258** (`T-241`, origens `OP-904` e `OP-905`; base `RES-T-236`, `RC-T-236` e `RES-T-232`; parecer desta nota `RC-T-241`). O corpo abaixo continua verbatim e o registro histórico não se reescreve: esta nota só diz como ler {LINHAS} do original.
 
-- **Os dois limites e o que se acha de cada um.** `4 h` está em Bacias §14 (original l.602-605 e l.609), no `RESUMO.md` de primos_gaps (l.17), no da Frente C (l.24) e, como `>4 h` para K = 258 e K = 260, no artigo LaTeX da Frente G (`artigos/extras/bacias_compostas_crt/`, l.284-285). `1200 s` está só na legenda do draft da Frente C (`draft_artigo_fase1.tex`, l.71). A constante `timeout_sec=1200` é a l.97 do script `orquestrador_transicao_fase.py` da Frente C, que grava status, tempo e ramos como o método do draft descreve; o modelo do Experimento 10 (8 threads, booleanas one-hot, `phi_2 = 0`) é o de `solver_bs_multi.py` e não o do orquestrador. Nenhum script sobrevivente carrega 4 h (`14400`, `4 h`, `hours`: 0 linhas nos dois diretórios de código).
-- **O que não está registrado.** Nenhum log, CSV ou saída de nenhuma das duas corridas existe na árvore do commit `4dcad5c4` (0 caminhos candidatos em 13512). Ligar 1200 s ao orquestrador é inferência por constante de código; ligar 4 h ao Experimento 10 é por relato em texto. **Não está registrado** que o K = 258 da tabela do draft seja a corrida de 1200 s e não a de 4 h, nem o contrário; os textos da própria Frente C divergem (draft 1200 s; `RESUMO.md` l.24, 4 h). {ESPECÍFICO}
+- **Os dois limites e o que se acha de cada um.** `4 h` está em Bacias §14 (original l.602-605 e l.609), no `RESUMO.md` de primos_gaps (l.17), no da Frente C (l.24) e, como `>4 h` para K = 258 e K = 260, no artigo LaTeX da Frente G (`artigos/extras/bacias_compostas_crt/`, l.284-285). `1200 s` está só na legenda do draft da Frente C (`draft_artigo_fase1.tex`, l.71). A constante `timeout_sec=1200` é a l.97 do script `orquestrador_transicao_fase.py` da Frente C, que grava status, tempo e ramos como o método do draft descreve; o Experimento 10 de Bacias é o "Experiment 9" do artigo da Frente G, único texto que descreve a formulação (8 threads, 1060 booleanas one-hot, `phi_2 = 0`; Bacias §14 não a descreve); ela se parece com a de `solver_bs_multi.py` (que mira B=101..109 com 300 s) e não com a do orquestrador: semelhança de formulação, não de uso, e inferida. Nenhum script sobrevivente carrega 4 h (`14400`, `4 h`, `hours`: 0 linhas nos dois diretórios de código).
+- **O que não está registrado.** Nenhum log, CSV ou saída de nenhuma das duas corridas existe na árvore do commit `4dcad5c4` (0 caminhos candidatos em 13512 no commit varrido por esta tarefa; `RC-T-241` relata o mesmo sobre toda a história do git, `git log --all --name-only`, não repetido aqui). Ligar 1200 s ao orquestrador é inferência por constante de código; ligar 4 h ao Experimento 10 é por relato em texto. **Não está registrado** que o K = 258 da tabela do draft seja a corrida de 1200 s e não a de 4 h, nem o contrário; os textos da própria Frente C divergem (draft 1200 s; `RESUMO.md` l.24, 4 h). {ESPECÍFICO}
 - **Hagedorn.** A frase "Hagedorn 2009 ... não lida aqui" da nota de `T-232`, acima, era exata em 2026-10-11 e foi superada por `T-236`, que leu o corpo `[LIDO — texto completo de cópia do Internet Archive, sem conferência byte a byte com o ams.org]`: a Tabela 1 traz a linha de n = 25 com h = 258 (linha 86 do arquivo de extrato; linha 77 do texto integral), publicada em 2008-11-20, mais de dez anos antes de Ziller (arXiv, v2 de 29 mar 2019); as tabelas de Hagedorn e de Ziller concordam em 24 de 24 valores de h(k), k = 20..43 (`RES-T-236` §3). Isto fecha o vão de prioridade que `T-226` deixou (`RES-T-226`, l.88 e l.195) para a **fonte periódica**; `T-226` não é editada. Esta nota **não afirma** que Hagedorn seja o primeiro a publicar h(25) (nada anterior a 2008 foi varrido) e **não afirma** que o artigo da Frente G tenha lido Hagedorn: ele o cita (`Hagedorn2009`, l.317, 358 e 376) e o acervo não registra leitura.
 - **O que não muda.** `K_crit(97) ≥ 257` continua verdadeiro; "K = 258 TIMEOUT não prova UNSAT" continua verdadeiro e esta nota não diz que o lab obteve certificado. A tabela de Hagedorn é cálculo exaustivo publicado, não certificado formal. Nenhum claim é retratado.
 
@@ -152,7 +160,7 @@ Números e trechos: `research/tarefas/T-241/outbox/codigo/verifica-t241.js` (sa�
 
 - **primos_gaps/RESUMO** (`PSQ-primos-gaps-resumo.md`).
   `{LINHAS}` = `as linhas 17 e 60`.
-  `{ESPECÍFICO}` = `A l.17 (*"K=258 TIMEOUT 4h"*) é o relato do lab (Frente G), com a formulação do Experimento 10; o 1200 s do draft é da Frente C`.
+  `{ESPECÍFICO}` = `A l.17 (*"K=258 TIMEOUT 4h"*) é o relato do lab (Frente G), com o limite do Experimento 10 (= "Experiment 9" da Frente G); o 1200 s do draft é da Frente C`.
 
 - **complexidade/RESUMO** (`PSQ-complexidade-np-bacias-crt-resumo.md`).
   `{LINHAS}` = `as linhas 24 e 53`.

@@ -8,7 +8,7 @@ tarefa_id: T-241
 ator: cientifico-T241-s1
 bundle_id: bundle:2bb8b04e-107f-47ae-91bc-758986393acb
 criado_em: 2026-10-12
-atualizado_em: 2026-10-12
+atualizado_em: 2026-10-13
 ---
 
 # RES-T-241 — OP-904 e OP-905: qual corrida deu o TIMEOUT de K = 258, e o fechamento do vão de h(25) por Hagedorn 2009
@@ -22,8 +22,9 @@ Guilherme Farias Lima; esta tarefa só trata de proveniência de um número e de
 ## 0. Hipótese, predição e critérios (pré-registrados em `bundle/instrucoes.md` §4), com a ressalva de momento
 
 - **H1.** O `1200 s` do draft da Frente C é o `timeout_sec=1200` de `orquestrador_transicao_fase.py` (l.97).
-- **H2.** O `4 h` do lab pertence ao Experimento 10 da Frente G, cuja formulação é a de `solver_bs_multi.py` e não a do
-  orquestrador.
+- **H2.** O `4 h` do lab pertence ao Experimento 10 de Bacias (= "Experiment 9" do artigo da Frente G), cuja formulação,
+  descrita só no artigo (l.271), se parece com a de `solver_bs_multi.py` (semelhança, não uso: ele mira B=101..109 com
+  300 s) e não com a do orquestrador.
 - **H3.** Nenhum log, CSV ou saída de nenhuma das duas corridas existe.
 - **Critério de morte da tarefa:** falha se nenhum registro de execução permitir associar algum dos dois limites a uma
   corrida concreta. **Critério de morte de OP-904:** morre se um registro de execução mostrar K = 258 rodado com
@@ -45,9 +46,12 @@ Guilherme Farias Lima; esta tarefa só trata de proveniência de um número e de
 RegExp do Node por linha, sem `i`; controles positivos reencontrados: `4 h` em Bacias l.605 e `RESUMO.md` l.17; `1200` no
 draft l.71.)
 
-**Resposta direta.** Os dois limites são de **dois modelos CP-SAT diferentes**: o 1200 s é do modelo do orquestrador
-(Frente C: variáveis inteiras de fase com `OnlyEnforceIf`, sem fixar `phi_2`, sem `num_search_workers`); o 4 h é do
-modelo do lab (Frente G: booleanas one-hot, `phi_2 = 0`, 8 threads). Mas **o acervo não registra qual das duas corridas
+**Resposta direta.** Os dois limites parecem ser de **dois modelos CP-SAT diferentes** (inferência): o 1200 s, do modelo
+do orquestrador (Frente C: variáveis inteiras de fase com `OnlyEnforceIf`, sem fixar `phi_2`, sem `num_search_workers`);
+o 4 h, do modelo do lab (Experimento 10 de Bacias = "Experiment 9" do artigo da Frente G, que é o único texto a descrever
+a formulação: booleanas one-hot, `phi_2 = 0`, 8 threads; Bacias §14 não a descreve). A ligação ao `solver_bs_multi.py` é
+por semelhança de formulação, não de uso (ele mira B=101..109 com 300 s). A ausência de log vale para o commit varrido
+aqui; `RC-T-241` relata o mesmo sobre toda a história do git. Mas **o acervo não registra qual das duas corridas
 deu o K = 258 da tabela do draft**, e as duas atribuições são inferências:
 
 - impressão digital (seção C): o método do draft pede 2 propriedades (status/tempo, ramos); orquestrador 2 de 2,

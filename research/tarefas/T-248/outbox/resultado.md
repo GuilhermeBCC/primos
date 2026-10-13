@@ -49,7 +49,7 @@ Bundle: 677822 bytes de 1000000 (`prova-contexto.md`, `totalBytes`). Os três `.
 
 ## 4. Anomalias (papel §7)
 
-1. **R² do sucessor é baixo** (0.49 a 0.83 em ψ_E; 0.55 a 0.68 em S3): a regressão log-log de uma soma que muda de sinal, com ruído, não define expoente; o θ do sucessor (0.36 a 1.06) **não** é medida de nada e **não** aponta GRH. O resultado útil é só "não reproduz o publicado".
+1. **R² do sucessor é baixo** (0.49 a 0.83 em ψ_E; 0.55 a 0.68 em S3): a regressão log-log de uma soma que muda de sinal, com ruído, não define expoente; o θ do sucessor (0.36 a 1.06) **não** é medida de nada e [juízo] não aponta GRH (apoio: R² 0,49–0,83; o nulo de T-245 é de outro programa; o motivo de θ(v2) ≈ 1,0 não é conhecido). O resultado útil é só "não reproduz o publicado".
 2. O θ de ψ_E v2 não cai a 0.5 (1.0032 a 10^8): não verifiquei se isso é regime pré-assintótico, o ruído da regressão ou outro efeito (não há modelo nulo de θ aqui; T-245 fez um para μ e mostrou desvio-padrão do θ de 0,13 e 0,07 a 10^7 e 10^8). A tarefa não pede isso.
 3. Escala: o desvio em 10^6 já é 0,16 a 0,29. O defeito move os números desde a menor escala, e não só em 10^8.
 

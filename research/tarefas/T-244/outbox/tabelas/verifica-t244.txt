@@ -1,0 +1,60 @@
+# verifica-t244 (le so o bundle; Node v26.7.0)
+A ground truth: pi(10^6) = 78498 ok
+
+# B. trechos dos extratos de T-240 (T1/T2, T6/T7, T13/T14 sao o criterio de morte; os demais sustentam o texto)
+T1 ok  research/tarefas/T-240/fontes-externas/IWA-1971-actaarith-19-1-extrato.md linha 61 (ocorrencias 2)
+T2 ok  research/tarefas/T-240/fontes-externas/IWA-1971-actaarith-19-1-extrato.md linha 66 (ocorrencias 1)
+T3 ok  research/tarefas/T-240/fontes-externas/IWA-1971-actaarith-19-1-extrato.md linha 62 (ocorrencias 1)
+T5 ok  research/tarefas/T-240/fontes-externas/IWA-1971-actaarith-19-1-extrato.md linha 73 (ocorrencias 1)
+T6 ok  research/tarefas/T-240/fontes-externas/IWA-1978-dema-11-225-extrato.md linha 111 (ocorrencias 1)
+T7 ok  research/tarefas/T-240/fontes-externas/IWA-1978-dema-11-225-extrato.md linha 90 (ocorrencias 1)
+T8 ok  research/tarefas/T-240/fontes-externas/IWA-1978-dema-11-225-extrato.md linha 128 (ocorrencias 1)
+T10 ok  research/tarefas/T-240/fontes-externas/IWA-1978-dema-11-225-extrato.md linha 76 (ocorrencias 1)
+T12 ok  research/tarefas/T-240/fontes-externas/IWA-1978-dema-11-225-extrato.md linha 145 (ocorrencias 1)
+T13 ok  research/tarefas/T-240/fontes-externas/IWA-terceiros-mcom-extrato.md linha 49 (ocorrencias 1)
+T14 ok  research/tarefas/T-240/fontes-externas/IWA-terceiros-mcom-extrato.md linha 60 (ocorrencias 1)
+N1 AUSENTE como esperado: "C(r) << r^2."
+N2 AUSENTE como esperado: "C(r) r2 log r."
+N3 AUSENTE como esperado: "C_0(r) << r^2 log^3 r"
+N4 AUSENTE como esperado: "h(r) r2 log2 r"
+N6 AUSENTE como esperado: " 258| from [3] the estimate C(r)          r2log2r."
+
+# C. alvos no bundle
+D23 ok  artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex linha 23 (ocorrencias 1)
+D76 ok  artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex linha 76 (ocorrencias 1)
+D190 ok  artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex linha 190 (ocorrencias 1)
+D29 ok  artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex linha 29 (ocorrencias 1)
+R22g ok  fontes-legadas/brain/pesquisas/primos_gaps/RESUMO.md linha 22 (ocorrencias 1)
+R37c ok  fontes-legadas/brain/pesquisas/complexidade_np_bacias_crt/RESUMO.md linha 37 (ocorrencias 1)
+R22c ok  fontes-legadas/brain/pesquisas/complexidade_np_bacias_crt/RESUMO.md linha 22 (ocorrencias 1)
+E227a ok  research/tarefas/T-227/outbox/nota-datada.md linha 58 (ocorrencias 1)
+E227b ok  research/tarefas/T-227/outbox/nota-datada.md linha 115 (ocorrencias 1)
+E227c ok  research/tarefas/T-227/outbox/nota-datada.md linha 168 (ocorrencias 1)
+E232a ok  research/tarefas/T-232/outbox/nota-datada.md linha 103 (ocorrencias 1)
+E232b ok  research/tarefas/T-232/outbox/nota-datada.md linha 115 (ocorrencias 1)
+OP877 ok  research/tarefas/T-227/outbox/nota-datada.md linha 65 (ocorrencias 3)
+OP877u ok  research/tarefas/T-227/outbox/nota-datada.md linha 65 (ocorrencias 2)
+draft: 247 elementos em split("\n") (wc -l = 246); linhas com Iwaniec (RegExp /Iwaniec/, sem flag i) = [23,29,76,84,85,190,193,194,195,197,202,203,206,208,212,239]
+ramo 2 (dentro do bundle): draft nao cita T-240 (0 ocorrencias); controle positivo /Iwaniec/ = 20
+ramo 2 (dentro do bundle): RESUMO primos_gaps nao cita T-240 (0 ocorrencias); controle positivo /Iwaniec/ = 1
+ramo 2 (dentro do bundle): RESUMO Frente C nao cita T-240 (0 ocorrencias); controle positivo /Iwaniec/ = 1
+draft tem CR: false; sha256 (bytes brutos, = LF porque nao ha CR): babf8bb551a49ea8500a29b934a45017cbe58a50bb348f52e9faa9dfed0eea1a
+
+# D. blocos LaTeX da nota
+bloco A: 5 linhas, marcadores ok, chaves e $ balanceados, sem % no corpo
+bloco B: 9 linhas, marcadores ok, chaves e $ balanceados, sem % no corpo
+
+# E. insercao simulada e compilacao (pasta temporaria)
+ancoras (linhas 1-based do draft de hoje): bloco B depois da l.214; bloco A depois da l.88
+reversivel: sem os blocos o draft volta byte a byte ao original (nenhuma linha existente mudou)
+draft depois: 260 linhas (wc -l), sha256 e088662a4635db2614a47956dda6c8803073ad39b21055593e2c8b8c67baabee
+motor: MiKTeX-pdfTeX 4.23 (MiKTeX 25.12)
+original: erros 3 [! Package pdftex.def Error: File `codigo/figures/fig3_quadratic_scaling.png' no | ! Package pdftex.def Error: File `codigo/figures/fig1_branches_explosion.png' n | ! Package pdftex.def Error: File `codigo/figures/fig2_solution_collapse.png' no], paginas 8
+com notas: erros 3 [! Package pdftex.def Error: File `codigo/figures/fig3_quadratic_scaling.png' no | ! Package pdftex.def Error: File `codigo/figures/fig1_branches_explosion.png' n | ! Package pdftex.def Error: File `codigo/figures/fig2_solution_collapse.png' no], paginas 10
+a identificacao da nota aparece 2 vezes no texto do PDF (visivel)
+
+# F. texto do overlay dos PSQ
+placeholders do modelo: {ALVO} {LINHAS} {LINHAS_CURTO} {ESPECÍFICO}
+modelo: 9 linhas, primeira linha com a data 2026-10-13, sem prefixo '> '
+
+falhas: 0

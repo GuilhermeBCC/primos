@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-266
-estado_operacional: reivindicada
+estado_operacional: executando
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: a leitura 'o nivel da soma bruta de S1 (4760770089) exige modulo maior nos a_p positivos' e abandonada se a razao Σ_{a>0}|a|/Σ_{a<0}|a| do original cair dentro de [p2,5;p97,5] da distribuicao por permutacao (fonte: tabelas da outbox)
 criado_em: 2026-10-14T17:23:58.608Z
-atualizado_em: 2026-10-14T17:27:51.814Z
+atualizado_em: 2026-10-14T17:27:58.133Z
 ---
 
 # T-266 — correlacao entre sinal e modulo de a_p no original (alem do vies por contagem)

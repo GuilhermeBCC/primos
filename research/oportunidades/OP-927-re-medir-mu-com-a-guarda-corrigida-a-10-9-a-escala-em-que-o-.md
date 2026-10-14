@@ -4,7 +4,7 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: pesquisa
-estado: aberta
+estado: encerrada
 origem: RC-T-245 / T-245
 criado_em: 2026-10-13
 atualizado_em: 2026-10-13

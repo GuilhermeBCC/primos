@@ -12,7 +12,7 @@ atualizado_em: 2026-10-14
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 933.
+Total: 934.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -93,6 +93,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-933 | `pesquisa` | aberta | — | T-255 outbox/tabelas/out_nulo_7.txt (RC-T-255) | 2026-10-14 | [[research/oportunidades/OP-933-theta-lin-satura-na-borda-superior-da-grade-de-alpha-no-nulo]] |
 | OP-934 | `registro` | aberta | — | T-259 proposta 2 (decidida por critico-T259-s1); encaminhada por integrador-T259-s1 | 2026-10-14 | [[research/oportunidades/OP-934-theta-de-regressao-e-instrumento-fraco-contra-a-soma-bruta-p]] |
 | OP-935 | `defeito` | aberta | — | T-262 | 2026-10-14 | [[research/oportunidades/OP-935-tarefa-em-reivindicada-com-lease-de-5-min-expirada-nao-tem-a]] |
+| OP-936 | `registro` | aberta | — | T-261 via RC-T-261 | 2026-10-14 | [[research/oportunidades/OP-936-montar-contexto-build-hasheia-saida-txt-em-lf-e-o-sha256sum-]] |
 
 ## Aceitas
 

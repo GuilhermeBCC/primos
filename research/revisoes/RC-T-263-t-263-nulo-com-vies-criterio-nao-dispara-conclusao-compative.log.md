@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-10-14T14:23:05-03:00 | revisor-critico | revisao critica avulsa | criacao | parecer RC-T-263 criado para T-263 por critico-T263-s1 | d51f5346c5e4 |
+| 2 | 2026-10-14 | revisor-critico | manual | correcao | corpo do parecer preenchido apos reexecutar stats-t263.js (diff vazio), conferir hashes do congelamento e as contas de 59.9 sd e razao 1.2197 com node -p | cb02d7ce0c07 |

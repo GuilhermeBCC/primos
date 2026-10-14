@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-263
-estado_operacional: resultado_entregue
+estado_operacional: em_conformidade
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: a leitura 'o vies medio de sinal de a_p do original explica o theta publicado' e abandonada se theta_psiE do original a 10^8 (1.5001) cair fora de [p2,5;p97,5] desse nulo com vies (fonte: tabelas da outbox)
 criado_em: 2026-10-14T13:11:04.583Z
-atualizado_em: 2026-10-14T17:18:34.821Z
+atualizado_em: 2026-10-14T17:24:21.999Z
 ---
 
 # T-263 — nulo com vies de sinal do original (P(+)=pos/(pos+neg)) para theta de psiE a 10^7 e 10^8

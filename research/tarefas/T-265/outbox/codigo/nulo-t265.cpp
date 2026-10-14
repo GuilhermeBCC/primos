@@ -182,10 +182,8 @@ static int run_nulo(const char* dir, int nch, int M, const vector<string>& ptok)
         for (int sd = 1; sd <= M; sd++) { emite(nome, (uint64_t)sd, m, s1e); sa += s1e; sb += s1e * s1e; }
         double mean = M ? sa / M : 0, var = M > 1 ? (sb - M * mean * mean) / (M - 1) : 0;
         double emean = (2 * Pm[m] - 1) * sabs, evar = (1 - (2 * Pm[m] - 1) * (2 * Pm[m] - 1)) * sumsq;
-        printf("G3 %s n=%d P=%.9f S1final media=%.6e esperada=%.6e z_media=%.3f var_amostral=%.6e var_esperada=%.6e razao_var=%.6f
-", nome, M, Pm[m], mean, emean, (mean - emean) / sqrt(evar / (M ? M : 1)), var, evar, evar > 0 ? var / evar : 0.0);
-        printf("FIM_FAMILIA %s n=%d cpu_s=%.1f wall_s=%.1f
-", nome, M, cpu_s(), wall_s()); fflush(stdout);
+        printf("G3 %s n=%d P=%.9f S1final media=%.6e esperada=%.6e z_media=%.3f var_amostral=%.6e var_esperada=%.6e razao_var=%.6f\n", nome, M, Pm[m], mean, emean, (mean - emean) / sqrt(evar / (M ? M : 1)), var, evar, evar > 0 ? var / evar : 0.0);
+        printf("FIM_FAMILIA %s n=%d cpu_s=%.1f wall_s=%.1f\n", nome, M, cpu_s(), wall_s()); fflush(stdout);
     }
     printf("Tempo total: cpu_s=%.1f wall_s=%.1f\n", cpu_s(), wall_s());
     return 0;

@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-252
-estado_operacional: resultado_entregue
+estado_operacional: em_conformidade
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 2
 criterio_de_morte: a hipotese e abandonada se mu(v2)=0,00013099 ficar acima do p95 (tipo 7) de >=400 replicas do nulo a 10^9, ou se o controle positivo (seed 0 = mu de logd_v2 de T-250) nao reproduzir
 criado_em: 2026-10-14T01:35:46.133Z
-atualizado_em: 2026-10-14T02:50:06.120Z
+atualizado_em: 2026-10-14T02:50:28.250Z
 ---
 
 # T-252 — T-250 seguimento: 400 replicas do nulo de mu a 10^9 para fixar o p95

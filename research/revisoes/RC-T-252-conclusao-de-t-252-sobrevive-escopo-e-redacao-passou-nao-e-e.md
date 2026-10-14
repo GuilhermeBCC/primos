@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-252
 ator: critico-T252-s1
 severidade: menor
-estado: aberta
+estado: resolvida
 origem: T-252
 criado_em: 2026-10-13T23:48:02-03:00
-atualizado_em: 2026-10-13T23:48:02-03:00
+atualizado_em: 2026-10-13T23:50:27-03:00
 ---
 
 # RC-T-252 — Conclusao de T-252 sobrevive; escopo e redacao: passou nao e evidencia para mu(v2), e o defeito vale tambem para T-249

@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-250
-estado_operacional: executando
+estado_operacional: resultado_entregue
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 1
 criterio_de_morte: a hipotese 'o mu publicado a 10^9 e efeito do defeito' e abandonada se o original nao reproduzir 0,12652340 dentro de 1e-6 (instrumento invalido) ou se mu(v2) a 10^9 ficar acima do percentil 95 do nulo (fonte: tabelas da outbox)
 criado_em: 2026-10-13T21:43:54.352Z
-atualizado_em: 2026-10-13T21:46:20.404Z
+atualizado_em: 2026-10-14T01:33:15.599Z
 ---
 
 # T-250 — OP-927: re-medir mu e theta_lin com o código consertado a 10^9, a escala do número publicado

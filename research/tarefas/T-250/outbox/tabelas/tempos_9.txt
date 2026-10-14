@@ -1,0 +1,3 @@
+logd_orig exit= parede_s=0 cpu_s=0
+logd_v2 exit= parede_s=0 cpu_s=0
+nulo_9 exit= parede_s=0 cpu_s=0

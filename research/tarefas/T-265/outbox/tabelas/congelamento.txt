@@ -7,3 +7,4 @@ a62dc601292bce08d14cdd9ef57d5b48ed9552a6975e2206b8f4755431cc974b  codigo/nulo-t2
 ERRATA 2026-10-14T17:36Z (ANTES de qualquer corrida; so o primeiro g++ falhou): nulo-t265.cpp congelado acima tinha dois printf com quebra de linha real dentro da string (erro "missing terminating \" character", g++ 15.2.0, linhas G3 e FIM_FAMILIA); corrigido para \n. Nenhuma outra mudanca. sha256 (LF) de nulo-t265.cpp CORRIGIDO:
 9a4e82b9d6772d42b45bb5a74d3a678b424f76ac7a48d9c50adf9af10b5fc06d  codigo/nulo-t265.cpp
 psie_nulo.cpp gerado (gera-copias.log): sha256(LF) b63ba158709f21ca19747a4ac29c8e3c4bebe3508b61ff0f5fec2ae4c1db5c91
+NOTA DATADA 2026-10-14 (apos devolucao return_for_formal_fix, integrador-T265-s1): o carimbo '17:36Z' da ERRATA acima estava errado; a errata e anterior a corrida e o horario real foi ~17:31Z (mtime 14:31:59-03). carga.txt registra a corrida de 14:32:02-03 (17:32:02Z) a 17:36:33Z. A errata acima nao foi reescrita.

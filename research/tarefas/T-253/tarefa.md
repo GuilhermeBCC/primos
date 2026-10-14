@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-253
-estado_operacional: devolvida
+estado_operacional: resultado_entregue
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: falha se mu(v2) em alguma escala ficar acima do p95 tipo 7 de FIX com M>=1000
 criado_em: 2026-10-14T02:47:22.159Z
-atualizado_em: 2026-10-14T03:59:03.619Z
+atualizado_em: 2026-10-14T06:32:21.456Z
 ---
 
 # T-253 — Reavaliar o nulo de T-245 a 10^6, 10^7 e 10^8 com sementes independentes (FIX)

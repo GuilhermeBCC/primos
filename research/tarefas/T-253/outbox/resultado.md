@@ -9,7 +9,7 @@ tarefa_id: T-253
 gerado_por: agente-cientifico
 ---
 
-# RES-T-253 — com sementes independentes (FIX, M=1000), mu(v2) fica abaixo do p95 nas tres escalas (ranks 26,1 / 73,4 / 39,2 por cento); o p95 correlacionado de T-245 estava ACIMA do p95 FIX a 10^7 e 10^8, e nenhuma conclusao de T-245 sobre a posicao de mu(v2) muda de sentido
+# RES-T-253 — com sementes independentes (FIX, M=1000), mu(v2) fica abaixo do p95 nas tres escalas (ranks 26,1 / 73,4 / 39,2 por cento); a predicao "p95 de T-245 dentro do IC de FIX" falhou como escrita (p95 de T-245 acima do IC FIX a 10^7 e 10^8; isso nao demonstra vies do nulo correlacionado), e nenhuma conclusao de T-245 sobre a posicao de mu(v2) muda de sentido
 
 ## 0. Estado e rigor
 
@@ -47,7 +47,7 @@ Falha se mu(v2) > p95 tipo 7 de FIX, M>=1000, em alguma escala. 10^6: 0.00241328
 
 Predicoes do pre-registro: p95 FIX dentro de 5 por cento de 1,645*sigma_previsto — 10^6: 5.59929e-3 contra 5.8634e-3 (-4,5 por cento, na borda), 10^7: +2,5 por cento, 10^8: -2,7 por cento [aritmetica sobre o campo `p95_normal_prev` de stats_prim_k.txt, juizo]; ranks previstos ~25 / ~73 / ~38 por cento, medidos 26,1 / 73,4 / 39,2. Hipotese de nulo (media dentro de 2 EP e sd/sigma_previsto em 0.95-1.05): satisfeita na primaria (sd/sigma_prev 0.9541, 0.9905, 0.9855; |media/EP| <= 1.37); na secundaria a 10^6 media/EP = 1.97, sob o limite por 0.03.
 
-**Predicao refutada.** O pre-registro previa que o p95 de T-245 cairia DENTRO do IC95 bootstrap do p95 FIX. Nao caiu nas duas escalas comparaveis (secao 4).
+**Predicao refutada como foi escrita.** O pre-registro previa que o p95 de T-245 cairia DENTRO do IC95 bootstrap do p95 FIX. Nao caiu nas duas escalas comparaveis (secao 4). A refutacao e da predicao, nao demonstra vies: ver ressalva da secao 4.
 
 ## 4. Comparacao com o nulo correlacionado de T-245 (tabelas/comparacao.txt)
 
@@ -59,7 +59,9 @@ Predicoes do pre-registro: p95 FIX dentro de 5 por cento de 1,645*sigma_previsto
 
 (p95 de T-245 lido de `T-245/outbox/tabelas/stats.txt` por `compara-t253.js`; o LEG recalculado aqui sobre as mesmas 40 sementes da 8.34466e-4 a 10^8, diferenca na ordem dos 8 decimais impressos.)
 
-Sentido do erro: a 10^9 (T-252) o p95 correlacionado ficou ABAIXO do FIX (8.559e-5 contra 2.330e-4, RES-T-252 §2); a 10^7 e 10^8 ficou ACIMA. O defeito de semente nao tem sinal fixo no p95. Medido: LEG tem media deslocada (media/EP_prev 5.78 a 10^7 e 3.76 a 10^8, contra FIX 1.37 e 0.09; stats_prim_k.txt). **A direcao (p95 correlacionado maior que o FIX a 10^7 e 10^8) e medida; o mecanismo (media deslocada somada ao ruido de M=40 na interpolacao do tipo 7) e leitura, nao testado.**
+Direcao do desvio: a 10^9 (T-252, nao rerrodado aqui) o p95 correlacionado ficou ABAIXO do FIX (8.559e-5 contra 2.330e-4, RES-T-252 §2); a 10^7 e 10^8 (mesmas 40 sementes de T-245) ficou ACIMA. A direcao do desvio diferiu entre escalas.
+
+**Ressalva.** Comparar o IC95 de um p95 com M=1000 contra um p95 pontual com M=40 nao demonstra vies: o IC do proprio LEG (M=40) contem o p95 FIX a 10^8 ([6.3963e-4 ; 1.1013e-3] contem 6.66908e-4) e quase o contem a 10^7 (limite inferior 2.1479e-3 contra FIX 2.06718e-3; stats_prim_7.txt e _8.txt). O que fica estabelecido e que o p95 de M=40 nao cai no IC de M=1000, nao que o nulo correlacionado seja enviesado nesse sentido. Medido: LEG tem media deslocada (media/EP_prev 5.78 a 10^7 e 3.76 a 10^8, contra FIX 1.37 e 0.09; stats_prim_k.txt). **A direcao (p95 correlacionado maior que o FIX a 10^7 e 10^8) e medida; o mecanismo (media deslocada somada ao ruido de M=40 na interpolacao do tipo 7) e leitura, nao testado.**
 
 ## 5. Alguma conclusao de T-245 muda?
 
@@ -75,7 +77,7 @@ Resumo: nenhuma conclusao de T-245 sobre a posicao de mu(v2) em relacao ao nulo 
 
 ## 6. Anomalias (§7 do papel)
 
-- **Predicao do p95 de T-245 dentro do IC FIX: refutada** (secao 4). Esperado: dentro, com ate ~20 por cento de desvio. Observado: +10,08 por cento (10^7) e +25,12 por cento (10^8) e fora do IC. O controle LEG 40/40 mostra que o driver reproduz o nulo de T-245 nos 8 decimais impressos, logo nao ha erro de implementacao do driver; a diferenca vem do conjunto de replicas.
+- **Predicao do p95 de T-245 dentro do IC FIX: refutada como foi escrita** (secao 4; nao demonstra vies, pois o IC do LEG M=40 contem o p95 FIX a 10^8 e quase a 10^7). Esperado: dentro, com ate ~20 por cento de desvio. Observado: +10,08 por cento (10^7) e +25,12 por cento (10^8) e fora do IC. O controle LEG 40/40 mostra que o driver reproduz o nulo de T-245 nos 8 decimais impressos, logo nao ha erro de implementacao do driver; a diferenca vem do conjunto de replicas. Ressalva: o p95 de M=40 e muito ruidoso (IC LEG a 10^8 de 6.3963e-4 a 1.1013e-3), entao a diferenca nao e atribuivel a vies com esta medida.
 - **FIX x MT a 10^6**: razao de sd 0.9076 (M=1000 contra M=1000; stats_prim_6.txt) e sd/sigma_prev de MT 1.0513, fora da faixa 0.95-1.05 por 0.0013; com FIX M=10000 a razao FIX x MT e 0.9389 (stats_sec_6.txt). Com M=1000 o erro-padrao relativo do sd e ~2,2 por cento por familia [juizo, 1/sqrt(2(n-1))], logo 0.9076 fica a ~2,9 EP de 1 e o MT a ~2,3 EP de 1,0. Sem explicacao testada; a familia primaria (FIX) esta dentro da faixa e MT e so robustez. A 10^7 e 10^8 as razoes sao 0.9874 e 0.9560. Registrado, nao investigado.
 - **Ancoramento do sorteio de sinais a 10^6**: sem referencia de T-245 (secao 1).
 
@@ -85,8 +87,8 @@ Tres processos monothread em paralelo na mesma maquina (12 nucleos: `nproc`), la
 
 ## 8. Limites
 
-Um unico modelo nulo (sinais independentes, |a_p| preservado); v2 inteiro, nao ablacao da guarda (OP-925); mu(original) nao foi re-medido (valores de T-245 citados); theta nao reavaliado; M=1000 resolve o p95 com IC bootstrap de largura de 15 a 17 por cento do p95 (tabela da secao 2, largura/p95) e a secundaria M=10000 aperta para 5 a 6 por cento [juizo, aritmetica sobre os ICs impressos]; criterio unilateral em p95; um unico X por escala. A comparacao com T-245 a 10^6 e impossivel (sem nulo la). T-249 nao foi lido nem reavaliado (fora do escopo, proposta feita). `passou` nao promove claim.
+Um unico modelo nulo (sinais independentes, |a_p| preservado); v2 inteiro, nao ablacao da guarda (OP-925); mu(original) nao foi re-medido (valores de T-245 citados); theta nao reavaliado; M=1000 resolve o p95 com IC bootstrap de largura de 15 a 17 por cento do p95 (tabela da secao 2, largura/p95) e a secundaria M=10000 aperta para 5 a 6 por cento [juizo, aritmetica sobre os ICs impressos]; criterio unilateral em p95; um unico X por escala. A comparacao com T-245 a 10^6 e impossivel (sem nulo la). T-249 nao foi lido nem reavaliado (fora do escopo, proposta feita). `passou` nao promove claim. A ancora do pre-registro e so interna: o hash e fixado pelo proprio resultado.md, entao "antes do build" nao e verificavel por terceiros.
 
 ## 9. Transferencia
 
-Sim, em estrutura (hipotese, nao prova): quando um p95 sai de poucas replicas (M=40) de um gerador cujas replicas sao deslocamentos do mesmo fluxo, o erro do p95 tem sinal variavel conforme a escala (aqui acima do correto a 10^7 e 10^8, abaixo a 10^9), e a correcao nao pode ser inferida pelo sinal. Frente candidata: T-249 e T-250 (mesmo driver); custo de testar: a_p de v2 uma vez por escala mais replicas de ms a segundos (aqui 623.8 s a 10^8 incluindo 10000 replicas FIX). Risco de falsa analogia: o sinal depende de M, da escala e da estatistica lida (p95 contra media); nao se generaliza a outras estatisticas sem medir.
+Sim, em estrutura (hipotese, nao prova): quando um p95 sai de poucas replicas (M=40) de um gerador cujas replicas sao deslocamentos do mesmo fluxo, a direcao do desvio diferiu entre escalas (aqui acima do FIX a 10^7 e 10^8, abaixo a 10^9, ponto de T-252 nao rerrodado), e a correcao nao pode ser inferida pelo sinal. Frente candidata: T-249 e T-250 (mesmo driver); custo de testar: a_p de v2 uma vez por escala mais replicas de ms a segundos (aqui 623.8 s a 10^8 incluindo 10000 replicas FIX). Risco de falsa analogia: o sinal depende de M, da escala e da estatistica lida (p95 contra media); nao se generaliza a outras estatisticas sem medir.

@@ -6,3 +6,12 @@ GT a_13 = 7 (esperado 7) OK ; a_181 = -26 (esperado -26) OK
 G1a Euler vs bitset em p=1 mod 3, 13..30000: n=1609 discordancias=0
 amostra: 2100 primos (A-D 2000 + E 100), seed 20261014
 G1b Euler vs bitset nos 20 menores de A (max p=756253): discordancias=0
+estrato A: n=500 divergencias=0 (v3 zero=0, nao nulo errado=0) max|a_p|=6217 soma_sec_bruta=11.8
+estrato B: n=500 divergencias=0 (v3 zero=0, nao nulo errado=0) max|a_p|=19819 soma_sec_bruta=809.8
+estrato C: n=500 divergencias=0 (v3 zero=0, nao nulo errado=0) max|a_p|=43667 soma_sec_bruta=5925.9
+estrato D: n=500 divergencias=0 (v3 zero=0, nao nulo errado=0) max|a_p|=62672 soma_sec_bruta=17654.8
+estrato E: n=100 divergencias=0 (v3 zero=0, nao nulo errado=0) max|a_p|=63238 soma_sec_bruta=6238.8
+TOTAL feitos=2100 (principais 2000 de 2000, borda 100 de 100) divergencias=0 (principais 0) zero=0 nao_nulo_errado=0
+GATES: G2 Hasse violacoes=0 ; G3 CM (4p-a^2)/3 nao-quadrado=0 ; G4 a_p=0=0
+TEMPO parede=3837.9 s cpu_somada=28285.1 s cpu/parede=7.37 threads=8 (informativo, OP-440)
+ESTADO passou

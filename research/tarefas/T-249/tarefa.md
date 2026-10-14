@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-249
-estado_operacional: em_conformidade
+estado_operacional: concluida
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 1
 criterio_de_morte: a hipotese 'a guarda -c[0] sozinha explica o mu publicado' e abandonada se, a 10^7 OU a 10^8, mu(so guarda corrigida) ficar acima do percentil 95 do nulo, ou se mu(so cornacchia_v2) ficar dentro do nulo (fonte: tabelas da outbox)
 criado_em: 2026-10-13T21:43:54.194Z
-atualizado_em: 2026-10-14T01:59:55.259Z
+atualizado_em: 2026-10-14T02:00:47.304Z
 ---
 
 # T-249 — OP-925: ablação formal da guarda -c[0] isolada de cornacchia_v2 e da desambiguação, a 10^7 e 10^8

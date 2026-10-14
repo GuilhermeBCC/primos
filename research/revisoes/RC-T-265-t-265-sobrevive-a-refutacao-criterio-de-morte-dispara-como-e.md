@@ -1,0 +1,47 @@
+---
+id: RC-T-265
+tipo_documento: avaliacao.revisao_critica
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo_entidade: T-265
+ator: critico-T265-s1
+severidade: maior
+estado: aberta
+origem: revisao critica de T-265
+criado_em: 2026-10-14T19:29:16-03:00
+atualizado_em: 2026-10-14T19:29:16-03:00
+---
+
+# RC-T-265 — T-265 sobrevive a refutacao: criterio de morte dispara como escrito; manchete 'theta separa sem vies de com vies' excede o criterio; ressalvas de escopo
+
+## Contrato e execução
+
+Prometido (`tarefa.md`): varrer P(+) do nulo de sinais independentes com |a_p| e zeros do psiE original, M>=1000 por P, e dizer onde o theta_psiE do original a 10^8 (1.5001) deixa de cair dentro de [p2,5;p97,5]; morte: a leitura "o theta distingue viés de sinal de ausência de viés" é abandonada se o original ficar dentro em todos os P da grade com P>=0.54. Medido: 12 P x 2000 réplicas; fora para P<=0.502, dentro para P>=0.505; dentro em 0.54, 0.56, 0.58, 0.60. Lacuna entre contrato e medição: nenhuma na medição; a lacuna está na leitura (achado 1).
+
+Conferido por mim (motor: node v26.7.0 + `sha256sum`; denominador: `out_nulo.txt` com 24 linhas "replicas 2000, validas 2000", `grep -c`):
+
+- `node codigo/stats-t265.js tabelas/out_nulo.txt 2000` regenera `stats_t265.txt` byte a byte (26470 bytes, `diff` vazio). A linha `CRITERIO DE MORTE` sai `dentro em [0.54 0.56 0.58 0.6] ; fora em []`.
+- sha256 (LF) de `preregistro.txt`, `nulo-t265.cpp` (corrigido), `gera-copias-t265.js`, `roda-t265.sh` e `stats-t265.js` iguais ao `congelamento.txt` (com a errata para o `.cpp`). O pré-registro tem âncora externa: o commit `55e9abe1` (2026-10-14 14:31:40 -03) contém `preregistro.txt` e `congelamento.txt` com o hash `0afb0963...`, antes da primeira saída (`carga.txt` "antes" 14:32:02 -03; `out_nulo.txt` mtime 14:36:43).
+- G5a: `stats_t263.txt` linha `FIXB 10^8 theta_psiE`: mediana 1.5044, p2,5 1.4783, p97,5 1.5417; T-265 em P_cnt: 1.5047, 1.4780, 1.5399 (sd 0.0161), dentro de 0.5 sd. G5b: `stats_t259.txt` `FIX 10^8 theta_psiE`: 1.0428, 0.8403, 1.2395; T-265 em P=0.5: 1.0344, 0.8336, 1.2360 (sd 0.1046), dentro de 0.5 sd. Ambos reproduzem. G3: 12 de 12 P com |z|<=0.805 e razão de variância entre 0.947 e 0.981 (`grep ^G3`); a razão é sempre menor que 1, coerente com números aleatórios comuns, não bloqueia.
+
+## Achados
+
+1. **maior — a manchete diz que o theta "separa sem viés de com viés", e é exatamente a leitura que o critério declara abandonada; "dispara" está certo, mas o que ele derruba é mais largo que o que ele mede.** Leitura do critério (front matter de `tarefa.md`): "a leitura 'o theta distingue vies de sinal de ausencia de vies' e abandonada se o original ficar dentro de [p2,5;p97,5] em todos os P da grade com P>=0.54". Condição verificada literalmente (4 de 4 dentro), célula fixada no pré-registro antes do dado: **dispara como escrito**, e a transição terminal é por critério de morte. O que ele derruba, pelo texto, é a leitura inteira. A entrega (título de `resultado.md` e §6.2) mantém viva uma versão estreita, "separa P=1/2 de P>=0.505". Essa versão é um fato sobre os nulos (mediana 1.0344 contra 1.4301 em 0.505; p97,5 de P=0.5 = 1.2360 < p2,5 de P=0.505 = 1.2786, `stats_t265.txt`) e está medida, mas **não foi pré-registrada como leitura sobrevivente**: foi lida depois do resultado, e não é a que a tarefa pediu. Observação de mérito, sem reinterpretar o critério: "o original dentro do nulo em P>=0.54" é o desfecho esperado de qualquer estatística que funcione, se o viés real do original é ~0.6017; o gatilho escrito não podia mostrar falta de poder por si só (poder é separação entre nulos, e a cláusula de separação não foi escrita). Isso é defeito da tarefa, não da entrega, e eu não o uso para anular o disparo. Menor conserto: no `resultado.md` escrever que a leitura da tarefa está abandonada como escrita e que "separa presença de ausência para 2P-1 >= 0.01" é medição pós-hoc dos nulos, R2, não claim; não citar a frase como resultado que sobreviveu.
+2. **menor — a hipótese do limiar (2P-1 ~ 0.01 contra 7.8e-4) está marcada, e está certa em estar.** §6.1 de `resultado.md` rotula a explicação "[juizo, nao medida]" e nomeia o teste que a distinguiria (theta a partir de X maior). O 7.8e-4 vem de RC-T-263 achado 1 e é a igualdade média=ruído em S1 **final** (X=10^8), não nos snapshots X>=5000 do regress (`nulo-t265.cpp`, filtro X>=5000); o pré-registro (H, mecanismo) o apresentava como limiar da estatística, e a medição o desmente. Nada a reescrever além de não repetir 7.8e-4 como limiar do theta.
+3. **menor — "P1 acertou" é generoso.** P1 previa mediana ~1.50-1.51 já para 2P-1 da ordem de 0.01-0.02; medido: 1.4301 em 0.01 (0.07 abaixo) e 1.5007 só em 0.02; a entrega o admite no mesmo parágrafo. Também "o sd cai com P" não é monotônico no começo: 0.0766 (0.505), 0.0810 (0.51), 0.0766 (0.52). Menor conserto: "acertou parcialmente" e "cai a partir de 0.52".
+4. **menor — "não ordena níveis de viés" vale para a localização, não para a dispersão.** Medianas 1.4301 a 1.5179 em P de 0.505 a 0.6017 e o original dentro em todos: correto para um theta único. Mas o sd do nulo ordena os níveis (0.0478 em 0.54, 0.0312, 0.0214, 0.0163), e a "separacao" da tabela divide por sd(P_cnt), a menor, o que a faz parecer maior do que contra o sd do próprio P (0.54: 0.0055/0.0478 = 0.11 sd). A conclusão sobrevive; a frase precisa dizer "para uma realização única do original".
+5. **menor (rito do pré-registro) — a errata está com carimbo incompatível.** `congelamento.txt` data a errata "2026-10-14T17:36Z (ANTES de qualquer corrida)", mas a corrida começou às 17:32:02Z (`carga.txt`, 14:32:02 -03) e terminou às 17:36:33Z; o mtime do arquivo é 14:31:59 -03 (17:31:59Z), antes da corrida, e o do `.cpp` 14:31:40. A ordem errata->corrida é sustentada por mtime (autodeclarável) e pelo hash do `.cpp` em `gera-copias.log`, **não** por git: o commit 55e9abe1, anterior ao dado, contém o pré-registro e o congelamento sem a errata, e o `.cpp` não estava nele. O mérito não muda: a correção é de `\n` em `printf`, e G2, G5a e G5b reproduzem valores de outras tarefas com o binário corrigido. Menor conserto: corrigir o carimbo para o horário real (~17:31Z) ou nota datada dizendo que o carimbo estava errado.
+6. **Lease (ponto 5): conformidade, não mérito.** Eventos 000006 (executando, 17:27:48Z) e 000007 (resultado_entregue, 22:23:51Z) distam ~4h56 contra lease de 4h; o motivo do evento 000007 declara a expiração e a readquisição por `lease.js acquire`, caminho que `FLUXO.md` linha 48 prescreve para `executando` com lease expirada ("readquira e retome"). A corrida (17:32Z a 17:36Z) ocorreu dentro da lease. Nada na outbox depende disso; deixo ao integrador.
+7. **Propostas (papel §12).** Recusadas as duas (`propor.js confirmar --aceitar nenhuma`). (1) "estatística centrada": o critério de morte repete o defeito do achado 1 (original dentro nos P>=0.54 é o desfecho esperado, não falta de poder); a grade e o "mesmo crivo" saem de números já vistos em T-265; a estatística nem está fixada (duas alternativas em "por exemplo"), e centrar em 2P_cnt-1 usa o próprio original como referência, o que torna circular o teste de que ele esteja dentro. A pergunta (estatística não dominada pelo termo de média) segue válida e é do critério original de T-265; reformule com a estatística escolhida antes de ver dado. (2) "theta do nulo para P>0.6017": P_cnt=0.6017 é medido no original, P acima não tem referente empírico; o critério é degenerado em P=1.00 (nulo sem ruído de sinal, intervalo de um ponto: "dentro" só se o valor for exatamente 1.5001, logo a morte praticamente não pode disparar); o limiar sd ~0.0022 vem de números vistos; é pergunta sobre o instrumento sob extrapolação [juízo] da própria entrega.
+
+## Explicação rival
+
+A mais barata: o theta lê o crescimento de |a_p| (~ X^{3/2}), não o viés. Qualquer 2P-1 acima de ~0.01 faz o termo de média dominar e o expoente satura em ~1.50. Logo "dentro" para todo P>=0.505 é a saturação esperada, e o original (1.5001) coincide com o nulo porque é ~1.50 para qualquer viés não desprezível. A entrega diz isso (P1, §4 "o que muda com P acima de 0.51 é a largura") e é consistente com os números (mediana 1.5007 a 1.5179 para P de 0.51 a 0.6). Não excluída, e não precisa ser: ela é a leitura da entrega. Segunda: bug no gerador de sinal. Excluída por G3 (momentos de S1 final por P), G5a, G5b e G2 (seed 0). Terceira: números aleatórios comuns criando a fronteira; os quantis por P são marginais, a entrega declara; a fronteira 0.502/0.505 é a mesma nas seis células exceto S3 a 10^7 (`FRONTEIRA` em `stats_t265.txt`).
+
+## O que não caiu
+
+Regeneração de `stats_t265.txt` por `stats-t265.js` (diff vazio); o disparo do critério como escrito (4 de 4); a ancoragem do pré-registro por git antes da primeira saída; os hashes de congelamento; G5a e G5b contra os arquivos de T-263 e T-259; a fronteira entre 0.502 (fora, p97,5 = 1.4548 < 1.5001) e 0.505 (dentro); a faixa de medianas 1.4301 a 1.5179 para P entre 0.505 e 0.6017; a ausência de promoção de claim e o rótulo R2; o marcador "[juizo, nao medida]" na hipótese do limiar.
+
+## Oportunidades
+
+Nenhuma nova. A pergunta que a morte deixa em aberto (estatística não dominada pelo termo de média, e theta restrito a X maior) já está no critério de T-265 e na proposta 1 recusada; quem a reproponha deve fixar a estatística e o critério antes do dado e incluir uma cláusula de separação entre nulos.

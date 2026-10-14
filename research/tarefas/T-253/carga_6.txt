@@ -378,3 +378,8 @@ durante cpu_s=0 LoadPercentage= FreePhysicalMemoryKB=12822848 hora=2026-10-14T03
 durante cpu_s=0 LoadPercentage=0 FreePhysicalMemoryKB=12822848 hora=2026-10-14T03:58:16.7345352-03:00
 durante cpu_s=0 LoadPercentage=6 FreePhysicalMemoryKB=12686540 hora=2026-10-14T03:59:18.3497437-03:00
 durante cpu_s=0 LoadPercentage=7 FreePhysicalMemoryKB=12686728 hora=2026-10-14T03:59:18.3514741-03:00
+durante cpu_s=0 LoadPercentage=22 FreePhysicalMemoryKB=12515796 hora=2026-10-14T04:00:19.9013462-03:00
+durante cpu_s=0 LoadPercentage=2 FreePhysicalMemoryKB=12609628 hora=2026-10-14T04:01:21.5966305-03:00
+durante cpu_s=0 LoadPercentage=2 FreePhysicalMemoryKB=12609600 hora=2026-10-14T04:01:21.5991490-03:00
+durante cpu_s=0 LoadPercentage=15 FreePhysicalMemoryKB=12579888 hora=2026-10-14T04:02:23.2773961-03:00
+durante cpu_s=0 LoadPercentage=16 FreePhysicalMemoryKB=12579576 hora=2026-10-14T04:02:23.2803975-03:00

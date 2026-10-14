@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-254
-estado_operacional: resultado_entregue
+estado_operacional: em_conformidade
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: falha se alguma variante de T-249 que hoje fica fora do nulo (acima do p95 correlacionado) cair dentro do p95 tipo 7 de FIX com M>=1000, ou se, ao contrario, a estatistica ficar acima do p95 de FIX em escala onde T-249 a deu como dentro do nulo; a tarefa falha (nao reavalia nada) se a estatistica de T-249 nao puder ser reproduzida por seed 0 em 8 decimais
 criado_em: 2026-10-14T03:57:26.889Z
-atualizado_em: 2026-10-14T06:59:32.955Z
+atualizado_em: 2026-10-14T07:01:49.294Z
 ---
 
 # T-254 — Reavaliar as variantes de T-249 contra o nulo FIX (sementes independentes)

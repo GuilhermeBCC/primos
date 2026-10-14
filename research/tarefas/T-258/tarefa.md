@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-258
-estado_operacional: resultado_entregue
+estado_operacional: em_conformidade
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: abandonada a leitura 'o criterio de T-256 discrimina estrutura de sinal' se o f minimo para 80% de deteccao em theta_psiE a 10^8 for maior que 0,10 (fracao medida em outbox/tabelas, M>=1000 por f, grade f em 0, 0,01, 0,02, 0,05, 0,10, 0,20)
 criado_em: 2026-10-14T12:00:17.946Z
-atualizado_em: 2026-10-14T16:45:48.981Z
+atualizado_em: 2026-10-14T16:51:34.490Z
 ---
 
 # T-258 — poder do criterio de theta de T-256 contra vies de sinal sintetico

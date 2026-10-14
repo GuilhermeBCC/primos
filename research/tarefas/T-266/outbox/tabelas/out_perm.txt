@@ -1,0 +1,56 @@
+GT pi(10^7)=664579 (esperado 664579) pi(10^8)=5761455 (esperado 5761455)
+CTL primos_lidos=5761453 (esperado pi(10^8)-2=5761453) restantes_no_crivo=nao
+G1 a_p_lidos=5761453 zeros=3367581 zeros_p1mod3=486645 pos=1440485 neg=953387 soma_a=4760770089 soma_abs=19183053973 soma_abs_6e=1.918305e+10
+G1 RESULTADO pos==1440485 neg==953387 soma_a==4760770089 zeros==3367581: OK
+DESC soma_abs_pos=11971912031 soma_abs_neg=7211141942 R=1.660196 media_abs_pos=8311.0286 media_abs_neg=7563.7091 razao_medias=1.098803 P_cnt=0.601738522 P_w=0.624087908
+DESC fracao de +  por faixa de x=|a|/(2 sqrt p) (10 faixas iguais de 0 a 1): [0: pos=91756 neg=91593 f+=0.5004] [1: pos=92953 neg=93029 f+=0.4998] [2: pos=94474 neg=94560 f+=0.4998] [3: pos=98141 neg=98318 f+=0.4995] [4: pos=102760 neg=102944 f+=0.4996] [5: pos=109980 neg=22722 f+=0.8288] [6: pos=120894 neg=25270 f+=0.8271] [7: pos=139583 neg=15582 f+=0.8996] [8: pos=176950 neg=66213 f+=0.7277] [9: pos=412994 neg=343156 f+=0.5462] 
+PED 00 pos=45781 neg=30220 R=1.67561 razao_medias=1.10607
+PED 01 pos=41153 neg=27576 R=1.64013 razao_medias=1.09903
+PED 02 pos=39947 neg=26395 R=1.65398 razao_medias=1.09287
+PED 03 pos=38975 neg=26038 R=1.65165 razao_medias=1.10341
+PED 04 pos=38607 neg=25417 R=1.67345 razao_medias=1.10172
+PED 05 pos=38044 neg=25095 R=1.67776 razao_medias=1.10671
+PED 06 pos=37629 neg=25113 R=1.65450 razao_medias=1.10419
+PED 07 pos=37262 neg=24628 R=1.66006 razao_medias=1.09720
+PED 08 pos=36828 neg=24772 R=1.63093 razao_medias=1.09703
+PED 09 pos=36952 neg=24323 R=1.66566 razao_medias=1.09639
+PED 10 pos=36621 neg=24267 R=1.66229 razao_medias=1.10152
+PED 11 pos=36391 neg=24104 R=1.65548 razao_medias=1.09653
+PED 12 pos=36226 neg=23837 R=1.67631 razao_medias=1.10303
+PED 13 pos=35992 neg=23894 R=1.64129 razao_medias=1.08960
+PED 14 pos=36103 neg=23696 R=1.69036 razao_medias=1.10946
+PED 15 pos=35952 neg=23663 R=1.66376 razao_medias=1.09506
+PED 16 pos=35698 neg=23479 R=1.65922 razao_medias=1.09129
+PED 17 pos=35360 neg=23390 R=1.66226 razao_medias=1.09955
+PED 18 pos=35551 neg=23483 R=1.67028 razao_medias=1.10330
+PED 19 pos=35256 neg=23540 R=1.64972 razao_medias=1.10150
+PED 20 pos=35294 neg=23329 R=1.66903 razao_medias=1.10321
+PED 21 pos=34973 neg=23033 R=1.66770 razao_medias=1.09834
+PED 22 pos=34996 neg=23166 R=1.66218 razao_medias=1.10030
+PED 23 pos=35045 neg=23087 R=1.66412 razao_medias=1.09629
+PED 24 pos=34760 neg=23180 R=1.64569 razao_medias=1.09744
+PED 25 pos=34711 neg=22945 R=1.65068 razao_medias=1.09115
+PED 26 pos=34824 neg=22997 R=1.65748 razao_medias=1.09456
+PED 27 pos=34435 neg=22879 R=1.65212 razao_medias=1.09769
+PED 28 pos=34653 neg=22836 R=1.66035 razao_medias=1.09416
+PED 29 pos=34414 neg=22925 R=1.64926 razao_medias=1.09866
+PED 30 pos=34205 neg=22898 R=1.64142 razao_medias=1.09883
+PED 31 pos=34287 neg=22810 R=1.65264 razao_medias=1.09945
+PED 32 pos=34054 neg=22996 R=1.62461 razao_medias=1.09707
+PED 33 pos=34490 neg=22588 R=1.69171 razao_medias=1.10792
+PED 34 pos=34219 neg=22566 R=1.66462 razao_medias=1.09775
+PED 35 pos=34187 neg=22602 R=1.66464 razao_medias=1.10054
+PED 36 pos=34219 neg=22441 R=1.66517 razao_medias=1.09203
+PED 37 pos=34301 neg=22422 R=1.67991 razao_medias=1.09813
+PED 38 pos=34068 neg=22314 R=1.67424 razao_medias=1.09660
+PED 39 pos=34022 neg=22443 R=1.65510 razao_medias=1.09180
+RES esquema=G_global_PRIMARIO estratos=1 N=2393872 neg_real=953387 M=5000 sumabs=19183053973 Sneg_real=7211141942 R_real=1.660196 R_nulo_media=1.510919 R_nulo_sd=0.001370 R_p2.5=1.508267 R_p97.5=1.513572 n_R>=real=0 n_R<=real=5000 p_emp_bilateral=0.00039992 z_exato_SRS_Sneg_real=-104.07 dentro_do_95=NAO razao_medias_abs_pos_neg=1.098803 r_sinal_modulo=0.067260
+C2 esquema=G_global_PRIMARIO Sneg_E_SRS=7.639871e+09 Sneg_media_replicas=7.639856e+09 z_media=-0.258 var_SRS=1.697282e+13 var_replicas=1.737461e+13 razao_var=1.023672
+C3 esquema=G_global_PRIMARIO pseudo_originais=20 fora_de_[p2.5;p97.5]=1
+RES esquema=C_por_pedaco estratos=40 N=2393872 neg_real=953387 M=2000 sumabs=19183053973 Sneg_real=7211141942 R_real=1.660196 R_nulo_media=1.511692 R_nulo_sd=0.001148 R_p2.5=1.509415 R_p97.5=1.513941 n_R>=real=0 n_R<=real=2000 p_emp_bilateral=0.0009995 z_exato_SRS_Sneg_real=-123.58 dentro_do_95=NAO razao_medias_abs_pos_neg=1.098803 r_sinal_modulo=0.067260
+C2 esquema=C_por_pedaco Sneg_E_SRS=7.637503e+09 Sneg_media_replicas=7.637505e+09 z_media=0.018 var_SRS=1.190300e+13 var_replicas=1.217547e+13 razao_var=1.022891
+RES esquema=K_por_p_mod_12 estratos=2 N=2393872 neg_real=953387 M=2000 sumabs=19183053973 Sneg_real=7211141942 R_real=1.660196 R_nulo_media=1.510934 R_nulo_sd=0.001337 R_p2.5=1.508367 R_p97.5=1.513530 n_R>=real=0 n_R<=real=2000 p_emp_bilateral=0.0009995 z_exato_SRS_Sneg_real=-104.07 dentro_do_95=NAO razao_medias_abs_pos_neg=1.098803 r_sinal_modulo=0.067260
+C2 esquema=K_por_p_mod_12 Sneg_E_SRS=7.639877e+09 Sneg_media_replicas=7.639812e+09 z_media=-0.710 var_SRS=1.697268e+13 var_replicas=1.653593e+13 razao_var=0.974268
+RES esquema=CK_pedaco_x_p_mod_12 estratos=80 N=2393872 neg_real=953387 M=2000 sumabs=19183053973 Sneg_real=7211141942 R_real=1.660196 R_nulo_media=1.511696 R_nulo_sd=0.001127 R_p2.5=1.509446 R_p97.5=1.513929 n_R>=real=0 n_R<=real=2000 p_emp_bilateral=0.0009995 z_exato_SRS_Sneg_real=-123.59 dentro_do_95=NAO razao_medias_abs_pos_neg=1.098803 r_sinal_modulo=0.067260
+C2 esquema=CK_pedaco_x_p_mod_12 Sneg_E_SRS=7.637517e+09 Sneg_media_replicas=7.637491e+09 z_media=-0.328 var_SRS=1.190280e+13 var_replicas=1.175063e+13 razao_var=0.987216
+TEMPO cpu_clock_s=30.41

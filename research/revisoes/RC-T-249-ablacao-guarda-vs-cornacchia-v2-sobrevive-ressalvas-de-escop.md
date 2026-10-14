@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-249
 ator: critico-T249-s1
 severidade: menor
-estado: aberta
+estado: resolvida
 origem: T-249 / OP-925
 criado_em: 2026-10-13T22:56:49-03:00
-atualizado_em: 2026-10-13T22:56:49-03:00
+atualizado_em: 2026-10-13T22:59:54-03:00
 ---
 
 # RC-T-249 — Ablacao guarda vs cornacchia_v2: sobrevive, ressalvas de escopo

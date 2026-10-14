@@ -1,0 +1,2 @@
+exe=C:\Users\guilh\AppData\Local\Temp\t261\s8.exe exit= parede_s=634.7111373 cpu_s= cpu_sobre_parede=0
+exe=C:\Users\guilh\AppData\Local\Temp\t261\s8_v2.exe exit= parede_s=634.8661255 cpu_s= cpu_sobre_parede=0

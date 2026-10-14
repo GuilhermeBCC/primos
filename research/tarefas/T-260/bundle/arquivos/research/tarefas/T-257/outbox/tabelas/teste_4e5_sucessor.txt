@@ -1,0 +1,14 @@
+GT pi(10^6) = 78498 (esperado 78498) OK
+LIM = 400000 ; sucessor compilado com desempate v3
+
+RESUMO (p = 1 mod 3, 13 <= p <= 400000)
+  primos testados N = 16891
+  sucessor: certos = 16891 ; valor nao nulo errado = 0 ; abstencao (0) = 0
+  divergencias na leitura ESTRITA (errado + abstencao) = 0
+  v3 isolada (informativo): certos = 16891 ; errados nao nulos = 0 ; zeros = 0
+  desempates por v3 usados pelo sucessor = 2
+  oraculo (B) Euler: p testados = 1609 ; discordancias com (A) = 0
+  Hasse |a_p| <= 2 sqrt(p): violacoes = 0
+  p = 2 mod 3, 5 <= p <= 30000: n = 1633 ; a_p oraculo = 0 e sucessor = 0 em 1633
+  p = 7 (singular, fora da faixa): sucessor = 0
+  tempo: parede 33.148 s ; cpu 33.147 s ; cpu/parede 1.000 (informativo, OP-440)

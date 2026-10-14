@@ -1,0 +1,8 @@
+11c11
+<   Tempo: 332.8s
+---
+>   Tempo: 633.9s
+176c176
+< Tempo total: 333.1s
+---
+> Tempo total: 635.0s

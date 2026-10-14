@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-260
-estado_operacional: montando_contexto
+estado_operacional: executando
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: qualquer divergencia entre v3 e a forca bruta nos 2000 primos amostrados (tabelas da outbox); com isso o desempate de T-257 deixa de ter sustentacao fora de p<=4e5 e a clausula de aceitacao "valor de v3 deve estar entre os sobreviventes de v2" passa a ser a unica guarda.
 criado_em: 2026-10-14T12:01:36.777Z
-atualizado_em: 2026-10-14T12:50:07.840Z
+atualizado_em: 2026-10-14T12:52:32.045Z
 ---
 
 # T-260 — v3 contra forca bruta em primos amostrados de 4e5 a 1e9

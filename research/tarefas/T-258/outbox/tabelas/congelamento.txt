@@ -1,0 +1,7 @@
+CONGELAMENTO T-258 antes da primeira geracao de copia/compilacao/corrida (2026-10-14T12:53:19Z); sha256 (LF) por arquivo:
+2eb57e3ad3dd11937a5ae2f7f7f52742e42460662b8e7d7686f485c7b2fd1d6b  tabelas/preregistro.txt
+1924e031cf69e7282999339364e75a19884716df81e1465981e3e21e4cdecef8  codigo/nulo-t258.cpp
+3b7bf225445104dddc7f189b3c903e7ae3168ef490e86d2a76c896f4588fdc1f  codigo/gera-copias-t258.js
+3f944cd31b0b9a957ba4d7ceabdac2f82af19a5dbcfab4a93c546b9581182cac  codigo/roda-t258.sh
+6bb221c80047e7c306bdf5aa538adb555f3636880841dbdf7ac7ba2556577b9f  codigo/stats-t258.js
+psie_pod.cpp (gerado, antes da primeira corrida) sha256(LF)=7ed46a0eb31997046094577739b04fe4457fd2dfabe8af119a527e0da1a7da4e ; g++ g++.exe (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r7) 15.2.0; flags: -O3 -march=native -ffp-contract=off -std=c++17

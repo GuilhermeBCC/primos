@@ -1,13 +1,13 @@
 #!/bin/sh
 # research-meta
-# id: research.tarefas.t-256.roda
+# id: research.tarefas.t-259.roda
 # tipo_documento: evidencia.codigo
 # estado_documental: ativo
 # autoria: Guilherme Farias Lima
 # criado_em: 2026-10-14
 # atualizado_em: 2026-10-14
-# Uso: roda-t256.sh <dir-scratch-com-psie_nulo.exe> <nproc> <nFIX> <nMT>
-# 1) registra carga da maquina (OP-440); 2) a_p de v2 em 40 pedacos de [5,10^8], <nproc> processos por vez
+# Uso: roda-t259.sh <dir-scratch-com-psie_nulo.exe> <nproc> <nFIX> <nMT>
+# 1) registra carga da maquina (OP-440); 2) a_p do ORIGINAL em 40 pedacos de [5,10^8], <nproc> processos por vez
 # (cada um imprime seu cpu_s por GetProcessTimes); 3) modo nulo (um processo). Saidas: carga.txt, ap_chunks.txt, out_nulo.txt, tempos.txt.
 cd "$1" || exit 2
 NP=$2; NF=$3; NM=$4

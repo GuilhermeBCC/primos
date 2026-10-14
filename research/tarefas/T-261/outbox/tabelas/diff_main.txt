@@ -1,0 +1,12 @@
+3c3
+<     const i64 MAX_P=1000000000LL; // 10⁹ — mudar para 10'000'000'000LL para 10¹⁰
+---
+>     const i64 MAX_P=MAXP_VAL; // 10⁹ — mudar para 10'000'000'000LL para 10¹⁰
+34c34
+<         int ap=compute_ap_fast(p);
+---
+>         int ap=compute_ap_fast_sucessor(p);
+62c62
+<             int ap=compute_ap_fast(p);
+---
+>             int ap=compute_ap_fast_sucessor(p);

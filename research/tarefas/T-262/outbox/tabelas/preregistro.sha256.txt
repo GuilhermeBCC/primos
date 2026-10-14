@@ -1,0 +1,2 @@
+f7c0e7b108469aaf54db10656381b9bf452dbab71e88cc5fe719a9e61ade074e  preregistro.txt (sha256 de bytes LF; comando: tr -d '\r' < preregistro.txt | sha256sum; calculado antes da primeira compilacao)
+2026-10-14T12:52:15Z

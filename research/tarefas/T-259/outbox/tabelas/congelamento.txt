@@ -1,0 +1,8 @@
+CONGELAMENTO T-259 antes da primeira compilacao e corrida (2026-10-14T12:55:28Z); sha256 (LF) por arquivo:
+435eac5a6de76909a64b2457eb3b789b3dc1327a3fd5ed34e3790b57df46212f *tabelas/preregistro.txt
+ea4b92db46c363c2332fff0b1b6f04b0dd2ea112feca3d4953184348e9f403f8 *codigo/nulo-t259.cpp
+8599c137d99e1aa824c56ac241417ea0c5f7999f77faaf36ca7e16dd0a2359aa *codigo/gera-copias-t259.js
+0197029e313a7a749adee86f7703fbbe4a9cb8b61522355a62a4495762678042 *codigo/roda-t259.sh
+07ff321002bda172d0b9fe735ae0bf8a9542a578c0e96f4120a2e242bd5153b9 *codigo/stats-t259.js
+psie_nulo.cpp (gerado) psie_nulo.cpp sha256(LF)=563b1fb53b173daf6f3d4ab44c428978d1ad15fc1b20f9c60bb442cfba05234b bytes=17502
+g++ g++.exe (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r7) 15.2.0; flags: -O3 -march=native -ffp-contract=off -std=c++17

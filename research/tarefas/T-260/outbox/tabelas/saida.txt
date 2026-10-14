@@ -1,0 +1,8 @@
+GT pi(1000000) = 78498 esperado 78498 OK
+GT pi(10000000) = 664579 esperado 664579 OK
+GT pi(100000000) = 5761455 esperado 5761455 OK
+GT pi(1000000000) = 50847534 esperado 50847534 OK
+GT a_13 = 7 (esperado 7) OK ; a_181 = -26 (esperado -26) OK
+G1a Euler vs bitset em p=1 mod 3, 13..30000: n=1609 discordancias=0
+amostra: 2100 primos (A-D 2000 + E 100), seed 20261014
+G1b Euler vs bitset nos 20 menores de A (max p=756253): discordancias=0

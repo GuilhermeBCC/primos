@@ -1,14 +1,14 @@
 // research-meta
-// id: research.tarefas.t-256.nulo-t256
+// id: research.tarefas.t-259.nulo-t259
 // tipo_documento: evidencia.codigo
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-10-14
 // atualizado_em: 2026-10-14
 //
-// FRAGMENTO (nao compila sozinho): gera-copias-t256.js o concatena depois de m2_ec_psiE.cpp (verbatim ate antes de
-// `int main(`) + cornacchia_v2 (T-235) + compute_ap_fast_v2 (T-239). Driver de T-256 (OP-928).
-//   psie_nulo.exe ap  <lo> <hi> <arquivo>             a_p de v2 (int16) de todo primo p>=5 em [lo,hi], em ordem
+// FRAGMENTO (nao compila sozinho): gera-copias-t259.js o concatena depois de m2_ec_psiE.cpp (verbatim ate antes de
+// `int main(`). Adaptacao do driver de T-256 (nulo-t256.cpp) para o compute_ap_fast ORIGINAL (T-259; sem v2).
+//   psie_nulo.exe ap  <lo> <hi> <arquivo>             a_p do ORIGINAL (int16) de todo primo p>=5 em [lo,hi], em ordem; imprime g_ap_fail_count
 //   psie_nulo.exe nulo <dir> <nchunks> <nFIX> <nMT>   le dir/ap_NNN.bin, confere, calcula theta real (seed 0), FIX e MT
 // theta = regressao log-log de m2_ec_psiE.cpp (funcao regress e filtros copiados sem alteracao), mesmos snapshots
 // (report_snap), mesma ordem de soma e mesmas expressoes (ap*logp, ap/sqrt(p), S1+=ap), -ffp-contract=off.
@@ -42,17 +42,17 @@ static int run_ap(i64 lo, i64 hi, const char* out) {
     for (i64 i = 2; i * i <= sq; i++) if (sm[i]) for (i64 j = i * i; j <= sq; j += i) sm[j] = 0;
     vector<i64> sp; for (i64 i = 2; i <= sq; i++) if (sm[i]) sp.push_back(i);
     FILE* f = fopen(out, "wb"); if (!f) { printf("ERRO nao abriu %s\n", out); return 2; }
-    const i64 SEG = 1 << 20; vector<char> seg(SEG); vector<int16_t> buf; long long n = 0;
+    const i64 SEG = 1 << 20; vector<char> seg(SEG); vector<int16_t> buf; long long n = 0, z1c = 0, npos = 0, nneg = 0;
     for (i64 a = lo; a <= hi; a += SEG) {
         i64 b = min(a + SEG - 1, hi), len = b - a + 1;
         fill(seg.begin(), seg.begin() + len, 1);
         for (i64 q : sp) { if (q * q > b) break; i64 st = max(q * q, ((a + q - 1) / q) * q); for (i64 j = st; j <= b; j += q) seg[j - a] = 0; }
         buf.clear();
-        for (i64 i = 0; i < len; i++) if (seg[i]) { i64 p = a + i; int ap = compute_ap_fast_v2(p); buf.push_back((int16_t)ap); n++; }
+        for (i64 i = 0; i < len; i++) if (seg[i]) { i64 p = a + i; int ap = compute_ap_fast(p); if (ap > 32767 || ap < -32768) { printf("ERRO a_p fora de int16 p=%lld\n", (long long)p); return 3; } buf.push_back((int16_t)ap); n++; if (ap == 0 && p % 3 == 1) z1c++; if (ap > 0) npos++; if (ap < 0) nneg++; }
         fwrite(buf.data(), sizeof(int16_t), buf.size(), f);
     }
     fclose(f);
-    printf("AP lo=%lld hi=%lld n=%lld cpu_s=%.2f wall_s=%.2f\n", (long long)lo, (long long)hi, n, cpu_s(), wall_s());
+    printf("AP lo=%lld hi=%lld n=%lld fail=%lld zeros_p1mod3=%lld pos=%lld neg=%lld cpu_s=%.2f wall_s=%.2f\n", (long long)lo, (long long)hi, n, (long long)g_ap_fail_count, z1c, npos, nneg, cpu_s(), wall_s());
     return 0;
 }
 
@@ -106,10 +106,10 @@ static int run_nulo(const char* dir, int nch, int nfix, int nmt) {
     printf("GT pi(10^7)=%lld pi(10^8)=%lld ; (tabelado 664579 e 5761455) ; primos>=5: %zu ; a_p lidos: %zu\n", pi7, pi8, N, A.size());
     if (A.size() != N) { printf("ERRO contagem de a_p != contagem de primos\n"); return 2; }
     // G1: a_p=0 em p=2 mod 3; Hasse; 4p-a^2=3b^2; zeros em p=1 mod 3
-    long long nz = 0, p2nz = 0, hasse = 0, cmv = 0, z1 = 0; vector<int> z1l; double sumsq = 0;
+    long long nz = 0, p2nz = 0, hasse = 0, cmv = 0, z1 = 0, npos = 0, nneg = 0, n1m3 = 0; vector<int> z1l; double sumsq = 0;
     for (size_t i = 0; i < N; i++) {
         i64 p = P[i], a = A[i];
-        if (a != 0) nz++;
+        if (a != 0) nz++; if (a > 0) npos++; if (a < 0) nneg++; if (p % 3 == 1) n1m3++;
         if (p % 3 == 2 && a != 0) p2nz++;
         if (a * a > 4 * p) hasse++;
         if (p % 3 == 1 && a == 0) { z1++; if (z1l.size() < 20) z1l.push_back((int)p); }
@@ -118,7 +118,8 @@ static int run_nulo(const char* dir, int nch, int nfix, int nmt) {
     }
     printf("G1 a_p!=0: %lld ; p=2mod3 com a_p!=0: %lld ; violacoes Hasse: %lld ; violacoes 4p-a^2=3b^2: %lld ; zeros em p=1mod3: %lld ; primeiros:", nz, p2nz, hasse, cmv, z1);
     for (int z : z1l) printf(" %d", z);
-    printf("\nsum_a2=%.6e (sum a_p^2 sobre primos>=5)\n", sumsq); fflush(stdout);
+    printf("\nG1b pos=%lld neg=%lld zero=%lld primos_1mod3=%lld (a_p do ORIGINAL; sem oraculo de sinal)\n", npos, nneg, (long long)N - nz, n1m3);
+    printf("sum_a2=%.6e (sum a_p^2 sobre primos>=5)\n", sumsq); fflush(stdout);
     // snapshots exatamente como report_snap
     vector<Snap2> sn; double next = 1000;
     for (size_t i = 0; i < N; i++) {

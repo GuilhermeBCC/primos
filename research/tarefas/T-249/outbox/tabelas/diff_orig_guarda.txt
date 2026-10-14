@@ -1,0 +1,11 @@
+--- "C:\\Users\\guilh\\AppData\\Local\\Temp\\t249\\var_orig.cpp"	2026-10-13 18:48:21.135620800 -0300
++++ "C:\\Users\\guilh\\AppData\\Local\\Temp\\t249\\var_guarda.cpp"	2026-10-13 18:48:21.136623300 -0300
+@@ -119,7 +119,7 @@
+     if(P.inf)return 0;
+     // Test candidates (usually only need 1-2 scalar muls)
+     for(int i=0;i<6;i++){
+-        if(i>0&&(c[i]==c[0]||c[i]==-c[0]))continue;
++        if(i>0&&c[i]==c[0])continue;
+         i64 N=p+1-c[i];
+         if(smul(N,P,p).inf)return c[i];
+     }

@@ -1,0 +1,21 @@
+10^7 NULO n=40 mean=0.00112029 sd=0.0010032 min=-0.000482910 max=0.00329418 p95t7=0.00227564 seed0=-0.00074189
+10^7 orig mu=0.12569862 z=124.18 acima_p95=true
+10^7 guarda mu=-0.00072766 z=-1.84 acima_p95=false
+10^7 corn mu=0.11572808 z=114.24 acima_p95=true
+10^7 guardacorn mu=-0.00072766 z=-1.84 acima_p95=false
+10^7 v2 mu=-0.00074189 z=-1.86 acima_p95=false
+10^7 componente guarda: mu(orig)-mu(guarda)=0.12642628 fracao=0.999887
+10^7 componente corn: mu(orig)-mu(corn)=0.00997054 fracao=0.078856
+10^7 componente guardacorn: mu(orig)-mu(guardacorn)=0.12642628 fracao=0.999887
+10^7 mu(orig)-mu(v2)=0.12644051 residuo interacao=-0.00995631
+10^8 NULO n=40 mean=0.000247909 sd=0.00036541 min=-0.000689930 max=0.00110128 p95t7=0.000834463 seed0=0.00013127
+10^8 orig mu=0.12655748 z=345.66 acima_p95=true
+10^8 guarda mu=0.00013291 z=-0.31 acima_p95=false
+10^8 corn mu=0.11669095 z=318.66 acima_p95=true
+10^8 guardacorn mu=0.00013291 z=-0.31 acima_p95=false
+10^8 v2 mu=0.00013127 z=-0.32 acima_p95=false
+10^8 componente guarda: mu(orig)-mu(guarda)=0.12642457 fracao=0.999987
+10^8 componente corn: mu(orig)-mu(corn)=0.00986653 fracao=0.078042
+10^8 componente guardacorn: mu(orig)-mu(guardacorn)=0.12642457 fracao=0.999987
+10^8 mu(orig)-mu(v2)=0.12642621 residuo interacao=-0.00986489
+CRITERIO DE MORTE 10^7: (a) mu(guarda)>p95 = false; (b) mu(corn)<=p95 = false | 10^8: (a) mu(guarda)>p95 = false; (b) mu(corn)<=p95 = false

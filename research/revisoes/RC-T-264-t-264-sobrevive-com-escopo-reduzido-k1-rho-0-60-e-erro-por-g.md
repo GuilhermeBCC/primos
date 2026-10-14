@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-264
 ator: critico-T264-s1
 severidade: maior
-estado: aberta
+estado: resolvida
 origem: revisao critica avulsa
 criado_em: 2026-10-14T14:28:44-03:00
-atualizado_em: 2026-10-14T14:28:44-03:00
+atualizado_em: 2026-10-14T14:33:00-03:00
 ---
 
 # RC-T-264 — T-264 sobrevive com escopo reduzido: K1 rho=0,60 e erro por G3, e a generalizacao de cegueira do secao 8 nao foi medida

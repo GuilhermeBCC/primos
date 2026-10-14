@@ -4,10 +4,10 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: pesquisa
-estado: aberta
+estado: encerrada
 origem: RC-T-248
 criado_em: 2026-10-13
-atualizado_em: 2026-10-13
+atualizado_em: 2026-10-14
 ---
 
 # OP-928 — Nulo de theta para psiE v2: theta ~1.0 em soma de media zero com R2 0.83 nao tem modelo nulo (como T-245 fez para mu)

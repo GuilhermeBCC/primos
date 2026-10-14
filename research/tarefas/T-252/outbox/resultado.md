@@ -4,16 +4,16 @@ tipo_documento: avaliacao.resultado
 estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-10-13
-atualizado_em: 2026-10-13
+atualizado_em: 2026-10-14
 tarefa_id: T-252
 gerado_por: agente-cientifico
 ---
 
-# RES-T-252 — com sementes independentes (1000 replicas) mu(v2)=0,00013099 fica ABAIXO do p95 tipo 7 (0,000233 [IC 0,000218 ; 0,000257]); a media -3,9 EP e o sd 0,77 de T-250 vinham de sementes de fluxo deslocado, nao do estimador
+# RES-T-252 — nulo de 10^9 com 1000 replicas independentes: p95 tipo 7 = 2,330e-4 [IC 2,178e-4 ; 2,566e-4]; mu(v2)=0,00013099 fica no rank 18,9% (z=0,914), indistinguivel do nulo (hipotese nem apoiada nem refutada); a media e o sd anomalos de T-250 vinham de sementes de fluxo deslocado
 
 ## 0. Estado e rigor
 
-- **Estado de execucao: `passou`** (criterio de morte pre-registrado nao disparou na familia primaria FIX; controle positivo reproduziu). Rigor R2. `passou` nao prova a hipotese; T-250 permanece `falhou` (criterio dele nao e reescrito).
+- **Estado de execucao: `passou`** (criterio de morte pre-registrado nao disparou na familia primaria FIX; controle positivo reproduziu). Rigor R2. `passou` nao prova a hipotese: o rank de 18,9% (z=0,914) e indistinguivel do nulo, logo a hipotese fica nem apoiada nem refutada por esta medida; T-250 permanece `falhou` (criterio dele nao e reescrito).
 - Pre-registro: `tabelas/preregistro.txt`, sha256 (LF) = `a75c7fa883ea0b7047127bcd0a0955359ac146ce68c44df4c97a1a2426205fc2` (comando: `tr -d '\r' < tabelas/preregistro.txt | sha256sum`; calculado antes da primeira compilacao e corrida; reconferido ao entregar, mesmo valor).
 - Manifesto: os tres .cpp (T-211, T-239 com `origem_estado=falhou`, T-235) declarados em `manifesto-montagem.md` antes do primeiro build (OP-921). Os numeros abaixo vem de `tabelas/out_nulo_9.txt` por `node codigo/stats-t252.js tabelas/out_nulo_9.txt 0.00013099 <out_nulo_9 de T-250>` -> `tabelas/stats_t252.txt`.
 - Instrumento: g++ 15.2.0 (MinGW-W64 ucrt), `-O3 -march=native -ffp-contract=off -std=c++17 -DMAXP_VAL=1000000000LL`; `nulo.cpp` sha256(LF) `40ab25d646b36e6a4a51ecc1c742e0ddb63d67ec4c7e7c55fb62367d5c34d901` (`tabelas/gera-copias.log`).
@@ -43,7 +43,7 @@ Posicao de mu(v2)=0,00013099 na familia primaria: z=0,914, mu(v2)/sigma_previsto
 - Perna 1 (mu(v2) > p95 de FIX): 0,00013099 < 0,000233 -> **nao dispara**.
 - Perna 2 (controle positivo): reproduz -> nao dispara.
 - Estado: `passou`. A previsao de pre-registro (p95 FIX ~1,645 sigma = 2,3e-4; rank ~17%) confirmou: 2,330e-4, rank 18,9%.
-- Anomalia que decide o contraste com T-250: na familia LEG (a de T-250) mu(v2) fica acima do p95 (8,559e-5) e do limite superior do IC. Quem decide o criterio de T-250 era o defeito de semente, nao mu(v2). O criterio literal de T-250 continua `falhou`; esta tarefa nao o reescreve.
+- Anomalia que decide o contraste com T-250: na familia LEG (a de T-250) mu(v2) fica acima do p95 (8,559e-5) e do limite superior do IC. O nulo de T-250 era viciado (p95 LEG 8,559e-5 contra p95 FIX 2,330e-4); com nulo correto o criterio nao dispara. O vicio de semente explica a media e o sd anomalos (controle LEG 40 de 40), nao se estende ao estimador mu. O criterio literal de T-250 continua `falhou`; esta tarefa nao o reescreve.
 
 ## 4. OP-929: origem da media e do sd
 

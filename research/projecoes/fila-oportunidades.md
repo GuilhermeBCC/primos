@@ -3,8 +3,8 @@ id: research.projecao.fila-oportunidades
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-criado_em: 2026-10-13
-atualizado_em: 2026-10-13
+criado_em: 2026-10-14
+atualizado_em: 2026-10-14
 ---
 
 # Fila de oportunidades — projeção
@@ -12,7 +12,7 @@ atualizado_em: 2026-10-13
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 929.
+Total: 930.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -90,11 +90,10 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-922 | `defeito` | aberta | — | T-243 | 2026-10-13 | [[research/oportunidades/OP-922-montar-contexto-js-t-243-linha-dentro-de-instrucoes-ainda-en]] |
 | OP-923 | `defeito` | aberta | — | T-243 | 2026-10-13 | [[research/oportunidades/OP-923-fontes-t225-openai-math-integral-layout-txt-alvo-sha256-dos-]] |
 | OP-924 | `registro` | aberta | — | T-247 | 2026-10-13 | [[research/oportunidades/OP-924-t-247-proveniencia-dos-fontes-psie-logdetrend-v2-anterior-ao]] |
-| OP-927 | `pesquisa` | aberta | — | RC-T-245 / T-245 | 2026-10-13 | [[research/oportunidades/OP-927-re-medir-mu-com-a-guarda-corrigida-a-10-9-a-escala-em-que-o-]] |
 | OP-928 | `pesquisa` | aberta | — | RC-T-248 | 2026-10-13 | [[research/oportunidades/OP-928-nulo-de-theta-para-psie-v2-theta-1-0-em-soma-de-media-zero-c]] |
-| OP-929 | `pesquisa` | aberta | — | RC-T-250 | 2026-10-13 | [[research/oportunidades/OP-929-nulo-de-sinais-aleatorios-de-t-250-a-10-9-tem-media-3-9-ep-e]] |
 | OP-930 | `defeito` | aberta | — | RC-T-250 | 2026-10-13 | [[research/oportunidades/OP-930-propostas-md-de-t-250-fora-do-formato-de-propor-js-sem-taref]] |
 | OP-931 | `defeito` | aberta | — | T-252 | 2026-10-13 | [[research/oportunidades/OP-931-nulo-main-inc-de-t-245-t-249-t-250-semeia-fluxos-deslocados-]] |
+| OP-932 | `pesquisa` | aberta | — | T-253 | 2026-10-14 | [[research/oportunidades/OP-932-sd-de-theta-no-nulo-de-t-245-foi-medido-com-replicas-correla]] |
 
 ## Aceitas
 
@@ -973,4 +972,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-919 | `defeito` | encerrada | — | RC-T-239 achado A4 | 2026-10-13 | [[research/oportunidades/OP-919-criterio-de-morte-de-t-245-usa-mu-v2-mu-original-com-denomin]] |
 | OP-925 | `pesquisa` | encerrada | — | RC-T-245 / T-245 outbox/resultado.md | 2026-10-13 | [[research/oportunidades/OP-925-ablacao-formal-da-guarda-c-0-isolada-de-cornacchia-v2-e-mult]] |
 | OP-926 | `registro` | encerrada | — | RC-T-245 / T-245 | 2026-10-13 | [[research/oportunidades/OP-926-consumidores-do-mu-0-12652340-a-10-9-para-a-errata-t-248-lis]] |
+| OP-927 | `pesquisa` | encerrada | — | RC-T-245 / T-245 | 2026-10-13 | [[research/oportunidades/OP-927-re-medir-mu-com-a-guarda-corrigida-a-10-9-a-escala-em-que-o-]] |
+| OP-929 | `pesquisa` | encerrada | — | RC-T-250 | 2026-10-13 | [[research/oportunidades/OP-929-nulo-de-sinais-aleatorios-de-t-250-a-10-9-tem-media-3-9-ep-e]] |
 

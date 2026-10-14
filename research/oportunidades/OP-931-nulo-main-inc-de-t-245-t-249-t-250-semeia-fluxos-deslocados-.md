@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aberta
+estado: encerrada
 origem: T-252
 criado_em: 2026-10-13
-atualizado_em: 2026-10-13
+atualizado_em: 2026-10-14
 ---
 
 # OP-931 — nulo-main.inc de T-245/T-249/T-250 semeia fluxos deslocados (sm_state=seed*G+12345): replicas correlacionadas, rho medio 0,4048

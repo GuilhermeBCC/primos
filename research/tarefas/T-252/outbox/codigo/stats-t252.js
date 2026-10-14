@@ -47,4 +47,5 @@ function main() {
   }
   process.stdout.write(out.join("\n") + "\n");
 }
-main();
+module.exports = { main };
+if (require.main === module) main();

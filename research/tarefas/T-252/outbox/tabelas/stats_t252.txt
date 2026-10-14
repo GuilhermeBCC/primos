@@ -1,0 +1,25 @@
+sigma_previsto 1.402333e-4 ; SEED0 mu 0.00013099 S2 6660.35 theta_lin 0.8839 ; mu_v2 informado 0.00013099
+RHO_MEDIO_PARES_LEG n=400 pares=79800 rho_medio=0.404803 sd_ratio_previsto=sqrt(1-rho_medio)=0.771490
+RHO 1 0.360723
+RHO 2 0.397571
+RHO 3 0.401452
+RHO 4 0.402988
+RHO 5 0.403202
+RHO 50 0.404926
+RHO 100 0.405082
+RHO 150 0.405141
+RHO 200 0.405237
+RHO 250 0.405156
+RHO 300 0.405257
+RHO 350 0.405262
+CONTROLE LEG seeds 1..40 contra T-250: 40 de 40 iguais em 8 decimais; max |diff| 4.974e-9
+LEG n 400 mean -7.89295e-5 sd 1.05896e-4 sd/sigma_prev 0.7551 EP_ingenuo(sd/sqrt n) 5.295e-6 mean/EP_ingenuo -14.91 mean/EP_prev(sigma_prev/sqrt n) -11.26 min -3.4500e-4 max 3.3766e-4
+LEG p95_t7 8.55891e-5 IC95_boot [6.7793e-5 ; 1.0530e-4] p95/sigma_prev 0.6103 p95_normal_prev(1,6449*sigma) 2.3066e-4 p95_abs 2.5517e-4
+LEG mu_v2 posicao: replicas com mu > mu_v2 8 de 400 (2.00 por cento) ; z=(mu_v2-mean)/sd 1.982 ; mu_v2/sigma_prev 0.934 ; mu_v2 > p95_t7: true ; mu_v2 > limite sup do IC do p95: true ; |mu_v2| > p95_abs: false
+FIX n 1000 mean 9.45278e-7 sd 1.42255e-4 sd/sigma_prev 1.0144 EP_ingenuo(sd/sqrt n) 4.498e-6 mean/EP_ingenuo 0.21 mean/EP_prev(sigma_prev/sqrt n) 0.21 min -4.3409e-4 max 4.1805e-4
+FIX p95_t7 2.32999e-4 IC95_boot [2.1779e-4 ; 2.5657e-4] p95/sigma_prev 1.6615 p95_normal_prev(1,6449*sigma) 2.3066e-4 p95_abs 2.7683e-4
+FIX mu_v2 posicao: replicas com mu > mu_v2 189 de 1000 (18.90 por cento) ; z=(mu_v2-mean)/sd 0.914 ; mu_v2/sigma_prev 0.934 ; mu_v2 > p95_t7: false ; mu_v2 > limite sup do IC do p95: false ; |mu_v2| > p95_abs: false
+MT n 400 mean -1.25471e-6 sd 1.33274e-4 sd/sigma_prev 0.9504 EP_ingenuo(sd/sqrt n) 6.664e-6 mean/EP_ingenuo -0.19 mean/EP_prev(sigma_prev/sqrt n) -0.18 min -3.6994e-4 max 4.1555e-4
+MT p95_t7 2.19224e-4 IC95_boot [1.9160e-4 ; 2.4589e-4] p95/sigma_prev 1.5633 p95_normal_prev(1,6449*sigma) 2.3066e-4 p95_abs 2.5032e-4
+MT mu_v2 posicao: replicas com mu > mu_v2 65 de 400 (16.25 por cento) ; z=(mu_v2-mean)/sd 0.992 ; mu_v2/sigma_prev 0.934 ; mu_v2 > p95_t7: false ; mu_v2 > limite sup do IC do p95: false ; |mu_v2| > p95_abs: false
+FIX x MT: diff medias 2.200e-6 ; razao sd 1.0674

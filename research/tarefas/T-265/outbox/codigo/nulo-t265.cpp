@@ -1,17 +1,17 @@
 // research-meta
-// id: research.tarefas.t-263.nulo-t263
+// id: research.tarefas.t-265.nulo-t265
 // tipo_documento: evidencia.codigo
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-10-14
 // atualizado_em: 2026-10-14
 //
-// FRAGMENTO (nao compila sozinho): gera-copias-t263.js o concatena depois de m2_ec_psiE.cpp (verbatim ate antes de
-// `int main(`). Adaptacao do driver de T-259 (nulo-t259.cpp): o sinal deixa de ser 50/50 e passa a ser +1 com
-// probabilidade P (nulo COM VIES). Familias: FIXB P=npos/(npos+nneg) (primaria), MTB idem com MT, CTRL P=1/2 (controle: reproduz
-// o nulo simetrico de T-259), FIXW P=(1+sum a/sum|a|)/2 (sensibilidade: vies ponderado por |a|).
+// FRAGMENTO (nao compila sozinho): gera-copias-t265.js o concatena depois de m2_ec_psiE.cpp (verbatim ate antes de
+// `int main(`). Adaptacao do driver de T-263 (nulo-t263.cpp): em vez de 4 familias fixas, o modo `nulo` recebe M e uma
+// GRADE de P(+) (token `cnt` = P_cnt medido do original; P=0.5 usa limiar 2^63 exato); familia `P<token>`, sementes 1..M
+// iguais em todos os P (numeros aleatorios comuns). |a_p| e zeros do original preservados; sinal + se palavra de 64 bits < P*2^64.
 //   psie_nulo.exe ap  <lo> <hi> <arquivo>             a_p do ORIGINAL (int16) de todo primo p>=5 em [lo,hi], em ordem; imprime g_ap_fail_count
-//   psie_nulo.exe nulo <dir> <nchunks> <nFIXB> <nMTB> <nCTRL> <nFIXW>   le dir/ap_NNN.bin, confere, calcula theta real (seed 0) e as 4 familias
+//   psie_nulo.exe nulo <dir> <nchunks> <M> <P1|cnt> [P2 ...]   le dir/ap_NNN.bin, confere, calcula theta real (seed 0) e as 4 familias
 // theta = regressao log-log de m2_ec_psiE.cpp (funcao regress e filtros copiados sem alteracao), mesmos snapshots
 // (report_snap), mesma ordem de soma e mesmas expressoes (ap*logp, ap/sqrt(p), S1+=ap), -ffp-contract=off.
 #include <cstring>
@@ -89,7 +89,7 @@ static Th theta_de(const vector<Snap2>& sn, const vector<Sums>& S, size_t ns) {
     return t;
 }
 
-static int run_nulo(const char* dir, int nch, int nfix, int nmt, int nctrl, int nw) {
+static int run_nulo(const char* dir, int nch, int M, const vector<string>& ptok) {
     const i64 MAXP = 100000000LL;
     vector<int16_t> A;
     for (int c = 0; c < nch; c++) {
@@ -125,8 +125,13 @@ static int run_nulo(const char* dir, int nch, int nfix, int nmt, int nctrl, int 
     double sabs = 0, ssig = 0; for (size_t i = 0; i < N; i++) { sabs += fabs((double)A[i]); ssig += (double)A[i]; }
     double Pcnt = (double)npos / (double)(npos + nneg), Pw = 0.5 * (1.0 + ssig / sabs);
     const double TWO64 = 18446744073709551616.0;
-    uint64_t THR[5] = {0, (uint64_t)(Pcnt * TWO64), (uint64_t)(Pcnt * TWO64), 1ULL << 63, (uint64_t)(Pw * TWO64)};
-    double Pm[5] = {0, Pcnt, Pcnt, 0.5, Pw};
+    // T-265: grade de P por argumento. Token "cnt" = P_cnt medido (ancora de T-263); outro token = decimal. P==0.5 usa limiar 2^63 exato.
+    int NP = (int)ptok.size(); vector<uint64_t> THR(NP + 1, 0); vector<double> Pm(NP + 1, 0); vector<string> fnome(NP + 1);
+    for (int m = 1; m <= NP; m++) {
+        double pv = ptok[m - 1] == "cnt" ? Pcnt : atof(ptok[m - 1].c_str());
+        Pm[m] = pv; THR[m] = (pv == 0.5) ? (1ULL << 63) : (uint64_t)(pv * TWO64);
+        fnome[m] = "P" + ptok[m - 1];
+    }
     printf("G1c P_cnt=pos/(pos+neg)=%.9f P_ponderado=(1+sum_a/sum_abs)/2=%.9f sum_abs=%.6e sum_a=%.6e\n", Pcnt, Pw, sabs, ssig); fflush(stdout);
     // snapshots exatamente como report_snap
     vector<Snap2> sn; double next = 1000;
@@ -138,18 +143,17 @@ static int run_nulo(const char* dir, int nch, int nfix, int nmt, int nctrl, int 
     printf("SNAPS total=%zu ate_1e7=%zu ultimo_X_1e7=%.6e ultimo_X_1e8=%.6e\n", sn.size(), ns7, sn[ns7 - 1].X, sn.back().X);
     vector<double> LG(N), SQ(N); vector<int> AB(N);
     for (size_t i = 0; i < N; i++) { LG[i] = log((double)P[i]); SQ[i] = sqrt((double)P[i]); AB[i] = abs((int)A[i]); }
-    // replica: modo 0 real, 1 FIXB, 2 MTB, 3 CTRL (P=1/2), 4 FIXW
+    // replica: modo 0 real, m>=1 = m-esimo P da grade (splitmix64 mixado, uma palavra de 64 bits por primo)
     vector<Sums> S(sn.size());
     auto replica = [&](int modo, uint64_t seed, double& s1end) {
         double s1 = 0, psi = 0, s3 = 0; size_t i = 0;
         uint64_t w = 0; int nb = 0; std::mt19937_64 g;
-        if (modo != 0 && modo != 2) sm_state = sm_mix(seed * 0xD1B54A32D192ED03ULL + 0x2545F4914F6CDD1DULL);
-        if (modo == 2) { std::seed_seq sq{(uint32_t)(seed & 0xFFFFFFFFULL), (uint32_t)(seed >> 32), 0x5eedU, 0xC0FFEEU}; g.seed(sq); }
+        if (modo != 0) sm_state = sm_mix(seed * 0xD1B54A32D192ED03ULL + 0x2545F4914F6CDD1DULL);
         auto passo = [&](size_t i2) {
             int ap;
             if (modo == 0) ap = A[i2];
             else {
-                uint64_t r = (modo == 2) ? g() : sm_next();   // UMA palavra de 64 bits por primo (inclusive a_p=0)
+                uint64_t r = sm_next();   // UMA palavra de 64 bits por primo (inclusive a_p=0)
                 bool bit = r < THR[modo];
                 ap = bit ? AB[i2] : -AB[i2];
             }
@@ -172,16 +176,16 @@ static int run_nulo(const char* dir, int nch, int nfix, int nmt, int nctrl, int 
     emite("REAL", 0, 0, s1e);
     printf("S1_FINAL_REAL %.1f\n", s1e); fflush(stdout);
     // G3: momentos de S1 final por familia; esperado sob P: media=(2P-1)*sum|a|, var=(1-(2P-1)^2)*sum a^2
-    static const char* NOMES[5] = {"REAL", "FIXB", "MTB", "CTRL", "FIXW"};
-    static const uint64_t OFFS[5] = {0, 0, 0, 100000, 200000};   // sementes disjuntas por familia (CTRL, FIXW nao reusam os fluxos de FIXB)
-    for (int m = 1; m <= 4; m++) {
-        int nrep = m == 1 ? nfix : m == 2 ? nmt : m == 3 ? nctrl : nw; const char* nome = NOMES[m];
+    for (int m = 1; m <= NP; m++) {
+        const char* nome = fnome[m].c_str();
         double sa = 0, sb = 0;
-        for (int sd = 1; sd <= nrep; sd++) { emite(nome, (uint64_t)sd + OFFS[m], m, s1e); sa += s1e; sb += s1e * s1e; }
-        double mean = nrep ? sa / nrep : 0, var = nrep > 1 ? (sb - nrep * mean * mean) / (nrep - 1) : 0;
+        for (int sd = 1; sd <= M; sd++) { emite(nome, (uint64_t)sd, m, s1e); sa += s1e; sb += s1e * s1e; }
+        double mean = M ? sa / M : 0, var = M > 1 ? (sb - M * mean * mean) / (M - 1) : 0;
         double emean = (2 * Pm[m] - 1) * sabs, evar = (1 - (2 * Pm[m] - 1) * (2 * Pm[m] - 1)) * sumsq;
-        printf("G3 %s n=%d P=%.9f S1final media=%.6e esperada=%.6e z_media=%.3f var_amostral=%.6e var_esperada=%.6e razao_var=%.6f\n", nome, nrep, Pm[m], mean, emean, (mean - emean) / sqrt(evar / (nrep ? nrep : 1)), var, evar, evar > 0 ? var / evar : 0.0);
-        printf("FIM_FAMILIA %s n=%d cpu_s=%.1f wall_s=%.1f\n", nome, nrep, cpu_s(), wall_s()); fflush(stdout);
+        printf("G3 %s n=%d P=%.9f S1final media=%.6e esperada=%.6e z_media=%.3f var_amostral=%.6e var_esperada=%.6e razao_var=%.6f
+", nome, M, Pm[m], mean, emean, (mean - emean) / sqrt(evar / (M ? M : 1)), var, evar, evar > 0 ? var / evar : 0.0);
+        printf("FIM_FAMILIA %s n=%d cpu_s=%.1f wall_s=%.1f
+", nome, M, cpu_s(), wall_s()); fflush(stdout);
     }
     printf("Tempo total: cpu_s=%.1f wall_s=%.1f\n", cpu_s(), wall_s());
     return 0;
@@ -190,7 +194,7 @@ static int run_nulo(const char* dir, int nch, int nfix, int nmt, int nctrl, int 
 int main(int argc, char** argv) {
     T256_T0 = chrono::high_resolution_clock::now();
     if (argc >= 5 && !strcmp(argv[1], "ap")) return run_ap(atoll(argv[2]), atoll(argv[3]), argv[4]);
-    if (argc >= 8 && !strcmp(argv[1], "nulo")) return run_nulo(argv[2], atoi(argv[3]), atoi(argv[4]), atoi(argv[5]), atoi(argv[6]), atoi(argv[7]));
-    fprintf(stderr, "uso: psie_nulo ap <lo> <hi> <arq> | nulo <dir> <nchunks> <nFIXB> <nMTB> <nCTRL> <nFIXW>\n");
+    if (argc >= 6 && !strcmp(argv[1], "nulo")) { vector<string> pt; for (int i = 5; i < argc; i++) pt.push_back(argv[i]); return run_nulo(argv[2], atoi(argv[3]), atoi(argv[4]), pt); }
+    fprintf(stderr, "uso: psie_nulo ap <lo> <hi> <arq> | nulo <dir> <nchunks> <M> <P1|cnt> [P2 ...]\n");
     return 2;
 }

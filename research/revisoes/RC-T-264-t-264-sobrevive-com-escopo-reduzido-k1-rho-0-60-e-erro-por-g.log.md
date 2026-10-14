@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-10-14T14:28:44-03:00 | revisor-critico | revisao critica avulsa | criacao | parecer RC-T-264 criado para T-264 por critico-T264-s1 | 98aa6371f3e2 |
+| 2 | 2026-10-14 | arquiteto | manual | correcao | corpo do parecer escrito apos criar: achados 1 e 2 (maior), 3 (menor); propostas: 1 confirmada (T-267), 2 recusada por ser gancho pessoal fora do repositorio | 32a28f01c9b6 |

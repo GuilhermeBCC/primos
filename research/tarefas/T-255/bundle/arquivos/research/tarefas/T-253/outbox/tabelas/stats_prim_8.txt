@@ -1,0 +1,18 @@
+sigma_previsto 4.165445e-4 ; SEED0 mu 0.00013127 S2 756.28 theta_lin 0.8054 ; mu_v2 informado 0.00013127
+RHO_MEDIO_PARES_LEG n=40 pares=780 rho_medio=0.401249 sd_ratio_previsto=sqrt(1-rho_medio)=0.773790
+RHO 1 0.355482
+RHO 2 0.396993
+RHO 3 0.400826
+RHO 4 0.402893
+RHO 5 0.403103
+CONTROLE LEG seeds 1..40 contra T-250: 40 de 40 iguais em 8 decimais; max |diff| 4.980e-9
+LEG n 40 mean 2.47908e-4 sd 3.65413e-4 sd/sigma_prev 0.8772 EP_ingenuo(sd/sqrt n) 5.778e-5 mean/EP_ingenuo 4.29 mean/EP_prev(sigma_prev/sqrt n) 3.76 min -6.8993e-4 max 1.1013e-3
+LEG p95_t7 8.34466e-4 IC95_boot [6.3963e-4 ; 1.1013e-3] p95/sigma_prev 2.0033 p95_normal_prev(1,6449*sigma) 6.8515e-4 p95_abs 8.3447e-4
+LEG mu_v2 posicao: replicas com mu > mu_v2 23 de 40 (57.50 por cento) ; z=(mu_v2-mean)/sd -0.319 ; mu_v2/sigma_prev 0.315 ; mu_v2 > p95_t7: false ; mu_v2 > limite sup do IC do p95: false ; |mu_v2| > p95_abs: false
+FIX n 1000 mean 1.16983e-6 sd 4.10521e-4 sd/sigma_prev 0.9855 EP_ingenuo(sd/sqrt n) 1.298e-5 mean/EP_ingenuo 0.09 mean/EP_prev(sigma_prev/sqrt n) 0.09 min -1.2834e-3 max 1.3233e-3
+FIX p95_t7 6.66908e-4 IC95_boot [6.2651e-4 ; 7.3263e-4] p95/sigma_prev 1.6010 p95_normal_prev(1,6449*sigma) 6.8515e-4 p95_abs 7.9482e-4
+FIX mu_v2 posicao: replicas com mu > mu_v2 392 de 1000 (39.20 por cento) ; z=(mu_v2-mean)/sd 0.317 ; mu_v2/sigma_prev 0.315 ; mu_v2 > p95_t7: false ; mu_v2 > limite sup do IC do p95: false ; |mu_v2| > p95_abs: false
+MT n 1000 mean -4.15549e-6 sd 4.29437e-4 sd/sigma_prev 1.0310 EP_ingenuo(sd/sqrt n) 1.358e-5 mean/EP_ingenuo -0.31 mean/EP_prev(sigma_prev/sqrt n) -0.32 min -1.3237e-3 max 1.3208e-3
+MT p95_t7 7.03553e-4 IC95_boot [6.5336e-4 ; 7.7403e-4] p95/sigma_prev 1.6890 p95_normal_prev(1,6449*sigma) 6.8515e-4 p95_abs 8.4142e-4
+MT mu_v2 posicao: replicas com mu > mu_v2 373 de 1000 (37.30 por cento) ; z=(mu_v2-mean)/sd 0.315 ; mu_v2/sigma_prev 0.315 ; mu_v2 > p95_t7: false ; mu_v2 > limite sup do IC do p95: false ; |mu_v2| > p95_abs: false
+FIX x MT: diff medias 5.325e-6 ; razao sd 0.9560

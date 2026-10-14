@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-256
-estado_operacional: criada
+estado_operacional: executando
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 1
 criterio_de_morte: a leitura 'θ de v2 é efeito de soma de média zero' é abandonada se, a 10^7 ou a 10^8, algum θ de v2 ficar fora do intervalo p2,5-p97,5 do nulo FIX com M>=1000 (fonte: tabelas da outbox)
 criado_em: 2026-10-14T11:43:19.564Z
-atualizado_em: 2026-10-14T11:43:19.564Z
+atualizado_em: 2026-10-14T11:47:25.364Z
 ---
 
 # T-256 — OP-928: nulo de theta para psiE com o código consertado

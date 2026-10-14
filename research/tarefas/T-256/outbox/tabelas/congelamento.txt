@@ -1,0 +1,7 @@
+CONGELAMENTO T-256 antes da primeira corrida longa (2026-10-14T11:51:42Z); sha256 (LF) por arquivo:
+9b01d81492805137ca45e89b93b26d3290ec87cec9342432fec9bd4494b5295a  tabelas/preregistro.txt
+8150ee8efe2029d06e7e865f89b65ec57737d4087487a34344ae8d92dcf1f190  codigo/nulo-t256.cpp
+66fadbd394e21a50e4168eaa10ac5de6a67c3fa7b1fc0a8221465d5514130eb4  codigo/gera-copias-t256.js
+3a3c43b7895eb03bd782d648438d1be793d530c9566419c6571c8e8497f626df  codigo/roda-t256.sh
+psie_nulo.cpp (gerado) sha256(LF)=60ea89a31cfc7fff22d30d1b81705a76022eb05a843da5eadfdb11323d4aac4e
+g++ g++.exe (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r7) 15.2.0; flags: -O3 -march=native -ffp-contract=off -std=c++17

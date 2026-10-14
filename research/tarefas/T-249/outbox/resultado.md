@@ -4,7 +4,7 @@ tipo_documento: avaliacao.resultado
 estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-10-13
-atualizado_em: 2026-10-13
+atualizado_em: 2026-10-14
 tarefa_id: T-249
 gerado_por: agente-cientifico
 ---
@@ -58,9 +58,11 @@ Decomposicao pre-registrada (componente = mu(orig)-mu(k); fracao = componente/(m
 | 10^7 | 0,12644051 | 0,12642628 | 0,999887 | 0,00997054 | 0,078856 | -0,00995631 |
 | 10^8 | 0,12642621 | 0,12642457 | 0,999987 | 0,00986653 | 0,078042 | -0,00986489 |
 
-Leitura: a guarda corrigida sozinha reproduz 99,99 % da queda original->v2 (a diferenca guarda vs v2 e 1,4e-6 a 10^7 e 1,6e-6 a 10^8, ~0,001-0,004 sd do nulo); cornacchia_v2 sozinho remove ~0,0099 (~8 %) e deixa mu 100+ sd acima do nulo. A soma guarda+corn excede o total porque os efeitos nao sao aditivos (o residuo -0,00996 e o mesmo tamanho do componente corn: com a guarda ativa, cornacchia_v2 so muda a_p onde a guarda ja descartava o candidato certo). guardacorn = guarda em mu (mesmo mu em 8 casas), logo cornacchia_v2 nao acrescenta nada ao mu quando a guarda ja esta corrigida; a desambiguacao multiponto tambem nao (v2 - guarda ~1,6e-6).
+Leitura: a guarda corrigida sozinha reproduz 99,99 % da queda original->v2 (a diferenca absoluta |mu(guarda)-mu(v2)| e 1,423e-5 a 10^7 = 0,0142 sd do nulo (sd 1,0032e-3) e 1,640e-6 a 10^8 = 0,0045 sd (sd 3,6541e-4); comando: `node -e` com mu de `stats.txt`: abs(-0.00072766-(-0.00074189))=1.4230e-5, abs(0.00013291-0.00013127)=1.6400e-6, divididos pelos sd do nulo -> 0.0142 e 0.0045); cornacchia_v2 sozinho remove ~0,0099 (~8 %) e deixa mu 100+ sd acima do nulo. A soma guarda+corn excede o total porque os efeitos nao sao aditivos (o residuo -0,00996 e o mesmo tamanho do componente corn (comparacao de numeros da tabela): [juizo/leitura, nao medido por comando: a explicacao seria que, com a guarda corrigida, cornacchia_v2 so muda a_p onde a guarda original descartava o candidato certo; os dados que existem sao so mu e a divergencia contra v2]). guardacorn = guarda em mu (mesmo mu em 8 casas), logo cornacchia_v2 nao acrescenta nada ao mu quando a guarda ja esta corrigida; a desambiguacao multiponto tambem nao (|v2 - guarda| = 1,423e-5 a 10^7 e 1,640e-6 a 10^8, valores acima).
 
 Divergencia de a_p contra v2 (comp, colunas `diverge_de_v2 / errado_nao_nulo / sinal_trocado`; `zeros_p1mod3`): 10^8: orig 486650/6/3 (zeros 486645), guarda 6/6/3 (zeros 1), corn 480202/7/3 (zeros 480196), v2 0 (zeros 3). Ou seja, a guarda original zera ~486 mil a_p (8,4 % dos primos, 16,9 % dos primos p=1 mod 3: contagens divididas por 5761455 e 2880517, calculo a mao) onde v2 acerta; v2 e guarda divergem em apenas 6 primos ate 10^8.
+
+Escopo da conclusao: vale a 10^7 e 10^8, **nao** a 10^9 (nao medido). "Dentro do nulo" significa aqui guarda ~ v2 contra um nulo **condicionado em v2** (|a_p| de v2 preservado, sinais sorteados): afirma que a guarda sozinha produz um mu estatisticamente indistinguivel do de v2 e do nulo, nao que a_p da guarda seja exato.
 
 ## 4. Anomalias e ressalvas (nao limpadas)
 

@@ -18,7 +18,7 @@ outbox_opcional: [codigo/*.cpp, codigo/*.js, codigo/*.py, codigo/*.sh, propostas
 
 ## Instrucoes
 
-Origem: OP-941 (corpo, criterio de morte e busca de duplicata la). Fontes: T-266/outbox (perm-t266.cpp, out_perm.txt linha DESC), RC-T-266 (juizo algebrico: s,t>=0, (2s+t)^2>=p, (s+2t)^2>=p, (t-s)^2<p), T-249, T-257, research/evidencias/m2_ec_fast_v2.cpp. Pre-registrar previsao e faixas ANTES de rodar. Medir tambem, primo a primo, se o a_p do original difere do de v2 so por sinal em x>=1/2 (contagem de discordancias por tipo: sinal trocado, zero no lugar de valor, valor diferente). Atribuicao causal so se a contagem primo a primo a sustentar; caso contrario, escrever como compatibilidade.
+Origem: OP-941. Montagem por cientifico-T268-s1 (etapa 0). Medir, a 1e8, f+(x) (fracao de a_p>0 entre a_p!=0) em faixas de x=|a_p|/(2 sqrt p) de largura 0,01 (100 faixas; 10 faixas de 0,1 por soma) para o a_p do psiE ORIGINAL (m2_ec_psiE.cpp verbatim, regenerado pelo modo ap de nulo-t263.cpp) e para o de v2 (compute_ap_fast_sucessor de m2_ec_fast_v2.cpp), e contar primo a primo as discordancias por tipo (sinal trocado, zero no lugar de valor, valor diferente, e v2 zero onde o original tem valor) com matriz de classes de a_p pelos seis candidatos +-(2s+t), +-(s+2t), +-(t-s) com (s,t) de cornacchia_v2. Previsao algebrica de RC-T-266 pre-registrada com sha256 ANTES de qualquer compilacao e corrida. Atribuicao causal so se a contagem primo a primo sustentar; caso contrario, compatibilidade. T-249 (out_comp_8: 486650 divergencias, 6 nao nulas, 3 com sinal trocado entre original e v2) ja foi lido na montagem: e dado previo e o pre-registro o declara. CRITERIO DE MORTE (front matter da tarefa, aplicado como escrito). Todos os .cpp (m2_ec_psiE.cpp, m2_ec_fast_v2.cpp, nulo-t263.cpp) declarados antes do primeiro build (OP-921). Declarar carga e tempo (OP-440). Afirmacao sobre repositorio nomeia o comando (AGENTS.md 2.10); grep -i -F proibido. Nao afirma novidade matematica; portao de precedencia nao se aplica (a OP-941 registra a busca de duplicata). Nao promover claim. Na entrega, responder se a estrutura abstrata se aplica a outra frente (sim/nao).
 
 Use somente o bundle. Nao leia o repositorio nem escreva fora da outbox. Se faltar contexto, registre a lacuna sem pesquisar por conta propria.
 
@@ -64,11 +64,35 @@ Use somente o bundle. Nao leia o repositorio nem escreva fora da outbox. Se falt
 | research.protocolo.historico-arquivo.v1 | research/governanca/protocolos/historico-de-arquivo.md | 65b6f57bf3f2d0f844fa7b3b23151eba3447c6c43cea01ee3760b798c7ccf0c8 | Wikilink normativo de research/schemas/historico.schema.md |  |
 | research.protocolo.oportunidades.v1 | research/governanca/protocolos/oportunidades.md | 7ec6767b47386bef7e17a34b58fce39b7b18407553b95c96edd8bf698f127b0d | Wikilink normativo de research/governanca/protocolos/melhoria-continua.md |  |
 | research.schemas.oportunidade.v1 | research/schemas/oportunidade.schema.md | 2eb964914fa488abd383572650bd8be9625496d28b8c6ba8d9abc42d78cd2267 | Wikilink normativo de research/governanca/protocolos/oportunidades.md |  |
+| objeto:psiE | fontes-legadas/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_psiE.cpp | 56570a3d12a93bceb86aed18fa55b28c4e571b5872bdc17ca21465e583706d9f | OBJETO ORIGINAL: m2_ec_psiE.cpp com compute_ap_fast com defeito; .cpp declarado antes do primeiro build (OP-921) |  |
+| research.tarefas.t-257.m2-ec-fast-v2 | research/evidencias/m2_ec_fast_v2.cpp | 17b272d51367ecc33fdce4457602d5fb23a19e86d1171607a732e2f8a2b99fb9 | OBJETO V2: sucessor compute_ap_fast_sucessor (v2 + desempate v3); .cpp declarado antes do primeiro build (OP-921) |  |
+| research.evidencias.m2-ec-fast-v2.sidecar | research/evidencias/m2_ec_fast_v2.cpp.meta.md | f56162a547124dfa0a58853985c9ea903630c3bce6917f39a4f5196473614690 | sidecar de v2: faixa de validacao, o que nao foi medido |  |
+| T-263/nulo-cpp | research/tarefas/T-263/outbox/codigo/nulo-t263.cpp | ff2e76f14e9f08afac8907f8d09e5510fed9946aaf4124f219fe88b85a4088b9 | driver com modo ap (a_p int16 do ORIGINAL em ordem), reutilizado verbatim; .cpp declarado antes do primeiro build (OP-921) | concluida |
+| T-263/gera | research/tarefas/T-263/outbox/codigo/gera-copias-t263.js | 67d4cba031914ddb1ac43201dc9e27dbbcbda14b8aaef80eaf534caff323c42d | gerador de psie_nulo.cpp = m2_ec_psiE verbatim + driver | concluida |
+| T-266/resultado | research/tarefas/T-266/outbox/resultado.md | ce6623bdd3ac6249e4b49f856e2ff7693a408ff9a6a57396d94976300329c68b | resultado de T-266 (origem da OP-941) | concluida |
+| T-266/out-perm | research/tarefas/T-266/outbox/tabelas/out_perm.txt | 929e70647b94ee94de73fde5c6562287cb9ec11950884814a24fc54f482b01b9 | linha DESC: f+ por 10 faixas de x do original (controle positivo) e contagens | concluida |
+| T-266/ap-chunks | research/tarefas/T-266/outbox/tabelas/ap_chunks.txt | ecb5434443c3ff5cbb75bafdd3d831224ca9a6231775ee030b4f7bc69143ae91 | contagens pos/neg/zeros por pedaco do original (controle positivo) | concluida |
+| T-266/prereg | research/tarefas/T-266/outbox/tabelas/preregistro.txt | 27bb1d66775be57cf5509cb9fd868b3125482f270407aac516f03f1b7549b291 | pre-registro de T-266 (modelo de formato) | concluida |
+| T-266/roda | research/tarefas/T-266/outbox/codigo/roda-t266.sh | 6f4a43ce4f0879e4e8aee4632771b17f673a05d06b67d7223c7d251320d056ea | lancador 40 pedacos + carga/tempo OP-440 (modelo) | concluida |
+| T-266/tempos | research/tarefas/T-266/outbox/tabelas/tempos.txt | 49b6764b1621be865ae36a8d3596a58e64552c4abde6ad0f1cff71c2af8961d5 | tempo do original a 1e8 (custo da fase ap) | concluida |
+| RC-T-266 | research/revisoes/RC-T-266-t-266-r-fora-do-nulo-de-permutacao-criterio-nao-dispara-sust.md | 85c40acb96ce11a7bf8c1c0d8481fd103ed126d1c928290c47fef55c1d16da72 | parecer de T-266: juizo algebrico sobre x=1/2 (s,t>=0) |  |
+| OP-941 | research/oportunidades/OP-941-comparar-f-x-do-psie-original-com-v2-previsao-1-2-em-x-1-2-e.md | 59efcebd14bd78af5629254fc342162cec0f2dc1fadf6358277196558bbbcafc | oportunidade de origem: hipotese, custo, criterio de morte |  |
+| T-249/resultado | research/tarefas/T-249/outbox/resultado.md | d99478a667b2b04cbf37b97d96ac83a3aebd3fb0b9cf7f0f3a57e78de29d703b | ablacao anterior: contagens de divergencia orig x v2 a 1e8 (dado previo; declarado, nao independente da predicao) | concluida |
+| T-249/out-comp-8 | research/tarefas/T-249/outbox/tabelas/out_comp_8.txt | c2afe2dec30818ec5f64310f207a3c0995acd44c58823ce87cfeeece113bf407 | linhas VAR: divergencia, errado_nao_nulo, sinal_trocado por variante a 1e8 (dado previo) | concluida |
+| T-257/resultado | research/tarefas/T-257/outbox/resultado.md | 73924e4690adfd65b2755a0c8e711da8adf85d1c0292391cf613aa55c6eeb18c | validacao de v2 sucessor: forca bruta ate 4e5, mu a 1e8 | concluida |
+| T-257/out-s8 | research/tarefas/T-257/outbox/tabelas/out_s8.txt | 236b09d7a9ea68b8ba8f4b42fe0fdce26eee7a41db3e6c0b65baafba1aa2e30b | saida de v2 sucessor a 1e8 (controle de mu de v2) | concluida |
 
 ## Exclusoes
 
 | caminho | motivo |
 |---|---|
+| research/tarefas/T-249/outbox/tabelas/{out_var_*,out_nulo_*,out_comp_6,out_comp_7,diff_*,carga_*,stats,preregistro*,gera-copias}.*, T-249/outbox/codigo/** | ablacao de T-249: so o resultado e out_comp_8 (divergencias a 1e8) entram; demais sao nulos, variantes e procedimento |
+| research/tarefas/T-257/outbox/codigo/**, T-257/outbox/tabelas/{teste_4e5_*,diff_*,verbatim,carga_8_antes,out_s8_v2}.txt, T-257/outbox/propostas.md | m2_ec_fast_v2.cpp ja entra pela copia em research/evidencias (bytes identicos segundo o sidecar); demais sao testes de T-257 ate 4e5 |
+| research/tarefas/T-259/**, T-263/outbox/{resultado.md,propostas.md,codigo/{roda,stats}-t263.*,tabelas/**}, T-258/**, T-256/**, T-248/**, T-252/**, T-235/**, T-239/**, T-246/**, T-260/**, T-261/**, T-245/** | nulos e ablacoes anteriores; T-263 entra so por nulo-t263.cpp e gera-copias-t263.js; resultados de T-239/T-246/T-260 chegam resumidos no sidecar de v2 |
+| research/tarefas/T-266/outbox/{propostas.md,resultado.log.md,codigo/perm-t266.cpp,tabelas/{carga,congelamento,gera-copias.log}.*} | perm-t266.cpp e permutacao de rotulos (outra pergunta); demais sao procedimento ou historico |
+| research/tarefas/T-255/**, T-262/**, T-264/**, T-265/**, T-267/** | rodam em paralelo ou sao irmas; nao sao insumo |
+| research/tarefas/*/bundle, eventos, projecoes, *.log.md | vistas geradas e copias congeladas |
+| research/evidencias/m2-ec-fast-v2-medicao/**, research/evidencias/{compute-ap-v3.cpp,cornacchia-v2.cpp} | teste e codigo de apoio de v2; o objeto e m2_ec_fast_v2.cpp completo |
 
 ## Referencias nao resolvidas
 

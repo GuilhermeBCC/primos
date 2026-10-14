@@ -1,0 +1,3 @@
+fase_ap parede_s=44 cpu_s_somada=215.19 pedacos=40
+fase_perm parede_s=34
+total parede_s=78

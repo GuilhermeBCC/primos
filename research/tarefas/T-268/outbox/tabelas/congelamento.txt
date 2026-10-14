@@ -1,0 +1,8 @@
+CONGELAMENTO T-268 antes da primeira compilacao e corrida (2026-10-14T22:40:51Z); sha256 (LF, tr -d '\r' | sha256sum) por arquivo:
+633c55c29757d48d4e7e9665a73e2d1db6f147b04c711ebaf7b2d2d2d84654e3 *tabelas/preregistro.txt
+c5f90f5df6ebb86040321b5355ad42f3da7feccb278c9c77f2aecfd0e6b4a25a *codigo/cmp-t268.cpp
+d905f7aceb9d627a05a8b639522dd14dc8623617715f8fb15bee9129851d13c9 *codigo/gera-copias-t268.js
+f1661905440723a28375afd654c4cc5a1da315bd9366225bfbd458fc377ebe28 *codigo/roda-t268.sh
+779b5fc6d7b4f19c0882cab03933997ef546c1b9ba095856a7284c1498922650 *codigo/roda-orac-t268.sh
+28351d5769b5fcc5e4d6b4758892707e2f59835d29b0b636bb8ed26c3d690926 *codigo/stats-t268.js
+g++ g++.exe (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r7) 15.2.0; flags: -O3 -march=native -ffp-contract=off -std=c++17

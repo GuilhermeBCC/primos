@@ -18,7 +18,7 @@ outbox_opcional: [codigo/*.cpp, codigo/*.js, codigo/*.py, codigo/*.sh, propostas
 
 ## Instrucoes
 
-Ler RC-T-250 e T-250/outbox/resultado.md. Pre-registrar o criterio e o intervalo do p95 antes da corrida. Medir carga (OP-440). Scratch em tmpdir. Nao reescrever o criterio de T-250: a falha dele permanece.
+Origem OP-927/OP-929/RC-T-250. Ler RC-T-250 e T-250/outbox/resultado.md. Pre-registrar criterio e intervalo do p95 antes da corrida. Medir carga (OP-440). Scratch em tmpdir. Nao reescrever o criterio de T-250: a falha dele permanece. Todos os .cpp declarados nesta tabela antes do primeiro build (OP-921). Montagem por cientifico-T252-s1 (etapa 0): re-medicao computacional, nao afirma novidade matematica; portao de precedencia nao se aplica. Hipotese de trabalho H1 (declarada, nao verificada na montagem; lendo nulo-main.inc): a semente sm_state=seed*G+12345 faz as replicas serem deslocamentos umas das outras do mesmo fluxo splitmix64, o que as correlaciona e explicaria sd < sigma_previsto e media deslocada; o executor deve testar H1 por medida, nao por leitura.
 
 Use somente o bundle. Nao leia o repositorio nem escreva fora da outbox. Se faltar contexto, registre a lacuna sem pesquisar por conta propria.
 
@@ -64,11 +64,30 @@ Use somente o bundle. Nao leia o repositorio nem escreva fora da outbox. Se falt
 | research.protocolo.historico-arquivo.v1 | research/governanca/protocolos/historico-de-arquivo.md | 65b6f57bf3f2d0f844fa7b3b23151eba3447c6c43cea01ee3760b798c7ccf0c8 | Wikilink normativo de research/schemas/historico.schema.md |  |
 | research.protocolo.oportunidades.v1 | research/governanca/protocolos/oportunidades.md | 7ec6767b47386bef7e17a34b58fce39b7b18407553b95c96edd8bf698f127b0d | Wikilink normativo de research/governanca/protocolos/melhoria-continua.md |  |
 | research.schemas.oportunidade.v1 | research/schemas/oportunidade.schema.md | 2eb964914fa488abd383572650bd8be9625496d28b8c6ba8d9abc42d78cd2267 | Wikilink normativo de research/governanca/protocolos/oportunidades.md |  |
+| artefato:research/tarefas/T-211/outbox/codigo-recuperado/m2_ec_logdetrend.cpp | research/tarefas/T-211/outbox/codigo-recuperado/m2_ec_logdetrend.cpp | bcedb551c99ae61b8448f09fb43429ae470752417c10aae88ae26ecb9ea5547a | OBJETO: m2_ec_logdetrend original (cabeca do nulo); .cpp declarado antes do primeiro build (OP-921); T-211 concluida |  |
+| artefato:research/tarefas/T-239/outbox/codigo/compute-ap-sucessor.cpp | research/tarefas/T-239/outbox/codigo/compute-ap-sucessor.cpp | 5642275fe52d5c5544eaf0a1da4e1e1d815b8585cae920dddc09c38fc8726327 | compute_ap_fast_v2; .cpp declarado antes do primeiro build (OP-921) | falhou |
+| artefato:research/tarefas/T-235/outbox/codigo/cornacchia-sucessor.cpp | research/tarefas/T-235/outbox/codigo/cornacchia-sucessor.cpp | 82eb6a18f8195947749a5780808fa0ca638d624c27feb589c979b7eee03dbaa0 | cornacchia_v2, dependencia de v2; .cpp declarado antes do primeiro build (OP-921); T-235 concluida |  |
+| artefato:research/tarefas/T-250/outbox/codigo/nulo-main.inc | research/tarefas/T-250/outbox/codigo/nulo-main.inc | 348f5179ed706ffeabd0f7150aa72605061e2effd4ccf5b0bfdf3bfcd65ea306 | driver do nulo de T-250 (verbatim de T-245); SUSPEITO de seed com fluxos deslocados (sm_state=seed*G+12345): hipotese H1 de T-252 | falhou |
+| artefato:research/tarefas/T-250/outbox/codigo/gera-copias-t250.js | research/tarefas/T-250/outbox/codigo/gera-copias-t250.js | 91db692bc4ff841675d45e8f7b8931ca27fb85e53ac8fe24156fa00d6184e0ba | gerador de copias (original/v2/nulo) de T-250, base do gerador de T-252 | falhou |
+| artefato:research/tarefas/T-250/outbox/codigo/stats-t250.js | research/tarefas/T-250/outbox/codigo/stats-t250.js | ff64fc200d4d77011e79f5cb11340e9ab0e507fd56f1959bb52539ea08527eea | estatistica do nulo de T-250 (p95 tipo 7, z) | falhou |
+| artefato:research/tarefas/T-250/outbox/codigo/roda-t250.ps1 | research/tarefas/T-250/outbox/codigo/roda-t250.ps1 | 6484fe6278299a008c680f1960a85bbe5194a933690566cb544b61caf1dc1e30 | lancador e medicao de carga de T-250 (OP-440) | falhou |
+| artefato:research/tarefas/T-250/outbox/resultado.md | research/tarefas/T-250/outbox/resultado.md | 12304de1dbdf4e391c24f596b53e734d125814d229c51a755624a778ed56d807 | resultado de T-250: nulo de 40 replicas, mu(v2)=0,00013099 | falhou |
+| artefato:research/tarefas/T-250/outbox/tabelas/preregistro.txt | research/tarefas/T-250/outbox/tabelas/preregistro.txt | ccd64ffdb48f013e9b1e3e51ca1a65ab000cb3ffedfc2879bd93768728f23a4b | pre-registro de T-250 (modelo para o de T-252) | falhou |
+| artefato:research/tarefas/T-250/outbox/tabelas/out_nulo_9.txt | research/tarefas/T-250/outbox/tabelas/out_nulo_9.txt | b62acd7542d9c4872dff2952397eb650b1d072150d3fc762244d38bc87dd7495 | saida bruta do nulo de T-250: seeds 0..40, controle positivo e comparacao de T-252 | falhou |
+| artefato:research/tarefas/T-250/outbox/tabelas/stats_9.txt | research/tarefas/T-250/outbox/tabelas/stats_9.txt | bbcb1012661b9ffe62e09f32262810c408175d3f8665ab194af462717da7a3ff | estatisticas de T-250 sobre o nulo | falhou |
+| RC-T-250 | research/revisoes/RC-T-250-t-250-falhou-esta-certo-p95-de-40-replicas-tem-erro-maior-qu.md | 6fd0da28a206d604826dfc0f75124daafbdfcb7237bcc8c2cca8651fa8bc370e | parecer critico de T-250 (origem de T-252) |  |
+| OP-929 | research/oportunidades/OP-929-nulo-de-sinais-aleatorios-de-t-250-a-10-9-tem-media-3-9-ep-e.md | c88e8fa6c9720f82ddd9127ac741efab2e61e935a501147163947ccc883e2e84 | oportunidade: media/sd do nulo a explicar; criterio de morte proprio |  |
+| OP-927 | research/oportunidades/OP-927-re-medir-mu-com-a-guarda-corrigida-a-10-9-a-escala-em-que-o-.md | 09bc13f040b3e68e6b686d02261c8c3bee4165da87bbc98c3799ab6f7bf61cd7 | oportunidade de origem (OP-927) |  |
 
 ## Exclusoes
 
 | caminho | motivo |
 |---|---|
+| research/tarefas/T-250/outbox/propostas.md | fora do formato de propor.js (OP-930); nao e insumo |
+| research/tarefas/T-250/outbox/tabelas (demais: out_logd_*.txt, piloto_7_*.txt, carga_9_antes.txt, tempos_9.txt, gera-copias-saida.txt) | saidas de logd_orig/logd_v2 e pilotos nao sao insumo do nulo a 10^9; mu(v2) e theta de logd_v2 ja estao em resultado.md e em out_nulo_9.txt (seed 0) |
+| research/tarefas/T-245/** | T-250 e verbatim de T-245 para o driver; nao relido |
+| research/tarefas/T-249/** | roda em paralelo; nao e insumo |
+| research/tarefas/T-250/outbox/codigo/ demais arquivos | nao ha outros alem dos listados (ls) |
 
 ## Referencias nao resolvidas
 

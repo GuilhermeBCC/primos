@@ -1,0 +1,6 @@
+9 mu n 40 mean -0.0000670110 sd 0.00010821 min -0.000307220 max 0.000143010 p95t7 0.000105632 seed0 0.00013099
+9 theta_det(informativo,fast) n 40 mean 0.947002 sd 0.071773 min 0.803400 max 1.08530 p95t7 1.05258 seed0 0.8842
+9 theta_lin n 40 mean 0.946890 sd 0.071216 min 0.806700 max 1.08470 p95t7 1.05182 seed0 0.8839
+9 |mu| p95t7 0.000234602
+logd_orig mu 0.1265234 theta_lin 0.8934 z_vs_nulo 1169.81 acima_p95_nulo true abs_mu_acima_p95_abs true
+logd_v2 mu 0.00013099 theta_lin 0.8839 z_vs_nulo 1.83 acima_p95_nulo true abs_mu_acima_p95_abs false

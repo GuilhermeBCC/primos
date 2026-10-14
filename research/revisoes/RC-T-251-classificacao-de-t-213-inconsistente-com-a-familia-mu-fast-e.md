@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-251
 ator: critico-T251-s1
 severidade: maior
-estado: aberta
+estado: resolvida
 origem: T-251
 criado_em: 2026-10-13T22:36:34-03:00
-atualizado_em: 2026-10-13T22:36:34-03:00
+atualizado_em: 2026-10-13T22:41:06-03:00
 ---
 
 

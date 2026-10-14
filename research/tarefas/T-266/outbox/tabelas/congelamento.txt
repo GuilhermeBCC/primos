@@ -1,0 +1,6 @@
+CONGELAMENTO T-266 antes da primeira compilacao e corrida (2026-10-14T17:30:45Z); sha256 (LF, tr -d '\r' | sha256sum) por arquivo:
+27bb1d66775be57cf5509cb9fd868b3125482f270407aac516f03f1b7549b291 *tabelas/preregistro.txt
+c8529e633d75cc534b2f30ca86fa686880f81c570174ebc3960e5f34bcaee886 *codigo/perm-t266.cpp
+6f4a43ce4f0879e4e8aee4632771b17f673a05d06b67d7223c7d251320d056ea *codigo/roda-t266.sh
+g++ g++.exe (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r7) 15.2.0; flags: -O3 -march=native -ffp-contract=off -std=c++17
+ERRATA 2026-10-14T17:31:35Z: a primeira compilacao de perm-t266.cpp (sha256 congelado acima, c8529e63...) falhou por 'missing terminating' na linha 148 (printf de TEMPO: quebra de linha literal no lugar do escape de nova linha, introduzida por um edicao via node -e), antes de qualquer corrida; correcao mecanica de 1 linha; diff entre as duas versoes: apenas as linhas 148-149 viram uma. Novo sha256 (LF) de codigo/perm-t266.cpp = 22f3a44e5f5db94482e93a961c75d35c89db115b3ecd61c81c9d3309ca6cc35e. Nenhum dado foi visto antes da correcao.

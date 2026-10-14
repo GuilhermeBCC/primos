@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-264
-estado_operacional: em_conformidade
+estado_operacional: devolvida
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: abandonada a leitura 'o poder de T-258 (f_min 0,005 em psiE a 10^8) vale para vies nao uniforme' se, em p > 10^7, o f minimo para 80% em theta_psiE a 10^8 for maior que 0,05 (dez vezes o valor uniforme), fracao medida em outbox/tabelas com M>=1000 por f
 criado_em: 2026-10-14T16:49:51.149Z
-atualizado_em: 2026-10-14T17:29:48.873Z
+atualizado_em: 2026-10-14T17:31:04.852Z
 ---
 
 # T-264 — poder do criterio de theta de T-256 contra vies de sinal concentrado em primos grandes (p > 10^7) e contra sinais com…

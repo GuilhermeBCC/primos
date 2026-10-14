@@ -1,0 +1,6 @@
+CONGELAMENTO T-265 2026-10-14T17:30:49Z antes da primeira compilacao e corrida; sha256 de bytes LF (tr -d '\r' | sha256sum)
+0afb0963e32aa0b744efba606f94fd1977f053fa46aad4482328bba4cfaa92ee  tabelas/preregistro.txt
+a62dc601292bce08d14cdd9ef57d5b48ed9552a6975e2206b8f4755431cc974b  codigo/nulo-t265.cpp
+05d5ab7e7b0ce85ac92e810f65bf079ec2d1c408e152b9f508445bc334bf10af  codigo/gera-copias-t265.js
+977730276c4821241a4ec1159c0b4e8ab53b530d3fc9453c16dfb4bb048ed340  codigo/roda-t265.sh
+9df88fc04852e894b46eef0d000906de7f179d6c05a26fd10e9f1e1ee6050e12  codigo/stats-t265.js

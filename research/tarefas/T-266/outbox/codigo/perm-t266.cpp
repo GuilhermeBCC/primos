@@ -145,7 +145,6 @@ int main(int argc, char** argv) {
         vector<Stratum> S = montar(t);
         esquema(nomes[t], S, t == 0 ? MG : MS, 20261014ULL * 1000 + t, (i64)SA, (i64)nneg, MP, t == 0);
     }
-    printf("TEMPO cpu_clock_s=%.2f
-", (double)clock() / CLOCKS_PER_SEC);
+    printf("TEMPO cpu_clock_s=%.2f\n", (double)clock() / CLOCKS_PER_SEC);
     return 0;
 }

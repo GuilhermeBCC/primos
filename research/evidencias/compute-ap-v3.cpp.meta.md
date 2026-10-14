@@ -34,3 +34,8 @@ research/tarefas/T-246/outbox/codigo/teste-ap-v3.cpp` e `./teste 100000`.
 - Tempo por chamada (~2e-06 s) é informativo, sem máquina isolada.
 
 Histórico: `compute-ap-v3.cpp.meta.log.md`.
+
+## Nota datada 2026-10-14 (T-260, `RC-T-260`): desempate v3 conferido em escala
+
+`compute_ap_fast_v3` (sha256 do código inalterado: `e9426b30c76c8609fbff8bef3b081e903401b1325e478c748451b2efb3cc1c14`, `sha256sum research/evidencias/compute-ap-v3.cpp`) foi comparado à contagem direta O(p) em 2100 primos `p = 1 mod 3` em [4e5, 1e9] (2000 amostrados, seed 20261014, + 100 de borda): 2100/2100 iguais, 0 abstenções (`awk` sobre `research/tarefas/T-260/outbox/tabelas/resultados.tsv`, coluna `igual`; sha256 do tsv `8c876f23...`). Executor `cientifico-T260-s1`; parecer `RC-T-260` (`critico-T260-s1`, menor). Rigor **R2**, apoio numérico, não prova. Regeneração: `research/tarefas/T-260/outbox/codigo/teste-v3-escala.cpp` (sha256 `eeab483e...`), `g++ -O2 -std=c++17 -pthread -I research/evidencias`, `./teste resultados.tsv 8`.
+Limites: só `D = 7`; só `p <= 1e9` (acima de ~3e9 `ez_norm` transborda; nada medido); o oráculo é a definição `a_p = -sum chi(x^3+7)`, e G2/G3 (Hasse, `(4p-a^2)/3` quadrado) são invariantes sob `a -> -a` e não testam o sinal; o maior `g` do laço `v3_raiz_w` não foi medido; a ordem pré-registro/execução vem de mtime e eventos locais, não de commit; transferência a `y^2=x^3+Dx` é hipótese não testada.

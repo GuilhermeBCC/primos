@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-10-13T13:01:39-03:00 | revisor-critico | revisao critica avulsa | criacao | parecer RC-T-246 criado para T-246 por critico-T246-s1 | ee8b97f33756 |
+| 2 | 2026-10-13 | revisor-critico | critico-T246-s1 | extensao | corpo do parecer escrito: contrato, 4 achados menores, explicacao rival, o que nao caiu | 0b952a6d1fc8 |

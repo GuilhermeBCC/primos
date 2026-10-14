@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-251
-estado_operacional: resultado_entregue
+estado_operacional: em_conformidade
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 1
 criterio_de_morte: a tarefa falha se, apos a classificacao, nenhum consumidor admitir nota nem relacao pela norma (fonte: tabela de classificacao da outbox com o comando de busca)
 criado_em: 2026-10-13T21:43:54.474Z
-atualizado_em: 2026-10-14T01:33:13.439Z
+atualizado_em: 2026-10-14T01:37:38.174Z
 ---
 
 # T-251 — OP-926: errata nos demais consumidores do mu 0,12652340

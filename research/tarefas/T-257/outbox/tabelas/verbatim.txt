@@ -1,0 +1,7 @@
+OK    verbatim: original l.3-14 (379 chars, sha256 0c8748669ff7)
+OK    verbatim: original l.68-95 (1036 chars, sha256 f11f36bf58f1)
+OK    verbatim: cornacchia_v2 (T-235) (1853 chars, sha256 55f8488010b7)
+OK    verbatim: compute_ap_fast_v2 (T-239) (2318 chars, sha256 05d7a529b7da)
+OK    verbatim: compute_ap_fast_v3 (T-246) (3156 chars, sha256 58bf7a951636)
+OK    main: 184 linhas originais; ausentes no sucessor = 3 (esperado 3: MAX_P e as 2 chamadas)
+falhas=0

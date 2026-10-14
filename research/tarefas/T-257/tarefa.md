@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-257
-estado_operacional: executando
+estado_operacional: resultado_entregue
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 1
 criterio_de_morte: a tarefa falha se o sucessor errar a_p não nulo em qualquer primo p = 1 mod 3 até 4·10^5, ou se o mu a 10^8 diferir do v2 de T-245 em mais de 1e-8 (fonte: saídas da outbox)
 criado_em: 2026-10-14T11:43:19.692Z
-atualizado_em: 2026-10-14T11:48:47.827Z
+atualizado_em: 2026-10-14T11:59:25.078Z
 ---
 
 # T-257 — OP-899: sucessor completo de m2_ec_fast.cpp com compute_ap_fast_v2

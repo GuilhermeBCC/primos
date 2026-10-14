@@ -1,0 +1,8 @@
+9c9
+<   Tempo a_p: 332.8s
+---
+>   Tempo a_p: 352.4s
+47c47
+< Tempo total: 332.9s
+---
+> Tempo total: 352.5s

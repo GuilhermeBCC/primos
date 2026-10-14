@@ -1,0 +1,49 @@
+PRE-REGISTRO T-264 (cientifico-T264-s1, 2026-10-14), escrito ANTES de qualquer compilacao, geracao de copia ou corrida de T-264; congelado por sha256 (LF) em tabelas/congelamento.txt.
+
+OBJETO. Poder do criterio de T-256 (theta fora de [p2,5 ; p97,5] do nulo FIX de T-256, M=2000, seeds 1..2000, a 10^8; theta de S1, psi_E e S3 por regressao log-log de m2_ec_psiE.cpp com |a_p| de compute_ap_fast_v2) contra DOIS alternativos de sinal que T-258 nao cobriu: (C) vies de sinal que so atua em primos p > 10^7; (K) sinais com correlacao entre primos vizinhos (cadeia de Markov simetrica). T-258 mediu so o vies uniforme independente (f_min = 0,005 em psi_E a 10^8).
+
+MODELOS ALTERNATIVOS. Por primo p>=5 (inclusive os de a_p=0), uma saida u do splitmix64 de FIX (estado inicial = sm_mix(seed*0xD1B54A32D192ED03+0x2545F4914F6CDD1D), uma saida por primo em ordem crescente, igual a T-252/T-256/T-258). (u>>11) decide, u&1 e o sinal fresco.
+- U (referencia): bit = u&1. E BIT A BIT o nulo FIX de T-256. Serve de f=0 e de rho=0.
+- C f: bit = (p > 10^7 E (u>>11) < floor(f*2^53)) OU (u&1). Logo P(+) = (1+f)/2 para p > 10^7 e 1/2 para p <= 10^7. Nenhum sinal de p <= 10^7 muda em relacao a U (mesmas sementes): os theta de 10^7 devem coincidir com os de U semente a semente (controle G6).
+- K1 rho: cadeia sobre os primos CONSECUTIVOS COM a_p != 0 (so eles tem sinal): se ha anterior e (u>>11) < floor(rho*2^53), bit = bit anterior; senao bit = u&1. Cadeia de Markov simetrica: P(+) = 1/2, P(igual ao anterior) = (1+rho)/2, correlacao de lag k = rho^k. K1 e o modelo PRIMARIO de correlacao (e o que mais correlaciona os termos que pesam nas somas; para K2 abaixo o poder tende a ser menor).
+- K2 rho: mesma regra, mas a cadeia anda por TODOS os primos >= 5 (a_p=0 inclusive; o sinal latente evolui e so pesa quando a_p != 0). E a leitura literal de "primos consecutivos"; entre dois primos de a_p != 0 vizinhos a correlacao e rho^g, g = distancia em indices de primo (medida em G4).
+As mesmas seeds 1..2000 valem para toda familia (numeros aleatorios comuns): as curvas nao tem erro independente entre pontos.
+
+GRADE (20 familias, M = 2000 cada; unica tentativa, sem nova grade).
+- U: 0 (referencia; limiares).
+- C f: 0,0002 ; 0,0005 ; 0,001 ; 0,002 ; 0,005 ; 0,01 ; 0,02 ; 0,05 ; 0,10. (0,05 e o limite do criterio de morte; 0,0002 e o ponto mais proximo de S1_real/sum|a_p| = 2,25e-4 [node -p 5386841.0/2.393843e10 = 0.00022502900148422433; os dois operandos vem de grep em research/tarefas/T-258/outbox/tabelas/out_poder_A.txt, linhas S1_FINAL_REAL e sum_abs_ap]; [relato: T-258 out_poder_A.txt, reconferido por node -p nesta sessao] esta ultima razao e a soma liquida sobre a soma de |a_p|, nao um f estimado do gerador.)
+- K1 rho e K2 rho: 0,01 ; 0,05 ; 0,10 (da tarefa) + 0,30 ; 0,60 (extensao INFORMATIVA declarada agora, para localizar onde o criterio comeca a ver correlacao; nao entra em criterio).
+- Escalas: {10^7, 10^8} x {S1, psi_E, S3}; a celula do criterio e psi_E a 10^8. Em C, 10^7 e controle (nenhum sinal muda).
+
+DEFINICOES (aplicadas como escritas em stats-t264.js).
+- Deteccao = theta fora de [p2,5 ; p97,5] da amostra U (seeds 1..2000, quantil tipo 7, indice p*(n-1)), qualquer lado. Fracao = replicas fora / M. Replica invalida (algum n<3) conta como NAO detectada. IC de Wilson 95% (z=1,96).
+- v_min (f_min em C; rho_min em K) = menor valor da grade tal que ele e todos os maiores da grade tem fracao >= 0,80.
+- Poder e reportado como "teria detectado em X% das replicas" (X = fracao), nunca como exclusao.
+
+HIPOTESE. Se o criterio de T-256 e sensivel a vies de sinal que so atua nos primos grandes, entao o f_min de C em psi_E a 10^8 fica de mesma ordem do uniforme (0,005), porque p > 10^7 concentra a maior parte do peso: sum |a_p| sobre p > 10^7 e a quase totalidade de sum |a_p| (medida: sum_abs_ap_p>1e7 impressa pelo driver contra sum_abs_ap), e a inclinacao da regressao sobe nos ~9 snapshots entre 10^7 e 10^8 quando o vies f*sum|a_p| passa do desvio de passeio aleatorio.
+PREDICAO P1 [juizo, nao medido]: f_min(C, psi_E, 10^8) pertence a {0,005 ; 0,01 ; 0,02}, isto e, <= 0,05; mais provavelmente 0,01 (a regressao tem menos pontos em regime viesado que no uniforme, entao deve ser maior ou igual ao 0,005 de T-258).
+PREDICAO P2 [juizo]: C em 10^7 tem fracao exatamente igual a de U (0,0500) em todo f (G6).
+PREDICAO P3 [juizo]: o criterio e quase cego a correlacao pequena: em K1, psi_E, 10^8, a fracao para rho em {0,01 ; 0,05 ; 0,10} fica abaixo de 0,15 (nivel nominal 0,05). Motivo: uma cadeia simetrica multiplica a variancia de S1 por ~(1+rho)/(1-rho) em todas as escalas de forma aproximadamente uniforme; a inclinacao log-log mede forma, nao nivel. Nao ha direcao clara sem medir.
+PREDICAO P4 [juizo]: K2 tem fracao <= a de K1 no mesmo rho (a correlacao efetiva entre termos de a_p != 0 e rho^g com g >= 1).
+
+CRITERIO DE MORTE (front matter de tarefa.md, aplicado como escrito): abandonada a leitura 'o poder de T-258 (f_min 0,005 em psiE a 10^8) vale para vies nao uniforme' se, em p > 10^7 (familia C), o f minimo para 80% de deteccao em theta_psiE a 10^8 for maior que 0,05 (dez vezes o uniforme), fracao medida com M >= 1000 por f (aqui 2000). Tambem dispara se nenhum f da grade chegar a 80% (f_min inexistente). Tentativa unica.
+SE NAO DISPARAR: estado `passou`; o criterio de T-256 TEM poder >= 0,80 contra o vies concentrado a partir do f_min medido, e a leitura de T-258 sobrevive para este alternativo (e so para ele).
+SE DISPARAR: o criterio nao detecta vies concentrado em p > 10^7 ate f = 0,05, e 'compativel com o nulo' em T-256 nao exclui vies desse tipo ate esse valor.
+A parte K nao tem criterio de morte: e curva de poder reportada (o que a tarefa pede e dizer se o f_min de T-258 vale fora do vies uniforme; K diz o que o criterio enxerga de correlacao).
+Estados: passou | falhou | inconclusivo | erro como no papel. `passou` = execucao satisfez o criterio pre-registrado e os controles; NAO e afirmacao sobre a estrutura real dos sinais de a_p de v2 (o caracter de Hecke nao e vies de + isolado nem cadeia de Markov simples), sobre v2 estar correto, nem sobre GRH. Rigor pretendido: R2.
+
+CONTROLES (no output; se falharem, estado erro).
+- G1 como T-258 (pi(10^7)=664579, pi(10^8)=5761455, a_p != 0 em p=2 mod 3, Hasse, 4p-a^2=3b^2, zeros em p=1 mod 3).
+- G2 seed 0 (sinais reais de v2) reproduz os seis theta e os dois R2_psiE de T-248 (resumo.tsv) a 4 casas, em cada processo.
+- G3 gerador: fracao de sinais + sobre todas as replicas e primos com a_p != 0 igual a 1/2 (U, K1, K2) ou a mistura esperada (C: 1/2 para p <= 10^7 e (1+f)/2 acima, pesos empiricos), |z| < 4 (SE binomial 0,5/sqrt(n), tratando sinais como independentes); G3H: em C, fracao de + entre p <= 10^7 igual a 1/2, |z| < 4.
+- G4 cadeia: fracao de pares de primos consecutivos com a_p != 0 e sinais iguais contra o esperado (1+rho^g)/2 calculado com o g realizado; |z| < 4 (aproximado: pares da mesma cadeia nao sao independentes, SE subestima; leitura de |z| de 4 a 6 sera relatada, nao descartada).
+- G5 U reproduz o nulo FIX de T-256: p2,5, mediana e p97,5 a 4 casas nas 6 celulas contra stats_t256.txt.
+- G6 em C, os theta (e n de pontos) de 10^7 sao identicos aos de U semente a semente (impressos a 6 casas).
+- Controles de dependencia (shuffle/jitter/binning, papel §4): nao se aplicam; e o expoente de uma regressao sob gerador conhecido; >= 20 seeds satisfeito (M=2000).
+
+DESENHO OPERACIONAL. Programa psie_pod.cpp = m2_ec_psiE.cpp VERBATIM ate antes de main + cornacchia_v2 (T-235) + compute_ap_fast_v2 (T-239), verbatim + nulo-t264.cpp (driver derivado de nulo-t258.cpp; mudam a linha do sinal, o parser de specs e os diagnosticos G3H/G4; run_ap, snapshots, regress, filtros, ordem e expressoes de soma identicos). gera-copias-t264.js gera a copia. Fontes declaradas no manifesto do bundle com origem_estado (OP-921): m2_ec_psiE.cpp, compute-ap-sucessor.cpp (T-239, falhou), cornacchia-sucessor.cpp (T-235), nulo-t256.cpp (T-256), nulo-t258.cpp (T-258). O nulo-t264.cpp e escrito nesta tarefa (outbox) e e congelado por sha256 abaixo, nao entra no bundle. a_p: 40 pedacos de [5,10^8], 6 processos por vez. Depois, CINCO processos "poder" em paralelo, 4 familias cada. g++ -O3 -march=native -ffp-contract=off -std=c++17. Binarios, pedacos de a_p e copia gerada ficam em tmpdir, fora do repositorio.
+Lotes: 1 = U:0, C:0.0002, C:0.0005, C:0.001 ; 2 = C:0.002, C:0.005, C:0.01, C:0.02 ; 3 = C:0.05, C:0.10, K1:0.01, K1:0.05 ; 4 = K1:0.10, K1:0.30, K1:0.60, K2:0.01 ; 5 = K2:0.05, K2:0.10, K2:0.30, K2:0.60.
+
+LIMITES (declarados antes). Dois modelos alternativos sinteticos, nenhum e a estrutura de Hecke; C tem f constante para p > 10^7 e zero abaixo (degrau abrupto, nao rampa); K usa cadeia de memoria curta com decaimento geometrico rho^k e correlacao so entre vizinhos no indice de primo, sem dependencia em p mod algo; teste bilateral de nivel 5% por celula, sem correcao para as 6 celulas (T-256: 15% de falso alarme conjunto); as duas escalas vem das mesmas replicas; numeros aleatorios comuns entre familias; v2 inteiro, nao ablacao (OP-925); 10^9 nao medido (OP-927); a corretude de a_p vem de T-239 (G1 so confere a forma CM, nao o sinal); a grade de C e discreta, entao f_min so e conhecido por intervalo entre pontos adjacentes; poder dentro destes dois modelos nao e poder contra o sinal real.
+
+CUSTO E CARGA (OP-440). Estimativa [relato: T-258 resultado.md §2]: replica ~80 ms de CPU com a maquina a 100% (medido em T-258: 635,7 s / 8001 replicas); 20 familias x 2000 = 40000 replicas ~ 3200 s de CPU somada; fase a_p ~360 s de CPU somada; 5 processos de poder => parede estimada 15 a 25 min, mais a fase a_p. Maquina com 12 processadores logicos (nproc). Declaro %CPU e memoria livre antes/depois (Get-CimInstance, em roda-t264.sh) e publico cpu_s_somada/parede_s. T-262 e T-263 podem rodar em paralelo: o tempo medido e de uma sessao e nao serve de base de custo.

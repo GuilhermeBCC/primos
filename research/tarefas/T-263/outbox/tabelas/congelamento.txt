@@ -1,0 +1,7 @@
+CONGELAMENTO T-263 antes da primeira compilacao e corrida (2026-10-14T17:04:09Z); sha256 (LF, tr -d '\r' | sha256sum) por arquivo:
+e26d42faf92578510aad3a8a1bb27a0cb1492a42c3832ce2dbb6faf00bbbab58 *tabelas/preregistro.txt
+ff2e76f14e9f08afac8907f8d09e5510fed9946aaf4124f219fe88b85a4088b9 *codigo/nulo-t263.cpp
+67d4cba031914ddb1ac43201dc9e27dbbcbda14b8aaef80eaf534caff323c42d *codigo/gera-copias-t263.js
+2426af93550bdbb9b0d7991b560929b7bc506cdcdfba2800393126045fc12fbf *codigo/roda-t263.sh
+829ff05fb476166ef700db9c90359407babf4bc7ff9fe10364e6bc31b18244b7 *codigo/stats-t263.js
+g++ g++.exe (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r7) 15.2.0; flags: -O3 -march=native -ffp-contract=off -std=c++17

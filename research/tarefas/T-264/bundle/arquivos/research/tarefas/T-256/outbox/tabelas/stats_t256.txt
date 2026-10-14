@@ -1,0 +1,48 @@
+GT pi(10^7)=664579 pi(10^8)=5761455 ; (tabelado 664579 e 5761455) ; primos>=5: 5761453 ; a_p lidos: 5761453
+G1 a_p!=0: 2880514 ; p=2mod3 com a_p!=0: 0 ; violacoes Hasse: 0 ; violacoes 4p-a^2=3b^2: 0 ; zeros em p=1mod3: 3 ; primeiros: 7 13 181
+sum_a2=2.791867e+14 (sum a_p^2 sobre primos>=5)
+SNAPS total=40 ate_1e7=31 ultimo_X_1e7=9.006013e+06 ultimo_X_1e8=9.000601e+07
+S1_FINAL_REAL 5386841.0
+G3 FIX n=2000 S1final media=-1.151903e+05 var_amostral=2.752801e+14 sum_a2=2.791867e+14 razao_var/sum_a2=0.986007 |media|/sqrt(sum_a2/n)=0.3083
+FIM_FAMILIA FIX n=2000 cpu_s=25.1 wall_s=26.3
+G3 MT n=1000 S1final media=-9.182883e+05 var_amostral=2.888848e+14 sum_a2=2.791867e+14 razao_var/sum_a2=1.034737 |media|/sqrt(sum_a2/n)=1.7379
+FIM_FAMILIA MT n=1000 cpu_s=34.6 wall_s=36.0
+Tempo total: cpu_s=34.6 wall_s=36.0
+G2 escala 10^7 theta_S1 v2 medido 1.0059 esperado(T-248) 1.0059 OK
+G2 escala 10^7 theta_psiE v2 medido 1.0519 esperado(T-248) 1.0519 OK
+G2 escala 10^7 theta_S3 v2 medido 0.4540 esperado(T-248) 0.4540 OK
+G2 escala 10^7 R2_psiE v2 medido 0.7288 esperado 0.7288 OK
+G2 escala 10^8 theta_S1 v2 medido 0.9384 esperado(T-248) 0.9384 OK
+G2 escala 10^8 theta_psiE v2 medido 1.0032 esperado(T-248) 1.0032 OK
+G2 escala 10^8 theta_S3 v2 medido 0.3623 esperado(T-248) 0.3623 OK
+G2 escala 10^8 R2_psiE v2 medido 0.8301 esperado 0.8301 OK
+G2 RESULTADO: controle positivo reproduz os seis theta e os dois R2 de T-248
+FIX 10^7: replicas 2000, validas 2000, invalidas 0
+FIX 10^7 theta_S1: v2=1.0059 | nulo media 0.9649 sd 0.1544 mediana 0.9651 p2,5 0.6701 [boot 0.6589;0.6830] p97,5 1.2696 [boot 1.2450;1.2855] p0,5 0.5742 p99,5 1.3599 min 0.4458 max 1.4443 | frac(theta_nulo<=v2) 0.6030 p_bilateral_emp 0.7940 z 0.265 | FORA[p2,5;p97,5]=false FORA[p0,5;p99,5]=false | R2 nulo p2,5 0.5600 med 0.8071 p97,5 0.9322 R2 v2 0.6897
+FIX 10^7 theta_psiE: v2=1.0519 | nulo media 1.0479 sd 0.1508 mediana 1.0480 p2,5 0.7608 [boot 0.7408;0.7700] p97,5 1.3374 [boot 1.3184;1.3473] p0,5 0.6640 p99,5 1.4282 min 0.5985 max 1.5899 | frac(theta_nulo<=v2) 0.5065 p_bilateral_emp 0.9870 z 0.026 | FORA[p2,5;p97,5]=false FORA[p0,5;p99,5]=false | R2 nulo p2,5 0.6016 med 0.8318 p97,5 0.9391 R2 v2 0.7288
+FIX 10^7 theta_S3: v2=0.4540 | nulo media 0.4615 sd 0.1883 mediana 0.4663 p2,5 0.0889 [boot 0.0692;0.1102] p97,5 0.8129 [boot 0.7962;0.8300] p0,5 -0.0225 p99,5 0.9068 min -0.0763 max 1.0567 | frac(theta_nulo<=v2) 0.4780 p_bilateral_emp 0.9560 z -0.040 | FORA[p2,5;p97,5]=false FORA[p0,5;p99,5]=false | R2 nulo p2,5 0.0286 med 0.5237 p97,5 0.8848 R2 v2 0.5598
+FIX 10^7: fracao das replicas com >=1 dos 3 theta fora de [p2,5;p97,5] (falso alarme conjunto, nesta escala, dentro da amostra) 0.0930
+FIX 10^8: replicas 2000, validas 2000, invalidas 0
+FIX 10^8 theta_S1: v2=0.9384 | nulo media 0.9653 sd 0.1034 mediana 0.9615 p2,5 0.7747 [boot 0.7571;0.7850] p97,5 1.1681 [boot 1.1584;1.1818] p0,5 0.7104 p99,5 1.2184 min 0.6429 max 1.2877 | frac(theta_nulo<=v2) 0.4170 p_bilateral_emp 0.8340 z -0.261 | FORA[p2,5;p97,5]=false FORA[p0,5;p99,5]=false | R2 nulo p2,5 0.7309 med 0.8738 p97,5 0.9454 R2 v2 0.7943
+FIX 10^8 theta_psiE: v2=1.0032 | nulo media 1.0413 sd 0.1006 mediana 1.0379 p2,5 0.8486 [boot 0.8396;0.8611] p97,5 1.2390 [boot 1.2296;1.2465] p0,5 0.7987 p99,5 1.2880 min 0.7257 max 1.3589 | frac(theta_nulo<=v2) 0.3550 p_bilateral_emp 0.7100 z -0.379 | FORA[p2,5;p97,5]=false FORA[p0,5;p99,5]=false | R2 nulo p2,5 0.7612 med 0.8895 p97,5 0.9512 R2 v2 0.8301
+FIX 10^8 theta_S3: v2=0.3623 | nulo media 0.4639 sd 0.1301 mediana 0.4671 p2,5 0.2099 [boot 0.1977;0.2212] p97,5 0.7094 [boot 0.6959;0.7227] p0,5 0.1489 p99,5 0.7772 min 0.0540 max 0.8790 | frac(theta_nulo<=v2) 0.2250 p_bilateral_emp 0.4500 z -0.780 | FORA[p2,5;p97,5]=false FORA[p0,5;p99,5]=false | R2 nulo p2,5 0.2214 med 0.6359 p97,5 0.8888 R2 v2 0.5486
+FIX 10^8: fracao das replicas com >=1 dos 3 theta fora de [p2,5;p97,5] (falso alarme conjunto, nesta escala, dentro da amostra) 0.0920
+FIX: fracao das replicas com >=1 das 6 celulas (3 theta x 2 escalas) fora de [p2,5;p97,5] (falso alarme conjunto das 6 celulas, dentro da amostra) 0.1510 de 2000
+MT 10^7: replicas 1000, validas 1000, invalidas 0
+MT 10^7 theta_S1: v2=1.0059 | nulo media 0.9574 sd 0.1546 mediana 0.9583 p2,5 0.6640 [boot 0.6371;0.6826] p97,5 1.2530 [boot 1.2267;1.2809] p0,5 0.5656 p99,5 1.3355 min 0.4921 max 1.4720 | frac(theta_nulo<=v2) 0.6140 p_bilateral_emp 0.7720 z 0.314 | FORA[p2,5;p97,5]=false FORA[p0,5;p99,5]=false | R2 nulo p2,5 0.5406 med 0.8026 p97,5 0.9289 R2 v2 0.6897
+MT 10^7 theta_psiE: v2=1.0519 | nulo media 1.0397 sd 0.1531 mediana 1.0393 p2,5 0.7414 [boot 0.7145;0.7624] p97,5 1.3370 [boot 1.3083;1.3625] p0,5 0.6632 p99,5 1.4316 min 0.5914 max 1.5717 | frac(theta_nulo<=v2) 0.5290 p_bilateral_emp 0.9420 z 0.079 | FORA[p2,5;p97,5]=false FORA[p0,5;p99,5]=false | R2 nulo p2,5 0.5852 med 0.8258 p97,5 0.9355 R2 v2 0.7288
+MT 10^7 theta_S3: v2=0.4540 | nulo media 0.4558 sd 0.1822 mediana 0.4555 p2,5 0.0968 [boot 0.0680;0.1292] p97,5 0.8135 [boot 0.7725;0.8308] p0,5 -0.0007 p99,5 0.8919 min -0.0746 max 1.1010 | frac(theta_nulo<=v2) 0.4960 p_bilateral_emp 0.9920 z -0.010 | FORA[p2,5;p97,5]=false FORA[p0,5;p99,5]=false | R2 nulo p2,5 0.0426 med 0.5240 p97,5 0.8899 R2 v2 0.5598
+MT 10^7: fracao das replicas com >=1 dos 3 theta fora de [p2,5;p97,5] (falso alarme conjunto, nesta escala, dentro da amostra) 0.0910
+MT 10^8: replicas 1000, validas 1000, invalidas 0
+MT 10^8 theta_S1: v2=0.9384 | nulo media 0.9623 sd 0.1077 mediana 0.9560 p2,5 0.7539 [boot 0.7447;0.7638] p97,5 1.1809 [boot 1.1650;1.2054] p0,5 0.6983 p99,5 1.2277 min 0.6554 max 1.2997 | frac(theta_nulo<=v2) 0.4400 p_bilateral_emp 0.8800 z -0.222 | FORA[p2,5;p97,5]=false FORA[p0,5;p99,5]=false | R2 nulo p2,5 0.7256 med 0.8698 p97,5 0.9494 R2 v2 0.7943
+MT 10^8 theta_psiE: v2=1.0032 | nulo media 1.0378 sd 0.1067 mediana 1.0313 p2,5 0.8362 [boot 0.8219;0.8476] p97,5 1.2529 [boot 1.2399;1.2664] p0,5 0.7800 p99,5 1.3205 min 0.7196 max 1.3861 | frac(theta_nulo<=v2) 0.3900 p_bilateral_emp 0.7800 z -0.324 | FORA[p2,5;p97,5]=false FORA[p0,5;p99,5]=false | R2 nulo p2,5 0.7650 med 0.8878 p97,5 0.9535 R2 v2 0.8301
+MT 10^8 theta_S3: v2=0.3623 | nulo media 0.4596 sd 0.1289 mediana 0.4593 p2,5 0.2095 [boot 0.1861;0.2333] p97,5 0.7102 [boot 0.6924;0.7266] p0,5 0.1317 p99,5 0.7678 min 0.0809 max 0.8707 | frac(theta_nulo<=v2) 0.2280 p_bilateral_emp 0.4560 z -0.755 | FORA[p2,5;p97,5]=false FORA[p0,5;p99,5]=false | R2 nulo p2,5 0.2119 med 0.6414 p97,5 0.8878 R2 v2 0.5486
+MT 10^8: fracao das replicas com >=1 dos 3 theta fora de [p2,5;p97,5] (falso alarme conjunto, nesta escala, dentro da amostra) 0.0910
+MT: fracao das replicas com >=1 das 6 celulas (3 theta x 2 escalas) fora de [p2,5;p97,5] (falso alarme conjunto das 6 celulas, dentro da amostra) 0.1460 de 1000
+CRITERIO DE MORTE (FIX, M=2000): celulas fora de [p2,5;p97,5]: nenhuma => NAO dispara (todos os 6 theta de v2 dentro de [p2,5;p97,5])
+G4 10^7 theta_S1: mediana FIX 0.9651 MT 0.9583 (dif/sd_FIX 0.044) ; sd FIX 0.1544 MT 0.1546 ; p2,5 FIX 0.6701 MT 0.6640 ; p97,5 FIX 1.2696 MT 1.2530
+G4 10^7 theta_psiE: mediana FIX 1.0480 MT 1.0393 (dif/sd_FIX 0.058) ; sd FIX 0.1508 MT 0.1531 ; p2,5 FIX 0.7608 MT 0.7414 ; p97,5 FIX 1.3374 MT 1.3370
+G4 10^7 theta_S3: mediana FIX 0.4663 MT 0.4555 (dif/sd_FIX 0.057) ; sd FIX 0.1883 MT 0.1822 ; p2,5 FIX 0.0889 MT 0.0968 ; p97,5 FIX 0.8129 MT 0.8135
+G4 10^8 theta_S1: mediana FIX 0.9615 MT 0.9560 (dif/sd_FIX 0.053) ; sd FIX 0.1034 MT 0.1077 ; p2,5 FIX 0.7747 MT 0.7539 ; p97,5 FIX 1.1681 MT 1.1809
+G4 10^8 theta_psiE: mediana FIX 1.0379 MT 1.0313 (dif/sd_FIX 0.066) ; sd FIX 0.1006 MT 0.1067 ; p2,5 FIX 0.8486 MT 0.8362 ; p97,5 FIX 1.2390 MT 1.2529
+G4 10^8 theta_S3: mediana FIX 0.4671 MT 0.4593 (dif/sd_FIX 0.060) ; sd FIX 0.1301 MT 0.1289 ; p2,5 FIX 0.2099 MT 0.2095 ; p97,5 FIX 0.7094 MT 0.7102

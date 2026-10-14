@@ -1,0 +1,7 @@
+CONGELAMENTO T-264 antes da primeira geracao de copia/compilacao/corrida (2026-10-14T17:05:30Z); sha256 (LF) por arquivo:
+e24cab065687abd603c907b5b6d7ed93adce78a200bae4ecfda1b02c21a5374c  tabelas/preregistro.txt
+deacab8bfefa47029fa17ab2879f1f825c42bf0dd63c739d74cacc3181ca1f34  codigo/nulo-t264.cpp
+1a99a7e8bea7158ac8030b996ffb6f8caa9bb14aea97616abf85648d07ad8d53  codigo/gera-copias-t264.js
+c89f7a2d44f593e4590f65080494b1057147101146dc822d0dbaf433daf1a0dd  codigo/roda-t264.sh
+af17ce9c4193f3ccbea3577288c171e72a460e78cd191bb98b54bcd8a9688d39  codigo/stats-t264.js
+psie_pod.cpp (gerado, antes da primeira corrida) sha256(LF)=c844b5560bcc4009c01e30d88976755660a989f89ab8a5210e22264c4370727d ; g++ g++.exe (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r7) 15.2.0; flags: -O3 -march=native -ffp-contract=off -std=c++17

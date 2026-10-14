@@ -1,0 +1,4 @@
+fonte logdetrend sha256(LF)=bcedb551c99ae61b8448f09fb43429ae470752417c10aae88ae26ecb9ea5547a
+logd_orig.cpp sha256(LF)=bcedb551c99ae61b8448f09fb43429ae470752417c10aae88ae26ecb9ea5547a bytes=13510
+logd_v2.cpp sha256(LF)=2e0dbf74c8b9baac928845fdb8698d3d2bcecbd15141cd590db3ab4068c7aee4 bytes=22018
+nulo.cpp sha256(LF)=f3f2257da36b502acf8c94c3667b1eafd77a96f501c0692c69456438df55faaf bytes=18181

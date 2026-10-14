@@ -1,0 +1,152 @@
+arquivo;classe;linhas_com_hit;motivo
+fontes-legadas/brain/pesquisas/primos_curva_eliptica/resultados/resultados_m2_ec_logdetrend_2026-05-17.md;legado-sem-reescrita;53;FONTES-E-ESCRITA s2 (legado: apenas overlay/relacao); coberto pela nota na linhagem PSQ
+research/avaliacoes/fluxo-ciencia-2026-09-07/medidas.json;relacao;40066+40117;saida bruta datada (evidencia.saida_bruta); fora da allowlist de nota
+research/linhagens/psq/PSQ-resultados-m2-ec-logdetrend-2026-05-17.md;nota;31+86;superficie viva da allowlist de sobrepor-nota.js; nota T-248 JA aplicada (log entrada 3)
+research/oportunidades/OP-318-theta-ec-raw-de-1-10-e-1-200-e-o-teto-da-grade-de-busca-em-a.md;relacao;48;OP = registro historico datado; relacao registrada em OP-926
+research/oportunidades/OP-913-nota-datada-de-errata-nos-documentos-cujo-a-p-vem-de-compute.md;relacao;17;OP = registro historico datado; relacao registrada em OP-926
+research/oportunidades/OP-926-consumidores-do-mu-0-12652340-a-10-9-para-a-errata-t-248-lis.log.md;nada;19;cadeia da errata: cita o numero para corrigi-lo; OP-926 e o lugar da relacao
+research/oportunidades/OP-926-consumidores-do-mu-0-12652340-a-10-9-para-a-errata-t-248-lis.md;nada;13+17+21;cadeia da errata: cita o numero para corrigi-lo; OP-926 e o lugar da relacao
+research/oportunidades/OP-927-re-medir-mu-com-a-guarda-corrigida-a-10-9-a-escala-em-que-o-.log.md;nada;19;cadeia da errata: cita o numero para corrigi-lo; OP-926 e o lugar da relacao
+research/oportunidades/OP-927-re-medir-mu-com-a-guarda-corrigida-a-10-9-a-escala-em-que-o-.md;nada;13+17+21;cadeia da errata: cita o numero para corrigi-lo; OP-926 e o lugar da relacao
+research/revisoes/RC-T-087-entrega-sustenta-a-conclusao-e-reproduz-os-dois-documentos-h.md;relacao;65;parecer = registro historico datado
+research/revisoes/RC-T-089-minimo-raw-interior-reproduzido-a-10-6-e-a-10-9-e-perfil-cv-.md;relacao;85;parecer = registro historico datado
+research/revisoes/RC-T-090-a-decomposicao-se-sustenta-e-foi-reconferida-pelo-revisor-na.md;relacao;47;parecer = registro historico datado
+research/revisoes/RC-T-096-a-entrega-mede-o-contraste-e-nao-o-nivel-restringir-as-janel.md;relacao;105;parecer = registro historico datado
+research/revisoes/RC-T-239-t-239-criterio-de-morte-do-sucessor-dispara-auditoria-sobre-.md;nada;40;parecer que ja e a fonte da errata (cita o numero para corrigi-lo)
+research/revisoes/RC-T-245-mu-v2-dentro-do-nulo-sustenta-precedente-t-213-e-ablacao-da-.md;nada;49+72;parecer que ja e a fonte da errata (cita o numero para corrigi-lo)
+research/tarefas/T-033/bundle/arquivos/obsidian/brain/pesquisas/primos_curva_eliptica/resultados/resultados_m2_ec_logdetrend_2026-05-17.md;congelado;53;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-033/bundle/contexto.md;congelado;3952;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-045/bundle/arquivos/legacy/brain/pesquisas/primos_curva_eliptica/resultados/resultados_m2_ec_logdetrend_2026-05-17.md;congelado;53;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-045/bundle/contexto.md;congelado;582;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-087/bundle/arquivos/legacy/brain/pesquisas/primos_curva_eliptica/resultados/resultados_m2_ec_logdetrend_2026-05-17.md;congelado;53;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-087/bundle/contexto.md;congelado;582;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-087/eventos/000007-tarefa-transicao.md;relacao;18+26;tarefa/saida datada (T-104 bloqueada; as demais concluidas); classe por tarefa
+research/tarefas/T-087/eventos/000010-tarefa-transicao.md;relacao;18+26;tarefa/saida datada (T-104 bloqueada; as demais concluidas); classe por tarefa
+research/tarefas/T-087/outbox/resultado.md;relacao;85+114;tarefa/saida datada (T-104 bloqueada; as demais concluidas); classe por tarefa
+research/tarefas/T-087/outbox/tabelas/saida_m2_ec_fast.txt;relacao;10;tarefa/saida datada (T-104 bloqueada; as demais concluidas); classe por tarefa
+research/tarefas/T-087/outbox/tabelas/saida_m2_ec_logdetrend.txt;relacao;15;tarefa/saida datada (T-104 bloqueada; as demais concluidas); classe por tarefa
+research/tarefas/T-089/bundle/arquivos/fontes-legadas/brain/pesquisas/primos_curva_eliptica/resultados/resultados_m2_ec_logdetrend_2026-05-17.md;congelado;53;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-089/bundle/arquivos/research/revisoes/RC-T-087-entrega-sustenta-a-conclusao-e-reproduz-os-dois-documentos-h.md;congelado;65;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-089/bundle/arquivos/research/tarefas/T-087/outbox/resultado.md;congelado;85+114;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-089/bundle/arquivos/research/tarefas/T-087/outbox/tabelas/saida_m2_ec_fast.txt;congelado;10;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-089/bundle/arquivos/research/tarefas/T-087/outbox/tabelas/saida_m2_ec_logdetrend.txt;congelado;15;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-089/bundle/contexto.md;congelado;583;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-089/outbox/tabelas/saida_fast_largo9.txt;relacao;10;tarefa/saida datada (T-104 bloqueada; as demais concluidas); classe por tarefa
+research/tarefas/T-089/outbox/tabelas/saida_log_largo9.txt;relacao;15;tarefa/saida datada (T-104 bloqueada; as demais concluidas); classe por tarefa
+research/tarefas/T-090/bundle/arquivos/legacy/brain/pesquisas/primos_curva_eliptica/resultados/resultados_m2_ec_logdetrend_2026-05-17.md;congelado;53;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-090/bundle/arquivos/research/oportunidades/OP-318-theta-ec-raw-de-1-10-e-1-200-e-o-teto-da-grade-de-busca-em-a.md;congelado;48;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-090/bundle/arquivos/research/revisoes/RC-T-087-entrega-sustenta-a-conclusao-e-reproduz-os-dois-documentos-h.md;congelado;65;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-090/bundle/arquivos/research/tarefas/T-087/outbox/resultado.md;congelado;85+114;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-090/bundle/contexto.md;congelado;4821+4850+5063+5273+5491;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-090/bundle/instrucoes.md;congelado;51;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-090/manifesto-montagem.md;relacao;59;tarefa/saida datada (T-104 bloqueada; as demais concluidas); classe por tarefa
+research/tarefas/T-090/outbox/resultado.md;relacao;112+113+114+115+116+135+186;tarefa/saida datada (T-104 bloqueada; as demais concluidas); classe por tarefa
+research/tarefas/T-090/outbox/tabelas/saida_ambas.txt;relacao;220+435;tarefa/saida datada (T-104 bloqueada; as demais concluidas); classe por tarefa
+research/tarefas/T-090/outbox/tabelas/saida_amostras.txt;relacao;220;tarefa/saida datada (T-104 bloqueada; as demais concluidas); classe por tarefa
+research/tarefas/T-090/outbox/tabelas/saida_baseline.txt;relacao;232;tarefa/saida datada (T-104 bloqueada; as demais concluidas); classe por tarefa
+research/tarefas/T-090/outbox/tabelas/saida_grade.txt;relacao;232;tarefa/saida datada (T-104 bloqueada; as demais concluidas); classe por tarefa
+research/tarefas/T-093/bundle/arquivos/research/oportunidades/OP-318-theta-ec-raw-de-1-10-e-1-200-e-o-teto-da-grade-de-busca-em-a.md;congelado;48;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-093/bundle/arquivos/research/revisoes/RC-T-090-a-decomposicao-se-sustenta-e-foi-reconferida-pelo-revisor-na.md;congelado;47;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-093/bundle/arquivos/research/tarefas/T-090/outbox/resultado.md;congelado;109+110+111+112+113+132+179;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-093/bundle/contexto.md;congelado;4845+4846+4847+4848+4849+4868+4915+5241;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-093/bundle/instrucoes.md;congelado;239;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-093/manifesto-montagem.md;relacao;247;tarefa/saida datada (T-104 bloqueada; as demais concluidas); classe por tarefa
+research/tarefas/T-093/outbox/resultado.md;relacao;113+129+130+131+132;tarefa/saida datada (T-104 bloqueada; as demais concluidas); classe por tarefa
+research/tarefas/T-093/outbox/tabelas/saida_ambas.txt;relacao;22;tarefa/saida datada (T-104 bloqueada; as demais concluidas); classe por tarefa
+research/tarefas/T-093/outbox/tabelas/saida_amostras.txt;relacao;22;tarefa/saida datada (T-104 bloqueada; as demais concluidas); classe por tarefa
+research/tarefas/T-093/outbox/tabelas/saida_baseline.txt;relacao;22;tarefa/saida datada (T-104 bloqueada; as demais concluidas); classe por tarefa
+research/tarefas/T-093/outbox/tabelas/saida_grade.txt;relacao;22;tarefa/saida datada (T-104 bloqueada; as demais concluidas); classe por tarefa
+research/tarefas/T-096/bundle/arquivos/research/oportunidades/OP-318-theta-ec-raw-de-1-10-e-1-200-e-o-teto-da-grade-de-busca-em-a.md;congelado;48;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-096/bundle/arquivos/research/revisoes/RC-T-090-a-decomposicao-se-sustenta-e-foi-reconferida-pelo-revisor-na.md;congelado;47;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-096/bundle/arquivos/research/tarefas/T-090/outbox/resultado.md;congelado;112+113+114+115+116+135+186;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-096/bundle/arquivos/research/tarefas/T-093/outbox/resultado.md;congelado;113+129+130+131+132;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-096/bundle/contexto.md;congelado;5874+5890+5891+5892+5893+6669+6670+6671;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-096/outbox/resultado.md;relacao;318+319;tarefa/saida datada (T-104 bloqueada; as demais concluidas); classe por tarefa
+research/tarefas/T-096/outbox/tabelas/saida_nwcv4_ambas_1e9.txt;relacao;20;tarefa/saida datada (T-104 bloqueada; as demais concluidas); classe por tarefa
+research/tarefas/T-096/outbox/tabelas/saida_nwcv4_baseline_1e9.txt;relacao;20;tarefa/saida datada (T-104 bloqueada; as demais concluidas); classe por tarefa
+research/tarefas/T-097/bundle/arquivos/research/oportunidades/OP-318-theta-ec-raw-de-1-10-e-1-200-e-o-teto-da-grade-de-busca-em-a.md;congelado;48;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-097/bundle/arquivos/research/revisoes/RC-T-090-a-decomposicao-se-sustenta-e-foi-reconferida-pelo-revisor-na.md;congelado;47;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-097/bundle/arquivos/research/tarefas/T-090/outbox/resultado.md;congelado;112+113+114+115+116+135+186;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-097/bundle/arquivos/research/tarefas/T-093/outbox/resultado.md;congelado;113+129+130+131+132;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-097/bundle/contexto.md;congelado;5508+5524+5525+5526+5527+5964+5965+5966;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-104/bundle/arquivos/research/revisoes/RC-T-096-a-entrega-mede-o-contraste-e-nao-o-nivel-restringir-as-janel.md;congelado;105;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-104/bundle/arquivos/research/tarefas/T-096/outbox/resultado.md;congelado;318+319;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-104/bundle/contexto.md;congelado;5311+5312+5743;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-104/bundle/instrucoes.md;congelado;126+127;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-104/manifesto-montagem.md;relacao;134+135;tarefa/saida datada (T-104 bloqueada; as demais concluidas); classe por tarefa
+research/tarefas/T-104/outbox/resultado.md;relacao;111;tarefa/saida datada (T-104 bloqueada; as demais concluidas); classe por tarefa
+research/tarefas/T-104/outbox/tabelas/saida_dd_ambas_1e9.txt;relacao;26;tarefa/saida datada (T-104 bloqueada; as demais concluidas); classe por tarefa
+research/tarefas/T-104/outbox/tabelas/saida_dd_baseline_1e9.txt;relacao;26;tarefa/saida datada (T-104 bloqueada; as demais concluidas); classe por tarefa
+research/tarefas/T-104/outbox/tabelas/tabela_coeficientes.txt;relacao;16+17+26+27;tarefa/saida datada (T-104 bloqueada; as demais concluidas); classe por tarefa
+research/tarefas/T-239/bundle/arquivos/fontes-legadas/brain/pesquisas/primos_curva_eliptica/resultados/resultados_m2_ec_logdetrend_2026-05-17.md;congelado;53;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-239/bundle/arquivos/research/tarefas/T-087/outbox/resultado.md;congelado;85+114;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-239/bundle/arquivos/research/tarefas/T-087/outbox/tabelas/saida_m2_ec_fast.txt;congelado;10;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-239/bundle/arquivos/research/tarefas/T-090/outbox/resultado.md;congelado;112+113+114+115+116+135+186;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-239/bundle/arquivos/research/tarefas/T-093/outbox/resultado.md;congelado;113+129+130+131+132;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-239/bundle/arquivos/research/tarefas/T-096/outbox/resultado.md;congelado;318+319;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-239/outbox/codigo/classifica-consumidores.js;nada;27;T-239 e a fonte da classificacao 'afetado'; cita o numero para corrigi-lo
+research/tarefas/T-239/outbox/propostas.md;nada;23+44;T-239 e a fonte da classificacao 'afetado'; cita o numero para corrigi-lo
+research/tarefas/T-239/outbox/resultado.md;nada;102;T-239 e a fonte da classificacao 'afetado'; cita o numero para corrigi-lo
+research/tarefas/T-239/outbox/tabelas/classificacao-consumidores.csv;nada;6+21;T-239 e a fonte da classificacao 'afetado'; cita o numero para corrigi-lo
+research/tarefas/T-245/bundle-anterior-s1/bundle/arquivos/fontes-legadas/brain/pesquisas/primos_curva_eliptica/resultados/resultados_m2_ec_logdetrend_2026-05-17.md;congelado;53;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-245/bundle-anterior-s1/bundle/arquivos/research/revisoes/RC-T-239-t-239-criterio-de-morte-do-sucessor-dispara-auditoria-sobre-.md;congelado;40;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-245/bundle-anterior-s1/bundle/arquivos/research/tarefas/T-087/outbox/tabelas/saida_m2_ec_fast.txt;congelado;10;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-245/bundle-anterior-s1/bundle/arquivos/research/tarefas/T-239/outbox/resultado.md;congelado;102;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-245/bundle-anterior-s1/bundle/instrucoes.md;congelado;12;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-245/bundle-anterior-s1/bundle/tarefa.md;congelado;24;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-245/bundle/arquivos/fontes-legadas/brain/pesquisas/primos_curva_eliptica/resultados/resultados_m2_ec_logdetrend_2026-05-17.md;congelado;53;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-245/bundle/arquivos/research/revisoes/RC-T-239-t-239-criterio-de-morte-do-sucessor-dispara-auditoria-sobre-.md;congelado;40;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-245/bundle/arquivos/research/tarefas/T-087/outbox/tabelas/saida_m2_ec_fast.txt;congelado;10;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-245/bundle/arquivos/research/tarefas/T-239/outbox/resultado.md;congelado;102;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-245/bundle/instrucoes.md;congelado;12;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-245/bundle/tarefa.md;congelado;24;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-245/eventos/000019-tarefa-transicao.md;nada;18+29;cadeia da errata (mede/aplica/re-mede/classifica)
+research/tarefas/T-245/manifesto-montagem.md;nada;21+80+81;cadeia da errata (mede/aplica/re-mede/classifica)
+research/tarefas/T-245/outbox/resultado.md;nada;21;cadeia da errata (mede/aplica/re-mede/classifica)
+research/tarefas/T-245/outbox/tabelas/preregistro.txt;nada;3;cadeia da errata (mede/aplica/re-mede/classifica)
+research/tarefas/T-245/tarefa.md;nada;24;cadeia da errata (mede/aplica/re-mede/classifica)
+research/tarefas/T-247/bundle/arquivos/research/revisoes/RC-T-239-t-239-criterio-de-morte-do-sucessor-dispara-auditoria-sobre-.md;congelado;40;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-248/bundle/arquivos/fontes-legadas/brain/pesquisas/primos_curva_eliptica/resultados/resultados_m2_ec_logdetrend_2026-05-17.md;congelado;53;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-248/bundle/arquivos/research/linhagens/psq/PSQ-resultados-m2-ec-logdetrend-2026-05-17.md;congelado;84;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-248/bundle/arquivos/research/oportunidades/OP-926-consumidores-do-mu-0-12652340-a-10-9-para-a-errata-t-248-lis.md;congelado;13+17+21;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-248/bundle/arquivos/research/oportunidades/OP-927-re-medir-mu-com-a-guarda-corrigida-a-10-9-a-escala-em-que-o-.md;congelado;13+17+21;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-248/bundle/arquivos/research/revisoes/RC-T-239-t-239-criterio-de-morte-do-sucessor-dispara-auditoria-sobre-.md;congelado;40;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-248/bundle/arquivos/research/revisoes/RC-T-245-mu-v2-dentro-do-nulo-sustenta-precedente-t-213-e-ablacao-da-.md;congelado;49+72;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-248/bundle/arquivos/research/tarefas/T-239/outbox/resultado.md;congelado;102;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-248/bundle/arquivos/research/tarefas/T-245/outbox/resultado.md;congelado;21;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-248/bundle/tarefa.md;congelado;20;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-248/eventos/000002-tarefa-transicao.md;nada;18+26;cadeia da errata (mede/aplica/re-mede/classifica)
+research/tarefas/T-248/eventos/000004-tarefa-reescopo.md;nada;26+33;cadeia da errata (mede/aplica/re-mede/classifica)
+research/tarefas/T-248/manifesto-montagem.md;nada;93;cadeia da errata (mede/aplica/re-mede/classifica)
+research/tarefas/T-248/outbox/resultado.md;nada;69;cadeia da errata (mede/aplica/re-mede/classifica)
+research/tarefas/T-248/outbox/tabelas/nota-m2-ec-logdetrend-2026-05-17.txt;nada;1;cadeia da errata (mede/aplica/re-mede/classifica)
+research/tarefas/T-248/tarefa.md;nada;20;cadeia da errata (mede/aplica/re-mede/classifica)
+research/tarefas/T-249/bundle/arquivos/research/revisoes/RC-T-245-mu-v2-dentro-do-nulo-sustenta-precedente-t-213-e-ablacao-da-.md;congelado;49+72;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-249/bundle/arquivos/research/tarefas/T-245/outbox/resultado.md;congelado;21;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-249/bundle/arquivos/research/tarefas/T-245/outbox/tabelas/preregistro.txt;congelado;3;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-250/bundle/arquivos/fontes-legadas/brain/pesquisas/primos_curva_eliptica/resultados/resultados_m2_ec_logdetrend_2026-05-17.md;congelado;53;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-250/bundle/arquivos/research/oportunidades/OP-927-re-medir-mu-com-a-guarda-corrigida-a-10-9-a-escala-em-que-o-.md;congelado;13+17+21;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-250/bundle/arquivos/research/revisoes/RC-T-245-mu-v2-dentro-do-nulo-sustenta-precedente-t-213-e-ablacao-da-.md;congelado;49+72;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-250/bundle/arquivos/research/tarefas/T-245/outbox/resultado.md;congelado;21;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-250/bundle/arquivos/research/tarefas/T-245/outbox/tabelas/preregistro.txt;congelado;3;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-250/bundle/arquivos/research/tarefas/T-248/outbox/resultado.md;congelado;69;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-250/bundle/tarefa.md;congelado;11+20;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-250/eventos/000001-tarefa-criada.md;nada;20;cadeia da errata (mede/aplica/re-mede/classifica)
+research/tarefas/T-250/manifesto-montagem.md;nada;78;cadeia da errata (mede/aplica/re-mede/classifica)
+research/tarefas/T-250/outbox/tabelas/preregistro.txt;nada;3+4+11;cadeia da errata (mede/aplica/re-mede/classifica)
+research/tarefas/T-250/tarefa.md;nada;11+20;cadeia da errata (mede/aplica/re-mede/classifica)
+research/tarefas/T-251/bundle/arquivos/research/linhagens/psq/PSQ-resultados-m2-ec-logdetrend-2026-05-17.md;congelado;31+86;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-251/bundle/arquivos/research/oportunidades/OP-318-theta-ec-raw-de-1-10-e-1-200-e-o-teto-da-grade-de-busca-em-a.md;congelado;48;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-251/bundle/arquivos/research/oportunidades/OP-913-nota-datada-de-errata-nos-documentos-cujo-a-p-vem-de-compute.md;congelado;17;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-251/bundle/arquivos/research/oportunidades/OP-926-consumidores-do-mu-0-12652340-a-10-9-para-a-errata-t-248-lis.md;congelado;13+17+21;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-251/bundle/arquivos/research/oportunidades/OP-927-re-medir-mu-com-a-guarda-corrigida-a-10-9-a-escala-em-que-o-.md;congelado;13+17+21;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-251/bundle/arquivos/research/revisoes/RC-T-245-mu-v2-dentro-do-nulo-sustenta-precedente-t-213-e-ablacao-da-.md;congelado;49+72;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-251/bundle/arquivos/research/tarefas/T-248/outbox/resultado.md;congelado;69;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-251/bundle/arquivos/research/tarefas/T-248/outbox/tabelas/nota-m2-ec-logdetrend-2026-05-17.txt;congelado;1;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-251/bundle/instrucoes.md;congelado;12;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-251/bundle/prova-contexto.md;congelado;89;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-251/bundle/tarefa.md;congelado;16+20;copia em bundle; nao se edita (OP-926)
+research/tarefas/T-251/eventos/000001-tarefa-criada.md;nada;16;cadeia da errata (mede/aplica/re-mede/classifica)
+research/tarefas/T-251/manifesto-montagem.md;nada;21+86;cadeia da errata (mede/aplica/re-mede/classifica)
+research/tarefas/T-251/outbox/codigo/classifica-consumidores-mu.js;nada;3+33+34;cadeia da errata (mede/aplica/re-mede/classifica)
+research/tarefas/T-251/tarefa.md;nada;16+20;cadeia da errata (mede/aplica/re-mede/classifica)

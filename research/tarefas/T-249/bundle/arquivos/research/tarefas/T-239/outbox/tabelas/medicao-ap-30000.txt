@@ -1,0 +1,40 @@
+G1 ground_truth pi(10^6) = 78498 (esperado 78498) OK
+G2 forca bruta tabela-de-quadrados vs Euler: primos=3241 discordancias=0 OK
+G3 Hasse |a_p|<=2sqrt(p): violacoes=0 OK ; p=2 mod 3: n=1632 a_p!=0: 0 OK ; p=1 mod 3: n=1609 a_p fora de {c(s,t)} ou cornacchia_v2 false: 0 OK
+G4 primos p=1 mod 3 com 13<=p<30000 : 1609 (OP-899 diz 1609)
+
+MATRIZ (faixa 13<=p<30000, p=1 mod 3, N=1609): acertos | erros | dos quais devolve 0
+  celula OO0 : acertos=1319 erros=290 zeros=287
+    primeiros erros (p,verdade,obtido): (67,-11,0) (157,-14,0) (181,-26,26) (241,-17,0) (283,-25,0) (307,-19,0) (439,-28,0) (457,-31,0)
+  celula OO1 : acertos=1349 erros=260 zeros=257
+  celula OV0 : acertos=1330 erros=279 zeros=276
+    primeiros erros (p,verdade,obtido): (67,-11,0) (157,-14,0) (181,-26,26) (241,-17,0) (283,-25,0) (307,-19,0) (421,-22,0) (439,-28,0)
+  celula OV1 : acertos=1338 erros=271 zeros=268
+  celula FO0 : acertos=1605 erros=4 zeros=0
+    primeiros erros (p,verdade,obtido): (181,-26,26) (11833,-122,122) (12721,209,-178) (28807,-260,260)
+  celula FO1 : acertos=1606 erros=3 zeros=0
+  celula FV0 : acertos=1605 erros=4 zeros=0
+    primeiros erros (p,verdade,obtido): (181,-26,26) (11833,-122,122) (12721,209,-178) (28807,-260,260)
+  celula FV1 : acertos=1606 erros=3 zeros=0
+  ordem (s,t) trocada: celula OO0 vs OO1 difere em 544 primos
+  ordem (s,t) trocada: celula OV0 vs OV1 difere em 544 primos
+  ordem (s,t) trocada: celula FO0 vs FO1 difere em 1 primos
+  ordem (s,t) trocada: celula FV0 vs FV1 difere em 1 primos
+
+TENTATIVA 2 (compute_ap_fast_v2): acertos=1607 erros=2 zeros=2 ; maximo de pontos usados numa chamada=24
+  erro p=13 verdade=7 obtido=0
+  erro p=181 verdade=-26 obtido=0
+  diagnostico p=13: pontos_usados=3 sobreviventes=2 : a=7(N=7) a=-7(N=21) ; mdc das ordens candidatas=7 ; N verdadeiro=7
+  diagnostico p=181: pontos_usados=24 sobreviventes=2 : a=26(N=156) a=-26(N=208) ; mdc das ordens candidatas=52 ; N verdadeiro=208
+
+DIAGNOSTICO celula final FV0 (guarda corrigida + cornacchia_v2): todos os candidatos aceitos por [N]P=O
+  p=181 verdade=-26 obtido=26 (s,t)=(4,11) Px=2 nhit=2 hits: 26 -26 ; diag_primeiro=26
+  p=11833 verdade=-122 obtido=122 (s,t)=(9,104) Px=1 nhit=2 hits: 122 -122 ; diag_primeiro=122
+  p=12721 verdade=209 obtido=-178 (s,t)=(49,80) Px=1 nhit=2 hits: -178 209 ; diag_primeiro=-178
+  p=28807 verdade=-260 obtido=260 (s,t)=(67,126) Px=1 nhit=2 hits: 260 -260 ; diag_primeiro=260
+  erros em FV0: 4
+
+EXTENSAO (informativa, nao e criterio): forca bruta em 13<=p<100000, N=4783: erros FV0=4 ; erros compute_ap_fast_v2=2
+EFEITO ate 10^6 (informativo): pi=78498 p=1mod3=39231 ; a_p original != sucessor em 6593 primos; S2_orig=10089.4039 S2_suc=189.4375 ; mu_orig=0.12853071 mu_suc=0.00241328 ; razao mu_orig/mu_suc=53.2598
+
+tempo (informativo): parede=32.882s cpu=32.882s cpu/parede=1.000

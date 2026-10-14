@@ -1,0 +1,3 @@
+fase_ap parede_s=112 cpu_s_somada=406.05 pedacos=40
+fase_poder parede_s=989 processos=5 1: Tempo total: cpu_s=638.7 wall_s=690.4 2: Tempo total: cpu_s=659.0 wall_s=702.5 3: Tempo total: cpu_s=730.7 wall_s=779.3 4: Tempo total: cpu_s=816.8 wall_s=871.7 5: Tempo total: cpu_s=935.5 wall_s=984.7 
+total parede_s=1101

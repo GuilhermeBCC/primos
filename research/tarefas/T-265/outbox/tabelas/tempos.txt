@@ -1,0 +1,3 @@
+fase_ap parede_s=34 cpu_s_somada=219.51 pedacos=40
+fase_nulo parede_s=234 Tempo total: cpu_s=216.9 wall_s=231.2
+total parede_s=268

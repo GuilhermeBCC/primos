@@ -1,0 +1,297 @@
+[out_poder_1.txt] GT pi(10^7)=664579 pi(10^8)=5761455 ; (tabelado 664579 e 5761455) ; primos>=5: 5761453 ; a_p lidos: 5761453
+[out_poder_1.txt] G1 a_p!=0: 2880514 ; p=2mod3 com a_p!=0: 0 ; violacoes Hasse: 0 ; violacoes 4p-a^2=3b^2: 0 ; zeros em p=1mod3: 3 ; primeiros: 7 13 181
+[out_poder_1.txt] sum_a2=2.791867e+14 (sum a_p^2 sobre primos>=5)
+[out_poder_1.txt] SNAPS total=40 ate_1e7=31 ultimo_X_1e7=9.006013e+06 ultimo_X_1e8=9.000601e+07
+[out_poder_1.txt] S1_FINAL_REAL 5386841.0
+[out_poder_1.txt] sum_abs_ap=2.393843e+10 (sum |a_p| sobre primos>=5) ; sum_abs_ap_p>1e7=2.306932e+10
+[out_poder_1.txt] G3 U_0.000000 M=2000 THR=0 frac_mais=0.49999488 esperado=0.50000000 (z=-0.777, SE binomial 6.59e-06) S1final_media=-1.151903e+05
+[out_poder_1.txt] FIM_F U_0.000000 M=2000 cpu_s=156.8 wall_s=199.2
+[out_poder_1.txt] G3 C_0.000200 M=2000 THR=1801439850948 frac_mais=0.50008355 esperado=0.50008847 (z=-0.746, SE binomial 6.59e-06) S1final_media=4.508582e+06
+[out_poder_1.txt] G3H C_0.000200 so p<=1e7: frac_mais=0.49997270 esperado=0.50000000 (z=-1.408) n=664382000 ; f*sum_abs_ap_p>1e7=4.613864e+06
+[out_poder_1.txt] FIM_F C_0.000200 M=2000 cpu_s=324.0 wall_s=369.7
+[out_poder_1.txt] G3 C_0.000500 M=2000 THR=4503599627370 frac_mais=0.50021656 esperado=0.50022117 (z=-0.700, SE binomial 6.59e-06) S1final_media=1.144494e+07
+[out_poder_1.txt] G3H C_0.000500 so p<=1e7: frac_mais=0.49997270 esperado=0.50000000 (z=-1.408) n=664382000 ; f*sum_abs_ap_p>1e7=1.153466e+07
+[out_poder_1.txt] FIM_F C_0.000500 M=2000 cpu_s=485.1 wall_s=533.7
+[out_poder_1.txt] G3 C_0.001000 M=2000 THR=9007199254740 frac_mais=0.50043784 esperado=0.50044234 (z=-0.684, SE binomial 6.59e-06) S1final_media=2.298356e+07
+[out_poder_1.txt] G3H C_0.001000 so p<=1e7: frac_mais=0.49997270 esperado=0.50000000 (z=-1.408) n=664382000 ; f*sum_abs_ap_p>1e7=2.306932e+07
+[out_poder_1.txt] FIM_F C_0.001000 M=2000 cpu_s=638.7 wall_s=690.4
+[out_poder_1.txt] Tempo total: cpu_s=638.7 wall_s=690.4
+[out_poder_2.txt] GT pi(10^7)=664579 pi(10^8)=5761455 ; (tabelado 664579 e 5761455) ; primos>=5: 5761453 ; a_p lidos: 5761453
+[out_poder_2.txt] G1 a_p!=0: 2880514 ; p=2mod3 com a_p!=0: 0 ; violacoes Hasse: 0 ; violacoes 4p-a^2=3b^2: 0 ; zeros em p=1mod3: 3 ; primeiros: 7 13 181
+[out_poder_2.txt] sum_a2=2.791867e+14 (sum a_p^2 sobre primos>=5)
+[out_poder_2.txt] SNAPS total=40 ate_1e7=31 ultimo_X_1e7=9.006013e+06 ultimo_X_1e8=9.000601e+07
+[out_poder_2.txt] S1_FINAL_REAL 5386841.0
+[out_poder_2.txt] sum_abs_ap=2.393843e+10 (sum |a_p| sobre primos>=5) ; sum_abs_ap_p>1e7=2.306932e+10
+[out_poder_2.txt] G3 C_0.002000 M=2000 THR=18014398509481 frac_mais=0.50088065 esperado=0.50088468 (z=-0.611, SE binomial 6.59e-06) S1final_media=4.608039e+07
+[out_poder_2.txt] G3H C_0.002000 so p<=1e7: frac_mais=0.49997270 esperado=0.50000000 (z=-1.408) n=664382000 ; f*sum_abs_ap_p>1e7=4.613864e+07
+[out_poder_2.txt] FIM_F C_0.002000 M=2000 cpu_s=176.4 wall_s=211.3
+[out_poder_2.txt] G3 C_0.005000 M=2000 THR=45035996273704 frac_mais=0.50220793 esperado=0.50221169 (z=-0.571, SE binomial 6.59e-06) S1final_media=1.152969e+08
+[out_poder_2.txt] G3H C_0.005000 so p<=1e7: frac_mais=0.49997270 esperado=0.50000000 (z=-1.408) n=664382000 ; f*sum_abs_ap_p>1e7=1.153466e+08
+[out_poder_2.txt] FIM_F C_0.005000 M=2000 cpu_s=345.0 wall_s=382.4
+[out_poder_2.txt] G3 C_0.010000 M=2000 THR=90071992547409 frac_mais=0.50441926 esperado=0.50442338 (z=-0.626, SE binomial 6.59e-06) S1final_media=2.306303e+08
+[out_poder_2.txt] G3H C_0.010000 so p<=1e7: frac_mais=0.49997270 esperado=0.50000000 (z=-1.408) n=664382000 ; f*sum_abs_ap_p>1e7=2.306932e+08
+[out_poder_2.txt] FIM_F C_0.010000 M=2000 cpu_s=504.4 wall_s=545.0
+[out_poder_2.txt] G3 C_0.020000 M=2000 THR=180143985094819 frac_mais=0.50884311 esperado=0.50884676 (z=-0.555, SE binomial 6.59e-06) S1final_media=4.613206e+08
+[out_poder_2.txt] G3H C_0.020000 so p<=1e7: frac_mais=0.49997270 esperado=0.50000000 (z=-1.408) n=664382000 ; f*sum_abs_ap_p>1e7=4.613864e+08
+[out_poder_2.txt] FIM_F C_0.020000 M=2000 cpu_s=659.0 wall_s=702.5
+[out_poder_2.txt] Tempo total: cpu_s=659.0 wall_s=702.5
+[out_poder_3.txt] GT pi(10^7)=664579 pi(10^8)=5761455 ; (tabelado 664579 e 5761455) ; primos>=5: 5761453 ; a_p lidos: 5761453
+[out_poder_3.txt] G1 a_p!=0: 2880514 ; p=2mod3 com a_p!=0: 0 ; violacoes Hasse: 0 ; violacoes 4p-a^2=3b^2: 0 ; zeros em p=1mod3: 3 ; primeiros: 7 13 181
+[out_poder_3.txt] sum_a2=2.791867e+14 (sum a_p^2 sobre primos>=5)
+[out_poder_3.txt] SNAPS total=40 ate_1e7=31 ultimo_X_1e7=9.006013e+06 ultimo_X_1e8=9.000601e+07
+[out_poder_3.txt] S1_FINAL_REAL 5386841.0
+[out_poder_3.txt] sum_abs_ap=2.393843e+10 (sum |a_p| sobre primos>=5) ; sum_abs_ap_p>1e7=2.306932e+10
+[out_poder_3.txt] G3 C_0.050000 M=2000 THR=450359962737049 frac_mais=0.52211342 esperado=0.52211691 (z=-0.531, SE binomial 6.59e-06) S1final_media=1.153353e+09
+[out_poder_3.txt] G3H C_0.050000 so p<=1e7: frac_mais=0.49997270 esperado=0.50000000 (z=-1.408) n=664382000 ; f*sum_abs_ap_p>1e7=1.153466e+09
+[out_poder_3.txt] FIM_F C_0.050000 M=2000 cpu_s=179.0 wall_s=219.0
+[out_poder_3.txt] G3 C_0.100000 M=2000 THR=900719925474099 frac_mais=0.54422950 esperado=0.54423382 (z=-0.657, SE binomial 6.59e-06) S1final_media=2.306778e+09
+[out_poder_3.txt] G3H C_0.100000 so p<=1e7: frac_mais=0.49997270 esperado=0.50000000 (z=-1.408) n=664382000 ; f*sum_abs_ap_p>1e7=2.306932e+09
+[out_poder_3.txt] FIM_F C_0.100000 M=2000 cpu_s=353.2 wall_s=395.7
+[out_poder_3.txt] G3 K1_0.010000 M=2000 THR=90071992547409 frac_mais=0.49999619 esperado=0.50000000 (z=-0.579, SE binomial 6.59e-06) S1final_media=-2.325774e+04
+[out_poder_3.txt] G4 K1_0.010000 pares_a_p!=0_consecutivos=5761026000 gap_medio_em_primos=1.0000 iguais=0.50500981 esperado=0.50500007 (z=1.479, SE binomial 6.59e-06; aproximado: pares da mesma cadeia nao sao independentes)
+[out_poder_3.txt] FIM_F K1_0.010000 M=2000 cpu_s=548.1 wall_s=593.9
+[out_poder_3.txt] G3 K1_0.050000 M=2000 THR=450359962737049 frac_mais=0.49999534 esperado=0.50000000 (z=-0.708, SE binomial 6.59e-06) S1final_media=-8.171592e+04
+[out_poder_3.txt] G4 K1_0.050000 pares_a_p!=0_consecutivos=5761026000 gap_medio_em_primos=1.0000 iguais=0.52500854 esperado=0.52500006 (z=1.287, SE binomial 6.59e-06; aproximado: pares da mesma cadeia nao sao independentes)
+[out_poder_3.txt] FIM_F K1_0.050000 M=2000 cpu_s=730.7 wall_s=779.3
+[out_poder_3.txt] Tempo total: cpu_s=730.7 wall_s=779.3
+[out_poder_4.txt] GT pi(10^7)=664579 pi(10^8)=5761455 ; (tabelado 664579 e 5761455) ; primos>=5: 5761453 ; a_p lidos: 5761453
+[out_poder_4.txt] G1 a_p!=0: 2880514 ; p=2mod3 com a_p!=0: 0 ; violacoes Hasse: 0 ; violacoes 4p-a^2=3b^2: 0 ; zeros em p=1mod3: 3 ; primeiros: 7 13 181
+[out_poder_4.txt] sum_a2=2.791867e+14 (sum a_p^2 sobre primos>=5)
+[out_poder_4.txt] SNAPS total=40 ate_1e7=31 ultimo_X_1e7=9.006013e+06 ultimo_X_1e8=9.000601e+07
+[out_poder_4.txt] S1_FINAL_REAL 5386841.0
+[out_poder_4.txt] sum_abs_ap=2.393843e+10 (sum |a_p| sobre primos>=5) ; sum_abs_ap_p>1e7=2.306932e+10
+[out_poder_4.txt] G3 K1_0.100000 M=2000 THR=900719925474099 frac_mais=0.49999862 esperado=0.50000000 (z=-0.209, SE binomial 6.59e-06) S1final_media=2.141997e+04
+[out_poder_4.txt] G4 K1_0.100000 pares_a_p!=0_consecutivos=5761026000 gap_medio_em_primos=1.0000 iguais=0.55000269 esperado=0.55000004 (z=0.402, SE binomial 6.59e-06; aproximado: pares da mesma cadeia nao sao independentes)
+[out_poder_4.txt] FIM_F K1_0.100000 M=2000 cpu_s=219.8 wall_s=262.6
+[out_poder_4.txt] G3 K1_0.300000 M=2000 THR=2702159776422297 frac_mais=0.49999618 esperado=0.50000000 (z=-0.580, SE binomial 6.59e-06) S1final_media=1.020488e+05
+[out_poder_4.txt] G4 K1_0.300000 pares_a_p!=0_consecutivos=5761026000 gap_medio_em_primos=1.0000 iguais=0.64999741 esperado=0.65000006 (z=-0.402, SE binomial 6.59e-06; aproximado: pares da mesma cadeia nao sao independentes)
+[out_poder_4.txt] FIM_F K1_0.300000 M=2000 cpu_s=437.4 wall_s=484.6
+[out_poder_4.txt] G3 K1_0.600000 M=2000 THR=5404319552844595 frac_mais=0.50002735 esperado=0.50000000 (z=4.151, SE binomial 6.59e-06) S1final_media=1.414941e+06
+[out_poder_4.txt] G4 K1_0.600000 pares_a_p!=0_consecutivos=5761026000 gap_medio_em_primos=1.0000 iguais=0.80000501 esperado=0.80000009 (z=0.747, SE binomial 6.59e-06; aproximado: pares da mesma cadeia nao sao independentes)
+[out_poder_4.txt] FIM_F K1_0.600000 M=2000 cpu_s=634.7 wall_s=685.3
+[out_poder_4.txt] G3 K2_0.010000 M=2000 THR=90071992547409 frac_mais=0.49999651 esperado=0.50000000 (z=-0.529, SE binomial 6.59e-06) S1final_media=-2.300312e+04
+[out_poder_4.txt] G4 K2_0.010000 pares_a_p!=0_consecutivos=5761026000 gap_medio_em_primos=2.0001 iguais=0.50221907 esperado=0.50220954 (z=1.446, SE binomial 6.59e-06; aproximado: pares da mesma cadeia nao sao independentes)
+[out_poder_4.txt] FIM_F K2_0.010000 M=2000 cpu_s=816.8 wall_s=871.7
+[out_poder_4.txt] Tempo total: cpu_s=816.8 wall_s=871.7
+[out_poder_5.txt] GT pi(10^7)=664579 pi(10^8)=5761455 ; (tabelado 664579 e 5761455) ; primos>=5: 5761453 ; a_p lidos: 5761453
+[out_poder_5.txt] G1 a_p!=0: 2880514 ; p=2mod3 com a_p!=0: 0 ; violacoes Hasse: 0 ; violacoes 4p-a^2=3b^2: 0 ; zeros em p=1mod3: 3 ; primeiros: 7 13 181
+[out_poder_5.txt] sum_a2=2.791867e+14 (sum a_p^2 sobre primos>=5)
+[out_poder_5.txt] SNAPS total=40 ate_1e7=31 ultimo_X_1e7=9.006013e+06 ultimo_X_1e8=9.000601e+07
+[out_poder_5.txt] S1_FINAL_REAL 5386841.0
+[out_poder_5.txt] sum_abs_ap=2.393843e+10 (sum |a_p| sobre primos>=5) ; sum_abs_ap_p>1e7=2.306932e+10
+[out_poder_5.txt] G3 K2_0.050000 M=2000 THR=450359962737049 frac_mais=0.49999514 esperado=0.50000000 (z=-0.738, SE binomial 6.59e-06) S1final_media=-1.541334e+05
+[out_poder_5.txt] G4 K2_0.050000 pares_a_p!=0_consecutivos=5761026000 gap_medio_em_primos=2.0001 iguais=0.51137079 esperado=0.51136250 (z=1.258, SE binomial 6.59e-06; aproximado: pares da mesma cadeia nao sao independentes)
+[out_poder_5.txt] FIM_F K2_0.050000 M=2000 cpu_s=271.8 wall_s=303.5
+[out_poder_5.txt] G3 K2_0.100000 M=2000 THR=900719925474099 frac_mais=0.49999622 esperado=0.50000000 (z=-0.574, SE binomial 6.59e-06) S1final_media=-1.303924e+05
+[out_poder_5.txt] G4 K2_0.100000 pares_a_p!=0_consecutivos=5761026000 gap_medio_em_primos=2.0001 iguais=0.52355254 esperado=0.52354781 (z=0.718, SE binomial 6.59e-06; aproximado: pares da mesma cadeia nao sao independentes)
+[out_poder_5.txt] FIM_F K2_0.100000 M=2000 cpu_s=525.8 wall_s=561.8
+[out_poder_5.txt] G3 K2_0.300000 M=2000 THR=2702159776422297 frac_mais=0.49999034 esperado=0.50000000 (z=-1.467, SE binomial 6.59e-06) S1final_media=-1.650202e+05
+[out_poder_5.txt] G4 K2_0.300000 pares_a_p!=0_consecutivos=5761026000 gap_medio_em_primos=2.0001 iguais=0.58187565 esperado=0.58186650 (z=1.390, SE binomial 6.59e-06; aproximado: pares da mesma cadeia nao sao independentes)
+[out_poder_5.txt] FIM_F K2_0.300000 M=2000 cpu_s=762.0 wall_s=801.7
+[out_poder_5.txt] G3 K2_0.600000 M=2000 THR=5404319552844595 frac_mais=0.50001357 esperado=0.50000000 (z=2.061, SE binomial 6.59e-06) S1final_media=8.653988e+05
+[out_poder_5.txt] G4 K2_0.600000 pares_a_p!=0_consecutivos=5761026000 gap_medio_em_primos=2.0001 iguais=0.70805694 esperado=0.70805687 (z=0.011, SE binomial 6.59e-06; aproximado: pares da mesma cadeia nao sao independentes)
+[out_poder_5.txt] FIM_F K2_0.600000 M=2000 cpu_s=935.5 wall_s=984.7
+[out_poder_5.txt] Tempo total: cpu_s=935.5 wall_s=984.7
+G2 escala 10^7 theta_S1 v2 medido 1.0059 esperado(T-248) 1.0059 OK
+G2 escala 10^7 theta_psiE v2 medido 1.0519 esperado(T-248) 1.0519 OK
+G2 escala 10^7 theta_S3 v2 medido 0.4540 esperado(T-248) 0.4540 OK
+G2 escala 10^7 R2_psiE v2 medido 0.7288 esperado 0.7288 OK
+G2 escala 10^8 theta_S1 v2 medido 0.9384 esperado(T-248) 0.9384 OK
+G2 escala 10^8 theta_psiE v2 medido 1.0032 esperado(T-248) 1.0032 OK
+G2 escala 10^8 theta_S3 v2 medido 0.3623 esperado(T-248) 0.3623 OK
+G2 escala 10^8 R2_psiE v2 medido 0.8301 esperado 0.8301 OK
+G2 RESULTADO (5 copias de seed 0, uma por processo): controle positivo reproduz os seis theta e os dois R2 de T-248 em todas
+U_0 10^7: replicas 2000, validas 2000
+G5 U_0 10^7 theta_S1: p2,5 0.6701 mediana 0.9651 p97,5 1.2696 | T-256 FIX: 0.6701 0.9651 1.2696 OK
+G5 U_0 10^7 theta_psiE: p2,5 0.7608 mediana 1.0480 p97,5 1.3374 | T-256 FIX: 0.7608 1.0480 1.3374 OK
+G5 U_0 10^7 theta_S3: p2,5 0.0889 mediana 0.4663 p97,5 0.8129 | T-256 FIX: 0.0889 0.4663 0.8129 OK
+U_0 10^8: replicas 2000, validas 2000
+G5 U_0 10^8 theta_S1: p2,5 0.7747 mediana 0.9615 p97,5 1.1681 | T-256 FIX: 0.7747 0.9615 1.1681 OK
+G5 U_0 10^8 theta_psiE: p2,5 0.8486 mediana 1.0379 p97,5 1.2390 | T-256 FIX: 0.8486 1.0379 1.2390 OK
+G5 U_0 10^8 theta_S3: p2,5 0.2099 mediana 0.4671 p97,5 0.7094 | T-256 FIX: 0.2099 0.4671 0.7094 OK
+G5 RESULTADO: U_0 (bit = u&1, kind U) reproduz o nulo FIX de T-256 (p2,5, mediana, p97,5) a 4 casas nas 6 celulas
+G6 C_0.000200 escala 10^7: replicas com theta ou n diferente de U_0: 0 de 2000
+G6 C_0.000500 escala 10^7: replicas com theta ou n diferente de U_0: 0 de 2000
+G6 C_0.001000 escala 10^7: replicas com theta ou n diferente de U_0: 0 de 2000
+G6 C_0.002000 escala 10^7: replicas com theta ou n diferente de U_0: 0 de 2000
+G6 C_0.005000 escala 10^7: replicas com theta ou n diferente de U_0: 0 de 2000
+G6 C_0.010000 escala 10^7: replicas com theta ou n diferente de U_0: 0 de 2000
+G6 C_0.020000 escala 10^7: replicas com theta ou n diferente de U_0: 0 de 2000
+G6 C_0.050000 escala 10^7: replicas com theta ou n diferente de U_0: 0 de 2000
+G6 C_0.100000 escala 10^7: replicas com theta ou n diferente de U_0: 0 de 2000
+G6 RESULTADO: em todas as familias C os theta de 10^7 coincidem com U_0 semente a semente (o vies nao vaza para p<=10^7)
+GRUPO C: vies concentrado em p>10^7 (parametro f); familias C_0.000200 C_0.000500 C_0.001000 C_0.002000 C_0.005000 C_0.010000 C_0.020000 C_0.050000 C_0.100000
+PODER C 10^7 theta_S1 (limiar U_0: [0.6701 ; 1.2696]): v | M | invalidas | fora_total | fora_acima | fora_abaixo | fracao [Wilson 95%] | mediana theta
+  C v=0 | 2000 | 0 | 100 | 50 | 50 | 0.0500 [0.0413;0.0604] | 0.9651
+  C v=0.0002 | 2000 | 0 | 100 | 50 | 50 | 0.0500 [0.0413;0.0604] | 0.9651
+  C v=0.0005 | 2000 | 0 | 100 | 50 | 50 | 0.0500 [0.0413;0.0604] | 0.9651
+  C v=0.001 | 2000 | 0 | 100 | 50 | 50 | 0.0500 [0.0413;0.0604] | 0.9651
+  C v=0.002 | 2000 | 0 | 100 | 50 | 50 | 0.0500 [0.0413;0.0604] | 0.9651
+  C v=0.005 | 2000 | 0 | 100 | 50 | 50 | 0.0500 [0.0413;0.0604] | 0.9651
+  C v=0.01 | 2000 | 0 | 100 | 50 | 50 | 0.0500 [0.0413;0.0604] | 0.9651
+  C v=0.02 | 2000 | 0 | 100 | 50 | 50 | 0.0500 [0.0413;0.0604] | 0.9651
+  C v=0.05 | 2000 | 0 | 100 | 50 | 50 | 0.0500 [0.0413;0.0604] | 0.9651
+  C v=0.1 | 2000 | 0 | 100 | 50 | 50 | 0.0500 [0.0413;0.0604] | 0.9651
+PODER C 10^7 theta_psiE (limiar U_0: [0.7608 ; 1.3374]): v | M | invalidas | fora_total | fora_acima | fora_abaixo | fracao [Wilson 95%] | mediana theta
+  C v=0 | 2000 | 0 | 100 | 50 | 50 | 0.0500 [0.0413;0.0604] | 1.0480
+  C v=0.0002 | 2000 | 0 | 100 | 50 | 50 | 0.0500 [0.0413;0.0604] | 1.0480
+  C v=0.0005 | 2000 | 0 | 100 | 50 | 50 | 0.0500 [0.0413;0.0604] | 1.0480
+  C v=0.001 | 2000 | 0 | 100 | 50 | 50 | 0.0500 [0.0413;0.0604] | 1.0480
+  C v=0.002 | 2000 | 0 | 100 | 50 | 50 | 0.0500 [0.0413;0.0604] | 1.0480
+  C v=0.005 | 2000 | 0 | 100 | 50 | 50 | 0.0500 [0.0413;0.0604] | 1.0480
+  C v=0.01 | 2000 | 0 | 100 | 50 | 50 | 0.0500 [0.0413;0.0604] | 1.0480
+  C v=0.02 | 2000 | 0 | 100 | 50 | 50 | 0.0500 [0.0413;0.0604] | 1.0480
+  C v=0.05 | 2000 | 0 | 100 | 50 | 50 | 0.0500 [0.0413;0.0604] | 1.0480
+  C v=0.1 | 2000 | 0 | 100 | 50 | 50 | 0.0500 [0.0413;0.0604] | 1.0480
+PODER C 10^7 theta_S3 (limiar U_0: [0.0889 ; 0.8129]): v | M | invalidas | fora_total | fora_acima | fora_abaixo | fracao [Wilson 95%] | mediana theta
+  C v=0 | 2000 | 0 | 100 | 50 | 50 | 0.0500 [0.0413;0.0604] | 0.4663
+  C v=0.0002 | 2000 | 0 | 100 | 50 | 50 | 0.0500 [0.0413;0.0604] | 0.4663
+  C v=0.0005 | 2000 | 0 | 100 | 50 | 50 | 0.0500 [0.0413;0.0604] | 0.4663
+  C v=0.001 | 2000 | 0 | 100 | 50 | 50 | 0.0500 [0.0413;0.0604] | 0.4663
+  C v=0.002 | 2000 | 0 | 100 | 50 | 50 | 0.0500 [0.0413;0.0604] | 0.4663
+  C v=0.005 | 2000 | 0 | 100 | 50 | 50 | 0.0500 [0.0413;0.0604] | 0.4663
+  C v=0.01 | 2000 | 0 | 100 | 50 | 50 | 0.0500 [0.0413;0.0604] | 0.4663
+  C v=0.02 | 2000 | 0 | 100 | 50 | 50 | 0.0500 [0.0413;0.0604] | 0.4663
+  C v=0.05 | 2000 | 0 | 100 | 50 | 50 | 0.0500 [0.0413;0.0604] | 0.4663
+  C v=0.1 | 2000 | 0 | 100 | 50 | 50 | 0.0500 [0.0413;0.0604] | 0.4663
+PODER C 10^8 theta_S1 (limiar U_0: [0.7747 ; 1.1681]): v | M | invalidas | fora_total | fora_acima | fora_abaixo | fracao [Wilson 95%] | mediana theta
+  C v=0 | 2000 | 0 | 100 | 50 | 50 | 0.0500 [0.0413;0.0604] | 0.9615
+  C v=0.0002 | 2000 | 0 | 116 | 53 | 63 | 0.0580 [0.0486;0.0691] | 0.9662
+  C v=0.0005 | 2000 | 0 | 131 | 66 | 65 | 0.0655 [0.0555;0.0772] | 0.9812
+  C v=0.001 | 2000 | 0 | 174 | 135 | 39 | 0.0870 [0.0754;0.1002] | 1.0153
+  C v=0.002 | 2000 | 0 | 392 | 390 | 2 | 0.1960 [0.1792;0.2140] | 1.0900
+  C v=0.005 | 2000 | 0 | 1343 | 1343 | 0 | 0.6715 [0.6506;0.6917] | 1.2021
+  C v=0.01 | 2000 | 0 | 1861 | 1861 | 0 | 0.9305 [0.9185;0.9408] | 1.2836
+  C v=0.02 | 2000 | 0 | 1994 | 1994 | 0 | 0.9970 [0.9935;0.9986] | 1.3606
+  C v=0.05 | 2000 | 0 | 2000 | 2000 | 0 | 1.0000 [0.9981;1.0000] | 1.4625
+  C v=0.1 | 2000 | 0 | 2000 | 2000 | 0 | 1.0000 [0.9981;1.0000] | 1.5398
+PODER C 10^8 theta_psiE (limiar U_0: [0.8486 ; 1.2390]): v | M | invalidas | fora_total | fora_acima | fora_abaixo | fracao [Wilson 95%] | mediana theta
+  C v=0 | 2000 | 0 | 100 | 50 | 50 | 0.0500 [0.0413;0.0604] | 1.0379
+  C v=0.0002 | 2000 | 0 | 101 | 54 | 47 | 0.0505 [0.0417;0.0610] | 1.0438
+  C v=0.0005 | 2000 | 0 | 129 | 70 | 59 | 0.0645 [0.0545;0.0761] | 1.0577
+  C v=0.001 | 2000 | 0 | 163 | 134 | 29 | 0.0815 [0.0703;0.0943] | 1.0903
+  C v=0.002 | 2000 | 0 | 416 | 414 | 2 | 0.2080 [0.1908;0.2263] | 1.1656
+  C v=0.005 | 2000 | 0 | 1403 | 1403 | 0 | 0.7015 [0.6811;0.7212] | 1.2800
+  C v=0.01 | 2000 | 0 | 1885 | 1885 | 0 | 0.9425 [0.9314;0.9519] | 1.3607
+  C v=0.02 | 2000 | 0 | 1995 | 1995 | 0 | 0.9975 [0.9942;0.9989] | 1.4374
+  C v=0.05 | 2000 | 0 | 2000 | 2000 | 0 | 1.0000 [0.9981;1.0000] | 1.5393
+  C v=0.1 | 2000 | 0 | 2000 | 2000 | 0 | 1.0000 [0.9981;1.0000] | 1.6155
+PODER C 10^8 theta_S3 (limiar U_0: [0.2099 ; 0.7094]): v | M | invalidas | fora_total | fora_acima | fora_abaixo | fracao [Wilson 95%] | mediana theta
+  C v=0 | 2000 | 0 | 100 | 50 | 50 | 0.0500 [0.0413;0.0604] | 0.4671
+  C v=0.0002 | 2000 | 0 | 103 | 51 | 52 | 0.0515 [0.0426;0.0621] | 0.4696
+  C v=0.0005 | 2000 | 0 | 109 | 63 | 46 | 0.0545 [0.0454;0.0653] | 0.4793
+  C v=0.001 | 2000 | 0 | 125 | 95 | 30 | 0.0625 [0.0527;0.0740] | 0.5084
+  C v=0.002 | 2000 | 0 | 246 | 242 | 4 | 0.1230 [0.1093;0.1381] | 0.5799
+  C v=0.005 | 2000 | 0 | 875 | 875 | 0 | 0.4375 [0.4159;0.4593] | 0.6953
+  C v=0.01 | 2000 | 0 | 1455 | 1455 | 0 | 0.7275 [0.7076;0.7466] | 0.7779
+  C v=0.02 | 2000 | 0 | 1841 | 1841 | 0 | 0.9205 [0.9078;0.9316] | 0.8556
+  C v=0.05 | 2000 | 0 | 1988 | 1988 | 0 | 0.9940 [0.9895;0.9966] | 0.9573
+  C v=0.1 | 2000 | 0 | 2000 | 2000 | 0 | 1.0000 [0.9981;1.0000] | 1.0341
+V MINIMO PARA 80% C (menor v tal que ele e todos os v maiores da grade tem fracao >= 0,80; null = nenhum):
+  C 10^7 theta_S1: v_min=null; limite inferior de Wilson >=0,80 a partir de v=null; maior v da grade 0.1 tem fracao 0.0500
+  C 10^7 theta_psiE: v_min=null; limite inferior de Wilson >=0,80 a partir de v=null; maior v da grade 0.1 tem fracao 0.0500
+  C 10^7 theta_S3: v_min=null; limite inferior de Wilson >=0,80 a partir de v=null; maior v da grade 0.1 tem fracao 0.0500
+  C 10^8 theta_S1: v_min=0.01 (fracao em v=0.005: 0.6715); limite inferior de Wilson >=0,80 a partir de v=0.01; maior v da grade 0.1 tem fracao 1.0000
+  C 10^8 theta_psiE: v_min=0.01 (fracao em v=0.005: 0.7015); limite inferior de Wilson >=0,80 a partir de v=0.01; maior v da grade 0.1 tem fracao 1.0000
+  C 10^8 theta_S3: v_min=0.02 (fracao em v=0.01: 0.7275); limite inferior de Wilson >=0,80 a partir de v=0.02; maior v da grade 0.1 tem fracao 1.0000
+GRUPO K1: cadeia em primos consecutivos de a_p!=0 (parametro rho); familias K1_0.010000 K1_0.050000 K1_0.100000 K1_0.300000 K1_0.600000
+PODER K1 10^7 theta_S1 (limiar U_0: [0.6701 ; 1.2696]): v | M | invalidas | fora_total | fora_acima | fora_abaixo | fracao [Wilson 95%] | mediana theta
+  K1 v=0 | 2000 | 0 | 100 | 50 | 50 | 0.0500 [0.0413;0.0604] | 0.9651
+  K1 v=0.01 | 2000 | 0 | 92 | 42 | 50 | 0.0460 [0.0377;0.0561] | 0.9665
+  K1 v=0.05 | 2000 | 0 | 96 | 41 | 55 | 0.0480 [0.0395;0.0583] | 0.9627
+  K1 v=0.1 | 2000 | 0 | 112 | 49 | 63 | 0.0560 [0.0467;0.0670] | 0.9689
+  K1 v=0.3 | 2000 | 0 | 95 | 43 | 52 | 0.0475 [0.0390;0.0577] | 0.9658
+  K1 v=0.6 | 2000 | 0 | 108 | 48 | 60 | 0.0540 [0.0449;0.0648] | 0.9542
+PODER K1 10^7 theta_psiE (limiar U_0: [0.7608 ; 1.3374]): v | M | invalidas | fora_total | fora_acima | fora_abaixo | fracao [Wilson 95%] | mediana theta
+  K1 v=0 | 2000 | 0 | 100 | 50 | 50 | 0.0500 [0.0413;0.0604] | 1.0480
+  K1 v=0.01 | 2000 | 0 | 91 | 42 | 49 | 0.0455 [0.0372;0.0555] | 1.0498
+  K1 v=0.05 | 2000 | 0 | 117 | 60 | 57 | 0.0585 [0.0490;0.0697] | 1.0442
+  K1 v=0.1 | 2000 | 0 | 114 | 55 | 59 | 0.0570 [0.0477;0.0680] | 1.0489
+  K1 v=0.3 | 2000 | 0 | 110 | 52 | 58 | 0.0550 [0.0458;0.0659] | 1.0490
+  K1 v=0.6 | 2000 | 0 | 115 | 56 | 59 | 0.0575 [0.0481;0.0686] | 1.0343
+PODER K1 10^7 theta_S3 (limiar U_0: [0.0889 ; 0.8129]): v | M | invalidas | fora_total | fora_acima | fora_abaixo | fracao [Wilson 95%] | mediana theta
+  K1 v=0 | 2000 | 0 | 100 | 50 | 50 | 0.0500 [0.0413;0.0604] | 0.4663
+  K1 v=0.01 | 2000 | 0 | 95 | 46 | 49 | 0.0475 [0.0390;0.0577] | 0.4628
+  K1 v=0.05 | 2000 | 0 | 96 | 42 | 54 | 0.0480 [0.0395;0.0583] | 0.4636
+  K1 v=0.1 | 2000 | 0 | 104 | 53 | 51 | 0.0520 [0.0431;0.0626] | 0.4647
+  K1 v=0.3 | 2000 | 0 | 93 | 56 | 37 | 0.0465 [0.0381;0.0566] | 0.4653
+  K1 v=0.6 | 2000 | 0 | 103 | 56 | 47 | 0.0515 [0.0426;0.0621] | 0.4566
+PODER K1 10^8 theta_S1 (limiar U_0: [0.7747 ; 1.1681]): v | M | invalidas | fora_total | fora_acima | fora_abaixo | fracao [Wilson 95%] | mediana theta
+  K1 v=0 | 2000 | 0 | 100 | 50 | 50 | 0.0500 [0.0413;0.0604] | 0.9615
+  K1 v=0.01 | 2000 | 0 | 116 | 49 | 67 | 0.0580 [0.0486;0.0691] | 0.9623
+  K1 v=0.05 | 2000 | 0 | 120 | 49 | 71 | 0.0600 [0.0504;0.0713] | 0.9661
+  K1 v=0.1 | 2000 | 0 | 122 | 61 | 61 | 0.0610 [0.0513;0.0724] | 0.9679
+  K1 v=0.3 | 2000 | 0 | 120 | 46 | 74 | 0.0600 [0.0504;0.0713] | 0.9663
+  K1 v=0.6 | 2000 | 0 | 134 | 61 | 73 | 0.0670 [0.0569;0.0788] | 0.9626
+PODER K1 10^8 theta_psiE (limiar U_0: [0.8486 ; 1.2390]): v | M | invalidas | fora_total | fora_acima | fora_abaixo | fracao [Wilson 95%] | mediana theta
+  K1 v=0 | 2000 | 0 | 100 | 50 | 50 | 0.0500 [0.0413;0.0604] | 1.0379
+  K1 v=0.01 | 2000 | 0 | 107 | 49 | 58 | 0.0535 [0.0445;0.0642] | 1.0384
+  K1 v=0.05 | 2000 | 0 | 116 | 52 | 64 | 0.0580 [0.0486;0.0691] | 1.0422
+  K1 v=0.1 | 2000 | 0 | 118 | 62 | 56 | 0.0590 [0.0495;0.0702] | 1.0412
+  K1 v=0.3 | 2000 | 0 | 107 | 50 | 57 | 0.0535 [0.0445;0.0642] | 1.0455
+  K1 v=0.6 | 2000 | 0 | 118 | 53 | 65 | 0.0590 [0.0495;0.0702] | 1.0381
+PODER K1 10^8 theta_S3 (limiar U_0: [0.2099 ; 0.7094]): v | M | invalidas | fora_total | fora_acima | fora_abaixo | fracao [Wilson 95%] | mediana theta
+  K1 v=0 | 2000 | 0 | 100 | 50 | 50 | 0.0500 [0.0413;0.0604] | 0.4671
+  K1 v=0.01 | 2000 | 0 | 101 | 52 | 49 | 0.0505 [0.0417;0.0610] | 0.4650
+  K1 v=0.05 | 2000 | 0 | 107 | 52 | 55 | 0.0535 [0.0445;0.0642] | 0.4691
+  K1 v=0.1 | 2000 | 0 | 100 | 60 | 40 | 0.0500 [0.0413;0.0604] | 0.4703
+  K1 v=0.3 | 2000 | 0 | 104 | 48 | 56 | 0.0520 [0.0431;0.0626] | 0.4692
+  K1 v=0.6 | 2000 | 0 | 108 | 60 | 48 | 0.0540 [0.0449;0.0648] | 0.4596
+V MINIMO PARA 80% K1 (menor v tal que ele e todos os v maiores da grade tem fracao >= 0,80; null = nenhum):
+  K1 10^7 theta_S1: v_min=null; limite inferior de Wilson >=0,80 a partir de v=null; maior v da grade 0.6 tem fracao 0.0540
+  K1 10^7 theta_psiE: v_min=null; limite inferior de Wilson >=0,80 a partir de v=null; maior v da grade 0.6 tem fracao 0.0575
+  K1 10^7 theta_S3: v_min=null; limite inferior de Wilson >=0,80 a partir de v=null; maior v da grade 0.6 tem fracao 0.0515
+  K1 10^8 theta_S1: v_min=null; limite inferior de Wilson >=0,80 a partir de v=null; maior v da grade 0.6 tem fracao 0.0670
+  K1 10^8 theta_psiE: v_min=null; limite inferior de Wilson >=0,80 a partir de v=null; maior v da grade 0.6 tem fracao 0.0590
+  K1 10^8 theta_S3: v_min=null; limite inferior de Wilson >=0,80 a partir de v=null; maior v da grade 0.6 tem fracao 0.0540
+GRUPO K2: cadeia em todos os primos>=5 (parametro rho); familias K2_0.010000 K2_0.050000 K2_0.100000 K2_0.300000 K2_0.600000
+PODER K2 10^7 theta_S1 (limiar U_0: [0.6701 ; 1.2696]): v | M | invalidas | fora_total | fora_acima | fora_abaixo | fracao [Wilson 95%] | mediana theta
+  K2 v=0 | 2000 | 0 | 100 | 50 | 50 | 0.0500 [0.0413;0.0604] | 0.9651
+  K2 v=0.01 | 2000 | 0 | 104 | 44 | 60 | 0.0520 [0.0431;0.0626] | 0.9653
+  K2 v=0.05 | 2000 | 0 | 118 | 60 | 58 | 0.0590 [0.0495;0.0702] | 0.9698
+  K2 v=0.1 | 2000 | 0 | 113 | 55 | 58 | 0.0565 [0.0472;0.0675] | 0.9680
+  K2 v=0.3 | 2000 | 0 | 112 | 47 | 65 | 0.0560 [0.0467;0.0670] | 0.9645
+  K2 v=0.6 | 2000 | 0 | 100 | 34 | 66 | 0.0500 [0.0413;0.0604] | 0.9604
+PODER K2 10^7 theta_psiE (limiar U_0: [0.7608 ; 1.3374]): v | M | invalidas | fora_total | fora_acima | fora_abaixo | fracao [Wilson 95%] | mediana theta
+  K2 v=0 | 2000 | 0 | 100 | 50 | 50 | 0.0500 [0.0413;0.0604] | 1.0480
+  K2 v=0.01 | 2000 | 0 | 113 | 55 | 58 | 0.0565 [0.0472;0.0675] | 1.0476
+  K2 v=0.05 | 2000 | 0 | 129 | 64 | 65 | 0.0645 [0.0545;0.0761] | 1.0518
+  K2 v=0.1 | 2000 | 0 | 121 | 58 | 63 | 0.0605 [0.0509;0.0718] | 1.0515
+  K2 v=0.3 | 2000 | 0 | 119 | 54 | 65 | 0.0595 [0.0500;0.0707] | 1.0521
+  K2 v=0.6 | 2000 | 0 | 111 | 40 | 71 | 0.0555 [0.0463;0.0664] | 1.0428
+PODER K2 10^7 theta_S3 (limiar U_0: [0.0889 ; 0.8129]): v | M | invalidas | fora_total | fora_acima | fora_abaixo | fracao [Wilson 95%] | mediana theta
+  K2 v=0 | 2000 | 0 | 100 | 50 | 50 | 0.0500 [0.0413;0.0604] | 0.4663
+  K2 v=0.01 | 2000 | 0 | 93 | 47 | 46 | 0.0465 [0.0381;0.0566] | 0.4630
+  K2 v=0.05 | 2000 | 0 | 100 | 51 | 49 | 0.0500 [0.0413;0.0604] | 0.4647
+  K2 v=0.1 | 2000 | 0 | 104 | 54 | 50 | 0.0520 [0.0431;0.0626] | 0.4661
+  K2 v=0.3 | 2000 | 0 | 106 | 50 | 56 | 0.0530 [0.0440;0.0637] | 0.4670
+  K2 v=0.6 | 2000 | 0 | 94 | 43 | 51 | 0.0470 [0.0386;0.0572] | 0.4541
+PODER K2 10^8 theta_S1 (limiar U_0: [0.7747 ; 1.1681]): v | M | invalidas | fora_total | fora_acima | fora_abaixo | fracao [Wilson 95%] | mediana theta
+  K2 v=0 | 2000 | 0 | 100 | 50 | 50 | 0.0500 [0.0413;0.0604] | 0.9615
+  K2 v=0.01 | 2000 | 0 | 123 | 52 | 71 | 0.0615 [0.0518;0.0729] | 0.9624
+  K2 v=0.05 | 2000 | 0 | 120 | 43 | 77 | 0.0600 [0.0504;0.0713] | 0.9657
+  K2 v=0.1 | 2000 | 0 | 124 | 58 | 66 | 0.0620 [0.0522;0.0734] | 0.9677
+  K2 v=0.3 | 2000 | 0 | 141 | 57 | 84 | 0.0705 [0.0601;0.0826] | 0.9683
+  K2 v=0.6 | 2000 | 0 | 108 | 44 | 64 | 0.0540 [0.0449;0.0648] | 0.9627
+PODER K2 10^8 theta_psiE (limiar U_0: [0.8486 ; 1.2390]): v | M | invalidas | fora_total | fora_acima | fora_abaixo | fracao [Wilson 95%] | mediana theta
+  K2 v=0 | 2000 | 0 | 100 | 50 | 50 | 0.0500 [0.0413;0.0604] | 1.0379
+  K2 v=0.01 | 2000 | 0 | 119 | 53 | 66 | 0.0595 [0.0500;0.0707] | 1.0377
+  K2 v=0.05 | 2000 | 0 | 110 | 48 | 62 | 0.0550 [0.0458;0.0659] | 1.0409
+  K2 v=0.1 | 2000 | 0 | 118 | 55 | 63 | 0.0590 [0.0495;0.0702] | 1.0432
+  K2 v=0.3 | 2000 | 0 | 123 | 58 | 65 | 0.0615 [0.0518;0.0729] | 1.0442
+  K2 v=0.6 | 2000 | 0 | 104 | 44 | 60 | 0.0520 [0.0431;0.0626] | 1.0372
+PODER K2 10^8 theta_S3 (limiar U_0: [0.2099 ; 0.7094]): v | M | invalidas | fora_total | fora_acima | fora_abaixo | fracao [Wilson 95%] | mediana theta
+  K2 v=0 | 2000 | 0 | 100 | 50 | 50 | 0.0500 [0.0413;0.0604] | 0.4671
+  K2 v=0.01 | 2000 | 0 | 101 | 50 | 51 | 0.0505 [0.0417;0.0610] | 0.4695
+  K2 v=0.05 | 2000 | 0 | 109 | 58 | 51 | 0.0545 [0.0454;0.0653] | 0.4662
+  K2 v=0.1 | 2000 | 0 | 111 | 61 | 50 | 0.0555 [0.0463;0.0664] | 0.4641
+  K2 v=0.3 | 2000 | 0 | 103 | 52 | 51 | 0.0515 [0.0426;0.0621] | 0.4605
+  K2 v=0.6 | 2000 | 0 | 101 | 44 | 57 | 0.0505 [0.0417;0.0610] | 0.4578
+V MINIMO PARA 80% K2 (menor v tal que ele e todos os v maiores da grade tem fracao >= 0,80; null = nenhum):
+  K2 10^7 theta_S1: v_min=null; limite inferior de Wilson >=0,80 a partir de v=null; maior v da grade 0.6 tem fracao 0.0500
+  K2 10^7 theta_psiE: v_min=null; limite inferior de Wilson >=0,80 a partir de v=null; maior v da grade 0.6 tem fracao 0.0555
+  K2 10^7 theta_S3: v_min=null; limite inferior de Wilson >=0,80 a partir de v=null; maior v da grade 0.6 tem fracao 0.0470
+  K2 10^8 theta_S1: v_min=null; limite inferior de Wilson >=0,80 a partir de v=null; maior v da grade 0.6 tem fracao 0.0540
+  K2 10^8 theta_psiE: v_min=null; limite inferior de Wilson >=0,80 a partir de v=null; maior v da grade 0.6 tem fracao 0.0520
+  K2 10^8 theta_S3: v_min=null; limite inferior de Wilson >=0,80 a partir de v=null; maior v da grade 0.6 tem fracao 0.0505
+CRITERIO DE MORTE (C, theta_psiE 10^8, M=2000 por f): f_min = 0.01 => NAO dispara (f_min <= 0.05)

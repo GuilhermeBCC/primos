@@ -1,0 +1,165 @@
+GT pi(10^7)=664579 pi(10^8)=5761455 ; (tabelado 664579 e 5761455) ; primos>=5: 5761453 ; a_p lidos: 5761453
+G1 a_p!=0: 2393872 ; p=2mod3 com a_p!=0: 0 ; violacoes Hasse: 0 ; violacoes 4p-a^2=3b^2: 0 ; zeros em p=1mod3: 486645 ; primeiros: 7 67 157 241 283 307 439 457 577 619 787 907 937 1051 1093 1231 1237 1249 1279 1381
+G1b pos=1440485 neg=953387 zero=3367581 primos_1mod3=2880517 (a_p do ORIGINAL; sem oraculo de sinal)
+sum_a2=2.245450e+14 (sum a_p^2 sobre primos>=5)
+G1c P_cnt=pos/(pos+neg)=0.601738522 P_ponderado=(1+sum_a/sum_abs)/2=0.624087908 sum_abs=1.918305e+10 sum_a=4.760770e+09
+SNAPS total=40 ate_1e7=31 ultimo_X_1e7=9.006013e+06 ultimo_X_1e8=9.000601e+07
+S1_FINAL_REAL 4760770089.0
+G3 Pcnt n=2000 P=0.601738522 S1final media=3.903439e+09 esperada=3.903311e+09 z_media=0.389 var_amostral=2.098456e+14 var_esperada=2.152482e+14 razao_var=0.974901
+FIM_FAMILIA Pcnt n=2000 cpu_s=19.9 wall_s=21.8
+G3 P0.5 n=2000 P=0.500000000 S1final media=-2.118087e+05 esperada=0.000000e+00 z_media=-0.632 var_amostral=2.167796e+14 var_esperada=2.245450e+14 razao_var=0.965417
+FIM_FAMILIA P0.5 n=2000 cpu_s=38.5 wall_s=42.0
+G3 P0.5005 n=2000 P=0.500500000 S1final media=1.895488e+07 esperada=1.918305e+07 z_media=-0.681 var_amostral=2.173858e+14 var_esperada=2.245448e+14 razao_var=0.968117
+FIM_FAMILIA P0.5005 n=2000 cpu_s=59.1 wall_s=64.8
+G3 P0.501 n=2000 P=0.501000000 S1final media=3.814118e+07 esperada=3.836611e+07 z_media=-0.671 var_amostral=2.178870e+14 var_esperada=2.245441e+14 razao_var=0.970353
+FIM_FAMILIA P0.501 n=2000 cpu_s=76.2 wall_s=82.8
+G3 P0.502 n=2000 P=0.502000000 S1final media=7.653413e+07 esperada=7.673222e+07 z_media=-0.591 var_amostral=2.173304e+14 var_esperada=2.245414e+14 razao_var=0.967886
+FIM_FAMILIA P0.502 n=2000 cpu_s=95.2 wall_s=104.0
+G3 P0.505 n=2000 P=0.505000000 S1final media=1.916327e+08 esperada=1.918305e+08 z_media=-0.590 var_amostral=2.171045e+14 var_esperada=2.245226e+14 razao_var=0.966961
+FIM_FAMILIA P0.505 n=2000 cpu_s=111.9 wall_s=121.4
+G3 P0.51 n=2000 P=0.510000000 S1final media=3.834344e+08 esperada=3.836611e+08 z_media=-0.677 var_amostral=2.173909e+14 var_esperada=2.244552e+14 razao_var=0.968527
+FIM_FAMILIA P0.51 n=2000 cpu_s=129.6 wall_s=140.1
+G3 P0.52 n=2000 P=0.520000000 S1final media=7.670528e+08 esperada=7.673222e+08 z_media=-0.805 var_amostral=2.140427e+14 var_esperada=2.241858e+14 razao_var=0.954756
+FIM_FAMILIA P0.52 n=2000 cpu_s=147.5 wall_s=159.0
+G3 P0.54 n=2000 P=0.540000000 S1final media=1.534470e+09 esperada=1.534644e+09 z_media=-0.522 var_amostral=2.112807e+14 var_esperada=2.231079e+14 razao_var=0.946989
+FIM_FAMILIA P0.54 n=2000 cpu_s=164.6 wall_s=176.7
+G3 P0.56 n=2000 P=0.560000000 S1final media=2.301810e+09 esperada=2.301966e+09 z_media=-0.472 var_amostral=2.129888e+14 var_esperada=2.213116e+14 razao_var=0.962393
+FIM_FAMILIA P0.56 n=2000 cpu_s=182.1 wall_s=195.0
+G3 P0.58 n=2000 P=0.580000000 S1final media=3.069199e+09 esperada=3.069289e+09 z_media=-0.272 var_amostral=2.145458e+14 var_esperada=2.187967e+14 razao_var=0.980571
+FIM_FAMILIA P0.58 n=2000 cpu_s=198.7 wall_s=211.9
+G3 P0.6 n=2000 P=0.600000000 S1final media=3.836729e+09 esperada=3.836611e+09 z_media=0.362 var_amostral=2.107428e+14 var_esperada=2.155632e+14 razao_var=0.977638
+FIM_FAMILIA P0.6 n=2000 cpu_s=216.9 wall_s=231.2
+Tempo total: cpu_s=216.9 wall_s=231.2
+G2 escala 10^7 theta_S1 orig medido 1.4180 esperado(T-248) 1.4180 OK
+G2 escala 10^7 theta_psiE orig medido 1.5025 esperado(T-248) 1.5025 OK
+G2 escala 10^7 theta_S3 orig medido 0.9113 esperado(T-248) 0.9113 OK
+G2 escala 10^7 R2_psiE orig medido 0.9997 esperado 0.9997 OK
+G2 escala 10^8 theta_S1 orig medido 1.4225 esperado(T-248) 1.4225 OK
+G2 escala 10^8 theta_psiE orig medido 1.5001 esperado(T-248) 1.5001 OK
+G2 escala 10^8 theta_S3 orig medido 0.9175 esperado(T-248) 0.9175 OK
+G2 escala 10^8 R2_psiE orig medido 0.9999 esperado 0.9999 OK
+G2 RESULTADO: controle positivo reproduz os seis theta e os dois R2 do ORIGINAL de T-248
+Pcnt 10^7: replicas 2000, validas 2000, invalidas 0
+Pcnt 10^7 theta_S1: orig=1.4180 | nulo media 1.4254 sd 0.0253 mediana 1.4236 p2,5 1.3810 [boot 1.3783;1.3832] p97,5 1.4811 [boot 1.4769;1.4851] min 1.3647 max 1.5568 | frac(theta_nulo<=orig) 0.4065 p_bilateral_emp 0.8130 z -0.293 | FORA[p2,5;p97,5]=false
+Pcnt 10^7 theta_psiE: orig=1.5025 | nulo media 1.5099 sd 0.0257 mediana 1.5079 p2,5 1.4654 [boot 1.4632;1.4679] p97,5 1.5668 [boot 1.5618;1.5691] min 1.4484 max 1.7293 | frac(theta_nulo<=orig) 0.4090 p_bilateral_emp 0.8180 z -0.287 | FORA[p2,5;p97,5]=false
+Pcnt 10^7 theta_S3: orig=0.9113 | nulo media 0.9229 sd 0.0274 mediana 0.9201 p2,5 0.8757 [boot 0.8737;0.8790] p97,5 0.9806 [boot 0.9776;0.9852] min 0.8537 max 1.0827 | frac(theta_nulo<=orig) 0.3575 p_bilateral_emp 0.7150 z -0.424 | FORA[p2,5;p97,5]=false
+Pcnt 10^8: replicas 2000, validas 2000, invalidas 0
+Pcnt 10^8 theta_S1: orig=1.4225 | nulo media 1.4282 sd 0.0159 mediana 1.4272 p2,5 1.4002 [boot 1.3987;1.4013] p97,5 1.4623 [boot 1.4601;1.4652] min 1.3876 max 1.5015 | frac(theta_nulo<=orig) 0.3720 p_bilateral_emp 0.7440 z -0.360 | FORA[p2,5;p97,5]=false
+Pcnt 10^8 theta_psiE: orig=1.5001 | nulo media 1.5058 sd 0.0161 mediana 1.5047 p2,5 1.4780 [boot 1.4766;1.4790] p97,5 1.5399 [boot 1.5376;1.5428] min 1.4652 max 1.6272 | frac(theta_nulo<=orig) 0.3740 p_bilateral_emp 0.7480 z -0.354 | FORA[p2,5;p97,5]=false
+Pcnt 10^8 theta_S3: orig=0.9175 | nulo media 0.9261 sd 0.0177 mediana 0.9246 p2,5 0.8955 [boot 0.8938;0.8975] p97,5 0.9641 [boot 0.9608;0.9655] min 0.8832 max 1.0174 | frac(theta_nulo<=orig) 0.3340 p_bilateral_emp 0.6680 z -0.487 | FORA[p2,5;p97,5]=false
+P0.5 10^7: replicas 2000, validas 2000, invalidas 0
+P0.5 10^7 theta_S1: orig=1.4180 | nulo media 0.9594 sd 0.1556 mediana 0.9587 p2,5 0.6637 [boot 0.6502;0.6751] p97,5 1.2689 [boot 1.2547;1.2948] min 0.4689 max 1.4871 | frac(theta_nulo<=orig) 0.9985 p_bilateral_emp 0.0030 z 2.948 | FORA[p2,5;p97,5]=true
+P0.5 10^7 theta_psiE: orig=1.5025 | nulo media 1.0425 sd 0.1516 mediana 1.0411 p2,5 0.7517 [boot 0.7373;0.7624] p97,5 1.3317 [boot 1.3183;1.3634] min 0.5816 max 1.5960 | frac(theta_nulo<=orig) 0.9985 p_bilateral_emp 0.0030 z 3.035 | FORA[p2,5;p97,5]=true
+P0.5 10^7 theta_S3: orig=0.9113 | nulo media 0.4558 sd 0.1926 mediana 0.4530 p2,5 0.0849 [boot 0.0703;0.1140] p97,5 0.8397 [boot 0.8082;0.8628] min -0.2363 max 1.0352 | frac(theta_nulo<=orig) 0.9905 p_bilateral_emp 0.0190 z 2.365 | FORA[p2,5;p97,5]=true
+P0.5 10^8: replicas 2000, validas 2000, invalidas 0
+P0.5 10^8 theta_S1: orig=1.4225 | nulo media 0.9607 sd 0.1072 mediana 0.9606 p2,5 0.7528 [boot 0.7361;0.7619] p97,5 1.1686 [boot 1.1544;1.1794] min 0.5584 max 1.3068 | frac(theta_nulo<=orig) 1.0000 p_bilateral_emp 0.0000 z 4.308 | FORA[p2,5;p97,5]=true
+P0.5 10^8 theta_psiE: orig=1.5001 | nulo media 1.0371 sd 0.1046 mediana 1.0344 p2,5 0.8336 [boot 0.8220;0.8443] p97,5 1.2360 [boot 1.2264;1.2453] min 0.5827 max 1.3743 | frac(theta_nulo<=orig) 1.0000 p_bilateral_emp 0.0000 z 4.426 | FORA[p2,5;p97,5]=true
+P0.5 10^8 theta_S3: orig=0.9175 | nulo media 0.4565 sd 0.1336 mediana 0.4566 p2,5 0.1984 [boot 0.1783;0.2118] p97,5 0.7177 [boot 0.7033;0.7274] min 0.0154 max 0.9756 | frac(theta_nulo<=orig) 0.9990 p_bilateral_emp 0.0020 z 3.451 | FORA[p2,5;p97,5]=true
+P0.5005 10^7: replicas 2000, validas 2000, invalidas 0
+P0.5005 10^7 theta_S1: orig=1.4180 | nulo media 0.9709 sd 0.1581 mediana 0.9710 p2,5 0.6680 [boot 0.6565;0.6848] p97,5 1.2828 [boot 1.2621;1.3046] min 0.4851 max 1.5154 | frac(theta_nulo<=orig) 0.9965 p_bilateral_emp 0.0070 z 2.827 | FORA[p2,5;p97,5]=true
+P0.5005 10^7 theta_psiE: orig=1.5025 | nulo media 1.0544 sd 0.1542 mediana 1.0501 p2,5 0.7611 [boot 0.7457;0.7748] p97,5 1.3463 [boot 1.3381;1.3660] min 0.5994 max 1.6247 | frac(theta_nulo<=orig) 0.9980 p_bilateral_emp 0.0040 z 2.906 | FORA[p2,5;p97,5]=true
+P0.5005 10^7 theta_S3: orig=0.9113 | nulo media 0.4684 sd 0.1921 mediana 0.4682 p2,5 0.0901 [boot 0.0769;0.1109] p97,5 0.8467 [boot 0.8275;0.8658] min -0.0916 max 1.0405 | frac(theta_nulo<=orig) 0.9895 p_bilateral_emp 0.0210 z 2.306 | FORA[p2,5;p97,5]=true
+P0.5005 10^8: replicas 2000, validas 2000, invalidas 0
+P0.5005 10^8 theta_S1: orig=1.4225 | nulo media 1.0128 sd 0.1111 mediana 1.0138 p2,5 0.7936 [boot 0.7752;0.8051] p97,5 1.2293 [boot 1.2100;1.2363] min 0.6606 max 1.3496 | frac(theta_nulo<=orig) 1.0000 p_bilateral_emp 0.0000 z 3.690 | FORA[p2,5;p97,5]=true
+P0.5005 10^8 theta_psiE: orig=1.5001 | nulo media 1.0881 sd 0.1086 mediana 1.0920 p2,5 0.8697 [boot 0.8591;0.8878] p97,5 1.2962 [boot 1.2837;1.3064] min 0.7522 max 1.4314 | frac(theta_nulo<=orig) 1.0000 p_bilateral_emp 0.0000 z 3.794 | FORA[p2,5;p97,5]=true
+P0.5005 10^8 theta_S3: orig=0.9175 | nulo media 0.5160 sd 0.1361 mediana 0.5189 p2,5 0.2410 [boot 0.2305;0.2542] p97,5 0.7685 [boot 0.7552;0.7854] min 0.0549 max 0.9380 | frac(theta_nulo<=orig) 0.9990 p_bilateral_emp 0.0020 z 2.951 | FORA[p2,5;p97,5]=true
+P0.501 10^7: replicas 2000, validas 2000, invalidas 0
+P0.501 10^7 theta_S1: orig=1.4180 | nulo media 1.0007 sd 0.1634 mediana 1.0016 p2,5 0.6873 [boot 0.6719;0.7026] p97,5 1.3167 [boot 1.2975;1.3381] min 0.4789 max 1.5808 | frac(theta_nulo<=orig) 0.9940 p_bilateral_emp 0.0120 z 2.553 | FORA[p2,5;p97,5]=true
+P0.501 10^7 theta_psiE: orig=1.5025 | nulo media 1.0835 sd 0.1604 mediana 1.0832 p2,5 0.7765 [boot 0.7416;0.7923] p97,5 1.3872 [boot 1.3713;1.4074] min 0.5234 max 1.6314 | frac(theta_nulo<=orig) 0.9955 p_bilateral_emp 0.0090 z 2.612 | FORA[p2,5;p97,5]=true
+P0.501 10^7 theta_S3: orig=0.9113 | nulo media 0.5042 sd 0.1929 mediana 0.5072 p2,5 0.1267 [boot 0.1032;0.1452] p97,5 0.8796 [boot 0.8641;0.9026] min -0.0609 max 1.0803 | frac(theta_nulo<=orig) 0.9840 p_bilateral_emp 0.0320 z 2.110 | FORA[p2,5;p97,5]=true
+P0.501 10^8: replicas 2000, validas 2000, invalidas 0
+P0.501 10^8 theta_S1: orig=1.4225 | nulo media 1.0974 sd 0.1035 mediana 1.1018 p2,5 0.8882 [boot 0.8762;0.9019] p97,5 1.2854 [boot 1.2785;1.2966] min 0.7127 max 1.4121 | frac(theta_nulo<=orig) 1.0000 p_bilateral_emp 0.0000 z 3.141 | FORA[p2,5;p97,5]=true
+P0.501 10^8 theta_psiE: orig=1.5001 | nulo media 1.1722 sd 0.1021 mediana 1.1754 p2,5 0.9643 [boot 0.9509;0.9766] p97,5 1.3595 [boot 1.3540;1.3669] min 0.7905 max 1.5287 | frac(theta_nulo<=orig) 0.9995 p_bilateral_emp 0.0010 z 3.210 | FORA[p2,5;p97,5]=true
+P0.501 10^8 theta_S3: orig=0.9175 | nulo media 0.6054 sd 0.1244 mediana 0.6090 p2,5 0.3495 [boot 0.3279;0.3664] p97,5 0.8311 [boot 0.8213;0.8543] min 0.1707 max 0.9542 | frac(theta_nulo<=orig) 0.9975 p_bilateral_emp 0.0050 z 2.507 | FORA[p2,5;p97,5]=true
+P0.502 10^7: replicas 2000, validas 2000, invalidas 0
+P0.502 10^7 theta_S1: orig=1.4180 | nulo media 1.0858 sd 0.1651 mediana 1.0930 p2,5 0.7437 [boot 0.7163;0.7595] p97,5 1.3994 [boot 1.3783;1.4084] min 0.5726 max 1.6432 | frac(theta_nulo<=orig) 0.9830 p_bilateral_emp 0.0340 z 2.012 | FORA[p2,5;p97,5]=true
+P0.502 10^7 theta_psiE: orig=1.5025 | nulo media 1.1673 sd 0.1621 mediana 1.1769 p2,5 0.8256 [boot 0.8019;0.8528] p97,5 1.4690 [boot 1.4468;1.4834] min 0.6405 max 1.6327 | frac(theta_nulo<=orig) 0.9850 p_bilateral_emp 0.0300 z 2.068 | FORA[p2,5;p97,5]=true
+P0.502 10^7 theta_S3: orig=0.9113 | nulo media 0.5940 sd 0.1910 mediana 0.6036 p2,5 0.1722 [boot 0.1500;0.2108] p97,5 0.9335 [boot 0.9218;0.9480] min -0.0413 max 1.1504 | frac(theta_nulo<=orig) 0.9630 p_bilateral_emp 0.0740 z 1.662 | FORA[p2,5;p97,5]=false
+P0.502 10^8: replicas 2000, validas 2000, invalidas 0
+P0.502 10^8 theta_S1: orig=1.4225 | nulo media 1.2110 sd 0.0882 mediana 1.2131 p2,5 1.0334 [boot 1.0237;1.0421] p97,5 1.3790 [boot 1.3699;1.3878] min 0.9103 max 1.4857 | frac(theta_nulo<=orig) 0.9935 p_bilateral_emp 0.0130 z 2.398 | FORA[p2,5;p97,5]=true
+P0.502 10^8 theta_psiE: orig=1.5001 | nulo media 1.2858 sd 0.0863 mediana 1.2887 p2,5 1.1105 [boot 1.1005;1.1208] p97,5 1.4548 [boot 1.4427;1.4651] min 0.9838 max 1.5520 | frac(theta_nulo<=orig) 0.9950 p_bilateral_emp 0.0100 z 2.484 | FORA[p2,5;p97,5]=true
+P0.502 10^8 theta_S3: orig=0.9175 | nulo media 0.7191 sd 0.1062 mediana 0.7224 p2,5 0.5089 [boot 0.4975;0.5206] p97,5 0.9164 [boot 0.9053;0.9223] min 0.3750 max 1.0402 | frac(theta_nulo<=orig) 0.9760 p_bilateral_emp 0.0480 z 1.867 | FORA[p2,5;p97,5]=true
+P0.505 10^7: replicas 2000, validas 2000, invalidas 0
+P0.505 10^7 theta_S1: orig=1.4180 | nulo media 1.2853 sd 0.1278 mediana 1.2869 p2,5 1.0314 [boot 1.0136;1.0448] p97,5 1.5303 [boot 1.5155;1.5393] min 0.7627 max 1.6875 | frac(theta_nulo<=orig) 0.8510 p_bilateral_emp 0.2980 z 1.038 | FORA[p2,5;p97,5]=false
+P0.505 10^7 theta_psiE: orig=1.5025 | nulo media 1.3657 sd 0.1246 mediana 1.3688 p2,5 1.1200 [boot 1.1015;1.1316] p97,5 1.6080 [boot 1.5870;1.6181] min 0.8583 max 1.7202 | frac(theta_nulo<=orig) 0.8660 p_bilateral_emp 0.2680 z 1.098 | FORA[p2,5;p97,5]=false
+P0.505 10^7 theta_S3: orig=0.9113 | nulo media 0.7944 sd 0.1463 mediana 0.7956 p2,5 0.5232 [boot 0.5011;0.5412] p97,5 1.0726 [boot 1.0627;1.0850] min 0.2575 max 1.2111 | frac(theta_nulo<=orig) 0.7830 p_bilateral_emp 0.4340 z 0.799 | FORA[p2,5;p97,5]=false
+P0.505 10^8: replicas 2000, validas 2000, invalidas 0
+P0.505 10^8 theta_S1: orig=1.4225 | nulo media 1.3548 sd 0.0792 mediana 1.3552 p2,5 1.2000 [boot 1.1914;1.2063] p97,5 1.5071 [boot 1.4966;1.5164] min 1.1253 max 1.6027 | frac(theta_nulo<=orig) 0.7960 p_bilateral_emp 0.4080 z 0.854 | FORA[p2,5;p97,5]=false
+P0.505 10^8 theta_psiE: orig=1.5001 | nulo media 1.4298 sd 0.0766 mediana 1.4301 p2,5 1.2786 [boot 1.2719;1.2854] p97,5 1.5742 [boot 1.5675;1.5830] min 1.2058 max 1.6571 | frac(theta_nulo<=orig) 0.8165 p_bilateral_emp 0.3670 z 0.918 | FORA[p2,5;p97,5]=false
+P0.505 10^8 theta_S3: orig=0.9175 | nulo media 0.8602 sd 0.0970 mediana 0.8611 p2,5 0.6773 [boot 0.6713;0.6857] p97,5 1.0372 [boot 1.0292;1.0483] min 0.5904 max 1.1818 | frac(theta_nulo<=orig) 0.6985 p_bilateral_emp 0.6030 z 0.590 | FORA[p2,5;p97,5]=false
+P0.51 10^7: replicas 2000, validas 2000, invalidas 0
+P0.51 10^7 theta_S1: orig=1.4180 | nulo media 1.4057 sd 0.1221 mediana 1.4029 p2,5 1.1786 [boot 1.1698;1.1912] p97,5 1.6489 [boot 1.6299;1.6688] min 1.0416 max 1.9531 | frac(theta_nulo<=orig) 0.5440 p_bilateral_emp 0.9120 z 0.101 | FORA[p2,5;p97,5]=false
+P0.51 10^7 theta_psiE: orig=1.5025 | nulo media 1.4885 sd 0.1200 mediana 1.4851 p2,5 1.2690 [boot 1.2537;1.2762] p97,5 1.7355 [boot 1.7149;1.7492] min 1.1425 max 1.9814 | frac(theta_nulo<=orig) 0.5510 p_bilateral_emp 0.8980 z 0.117 | FORA[p2,5;p97,5]=false
+P0.51 10^7 theta_S3: orig=0.9113 | nulo media 0.9122 sd 0.1407 mediana 0.9063 p2,5 0.6724 [boot 0.6633;0.6800] p97,5 1.2051 [boot 1.1950;1.2223] min 0.5311 max 1.5262 | frac(theta_nulo<=orig) 0.5135 p_bilateral_emp 0.9730 z -0.006 | FORA[p2,5;p97,5]=false
+P0.51 10^8: replicas 2000, validas 2000, invalidas 0
+P0.51 10^8 theta_S1: orig=1.4225 | nulo media 1.4253 sd 0.0828 mediana 1.4251 p2,5 1.2761 [boot 1.2691;1.2797] p97,5 1.5912 [boot 1.5826;1.6034] min 1.2144 max 1.7740 | frac(theta_nulo<=orig) 0.4830 p_bilateral_emp 0.9660 z -0.034 | FORA[p2,5;p97,5]=false
+P0.51 10^8 theta_psiE: orig=1.5001 | nulo media 1.5020 sd 0.0810 mediana 1.5007 p2,5 1.3550 [boot 1.3496;1.3585] p97,5 1.6616 [boot 1.6509;1.6724] min 1.2878 max 1.8144 | frac(theta_nulo<=orig) 0.4980 p_bilateral_emp 0.9960 z -0.024 | FORA[p2,5;p97,5]=false
+P0.51 10^8 theta_S3: orig=0.9175 | nulo media 0.9279 sd 0.0991 mediana 0.9255 p2,5 0.7570 [boot 0.7482;0.7613] p97,5 1.1275 [boot 1.1166;1.1341] min 0.7023 max 1.3211 | frac(theta_nulo<=orig) 0.4705 p_bilateral_emp 0.9410 z -0.105 | FORA[p2,5;p97,5]=false
+P0.52 10^7: replicas 2000, validas 2000, invalidas 0
+P0.52 10^7 theta_S1: orig=1.4180 | nulo media 1.4563 sd 0.1176 mediana 1.4421 p2,5 1.2710 [boot 1.2642;1.2804] p97,5 1.7180 [boot 1.6926;1.7410] min 1.1919 max 1.8835 | frac(theta_nulo<=orig) 0.4160 p_bilateral_emp 0.8320 z -0.326 | FORA[p2,5;p97,5]=false
+P0.52 10^7 theta_psiE: orig=1.5025 | nulo media 1.5398 sd 0.1151 mediana 1.5258 p2,5 1.3557 [boot 1.3491;1.3646] p97,5 1.7943 [boot 1.7741;1.8133] min 1.2760 max 1.9777 | frac(theta_nulo<=orig) 0.4100 p_bilateral_emp 0.8200 z -0.324 | FORA[p2,5;p97,5]=false
+P0.52 10^7 theta_S3: orig=0.9113 | nulo media 0.9565 sd 0.1315 mediana 0.9378 p2,5 0.7592 [boot 0.7536;0.7675] p97,5 1.2572 [boot 1.2378;1.2978] min 0.6683 max 1.4994 | frac(theta_nulo<=orig) 0.4230 p_bilateral_emp 0.8460 z -0.344 | FORA[p2,5;p97,5]=false
+P0.52 10^8: replicas 2000, validas 2000, invalidas 0
+P0.52 10^8 theta_S1: orig=1.4225 | nulo media 1.4505 sd 0.0783 mediana 1.4401 p2,5 1.3298 [boot 1.3234;1.3351] p97,5 1.6216 [boot 1.6115;1.6418] min 1.2823 max 1.7311 | frac(theta_nulo<=orig) 0.4065 p_bilateral_emp 0.8130 z -0.357 | FORA[p2,5;p97,5]=false
+P0.52 10^8 theta_psiE: orig=1.5001 | nulo media 1.5275 sd 0.0766 mediana 1.5179 p2,5 1.4075 [boot 1.4037;1.4130] p97,5 1.6980 [boot 1.6875;1.7125] min 1.3571 max 1.7996 | frac(theta_nulo<=orig) 0.3990 p_bilateral_emp 0.7980 z -0.358 | FORA[p2,5;p97,5]=false
+P0.52 10^8 theta_S3: orig=0.9175 | nulo media 0.9496 sd 0.0894 mediana 0.9360 p2,5 0.8165 [boot 0.8111;0.8208] p97,5 1.1649 [boot 1.1432;1.1800] min 0.7755 max 1.3099 | frac(theta_nulo<=orig) 0.4175 p_bilateral_emp 0.8350 z -0.359 | FORA[p2,5;p97,5]=false
+P0.54 10^7: replicas 2000, validas 2000, invalidas 0
+P0.54 10^7 theta_S1: orig=1.4180 | nulo media 1.4454 sd 0.0764 mediana 1.4319 p2,5 1.3329 [boot 1.3292;1.3375] p97,5 1.6320 [boot 1.6192;1.6412] min 1.2856 max 1.8464 | frac(theta_nulo<=orig) 0.4040 p_bilateral_emp 0.8080 z -0.358 | FORA[p2,5;p97,5]=false
+P0.54 10^7 theta_psiE: orig=1.5025 | nulo media 1.5301 sd 0.0760 mediana 1.5170 p2,5 1.4188 [boot 1.4141;1.4226] p97,5 1.7154 [boot 1.7005;1.7266] min 1.3692 max 1.9569 | frac(theta_nulo<=orig) 0.4005 p_bilateral_emp 0.8010 z -0.363 | FORA[p2,5;p97,5]=false
+P0.54 10^7 theta_S3: orig=0.9113 | nulo media 0.9429 sd 0.0848 mediana 0.9266 p2,5 0.8254 [boot 0.8219;0.8281] p97,5 1.1615 [boot 1.1449;1.1777] min 0.7694 max 1.3865 | frac(theta_nulo<=orig) 0.4070 p_bilateral_emp 0.8140 z -0.373 | FORA[p2,5;p97,5]=false
+P0.54 10^8: replicas 2000, validas 2000, invalidas 0
+P0.54 10^8 theta_S1: orig=1.4225 | nulo media 1.4405 sd 0.0482 mediana 1.4320 p2,5 1.3689 [boot 1.3654;1.3715] p97,5 1.5551 [boot 1.5487;1.5637] min 1.3388 max 1.6927 | frac(theta_nulo<=orig) 0.3995 p_bilateral_emp 0.7990 z -0.374 | FORA[p2,5;p97,5]=false
+P0.54 10^8 theta_psiE: orig=1.5001 | nulo media 1.5183 sd 0.0478 mediana 1.5102 p2,5 1.4470 [boot 1.4446;1.4492] p97,5 1.6331 [boot 1.6255;1.6393] min 1.4147 max 1.7842 | frac(theta_nulo<=orig) 0.3970 p_bilateral_emp 0.7940 z -0.380 | FORA[p2,5;p97,5]=false
+P0.54 10^8 theta_S3: orig=0.9175 | nulo media 0.9383 sd 0.0544 mediana 0.9282 p2,5 0.8599 [boot 0.8570;0.8632] p97,5 1.0767 [boot 1.0660;1.0873] min 0.8322 max 1.2224 | frac(theta_nulo<=orig) 0.3940 p_bilateral_emp 0.7880 z -0.383 | FORA[p2,5;p97,5]=false
+P0.56 10^7: replicas 2000, validas 2000, invalidas 0
+P0.56 10^7 theta_S1: orig=1.4180 | nulo media 1.4339 sd 0.0506 mediana 1.4261 p2,5 1.3574 [boot 1.3555;1.3605] p97,5 1.5595 [boot 1.5476;1.5707] min 1.3228 max 1.7450 | frac(theta_nulo<=orig) 0.4070 p_bilateral_emp 0.8140 z -0.315 | FORA[p2,5;p97,5]=false
+P0.56 10^7 theta_psiE: orig=1.5025 | nulo media 1.5185 sd 0.0503 mediana 1.5116 p2,5 1.4427 [boot 1.4392;1.4454] p97,5 1.6400 [boot 1.6323;1.6485] min 1.4065 max 1.7820 | frac(theta_nulo<=orig) 0.4070 p_bilateral_emp 0.8140 z -0.318 | FORA[p2,5;p97,5]=false
+P0.56 10^7 theta_S3: orig=0.9113 | nulo media 0.9315 sd 0.0565 mediana 0.9225 p2,5 0.8512 [boot 0.8479;0.8538] p97,5 1.0766 [boot 1.0606;1.0868] min 0.8146 max 1.3287 | frac(theta_nulo<=orig) 0.3980 p_bilateral_emp 0.7960 z -0.356 | FORA[p2,5;p97,5]=false
+P0.56 10^8: replicas 2000, validas 2000, invalidas 0
+P0.56 10^8 theta_S1: orig=1.4225 | nulo media 1.4333 sd 0.0314 mediana 1.4293 p2,5 1.3847 [boot 1.3828;1.3860] p97,5 1.5075 [boot 1.5014;1.5137] min 1.3606 max 1.6131 | frac(theta_nulo<=orig) 0.3990 p_bilateral_emp 0.7980 z -0.345 | FORA[p2,5;p97,5]=false
+P0.56 10^8 theta_psiE: orig=1.5001 | nulo media 1.5110 sd 0.0312 mediana 1.5069 p2,5 1.4631 [boot 1.4606;1.4644] p97,5 1.5834 [boot 1.5801;1.5918] min 1.4382 max 1.6734 | frac(theta_nulo<=orig) 0.3930 p_bilateral_emp 0.7860 z -0.348 | FORA[p2,5;p97,5]=false
+P0.56 10^8 theta_S3: orig=0.9175 | nulo media 0.9311 sd 0.0357 mediana 0.9258 p2,5 0.8781 [boot 0.8764;0.8800] p97,5 1.0234 [boot 1.0117;1.0277] min 0.8554 max 1.1624 | frac(theta_nulo<=orig) 0.3775 p_bilateral_emp 0.7550 z -0.383 | FORA[p2,5;p97,5]=false
+P0.58 10^7: replicas 2000, validas 2000, invalidas 0
+P0.58 10^7 theta_S1: orig=1.4180 | nulo media 1.4280 sd 0.0346 mediana 1.4246 p2,5 1.3709 [boot 1.3681;1.3736] p97,5 1.5086 [boot 1.5005;1.5137] min 1.3467 max 1.6246 | frac(theta_nulo<=orig) 0.4205 p_bilateral_emp 0.8410 z -0.288 | FORA[p2,5;p97,5]=false
+P0.58 10^7 theta_psiE: orig=1.5025 | nulo media 1.5124 sd 0.0344 mediana 1.5091 p2,5 1.4552 [boot 1.4533;1.4574] p97,5 1.5920 [boot 1.5852;1.5960] min 1.4306 max 1.6994 | frac(theta_nulo<=orig) 0.4205 p_bilateral_emp 0.8410 z -0.288 | FORA[p2,5;p97,5]=false
+P0.58 10^7 theta_S3: orig=0.9113 | nulo media 0.9251 sd 0.0369 mediana 0.9217 p2,5 0.8656 [boot 0.8622;0.8679] p97,5 1.0090 [boot 1.0010;1.0156] min 0.8415 max 1.1237 | frac(theta_nulo<=orig) 0.3910 p_bilateral_emp 0.7820 z -0.374 | FORA[p2,5;p97,5]=false
+P0.58 10^8: replicas 2000, validas 2000, invalidas 0
+P0.58 10^8 theta_S1: orig=1.4225 | nulo media 1.4297 sd 0.0216 mediana 1.4278 p2,5 1.3940 [boot 1.3921;1.3950] p97,5 1.4784 [boot 1.4736;1.4815] min 1.3769 max 1.5450 | frac(theta_nulo<=orig) 0.3915 p_bilateral_emp 0.7830 z -0.335 | FORA[p2,5;p97,5]=false
+P0.58 10^8 theta_psiE: orig=1.5001 | nulo media 1.5073 sd 0.0214 mediana 1.5052 p2,5 1.4718 [boot 1.4705;1.4730] p97,5 1.5570 [boot 1.5512;1.5597] min 1.4544 max 1.6180 | frac(theta_nulo<=orig) 0.3905 p_bilateral_emp 0.7810 z -0.335 | FORA[p2,5;p97,5]=false
+P0.58 10^8 theta_S3: orig=0.9175 | nulo media 0.9274 sd 0.0237 mediana 0.9251 p2,5 0.8882 [boot 0.8869;0.8894] p97,5 0.9787 [boot 0.9755;0.9857] min 0.8726 max 1.0482 | frac(theta_nulo<=orig) 0.3660 p_bilateral_emp 0.7320 z -0.418 | FORA[p2,5;p97,5]=false
+P0.6 10^7: replicas 2000, validas 2000, invalidas 0
+P0.6 10^7 theta_S1: orig=1.4180 | nulo media 1.4255 sd 0.0259 mediana 1.4231 p2,5 1.3805 [boot 1.3773;1.3819] p97,5 1.4824 [boot 1.4783;1.4856] min 1.3621 max 1.5551 | frac(theta_nulo<=orig) 0.4080 p_bilateral_emp 0.8160 z -0.291 | FORA[p2,5;p97,5]=false
+P0.6 10^7 theta_psiE: orig=1.5025 | nulo media 1.5100 sd 0.0260 mediana 1.5075 p2,5 1.4651 [boot 1.4625;1.4667] p97,5 1.5683 [boot 1.5627;1.5721] min 1.4458 max 1.6589 | frac(theta_nulo<=orig) 0.4120 p_bilateral_emp 0.8240 z -0.286 | FORA[p2,5;p97,5]=false
+P0.6 10^7 theta_S3: orig=0.9113 | nulo media 0.9230 sd 0.0280 mediana 0.9201 p2,5 0.8754 [boot 0.8729;0.8777] p97,5 0.9835 [boot 0.9785;0.9880] min 0.8517 max 1.0816 | frac(theta_nulo<=orig) 0.3565 p_bilateral_emp 0.7130 z -0.418 | FORA[p2,5;p97,5]=false
+P0.6 10^8: replicas 2000, validas 2000, invalidas 0
+P0.6 10^8 theta_S1: orig=1.4225 | nulo media 1.4283 sd 0.0163 mediana 1.4270 p2,5 1.3997 [boot 1.3983;1.4010] p97,5 1.4639 [boot 1.4600;1.4669] min 1.3870 max 1.5003 | frac(theta_nulo<=orig) 0.3795 p_bilateral_emp 0.7590 z -0.356 | FORA[p2,5;p97,5]=false
+P0.6 10^8 theta_psiE: orig=1.5001 | nulo media 1.5058 sd 0.0163 mediana 1.5045 p2,5 1.4775 [boot 1.4758;1.4787] p97,5 1.5419 [boot 1.5385;1.5439] min 1.4642 max 1.5884 | frac(theta_nulo<=orig) 0.3790 p_bilateral_emp 0.7580 z -0.351 | FORA[p2,5;p97,5]=false
+P0.6 10^8 theta_S3: orig=0.9175 | nulo media 0.9261 sd 0.0181 mediana 0.9245 p2,5 0.8949 [boot 0.8938;0.8967] p97,5 0.9646 [boot 0.9615;0.9672] min 0.8818 max 1.0165 | frac(theta_nulo<=orig) 0.3370 p_bilateral_emp 0.6740 z -0.479 | FORA[p2,5;p97,5]=false
+CURVA psiE 10^8 (familia | mediana | sd | p2,5 | p97,5 | orig | posicao | separacao |mediana-mediana(Pcnt)|/sd(Pcnt)):
+CURVA Pcnt | 1.5047 | 0.0161 | 1.4780 | 1.5399 | 1.5001 | dentro | 0.000
+CURVA P0.5 | 1.0344 | 0.1046 | 0.8336 | 1.2360 | 1.5001 | FORA | 29.268
+CURVA P0.5005 | 1.0920 | 0.1086 | 0.8697 | 1.2962 | 1.5001 | FORA | 25.683
+CURVA P0.501 | 1.1754 | 0.1021 | 0.9643 | 1.3595 | 1.5001 | FORA | 20.492
+CURVA P0.502 | 1.2887 | 0.0863 | 1.1105 | 1.4548 | 1.5001 | FORA | 13.444
+CURVA P0.505 | 1.4301 | 0.0766 | 1.2786 | 1.5742 | 1.5001 | dentro | 4.643
+CURVA P0.51 | 1.5007 | 0.0810 | 1.3550 | 1.6616 | 1.5001 | dentro | 0.248
+CURVA P0.52 | 1.5179 | 0.0766 | 1.4075 | 1.6980 | 1.5001 | dentro | 0.824
+CURVA P0.54 | 1.5102 | 0.0478 | 1.4470 | 1.6331 | 1.5001 | dentro | 0.343
+CURVA P0.56 | 1.5069 | 0.0312 | 1.4631 | 1.5834 | 1.5001 | dentro | 0.137
+CURVA P0.58 | 1.5052 | 0.0214 | 1.4718 | 1.5570 | 1.5001 | dentro | 0.036
+CURVA P0.6 | 1.5045 | 0.0163 | 1.4775 | 1.5419 | 1.5001 | dentro | 0.010
+CRITERIO DE MORTE (celula psiE 10^8, grade P>=0.54: 0.54 0.56 0.58 0.6): dentro em [0.54 0.56 0.58 0.6] ; fora em [] ; ausentes [] => DISPARA (original dentro de [p2,5;p97,5] em todos os P da grade com P>=0.54: leitura 'o theta distingue vies de sinal de ausencia de vies' abandonada)
+INFORMATIVO 10^7 S1: P>=0.54 da grade com original FORA: []
+INFORMATIVO 10^7 psiE: P>=0.54 da grade com original FORA: []
+INFORMATIVO 10^7 S3: P>=0.54 da grade com original FORA: []
+INFORMATIVO 10^8 S1: P>=0.54 da grade com original FORA: []
+INFORMATIVO 10^8 psiE: P>=0.54 da grade com original FORA: []
+INFORMATIVO 10^8 S3: P>=0.54 da grade com original FORA: []
+FRONTEIRA 10^7 S1: 0.5:fora 0.5005:fora 0.501:fora 0.502:fora 0.505:dentro 0.51:dentro 0.52:dentro 0.54:dentro 0.56:dentro 0.58:dentro 0.6:dentro
+FRONTEIRA 10^7 psiE: 0.5:fora 0.5005:fora 0.501:fora 0.502:fora 0.505:dentro 0.51:dentro 0.52:dentro 0.54:dentro 0.56:dentro 0.58:dentro 0.6:dentro
+FRONTEIRA 10^7 S3: 0.5:fora 0.5005:fora 0.501:fora 0.502:dentro 0.505:dentro 0.51:dentro 0.52:dentro 0.54:dentro 0.56:dentro 0.58:dentro 0.6:dentro
+FRONTEIRA 10^8 S1: 0.5:fora 0.5005:fora 0.501:fora 0.502:fora 0.505:dentro 0.51:dentro 0.52:dentro 0.54:dentro 0.56:dentro 0.58:dentro 0.6:dentro
+FRONTEIRA 10^8 psiE: 0.5:fora 0.5005:fora 0.501:fora 0.502:fora 0.505:dentro 0.51:dentro 0.52:dentro 0.54:dentro 0.56:dentro 0.58:dentro 0.6:dentro
+FRONTEIRA 10^8 S3: 0.5:fora 0.5005:fora 0.501:fora 0.502:fora 0.505:dentro 0.51:dentro 0.52:dentro 0.54:dentro 0.56:dentro 0.58:dentro 0.6:dentro
+G5a Pcnt 10^8 theta_psiE: mediana 1.5047 (T-263 FIXB 1.5044) p2,5 1.4780 (1.4783) p97,5 1.5399 (1.5417) sd 0.0161 ; tolerancia 0.5*sd => OK
+G5b P0.5 10^8 theta_psiE: mediana 1.0344 (T-259 FIX 1.0428) p2,5 0.8336 (0.8403) p97,5 1.2360 (1.2395) sd 0.1046 ; tolerancia 0.5*sd => OK

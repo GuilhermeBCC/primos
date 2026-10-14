@@ -1,0 +1,1 @@
+nulo_8 exit=0 parede_s=233.2 cpu_s_ultima_leitura_em_execucao=202.5 cpu_s/parede_s(ultima leitura / parede total; subestima)=0.868

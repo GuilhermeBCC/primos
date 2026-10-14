@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aberta
+estado: encerrada
 origem: RC-T-235 achado 1
 criado_em: 2026-10-11
-atualizado_em: 2026-10-11
+atualizado_em: 2026-10-14
 ---
 
 # OP-899 — compute_ap_fast em m2_ec_fast.cpp nunca testa -c[0] e erra a_p em cerca de 18% dos primos 1 mod 3 testados

@@ -1,0 +1,3 @@
+antes LoadPercentage=34 FreePhysicalMemoryKB=13845504 hora=2026-10-14T11:49:43.005Z
+durante cpu_s=NaN LoadPercentage=100 FreePhysicalMemoryKB=13454388 hora=2026-10-14T11:52:00.486Z
+depois LoadPercentage=51 FreePhysicalMemoryKB=13442428 hora=2026-10-14T11:53:29.040Z

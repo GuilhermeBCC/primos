@@ -1,0 +1,1 @@
+nulo_8 exit=0 parede_s=572.8 cpu_s_ultima_leitura_em_execucao=NaN

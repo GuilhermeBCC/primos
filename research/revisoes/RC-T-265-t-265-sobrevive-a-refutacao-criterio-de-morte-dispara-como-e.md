@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-265
 ator: critico-T265-s1
 severidade: maior
-estado: aberta
+estado: resolvida
 origem: revisao critica de T-265
 criado_em: 2026-10-14T19:29:16-03:00
-atualizado_em: 2026-10-14T19:29:16-03:00
+atualizado_em: 2026-10-14T19:33:20-03:00
 ---
 
 # RC-T-265 — T-265 sobrevive a refutacao: criterio de morte dispara como escrito; manchete 'theta separa sem vies de com vies' excede o criterio; ressalvas de escopo

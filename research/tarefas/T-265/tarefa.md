@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-265
-estado_operacional: criada
+estado_operacional: executando
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: a leitura 'o theta distingue vies de sinal de ausencia de vies' e abandonada se o original ficar dentro de [p2,5;p97,5] em todos os P da grade com P>=0.54 (fonte: tabelas da outbox); o theta nao teria poder para a pergunta e deve ser trocado por estatistica nao dominada pelo termo de media
 criado_em: 2026-10-14T17:23:58.583Z
-atualizado_em: 2026-10-14T17:23:58.583Z
+atualizado_em: 2026-10-14T17:27:48.308Z
 ---
 
 # T-265 — poder do theta frente ao vies de sinal do original (varredura de P(+) em [0.5;0.6017])

@@ -14,10 +14,10 @@ const path = require("path");
 function ps(cmd) { return execFileSync("powershell", ["-NoProfile", "-Command", cmd], { encoding: "utf8" }).trim(); }
 function carga(d, k, rot) {
   const l = ps("$os=Get-CimInstance Win32_OperatingSystem; $c=Get-CimInstance Win32_Processor; \"LoadPercentage=$($c.LoadPercentage) FreePhysicalMemoryKB=$($os.FreePhysicalMemory)\"");
-  fs.appendFileSync(path.join(d, `carga_${k}.txt`), `${rot} ${l} hora=${new Date().toISOString()}\n`);
+  fs.appendFileSync(path.join(d, `carga_${k}${globalThis.__T}.txt`), `${rot} ${l} hora=${new Date().toISOString()}\n`);
 }
 async function main() {
-  const [d, ks, nfix] = process.argv.slice(2);
+  const [d, ks, nfix, tag] = process.argv.slice(2); const T = tag ? "_" + tag : "";
   const k = Number(ks);
   carga(d, k, "antes");
   const out = fs.openSync(path.join(d, `out_nulo_${k}.txt`), "w"), err = fs.openSync(path.join(d, `err_nulo_${k}.txt`), "w");

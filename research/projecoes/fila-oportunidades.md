@@ -12,7 +12,7 @@ atualizado_em: 2026-10-14
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 930.
+Total: 931.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -75,7 +75,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-874 | `defeito` | aberta | — | T-203 outbox/propostas.md, proposta 1, confirmada por agente-6 (revisor-critico) | 2026-10-08 | [[research/oportunidades/OP-874-as-outras-tres-portas-de-resolvesources-de-montar-contexto-j]] |
 | OP-875 | `defeito` | aberta | — | T-204, RC-T-204 achado 1; reproduzido por agente-6; ferramenta viva d494c481 instalada por agente-7 em 2026-10-09 | 2026-10-09 | [[research/oportunidades/OP-875-busca-literal-js-instalado-por-t-204-a-dica-de-cwd-em-corpus]] |
 | OP-897 | `defeito` | aberta | — | T-231 (proposta 1 do executor cientifico-T231-s1, confirmada por critico-T231-s1) | 2026-10-11 | [[research/oportunidades/OP-897-fontes-t225-openai-math-integral-10-textos-integrais-de-pdfs]] |
-| OP-899 | `defeito` | aberta | — | RC-T-235 achado 1 | 2026-10-11 | [[research/oportunidades/OP-899-compute-ap-fast-em-m2-ec-fast-cpp-nunca-testa-c-0-e-erra-a-p]] |
 | OP-900 | `defeito` | aberta | — | T-234 | 2026-10-11 | [[research/oportunidades/OP-900-pt-main-tex-do-artigo-05-enuncia-o-teorema-1-sem-hipotese-e-]] |
 | OP-902 | `defeito` | aberta | — | T-234 | 2026-10-11 | [[research/oportunidades/OP-902-pt-main-tex-do-artigo-05-nao-compila-amsthm-contra-llncs-def]] |
 | OP-910 | `pesquisa` | aberta | — | T-240 / RC-T-240 (proposta 2 confirmada) | 2026-10-12 | [[research/oportunidades/OP-910-hajdu-saradha-2012-atribui-h-r-r-2-log-r-ao-artigo-de-iwanie]] |
@@ -90,10 +89,9 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-922 | `defeito` | aberta | — | T-243 | 2026-10-13 | [[research/oportunidades/OP-922-montar-contexto-js-t-243-linha-dentro-de-instrucoes-ainda-en]] |
 | OP-923 | `defeito` | aberta | — | T-243 | 2026-10-13 | [[research/oportunidades/OP-923-fontes-t225-openai-math-integral-layout-txt-alvo-sha256-dos-]] |
 | OP-924 | `registro` | aberta | — | T-247 | 2026-10-13 | [[research/oportunidades/OP-924-t-247-proveniencia-dos-fontes-psie-logdetrend-v2-anterior-ao]] |
-| OP-928 | `pesquisa` | aberta | — | RC-T-248 | 2026-10-13 | [[research/oportunidades/OP-928-nulo-de-theta-para-psie-v2-theta-1-0-em-soma-de-media-zero-c]] |
 | OP-930 | `defeito` | aberta | — | RC-T-250 | 2026-10-13 | [[research/oportunidades/OP-930-propostas-md-de-t-250-fora-do-formato-de-propor-js-sem-taref]] |
-| OP-931 | `defeito` | aberta | — | T-252 | 2026-10-13 | [[research/oportunidades/OP-931-nulo-main-inc-de-t-245-t-249-t-250-semeia-fluxos-deslocados-]] |
 | OP-932 | `pesquisa` | aberta | — | T-253 | 2026-10-14 | [[research/oportunidades/OP-932-sd-de-theta-no-nulo-de-t-245-foi-medido-com-replicas-correla]] |
+| OP-933 | `pesquisa` | aberta | — | T-255 outbox/tabelas/out_nulo_7.txt (RC-T-255) | 2026-10-14 | [[research/oportunidades/OP-933-theta-lin-satura-na-borda-superior-da-grade-de-alpha-no-nulo]] |
 
 ## Aceitas
 
@@ -959,6 +957,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-895 | `registro` | encerrada | — | T-229 proposta 3, confirmada por critico-T229-s1 | 2026-10-10 | [[research/oportunidades/OP-895-anotar-em-f-03-c-081-que-condicional-a-openai-math-003a-cor-]] |
 | OP-896 | `defeito` | encerrada | — | RC-T-230 | 2026-10-10 | [[research/oportunidades/OP-896-candidato-de-t-230-op-880-faz-termo-sem-comparador-perder-hi]] |
 | OP-898 | `registro` | encerrada | — | T-231 (proposta 3 do executor cientifico-T231-s1, confirmada por critico-T231-s1) | 2026-10-11 | [[research/oportunidades/OP-898-fontes-e-escrita-md-2-nao-tem-classe-para-copia-de-fonte-ext]] |
+| OP-899 | `defeito` | encerrada | — | RC-T-235 achado 1 | 2026-10-11 | [[research/oportunidades/OP-899-compute-ap-fast-em-m2-ec-fast-cpp-nunca-testa-c-0-e-erra-a-p]] |
 | OP-901 | `defeito` | encerrada | — | T-234 | 2026-10-11 | [[research/oportunidades/OP-901-bundle-instrucoes-md-de-t-234-truncado-no-cifrao-da-montagem]] |
 | OP-903 | `pesquisa` | encerrada | — | T-232 / RC-T-232 proposta 1 | 2026-10-11 | [[research/oportunidades/OP-903-vao-de-literatura-corpo-de-iwaniec-1978-e-1971-nunca-lido-at]] |
 | OP-904 | `defeito` | encerrada | — | T-232 / RC-T-232 proposta 2 | 2026-10-11 | [[research/oportunidades/OP-904-draft-da-frente-c-diz-timeout-de-1200-s-em-k-258-e-o-texto-d]] |
@@ -973,5 +972,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-925 | `pesquisa` | encerrada | — | RC-T-245 / T-245 outbox/resultado.md | 2026-10-13 | [[research/oportunidades/OP-925-ablacao-formal-da-guarda-c-0-isolada-de-cornacchia-v2-e-mult]] |
 | OP-926 | `registro` | encerrada | — | RC-T-245 / T-245 | 2026-10-13 | [[research/oportunidades/OP-926-consumidores-do-mu-0-12652340-a-10-9-para-a-errata-t-248-lis]] |
 | OP-927 | `pesquisa` | encerrada | — | RC-T-245 / T-245 | 2026-10-13 | [[research/oportunidades/OP-927-re-medir-mu-com-a-guarda-corrigida-a-10-9-a-escala-em-que-o-]] |
+| OP-928 | `pesquisa` | encerrada | — | RC-T-248 | 2026-10-13 | [[research/oportunidades/OP-928-nulo-de-theta-para-psie-v2-theta-1-0-em-soma-de-media-zero-c]] |
 | OP-929 | `pesquisa` | encerrada | — | RC-T-250 | 2026-10-13 | [[research/oportunidades/OP-929-nulo-de-sinais-aleatorios-de-t-250-a-10-9-tem-media-3-9-ep-e]] |
+| OP-931 | `defeito` | encerrada | — | T-252 | 2026-10-13 | [[research/oportunidades/OP-931-nulo-main-inc-de-t-245-t-249-t-250-semeia-fluxos-deslocados-]] |
 

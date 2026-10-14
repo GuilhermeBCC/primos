@@ -1,0 +1,7 @@
+CONGELAMENTO T-267 antes da primeira geracao de copia/compilacao/corrida (2026-10-14T22:23:54Z); sha256 (LF, CR removido antes: tr -d '\r' < arq | sha256sum) por arquivo:
+37b775fd902c875661231e54d11c1520888e29ec919477a91d078fe2c9c2c578  tabelas/preregistro.txt
+9686c6eade35773a25e00fefac8213add7c30fdff524e81fbcf4e49009469f6d  nulo-t267.cpp
+0d9abfbfa8f121a331ffe90cd0cfdd06f100d0d74015d85418761eeeac233dd6  gera-copias-t267.js
+dceeb027fa87fdf40ec1a86d5024e99255de5de54baa0170d185901f086d7345  roda-t267.sh
+71f5548115152a95b046027725f3ef7f02cff6be27ef6508e238223122de61d0  stats-t267.js
+psie_pod.cpp (gerado, antes da primeira corrida) sha256(LF)=aa3f23e04394140ebef7c4da0d01bbb7a673e3d4a8a84edf12527f7bf9f8a332 ; g++ g++.exe (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r7) 15.2.0 ; flags: -O3 -march=native -ffp-contract=off -std=c++17

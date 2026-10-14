@@ -31,7 +31,7 @@ Previsão pré-registrada antes de rodar: morre se f+ do original em x>=1/2 cair
 
 ## Busca de duplicata
 
-Proposta 1 de T-266/outbox/propostas.md (faixas de 0.01 só no original) cobre a localização mas tem critério de morte sobre números já vistos e não compara v2; esta é diferente por ter predição prévia e v2. Busca em research/oportunidades por "f+" e "x=0.5" não feita com varredura formal; tratar como não conferida.
+Proposta 1 de T-266/outbox/propostas.md (faixas de 0.01 só no original) cobre a localização mas tem critério de morte sobre números já vistos e não compara v2; esta é diferente por ter predição prévia e v2. Busca formal feita por integrador-T266-s1 em 2026-10-14: `node research/ferramentas/busca-literal.js buscar --termo "f+(x)" --termo "x=0.5" --termo "x=1/2" --termo "fracao de +" --termo "faixas de x" --em research/oportunidades --motor node` (motor node v26.7.0; 1893 arquivos varridos, 0 ilegiveis). Controle positivo: os termos `f+(x)`, `x=0.5` e `x=1/2` reencontraram esta propria OP-941 (arquivo que os contem). Nenhuma outra OP contem esses termos; `fracao de +` e `faixas de x` deram zero. Relacionadas e distintas (guarda `-c[0]` de compute_ap_fast, medida por mu e nao por f+(x)): OP-899, OP-915, OP-925, OP-927, todas `encerrada`. Duplicata: nao encontrada.
 
 ## Decisão
 

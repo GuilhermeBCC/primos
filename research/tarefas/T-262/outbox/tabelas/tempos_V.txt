@@ -1,0 +1,2 @@
+7_V exit=0 parede_s=750.9 ; 8_V exit=0 parede_s=1237.4
+fase=V parede_s=1262.8 pico_cpu_s_somado_dos_vivos(subestima; so lido enquanto vivos)=448.8

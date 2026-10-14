@@ -1,0 +1,74 @@
+ESCALA 10^7
+CONTROLE (a) GT pi(10000000)=664579 ; APV2 tempo_s=743.7 nonzero=332191 hasse_violacoes(+1e6 se p=2mod3 nao nulo)=0 zeros_em_p=1mod3=3 ; ZEROS_P1MOD3 primeiros: 7 13 181
+  GT esperado "GT pi(10000000)=664579": true
+CONTROLE (b) SEED0 por fragmento: A mu -0.00074189 theta 1.0165 ; B mu -0.00074189 theta 1.0165 ; C mu -0.00074189 theta 1.0165 ; Wlo mu -0.00074189 theta 1.0165 ; Whi mu -0.00074189 theta 1.0165 ; esperado mu -0.00074189 theta 1.0165 ; todos iguais: true
+CONTROLE (c) fragmento A: base == T-255 FIX (theta 6 casas e mu_amostras %.10e, texto): 1000 de 1000 ; S2 (2 casas) 1000 de 1000
+CONTROLE (c) fragmento B: base == T-255 FIX (theta 6 casas e mu_amostras %.10e, texto): 1000 de 1000 ; S2 (2 casas) 1000 de 1000
+CONTROLE (c) fragmento C: base == T-255 FIX (theta 6 casas e mu_amostras %.10e, texto): 1000 de 1000 ; S2 (2 casas) 1000 de 1000
+CONTROLE (c) fragmento Wlo: base == T-255 FIX (theta 6 casas e mu_amostras %.10e, texto): 500 de 500 ; S2 (2 casas) 500 de 500
+CONTROLE (c) fragmento Whi: base == T-255 FIX (theta 6 casas e mu_amostras %.10e, texto): 500 de 500 ; S2 (2 casas) 500 de 500
+GRADE mu_inj: g0=0 g1=0.0005 g2=0.001 g3=0.002 g4=0.005 g5=0.01 g6=0.02 g7=0.05 g8=0.1 g9=0.12569862 g10=0.13
+p95D recomputado da base desta corrida (n 1000, tipo 7): 0.28207 ; p95D de T-255 (C:/Users/guilh/projects/javascript/primos/research/tarefas/T-262/bundle/arquivos/research/tarefas/T-255/outbox/tabelas/stats_7.txt, linha FIX_PRIM): 0.28207 ; iguais a 5 casas: true ; mediana base 0.91793 ; mean 0.90511 sd 0.13676
+SATURACAO base (grade original): theta>=1.1999: 11 de 1000 (1.10 por cento) ; theta<=0.2001: 0
+GRADE LARGA (base_W, n 1000): mean 0.90755 sd 0.13852 mediana 0.91893 min 0.3313 max 1.3538 ; p95D_W 0.28910 (p95D grade original 0.28207; razao 1.0249) ; theta_W>=2.1999: 0 ; theta_W<=0.2001: 0 ; replicas com theta_W == theta (grade original): 987 de 1000, theta_W maior: 13, menor: 0
+CONTROLE (d) variante A, mu_inj=0: replicas 1000; theta diferente do sem-deriva: 0; mu diferente: 0
+A g=0 mu_inj 0 : F 0.00 por cento (0 de 1000; Wilson95 [0.00 ; 0.38]) ; |D| mediana 0.00000 p95 0.00000 max 0.00000 ; D medio 0.00000 ; teto sem-deriva 11 com-deriva 11 ; F_semBorda 0.00 por cento (0 de 989) ; media(mu_com-mu_sem) 0.000000e+0 ep 0.00e+0
+A g=1 mu_inj 0.0005 : F 0.00 por cento (0 de 1000; Wilson95 [0.00 ; 0.38]) ; |D| mediana 0.00000 p95 0.00000 max 0.00000 ; D medio 0.00000 ; teto sem-deriva 11 com-deriva 11 ; F_semBorda 0.00 por cento (0 de 989) ; media(mu_com-mu_sem) 5.000000e-4 ep 7.65e-16
+  (e) A g=1: |media(mu_com-mu_sem) - mu_inj| = 5.729e-16 < 1e-8: true
+A g=2 mu_inj 0.001 : F 0.00 por cento (0 de 1000; Wilson95 [0.00 ; 0.38]) ; |D| mediana 0.00000 p95 0.00000 max 0.00000 ; D medio 0.00000 ; teto sem-deriva 11 com-deriva 11 ; F_semBorda 0.00 por cento (0 de 989) ; media(mu_com-mu_sem) 1.000000e-3 ep 7.82e-16
+  (e) A g=2: |media(mu_com-mu_sem) - mu_inj| = 5.475e-15 < 1e-8: true
+A g=3 mu_inj 0.002 : F 0.00 por cento (0 de 1000; Wilson95 [0.00 ; 0.38]) ; |D| mediana 0.00000 p95 0.00000 max 0.00000 ; D medio 0.00000 ; teto sem-deriva 11 com-deriva 11 ; F_semBorda 0.00 por cento (0 de 989) ; media(mu_com-mu_sem) 2.000000e-3 ep 1.02e-15
+  (e) A g=3: |media(mu_com-mu_sem) - mu_inj| = 1.182e-14 < 1e-8: true
+A g=4 mu_inj 0.005 : F 0.00 por cento (0 de 1000; Wilson95 [0.00 ; 0.38]) ; |D| mediana 0.00000 p95 0.00000 max 0.00000 ; D medio 0.00000 ; teto sem-deriva 11 com-deriva 11 ; F_semBorda 0.00 por cento (0 de 989) ; media(mu_com-mu_sem) 5.000000e-3 ep 1.21e-15
+  (e) A g=4: |media(mu_com-mu_sem) - mu_inj| = 3.619e-14 < 1e-8: true
+A g=5 mu_inj 0.01 : F 0.00 por cento (0 de 1000; Wilson95 [0.00 ; 0.38]) ; |D| mediana 0.00000 p95 0.00000 max 0.00000 ; D medio 0.00000 ; teto sem-deriva 11 com-deriva 11 ; F_semBorda 0.00 por cento (0 de 989) ; media(mu_com-mu_sem) 1.000000e-2 ep 6.47e-15
+  (e) A g=5: |media(mu_com-mu_sem) - mu_inj| = 7.062e-14 < 1e-8: true
+A g=6 mu_inj 0.02 : F 0.00 por cento (0 de 1000; Wilson95 [0.00 ; 0.38]) ; |D| mediana 0.00000 p95 0.00000 max 0.00000 ; D medio 0.00000 ; teto sem-deriva 11 com-deriva 11 ; F_semBorda 0.00 por cento (0 de 989) ; media(mu_com-mu_sem) 2.000000e-2 ep 9.06e-15
+  (e) A g=6: |media(mu_com-mu_sem) - mu_inj| = 1.389e-13 < 1e-8: true
+A g=7 mu_inj 0.05 : F 0.00 por cento (0 de 1000; Wilson95 [0.00 ; 0.38]) ; |D| mediana 0.00000 p95 0.00000 max 0.00000 ; D medio 0.00000 ; teto sem-deriva 11 com-deriva 11 ; F_semBorda 0.00 por cento (0 de 989) ; media(mu_com-mu_sem) 5.000000e-2 ep 9.11e-15
+  (e) A g=7: |media(mu_com-mu_sem) - mu_inj| = 2.103e-13 < 1e-8: true
+A g=8 mu_inj 0.1 : F 0.00 por cento (0 de 1000; Wilson95 [0.00 ; 0.38]) ; |D| mediana 0.00000 p95 0.00000 max 0.00000 ; D medio 0.00000 ; teto sem-deriva 11 com-deriva 11 ; F_semBorda 0.00 por cento (0 de 989) ; media(mu_com-mu_sem) 1.000000e-1 ep 6.63e-14
+  (e) A g=8: |media(mu_com-mu_sem) - mu_inj| = 3.643e-13 < 1e-8: true
+A g=9 mu_inj 0.12569862 : F 0.00 por cento (0 de 1000; Wilson95 [0.00 ; 0.38]) ; |D| mediana 0.00000 p95 0.00000 max 0.00000 ; D medio 0.00000 ; teto sem-deriva 11 com-deriva 11 ; F_semBorda 0.00 por cento (0 de 989) ; media(mu_com-mu_sem) 1.256986e-1 ep 9.12e-14
+  (e) A g=9: |media(mu_com-mu_sem) - mu_inj| = 7.098e-13 < 1e-8: true
+A g=10 mu_inj 0.13 : F 0.00 por cento (0 de 1000; Wilson95 [0.00 ; 0.38]) ; |D| mediana 0.00000 p95 0.00000 max 0.00000 ; D medio 0.00000 ; teto sem-deriva 11 com-deriva 11 ; F_semBorda 0.00 por cento (0 de 989) ; media(mu_com-mu_sem) 1.300000e-1 ep 9.17e-14
+  (e) A g=10: |media(mu_com-mu_sem) - mu_inj| = 2.601e-13 < 1e-8: true
+CONTROLE (d) variante B, mu_inj=0: replicas 1000; theta diferente do sem-deriva: 0; mu diferente: 0
+B g=0 mu_inj 0 : F 0.00 por cento (0 de 1000; Wilson95 [0.00 ; 0.38]) ; |D| mediana 0.00000 p95 0.00000 max 0.00000 ; D medio 0.00000 ; teto sem-deriva 11 com-deriva 11 ; F_semBorda 0.00 por cento (0 de 989) ; media(mu_com-mu_sem) 0.000000e+0 ep 0.00e+0
+B g=1 mu_inj 0.0005 : F 0.50 por cento (5 de 1000; Wilson95 [0.21 ; 1.17]) ; |D| mediana 0.00350 p95 0.02002 max 0.77044 ; D medio 0.00092 ; teto sem-deriva 11 com-deriva 8 ; F_semBorda 0.51 por cento (5 de 989) ; media(mu_com-mu_sem) 5.031487e-4 ep 1.52e-6
+B g=2 mu_inj 0.001 : F 0.90 por cento (9 de 1000; Wilson95 [0.47 ; 1.70]) ; |D| mediana 0.00550 p95 0.03077 max 0.76594 ; D medio 0.00050 ; teto sem-deriva 11 com-deriva 8 ; F_semBorda 0.91 por cento (9 de 989) ; media(mu_com-mu_sem) 1.004081e-3 ep 2.18e-6
+B g=3 mu_inj 0.002 : F 0.80 por cento (8 de 1000; Wilson95 [0.41 ; 1.57]) ; |D| mediana 0.00825 p95 0.03551 max 0.78045 ; D medio -0.00138 ; teto sem-deriva 11 com-deriva 7 ; F_semBorda 0.71 por cento (7 de 989) ; media(mu_com-mu_sem) 2.006782e-3 ep 3.08e-6
+B g=4 mu_inj 0.005 : F 1.30 por cento (13 de 1000; Wilson95 [0.76 ; 2.21]) ; |D| mediana 0.01375 p95 0.06278 max 0.79045 ; D medio -0.00163 ; teto sem-deriva 11 com-deriva 10 ; F_semBorda 1.22 por cento (12 de 986) ; media(mu_com-mu_sem) 5.003344e-3 ep 4.88e-6
+B g=5 mu_inj 0.01 : F 2.00 por cento (20 de 1000; Wilson95 [1.30 ; 3.07]) ; |D| mediana 0.02225 p95 0.10115 max 0.82170 ; D medio -0.00019 ; teto sem-deriva 11 com-deriva 12 ; F_semBorda 1.73 por cento (17 de 983) ; media(mu_com-mu_sem) 9.998965e-3 ep 6.85e-6
+B g=6 mu_inj 0.02 : F 3.10 por cento (31 de 1000; Wilson95 [2.19 ; 4.37]) ; |D| mediana 0.02826 p95 0.15133 max 0.79445 ; D medio 0.00454 ; teto sem-deriva 11 com-deriva 8 ; F_semBorda 2.94 por cento (29 de 986) ; media(mu_com-mu_sem) 1.999325e-2 ep 9.87e-6
+B g=7 mu_inj 0.05 : F 3.90 por cento (39 de 1000; Wilson95 [2.87 ; 5.29]) ; |D| mediana 0.04776 p95 0.23131 max 0.78295 ; D medio 0.00349 ; teto sem-deriva 11 com-deriva 11 ; F_semBorda 3.37 por cento (33 de 980) ; media(mu_com-mu_sem) 4.999299e-2 ep 1.51e-5
+B g=8 mu_inj 0.1 : F 5.40 por cento (54 de 1000; Wilson95 [4.16 ; 6.98]) ; |D| mediana 0.06602 p95 0.28740 max 0.77469 ; D medio -0.00258 ; teto sem-deriva 11 com-deriva 14 ; F_semBorda 5.11 por cento (50 de 979) ; media(mu_com-mu_sem) 9.998086e-2 ep 2.08e-5
+B g=9 mu_inj 0.12569862 : F 6.90 por cento (69 de 1000; Wilson95 [5.49 ; 8.64]) ; |D| mediana 0.07389 p95 0.32473 max 0.73618 ; D medio -0.00323 ; teto sem-deriva 11 com-deriva 7 ; F_semBorda 6.61 por cento (65 de 983) ; media(mu_com-mu_sem) 1.256872e-1 ep 2.31e-5
+B g=10 mu_inj 0.13 : F 7.80 por cento (78 de 1000; Wilson95 [6.29 ; 9.63]) ; |D| mediana 0.07252 p95 0.34064 max 0.71518 ; D medio -0.00680 ; teto sem-deriva 11 com-deriva 6 ; F_semBorda 7.42 por cento (73 de 984) ; media(mu_com-mu_sem) 1.299873e-1 ep 2.32e-5
+CONTROLE (d) variante C, mu_inj=0: replicas 1000; theta diferente do sem-deriva: 0; mu diferente: 0
+C g=0 mu_inj 0 : F 0.00 por cento (0 de 1000; Wilson95 [0.00 ; 0.38]) ; |D| mediana 0.00000 p95 0.00000 max 0.00000 ; D medio 0.00000 ; teto sem-deriva 11 com-deriva 11 ; F_semBorda 0.00 por cento (0 de 989)
+C g=1 mu_inj 0.0005 : F 3.30 por cento (33 de 1000; Wilson95 [2.36 ; 4.60]) ; |D| mediana 0.03076 p95 0.18592 max 0.86322 ; D medio 0.01319 ; teto sem-deriva 11 com-deriva 14 ; F_semBorda 2.64 por cento (26 de 984)
+C g=2 mu_inj 0.001 : F 4.10 por cento (41 de 1000; Wilson95 [3.04 ; 5.51]) ; |D| mediana 0.05326 p95 0.24542 max 0.79445 ; D medio 0.04368 ; teto sem-deriva 11 com-deriva 11 ; F_semBorda 3.36 por cento (33 de 983)
+C g=3 mu_inj 0.002 : F 6.80 por cento (68 de 1000; Wilson95 [5.40 ; 8.53]) ; |D| mediana 0.10140 p95 0.32622 max 0.79445 ; D medio 0.10597 ; teto sem-deriva 11 com-deriva 6 ; F_semBorda 6.40 por cento (63 de 985)
+C g=4 mu_inj 0.005 : F 19.50 por cento (195 de 1000; Wilson95 [17.16 ; 22.07]) ; |D| mediana 0.20130 p95 0.45240 max 0.81145 ; D medio 0.21522 ; teto sem-deriva 11 com-deriva 84 ; F_semBorda 19.91 por cento (181 de 909)
+C g=5 mu_inj 0.01 : F 41.10 por cento (411 de 1000; Wilson95 [38.09 ; 44.18]) ; |D| mediana 0.26219 p95 0.51173 max 0.86872 ; D medio 0.27472 ; teto sem-deriva 11 com-deriva 548 ; F_semBorda 47.79 por cento (216 de 452)
+C g=6 mu_inj 0.02 : F 49.60 por cento (496 de 1000; Wilson95 [46.51 ; 52.69]) ; |D| mediana 0.28082 p95 0.53121 max 0.86872 ; D medio 0.29337 ; teto sem-deriva 11 com-deriva 933 ; F_semBorda 86.57 por cento (58 de 67)
+C g=7 mu_inj 0.05 : F 50.00 por cento (500 de 1000; Wilson95 [46.91 ; 53.09]) ; |D| mediana 0.28207 p95 0.53316 max 0.86872 ; D medio 0.29489 ; teto sem-deriva 11 com-deriva 1000 ; F_semBorda NA por cento (0 de 0)
+C g=8 mu_inj 0.1 : F 50.00 por cento (500 de 1000; Wilson95 [46.91 ; 53.09]) ; |D| mediana 0.28207 p95 0.53316 max 0.86872 ; D medio 0.29489 ; teto sem-deriva 11 com-deriva 1000 ; F_semBorda NA por cento (0 de 0)
+C g=9 mu_inj 0.12569862 : F 50.00 por cento (500 de 1000; Wilson95 [46.91 ; 53.09]) ; |D| mediana 0.28207 p95 0.53316 max 0.86872 ; D medio 0.29489 ; teto sem-deriva 11 com-deriva 1000 ; F_semBorda NA por cento (0 de 0)
+C g=10 mu_inj 0.13 : F 50.00 por cento (500 de 1000; Wilson95 [46.91 ; 53.09]) ; |D| mediana 0.28207 p95 0.53316 max 0.86872 ; D medio 0.29489 ; teto sem-deriva 11 com-deriva 1000 ; F_semBorda NA por cento (0 de 0)
+CONTROLE (d) variante W, mu_inj=0: replicas 1000; theta diferente do sem-deriva: 0; mu diferente: 0
+W g=0 mu_inj 0 : F 0.00 por cento (0 de 1000; Wilson95 [0.00 ; 0.38]) ; |D| mediana 0.00000 p95 0.00000 max 0.00000 ; D medio 0.00000 ; teto sem-deriva 0 com-deriva 0 ; F_semBorda 0.00 por cento (0 de 1000) ; F_vs_p95D_W 0.00 por cento (0 de 1000)
+W g=1 mu_inj 0.0005 : F 3.20 por cento (32 de 1000; Wilson95 [2.28 ; 4.48]) ; |D| mediana 0.03063 p95 0.18532 max 0.86322 ; D medio 0.01135 ; teto sem-deriva 0 com-deriva 0 ; F_semBorda 3.20 por cento (32 de 1000) ; F_vs_p95D_W 3.20 por cento (32 de 1000)
+W g=2 mu_inj 0.001 : F 4.00 por cento (40 de 1000; Wilson95 [2.95 ; 5.40]) ; |D| mediana 0.05326 p95 0.24531 max 0.75394 ; D medio 0.04170 ; teto sem-deriva 0 com-deriva 0 ; F_semBorda 4.00 por cento (40 de 1000) ; F_vs_p95D_W 3.80 por cento (38 de 1000)
+W g=3 mu_inj 0.002 : F 7.20 por cento (72 de 1000; Wilson95 [5.76 ; 8.97]) ; |D| mediana 0.10140 p95 0.34038 max 0.82196 ; D medio 0.10487 ; teto sem-deriva 0 com-deriva 0 ; F_semBorda 7.20 por cento (72 de 1000) ; F_vs_p95D_W 6.90 por cento (69 de 1000)
+W g=4 mu_inj 0.005 : F 19.70 por cento (197 de 1000; Wilson95 [17.35 ; 22.28]) ; |D| mediana 0.20130 p95 0.45256 max 0.82021 ; D medio 0.21505 ; teto sem-deriva 0 com-deriva 0 ; F_semBorda 19.70 por cento (197 de 1000) ; F_vs_p95D_W 18.70 por cento (187 de 1000)
+W g=5 mu_inj 0.01 : F 49.90 por cento (499 de 1000; Wilson95 [46.81 ; 52.99]) ; |D| mediana 0.28145 p95 0.54614 max 0.89147 ; D medio 0.29710 ; teto sem-deriva 0 com-deriva 0 ; F_semBorda 49.90 por cento (499 de 1000) ; F_vs_p95D_W 47.40 por cento (474 de 1000)
+W g=6 mu_inj 0.02 : F 79.30 por cento (793 de 1000; Wilson95 [76.68 ; 81.70]) ; |D| mediana 0.35984 p95 0.63113 max 0.97624 ; D medio 0.37594 ; teto sem-deriva 0 com-deriva 0 ; F_semBorda 79.30 por cento (793 de 1000) ; F_vs_p95D_W 76.90 por cento (769 de 1000)
+W g=7 mu_inj 0.05 : F 92.10 por cento (921 de 1000; Wilson95 [90.26 ; 93.62]) ; |D| mediana 0.44261 p95 0.71353 max 1.07252 ; D medio 0.46132 ; teto sem-deriva 0 com-deriva 0 ; F_semBorda 92.10 por cento (921 de 1000) ; F_vs_p95D_W 91.70 por cento (917 de 1000)
+W g=8 mu_inj 0.1 : F 93.70 por cento (937 de 1000; Wilson95 [92.02 ; 95.05]) ; |D| mediana 0.46799 p95 0.76673 max 1.08877 ; D medio 0.48806 ; teto sem-deriva 0 com-deriva 0 ; F_semBorda 93.70 por cento (937 de 1000) ; F_vs_p95D_W 93.20 por cento (932 de 1000)
+W g=9 mu_inj 0.12569862 : F 94.30 por cento (943 de 1000; Wilson95 [92.69 ; 95.57]) ; |D| mediana 0.47087 p95 0.77064 max 1.08752 ; D medio 0.49062 ; teto sem-deriva 0 com-deriva 0 ; F_semBorda 94.30 por cento (943 de 1000) ; F_vs_p95D_W 93.30 por cento (933 de 1000)
+W g=10 mu_inj 0.13 : F 94.30 por cento (943 de 1000; Wilson95 [92.69 ; 95.57]) ; |D| mediana 0.47162 p95 0.77089 max 1.08727 ; D medio 0.49086 ; teto sem-deriva 0 com-deriva 0 ; F_semBorda 94.30 por cento (943 de 1000) ; F_vs_p95D_W 93.40 por cento (934 de 1000)
+CURVA DE POTENCIA 10^7: menor mu_inj com F>=80 por cento: A nao atingido na grade ; B nao atingido na grade ; C nao atingido na grade ; W (vs p95D de T-255) 0.05 (F 92.10 por cento)
+CONTROLE (f) max F de C sobre a grade: 50.00 por cento (>= 20 por cento exigido: true)
+CRITERIO DE MORTE (variante A) 10^7: (i) F em mu_orig 0.00 por cento > 5: false ; (ii) todos F(mu_inj>0) <= 3 pontos percentuais (F(0)=0.00): true (max F 0.00 por cento)

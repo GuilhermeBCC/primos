@@ -1,0 +1,5 @@
+GT pi(10000000)=664579
+APV2 tempo_s=743.7 nonzero=332191 hasse_violacoes(+1e6 se p=2mod3 nao nulo)=0 zeros_em_p=1mod3=3
+ZEROS_P1MOD3 primeiros: 7 13 181
+V gravado em cache C:\Users\guilh\AppData\Local\Temp\t262\cache7.bin
+Tempo total: 743.8s

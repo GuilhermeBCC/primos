@@ -1,0 +1,2 @@
+7_B exit=0 parede_s=1655.1 ; 7_C exit=0 parede_s=1655.3 ; 7_A exit=0 parede_s=1664.0 ; 7_Whi exit=0 parede_s=1667.5 ; 7_Wlo exit=0 parede_s=1688.6 ; 8_Wlo exit=0 parede_s=2034.4 ; 8_Whi exit=0 parede_s=2036.2 ; 8_C exit=0 parede_s=2289.0 ; 8_B exit=0 parede_s=2303.8 ; 8_A exit=0 parede_s=2310.7
+fase=F78 parede_s=2326.8 pico_cpu_s_somado_dos_vivos(subestima; so lido enquanto vivos)=14435.6

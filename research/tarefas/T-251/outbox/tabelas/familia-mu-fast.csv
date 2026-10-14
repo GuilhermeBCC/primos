@@ -1,18 +1,11 @@
 tarefa;arquivo;linha;valor
-57:   S2_fast      = 10089.403875      mu_fast      = 0.12853071
-59:   diferenca absoluta   mu_det - mu_fast = -0.12604419
+T-091;tabelas/saida_divergencia.txt;57;0.12853071
 T-092;tabelas/saida_10e6_controle_congelado.txt;57;0.12853071
-../../T-092/outbox/tabelas/saida_10e6_controle_congelado.txt:59:   diferenca absoluta   mu_det - mu_fast = -0.12604419
 T-092;tabelas/saida_10e6_sem_oraculo.txt;59;0.12853071
-../../T-092/outbox/tabelas/saida_10e6_sem_oraculo.txt:61:   diferenca absoluta   mu_det - mu_fast = -0.12604419
 T-092;tabelas/saida_10e6_sem_oraculo_sem_fase1.txt;52;0.12853071
-../../T-092/outbox/tabelas/saida_10e6_sem_oraculo_sem_fase1.txt:54:   diferenca absoluta   mu_det - mu_fast = -0.12604419
 T-092;tabelas/saida_10e7.txt;59;0.12569862
-../../T-092/outbox/tabelas/saida_10e7.txt:61:   diferenca absoluta   mu_det - mu_fast = -0.12642628
 T-092;tabelas/saida_3e5_congelado.txt;57;0.13425943
-../../T-092/outbox/tabelas/saida_3e5_congelado.txt:59:   diferenca absoluta   mu_det - mu_fast = -0.12441790
 T-092;tabelas/saida_3e5_escala.txt;59;0.13425943
-../../T-092/outbox/tabelas/saida_3e5_escala.txt:61:   diferenca absoluta   mu_det - mu_fast = -0.12441790
 T-094;tabelas/saida_ambas_1e7.txt;20;0.12569862
 T-094;tabelas/saida_ambas_1e8.txt;20;0.12655748
 T-094;tabelas/saida_amostras_1e7.txt;20;0.12569862
@@ -36,8 +29,5 @@ T-097;tabelas/saida_baseline_6e6.txt;28;0.12622022
 T-097;tabelas/saida_grade_2e6.txt;29;0.12659857
 T-097;tabelas/saida_grade_6e6.txt;29;0.12622022
 T-213;tabelas/saida_10e6_congelado_controle.txt;57;0.12853071
-../../T-213/outbox/tabelas/saida_10e6_congelado_controle.txt:59:   diferenca absoluta   mu_det - mu_fast = -0.12604419
 T-213;tabelas/saida_10e6_escala_controle.txt;59;0.12853071
-../../T-213/outbox/tabelas/saida_10e6_escala_controle.txt:61:   diferenca absoluta   mu_det - mu_fast = -0.12604419
 T-213;tabelas/saida_10e7_oraculo.txt;59;0.12569862
-../../T-213/outbox/tabelas/saida_10e7_oraculo.txt:61:   diferenca absoluta   mu_det - mu_fast = -0.12642628

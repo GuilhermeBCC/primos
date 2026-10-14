@@ -8,5 +8,5 @@ Texto proposto para acrescentar ao FIM de OP-926 (lugar de relação por FONTES-
 | RC-T-087, RC-T-089, RC-T-090, RC-T-096 | abertos | menção a `mu=0.12652340` | relação |
 | T-087, T-089, T-090, T-093, T-096 | concluídas | `mu` 10⁹ em resultado e saídas | relação |
 | T-104 | bloqueada | `MU_R1_intacta = 0.126523399642` a 10⁹ | relação |
-| T-091, T-092, T-094, T-097 | concluídas | `mu_fast` do original em 10⁶ a 10⁸ (0,12853071; 0,12569862; 0,12655748; 0,12659857) | relação (família; lida por trecho) |
+| T-091, T-092, T-094, T-097, T-213 | concluídas | `mu_fast` do original em 10⁶ a 10⁸ (0,12853071; 0,12569862; 0,12655748; 0,12659857; fonte: `tabelas/familia-mu-fast.csv`) | relação (família; lida por trecho) |
 | research/avaliacoes/fluxo-ciencia-2026-09-07/medidas.json | rascunho | número dentro de campos `motivo` capturados | relação |

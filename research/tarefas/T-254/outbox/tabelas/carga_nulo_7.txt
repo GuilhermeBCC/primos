@@ -1,0 +1,2 @@
+antes LoadPercentage=32 FreePhysicalMemoryKB=12422636 hora=2026-10-14T03:37:52.6916858-03:00
+depois LoadPercentage=94 FreePhysicalMemoryKB=12442056 hora=2026-10-14T03:38:34.0179319-03:00

@@ -1,0 +1,54 @@
+== 10^7 ==
+GT comp: GT pi(10000000)=664579 split=332194 ; GT nulo: GT pi(10000000)=664579
+APV2 nulo: undefined
+CONTROLE mu(orig): esta tarefa 0.12569862 ; T-249 0.12569862 ; igual em 8 decimais: true
+CONTROLE mu(guarda): esta tarefa -0.00072766 ; T-249 -0.00072766 ; igual em 8 decimais: true
+CONTROLE mu(corn): esta tarefa 0.11572808 ; T-249 0.11572808 ; igual em 8 decimais: true
+CONTROLE mu(guardacorn): esta tarefa -0.00072766 ; T-249 -0.00072766 ; igual em 8 decimais: true
+CONTROLE mu(v2): esta tarefa -0.00074189 ; T-249 -0.00074189 ; igual em 8 decimais: true
+CONTROLE SEED0 do nulo -0.00074189 ; mu(v2) do comp -0.00074189 ; igual: true
+CONTROLE p95 LEG (M=40) desta tarefa 2.27564e-3 ; p95 correlacionado de T-249 (stats.txt) 0.00227564 ; iguais a ~6 algarismos: true
+FIX primaria (M=1000): FIX p95_t7 2.06718e-3 IC95_boot [1.8979e-3 ; 2.2457e-3] p95/sigma_prev 1.6863 p95_normal_prev(1,6449*sigma) 2.0164e-3 p95_abs 2.4644e-3
+FIX secundaria (M=10000): FIX p95_t7 2.04320e-3 IC95_boot [1.9918e-3 ; 2.0881e-3] p95/sigma_prev 1.6667 p95_normal_prev(1,6449*sigma) 2.0164e-3 p95_abs 2.4213e-3
+FIX primaria: FIX n 1000 mean 5.31872e-5 sd 1.21422e-3 sd/sigma_prev 0.9905 EP_ingenuo(sd/sqrt n) 3.840e-5 mean/EP_ingenuo 1.39 mean/EP_prev(sigma_prev/sqrt n) 1.37 min -3.3462e-3 max 3.7781e-3
+p95 correlacionado de T-249 / p95 FIX = 1.1008
+variante | mu | classe em T-249 | posicao no FIX M=1000 | acima do p95 FIX | acima do IC95 sup | |mu|>p95|mu| | veredito do criterio
+orig | 0.12569862 | fora do nulo (acima do p95 correlacionado) | replicas com mu > mu_v2 0 de 1000 (0.00 por cento) ; z=(mu_v2-mean)/sd 103.478 ; mu_v2/sigma_prev 102.537 ; mu_v2 > p95_t7: true ; mu_v2 > limite sup do IC do p95: true ; |mu_v2| > p95_abs: true | true | true | true | nao dispara
+  secundaria M=10000: replicas com mu > mu_v2 0 de 10000 (0.00 por cento) ; z=(mu_v2-mean)/sd 102.448 ; mu_v2/sigma_prev 102.537 ; mu_v2 > p95_t7: true ; mu_v2 > limite sup do IC do p95: true ; |mu_v2| > p95_abs: true
+guarda | -0.00072766 | dentro do nulo | replicas com mu > mu_v2 732 de 1000 (73.20 por cento) ; z=(mu_v2-mean)/sd -0.643 ; mu_v2/sigma_prev -0.594 ; mu_v2 > p95_t7: false ; mu_v2 > limite sup do IC do p95: false ; |mu_v2| > p95_abs: false | false | false | false | nao dispara
+  secundaria M=10000: replicas com mu > mu_v2 7294 de 10000 (72.94 por cento) ; z=(mu_v2-mean)/sd -0.605 ; mu_v2/sigma_prev -0.594 ; mu_v2 > p95_t7: false ; mu_v2 > limite sup do IC do p95: false ; |mu_v2| > p95_abs: false
+corn | 0.11572808 | fora do nulo (acima do p95 correlacionado) | replicas com mu > mu_v2 0 de 1000 (0.00 por cento) ; z=(mu_v2-mean)/sd 95.267 ; mu_v2/sigma_prev 94.404 ; mu_v2 > p95_t7: true ; mu_v2 > limite sup do IC do p95: true ; |mu_v2| > p95_abs: true | true | true | true | nao dispara
+  secundaria M=10000: replicas com mu > mu_v2 0 de 10000 (0.00 por cento) ; z=(mu_v2-mean)/sd 94.321 ; mu_v2/sigma_prev 94.404 ; mu_v2 > p95_t7: true ; mu_v2 > limite sup do IC do p95: true ; |mu_v2| > p95_abs: true
+guardacorn | -0.00072766 | dentro do nulo | replicas com mu > mu_v2 732 de 1000 (73.20 por cento) ; z=(mu_v2-mean)/sd -0.643 ; mu_v2/sigma_prev -0.594 ; mu_v2 > p95_t7: false ; mu_v2 > limite sup do IC do p95: false ; |mu_v2| > p95_abs: false | false | false | false | nao dispara
+  secundaria M=10000: replicas com mu > mu_v2 7294 de 10000 (72.94 por cento) ; z=(mu_v2-mean)/sd -0.605 ; mu_v2/sigma_prev -0.594 ; mu_v2 > p95_t7: false ; mu_v2 > limite sup do IC do p95: false ; |mu_v2| > p95_abs: false
+v2 | -0.00074189 | dentro do nulo | replicas com mu > mu_v2 734 de 1000 (73.40 por cento) ; z=(mu_v2-mean)/sd -0.655 ; mu_v2/sigma_prev -0.605 ; mu_v2 > p95_t7: false ; mu_v2 > limite sup do IC do p95: false ; |mu_v2| > p95_abs: false | false | false | false | nao dispara
+  secundaria M=10000: replicas com mu > mu_v2 7334 de 10000 (73.34 por cento) ; z=(mu_v2-mean)/sd -0.617 ; mu_v2/sigma_prev -0.605 ; mu_v2 > p95_t7: false ; mu_v2 > limite sup do IC do p95: false ; |mu_v2| > p95_abs: false
+
+== 10^8 ==
+GT comp: GT pi(100000000)=5761455 split=2880517 ; GT nulo: GT pi(100000000)=5761455
+APV2 nulo: APV2 tempo_s=277.6 nonzero=2880514 hasse_violacoes(+1e6 se p=2mod3 nao nulo)=0 zeros_em_p=1mod3=3
+CONTROLE mu(orig): esta tarefa 0.12655748 ; T-249 0.12655748 ; igual em 8 decimais: true
+CONTROLE mu(guarda): esta tarefa 0.00013291 ; T-249 0.00013291 ; igual em 8 decimais: true
+CONTROLE mu(corn): esta tarefa 0.11669095 ; T-249 0.11669095 ; igual em 8 decimais: true
+CONTROLE mu(guardacorn): esta tarefa 0.00013291 ; T-249 0.00013291 ; igual em 8 decimais: true
+CONTROLE mu(v2): esta tarefa 0.00013127 ; T-249 0.00013127 ; igual em 8 decimais: true
+CONTROLE SEED0 do nulo 0.00013127 ; mu(v2) do comp 0.00013127 ; igual: true
+CONTROLE p95 LEG (M=40) desta tarefa 8.34466e-4 ; p95 correlacionado de T-249 (stats.txt) 0.000834463 ; iguais a ~6 algarismos: true
+FIX primaria (M=1000): FIX p95_t7 6.66908e-4 IC95_boot [6.2651e-4 ; 7.3263e-4] p95/sigma_prev 1.6010 p95_normal_prev(1,6449*sigma) 6.8515e-4 p95_abs 7.9482e-4
+FIX secundaria (M=10000): FIX p95_t7 6.99617e-4 IC95_boot [6.7960e-4 ; 7.2109e-4] p95/sigma_prev 1.6796 p95_normal_prev(1,6449*sigma) 6.8515e-4 p95_abs 8.2488e-4
+FIX primaria: FIX n 1000 mean 1.16983e-6 sd 4.10521e-4 sd/sigma_prev 0.9855 EP_ingenuo(sd/sqrt n) 1.298e-5 mean/EP_ingenuo 0.09 mean/EP_prev(sigma_prev/sqrt n) 0.09 min -1.2834e-3 max 1.3233e-3
+p95 correlacionado de T-249 / p95 FIX = 1.2512
+variante | mu | classe em T-249 | posicao no FIX M=1000 | acima do p95 FIX | acima do IC95 sup | |mu|>p95|mu| | veredito do criterio
+orig | 0.12655748 | fora do nulo (acima do p95 correlacionado) | replicas com mu > mu_v2 0 de 1000 (0.00 por cento) ; z=(mu_v2-mean)/sd 308.282 ; mu_v2/sigma_prev 303.827 ; mu_v2 > p95_t7: true ; mu_v2 > limite sup do IC do p95: true ; |mu_v2| > p95_abs: true | true | true | true | nao dispara
+  secundaria M=10000: replicas com mu > mu_v2 0 de 10000 (0.00 por cento) ; z=(mu_v2-mean)/sd 303.115 ; mu_v2/sigma_prev 303.827 ; mu_v2 > p95_t7: true ; mu_v2 > limite sup do IC do p95: true ; |mu_v2| > p95_abs: true
+guarda | 0.00013291 | dentro do nulo | replicas com mu > mu_v2 390 de 1000 (39.00 por cento) ; z=(mu_v2-mean)/sd 0.321 ; mu_v2/sigma_prev 0.319 ; mu_v2 > p95_t7: false ; mu_v2 > limite sup do IC do p95: false ; |mu_v2| > p95_abs: false | false | false | false | nao dispara
+  secundaria M=10000: replicas com mu > mu_v2 3671 de 10000 (36.71 por cento) ; z=(mu_v2-mean)/sd 0.328 ; mu_v2/sigma_prev 0.319 ; mu_v2 > p95_t7: false ; mu_v2 > limite sup do IC do p95: false ; |mu_v2| > p95_abs: false
+corn | 0.11669095 | fora do nulo (acima do p95 correlacionado) | replicas com mu > mu_v2 0 de 1000 (0.00 por cento) ; z=(mu_v2-mean)/sd 284.248 ; mu_v2/sigma_prev 280.140 ; mu_v2 > p95_t7: true ; mu_v2 > limite sup do IC do p95: true ; |mu_v2| > p95_abs: true | true | true | true | nao dispara
+  secundaria M=10000: replicas com mu > mu_v2 0 de 10000 (0.00 por cento) ; z=(mu_v2-mean)/sd 279.484 ; mu_v2/sigma_prev 280.140 ; mu_v2 > p95_t7: true ; mu_v2 > limite sup do IC do p95: true ; |mu_v2| > p95_abs: true
+guardacorn | 0.00013291 | dentro do nulo | replicas com mu > mu_v2 390 de 1000 (39.00 por cento) ; z=(mu_v2-mean)/sd 0.321 ; mu_v2/sigma_prev 0.319 ; mu_v2 > p95_t7: false ; mu_v2 > limite sup do IC do p95: false ; |mu_v2| > p95_abs: false | false | false | false | nao dispara
+  secundaria M=10000: replicas com mu > mu_v2 3671 de 10000 (36.71 por cento) ; z=(mu_v2-mean)/sd 0.328 ; mu_v2/sigma_prev 0.319 ; mu_v2 > p95_t7: false ; mu_v2 > limite sup do IC do p95: false ; |mu_v2| > p95_abs: false
+v2 | 0.00013127 | dentro do nulo | replicas com mu > mu_v2 392 de 1000 (39.20 por cento) ; z=(mu_v2-mean)/sd 0.317 ; mu_v2/sigma_prev 0.315 ; mu_v2 > p95_t7: false ; mu_v2 > limite sup do IC do p95: false ; |mu_v2| > p95_abs: false | false | false | false | nao dispara
+  secundaria M=10000: replicas com mu > mu_v2 3686 de 10000 (36.86 por cento) ; z=(mu_v2-mean)/sd 0.324 ; mu_v2/sigma_prev 0.315 ; mu_v2 > p95_t7: false ; mu_v2 > limite sup do IC do p95: false ; |mu_v2| > p95_abs: false
+
+CONTROLES INVALIDOS (mu de T-249 nao reproduzido em 8 decimais ou SEED0 != mu(v2)): false
+CRITERIO DE MORTE (i: fora->dentro, ii: dentro->fora) DISPARA: false

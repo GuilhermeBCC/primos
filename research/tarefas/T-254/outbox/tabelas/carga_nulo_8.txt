@@ -1,0 +1,12 @@
+depois LoadPercentage=43 FreePhysicalMemoryKB=12686688 hora=2026-10-14T03:37:45.1093250-03:00
+antes LoadPercentage=32 FreePhysicalMemoryKB=12423384 hora=2026-10-14T03:37:52.6956711-03:00
+durante cpu_s=59.5 LoadPercentage=80 FreePhysicalMemoryKB=12458464 hora=2026-10-14T03:38:54.0392939-03:00
+durante cpu_s=119.7 LoadPercentage=36 FreePhysicalMemoryKB=12399428 hora=2026-10-14T03:39:55.2714413-03:00
+durante cpu_s=180.6 LoadPercentage=1 FreePhysicalMemoryKB=12478040 hora=2026-10-14T03:40:56.5192318-03:00
+durante cpu_s=241.6 LoadPercentage=8 FreePhysicalMemoryKB=12447408 hora=2026-10-14T03:41:57.7940878-03:00
+durante cpu_s=302.4 LoadPercentage=11 FreePhysicalMemoryKB=12481852 hora=2026-10-14T03:42:59.0548540-03:00
+durante cpu_s=363.2 LoadPercentage=74 FreePhysicalMemoryKB=12631116 hora=2026-10-14T03:44:00.3446091-03:00
+durante cpu_s=423.9 LoadPercentage=18 FreePhysicalMemoryKB=12433452 hora=2026-10-14T03:45:01.5975719-03:00
+durante cpu_s=484.6 LoadPercentage=33 FreePhysicalMemoryKB=12500244 hora=2026-10-14T03:46:02.8489590-03:00
+durante cpu_s=545.2 LoadPercentage=21 FreePhysicalMemoryKB=12495232 hora=2026-10-14T03:47:04.1169817-03:00
+depois LoadPercentage=28 FreePhysicalMemoryKB=12579580 hora=2026-10-14T03:47:15.2724874-03:00

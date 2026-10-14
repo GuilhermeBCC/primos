@@ -1,0 +1,3 @@
+antes LoadPercentage=19 FreePhysicalMemoryKB=12354408 hora=2026-10-14T03:36:01.8452668-03:00
+durante cpu_s=58.6 LoadPercentage=73 FreePhysicalMemoryKB=12496664 hora=2026-10-14T03:37:03.8227884-03:00
+depois LoadPercentage=7 FreePhysicalMemoryKB=12633344 hora=2026-10-14T03:37:35.0854936-03:00

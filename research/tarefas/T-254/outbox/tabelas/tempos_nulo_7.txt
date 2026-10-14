@@ -1,0 +1,1 @@
+nulo_7 exit= parede_s=41.3 cpu_s_ultima_leitura_em_execucao=0

@@ -1,0 +1,2 @@
+nulo_8 exit= parede_s=102.7 cpu_s_ultima_leitura_em_execucao=0
+nulo_8 exit= parede_s=562.5 cpu_s_ultima_leitura_em_execucao=0

@@ -1,0 +1,49 @@
+ORC p=13 oraculo=7 orig=7 guarda=7 corn=7 guardacorn=7 v2=0
+ORC p=67 oraculo=-11 orig=0 guarda=-11 corn=0 guardacorn=-11 v2=-11
+ORC p=157 oraculo=-14 orig=0 guarda=-14 corn=0 guardacorn=-14 v2=-14
+ORC p=181 oraculo=-26 orig=26 guarda=26 corn=26 guardacorn=26 v2=0
+ORC p=241 oraculo=-17 orig=0 guarda=-17 corn=0 guardacorn=-17 v2=-17
+ORC p=283 oraculo=-25 orig=0 guarda=-25 corn=0 guardacorn=-25 v2=-25
+ORC p=307 oraculo=-19 orig=0 guarda=-19 corn=0 guardacorn=-19 v2=-19
+ORC p=421 oraculo=-22 orig=-22 guarda=-22 corn=0 guardacorn=-22 v2=-22
+ORC p=439 oraculo=-28 orig=0 guarda=-28 corn=0 guardacorn=-28 v2=-28
+ORC p=457 oraculo=-31 orig=0 guarda=-31 corn=0 guardacorn=-31 v2=-31
+ORC p=577 oraculo=-35 orig=0 guarda=-35 corn=0 guardacorn=-35 v2=-35
+ORC p=619 oraculo=-49 orig=0 guarda=-49 corn=-49 guardacorn=-49 v2=-49
+ORC p=661 oraculo=-38 orig=-38 guarda=-38 corn=0 guardacorn=-38 v2=-38
+ORC p=787 oraculo=-31 orig=0 guarda=-31 corn=0 guardacorn=-31 v2=-31
+ORC p=907 oraculo=-59 orig=0 guarda=-59 corn=-59 guardacorn=-59 v2=-59
+ORC p=937 oraculo=-35 orig=0 guarda=-35 corn=0 guardacorn=-35 v2=-35
+ORC p=1051 oraculo=-41 orig=0 guarda=-41 corn=0 guardacorn=-41 v2=-41
+ORC p=1093 oraculo=-43 orig=0 guarda=-43 corn=0 guardacorn=-43 v2=-43
+ORC p=1231 oraculo=-49 orig=0 guarda=-49 corn=0 guardacorn=-49 v2=-49
+ORC p=1237 oraculo=-41 orig=0 guarda=-41 corn=0 guardacorn=-41 v2=-41
+ORC p=1249 oraculo=-53 orig=0 guarda=-53 corn=0 guardacorn=-53 v2=-53
+ORC p=1279 oraculo=-43 orig=0 guarda=-43 corn=0 guardacorn=-43 v2=-43
+ORC p=1381 oraculo=-43 orig=0 guarda=-43 corn=0 guardacorn=-43 v2=-43
+ORC p=1399 oraculo=-61 orig=0 guarda=-61 corn=0 guardacorn=-61 v2=-61
+ORC p=1531 oraculo=-64 orig=0 guarda=-64 corn=0 guardacorn=-64 v2=-64
+ORC p=1543 oraculo=-52 orig=0 guarda=-52 corn=0 guardacorn=-52 v2=-52
+ORC p=1609 oraculo=-77 orig=0 guarda=-77 corn=-77 guardacorn=-77 v2=-77
+ORC p=1663 oraculo=-68 orig=0 guarda=-68 corn=0 guardacorn=-68 v2=-68
+ORC p=1801 oraculo=-73 orig=0 guarda=-73 corn=0 guardacorn=-73 v2=-73
+ORC p=1867 oraculo=-85 orig=0 guarda=-85 corn=-85 guardacorn=-85 v2=-85
+ORC p=1987 oraculo=-49 orig=0 guarda=-49 corn=0 guardacorn=-49 v2=-49
+ORC p=2017 oraculo=-55 orig=0 guarda=-55 corn=0 guardacorn=-55 v2=-55
+ORC p=2089 oraculo=-53 orig=0 guarda=-53 corn=0 guardacorn=-53 v2=-53
+ORC p=2377 oraculo=-79 orig=0 guarda=-79 corn=0 guardacorn=-79 v2=-79
+ORC p=2473 oraculo=-73 orig=0 guarda=-73 corn=0 guardacorn=-73 v2=-73
+ORC p=2503 oraculo=-53 orig=0 guarda=-53 corn=0 guardacorn=-53 v2=-53
+ORC p=2551 oraculo=-52 orig=-52 guarda=-52 corn=0 guardacorn=-52 v2=-52
+ORC p=2557 oraculo=-55 orig=0 guarda=-55 corn=0 guardacorn=-55 v2=-55
+ORC p=2617 oraculo=-86 orig=0 guarda=-86 corn=0 guardacorn=-86 v2=-86
+ORC p=2659 oraculo=-103 orig=0 guarda=-103 corn=-103 guardacorn=-103 v2=-103
+GT pi(10000000)=664579 split=332194
+COLUNAS variante mu S2 zeros_p1mod3 diverge_de_v2 errado_nao_nulo sinal_trocado hasse_violacoes
+VAR orig 0.12569862 83536.66 56109 56113 5 3 0
+VAR guarda -0.00072766 -483.59 1 6 6 3 0
+VAR corn 0.11572808 76910.45 55315 55320 6 3 0
+VAR guardacorn -0.00072766 -483.59 1 6 6 3 0
+VAR v2 -0.00074189 -493.04 3 0 0 0 0
+ORACULO divergentes_testados=40 certos: orig=4 guarda=39 corn=6 guardacorn=39 v2=38
+Tempo total: 85.0s

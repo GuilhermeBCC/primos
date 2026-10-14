@@ -12,7 +12,7 @@ atualizado_em: 2026-10-14
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 936.
+Total: 937.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -96,6 +96,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-936 | `registro` | aberta | — | T-261 via RC-T-261 | 2026-10-14 | [[research/oportunidades/OP-936-montar-contexto-build-hasheia-saida-txt-em-lf-e-o-sha256sum-]] |
 | OP-937 | `defeito` | aberta | — | T-258 | 2026-10-14 | [[research/oportunidades/OP-937-lease-de-5-min-da-reivindicacao-vence-durante-o-pre-registro]] |
 | OP-938 | `registro` | aberta | — | T-258 via RC-T-258 | 2026-10-14 | [[research/oportunidades/OP-938-t-258-concluida-com-tres-ressalvas-de-registro-exclui-em-res]] |
+| OP-939 | `registro` | aberta | — | T-263 via RC-T-263 | 2026-10-14 | [[research/oportunidades/OP-939-t-263-concluida-com-tres-ressalvas-de-redacao-qualquer-vies-]] |
 
 ## Aceitas
 

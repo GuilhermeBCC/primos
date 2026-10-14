@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-266
 ator: critico-T266-s1
 severidade: menor
-estado: aberta
+estado: resolvida
 origem: revisao critica avulsa
 criado_em: 2026-10-14T14:38:16-03:00
-atualizado_em: 2026-10-14T14:38:16-03:00
+atualizado_em: 2026-10-14T19:27:33-03:00
 ---
 
 # RC-T-266 — T-266 R fora do nulo de permutacao, criterio nao dispara, sustentado; quebra em x=0.5 e exploratoria e ja tem leitura algebrica pelo guarda de compute_ap_fast

@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-261
-estado_operacional: resultado_entregue
+estado_operacional: em_conformidade
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: qualquer a_p divergente em p<=4e5 ou |mu_linear(sucessor) - mu_linear(v2 de T-245)| > 1e-8 a 1e8.
 criado_em: 2026-10-14T12:01:36.787Z
-atualizado_em: 2026-10-14T13:08:32.924Z
+atualizado_em: 2026-10-14T16:43:39.406Z
 ---
 
 # T-261 — sucessor de m2_ec_logdetrend.cpp com o mesmo conserto

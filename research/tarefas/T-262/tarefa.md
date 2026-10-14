@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-262
-estado_operacional: reivindicada
+estado_operacional: bloqueada
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: falha se, para mu_inj igual ao mu(original) de T-245, a fracao for acima de 5 por cento em alguma escala (theta discrimina a deriva) ou se, em todas as mu_inj da grade, a fracao ficar dentro de 3 pontos percentuais da fracao sem deriva (theta e cego a deriva linear por construcao; "nao discrimina" passa de ausencia de evidencia a propriedade medida).
 criado_em: 2026-10-14T12:08:28.636Z
-atualizado_em: 2026-10-14T12:50:47.663Z
+atualizado_em: 2026-10-14T16:44:30.415Z
 ---
 
 # T-262 — Potencia de theta_lin com deriva injetada no nulo FIX

@@ -1,13 +1,13 @@
 ---
-id: lease:bc79c52e-be03-46bd-9483-fe8eb2d4e26b
+id: lease:46dd7a86-9331-427c-8939-7360a0e61c37
 tipo_documento: operacao.lease
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 gerado_por: sistema-operacional
-token: bc79c52e-be03-46bd-9483-fe8eb2d4e26b
+token: 46dd7a86-9331-427c-8939-7360a0e61c37
 owner: cientifico-T258-s1
-criada_em: 2026-10-14T12:49:37.154Z
-expira_em: 2026-10-14T12:54:37.154Z
+criada_em: 2026-10-14T16:43:52.265Z
+expira_em: 2026-10-14T20:44:00.127Z
 ---
 
 # Lease operacional

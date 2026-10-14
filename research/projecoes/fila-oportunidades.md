@@ -12,7 +12,7 @@ atualizado_em: 2026-10-14
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 931.
+Total: 933.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -90,8 +90,9 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-923 | `defeito` | aberta | — | T-243 | 2026-10-13 | [[research/oportunidades/OP-923-fontes-t225-openai-math-integral-layout-txt-alvo-sha256-dos-]] |
 | OP-924 | `registro` | aberta | — | T-247 | 2026-10-13 | [[research/oportunidades/OP-924-t-247-proveniencia-dos-fontes-psie-logdetrend-v2-anterior-ao]] |
 | OP-930 | `defeito` | aberta | — | RC-T-250 | 2026-10-13 | [[research/oportunidades/OP-930-propostas-md-de-t-250-fora-do-formato-de-propor-js-sem-taref]] |
-| OP-932 | `pesquisa` | aberta | — | T-253 | 2026-10-14 | [[research/oportunidades/OP-932-sd-de-theta-no-nulo-de-t-245-foi-medido-com-replicas-correla]] |
 | OP-933 | `pesquisa` | aberta | — | T-255 outbox/tabelas/out_nulo_7.txt (RC-T-255) | 2026-10-14 | [[research/oportunidades/OP-933-theta-lin-satura-na-borda-superior-da-grade-de-alpha-no-nulo]] |
+| OP-934 | `registro` | aberta | — | T-259 proposta 2 (decidida por critico-T259-s1); encaminhada por integrador-T259-s1 | 2026-10-14 | [[research/oportunidades/OP-934-theta-de-regressao-e-instrumento-fraco-contra-a-soma-bruta-p]] |
+| OP-935 | `defeito` | aberta | — | T-262 | 2026-10-14 | [[research/oportunidades/OP-935-tarefa-em-reivindicada-com-lease-de-5-min-expirada-nao-tem-a]] |
 
 ## Aceitas
 
@@ -975,4 +976,5 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-928 | `pesquisa` | encerrada | — | RC-T-248 | 2026-10-13 | [[research/oportunidades/OP-928-nulo-de-theta-para-psie-v2-theta-1-0-em-soma-de-media-zero-c]] |
 | OP-929 | `pesquisa` | encerrada | — | RC-T-250 | 2026-10-13 | [[research/oportunidades/OP-929-nulo-de-sinais-aleatorios-de-t-250-a-10-9-tem-media-3-9-ep-e]] |
 | OP-931 | `defeito` | encerrada | — | T-252 | 2026-10-13 | [[research/oportunidades/OP-931-nulo-main-inc-de-t-245-t-249-t-250-semeia-fluxos-deslocados-]] |
+| OP-932 | `pesquisa` | encerrada | — | T-253 | 2026-10-14 | [[research/oportunidades/OP-932-sd-de-theta-no-nulo-de-t-245-foi-medido-com-replicas-correla]] |
 

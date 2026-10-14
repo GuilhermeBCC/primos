@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-253
 ator: critico-T253-s1
 severidade: menor
-estado: aberta
+estado: resolvida
 origem: revisao critica avulsa
 criado_em: 2026-10-14T00:54:20-03:00
-atualizado_em: 2026-10-14T00:54:20-03:00
+atualizado_em: 2026-10-14T03:34:07-03:00
 ---
 
 # RC-T-253 — T-253: numeros reproduzem; 'sem sinal fixo' e 'predicao refutada' lidos alem do que M=40 permite

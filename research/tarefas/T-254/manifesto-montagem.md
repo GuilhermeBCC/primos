@@ -87,7 +87,7 @@ Use somente o bundle. Nao leia o repositorio nem escreva fora da outbox. Se falt
 | artefato:research/tarefas/T-253/outbox/resultado.md | research/tarefas/T-253/outbox/resultado.md | c19d6a9b6d3b1c64be65f0c4804278cc206ee145c384fb0bac6242cd8017b3d6 | referencia: p95 FIX de T-253 a 10^7/10^8 (controle cruzado do nulo re-executado); T-253 devolvida | devolvida |
 | artefato:research/tarefas/T-253/outbox/tabelas/stats_prim_7.txt | research/tarefas/T-253/outbox/tabelas/stats_prim_7.txt | 4c077b511cb5dea204ff031036232dd01c6950a253d3e134d3ffabdd9818778b | referencia: stats FIX M=1000 a 10^7 de T-253; devolvida | devolvida |
 | artefato:research/tarefas/T-253/outbox/tabelas/stats_prim_8.txt | research/tarefas/T-253/outbox/tabelas/stats_prim_8.txt | 4225def31ac5ebeb3aa7ab9cebe787a0b465a766f8a6234c49c0f4f517aa05af | referencia: stats FIX M=1000 a 10^8 de T-253; devolvida | devolvida |
-| OP-931-nulo-main-inc-de-t-245-t-249-t-250-semeia-fluxos-deslocados-.md | research/oportunidades/OP-931-nulo-main-inc-de-t-245-t-249-t-250-semeia-fluxos-deslocados-.md | c9996d20a45dfe162c7de6bcd7d335e4f2c1da27f988f2438af280a4d040e31d | oportunidade de origem |  |
+| OP-931 | research/oportunidades/OP-931-nulo-main-inc-de-t-245-t-249-t-250-semeia-fluxos-deslocados-.md | c9996d20a45dfe162c7de6bcd7d335e4f2c1da27f988f2438af280a4d040e31d | oportunidade de origem |  |
 
 ## Exclusoes
 

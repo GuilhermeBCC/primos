@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-10-14 | sistema | T-258 | criacao | achado em T-258: Lease de 5 min da reivindicacao vence durante o pre-registro e a transicao para executando falha com CLAIM_LEASE_REQUIRED (mesma mensagem para token errado) | b38af55dc4f9 |
+| 2 | 2026-10-14 | revisor-integrador | T-258 | correcao | corpo preenchido pelo integrador: criar deixou o modelo vazio; inclui busca de duplicata contra OP-935 (sobreposicao parcial, nao duplicata) | 0f7c8ffa4d5f |

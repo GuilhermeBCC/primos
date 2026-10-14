@@ -1,0 +1,18 @@
+sigma_previsto 1.225880e-3 ; SEED0 mu -0.00074189 S2 -493.04 theta_lin 1.0165 ; mu_v2 informado -0.00074189
+RHO_MEDIO_PARES_LEG n=40 pares=780 rho_medio=0.400511 sd_ratio_previsto=sqrt(1-rho_medio)=0.774267
+RHO 1 0.348301
+RHO 2 0.395539
+RHO 3 0.399821
+RHO 4 0.401386
+RHO 5 0.403731
+CONTROLE LEG seeds 1..40 contra T-250: 40 de 40 iguais em 8 decimais; max |diff| 4.778e-9
+LEG n 40 mean 1.12029e-3 sd 1.00322e-3 sd/sigma_prev 0.8184 EP_ingenuo(sd/sqrt n) 1.586e-4 mean/EP_ingenuo 7.06 mean/EP_prev(sigma_prev/sqrt n) 5.78 min -4.8291e-4 max 3.2942e-3
+LEG p95_t7 2.27564e-3 IC95_boot [2.1479e-3 ; 3.2942e-3] p95/sigma_prev 1.8563 p95_normal_prev(1,6449*sigma) 2.0164e-3 p95_abs 2.2756e-3
+LEG mu_v2 posicao: replicas com mu > mu_v2 40 de 40 (100.00 por cento) ; z=(mu_v2-mean)/sd -1.856 ; mu_v2/sigma_prev -0.605 ; mu_v2 > p95_t7: false ; mu_v2 > limite sup do IC do p95: false ; |mu_v2| > p95_abs: false
+FIX n 1000 mean 5.31872e-5 sd 1.21422e-3 sd/sigma_prev 0.9905 EP_ingenuo(sd/sqrt n) 3.840e-5 mean/EP_ingenuo 1.39 mean/EP_prev(sigma_prev/sqrt n) 1.37 min -3.3462e-3 max 3.7781e-3
+FIX p95_t7 2.06718e-3 IC95_boot [1.8979e-3 ; 2.2457e-3] p95/sigma_prev 1.6863 p95_normal_prev(1,6449*sigma) 2.0164e-3 p95_abs 2.4644e-3
+FIX mu_v2 posicao: replicas com mu > mu_v2 734 de 1000 (73.40 por cento) ; z=(mu_v2-mean)/sd -0.655 ; mu_v2/sigma_prev -0.605 ; mu_v2 > p95_t7: false ; mu_v2 > limite sup do IC do p95: false ; |mu_v2| > p95_abs: false
+MT n 1000 mean -5.13213e-5 sd 1.22975e-3 sd/sigma_prev 1.0032 EP_ingenuo(sd/sqrt n) 3.889e-5 mean/EP_ingenuo -1.32 mean/EP_prev(sigma_prev/sqrt n) -1.32 min -3.9815e-3 max 3.4909e-3
+MT p95_t7 1.91707e-3 IC95_boot [1.7814e-3 ; 2.0935e-3] p95/sigma_prev 1.5638 p95_normal_prev(1,6449*sigma) 2.0164e-3 p95_abs 2.4755e-3
+MT mu_v2 posicao: replicas com mu > mu_v2 713 de 1000 (71.30 por cento) ; z=(mu_v2-mean)/sd -0.562 ; mu_v2/sigma_prev -0.605 ; mu_v2 > p95_t7: false ; mu_v2 > limite sup do IC do p95: false ; |mu_v2| > p95_abs: false
+FIX x MT: diff medias 1.045e-4 ; razao sd 0.9874

@@ -18,7 +18,7 @@ outbox_opcional: [codigo/*.cpp, codigo/*.js, codigo/*.py, codigo/*.sh, propostas
 
 ## Instrucoes
 
-Proposta pelo executor de T-256, confirmada por critico-T256-s1. Motivo declarado: T-256 mede so o lado 'v2 compativel com o nulo' (sd do nulo FIX entre 0.1006 e 0.1883 nos seis theta [relato: tabelas/stats_t256.txt, campo sd]); sem a curva de poder nao se sabe se 'compativel' separa v2 de uma soma com estrutura de sinal, e o resultado ficaria sem informacao sobre o que o teste enxerga CRITERIO DE MORTE: abandonada a leitura 'o criterio de T-256 discrimina estrutura de sinal' se o f minimo para 80% de deteccao em theta_psiE a 10^8 for maior que 0,10 (fracao medida em outbox/tabelas, M>=1000 por f, grade f em 0, 0,01, 0,02, 0,05, 0,10, 0,20) NAO promover claim e nao escrever em legacy/ (a raiz legada, chamada obsidian/ ate 2026-08-18).
+Montagem por cientifico-T258-s1 (etapa 0). Proposta confirmada por critico-T256-s1; criterio de morte no front matter de tarefa.md. Re-medicao computacional com viés de sinal sintetico; nao afirma novidade matematica (portao de precedencia nao se aplica). Entrega: curva de poder de theta_psiE, theta_S1 (e S3 informativo) a 10^8 (10^7 informativo) contra o nulo FIX de T-256, usando o driver de T-256 (nulo-t256.cpp) estendido com vies f: a_p = +|a_p| com prob (1+f)/2. Grade f em 0, 0,01, 0,02, 0,05, 0,10, 0,20, M>=1000 por f. Controles: f=0 reproduz o nulo de T-256; seed 0 (sinais reais) reproduz os seis theta de v2 (T-248). Todos os .cpp acima declarados com origem_estado antes do primeiro build (OP-921). Pre-registro com sha256 (LF) antes de rodar; declarar carga e tempo (OP-440). g++; sem python; scratch em tmpdir; grep -i -F proibido. Linguagem: o que nao e medido e leitura.
 
 Use somente o bundle. Nao leia o repositorio nem escreva fora da outbox. Se faltar contexto, registre a lacuna sem pesquisar por conta propria.
 
@@ -64,11 +64,32 @@ Use somente o bundle. Nao leia o repositorio nem escreva fora da outbox. Se falt
 | research.protocolo.historico-arquivo.v1 | research/governanca/protocolos/historico-de-arquivo.md | 65b6f57bf3f2d0f844fa7b3b23151eba3447c6c43cea01ee3760b798c7ccf0c8 | Wikilink normativo de research/schemas/historico.schema.md |  |
 | research.protocolo.oportunidades.v1 | research/governanca/protocolos/oportunidades.md | 7ec6767b47386bef7e17a34b58fce39b7b18407553b95c96edd8bf698f127b0d | Wikilink normativo de research/governanca/protocolos/melhoria-continua.md |  |
 | research.schemas.oportunidade.v1 | research/schemas/oportunidade.schema.md | 2eb964914fa488abd383572650bd8be9625496d28b8c6ba8d9abc42d78cd2267 | Wikilink normativo de research/governanca/protocolos/oportunidades.md |  |
+| objeto:psiE | fontes-legadas/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_psiE.cpp | 56570a3d12a93bceb86aed18fa55b28c4e571b5872bdc17ca21465e583706d9f | OBJETO: m2_ec_psiE.cpp (main, snapshots, regress); .cpp declarado antes do primeiro build (OP-921) |  |
+| artefato:T-239/suc | research/tarefas/T-239/outbox/codigo/compute-ap-sucessor.cpp | 5642275fe52d5c5544eaf0a1da4e1e1d815b8585cae920dddc09c38fc8726327 | compute_ap_fast_v2; .cpp declarado antes do primeiro build (OP-921) | falhou |
+| artefato:T-235/corn | research/tarefas/T-235/outbox/codigo/cornacchia-sucessor.cpp | 82eb6a18f8195947749a5780808fa0ca638d624c27feb589c979b7eee03dbaa0 | cornacchia_v2, dependencia de v2; .cpp declarado antes do primeiro build (OP-921) | concluida |
+| artefato:T-256/nulo | research/tarefas/T-256/outbox/codigo/nulo-t256.cpp | 8150ee8efe2029d06e7e865f89b65ec57737d4087487a34344ae8d92dcf1f190 | driver FIX/MT de T-256 (base do driver de T-258); .cpp declarado antes do primeiro build (OP-921) | concluida |
+| artefato:T-256/gera | research/tarefas/T-256/outbox/codigo/gera-copias-t256.js | 66fadbd394e21a50e4168eaa10ac5de6a67c3fa7b1fc0a8221465d5514130eb4 | gerador de psie_nulo.cpp | concluida |
+| artefato:T-256/roda | research/tarefas/T-256/outbox/codigo/roda-t256.sh | 3a3c43b7895eb03bd782d648438d1be793d530c9566419c6571c8e8497f626df | lancador a_p em 40 pedacos + nulo | concluida |
+| artefato:T-256/stats | research/tarefas/T-256/outbox/codigo/stats-t256.js | 38c56826bd4beafb6c91babc113a7bfc8c0b4483d4aed9469964e6914e94e420 | quantis tipo 7, bootstrap, G2 | concluida |
+| artefato:T-256/resultado | research/tarefas/T-256/outbox/resultado.md | 1e9fce90a315181ba3e20df0205764bcfc96f521aefb427da886419dd7000119 | resultado de T-256 (nulo FIX M=2000; sd; limites de poder) | concluida |
+| artefato:T-256/prereg | research/tarefas/T-256/outbox/tabelas/preregistro.txt | 9b01d81492805137ca45e89b93b26d3290ec87cec9342432fec9bd4494b5295a | pre-registro de T-256 (modelo) | concluida |
+| artefato:T-256/stats_out | research/tarefas/T-256/outbox/tabelas/stats_t256.txt | 463fb354e71a4d16935bfef8726da2ee58778b9bedec9bd2b91648aa72687459 | quantis do nulo FIX por celula (referencia de [p2,5;p97,5]) | concluida |
+| artefato:T-256/carga | research/tarefas/T-256/outbox/tabelas/carga.txt | 8bf6810c5cd861a991fd9438d0efb33cd0638b9622b4df61e2947984f35b72ab | carga da maquina (OP-440, modelo) | concluida |
+| artefato:T-256/tempos | research/tarefas/T-256/outbox/tabelas/tempos.txt | fbb5f0ddde09d9c5f4bd2c6ba0a990d1c870732c9736000ce5bd49600b41fbd7 | tempos da fase a_p/nulo (OP-440) | concluida |
+| artefato:T-248/resumo | research/tarefas/T-248/outbox/tabelas/resumo.tsv | 6a2fce31cb372498a523101ba36d11bcb180347b5ee12b8266af85e0699eb7de | theta v2 por escala (controle positivo) | concluida |
+| RC-T-256 | research/revisoes/RC-T-256-t-256-resultado-reproduzido-dois-ajustes-de-escopo-na-lingua.md | 2c0019a5a143204f549bb2013b42c834f208ea51ac4855704310bc9b9d557d96 | parecer critico de T-256 |  |
+| OP-928 | research/oportunidades/OP-928-nulo-de-theta-para-psie-v2-theta-1-0-em-soma-de-media-zero-c.md | 243cfe4c531579d2381a8c0c030ce0bbb768838a41537702959ddc7a3caba1a8 | oportunidade de origem de T-256 |  |
 
 ## Exclusoes
 
 | caminho | motivo |
 |---|---|
+| research/tarefas/T-259/**, research/tarefas/T-260/**, research/tarefas/T-261/**, research/tarefas/T-262/** | rodam em paralelo; nao sao insumo |
+| research/tarefas/T-255/**, research/tarefas/T-257/** | rodam em paralelo / outro programa; nao sao insumo |
+| research/tarefas/T-256/outbox/tabelas/out_nulo.txt, ap_chunks.txt, gera-copias.log, congelamento.txt, research/tarefas/T-256/outbox/propostas.md | saida bruta de 462 KB e logs; as quantidades necessarias estao em stats_t256.txt e resultado.md; o driver regenera |
+| research/tarefas/T-252/**, research/tarefas/T-248/** (exceto resumo.tsv) | o modelo FIX ja esta verbatim em nulo-t256.cpp; theta de v2 em resumo.tsv |
+| fontes-legadas/brain/pesquisas/primos_curva_eliptica/resultados/*.md | documentos publicados; esta tarefa nao mexe em documento |
+| research/tarefas/*/bundle, eventos, projecoes, *.log.md | vistas geradas e copias congeladas |
 
 ## Referencias nao resolvidas
 

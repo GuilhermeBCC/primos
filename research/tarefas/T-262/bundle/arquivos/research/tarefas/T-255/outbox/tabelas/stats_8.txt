@@ -1,0 +1,17 @@
+escala 10^8: theta_lin original 0.8364 (bundle/arquivos/research/tarefas/T-245/outbox/tabelas/out_logd_orig_8.txt) ; theta_lin v2 0.8054 (bundle/arquivos/research/tarefas/T-245/outbox/tabelas/out_logd_v2_8.txt) ; delta = |v2-orig| = 0.0310 (4 casas impressas nas fontes)
+SEED0 mu 0.00013127 S2 756.28 theta_lin 0.8054 ; theta_lin v2 de T-245: 0.8054 ; igual em 4 casas: true
+FIM_FAMILIA LEG n=40 t=347.4s | FIM_FAMILIA FIX n=2000 mu_diferente_entre_caminhos=0 t=564.2s
+CONTROLE LEG seeds 1..40 contra T-245 (bundle/arquivos/research/tarefas/T-245/outbox/tabelas/out_nulo_8.txt): mu igual em 8 casas 40 de 40 ; theta_lin igual em 4 casas 40 de 40
+LEG (esta corrida) theta_lin n 40 mean 0.91860 sd 0.07046 ; linha de T-245 stats.txt: 8 theta_lin n 40 mean 0.918602 sd 0.070464 min 0.736600 max 1.05470 p95t7 1.02075 seed0 0.8054
+CONTROLE FIX: replicas com mu_replica != mu_amostras (bit a bit) 0 de 2000
+CONTROLE FIX mu M=1000 esta corrida: mean 1.16983e-6 sd 4.10521e-4 p95_t7 6.66908e-4
+  T-253 bundle/arquivos/research/tarefas/T-253/outbox/tabelas/stats_prim_8.txt: FIX n 1000 mean 1.16983e-6 sd 4.10521e-4 | FIX p95_t7 6.66908e-4
+FIX_PRIM M=1000 n 1000 mean 0.92720 sd 0.09276 median 0.92768 min 0.4668 max 1.1990 q25 0.8738 q75 0.9884 q05 0.7679 q95 1.0762
+FIX_PRIM M=1000 D=|theta-mediana|: p95_t7 0.18456 IC95_boot [0.17781 ; 0.19386] ; delta 0.0310 ; delta/p95D 0.1680 ; replicas com D >= delta: 718 de 1000 (71.80 por cento) ; delta > p95D: false ; delta > limite sup do IC: false
+FIX_PRIM M=1000 pares disjuntos (seed 2j-1, 2j) |theta_a-theta_b|: n 500 p95_t7 0.23837 IC95_boot [0.22494 ; 0.25982] ; pares com diferenca >= delta: 407 de 500 (81.40 por cento) ; delta > p95_pares: false
+FIX_SEC M=2000 n 2000 mean 0.92697 sd 0.09393 median 0.92668 min 0.4668 max 1.2000 q25 0.8709 q75 0.9877 q05 0.7726 q95 1.0782
+FIX_SEC M=2000 D=|theta-mediana|: p95_t7 0.18907 IC95_boot [0.18005 ; 0.19630] ; delta 0.0310 ; delta/p95D 0.1640 ; replicas com D >= delta: 1453 de 2000 (72.65 por cento) ; delta > p95D: false ; delta > limite sup do IC: false
+FIX_SEC M=2000 pares disjuntos (seed 2j-1, 2j) |theta_a-theta_b|: n 1000 p95_t7 0.24536 IC95_boot [0.23756 ; 0.26457] ; pares com diferenca >= delta: 807 de 1000 (80.70 por cento) ; delta > p95_pares: false
+sd theta FIX_PRIM / sd theta LEG (esta corrida, 40 replicas) = 1.3164 ; dentro de 10 por cento (0,9-1,1): false
+delta / sd theta FIX_PRIM = 0.3342
+CRITERIO DE MORTE T-255 (escala 10^8): delta 0.0310 > p95D 0.18456: false

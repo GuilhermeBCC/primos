@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-259
-estado_operacional: criada
+estado_operacional: executando
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: a leitura 'o theta 1,500 publicado e efeito de a_p com sinal/magnitude defeituosos, nao de soma de media zero' e abandonada se theta_psiE do original a 10^8 (1.5001 em T-248 resumo.tsv) cair dentro de [p2,5;p97,5] do nulo do original (fonte: tabelas da outbox)
 criado_em: 2026-10-14T12:00:17.969Z
-atualizado_em: 2026-10-14T12:00:17.969Z
+atualizado_em: 2026-10-14T12:50:30.191Z
 ---
 
 # T-259 — nulo de theta com |a_p| do compute_ap_fast original (psiE orig) a 10^7 e 10^8

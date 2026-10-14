@@ -61,7 +61,7 @@ Comandos: `g++ -O3 -march=native -ffp-contract=off -std=c++17 -DMAXP_VAL=1000000
 
 - Diferenca de `mu_linear` impresso contra a referencia: **0** nas 8 casas; o limite do criterio e 1e-8, que equivale a 1 unidade do ultimo digito. Limite independente: `S2` impresso difere em 0.01 entre as duas corridas, logo `|dS2| < 0.02` e `|dmu| < 0.02/5761455 < 3.5e-9 < 1e-8` (mesmo argumento de T-257 §5). Predicao de pre-registro: delta(mu) ~ 1,5e-9 (p=13 e 181 resolvidos); consistente com o `S2` impresso (756.28 -> 756.29) e com `Small primes done: S2=7.58 -> 7.59` (p=13 e 181 estao nos 1229 primos pequenos).
 - `tabelas/diff_v2puro_vs_T245.txt`: o sucessor em modo v2 puro difere da saida de T-245 **apenas em 2 linhas de tempo** (`Tempo`, `Tempo total`); todo o resto (tabelas M2, theta, log fit) igual, apos remover CR.
-- `tabelas/diff_sucessor_vs_v2puro.txt`: v3 so mexe em `S2` (756.28 -> 756.29), `Log fit` B e valores `S2_raw` de linhas diagnosticas (`diff` contra o controle); `R2`, `C_log` e `theta` impressos (RAW 0.8387 etc., ver os arquivos) sao a leitura da saida, nao recomputada por mim.
+- `tabelas/diff_sucessor_vs_v2puro.txt`: v3 so mexe em `S2` (756.28 -> 756.29), `Log fit` B e valores `S2_raw` de linhas diagnosticas (`diff` contra o controle); `R2`, `C_log` e `theta` impressos sao a leitura da saida, nao recomputada por mim.
 - Saidas brutas tem CRLF (redirecao do Windows): 176 CR em cada (medido por contagem do byte 13 em `node -e`); comparei com `tr -d '\r'`.
 
 ## 5. Tempo e carga (OP-440; informativo, nao e criterio)
@@ -91,4 +91,4 @@ Antes dos builds: `%CPU` = 28, memoria livre 13595452 KB (`tabelas/carga_antes.t
 
 ## 9. Transferencia
 
-A estrutura abstrata deste resultado (trocar uma funcao inteira por um sucessor ja validado e medir equivalencia por um oraculo independente mais um agregado de referencia) se aplica a outra frente? **sim.** Frentes candidatas: os outros produtores com `compute_ap` propria (`m2_ec_psiE`, `m2_ec_detrended`), que T-239 §6 nao classificou. Custo real de testar: um gerador analogo + 45 s de harness a 4e5 + um 1e8 (de 330 a 640 s conforme a carga). Risco de falsa analogia: esses programas podem ter `main` ou estatistica diferentes, entao o diff da secao 2 teria de ser refeito; a igualdade de `a_p` nao implica igualdade das estatisticas de saida.
+A estrutura abstrata deste resultado (trocar uma funcao inteira por um sucessor ja validado e medir equivalencia por um oraculo independente mais um agregado de referencia) se aplica a outra frente? **sim.** Frentes candidatas: os outros produtores com `compute_ap` propria (`m2_ec_psiE`, `m2_ec_detrended`), que T-239 §6 nao classificou. Custo real de testar: um gerador analogo + 45 s de harness a 4e5 + um 1e8 (tempo depende da carga, ver secao 5). Risco de falsa analogia: esses programas podem ter `main` ou estatistica diferentes, entao o diff da secao 2 teria de ser refeito; a igualdade de `a_p` nao implica igualdade das estatisticas de saida.

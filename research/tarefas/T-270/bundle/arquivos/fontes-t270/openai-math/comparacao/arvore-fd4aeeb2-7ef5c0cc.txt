@@ -1,0 +1,48 @@
+# conferencia: diff de arvore openai/math fd4aeeb2 -> 7ef5c0cc (T-270, cientifico-T270-s1, 2026-10-26)
+
+motor: git 2.47.1.windows.2; GNU grep 3.0. Clone sem blobs: git clone --filter=blob:none --no-checkout https://github.com/openai/math ; HEAD = 7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a
+comando: git diff --name-status fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb 7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a > diff.txt
+denominador: 40615 caminhos alterados ( 40569 A 46 M ); sem D (nenhum caminho removido). Comparar so por nome de caminho: o conteudo de arquivos fora de CONTENTS/formalization nao foi lido.
+
+## busca dos caminhos das seis familias (003, 007, 011, 012, 021, 026)
+comando: grep -E -c '<padrao>' diff.txt
+padrao: Quasi-Riemann|Landau-Siegel|Ordinary-two-point|Weighted-Dilation|Poisson-Dirichlet|Prime-Predecessors|joint-Dickman|Jacobsthal|large-prime-gaps|lean/docs/(003|007|011|012|021|026)\.|ComparatorChallenges/(QuasiRiemannHypothesis|DirichletSevenEighths|HeckeSevenEighths|SiegelZeros|OrdinaryElliott|OrdinaryTwoPointCorrelations|JointDickman|Jacobsthal|JacobsthalImproved|PrimeGaps)\.
+resultado: 0 caminhos
+controle positivo, mesma varredura (diff.txt, mesmo grep): 'Exponential-Time-Hypothesis' = 6; 'Local-smoothing' = 25; 'lean/docs/(032|079|378)\.md' = 3
+
+## diretorios de preprints tocados (grep 'preprints/' diff.txt | cut -d/ -f2 | sort -u)
+- Local-smoothing-for-the-Euclidean-wave-equation-October-25-2026 (25 caminhos)
+- The-Exponential-Time-Hypothesis-is-False-October-25-2026 (6 caminhos)
+- The-maximum-number-of-mutually-unbiased-bases-in-dimension-six-September-24-2026 (310 caminhos)
+
+## caminhos modificados (M) fora de lean/OAI e lean/ComparatorChallenges (grep '^M' diff.txt | grep -v -E 'lean/(OAI|ComparatorChallenges)/')
+M	CONTENTS.md
+M	README.md
+M	history.md
+M	lean/OAI.lean
+M	lean/docs/027.md
+M	lean/docs/066.md
+M	lean/docs/195.md
+M	lean/docs/237.md
+M	lean/docs/301.md
+M	lean/formalization.yaml
+M	lean/lakefile.lean
+M	overview.pdf
+M	overview.tex
+M	preprints/The-maximum-number-of-mutually-unbiased-bases-in-dimension-six-September-24-2026/README.md
+
+## lean/docs tocados (grep 'lean/docs/' diff.txt)
+M	lean/docs/027.md
+A	lean/docs/032.md
+M	lean/docs/066.md
+A	lean/docs/079.md
+M	lean/docs/195.md
+M	lean/docs/237.md
+M	lean/docs/301.md
+A	lean/docs/378.md
+
+## fontes Lean das seis familias (diretorios dos 'file:' de fontes-t225/openai-math/formalization-extrato.yaml: DirichletL, Jacobsthal, SiegelZeros)
+comando: grep -E -c 'lean/OAI/NumberTheory/(DirichletL|Jacobsthal|SiegelZeros)/' diff.txt  -> 0
+controle positivo (existencia no commit antigo, mesma raiz): git ls-tree -r --name-only fd4aeeb2ee4f -- lean/OAI/NumberTheory | grep -E -c 'lean/OAI/NumberTheory/(DirichletL|Jacobsthal|SiegelZeros)/' -> 4051
+controle positivo (a varredura enxerga adicao em lean/OAI/NumberTheory): grep -c '^A.*lean/OAI/NumberTheory/PadicHodge/' diff.txt -> 4921
+leitura: nenhum arquivo Lean das fontes das seis familias mudou por nome de caminho; as 5784 adicoes em lean/OAI/NumberTheory sao de outras subpastas (PadicHodge 4921, ArithmeticGroups 612, ...) e pertencem a familia 032 (Hodge CM) so por inferencia do nome - nao lido.

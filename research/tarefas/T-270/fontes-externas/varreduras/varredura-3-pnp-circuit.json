@@ -1,0 +1,756 @@
+{
+  "motor": "rg-harness",
+  "motor_versao": "ripgrep 14.1.1 (rev eecfd55deb)",
+  "motor_porque": "nao ha binario `rg` no PATH; o ripgrep que responde aqui e o embutido no executavel do Claude Code, despachado por ARGV0=rg. Rota FRAGIL: o caminho e versionado e some quando o harness atualizar",
+  "semantica_matcher": "ripgrep com reconferencia JavaScript apenas das linhas devolvidas; divergencia inversa nao aferida",
+  "paridade_bidirecional_aferida": false,
+  "consultas": [
+    "P *(=|≠|!=|vs\\.?|versus) *NP",
+    "NP *(≠|!=) *P",
+    "time hypothesis",
+    "lower bound",
+    "cota inferior",
+    "circuit",
+    "circuito"
+  ],
+  "modo": "regex",
+  "ignorar_caso": true,
+  "raizes": [
+    "research/linhagens",
+    "research/evidencias",
+    "research/labs",
+    "research/objetivos",
+    "artigos",
+    "fontes-legadas",
+    "fontes-t225/git"
+  ],
+  "arquivos_declarados": [],
+  "arquivos_varridos": 2156,
+  "arquivos_ilegiveis": [
+    "artigos/06_tensorial_uniformity/en/main.pdf",
+    "artigos/07_selberg_duplication/preprint_selberg_duplication.pdf",
+    "artigos/09_paley_clique_ramsey/preprint_paley_clique_ramsey.pdf",
+    "artigos/_outros-do-legado/labs/curvas_elipticas_schoof/artigo/preprint_cm_resonance.pdf",
+    "artigos/_outros-do-legado/labs_archive/relacao_primo_quadrado_avancado/paper_kummercarries.pdf",
+    "artigos/_outros-do-legado/labs_archive/relacao_primo_quadrado_avancado/paper_spectralsquarefree.pdf",
+    "artigos/extras/revisao_documentos_teoricos/pub2_fita_laboratorio/artigo2_fita_laboratorio.pdf",
+    "artigos/extras/revisao_documentos_teoricos/pub3_nota_autocorrelacao/nota_autocorrelacao_hl.pdf",
+    "artigos/figuras/fig1_ck_growth.pdf",
+    "artigos/figuras/fig1_ck_growth.png",
+    "artigos/figuras/fig2_rho_theorem.pdf",
+    "artigos/figuras/fig2_rho_theorem.png",
+    "artigos/figuras/fig3_angular_dist.pdf",
+    "artigos/figuras/fig3_angular_dist.png",
+    "artigos/figuras/fig4_m2_thermometer.pdf",
+    "artigos/figuras/fig4_m2_thermometer.png",
+    "artigos/puzzle135_dossie/dossie_puzzle135.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/bhowmik_barman_2022_peisert_complete_subgraphs_arxiv2205.03928.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/bhowmik_barman_2023_cliques_orders_three_four_paley_type_arxiv2301.07021.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/bringmann_kane_pujahari_2020_moments_trace_frobenius_arithmetic_progressions_arxiv2010.15325.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/bringmann_kane_pujahari_2021_odd_moments_trace_frobenius_arxiv2112.08205.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/brouwer_martin_2021_triple_intersection_numbers_paley_arxiv2109.03654.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/buchaev_tsfasman_2026_quadratic_residue_patterns_length_4_5_arxiv2607.17418.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/carlitz_1956_number_solutions_particular_equation_finite_field.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/carlitz_1956_scan_pages/carlitz_1956_page_01.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/carlitz_1956_scan_pages/carlitz_1956_page_02.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/carlitz_1956_scan_pages/carlitz_1956_page_03.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/carlitz_1956_scan_pages/carlitz_1956_page_04.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/carlitz_1956_scan_pages/carlitz_1956_page_05.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/conrad_2014_quadratic_residue_patterns_modulo_prime.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/dawsey_mccarthy_2020_formula_3_6_crop.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/dawsey_mccarthy_2020_formulas_3_7_3_11_crop.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/dawsey_mccarthy_2020_generalized_paley_complete_subgraphs_arxiv2006.14716.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/dawsey_mccarthy_2020_p7_formula_3_6.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/dawsey_mccarthy_2020_p7_formula_3_6_700dpi.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/dawsey_mccarthy_2021_hypergeometric_functions_modular_forms_arxiv2101.06303.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/evans_pulham_sheehan_1981_complete_subgraphs_pulham.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/fuselier_2007_hypergeometric_finite_fields_modular_forms_elliptic_curves.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/greene_1987_hypergeometric_functions_finite_fields.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/greene_1987_p83_corollary_3_14.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/greene_1987_p84_theorem_3_15.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/greene_1987_p90_theorem_4_9.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/greene_1987_p97_theorem_4_37.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/greene_1987_theorems_3_15_3_20-09.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/greene_1987_theorems_3_15_3_20-10.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1985_scan_pages/katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus_page_01.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1985_scan_pages/katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus_page_02.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1985_scan_pages/katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus_page_03.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1985_scan_pages/katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus_page_04.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1985_scan_pages/katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus_page_05.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1985_scan_pages/katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus_page_06.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1985_scan_pages/katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus_page_07.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1985_scan_pages/katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus_page_08.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1985_scan_pages/katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus_page_09.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1987_scan_pages/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_01.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1987_scan_pages/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_02.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1987_scan_pages/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_03.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1987_scan_pages/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_04.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1987_scan_pages/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_05.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1987_scan_pages/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_06.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1987_scan_pages/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_07.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1987_scan_pages/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_08.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1987_scan_pages/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_09.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1987_scan_pages/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_10.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1987_scan_pages/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_11.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/kiritchenko_tsfasman_vladuts_zakharevich_2025_quadratic_residue_patterns_k3_arxiv2403.16326.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/kovacikova_2018_induced_subgraphs_srg_arxiv1812.05353.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/kunisky_yu_2023_sos_lower_bound_paley_clique.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/mccarthy_springfield_2024_hypergeometric_orbits_generalized_paley.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/parnami_agrawal_rajwade_1982_jacobi_sums_cyclotomic_numbers.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/parnami_agrawal_rajwade_1982_scan_pages/parnami_agrawal_rajwade_1982_jacobi_sums_cyclotomic_numbers_page_01.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/parnami_agrawal_rajwade_1982_scan_pages/parnami_agrawal_rajwade_1982_jacobi_sums_cyclotomic_numbers_page_02.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/parnami_agrawal_rajwade_1982_scan_pages/parnami_agrawal_rajwade_1982_jacobi_sums_cyclotomic_numbers_page_03.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/parnami_agrawal_rajwade_1982_scan_pages/parnami_agrawal_rajwade_1982_jacobi_sums_cyclotomic_numbers_page_04.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/parnami_agrawal_rajwade_1982_scan_pages/parnami_agrawal_rajwade_1982_jacobi_sums_cyclotomic_numbers_page_05.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/parnami_agrawal_rajwade_1982_scan_pages/parnami_agrawal_rajwade_1982_jacobi_sums_cyclotomic_numbers_page_06.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/parnami_agrawal_rajwade_1982_scan_pages/parnami_agrawal_rajwade_1982_jacobi_sums_cyclotomic_numbers_page_07.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/pech_2014_highly_regular_strongly_regular_graphs_arxiv1404.7716.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/reichard_2014_srg_7_vertex_condition_arxiv1401.6816.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/yip_2020_clique_number_paley_prime_power_arxiv2004.01175.pdf"
+  ],
+  "linhas_divergentes": 0,
+  "lotes_do_motor": 6,
+  "hits": [
+    {
+      "termo": "lower bound",
+      "arquivo": "artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex",
+      "linha": 218,
+      "trecho": "Jacobsthal's function and covering systems have been studied since Erd\\H{o}s \\cite{Erdos50}. The quadratic upper bound $j(P_n\\#) = O(n^2)$ was proved by Iwaniec \\cite{Iwaniec78}. Computational evaluations of $j(P_n\\#)$ for small primorials are tabulated in the OEIS \\cite{OEIS_A048670}; larger values have been computed by Hajdu and Saradha \\cite{HajduSaradha12}. The state-of-the-art lower bounds on maximal prime gaps (which are related to Jacobsthal's function for smooth moduli) were established by Ford, Green, Konyagin, Maynard, and Tao \\cite{FGKMT18}."
+    },
+    {
+      "termo": "lower bound",
+      "arquivo": "artigos/_outros-do-legado/labs_archive/ramsey_isomorfismo_5v/PREPRINT.md",
+      "linha": 406,
+      "trecho": "8. Cai, J., Fürer, M., & Immerman, N. (1992). An optimal lower bound on the number of variables for graph identification. *Combinatorica*, 12(4), 389–410."
+    },
+    {
+      "termo": "lower bound",
+      "arquivo": "artigos/_outros-do-legado/labs_archive/ramsey_isomorfismo_5v/preprint.tex",
+      "linha": 864,
+      "trecho": "\\newblock An optimal lower bound on the number of variables for"
+    },
+    {
+      "termo": "lower bound",
+      "arquivo": "artigos/_outros-do-legado/labs_archive/ramsey_paley_clique/docs/PREPRINT_DRAFT.md",
+      "linha": 17,
+      "trecho": "3. **Ramsey bounds**: As applications, we obtain $R(18,18) > 5981$, $R(20,20) > 5981$, and $R(22,22) > 5273$ via certified cliques in Paley graphs. In particular, $R(18,18) > 5981$ improves previous constructive bounds by a factor of $14.3\\times$ over the Erdős probabilistic lower bound."
+    },
+    {
+      "termo": "lower bound",
+      "arquivo": "artigos/_outros-do-legado/labs_archive/ramsey_paley_clique/docs/PREPRINT_DRAFT.md",
+      "linha": 39,
+      "trecho": "The lower bound follows from the greedy algorithm combined with the Weil bound [GS71], while the upper bound is due to Hanson and Petridis [HP21], improving the classical $\\sqrt{p}$ bound. The **Paley Clique Conjecture** asserts that $\\omega(P_p) = O(\\log p)$, matching the behavior of $G(p,1/2)$ where $\\omega \\approx 2\\log_2 p$."
+    },
+    {
+      "termo": "lower bound",
+      "arquivo": "artigos/_outros-do-legado/labs_archive/ramsey_paley_clique/docs/PREPRINT_DRAFT.md",
+      "linha": 45,
+      "trecho": "By the self-complementarity of $P_p$ ($\\overline{P_p} \\cong P_p$), we have $\\alpha(P_p) = \\omega(P_p)$. The Ramsey number $R(k,k)$ satisfies $R(k,k) > p$ whenever $\\omega(P_p) < k$. This provides **constructive** lower bounds for diagonal Ramsey numbers, as opposed to the probabilistic bounds of Erdős [Erd47]."
+    },
+    {
+      "termo": "lower bound",
+      "arquivo": "artigos/_outros-do-legado/labs_archive/ramsey_paley_clique/docs/PREPRINT_DRAFT.md",
+      "linha": 180,
+      "trecho": "**Comparison with Erdős bound**: The probabilistic lower bound gives $R(k,k) > (1+o(1)) k \\sqrt{2} / (2e) \\cdot 2^{k/2}$. For $k=18$: $R(18,18) > 418$ (Erdős) vs $R(18,18) > 5981$ (our result, $14.3\\times$ improvement). For $k=22$: $R(22,22) > 1456$ (Erdős) vs $R(22,22) > 5273$ (our result, $3.6\\times$ improvement). $\\square$"
+    },
+    {
+      "termo": "lower bound",
+      "arquivo": "artigos/_outros-do-legado/labs_archive/ramsey_paley_clique/docs/PREPRINT_DRAFT.md",
+      "linha": 332,
+      "trecho": "### 6.4 Martingale: Reproduces Greedy Lower Bound"
+    },
+    {
+      "termo": "lower bound",
+      "arquivo": "artigos/_outros-do-legado/labs_archive/ramsey_paley_clique/docs/PREPRINT_DRAFT.md",
+      "linha": 389,
+      "trecho": "- [GR90] Graham, S.W., Ringrose, C.J. (1990). Lower bounds for least quadratic non-residues. *Analytic Number Theory (Allerton Park, 1989)*, 269–309."
+    },
+    {
+      "termo": "lower bound",
+      "arquivo": "artigos/06_tensorial_uniformity/en/main.tex",
+      "linha": 245,
+      "trecho": "This entropy lower bound prevents concentration in any single Fourier mode. However, this argument applies to the \\emph{uniform} distribution on coprimes, not to $\\Lambda$ directly. Formalizing the connection requires showing that $\\Lambda$ is sufficiently ``close'' to uniform in a suitable sense (see Section~\\ref{sec:counter})."
+    },
+    {
+      "termo": "lower bound",
+      "arquivo": "artigos/09_paley_clique_ramsey/preprint_paley_clique_ramsey.tex",
+      "linha": 138,
+      "trecho": "provides constructive lower bounds for diagonal Ramsey numbers."
+    },
+    {
+      "termo": "lower bound",
+      "arquivo": "artigos/09_paley_clique_ramsey/preprint_paley_clique_ramsey.tex",
+      "linha": 154,
+      "trecho": "registry reports no violation on 116 primes), together with the Graham--Ringrose lower bound"
+    },
+    {
+      "termo": "lower bound",
+      "arquivo": "artigos/09_paley_clique_ramsey/preprint_paley_clique_ramsey.tex",
+      "linha": 804,
+      "trecho": "for Ramsey number lower bounds.  By definition, if $\\omega(P_p) = k-1$"
+    },
+    {
+      "termo": "circuit",
+      "arquivo": "artigos/extras/quantum_primorial_sieve.tex",
+      "linha": 18,
+      "trecho": "\\title{The Quantum Primorial Sieve:\\\\CRT Decomposition as a Natural Quantum Circuit}"
+    },
+    {
+      "termo": "circuit",
+      "arquivo": "artigos/extras/quantum_primorial_sieve.tex",
+      "linha": 26,
+      "trecho": "We show that the Sieve of Eratosthenes over primorial moduli $P_k\\# = \\prod_{i=1}^k p_i$ admits a natural formulation as a quantum circuit on qudits. The Chinese Remainder Theorem provides the tensor product decomposition of the Hilbert space $\\mathcal{H}_{P_k\\#} = \\bigotimes_{i=1}^k \\mathcal{H}_{p_i}$, where each prime $p_i$ defines a qudit of dimension $p_i$. The sieve is a factorizable projector $\\Pi = \\bigotimes(I - |0\\rangle\\langle 0|)$, the Quantum Fourier Transform factorizes as $\\mathrm{QFT} = \\bigotimes \\mathrm{QFT}_{p_i}$ with exponential speedup, and the Quadratic Elevation $n \\mapsto n^2$ corresponds to a diagonal squaring gate that implements Selberg's spectral doubling. We verify numerically that the post-sieve state has maximal entanglement entropy, providing heuristic motivation for the Tensorial Uniformity Conjecture \\cite{henrique2026uniformity} ($C_k = O(k)$) via the Maassen--Uffink relation. However, since the uniformity applies to the \\emph{uniform} distribution on coprimes rather than to the von Mangoldt function $\\Lambda$, the connection remains heuristic (see \\cite{henrique2026uniformity} for the full analysis)."
+    },
+    {
+      "termo": "circuit",
+      "arquivo": "artigos/extras/quantum_primorial_sieve.tex",
+      "linha": 126,
+      "trecho": "\\section{The Complete Circuit}"
+    },
+    {
+      "termo": "circuit",
+      "arquivo": "artigos/extras/quantum_primorial_sieve.tex",
+      "linha": 128,
+      "trecho": "The quantum primorial sieve circuit consists of:"
+    },
+    {
+      "termo": "circuit",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/artigo_final_primorial_dilation.md",
+      "linha": 308,
+      "trecho": "# Parte VII — O Circuito Completo"
+    },
+    {
+      "termo": "circuito",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/artigo_final_primorial_dilation.md",
+      "linha": 308,
+      "trecho": "# Parte VII — O Circuito Completo"
+    },
+    {
+      "termo": "circuit",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/compilado_resultados_teoria_rh_2026-05-15.md",
+      "linha": 256,
+      "trecho": "### 8. De Bruijn-Newman, Termodinâmica, Topologia, Química e Circuito Quântico"
+    },
+    {
+      "termo": "circuito",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/compilado_resultados_teoria_rh_2026-05-15.md",
+      "linha": 256,
+      "trecho": "### 8. De Bruijn-Newman, Termodinâmica, Topologia, Química e Circuito Quântico"
+    },
+    {
+      "termo": "circuit",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/compilado_resultados_teoria_rh_2026-05-15.md",
+      "linha": 263,
+      "trecho": "- `resultado_circuito_quantico.md`"
+    },
+    {
+      "termo": "circuito",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/compilado_resultados_teoria_rh_2026-05-15.md",
+      "linha": 263,
+      "trecho": "- `resultado_circuito_quantico.md`"
+    },
+    {
+      "termo": "circuit",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/compilado_resultados_teoria_rh_2026-05-15.md",
+      "linha": 276,
+      "trecho": "- A linha de circuito quântico interpreta a decomposição CRT como produto"
+    },
+    {
+      "termo": "circuito",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/compilado_resultados_teoria_rh_2026-05-15.md",
+      "linha": 276,
+      "trecho": "- A linha de circuito quântico interpreta a decomposição CRT como produto"
+    },
+    {
+      "termo": "circuit",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/compilado_resultados_teoria_rh_2026-05-15.md",
+      "linha": 314,
+      "trecho": "| `circuito_quantico_primorial.cpp` | Entropia/estrutura tensorial CRT |"
+    },
+    {
+      "termo": "circuito",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/compilado_resultados_teoria_rh_2026-05-15.md",
+      "linha": 314,
+      "trecho": "| `circuito_quantico_primorial.cpp` | Entropia/estrutura tensorial CRT |"
+    },
+    {
+      "termo": "circuit",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/LOG_PESQUISA.md",
+      "linha": 22,
+      "trecho": "| 9 | `rh_quantum_primorial_circuit.md` | 🔴 Precisa infra | Simulador quântico |"
+    },
+    {
+      "termo": "lower bound",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/LOG_PESQUISA.md",
+      "linha": 427,
+      "trecho": "C_7 = 8.21 é um LOWER BOUND do máximo real (pode ser maior)."
+    },
+    {
+      "termo": "circuit",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/rh_quantum_primorial_circuit.md",
+      "linha": 1,
+      "trecho": "# O Circuito Quântico Primorial"
+    },
+    {
+      "termo": "circuito",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/rh_quantum_primorial_circuit.md",
+      "linha": 1,
+      "trecho": "# O Circuito Quântico Primorial"
+    },
+    {
+      "termo": "circuit",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/rh_quantum_primorial_circuit.md",
+      "linha": 8,
+      "trecho": "Demonstramos que o Crivo de Eratóstenes sobre módulos primoriais admite uma formulação natural como **circuito quântico** sobre qudits. O Teorema do Resto Chinês fornece a decomposição tensorial do espaço de Hilbert, o crivo é um projector factorizável, a QFT factoriza exponencialmente, e a Elevação Quadrática corresponde a uma porta de quadratura diagonal. A Uniformidade Tensorial ($C_k = O(k)$) emerge como consequência do **entanglement máximo** pós-crivo."
+    },
+    {
+      "termo": "circuito",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/rh_quantum_primorial_circuit.md",
+      "linha": 8,
+      "trecho": "Demonstramos que o Crivo de Eratóstenes sobre módulos primoriais admite uma formulação natural como **circuito quântico** sobre qudits. O Teorema do Resto Chinês fornece a decomposição tensorial do espaço de Hilbert, o crivo é um projector factorizável, a QFT factoriza exponencialmente, e a Elevação Quadrática corresponde a uma porta de quadratura diagonal. A Uniformidade Tensorial ($C_k = O(k)$) emerge como consequência do **entanglement máximo** pós-crivo."
+    },
+    {
+      "termo": "circuit",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/rh_quantum_primorial_circuit.md",
+      "linha": 206,
+      "trecho": "## 7. Circuito Completo: O Algoritmo Quântico do Crivo"
+    },
+    {
+      "termo": "circuito",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/rh_quantum_primorial_circuit.md",
+      "linha": 206,
+      "trecho": "## 7. Circuito Completo: O Algoritmo Quântico do Crivo"
+    },
+    {
+      "termo": "circuit",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/rh_quantum_primorial_circuit.md",
+      "linha": 208,
+      "trecho": "O circuito quântico completo para determinar a primalidade no regime $[1, P_k\\#]$ consiste em:"
+    },
+    {
+      "termo": "circuito",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/rh_quantum_primorial_circuit.md",
+      "linha": 208,
+      "trecho": "O circuito quântico completo para determinar a primalidade no regime $[1, P_k\\#]$ consiste em:"
+    },
+    {
+      "termo": "circuit",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/rh_quantum_primorial_circuit.md",
+      "linha": 230,
+      "trecho": "O algoritmo de Shor para factorização usa a QFT sobre $\\mathbb{Z}/N\\mathbb{Z}$ para encontrar o período da função $a^x \\bmod N$. O circuito primorial tem uma relação dual:"
+    },
+    {
+      "termo": "circuito",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/rh_quantum_primorial_circuit.md",
+      "linha": 230,
+      "trecho": "O algoritmo de Shor para factorização usa a QFT sobre $\\mathbb{Z}/N\\mathbb{Z}$ para encontrar o período da função $a^x \\bmod N$. O circuito primorial tem uma relação dual:"
+    },
+    {
+      "termo": "circuit",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/rh_quantum_primorial_circuit.md",
+      "linha": 246,
+      "trecho": "- [quantum_primorial_sieve.js](em_validacao_3/quantum_primorial_sieve.js) — Simulação clássica completa do circuito"
+    },
+    {
+      "termo": "circuito",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/rh_quantum_primorial_circuit.md",
+      "linha": 246,
+      "trecho": "- [quantum_primorial_sieve.js](em_validacao_3/quantum_primorial_sieve.js) — Simulação clássica completa do circuito"
+    },
+    {
+      "termo": "lower bound",
+      "arquivo": "fontes-legadas/brain/ROADMAP.md",
+      "linha": 32,
+      "trecho": "| OP-033 | Pipeline c₆ → lower bound de R(6,6) | doc planejamento 13/jul | F-09, F-03 | 26/jul | 🔒 **BLOQUEADA — não avaliar antes de OP-021.** Depende de c₆ em forma fechada, que o lab `STV` mantém bloqueada atrás de gates. Registrada para não se perder: se e quando c₆ for desbloqueada, usar a fórmula para computar o menor p com 6-clique em Paley e comparar com o bound tabelado. Morte: se só reproduz o conhecido, o valor é expositivo (survey), não resultado novo |"
+    },
+    {
+      "termo": "circuit",
+      "arquivo": "fontes-legadas/brain/shared/teorias/fatoracao_sistema_booleano_gf2.md",
+      "linha": 79,
+      "trecho": "Como a lógica de circuitos XOR, AND e OR é completamente representável em Forma Normal Conjuntiva (CNF), a equação pode ser codificada em formato DIMACS CNF. SAT solvers modernos (utilizando CDCL - *Conflict-Driven Clause Learning*) conseguem resolver esse tipo de estrutura triangular forçada rapidamente por propagação de unit-clauses e aprendizagem de conflitos, deduzindo bits das folhas para a raiz e eliminando ramos inconsistentes de forma dedutiva em vez de computacional."
+    },
+    {
+      "termo": "circuito",
+      "arquivo": "fontes-legadas/brain/shared/teorias/fatoracao_sistema_booleano_gf2.md",
+      "linha": 79,
+      "trecho": "Como a lógica de circuitos XOR, AND e OR é completamente representável em Forma Normal Conjuntiva (CNF), a equação pode ser codificada em formato DIMACS CNF. SAT solvers modernos (utilizando CDCL - *Conflict-Driven Clause Learning*) conseguem resolver esse tipo de estrutura triangular forçada rapidamente por propagação de unit-clauses e aprendizagem de conflitos, deduzindo bits das folhas para a raiz e eliminando ramos inconsistentes de forma dedutiva em vez de computacional."
+    },
+    {
+      "termo": "lower bound",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/dawsey_mccarthy_2020_generalized_paley_complete_subgraphs_arxiv2006.14716.txt",
+      "linha": 14,
+      "trecho": "of K4(Gk(q)) (resp. K3(Gk(q))) yield lower bounds for the multicolor diagonal Ramsey"
+    },
+    {
+      "termo": "lower bound",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/dawsey_mccarthy_2020_generalized_paley_complete_subgraphs_arxiv2006.14716.txt",
+      "linha": 15,
+      "trecho": "numbers Rk(4) = R(4, 4, · · · , 4) (resp. Rk(3)). We state explicitly these lower bounds for"
+    },
+    {
+      "termo": "lower bound",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/dawsey_mccarthy_2020_generalized_paley_complete_subgraphs_arxiv2006.14716.txt",
+      "linha": 56,
+      "trecho": "lower bound for the two-color diagonal Ramsey number R(4, 4), we show that zero values"
+    },
+    {
+      "termo": "lower bound",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/dawsey_mccarthy_2020_generalized_paley_complete_subgraphs_arxiv2006.14716.txt",
+      "linha": 57,
+      "trecho": "for K4(Gk(q)) yield lower bounds for the multicolor diagonal Ramsey num bers Rk(4) ="
+    },
+    {
+      "termo": "lower bound",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/dawsey_mccarthy_2020_generalized_paley_complete_subgraphs_arxiv2006.14716.txt",
+      "linha": 58,
+      "trecho": "R(4, 4, · · ·, 4). We also provide a general formula K3(Gk(q)) and give lower bounds for"
+    },
+    {
+      "termo": "lower bound",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/dawsey_mccarthy_2020_generalized_paley_complete_subgraphs_arxiv2006.14716.txt",
+      "linha": 60,
+      "trecho": "explicitly these lower bounds for small k and compare to other known bounds."
+    },
+    {
+      "termo": "lower bound",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/dawsey_mccarthy_2020_generalized_paley_complete_subgraphs_arxiv2006.14716.txt",
+      "linha": 209,
+      "trecho": "powers. It is easy to see that K4(G(17)) = 0 and so we reconﬁrm the lower bound for"
+    },
+    {
+      "termo": "lower bound",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/dawsey_mccarthy_2020_generalized_paley_complete_subgraphs_arxiv2006.14716.txt",
+      "linha": 235,
+      "trecho": "matches the best known lower bound. However, this is no longe r the case when k = 4."
+    },
+    {
+      "termo": "lower bound",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/dawsey_mccarthy_2020_generalized_paley_complete_subgraphs_arxiv2006.14716.txt",
+      "linha": 295,
+      "trecho": "which leads to the following corresponding lower bounds for multicolor Ramsey numbers."
+    },
+    {
+      "termo": "lower bound",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/dawsey_mccarthy_2020_generalized_paley_complete_subgraphs_arxiv2006.14716.txt",
+      "linha": 2161,
+      "trecho": "7. Lower bounds for the multicolor Ramsey numbers"
+    },
+    {
+      "termo": "lower bound",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/dawsey_mccarthy_2020_generalized_paley_complete_subgraphs_arxiv2006.14716.txt",
+      "linha": 2381,
+      "trecho": "[13] R. Hill, R.W. Irving, On Group Partitions Associated with Lower Bounds for Symmet ric Ramsey"
+    },
+    {
+      "termo": "lower bound",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/dawsey_mccarthy_2020_generalized_paley_complete_subgraphs_arxiv2006.14716.txt",
+      "linha": 2410,
+      "trecho": "[29] X. Xiaodong, X. Zheng, G. Exoo, S. P. Radziszowski, Constructive lower bounds on classical multi-"
+    },
+    {
+      "termo": "lower bound",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/INDEX.md",
+      "linha": 17,
+      "trecho": "| `kunisky_yu_2023_sos_lower_bound_paley_clique.pdf` | Dmitriy Kunisky, Xifan Yu, \"A Degree 4 Sum-Of-Squares Lower Bound for the Clique Number of the Paley Graph\", CCC 2023 | Ponte com complexidade/SoS/pseudorandomness; usar como adjacencia para detectar se invariantes de baixo grau capturam ou falham em capturar camadas verticais. |"
+    },
+    {
+      "termo": "lower bound",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/kovacikova_2018_induced_subgraphs_srg_arxiv1812.05353.txt",
+      "linha": 1279,
+      "trecho": "the upper and lower bound for the number of induced Petersen g raph Γ."
+    },
+    {
+      "termo": "lower bound",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/kovacikova_2018_induced_subgraphs_srg_arxiv1812.05353.txt",
+      "linha": 1348,
+      "trecho": "Schwartz inequality, which leads to the lower bound for numb er of induced K4 in"
+    },
+    {
+      "termo": "lower bound",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/kovacikova_2018_induced_subgraphs_srg_arxiv1812.05353.txt",
+      "linha": 1349,
+      "trecho": "SRG. In the case of a srg(76, 30, 8, 14), this lower bound is greater than zero. This"
+    },
+    {
+      "termo": "lower bound",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/kovacikova_2018_induced_subgraphs_srg_arxiv1812.05353.txt",
+      "linha": 1680,
+      "trecho": "t = 4 , the Proposition 4.2 gives for these X and Y the lower bound of the number"
+    },
+    {
+      "termo": "lower bound",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/kovacikova_2018_induced_subgraphs_srg_arxiv1812.05353.txt",
+      "linha": 1689,
+      "trecho": "gave a lower bound of induced K3,3 for even values of t and an upper bound for the"
+    },
+    {
+      "termo": "lower bound",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/kovacikova_2018_induced_subgraphs_srg_arxiv1812.05353.txt",
+      "linha": 1690,
+      "trecho": "odd values of t. The lower bounds are all negative and therefore they do not g ive"
+    },
+    {
+      "termo": "lower bound",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/kovacikova_2018_induced_subgraphs_srg_arxiv1812.05353.txt",
+      "linha": 1709,
+      "trecho": "last column, where the lower bound is negative."
+    },
+    {
+      "termo": "lower bound",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/kovacikova_2018_induced_subgraphs_srg_arxiv1812.05353.txt",
+      "linha": 1736,
+      "trecho": "our algorithm equals 266 266 000 and the lower bound is 0. The bounds obtained"
+    },
+    {
+      "termo": "lower bound",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/kovacikova_2018_induced_subgraphs_srg_arxiv1812.05353.txt",
+      "linha": 1740,
+      "trecho": "of length 4. Even values of t give the lower bound and odd values the upper bound"
+    },
+    {
+      "termo": "lower bound",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/reichard_2014_srg_7_vertex_condition_arxiv1401.6816.txt",
+      "linha": 522,
+      "trecho": "We will try to ﬁnd a lower bound on t0; this will yield the result that Γ"
+    },
+    {
+      "termo": "cota inferior",
+      "arquivo": "research/evidencias/brain/C-081/evidencia.md",
+      "linha": 61,
+      "trecho": "- **Consequência para a rota.** Se o corolário vale, a cota inferior `ω(P_p) ≥ n(p)` nunca"
+    },
+    {
+      "termo": "cota inferior",
+      "arquivo": "research/evidencias/externas/MED-C081-omega-exato-ate-1493.md",
+      "linha": 49,
+      "trecho": "| cota inferior `ω(P_p) ≥ n(p)`, `n(p)` = menor não-resíduo (o segmento `{0,…,n(p)-1}` é clique, pois toda diferença é `< n(p)` e portanto resíduo) | **0 violações em 116 primos** |"
+    },
+    {
+      "termo": "cota inferior",
+      "arquivo": "research/evidencias/externas/MED-C081-omega-exato-ate-1493.md",
+      "linha": 173,
+      "trecho": "`n(p)` = menor não-resíduo quadrático, a cota inferior da §6."
+    },
+    {
+      "termo": "cota inferior",
+      "arquivo": "research/evidencias/n-menor-nao-residuo.js",
+      "linha": 14,
+      "trecho": "// omega(P_p) >= n(p) — a cota inferior usada em MED-C081 secao 2 e secao 6."
+    },
+    {
+      "termo": "P *(=|≠|!=|vs\\.?|versus) *NP",
+      "arquivo": "research/labs/unificacao-fine-structure-alpha/codigo/espectro-k-livre-gamma-sobre-k.py",
+      "linha": 72,
+      "trecho": "esp = np.abs(np.fft.rfft(g, n=PAD)); del g"
+    },
+    {
+      "termo": "P *(=|≠|!=|vs\\.?|versus) *NP",
+      "arquivo": "research/labs/unificacao-fine-structure-alpha/codigo/espectro-squarefree-gamma-meio.py",
+      "linha": 63,
+      "trecho": "esp = np.abs(np.fft.rfft(g, n=PAD))"
+    },
+    {
+      "termo": "circuit",
+      "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
+      "linha": 353,
+      "trecho": "# Parte VII — O Circuito Completo"
+    },
+    {
+      "termo": "circuito",
+      "arquivo": "research/linhagens/psq/PSQ-artigo-final-primorial-dilation.md",
+      "linha": 353,
+      "trecho": "# Parte VII — O Circuito Completo"
+    },
+    {
+      "termo": "circuit",
+      "arquivo": "research/linhagens/psq/PSQ-compilado-resultados-teoria-rh-2026-05-15.md",
+      "linha": 287,
+      "trecho": "### 8. De Bruijn-Newman, Termodinâmica, Topologia, Química e Circuito Quântico"
+    },
+    {
+      "termo": "circuito",
+      "arquivo": "research/linhagens/psq/PSQ-compilado-resultados-teoria-rh-2026-05-15.md",
+      "linha": 287,
+      "trecho": "### 8. De Bruijn-Newman, Termodinâmica, Topologia, Química e Circuito Quântico"
+    },
+    {
+      "termo": "circuit",
+      "arquivo": "research/linhagens/psq/PSQ-compilado-resultados-teoria-rh-2026-05-15.md",
+      "linha": 294,
+      "trecho": "- `resultado_circuito_quantico.md`"
+    },
+    {
+      "termo": "circuito",
+      "arquivo": "research/linhagens/psq/PSQ-compilado-resultados-teoria-rh-2026-05-15.md",
+      "linha": 294,
+      "trecho": "- `resultado_circuito_quantico.md`"
+    },
+    {
+      "termo": "circuit",
+      "arquivo": "research/linhagens/psq/PSQ-compilado-resultados-teoria-rh-2026-05-15.md",
+      "linha": 307,
+      "trecho": "- A linha de circuito quântico interpreta a decomposição CRT como produto"
+    },
+    {
+      "termo": "circuito",
+      "arquivo": "research/linhagens/psq/PSQ-compilado-resultados-teoria-rh-2026-05-15.md",
+      "linha": 307,
+      "trecho": "- A linha de circuito quântico interpreta a decomposição CRT como produto"
+    },
+    {
+      "termo": "circuit",
+      "arquivo": "research/linhagens/psq/PSQ-compilado-resultados-teoria-rh-2026-05-15.md",
+      "linha": 345,
+      "trecho": "| `circuito_quantico_primorial.cpp` | Entropia/estrutura tensorial CRT |"
+    },
+    {
+      "termo": "circuito",
+      "arquivo": "research/linhagens/psq/PSQ-compilado-resultados-teoria-rh-2026-05-15.md",
+      "linha": 345,
+      "trecho": "| `circuito_quantico_primorial.cpp` | Entropia/estrutura tensorial CRT |"
+    },
+    {
+      "termo": "circuit",
+      "arquivo": "research/linhagens/psq/PSQ-log-pesquisa.md",
+      "linha": 53,
+      "trecho": "| 9 | `rh_quantum_primorial_circuit.md` | 🔴 Precisa infra | Simulador quântico |"
+    },
+    {
+      "termo": "lower bound",
+      "arquivo": "research/linhagens/psq/PSQ-log-pesquisa.md",
+      "linha": 458,
+      "trecho": "C_7 = 8.21 é um LOWER BOUND do máximo real (pode ser maior)."
+    },
+    {
+      "termo": "circuit",
+      "arquivo": "research/linhagens/psq/PSQ-rh-quantum-primorial-circuit.log.md",
+      "linha": 2,
+      "trecho": "id: research.historico.linhagens-psq-psq-rh-quantum-primorial-circuit"
+    },
+    {
+      "termo": "circuit",
+      "arquivo": "research/linhagens/psq/PSQ-rh-quantum-primorial-circuit.log.md",
+      "linha": 6,
+      "trecho": "alvo: research/linhagens/psq/PSQ-rh-quantum-primorial-circuit.md"
+    },
+    {
+      "termo": "circuit",
+      "arquivo": "research/linhagens/psq/PSQ-rh-quantum-primorial-circuit.log.md",
+      "linha": 11,
+      "trecho": "# Histórico — PSQ-rh-quantum-primorial-circuit.md"
+    },
+    {
+      "termo": "circuit",
+      "arquivo": "research/linhagens/psq/PSQ-rh-quantum-primorial-circuit.md",
+      "linha": 2,
+      "trecho": "id: PSQ-rh-quantum-primorial-circuit"
+    },
+    {
+      "termo": "circuit",
+      "arquivo": "research/linhagens/psq/PSQ-rh-quantum-primorial-circuit.md",
+      "linha": 15,
+      "trecho": "> - **origem legada:** `obsidian/brain/pesquisas/teoria_rh/rh_quantum_primorial_circuit.md`"
+    },
+    {
+      "termo": "circuit",
+      "arquivo": "research/linhagens/psq/PSQ-rh-quantum-primorial-circuit.md",
+      "linha": 32,
+      "trecho": "# O Circuito Quântico Primorial"
+    },
+    {
+      "termo": "circuito",
+      "arquivo": "research/linhagens/psq/PSQ-rh-quantum-primorial-circuit.md",
+      "linha": 32,
+      "trecho": "# O Circuito Quântico Primorial"
+    },
+    {
+      "termo": "circuit",
+      "arquivo": "research/linhagens/psq/PSQ-rh-quantum-primorial-circuit.md",
+      "linha": 39,
+      "trecho": "Demonstramos que o Crivo de Eratóstenes sobre módulos primoriais admite uma formulação natural como **circuito quântico** sobre qudits. O Teorema do Resto Chinês fornece a decomposição tensorial do espaço de Hilbert, o crivo é um projector factorizável, a QFT factoriza exponencialmente, e a Elevação Quadrática corresponde a uma porta de quadratura diagonal. A Uniformidade Tensorial ($C_k = O(k)$) emerge como consequência do **entanglement máximo** pós-crivo."
+    },
+    {
+      "termo": "circuito",
+      "arquivo": "research/linhagens/psq/PSQ-rh-quantum-primorial-circuit.md",
+      "linha": 39,
+      "trecho": "Demonstramos que o Crivo de Eratóstenes sobre módulos primoriais admite uma formulação natural como **circuito quântico** sobre qudits. O Teorema do Resto Chinês fornece a decomposição tensorial do espaço de Hilbert, o crivo é um projector factorizável, a QFT factoriza exponencialmente, e a Elevação Quadrática corresponde a uma porta de quadratura diagonal. A Uniformidade Tensorial ($C_k = O(k)$) emerge como consequência do **entanglement máximo** pós-crivo."
+    },
+    {
+      "termo": "circuit",
+      "arquivo": "research/linhagens/psq/PSQ-rh-quantum-primorial-circuit.md",
+      "linha": 237,
+      "trecho": "## 7. Circuito Completo: O Algoritmo Quântico do Crivo"
+    },
+    {
+      "termo": "circuito",
+      "arquivo": "research/linhagens/psq/PSQ-rh-quantum-primorial-circuit.md",
+      "linha": 237,
+      "trecho": "## 7. Circuito Completo: O Algoritmo Quântico do Crivo"
+    },
+    {
+      "termo": "circuit",
+      "arquivo": "research/linhagens/psq/PSQ-rh-quantum-primorial-circuit.md",
+      "linha": 239,
+      "trecho": "O circuito quântico completo para determinar a primalidade no regime $[1, P_k\\#]$ consiste em:"
+    },
+    {
+      "termo": "circuito",
+      "arquivo": "research/linhagens/psq/PSQ-rh-quantum-primorial-circuit.md",
+      "linha": 239,
+      "trecho": "O circuito quântico completo para determinar a primalidade no regime $[1, P_k\\#]$ consiste em:"
+    },
+    {
+      "termo": "circuit",
+      "arquivo": "research/linhagens/psq/PSQ-rh-quantum-primorial-circuit.md",
+      "linha": 261,
+      "trecho": "O algoritmo de Shor para factorização usa a QFT sobre $\\mathbb{Z}/N\\mathbb{Z}$ para encontrar o período da função $a^x \\bmod N$. O circuito primorial tem uma relação dual:"
+    },
+    {
+      "termo": "circuito",
+      "arquivo": "research/linhagens/psq/PSQ-rh-quantum-primorial-circuit.md",
+      "linha": 261,
+      "trecho": "O algoritmo de Shor para factorização usa a QFT sobre $\\mathbb{Z}/N\\mathbb{Z}$ para encontrar o período da função $a^x \\bmod N$. O circuito primorial tem uma relação dual:"
+    },
+    {
+      "termo": "circuit",
+      "arquivo": "research/linhagens/psq/PSQ-rh-quantum-primorial-circuit.md",
+      "linha": 277,
+      "trecho": "- [quantum_primorial_sieve.js](em_validacao_3/quantum_primorial_sieve.js) — Simulação clássica completa do circuito"
+    },
+    {
+      "termo": "circuito",
+      "arquivo": "research/linhagens/psq/PSQ-rh-quantum-primorial-circuit.md",
+      "linha": 277,
+      "trecho": "- [quantum_primorial_sieve.js](em_validacao_3/quantum_primorial_sieve.js) — Simulação clássica completa do circuito"
+    },
+    {
+      "termo": "circuit",
+      "arquivo": "research/linhagens/shd/SHD-fatoracao-sistema-booleano-gf2.md",
+      "linha": 110,
+      "trecho": "Como a lógica de circuitos XOR, AND e OR é completamente representável em Forma Normal Conjuntiva (CNF), a equação pode ser codificada em formato DIMACS CNF. SAT solvers modernos (utilizando CDCL - *Conflict-Driven Clause Learning*) conseguem resolver esse tipo de estrutura triangular forçada rapidamente por propagação de unit-clauses e aprendizagem de conflitos, deduzindo bits das folhas para a raiz e eliminando ramos inconsistentes de forma dedutiva em vez de computacional."
+    },
+    {
+      "termo": "circuito",
+      "arquivo": "research/linhagens/shd/SHD-fatoracao-sistema-booleano-gf2.md",
+      "linha": 110,
+      "trecho": "Como a lógica de circuitos XOR, AND e OR é completamente representável em Forma Normal Conjuntiva (CNF), a equação pode ser codificada em formato DIMACS CNF. SAT solvers modernos (utilizando CDCL - *Conflict-Driven Clause Learning*) conseguem resolver esse tipo de estrutura triangular forçada rapidamente por propagação de unit-clauses e aprendizagem de conflitos, deduzindo bits das folhas para a raiz e eliminando ramos inconsistentes de forma dedutiva em vez de computacional."
+    },
+    {
+      "termo": "cota inferior",
+      "arquivo": "research/linhagens/src/SRC-BRAIN-REGISTRY.md",
+      "linha": 40,
+      "trecho": "> l.285-288]), a cota inferior `ω(P_p) ≥ n(p)` citada nas duas passagens nunca passa de"
+    },
+    {
+      "termo": "lower bound",
+      "arquivo": "research/linhagens/src/SRC-BRAIN-ROADMAP.md",
+      "linha": 69,
+      "trecho": "| OP-033 | Pipeline c₆ → lower bound de R(6,6) | doc planejamento 13/jul | F-09, F-03 | 26/jul | 🔒 **BLOQUEADA — não avaliar antes de OP-021.** Depende de c₆ em forma fechada, que o lab `STV` mantém bloqueada atrás de gates. Registrada para não se perder: se e quando c₆ for desbloqueada, usar a fórmula para computar o menor p com 6-clique em Paley e comparar com o bound tabelado. Morte: se só reproduz o conhecido, o valor é expositivo (survey), não resultado novo |"
+    }
+  ],
+  "total_hits": 106,
+  "controle_positivo": null,
+  "conclusao": "106 ocorrencia(s) para as consultas declaradas em 2156 arquivo(s)"
+}

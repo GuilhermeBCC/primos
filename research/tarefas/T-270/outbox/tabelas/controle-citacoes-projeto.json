@@ -1,0 +1,118 @@
+{
+  "motor": "rg-harness",
+  "motor_versao": "ripgrep 14.1.1 (rev eecfd55deb)",
+  "motor_porque": "nao ha binario `rg` no PATH; o ripgrep que responde aqui e o embutido no executavel do Claude Code, despachado por ARGV0=rg. Rota FRAGIL: o caminho e versionado e some quando o harness atualizar",
+  "semantica_matcher": "ripgrep com reconferencia JavaScript apenas das linhas devolvidas; divergencia inversa nao aferida",
+  "paridade_bidirecional_aferida": false,
+  "consultas": [
+    "escala quadrática da muralha NP",
+    "which follows from the definition of Jacobsthal's function",
+    "the sharp increase in solver effort near the satisfiability threshold",
+    "but is not itself proof",
+    "são aritmética desta curva nesta escala",
+    "Curvatura > 1 → NP-Difícil",
+    "conseguem resolver esse tipo de estrutura triangular forçada rapidamente",
+    "A NP-dificuldade de encontrar o Clique Máximo",
+    "requer hardware exponencial",
+    "espaço exponencial",
+    "redução para sub-exponencial",
+    "K=258 TIMEOUT não prova UNSAT",
+    "is computationally equivalent to the Jacobsthal function"
+  ],
+  "modo": "literal",
+  "ignorar_caso": false,
+  "raizes": [
+    "research/tarefas/T-270/bundle/arquivos/fontes-legadas",
+    "research/tarefas/T-270/bundle/arquivos/artigos",
+    "research/tarefas/T-270/bundle/arquivos/research/evidencias",
+    "research/tarefas/T-270/bundle/arquivos/research/objetivos"
+  ],
+  "arquivos_declarados": [],
+  "arquivos_varridos": 14,
+  "arquivos_ilegiveis": [],
+  "linhas_divergentes": 0,
+  "lotes_do_motor": 1,
+  "hits": [
+    {
+      "termo": "the sharp increase in solver effort near the satisfiability threshold",
+      "arquivo": "research/tarefas/T-270/bundle/arquivos/artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex",
+      "linha": 27,
+      "trecho": "The computational difficulty of constraint satisfaction problems (CSPs) varies dramatically across instances. The phenomenon of \\textit{critical hardness} --- the sharp increase in solver effort near the satisfiability threshold --- has been extensively documented in random ensembles, most notably Random 3-SAT at the critical clause-to-variable ratio $\\alpha_c \\approx 4.267$ \\cite{MSL92,MZKST99,CKT91}."
+    },
+    {
+      "termo": "which follows from the definition of Jacobsthal's function",
+      "arquivo": "research/tarefas/T-270/bundle/arquivos/artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex",
+      "linha": 31,
+      "trecho": "Our central contribution is not the phase transition itself (which follows from the definition of Jacobsthal's function) but rather the \\textbf{algebraic structure of the solution set at the critical boundary}. Through exact enumeration of the full phase space $\\prod_{p \\le B} p$ (reaching $6.5 \\times 10^9$ for $B = 29$), we discover that the extremal coverings exhibit a clean symmetry structure dominated by a $\\mathbb{Z}_2$ factor, with a hierarchical locking phenomenon where small primes are rigidly constrained while large primes retain residual freedom. These findings connect the combinatorics of extremal covering systems with the algebraic geometry of the Jacobsthal boundary."
+    },
+    {
+      "termo": "but is not itself proof",
+      "arquivo": "research/tarefas/T-270/bundle/arquivos/artigos/extras/bacias_compostas_crt/bacias_compostas_crt.tex",
+      "linha": 296,
+      "trecho": "Resolving $K{=}258$ requires either longer solver time, a more efficient formulation (e.g., additional symmetry breaking or clause learning), or extraction of an UNSAT certificate. The sharp computational transition from 713\\,s to timeout is consistent with proximity to the combinatorial boundary, but is not itself proof."
+    },
+    {
+      "termo": "is computationally equivalent to the Jacobsthal function",
+      "arquivo": "research/tarefas/T-270/bundle/arquivos/artigos/extras/bacias_compostas_crt/bacias_compostas_crt.tex",
+      "linha": 321,
+      "trecho": "This connection validates the experimental framework: the covering problem formulated in Section~\\ref{sec:formulation} is computationally equivalent to the Jacobsthal function for primorial moduli, and the solver's results are consistent with known exact values."
+    },
+    {
+      "termo": "Curvatura > 1 → NP-Difícil",
+      "arquivo": "research/tarefas/T-270/bundle/arquivos/fontes-legadas/brain/pesquisas/complexidade_np_bacias_crt/C-021_isomorfismo_crivo_clique.md",
+      "linha": 91,
+      "trecho": "1. **Origem da NP-dificuldade = curvatura.** Curvatura = 1 → P (CRT). Curvatura > 1 → NP-Difícil."
+    },
+    {
+      "termo": "escala quadrática da muralha NP",
+      "arquivo": "research/tarefas/T-270/bundle/arquivos/fontes-legadas/brain/pesquisas/complexidade_np_bacias_crt/RESUMO.md",
+      "linha": 22,
+      "trecho": "| 1 | **K_crit ≈ 0.43 × π(B)²** — escala quadrática da muralha NP | Validado analiticamente ✅ |"
+    },
+    {
+      "termo": "K=258 TIMEOUT não prova UNSAT",
+      "arquivo": "research/tarefas/T-270/bundle/arquivos/fontes-legadas/brain/pesquisas/complexidade_np_bacias_crt/RESUMO.md",
+      "linha": 53,
+      "trecho": "- K=258 TIMEOUT não prova UNSAT — precisa de solver mais potente ou certificado"
+    },
+    {
+      "termo": "conseguem resolver esse tipo de estrutura triangular forçada rapidamente",
+      "arquivo": "research/tarefas/T-270/bundle/arquivos/fontes-legadas/brain/shared/teorias/fatoracao_sistema_booleano_gf2.md",
+      "linha": 79,
+      "trecho": "Como a lógica de circuitos XOR, AND e OR é completamente representável em Forma Normal Conjuntiva (CNF), a equação pode ser codificada em formato DIMACS CNF. SAT solvers modernos (utilizando CDCL - *Conflict-Driven Clause Learning*) conseguem resolver esse tipo de estrutura triangular forçada rapidamente por propagação de unit-clauses e aprendizagem de conflitos, deduzindo bits das folhas para a raiz e eliminando ramos inconsistentes de forma dedutiva em vez de computacional."
+    },
+    {
+      "termo": "A NP-dificuldade de encontrar o Clique Máximo",
+      "arquivo": "research/tarefas/T-270/bundle/arquivos/fontes-legadas/labs/langlands_geometric_bridge/impacto_gaitsgory_completo.md",
+      "linha": 60,
+      "trecho": "* A NP-dificuldade de encontrar o Clique Máximo (C-021) emerge geometricamente quando as restrições locais (adélicas) introduzem curvatura não-nula, impedindo o alinhamento perfeito do CRT."
+    },
+    {
+      "termo": "são aritmética desta curva nesta escala",
+      "arquivo": "research/tarefas/T-270/bundle/arquivos/research/evidencias/brain/C-020/evidencia.md",
+      "linha": 77,
+      "trecho": "são lei nem amostra: são aritmética desta curva nesta escala. Supondo que `q₁…qₖ` são os `k`"
+    },
+    {
+      "termo": "espaço exponencial",
+      "arquivo": "research/tarefas/T-270/bundle/arquivos/research/objetivos/OBJETIVOS.md",
+      "linha": 30,
+      "trecho": "* **Resultados e Limitações:** O motor atinge latência microscópica (`1.7 ns`), com *speedup* de 247× sobre Miller-Rabin. **Contudo**, a abordagem é estritamente vinculada à memória: a pré-computação do bitmap exige espaço exponencial relativo à densidade da roda primorial usada. É perfeito para segmentos de pesquisa ultradensa, mas impraticável como teste universal de primalidade para inteiros de tamanho criptográfico arbitrário."
+    },
+    {
+      "termo": "redução para sub-exponencial",
+      "arquivo": "research/tarefas/T-270/bundle/arquivos/research/objetivos/OBJETIVOS.md",
+      "linha": 36,
+      "trecho": "* **Resultados e Limitações:** A topologia restritiva da matriz primorial aniquila **~98%** do espaço de busca em matrizes vulneráveis. Motores *Torus* aniquilaram chaves RSA fracas de 39 dígitos em milissegundos. **Contudo**, o ataque baseia-se fortemente na vizinhança topológica da raiz quadrada. Para chaves modernas geradas corretamente (onde P e Q habitam domínios distantes e caóticos), a redução para sub-exponencial não é suficiente para quebrar chaves de 2048-bits sem clusters hiper-massivos."
+    },
+    {
+      "termo": "requer hardware exponencial",
+      "arquivo": "research/tarefas/T-270/bundle/arquivos/research/objetivos/OBJETIVOS.md",
+      "linha": 42,
+      "trecho": "* **Resultados e Limitações:** Concluímos quebras reais nos Puzzles 45 (7s) e 66 (4 min). **A realidade sobre o 135-bits:** O motor V56 Kangaroo está em validação técnica e consegue atingir mais de 20 milhões de saltos/s. Porém, a escala de 135-bits é computacionalmente colossal. Uma única GPU RTX 3050 não é estatisticamente viável para encontrar a chave sem a orquestração de um *grid/cluster* massivo distribuído. O que temos é um *blueprint* determinístico, mas requer hardware exponencial."
+    }
+  ],
+  "total_hits": 13,
+  "controle_positivo": null,
+  "conclusao": "13 ocorrencia(s) para as consultas declaradas em 14 arquivo(s)"
+}

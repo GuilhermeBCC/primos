@@ -1,0 +1,73 @@
+{
+  "motor": "rg-harness",
+  "motor_versao": "ripgrep 14.1.1 (rev eecfd55deb)",
+  "motor_porque": "nao ha binario `rg` no PATH; o ripgrep que responde aqui e o embutido no executavel do Claude Code, despachado por ARGV0=rg. Rota FRAGIL: o caminho e versionado e some quando o harness atualizar",
+  "semantica_matcher": "ripgrep com reconferencia JavaScript apenas das linhas devolvidas; divergencia inversa nao aferida",
+  "paridade_bidirecional_aferida": false,
+  "consultas": [
+    "Theorem 1.1 refutes ETH, SETH, Gap-ETH, and NSETH",
+    "so our result does not imply that general NP problems",
+    "Theorem 1.1 gives a running-time guarantee",
+    "removes one basis for the hardness claims above",
+    "For each fixed k",
+    "Corollary 1.4. Let CL(n)",
+    "admit subexponential time algorithms"
+  ],
+  "modo": "literal",
+  "ignorar_caso": false,
+  "raizes": [],
+  "arquivos_declarados": [
+    "research/tarefas/T-270/bundle/arquivos/fontes-t270/openai-math/excertos/378.excerto.txt"
+  ],
+  "arquivos_varridos": 1,
+  "arquivos_ilegiveis": [],
+  "linhas_divergentes": 0,
+  "lotes_do_motor": 1,
+  "hits": [
+    {
+      "termo": "For each fixed k",
+      "arquivo": "research/tarefas/T-270/bundle/arquivos/fontes-t270/openai-math/excertos/378.excerto.txt",
+      "linha": 11,
+      "trecho": "Theorem 1.1. For each fixed k ⩾ 2, there exists a deterministic algorithm that, given a k-CNF F"
+    },
+    {
+      "termo": "so our result does not imply that general NP problems",
+      "arquivo": "research/tarefas/T-270/bundle/arquivos/fontes-t270/openai-math/excertos/378.excerto.txt",
+      "linha": 25,
+      "trecho": "reductions (2no(1) would be needed for this), so our result does not imply that general NP problems"
+    },
+    {
+      "termo": "admit subexponential time algorithms",
+      "arquivo": "research/tarefas/T-270/bundle/arquivos/fontes-t270/openai-math/excertos/378.excerto.txt",
+      "linha": 26,
+      "trecho": "admit subexponential time algorithms. However we do obtain subexponential time algorithms for"
+    },
+    {
+      "termo": "Corollary 1.4. Let CL(n)",
+      "arquivo": "research/tarefas/T-270/bundle/arquivos/fontes-t270/openai-math/excertos/378.excerto.txt",
+      "linha": 35,
+      "trecho": "Corollary 1.4. Let CL(n) be the minimum number of noninput gates in a circuit computing L on"
+    },
+    {
+      "termo": "Theorem 1.1 refutes ETH, SETH, Gap-ETH, and NSETH",
+      "arquivo": "research/tarefas/T-270/bundle/arquivos/fontes-t270/openai-math/excertos/378.excerto.txt",
+      "linha": 40,
+      "trecho": "Theorem 1.1 refutes ETH, SETH, Gap-ETH, and NSETH. Indeed, testing whether the exact count"
+    },
+    {
+      "termo": "removes one basis for the hardness claims above",
+      "arquivo": "research/tarefas/T-270/bundle/arquivos/fontes-t270/openai-math/excertos/378.excerto.txt",
+      "linha": 49,
+      "trecho": "Our refutation of ETH and SETH removes one basis for the hardness claims above. Some"
+    },
+    {
+      "termo": "Theorem 1.1 gives a running-time guarantee",
+      "arquivo": "research/tarefas/T-270/bundle/arquivos/fontes-t270/openai-math/excertos/378.excerto.txt",
+      "linha": 58,
+      "trecho": "algorithm for any constant δ > 0 [Bri14, RV13, LMS18]. Theorem 1.1 gives a running-time guarantee"
+    }
+  ],
+  "total_hits": 7,
+  "controle_positivo": null,
+  "conclusao": "7 ocorrencia(s) para as consultas declaradas em 1 arquivo(s)"
+}

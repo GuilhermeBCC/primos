@@ -16,4 +16,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
-| 1 | 2026-10-26 | agente-cientifico | T-270 (etapa 0, cientifico-T270-s1) | criacao | criacao do sidecar na etapa 0 de T-270: a copia nao pode carregar cabecalho proprio sem mudar os bytes que alvo_sha256 fixa; o sidecar registra fonte, commit e digest | 901be4eb1132 |
+| 1 | 2026-10-26 | agente-cientifico | T-270 (etapa 0, cientifico-T270-s1) | criacao | criacao: criacao do sidecar na etapa 0 de T-270: a copia nao pode carregar cabecalho proprio sem mudar os bytes que alvo_sha256 fixa; o sidecar registra fonte, commit e digest | 81860e0dc48e |

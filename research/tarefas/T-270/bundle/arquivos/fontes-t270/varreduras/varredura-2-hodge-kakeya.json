@@ -1,0 +1,612 @@
+{
+  "motor": "rg-harness",
+  "motor_versao": "ripgrep 14.1.1 (rev eecfd55deb)",
+  "motor_porque": "nao ha binario `rg` no PATH; o ripgrep que responde aqui e o embutido no executavel do Claude Code, despachado por ARGV0=rg. Rota FRAGIL: o caminho e versionado e some quando o harness atualizar",
+  "semantica_matcher": "ripgrep com reconferencia JavaScript apenas das linhas devolvidas; divergencia inversa nao aferida",
+  "paridade_bidirecional_aferida": false,
+  "consultas": [
+    "Hodge",
+    "abelian",
+    "abeliana",
+    "Kakeya",
+    "Bochner",
+    "local smoothing",
+    "Tate conjecture"
+  ],
+  "modo": "regex",
+  "ignorar_caso": true,
+  "raizes": [
+    "research/linhagens",
+    "research/evidencias",
+    "research/labs",
+    "research/objetivos",
+    "artigos",
+    "fontes-legadas",
+    "fontes-t225/git"
+  ],
+  "arquivos_declarados": [],
+  "arquivos_varridos": 2156,
+  "arquivos_ilegiveis": [
+    "artigos/06_tensorial_uniformity/en/main.pdf",
+    "artigos/07_selberg_duplication/preprint_selberg_duplication.pdf",
+    "artigos/09_paley_clique_ramsey/preprint_paley_clique_ramsey.pdf",
+    "artigos/_outros-do-legado/labs/curvas_elipticas_schoof/artigo/preprint_cm_resonance.pdf",
+    "artigos/_outros-do-legado/labs_archive/relacao_primo_quadrado_avancado/paper_kummercarries.pdf",
+    "artigos/_outros-do-legado/labs_archive/relacao_primo_quadrado_avancado/paper_spectralsquarefree.pdf",
+    "artigos/extras/revisao_documentos_teoricos/pub2_fita_laboratorio/artigo2_fita_laboratorio.pdf",
+    "artigos/extras/revisao_documentos_teoricos/pub3_nota_autocorrelacao/nota_autocorrelacao_hl.pdf",
+    "artigos/figuras/fig1_ck_growth.pdf",
+    "artigos/figuras/fig1_ck_growth.png",
+    "artigos/figuras/fig2_rho_theorem.pdf",
+    "artigos/figuras/fig2_rho_theorem.png",
+    "artigos/figuras/fig3_angular_dist.pdf",
+    "artigos/figuras/fig3_angular_dist.png",
+    "artigos/figuras/fig4_m2_thermometer.pdf",
+    "artigos/figuras/fig4_m2_thermometer.png",
+    "artigos/puzzle135_dossie/dossie_puzzle135.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/bhowmik_barman_2022_peisert_complete_subgraphs_arxiv2205.03928.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/bhowmik_barman_2023_cliques_orders_three_four_paley_type_arxiv2301.07021.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/bringmann_kane_pujahari_2020_moments_trace_frobenius_arithmetic_progressions_arxiv2010.15325.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/bringmann_kane_pujahari_2021_odd_moments_trace_frobenius_arxiv2112.08205.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/brouwer_martin_2021_triple_intersection_numbers_paley_arxiv2109.03654.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/buchaev_tsfasman_2026_quadratic_residue_patterns_length_4_5_arxiv2607.17418.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/carlitz_1956_number_solutions_particular_equation_finite_field.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/carlitz_1956_scan_pages/carlitz_1956_page_01.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/carlitz_1956_scan_pages/carlitz_1956_page_02.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/carlitz_1956_scan_pages/carlitz_1956_page_03.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/carlitz_1956_scan_pages/carlitz_1956_page_04.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/carlitz_1956_scan_pages/carlitz_1956_page_05.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/conrad_2014_quadratic_residue_patterns_modulo_prime.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/dawsey_mccarthy_2020_formula_3_6_crop.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/dawsey_mccarthy_2020_formulas_3_7_3_11_crop.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/dawsey_mccarthy_2020_generalized_paley_complete_subgraphs_arxiv2006.14716.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/dawsey_mccarthy_2020_p7_formula_3_6.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/dawsey_mccarthy_2020_p7_formula_3_6_700dpi.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/dawsey_mccarthy_2021_hypergeometric_functions_modular_forms_arxiv2101.06303.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/evans_pulham_sheehan_1981_complete_subgraphs_pulham.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/fuselier_2007_hypergeometric_finite_fields_modular_forms_elliptic_curves.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/greene_1987_hypergeometric_functions_finite_fields.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/greene_1987_p83_corollary_3_14.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/greene_1987_p84_theorem_3_15.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/greene_1987_p90_theorem_4_9.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/greene_1987_p97_theorem_4_37.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/greene_1987_theorems_3_15_3_20-09.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/greene_1987_theorems_3_15_3_20-10.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1985_scan_pages/katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus_page_01.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1985_scan_pages/katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus_page_02.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1985_scan_pages/katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus_page_03.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1985_scan_pages/katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus_page_04.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1985_scan_pages/katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus_page_05.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1985_scan_pages/katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus_page_06.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1985_scan_pages/katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus_page_07.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1985_scan_pages/katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus_page_08.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1985_scan_pages/katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus_page_09.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1987_scan_pages/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_01.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1987_scan_pages/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_02.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1987_scan_pages/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_03.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1987_scan_pages/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_04.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1987_scan_pages/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_05.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1987_scan_pages/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_06.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1987_scan_pages/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_07.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1987_scan_pages/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_08.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1987_scan_pages/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_09.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1987_scan_pages/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_10.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1987_scan_pages/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_11.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/kiritchenko_tsfasman_vladuts_zakharevich_2025_quadratic_residue_patterns_k3_arxiv2403.16326.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/kovacikova_2018_induced_subgraphs_srg_arxiv1812.05353.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/kunisky_yu_2023_sos_lower_bound_paley_clique.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/mccarthy_springfield_2024_hypergeometric_orbits_generalized_paley.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/parnami_agrawal_rajwade_1982_jacobi_sums_cyclotomic_numbers.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/parnami_agrawal_rajwade_1982_scan_pages/parnami_agrawal_rajwade_1982_jacobi_sums_cyclotomic_numbers_page_01.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/parnami_agrawal_rajwade_1982_scan_pages/parnami_agrawal_rajwade_1982_jacobi_sums_cyclotomic_numbers_page_02.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/parnami_agrawal_rajwade_1982_scan_pages/parnami_agrawal_rajwade_1982_jacobi_sums_cyclotomic_numbers_page_03.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/parnami_agrawal_rajwade_1982_scan_pages/parnami_agrawal_rajwade_1982_jacobi_sums_cyclotomic_numbers_page_04.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/parnami_agrawal_rajwade_1982_scan_pages/parnami_agrawal_rajwade_1982_jacobi_sums_cyclotomic_numbers_page_05.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/parnami_agrawal_rajwade_1982_scan_pages/parnami_agrawal_rajwade_1982_jacobi_sums_cyclotomic_numbers_page_06.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/parnami_agrawal_rajwade_1982_scan_pages/parnami_agrawal_rajwade_1982_jacobi_sums_cyclotomic_numbers_page_07.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/pech_2014_highly_regular_strongly_regular_graphs_arxiv1404.7716.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/reichard_2014_srg_7_vertex_condition_arxiv1401.6816.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/yip_2020_clique_number_paley_prime_power_arxiv2004.01175.pdf"
+  ],
+  "linhas_divergentes": 0,
+  "lotes_do_motor": 6,
+  "hits": [
+    {
+      "termo": "Tate conjecture",
+      "arquivo": "artigos/_outros-do-legado/brain/pesquisas/primos_curva_eliptica/PREPRINT_CM_RESONANCE.tex",
+      "linha": 36,
+      "trecho": "For curves \\textbf{without} CM, the Sato-Tate conjecture (now a theorem of Barnet-Lamb, Geraghty, Harris, and Taylor) states that the normalized angles $\\theta_p = \\arccos(a_p / 2\\sqrt{p})$ are equidistributed with respect to the measure $\\frac{2}{\\pi}\\sin^2\\theta\\, d\\theta$."
+    },
+    {
+      "termo": "Tate conjecture",
+      "arquivo": "artigos/_outros-do-legado/labs/curvas_elipticas_schoof/PREPRINT_CM_RESONANCE.tex",
+      "linha": 36,
+      "trecho": "For curves \\textbf{without} CM, the Sato-Tate conjecture (now a theorem of Barnet-Lamb, Geraghty, Harris, and Taylor) states that the normalized angles $\\theta_p = \\arccos(a_p / 2\\sqrt{p})$ are equidistributed with respect to the measure $\\frac{2}{\\pi}\\sin^2\\theta\\, d\\theta$."
+    },
+    {
+      "termo": "abelian",
+      "arquivo": "artigos/06_tensorial_uniformity/en/main.tex",
+      "linha": 36,
+      "trecho": "This is an isomorphism of finite abelian groups, with $|G_k| = \\phi(P_k\\#) = \\prod_{i=1}^k(p_i - 1)$."
+    },
+    {
+      "termo": "abelian",
+      "arquivo": "artigos/06_tensorial_uniformity/en/main.tex",
+      "linha": 198,
+      "trecho": "Let $G = G_1 \\times \\cdots \\times G_k$ be a finite abelian group and $f: G \\to \\mathbb{C}$. Define the degree-$d$ component:"
+    },
+    {
+      "termo": "abelian",
+      "arquivo": "artigos/10_rh_primorial_obstructions/theorem1_proof.md",
+      "linha": 62,
+      "trecho": "Ou seja, $(c_\\chi)_\\chi$ é a transformada de Fourier de $E_q$ no grupo abeliano finito $(\\mathbb Z/q\\mathbb Z)^{*}$."
+    },
+    {
+      "termo": "abelian",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/prova_Ck_Ok.md",
+      "linha": 24,
+      "trecho": "O grupo $G_k = \\prod_{i=1}^k G_i$ com $G_i = (\\mathbb{Z}/p_i\\mathbb{Z})^*$ é um grupo abeliano finito produto. Os caracteres $\\hat{G}_k$ decompõem-se como:"
+    },
+    {
+      "termo": "abelian",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/prova_Ck_Ok.md",
+      "linha": 44,
+      "trecho": "**Teorema (Bonami, 1970; Beckner, 1975; generalização para grupos finitos).** Seja $G = G_1 \\times \\cdots \\times G_k$ um grupo abeliano finito produto. Para $f: G \\to \\mathbb{C}$ e $q \\geq 2$:"
+    },
+    {
+      "termo": "abelian",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/rh_large_sieve_tensorial.md",
+      "linha": 14,
+      "trecho": "Este é um isomorfismo de grupos abelianos finitos. $|G_k| = \\phi(P_k\\#) = \\prod(p_i - 1)$."
+    },
+    {
+      "termo": "abelian",
+      "arquivo": "fontes-legadas/brain/propostas_arquivadas/P-014_ponte_btt_circularidade/PROPOSTA.md",
+      "linha": 61,
+      "trecho": "**Prova:** A transformada de Fourier discreta no grupo abeliano finito $(\\mathbb{Z}/q\\mathbb{Z})^*$ é uma bijeção unitária. A identidade de Plancherel aplicada à função $f(a) = \\psi(x;q,a) - \\psi(x)/\\varphi(q)$ (que tem média zero) dá exatamente esta relação. Verificada numericamente com erro $\\le 10^{-9}$ para $k=2..8$. $\\square$"
+    },
+    {
+      "termo": "abelian",
+      "arquivo": "fontes-legadas/brain/REGISTRY.md",
+      "linha": 30,
+      "trecho": "- **Próximos passos**: derivar c₆ (superfícies abelianas?); compilar paper unificado Paley-Clique-Ramsey; ~~provar bound formal ω(P_p) = O(log p)~~ ⚠️ **enunciado falso por citação** (Graham–Ringrose via ω ≥ n(p)) — ver `OP-105`/`OP-106` e `research/evidencias/externas/MED-C081-omega-exato-ate-1493.md`. O alvo vivo é ω(P_p) = O(polylog p)"
+    },
+    {
+      "termo": "abeliana",
+      "arquivo": "fontes-legadas/brain/REGISTRY.md",
+      "linha": 30,
+      "trecho": "- **Próximos passos**: derivar c₆ (superfícies abelianas?); compilar paper unificado Paley-Clique-Ramsey; ~~provar bound formal ω(P_p) = O(log p)~~ ⚠️ **enunciado falso por citação** (Graham–Ringrose via ω ≥ n(p)) — ver `OP-105`/`OP-106` e `research/evidencias/externas/MED-C081-omega-exato-ate-1493.md`. O alvo vivo é ω(P_p) = O(polylog p)"
+    },
+    {
+      "termo": "abelian",
+      "arquivo": "fontes-legadas/brain/REGISTRY.md",
+      "linha": 245,
+      "trecho": "| 3 | **Derivar c₆: formas modulares peso 3 / superfícies abelianas** | **F-09** | **~2–3 sessões** | **Não** |"
+    },
+    {
+      "termo": "abeliana",
+      "arquivo": "fontes-legadas/brain/REGISTRY.md",
+      "linha": 245,
+      "trecho": "| 3 | **Derivar c₆: formas modulares peso 3 / superfícies abelianas** | **F-09** | **~2–3 sessões** | **Não** |"
+    },
+    {
+      "termo": "abelian",
+      "arquivo": "fontes-legadas/brain/ROADMAP.md",
+      "linha": 69,
+      "trecho": "| OP-018 | Derivar c₆(P_p) via formas modulares peso 3 / superfícies abelianas | F-09 | ⚠️ **REABERTA em 26/jul — o \"✅ CONCLUÍDA\" de 31/mai estava errado.** Texto anterior: *\"Verificado exato via Hecke peso-3 20.3.d.a e ₃F₂ hipergeométrica\"*. As outras duas fontes discordam e nenhuma foi contestada: o **REGISTRY** diz \"c₆ **aberta**\" em 4 lugares e **não tem nenhum claim `C-NNN` para c₆**; o lab **`STV`** mantém `c₆/W₃` **BLOQUEADA** atrás dos gates de `preparacao_c6_w3_bloqueada.md`, e seu scheduler registra que a infraestrutura ₃F₂ \"não avalia ₃F₂ nem prova modularidade\". Some-se **R-13**: a fórmula vizinha (`c₅(Γ)/c₇`) foi retratada por erro semântico após sobreviver a 5 predições cegas com erro zero. **A blindagem do §41 funcionou — c₆ nunca entrou no REGISTRY.** Movida de volta para §1 como OP-018R | 31/mai → 26/jul |"
+    },
+    {
+      "termo": "abeliana",
+      "arquivo": "fontes-legadas/brain/ROADMAP.md",
+      "linha": 69,
+      "trecho": "| OP-018 | Derivar c₆(P_p) via formas modulares peso 3 / superfícies abelianas | F-09 | ⚠️ **REABERTA em 26/jul — o \"✅ CONCLUÍDA\" de 31/mai estava errado.** Texto anterior: *\"Verificado exato via Hecke peso-3 20.3.d.a e ₃F₂ hipergeométrica\"*. As outras duas fontes discordam e nenhuma foi contestada: o **REGISTRY** diz \"c₆ **aberta**\" em 4 lugares e **não tem nenhum claim `C-NNN` para c₆**; o lab **`STV`** mantém `c₆/W₃` **BLOQUEADA** atrás dos gates de `preparacao_c6_w3_bloqueada.md`, e seu scheduler registra que a infraestrutura ₃F₂ \"não avalia ₃F₂ nem prova modularidade\". Some-se **R-13**: a fórmula vizinha (`c₅(Γ)/c₇`) foi retratada por erro semântico após sobreviver a 5 predições cegas com erro zero. **A blindagem do §41 funcionou — c₆ nunca entrou no REGISTRY.** Movida de volta para §1 como OP-018R | 31/mai → 26/jul |"
+    },
+    {
+      "termo": "abelian",
+      "arquivo": "fontes-legadas/labs/langlands_geometric_bridge/gaitsgory_conexao.md",
+      "linha": 65,
+      "trecho": "C[\"c₆: GL(2) × GL(2) ou GSp(4)?<br/>W₃ = ???<br/>(superfície abeliana, peso 2+?)\"]"
+    },
+    {
+      "termo": "abeliana",
+      "arquivo": "fontes-legadas/labs/langlands_geometric_bridge/gaitsgory_conexao.md",
+      "linha": 65,
+      "trecho": "C[\"c₆: GL(2) × GL(2) ou GSp(4)?<br/>W₃ = ???<br/>(superfície abeliana, peso 2+?)\"]"
+    },
+    {
+      "termo": "abelian",
+      "arquivo": "fontes-legadas/labs/langlands_geometric_bridge/gaitsgory_conexao.md",
+      "linha": 74,
+      "trecho": "- c₆ → **GSp(4)** ou **GL(2) × GL(2)**: representação 4-dimensional (superfície abeliana)"
+    },
+    {
+      "termo": "abeliana",
+      "arquivo": "fontes-legadas/labs/langlands_geometric_bridge/gaitsgory_conexao.md",
+      "linha": 74,
+      "trecho": "- c₆ → **GSp(4)** ou **GL(2) × GL(2)**: representação 4-dimensional (superfície abeliana)"
+    },
+    {
+      "termo": "abelian",
+      "arquivo": "fontes-legadas/labs/langlands_geometric_bridge/gaitsgory_conexao.md",
+      "linha": 84,
+      "trecho": "Essa curva genus-2 tem **Jacobiana J(C)** que é uma **superfície abeliana**. O Jacobiano tem DOIS eigenvalues de Frobenius (α₁, α₂), e:"
+    },
+    {
+      "termo": "abeliana",
+      "arquivo": "fontes-legadas/labs/langlands_geometric_bridge/gaitsgory_conexao.md",
+      "linha": 84,
+      "trecho": "Essa curva genus-2 tem **Jacobiana J(C)** que é uma **superfície abeliana**. O Jacobiano tem DOIS eigenvalues de Frobenius (α₁, α₂), e:"
+    },
+    {
+      "termo": "abelian",
+      "arquivo": "fontes-legadas/labs/langlands_geometric_bridge/gaitsgory_conexao.md",
+      "linha": 137,
+      "trecho": "3. **Framework GSp(4)**: Se W₃ envolve a₂, isso coloca c₆ na representação automorfa de **GSp(4)** — exatamente o que a correspondência de Langlands prediz para superfícies abelianas."
+    },
+    {
+      "termo": "abeliana",
+      "arquivo": "fontes-legadas/labs/langlands_geometric_bridge/gaitsgory_conexao.md",
+      "linha": 137,
+      "trecho": "3. **Framework GSp(4)**: Se W₃ envolve a₂, isso coloca c₆ na representação automorfa de **GSp(4)** — exatamente o que a correspondência de Langlands prediz para superfícies abelianas."
+    },
+    {
+      "termo": "abelian",
+      "arquivo": "fontes-legadas/labs/langlands_geometric_bridge/impacto_gaitsgory_completo.md",
+      "linha": 39,
+      "trecho": "* **$c_6$ (GSp(4) ou GL(2) × GL(2) / Peso 3)**: A prova de Gaitsgory garante que a equivalência vale para todos os grupos redutivos. Para $c_6$, a complexidade escala para superfícies abelianas (Jacobianas de curvas de genus-2). O invariante misterioso $W_3(p)$ encontrado no lab é provavelmente governado pelo **segundo coeficiente de Frobenius** $a_2$ do polinômio característico de curvas de genus-2:"
+    },
+    {
+      "termo": "abeliana",
+      "arquivo": "fontes-legadas/labs/langlands_geometric_bridge/impacto_gaitsgory_completo.md",
+      "linha": 39,
+      "trecho": "* **$c_6$ (GSp(4) ou GL(2) × GL(2) / Peso 3)**: A prova de Gaitsgory garante que a equivalência vale para todos os grupos redutivos. Para $c_6$, a complexidade escala para superfícies abelianas (Jacobianas de curvas de genus-2). O invariante misterioso $W_3(p)$ encontrado no lab é provavelmente governado pelo **segundo coeficiente de Frobenius** $a_2$ do polinômio característico de curvas de genus-2:"
+    },
+    {
+      "termo": "abelian",
+      "arquivo": "fontes-legadas/labs/langlands_geometric_bridge/teorias/langlands_rosetta_stone.md",
+      "linha": 65,
+      "trecho": "* **$k=4$ (4-cliques)**: Somas de Jacobi associadas à decomposição $p = a^2+b^2$ (peso 1). Representa representações abelianas (GL(1) × GL(1))."
+    },
+    {
+      "termo": "abeliana",
+      "arquivo": "fontes-legadas/labs/langlands_geometric_bridge/teorias/langlands_rosetta_stone.md",
+      "linha": 65,
+      "trecho": "* **$k=4$ (4-cliques)**: Somas de Jacobi associadas à decomposição $p = a^2+b^2$ (peso 1). Representa representações abelianas (GL(1) × GL(1))."
+    },
+    {
+      "termo": "abelian",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/exploratorio_c6/c6_paley_modular_report.md",
+      "linha": 1,
+      "trecho": "# Clique Modularity in Paley Graphs: Abelian Surfaces and Weight-3 Newforms"
+    },
+    {
+      "termo": "abelian",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/exploratorio_c6/c6_paley_modular_report.md",
+      "linha": 10,
+      "trecho": "> This report summarizes our investigation into the conjecture that the count of 6-cliques ($c_6$) in Paley graphs $P_p$ depends on abelian surfaces, corresponding to weight-3 modular newforms."
+    },
+    {
+      "termo": "abelian",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/exploratorio_c6/c6_paley_modular_report.md",
+      "linha": 27,
+      "trecho": "where $a_x$ is the trace of Frobenius of the Legendre elliptic curve $E_x : Y^2 = z(z-1)(z-x)$. Since elliptic curves are 1-dimensional abelian varieties (genus 1), the modularity of $c_5(P_p)$ is governed by **weight-2 modular forms**."
+    },
+    {
+      "termo": "abelian",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/exploratorio_c6/c6_paley_modular_report.md",
+      "linha": 52,
+      "trecho": "## 3. The Role of Abelian Surfaces (Genus-2 Jacobian family)"
+    },
+    {
+      "termo": "abelian",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/exploratorio_c6/c6_paley_modular_report.md",
+      "linha": 58,
+      "trecho": "The Jacobian of a genus-2 curve is an **abelian surface** (2-dimensional abelian variety). The modular subsets of $c_4(\\Gamma)$ represent weighted sums of these genus-2 traces $t_{x,y,z}$ twisted by vertex characters, establishing a direct link between $c_6(P_p)$ and abelian surfaces."
+    },
+    {
+      "termo": "abelian",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/brouwer_martin_2021_triple_intersection_numbers_paley_arxiv2109.03654.txt",
+      "linha": 179,
+      "trecho": "[6] W. C. Waterhouse, Abelian varieties over ﬁnite ﬁelds , Ann. Sci. École"
+    },
+    {
+      "termo": "Tate conjecture",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/buchaev_tsfasman_2026_quadratic_residue_patterns_length_4_5_arxiv2607.17418.txt",
+      "linha": 165,
+      "trecho": "thegeneralized Sato-Tate conjecture(GST). Our aim is to generalize both"
+    },
+    {
+      "termo": "Tate conjecture",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/buchaev_tsfasman_2026_quadratic_residue_patterns_length_4_5_arxiv2607.17418.txt",
+      "linha": 1340,
+      "trecho": "inal Sato-Tate conjecture. For details on these distributions, we refer the"
+    },
+    {
+      "termo": "Tate conjecture",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/buchaev_tsfasman_2026_quadratic_residue_patterns_length_4_5_arxiv2607.17418.txt",
+      "linha": 1361,
+      "trecho": "the generalized Sato-Tate conjecture, see [7] for details. This enables us to"
+    },
+    {
+      "termo": "Tate conjecture",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/INDEX.md",
+      "linha": 20,
+      "trecho": "| `bringmann_kane_pujahari_2021_odd_moments_trace_frobenius_arxiv2112.08205.pdf` | Kathrin Bringmann, Ben Kane, Sudhir Pujahari, \"Odd moments for the trace of Frobenius and the Sato-Tate conjecture in arithmetic progressions\", arXiv:2112.08205 | Controle externo para momentos de tracos em progressoes aritmeticas; relevante para a anomalia mod 7. |"
+    },
+    {
+      "termo": "abelian",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/kiritchenko_tsfasman_vladuts_zakharevich_2025_quadratic_residue_patterns_k3_arxiv2403.16326.txt",
+      "linha": 421,
+      "trecho": "given by the action on the points of ℓ-primary torsion of E has an Abelian image"
+    },
+    {
+      "termo": "abelian",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/kiritchenko_tsfasman_vladuts_zakharevich_2025_quadratic_residue_patterns_k3_arxiv2403.16326.txt",
+      "linha": 425,
+      "trecho": "as large as possible, and thus, non-Abelian and even not solvable whic h prevents to"
+    },
+    {
+      "termo": "Tate conjecture",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/kiritchenko_tsfasman_vladuts_zakharevich_2025_quadratic_residue_patterns_k3_arxiv2403.16326.txt",
+      "linha": 678,
+      "trecho": "The result in the case B is just the Sato–Tate conjecture stated a round 1960 and"
+    },
+    {
+      "termo": "Tate conjecture",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/kiritchenko_tsfasman_vladuts_zakharevich_2025_quadratic_residue_patterns_k3_arxiv2403.16326.txt",
+      "linha": 728,
+      "trecho": "from some cases of the Generalised Sato-Tate conjecture (GST, see [ VST]).\\n\\n--- PAGE 13 ---\\nQUADRATIC RESIDUE PATTERNS, ALGEBRAIC CUR VES AND A K3 SURF A CE 13"
+    },
+    {
+      "termo": "abelian",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/kiritchenko_tsfasman_vladuts_zakharevich_2025_quadratic_residue_patterns_k3_arxiv2403.16326.txt",
+      "linha": 1432,
+      "trecho": "of the Abelian surface which is the quotient of E1 × E1 by the subgroup of order"
+    },
+    {
+      "termo": "abelian",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/kiritchenko_tsfasman_vladuts_zakharevich_2025_quadratic_residue_patterns_k3_arxiv2403.16326.txt",
+      "linha": 1468,
+      "trecho": "[Se] J.-P. Serre , Abelian ℓ-adic representations and elliptic curves , Research Notes in Mathe-"
+    },
+    {
+      "termo": "abelian",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/w3_langlands/hipoteses/H-001_genus2_a2_governs_W3.md",
+      "linha": 25,
+      "trecho": "Se a contagem de 6-cliques $c_6(P_p)$ em grafos de Paley recruta a próxima camada de complexidade aritmética da correspondência de Langlands, então o invariante limitado $W_3(p)$ é uma função dos eigenvalues do Jacobiano da curva de genus-2 $C_{x,y,z}: Y^2 = w(w-1)(x-w)(y-w)(z-w)$ somados sobre triplas de vértices $(x, y, z)$, porque a correspondência para superfícies abelianas (genus-2) associa representações do grupo dual de Langlands $^L G \\simeq GSp(4, \\mathbb{C})$ cujos coeficientes quadráticos $a_2$ do polinômio de Frobenius capturam o comportamento não-linear não-explicado por curvas elípticas (GL(2))."
+    },
+    {
+      "termo": "abeliana",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/w3_langlands/hipoteses/H-001_genus2_a2_governs_W3.md",
+      "linha": 25,
+      "trecho": "Se a contagem de 6-cliques $c_6(P_p)$ em grafos de Paley recruta a próxima camada de complexidade aritmética da correspondência de Langlands, então o invariante limitado $W_3(p)$ é uma função dos eigenvalues do Jacobiano da curva de genus-2 $C_{x,y,z}: Y^2 = w(w-1)(x-w)(y-w)(z-w)$ somados sobre triplas de vértices $(x, y, z)$, porque a correspondência para superfícies abelianas (genus-2) associa representações do grupo dual de Langlands $^L G \\simeq GSp(4, \\mathbb{C})$ cujos coeficientes quadráticos $a_2$ do polinômio de Frobenius capturam o comportamento não-linear não-explicado por curvas elípticas (GL(2))."
+    },
+    {
+      "termo": "abelian",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/w3_langlands/hipoteses/H-002_genus2_a1_sum_governs_W3.md",
+      "linha": 47,
+      "trecho": "$W_3(p)$ é um invariante aritmético real e bem-definido de peso 3. Contudo, ele não pode ser decodificado como a L-function de uma única curva genus-2 ou de uma única forma modular de Siegel de nível baixo. Ele é uma soma espectral sobre o moduli de superfícies abelianas, exigindo o conhecimento da base completa de Hecke do espaço de formas modulares de Siegel associado (que possui dimensão maior que 1 e ramificação complexa)."
+    },
+    {
+      "termo": "abeliana",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/w3_langlands/hipoteses/H-002_genus2_a1_sum_governs_W3.md",
+      "linha": 47,
+      "trecho": "$W_3(p)$ é um invariante aritmético real e bem-definido de peso 3. Contudo, ele não pode ser decodificado como a L-function de uma única curva genus-2 ou de uma única forma modular de Siegel de nível baixo. Ele é uma soma espectral sobre o moduli de superfícies abelianas, exigindo o conhecimento da base completa de Hecke do espaço de formas modulares de Siegel associado (que possui dimensão maior que 1 e ramificação complexa)."
+    },
+    {
+      "termo": "abelian",
+      "arquivo": "research/linhagens/lgb/LGB-gaitsgory-conexao.md",
+      "linha": 96,
+      "trecho": "C[\"c₆: GL(2) × GL(2) ou GSp(4)?<br/>W₃ = ???<br/>(superfície abeliana, peso 2+?)\"]"
+    },
+    {
+      "termo": "abeliana",
+      "arquivo": "research/linhagens/lgb/LGB-gaitsgory-conexao.md",
+      "linha": 96,
+      "trecho": "C[\"c₆: GL(2) × GL(2) ou GSp(4)?<br/>W₃ = ???<br/>(superfície abeliana, peso 2+?)\"]"
+    },
+    {
+      "termo": "abelian",
+      "arquivo": "research/linhagens/lgb/LGB-gaitsgory-conexao.md",
+      "linha": 105,
+      "trecho": "- c₆ → **GSp(4)** ou **GL(2) × GL(2)**: representação 4-dimensional (superfície abeliana)"
+    },
+    {
+      "termo": "abeliana",
+      "arquivo": "research/linhagens/lgb/LGB-gaitsgory-conexao.md",
+      "linha": 105,
+      "trecho": "- c₆ → **GSp(4)** ou **GL(2) × GL(2)**: representação 4-dimensional (superfície abeliana)"
+    },
+    {
+      "termo": "abelian",
+      "arquivo": "research/linhagens/lgb/LGB-gaitsgory-conexao.md",
+      "linha": 115,
+      "trecho": "Essa curva genus-2 tem **Jacobiana J(C)** que é uma **superfície abeliana**. O Jacobiano tem DOIS eigenvalues de Frobenius (α₁, α₂), e:"
+    },
+    {
+      "termo": "abeliana",
+      "arquivo": "research/linhagens/lgb/LGB-gaitsgory-conexao.md",
+      "linha": 115,
+      "trecho": "Essa curva genus-2 tem **Jacobiana J(C)** que é uma **superfície abeliana**. O Jacobiano tem DOIS eigenvalues de Frobenius (α₁, α₂), e:"
+    },
+    {
+      "termo": "abelian",
+      "arquivo": "research/linhagens/lgb/LGB-gaitsgory-conexao.md",
+      "linha": 168,
+      "trecho": "3. **Framework GSp(4)**: Se W₃ envolve a₂, isso coloca c₆ na representação automorfa de **GSp(4)** — exatamente o que a correspondência de Langlands prediz para superfícies abelianas."
+    },
+    {
+      "termo": "abeliana",
+      "arquivo": "research/linhagens/lgb/LGB-gaitsgory-conexao.md",
+      "linha": 168,
+      "trecho": "3. **Framework GSp(4)**: Se W₃ envolve a₂, isso coloca c₆ na representação automorfa de **GSp(4)** — exatamente o que a correspondência de Langlands prediz para superfícies abelianas."
+    },
+    {
+      "termo": "abelian",
+      "arquivo": "research/linhagens/lgb/LGB-impacto-gaitsgory-completo.md",
+      "linha": 70,
+      "trecho": "* **$c_6$ (GSp(4) ou GL(2) × GL(2) / Peso 3)**: A prova de Gaitsgory garante que a equivalência vale para todos os grupos redutivos. Para $c_6$, a complexidade escala para superfícies abelianas (Jacobianas de curvas de genus-2). O invariante misterioso $W_3(p)$ encontrado no lab é provavelmente governado pelo **segundo coeficiente de Frobenius** $a_2$ do polinômio característico de curvas de genus-2:"
+    },
+    {
+      "termo": "abeliana",
+      "arquivo": "research/linhagens/lgb/LGB-impacto-gaitsgory-completo.md",
+      "linha": 70,
+      "trecho": "* **$c_6$ (GSp(4) ou GL(2) × GL(2) / Peso 3)**: A prova de Gaitsgory garante que a equivalência vale para todos os grupos redutivos. Para $c_6$, a complexidade escala para superfícies abelianas (Jacobianas de curvas de genus-2). O invariante misterioso $W_3(p)$ encontrado no lab é provavelmente governado pelo **segundo coeficiente de Frobenius** $a_2$ do polinômio característico de curvas de genus-2:"
+    },
+    {
+      "termo": "abelian",
+      "arquivo": "research/linhagens/lgb/LGB-langlands-rosetta-stone.md",
+      "linha": 96,
+      "trecho": "* **$k=4$ (4-cliques)**: Somas de Jacobi associadas à decomposição $p = a^2+b^2$ (peso 1). Representa representações abelianas (GL(1) × GL(1))."
+    },
+    {
+      "termo": "abeliana",
+      "arquivo": "research/linhagens/lgb/LGB-langlands-rosetta-stone.md",
+      "linha": 96,
+      "trecho": "* **$k=4$ (4-cliques)**: Somas de Jacobi associadas à decomposição $p = a^2+b^2$ (peso 1). Representa representações abelianas (GL(1) × GL(1))."
+    },
+    {
+      "termo": "abelian",
+      "arquivo": "research/linhagens/prp/PRP-propostas-arquivadas-p-014-ponte-btt-circularidade-proposta.md",
+      "linha": 92,
+      "trecho": "**Prova:** A transformada de Fourier discreta no grupo abeliano finito $(\\mathbb{Z}/q\\mathbb{Z})^*$ é uma bijeção unitária. A identidade de Plancherel aplicada à função $f(a) = \\psi(x;q,a) - \\psi(x)/\\varphi(q)$ (que tem média zero) dá exatamente esta relação. Verificada numericamente com erro $\\le 10^{-9}$ para $k=2..8$. $\\square$"
+    },
+    {
+      "termo": "abelian",
+      "arquivo": "research/linhagens/psq/PSQ-prova-ck-ok.md",
+      "linha": 55,
+      "trecho": "O grupo $G_k = \\prod_{i=1}^k G_i$ com $G_i = (\\mathbb{Z}/p_i\\mathbb{Z})^*$ é um grupo abeliano finito produto. Os caracteres $\\hat{G}_k$ decompõem-se como:"
+    },
+    {
+      "termo": "abelian",
+      "arquivo": "research/linhagens/psq/PSQ-prova-ck-ok.md",
+      "linha": 75,
+      "trecho": "**Teorema (Bonami, 1970; Beckner, 1975; generalização para grupos finitos).** Seja $G = G_1 \\times \\cdots \\times G_k$ um grupo abeliano finito produto. Para $f: G \\to \\mathbb{C}$ e $q \\geq 2$:"
+    },
+    {
+      "termo": "abelian",
+      "arquivo": "research/linhagens/psq/PSQ-rh-large-sieve-tensorial.md",
+      "linha": 45,
+      "trecho": "Este é um isomorfismo de grupos abelianos finitos. $|G_k| = \\phi(P_k\\#) = \\prod(p_i - 1)$."
+    },
+    {
+      "termo": "abelian",
+      "arquivo": "research/linhagens/src/SRC-BRAIN-REGISTRY-036C032F.md",
+      "linha": 56,
+      "trecho": "- **Próximos passos**: derivar c₆ (superfícies abelianas?); compilar paper unificado Paley-Clique-Ramsey; provar bound formal ω(P_p) = O(log p)"
+    },
+    {
+      "termo": "abeliana",
+      "arquivo": "research/linhagens/src/SRC-BRAIN-REGISTRY-036C032F.md",
+      "linha": 56,
+      "trecho": "- **Próximos passos**: derivar c₆ (superfícies abelianas?); compilar paper unificado Paley-Clique-Ramsey; provar bound formal ω(P_p) = O(log p)"
+    },
+    {
+      "termo": "abelian",
+      "arquivo": "research/linhagens/src/SRC-BRAIN-REGISTRY-036C032F.md",
+      "linha": 270,
+      "trecho": "| 3 | **Derivar c₆: formas modulares peso 3 / superfícies abelianas** | **F-09** | **~2–3 sessões** | **Não** |"
+    },
+    {
+      "termo": "abeliana",
+      "arquivo": "research/linhagens/src/SRC-BRAIN-REGISTRY-036C032F.md",
+      "linha": 270,
+      "trecho": "| 3 | **Derivar c₆: formas modulares peso 3 / superfícies abelianas** | **F-09** | **~2–3 sessões** | **Não** |"
+    },
+    {
+      "termo": "abelian",
+      "arquivo": "research/linhagens/src/SRC-BRAIN-REGISTRY.md",
+      "linha": 83,
+      "trecho": "- **Próximos passos**: derivar c₆ (superfícies abelianas?); compilar paper unificado Paley-Clique-Ramsey; ~~provar bound formal ω(P_p) = O(log p)~~ ⚠️ **enunciado falso por citação** (Graham–Ringrose via ω ≥ n(p)) — ver `OP-105`/`OP-106` e `research/evidencias/externas/MED-C081-omega-exato-ate-1493.md`. O alvo vivo é ω(P_p) = O(polylog p)"
+    },
+    {
+      "termo": "abeliana",
+      "arquivo": "research/linhagens/src/SRC-BRAIN-REGISTRY.md",
+      "linha": 83,
+      "trecho": "- **Próximos passos**: derivar c₆ (superfícies abelianas?); compilar paper unificado Paley-Clique-Ramsey; ~~provar bound formal ω(P_p) = O(log p)~~ ⚠️ **enunciado falso por citação** (Graham–Ringrose via ω ≥ n(p)) — ver `OP-105`/`OP-106` e `research/evidencias/externas/MED-C081-omega-exato-ate-1493.md`. O alvo vivo é ω(P_p) = O(polylog p)"
+    },
+    {
+      "termo": "abelian",
+      "arquivo": "research/linhagens/src/SRC-BRAIN-REGISTRY.md",
+      "linha": 298,
+      "trecho": "| 3 | **Derivar c₆: formas modulares peso 3 / superfícies abelianas** | **F-09** | **~2–3 sessões** | **Não** |"
+    },
+    {
+      "termo": "abeliana",
+      "arquivo": "research/linhagens/src/SRC-BRAIN-REGISTRY.md",
+      "linha": 298,
+      "trecho": "| 3 | **Derivar c₆: formas modulares peso 3 / superfícies abelianas** | **F-09** | **~2–3 sessões** | **Não** |"
+    },
+    {
+      "termo": "abelian",
+      "arquivo": "research/linhagens/src/SRC-BRAIN-ROADMAP.md",
+      "linha": 106,
+      "trecho": "| OP-018 | Derivar c₆(P_p) via formas modulares peso 3 / superfícies abelianas | F-09 | ⚠️ **REABERTA em 26/jul — o \"✅ CONCLUÍDA\" de 31/mai estava errado.** Texto anterior: *\"Verificado exato via Hecke peso-3 20.3.d.a e ₃F₂ hipergeométrica\"*. As outras duas fontes discordam e nenhuma foi contestada: o **REGISTRY** diz \"c₆ **aberta**\" em 4 lugares e **não tem nenhum claim `C-NNN` para c₆**; o lab **`STV`** mantém `c₆/W₃` **BLOQUEADA** atrás dos gates de `preparacao_c6_w3_bloqueada.md`, e seu scheduler registra que a infraestrutura ₃F₂ \"não avalia ₃F₂ nem prova modularidade\". Some-se **R-13**: a fórmula vizinha (`c₅(Γ)/c₇`) foi retratada por erro semântico após sobreviver a 5 predições cegas com erro zero. **A blindagem do §41 funcionou — c₆ nunca entrou no REGISTRY.** Movida de volta para §1 como OP-018R | 31/mai → 26/jul |"
+    },
+    {
+      "termo": "abeliana",
+      "arquivo": "research/linhagens/src/SRC-BRAIN-ROADMAP.md",
+      "linha": 106,
+      "trecho": "| OP-018 | Derivar c₆(P_p) via formas modulares peso 3 / superfícies abelianas | F-09 | ⚠️ **REABERTA em 26/jul — o \"✅ CONCLUÍDA\" de 31/mai estava errado.** Texto anterior: *\"Verificado exato via Hecke peso-3 20.3.d.a e ₃F₂ hipergeométrica\"*. As outras duas fontes discordam e nenhuma foi contestada: o **REGISTRY** diz \"c₆ **aberta**\" em 4 lugares e **não tem nenhum claim `C-NNN` para c₆**; o lab **`STV`** mantém `c₆/W₃` **BLOQUEADA** atrás dos gates de `preparacao_c6_w3_bloqueada.md`, e seu scheduler registra que a infraestrutura ₃F₂ \"não avalia ₃F₂ nem prova modularidade\". Some-se **R-13**: a fórmula vizinha (`c₅(Γ)/c₇`) foi retratada por erro semântico após sobreviver a 5 predições cegas com erro zero. **A blindagem do §41 funcionou — c₆ nunca entrou no REGISTRY.** Movida de volta para §1 como OP-018R | 31/mai → 26/jul |"
+    },
+    {
+      "termo": "abelian",
+      "arquivo": "research/linhagens/stv/STV-c6-paley-modular-report.md",
+      "linha": 32,
+      "trecho": "# Clique Modularity in Paley Graphs: Abelian Surfaces and Weight-3 Newforms"
+    },
+    {
+      "termo": "abelian",
+      "arquivo": "research/linhagens/stv/STV-c6-paley-modular-report.md",
+      "linha": 41,
+      "trecho": "> This report summarizes our investigation into the conjecture that the count of 6-cliques ($c_6$) in Paley graphs $P_p$ depends on abelian surfaces, corresponding to weight-3 modular newforms."
+    },
+    {
+      "termo": "abelian",
+      "arquivo": "research/linhagens/stv/STV-c6-paley-modular-report.md",
+      "linha": 58,
+      "trecho": "where $a_x$ is the trace of Frobenius of the Legendre elliptic curve $E_x : Y^2 = z(z-1)(z-x)$. Since elliptic curves are 1-dimensional abelian varieties (genus 1), the modularity of $c_5(P_p)$ is governed by **weight-2 modular forms**."
+    },
+    {
+      "termo": "abelian",
+      "arquivo": "research/linhagens/stv/STV-c6-paley-modular-report.md",
+      "linha": 83,
+      "trecho": "## 3. The Role of Abelian Surfaces (Genus-2 Jacobian family)"
+    },
+    {
+      "termo": "abelian",
+      "arquivo": "research/linhagens/stv/STV-c6-paley-modular-report.md",
+      "linha": 89,
+      "trecho": "The Jacobian of a genus-2 curve is an **abelian surface** (2-dimensional abelian variety). The modular subsets of $c_4(\\Gamma)$ represent weighted sums of these genus-2 traces $t_{x,y,z}$ twisted by vertex characters, establishing a direct link between $c_6(P_p)$ and abelian surfaces."
+    },
+    {
+      "termo": "abelian",
+      "arquivo": "research/linhagens/stv/STV-h-001-genus2-a2-governs-w3.md",
+      "linha": 56,
+      "trecho": "Se a contagem de 6-cliques $c_6(P_p)$ em grafos de Paley recruta a próxima camada de complexidade aritmética da correspondência de Langlands, então o invariante limitado $W_3(p)$ é uma função dos eigenvalues do Jacobiano da curva de genus-2 $C_{x,y,z}: Y^2 = w(w-1)(x-w)(y-w)(z-w)$ somados sobre triplas de vértices $(x, y, z)$, porque a correspondência para superfícies abelianas (genus-2) associa representações do grupo dual de Langlands $^L G \\simeq GSp(4, \\mathbb{C})$ cujos coeficientes quadráticos $a_2$ do polinômio de Frobenius capturam o comportamento não-linear não-explicado por curvas elípticas (GL(2))."
+    },
+    {
+      "termo": "abeliana",
+      "arquivo": "research/linhagens/stv/STV-h-001-genus2-a2-governs-w3.md",
+      "linha": 56,
+      "trecho": "Se a contagem de 6-cliques $c_6(P_p)$ em grafos de Paley recruta a próxima camada de complexidade aritmética da correspondência de Langlands, então o invariante limitado $W_3(p)$ é uma função dos eigenvalues do Jacobiano da curva de genus-2 $C_{x,y,z}: Y^2 = w(w-1)(x-w)(y-w)(z-w)$ somados sobre triplas de vértices $(x, y, z)$, porque a correspondência para superfícies abelianas (genus-2) associa representações do grupo dual de Langlands $^L G \\simeq GSp(4, \\mathbb{C})$ cujos coeficientes quadráticos $a_2$ do polinômio de Frobenius capturam o comportamento não-linear não-explicado por curvas elípticas (GL(2))."
+    },
+    {
+      "termo": "abelian",
+      "arquivo": "research/linhagens/stv/STV-h-002-genus2-a1-sum-governs-w3.md",
+      "linha": 78,
+      "trecho": "$W_3(p)$ é um invariante aritmético real e bem-definido de peso 3. Contudo, ele não pode ser decodificado como a L-function de uma única curva genus-2 ou de uma única forma modular de Siegel de nível baixo. Ele é uma soma espectral sobre o moduli de superfícies abelianas, exigindo o conhecimento da base completa de Hecke do espaço de formas modulares de Siegel associado (que possui dimensão maior que 1 e ramificação complexa)."
+    },
+    {
+      "termo": "abeliana",
+      "arquivo": "research/linhagens/stv/STV-h-002-genus2-a1-sum-governs-w3.md",
+      "linha": 78,
+      "trecho": "$W_3(p)$ é um invariante aritmético real e bem-definido de peso 3. Contudo, ele não pode ser decodificado como a L-function de uma única curva genus-2 ou de uma única forma modular de Siegel de nível baixo. Ele é uma soma espectral sobre o moduli de superfícies abelianas, exigindo o conhecimento da base completa de Hecke do espaço de formas modulares de Siegel associado (que possui dimensão maior que 1 e ramificação complexa)."
+    }
+  ],
+  "total_hits": 82,
+  "controle_positivo": null,
+  "conclusao": "82 ocorrencia(s) para as consultas declaradas em 2156 arquivo(s)"
+}

@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-270
-estado_operacional: montando_contexto
+estado_operacional: resultado_entregue
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 5
 criterio_de_morte: morre se, lido o corpo da 378 (ao menos enunciado principal e secao de consequencias), nenhuma afirmacao do projeto sob os objetivos depender de dureza exponencial de SAT/ETH, e as seis familias usadas nao tiverem mudado — nesse caso o resultado e so o registro congelado
 criado_em: 2026-10-26T21:54:06.759Z
-atualizado_em: 2026-10-26T21:55:32.550Z
+atualizado_em: 2026-10-26T22:22:19.401Z
 ---
 
 # T-270 — Atualizar o registro do openai/math para o commit 7ef5c0cc (2026-10-26): congelar fontes novas e mapear 378 (ETH falsa) e 032 (Lean) contra os objetivos

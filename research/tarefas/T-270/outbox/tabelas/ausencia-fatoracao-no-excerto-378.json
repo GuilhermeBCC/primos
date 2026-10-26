@@ -1,0 +1,37 @@
+{
+  "motor": "rg-harness",
+  "motor_versao": "ripgrep 14.1.1 (rev eecfd55deb)",
+  "motor_porque": "nao ha binario `rg` no PATH; o ripgrep que responde aqui e o embutido no executavel do Claude Code, despachado por ARGV0=rg. Rota FRAGIL: o caminho e versionado e some quando o harness atualizar",
+  "semantica_matcher": "ripgrep com reconferencia JavaScript apenas das linhas devolvidas; divergencia inversa nao aferida",
+  "paridade_bidirecional_aferida": false,
+  "consultas": [
+    "factor",
+    "RSA",
+    "discrete",
+    "elliptic",
+    "primality",
+    "Riemann"
+  ],
+  "modo": "regex",
+  "ignorar_caso": true,
+  "raizes": [],
+  "arquivos_declarados": [
+    "research/tarefas/T-270/bundle/arquivos/fontes-t270/openai-math/excertos/378.excerto.txt"
+  ],
+  "arquivos_varridos": 1,
+  "arquivos_ilegiveis": [],
+  "linhas_divergentes": 0,
+  "lotes_do_motor": 1,
+  "hits": [],
+  "total_hits": 0,
+  "controle_positivo": {
+    "termo": "Theorem",
+    "arquivo": "research/tarefas/T-270/bundle/arquivos/fontes-t270/openai-math/excertos/378.excerto.txt",
+    "derivado": false,
+    "hits": 7,
+    "passou": true,
+    "atesta_ausencia": false,
+    "escopo": "funcionamento do instrumento no controle; nao mede equivalencia entre matchers"
+  },
+  "conclusao": "zero ocorrencias devolvidas pelo motor rg-harness para estas consultas em 1 arquivo(s). Controle positivo 'Theorem' reencontrado em research/tarefas/T-270/bundle/arquivos/fontes-t270/openai-math/excertos/378.excerto.txt: instrumento operacional, NAO atestado de ausencia. Paridade bidirecional entre matchers nao aferida; trocar de motor pode mudar o resultado, inclusive para consultas ASCII sobre corpus Unicode. O contador de divergencias nao mede linhas omitidas pelo motor."
+}

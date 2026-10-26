@@ -1,0 +1,58 @@
+{
+  "motor": "rg-harness",
+  "motor_versao": "ripgrep 14.1.1 (rev eecfd55deb)",
+  "motor_porque": "nao ha binario `rg` no PATH; o ripgrep que responde aqui e o embutido no executavel do Claude Code, despachado por ARGV0=rg. Rota FRAGIL: o caminho e versionado e some quando o harness atualizar",
+  "semantica_matcher": "ripgrep com reconferencia JavaScript apenas das linhas devolvidas; divergencia inversa nao aferida",
+  "paridade_bidirecional_aferida": false,
+  "consultas": [
+    "\\bETH\\b",
+    "SETH",
+    "Exponential Time Hypothesis",
+    "#SAT",
+    "muralha",
+    "NP-hard",
+    "NP-dif"
+  ],
+  "modo": "regex",
+  "ignorar_caso": true,
+  "raizes": [
+    "research/tarefas/T-270/bundle/arquivos/fontes-legadas",
+    "research/tarefas/T-270/bundle/arquivos/artigos",
+    "research/tarefas/T-270/bundle/arquivos/research/evidencias",
+    "research/tarefas/T-270/bundle/arquivos/research/objetivos"
+  ],
+  "arquivos_declarados": [],
+  "arquivos_varridos": 14,
+  "arquivos_ilegiveis": [],
+  "linhas_divergentes": 0,
+  "lotes_do_motor": 1,
+  "hits": [
+    {
+      "termo": "NP-dif",
+      "arquivo": "research/tarefas/T-270/bundle/arquivos/fontes-legadas/brain/pesquisas/complexidade_np_bacias_crt/C-021_isomorfismo_crivo_clique.md",
+      "linha": 26,
+      "trecho": "Quando a curvatura $= 1$ (restrições independentes via CRT), o problema é polinomial. Quando $> 1$ (correlação geométrica), é NP-Difícil. A convergência para 1 prova que os dois crivos são o mesmo objeto em escalas diferentes."
+    },
+    {
+      "termo": "NP-dif",
+      "arquivo": "research/tarefas/T-270/bundle/arquivos/fontes-legadas/brain/pesquisas/complexidade_np_bacias_crt/C-021_isomorfismo_crivo_clique.md",
+      "linha": 91,
+      "trecho": "1. **Origem da NP-dificuldade = curvatura.** Curvatura = 1 → P (CRT). Curvatura > 1 → NP-Difícil."
+    },
+    {
+      "termo": "muralha",
+      "arquivo": "research/tarefas/T-270/bundle/arquivos/fontes-legadas/brain/pesquisas/complexidade_np_bacias_crt/RESUMO.md",
+      "linha": 22,
+      "trecho": "| 1 | **K_crit ≈ 0.43 × π(B)²** — escala quadrática da muralha NP | Validado analiticamente ✅ |"
+    },
+    {
+      "termo": "NP-dif",
+      "arquivo": "research/tarefas/T-270/bundle/arquivos/fontes-legadas/labs/langlands_geometric_bridge/impacto_gaitsgory_completo.md",
+      "linha": 60,
+      "trecho": "* A NP-dificuldade de encontrar o Clique Máximo (C-021) emerge geometricamente quando as restrições locais (adélicas) introduzem curvatura não-nula, impedindo o alinhamento perfeito do CRT."
+    }
+  ],
+  "total_hits": 4,
+  "controle_positivo": null,
+  "conclusao": "4 ocorrencia(s) para as consultas declaradas em 14 arquivo(s)"
+}

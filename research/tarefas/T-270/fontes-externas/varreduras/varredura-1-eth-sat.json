@@ -1,0 +1,1009 @@
+{
+  "motor": "rg-harness",
+  "motor_versao": "ripgrep 14.1.1 (rev eecfd55deb)",
+  "motor_porque": "nao ha binario `rg` no PATH; o ripgrep que responde aqui e o embutido no executavel do Claude Code, despachado por ARGV0=rg. Rota FRAGIL: o caminho e versionado e some quando o harness atualizar",
+  "semantica_matcher": "ripgrep com reconferencia JavaScript apenas das linhas devolvidas; divergencia inversa nao aferida",
+  "paridade_bidirecional_aferida": false,
+  "consultas": [
+    "\\bETH\\b",
+    "SETH",
+    "Exponential Time Hypothesis",
+    "tempo exponencial",
+    "#SAT",
+    "\\bk-SAT\\b",
+    "\\b3-SAT\\b",
+    "\\bSAT\\b",
+    "NP-hard",
+    "NP-dif",
+    "NP-complet",
+    "muralha",
+    "subexponencial",
+    "sub-exponencial"
+  ],
+  "modo": "regex",
+  "ignorar_caso": true,
+  "raizes": [
+    "research/linhagens",
+    "research/evidencias",
+    "research/labs",
+    "research/objetivos",
+    "artigos",
+    "fontes-legadas",
+    "fontes-t225/git"
+  ],
+  "arquivos_declarados": [],
+  "arquivos_varridos": 2156,
+  "arquivos_ilegiveis": [
+    "artigos/06_tensorial_uniformity/en/main.pdf",
+    "artigos/07_selberg_duplication/preprint_selberg_duplication.pdf",
+    "artigos/09_paley_clique_ramsey/preprint_paley_clique_ramsey.pdf",
+    "artigos/_outros-do-legado/labs/curvas_elipticas_schoof/artigo/preprint_cm_resonance.pdf",
+    "artigos/_outros-do-legado/labs_archive/relacao_primo_quadrado_avancado/paper_kummercarries.pdf",
+    "artigos/_outros-do-legado/labs_archive/relacao_primo_quadrado_avancado/paper_spectralsquarefree.pdf",
+    "artigos/extras/revisao_documentos_teoricos/pub2_fita_laboratorio/artigo2_fita_laboratorio.pdf",
+    "artigos/extras/revisao_documentos_teoricos/pub3_nota_autocorrelacao/nota_autocorrelacao_hl.pdf",
+    "artigos/figuras/fig1_ck_growth.pdf",
+    "artigos/figuras/fig1_ck_growth.png",
+    "artigos/figuras/fig2_rho_theorem.pdf",
+    "artigos/figuras/fig2_rho_theorem.png",
+    "artigos/figuras/fig3_angular_dist.pdf",
+    "artigos/figuras/fig3_angular_dist.png",
+    "artigos/figuras/fig4_m2_thermometer.pdf",
+    "artigos/figuras/fig4_m2_thermometer.png",
+    "artigos/puzzle135_dossie/dossie_puzzle135.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/bhowmik_barman_2022_peisert_complete_subgraphs_arxiv2205.03928.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/bhowmik_barman_2023_cliques_orders_three_four_paley_type_arxiv2301.07021.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/bringmann_kane_pujahari_2020_moments_trace_frobenius_arithmetic_progressions_arxiv2010.15325.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/bringmann_kane_pujahari_2021_odd_moments_trace_frobenius_arxiv2112.08205.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/brouwer_martin_2021_triple_intersection_numbers_paley_arxiv2109.03654.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/buchaev_tsfasman_2026_quadratic_residue_patterns_length_4_5_arxiv2607.17418.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/carlitz_1956_number_solutions_particular_equation_finite_field.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/carlitz_1956_scan_pages/carlitz_1956_page_01.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/carlitz_1956_scan_pages/carlitz_1956_page_02.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/carlitz_1956_scan_pages/carlitz_1956_page_03.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/carlitz_1956_scan_pages/carlitz_1956_page_04.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/carlitz_1956_scan_pages/carlitz_1956_page_05.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/conrad_2014_quadratic_residue_patterns_modulo_prime.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/dawsey_mccarthy_2020_formula_3_6_crop.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/dawsey_mccarthy_2020_formulas_3_7_3_11_crop.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/dawsey_mccarthy_2020_generalized_paley_complete_subgraphs_arxiv2006.14716.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/dawsey_mccarthy_2020_p7_formula_3_6.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/dawsey_mccarthy_2020_p7_formula_3_6_700dpi.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/dawsey_mccarthy_2021_hypergeometric_functions_modular_forms_arxiv2101.06303.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/evans_pulham_sheehan_1981_complete_subgraphs_pulham.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/fuselier_2007_hypergeometric_finite_fields_modular_forms_elliptic_curves.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/greene_1987_hypergeometric_functions_finite_fields.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/greene_1987_p83_corollary_3_14.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/greene_1987_p84_theorem_3_15.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/greene_1987_p90_theorem_4_9.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/greene_1987_p97_theorem_4_37.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/greene_1987_theorems_3_15_3_20-09.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/greene_1987_theorems_3_15_3_20-10.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1985_scan_pages/katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus_page_01.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1985_scan_pages/katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus_page_02.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1985_scan_pages/katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus_page_03.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1985_scan_pages/katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus_page_04.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1985_scan_pages/katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus_page_05.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1985_scan_pages/katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus_page_06.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1985_scan_pages/katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus_page_07.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1985_scan_pages/katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus_page_08.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1985_scan_pages/katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus_page_09.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1987_scan_pages/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_01.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1987_scan_pages/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_02.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1987_scan_pages/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_03.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1987_scan_pages/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_04.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1987_scan_pages/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_05.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1987_scan_pages/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_06.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1987_scan_pages/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_07.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1987_scan_pages/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_08.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1987_scan_pages/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_09.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1987_scan_pages/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_10.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1987_scan_pages/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_11.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/kiritchenko_tsfasman_vladuts_zakharevich_2025_quadratic_residue_patterns_k3_arxiv2403.16326.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/kovacikova_2018_induced_subgraphs_srg_arxiv1812.05353.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/kunisky_yu_2023_sos_lower_bound_paley_clique.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/mccarthy_springfield_2024_hypergeometric_orbits_generalized_paley.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/parnami_agrawal_rajwade_1982_jacobi_sums_cyclotomic_numbers.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/parnami_agrawal_rajwade_1982_scan_pages/parnami_agrawal_rajwade_1982_jacobi_sums_cyclotomic_numbers_page_01.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/parnami_agrawal_rajwade_1982_scan_pages/parnami_agrawal_rajwade_1982_jacobi_sums_cyclotomic_numbers_page_02.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/parnami_agrawal_rajwade_1982_scan_pages/parnami_agrawal_rajwade_1982_jacobi_sums_cyclotomic_numbers_page_03.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/parnami_agrawal_rajwade_1982_scan_pages/parnami_agrawal_rajwade_1982_jacobi_sums_cyclotomic_numbers_page_04.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/parnami_agrawal_rajwade_1982_scan_pages/parnami_agrawal_rajwade_1982_jacobi_sums_cyclotomic_numbers_page_05.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/parnami_agrawal_rajwade_1982_scan_pages/parnami_agrawal_rajwade_1982_jacobi_sums_cyclotomic_numbers_page_06.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/parnami_agrawal_rajwade_1982_scan_pages/parnami_agrawal_rajwade_1982_jacobi_sums_cyclotomic_numbers_page_07.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/pech_2014_highly_regular_strongly_regular_graphs_arxiv1404.7716.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/reichard_2014_srg_7_vertex_condition_arxiv1401.6816.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/yip_2020_clique_number_paley_prime_power_arxiv2004.01175.pdf"
+  ],
+  "linhas_divergentes": 0,
+  "lotes_do_motor": 6,
+  "hits": [
+    {
+      "termo": "\\b3-SAT\\b",
+      "arquivo": "artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex",
+      "linha": 27,
+      "trecho": "The computational difficulty of constraint satisfaction problems (CSPs) varies dramatically across instances. The phenomenon of \\textit{critical hardness} --- the sharp increase in solver effort near the satisfiability threshold --- has been extensively documented in random ensembles, most notably Random 3-SAT at the critical clause-to-variable ratio $\\alpha_c \\approx 4.267$ \\cite{MSL92,MZKST99,CKT91}."
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex",
+      "linha": 27,
+      "trecho": "The computational difficulty of constraint satisfaction problems (CSPs) varies dramatically across instances. The phenomenon of \\textit{critical hardness} --- the sharp increase in solver effort near the satisfiability threshold --- has been extensively documented in random ensembles, most notably Random 3-SAT at the critical clause-to-variable ratio $\\alpha_c \\approx 4.267$ \\cite{MSL92,MZKST99,CKT91}."
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex",
+      "linha": 48,
+      "trecho": "We utilized Google's CP-SAT solver (from OR-Tools) to evaluate the satisfiability of the Modular Covering Problem. For each prime bound $B$ ($n = \\pi(B)$), we monotonically increased $K$, recording the solver status (SAT, UNSAT, or TIMEOUT), wall-clock time, and number of search branches explored. We emphasize that the branch counts reported throughout this paper are properties of the \\textit{solver's search heuristic}, not measures of the problem's intrinsic computational complexity; different solvers or variable orderings would produce different counts."
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex",
+      "linha": 89,
+      "trecho": "of the same folder says 4~h. So the two limits seem to belong to two different CP-SAT models, but which of them"
+    },
+    {
+      "termo": "\\bk-SAT\\b",
+      "arquivo": "artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex",
+      "linha": 126,
+      "trecho": "Near $K_{crit}$, the CP-SAT solver exhibits a dramatic increase in search branches. For $B=47$ ($n=15$), the number of branches grows from $\\sim$4,000 at $K=85$ to $\\sim$112,000 at $K=99$ ($K_{crit}$), and the UNSAT proof at $K=100$ requires $\\sim$1,350,000 branches (Figure~\\ref{fig:branches}). This solver effort explosion is qualitatively analogous to the critical slowdown observed in Random K-SAT \\cite{MZKST99}, though we caution that the comparison is structural rather than formal: the parameters $n$ and $K$ in our system do not correspond directly to the variables and clauses of K-SAT."
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex",
+      "linha": 126,
+      "trecho": "Near $K_{crit}$, the CP-SAT solver exhibits a dramatic increase in search branches. For $B=47$ ($n=15$), the number of branches grows from $\\sim$4,000 at $K=85$ to $\\sim$112,000 at $K=99$ ($K_{crit}$), and the UNSAT proof at $K=100$ requires $\\sim$1,350,000 branches (Figure~\\ref{fig:branches}). This solver effort explosion is qualitatively analogous to the critical slowdown observed in Random K-SAT \\cite{MZKST99}, though we caution that the comparison is structural rather than formal: the parameters $n$ and $K$ in our system do not correspond directly to the variables and clauses of K-SAT."
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex",
+      "linha": 131,
+      "trecho": "\\caption{Solver search branches (log scale) as a function of $K$ for $B=43$ and $B=47$. The UNSAT proof (cross markers) requires substantially more branches than the hardest SAT instance. Note: branch counts are solver-dependent and reflect heuristic effort, not intrinsic problem complexity.}"
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex",
+      "linha": 211,
+      "trecho": "The structurally informative metric is the \\textbf{fragility} $F = \\#\\{t : C(t) = 1\\}/K$, the fraction of singly-covered (``vulnerable'') positions. However, we note that $F$ depends on \\textit{which} valid covering is examined; since $\\mathcal{N}(K_{crit}) \\ge 2$, different solutions may have different fragility profiles. The values reported below are for the specific solution returned by the CP-SAT solver and should not be interpreted as structural invariants."
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex",
+      "linha": 213,
+      "trecho": "For $B = 47$ ($K_{crit} = 99$), the solver-reported fragility fluctuates between 32\\% and 41\\% as $K$ traverses the SAT regime, while the mean redundancy tracks $S_{47} \\approx 1.66$ to within $\\pm 0.03$. At $K_{crit} + 1$, the solver's search tree explodes by $\\sim$27$\\times$ in its exhaustive proof of UNSAT."
+    },
+    {
+      "termo": "\\bk-SAT\\b",
+      "arquivo": "artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex",
+      "linha": 216,
+      "trecho": "The study of phase transitions in combinatorial optimization originates with Cheeseman, Kanefsky, and Taylor \\cite{CKT91} and was systematized for Random K-SAT by Mitchell, Selman, and Levesque \\cite{MSL92}. The statistical mechanics perspective was developed by Monasson et al.\\ \\cite{MZKST99}. We note that our system differs structurally from Random K-SAT: the constraints are deterministic and periodic, and the control parameter $K$ (interval length) does not correspond directly to the clause-to-variable ratio of K-SAT."
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex",
+      "linha": 216,
+      "trecho": "The study of phase transitions in combinatorial optimization originates with Cheeseman, Kanefsky, and Taylor \\cite{CKT91} and was systematized for Random K-SAT by Mitchell, Selman, and Levesque \\cite{MSL92}. The statistical mechanics perspective was developed by Monasson et al.\\ \\cite{MZKST99}. We note that our system differs structurally from Random K-SAT: the constraints are deterministic and periodic, and the control parameter $K$ (interval length) does not correspond directly to the clause-to-variable ratio of K-SAT."
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex",
+      "linha": 269,
+      "trecho": "All scripts (Python and C) used for SAT solving, exact enumeration, and figure generation are available in the companion repository.\\footnote{Repository URL to be provided upon acceptance.}"
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex",
+      "linha": 273,
+      "trecho": "\\bibitem{MSL92} D.~Mitchell, B.~Selman, H.~Levesque. Hard and easy distributions of SAT problems. \\textit{Proc.\\ AAAI}, pp.~459--465, 1992."
+    },
+    {
+      "termo": "NP-complet",
+      "arquivo": "artigos/_outros-do-legado/labs_archive/ramsey_isomorfismo_5v/PREPRINT.md",
+      "linha": 25,
+      "trecho": "The graph isomorphism problem — determining whether two graphs are structurally identical — occupies a unique position in computational complexity, lying between P and NP-complete without being known to belong to either class. Babai's breakthrough [1] placed it in quasi-polynomial time, yet practical algorithms and invariants remain essential for applications in chemistry, network analysis, and machine learning."
+    },
+    {
+      "termo": "NP-complet",
+      "arquivo": "artigos/_outros-do-legado/labs_archive/ramsey_isomorfismo_5v/preprint.tex",
+      "linha": 110,
+      "trecho": "computational complexity, lying between~P and NP-complete without"
+    },
+    {
+      "termo": "SETH",
+      "arquivo": "artigos/_outros-do-legado/labs/sato_tate_vertical_cliques/exploratorio_c6/codigo/paper_source/svmult.cls",
+      "linha": 1635,
+      "trecho": "\\def\\reversethmheadings{\\def\\@spbegintheorem##1##2##3##4{\\trivlist"
+    },
+    {
+      "termo": "NP-hard",
+      "arquivo": "artigos/_outros-do-legado/labs/survey_3_faces_crt/survey_3_faces_crt.tex",
+      "linha": 25,
+      "trecho": "We present a unified theoretical framework that bounds the structure, selection, and computability of prime numbers under the governance of the Chinese Remainder Theorem (CRT). By conceptualizing the CRT as a structural generator rather than a mere algebraic tool, we demonstrate that prime distribution breaks down into three isomorphic manifestations: (1) Additive Uniformity, scaling as $C_k \\sim k \\log k$; (2) Geometric Resonance, wherein Complex Multiplication (CM) filters candidates via Legendre symbols $(d/q)=+1$ and violates Sato-Tate distributions; and (3) Computational Complexity, mapping the transition of the combinatorial state space from Polynomial to NP-Hard regimes dictated by basin attractors $K \\sim 0.43 \\cdot \\pi^2$. This survey maps the mathematical bridges between continuous additive distributions, geometric selection sieves, and discrete complexity transitions, supported by high-performance computational sieving."
+    },
+    {
+      "termo": "NP-hard",
+      "arquivo": "artigos/_outros-do-legado/labs/survey_3_faces_crt/survey_3_faces_crt.tex",
+      "linha": 76,
+      "trecho": "\\begin{theorem}[NP-Hard Transition]"
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "artigos/_outros-do-legado/labs/survey_3_faces_crt/survey_3_faces_crt.tex",
+      "linha": 77,
+      "trecho": "The phase transition from Polynomial navigation (P) to NP-Hard Boolean Satisfiability (SAT) for enumerating $\\Omega_{CM}^*$ occurs exactly when the constraint entropy crosses the critical threshold $K_{crit} \\approx 3$. For deeply constrained spaces, the expected time complexity is:"
+    },
+    {
+      "termo": "NP-hard",
+      "arquivo": "artigos/_outros-do-legado/labs/survey_3_faces_crt/survey_3_faces_crt.tex",
+      "linha": 77,
+      "trecho": "The phase transition from Polynomial navigation (P) to NP-Hard Boolean Satisfiability (SAT) for enumerating $\\Omega_{CM}^*$ occurs exactly when the constraint entropy crosses the critical threshold $K_{crit} \\approx 3$. For deeply constrained spaces, the expected time complexity is:"
+    },
+    {
+      "termo": "NP-hard",
+      "arquivo": "artigos/_outros-do-legado/labs/survey_3_faces_crt/survey_3_faces_crt.tex",
+      "linha": 87,
+      "trecho": "\\item \\textbf{NP-Hard Basin Search:} The V56 CUDA Kangaroo solvers for the 135-bit ECDLP puzzle, proving the exponential bounds dictated by the entropy $K$ in Face C."
+    },
+    {
+      "termo": "sub-exponencial",
+      "arquivo": "artigos/03_primorial_cryptanalysis/pt/main.tex",
+      "linha": 32,
+      "trecho": "\\title{Fatoração Híbrida Primorial: Redução Sub-Exponencial dos Espaços de Chave RSA e ECDLP}"
+    },
+    {
+      "termo": "sub-exponencial",
+      "arquivo": "artigos/03_primorial_cryptanalysis/pt/main.tex",
+      "linha": 97,
+      "trecho": "A redução do fator de ramificação converte algoritmos tipicamente enjaulados num perfil de tempo exponencial para um horizonte sub-exponencial muito mais brando, providenciando uma heurística de ataque que não pode ser mitigada aumentando o tamanho da chave, visto que a base primorial $P_k\\#$ pode escalar taticamente em conjunto com o alvo."
+    },
+    {
+      "termo": "tempo exponencial",
+      "arquivo": "artigos/03_primorial_cryptanalysis/pt/main.tex",
+      "linha": 97,
+      "trecho": "A redução do fator de ramificação converte algoritmos tipicamente enjaulados num perfil de tempo exponencial para um horizonte sub-exponencial muito mais brando, providenciando uma heurística de ataque que não pode ser mitigada aumentando o tamanho da chave, visto que a base primorial $P_k\\#$ pode escalar taticamente em conjunto com o alvo."
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "artigos/extras/bacias_compostas_crt/bacias_compostas_crt.tex",
+      "linha": 268,
+      "trecho": "\\section{Experiment~9: CP-SAT Solver and Formal Frontier ($B{=}97$)}"
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "artigos/extras/bacias_compostas_crt/bacias_compostas_crt.tex",
+      "linha": 271,
+      "trecho": "To distinguish heuristic limitations from true combinatorial impossibility, a CP-SAT solver (Google OR-Tools, 8~threads) was applied to the covering problem for $B{=}97$. The model uses $\\sum_{p \\le 97} p = 1060$ Boolean variables with one-hot constraints per prime and coverage constraints per position. Symmetry breaking fixes $\\phi_2 = 0$."
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "artigos/extras/bacias_compostas_crt/bacias_compostas_crt.tex",
+      "linha": 278,
+      "trecho": "200 & 0.4\\,s & SAT \\\\"
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "artigos/extras/bacias_compostas_crt/bacias_compostas_crt.tex",
+      "linha": 279,
+      "trecho": "250 & 62\\,s & SAT \\\\"
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "artigos/extras/bacias_compostas_crt/bacias_compostas_crt.tex",
+      "linha": 280,
+      "trecho": "251 & 70\\,s & SAT \\\\"
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "artigos/extras/bacias_compostas_crt/bacias_compostas_crt.tex",
+      "linha": 281,
+      "trecho": "255 & 9\\,s & SAT \\\\"
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "artigos/extras/bacias_compostas_crt/bacias_compostas_crt.tex",
+      "linha": 282,
+      "trecho": "256 & 670\\,s & SAT \\\\"
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "artigos/extras/bacias_compostas_crt/bacias_compostas_crt.tex",
+      "linha": 283,
+      "trecho": "257 & 713\\,s & SAT \\\\"
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "artigos/extras/bacias_compostas_crt/bacias_compostas_crt.tex",
+      "linha": 319,
+      "trecho": "Our CP-SAT solver independently confirmed this: coverings exist for $K \\le 257$ (SAT), while $K{=}258$ entered timeout after 4~hours---consistent with $j(P_{25}\\#) = 258$ implying no covering of length~258 exists. The annealing heuristic's operational boundary at $K{\\approx}250$ thus underestimates the true combinatorial limit by approximately 7~positions."
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "artigos/extras/bacias_compostas_crt/bacias_compostas_crt.tex",
+      "linha": 354,
+      "trecho": "\\item \\textbf{Experimental evidence, not formal proof.} The annealing-based transitions (e.g., the operational boundary near $K{\\approx}250$ for $B{=}97$) are heuristic. The CP-SAT solver proved $K_{\\mathrm{crit}}(97) \\ge 257$, but the case $K{=}258$ remains open."
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "artigos/extras/bacias_compostas_crt/bacias_compostas_crt.tex",
+      "linha": 376,
+      "trecho": "The CP-SAT solver independently confirmed coverings up to $K{=}257$ for $B{=}97$, consistent with the known Jacobsthal value $h(25) = 258$~\\cite{Hagedorn2009}. The case $K{=}258$ remains open within the computational budget of this study."
+    },
+    {
+      "termo": "muralha",
+      "arquivo": "artigos/extras/revisao_documentos_teoricos/pub2_fita_laboratorio/dados/resultado_bound_nicolas.md",
+      "linha": 33,
+      "trecho": "**A Parede:** O rácio $R_k$ decai monotonamente, mas ele não consegue cruzar o limite de $1.0$ porque a \"Massa dos Termos Quadráticos\" ($1/2p^2$) somada à \"Deficiência Termodinâmica de Chebyshev\" atua como um travão inquebrável. O Crivo CRT não permite limites contínuos perfeitos, e essa fricção da \"pixelização\" $\\frac{1}{2p^2}$ é a muralha intransponível de Nicolas!"
+    },
+    {
+      "termo": "NP-dif",
+      "arquivo": "fontes-legadas/brain/pesquisas/complexidade_np_bacias_crt/C-021_isomorfismo_crivo_clique.md",
+      "linha": 26,
+      "trecho": "Quando a curvatura $= 1$ (restrições independentes via CRT), o problema é polinomial. Quando $> 1$ (correlação geométrica), é NP-Difícil. A convergência para 1 prova que os dois crivos são o mesmo objeto em escalas diferentes."
+    },
+    {
+      "termo": "NP-dif",
+      "arquivo": "fontes-legadas/brain/pesquisas/complexidade_np_bacias_crt/C-021_isomorfismo_crivo_clique.md",
+      "linha": 91,
+      "trecho": "1. **Origem da NP-dificuldade = curvatura.** Curvatura = 1 → P (CRT). Curvatura > 1 → NP-Difícil."
+    },
+    {
+      "termo": "muralha",
+      "arquivo": "fontes-legadas/brain/pesquisas/complexidade_np_bacias_crt/RESUMO.md",
+      "linha": 22,
+      "trecho": "| 1 | **K_crit ≈ 0.43 × π(B)²** — escala quadrática da muralha NP | Validado analiticamente ✅ |"
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "fontes-legadas/brain/pesquisas/complexidade_np_bacias_crt/RESUMO.md",
+      "linha": 23,
+      "trecho": "| 2 | **K_crit(97) ≥ 257** — confirmado por CP-SAT (vs 250 do annealing) | SAT solver ✅ |"
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "fontes-legadas/brain/pesquisas/complexidade_np_bacias_crt/RESUMO.md",
+      "linha": 24,
+      "trecho": "| 3 | **Transição abrupta**: K=257 SAT (713s) → K=258 TIMEOUT (4h) | Reproduzível ✅ |"
+    },
+    {
+      "termo": "\\bk-SAT\\b",
+      "arquivo": "fontes-legadas/brain/pesquisas/complexidade_np_bacias_crt/RESUMO.md",
+      "linha": 34,
+      "trecho": "1. **Substituição do Randomness**: usar primos como gerador pseudo-aleatório natural (vs Random K-SAT)"
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "fontes-legadas/brain/pesquisas/complexidade_np_bacias_crt/RESUMO.md",
+      "linha": 34,
+      "trecho": "1. **Substituição do Randomness**: usar primos como gerador pseudo-aleatório natural (vs Random K-SAT)"
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "fontes-legadas/brain/pesquisas/complexidade_np_bacias_crt/RESUMO.md",
+      "linha": 60,
+      "trecho": "- `codigo/` — scripts Python (ortools CP-SAT, annealing)"
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/resultados/resultados_np_cm_transition_2026-05-15.md",
+      "linha": 2,
+      "trecho": "> Documento base para a Lei do Ressonador e Transição de Fase SAT/UNSAT."
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/resultados/resultados_np_cm_transition_2026-05-15.md",
+      "linha": 11,
+      "trecho": "> **A Lei do Ressonador governa a transição SAT→UNSAT na divisibilidade de #E(F_p).**"
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/resultados/resultados_np_cm_transition_2026-05-15.md",
+      "linha": 12,
+      "trecho": "> Primos **ressonantes** ((-3/q)=+1) mantêm SAT por **1 constraint a mais** que não-ressonantes."
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "fontes-legadas/brain/pesquisas/primos_gaps/Bacias Compostas Induzidas por CRT.md",
+      "linha": 594,
+      "trecho": "## 14. Experimento 10 — Solver CP-SAT e Fronteira Formal para B=97"
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "fontes-legadas/brain/pesquisas/primos_gaps/Bacias Compostas Induzidas por CRT.md",
+      "linha": 596,
+      "trecho": "Após a correção dos bugs de indexação, foi executado um experimento auxiliar com solver CP-SAT para distinguir limite heurístico de limite combinatório real. O caso analisado foi B=97, correspondente aos 25 primos até 97, variando K próximo à fronteira operacional observada pelo annealing."
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "fontes-legadas/brain/pesquisas/primos_gaps/Bacias Compostas Induzidas por CRT.md",
+      "linha": 602,
+      "trecho": "| 255 | SAT     |   9 s |"
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "fontes-legadas/brain/pesquisas/primos_gaps/Bacias Compostas Induzidas por CRT.md",
+      "linha": 603,
+      "trecho": "| 256 | SAT     | 670 s |"
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "fontes-legadas/brain/pesquisas/primos_gaps/Bacias Compostas Induzidas por CRT.md",
+      "linha": 604,
+      "trecho": "| 257 | SAT     | 713 s |"
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "fontes-legadas/brain/pesquisas/primos_gaps/Bacias Compostas Induzidas por CRT.md",
+      "linha": 653,
+      "trecho": "Entretanto, este trabalho não reivindica prova de valores exatos da função de Jacobsthal. Os resultados são experimentais e dependem da heurística, do limite de iterações e da função de energia. Para provar impossibilidade de cobertura para certos ((B,K)), seria necessário utilizar métodos formais, como busca exaustiva com poda, SAT/ILP ou certificados combinatórios."
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "fontes-legadas/brain/pesquisas/primos_gaps/Bacias Compostas Induzidas por CRT.md",
+      "linha": 687,
+      "trecho": "4. Implementar um solver SAT/ILP para verificar satisfatibilidade de casos como (B=97, K=260), distinguindo falha heurística de impossibilidade real."
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "fontes-legadas/brain/pesquisas/primos_gaps/RESUMO.md",
+      "linha": 17,
+      "trecho": "| 3 | **K_crit(97) ≥ 257** (CP-SAT confirma SAT; K=258 TIMEOUT 4h) | Solver ✅ |"
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "fontes-legadas/brain/pesquisas/primos_gaps/RESUMO.md",
+      "linha": 52,
+      "trecho": "| 5 | **Prova UNSAT para K=258** (B=97) — via SAT/ILP com certificado | 🥈 | difícil |"
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "fontes-legadas/brain/pesquisas/primos_gaps/RESUMO.md",
+      "linha": 66,
+      "trecho": "| complexidade_np_bacias_crt | Compartilha a escala quadrática K_crit e o solver CP-SAT |"
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "fontes-legadas/brain/pesquisas/primos_gaps/RESUMO.md",
+      "linha": 75,
+      "trecho": "- `codigo/` — scripts de annealing, CP-SAT, validação"
+    },
+    {
+      "termo": "sub-exponencial",
+      "arquivo": "fontes-legadas/brain/propostas_arquivadas/P-008_densidade_nula_multidimensional/PROPOSTA.md",
+      "linha": 1,
+      "trecho": "# Proposta P-008: Teorema da Densidade Nula Multidimensional e Decaimento Sub-Exponencial"
+    },
+    {
+      "termo": "sub-exponencial",
+      "arquivo": "fontes-legadas/brain/propostas_arquivadas/P-008_densidade_nula_multidimensional/PROPOSTA.md",
+      "linha": 20,
+      "trecho": "A taxa de decaimento não é puramente exponencial de taxa fixa, mas sim sub-exponencial rápida. Para escalas estendidas $N \\le 120$, a taxa local $\\lambda_N = - \\frac{\\ln(d(N)/d(20))}{N-20}$ cai de $0.0530$ ($N=40$) para $0.0264$ ($N=120$), o que refuta a exponencialidade pura. A curva ajusta-se a uma lei de potência de alta ordem do tipo:"
+    },
+    {
+      "termo": "sub-exponencial",
+      "arquivo": "fontes-legadas/brain/propostas_arquivadas/P-008_densidade_nula_multidimensional/PROPOSTA.md",
+      "linha": 26,
+      "trecho": "2. Demonstração empírica da divergência de $\\lambda_N$ que comprova o caráter sub-exponencial do decaimento."
+    },
+    {
+      "termo": "sub-exponencial",
+      "arquivo": "fontes-legadas/brain/propostas_arquivadas/P-008_densidade_nula_multidimensional/PROPOSTA.md",
+      "linha": 34,
+      "trecho": "- **Refutação do Modelo Exponencial Simples:** A auditoria expandida até $N=120$ revelou que a taxa exponencial $\\lambda$ cai pela metade entre $N=40$ e $N=120$, o que obrigou a suavização do claim original de \"taxa puramente exponencial\" para \"decaimento rápido sub-exponencial governado por lei de potência $O(N^{-1.44})$\"."
+    },
+    {
+      "termo": "sub-exponencial",
+      "arquivo": "fontes-legadas/brain/propostas_arquivadas/P-009_hecke_eisenstein_m2_scale10/PROPOSTA.md",
+      "linha": 121,
+      "trecho": "| [P-008 PROPOSTA.md](file:///c:/Users/guilh/projects/javascript/primos/obsidian/brain/propostas/P-008_densidade_nula_multidimensional/PROPOSTA.md) | Decaimento sub-exponencial trinomial — escala estendida a $N=120$ nesta sessão |"
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "fontes-legadas/brain/REGISTRY.md",
+      "linha": 116,
+      "trecho": "| C-020 | Transição NP×CM: Lei Ressonador governa SAT→UNSAT | ✅ | `brain/codigo/pesquisas/primos_curva_eliptica/codigo/np_cm_transition.cpp` — comando no cabeçalho do próprio fonte (`g++ -O3 -march=native -std=c++17 -o npcm np_cm_transition.cpp -lm`); saída em `brain/pesquisas/primos_curva_eliptica/resultados/resultados_np_cm_transition_2026-05-15.md`: 664.579 primos até 10⁷ (332K split, 332K inert), 21 primos ressonantes e 23 não-ressonantes com q ≤ 199, 15s de execução. As \"3 frentes unificadas\" que esta célula abreviava são as declaradas no cabeçalho do fonte: Frente C (K_crit ≈ 0.43·π(B)² no Jacobsthal boundary, SAT→UNSAT) e Frente B (q | N_p com excesso ⟺ (-3/q) = +1). Localizado por `research/entregas/T-009-c-020.md` (11/ago) e medido em disco por `RC-T-032` (13/ago); nomeado aqui em 21/ago para fechar o achado 1 de `RC-C-020`. **O achado 3 de `RC-C-020` continua de pé e não é fechado por esta célula:** o verbo \"governa\" afirma causalidade que evidência de correlação não autoriza | 15/mai |"
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "fontes-legadas/brain/REGISTRY.md",
+      "linha": 135,
+      "trecho": "| C-086 | SAT + FWL para R(3,10): busca esgotada com 500k iterações com quebra de simetria row-lex e 1-WL | ✅ | `src/r3_10_sat_fwl.py` | 30/mai |"
+    },
+    {
+      "termo": "sub-exponencial",
+      "arquivo": "fontes-legadas/brain/REGISTRY.md",
+      "linha": 205,
+      "trecho": "| C-073 | Densidade squarefree de trinomiais (D=3) converge a zero de forma sub-exponencial rápida $O(N^{-1.44})$: $41.6\\% \\to 1.53\\%$ em 12 escalas monotônicas | ✅ | `25_densidade_nula_3d.py`, 302.621 elementos em N=120 | 26/mai |"
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "fontes-legadas/brain/ROADMAP.md",
+      "linha": 68,
+      "trecho": "| OP-016 | Teorema de Ramsey e Grafos de Paley (Clique Máximo) | C | ✅ CONCLUÍDA — Repulsão R3, multiscale validada, SAT+FWL finalizado, arquivado | 30/mai |"
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "fontes-legadas/brain/ROADMAP.md",
+      "linha": 80,
+      "trecho": "| OP-008 | Completar NP/SAT com B>97 | C | 🔄 Migrado para OP-015 | 15/mai |"
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "fontes-legadas/brain/shared/teorias/fatoracao_sistema_booleano_gf2.md",
+      "linha": 7,
+      "trecho": "pode ser transcrita como um **Sistema de Equações Simultâneas** sobre a base bi-radix no corpo de Galois de dois elementos ($\\text{GF}(2)$). Isso permite enquadrar o problema em termos de álgebra linear booleana e solvers de satisfiabilidade (SAT)."
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "fontes-legadas/brain/shared/teorias/fatoracao_sistema_booleano_gf2.md",
+      "linha": 78,
+      "trecho": "2. **Resolução via SAT Solvers:**"
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "fontes-legadas/brain/shared/teorias/fatoracao_sistema_booleano_gf2.md",
+      "linha": 79,
+      "trecho": "Como a lógica de circuitos XOR, AND e OR é completamente representável em Forma Normal Conjuntiva (CNF), a equação pode ser codificada em formato DIMACS CNF. SAT solvers modernos (utilizando CDCL - *Conflict-Driven Clause Learning*) conseguem resolver esse tipo de estrutura triangular forçada rapidamente por propagação de unit-clauses e aprendizagem de conflitos, deduzindo bits das folhas para a raiz e eliminando ramos inconsistentes de forma dedutiva em vez de computacional."
+    },
+    {
+      "termo": "sub-exponencial",
+      "arquivo": "fontes-legadas/brain/shared/teorias/licoes_gnfs_matrioska.md",
+      "linha": 3,
+      "trecho": "O **GNFS (General Number Field Sieve)** é o atual detentor do recorde mundial para fatoração RSA. Enquanto nossos métodos Diofantinos clássicos operam em tempo exponencial $O(\\sqrt{N})$, o GNFS quebrou essa barreira atingindo complexidade sub-exponencial."
+    },
+    {
+      "termo": "tempo exponencial",
+      "arquivo": "fontes-legadas/brain/shared/teorias/licoes_gnfs_matrioska.md",
+      "linha": 3,
+      "trecho": "O **GNFS (General Number Field Sieve)** é o atual detentor do recorde mundial para fatoração RSA. Enquanto nossos métodos Diofantinos clássicos operam em tempo exponencial $O(\\sqrt{N})$, o GNFS quebrou essa barreira atingindo complexidade sub-exponencial."
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "fontes-legadas/labs/curvas_elipticas_schoof/resultados/resultados_np_cm_transition_2026-05-15.md",
+      "linha": 9,
+      "trecho": "> **A Lei do Ressonador governa a transição SAT→UNSAT na divisibilidade de #E(F_p).**"
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "fontes-legadas/labs/curvas_elipticas_schoof/resultados/resultados_np_cm_transition_2026-05-15.md",
+      "linha": 10,
+      "trecho": "> Primos **ressonantes** ((-3/q)=+1) mantêm SAT por **1 constraint a mais** que não-ressonantes."
+    },
+    {
+      "termo": "NP-hard",
+      "arquivo": "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5_indexacao_combinadic_cliques.md",
+      "linha": 94,
+      "trecho": "- Enumeração de cliques é NP-hard em geral; viável apenas para n pequeno"
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "fontes-legadas/labs/langlands_geometric_bridge/impacto_gaitsgory_completo.md",
+      "linha": 56,
+      "trecho": "*A transição SAT→UNSAT de partições primoriais governada por CM.*"
+    },
+    {
+      "termo": "NP-dif",
+      "arquivo": "fontes-legadas/labs/langlands_geometric_bridge/impacto_gaitsgory_completo.md",
+      "linha": 60,
+      "trecho": "* A NP-dificuldade de encontrar o Clique Máximo (C-021) emerge geometricamente quando as restrições locais (adélicas) introduzem curvatura não-nula, impedindo o alinhamento perfeito do CRT."
+    },
+    {
+      "termo": "sub-exponencial",
+      "arquivo": "fontes-t225/git/brain-README.md",
+      "linha": 65,
+      "trecho": "* **Resultados e Limitações:** A topologia restritiva da matriz primorial aniquila **~98%** do espaço de busca em matrizes vulneráveis. Motores *Torus* aniquilaram chaves RSA fracas de 39 dígitos em milissegundos. **Contudo**, o ataque baseia-se fortemente na vizinhança topológica da raiz quadrada. Para chaves modernas geradas corretamente (onde P e Q habitam domínios distantes e caóticos), a redução para sub-exponencial não é suficiente para quebrar chaves de 2048-bits sem clusters hiper-massivos."
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "fontes-t225/git/brain-README.md",
+      "linha": 148,
+      "trecho": "| **C** | **Transição de Fase NP**: Delimitação de barreiras SAT→UNSAT em cascatas CRT. | `codigo/analise_z2.py`<br>`codigo/orquestrador_transicao_fase.py` |"
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "research/evidencias/brain/C-020/evidencia.md",
+      "linha": 28,
+      "trecho": "> Transição NP×CM: Lei Ressonador governa SAT→UNSAT"
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "research/evidencias/brain/C-020/evidencia.md",
+      "linha": 40,
+      "trecho": "`brain/codigo/pesquisas/primos_curva_eliptica/codigo/np_cm_transition.cpp` — comando no cabeçalho do próprio fonte (`g++ -O3 -march=native -std=c++17 -o npcm np_cm_transition.cpp -lm`); saída em `brain/pesquisas/primos_curva_eliptica/resultados/resultados_np_cm_transition_2026-05-15.md`: 664.579 primos até 10⁷ (332K split, 332K inert), 21 primos ressonantes e 23 não-ressonantes com q ≤ 199, 15s de execução. As \"3 frentes unificadas\" que esta célula abreviava são as declaradas no cabeçalho do fonte: Frente C (K_crit ≈ 0.43·π(B)² no Jacobsthal boundary, SAT→UNSAT) e Frente B (q | N_p com excesso ⟺ (-3/q) = +1). Localizado por `research/entregas/T-009-c-020.md` (11/ago) e medido em disco por `RC-T-032` (13/ago); nomeado aqui em 21/ago para fechar o achado 1 de `RC-C-020`. **O achado 3 de `RC-C-020` continua de pé e não é fechado por esta célula:** o verbo \"governa\" afirma causalidade que evidência de correlação não autoriza"
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "research/evidencias/brain/C-020/evidencia.md",
+      "linha": 74,
+      "trecho": "afirma dela (\"governa SAT→UNSAT\"); e o apoio vem da conta exata, não da saída."
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "research/evidencias/brain/C-020/evidencia.md",
+      "linha": 75,
+      "trecho": "- *Registrado pela saída, não apoiado: a transição SAT→UNSAT.* A saída dá `K_crit` dos"
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "research/evidencias/brain/C-020/evidencia.md",
+      "linha": 148,
+      "trecho": "célula do legado cita, *\"Frente C (K_crit ≈ 0.43·π(B)² no Jacobsthal boundary, SAT→UNSAT)\"*"
+    },
+    {
+      "termo": "sub-exponencial",
+      "arquivo": "research/evidencias/brain/C-073/evidencia.md",
+      "linha": 28,
+      "trecho": "> Densidade squarefree de trinomiais (D=3) converge a zero de forma sub-exponencial rápida $O(N^{-1.44})$: $41.6\\% \\to 1.53\\%$ em 12 escalas monotônicas"
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "research/evidencias/brain/C-086/evidencia.md",
+      "linha": 28,
+      "trecho": "> SAT + FWL para R(3,10): busca esgotada com 500k iterações com quebra de simetria row-lex e 1-WL"
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "research/linhagens/ces/CES-resultados-np-cm-transition-2026-05-15.md",
+      "linha": 40,
+      "trecho": "> **A Lei do Ressonador governa a transição SAT→UNSAT na divisibilidade de #E(F_p).**"
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "research/linhagens/ces/CES-resultados-np-cm-transition-2026-05-15.md",
+      "linha": 41,
+      "trecho": "> Primos **ressonantes** ((-3/q)=+1) mantêm SAT por **1 constraint a mais** que não-ressonantes."
+    },
+    {
+      "termo": "NP-hard",
+      "arquivo": "research/linhagens/ipr/IPR-h5-indexacao-combinadic-cliques.md",
+      "linha": 125,
+      "trecho": "- Enumeração de cliques é NP-hard em geral; viável apenas para n pequeno"
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "research/linhagens/lgb/LGB-impacto-gaitsgory-completo.md",
+      "linha": 87,
+      "trecho": "*A transição SAT→UNSAT de partições primoriais governada por CM.*"
+    },
+    {
+      "termo": "NP-dif",
+      "arquivo": "research/linhagens/lgb/LGB-impacto-gaitsgory-completo.md",
+      "linha": 91,
+      "trecho": "* A NP-dificuldade de encontrar o Clique Máximo (C-021) emerge geometricamente quando as restrições locais (adélicas) introduzem curvatura não-nula, impedindo o alinhamento perfeito do CRT."
+    },
+    {
+      "termo": "sub-exponencial",
+      "arquivo": "research/linhagens/prp/PRP-propostas-arquivadas-p-008-densidade-nula-multidimensional-proposta.md",
+      "linha": 32,
+      "trecho": "# Proposta P-008: Teorema da Densidade Nula Multidimensional e Decaimento Sub-Exponencial"
+    },
+    {
+      "termo": "sub-exponencial",
+      "arquivo": "research/linhagens/prp/PRP-propostas-arquivadas-p-008-densidade-nula-multidimensional-proposta.md",
+      "linha": 51,
+      "trecho": "A taxa de decaimento não é puramente exponencial de taxa fixa, mas sim sub-exponencial rápida. Para escalas estendidas $N \\le 120$, a taxa local $\\lambda_N = - \\frac{\\ln(d(N)/d(20))}{N-20}$ cai de $0.0530$ ($N=40$) para $0.0264$ ($N=120$), o que refuta a exponencialidade pura. A curva ajusta-se a uma lei de potência de alta ordem do tipo:"
+    },
+    {
+      "termo": "sub-exponencial",
+      "arquivo": "research/linhagens/prp/PRP-propostas-arquivadas-p-008-densidade-nula-multidimensional-proposta.md",
+      "linha": 57,
+      "trecho": "2. Demonstração empírica da divergência de $\\lambda_N$ que comprova o caráter sub-exponencial do decaimento."
+    },
+    {
+      "termo": "sub-exponencial",
+      "arquivo": "research/linhagens/prp/PRP-propostas-arquivadas-p-008-densidade-nula-multidimensional-proposta.md",
+      "linha": 65,
+      "trecho": "- **Refutação do Modelo Exponencial Simples:** A auditoria expandida até $N=120$ revelou que a taxa exponencial $\\lambda$ cai pela metade entre $N=40$ e $N=120$, o que obrigou a suavização do claim original de \"taxa puramente exponencial\" para \"decaimento rápido sub-exponencial governado por lei de potência $O(N^{-1.44})$\"."
+    },
+    {
+      "termo": "sub-exponencial",
+      "arquivo": "research/linhagens/prp/PRP-propostas-arquivadas-p-009-hecke-eisenstein-m2-scale10-proposta.md",
+      "linha": 152,
+      "trecho": "| [P-008 PROPOSTA.md](file:///c:/Users/guilh/projects/javascript/primos/obsidian/brain/propostas/P-008_densidade_nula_multidimensional/PROPOSTA.md) | Decaimento sub-exponencial trinomial — escala estendida a $N=120$ nesta sessão |"
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "research/linhagens/psq/PSQ-bacias-compostas-induzidas-por-crt.log.md",
+      "linha": 22,
+      "trecho": "| 4 | 2026-10-12 | revisor-integrador | T-232 (OP-886, RC-T-226, RC-T-232); aplicado por integrador-T232-s2 | extensao | l.604-613, 653, 669, 687 do original tratam K_crit(97)=257 como hipotese plausivel com prova de UNSAT para K=258 pendente; Ziller 2019 Tab. 2 (l.544 do integral) e Ziller-Morack 2017 Tab. 1 (l.1323), pre-prints arXiv lidos por extrato, publicam j(P_25)=258, logo K_crit(97)=257 pela ponte K_crit(B)=j(P_pi(B))-1 (definicao de Bacias §2; codigo do CP-SAT nao auditado); nota datada registra a perda de precedencia da hipotese e dos itens de trabalho futuro, sem retratar K_crit(97)>=257 nem afirmar certificado de UNSAT do lab; Hagedorn 2009 (fonte periodica anterior) nao lido por T-232, sem afirmacao de prioridade | ea5cd7a112a1 |"
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "research/linhagens/psq/PSQ-bacias-compostas-induzidas-por-crt.md",
+      "linha": 44,
+      "trecho": ">   tabela do draft da Frente C (l.68) e do relato do lab (K = 257 SAT, K = 258 TIMEOUT: Bacias l.604-605)."
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "research/linhagens/psq/PSQ-bacias-compostas-induzidas-por-crt.md",
+      "linha": 45,
+      "trecho": "> - **O que perde precedência.** Tratar como aberta a questão do valor: a l.613 (*\"A hipótese K_crit(97) = 257 permanece plausível, mas exige uma prova de UNSAT para K=258\"*) trata como hipótese o valor que a tabela publica; a l.669 (*\"Comparação com literatura. É necessário comparar os resultados com valores conhecidos da função de Jacobsthal\"*) tem, para K_crit(97), a resposta em Ziller Tab. 2 e Ziller–Morack Tab. 1; a l.687 (*\"Implementar um solver SAT/ILP para verificar satisfatibilidade de casos como (B=97, K=260)\"*) pede o que a tabela já dá, pois com K_crit(97) = 257 não existe cobertura de comprimento 258 nem 260 (uma cobertura de K posições restringe-se a uma de 257). A l.653 (*\"Entretanto, este trabalho não reivindica prova de valores exatos da função de Jacobsthal.\"*) continua exata e não é tocada."
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "research/linhagens/psq/PSQ-bacias-compostas-induzidas-por-crt.md",
+      "linha": 48,
+      "trecho": ">   afirma que o obteve. O código do CP-SAT não foi auditado; o relato é **compatível** com a tabela, não a"
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "research/linhagens/psq/PSQ-bacias-compostas-induzidas-por-crt.md",
+      "linha": 661,
+      "trecho": "## 14. Experimento 10 — Solver CP-SAT e Fronteira Formal para B=97"
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "research/linhagens/psq/PSQ-bacias-compostas-induzidas-por-crt.md",
+      "linha": 663,
+      "trecho": "Após a correção dos bugs de indexação, foi executado um experimento auxiliar com solver CP-SAT para distinguir limite heurístico de limite combinatório real. O caso analisado foi B=97, correspondente aos 25 primos até 97, variando K próximo à fronteira operacional observada pelo annealing."
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "research/linhagens/psq/PSQ-bacias-compostas-induzidas-por-crt.md",
+      "linha": 669,
+      "trecho": "| 255 | SAT     |   9 s |"
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "research/linhagens/psq/PSQ-bacias-compostas-induzidas-por-crt.md",
+      "linha": 670,
+      "trecho": "| 256 | SAT     | 670 s |"
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "research/linhagens/psq/PSQ-bacias-compostas-induzidas-por-crt.md",
+      "linha": 671,
+      "trecho": "| 257 | SAT     | 713 s |"
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "research/linhagens/psq/PSQ-bacias-compostas-induzidas-por-crt.md",
+      "linha": 720,
+      "trecho": "Entretanto, este trabalho não reivindica prova de valores exatos da função de Jacobsthal. Os resultados são experimentais e dependem da heurística, do limite de iterações e da função de energia. Para provar impossibilidade de cobertura para certos ((B,K)), seria necessário utilizar métodos formais, como busca exaustiva com poda, SAT/ILP ou certificados combinatórios."
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "research/linhagens/psq/PSQ-bacias-compostas-induzidas-por-crt.md",
+      "linha": 754,
+      "trecho": "4. Implementar um solver SAT/ILP para verificar satisfatibilidade de casos como (B=97, K=260), distinguindo falha heurística de impossibilidade real."
+    },
+    {
+      "termo": "NP-dif",
+      "arquivo": "research/linhagens/psq/PSQ-c-021-isomorfismo-crivo-clique.md",
+      "linha": 57,
+      "trecho": "Quando a curvatura $= 1$ (restrições independentes via CRT), o problema é polinomial. Quando $> 1$ (correlação geométrica), é NP-Difícil. A convergência para 1 prova que os dois crivos são o mesmo objeto em escalas diferentes."
+    },
+    {
+      "termo": "NP-dif",
+      "arquivo": "research/linhagens/psq/PSQ-c-021-isomorfismo-crivo-clique.md",
+      "linha": 122,
+      "trecho": "1. **Origem da NP-dificuldade = curvatura.** Curvatura = 1 → P (CRT). Curvatura > 1 → NP-Difícil."
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "research/linhagens/psq/PSQ-complexidade-np-bacias-crt-resumo.log.md",
+      "linha": 22,
+      "trecho": "| 4 | 2026-10-12 | revisor-integrador | T-232 (OP-886, RC-T-226, RC-T-232); aplicado por integrador-T232-s2 | extensao | l.23, 24, 45, 48, 53 do original tratam K_crit(97)=257 como relato do solver com prova de UNSAT para K=258 pendente; Ziller 2019 Tab. 2 e Ziller-Morack 2017 Tab. 1 (pre-prints arXiv, extratos) publicam j(P_25)=258, logo K_crit(97)=257 (ponte de Bacias §2; CP-SAT nao auditado); nota datada registra a perda de precedencia dos itens e do bloqueador da l.53 para o valor, sem retratar nada; Hagedorn 2009 (fonte periodica anterior) nao lido por T-232, sem afirmacao de prioridade | 657f120af658 |"
+    },
+    {
+      "termo": "muralha",
+      "arquivo": "research/linhagens/psq/PSQ-complexidade-np-bacias-crt-resumo.md",
+      "linha": 35,
+      "trecho": "> - **O que o original afirma.** Linha 22: `**K_crit ≈ 0.43 × π(B)²** — escala quadrática da muralha NP | Validado analiticamente ✅`;"
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "research/linhagens/psq/PSQ-complexidade-np-bacias-crt-resumo.md",
+      "linha": 89,
+      "trecho": ">   tabela do draft da Frente C (l.68) e do relato do lab (K = 257 SAT, K = 258 TIMEOUT: Bacias l.604-605)."
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "research/linhagens/psq/PSQ-complexidade-np-bacias-crt-resumo.md",
+      "linha": 90,
+      "trecho": "> - **O que perde precedência.** Tratar como aberta a questão do valor: os itens *\"Prova formal de UNSAT para K=258\"* (l.45) e *\"Comparar com literatura de Jacobsthal, sistemas de cobertura existentes\"* (l.48), e o bloqueador *\"K=258 TIMEOUT não prova UNSAT — precisa de solver mais potente ou certificado\"* (l.53), no que dizem respeito ao valor de K_crit(97): o solver mais potente ou o certificado não são necessários para conhecer o valor, que é o da tabela. A l.23 (*\"K_crit(97) ≥ 257 — confirmado por CP-SAT\"*) e a l.24 (*\"K=257 SAT (713s) → K=258 TIMEOUT (4h)\"*) continuam verdadeiras como relato do lab. Sobre a l.22 e a l.37, ver a nota de T-227, acima."
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "research/linhagens/psq/PSQ-complexidade-np-bacias-crt-resumo.md",
+      "linha": 93,
+      "trecho": ">   afirma que o obteve. O código do CP-SAT não foi auditado; o relato é **compatível** com a tabela, não a"
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "research/linhagens/psq/PSQ-complexidade-np-bacias-crt-resumo.md",
+      "linha": 105,
+      "trecho": "> - **O que não está registrado.** Nenhum log, CSV ou saída de nenhuma das duas corridas existe na árvore do commit `4dcad5c4` (0 caminhos candidatos em 13512 no commit varrido por esta tarefa; `RC-T-241` relata o mesmo sobre toda a história do git, `git log --all --name-only`, não repetido aqui). Ligar 1200 s ao orquestrador é inferência por constante de código; ligar 4 h ao Experimento 10 é por relato em texto. **Não está registrado** que o K = 258 da tabela do draft seja a corrida de 1200 s e não a de 4 h, nem o contrário; os textos da própria Frente C divergem (draft 1200 s; `RESUMO.md` l.24, 4 h). A l.24 (*\"K=257 SAT (713s) → K=258 TIMEOUT (4h)\"*) é a linha da Frente C que contradiz a legenda do draft da mesma frente (1200 s) sem que nenhuma das duas diga qual corrida é; os 713 s e as 4 h são os do Experimento 10 do lab"
+    },
+    {
+      "termo": "muralha",
+      "arquivo": "research/linhagens/psq/PSQ-complexidade-np-bacias-crt-resumo.md",
+      "linha": 143,
+      "trecho": "| 1 | **K_crit ≈ 0.43 × π(B)²** — escala quadrática da muralha NP | Validado analiticamente ✅ |"
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "research/linhagens/psq/PSQ-complexidade-np-bacias-crt-resumo.md",
+      "linha": 144,
+      "trecho": "| 2 | **K_crit(97) ≥ 257** — confirmado por CP-SAT (vs 250 do annealing) | SAT solver ✅ |"
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "research/linhagens/psq/PSQ-complexidade-np-bacias-crt-resumo.md",
+      "linha": 145,
+      "trecho": "| 3 | **Transição abrupta**: K=257 SAT (713s) → K=258 TIMEOUT (4h) | Reproduzível ✅ |"
+    },
+    {
+      "termo": "\\bk-SAT\\b",
+      "arquivo": "research/linhagens/psq/PSQ-complexidade-np-bacias-crt-resumo.md",
+      "linha": 155,
+      "trecho": "1. **Substituição do Randomness**: usar primos como gerador pseudo-aleatório natural (vs Random K-SAT)"
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "research/linhagens/psq/PSQ-complexidade-np-bacias-crt-resumo.md",
+      "linha": 155,
+      "trecho": "1. **Substituição do Randomness**: usar primos como gerador pseudo-aleatório natural (vs Random K-SAT)"
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "research/linhagens/psq/PSQ-complexidade-np-bacias-crt-resumo.md",
+      "linha": 181,
+      "trecho": "- `codigo/` — scripts Python (ortools CP-SAT, annealing)"
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "research/linhagens/psq/PSQ-primos-gaps-resumo.log.md",
+      "linha": 22,
+      "trecho": "| 4 | 2026-10-12 | revisor-integrador | T-232 (OP-886, RC-T-226, RC-T-232); aplicado por integrador-T232-s2 | extensao | l.17, 52, 53, 59, 60 do original tratam K_crit(97)=257 como ja medido pelo solver com UNSAT de K=258 e comparacao com Jacobsthal exatos pendentes; Ziller 2019 Tab. 2 e Ziller-Morack 2017 Tab. 1 (pre-prints arXiv, extratos) publicam j(P_25)=258, logo K_crit(97)=257 (ponte de Bacias §2; CP-SAT nao auditado); nota datada registra a perda de precedencia dos itens e do bloqueador da l.59 para esse ponto, sem retratar nada; Hagedorn 2009 (fonte periodica anterior) nao lido por T-232, sem afirmacao de prioridade | 49e1aeb40c56 |"
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "research/linhagens/psq/PSQ-primos-gaps-resumo.md",
+      "linha": 36,
+      "trecho": ">   frente *\"Compartilha a escala quadrática K_crit e o solver CP-SAT\"* com `complexidade_np_bacias_crt`,"
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "research/linhagens/psq/PSQ-primos-gaps-resumo.md",
+      "linha": 66,
+      "trecho": ">   tabela do draft da Frente C (l.68) e do relato do lab (K = 257 SAT, K = 258 TIMEOUT: Bacias l.604-605)."
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "research/linhagens/psq/PSQ-primos-gaps-resumo.md",
+      "linha": 70,
+      "trecho": ">   afirma que o obteve. O código do CP-SAT não foi auditado; o relato é **compatível** com a tabela, não a"
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "research/linhagens/psq/PSQ-primos-gaps-resumo.md",
+      "linha": 115,
+      "trecho": "| 3 | **K_crit(97) ≥ 257** (CP-SAT confirma SAT; K=258 TIMEOUT 4h) | Solver ✅ |"
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "research/linhagens/psq/PSQ-primos-gaps-resumo.md",
+      "linha": 150,
+      "trecho": "| 5 | **Prova UNSAT para K=258** (B=97) — via SAT/ILP com certificado | 🥈 | difícil |"
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "research/linhagens/psq/PSQ-primos-gaps-resumo.md",
+      "linha": 164,
+      "trecho": "| complexidade_np_bacias_crt | Compartilha a escala quadrática K_crit e o solver CP-SAT |"
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "research/linhagens/psq/PSQ-primos-gaps-resumo.md",
+      "linha": 173,
+      "trecho": "- `codigo/` — scripts de annealing, CP-SAT, validação"
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "research/linhagens/psq/PSQ-resultados-np-cm-transition-2026-05-15.md",
+      "linha": 33,
+      "trecho": "> Documento base para a Lei do Ressonador e Transição de Fase SAT/UNSAT."
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "research/linhagens/psq/PSQ-resultados-np-cm-transition-2026-05-15.md",
+      "linha": 42,
+      "trecho": "> **A Lei do Ressonador governa a transição SAT→UNSAT na divisibilidade de #E(F_p).**"
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "research/linhagens/psq/PSQ-resultados-np-cm-transition-2026-05-15.md",
+      "linha": 43,
+      "trecho": "> Primos **ressonantes** ((-3/q)=+1) mantêm SAT por **1 constraint a mais** que não-ressonantes."
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "research/linhagens/shd/SHD-fatoracao-sistema-booleano-gf2.md",
+      "linha": 38,
+      "trecho": "pode ser transcrita como um **Sistema de Equações Simultâneas** sobre a base bi-radix no corpo de Galois de dois elementos ($\\text{GF}(2)$). Isso permite enquadrar o problema em termos de álgebra linear booleana e solvers de satisfiabilidade (SAT)."
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "research/linhagens/shd/SHD-fatoracao-sistema-booleano-gf2.md",
+      "linha": 109,
+      "trecho": "2. **Resolução via SAT Solvers:**"
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "research/linhagens/shd/SHD-fatoracao-sistema-booleano-gf2.md",
+      "linha": 110,
+      "trecho": "Como a lógica de circuitos XOR, AND e OR é completamente representável em Forma Normal Conjuntiva (CNF), a equação pode ser codificada em formato DIMACS CNF. SAT solvers modernos (utilizando CDCL - *Conflict-Driven Clause Learning*) conseguem resolver esse tipo de estrutura triangular forçada rapidamente por propagação de unit-clauses e aprendizagem de conflitos, deduzindo bits das folhas para a raiz e eliminando ramos inconsistentes de forma dedutiva em vez de computacional."
+    },
+    {
+      "termo": "sub-exponencial",
+      "arquivo": "research/linhagens/shd/SHD-licoes-gnfs-matrioska.md",
+      "linha": 34,
+      "trecho": "O **GNFS (General Number Field Sieve)** é o atual detentor do recorde mundial para fatoração RSA. Enquanto nossos métodos Diofantinos clássicos operam em tempo exponencial $O(\\sqrt{N})$, o GNFS quebrou essa barreira atingindo complexidade sub-exponencial."
+    },
+    {
+      "termo": "tempo exponencial",
+      "arquivo": "research/linhagens/shd/SHD-licoes-gnfs-matrioska.md",
+      "linha": 34,
+      "trecho": "O **GNFS (General Number Field Sieve)** é o atual detentor do recorde mundial para fatoração RSA. Enquanto nossos métodos Diofantinos clássicos operam em tempo exponencial $O(\\sqrt{N})$, o GNFS quebrou essa barreira atingindo complexidade sub-exponencial."
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "research/linhagens/src/SRC-BRAIN-REGISTRY-036C032F.md",
+      "linha": 142,
+      "trecho": "| C-020 | Transição NP×CM: Lei Ressonador governa SAT→UNSAT | ✅ | 3 frentes unificadas | 15/mai |"
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "research/linhagens/src/SRC-BRAIN-REGISTRY-036C032F.md",
+      "linha": 161,
+      "trecho": "| C-086 | SAT + FWL para R(3,10): busca esgotada com 500k iterações com quebra de simetria row-lex e 1-WL | ✅ | `src/r3_10_sat_fwl.py` | 30/mai |"
+    },
+    {
+      "termo": "sub-exponencial",
+      "arquivo": "research/linhagens/src/SRC-BRAIN-REGISTRY-036C032F.md",
+      "linha": 230,
+      "trecho": "| C-073 | Densidade squarefree de trinomiais (D=3) converge a zero de forma sub-exponencial rápida $O(N^{-1.5})$: $41.6\\% \\to 1.5\\%$ em 12 escalas monotônicas | ✅ | `25_densidade_nula_3d.py`, 302.621 elementos em N=120 | 26/mai |"
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "research/linhagens/src/SRC-BRAIN-REGISTRY.md",
+      "linha": 169,
+      "trecho": "| C-020 | Transição NP×CM: Lei Ressonador governa SAT→UNSAT | ✅ | `brain/codigo/pesquisas/primos_curva_eliptica/codigo/np_cm_transition.cpp` — comando no cabeçalho do próprio fonte (`g++ -O3 -march=native -std=c++17 -o npcm np_cm_transition.cpp -lm`); saída em `brain/pesquisas/primos_curva_eliptica/resultados/resultados_np_cm_transition_2026-05-15.md`: 664.579 primos até 10⁷ (332K split, 332K inert), 21 primos ressonantes e 23 não-ressonantes com q ≤ 199, 15s de execução. As \"3 frentes unificadas\" que esta célula abreviava são as declaradas no cabeçalho do fonte: Frente C (K_crit ≈ 0.43·π(B)² no Jacobsthal boundary, SAT→UNSAT) e Frente B (q | N_p com excesso ⟺ (-3/q) = +1). Localizado por `research/entregas/T-009-c-020.md` (11/ago) e medido em disco por `RC-T-032` (13/ago); nomeado aqui em 21/ago para fechar o achado 1 de `RC-C-020`. **O achado 3 de `RC-C-020` continua de pé e não é fechado por esta célula:** o verbo \"governa\" afirma causalidade que evidência de correlação não autoriza | 15/mai |"
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "research/linhagens/src/SRC-BRAIN-REGISTRY.md",
+      "linha": 188,
+      "trecho": "| C-086 | SAT + FWL para R(3,10): busca esgotada com 500k iterações com quebra de simetria row-lex e 1-WL | ✅ | `src/r3_10_sat_fwl.py` | 30/mai |"
+    },
+    {
+      "termo": "sub-exponencial",
+      "arquivo": "research/linhagens/src/SRC-BRAIN-REGISTRY.md",
+      "linha": 258,
+      "trecho": "| C-073 | Densidade squarefree de trinomiais (D=3) converge a zero de forma sub-exponencial rápida $O(N^{-1.44})$: $41.6\\% \\to 1.53\\%$ em 12 escalas monotônicas | ✅ | `25_densidade_nula_3d.py`, 302.621 elementos em N=120 | 26/mai |"
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "research/linhagens/src/SRC-BRAIN-ROADMAP.md",
+      "linha": 105,
+      "trecho": "| OP-016 | Teorema de Ramsey e Grafos de Paley (Clique Máximo) | C | ✅ CONCLUÍDA — Repulsão R3, multiscale validada, SAT+FWL finalizado, arquivado | 30/mai |"
+    },
+    {
+      "termo": "\\bSAT\\b",
+      "arquivo": "research/linhagens/src/SRC-BRAIN-ROADMAP.md",
+      "linha": 117,
+      "trecho": "| OP-008 | Completar NP/SAT com B>97 | C | 🔄 Migrado para OP-015 | 15/mai |"
+    },
+    {
+      "termo": "sub-exponencial",
+      "arquivo": "research/objetivos/OBJETIVOS.md",
+      "linha": 36,
+      "trecho": "* **Resultados e Limitações:** A topologia restritiva da matriz primorial aniquila **~98%** do espaço de busca em matrizes vulneráveis. Motores *Torus* aniquilaram chaves RSA fracas de 39 dígitos em milissegundos. **Contudo**, o ataque baseia-se fortemente na vizinhança topológica da raiz quadrada. Para chaves modernas geradas corretamente (onde P e Q habitam domínios distantes e caóticos), a redução para sub-exponencial não é suficiente para quebrar chaves de 2048-bits sem clusters hiper-massivos."
+    }
+  ],
+  "total_hits": 147,
+  "controle_positivo": null,
+  "conclusao": "147 ocorrencia(s) para as consultas declaradas em 2156 arquivo(s)"
+}

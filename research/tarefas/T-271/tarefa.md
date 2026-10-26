@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-271
-estado_operacional: criada
+estado_operacional: resultado_entregue
 papel: agente-cientifico
 classe: plataforma
 prioridade: 1
 criterio_de_morte: A tarefa falha se algum dos 10 sidecars fontes-t225/openai-math/integral/*.meta.md ficar com licenca: nao_verificada, ou se o LICENSE de fd4aeeb2 não for Apache-2.0 (nesse caso relatar e não alterar nada).
 criado_em: 2026-10-26T23:00:47.940Z
-atualizado_em: 2026-10-26T23:00:47.940Z
+atualizado_em: 2026-10-26T23:08:28.437Z
 ---
 
 # T-271 — Pôr o aviso da licença Apache-2.0 nos integrais de fontes-t225/openai-math/integral/

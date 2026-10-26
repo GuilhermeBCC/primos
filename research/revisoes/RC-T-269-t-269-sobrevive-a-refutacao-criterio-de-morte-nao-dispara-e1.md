@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-269
 ator: critico-T269-s1
 severidade: menor
-estado: aberta
+estado: resolvida
 origem: revisao critica avulsa
 criado_em: 2026-10-26T12:48:35-03:00
-atualizado_em: 2026-10-26T12:48:35-03:00
+atualizado_em: 2026-10-26T12:55:01-03:00
 ---
 
 # RC-T-269 — T-269 sobrevive a refutacao: criterio de morte nao dispara; E1=0 e em grande parte por construcao do laco, o par ordenado e a parte medida

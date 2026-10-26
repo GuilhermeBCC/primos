@@ -1,0 +1,57 @@
+PEDACOS cmp=40 (esperado 40) linhas_estranhas=0
+CTL1 primos>=5 lidos=5761453 ; +2 = 5761455 (tabelado pi(1e8)=5761455): OK
+CTL2 ORIG pos=1440485 neg=953387 zero=3367581 sum_a=4760770089 zero_p1=486645 contra T-268 stats_t268.txt CTL2 (1440485/953387/3367581/4760770089/486645): OK
+CTL3 mu ORIG=0.12655748 (0,12655748) mu V2=0.00013127 (0,00013127), tol 5e-8: OK
+CTL4 V2 Hasse=0 cm=0 p2nz=0; ORIG Hasse=0 cm=0 p2nz=0; cornacchia_v2 falhou=0; usos de v3=2 (T-268: 0,0,0,0,0,0,0,2): OK
+CTL5 DISC tipos 0/1/2/3 = 4/486644/1/0 contra T-268 (4/486644/1/0): OK
+CTL6 MAT (quadro de v2) identica a MATRIZ de T-268 em 64 de 64 celulas? true: OK
+CTL7 {s',t'} do original == {s,t} de v2 em todo primo com par (npar=2880516); mism=0; ao fora de {0, c'[0..5]} = 0 (os dois devem ser 0: o par gravado e o que compute_ap_fast usou): OK
+CTL8 rec_chunks.txt: pedacos=40 n=5761453 (== cmp n=5761453) ; g_ap_fail_count somado=486644 ; via0/1/2/3=2880937/407649/2472867/0: OK
+CPU_cmp_somada_s=321.74
+
+CONTAGENS DA HIPOTESE (p=1 mod 3; H = [v2 == -(2s'+t')], (s',t') da cornacchia/eisenstein_bf do ORIGINAL; Z = zeros-no-lugar = original==0 e v2!=0)
+  Z total = 486644 (T-268/T-248: 486644) ; A (Z e H) = 486644 ; B = E1 (Z e nao-H) = 0 ; C = E2 (original!=0 e H) = 2 ; D (resto) = 2393871
+  K via|g -> A B C D (via: 0 sem par, 1 cornacchia, 2 eisenstein_bf, 3 nenhum; g = s'>t')
+    0|0 -> 0 0 0 1
+    0|1 -> 0 0 0 0
+    1|0 -> 0 0 0 0
+    1|1 -> 70022 0 0 337627
+    2|0 -> 416622 0 2 2056243
+    2|1 -> 0 0 0 0
+    3|0 -> 0 0 0 0
+    3|1 -> 0 0 0 0
+  MAT2 (quadro do original; linhas = indice de v2 em c', colunas = indice de ao em c'; 0:+c0' 1:-c0' 2:+c1' 3:-c1' 4:+c2' 5:-c2' 6:zero 7:outro)
+   g=0 (s'<=t') n=2472867
+    v2=0: 416535 0 0 0 0 0 0 0
+    v2=1: 1 0 0 0 0 1 416622 0
+    v2=2: 0 0 409888 0 0 0 0 0
+    v2=3: 0 0 2 409369 0 0 0 0
+    v2=4: 0 0 0 0 409963 0 0 0
+    v2=5: 0 0 0 0 0 410486 0 0
+    v2=6: 0 0 0 0 0 0 0 0
+    v2=7: 0 0 0 0 0 0 0 0
+   g=1 (s'>t') n=407649
+    v2=0: 70061 0 0 0 0 0 0 0
+    v2=1: 0 0 0 0 0 0 70022 0
+    v2=2: 0 0 63913 0 0 0 0 0
+    v2=3: 0 0 1 63574 0 0 0 0
+    v2=4: 0 0 0 0 69957 0 0 0
+    v2=5: 0 0 0 0 0 70121 0 0
+    v2=6: 0 0 0 0 0 0 0 0
+    v2=7: 0 0 0 0 0 0 0 0
+  primos com par: g=1 (s'>t') = 407649 (0.14152) ; g=0 = 2472867
+  PREDICOES: P3a zeros com H e g=0 (= v2 em -c0 de T-268) = 416622 (esperado 416622) ; P3b zeros com H e g=1 (= v2 em -c1) = 70022 (esperado 70022) ; P5 acertos M2[g=1][v2 idx 3][ao idx 3] (= v2 -c0 acertado, T-268 [1][1]) = 63574 (esperado 63574)
+  zeros do original em linha de v2 diferente de idx 1 (e nao 6) = 0 (== E1 se via em {1,2})
+
+CRITERIO DE MORTE (tarefa.md, como escrito): soma de E1 e E2 > 1000?
+  E1 + E2 = 0 + 2 = 2 ; dispara? nao
+  CRITERIO DE MORTE NAO DISPARA
+
+REGRA DE ATRIBUICAO (pre-registrada): R1 E1+E2 <= 1000 ; R2 E1 <= 486 (0,1 por cento de Z) ; R3 mism = 0 e ao fora de c' = 0 ; R4 CTL1-CTL8 todos OK
+  R1=true R2=true R3=true R4=true => a regra pre-registrada PASSA: a contagem sustenta que o par (s',t') do original determina a classe zerada
+
+LISTA de excecoes E1/E2 (teto 300 por tipo por pedaco): 2 linhas
+  E1 listadas=0 (primeiras 0):
+  E2 listadas=2 (primeiras 2):
+   LIST ty=E2 p=28807 ao=260 av=-260 sp=67 tp=126 s=67 t=126 via=2
+   LIST ty=E2 p=19399069 ao=-4078 av=-4723 sp=215 tp=4293 s=215 t=4293 via=2

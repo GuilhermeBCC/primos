@@ -1,0 +1,35 @@
+PRE-REGISTRO T-269 (cientifico-T269-s1, 2026-10-26), escrito ANTES de qualquer compilacao, geracao de copia ou corrida de T-269; congelado por sha256 (LF) em tabelas/congelamento.txt, que tambem congela orig-t269.cpp, cmp-t269.cpp, gera-copias-t269.js, roda-t269.sh e stats-t269.js.
+
+OBJETO. Para todo primo p em [5,10^8] (5761453 primos, 2880517 deles com p=1 mod 3 segundo T-268 stats_t268.txt): (i) ao = compute_ap_fast de m2_ec_psiE.cpp (ORIGINAL, verbatim ate antes de `int main(`), (ii) (s',t') = o par que cornacchia (via 1) ou, se ela falha, eisenstein_bf (via 2) devolve, chamadas na mesma sequencia e com o mesmo guard inicial de compute_ap_fast (psie_rec.exe, orig-t269.cpp), (iii) av = compute_ap_fast_sucessor e (s,t) = cornacchia_v2 de m2_ec_fast_v2.cpp (verbatim, cmp_t269.exe). Pontos medidos: 40 pedacos como em T-268, mesma lista de primos, mesmo crivo.
+
+HIPOTESE (T-268 resultado.md 3.3, marcada la como hipotese nao medida). Se a cornacchia original devolve s'>t' em parte dos primos, entao a classe de a_p que o original nunca testa e -(2s'+t') com o (s',t') DELE; e o original devolve 0 exatamente quando o a_p verdadeiro e -(2s'+t'), porque o laco de compute_ap_fast pula c[i]==-c[0] (lendo m2_ec_psiE.cpp: `if (i > 0 && (c[i] == c[0] || c[i] == -c[0])) continue;`, juizo de leitura nesta etapa; o que se mede e a consequencia). Em termos de v2 (0<=s<=t): s'<=t' => classe zerada -c0; s'>t' => -c1. Isto explicaria os 70022 zeros de T-268 na classe -c1 e os 63574 acertos em -c0.
+
+DEFINICOES (p=1 mod 3, p>=5, p!=7; p=7 tem via=0 porque o guard (27*D*D)%p==0 devolve 0; ele cai em categoria D e nao entra em Z):
+ H = [av == -(2s'+t')] (so definido com via 1 ou 2; com via 3, H=falso).
+ Z = {ao==0 e av!=0} (zero-no-lugar; T-268 conta 486644 e T-248/outbox/resultado.md linha 48 registra o mesmo numero como "falhas de a_p devolvidas como 0", sentinela ja existente).
+ Categoria A: Z e H. B (=E1): Z e nao-H. C (=E2): ao!=0 e H. D: resto.
+ g = [s'>t'].
+
+DADOS PREVIOS JA LIDOS NA MONTAGEM (declarados, nao escondidos): stats_t268.txt (MAT de T-268: v2=-c0 / original zero 416622, v2=-c1 / original zero 70022, v2=-c0 / original acerta 63574, 5 discordancias nao nulas: p=181 (ao=26, av=-26, s=4, t=11), 11833 (122/-122, s=9, t=104), 28807 (260/-260, s=67, t=126), 3381727 (3409/-3409, s=797, t=1306), 19399069 (ao=-4078, av=-4723, s=215, t=4293)). A hipotese nasce desses numeros, por isso as predicoes P3a, P3b e P5 abaixo NAO sao independentes deles: sao a mesma contagem reescrita no quadro do original; o que e novo e (s',t') por primo, que T-268 nao extraiu.
+
+CRITERIO DE MORTE (front matter de tarefa.md, aplicado como escrito, tentativa unica, sem iteracao): a hipotese e abandonada se E1 + E2 = |B| + |C| > 1000 entre os cerca de 486 mil zeros-no-lugar. Se disparar, entrega-se em resultado_entregue e declara-se; a transicao terminal e do revisor-critico.
+
+PREDICOES (confirmada / nao confirmada, sem mudar o criterio):
+ P1 [hipotese] E1 = 0 (todo zero-no-lugar tem av = -(2s'+t')).
+ P2 [hipotese + dado previo] E2 <= 5: os quatro sinais trocados de T-268 (ao = +c0' com av = -c0' quando s'<=t' e ao = +c0' = +c1 de v2 quando s'>t') e o valor diferente de p=19399069 sao os unicos candidatos; nao e previsto nenhum outro.
+ P3a Zeros com H e g=0 (MAT2 g=0, linha idx 1, coluna 6) = 416622. P3b idem com g=1 = 70022. (Reescrita de T-268 no quadro do original; confirma que {s',t'} = {s,t} e que g separa as duas classes.)
+ P4 Em todo primo com par, {s',t'} = {s,t} de cornacchia_v2 (mism = 0) e ao pertence a {0, c'[0..5]} (ao_fora_de_c = 0): o par gravado e o que compute_ap_fast usou.
+ P5 Acertos de v2 em -c0 de T-268 (63574): todos com g=1, isto e, MAT2 g=1 [v2 idx 3][ao idx 3] = 63574.
+ P6 [exploratoria, SEM predicao numerica] fracao de primos com s'>t' (g=1) entre os 2880517 e por via; reportada.
+
+REGRA DE ATRIBUICAO (pre-registrada): so se R1 (E1+E2 <= 1000), R2 (E1 <= 486, isto e 0,1 por cento de Z) , R3 (mism = 0 e ao_fora_de_c = 0) e R4 (CTL1-CTL8 todos OK) valerem as quatro, o texto pode dizer que a contagem primo a primo SUSTENTA que o par (s',t') do original determina a classe zerada (sustenta, nao demonstra; o laco que pula -c[0] e leitura do codigo, nao experimento). Caso contrario, so compatibilidade. A contagem de excecoes e reportada exata, nunca "quase todos".
+
+CONTROLES (falhou qualquer um: nada daquele programa vale). CTL1 primos>=5 lidos + 2 == 5761455. CTL2 ORIGINAL pos=1440485 neg=953387 zeros=3367581 soma a_p=4760770089 zeros_p1=486645 (T-268 stats_t268.txt CTL2). CTL3 mu ORIGINAL 0,12655748 e mu V2 0,00013127 (tol 5e-8). CTL4 V2: Hasse=0, 4p-a^2=3b^2 sempre, p=2 mod 3 com a!=0 = 0, cornacchia_v2 sem falha, v3 usado 2 vezes; ORIGINAL idem em Hasse/cm/p2nz. CTL5 DISC tipos 0/1/2/3 = 4/486644/1/0. CTL6 MAT (quadro de v2) identica nas 64 celulas a MATRIZ de T-268. CTL7 = P4. CTL8 rec_chunks.txt: 40 pedacos e n igual ao de cmp. Ressalva de ancoramento (papel §3): CTL2-CTL6 ancoram contagens e o quadro de v2; NAO tocam (s',t'), que e o objeto novo. Perturbacao que move (s',t') e deixa CTL2-CTL6 intactos: trocar s' por t' em todo registro. Quem a detecta e CTL7 (mism compara conjuntos, entao nao detecta a troca; ao_fora_de_c tambem nao, pois o conjunto c' e simetrico na troca ate sinal de t'-s'; a troca s'<->t' so e visivel em g e em H). Portanto o par e ancorado so por construcao (chamada verbatim de cornacchia/eisenstein_bf na mesma sequencia que compute_ap_fast) mais P4; um segundo ancoramento independente de g e: |{ao != 0 com c'[i]==ao}| distribui ao pelos indices c' de modo coerente com H (MAT2 reporta isso).
+
+CARGA E TEMPO (OP-440): carga.txt antes e depois de cada fase (Get-CimInstance LoadPercentage e memoria livre); tempos.txt com parede de cada fase e cpu_s somada; NP=6 processos paralelos (maquina de 12 nucleos; outras agendas autonomas podem correr; sera declarado se carga.txt mostrar disputa). Tempo e informativo, nao entra em criterio.
+
+ORDEM pre-registro -> corrida: provada por sha256 (LF, tr -d '\r' | sha256sum) de cada arquivo em tabelas/congelamento.txt, calculado antes da primeira compilacao, e por mtime (ls -l --time-style=full-iso); nao por git.
+
+NAO FEITO (declarado): sem 10^9; so D=7; sem modelo nulo (a pergunta e contagem exata primo a primo; a estatistica candidata nao e proposta aqui); sem oraculo de forca bruta novo (o de T-268 cobre v2 em 25 primos; esta tarefa nao reabre a correcao de v2); nao se promove claim.
+
+FONTE DOS NUMEROS TRANSCRITOS DE T-268 (AGENTS.md 2.4): `grep -n -e 63574 -e 416622 -e 70022 -e 3381727 -e 11833 -e 28807 -e 19399069 -e 486645 -e 12655748 -e 00013127 bundle/arquivos/research/tarefas/T-268/outbox/tabelas/stats_t268.txt` (linhas 3, 4, 6, 139, 141, 148, 150, 157-160, sem -i nem -F); os valores s=4 t=11 de p=181 e as demais contagens de T-268 estao nas mesmas linhas de stats_t268.txt, lidas na etapa 0. Sao dados previos transcritos, nao medidas desta tarefa.

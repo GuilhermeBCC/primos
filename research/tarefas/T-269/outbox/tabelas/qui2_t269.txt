@@ -1,0 +1,5 @@
+contagens por g (linhas) e classe de v2 (colunas 0..5, a_p!=0 ou zero incluidos na linha de av):
+ g=0: 416535 416624 409888 409371 409963 410486 soma=2472867
+ g=1: 63913 63575 70061 70022 70121 69957 soma=407649
+fracao por classe em g=1: 0.15678 0.15596 0.17187 0.17177 0.17201 0.17161 ; em g=0: 0.16844 0.16848 0.16575 0.16555 0.16578 0.16600
+qui-quadrado de independencia (5 graus de liberdade; valor critico p=0,001 e 20,515) = 921.9

@@ -1,0 +1,3 @@
+fase_rec parede_s=39 cpu_s_somada=216.48 pedacos=40
+fase_cmp parede_s=59 cpu_s_somada=321.74 pedacos=40
+total parede_s=98

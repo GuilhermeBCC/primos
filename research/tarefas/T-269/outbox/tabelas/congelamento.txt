@@ -1,0 +1,7 @@
+CONGELAMENTO T-269 antes da primeira compilacao e corrida (2026-10-26T15:39:18Z); sha256 (LF, tr -d '\r' | sha256sum) por arquivo:
+c895e2326d53528f3df2774ca8dd3074f9450087f7a4b27a70799a20077f9280 *tabelas/preregistro.txt
+0771854f68c14fb3e6dcca0fa3779952e09838fd71de891acfcbbad5206c659e *codigo/orig-t269.cpp
+ba7ec37f6d15bfdfc53be907ba1438fcca334a639fd3ae18776673c7d1093684 *codigo/cmp-t269.cpp
+ec22e5463610579e29743f634691c7ef851ca3c855aa87380859f06360c00cd3 *codigo/gera-copias-t269.js
+f425ef1de4af07352ef2724447bf2dcda9436e22b36788f94908c0bf9869c16c *codigo/roda-t269.sh
+34fad15dc78bf89425bcf10bbe5a23e9f2462f3ed29320e6f502f6e773da7443 *codigo/stats-t269.js

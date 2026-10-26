@@ -1,0 +1,1202 @@
+CMP lo=5 hi=2500003 n=183070 corn_fail=0 v3usos=2 npar=91454 mism=0 ao_fora_de_c=0 cpu_s=6.66 wall_s=6.70
+SIDE ORIG pos=45781 neg=30220 zero=107069 zero_p1=15454 zero_p2=91615 p2nz=0 hasse=0 cm=0 sum_a=24124009 sum_abs=95537587 mu_num=23497.094533153147 ge_pos=30545 ge_neg=14860 lt_pos=15236 lt_neg=15360
+SIDE V2 pos=45778 neg=45676 zero=91616 zero_p1=1 zero_p2=91615 p2nz=0 hasse=0 cm=0 sum_a=346298 sum_abs=119314482 mu_num=335.13159832120755 ge_pos=30542 ge_neg=30316 lt_pos=15236 lt_neg=15360
+DISC t=0 pm=0 side=0 n=0
+DISC t=0 pm=0 side=1 n=3
+DISC t=0 pm=1 side=0 n=0
+DISC t=0 pm=1 side=1 n=0
+DISC t=1 pm=0 side=0 n=0
+DISC t=1 pm=0 side=1 n=15453
+DISC t=1 pm=1 side=0 n=0
+DISC t=1 pm=1 side=1 n=0
+DISC t=2 pm=0 side=0 n=0
+DISC t=2 pm=0 side=1 n=0
+DISC t=2 pm=1 side=0 n=0
+DISC t=2 pm=1 side=1 n=0
+DISC t=3 pm=0 side=0 n=0
+DISC t=3 pm=0 side=1 n=0
+DISC t=3 pm=1 side=0 n=0
+DISC t=3 pm=1 side=1 n=0
+MAT 15163 0 0 0 0 0 0 0 2 1973 0 0 0 0 13249 0 0 0 15379 0 0 0 0 0 0 0 1 12887 0 0 2204 0 0 0 0 0 15236 0 0 0 0 0 0 0 0 15360 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0
+MAT2 g=0 13142 0 0 0 0 0 0 0 1 0 0 0 0 0 13249 0 0 0 13098 0 0 0 0 0 0 0 1 12887 0 0 0 0 0 0 0 0 12957 0 0 0 0 0 0 0 0 13094 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=1 2281 0 0 0 0 0 0 0 0 0 0 0 0 0 2204 0 0 0 2021 0 0 0 0 0 0 0 1 1973 0 0 0 0 0 0 0 0 2266 0 0 0 0 0 0 0 0 2279 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+K via=0 g=0 A=0 B=0 C=0 D=1
+K via=0 g=1 A=0 B=0 C=0 D=0
+K via=1 g=0 A=0 B=0 C=0 D=0
+K via=1 g=1 A=2204 B=0 C=0 D=10821
+K via=2 g=0 A=13249 B=0 C=1 D=65179
+K via=2 g=1 A=0 B=0 C=0 D=0
+K via=3 g=0 A=0 B=0 C=0 D=0
+K via=3 g=1 A=0 B=0 C=0 D=0
+LIST ty=E2 p=28807 ao=260 av=-260 sp=67 tp=126 s=67 t=126 via=2
+CMP lo=2500004 hi=5000003 n=165441 corn_fail=0 v3usos=0 npar=82735 mism=0 ao_fora_de_c=0 cpu_s=7.33 wall_s=7.38
+SIDE ORIG pos=41153 neg=27576 zero=96712 zero_p1=14006 zero_p2=82706 p2nz=0 hasse=0 cm=0 sum_a=39411593 sum_abs=162547347 mu_num=20454.178557937466 ge_pos=27528 ge_neg=13690 lt_pos=13625 lt_neg=13886
+SIDE V2 pos=41152 neg=41583 zero=82706 zero_p1=0 zero_p2=82706 p2nz=0 hasse=0 cm=0 sum_a=-1006790 sum_abs=202958912 mu_num=-533.54580103013905 ge_pos=27527 ge_neg=27697 lt_pos=13625 lt_neg=13886
+DISC t=0 pm=0 side=0 n=0
+DISC t=0 pm=0 side=1 n=1
+DISC t=0 pm=1 side=0 n=0
+DISC t=0 pm=1 side=1 n=0
+DISC t=1 pm=0 side=0 n=0
+DISC t=1 pm=0 side=1 n=14006
+DISC t=1 pm=1 side=0 n=0
+DISC t=1 pm=1 side=1 n=0
+DISC t=2 pm=0 side=0 n=0
+DISC t=2 pm=0 side=1 n=0
+DISC t=2 pm=1 side=0 n=0
+DISC t=2 pm=1 side=1 n=0
+DISC t=3 pm=0 side=0 n=0
+DISC t=3 pm=0 side=1 n=0
+DISC t=3 pm=1 side=0 n=0
+DISC t=3 pm=1 side=1 n=0
+MAT 13837 0 0 0 0 0 0 0 0 1845 0 0 0 0 11991 0 0 0 13690 0 0 0 0 0 0 0 1 11845 0 0 2015 0 0 0 0 0 13625 0 0 0 0 0 0 0 0 13886 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=0 11934 0 0 0 0 0 0 0 0 0 0 0 0 0 11991 0 0 0 11698 0 0 0 0 0 0 0 1 11845 0 0 0 0 0 0 0 0 11665 0 0 0 0 0 0 0 0 11787 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=1 1992 0 0 0 0 0 0 0 0 0 0 0 0 0 2015 0 0 0 1903 0 0 0 0 0 0 0 0 1845 0 0 0 0 0 0 0 0 2099 0 0 0 0 0 0 0 0 1960 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+K via=0 g=0 A=0 B=0 C=0 D=0
+K via=0 g=1 A=0 B=0 C=0 D=0
+K via=1 g=0 A=0 B=0 C=0 D=0
+K via=1 g=1 A=2015 B=0 C=0 D=9799
+K via=2 g=0 A=11991 B=0 C=0 D=58930
+K via=2 g=1 A=0 B=0 C=0 D=0
+K via=3 g=0 A=0 B=0 C=0 D=0
+K via=3 g=1 A=0 B=0 C=0 D=0
+CMP lo=5000004 hi=7500003 n=159748 corn_fail=0 v3usos=0 npar=79812 mism=0 ao_fora_de_c=0 cpu_s=7.45 wall_s=7.53
+SIDE ORIG pos=39947 neg=26395 zero=93406 zero_p1=13470 zero_p2=79936 p2nz=0 hasse=0 cm=0 sum_a=49986142 sum_abs=202853336 mu_num=20030.169847562458 ge_pos=26524 ge_neg=13133 lt_pos=13423 lt_neg=13262
+SIDE V2 pos=39947 neg=39865 zero=79936 zero_p1=0 zero_p2=79936 p2nz=0 hasse=0 cm=0 sum_a=-252912 sum_abs=253092390 mu_num=-105.23298508290654 ge_pos=26524 ge_neg=26603 lt_pos=13423 lt_neg=13262
+DISC t=0 pm=0 side=0 n=0
+DISC t=0 pm=0 side=1 n=0
+DISC t=0 pm=1 side=0 n=0
+DISC t=0 pm=1 side=1 n=0
+DISC t=1 pm=0 side=0 n=0
+DISC t=1 pm=0 side=1 n=13470
+DISC t=1 pm=1 side=0 n=0
+DISC t=1 pm=1 side=1 n=0
+DISC t=2 pm=0 side=0 n=0
+DISC t=2 pm=0 side=1 n=0
+DISC t=2 pm=1 side=0 n=0
+DISC t=2 pm=1 side=1 n=0
+DISC t=3 pm=0 side=0 n=0
+DISC t=3 pm=0 side=1 n=0
+DISC t=3 pm=1 side=0 n=0
+DISC t=3 pm=1 side=1 n=0
+MAT 13310 0 0 0 0 0 0 0 0 1743 0 0 0 0 11539 0 0 0 13214 0 0 0 0 0 0 0 0 11390 0 0 1931 0 0 0 0 0 13423 0 0 0 0 0 0 0 0 13262 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=0 11594 0 0 0 0 0 0 0 0 0 0 0 0 0 11539 0 0 0 11256 0 0 0 0 0 0 0 0 11390 0 0 0 0 0 0 0 0 11495 0 0 0 0 0 0 0 0 11328 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=1 1958 0 0 0 0 0 0 0 0 0 0 0 0 0 1931 0 0 0 1716 0 0 0 0 0 0 0 0 1743 0 0 0 0 0 0 0 0 1934 0 0 0 0 0 0 0 0 1928 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+K via=0 g=0 A=0 B=0 C=0 D=0
+K via=0 g=1 A=0 B=0 C=0 D=0
+K via=1 g=0 A=0 B=0 C=0 D=0
+K via=1 g=1 A=1931 B=0 C=0 D=9279
+K via=2 g=0 A=11539 B=0 C=0 D=57063
+K via=2 g=1 A=0 B=0 C=0 D=0
+K via=3 g=0 A=0 B=0 C=0 D=0
+K via=3 g=1 A=0 B=0 C=0 D=0
+CMP lo=7500004 hi=10000003 n=156318 corn_fail=0 v3usos=0 npar=78192 mism=0 ao_fora_de_c=0 cpu_s=7.47 wall_s=7.56
+SIDE ORIG pos=38975 neg=26038 zero=91305 zero_p1=13179 zero_p2=78126 p2nz=0 hasse=0 cm=0 sum_a=57850571 sum_abs=235402339 mu_num=19555.219873782706 ge_pos=26005 ge_neg=12822 lt_pos=12970 lt_neg=13216
+SIDE V2 pos=38975 neg=39217 zero=78126 zero_p1=0 zero_p2=78126 p2nz=0 hasse=0 cm=0 sum_a=-490698 sum_abs=293743608 mu_num=-189.3886897603457 ge_pos=26005 ge_neg=26001 lt_pos=12970 lt_neg=13216
+DISC t=0 pm=0 side=0 n=0
+DISC t=0 pm=0 side=1 n=0
+DISC t=0 pm=1 side=0 n=0
+DISC t=0 pm=1 side=1 n=0
+DISC t=1 pm=0 side=0 n=0
+DISC t=1 pm=0 side=1 n=13179
+DISC t=1 pm=1 side=0 n=0
+DISC t=1 pm=1 side=1 n=0
+DISC t=2 pm=0 side=0 n=0
+DISC t=2 pm=0 side=1 n=0
+DISC t=2 pm=1 side=0 n=0
+DISC t=2 pm=1 side=1 n=0
+DISC t=3 pm=0 side=0 n=0
+DISC t=3 pm=0 side=1 n=0
+DISC t=3 pm=1 side=0 n=0
+DISC t=3 pm=1 side=1 n=0
+MAT 12979 0 0 0 0 0 0 0 0 1727 0 0 0 0 11248 0 0 0 13026 0 0 0 0 0 0 0 0 11095 0 0 1931 0 0 0 0 0 12970 0 0 0 0 0 0 0 0 13216 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=0 11241 0 0 0 0 0 0 0 0 0 0 0 0 0 11248 0 0 0 11166 0 0 0 0 0 0 0 0 11095 0 0 0 0 0 0 0 0 11118 0 0 0 0 0 0 0 0 11308 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=1 1860 0 0 0 0 0 0 0 0 0 0 0 0 0 1931 0 0 0 1738 0 0 0 0 0 0 0 0 1727 0 0 0 0 0 0 0 0 1908 0 0 0 0 0 0 0 0 1852 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+K via=0 g=0 A=0 B=0 C=0 D=0
+K via=0 g=1 A=0 B=0 C=0 D=0
+K via=1 g=0 A=0 B=0 C=0 D=0
+K via=1 g=1 A=1931 B=0 C=0 D=9085
+K via=2 g=0 A=11248 B=0 C=0 D=55928
+K via=2 g=1 A=0 B=0 C=0 D=0
+K via=3 g=0 A=0 B=0 C=0 D=0
+K via=3 g=1 A=0 B=0 C=0 D=0
+CMP lo=12500004 hi=15000003 n=152000 corn_fail=0 v3usos=0 npar=75966 mism=0 ao_fora_de_c=0 cpu_s=7.66 wall_s=7.73
+SIDE ORIG pos=38044 neg=25095 zero=88861 zero_p1=12827 zero_p2=76034 p2nz=0 hasse=0 cm=0 sum_a=72512368 sum_abs=286487650 mu_num=19547.2207999407 ge_pos=25347 ge_neg=12295 lt_pos=12697 lt_neg=12800
+SIDE V2 pos=38044 neg=37922 zero=76034 zero_p1=0 zero_p2=76034 p2nz=0 hasse=0 cm=0 sum_a=1479386 sum_abs=357520632 mu_num=377.72194563810245 ge_pos=25347 ge_neg=25122 lt_pos=12697 lt_neg=12800
+DISC t=0 pm=0 side=0 n=0
+DISC t=0 pm=0 side=1 n=0
+DISC t=0 pm=1 side=0 n=0
+DISC t=0 pm=1 side=1 n=0
+DISC t=1 pm=0 side=0 n=0
+DISC t=1 pm=0 side=1 n=12827
+DISC t=1 pm=1 side=0 n=0
+DISC t=1 pm=1 side=1 n=0
+DISC t=2 pm=0 side=0 n=0
+DISC t=2 pm=0 side=1 n=0
+DISC t=2 pm=1 side=0 n=0
+DISC t=2 pm=1 side=1 n=0
+DISC t=3 pm=0 side=0 n=0
+DISC t=3 pm=0 side=1 n=0
+DISC t=3 pm=1 side=0 n=0
+DISC t=3 pm=1 side=1 n=0
+MAT 12711 0 0 0 0 0 0 0 0 1674 0 0 0 0 10964 0 0 0 12636 0 0 0 0 0 0 0 0 10621 0 0 1863 0 0 0 0 0 12697 0 0 0 0 0 0 0 0 12800 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=0 11044 0 0 0 0 0 0 0 0 0 0 0 0 0 10964 0 0 0 10775 0 0 0 0 0 0 0 0 10621 0 0 0 0 0 0 0 0 10832 0 0 0 0 0 0 0 0 10936 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=1 1861 0 0 0 0 0 0 0 0 0 0 0 0 0 1863 0 0 0 1667 0 0 0 0 0 0 0 0 1674 0 0 0 0 0 0 0 0 1864 0 0 0 0 0 0 0 0 1865 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+K via=0 g=0 A=0 B=0 C=0 D=0
+K via=0 g=1 A=0 B=0 C=0 D=0
+K via=1 g=0 A=0 B=0 C=0 D=0
+K via=1 g=1 A=1863 B=0 C=0 D=8931
+K via=2 g=0 A=10964 B=0 C=0 D=54208
+K via=2 g=1 A=0 B=0 C=0 D=0
+K via=3 g=0 A=0 B=0 C=0 D=0
+K via=3 g=1 A=0 B=0 C=0 D=0
+CMP lo=10000004 hi=12500003 n=154125 corn_fail=0 v3usos=0 npar=77039 mism=0 ao_fora_de_c=0 cpu_s=7.95 wall_s=8.04
+SIDE ORIG pos=38607 neg=25417 zero=90101 zero_p1=13015 zero_p2=77086 p2nz=0 hasse=0 cm=0 sum_a=66441953 sum_abs=263759081 mu_num=19812.181887174007 ge_pos=25817 ge_neg=12614 lt_pos=12790 lt_neg=12803
+SIDE V2 pos=38607 neg=38432 zero=77086 zero_p1=0 zero_p2=77086 p2nz=0 hasse=0 cm=0 sum_a=1198517 sum_abs=329002517 mu_num=347.67578109682614 ge_pos=25817 ge_neg=25629 lt_pos=12790 lt_neg=12803
+DISC t=0 pm=0 side=0 n=0
+DISC t=0 pm=0 side=1 n=0
+DISC t=0 pm=1 side=0 n=0
+DISC t=0 pm=1 side=1 n=0
+DISC t=1 pm=0 side=0 n=0
+DISC t=1 pm=0 side=1 n=13015
+DISC t=1 pm=1 side=0 n=0
+DISC t=1 pm=1 side=1 n=0
+DISC t=2 pm=0 side=0 n=0
+DISC t=2 pm=0 side=1 n=0
+DISC t=2 pm=1 side=0 n=0
+DISC t=2 pm=1 side=1 n=0
+DISC t=3 pm=0 side=0 n=0
+DISC t=3 pm=0 side=1 n=0
+DISC t=3 pm=1 side=0 n=0
+DISC t=3 pm=1 side=1 n=0
+MAT 12932 0 0 0 0 0 0 0 0 1729 0 0 0 0 11166 0 0 0 12885 0 0 0 0 0 0 0 0 10885 0 0 1849 0 0 0 0 0 12790 0 0 0 0 0 0 0 0 12803 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=0 11256 0 0 0 0 0 0 0 0 0 0 0 0 0 11166 0 0 0 11058 0 0 0 0 0 0 0 0 10885 0 0 0 0 0 0 0 0 10895 0 0 0 0 0 0 0 0 10983 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=1 1827 0 0 0 0 0 0 0 0 0 0 0 0 0 1849 0 0 0 1676 0 0 0 0 0 0 0 0 1729 0 0 0 0 0 0 0 0 1820 0 0 0 0 0 0 0 0 1895 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+K via=0 g=0 A=0 B=0 C=0 D=0
+K via=0 g=1 A=0 B=0 C=0 D=0
+K via=1 g=0 A=0 B=0 C=0 D=0
+K via=1 g=1 A=1849 B=0 C=0 D=8947
+K via=2 g=0 A=11166 B=0 C=0 D=55077
+K via=2 g=1 A=0 B=0 C=0 D=0
+K via=3 g=0 A=0 B=0 C=0 D=0
+K via=3 g=1 A=0 B=0 C=0 D=0
+CMP lo=15000004 hi=17500003 n=150685 corn_fail=0 v3usos=0 npar=75364 mism=0 ao_fora_de_c=0 cpu_s=7.86 wall_s=7.99
+SIDE ORIG pos=37629 neg=25113 zero=87943 zero_p1=12622 zero_p2=75321 p2nz=0 hasse=0 cm=0 sum_a=76667911 sum_abs=310946451 mu_num=19023.038475338577 ge_pos=25191 ge_neg=12427 lt_pos=12438 lt_neg=12686
+SIDE V2 pos=37629 neg=37735 zero=75321 zero_p1=0 zero_p2=75321 p2nz=0 hasse=0 cm=0 sum_a=389115 sum_abs=387225247 mu_num=96.12679011899408 ge_pos=25191 ge_neg=25049 lt_pos=12438 lt_neg=12686
+DISC t=0 pm=0 side=0 n=0
+DISC t=0 pm=0 side=1 n=0
+DISC t=0 pm=1 side=0 n=0
+DISC t=0 pm=1 side=1 n=0
+DISC t=1 pm=0 side=0 n=0
+DISC t=1 pm=0 side=1 n=12622
+DISC t=1 pm=1 side=0 n=0
+DISC t=1 pm=1 side=1 n=0
+DISC t=2 pm=0 side=0 n=0
+DISC t=2 pm=0 side=1 n=0
+DISC t=2 pm=1 side=0 n=0
+DISC t=2 pm=1 side=1 n=0
+DISC t=3 pm=0 side=0 n=0
+DISC t=3 pm=0 side=1 n=0
+DISC t=3 pm=1 side=0 n=0
+DISC t=3 pm=1 side=1 n=0
+MAT 12536 0 0 0 0 0 0 0 0 1650 0 0 0 0 10749 0 0 0 12655 0 0 0 0 0 0 0 0 10777 0 0 1873 0 0 0 0 0 12438 0 0 0 0 0 0 0 0 12686 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=0 10872 0 0 0 0 0 0 0 0 0 0 0 0 0 10749 0 0 0 10845 0 0 0 0 0 0 0 0 10777 0 0 0 0 0 0 0 0 10573 0 0 0 0 0 0 0 0 10827 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=1 1810 0 0 0 0 0 0 0 0 0 0 0 0 0 1873 0 0 0 1664 0 0 0 0 0 0 0 0 1650 0 0 0 0 0 0 0 0 1859 0 0 0 0 0 0 0 0 1865 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+K via=0 g=0 A=0 B=0 C=0 D=0
+K via=0 g=1 A=0 B=0 C=0 D=0
+K via=1 g=0 A=0 B=0 C=0 D=0
+K via=1 g=1 A=1873 B=0 C=0 D=8848
+K via=2 g=0 A=10749 B=0 C=0 D=53894
+K via=2 g=1 A=0 B=0 C=0 D=0
+K via=3 g=0 A=0 B=0 C=0 D=0
+K via=3 g=1 A=0 B=0 C=0 D=0
+CMP lo=17500004 hi=20000003 n=149219 corn_fail=0 v3usos=0 npar=74563 mism=0 ao_fora_de_c=0 cpu_s=7.83 wall_s=7.87
+SIDE ORIG pos=37262 neg=24628 zero=87329 zero_p1=12673 zero_p2=74656 p2nz=0 hasse=0 cm=0 sum_a=81525051 sum_abs=328546987 mu_num=18826.792583192699 ge_pos=24853 ge_neg=12180 lt_pos=12409 lt_neg=12448
+SIDE V2 pos=37262 neg=37301 zero=74656 zero_p1=0 zero_p2=74656 p2nz=0 hasse=0 cm=0 sum_a=-719966 sum_abs=410792004 mu_num=-168.87795178191013 ge_pos=24853 ge_neg=24854 lt_pos=12409 lt_neg=12447
+DISC t=0 pm=0 side=0 n=0
+DISC t=0 pm=0 side=1 n=0
+DISC t=0 pm=1 side=0 n=0
+DISC t=0 pm=1 side=1 n=0
+DISC t=1 pm=0 side=0 n=0
+DISC t=1 pm=0 side=1 n=12673
+DISC t=1 pm=1 side=0 n=0
+DISC t=1 pm=1 side=1 n=0
+DISC t=2 pm=0 side=0 n=0
+DISC t=2 pm=0 side=1 n=1
+DISC t=2 pm=1 side=0 n=0
+DISC t=2 pm=1 side=1 n=0
+DISC t=3 pm=0 side=0 n=0
+DISC t=3 pm=0 side=1 n=0
+DISC t=3 pm=1 side=0 n=0
+DISC t=3 pm=1 side=1 n=0
+MAT 12499 0 0 0 0 0 0 0 0 1637 0 0 0 1 10865 0 0 0 12354 0 0 0 0 0 0 0 0 10543 0 0 1808 0 0 0 0 0 12409 0 0 0 0 0 0 0 0 12447 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=0 10817 0 0 0 0 0 0 0 0 0 0 0 0 1 10865 0 0 0 10538 0 0 0 0 0 0 0 0 10543 0 0 0 0 0 0 0 0 10652 0 0 0 0 0 0 0 0 10647 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=1 1816 0 0 0 0 0 0 0 0 0 0 0 0 0 1808 0 0 0 1682 0 0 0 0 0 0 0 0 1637 0 0 0 0 0 0 0 0 1800 0 0 0 0 0 0 0 0 1757 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+K via=0 g=0 A=0 B=0 C=0 D=0
+K via=0 g=1 A=0 B=0 C=0 D=0
+K via=1 g=0 A=0 B=0 C=0 D=0
+K via=1 g=1 A=1808 B=0 C=0 D=8692
+K via=2 g=0 A=10865 B=0 C=1 D=53197
+K via=2 g=1 A=0 B=0 C=0 D=0
+K via=3 g=0 A=0 B=0 C=0 D=0
+K via=3 g=1 A=0 B=0 C=0 D=0
+LIST ty=E2 p=19399069 ao=-4078 av=-4723 sp=215 tp=4293 s=215 t=4293 via=2
+CMP lo=20000004 hi=22500003 n=148032 corn_fail=0 v3usos=0 npar=74018 mism=0 ao_fora_de_c=0 cpu_s=7.88 wall_s=7.99
+SIDE ORIG pos=36828 neg=24772 zero=86432 zero_p1=12418 zero_p2=74014 p2nz=0 hasse=0 cm=0 sum_a=83650065 sum_abs=348816081 mu_num=18150.038804068467 ge_pos=24594 ge_neg=12311 lt_pos=12234 lt_neg=12461
+SIDE V2 pos=36828 neg=37190 zero=74014 zero_p1=0 zero_p2=74014 p2nz=0 hasse=0 cm=0 sum_a=-2081614 sum_abs=434547760 mu_num=-452.41301964775545 ge_pos=24594 ge_neg=24729 lt_pos=12234 lt_neg=12461
+DISC t=0 pm=0 side=0 n=0
+DISC t=0 pm=0 side=1 n=0
+DISC t=0 pm=1 side=0 n=0
+DISC t=0 pm=1 side=1 n=0
+DISC t=1 pm=0 side=0 n=0
+DISC t=1 pm=0 side=1 n=12418
+DISC t=1 pm=1 side=0 n=0
+DISC t=1 pm=1 side=1 n=0
+DISC t=2 pm=0 side=0 n=0
+DISC t=2 pm=0 side=1 n=0
+DISC t=2 pm=1 side=0 n=0
+DISC t=2 pm=1 side=1 n=0
+DISC t=3 pm=0 side=0 n=0
+DISC t=3 pm=0 side=1 n=0
+DISC t=3 pm=1 side=0 n=0
+DISC t=3 pm=1 side=1 n=0
+MAT 12269 0 0 0 0 0 0 0 0 1642 0 0 0 0 10614 0 0 0 12325 0 0 0 0 0 0 0 0 10669 0 0 1804 0 0 0 0 0 12234 0 0 0 0 0 0 0 0 12461 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=0 10642 0 0 0 0 0 0 0 0 0 0 0 0 0 10614 0 0 0 10505 0 0 0 0 0 0 0 0 10669 0 0 0 0 0 0 0 0 10429 0 0 0 0 0 0 0 0 10638 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=1 1820 0 0 0 0 0 0 0 0 0 0 0 0 0 1804 0 0 0 1627 0 0 0 0 0 0 0 0 1642 0 0 0 0 0 0 0 0 1823 0 0 0 0 0 0 0 0 1805 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+K via=0 g=0 A=0 B=0 C=0 D=0
+K via=0 g=1 A=0 B=0 C=0 D=0
+K via=1 g=0 A=0 B=0 C=0 D=0
+K via=1 g=1 A=1804 B=0 C=0 D=8717
+K via=2 g=0 A=10614 B=0 C=0 D=52883
+K via=2 g=1 A=0 B=0 C=0 D=0
+K via=3 g=0 A=0 B=0 C=0 D=0
+K via=3 g=1 A=0 B=0 C=0 D=0
+CMP lo=25000004 hi=27500002 n=146277 corn_fail=0 v3usos=0 npar=73183 mism=0 ao_fora_de_c=0 cpu_s=7.77 wall_s=7.87
+SIDE ORIG pos=36621 neg=24267 zero=85389 zero_p1=12295 zero_p2=73094 p2nz=0 hasse=0 cm=0 sum_a=95072904 sum_abs=382174478 mu_num=18554.804121716548 ge_pos=24324 ge_neg=12003 lt_pos=12297 lt_neg=12264
+SIDE V2 pos=36621 neg=36562 zero=73094 zero_p1=0 zero_p2=73094 p2nz=0 hasse=0 cm=0 sum_a=796788 sum_abs=476450594 mu_num=153.23881471750437 ge_pos=24324 ge_neg=24298 lt_pos=12297 lt_neg=12264
+DISC t=0 pm=0 side=0 n=0
+DISC t=0 pm=0 side=1 n=0
+DISC t=0 pm=1 side=0 n=0
+DISC t=0 pm=1 side=1 n=0
+DISC t=1 pm=0 side=0 n=0
+DISC t=1 pm=0 side=1 n=12295
+DISC t=1 pm=1 side=0 n=0
+DISC t=1 pm=1 side=1 n=0
+DISC t=2 pm=0 side=0 n=0
+DISC t=2 pm=0 side=1 n=0
+DISC t=2 pm=1 side=0 n=0
+DISC t=2 pm=1 side=1 n=0
+DISC t=3 pm=0 side=0 n=0
+DISC t=3 pm=0 side=1 n=0
+DISC t=3 pm=1 side=0 n=0
+DISC t=3 pm=1 side=1 n=0
+MAT 12061 0 0 0 0 0 0 0 0 1615 0 0 0 0 10521 0 0 0 12263 0 0 0 0 0 0 0 0 10388 0 0 1774 0 0 0 0 0 12297 0 0 0 0 0 0 0 0 12264 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=0 10481 0 0 0 0 0 0 0 0 0 0 0 0 0 10521 0 0 0 10434 0 0 0 0 0 0 0 0 10388 0 0 0 0 0 0 0 0 10458 0 0 0 0 0 0 0 0 10497 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=1 1829 0 0 0 0 0 0 0 0 0 0 0 0 0 1774 0 0 0 1580 0 0 0 0 0 0 0 0 1615 0 0 0 0 0 0 0 0 1767 0 0 0 0 0 0 0 0 1839 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+K via=0 g=0 A=0 B=0 C=0 D=0
+K via=0 g=1 A=0 B=0 C=0 D=0
+K via=1 g=0 A=0 B=0 C=0 D=0
+K via=1 g=1 A=1774 B=0 C=0 D=8630
+K via=2 g=0 A=10521 B=0 C=0 D=52258
+K via=2 g=1 A=0 B=0 C=0 D=0
+K via=3 g=0 A=0 B=0 C=0 D=0
+K via=3 g=1 A=0 B=0 C=0 D=0
+CMP lo=22500004 hi=25000003 n=147287 corn_fail=0 v3usos=0 npar=73714 mism=0 ao_fora_de_c=0 cpu_s=8.25 wall_s=8.31
+SIDE ORIG pos=36952 neg=24323 zero=86012 zero_p1=12439 zero_p2=73573 p2nz=0 hasse=0 cm=0 sum_a=91744041 sum_abs=367394323 mu_num=18822.879542361454 ge_pos=24687 ge_neg=12131 lt_pos=12265 lt_neg=12192
+SIDE V2 pos=36952 neg=36762 zero=73573 zero_p1=0 zero_p2=73573 p2nz=0 hasse=0 cm=0 sum_a=1152187 sum_abs=457986177 mu_num=226.95977748065633 ge_pos=24687 ge_neg=24570 lt_pos=12265 lt_neg=12192
+DISC t=0 pm=0 side=0 n=0
+DISC t=0 pm=0 side=1 n=0
+DISC t=0 pm=1 side=0 n=0
+DISC t=0 pm=1 side=1 n=0
+DISC t=1 pm=0 side=0 n=0
+DISC t=1 pm=0 side=1 n=12439
+DISC t=1 pm=1 side=0 n=0
+DISC t=1 pm=1 side=1 n=0
+DISC t=2 pm=0 side=0 n=0
+DISC t=2 pm=0 side=1 n=0
+DISC t=2 pm=1 side=0 n=0
+DISC t=2 pm=1 side=1 n=0
+DISC t=3 pm=0 side=0 n=0
+DISC t=3 pm=0 side=1 n=0
+DISC t=3 pm=1 side=0 n=0
+DISC t=3 pm=1 side=1 n=0
+MAT 12317 0 0 0 0 0 0 0 0 1671 0 0 0 0 10651 0 0 0 12370 0 0 0 0 0 0 0 0 10460 0 0 1788 0 0 0 0 0 12265 0 0 0 0 0 0 0 0 12192 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=0 10687 0 0 0 0 0 0 0 0 0 0 0 0 0 10651 0 0 0 10597 0 0 0 0 0 0 0 0 10460 0 0 0 0 0 0 0 0 10472 0 0 0 0 0 0 0 0 10416 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=1 1773 0 0 0 0 0 0 0 0 0 0 0 0 0 1788 0 0 0 1630 0 0 0 0 0 0 0 0 1671 0 0 0 0 0 0 0 0 1776 0 0 0 0 0 0 0 0 1793 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+K via=0 g=0 A=0 B=0 C=0 D=0
+K via=0 g=1 A=0 B=0 C=0 D=0
+K via=1 g=0 A=0 B=0 C=0 D=0
+K via=1 g=1 A=1788 B=0 C=0 D=8643
+K via=2 g=0 A=10651 B=0 C=0 D=52632
+K via=2 g=1 A=0 B=0 C=0 D=0
+K via=3 g=0 A=0 B=0 C=0 D=0
+K via=3 g=1 A=0 B=0 C=0 D=0
+CMP lo=27500003 hi=30000002 n=145656 corn_fail=0 v3usos=0 npar=72699 mism=0 ao_fora_de_c=0 cpu_s=8.19 wall_s=8.29
+SIDE ORIG pos=36391 neg=24104 zero=85161 zero_p1=12204 zero_p2=72957 p2nz=0 hasse=0 cm=0 sum_a=97746614 sum_abs=395989774 mu_num=18232.987203003402 ge_pos=24135 ge_neg=11894 lt_pos=12256 lt_neg=12210
+SIDE V2 pos=36391 neg=36308 zero=72957 zero_p1=0 zero_p2=72957 p2nz=0 hasse=0 cm=0 sum_a=-239351 sum_abs=493975739 mu_num=-40.899517286002919 ge_pos=24135 ge_neg=24098 lt_pos=12256 lt_neg=12210
+DISC t=0 pm=0 side=0 n=0
+DISC t=0 pm=0 side=1 n=0
+DISC t=0 pm=1 side=0 n=0
+DISC t=0 pm=1 side=1 n=0
+DISC t=1 pm=0 side=0 n=0
+DISC t=1 pm=0 side=1 n=12204
+DISC t=1 pm=1 side=0 n=0
+DISC t=1 pm=1 side=1 n=0
+DISC t=2 pm=0 side=0 n=0
+DISC t=2 pm=0 side=1 n=0
+DISC t=2 pm=1 side=0 n=0
+DISC t=2 pm=1 side=1 n=0
+DISC t=3 pm=0 side=0 n=0
+DISC t=3 pm=0 side=1 n=0
+DISC t=3 pm=1 side=0 n=0
+DISC t=3 pm=1 side=1 n=0
+MAT 12199 0 0 0 0 0 0 0 0 1616 0 0 0 0 10426 0 0 0 11936 0 0 0 0 0 0 0 0 10278 0 0 1778 0 0 0 0 0 12256 0 0 0 0 0 0 0 0 12210 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=0 10575 0 0 0 0 0 0 0 0 0 0 0 0 0 10426 0 0 0 10215 0 0 0 0 0 0 0 0 10278 0 0 0 0 0 0 0 0 10506 0 0 0 0 0 0 0 0 10453 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=1 1721 0 0 0 0 0 0 0 0 0 0 0 0 0 1778 0 0 0 1624 0 0 0 0 0 0 0 0 1616 0 0 0 0 0 0 0 0 1757 0 0 0 0 0 0 0 0 1750 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+K via=0 g=0 A=0 B=0 C=0 D=0
+K via=0 g=1 A=0 B=0 C=0 D=0
+K via=1 g=0 A=0 B=0 C=0 D=0
+K via=1 g=1 A=1778 B=0 C=0 D=8468
+K via=2 g=0 A=10426 B=0 C=0 D=52027
+K via=2 g=1 A=0 B=0 C=0 D=0
+K via=3 g=0 A=0 B=0 C=0 D=0
+K via=3 g=1 A=0 B=0 C=0 D=0
+CMP lo=30000003 hi=32500002 n=144890 corn_fail=0 v3usos=0 npar=72308 mism=0 ao_fora_de_c=0 cpu_s=8.23 wall_s=8.27
+SIDE ORIG pos=36226 neg=23837 zero=84827 zero_p1=12245 zero_p2=72582 p2nz=0 hasse=0 cm=0 sum_a=104178972 sum_abs=412258938 mu_num=18637.025493213183 ge_pos=24140 ge_neg=11814 lt_pos=12086 lt_neg=12023
+SIDE V2 pos=36226 neg=36082 zero=72582 zero_p1=0 zero_p2=72582 p2nz=0 hasse=0 cm=0 sum_a=1616158 sum_abs=514821752 mu_num=289.37200247694199 ge_pos=24140 ge_neg=24059 lt_pos=12086 lt_neg=12023
+DISC t=0 pm=0 side=0 n=0
+DISC t=0 pm=0 side=1 n=0
+DISC t=0 pm=1 side=0 n=0
+DISC t=0 pm=1 side=1 n=0
+DISC t=1 pm=0 side=0 n=0
+DISC t=1 pm=0 side=1 n=12245
+DISC t=1 pm=1 side=0 n=0
+DISC t=1 pm=1 side=1 n=0
+DISC t=2 pm=0 side=0 n=0
+DISC t=2 pm=0 side=1 n=0
+DISC t=2 pm=1 side=0 n=0
+DISC t=2 pm=1 side=1 n=0
+DISC t=3 pm=0 side=0 n=0
+DISC t=3 pm=0 side=1 n=0
+DISC t=3 pm=1 side=0 n=0
+DISC t=3 pm=1 side=1 n=0
+MAT 11999 0 0 0 0 0 0 0 0 1628 0 0 0 0 10459 0 0 0 12141 0 0 0 0 0 0 0 0 10186 0 0 1786 0 0 0 0 0 12086 0 0 0 0 0 0 0 0 12023 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=0 10439 0 0 0 0 0 0 0 0 0 0 0 0 0 10459 0 0 0 10368 0 0 0 0 0 0 0 0 10186 0 0 0 0 0 0 0 0 10344 0 0 0 0 0 0 0 0 10258 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=1 1773 0 0 0 0 0 0 0 0 0 0 0 0 0 1786 0 0 0 1560 0 0 0 0 0 0 0 0 1628 0 0 0 0 0 0 0 0 1765 0 0 0 0 0 0 0 0 1742 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+K via=0 g=0 A=0 B=0 C=0 D=0
+K via=0 g=1 A=0 B=0 C=0 D=0
+K via=1 g=0 A=0 B=0 C=0 D=0
+K via=1 g=1 A=1786 B=0 C=0 D=8468
+K via=2 g=0 A=10459 B=0 C=0 D=51595
+K via=2 g=1 A=0 B=0 C=0 D=0
+K via=3 g=0 A=0 B=0 C=0 D=0
+K via=3 g=1 A=0 B=0 C=0 D=0
+CMP lo=32500003 hi=35000002 n=144025 corn_fail=0 v3usos=0 npar=72048 mism=0 ao_fora_de_c=0 cpu_s=7.84 wall_s=7.94
+SIDE ORIG pos=35992 neg=23894 zero=84139 zero_p1=12162 zero_p2=71977 p2nz=0 hasse=0 cm=0 sum_a=103933488 sum_abs=428073296 mu_num=17895.727703520148 ge_pos=23982 ge_neg=12033 lt_pos=12010 lt_neg=11861
+SIDE V2 pos=35992 neg=36056 zero=71977 zero_p1=0 zero_p2=71977 p2nz=0 hasse=0 cm=0 sum_a=-1633583 sum_abs=533640367 mu_num=-277.728996144218 ge_pos=23982 ge_neg=24195 lt_pos=12010 lt_neg=11861
+DISC t=0 pm=0 side=0 n=0
+DISC t=0 pm=0 side=1 n=0
+DISC t=0 pm=1 side=0 n=0
+DISC t=0 pm=1 side=1 n=0
+DISC t=1 pm=0 side=0 n=0
+DISC t=1 pm=0 side=1 n=12162
+DISC t=1 pm=1 side=0 n=0
+DISC t=1 pm=1 side=1 n=0
+DISC t=2 pm=0 side=0 n=0
+DISC t=2 pm=0 side=1 n=0
+DISC t=2 pm=1 side=0 n=0
+DISC t=2 pm=1 side=1 n=0
+DISC t=3 pm=0 side=0 n=0
+DISC t=3 pm=0 side=1 n=0
+DISC t=3 pm=1 side=0 n=0
+DISC t=3 pm=1 side=1 n=0
+MAT 12016 0 0 0 0 0 0 0 0 1643 0 0 0 0 10471 0 0 0 11966 0 0 0 0 0 0 0 0 10390 0 0 1691 0 0 0 0 0 12010 0 0 0 0 0 0 0 0 11861 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=0 10440 0 0 0 0 0 0 0 0 0 0 0 0 0 10471 0 0 0 10192 0 0 0 0 0 0 0 0 10390 0 0 0 0 0 0 0 0 10246 0 0 0 0 0 0 0 0 10108 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=1 1774 0 0 0 0 0 0 0 0 0 0 0 0 0 1691 0 0 0 1576 0 0 0 0 0 0 0 0 1643 0 0 0 0 0 0 0 0 1753 0 0 0 0 0 0 0 0 1764 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+K via=0 g=0 A=0 B=0 C=0 D=0
+K via=0 g=1 A=0 B=0 C=0 D=0
+K via=1 g=0 A=0 B=0 C=0 D=0
+K via=1 g=1 A=1691 B=0 C=0 D=8510
+K via=2 g=0 A=10471 B=0 C=0 D=51376
+K via=2 g=1 A=0 B=0 C=0 D=0
+K via=3 g=0 A=0 B=0 C=0 D=0
+K via=3 g=1 A=0 B=0 C=0 D=0
+CMP lo=35000003 hi=37500002 n=143575 corn_fail=0 v3usos=0 npar=71877 mism=0 ao_fora_de_c=0 cpu_s=7.89 wall_s=7.95
+SIDE ORIG pos=36103 neg=23696 zero=83776 zero_p1=12078 zero_p2=71698 p2nz=0 hasse=0 cm=0 sum_a=113242816 sum_abs=441313618 mu_num=18811.630857779364 ge_pos=24130 ge_neg=11571 lt_pos=11973 lt_neg=12125
+SIDE V2 pos=36103 neg=35774 zero=71698 zero_p1=0 zero_p2=71698 p2nz=0 hasse=0 cm=0 sum_a=4303087 sum_abs=550253347 mu_num=716.99343695191556 ge_pos=24130 ge_neg=23649 lt_pos=11973 lt_neg=12125
+DISC t=0 pm=0 side=0 n=0
+DISC t=0 pm=0 side=1 n=0
+DISC t=0 pm=1 side=0 n=0
+DISC t=0 pm=1 side=1 n=0
+DISC t=1 pm=0 side=0 n=0
+DISC t=1 pm=0 side=1 n=12078
+DISC t=1 pm=1 side=0 n=0
+DISC t=1 pm=1 side=1 n=0
+DISC t=2 pm=0 side=0 n=0
+DISC t=2 pm=0 side=1 n=0
+DISC t=2 pm=1 side=0 n=0
+DISC t=2 pm=1 side=1 n=0
+DISC t=3 pm=0 side=0 n=0
+DISC t=3 pm=0 side=1 n=0
+DISC t=3 pm=1 side=0 n=0
+DISC t=3 pm=1 side=1 n=0
+MAT 12074 0 0 0 0 0 0 0 0 1510 0 0 0 0 10322 0 0 0 12056 0 0 0 0 0 0 0 0 10061 0 0 1756 0 0 0 0 0 11973 0 0 0 0 0 0 0 0 12125 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=0 10419 0 0 0 0 0 0 0 0 0 0 0 0 0 10322 0 0 0 10277 0 0 0 0 0 0 0 0 10061 0 0 0 0 0 0 0 0 10218 0 0 0 0 0 0 0 0 10376 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=1 1779 0 0 0 0 0 0 0 0 0 0 0 0 0 1756 0 0 0 1655 0 0 0 0 0 0 0 0 1510 0 0 0 0 0 0 0 0 1749 0 0 0 0 0 0 0 0 1755 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+K via=0 g=0 A=0 B=0 C=0 D=0
+K via=0 g=1 A=0 B=0 C=0 D=0
+K via=1 g=0 A=0 B=0 C=0 D=0
+K via=1 g=1 A=1756 B=0 C=0 D=8448
+K via=2 g=0 A=10322 B=0 C=0 D=51351
+K via=2 g=1 A=0 B=0 C=0 D=0
+K via=3 g=0 A=0 B=0 C=0 D=0
+K via=3 g=1 A=0 B=0 C=0 D=0
+CMP lo=37500003 hi=40000002 n=143304 corn_fail=0 v3usos=0 npar=71622 mism=0 ao_fora_de_c=0 cpu_s=7.98 wall_s=8.09
+SIDE ORIG pos=35952 neg=23663 zero=83689 zero_p1=12007 zero_p2=71682 p2nz=0 hasse=0 cm=0 sum_a=113689140 sum_abs=456250274 mu_num=18268.293353287714 ge_pos=23971 ge_neg=11795 lt_pos=11981 lt_neg=11868
+SIDE V2 pos=35952 neg=35670 zero=71682 zero_p1=0 zero_p2=71682 p2nz=0 hasse=0 cm=0 sum_a=1408294 sum_abs=568531120 mu_num=228.83961212152249 ge_pos=23971 ge_neg=23802 lt_pos=11981 lt_neg=11868
+DISC t=0 pm=0 side=0 n=0
+DISC t=0 pm=0 side=1 n=0
+DISC t=0 pm=1 side=0 n=0
+DISC t=0 pm=1 side=1 n=0
+DISC t=1 pm=0 side=0 n=0
+DISC t=1 pm=0 side=1 n=12007
+DISC t=1 pm=1 side=0 n=0
+DISC t=1 pm=1 side=1 n=0
+DISC t=2 pm=0 side=0 n=0
+DISC t=2 pm=0 side=1 n=0
+DISC t=2 pm=1 side=0 n=0
+DISC t=2 pm=1 side=1 n=0
+DISC t=3 pm=0 side=0 n=0
+DISC t=3 pm=0 side=1 n=0
+DISC t=3 pm=1 side=0 n=0
+DISC t=3 pm=1 side=1 n=0
+MAT 12013 0 0 0 0 0 0 0 0 1549 0 0 0 0 10206 0 0 0 11958 0 0 0 0 0 0 0 0 10246 0 0 1801 0 0 0 0 0 11981 0 0 0 0 0 0 0 0 11868 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=0 10450 0 0 0 0 0 0 0 0 0 0 0 0 0 10206 0 0 0 10183 0 0 0 0 0 0 0 0 10246 0 0 0 0 0 0 0 0 10222 0 0 0 0 0 0 0 0 10161 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=1 1775 0 0 0 0 0 0 0 0 0 0 0 0 0 1801 0 0 0 1563 0 0 0 0 0 0 0 0 1549 0 0 0 0 0 0 0 0 1707 0 0 0 0 0 0 0 0 1759 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+K via=0 g=0 A=0 B=0 C=0 D=0
+K via=0 g=1 A=0 B=0 C=0 D=0
+K via=1 g=0 A=0 B=0 C=0 D=0
+K via=1 g=1 A=1801 B=0 C=0 D=8353
+K via=2 g=0 A=10206 B=0 C=0 D=51262
+K via=2 g=1 A=0 B=0 C=0 D=0
+K via=3 g=0 A=0 B=0 C=0 D=0
+K via=3 g=1 A=0 B=0 C=0 D=0
+CMP lo=40000003 hi=42500002 n=142546 corn_fail=0 v3usos=0 npar=71264 mism=0 ao_fora_de_c=0 cpu_s=7.98 wall_s=8.12
+SIDE ORIG pos=35698 neg=23479 zero=83369 zero_p1=12087 zero_p2=71282 p2nz=0 hasse=0 cm=0 sum_a=115907929 sum_abs=467559907 mu_num=18049.213880224717 ge_pos=23772 ge_neg=11741 lt_pos=11926 lt_neg=11738
+SIDE V2 pos=35698 neg=35566 zero=71282 zero_p1=0 zero_p2=71282 p2nz=0 hasse=0 cm=0 sum_a=-104482 sum_abs=583572318 mu_num=-15.141163518279818 ge_pos=23772 ge_neg=23828 lt_pos=11926 lt_neg=11738
+DISC t=0 pm=0 side=0 n=0
+DISC t=0 pm=0 side=1 n=0
+DISC t=0 pm=1 side=0 n=0
+DISC t=0 pm=1 side=1 n=0
+DISC t=1 pm=0 side=0 n=0
+DISC t=1 pm=0 side=1 n=12087
+DISC t=1 pm=1 side=0 n=0
+DISC t=1 pm=1 side=1 n=0
+DISC t=2 pm=0 side=0 n=0
+DISC t=2 pm=0 side=1 n=0
+DISC t=2 pm=1 side=0 n=0
+DISC t=2 pm=1 side=1 n=0
+DISC t=3 pm=0 side=0 n=0
+DISC t=3 pm=0 side=1 n=0
+DISC t=3 pm=1 side=0 n=0
+DISC t=3 pm=1 side=1 n=0
+MAT 11889 0 0 0 0 0 0 0 0 1550 0 0 0 0 10357 0 0 0 11883 0 0 0 0 0 0 0 0 10191 0 0 1730 0 0 0 0 0 11926 0 0 0 0 0 0 0 0 11738 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=0 10315 0 0 0 0 0 0 0 0 0 0 0 0 0 10357 0 0 0 10158 0 0 0 0 0 0 0 0 10191 0 0 0 0 0 0 0 0 10153 0 0 0 0 0 0 0 0 10027 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=1 1725 0 0 0 0 0 0 0 0 0 0 0 0 0 1730 0 0 0 1574 0 0 0 0 0 0 0 0 1550 0 0 0 0 0 0 0 0 1711 0 0 0 0 0 0 0 0 1773 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+K via=0 g=0 A=0 B=0 C=0 D=0
+K via=0 g=1 A=0 B=0 C=0 D=0
+K via=1 g=0 A=0 B=0 C=0 D=0
+K via=1 g=1 A=1730 B=0 C=0 D=8333
+K via=2 g=0 A=10357 B=0 C=0 D=50844
+K via=2 g=1 A=0 B=0 C=0 D=0
+K via=3 g=0 A=0 B=0 C=0 D=0
+K via=3 g=1 A=0 B=0 C=0 D=0
+CMP lo=42500003 hi=45000002 n=141960 corn_fail=0 v3usos=0 npar=70955 mism=0 ao_fora_de_c=0 cpu_s=7.94 wall_s=8.01
+SIDE ORIG pos=35360 neg=23390 zero=83210 zero_p1=12205 zero_p2=71005 p2nz=0 hasse=0 cm=0 sum_a=118730464 sum_abs=477294474 mu_num=17949.086633068484 ge_pos=23624 ge_neg=11595 lt_pos=11736 lt_neg=11795
+SIDE V2 pos=35360 neg=35595 zero=71005 zero_p1=0 zero_p2=71005 p2nz=0 hasse=0 cm=0 sum_a=-2127752 sum_abs=598152690 mu_num=-321.17896847470388 ge_pos=23624 ge_neg=23800 lt_pos=11736 lt_neg=11795
+DISC t=0 pm=0 side=0 n=0
+DISC t=0 pm=0 side=1 n=0
+DISC t=0 pm=1 side=0 n=0
+DISC t=0 pm=1 side=1 n=0
+DISC t=1 pm=0 side=0 n=0
+DISC t=1 pm=0 side=1 n=12205
+DISC t=1 pm=1 side=0 n=0
+DISC t=1 pm=1 side=1 n=0
+DISC t=2 pm=0 side=0 n=0
+DISC t=2 pm=0 side=1 n=0
+DISC t=2 pm=1 side=0 n=0
+DISC t=2 pm=1 side=1 n=0
+DISC t=3 pm=0 side=0 n=0
+DISC t=3 pm=0 side=1 n=0
+DISC t=3 pm=1 side=0 n=0
+DISC t=3 pm=1 side=1 n=0
+MAT 11808 0 0 0 0 0 0 0 0 1550 0 0 0 0 10466 0 0 0 11816 0 0 0 0 0 0 0 0 10045 0 0 1739 0 0 0 0 0 11736 0 0 0 0 0 0 0 0 11795 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=0 10204 0 0 0 0 0 0 0 0 0 0 0 0 0 10466 0 0 0 10132 0 0 0 0 0 0 0 0 10045 0 0 0 0 0 0 0 0 9977 0 0 0 0 0 0 0 0 10064 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=1 1684 0 0 0 0 0 0 0 0 0 0 0 0 0 1739 0 0 0 1604 0 0 0 0 0 0 0 0 1550 0 0 0 0 0 0 0 0 1731 0 0 0 0 0 0 0 0 1759 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+K via=0 g=0 A=0 B=0 C=0 D=0
+K via=0 g=1 A=0 B=0 C=0 D=0
+K via=1 g=0 A=0 B=0 C=0 D=0
+K via=1 g=1 A=1739 B=0 C=0 D=8328
+K via=2 g=0 A=10466 B=0 C=0 D=50422
+K via=2 g=1 A=0 B=0 C=0 D=0
+K via=3 g=0 A=0 B=0 C=0 D=0
+K via=3 g=1 A=0 B=0 C=0 D=0
+CMP lo=45000003 hi=47500002 n=141804 corn_fail=0 v3usos=0 npar=71008 mism=0 ao_fora_de_c=0 cpu_s=8.11 wall_s=8.22
+SIDE ORIG pos=35551 neg=23483 zero=82770 zero_p1=11974 zero_p2=70796 p2nz=0 hasse=0 cm=0 sum_a=123677497 sum_abs=492707255 mu_num=18184.260756199063 ge_pos=23738 ge_neg=11531 lt_pos=11813 lt_neg=11952
+SIDE V2 pos=35551 neg=35457 zero=70796 zero_p1=0 zero_p2=70796 p2nz=0 hasse=0 cm=0 sum_a=1695849 sum_abs=614688903 mu_num=246.9047788146419 ge_pos=23738 ge_neg=23505 lt_pos=11813 lt_neg=11952
+DISC t=0 pm=0 side=0 n=0
+DISC t=0 pm=0 side=1 n=0
+DISC t=0 pm=1 side=0 n=0
+DISC t=0 pm=1 side=1 n=0
+DISC t=1 pm=0 side=0 n=0
+DISC t=1 pm=0 side=1 n=11974
+DISC t=1 pm=1 side=0 n=0
+DISC t=1 pm=1 side=1 n=0
+DISC t=2 pm=0 side=0 n=0
+DISC t=2 pm=0 side=1 n=0
+DISC t=2 pm=1 side=0 n=0
+DISC t=2 pm=1 side=1 n=0
+DISC t=3 pm=0 side=0 n=0
+DISC t=3 pm=0 side=1 n=0
+DISC t=3 pm=1 side=0 n=0
+DISC t=3 pm=1 side=1 n=0
+MAT 11914 0 0 0 0 0 0 0 0 1496 0 0 0 0 10235 0 0 0 11824 0 0 0 0 0 0 0 0 10035 0 0 1739 0 0 0 0 0 11813 0 0 0 0 0 0 0 0 11952 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=0 10317 0 0 0 0 0 0 0 0 0 0 0 0 0 10235 0 0 0 10112 0 0 0 0 0 0 0 0 10035 0 0 0 0 0 0 0 0 10082 0 0 0 0 0 0 0 0 10240 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=1 1712 0 0 0 0 0 0 0 0 0 0 0 0 0 1739 0 0 0 1597 0 0 0 0 0 0 0 0 1496 0 0 0 0 0 0 0 0 1712 0 0 0 0 0 0 0 0 1731 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+K via=0 g=0 A=0 B=0 C=0 D=0
+K via=0 g=1 A=0 B=0 C=0 D=0
+K via=1 g=0 A=0 B=0 C=0 D=0
+K via=1 g=1 A=1739 B=0 C=0 D=8248
+K via=2 g=0 A=10235 B=0 C=0 D=50786
+K via=2 g=1 A=0 B=0 C=0 D=0
+K via=3 g=0 A=0 B=0 C=0 D=0
+K via=3 g=1 A=0 B=0 C=0 D=0
+CMP lo=50000003 hi=52500001 n=140793 corn_fail=0 v3usos=0 npar=70438 mism=0 ao_fora_de_c=0 cpu_s=7.94 wall_s=8.02
+SIDE ORIG pos=35294 neg=23329 zero=82170 zero_p1=11815 zero_p2=70355 p2nz=0 hasse=0 cm=0 sum_a=129199233 sum_abs=515429747 mu_num=18045.554657970526 ge_pos=23606 ge_neg=11515 lt_pos=11688 lt_neg=11814
+SIDE V2 pos=35294 neg=35144 zero=70355 zero_p1=0 zero_p2=70355 p2nz=0 hasse=0 cm=0 sum_a=2437653 sum_abs=642191327 mu_num=337.76366052396924 ge_pos=23606 ge_neg=23330 lt_pos=11688 lt_neg=11814
+DISC t=0 pm=0 side=0 n=0
+DISC t=0 pm=0 side=1 n=0
+DISC t=0 pm=1 side=0 n=0
+DISC t=0 pm=1 side=1 n=0
+DISC t=1 pm=0 side=0 n=0
+DISC t=1 pm=0 side=1 n=11815
+DISC t=1 pm=1 side=0 n=0
+DISC t=1 pm=1 side=1 n=0
+DISC t=2 pm=0 side=0 n=0
+DISC t=2 pm=0 side=1 n=0
+DISC t=2 pm=1 side=0 n=0
+DISC t=2 pm=1 side=1 n=0
+DISC t=3 pm=0 side=0 n=0
+DISC t=3 pm=0 side=1 n=0
+DISC t=3 pm=1 side=0 n=0
+DISC t=3 pm=1 side=1 n=0
+MAT 11800 0 0 0 0 0 0 0 0 1511 0 0 0 0 10068 0 0 0 11806 0 0 0 0 0 0 0 0 10004 0 0 1747 0 0 0 0 0 11688 0 0 0 0 0 0 0 0 11814 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=0 10198 0 0 0 0 0 0 0 0 0 0 0 0 0 10068 0 0 0 10103 0 0 0 0 0 0 0 0 10004 0 0 0 0 0 0 0 0 10016 0 0 0 0 0 0 0 0 10058 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=1 1703 0 0 0 0 0 0 0 0 0 0 0 0 0 1747 0 0 0 1602 0 0 0 0 0 0 0 0 1511 0 0 0 0 0 0 0 0 1756 0 0 0 0 0 0 0 0 1672 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+K via=0 g=0 A=0 B=0 C=0 D=0
+K via=0 g=1 A=0 B=0 C=0 D=0
+K via=1 g=0 A=0 B=0 C=0 D=0
+K via=1 g=1 A=1747 B=0 C=0 D=8244
+K via=2 g=0 A=10068 B=0 C=0 D=50379
+K via=2 g=1 A=0 B=0 C=0 D=0
+K via=3 g=0 A=0 B=0 C=0 D=0
+K via=3 g=1 A=0 B=0 C=0 D=0
+CMP lo=47500003 hi=50000002 n=141170 corn_fail=0 v3usos=0 npar=70658 mism=0 ao_fora_de_c=0 cpu_s=8.52 wall_s=8.56
+SIDE ORIG pos=35256 neg=23540 zero=82374 zero_p1=11862 zero_p2=70512 p2nz=0 hasse=0 cm=0 sum_a=123544282 sum_abs=503845690 mu_num=17692.780534589889 ge_pos=23475 ge_neg=11674 lt_pos=11781 lt_neg=11866
+SIDE V2 pos=35256 neg=35402 zero=70512 zero_p1=0 zero_p2=70512 p2nz=0 hasse=0 cm=0 sum_a=-387555 sum_abs=627777527 mu_num=-57.714331376753719 ge_pos=23475 ge_neg=23536 lt_pos=11781 lt_neg=11866
+DISC t=0 pm=0 side=0 n=0
+DISC t=0 pm=0 side=1 n=0
+DISC t=0 pm=1 side=0 n=0
+DISC t=0 pm=1 side=1 n=0
+DISC t=1 pm=0 side=0 n=0
+DISC t=1 pm=0 side=1 n=11862
+DISC t=1 pm=1 side=0 n=0
+DISC t=1 pm=1 side=1 n=0
+DISC t=2 pm=0 side=0 n=0
+DISC t=2 pm=0 side=1 n=0
+DISC t=2 pm=1 side=0 n=0
+DISC t=2 pm=1 side=1 n=0
+DISC t=3 pm=0 side=0 n=0
+DISC t=3 pm=0 side=1 n=0
+DISC t=3 pm=1 side=0 n=0
+DISC t=3 pm=1 side=1 n=0
+MAT 11770 0 0 0 0 0 0 0 0 1552 0 0 0 0 10170 0 0 0 11705 0 0 0 0 0 0 0 0 10122 0 0 1692 0 0 0 0 0 11781 0 0 0 0 0 0 0 0 11866 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=0 10216 0 0 0 0 0 0 0 0 0 0 0 0 0 10170 0 0 0 9977 0 0 0 0 0 0 0 0 10122 0 0 0 0 0 0 0 0 10065 0 0 0 0 0 0 0 0 10159 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=1 1728 0 0 0 0 0 0 0 0 0 0 0 0 0 1692 0 0 0 1554 0 0 0 0 0 0 0 0 1552 0 0 0 0 0 0 0 0 1707 0 0 0 0 0 0 0 0 1716 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+K via=0 g=0 A=0 B=0 C=0 D=0
+K via=0 g=1 A=0 B=0 C=0 D=0
+K via=1 g=0 A=0 B=0 C=0 D=0
+K via=1 g=1 A=1692 B=0 C=0 D=8257
+K via=2 g=0 A=10170 B=0 C=0 D=50539
+K via=2 g=1 A=0 B=0 C=0 D=0
+K via=3 g=0 A=0 B=0 C=0 D=0
+K via=3 g=1 A=0 B=0 C=0 D=0
+CMP lo=52500002 hi=55000001 n=140273 corn_fail=0 v3usos=0 npar=69952 mism=0 ao_fora_de_c=0 cpu_s=8.05 wall_s=8.15
+SIDE ORIG pos=34973 neg=23033 zero=82267 zero_p1=11946 zero_p2=70321 p2nz=0 hasse=0 cm=0 sum_a=130465360 sum_abs=521256322 mu_num=17795.172804029666 ge_pos=23319 ge_neg=11402 lt_pos=11654 lt_neg=11631
+SIDE V2 pos=34973 neg=34979 zero=70321 zero_p1=0 zero_p2=70321 p2nz=0 hasse=0 cm=0 sum_a=-587666 sum_abs=652309348 mu_num=-80.345623532808418 ge_pos=23319 ge_neg=23348 lt_pos=11654 lt_neg=11631
+DISC t=0 pm=0 side=0 n=0
+DISC t=0 pm=0 side=1 n=0
+DISC t=0 pm=1 side=0 n=0
+DISC t=0 pm=1 side=1 n=0
+DISC t=1 pm=0 side=0 n=0
+DISC t=1 pm=0 side=1 n=11946
+DISC t=1 pm=1 side=0 n=0
+DISC t=1 pm=1 side=1 n=0
+DISC t=2 pm=0 side=0 n=0
+DISC t=2 pm=0 side=1 n=0
+DISC t=2 pm=1 side=0 n=0
+DISC t=2 pm=1 side=1 n=0
+DISC t=3 pm=0 side=0 n=0
+DISC t=3 pm=0 side=1 n=0
+DISC t=3 pm=1 side=0 n=0
+DISC t=3 pm=1 side=1 n=0
+MAT 11773 0 0 0 0 0 0 0 0 1525 0 0 0 0 10235 0 0 0 11546 0 0 0 0 0 0 0 0 9877 0 0 1711 0 0 0 0 0 11654 0 0 0 0 0 0 0 0 11631 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=0 10171 0 0 0 0 0 0 0 0 0 0 0 0 0 10235 0 0 0 9885 0 0 0 0 0 0 0 0 9877 0 0 0 0 0 0 0 0 9933 0 0 0 0 0 0 0 0 9918 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=1 1661 0 0 0 0 0 0 0 0 0 0 0 0 0 1711 0 0 0 1602 0 0 0 0 0 0 0 0 1525 0 0 0 0 0 0 0 0 1713 0 0 0 0 0 0 0 0 1721 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+K via=0 g=0 A=0 B=0 C=0 D=0
+K via=0 g=1 A=0 B=0 C=0 D=0
+K via=1 g=0 A=0 B=0 C=0 D=0
+K via=1 g=1 A=1711 B=0 C=0 D=8222
+K via=2 g=0 A=10235 B=0 C=0 D=49784
+K via=2 g=1 A=0 B=0 C=0 D=0
+K via=3 g=0 A=0 B=0 C=0 D=0
+K via=3 g=1 A=0 B=0 C=0 D=0
+CMP lo=55000002 hi=57500001 n=140275 corn_fail=0 v3usos=0 npar=70072 mism=0 ao_fora_de_c=0 cpu_s=8.20 wall_s=8.27
+SIDE ORIG pos=34996 neg=23166 zero=82113 zero_p1=11910 zero_p2=70203 p2nz=0 hasse=0 cm=0 sum_a=132923597 sum_abs=534398369 mu_num=17723.321168722501 ge_pos=23196 ge_neg=11432 lt_pos=11800 lt_neg=11734
+SIDE V2 pos=34996 neg=35076 zero=70203 zero_p1=0 zero_p2=70203 p2nz=0 hasse=0 cm=0 sum_a=-397581 sum_abs=667719547 mu_num=-52.759611338815226 ge_pos=23196 ge_neg=23342 lt_pos=11800 lt_neg=11734
+DISC t=0 pm=0 side=0 n=0
+DISC t=0 pm=0 side=1 n=0
+DISC t=0 pm=1 side=0 n=0
+DISC t=0 pm=1 side=1 n=0
+DISC t=1 pm=0 side=0 n=0
+DISC t=1 pm=0 side=1 n=11910
+DISC t=1 pm=1 side=0 n=0
+DISC t=1 pm=1 side=1 n=0
+DISC t=2 pm=0 side=0 n=0
+DISC t=2 pm=0 side=1 n=0
+DISC t=2 pm=1 side=0 n=0
+DISC t=2 pm=1 side=1 n=0
+DISC t=3 pm=0 side=0 n=0
+DISC t=3 pm=0 side=1 n=0
+DISC t=3 pm=1 side=0 n=0
+DISC t=3 pm=1 side=1 n=0
+MAT 11472 0 0 0 0 0 0 0 0 1571 0 0 0 0 10250 0 0 0 11724 0 0 0 0 0 0 0 0 9861 0 0 1660 0 0 0 0 0 11800 0 0 0 0 0 0 0 0 11734 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=0 9910 0 0 0 0 0 0 0 0 0 0 0 0 0 10250 0 0 0 10027 0 0 0 0 0 0 0 0 9861 0 0 0 0 0 0 0 0 10094 0 0 0 0 0 0 0 0 10021 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=1 1697 0 0 0 0 0 0 0 0 0 0 0 0 0 1660 0 0 0 1562 0 0 0 0 0 0 0 0 1571 0 0 0 0 0 0 0 0 1713 0 0 0 0 0 0 0 0 1706 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+K via=0 g=0 A=0 B=0 C=0 D=0
+K via=0 g=1 A=0 B=0 C=0 D=0
+K via=1 g=0 A=0 B=0 C=0 D=0
+K via=1 g=1 A=1660 B=0 C=0 D=8249
+K via=2 g=0 A=10250 B=0 C=0 D=49913
+K via=2 g=1 A=0 B=0 C=0 D=0
+K via=3 g=0 A=0 B=0 C=0 D=0
+K via=3 g=1 A=0 B=0 C=0 D=0
+CMP lo=57500002 hi=60000001 n=139640 corn_fail=0 v3usos=0 npar=69933 mism=0 ao_fora_de_c=0 cpu_s=8.55 wall_s=8.57
+SIDE ORIG pos=35045 neg=23087 zero=81508 zero_p1=11801 zero_p2=69707 p2nz=0 hasse=0 cm=0 sum_a=136753960 sum_abs=548591882 mu_num=17842.969048929815 ge_pos=23469 ge_neg=11545 lt_pos=11576 lt_neg=11542
+SIDE V2 pos=35045 neg=34888 zero=69707 zero_p1=0 zero_p2=69707 p2nz=0 hasse=0 cm=0 sum_a=1433951 sum_abs=683911891 mu_num=187.80844651113932 ge_pos=23469 ge_neg=23346 lt_pos=11576 lt_neg=11542
+DISC t=0 pm=0 side=0 n=0
+DISC t=0 pm=0 side=1 n=0
+DISC t=0 pm=1 side=0 n=0
+DISC t=0 pm=1 side=1 n=0
+DISC t=1 pm=0 side=0 n=0
+DISC t=1 pm=0 side=1 n=11801
+DISC t=1 pm=1 side=0 n=0
+DISC t=1 pm=1 side=1 n=0
+DISC t=2 pm=0 side=0 n=0
+DISC t=2 pm=0 side=1 n=0
+DISC t=2 pm=1 side=0 n=0
+DISC t=2 pm=1 side=1 n=0
+DISC t=3 pm=0 side=0 n=0
+DISC t=3 pm=0 side=1 n=0
+DISC t=3 pm=1 side=0 n=0
+DISC t=3 pm=1 side=1 n=0
+MAT 11863 0 0 0 0 0 0 0 0 1609 0 0 0 0 10063 0 0 0 11606 0 0 0 0 0 0 0 0 9936 0 0 1738 0 0 0 0 0 11576 0 0 0 0 0 0 0 0 11542 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=0 10323 0 0 0 0 0 0 0 0 0 0 0 0 0 10063 0 0 0 9904 0 0 0 0 0 0 0 0 9936 0 0 0 0 0 0 0 0 9873 0 0 0 0 0 0 0 0 9881 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=1 1702 0 0 0 0 0 0 0 0 0 0 0 0 0 1738 0 0 0 1540 0 0 0 0 0 0 0 0 1609 0 0 0 0 0 0 0 0 1661 0 0 0 0 0 0 0 0 1703 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+K via=0 g=0 A=0 B=0 C=0 D=0
+K via=0 g=1 A=0 B=0 C=0 D=0
+K via=1 g=0 A=0 B=0 C=0 D=0
+K via=1 g=1 A=1738 B=0 C=0 D=8215
+K via=2 g=0 A=10063 B=0 C=0 D=49917
+K via=2 g=1 A=0 B=0 C=0 D=0
+K via=3 g=0 A=0 B=0 C=0 D=0
+K via=3 g=1 A=0 B=0 C=0 D=0
+CMP lo=60000002 hi=62500001 n=139373 corn_fail=0 v3usos=0 npar=69714 mism=0 ao_fora_de_c=0 cpu_s=8.50 wall_s=8.53
+SIDE ORIG pos=34760 neg=23180 zero=81433 zero_p1=11774 zero_p2=69659 p2nz=0 hasse=0 cm=0 sum_a=135692463 sum_abs=555993275 mu_num=17337.381981603998 ge_pos=23165 ge_neg=11541 lt_pos=11595 lt_neg=11639
+SIDE V2 pos=34760 neg=34954 zero=69659 zero_p1=0 zero_p2=69659 p2nz=0 hasse=0 cm=0 sum_a=-2311491 sum_abs=693997229 mu_num=-296.60766231477373 ge_pos=23165 ge_neg=23315 lt_pos=11595 lt_neg=11639
+DISC t=0 pm=0 side=0 n=0
+DISC t=0 pm=0 side=1 n=0
+DISC t=0 pm=1 side=0 n=0
+DISC t=0 pm=1 side=1 n=0
+DISC t=1 pm=0 side=0 n=0
+DISC t=1 pm=0 side=1 n=11774
+DISC t=1 pm=1 side=0 n=0
+DISC t=1 pm=1 side=1 n=0
+DISC t=2 pm=0 side=0 n=0
+DISC t=2 pm=0 side=1 n=0
+DISC t=2 pm=1 side=0 n=0
+DISC t=2 pm=1 side=1 n=0
+DISC t=3 pm=0 side=0 n=0
+DISC t=3 pm=0 side=1 n=0
+DISC t=3 pm=1 side=0 n=0
+DISC t=3 pm=1 side=1 n=0
+MAT 11639 0 0 0 0 0 0 0 0 1562 0 0 0 0 10092 0 0 0 11526 0 0 0 0 0 0 0 0 9979 0 0 1682 0 0 0 0 0 11595 0 0 0 0 0 0 0 0 11639 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=0 10087 0 0 0 0 0 0 0 0 0 0 0 0 0 10092 0 0 0 9825 0 0 0 0 0 0 0 0 9979 0 0 0 0 0 0 0 0 9892 0 0 0 0 0 0 0 0 9949 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=1 1701 0 0 0 0 0 0 0 0 0 0 0 0 0 1682 0 0 0 1552 0 0 0 0 0 0 0 0 1562 0 0 0 0 0 0 0 0 1690 0 0 0 0 0 0 0 0 1703 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+K via=0 g=0 A=0 B=0 C=0 D=0
+K via=0 g=1 A=0 B=0 C=0 D=0
+K via=1 g=0 A=0 B=0 C=0 D=0
+K via=1 g=1 A=1682 B=0 C=0 D=8208
+K via=2 g=0 A=10092 B=0 C=0 D=49732
+K via=2 g=1 A=0 B=0 C=0 D=0
+K via=3 g=0 A=0 B=0 C=0 D=0
+K via=3 g=1 A=0 B=0 C=0 D=0
+CMP lo=67500002 hi=70000001 n=138472 corn_fail=0 v3usos=0 npar=69290 mism=0 ao_fora_de_c=0 cpu_s=7.78 wall_s=7.88
+SIDE ORIG pos=34435 neg=22879 zero=81158 zero_p1=11976 zero_p2=69182 p2nz=0 hasse=0 cm=0 sum_a=143099230 sum_abs=581974494 mu_num=17257.948549800913 ge_pos=22862 ge_neg=11330 lt_pos=11573 lt_neg=11549
+SIDE V2 pos=34435 neg=34855 zero=69182 zero_p1=0 zero_p2=69182 p2nz=0 hasse=0 cm=0 sum_a=-5513065 sum_abs=730586789 mu_num=-664.46502593012713 ge_pos=22862 ge_neg=23306 lt_pos=11573 lt_neg=11549
+DISC t=0 pm=0 side=0 n=0
+DISC t=0 pm=0 side=1 n=0
+DISC t=0 pm=1 side=0 n=0
+DISC t=0 pm=1 side=1 n=0
+DISC t=1 pm=0 side=0 n=0
+DISC t=1 pm=0 side=1 n=11976
+DISC t=1 pm=1 side=0 n=0
+DISC t=1 pm=1 side=1 n=0
+DISC t=2 pm=0 side=0 n=0
+DISC t=2 pm=0 side=1 n=0
+DISC t=2 pm=1 side=0 n=0
+DISC t=2 pm=1 side=1 n=0
+DISC t=3 pm=0 side=0 n=0
+DISC t=3 pm=0 side=1 n=0
+DISC t=3 pm=1 side=0 n=0
+DISC t=3 pm=1 side=1 n=0
+MAT 11443 0 0 0 0 0 0 0 0 1531 0 0 0 0 10253 0 0 0 11419 0 0 0 0 0 0 0 0 9799 0 0 1723 0 0 0 0 0 11573 0 0 0 0 0 0 0 0 11549 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=0 9883 0 0 0 0 0 0 0 0 0 0 0 0 0 10253 0 0 0 9755 0 0 0 0 0 0 0 0 9799 0 0 0 0 0 0 0 0 9914 0 0 0 0 0 0 0 0 9900 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=1 1664 0 0 0 0 0 0 0 0 0 0 0 0 0 1723 0 0 0 1560 0 0 0 0 0 0 0 0 1531 0 0 0 0 0 0 0 0 1649 0 0 0 0 0 0 0 0 1659 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+K via=0 g=0 A=0 B=0 C=0 D=0
+K via=0 g=1 A=0 B=0 C=0 D=0
+K via=1 g=0 A=0 B=0 C=0 D=0
+K via=1 g=1 A=1723 B=0 C=0 D=8063
+K via=2 g=0 A=10253 B=0 C=0 D=49251
+K via=2 g=1 A=0 B=0 C=0 D=0
+K via=3 g=0 A=0 B=0 C=0 D=0
+K via=3 g=1 A=0 B=0 C=0 D=0
+CMP lo=62500002 hi=65000001 n=139066 corn_fail=0 v3usos=0 npar=69375 mism=0 ao_fora_de_c=0 cpu_s=8.52 wall_s=8.56
+SIDE ORIG pos=34711 neg=22945 zero=81410 zero_p1=11719 zero_p2=69691 p2nz=0 hasse=0 cm=0 sum_a=138905072 sum_abs=565858128 mu_num=17397.612974981483 ge_pos=23078 ge_neg=11462 lt_pos=11633 lt_neg=11483
+SIDE V2 pos=34711 neg=34664 zero=69691 zero_p1=0 zero_p2=69691 p2nz=0 hasse=0 cm=0 sum_a=-740528 sum_abs=705503728 mu_num=-92.842460911559115 ge_pos=23078 ge_neg=23181 lt_pos=11633 lt_neg=11483
+DISC t=0 pm=0 side=0 n=0
+DISC t=0 pm=0 side=1 n=0
+DISC t=0 pm=1 side=0 n=0
+DISC t=0 pm=1 side=1 n=0
+DISC t=1 pm=0 side=0 n=0
+DISC t=1 pm=0 side=1 n=11719
+DISC t=1 pm=1 side=0 n=0
+DISC t=1 pm=1 side=1 n=0
+DISC t=2 pm=0 side=0 n=0
+DISC t=2 pm=0 side=1 n=0
+DISC t=2 pm=1 side=0 n=0
+DISC t=2 pm=1 side=1 n=0
+DISC t=3 pm=0 side=0 n=0
+DISC t=3 pm=0 side=1 n=0
+DISC t=3 pm=1 side=0 n=0
+DISC t=3 pm=1 side=1 n=0
+MAT 11541 0 0 0 0 0 0 0 0 1493 0 0 0 0 10091 0 0 0 11537 0 0 0 0 0 0 0 0 9969 0 0 1628 0 0 0 0 0 11633 0 0 0 0 0 0 0 0 11483 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=0 10018 0 0 0 0 0 0 0 0 0 0 0 0 0 10091 0 0 0 9770 0 0 0 0 0 0 0 0 9969 0 0 0 0 0 0 0 0 9941 0 0 0 0 0 0 0 0 9823 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=1 1767 0 0 0 0 0 0 0 0 0 0 0 0 0 1628 0 0 0 1523 0 0 0 0 0 0 0 0 1493 0 0 0 0 0 0 0 0 1660 0 0 0 0 0 0 0 0 1692 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+K via=0 g=0 A=0 B=0 C=0 D=0
+K via=0 g=1 A=0 B=0 C=0 D=0
+K via=1 g=0 A=0 B=0 C=0 D=0
+K via=1 g=1 A=1628 B=0 C=0 D=8135
+K via=2 g=0 A=10091 B=0 C=0 D=49521
+K via=2 g=1 A=0 B=0 C=0 D=0
+K via=3 g=0 A=0 B=0 C=0 D=0
+K via=3 g=1 A=0 B=0 C=0 D=0
+CMP lo=65000002 hi=67500001 n=139038 corn_fail=0 v3usos=0 npar=69440 mism=0 ao_fora_de_c=0 cpu_s=8.56 wall_s=8.61
+SIDE ORIG pos=34824 neg=22997 zero=81217 zero_p1=11619 zero_p2=69598 p2nz=0 hasse=0 cm=0 sum_a=143104422 sum_abs=578418310 mu_num=17581.773213659177 ge_pos=23235 ge_neg=11459 lt_pos=11589 lt_neg=11538
+SIDE V2 pos=34824 neg=34616 zero=69598 zero_p1=0 zero_p2=69598 p2nz=0 hasse=0 cm=0 sum_a=1664098 sum_abs=719858634 mu_num=204.89424105830204 ge_pos=23235 ge_neg=23078 lt_pos=11589 lt_neg=11538
+DISC t=0 pm=0 side=0 n=0
+DISC t=0 pm=0 side=1 n=0
+DISC t=0 pm=1 side=0 n=0
+DISC t=0 pm=1 side=1 n=0
+DISC t=1 pm=0 side=0 n=0
+DISC t=1 pm=0 side=1 n=11619
+DISC t=1 pm=1 side=0 n=0
+DISC t=1 pm=1 side=1 n=0
+DISC t=2 pm=0 side=0 n=0
+DISC t=2 pm=0 side=1 n=0
+DISC t=2 pm=1 side=0 n=0
+DISC t=2 pm=1 side=1 n=0
+DISC t=3 pm=0 side=0 n=0
+DISC t=3 pm=0 side=1 n=0
+DISC t=3 pm=1 side=0 n=0
+DISC t=3 pm=1 side=1 n=0
+MAT 11639 0 0 0 0 0 0 0 0 1548 0 0 0 0 9970 0 0 0 11596 0 0 0 0 0 0 0 0 9911 0 0 1649 0 0 0 0 0 11589 0 0 0 0 0 0 0 0 11538 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=0 10074 0 0 0 0 0 0 0 0 0 0 0 0 0 9970 0 0 0 9840 0 0 0 0 0 0 0 0 9911 0 0 0 0 0 0 0 0 9917 0 0 0 0 0 0 0 0 9789 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=1 1756 0 0 0 0 0 0 0 0 0 0 0 0 0 1649 0 0 0 1565 0 0 0 0 0 0 0 0 1548 0 0 0 0 0 0 0 0 1749 0 0 0 0 0 0 0 0 1672 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+K via=0 g=0 A=0 B=0 C=0 D=0
+K via=0 g=1 A=0 B=0 C=0 D=0
+K via=1 g=0 A=0 B=0 C=0 D=0
+K via=1 g=1 A=1649 B=0 C=0 D=8290
+K via=2 g=0 A=9970 B=0 C=0 D=49531
+K via=2 g=1 A=0 B=0 C=0 D=0
+K via=3 g=0 A=0 B=0 C=0 D=0
+K via=3 g=1 A=0 B=0 C=0 D=0
+CMP lo=70000002 hi=72500001 n=138345 corn_fail=0 v3usos=0 npar=69090 mism=0 ao_fora_de_c=0 cpu_s=8.12 wall_s=8.24
+SIDE ORIG pos=34653 neg=22836 zero=80856 zero_p1=11601 zero_p2=69255 p2nz=0 hasse=0 cm=0 sum_a=147787303 sum_abs=595388419 mu_num=17511.084775107418 ge_pos=23043 ge_neg=11348 lt_pos=11610 lt_neg=11488
+SIDE V2 pos=34653 neg=34437 zero=69255 zero_p1=0 zero_p2=69255 p2nz=0 hasse=0 cm=0 sum_a=1071964 sum_abs=742103758 mu_num=128.75682891278245 ge_pos=23043 ge_neg=22949 lt_pos=11610 lt_neg=11488
+DISC t=0 pm=0 side=0 n=0
+DISC t=0 pm=0 side=1 n=0
+DISC t=0 pm=1 side=0 n=0
+DISC t=0 pm=1 side=1 n=0
+DISC t=1 pm=0 side=0 n=0
+DISC t=1 pm=0 side=1 n=11601
+DISC t=1 pm=1 side=0 n=0
+DISC t=1 pm=1 side=1 n=0
+DISC t=2 pm=0 side=0 n=0
+DISC t=2 pm=0 side=1 n=0
+DISC t=2 pm=1 side=0 n=0
+DISC t=2 pm=1 side=1 n=0
+DISC t=3 pm=0 side=0 n=0
+DISC t=3 pm=0 side=1 n=0
+DISC t=3 pm=1 side=0 n=0
+DISC t=3 pm=1 side=1 n=0
+MAT 11513 0 0 0 0 0 0 0 0 1532 0 0 0 0 9919 0 0 0 11530 0 0 0 0 0 0 0 0 9816 0 0 1682 0 0 0 0 0 11610 0 0 0 0 0 0 0 0 11488 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=0 10025 0 0 0 0 0 0 0 0 0 0 0 0 0 9919 0 0 0 9804 0 0 0 0 0 0 0 0 9816 0 0 0 0 0 0 0 0 9908 0 0 0 0 0 0 0 0 9782 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=1 1726 0 0 0 0 0 0 0 0 0 0 0 0 0 1682 0 0 0 1488 0 0 0 0 0 0 0 0 1532 0 0 0 0 0 0 0 0 1706 0 0 0 0 0 0 0 0 1702 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+K via=0 g=0 A=0 B=0 C=0 D=0
+K via=0 g=1 A=0 B=0 C=0 D=0
+K via=1 g=0 A=0 B=0 C=0 D=0
+K via=1 g=1 A=1682 B=0 C=0 D=8154
+K via=2 g=0 A=9919 B=0 C=0 D=49335
+K via=2 g=1 A=0 B=0 C=0 D=0
+K via=3 g=0 A=0 B=0 C=0 D=0
+K via=3 g=1 A=0 B=0 C=0 D=0
+CMP lo=72500002 hi=75000001 n=137895 corn_fail=0 v3usos=0 npar=69050 mism=0 ao_fora_de_c=0 cpu_s=8.52 wall_s=8.53
+SIDE ORIG pos=34414 neg=22925 zero=80556 zero_p1=11711 zero_p2=68845 p2nz=0 hasse=0 cm=0 sum_a=148309958 sum_abs=605165816 mu_num=17273.242498535601 ge_pos=22909 ge_neg=11334 lt_pos=11505 lt_neg=11591
+SIDE V2 pos=34414 neg=34636 zero=68845 zero_p1=0 zero_p2=68845 p2nz=0 hasse=0 cm=0 sum_a=-2098783 sum_abs=755574557 mu_num=-241.38270467627163 ge_pos=22909 ge_neg=23045 lt_pos=11505 lt_neg=11591
+DISC t=0 pm=0 side=0 n=0
+DISC t=0 pm=0 side=1 n=0
+DISC t=0 pm=1 side=0 n=0
+DISC t=0 pm=1 side=1 n=0
+DISC t=1 pm=0 side=0 n=0
+DISC t=1 pm=0 side=1 n=11711
+DISC t=1 pm=1 side=0 n=0
+DISC t=1 pm=1 side=1 n=0
+DISC t=2 pm=0 side=0 n=0
+DISC t=2 pm=0 side=1 n=0
+DISC t=2 pm=1 side=0 n=0
+DISC t=2 pm=1 side=1 n=0
+DISC t=3 pm=0 side=0 n=0
+DISC t=3 pm=0 side=1 n=0
+DISC t=3 pm=1 side=0 n=0
+DISC t=3 pm=1 side=1 n=0
+MAT 11418 0 0 0 0 0 0 0 0 1462 0 0 0 0 10105 0 0 0 11491 0 0 0 0 0 0 0 0 9872 0 0 1606 0 0 0 0 0 11505 0 0 0 0 0 0 0 0 11591 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=0 9910 0 0 0 0 0 0 0 0 0 0 0 0 0 10105 0 0 0 9831 0 0 0 0 0 0 0 0 9872 0 0 0 0 0 0 0 0 9806 0 0 0 0 0 0 0 0 9915 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=1 1660 0 0 0 0 0 0 0 0 0 0 0 0 0 1606 0 0 0 1508 0 0 0 0 0 0 0 0 1462 0 0 0 0 0 0 0 0 1676 0 0 0 0 0 0 0 0 1699 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+K via=0 g=0 A=0 B=0 C=0 D=0
+K via=0 g=1 A=0 B=0 C=0 D=0
+K via=1 g=0 A=0 B=0 C=0 D=0
+K via=1 g=1 A=1606 B=0 C=0 D=8005
+K via=2 g=0 A=10105 B=0 C=0 D=49334
+K via=2 g=1 A=0 B=0 C=0 D=0
+K via=3 g=0 A=0 B=0 C=0 D=0
+K via=3 g=1 A=0 B=0 C=0 D=0
+CMP lo=75000002 hi=77500000 n=137739 corn_fail=0 v3usos=0 npar=68892 mism=0 ao_fora_de_c=0 cpu_s=8.09 wall_s=8.17
+SIDE ORIG pos=34205 neg=22898 zero=80636 zero_p1=11789 zero_p2=68847 p2nz=0 hasse=0 cm=0 sum_a=148887342 sum_abs=613127354 mu_num=17052.569693927555 ge_pos=22805 ge_neg=11429 lt_pos=11400 lt_neg=11469
+SIDE V2 pos=34205 neg=34687 zero=68847 zero_p1=0 zero_p2=68847 p2nz=0 hasse=0 cm=0 sum_a=-5272475 sum_abs=767287171 mu_num=-602.34783269106129 ge_pos=22805 ge_neg=23218 lt_pos=11400 lt_neg=11469
+DISC t=0 pm=0 side=0 n=0
+DISC t=0 pm=0 side=1 n=0
+DISC t=0 pm=1 side=0 n=0
+DISC t=0 pm=1 side=1 n=0
+DISC t=1 pm=0 side=0 n=0
+DISC t=1 pm=0 side=1 n=11789
+DISC t=1 pm=1 side=0 n=0
+DISC t=1 pm=1 side=1 n=0
+DISC t=2 pm=0 side=0 n=0
+DISC t=2 pm=0 side=1 n=0
+DISC t=2 pm=1 side=0 n=0
+DISC t=2 pm=1 side=1 n=0
+DISC t=3 pm=0 side=0 n=0
+DISC t=3 pm=0 side=1 n=0
+DISC t=3 pm=1 side=0 n=0
+DISC t=3 pm=1 side=1 n=0
+MAT 11311 0 0 0 0 0 0 0 0 1524 0 0 0 0 10101 0 0 0 11494 0 0 0 0 0 0 0 0 9905 0 0 1688 0 0 0 0 0 11400 0 0 0 0 0 0 0 0 11469 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=0 9752 0 0 0 0 0 0 0 0 0 0 0 0 0 10101 0 0 0 9848 0 0 0 0 0 0 0 0 9905 0 0 0 0 0 0 0 0 9739 0 0 0 0 0 0 0 0 9815 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=1 1646 0 0 0 0 0 0 0 0 0 0 0 0 0 1688 0 0 0 1559 0 0 0 0 0 0 0 0 1524 0 0 0 0 0 0 0 0 1654 0 0 0 0 0 0 0 0 1661 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+K via=0 g=0 A=0 B=0 C=0 D=0
+K via=0 g=1 A=0 B=0 C=0 D=0
+K via=1 g=0 A=0 B=0 C=0 D=0
+K via=1 g=1 A=1688 B=0 C=0 D=8044
+K via=2 g=0 A=10101 B=0 C=0 D=49059
+K via=2 g=1 A=0 B=0 C=0 D=0
+K via=3 g=0 A=0 B=0 C=0 D=0
+K via=3 g=1 A=0 B=0 C=0 D=0
+CMP lo=77500001 hi=80000000 n=137339 corn_fail=0 v3usos=0 npar=68633 mism=0 ao_fora_de_c=0 cpu_s=8.36 wall_s=8.39
+SIDE ORIG pos=34287 neg=22810 zero=80242 zero_p1=11536 zero_p2=68706 p2nz=0 hasse=0 cm=0 sum_a=153194596 sum_abs=622655496 mu_num=17264.530591014591 ge_pos=22925 ge_neg=11327 lt_pos=11362 lt_neg=11483
+SIDE V2 pos=34287 neg=34346 zero=68706 zero_p1=0 zero_p2=68706 p2nz=0 hasse=0 cm=0 sum_a=-139051 sum_abs=775989143 mu_num=-14.655547744800776 ge_pos=22925 ge_neg=22863 lt_pos=11362 lt_neg=11483
+DISC t=0 pm=0 side=0 n=0
+DISC t=0 pm=0 side=1 n=0
+DISC t=0 pm=1 side=0 n=0
+DISC t=0 pm=1 side=1 n=0
+DISC t=1 pm=0 side=0 n=0
+DISC t=1 pm=0 side=1 n=11536
+DISC t=1 pm=1 side=0 n=0
+DISC t=1 pm=1 side=1 n=0
+DISC t=2 pm=0 side=0 n=0
+DISC t=2 pm=0 side=1 n=0
+DISC t=2 pm=1 side=0 n=0
+DISC t=2 pm=1 side=1 n=0
+DISC t=3 pm=0 side=0 n=0
+DISC t=3 pm=0 side=1 n=0
+DISC t=3 pm=1 side=0 n=0
+DISC t=3 pm=1 side=1 n=0
+MAT 11480 0 0 0 0 0 0 0 0 1568 0 0 0 0 9859 0 0 0 11445 0 0 0 0 0 0 0 0 9759 0 0 1677 0 0 0 0 0 11362 0 0 0 0 0 0 0 0 11483 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=0 9972 0 0 0 0 0 0 0 0 0 0 0 0 0 9859 0 0 0 9832 0 0 0 0 0 0 0 0 9759 0 0 0 0 0 0 0 0 9711 0 0 0 0 0 0 0 0 9785 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=1 1613 0 0 0 0 0 0 0 0 0 0 0 0 0 1677 0 0 0 1508 0 0 0 0 0 0 0 0 1568 0 0 0 0 0 0 0 0 1698 0 0 0 0 0 0 0 0 1651 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+K via=0 g=0 A=0 B=0 C=0 D=0
+K via=0 g=1 A=0 B=0 C=0 D=0
+K via=1 g=0 A=0 B=0 C=0 D=0
+K via=1 g=1 A=1677 B=0 C=0 D=8038
+K via=2 g=0 A=9859 B=0 C=0 D=49059
+K via=2 g=1 A=0 B=0 C=0 D=0
+K via=3 g=0 A=0 B=0 C=0 D=0
+K via=3 g=1 A=0 B=0 C=0 D=0
+CMP lo=80000001 hi=82500000 n=137378 corn_fail=0 v3usos=0 npar=68653 mism=0 ao_fora_de_c=0 cpu_s=8.34 wall_s=8.40
+SIDE ORIG pos=34054 neg=22996 zero=80328 zero_p1=11603 zero_p2=68725 p2nz=0 hasse=0 cm=0 sum_a=150225702 sum_abs=631247500 mu_num=16667.68979687486 ge_pos=22753 ge_neg=11449 lt_pos=11301 lt_neg=11547
+SIDE V2 pos=34054 neg=34599 zero=68725 zero_p1=0 zero_p2=68725 p2nz=0 hasse=0 cm=0 sum_a=-6287181 sum_abs=787760383 mu_num=-695.42739764249279 ge_pos=22753 ge_neg=23052 lt_pos=11301 lt_neg=11547
+DISC t=0 pm=0 side=0 n=0
+DISC t=0 pm=0 side=1 n=0
+DISC t=0 pm=1 side=0 n=0
+DISC t=0 pm=1 side=1 n=0
+DISC t=1 pm=0 side=0 n=0
+DISC t=1 pm=0 side=1 n=11603
+DISC t=1 pm=1 side=0 n=0
+DISC t=1 pm=1 side=1 n=0
+DISC t=2 pm=0 side=0 n=0
+DISC t=2 pm=0 side=1 n=0
+DISC t=2 pm=1 side=0 n=0
+DISC t=2 pm=1 side=1 n=0
+DISC t=3 pm=0 side=0 n=0
+DISC t=3 pm=0 side=1 n=0
+DISC t=3 pm=1 side=0 n=0
+DISC t=3 pm=1 side=1 n=0
+MAT 11342 0 0 0 0 0 0 0 0 1514 0 0 0 0 9924 0 0 0 11411 0 0 0 0 0 0 0 0 9935 0 0 1679 0 0 0 0 0 11301 0 0 0 0 0 0 0 0 11547 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=0 9794 0 0 0 0 0 0 0 0 0 0 0 0 0 9924 0 0 0 9765 0 0 0 0 0 0 0 0 9935 0 0 0 0 0 0 0 0 9686 0 0 0 0 0 0 0 0 9924 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=1 1646 0 0 0 0 0 0 0 0 0 0 0 0 0 1679 0 0 0 1548 0 0 0 0 0 0 0 0 1514 0 0 0 0 0 0 0 0 1623 0 0 0 0 0 0 0 0 1615 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+K via=0 g=0 A=0 B=0 C=0 D=0
+K via=0 g=1 A=0 B=0 C=0 D=0
+K via=1 g=0 A=0 B=0 C=0 D=0
+K via=1 g=1 A=1679 B=0 C=0 D=7946
+K via=2 g=0 A=9924 B=0 C=0 D=49104
+K via=2 g=1 A=0 B=0 C=0 D=0
+K via=3 g=0 A=0 B=0 C=0 D=0
+K via=3 g=1 A=0 B=0 C=0 D=0
+CMP lo=85000001 hi=87500000 n=136732 corn_fail=0 v3usos=0 npar=68389 mism=0 ao_fora_de_c=0 cpu_s=8.08 wall_s=8.21
+SIDE ORIG pos=34219 neg=22566 zero=79947 zero_p1=11604 zero_p2=68343 p2nz=0 hasse=0 cm=0 sum_a=161368513 sum_abs=646962915 mu_num=17373.144375087355 ge_pos=22770 ge_neg=11181 lt_pos=11449 lt_neg=11385
+SIDE V2 pos=34219 neg=34170 zero=68343 zero_p1=0 zero_p2=68343 p2nz=0 hasse=0 cm=0 sum_a=-253925 sum_abs=808585353 mu_num=-30.456862102863873 ge_pos=22770 ge_neg=22785 lt_pos=11449 lt_neg=11385
+DISC t=0 pm=0 side=0 n=0
+DISC t=0 pm=0 side=1 n=0
+DISC t=0 pm=1 side=0 n=0
+DISC t=0 pm=1 side=1 n=0
+DISC t=1 pm=0 side=0 n=0
+DISC t=1 pm=0 side=1 n=11604
+DISC t=1 pm=1 side=0 n=0
+DISC t=1 pm=1 side=1 n=0
+DISC t=2 pm=0 side=0 n=0
+DISC t=2 pm=0 side=1 n=0
+DISC t=2 pm=1 side=0 n=0
+DISC t=2 pm=1 side=1 n=0
+DISC t=3 pm=0 side=0 n=0
+DISC t=3 pm=0 side=1 n=0
+DISC t=3 pm=1 side=0 n=0
+DISC t=3 pm=1 side=1 n=0
+MAT 11445 0 0 0 0 0 0 0 0 1526 0 0 0 0 9883 0 0 0 11325 0 0 0 0 0 0 0 0 9655 0 0 1721 0 0 0 0 0 11449 0 0 0 0 0 0 0 0 11385 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=0 9890 0 0 0 0 0 0 0 0 0 0 0 0 0 9883 0 0 0 9657 0 0 0 0 0 0 0 0 9655 0 0 0 0 0 0 0 0 9802 0 0 0 0 0 0 0 0 9782 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=1 1668 0 0 0 0 0 0 0 0 0 0 0 0 0 1721 0 0 0 1555 0 0 0 0 0 0 0 0 1526 0 0 0 0 0 0 0 0 1603 0 0 0 0 0 0 0 0 1647 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+K via=0 g=0 A=0 B=0 C=0 D=0
+K via=0 g=1 A=0 B=0 C=0 D=0
+K via=1 g=0 A=0 B=0 C=0 D=0
+K via=1 g=1 A=1721 B=0 C=0 D=7999
+K via=2 g=0 A=9883 B=0 C=0 D=48786
+K via=2 g=1 A=0 B=0 C=0 D=0
+K via=3 g=0 A=0 B=0 C=0 D=0
+K via=3 g=1 A=0 B=0 C=0 D=0
+CMP lo=82500001 hi=85000000 n=136971 corn_fail=0 v3usos=0 npar=68592 mism=0 ao_fora_de_c=0 cpu_s=8.36 wall_s=8.46
+SIDE ORIG pos=34490 neg=22588 zero=79893 zero_p1=11514 zero_p2=68379 p2nz=0 hasse=0 cm=0 sum_a=164785301 sum_abs=641246279 mu_num=18006.319994417951 ge_pos=23075 ge_neg=11113 lt_pos=11415 lt_neg=11475
+SIDE V2 pos=34490 neg=34102 zero=68379 zero_p1=0 zero_p2=68379 p2nz=0 hasse=0 cm=0 sum_a=7062113 sum_abs=798969467 mu_num=771.86772008292439 ge_pos=23075 ge_neg=22627 lt_pos=11415 lt_neg=11475
+DISC t=0 pm=0 side=0 n=0
+DISC t=0 pm=0 side=1 n=0
+DISC t=0 pm=1 side=0 n=0
+DISC t=0 pm=1 side=1 n=0
+DISC t=1 pm=0 side=0 n=0
+DISC t=1 pm=0 side=1 n=11514
+DISC t=1 pm=1 side=0 n=0
+DISC t=1 pm=1 side=1 n=0
+DISC t=2 pm=0 side=0 n=0
+DISC t=2 pm=0 side=1 n=0
+DISC t=2 pm=1 side=0 n=0
+DISC t=2 pm=1 side=1 n=0
+DISC t=3 pm=0 side=0 n=0
+DISC t=3 pm=0 side=1 n=0
+DISC t=3 pm=1 side=0 n=0
+DISC t=3 pm=1 side=1 n=0
+MAT 11499 0 0 0 0 0 0 0 0 1530 0 0 0 0 9823 0 0 0 11576 0 0 0 0 0 0 0 0 9583 0 0 1691 0 0 0 0 0 11415 0 0 0 0 0 0 0 0 11475 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=0 9993 0 0 0 0 0 0 0 0 0 0 0 0 0 9823 0 0 0 9911 0 0 0 0 0 0 0 0 9583 0 0 0 0 0 0 0 0 9766 0 0 0 0 0 0 0 0 9744 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=1 1665 0 0 0 0 0 0 0 0 0 0 0 0 0 1691 0 0 0 1506 0 0 0 0 0 0 0 0 1530 0 0 0 0 0 0 0 0 1731 0 0 0 0 0 0 0 0 1649 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+K via=0 g=0 A=0 B=0 C=0 D=0
+K via=0 g=1 A=0 B=0 C=0 D=0
+K via=1 g=0 A=0 B=0 C=0 D=0
+K via=1 g=1 A=1691 B=0 C=0 D=8081
+K via=2 g=0 A=9823 B=0 C=0 D=48997
+K via=2 g=1 A=0 B=0 C=0 D=0
+K via=3 g=0 A=0 B=0 C=0 D=0
+K via=3 g=1 A=0 B=0 C=0 D=0
+CMP lo=87500001 hi=90000000 n=136491 corn_fail=0 v3usos=0 npar=68210 mism=0 ao_fora_de_c=0 cpu_s=8.09 wall_s=8.19
+SIDE ORIG pos=34187 neg=22602 zero=79702 zero_p1=11421 zero_p2=68281 p2nz=0 hasse=0 cm=0 sum_a=164168005 sum_abs=658172711 mu_num=17425.72947616758 ge_pos=22863 ge_neg=11254 lt_pos=11324 lt_neg=11348
+SIDE V2 pos=34187 neg=34023 zero=68281 zero_p1=0 zero_p2=68281 p2nz=0 hasse=0 cm=0 sum_a=3366682 sum_abs=818974034 mu_num=356.75612946844223 ge_pos=22863 ge_neg=22675 lt_pos=11324 lt_neg=11348
+DISC t=0 pm=0 side=0 n=0
+DISC t=0 pm=0 side=1 n=0
+DISC t=0 pm=1 side=0 n=0
+DISC t=0 pm=1 side=1 n=0
+DISC t=1 pm=0 side=0 n=0
+DISC t=1 pm=0 side=1 n=11421
+DISC t=1 pm=1 side=0 n=0
+DISC t=1 pm=1 side=1 n=0
+DISC t=2 pm=0 side=0 n=0
+DISC t=2 pm=0 side=1 n=0
+DISC t=2 pm=1 side=0 n=0
+DISC t=2 pm=1 side=1 n=0
+DISC t=3 pm=0 side=0 n=0
+DISC t=3 pm=0 side=1 n=0
+DISC t=3 pm=1 side=0 n=0
+DISC t=3 pm=1 side=1 n=0
+MAT 11382 0 0 0 0 0 0 0 0 1512 0 0 0 0 9832 0 0 0 11481 0 0 0 0 0 0 0 0 9742 0 0 1589 0 0 0 0 0 11324 0 0 0 0 0 0 0 0 11348 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=0 9838 0 0 0 0 0 0 0 0 0 0 0 0 0 9832 0 0 0 9843 0 0 0 0 0 0 0 0 9742 0 0 0 0 0 0 0 0 9586 0 0 0 0 0 0 0 0 9688 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=1 1638 0 0 0 0 0 0 0 0 0 0 0 0 0 1589 0 0 0 1544 0 0 0 0 0 0 0 0 1512 0 0 0 0 0 0 0 0 1660 0 0 0 0 0 0 0 0 1738 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+K via=0 g=0 A=0 B=0 C=0 D=0
+K via=0 g=1 A=0 B=0 C=0 D=0
+K via=1 g=0 A=0 B=0 C=0 D=0
+K via=1 g=1 A=1589 B=0 C=0 D=8092
+K via=2 g=0 A=9832 B=0 C=0 D=48697
+K via=2 g=1 A=0 B=0 C=0 D=0
+K via=3 g=0 A=0 B=0 C=0 D=0
+K via=3 g=1 A=0 B=0 C=0 D=0
+CMP lo=90000001 hi=92500000 n=136515 corn_fail=0 v3usos=0 npar=68298 mism=0 ao_fora_de_c=0 cpu_s=8.33 wall_s=8.47
+SIDE ORIG pos=34219 neg=22441 zero=79855 zero_p1=11638 zero_p2=68217 p2nz=0 hasse=0 cm=0 sum_a=165748012 sum_abs=664111960 mu_num=17352.684861050922 ge_pos=22751 ge_neg=11230 lt_pos=11468 lt_neg=11211
+SIDE V2 pos=34219 neg=34079 zero=68217 zero_p1=0 zero_p2=68217 p2nz=0 hasse=0 cm=0 sum_a=-730974 sum_abs=830590946 mu_num=-75.232528647229344 ge_pos=22751 ge_neg=22868 lt_pos=11468 lt_neg=11211
+DISC t=0 pm=0 side=0 n=0
+DISC t=0 pm=0 side=1 n=0
+DISC t=0 pm=1 side=0 n=0
+DISC t=0 pm=1 side=1 n=0
+DISC t=1 pm=0 side=0 n=0
+DISC t=1 pm=0 side=1 n=11638
+DISC t=1 pm=1 side=0 n=0
+DISC t=1 pm=1 side=1 n=0
+DISC t=2 pm=0 side=0 n=0
+DISC t=2 pm=0 side=1 n=0
+DISC t=2 pm=1 side=0 n=0
+DISC t=2 pm=1 side=1 n=0
+DISC t=3 pm=0 side=0 n=0
+DISC t=3 pm=0 side=1 n=0
+DISC t=3 pm=1 side=0 n=0
+DISC t=3 pm=1 side=1 n=0
+MAT 11417 0 0 0 0 0 0 0 0 1542 0 0 0 0 9962 0 0 0 11334 0 0 0 0 0 0 0 0 9688 0 0 1676 0 0 0 0 0 11468 0 0 0 0 0 0 0 0 11211 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=0 9928 0 0 0 0 0 0 0 0 0 0 0 0 0 9962 0 0 0 9679 0 0 0 0 0 0 0 0 9688 0 0 0 0 0 0 0 0 9835 0 0 0 0 0 0 0 0 9614 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=1 1655 0 0 0 0 0 0 0 0 0 0 0 0 0 1676 0 0 0 1489 0 0 0 0 0 0 0 0 1542 0 0 0 0 0 0 0 0 1597 0 0 0 0 0 0 0 0 1633 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+K via=0 g=0 A=0 B=0 C=0 D=0
+K via=0 g=1 A=0 B=0 C=0 D=0
+K via=1 g=0 A=0 B=0 C=0 D=0
+K via=1 g=1 A=1676 B=0 C=0 D=7916
+K via=2 g=0 A=9962 B=0 C=0 D=48744
+K via=2 g=1 A=0 B=0 C=0 D=0
+K via=3 g=0 A=0 B=0 C=0 D=0
+K via=3 g=1 A=0 B=0 C=0 D=0
+CMP lo=92500001 hi=95000000 n=136280 corn_fail=0 v3usos=0 npar=68148 mism=0 ao_fora_de_c=0 cpu_s=8.08 wall_s=8.19
+SIDE ORIG pos=34301 neg=22422 zero=79557 zero_p1=11425 zero_p2=68132 p2nz=0 hasse=0 cm=0 sum_a=171321572 sum_abs=675271850 mu_num=17695.327896769686 ge_pos=22902 ge_neg=11157 lt_pos=11399 lt_neg=11265
+SIDE V2 pos=34301 neg=33847 zero=68132 zero_p1=0 zero_p2=68132 p2nz=0 hasse=0 cm=0 sum_a=5890972 sum_abs=840702450 mu_num=610.56410331377958 ge_pos=22902 ge_neg=22582 lt_pos=11399 lt_neg=11265
+DISC t=0 pm=0 side=0 n=0
+DISC t=0 pm=0 side=1 n=0
+DISC t=0 pm=1 side=0 n=0
+DISC t=0 pm=1 side=1 n=0
+DISC t=1 pm=0 side=0 n=0
+DISC t=1 pm=0 side=1 n=11425
+DISC t=1 pm=1 side=0 n=0
+DISC t=1 pm=1 side=1 n=0
+DISC t=2 pm=0 side=0 n=0
+DISC t=2 pm=0 side=1 n=0
+DISC t=2 pm=1 side=0 n=0
+DISC t=2 pm=1 side=1 n=0
+DISC t=3 pm=0 side=0 n=0
+DISC t=3 pm=0 side=1 n=0
+DISC t=3 pm=1 side=0 n=0
+DISC t=3 pm=1 side=1 n=0
+MAT 11425 0 0 0 0 0 0 0 0 1512 0 0 0 0 9803 0 0 0 11477 0 0 0 0 0 0 0 0 9645 0 0 1622 0 0 0 0 0 11399 0 0 0 0 0 0 0 0 11265 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=0 9887 0 0 0 0 0 0 0 0 0 0 0 0 0 9803 0 0 0 9765 0 0 0 0 0 0 0 0 9645 0 0 0 0 0 0 0 0 9767 0 0 0 0 0 0 0 0 9617 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=1 1712 0 0 0 0 0 0 0 0 0 0 0 0 0 1622 0 0 0 1538 0 0 0 0 0 0 0 0 1512 0 0 0 0 0 0 0 0 1648 0 0 0 0 0 0 0 0 1632 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+K via=0 g=0 A=0 B=0 C=0 D=0
+K via=0 g=1 A=0 B=0 C=0 D=0
+K via=1 g=0 A=0 B=0 C=0 D=0
+K via=1 g=1 A=1622 B=0 C=0 D=8042
+K via=2 g=0 A=9803 B=0 C=0 D=48681
+K via=2 g=1 A=0 B=0 C=0 D=0
+K via=3 g=0 A=0 B=0 C=0 D=0
+K via=3 g=1 A=0 B=0 C=0 D=0
+CMP lo=95000001 hi=97500000 n=135983 corn_fail=0 v3usos=0 npar=67918 mism=0 ao_fora_de_c=0 cpu_s=8.20 wall_s=8.31
+SIDE ORIG pos=34068 neg=22314 zero=79601 zero_p1=11536 zero_p2=68065 p2nz=0 hasse=0 cm=0 sum_a=171000038 sum_abs=678238020 mu_num=17429.837675547678 ge_pos=22633 ge_neg=11117 lt_pos=11435 lt_neg=11197
+SIDE V2 pos=34068 neg=33850 zero=68065 zero_p1=0 zero_p2=68065 p2nz=0 hasse=0 cm=0 sum_a=2060710 sum_abs=847177348 mu_num=209.51590622534889 ge_pos=22633 ge_neg=22653 lt_pos=11435 lt_neg=11197
+DISC t=0 pm=0 side=0 n=0
+DISC t=0 pm=0 side=1 n=0
+DISC t=0 pm=1 side=0 n=0
+DISC t=0 pm=1 side=1 n=0
+DISC t=1 pm=0 side=0 n=0
+DISC t=1 pm=0 side=1 n=11536
+DISC t=1 pm=1 side=0 n=0
+DISC t=1 pm=1 side=1 n=0
+DISC t=2 pm=0 side=0 n=0
+DISC t=2 pm=0 side=1 n=0
+DISC t=2 pm=1 side=0 n=0
+DISC t=2 pm=1 side=1 n=0
+DISC t=3 pm=0 side=0 n=0
+DISC t=3 pm=0 side=1 n=0
+DISC t=3 pm=1 side=0 n=0
+DISC t=3 pm=1 side=1 n=0
+MAT 11352 0 0 0 0 0 0 0 0 1537 0 0 0 0 9910 0 0 0 11281 0 0 0 0 0 0 0 0 9580 0 0 1626 0 0 0 0 0 11435 0 0 0 0 0 0 0 0 11197 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=0 9915 0 0 0 0 0 0 0 0 0 0 0 0 0 9910 0 0 0 9645 0 0 0 0 0 0 0 0 9580 0 0 0 0 0 0 0 0 9724 0 0 0 0 0 0 0 0 9558 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=1 1636 0 0 0 0 0 0 0 0 0 0 0 0 0 1626 0 0 0 1437 0 0 0 0 0 0 0 0 1537 0 0 0 0 0 0 0 0 1639 0 0 0 0 0 0 0 0 1711 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+K via=0 g=0 A=0 B=0 C=0 D=0
+K via=0 g=1 A=0 B=0 C=0 D=0
+K via=1 g=0 A=0 B=0 C=0 D=0
+K via=1 g=1 A=1626 B=0 C=0 D=7960
+K via=2 g=0 A=9910 B=0 C=0 D=48422
+K via=2 g=1 A=0 B=0 C=0 D=0
+K via=3 g=0 A=0 B=0 C=0 D=0
+K via=3 g=1 A=0 B=0 C=0 D=0
+CMP lo=97500001 hi=100000000 n=135723 corn_fail=0 v3usos=0 npar=67950 mism=0 ao_fora_de_c=0 cpu_s=8.28 wall_s=8.46
+SIDE ORIG pos=34022 neg=22443 zero=79258 zero_p1=11485 zero_p2=67773 p2nz=0 hasse=0 cm=0 sum_a=170192600 sum_abs=689786240 mu_num=17126.679686354524 ge_pos=22660 ge_neg=11204 lt_pos=11362 lt_neg=11239
+SIDE V2 pos=34022 neg=33928 zero=67773 zero_p1=0 zero_p2=67773 p2nz=0 hasse=0 cm=0 sum_a=-609577 sum_abs=860588417 mu_num=-61.959464293508368 ge_pos=22660 ge_neg=22689 lt_pos=11362 lt_neg=11239
+DISC t=0 pm=0 side=0 n=0
+DISC t=0 pm=0 side=1 n=0
+DISC t=0 pm=1 side=0 n=0
+DISC t=0 pm=1 side=1 n=0
+DISC t=1 pm=0 side=0 n=0
+DISC t=1 pm=0 side=1 n=11485
+DISC t=1 pm=1 side=0 n=0
+DISC t=1 pm=1 side=1 n=0
+DISC t=2 pm=0 side=0 n=0
+DISC t=2 pm=0 side=1 n=0
+DISC t=2 pm=1 side=0 n=0
+DISC t=2 pm=1 side=1 n=0
+DISC t=3 pm=0 side=0 n=0
+DISC t=3 pm=0 side=1 n=0
+DISC t=3 pm=1 side=0 n=0
+DISC t=3 pm=1 side=1 n=0
+MAT 11398 0 0 0 0 0 0 0 0 1465 0 0 0 0 9810 0 0 0 11262 0 0 0 0 0 0 0 0 9739 0 0 1675 0 0 0 0 0 11362 0 0 0 0 0 0 0 0 11239 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=0 9882 0 0 0 0 0 0 0 0 0 0 0 0 0 9810 0 0 0 9615 0 0 0 0 0 0 0 0 9739 0 0 0 0 0 0 0 0 9694 0 0 0 0 0 0 0 0 9616 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+MAT2 g=1 1647 0 0 0 0 0 0 0 0 0 0 0 0 0 1675 0 0 0 1516 0 0 0 0 0 0 0 0 1465 0 0 0 0 0 0 0 0 1623 0 0 0 0 0 0 0 0 1668 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+K via=0 g=0 A=0 B=0 C=0 D=0
+K via=0 g=1 A=0 B=0 C=0 D=0
+K via=1 g=0 A=0 B=0 C=0 D=0
+K via=1 g=1 A=1675 B=0 C=0 D=7919
+K via=2 g=0 A=9810 B=0 C=0 D=48546
+K via=2 g=1 A=0 B=0 C=0 D=0
+K via=3 g=0 A=0 B=0 C=0 D=0
+K via=3 g=1 A=0 B=0 C=0 D=0

@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-267
 ator: critico-T267-s1
 severidade: menor
-estado: aberta
+estado: resolvida
 origem: revisao critica de T-267
 criado_em: 2026-10-14T19:45:36-03:00
-atualizado_em: 2026-10-14T19:45:36-03:00
+atualizado_em: 2026-10-26T12:23:36-03:00
 ---
 
 # RC-T-267 — T-267 sobrevive a refutacao: criterio de morte dispara como escrito; poder de R e consequencia analitica de V<=1,857; ressalvas de escopo

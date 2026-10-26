@@ -12,7 +12,7 @@ atualizado_em: 2026-10-26
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 940.
+Total: 941.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -99,6 +99,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-939 | `registro` | aberta | — | T-263 via RC-T-263 | 2026-10-14 | [[research/oportunidades/OP-939-t-263-concluida-com-tres-ressalvas-de-redacao-qualquer-vies-]] |
 | OP-940 | `registro` | aberta | — | T-262 via RC-T-262 | 2026-10-14 | [[research/oportunidades/OP-940-t-262-falhou-por-absorcao-algebrica-leitura-de-theta-lin-em-]] |
 | OP-942 | `registro` | aberta | — | T-269 (critico-T269-s1, proposta 2 confirmada) | 2026-10-26 | [[research/oportunidades/OP-942-a-cornacchia-de-m2-ec-psie-cpp-tem-exito-em-14-15-dos-primos]] |
+| OP-943 | `registro` | aberta | — | T-270 | 2026-10-26 | [[research/oportunidades/OP-943-sidecars-de-fontes-t225-dizem-que-o-license-nao-foi-baixado-]] |
 
 ## Aceitas
 

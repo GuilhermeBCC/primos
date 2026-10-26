@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-269
-estado_operacional: resultado_entregue
+estado_operacional: em_conformidade
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: a hipotese e abandonada se a soma de {original==0, v2!=0, v2!=-(2s'+t')} e {v2==-(2s'+t'), original!=0} passar de 1000 entre os cerca de 486 mil zeros-no-lugar (fonte: tabelas da outbox; a contagem a explicar vem de T-268 stats_t268.txt: 70022 zeros em v2 na classe -c1)
 criado_em: 2026-10-26T15:23:58.385Z
-atualizado_em: 2026-10-26T15:45:44.587Z
+atualizado_em: 2026-10-26T15:51:24.894Z
 ---
 
 # T-269 — o c[0] do original e 2s'+t' com (s',t') da cornacchia original: a classe zerada e -c[0]'?

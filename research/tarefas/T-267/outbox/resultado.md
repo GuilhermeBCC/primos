@@ -4,7 +4,7 @@ tipo_documento: avaliacao.resultado
 estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-10-14
-atualizado_em: 2026-10-14
+atualizado_em: 2026-10-26
 tarefa_id: T-267
 gerado_por: agente-cientifico
 ---
@@ -72,7 +72,9 @@ Quantidade: fracao de replicas (M=2000) com R fora de `[-1,9200 ; 1,9808]`. Em U
 
 **rho minimo para 80%** (linhas `V MINIMO PARA 80%`): K1 a 10^8 = **0,98** (fracao em 0,95: 0,7285; limite inferior de Wilson em 0,98 = 0,8186); K2 = **nenhum na grade** (maior rho da grade, 0,98, da 0,7520). Intervalo do limiar K1: (0,95; 0,98]. Tentativa unica; sem nova grade.
 
-**Leitura em termos de poder.** R *teria detectado* a cadeia K1 com rho = 0,30 em 13,05% das replicas (nivel 5%), com rho = 0,60 em 28,95% e so a partir de rho em (0,95; 0,98] em pelo menos 80%. A K2 (cadeia por todos os primos) ele detectaria em 18,45% com rho = 0,60 e em 75,20% com rho = 0,98. Sob a mesma cadeia K1 com rho = 0,30, theta_psiE detectou 5,35% em T-264; R detecta 13,05%, isto e, R enxerga mais que theta de K1 rho = 0,10 em diante e de K2 rho = 0,30 em diante (K1 0,60: 0,2895 contra 0,0590; K2 0,60: 0,1845 contra 0,0520), e nao enxerga mais em K1 0,05 (0,0560 contra 0,0580) nem em K2 0,05 e 0,10 (0,0500 e 0,0510 contra 0,0550 e 0,0590), diferencas dentro do ruido de M=2000; mas R detecta **menos de um quinto** das replicas na celula do criterio.
+**Leitura em termos de poder.** R *teria detectado* a cadeia K1 com rho = 0,30 em 13,05% das replicas (nivel 5%), com rho = 0,60 em 28,95% e so a partir de rho em (0,95; 0,98] em pelo menos 80%. A K2 (cadeia por todos os primos) ele detectaria em 18,45% com rho = 0,60 e em 75,20% com rho = 0,98. Sob a mesma cadeia K1 com rho = 0,30, theta_psiE detectou 5,35% em T-264; R detecta 13,05%, isto e, R enxerga mais que theta de rho = 0,30 em diante (K1 0,30: 0,1305 contra 0,0535; K1 0,60: 0,2895 contra 0,0590; K2 0,30: 0,0875 contra 0,0615; K2 0,60: 0,1845 contra 0,0520); com rho <= 0,10 a diferenca esta dentro do ruido de M=2000 (K1 0,10: R 0,0670 [0,0569; 0,0788] contem theta 0,0590; K1 0,05: 0,0560 contra 0,0580; K2 0,05 e 0,10: 0,0500 e 0,0510 contra 0,0550 e 0,0590). R detecta **menos de um quinto** das replicas na celula do criterio.
+
+**O limiar 0,20 era inatingivel nessa celula por estatistica de nivel, e isso ja estava determinado por V antes de qualquer replica.** Checagem teorica do RC-T-267 (`research/revisoes/RC-T-267-t-267-sobrevive-a-refutacao-criterio-de-morte-dispara-como-e.md`): para correlacao rho^|i-j| e pesos nao negativos, V <= (1+rho)/(1-rho) = 1,857 em K1 rho = 0,30 (`node -p 1.3/0.7`), e o poder bilateral de N(0,V) contra limiares de N(0,1) e <= 0,153 < 0,20 (V_teo medido 1,6948; poder gaussiano 0,1342, coluna Gauss da tabela). A corrida confirmou (0,1305); o disparo do criterio decorre de V, nao de um achado sobre os dados.
 
 ## 5. Escala 10^7 (informativo; blocos `PODER K1 10^7 R7`, `PODER K2 10^7 R7`)
 
@@ -88,7 +90,7 @@ R7 se comporta como R: K1 rho = 0,30 da 0,1375 [0,1231; 0,1533] (275 de 2000), r
 1. **var(soma de sinais)/W abaixo de 1 em K1** de rho 0,05 a 0,60 (0,9546; 0,9428; 0,9239; 0,9377; 0,9155; 0,9729): todos dentro de |z| < 4 (pior z = -2,67), mas sistematicamente do mesmo lado. [hipotese, nao testada] ruido: as familias usam as mesmas sementes e portanto as razoes nao sao independentes entre si; U_0 e K2 nao mostram o padrao (U com 20000 replicas da 1,0168). Nao muda a conclusao: var(R)/V_teo, que e o que o poder usa, fica em 0,95 a 1,04.
 2. A fracao de R fora dos limiares e simetrica (acima/abaixo, ex. K1 0,30: 125 e 136), como esperado de cadeia simetrica; `media(R)` de K1 0,60 tem z = 2,04 (informativo, < 4).
 3. R de K1 rho = 0,98 tem V_teo = 80 e fracao 0,8355, perto do gaussiano 0,8279; a forma gaussiana de R vale ate onde ha comparacao (colunas Gauss), com diferenca absoluta maxima de 0,0116 em K2 rho = 0,90 a 10^8 (`node -p 0.4951-0.4835`; as outras 15 linhas diferem menos, de 0,0010 a 0,0111 em K1 0,45).
-4. **Limites do modelo.** K1 e K2 sao cadeias de memoria curta e simetricas, sem dependencia em p mod algo, nem estrutura de Hecke. R usa **um** numero por sequencia (compara S1_final com +-1,96 sqrt(SUMSQ)); o poder baixo e consequencia de testar uma unica variavel gaussiana contra um aumento de variancia de fator < 7, nao de v2 nem do gerador. Teste bilateral de nivel 5% por celula, sem correcao. Numeros aleatorios comuns entre familias. v2 inteiro (OP-925); 10^9 nao medido.
+4. **Limites do modelo.** K1 e K2 sao cadeias de memoria curta e simetricas, sem dependencia em p mod algo, nem estrutura de Hecke. R usa **um** numero por sequencia (compara S1_final com +-1,96 sqrt(SUMSQ)). [juizo] Dado V, o poder de R e o gaussiano (colunas Gauss e medido concordam a 0,0116), e o poder baixo vem de testar uma unica variavel contra um aumento de variancia de fator < 7; V depende de E|a|^2/E a^2 dos a_p de v2 (V_teo e calculado exato sobre os |a_p| de v2, mas a generalizacao a outros a_p nao foi medida). Teste bilateral de nivel 5% por celula, sem correcao. Numeros aleatorios comuns entre familias. v2 inteiro (OP-925); 10^9 nao medido.
 5. Poder dentro destes dois modelos **nao** e poder contra o sinal real. Descritivo, nao criterio: o S1 real de v2 da R = 0,3224 (`REAL (descritivo)`), dentro dos limiares primarios, na posicao 0,6259 entre as 20000 replicas de U; R7 real = -0,7851, posicao 0,2121. O valor de R real e compativel com U e com qualquer cadeia da grade; como a detectabilidade e baixa, isso nao distingue.
 
 ## 8. A estrutura abstrata aplica-se a outra frente?

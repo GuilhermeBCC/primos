@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-268
-estado_operacional: em_conformidade
+estado_operacional: devolvida
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 5
 criterio_de_morte: morre se f+ do original em x>=1/2 cair fora de [0,66;0,68], ou f+ de v2 em x>=1/2 cair fora de [p2,5;p97,5] da Binomial(n,1/2), ou v2 apresentar zeros com p=1 mod 3 acima de 1e3
 criado_em: 2026-10-14T22:28:43.514Z
-atualizado_em: 2026-10-26T15:24:32.148Z
+atualizado_em: 2026-10-26T15:26:10.408Z
 ---
 
 # T-268 — Comparar f+(x) do psiE original com v2: o vies de sinal em x>=1/2 vem do guarda que nunca testa -c[0]? (OP-941)

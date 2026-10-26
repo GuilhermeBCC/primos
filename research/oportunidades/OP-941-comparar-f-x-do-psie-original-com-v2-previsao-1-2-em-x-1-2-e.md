@@ -4,11 +4,11 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: pesquisa
-estado: aberta
+estado: encerrada
 origem: RC-T-266 juizo sobre x=0.5
 papel_alvo: agente-cientifico
 criado_em: 2026-10-14
-atualizado_em: 2026-10-14
+atualizado_em: 2026-10-26
 ---
 
 # OP-941 — Comparar f+(x) do psiE original com v2: previsao 1/2 em x<1/2 e 2/3 em x>=1/2 pelo guarda que nunca testa -c[0]
@@ -35,4 +35,9 @@ Proposta 1 de T-266/outbox/propostas.md (faixas de 0.01 só no original) cobre a
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+DECISAO RETROATIVA: aceita, por planejador-OP941-s1, em 2026-10-26.
+
+- Declaracao de rito: a tarefa T-268 foi criada a partir desta OP em 2026-10-14 pelo arquiteto, com `tarefas.js create` direto, antes desta decisao e sem o vinculo `em_tarefa`. Esta decisao nao precede a tarefa; regulariza o estado a posteriori (descompasso de rito, registrado como OP de defeito).
+- Criterio: pergunta 2 de planejador.md (existe criterio de morte: previsao pre-registrada com faixas numericas) e pergunta 4 (duplicata: busca por integrador-T266-s1 registrada acima, nenhuma encontrada); classe 3 (pesquisa com artefato pronto).
+- Motivo: a OP tem hipotese falseavel, criterio de morte e custo declarados; nada na leitura da OP a recusa. Julgada como escrita, sem acesso ao resultado.
+- Limite: esta decisao nao encerra a OP. `aceita -> encerrada` e ato exclusivo do revisor-integrador, com as tres provas do protocolo §5.

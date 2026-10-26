@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-268
 ator: critico-T268-s1
 severidade: menor
-estado: aberta
+estado: resolvida
 origem: revisao critica avulsa
 criado_em: 2026-10-26T12:22:47-03:00
-atualizado_em: 2026-10-26T12:22:47-03:00
+atualizado_em: 2026-10-26T12:28:16-03:00
 ---
 
 # RC-T-268 — T-268 sobrevive a refutacao: criterio de morte nao dispara; oraculo 0/25 e por construcao e 486644 nao esta ligado ao sentinela de T-248/T-259

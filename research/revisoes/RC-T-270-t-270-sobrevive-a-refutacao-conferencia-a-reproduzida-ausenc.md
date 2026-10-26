@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-270
 ator: critico-T270-s1
 severidade: menor
-estado: aberta
+estado: resolvida
 origem: revisao critica de T-270
 criado_em: 2026-10-26T19:29:09-03:00
-atualizado_em: 2026-10-26T19:29:09-03:00
+atualizado_em: 2026-10-26T19:35:20-03:00
 ---
 
 # RC-T-270 — T-270 sobrevive a refutacao: conferencia (a) reproduzida, ausencia de ETH nao tem lacuna que mude a conclusao; ressalvas de forma

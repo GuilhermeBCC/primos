@@ -4,7 +4,7 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aceita
+estado: encerrada
 origem: T-270
 criado_em: 2026-10-26
 atualizado_em: 2026-10-26

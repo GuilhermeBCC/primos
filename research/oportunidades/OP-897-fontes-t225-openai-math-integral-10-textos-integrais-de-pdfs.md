@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: em_tarefa
+estado: encerrada
 origem: T-231 (proposta 1 do executor cientifico-T231-s1, confirmada por critico-T231-s1)
 criado_em: 2026-10-11
 atualizado_em: 2026-10-26

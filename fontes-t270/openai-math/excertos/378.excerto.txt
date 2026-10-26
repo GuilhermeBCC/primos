@@ -1,0 +1,79 @@
+THE EXPONENTIAL TIME HYPOTHESIS IS FALSE
+OPENAI
+Abstract. We give a deterministic algorithm for exactly counting the satisfying assignments of
+an arbitrary k-CNF formula. For every fixed k ⩾ 2, on a formula with n variables and m clauses,
+our algorithm uses space and runs in time m)Ok (1) 2 n/(log n) 1 +o(1) . Our algorithm
+2
+polyk(n, m) (n +
+refutes the Exponential Time Hypothesis (ETH), which postulates that deciding 3-SAT on n variables
+[... linhas omitidas 14-71 do texto integral ...]
+2 OPENAI
+Theorem 1.1. For each fixed k ⩾ 2, there exists a deterministic algorithm that, given a k-CNF F
+on n ⩾ 20 declared variables with m clauses, computes #F as defined in (1.1) in
+√
+(n + m)Ok(1)2Ok(n log log n/ log n)
+bit operations and (n + m)Ok(1) bits of space. For each fixed D > 0, its running time on inputs with
+m ⩽ Dn is √
+(n + m)Ok,D(1)2Ok,D(n/ log n).
+The rational interpolation argument in Section 6.4 gives the weaker exponent Ok(ρ(n)), where
+n(log log n)2 n
+ρ(n) = √ = .
+log n 1 +o(1)
+[... linhas omitidas 93-133 do texto integral ...]
+probability. □
+Note that runtime bounds of the form 2o(n) do not transfer under general polynomial-time
+reductions (2no(1) would be needed for this), so our result does not imply that general NP problems
+admit subexponential time algorithms. However we do obtain subexponential time algorithms for
+counting graph colorings and perfect matchings.
+Corollary 1.3. On simple graphs with v vertices and e edges, the number of independent sets and,
+for each fixed q ⩾ 2, the number of proper q-colorings can be computed deterministically in 2o(v) time
+and polyq(v, e) space. The number of perfect matchings can be computed deterministically in 2o(v+e)
+time and poly(v, e) space.
+THE EXPONENTIAL TIME HYPOTHESIS IS FALSE 3
+[... linhas omitidas 147-171 do texto integral ...]
+decidable in deterministic time 2O(n) with an NP oracle.
+Corollary 1.4. Let CL(n) be the minimum number of noninput gates in a circuit computing L on
+{0, 1}n, allowing arbitrary Boolean gates of fan-in at most two and unrestricted fan-out. There exist
+a language L ∈ ENP and a constant c > 0 such that
+CL(n) > c n log n for infinitely many n. (1.2)
+[... linhas omitidas 181-260 do texto integral ...]
+Theorem 1.1 refutes ETH, SETH, Gap-ETH, and NSETH. Indeed, testing whether the exact count
+is positive or zero decides both satisfiability and unsatisfiability in deterministic 2o(n)(n+m)Ok(1) time
+for every fixed k; deciding satisfiability also solves the Gap-ETH promise problem. The deterministic
+algorithm also refutes the bounded-error randomized versions of ETH [DHM+14, Section 1] and
+SETH [CDL+16, Definition 2.1], and of Gap-ETH. It does not conflict with unconditional exponential
+lower bounds for restricted proof systems such as regular resolution [BI13]. In 2016, Ryan Williams
+refuted the Merlin–Arthur version of SETH (MA-SETH) by giving a protocol that certifies k-CNF
+unsatisfiability in 2n/2 poly(n, m) time [Wil16, Theorem 3.3].
+[... linhas omitidas 273-307 do texto integral ...]
+Our refutation of ETH and SETH removes one basis for the hardness claims above. Some
+of the same lower bounds follow from weaker hypotheses that may still hold. For example, the
+lower bounds for longest common subsequence and regular-expression matching follow from the
+Orthogonal Vectors Conjecture (OVC) [BK15, BI16]. OVC asserts that for every fixed ε > 0, no
+O(N 2−ε poly(d))-time algorithm can decide whether two sets of N Boolean vectors of dimension
+d contain an orthogonal pair, one vector from each set. The reduction from SAT to Orthogonal
+Vectors shows that SETH implies OVC [Wil05, VW19]. The lower bounds for Fréchet distance,
+graph diameter approximation, and the treewidth dependence of Independent Set and Dominating
+Set also follow from the hypothesis that unrestricted CNF-SAT admits no 2(1−δ)n poly(n, m)-time
+algorithm for any constant δ > 0 [Bri14, RV13, LMS18]. Theorem 1.1 gives a running-time guarantee
+for each fixed clause width k, while this hypothesis allows the width to grow with n.
+To obtain a faster algorithm for a target problem from our SAT algorithm, we need a reduction in
+the other direction, from that problem to fixed-width SAT, that controls the number of variables.
+Set Splitting with sets of size at most k has such a reduction [CDL+16, Observation 3.6]: use one
+Boolean variable per element to specify its side of the split. For each set, one clause requires at least
+[... linhas omitidas 324-412 do texto integral ...]
+Theorem 1.1 invites a renewed search for algorithms for problems whose known hardness results
+relied on ETH or SETH. The examples in Section 1.1.3 suggest both immediate consequences and
+problems for which new algorithmic ideas are needed.
+[... linhas omitidas 417-3623 do texto integral ...]
+Appendix C. Additional Consequences of Refuting ETH
+Theorem 1.1 gives a circuit lower bound and subexponential-time algorithms for inverting Boolean
+maps with constant output locality. The fixed-density case gives the quantitative circuit lower bound
+in Corollary 1.4. Both circuit arguments use only the decision version of our 3-SAT algorithm. Exact
+preimage counting uses its full counting guarantee.
+C.1. Circuit lower bounds for ENP. For the qualitative bound below, write SIZE(O(n)) for the
+languages having nonuniform circuits with O(n) bounded-fan-in AND, OR, and NOT gates.
+Corollary C.1. We have
+ENP ⊈ SIZE(O(n)).
+Proof. Williams proved that if ETH is false, then ENP does not have linear-size circuits [Wil13,
+Theorem 6.1]. Apply this implication to the deterministic subexponential-time 3-SAT algorithm

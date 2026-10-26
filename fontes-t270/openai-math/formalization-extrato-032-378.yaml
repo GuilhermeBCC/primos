@@ -1,0 +1,14 @@
+status:
+  scope: "Partial progress."
+  # Entries use source-qualified declaration names and the files containing them.
+
+    - comparator_config: ComparatorChallenges/HodgeConjectureCMAbelianVarieties/main.json
+      declaration: HodgeCM.hodge_conjecture_for_cm_abelian_varieties
+      file: ComparatorChallenges/HodgeConjectureCMAbelianVarieties/Solution.lean
+
+    - comparator_config: ComparatorChallenges/SubexponentialSAT.json
+      declaration: OAI.Algorithms.SubexponentialSAT.SqrtLogSpace.exact_count_and_sat
+      file: OAI/Algorithms/SubexponentialSAT/SqrtLogSpace/Final.lean
+
+review:
+  status: unchecked

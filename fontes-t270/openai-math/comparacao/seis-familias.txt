@@ -1,0 +1,22 @@
+# conferencia: familias 003, 007, 011, 012, 021, 026 de openai/math, fd4aeeb2 -> 7ef5c0cc (T-270, cientifico-T270-s1, 2026-10-26)
+
+## A. extrato de CONTENTS.md (nivel do texto)
+comando: node fontes-t225/scripts/familias.js <CONTENTS.md de 7ef5c0cc5ca4> 003 007 011 012 021 026 | sha256sum
+novo : 62143b575b1dff88cc165352d52929f614b42cb9cf16b1f57d8ace6733c4d8bd  (7743 bytes)
+antigo: 62143b575b1dff88cc165352d52929f614b42cb9cf16b1f57d8ace6733c4d8bd  (7743 bytes)  (fontes-t225/openai-math/CONTENTS-familias.txt, extraido de fd4aeeb2)
+cmp: IDENTICOS
+sha256 do CONTENTS.md integral de 7ef5c0cc5ca4: 080badcb677fb80be0e695c21a8ec88bcb3a46dd3e3078ca10061e6b289be175
+
+## B. extrato de lean/formalization.yaml (as 10 configs usadas por T-225)
+comando: node fontes-t225/scripts/formaliz.js <formalization.yaml> QuasiRiemannHypothesis DirichletSevenEighths HeckeSevenEighths SiegelZeros OrdinaryElliott OrdinaryTwoPointCorrelations JointDickman Jacobsthal JacobsthalImproved PrimeGaps | sha256sum
+novo : 43aa0fe2b366ff1242c96a5bf193100540da7dce4ec7dcb08ce9269c7b24ca0c
+antigo: 43aa0fe2b366ff1242c96a5bf193100540da7dce4ec7dcb08ce9269c7b24ca0c  (fontes-t225/openai-math/formalization-extrato.yaml)
+
+## C. hunks de CONTENTS.md entre os dois commits e posicao das familias (controle positivo)
+comando: git diff -U0 fd4aeeb2ee4f 7ef5c0cc5ca4 -- CONTENTS.md | grep -E '^@@'   (clone --filter=blob:none --no-checkout, GNU grep 3.0, git 2.47.1.windows.2)
+@@ -3 +3 @@
+@@ -755 +755 @@ We prove Uchida's conjec
+@@ -1963 +1963,10 @@ We prove the three-
+@@ -9139,0 +9149,16 @@ We prove a unifor
+linha inicial de cada familia em CONTENTS.md novo (awk sobre '^**NNN. '): 003=66 007=166 011=266 012=300 021=570 026=650 | 032=755 079=1963 378=9154; proxima familia apos 026 = 027 em 666
+leitura: hunks em 3 (contagem 721/373), 755 (032), 1963 (079), 9149-9164 (378 nova); nenhum em 66-181, 266-315, 570-585, 650-665. Os hunks em 755, 1963 e 9149 reencontram 032, 079 e 378: o instrumento enxerga mudanca de familia.

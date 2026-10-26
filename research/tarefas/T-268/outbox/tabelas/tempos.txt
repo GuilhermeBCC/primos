@@ -1,0 +1,4 @@
+fase_ap parede_s=66 cpu_s_somada=345.61 pedacos=40
+fase_cmp parede_s=106 cpu_s_somada=553.13 pedacos=40
+total parede_s=172
+fase_orac parede_s=40 primos=25

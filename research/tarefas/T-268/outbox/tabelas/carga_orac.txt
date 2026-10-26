@@ -1,0 +1,1 @@
+antes LoadPercentage=63 FreePhysicalMemoryKB=7775916 hora=2026-10-14T19:45:06.2053456-03:00

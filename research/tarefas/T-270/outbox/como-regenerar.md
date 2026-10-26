@@ -35,6 +35,8 @@ Proveniência, licença e profundidade de leitura: `research/tarefas/T-270/fonte
 
 ## 2. Bundle
 
+**Atenção:** `build` e `refresh` pelo `manifesto-montagem.md` não funcionam mais: ele cita 15 caminhos `fontes-t270/…` que foram movidos para `research/tarefas/T-270/fontes-externas/`. A integridade se confere por `cmp` de cada arquivo de `bundle/arquivos/fontes-t270/` contra `fontes-t270/` ou `fontes-externas/` (14 idênticos; 2 diferentes, os que ganharam cabeçalho: `README.md` e `varreduras/COMANDOS.md`).
+
 O bundle `bundle:25461751-69ff-4171-8791-c0b1c8fb6c79` foi montado assim:
 
 ```

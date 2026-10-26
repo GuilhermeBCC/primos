@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aberta
+estado: em_tarefa
 origem: T-231 (proposta 1 do executor cientifico-T231-s1, confirmada por critico-T231-s1)
 criado_em: 2026-10-11
-atualizado_em: 2026-10-11
+atualizado_em: 2026-10-26
 ---
 
 # OP-897 — fontes-t225/openai-math/integral: 10 textos integrais de PDFs rastreados no Git sem licenca de redistribuicao conferida
@@ -34,5 +34,11 @@ A tarefa derivada falha se, ao fim, algum dos 10 sidecars `fontes-t225/openai-ma
 `ls research/oportunidades | grep -v log.md | grep -i -E "licen|copyright|redistrib|nascid|porta|fonte-externa|fontes-extern|fontes-t"` (critico-T231-s1, 2026-10-11): nenhuma OP sobre licença; OP-265 trata de fonte externa fora do bundle, defeito diferente.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-10-26 por `planejador-OP897-s1`.** Encaminhada para `T-271`.
+
+**Decisão do dono em 2026-10-26 (chat):** "manter". Contexto: o dono foi informado de que o repositório openai/math tem LICENSE Apache-2.0 (`fontes-t270/openai-math/LICENSE`, sha256 `c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4`, OP-943) e de que a licença por manuscrito não foi conferida; a opção apresentada era manter acrescentando o aviso de licença aos arquivos.
+
+**Critério da decisão:** manter os integrais com o aviso exigido pela Apache-2.0 §4 — (a) cópia da licença acompanhando os arquivos, (b) aviso de modificação (texto extraído por pdftotext dos PDFs, não os PDFs originais) e (c) preservação do NOTICE, se houver. A licença por manuscrito segue não conferida e o aviso não a substitui. Registro da decisão do dono, não ato do planejador.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

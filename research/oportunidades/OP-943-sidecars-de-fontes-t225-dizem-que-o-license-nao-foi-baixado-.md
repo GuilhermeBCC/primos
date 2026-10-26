@@ -4,7 +4,7 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: aceita
 origem: T-270
 criado_em: 2026-10-26
 atualizado_em: 2026-10-26
@@ -33,5 +33,7 @@ Registro: sem tarefa derivada. Morre se OP-897 ja registrar o LICENSE Apache-2.0
 Parecer RC-T-270 (research/revisoes) e outbox/propostas.md de T-270 trazem o mesmo fato; nao busquei outras OP alem de OP-897 (citada em propostas.md de T-270); [relato: nao conferido por busca].
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-10-26 por `planejador-OP897-s1`, como insumo de `T-271` (derivada de OP-897), sem tarefa própria.** Critério: registro (tipo `registro`) cujo fato — LICENSE Apache-2.0 de openai/math, sha256 `c71d239d…` — alimenta a tarefa que põe o aviso nos integrais. O critério de morte da OP ("morre se OP-897 já registrar o LICENSE Apache-2.0") está atendido: a §Decisão de OP-897 registra o LICENSE e a decisão do dono 2026-10-26 ("manter"). Não encerrada: `aceita → encerrada` é ato do revisor-integrador ao atestar `T-271`.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

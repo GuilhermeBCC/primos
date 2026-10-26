@@ -18,3 +18,5 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-10-26 | sistema | T-270 | criacao | achado em T-270: Sidecars de fontes-t225 dizem que o LICENSE nao foi baixado, mas ele existe e e Apache-2.0 (relevante a OP-897) | bdce54fa7c45 |
 | 2 | 2026-10-26 | revisor-critico | T-270 | extensao | corpo preenchido pelo critico a partir da proposta 1 de T-270, confirmada | 82a11ee2d8cb |
+| 3 | 2026-10-26 | planejador | planejador-OP897-s1 | reclassificacao | aberta para aceita: o fato da licença Apache-2.0 vira insumo de T-271, derivada de OP-897 após a decisão do dono 2026-10-26 (manter); encerrar fica com o integrador | 38c08f644d7f |
+| 4 | 2026-10-26 | planejador | planejador-OP897-s1 | correcao | wikilink por id de OP não resolve no validador; trocado por texto simples para o preflight passar | 9eaf8bfeee2e |

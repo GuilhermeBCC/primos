@@ -1,0 +1,29 @@
+---
+tipo_documento: operacao.evento
+estado_documental: final
+autoria: Guilherme Farias Lima
+gerado_por: sistema-operacional
+criado_em: 2026-10-26T15:21:37.830Z
+atualizado_em: 2026-10-26T15:21:37.830Z
+id: 12f91cd4-1bf1-4e99-b700-59dc09480852
+evento_id: 12f91cd4-1bf1-4e99-b700-59dc09480852
+tarefa_id: T-267
+sequencia: 10
+tipo_evento: tarefa.transicao
+ocorrido_em: 2026-10-26T15:21:37.830Z
+hash_anterior: d36708a42157471e7f9f1db7a995dbe9735045919c81c6a7ef7916fab2f74ae9
+hash: c77ab37f0660e7d9a3cb4ab1215f45cb91dc1b13bcd91ae1fec556ae2732322c
+estado_anterior: em_conformidade
+estado_destino: devolvida
+motivo: return_for_formal_fix (papel §1 item 7, §3, §7, §11; precedente T-264/T-265/T-266). Hashes (preregistro 37b775fd, 4 codigos, resultado.md sha256 LF 844d24de, igual ao log), cabecalhos, .log.md, preflight PASSOU e RC-T-267 (menor, sem bloqueante) conferem; reprovam so tres frases de outbox/resultado.md (copia viva@844d24de, sem copia congelada pois a outbox e nova) que excedem o medido, vinculando o defeito: (1) secao 4 (linha 48 ss.; 'Criterio de morte' e 'Leitura em termos de poder', linha 75): omite que o limiar 0,20 era inatingivel por estatistica de nivel nessa celula: RC-T-267 checagem teorica, V<=(1+rho)/(1-rho)=1,857 em K1 rho=0,30, poder bilateral de N(0,V) contra limiares de N(0,1) <=0,153<0,20 (V_teo medido 1,6948, Gauss 0,1342 na propria tabela). Dizer que o disparo era determinado por V antes de qualquer replica, e a corrida o confirma. (2) linha 75: 'R enxerga mais que theta de K1 rho=0,10 em diante' excede o medido: K1 0,10 R 0,0670 [0,0569;0,0788] contem theta 0,0590 (dif ~0,008, ~1 SE; stats_t267.txt e stats_t264.txt); o suporte e rho>=0,30 (K1 0,1305 vs 0,0535; K2 0,0875 vs 0,0615). (3) linha 91 (secao 7 item 4): 'o poder baixo e consequencia de testar uma unica variavel gaussiana ... nao de v2 nem do gerador' e juizo/hipotese escrita como fato; V depende de E|a|^2/E a^2 dos a_p de v2; falta marca [juizo]. Sugestoes NAO vinculantes (medir de novo antes de aplicar): (1) 'dado V<=1,857 o poder de R em K1 0,30 e <=0,153: o criterio de 0,20 nao podia ser atingido por estatistica de nivel nesta celula'; (2) 'de rho=0,30 em diante; rho<=0,10 dentro do ruido de M=2000'; (3) '[juizo] dado V, o poder de R e o gaussiano'. Preservar regiao congelada (preregistro, codigos, congelamento, tabelas): so resultado.md muda; nao se reexecuta nada e o criterio de morte nao muda. Julgadas e aceitas: lease de executando vencida na interrupcao da API e readquirida com lease.js acquire (22:23:01Z) antes do congelamento (22:23:54Z) e da corrida, declarado em resultado.md secao 1; codigo fbe1d41d (19:22:56) 1 min 49 s antes do texto do preregistro eda38411 (19:24:45), saidas so em bd001383 (19:42:10), declarado na secao 1 (git log --format com --diff-filter=A). Apos reentrega corrigida e conferida pelo critico, fecha-se com --status falhou --por-criterio-de-morte; tarefa nao nasceu de OP-confirmar em integracao.
+ator: integrador-T267-s1
+outbox_sha256: 1bed0276b86feb2b3a09f56763beabe7fc0d65aa1f85b2e5ddfd5d62dcd72290
+outbox_markdown_sha256: propostas.md=e9b020c2659dd3ca82994b6170e7b40f1ad6a26fa5ccc6c8022371e773828dd9;resultado.log.md=0f723cf6904ffa0a38fcd5c12f40bbaa4ff8bf66879bf335a2f7b6af1b7d022d;resultado.md=844d24def6ce60df7b50e4eb0a62f6204e8ffd1d35f919de4821775018017448
+outbox_codigo_sha256: gera-copias-t267.js=0d9abfbfa8f121a331ffe90cd0cfdd06f100d0d74015d85418761eeeac233dd6;stats-t267.js=71f5548115152a95b046027725f3ef7f02cff6be27ef6508e238223122de61d0
+---
+
+# Evento 000010 — tarefa.transicao
+
+## Motivo
+
+return_for_formal_fix (papel §1 item 7, §3, §7, §11; precedente T-264/T-265/T-266). Hashes (preregistro 37b775fd, 4 codigos, resultado.md sha256 LF 844d24de, igual ao log), cabecalhos, .log.md, preflight PASSOU e RC-T-267 (menor, sem bloqueante) conferem; reprovam so tres frases de outbox/resultado.md (copia viva@844d24de, sem copia congelada pois a outbox e nova) que excedem o medido, vinculando o defeito: (1) secao 4 (linha 48 ss.; 'Criterio de morte' e 'Leitura em termos de poder', linha 75): omite que o limiar 0,20 era inatingivel por estatistica de nivel nessa celula: RC-T-267 checagem teorica, V<=(1+rho)/(1-rho)=1,857 em K1 rho=0,30, poder bilateral de N(0,V) contra limiares de N(0,1) <=0,153<0,20 (V_teo medido 1,6948, Gauss 0,1342 na propria tabela). Dizer que o disparo era determinado por V antes de qualquer replica, e a corrida o confirma. (2) linha 75: 'R enxerga mais que theta de K1 rho=0,10 em diante' excede o medido: K1 0,10 R 0,0670 [0,0569;0,0788] contem theta 0,0590 (dif ~0,008, ~1 SE; stats_t267.txt e stats_t264.txt); o suporte e rho>=0,30 (K1 0,1305 vs 0,0535; K2 0,0875 vs 0,0615). (3) linha 91 (secao 7 item 4): 'o poder baixo e consequencia de testar uma unica variavel gaussiana ... nao de v2 nem do gerador' e juizo/hipotese escrita como fato; V depende de E|a|^2/E a^2 dos a_p de v2; falta marca [juizo]. Sugestoes NAO vinculantes (medir de novo antes de aplicar): (1) 'dado V<=1,857 o poder de R em K1 0,30 e <=0,153: o criterio de 0,20 nao podia ser atingido por estatistica de nivel nesta celula'; (2) 'de rho=0,30 em diante; rho<=0,10 dentro do ruido de M=2000'; (3) '[juizo] dado V, o poder de R e o gaussiano'. Preservar regiao congelada (preregistro, codigos, congelamento, tabelas): so resultado.md muda; nao se reexecuta nada e o criterio de morte nao muda. Julgadas e aceitas: lease de executando vencida na interrupcao da API e readquirida com lease.js acquire (22:23:01Z) antes do congelamento (22:23:54Z) e da corrida, declarado em resultado.md secao 1; codigo fbe1d41d (19:22:56) 1 min 49 s antes do texto do preregistro eda38411 (19:24:45), saidas so em bd001383 (19:42:10), declarado na secao 1 (git log --format com --diff-filter=A). Apos reentrega corrigida e conferida pelo critico, fecha-se com --status falhou --por-criterio-de-morte; tarefa nao nasceu de OP-confirmar em integracao.

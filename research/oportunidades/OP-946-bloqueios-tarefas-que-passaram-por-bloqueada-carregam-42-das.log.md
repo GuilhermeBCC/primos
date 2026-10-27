@@ -1,0 +1,20 @@
+---
+id: research.historico.oportunidades-op-946-bloqueios-tarefas-que-passaram-por-bloqueada-carregam-42-das
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-946-bloqueios-tarefas-que-passaram-por-bloqueada-carregam-42-das.md
+criado_em: 2026-10-26
+atualizado_em: 2026-10-26
+---
+
+# Histórico — OP-946-bloqueios-tarefas-que-passaram-por-bloqueada-carregam-42-das.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-10-26 | sistema | T-272 (revisao critica, critico-T272-s1) | criacao | achado em T-272 (revisao critica, critico-T272-s1): Bloqueios: tarefas que passaram por bloqueada carregam 42% das transicoes e 44% das rodadas (T-272) | 00f3b3a27854 |
+| 2 | 2026-10-26 | revisor-critico | T-272 | extensao | corpo preenchido pelo revisor-critico critico-T272-s1: rodadas e horas em bloqueada medidas por mim (953 de 2161 rodadas nas tarefas com bloqueio; 246 rodadas tocam bloqueada), estratificacao por era, criterio de morte | 41e6868bcab4 |

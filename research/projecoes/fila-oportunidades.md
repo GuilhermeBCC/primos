@@ -12,7 +12,7 @@ atualizado_em: 2026-10-26
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 942.
+Total: 944.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -99,6 +99,8 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-940 | `registro` | aberta | — | T-262 via RC-T-262 | 2026-10-14 | [[research/oportunidades/OP-940-t-262-falhou-por-absorcao-algebrica-leitura-de-theta-lin-em-]] |
 | OP-942 | `registro` | aberta | — | T-269 (critico-T269-s1, proposta 2 confirmada) | 2026-10-26 | [[research/oportunidades/OP-942-a-cornacchia-de-m2-ec-psie-cpp-tem-exito-em-14-15-dos-primos]] |
 | OP-944 | `defeito` | aberta | — | T-271 | 2026-10-26 | [[research/oportunidades/OP-944-aviso-apache-de-t-271-url-do-license-ausente-nos-sidecars-pd]] |
+| OP-945 | `pesquisa` | aberta | — | T-272 (revisao critica, critico-T272-s1) | 2026-10-26 | [[research/oportunidades/OP-945-re-teste-do-checklist-de-entrega-candidata-g-com-codificacao]] |
+| OP-946 | `pesquisa` | aberta | — | T-272 (revisao critica, critico-T272-s1) | 2026-10-26 | [[research/oportunidades/OP-946-bloqueios-tarefas-que-passaram-por-bloqueada-carregam-42-das]] |
 
 ## Aceitas
 

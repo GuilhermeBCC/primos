@@ -195,3 +195,4 @@
 {"numero":null,"id":"Z-097","evento":"resolvida","de":"aberta","ator":"zelador-2026-10-12-s1","motivo":"reescoparTask (tarefas.js) agora troca o 'CRITERIO DE MORTE: <antigo>' embutido em ## Instrucoes pelo novo via instrucoesComMorteNova, ou anexa nota quando a redacao nao coincide exatamente; teste novo 'Z-097' em research/testes/operacao.test.js (passa). npm test antes: 432 tests, 424 pass, 0 fail, 8 skipped; depois: 433 tests, 425 pass, 0 fail, 8 skipped. As 10 tarefas ja reescopadas ficam como registro datado (nota, nao reescrita). Mudanca so afeta reescopos futuros; nao altera tarefas em curso","op":null,"em":"2026-10-12T14:13:10.164Z"}
 {"numero":99,"id":"Z-099","evento":"reserva","em":"2026-10-13T15:46:41.408Z"}
 {"numero":100,"id":"Z-100","evento":"reserva","em":"2026-10-26T15:30:54.477Z"}
+{"numero":101,"id":"Z-101","evento":"reserva","em":"2026-10-27T00:41:03.882Z"}

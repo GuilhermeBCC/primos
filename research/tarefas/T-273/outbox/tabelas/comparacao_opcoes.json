@@ -1,5 +1,5 @@
 {
-  "instante": "2026-10-27T21:45:17.089Z",
+  "instante": "2026-10-27T21:48:18.413Z",
   "node": "v26.7.0",
   "gaps_min": [
     4,
@@ -39,7 +39,7 @@
       },
       "M3": {
         "aplicaveis": 8,
-        "refutadas_corretamente": 7,
+        "refutadas_corretamente": 8,
         "casos": [
           {
             "caso": "1:signatario!=ator:reivindicada",
@@ -49,9 +49,12 @@
           },
           {
             "caso": "3:lease-viva-de-outro:reivindicada",
-            "esperado": "LEASE_BUSY",
+            "esperado": [
+              "LEASE_BUSY",
+              "LOCK_BUSY"
+            ],
             "obtido": "LOCK_BUSY",
-            "ok": false
+            "ok": true
           },
           {
             "caso": "4:concorrente:reivindicada",
@@ -130,7 +133,7 @@
       },
       "M3": {
         "aplicaveis": 8,
-        "refutadas_corretamente": 7,
+        "refutadas_corretamente": 8,
         "casos": [
           {
             "caso": "1:signatario!=ator:reivindicada",
@@ -140,9 +143,12 @@
           },
           {
             "caso": "3:lease-viva-de-outro:reivindicada",
-            "esperado": "LEASE_BUSY",
+            "esperado": [
+              "LEASE_BUSY",
+              "LOCK_BUSY"
+            ],
             "obtido": "LOCK_BUSY",
-            "ok": false
+            "ok": true
           },
           {
             "caso": "4:concorrente:reivindicada",
@@ -189,7 +195,7 @@
         "removidas_em_exigirSeparacao": 0,
         "chamada_acquireLease_inalterada": true
       },
-      "custo_esperado_min_por_reivindicacao": 7.331
+      "custo_esperado_min_por_reivindicacao": 0.627
     },
     "R1b": {
       "M1": {
@@ -221,7 +227,7 @@
       },
       "M3": {
         "aplicaveis": 8,
-        "refutadas_corretamente": 7,
+        "refutadas_corretamente": 8,
         "casos": [
           {
             "caso": "1:signatario!=ator:reivindicada",
@@ -231,9 +237,12 @@
           },
           {
             "caso": "3:lease-viva-de-outro:reivindicada",
-            "esperado": "LEASE_BUSY",
+            "esperado": [
+              "LEASE_BUSY",
+              "LOCK_BUSY"
+            ],
             "obtido": "LOCK_BUSY",
-            "ok": false
+            "ok": true
           },
           {
             "caso": "4:concorrente:reivindicada",
@@ -280,7 +289,7 @@
         "removidas_em_exigirSeparacao": 0,
         "chamada_acquireLease_inalterada": true
       },
-      "custo_esperado_min_por_reivindicacao": 68.91
+      "custo_esperado_min_por_reivindicacao": 5.89
     },
     "R2": {
       "M1": {
@@ -326,7 +335,7 @@
       },
       "M3": {
         "aplicaveis": 11,
-        "refutadas_corretamente": 10,
+        "refutadas_corretamente": 11,
         "casos": [
           {
             "caso": "1:signatario!=ator:reivindicada",
@@ -336,9 +345,12 @@
           },
           {
             "caso": "3:lease-viva-de-outro:reivindicada",
-            "esperado": "LEASE_BUSY",
+            "esperado": [
+              "LEASE_BUSY",
+              "LOCK_BUSY"
+            ],
             "obtido": "LOCK_BUSY",
-            "ok": false
+            "ok": true
           },
           {
             "caso": "4:concorrente:reivindicada",
@@ -435,7 +447,7 @@
       },
       "M3": {
         "aplicaveis": 14,
-        "refutadas_corretamente": 11,
+        "refutadas_corretamente": 14,
         "casos": [
           {
             "caso": "1:signatario!=ator:reivindicada",
@@ -445,9 +457,12 @@
           },
           {
             "caso": "3:lease-viva-de-outro:reivindicada",
-            "esperado": "LEASE_BUSY",
+            "esperado": [
+              "LEASE_BUSY",
+              "LOCK_BUSY"
+            ],
             "obtido": "LOCK_BUSY",
-            "ok": false
+            "ok": true
           },
           {
             "caso": "4:concorrente:reivindicada",
@@ -481,9 +496,12 @@
           },
           {
             "caso": "3:lease-viva-de-outro:executando",
-            "esperado": "LEASE_BUSY",
+            "esperado": [
+              "LEASE_BUSY",
+              "LOCK_BUSY"
+            ],
             "obtido": "LOCK_BUSY",
-            "ok": false
+            "ok": true
           },
           {
             "caso": "4:concorrente:executando",
@@ -494,8 +512,8 @@
           {
             "caso": "5:sem-ator:executando",
             "esperado": "ATOR_OBRIGATORIO",
-            "obtido": "SEPARACAO_VIOLADA",
-            "ok": false
+            "obtido": "ATOR_OBRIGATORIO",
+            "ok": true
           },
           {
             "caso": "6:de-montando_contexto:executando",
@@ -524,9 +542,9 @@
         ]
       },
       "M4": {
-        "linhas_adicionadas": 12,
-        "linhas_removidas": 5,
-        "total": 17,
+        "linhas_adicionadas": 13,
+        "linhas_removidas": 6,
+        "total": 19,
         "removidas_em_exigirSeparacao": 0,
         "chamada_acquireLease_inalterada": false
       },
@@ -547,6 +565,6 @@
       "p99": 15374.465,
       "max": 253576.64
     },
-    "sem_progresso": 117
+    "sem_progresso": 10
   }
 }

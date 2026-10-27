@@ -1,0 +1,38 @@
+ACHADO  fontes-t275/ext/excertos/long_gaps.excerto.txt | There is an absolute constant c > 0 such that, for all
+ACHADO  fontes-t275/ext/excertos/long_gaps.excerto.txt | This improves (1.1) by a factor log2 X.
+ACHADO  fontes-t275/ext/excertos/long_gaps.excerto.txt | More recently, an argument by GPT 5.6 Sol [13]
+ACHADO  fontes-t275/ext/excertos/long_gaps.excerto.txt | improving the work of Ford, Green, Konyagin and Tao and the subsequent
+ACHADO  fontes-t275/ext/excertos/long_gaps.excerto.txt | The auxiliary primes lie in (z, y]
+ACHADO  fontes-t275/ext/excertos/long_gaps.excerto.txt | By the Chinese remainder theorem, choose 0 ≤ b < Q
+ACHADO  fontes-t275/ext/excertos/long_gaps.excerto.txt | Proposition 1.2 handles the remaining positions S.
+ACHADO  fontes-t275/ext/excertos/long_gaps.excerto.txt | Choose the classes ap for w < p ≤ z successively and greedily.
+ACHADO  fontes-t275/ext/excertos/long_gaps.excerto.txt | Rankin [14] improved this to
+ACHADO  fontes-t275/ext/excertos/ten-proofs-cap9.excerto.txt | Rk(3) ≥ 380k/5 − O(1)
+ACHADO  fontes-t275/ext/excertos/ten-proofs-cap9.excerto.txt | The saturated-matrix construction is not new; its application to R(3, 
+ACHADO  fontes-t275/ext/excertos/ten-proofs-cap9.excerto.txt | Together with (2), this gives
+ACHADO  fontes-t275/ext/excertos/fkm-prop2.excerto.txt | Proposition 2. For any prime p and any α, β ∈ Fp×, we have
+ACHADO  fontes-t275/ext/excertos/fkm-prop2.excerto.txt | Very recently, Y. Zhang [12, Lemma 12] made a crucial use of this esti
+ACHADO  fontes-t275/PrimeGaps186/README.md | The Lean results remain **conditional on three explicit input axioms**
+ACHADO  fontes-t275/PrimeGaps186/README.md | `PrimeGap186.physical_integral_bounds` assumes 104 outer and 45 inner
+ACHADO  fontes-t275/PrimeGaps186/README.md | it does not discharge any Lean
+ACHADO  fontes-t275/PrimeGaps186/README.md | These estimates are established in the cited literature, but remain un
+ACHADO  fontes-t275/PrimeGaps186/Challenge.lean | axiom PrimeGap186.kloosterman3_bound :
+ACHADO  fontes-t275/PrimeGaps186/formalization.yaml | status: "self-assessed"
+ACHADO  fontes-t275/LongGapsBetweenPrimes/formalization.yaml | status: "self-assessed"
+ACHADO  fontes-t275/ten-proofs/formalization.yaml | status: "agent-reviewed"
+ACHADO  fontes-t275/ten-proofs/README.md | A superexponential lower bound for multicolor
+ACHADO  artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex | The state-of-the-art lower bounds on maximal prime gaps
+ACHADO  fontes-legadas/brain/pesquisas/primos_gaps/conexao_cramer_crt.md | **Esta sessão demonstrou que gaps maximais naturais SÃO bacias CRT nat
+ACHADO  fontes-legadas/brain/pesquisas/primos_gaps/conexao_cramer_crt.md | ## Teorema Descoberto
+ACHADO  fontes-legadas/brain/pesquisas/teoria_rh/uniformidade_elliott_halberstam.md | **Território novo:** Não existe na literatura um resultado de tipo BV 
+ACHADO  fontes-legadas/brain/pesquisas/teoria_rh/uniformidade_elliott_halberstam.md | A maquinaria de Zhang (2013) e Maynard-Tao (2013) para gaps entre prim
+ACHADO  artigos/06_tensorial_uniformity/en/main.tex | can be used in the Maynard--Tao sieve for bounded gaps between primes.
+ACHADO  fontes-legadas/brain/concluidas/relacao_quadrado_primo/resultados/sintese_experimental.md | K_crit(B) ~ 1.93 * p_B
+ACHADO  fontes-legadas/brain/concluidas/relacao_quadrado_primo/revisao_final.md | o ratio K/p_k cresce (2.65 para k=25)
+ACHADO  fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/primos_ramsey_inevitabilidade_estrutural.md | S(n) ≤ R_n(3) − 2
+ACHADO  artigos/_outros-do-legado/brain/objetivos/obj_6_riemann_hypothesis/analises/paper_primorial_dilation.md | **Zhang (2014, incondicional):** BDH vale além de $x^{1/2}$
+controle-neg ausente (ok) fontes-t275/ext/excertos/long_gaps.excerto.txt | Jacobsthal
+controle-neg ausente (ok) fontes-t275/ext/excertos/long_gaps.excerto.txt | G(X) ≥ c log X log2 X log4 X
+controle-neg ausente (ok) fontes-t275/PrimeGaps186/README.md | unconditional
+controle-neg ausente (ok) fontes-t275/ext/excertos/ten-proofs-cap9.excerto.txt | Paley
+trechos: 33, achados 33, ausentes 0; controles negativos achados 0/4

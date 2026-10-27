@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-275
-estado_operacional: montando_contexto
+estado_operacional: executando
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 5
 criterio_de_morte: morre se, lidos os enunciados e o metodo dos tres resultados, nenhuma afirmacao do projeto sob os objetivos ficar superada, contradita ou sem precedencia — nesse caso o resultado e so o registro congelado
 criado_em: 2026-10-27T21:43:20.273Z
-atualizado_em: 2026-10-27T21:44:45.705Z
+atualizado_em: 2026-10-27T22:19:20.583Z
 ---
 
 # T-275 — Mapear os repositorios openai/PrimeGaps186, openai/LongGapsBetweenPrimes e openai/ten-proofs contra os objetivos (gaps, Jacobsthal, Ramsey/Paley)

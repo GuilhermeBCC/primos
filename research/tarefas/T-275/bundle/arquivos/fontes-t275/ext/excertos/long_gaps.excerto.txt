@@ -1,0 +1,88 @@
+IMPROVED LONG GAPS BETWEEN PRIMES
+OPENAI
+Abstract. We prove that, for all suﬃciently large X,
+G(X ) ≫ log X(log2 X)2 log4 X
+(log3 X)2 ,
+where G(X) is the largest gap between consecutive primes not exceeding X and logj denotes the
+j-fold iterated logarithm. The proof is due to GPT 6 Astra.
+1. Introduction
+Let pn denote the nth prime and let G(X) = maxpn+1≤X (pn+1 − pn). We write logj for the j-fold
+iterated logarithm. Westzynthius [15] ﬁrst proved that G(X)/ log X → ∞. Erdős [3] subsequently
+obtained
+G(X ) ≫ log X log2 X ,
+(log3 X)2
+and Rankin [14] improved this to
+G(X ) ≫ log X log2 X log4 X . (1.1)
+(log3 X )2
+Erdős discussed the diﬃculty of improving Rankin’s estimate in [4], and later asked whether its
+constant could be made arbitrarily large [5], originally oﬀering a $10,000 prize for this improve-
+ment [1]. This was proved independently by Maynard [11] and by Ford, Green, Konyagin and
+Tao [8]. Their subsequent joint work [9] gave the quantitative bound
+G(X) ≫ log X log2 X log4 X .
+log3 X
+More recently, an argument by GPT 5.6 Sol [13], posted on the Erdős Problems website [1], gives
+the further bound
+G(X) ≫ log X log2 X ,
+log4 X
+improving the work of Ford, Green, Konyagin and Tao and the subsequent joint work with Maynard.
+We prove the following bound.
+Theorem 1.1. There is an absolute constant c > 0 such that, for all suﬃciently large X,
+G(X ) ≥ c log X(log2 X)2 log4 X .
+(log3 X)2
+This improves (1.1) by a factor log2 X. The main input is the following statement about translates
+of a set of integers. Put Q(x) = p≤x p.
+Proposition 1.2 (Short translates). There is an absolute constant 0 < δ < 1/2 such that the
+following holds for all suﬃciently large x. Let x < H ≤ x(log x)2, let Q = Q(x), and let S ⊆
+[1, H] ∩ Z have cardinality k ≤ δx. For every integer 0 ≤ b < Q, there is an integer 1 ≤ t ≤ ex such
+that b + Qt + s is composite for every s ∈ S.
+1
+The estimates are uniform in H, b, and S. Section 2 outlines the choice of weight and its
+truncation. Section 3 deduces Theorem 1.1 from Proposition 1.2; Section 4 proves the proposition.
+All implicit constants are absolute unless a dependence is indicated.
+In the accompanying GitHub repository openai/LongGapsBetweenPrimes, we have included a
+complete Lean proof of Theorem 1.1 in LongGapsBetweenPrimes.lean.
+[... linhas omitidas 67-74 do texto integral ...]
+z = xC , x D = eκx, T = ⌊ex⌋.
+y = exp (log x)C ,
+We choose δ suﬃciently small in terms of these constants. The auxiliary primes lie in (z, y], and
+P = z<p≤y p is their product. For large x, we have H < z < y < Q. The lower cutoﬀ z makes
+interactions between diﬀerent forms small; the upper cutoﬀ y leaves room to truncate a product of
+divisor sums at D and still average it over 1 ≤ t ≤ T .
+[... linhas omitidas 83-174 do texto integral ...]
+3. The Erdős–Rankin construction
+The deduction is a straightforward modiﬁcation of the Erdős–Rankin argument, as presented
+in [6, §2.2]. We use Proposition 1.2 in place of the ﬁnal assignment of a distinct unused prime to
+each remaining position.
+Proof of Theorem 1.1 assuming Proposition 1.2. For a suﬃciently small absolute constant η > 0,
+put
+H= η x(log x)2 log3 x , w = (log x)4, z = H log3 x/(5 log2 x).
+(log2 x)2
+Then 2H/x < w < z < x/2 and log H = (1 + o(1)) log x. Write Q = Q(x). For each prime p ≤ x,
+we choose a residue ap (mod p); it covers the positions n ∈ [1, H] ∩ Z with n ≡ ap (mod p). Choose
+ap = 0 for p ≤ w and for z < p ≤ x/2. A composite survivor in [1, H] cannot have a prime factor
+greater than x/2, since the complementary factor would be between 2 and 2H/x < w. Thus the
+surviving set S0 consists of primes and z-smooth integers, whose prime factors are all at most z.
+Let Ψ(H, z) count all positive z-smooth integers at most H, including 1. Rankin’s argument [14,
+Lemma II] gives Ψ(H, z) ≤ Hσ p≤z(1 − p−σ)−1 for 0 < σ < 1. Take u = log H/ log z =
+5 log2 x/ log3 x and σ = 1 − log u/ log z. Mertens’ estimates, together with p1−σ − 1 ≤ (u −
+1) log p/ log z, give, for an absolute constant C,
+Ψ(H, z) ≪ H log z exp(−u log u + Cu).
+3
+The right-hand side is H(log x)−4+o(1), so Ψ(H, z) ≤ H/(log x)3 for large x. The sharper estimates
+of de Bruijn [2] are not needed here. By the prime number theorem, |S0| ≤ π(H) + Ψ(H, z) ≪
+H/ log x.
+Choose the classes ap for w < p ≤ z successively and greedily. At prime p this removes at least a
+1/p fraction of the remaining positions. Let S be the set left after these choices. Mertens’ product
+estimate gives
+|S| ≤ |S0| (1 − 1/p) ≪ H log w ≪ H(log2 x)2 ≪ ηx. (3.1)
+log x log z (log x)2 log3 x
+w<p≤z
+Choose arbitrary classes for x/2 < p ≤ x and discard any further positions covered from S. For
+suﬃciently small η, the remaining set satisﬁes |S| ≤ δx.
+By the Chinese remainder theorem, choose 0 ≤ b < Q with b ≡ −ap (mod p) for every prime
+p ≤ x. For a covered position n, the integer b + Qt + n is divisible by its covering prime for
+every t ≥ 1, and is greater than that prime. Proposition 1.2 handles the remaining positions S.
+It supplies 1 ≤ t ≤ ex such that N + 1, . . . , N + H are composite, where N = b + Qt. Since
+log Q(x) = (1 + o(1))x by the prime number theorem, N ≤ exp((2 + o(1))x). Taking x = (log X)/3
+gives
+H = (1 + η log X(log2 X)2 log4 X

@@ -12,7 +12,7 @@ atualizado_em: 2026-10-27
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 946.
+Total: 949.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -103,6 +103,9 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-946 | `pesquisa` | aberta | — | T-272 (revisao critica, critico-T272-s1) | 2026-10-26 | [[research/oportunidades/OP-946-bloqueios-tarefas-que-passaram-por-bloqueada-carregam-42-das]] |
 | OP-947 | `defeito` | aberta | — | T-272 (revisor-integrador, integrador-T272-s1) | 2026-10-26 | [[research/oportunidades/OP-947-t-273-e-t-274-criadas-sem-apontar-rc-t-272-nem-as-correcoes-]] |
 | OP-948 | `registro` | aberta | — | T-273 | 2026-10-27 | [[research/oportunidades/OP-948-vigia-do-criterio-de-morte-empirico-de-t-273-reexecutar-medi]] |
+| OP-949 | `defeito` | aberta | — | T-273 (integrador-T273-s1; RC-T-273 achado 1) | 2026-10-27 | [[research/oportunidades/OP-949-claim-ttl-ms-sem-teto-na-aresta-contexto-pronto-executando-e]] |
+| OP-950 | `defeito` | aberta | — | T-273 (integrador-T273-s1; RC-T-273 achado 3) | 2026-10-27 | [[research/oportunidades/OP-950-lease-de-execucao-adquirida-antes-da-checagem-de-separacao-a]] |
+| OP-951 | `registro` | aberta | — | T-273 (integrador-T273-s1; RC-T-273 achado 2) | 2026-10-27 | [[research/oportunidades/OP-951-res-t-273-secao-3-atribui-a-rejeicao-de-r1b-a-op-426-op-446-]] |
 
 ## Aceitas
 

@@ -1,0 +1,1219 @@
+{
+  "motor": "rg-harness",
+  "motor_versao": "ripgrep 14.1.1 (rev eecfd55deb)",
+  "motor_porque": "nao ha binario `rg` no PATH; o ripgrep que responde aqui e o embutido no executavel do Claude Code, despachado por ARGV0=rg. Rota FRAGIL: o caminho e versionado e some quando o harness atualizar",
+  "semantica_matcher": "ripgrep com reconferencia JavaScript apenas das linhas devolvidas; divergencia inversa nao aferida",
+  "paridade_bidirecional_aferida": false,
+  "consultas": [
+    "PrimeGaps186",
+    "LongGapsBetweenPrimes",
+    "ten-proofs",
+    "ten advances",
+    "Erd[oő]s problem",
+    "Erd[oő]s 183",
+    "GPT 6 Astra",
+    "Jacobsthal"
+  ],
+  "modo": "regex",
+  "ignorar_caso": true,
+  "raizes": [
+    "artigos",
+    "fontes-legadas",
+    "fontes-t225/git",
+    "research/evidencias",
+    "research/labs",
+    "research/linhagens",
+    "research/objetivos"
+  ],
+  "arquivos_declarados": [],
+  "arquivos_varridos": 2156,
+  "arquivos_ilegiveis": [
+    "artigos/06_tensorial_uniformity/en/main.pdf",
+    "artigos/07_selberg_duplication/preprint_selberg_duplication.pdf",
+    "artigos/09_paley_clique_ramsey/preprint_paley_clique_ramsey.pdf",
+    "artigos/_outros-do-legado/labs/curvas_elipticas_schoof/artigo/preprint_cm_resonance.pdf",
+    "artigos/_outros-do-legado/labs_archive/relacao_primo_quadrado_avancado/paper_kummercarries.pdf",
+    "artigos/_outros-do-legado/labs_archive/relacao_primo_quadrado_avancado/paper_spectralsquarefree.pdf",
+    "artigos/extras/revisao_documentos_teoricos/pub2_fita_laboratorio/artigo2_fita_laboratorio.pdf",
+    "artigos/extras/revisao_documentos_teoricos/pub3_nota_autocorrelacao/nota_autocorrelacao_hl.pdf",
+    "artigos/figuras/fig1_ck_growth.pdf",
+    "artigos/figuras/fig1_ck_growth.png",
+    "artigos/figuras/fig2_rho_theorem.pdf",
+    "artigos/figuras/fig2_rho_theorem.png",
+    "artigos/figuras/fig3_angular_dist.pdf",
+    "artigos/figuras/fig3_angular_dist.png",
+    "artigos/figuras/fig4_m2_thermometer.pdf",
+    "artigos/figuras/fig4_m2_thermometer.png",
+    "artigos/puzzle135_dossie/dossie_puzzle135.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/bhowmik_barman_2022_peisert_complete_subgraphs_arxiv2205.03928.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/bhowmik_barman_2023_cliques_orders_three_four_paley_type_arxiv2301.07021.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/bringmann_kane_pujahari_2020_moments_trace_frobenius_arithmetic_progressions_arxiv2010.15325.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/bringmann_kane_pujahari_2021_odd_moments_trace_frobenius_arxiv2112.08205.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/brouwer_martin_2021_triple_intersection_numbers_paley_arxiv2109.03654.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/buchaev_tsfasman_2026_quadratic_residue_patterns_length_4_5_arxiv2607.17418.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/carlitz_1956_number_solutions_particular_equation_finite_field.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/carlitz_1956_scan_pages/carlitz_1956_page_01.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/carlitz_1956_scan_pages/carlitz_1956_page_02.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/carlitz_1956_scan_pages/carlitz_1956_page_03.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/carlitz_1956_scan_pages/carlitz_1956_page_04.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/carlitz_1956_scan_pages/carlitz_1956_page_05.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/conrad_2014_quadratic_residue_patterns_modulo_prime.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/dawsey_mccarthy_2020_formula_3_6_crop.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/dawsey_mccarthy_2020_formulas_3_7_3_11_crop.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/dawsey_mccarthy_2020_generalized_paley_complete_subgraphs_arxiv2006.14716.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/dawsey_mccarthy_2020_p7_formula_3_6.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/dawsey_mccarthy_2020_p7_formula_3_6_700dpi.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/dawsey_mccarthy_2021_hypergeometric_functions_modular_forms_arxiv2101.06303.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/evans_pulham_sheehan_1981_complete_subgraphs_pulham.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/fuselier_2007_hypergeometric_finite_fields_modular_forms_elliptic_curves.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/greene_1987_hypergeometric_functions_finite_fields.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/greene_1987_p83_corollary_3_14.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/greene_1987_p84_theorem_3_15.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/greene_1987_p90_theorem_4_9.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/greene_1987_p97_theorem_4_37.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/greene_1987_theorems_3_15_3_20-09.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/greene_1987_theorems_3_15_3_20-10.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1985_scan_pages/katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus_page_01.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1985_scan_pages/katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus_page_02.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1985_scan_pages/katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus_page_03.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1985_scan_pages/katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus_page_04.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1985_scan_pages/katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus_page_05.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1985_scan_pages/katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus_page_06.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1985_scan_pages/katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus_page_07.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1985_scan_pages/katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus_page_08.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1985_scan_pages/katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus_page_09.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1987_scan_pages/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_01.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1987_scan_pages/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_02.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1987_scan_pages/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_03.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1987_scan_pages/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_04.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1987_scan_pages/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_05.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1987_scan_pages/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_06.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1987_scan_pages/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_07.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1987_scan_pages/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_08.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1987_scan_pages/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_09.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1987_scan_pages/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_10.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1987_scan_pages/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_11.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/kiritchenko_tsfasman_vladuts_zakharevich_2025_quadratic_residue_patterns_k3_arxiv2403.16326.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/kovacikova_2018_induced_subgraphs_srg_arxiv1812.05353.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/kunisky_yu_2023_sos_lower_bound_paley_clique.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/mccarthy_springfield_2024_hypergeometric_orbits_generalized_paley.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/parnami_agrawal_rajwade_1982_jacobi_sums_cyclotomic_numbers.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/parnami_agrawal_rajwade_1982_scan_pages/parnami_agrawal_rajwade_1982_jacobi_sums_cyclotomic_numbers_page_01.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/parnami_agrawal_rajwade_1982_scan_pages/parnami_agrawal_rajwade_1982_jacobi_sums_cyclotomic_numbers_page_02.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/parnami_agrawal_rajwade_1982_scan_pages/parnami_agrawal_rajwade_1982_jacobi_sums_cyclotomic_numbers_page_03.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/parnami_agrawal_rajwade_1982_scan_pages/parnami_agrawal_rajwade_1982_jacobi_sums_cyclotomic_numbers_page_04.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/parnami_agrawal_rajwade_1982_scan_pages/parnami_agrawal_rajwade_1982_jacobi_sums_cyclotomic_numbers_page_05.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/parnami_agrawal_rajwade_1982_scan_pages/parnami_agrawal_rajwade_1982_jacobi_sums_cyclotomic_numbers_page_06.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/parnami_agrawal_rajwade_1982_scan_pages/parnami_agrawal_rajwade_1982_jacobi_sums_cyclotomic_numbers_page_07.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/pech_2014_highly_regular_strongly_regular_graphs_arxiv1404.7716.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/reichard_2014_srg_7_vertex_condition_arxiv1401.6816.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/yip_2020_clique_number_paley_prime_power_arxiv2004.01175.pdf"
+  ],
+  "linhas_divergentes": 0,
+  "lotes_do_motor": 6,
+  "hits": [
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex",
+      "linha": 14,
+      "trecho": "\\title{\\textbf{Algebraic Degeneracy at the Jacobsthal Boundary:\\\\Solution Counting and Symmetry in Extremal Modular Coverings}}"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex",
+      "linha": 23,
+      "trecho": "Given the first $n$ primes, a \\textit{modular covering} of length $K$ is an assignment of phases $\\phi_{p_i} \\in \\{0, \\dots, p_i-1\\}$ such that every integer in $[0, K-1]$ is congruent to some $\\phi_{p_i}$ modulo $p_i$. The maximum achievable $K$ is governed by Jacobsthal's function $j(P_n\\#)$. We perform exact enumeration of the solution set $\\mathcal{S}(K)$ for all primorials up to $P_{10}\\# = 29\\#$ (phase space $> 6.4 \\times 10^9$). Our main finding is that at the critical boundary $K_{crit} = j(P_n\\#) - 1$, the number of valid coverings collapses to a small residual degeneracy --- exactly $\\mathcal{N} = 2$ for four of five tested cases ($n = 6, 7, 8, 10$). The two extremal solutions differ only in the phases of the two largest primes, related by a CRT-consistent translation with shifts $(\\Delta_{n-1}, \\Delta_n) = (p_{n-1}-2, 2)$. For $n = 9$, the degeneracy increases to $\\mathcal{N} = 12$, decomposing as $\\mathbb{Z}_2 \\times \\mathbb{Z}_3 \\times \\mathbb{Z}_2$. We conjecture that this $\\mathbb{Z}_2$ symmetry is the fundamental algebraic invariant of the Jacobsthal boundary, and that hierarchical prime locking --- small primes lose all freedom while large primes retain residual degrees of freedom --- is universal. Supporting context includes: validation of $K_{crit}$ against OEIS A048670 for all primorials up to $97\\#$, confirmation of the quadratic scaling $K_{crit} = O(n^2)$ consistent with Iwaniec's theorem, and analysis of solver effort near the transition."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex",
+      "linha": 29,
+      "trecho": "A natural but under-explored question is whether \\textit{deterministic} systems --- those governed by rigid mathematical laws rather than stochastic constraint generation --- exhibit analogous phase transitions. In this paper, we study the Modular Covering Problem over primorial moduli, where the arithmetic of prime numbers provides a fully deterministic constraint structure via the Chinese Remainder Theorem (CRT). The satisfiability boundary of this problem coincides with Jacobsthal's function $j(P_n\\#)$, a classical object of analytic number theory \\cite{Erdos50,Iwaniec78}."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex",
+      "linha": 31,
+      "trecho": "Our central contribution is not the phase transition itself (which follows from the definition of Jacobsthal's function) but rather the \\textbf{algebraic structure of the solution set at the critical boundary}. Through exact enumeration of the full phase space $\\prod_{p \\le B} p$ (reaching $6.5 \\times 10^9$ for $B = 29$), we discover that the extremal coverings exhibit a clean symmetry structure dominated by a $\\mathbb{Z}_2$ factor, with a hierarchical locking phenomenon where small primes are rigidly constrained while large primes retain residual freedom. These findings connect the combinatorics of extremal covering systems with the algebraic geometry of the Jacobsthal boundary."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex",
+      "linha": 42,
+      "trecho": "The satisfiability boundary is governed by \\textbf{Jacobsthal's function} $j(m)$, defined as the smallest integer $j$ such that every sequence of $j$ consecutive integers contains at least one coprime to $m$. Equivalently, $j(m) - 1$ is the length of the longest run of consecutive integers all sharing a common factor with $m$. For the primorial $P_n\\# = \\prod_{i=1}^{n} p_i$, a covering of length $K$ exists if and only if $K < j(P_n\\#)$, giving:"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex",
+      "linha": 71,
+      "trecho": "\\caption{Cross-validation of $K_{crit}$ against Jacobsthal's function (OEIS A048670). $^*$For $B=97$, the solver timed out at 1200s for $K=258$ rather than proving UNSAT; the value $j(97\\#) = 258$ is cited from the OEIS and not independently confirmed by our solver.}"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex",
+      "linha": 135,
+      "trecho": "\\section{Main Result: Algebraic Degeneracy of the Jacobsthal Boundary}"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex",
+      "linha": 164,
+      "trecho": "\\caption{Exact solution counts near the Jacobsthal boundary. The number of valid coverings collapses monotonically to a small residual degeneracy at $K_{crit}$, then to zero.}"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex",
+      "linha": 201,
+      "trecho": "At the Jacobsthal boundary, the small primes are rigidly locked with zero residual freedom, while the largest primes retain the only combinatorial degrees of freedom."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex",
+      "linha": 218,
+      "trecho": "Jacobsthal's function and covering systems have been studied since Erd\\H{o}s \\cite{Erdos50}. The quadratic upper bound $j(P_n\\#) = O(n^2)$ was proved by Iwaniec \\cite{Iwaniec78}. Computational evaluations of $j(P_n\\#)$ for small primorials are tabulated in the OEIS \\cite{OEIS_A048670}; larger values have been computed by Hajdu and Saradha \\cite{HajduSaradha12}. The state-of-the-art lower bounds on maximal prime gaps (which are related to Jacobsthal's function for smooth moduli) were established by Ford, Green, Konyagin, Maynard, and Tao \\cite{FGKMT18}."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex",
+      "linha": 227,
+      "trecho": "%    Jacobsthal. Declared verification: a Lean formalization of the statement is described in lean-docs/021.md (line 9);"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex",
+      "linha": 229,
+      "trecho": "%  - Costello-Watts, arXiv:1208.5342v2 [read: extract], lines 21-30: Jacobsthal asked whether h(k) <= C k^2;"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex",
+      "linha": 241,
+      "trecho": "% (as reported by the sources above) and cite the unrestricted O(n^2) question as Jacobsthal's."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex",
+      "linha": 245,
+      "trecho": "The sentence ``The quadratic upper bound $j(P_n\\#) = O(n^2)$ was proved by Iwaniec \\cite{Iwaniec78}'' is not supported by the body of that paper, nor by the 1971 paper it builds on [read: Iwaniec 1978, full text, OCR layer, pages 227--229 by OCR only, pages 225, 226, 230 and 231 also by image; Iwaniec 1971, pages 1--3 and 28--30 by image, pages 4--27 not read]. In the papers' notation, $C(r)$ is the maximal length of a run of consecutive integers each divisible by one of $r$ primes chosen arbitrarily, and $C_0(r)$ is the same for the first $r$ primes. (i)~1978, Corollary: $C(r) \\ll r^2 \\log^2 r$; the Theorem behind it says that every interval of length $c\\,(1-1/q_1)^{-1} \\cdots (1-1/q_r)^{-1} r^2 \\log r$ contains at least $r^2$ integers coprime to $q_1 \\cdots q_r$, with $c$ an absolute constant that is not given a value. (ii)~1978, introduction: the paper says that by the sieve method ``the exponent 2 cannot be reduced'' and presents $C(r) \\ll r^2$ as Jacobsthal's question, not as its own result; it also records, for the first $r$ primes, $C_0(r) \\ll r^2 \\log^2 r$ as proved in its reference~[3], and an added-in-proof estimate $C(r) \\ll r^2 \\log^4 r$ by Vaughan derived from it. (iii)~1971, Theorem~2: $C_0(r) \\ll r^2 \\log^2 r$, and the paper says that the results of its earlier reference imply only $C_0(r) < r^2 \\exp(\\log r)^{13/14}$. In the pages read there is no bound without the logarithm, and the 1978 description of the 1971 result has none either (an absence claim that holds for these pages only). The product $\\prod (1-1/q_i)^{-1}$ is of order $\\log r$ when the $q_i$ are the first $r$ primes (Mertens), which brings the 1978 Theorem back to $r^2 \\log^2 r$; this step is the project's, it is not written in the paper."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex",
+      "linha": 249,
+      "trecho": "\\noindent This does not decide whether $j(P_n\\#) = O(n^2)$ is true. The project records another source, not verified by it (OP-877; \\texttt{openai/math} 021a, Lean review status ``unchecked''), that claims $h(k) \\le C\\,k^2/(\\log\\log 3k)^2$. Correcting the attribution to Iwaniec therefore does not leave $O(n^2)$ without any support: it removes only this citation as its proof. Suggested for the author to decide (NOT applied): attribute to Iwaniec a bound of order $n^2 \\log^2 n$ and present $O(n^2)$ as Jacobsthal's question."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex",
+      "linha": 253,
+      "trecho": "To our knowledge, the present work is the first to perform \\textit{exact enumeration} of the solution set at the Jacobsthal boundary and to characterize its algebraic symmetry structure. The dominant $\\mathbb{Z}_2$ degeneracy and the hierarchical prime locking phenomenon do not appear in the existing literature on covering systems or Jacobsthal's function."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex",
+      "linha": 259,
+      "trecho": "\\item \\textbf{Solution count collapse.} The number of valid coverings $\\mathcal{N}(K)$ decreases monotonically as $K \\to K_{crit}$, collapsing to a small residual degeneracy ($\\mathcal{N} \\in \\{2, 12\\}$) at the Jacobsthal boundary before vanishing entirely at $K_{crit} + 1$ (Table~\\ref{tab:degeneracy})."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex",
+      "linha": 276,
+      "trecho": "\\bibitem{Iwaniec78} H.~Iwaniec. On the problem of Jacobsthal. \\textit{Demonstratio Math.}, 11:225--231, 1978."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex",
+      "linha": 279,
+      "trecho": "\\bibitem{OEIS_A048670} OEIS Foundation. Sequence A048670: Jacobsthal function at primorials. \\url{https://oeis.org/A048670}."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "artigos/extras/bacias_compostas_crt/bacias_compostas_crt.tex",
+      "linha": 31,
+      "trecho": "The results indicate that the phenomenon is not explained solely by the numerical scale of CRT solutions nor by chance, but by the combinatorial geometry of modular coverings. The study proposes an experimental taxonomy distinguishing viability, internal robustness, and lateral elasticity, suggesting a new computational approach to investigate composite intervals, the Jacobsthal function, and modular covering systems."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "artigos/extras/bacias_compostas_crt/bacias_compostas_crt.tex",
+      "linha": 312,
+      "trecho": "\\section{Relation to the Jacobsthal Function}"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "artigos/extras/bacias_compostas_crt/bacias_compostas_crt.tex",
+      "linha": 313,
+      "trecho": "\\label{sec:jacobsthal}"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "artigos/extras/bacias_compostas_crt/bacias_compostas_crt.tex",
+      "linha": 315,
+      "trecho": "The problem is directly related to the Jacobsthal function $j(n)$, defined as the smallest positive integer~$m$ such that every block of~$m$ consecutive integers contains at least one coprime to~$n$. Equivalently, $j(n) - 1$ is the length of the longest coprime-free block modulo~$n$."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "artigos/extras/bacias_compostas_crt/bacias_compostas_crt.tex",
+      "linha": 321,
+      "trecho": "This connection validates the experimental framework: the covering problem formulated in Section~\\ref{sec:formulation} is computationally equivalent to the Jacobsthal function for primorial moduli, and the solver's results are consistent with known exact values."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "artigos/extras/bacias_compostas_crt/bacias_compostas_crt.tex",
+      "linha": 358,
+      "trecho": "\\item \\textbf{Literature comparison.} Results should be compared with known Jacobsthal function values and existing methods for prime gap construction~\\cite{Hagedorn2009,Ford2018}."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "artigos/extras/bacias_compostas_crt/bacias_compostas_crt.tex",
+      "linha": 376,
+      "trecho": "The CP-SAT solver independently confirmed coverings up to $K{=}257$ for $B{=}97$, consistent with the known Jacobsthal value $h(25) = 258$~\\cite{Hagedorn2009}. The case $K{=}258$ remains open within the computational budget of this study."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "artigos/extras/bacias_compostas_crt/bacias_compostas_crt.tex",
+      "linha": 378,
+      "trecho": "This decomposition suggests that composite intervals can be studied as basins induced by modular covering systems, and that different energy functions allow shaping these basins. The work opens a path toward systematic analysis of the relationship between primorials, the Jacobsthal function, modular coverage, and computational construction of prime gaps."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "artigos/extras/bacias_compostas_crt/bacias_compostas_crt.tex",
+      "linha": 385,
+      "trecho": "\\textit{Computation of Jacobsthal's function $h(n)$ for $n < 50$},"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "artigos/extras/bacias_compostas_crt/bacias_compostas_crt.tex",
+      "linha": 405,
+      "trecho": "\\textit{On the problem of Jacobsthal},"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/brain/concluidas/relacao_quadrado_primo/resultados/sintese_experimental.md",
+      "linha": 218,
+      "trecho": "11. **K_crit(B) ~ 1.93 * p_B** -- limite Jacobsthal cresce linearmente com o primo."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/brain/pesquisas/complexidade_np_bacias_crt/RESUMO.md",
+      "linha": 37,
+      "trecho": "4. **Conexão Jacobsthal**: K_crit empiricamente alinhado com Iwaniec (1978)"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/brain/pesquisas/complexidade_np_bacias_crt/RESUMO.md",
+      "linha": 48,
+      "trecho": "| 6 | **Comparar com literatura** de Jacobsthal, sistemas de cobertura existentes | 🥉 | pesquisa |"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/resultados/resultados_np_cm_transition_2026-05-15.md",
+      "linha": 72,
+      "trecho": "> Comparação com Jacobsthal: K_crit ≈ 0.43·π(B)² daria ~192K para B=5000, muito maior que nosso k=3-4."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/resultados/resultados_np_cm_transition_2026-05-15.md",
+      "linha": 73,
+      "trecho": "> A razão: o Jacobsthal conta residues mod P_k#, enquanto nós contamos **fatores primos de N_p**."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/brain/pesquisas/primos_gaps/Bacias Compostas Induzidas por CRT.md",
+      "linha": 9,
+      "trecho": "Os resultados indicam que o fenômeno não é explicado apenas pela escala numérica do CRT nem pelo acaso, mas pela geometria combinatória das coberturas modulares. O estudo propõe uma taxonomia experimental entre viabilidade, robustez interna e elasticidade lateral, sugerindo uma nova abordagem computacional para investigar intervalos compostos, função de Jacobsthal e sistemas de cobertura modular."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/brain/pesquisas/primos_gaps/Bacias Compostas Induzidas por CRT.md",
+      "linha": 641,
+      "trecho": "## 11. Relação com a Função de Jacobsthal e Sistemas de Cobertura"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/brain/pesquisas/primos_gaps/Bacias Compostas Induzidas por CRT.md",
+      "linha": 643,
+      "trecho": "O problema estudado está diretamente relacionado à função de Jacobsthal. Dado um inteiro (n), a função de Jacobsthal mede, em uma de suas formulações, o menor comprimento necessário para garantir a presença de um inteiro coprimo a (n) em qualquer bloco de inteiros consecutivos."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/brain/pesquisas/primos_gaps/Bacias Compostas Induzidas por CRT.md",
+      "linha": 653,
+      "trecho": "Entretanto, este trabalho não reivindica prova de valores exatos da função de Jacobsthal. Os resultados são experimentais e dependem da heurística, do limite de iterações e da função de energia. Para provar impossibilidade de cobertura para certos ((B,K)), seria necessário utilizar métodos formais, como busca exaustiva com poda, SAT/ILP ou certificados combinatórios."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/brain/pesquisas/primos_gaps/Bacias Compostas Induzidas por CRT.md",
+      "linha": 669,
+      "trecho": "5. **Comparação com literatura.** É necessário comparar os resultados com valores conhecidos da função de Jacobsthal, sistemas de cobertura e métodos existentes para construção de prime gaps."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/brain/pesquisas/primos_gaps/Bacias Compostas Induzidas por CRT.md",
+      "linha": 719,
+      "trecho": "Essa decomposição sugere que intervalos compostos podem ser estudados como bacias induzidas por sistemas de cobertura modular, e que diferentes funções de energia permitem modular a forma dessas bacias. O trabalho abre caminho para uma análise mais sistemática da relação entre primoriais, Jacobsthal, cobertura modular e construção computacional de gaps entre primos."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/brain/pesquisas/primos_gaps/conexao_cramer_crt.md",
+      "linha": 38,
+      "trecho": "| Amplificação A_c | gap_real / Jacobsthal ≈ 12.5× |"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/brain/pesquisas/primos_gaps/RESUMO.md",
+      "linha": 53,
+      "trecho": "| 6 | **Comparar com literatura**: Jacobsthal exatos, sistemas de cobertura, Ford-Green-Konyagin | 🥉 | pesquisa |"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/brain/pesquisas/primos_gaps/RESUMO.md",
+      "linha": 59,
+      "trecho": "- Falta comparação formal com valores conhecidos de Jacobsthal"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/brain/REGISTRY.md",
+      "linha": 116,
+      "trecho": "| C-020 | Transição NP×CM: Lei Ressonador governa SAT→UNSAT | ✅ | `brain/codigo/pesquisas/primos_curva_eliptica/codigo/np_cm_transition.cpp` — comando no cabeçalho do próprio fonte (`g++ -O3 -march=native -std=c++17 -o npcm np_cm_transition.cpp -lm`); saída em `brain/pesquisas/primos_curva_eliptica/resultados/resultados_np_cm_transition_2026-05-15.md`: 664.579 primos até 10⁷ (332K split, 332K inert), 21 primos ressonantes e 23 não-ressonantes com q ≤ 199, 15s de execução. As \"3 frentes unificadas\" que esta célula abreviava são as declaradas no cabeçalho do fonte: Frente C (K_crit ≈ 0.43·π(B)² no Jacobsthal boundary, SAT→UNSAT) e Frente B (q | N_p com excesso ⟺ (-3/q) = +1). Localizado por `research/entregas/T-009-c-020.md` (11/ago) e medido em disco por `RC-T-032` (13/ago); nomeado aqui em 21/ago para fechar o achado 1 de `RC-C-020`. **O achado 3 de `RC-C-020` continua de pé e não é fechado por esta célula:** o verbo \"governa\" afirma causalidade que evidência de correlação não autoriza | 15/mai |"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/curvas_elipticas_schoof/resultados/resultados_np_cm_transition_2026-05-15.md",
+      "linha": 70,
+      "trecho": "> Comparação com Jacobsthal: K_crit ≈ 0.43·π(B)² daria ~192K para B=5000, muito maior que nosso k=3-4."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/curvas_elipticas_schoof/resultados/resultados_np_cm_transition_2026-05-15.md",
+      "linha": 71,
+      "trecho": "> A razão: o Jacobsthal conta residues mod P_k#, enquanto nós contamos **fatores primos de N_p**."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/red_team_cadeia_sumV_Qp_J.md",
+      "linha": 29,
+      "trecho": "Ela nao prova independentemente a identidade final `J(p)=2u`; essa ancora continua dependendo da reducao quartica/Jacobsthal registrada em `teorias/prova_beta_j_2u.md` e das validacoes associadas."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/red_team_cadeia_sumV_Qp_J.md",
+      "linha": 206,
+      "trecho": "Nao, desde que a conclusao seja limitada ao trecho `sum_A V(A) -> Q(p) -> J(p)`. Promover `J=2u` a teorema final ainda exige a prova quartica/Jacobsthal limpa."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/AUDITORIA_PRECEDENCIA_FINAL_K5_C3_T5_PLANO.md",
+      "linha": 144,
+      "trecho": "referencias/TRANSCRICAO_KATRE_RAJWADE_1987_JACOBSTHAL_ORDEM4.md"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/AUDITORIA_PRECEDENCIA_FINAL_K5_C3_T5_PLANO.md",
+      "linha": 147,
+      "trecho": "Risco: cobre `u_p`/Jacobsthal de ordem `4`, mas nao deve ser confundido com"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/buchaev_tsfasman_2026_quadratic_residue_patterns_length_4_5_arxiv2607.17418.txt",
+      "linha": 21,
+      "trecho": "forl= 3by E. Jacobsthal in his doctoral thesis. For a review of subsequent"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/buchaev_tsfasman_2026_quadratic_residue_patterns_length_4_5_arxiv2607.17418.txt",
+      "linha": 87,
+      "trecho": "In [4], E. Jacobsthal solved the problem forl= 3. Namely, forp= 4k+ 3"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/buchaev_tsfasman_2026_quadratic_residue_patterns_length_4_5_arxiv2607.17418.txt",
+      "linha": 133,
+      "trecho": "why Jacobsthal’s answer is much more complicated."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/buchaev_tsfasman_2026_quadratic_residue_patterns_length_4_5_arxiv2607.17418.txt",
+      "linha": 150,
+      "trecho": "in particular,a 0(p)is the quantityaof Jacobsthal for(RRR), anda 4 is its"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/buchaev_tsfasman_2026_quadratic_residue_patterns_length_4_5_arxiv2607.17418.txt",
+      "linha": 1822,
+      "trecho": "4. E. Jacobsthal,Anwendungen einer formel aus der theorie der quadratis-"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/BUSCA_CITACOES_EPS_CICLOTOMICAS_2026-07-23.md",
+      "linha": 39,
+      "trecho": "- aparecem Jacobi sums e Jacobsthal sums de ordem 4, mas nao triangulos em `Gamma`."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/conrad_2014_quadratic_residue_patterns_modulo_prime.txt",
+      "linha": 298,
+      "trecho": "1This technique of relating Np(ε1,...,ε r) to p/2r goes back at least to Jacobsthal in 1906 when r = 2 [6,"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/conrad_2014_quadratic_residue_patterns_modulo_prime.txt",
+      "linha": 443,
+      "trecho": "its opposite, e.g., (+, +,−) and (−,−, +) together, not separately). In 1906, Jacobsthal"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/conrad_2014_quadratic_residue_patterns_modulo_prime.txt",
+      "linha": 694,
+      "trecho": "[6] E. Jacobsthal, Anwendungen einer Formel aus der Theorie der quadratischen Reste , Dissertation, Univ."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/dawsey_mccarthy_2020_generalized_paley_complete_subgraphs_arxiv2006.14716.txt",
+      "linha": 2407,
+      "trecho": "numbers of order 4 and the corresponding Jacobsthal sum , Math. Scand. 60 (1987), no. 1, 52–62."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/evans_publications_ucsd_2026-07-23.html",
+      "linha": 212,
+      "trecho": "sign ambiguities in Jacobi and Jacobsthal sums,<br>"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/evans_publications_ucsd_2026-07-23.html",
+      "linha": 220,
+      "trecho": "Jacobi and  Jacobsthal, <br>"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/evans_publications_ucsd_2026-07-23.html",
+      "linha": 228,
+      "trecho": "Eisenstein, Jacobi, Jacobsthal and Brewer,<br>"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/evans_publications_ucsd_2026-07-23.html",
+      "linha": 236,
+      "trecho": "of bidecic Jacobi and Jacobsthal sums,<br>"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/evans_publications_ucsd_2026-07-23.html",
+      "linha": 398,
+      "trecho": "(47)&nbsp;&nbsp; R. J. Evans,&nbsp; Determinations of Jacobsthal sums,<br>"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/evans_publications_ucsd_2026-07-23.html",
+      "linha": 400,
+      "trecho": "&nbsp; <a href=\"Jacobsthal.pdf\"> pdf  </a>"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/evans_pulham_sheehan_1981_complete_subgraphs_pulham.txt",
+      "linha": 173,
+      "trecho": "Jacobsthal sum 2, d(u) d(u’ - t) equals 2((t) Kk) +X(C) K(X). Since"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/evans_pulham_sheehan_1981_complete_subgraphs_pulham.txt",
+      "linha": 182,
+      "trecho": "paper of the Lehmers [9]. The well-known relation between Jacobsthal and"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/evans_pulham_sheehan_1981_complete_subgraphs_pulham.txt",
+      "linha": 217,
+      "trecho": "I. B. C. BERNDT AND R. J. EVANS. Sums of Gauss, Jacobi and Jacobsthal. J. Number"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/FICHAMENTO_BUCHAEV_TSFASMAN_2026_QR_LENGTH_4_5.md",
+      "linha": 41,
+      "trecho": "- As referencias historicas incluem Aladov, Jacobsthal, Conrad e KTVZ 2025."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/INDEX.md",
+      "linha": 27,
+      "trecho": "| `katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal.pdf` | S. A. Katre, A. R. Rajwade, \"Resolution of the sign ambiguity in the determination of the cyclotomic numbers of order 4 and the corresponding Jacobsthal sum\", Mathematica Scandinavica 60 (1987), 52-62 | Referencia primaria para numeros ciclotomicos de ordem 4 e soma de Jacobsthal; resolve ambiguidade de sinal em termos de `q=s^2+t^2`. Relevante para normalizacoes de baixa ordem e comparacao com o termo gaussiano `u`. PDF escaneado; paginas renderizadas em `referencias/katre_rajwade_1987_scan_pages/`. |"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/kiritchenko_tsfasman_vladuts_zakharevich_2025_quadratic_residue_patterns_k3_arxiv2403.16326.txt",
+      "linha": 206,
+      "trecho": "which generalizes the above Jacobsthal’s formula, see [ GL, p.223] for historical de-"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/kiritchenko_tsfasman_vladuts_zakharevich_2025_quadratic_residue_patterns_k3_arxiv2403.16326.txt",
+      "linha": 1444,
+      "trecho": "[BE] B.C. Berndt, R.J. Evans , Sums of Gauss, Jacobi, and Jacobsthal , Journal of Number"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/kiritchenko_tsfasman_vladuts_zakharevich_2025_quadratic_residue_patterns_k3_arxiv2403.16326.txt",
+      "linha": 1451,
+      "trecho": "[J] E. Jacobsthal , Anwendungen einer Formel aus der Theorie der quadratischen Reste, Dis-"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/PRECEDENCIA_C5_T5.md",
+      "linha": 62,
+      "trecho": "- Cita historia classica: Aladov, von Sterneck, Jacobsthal, Davenport e Weil."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/PRECEDENCIA_C5_T5.md",
+      "linha": 63,
+      "trecho": "- Conrad registra que Aladov (1896) contou padroes de comprimento 2 e alguns de comprimento 3; von Sterneck (1898) contou padroes de comprimento 3 e 4 com restricoes; Jacobsthal (1906) obteve formulas exatas para comprimentos 2 e 3; Davenport tratou comprimentos maiores nos anos 1930; Weil fornece o controle definitivo via somas de caracteres."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/PRECEDENCIA_C5_T5.md",
+      "linha": 363,
+      "trecho": "2. Katre-Rajwade 1987, \"Resolution of the sign ambiguity in the determination of the cyclotomic numbers of order 4 and the corresponding Jacobsthal sum\", Mathematica Scandinavica 60 (1987), 52-62. DOI: `https://doi.org/10.7146/math.scand.a-12171`."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/PRECEDENCIA_C5_T5.md",
+      "linha": 366,
+      "trecho": "Conclusao: a trilha cyclotomic numbers tem referencias primarias acessiveis e deve ser auditada antes de qualquer claim de originalidade sobre a formula `c_3(Gamma)/T_5`. A prioridade imediata e baixar/fichar Katre-Rajwade 1985 ou a resolucao de ordem 4/Jacobsthal de 1987."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/PRECEDENCIA_C5_T5.md",
+      "linha": 424,
+      "trecho": "### Katre-Rajwade 1987 - Order 4 and Jacobsthal"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/PRECEDENCIA_C5_T5.md",
+      "linha": 426,
+      "trecho": "Referencia: S. A. Katre, A. R. Rajwade, \"Resolution of the sign ambiguity in the determination of the cyclotomic numbers of order 4 and the corresponding Jacobsthal sum\", Mathematica Scandinavica 60 (1987), 52-62."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/PRECEDENCIA_C5_T5.md",
+      "linha": 428,
+      "trecho": "Arquivo local: `referencias/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal.pdf`"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/PRECEDENCIA_C5_T5.md",
+      "linha": 438,
+      "trecho": "- Conecta a resolucao ao correspondente Jacobsthal sum."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/PRECEDENCIA_C5_T5.md",
+      "linha": 455,
+      "trecho": "| Ordem 4/Jacobsthal e ambiguidade de sinal | Conhecido | Katre-Rajwade 1987; relevante para termos Gaussianos/quarticos, nao para `T_5` direto. |"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/TRANSCRICAO_KATRE_RAJWADE_1987_JACOBSTHAL_ORDEM4.md",
+      "linha": 1,
+      "trecho": "# Transcricao Seletiva - Katre-Rajwade 1987, Jacobsthal de Ordem 4"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/TRANSCRICAO_KATRE_RAJWADE_1987_JACOBSTHAL_ORDEM4.md",
+      "linha": 13,
+      "trecho": "S. A. Katre, A. R. Rajwade, \"Resolution of the sign ambiguity in the determination of the cyclotomic numbers of order 4 and the corresponding Jacobsthal sum\", Mathematica Scandinavica 60 (1987), 52-62."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/TRANSCRICAO_KATRE_RAJWADE_1987_JACOBSTHAL_ORDEM4.md",
+      "linha": 18,
+      "trecho": "referencias/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal.pdf"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/TRANSCRICAO_KATRE_RAJWADE_1987_JACOBSTHAL_ORDEM4.md",
+      "linha": 24,
+      "trecho": "referencias/katre_rajwade_1987_scan_pages/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_01.png"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/TRANSCRICAO_KATRE_RAJWADE_1987_JACOBSTHAL_ORDEM4.md",
+      "linha": 25,
+      "trecho": "referencias/katre_rajwade_1987_scan_pages/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_02.png"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/TRANSCRICAO_KATRE_RAJWADE_1987_JACOBSTHAL_ORDEM4.md",
+      "linha": 26,
+      "trecho": "referencias/katre_rajwade_1987_scan_pages/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_03.png"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/TRANSCRICAO_KATRE_RAJWADE_1987_JACOBSTHAL_ORDEM4.md",
+      "linha": 136,
+      "trecho": "## Soma de Jacobsthal"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/TRANSCRICAO_KATRE_RAJWADE_1987_JACOBSTHAL_ORDEM4.md",
+      "linha": 138,
+      "trecho": "Na pagina 2, os autores definem a soma de Jacobsthal correspondente como:"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/TRANSCRICAO_KATRE_RAJWADE_1987_JACOBSTHAL_ORDEM4.md",
+      "linha": 146,
+      "trecho": "Eles citam o resultado classico de Jacobsthal para `q=p`, `p == 1 mod 4`, no qual o valor de `Phi_2(a;p)` depende de a ser quarta potencia, quadrado nao quarta potencia, ou nao quadrado, em termos de `s0` e `t0`."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/TRANSCRICAO_KATRE_RAJWADE_1987_JACOBSTHAL_ORDEM4.md",
+      "linha": 148,
+      "trecho": "## Teorema 2 - Resolucao da soma de Jacobsthal"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/TRANSCRICAO_KATRE_RAJWADE_1987_JACOBSTHAL_ORDEM4.md",
+      "linha": 182,
+      "trecho": "1. somas de Jacobsthal de ordem 4 sao classicas;"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/TRANSCRICAO_KATRE_RAJWADE_1987_JACOBSTHAL_ORDEM4.md",
+      "linha": 188,
+      "trecho": "`J=2u` deve ser tratado como identidade auxiliar beta com precedente estrutural forte em Jacobsthal/cyclotomic numbers de ordem 4."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/TRANSCRICAO_KATRE_RAJWADE_1987_JACOBSTHAL_ORDEM4.md",
+      "linha": 190,
+      "trecho": "Ainda falta uma derivacao formal que transforme `J` numa soma de Jacobsthal ou Jacobi normalizada e explique o fator `2`."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/TRANSCRICAO_KATRE_RAJWADE_1987_JACOBSTHAL_ORDEM4.md",
+      "linha": 245,
+      "trecho": "a partir de uma soma de Jacobi/Jacobsthal, ou transcrever a formula exata em literatura classica que corresponda a este caso."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/SCHEDULER_PESQUISA.md",
+      "linha": 167,
+      "trecho": "| S1-20 | T1/T3 | P1 | DONE | Transcrever seletivamente Katre-Rajwade 1987 para ancorar `u` em Jacobsthal de ordem 4 | `referencias/TRANSCRICAO_KATRE_RAJWADE_1987_JACOBSTHAL_ORDEM4.md` |"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/SCHEDULER_PESQUISA.md",
+      "linha": 296,
+      "trecho": "| S1-149 | T1/T3 | P1 | DONE | Transcrever e validar Katre-Rajwade 1987 para normalizacao quartica de ordem 4 | `referencias/TRANSCRICAO_KATRE_RAJWADE_1987_JACOBSTHAL_ORDEM4.md` + `validacoes/validacao_katre_rajwade_ordem4.py` + `resultados/validacao_katre_rajwade_ordem4.txt`; Teoremas 1 e 2 fichados seletivamente, tabelas de ordem 4 validadas em 12 primos no caso `q=p` |"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/SCHEDULER_PESQUISA.md",
+      "linha": 518,
+      "trecho": "| Katre-Rajwade 1985/1987 sem OCR pesquisavel | Precedentes primarios fortes para problema ciclotomico, ordem 4/Jacobsthal e ordem 5, mas leitura visual minima nao basta para equivalencia com `c_3(Gamma)` | Paginas PNG legiveis extraidas; proximo: OCR/transcricao seletiva |"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/STATUS_GLOBAL_POS_512.md",
+      "linha": 228,
+      "trecho": "referencias/TRANSCRICAO_KATRE_RAJWADE_1987_JACOBSTHAL_ORDEM4.md"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/consolidacao_fechamento_512_masks_v1.md",
+      "linha": 76,
+      "trecho": "| `u` | `-228u` | soma de componentes Jacobsthal/Jacobi e bordas | Alto para precedencia |"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/consolidacao_fechamento_512_masks_v1.md",
+      "linha": 91,
+      "trecho": "Jacobi/Jacobsthal e Paley precisa ser auditada com OCR/transcricao."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/derivacao_c3_gamma_ciclotomica_v1_beta.md",
+      "linha": 134,
+      "trecho": "Interpretacao R1: a expansao numerica fornece um mapa para agrupamento, mas ainda nao substitui uma derivacao simbolica. O proximo passo e comparar grupos de monomios com a parte polinomial, Gaussianos/Jacobsthal, Jacobi sums classicos e o termo `T_5`."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/derivacao_c3_gamma_ciclotomica_v1_beta.md",
+      "linha": 387,
+      "trecho": "Interpretacao R1: a parte corretiva parece completamente ciclotomica/Gaussiana, sem `T5`, e se reduz a 5 representantes de orbitas. A prova simbolica da correcao pode ser atacada por identidades quadraticas/Jacobsthal, independentemente da prova do suporte `15T5`."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/derivacao_c3_gamma_ciclotomica_v1_beta.md",
+      "linha": 447,
+      "trecho": "Interpretacao R1: esta e a primeira reducao estrutural de uma orbita corretiva. Ela mostra que o termo constante `-12` vem de bordas excluidas por `chi^2`, nao do nucleo Jacobsthal `J=2u`. A prova formal restante deve justificar `J=2u` por Jacobi/Jacobsthal e tratar os termos de borda."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/derivacao_c3_gamma_ciclotomica_v1_beta.md",
+      "linha": 642,
+      "trecho": "2. Provar formalmente as identidades auxiliares `J=2u`, `sum_v peso(v)a_v=-2-2u` e as somas cubicas em `v,t` por linguagem ciclotomica/Jacobsthal."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/derivacao_c3_gamma_ciclotomica_v1_beta.md",
+      "linha": 643,
+      "trecho": "3. Provar que o complemento reduz a termos polinomiais e Gaussianos/Jacobsthal."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/derivacao_c3_gamma_ciclotomica_v1_beta.md",
+      "linha": 652,
+      "trecho": "- `referencias/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal.pdf`"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_assinatura_51_v1_beta.md",
+      "linha": 117,
+      "trecho": "parece criar bordas com conteudo Jacobsthal/quartico de ordem 4, capturado por"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_orbitas_risco_complemento_v1_beta.md",
+      "linha": 132,
+      "trecho": "`p-4` vem de uma fibra livre sobre o Jacobsthal `J=2u`."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/evidencias/brain/C-020/evidencia.md",
+      "linha": 40,
+      "trecho": "`brain/codigo/pesquisas/primos_curva_eliptica/codigo/np_cm_transition.cpp` — comando no cabeçalho do próprio fonte (`g++ -O3 -march=native -std=c++17 -o npcm np_cm_transition.cpp -lm`); saída em `brain/pesquisas/primos_curva_eliptica/resultados/resultados_np_cm_transition_2026-05-15.md`: 664.579 primos até 10⁷ (332K split, 332K inert), 21 primos ressonantes e 23 não-ressonantes com q ≤ 199, 15s de execução. As \"3 frentes unificadas\" que esta célula abreviava são as declaradas no cabeçalho do fonte: Frente C (K_crit ≈ 0.43·π(B)² no Jacobsthal boundary, SAT→UNSAT) e Frente B (q | N_p com excesso ⟺ (-3/q) = +1). Localizado por `research/entregas/T-009-c-020.md` (11/ago) e medido em disco por `RC-T-032` (13/ago); nomeado aqui em 21/ago para fechar o achado 1 de `RC-C-020`. **O achado 3 de `RC-C-020` continua de pé e não é fechado por esta célula:** o verbo \"governa\" afirma causalidade que evidência de correlação não autoriza"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/evidencias/brain/C-020/evidencia.md",
+      "linha": 89,
+      "trecho": "Jacobsthal (`≈ 0.43·π(B)²`, a Frente C) \"são medidas de complexidade diferentes\". E `OP-305`"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/evidencias/brain/C-020/evidencia.md",
+      "linha": 148,
+      "trecho": "célula do legado cita, *\"Frente C (K_crit ≈ 0.43·π(B)² no Jacobsthal boundary, SAT→UNSAT)\"*"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/ccl/CCL-sintese-experimental.md",
+      "linha": 249,
+      "trecho": "11. **K_crit(B) ~ 1.93 * p_B** -- limite Jacobsthal cresce linearmente com o primo."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/ces/CES-resultados-np-cm-transition-2026-05-15.md",
+      "linha": 101,
+      "trecho": "> Comparação com Jacobsthal: K_crit ≈ 0.43·π(B)² daria ~192K para B=5000, muito maior que nosso k=3-4."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/ces/CES-resultados-np-cm-transition-2026-05-15.md",
+      "linha": 102,
+      "trecho": "> A razão: o Jacobsthal conta residues mod P_k#, enquanto nós contamos **fatores primos de N_p**."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/psq/PSQ-bacias-compostas-induzidas-por-crt.md",
+      "linha": 45,
+      "trecho": "> - **O que perde precedência.** Tratar como aberta a questão do valor: a l.613 (*\"A hipótese K_crit(97) = 257 permanece plausível, mas exige uma prova de UNSAT para K=258\"*) trata como hipótese o valor que a tabela publica; a l.669 (*\"Comparação com literatura. É necessário comparar os resultados com valores conhecidos da função de Jacobsthal\"*) tem, para K_crit(97), a resposta em Ziller Tab. 2 e Ziller–Morack Tab. 1; a l.687 (*\"Implementar um solver SAT/ILP para verificar satisfatibilidade de casos como (B=97, K=260)\"*) pede o que a tabela já dá, pois com K_crit(97) = 257 não existe cobertura de comprimento 258 nem 260 (uma cobertura de K posições restringe-se a uma de 257). A l.653 (*\"Entretanto, este trabalho não reivindica prova de valores exatos da função de Jacobsthal.\"*) continua exata e não é tocada."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/psq/PSQ-bacias-compostas-induzidas-por-crt.md",
+      "linha": 76,
+      "trecho": "Os resultados indicam que o fenômeno não é explicado apenas pela escala numérica do CRT nem pelo acaso, mas pela geometria combinatória das coberturas modulares. O estudo propõe uma taxonomia experimental entre viabilidade, robustez interna e elasticidade lateral, sugerindo uma nova abordagem computacional para investigar intervalos compostos, função de Jacobsthal e sistemas de cobertura modular."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/psq/PSQ-bacias-compostas-induzidas-por-crt.md",
+      "linha": 708,
+      "trecho": "## 11. Relação com a Função de Jacobsthal e Sistemas de Cobertura"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/psq/PSQ-bacias-compostas-induzidas-por-crt.md",
+      "linha": 710,
+      "trecho": "O problema estudado está diretamente relacionado à função de Jacobsthal. Dado um inteiro (n), a função de Jacobsthal mede, em uma de suas formulações, o menor comprimento necessário para garantir a presença de um inteiro coprimo a (n) em qualquer bloco de inteiros consecutivos."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/psq/PSQ-bacias-compostas-induzidas-por-crt.md",
+      "linha": 720,
+      "trecho": "Entretanto, este trabalho não reivindica prova de valores exatos da função de Jacobsthal. Os resultados são experimentais e dependem da heurística, do limite de iterações e da função de energia. Para provar impossibilidade de cobertura para certos ((B,K)), seria necessário utilizar métodos formais, como busca exaustiva com poda, SAT/ILP ou certificados combinatórios."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/psq/PSQ-bacias-compostas-induzidas-por-crt.md",
+      "linha": 736,
+      "trecho": "5. **Comparação com literatura.** É necessário comparar os resultados com valores conhecidos da função de Jacobsthal, sistemas de cobertura e métodos existentes para construção de prime gaps."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/psq/PSQ-bacias-compostas-induzidas-por-crt.md",
+      "linha": 786,
+      "trecho": "Essa decomposição sugere que intervalos compostos podem ser estudados como bacias induzidas por sistemas de cobertura modular, e que diferentes funções de energia permitem modular a forma dessas bacias. O trabalho abre caminho para uma análise mais sistemática da relação entre primoriais, Jacobsthal, cobertura modular e construção computacional de gaps entre primos."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/psq/PSQ-complexidade-np-bacias-crt-resumo.md",
+      "linha": 36,
+      "trecho": ">   linha 37: `**Conexão Jacobsthal**: K_crit empiricamente alinhado com Iwaniec (1978)`. Não há"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/psq/PSQ-complexidade-np-bacias-crt-resumo.md",
+      "linha": 51,
+      "trecho": ">   [LIDO — excerto: §1–§2 + referências + janelas]: Iwaniec 1978 (*On the problem of Jacobsthal*,"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/psq/PSQ-complexidade-np-bacias-crt-resumo.md",
+      "linha": 62,
+      "trecho": ">   affirmative answer\"* à pergunta de Jacobsthal `h(k) ≪ k²` (l.61)."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/psq/PSQ-complexidade-np-bacias-crt-resumo.md",
+      "linha": 67,
+      "trecho": ">   by\"* Jacobsthal (l.87). Esta nota **não** afirma que não existia cota quadrática publicada antes de"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/psq/PSQ-complexidade-np-bacias-crt-resumo.md",
+      "linha": 90,
+      "trecho": "> - **O que perde precedência.** Tratar como aberta a questão do valor: os itens *\"Prova formal de UNSAT para K=258\"* (l.45) e *\"Comparar com literatura de Jacobsthal, sistemas de cobertura existentes\"* (l.48), e o bloqueador *\"K=258 TIMEOUT não prova UNSAT — precisa de solver mais potente ou certificado\"* (l.53), no que dizem respeito ao valor de K_crit(97): o solver mais potente ou o certificado não são necessários para conhecer o valor, que é o da tabela. A l.23 (*\"K_crit(97) ≥ 257 — confirmado por CP-SAT\"*) e a l.24 (*\"K=257 SAT (713s) → K=258 TIMEOUT (4h)\"*) continuam verdadeiras como relato do lab. Sobre a l.22 e a l.37, ver a nota de T-227, acima."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/psq/PSQ-complexidade-np-bacias-crt-resumo.md",
+      "linha": 113,
+      "trecho": "> - **O que o corpo prova.** Iwaniec 1978, *On the problem of Jacobsthal*, Demonstratio Math. 11 (1978) 225-231 `[LIDO — texto completo, camada OCR; pp. 227-229 só por OCR; pp. 225, 226, 230, 231 conferidas também como imagem]`: Corolário, `C(r) ≪ r² log² r` para `r` primos escolhidos de qualquer modo; o Teorema que o sustenta dá o comprimento `c·∏(1−1/qᵢ)⁻¹·r² log r`, com `c` constante absoluta sem valor numérico. O artigo diz que pelo método do crivo o expoente 2 *\"cannot be reduced\"* e apresenta `C(r) ≪ r²` como pergunta de Jacobsthal, não como resultado seu. Iwaniec 1971, *On the error term in the linear sieve*, Acta Arith. 19 (1971) 1-30 `[LIDO — imagens, revista pp. 1-3 e 28-30; pp. 4-27 não lidas]`: Teorema 2, `C₀(r) ≪ r² log² r` para os `r` primeiros primos. Com `h(k) = j(p₁⋯p_k)` (tradução de `T-240`, que não está nos artigos) é `h(k) ≪ k² log² k` nos dois casos. Nas páginas lidas não há cota `r²` sem log; essa afirmação de ausência vale só para elas."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/psq/PSQ-complexidade-np-bacias-crt-resumo.md",
+      "linha": 114,
+      "trecho": "> - **O que isso faz com as linhas 22 e 37.** A linha 37 diz *\"**Conexão Jacobsthal**: K_crit empiricamente alinhado com Iwaniec (1978)\"*: uma cota superior com `log²` não é alinhada nem desalinhada com dados finitos (B ≤ 97), a relação só pode ser \"compatível\", e o artigo não contém `K_crit`. A linha 22 (*\"Validado analiticamente ✅\"*) não nomeia Iwaniec; a nota de `T-227` a ligou à l.37, e o corpo não sustenta validação analítica do `0,43`."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/psq/PSQ-complexidade-np-bacias-crt-resumo.md",
+      "linha": 158,
+      "trecho": "4. **Conexão Jacobsthal**: K_crit empiricamente alinhado com Iwaniec (1978)"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/psq/PSQ-complexidade-np-bacias-crt-resumo.md",
+      "linha": 169,
+      "trecho": "| 6 | **Comparar com literatura** de Jacobsthal, sistemas de cobertura existentes | 🥉 | pesquisa |"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/psq/PSQ-primos-gaps-conexao-cramer-crt.md",
+      "linha": 69,
+      "trecho": "| Amplificação A_c | gap_real / Jacobsthal ≈ 12.5× |"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/psq/PSQ-primos-gaps-resumo.log.md",
+      "linha": 22,
+      "trecho": "| 4 | 2026-10-12 | revisor-integrador | T-232 (OP-886, RC-T-226, RC-T-232); aplicado por integrador-T232-s2 | extensao | l.17, 52, 53, 59, 60 do original tratam K_crit(97)=257 como ja medido pelo solver com UNSAT de K=258 e comparacao com Jacobsthal exatos pendentes; Ziller 2019 Tab. 2 e Ziller-Morack 2017 Tab. 1 (pre-prints arXiv, extratos) publicam j(P_25)=258, logo K_crit(97)=257 (ponte de Bacias §2; CP-SAT nao auditado); nota datada registra a perda de precedencia dos itens e do bloqueador da l.59 para esse ponto, sem retratar nada; Hagedorn 2009 (fonte periodica anterior) nao lido por T-232, sem afirmacao de prioridade | 49e1aeb40c56 |"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/psq/PSQ-primos-gaps-resumo.md",
+      "linha": 37,
+      "trecho": ">   e a linha 59 registra que *\"Falta comparação formal com valores conhecidos de Jacobsthal\"*."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/psq/PSQ-primos-gaps-resumo.md",
+      "linha": 67,
+      "trecho": "> - **O que perde precedência.** Tratar como aberta a questão do valor: os itens de próximos passos *\"Prova UNSAT para K=258\"* (l.52) e *\"Comparar com literatura: Jacobsthal exatos, sistemas de cobertura, Ford-Green-Konyagin\"* (l.53), e o bloqueador *\"Falta comparação formal com valores conhecidos de Jacobsthal\"* (l.59), no que dizem respeito a K_crit(97): o valor é o da tabela, de modo que o bloqueador da l.59 está resolvido para esse ponto (e só para esse). A l.17 (*\"K_crit(97) ≥ 257\"*, *\"Solver ✅\"*) e a l.60 (*\"K=258 TIMEOUT não prova UNSAT\"*) continuam verdadeiras. Sobre a l.22 e a l.66, ver a nota de T-227, acima."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/psq/PSQ-primos-gaps-resumo.md",
+      "linha": 90,
+      "trecho": "> - **O que o corpo prova.** Iwaniec 1978, *On the problem of Jacobsthal*, Demonstratio Math. 11 (1978) 225-231 `[LIDO — texto completo, camada OCR; pp. 227-229 só por OCR; pp. 225, 226, 230, 231 conferidas também como imagem]`: Corolário, `C(r) ≪ r² log² r` para `r` primos escolhidos de qualquer modo; o Teorema que o sustenta dá o comprimento `c·∏(1−1/qᵢ)⁻¹·r² log r`, com `c` constante absoluta sem valor numérico. O artigo diz que pelo método do crivo o expoente 2 *\"cannot be reduced\"* e apresenta `C(r) ≪ r²` como pergunta de Jacobsthal, não como resultado seu. Iwaniec 1971, *On the error term in the linear sieve*, Acta Arith. 19 (1971) 1-30 `[LIDO — imagens, revista pp. 1-3 e 28-30; pp. 4-27 não lidas]`: Teorema 2, `C₀(r) ≪ r² log² r` para os `r` primeiros primos. Com `h(k) = j(p₁⋯p_k)` (tradução de `T-240`, que não está nos artigos) é `h(k) ≪ k² log² k` nos dois casos. Nas páginas lidas não há cota `r²` sem log; essa afirmação de ausência vale só para elas."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/psq/PSQ-primos-gaps-resumo.md",
+      "linha": 151,
+      "trecho": "| 6 | **Comparar com literatura**: Jacobsthal exatos, sistemas de cobertura, Ford-Green-Konyagin | 🥉 | pesquisa |"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/psq/PSQ-primos-gaps-resumo.md",
+      "linha": 157,
+      "trecho": "- Falta comparação formal com valores conhecidos de Jacobsthal"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/psq/PSQ-resultados-np-cm-transition-2026-05-15.md",
+      "linha": 103,
+      "trecho": "> Comparação com Jacobsthal: K_crit ≈ 0.43·π(B)² daria ~192K para B=5000, muito maior que nosso k=3-4."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/psq/PSQ-resultados-np-cm-transition-2026-05-15.md",
+      "linha": 104,
+      "trecho": "> A razão: o Jacobsthal conta residues mod P_k#, enquanto nós contamos **fatores primos de N_p**."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/src/SRC-BRAIN-REGISTRY.md",
+      "linha": 169,
+      "trecho": "| C-020 | Transição NP×CM: Lei Ressonador governa SAT→UNSAT | ✅ | `brain/codigo/pesquisas/primos_curva_eliptica/codigo/np_cm_transition.cpp` — comando no cabeçalho do próprio fonte (`g++ -O3 -march=native -std=c++17 -o npcm np_cm_transition.cpp -lm`); saída em `brain/pesquisas/primos_curva_eliptica/resultados/resultados_np_cm_transition_2026-05-15.md`: 664.579 primos até 10⁷ (332K split, 332K inert), 21 primos ressonantes e 23 não-ressonantes com q ≤ 199, 15s de execução. As \"3 frentes unificadas\" que esta célula abreviava são as declaradas no cabeçalho do fonte: Frente C (K_crit ≈ 0.43·π(B)² no Jacobsthal boundary, SAT→UNSAT) e Frente B (q | N_p com excesso ⟺ (-3/q) = +1). Localizado por `research/entregas/T-009-c-020.md` (11/ago) e medido em disco por `RC-T-032` (13/ago); nomeado aqui em 21/ago para fechar o achado 1 de `RC-C-020`. **O achado 3 de `RC-C-020` continua de pé e não é fechado por esta célula:** o verbo \"governa\" afirma causalidade que evidência de correlação não autoriza | 15/mai |"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-auditoria-precedencia-final-k5-c3-t5-plano.md",
+      "linha": 175,
+      "trecho": "referencias/TRANSCRICAO_KATRE_RAJWADE_1987_JACOBSTHAL_ORDEM4.md"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-auditoria-precedencia-final-k5-c3-t5-plano.md",
+      "linha": 178,
+      "trecho": "Risco: cobre `u_p`/Jacobsthal de ordem `4`, mas nao deve ser confundido com"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-busca-citacoes-eps-ciclotomicas-2026-07-23.md",
+      "linha": 70,
+      "trecho": "- aparecem Jacobi sums e Jacobsthal sums de ordem 4, mas nao triangulos em `Gamma`."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-fichamento-buchaev-tsfasman-2026-qr-length-4-5.md",
+      "linha": 72,
+      "trecho": "- As referencias historicas incluem Aladov, Jacobsthal, Conrad e KTVZ 2025."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-precedencia-c5-t5.md",
+      "linha": 93,
+      "trecho": "- Cita historia classica: Aladov, von Sterneck, Jacobsthal, Davenport e Weil."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-precedencia-c5-t5.md",
+      "linha": 94,
+      "trecho": "- Conrad registra que Aladov (1896) contou padroes de comprimento 2 e alguns de comprimento 3; von Sterneck (1898) contou padroes de comprimento 3 e 4 com restricoes; Jacobsthal (1906) obteve formulas exatas para comprimentos 2 e 3; Davenport tratou comprimentos maiores nos anos 1930; Weil fornece o controle definitivo via somas de caracteres."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-precedencia-c5-t5.md",
+      "linha": 394,
+      "trecho": "2. Katre-Rajwade 1987, \"Resolution of the sign ambiguity in the determination of the cyclotomic numbers of order 4 and the corresponding Jacobsthal sum\", Mathematica Scandinavica 60 (1987), 52-62. DOI: `https://doi.org/10.7146/math.scand.a-12171`."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-precedencia-c5-t5.md",
+      "linha": 397,
+      "trecho": "Conclusao: a trilha cyclotomic numbers tem referencias primarias acessiveis e deve ser auditada antes de qualquer claim de originalidade sobre a formula `c_3(Gamma)/T_5`. A prioridade imediata e baixar/fichar Katre-Rajwade 1985 ou a resolucao de ordem 4/Jacobsthal de 1987."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-precedencia-c5-t5.md",
+      "linha": 455,
+      "trecho": "### Katre-Rajwade 1987 - Order 4 and Jacobsthal"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-precedencia-c5-t5.md",
+      "linha": 457,
+      "trecho": "Referencia: S. A. Katre, A. R. Rajwade, \"Resolution of the sign ambiguity in the determination of the cyclotomic numbers of order 4 and the corresponding Jacobsthal sum\", Mathematica Scandinavica 60 (1987), 52-62."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-precedencia-c5-t5.md",
+      "linha": 459,
+      "trecho": "Arquivo local: `referencias/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal.pdf`"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-precedencia-c5-t5.md",
+      "linha": 469,
+      "trecho": "- Conecta a resolucao ao correspondente Jacobsthal sum."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-precedencia-c5-t5.md",
+      "linha": 486,
+      "trecho": "| Ordem 4/Jacobsthal e ambiguidade de sinal | Conhecido | Katre-Rajwade 1987; relevante para termos Gaussianos/quarticos, nao para `T_5` direto. |"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-red-team-cadeia-sumv-qp-j.md",
+      "linha": 60,
+      "trecho": "Ela nao prova independentemente a identidade final `J(p)=2u`; essa ancora continua dependendo da reducao quartica/Jacobsthal registrada em `teorias/prova_beta_j_2u.md` e das validacoes associadas."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-red-team-cadeia-sumv-qp-j.md",
+      "linha": 237,
+      "trecho": "Nao, desde que a conclusao seja limitada ao trecho `sum_A V(A) -> Q(p) -> J(p)`. Promover `J=2u` a teorema final ainda exige a prova quartica/Jacobsthal limpa."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-refino-assinatura-51-v1-beta.md",
+      "linha": 148,
+      "trecho": "parece criar bordas com conteudo Jacobsthal/quartico de ordem 4, capturado por"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-refino-orbitas-risco-complemento-v1-beta.md",
+      "linha": 163,
+      "trecho": "`p-4` vem de uma fibra livre sobre o Jacobsthal `J=2u`."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-scheduler-pesquisa.md",
+      "linha": 198,
+      "trecho": "| S1-20 | T1/T3 | P1 | DONE | Transcrever seletivamente Katre-Rajwade 1987 para ancorar `u` em Jacobsthal de ordem 4 | `referencias/TRANSCRICAO_KATRE_RAJWADE_1987_JACOBSTHAL_ORDEM4.md` |"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-scheduler-pesquisa.md",
+      "linha": 327,
+      "trecho": "| S1-149 | T1/T3 | P1 | DONE | Transcrever e validar Katre-Rajwade 1987 para normalizacao quartica de ordem 4 | `referencias/TRANSCRICAO_KATRE_RAJWADE_1987_JACOBSTHAL_ORDEM4.md` + `validacoes/validacao_katre_rajwade_ordem4.py` + `resultados/validacao_katre_rajwade_ordem4.txt`; Teoremas 1 e 2 fichados seletivamente, tabelas de ordem 4 validadas em 12 primos no caso `q=p` |"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-scheduler-pesquisa.md",
+      "linha": 549,
+      "trecho": "| Katre-Rajwade 1985/1987 sem OCR pesquisavel | Precedentes primarios fortes para problema ciclotomico, ordem 4/Jacobsthal e ordem 5, mas leitura visual minima nao basta para equivalencia com `c_3(Gamma)` | Paginas PNG legiveis extraidas; proximo: OCR/transcricao seletiva |"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-status-global-pos-512.md",
+      "linha": 259,
+      "trecho": "referencias/TRANSCRICAO_KATRE_RAJWADE_1987_JACOBSTHAL_ORDEM4.md"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-transcricao-katre-rajwade-1987-jacobsthal-ordem4.log.md",
+      "linha": 2,
+      "trecho": "id: research.historico.stv-transcricao-katre-rajwade-1987-jacobsthal-ordem4"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-transcricao-katre-rajwade-1987-jacobsthal-ordem4.log.md",
+      "linha": 6,
+      "trecho": "alvo: research/linhagens/stv/STV-transcricao-katre-rajwade-1987-jacobsthal-ordem4.md"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-transcricao-katre-rajwade-1987-jacobsthal-ordem4.log.md",
+      "linha": 11,
+      "trecho": "# Histórico — STV-transcricao-katre-rajwade-1987-jacobsthal-ordem4.md"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-transcricao-katre-rajwade-1987-jacobsthal-ordem4.md",
+      "linha": 2,
+      "trecho": "id: STV-transcricao-katre-rajwade-1987-jacobsthal-ordem4"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-transcricao-katre-rajwade-1987-jacobsthal-ordem4.md",
+      "linha": 15,
+      "trecho": "> - **origem legada:** `obsidian/labs/sato_tate_vertical_cliques/referencias/TRANSCRICAO_KATRE_RAJWADE_1987_JACOBSTHAL_ORDEM4.md`"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-transcricao-katre-rajwade-1987-jacobsthal-ordem4.md",
+      "linha": 32,
+      "trecho": "# Transcricao Seletiva - Katre-Rajwade 1987, Jacobsthal de Ordem 4"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-transcricao-katre-rajwade-1987-jacobsthal-ordem4.md",
+      "linha": 44,
+      "trecho": "S. A. Katre, A. R. Rajwade, \"Resolution of the sign ambiguity in the determination of the cyclotomic numbers of order 4 and the corresponding Jacobsthal sum\", Mathematica Scandinavica 60 (1987), 52-62."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-transcricao-katre-rajwade-1987-jacobsthal-ordem4.md",
+      "linha": 49,
+      "trecho": "referencias/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal.pdf"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-transcricao-katre-rajwade-1987-jacobsthal-ordem4.md",
+      "linha": 55,
+      "trecho": "referencias/katre_rajwade_1987_scan_pages/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_01.png"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-transcricao-katre-rajwade-1987-jacobsthal-ordem4.md",
+      "linha": 56,
+      "trecho": "referencias/katre_rajwade_1987_scan_pages/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_02.png"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-transcricao-katre-rajwade-1987-jacobsthal-ordem4.md",
+      "linha": 57,
+      "trecho": "referencias/katre_rajwade_1987_scan_pages/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_03.png"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-transcricao-katre-rajwade-1987-jacobsthal-ordem4.md",
+      "linha": 167,
+      "trecho": "## Soma de Jacobsthal"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-transcricao-katre-rajwade-1987-jacobsthal-ordem4.md",
+      "linha": 169,
+      "trecho": "Na pagina 2, os autores definem a soma de Jacobsthal correspondente como:"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-transcricao-katre-rajwade-1987-jacobsthal-ordem4.md",
+      "linha": 177,
+      "trecho": "Eles citam o resultado classico de Jacobsthal para `q=p`, `p == 1 mod 4`, no qual o valor de `Phi_2(a;p)` depende de a ser quarta potencia, quadrado nao quarta potencia, ou nao quadrado, em termos de `s0` e `t0`."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-transcricao-katre-rajwade-1987-jacobsthal-ordem4.md",
+      "linha": 179,
+      "trecho": "## Teorema 2 - Resolucao da soma de Jacobsthal"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-transcricao-katre-rajwade-1987-jacobsthal-ordem4.md",
+      "linha": 213,
+      "trecho": "1. somas de Jacobsthal de ordem 4 sao classicas;"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-transcricao-katre-rajwade-1987-jacobsthal-ordem4.md",
+      "linha": 219,
+      "trecho": "`J=2u` deve ser tratado como identidade auxiliar beta com precedente estrutural forte em Jacobsthal/cyclotomic numbers de ordem 4."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-transcricao-katre-rajwade-1987-jacobsthal-ordem4.md",
+      "linha": 221,
+      "trecho": "Ainda falta uma derivacao formal que transforme `J` numa soma de Jacobsthal ou Jacobi normalizada e explique o fator `2`."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-transcricao-katre-rajwade-1987-jacobsthal-ordem4.md",
+      "linha": 276,
+      "trecho": "a partir de uma soma de Jacobi/Jacobsthal, ou transcrever a formula exata em literatura classica que corresponda a este caso."
+    }
+  ],
+  "total_hits": 183,
+  "controle_positivo": null,
+  "conclusao": "183 ocorrencia(s) para as consultas declaradas em 2156 arquivo(s)"
+}

@@ -1,0 +1,6 @@
+contexto_pronto ["reivindicada","bloqueada"]
+reivindicada ["executando","bloqueada"]
+executando ["resultado_entregue","bloqueada"]
+em_revisao ["em_conformidade","falhou","cancelada","bloqueada"]
+em_conformidade ["concluida","falhou","cancelada","devolvida","bloqueada"]
+devolvida ["reivindicada","bloqueada","cancelada"]

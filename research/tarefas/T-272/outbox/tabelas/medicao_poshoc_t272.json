@@ -1,0 +1,408 @@
+{
+  "P1_classificacao_v2_poshoc": {
+    "aviso": "POS-HOC: motivo cortado em 240 caracteres antes de classificar, porque o motivo longo do integrador lista os itens que PASSARAM (sha256, bundle, linguagem epistemologica) e contamina a classe primaria da v1",
+    "n": 103,
+    "v1_primaria": {
+      "CABECALHO_HISTORICO": 26,
+      "LINGUAGEM_EXCEDE": 20,
+      "HASH_BUNDLE": 14,
+      "OUTRA": 12,
+      "PROCESSO_ESTADO": 11,
+      "PREREG_POSHOC_CONSTRUCAO": 11,
+      "AUSENCIA_DENOMINADOR_CONTROLE": 6,
+      "CONTA_IDENTIDADE": 3
+    },
+    "v2_primaria": {
+      "OUTRA": 67,
+      "LINGUAGEM_EXCEDE": 24,
+      "CABECALHO_HISTORICO": 6,
+      "PREREG_POSHOC_CONSTRUCAO": 4,
+      "HASH_BUNDLE": 1,
+      "FONTE_NUMERO_COMANDO": 1
+    },
+    "concordancia_v1_v2_classe_primaria": 37,
+    "G_share_v1_primaria_pct": 38.83,
+    "G_share_v1_qualquer_rotulo_pct": 80.58,
+    "G_n_v1_qualquer_rotulo": 83,
+    "G_share_v2_primaria_pct": 28.16,
+    "G_n_v2": 29,
+    "coorte_T200mais": {
+      "n": 34,
+      "G_v1_primaria": 20,
+      "G_v1_qualquer_rotulo": 28,
+      "G_v2_primaria": 16,
+      "v1_primaria": {
+        "LINGUAGEM_EXCEDE": 13,
+        "CABECALHO_HISTORICO": 6,
+        "OUTRA": 5,
+        "AUSENCIA_DENOMINADOR_CONTROLE": 3,
+        "PREREG_POSHOC_CONSTRUCAO": 3,
+        "PROCESSO_ESTADO": 2,
+        "CONTA_IDENTIDADE": 1,
+        "HASH_BUNDLE": 1
+      },
+      "v2_primaria": {
+        "OUTRA": 16,
+        "LINGUAGEM_EXCEDE": 15,
+        "CABECALHO_HISTORICO": 2,
+        "PREREG_POSHOC_CONSTRUCAO": 1
+      }
+    },
+    "coorte_T100_199": {
+      "n": 41,
+      "v1_primaria": {
+        "CABECALHO_HISTORICO": 14,
+        "HASH_BUNDLE": 12,
+        "PROCESSO_ESTADO": 4,
+        "PREREG_POSHOC_CONSTRUCAO": 4,
+        "LINGUAGEM_EXCEDE": 4,
+        "CONTA_IDENTIDADE": 2,
+        "OUTRA": 1
+      }
+    }
+  },
+  "P6_A_estrito": {
+    "elegiveis_pre_registro": 42,
+    "excluindo_rito_v1": 21,
+    "excluindo_rito_v2": 41,
+    "v1_classes": {
+      "CABECALHO_HISTORICO": 10,
+      "LINGUAGEM_EXCEDE": 8,
+      "HASH_BUNDLE": 7,
+      "PREREG_POSHOC_CONSTRUCAO": 6,
+      "OUTRA": 4,
+      "PROCESSO_ESTADO": 4,
+      "AUSENCIA_DENOMINADOR_CONTROLE": 3
+    },
+    "v2_classes": {
+      "OUTRA": 27,
+      "LINGUAGEM_EXCEDE": 11,
+      "PREREG_POSHOC_CONSTRUCAO": 3,
+      "CABECALHO_HISTORICO": 1
+    },
+    "critico_fechou_com_palavra_menor_ou_menores": 16,
+    "amostra_fechamento_do_critico": [
+      "T-052: Merito da rodada 3 julgado: RC-T-052-r3 emitido, severidade MENOR, que nao impede integracao. O achado 1 bloqueante de R",
+      "T-053: parecer RC-T-053 (agente-3) ja escrito, severidade maior e nenhum bloqueante aberto: os 4 achados sao redacao/escopo e n",
+      "T-053: merito julgado a favor, R2, sem bloqueante aberto. RC-T-053 (agente-3, maior) era o unico parecer contra esta entrega e ",
+      "T-064: parecer de merito RC-T-064 (agente-2, severidade menor, 6 achados, nenhum bloqueante) fechado sem reabrir a revisao: a m",
+      "T-077: merito julgado: RC-T-077 (agente-3) e maior, nao bloqueante — a conclusao 'inconclusivo' se sustenta, a saida de analise",
+      "T-077: merito julgado da reentrega de 2026-09-07: RC-T-077-r2 (sub-agente-2-k) e maior, nao bloqueante, e eu o reconferi por fo"
+    ]
+  },
+  "P7_C_falhou": {
+    "n": 28,
+    "por_criterio_de_morte_flag_no_evento": 26,
+    "com_oportunidade_no_evento": 2,
+    "de_em_revisao": [
+      "T-032#12 opus-rodada-3 flag=- op=OP-027 2026-08-13",
+      "T-071#9 agente-2 flag=sim op=- 2026-08-24",
+      "T-106#18 agente-3 flag=sim op=- 2026-10-02",
+      "T-160#9 agente-3 flag=- op=OP-742 2026-09-15",
+      "T-164#9 agente-3 flag=sim op=- 2026-09-17",
+      "T-169#10 agente-3 flag=sim op=- 2026-09-19",
+      "T-176#9 agente-3 flag=sim op=- 2026-09-09",
+      "T-182#9 sub-agente-3-u flag=sim op=- 2026-09-24"
+    ],
+    "de_em_conformidade_por_flag": {
+      "por_criterio_de_morte": 20
+    },
+    "controle_flag_visivel": true,
+    "critico_que_abriu_e_o_que_fechou": [
+      "T-032: abriu=opus-rodada-3 fechou=opus-rodada-3",
+      "T-071: abriu=agente-2 fechou=agente-2",
+      "T-106: abriu=agente-3 fechou=agente-3",
+      "T-160: abriu=agente-3 fechou=agente-3",
+      "T-164: abriu=agente-3 fechou=agente-3",
+      "T-169: abriu=agente-2 fechou=agente-3",
+      "T-176: abriu=agente-3 fechou=agente-3",
+      "T-182: abriu=sub-agente-3-u fechou=sub-agente-3-u"
+    ]
+  },
+  "P3_D1_detector_v2": {
+    "aviso": "POS-HOC: o detector pre-registrado (so a frase 'oportunidade de origem') NAO viu T-268->OP-941, o caso de Z-100; v2 acrescenta titulo '(OP-NNN)' e 'Origem: OP-NNN'",
+    "tarefas_com_OP_de_origem_v2": 43,
+    "controle_positivo_T268_detectada": true,
+    "controle_positivo_do_classificador_de_passagem": {
+      "OP-941 (esperado false: Z-100)": false,
+      "OP-598 (esperado true: planejar.js, T-150)": true
+    },
+    "versao_do_criterio_de_passagem": "v3 (coluna origem do log == planejar.js). A v2 (texto livre planejador/em_tarefa) foi executada primeiro e REPROVOU no controle: contou OP-941 como 'com passagem' porque o log diz 'sem em_tarefa'; seu resultado (43 de 43) foi descartado",
+    "estado_da_OP": {
+      "encerrada": 20,
+      "sem_desfecho": 19,
+      "em_tarefa": 3,
+      "aceita": 1
+    },
+    "com_passagem_registrada_pelo_planejador_no_log_da_OP": 26,
+    "sem_passagem_registrada": [
+      "T-173->OP-669(sem_desfecho; tarefa concluida; criada 2026-09-08)",
+      "T-177->OP-689(encerrada; tarefa concluida; criada 2026-09-09)",
+      "T-183->OP-714(encerrada; tarefa concluida; criada 2026-09-10)",
+      "T-192->OP-755(encerrada; tarefa concluida; criada 2026-09-23)",
+      "T-193->OP-742(sem_desfecho; tarefa concluida; criada 2026-09-23)",
+      "T-194->OP-716(encerrada; tarefa concluida; criada 2026-09-23)",
+      "T-196->OP-701(sem_desfecho; tarefa concluida; criada 2026-09-23)",
+      "T-197->OP-682(encerrada; tarefa concluida; criada 2026-09-23)",
+      "T-198->OP-697(encerrada; tarefa concluida; criada 2026-09-23)",
+      "T-201->OP-761(encerrada; tarefa concluida; criada 2026-09-25)",
+      "T-202->OP-767(sem_desfecho; tarefa concluida; criada 2026-09-25)",
+      "T-204->OP-770(encerrada; tarefa concluida; criada 2026-09-25)",
+      "T-206->OP-754(encerrada; tarefa concluida; criada 2026-09-25)",
+      "T-207->OP-769(encerrada; tarefa concluida; criada 2026-09-25)",
+      "T-208->OP-624(sem_desfecho; tarefa concluida; criada 2026-09-25)",
+      "T-209->OP-792(encerrada; tarefa concluida; criada 2026-09-26)",
+      "T-268->OP-941(encerrada; tarefa concluida; criada 2026-10-14)"
+    ],
+    "sem_passagem_registrada_n": 17,
+    "sem_passagem_registrada_criadas_desde_2026_09_01": 17,
+    "OP_nao_encontrada": [],
+    "limite": "o criterio 'passagem registrada' le a coluna origem do .log.md da OP: heuristica sobre texto de historico, nao estado; falso negativo possivel se a ferramenta gravar outra grafia; validada so por dois controles (OP-941 false, OP-598 true)"
+  },
+  "P4_horas_em_tarefas_concluidas": {
+    "aviso": "EXPLORATORIO, nao pre-registrado. Horas de relogio em cada estado de origem, somadas por tarefa concluida; mediana entre as tarefas que passaram pelo estado (n) e fatia da soma total",
+    "n_concluidas": 199,
+    "horas_totais": 27728.38,
+    "horas_mediana_por_tarefa": 30.57,
+    "por_estado": {
+      "bloqueada": {
+        "n_tarefas": 50,
+        "mediana_h": 33.9,
+        "p90_h": 787.42,
+        "soma_h": 11601.8,
+        "pct_da_soma": 41.84
+      },
+      "criada": {
+        "n_tarefas": 199,
+        "mediana_h": 1.59,
+        "p90_h": 227.91,
+        "soma_h": 8286.59,
+        "pct_da_soma": 29.88
+      },
+      "contexto_pendente": {
+        "n_tarefas": 199,
+        "mediana_h": 0.03,
+        "p90_h": 65.79,
+        "soma_h": 3199.41,
+        "pct_da_soma": 11.54
+      },
+      "em_conformidade": {
+        "n_tarefas": 191,
+        "mediana_h": 0.27,
+        "p90_h": 17.26,
+        "soma_h": 1858.55,
+        "pct_da_soma": 6.7
+      },
+      "executando": {
+        "n_tarefas": 199,
+        "mediana_h": 0.14,
+        "p90_h": 4.42,
+        "soma_h": 599.58,
+        "pct_da_soma": 2.16
+      },
+      "contexto_pronto": {
+        "n_tarefas": 199,
+        "mediana_h": 0,
+        "p90_h": 8.19,
+        "soma_h": 569.48,
+        "pct_da_soma": 2.05
+      },
+      "montando_contexto": {
+        "n_tarefas": 199,
+        "mediana_h": 0.1,
+        "p90_h": 1.09,
+        "soma_h": 428.54,
+        "pct_da_soma": 1.55
+      },
+      "em_revisao": {
+        "n_tarefas": 199,
+        "mediana_h": 0.14,
+        "p90_h": 2.11,
+        "soma_h": 406.57,
+        "pct_da_soma": 1.47
+      },
+      "resultado_entregue": {
+        "n_tarefas": 199,
+        "mediana_h": 0.28,
+        "p90_h": 3.6,
+        "soma_h": 331.58,
+        "pct_da_soma": 1.2
+      },
+      "reivindicada": {
+        "n_tarefas": 199,
+        "mediana_h": 0.02,
+        "p90_h": 1.26,
+        "soma_h": 252.25,
+        "pct_da_soma": 0.91
+      },
+      "devolvida": {
+        "n_tarefas": 62,
+        "mediana_h": 0.05,
+        "p90_h": 5.26,
+        "soma_h": 194.03,
+        "pct_da_soma": 0.7
+      }
+    }
+  },
+  "P4_bloqueios": {
+    "entradas_em_bloqueada": 138,
+    "por_origem": {
+      "montando_contexto": 62,
+      "em_revisao": 46,
+      "reivindicada": 10,
+      "contexto_pendente": 6,
+      "em_conformidade": 4,
+      "executando": 4,
+      "contexto_pronto": 4,
+      "resultado_entregue": 1,
+      "devolvida": 1
+    },
+    "tarefas_distintas": 96,
+    "saidas_de_bloqueada": {
+      "contexto_pendente": 101,
+      "cancelada": 32
+    },
+    "tarefas_concluidas_que_passaram_por_bloqueada": 50,
+    "tarefas_terminais_nao_concluidas_que_passaram_por_bloqueada": 46,
+    "desde_2026_09_01": 48
+  },
+  "P5_TTL_por_mes": {
+    "2026-08": {
+      "n": 138,
+      "acima_300s": 74,
+      "acima_4h": 3
+    },
+    "2026-09": {
+      "n": 127,
+      "acima_300s": 30,
+      "acima_4h": 0
+    },
+    "2026-10": {
+      "n": 121,
+      "acima_300s": 3,
+      "acima_4h": 2
+    }
+  },
+  "P5_depois_de_OP_935": {
+    "desde": "2026-10-14",
+    "n": 31,
+    "acima_300s": 1
+  },
+  "P8_F": {
+    "por_mes_transicoes": {
+      "2026-09": 39,
+      "2026-10": 21,
+      "2026-08": 8
+    },
+    "por_mes_tarefas_distintas": {
+      "2026-09": 17,
+      "2026-10": 14,
+      "2026-08": 6
+    },
+    "tarefas_desde_2026_10_14": 2,
+    "amostra_crlf_em_contexto_pronto_ou_pendente": [
+      "T-050#4 contexto_pronto: bundle congelado: 29 fontes / 570816 bytes totais (57% do teto). Conta decomposta, por OP-095: fontes 347681 + propriedade.md 181935 (18,2% do teto, arquivo vivo alheio ao lote) + manifesto 24509 + instrucoes 14801 + tarefa 1890. Portao de precedencia por cons",
+      "T-089#14 contexto_pronto: etapa 0 de agente-2: bundle:5e5ac37f-165a-4845-beb7-823a5c66e44e congelado, 50 fontes, totalBytes 646270 (montar-contexto.js build); unresolvedReferences [] lido na saida do build; sha256sum -c sobre as 50 copias congeladas: 50 OK. m2_ec_logdetrend.cpp entra d",
+      "T-092#18 contexto_pronto: bundle congelado por agente-2 na etapa 0 do papel agente-cientifico, SEGUNDA volta: 608.182 B de contexto (teto 1.000.000), 65 fontes, digest contexto_sha256 2df9b23cee0105f851b0cdbf4939341bc02005692c26860f9e99aba23faa3137. A tarefa nao voltou por defeito da m",
+      "T-100#18 contexto_pronto: Bundle remontado do zero e congelado (bundle:8cb2c13e-d272-416a-9068-e210507f8e10, 778271 B de 1000000, 49 fontes, 8 linhas de Exclusoes, 0 referencias nao resolvidas). Esta montagem NAO e a de 26/ago repetida: a rodada anterior ja entregou (evento 000013) e o",
+      "T-108#11 contexto_pronto: etapa 0 concluida por agente-2: bundle congelado com 48 arquivos e totalBytes 819.526 de 1.000.000 (82%). 11 fontes cientificas: o instrumento (enumeracao-mutantes.py de T-083, sha256 55a17bc4...1e1c8c, igual ao publicado em RES-T-086 secao 2), a tabela ground",
+      "T-123#14 contexto_pendente: OP-571 esta encerrada (estado: encerrada, log entrada 3, 2026-09-03): o bloqueio caiu e T-123 volta a fila. O QUE MUDOU: o portao CODIGO_SEM_INTERFACE foi consertado pela opcao 1 da OP (validateDeliveryReady passou a receber options.codigoAnterior a partir de "
+    ],
+    "amostra_refresh_em_contexto_pronto": [
+      "T-049#17: Remontagem de T-049 pelo executor (etapa 0 do agente-cientifico). Bundle 03372e59 congelado: 36 fontes, 452.683 bytes de origem, zero referencias nao resolvidas, escopo do evento 000010 preservado sem uma linha de instrucao alterada. Tres consertos, todos medi",
+      "T-066#26: bundle remontado para a rodada 4 definida pelo evento 000024 (bundle:c48261ef-7549-4a28-a0eb-09cb32947b26, 49 fontes = 49 linhas research/ do manifesto-montagem, totalBytes 624629 de 1000000, unresolvedReferences [] no build): acrescidos eventos 000023/000024,",
+      "T-077#66: terceira montagem de T-077 por agente-4 (etapa 0), para a reentrega de conserto de rito pedida pelo diretor no evento 000064. Bundle bundle:eea2ffaa-eae5-41e6-bea5-fa49c8bcb59e, totalBytes 951884 de 1000000 (montar-contexto.js build, exit 0), 70 fontes congela",
+      "T-078#12: montagem retomada e refeita do zero em 2026-09-08: bundle de 59 fontes congeladas (54 antes), totalBytes 746.156 contra teto de 1.000.000, zero referencias nao resolvidas e zero fontes descartadas em silencio. O plano de 25/ago nao podia ser reconstruido como "
+    ],
+    "tarefas_com_refresh_no_motivo": 15,
+    "tarefas_com_hash_mismatch_no_motivo": 5
+  },
+  "P8b_F_refresh_ou_hash_mismatch": {
+    "aviso": "POS-HOC: o sinalizador pre-registrado conta QUALQUER mencao a CRLF, inclusive 'LF, zero CR' (verificacao feita, nao volta perdida). Aqui so refresh ou HASH_MISMATCH, que sao a volta perdida de OP-936",
+    "tarefas_distintas": 18,
+    "transicoes": 23,
+    "tarefas_com_crlf_no_mesmo_motivo": 4,
+    "por_mes_tarefas": {
+      "2026-08": 3,
+      "2026-09": 5,
+      "2026-10": 11
+    },
+    "desde_2026_10_14": 2,
+    "por_estado_destino": {
+      "contexto_pronto": 16,
+      "resultado_entregue": 2,
+      "contexto_pendente": 2,
+      "bloqueada": 1,
+      "devolvida": 1,
+      "falhou": 1
+    },
+    "lista": [
+      "T-049#17 contexto_pronto 2026-08-27",
+      "T-057#7 contexto_pronto 2026-08-19",
+      "T-066#26 contexto_pronto 2026-10-09",
+      "T-077#66 contexto_pronto 2026-10-06",
+      "T-078#8 bloqueada 2026-08-27",
+      "T-078#12 contexto_pronto 2026-09-08",
+      "T-089#14 contexto_pronto 2026-10-05 [crlf]",
+      "T-092#27 contexto_pronto 2026-10-02",
+      "T-124#7 contexto_pronto 2026-09-07",
+      "T-145#5 contexto_pronto 2026-09-14",
+      "T-155#12 contexto_pronto 2026-10-06",
+      "T-159#16 resultado_entregue 2026-09-07",
+      "T-169#5 contexto_pronto 2026-09-17",
+      "T-178#8 contexto_pronto 2026-10-06 [crlf]",
+      "T-189#5 contexto_pendente 2026-10-06",
+      "T-189#7 contexto_pronto 2026-10-06",
+      "T-191#7 contexto_pendente 2026-10-06",
+      "T-191#9 contexto_pronto 2026-10-06",
+      "T-223#4 contexto_pronto 2026-10-08 [crlf]",
+      "T-267#4 contexto_pronto 2026-10-14 [crlf]",
+      "T-270#10 devolvida 2026-10-26",
+      "T-270#13 resultado_entregue 2026-10-26",
+      "T-270#16 falhou 2026-10-26"
+    ]
+  },
+  "P10_D_v4_aceite": {
+    "aviso": "POS-HOC: a v3 contou como 'sem passagem' 16 OPs em que o planejador decidiu e replicou a mao; v4 separa os tres casos pela linha do log",
+    "controles": {
+      "OP-941 (esperado: sem registro)": "sem registro de aceite pelo planejador antes da tarefa",
+      "OP-598 (esperado: ferramenta)": "ferramenta (planejar.js gravou aceite+em_tarefa)",
+      "OP-669 (esperado: replicou a mao)": "planejador decidiu e REPLICOU o em_tarefa a mao"
+    },
+    "tarefas_com_OP_de_origem": 43,
+    "por_classe": {
+      "ferramenta (planejar.js gravou aceite+em_tarefa)": 26,
+      "planejador decidiu e REPLICOU o em_tarefa a mao": 16,
+      "sem registro de aceite pelo planejador antes da tarefa": 1
+    },
+    "replicou_a_mao_lista": [
+      "T-173->OP-669",
+      "T-177->OP-689",
+      "T-183->OP-714",
+      "T-192->OP-755",
+      "T-193->OP-742",
+      "T-194->OP-716",
+      "T-196->OP-701",
+      "T-197->OP-682",
+      "T-198->OP-697",
+      "T-201->OP-761",
+      "T-202->OP-767",
+      "T-204->OP-770",
+      "T-206->OP-754",
+      "T-207->OP-769",
+      "T-208->OP-624",
+      "T-209->OP-792"
+    ],
+    "sem_registro_lista": [
+      "T-268->OP-941"
+    ],
+    "replicou_a_mao_desde": "2026-09-08"
+  },
+  "P11_E_criacao_em_dois_passos": {
+    "aviso": "POS-HOC: quantas OPs tiveram o corpo preenchido em linha de log posterior a criacao (a criacao grava o esqueleto)",
+    "ops_com_log": 942,
+    "ops_com_linha_de_preenchimento_posterior": 846,
+    "pct": 89.81,
+    "limite": "heuristica de texto do log (palavra 'corpo' em linha extensao/correcao); subconta quando o log usa outra redacao"
+  }
+}

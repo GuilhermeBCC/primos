@@ -1,0 +1,20 @@
+PRE-REGISTRO T-272 (cientifico-T272-s1), escrito em estado executando ANTES de existir o script de medicao e ANTES de qualquer leitura de motivo de evento.
+
+Convencao de digest: sha256 sobre bytes com CRLF->LF normalizado (o arquivo e LF no disco: 0 CR).
+Regras e classes (tabelas/pre-registro-regras.json): sha256 = 20f61dfda01358b6533a82f871d5051801a2d59f67e9377dca697bed3e5d4e61
+
+O QUE JA SE SABIA ANTES DESTE PRE-REGISTRO (para nao fingir cegueira): o resumo do arquiteto em tarefa.md (classes de motivo ~50/24/17, 103 devolucoes todas de em_conformidade, 1437 de 3430 transicoes de montagem, 264/39 mesmo ator/ator diferente, 56 de 294 acima de 5 min, 222 OPs aceitas, 9 OPs vazias, 73 arquivos com HASH_MISMATCH/CRLF). Nenhum motivo de evento foi lido por mim antes deste arquivo; li apenas a contagem de formatos de rotulo de ator e os campos presentes em tarefa.md (comandos: node inline sobre research/tarefas/*/eventos e */tarefa.md, saida na transcricao desta sessao, nao regeneravel por arquivo; o script de outbox/codigo repete ambas as contagens).
+
+HIPOTESE (por candidata, em forma falseavel). Se a candidata X remove um passo ou uma falha do fluxo, entao a medicao de sua populacao elegivel U_X atinge o limiar_material (ceil(0,005 x T_total)); porque a causa do custo esta na regra que X altera. Predicao: A, C, D2, E nao atingem; B, F, G e D1 podem atingir. Isto e predicao, nao conclusao: a regra de decisao por candidata esta em regras_de_decisao e e aplicada como escrita.
+
+CRITERIO DE MORTE DA TAREFA (de tarefa.md): morre se nenhuma candidata A-G for sustentada (ganho nulo ou risco a AGENTS.md 2.5 em todas).
+
+VEREDITOS POSSIVEIS: SUSTENTA / SUSTENTA COM GUARDA NOMEADA / NAO SUSTENTA (ganho) / NAO SUSTENTA (risco). O risco (R1..R5) e verificado por LEITURA de tarefas.js, papeis e DECs do bundle e e rotulado [leitura], nunca como medicao (AGENTS.md 2.10).
+
+MOTOR E DENOMINADOR: node (fs + RegExp), sem grep. O script publica no cabecalho: numero de tarefas, eventos por tipo, ilegiveis (zero esperado), maior ocorrido_em lido, digest agregado dos caminhos lidos, sha256 de tarefas.js lido e do pre-registro lido.
+
+REGRAS DO REGISTRO: classes e limiares nao mudam depois de ver o resultado. Refinamento de classes (v2) so como segunda coluna marcada POS-HOC; a decisao usa v1. Divergencia de numero preliminar e reportada ao lado do preliminar, sem silenciar.
+
+LINHAGEM: ver pre-registro-regras.json, campo linhagem. O sufixo -sK de rotulo task-scoped nao cria ator novo; sub-agente-N-x colapsa em agente-N; a regra grossa (primeiro segmento) e sensibilidade, nunca a base.
+
+LIMITES DECLARADOS: o corpus e lido do disco no instante da corrida e nao esta congelado por digest no bundle (ver manifesto-montagem, Instrucoes). Eventos sem campo ator (nao classificaveis por ator) sao contados e reportados. Pareceres RC-T-* e revisoes nao sao lidos.

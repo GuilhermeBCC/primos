@@ -1,0 +1,12 @@
+estado_origem	n	mediana_h	p90_h	soma_h
+bloqueada	133	12.82	581.73	19531.22
+criada	271	3.52	221.37	11759.24
+contexto_pendente	368	0.02	47.19	4606.83
+em_conformidade	325	0.25	13.63	2143.71
+em_revisao	388	0.1	2.8	1051.14
+contexto_pronto	299	0	6.92	953.03
+montando_contexto	373	0.07	0.34	660.58
+executando	386	0.08	0.74	650.3
+resultado_entregue	389	0.18	1.57	496.12
+reivindicada	396	0.01	0.28	273.47
+devolvida	102	0.09	2.51	220.97

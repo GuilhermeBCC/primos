@@ -1,0 +1,35 @@
+devolucao	codigo_manual	mapeia_item_do_checklist_G	observacao
+T-201#10	OUTRA_NAO_G	-	relatorio omite regressao ja conhecida (RC-T-201-r2 A1) e classifica contagem de forma imprecisa
+T-202#10	LINGUAGEM_EXCEDE	texto nao excede o medido	generaliza 'todo nome gerado' alem do dominio medido
+T-202#16	LINGUAGEM_EXCEDE	texto nao excede o medido	generaliza (R1 0 violacoes) contra contraexemplo reproduzido
+T-202#22	LINGUAGEM_EXCEDE	texto nao excede o medido	titulo 'exatamente' contradito pela propria linha 164
+T-212#10	LINGUAGEM_EXCEDE	texto nao excede o medido	item 7 declarado; trecho lido termina antes do defeito
+T-214#10	LINGUAGEM_EXCEDE	texto nao excede o medido	itens 5 e 7; relatorio excede saida bruta
+T-225#10	LINGUAGEM_EXCEDE	texto nao excede o medido	contagem derrubada pelo parecer, conserto nao feito
+T-227#18	CONTA_NUMERO	identidades que fecham contas	'nenhum 0,43' contra 0,4325 que arredonda a 0,43
+T-228#10	LEITURA_PROFUNDIDADE_AUSENCIA	denominador/controle em ausencia; marcador [LIDO]	falta marcador de leitura e enunciado verbatim (AGENTS 2.11)
+T-231#10	FATO_REPO_SEM_COMANDO	todo numero/fato cita comando	'sete scripts leem o caminho' gravado sem comando, refutado pela propria errata
+T-232#10	LEITURA_PROFUNDIDADE_AUSENCIA	denominador/controle em ausencia; marcador [LIDO]	enquadra fonte so como pre-print sem dizer que a periodica nao foi lida
+T-233#10	JUIZO_NAO_MARCADO	juizo marcado como juizo	atribui a fonte frase que ela nao diz; inferencia do executor sem marca
+T-235#10	LINGUAGEM_EXCEDE	texto nao excede o medido	'drop-in' afirmado; 33 regressoes em 1609 primos
+T-236#10	LINGUAGEM_EXCEDE	texto nao excede o medido	atribuicao de T-226 afirmada como fato; T-226 deixa o vao aberto
+T-237#10	OUTRA_NAO_G	-	norma a aplicar sem clausula de excecao historica (contrato da norma, nao da medicao)
+T-240#10	LEITURA_PROFUNDIDADE_AUSENCIA	denominador/controle em ausencia; marcador [LIDO]	afirmacao de ausencia sem marca de profundidade (2.11)
+T-241#10	FATO_REPO_SEM_COMANDO	todo numero/fato cita comando	formulacao atribuida a fonte errada; grep -c 0 refuta
+T-241#16	FATO_REPO_SEM_COMANDO	todo numero/fato cita comando	afirmacao sobre a norma contraria ao texto da norma
+T-244#10	LEITURA_PROFUNDIDADE_AUSENCIA	denominador/controle em ausencia; marcador [LIDO]	'settles it' com 6 de ~30 paginas lidas
+T-245#19	CITAR_EXISTENTE	citar sentinela/numero ja existente	resultado nao cita T-213 nem a ablacao de T-239
+T-247#10	LINGUAGEM_EXCEDE	texto nao excede o medido	'afetados' contra efeito nao medido
+T-248#13	JUIZO_NAO_MARCADO	juizo marcado como juizo	'nao e evidencia de nada' escrito como fato
+T-248#19	JUIZO_NAO_MARCADO	juizo marcado como juizo	mesmo defeito reentregue, so parte marcada [juizo]
+T-249#10	CONTA_NUMERO	identidades que fecham contas	diferenca errada por 10x
+T-251#10	CITAR_EXISTENTE	citar sentinela/numero ja existente	tabela de relacao sem T-213 que publica o mesmo mu_fast
+T-252#10	LINGUAGEM_EXCEDE	texto nao excede o medido	causa unica atribuida onde a medida so mostra suficiencia
+T-253#10	LINGUAGEM_EXCEDE	texto nao excede o medido	leitura de 3 pontos escrita como fato
+T-264#10	POSHOC_PREREG	pos-hoc marcado	estado 'passou' com G3 violado; correcao por SE posterior ao resultado
+T-265#10	POSHOC_PREREG	pos-hoc marcado	leitura pos-hoc nao pre-registrada mantida viva
+T-266#10	POSHOC_PREREG	pos-hoc marcado	'Esperado: associacao suave' nao esta no pre-registro
+T-267#10	POR_CONSTRUCAO	por construcao vs medido	limiar inatingivel por estatistica omitido
+T-268#10	POR_CONSTRUCAO	por construcao vs medido	0 de 25 por construcao (25 primos escolhidos entre discordancias)
+T-269#10	POR_CONSTRUCAO	por construcao vs medido	486644/486644 decorre da leitura do laco
+T-270#10	POSHOC_PREREG	pos-hoc marcado	'passou' com criterio de morte disparado

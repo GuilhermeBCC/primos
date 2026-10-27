@@ -1,0 +1,8 @@
+concluidas, ultimo evento - primeiro evento 199 mediana_h= 31.18 ntr_med= 10
+concluidas, atualizado_em - criado_em (tarefa.md) 199 mediana_h= 31.18 ntr_med= 10
+concluidas, ultimo evento - criado_em (tarefa.md) 199 mediana_h= 31.18 ntr_med= 10
+concluida+falhou, ultimo-primeiro 227 mediana_h= 32.18 ntr_med= 10
+fechadas(3), ultimo-primeiro 264 mediana_h= 36.80 ntr_med= 9
+concluidas, ultima transicao - primeira transicao 199 mediana_h= 9.73 ntr_med= 10
+reivindicada pos-montador: 303 (a partir de contexto_pronto: 214 ; a partir de devolvida: 89 ) sem ator comparavel: 0
+rotulo bruto igual: 264 diferente: 39 | linhagem estrita igual: 265 diferente: 38

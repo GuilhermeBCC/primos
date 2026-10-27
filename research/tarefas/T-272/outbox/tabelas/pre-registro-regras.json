@@ -1,0 +1,79 @@
+{
+  "versao": "pre-registro-v1",
+  "texto_normalizado": "NFD, remove marcas combinantes, minusculas, espacos colapsados; as expressoes abaixo sao RegExp sem flag 'i' aplicadas ao texto ja normalizado",
+  "populacao": {
+    "tarefas": "diretorios research/tarefas/T-<n>, exceto T-272 (a propria medicao)",
+    "eventos": "research/tarefas/T-<n>/eventos/*.md; tipo_evento in {tarefa.criada, tarefa.transicao, tarefa.reescopo}",
+    "transicao": "tipo_evento == tarefa.transicao; ordem por sequencia",
+    "motivo": "texto da secao '## Motivo' do corpo do evento; se ausente, campo motivo do front matter",
+    "tarefa_fechada": "ultima transicao tem estado_destino em {concluida, falhou, cancelada}",
+    "corte_montador": "2026-08-25T00:00:00.000Z (aposentadoria do montador-contexto; evento ocorrido_em >= corte conta como 'pos-montador')"
+  },
+  "unidade_de_ganho": "U = transicoes evitaveis no corpus medido. Premissa [hipotese, nao medida aqui]: cada transicao corresponde a uma ordem de despertar servida a um ator",
+  "limiar_material": "U >= ceil(0.005 * T_total), T_total = numero de transicoes medidas",
+  "linhagem": {
+    "estrita": [
+      "minusculas; remove prefixo 'sub-'",
+      "^agente-(\\d+) -> 'agente-<n>'",
+      "^(cientifico|critico|integrador|diretor|planejador|zelador)-(t\\d+)(-s\\d+)?$ -> '<papel>-<tarefa>' (o sufixo -sK NAO cria outro ator)",
+      "demais rotulos: o proprio rotulo"
+    ],
+    "grossa_sensibilidade": "primeiro segmento alfabetico do rotulo apos remover 'sub-' (agente-<n> permanece); reportada ao lado, nunca no lugar da estrita"
+  },
+  "classes_motivo_devolucao": [
+    {"id": "HASH_BUNDLE", "prioridade": 1, "mapeia_candidata": "F", "regex": "hash_mismatch|crlf|\\bdigest\\b[^.]{0,80}(diverg|difere|nao confere|incorret|errad)|sha256[^.]{0,80}(diverg|difere|nao confere|incorret|errad|desatualiz)|bundle[^.]{0,60}(diverg|desatualiz|incompleto)|\\brefresh\\b|\\bpino\\b[^.]{0,60}(diverg|errad|desatualiz)"},
+    {"id": "CABECALHO_HISTORICO", "prioridade": 2, "mapeia_candidata": "-", "regex": "cabecalho|front ?matter|\\.log\\.md|historico (de arquivo|companheiro|ausente)|sidecar|\\.meta\\.md|tipo_documento|research-meta|schema|campo (obrigatorio )?ausente"},
+    {"id": "PROCESSO_ESTADO", "prioridade": 3, "mapeia_candidata": "B", "regex": "\\blease\\b|claim|\\btoken\\b|separacao de atores|transicao (invalida|indevida)|estado (errado|incorreto)|allowlist"},
+    {"id": "LINGUAGEM_EXCEDE", "prioridade": 4, "mapeia_candidata": "G", "item_checklist": "texto nao excede o medido", "regex": "excede|mais forte (do )?que|acima do (medido|que a evidencia)|afirma mais|supera o (medido|que)|sobreafirm|linguagem|nao (e )?sustentad[ao]|nao se sustenta|extrapol|generaliza|definitiv"},
+    {"id": "PREREG_POSHOC_CONSTRUCAO", "prioridade": 5, "mapeia_candidata": "G", "item_checklist": "por construcao vs medido; pos-hoc marcado", "regex": "pos-?hoc|post-?hoc|pre-?regist|por construcao|depois de ver|criterio[^.]{0,40}(reescrit|alterad|mudad)|tautolog"},
+    {"id": "AUSENCIA_DENOMINADOR_CONTROLE", "prioridade": 6, "mapeia_candidata": "G", "item_checklist": "denominador e controle positivo em ausencia", "regex": "denominador|controle positivo|afirmacao de ausencia|ausencia|zero (ocorrencias|hits|linhas)|nao varrid|nao conferid"},
+    {"id": "FONTE_NUMERO_COMANDO", "prioridade": 7, "mapeia_candidata": "G", "item_checklist": "citar sentinela/numero ja existente; todo numero cita comando", "regex": "sem (fonte|comando|script)|nao (tem|cita|nomeia) (o )?(comando|fonte|script)|nao regeneravel|nao reproduz|2\\.4|2\\.10|2\\.11|\\[lido|profundidade da leitura"},
+    {"id": "CONTA_IDENTIDADE", "prioridade": 8, "mapeia_candidata": "G", "item_checklist": "identidades que fecham contas", "regex": "soma|nao fecha|aritmetic|identidade|contagem[^.]{0,40}(difere|erra|nao bate|divergente)|total[^.]{0,40}(difere|nao bate|divergente)|percentual|arredond"},
+    {"id": "JUIZO_MARCADOR", "prioridade": 9, "mapeia_candidata": "G", "item_checklist": "juizo marcado como juizo", "regex": "juizo|opiniao|\\[hipotese\\]|\\[juizo\\]|nao marcad|apresentad[ao] como (fato|medi)"},
+    {"id": "OUTRA", "prioridade": 10, "mapeia_candidata": "-", "regex": null}
+  ],
+  "regra_classe_primaria": "a primeira classe, em ordem de prioridade, cuja regex casa o motivo; multi-rotulo tambem e reportado (todas as que casam)",
+  "refinamento": "se OUTRA > 25% das devolucoes, o script reporta amostras e o resultado pode apresentar uma classificacao v2 marcada POS-HOC, SEM apagar a v1; a decisao por candidata usa a v1",
+  "sinalizadores": {
+    "repasse_achado": "rc-t-?\\d+|achado|parecer",
+    "critico_sem_bloqueante": "nenhum (achado )?bloqueante|sem bloqueante|nao (ha|houve) bloqueante|achados? menor|menores|nenhum achado",
+    "hash_crlf_refresh_em_transicao": "hash_mismatch|crlf|\\brefresh\\b",
+    "lease_bloqueio": "\\blease\\b|claim_lease|\\btoken\\b",
+    "criterio_de_morte_em_falhou": "criterio de morte|criterio_de_morte|por-criterio"
+  },
+  "op_corpo_vazio": "secao '## Oportunidade' do OP (do titulo ate o proximo '## ') vazia apos remover comentarios HTML (<!-- ... -->) e espacos",
+  "op_origem_da_tarefa": "regex em tarefa.md: /oportunidade de origem[^\\n]*?(OP-\\d+)/i",
+  "regras_de_decisao": {
+    "A": {"elegivel": "devolucao com estado_anterior == em_conformidade E motivo casa repasse_achado E o ultimo evento em_revisao->em_conformidade da mesma tarefa, anterior a devolucao, tem motivo que casa critico_sem_bloqueante", "U": "N_elegiveis x 1 (a ordem do integrador que apenas repassa o achado)", "sustenta_ganho": "U >= limiar_material", "risco_verificado_por_leitura": ["R3: critico devolvendo exige relaxar QUORUM_INSUFICIENTE (juizesDeMerito nao devolve) e SEPARACAO_VIOLADA em em_revisao (devolveram nao da parecer): se qualquer relaxamento deixar o MESMO ator re-julgar bytes que ele mandou mudar sem outro olhar, ou deixar o integrador ser o critico, nao sustenta por risco", "R5: separacao de atores"]},
+    "B": {"elegivel": "contexto_pronto->reivindicada pos-montador em que linhagem estrita do ator de contexto_pronto == linhagem estrita do ator de reivindicada", "U": "N_elegiveis x 1", "sustenta_ganho": "U >= limiar_material", "indicador_de_falha": "reivindicada->executando com atraso > CLAIM_TTL_MS; bloqueios cujo motivo casa lease_bloqueio", "risco_verificado_por_leitura": ["R5: exigirSeparacao em executando continua exigindo julgadoresDaEntrega e mesmo montador", "lease: um token de 4 h na entrada nao pode deixar dois executores"]},
+    "C": {"U": "- N_(falhou fechado a partir de em_revisao com motivo casando criterio_de_morte_em_falhou, pos-montador) (cada caso ganharia uma transicao e um ator a mais); ganho so se U >= 0", "sustenta_ganho": "U >= 0 E existem >= 3 tarefas bloqueadas cujo motivo de bloqueio casa criterio_de_morte_em_falhou ou cita 'falhou' (ambiguidade que custou bloqueio); caso contrario nao sustenta"},
+    "D1": {"elegivel": "tarefa com 'Oportunidade de origem' em tarefa.md cuja OP esta hoje em estado aberta ou aceita (nao em_tarefa, sem_desfecho, encerrada, recusada)", "U": "N_elegiveis x 1 (correcao manual evitada)", "sustenta_ganho": "N_elegiveis >= 5"},
+    "D2": {"regra": "prazo/triagem para aceitas nao reduz transicao alguma (U = 0 por construcao): nao sustenta como simplificacao; as idades sao reportadas a titulo de registro"},
+    "E": {"U": "N_op_corpo_vazio_em_estado_aberta_ou_aceita", "sustenta_ganho": "U >= 5 E leitura de oportunidades.js nao mostra que criar so pode emitir OP vazia por desenho ou que planejar.triar ja recusa a OP vazia", "obs": "o desenho de criar (template com placeholders, secoes opcionais) sera lido; se recusar corpo vazio na criacao for impossivel por desenho, a candidata deve ser reescrita para o ponto onde o corpo e conhecido (aceite), e isso e declarado"},
+    "F": {"elegivel": "tarefas distintas com transicao cujo motivo casa hash_crlf_refresh_em_transicao", "U": "N_tarefas (uma volta de refresh/devolucao por tarefa, conforme OP-936)", "sustenta_ganho": "N_tarefas >= 10 E a causa e CRLF/normalizacao (motivo cita crlf) em >= 5 delas; fora disso a causa e outra e a candidata nao a ataca",
+      "risco_verificado_por_leitura": ["R1: normalizar o hash da saida muda o que o pino autentica; o pino nao pode deixar de bater com os bytes de um checkout limpo"]},
+    "G": {"U": "N_devolucoes com classe primaria em {LINGUAGEM_EXCEDE, PREREG_POSHOC_CONSTRUCAO, AUSENCIA_DENOMINADOR_CONTROLE, FONTE_NUMERO_COMANDO, CONTA_IDENTIDADE, JUIZO_MARCADOR} (teto superior; prevencao real nao medida)", "sustenta_ganho": "U >= limiar_material E essas classes somam >= 40% das devolucoes E ha >= 3 classes cada uma em >= 3 tarefas distintas (recorrencia, nao caso unico)", "contra": "cada item ja esta escrito em AGENTS.md 2.4/2.10/2.11 ou no papel; checklist duplicado so ajuda se o defeito nasce da busca da regra e nao do descumprimento (juizo, nao medido)"}
+  },
+  "veredito": ["SUSTENTA: ganho >= limiar E nenhuma R violada", "SUSTENTA COM GUARDA: ganho >= limiar E risco mitigavel por guarda NOMEADA (a guarda entra na proposta e no criterio de morte)", "NAO SUSTENTA (ganho): ganho abaixo do limiar ou nulo", "NAO SUSTENTA (risco): R1..R5 violada sem guarda possivel"],
+  "riscos": {
+    "R1": "condicao 1 de AGENTS.md 2.5 (artefato regeneravel) enfraquecida",
+    "R2": "condicao 2 (nenhum parecer bloqueante aberto) contornada",
+    "R3": "condicao 3 (parecer de merito do revisor-critico, distinto do executor, instruido a refutar) diluida",
+    "R4": "condicao 4 (conformidade pelo integrador, distinto do critico e do executor) enfraquecida",
+    "R5": "separacao de atores de exigirSeparacao/PAPEIS.md secao 8 enfraquecida"
+  },
+  "controles_positivos_de_instrumento": [
+    {"id": "CP-HASH", "texto": "HASH_MISMATCH: sha256 do bundle diverge", "classe_esperada": "HASH_BUNDLE"},
+    {"id": "CP-CABECALHO", "texto": "cabecalho sem historico companheiro (.log.md ausente)", "classe_esperada": "CABECALHO_HISTORICO"},
+    {"id": "CP-LINGUAGEM", "texto": "o texto excede o medido na secao 5", "classe_esperada": "LINGUAGEM_EXCEDE"},
+    {"id": "CP-AUSENCIA", "texto": "ausencia sem denominador nem controle positivo", "classe_esperada": "AUSENCIA_DENOMINADOR_CONTROLE"},
+    {"id": "CP-CONTA", "texto": "a soma nao fecha com o total", "classe_esperada": "CONTA_IDENTIDADE"},
+    {"id": "CP-OUTRA", "texto": "texto neutro sem nenhuma palavra de defeito", "classe_esperada": "OUTRA"}
+  ],
+  "controles_positivos_de_corpus": [
+    "existe >= 1 transicao com estado_anterior == em_conformidade e estado_destino == devolvida (o instrumento enxerga devolucoes)",
+    "existe >= 1 transicao em_revisao -> em_conformidade (o instrumento enxerga o degrau do critico, entao '0 devolucoes a partir de em_revisao' nao e instrumento cego)",
+    "toda tarefa tem tarefa.criada com sequencia 1 e sequencias contiguas",
+    "NEXT lido de tarefas.js contem em_conformidade->devolvida"
+  ]
+}

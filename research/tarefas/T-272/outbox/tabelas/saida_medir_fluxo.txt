@@ -1,0 +1,815 @@
+# medir_fluxo_t272.js — saida integral em tabelas/medicao_t272.json; resumo abaixo
+{
+  "instante_corrida": "2026-10-27T00:29:16.957Z",
+  "tarefas_lidas": 271,
+  "excluida_propria": "T-272",
+  "eventos_por_tipo": {
+    "tarefa.criada": 271,
+    "tarefa.transicao": 3430,
+    "tarefa.reescopo": 14
+  },
+  "transicoes": 3430,
+  "arquivos_lidos": 4928,
+  "ilegiveis": 0,
+  "ilegiveis_lista": [],
+  "maior_ocorrido_em": "2026-10-26T23:16:12.086Z",
+  "menor_ocorrido_em": "2026-08-11T20:57:50.063Z",
+  "digest_caminhos_lidos": "820cbb118d95fbb79327416ff2a598b769211118de618bc0155ed1b5f2495077",
+  "ops_lidas": 942,
+  "sha256_regras_LF": "20f61dfda01358b6533a82f871d5051801a2d59f67e9377dca697bed3e5d4e61",
+  "sha256_prereg_LF": "5362856b77bf69b5874fe774897080f26fc972338a5288c0beb62329dfff5cbd",
+  "sha256_tarefas_js_LF": "93219dbbaf8f552d5422fb5156b0b1931ebc1d40b04bebcc11d5e7e06758cec7",
+  "limiar_material": 18,
+  "motor": "node v26.7.0, fs+RegExp (sem grep)",
+  "eventos_transicao_sem_ator": 64,
+  "CLAIM_TTL_MS": 300000,
+  "EXECUCAO_CLAIM_TTL_MS": 14400000
+}
+## controles
+[{"id":"CP-HASH","esperado":"HASH_BUNDLE","obtido":"HASH_BUNDLE","ok":true},{"id":"CP-CABECALHO","esperado":"CABECALHO_HISTORICO","obtido":"CABECALHO_HISTORICO","ok":true},{"id":"CP-LINGUAGEM","esperado":"LINGUAGEM_EXCEDE","obtido":"LINGUAGEM_EXCEDE","ok":true},{"id":"CP-AUSENCIA","esperado":"AUSENCIA_DENOMINADOR_CONTROLE","obtido":"AUSENCIA_DENOMINADOR_CONTROLE","ok":true},{"id":"CP-CONTA","esperado":"CONTA_IDENTIDADE","obtido":"CONTA_IDENTIDADE","ok":true},{"id":"CP-OUTRA","esperado":"OUTRA","obtido":"OUTRA","ok":true},{"id":"CC-devolucoes-visiveis","ok":true,"valor":103},{"id":"CC-degrau-critico-visivel","ok":true,"valor":325},{"id":"CC-sequencias-contiguas","ok":true,"valor":{"contiguas":271,"nao":0}},{"id":"CC-NEXT-tem-em_conformidade->devolvida","ok":true}]
+## cadeia_estado_violacoes
+{"n":0,"amostra":[]}
+## por_tarefa_fechada
+{
+  "n_fechadas": 264,
+  "n_nao_fechadas": 7,
+  "destino_final": {
+    "cancelada": 37,
+    "concluida": 199,
+    "falhou": 28
+  },
+  "transicoes_mediana": 9,
+  "transicoes_p90": 21,
+  "horas_mediana": 36.8,
+  "horas_p90": 349.42,
+  "concluidas": {
+    "n": 199,
+    "transicoes_mediana": 10,
+    "horas_mediana": 31.18
+  }
+}
+## pares_transicao
+{
+  "resultado_entregue->em_revisao": 388,
+  "reivindicada->executando": 386,
+  "executando->resultado_entregue": 382,
+  "contexto_pendente->montando_contexto": 362,
+  "em_revisao->em_conformidade": 325,
+  "montando_contexto->contexto_pronto": 300,
+  "contexto_pronto->reivindicada": 295,
+  "criada->contexto_pendente": 267,
+  "em_conformidade->concluida": 191,
+  "em_conformidade->devolvida": 103,
+  "bloqueada->contexto_pendente": 101,
+  "devolvida->reivindicada": 101,
+  "montando_contexto->bloqueada": 62,
+  "em_revisao->bloqueada": 46,
+  "bloqueada->cancelada": 32,
+  "em_conformidade->falhou": 20,
+  "montando_contexto->montando_contexto": 11,
+  "reivindicada->bloqueada": 10,
+  "em_revisao->concluida": 8,
+  "em_revisao->falhou": 8,
+  "em_conformidade->resultado_entregue": 7,
+  "contexto_pendente->bloqueada": 6,
+  "contexto_pronto->bloqueada": 4,
+  "criada->cancelada": 4,
+  "em_conformidade->bloqueada": 4,
+  "executando->bloqueada": 4,
+  "devolvida->bloqueada": 1,
+  "em_revisao->cancelada": 1,
+  "resultado_entregue->bloqueada": 1
+}
+## pares_transicao_pos_montador
+{
+  "reivindicada->executando": 294,
+  "executando->resultado_entregue": 290,
+  "resultado_entregue->em_revisao": 290,
+  "em_revisao->em_conformidade": 257,
+  "contexto_pendente->montando_contexto": 248,
+  "montando_contexto->contexto_pronto": 218,
+  "contexto_pronto->reivindicada": 214,
+  "criada->contexto_pendente": 163,
+  "em_conformidade->concluida": 151,
+  "em_conformidade->devolvida": 90,
+  "devolvida->reivindicada": 89,
+  "bloqueada->contexto_pendente": 79,
+  "montando_contexto->bloqueada": 31,
+  "em_revisao->bloqueada": 28,
+  "em_conformidade->falhou": 19,
+  "bloqueada->cancelada": 12,
+  "montando_contexto->montando_contexto": 11,
+  "reivindicada->bloqueada": 10,
+  "contexto_pendente->bloqueada": 6,
+  "em_revisao->falhou": 6,
+  "contexto_pronto->bloqueada": 4,
+  "criada->cancelada": 4,
+  "em_conformidade->bloqueada": 4,
+  "executando->bloqueada": 4
+}
+## espera_horas_por_estado_de_origem
+{
+  "bloqueada": {
+    "n": 133,
+    "mediana": 12.82,
+    "p90": 581.73,
+    "soma": 19531.22
+  },
+  "criada": {
+    "n": 271,
+    "mediana": 3.52,
+    "p90": 221.37,
+    "soma": 11759.24
+  },
+  "contexto_pendente": {
+    "n": 368,
+    "mediana": 0.02,
+    "p90": 47.19,
+    "soma": 4606.83
+  },
+  "em_conformidade": {
+    "n": 325,
+    "mediana": 0.25,
+    "p90": 13.63,
+    "soma": 2143.71
+  },
+  "em_revisao": {
+    "n": 388,
+    "mediana": 0.1,
+    "p90": 2.8,
+    "soma": 1051.14
+  },
+  "contexto_pronto": {
+    "n": 299,
+    "mediana": 0,
+    "p90": 6.92,
+    "soma": 953.03
+  },
+  "montando_contexto": {
+    "n": 373,
+    "mediana": 0.07,
+    "p90": 0.34,
+    "soma": 660.58
+  },
+  "executando": {
+    "n": 386,
+    "mediana": 0.08,
+    "p90": 0.74,
+    "soma": 650.3
+  },
+  "resultado_entregue": {
+    "n": 389,
+    "mediana": 0.18,
+    "p90": 1.57,
+    "soma": 496.12
+  },
+  "reivindicada": {
+    "n": 396,
+    "mediana": 0.01,
+    "p90": 0.28,
+    "soma": 273.47
+  },
+  "devolvida": {
+    "n": 102,
+    "mediana": 0.09,
+    "p90": 2.51,
+    "soma": 220.97
+  }
+}
+## montagem_reivindicacao
+{
+  "definicao_primaria": [
+    "contexto_pendente",
+    "montando_contexto",
+    "contexto_pronto",
+    "reivindicada"
+  ],
+  "transicoes_S1": 1437,
+  "pct_S1": 41.9,
+  "S1_pos_montador": 1022,
+  "pct_S1_pos_montador": 40.52,
+  "definicao_sensibilidade_S2": [
+    "contexto_pendente",
+    "montando_contexto",
+    "contexto_pronto",
+    "reivindicada",
+    "executando"
+  ],
+  "transicoes_S2": 1823,
+  "por_destino": {
+    "contexto_pendente": 368,
+    "montando_contexto": 373,
+    "contexto_pronto": 300,
+    "reivindicada": 396,
+    "executando": 386
+  },
+  "por_destino_pos_montador": {
+    "contexto_pendente": 242,
+    "montando_contexto": 259,
+    "contexto_pronto": 218,
+    "reivindicada": 303,
+    "executando": 294
+  },
+  "nota": "o 1437 do arquiteto nao diz qual conjunto usou; S1 e S2 sao reportados lado a lado"
+}
+## B_contexto_pronto_para_reivindicada
+{
+  "todos": {
+    "n": 295,
+    "mesmo_rotulo": 195,
+    "mesma_linhagem_estrita": 195,
+    "mesma_linhagem_grossa": 203,
+    "linhagem_estrita_diferente": 92,
+    "sem_ator_em_algum": 8,
+    "horas_mediana_cp_ate_reiv": 0
+  },
+  "pos_montador": {
+    "n": 214,
+    "mesmo_rotulo": 195,
+    "mesma_linhagem_estrita": 195,
+    "mesma_linhagem_grossa": 195,
+    "linhagem_estrita_diferente": 19,
+    "sem_ator_em_algum": 0,
+    "horas_mediana_cp_ate_reiv": 0
+  },
+  "pre_montador": {
+    "n": 81,
+    "mesmo_rotulo": 0,
+    "mesma_linhagem_estrita": 0,
+    "mesma_linhagem_grossa": 8,
+    "linhagem_estrita_diferente": 73,
+    "sem_ator_em_algum": 8,
+    "horas_mediana_cp_ate_reiv": 0.22
+  }
+}
+## B_ator_diferente_pos_montador_lista
+[
+  "T-040#19 codex-root -> agente-1 (2026-08-25T21:42:44.586Z)",
+  "T-048#8 codex-root -> agente-1 (2026-08-25T10:05:13.011Z)",
+  "T-049#13 codex-root -> agente-2 (2026-08-25T09:25:02.199Z)",
+  "T-050#19 codex-root -> agente-2 (2026-08-25T05:24:59.838Z)",
+  "T-052#24 codex-root -> agente-1 (2026-08-25T07:05:10.957Z)",
+  "T-055#13 codex-root -> agente-2 (2026-08-25T22:25:09.134Z)",
+  "T-066#13 codex-root -> agente-1 (2026-08-25T15:05:14.733Z)",
+  "T-072#13 codex-root -> agente-1 (2026-08-25T17:07:03.305Z)",
+  "T-080#13 codex-root -> agente-2 (2026-08-25T12:25:03.820Z)",
+  "T-083#19 codex-root -> agente-2 (2026-08-25T19:25:10.462Z)",
+  "T-085#13 codex-root -> agente-1 (2026-08-25T13:05:14.397Z)",
+  "T-086#5 codex-root -> agente-2 (2026-08-25T03:25:00.571Z)",
+  "T-092#8 agente-2 -> agente-3 (2026-08-26T05:48:48.623Z)",
+  "T-094#13 codex-root -> agente-2 (2026-08-25T19:26:05.250Z)",
+  "T-100#11 agente-3 -> agente-1 (2026-08-26T06:05:28.513Z)",
+  "T-101#13 codex-root -> agente-2 (2026-08-25T19:26:13.249Z)",
+  "T-104#5 agente-1 -> agente-3 (2026-08-25T00:48:25.610Z)",
+  "T-106#5 agente-1 -> agente-2 (2026-08-25T01:24:58.264Z)",
+  "T-114#5 agente-1 -> agente-3 (2026-08-26T14:48:47.783Z)"
+]
+## B_reivindicada_para_executando
+{
+  "todos": {
+    "n": 386,
+    "acima_TTL_claim": 107,
+    "pct_acima": 27.72,
+    "mediana_s": 29.67,
+    "p90_s": 964.94,
+    "acima_TTL_e_ator_estrito_diferente": 9
+  },
+  "pos_montador": {
+    "n": 294,
+    "acima_TTL_claim": 56,
+    "pct_acima": 19.05,
+    "mediana_s": 14.58,
+    "p90_s": 599.12,
+    "acima_TTL_e_ator_estrito_diferente": 4
+  },
+  "a_partir_de_contexto_pronto": {
+    "n": 286,
+    "acima_TTL_claim": 78,
+    "pct_acima": 27.27,
+    "mediana_s": 21.82,
+    "p90_s": 1170.73,
+    "acima_TTL_e_ator_estrito_diferente": 7
+  },
+  "a_partir_de_devolvida": {
+    "n": 100,
+    "acima_TTL_claim": 29,
+    "pct_acima": 29,
+    "mediana_s": 65.9,
+    "p90_s": 654.43,
+    "acima_TTL_e_ator_estrito_diferente": 2
+  }
+}
+## B_saidas_de_reivindicada
+{
+  "executando": 386,
+  "bloqueada": 10
+}
+## B_bloqueios_motivo_lease
+{
+  "n": 7,
+  "tarefas_distintas": [
+    "T-098",
+    "T-104",
+    "T-159",
+    "T-230",
+    "T-262"
+  ],
+  "lista": [
+    "T-098#4 montando_contexto->bloqueada Montagem bloqueada por duplicidade operacional ja registrada em OP-348: T-098 e T-096 tem objetivo byte a byte identico (sha256 6ef7376c30e3",
+    "T-104#6 reivindicada->bloqueada a outbox ja contem entrega completa (18 artefatos, 23:51-00:00 local) escrita por agente-3 com a lease dele expirada desde 2026-08-25T01:48:",
+    "T-104#9 montando_contexto->bloqueada Congelada por OP-378: a outbox fica preservada, mas validar ou refazer a entrega sem lease e pesquisa nova; OP-376 segue como defeito de pla",
+    "T-104#12 montando_contexto->bloqueada T-104 e classe: pesquisa e o congelamento de OP-378 esta ativo (congelamentoPesquisaAtivo=true, medido hoje). Nao bloqueio por confirmar o b",
+    "T-159#9 em_revisao->bloqueada Nenhum dos dois pareceres pode ser fechado com honestidade e nenhum foi fechado. RC-T-159 (bloqueante, agente-1): conferi o achado central p",
+    "T-230#9 em_revisao->bloqueada Merito reprovado: RC-T-230 (critico-T230-s1, bloqueante, aberta). Conserto de OP-880 reproduzido (teste novo 4/4 no candidato e 1/4 no conge",
+    "T-262#6 reivindicada->bloqueada lease de reivindicacao (5 min) expirou antes de executando; sem aresta de readquirir (OP-935). Experimento em curso em tmpdir; outbox preser"
+  ]
+}
+## devolucoes
+{
+  "total_para_devolvida": 103,
+  "por_estado_origem": {
+    "em_conformidade": 103
+  },
+  "pos_montador": 90,
+  "por_faixa_de_tarefa": {
+    "T-001..099": 28,
+    "T-100..199": 41,
+    "T-200+": 34
+  },
+  "tarefas_distintas": 69,
+  "tarefas_que_chegaram_a_em_conformidade": 213,
+  "retrocessos_legados_para_resultado_entregue_fora_de_executando": {
+    "n": 7,
+    "pares": {
+      "em_conformidade->resultado_entregue": 7
+    }
+  },
+  "de_em_revisao": 0,
+  "controle_positivo_degrau_em_revisao_visivel": 325,
+  "laco": {
+    "n": 102,
+    "transicoes_mediana": 5,
+    "horas_mediana": 0.81,
+    "horas_p90": 16.62
+  },
+  "classes_primaria": {
+    "CABECALHO_HISTORICO": 26,
+    "LINGUAGEM_EXCEDE": 20,
+    "HASH_BUNDLE": 14,
+    "OUTRA": 12,
+    "PREREG_POSHOC_CONSTRUCAO": 11,
+    "PROCESSO_ESTADO": 11,
+    "AUSENCIA_DENOMINADOR_CONTROLE": 6,
+    "CONTA_IDENTIDADE": 3
+  },
+  "classes_multirotulo": {
+    "LINGUAGEM_EXCEDE": 50,
+    "PREREG_POSHOC_CONSTRUCAO": 39,
+    "CABECALHO_HISTORICO": 33,
+    "CONTA_IDENTIDADE": 30,
+    "AUSENCIA_DENOMINADOR_CONTROLE": 28,
+    "PROCESSO_ESTADO": 23,
+    "FONTE_NUMERO_COMANDO": 15,
+    "HASH_BUNDLE": 14,
+    "JUIZO_MARCADOR": 4
+  },
+  "classes_primaria_pos_montador": {
+    "CABECALHO_HISTORICO": 22,
+    "LINGUAGEM_EXCEDE": 20,
+    "HASH_BUNDLE": 14,
+    "PROCESSO_ESTADO": 10,
+    "PREREG_POSHOC_CONSTRUCAO": 9,
+    "OUTRA": 7,
+    "AUSENCIA_DENOMINADOR_CONTROLE": 5,
+    "CONTA_IDENTIDADE": 3
+  },
+  "classes_por_faixa": {
+    "T-001..099": {
+      "CABECALHO_HISTORICO": 6,
+      "OUTRA": 6,
+      "PROCESSO_ESTADO": 5,
+      "PREREG_POSHOC_CONSTRUCAO": 4,
+      "AUSENCIA_DENOMINADOR_CONTROLE": 3,
+      "LINGUAGEM_EXCEDE": 3,
+      "HASH_BUNDLE": 1
+    },
+    "T-100..199": {
+      "CABECALHO_HISTORICO": 14,
+      "HASH_BUNDLE": 12,
+      "LINGUAGEM_EXCEDE": 4,
+      "PREREG_POSHOC_CONSTRUCAO": 4,
+      "PROCESSO_ESTADO": 4,
+      "CONTA_IDENTIDADE": 2,
+      "OUTRA": 1
+    },
+    "T-200+": {
+      "LINGUAGEM_EXCEDE": 13,
+      "CABECALHO_HISTORICO": 6,
+      "OUTRA": 5,
+      "AUSENCIA_DENOMINADOR_CONTROLE": 3,
+      "PREREG_POSHOC_CONSTRUCAO": 3,
+      "PROCESSO_ESTADO": 2,
+      "CONTA_IDENTIDADE": 1,
+      "HASH_BUNDLE": 1
+    }
+  },
+  "repasse_achado": {
+    "n": 97,
+    "por_faixa": {
+      "T-001..099": 24,
+      "T-100..199": 41,
+      "T-200+": 32
+    },
+    "T200_total": 34,
+    "T200_repasse": 32
+  },
+  "sem_ator": 0
+}
+## A
+{
+  "elegiveis": 42,
+  "U_A": 42,
+  "limiar": 18,
+  "atinge_limiar": true,
+  "repasse_total": 97,
+  "repasse_e_critico_fechou_sem_bloqueante": 42,
+  "repasse_mas_fechamento_do_critico_nao_declara_ausencia_de_bloqueante": 55,
+  "repasse_sem_fechamento_do_critico_localizado": 0,
+  "elegiveis_por_classe_primaria": {
+    "CABECALHO_HISTORICO": 10,
+    "LINGUAGEM_EXCEDE": 8,
+    "HASH_BUNDLE": 7,
+    "PREREG_POSHOC_CONSTRUCAO": 6,
+    "OUTRA": 4,
+    "PROCESSO_ESTADO": 4,
+    "AUSENCIA_DENOMINADOR_CONTROLE": 3
+  },
+  "elegiveis_pos_montador": 39,
+  "laco_do_integrador_ate_proximo_em_conformidade_transicoes_mediana": 5,
+  "mesmo_ator_critico_e_integrador_nos_elegiveis": 4
+}
+## C_falhou
+{
+  "total": 28,
+  "por_estado_origem": {
+    "em_revisao": 8,
+    "em_conformidade": 20
+  },
+  "por_rotulo_do_ator": {
+    "agente-N(rotulo-legado)": 20,
+    "integrador(rotulo-de-papel)": 5,
+    "critico(rotulo-de-papel)": 1,
+    "outro(opus)": 1,
+    "outro(saneamento)": 1
+  },
+  "por_origem_x_rotulo": {
+    "em_conformidade | agente-N(rotulo-legado)": 13,
+    "em_revisao | agente-N(rotulo-legado)": 7,
+    "em_conformidade | integrador(rotulo-de-papel)": 5,
+    "em_conformidade | critico(rotulo-de-papel)": 1,
+    "em_conformidade | outro(saneamento)": 1,
+    "em_revisao | outro(opus)": 1
+  },
+  "pos_montador": 25,
+  "motivo_cita_criterio_de_morte": 26,
+  "criterio_de_morte_por_origem": {
+    "em_revisao": 7,
+    "em_conformidade": 19
+  },
+  "criterio_de_morte_de_em_revisao_pos_montador": 5
+}
+## C_bloqueios_que_citam_falhou_ou_criterio_de_morte
+{
+  "n": 37,
+  "tarefas": [
+    "T-040",
+    "T-050",
+    "T-052",
+    "T-055",
+    "T-056",
+    "T-057",
+    "T-066",
+    "T-072",
+    "T-074",
+    "T-076",
+    "T-078",
+    "T-080",
+    "T-082",
+    "T-089",
+    "T-098",
+    "T-105",
+    "T-108",
+    "T-109",
+    "T-112",
+    "T-123",
+    "T-126",
+    "T-127",
+    "T-138",
+    "T-139",
+    "T-142",
+    "T-155",
+    "T-159",
+    "T-200",
+    "T-203",
+    "T-215",
+    "T-220",
+    "T-226",
+    "T-227",
+    "T-245"
+  ],
+  "lista": [
+    "T-040#24 em_conformidade->bloqueada revisor-integrador NAO atesta a conformidade e NAO conclui: o ato de integracao que a outbox pede e que so este papel pode fazer (revisor-integrador.md 1-bis) e",
+    "T-050#12 em_revisao->bloqueada Nao posso cumprir esta ordem: ela me pede o papel que DESPERTAR.md 1 me proibe nesta tarefa. Eu, agente-2, devolvi T-050 por defeito formal como revisor-integra",
+    "T-052#12 em_revisao->bloqueada RC-T-052 emitido, severidade bloqueante, aberto. Achado 1: a retratacao derruba duas pernas com um R-NN so, e a perna que torna O(log p) falso repousa no passo ",
+    "T-055#9 em_revisao->bloqueada RC-T-055 achado 1 (bloqueante, aberto): a §6.2 apresenta o ansatz de Jacobi de OP-107 como o unico falsificador executado, mas ele produz sucesso nos casos de r",
+    "T-056#14 resultado_entregue->bloqueada bloqueada porque a devolucao por defeito formal nao tem para onde ir, e isto foi MEDIDO, nao suposto: a faixa resultado_entregue de despertar.js:112-116 fixa pa",
+    "T-057#4 montando_contexto->bloqueada Montagem bloqueada por referencia nao resolvida (montador-contexto.md secao 5; secao 6 proibe omitir conflito para destravar). O objeto de T-057 e codigo do flu",
+    "T-066#9 em_revisao->bloqueada parecer bloqueante aberto RC-T-066 (agente-1) sem resolucao: a porta PARECER_BLOQUEANTE_ABERTO barra em_conformidade e falhou e do integrador, entao a saida esc",
+    "T-072#14 reivindicada->bloqueada Guarda de proveniencia do bundle disparou no alvo vivo, e o item 4 de bundle/instrucoes.md manda nao sobrescrever. Medido por comando, nao por leitura: 'sha256s",
+    "T-074#4 montando_contexto->bloqueada montagem impossivel: o criterio de morte exige ajuste em 16 primos e 4 cegos, e so 7 colunas de T_O (T_61..T_113) existem em texto; as 13 restantes so saem de 5",
+    "T-074#10 montando_contexto->bloqueada OP-372 remedida hoje e continua de pe: gate_orbitas_s1_311.csv ainda traz 7 colunas de T_O (T_61..T_113) contra as 20 que o criterio de morte exige (16 de ajust",
+    "T-076#15 montando_contexto->bloqueada montagem etapa 0 parada antes de destruir o bundle de agente-1. Medido: contexto_sha256 exato (adc5f0e0), 42/42 fontes congeladas conferem, e o UNICO byte diver",
+    "T-078#8 montando_contexto->bloqueada diretor: montagem de T-078 e impossivel hoje e a unica saida adiante e destrutiva. Reproduzido em copia fora do repositorio com a ferramenta canonica: 'build' p",
+    "T-080#17 em_revisao->bloqueada parecer de merito da rodada 2 escrito (RC-T-080-a-rodada-2-recuou-a-5-...), severidade bloqueante. O recuo da §5 esta correto e resolve o parecer da rodada 1, q",
+    "T-082#4 montando_contexto->bloqueada montagem recusada, e a recusa e medida, nao de conduta. O criterio de morte de T-082 nao pode falhar: o sinal e decidido por 'coluna3 - 1 > log n / log k', amba",
+    "T-082#10 montando_contexto->bloqueada Montagem recusada, e a recusa e medida nesta rodada, nao herdada. Reproduzi por conta propria, das duas colunas que T-080 §3.3 publica, a previsao de lado da an",
+    "T-089#7 montando_contexto->bloqueada Etapa 0 parou por defeito na propria tarefa.md, medido contra a proposta congelada em T-087/outbox/propostas.md: o objetivo perdeu 165 dos 241 B no primeiro new",
+    "T-089#11 montando_contexto->bloqueada Etapa 0 parou em fonte critica ausente da raiz legada, achado NOVO e distinto do bloqueio de 26/ago (aquele era a tarefa.md truncada, reparada pelo arquiteto em",
+    "T-098#4 montando_contexto->bloqueada Montagem bloqueada por duplicidade operacional ja registrada em OP-348: T-098 e T-096 tem objetivo byte a byte identico (sha256 6ef7376c30e3d346b6955d26b70eac97",
+    "T-105#7 montando_contexto->bloqueada Montagem parada na etapa 0 por texto mutilado na propria tarefa.md, medido contra a proposta congelada em research/tarefas/T-072/outbox/propostas.md:23-36. obje",
+    "T-108#7 montando_contexto->bloqueada etapa 0 parada por conflito de contrato, nao por corpus: tarefa.md nasceu na janela de OP-138 e conserva objetivo e criterio de morte cortados no primeiro newli",
+    "T-109#7 montando_contexto->bloqueada Etapa 0 parou por contrato truncado, e nao por merito. O objetivo gravado ('a cegueira que T-086 secao 7 mediu em E10 - divergencia estritamente', 72 B) nao enu",
+    "T-112#4 montando_contexto->bloqueada montagem parada em conflito de fonte, nao em falta de esforco: os dois instrumentos que o objetivo nomeia sao irresoluveis para montar-contexto.js. Medido chama",
+    "T-123#13 executando->bloqueada Os tres consertos de texto que a devolucao (evento 000010) pediu estao APLICADOS e conferidos na outbox, e cada um foi remedido por mim antes de editar: (1) rec",
+    "T-126#9 em_revisao->bloqueada Conformidade NAO atestada. Parei no item 6 da ordem de verificacao do revisor-integrador: RC-T-126 esta 'aberta' com severidade 'bloqueante' (achados 1 e 2), e ",
+    "T-127#9 em_revisao->bloqueada parecer de merito RC-T-127 (agente-3) e bloqueante e continua aberta: o achado 1 refuta a pendencia de C-083, porque CONJECTURA_REPULSAO_FORMAL.md, declarado 'a",
+    "T-138#9 em_revisao->bloqueada RC-T-138 (agente-2) esta aberto com severidade bloqueante: o achado 1 mede que citacao sem #Lini-Lfim entrega o arquivo inteiro como corpus a camada 1, e a form",
+    "T-139#9 em_revisao->bloqueada parecer RC-T-139 (agente-3) e bloqueante e esta aberto: a lista dos 80 IDs por celula, exigida pelo item 3 e pelo criterio de aceitacao, nao existe na outbox e ",
+    "T-142#4 montando_contexto->bloqueada montagem falha no teto: o criterio de morte (+-10 pontos a 95%) pede n=77 (N=374, p=0,5, correcao finita); plan de montar-contexto.js mede total_bytes 1.062.699",
+    "T-155#9 em_revisao->bloqueada parecer RC-T-155 (bloqueante, aberta): deduplicarChunks descarta o sobrevivente escolhido por fase quando um terceiro duplicata coincidente existe no grupo -- m",
+    "T-159#9 em_revisao->bloqueada Nenhum dos dois pareceres pode ser fechado com honestidade e nenhum foi fechado. RC-T-159 (bloqueante, agente-1): conferi o achado central por leitura propria d",
+    "T-200#10 em_conformidade->bloqueada Rito de integracao impedido por defeito externo a outbox, OP-783. O codigo entregue bloqueia em_revisao->falhou ao critico que abriu o degrau (ensaio-tarefas.js",
+    "T-203#10 em_revisao->bloqueada Merito reprovado: RC-T-203 (agente-3, bloqueante, aberta) e reproducao independente de agente-2 (RC-T-203-r2, retirada como duplicata) medem que a copia de mont",
+    "T-215#6 reivindicada->bloqueada aceite recusado antes de qualquer contagem (papel secao 1: input inacessivel): o bundle congelado nao contem as 7 fontes de T-212 (RES-T-212, modelo.js, contage",
+    "T-220#3 contexto_pendente->bloqueada etapa 0 interrompida antes do plan: o objetivo exige aplicar o gate de enunciado ao artigo 10 com o enunciado oficial da Hipotese de Riemann (Clay) verbatim com",
+    "T-226#3 contexto_pendente->bloqueada criterio de morte com ramo errado (RC-T-225 A5, OP-882); reescopo antes de execucao",
+    "T-227#9 em_revisao->bloqueada parecer RC-T-227 bloqueante: criterio de morte nao disparou e numeros reproduzem (verifica-t227.js, 0 falhas, saida identica), mas a nota afirma 'antes de 021 n",
+    "T-245#3 contexto_pendente->bloqueada criterio de morte com quociente mal condicionado e limiar divergente do objetivo (RC-T-239 A4, OP-919)"
+  ]
+}
+## C_U
+-5
+## OPs
+{
+  "total": 942,
+  "por_estado": {
+    "encerrada": 517,
+    "aceita": 222,
+    "recusada": 92,
+    "aberta": 75,
+    "sem_desfecho": 32,
+    "em_tarefa": 4
+  },
+  "por_tipo": {
+    "defeito": 775,
+    "registro": 114,
+    "pesquisa": 53
+  },
+  "aceitas": {
+    "n": 222,
+    "idade_dias_desde_criado_em": {
+      "min": 23.02,
+      "mediana": 57.02,
+      "p90": 68.02,
+      "max": 76.02,
+      "acima_de_14": 222
+    },
+    "idade_dias_desde_atualizado_em": {
+      "min": 23.02,
+      "mediana": 55.02,
+      "acima_de_14": 222
+    },
+    "nota": "idade desde a ACEITACAO nao e medivel por front matter; criado_em e atualizado_em sao proxies, nao a data do aceite"
+  }
+}
+## D_origem
+{
+  "tarefas_total": 271,
+  "tarefas_com_frase_oportunidade_de_origem": 34,
+  "matriz_estado_da_OP": {
+    "sem_desfecho": 17,
+    "encerrada": 13,
+    "em_tarefa": 3,
+    "aceita": 1
+  },
+  "matriz_estado_da_OP_x_estado_final_da_tarefa": {
+    "sem_desfecho | tarefa concluida": 17,
+    "encerrada | tarefa concluida": 12,
+    "em_tarefa | tarefa cancelada": 2,
+    "aceita | tarefa concluida": 1,
+    "em_tarefa | tarefa falhou": 1,
+    "encerrada | tarefa falhou": 1
+  },
+  "descompasso_OP_aberta_ou_aceita": [
+    "T-033->OP-020(aceita; tarefa concluida)"
+  ],
+  "tarefa_concluida_com_OP_ainda_em_tarefa": []
+}
+## D1
+{
+  "U": 1,
+  "limiar_regra": 5,
+  "atinge": false
+}
+## D2
+{
+  "U": 0,
+  "regra": "U = 0 por construcao (pre-registro); idades em OPs.aceitas"
+}
+## E
+{
+  "ops_total": 942,
+  "sem_secao_Oportunidade": 2,
+  "vazias": 9,
+  "vazias_por_estado": {
+    "encerrada": 4,
+    "recusada": 3,
+    "aberta": 2
+  },
+  "vazias_por_tipo": {
+    "defeito": 8,
+    "pesquisa": 1
+  },
+  "vazias_criadas_por_mes": {
+    "2026-09": 5,
+    "2026-10": 4
+  },
+  "vazias_lista": [
+    "OP-642 recusada 2026-09-06",
+    "OP-710 encerrada 2026-09-09",
+    "OP-711 recusada 2026-09-09",
+    "OP-748 recusada 2026-09-16",
+    "OP-765 encerrada 2026-09-23",
+    "OP-900 aberta 2026-10-11",
+    "OP-901 encerrada 2026-10-11",
+    "OP-902 aberta 2026-10-11",
+    "OP-906 encerrada 2026-10-12"
+  ],
+  "U_E": 2,
+  "controle_positivo_secao_nao_vazia": 931
+}
+## F
+{
+  "transicoes_com_hash_crlf_refresh_no_motivo": 68,
+  "tarefas_distintas": 33,
+  "transicoes_que_citam_crlf": 49,
+  "tarefas_que_citam_crlf": 22,
+  "por_estado_destino": {
+    "contexto_pronto": 21,
+    "resultado_entregue": 14,
+    "devolvida": 10,
+    "concluida": 7,
+    "em_conformidade": 7,
+    "contexto_pendente": 3,
+    "bloqueada": 2,
+    "executando": 2,
+    "falhou": 2
+  },
+  "devolucoes_classe_HASH_BUNDLE": 14,
+  "tarefas_com_devolucao_HASH_BUNDLE": 7,
+  "arquivos_que_mencionam_HASH_MISMATCH_ou_CRLF_case_sensitive_escopo_tarefas_eventos_e_OPs": {
+    "eventos": 54,
+    "tarefa_md": 0,
+    "ops": 31,
+    "total": 85
+  },
+  "arquivos_que_mencionam_HASH_MISMATCH": {
+    "eventos": 6,
+    "tarefa_md": 0,
+    "ops": 11,
+    "total": 17
+  },
+  "arquivos_que_mencionam_CRLF": {
+    "eventos": 48,
+    "tarefa_md": 0,
+    "ops": 22,
+    "total": 70
+  },
+  "U_F_tarefas": 33,
+  "nota_escopo": "o 73 do arquiteto nao declara escopo; esta contagem cobre eventos, tarefa.md e OP-*.md sem .log.md"
+}
+## G
+{
+  "U_G": 40,
+  "pct_das_devolucoes": 38.83,
+  "limiar": 18,
+  "classes_mapeadas": [
+    "LINGUAGEM_EXCEDE",
+    "PREREG_POSHOC_CONSTRUCAO",
+    "AUSENCIA_DENOMINADOR_CONTROLE",
+    "FONTE_NUMERO_COMANDO",
+    "CONTA_IDENTIDADE",
+    "JUIZO_MARCADOR"
+  ],
+  "recorrencia_por_classe": {
+    "LINGUAGEM_EXCEDE": {
+      "devolucoes": 20,
+      "tarefas_distintas": 17,
+      "executores_distintos_linhagem_estrita": 12
+    },
+    "PREREG_POSHOC_CONSTRUCAO": {
+      "devolucoes": 11,
+      "tarefas_distintas": 11,
+      "executores_distintos_linhagem_estrita": 6
+    },
+    "AUSENCIA_DENOMINADOR_CONTROLE": {
+      "devolucoes": 6,
+      "tarefas_distintas": 6,
+      "executores_distintos_linhagem_estrita": 4
+    },
+    "FONTE_NUMERO_COMANDO": {
+      "devolucoes": 0,
+      "tarefas_distintas": 0,
+      "executores_distintos_linhagem_estrita": 0
+    },
+    "CONTA_IDENTIDADE": {
+      "devolucoes": 3,
+      "tarefas_distintas": 3,
+      "executores_distintos_linhagem_estrita": 3
+    },
+    "JUIZO_MARCADOR": {
+      "devolucoes": 0,
+      "tarefas_distintas": 0,
+      "executores_distintos_linhagem_estrita": 0
+    }
+  },
+  "classes_com_ao_menos_3_tarefas_distintas": [
+    "LINGUAGEM_EXCEDE",
+    "PREREG_POSHOC_CONSTRUCAO",
+    "AUSENCIA_DENOMINADOR_CONTROLE",
+    "CONTA_IDENTIDADE"
+  ],
+  "atinge_regra": false,
+  "taxa_tarefas_com_devolucao_por_tarefa_que_entregou": {
+    "tercil_1": {
+      "corte": "T<=91",
+      "entregaram": 70,
+      "com_devolucao": 12
+    },
+    "tercil_2": {
+      "corte": "T<=181",
+      "entregaram": 79,
+      "com_devolucao": 23
+    },
+    "tercil_3": {
+      "corte": "T>181",
+      "entregaram": 88,
+      "com_devolucao": 34
+    }
+  },
+  "custo_do_laco_por_devolucao": {
+    "n": 102,
+    "transicoes_mediana": 5,
+    "horas_mediana": 0.81,
+    "horas_p90": 16.62
+  }
+}
+## decisao_ganho
+{
+  "limiar_material": 18,
+  "T_total": 3430,
+  "A": {
+    "U": 42,
+    "atinge": true
+  },
+  "B": {
+    "U": 195,
+    "atinge": true
+  },
+  "C": {
+    "U": -5,
+    "bloqueios_que_citam": 37,
+    "atinge": false
+  },
+  "D1": {
+    "U": 1,
+    "atinge": false
+  },
+  "D2": {
+    "U": 0,
+    "atinge": false
+  },
+  "E": {
+    "U": 2,
+    "atinge": false,
+    "nota": "mais a leitura de oportunidades.js (regra do pre-registro)"
+  },
+  "F": {
+    "U": 33,
+    "atinge": true
+  },
+  "G": {
+    "U": 40,
+    "atinge": false
+  }
+}

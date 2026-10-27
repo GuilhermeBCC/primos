@@ -57,3 +57,4 @@ const PATCHES = {
 };
 
 module.exports = { PATCHES, trocar };
+if (require.main === module) process.stdout.write(Object.keys(PATCHES).join(" ") + " ");

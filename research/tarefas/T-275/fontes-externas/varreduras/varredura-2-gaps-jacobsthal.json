@@ -1,0 +1,3601 @@
+{
+  "motor": "rg-harness",
+  "motor_versao": "ripgrep 14.1.1 (rev eecfd55deb)",
+  "motor_porque": "nao ha binario `rg` no PATH; o ripgrep que responde aqui e o embutido no executavel do Claude Code, despachado por ARGV0=rg. Rota FRAGIL: o caminho e versionado e some quando o harness atualizar",
+  "semantica_matcher": "ripgrep com reconferencia JavaScript apenas das linhas devolvidas; divergencia inversa nao aferida",
+  "paridade_bidirecional_aferida": false,
+  "consultas": [
+    "Jacobsthal",
+    "Westzynthius",
+    "Rankin",
+    "Erd[oő]s.Rankin",
+    "Konyagin",
+    "FGKMT",
+    "Polymath",
+    "bounded gaps",
+    "Cram[eé]r",
+    "Kloosterman",
+    "Deligne",
+    "Elliott.Halberstam",
+    "prime gaps",
+    "gaps? maxima"
+  ],
+  "modo": "regex",
+  "ignorar_caso": true,
+  "raizes": [
+    "artigos",
+    "fontes-legadas",
+    "fontes-t225/git",
+    "research/evidencias",
+    "research/labs",
+    "research/linhagens",
+    "research/objetivos"
+  ],
+  "arquivos_declarados": [],
+  "arquivos_varridos": 2156,
+  "arquivos_ilegiveis": [
+    "artigos/06_tensorial_uniformity/en/main.pdf",
+    "artigos/07_selberg_duplication/preprint_selberg_duplication.pdf",
+    "artigos/09_paley_clique_ramsey/preprint_paley_clique_ramsey.pdf",
+    "artigos/_outros-do-legado/labs/curvas_elipticas_schoof/artigo/preprint_cm_resonance.pdf",
+    "artigos/_outros-do-legado/labs_archive/relacao_primo_quadrado_avancado/paper_kummercarries.pdf",
+    "artigos/_outros-do-legado/labs_archive/relacao_primo_quadrado_avancado/paper_spectralsquarefree.pdf",
+    "artigos/extras/revisao_documentos_teoricos/pub2_fita_laboratorio/artigo2_fita_laboratorio.pdf",
+    "artigos/extras/revisao_documentos_teoricos/pub3_nota_autocorrelacao/nota_autocorrelacao_hl.pdf",
+    "artigos/figuras/fig1_ck_growth.pdf",
+    "artigos/figuras/fig1_ck_growth.png",
+    "artigos/figuras/fig2_rho_theorem.pdf",
+    "artigos/figuras/fig2_rho_theorem.png",
+    "artigos/figuras/fig3_angular_dist.pdf",
+    "artigos/figuras/fig3_angular_dist.png",
+    "artigos/figuras/fig4_m2_thermometer.pdf",
+    "artigos/figuras/fig4_m2_thermometer.png",
+    "artigos/puzzle135_dossie/dossie_puzzle135.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/bhowmik_barman_2022_peisert_complete_subgraphs_arxiv2205.03928.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/bhowmik_barman_2023_cliques_orders_three_four_paley_type_arxiv2301.07021.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/bringmann_kane_pujahari_2020_moments_trace_frobenius_arithmetic_progressions_arxiv2010.15325.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/bringmann_kane_pujahari_2021_odd_moments_trace_frobenius_arxiv2112.08205.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/brouwer_martin_2021_triple_intersection_numbers_paley_arxiv2109.03654.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/buchaev_tsfasman_2026_quadratic_residue_patterns_length_4_5_arxiv2607.17418.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/carlitz_1956_number_solutions_particular_equation_finite_field.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/carlitz_1956_scan_pages/carlitz_1956_page_01.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/carlitz_1956_scan_pages/carlitz_1956_page_02.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/carlitz_1956_scan_pages/carlitz_1956_page_03.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/carlitz_1956_scan_pages/carlitz_1956_page_04.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/carlitz_1956_scan_pages/carlitz_1956_page_05.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/conrad_2014_quadratic_residue_patterns_modulo_prime.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/dawsey_mccarthy_2020_formula_3_6_crop.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/dawsey_mccarthy_2020_formulas_3_7_3_11_crop.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/dawsey_mccarthy_2020_generalized_paley_complete_subgraphs_arxiv2006.14716.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/dawsey_mccarthy_2020_p7_formula_3_6.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/dawsey_mccarthy_2020_p7_formula_3_6_700dpi.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/dawsey_mccarthy_2021_hypergeometric_functions_modular_forms_arxiv2101.06303.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/evans_pulham_sheehan_1981_complete_subgraphs_pulham.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/fuselier_2007_hypergeometric_finite_fields_modular_forms_elliptic_curves.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/greene_1987_hypergeometric_functions_finite_fields.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/greene_1987_p83_corollary_3_14.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/greene_1987_p84_theorem_3_15.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/greene_1987_p90_theorem_4_9.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/greene_1987_p97_theorem_4_37.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/greene_1987_theorems_3_15_3_20-09.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/greene_1987_theorems_3_15_3_20-10.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1985_scan_pages/katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus_page_01.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1985_scan_pages/katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus_page_02.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1985_scan_pages/katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus_page_03.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1985_scan_pages/katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus_page_04.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1985_scan_pages/katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus_page_05.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1985_scan_pages/katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus_page_06.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1985_scan_pages/katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus_page_07.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1985_scan_pages/katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus_page_08.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1985_scan_pages/katre_rajwade_1985_complete_cyclotomic_problem_prime_modulus_page_09.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1987_scan_pages/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_01.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1987_scan_pages/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_02.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1987_scan_pages/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_03.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1987_scan_pages/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_04.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1987_scan_pages/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_05.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1987_scan_pages/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_06.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1987_scan_pages/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_07.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1987_scan_pages/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_08.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1987_scan_pages/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_09.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1987_scan_pages/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_10.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1987_scan_pages/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_11.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/kiritchenko_tsfasman_vladuts_zakharevich_2025_quadratic_residue_patterns_k3_arxiv2403.16326.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/kovacikova_2018_induced_subgraphs_srg_arxiv1812.05353.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/kunisky_yu_2023_sos_lower_bound_paley_clique.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/mccarthy_springfield_2024_hypergeometric_orbits_generalized_paley.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/parnami_agrawal_rajwade_1982_jacobi_sums_cyclotomic_numbers.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/parnami_agrawal_rajwade_1982_scan_pages/parnami_agrawal_rajwade_1982_jacobi_sums_cyclotomic_numbers_page_01.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/parnami_agrawal_rajwade_1982_scan_pages/parnami_agrawal_rajwade_1982_jacobi_sums_cyclotomic_numbers_page_02.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/parnami_agrawal_rajwade_1982_scan_pages/parnami_agrawal_rajwade_1982_jacobi_sums_cyclotomic_numbers_page_03.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/parnami_agrawal_rajwade_1982_scan_pages/parnami_agrawal_rajwade_1982_jacobi_sums_cyclotomic_numbers_page_04.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/parnami_agrawal_rajwade_1982_scan_pages/parnami_agrawal_rajwade_1982_jacobi_sums_cyclotomic_numbers_page_05.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/parnami_agrawal_rajwade_1982_scan_pages/parnami_agrawal_rajwade_1982_jacobi_sums_cyclotomic_numbers_page_06.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/parnami_agrawal_rajwade_1982_scan_pages/parnami_agrawal_rajwade_1982_jacobi_sums_cyclotomic_numbers_page_07.png",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/pech_2014_highly_regular_strongly_regular_graphs_arxiv1404.7716.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/reichard_2014_srg_7_vertex_condition_arxiv1401.6816.pdf",
+    "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/yip_2020_clique_number_paley_prime_power_arxiv2004.01175.pdf"
+  ],
+  "linhas_divergentes": 0,
+  "lotes_do_motor": 6,
+  "hits": [
+    {
+      "termo": "Kloosterman",
+      "arquivo": "artigos/_outros-do-legado/brain/objetivos/obj_6_riemann_hypothesis/analises/paper_primorial_dilation.md",
+      "linha": 222,
+      "trecho": "**Análise do gap e Método de Dispersão:** A Condição (P4) não é provável incondicionalmente com a tecnologia analítica actual. Aplicando a Identidade de Vaughan e o Método de Dispersão de Linnik-Iwaniec ao módulo individual $P_k\\#$, o obstáculo recai sobre as somas trilineares (Tipo III). Usando a decomposição via CRT para somas de Kloosterman ($S(a,b; P_k\\#) = \\prod S(a_i,b_i; p_i)$) e o bound de Weil, o power saving teórico alcançável é $\\delta_{\\text{teórico}} = 1/(2(k+1))$. Para $P_4\\# = 210$, isto dá um bound individual incondicional de $\\mathcal{O}(N^{0.9})$, que é um *power saving* real sobre Siegel-Walfisz, mas insuficiente para os $N^{0.5+\\varepsilon}$ exigidos."
+    },
+    {
+      "termo": "Kloosterman",
+      "arquivo": "artigos/_outros-do-legado/brain/objetivos/obj_6_riemann_hypothesis/analises/paper_primorial_dilation.md",
+      "linha": 226,
+      "trecho": "O cancelamento real observado nas somas exponenciais ($\\delta \\approx 0.50$) ultrapassa dramaticamente as estimativas de Weil ($\\delta = 0.10$) e satura exactamente a previsão da Hipótese de Riemann. Para fechar este gap teoricamente, a teoria analítica precisará evoluir em uma de duas direcções: (1) **Bounds sub-Weil** para somas de Kloosterman, provando que o cancelamento multilinear é estritamente superior ao limite de Weil em módulos primoriais; ou (2) **Decomposições aritméticas mais finas**, como a identidade de Heath-Brown (generalização de Vaughan), para gerar arranjos de convolução que mitiguem a patologia das somas trilineares de Tipo III."
+    },
+    {
+      "termo": "bounded gaps",
+      "arquivo": "artigos/_outros-do-legado/brain/objetivos/obj_6_riemann_hypothesis/analises/paper_primorial_dilation.md",
+      "linha": 247,
+      "trecho": "11. Zhang, Y. (2014). Bounded gaps between primes. *Annals of Mathematics*, 179, 1121-1174."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex",
+      "linha": 14,
+      "trecho": "\\title{\\textbf{Algebraic Degeneracy at the Jacobsthal Boundary:\\\\Solution Counting and Symmetry in Extremal Modular Coverings}}"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex",
+      "linha": 23,
+      "trecho": "Given the first $n$ primes, a \\textit{modular covering} of length $K$ is an assignment of phases $\\phi_{p_i} \\in \\{0, \\dots, p_i-1\\}$ such that every integer in $[0, K-1]$ is congruent to some $\\phi_{p_i}$ modulo $p_i$. The maximum achievable $K$ is governed by Jacobsthal's function $j(P_n\\#)$. We perform exact enumeration of the solution set $\\mathcal{S}(K)$ for all primorials up to $P_{10}\\# = 29\\#$ (phase space $> 6.4 \\times 10^9$). Our main finding is that at the critical boundary $K_{crit} = j(P_n\\#) - 1$, the number of valid coverings collapses to a small residual degeneracy --- exactly $\\mathcal{N} = 2$ for four of five tested cases ($n = 6, 7, 8, 10$). The two extremal solutions differ only in the phases of the two largest primes, related by a CRT-consistent translation with shifts $(\\Delta_{n-1}, \\Delta_n) = (p_{n-1}-2, 2)$. For $n = 9$, the degeneracy increases to $\\mathcal{N} = 12$, decomposing as $\\mathbb{Z}_2 \\times \\mathbb{Z}_3 \\times \\mathbb{Z}_2$. We conjecture that this $\\mathbb{Z}_2$ symmetry is the fundamental algebraic invariant of the Jacobsthal boundary, and that hierarchical prime locking --- small primes lose all freedom while large primes retain residual degrees of freedom --- is universal. Supporting context includes: validation of $K_{crit}$ against OEIS A048670 for all primorials up to $97\\#$, confirmation of the quadratic scaling $K_{crit} = O(n^2)$ consistent with Iwaniec's theorem, and analysis of solver effort near the transition."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex",
+      "linha": 29,
+      "trecho": "A natural but under-explored question is whether \\textit{deterministic} systems --- those governed by rigid mathematical laws rather than stochastic constraint generation --- exhibit analogous phase transitions. In this paper, we study the Modular Covering Problem over primorial moduli, where the arithmetic of prime numbers provides a fully deterministic constraint structure via the Chinese Remainder Theorem (CRT). The satisfiability boundary of this problem coincides with Jacobsthal's function $j(P_n\\#)$, a classical object of analytic number theory \\cite{Erdos50,Iwaniec78}."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex",
+      "linha": 31,
+      "trecho": "Our central contribution is not the phase transition itself (which follows from the definition of Jacobsthal's function) but rather the \\textbf{algebraic structure of the solution set at the critical boundary}. Through exact enumeration of the full phase space $\\prod_{p \\le B} p$ (reaching $6.5 \\times 10^9$ for $B = 29$), we discover that the extremal coverings exhibit a clean symmetry structure dominated by a $\\mathbb{Z}_2$ factor, with a hierarchical locking phenomenon where small primes are rigidly constrained while large primes retain residual freedom. These findings connect the combinatorics of extremal covering systems with the algebraic geometry of the Jacobsthal boundary."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex",
+      "linha": 42,
+      "trecho": "The satisfiability boundary is governed by \\textbf{Jacobsthal's function} $j(m)$, defined as the smallest integer $j$ such that every sequence of $j$ consecutive integers contains at least one coprime to $m$. Equivalently, $j(m) - 1$ is the length of the longest run of consecutive integers all sharing a common factor with $m$. For the primorial $P_n\\# = \\prod_{i=1}^{n} p_i$, a covering of length $K$ exists if and only if $K < j(P_n\\#)$, giving:"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex",
+      "linha": 71,
+      "trecho": "\\caption{Cross-validation of $K_{crit}$ against Jacobsthal's function (OEIS A048670). $^*$For $B=97$, the solver timed out at 1200s for $K=258$ rather than proving UNSAT; the value $j(97\\#) = 258$ is cited from the OEIS and not independently confirmed by our solver.}"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex",
+      "linha": 135,
+      "trecho": "\\section{Main Result: Algebraic Degeneracy of the Jacobsthal Boundary}"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex",
+      "linha": 164,
+      "trecho": "\\caption{Exact solution counts near the Jacobsthal boundary. The number of valid coverings collapses monotonically to a small residual degeneracy at $K_{crit}$, then to zero.}"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex",
+      "linha": 201,
+      "trecho": "At the Jacobsthal boundary, the small primes are rigidly locked with zero residual freedom, while the largest primes retain the only combinatorial degrees of freedom."
+    },
+    {
+      "termo": "FGKMT",
+      "arquivo": "artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex",
+      "linha": 218,
+      "trecho": "Jacobsthal's function and covering systems have been studied since Erd\\H{o}s \\cite{Erdos50}. The quadratic upper bound $j(P_n\\#) = O(n^2)$ was proved by Iwaniec \\cite{Iwaniec78}. Computational evaluations of $j(P_n\\#)$ for small primorials are tabulated in the OEIS \\cite{OEIS_A048670}; larger values have been computed by Hajdu and Saradha \\cite{HajduSaradha12}. The state-of-the-art lower bounds on maximal prime gaps (which are related to Jacobsthal's function for smooth moduli) were established by Ford, Green, Konyagin, Maynard, and Tao \\cite{FGKMT18}."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex",
+      "linha": 218,
+      "trecho": "Jacobsthal's function and covering systems have been studied since Erd\\H{o}s \\cite{Erdos50}. The quadratic upper bound $j(P_n\\#) = O(n^2)$ was proved by Iwaniec \\cite{Iwaniec78}. Computational evaluations of $j(P_n\\#)$ for small primorials are tabulated in the OEIS \\cite{OEIS_A048670}; larger values have been computed by Hajdu and Saradha \\cite{HajduSaradha12}. The state-of-the-art lower bounds on maximal prime gaps (which are related to Jacobsthal's function for smooth moduli) were established by Ford, Green, Konyagin, Maynard, and Tao \\cite{FGKMT18}."
+    },
+    {
+      "termo": "Konyagin",
+      "arquivo": "artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex",
+      "linha": 218,
+      "trecho": "Jacobsthal's function and covering systems have been studied since Erd\\H{o}s \\cite{Erdos50}. The quadratic upper bound $j(P_n\\#) = O(n^2)$ was proved by Iwaniec \\cite{Iwaniec78}. Computational evaluations of $j(P_n\\#)$ for small primorials are tabulated in the OEIS \\cite{OEIS_A048670}; larger values have been computed by Hajdu and Saradha \\cite{HajduSaradha12}. The state-of-the-art lower bounds on maximal prime gaps (which are related to Jacobsthal's function for smooth moduli) were established by Ford, Green, Konyagin, Maynard, and Tao \\cite{FGKMT18}."
+    },
+    {
+      "termo": "prime gaps",
+      "arquivo": "artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex",
+      "linha": 218,
+      "trecho": "Jacobsthal's function and covering systems have been studied since Erd\\H{o}s \\cite{Erdos50}. The quadratic upper bound $j(P_n\\#) = O(n^2)$ was proved by Iwaniec \\cite{Iwaniec78}. Computational evaluations of $j(P_n\\#)$ for small primorials are tabulated in the OEIS \\cite{OEIS_A048670}; larger values have been computed by Hajdu and Saradha \\cite{HajduSaradha12}. The state-of-the-art lower bounds on maximal prime gaps (which are related to Jacobsthal's function for smooth moduli) were established by Ford, Green, Konyagin, Maynard, and Tao \\cite{FGKMT18}."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex",
+      "linha": 227,
+      "trecho": "%    Jacobsthal. Declared verification: a Lean formalization of the statement is described in lean-docs/021.md (line 9);"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex",
+      "linha": 229,
+      "trecho": "%  - Costello-Watts, arXiv:1208.5342v2 [read: extract], lines 21-30: Jacobsthal asked whether h(k) <= C k^2;"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex",
+      "linha": 241,
+      "trecho": "% (as reported by the sources above) and cite the unrestricted O(n^2) question as Jacobsthal's."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex",
+      "linha": 245,
+      "trecho": "The sentence ``The quadratic upper bound $j(P_n\\#) = O(n^2)$ was proved by Iwaniec \\cite{Iwaniec78}'' is not supported by the body of that paper, nor by the 1971 paper it builds on [read: Iwaniec 1978, full text, OCR layer, pages 227--229 by OCR only, pages 225, 226, 230 and 231 also by image; Iwaniec 1971, pages 1--3 and 28--30 by image, pages 4--27 not read]. In the papers' notation, $C(r)$ is the maximal length of a run of consecutive integers each divisible by one of $r$ primes chosen arbitrarily, and $C_0(r)$ is the same for the first $r$ primes. (i)~1978, Corollary: $C(r) \\ll r^2 \\log^2 r$; the Theorem behind it says that every interval of length $c\\,(1-1/q_1)^{-1} \\cdots (1-1/q_r)^{-1} r^2 \\log r$ contains at least $r^2$ integers coprime to $q_1 \\cdots q_r$, with $c$ an absolute constant that is not given a value. (ii)~1978, introduction: the paper says that by the sieve method ``the exponent 2 cannot be reduced'' and presents $C(r) \\ll r^2$ as Jacobsthal's question, not as its own result; it also records, for the first $r$ primes, $C_0(r) \\ll r^2 \\log^2 r$ as proved in its reference~[3], and an added-in-proof estimate $C(r) \\ll r^2 \\log^4 r$ by Vaughan derived from it. (iii)~1971, Theorem~2: $C_0(r) \\ll r^2 \\log^2 r$, and the paper says that the results of its earlier reference imply only $C_0(r) < r^2 \\exp(\\log r)^{13/14}$. In the pages read there is no bound without the logarithm, and the 1978 description of the 1971 result has none either (an absence claim that holds for these pages only). The product $\\prod (1-1/q_i)^{-1}$ is of order $\\log r$ when the $q_i$ are the first $r$ primes (Mertens), which brings the 1978 Theorem back to $r^2 \\log^2 r$; this step is the project's, it is not written in the paper."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex",
+      "linha": 249,
+      "trecho": "\\noindent This does not decide whether $j(P_n\\#) = O(n^2)$ is true. The project records another source, not verified by it (OP-877; \\texttt{openai/math} 021a, Lean review status ``unchecked''), that claims $h(k) \\le C\\,k^2/(\\log\\log 3k)^2$. Correcting the attribution to Iwaniec therefore does not leave $O(n^2)$ without any support: it removes only this citation as its proof. Suggested for the author to decide (NOT applied): attribute to Iwaniec a bound of order $n^2 \\log^2 n$ and present $O(n^2)$ as Jacobsthal's question."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex",
+      "linha": 253,
+      "trecho": "To our knowledge, the present work is the first to perform \\textit{exact enumeration} of the solution set at the Jacobsthal boundary and to characterize its algebraic symmetry structure. The dominant $\\mathbb{Z}_2$ degeneracy and the hierarchical prime locking phenomenon do not appear in the existing literature on covering systems or Jacobsthal's function."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex",
+      "linha": 259,
+      "trecho": "\\item \\textbf{Solution count collapse.} The number of valid coverings $\\mathcal{N}(K)$ decreases monotonically as $K \\to K_{crit}$, collapsing to a small residual degeneracy ($\\mathcal{N} \\in \\{2, 12\\}$) at the Jacobsthal boundary before vanishing entirely at $K_{crit} + 1$ (Table~\\ref{tab:degeneracy})."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex",
+      "linha": 276,
+      "trecho": "\\bibitem{Iwaniec78} H.~Iwaniec. On the problem of Jacobsthal. \\textit{Demonstratio Math.}, 11:225--231, 1978."
+    },
+    {
+      "termo": "FGKMT",
+      "arquivo": "artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex",
+      "linha": 278,
+      "trecho": "\\bibitem{FGKMT18} K.~Ford, B.~Green, S.~Konyagin, J.~Maynard, T.~Tao. Long gaps between primes. \\textit{J.\\ Amer.\\ Math.\\ Soc.}, 31:65--105, 2018."
+    },
+    {
+      "termo": "Konyagin",
+      "arquivo": "artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex",
+      "linha": 278,
+      "trecho": "\\bibitem{FGKMT18} K.~Ford, B.~Green, S.~Konyagin, J.~Maynard, T.~Tao. Long gaps between primes. \\textit{J.\\ Amer.\\ Math.\\ Soc.}, 31:65--105, 2018."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex",
+      "linha": 279,
+      "trecho": "\\bibitem{OEIS_A048670} OEIS Foundation. Sequence A048670: Jacobsthal function at primorials. \\url{https://oeis.org/A048670}."
+    },
+    {
+      "termo": "prime gaps",
+      "arquivo": "artigos/_outros-do-legado/brain/pesquisas/complexidade_np_bacias_crt/draft_artigo_fase1.tex",
+      "linha": 280,
+      "trecho": "\\bibitem{BaciasCompostasCRT} G.~Farias~Lima. Bacias Compostas Induzidas por CRT: Otimiza\\c{c}\\~{a}o de Coberturas Modulares e Amplifica\\c{c}\\~{a}o Experimental de Prime Gaps. Technical report, 2026. Available at: \\url{https://github.com/[repo]}."
+    },
+    {
+      "termo": "bounded gaps",
+      "arquivo": "artigos/06_tensorial_uniformity/en/main.tex",
+      "linha": 318,
+      "trecho": "\\item Determine whether the conditional Theorem~\\ref{thm:eh} can be used in the Maynard--Tao sieve for bounded gaps between primes."
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "artigos/09_paley_clique_ramsey/preprint_paley_clique_ramsey.tex",
+      "linha": 88,
+      "trecho": "($c_4$) to elliptic curve arithmetic ($c_5$), culminating in Symmetric Square lifts and Rankin--Selberg convolutions of Legendre curves ($c_6$)."
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "artigos/09_paley_clique_ramsey/preprint_paley_clique_ramsey.tex",
+      "linha": 186,
+      "trecho": "($c_5$), culminating in Symmetric Square lifts and Rankin--Selberg convolutions of Legendre curves ($c_6$)."
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "artigos/09_paley_clique_ramsey/preprint_paley_clique_ramsey.tex",
+      "linha": 681,
+      "trecho": "$6$   & Involves $W_3(p)$ & Symmetric Square lifts \\& Rankin--Selberg products & $3$ \\\\"
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "artigos/09_paley_clique_ramsey/preprint_paley_clique_ramsey.tex",
+      "linha": 713,
+      "trecho": "\\item $R_1$ is the Rankin--Selberg convolution component of the fixed-root Legendre family $E_{0,1,v}\\colon Y^2 = X(X-1)(X-v)$ over $\\FF_p$:"
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "artigos/09_paley_clique_ramsey/preprint_paley_clique_ramsey.tex",
+      "linha": 928,
+      "trecho": "\\item \\textbf{$c_6$:}  Requires Symmetric Square lifts $\\operatorname{Sym}^2(E_{x,y})$ from $GL(2) \\to GL(3)$ (weight~3 automorphic forms) governing the $R_3$ invariant, and Rankin--Selberg convolutions ($GL(2) \\times GL(2)$) of the Legendre family governing the $R_1$ invariant."
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "artigos/09_paley_clique_ramsey/preprint_paley_clique_ramsey.tex",
+      "linha": 933,
+      "trecho": "step up in $k$ recruits a deeper stratum of arithmetic geometry and functorial liftings: from $GL(1)$ Gr\\\"o\\ss encharakters to $GL(2)$ elliptic curves, and then to $GL(3)$ Symmetric Square lifts and Rankin--Selberg products on $GL(4)$."
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "artigos/10_rh_primorial_obstructions/literatura_17.md",
+      "linha": 72,
+      "trecho": "é violada infinitas vezes, condicional a Cramér, via oscilação de Littlewood), Prop. 5 ($u_n<u_{n+1}$"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "artigos/coordenadas_primoriais/en/preprint_v1.0.tex",
+      "linha": 48,
+      "trecho": "heuristics (Hardy--Littlewood~\\cite{HL1923}, Cram\\'er~\\cite{Cramer1936}). These"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "artigos/coordenadas_primoriais/en/preprint_v1.0.tex",
+      "linha": 478,
+      "trecho": "\\bibitem{Cramer1936}"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "artigos/coordenadas_primoriais/pt_br/preprint_v1.0.tex",
+      "linha": 45,
+      "trecho": "A distribuição dos números primos tem sido estudada sob três lentes clássicas: métodos de crivo (Eratóstenes, Brun~\\cite{Brun1919}), continuação analítica (Riemann, von Mangoldt~\\cite{vM1895}) e heurísticas probabilísticas (Hardy-Littlewood~\\cite{HL1923}, Cramér~\\cite{Cramer1936}). Essas abordagens costumam ser apresentadas como teorias separadas, alicerçadas em fundamentos distintos."
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "artigos/coordenadas_primoriais/pt_br/preprint_v1.0.tex",
+      "linha": 412,
+      "trecho": "\\bibitem{Cramer1936}"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "artigos/extras/bacias_compostas_crt/bacias_compostas_crt.tex",
+      "linha": 31,
+      "trecho": "The results indicate that the phenomenon is not explained solely by the numerical scale of CRT solutions nor by chance, but by the combinatorial geometry of modular coverings. The study proposes an experimental taxonomy distinguishing viability, internal robustness, and lateral elasticity, suggesting a new computational approach to investigate composite intervals, the Jacobsthal function, and modular covering systems."
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "artigos/extras/bacias_compostas_crt/bacias_compostas_crt.tex",
+      "linha": 265,
+      "trecho": "D3 performed worst despite pushing the nearest hole to distances of 160--180~positions. This constitutes a \\textbf{negative ablation result}: the minimax strategy $\\max d_{\\min}$ concentrates the optimization budget on the single worst lateral hole, sacrificing global basin coverage. Moreover, the nearest modular hole may be composite by factors $> B$, so removing it from the coverage map has no effect on the real gap. In median gap, the ranking is $D2 > D > D3$, but the seed-by-seed wins are closely distributed ($19/16/15$), confirming that no single lateral metric dominates. The conclusion is that $d_{\\min}$ alone is not a good proxy for real prime gap maximization; the lateral basin geometry is inherently multivariate."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "artigos/extras/bacias_compostas_crt/bacias_compostas_crt.tex",
+      "linha": 312,
+      "trecho": "\\section{Relation to the Jacobsthal Function}"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "artigos/extras/bacias_compostas_crt/bacias_compostas_crt.tex",
+      "linha": 313,
+      "trecho": "\\label{sec:jacobsthal}"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "artigos/extras/bacias_compostas_crt/bacias_compostas_crt.tex",
+      "linha": 315,
+      "trecho": "The problem is directly related to the Jacobsthal function $j(n)$, defined as the smallest positive integer~$m$ such that every block of~$m$ consecutive integers contains at least one coprime to~$n$. Equivalently, $j(n) - 1$ is the length of the longest coprime-free block modulo~$n$."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "artigos/extras/bacias_compostas_crt/bacias_compostas_crt.tex",
+      "linha": 321,
+      "trecho": "This connection validates the experimental framework: the covering problem formulated in Section~\\ref{sec:formulation} is computationally equivalent to the Jacobsthal function for primorial moduli, and the solver's results are consistent with known exact values."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "artigos/extras/bacias_compostas_crt/bacias_compostas_crt.tex",
+      "linha": 358,
+      "trecho": "\\item \\textbf{Literature comparison.} Results should be compared with known Jacobsthal function values and existing methods for prime gap construction~\\cite{Hagedorn2009,Ford2018}."
+    },
+    {
+      "termo": "prime gaps",
+      "arquivo": "artigos/extras/bacias_compostas_crt/bacias_compostas_crt.tex",
+      "linha": 374,
+      "trecho": "The causal ladder $U < B < A < C < D$ was established and validated through independent cross-checking after correction of an indexing bug in the C++ optimizer. Energy ablation experiments showed that proximity-weighted lateral energy (D2) improves the median gap over uniform counting~(D), but does not dominate the full distribution. The minimax strategy~(D3) constitutes a negative result: maximizing the distance to the nearest lateral hole does not improve real prime gaps. These findings confirm that the lateral basin geometry is inherently multivariate, and no single scalar metric suffices as an optimization target."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "artigos/extras/bacias_compostas_crt/bacias_compostas_crt.tex",
+      "linha": 376,
+      "trecho": "The CP-SAT solver independently confirmed coverings up to $K{=}257$ for $B{=}97$, consistent with the known Jacobsthal value $h(25) = 258$~\\cite{Hagedorn2009}. The case $K{=}258$ remains open within the computational budget of this study."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "artigos/extras/bacias_compostas_crt/bacias_compostas_crt.tex",
+      "linha": 378,
+      "trecho": "This decomposition suggests that composite intervals can be studied as basins induced by modular covering systems, and that different energy functions allow shaping these basins. The work opens a path toward systematic analysis of the relationship between primorials, the Jacobsthal function, modular coverage, and computational construction of prime gaps."
+    },
+    {
+      "termo": "prime gaps",
+      "arquivo": "artigos/extras/bacias_compostas_crt/bacias_compostas_crt.tex",
+      "linha": 378,
+      "trecho": "This decomposition suggests that composite intervals can be studied as basins induced by modular covering systems, and that different energy functions allow shaping these basins. The work opens a path toward systematic analysis of the relationship between primorials, the Jacobsthal function, modular coverage, and computational construction of prime gaps."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "artigos/extras/bacias_compostas_crt/bacias_compostas_crt.tex",
+      "linha": 385,
+      "trecho": "\\textit{Computation of Jacobsthal's function $h(n)$ for $n < 50$},"
+    },
+    {
+      "termo": "Konyagin",
+      "arquivo": "artigos/extras/bacias_compostas_crt/bacias_compostas_crt.tex",
+      "linha": 389,
+      "trecho": "K.~Ford, B.~Green, S.~Konyagin, J.~Maynard, T.~Tao,"
+    },
+    {
+      "termo": "Westzynthius",
+      "arquivo": "artigos/extras/bacias_compostas_crt/bacias_compostas_crt.tex",
+      "linha": 393,
+      "trecho": "\\bibitem{Westzynthius1931}"
+    },
+    {
+      "termo": "Westzynthius",
+      "arquivo": "artigos/extras/bacias_compostas_crt/bacias_compostas_crt.tex",
+      "linha": 394,
+      "trecho": "E.~Westzynthius,"
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "artigos/extras/bacias_compostas_crt/bacias_compostas_crt.tex",
+      "linha": 398,
+      "trecho": "\\bibitem{Rankin1938}"
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "artigos/extras/bacias_compostas_crt/bacias_compostas_crt.tex",
+      "linha": 399,
+      "trecho": "R.\\,A.~Rankin,"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "artigos/extras/bacias_compostas_crt/bacias_compostas_crt.tex",
+      "linha": 405,
+      "trecho": "\\textit{On the problem of Jacobsthal},"
+    },
+    {
+      "termo": "Elliott.Halberstam",
+      "arquivo": "artigos/extras/revisao_documentos_teoricos/ESTRATEGIA_PUBLICACAO_REVISTA.md",
+      "linha": 71,
+      "trecho": "5. **Consequências para Elliott-Halberstam** (2 páginas)"
+    },
+    {
+      "termo": "prime gaps",
+      "arquivo": "artigos/extras/revisao_documentos_teoricos/ESTRATEGIA_PUBLICACAO_REVISTA.md",
+      "linha": 132,
+      "trecho": "**Título:** *\"Long-Range Positive Autocorrelation in Prime Gaps: A Hardy-Littlewood Effect\"*"
+    },
+    {
+      "termo": "Elliott.Halberstam",
+      "arquivo": "artigos/extras/revisao_documentos_teoricos/ESTRATEGIA_PUBLICACAO_REVISTA.md",
+      "linha": 183,
+      "trecho": "- \"Demonstramos empiricamente e teoricamente que a concentração de energia de Dirichlet em módulos primoriais é $\\mathcal{O}(k)$, um fenómeno novo com implicações para Elliott-Halberstam.\""
+    },
+    {
+      "termo": "prime gaps",
+      "arquivo": "artigos/extras/revisao_documentos_teoricos/pub2_fita_laboratorio/artigo2_fita_laboratorio.tex",
+      "linha": 19,
+      "trecho": "We deploy the primorial sieve (``Binary Tape'') as a computational oracle for testing multiple equivalent formulations of the Riemann Hypothesis (RH) at scales up to $10^9$. Our main contributions are: (1)~verification of the Nicolas inequality for all 50{,}847{,}534 primes up to $10^9$, with a minimum ratio of $1.0000030$ at $p = 982{,}451{,}653$; (2)~a quantitative decomposition of the sub-Poissonian variance of prime gaps into a geometric wheel component ($\\sim 65$--$70\\%$) and an irreducible sieve signature ($R_{\\text{sieve}} \\to -0.034$); (3)~convergence of Riemann's explicit formula with 10{,}000 Odlyzko zeros, achieving error$/\\sqrt{x} = 0.013$ at $x = 10^8$; and (4)~a rigorously documented \\emph{negative result}: the Central Limit Theorem cannot bridge local gap statistics to global $|\\pi(x) - \\text{li}(x)|$ bounds, because long-range positive autocorrelation (Hardy--Littlewood singular series) inflates the global variance beyond CLT predictions."
+    },
+    {
+      "termo": "prime gaps",
+      "arquivo": "artigos/extras/revisao_documentos_teoricos/pub2_fita_laboratorio/artigo2_fita_laboratorio.tex",
+      "linha": 70,
+      "trecho": "We decompose the variance-to-mean-squared ratio of prime gaps:"
+    },
+    {
+      "termo": "Elliott.Halberstam",
+      "arquivo": "artigos/extras/revisao_documentos_teoricos/pub2_fita_laboratorio/dados/RELATORIO_4_NOS_DESATADOS.md",
+      "linha": 97,
+      "trecho": "- As **8 Provas R3** (Entanglement, Elliott-Halberstam, De Bruijn-Newman, etc.) — dados numéricos corretos e reprodutíveis."
+    },
+    {
+      "termo": "prime gaps",
+      "arquivo": "artigos/extras/revisao_documentos_teoricos/pub3_nota_autocorrelacao/nota_autocorrelacao_hl.tex",
+      "linha": 7,
+      "trecho": "\\title{Long-Range Positive Autocorrelation in Prime Gaps:\\\\A Hardy--Littlewood Effect}"
+    },
+    {
+      "termo": "prime gaps",
+      "arquivo": "artigos/extras/revisao_documentos_teoricos/pub3_nota_autocorrelacao/nota_autocorrelacao_hl.tex",
+      "linha": 21,
+      "trecho": "Prime gaps $g_n = p_{n+1} - p_n$ exhibit sub-Poissonian statistics, with their variance-to-mean-squared ratio being approximately $0.72$ at scale $5 \\times 10^7$. This rigidity, combined with quasi-independence (indicated by a negative lag-1 autocorrelation of $-3.3\\%$), suggests that the Central Limit Theorem (CLT) should yield a tight bound for $|\\pi(x) - \\text{li}(x)|$. However, this approach fails empirically \\cite{Lima26}: the predicted $\\mathcal{O}(\\sqrt{x}/\\sqrt{\\ln x})$ scaling is violated by the data."
+    },
+    {
+      "termo": "prime gaps",
+      "arquivo": "artigos/extras/revisao_documentos_teoricos/pub3_nota_autocorrelacao/nota_autocorrelacao_hl.tex",
+      "linha": 64,
+      "trecho": "The long-range positive autocorrelation in prime gaps is a manifestation of the Hardy--Littlewood singular series operating in gap space. It provides a clean, quantitative explanation for why local sub-Poissonianity does not translate to global bounds on $|\\pi(x) - \\text{li}(x)|$. The autocorrelation is generic to all long-range lags, with only modest amplification ($\\sim 20$--$45\\%$) at primorial periods."
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/brain/.research/RETRACTIONS.md",
+      "linha": 5,
+      "trecho": "R-02 | mai/2026 | \"δ→0 ⟹ Cramér\" | δ→0 é trivial (convergência floor)"
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "fontes-legadas/brain/concluidas/coordenadas_primoriais/LOG_PESQUISA.md",
+      "linha": 589,
+      "trecho": "| `codigos/c6_predicao_probabilistica.js` | **C6**: 10+ modelos, ranking, limites |"
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/40_estrutura_natural/compatibilidade_primos_pi2_v1.md",
+      "linha": 112,
+      "trecho": "## Ranking pos-24000"
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/40_estrutura_natural/explicacao_residual_restante_v1.md",
+      "linha": 224,
+      "trecho": "## Ranking dos proximos testes"
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/40_estrutura_natural/holdout_q2_cofactor_com_controles_v1.md",
+      "linha": 43,
+      "trecho": "um ranking treinado por celulas de q2 cofactor em uma janela"
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/40_estrutura_natural/holdout_q2_cofactor_com_controles_v1.md",
+      "linha": 106,
+      "trecho": "Isso confirma que, nesta formulacao de classificador por celulas, `Q210` e `Q2310` servem como controles de fundo. Eles nao carregam um ranking estavel forte para separar primos de squarefree compostos."
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/40_estrutura_natural/relaxamento_squarefree_q2310_v1.md",
+      "linha": 132,
+      "trecho": "- `Q2310` venceu no ranking de equilibrio;"
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "fontes-legadas/brain/concluidas/dominios_primoriais_amplos/documentos/40_estrutura_natural/relaxamento_squarefree_q2310_v1.md",
+      "linha": 178,
+      "trecho": "Isso deve confirmar se `Q2310` e realmente o melhor equilibrio dinamico, nao apenas o melhor ranking estatico."
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "fontes-legadas/brain/concluidas/dominios_primoriais_amplos/PESQUISA.md",
+      "linha": 396,
+      "trecho": "| 30 | 12/12 | 12/12 | 12/12 | Melhor módulo para primeiro ranking operacional. |"
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "fontes-legadas/brain/concluidas/dominios_primoriais_amplos/PESQUISA.md",
+      "linha": 408,
+      "trecho": "> Criar um ranking de portais condicionados por módulo, começando por `M=30`, e depois testar se esse ranking melhora busca de semiprimos ou descarte de regiões ruins."
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "fontes-legadas/brain/concluidas/dominios_primoriais_amplos/PESQUISA.md",
+      "linha": 412,
+      "trecho": "## 13. Ranking de portais condicionados"
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "fontes-legadas/brain/concluidas/dominios_primoriais_amplos/PESQUISA.md",
+      "linha": 417,
+      "trecho": "resultados/ranking_portais_condicionados_N10000000_2026-05-08.md"
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "fontes-legadas/brain/concluidas/dominios_primoriais_amplos/PESQUISA.md",
+      "linha": 423,
+      "trecho": "python3 obsidian/brain/pesquisas/dominios_primoriais_amplos/codigos/ranking_portais_condicionados.py 10000000"
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "fontes-legadas/brain/concluidas/dominios_primoriais_amplos/PESQUISA.md",
+      "linha": 1417,
+      "trecho": "Ranking equilibrado pós-`24000`:"
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/classificador_portais_holdout_train5000000_test10000000_2026-05-08.md",
+      "linha": 46,
+      "trecho": "- O teste em janela posterior mede se o ranking aprendido no treino continua útil fora da própria janela de ajuste."
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/classificador_portais_holdout_train5000000_test10000000_2026-05-08.md",
+      "linha": 47,
+      "trecho": "- Spreads positivos indicam que o topo do ranking contém mais semiprimos que o fundo dentro dos compostos cobertos."
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/comparacao_relaxamento_squarefree_q210_q2310_q30030_2026-05-10.md",
+      "linha": 34,
+      "trecho": "## Ranking operacional"
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/compatibilidade_primos_pi2_2026-05-09.md",
+      "linha": 26,
+      "trecho": "## Ranking pos-24000"
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/cruzamento_quadratico_produto_N1000000_2026-05-08.md",
+      "linha": 13,
+      "trecho": "- Células com menos de 20 exemplos são excluídas dos rankings extremos para reduzir ruído."
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/cruzamento_quadratico_produto_N10000000_2026-05-08.md",
+      "linha": 13,
+      "trecho": "- Células com menos de 20 exemplos são excluídas dos rankings extremos para reduzir ruído."
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/estabilidade_cruzamento_1M_10M_2026-05-08.md",
+      "linha": 154,
+      "trecho": "Criar um ranking de portais condicionados por módulo e usar threshold mínimo maior para `M=2310`, separando células de baixo share como filtros negativos."
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/ranking_portais_condicionados_N10000000_2026-05-08.md",
+      "linha": 1,
+      "trecho": "# Ranking de Portais Condicionados"
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/ranking_portais_condicionados_N10000000_2026-05-08.md",
+      "linha": 4,
+      "trecho": "> Validação: `../codigos/ranking_portais_condicionados.py`"
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/ranking_portais_condicionados_N10000000_2026-05-08.md",
+      "linha": 11,
+      "trecho": "- O ranking usa compostos coprimos ao módulo e separa semiprimos de compostos com 3+ fatores primos, contando multiplicidade."
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "fontes-legadas/brain/concluidas/dominios_primoriais_amplos/resultados/ranking_portais_condicionados_N10000000_2026-05-08.md",
+      "linha": 343,
+      "trecho": "Testar um classificador simples por ranking: dado `n`, calcular `q`, `SPF mod M` quando disponível e estimar se a região é favorável ou desfavorável para semiprimos."
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/brain/concluidas/motor_binario/resultado_cruzamento_completo.md",
+      "linha": 176,
+      "trecho": "[3] A. Granville, \"Harald Cramér and the distribution of prime numbers\","
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/brain/concluidas/motor_binario/resultado_zq4_mertens.md",
+      "linha": 151,
+      "trecho": "[3] A. Granville, \"Harald Cramér and the distribution of prime numbers\","
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/brain/concluidas/padroes_nao_lineares/diagnostico.md",
+      "linha": 205,
+      "trecho": "**A escala:** Janelas de tamanho W ≈ ln²(x). Esta é a escala de Cramér — onde os gaps maximais vivem."
+    },
+    {
+      "termo": "gaps? maxima",
+      "arquivo": "fontes-legadas/brain/concluidas/padroes_nao_lineares/diagnostico.md",
+      "linha": 205,
+      "trecho": "**A escala:** Janelas de tamanho W ≈ ln²(x). Esta é a escala de Cramér — onde os gaps maximais vivem."
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/onde_esta_o_padrao.md",
+      "linha": 211,
+      "trecho": "A questão final é: se confirmamos M₃ e M₄ GUE, isso pode ser o resultado mais forte desta pesquisa — uma verificação computacional independente da conjectura de Montgomery na mesoscala de Cramér."
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f4f7_multiplicativo_mesoscala.md",
+      "linha": 59,
+      "trecho": "1. **var/mean = 0.65** (sub-Poisson): Primos são ~35% mais regulares que aleatório. Isso confirma e estende o que as pesquisas anteriores já sabiam (var/mean² sub-Poissoniano). Mas agora com a ESCALA CORRETA (janelas de Cramér)."
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "fontes-legadas/brain/concluidas/relacao_quadrado_primo/contribuicao_codex_v1.md",
+      "linha": 155,
+      "trecho": "No ranking equilibrado pos-`24000`, o resultado foi:"
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "fontes-legadas/brain/concluidas/relacao_quadrado_primo/proximos_passos.md",
+      "linha": 32,
+      "trecho": "## Direções de pesquisa — Ranking por potencial"
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "fontes-legadas/brain/concluidas/relacao_quadrado_primo/resultados/busca_dominios_2026-05-09.md",
+      "linha": 9,
+      "trecho": "## Ranking por TV(primos, squarefree compostos)"
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "fontes-legadas/brain/concluidas/relacao_quadrado_primo/resultados/sintese_experimental.md",
+      "linha": 109,
+      "trecho": "### Ranking resumido:"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/brain/concluidas/relacao_quadrado_primo/resultados/sintese_experimental.md",
+      "linha": 218,
+      "trecho": "11. **K_crit(B) ~ 1.93 * p_B** -- limite Jacobsthal cresce linearmente com o primo."
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/brain/concluidas/teoria_unificada/analise_aderencia_framework.md",
+      "linha": 14,
+      "trecho": "| 4 | `via_a_prova_computacional.js` | A+B+C | Fusão: Cramér M₂ + Σ1/\\|ρ\\|² + Spoke CRT |"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/brain/concluidas/teoria_unificada/analise_aderencia_framework.md",
+      "linha": 29,
+      "trecho": "Cramér M₂  Large Sieve  BDH Var.   Absorção   Amplif./zero"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/brain/concluidas/teoria_unificada/analise_aderencia_framework.md",
+      "linha": 39,
+      "trecho": "## Vector A — Segundo Momento de Cramér ✅"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/brain/concluidas/teoria_unificada/analise_aderencia_framework.md",
+      "linha": 46,
+      "trecho": "| M₂ de Cramér-Ingham | Converge (não diverge) | ✅ Teorema 3: M₂ divergiria se θ>1/2 |"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/brain/concluidas/teoria_unificada/analise_aderencia_framework.md",
+      "linha": 127,
+      "trecho": "| **A** | M₂ Cramér | 0.50 | Convergência da série |"
+    },
+    {
+      "termo": "Elliott.Halberstam",
+      "arquivo": "fontes-legadas/brain/concluidas/teoria_unificada/analise_gap_rigidez.md",
+      "linha": 77,
+      "trecho": "**O obstáculo:** \"Em média\" não implica \"uniformemente\". Poderia existir um Spoke individual com erro anormalmente grande. Para eliminar isto, precisaríamos da **Conjectura de Elliott-Halberstam** (que estende B-V até $Q = x^{1-\\epsilon}$), que está aberta."
+    },
+    {
+      "termo": "Elliott.Halberstam",
+      "arquivo": "fontes-legadas/brain/concluidas/teoria_unificada/analise_gap_rigidez.md",
+      "linha": 156,
+      "trecho": "> Esta conjectura é estritamente mais forte do que Bombieri-Vinogradov (que dá isto em média) e estritamente mais fraca do que Elliott-Halberstam. Está no \"sweet spot\" — possivelmente atacável pela estrutura especial do primorial."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/brain/pesquisas/complexidade_np_bacias_crt/RESUMO.md",
+      "linha": 37,
+      "trecho": "4. **Conexão Jacobsthal**: K_crit empiricamente alinhado com Iwaniec (1978)"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/brain/pesquisas/complexidade_np_bacias_crt/RESUMO.md",
+      "linha": 48,
+      "trecho": "| 6 | **Comparar com literatura** de Jacobsthal, sistemas de cobertura existentes | 🥉 | pesquisa |"
+    },
+    {
+      "termo": "gaps? maxima",
+      "arquivo": "fontes-legadas/brain/pesquisas/ponte_mat_cs/conexao_cramer_crt.md",
+      "linha": 1,
+      "trecho": "# Teorema: Redundância CRT dos Gaps Maximais"
+    },
+    {
+      "termo": "gaps? maxima",
+      "arquivo": "fontes-legadas/brain/pesquisas/ponte_mat_cs/conexao_cramer_crt.md",
+      "linha": 77,
+      "trecho": "> **R_medido > Σ(1/q) em 24 de 24 gaps maximais (100%).**"
+    },
+    {
+      "termo": "gaps? maxima",
+      "arquivo": "fontes-legadas/brain/pesquisas/ponte_mat_cs/conexao_cramer_crt.md",
+      "linha": 79,
+      "trecho": "Isso NÃO é acaso. O viés positivo significa que gaps maximais têm **mais redundância** que a previsão incondicional. A interpretação:"
+    },
+    {
+      "termo": "gaps? maxima",
+      "arquivo": "fontes-legadas/brain/pesquisas/ponte_mat_cs/conexao_cramer_crt.md",
+      "linha": 85,
+      "trecho": "Portanto, gaps maximais são **selecionados** pela condição de que NENHUMA posição escape à cobertura. Isso faz a redundância média ser **sistematicamente acima** de $\\sum 1/q$."
+    },
+    {
+      "termo": "gaps? maxima",
+      "arquivo": "fontes-legadas/brain/pesquisas/ponte_mat_cs/conexao_cramer_crt.md",
+      "linha": 89,
+      "trecho": "|          Bacia CRT (construída)           |          Gap Maximal (natural)           |"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/brain/pesquisas/ponte_mat_cs/conexao_cramer_crt.md",
+      "linha": 137,
+      "trecho": "> recuperando a conjectura de Cramér."
+    },
+    {
+      "termo": "gaps? maxima",
+      "arquivo": "fontes-legadas/brain/pesquisas/ponte_mat_cs/conexao_cramer_crt.md",
+      "linha": 143,
+      "trecho": "com $M = 0.2615\\ldots$ e δ → 0 (gaps maximais convergem para redundância mínima)."
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/brain/pesquisas/ponte_mat_cs/resultados/resultado_cruzamento.md",
+      "linha": 176,
+      "trecho": "[3] A. Granville, \"Harald Cramér and the distribution of prime numbers\","
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/brain/pesquisas/ponte_mat_cs/resultados/resultado_sonda_rh_1e11.md",
+      "linha": 100,
+      "trecho": "5 ordens de magnitude. Escala de Cramér empiricamente compatível."
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/brain/pesquisas/ponte_mat_cs/resultados/resultado_sonda_rh_1e11.md",
+      "linha": 128,
+      "trecho": "4. Escala de gaps compatível com heurística de Cramér"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/brain/pesquisas/ponte_mat_cs/resultados/resultado_sonda_rh_1e18.md",
+      "linha": 100,
+      "trecho": "Isso é consistente com o modelo de Cramér:"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/brain/pesquisas/ponte_mat_cs/resultados/resultado_sonda_rh_1e18.md",
+      "linha": 104,
+      "trecho": "Se var/mean² → 1.0, a heurística de Cramér seria **exata no sentido"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/brain/pesquisas/ponte_mat_cs/resultados/resultado_sonda_rh_1e18.md",
+      "linha": 110,
+      "trecho": "## Escala de Cramér: max gap/(ln x)²"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/brain/pesquisas/ponte_mat_cs/resultados/resultado_sonda_rh_1e18.md",
+      "linha": 121,
+      "trecho": "Isso é mais forte que a heurística de Cramér."
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/brain/pesquisas/ponte_mat_cs/resultados/resultado_sonda_rh_1e18.md",
+      "linha": 137,
+      "trecho": "> consistente com o modelo estocástico de Cramér onde primos se"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/brain/pesquisas/ponte_mat_cs/resultados/resultado_sonda_rh_stream.md",
+      "linha": 49,
+      "trecho": "- Cramér: (ln 10⁹)² = 429 → gap 282 < 429 ✓"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/brain/pesquisas/ponte_mat_cs/resultados/resultado_sonda_rh_ultra.md",
+      "linha": 88,
+      "trecho": "O modelo de Cramér original assume var/mean² → 1 (Poisson puro)."
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/brain/pesquisas/ponte_mat_cs/resultados/resultado_sonda_rh_ultra.md",
+      "linha": 89,
+      "trecho": "Variantes corrigidas (Cramér-Granville, Maier) sugerem desvios"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/brain/pesquisas/ponte_mat_cs/resultados/resultado_sonda_rh_ultra.md",
+      "linha": 91,
+      "trecho": "sub-logarítmica da heurística de Cramér."
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/brain/pesquisas/ponte_mat_cs/resultados/resultado_sonda_rh_ultra.md",
+      "linha": 140,
+      "trecho": "> da heurística de Cramér. Nenhuma anomalia foi detectada."
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/brain/pesquisas/ponte_mat_cs/resultados/resultado_validador_massivo.md",
+      "linha": 60,
+      "trecho": "| Cramér (max gap < (ln p)²) | ✓ max=114, (ln p)²=172, ratio=0.66 |"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/brain/pesquisas/ponte_mat_cs/resultados/resultado_zq4_mertens.md",
+      "linha": 151,
+      "trecho": "[3] A. Granville, \"Harald Cramér and the distribution of prime numbers\","
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/resultados/resultados_np_cm_transition_2026-05-15.md",
+      "linha": 72,
+      "trecho": "> Comparação com Jacobsthal: K_crit ≈ 0.43·π(B)² daria ~192K para B=5000, muito maior que nosso k=3-4."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/resultados/resultados_np_cm_transition_2026-05-15.md",
+      "linha": 73,
+      "trecho": "> A razão: o Jacobsthal conta residues mod P_k#, enquanto nós contamos **fatores primos de N_p**."
+    },
+    {
+      "termo": "prime gaps",
+      "arquivo": "fontes-legadas/brain/pesquisas/primos_gaps/18_cobertura_modular.md",
+      "linha": 3,
+      "trecho": "Este documento consolida a formulação teórica e empírica para o estudo de Prime Gaps induzidos por Otimização Modular (Covering Systems)."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/brain/pesquisas/primos_gaps/Bacias Compostas Induzidas por CRT.md",
+      "linha": 9,
+      "trecho": "Os resultados indicam que o fenômeno não é explicado apenas pela escala numérica do CRT nem pelo acaso, mas pela geometria combinatória das coberturas modulares. O estudo propõe uma taxonomia experimental entre viabilidade, robustez interna e elasticidade lateral, sugerindo uma nova abordagem computacional para investigar intervalos compostos, função de Jacobsthal e sistemas de cobertura modular."
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "fontes-legadas/brain/pesquisas/primos_gaps/Bacias Compostas Induzidas por CRT.md",
+      "linha": 584,
+      "trecho": "O ranking experimental das energias laterais, nesta configuração, foi:"
+    },
+    {
+      "termo": "prime gaps",
+      "arquivo": "fontes-legadas/brain/pesquisas/primos_gaps/Bacias Compostas Induzidas por CRT.md",
+      "linha": 588,
+      "trecho": "em termos de gap mediano. A energia D2, com ponderação suave w(d)=1/(1+d), apresentou o melhor compromisso: leva em conta a proximidade dos buracos sem se tornar refém de um único pior caso. A energia uniforme D permanece competitiva e vence mais seeds individualmente, mas D2 melhora o caso típico. Já D3 constitui um resultado negativo útil: a distância do primeiro buraco, isoladamente, não é um bom proxy para maximizar prime gaps reais."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/brain/pesquisas/primos_gaps/Bacias Compostas Induzidas por CRT.md",
+      "linha": 641,
+      "trecho": "## 11. Relação com a Função de Jacobsthal e Sistemas de Cobertura"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/brain/pesquisas/primos_gaps/Bacias Compostas Induzidas por CRT.md",
+      "linha": 643,
+      "trecho": "O problema estudado está diretamente relacionado à função de Jacobsthal. Dado um inteiro (n), a função de Jacobsthal mede, em uma de suas formulações, o menor comprimento necessário para garantir a presença de um inteiro coprimo a (n) em qualquer bloco de inteiros consecutivos."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/brain/pesquisas/primos_gaps/Bacias Compostas Induzidas por CRT.md",
+      "linha": 653,
+      "trecho": "Entretanto, este trabalho não reivindica prova de valores exatos da função de Jacobsthal. Os resultados são experimentais e dependem da heurística, do limite de iterações e da função de energia. Para provar impossibilidade de cobertura para certos ((B,K)), seria necessário utilizar métodos formais, como busca exaustiva com poda, SAT/ILP ou certificados combinatórios."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/brain/pesquisas/primos_gaps/Bacias Compostas Induzidas por CRT.md",
+      "linha": 669,
+      "trecho": "5. **Comparação com literatura.** É necessário comparar os resultados com valores conhecidos da função de Jacobsthal, sistemas de cobertura e métodos existentes para construção de prime gaps."
+    },
+    {
+      "termo": "prime gaps",
+      "arquivo": "fontes-legadas/brain/pesquisas/primos_gaps/Bacias Compostas Induzidas por CRT.md",
+      "linha": 669,
+      "trecho": "5. **Comparação com literatura.** É necessário comparar os resultados com valores conhecidos da função de Jacobsthal, sistemas de cobertura e métodos existentes para construção de prime gaps."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/brain/pesquisas/primos_gaps/Bacias Compostas Induzidas por CRT.md",
+      "linha": 719,
+      "trecho": "Essa decomposição sugere que intervalos compostos podem ser estudados como bacias induzidas por sistemas de cobertura modular, e que diferentes funções de energia permitem modular a forma dessas bacias. O trabalho abre caminho para uma análise mais sistemática da relação entre primoriais, Jacobsthal, cobertura modular e construção computacional de gaps entre primos."
+    },
+    {
+      "termo": "prime gaps",
+      "arquivo": "fontes-legadas/brain/pesquisas/primos_gaps/Bacias Compostas Induzidas por CRT.md",
+      "linha": 798,
+      "trecho": "**Bacias Compostas Induzidas por CRT: Otimização de Coberturas Modulares e Amplificação Experimental de Prime Gaps**"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/brain/pesquisas/primos_gaps/conexao_cramer_crt.md",
+      "linha": 1,
+      "trecho": "# Conexão: Bacias CRT ↔ Gaps Maximais (Cramér)"
+    },
+    {
+      "termo": "gaps? maxima",
+      "arquivo": "fontes-legadas/brain/pesquisas/primos_gaps/conexao_cramer_crt.md",
+      "linha": 1,
+      "trecho": "# Conexão: Bacias CRT ↔ Gaps Maximais (Cramér)"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/brain/pesquisas/primos_gaps/conexao_cramer_crt.md",
+      "linha": 3,
+      "trecho": "> Data: 2026-05-10 | Origem: ponte_mat_cs/cramer_crt*.cpp"
+    },
+    {
+      "termo": "gaps? maxima",
+      "arquivo": "fontes-legadas/brain/pesquisas/primos_gaps/conexao_cramer_crt.md",
+      "linha": 10,
+      "trecho": "A pesquisa de ponte_mat_cs encontrou gaps maximais naturais até 10¹¹."
+    },
+    {
+      "termo": "gaps? maxima",
+      "arquivo": "fontes-legadas/brain/pesquisas/primos_gaps/conexao_cramer_crt.md",
+      "linha": 12,
+      "trecho": "**Esta sessão demonstrou que gaps maximais naturais SÃO bacias CRT naturais.**"
+    },
+    {
+      "termo": "gaps? maxima",
+      "arquivo": "fontes-legadas/brain/pesquisas/primos_gaps/conexao_cramer_crt.md",
+      "linha": 30,
+      "trecho": "| Conceito Bacia CRT | Gap Maximal Natural |"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/brain/pesquisas/primos_gaps/conexao_cramer_crt.md",
+      "linha": 38,
+      "trecho": "| Amplificação A_c | gap_real / Jacobsthal ≈ 12.5× |"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/brain/pesquisas/primos_gaps/conexao_cramer_crt.md",
+      "linha": 39,
+      "trecho": "| Energia (annealing) | G/(ln p)² (Cramér ratio) |"
+    },
+    {
+      "termo": "gaps? maxima",
+      "arquivo": "fontes-legadas/brain/pesquisas/primos_gaps/conexao_cramer_crt.md",
+      "linha": 45,
+      "trecho": "1. **Benchmark natural:** gaps maximais dão o R_K natural para cada escala"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/brain/pesquisas/primos_gaps/RESUMO.md",
+      "linha": 53,
+      "trecho": "| 6 | **Comparar com literatura**: Jacobsthal exatos, sistemas de cobertura, Ford-Green-Konyagin | 🥉 | pesquisa |"
+    },
+    {
+      "termo": "Konyagin",
+      "arquivo": "fontes-legadas/brain/pesquisas/primos_gaps/RESUMO.md",
+      "linha": 53,
+      "trecho": "| 6 | **Comparar com literatura**: Jacobsthal exatos, sistemas de cobertura, Ford-Green-Konyagin | 🥉 | pesquisa |"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/brain/pesquisas/primos_gaps/RESUMO.md",
+      "linha": 59,
+      "trecho": "- Falta comparação formal com valores conhecidos de Jacobsthal"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/brain/pesquisas/primos_gaps/RESUMO.md",
+      "linha": 74,
+      "trecho": "- `conexao_cramer_crt.md` — conexão Cramér↔CRT"
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/aplicacoes_elevacao_fraccional.md",
+      "linha": 174,
+      "trecho": "- saída: ranking de spokes por excesso ou déficit;"
+    },
+    {
+      "termo": "Elliott.Halberstam",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/compilado_resultados_teoria_rh_2026-05-15.md",
+      "linha": 159,
+      "trecho": "### 4. Elliott-Halberstam Restrita a Primoriais"
+    },
+    {
+      "termo": "Elliott.Halberstam",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/LOG_PESQUISA.md",
+      "linha": 20,
+      "trecho": "| 7 | `uniformidade_elliott_halberstam.md` | ✅ **TESTADO** | EH além de BV |"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/LOG_PESQUISA.md",
+      "linha": 59,
+      "trecho": "- Segundo momento de Cramér-Ingham elimina fases"
+    },
+    {
+      "termo": "Elliott.Halberstam",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/LOG_PESQUISA.md",
+      "linha": 132,
+      "trecho": "| 4 | Elliott-Halberstam | E-H restrito para módulos primoriais | 🟡 Médio |"
+    },
+    {
+      "termo": "Elliott.Halberstam",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/LOG_PESQUISA.md",
+      "linha": 189,
+      "trecho": "#### 6. Elliott-Halberstam Restrito — ✅ RESULTADO FORTE"
+    },
+    {
+      "termo": "Elliott.Halberstam",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/LOG_PESQUISA.md",
+      "linha": 193,
+      "trecho": "**Teoria:** `uniformidade_elliott_halberstam.md` (§2-4)"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/LOG_PESQUISA.md",
+      "linha": 310,
+      "trecho": "var/var_GUE = 1.03-1.04 em escala de Cramér (W = ln²x)."
+    },
+    {
+      "termo": "Elliott.Halberstam",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/RESUMO.md",
+      "linha": 19,
+      "trecho": "| 4 | **Elliott-Halberstam restrita**: primoriais excedem BV por 10¹¹× | R3 experimental |"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/rh_termometro_espectral.md",
+      "linha": 102,
+      "trecho": "Os cancelamentos de fase entre zeros ($e^{i\\gamma \\ln X}$) causam oscilações na amplificação total para $X$ finito. Para eliminar esta dependência, usamos o segundo momento de Cramér-Ingham."
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/rh_termometro_espectral.md",
+      "linha": 104,
+      "trecho": "**Teorema 3 (Cramér, 1922; Ingham, 1932).** Incondicionalmente:"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/rh_termometro_espectral.md",
+      "linha": 146,
+      "trecho": "**Via B (Analítica):** Provar directamente que o segundo momento de Cramér-Ingham implica $\\theta = 1/2$ usando a positividade da contribuição de cada zero. Isto reduziria RH a uma propriedade de positividade da forma quadrática $\\sum 1/|\\rho|^2$."
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/rh_termometro_espectral.md",
+      "linha": 158,
+      "trecho": "| Segundo momento $\\int |\\psi - x|^2$ | Cramér | 1922 |"
+    },
+    {
+      "termo": "Elliott.Halberstam",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/uniformidade_elliott_halberstam.md",
+      "linha": 1,
+      "trecho": "# Uniformidade Tensorial → Elliott-Halberstam Restrita"
+    },
+    {
+      "termo": "Elliott.Halberstam",
+      "arquivo": "fontes-legadas/brain/pesquisas/teoria_rh/uniformidade_elliott_halberstam.md",
+      "linha": 8,
+      "trecho": "### Elliott-Halberstam (EH)"
+    },
+    {
+      "termo": "Elliott.Halberstam",
+      "arquivo": "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/README.md",
+      "linha": 28,
+      "trecho": "| 2 | Elliott-Halberstam empírico: primoriais excedem BV por 10¹¹× | ✅ Verificado |"
+    },
+    {
+      "termo": "Kloosterman",
+      "arquivo": "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_conexao_teoria.md",
+      "linha": 44,
+      "trecho": "4. arXiv:1506.06561 — Kowalski-Sawin: Kloosterman paths"
+    },
+    {
+      "termo": "Elliott.Halberstam",
+      "arquivo": "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_large_sieve_granville.md",
+      "linha": 17,
+      "trecho": "## 🔴 RESULTADO: Elliott-Halberstam Empírico"
+    },
+    {
+      "termo": "Elliott.Halberstam",
+      "arquivo": "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_large_sieve_granville.md",
+      "linha": 23,
+      "trecho": "Isso é evidência empírica direta de que primoriais satisfazem uma versão FORTE de Elliott-Halberstam: o nível de distribuição theta -> 1 (em vez de 1/2) para módulos primoriais."
+    },
+    {
+      "termo": "Elliott.Halberstam",
+      "arquivo": "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_somas_caracteres_ck.md",
+      "linha": 9,
+      "trecho": "A Conjectura de Elliott-Halberstam estipula que o crivo de Eratóstenes distribui os primos de forma perfeitamente uniforme. Na mecânica algébrica profunda, isso só é possível se os \"Caracteres de Dirichlet\" (a Transformada de Fourier discreta sobre os inteiros) não causarem ressonância construtiva."
+    },
+    {
+      "termo": "Elliott.Halberstam",
+      "arquivo": "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_somas_caracteres_ck.md",
+      "linha": 27,
+      "trecho": "2. **A Prova de Elliott-Halberstam:** Isso fornece o fecho matemático estrito para o Pilar I (O Entanglement). A estrutura CRT obriga os Caracteres a formarem \"Produtos Tensoriais Ortopolares\". É algebricamente impossível que a Função de von Mangoldt ganhe viés direcional, pois a energia das progressões se espalha uniformemente pelas \"Spokes\", provando que o Nível de Distribuição excede o limite de Bombieri-Vinogradov de $1/2$ para domínios primoriais."
+    },
+    {
+      "termo": "Elliott.Halberstam",
+      "arquivo": "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/RESUMO.md",
+      "linha": 21,
+      "trecho": "| 2 | Elliott-Halberstam: primoriais excedem BV por 10¹¹× | ✅ |"
+    },
+    {
+      "termo": "Elliott.Halberstam",
+      "arquivo": "fontes-legadas/brain/propostas_arquivadas/P-014_ponte_btt_circularidade/PROPOSTA.md",
+      "linha": 167,
+      "trecho": "| Elliott-Halberstam com $Q = x^{1-\\varepsilon}$ | 🔬 Aberta | $\\text{Var}_a = O(x/\\varphi(q))$ |"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/brain/REGISTRY.md",
+      "linha": 116,
+      "trecho": "| C-020 | Transição NP×CM: Lei Ressonador governa SAT→UNSAT | ✅ | `brain/codigo/pesquisas/primos_curva_eliptica/codigo/np_cm_transition.cpp` — comando no cabeçalho do próprio fonte (`g++ -O3 -march=native -std=c++17 -o npcm np_cm_transition.cpp -lm`); saída em `brain/pesquisas/primos_curva_eliptica/resultados/resultados_np_cm_transition_2026-05-15.md`: 664.579 primos até 10⁷ (332K split, 332K inert), 21 primos ressonantes e 23 não-ressonantes com q ≤ 199, 15s de execução. As \"3 frentes unificadas\" que esta célula abreviava são as declaradas no cabeçalho do fonte: Frente C (K_crit ≈ 0.43·π(B)² no Jacobsthal boundary, SAT→UNSAT) e Frente B (q | N_p com excesso ⟺ (-3/q) = +1). Localizado por `research/entregas/T-009-c-020.md` (11/ago) e medido em disco por `RC-T-032` (13/ago); nomeado aqui em 21/ago para fechar o achado 1 de `RC-C-020`. **O achado 3 de `RC-C-020` continua de pé e não é fechado por esta célula:** o verbo \"governa\" afirma causalidade que evidência de correlação não autoriza | 15/mai |"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/brain/REGISTRY.md",
+      "linha": 222,
+      "trecho": "| R-02 | \"Conjectura: δ→0 ⟹ Cramér\" | mai | δ→0 é trivial (convergência floor) | — |"
+    },
+    {
+      "termo": "bounded gaps",
+      "arquivo": "fontes-legadas/brain/shared/referencias/referencias.md",
+      "linha": 12,
+      "trecho": "- Cambridge University Press, introducao do livro *Bounded Gaps Between Primes*:"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/brain/shared/teorias/dominios_primoriais_v2.md",
+      "linha": 287,
+      "trecho": "- A afirmação sobre Cramér nas fontes deve ser lida como evidência empírica local, não como prova da conjectura."
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/labs/crivo_tensorial_bridge/pesquisa/propostas/CTB-P-001-v-hat-tende-a-O1-nao-a-ln-q.md",
+      "linha": 93,
+      "trecho": "4. **Nulo 2 — replica pseudo-prima de mesma densidade (estilo Cramer).** Cada `n ≤ x` recebe"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/labs/crivo_tensorial_bridge/pesquisa/propostas/CTB-P-001-v-hat-tende-a-O1-nao-a-ln-q.md",
+      "linha": 166,
+      "trecho": "| `vNullCramerMedia`, `vNullCramerSigma`, `vNullCramerMediana`, `vNullCramerAssimetria` | idem, Nulo 2 |"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/labs/crivo_tensorial_bridge/pesquisa/propostas/CTB-P-001-v-hat-tende-a-O1-nao-a-ln-q.md",
+      "linha": 167,
+      "trecho": "| `nSeedsShuffle`, `nSeedsCramer` | contagens absolutas |"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/labs/crivo_tensorial_bridge/pesquisa/propostas/CTB-P-001-v-hat-tende-a-O1-nao-a-ln-q.md",
+      "linha": 168,
+      "trecho": "| `percentilContraNuloShuffle`, `percentilContraNuloCramer` | percentil empirico de `v_hat` na distribuicao de cada nulo |"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/labs/crivo_tensorial_bridge/pesquisa/propostas/CTB-P-001-v-hat-tende-a-O1-nao-a-ln-q.md",
+      "linha": 169,
+      "trecho": "| `zeroCalibradoShuffle`, `zeroCalibradoCramer` | `⟨v̂⟩` de uma realizacao do proprio nulo medida **como se fosse o real**, contra um nulo fresco de **seeds disjuntos** (`LT-012`) |"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/labs/crivo_tensorial_bridge/pesquisa/propostas/CTB-P-001-v-hat-tende-a-O1-nao-a-ln-q.md",
+      "linha": 298,
+      "trecho": "zero nao calibrado (`LT-012`) — coberto por `zeroCalibradoShuffle`/`Cramer` com seeds"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/labs/crivo_tensorial_bridge/pesquisa/propostas/CTB-P-001-v-hat-tende-a-O1-nao-a-ln-q.md",
+      "linha": 357,
+      "trecho": "\"nSeedsCramerMin\": \"minimo de nSeedsCramer sobre as celulas do bloco A.\","
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/labs/crivo_tensorial_bridge/pesquisa/propostas/CTB-P-001-v-hat-tende-a-O1-nao-a-ln-q.md",
+      "linha": 359,
+      "trecho": "\"fracaoNuloAcimaDoRealCramerMin\": \"idem, Nulo 2 (replica pseudo-prima).\","
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/labs/crivo_tensorial_bridge/pesquisa/propostas/CTB-P-001-v-hat-tende-a-O1-nao-a-ln-q.md",
+      "linha": 361,
+      "trecho": "\"razaoZeroCalibradoCramerMaxBlocoA\": \"idem, Nulo 2.\""
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/labs/crivo_tensorial_bridge/pesquisa/propostas/CTB-P-001-v-hat-tende-a-O1-nao-a-ln-q.md",
+      "linha": 436,
+      "trecho": "\"id\": \"N2-orcamento-cramer\","
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/labs/crivo_tensorial_bridge/pesquisa/propostas/CTB-P-001-v-hat-tende-a-O1-nao-a-ln-q.md",
+      "linha": 438,
+      "trecho": "\"metrica\": \"nSeedsCramerMin\","
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/labs/crivo_tensorial_bridge/pesquisa/propostas/CTB-P-001-v-hat-tende-a-O1-nao-a-ln-q.md",
+      "linha": 450,
+      "trecho": "\"id\": \"N4-nulo-cramer-p99\","
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/labs/crivo_tensorial_bridge/pesquisa/propostas/CTB-P-001-v-hat-tende-a-O1-nao-a-ln-q.md",
+      "linha": 452,
+      "trecho": "\"metrica\": \"fracaoNuloAcimaDoRealCramerMin\","
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/labs/crivo_tensorial_bridge/pesquisa/propostas/CTB-P-001-v-hat-tende-a-O1-nao-a-ln-q.md",
+      "linha": 464,
+      "trecho": "\"id\": \"N6-zero-calibrado-cramer\","
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/labs/crivo_tensorial_bridge/pesquisa/propostas/CTB-P-001-v-hat-tende-a-O1-nao-a-ln-q.md",
+      "linha": 466,
+      "trecho": "\"metrica\": \"razaoZeroCalibradoCramerMaxBlocoA\","
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/labs/crivo_tensorial_bridge/pesquisa/propostas/CTB-P-001-v-hat-tende-a-O1-nao-a-ln-q.md",
+      "linha": 672,
+      "trecho": "e a replica de Cramer por `(1/x)·Σ_n (ln n)·(1/ln n)·ln n = (1/x)Σ ln n ≈ ln x − 1`. Em"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/curvas_elipticas_schoof/resultados/resultados_np_cm_transition_2026-05-15.md",
+      "linha": 70,
+      "trecho": "> Comparação com Jacobsthal: K_crit ≈ 0.43·π(B)² daria ~192K para B=5000, muito maior que nosso k=3-4."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/curvas_elipticas_schoof/resultados/resultados_np_cm_transition_2026-05-15.md",
+      "linha": 71,
+      "trecho": "> A razão: o Jacobsthal conta residues mod P_k#, enquanto nós contamos **fatores primos de N_p**."
+    },
+    {
+      "termo": "Polymath",
+      "arquivo": "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/compilado_literatura.md",
+      "linha": 178,
+      "trecho": "30. Polymath (2012). Density Hales-Jewett (combinatorial)."
+    },
+    {
+      "termo": "Polymath",
+      "arquivo": "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/primos_ramsey_inevitabilidade_estrutural.md",
+      "linha": 418,
+      "trecho": "26. **Polymath (2012)** — Density Hales-Jewett combinatorial"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/briefings/B-002-hazard-informacional-proximo-primo.md",
+      "linha": 36,
+      "trecho": "(Cramer crivado de Kim/Mertens) e"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/notas/N-001-precedencia-mask8-informacao-gaps.md",
+      "linha": 30,
+      "trecho": "Cramer com crivagem inicial por modulo `Q`, inclusive primoriais, e uma"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/notas/N-001-precedencia-mask8-informacao-gaps.md",
+      "linha": 85,
+      "trecho": "**Conclusao relevante:** o modelo de Cramer modificado incorpora as restricoes"
+    },
+    {
+      "termo": "prime gaps",
+      "arquivo": "fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/notas/N-001-precedencia-mask8-informacao-gaps.md",
+      "linha": 119,
+      "trecho": "**Referencia:** William Banks; Kevin Ford; Terence Tao. *Large Prime Gaps and"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/notas/N-001-precedencia-mask8-informacao-gaps.md",
+      "linha": 132,
+      "trecho": "tem comportamento de gaps diferente do modelo iid de Cramer e reproduz"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/notas/N-001-precedencia-mask8-informacao-gaps.md",
+      "linha": 172,
+      "trecho": "Cramer."
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/notas/N-001-precedencia-mask8-informacao-gaps.md",
+      "linha": 235,
+      "trecho": "> Cramer crivado de Kim."
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/notas/N-001-precedencia-mask8-informacao-gaps.md",
+      "linha": 254,
+      "trecho": "Cramer crivado de Kim ou da heuristica Hardy--Littlewood/LOS;"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/notas/N-001-precedencia-mask8-informacao-gaps.md",
+      "linha": 266,
+      "trecho": "informacao mutua de gaps, residuos de primos consecutivos, Cramer crivado,"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/notas/N-002-hazard-informacional-proximo-primo.md",
+      "linha": 27,
+      "trecho": "e o log-loss do Cramér crivado de Kim/Mertens `h_K`, inclusive longe do crivo"
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/notas/N-002-hazard-informacional-proximo-primo.md",
+      "linha": 157,
+      "trecho": "**O que funciona:** a tabela produz um ranking operacional forte. Em `10^10`,"
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "fontes-legadas/labs/informacao_crivo_gaps/pesquisa/lab/notas/N-002-hazard-informacional-proximo-primo.md",
+      "linha": 191,
+      "trecho": "1. A singular series truncada acima de `y` altera o ranking entre sobreviventes,"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-001-expoente-residuo-absoluto.md",
+      "linha": 92,
+      "trecho": "- `percentilContraNulosCramer`, `percentilContraNulosParidade` — via"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-001-expoente-residuo-absoluto.md",
+      "linha": 158,
+      "trecho": "\"descricao\": \"Distribuicao nula 1 (Artigo 3.2): estatistica real (vantagem preditiva do candidato sobre o nulo, MESMA estatistica usada em r1) alem do percentil 99 da nula de Cramer, via research:nulos na faixa de confirmacao 10^6..10^7.\","
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-001-expoente-residuo-absoluto.md",
+      "linha": 159,
+      "trecho": "\"metrica\": \"percentilContraNulosCramer\","
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-001-expoente-residuo-absoluto.md",
+      "linha": 232,
+      "trecho": "proposta nomeia `percentilContraNulosCramer/Paridade` mas nunca diz QUAL"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-002-expoente-residuo-absoluto-revisada.md",
+      "linha": 152,
+      "trecho": "- `percentilContraNulosCramer`, `percentilContraNulosParidade` — via"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-002-expoente-residuo-absoluto-revisada.md",
+      "linha": 234,
+      "trecho": "\"descricao\": \"distribuicao nula Cramer (Artigo 3.2): percentil do real >= 99 via research:nulos na faixa de confirmacao, >=1000 replicas. Ver ressalva B2: a estatistica que o script mede NAO e a vantagem preditiva do candidato — este portao atesta apenas 'existe estrutura de 2a ordem alem do acaso', nao 'o expoente e 3'.\","
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-002-expoente-residuo-absoluto-revisada.md",
+      "linha": 235,
+      "trecho": "\"metrica\": \"percentilContraNulosCramer\","
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-002-expoente-residuo-absoluto-revisada.md",
+      "linha": 277,
+      "trecho": "(`percentilContraNulosCramer`, `percentilContraNulosParidade`) e de"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-002-expoente-residuo-absoluto-revisada.md",
+      "linha": 343,
+      "trecho": "de 2a ordem alem do acaso de Cramer\"), ou o script precisa ser reescrito (e"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-003-erro-de-contagem-carrega-a-oscilacao.md",
+      "linha": 84,
+      "trecho": "existentes em `scripts/pesquisa-gerar-nulos.js` (`gerarSequenciaCramer` e"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-003-erro-de-contagem-carrega-a-oscilacao.md",
+      "linha": 90,
+      "trecho": "> (expoente 2, linha de B-001) e emite `percentilContraNulosCramer` /"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-003-erro-de-contagem-carrega-a-oscilacao.md",
+      "linha": 112,
+      "trecho": "| `percentilVantagemContraNulosCramer` | percentil de `vantagemPreditivaReal` na nula Cramer |"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-003-erro-de-contagem-carrega-a-oscilacao.md",
+      "linha": 310,
+      "trecho": "\"descricao\": \"Distribuicao nula Cramer (Artigo 3.2): percentil da vantagem preditiva real (1 - MAE_cand/MAE_nulo) >= 99 contra >=1000 replicas Cramer, com a estatistica DESTA proposta RECALCULADA em cada replica (fecha B2 de P-002). Nome de metrica proprio (nao reaproveita 'percentilContraNulos*' de research:nulos, que mede o coeficiente c de 2a ordem, estatistica distinta).\","
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-003-erro-de-contagem-carrega-a-oscilacao.md",
+      "linha": 311,
+      "trecho": "\"metrica\": \"percentilVantagemContraNulosCramer\","
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-003-erro-de-contagem-carrega-a-oscilacao.md",
+      "linha": 418,
+      "trecho": "MAE_nulo`) sobre cada replica dos geradores `gerarSequenciaCramer`/"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-004-erro-de-contagem-aninhado.md",
+      "linha": 148,
+      "trecho": "(`gerarSequenciaCramer`, `gerarSequenciaParidade`), **recalculando a"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-004-erro-de-contagem-aninhado.md",
+      "linha": 178,
+      "trecho": "| `percentilVantagemContraNulosCramer` | percentil de `vantagemPreditivaReal` na nula Cramer |"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-004-erro-de-contagem-aninhado.md",
+      "linha": 392,
+      "trecho": "\"descricao\": \"Distribuicao nula Cramer (Artigo 3.2): percentil da vantagem preditiva real (1 - MAE_cand/MAE_nulo) na faixa de teste limpa >= 99, contra >=1000 replicas do gerador gerarSequenciaCramer, com li/E/E*/gap/restante/O RECALCULADOS coerentemente sobre cada replica pelo MESMO pipeline (fecha B2 de P-002). Nome de metrica PROPRIO (nao reaproveitar percentilContraNulos* de research:nulos, que mede o coeficiente c de 2a ordem - estatistica distinta). Este portao e PARCIALMENTE (c)-robusto: o vies de extrapolacao de tendencia e comum a real e replicas e cancela em parte no percentil.\","
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-004-erro-de-contagem-aninhado.md",
+      "linha": 393,
+      "trecho": "\"metrica\": \"percentilVantagemContraNulosCramer\","
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-004-erro-de-contagem-aninhado.md",
+      "linha": 431,
+      "trecho": "nulos.js` (geradores `gerarSequenciaCramer` / `gerarSequenciaParidade`) e o"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-004-erro-de-contagem-aninhado.md",
+      "linha": 625,
+      "trecho": "| r10 `percentilVantagemContraNulosCramer` | >= 99 | **65.3** | falhou (falha rel. ~34%) |"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/propostas/P-004-erro-de-contagem-aninhado.md",
+      "linha": 637,
+      "trecho": "Cramer e **45.9 contra as de paridade, isto e, ABAIXO DA MEDIANA**. Com 1000"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/labs/mertens_oscilacao_segunda_ordem/pesquisa/vereditos/veredito-P-004-2026-07-26T01-12-03-054Z.md",
+      "linha": 28,
+      "trecho": "| r10 | percentilVantagemContraNulosCramer | >= | 65.300000000000 | 99.000000000000 | nao | 0.340404 |"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/pesquisa/propostas/TEMPLATE-proposta.md",
+      "linha": 57,
+      "trecho": "\"descricao\": \"estatistica real alem do percentil 99 dos nulos Cramer\","
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/pesquisa/propostas/TEMPLATE-proposta.md",
+      "linha": 58,
+      "trecho": "\"metrica\": \"percentilContraNulosCramer\","
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/red_team_cadeia_sumV_Qp_J.md",
+      "linha": 29,
+      "trecho": "Ela nao prova independentemente a identidade final `J(p)=2u`; essa ancora continua dependendo da reducao quartica/Jacobsthal registrada em `teorias/prova_beta_j_2u.md` e das validacoes associadas."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/red_team_cadeia_sumV_Qp_J.md",
+      "linha": 206,
+      "trecho": "Nao, desde que a conclusao seja limitada ao trecho `sum_A V(A) -> Q(p) -> J(p)`. Promover `J=2u` a teorema final ainda exige a prova quartica/Jacobsthal limpa."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/AUDITORIA_PRECEDENCIA_FINAL_K5_C3_T5_PLANO.md",
+      "linha": 144,
+      "trecho": "referencias/TRANSCRICAO_KATRE_RAJWADE_1987_JACOBSTHAL_ORDEM4.md"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/AUDITORIA_PRECEDENCIA_FINAL_K5_C3_T5_PLANO.md",
+      "linha": 147,
+      "trecho": "Risco: cobre `u_p`/Jacobsthal de ordem `4`, mas nao deve ser confundido com"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/buchaev_tsfasman_2026_quadratic_residue_patterns_length_4_5_arxiv2607.17418.txt",
+      "linha": 21,
+      "trecho": "forl= 3by E. Jacobsthal in his doctoral thesis. For a review of subsequent"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/buchaev_tsfasman_2026_quadratic_residue_patterns_length_4_5_arxiv2607.17418.txt",
+      "linha": 87,
+      "trecho": "In [4], E. Jacobsthal solved the problem forl= 3. Namely, forp= 4k+ 3"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/buchaev_tsfasman_2026_quadratic_residue_patterns_length_4_5_arxiv2607.17418.txt",
+      "linha": 133,
+      "trecho": "why Jacobsthal’s answer is much more complicated."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/buchaev_tsfasman_2026_quadratic_residue_patterns_length_4_5_arxiv2607.17418.txt",
+      "linha": 150,
+      "trecho": "in particular,a 0(p)is the quantityaof Jacobsthal for(RRR), anda 4 is its"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/buchaev_tsfasman_2026_quadratic_residue_patterns_length_4_5_arxiv2607.17418.txt",
+      "linha": 1822,
+      "trecho": "4. E. Jacobsthal,Anwendungen einer formel aus der theorie der quadratis-"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/BUSCA_CITACOES_EPS_CICLOTOMICAS_2026-07-23.md",
+      "linha": 39,
+      "trecho": "- aparecem Jacobi sums e Jacobsthal sums de ordem 4, mas nao triangulos em `Gamma`."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/conrad_2014_quadratic_residue_patterns_modulo_prime.txt",
+      "linha": 298,
+      "trecho": "1This technique of relating Np(ε1,...,ε r) to p/2r goes back at least to Jacobsthal in 1906 when r = 2 [6,"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/conrad_2014_quadratic_residue_patterns_modulo_prime.txt",
+      "linha": 443,
+      "trecho": "its opposite, e.g., (+, +,−) and (−,−, +) together, not separately). In 1906, Jacobsthal"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/conrad_2014_quadratic_residue_patterns_modulo_prime.txt",
+      "linha": 694,
+      "trecho": "[6] E. Jacobsthal, Anwendungen einer Formel aus der Theorie der quadratischen Reste , Dissertation, Univ."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/dawsey_mccarthy_2020_generalized_paley_complete_subgraphs_arxiv2006.14716.txt",
+      "linha": 2407,
+      "trecho": "numbers of order 4 and the corresponding Jacobsthal sum , Math. Scand. 60 (1987), no. 1, 52–62."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/evans_publications_ucsd_2026-07-23.html",
+      "linha": 212,
+      "trecho": "sign ambiguities in Jacobi and Jacobsthal sums,<br>"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/evans_publications_ucsd_2026-07-23.html",
+      "linha": 220,
+      "trecho": "Jacobi and  Jacobsthal, <br>"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/evans_publications_ucsd_2026-07-23.html",
+      "linha": 228,
+      "trecho": "Eisenstein, Jacobi, Jacobsthal and Brewer,<br>"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/evans_publications_ucsd_2026-07-23.html",
+      "linha": 236,
+      "trecho": "of bidecic Jacobi and Jacobsthal sums,<br>"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/evans_publications_ucsd_2026-07-23.html",
+      "linha": 398,
+      "trecho": "(47)&nbsp;&nbsp; R. J. Evans,&nbsp; Determinations of Jacobsthal sums,<br>"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/evans_publications_ucsd_2026-07-23.html",
+      "linha": 400,
+      "trecho": "&nbsp; <a href=\"Jacobsthal.pdf\"> pdf  </a>"
+    },
+    {
+      "termo": "Kloosterman",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/evans_publications_ucsd_2026-07-23.html",
+      "linha": 750,
+      "trecho": "Gauss sums and Kloosterman sums over residue rings of algebraic integers,"
+    },
+    {
+      "termo": "Kloosterman",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/evans_publications_ucsd_2026-07-23.html",
+      "linha": 764,
+      "trecho": "Twisted hyper-Kloosterman sums over finite rings of integers,<br>"
+    },
+    {
+      "termo": "Kloosterman",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/evans_publications_ucsd_2026-07-23.html",
+      "linha": 794,
+      "trecho": "(96) &nbsp;&nbsp; H. Timothy Choi and R. J. Evans, &nbsp;Congruences for sums of powers of Kloosterman sums, <br>"
+    },
+    {
+      "termo": "Kloosterman",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/evans_publications_ucsd_2026-07-23.html",
+      "linha": 846,
+      "trecho": "(102) &nbsp;&nbsp;R. J. Evans, &nbsp; Seventh power moments of Kloosterman sums,"
+    },
+    {
+      "termo": "Kloosterman",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/evans_publications_ucsd_2026-07-23.html",
+      "linha": 882,
+      "trecho": "(107) &nbsp;&nbsp;R. J. Evans, &nbsp;Gauss, Jacobi, and Kloosterman sums,<br>"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/evans_pulham_sheehan_1981_complete_subgraphs_pulham.txt",
+      "linha": 173,
+      "trecho": "Jacobsthal sum 2, d(u) d(u’ - t) equals 2((t) Kk) +X(C) K(X). Since"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/evans_pulham_sheehan_1981_complete_subgraphs_pulham.txt",
+      "linha": 182,
+      "trecho": "paper of the Lehmers [9]. The well-known relation between Jacobsthal and"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/evans_pulham_sheehan_1981_complete_subgraphs_pulham.txt",
+      "linha": 217,
+      "trecho": "I. B. C. BERNDT AND R. J. EVANS. Sums of Gauss, Jacobi and Jacobsthal. J. Number"
+    },
+    {
+      "termo": "Kloosterman",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/evans_pulham_sheehan_1981_complete_subgraphs_pulham.txt",
+      "linha": 233,
+      "trecho": "9. D. H. AND E. LEHMER. On the cubes of Kloosterman sums. Acta Arith. 6 (1960). 15-22."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/FICHAMENTO_BUCHAEV_TSFASMAN_2026_QR_LENGTH_4_5.md",
+      "linha": 41,
+      "trecho": "- As referencias historicas incluem Aladov, Jacobsthal, Conrad e KTVZ 2025."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/INDEX.md",
+      "linha": 27,
+      "trecho": "| `katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal.pdf` | S. A. Katre, A. R. Rajwade, \"Resolution of the sign ambiguity in the determination of the cyclotomic numbers of order 4 and the corresponding Jacobsthal sum\", Mathematica Scandinavica 60 (1987), 52-62 | Referencia primaria para numeros ciclotomicos de ordem 4 e soma de Jacobsthal; resolve ambiguidade de sinal em termos de `q=s^2+t^2`. Relevante para normalizacoes de baixa ordem e comparacao com o termo gaussiano `u`. PDF escaneado; paginas renderizadas em `referencias/katre_rajwade_1987_scan_pages/`. |"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/kiritchenko_tsfasman_vladuts_zakharevich_2025_quadratic_residue_patterns_k3_arxiv2403.16326.txt",
+      "linha": 206,
+      "trecho": "which generalizes the above Jacobsthal’s formula, see [ GL, p.223] for historical de-"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/kiritchenko_tsfasman_vladuts_zakharevich_2025_quadratic_residue_patterns_k3_arxiv2403.16326.txt",
+      "linha": 1444,
+      "trecho": "[BE] B.C. Berndt, R.J. Evans , Sums of Gauss, Jacobi, and Jacobsthal , Journal of Number"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/kiritchenko_tsfasman_vladuts_zakharevich_2025_quadratic_residue_patterns_k3_arxiv2403.16326.txt",
+      "linha": 1451,
+      "trecho": "[J] E. Jacobsthal , Anwendungen einer Formel aus der Theorie der quadratischen Reste, Dis-"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/PRECEDENCIA_C5_T5.md",
+      "linha": 62,
+      "trecho": "- Cita historia classica: Aladov, von Sterneck, Jacobsthal, Davenport e Weil."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/PRECEDENCIA_C5_T5.md",
+      "linha": 63,
+      "trecho": "- Conrad registra que Aladov (1896) contou padroes de comprimento 2 e alguns de comprimento 3; von Sterneck (1898) contou padroes de comprimento 3 e 4 com restricoes; Jacobsthal (1906) obteve formulas exatas para comprimentos 2 e 3; Davenport tratou comprimentos maiores nos anos 1930; Weil fornece o controle definitivo via somas de caracteres."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/PRECEDENCIA_C5_T5.md",
+      "linha": 363,
+      "trecho": "2. Katre-Rajwade 1987, \"Resolution of the sign ambiguity in the determination of the cyclotomic numbers of order 4 and the corresponding Jacobsthal sum\", Mathematica Scandinavica 60 (1987), 52-62. DOI: `https://doi.org/10.7146/math.scand.a-12171`."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/PRECEDENCIA_C5_T5.md",
+      "linha": 366,
+      "trecho": "Conclusao: a trilha cyclotomic numbers tem referencias primarias acessiveis e deve ser auditada antes de qualquer claim de originalidade sobre a formula `c_3(Gamma)/T_5`. A prioridade imediata e baixar/fichar Katre-Rajwade 1985 ou a resolucao de ordem 4/Jacobsthal de 1987."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/PRECEDENCIA_C5_T5.md",
+      "linha": 424,
+      "trecho": "### Katre-Rajwade 1987 - Order 4 and Jacobsthal"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/PRECEDENCIA_C5_T5.md",
+      "linha": 426,
+      "trecho": "Referencia: S. A. Katre, A. R. Rajwade, \"Resolution of the sign ambiguity in the determination of the cyclotomic numbers of order 4 and the corresponding Jacobsthal sum\", Mathematica Scandinavica 60 (1987), 52-62."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/PRECEDENCIA_C5_T5.md",
+      "linha": 428,
+      "trecho": "Arquivo local: `referencias/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal.pdf`"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/PRECEDENCIA_C5_T5.md",
+      "linha": 438,
+      "trecho": "- Conecta a resolucao ao correspondente Jacobsthal sum."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/PRECEDENCIA_C5_T5.md",
+      "linha": 455,
+      "trecho": "| Ordem 4/Jacobsthal e ambiguidade de sinal | Conhecido | Katre-Rajwade 1987; relevante para termos Gaussianos/quarticos, nao para `T_5` direto. |"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/TRANSCRICAO_KATRE_RAJWADE_1987_JACOBSTHAL_ORDEM4.md",
+      "linha": 1,
+      "trecho": "# Transcricao Seletiva - Katre-Rajwade 1987, Jacobsthal de Ordem 4"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/TRANSCRICAO_KATRE_RAJWADE_1987_JACOBSTHAL_ORDEM4.md",
+      "linha": 13,
+      "trecho": "S. A. Katre, A. R. Rajwade, \"Resolution of the sign ambiguity in the determination of the cyclotomic numbers of order 4 and the corresponding Jacobsthal sum\", Mathematica Scandinavica 60 (1987), 52-62."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/TRANSCRICAO_KATRE_RAJWADE_1987_JACOBSTHAL_ORDEM4.md",
+      "linha": 18,
+      "trecho": "referencias/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal.pdf"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/TRANSCRICAO_KATRE_RAJWADE_1987_JACOBSTHAL_ORDEM4.md",
+      "linha": 24,
+      "trecho": "referencias/katre_rajwade_1987_scan_pages/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_01.png"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/TRANSCRICAO_KATRE_RAJWADE_1987_JACOBSTHAL_ORDEM4.md",
+      "linha": 25,
+      "trecho": "referencias/katre_rajwade_1987_scan_pages/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_02.png"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/TRANSCRICAO_KATRE_RAJWADE_1987_JACOBSTHAL_ORDEM4.md",
+      "linha": 26,
+      "trecho": "referencias/katre_rajwade_1987_scan_pages/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_03.png"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/TRANSCRICAO_KATRE_RAJWADE_1987_JACOBSTHAL_ORDEM4.md",
+      "linha": 136,
+      "trecho": "## Soma de Jacobsthal"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/TRANSCRICAO_KATRE_RAJWADE_1987_JACOBSTHAL_ORDEM4.md",
+      "linha": 138,
+      "trecho": "Na pagina 2, os autores definem a soma de Jacobsthal correspondente como:"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/TRANSCRICAO_KATRE_RAJWADE_1987_JACOBSTHAL_ORDEM4.md",
+      "linha": 146,
+      "trecho": "Eles citam o resultado classico de Jacobsthal para `q=p`, `p == 1 mod 4`, no qual o valor de `Phi_2(a;p)` depende de a ser quarta potencia, quadrado nao quarta potencia, ou nao quadrado, em termos de `s0` e `t0`."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/TRANSCRICAO_KATRE_RAJWADE_1987_JACOBSTHAL_ORDEM4.md",
+      "linha": 148,
+      "trecho": "## Teorema 2 - Resolucao da soma de Jacobsthal"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/TRANSCRICAO_KATRE_RAJWADE_1987_JACOBSTHAL_ORDEM4.md",
+      "linha": 182,
+      "trecho": "1. somas de Jacobsthal de ordem 4 sao classicas;"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/TRANSCRICAO_KATRE_RAJWADE_1987_JACOBSTHAL_ORDEM4.md",
+      "linha": 188,
+      "trecho": "`J=2u` deve ser tratado como identidade auxiliar beta com precedente estrutural forte em Jacobsthal/cyclotomic numbers de ordem 4."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/TRANSCRICAO_KATRE_RAJWADE_1987_JACOBSTHAL_ORDEM4.md",
+      "linha": 190,
+      "trecho": "Ainda falta uma derivacao formal que transforme `J` numa soma de Jacobsthal ou Jacobi normalizada e explique o fator `2`."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/TRANSCRICAO_KATRE_RAJWADE_1987_JACOBSTHAL_ORDEM4.md",
+      "linha": 245,
+      "trecho": "a partir de uma soma de Jacobi/Jacobsthal, ou transcrever a formula exata em literatura classica que corresponda a este caso."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/SCHEDULER_PESQUISA.md",
+      "linha": 167,
+      "trecho": "| S1-20 | T1/T3 | P1 | DONE | Transcrever seletivamente Katre-Rajwade 1987 para ancorar `u` em Jacobsthal de ordem 4 | `referencias/TRANSCRICAO_KATRE_RAJWADE_1987_JACOBSTHAL_ORDEM4.md` |"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/SCHEDULER_PESQUISA.md",
+      "linha": 296,
+      "trecho": "| S1-149 | T1/T3 | P1 | DONE | Transcrever e validar Katre-Rajwade 1987 para normalizacao quartica de ordem 4 | `referencias/TRANSCRICAO_KATRE_RAJWADE_1987_JACOBSTHAL_ORDEM4.md` + `validacoes/validacao_katre_rajwade_ordem4.py` + `resultados/validacao_katre_rajwade_ordem4.txt`; Teoremas 1 e 2 fichados seletivamente, tabelas de ordem 4 validadas em 12 primos no caso `q=p` |"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/SCHEDULER_PESQUISA.md",
+      "linha": 518,
+      "trecho": "| Katre-Rajwade 1985/1987 sem OCR pesquisavel | Precedentes primarios fortes para problema ciclotomico, ordem 4/Jacobsthal e ordem 5, mas leitura visual minima nao basta para equivalencia com `c_3(Gamma)` | Paginas PNG legiveis extraidas; proximo: OCR/transcricao seletiva |"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/STATUS_GLOBAL_POS_512.md",
+      "linha": 228,
+      "trecho": "referencias/TRANSCRICAO_KATRE_RAJWADE_1987_JACOBSTHAL_ORDEM4.md"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/consolidacao_fechamento_512_masks_v1.md",
+      "linha": 76,
+      "trecho": "| `u` | `-228u` | soma de componentes Jacobsthal/Jacobi e bordas | Alto para precedencia |"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/consolidacao_fechamento_512_masks_v1.md",
+      "linha": 91,
+      "trecho": "Jacobi/Jacobsthal e Paley precisa ser auditada com OCR/transcricao."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/derivacao_c3_gamma_ciclotomica_v1_beta.md",
+      "linha": 134,
+      "trecho": "Interpretacao R1: a expansao numerica fornece um mapa para agrupamento, mas ainda nao substitui uma derivacao simbolica. O proximo passo e comparar grupos de monomios com a parte polinomial, Gaussianos/Jacobsthal, Jacobi sums classicos e o termo `T_5`."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/derivacao_c3_gamma_ciclotomica_v1_beta.md",
+      "linha": 387,
+      "trecho": "Interpretacao R1: a parte corretiva parece completamente ciclotomica/Gaussiana, sem `T5`, e se reduz a 5 representantes de orbitas. A prova simbolica da correcao pode ser atacada por identidades quadraticas/Jacobsthal, independentemente da prova do suporte `15T5`."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/derivacao_c3_gamma_ciclotomica_v1_beta.md",
+      "linha": 447,
+      "trecho": "Interpretacao R1: esta e a primeira reducao estrutural de uma orbita corretiva. Ela mostra que o termo constante `-12` vem de bordas excluidas por `chi^2`, nao do nucleo Jacobsthal `J=2u`. A prova formal restante deve justificar `J=2u` por Jacobi/Jacobsthal e tratar os termos de borda."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/derivacao_c3_gamma_ciclotomica_v1_beta.md",
+      "linha": 642,
+      "trecho": "2. Provar formalmente as identidades auxiliares `J=2u`, `sum_v peso(v)a_v=-2-2u` e as somas cubicas em `v,t` por linguagem ciclotomica/Jacobsthal."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/derivacao_c3_gamma_ciclotomica_v1_beta.md",
+      "linha": 643,
+      "trecho": "3. Provar que o complemento reduz a termos polinomiais e Gaussianos/Jacobsthal."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/derivacao_c3_gamma_ciclotomica_v1_beta.md",
+      "linha": 652,
+      "trecho": "- `referencias/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal.pdf`"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_assinatura_51_v1_beta.md",
+      "linha": 117,
+      "trecho": "parece criar bordas com conteudo Jacobsthal/quartico de ordem 4, capturado por"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_orbitas_risco_complemento_v1_beta.md",
+      "linha": 132,
+      "trecho": "`p-4` vem de uma fibra livre sobre o Jacobsthal `J=2u`."
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-legadas/README.md",
+      "linha": 165,
+      "trecho": "| `cramer_crt.cpp` | `brain/codigo/pesquisas/ponte_mat_cs/codigo/cramer_crt.cpp` |"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-t225/git/brain-README.md",
+      "linha": 150,
+      "trecho": "| **E** | **Coordenadas Primoriais**: Framework mestre com 58 resultados empíricos que sustenta os motores das Frentes A e C. | `codigo/crt_generator_v3.c`<br>`codigo/cramer_crt.cpp` |"
+    },
+    {
+      "termo": "Kloosterman",
+      "arquivo": "fontes-t225/git/brain-README.md",
+      "linha": 168,
+      "trecho": "* **Kowalski, E. & Sawin, W. (2016)**. *Kloosterman paths and the shape of exponential sums*. (Independência Gaussiana Re/Im na Equação do Large Sieve)."
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "fontes-t225/git/brain-README.md",
+      "linha": 203,
+      "trecho": "| 2 | \"Conjectura: $\\delta \\to 0 \\implies$ Modelo de Cramér\" | Afirmação incorreta. $\\delta \\to 0$ é um passo trivial decorrente do limite matemático base; não implica a randomização de Cramér. |"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/evidencias/brain/C-020/evidencia.md",
+      "linha": 40,
+      "trecho": "`brain/codigo/pesquisas/primos_curva_eliptica/codigo/np_cm_transition.cpp` — comando no cabeçalho do próprio fonte (`g++ -O3 -march=native -std=c++17 -o npcm np_cm_transition.cpp -lm`); saída em `brain/pesquisas/primos_curva_eliptica/resultados/resultados_np_cm_transition_2026-05-15.md`: 664.579 primos até 10⁷ (332K split, 332K inert), 21 primos ressonantes e 23 não-ressonantes com q ≤ 199, 15s de execução. As \"3 frentes unificadas\" que esta célula abreviava são as declaradas no cabeçalho do fonte: Frente C (K_crit ≈ 0.43·π(B)² no Jacobsthal boundary, SAT→UNSAT) e Frente B (q | N_p com excesso ⟺ (-3/q) = +1). Localizado por `research/entregas/T-009-c-020.md` (11/ago) e medido em disco por `RC-T-032` (13/ago); nomeado aqui em 21/ago para fechar o achado 1 de `RC-C-020`. **O achado 3 de `RC-C-020` continua de pé e não é fechado por esta célula:** o verbo \"governa\" afirma causalidade que evidência de correlação não autoriza"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/evidencias/brain/C-020/evidencia.md",
+      "linha": 89,
+      "trecho": "Jacobsthal (`≈ 0.43·π(B)²`, a Frente C) \"são medidas de complexidade diferentes\". E `OP-305`"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/evidencias/brain/C-020/evidencia.md",
+      "linha": 148,
+      "trecho": "célula do legado cita, *\"Frente C (K_crit ≈ 0.43·π(B)² no Jacobsthal boundary, SAT→UNSAT)\"*"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/evidencias/brain/R-02/retratacao.md",
+      "linha": 30,
+      "trecho": "\"Conjectura: δ→0 ⟹ Cramér\""
+    },
+    {
+      "termo": "Kloosterman",
+      "arquivo": "research/evidencias/externas/AUD-ZETA23-impacto-nos-claims.md",
+      "linha": 44,
+      "trecho": "para somas de caracteres** (RH para curvas sobre corpos finitos / Hasse–Weil / Kloosterman),"
+    },
+    {
+      "termo": "Kloosterman",
+      "arquivo": "research/evidencias/externas/AUD-ZETA23-impacto-nos-claims.md",
+      "linha": 47,
+      "trecho": "somas de Kloosterman\"*."
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/labs/mertens-oscilacao-segunda-ordem/lab.md",
+      "linha": 20,
+      "trecho": "A **oscilação `O(p) = restante(p).ln(p) - e^{-gamma}`**, com `restante(p) = prod_{q<=p}(1 - 1/q) = 1 - total_inf(p)` — existe alguma estatística de `O(p)` com poder discriminante **por construção** contra nulas de mesma densidade (Cramér e paridade), isto é, que separe primos de sequências pseudo-primas?"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/labs/mertens-oscilacao-segunda-ordem/lab.md",
+      "linha": 50,
+      "trecho": "- Erro de contagem `E* = (pi(p) - li(p)).ln(p)/sqrt(p)` como portador da oscilação: **REFUTADO** por veredito mecânico (26/jul, 10 de 13 regras). Em faixa limpa e fora da amostra `R^2 = 0,965/0,967` contra `0,00044/0,00015` das lacunas — três ordens de grandeza de separação — **e ainda assim refutado**, porque a vantagem preditiva (0,381) ficou no percentil 65,3 contra nulas de Cramér e 45,9 contra nulas de paridade, abaixo da mediana. Guarda numérica cumprida com ~7 ordens de folga: não é artefato."
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/ccl/CCL-analise-aderencia-framework.md",
+      "linha": 45,
+      "trecho": "| 4 | `via_a_prova_computacional.js` | A+B+C | Fusão: Cramér M₂ + Σ1/\\|ρ\\|² + Spoke CRT |"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/ccl/CCL-analise-aderencia-framework.md",
+      "linha": 60,
+      "trecho": "Cramér M₂  Large Sieve  BDH Var.   Absorção   Amplif./zero"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/ccl/CCL-analise-aderencia-framework.md",
+      "linha": 70,
+      "trecho": "## Vector A — Segundo Momento de Cramér ✅"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/ccl/CCL-analise-aderencia-framework.md",
+      "linha": 77,
+      "trecho": "| M₂ de Cramér-Ingham | Converge (não diverge) | ✅ Teorema 3: M₂ divergiria se θ>1/2 |"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/ccl/CCL-analise-aderencia-framework.md",
+      "linha": 158,
+      "trecho": "| **A** | M₂ Cramér | 0.50 | Convergência da série |"
+    },
+    {
+      "termo": "Elliott.Halberstam",
+      "arquivo": "research/linhagens/ccl/CCL-analise-gap-rigidez.md",
+      "linha": 108,
+      "trecho": "**O obstáculo:** \"Em média\" não implica \"uniformemente\". Poderia existir um Spoke individual com erro anormalmente grande. Para eliminar isto, precisaríamos da **Conjectura de Elliott-Halberstam** (que estende B-V até $Q = x^{1-\\epsilon}$), que está aberta."
+    },
+    {
+      "termo": "Elliott.Halberstam",
+      "arquivo": "research/linhagens/ccl/CCL-analise-gap-rigidez.md",
+      "linha": 187,
+      "trecho": "> Esta conjectura é estritamente mais forte do que Bombieri-Vinogradov (que dá isto em média) e estritamente mais fraca do que Elliott-Halberstam. Está no \"sweet spot\" — possivelmente atacável pela estrutura especial do primorial."
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "research/linhagens/ccl/CCL-busca-dominios-2026-05-09.md",
+      "linha": 40,
+      "trecho": "## Ranking por TV(primos, squarefree compostos)"
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "research/linhagens/ccl/CCL-classificador-portais-holdout-train5000000-test100.md",
+      "linha": 77,
+      "trecho": "- O teste em janela posterior mede se o ranking aprendido no treino continua útil fora da própria janela de ajuste."
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "research/linhagens/ccl/CCL-classificador-portais-holdout-train5000000-test100.md",
+      "linha": 78,
+      "trecho": "- Spreads positivos indicam que o topo do ranking contém mais semiprimos que o fundo dentro dos compostos cobertos."
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "research/linhagens/ccl/CCL-compatibilidade-primos-pi2-2026-05-09.md",
+      "linha": 57,
+      "trecho": "## Ranking pos-24000"
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "research/linhagens/ccl/CCL-compatibilidade-primos-pi2-v1.md",
+      "linha": 143,
+      "trecho": "## Ranking pos-24000"
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "research/linhagens/ccl/CCL-contribuicao-codex-v1.md",
+      "linha": 186,
+      "trecho": "No ranking equilibrado pos-`24000`, o resultado foi:"
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "research/linhagens/ccl/CCL-cruzamento-quadratico-produto-n1000000-2026-05-08.md",
+      "linha": 44,
+      "trecho": "- Células com menos de 20 exemplos são excluídas dos rankings extremos para reduzir ruído."
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "research/linhagens/ccl/CCL-cruzamento-quadratico-produto-n10000000-2026-05-08.md",
+      "linha": 44,
+      "trecho": "- Células com menos de 20 exemplos são excluídas dos rankings extremos para reduzir ruído."
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/ccl/CCL-diagnostico.md",
+      "linha": 236,
+      "trecho": "**A escala:** Janelas de tamanho W ≈ ln²(x). Esta é a escala de Cramér — onde os gaps maximais vivem."
+    },
+    {
+      "termo": "gaps? maxima",
+      "arquivo": "research/linhagens/ccl/CCL-diagnostico.md",
+      "linha": 236,
+      "trecho": "**A escala:** Janelas de tamanho W ≈ ln²(x). Esta é a escala de Cramér — onde os gaps maximais vivem."
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "research/linhagens/ccl/CCL-dominios-primoriais-amplos-resultados-comparacao-relaxamento-squarefre.md",
+      "linha": 65,
+      "trecho": "## Ranking operacional"
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "research/linhagens/ccl/CCL-estabilidade-cruzamento-1m-10m-2026-05-08.md",
+      "linha": 185,
+      "trecho": "Criar um ranking de portais condicionados por módulo e usar threshold mínimo maior para `M=2310`, separando células de baixo share como filtros negativos."
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "research/linhagens/ccl/CCL-explicacao-residual-restante-v1.md",
+      "linha": 255,
+      "trecho": "## Ranking dos proximos testes"
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "research/linhagens/ccl/CCL-holdout-q2-cofactor-com-controles-v1.md",
+      "linha": 74,
+      "trecho": "um ranking treinado por celulas de q2 cofactor em uma janela"
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "research/linhagens/ccl/CCL-holdout-q2-cofactor-com-controles-v1.md",
+      "linha": 137,
+      "trecho": "Isso confirma que, nesta formulacao de classificador por celulas, `Q210` e `Q2310` servem como controles de fundo. Eles nao carregam um ranking estavel forte para separar primos de squarefree compostos."
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "research/linhagens/ccl/CCL-log-pesquisa.md",
+      "linha": 620,
+      "trecho": "| `codigos/c6_predicao_probabilistica.js` | **C6**: 10+ modelos, ranking, limites |"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/ccl/CCL-onde-esta-o-padrao.md",
+      "linha": 242,
+      "trecho": "A questão final é: se confirmamos M₃ e M₄ GUE, isso pode ser o resultado mais forte desta pesquisa — uma verificação computacional independente da conjectura de Montgomery na mesoscala de Cramér."
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "research/linhagens/ccl/CCL-pesquisa.md",
+      "linha": 427,
+      "trecho": "| 30 | 12/12 | 12/12 | 12/12 | Melhor módulo para primeiro ranking operacional. |"
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "research/linhagens/ccl/CCL-pesquisa.md",
+      "linha": 439,
+      "trecho": "> Criar um ranking de portais condicionados por módulo, começando por `M=30`, e depois testar se esse ranking melhora busca de semiprimos ou descarte de regiões ruins."
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "research/linhagens/ccl/CCL-pesquisa.md",
+      "linha": 443,
+      "trecho": "## 13. Ranking de portais condicionados"
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "research/linhagens/ccl/CCL-pesquisa.md",
+      "linha": 448,
+      "trecho": "resultados/ranking_portais_condicionados_N10000000_2026-05-08.md"
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "research/linhagens/ccl/CCL-pesquisa.md",
+      "linha": 454,
+      "trecho": "python3 obsidian/brain/pesquisas/dominios_primoriais_amplos/codigos/ranking_portais_condicionados.py 10000000"
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "research/linhagens/ccl/CCL-pesquisa.md",
+      "linha": 1448,
+      "trecho": "Ranking equilibrado pós-`24000`:"
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "research/linhagens/ccl/CCL-proximos-passos.md",
+      "linha": 63,
+      "trecho": "## Direções de pesquisa — Ranking por potencial"
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "research/linhagens/ccl/CCL-ranking-portais-condicionados-n10000000-2026-05-08.log.md",
+      "linha": 2,
+      "trecho": "id: research.historico.linhagens-ccl-ccl-ranking-portais-condicionados-n10000000-2026-05-08"
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "research/linhagens/ccl/CCL-ranking-portais-condicionados-n10000000-2026-05-08.log.md",
+      "linha": 6,
+      "trecho": "alvo: research/linhagens/ccl/CCL-ranking-portais-condicionados-n10000000-2026-05-08.md"
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "research/linhagens/ccl/CCL-ranking-portais-condicionados-n10000000-2026-05-08.log.md",
+      "linha": 11,
+      "trecho": "# Histórico — CCL-ranking-portais-condicionados-n10000000-2026-05-08.md"
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "research/linhagens/ccl/CCL-ranking-portais-condicionados-n10000000-2026-05-08.md",
+      "linha": 2,
+      "trecho": "id: CCL-ranking-portais-condicionados-n10000000-2026-05-08"
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "research/linhagens/ccl/CCL-ranking-portais-condicionados-n10000000-2026-05-08.md",
+      "linha": 15,
+      "trecho": "> - **origem legada:** `obsidian/brain/concluidas/dominios_primoriais_amplos/resultados/ranking_portais_condicionados_N10000000_2026-05-08.md`"
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "research/linhagens/ccl/CCL-ranking-portais-condicionados-n10000000-2026-05-08.md",
+      "linha": 29,
+      "trecho": "> - **verificação pendente:** rodar/conferir o(s) artefato(s) citado(s) no corpo: ranking_portais_condicionados.py"
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "research/linhagens/ccl/CCL-ranking-portais-condicionados-n10000000-2026-05-08.md",
+      "linha": 32,
+      "trecho": "# Ranking de Portais Condicionados"
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "research/linhagens/ccl/CCL-ranking-portais-condicionados-n10000000-2026-05-08.md",
+      "linha": 35,
+      "trecho": "> Validação: `../codigos/ranking_portais_condicionados.py`"
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "research/linhagens/ccl/CCL-ranking-portais-condicionados-n10000000-2026-05-08.md",
+      "linha": 42,
+      "trecho": "- O ranking usa compostos coprimos ao módulo e separa semiprimos de compostos com 3+ fatores primos, contando multiplicidade."
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "research/linhagens/ccl/CCL-ranking-portais-condicionados-n10000000-2026-05-08.md",
+      "linha": 374,
+      "trecho": "Testar um classificador simples por ranking: dado `n`, calcular `q`, `SPF mod M` quando disponível e estimar se a região é favorável ou desfavorável para semiprimos."
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "research/linhagens/ccl/CCL-relaxamento-squarefree-q2310-v1.md",
+      "linha": 163,
+      "trecho": "- `Q2310` venceu no ranking de equilibrio;"
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "research/linhagens/ccl/CCL-relaxamento-squarefree-q2310-v1.md",
+      "linha": 209,
+      "trecho": "Isso deve confirmar se `Q2310` e realmente o melhor equilibrio dinamico, nao apenas o melhor ranking estatico."
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/ccl/CCL-resultado-cruzamento-completo.md",
+      "linha": 207,
+      "trecho": "[3] A. Granville, \"Harald Cramér and the distribution of prime numbers\","
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/ccl/CCL-resultado-f4f7-multiplicativo-mesoscala.md",
+      "linha": 90,
+      "trecho": "1. **var/mean = 0.65** (sub-Poisson): Primos são ~35% mais regulares que aleatório. Isso confirma e estende o que as pesquisas anteriores já sabiam (var/mean² sub-Poissoniano). Mas agora com a ESCALA CORRETA (janelas de Cramér)."
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/ccl/CCL-resultado-zq4-mertens.md",
+      "linha": 182,
+      "trecho": "[3] A. Granville, \"Harald Cramér and the distribution of prime numbers\","
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "research/linhagens/ccl/CCL-sintese-experimental.md",
+      "linha": 140,
+      "trecho": "### Ranking resumido:"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/ccl/CCL-sintese-experimental.md",
+      "linha": 249,
+      "trecho": "11. **K_crit(B) ~ 1.93 * p_B** -- limite Jacobsthal cresce linearmente com o primo."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/ces/CES-resultados-np-cm-transition-2026-05-15.md",
+      "linha": 101,
+      "trecho": "> Comparação com Jacobsthal: K_crit ≈ 0.43·π(B)² daria ~192K para B=5000, muito maior que nosso k=3-4."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/ces/CES-resultados-np-cm-transition-2026-05-15.md",
+      "linha": 102,
+      "trecho": "> A razão: o Jacobsthal conta residues mod P_k#, enquanto nós contamos **fatores primos de N_p**."
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/ctb/CTB-P-001.md",
+      "linha": 124,
+      "trecho": "4. **Nulo 2 — replica pseudo-prima de mesma densidade (estilo Cramer).** Cada `n ≤ x` recebe"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/ctb/CTB-P-001.md",
+      "linha": 197,
+      "trecho": "| `vNullCramerMedia`, `vNullCramerSigma`, `vNullCramerMediana`, `vNullCramerAssimetria` | idem, Nulo 2 |"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/ctb/CTB-P-001.md",
+      "linha": 198,
+      "trecho": "| `nSeedsShuffle`, `nSeedsCramer` | contagens absolutas |"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/ctb/CTB-P-001.md",
+      "linha": 199,
+      "trecho": "| `percentilContraNuloShuffle`, `percentilContraNuloCramer` | percentil empirico de `v_hat` na distribuicao de cada nulo |"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/ctb/CTB-P-001.md",
+      "linha": 200,
+      "trecho": "| `zeroCalibradoShuffle`, `zeroCalibradoCramer` | `⟨v̂⟩` de uma realizacao do proprio nulo medida **como se fosse o real**, contra um nulo fresco de **seeds disjuntos** (`LT-012`) |"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/ctb/CTB-P-001.md",
+      "linha": 329,
+      "trecho": "zero nao calibrado (`LT-012`) — coberto por `zeroCalibradoShuffle`/`Cramer` com seeds"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/ctb/CTB-P-001.md",
+      "linha": 388,
+      "trecho": "\"nSeedsCramerMin\": \"minimo de nSeedsCramer sobre as celulas do bloco A.\","
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/ctb/CTB-P-001.md",
+      "linha": 390,
+      "trecho": "\"fracaoNuloAcimaDoRealCramerMin\": \"idem, Nulo 2 (replica pseudo-prima).\","
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/ctb/CTB-P-001.md",
+      "linha": 392,
+      "trecho": "\"razaoZeroCalibradoCramerMaxBlocoA\": \"idem, Nulo 2.\""
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/ctb/CTB-P-001.md",
+      "linha": 467,
+      "trecho": "\"id\": \"N2-orcamento-cramer\","
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/ctb/CTB-P-001.md",
+      "linha": 469,
+      "trecho": "\"metrica\": \"nSeedsCramerMin\","
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/ctb/CTB-P-001.md",
+      "linha": 481,
+      "trecho": "\"id\": \"N4-nulo-cramer-p99\","
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/ctb/CTB-P-001.md",
+      "linha": 483,
+      "trecho": "\"metrica\": \"fracaoNuloAcimaDoRealCramerMin\","
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/ctb/CTB-P-001.md",
+      "linha": 495,
+      "trecho": "\"id\": \"N6-zero-calibrado-cramer\","
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/ctb/CTB-P-001.md",
+      "linha": 497,
+      "trecho": "\"metrica\": \"razaoZeroCalibradoCramerMaxBlocoA\","
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/ctb/CTB-P-001.md",
+      "linha": 703,
+      "trecho": "e a replica de Cramer por `(1/x)·Σ_n (ln n)·(1/ln n)·ln n = (1/x)Σ ln n ≈ ln x − 1`. Em"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/icg/ICG-B-002.md",
+      "linha": 67,
+      "trecho": "(Cramer crivado de Kim/Mertens) e"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/icg/ICG-N-001.md",
+      "linha": 61,
+      "trecho": "Cramer com crivagem inicial por modulo `Q`, inclusive primoriais, e uma"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/icg/ICG-N-001.md",
+      "linha": 116,
+      "trecho": "**Conclusao relevante:** o modelo de Cramer modificado incorpora as restricoes"
+    },
+    {
+      "termo": "prime gaps",
+      "arquivo": "research/linhagens/icg/ICG-N-001.md",
+      "linha": 150,
+      "trecho": "**Referencia:** William Banks; Kevin Ford; Terence Tao. *Large Prime Gaps and"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/icg/ICG-N-001.md",
+      "linha": 163,
+      "trecho": "tem comportamento de gaps diferente do modelo iid de Cramer e reproduz"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/icg/ICG-N-001.md",
+      "linha": 203,
+      "trecho": "Cramer."
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/icg/ICG-N-001.md",
+      "linha": 266,
+      "trecho": "> Cramer crivado de Kim."
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/icg/ICG-N-001.md",
+      "linha": 285,
+      "trecho": "Cramer crivado de Kim ou da heuristica Hardy--Littlewood/LOS;"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/icg/ICG-N-001.md",
+      "linha": 297,
+      "trecho": "informacao mutua de gaps, residuos de primos consecutivos, Cramer crivado,"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/icg/ICG-N-002.md",
+      "linha": 58,
+      "trecho": "e o log-loss do Cramér crivado de Kim/Mertens `h_K`, inclusive longe do crivo"
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "research/linhagens/icg/ICG-N-002.md",
+      "linha": 188,
+      "trecho": "**O que funciona:** a tabela produz um ranking operacional forte. Em `10^10`,"
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "research/linhagens/icg/ICG-N-002.md",
+      "linha": 222,
+      "trecho": "1. A singular series truncada acima de `y` altera o ranking entre sobreviventes,"
+    },
+    {
+      "termo": "Polymath",
+      "arquivo": "research/linhagens/ipr/IPR-compilado-literatura.md",
+      "linha": 209,
+      "trecho": "30. Polymath (2012). Density Hales-Jewett (combinatorial)."
+    },
+    {
+      "termo": "Polymath",
+      "arquivo": "research/linhagens/ipr/IPR-primos-ramsey-inevitabilidade-estrutural.md",
+      "linha": 449,
+      "trecho": "26. **Polymath (2012)** — Density Hales-Jewett combinatorial"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/mer/MER-P-001.md",
+      "linha": 123,
+      "trecho": "- `percentilContraNulosCramer`, `percentilContraNulosParidade` — via"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/mer/MER-P-001.md",
+      "linha": 189,
+      "trecho": "\"descricao\": \"Distribuicao nula 1 (Artigo 3.2): estatistica real (vantagem preditiva do candidato sobre o nulo, MESMA estatistica usada em r1) alem do percentil 99 da nula de Cramer, via research:nulos na faixa de confirmacao 10^6..10^7.\","
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/mer/MER-P-001.md",
+      "linha": 190,
+      "trecho": "\"metrica\": \"percentilContraNulosCramer\","
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/mer/MER-P-001.md",
+      "linha": 263,
+      "trecho": "proposta nomeia `percentilContraNulosCramer/Paridade` mas nunca diz QUAL"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/mer/MER-P-002.md",
+      "linha": 183,
+      "trecho": "- `percentilContraNulosCramer`, `percentilContraNulosParidade` — via"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/mer/MER-P-002.md",
+      "linha": 265,
+      "trecho": "\"descricao\": \"distribuicao nula Cramer (Artigo 3.2): percentil do real >= 99 via research:nulos na faixa de confirmacao, >=1000 replicas. Ver ressalva B2: a estatistica que o script mede NAO e a vantagem preditiva do candidato — este portao atesta apenas 'existe estrutura de 2a ordem alem do acaso', nao 'o expoente e 3'.\","
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/mer/MER-P-002.md",
+      "linha": 266,
+      "trecho": "\"metrica\": \"percentilContraNulosCramer\","
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/mer/MER-P-002.md",
+      "linha": 308,
+      "trecho": "(`percentilContraNulosCramer`, `percentilContraNulosParidade`) e de"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/mer/MER-P-002.md",
+      "linha": 374,
+      "trecho": "de 2a ordem alem do acaso de Cramer\"), ou o script precisa ser reescrito (e"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/mer/MER-P-003.md",
+      "linha": 115,
+      "trecho": "existentes em `scripts/pesquisa-gerar-nulos.js` (`gerarSequenciaCramer` e"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/mer/MER-P-003.md",
+      "linha": 121,
+      "trecho": "> (expoente 2, linha de B-001) e emite `percentilContraNulosCramer` /"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/mer/MER-P-003.md",
+      "linha": 143,
+      "trecho": "| `percentilVantagemContraNulosCramer` | percentil de `vantagemPreditivaReal` na nula Cramer |"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/mer/MER-P-003.md",
+      "linha": 341,
+      "trecho": "\"descricao\": \"Distribuicao nula Cramer (Artigo 3.2): percentil da vantagem preditiva real (1 - MAE_cand/MAE_nulo) >= 99 contra >=1000 replicas Cramer, com a estatistica DESTA proposta RECALCULADA em cada replica (fecha B2 de P-002). Nome de metrica proprio (nao reaproveita 'percentilContraNulos*' de research:nulos, que mede o coeficiente c de 2a ordem, estatistica distinta).\","
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/mer/MER-P-003.md",
+      "linha": 342,
+      "trecho": "\"metrica\": \"percentilVantagemContraNulosCramer\","
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/mer/MER-P-003.md",
+      "linha": 449,
+      "trecho": "MAE_nulo`) sobre cada replica dos geradores `gerarSequenciaCramer`/"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/mer/MER-P-004.md",
+      "linha": 179,
+      "trecho": "(`gerarSequenciaCramer`, `gerarSequenciaParidade`), **recalculando a"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/mer/MER-P-004.md",
+      "linha": 209,
+      "trecho": "| `percentilVantagemContraNulosCramer` | percentil de `vantagemPreditivaReal` na nula Cramer |"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/mer/MER-P-004.md",
+      "linha": 423,
+      "trecho": "\"descricao\": \"Distribuicao nula Cramer (Artigo 3.2): percentil da vantagem preditiva real (1 - MAE_cand/MAE_nulo) na faixa de teste limpa >= 99, contra >=1000 replicas do gerador gerarSequenciaCramer, com li/E/E*/gap/restante/O RECALCULADOS coerentemente sobre cada replica pelo MESMO pipeline (fecha B2 de P-002). Nome de metrica PROPRIO (nao reaproveitar percentilContraNulos* de research:nulos, que mede o coeficiente c de 2a ordem - estatistica distinta). Este portao e PARCIALMENTE (c)-robusto: o vies de extrapolacao de tendencia e comum a real e replicas e cancela em parte no percentil.\","
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/mer/MER-P-004.md",
+      "linha": 424,
+      "trecho": "\"metrica\": \"percentilVantagemContraNulosCramer\","
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/mer/MER-P-004.md",
+      "linha": 462,
+      "trecho": "nulos.js` (geradores `gerarSequenciaCramer` / `gerarSequenciaParidade`) e o"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/mer/MER-P-004.md",
+      "linha": 656,
+      "trecho": "| r10 `percentilVantagemContraNulosCramer` | >= 99 | **65.3** | falhou (falha rel. ~34%) |"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/mer/MER-P-004.md",
+      "linha": 668,
+      "trecho": "Cramer e **45.9 contra as de paridade, isto e, ABAIXO DA MEDIANA**. Com 1000"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/mer/MER-veredito-p-004-2026-07-26t01-12-03-054z.md",
+      "linha": 59,
+      "trecho": "| r10 | percentilVantagemContraNulosCramer | >= | 65.300000000000 | 99.000000000000 | nao | 0.340404 |"
+    },
+    {
+      "termo": "Elliott.Halberstam",
+      "arquivo": "research/linhagens/prp/PRP-propostas-arquivadas-p-014-ponte-btt-circularidade-proposta.md",
+      "linha": 198,
+      "trecho": "| Elliott-Halberstam com $Q = x^{1-\\varepsilon}$ | 🔬 Aberta | $\\text{Var}_a = O(x/\\varphi(q))$ |"
+    },
+    {
+      "termo": "prime gaps",
+      "arquivo": "research/linhagens/psq/PSQ-18-cobertura-modular.md",
+      "linha": 34,
+      "trecho": "Este documento consolida a formulação teórica e empírica para o estudo de Prime Gaps induzidos por Otimização Modular (Covering Systems)."
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "research/linhagens/psq/PSQ-aplicacoes-elevacao-fraccional.md",
+      "linha": 205,
+      "trecho": "- saída: ranking de spokes por excesso ou déficit;"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/psq/PSQ-bacias-compostas-induzidas-por-crt.md",
+      "linha": 45,
+      "trecho": "> - **O que perde precedência.** Tratar como aberta a questão do valor: a l.613 (*\"A hipótese K_crit(97) = 257 permanece plausível, mas exige uma prova de UNSAT para K=258\"*) trata como hipótese o valor que a tabela publica; a l.669 (*\"Comparação com literatura. É necessário comparar os resultados com valores conhecidos da função de Jacobsthal\"*) tem, para K_crit(97), a resposta em Ziller Tab. 2 e Ziller–Morack Tab. 1; a l.687 (*\"Implementar um solver SAT/ILP para verificar satisfatibilidade de casos como (B=97, K=260)\"*) pede o que a tabela já dá, pois com K_crit(97) = 257 não existe cobertura de comprimento 258 nem 260 (uma cobertura de K posições restringe-se a uma de 257). A l.653 (*\"Entretanto, este trabalho não reivindica prova de valores exatos da função de Jacobsthal.\"*) continua exata e não é tocada."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/psq/PSQ-bacias-compostas-induzidas-por-crt.md",
+      "linha": 76,
+      "trecho": "Os resultados indicam que o fenômeno não é explicado apenas pela escala numérica do CRT nem pelo acaso, mas pela geometria combinatória das coberturas modulares. O estudo propõe uma taxonomia experimental entre viabilidade, robustez interna e elasticidade lateral, sugerindo uma nova abordagem computacional para investigar intervalos compostos, função de Jacobsthal e sistemas de cobertura modular."
+    },
+    {
+      "termo": "Rankin",
+      "arquivo": "research/linhagens/psq/PSQ-bacias-compostas-induzidas-por-crt.md",
+      "linha": 651,
+      "trecho": "O ranking experimental das energias laterais, nesta configuração, foi:"
+    },
+    {
+      "termo": "prime gaps",
+      "arquivo": "research/linhagens/psq/PSQ-bacias-compostas-induzidas-por-crt.md",
+      "linha": 655,
+      "trecho": "em termos de gap mediano. A energia D2, com ponderação suave w(d)=1/(1+d), apresentou o melhor compromisso: leva em conta a proximidade dos buracos sem se tornar refém de um único pior caso. A energia uniforme D permanece competitiva e vence mais seeds individualmente, mas D2 melhora o caso típico. Já D3 constitui um resultado negativo útil: a distância do primeiro buraco, isoladamente, não é um bom proxy para maximizar prime gaps reais."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/psq/PSQ-bacias-compostas-induzidas-por-crt.md",
+      "linha": 708,
+      "trecho": "## 11. Relação com a Função de Jacobsthal e Sistemas de Cobertura"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/psq/PSQ-bacias-compostas-induzidas-por-crt.md",
+      "linha": 710,
+      "trecho": "O problema estudado está diretamente relacionado à função de Jacobsthal. Dado um inteiro (n), a função de Jacobsthal mede, em uma de suas formulações, o menor comprimento necessário para garantir a presença de um inteiro coprimo a (n) em qualquer bloco de inteiros consecutivos."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/psq/PSQ-bacias-compostas-induzidas-por-crt.md",
+      "linha": 720,
+      "trecho": "Entretanto, este trabalho não reivindica prova de valores exatos da função de Jacobsthal. Os resultados são experimentais e dependem da heurística, do limite de iterações e da função de energia. Para provar impossibilidade de cobertura para certos ((B,K)), seria necessário utilizar métodos formais, como busca exaustiva com poda, SAT/ILP ou certificados combinatórios."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/psq/PSQ-bacias-compostas-induzidas-por-crt.md",
+      "linha": 736,
+      "trecho": "5. **Comparação com literatura.** É necessário comparar os resultados com valores conhecidos da função de Jacobsthal, sistemas de cobertura e métodos existentes para construção de prime gaps."
+    },
+    {
+      "termo": "prime gaps",
+      "arquivo": "research/linhagens/psq/PSQ-bacias-compostas-induzidas-por-crt.md",
+      "linha": 736,
+      "trecho": "5. **Comparação com literatura.** É necessário comparar os resultados com valores conhecidos da função de Jacobsthal, sistemas de cobertura e métodos existentes para construção de prime gaps."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/psq/PSQ-bacias-compostas-induzidas-por-crt.md",
+      "linha": 786,
+      "trecho": "Essa decomposição sugere que intervalos compostos podem ser estudados como bacias induzidas por sistemas de cobertura modular, e que diferentes funções de energia permitem modular a forma dessas bacias. O trabalho abre caminho para uma análise mais sistemática da relação entre primoriais, Jacobsthal, cobertura modular e construção computacional de gaps entre primos."
+    },
+    {
+      "termo": "prime gaps",
+      "arquivo": "research/linhagens/psq/PSQ-bacias-compostas-induzidas-por-crt.md",
+      "linha": 865,
+      "trecho": "**Bacias Compostas Induzidas por CRT: Otimização de Coberturas Modulares e Amplificação Experimental de Prime Gaps**"
+    },
+    {
+      "termo": "Elliott.Halberstam",
+      "arquivo": "research/linhagens/psq/PSQ-compilado-resultados-teoria-rh-2026-05-15.md",
+      "linha": 190,
+      "trecho": "### 4. Elliott-Halberstam Restrita a Primoriais"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/psq/PSQ-complexidade-np-bacias-crt-resumo.md",
+      "linha": 36,
+      "trecho": ">   linha 37: `**Conexão Jacobsthal**: K_crit empiricamente alinhado com Iwaniec (1978)`. Não há"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/psq/PSQ-complexidade-np-bacias-crt-resumo.md",
+      "linha": 51,
+      "trecho": ">   [LIDO — excerto: §1–§2 + referências + janelas]: Iwaniec 1978 (*On the problem of Jacobsthal*,"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/psq/PSQ-complexidade-np-bacias-crt-resumo.md",
+      "linha": 62,
+      "trecho": ">   affirmative answer\"* à pergunta de Jacobsthal `h(k) ≪ k²` (l.61)."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/psq/PSQ-complexidade-np-bacias-crt-resumo.md",
+      "linha": 67,
+      "trecho": ">   by\"* Jacobsthal (l.87). Esta nota **não** afirma que não existia cota quadrática publicada antes de"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/psq/PSQ-complexidade-np-bacias-crt-resumo.md",
+      "linha": 90,
+      "trecho": "> - **O que perde precedência.** Tratar como aberta a questão do valor: os itens *\"Prova formal de UNSAT para K=258\"* (l.45) e *\"Comparar com literatura de Jacobsthal, sistemas de cobertura existentes\"* (l.48), e o bloqueador *\"K=258 TIMEOUT não prova UNSAT — precisa de solver mais potente ou certificado\"* (l.53), no que dizem respeito ao valor de K_crit(97): o solver mais potente ou o certificado não são necessários para conhecer o valor, que é o da tabela. A l.23 (*\"K_crit(97) ≥ 257 — confirmado por CP-SAT\"*) e a l.24 (*\"K=257 SAT (713s) → K=258 TIMEOUT (4h)\"*) continuam verdadeiras como relato do lab. Sobre a l.22 e a l.37, ver a nota de T-227, acima."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/psq/PSQ-complexidade-np-bacias-crt-resumo.md",
+      "linha": 113,
+      "trecho": "> - **O que o corpo prova.** Iwaniec 1978, *On the problem of Jacobsthal*, Demonstratio Math. 11 (1978) 225-231 `[LIDO — texto completo, camada OCR; pp. 227-229 só por OCR; pp. 225, 226, 230, 231 conferidas também como imagem]`: Corolário, `C(r) ≪ r² log² r` para `r` primos escolhidos de qualquer modo; o Teorema que o sustenta dá o comprimento `c·∏(1−1/qᵢ)⁻¹·r² log r`, com `c` constante absoluta sem valor numérico. O artigo diz que pelo método do crivo o expoente 2 *\"cannot be reduced\"* e apresenta `C(r) ≪ r²` como pergunta de Jacobsthal, não como resultado seu. Iwaniec 1971, *On the error term in the linear sieve*, Acta Arith. 19 (1971) 1-30 `[LIDO — imagens, revista pp. 1-3 e 28-30; pp. 4-27 não lidas]`: Teorema 2, `C₀(r) ≪ r² log² r` para os `r` primeiros primos. Com `h(k) = j(p₁⋯p_k)` (tradução de `T-240`, que não está nos artigos) é `h(k) ≪ k² log² k` nos dois casos. Nas páginas lidas não há cota `r²` sem log; essa afirmação de ausência vale só para elas."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/psq/PSQ-complexidade-np-bacias-crt-resumo.md",
+      "linha": 114,
+      "trecho": "> - **O que isso faz com as linhas 22 e 37.** A linha 37 diz *\"**Conexão Jacobsthal**: K_crit empiricamente alinhado com Iwaniec (1978)\"*: uma cota superior com `log²` não é alinhada nem desalinhada com dados finitos (B ≤ 97), a relação só pode ser \"compatível\", e o artigo não contém `K_crit`. A linha 22 (*\"Validado analiticamente ✅\"*) não nomeia Iwaniec; a nota de `T-227` a ligou à l.37, e o corpo não sustenta validação analítica do `0,43`."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/psq/PSQ-complexidade-np-bacias-crt-resumo.md",
+      "linha": 158,
+      "trecho": "4. **Conexão Jacobsthal**: K_crit empiricamente alinhado com Iwaniec (1978)"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/psq/PSQ-complexidade-np-bacias-crt-resumo.md",
+      "linha": 169,
+      "trecho": "| 6 | **Comparar com literatura** de Jacobsthal, sistemas de cobertura existentes | 🥉 | pesquisa |"
+    },
+    {
+      "termo": "Elliott.Halberstam",
+      "arquivo": "research/linhagens/psq/PSQ-log-pesquisa.md",
+      "linha": 51,
+      "trecho": "| 7 | `uniformidade_elliott_halberstam.md` | ✅ **TESTADO** | EH além de BV |"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/psq/PSQ-log-pesquisa.md",
+      "linha": 90,
+      "trecho": "- Segundo momento de Cramér-Ingham elimina fases"
+    },
+    {
+      "termo": "Elliott.Halberstam",
+      "arquivo": "research/linhagens/psq/PSQ-log-pesquisa.md",
+      "linha": 163,
+      "trecho": "| 4 | Elliott-Halberstam | E-H restrito para módulos primoriais | 🟡 Médio |"
+    },
+    {
+      "termo": "Elliott.Halberstam",
+      "arquivo": "research/linhagens/psq/PSQ-log-pesquisa.md",
+      "linha": 220,
+      "trecho": "#### 6. Elliott-Halberstam Restrito — ✅ RESULTADO FORTE"
+    },
+    {
+      "termo": "Elliott.Halberstam",
+      "arquivo": "research/linhagens/psq/PSQ-log-pesquisa.md",
+      "linha": 224,
+      "trecho": "**Teoria:** `uniformidade_elliott_halberstam.md` (§2-4)"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/psq/PSQ-log-pesquisa.md",
+      "linha": 341,
+      "trecho": "var/var_GUE = 1.03-1.04 em escala de Cramér (W = ln²x)."
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/psq/PSQ-ponte-mat-cs-conexao-cramer-crt.log.md",
+      "linha": 2,
+      "trecho": "id: research.historico.linhagens-psq-psq-ponte-mat-cs-conexao-cramer-crt"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/psq/PSQ-ponte-mat-cs-conexao-cramer-crt.log.md",
+      "linha": 6,
+      "trecho": "alvo: research/linhagens/psq/PSQ-ponte-mat-cs-conexao-cramer-crt.md"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/psq/PSQ-ponte-mat-cs-conexao-cramer-crt.log.md",
+      "linha": 11,
+      "trecho": "# Histórico — PSQ-ponte-mat-cs-conexao-cramer-crt.md"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/psq/PSQ-ponte-mat-cs-conexao-cramer-crt.md",
+      "linha": 2,
+      "trecho": "id: PSQ-ponte-mat-cs-conexao-cramer-crt"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/psq/PSQ-ponte-mat-cs-conexao-cramer-crt.md",
+      "linha": 15,
+      "trecho": "> - **origem legada:** `obsidian/brain/pesquisas/ponte_mat_cs/conexao_cramer_crt.md`"
+    },
+    {
+      "termo": "gaps? maxima",
+      "arquivo": "research/linhagens/psq/PSQ-ponte-mat-cs-conexao-cramer-crt.md",
+      "linha": 32,
+      "trecho": "# Teorema: Redundância CRT dos Gaps Maximais"
+    },
+    {
+      "termo": "gaps? maxima",
+      "arquivo": "research/linhagens/psq/PSQ-ponte-mat-cs-conexao-cramer-crt.md",
+      "linha": 108,
+      "trecho": "> **R_medido > Σ(1/q) em 24 de 24 gaps maximais (100%).**"
+    },
+    {
+      "termo": "gaps? maxima",
+      "arquivo": "research/linhagens/psq/PSQ-ponte-mat-cs-conexao-cramer-crt.md",
+      "linha": 110,
+      "trecho": "Isso NÃO é acaso. O viés positivo significa que gaps maximais têm **mais redundância** que a previsão incondicional. A interpretação:"
+    },
+    {
+      "termo": "gaps? maxima",
+      "arquivo": "research/linhagens/psq/PSQ-ponte-mat-cs-conexao-cramer-crt.md",
+      "linha": 116,
+      "trecho": "Portanto, gaps maximais são **selecionados** pela condição de que NENHUMA posição escape à cobertura. Isso faz a redundância média ser **sistematicamente acima** de $\\sum 1/q$."
+    },
+    {
+      "termo": "gaps? maxima",
+      "arquivo": "research/linhagens/psq/PSQ-ponte-mat-cs-conexao-cramer-crt.md",
+      "linha": 120,
+      "trecho": "|          Bacia CRT (construída)           |          Gap Maximal (natural)           |"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/psq/PSQ-ponte-mat-cs-conexao-cramer-crt.md",
+      "linha": 168,
+      "trecho": "> recuperando a conjectura de Cramér."
+    },
+    {
+      "termo": "gaps? maxima",
+      "arquivo": "research/linhagens/psq/PSQ-ponte-mat-cs-conexao-cramer-crt.md",
+      "linha": 174,
+      "trecho": "com $M = 0.2615\\ldots$ e δ → 0 (gaps maximais convergem para redundância mínima)."
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/psq/PSQ-primos-gaps-conexao-cramer-crt.log.md",
+      "linha": 2,
+      "trecho": "id: research.historico.linhagens-psq-psq-primos-gaps-conexao-cramer-crt"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/psq/PSQ-primos-gaps-conexao-cramer-crt.log.md",
+      "linha": 6,
+      "trecho": "alvo: research/linhagens/psq/PSQ-primos-gaps-conexao-cramer-crt.md"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/psq/PSQ-primos-gaps-conexao-cramer-crt.log.md",
+      "linha": 11,
+      "trecho": "# Histórico — PSQ-primos-gaps-conexao-cramer-crt.md"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/psq/PSQ-primos-gaps-conexao-cramer-crt.md",
+      "linha": 2,
+      "trecho": "id: PSQ-primos-gaps-conexao-cramer-crt"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/psq/PSQ-primos-gaps-conexao-cramer-crt.md",
+      "linha": 15,
+      "trecho": "> - **origem legada:** `obsidian/brain/pesquisas/primos_gaps/conexao_cramer_crt.md`"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/psq/PSQ-primos-gaps-conexao-cramer-crt.md",
+      "linha": 32,
+      "trecho": "# Conexão: Bacias CRT ↔ Gaps Maximais (Cramér)"
+    },
+    {
+      "termo": "gaps? maxima",
+      "arquivo": "research/linhagens/psq/PSQ-primos-gaps-conexao-cramer-crt.md",
+      "linha": 32,
+      "trecho": "# Conexão: Bacias CRT ↔ Gaps Maximais (Cramér)"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/psq/PSQ-primos-gaps-conexao-cramer-crt.md",
+      "linha": 34,
+      "trecho": "> Data: 2026-05-10 | Origem: ponte_mat_cs/cramer_crt*.cpp"
+    },
+    {
+      "termo": "gaps? maxima",
+      "arquivo": "research/linhagens/psq/PSQ-primos-gaps-conexao-cramer-crt.md",
+      "linha": 41,
+      "trecho": "A pesquisa de ponte_mat_cs encontrou gaps maximais naturais até 10¹¹."
+    },
+    {
+      "termo": "gaps? maxima",
+      "arquivo": "research/linhagens/psq/PSQ-primos-gaps-conexao-cramer-crt.md",
+      "linha": 43,
+      "trecho": "**Esta sessão demonstrou que gaps maximais naturais SÃO bacias CRT naturais.**"
+    },
+    {
+      "termo": "gaps? maxima",
+      "arquivo": "research/linhagens/psq/PSQ-primos-gaps-conexao-cramer-crt.md",
+      "linha": 61,
+      "trecho": "| Conceito Bacia CRT | Gap Maximal Natural |"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/psq/PSQ-primos-gaps-conexao-cramer-crt.md",
+      "linha": 69,
+      "trecho": "| Amplificação A_c | gap_real / Jacobsthal ≈ 12.5× |"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/psq/PSQ-primos-gaps-conexao-cramer-crt.md",
+      "linha": 70,
+      "trecho": "| Energia (annealing) | G/(ln p)² (Cramér ratio) |"
+    },
+    {
+      "termo": "gaps? maxima",
+      "arquivo": "research/linhagens/psq/PSQ-primos-gaps-conexao-cramer-crt.md",
+      "linha": 76,
+      "trecho": "1. **Benchmark natural:** gaps maximais dão o R_K natural para cada escala"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/psq/PSQ-primos-gaps-resumo.log.md",
+      "linha": 22,
+      "trecho": "| 4 | 2026-10-12 | revisor-integrador | T-232 (OP-886, RC-T-226, RC-T-232); aplicado por integrador-T232-s2 | extensao | l.17, 52, 53, 59, 60 do original tratam K_crit(97)=257 como ja medido pelo solver com UNSAT de K=258 e comparacao com Jacobsthal exatos pendentes; Ziller 2019 Tab. 2 e Ziller-Morack 2017 Tab. 1 (pre-prints arXiv, extratos) publicam j(P_25)=258, logo K_crit(97)=257 (ponte de Bacias §2; CP-SAT nao auditado); nota datada registra a perda de precedencia dos itens e do bloqueador da l.59 para esse ponto, sem retratar nada; Hagedorn 2009 (fonte periodica anterior) nao lido por T-232, sem afirmacao de prioridade | 49e1aeb40c56 |"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/psq/PSQ-primos-gaps-resumo.md",
+      "linha": 37,
+      "trecho": ">   e a linha 59 registra que *\"Falta comparação formal com valores conhecidos de Jacobsthal\"*."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/psq/PSQ-primos-gaps-resumo.md",
+      "linha": 67,
+      "trecho": "> - **O que perde precedência.** Tratar como aberta a questão do valor: os itens de próximos passos *\"Prova UNSAT para K=258\"* (l.52) e *\"Comparar com literatura: Jacobsthal exatos, sistemas de cobertura, Ford-Green-Konyagin\"* (l.53), e o bloqueador *\"Falta comparação formal com valores conhecidos de Jacobsthal\"* (l.59), no que dizem respeito a K_crit(97): o valor é o da tabela, de modo que o bloqueador da l.59 está resolvido para esse ponto (e só para esse). A l.17 (*\"K_crit(97) ≥ 257\"*, *\"Solver ✅\"*) e a l.60 (*\"K=258 TIMEOUT não prova UNSAT\"*) continuam verdadeiras. Sobre a l.22 e a l.66, ver a nota de T-227, acima."
+    },
+    {
+      "termo": "Konyagin",
+      "arquivo": "research/linhagens/psq/PSQ-primos-gaps-resumo.md",
+      "linha": 67,
+      "trecho": "> - **O que perde precedência.** Tratar como aberta a questão do valor: os itens de próximos passos *\"Prova UNSAT para K=258\"* (l.52) e *\"Comparar com literatura: Jacobsthal exatos, sistemas de cobertura, Ford-Green-Konyagin\"* (l.53), e o bloqueador *\"Falta comparação formal com valores conhecidos de Jacobsthal\"* (l.59), no que dizem respeito a K_crit(97): o valor é o da tabela, de modo que o bloqueador da l.59 está resolvido para esse ponto (e só para esse). A l.17 (*\"K_crit(97) ≥ 257\"*, *\"Solver ✅\"*) e a l.60 (*\"K=258 TIMEOUT não prova UNSAT\"*) continuam verdadeiras. Sobre a l.22 e a l.66, ver a nota de T-227, acima."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/psq/PSQ-primos-gaps-resumo.md",
+      "linha": 90,
+      "trecho": "> - **O que o corpo prova.** Iwaniec 1978, *On the problem of Jacobsthal*, Demonstratio Math. 11 (1978) 225-231 `[LIDO — texto completo, camada OCR; pp. 227-229 só por OCR; pp. 225, 226, 230, 231 conferidas também como imagem]`: Corolário, `C(r) ≪ r² log² r` para `r` primos escolhidos de qualquer modo; o Teorema que o sustenta dá o comprimento `c·∏(1−1/qᵢ)⁻¹·r² log r`, com `c` constante absoluta sem valor numérico. O artigo diz que pelo método do crivo o expoente 2 *\"cannot be reduced\"* e apresenta `C(r) ≪ r²` como pergunta de Jacobsthal, não como resultado seu. Iwaniec 1971, *On the error term in the linear sieve*, Acta Arith. 19 (1971) 1-30 `[LIDO — imagens, revista pp. 1-3 e 28-30; pp. 4-27 não lidas]`: Teorema 2, `C₀(r) ≪ r² log² r` para os `r` primeiros primos. Com `h(k) = j(p₁⋯p_k)` (tradução de `T-240`, que não está nos artigos) é `h(k) ≪ k² log² k` nos dois casos. Nas páginas lidas não há cota `r²` sem log; essa afirmação de ausência vale só para elas."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/psq/PSQ-primos-gaps-resumo.md",
+      "linha": 151,
+      "trecho": "| 6 | **Comparar com literatura**: Jacobsthal exatos, sistemas de cobertura, Ford-Green-Konyagin | 🥉 | pesquisa |"
+    },
+    {
+      "termo": "Konyagin",
+      "arquivo": "research/linhagens/psq/PSQ-primos-gaps-resumo.md",
+      "linha": 151,
+      "trecho": "| 6 | **Comparar com literatura**: Jacobsthal exatos, sistemas de cobertura, Ford-Green-Konyagin | 🥉 | pesquisa |"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/psq/PSQ-primos-gaps-resumo.md",
+      "linha": 157,
+      "trecho": "- Falta comparação formal com valores conhecidos de Jacobsthal"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/psq/PSQ-primos-gaps-resumo.md",
+      "linha": 172,
+      "trecho": "- `conexao_cramer_crt.md` — conexão Cramér↔CRT"
+    },
+    {
+      "termo": "Kloosterman",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-conexao-teoria.md",
+      "linha": 75,
+      "trecho": "4. arXiv:1506.06561 — Kowalski-Sawin: Kloosterman paths"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-cruzamento.md",
+      "linha": 207,
+      "trecho": "[3] A. Granville, \"Harald Cramér and the distribution of prime numbers\","
+    },
+    {
+      "termo": "Elliott.Halberstam",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-large-sieve-granville.md",
+      "linha": 48,
+      "trecho": "## 🔴 RESULTADO: Elliott-Halberstam Empírico"
+    },
+    {
+      "termo": "Elliott.Halberstam",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-large-sieve-granville.md",
+      "linha": 54,
+      "trecho": "Isso é evidência empírica direta de que primoriais satisfazem uma versão FORTE de Elliott-Halberstam: o nível de distribuição theta -> 1 (em vez de 1/2) para módulos primoriais."
+    },
+    {
+      "termo": "Elliott.Halberstam",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-somas-caracteres-ck.md",
+      "linha": 40,
+      "trecho": "A Conjectura de Elliott-Halberstam estipula que o crivo de Eratóstenes distribui os primos de forma perfeitamente uniforme. Na mecânica algébrica profunda, isso só é possível se os \"Caracteres de Dirichlet\" (a Transformada de Fourier discreta sobre os inteiros) não causarem ressonância construtiva."
+    },
+    {
+      "termo": "Elliott.Halberstam",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-somas-caracteres-ck.md",
+      "linha": 58,
+      "trecho": "2. **A Prova de Elliott-Halberstam:** Isso fornece o fecho matemático estrito para o Pilar I (O Entanglement). A estrutura CRT obriga os Caracteres a formarem \"Produtos Tensoriais Ortopolares\". É algebricamente impossível que a Função de von Mangoldt ganhe viés direcional, pois a energia das progressões se espalha uniformemente pelas \"Spokes\", provando que o Nível de Distribuição excede o limite de Bombieri-Vinogradov de $1/2$ para domínios primoriais."
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-sonda-rh-1e11.md",
+      "linha": 131,
+      "trecho": "5 ordens de magnitude. Escala de Cramér empiricamente compatível."
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-sonda-rh-1e11.md",
+      "linha": 159,
+      "trecho": "4. Escala de gaps compatível com heurística de Cramér"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-sonda-rh-1e18.md",
+      "linha": 131,
+      "trecho": "Isso é consistente com o modelo de Cramér:"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-sonda-rh-1e18.md",
+      "linha": 135,
+      "trecho": "Se var/mean² → 1.0, a heurística de Cramér seria **exata no sentido"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-sonda-rh-1e18.md",
+      "linha": 141,
+      "trecho": "## Escala de Cramér: max gap/(ln x)²"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-sonda-rh-1e18.md",
+      "linha": 152,
+      "trecho": "Isso é mais forte que a heurística de Cramér."
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-sonda-rh-1e18.md",
+      "linha": 168,
+      "trecho": "> consistente com o modelo estocástico de Cramér onde primos se"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-sonda-rh-stream.md",
+      "linha": 80,
+      "trecho": "- Cramér: (ln 10⁹)² = 429 → gap 282 < 429 ✓"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-sonda-rh-ultra.md",
+      "linha": 119,
+      "trecho": "O modelo de Cramér original assume var/mean² → 1 (Poisson puro)."
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-sonda-rh-ultra.md",
+      "linha": 120,
+      "trecho": "Variantes corrigidas (Cramér-Granville, Maier) sugerem desvios"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-sonda-rh-ultra.md",
+      "linha": 122,
+      "trecho": "sub-logarítmica da heurística de Cramér."
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-sonda-rh-ultra.md",
+      "linha": 171,
+      "trecho": "> da heurística de Cramér. Nenhuma anomalia foi detectada."
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-validador-massivo.md",
+      "linha": 91,
+      "trecho": "| Cramér (max gap < (ln p)²) | ✓ max=114, (ln p)²=172, ratio=0.66 |"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/psq/PSQ-resultado-zq4-mertens.md",
+      "linha": 182,
+      "trecho": "[3] A. Granville, \"Harald Cramér and the distribution of prime numbers\","
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/psq/PSQ-resultados-np-cm-transition-2026-05-15.md",
+      "linha": 103,
+      "trecho": "> Comparação com Jacobsthal: K_crit ≈ 0.43·π(B)² daria ~192K para B=5000, muito maior que nosso k=3-4."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/psq/PSQ-resultados-np-cm-transition-2026-05-15.md",
+      "linha": 104,
+      "trecho": "> A razão: o Jacobsthal conta residues mod P_k#, enquanto nós contamos **fatores primos de N_p**."
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/psq/PSQ-rh-termometro-espectral.md",
+      "linha": 133,
+      "trecho": "Os cancelamentos de fase entre zeros ($e^{i\\gamma \\ln X}$) causam oscilações na amplificação total para $X$ finito. Para eliminar esta dependência, usamos o segundo momento de Cramér-Ingham."
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/psq/PSQ-rh-termometro-espectral.md",
+      "linha": 135,
+      "trecho": "**Teorema 3 (Cramér, 1922; Ingham, 1932).** Incondicionalmente:"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/psq/PSQ-rh-termometro-espectral.md",
+      "linha": 177,
+      "trecho": "**Via B (Analítica):** Provar directamente que o segundo momento de Cramér-Ingham implica $\\theta = 1/2$ usando a positividade da contribuição de cada zero. Isto reduziria RH a uma propriedade de positividade da forma quadrática $\\sum 1/|\\rho|^2$."
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/psq/PSQ-rh-termometro-espectral.md",
+      "linha": 189,
+      "trecho": "| Segundo momento $\\int |\\psi - x|^2$ | Cramér | 1922 |"
+    },
+    {
+      "termo": "Elliott.Halberstam",
+      "arquivo": "research/linhagens/psq/PSQ-teoria-rh-resumo.md",
+      "linha": 64,
+      "trecho": "| 4 | **Elliott-Halberstam restrita**: primoriais excedem BV por 10¹¹× | R3 experimental |"
+    },
+    {
+      "termo": "Elliott.Halberstam",
+      "arquivo": "research/linhagens/psq/PSQ-uniformidade-elliott-halberstam.log.md",
+      "linha": 2,
+      "trecho": "id: research.historico.linhagens-psq-psq-uniformidade-elliott-halberstam"
+    },
+    {
+      "termo": "Elliott.Halberstam",
+      "arquivo": "research/linhagens/psq/PSQ-uniformidade-elliott-halberstam.log.md",
+      "linha": 6,
+      "trecho": "alvo: research/linhagens/psq/PSQ-uniformidade-elliott-halberstam.md"
+    },
+    {
+      "termo": "Elliott.Halberstam",
+      "arquivo": "research/linhagens/psq/PSQ-uniformidade-elliott-halberstam.log.md",
+      "linha": 11,
+      "trecho": "# Histórico — PSQ-uniformidade-elliott-halberstam.md"
+    },
+    {
+      "termo": "Elliott.Halberstam",
+      "arquivo": "research/linhagens/psq/PSQ-uniformidade-elliott-halberstam.md",
+      "linha": 2,
+      "trecho": "id: PSQ-uniformidade-elliott-halberstam"
+    },
+    {
+      "termo": "Elliott.Halberstam",
+      "arquivo": "research/linhagens/psq/PSQ-uniformidade-elliott-halberstam.md",
+      "linha": 15,
+      "trecho": "> - **origem legada:** `obsidian/brain/pesquisas/teoria_rh/uniformidade_elliott_halberstam.md`"
+    },
+    {
+      "termo": "Elliott.Halberstam",
+      "arquivo": "research/linhagens/psq/PSQ-uniformidade-elliott-halberstam.md",
+      "linha": 32,
+      "trecho": "# Uniformidade Tensorial → Elliott-Halberstam Restrita"
+    },
+    {
+      "termo": "Elliott.Halberstam",
+      "arquivo": "research/linhagens/psq/PSQ-uniformidade-elliott-halberstam.md",
+      "linha": 39,
+      "trecho": "### Elliott-Halberstam (EH)"
+    },
+    {
+      "termo": "Elliott.Halberstam",
+      "arquivo": "research/linhagens/psq/PSQ-uniformidade-tensorial-vaughan-readme.md",
+      "linha": 59,
+      "trecho": "| 2 | Elliott-Halberstam empírico: primoriais excedem BV por 10¹¹× | ✅ Verificado |"
+    },
+    {
+      "termo": "Elliott.Halberstam",
+      "arquivo": "research/linhagens/psq/PSQ-uniformidade-tensorial-vaughan-resumo.md",
+      "linha": 52,
+      "trecho": "| 2 | Elliott-Halberstam: primoriais excedem BV por 10¹¹× | ✅ |"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/shd/SHD-dominios-primoriais-v2.md",
+      "linha": 318,
+      "trecho": "- A afirmação sobre Cramér nas fontes deve ser lida como evidência empírica local, não como prova da conjectura."
+    },
+    {
+      "termo": "bounded gaps",
+      "arquivo": "research/linhagens/shd/SHD-referencias.md",
+      "linha": 43,
+      "trecho": "- Cambridge University Press, introducao do livro *Bounded Gaps Between Primes*:"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/src/SRC-BRAIN-REGISTRY-036C032F.md",
+      "linha": 247,
+      "trecho": "| R-02 | \"Conjectura: δ→0 ⟹ Cramér\" | mai | δ→0 é trivial (convergência floor) | — |"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/src/SRC-BRAIN-REGISTRY.md",
+      "linha": 169,
+      "trecho": "| C-020 | Transição NP×CM: Lei Ressonador governa SAT→UNSAT | ✅ | `brain/codigo/pesquisas/primos_curva_eliptica/codigo/np_cm_transition.cpp` — comando no cabeçalho do próprio fonte (`g++ -O3 -march=native -std=c++17 -o npcm np_cm_transition.cpp -lm`); saída em `brain/pesquisas/primos_curva_eliptica/resultados/resultados_np_cm_transition_2026-05-15.md`: 664.579 primos até 10⁷ (332K split, 332K inert), 21 primos ressonantes e 23 não-ressonantes com q ≤ 199, 15s de execução. As \"3 frentes unificadas\" que esta célula abreviava são as declaradas no cabeçalho do fonte: Frente C (K_crit ≈ 0.43·π(B)² no Jacobsthal boundary, SAT→UNSAT) e Frente B (q | N_p com excesso ⟺ (-3/q) = +1). Localizado por `research/entregas/T-009-c-020.md` (11/ago) e medido em disco por `RC-T-032` (13/ago); nomeado aqui em 21/ago para fechar o achado 1 de `RC-C-020`. **O achado 3 de `RC-C-020` continua de pé e não é fechado por esta célula:** o verbo \"governa\" afirma causalidade que evidência de correlação não autoriza | 15/mai |"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/src/SRC-BRAIN-REGISTRY.md",
+      "linha": 275,
+      "trecho": "| R-02 | \"Conjectura: δ→0 ⟹ Cramér\" | mai | δ→0 é trivial (convergência floor) | — |"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/src/SRC-BRAIN-RETRACTIONS.md",
+      "linha": 42,
+      "trecho": "R-02 | mai/2026 | \"δ→0 ⟹ Cramér\" | δ→0 é trivial (convergência floor)"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-auditoria-precedencia-final-k5-c3-t5-plano.md",
+      "linha": 175,
+      "trecho": "referencias/TRANSCRICAO_KATRE_RAJWADE_1987_JACOBSTHAL_ORDEM4.md"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-auditoria-precedencia-final-k5-c3-t5-plano.md",
+      "linha": 178,
+      "trecho": "Risco: cobre `u_p`/Jacobsthal de ordem `4`, mas nao deve ser confundido com"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-busca-citacoes-eps-ciclotomicas-2026-07-23.md",
+      "linha": 70,
+      "trecho": "- aparecem Jacobi sums e Jacobsthal sums de ordem 4, mas nao triangulos em `Gamma`."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-fichamento-buchaev-tsfasman-2026-qr-length-4-5.md",
+      "linha": 72,
+      "trecho": "- As referencias historicas incluem Aladov, Jacobsthal, Conrad e KTVZ 2025."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-precedencia-c5-t5.md",
+      "linha": 93,
+      "trecho": "- Cita historia classica: Aladov, von Sterneck, Jacobsthal, Davenport e Weil."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-precedencia-c5-t5.md",
+      "linha": 94,
+      "trecho": "- Conrad registra que Aladov (1896) contou padroes de comprimento 2 e alguns de comprimento 3; von Sterneck (1898) contou padroes de comprimento 3 e 4 com restricoes; Jacobsthal (1906) obteve formulas exatas para comprimentos 2 e 3; Davenport tratou comprimentos maiores nos anos 1930; Weil fornece o controle definitivo via somas de caracteres."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-precedencia-c5-t5.md",
+      "linha": 394,
+      "trecho": "2. Katre-Rajwade 1987, \"Resolution of the sign ambiguity in the determination of the cyclotomic numbers of order 4 and the corresponding Jacobsthal sum\", Mathematica Scandinavica 60 (1987), 52-62. DOI: `https://doi.org/10.7146/math.scand.a-12171`."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-precedencia-c5-t5.md",
+      "linha": 397,
+      "trecho": "Conclusao: a trilha cyclotomic numbers tem referencias primarias acessiveis e deve ser auditada antes de qualquer claim de originalidade sobre a formula `c_3(Gamma)/T_5`. A prioridade imediata e baixar/fichar Katre-Rajwade 1985 ou a resolucao de ordem 4/Jacobsthal de 1987."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-precedencia-c5-t5.md",
+      "linha": 455,
+      "trecho": "### Katre-Rajwade 1987 - Order 4 and Jacobsthal"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-precedencia-c5-t5.md",
+      "linha": 457,
+      "trecho": "Referencia: S. A. Katre, A. R. Rajwade, \"Resolution of the sign ambiguity in the determination of the cyclotomic numbers of order 4 and the corresponding Jacobsthal sum\", Mathematica Scandinavica 60 (1987), 52-62."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-precedencia-c5-t5.md",
+      "linha": 459,
+      "trecho": "Arquivo local: `referencias/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal.pdf`"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-precedencia-c5-t5.md",
+      "linha": 469,
+      "trecho": "- Conecta a resolucao ao correspondente Jacobsthal sum."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-precedencia-c5-t5.md",
+      "linha": 486,
+      "trecho": "| Ordem 4/Jacobsthal e ambiguidade de sinal | Conhecido | Katre-Rajwade 1987; relevante para termos Gaussianos/quarticos, nao para `T_5` direto. |"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-red-team-cadeia-sumv-qp-j.md",
+      "linha": 60,
+      "trecho": "Ela nao prova independentemente a identidade final `J(p)=2u`; essa ancora continua dependendo da reducao quartica/Jacobsthal registrada em `teorias/prova_beta_j_2u.md` e das validacoes associadas."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-red-team-cadeia-sumv-qp-j.md",
+      "linha": 237,
+      "trecho": "Nao, desde que a conclusao seja limitada ao trecho `sum_A V(A) -> Q(p) -> J(p)`. Promover `J=2u` a teorema final ainda exige a prova quartica/Jacobsthal limpa."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-refino-assinatura-51-v1-beta.md",
+      "linha": 148,
+      "trecho": "parece criar bordas com conteudo Jacobsthal/quartico de ordem 4, capturado por"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-refino-orbitas-risco-complemento-v1-beta.md",
+      "linha": 163,
+      "trecho": "`p-4` vem de uma fibra livre sobre o Jacobsthal `J=2u`."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-scheduler-pesquisa.md",
+      "linha": 198,
+      "trecho": "| S1-20 | T1/T3 | P1 | DONE | Transcrever seletivamente Katre-Rajwade 1987 para ancorar `u` em Jacobsthal de ordem 4 | `referencias/TRANSCRICAO_KATRE_RAJWADE_1987_JACOBSTHAL_ORDEM4.md` |"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-scheduler-pesquisa.md",
+      "linha": 327,
+      "trecho": "| S1-149 | T1/T3 | P1 | DONE | Transcrever e validar Katre-Rajwade 1987 para normalizacao quartica de ordem 4 | `referencias/TRANSCRICAO_KATRE_RAJWADE_1987_JACOBSTHAL_ORDEM4.md` + `validacoes/validacao_katre_rajwade_ordem4.py` + `resultados/validacao_katre_rajwade_ordem4.txt`; Teoremas 1 e 2 fichados seletivamente, tabelas de ordem 4 validadas em 12 primos no caso `q=p` |"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-scheduler-pesquisa.md",
+      "linha": 549,
+      "trecho": "| Katre-Rajwade 1985/1987 sem OCR pesquisavel | Precedentes primarios fortes para problema ciclotomico, ordem 4/Jacobsthal e ordem 5, mas leitura visual minima nao basta para equivalencia com `c_3(Gamma)` | Paginas PNG legiveis extraidas; proximo: OCR/transcricao seletiva |"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-status-global-pos-512.md",
+      "linha": 259,
+      "trecho": "referencias/TRANSCRICAO_KATRE_RAJWADE_1987_JACOBSTHAL_ORDEM4.md"
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/stv/STV-template-proposta.md",
+      "linha": 88,
+      "trecho": "\"descricao\": \"estatistica real alem do percentil 99 dos nulos Cramer\","
+    },
+    {
+      "termo": "Cram[eé]r",
+      "arquivo": "research/linhagens/stv/STV-template-proposta.md",
+      "linha": 89,
+      "trecho": "\"metrica\": \"percentilContraNulosCramer\","
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-transcricao-katre-rajwade-1987-jacobsthal-ordem4.log.md",
+      "linha": 2,
+      "trecho": "id: research.historico.stv-transcricao-katre-rajwade-1987-jacobsthal-ordem4"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-transcricao-katre-rajwade-1987-jacobsthal-ordem4.log.md",
+      "linha": 6,
+      "trecho": "alvo: research/linhagens/stv/STV-transcricao-katre-rajwade-1987-jacobsthal-ordem4.md"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-transcricao-katre-rajwade-1987-jacobsthal-ordem4.log.md",
+      "linha": 11,
+      "trecho": "# Histórico — STV-transcricao-katre-rajwade-1987-jacobsthal-ordem4.md"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-transcricao-katre-rajwade-1987-jacobsthal-ordem4.md",
+      "linha": 2,
+      "trecho": "id: STV-transcricao-katre-rajwade-1987-jacobsthal-ordem4"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-transcricao-katre-rajwade-1987-jacobsthal-ordem4.md",
+      "linha": 15,
+      "trecho": "> - **origem legada:** `obsidian/labs/sato_tate_vertical_cliques/referencias/TRANSCRICAO_KATRE_RAJWADE_1987_JACOBSTHAL_ORDEM4.md`"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-transcricao-katre-rajwade-1987-jacobsthal-ordem4.md",
+      "linha": 32,
+      "trecho": "# Transcricao Seletiva - Katre-Rajwade 1987, Jacobsthal de Ordem 4"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-transcricao-katre-rajwade-1987-jacobsthal-ordem4.md",
+      "linha": 44,
+      "trecho": "S. A. Katre, A. R. Rajwade, \"Resolution of the sign ambiguity in the determination of the cyclotomic numbers of order 4 and the corresponding Jacobsthal sum\", Mathematica Scandinavica 60 (1987), 52-62."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-transcricao-katre-rajwade-1987-jacobsthal-ordem4.md",
+      "linha": 49,
+      "trecho": "referencias/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal.pdf"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-transcricao-katre-rajwade-1987-jacobsthal-ordem4.md",
+      "linha": 55,
+      "trecho": "referencias/katre_rajwade_1987_scan_pages/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_01.png"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-transcricao-katre-rajwade-1987-jacobsthal-ordem4.md",
+      "linha": 56,
+      "trecho": "referencias/katre_rajwade_1987_scan_pages/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_02.png"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-transcricao-katre-rajwade-1987-jacobsthal-ordem4.md",
+      "linha": 57,
+      "trecho": "referencias/katre_rajwade_1987_scan_pages/katre_rajwade_1987_sign_ambiguity_cyclotomic_order4_jacobsthal_page_03.png"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-transcricao-katre-rajwade-1987-jacobsthal-ordem4.md",
+      "linha": 167,
+      "trecho": "## Soma de Jacobsthal"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-transcricao-katre-rajwade-1987-jacobsthal-ordem4.md",
+      "linha": 169,
+      "trecho": "Na pagina 2, os autores definem a soma de Jacobsthal correspondente como:"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-transcricao-katre-rajwade-1987-jacobsthal-ordem4.md",
+      "linha": 177,
+      "trecho": "Eles citam o resultado classico de Jacobsthal para `q=p`, `p == 1 mod 4`, no qual o valor de `Phi_2(a;p)` depende de a ser quarta potencia, quadrado nao quarta potencia, ou nao quadrado, em termos de `s0` e `t0`."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-transcricao-katre-rajwade-1987-jacobsthal-ordem4.md",
+      "linha": 179,
+      "trecho": "## Teorema 2 - Resolucao da soma de Jacobsthal"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-transcricao-katre-rajwade-1987-jacobsthal-ordem4.md",
+      "linha": 213,
+      "trecho": "1. somas de Jacobsthal de ordem 4 sao classicas;"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-transcricao-katre-rajwade-1987-jacobsthal-ordem4.md",
+      "linha": 219,
+      "trecho": "`J=2u` deve ser tratado como identidade auxiliar beta com precedente estrutural forte em Jacobsthal/cyclotomic numbers de ordem 4."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-transcricao-katre-rajwade-1987-jacobsthal-ordem4.md",
+      "linha": 221,
+      "trecho": "Ainda falta uma derivacao formal que transforme `J` numa soma de Jacobsthal ou Jacobi normalizada e explique o fator `2`."
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/linhagens/stv/STV-transcricao-katre-rajwade-1987-jacobsthal-ordem4.md",
+      "linha": 276,
+      "trecho": "a partir de uma soma de Jacobi/Jacobsthal, ou transcrever a formula exata em literatura classica que corresponda a este caso."
+    }
+  ],
+  "total_hits": 579,
+  "controle_positivo": null,
+  "conclusao": "579 ocorrencia(s) para as consultas declaradas em 2156 arquivo(s)"
+}

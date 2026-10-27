@@ -23,3 +23,5 @@ Module._extensions[".js"] = function (modulo, arquivo) {
   if (arquivo.endsWith(alvo)) return modulo._compile(fonte ? fs.readFileSync(fonte, "utf8") : PATCHES[nome](fs.readFileSync(arquivo, "utf8")), arquivo);
   return original(modulo, arquivo);
 };
+module.exports = { nome, fonte };
+if (require.main === module) process.stderr.write("preload: use com NODE_OPTIONS=--require; ver cabecalho ");

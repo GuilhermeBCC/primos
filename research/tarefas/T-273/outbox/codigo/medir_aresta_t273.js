@@ -53,4 +53,5 @@ const saida = {
   controle_positivo_rota_longa: { tarefas: longa.length, contexto_pronto_para_reivindicada_por_tarefa_min_max: longa.length ? [Math.min(...longa.map((x) => x.contexto_pronto_para_reivindicada)), Math.max(...longa.map((x) => x.contexto_pronto_para_reivindicada))] : null },
   veredito: primeiras.length < N ? `PENDENTE: ${primeiras.length} de ${N} tarefas pela rota direta; o criterio so se decide com ${N}` : (soma(primeiras, "contexto_pronto_para_reivindicada") === 0 && soma(primeiras, "reivindicada_para_executando_acima_de_300s") === 0 ? "NAO MORRE" : "MORRE"),
 };
-process.stdout.write(`${JSON.stringify(saida, null, 2)}\n`);
+module.exports = { saida };
+if (require.main === module) process.stdout.write(`${JSON.stringify(saida, null, 2)}\n`);

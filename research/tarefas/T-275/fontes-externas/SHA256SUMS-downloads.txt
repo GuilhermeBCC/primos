@@ -1,0 +1,13 @@
+# sha256 dos downloads de T-275 (etapa 0, cientifico-T275-s1, 2026-10-27); '-' = nao baixado
+e7ede84ba0b24b9d14c58d8a846876fd9f4d021b2101d0c43926ddb7f12f104b  166213 B  long_gaps.pdf  [https://cdn.openai.com/pdf/51126fac-1b68-4128-9666-c908bcc16033/long_gaps.pdf (link do README do openai/LongGapsBetweenPrimes)]
+aa47603faab0cd832b74f539637efa47e1aad64276a7b3d5169ed62b8884d033  29317 B  long_gaps.u8.txt (pdftotext -layout -enc UTF-8)  [derivado de long_gaps.pdf]
+ebc561ab5c53dbd240e17a8fdb6fffeb648591eca85dbfc7466f563638f8c566  2487031 B  ten-proofs-oai.pdf  [https://cdn.openai.com/pdf/ten-proofs-oai.pdf (link do README do openai/ten-proofs)]
+24a595db003dfa9024b403d72641196a756dd3ec00181a21ca8d62913877e42d  915105 B  ten-proofs-oai.u8.txt (pdftotext -layout -enc UTF-8)  [derivado de ten-proofs-oai.pdf (253 paginas)]
+16ffe513e35e3ba9b6d2fcffc6ca5efed84879a9e217c993e1a0db1407f16f66  259370 B  fkm friedlander-iwaniec-sum.pdf  [https://people.math.ethz.ch/~kowalski/friedlander-iwaniec-sum.pdf (link do README do openai/PrimeGaps186)]
+c1411d030b3c2780bf8b706d296a937eac0ff48e7fac891f879506aba5a58cff  15611 B  fkm.u8.txt (pdftotext -layout -enc UTF-8)  [derivado de fkm.pdf]
+79190b2ca18cb8aca0645a7bf97c1fb48e8984af4785cf18079d9b4f74c90031  218865 B  short_gaps_numerics.pdf (copia congelada em fontes-t275/PrimeGaps186/)  [raw.githubusercontent.com/openai/PrimeGaps186/61340d0b74163003b32756bb16e91d9209a5e330/short_gaps_numerics.pdf]
+64982a694fe499e341a3fcdcf0236152da45c5460ac59b974dc5b56911af0f5f  82326 B  short_gaps_numerics.u8.txt (pdftotext -layout -enc UTF-8)  [derivado de short_gaps_numerics.pdf (23 paginas)]
+-  prime_gap_186_certificate.py (NAO baixado, NAO executado; tamanho e sha de git ls-tree nao obtidos)  [112171 B segundo a arvore da API do GitHub (git/trees/61340d0b...?recursive=1)]
+-  PrimeGaps186.lean (NAO baixado; 10312565 B)  [arvore da API do GitHub]
+-  LongGapsBetweenPrimes.lean (NAO baixado; 231710 B)  [arvore da API do GitHub]
+-  MulticolorTriangleRamsey.lean (NAO baixado; 125769 B)  [arvore da API do GitHub (94bc0feb6a9f)]

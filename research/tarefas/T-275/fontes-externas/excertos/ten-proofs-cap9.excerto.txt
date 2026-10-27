@@ -45,3 +45,30 @@ k(1/3−o(1))k ≤ Rk(3) ≤ k(1+o(1))k, Rk(3) = kΘ(k).
 In particular,
 lim Rk(3)1/k = +∞. (4)
 k→∞
+The Ramsey–Shannon correspondence [EMT71, AO95] also gives an equivalent formula-
+tion of (4). For a graph G, write
+Θ(G) = sup α G⊠m 1/m
+m≥1
+for its Shannon capacity, where α(G) is the independence number and ⊠ denotes the strong
+graph product. Given a triangle-free k-coloring of KN , let Hi be the graph of color i and set
+G = H1 ∨ · · · ∨ Hk,
+where ∨ denotes the complete join. Then α(G) = 2, and the N diagonal words form an
+independent set in G⊠k. Thus Θ(G) ≥ N 1/k. Taking N = Rk(3) − 1 and applying (4),
+230
+we obtain graphs with independence number 2 and arbitrarily large Shannon capacity. In
+particular, Shannon capacity cannot be bounded above by any function of the independence
+number.
+1.1. Proof outline. The argument adapts the random-matrix and coordinate-covering in-
+gredients of Alon, Ben-Eliezer, Shangguan, and Tamo [ABST20, Lemmas 3.4 and 4.1]. Their
+saturated-matrix argument in turn builds on work of Chakraborty, Radhakrishnan, Raghu-
+nathan, and Sasatte on zero-error list decoding [CRRS06]. We give direct proofs of the
+matrix and two-sided coordinate-covering statements without the hat-guessing terminology.
+The saturated-matrix construction is not new; its application to R(3, . . . , 3) is.
+Fix a stage parameter H. A union bound produces an H-colored s × Hm matrix, where
+m ≍ H log H and s ≍ H2 log2 H, such that among any m+1 columns some row contains every
+color. This property yields maps f, g : [H]s → [H]s, ﬁxed once for the entire construction,
+such that for every x, y ∈ [H]s there is a d ∈ [s] with
+xd = f (y) d or yd = g(x) d.
+We construct an edge-coloring recursively while maintaining the stronger invariant that, at
+stage j, each color graph is properly (j +1)-colorable. Divide the vertices into blocks indexed
+by palettes P ⊆ [jt] of size t = s⌈log H⌉. The palette P records the colors missing from its

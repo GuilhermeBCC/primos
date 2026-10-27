@@ -1,0 +1,123 @@
+{
+  "motor": "rg-harness",
+  "motor_versao": "ripgrep 14.1.1 (rev eecfd55deb)",
+  "motor_porque": "nao ha binario `rg` no PATH; o ripgrep que responde aqui e o embutido no executavel do Claude Code, despachado por ARGV0=rg. Rota FRAGIL: o caminho e versionado e some quando o harness atualizar",
+  "semantica_matcher": "ripgrep com reconferencia JavaScript apenas das linhas devolvidas; divergencia inversa nao aferida",
+  "paridade_bidirecional_aferida": false,
+  "consultas": [
+    "Paley",
+    "Schur",
+    "Jacobsthal",
+    "quadratic residue",
+    "circulant",
+    "clique",
+    "R(k, k)",
+    "R(3, 10)",
+    "Shannon"
+  ],
+  "modo": "literal",
+  "ignorar_caso": true,
+  "raizes": [
+    "research/tarefas/T-275/fontes-externas/tmp-texto/ten.u8.txt"
+  ],
+  "arquivos_declarados": [],
+  "arquivos_varridos": 1,
+  "arquivos_ilegiveis": [],
+  "linhas_divergentes": 0,
+  "lotes_do_motor": 1,
+  "hits": [
+    {
+      "termo": "Schur",
+      "arquivo": "research/tarefas/T-275/fontes-externas/tmp-texto/ten.u8.txt",
+      "linha": 11137,
+      "trecho": "a well-defined matrix of rational functions. The Schur complement identity then gives"
+    },
+    {
+      "termo": "Schur",
+      "arquivo": "research/tarefas/T-275/fontes-externas/tmp-texto/ten.u8.txt",
+      "linha": 11162,
+      "trecho": "determinant’s Schur complement compresses a potentially exponential family of coeﬀicients into"
+    },
+    {
+      "termo": "Schur",
+      "arquivo": "research/tarefas/T-275/fontes-externas/tmp-texto/ten.u8.txt",
+      "linha": 11174,
+      "trecho": "generically invertible. The Schur complement expresses every Y -coeﬀicient in the field generated"
+    },
+    {
+      "termo": "Schur",
+      "arquivo": "research/tarefas/T-275/fontes-externas/tmp-texto/ten.u8.txt",
+      "linha": 11672,
+      "trecho": "The Schur-complement calculation in §11 shows that a matching Y of k entries has tdY (det X) ≤"
+    },
+    {
+      "termo": "Shannon",
+      "arquivo": "research/tarefas/T-275/fontes-externas/tmp-texto/ten.u8.txt",
+      "linha": 17032,
+      "trecho": "kΘ(k). In particular, the Shannon capacity of graphs with independence num-"
+    },
+    {
+      "termo": "Shannon",
+      "arquivo": "research/tarefas/T-275/fontes-externas/tmp-texto/ten.u8.txt",
+      "linha": 17080,
+      "trecho": "and Shannon capacity appears implicitly in work of Erdős, McEliece, and Taylor [EMT71]"
+    },
+    {
+      "termo": "Shannon",
+      "arquivo": "research/tarefas/T-275/fontes-externas/tmp-texto/ten.u8.txt",
+      "linha": 17104,
+      "trecho": "The Ramsey–Shannon correspondence [EMT71, AO95] also gives an equivalent formula-"
+    },
+    {
+      "termo": "Shannon",
+      "arquivo": "research/tarefas/T-275/fontes-externas/tmp-texto/ten.u8.txt",
+      "linha": 17111,
+      "trecho": "for its Shannon capacity, where α(G) is the independence number and ⊠ denotes the strong"
+    },
+    {
+      "termo": "Shannon",
+      "arquivo": "research/tarefas/T-275/fontes-externas/tmp-texto/ten.u8.txt",
+      "linha": 17120,
+      "trecho": "we obtain graphs with independence number 2 and arbitrarily large Shannon capacity. In"
+    },
+    {
+      "termo": "Shannon",
+      "arquivo": "research/tarefas/T-275/fontes-externas/tmp-texto/ten.u8.txt",
+      "linha": 17121,
+      "trecho": "particular, Shannon capacity cannot be bounded above by any function of the independence"
+    },
+    {
+      "termo": "Schur",
+      "arquivo": "research/tarefas/T-275/fontes-externas/tmp-texto/ten.u8.txt",
+      "linha": 17424,
+      "trecho": "for Schur and weak Schur numbers, 2021, arXiv:2112.03175."
+    },
+    {
+      "termo": "Schur",
+      "arquivo": "research/tarefas/T-275/fontes-externas/tmp-texto/ten.u8.txt",
+      "linha": 17468,
+      "trecho": "[Exo94]   G. Exoo, A lower bound for Schur numbers and multicolor Ramsey numbers, Electron. J. Com-"
+    },
+    {
+      "termo": "Schur",
+      "arquivo": "research/tarefas/T-275/fontes-externas/tmp-texto/ten.u8.txt",
+      "linha": 17472,
+      "trecho": "[FS00]    H. Fredricksen and M. M. Sweet, Symmetric sum-free partitions and lower bounds for Schur"
+    },
+    {
+      "termo": "Schur",
+      "arquivo": "research/tarefas/T-275/fontes-externas/tmp-texto/ten.u8.txt",
+      "linha": 17494,
+      "trecho": "[Wan97]   H. Wan, Upper bounds for Ramsey numbers R(3, 3, . . . , 3) and Schur numbers, J. Graph Theory"
+    },
+    {
+      "termo": "Schur",
+      "arquivo": "research/tarefas/T-275/fontes-externas/tmp-texto/ten.u8.txt",
+      "linha": 17500,
+      "trecho": "[XXC02]   X.-D. Xu, Z. Xie, and Z. Chen, Upper bounds for Ramsey numbers Rn(3) and Schur numbers,"
+    }
+  ],
+  "total_hits": 15,
+  "controle_positivo": null,
+  "conclusao": "15 ocorrencia(s) para as consultas declaradas em 1 arquivo(s)"
+}

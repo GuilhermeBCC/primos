@@ -23,12 +23,18 @@ const sha256 = (v) => crypto.createHash("sha256").update(v).digest("hex");
 
 const { PATCHES } = require("./variantes_t273.js");
 
+// A base e o tarefas.js do commit anterior a T-273 (605408ea), e nao o arquivo vivo: depois da entrega o vivo ja contem a aresta A.
+function fonteBase() {
+  const r = spawnSync("git", ["show", "605408ea:research/ferramentas/tarefas.js"], { cwd: RAIZ, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
+  if (r.status !== 0) throw new Error(`git show falhou: ${r.stderr}`);
+  return r.stdout;
+}
 function construir(nome, base) {
   const dest = path.join(base, nome);
   fs.cpSync(path.join(RAIZ, "research", "ferramentas"), path.join(dest, "research", "ferramentas"), { recursive: true, filter: (p) => !p.includes(`${path.sep}painel${path.sep}`) });
   fs.cpSync(path.join(RAIZ, "lib"), path.join(dest, "lib"), { recursive: true });
   const alvo = path.join(dest, "research", "ferramentas", "tarefas.js");
-  fs.writeFileSync(alvo, PATCHES[nome](fs.readFileSync(path.join(RAIZ, "research", "ferramentas", "tarefas.js"), "utf8")));
+  fs.writeFileSync(alvo, PATCHES[nome](fonteBase()));
   return { nome, dir: dest, tarefas: require(alvo), lease: require(path.join(dest, "research", "ferramentas", "lease.js")), arquivo: alvo };
 }
 
@@ -187,7 +193,8 @@ function corpoFuncao(src, nome) {
   return src.slice(i, j + 3);
 }
 function m4(V, baseArquivo, base) {
-  const orig = path.join(RAIZ, "research", "ferramentas", "tarefas.js");
+  const orig = path.join(base, "tarefas.base.js");
+  if (!fs.existsSync(orig)) fs.writeFileSync(orig, fonteBase());
   const r = spawnSync("git", ["diff", "--no-index", "--numstat", orig, V.arquivo], { encoding: "utf8" });
   const [add, rem] = (r.stdout.trim().split(/\s+/) || []).slice(0, 2).map(Number);
   const tmp = (n, s) => { const f = path.join(base, n); fs.writeFileSync(f, s); return f; };
@@ -251,4 +258,5 @@ async function main() {
   process.stdout.write(texto + "\n");
   fs.rmSync(base, { recursive: true, force: true });
 }
-main().catch((e) => { process.stderr.write(`${e.stack || e}\n`); process.exitCode = 1; });
+module.exports = { construir, m1, m2, m3, m4, prevalencia, main };
+if (require.main === module) main().catch((e) => { process.stderr.write(`${e.stack || e}\n`); process.exitCode = 1; });

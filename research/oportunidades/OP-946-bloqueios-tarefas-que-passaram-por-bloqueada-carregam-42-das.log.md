@@ -18,3 +18,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-10-26 | sistema | T-272 (revisao critica, critico-T272-s1) | criacao | achado em T-272 (revisao critica, critico-T272-s1): Bloqueios: tarefas que passaram por bloqueada carregam 42% das transicoes e 44% das rodadas (T-272) | 00f3b3a27854 |
 | 2 | 2026-10-26 | revisor-critico | T-272 | extensao | corpo preenchido pelo revisor-critico critico-T272-s1: rodadas e horas em bloqueada medidas por mim (953 de 2161 rodadas nas tarefas com bloqueio; 246 rodadas tocam bloqueada), estratificacao por era, criterio de morte | 41e6868bcab4 |
+| 3 | 2026-10-27 | revisor-critico | T-272 | correcao | numeros de rodadas/horas marcados nao-verificado: scripts do scratchpad nao versionados (sha256 no corpo), por AGENTS 2.4 | aa0796da59f3 |

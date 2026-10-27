@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-272
 ator: critico-T272-s1
 severidade: maior
-estado: aberta
+estado: resolvida
 origem: revisao critica avulsa
 criado_em: 2026-10-26T21:42:17-03:00
-atualizado_em: 2026-10-26T21:42:17-03:00
+atualizado_em: 2026-10-27T18:32:33-03:00
 ---
 
 # RC-T-272 — T-272: veredito B e ganho de A medidos em transicoes; em rodadas B cai a 7-15 e A e teto
@@ -25,6 +25,9 @@ Prometido (tarefa.md T-272, pré-registro sha256 LF `5362856b…5cbd` / `20f61df
 A lacuna não está na reprodução; está na unidade. O pré-registro fixou `limiar = ceil(0,005 × 3430) = 18 transições` e o próprio resultado.md §3.5 admite que "1 transição = 1 ordem de despertar" é falso em B. Ela também superestima A e subestima o peso do bloqueio.
 
 ## Achados
+
+**[não-verificado: script fora do repositório]** Números de rodadas e de horas deste documento (2161/1728 rodadas; B 15/7/6 de 195; A 42 de 2161 e 6 de 81; 953/2161 e 246; horas 30 812, 47,66% e 26,89%; 38,8% sem as cinco tarefas) vêm de `rounds.js` (sha256 `64b51730151a5fbb66766f571cd28ea358be44655a18a0c97d07452fe8212ef1`), `hrs.js` (`772f30653b9ab27d78bbc5d440c9492b2c1819097e90df71e376e637cd300020`) e `elig.js` (`7643216306ce37ae89411a83b4fb6bb94cea17f14d0f836eb0c17f8f7da96cf4`), em `C:UsersguilhAppDataLocalTempc272`, não versionados: nem `FONTES-E-ESCRITA.md` nem o schema de revisões admitem anexo de código a parecer. Por AGENTS.md §2.4 não sustentam nada até alguém versionar o script; o que sustenta os vereditos sem eles é o que o cientista publicou (A 42 teto; B 195 transições, 169 em ≤300 s) e a leitura de `tarefas.js`. Divergência 44 × 42: `rounds.js` conta as devoluções com `crit_fechou_sem_bloq=true` (44) e não filtra `repasse=true`; `elig.js` filtra os dois e dá 42 (o valor usado aqui e igual a `A.elegiveis` de `medicao_t272.json`; as 2 a mais têm fechamento do crítico sem bloqueante mas sem sinal de repasse).
+
 
 1. **maior** — **B está "SUSTENTA COM GUARDA" por ganho medido em transições (195) que, em rodadas de agente, vira 7 a 15.** Rodada = corrida de eventos consecutivos do mesmo ator (linhagem sem `-sK`) com intervalo ≤ G entre eles. G = 300 s: 3430 transições = 2161 rodadas (1,59 transição por rodada); G = 900 s: 1728 rodadas. Dos 195 pares `contexto_pronto → reivindicada` do mesmo ator depois de 25/ago, o `reivindicada` fica numa rodada **separada** da de `executando` em 15 (G = 300), 7 (G = 900) e 6 (G = 3600); só nesses o passo de claim custa uma invocação. Limiar equivalente (0,5%): 11 rodadas (G = 300) ou 9 (G = 900). B atinge o limiar com G = 300 e **não** com G = 900. O que resta de B é de outra natureza: o defeito OP-935/OP-937 (lease de 5 min vencida; 56 de 294 depois de 25/ago, 1 de 31 desde 14/out; T-262#6 é o único bloqueio por TTL, leitura do próprio cientista) e o pré-registro que só pode ser escrito depois de `executando` (vivido em T-272). Isso justifica a tarefa como **correção de defeito**, não como simplificação medida. Menor conserto: reescrever o veredito de B para "sustenta como correção de OP-935/OP-937; ganho de simplificação 7 a 15 rodadas, no limiar ou abaixo conforme G"; T-273 (criada com o critério de morte do cientista) segue válida.
 2. **maior** — **Explicação rival de B não excluída: elevar `CLAIM_TTL_MS` (5 min, `tarefas.js:30`) ou permitir renovar a lease de reivindicação antes de `executando`.** Resolve OP-935/OP-937 sem tocar `exigirSeparacao` nem migrar as três guardas (`montou !== ator`, `julgadoresDaEntrega`, lease única). A aresta nova também **não remove** a lease de 5 min: `devolvida → reivindicada` (conserto) continua usando-a (`tarefas.js:1324`, 1468), então o defeito persiste nesse caminho. Menor conserto: T-273 deve comparar a aresta com a alternativa de TTL/renovação antes de implementar. Não bloqueia: o cientista rotula o que é leitura.

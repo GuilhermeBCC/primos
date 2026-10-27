@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-273
-estado_operacional: em_conformidade
+estado_operacional: concluida
 papel: agente-cientifico
 classe: plataforma
 prioridade: 3
 criterio_de_morte: morre se, num teste automatizado da aresta nova, qualquer um destes quatro casos for ACEITO quando hoje o ramo reivindicada o recusa (ator diferente do que assinou contexto_pronto; ator que abriu/fechou o merito, devolveu ou bloqueou pelo rito; lease viva de outro dono; segunda chamada concorrente sobre a mesma tarefa), ou se, medida por medir_fluxo_t272.js sobre as 20 primeiras tarefas que passarem pela aresta, a contagem de transicoes contexto_pronto -> reivindicada por tarefa nao cair de 1 para 0 nessas tarefas, ou se reivindicada -> executando acima de 5 min continuar a aparecer nelas
 criado_em: 2026-10-27T00:40:47.795Z
-atualizado_em: 2026-10-27T22:16:45.517Z
+atualizado_em: 2026-10-27T22:25:52.253Z
 ---
 
 # T-273 — Aresta contexto_pronto para executando no mesmo ator que montou, com a lease de execucao no mesmo ato

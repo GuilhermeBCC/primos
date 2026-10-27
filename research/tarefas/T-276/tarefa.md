@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-276
-estado_operacional: resultado_entregue
+estado_operacional: em_revisao
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 5
 criterio_de_morte: morre se, lido o corpo da 378 (Teorema 1.1, corolarios e secao de consequencias), nao houver nenhuma consequencia para o problema do clique maximo alem do que ja decorre de 'ETH falsa' em geral, e nenhuma linha do projeto ligada ao Objetivo 7 mudar de leitura
 criado_em: 2026-10-27T21:56:01.856Z
-atualizado_em: 2026-10-27T22:19:43.209Z
+atualizado_em: 2026-10-27T22:26:34.137Z
 ---
 
 # T-276 — Mapear a familia 378 do openai/math (ETH falsa) contra o Objetivo 7 (algoritmo polinomial para clique maximo)

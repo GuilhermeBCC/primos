@@ -1,0 +1,30 @@
+PRE-REGISTRO T-273 — criterio de escolha entre as opcoes que eliminam OP-935/OP-937
+escrito por cientifico-T273-s1 em 2026-10-27, ANTES de qualquer comparacao (nenhuma variante foi construida nem medida quando este arquivo foi hasheado).
+
+DEFEITO (OP-935/OP-937, RC-T-272 achado 2): a claim lease de 5 min (CLAIM_TTL_MS) vence entre `reivindicada` e `executando`; o executor perde a entrada em `executando` (CLAIM_LEASE_REQUIRED).
+
+OPCOES
+  BASE  tarefas.js como esta (controle).
+  R1a   CLAIM_TTL_MS = 30 min.
+  R1b   CLAIM_TTL_MS = EXECUCAO_CLAIM_TTL_MS (4 h).
+  R2    nova aresta reivindicada -> reivindicada, mesmo ator e mesmo token com lease viva, que renova a claim por CLAIM_TTL_MS (renovacao ANTES de executando).
+  A     aresta contexto_pronto -> executando (a da tarefa): ator = signatario de contexto_pronto e nao julgador; adquire a lease no mesmo ato com EXECUCAO_CLAIM_TTL_MS. devolvida -> reivindicada fica como esta.
+
+CAMINHOS: P1 = contexto_pronto -> (reivindicada ->) executando.  P2 = devolvida -> reivindicada -> executando.
+AGENTE: "passivo" = nao executa nenhuma chamada no intervalo (e o regime observado: OP-937, T-262#6, o pre-registro e escrito dentro de um unico passo). "renovador ideal" = renova a cada 4 min; reportado a parte, NAO entra na decisao (limite superior que exige acao que o defeito mostra que nao ocorre).
+
+MEDIDAS (harness comparar_opcoes_t273.js; relogio falseado por Date.now):
+  M1 cobertura: pares (caminho, gap) em que o agente passivo chega a `executando`; gaps (min entre a aquisicao da claim e a chamada de executando) = {4, 6, 31, 61, 200}; 10 pares por opcao. Em A, P1 nao tem lease antes de executando.
+  M2 teto de exclusao sem progresso: maior tempo que um dono pode manter a tarefa em `reivindicada` excluindo outros atores sem entrar em `executando`, lido de lease criada_em/expira_em da variante; se renovacoes encadeiam sem limite, = infinito.
+  M3 bateria de acesso: casos de recusa aplicaveis a porta de entrada em `executando` da opcao: (1) ator diferente do signatario de contexto_pronto; (2) julgador da tarefa (devolveu); (3) lease viva de outro dono; (4) duas chamadas concorrentes sobre a mesma tarefa: exatamente uma passa; (5) sem --ator; (6) saltar montando_contexto; (7) entrar em executando de tarefa em contexto_pendente. Pontuacao = recusas corretas / casos aplicaveis.
+  M4 diff: linhas adicionadas + removidas em tarefas.js contra BASE (git diff --no-index --numstat), e linhas REMOVIDAS ou alteradas dentro de exigirSeparacao e da chamada acquireLease.
+  M5 suite: operacao.test.js (BASE = 198 pass) na vencedora.
+  Descritivo, fora da decisao: prevalencia observada de claims sem progresso (transicoes para reivindicada cujo evento seguinte nao e executando, ou nao existe) e custo esperado = prevalencia x (teto - 5 min).
+
+REGRA DE DECISAO (ordem fixa)
+  E0 eliminatorias, qualquer falha descarta a opcao: M3 = 100%; M4 sem linha removida/alterada em exigirSeparacao nem na chamada acquireLease; M2 finito e <= EXECUCAO_CLAIM_TTL_MS (4 h = o teto de exclusao que o sistema ja concede a quem esta em `executando`).
+  E1 "elimina o defeito" = M1 10/10. Se ao menos uma sobrevivente elimina: vence a de MENOR M4 (linhas adicionadas+removidas); empate: menor M2.
+  E2 se nenhuma elimina: vence a de maior M1; empate: menor M2; empate: menor M4.
+  E3 se a vencedora tiver P1 < 5/5, nada se implementa; T-273 morre por criterio.
+  E4 vencedora e implementada; M5 deve passar, senao ela e desfeita e a proxima na ordem e tentada.
+  Rotulos: a escolha de 4 h como teto, dos gaps e do agente passivo sao escolhas minhas, declaradas aqui; nao foram ajustadas depois de ver dado.

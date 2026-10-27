@@ -15,23 +15,23 @@ atualizado_em: 2026-10-27
 
 ## Oportunidade
 
-<!-- uma frase falseável -->
+`RES-T-273` secao 3 (E4) atribui a rejeicao de R1b a `operacao.test.js:230` e a OP-426/OP-446, mas o teste afirma o mecanismo (a renovacao em `executando` soma mais de 4 h menos 10 min a claim) e OP-426/OP-446 pedem janela longa para executar, que R1b daria; o fundamento que sustenta a rejeicao e `DESPERTAR.md` secao 5 mais o risco de retencao.
 
 ## Por que vale
 
-<!-- ganho concreto, e o que se perde ao não fazer -->
+RC-T-273 achado 2 (menor). A conclusao A > R1b se mantem, mas a fonte citada nao sustenta a premissa de intencao: quem reabrir a escolha (T-277 compara com os mesmos pares) herdaria o fundamento errado.
 
 ## Custo estimado
 
-<!-- ordem de grandeza, e o que a torna cara -->
+Uma nota datada na tarefa que reabrir a escolha; nenhum codigo. Tipo `registro`: nao reabre a decisao.
 
 ## Critério de morte
 
-<!-- obrigatório: a medição que faria a tarefa derivada falhar -->
+Morre se T-277 refizer a comparacao de R1b por `DESPERTAR.md` secao 5 e a conclusao mudar; ai vira correcao do resultado, nao registro.
 
 ## Busca de duplicata
 
-<!-- o que foi buscado, e o que foi encontrado -->
+`node research/ferramentas/busca-literal.js buscar --termo R1b --termo 'operacao.test.js:230' --em research/oportunidades` (ripgrep embutido; 1913 arquivos): os hits sao so da propria OP-951 e do seu historico. Sem duplicata.
 
 ## Decisão
 

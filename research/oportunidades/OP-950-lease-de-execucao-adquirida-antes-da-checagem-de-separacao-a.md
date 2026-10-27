@@ -16,23 +16,23 @@ atualizado_em: 2026-10-27
 
 ## Oportunidade
 
-<!-- uma frase falseável -->
+Em `transitionTask`, a lease (de claim e de execucao) e adquirida antes de `exigirSeparacao`: um ator que nao e o signatario de `contexto_pronto` segura a lease por instantes antes da recusa `SEPARACAO_VIOLADA`, e o signatario legitimo recebe `LOCK_BUSY` nessa janela.
 
 ## Por que vale
 
-<!-- ganho concreto, e o que se perde ao não fazer -->
+RC-T-273 achado 3: o `catch` solta a lease, entao nao ha brecha de separacao, mas ha negacao de servico transitoria, pre-existente (vale para `reivindicada`). Ator nao e autenticado em nenhum ramo; um intruso que repete a chamada amplia a janela.
 
 ## Custo estimado
 
-<!-- ordem de grandeza, e o que a torna cara -->
+Mover `exigirSeparacao` antes de `acquireLease` nos dois ramos (poucas linhas) mais um teste. O custo real e provar que checar sem a lease nao abre corrida entre a leitura dos eventos e a escrita: a ordem atual pode existir por isso. Arquivo nivel 3.
 
 ## Critério de morte
 
-<!-- obrigatório: a medição que faria a tarefa derivada falhar -->
+Morre se, com a checagem antes da aquisicao, o caso concorrente de `research/testes/aresta-contexto-pronto-executando.test.js` aceitar mais de uma transicao ou gravar mais de um evento `executando`, ou se se medir que a janela e inalcancavel (aquisicao com `waitMs: 0` e liberacao no mesmo tick).
 
 ## Busca de duplicata
 
-<!-- o que foi buscado, e o que foi encontrado -->
+`node research/ferramentas/busca-literal.js buscar --termo 'antes de exigirSeparacao' --termo 'lease residual' --em research/oportunidades --em research/revisoes` (ripgrep embutido; 2610 arquivos): 2 hits, um em log de OP-460 e outro em RC-T-273, nenhum sobre esta janela. Sem duplicata. Controle: `LOCK_BUSY` reencontrado em RC-T-273.
 
 ## Decisão
 

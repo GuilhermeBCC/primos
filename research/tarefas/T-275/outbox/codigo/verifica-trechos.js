@@ -52,6 +52,7 @@ const NEG = [
   ["fontes-t275/PrimeGaps186/README.md", "unconditional"],
   [E + "ten-proofs-cap9.excerto.txt", "Paley"],
 ];
+function main() {
 let ok = 0, falha = 0;
 for (const [f, s] of T) {
   const p = path.join(B, f);
@@ -64,3 +65,6 @@ for (const [f, s] of NEG) {
   console.log(r ? "CONTROLE-NEG ACHADO (esperado: ausente)" : "controle-neg ausente (ok)", f, "|", s); if (r) negAchados++;
 }
 console.log(`trechos: ${T.length}, achados ${ok}, ausentes ${falha}; controles negativos achados ${negAchados}/${NEG.length}`);
+}
+module.exports = { T, NEG, main };
+if (require.main === module) main();

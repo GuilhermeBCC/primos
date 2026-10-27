@@ -1,0 +1,209 @@
+{
+  "motor": "rg-harness",
+  "motor_versao": "ripgrep 14.1.1 (rev eecfd55deb)",
+  "motor_porque": "nao ha binario `rg` no PATH; o ripgrep que responde aqui e o embutido no executavel do Claude Code, despachado por ARGV0=rg. Rota FRAGIL: o caminho e versionado e some quando o harness atualizar",
+  "semantica_matcher": "ripgrep com reconferencia JavaScript apenas das linhas devolvidas; divergencia inversa nao aferida",
+  "paridade_bidirecional_aferida": false,
+  "consultas": [
+    "gap",
+    "Jacobsthal",
+    "Ramsey",
+    "Paley",
+    "Westzynthius|Rankin|Konyagin"
+  ],
+  "modo": "regex",
+  "ignorar_caso": true,
+  "raizes": [
+    "research/tarefas/T-275/bundle/arquivos/fontes-legadas/brain/REGISTRY.md"
+  ],
+  "arquivos_declarados": [],
+  "arquivos_varridos": 1,
+  "arquivos_ilegiveis": [],
+  "linhas_divergentes": 0,
+  "lotes_do_motor": 1,
+  "hits": [
+    {
+      "termo": "Paley",
+      "arquivo": "research/tarefas/T-275/bundle/arquivos/fontes-legadas/brain/REGISTRY.md",
+      "linha": 30,
+      "trecho": "- **Próximos passos**: derivar c₆ (superfícies abelianas?); compilar paper unificado Paley-Clique-Ramsey; ~~provar bound formal ω(P_p) = O(log p)~~ ⚠️ **enunciado falso por citação** (Graham–Ringrose via ω ≥ n(p)) — ver `OP-105`/`OP-106` e `research/evidencias/externas/MED-C081-omega-exato-ate-1493.md`. O alvo vivo é ω(P_p) = O(polylog p)"
+    },
+    {
+      "termo": "Ramsey",
+      "arquivo": "research/tarefas/T-275/bundle/arquivos/fontes-legadas/brain/REGISTRY.md",
+      "linha": 30,
+      "trecho": "- **Próximos passos**: derivar c₆ (superfícies abelianas?); compilar paper unificado Paley-Clique-Ramsey; ~~provar bound formal ω(P_p) = O(log p)~~ ⚠️ **enunciado falso por citação** (Graham–Ringrose via ω ≥ n(p)) — ver `OP-105`/`OP-106` e `research/evidencias/externas/MED-C081-omega-exato-ate-1493.md`. O alvo vivo é ω(P_p) = O(polylog p)"
+    },
+    {
+      "termo": "Paley",
+      "arquivo": "research/tarefas/T-275/bundle/arquivos/fontes-legadas/brain/REGISTRY.md",
+      "linha": 31,
+      "trecho": "- **Artefatos**: `pesquisas/complexidade_np_bacias_crt/`, `labs/ramsey_paley_clique/`"
+    },
+    {
+      "termo": "Ramsey",
+      "arquivo": "research/tarefas/T-275/bundle/arquivos/fontes-legadas/brain/REGISTRY.md",
+      "linha": 31,
+      "trecho": "- **Artefatos**: `pesquisas/complexidade_np_bacias_crt/`, `labs/ramsey_paley_clique/`"
+    },
+    {
+      "termo": "Paley",
+      "arquivo": "research/tarefas/T-275/bundle/arquivos/fontes-legadas/brain/REGISTRY.md",
+      "linha": 33,
+      "trecho": "### F-09: Álgebra Aritmética de Cliques em Grafos de Paley (Ramsey)"
+    },
+    {
+      "termo": "Ramsey",
+      "arquivo": "research/tarefas/T-275/bundle/arquivos/fontes-legadas/brain/REGISTRY.md",
+      "linha": 33,
+      "trecho": "### F-09: Álgebra Aritmética de Cliques em Grafos de Paley (Ramsey)"
+    },
+    {
+      "termo": "Paley",
+      "arquivo": "research/tarefas/T-275/bundle/arquivos/fontes-legadas/brain/REGISTRY.md",
+      "linha": 37,
+      "trecho": "- **Próximos passos**: derivar c₆ via formas modulares peso 3; compilar preprint unificado Paley-Clique-Ramsey + FWL; investigar se pipeline c_k→Ramsey melhora bounds; prova formal da completude 𝒫₂ para n≤ 8"
+    },
+    {
+      "termo": "Ramsey",
+      "arquivo": "research/tarefas/T-275/bundle/arquivos/fontes-legadas/brain/REGISTRY.md",
+      "linha": 37,
+      "trecho": "- **Próximos passos**: derivar c₆ via formas modulares peso 3; compilar preprint unificado Paley-Clique-Ramsey + FWL; investigar se pipeline c_k→Ramsey melhora bounds; prova formal da completude 𝒫₂ para n≤ 8"
+    },
+    {
+      "termo": "Paley",
+      "arquivo": "research/tarefas/T-275/bundle/arquivos/fontes-legadas/brain/REGISTRY.md",
+      "linha": 38,
+      "trecho": "- **Artefatos**: `labs_archive/ramsey_paley_clique/`, `labs_archive/ramsey_isomorfismo_5v/`, `propostas_arquivadas/P-011_isomorfismo_fractal_wl_hash_perfeito/`, `propostas_arquivadas/P-013_hierarquia_algebrica_completude_Pk/`"
+    },
+    {
+      "termo": "Ramsey",
+      "arquivo": "research/tarefas/T-275/bundle/arquivos/fontes-legadas/brain/REGISTRY.md",
+      "linha": 38,
+      "trecho": "- **Artefatos**: `labs_archive/ramsey_paley_clique/`, `labs_archive/ramsey_isomorfismo_5v/`, `propostas_arquivadas/P-011_isomorfismo_fractal_wl_hash_perfeito/`, `propostas_arquivadas/P-013_hierarquia_algebrica_completude_Pk/`"
+    },
+    {
+      "termo": "gap",
+      "arquivo": "research/tarefas/T-275/bundle/arquivos/fontes-legadas/brain/REGISTRY.md",
+      "linha": 41,
+      "trecho": "- **Status**: 🔒 **RESOLVIDA POR TEOREMA (2026-07-20)** — o gap formal **não** é contingente: C-109 (no-go de Parseval) prova que a rota de variância sobre resíduos **contém** RH ∧ GRH. A ponte entrega equidistribuição entre spokes (sabor GRH) e nunca toca $\\Delta(x)$"
+    },
+    {
+      "termo": "gap",
+      "arquivo": "research/tarefas/T-275/bundle/arquivos/fontes-legadas/brain/REGISTRY.md",
+      "linha": 54,
+      "trecho": "### F-06: Primos Gaps / Bacias Compostas"
+    },
+    {
+      "termo": "gap",
+      "arquivo": "research/tarefas/T-275/bundle/arquivos/fontes-legadas/brain/REGISTRY.md",
+      "linha": 58,
+      "trecho": "- **Artefatos**: `pesquisas/primos_gaps/`"
+    },
+    {
+      "termo": "gap",
+      "arquivo": "research/tarefas/T-275/bundle/arquivos/fontes-legadas/brain/REGISTRY.md",
+      "linha": 91,
+      "trecho": "| C-003 | Cadeia CRT→Gaussiano→Exp→C_k~k·log(k) | ✅ | R_k=1.9958 (gap 0.4% em k=8) | 14/mai |"
+    },
+    {
+      "termo": "Paley",
+      "arquivo": "research/tarefas/T-275/bundle/arquivos/fontes-legadas/brain/REGISTRY.md",
+      "linha": 108,
+      "trecho": "| C-106 | Assinatura CM de Hecke/Eisenstein para y²=x³+7 (secp256k1, d=−3, Z[ω]): p≡2 mod 3 ⟹ a_p=0; p≡1 mod 3 (split) ⟹ 4p−a_p²=3b², com a_p=−2Re(π̄·χ₆(4D)) e primário π≡2 mod 3. Má redução: {2,3,7} | ✅ | Contagem direta p≤3000: inertes **221/221**, split **206/206**, 0 violações (verif. independente). Teorema clássico (Deuring; Ireland–Rosen cap.18) — reivindicação é só a **verificação computacional** p/ secp256k1. *ID reatribuído: proposta pedia C-075 (ocupado por c₅ Paley)* | 16/jul |"
+    },
+    {
+      "termo": "Jacobsthal",
+      "arquivo": "research/tarefas/T-275/bundle/arquivos/fontes-legadas/brain/REGISTRY.md",
+      "linha": 116,
+      "trecho": "| C-020 | Transição NP×CM: Lei Ressonador governa SAT→UNSAT | ✅ | `brain/codigo/pesquisas/primos_curva_eliptica/codigo/np_cm_transition.cpp` — comando no cabeçalho do próprio fonte (`g++ -O3 -march=native -std=c++17 -o npcm np_cm_transition.cpp -lm`); saída em `brain/pesquisas/primos_curva_eliptica/resultados/resultados_np_cm_transition_2026-05-15.md`: 664.579 primos até 10⁷ (332K split, 332K inert), 21 primos ressonantes e 23 não-ressonantes com q ≤ 199, 15s de execução. As \"3 frentes unificadas\" que esta célula abreviava são as declaradas no cabeçalho do fonte: Frente C (K_crit ≈ 0.43·π(B)² no Jacobsthal boundary, SAT→UNSAT) e Frente B (q | N_p com excesso ⟺ (-3/q) = +1). Localizado por `research/entregas/T-009-c-020.md` (11/ago) e medido em disco por `RC-T-032` (13/ago); nomeado aqui em 21/ago para fechar o achado 1 de `RC-C-020`. **O achado 3 de `RC-C-020` continua de pé e não é fechado por esta célula:** o verbo \"governa\" afirma causalidade que evidência de correlação não autoriza | 15/mai |"
+    },
+    {
+      "termo": "Paley",
+      "arquivo": "research/tarefas/T-275/bundle/arquivos/fontes-legadas/brain/REGISTRY.md",
+      "linha": 117,
+      "trecho": "| C-021 | Isomorfismo Crivo-Primos ↔ Crivo-Cliques: mesmo problema, curvatura k(k-1)/((k-2)(k-3)) | ✅ | 4 pilares (espectral, roda, curvatura, Ihara PNT), 8 Paley Ramanujan | 19/mai |"
+    },
+    {
+      "termo": "Paley",
+      "arquivo": "research/tarefas/T-275/bundle/arquivos/fontes-legadas/brain/REGISTRY.md",
+      "linha": 119,
+      "trecho": "### Fronteira F-09: Álgebra Aritmética de Cliques (Paley-Ramsey)"
+    },
+    {
+      "termo": "Ramsey",
+      "arquivo": "research/tarefas/T-275/bundle/arquivos/fontes-legadas/brain/REGISTRY.md",
+      "linha": 119,
+      "trecho": "### Fronteira F-09: Álgebra Aritmética de Cliques (Paley-Ramsey)"
+    },
+    {
+      "termo": "Paley",
+      "arquivo": "research/tarefas/T-275/bundle/arquivos/fontes-legadas/brain/REGISTRY.md",
+      "linha": 127,
+      "trecho": "| C-078 | 7 padrões universais na transição Paley→K_m: P1(1 swap quebra ω)..P7(ω₀∝ln(p)) | ✅ | `pattern_search.js`, 5 primos (P₁₃..P₄₁) | 22/mai |"
+    },
+    {
+      "termo": "Paley",
+      "arquivo": "research/tarefas/T-275/bundle/arquivos/fontes-legadas/brain/REGISTRY.md",
+      "linha": 130,
+      "trecho": "| C-081 | Conjectura polilogarítmica empírica: ω₀/ln(p) ≈ 1.17 para 95 primos (p≤1201) | ✅ | `complexity_analysis.js`, consistente com ω=O(log p). ⚠️ **NÚMERO NÃO REGENERA — retratação pendente de rito por `OP-105`.** O script citado usa 8 primos e mede tempo de swap, não a razão. O 1.17 vem da tabela P7 de `pattern_search.js` (evidência de C-078), que **executada** imprime ω₀/ln(p) para **5** primos (13,17,29,37,41): a linha de p=13 vale **1.170** e a média das 5 vale **1.1741** — as duas leituras caem na mesma tabela de 5 primos, reescrita aqui como se fosse de 95. Medição exata sobre a amostra declarada: média **1.5512**, faixa [1.0589; 1.9263], deriva **1.4123 → 1.6872** entre as metades (corte em p=569, a fronteira da verificação exata de C-076), e **ω(P₁₂₀₁)=13** (não ~8.3). O rótulo *consistente com ω=O(log p)* é **falso por citação**: ω(P_p) ≥ n(p) (segmento inicial é clique, 0 violações em 116 primos) e Graham–Ringrose (1990) dá n(p)=Ω(log p·log log log p) para infinitos p ⟹ ω/log p ilimitado. Essa cota é o **estado da arte publicado** para cliques de Paley, não achado do projeto. Sobrevive intacta a conjectura ω = O(polylog p). Fonte: `research/evidencias/externas/MED-C081-omega-exato-ate-1493.md`; regenerável em 2.2s por `research/evidencias/omega-paley-exato.c` | 24/mai |"
+    },
+    {
+      "termo": "gap",
+      "arquivo": "research/tarefas/T-275/bundle/arquivos/fontes-legadas/brain/REGISTRY.md",
+      "linha": 146,
+      "trecho": "### Fronteira F-04: Ponte Mat ↔ CS (Gap de Circularidade)"
+    },
+    {
+      "termo": "gap",
+      "arquivo": "research/tarefas/T-275/bundle/arquivos/fontes-legadas/brain/REGISTRY.md",
+      "linha": 156,
+      "trecho": "| C-110 | **CUN Forte é FALSA** (resultado negativo): a hipótese $\\hat V(k,x)\\le(k\\ln k)^2/\\varphi(q)$ — necessária para o expoente $1/2$ exato via CUN — é refutada numericamente, com o gap **crescendo** em $k$ | ✅ | Red team do próprio autor (P-014 §3): $k$=5: 1546 vs 64.8 (24×); $k$=6: 30300 vs 115.6 (262×); $k$=7: 722013 vs 185.5 (**3892×**). Refutação limpa (ordens de magnitude, não marginal). Consequência: a rota CUN simples **não** alcança $1/2$ | 20/jul |"
+    },
+    {
+      "termo": "gap",
+      "arquivo": "research/tarefas/T-275/bundle/arquivos/fontes-legadas/brain/REGISTRY.md",
+      "linha": 171,
+      "trecho": "### Fronteira F-06: Primos Gaps"
+    },
+    {
+      "termo": "gap",
+      "arquivo": "research/tarefas/T-275/bundle/arquivos/fontes-legadas/brain/REGISTRY.md",
+      "linha": 176,
+      "trecho": "| C-051 | Σ²(L) linear (não log) → não-GUE | ✅ | Refuta GUE para gaps | mai |"
+    },
+    {
+      "termo": "gap",
+      "arquivo": "research/tarefas/T-275/bundle/arquivos/fontes-legadas/brain/REGISTRY.md",
+      "linha": 213,
+      "trecho": "| C-105 | Limite analítico do gap espectral: Δ_N/N → C_spec − P_{2,3} = **0.60902335** (≠ 6/π²=0.6079271), resolvendo a \"conjectura de tamanho finito\" | ✅ | Verif. independente. **Correção P-005:** valor era 0.60902864 (P_{2,3} truncado) → recomputado em alta precisão | 16/jul |"
+    },
+    {
+      "termo": "gap",
+      "arquivo": "research/tarefas/T-275/bundle/arquivos/fontes-legadas/brain/REGISTRY.md",
+      "linha": 227,
+      "trecho": "| R-07 | \"Gaps seguem GUE\" | mai | Σ²(L) linear, não log → Poisson × S₂ | C-051 |"
+    },
+    {
+      "termo": "Paley",
+      "arquivo": "research/tarefas/T-275/bundle/arquivos/fontes-legadas/brain/REGISTRY.md",
+      "linha": 244,
+      "trecho": "| 2 | **Paper Paley-Clique-Ramsey (c₂→c₅ + isomorfismo + algoritmo O(p^1.88))** | **F-09** | **~3–4 sessões** | **Não** |"
+    },
+    {
+      "termo": "Ramsey",
+      "arquivo": "research/tarefas/T-275/bundle/arquivos/fontes-legadas/brain/REGISTRY.md",
+      "linha": 244,
+      "trecho": "| 2 | **Paper Paley-Clique-Ramsey (c₂→c₅ + isomorfismo + algoritmo O(p^1.88))** | **F-09** | **~3–4 sessões** | **Não** |"
+    },
+    {
+      "termo": "Paley",
+      "arquivo": "research/tarefas/T-275/bundle/arquivos/fontes-legadas/brain/REGISTRY.md",
+      "linha": 275,
+      "trecho": "| Fórmulas fechadas c_k Paley | **c₂, c₃, c₄, c₅** (c₆ aberta, excesso R3) |"
+    }
+  ],
+  "total_hits": 30,
+  "controle_positivo": null,
+  "conclusao": "30 ocorrencia(s) para as consultas declaradas em 1 arquivo(s)"
+}

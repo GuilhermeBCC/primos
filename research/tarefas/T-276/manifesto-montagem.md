@@ -20,6 +20,8 @@ outbox_opcional: [codigo/*.cpp, codigo/*.js, codigo/*.py, codigo/*.sh, propostas
 
 Origem: o dono registrou o Objetivo 7 em 2026-10-27 (research/objetivos/OBJETIVOS.md, entrada 3 do .log.md) e pediu o mapeamento do resultado ETH falsa. T-270 ja congelou fontes-t270/openai-math (excerto da 378, LICENSE Apache-2.0) e concluiu que nenhuma passagem das raizes canonicas varridas depende de ETH; esta tarefa muda a pergunta: nao 'depende de ETH?', mas 'o que a 378 muda para o objetivo de clique maximo polinomial?'. Literatura de complexidade so com fonte publicada e marcador AGENTS.md 2.11; o estado de verificacao da 378 (grupo Impagliazzo/Paturi/Williams; review unchecked) vai em toda afirmacao que dependa dela. Nao afirmar que a 378 da algoritmo para clique sem que o corpo lido o diga. Nao editar OBJETIVOS.md nem PSQ: mapeamento vai no resultado; nota datada, se houver, so pelo integrador. Baixar em diretorio vazio; nao executar nada baixado.
 
+Criterio de aceitacao (T-276): medir, nao concordar. Toda afirmacao da 378 leva marcador de profundidade; toda afirmacao de literatura leva fonte publicada e profundidade (diga NAO LIDO onde for o caso); derivacoes proprias (ex.: clique -> k-CNF) sao hipotese e nao fato da 378; subexponencial != polinomial; ETH falsa nao implica P=NP. Tente refutar a leitura 'a 378 nao toca clique' procurando clique no excerto. Nao editar OBJETIVOS.md, PSQ, artigos.
+
 Use somente o bundle. Nao leia o repositorio nem escreva fora da outbox. Se faltar contexto, registre a lacuna sem pesquisar por conta propria.
 
 ## Arquivos
@@ -64,11 +66,26 @@ Use somente o bundle. Nao leia o repositorio nem escreva fora da outbox. Se falt
 | research.protocolo.historico-arquivo.v1 | research/governanca/protocolos/historico-de-arquivo.md | 65b6f57bf3f2d0f844fa7b3b23151eba3447c6c43cea01ee3760b798c7ccf0c8 | Wikilink normativo de research/schemas/historico.schema.md |  |
 | research.protocolo.oportunidades.v1 | research/governanca/protocolos/oportunidades.md | 7ec6767b47386bef7e17a34b58fce39b7b18407553b95c96edd8bf698f127b0d | Wikilink normativo de research/governanca/protocolos/melhoria-continua.md |  |
 | research.schemas.oportunidade.v1 | research/schemas/oportunidade.schema.md | 2eb964914fa488abd383572650bd8be9625496d28b8c6ba8d9abc42d78cd2267 | Wikilink normativo de research/governanca/protocolos/oportunidades.md |  |
+| research.tarefas.t-276.fontes-externas.literatura-complexidade | research/tarefas/T-276/fontes-externas/literatura-complexidade.md | cd1538ef5931eefd22f10999d205f4ddbe0b6cf6ad87b2ddbe90f1088bc499a0 | profundidade de leitura da literatura de complexidade (CHKX06, IPZ01, Karp, Cook, CCK+20) |  |
+| EXT-T270-OAM-LEAN-378 | fontes-t270/openai-math/lean-docs/378.md | a2f7b390d6308997350b903be02c40a1227ebd2b9376982da528574500531f79 | escopo declarado da formalizacao Lean da 378 |  |
+| EXT-T270-OAM-LICENSE | fontes-t270/openai-math/LICENSE | c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4 | LICENSE Apache-2.0 do openai/math em 7ef5c0cc |  |
+| research.objetivos.v1 | research/objetivos/OBJETIVOS.md | 9a292ed78fa02c8263842e225f7cb057a756dace43b3cfe1ba5f64681f6576e1 | Objetivo 7 (texto do dono) |  |
+| PSQ-c-021-isomorfismo-crivo-clique | research/linhagens/psq/PSQ-c-021-isomorfismo-crivo-clique.md | 2abfa88ef8a97515284fcdeb81472684916654e7436705d9e14863868530df74 | C-021: curvatura 1 polinomial / >1 NP-dificil |  |
+| PSQ-complexidade-np-bacias-crt-resumo | research/linhagens/psq/PSQ-complexidade-np-bacias-crt-resumo.md | e3799a268a67ff4645eb93ba88e86fe7e817383deb96dcd3b0c08b7f890e01ef | muralha NP (K_crit) e notas datadas |  |
+| CES-resultados-np-cm-transition-2026-05-15 | research/linhagens/ces/CES-resultados-np-cm-transition-2026-05-15.md | 98cbfa7f3ae24bf118022e68a9ce9cca898360675055afdfe62377cda5301bfc | transicao SAT/UNSAT NP x ressonador CM |  |
+| ART09 | artigos/09_paley_clique_ramsey/preprint_paley_clique_ramsey.tex | 179c46876b329fe6caf96b7619dbf251ec3d3c6ffcc5b2399dcf971d0ae8c2ba | escada de Paley: contagens de cliques em grafos de Paley |  |
+| research.tarefas.t-276.fontes-externas.openai-math.378-excerto | research/tarefas/T-276/fontes-externas/openai-math/378-excerto-t276.md | bbb1c0f30c581831ca625abecec8c3a5c4d42064853ccac77c25c2e5c189abbb | excerto da 378 (resumo, Teorema 1.1, Corolarios, 1.1.x, Apendice C, refs) e estado de verificacao Lean (review unchecked) |  |
 
 ## Exclusoes
 
 | caminho | motivo |
 |---|---|
+| research/tarefas/T-270/fontes-externas/openai-math/excertos/378.excerto.txt; .../formalization-extrato-032-378.yaml | sem cabecalho proprio: a porta de montagem os recusa sob research/; o conteudo relevante foi reapresentado em 378-excerto-t276.md (yaml integral na secao B)
+| research/tarefas/T-275/ e fontes-t275/ | tarefa paralela sobre ten-proofs/gaps; arquivos mutaveis de outra tarefa; citada por numero, sem leitura de conteudo |
+| artigos/** exceto 09_paley_clique_ramsey/preprint_paley_clique_ramsey.tex; research/linhagens/** exceto os tres listados; labs/ramsey_paley_clique/** | fora do recorte: o objetivo lista C-021, PSQ-c-021, PSQ-complexidade-np-bacias-crt-resumo, CES-resultados-np-cm-transition e artigos/09 |
+| PDF integral da 378 e texto integral extraido | licenca por manuscrito nao conferida (OP-897); corpo lido em tmpdir na etapa 0, so o excerto curto e congelado; reproduzivel por curl + pdftotext, sha256 no sidecar do excerto |
+| fontes-t270/openai-math/lean-docs/032.md e familia 032 | fora do escopo |
+| PDFs/artigos de CHKX06, IPZ01, Karp1972 | nao lidos no corpo; ver literatura-complexidade.md |
 
 ## Referencias nao resolvidas
 

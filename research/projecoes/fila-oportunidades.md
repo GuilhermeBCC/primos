@@ -3,8 +3,8 @@ id: research.projecao.fila-oportunidades
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-criado_em: 2026-10-26
-atualizado_em: 2026-10-26
+criado_em: 2026-10-27
+atualizado_em: 2026-10-27
 ---
 
 # Fila de oportunidades — projeção
@@ -12,7 +12,7 @@ atualizado_em: 2026-10-26
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 945.
+Total: 946.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -102,6 +102,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-945 | `pesquisa` | aberta | — | T-272 (revisao critica, critico-T272-s1) | 2026-10-26 | [[research/oportunidades/OP-945-re-teste-do-checklist-de-entrega-candidata-g-com-codificacao]] |
 | OP-946 | `pesquisa` | aberta | — | T-272 (revisao critica, critico-T272-s1) | 2026-10-26 | [[research/oportunidades/OP-946-bloqueios-tarefas-que-passaram-por-bloqueada-carregam-42-das]] |
 | OP-947 | `defeito` | aberta | — | T-272 (revisor-integrador, integrador-T272-s1) | 2026-10-26 | [[research/oportunidades/OP-947-t-273-e-t-274-criadas-sem-apontar-rc-t-272-nem-as-correcoes-]] |
+| OP-948 | `registro` | aberta | — | T-273 | 2026-10-27 | [[research/oportunidades/OP-948-vigia-do-criterio-de-morte-empirico-de-t-273-reexecutar-medi]] |
 
 ## Aceitas
 

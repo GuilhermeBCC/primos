@@ -1,3 +1,22 @@
+---
+id: research.tarefas.t-276.fontes-externas.openai-math.378-excerto
+tipo_documento: evidencia.fonte_primaria
+estado_documental: final
+autoria: Guilherme Farias Lima
+criado_em: 2026-10-27
+atualizado_em: 2026-10-27
+fonte_url: "https://github.com/openai/math/blob/7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026/paper.pdf"
+fonte_sha256: "5b1612dc2eebb2cad5b4cbe62d1fed2982f01ab1908c26f70010a651487e8123"
+fonte_commit: "7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a"
+---
+
+# Excerto da familia 378 (openai/math, commit 7ef5c0cc) para T-276
+
+Extrato do projeto, nao copia verbatim do PDF. Geracao: curl do PDF (tmpdir vazio), `pdftotext -layout -enc UTF-8` (Xpdf/Poppler 4.00), texto integral com sha256 e7e673b570e2c0d12c10a560300997acb756bcb8e0bdd959c7d30f30f27af57c (igual ao de T-270); `node research/tarefas/T-270/fontes-externas/scripts/excerto-trechos.js <texto.txt> 1-13 72-95 108-114 136-182 237-250 283-326 413-416 3624-3640 3707-3722 4655-4664` (espacos colapsados, linhas vazias removidas; intervalos omitidos marcados). Licenca: Apache-2.0 no nivel do repositorio; por manuscrito nao conferida (OP-897); excerto curto. Escolha dos intervalos: juizo do executor. Numeros de linha abaixo = linhas do texto integral extraido.
+
+## A. Excerto do manuscrito
+
+```text
 THE EXPONENTIAL TIME HYPOTHESIS IS FALSE
 OPENAI
 Abstract. We give a deterministic algorithm for exactly counting the satisfying assignments of
@@ -144,3 +163,23 @@ Authors’ manuscript, Theorems 1.6 and 2.5. 4, 36
 [CHKX06] Jianer Chen, Xiuzhen Huang, Iyad A. Kanj, and Ge Xia. Strong Computational Lower Bounds via
 Parameterized Complexity. Journal of Computer and System Sciences 72(8), 2006, 1346–1367. 5
 [CLWYY25] Zongchen Chen, Aditya Lonkar, Chunyang Wang, Kuan Yang, and Yitong Yin. Counting Random
+```
+
+## B. Estado de verificacao declarado (extrato de lean/formalization.yaml, T-270, sha256 0fc47b12...3a6da, extrato do catalogo Lean)
+
+```yaml
+status:
+  scope: "Partial progress."
+  # Entries use source-qualified declaration names and the files containing them.
+
+    - comparator_config: ComparatorChallenges/HodgeConjectureCMAbelianVarieties/main.json
+      declaration: HodgeCM.hodge_conjecture_for_cm_abelian_varieties
+      file: ComparatorChallenges/HodgeConjectureCMAbelianVarieties/Solution.lean
+
+    - comparator_config: ComparatorChallenges/SubexponentialSAT.json
+      declaration: OAI.Algorithms.SubexponentialSAT.SqrtLogSpace.exact_count_and_sat
+      file: OAI/Algorithms/SubexponentialSAT/SqrtLogSpace/Final.lean
+
+review:
+  status: unchecked
+```

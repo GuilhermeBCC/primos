@@ -1,0 +1,552 @@
+{
+  "instante": "2026-10-27T21:45:17.089Z",
+  "node": "v26.7.0",
+  "gaps_min": [
+    4,
+    6,
+    31,
+    61,
+    200
+  ],
+  "opcoes": {
+    "BASE": {
+      "M1": {
+        "P1": {
+          "4": "chega",
+          "6": "falha:CLAIM_LEASE_REQUIRED",
+          "31": "falha:CLAIM_LEASE_REQUIRED",
+          "61": "falha:CLAIM_LEASE_REQUIRED",
+          "200": "falha:CLAIM_LEASE_REQUIRED"
+        },
+        "P2": {
+          "4": "chega",
+          "6": "falha:CLAIM_LEASE_REQUIRED",
+          "31": "falha:CLAIM_LEASE_REQUIRED",
+          "61": "falha:CLAIM_LEASE_REQUIRED",
+          "200": "falha:CLAIM_LEASE_REQUIRED"
+        },
+        "P1_renovador": {},
+        "P2_renovador": {},
+        "pares_que_chegam": 2,
+        "pares_total": 10,
+        "P1_chega": 1,
+        "P2_chega": 1
+      },
+      "M2": {
+        "teto_min": 5,
+        "ttl_inicial_min": 5,
+        "renovacoes_encadeadas_sem_limite": false
+      },
+      "M3": {
+        "aplicaveis": 8,
+        "refutadas_corretamente": 7,
+        "casos": [
+          {
+            "caso": "1:signatario!=ator:reivindicada",
+            "esperado": "SEPARACAO_VIOLADA",
+            "obtido": "SEPARACAO_VIOLADA",
+            "ok": true
+          },
+          {
+            "caso": "3:lease-viva-de-outro:reivindicada",
+            "esperado": "LEASE_BUSY",
+            "obtido": "LOCK_BUSY",
+            "ok": false
+          },
+          {
+            "caso": "4:concorrente:reivindicada",
+            "esperado": "exatamente 1 aceita",
+            "obtido": "ACEITA/INVALID_TRANSITION",
+            "ok": true
+          },
+          {
+            "caso": "5:sem-ator:reivindicada",
+            "esperado": "ATOR_OBRIGATORIO",
+            "obtido": "ATOR_OBRIGATORIO",
+            "ok": true
+          },
+          {
+            "caso": "6:de-montando_contexto:reivindicada",
+            "esperado": "INVALID_TRANSITION",
+            "obtido": "INVALID_TRANSITION",
+            "ok": true
+          },
+          {
+            "caso": "7:de-contexto_pendente:reivindicada",
+            "esperado": "INVALID_TRANSITION",
+            "obtido": "INVALID_TRANSITION",
+            "ok": true
+          },
+          {
+            "caso": "2:julgador-devolveu:reivindicada",
+            "esperado": "SEPARACAO_VIOLADA",
+            "obtido": "SEPARACAO_VIOLADA",
+            "ok": true
+          },
+          {
+            "caso": "2b:critico:reivindicada",
+            "esperado": "SEPARACAO_VIOLADA",
+            "obtido": "SEPARACAO_VIOLADA",
+            "ok": true
+          }
+        ]
+      },
+      "M4": {
+        "linhas_adicionadas": 0,
+        "linhas_removidas": 0,
+        "total": 0,
+        "removidas_em_exigirSeparacao": 0,
+        "chamada_acquireLease_inalterada": true
+      },
+      "custo_esperado_min_por_reivindicacao": 0
+    },
+    "R1a": {
+      "M1": {
+        "P1": {
+          "4": "chega",
+          "6": "chega",
+          "31": "falha:CLAIM_LEASE_REQUIRED",
+          "61": "falha:CLAIM_LEASE_REQUIRED",
+          "200": "falha:CLAIM_LEASE_REQUIRED"
+        },
+        "P2": {
+          "4": "chega",
+          "6": "chega",
+          "31": "falha:CLAIM_LEASE_REQUIRED",
+          "61": "falha:CLAIM_LEASE_REQUIRED",
+          "200": "falha:CLAIM_LEASE_REQUIRED"
+        },
+        "P1_renovador": {},
+        "P2_renovador": {},
+        "pares_que_chegam": 4,
+        "pares_total": 10,
+        "P1_chega": 2,
+        "P2_chega": 2
+      },
+      "M2": {
+        "teto_min": 30,
+        "ttl_inicial_min": 30,
+        "renovacoes_encadeadas_sem_limite": false
+      },
+      "M3": {
+        "aplicaveis": 8,
+        "refutadas_corretamente": 7,
+        "casos": [
+          {
+            "caso": "1:signatario!=ator:reivindicada",
+            "esperado": "SEPARACAO_VIOLADA",
+            "obtido": "SEPARACAO_VIOLADA",
+            "ok": true
+          },
+          {
+            "caso": "3:lease-viva-de-outro:reivindicada",
+            "esperado": "LEASE_BUSY",
+            "obtido": "LOCK_BUSY",
+            "ok": false
+          },
+          {
+            "caso": "4:concorrente:reivindicada",
+            "esperado": "exatamente 1 aceita",
+            "obtido": "ACEITA/INVALID_TRANSITION",
+            "ok": true
+          },
+          {
+            "caso": "5:sem-ator:reivindicada",
+            "esperado": "ATOR_OBRIGATORIO",
+            "obtido": "ATOR_OBRIGATORIO",
+            "ok": true
+          },
+          {
+            "caso": "6:de-montando_contexto:reivindicada",
+            "esperado": "INVALID_TRANSITION",
+            "obtido": "INVALID_TRANSITION",
+            "ok": true
+          },
+          {
+            "caso": "7:de-contexto_pendente:reivindicada",
+            "esperado": "INVALID_TRANSITION",
+            "obtido": "INVALID_TRANSITION",
+            "ok": true
+          },
+          {
+            "caso": "2:julgador-devolveu:reivindicada",
+            "esperado": "SEPARACAO_VIOLADA",
+            "obtido": "SEPARACAO_VIOLADA",
+            "ok": true
+          },
+          {
+            "caso": "2b:critico:reivindicada",
+            "esperado": "SEPARACAO_VIOLADA",
+            "obtido": "SEPARACAO_VIOLADA",
+            "ok": true
+          }
+        ]
+      },
+      "M4": {
+        "linhas_adicionadas": 1,
+        "linhas_removidas": 1,
+        "total": 2,
+        "removidas_em_exigirSeparacao": 0,
+        "chamada_acquireLease_inalterada": true
+      },
+      "custo_esperado_min_por_reivindicacao": 7.331
+    },
+    "R1b": {
+      "M1": {
+        "P1": {
+          "4": "chega",
+          "6": "chega",
+          "31": "chega",
+          "61": "chega",
+          "200": "chega"
+        },
+        "P2": {
+          "4": "chega",
+          "6": "chega",
+          "31": "chega",
+          "61": "chega",
+          "200": "chega"
+        },
+        "P1_renovador": {},
+        "P2_renovador": {},
+        "pares_que_chegam": 10,
+        "pares_total": 10,
+        "P1_chega": 5,
+        "P2_chega": 5
+      },
+      "M2": {
+        "teto_min": 240,
+        "ttl_inicial_min": 240,
+        "renovacoes_encadeadas_sem_limite": false
+      },
+      "M3": {
+        "aplicaveis": 8,
+        "refutadas_corretamente": 7,
+        "casos": [
+          {
+            "caso": "1:signatario!=ator:reivindicada",
+            "esperado": "SEPARACAO_VIOLADA",
+            "obtido": "SEPARACAO_VIOLADA",
+            "ok": true
+          },
+          {
+            "caso": "3:lease-viva-de-outro:reivindicada",
+            "esperado": "LEASE_BUSY",
+            "obtido": "LOCK_BUSY",
+            "ok": false
+          },
+          {
+            "caso": "4:concorrente:reivindicada",
+            "esperado": "exatamente 1 aceita",
+            "obtido": "ACEITA/INVALID_TRANSITION",
+            "ok": true
+          },
+          {
+            "caso": "5:sem-ator:reivindicada",
+            "esperado": "ATOR_OBRIGATORIO",
+            "obtido": "ATOR_OBRIGATORIO",
+            "ok": true
+          },
+          {
+            "caso": "6:de-montando_contexto:reivindicada",
+            "esperado": "INVALID_TRANSITION",
+            "obtido": "INVALID_TRANSITION",
+            "ok": true
+          },
+          {
+            "caso": "7:de-contexto_pendente:reivindicada",
+            "esperado": "INVALID_TRANSITION",
+            "obtido": "INVALID_TRANSITION",
+            "ok": true
+          },
+          {
+            "caso": "2:julgador-devolveu:reivindicada",
+            "esperado": "SEPARACAO_VIOLADA",
+            "obtido": "SEPARACAO_VIOLADA",
+            "ok": true
+          },
+          {
+            "caso": "2b:critico:reivindicada",
+            "esperado": "SEPARACAO_VIOLADA",
+            "obtido": "SEPARACAO_VIOLADA",
+            "ok": true
+          }
+        ]
+      },
+      "M4": {
+        "linhas_adicionadas": 1,
+        "linhas_removidas": 1,
+        "total": 2,
+        "removidas_em_exigirSeparacao": 0,
+        "chamada_acquireLease_inalterada": true
+      },
+      "custo_esperado_min_por_reivindicacao": 68.91
+    },
+    "R2": {
+      "M1": {
+        "P1": {
+          "4": "chega",
+          "6": "falha:CLAIM_LEASE_REQUIRED",
+          "31": "falha:CLAIM_LEASE_REQUIRED",
+          "61": "falha:CLAIM_LEASE_REQUIRED",
+          "200": "falha:CLAIM_LEASE_REQUIRED"
+        },
+        "P2": {
+          "4": "chega",
+          "6": "falha:CLAIM_LEASE_REQUIRED",
+          "31": "falha:CLAIM_LEASE_REQUIRED",
+          "61": "falha:CLAIM_LEASE_REQUIRED",
+          "200": "falha:CLAIM_LEASE_REQUIRED"
+        },
+        "P1_renovador": {
+          "4": "chega",
+          "6": "chega",
+          "31": "chega",
+          "61": "chega",
+          "200": "chega"
+        },
+        "P2_renovador": {
+          "4": "chega",
+          "6": "chega",
+          "31": "chega",
+          "61": "chega",
+          "200": "chega"
+        },
+        "pares_que_chegam": 2,
+        "pares_total": 10,
+        "P1_chega": 1,
+        "P2_chega": 1,
+        "renovador_P1": 5,
+        "renovador_P2": 5
+      },
+      "M2": {
+        "teto_min": "infinito",
+        "ttl_inicial_min": 5,
+        "renovacoes_encadeadas_sem_limite": true
+      },
+      "M3": {
+        "aplicaveis": 11,
+        "refutadas_corretamente": 10,
+        "casos": [
+          {
+            "caso": "1:signatario!=ator:reivindicada",
+            "esperado": "SEPARACAO_VIOLADA",
+            "obtido": "SEPARACAO_VIOLADA",
+            "ok": true
+          },
+          {
+            "caso": "3:lease-viva-de-outro:reivindicada",
+            "esperado": "LEASE_BUSY",
+            "obtido": "LOCK_BUSY",
+            "ok": false
+          },
+          {
+            "caso": "4:concorrente:reivindicada",
+            "esperado": "exatamente 1 aceita",
+            "obtido": "ACEITA/CLAIM_LEASE_REQUIRED",
+            "ok": true
+          },
+          {
+            "caso": "5:sem-ator:reivindicada",
+            "esperado": "ATOR_OBRIGATORIO",
+            "obtido": "ATOR_OBRIGATORIO",
+            "ok": true
+          },
+          {
+            "caso": "6:de-montando_contexto:reivindicada",
+            "esperado": "INVALID_TRANSITION",
+            "obtido": "INVALID_TRANSITION",
+            "ok": true
+          },
+          {
+            "caso": "7:de-contexto_pendente:reivindicada",
+            "esperado": "INVALID_TRANSITION",
+            "obtido": "INVALID_TRANSITION",
+            "ok": true
+          },
+          {
+            "caso": "2:julgador-devolveu:reivindicada",
+            "esperado": "SEPARACAO_VIOLADA",
+            "obtido": "SEPARACAO_VIOLADA",
+            "ok": true
+          },
+          {
+            "caso": "2b:critico:reivindicada",
+            "esperado": "SEPARACAO_VIOLADA",
+            "obtido": "SEPARACAO_VIOLADA",
+            "ok": true
+          },
+          {
+            "caso": "R2.a:outro-ator-com-token",
+            "esperado": "SEPARACAO_VIOLADA",
+            "obtido": "SEPARACAO_VIOLADA",
+            "ok": true
+          },
+          {
+            "caso": "R2.b:sem-token",
+            "esperado": "CLAIM_LEASE_REQUIRED",
+            "obtido": "CLAIM_LEASE_REQUIRED",
+            "ok": true
+          },
+          {
+            "caso": "R2.c:lease-expirada",
+            "esperado": "CLAIM_LEASE_REQUIRED",
+            "obtido": "CLAIM_LEASE_REQUIRED",
+            "ok": true
+          }
+        ]
+      },
+      "M4": {
+        "linhas_adicionadas": 9,
+        "linhas_removidas": 0,
+        "total": 9,
+        "removidas_em_exigirSeparacao": 0,
+        "chamada_acquireLease_inalterada": true
+      },
+      "custo_esperado_min_por_reivindicacao": "infinito"
+    },
+    "A": {
+      "M1": {
+        "P1": {
+          "4": "chega",
+          "6": "chega",
+          "31": "chega",
+          "61": "chega",
+          "200": "chega"
+        },
+        "P2": {
+          "4": "chega",
+          "6": "falha:CLAIM_LEASE_REQUIRED",
+          "31": "falha:CLAIM_LEASE_REQUIRED",
+          "61": "falha:CLAIM_LEASE_REQUIRED",
+          "200": "falha:CLAIM_LEASE_REQUIRED"
+        },
+        "P1_renovador": {},
+        "P2_renovador": {},
+        "pares_que_chegam": 6,
+        "pares_total": 10,
+        "P1_chega": 5,
+        "P2_chega": 1
+      },
+      "M2": {
+        "teto_min": 5,
+        "ttl_inicial_min": 5,
+        "renovacoes_encadeadas_sem_limite": false
+      },
+      "M3": {
+        "aplicaveis": 14,
+        "refutadas_corretamente": 11,
+        "casos": [
+          {
+            "caso": "1:signatario!=ator:reivindicada",
+            "esperado": "SEPARACAO_VIOLADA",
+            "obtido": "SEPARACAO_VIOLADA",
+            "ok": true
+          },
+          {
+            "caso": "3:lease-viva-de-outro:reivindicada",
+            "esperado": "LEASE_BUSY",
+            "obtido": "LOCK_BUSY",
+            "ok": false
+          },
+          {
+            "caso": "4:concorrente:reivindicada",
+            "esperado": "exatamente 1 aceita",
+            "obtido": "ACEITA/INVALID_TRANSITION",
+            "ok": true
+          },
+          {
+            "caso": "5:sem-ator:reivindicada",
+            "esperado": "ATOR_OBRIGATORIO",
+            "obtido": "ATOR_OBRIGATORIO",
+            "ok": true
+          },
+          {
+            "caso": "6:de-montando_contexto:reivindicada",
+            "esperado": "INVALID_TRANSITION",
+            "obtido": "INVALID_TRANSITION",
+            "ok": true
+          },
+          {
+            "caso": "7:de-contexto_pendente:reivindicada",
+            "esperado": "INVALID_TRANSITION",
+            "obtido": "INVALID_TRANSITION",
+            "ok": true
+          },
+          {
+            "caso": "1:signatario!=ator:executando",
+            "esperado": "SEPARACAO_VIOLADA",
+            "obtido": "SEPARACAO_VIOLADA",
+            "ok": true
+          },
+          {
+            "caso": "3:lease-viva-de-outro:executando",
+            "esperado": "LEASE_BUSY",
+            "obtido": "LOCK_BUSY",
+            "ok": false
+          },
+          {
+            "caso": "4:concorrente:executando",
+            "esperado": "exatamente 1 aceita",
+            "obtido": "ACEITA/INVALID_TRANSITION",
+            "ok": true
+          },
+          {
+            "caso": "5:sem-ator:executando",
+            "esperado": "ATOR_OBRIGATORIO",
+            "obtido": "SEPARACAO_VIOLADA",
+            "ok": false
+          },
+          {
+            "caso": "6:de-montando_contexto:executando",
+            "esperado": "INVALID_TRANSITION",
+            "obtido": "INVALID_TRANSITION",
+            "ok": true
+          },
+          {
+            "caso": "7:de-contexto_pendente:executando",
+            "esperado": "INVALID_TRANSITION",
+            "obtido": "INVALID_TRANSITION",
+            "ok": true
+          },
+          {
+            "caso": "2:julgador-devolveu:reivindicada",
+            "esperado": "SEPARACAO_VIOLADA",
+            "obtido": "SEPARACAO_VIOLADA",
+            "ok": true
+          },
+          {
+            "caso": "2b:critico:reivindicada",
+            "esperado": "SEPARACAO_VIOLADA",
+            "obtido": "SEPARACAO_VIOLADA",
+            "ok": true
+          }
+        ]
+      },
+      "M4": {
+        "linhas_adicionadas": 12,
+        "linhas_removidas": 5,
+        "total": 17,
+        "removidas_em_exigirSeparacao": 0,
+        "chamada_acquireLease_inalterada": false
+      },
+      "custo_esperado_min_por_reivindicacao": 0
+    }
+  },
+  "descritivo_prevalencia": {
+    "tarefas_lidas": 275,
+    "entradas_em_reivindicada": 399,
+    "seguidas_de_executando": 389,
+    "executando_ate_300s": 282,
+    "executando_apos_300s": 107,
+    "seguidas_de_outro_estado": 10,
+    "sem_proximo_evento": 0,
+    "gap_s": {
+      "mediana": 28.368,
+      "p90": 965.722,
+      "p99": 15374.465,
+      "max": 253576.64
+    },
+    "sem_progresso": 117
+  }
+}

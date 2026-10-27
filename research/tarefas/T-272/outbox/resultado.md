@@ -8,7 +8,7 @@ tarefa_id: T-272
 ator: cientifico-T272-s1
 bundle_id: bundle:efa58395-f5ac-4ee8-96d2-b3ae71e3819a
 criado_em: 2026-10-26
-atualizado_em: 2026-10-26
+atualizado_em: 2026-10-27
 ---
 
 # RES-T-272 — Custo e falhas do fluxo nas 271 tarefas anteriores a T-272, e parecer por candidata A-G
@@ -21,14 +21,16 @@ Rótulos: **[medição]** saiu de script versionado nesta outbox; **[leitura]** 
 
 | cand. | veredito (regra pré-registrada, lida de forma conservadora) | ganho medido | risco às condições 1-4 e à separação |
 |---|---|---|---|
-| A critico devolve | **SUSTENTA COM GUARDA** (fraca) | U = 42 (1,22% das transições); com as classes de rito fora, 21 (0,61%) | exige abrir duas guardas de `exigirSeparacao`; sem guarda nomeada seria R3/R5 |
-| B contexto_pronto→executando | **SUSTENTA COM GUARDA** | U = 195 transições (5,69%); 169 de 214 pares caem em até 300 s (mesma sessão) | a guarda `montou !== ator` hoje só existe no ramo `reivindicada`; tem de migrar |
+| A critico devolve | **SUSTENTA COM GUARDA** (fraca) | **teto 42, mínimo desconhecido** (1,22% das transições no teto): o repasse é identificado por regex sobre o motivo (citar não é repassar) e o intervalo 21-42 depende de um classificador instável (§5) | exige abrir duas guardas de `exigirSeparacao`; sem guarda nomeada seria R3/R5 |
+| B contexto_pronto→executando | **CORREÇÃO DE DEFEITO OP-935/OP-937, não simplificação medida**; rival não excluído | 195 transições de registro, mas 169 de 214 pares caem em ≤ 300 s (mesma sessão): só ≈ 45 podem ser invocação separada | rival: elevar `CLAIM_TTL_MS` ou renovar a lease antes de `executando`; a aresta não remove a lease de 5 min de `devolvida→reivindicada`. A guarda `montou !== ator` teria de migrar (R5) |
 | C critico para em em_conformidade | **NÃO SUSTENTA (ganho)** | U = −5 (acrescenta uma transição e um ator por caso) | sem risco às condições; custo líquido positivo |
 | D1 `create --origem` move a OP | **NÃO SUSTENTA** pela regra (U = 1 < 5); medida pós-hoc aponta 16 réplicas manuais + 1 omissão | ver §4.D | sem risco; já tem portador (Z-100) |
 | D2 prazo/triagem das aceitas | **NÃO SUSTENTA** | U = 0 por construção | cria rito, não remove passo |
 | E `criar` recusa corpo vazio | **NÃO SUSTENTA** | 2 OPs vazias em estado vivo (aberta); 7 das 9 vazias já estão encerradas ou recusadas | recusar na criação quebraria o fluxo dominante (89,81% das OPs têm o corpo preenchido depois) |
 | F hash LF no `montar-contexto` | **NÃO SUSTENTA** (mecânica atinge, o construto não) | 18 tarefas com `refresh`/`HASH_MISMATCH`; só 4 com CRLF no mesmo motivo; 2 desde a data de OP-936 | R1 se o pino deixar de bater com checkout limpo |
 | G checklist de entrega | **NÃO SUSTENTA** pela regra (38,83% < 40%) | 40 devoluções em classes mapeáveis; classificador instável (28% a 81%) | sem risco às condições; duplica norma existente |
+
+**Nota de reentrega (devolução formal de integrador-T272-s1):** os números de rodadas do parecer RC-T-272 (2161/1728 etc.) vêm de scripts do crítico fora do repositório; não os cito como fato meu. Os dois vereditos A e B foram reescritos acima; C a G e o pré-registro não mudaram.
 
 **Números do arquiteto que divergiram** (detalhe em §2): (i) "264 mesmo ator / 39 diferente" compara todas as 303 reivindicações posteriores a 2026-08-25, inclusive as 89 de conserto; para a decisão de B o par certo é `contexto_pronto → reivindicada` (214): 195 iguais, 19 diferentes, **todas as 19 em 25-26/ago, nenhuma depois**; (ii) "bloqueios citando lease: T-098, T-104 (3x), T-159, T-262": só T-262 é a lease de 5 min de reivindicação; (iii) "73 arquivos com HASH_MISMATCH ou CRLF" não reproduz: 85 no escopo declarado aqui; (iv) as contagens por classe de motivo ("~50/~24/~17") só reproduzem em um caso (50 = rótulo múltiplo de linguagem).
 
@@ -79,7 +81,7 @@ Tudo em `tabelas/medicao_t272.json` e `medicao_poshoc_t272.json` (as chaves cita
 - **Sensibilidade (pós-hoc):** dos 42, 21 têm classe primária fora de {HASH_BUNDLE, CABECALHO_HISTORICO, PROCESSO_ESTADO}, defeitos de rito que o crítico não confere. Com isso U_estrito = 21 (0,61% das transições), ainda ≥ 18. Com a v2 do classificador (motivo cortado em 240 caracteres) seria 41; o classificador não decide bem entre elas (§5), então o intervalo honesto é **21 a 42**.
 - **Risco, por leitura de `tarefas.js` do bundle:** (a) `NEXT.em_revisao = {em_conformidade, falhou, cancelada, bloqueada}` não tem `devolvida` (saída em `tabelas/next_tarefas_js.txt`); (b) `exigirSeparacao` recusa `devolvida` a quem julgou o mérito com `QUORUM_INSUFICIENTE` (linha 1036: "ator julgou o merito ... nao pode tambem julgar o rito"); (c) recusa `em_revisao` a quem devolveu em qualquer volta (linha 1065, OP-220). A aresta exige relaxar (b) e decidir (c). Sem guarda, o crítico passaria a exercer `return_for_formal_fix`, que `revisor-integrador.md` §7 reserva ao integrador, e a condição 4 ("integrador distinto do crítico") perderia o sentido operacional. **Guarda nomeada que mantém R3/R4/R5:** (i) a aresta só sai de `em_revisao` e só pelo ator que a abriu; (ii) o motivo cita o `RC-T-NNN` e o menor conserto escrito nele (o crítico não pode pedir experimento novo, `revisor-critico.md` §10); (iii) `concluida` continua exigindo integrador ≠ crítico ≠ executor, e o integrador continua passando por `em_conformidade` mesmo depois do conserto (a aresta não dispensa a conformidade); (iv) a regra (c) fica para devolução do integrador e a do crítico é decidida em teste, não em prosa.
 - **Ganho que não aparece na conta:** o integrador de 21 desses 42 devolve por rito (cabeçalho, hash), que o crítico não pega; o laço de devolução continua com 5 transições. O ganho de A é **uma ordem do integrador por caso elegível**, não o laço inteiro.
-- **Veredito: SUSTENTA COM GUARDA**, de baixa margem (21-42 ordens em 3430 transições). Tarefa de implementação em `propostas.md`, com critério de morte. A mudança toca `tarefas.js` (ferramenta) e `revisor-critico.md` (norma nível 2, `DEC-010`).
+- **Veredito: SUSTENTA COM GUARDA, de baixa margem. 42 é teto, não ganho; o mínimo é desconhecido** (citar o parecer no motivo, por regex, não prova que o integrador repassou o achado; o intervalo 21-42 depende do classificador que o §5 chama instável). Tarefa de implementação em `propostas.md`, com critério de morte. A mudança toca `tarefas.js` (ferramenta) e `revisor-critico.md` (norma nível 2, `DEC-010`).
 
 ### B. `contexto_pronto → executando` direto, com lease de 4 h no mesmo ato
 
@@ -88,7 +90,7 @@ Tudo em `tabelas/medicao_t272.json` e `medicao_poshoc_t272.json` (as chaves cita
 - **Falhas que B tocaria:** 56 de 294 `reivindicada → executando` depois de 25/ago ultrapassam os 5 min (19,05%), 1 de 31 desde 14/out; saídas de `reivindicada` em 396 transições: 386 `executando`, 10 `bloqueada`. **A única dessas 10 que é a lease de 5 min é T-262#6** (OP-935); T-104#6 trata da lease de execução do agente-3; T-104#9 e #12, T-098#4, T-159#9 e T-230#9 só contêm a palavra (leitura do contexto em `saida_poshoc.txt` e no pré-registro; comando `leasectx.js` do scratchpad, não versionado: a leitura está resumida aqui e é **[leitura]**).
 - **Risco, por leitura:** `requireClaimLease` (linha 481) e a renovação para 4 h (linhas 1466-1468) existem; B os funde em um ato. Três guardas a migrar: (i) a de `montou !== ator` do ramo `reivindicada`; (ii) o bloqueio a `julgadoresDaEntrega` (o ramo `executando` já o tem); (iii) lease única por tarefa (`acquireLease` de `lease.js`; o token na saída em linha própria, o que fecha OP-935). Sem (i), qualquer ator tomaria um bundle montado por outro: reabriria a separação que a aposentadoria do montador trocou por prova escrita (`PAPEIS.md` §8), e é R5. Com as três, nenhuma das quatro condições é tocada.
 - **Efeito de B sobre OP-935 e OP-937:** com a lease de 4 h na entrada, o pré-registro pode ser escrito em `contexto_pronto`, antes de `executando`, que é a ordem que o protocolo pede. Hoje isso é impossível dentro de 5 min (vivido em T-272).
-- **Veredito: SUSTENTA COM GUARDA.** Ganho: 195 passos de registro, ≈ 45 possíveis invocações separadas, 1 bloqueio por TTL em 294 reivindicações pós-montador. Tempo de relógio: `contexto_pronto` + `reivindicada` somam 2,96% das horas das concluídas, teto do que B pode devolver.
+- **Veredito: correção de defeito OP-935/OP-937, não simplificação medida. Rival não excluído:** elevar `CLAIM_TTL_MS` ou renovar a lease antes de `executando` resolveria a janela de 5 min sem tocar a separação, e a aresta nova não remove a lease de 5 min de `devolvida → reivindicada`. Ganho na unidade certa: 195 transições de registro (a unidade pré-registrada), mas 169 de 214 pares em ≤ 300 s, então no máximo ≈ 45 invocações separadas (§3.5), e 1 bloqueio por TTL em 294 reivindicações pós-montador. **A comparação com o rival (TTL maior/renovação) é pré-condição declarada da tarefa de B.** Guardas, se a aresta for escolhida: as três do parágrafo de risco. Tempo de relógio: `contexto_pronto` + `reivindicada` somam 2,96% das horas das concluídas, teto do que B devolveria.
 
 ### C. Crítico para em `em_conformidade`; integrador fecha `falhou --por-criterio-de-morte`
 

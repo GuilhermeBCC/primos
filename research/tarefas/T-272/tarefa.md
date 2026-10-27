@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-272
-estado_operacional: devolvida
+estado_operacional: resultado_entregue
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 5
 criterio_de_morte: morre se, reproduzidas por script proprio, as medicoes nao sustentarem nenhuma das candidatas A-G (ganho medido nulo ou risco a AGENTS.md 2.5 em todas)
 criado_em: 2026-10-27T00:06:51.171Z
-atualizado_em: 2026-10-27T00:50:13.489Z
+atualizado_em: 2026-10-27T21:29:23.734Z
 ---
 
 # T-272 — Medir o custo do fluxo nas 271 tarefas e propor simplificacoes com embasamento numerico regeneravel

@@ -74,6 +74,11 @@ for (const state of TERMINAL) NEXT[state] = new Set();
 // Sem esta aresta, tarefa criada automaticamente durante um congelamento so poderia ser
 // cancelada depois de fabricar estados intermediarios que nunca aconteceram de verdade.
 NEXT.criada.add("cancelada");
+// T-273 (RES-T-272 secao 4.B): `contexto_pronto -> executando` no mesmo ato, so para quem assinou
+// `contexto_pronto` e adquirindo a lease de execucao ali. `contexto_pronto -> reivindicada` continua
+// valendo (e e o unico caminho para quem nao e o signatario, que continua recusado), assim como
+// `devolvida -> reivindicada`. Aresta ACRESCENTADA: nenhuma guarda de `reivindicada` foi tocada.
+NEXT.contexto_pronto.add("executando");
 // OP-523/OP-524: reentrada registra, sob a lease de mutacao, quem retomou uma montagem cuja
 // posse expirou. A aresta e guardada em transitionTask: dentro do TTL ela e recusada, logo
 // nao abre uma rota geral de autotransicao nem permite que dois retomadores virem donos.
@@ -816,6 +821,8 @@ function atoresDe(eventos, estadoDestino, estadoOrigem = null) {
 function executoresDe(eventos) {
   return [...new Set([
     ...atoresDe(eventos, "reivindicada"),
+    // T-273: quem entrou por `contexto_pronto -> executando` nao deixa evento em `reivindicada` e e executor.
+    ...atoresDe(eventos, "executando", "contexto_pronto"),
     ...atoresDe(eventos, "resultado_entregue", "executando"),
   ])];
 }
@@ -996,6 +1003,16 @@ function exigirSeparacao(eventos, status, ator, previous) {
     return;
   }
   if (status === "executando") {
+    // T-273: a aresta direta `contexto_pronto -> executando` herda a guarda de continuidade do ramo
+    // `reivindicada` (quem executa e quem assinou o bundle) e a endurece: signatario ausente do
+    // historico RECUSA, em vez de passar como no ramo `reivindicada` (`montou && ...`). Quem nao tem
+    // signatario registrado usa a rota longa, que ja existia.
+    if (previous === "contexto_pronto") {
+      const montou = atorDe(eventos, "contexto_pronto");
+      if (!montou || montou !== ator) {
+        throw taskError("SEPARACAO_VIOLADA", `${montou || "ninguem registrado"} assinou este bundle; ${ator} nao pode entrar em executando por contexto_pronto -> executando. Quem executa e quem montou (PAPEIS.md secao 8); os demais atores usam contexto_pronto -> reivindicada, que continua recusando o terceiro.`);
+      }
+    }
     if (julgadoresDaEntrega.includes(ator)) {
       throw taskError("SEPARACAO_VIOLADA", `${ator} julgou esta tarefa (abriu ou fechou o merito, ou devolveu pelo rito) e nao pode executa-la. A separacao vale tambem depois que outro ator deu o degrau de reivindicacao.`);
     }
@@ -1317,6 +1334,17 @@ async function transitionTask(root, id, status, options = {}) {
     if (status === "resultado_entregue" && /^teste[\s-]+de[\s-]+porta[.!]?$/i.test(String(options.reason || "").trim())) {
       throw taskError("ENTREGA_SEM_RELATO", "Motivo 'teste de porta' nao descreve entrega. Use --dry-run para sondar e informe o que mudou para efetivar a entrega.");
     }
+    // T-273: entrada direta em `executando` por quem assinou `contexto_pronto`. Exclusividade pela
+    // MESMA lease de `reivindicada` (waitMs 0: dono vivo => LOCK_BUSY), mas ja com o orcamento de
+    // execucao; sem token de entrada, pois nao ha degrau intermediario. O token sai na resposta.
+    const arestaDireta = previous === "contexto_pronto" && status === "executando";
+    if (arestaDireta) {
+      if (!String(options.ator || "").trim()) throw taskError("ATOR_OBRIGATORIO", "contexto_pronto -> executando exige --ator: so o signatario de contexto_pronto pode entrar por esta aresta.");
+      if (options.dryRun) {
+        const ativa = leaseAtiva(directory);
+        if (ativa) throw taskError("LEASE_BUSY", `Lease viva de ${ativa.owner || "ator desconhecido"} ate ${ativa.expira_em}.`);
+      } else claimed = await acquireLease(path.join(directory, "lease"), { owner: options.owner || options.ator, waitMs: 0, ttlMs: options.claimTtlMs ?? EXECUCAO_CLAIM_TTL_MS });
+    }
     if (status === "reivindicada") {
       if (options.dryRun) {
         const ativa = leaseAtiva(directory);
@@ -1327,9 +1355,9 @@ async function transitionTask(root, id, status, options = {}) {
     // devolucao passou a apontar para `devolvida` (T-070). A excecao de OP-077 — que dispensava
     // a claim lease quando quem entrava era o integrador devolvendo — deixou de ter o que
     // excetuar: quem entra aqui e sempre o executor, e ele segura a lease.
-    let claimLease = status === "executando" || status === "resultado_entregue"
+    let claimLease = (status === "executando" && !arestaDireta) || status === "resultado_entregue"
       ? requireClaimLease(directory, options.claimToken)
-      : null;
+      : (arestaDireta ? claimed : null);
     // OP-571: precisa vir ANTES do portao de interface porque so ele sabe QUAIS `.js` de
     // outbox/codigo pulam a exigencia — os byte-identicos ao que a devolucao pendente gravou.
     // `devolucaoAntesDaEntrega` e computada uma vez e reaproveitada abaixo (linha ~1150), na
@@ -1464,7 +1492,7 @@ async function transitionTask(root, id, status, options = {}) {
     // OP-426/OP-446: cinco minutos protegem a reivindicacao que ainda nao comecou, mas nao
     // sao o orcamento da execucao. A entrada efetiva renova o MESMO token por quatro horas;
     // tarefa mais longa ainda pode usar `lease.js renew`, sem readquirir identidade.
-    if (status === "executando") {
+    if (status === "executando" && !arestaDireta) {
       claimLease = await renewLease(path.join(directory, "lease"), options.claimToken, EXECUCAO_CLAIM_TTL_MS);
     }
     const ocorridoEm = options.at || new Date().toISOString();
@@ -1520,6 +1548,9 @@ async function main(argv = process.argv.slice(2)) {
   else if (command === "verify") { const task = readTask(flags.root, flags.id); result = { ok: true, id: task.state.id, status: task.state.status, events: task.events.length }; }
   else throw taskError("INVALID_ARGUMENT", "Uso: tarefas.js create|transition|recover|reescopo|show|verify --root <dir>.");
   process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
+  // T-273: o token da aresta direta sai em linha propria e em stderr, que um filtro `| grep` sobre o
+  // stdout nao descarta (OP-935: o token foi perdido por filtrar a saida).
+  if (command === "transition" && result.claimLease && result.event?.payload?.estado_anterior === "contexto_pronto" && result.event.payload.estado_destino === "executando") process.stderr.write(`CLAIM_TOKEN=${result.claimLease.token}\n`);
 }
 
 // `STATES`, `TERMINAL` e `NEXT` passam a sair daqui porque o painel precisa da ORDEM canonica
@@ -1528,5 +1559,5 @@ async function main(argv = process.argv.slice(2)) {
 // `planejar.js` e `labs.js` mantendo cada um a sua copia de "estado vivo", ambos esquecendo
 // `devolvida` e discordando sobre `em_conformidade`. Exportar e so leitura -- a maquina de
 // transicao continua sendo a daqui, e nenhum consumidor muta estes objetos.
-module.exports = { CLAIM_TTL_MS, CLASSES, ESTADOS_DE_VEREDITO, ESTADOS_VIVOS, EXECUCAO_CLAIM_TTL_MS, MONTAGEM_TTL_MS, NEXT, PRIORIDADE_MAX, PRIORIDADE_MIN, PRIORIDADE_PADRAO, STATES, TERMINAL, arquivosNivel3Tocados, atorDe, atoresDe, createTask, exigirQuorumNivel3, tituloDeTarefa, leaseAtiva, listTasks, bloqueiosAbertos, diretorioLeaseVeredito, estadoDaOportunidade, eventHash, fotografiaDeReferencia, fotografiaDoCommitDoEvento, oportunidadeDoUltimoBloqueio, parseFlags, readEvents, readTask, recoverTask, reescoparTask, reduceEvents, resolveWithin, taskContractDigest, transitionTask, validateDeliveryReady, verifyEvents };
+module.exports = { CLAIM_TTL_MS, CLASSES, ESTADOS_DE_VEREDITO, ESTADOS_VIVOS, EXECUCAO_CLAIM_TTL_MS, MONTAGEM_TTL_MS, NEXT, PRIORIDADE_MAX, PRIORIDADE_MIN, PRIORIDADE_PADRAO, STATES, TERMINAL, arquivosNivel3Tocados, atorDe, atoresDe, createTask, exigirQuorumNivel3, exigirSeparacao, tituloDeTarefa, leaseAtiva, listTasks, bloqueiosAbertos, diretorioLeaseVeredito, estadoDaOportunidade, eventHash, fotografiaDeReferencia, fotografiaDoCommitDoEvento, oportunidadeDoUltimoBloqueio, parseFlags, readEvents, readTask, recoverTask, reescoparTask, reduceEvents, resolveWithin, taskContractDigest, transitionTask, validateDeliveryReady, verifyEvents };
 if (require.main === module) main().catch((error) => { process.stderr.write(`[${error.code || "ERROR"}] ${error.message}\n`); process.exitCode = 1; });

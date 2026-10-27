@@ -4,7 +4,7 @@ tipo_documento: governanca.protocolo
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-09-08
+atualizado_em: 2026-10-27
 ---
 
 # Fluxo Documental de Ponta a Ponta
@@ -195,6 +195,27 @@ O agente cientifico verifica:
 - ausencia de conflito bloqueante.
 
 Se falhar, rejeita antes de tocar dados ou consumir tentativa cientifica.
+
+### 2-bis. As duas entradas em `executando` (T-273)
+
+Quem assinou `contexto_pronto` entra em `executando` de duas formas, e as duas valem:
+
+- **rota direta**, `contexto_pronto -> executando` num ato só: `node research/ferramentas/tarefas.js
+  transition --root research/tarefas --id T-NNN --status executando --ator <signatario> --reason "..."`.
+  A lease nasce já com o orçamento de execução (`EXECUCAO_CLAIM_TTL_MS`, 4 h) e o token sai em
+  `claimLease.token` no JSON e, em linha própria, em `CLAIM_TOKEN=<token>` no stderr — guarde-o,
+  `resultado_entregue` o exige. Só o signatário entra por aqui: ator diferente, julgador da tarefa,
+  lease viva de outro dono ou signatário ausente do histórico são recusados, e quem não é o signatário
+  continua usando a rota longa, que recusa o terceiro. Mede: 195 de 214 pares
+  `contexto_pronto -> reivindicada` (depois de 25/ago) eram do mesmo ator
+  (`research/tarefas/T-272/outbox/resultado.md` §4.B);
+- **rota longa**, `contexto_pronto -> reivindicada -> executando`, como sempre: a claim lease dura
+  5 min (`CLAIM_TTL_MS`) e `executando` a renova por 4 h com `--claim-token`.
+
+`devolvida -> reivindicada -> executando` **não mudou**: o conserto de uma devolução ainda passa pela lease
+de 5 min, e passar dela sem entrar em `executando` cai em `CLAIM_LEASE_REQUIRED` (`OP-935`/`OP-937`
+seguem abertas para esse caminho). Capture o token da saída inteira de `reivindicada` e entre em
+`executando` na hora; pré-registre dentro de `executando`.
 
 ## 3. Execucao
 

@@ -4,7 +4,7 @@ tipo_documento: investigacao.objetivo
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-10-12
-atualizado_em: 2026-10-12
+atualizado_em: 2026-10-27
 ---
 
 # Objetivos de pesquisa
@@ -16,7 +16,7 @@ atualizado_em: 2026-10-12
 <!-- inicio-texto-do-dono -->
 ## Estado Atual dos Objetivos de Pesquisa
 
-Abaixo, os resultados sintetizados de cada um dos 6 macro-objetivos de engenharia e modelagem da pesquisa.
+Abaixo, os resultados sintetizados de cada um dos 7 macro-objetivos de engenharia e modelagem da pesquisa.
 
 ### Objetivo 1: Geração Determinística de Primos
 **Status: ✅ ALCANÇADO**
@@ -53,6 +53,10 @@ Formalização de análogos termodinâmicos aplicados à distribuição sequenci
 Modelo de ponte geométrica abordando o limite de erro do agrupamento analítico.
 * **Resultados e Limitações:** Foi validado matematicamente que a Roda Primorial possui rigidez elástica que impede um "Falso Zero" na reta não-crítica ($\sigma > 1/2$), pois a perturbação $O(x^\sigma)$ violaria as fronteiras rígidas do CRT. **A honestidade acadêmica exige afirmar:** Isto é um framework **condicional**. Prova a coerência com a Hipótese de Riemann baseada na identidade de Gallagher e variância tensorial, mas falta a união da prova em álgebra estrita requerida pela academia rigorosa para resolver o Problema do Milénio formalmente.
 * **Documentação Teórica:** `objetivos/obj_6_riemann_hypothesis/` e preprint `paper_primorial_dilation.md`
+
+### Objetivo 7: Algoritmo polinomial para o problema do clique máximo
+**Status: não declarado pelo dono**
+Registrado em 2026-10-27 por decisão do dono, no chat, com as palavras: *"objetivo não é diretamente P vs NP mas um algoritmo polinomial para o problema do clique maximo, pode registrar como 7"*.
 <!-- fim-texto-do-dono -->
 
 ## Notas datadas

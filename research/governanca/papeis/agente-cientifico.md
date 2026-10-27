@@ -4,7 +4,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-09-15
+atualizado_em: 2026-10-27
 ---
 
 # Papel: agente-cientifico
@@ -273,6 +273,13 @@ acessível; a `outbox` não declara o que pode ser escrito; há conflito bloquea
 
 Recusar cedo é barato. Executar tarefa mal especificada gasta a faixa de dados e não
 produz resultado utilizável.
+
+**Como se entra em `executando` (T-273).** Quem assinou `contexto_pronto` pode ir direto a
+`executando` (`transition --status executando --ator <você>`), sem passar por `reivindicada`: a
+lease de 4 h nasce no mesmo ato e o token sai em `CLAIM_TOKEN=` no stderr e em `claimLease.token`.
+Quem não assinou o bundle, ou julgou a tarefa, continua recusado. No conserto de uma devolução
+(`devolvida`) a rota é a de sempre — `reivindicada` com lease de 5 min, e `executando` logo em
+seguida com `--claim-token` (`research/governanca/FLUXO.md` §2-bis).
 
 ## 2. Hipótese antes de código
 

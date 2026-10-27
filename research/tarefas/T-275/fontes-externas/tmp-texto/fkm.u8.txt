@@ -1,0 +1,312 @@
+THE FRIEDLANDER–IWANIEC CHARACTER SUM
+
+E´TIENNE FOUVRY, EMMANUEL KOWALSKI, AND PHILIPPE MICHEL
+
+   In their paper on the exponent of distribution of the ternary divisor function, in which they break
+the large sieve barrier, Friedlander and Iwaniec [5, p. 329] encounter exponential sums which, for
+a prime modulus p, are of the form
+
+                                                      y z βγ
+                  T (α, β, γ) =                     ψ+                   ++
+                                                      x x+α y z
+                                         x,y,z∈Fp×
+
+                                         x=−α
+
+where ψ(x) = e(x/p) and α, β, γ are integral parameters.
+   As observed by Bombieri and Birch [5, p. 347] in their Appendix to [5], summing over x ﬁrst
+
+and making a change of variable gives the formula
+
+                                        βγ
+                  T (α, β, γ) = pS ,
+
+                                        αα
+
+for α = 0, where
+
+                                                         α               β
+                  S(α, β) =                           Kl2 u Kl2 1 + u
+
+                                         u∈F×p −{−1}
+
+in terms of classical (normalized) Kloosterman sums
+
+                                         1               ax + x−1        .
+                  Kl2(a) = √p                         e
+                                                                      p
+                                               x∈F×p
+
+Bombieri and Birch show ([1, Th. 1]; note the diﬀerent normalization):
+
+Theorem 1. For any p and α, β ∈ Fp×, we have
+                                                      |S(α, β)| p1/2
+
+where the implied constant is absolute.
+
+   As we observed in [3], one can also interpret the sums S(α; β) as special cases of the correlation
+sums arising in our work on algebraic twists of modular forms, and we also noted that our more
+general results and techniques had, as special case, this theorem of Birch and Bombieri.
+
+   Very recently, Y. Zhang [12, Lemma 12] made a crucial use of this estimate in his work on
+bounded gaps between primes. In view of this renewed interest, we spell out the argument of [3]
+for this special case, and make it more precise. This gives a conceptual proof of the result which
+is quite short, but which depends on two deep results of Deligne: the general form of the Riemann
+Hypothesis over ﬁnite ﬁelds [2], and the construction of Kloosterman sheaves (explained and studied
+by Katz in [8]).
+
+Proposition 2. For any prime p and any α, β ∈ Fp×, we have
+                                                     |S(α, β)| 8p1/2.
+
+    Date: June 14, 2013, 11:08.
+    Ph. M. was partially supported by the SNF (grant 200021-137488) and the ERC (Advanced Research Grant
+228304). E´. F. thanks ETH Zu¨rich, EPF Lausanne and the Institut Universitaire de France for ﬁnancial support.
+
+                                                                                        1
+We ﬁrst set up some general notation from [3]. For a prime number p, and for a function
+
+K : Fp → C and v ∈ Z/pZ, we denote by
+
+                          Kˆ (v)  =   1                         vx
+                                     p1/2             K (x)e
+                                           x (mod p)
+                                                                 p
+
+the (unitarily normalized) Fourier transform modulo p of K. Denoting by γ · z the action of PGL2
+
+(or GL2) on P1 by homographies, the correlation sums C(K; γ) of K are deﬁned for γ =  a       b  ∈
+                                                                                      c       d
+
+GL2(Fp) by
+
+(1)                       C(K; γ) =             Kˆ (γ · z)Kˆ (z).
+
+                                         z∈Fp
+                                        z=−d/c
+
+For K(x) = e(x¯/p) and K(0) = 0, we have
+
+                          Kˆ (z)     =  S(z, 1; p)    =  Kˆ (z),
+                                           √p
+
+and hence we deduce that
+
+                          S(α, β) = C K;              β  0      .
+                                                      1  α
+
+For a given prime p, we ﬁx a prime = p, and then we ﬁx an isomorphism ι : Q¯ −→ C, which
+
+we will use as an identiﬁcation when considering -adic numbers as complex numbers. Most often,
+we will omit it from the notation. For instance, there is an additve character ψ : Fp −→ Q¯ × such
+
+that ι(ψ (x)) = ψ(x) = e(x/p), and we will just denote it ψ.
+
+Lemma 3 (Deligne). With notation as above, there exists a lisse geometrically irreducible -adic
+sheaf K 2 of rank 2 on the multiplicative group over Fp such that for a ∈ Fp×, the trace of the
+geometric Frobenius of Fp acting on the stalk over a is equal to − Kl2(a). The pullback of K 2 to
+any open dense subset of the multiplicative group is still geometrically irreducible.
+
+   Furthermore, this sheaf is self-dual, tamely ramiﬁed at 0 and totally wildly ramiﬁed at ∞ with
+
+only break 1/2, hence Swan conductor 1. It is pointwise ι-pure of weight 0.
+
+See [8] for this result, and much more concerning Kloosterman sheaves (including ones parame-
+
+terizing hyper-Kloosterman sums) in particular [8, Th. 4.1.1].
+
+As a corollary, given α and β in F×p and an element γ =     β       0  ∈ PGL2(Fp), the sheaf
+                                                            1       α
+
+                                     F = K 2 ⊗ γ∗K 2
+
+is lisse and pointwise of weight 0 on U = P1 − {0, −α, ∞}, and has trace of Frobenius equal to
+
+                                                      Kl2(x) Kl2(γ · x)
+
+for all x ∈ U (Fp). Hence S(α, β) is the sum of the local traces of of this sheaf.
+   This sheaf is of rank 4. It is tamely ramiﬁed at 0 (because K 2 and γ∗K 2 are tame at 0) and
+
+totally wildly ramiﬁed at −α and ∞, with Swan conductor 2 at each of these singularities (it has
+unique break 1/2 with multiplicity 4 at these points).
+
+   Because the sheaf is lisse on U , we have
+
+                                                    Hc0(U × F¯ p, F) = 0
+
+(see,e.g., [2, (1.4.1)b]) and because the two tensor factors are geometrically irreducible on U and
+have diﬀerent singularities, so that they are not geometrically isomorphic, we have also
+
+                                                    Hc2(U × F¯ p, F) = 0
+
+                                                                                        2
+(see [2, (1.4.1)b]).
+   Because of these two properties of cohomological vanshing, the Grothendieck-Lefschetz trace
+
+formula (see, e.g., [8, 2.3.2]) gives
+
+                                         S(α, β) = − tr(Fr | Hc1(U × F¯ p, F))
+
+and Deligne’s general form of the Riemann Hypothesis [2, Th. 3.3.1] implies that all eigenvalues of
+the Frobenius acting on Hc1(U × F¯ p, F) have modulus at most p1/2, so that
+
+                                        |S(α, β)| (dim Hc1(U × F¯ p, F))p1/2.
+
+   We conclude by applying:
+
+Lemma 4. We have                 dim Hc1(U × F¯ p, F) = 8
+for α, β ∈ F×p .
+
+Proof. We have    dim Hc1(U × F¯ p, F) = −χc(U × F¯ p, F),
+where
+
+χc(U × F¯ p, F) = dim Hc0(U × F¯ p, F) − dim Hc1(U × F¯ p, F) + dim Hc1(U × F¯ p, F)
+
+since the Hc0 and Hc2 cohomology groups vanish. By the Euler-Poincar´e characteristic formula (see,
+e.g, [8, 2.3.1]), we have
+
+χc(U × F¯ p, F) = rank(F)χc(U × F¯ p) − Swan0(F) − Swan−α(F) − Swan∞(F).
+
+Since U = P1 − {0, −α, ∞}, its Euler-Poincar´e characteristic us −1, and since we have
+
+                                Swan0(F) = 0,  Swan−α(F) = Swan∞(F) = 2,
+by the above, we get the result.
+
+Remark 5. In fact, one can show with some more knowledge of Kloosterman sheaves that an
+estimate of the form |C(K; γ)| Cp1/2, with C absolute, holds (in that case) for all γ = 1 in
+
+PGL2(Fp).
+
+   We add some further comments:
+   (1) The Friedlander-Iwaniec sum is also used by Heath-Brown [6] in his improvement of the
+exponent of distribution for d3. As in our own further improvement [4] (for prime moduli) the sum
+appears more naturally by “dimension reduction” from another exponential sum (see [6, (3.10), p.
+36]):
+
+Proposition 6. For p prime and a ∈ F×p , let
+
+                                               1               x+y+z
+                  Kl3(a) = p                              e
+                                                  xyz=a           p
+
+be the hyper-Kloosterman sum in two variables. We have
+
+                             βa                Kl2  1     Kl2    α       1        α  0      1
+       Kl3(a)Kl3(αa)e p =                           t          t+β   − p2 = C K;  β  1  − p2 .
+a∈F×p                            t=0,−β
+
+                                                       3
+Proof. Expanding the Kloosterman sums and exchanging the sums, the left-hand side is
+
+                   1                                              1α
+                                        ψ(x + y + u + v) δ − + β − 1
+                   p2      x,y,u,v∈Fp×                             xy uv
+
+by orthogonality of characters. Introducing a variable t = (xy)−1 = α(uv)−1 − β which is in
+Fp× − {−β}, and summing over t ﬁrst, we get
+
+                           1                                               1
+                                             ψ(x + y)                ψ(u + v) − p2
+                           p
+                              t=0,−β xy=t−1            uv=α/(t+β)
+
+which is equal to
+
+                                                   1           α        1
+                                        Kl2 t Kl2 t + β − p2 .
+                              t=0,−β
+
+The left-hand side, when spelled out explicitly, is a ﬁve-variable character sum, and the Bombieri-
+
+Birch estimate gives square-root cancellation in these terms. In terms of correlation sums, the
+
+left-hand side is a correlation sum corresponding to the Fourier transform of a → Kl3(a) and to
+an upper-triangular matrix. We note that we can also prove the Bombieri-Birch estimate directly
+
+using this diﬀerent form.
+
+(2) The correlation sums C(K; γ) also occur (often for other matrices γ than the ones above)
+
+in other papers: one of Pitt [11, Th. 3] and one of Munshi [10, §5.2, p. 8, line -6] (and they are
+
+special cases of the sums appearing in [3]).
+
+(3) One can investigate some properties of the Friedlander-Iwaniec sums numerically. For p =
+
+541, 1151 and 1451, we found for instance that the second moment M2 is very close to 1, where
+
+                                                1              S(α, β) k
+                              Mk = (p − 1)2                       √p ,
+                                                      α,β∈Fp×
+
+while the fourth moment M4 is close to 3. Because of the Larsen alternative (see [9]; note that
+S(α, β) is real), this suggests that S(α, β) is itself the local trace of a lisse sheaf of rank 8 on
+G × G (which can indeed be proved, at least on a dense subset, using higher-direct images) which
+is geometrically irreducible and has geometric monodromy group either (special?) orthogonal or
+symplectic. Thus one may expect an equidistribution statement for these sums according to the
+traces of random Haar-distributed matrices of elements in USp8, SO8 or O8. We hope to come
+back to this question.
+
+   (4) Here is a slightly diﬀerent viewpoint on the sum which might clarify the argument we use for
+readers with analytic number theory background: we can view the coeﬃcients
+
+                              a1(x) = − Kl2(x), a2(x) = − Kl2(γ · x)
+
+for x ∈ Fp as “Fourier coeﬃcients” (or better Hecke eigenvalues) of a cusp form on a subgroup of
+GL2(Fp(T )), associated to the primes T − x of the ring Fp[T ] (this follows from Drinfeld’s work on
+the Langlands correspondance for GL2 over function ﬁelds; these automorphic forms are cuspidal
+because the Kloosterman sheaves are geometrically irreducible). Then an estimate of the type
+
+                                                a1(x)a2(x)        √  p
+
+                                             x
+
+is an incarnation of the Riemann Hypothesis for the Rankin-Selberg L-function associated to these
+
+two cusp forms, together with the absence of pole of this L-function, a property which holds because
+
+the cusp forms are distinct – essentially for the trivial reason that their conductor (in the sense
+
+of set of ramiﬁed primes) are not the same... This is therefore in exact analogy with the Prime
+
+                                                       4
+Number Theorems for classical cusp forms over Q (see, e.g.,[7, Th. 5.15, Prop. 5.22] for this type
+of conditional results); the crucial uniformity in p can then be seen as coming from a uniform
+conductor estimate.
+
+   However, although one could quote results to prove the Birch–Bombieri estimate in this manner,
+this would be a very perverse approach, as the Riemann Hypothesis for cusp forms (and Rankin-
+Selberg convolutions) over function ﬁelds, which was proved by Laﬀorgue, proceeds by reducing to
+Deligne’s geometric results anyway...
+
+                                                        References
+
+  [1] B.J. Birch and E. Bombieri: On some exponential sums, Appendix to [5].
+  [2] P. Deligne: La conjecture de Weil, II, Publ. Math. IHE´S 52 (1980), 137–252.
+  [3] E´. Fouvry, E. Kowalski and Ph. Michel: Algebraic twists of modular forms and Hecke orbits, preprint (2012).
+  [4] E´. Fouvry, E. Kowalski and Ph. Michel: On the exponent of distribution of the ternary divisor function, preprint
+
+       (2013).
+  [5] J. Friedlander and H. Iwaniec: Incomplete Kloosterman sums and a divisor problem, Annals of Math. 121
+
+       (1985), 319–350.
+  [6] D.R. Heath–Brown: The divisor function d3(n) in arithmetic progressions, Acta Arith. 47 (1986), 29–56.
+  [7] H. Iwaniec and E. Kowalski: Analytic number theory, A.M.S. Coll. Publ. 53 (2004).
+  [8] N.M. Katz: Gauss sums, Kloosterman sums and monodromy groups, Annals of Math. Studies 116, Princeton
+
+       Univ. Press (1988).
+  [9] N.M. Katz: Larsen’s alternative, moments and the monodromy of Lefschetz pencils, in “Contributions to auto-
+
+       morphic forms, geometry, and number theory (collection in honor of J. Shalika’s 60th birthday)”, J. Hopkins
+       Univ. Press (2004), 521–560.
+ [10] R. Munshi: Shifted convolution sums for GL(3) × GL(2), preprint arXiv:1202.1157v1
+ [11] N. Pitt: On shifted convolutions of ζ3(s) with automorphic L-functions, Duke Math. J. 77 (1995), 383–406.
+ [12] Y. Zhang: Bounded gaps between primes, to appear in Annals of Math.
+    Universite´ Paris Sud, Laboratoire de Mathe´matique, Campus d’Orsay, 91405 Orsay Cedex, France
+    E-mail address: etienne.fouvry@math.u-psud.fr
+    ETH Zu¨rich – D-MATH, Ra¨mistrasse 101, CH-8092 Zu¨rich, Switzerland
+    E-mail address: kowalski@math.ethz.ch
+    EPFL/SB/IMB/TAN, Station 8, CH-1015 Lausanne, Switzerland
+    E-mail address: philippe.michel@epfl.ch
+
+                                                                                        5
+

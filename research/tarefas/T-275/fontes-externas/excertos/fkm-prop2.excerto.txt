@@ -1,0 +1,18 @@
+[... linhas omitidas 1-39 do texto integral ...]
+Bombieri and Birch show ([1, Th. 1]; note the diﬀerent normalization):
+Theorem 1. For any p and α, β ∈ Fp×, we have
+|S(α, β)| p1/2
+where the implied constant is absolute.
+As we observed in [3], one can also interpret the sums S(α; β) as special cases of the correlation
+sums arising in our work on algebraic twists of modular forms, and we also noted that our more
+general results and techniques had, as special case, this theorem of Birch and Bombieri.
+Very recently, Y. Zhang [12, Lemma 12] made a crucial use of this estimate in his work on
+bounded gaps between primes. In view of this renewed interest, we spell out the argument of [3]
+for this special case, and make it more precise. This gives a conceptual proof of the result which
+is quite short, but which depends on two deep results of Deligne: the general form of the Riemann
+Hypothesis over ﬁnite ﬁelds [2], and the construction of Kloosterman sheaves (explained and studied
+by Katz in [8]).
+Proposition 2. For any prime p and any α, β ∈ Fp×, we have
+|S(α, β)| 8p1/2.
+Date: June 14, 2013, 11:08.
+Ph. M. was partially supported by the SNF (grant 200021-137488) and the ERC (Advanced Research Grant

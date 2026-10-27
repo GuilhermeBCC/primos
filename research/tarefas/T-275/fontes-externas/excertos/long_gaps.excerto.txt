@@ -1,0 +1,56 @@
+IMPROVED LONG GAPS BETWEEN PRIMES
+OPENAI
+Abstract. We prove that, for all suﬃciently large X,
+G(X ) ≫ log X(log2 X)2 log4 X
+(log3 X)2 ,
+where G(X) is the largest gap between consecutive primes not exceeding X and logj denotes the
+j-fold iterated logarithm. The proof is due to GPT 6 Astra.
+1. Introduction
+Let pn denote the nth prime and let G(X) = maxpn+1≤X (pn+1 − pn). We write logj for the j-fold
+iterated logarithm. Westzynthius [15] ﬁrst proved that G(X)/ log X → ∞. Erdős [3] subsequently
+obtained
+G(X ) ≫ log X log2 X ,
+(log3 X)2
+and Rankin [14] improved this to
+G(X ) ≫ log X log2 X log4 X . (1.1)
+(log3 X )2
+Erdős discussed the diﬃculty of improving Rankin’s estimate in [4], and later asked whether its
+constant could be made arbitrarily large [5], originally oﬀering a $10,000 prize for this improve-
+ment [1]. This was proved independently by Maynard [11] and by Ford, Green, Konyagin and
+Tao [8]. Their subsequent joint work [9] gave the quantitative bound
+G(X) ≫ log X log2 X log4 X .
+log3 X
+More recently, an argument by GPT 5.6 Sol [13], posted on the Erdős Problems website [1], gives
+the further bound
+G(X) ≫ log X log2 X ,
+log4 X
+improving the work of Ford, Green, Konyagin and Tao and the subsequent joint work with Maynard.
+We prove the following bound.
+Theorem 1.1. There is an absolute constant c > 0 such that, for all suﬃciently large X,
+G(X ) ≥ c log X(log2 X)2 log4 X .
+(log3 X)2
+This improves (1.1) by a factor log2 X. The main input is the following statement about translates
+of a set of integers. Put Q(x) = p≤x p.
+Proposition 1.2 (Short translates). There is an absolute constant 0 < δ < 1/2 such that the
+following holds for all suﬃciently large x. Let x < H ≤ x(log x)2, let Q = Q(x), and let S ⊆
+[1, H] ∩ Z have cardinality k ≤ δx. For every integer 0 ≤ b < Q, there is an integer 1 ≤ t ≤ ex such
+that b + Qt + s is composite for every s ∈ S.
+1
+The estimates are uniform in H, b, and S. Section 2 outlines the choice of weight and its
+truncation. Section 3 deduces Theorem 1.1 from Proposition 1.2; Section 4 proves the proposition.
+All implicit constants are absolute unless a dependence is indicated.
+In the accompanying GitHub repository openai/LongGapsBetweenPrimes, we have included a
+complete Lean proof of Theorem 1.1 in LongGapsBetweenPrimes.lean.
+[... linhas omitidas 67-74 do texto integral ...]
+z = xC , x D = eκx, T = ⌊ex⌋.
+y = exp (log x)C ,
+We choose δ suﬃciently small in terms of these constants. The auxiliary primes lie in (z, y], and
+P = z<p≤y p is their product. For large x, we have H < z < y < Q. The lower cutoﬀ z makes
+interactions between diﬀerent forms small; the upper cutoﬀ y leaves room to truncate a product of
+divisor sums at D and still average it over 1 ≤ t ≤ T .
+[... linhas omitidas 83-174 do texto integral ...]
+3. The Erdős–Rankin construction
+The deduction is a straightforward modiﬁcation of the Erdős–Rankin argument, as presented
+in [6, §2.2]. We use Proposition 1.2 in place of the ﬁnal assignment of a distinct unused prime to
+each remaining position.
+Proof of Theorem 1.1 assuming Proposition 1.2. For a suﬃciently small absolute constant η > 0,

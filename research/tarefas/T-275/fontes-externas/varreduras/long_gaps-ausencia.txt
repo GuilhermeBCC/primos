@@ -1,0 +1,68 @@
+{
+  "motor": "rg-harness",
+  "motor_versao": "ripgrep 14.1.1 (rev eecfd55deb)",
+  "motor_porque": "nao ha binario `rg` no PATH; o ripgrep que responde aqui e o embutido no executavel do Claude Code, despachado por ARGV0=rg. Rota FRAGIL: o caminho e versionado e some quando o harness atualizar",
+  "semantica_matcher": "ripgrep com reconferencia JavaScript apenas das linhas devolvidas; divergencia inversa nao aferida",
+  "paridade_bidirecional_aferida": false,
+  "consultas": [
+    "Jacobsthal",
+    "covering system",
+    "primorial",
+    "Maier",
+    "Pomerance",
+    "Iwaniec",
+    "Konyagin",
+    "Erdős–Rankin"
+  ],
+  "modo": "literal",
+  "ignorar_caso": true,
+  "raizes": [
+    "research/tarefas/T-275/fontes-externas/tmp-texto/long_gaps.u8.txt"
+  ],
+  "arquivos_declarados": [],
+  "arquivos_varridos": 1,
+  "arquivos_ilegiveis": [],
+  "linhas_divergentes": 0,
+  "lotes_do_motor": 1,
+  "hits": [
+    {
+      "termo": "Konyagin",
+      "arquivo": "research/tarefas/T-275/fontes-externas/tmp-texto/long_gaps.u8.txt",
+      "linha": 30,
+      "trecho": "ment [1]. This was proved independently by Maynard [11] and by Ford, Green, Konyagin and"
+    },
+    {
+      "termo": "Konyagin",
+      "arquivo": "research/tarefas/T-275/fontes-externas/tmp-texto/long_gaps.u8.txt",
+      "linha": 42,
+      "trecho": "improving the work of Ford, Green, Konyagin and Tao and the subsequent joint work with Maynard."
+    },
+    {
+      "termo": "Erdős–Rankin",
+      "arquivo": "research/tarefas/T-275/fontes-externas/tmp-texto/long_gaps.u8.txt",
+      "linha": 175,
+      "trecho": "3. The Erdős–Rankin construction"
+    },
+    {
+      "termo": "Erdős–Rankin",
+      "arquivo": "research/tarefas/T-275/fontes-externas/tmp-texto/long_gaps.u8.txt",
+      "linha": 177,
+      "trecho": "The deduction is a straightforward modiﬁcation of the Erdős–Rankin argument, as presented"
+    },
+    {
+      "termo": "Konyagin",
+      "arquivo": "research/tarefas/T-275/fontes-externas/tmp-texto/long_gaps.u8.txt",
+      "linha": 572,
+      "trecho": "[8] K. Ford, B. Green, S. Konyagin and T. Tao, Large gaps between consecutive prime numbers, Ann. of Math. (2)"
+    },
+    {
+      "termo": "Konyagin",
+      "arquivo": "research/tarefas/T-275/fontes-externas/tmp-texto/long_gaps.u8.txt",
+      "linha": 575,
+      "trecho": "[9] K. Ford, B. Green, S. Konyagin, J. Maynard and T. Tao, Long gaps between primes, J. Amer. Math. Soc. 31,"
+    }
+  ],
+  "total_hits": 6,
+  "controle_positivo": null,
+  "conclusao": "6 ocorrencia(s) para as consultas declaradas em 1 arquivo(s)"
+}

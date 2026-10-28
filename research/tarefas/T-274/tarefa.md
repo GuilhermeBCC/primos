@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-274
-estado_operacional: criada
+estado_operacional: montando_contexto
 papel: agente-cientifico
 classe: plataforma
 prioridade: 3
 criterio_de_morte: morre se, num teste automatizado, algum destes casos for aceito (devolvida a partir de em_revisao por ator que nao abriu o degrau; por integrador; por executor; sem RC-T-NNN no motivo; concluida pelo ator que devolveu), ou se, em 30 tarefas entregues depois da mudanca, a taxa de devolucoes de em_conformidade que citam parecer do critico com fechamento sem bloqueante (42 em 213 tarefas que chegaram a em_conformidade, 0,197 por tarefa, medido por medir_fluxo_t272.js, chave A.elegiveis) nao cair abaixo de 0,138 (queda de 30%), ou se a mediana do laco de devolucao (hoje 5 transicoes) subir
 criado_em: 2026-10-27T00:40:47.808Z
-atualizado_em: 2026-10-27T00:40:47.808Z
+atualizado_em: 2026-10-28T02:23:16.006Z
 ---
 
 # T-274 — Aresta em_revisao para devolvida do critico, restrita ao ajuste de achado proprio, com as guardas de separacao nomeadas

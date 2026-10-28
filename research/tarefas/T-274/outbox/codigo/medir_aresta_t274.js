@@ -17,6 +17,7 @@ const { pareceresEm } = require("../../../../ferramentas/revisao-critica.js");
 const RAIZ = path.resolve(__dirname, "../../../../..");
 const TSV = path.join(RAIZ, "research/tarefas/T-272/outbox/tabelas/devolucoes.tsv");
 const norm = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+function medir() {
 const linhas = fs.readFileSync(TSV, "utf8").trim().split("\n"); const cab = linhas[0].split("\t");
 const rows = linhas.slice(1).map((l) => { const c = l.split("\t"); return Object.fromEntries(cab.map((k, i) => [k, c[i]])); });
 const E = rows.filter((r) => r.de === "em_conformidade" && r.repasse === "true" && r.crit_fechou_sem_bloq === "true");
@@ -52,6 +53,12 @@ const out = { instrumento: "medir_aresta_t274.js", motor: process.version,
   controle_positivo: { RC_T_272_achado: !!ctrl, ator: ctrl && ctrl.ator, severidade: ctrl && ctrl.severidade },
   E: E.length, G1: G1.length, G: G.length, X: X.length, X_sobre_G: G.length ? Math.round(1000 * X.length / G.length) / 1000 : null, G_sem_proximo_em_revisao: semProximo,
   transicoes_poupadas_se_G: G.length, casos };
+return out;
+}
+module.exports = { medir };
+if (require.main === module) {
+const out = medir();
 const i = process.argv.indexOf("--saida"); const txt = JSON.stringify(out, null, 1) + "\n";
 if (i >= 0) fs.writeFileSync(process.argv[i + 1], txt); else process.stdout.write(txt);
 console.error(`E=${out.E} G1=${out.G1} G=${out.G} X=${out.X} X/G=${out.X_sobre_G} ctrl=${out.controle_positivo.RC_T_272_achado}`);
+}

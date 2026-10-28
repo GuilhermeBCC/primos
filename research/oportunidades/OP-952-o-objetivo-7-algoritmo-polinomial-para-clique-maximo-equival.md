@@ -4,7 +4,7 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aceita
+estado: encerrada
 origem: T-276 proposta 3 (RC-T-276, achado 4)
 papel_alvo: revisor-integrador
 criado_em: 2026-10-27

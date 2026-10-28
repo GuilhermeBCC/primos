@@ -57,6 +57,12 @@ Implementacao (se escolhida): editar COPIA de tarefas.js em tmpdir, testar, so e
 
 | caminho | motivo |
 |---|---|
+| research/ferramentas/metadata.js | dependencia estatica de tarefas.js/revisao-critica.js, nao lida na etapa 1; mudanca e aresta em NEXT/exigirSeparacao/transitionTask; regressao coberta pela suite executada |
+| research/ferramentas/lease.js | dependencia estatica de tarefas.js/revisao-critica.js, nao lida na etapa 1; mudanca e aresta em NEXT/exigirSeparacao/transitionTask; regressao coberta pela suite executada |
+| research/ferramentas/papeis.js | dependencia estatica de tarefas.js/revisao-critica.js, nao lida na etapa 1; mudanca e aresta em NEXT/exigirSeparacao/transitionTask; regressao coberta pela suite executada |
+| research/ferramentas/propor.js | dependencia estatica de tarefas.js/revisao-critica.js, nao lida na etapa 1; mudanca e aresta em NEXT/exigirSeparacao/transitionTask; regressao coberta pela suite executada |
+| research/ferramentas/montar-contexto.js | dependencia estatica de tarefas.js/revisao-critica.js, nao lida na etapa 1; mudanca e aresta em NEXT/exigirSeparacao/transitionTask; regressao coberta pela suite executada |
+| research/ferramentas/historico.js | dependencia estatica de tarefas.js/revisao-critica.js, nao lida na etapa 1; mudanca e aresta em NEXT/exigirSeparacao/transitionTask; regressao coberta pela suite executada |
 | research/ferramentas/despertar.js | lido na etapa 0 so nas linhas ~1324-1366 (ator_devolucao filtra em_revisao: o despertar ja respeita a guarda); consumidor de tarefas.js, regressao coberta pela suite executada |
 | research/ferramentas/planejar.js, montar-contexto.js, propor.js, metadata.js, papeis.js, evidencia.js, historico.js, zeladoria.js, retrospectiva.js, painel/ | consumidoras; aresta ACRESCENTADA, nenhuma removida; regressao pela suite |
 | research/testes/*.test.js | a suite e EXECUTADA como regressao; 420 KB estourariam o teto; helpers lidos na etapa 0 |

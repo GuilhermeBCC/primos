@@ -12,7 +12,7 @@ atualizado_em: 2026-10-27
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 950.
+Total: 954.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -107,6 +107,10 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-950 | `defeito` | aberta | — | T-273 (integrador-T273-s1; RC-T-273 achado 3) | 2026-10-27 | [[research/oportunidades/OP-950-lease-de-execucao-adquirida-antes-da-checagem-de-separacao-a]] |
 | OP-951 | `registro` | aberta | — | T-273 (integrador-T273-s1; RC-T-273 achado 2) | 2026-10-27 | [[research/oportunidades/OP-951-res-t-273-secao-3-atribui-a-rejeicao-de-r1b-a-op-426-op-446-]] |
 | OP-952 | `registro` | aberta | — | T-276 proposta 3 (RC-T-276, achado 4) | 2026-10-27 | [[research/oportunidades/OP-952-o-objetivo-7-algoritmo-polinomial-para-clique-maximo-equival]] |
+| OP-953 | `registro` | aberta | — | T-275 / RC-T-275 | 2026-10-27 | [[research/oportunidades/OP-953-nota-datada-em-draft-artigo-fase1-tex-l-218-fgkmt-como-estad]] |
+| OP-954 | `defeito` | aberta | — | T-275 / RC-T-275 | 2026-10-27 | [[research/oportunidades/OP-954-uniformidade-elliott-halberstam-md-territorio-novo-nenhum-bv]] |
+| OP-955 | `pesquisa` | aberta | — | T-275 / RC-T-275 | 2026-10-27 | [[research/oportunidades/OP-955-linha-de-base-gulosa-de-erdos-rankin-para-o-annealing-da-fre]] |
+| OP-956 | `pesquisa` | aberta | — | T-275 / RC-T-275 | 2026-10-27 | [[research/oportunidades/OP-956-vao-de-literatura-artigo-principal-de-primegaps186-e-corpos-]] |
 
 ## Aceitas
 

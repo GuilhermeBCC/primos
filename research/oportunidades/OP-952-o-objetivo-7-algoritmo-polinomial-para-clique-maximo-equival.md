@@ -4,7 +4,7 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: aceita
 origem: T-276 proposta 3 (RC-T-276, achado 4)
 papel_alvo: revisor-integrador
 criado_em: 2026-10-27
@@ -35,4 +35,4 @@ Esta oportunidade falha se se mostrar que "algoritmo polinomial para clique máx
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**aceita** — planejador-OP952-s1, 2026-10-27. Critério: tipo registro (classe 5, legítima), duplicata não achada (busca da própria OP), critério de morte presente e vivo (o texto do dono diz "o problema do clique maximo", sem restrição de família), menor conserto nomeado (uma nota datada, sem tocar o texto do dono). Motivo: o conserto já existe — a Nota 2 em `research/objetivos/OBJETIVOS.md` (## Notas datadas, entre as marcas `inicio-nota T-276 / OP-952`), escrita ao fechar T-276 (entrada 5 de `OBJETIVOS.log.md`). Não crio tarefa. Fica aceita para o revisor-integrador conferir a Nota 2 contra o critério desta OP e fazer aceita → encerrada (protocolo §5); não encerro.

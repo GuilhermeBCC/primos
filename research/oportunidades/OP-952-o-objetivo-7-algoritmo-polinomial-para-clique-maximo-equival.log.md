@@ -18,3 +18,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-10-27 | sistema | T-276 proposta 3 (RC-T-276, achado 4) | criacao | achado em T-276 proposta 3 (RC-T-276, achado 4): O Objetivo 7 (algoritmo polinomial para clique maximo) equivale logicamente a P = NP, embora o texto do dono diga que nao e diretamente P vs NP | d58c50f2216c |
 | 2 | 2026-10-27 | revisor-critico | T-276 proposta 3 | extensao | corpo preenchido: argumento logico P=NP, fonte secundaria, criterio de morte e busca de duplicata | d04695387321 |
+| 3 | 2026-10-27 | planejador | planejador-OP952-s1 | extensao | aberta -> aceita: registro com criterio de morte vivo e conserto ja nomeado; Nota 2 de OBJETIVOS.md (T-276) ja o atende, resta ao revisor-integrador aceita -> encerrada | a92e3b0da32b |

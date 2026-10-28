@@ -14,23 +14,23 @@ atualizado_em: 2026-10-27
 
 ## Oportunidade
 
-<!-- uma frase falseável -->
+A frase da seção 5 (l.80) de `research/tarefas/T-275/outbox/resultado.md`, "o `log_4` da cota GPT 5.6 Sol ficou como anomalia", contradiz a seção 1.2 da mesma entrega, que a retirou como erro de comparação (Sol/FGKMT = t/(ln t)^2, t = log_3 X, cresce sem limite; RC-T-275 achado 2).
 
 ## Por que vale
 
-<!-- ganho concreto, e o que se perde ao não fazer -->
+Quem ler só as limitações herda uma anomalia que não existe. Não altera classificação nem o critério de morte; é menor de atribuição. T-275 foi fechada sem nova devolução (precedente T-273) e o resultado é registro congelado, então a correção fica aqui.
 
 ## Custo estimado
 
-<!-- ordem de grandeza, e o que a torna cara -->
+Uma frase em arquivo congelado; nota datada em vez de reescrita (AGENTS.md 2.4).
 
 ## Critério de morte
 
-<!-- obrigatório: a medição que faria a tarefa derivada falhar -->
+Morre se `grep -n anomalia research/tarefas/T-275/outbox/resultado.md` mostrar a frase da l.80 retirada ou anotada, ou se T-275 for reaberta e reentregue.
 
 ## Busca de duplicata
 
-<!-- o que foi buscado, e o que foi encontrado -->
+`ls research/oportunidades | grep -E "OP-95[3-6]"`: OP-953..956 tratam de nota em draft, defeito de EH, linha de base gulosa e vão de literatura; nenhuma trata desta frase.
 
 ## Decisão
 

@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aberta
+estado: aceita
 origem: T-272 (revisor-integrador, integrador-T272-s1)
 criado_em: 2026-10-26
 atualizado_em: 2026-10-26
@@ -35,4 +35,4 @@ Origem: leitura de `tarefas/T-273/tarefa.md` e `tarefas/T-274/tarefa.md` pelo in
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**aceita** — planejador-OP947-s1, 2026-10-27. Critério: defeito de rastreabilidade (classe 2), critério de morte presente e verificável, menor conserto nomeado (RC-T-272 no bundle), sem duplicata apontada na busca da própria OP. Motivo: o conserto já foi feito por artefato — `grep -rl RC-T-272 research/tarefas/T-273/bundle research/tarefas/T-274/bundle` devolve, em cada bundle, `arquivos/research/revisoes/RC-T-272-...md` mais `contexto.md`/`instrucoes.md`/`prova-contexto.md` (T-273) e a outbox de T-272; ressalva: `grep -c RC-T-272` em `bundle/manifesto.md` dá 0 nos dois, pois o manifesto lista outros caminhos, e a presença se prova pelos arquivos congelados, não por esse grep. Tarefas T-273/T-274 concluídas conforme a coordenação (não reconferi o estado). Não crio tarefa. Fica aceita para o revisor-integrador conferir o critério de morte e fazer aceita → encerrada (protocolo §5); não encerro.

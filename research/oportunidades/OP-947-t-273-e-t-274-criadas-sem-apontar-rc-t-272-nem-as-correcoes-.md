@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aceita
+estado: encerrada
 origem: T-272 (revisor-integrador, integrador-T272-s1)
 criado_em: 2026-10-26
-atualizado_em: 2026-10-26
+atualizado_em: 2026-10-27
 ---
 
 # OP-947 — T-273 e T-274 criadas sem apontar RC-T-272 nem as correcoes de escopo de B e A

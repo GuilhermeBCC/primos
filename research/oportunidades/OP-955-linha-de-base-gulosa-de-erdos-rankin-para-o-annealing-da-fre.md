@@ -14,23 +14,23 @@ atualizado_em: 2026-10-27
 
 ## Oportunidade
 
-<!-- uma frase falseável -->
+Implementar a escolha gulosa de uma classe residual por primo (descrita em long_gaps.pdf §3) para B <= 307 e comparar com o annealing da Frente G (lacuna composta de 1726) da uma linha de base barata.
 
 ## Por que vale
 
-<!-- ganho concreto, e o que se perde ao não fazer -->
+Linha de base para a Frente G a custo baixo; sem ela nao se sabe se o annealing supera a heuristica do artigo. E hipotese, nao resultado: transferencia gera hipotese, nao prova.
 
 ## Custo estimado
 
-<!-- ordem de grandeza, e o que a torna cara -->
+Baixo a medio: um script e uma comparacao em B fixo.
 
 ## Critério de morte
 
-<!-- obrigatório: a medição que faria a tarefa derivada falhar -->
+Morre se a escolha gulosa, no regime finito com B fixo e sem primos auxiliares acima do crivo, nao puder ser definida, ou cobrir menos que o annealing em todos os B testados (risco alto de falsa analogia, RES-T-275 §6).
 
 ## Busca de duplicata
 
-<!-- o que foi buscado, e o que foi encontrado -->
+Sem busca alem do resultado de T-275; o planejador confere a Frente G.
 
 ## Decisão
 

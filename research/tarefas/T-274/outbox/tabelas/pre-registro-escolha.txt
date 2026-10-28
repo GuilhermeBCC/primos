@@ -1,0 +1,25 @@
+PRE-REGISTRO T-274 — escolha entre BASE, N (so norma) e A (aresta em_revisao -> devolvida do critico)
+escrito por cientifico-T274-s1 em 2026-10-27, ANTES de qualquer medicao ou prototipo (nada foi medido nem construido quando este arquivo foi hasheado).
+
+OPCOES
+  BASE  nada muda (controle).
+  N     so norma: papel do critico manda escrever o achado de ajuste como "pedido de ajuste" no parecer (com "menor conserto") e o papel do integrador manda devolve-lo sem rejulgar. Nenhuma linha de tarefas.js muda.
+  A     aresta em_revisao -> devolvida em tarefas.js (a da tarefa), com as guardas: so o ator que abriu em_revisao (atoresDe em_revisao, ultimo degrau); motivo cita RC-T-NNN existente, com alvo = a tarefa, ator = o devolvedor, severidade maior|menor, corpo escrito, e traz "menor conserto: <>=20 caracteres>"; QUORUM_INSUFICIENTE para concluida inalterado (o devolvedor, por ser juiz de merito, continua barrado de concluida e de devolvida a partir de em_conformidade); a guarda de em_revisao (devolveram.includes(ator)) inalterada, isto e: quem devolveu NAO abre em_revisao da volta seguinte; o integrador continua obrigatorio (nao ha aresta em_revisao -> concluida).
+
+DADO: a lista de devolucoes elegiveis e a de T-272 (tabelas/devolucoes.tsv, geradas por medir_fluxo_t272.js): de=em_conformidade, repasse=true, crit_fechou_sem_bloq=true (E; 42 segundo RES-T-272). Eventos e pareceres lidos do disco por outbox/codigo/medir_aresta_t274.js.
+
+MEDIDAS
+  M1 (ganho aplicavel): G = numero das E em que, ao tempo da devolucao, a guarda de A teria ACEITO a devolucao feita pelo critico: o motivo da devolucao do integrador cita RC-T-NNN; existe esse parecer, alvo cobre a tarefa, ator = o ator do ultimo em_revisao anterior a devolucao, severidade maior|menor, corpo escrito; e o corpo do parecer contem "menor conserto" (sem diferenca de caixa/acento). G1 = o mesmo sem a exigencia do texto "menor conserto". Cada caso em G poupa 1 transicao (em_revisao->em_conformidade->devolvida vira em_revisao->devolvida) e 1 ordem de integrador.
+  M2 (custo de ator): X = numero de casos de G em que, na historia real, o proximo ator a abrir em_revisao depois da devolucao e o mesmo que abriu o em_revisao anterior (A o barraria e exigiria um segundo critico distinto). X/G.
+  M3 (guardas, em copia de tarefas.js em tmpdir): bateria de casos de recusa/aceite: (a) devolvida a partir de em_revisao por ator que nao abriu o degrau; (b) por integrador (ator que so fecha em_conformidade/concluida); (c) pelo executor; (d) sem RC-T-NNN no motivo; (d2) RC inexistente / de outra tarefa / de outro ator / bloqueante / sem "menor conserto"; (e) concluida pelo ator que devolveu; (f) o devolvedor abre em_revisao da volta seguinte; (g) o devolvedor reivindica o conserto; (h) em_conformidade -> devolvida por quem abriu/fechou em_revisao continua QUORUM_INSUFICIENTE; (i) caminho completo em_revisao -> devolvida -> reivindicada -> executando -> resultado_entregue -> em_revisao (outro critico) -> em_conformidade -> concluida (terceiro ator). Pontuacao = casos corretos / casos. Mutantes: remover cada guarda e contar quantos testes caem.
+  M4 (diff): linhas removidas/alteradas dentro de exigirSeparacao (git diff --no-index --numstat sobre o trecho), medidas na copia.
+  M5 (suite): node test/run.js completo com a mudanca no arquivo vivo.
+  N: ganho medido = 0 transicoes e 0 ordens por construcao (nenhuma transicao deixa de existir; o integrador continua precisando de uma ordem para devolver). Isto e [juizo] declarado; nao e medicao.
+
+REGRA DE DECISAO (ordem fixa)
+  R0  limiar de ganho: G >= 18 (o limiar que T-272 pre-registrou: ceil(0,005 x 3430), lido de medicao_t272.json A.limiar). G < 18: A e rejeitada, nada se implementa.
+  R1  limiar de custo de ator: X/G <= 0,5. X/G > 0,5: A e rejeitada (a maioria dos ganhos exigiria um ator a mais, e a regra de manter a guarda do devolvedor nao admite relaxar).
+  R2  implementabilidade: com R0 e R1 passando, A e construida em copia; M3 = 100% de acertos, M4 <= 3 linhas removidas/alteradas em exigirSeparacao, M5 verde (suite completa, 0 falhas), catraca PASSOU. Qualquer falha: A e desfeita (arquivo vivo intacto).
+  R3  se A for rejeitada em R0/R1/R2: decisao = BASE; N so seria implementada se tivesse ganho medido > 0, o que (por M-N acima) nao tem. A rejeicao e resultado valido e fecha a tarefa com a medida.
+  R4  se A passar R0-R2: A vence N e BASE.
+  Escolhas minhas declaradas e nao ajustadas depois de ver dado: o limiar X/G de 0,5; a exigencia de severidade maior|menor; a exigencia textual "menor conserto"; a contagem de 1 transicao poupada por caso. O criterio de morte empirico da tarefa (queda >= 30% da taxa declarada em tarefa.md, ver [relato: tarefa.md de T-274, criterio_de_morte], em 30 tarefas) NAO e decidivel hoje e fica PENDENTE para vigia.

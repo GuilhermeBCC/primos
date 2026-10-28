@@ -80,3 +80,19 @@ Registrado em 2026-10-27 por decisão do dono, no chat, com as palavras: *"objet
 > e condicional a correcao do manuscrito, que o projeto nao julgou. Registro historico: o texto
 > do dono acima desta nota nao foi alterado.
 <!-- fim-nota T-228 / OP-878 -->
+
+### Nota 2 - alvo: Objetivo 7, "Algoritmo polinomial para o problema do clique máximo"
+
+<!-- inicio-nota T-276 / OP-952 -->
+> **Nota datada - 2026-10-27 (T-276, `falhou` por critério de morte; registro OP-952; base RES-T-276 e RC-T-276).**
+> (1) Equivalência: o problema de decisão CLIQUE é NP-completo (Karp 1972, não lido; página Wikipedia
+> *Clique problem*, fonte secundária, lida por ferramenta). Logo um algoritmo polinomial para o clique
+> máximo implica P = NP, e P = NP daria tal algoritmo por busca binária no tamanho. É argumento lógico,
+> juízo e não experimento; o texto do dono acima não foi alterado. (2) O que T-276 apurou: a 378
+> (`openai/math`, ETH falsa) conta #k-SAT em tempo subexponencial; se estiver correta, a codificação
+> padrão com circuito de limiar de O(v) portas daria clique máximo em 2^{o(v)}, que é subexponencial
+> e **não polinomial**. Essa derivação é condicional à correção da 378 e ao circuito de limiar (fonte
+> não lida), e nenhum revisor externo a verificou. A 378 não contém algoritmo para clique, nenhuma linha
+> do projeto ligada ao Objetivo 7 mudou de leitura, e a rota ficou como registro R1. Esta nota não retrata
+> nem enfraquece o objetivo.
+<!-- fim-nota T-276 / OP-952 -->

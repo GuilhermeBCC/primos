@@ -14,23 +14,23 @@ atualizado_em: 2026-10-27
 
 ## Oportunidade
 
-<!-- uma frase falseável -->
+O artigo principal 'Improved short gaps between primes' (ref. [8] de short_gaps_numerics.pdf) nao esta no repositorio PrimeGaps186 e os corpos de Polymath 8b e de FGKMT foram lidos so por abstract; fechar o vao permite afirmar o que implica DHL[40,2] e comparar com 246.
 
 ## Por que vale
 
-<!-- ganho concreto, e o que se perde ao não fazer -->
+Afirmacao de ausencia ou comparacao fina depende do corpo (AGENTS.md 2.11); sem isso o 186 condicional fica sem comparacao verificada.
 
 ## Custo estimado
 
-<!-- ordem de grandeza, e o que a torna cara -->
+Baixo: localizar e ler tres textos.
 
 ## Critério de morte
 
-<!-- obrigatório: a medição que faria a tarefa derivada falhar -->
+Morre se os textos forem lidos e nenhuma afirmacao do projeto ou de T-275 mudar, ou se o artigo principal nao for achado em fonte publica (o vao permanece registrado).
 
 ## Busca de duplicata
 
-<!-- o que foi buscado, e o que foi encontrado -->
+Sem busca alem de RES-T-275 e fontes-externas/README.md.
 
 ## Decisão
 

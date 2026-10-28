@@ -15,23 +15,23 @@ atualizado_em: 2026-10-27
 
 ## Oportunidade
 
-<!-- uma frase falseável -->
+uniformidade_elliott_halberstam.md §5 afirma que nao existe na literatura BV com nivel > 1/2 para qualquer familia de modulos, e o §3 do mesmo documento (l.75) e paper_primorial_dilation.md citam Zhang/Maynard-Tao com nivel > 1/2.
 
 ## Por que vale
 
-<!-- ganho concreto, e o que se perde ao não fazer -->
+Corrigir antes de qualquer uso do 'Territorio novo' em texto externo; o defeito independe dos tres repositorios openai e foi confirmado em RC-T-275 pelas linhas 75 e 117 do arquivo no bundle de T-275.
 
 ## Custo estimado
 
-<!-- ordem de grandeza, e o que a torna cara -->
+Baixo: nota datada ou correcao de escopo (modulos primoriais contra familias gerais).
 
 ## Critério de morte
 
-<!-- obrigatório: a medição que faria a tarefa derivada falhar -->
+Morre se a leitura das duas passagens mostrar que 'qualquer familia de modulos' restringe a primoriais e nao contradiz o §3.
 
 ## Busca de duplicata
 
-<!-- o que foi buscado, e o que foi encontrado -->
+Leitura das linhas 75 e 117 do arquivo no bundle de T-275; sem busca de duplicata alem de RES-T-275 G5a.
 
 ## Decisão
 

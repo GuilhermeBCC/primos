@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-275
 ator: critico-T275-s1
 severidade: maior
-estado: aberta
+estado: resolvida
 origem: revisao critica de T-275
 criado_em: 2026-10-27T23:22:32-03:00
-atualizado_em: 2026-10-27T23:22:32-03:00
+atualizado_em: 2026-10-27T23:30:06-03:00
 ---
 
 # RC-T-275 — T-275: Objetivo 7 fora do mapeamento (refeito aqui, criterio de morte segue disparado); anomalia de GPT 5.6 Sol e erro de comparacao; resto sobrevive

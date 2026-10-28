@@ -2,7 +2,7 @@
  "instrumento": "medir_aresta_t274.js",
  "motor": "v26.7.0",
  "denominador": {
-  "devolucoes_total_no_disco": 105,
+  "devolucoes_total_no_disco": 106,
   "E_lista_tsv": 42,
   "tarefas_lidas": 277
  },

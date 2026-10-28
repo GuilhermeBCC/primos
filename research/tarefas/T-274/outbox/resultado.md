@@ -22,7 +22,7 @@ atualizado_em: 2026-10-27
 
 ## 2. Medicao — [medicao]
 
-Gerador: `node research/tarefas/T-274/outbox/codigo/medir_aresta_t274.js --saida research/tarefas/T-274/outbox/tabelas/medir_aresta_t274.json` (motor `node v26.7.0`; saida `tabelas/medir_aresta_t274.json`). Denominador: 277 tarefas lidas, 105 transicoes para `devolvida` no disco, lista E de 42 (de `T-272/outbox/tabelas/devolucoes.tsv`: `de=em_conformidade`, `repasse=true`, `crit_fechou_sem_bloq=true`). Controle positivo: `RC-T-272` reencontrado como parecer de T-272 (`ator critico-T272-s1`, severidade `maior`) — `controle_positivo.RC_T_272_achado: true`.
+Gerador: `node research/tarefas/T-274/outbox/codigo/medir_aresta_t274.js --saida research/tarefas/T-274/outbox/tabelas/medir_aresta_t274.json` (motor `node v26.7.0`; saida `tabelas/medir_aresta_t274.json`). Denominador: 277 tarefas lidas, 106 transicoes para `devolvida` no disco (105 na primeira corrida; uma devolucao de outra tarefa entrou entre as corridas; E, G, X identicos), lista E de 42 (de `T-272/outbox/tabelas/devolucoes.tsv`: `de=em_conformidade`, `repasse=true`, `crit_fechou_sem_bloq=true`). Controle positivo: `RC-T-272` reencontrado como parecer de T-272 (`ator critico-T272-s1`, severidade `maior`) — `controle_positivo.RC_T_272_achado: true`.
 
 | grandeza | valor | leitura |
 |---|---|---|

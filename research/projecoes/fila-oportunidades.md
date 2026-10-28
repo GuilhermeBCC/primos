@@ -12,7 +12,7 @@ atualizado_em: 2026-10-27
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 954.
+Total: 956.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -106,11 +106,12 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-949 | `defeito` | aberta | — | T-273 (integrador-T273-s1; RC-T-273 achado 1) | 2026-10-27 | [[research/oportunidades/OP-949-claim-ttl-ms-sem-teto-na-aresta-contexto-pronto-executando-e]] |
 | OP-950 | `defeito` | aberta | — | T-273 (integrador-T273-s1; RC-T-273 achado 3) | 2026-10-27 | [[research/oportunidades/OP-950-lease-de-execucao-adquirida-antes-da-checagem-de-separacao-a]] |
 | OP-951 | `registro` | aberta | — | T-273 (integrador-T273-s1; RC-T-273 achado 2) | 2026-10-27 | [[research/oportunidades/OP-951-res-t-273-secao-3-atribui-a-rejeicao-de-r1b-a-op-426-op-446-]] |
-| OP-952 | `registro` | aberta | — | T-276 proposta 3 (RC-T-276, achado 4) | 2026-10-27 | [[research/oportunidades/OP-952-o-objetivo-7-algoritmo-polinomial-para-clique-maximo-equival]] |
 | OP-953 | `registro` | aberta | — | T-275 / RC-T-275 | 2026-10-27 | [[research/oportunidades/OP-953-nota-datada-em-draft-artigo-fase1-tex-l-218-fgkmt-como-estad]] |
 | OP-954 | `defeito` | aberta | — | T-275 / RC-T-275 | 2026-10-27 | [[research/oportunidades/OP-954-uniformidade-elliott-halberstam-md-territorio-novo-nenhum-bv]] |
 | OP-955 | `pesquisa` | aberta | — | T-275 / RC-T-275 | 2026-10-27 | [[research/oportunidades/OP-955-linha-de-base-gulosa-de-erdos-rankin-para-o-annealing-da-fre]] |
 | OP-956 | `pesquisa` | aberta | — | T-275 / RC-T-275 | 2026-10-27 | [[research/oportunidades/OP-956-vao-de-literatura-artigo-principal-de-primegaps186-e-corpos-]] |
+| OP-957 | `registro` | aberta | — | T-275 / RC-T-275-r2 | 2026-10-27 | [[research/oportunidades/OP-957-t-275-resultado-md-l-80-secao-5-ainda-chama-o-log-4-da-cota-]] |
+| OP-958 | `pesquisa` | aberta | — | T-274 outbox/propostas.md, confirmada por critico-T274-s1 (RC-T-274) | 2026-10-27 | [[research/oportunidades/OP-958-variante-de-t-274-o-critico-que-devolveu-por-em-revisao-reab]] |
 
 ## Aceitas
 
@@ -998,4 +999,5 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-932 | `pesquisa` | encerrada | — | T-253 | 2026-10-14 | [[research/oportunidades/OP-932-sd-de-theta-no-nulo-de-t-245-foi-medido-com-replicas-correla]] |
 | OP-941 | `pesquisa` | encerrada | — | RC-T-266 juizo sobre x=0.5 | 2026-10-14 | [[research/oportunidades/OP-941-comparar-f-x-do-psie-original-com-v2-previsao-1-2-em-x-1-2-e]] |
 | OP-943 | `registro` | encerrada | — | T-270 | 2026-10-26 | [[research/oportunidades/OP-943-sidecars-de-fontes-t225-dizem-que-o-license-nao-foi-baixado-]] |
+| OP-952 | `registro` | encerrada | — | T-276 proposta 3 (RC-T-276, achado 4) | 2026-10-27 | [[research/oportunidades/OP-952-o-objetivo-7-algoritmo-polinomial-para-clique-maximo-equival]] |
 

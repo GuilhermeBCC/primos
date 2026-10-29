@@ -89,7 +89,56 @@ camada 3 e reduz à metade o trabalho das camadas de cima, mas **não destrava c
 global, ainda sobram 60 números livres na camada 6. Isso confirma, por medida, a frase de EPS
 de que a dificuldade para m > 3 é intrínseca.
 
+## 3. Com a regularidade do Paley (feito em 2026-10-29, a pedido do dono)
+
+O Paley é transitivo nos vértices, nas arestas e nas não-arestas. Então toda contagem
+**enraizada** (presa a um vértice, a uma aresta ou a uma não-aresta) é igual para todas as
+raízes. Isso gera equações de produto: para dois tipos enraizados F₁ e F₂ com a mesma raiz,
+Σ_raiz r(F₁)·r(F₂) = (nº de raízes)·r(F₁)·r(F₂). O lado esquerdo é linear nas contagens da
+camada k (|F₁|+|F₂|−|raiz| = k), mais termos das camadas de baixo. Saída de
+`node binomio-paley-regular.js` (números novos por camada, posto igual módulo os dois primos):
+
+| camada k | tipos | L | L+S | +raiz vértice | +raiz aresta | +raiz não-aresta |
+|--:|--:|--:|--:|--:|--:|--:|
+| 3 | 4 | 2 | 1 | 0 | 0 | 0 |
+| 4 | 11 | 7 | 4 | 2 | 1 | 1 |
+| 5 | 34 | 23 | 12 | 5 | 2 | 2 |
+| 6 | 156 | 122 | 60 | 28 | 8 | 8 |
+
+**Controles, que passaram:**
+
+- camada 3 → 0: Goodman (c₃ decidido pelos graus);
+- camada 4 → 1: EPS 1981 (só k₄, ou seja f(p), é novo). No lab sato-tate, c₄ depende de u, um
+  invariante de p = a²+b² (`STATUS_GLOBAL_POS_512.md`).
+
+**Comparação com o lab sato-tate** (leitura de `STATUS_GLOBAL_POS_512.md` l. 24 e
+`pesquisa/estado-historico.md` l. 71):
+
+- c₅ = p(p−1)/40 · c₃(Γ), com 3072·c₃(Γ) = p³ − 54p² + 866p − 3579 + 12u(p−19) + 15·T₅. Além do
+  u (camada 4), aparece **um** invariante novo, T₅. O modelo permite **até 2** números novos na
+  camada 5 inteira (34 contagens). É compatível: c₅ é uma só dessas contagens.
+- Na camada 6, o modelo diz que **as 156 contagens induzidas de 6 vértices do Paley são
+  decididas pelas camadas de baixo mais no máximo 8 números novos**. O ajuste de W₃ que o
+  `DOSSIE_C6.md` derrubou usava 34 parâmetros. Esta cota (juízo) é uma razão quantitativa a
+  mais para desconfiar daquele ajuste: se a camada 6 inteira precisa de ≤ 8 números novos, um
+  ajuste com 34 parâmetros livres não está medindo estrutura.
+
+**Limites desta seção:**
+
+- 8 é cota superior. Faltam transitividade em triângulos e outras simetrias do Paley.
+- "Sabendo as camadas de baixo" inclui produtos dessas contagens, como u², que podem entrar de
+  forma não linear. A cota conta números novos, não a forma da fórmula.
+- Os coeficientes das equações de produto não foram conferidos contra contagens reais do
+  Paley. A evidência de que estão certos são os dois controles (camadas 3 e 4).
+
 ## Próximo passo possível (não feito)
+
+Achar **quais** são os ≤ 8 números novos da camada 6, isto é, uma base das contagens livres.
+Depois, medir esses números em Paley reais e ver quantos deles W₃ e os invariantes do lab
+sato-tate já explicam. Isso pertence a `LAB-SATO-TATE-VERTICAL-CLIQUES` e deve entrar por tarefa
+daquele lab.
+
+## Próximo passo anterior (feito na seção 3)
 
 Acrescentar ao modelo a regularidade forte e a transitividade do Paley (contagens enraizadas
 num vértice e numa aresta). Medir quantos números livres sobram em cada camada, e comparar com

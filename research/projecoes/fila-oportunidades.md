@@ -12,7 +12,7 @@ atualizado_em: 2026-10-29
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 960.
+Total: 962.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -111,9 +111,10 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-957 | `registro` | aberta | — | T-275 / RC-T-275-r2 | 2026-10-27 | [[research/oportunidades/OP-957-t-275-resultado-md-l-80-secao-5-ainda-chama-o-log-4-da-cota-]] |
 | OP-958 | `pesquisa` | aberta | — | T-274 outbox/propostas.md, confirmada por critico-T274-s1 (RC-T-274) | 2026-10-27 | [[research/oportunidades/OP-958-variante-de-t-274-o-critico-que-devolveu-por-em-revisao-reab]] |
 | OP-959 | `registro` | aberta | — | dono (chat 2026-10-28) + T-275 resultado.md l.69 | 2026-10-28 | [[research/oportunidades/OP-959-regra-do-dono-para-f-03-e-objetivo-7-frente-c-entra-so-se-aj]] |
-| OP-960 | `pesquisa` | aberta | — | T-278 / RC-T-278 | 2026-10-28 | [[research/oportunidades/OP-960-medir-horas-em-bloqueada-das-42-entradas-r05-de-t-278-e-a-re]] |
 | OP-961 | `defeito` | aberta | — | integracao de T-278 (integrador-T278-s1): rerun do critico regravou outbox/tabelas/resumo_t278.json com 3788/3496 eventos; critico restaurou 3787/3495 por sed; sha256 atual f1190562...2308 confere com resultado.md sec.5 (comando sha256sum). Script grava por padrao em outbox/tabelas (linhas 83-84, grep writeFileSync); reproducao sem --saida-dir sobrescreve; saida cresce com cada transicao nova no repositorio, entao o sha declarado so reproduz sobre o snapshot da execucao. Edicao de artefato do executor por critico e ato fora do papel; merito nao decidido aqui. | 2026-10-28 | [[research/oportunidades/OP-961-classificar-bloqueios-t278-js-regrava-a-propria-saida-na-out]] |
 | OP-962 | `pesquisa` | aberta | — | dono (chat 2026-10-29) + busca do arquiteto | 2026-10-29 | [[research/oportunidades/OP-962-anthropic-publicou-refutacao-independente-de-eth-anthropics-]] |
+| OP-963 | `pesquisa` | aberta | — | T-279 outbox/propostas.md | 2026-10-29 | [[research/oportunidades/OP-963-horas-em-bloqueada-das-r05-de-t-278-mostram-distribuicao-ass]] |
+| OP-964 | `defeito` | aberta | — | T-279 outbox/propostas.md | 2026-10-29 | [[research/oportunidades/OP-964-pareceresem-varre-research-inteira-a-cada-chamada-t-279]] |
 
 ## Aceitas
 
@@ -345,6 +346,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-681 | `registro` | em_tarefa | — | DEC-009 secao 5, item aberto; constituido com portador apos parecer adversarial medir que o item sem portador era teste impossivel | 2026-09-08 | [[research/oportunidades/OP-681-guardiao-da-barra-de-evidencia-o-que-impede-o-fluxo-de-afrou]] |
 | OP-692 | `pesquisa` | em_tarefa | — | DEC-011, licao 4 (programa antes do enxame) | 2026-09-09 | [[research/oportunidades/OP-692-o-acervo-nao-declara-qual-problema-do-milenio-mira-nem-a-rot]] |
 | OP-694 | `defeito` | em_tarefa | — | DEC-011, licao 3 (prioridade sem publicar) | 2026-09-09 | [[research/oportunidades/OP-694-nenhum-artefato-do-acervo-tem-prova-de-existencia-fora-deste]] |
+| OP-960 | `pesquisa` | em_tarefa | — | T-278 / RC-T-278 | 2026-10-28 | [[research/oportunidades/OP-960-medir-horas-em-bloqueada-das-42-entradas-r05-de-t-278-e-a-re]] |
 
 ## Sem desfecho (a tarefa terminou e nada as resolveu)
 

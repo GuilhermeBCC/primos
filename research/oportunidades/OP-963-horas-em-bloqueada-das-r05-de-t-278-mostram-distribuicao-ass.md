@@ -14,23 +14,23 @@ atualizado_em: 2026-10-29
 
 ## Oportunidade
 
-<!-- uma frase falseável -->
+Separando as 40 saidas de R05 por quem a espera aguarda (ator disponivel x decisao do dono x congelamento), a mediana de 114,6 h se decompoe em parte evitavel e parte inevitavel.
 
 ## Por que vale
 
-<!-- ganho concreto, e o que se perde ao não fazer -->
+T-279 (`research/tarefas/T-279/outbox/tabelas/horas_r05.tsv`, gerado por `medir_t279.js`): das 40 R05 com saida, mediana 114,646 h, Q1 9,504 h, Q3 490,845 h; 9 de 40 saem em <= 4 h e 17 em >= 168 h (`awk` sobre a coluna 9). A mediana mistura espera que uma aresta lateral atacaria com espera inevitavel; sem separar, ela nao e custo evitavel (RES-T-279 §7). Ao nao fazer, fica sem resposta se R05 e custo real.
 
 ## Custo estimado
 
-<!-- ordem de grandeza, e o que a torna cara -->
+Um script de leitura sobre os mesmos eventos e `horas_r05.tsv`, mais classificacao do motivo de cada saida; um ciclo. Nao mede conserto.
 
 ## Critério de morte
 
-<!-- obrigatório: a medição que faria a tarefa derivada falhar -->
+Falha se menos de 20 das 40 saidas puderem ser classificadas sem ambiguidade entre espera por ator e espera por decisao; limiar proposto, o planejador pode ajustar.
 
 ## Busca de duplicata
 
-<!-- o que foi buscado, e o que foi encontrado -->
+Origem: propostas.md #1 de T-279. Busca de duplicata nao feita pelo integrador alem de listar a fila na criacao; fica para a triagem.
 
 ## Decisão
 

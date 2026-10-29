@@ -15,23 +15,23 @@ atualizado_em: 2026-10-29
 
 ## Oportunidade
 
-<!-- uma frase falseável -->
+`pareceresEm` (research/ferramentas/revisao-critica.js) varre e parseia todo research/ por consulta; um indice unico por varredura reduziria o custo de medicoes sobre pareceres.
 
 ## Por que vale
 
-<!-- ganho concreto, e o que se perde ao não fazer -->
+`medir_t279.js` chamou `pareceresEm` uma vez por tarefa citada e a execucao levou cerca de 3 min de parede (relato do executor em RES-T-279 §6; o critico reproduziu cerca de 3 min em RC-T-279). Custo por chamada isolada nao foi medido (propostas.md #2). Ao nao fazer, toda medicao futura sobre pareceres paga a varredura inteira.
 
 ## Custo estimado
 
-<!-- ordem de grandeza, e o que a torna cara -->
+Pequeno: indice em memoria por processo em `varrerPareceres`; exige parecer do critico por tocar ferramenta do fluxo.
 
 ## Critério de morte
 
-<!-- obrigatório: a medição que faria a tarefa derivada falhar -->
+Falha se, medido isoladamente, o tempo por chamada de `pareceresEm` for menor que 100 ms ou o indice nao reduzir o tempo total de `medir_t279.js` em pelo menos metade; limiares propostos.
 
 ## Busca de duplicata
 
-<!-- o que foi buscado, e o que foi encontrado -->
+Origem: propostas.md #2 de T-279. Duplicata nao buscada alem da fila na criacao; fica para a triagem.
 
 ## Decisão
 

@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-279
 ator: critico-T279-s1
 severidade: maior
-estado: aberta
+estado: resolvida
 origem: revisao critica de T-279
 criado_em: 2026-10-29T13:33:24-03:00
-atualizado_em: 2026-10-29T13:33:24-03:00
+atualizado_em: 2026-10-29T13:41:16-03:00
 ---
 
 # RC-T-279 — T-279 horas reproduzem, mas X/G 0.385 contra 0.793 nao sustenta custo menor

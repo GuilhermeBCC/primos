@@ -1,0 +1,577 @@
+{
+ "instrumento": "medir_aresta_t274.js",
+ "motor": "v26.7.0",
+ "denominador": {
+  "devolucoes_total_no_disco": 106,
+  "E_lista_tsv": 42,
+  "tarefas_lidas": 277
+ },
+ "controle_positivo": {
+  "RC_T_272_achado": true,
+  "ator": "critico-T272-s1",
+  "severidade": "maior"
+ },
+ "E": 42,
+ "G1": 30,
+ "G": 29,
+ "X": 23,
+ "X_sobre_G": 0.793,
+ "G_sem_proximo_em_revisao": 0,
+ "transicoes_poupadas_se_G": 29,
+ "casos": [
+  {
+   "tarefa": "T-052",
+   "seq": "29",
+   "devolvedor": "agente-3",
+   "critico_abriu": "agente-2",
+   "citados": [
+    "RC-T-052"
+   ],
+   "G1": false,
+   "G": false,
+   "proximo_em_revisao": "agente-2",
+   "mesmo_critico_depois": true
+  },
+  {
+   "tarefa": "T-053",
+   "seq": "10",
+   "devolvedor": "codex-root",
+   "critico_abriu": "agente-3",
+   "citados": [
+    "RC-T-053"
+   ],
+   "G1": false,
+   "G": false,
+   "proximo_em_revisao": "agente-3",
+   "mesmo_critico_depois": true
+  },
+  {
+   "tarefa": "T-053",
+   "seq": "16",
+   "devolvedor": "sub-agente-2-a",
+   "critico_abriu": "agente-3",
+   "citados": [
+    "RC-T-053"
+   ],
+   "G1": false,
+   "G": false,
+   "proximo_em_revisao": "agente-3",
+   "mesmo_critico_depois": true
+  },
+  {
+   "tarefa": "T-064",
+   "seq": "10",
+   "devolvedor": "saneamento-a",
+   "critico_abriu": "agente-2",
+   "citados": [
+    "RC-T-064"
+   ],
+   "G1": true,
+   "G": true,
+   "proximo_em_revisao": "saneamento-c",
+   "mesmo_critico_depois": false
+  },
+  {
+   "tarefa": "T-077",
+   "seq": "10",
+   "devolvedor": "codex-root",
+   "critico_abriu": "agente-3",
+   "citados": [
+    "RC-T-077"
+   ],
+   "G1": true,
+   "G": true,
+   "proximo_em_revisao": "sub-agente-2-k",
+   "mesmo_critico_depois": false
+  },
+  {
+   "tarefa": "T-077",
+   "seq": "21",
+   "devolvedor": "sub-agente-3-k",
+   "critico_abriu": "sub-agente-2-k",
+   "citados": [
+    "RC-T-077"
+   ],
+   "G1": false,
+   "G": false,
+   "proximo_em_revisao": "sub-agente-3-m",
+   "mesmo_critico_depois": false
+  },
+  {
+   "tarefa": "T-077",
+   "seq": "27",
+   "devolvedor": "sub-agente-1-aa",
+   "critico_abriu": "sub-agente-3-m",
+   "citados": [
+    "RC-T-077"
+   ],
+   "G1": false,
+   "G": false,
+   "proximo_em_revisao": "sub-agente-3-p",
+   "mesmo_critico_depois": false
+  },
+  {
+   "tarefa": "T-083",
+   "seq": "10",
+   "devolvedor": "agente-1",
+   "critico_abriu": "agente-3",
+   "citados": [
+    "RC-T-083"
+   ],
+   "G1": false,
+   "G": false,
+   "proximo_em_revisao": "agente-3",
+   "mesmo_critico_depois": true
+  },
+  {
+   "tarefa": "T-084",
+   "seq": "10",
+   "devolvedor": "saneamento-a",
+   "critico_abriu": "agente-3",
+   "citados": [
+    "RC-T-084"
+   ],
+   "G1": true,
+   "G": true,
+   "proximo_em_revisao": "saneamento-c",
+   "mesmo_critico_depois": false
+  },
+  {
+   "tarefa": "T-100",
+   "seq": "24",
+   "devolvedor": "sub-agente-2-o",
+   "critico_abriu": "agente-2",
+   "citados": [
+    "RC-T-100"
+   ],
+   "G1": false,
+   "G": false,
+   "proximo_em_revisao": "agente-3",
+   "mesmo_critico_depois": false
+  },
+  {
+   "tarefa": "T-107",
+   "seq": "13",
+   "devolvedor": "sub-agente-2-a",
+   "critico_abriu": "agente-2",
+   "citados": [
+    "RC-T-107"
+   ],
+   "G1": true,
+   "G": true,
+   "proximo_em_revisao": "agente-2",
+   "mesmo_critico_depois": true
+  },
+  {
+   "tarefa": "T-109",
+   "seq": "23",
+   "devolvedor": "agente-1",
+   "critico_abriu": "agente-3",
+   "citados": [
+    "RC-T-109",
+    "RC-T-159"
+   ],
+   "G1": true,
+   "G": true,
+   "proximo_em_revisao": "agente-3",
+   "mesmo_critico_depois": true
+  },
+  {
+   "tarefa": "T-119",
+   "seq": "18",
+   "devolvedor": "agente-3",
+   "critico_abriu": "agente-2",
+   "citados": [
+    "RC-T-119"
+   ],
+   "G1": false,
+   "G": false,
+   "proximo_em_revisao": "agente-2",
+   "mesmo_critico_depois": true
+  },
+  {
+   "tarefa": "T-120",
+   "seq": "10",
+   "devolvedor": "sub-agente-1-k",
+   "critico_abriu": "agente-1",
+   "citados": [
+    "RC-T-120"
+   ],
+   "G1": true,
+   "G": true,
+   "proximo_em_revisao": "agente-1",
+   "mesmo_critico_depois": true
+  },
+  {
+   "tarefa": "T-120",
+   "seq": "16",
+   "devolvedor": "sub-agente-1-p",
+   "critico_abriu": "agente-1",
+   "citados": [
+    "RC-T-120"
+   ],
+   "G1": true,
+   "G": true,
+   "proximo_em_revisao": "agente-1",
+   "mesmo_critico_depois": true
+  },
+  {
+   "tarefa": "T-120",
+   "seq": "22",
+   "devolvedor": "sub-agente-1-r",
+   "critico_abriu": "agente-1",
+   "citados": [
+    "RC-T-120"
+   ],
+   "G1": true,
+   "G": true,
+   "proximo_em_revisao": "agente-3",
+   "mesmo_critico_depois": false
+  },
+  {
+   "tarefa": "T-120",
+   "seq": "34",
+   "devolvedor": "sub-agente-1-s",
+   "critico_abriu": "agente-1",
+   "citados": [
+    "RC-T-107"
+   ],
+   "G1": false,
+   "G": false,
+   "proximo_em_revisao": "agente-3",
+   "mesmo_critico_depois": false
+  },
+  {
+   "tarefa": "T-123",
+   "seq": "10",
+   "devolvedor": "sub-agente-1-o",
+   "critico_abriu": "agente-2",
+   "citados": [
+    "RC-T-123"
+   ],
+   "G1": true,
+   "G": true,
+   "proximo_em_revisao": "agente-2",
+   "mesmo_critico_depois": true
+  },
+  {
+   "tarefa": "T-123",
+   "seq": "22",
+   "devolvedor": "sub-agente-2-n",
+   "critico_abriu": "agente-2",
+   "citados": [
+    "RC-T-123",
+    "RC-T-106",
+    "RC-T-072"
+   ],
+   "G1": true,
+   "G": true,
+   "proximo_em_revisao": "agente-2",
+   "mesmo_critico_depois": true
+  },
+  {
+   "tarefa": "T-123",
+   "seq": "28",
+   "devolvedor": "sub-agente-2-p",
+   "critico_abriu": "agente-2",
+   "citados": [
+    "RC-T-123",
+    "RC-T-072",
+    "RC-T-106",
+    "RC-T-114"
+   ],
+   "G1": true,
+   "G": true,
+   "proximo_em_revisao": "agente-2",
+   "mesmo_critico_depois": true
+  },
+  {
+   "tarefa": "T-148",
+   "seq": "46",
+   "devolvedor": "sub-agente-1-x",
+   "critico_abriu": "agente-3",
+   "citados": [
+    "RC-T-148",
+    "RC-T-159"
+   ],
+   "G1": false,
+   "G": false,
+   "proximo_em_revisao": "agente-3",
+   "mesmo_critico_depois": true
+  },
+  {
+   "tarefa": "T-167",
+   "seq": "10",
+   "devolvedor": "agente-3",
+   "critico_abriu": "agente-1",
+   "citados": [],
+   "G1": false,
+   "G": false,
+   "proximo_em_revisao": "agente-1",
+   "mesmo_critico_depois": true
+  },
+  {
+   "tarefa": "T-173",
+   "seq": "10",
+   "devolvedor": "sub-auditoria-integrador",
+   "critico_abriu": "agente-1",
+   "citados": [
+    "RC-T-173"
+   ],
+   "G1": true,
+   "G": true,
+   "proximo_em_revisao": "agente-1",
+   "mesmo_critico_depois": true
+  },
+  {
+   "tarefa": "T-174",
+   "seq": "10",
+   "devolvedor": "agente-1",
+   "critico_abriu": "agente-2",
+   "citados": [
+    "RC-T-174"
+   ],
+   "G1": true,
+   "G": true,
+   "proximo_em_revisao": "agente-2",
+   "mesmo_critico_depois": true
+  },
+  {
+   "tarefa": "T-175",
+   "seq": "10",
+   "devolvedor": "agente-1",
+   "critico_abriu": "agente-2",
+   "citados": [
+    "RC-T-159",
+    "RC-T-175"
+   ],
+   "G1": true,
+   "G": true,
+   "proximo_em_revisao": "agente-2",
+   "mesmo_critico_depois": true
+  },
+  {
+   "tarefa": "T-175",
+   "seq": "16",
+   "devolvedor": "agente-1",
+   "critico_abriu": "agente-2",
+   "citados": [
+    "RC-T-159",
+    "RC-T-175"
+   ],
+   "G1": true,
+   "G": true,
+   "proximo_em_revisao": "sub-agente-1-al",
+   "mesmo_critico_depois": false
+  },
+  {
+   "tarefa": "T-180",
+   "seq": "10",
+   "devolvedor": "agente-3",
+   "critico_abriu": "agente-2",
+   "citados": [
+    "RC-T-180"
+   ],
+   "G1": true,
+   "G": true,
+   "proximo_em_revisao": "agente-1",
+   "mesmo_critico_depois": false
+  },
+  {
+   "tarefa": "T-184",
+   "seq": "10",
+   "devolvedor": "agente-4",
+   "critico_abriu": "agente-1",
+   "citados": [
+    "RC-T-184"
+   ],
+   "G1": true,
+   "G": true,
+   "proximo_em_revisao": "agente-1",
+   "mesmo_critico_depois": true
+  },
+  {
+   "tarefa": "T-190",
+   "seq": "10",
+   "devolvedor": "codex-ator-d",
+   "critico_abriu": "codex-ator-a",
+   "citados": [
+    "RC-T-190"
+   ],
+   "G1": false,
+   "G": false,
+   "proximo_em_revisao": "codex-ator-b",
+   "mesmo_critico_depois": false
+  },
+  {
+   "tarefa": "T-225",
+   "seq": "10",
+   "devolvedor": "integrador-T225-s1",
+   "critico_abriu": "critico-T225-s1",
+   "citados": [
+    "RC-T-225"
+   ],
+   "G1": true,
+   "G": true,
+   "proximo_em_revisao": "critico-T225-s1",
+   "mesmo_critico_depois": true
+  },
+  {
+   "tarefa": "T-228",
+   "seq": "10",
+   "devolvedor": "integrador-T228-s1",
+   "critico_abriu": "critico-T228-s1",
+   "citados": [
+    "RC-T-228"
+   ],
+   "G1": true,
+   "G": true,
+   "proximo_em_revisao": "critico-T228-s1",
+   "mesmo_critico_depois": true
+  },
+  {
+   "tarefa": "T-232",
+   "seq": "10",
+   "devolvedor": "integrador-T232-s1",
+   "critico_abriu": "critico-T232-s1",
+   "citados": [
+    "RC-T-232"
+   ],
+   "G1": true,
+   "G": true,
+   "proximo_em_revisao": "critico-T232-s1",
+   "mesmo_critico_depois": true
+  },
+  {
+   "tarefa": "T-240",
+   "seq": "10",
+   "devolvedor": "integrador-T240-s1",
+   "critico_abriu": "critico-T240-s1",
+   "citados": [
+    "RC-T-240"
+   ],
+   "G1": true,
+   "G": true,
+   "proximo_em_revisao": "critico-T240-s1",
+   "mesmo_critico_depois": true
+  },
+  {
+   "tarefa": "T-245",
+   "seq": "19",
+   "devolvedor": "integrador-T245-s1",
+   "critico_abriu": "critico-T245-s1",
+   "citados": [
+    "RC-T-245"
+   ],
+   "G1": true,
+   "G": true,
+   "proximo_em_revisao": "critico-T245-s1",
+   "mesmo_critico_depois": true
+  },
+  {
+   "tarefa": "T-248",
+   "seq": "13",
+   "devolvedor": "integrador-T248-s1",
+   "critico_abriu": "critico-T248-s1",
+   "citados": [
+    "RC-T-248"
+   ],
+   "G1": true,
+   "G": true,
+   "proximo_em_revisao": "critico-T248-s1",
+   "mesmo_critico_depois": true
+  },
+  {
+   "tarefa": "T-249",
+   "seq": "10",
+   "devolvedor": "integrador-T249-s1",
+   "critico_abriu": "critico-T249-s1",
+   "citados": [
+    "RC-T-249"
+   ],
+   "G1": true,
+   "G": true,
+   "proximo_em_revisao": "critico-T249-s1",
+   "mesmo_critico_depois": true
+  },
+  {
+   "tarefa": "T-253",
+   "seq": "10",
+   "devolvedor": "integrador-T253-s1",
+   "critico_abriu": "critico-T253-s1",
+   "citados": [
+    "RC-T-253"
+   ],
+   "G1": true,
+   "G": false,
+   "proximo_em_revisao": "critico-T253-s1",
+   "mesmo_critico_depois": true
+  },
+  {
+   "tarefa": "T-265",
+   "seq": "10",
+   "devolvedor": "integrador-T265-s1",
+   "critico_abriu": "critico-T265-s1",
+   "citados": [
+    "RC-T-265",
+    "RC-T-263"
+   ],
+   "G1": true,
+   "G": true,
+   "proximo_em_revisao": "critico-T265-s1",
+   "mesmo_critico_depois": true
+  },
+  {
+   "tarefa": "T-266",
+   "seq": "10",
+   "devolvedor": "integrador-T266-s1",
+   "critico_abriu": "critico-T266-s1",
+   "citados": [
+    "RC-T-266"
+   ],
+   "G1": true,
+   "G": true,
+   "proximo_em_revisao": "critico-T266-s1",
+   "mesmo_critico_depois": true
+  },
+  {
+   "tarefa": "T-267",
+   "seq": "10",
+   "devolvedor": "integrador-T267-s1",
+   "critico_abriu": "critico-T267-s1",
+   "citados": [
+    "RC-T-267"
+   ],
+   "G1": true,
+   "G": true,
+   "proximo_em_revisao": "critico-T267-s1",
+   "mesmo_critico_depois": true
+  },
+  {
+   "tarefa": "T-268",
+   "seq": "10",
+   "devolvedor": "integrador-T268-s1",
+   "critico_abriu": "critico-T268-s1",
+   "citados": [
+    "RC-T-268"
+   ],
+   "G1": true,
+   "G": true,
+   "proximo_em_revisao": "critico-T268-s1",
+   "mesmo_critico_depois": true
+  },
+  {
+   "tarefa": "T-270",
+   "seq": "10",
+   "devolvedor": "integrador-T270-s1",
+   "critico_abriu": "critico-T270-s1",
+   "citados": [
+    "RC-T-270"
+   ],
+   "G1": true,
+   "G": true,
+   "proximo_em_revisao": "critico-T270-s1",
+   "mesmo_critico_depois": true
+  }
+ ]
+}

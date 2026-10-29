@@ -1,0 +1,4 @@
+PRE-REGISTRO T-278 (cientifico-T278-s1, 2026-10-28), gravado ANTES da primeira execucao do classificador.
+codificacao_causas.json sha256 (LF): 3056319ac4a0cad20b7c3c9886986a6c16cdb48725eda3ec01999113944e188d
+comando: node research/tarefas/T-278/outbox/codigo/classificar_bloqueios_t278.js --sha256 3056319ac4a0cad20b7c3c9886986a6c16cdb48725eda3ec01999113944e188d
+criterio de morte: nenhuma causa com >= 20 entradas e conserto tipo ferramenta|norma com arquivo nomeado.

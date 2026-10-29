@@ -1,0 +1,30 @@
+PRE-REGISTRO T-279 (cientifico-T279-s1, 2026-10-29), gravado ANTES de existir o script de medida e ANTES de qualquer medida de horas ou de X/G sobre a populacao bloqueante.
+Nao li nenhuma hora de bloqueio nem nenhum parecer bloqueante antes de escrever isto; li apenas o bundle (RES/RC de T-278 e T-274, tsv de T-278, medir_aresta_t274.js, classificar_bloqueios_t278.js).
+
+SNAPSHOT: commit 430d39ebf2efe25b53116d08d2652536352f1f04 (HEAD no congelamento). O script extrai `git archive <commit> -- research` (menos bundle/, outbox/, lease/, projecoes/, linhagens/) para um diretorio temporario fora do repositorio e le so dali, nunca do disco vivo. Excecao: arquivos de outbox necessarios (T-272 devolucoes.tsv, T-278 entradas_t278.tsv e codificacao_causas.json, T-274 medir_aresta_t274.json) saem por `git show <commit>:<caminho>`.
+GRAVACAO: o script grava SOMENTE em research/tarefas/T-279/outbox/ (recusa --saida-dir fora dela, exit 2). Nao executa classificar_bloqueios_t278.js (OP-961). A extracao temporaria e efemera, fora do repositorio, apagada ao fim.
+
+DEFINICOES CONGELADAS
+D1. Entrada R05 = evento tarefa.transicao com estado_destino bloqueada cuja PRIMEIRA regra casante de codificacao_causas.json (sha256 LF 3056319ac4a0cad20b7c3c9886986a6c16cdb48725eda3ec01999113944e188d) e R05; aplicacao identica a de T-278: campo `motivo:` do front matter normalizado (NFD, sem diacriticos, minusculas), filtro de estado_anterior da regra, regex com flag i.
+D2. Populacao R05-42 (PRIMARIA) = as entradas (tarefa, evento) listadas com causa R05 em entradas_t278.tsv do snapshot. Populacao R05-snap = todas as R05 reclassificadas no snapshot (secundaria, descritiva).
+D3. Horas = (ocorrido_em do primeiro evento tarefa.transicao posterior da mesma tarefa com estado_anterior bloqueada) - (ocorrido_em do evento de entrada), em horas de relogio (UTC), ms/3600000. Sem saida no snapshot: fora da mediana, contada a parte. Mediana = media dos dois centrais se n par. Reporta tambem n, min, quartis (interpolacao linear), max.
+D4. X/G (definicao de medir_aresta_t274.js, mudando somente severidade e evento):
+  - Populacao E-B = todo evento tarefa.transicao com estado_anterior em_revisao e estado_destino bloqueada no snapshot (sem filtro de repasse nem de crit_fechou_sem_bloq, que sao colunas de devolucao de T-272).
+  - abriu = ultimo evento anterior da mesma tarefa com estado_destino em_revisao. citados = RC-T-\d{3,} no motivo do evento de bloqueio (readEvents de tarefas.js).
+  - G1: existe parecer (pareceresEm de revisao-critica.js sobre o snapshot) com id em citados, ator igual ao ator de `abriu`, severidade `bloqueante` (T-274: maior|menor), corpo_escrito, estado diferente de `retirada`.
+  - G: G1 e corpo do parecer (normalizado como acima) contem "menor conserto" (exigencia textual de T-274, mantida).
+  - X: G em que o ator do proximo evento com estado_destino em_revisao apos o bloqueio e o mesmo ator de `abriu`.
+  - X/G = X/G arredondado a 3 casas, so se G >= 18.
+  - DESCRITIVAS, nao entram em criterio: G1 e X1/G1 (sem a exigencia "menor conserto"); E-B restrita as R05-42.
+D5. Controle positivo T-274: a MESMA funcao, aplicada a lista E de T-274 (devolucoes.tsv de T-272 com de=em_conformidade, repasse=true, crit_fechou_sem_bloq=true; severidades maior|menor), tem de dar E=42, G1=30, G=29, X=23, X/G=0.793, e o conjunto (tarefa, seq) de G e X igual ao de medir_aresta_t274.json do snapshot.
+D6. Controle R05: o conjunto R05-snap tem de conter as 42 de entradas_t278.tsv e |R05-42| = 42. Se R05-snap excede 42, cada excedente tem de ter ocorrido_em posterior ao evento resultado_entregue de T-278; se nao, controle falha.
+
+CRITERIO DE MORTE (do contrato da tarefa; limiares do planejador, nao ajustados)
+M1. mediana de horas de R05-42 com saida observada < 4 h.
+M2. menos de 20 entradas de R05-42 com saida observada.
+M3. G de E-B < 18 (entao X/G e declarado nao estimavel e nao se compara a T-274).
+M4. falha de D5 ou de D6 (incluindo diferenca nao explicada por evento posterior ao snapshot).
+A tarefa FALHA (resultado negativo valido) se qualquer M ocorrer. Braco declarado por M. A comparacao com T-274 e obrigatoria no resultado e nao e criterio.
+
+EXECUCAO: node research/tarefas/T-279/outbox/codigo/medir_t279.js --commit 430d39ebf2efe25b53116d08d2652536352f1f04 --prereg-sha256 <sha256 LF deste arquivo> --saida-dir research/tarefas/T-279/outbox/tabelas
+Execucao unica; sem v2. Se o script tiver defeito de implementacao antes da primeira saida valida, corrige-se o defeito e registra-se em errata datada sem alterar este arquivo.

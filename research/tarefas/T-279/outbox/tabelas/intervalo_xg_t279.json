@@ -1,0 +1,59 @@
+{
+ "fonte": "tabelas/medida_t279.json",
+ "commit_snapshot": "430d39ebf2efe25b53116d08d2652536352f1f04",
+ "G": 26,
+ "X": 10,
+ "sem_retorno": 7,
+ "sem_retorno_por_estado": {
+  "cancelada": 5,
+  "bloqueada": 2
+ },
+ "sem_retorno_detalhe": [
+  {
+   "tarefa": "T-126",
+   "seq": 9,
+   "estado_no_snapshot": "cancelada"
+  },
+  {
+   "tarefa": "T-134",
+   "seq": 9,
+   "estado_no_snapshot": "cancelada"
+  },
+  {
+   "tarefa": "T-135",
+   "seq": 9,
+   "estado_no_snapshot": "cancelada"
+  },
+  {
+   "tarefa": "T-138",
+   "seq": 9,
+   "estado_no_snapshot": "cancelada"
+  },
+  {
+   "tarefa": "T-150",
+   "seq": 9,
+   "estado_no_snapshot": "cancelada"
+  },
+  {
+   "tarefa": "T-155",
+   "seq": 17,
+   "estado_no_snapshot": "bloqueada"
+  },
+  {
+   "tarefa": "T-189",
+   "seq": 12,
+   "estado_no_snapshot": "bloqueada"
+  }
+ ],
+ "X_sobre_G_melhor_caso_sem_retorno_conta_como_nao_X": 0.385,
+ "X_sobre_G_excluindo_sem_retorno": 0.526,
+ "X_excl": 10,
+ "G_excl": 19,
+ "X_sobre_G_pior_caso_sem_retorno_conta_como_X": 0.654,
+ "X_pior": 17,
+ "critico_abriu_igual_devolvedor_em_G": 12,
+ "horas_R05_42": {
+  "mediana_h": 114.64591888888889,
+  "razao_ao_limiar_4h": 28.66
+ }
+}

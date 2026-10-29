@@ -73,15 +73,15 @@ Mesma função, mesma definição (`medir_aresta_t274.js`: G1 = parecer citado n
 | G1 | 30 | 26 |
 | G | 29 | 26 |
 | X | 23 | 10 |
-| **X/G** | **0.793** | **0.385** |
+| **X/G** | **0.793** | **0.385 (extremo inferior; intervalo [0,385; 0,654])** |
 | G sem próximo `em_revisao` no histórico | 0 | 7 |
 
 **M3:** G = 26 >= 18 (R0 de T-274): X/G é estimável e se compara; não disparou. Descritivas (fora de qualquer critério): G1 = G = 26, ou seja, a exigência textual "menor conserto" **não excluiu nenhum** parecer bloqueante (em T-274 excluía 1 de 30); restrita às 40 entradas R05 em `em_revisao`, G1 = G = 26 e X = 10, iguais à população inteira, logo as 6 `em_revisao -> bloqueada` fora de R05 não contribuem com G.
 
-**Como se compara.** Com a mesma regra de T-274 (limiar 0.5 de X/G, escolha daquela tarefa), 0.385 está abaixo de 0.5 e 0.793 acima: na população bloqueante o custo de "o mesmo crítico voltar" é menor, não maior, que na população de devoluções. Isto é uma medida; **não** é recomendação de aresta, e T-274 permanece como foi decidida. Ressalvas que impedem ler 0.385 como "a aresta passaria":
+**Como se compara (corrigido na reentrega).** O X/G da população bloqueante **não é um número**, é um intervalo, porque 7 dos 26 casos de G não têm retorno a `em_revisao` e o tratamento deles decide o valor (`intervalo_xg_t279.js` → `tabelas/intervalo_xg_t279.json`): **[0,385; 0,654]**. Extremo inferior: os 7 contam como não-X (10/26 = 0,385, o valor da tabela acima). Extremo superior (pior caso): os 7 contam como X (17/26 = 0,654). Excluindo os 7 do denominador, 10/19 = 0,526. O intervalo **atravessa o limiar 0,5** de T-274 (escolha daquela tarefa), e 0,793 de T-274 fica acima de todo ele; mas, como o intervalo cruza 0,5, **a comparação com 0,793 não decide a aresta**, e esta tarefa não conclui que o custo de ator seja menor na população bloqueante. T-274 permanece como foi decidida. Os 7 sem retorno terminaram assim no snapshot (`git show 430d39eb:research/tarefas/T-NNN/tarefa.md`, campo `estado_operacional`, via o script): **5 `cancelada` e 2 `bloqueada`**; cinco bloqueios de crítico que encerraram a tarefa são desfecho pior que "o crítico volta" e não podem ser lidos como simples não-X.
 
-- O denominador de G tem 7 casos sem próximo `em_revisao` (a tarefa nunca voltou a revisão no snapshot); eles entram em G e não em X, o que **baixa** X/G. Sem esses 7, o limite superior seria 10 de 19 (0.526) — conta de `26 - 7 = 19`, feita de cabeça sobre os dois valores acima [juízo aritmético, não saída do script].
-- Em apenas 12 dos 26 casos G quem bloqueou foi o próprio crítico que abriu o `em_revisao` (contagem pontual em script de rascunho no scratchpad, **não versionado**: não-verificada nos termos da §2.4). Isto difere de T-274, em que o devolvedor é o integrador.
+- O denominador de G tem os 7 casos sem próximo `em_revisao` tratados acima; a explicação rival (censura no denominador, que rebaixa X/G sem custo de ator menor) **não foi excluída**.
+- Quem bloqueou: em 12 dos 26 casos G o próprio crítico que abriu o `em_revisao` foi o autor do bloqueio (`critico_abriu == devolvedor` no campo `casos_bloqueante` de `medida_t279.json`; contagem por `intervalo_xg_t279.js`, campo `critico_abriu_igual_devolvedor_em_G`: 12; versionado). Em T-274 o devolvedor é o integrador. Nesses 12, "o mesmo crítico voltar" mede o crítico revendo o próprio bloqueio, não o mesmo custo de ator de T-274: a comparação 0,385 × 0,793 é de **mesma fórmula, quantidades de natureza diferente**, não só de população, e não é comparável em magnitude.
 - X mede "o mesmo crítico voltou", não atraso nem falta de ator, mesma limitação declarada por T-274 (§6).
 
 ## 6. Critério de morte e reprodução
@@ -106,6 +106,8 @@ Duração observada: cerca de 3 min de parede (`pareceresEm` varre `research/` a
 | `outbox/codigo/medir_t279.js` | `3352955cd74f7dd315cff1baf1c7d814e1e6d0b0582c16d0728f990f946f8525` |
 | `outbox/tabelas/pre-registro.txt` | `b816739f0cf6c74b83ae1049058d4e6260e952186d4efa270d0e449d0bdf7c74` |
 | `outbox/tabelas/medida_t279.json` | `23e8f86302598a8c4d42fa22f3c820396de0a90054f42e2c9b49e5e2393587ea` |
+| `outbox/codigo/intervalo_xg_t279.js` (reentrega; lê `medida_t279.json` sem regravá-lo) | `f7413d6a44f0f332d6092aaa01d5a4ba824ef7943473698163a4aa69f3fb089d` |
+| `outbox/tabelas/intervalo_xg_t279.json` | `640f508264bf4a80c37927bbaa39287437bc6eea02473fae7dac51261fd05dde` |
 | `outbox/tabelas/horas_r05.tsv` | `fdd86e23fe6d875d51044c99ec64fd2eee55645f94806b2374dcc020cfabaf8d` |
 | `research/ferramentas/tarefas.js` (usada via `readEvents`) | `b684a22780540d1c677dca1f2126fb9ec76d344344e227f795e590633b2bfee2` |
 | `research/ferramentas/revisao-critica.js` (usada via `pareceresEm`) | `37e8be1dd6eb89f63edaf84d9c9093d11444979220e8511776d022c6a44f28f5` |
@@ -116,5 +118,6 @@ Duração observada: cerca de 3 min de parede (`pareceresEm` varre `research/` a
 - **Saída:** 36 de 40 saem para `contexto_pendente` e 4 para `cancelada`; não medi quanto tempo a tarefa gasta depois, nem se o ciclo é pior que o caminho por devolução.
 - **Causa real:** a classificação R05 é por regex sobre o `motivo` (herdada de T-278, incluindo os dois casos de recusa de conformidade que `RES-T-278` §4 já nomeia como não-parecer: T-040#24 e T-077#63); não conferi cada motivo contra o parecer.
 - **X/G** vale para a população `em_revisao -> bloqueada` com parecer citado no motivo, ator igual ao que abriu a revisão, e "menor conserto" no corpo; não cobre os 42 − 26 casos R05 sem parecer elegível.
-- **Era:** usei o número da tarefa; 36 das 40 saídas são de T<200, então o resultado descreve sobretudo o regime antigo (T>=200 tem 4 saídas).
+- **Distribuição e limiar de M1:** as horas são bimodais (Q1 9,504 h, Q3 490,845 h; 9 de 40 abaixo de 4 h por `awk`) e são espera de relógio. O limiar de 4 h é fraco para a pergunta de custo evitável: a mediana 114,646 h é 28,66 vezes o limiar (`intervalo_xg_t279.json`, campo `razao_ao_limiar_4h`) e qualquer espera de relógio acima de meio dia o aprova, inclusive a do dono. "Não disparou" lê-se apenas como "relógio medido", não como custo evitável comprovado.
+- **Era:** usei o número da tarefa; 36 das 40 saídas são de T<200, então o resultado descreve sobretudo o regime antigo (só 4 das 40 saídas são de T>=200).
 - **Pergunta de transferência.** A estrutura abstrata (comparar o custo de uma aresta candidata em duas populações pela mesma razão pré-registrada) se aplica a outra frente? **Sim**: às saídas `em_conformidade -> devolvida` fora da lista E de T-272 e às 2 entradas `em_conformidade -> bloqueada` de R05 (que esta tarefa mediu em horas mas não em X/G); custo de testar: reutilizar `medirXG` com outra lista (< 1 h); risco de falsa analogia: X exige que o mesmo ator volte, e isso depende de quem bloqueia, que difere entre populações (§5).

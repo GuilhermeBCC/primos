@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-278
-estado_operacional: resultado_entregue
+estado_operacional: em_conformidade
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: Morre se, classificadas as entradas em bloqueada de TODAS as eras (as 138 de research/tarefas/*/eventos, estado_destino: bloqueada), nenhuma causa responder por 20 ou mais entradas com conserto de ferramenta ou de norma identificavel (arquivo e mecanismo nomeados). O estrato T >= 200 e reportado a parte como medida descritiva, nao como gatilho de morte.
 criado_em: 2026-10-29T01:08:10.615Z
-atualizado_em: 2026-10-29T01:15:40.913Z
+atualizado_em: 2026-10-29T01:22:43.542Z
 ---
 
 # T-278 — Bloqueios: tarefas que passaram por bloqueada carregam 42% das transicoes e 44% das rodadas (T-272)

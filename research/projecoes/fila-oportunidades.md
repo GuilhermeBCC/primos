@@ -12,7 +12,7 @@ atualizado_em: 2026-10-28
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 957.
+Total: 958.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -100,7 +100,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-942 | `registro` | aberta | — | T-269 (critico-T269-s1, proposta 2 confirmada) | 2026-10-26 | [[research/oportunidades/OP-942-a-cornacchia-de-m2-ec-psie-cpp-tem-exito-em-14-15-dos-primos]] |
 | OP-944 | `defeito` | aberta | — | T-271 | 2026-10-26 | [[research/oportunidades/OP-944-aviso-apache-de-t-271-url-do-license-ausente-nos-sidecars-pd]] |
 | OP-945 | `pesquisa` | aberta | — | T-272 (revisao critica, critico-T272-s1) | 2026-10-26 | [[research/oportunidades/OP-945-re-teste-do-checklist-de-entrega-candidata-g-com-codificacao]] |
-| OP-946 | `pesquisa` | aberta | — | T-272 (revisao critica, critico-T272-s1) | 2026-10-26 | [[research/oportunidades/OP-946-bloqueios-tarefas-que-passaram-por-bloqueada-carregam-42-das]] |
 | OP-948 | `registro` | aberta | — | T-273 | 2026-10-27 | [[research/oportunidades/OP-948-vigia-do-criterio-de-morte-empirico-de-t-273-reexecutar-medi]] |
 | OP-949 | `defeito` | aberta | — | T-273 (integrador-T273-s1; RC-T-273 achado 1) | 2026-10-27 | [[research/oportunidades/OP-949-claim-ttl-ms-sem-teto-na-aresta-contexto-pronto-executando-e]] |
 | OP-950 | `defeito` | aberta | — | T-273 (integrador-T273-s1; RC-T-273 achado 3) | 2026-10-27 | [[research/oportunidades/OP-950-lease-de-execucao-adquirida-antes-da-checagem-de-separacao-a]] |
@@ -112,6 +111,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-957 | `registro` | aberta | — | T-275 / RC-T-275-r2 | 2026-10-27 | [[research/oportunidades/OP-957-t-275-resultado-md-l-80-secao-5-ainda-chama-o-log-4-da-cota-]] |
 | OP-958 | `pesquisa` | aberta | — | T-274 outbox/propostas.md, confirmada por critico-T274-s1 (RC-T-274) | 2026-10-27 | [[research/oportunidades/OP-958-variante-de-t-274-o-critico-que-devolveu-por-em-revisao-reab]] |
 | OP-959 | `registro` | aberta | — | dono (chat 2026-10-28) + T-275 resultado.md l.69 | 2026-10-28 | [[research/oportunidades/OP-959-regra-do-dono-para-f-03-e-objetivo-7-frente-c-entra-so-se-aj]] |
+| OP-960 | `pesquisa` | aberta | — | T-278 / RC-T-278 | 2026-10-28 | [[research/oportunidades/OP-960-medir-horas-em-bloqueada-das-42-entradas-r05-de-t-278-e-a-re]] |
 
 ## Aceitas
 
@@ -343,6 +343,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-681 | `registro` | em_tarefa | — | DEC-009 secao 5, item aberto; constituido com portador apos parecer adversarial medir que o item sem portador era teste impossivel | 2026-09-08 | [[research/oportunidades/OP-681-guardiao-da-barra-de-evidencia-o-que-impede-o-fluxo-de-afrou]] |
 | OP-692 | `pesquisa` | em_tarefa | — | DEC-011, licao 4 (programa antes do enxame) | 2026-09-09 | [[research/oportunidades/OP-692-o-acervo-nao-declara-qual-problema-do-milenio-mira-nem-a-rot]] |
 | OP-694 | `defeito` | em_tarefa | — | DEC-011, licao 3 (prioridade sem publicar) | 2026-09-09 | [[research/oportunidades/OP-694-nenhum-artefato-do-acervo-tem-prova-de-existencia-fora-deste]] |
+| OP-946 | `pesquisa` | em_tarefa | — | T-272 (revisao critica, critico-T272-s1) | 2026-10-26 | [[research/oportunidades/OP-946-bloqueios-tarefas-que-passaram-por-bloqueada-carregam-42-das]] |
 
 ## Sem desfecho (a tarefa terminou e nada as resolveu)
 

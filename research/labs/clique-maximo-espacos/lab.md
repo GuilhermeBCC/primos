@@ -36,3 +36,23 @@ Encerra por resolvida se, para cada família testada (G(n,p) esparso e denso, cl
 ## Dados a conferir
 
 <!-- artefatos que este lab produziu e que ainda não foram verificados. -->
+
+## Precedência interna (conferida em 2026-10-29, depois dos experimentos)
+
+O dono apontou que parte desta pesquisa já tinha sido feita em outro lab. Uma busca em
+`research/labs/*/lab.md`, `fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/` e
+`fontes-legadas/brain/REGISTRY.md` (`grep -E`, comandos no histórico deste arquivo) encontrou
+três sobreposições:
+
+| experimento deste lab | já feito em | o que lá já estava |
+|---|---|---|
+| `primos-vs-bits-2026-10-29.md`: divisibilidade de primos = operação de conjunto | `LAB-INEVITABILIDADE-ESTRUTURAL-PRIMOS-RAMSEY` (`LOG_PESQUISA.md` l. 459-460 e 555) | "o `TCG_n` **é** um grafo de disjunção (`gcd(i,j)=1` ⟺ conjuntos de primos disjuntos)"; `delta_k` "não discrimina o `TCG_n` de um sistema de conjuntos com a mesma incidência" (`N-008`, 2026-08-03) |
+| número único por clique (relatório principal, seção 5) | mesmo lab, hipótese H5 (`hipoteses/H5_indexacao_combinadic_cliques.md`) | endereço inteiro único por clique, via sistema combinatório (Lehmer 1964); a linha H5 foi arquivada por medida |
+| torre 4×4 contra Shrikhande, mesma assinatura de arestas (`hipoteses-niveis-2026-10-29.md`) | `LAB-RAMSEY-ISOMORFISMO-5V` e `C-096`/`C-112` no REGISTRY legado | o descritor local de aresta quebra em M=9, e o FWL com egonets separa Rook L₂(4) de Shrikhande |
+
+Consequência: o negativo "primos aqui são tradução de conjuntos" **não é achado novo** deste
+lab. Ele reproduz, por outro caminho (passos idênticos de busca; somas de primos contra hash
+aleatório), o que a `N-008` já tinha medido no `TCG_n`. O que fica como próprio deste lab, até
+nova varredura: a escada de filtros por nível com a armadilha K₂,…,₂, a ramificação nas
+ausentes e o binômio corrigido. Todos três são rotas conhecidas da literatura (`[NÃO LIDO]`), e
+sua precedência externa não foi verificada.

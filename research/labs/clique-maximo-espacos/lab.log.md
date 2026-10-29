@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-10-29 | arquiteto | ordem do dono em chat, 2026-10-29: salvar documentacao do experimento e do que foi descoberto | criacao | lab LAB-CLIQUE-MAXIMO-ESPACOS criado com objeto e criterio de encerramento declarados | 58e1081b5a6d |
+| 2 | 2026-10-29 | arquiteto | ordem do dono em chat, 2026-10-29 | correcao | dono apontou que a pesquisa ja fora feita em outro lab; grep -E em research/labs/*/lab.md e em fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/LOG_PESQUISA.md (l.459-460, 555), hipoteses/H5_indexacao_combinadic_cliques.md e fontes-legadas/brain/REGISTRY.md (C-096, C-112) achou tres sobreposicoes; registradas para que o negativo primos=conjuntos nao seja lido como achado novo | 640bb51bbb0b |

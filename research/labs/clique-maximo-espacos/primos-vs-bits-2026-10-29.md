@@ -20,6 +20,13 @@ linguagem para conjuntos. O agente (arquiteto, em chat) escreveu o script, rodou
 **Estado:** exploratório, sem parecer de `revisor-critico` nem de `revisor-integrador`
 (`AGENTS.md` §2.5).
 
+**Precedência interna (nota de 2026-10-29, depois de escrito):** este negativo **já tinha sido
+medido** em `LAB-INEVITABILIDADE-ESTRUTURAL-PRIMOS-RAMSEY`. No `LOG_PESQUISA.md` legado: o
+`TCG_n` "é um grafo de disjunção (`gcd(i,j)=1` ⟺ conjuntos de primos disjuntos)" (l. 459-460), e
+`delta_k` "não discrimina o `TCG_n` de um sistema de conjuntos com a mesma incidência" (`N-008`,
+l. 555). Aqui o mesmo fato é reproduzido por outro caminho, sem novidade de conteúdo. Ver
+[[research/labs/clique-maximo-espacos/lab.md]], seção "Precedência interna".
+
 ## Como reproduzir
 
 Em `experimentos/`, com Node (`v26.7.0` na medição):

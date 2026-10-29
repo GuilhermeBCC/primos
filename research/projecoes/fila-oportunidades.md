@@ -3,8 +3,8 @@ id: research.projecao.fila-oportunidades
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-criado_em: 2026-10-28
-atualizado_em: 2026-10-28
+criado_em: 2026-10-29
+atualizado_em: 2026-10-29
 ---
 
 # Fila de oportunidades — projeção
@@ -12,7 +12,7 @@ atualizado_em: 2026-10-28
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 959.
+Total: 960.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -113,6 +113,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-959 | `registro` | aberta | — | dono (chat 2026-10-28) + T-275 resultado.md l.69 | 2026-10-28 | [[research/oportunidades/OP-959-regra-do-dono-para-f-03-e-objetivo-7-frente-c-entra-so-se-aj]] |
 | OP-960 | `pesquisa` | aberta | — | T-278 / RC-T-278 | 2026-10-28 | [[research/oportunidades/OP-960-medir-horas-em-bloqueada-das-42-entradas-r05-de-t-278-e-a-re]] |
 | OP-961 | `defeito` | aberta | — | integracao de T-278 (integrador-T278-s1): rerun do critico regravou outbox/tabelas/resumo_t278.json com 3788/3496 eventos; critico restaurou 3787/3495 por sed; sha256 atual f1190562...2308 confere com resultado.md sec.5 (comando sha256sum). Script grava por padrao em outbox/tabelas (linhas 83-84, grep writeFileSync); reproducao sem --saida-dir sobrescreve; saida cresce com cada transicao nova no repositorio, entao o sha declarado so reproduz sobre o snapshot da execucao. Edicao de artefato do executor por critico e ato fora do papel; merito nao decidido aqui. | 2026-10-28 | [[research/oportunidades/OP-961-classificar-bloqueios-t278-js-regrava-a-propria-saida-na-out]] |
+| OP-962 | `pesquisa` | aberta | — | dono (chat 2026-10-29) + busca do arquiteto | 2026-10-29 | [[research/oportunidades/OP-962-anthropic-publicou-refutacao-independente-de-eth-anthropics-]] |
 
 ## Aceitas
 
@@ -344,7 +345,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-681 | `registro` | em_tarefa | — | DEC-009 secao 5, item aberto; constituido com portador apos parecer adversarial medir que o item sem portador era teste impossivel | 2026-09-08 | [[research/oportunidades/OP-681-guardiao-da-barra-de-evidencia-o-que-impede-o-fluxo-de-afrou]] |
 | OP-692 | `pesquisa` | em_tarefa | — | DEC-011, licao 4 (programa antes do enxame) | 2026-09-09 | [[research/oportunidades/OP-692-o-acervo-nao-declara-qual-problema-do-milenio-mira-nem-a-rot]] |
 | OP-694 | `defeito` | em_tarefa | — | DEC-011, licao 3 (prioridade sem publicar) | 2026-09-09 | [[research/oportunidades/OP-694-nenhum-artefato-do-acervo-tem-prova-de-existencia-fora-deste]] |
-| OP-946 | `pesquisa` | em_tarefa | — | T-272 (revisao critica, critico-T272-s1) | 2026-10-26 | [[research/oportunidades/OP-946-bloqueios-tarefas-que-passaram-por-bloqueada-carregam-42-das]] |
 
 ## Sem desfecho (a tarefa terminou e nada as resolveu)
 
@@ -382,6 +382,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-771 | `defeito` | sem_desfecho | — | T-186 (proposta 2 do executor agente-2, confirmada por agente-4) | 2026-09-24 | [[research/oportunidades/OP-771-montar-contexto-js-build-congela-bundle-com-linha-de-arquivo]] |
 | OP-774 | `defeito` | sem_desfecho | — | revisao de T-186 por agente-3 (rodada que colidiu com codex-ator-d): grep -n writeFileSync research/ferramentas/recertificar.js research/ferramentas/preparar-linhagem.js | 2026-09-24 | [[research/oportunidades/OP-774-t-199-res-t-186-secao-5-e-a-exclusao-do-bundle-dizem-que-so-]] |
 | OP-819 | `defeito` | sem_desfecho | — | T-133 (proposta 4 de outbox/propostas.md, encaminhada por agente-4 em 2026-10-04) | 2026-10-04 | [[research/oportunidades/OP-819-a-linha-o-original-declara-de-149-das-374-linhagens-validada]] |
+| OP-946 | `pesquisa` | sem_desfecho | — | T-272 (revisao critica, critico-T272-s1) | 2026-10-26 | [[research/oportunidades/OP-946-bloqueios-tarefas-que-passaram-por-bloqueada-carregam-42-das]] |
 
 ## Recusadas
 

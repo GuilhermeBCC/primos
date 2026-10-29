@@ -4,7 +4,7 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: pesquisa
-estado: em_tarefa
+estado: sem_desfecho
 origem: T-272 (revisao critica, critico-T272-s1)
 criado_em: 2026-10-26
 atualizado_em: 2026-10-28

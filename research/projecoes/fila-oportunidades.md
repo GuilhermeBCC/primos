@@ -3,8 +3,8 @@ id: research.projecao.fila-oportunidades
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-criado_em: 2026-10-27
-atualizado_em: 2026-10-27
+criado_em: 2026-10-28
+atualizado_em: 2026-10-28
 ---
 
 # Fila de oportunidades — projeção
@@ -12,7 +12,7 @@ atualizado_em: 2026-10-27
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 956.
+Total: 957.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -101,7 +101,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-944 | `defeito` | aberta | — | T-271 | 2026-10-26 | [[research/oportunidades/OP-944-aviso-apache-de-t-271-url-do-license-ausente-nos-sidecars-pd]] |
 | OP-945 | `pesquisa` | aberta | — | T-272 (revisao critica, critico-T272-s1) | 2026-10-26 | [[research/oportunidades/OP-945-re-teste-do-checklist-de-entrega-candidata-g-com-codificacao]] |
 | OP-946 | `pesquisa` | aberta | — | T-272 (revisao critica, critico-T272-s1) | 2026-10-26 | [[research/oportunidades/OP-946-bloqueios-tarefas-que-passaram-por-bloqueada-carregam-42-das]] |
-| OP-947 | `defeito` | aberta | — | T-272 (revisor-integrador, integrador-T272-s1) | 2026-10-26 | [[research/oportunidades/OP-947-t-273-e-t-274-criadas-sem-apontar-rc-t-272-nem-as-correcoes-]] |
 | OP-948 | `registro` | aberta | — | T-273 | 2026-10-27 | [[research/oportunidades/OP-948-vigia-do-criterio-de-morte-empirico-de-t-273-reexecutar-medi]] |
 | OP-949 | `defeito` | aberta | — | T-273 (integrador-T273-s1; RC-T-273 achado 1) | 2026-10-27 | [[research/oportunidades/OP-949-claim-ttl-ms-sem-teto-na-aresta-contexto-pronto-executando-e]] |
 | OP-950 | `defeito` | aberta | — | T-273 (integrador-T273-s1; RC-T-273 achado 3) | 2026-10-27 | [[research/oportunidades/OP-950-lease-de-execucao-adquirida-antes-da-checagem-de-separacao-a]] |
@@ -112,6 +111,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-956 | `pesquisa` | aberta | — | T-275 / RC-T-275 | 2026-10-27 | [[research/oportunidades/OP-956-vao-de-literatura-artigo-principal-de-primegaps186-e-corpos-]] |
 | OP-957 | `registro` | aberta | — | T-275 / RC-T-275-r2 | 2026-10-27 | [[research/oportunidades/OP-957-t-275-resultado-md-l-80-secao-5-ainda-chama-o-log-4-da-cota-]] |
 | OP-958 | `pesquisa` | aberta | — | T-274 outbox/propostas.md, confirmada por critico-T274-s1 (RC-T-274) | 2026-10-27 | [[research/oportunidades/OP-958-variante-de-t-274-o-critico-que-devolveu-por-em-revisao-reab]] |
+| OP-959 | `registro` | aberta | — | dono (chat 2026-10-28) + T-275 resultado.md l.69 | 2026-10-28 | [[research/oportunidades/OP-959-regra-do-dono-para-f-03-e-objetivo-7-frente-c-entra-so-se-aj]] |
 
 ## Aceitas
 
@@ -999,5 +999,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-932 | `pesquisa` | encerrada | — | T-253 | 2026-10-14 | [[research/oportunidades/OP-932-sd-de-theta-no-nulo-de-t-245-foi-medido-com-replicas-correla]] |
 | OP-941 | `pesquisa` | encerrada | — | RC-T-266 juizo sobre x=0.5 | 2026-10-14 | [[research/oportunidades/OP-941-comparar-f-x-do-psie-original-com-v2-previsao-1-2-em-x-1-2-e]] |
 | OP-943 | `registro` | encerrada | — | T-270 | 2026-10-26 | [[research/oportunidades/OP-943-sidecars-de-fontes-t225-dizem-que-o-license-nao-foi-baixado-]] |
+| OP-947 | `defeito` | encerrada | — | T-272 (revisor-integrador, integrador-T272-s1) | 2026-10-26 | [[research/oportunidades/OP-947-t-273-e-t-274-criadas-sem-apontar-rc-t-272-nem-as-correcoes-]] |
 | OP-952 | `registro` | encerrada | — | T-276 proposta 3 (RC-T-276, achado 4) | 2026-10-27 | [[research/oportunidades/OP-952-o-objetivo-7-algoritmo-polinomial-para-clique-maximo-equival]] |
 

@@ -17,3 +17,5 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-10-28 | sistema | T-278 / RC-T-278 | criacao | achado em T-278 / RC-T-278: Medir horas em bloqueada das 42 entradas R05 de T-278 e a rejeicao T-274 para a populacao de parecer bloqueante | 202fab0fab0e |
+| 2 | 2026-10-29 | planejador | planejar.js | reclassificacao | triada por planejador-OP960-s1; aceita pelo planejador e encaminhada para T-279; sem esta marca a oportunidade voltaria a ser candidata na proxima rodada | 52667b4ee654 |
+| 3 | 2026-10-29 | planejador | planejador-OP960-s1 | extensao | triagem por ordem do dono: corpo vazio preenchido (oportunidade, por que vale, custo, criterio de morte pre-registrado, busca de duplicata com denominador 1933 e controle positivo OP-946) e decisao aceita; aceita pela criacao de T-279 | 52667b4ee654 |

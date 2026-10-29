@@ -1,0 +1,417 @@
+<title>Cliques em Duas Cores</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&family=Fraunces:opsz,wght@9..144,600&display=swap">
+<style>
+/* Layout: bancada de três colunas — subgrafo azul | coloração completa | subgrafo vermelho */
+:root{
+  --bg:#f3f5f8; --panel:#ffffff; --ink:#18202b; --muted:#5d6878; --line:#d9dee6;
+  --blue:#2457d0; --blue-soft:#2457d01f; --red:#cc3528; --red-soft:#cc35281f;
+  --sel:#e2a400;
+  --f-display:"Fraunces",Georgia,serif; --f-body:"IBM Plex Sans",system-ui,sans-serif; --f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f131a; --panel:#171c25; --ink:#e6eaf0; --muted:#97a1b0; --line:#2a313d;
+  --blue:#6f9bff; --blue-soft:#6f9bff26; --red:#ff7b6b; --red-soft:#ff7b6b26; --sel:#ffc83d; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f131a; --panel:#171c25; --ink:#e6eaf0; --muted:#97a1b0; --line:#2a313d;
+  --blue:#6f9bff; --blue-soft:#6f9bff26; --red:#ff7b6b; --red-soft:#ff7b6b26; --sel:#ffc83d; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.45}
+.wrap{max-width:1280px;margin:0 auto;padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px}
+h1{font-family:var(--f-display);font-weight:600;font-size:1.9rem;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1 .b{color:var(--blue)} h1 .r{color:var(--red)}
+.sub{color:var(--muted);margin:2px 0 0;max-width:60ch}
+.controls{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.controls label{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;display:flex;align-items:center;gap:8px}
+input[type=number]{width:4.2em;font:inherit;font-family:var(--f-mono);padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)}
+input[type=range]{width:110px;accent-color:var(--blue)}
+button{font:inherit;font-weight:500;padding:7px 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button:hover:not(:disabled){border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--sel);outline-offset:2px}
+button.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:disabled{opacity:.4;cursor:default}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:980px){.grid{grid-template-columns:1fr}.main{order:-1}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.card.blue{border-top:4px solid var(--blue)} .card.red{border-top:4px solid var(--red)}
+.card h2{margin:0;font-size:1rem;font-weight:600;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.card h2 small{font-weight:400;color:var(--muted);font-size:.8rem}
+svg{display:block;width:100%;height:auto;max-width:100%}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kpi{border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+.kpi b{display:block;font-family:var(--f-mono);font-size:1.25rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-family:var(--f-mono);font-size:.85rem;font-variant-numeric:tabular-nums}
+th{font-family:var(--f-body);font-weight:500;font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);text-align:right;padding:4px 6px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+td{text-align:right;padding:4px 6px;border-bottom:1px solid var(--line)}
+td.d{font-weight:600}
+.blue td.d.on{color:var(--blue)} .red td.d.on{color:var(--red)}
+.list{font-family:var(--f-mono);font-size:.8rem;color:var(--muted);margin:0}
+.info{border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:3.2em}
+.info .tag{font-family:var(--f-mono);font-weight:600}
+.info .tb{color:var(--blue)} .info .tr{color:var(--red)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.hint{font-size:.8rem;color:var(--muted);margin:0}
+kbd{font-family:var(--f-mono);font-size:.75rem;border:1px solid var(--line);border-radius:4px;padding:0 4px}
+/* SVG */
+.e{stroke-width:2.2;stroke-linecap:round}
+.e.c0{stroke:var(--blue)} .e.c1{stroke:var(--red)}
+.main .e{opacity:.75}
+.hit{stroke:transparent;stroke-width:14;cursor:pointer}
+.hit:hover + .e, .e.hov{opacity:1;stroke-width:4}
+.e.sel{stroke-width:5.5;opacity:1}
+.halo{stroke:var(--sel);stroke-width:12;stroke-linecap:round;opacity:.55}
+.v circle{fill:var(--panel);stroke:var(--ink);stroke-width:1.6}
+.v text{font-family:var(--f-mono);font-size:13px;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+.v.end circle{stroke:var(--sel);stroke-width:3.5}
+.ring0{fill:none;stroke:var(--blue);stroke-width:2.5;stroke-dasharray:4 3}
+.ring1{fill:none;stroke:var(--red);stroke-width:2.5;stroke-dasharray:4 3}
+.poly0{fill:var(--blue-soft);stroke:none} .poly1{fill:var(--red-soft);stroke:none}
+.mini .e{stroke-width:1.8;opacity:.35} .mini .e.mx{opacity:1;stroke-width:3.4}
+.leave{stroke:var(--muted);stroke-width:4;stroke-dasharray:2 6;stroke-linecap:round}
+.arrive0{stroke:var(--blue);stroke-width:4;stroke-dasharray:9 5;stroke-linecap:round}
+.arrive1{stroke:var(--red);stroke-width:4;stroke-dasharray:9 5;stroke-linecap:round}
+footer{font-size:.8rem;color:var(--muted);max-width:75ch}
+@media (prefers-reduced-motion:no-preference){.e{transition:stroke-width .12s,opacity .12s}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Cliques em <span class="b">azul</span> e <span class="r">vermelho</span></h1>
+      <p class="sub">Cada aresta do grafo completo tem uma cor. Escolha uma aresta e veja quantos cliques cada cor ganha e perde se ela trocar de cor.</p>
+    </div>
+    <div class="controls">
+      <label for="n">vértices <input id="n" type="number" min="4" max="16" value="8"></label>
+      <label for="p">azul <input id="p" type="range" min="0" max="100" value="50"><span id="pv" style="font-family:var(--f-mono)">50%</span></label>
+      <button id="nova">Nova coloração</button>
+    </div>
+  </header>
+
+  <div class="grid">
+    <section class="card blue" aria-label="Cliques azuis">
+      <h2>Azul <small id="bTitle"></small></h2>
+      <svg id="bSvg" class="mini" viewBox="0 0 400 400" role="img" aria-label="Subgrafo azul"></svg>
+      <div class="kpis" id="bK"></div>
+      <div class="tbl"><table id="bT"></table></div>
+      <p class="list" id="bL"></p>
+    </section>
+
+    <section class="card main" aria-label="Grafo completo">
+      <h2>Grafo completo <small id="mTitle"></small></h2>
+      <svg id="mSvg" viewBox="0 0 400 400" role="img" aria-label="Grafo com arestas azuis e vermelhas"></svg>
+      <div class="info" id="info"></div>
+      <div class="row">
+        <p class="hint">Clique numa aresta para escolher. <kbd>T</kbd> troca a cor, <kbd>Esc</kbd> limpa.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button id="limpar" disabled>Limpar</button>
+          <button id="trocar" class="primary" disabled>Trocar cor</button>
+        </div>
+      </div>
+      <div class="row">
+        <p class="hint">A busca tenta deixar o maior clique de uma cor só o menor possível.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button id="melhor">Melhor troca</button>
+          <button id="otimizar">Otimizar</button>
+        </div>
+      </div>
+      <p class="hint" id="status" aria-live="polite"></p>
+    </section>
+
+    <section class="card red" aria-label="Cliques vermelhos">
+      <h2>Vermelho <small id="rTitle"></small></h2>
+      <svg id="rSvg" class="mini" viewBox="0 0 400 400" role="img" aria-label="Subgrafo vermelho"></svg>
+      <div class="kpis" id="rK"></div>
+      <div class="tbl"><table id="rT"></table></div>
+      <p class="list" id="rL"></p>
+    </section>
+  </div>
+
+  <footer>Clique = conjunto de vértices todos ligados entre si pela mesma cor. ω é o tamanho do maior clique. A área pintada no painel mostra um clique máximo. Os anéis tracejados no grafo marcam os vértices que formam cliques com a aresta escolhida. Lembrete de Ramsey: R(3,3)=6 e R(4,4)=18, então com 6 vértices sempre há um triângulo de uma cor só, e com 18 sempre há um K₄ de uma cor só.</footer>
+</div>
+
+<script>
+(() => {
+  let n = 8, pBlue = 0.5, seed = 7, col = [], sel = null;
+  const $ = id => document.getElementById(id);
+  const NAME = ["azul", "vermelho"], NAMEF = ["azul", "vermelha"];
+
+  function rng(s) { return () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function randomize() {
+    const r = rng(seed);
+    col = Array.from({ length: n }, () => Array(n).fill(0));
+    for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) col[i][j] = col[j][i] = r() < pBlue ? 0 : 1;
+    sel = null;
+  }
+  function adjOf(c) {
+    const a = Array(n).fill(0);
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (i !== j && col[i][j] === c) a[i] |= 1 << j;
+    return a;
+  }
+  const pop = x => { let c = 0; while (x) { x &= x - 1; c++; } return c; };
+  // cnt[k] = número de cliques com k vértices dentro de `mask` (cnt[0] = 1, o vazio)
+  function countBySize(a, mask) {
+    const cnt = [1];
+    (function rec(cand, s) {
+      while (cand) {
+        const v = 31 - Math.clz32(cand & -cand);
+        cand &= cand - 1;
+        cnt[s + 1] = (cnt[s + 1] || 0) + 1;
+        rec(cand & a[v], s + 1);
+      }
+    })(mask, 0);
+    return cnt;
+  }
+  function maxCliques(a, omega, limit) {
+    const out = [];
+    (function rec(cand, cur) {
+      if (out.length >= limit) return;
+      if (cur.length === omega) { out.push(cur.slice()); return; }
+      if (cur.length + pop(cand) < omega) return;
+      while (cand && out.length < limit) {
+        const v = 31 - Math.clz32(cand & -cand);
+        cand &= cand - 1;
+        cur.push(v); rec(cand & a[v], cur); cur.pop();
+      }
+    })((1 << n) - 1, []);
+    return out;
+  }
+  const at = (arr, k) => (k >= 0 && arr[k]) || 0;
+
+  function analyse() {
+    const adj = [adjOf(0), adjOf(1)];
+    const side = [0, 1].map(c => {
+      const cnt = countBySize(adj[c], (1 << n) - 1);
+      const omega = cnt.length - 1;
+      return { cnt, omega, best: maxCliques(adj[c], omega, 6) };
+    });
+    const delta = sel ? deltaFor(sel[0], sel[1], adj, side) : null;
+    return { adj, side, delta };
+  }
+
+  function deltaFor(u, v, adj, side) {
+    const c = col[u][v], o = 1 - c;
+    const common = [adj[0][u] & adj[0][v], adj[1][u] & adj[1][v]];
+    const lostSub = countBySize(adj[c], common[c]);
+    const gainSub = countBySize(adj[o], common[o]);
+    // um k-clique que usa a aresta uv = uv + um (k-2)-clique na vizinhança comum
+    const K = Math.max(side[0].omega, side[1].omega, lostSub.length + 1, gainSub.length + 1);
+    const d = [[], []];
+    for (let k = 0; k <= K; k++) { d[c][k] = -at(lostSub, k - 2); d[o][k] = at(gainSub, k - 2); }
+    const after = [0, 1].map(x => { const arr = []; for (let k = 0; k <= K; k++) arr[k] = at(side[x].cnt, k) + (d[x][k] || 0); return arr; });
+    const omegaAfter = after.map(arr => { let w = 0; arr.forEach((v, k) => { if (v > 0) w = k; }); return w; });
+    return { c, o, d, after, omegaAfter, common, K };
+  }
+
+  // nota de uma coloração (menor é melhor): [maior clique de uma cor, quantos cliques têm esse tamanho, total de cliques k≥3]
+  function score(cnts) {
+    let W = 0;
+    cnts.forEach(arr => arr.forEach((x, k) => { if (x > 0 && k > W) W = k; }));
+    const top = at(cnts[0], W) + at(cnts[1], W);
+    const tot = cnts.reduce((a, arr) => a + arr.reduce((b, x, k) => b + (k >= 3 ? x : 0), 0), 0);
+    return [W, top, tot];
+  }
+  const cmp = (a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2];
+
+  // allowed filtra arestas (lista tabu); rnd desempata ao acaso entre trocas de mesma nota
+  function bestFlip(allowed = () => true, rnd = null) {
+    const adj = [adjOf(0), adjOf(1)];
+    const side = [0, 1].map(c => { const cnt = countBySize(adj[c], (1 << n) - 1); return { cnt, omega: cnt.length - 1 }; });
+    let best = null, ties = 0;
+    for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
+      const sc = score(deltaFor(i, j, adj, side).after);
+      if (!allowed(i, j, sc)) continue;
+      const c = best ? cmp(sc, best.sc) : -1;
+      if (c < 0) { best = { u: i, v: j, sc }; ties = 1; }
+      else if (c === 0 && rnd && rnd() * ++ties < 1) best = { u: i, v: j, sc };
+    }
+    return { best, now: score(side.map(s => s.cnt)) };
+  }
+  const fmtScore = s => `maior clique ${s[0]} (${s[1]} desse tamanho), ${s[2]} cliques k≥3`;
+  let msg = "";
+
+  function pos(i, R = 160) { const t = -Math.PI / 2 + 2 * Math.PI * i / n; return [200 + R * Math.cos(t), 200 + R * Math.sin(t)]; }
+  const ln = (i, j, cls, extra = "") => { const [x1, y1] = pos(i), [x2, y2] = pos(j); return `<line class="${cls}" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" ${extra}/>`; };
+  const vtx = (i, cls = "") => { const [x, y] = pos(i); return `<g class="v ${cls}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="13"/><text x="${x.toFixed(1)}" y="${y.toFixed(1)}">${i + 1}</text></g>`; };
+  const ring = (i, c) => { const [x, y] = pos(i); return `<circle class="ring${c}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="19"/>`; };
+  const isSel = (i, j) => sel && ((sel[0] === i && sel[1] === j) || (sel[0] === j && sel[1] === i));
+
+  function drawMain(A) {
+    let s = "";
+    for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
+      if (isSel(i, j)) continue;
+      s += `<g>${ln(i, j, "hit", `data-e="${i},${j}"`)}${ln(i, j, `e c${col[i][j]}`)}</g>`;
+    }
+    if (sel) {
+      const [u, v] = sel;
+      s += ln(u, v, "halo") + `<g>${ln(u, v, "hit", `data-e="${u},${v}"`)}${ln(u, v, `e sel c${col[u][v]}`)}</g>`;
+      for (let w = 0; w < n; w++) for (const c of [0, 1]) if (A.delta.common[c] >> w & 1) s += ring(w, c);
+    }
+    for (let i = 0; i < n; i++) s += vtx(i, sel && sel.includes(i) ? "end" : "");
+    $("mSvg").innerHTML = s;
+    let blue = 0; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) if (col[i][j] === 0) blue++;
+    const tot = n * (n - 1) / 2;
+    $("mTitle").textContent = `K${sub(n)} · ${blue} azuis · ${tot - blue} vermelhas`;
+  }
+  const sub = x => String(x).split("").map(d => "₀₁₂₃₄₅₆₇₈₉"[d]).join("");
+
+  function drawSide(A, c, key) {
+    const S = A.side[c], best = S.best[0] || [], inBest = new Set(best);
+    let s = "";
+    if (best.length >= 3) {
+      const pts = best.map(i => pos(i).map(z => z.toFixed(1)).join(",")).join(" ");
+      s += `<polygon class="poly${c}" points="${pts}"/>`;
+    }
+    for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
+      if (col[i][j] !== c || isSel(i, j)) continue;
+      s += ln(i, j, `e c${c}${best.length >= 2 && inBest.has(i) && inBest.has(j) ? " mx" : ""}`);
+    }
+    if (sel) {
+      const [u, v] = sel;
+      s += col[u][v] === c ? ln(u, v, "leave") : ln(u, v, `arrive${c}`);
+      for (let w = 0; w < n; w++) if (A.delta.common[c] >> w & 1) s += ring(w, c);
+    }
+    for (let i = 0; i < n; i++) s += vtx(i, sel && sel.includes(i) ? "end" : "");
+    $(key + "Svg").innerHTML = s;
+
+    const total = S.cnt.reduce((acc, v, k) => acc + (k >= 3 ? v : 0), 0);
+    const nMax = at(S.cnt, S.omega);
+    let omegaTxt = String(S.omega), totalTxt = String(total);
+    if (A.delta) {
+      const D = A.delta, after = D.after[c];
+      const totAfter = after.reduce((acc, v, k) => acc + (k >= 3 ? v : 0), 0);
+      if (D.omegaAfter[c] !== S.omega) omegaTxt += ` → ${D.omegaAfter[c]}`;
+      if (totAfter !== total) totalTxt += ` → ${totAfter}`;
+    }
+    $(key + "K").innerHTML =
+      `<div class="kpi"><b>${omegaTxt}</b><span>ω (maior clique)</span></div>` +
+      `<div class="kpi"><b>${nMax}</b><span>cliques de tam. ω</span></div>` +
+      `<div class="kpi"><b>${totalTxt}</b><span>cliques k≥3</span></div>`;
+
+    const K = Math.max(3, A.side[0].omega, A.side[1].omega, A.delta ? Math.max(...A.delta.omegaAfter) : 0);
+    let t = `<thead><tr><th>k</th><th>agora</th><th>se trocar</th><th>depois</th></tr></thead><tbody>`;
+    for (let k = 3; k <= K; k++) {
+      const now = at(S.cnt, k);
+      let d = "—", after = "—", on = "";
+      if (A.delta) {
+        const dv = A.delta.d[c][k] || 0;
+        d = dv > 0 ? `+${dv}` : dv < 0 ? `−${-dv}` : "0";
+        on = dv ? " on" : "";
+        after = now + dv;
+      }
+      t += `<tr><td>K${sub(k)}</td><td>${now}</td><td class="d${on}">${d}</td><td>${after}</td></tr>`;
+    }
+    $(key + "T").innerHTML = t + "</tbody>";
+    $(key + "L").textContent = S.omega >= 2 && S.best.length
+      ? `Cliques máximos: ${S.best.map(q => "{" + q.map(x => x + 1).join(",") + "}").join(" ")}${nMax > S.best.length ? " …" : ""}`
+      : "";
+    $(key + "Title").textContent = sel ? (col[sel[0]][sel[1]] === c ? "perde" : "ganha") : "";
+  }
+
+  function drawInfo(A) {
+    const info = $("info");
+    $("status").textContent = msg;
+    if (!sel) { info.innerHTML = `<span style="color:var(--muted)">Nenhuma aresta escolhida.</span>`; return; }
+    const [u, v] = sel, D = A.delta, c = D.c, o = D.o;
+    const lost = -D.d[c].reduce((a, x, k) => a + (k >= 3 ? x : 0), 0);
+    const gain = D.d[o].reduce((a, x, k) => a + (k >= 3 ? x : 0), 0);
+    const tc = c ? "tr" : "tb", to = o ? "tr" : "tb";
+    info.innerHTML =
+      `Aresta <span class="tag">${u + 1}–${v + 1}</span> está <span class="tag ${tc}">${NAMEF[c]}</span>. ` +
+      `Se virar <span class="tag ${to}">${NAMEF[o]}</span>: ` +
+      `<span class="${tc}">${NAME[c]} perde ${lost}</span> clique${lost === 1 ? "" : "s"} e ` +
+      `<span class="${to}">${NAME[o]} ganha ${gain}</span> (k≥3). ` +
+      `ω azul ${A.side[0].omega}→${D.omegaAfter[0]}, ω vermelho ${A.side[1].omega}→${D.omegaAfter[1]}.`;
+  }
+
+  function render() {
+    const A = analyse();
+    drawMain(A); drawSide(A, 0, "b"); drawSide(A, 1, "r"); drawInfo(A);
+    $("trocar").disabled = $("limpar").disabled = !sel || running;
+  }
+
+  function flip() {
+    if (!sel || running) return;
+    const [u, v] = sel;
+    col[u][v] = col[v][u] = 1 - col[u][v];
+    render();
+  }
+
+  $("mSvg").addEventListener("click", e => {
+    const t = e.target.closest("[data-e]");
+    if (!t || running) return;
+    const [i, j] = t.dataset.e.split(",").map(Number);
+    sel = isSel(i, j) ? null : [i, j];
+    msg = "";
+    render();
+  });
+  $("trocar").onclick = () => { msg = ""; flip(); };
+  $("limpar").onclick = () => { sel = null; msg = ""; render(); };
+  $("melhor").onclick = () => {
+    const { best, now } = bestFlip();
+    sel = [best.u, best.v];
+    msg = cmp(best.sc, now) < 0
+      ? `Melhor troca: aresta ${best.u + 1}–${best.v + 1}. Agora: ${fmtScore(now)}. Depois: ${fmtScore(best.sc)}.`
+      : `Nenhuma troca única melhora. Agora: ${fmtScore(now)}. A menos ruim é ${best.u + 1}–${best.v + 1}.`;
+    render();
+  };
+  // Busca tabu: sempre faz a melhor troca permitida, mesmo que piore, e proíbe desfazer
+  // uma aresta recém-trocada por alguns passos. Assim sai de pontos onde nenhuma troca única ajuda.
+  // Guarda a melhor coloração vista e volta para ela no fim.
+  let running = false;
+  const lockIds = ["otimizar", "melhor", "trocar", "limpar", "nova", "n", "p"];
+  $("otimizar").onclick = async () => {
+    if (running) return;
+    running = true; sel = null;
+    lockIds.forEach(id => $(id).disabled = true);
+    const r = rng(seed * 7919 + n);
+    const snap = () => col.map(row => row.slice());
+    const tabu = new Map();
+    const tenure = Math.max(3, Math.round(n * (n - 1) / 16));
+    const start = bestFlip().now;
+    let bestSc = start, bestCol = snap(), it = 0, foundAt = 0;
+    const MAX_IT = 3000, MAX_MS = 2500, t0 = performance.now();
+    const goOn = () => it < MAX_IT && performance.now() - t0 < MAX_MS && bestSc[0] > 2;
+    while (goOn()) {
+      const chunkEnd = performance.now() + 40;
+      while (performance.now() < chunkEnd && goOn()) {
+        it++;
+        // aspiração: uma aresta tabu vale se bater o melhor já visto
+        const { best } = bestFlip((i, j, sc) => (tabu.get(i * n + j) || 0) < it || cmp(sc, bestSc) < 0, r);
+        if (!best) continue;
+        col[best.u][best.v] = col[best.v][best.u] = 1 - col[best.u][best.v];
+        tabu.set(best.u * n + best.v, it + tenure + Math.floor(r() * tenure));
+        if (cmp(best.sc, bestSc) < 0) { bestSc = best.sc; bestCol = snap(); foundAt = it; }
+      }
+      msg = `Buscando… passo ${it}. Melhor até agora: ${fmtScore(bestSc)}.`;
+      render();
+      await new Promise(res => setTimeout(res, 0));
+    }
+    col = bestCol;
+    msg = `${it} passos de busca. Antes: ${fmtScore(start)}. Melhor achado (passo ${foundAt}): ${fmtScore(bestSc)}.`;
+    running = false;
+    lockIds.forEach(id => $(id).disabled = false);
+    render();
+  };
+  $("nova").onclick = () => { seed++; msg = ""; randomize(); render(); };
+  $("n").addEventListener("change", e => {
+    n = Math.max(4, Math.min(16, Math.round(+e.target.value) || 8));
+    e.target.value = n; randomize(); render();
+  });
+  $("p").addEventListener("input", e => {
+    pBlue = +e.target.value / 100; $("pv").textContent = e.target.value + "%"; randomize(); render();
+  });
+  document.addEventListener("keydown", e => {
+    if (e.target.tagName === "INPUT") return;
+    if (e.key === "t" || e.key === "T") flip();
+    if (e.key === "Escape") { sel = null; render(); }
+  });
+
+  randomize();
+  sel = [0, 2];
+  render();
+})();
+</script>

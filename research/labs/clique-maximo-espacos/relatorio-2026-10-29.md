@@ -1,0 +1,193 @@
+---
+id: research.labs.clique-maximo-espacos.relatorio-2026-10-29
+tipo_documento: estudo.relatorio
+estado_documental: rascunho
+autoria: Guilherme Farias Lima
+criado_em: 2026-10-29
+atualizado_em: 2026-10-29
+tipo_enunciado: resultado_computacional
+estado_epistemico: em_teste
+rigor: R1
+fase_estudo: exploratorio
+---
+
+# Clique máximo visto por espaços — relatório exploratório de 2026-10-29
+
+**Autor intelectual:** Guilherme Farias Lima. Ideias, perguntas e hipóteses são do Guilherme;
+o agente (arquiteto, em chat) escreveu os scripts, rodou e registrou.
+
+**Estado:** exploratório. Nada aqui passou por `revisor-critico` nem por `revisor-integrador`
+(`AGENTS.md` §2.5). Nenhum item é claim, teorema do projeto ou descoberta. Os resultados
+computacionais são `PASSOU` de execução, não validação. Varredura de precedência **não** feita;
+as referências de literatura abaixo estão marcadas `[NÃO LIDO]` (§2.11).
+
+## Como reproduzir
+
+Todos os scripts estão em `experimentos/` (esta pasta). Rodar de dentro dela, com Node
+(medido aqui: `v26.7.0`). Toda saída citada abaixo foi reproduzida nesta pasta em 2026-10-29,
+idêntica à execução original no scratchpad da sessão.
+
+```bash
+cd research/labs/clique-maximo-espacos/experimentos
+node teste-delta.js
+node teste-goodman.js
+node exemplo-binomial.js
+node indice-arestas.js
+node varredura-arestas.js
+node experimento-visao-local.js 1 300
+node experimento-id-clique.js 1
+node exemplo-5-vertices.js
+node exemplo-arestas.js
+node regras-arestas.js 1 200
+node grafo-por-arestas.js
+node convergencia.js
+node espaco-arestas.js
+node estrutura-triangulos.js 1 4
+node teste-otimizar.js cliques-duas-cores.html
+```
+
+## 0. Ferramenta: página de cliques em duas cores
+
+`experimentos/cliques-duas-cores.html` (publicada como artifact privado em
+`https://claude.ai/artifact/UkvVYnKLgSBN9JPzE4CafY`). Grafo completo com arestas azuis e
+vermelhas; painel esquerdo mostra os cliques azuis, o direito os vermelhos; clicar numa aresta
+mostra quantos cliques de cada tamanho cada cor perde e ganha se ela trocar de cor. Botões
+"Melhor troca" e "Otimizar" (busca tabu que minimiza o maior clique monocromático).
+
+`teste-otimizar.js` roda o script da página com DOM falso e confere o resultado por força bruta:
+com n=16, o maior clique monocromático caiu para 3 nas três sementes
+(`forca_bruta_maior_clique=3`). Com n=5 chegou a 2.
+
+## 1. Regra local da troca de cor (k-cliques)
+
+**Enunciado.** Trocar a aresta `uv` de azul para vermelho. Sejam `A` os vizinhos comuns azuis
+de `u` e `v`, e `V` os vizinhos comuns vermelhos. Para todo `k`:
+
+- azul perde exatamente o número de cliques azuis de tamanho `k-2` dentro de `A`;
+- vermelho ganha exatamente o número de cliques vermelhos de tamanho `k-2` dentro de `V`;
+- todo clique que não contém `{u,v}` fica igual.
+
+**Argumento (4 linhas).** Um conjunto que não contém `u` e `v` não usa a aresta. Um `k`-clique
+azul que contém `u,v` é `{u,v} ∪ T` com `|T| = k-2`, cada vértice de `T` azul com `u` e com `v`
+(logo `T ⊆ A`) e `T` clique azul; a correspondência é bijetiva. O mesmo vale para vermelho com `V`.
+
+**Evidência.** `teste-delta.js`: `casos=1993 erros=0` (previsto pela regra vs. recontagem
+completa). Caso `k=3`: `teste-goodman.js` confere a fórmula de Goodman e a variação
+`|V| − |A|` dos triângulos monocromáticos: `casos=300 erros_goodman=0 erros_delta_triangulos=0`.
+Goodman (1959) `[NÃO LIDO — citado de memória]`.
+
+**Com combinações.** `perda azul ≤ C(|A|, k-2)`, com igualdade quando `A` é todo azul por dentro;
+somando em `k`, a perda total é `2^|A|`. `exemplo-binomial.js`: `soma_perda_azul=16 2^4=16`.
+
+## 2. Custo e o limite do índice "aresta → cliques"
+
+Indexar, para cada aresta, todos os cliques que a contêm explode no grafo de Moon-Moser
+(multipartido completo, partes de 3). `indice-arestas.js`: cliques por aresta `16384` em n=27,
+contra `324` arestas. O índice deixa cada troca barata, mas montá-lo pode ser exponencial.
+
+**Argumento de dificuldade (sem prova nova).** Dado `H` qualquer, junte `u,v` ligados a tudo:
+os vizinhos comuns de `uv` são `H`, e medir o efeito de trocar `uv` exige `ω(H)`. Então não há
+atualização polinomial geral salvo P=NP (clique é NP-completo, Karp 1972 `[NÃO LIDO]`).
+
+## 3. Varredura de arestas (algoritmo proposto pelo Guilherme)
+
+Adicionar arestas uma a uma e guardar `m(e)` = maior clique que contém `e`.
+`varredura-arestas.js` mostra que a atualização exata (`2 + ω(vizinhos comuns)`) acerta
+(`omega=4 forca_bruta=4`), mas a regra só com valores guardados erra (`+uv exato=4 regra_local=6
+ERRADA`), porque `m(e)` de uma aresta dentro de `A` pode vir de vértices fora de `A`; e arestas
+antigas também mudam (`ux:3->4 uw:3->4 vx:3->4 vw:3->4`).
+
+## 4. Visão local + rótulos numéricos
+
+`experimento-visao-local.js 1 300`: olhando só as arestas que tocam `u` ou `v`, um "gêmeo" com
+mesma visão local e `m(uv)` diferente existe em `99.3%` das amostras de `G(30,0.5)` — logo
+nenhuma regra só local acerta. Com rótulo `L_x` = produto dos primos de `N[x]`, o teste
+`L_x mod p_y == 0` recupera as arestas dentro de `A` com `erros_mod` = `0` em todas as linhas,
+mas a busca dentro de `A` continua: em `G(30,0.8)`, `media_nos_busca` `509.11` e máximo `2696`.
+
+## 5. Número único por clique, por aresta, por grafo
+
+- `experimento-id-clique.js 1`: produto de primos e soma de `2^x` têm `0` colisões; soma de primos
+  e soma de índices colidem (ex.: n=20, `1953` e `2130` colisões em `2210` cliques). Teste de
+  clique por divisibilidade (`id(S) | L_x` para todo `x ∈ S`): `0` erros em `16383` subconjuntos.
+- `exemplo-5-vertices.js`: com primos `2,3,5,7,11`, o grafo é `2310`; os subconjuntos de 4 vértices
+  são `2310/p`; produto deles `= 2310^4`.
+- `exemplo-arestas.js`: aresta `= p_u p_v`; produto de todas as arestas colide entre `C6` e dois
+  triângulos (`901800900` nos dois), porque guarda só graus.
+- `grafo-por-arestas.js`: teste de clique só com arestas — `S` é clique ⟺ produto das arestas em
+  `S` `= id(S)^(|S|-1)`: `testes=6300 falhas=0`.
+
+## 6. Regras de aresta com `E_uv = mdc(L_u, L_v)`
+
+`regras-arestas.js 1 200`, todas com `falhas=0`:
+
+| regra | enunciado | testes |
+|---|---|---|
+| R1 | `E_uv = p_u p_v · ∏(vizinhos comuns)`; `Ω(E_uv) − 2` = triângulos por `uv` | 3519 |
+| R2 | `Σ_arestas (Ω(E_uv) − 2) = 3 · triângulos` | 200 |
+| R3 | `m(uv) = 2 +` maior clique entre os primos de `E_uv / (p_u p_v)` | 3519 |
+| R4 | `Ω(L_u) + Ω(L_v) = Ω(mmc) + Ω(E_uv)` | 3519 |
+| R5 | duas cores: `L^B_x · L^R_x = p_x · G` | 1559 |
+| R6 | duas cores, `uv` azul: `E^B · E^R · Mist = G` | 3008 |
+| R7 | troca de `uv`: Δ triângulos monocromáticos `= Ω(E^R) − Ω(E^B) + 2` | 3008 |
+
+`Ω(x)` = número de primos distintos de `x`. Cada regra tem argumento curto (o mdc guarda os
+primos comuns aos dois rótulos); são reescritas numéricas de fatos combinatórios, não resultados
+novos.
+
+## 7. Hipótese da convergência (do Guilherme)
+
+> Vértices, arestas e cliques são a mesma informação vista de perspectivas diferentes; tudo
+> precisa convergir para o mesmo número.
+
+`convergencia.js`: o número canônico `N` (um bit por par) calculado por 5 caminhos (adjacência,
+rótulos `L_x`, números de aresta, todos os cliques, só cliques maximais) deu o mesmo valor:
+`grafos=300 caminhos_que_divergiram=0`. Em todos os grafos rotulados de n=6 (`32768`), as listas
+separam todos (`32768`), mas os resumos de um número só não: `produto_arestas=6944`,
+`mmc_arestas=58`. **Leitura:** a hipótese se sustenta para visões sem perda; resumos por produto
+ou mmc são "sombras" de `N`. Informação igual não é custo igual: ler `ω` é fácil na lista de
+cliques maximais e difícil na de arestas; o custo mora na conversão.
+
+`espaco-arestas.js`: no espaço das arestas, `S` é clique ⟺ a máscara de pares `M(S)` cabe em `N`.
+Exemplo B (K5 sem 7–11): `N = 511`, `maior S que cabe: {2,3,5,7} tamanho=4`.
+
+## 8. Escada de filtros por espaço (resultado mais forte da sessão)
+
+Filtro de nível `L`: apaga `L`-cliques sem extensões suficientes para um `k`-clique, até parar.
+Nível 2 (arestas) = `k`-truss (Cohen 2008 `[NÃO LIDO]`); nível 3 (triângulos) é caso de nucleus
+decomposition (Sariyüce et al. 2015 `[NÃO LIDO]`). "Provou" = clique guloso de tamanho `lb` e
+filtro em `lb+1` vazio, o que certifica `ω = lb`.
+
+`estrutura-triangulos.js 1 4` (24 grafos; `acertou` = `true` em todos):
+
+```
+provados so pelo filtro: arestas=13/24 triangulos=21/24
+```
+
+| família | arestas provou | triângulos provou |
+|---|---|---|
+| G(30,0.5) | 3/4 | 4/4 |
+| G(45,0.5) | 2/4 | 4/4 |
+| G(60,0.5) | 0/4 | 4/4 |
+| G(30,0.9) | 0/4 | 1/4 |
+| G(60,0.5)+K12 | 4/4 | 4/4 |
+| G(60,0.5)+K16 | 4/4 | 4/4 |
+
+(contagens por família: `node estrutura-triangulos.js 1 4 | awk -F' [|] ' 'NR>1 && NF>10 {t[$1]++; a[$1]+=($12=="true"); b[$1]+=($13=="true")} END {for (k in t) print k, a[k]"/"t[k], b[k]"/"t[k]}'`.) Ex.: `G(60,0.5)` com
+`ω=7`, limite do nível 2 `11`, do nível 3 `7`; busca `3799` passos sem filtro, `1` com triângulos.
+Nos densos `G(30,0.9)` o nível 3 ainda deixa diferença (limite `19` para `ω=16`).
+
+## 9. Hipóteses em aberto
+
+- **H1.** Para cada família, existe um nível mínimo `L*` da escada que certifica `ω` sozinho; em
+  `G(n,1/2)` esparso medido aqui, `L* ≤ 3` até n=60. Não medido para n maior; pode crescer com n.
+- **H2.** Em grafos densos (`p=0.9`), `L*` é maior que 3. Próximo teste: nível 4 (`K₄`).
+- **H3 (não é hipótese de complexidade).** A escada vai de polinomial (nível fixo, custo ~`n^(L+1)`
+  por rodada — estimativa, não medida) a força bruta (nível `k-1`); ela não contorna a
+  NP-completude, só mede onde cada família fecha.
+
+## Limites declarados
+
+- Amostras pequenas (4 grafos por família na seção 8; uma semente). Nada sobre n assintótico.
+- Custos por nível são estimativa de análise, não tempo medido.
+- Precedência não varrida; regras R1–R7 e a escada provavelmente estão na literatura.

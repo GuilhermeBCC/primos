@@ -24,8 +24,9 @@ as referências de literatura abaixo estão marcadas `[NÃO LIDO]` (§2.11).
 ## Como reproduzir
 
 Todos os scripts estão em `experimentos/` (esta pasta). Rodar de dentro dela, com Node
-(medido aqui: `v26.7.0`). Toda saída citada abaixo foi reproduzida nesta pasta em 2026-10-29,
-idêntica à execução original no scratchpad da sessão.
+(medido aqui: `v26.7.0`). Toda saída citada abaixo foi reproduzida nesta pasta em 2026-10-29, e
+reproduzida de novo pelo revisor da sessão. (A execução original, no scratchpad da sessão, não
+fica no repositório.)
 
 ```bash
 cd research/labs/clique-maximo-espacos/experimentos
@@ -77,7 +78,7 @@ completa). Caso `k=3`: `teste-goodman.js` confere a fórmula de Goodman e a vari
 Goodman (1959) `[NÃO LIDO — citado de memória]`.
 
 **Com combinações.** `perda azul ≤ C(|A|, k-2)`, com igualdade quando `A` é todo azul por dentro;
-somando em `k`, a perda total é `2^|A|`. `exemplo-binomial.js`: `soma_perda_azul=16 2^4=16`.
+somando em `k`, a perda total é `≤ 2^|A|`, com igualdade só nesse caso. `exemplo-binomial.js`: `soma_perda_azul=16 2^4=16`.
 
 ## 2. Custo e o limite do índice "aresta → cliques"
 
@@ -87,7 +88,8 @@ contra `324` arestas. O índice deixa cada troca barata, mas montá-lo pode ser 
 
 **Argumento de dificuldade (sem prova nova).** Dado `H` qualquer, junte `u,v` ligados a tudo:
 os vizinhos comuns de `uv` são `H`, e medir o efeito de trocar `uv` exige `ω(H)`. Então não há
-atualização polinomial geral salvo P=NP (clique é NP-completo, Karp 1972 `[NÃO LIDO]`).
+atualização exata polinomial geral, **sem pré-processamento**, salvo P=NP (clique é NP-completo,
+Karp 1972 `[NÃO LIDO]`). Com pré-processamento, o custo vai para montar o índice (acima).
 
 ## 3. Varredura de arestas (algoritmo proposto pelo Guilherme)
 
@@ -100,14 +102,17 @@ antigas também mudam (`ux:3->4 uw:3->4 vx:3->4 vw:3->4`).
 ## 4. Visão local + rótulos numéricos
 
 `experimento-visao-local.js 1 300`: olhando só as arestas que tocam `u` ou `v`, um "gêmeo" com
-mesma visão local e `m(uv)` diferente existe em `99.3%` das amostras de `G(30,0.5)` — logo
-nenhuma regra só local acerta. Com rótulo `L_x` = produto dos primos de `N[x]`, o teste
-`L_x mod p_y == 0` recupera as arestas dentro de `A` com `erros_mod` = `0` em todas as linhas,
-mas a busca dentro de `A` continua: em `G(30,0.8)`, `media_nos_busca` `509.11` e máximo `2696`.
+mesma visão local e `m(uv)` diferente existe em `99.3%` das amostras de `G(30,0.5)`. A conclusão
+"nenhuma regra só local acerta" é **dedutiva** (basta `|A| ≥ 2`: esvaziar ou completar o interior
+de `A` não muda a visão local e muda `m(uv)`); o percentual só mede com que frequência `|A| ≥ 2`.
+Com rótulo `L_x` = produto dos primos de `N[x]`, o teste `L_x mod p_y == 0` recupera as arestas
+dentro de `A` (`erros_mod` = `0` em todas as linhas, o que confere a decodificação, não acrescenta
+evidência), mas a busca dentro de `A` continua: em `G(30,0.8)`, `media_nos_busca` `509.11` e máximo `2696`.
 
 ## 5. Número único por clique, por aresta, por grafo
 
-- `experimento-id-clique.js 1`: produto de primos e soma de `2^x` têm `0` colisões; soma de primos
+- `experimento-id-clique.js 1`: produto de primos e soma de `2^x` têm `0` colisões (esperado: decorre
+  da fatoração única e da escrita em base 2; o teste confere a implementação); soma de primos
   e soma de índices colidem (ex.: n=20, `1953` e `2130` colisões em `2210` cliques). Teste de
   clique por divisibilidade (`id(S) | L_x` para todo `x ∈ S`): `0` erros em `16383` subconjuntos.
 - `exemplo-5-vertices.js`: com primos `2,3,5,7,11`, o grafo é `2310`; os subconjuntos de 4 vértices
@@ -143,15 +148,17 @@ novos.
 `convergencia.js`: o número canônico `N` (um bit por par) calculado por 5 caminhos (adjacência,
 rótulos `L_x`, números de aresta, todos os cliques, só cliques maximais) deu o mesmo valor:
 `grafos=300 caminhos_que_divergiram=0`. Em todos os grafos rotulados de n=6 (`32768`), as listas
-separam todos (`32768`), mas os resumos de um número só não: `produto_arestas=6944`,
-`mmc_arestas=58`. **Leitura:** a hipótese se sustenta para visões sem perda; resumos por produto
-ou mmc são "sombras" de `N`. Informação igual não é custo igual: ler `ω` é fácil na lista de
+separam todos (`32768`) — o que só confere que as codificações são injetivas, já que a lista de
+arestas **é** o grafo —, e os resumos de um número só não separam: `produto_arestas=6944`,
+`mmc_arestas=58`. **Leitura:** a convergência das visões sem perda é esperada por construção e
+não é evidência nova; o conteúdo informativo do experimento é medir quanto cada resumo por
+produto ou mmc perde (são "sombras" de `N`). Informação igual não é custo igual: ler `ω` é fácil na lista de
 cliques maximais e difícil na de arestas; o custo mora na conversão.
 
 `espaco-arestas.js`: no espaço das arestas, `S` é clique ⟺ a máscara de pares `M(S)` cabe em `N`.
 Exemplo B (K5 sem 7–11): `N = 511`, `maior S que cabe: {2,3,5,7} tamanho=4`.
 
-## 8. Escada de filtros por espaço (resultado mais forte da sessão)
+## 8. Escada de filtros por espaço (amostra pequena: 4 grafos por família, 1 semente)
 
 Filtro de nível `L`: apaga `L`-cliques sem extensões suficientes para um `k`-clique, até parar.
 Nível 2 (arestas) = `k`-truss (Cohen 2008 `[NÃO LIDO]`); nível 3 (triângulos) é caso de nucleus
@@ -175,12 +182,13 @@ provados so pelo filtro: arestas=13/24 triangulos=21/24
 
 (contagens por família: `node estrutura-triangulos.js 1 4 | awk -F' [|] ' 'NR>1 && NF>10 {t[$1]++; a[$1]+=($12=="true"); b[$1]+=($13=="true")} END {for (k in t) print k, a[k]"/"t[k], b[k]"/"t[k]}'`.) Ex.: `G(60,0.5)` com
 `ω=7`, limite do nível 2 `11`, do nível 3 `7`; busca `3799` passos sem filtro, `1` com triângulos.
-Nos densos `G(30,0.9)` o nível 3 ainda deixa diferença (limite `19` para `ω=16`).
+Nos densos `G(30,0.9)` o nível 3 ainda deixa diferença em 3 dos 4 grafos (limites `19`, `18`, `18`
+para `ω=16`; o quarto fechou em `17`).
 
 ## 9. Hipóteses em aberto
 
 - **H1.** Para cada família, existe um nível mínimo `L*` da escada que certifica `ω` sozinho; em
-  `G(n,1/2)` esparso medido aqui, `L* ≤ 3` até n=60. Não medido para n maior; pode crescer com n.
+  `G(n,1/2)` medido aqui (4 grafos por n), `L* ≤ 3` até n=60. Não medido para n maior; pode crescer com n.
 - **H2.** Em grafos densos (`p=0.9`), `L*` é maior que 3. Próximo teste: nível 4 (`K₄`).
 - **H3 (não é hipótese de complexidade).** A escada vai de polinomial (nível fixo, custo ~`n^(L+1)`
   por rodada — estimativa, não medida) a força bruta (nível `k-1`); ela não contorna a

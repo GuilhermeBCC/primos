@@ -1,0 +1,20 @@
+{
+  "tarefas": 271,
+  "transicoes_total": 3430,
+  "tarefas_que_passaram_por_bloqueada": 96,
+  "transicoes_dessas_tarefas": 1448,
+  "pct_das_transicoes": 42.22,
+  "entradas_em_bloqueada": 138,
+  "pct_entradas_no_total": 4.02,
+  "entradas_por_origem": {
+    "montando_contexto": 62,
+    "em_revisao": 46,
+    "em_conformidade": 4,
+    "reivindicada": 10,
+    "resultado_entregue": 1,
+    "executando": 4,
+    "contexto_pronto": 4,
+    "devolvida": 1,
+    "contexto_pendente": 6
+  }
+}

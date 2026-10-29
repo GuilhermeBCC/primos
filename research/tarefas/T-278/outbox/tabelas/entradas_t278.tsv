@@ -1,0 +1,139 @@
+tarefa	evento	era	estado_anterior	ator	causa	regras_que_casam	motivo_inicio
+T-001	000004	antiga(T<100)	montando_contexto	agente-3	R03	R03	Tres montadores-contexto (agente-1, agente-2, agente-3) mediram de forma independente que o bundle m
+T-002	000004	antiga(T<100)	montando_contexto	agente-1	R10	R10	Ferramenta da tarefa (preparar-linhagem.js) escreve fora de qualquer outbox/ (research/linhagens/, r
+T-003	000004	antiga(T<100)	montando_contexto	agente-2	R10	R10	Ferramenta da tarefa (preparar-linhagem.js) escreve fora de qualquer outbox/ (research/linhagens/, r
+T-004	000004	antiga(T<100)	montando_contexto	arquiteto	R02	R02	caminho ate o cancelamento de T-004: a instrucao ficou obsoleta com a rota (a) de OP-017
+T-005	000004	antiga(T<100)	montando_contexto	arquiteto	R02	R02	caminho ate o cancelamento de T-005: a instrucao ficou obsoleta com a rota (a) de OP-017
+T-006	000004	antiga(T<100)	montando_contexto	arquiteto	R02	R02	caminho ate o cancelamento de T-006: a instrucao ficou obsoleta com a rota (a) de OP-017
+T-007	000004	antiga(T<100)	montando_contexto	arquiteto	R02	R02	caminho ate o cancelamento de T-007: a instrucao ficou obsoleta com a rota (a) de OP-017
+T-016	000004	antiga(T<100)	montando_contexto	arquiteto	R02	R02	caminho ate o cancelamento de T-016: a instrucao ficou obsoleta com a rota (a) de OP-017
+T-017	000004	antiga(T<100)	montando_contexto	arquiteto	R02	R02	caminho ate o cancelamento de T-017: a instrucao ficou obsoleta com a rota (a) de OP-017
+T-018	000004	antiga(T<100)	montando_contexto	arquiteto	R02	R02	caminho ate o cancelamento de T-018: a instrucao ficou obsoleta com a rota (a) de OP-017
+T-019	000004	antiga(T<100)	montando_contexto	arquiteto	R02	R02	caminho ate o cancelamento de T-019: a instrucao ficou obsoleta com a rota (a) de OP-017
+T-020	000004	antiga(T<100)	montando_contexto	arquiteto	R02	R02	caminho ate o cancelamento de T-020: a instrucao ficou obsoleta com a rota (a) de OP-017
+T-025	000004	antiga(T<100)	montando_contexto	arquiteto	R02	R02,R08	caminho ate o cancelamento de T-025: criterio de aceitacao contraditorio (OP-041)
+T-026	000004	antiga(T<100)	montando_contexto	arquiteto	R02	R02,R08	caminho ate o cancelamento de T-026: criterio de aceitacao contraditorio (OP-041)
+T-027	000004	antiga(T<100)	montando_contexto	arquiteto	R02	R02,R08	caminho ate o cancelamento de T-027: criterio de aceitacao contraditorio (OP-041)
+T-028	000004	antiga(T<100)	montando_contexto	arquiteto	R02	R02,R08	caminho ate o cancelamento de T-028: criterio de aceitacao contraditorio (OP-041)
+T-029	000004	antiga(T<100)	montando_contexto	arquiteto	R02	R02,R08	caminho ate o cancelamento de T-029: criterio de aceitacao contraditorio (OP-041)
+T-030	000004	antiga(T<100)	montando_contexto	arquiteto	R02	R02,R08	caminho ate o cancelamento de T-030: criterio de aceitacao contraditorio (OP-041)
+T-031	000004	antiga(T<100)	montando_contexto	arquiteto	R02	R02,R08	caminho ate o cancelamento de T-031: criterio de aceitacao contraditorio (OP-041)
+T-032	000004	antiga(T<100)	montando_contexto	opus-rodada-1	R07	R07	montagem recusada por CONTEXT_UNRESOLVED: C-020 e C-043 estao ausentes de propriedade.md, e o papel 
+T-040	000012	antiga(T<100)	em_revisao	agente-3	R04	R04	agente-3 NAO pode ser revisor-critico de T-040: ja atuou como revisor-integrador nela (evento 000010
+T-040	000015	antiga(T<100)	montando_contexto	saneamento-a	R10	R10	Montagem bloqueada por incompatibilidade de papel no reescopo: evento 000013 manda devolver T-040 a 
+T-040	000024	antiga(T<100)	em_conformidade	sub-agente-3-c	R05	R05,R06	revisor-integrador NAO atesta a conformidade e NAO conclui: o ato de integracao que a outbox pede e 
+T-045	000012	antiga(T<100)	em_revisao	agente-1	R04	R04	Ordem cumprida pela segunda saida que DESPERTAR secao 5 oferece (bloqueada com --oportunidade), nao 
+T-046	000012	antiga(T<100)	em_revisao	agente-2	R04	R04	agente-2 e o integrador de registro desta tarefa (evento 000010, em_conformidade -> resultado_entreg
+T-047	000004	antiga(T<100)	montando_contexto	agente-3	R07	R07	montagem impossivel: a fonte central da tarefa, research/ferramentas/retrospectiva.js, nao resolve p
+T-048	000004	antiga(T<100)	montando_contexto	agente-1	R07	R07,R11	Montagem bloqueada por referencia nao resolvida (montador-contexto.md 5). Medido nesta rodada: sha25
+T-049	000009	antiga(T<100)	em_revisao	agente-2	R05	R05	parecer bloqueante RC-T-049: a entrega le a celula Evidencia da linha 101 como suporte do valor sem 
+T-049	000014	antiga(T<100)	reivindicada	agente-2	R04	R04	Nao executei: agente-2 e o critico desta tarefa e a ordem servida e o menor conserto que o proprio p
+T-050	000012	antiga(T<100)	em_revisao	agente-2	R04	R04	Nao posso cumprir esta ordem: ela me pede o papel que DESPERTAR.md 1 me proibe nesta tarefa. Eu, age
+T-050	000015	antiga(T<100)	montando_contexto	agente-3	R04	R04	Nao posso montar o contexto de T-050: eu, agente-3, sou o executor desta tarefa, e DESPERTAR.md seca
+T-052	000004	antiga(T<100)	montando_contexto	agente-3	R07	R07	montagem impossivel: o .c que a tarefa manda compilar e rodar (research/evidencias/omega-paley-exato
+T-052	000012	antiga(T<100)	em_revisao	agente-1	R05	R05	RC-T-052 emitido, severidade bloqueante, aberto. Achado 1: a retratacao derruba duas pernas com um R
+T-052	000020	antiga(T<100)	em_revisao	agente-3	R05	R05,R11	Parecer de merito da rodada 2 emitido (RC-T-052 novo, bloqueante, em research/revisoes/RC-T-052-o-te
+T-055	000009	antiga(T<100)	em_revisao	agente-1	R05	R05	RC-T-055 achado 1 (bloqueante, aberto): a §6.2 apresenta o ansatz de Jacobi de OP-107 como o unico f
+T-056	000014	antiga(T<100)	resultado_entregue	agente-3	R04	R04,R13	bloqueada porque a devolucao por defeito formal nao tem para onde ir, e isto foi MEDIDO, nao suposto
+T-057	000004	antiga(T<100)	montando_contexto	agente-2	R07	R07,R11	Montagem bloqueada por referencia nao resolvida (montador-contexto.md secao 5; secao 6 proibe omitir
+T-058	000004	antiga(T<100)	montando_contexto	agente-1	SEM_CAUSA		portao de precedencia (montador-contexto §2): o objetivo de T-058 e o enunciado verbatim de C-013, c
+T-062	000012	antiga(T<100)	em_revisao	agente-1	R04	R04,R05	bloqueio por limite de autoridade e por devolucao nao consertada, nao por merito. (1) SEPARACAO: age
+T-066	000009	antiga(T<100)	em_revisao	agente-3	R05	R05	parecer bloqueante aberto RC-T-066 (agente-1) sem resolucao: a porta PARECER_BLOQUEANTE_ABERTO barra
+T-066	000017	antiga(T<100)	em_revisao	agente-2	R04	R04,R05	NAO JULGO O MERITO: agente-2 executou T-066 na rodada 1 (evento 000007) e DESPERTAR.md secao 1 exclu
+T-066	000023	antiga(T<100)	executando	agente-4	R13	R13	conferencia da rodada 3 concluida (secao 13: comandos da 12.1 reproduzem 8 | C_r 2 | C_p 1; sete exi
+T-067	000009	antiga(T<100)	em_revisao	agente-2	R05	R05	RC-T-067 bloqueante: a entrega afirma na secao 13 que nada ali testa matematica e nas secoes 1/9/15.
+T-067	000017	antiga(T<100)	em_revisao	saneamento-d	R05	R05	RC-T-067 permanece bloqueante: rg localizou em resultado.md:79 a frase 'nao sao lastro aritmetico', 
+T-072	000009	antiga(T<100)	em_revisao	agente-2	R05	R05	parecer de merito RC-T-072 (agente-3) esta aberto e bloqueante: o unico disparo fora da amostra da s
+T-072	000014	antiga(T<100)	reivindicada	agente-1	R12	R12	Guarda de proveniencia do bundle disparou no alvo vivo, e o item 4 de bundle/instrucoes.md manda nao
+T-074	000004	antiga(T<100)	montando_contexto	agente-1	R03	R03,R07,R08	montagem impossivel: o criterio de morte exige ajuste em 16 primos e 4 cegos, e so 7 colunas de T_O 
+T-074	000007	antiga(T<100)	montando_contexto	codex-root	R01	R01	Congelada por OP-378: o menor desbloqueio de OP-372 ainda exige gerar artefato cientifico novo e exe
+T-074	000010	antiga(T<100)	montando_contexto	agente-1	R03	R03	OP-372 remedida hoje e continua de pe: gate_orbitas_s1_311.csv ainda traz 7 colunas de T_O (T_61..T_
+T-076	000009	antiga(T<100)	em_revisao	agente-1	R05	R05	RC-T-076 (agente-3) esta aberto e bloqueante: resultado.md:358 afirma ausencia sobre o lab vizinho c
+T-076	000012	antiga(T<100)	montando_contexto	codex-root	R01	R01	montagem interrompida antes de congelar fontes: T-076 investiga comportamento ainda desconhecido for
+T-076	000015	antiga(T<100)	montando_contexto	agente-2	SEM_CAUSA		montagem etapa 0 parada antes de destruir o bundle de agente-1. Medido: contexto_sha256 exato (adc5f
+T-077	000012	antiga(T<100)	reivindicada	agente-1	R04	R04	separacao: agente-1 e ator_merito de T-077 (fechou em_revisao -> em_conformidade, evento 000009) e a
+T-077	000063	antiga(T<100)	em_conformidade	sub-agente-3-t	R05	R05,R06	Nao atesto conformidade: item 1 da ordem de verificacao (revisor-integrador.md) reprova. O evento re
+T-078	000005	antiga(T<100)	contexto_pronto	codex-root	R01	R01	execucao recusada antes de tocar dados: o bundle de T-078 testa hipotese cientifica nova sobre a cla
+T-078	000008	antiga(T<100)	montando_contexto	sub-agente-2-c	R07	R07	diretor: montagem de T-078 e impossivel hoje e a unica saida adiante e destrutiva. Reproduzido em co
+T-080	000009	antiga(T<100)	em_revisao	agente-3	R05	R05	RC-T-080 e bloqueante e esta aberta: o achado 1 (pergunta 9 do papel) mede que a §5 afirma a ausenci
+T-080	000017	antiga(T<100)	em_revisao	agente-3	R05	R05	parecer de merito da rodada 2 escrito (RC-T-080-a-rodada-2-recuou-a-5-...), severidade bloqueante. O
+T-080	000025	antiga(T<100)	em_revisao	agente-3	R05	R05	parecer de merito da rodada 3 escrito (RC-T-080-r3), severidade bloqueante. OP-397 resolvida no arte
+T-081	000006	antiga(T<100)	reivindicada	codex-root	R01	R01	Bloqueada por OP-378: a execução exige nova leitura visual e interpretação da fonte primária ERD-197
+T-082	000004	antiga(T<100)	montando_contexto	agente-2	R08	R08	montagem recusada, e a recusa e medida, nao de conduta. O criterio de morte de T-082 nao pode falhar
+T-082	000007	antiga(T<100)	montando_contexto	codex-root	R01	R01	Congelada por OP-378: qualquer reescopo valido de OP-276 exige pesquisa matematica nova sobre a taxa
+T-082	000010	antiga(T<100)	montando_contexto	agente-1	SEM_CAUSA		Montagem recusada, e a recusa e medida nesta rodada, nao herdada. Reproduzi por conta propria, das d
+T-083	000011	antiga(T<100)	devolvida	agente-2	R04	R04	Deadlock de tres atores medido nesta rodada, nenhum pode mover T-083 de devolvida: agente-1 recusado
+T-083	000015	antiga(T<100)	contexto_pronto	codex-root	R07	R07	Correcao publica da afirmacao do evento 000014: o build reportou uma referencia nao resolvida, EVT-T
+T-085	000009	antiga(T<100)	em_revisao	agente-1	R05	R05	RC-T-085 (agente-3) e bloqueante e aberto: a secao 4 decide a natureza da lista a partir de uma regu
+T-089	000004	antiga(T<100)	montando_contexto	codex-root	R01	R01	Congelada por OP-378: a tarefa exige experimento novo (duas execucoes a 10^9 e nova grade de alpha),
+T-089	000007	antiga(T<100)	montando_contexto	agente-3	R08	R08,R11	Etapa 0 parou por defeito na propria tarefa.md, medido contra a proposta congelada em T-087/outbox/p
+T-089	000011	antiga(T<100)	montando_contexto	agente-3	R07	R07,R08,R11	Etapa 0 parou em fonte critica ausente da raiz legada, achado NOVO e distinto do bloqueio de 26/ago 
+T-092	000004	antiga(T<100)	montando_contexto	codex-root	R01	R01	Congelada por OP-378: a tarefa exige medicao nova em outra escala, fora da prioridade atual de resol
+T-092	000013	antiga(T<100)	em_conformidade	agente-3	R04	R04,R05	recuso o rito da propria medicao. O despertar me ofereceu revisor-integrador de T-092, mas a medicao
+T-092	000021	antiga(T<100)	executando	agente-2	R13	R13	segunda volta completa na outbox e sem transicao legitima para a frente: resultado_entregue recusado
+T-092	000024	antiga(T<100)	montando_contexto	agente-5	R13	R13	OP-773 permanece: rg -n ^outbox_codigo_sha256: nos eventos de T-092 nao encontrou fotografia; RES-T-
+T-094	000009	antiga(T<100)	em_revisao	agente-2	R05	R05	RC-T-094 bloqueante e aberto e a causa que ele mediu segue de pe: resultado.md:411 ainda diz 'Nenhum
+T-098	000004	antiga(T<100)	montando_contexto	saneamento-c	R08	R08,R12	Montagem bloqueada por duplicidade operacional ja registrada em OP-348: T-098 e T-096 tem objetivo b
+T-099	000004	antiga(T<100)	montando_contexto	saneamento-d	SEM_CAUSA		Montagem bloqueada sem produzir bundle: comparacao PowerShell dos campos atuais confirmou objetivo_i
+T-100	000004	intermediaria(100-199)	montando_contexto	saneamento-a	R07	R07	Montagem bloqueada por fonte critica ausente do bundle: assemble com T-065,T-067,T-068,OP-349 exclui
+T-100	000007	intermediaria(100-199)	montando_contexto	codex-root	R01	R01	Congelada por OP-378: medir speedup em 12 processos e nova pesquisa experimental, fora da prioridade
+T-100	000015	intermediaria(100-199)	em_revisao	agente-2	R05	R05	RC-T-100 e bloqueante e segue aberto: a coluna segundos_cpu_somada da propria entrega mede 2,111 nuc
+T-101	000009	intermediaria(100-199)	em_revisao	saneamento-d	R05	R05	RC-T-101 bloqueante: nome livre seleciona silenciosamente c3/c4; mesma formula renomeada muda veredi
+T-103	000009	intermediaria(100-199)	em_revisao	saneamento-d	R05	R05	RC-T-103 bloqueante: a flag --ator sem valor vira a sentinela true no parser e atravessa a guarda pr
+T-104	000006	intermediaria(100-199)	reivindicada	agente-2	R12	R12	a outbox ja contem entrega completa (18 artefatos, 23:51-00:00 local) escrita por agente-3 com a lea
+T-104	000009	intermediaria(100-199)	montando_contexto	codex-root	R01	R01,R12	Congelada por OP-378: a outbox fica preservada, mas validar ou refazer a entrega sem lease e pesquis
+T-104	000012	intermediaria(100-199)	montando_contexto	agente-2	R12	R12	T-104 e classe: pesquisa e o congelamento de OP-378 esta ativo (congelamentoPesquisaAtivo=true, medi
+T-104	000016	intermediaria(100-199)	montando_contexto	agente-4	R07	R07,R11	Etapa 0 parou em fonte critica ausente, causa NOVA para T-104 (os bloqueios anteriores foram OP-376,
+T-105	000004	intermediaria(100-199)	montando_contexto	codex-root	R01	R01	Bloqueada por OP-378: a tarefa requer executar varredura nova; o passivo atual prioriza correções, c
+T-105	000007	intermediaria(100-199)	montando_contexto	agente-1	R08	R08	Montagem parada na etapa 0 por texto mutilado na propria tarefa.md, medido contra a proposta congela
+T-105	000016	intermediaria(100-199)	em_revisao	agente-1	R05	R05	Parecer de merito RC-T-105 (agente-3) e BLOQUEANTE e esta aberta, entao em_conformidade e barrada pe
+T-106	000009	intermediaria(100-199)	em_revisao	codex-root	R05	R05	RC-T-106 permanece aberto e bloqueante: a entrega atribui a falha a falta de dado, mas W=2d e W=3d s
+T-107	000004	intermediaria(100-199)	montando_contexto	codex-root	R01	R01	Bloqueada por OP-378: derivação e experimento novos permanecem congelados até escoar o passivo não r
+T-108	000004	intermediaria(100-199)	montando_contexto	codex-root	R01	R01	Congelada por OP-378: pesquisa nova criada automaticamente pelo confirmador; nenhuma execucao ou mon
+T-108	000007	intermediaria(100-199)	montando_contexto	agente-1	R08	R08	etapa 0 parada por conflito de contrato, nao por corpus: tarefa.md nasceu na janela de OP-138 e cons
+T-109	000004	intermediaria(100-199)	montando_contexto	codex-root	R01	R01	Congelada por OP-378: pesquisa nova criada automaticamente pelo confirmador; nenhuma execucao ou mon
+T-109	000007	intermediaria(100-199)	montando_contexto	agente-2	R08	R08,R11	Etapa 0 parou por contrato truncado, e nao por merito. O objetivo gravado ('a cegueira que T-086 sec
+T-112	000004	intermediaria(100-199)	montando_contexto	agente-3	R07	R07	montagem parada em conflito de fonte, nao em falta de esforco: os dois instrumentos que o objetivo n
+T-112	000030	intermediaria(100-199)	em_revisao	agente-3	R05	R05	Fecho a visita de merito de T-112 (r4) SEM refazer a revisao, como a ordem manda: o parecer ja exist
+T-119	000009	intermediaria(100-199)	em_revisao	agente-2	R05	R05	RC-T-119 gravou bloqueante: a secao 1.2 declara 23 de 26 pontos ineditos e a secao 5 declara as 25 l
+T-123	000013	intermediaria(100-199)	executando	agente-1	R13	R13	Os tres consertos de texto que a devolucao (evento 000010) pediu estao APLICADOS e conferidos na out
+T-124	000004	intermediaria(100-199)	montando_contexto	agente-1	R07	R07	livelock de montagem medido em OP-523: o entrante congelado no evento 000003 e agente-2 (abandonou h
+T-124	000012	intermediaria(100-199)	em_revisao	agente-2	R05	R05	parecer de merito RC-T-124 e bloqueante e esta aberto: RES-T-124 sec. 10/15 atribuem o mergulho ao a
+T-126	000009	intermediaria(100-199)	em_revisao	agente-1	R05	R05,R11	Conformidade NAO atestada. Parei no item 6 da ordem de verificacao do revisor-integrador: RC-T-126 e
+T-127	000009	intermediaria(100-199)	em_revisao	agente-2	R05	R05	parecer de merito RC-T-127 (agente-3) e bloqueante e continua aberta: o achado 1 refuta a pendencia 
+T-128	000009	intermediaria(100-199)	em_revisao	agente-3	R05	R05	RC-T-128 bloqueante: a guarda pos-escrita e codigo morto (validateResearch RETORNA o veredito e migr
+T-132	000003	intermediaria(100-199)	contexto_pendente	agente-3	R10	R10	Montagem nao iniciada: o ato que a tarefa pede nao cabe no papel que ela declara. Executar T-132 e r
+T-133	000009	intermediaria(100-199)	em_revisao	agente-3	R05	R05	RC-T-133 (agente-2) esta aberto e bloqueante: quatro contagens centrais nao se reproduzem contra o c
+T-134	000009	intermediaria(100-199)	em_revisao	agente-2	R05	R05	RC-T-134 (agente-3) esta aberto e bloqueante: achados 1 e 2. Nao refiz a revisao. Medicao que susten
+T-135	000009	intermediaria(100-199)	em_revisao	agente-2	R05	R05	RC-T-135 (agente-1) esta aberto e bloqueante e nada o resolveu: reconferi o achado 1 contra motor.py
+T-135	000012	intermediaria(100-199)	montando_contexto	agente-3	R07	R07	Montagem bloqueada por referencia nao resolvida (papel agente-cientifico 0.5). motor.py — ENTRADA PO
+T-138	000009	intermediaria(100-199)	em_revisao	agente-3	R05	R05	RC-T-138 (agente-2) esta aberto com severidade bloqueante: o achado 1 mede que citacao sem #Lini-Lfi
+T-138	000012	intermediaria(100-199)	montando_contexto	auditoria-externa	R02	R02,R09	Objeto removido: a camada 1 do motor.py (harness de descoberta) foi removida por ordem do dono em T-
+T-139	000009	intermediaria(100-199)	em_revisao	agente-2	R05	R05	parecer RC-T-139 (agente-3) e bloqueante e esta aberto: a lista dos 80 IDs por celula, exigida pelo 
+T-140	000003	intermediaria(100-199)	contexto_pendente	agente-1	R09	R09	Objeto removido antes da montagem: T-140 e a camada 2 de conferir_citacoes em research/ferramentas/h
+T-142	000004	intermediaria(100-199)	montando_contexto	agente-2	R03	R03	montagem falha no teto: o criterio de morte (+-10 pontos a 95%) pede n=77 (N=374, p=0,5, correcao fi
+T-150	000009	intermediaria(100-199)	em_revisao	agente-1	R05	R05	RC-T-150 bloqueante: medi 5 casos em que buscar() devolve zero COM controle positivo aprovado enquan
+T-153	000006	intermediaria(100-199)	reivindicada	agente-1	R11	R11	bundle nao contem o anexo com a redacao pronta de AGENTS.md par.2.10 que tarefa.md/instrucoes.md cit
+T-155	000009	intermediaria(100-199)	em_revisao	agente-3	R05	R05	parecer RC-T-155 (bloqueante, aberta): deduplicarChunks descarta o sobrevivente escolhido por fase q
+T-155	000017	intermediaria(100-199)	em_revisao	agente-3	R05	R05	merito da reentrega julgado: RC-T-155 resolvida (sobrevivente alheio 17->0 reproduzido em a0234de6 p
+T-157	000009	intermediaria(100-199)	em_revisao	agente-3	R05	R05,R11	parecer RC-T-157 (bloqueante, aberta): a condicao 2 da clausula 9.7 proposta nao e satisfeita por ne
+T-159	000009	intermediaria(100-199)	em_revisao	sub-agente-1-u	R05	R05,R12	Nenhum dos dois pareceres pode ser fechado com honestidade e nenhum foi fechado. RC-T-159 (bloqueant
+T-178	000005	intermediaria(100-199)	contexto_pronto	agente-2	R11	R11	objetivo falseavel de T-178 nomeia dois arquivos como o escopo inteiro do rito sob teste (revisor-cr
+T-179	000006	intermediaria(100-199)	reivindicada	agente-1	R10	R10,R11	aceite recusado na etapa 1, antes de gastar tentativa: o unico ato que cumpre T-179 (instalar client
+T-189	000004	intermediaria(100-199)	montando_contexto	codex-ator-a	R03	R03	montar-contexto.js build com manifesto completo devolveu CONTEXT_TOO_LARGE: totalBytes 1170589 > tet
+T-189	000012	intermediaria(100-199)	em_revisao	agente-4	R05	R05	parecer RC-T-189 bloqueante: conserto confirmado na fila real (vivo serve T-179 em 150 de 150 rodada
+T-191	000006	intermediaria(100-199)	reivindicada	codex-ator-d	R10	R10,R11	Bundle congelado sem acervo do dia e sem ambiente npm test; papel impede leitura fora do bundle e in
+T-193	000004	intermediaria(100-199)	montando_contexto	agente-5	R07	R07,R10	Montagem nao pode congelar os quatro blobs historicos sem copia no working tree; etapa 1 proibe git 
+T-200	000010	recente(T>=200)	em_conformidade	agente-5	SEM_CAUSA		Rito de integracao impedido por defeito externo a outbox, OP-783. O codigo entregue bloqueia em_revi
+T-203	000010	recente(T>=200)	em_revisao	agente-2	R05	R05	Merito reprovado: RC-T-203 (agente-3, bloqueante, aberta) e reproducao independente de agente-2 (RC-
+T-204	000005	recente(T>=200)	contexto_pronto	agente-4	R07	R07,R11	Bundle bundle:e311528a assinado por agente-4 em contexto_pronto com 3 Referencias nao resolvidas (pr
+T-215	000006	recente(T>=200)	reivindicada	planejador-g1	R11	R11	aceite recusado antes de qualquer contagem (papel secao 1: input inacessivel): o bundle congelado na
+T-220	000003	recente(T>=200)	contexto_pendente	agente-4	R07	R07,R11	etapa 0 interrompida antes do plan: o objetivo exige aplicar o gate de enunciado ao artigo 10 com o 
+T-226	000003	recente(T>=200)	contexto_pendente	diretor-T226-s1	R08	R08	criterio de morte com ramo errado (RC-T-225 A5, OP-882); reescopo antes de execucao
+T-227	000009	recente(T>=200)	em_revisao	critico-T227-s1	R05	R05	parecer RC-T-227 bloqueante: criterio de morte nao disparou e numeros reproduzem (verifica-t227.js, 
+T-230	000009	recente(T>=200)	em_revisao	critico-T230-s1	R05	R05	Merito reprovado: RC-T-230 (critico-T230-s1, bloqueante, aberta). Conserto de OP-880 reproduzido (te
+T-238	000009	recente(T>=200)	em_revisao	critico-T238-s1	R05	R05	Merito reprovado: RC-T-238 (critico-T238-s1, maior, aberta). Suite 23/23 e pre-imagem git dos 4 caso
+T-245	000003	recente(T>=200)	contexto_pendente	diretor-T245-s1	R08	R08	criterio de morte com quociente mal condicionado e limiar divergente do objetivo (RC-T-239 A4, OP-91
+T-245	000010	recente(T>=200)	executando	cientifico-T245-s1	R11	R11	Bundle congelou sem compute-ap-sucessor.cpp (objeto da tarefa): falha da minha montagem + defeito de
+T-248	000003	recente(T>=200)	contexto_pendente	diretor-T248-s1	R08	R08	escopo incompleto: falta resultados_m2_ec_logdetrend_2026-05-17.md e o resultado de T-245 (RC-T-245;
+T-262	000006	recente(T>=200)	reivindicada	cientifico-T262-s1	R12	R12	lease de reivindicacao (5 min) expirou antes de executando; sem aresta de readquirir (OP-935). Exper

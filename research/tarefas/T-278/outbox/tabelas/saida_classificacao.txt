@@ -1,0 +1,276 @@
+{
+  "sha256_codificacao_lf": "3056319ac4a0cad20b7c3c9886986a6c16cdb48725eda3ec01999113944e188d",
+  "tarefas_diretorios_T": 278,
+  "tarefas_sem_eventos": 0,
+  "eventos_lidos": 3787,
+  "eventos_ilegiveis": 0,
+  "eventos_tarefa_transicao": 3495,
+  "entradas_em_bloqueada": 138,
+  "controle_contagem_crua_estado_destino_bloqueada": 138,
+  "controle_138_de_T272": {
+    "esperado": 138,
+    "confere": true
+  },
+  "entradas_sem_causa": 5,
+  "entradas_com_mais_de_uma_regra_que_casa": 32,
+  "por_estado_anterior": {
+    "montando_contexto": 62,
+    "em_revisao": 46,
+    "em_conformidade": 4,
+    "reivindicada": 10,
+    "resultado_entregue": 1,
+    "executando": 4,
+    "contexto_pronto": 4,
+    "devolvida": 1,
+    "contexto_pendente": 6
+  },
+  "por_era": {
+    "antiga(T<100)": 76,
+    "intermediaria(100-199)": 49,
+    "recente(T>=200)": 13
+  },
+  "causas": [
+    {
+      "id": "R05",
+      "rotulo": "PARECER_BLOQUEANTE_SEM_ARESTA_DE_DEVOLUCAO",
+      "n": 42,
+      "antiga": 16,
+      "intermediaria": 22,
+      "recente": 4,
+      "estado_anterior": {
+        "em_conformidade": 2,
+        "em_revisao": 40
+      },
+      "conserto": {
+        "tipo": "ferramenta",
+        "arquivo": "research/ferramentas/tarefas.js"
+      },
+      "atinge_20": true,
+      "conta_para_criterio": true
+    },
+    {
+      "id": "R02",
+      "rotulo": "CANCELAMENTO_SEM_ARESTA_DIRETA",
+      "n": 17,
+      "antiga": 16,
+      "intermediaria": 1,
+      "recente": 0,
+      "estado_anterior": {
+        "montando_contexto": 17
+      },
+      "conserto": {
+        "tipo": "ferramenta",
+        "arquivo": "research/ferramentas/tarefas.js"
+      },
+      "atinge_20": false,
+      "conta_para_criterio": false
+    },
+    {
+      "id": "R07",
+      "rotulo": "MONTAGEM_FONTE_NAO_RESOLVIDA_OU_NAO_CONGELAVEL",
+      "n": 16,
+      "antiga": 8,
+      "intermediaria": 6,
+      "recente": 2,
+      "estado_anterior": {
+        "montando_contexto": 13,
+        "contexto_pronto": 2,
+        "contexto_pendente": 1
+      },
+      "conserto": {
+        "tipo": "ferramenta",
+        "arquivo": "research/ferramentas/montar-contexto.js"
+      },
+      "atinge_20": false,
+      "conta_para_criterio": false
+    },
+    {
+      "id": "R01",
+      "rotulo": "CONGELAMENTO_DE_PESQUISA_OP378",
+      "n": 13,
+      "antiga": 7,
+      "intermediaria": 6,
+      "recente": 0,
+      "estado_anterior": {
+        "montando_contexto": 11,
+        "contexto_pronto": 1,
+        "reivindicada": 1
+      },
+      "conserto": {
+        "tipo": "decisao",
+        "arquivo": null
+      },
+      "atinge_20": false,
+      "conta_para_criterio": false
+    },
+    {
+      "id": "R04",
+      "rotulo": "SEPARACAO_DE_ATORES_IMPEDE_A_ORDEM_SERVIDA",
+      "n": 12,
+      "antiga": 12,
+      "intermediaria": 0,
+      "recente": 0,
+      "estado_anterior": {
+        "em_revisao": 6,
+        "reivindicada": 2,
+        "montando_contexto": 1,
+        "resultado_entregue": 1,
+        "devolvida": 1,
+        "em_conformidade": 1
+      },
+      "conserto": {
+        "tipo": "ferramenta",
+        "arquivo": "research/ferramentas/despertar.js"
+      },
+      "atinge_20": false,
+      "conta_para_criterio": false
+    },
+    {
+      "id": "R08",
+      "rotulo": "CONTRATO_DA_TAREFA_DEFEITUOSO_OU_DUPLICADO",
+      "n": 9,
+      "antiga": 3,
+      "intermediaria": 3,
+      "recente": 3,
+      "estado_anterior": {
+        "montando_contexto": 6,
+        "contexto_pendente": 3
+      },
+      "conserto": {
+        "tipo": "ferramenta",
+        "arquivo": "research/ferramentas/tarefas.js"
+      },
+      "atinge_20": false,
+      "conta_para_criterio": false
+    },
+    {
+      "id": "R10",
+      "rotulo": "ATO_FORA_DO_PAPEL_OU_DO_AMBIENTE",
+      "n": 6,
+      "antiga": 3,
+      "intermediaria": 3,
+      "recente": 0,
+      "estado_anterior": {
+        "montando_contexto": 3,
+        "contexto_pendente": 1,
+        "reivindicada": 2
+      },
+      "conserto": {
+        "tipo": "norma",
+        "arquivo": "research/governanca/PAPEIS.md"
+      },
+      "atinge_20": false,
+      "conta_para_criterio": false
+    },
+    {
+      "id": "R03",
+      "rotulo": "TETO_DE_BYTES_DO_BUNDLE",
+      "n": 5,
+      "antiga": 3,
+      "intermediaria": 2,
+      "recente": 0,
+      "estado_anterior": {
+        "montando_contexto": 5
+      },
+      "conserto": {
+        "tipo": "nenhum",
+        "arquivo": null
+      },
+      "atinge_20": false,
+      "conta_para_criterio": false
+    },
+    {
+      "id": "SEM_CAUSA",
+      "rotulo": "SEM_CAUSA",
+      "n": 5,
+      "antiga": 4,
+      "intermediaria": 0,
+      "recente": 1,
+      "estado_anterior": {
+        "montando_contexto": 4,
+        "em_conformidade": 1
+      },
+      "conserto": null,
+      "atinge_20": false,
+      "conta_para_criterio": false
+    },
+    {
+      "id": "R13",
+      "rotulo": "DEVOLUCAO_OU_ENTREGA_SEM_DESTINO",
+      "n": 4,
+      "antiga": 3,
+      "intermediaria": 1,
+      "recente": 0,
+      "estado_anterior": {
+        "executando": 3,
+        "montando_contexto": 1
+      },
+      "conserto": {
+        "tipo": "ferramenta",
+        "arquivo": "research/ferramentas/tarefas.js"
+      },
+      "atinge_20": false,
+      "conta_para_criterio": false
+    },
+    {
+      "id": "R12",
+      "rotulo": "LEASE_OU_PROVENIENCIA_DO_BUNDLE",
+      "n": 4,
+      "antiga": 1,
+      "intermediaria": 2,
+      "recente": 1,
+      "estado_anterior": {
+        "reivindicada": 3,
+        "montando_contexto": 1
+      },
+      "conserto": {
+        "tipo": "ferramenta",
+        "arquivo": "research/ferramentas/tarefas.js"
+      },
+      "atinge_20": false,
+      "conta_para_criterio": false
+    },
+    {
+      "id": "R11",
+      "rotulo": "BUNDLE_INCOMPLETO_DETECTADO_DEPOIS_DE_CONGELAR",
+      "n": 4,
+      "antiga": 0,
+      "intermediaria": 2,
+      "recente": 2,
+      "estado_anterior": {
+        "reivindicada": 2,
+        "contexto_pronto": 1,
+        "executando": 1
+      },
+      "conserto": {
+        "tipo": "ferramenta",
+        "arquivo": "research/ferramentas/montar-contexto.js"
+      },
+      "atinge_20": false,
+      "conta_para_criterio": false
+    },
+    {
+      "id": "R09",
+      "rotulo": "OBJETO_DA_TAREFA_REMOVIDO",
+      "n": 1,
+      "antiga": 0,
+      "intermediaria": 1,
+      "recente": 0,
+      "estado_anterior": {
+        "contexto_pendente": 1
+      },
+      "conserto": {
+        "tipo": "nenhum",
+        "arquivo": null
+      },
+      "atinge_20": false,
+      "conta_para_criterio": false
+    }
+  ],
+  "criterio_de_morte": {
+    "causas_que_contam": [
+      "R05"
+    ],
+    "disparou": false
+  }
+}

@@ -14,8 +14,9 @@ const hook = "randomize();\n  sel = [0, 2];";
 if (!code.includes(hook)) throw new Error("gancho não encontrado");
 code = code.replace(hook, "globalThis.__get = () => ({ col, n });\n  " + hook);
 const els = {};
-const el = id => els[id] || (els[id] = { id, innerHTML: "", textContent: "", value: "", disabled: false, h: {}, addEventListener(t, f) { this.h[t] = f; } });
+const el = id => els[id] || (els[id] = { id, innerHTML: "", textContent: "", value: "", disabled: false, h: {}, dataset: {}, setAttribute() {}, addEventListener(t, f) { this.h[t] = f; } });
 global.document = { getElementById: el, addEventListener() {} };
+global.location = { hash: "" }; global.history = { replaceState() {} }; // a página ganhou abas (2026-10-29)
 new Function(code)();
 
 function maxMono() {

@@ -76,9 +76,55 @@ kbd{font-family:var(--f-mono);font-size:.75rem;border:1px solid var(--line);bord
 .arrive1{stroke:var(--red);stroke-width:4;stroke-dasharray:9 5;stroke-linecap:round}
 footer{font-size:.8rem;color:var(--muted);max-width:75ch}
 @media (prefers-reduced-motion:no-preference){.e{transition:stroke-width .12s,opacity .12s}}
+/* Abas */
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line)}
+.tabs button{border:none;border-bottom:3px solid transparent;border-radius:0;background:none;padding:8px 14px;color:var(--muted)}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+.tabs button:hover{border-color:transparent;color:var(--ink)}
+.tabs button[aria-selected="true"]:hover{border-bottom-color:var(--ink)}
+.pane{display:flex;flex-direction:column;gap:16px}
+/* Dobra 2^n */
+.balls{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:12px}
+.balls svg{width:auto;max-width:none}
+.ball{stroke-width:1.4}
+.ball.b0{fill:var(--blue-soft);stroke:var(--blue)} .ball.b0.n{fill:var(--blue)}
+.ball.b1{fill:var(--red-soft);stroke:var(--red)} .ball.b1.n{fill:var(--red)}
+.ball.hi{stroke:var(--sel);stroke-width:3.5}
+.bt{font-family:var(--f-mono);font-size:11px;text-anchor:middle;dominant-baseline:central;pointer-events:none;fill:var(--ink)}
+.bt.n{fill:var(--panel)}
+.cut{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+.blab{font-family:var(--f-mono);font-size:12px;fill:var(--muted)}
+.pascal{font-family:var(--f-mono);font-size:.85rem;font-variant-numeric:tabular-nums}
+.pascal td{text-align:left}
+.tedge{fill:none;stroke:var(--muted);stroke-width:1.2}
+.tedge.sem{stroke-dasharray:3 3}
+.tedge.hi{stroke:var(--sel);stroke-width:3.5;stroke-dasharray:none}
+.tnode{fill:var(--panel);stroke:var(--ink);stroke-width:1.2}
+.tnode.piece{stroke-width:2.4}
+.tnode.on{stroke:var(--sel);stroke-width:3.5}
+.thit{fill:transparent;cursor:pointer}
+.tlink{fill:none;stroke-width:2.2;stroke-dasharray:4 3}
+.tlink.c0{stroke:var(--blue)} .tlink.c1{stroke:var(--red)}
+.tlinkno{fill:var(--panel);stroke-width:1.6}
+.tlinkno.c0{stroke:var(--blue)} .tlinkno.c1{stroke:var(--red)}
+.tlink.hi,.tlinkno.hi{stroke:var(--sel);stroke-width:3.5}
+.main .e.dim{opacity:.1}
+.ringS{fill:none;stroke:var(--sel);stroke-width:2.5;stroke-dasharray:4 3}
+.band{fill:var(--sel);opacity:.14}
+.tlab{font-family:var(--f-mono);font-size:10px;fill:var(--muted);text-anchor:middle}
+.tlab.v{font-size:11px;fill:var(--ink);text-anchor:start}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.8rem;color:var(--muted);align-items:center}
+.sw{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:6px;border:1.4px solid var(--blue)}
+.sw.o{background:var(--blue-soft)} .sw.f{background:var(--blue)}
 </style>
 
 <div class="wrap">
+  <nav class="tabs" role="tablist" aria-label="Visualizações">
+    <button id="tab-cores" role="tab" aria-selected="true" aria-controls="cores">Duas cores</button>
+    <button id="tab-dobra" role="tab" aria-selected="false" aria-controls="dobra">Dobra 2ⁿ</button>
+  </nav>
+
+  <section id="cores" class="pane" role="tabpanel" aria-labelledby="tab-cores">
   <header>
     <div>
       <h1>Cliques em <span class="b">azul</span> e <span class="r">vermelho</span></h1>
@@ -130,10 +176,49 @@ footer{font-size:.8rem;color:var(--muted);max-width:75ch}
     </section>
   </div>
 
+  <section class="card" aria-label="Árvore binária dos cliques">
+    <h2>Árvore binária dos cliques <small id="tTitle"></small></h2>
+    <p class="hint">A primeira linha é o grafo inteiro. Cada nó é uma fileira de vértices seguidos e vira dois: à esquerda tira o último vértice (tracejado), à direita tira o primeiro (cheio). No K₅: {1,2,3,4} e {2,3,4,5}; depois {1,2,3}, {2,3,4} e {3,4,5}. A mesma fileira chega por mais de um caminho, então ela é desenhada uma vez só e recebe as setas dos dois pais; o "×2", "×3"… diz quantas vezes ela aparecia na árvore aberta. Para na aresta. O número no nó é único na árvore toda: as arestas vêm primeiro, com o combToIndex (0 a C(n,2)−1), depois os triângulos continuam a contagem, e assim por diante; clique no nó para ver a linha andando para a direita e a soma dos filhos. Se não couber na tela, role para o lado.</p>
+    <div class="balls"><svg id="tSvg" role="img" aria-label="Árvore binária dos cliques de uma cor só"></svg></div>
+  </section>
+
   <footer>Clique = conjunto de vértices todos ligados entre si pela mesma cor. ω é o tamanho do maior clique. A área pintada no painel mostra um clique máximo. Os anéis tracejados no grafo marcam os vértices que formam cliques com a aresta escolhida. Lembrete de Ramsey: R(3,3)=6 e R(4,4)=18, então com 6 vértices sempre há um triângulo de uma cor só, e com 18 sempre há um K₄ de uma cor só.</footer>
+  </section>
+
+  <section id="dobra" class="pane" role="tabpanel" aria-labelledby="tab-dobra" hidden>
+    <header>
+      <div>
+        <h1>A dobra do 2ⁿ</h1>
+        <p class="sub">Cada bolinha é um clique do grafo completo, e a coluna j tem os cliques de j vértices. O K<sub>n</sub> são duas cópias do K<sub>n−1</sub>, cada uma delas são duas cópias do K<sub>n−2</sub>, e assim até chegar na aresta (1 2 1). O número na bolinha é o combToIndex do clique.</p>
+      </div>
+      <div class="controls">
+        <label for="dn">vértices <input id="dn" type="number" min="2" max="8" value="5"></label>
+        <label for="dd">divisões <input id="dd" type="range" min="0" max="3" value="3"><span id="ddv" style="font-family:var(--f-mono)">3 → K2</span></label>
+      </div>
+    </header>
+    <div class="legend">
+      <span><span class="sw o"></span><span class="sw o" style="border-color:var(--red);background:var(--red-soft)"></span>pedaços vizinhos em cores alternadas</span>
+      <span><span class="sw f"></span>bolinha cheia = tem o vértice 1</span>
+      <span>linha mais grossa = divisão mais antiga</span>
+    </div>
+    <div class="balls"><svg id="dSvg" role="img" aria-label="Bolinhas dos cliques em colunas, com cortes entre blocos"></svg></div>
+    <div class="info" id="dInfo"></div>
+    <div class="tbl"><table class="pascal" id="dT"></table></div>
+  </section>
 </div>
 
 <script>
+// binômio e o combToIndex do Guilherme (posição de uma combinação entre as de mesmo tamanho); as duas abas usam
+const C = (n, k) => { if (k < 0 || k > n) return 0; let x = 1; for (let i = 0; i < k; i++) x = x * (n - i) / (i + 1); return Math.round(x); };
+function combToIndex(termo, max) {
+  const tamanhoDaCombinacao = termo.length; let length = max, index = 0;
+  for (let i = 0; i < tamanhoDaCombinacao; i++) {
+    const indiceDoElemento = termo[i] - (termo[i - 1] + 1 || 1);
+    for (let j = 0; j < indiceDoElemento; j++) index += C(length - j - 1, tamanhoDaCombinacao - i - 1);
+    length -= indiceDoElemento + 1;
+  }
+  return index;
+}
 (() => {
   let n = 8, pBlue = 0.5, seed = 7, col = [], sel = null;
   const $ = id => document.getElementById(id);
@@ -144,7 +229,7 @@ footer{font-size:.8rem;color:var(--muted);max-width:75ch}
     const r = rng(seed);
     col = Array.from({ length: n }, () => Array(n).fill(0));
     for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) col[i][j] = col[j][i] = r() < pBlue ? 0 : 1;
-    sel = null;
+    sel = null; hl = null;
   }
   function adjOf(c) {
     const a = Array(n).fill(0);
@@ -243,14 +328,21 @@ footer{font-size:.8rem;color:var(--muted);max-width:75ch}
     let s = "";
     for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
       if (isSel(i, j)) continue;
-      s += `<g>${ln(i, j, "hit", `data-e="${i},${j}"`)}${ln(i, j, `e c${col[i][j]}`)}</g>`;
+      const fora = hl && !sel && !((hl.S | hl.R) >> i & 1 && (hl.S | hl.R) >> j & 1);
+      s += `<g>${ln(i, j, "hit", `data-e="${i},${j}"`)}${ln(i, j, `e c${col[i][j]}${fora ? " dim" : ""}`)}</g>`;
     }
     if (sel) {
       const [u, v] = sel;
       s += ln(u, v, "halo") + `<g>${ln(u, v, "hit", `data-e="${u},${v}"`)}${ln(u, v, `e sel c${col[u][v]}`)}</g>`;
       for (let w = 0; w < n; w++) for (const c of [0, 1]) if (A.delta.common[c] >> w & 1) s += ring(w, c);
     }
-    for (let i = 0; i < n; i++) s += vtx(i, sel && sel.includes(i) ? "end" : "");
+    if (hl && !sel) { // clique escolhido na árvore
+      const vs = []; for (let v = 0; v < n; v++) if (hl.S >> v & 1) vs.push(v);
+      if (vs.length >= 3) s = `<polygon class="poly${col[vs[0]][vs[1]]}" points="${vs.map(i => pos(i).map(z => z.toFixed(1)).join(",")).join(" ")}"/>` + s;
+      for (let a = 0; a < vs.length; a++) for (let b = a + 1; b < vs.length; b++) s += ln(vs[a], vs[b], "halo") + ln(vs[a], vs[b], `e sel c${col[vs[a]][vs[b]]}`);
+      for (let v = 0; v < n; v++) if (hl.R >> v & 1) s += ring(v, "S");
+    }
+    for (let i = 0; i < n; i++) s += vtx(i, (sel && sel.includes(i)) || (!sel && mHl() >> i & 1) ? "end" : "");
     $("mSvg").innerHTML = s;
     let blue = 0; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) if (col[i][j] === 0) blue++;
     const tot = n * (n - 1) / 2;
@@ -314,7 +406,20 @@ footer{font-size:.8rem;color:var(--muted);max-width:75ch}
   function drawInfo(A) {
     const info = $("info");
     $("status").textContent = msg;
-    if (!sel) { info.innerHTML = `<span style="color:var(--muted)">Nenhuma aresta escolhida.</span>`; return; }
+    if (!sel && hl) {
+      const lista = (s0, m) => "{" + [...Array(m).keys()].map(i => i + s0 + 1).join(",") + "}";
+      const w = Math.max(3, ...hl.row.map(x => String(x).length + 1)), fmt = r => r.map(x => String(x).padStart(w)).join("");
+      let pre = fmt([...Array(n + 1).keys()]) + "   ← coluna\n" + `${fmt(hl.row)}   este nó ${lista(hl.s, hl.m)}\n`;
+      if (hl.kids) {
+        const k = hl.kids, soma = k.esq.map((v, i) => v + k.dir[i]);
+        pre += `${fmt(k.esq)}   sem o ${k.ultimo} → ${lista(hl.s, hl.m - 1)}\n${fmt(k.dir)}   sem o ${k.primeiro} → ${lista(hl.s + 1, hl.m - 1)}\n${"─".repeat(w * (n + 1))}\n${fmt(soma)}   soma dos filhos: ${k.confere ? "igual ao nó" : "DIFERENTE do nó"}`;
+      }
+      info.innerHTML = `Nó com os vértices <span class="tag">${lista(hl.s, hl.m)}</span>, índice <b>${hl.idx}</b> = ${hl.base} (cliques menores, a partir das arestas) + combToIndex ${hl.loc} (anel tracejado); o resto fica apagado. A linha anda ${hl.s} casa${hl.s === 1 ? "" : "s"} para a direita.` + (hl.vezes > 1 ? ` Na árvore aberta esta janela aparecia ${hl.vezes} vezes (${hl.vezes} caminhos da raiz até aqui); aqui ela é desenhada uma vez.` : "") +
+        (hl.kids && !hl.kids.confere ? " Aqui os filhos não somam o nó: as duas janelas filhas se sobrepõem e as cores não são todas iguais." : "") +
+        `<pre style="margin:8px 0 0;font-family:var(--f-mono);font-size:.85rem;overflow-x:auto">${pre}</pre>`;
+      return;
+    }
+    if (!sel) { info.innerHTML = `<span style="color:var(--muted)">Nenhuma aresta escolhida. Clique numa aresta ou numa folha da árvore.</span>`; return; }
     const [u, v] = sel, D = A.delta, c = D.c, o = D.o;
     const lost = -D.d[c].reduce((a, x, k) => a + (k >= 3 ? x : 0), 0);
     const gain = D.d[o].reduce((a, x, k) => a + (k >= 3 ? x : 0), 0);
@@ -327,9 +432,74 @@ footer{font-size:.8rem;color:var(--muted);max-width:75ch}
       `ω azul ${A.side[0].omega}→${D.omegaAfter[0]}, ω vermelho ${A.side[1].omega}→${D.omegaAfter[1]}.`;
   }
 
+  let hl = null, nosT = new Map(); // nosT: nó da árvore por "d:S", com a linha de contagem
+  const mHl = () => hl ? hl.S : 0;
+  // Árvore das janelas (desenho do Guilherme): cada nó é uma janela de vértices seguidos {s+1, …, s+m}.
+  // O filho da esquerda tira o último vértice (mesmo s); o da direita tira o primeiro (s+1).
+  // A linha do nó são os cliques de uma cor só da janela, por tamanho, andando s casas para a direita.
+  // No grafo completo os filhos somam o pai (Pascal); com duas cores isso pode falhar, e a página mostra.
+  // Desenho: a mesma janela chega por vários caminhos (C(d,s) deles), então cada janela é desenhada uma vez
+  // só e recebe as duas setas dos pais. Fica um triângulo, e nenhum número se repete na linha.
+  function drawTree(A) {
+    const [a0, a1] = A.adj, LW = 88, ROW = 58, PX = 56, PY = 22, fim = Math.max(0, n - 2), svg = $("tSvg");
+    nosT = new Map();
+    // mono[T]: o conjunto T é clique de uma cor só (vazio e vértice solto contam)
+    const mono = new Uint8Array(1 << n);
+    for (let T = 0; T < 1 << n; T++) {
+      let az = true, ve = true;
+      for (let v = 0; v < n; v++) if (T >> v & 1) { const resto = T & ~(1 << v); if ((a0[v] & resto) !== resto) az = false; if ((a1[v] & resto) !== resto) ve = false; }
+      mono[T] = az || ve;
+    }
+    const linha = (W, s) => { const r = Array(n + 1).fill(0); for (let T = W; ; T = (T - 1) & W) { if (mono[T]) r[pop(T) + s]++; if (!T) break; } return r; };
+    const janela = (s, m) => ((1 << m) - 1) << s;
+    const y = d => PY + d * ROW, x = (d, s) => PX + (fim / 2 + s - d / 2) * LW;
+    // a janela (d, s) está num caminho da raiz até o nó escolhido
+    const acima = (d, s) => hl && d <= hl.d && s <= hl.s && hl.s <= s + (hl.d - d);
+    let nos = 0, falhas = 0, out = "", e = "";
+    for (let d = fim; d >= 0; d--) for (let s = 0; s <= d; s++) {
+      nos++;
+      const m = n - d, W = janela(s, m), row = linha(W, s);
+      let kids = null;
+      if (d < fim) {
+        const a = nosT.get(`${d + 1}:${s}`), b = nosT.get(`${d + 1}:${s + 1}`);
+        const confere = a.row.every((v, k) => v + b.row[k] === row[k]);
+        if (!confere) falhas++;
+        kids = { esq: a.row, dir: b.row, ultimo: s + m, primeiro: s + 1, confere };
+        const liga = acima(d, s) && hl.d > d;
+        e += `<path class="tedge sem${liga && acima(d + 1, s) ? " hi" : ""}" d="M${x(d, s)} ${y(d)} L${x(d + 1, s)} ${y(d + 1)}"/>`;
+        e += `<path class="tedge${liga && acima(d + 1, s + 1) ? " hi" : ""}" d="M${x(d, s)} ${y(d)} L${x(d + 1, s + 1)} ${y(d + 1)}"/>`;
+      }
+      // o número no nó: combToIndex da fileira, com max = n (na linha das arestas sai igual à lista {1,2}=0 … {4,5}=9)
+      // índice único na árvore inteira: as arestas vêm primeiro (0 … C(n,2)−1, igual à lista do combToIndex),
+      // depois os triângulos, e assim por diante; dentro de cada tamanho vale o combToIndex
+      const vsN = [...Array(m).keys()].map(i => i + s + 1), loc = combToIndex(vsN, n), vezes = C(d, s);
+      let base = 0; for (let j = 2; j < m; j++) base += C(n, j);
+      const idx = base + loc;
+      nosT.set(`${d}:${s}`, { d, s, m, S: 0, R: W, row, kids, idx, loc, base, vezes });
+      const on = hl && hl.d === d && hl.s === s;
+      out += `<g data-t="${d}:${s}" style="cursor:pointer"><circle class="tnode${on ? " on" : ""}${kids && !kids.confere ? " piece" : ""}" cx="${x(d, s)}" cy="${y(d)}" r="15"><title>vértices {${vsN.join(",")}} · índice ${idx} = ${base} + combToIndex ${loc} · ${vezes} caminho${vezes > 1 ? "s" : ""} da raiz · cliques ${row.join(" ")}</title></circle><text class="bt" x="${x(d, s)}" y="${y(d)}">${idx}</text>` +
+        (vezes > 1 ? `<text class="tlab" x="${x(d, s) + 18}" y="${y(d) - 12}">×${vezes}</text>` : "") + `</g>`;
+    }
+    // ligações de união: duas fileiras vizinhas da mesma linha, {s+1…s+m} e {s+2…s+m+1}, viram o pai quando se
+    // junta a aresta entre o primeiro vértice de uma e o último da outra, {s+1, s+m+1}. O número é o dessa aresta.
+    let liga = 0;
+    for (let d = 1; d <= fim; d++) for (let s = 0; s < d; s++) {
+      const m = n - d, u = s, v = s + m, id = combToIndex([u + 1, v + 1], n), xm = (x(d, s) + x(d, s + 1)) / 2, on = isSel(u, v);
+      liga++;
+      e += `<g data-e="${u},${v}" style="cursor:pointer"><path class="tlink c${col[u][v]}${on ? " hi" : ""}" d="M${x(d, s) + 16} ${y(d)} L${x(d, s + 1) - 16} ${y(d)}"/>` +
+        `<circle class="tlinkno c${col[u][v]}${on ? " hi" : ""}" cx="${xm}" cy="${y(d)}" r="11"><title>aresta {${u + 1},${v + 1}} · número ${id} · junta {${[...Array(m).keys()].map(i => i + s + 1).join(",")}} e {${[...Array(m).keys()].map(i => i + s + 2).join(",")}} no pai</title></circle><text class="bt" x="${xm}" y="${y(d)}">${id}</text></g>`;
+    }
+    let lab = ""; for (let d = 0; d <= fim; d++) lab += `<text class="tlab v" x="4" y="${y(d) + 4}">K${sub(n - d)}</text>`;
+    const W = PX * 2 + fim * LW, H = y(fim) + 30;
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("width", W); svg.setAttribute("height", H);
+    svg.innerHTML = lab + e + out;
+    $("tTitle").textContent = `${liga} ligações de união · ${nos} janelas, cada uma desenhada uma vez (na árvore aberta seriam ${2 ** (fim + 1) - 1} nós) · ${falhas ? falhas + " janela" + (falhas > 1 ? "s" : "") + " onde os filhos não somam o pai (borda grossa)" : "toda janela é a soma das filhas"}`;
+  }
+
   function render() {
     const A = analyse();
     drawMain(A); drawSide(A, 0, "b"); drawSide(A, 1, "r"); drawInfo(A);
+    if (!running) drawTree(A);
     $("trocar").disabled = $("limpar").disabled = !sel || running;
   }
 
@@ -345,7 +515,17 @@ footer{font-size:.8rem;color:var(--muted);max-width:75ch}
     if (!t || running) return;
     const [i, j] = t.dataset.e.split(",").map(Number);
     sel = isSel(i, j) ? null : [i, j];
-    msg = "";
+    hl = null; msg = "";
+    render();
+  });
+  $("tSvg").addEventListener("click", e => {
+    if (running) return;
+    const l = e.target.closest("[data-e]"); // ligação de união: escolhe a aresta no grafo, como clicar nela
+    if (l) { const [i, j] = l.dataset.e.split(",").map(Number); sel = isSel(i, j) ? null : [i, j]; hl = null; msg = ""; render(); return; }
+    const g = e.target.closest("[data-t]");
+    if (!g) return;
+    const no = nosT.get(g.dataset.t);
+    hl = hl && hl.d === no.d && hl.s === no.s ? null : no; sel = null; msg = "";
     render();
   });
   $("trocar").onclick = () => { msg = ""; flip(); };
@@ -405,13 +585,100 @@ footer{font-size:.8rem;color:var(--muted);max-width:75ch}
     pBlue = +e.target.value / 100; $("pv").textContent = e.target.value + "%"; randomize(); render();
   });
   document.addEventListener("keydown", e => {
-    if (e.target.tagName === "INPUT") return;
+    if (e.target.tagName === "INPUT" || $("cores").hidden) return;
     if (e.key === "t" || e.key === "T") flip();
-    if (e.key === "Escape") { sel = null; render(); }
+    if (e.key === "Escape") { sel = null; hl = null; render(); }
   });
 
   randomize();
   sel = [0, 2];
   render();
+})();
+
+// Aba "Dobra 2ⁿ": K_n = duas cópias de K_(n−1), e cada cópia se divide de novo, até chegar na aresta (K_2 = 1 2 1).
+// Na profundidade d, cada pedaço é decidido por quais dos vértices 1…d estão no clique; s = quantos estão é o
+// deslocamento do pedaço (s colunas à direita). Na ordem do combToIndex do Guilherme cada pedaço fica junto
+// dentro de cada coluna: primeiro os que têm o 1; entre eles, primeiro os que têm o 2; e assim por diante.
+(() => {
+  const $ = id => document.getElementById(id);
+  let N = 5, D = 3, hover = null;
+  const combos = (n, k) => { const o = []; (function rec(s, c) { if (c.length === k) { o.push(c.slice()); return; } for (let v = s; v <= n; v++) { c.push(v); rec(v + 1, c); c.pop(); } })(1, []); return o; };
+  const nome = S => S.length ? "{" + S.join(",") + "}" : "∅";
+  const peca = S => { let p = 0; for (let v = 1; v <= D; v++) p = p * 2 + (S.includes(v) ? 0 : 1); return p; };
+  const rotulo = p => D ? [...Array(D).keys()].map(i => (p >> (D - 1 - i) & 1 ? "sem " : "com ") + (i + 1)).join(", ") : `K${N} inteiro`;
+  const desloc = p => D - [...p.toString(2)].filter(c => c === "1").length;
+
+  function render() {
+    const maxH = C(N, Math.floor(N / 2)), CELL = Math.max(14, Math.min(30, Math.floor(560 / maxH))), R = CELL * 0.4;
+    const PADX = 18, PADY = 14, GAPC = CELL * 0.9, top = PADY, bot = PADY + maxH * CELL;
+    const xc = j => PADX + j * (CELL + GAPC) + CELL / 2;
+    let s = "";
+    for (let j = 0; j <= N; j++) {
+      const L = combos(N, j).map(S => ({ S, j, idx: combToIndex(S, N), p: peca(S) })).sort((a, b) => a.idx - b.idx);
+      L.forEach((b, r) => {
+        const cx = xc(j), cy = top + r * CELL + CELL / 2, solida = b.S[0] === 1, hi = hover && hover.j === j && hover.idx === b.idx ? " hi" : "";
+        s += `<circle class="ball b${b.p % 2}${solida ? " n" : ""}${hi}" cx="${cx}" cy="${cy}" r="${R}" data-b="${j}:${b.idx}"><title>${b.idx}: ${nome(b.S)} · ${rotulo(b.p)}</title></circle>`;
+        if (CELL >= 20) s += `<text class="bt${solida ? " n" : ""}" x="${cx}" y="${cy}">${b.idx}</text>`;
+        const prox = L[r + 1];
+        if (prox && prox.p !== b.p) { // espessura: divisão mais antiga (vértice menor) = linha mais grossa
+          const nivel = Math.clz32(b.p ^ prox.p) - (32 - D), y = top + (r + 1) * CELL;
+          s += `<path class="cut" style="stroke-width:${Math.max(0.8, 3.2 - nivel * 0.8)}" d="M${cx - CELL * 0.7} ${y} L${cx + CELL * 0.7} ${y}"/>`;
+        }
+      });
+      s += `<text class="blab" x="${xc(j)}" y="${bot + 16}" text-anchor="middle">${j}</text>`;
+    }
+    const W = xc(N) + CELL / 2 + PADX, Ht = bot + 26, svg = $("dSvg");
+    svg.setAttribute("viewBox", `0 0 ${W} ${Ht}`); svg.setAttribute("width", W); svg.setAttribute("height", Ht);
+    svg.innerHTML = s;
+
+    // os pedaços como linhas de Pascal deslocadas, e a soma
+    const w = String(C(N, Math.floor(N / 2))).length + 2, cel = x => String(x).padStart(w), K = N - D;
+    const linhas = [];
+    if ((1 << D) <= 16) {
+      for (let p = 0; p < 1 << D; p++) { const sh = desloc(p); linhas.push([...Array(N + 1).keys()].map(j => C(K, j - sh)).map(cel).join("") + `   K${K} ${rotulo(p)}`); }
+    } else {
+      for (let sh = D; sh >= 0; sh--) linhas.push([...Array(N + 1).keys()].map(j => C(D, sh) * C(K, j - sh)).map(cel).join("") + `   ${C(D, sh)} pedaços K${K} com ${sh} dos vértices 1…${D}`);
+    }
+    const tot = [...Array(N + 1).keys()].map(j => C(N, j));
+    const soma = linhas.join("\n") + `\n${"─".repeat(w * (N + 1))}\n${tot.map(cel).join("")}   K${N} = ${1 << N} = ${1 << D} × ${1 << K}`;
+
+    let info;
+    if (hover) {
+      const p = peca(hover.S), sh = desloc(p), resto = hover.S.filter(v => v > D).map(v => v - D);
+      info = `Bolinha <b>${hover.idx}</b> da coluna ${hover.j} = clique <b>${nome(hover.S)}</b>. Pedaço: <b>${rotulo(p)}</b>, deslocado ${sh} coluna${sh === 1 ? "" : "s"}. Dentro do pedaço ela é o clique ${nome(resto)} do K${K}.`;
+    } else info = `Cada pedaço é um K${K} deslocado. Quanto mais grossa a linha, mais cedo foi aquela divisão. As bolinhas cheias têm o vértice 1.`;
+    $("dInfo").innerHTML = `<pre style="margin:0 0 8px;font-family:var(--f-mono);font-size:.85rem;overflow-x:auto">${soma}</pre>${info}`;
+
+    let t = `<thead><tr><th>divisões</th><th>pedaços</th><th>cada pedaço</th><th>linha de Pascal do pedaço</th></tr></thead><tbody>`;
+    for (let d = 0; d <= N - 2; d++) t += `<tr${d === D ? ' style="font-weight:600"' : ""}><td>${d}</td><td>${1 << d}</td><td>K${N - d}</td><td>${[...Array(N - d + 1).keys()].map(j => C(N - d, j)).join(" ")}</td></tr>`;
+    $("dT").innerHTML = t + "</tbody>";
+    $("ddv").textContent = `${D} → K${K}`;
+  }
+  function mira(e) {
+    const c = e.target.closest("[data-b]"), id = c ? c.dataset.b : "";
+    if (id === (hover ? hover.j + ":" + hover.idx : "")) return;
+    if (!c) { hover = null; render(); return; }
+    const [j, idx] = id.split(":").map(Number);
+    hover = { j, idx, S: combos(N, j).find(S => combToIndex(S, N) === idx) };
+    render();
+  }
+  $("dSvg").addEventListener("mouseover", mira);
+  $("dSvg").addEventListener("click", mira);
+  $("dSvg").addEventListener("mouseleave", () => { hover = null; render(); });
+  $("dn").addEventListener("change", e => {
+    N = Math.max(2, Math.min(8, Math.round(+e.target.value) || 5)); e.target.value = N;
+    $("dd").max = N - 2; D = N - 2; $("dd").value = D; hover = null; render();
+  });
+  $("dd").addEventListener("input", e => { D = +e.target.value; hover = null; render(); });
+  render();
+
+  // abas, com #cores e #dobra no link
+  const tabs = [["tab-cores", "cores"], ["tab-dobra", "dobra"]];
+  function abrir(qual) {
+    tabs.forEach(([b, p]) => { $(b).setAttribute("aria-selected", p === qual); $(p).hidden = p !== qual; });
+    try { history.replaceState(null, "", "#" + qual); } catch (e) {}
+  }
+  tabs.forEach(([b, p]) => $(b).addEventListener("click", () => abrir(p)));
+  if (location.hash === "#dobra") abrir("dobra");
 })();
 </script>

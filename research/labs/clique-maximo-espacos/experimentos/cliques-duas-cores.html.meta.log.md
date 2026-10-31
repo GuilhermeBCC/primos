@@ -18,3 +18,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-10-29 | arquiteto | ordem do dono em chat, 2026-10-29 | criacao | html nao tem onde carregar cabecalho; sidecar declara origem, digest e teste da pagina copiada do scratchpad | abf32a1e5362 |
 | 2 | 2026-10-29 | arquiteto | ordem do dono em chat, 2026-10-29 | extensao | copia da pagina estava na versao 3; dono confirmou a arvore de janelas com indice sequencial e ligacoes de uniao (versao 27) e perguntou se estava salva; sidecar ganha digest novo, descricao das abas e o teste teste-arvore-janelas.js | bc2770b402dd |
+| 3 | 2026-10-31 | arquiteto | ordem do dono em chat, 2026-10-31 | extensao | arvore de fileiras nao mostra cliques com buraco (K4: 7={1,2,4} e 8={1,3,4}); dono pediu arvore com todos os cliques; versao 28, digest novo e teste teste-arvore-todos.js | 1c834b6e5bbe |

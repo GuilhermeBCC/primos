@@ -103,6 +103,10 @@ footer{font-size:.8rem;color:var(--muted);max-width:75ch}
 .tnode.piece{stroke-width:2.4}
 .tnode.on{stroke:var(--sel);stroke-width:3.5}
 .thit{fill:transparent;cursor:pointer}
+.tedge.f{stroke-opacity:.3}
+.tedge.f.hi{stroke-opacity:1}
+.tnode.nao{opacity:.45}
+.tnode.nao.on{opacity:1}
 .tlink{fill:none;stroke-width:2.2;stroke-dasharray:4 3}
 .tlink.c0{stroke:var(--blue)} .tlink.c1{stroke:var(--red)}
 .tlinkno{fill:var(--panel);stroke-width:1.6}
@@ -180,6 +184,12 @@ footer{font-size:.8rem;color:var(--muted);max-width:75ch}
     <h2>Árvore binária dos cliques <small id="tTitle"></small></h2>
     <p class="hint">A primeira linha é o grafo inteiro. Cada nó é uma fileira de vértices seguidos e vira dois: à esquerda tira o último vértice (tracejado), à direita tira o primeiro (cheio). No K₅: {1,2,3,4} e {2,3,4,5}; depois {1,2,3}, {2,3,4} e {3,4,5}. A mesma fileira chega por mais de um caminho, então ela é desenhada uma vez só e recebe as setas dos dois pais; o "×2", "×3"… diz quantas vezes ela aparecia na árvore aberta. Para na aresta. O número no nó é único na árvore toda: as arestas vêm primeiro, com o combToIndex (0 a C(n,2)−1), depois os triângulos continuam a contagem, e assim por diante; clique no nó para ver a linha andando para a direita e a soma dos filhos. Se não couber na tela, role para o lado.</p>
     <div class="balls"><svg id="tSvg" role="img" aria-label="Árvore binária dos cliques de uma cor só"></svg></div>
+  </section>
+
+  <section class="card" aria-label="Árvore de todos os cliques">
+    <h2>Árvore de todos os cliques <small id="aTitle"></small></h2>
+    <p class="hint">Aqui cada linha tem todos os conjuntos do seu tamanho, não só as fileiras. No K₄, a linha dos triângulos tem os quatro: 6 = {1,2,3}, 7 = {1,2,4}, 8 = {1,3,4} e 9 = {2,3,4}. Cada nó liga nos filhos que tiram um vértice qualquer, inclusive um do meio. O número é o mesmo índice da árvore de cima (arestas primeiro), então nenhum número se repete e nenhum falta. Nó colorido é clique de uma cor só e não desce; nó apagado tem as duas cores e desce. Descendo do topo, a primeira linha com nó colorido é a do maior clique de uma cor (nós cheios). Clique num nó para ver os vértices no grafo e os filhos. Desenhada até K₈; role para o lado se não couber.</p>
+    <div class="balls"><svg id="aSvg" role="img" aria-label="Árvore de todos os cliques"></svg></div>
   </section>
 
   <footer>Clique = conjunto de vértices todos ligados entre si pela mesma cor. ω é o tamanho do maior clique. A área pintada no painel mostra um clique máximo. Os anéis tracejados no grafo marcam os vértices que formam cliques com a aresta escolhida. Lembrete de Ramsey: R(3,3)=6 e R(4,4)=18, então com 6 vértices sempre há um triângulo de uma cor só, e com 18 sempre há um K₄ de uma cor só.</footer>
@@ -406,6 +416,18 @@ function combToIndex(termo, max) {
   function drawInfo(A) {
     const info = $("info");
     $("status").textContent = msg;
+    if (!sel && hl && hl.tipo === "todos") {
+      const L = s => "{" + s.join(",") + "}", filhos = hl.m > 2 ? hl.vs.map(v => nosA.get(hl.T & ~(1 << (v - 1)))) : [];
+      let txt = `Nó <span class="tag">${L(hl.vs)}</span>, índice <b>${hl.idx}</b> = ${hl.base} (cliques menores, a partir das arestas) + combToIndex ${hl.loc}. `;
+      if (hl.c >= 0) txt += `É clique <span class="tag ${hl.c ? "tr" : "tb"}">${NAME[hl.c]}</span>: não desce.`;
+      else {
+        const par = c => { for (let a = 0; a < hl.vs.length; a++) for (let b = a + 1; b < hl.vs.length; b++) if (col[hl.vs[a] - 1][hl.vs[b] - 1] === c) return L([hl.vs[a], hl.vs[b]]); };
+        txt += `Não é clique de uma cor só: a aresta ${par(0)} é azul e a ${par(1)} é vermelha, então ele desce.`;
+      }
+      if (filhos.length) txt += ` Filhos (tira um vértice qualquer): ${filhos.map(f => `${L(f.vs)} = ${f.idx}`).join(" · ")}.`;
+      info.innerHTML = txt;
+      return;
+    }
     if (!sel && hl) {
       const lista = (s0, m) => "{" + [...Array(m).keys()].map(i => i + s0 + 1).join(",") + "}";
       const w = Math.max(3, ...hl.row.map(x => String(x).length + 1)), fmt = r => r.map(x => String(x).padStart(w)).join("");
@@ -496,10 +518,62 @@ function combToIndex(termo, max) {
     $("tTitle").textContent = `${liga} ligações de união · ${nos} janelas, cada uma desenhada uma vez (na árvore aberta seriam ${2 ** (fim + 1) - 1} nós) · ${falhas ? falhas + " janela" + (falhas > 1 ? "s" : "") + " onde os filhos não somam o pai (borda grossa)" : "toda janela é a soma das filhas"}`;
   }
 
+  // Árvore de todos os cliques: a linha K_m tem os C(n,m) conjuntos de m vértices, na ordem do combToIndex e com o
+  // mesmo índice sequencial da árvore das janelas (arestas primeiro). Cada nó liga nos m filhos que tiram um vértice
+  // qualquer, então os conjuntos com buraco ({1,2,4}, {1,3,4}…) também aparecem. Nó apagado não é clique de uma cor
+  // só (desce); descendo do topo, a primeira linha com nó colorido é a do maior clique de uma cor.
+  const TODOS_MAX = 8;
+  let nosA = new Map(); // nó por máscara de vértices
+  function drawTodos(A) {
+    const svg = $("aSvg"), [a0, a1] = A.adj;
+    nosA = new Map();
+    if (n > TODOS_MAX) {
+      svg.setAttribute("viewBox", "0 0 10 10"); svg.setAttribute("width", 0); svg.setAttribute("height", 0); svg.innerHTML = "";
+      $("aTitle").textContent = `desenhada só até K${sub(TODOS_MAX)}: com ${n} vértices seriam ${2 ** n - n - 1} nós`;
+      return;
+    }
+    const SP = 34, ROW = 64, PX = 40, PY = 22, fim = n - 2, y = d => PY + d * ROW;
+    let largura = 0; for (let m = 2; m <= n; m++) largura = Math.max(largura, C(n, m));
+    const W = PX * 2 + (largura - 1) * SP, H = y(fim) + 30;
+    const cor = T => { // 0 azul, 1 vermelho, -1 tem as duas cores
+      let az = true, ve = true;
+      for (let v = 0; v < n; v++) if (T >> v & 1) { const r = T & ~(1 << v); if ((a0[v] & r) !== r) az = false; if ((a1[v] & r) !== r) ve = false; }
+      return az ? 0 : ve ? 1 : -1;
+    };
+    const foco = hl ? (hl.tipo === "todos" ? hl.T : hl.R) : 0;
+    let primeira = -1, cheios = 0, ligas = 0, e = "", out = "", lab = "";
+    for (let lin = 0; lin <= fim; lin++) {
+      const m = n - lin, L = [];
+      let base = 0; for (let j = 2; j < m; j++) base += C(n, j); // cliques menores, a partir das arestas
+      (function rec(s, vs) { if (vs.length === m) { L.push(vs.slice()); return; } for (let v = s; v <= n; v++) { vs.push(v); rec(v + 1, vs); vs.pop(); } })(1, []);
+      const nosLinha = L.map(vs => ({ vs, loc: combToIndex(vs, n) })).sort((a, b) => a.loc - b.loc), off = (W - (nosLinha.length - 1) * SP) / 2;
+      nosLinha.forEach(({ vs, loc }, i) => {
+        const T = vs.reduce((a, v) => a | (1 << (v - 1)), 0), c = cor(T);
+        nosA.set(T, { tipo: "todos", T, S: c >= 0 ? T : 0, R: c >= 0 ? 0 : T, vs, m, lin, loc, base, idx: base + loc, c, x: off + i * SP, y: y(lin) });
+      });
+      if (primeira < 0 && nosLinha.some(({ vs }) => cor(vs.reduce((a, v) => a | (1 << (v - 1)), 0)) >= 0)) primeira = lin;
+      lab += `<text class="tlab v" x="4" y="${y(lin) + 4}">K${sub(m)}</text>`;
+    }
+    for (const no of nosA.values()) {
+      if (no.m > 2) for (const v of no.vs) {
+        const f = nosA.get(no.T & ~(1 << (v - 1))), hi = foco && (no.T === foco || f.T === foco);
+        ligas++;
+        e += `<path class="tedge f${hi ? " hi" : ""}" d="M${no.x} ${no.y} L${f.x} ${f.y}"/>`;
+      }
+      const on = foco === no.T, cheio = no.lin === primeira && no.c >= 0;
+      if (cheio) cheios++;
+      const cls = no.c >= 0 ? `ball b${no.c}${cheio ? " n" : ""}${on ? " hi" : ""}` : `tnode nao${on ? " on" : ""}`;
+      out += `<g data-a="${no.T}" style="cursor:pointer"><circle class="${cls}" cx="${no.x}" cy="${no.y}" r="13"><title>{${no.vs.join(",")}} · índice ${no.idx} = ${no.base} + combToIndex ${no.loc} · ${no.c >= 0 ? "clique " + NAME[no.c] : "duas cores, desce"}</title></circle><text class="bt${cheio ? " n" : ""}" x="${no.x}" y="${no.y}">${no.idx}</text></g>`;
+    }
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("width", W); svg.setAttribute("height", H);
+    svg.innerHTML = lab + e + out;
+    $("aTitle").textContent = `${nosA.size} nós, um por conjunto de 2 a ${n} vértices, sem número repetido · ${ligas} ligações · descendo do topo, a primeira linha com clique de uma cor só é K${sub(n - primeira)} (${cheios} nó${cheios > 1 ? "s" : ""} cheio${cheios > 1 ? "s" : ""})`;
+  }
+
   function render() {
     const A = analyse();
     drawMain(A); drawSide(A, 0, "b"); drawSide(A, 1, "r"); drawInfo(A);
-    if (!running) drawTree(A);
+    if (!running) { drawTree(A); drawTodos(A); }
     $("trocar").disabled = $("limpar").disabled = !sel || running;
   }
 
@@ -526,6 +600,14 @@ function combToIndex(termo, max) {
     if (!g) return;
     const no = nosT.get(g.dataset.t);
     hl = hl && hl.d === no.d && hl.s === no.s ? null : no; sel = null; msg = "";
+    render();
+  });
+  $("aSvg").addEventListener("click", e => {
+    if (running) return;
+    const g = e.target.closest("[data-a]");
+    if (!g) return;
+    const no = nosA.get(+g.dataset.a);
+    hl = hl && hl.tipo === "todos" && hl.T === no.T ? null : no; sel = null; msg = "";
     render();
   });
   $("trocar").onclick = () => { msg = ""; flip(); };

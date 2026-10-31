@@ -1,0 +1,1 @@
+{"pareceres_no_snapshot":362,"alvos_distintos":262,"alvos_comparados":269,"alvos_que_diferem":0,"bloqueios_iguais":true,"bloqueios_bytes":4775,"pareceresDe_iguais":true}

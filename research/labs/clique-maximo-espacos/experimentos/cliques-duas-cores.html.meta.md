@@ -4,14 +4,14 @@ tipo_documento: evidencia.codigo
 estado_documental: rascunho
 autoria: Guilherme Farias Lima
 criado_em: 2026-10-29
-atualizado_em: 2026-10-29
+atualizado_em: 2026-10-31
 alvo: research/labs/clique-maximo-espacos/experimentos/cliques-duas-cores.html
 ---
 
 # Página de cliques em duas cores
 
 Ferramenta interativa pedida pelo Guilherme em 2026-10-29. Publicada como artifact privado em
-`https://claude.ai/artifact/UkvVYnKLgSBN9JPzE4CafY`; a cópia desta pasta é a **versão 27**.
+`https://claude.ai/artifact/UkvVYnKLgSBN9JPzE4CafY`; a cópia desta pasta é a **versão 28**.
 
 ## O que a página tem
 
@@ -33,19 +33,32 @@ monocromático. Abaixo, a **árvore de janelas**, desenho do Guilherme:
 No grafo de duas cores a soma das filhas pode não fechar com o pai; a página marca esses nós com
 borda grossa.
 
+Logo abaixo, a **árvore de todos os cliques** (pedida em 2026-10-31). A árvore de fileiras só tem vértices
+seguidos, então no K4 os triângulos 7 = {1,2,4} e 8 = {1,3,4} não aparecem. Na árvore nova:
+
+- a linha K_m tem os C(n,m) conjuntos de m vértices, com o mesmo índice sequencial;
+- cada nó liga nos filhos que tiram um vértice qualquer;
+- nó colorido é clique de uma cor só, e nó apagado desce;
+- a primeira linha, de cima para baixo, com nó colorido é a do maior clique de uma cor;
+- é desenhada até K8.
+
 **Aba "Dobra 2ⁿ".** Colunas de bolinhas por tamanho de clique na ordem do combToIndex, com as
 divisórias das cópias até chegar na aresta.
 
 ## Cópia e testes
 
 Bytes idênticos à cópia do scratchpad da sessão (sha256
-`fe9dfe446ae63f5d3852e768f0f3978e3a6ba98c37951682ff7c8b88028071cb`, conferido por `sha256sum` nos dois
-arquivos). Testes, nesta pasta:
+`a7ae55ff2133fc01fbc5e6f00db5b6d95bd8002bf20bb18bf618ca419fbe30da`, conferido por `sha256sum` nos dois
+arquivos em 2026-10-31). Testes, nesta pasta:
 
 - `node teste-otimizar.js cliques-duas-cores.html`: a busca tabu contra força bruta, n = 5 a 16.
 - `node teste-arvore-janelas.js cliques-duas-cores.html`: no K_n completo, n = 3 a 10, confere soma
   das filhas, índice sem repetição e igual à contagem lexicográfica, e que arestas da última linha
   mais ligações cobrem as C(n,2) arestas, cada uma uma vez. Saída em 2026-10-29: `PASSOU` nos 6 valores
   de n.
+- `node teste-arvore-todos.js cliques-duas-cores.html`: na árvore de todos os cliques, n = 4 a 8 (completos
+  e de duas cores ao acaso), confere C(n,m) nós por linha, índices 0 … 2^n − n − 2 sem repetir e iguais à
+  contagem lexicográfica, m ligações por nó, e que a primeira linha com clique de uma cor tem o tamanho
+  max(ω azul, ω vermelho) da força bruta. Saída em 2026-10-31: `PASSOU` nos 17 grafos.
 
 Contexto e resultados: [[research/labs/clique-maximo-espacos/relatorio-2026-10-29.md]].

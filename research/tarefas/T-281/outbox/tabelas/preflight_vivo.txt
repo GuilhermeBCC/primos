@@ -1,0 +1,16 @@
+
+> primos@1.0.0 research:preflight
+> npm run research:validate && npm run research:superficies
+
+
+> primos@1.0.0 research:validate
+> node research/ferramentas/validar.js
+
+[AVISO] research/labs/clique-maximo-espacos/experimentos/cliques-duas-cores.html.meta.md: mudou fora do protocolo — digest nao bate com a ultima entrada do historico
+[RESEARCH] PASSOU: 8865 documentos, 9028 IDs, 180 em fontes-tNNN/, 1 aviso(s)
+
+> primos@1.0.0 research:superficies
+> node research/ferramentas/guardas-superficie.js
+
+[SUPERFICIES] PASSOU: bloco do dono conferido, 3 raiz(es) fontes-tNNN (excecao historica: fontes-t225), artigos/ 51 arquivo(s) texto varridos, 0 ignorado(s), 4 com nota datada
+exit=0

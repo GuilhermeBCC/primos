@@ -205,3 +205,27 @@ test("pasta excluida continua excluida depois de mutacao; raiz ausente devolve v
   assert.ok(outra.every((p) => p.arquivo.startsWith("revisoes/")));
   assert.equal(viaIndice(raiz, "T-010"), viaDireto(raiz, "T-010"));
 });
+
+// Janela racy (RC-T-281 achado 1). No NTFS o relogio de arquivo e grosso: escrever, consultar e
+// reescrever DE IMEDIATO com o mesmo tamanho da a mesma assinatura (mtime, ctime, size) em parte das
+// iteracoes — medido em T-281: 165 de 2000 rodadas (outbox/tabelas/colisao_tick.txt). Sem a janela, o indice
+// devolve o parecer velho exatamente nessas rodadas. Sem injecao de relogio e sem recuar o mtime: o
+// teste depende da colisao real, por isso e um laco; com ~8 % de colisao, 300 rodadas deixam a chance de
+// nenhuma colisao em ~1e-11. O teste NAO fica intermitente contra o codigo vivo: la a resposta tem de
+// ser igual a da varredura direta em TODA rodada, colida o relogio ou nao.
+test("reescrita imediata do mesmo tamanho nao devolve parecer velho (janela racy)", () => {
+  const raiz = projeto();
+  const alvo = path.join(raiz, "research");
+  escrever(raiz, "research/revisoes/RC-T-777.md", parecer("RC-T-777", "T-777", { severidade: "maior" }));
+  let velhos = 0;
+  for (let i = 0; i < 300; i++) {
+    const [antes, depois] = i % 2 ? ["menor", "maior"] : ["maior", "menor"]; // 5 letras cada: mesmo tamanho
+    escrever(raiz, "research/revisoes/RC-T-777.md", parecer("RC-T-777", "T-777", { severidade: antes }));
+    pareceresEm(alvo, "T-777", raiz); // aquece o indice com o conteudo "antes"
+    escrever(raiz, "research/revisoes/RC-T-777.md", parecer("RC-T-777", "T-777", { severidade: depois }));
+    const via = JSON.stringify(pareceresEm(alvo, "T-777", raiz));
+    const ref = JSON.stringify(varrerPareceresDireto(alvo, raiz).filter((p) => alvoCobre(p.alvo, "T-777")));
+    if (via !== ref) velhos += 1;
+  }
+  assert.equal(velhos, 0, `${velhos} de 300 reescritas imediatas devolveram parecer velho`);
+});

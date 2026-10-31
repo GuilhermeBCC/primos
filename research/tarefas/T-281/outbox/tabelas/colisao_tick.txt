@@ -1,0 +1,40 @@
+node v26.7.0 2026-10-31T20:55:21-03:00
+## colisao_tick.js (2000 rodadas)
+{"modulo":"research/ferramentas/revisao-critica.js","rodadas":2000,"pares_mtime_ctime_identicos":215,"respostas_velhas":0}
+{"modulo":"C:/Users/guilh/AppData/Local/Temp/claude/C--Users-guilh-projects-javascript-primos/03455fda-cf03-4d8f-8aba-9c4e4c0112a6/scratchpad/varE/ferramentas/revisao-critica.js","rodadas":2000,"pares_mtime_ctime_identicos":152,"respostas_velhas":152}
+## teste novo contra variante E (10 rodadas do teste)
+ℹ pass 6 ℹ fail 1   AssertionError [ERR_ASSERTION]: 14 de 300 reescritas imediatas devolveram parecer velho 
+
+ℹ pass 6 ℹ fail 1   AssertionError [ERR_ASSERTION]: 34 de 300 reescritas imediatas devolveram parecer velho 
+
+ℹ pass 6 ℹ fail 1   AssertionError [ERR_ASSERTION]: 16 de 300 reescritas imediatas devolveram parecer velho 
+
+ℹ pass 6 ℹ fail 1   AssertionError [ERR_ASSERTION]: 2 de 300 reescritas imediatas devolveram parecer velho 
+
+ℹ pass 6 ℹ fail 1   AssertionError [ERR_ASSERTION]: 11 de 300 reescritas imediatas devolveram parecer velho 
+
+ℹ pass 6 ℹ fail 1   AssertionError [ERR_ASSERTION]: 10 de 300 reescritas imediatas devolveram parecer velho 
+
+ℹ pass 6 ℹ fail 1   AssertionError [ERR_ASSERTION]: 12 de 300 reescritas imediatas devolveram parecer velho 
+
+ℹ pass 6 ℹ fail 1   AssertionError [ERR_ASSERTION]: 21 de 300 reescritas imediatas devolveram parecer velho 
+
+ℹ pass 6 ℹ fail 1   AssertionError [ERR_ASSERTION]: 7 de 300 reescritas imediatas devolveram parecer velho 
+
+ℹ pass 6 ℹ fail 1   AssertionError [ERR_ASSERTION]: 10 de 300 reescritas imediatas devolveram parecer velho 
+
+## teste novo contra codigo vivo (10 rodadas)
+ℹ pass 7 ℹ fail 0 
+ℹ pass 7 ℹ fail 0 
+ℹ pass 7 ℹ fail 0 
+ℹ pass 7 ℹ fail 0 
+ℹ pass 7 ℹ fail 0 
+ℹ pass 7 ℹ fail 0 
+ℹ pass 7 ℹ fail 0 
+ℹ pass 7 ℹ fail 0 
+ℹ pass 7 ℹ fail 0 
+ℹ pass 7 ℹ fail 0 
+## variantes A,B,C com o teste novo
+A: ℹ pass 1 ℹ fail 6 
+B: ℹ pass 5 ℹ fail 2 
+C: ℹ pass 5 ℹ fail 2 

@@ -44,7 +44,7 @@ const slug = (texto, tamanho = 60) => texto.normalize("NFD").replace(/[̀-ͯ]/g,
 // coisa com filtros diferentes, e a segunda nasceu depois — em vez de duplicar o `exclude`
 // (esquecer `outbox` ali faria rascunho de parecer dentro da outbox valer como parecer), as
 // duas passaram a chamar isto.
-const EXCLUIDOS_DA_VARREDURA = ["projecoes", "bundle", "lease", "outbox", "linhagens"];
+const EXCLUIDOS_DA_VARREDURA = new Set(["projecoes", "bundle", "lease", "outbox", "linhagens"]);
 
 // Achado de UM arquivo, ou null se nao for parecer. Corpo unico da regra: a varredura direta e o
 // indice chamam isto, e portanto nao podem divergir no que e parecer.
@@ -66,7 +66,7 @@ const arquivoRelativo = (base, arquivo) => path.relative(base, arquivo).split(pa
 // arquivo a cada chamada. Fica no codigo porque e contra ele que o teste compara o indice.
 function varrerPareceresDireto(raiz, base) {
   const achados = [];
-  for (const arquivo of listMarkdownFiles(raiz, { exclude: EXCLUIDOS_DA_VARREDURA })) {
+  for (const arquivo of listMarkdownFiles(raiz, { exclude: [...EXCLUIDOS_DA_VARREDURA] })) {
     let parsed;
     try { parsed = parseMarkdownFile(arquivo); } catch { continue; }
     const achado = achadoDe(parsed);
@@ -76,8 +76,8 @@ function varrerPareceresDireto(raiz, base) {
 }
 
 // Indice por processo (T-281, OP-964). Chave: raiz absoluta da varredura -> Map(arquivo absoluto
-// -> { assinatura, racy, achado }). A varredura continua listando a arvore e fazendo UM stat por
-// arquivo .md a cada chamada — e isso que detecta parecer criado (arquivo novo), alterado
+// -> { mtimeNs, ctimeNs, size, racy, achado }). A varredura continua listando a arvore e fazendo UM stat por
+// arquivo .md ja indexado a cada chamada — e isso que detecta parecer criado (arquivo novo), alterado
 // (assinatura diferente) e removido (some da listagem; o Map novo nao o herda). So o que o stat
 // nao deixa reaproveitar e lido e parseado.
 //
@@ -89,11 +89,11 @@ function varrerPareceresDireto(raiz, base) {
 const RACY_MS = 2500;
 const INDICE = new Map();
 
-function assinaturaDe(st) { return `${st.mtimeNs}:${st.ctimeNs}:${st.size}`; }
+const mesmaAssinatura = (a, st) => a.mtimeNs === st.mtimeNs && a.ctimeNs === st.ctimeNs && a.size === st.size;
 
 function listarComAssinatura(raiz, saida) {
   for (const entry of fs.readdirSync(raiz, { withFileTypes: true })) {
-    if (EXCLUIDOS_DA_VARREDURA.includes(entry.name)) continue;
+    if (EXCLUIDOS_DA_VARREDURA.has(entry.name)) continue;
     const alvo = path.join(raiz, entry.name);
     if (entry.isDirectory()) listarComAssinatura(alvo, saida);
     else if (entry.isFile() && entry.name.endsWith(".md")) saida.push(alvo);
@@ -109,7 +109,7 @@ function lerArquivoNovo(arquivo) {
     const lidoEm = Date.now();
     const texto = fs.readFileSync(fd, "utf8");
     const parsed = parseMarkdown(texto, resolvido);
-    return { assinatura: assinaturaDe(st), racy: Number(st.mtimeNs / 1000000n) >= lidoEm - RACY_MS, achado: achadoDe(parsed) };
+    return { mtimeNs: st.mtimeNs, ctimeNs: st.ctimeNs, size: st.size, racy: Number(st.mtimeNs) / 1e6 >= lidoEm - RACY_MS, achado: achadoDe(parsed) };
   } catch {
     return null; // a varredura direta tambem ignora o que nao le/parseia
   } finally {
@@ -126,12 +126,16 @@ function varrerPareceres(raiz, base) {
   listarComAssinatura(raiz, arquivos);
   const achados = [];
   for (const arquivo of arquivos) {
-    const st = fs.statSync(arquivo, { bigint: true, throwIfNoEntry: false });
-    if (!st) continue; // sumiu entre a listagem e o stat: igual a falha de leitura na varredura direta
+    // Arquivo sem entrada previa nao precisa de stat a parte: `lerArquivoNovo` ja toma a assinatura
+    // do proprio descritor aberto. So quem tem entrada paga o stat de validacao.
     const previo = anterior.get(arquivo);
-    let entrada;
-    if (previo && !previo.racy && previo.assinatura === assinaturaDe(st)) entrada = previo;
-    else { entrada = lerArquivoNovo(arquivo); if (!entrada) continue; }
+    let entrada = null;
+    if (previo && !previo.racy) {
+      const st = fs.statSync(arquivo, { bigint: true, throwIfNoEntry: false });
+      if (!st) continue; // sumiu entre a listagem e o stat: igual a falha de leitura na varredura direta
+      if (mesmaAssinatura(previo, st)) entrada = previo;
+    }
+    if (!entrada) { entrada = lerArquivoNovo(arquivo); if (!entrada) continue; }
     atual.set(arquivo, entrada);
     if (entrada.achado) achados.push({ ...structuredClone(entrada.achado), arquivo: arquivoRelativo(base, arquivo) });
   }

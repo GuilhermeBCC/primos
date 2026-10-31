@@ -1,0 +1,40 @@
+comando: T281_REVISAO_MODULO=<variante>/ferramentas/revisao-critica.js node --test research/testes/revisao-critica-indice.test.js
+node v26.7.0; data 2026-10-31T20:11:11-03:00; sha256 (LF) do modulo vivo: 979d88bc70a21915f6ff4e7403767469622851c72457e2dbb8c41a2562e43543
+--- modulo vivo
+✔ indice devolve o mesmo que a varredura direta, com faixa T-008..T-015, chamando varias vezes (85.6848ms)
+✔ bloqueios e pareceresDe saem iguais a varredura direta, antes e depois de mutacao (25.7408ms)
+✔ parecer CRIADO depois da primeira varredura aparece na chamada seguinte (79.3618ms)
+✔ parecer ALTERADO aparece na chamada seguinte, inclusive reescrita do mesmo tamanho logo em seguida (128.3429ms)
+✔ parecer REMOVIDO some na chamada seguinte, e arquivo que deixa de ser parecer tambem (81.5322ms)
+✔ pasta excluida continua excluida depois de mutacao; raiz ausente devolve vazio; resultado nao e compartilhado (52.4572ms)
+ℹ tests 6
+ℹ pass 6
+ℹ fail 0
+--- versao ANTIGA (git show fcd2407:...); nao exporta varrerPareceresDireto
+  TypeError: varrerPareceresDireto is not a function
+  TypeError: varrerPareceresDireto is not a function or its return value is not iterable
+ℹ fail 6
+ℹ pass 0
+--- variante A
+ℹ fail 5
+ℹ pass 1
+ℹ tests 6
+✔ indice devolve o mesmo que a varredura direta, com faixa T-008..T-015, chamando varias vezes
+✖ bloqueios e pareceresDe saem iguais a varredura direta, antes e depois de mutacao
+✖ failing tests:
+✖ parecer ALTERADO aparece na chamada seguinte, inclusive reescrita do mesmo tamanho logo em seguida
+✖ parecer CRIADO depois da primeira varredura aparece na chamada seguinte
+✖ parecer REMOVIDO some na chamada seguinte, e arquivo que deixa de ser parecer tambem
+✖ pasta excluida continua excluida depois de mutacao; raiz ausente devolve vazio; resultado nao e compartilhado
+--- variante B
+ℹ fail 2
+ℹ pass 4
+ℹ tests 6
+✔ bloqueios e pareceresDe saem iguais a varredura direta, antes e depois de mutacao
+✔ indice devolve o mesmo que a varredura direta, com faixa T-008..T-015, chamando varias vezes
+✔ parecer CRIADO depois da primeira varredura aparece na chamada seguinte
+✔ pasta excluida continua excluida depois de mutacao; raiz ausente devolve vazio; resultado nao e compartilhado
+✖ failing tests:
+✖ parecer ALTERADO aparece na chamada seguinte, inclusive reescrita do mesmo tamanho logo em seguida
+✖ parecer REMOVIDO some na chamada seguinte, e arquivo que deixa de ser parecer tambem
+--- variante C

@@ -74,6 +74,18 @@ function igual(raiz, alvos, rotulo) {
 
 const ALVOS = ["T-007", "T-008", "T-010", "T-015", "T-016", "C-043", "T-998", "T-999", ""];
 
+// Recua o mtime de todo .md em 1 h. Sem isto o indice trata cada arquivo recem-escrito como "racy"
+// (mtime dentro da janela de 2,5 s) e o relê sempre, o que esconderia um defeito na comparacao de
+// assinatura: o teste so exercita a assinatura em arquivo que o indice considera estavel.
+function envelhecer(pasta) {
+  const velho = new Date(Date.now() - 3600_000);
+  for (const e of fs.readdirSync(pasta, { withFileTypes: true })) {
+    const alvo = path.join(pasta, e.name);
+    if (e.isDirectory()) envelhecer(alvo);
+    else if (e.name.endsWith(".md")) fs.utimesSync(alvo, velho, velho);
+  }
+}
+
 function montar(raiz) {
   escrever(raiz, "research/revisoes/RC-T-008-lote.md", parecer("RC-T-008..T-015", "T-008..T-015", { severidade: "maior" }));
   escrever(raiz, "research/revisoes/RC-T-010.md", parecer("RC-T-010", "T-010"));
@@ -87,6 +99,7 @@ function montar(raiz) {
   for (const pasta of ["outbox", "bundle", "lease", "projecoes", "linhagens"]) {
     escrever(raiz, `research/tarefas/T-010/${pasta}/RC-T-010-rascunho.md`, parecer(`RC-RASC-${pasta}`, "T-010"));
   }
+  envelhecer(path.join(raiz, "research"));
 }
 
 test("indice devolve o mesmo que a varredura direta, com faixa T-008..T-015, chamando varias vezes", () => {

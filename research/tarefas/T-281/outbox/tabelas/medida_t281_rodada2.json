@@ -1,0 +1,72 @@
+{
+  "versoes": {
+    "antiga": {
+      "isolada": {
+        "ms": [
+          597.7282,
+          581.2559,
+          624.1574,
+          582.5382,
+          637.7013
+        ],
+        "sha": [
+          "b40bc076327a5f184ac55310b9905193469a47389c1f7b15c4b7cca4ee0e1140"
+        ],
+        "n": 2,
+        "mediana": 597.7282
+      },
+      "lote": {
+        "ms": [
+          10484.5953,
+          10246.1402,
+          11204.8064,
+          10210.7254,
+          10826.3026
+        ],
+        "sha": [
+          "4174814e389d8afa1a68a78f61a8ff0dc9deea09d693d5edfc39003fd41f1153"
+        ],
+        "n": 21,
+        "mediana": 10484.5953
+      }
+    },
+    "nova": {
+      "isolada": {
+        "ms": [
+          674.8616,
+          615.4797,
+          614.8233,
+          660.203,
+          646.4723
+        ],
+        "sha": [
+          "b40bc076327a5f184ac55310b9905193469a47389c1f7b15c4b7cca4ee0e1140"
+        ],
+        "n": 2,
+        "mediana": 646.4723
+      },
+      "lote": {
+        "ms": [
+          3498.8925,
+          3371.6046,
+          3393.8921,
+          3619.0846,
+          3683.047
+        ],
+        "sha": [
+          "4174814e389d8afa1a68a78f61a8ff0dc9deea09d693d5edfc39003fd41f1153"
+        ],
+        "n": 21,
+        "mediana": 3498.8925
+      }
+    }
+  },
+  "node": "v26.7.0",
+  "snapshot": "C:/Users/guilh/AppData/Local/Temp/claude/C--Users-guilh-projects-javascript-primos/03455fda-cf03-4d8f-8aba-9c4e4c0112a6/scratchpad/snap",
+  "reps": 5,
+  "inicio": "2026-10-31T23:06:35.417Z",
+  "razao_lote": 0.33371745879404613,
+  "razao_isolada": 1.081548938129404,
+  "saida_identica": true,
+  "fim": "2026-10-31T23:07:53.590Z"
+}

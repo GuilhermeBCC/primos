@@ -12,6 +12,13 @@
 //   E (pela aresta ausente):   acha uma aresta ausente {u,v} no nó e abre dois filhos, sem u e sem v
 //                              (todo clique do nó deixa de fora u ou v). Nó repetido na mesma linha conta uma vez.
 // Confere o tamanho do primeiro clique contra o ω da força bruta, e conta quantos nós E abre até parar.
+// Precedência (conferida em 2026-10-31): E é a árvore de busca limitada da cobertura de vértices aplicada ao
+// complemento do grafo (aresta ausente aqui = aresta lá; "sem u / sem v" = "u ou v entra na cobertura").
+//   Niedermeier & Rossmanith, "Upper Bounds for Vertex Cover Further Improved" (STACS'99) [LIDO — §1, p.3–6 e
+//   referências]: atribui o método ao livro de Mehlhorn, "Graph algorithms and NP-completeness", Springer, 1984,
+//   p.216 (o livro não foi lido). Karger, notas MIT 6.854 n.22 [LIDO — trecho de vertex cover]: "Pick any edge",
+//   2^k folhas, tempo O(2^k m). Marino, Buffoni & Zavalnij, arXiv:2403.09742 (2024) [LIDO — §2, via pdftotext]:
+//   clique de G = complemento de uma cobertura do complemento; clique é FPT no parâmetro |V| − k.
 // Uso: node teste-desce-pela-aresta-ausente.js
 const pop = x => { let c = 0; while (x) { x &= x - 1; c++; } return c; };
 const baixo = x => 31 - Math.clz32(x & -x);

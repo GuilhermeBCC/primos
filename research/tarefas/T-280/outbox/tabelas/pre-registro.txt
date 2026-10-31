@@ -1,0 +1,37 @@
+PRE-REGISTRO T-280 (regras de classificacao e limiares). Congelado por sha256 (LF) ANTES da primeira execucao do classificador sobre as 40 saidas.
+Autor intelectual: Guilherme Farias Lima. Ator: cientifico-T280-s1.
+
+Origem do vocabulario (declarada): as regexes abaixo foram escritas SEM ler o campo `motivo` das 40 saidas-alvo. Para escolher
+palavras de A, eu li (via `calib.js` no scratchpad, snapshot 430d39eb) parte dos `motivo` das 93 saidas de `bloqueada` do mesmo
+snapshot que NAO sao as 40 (133 saidas no total, 40 dentro da tabela de T-279, 93 fora). Essa leitura foi parcial (36 das 93 linhas da listagem, medido por `head -c 9000 calib.txt | wc -l`) e nao serve como controle: as 93 nao entram em nenhuma medida.
+
+Entrada de cada saida: `motivo` do evento de saida (campo `motivo:` do front matter), normalizado por NFD sem marcas combinantes e
+minusculas (`norm`), e `saida_ator`.
+
+Regras (aplicadas na ordem; a primeira que dispara decide):
+  R-N1  D casa e C casa                       -> N   (duas classes casam)
+  R-D2  `saida_ator` casa ^(dono|guilherme)    -> D   (o proprio dono saiu)
+  R-D   D casa                                -> D
+  R-C   C casa                                -> C
+  R-A   A casa (e D, C nao casam)             -> A
+  R-N0  nenhuma casa                          -> N   (nenhuma classe)
+Padroes (JavaScript, flag i, sobre o texto normalizado):
+  D = \b(dono|guilherme|owner)\b
+  C = \bpausa\w*|\bcongelamento\b
+  A = \b(desbloque\w*|destrav\w*|reescop\w*|reabr\w*|reabert\w*|cancelad\w*|substitu\w*|decompost\w*|recri\w*|consert\w*|causa|rotea\w*|remont\w*)
+Observacao sobre a definicao: A exclui por definicao quem cita dono ou congelamento (R-D e R-C precedem R-A), logo a ambiguidade
+"duas classes casam" so ocorre em D+C; "nenhuma" ocorre quando nem D, nem C, nem o vocabulario positivo de A casam.
+
+Quantidades:
+  Horas = coluna 9 de `horas_r05.tsv` de T-279 (tempo de parede UTC, em horas), por saida; recomputada do snapshot pelo script.
+  H_X = soma das horas das saidas na classe X.
+
+Limiares (do contrato da tarefa; nao ajustados):
+  L1  menos de 20 das 40 saidas em A, D ou C            -> a tarefa FALHA (resposta: nao ha custo atacavel)
+  L2  H_A < 0,25 * (H_A + H_D + H_C)                    -> a tarefa FALHA
+  L3  controle positivo: o script, no snapshot 430d39ebf2efe25b53116d08d2652536352f1f04, deve reproduzir as 40 saidas
+      (mesmo conjunto (tarefa, evento de saida) e mesmas horas, |diff| <= 0,001 h por saida) e a mediana 114,646 h
+      (|diff| <= 0,001 h) de `horas_r05.tsv`; senao a tarefa FALHA (execucao invalida, nao evidencia)
+Descritivo (fora de qualquer criterio): intervalo de sensibilidade da parcela de A quando N e atribuida a pior e a melhor caso:
+  piso = H_A / (H_A + H_D + H_C + H_N)   ;   teto = (H_A + H_N) / (H_A + H_D + H_C + H_N)
+Se uma regra precisar mudar depois: errata datada, com este sha256; a medida valida e a deste arquivo.

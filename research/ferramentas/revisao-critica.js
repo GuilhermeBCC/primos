@@ -20,7 +20,7 @@
 const fs = require("node:fs");
 const { spawnSync } = require("node:child_process");
 const path = require("node:path");
-const { agoraLocal, listMarkdownFiles, parseMarkdownFile } = require("./metadata");
+const { agoraLocal, listMarkdownFiles, parseMarkdown, parseMarkdownFile } = require("./metadata");
 const { appendHistory, createHistory } = require("./historico");
 
 const PROJECT_ROOT = path.resolve(__dirname, "..", "..");
@@ -44,22 +44,98 @@ const slug = (texto, tamanho = 60) => texto.normalize("NFD").replace(/[̀-ͯ]/g,
 // coisa com filtros diferentes, e a segunda nasceu depois — em vez de duplicar o `exclude`
 // (esquecer `outbox` ali faria rascunho de parecer dentro da outbox valer como parecer), as
 // duas passaram a chamar isto.
-function varrerPareceres(raiz, base) {
+const EXCLUIDOS_DA_VARREDURA = ["projecoes", "bundle", "lease", "outbox", "linhagens"];
+
+// Achado de UM arquivo, ou null se nao for parecer. Corpo unico da regra: a varredura direta e o
+// indice chamam isto, e portanto nao podem divergir no que e parecer.
+function achadoDe(parsed) {
+  const meta = parsed.metadata || {};
+  if (meta.tipo_documento !== "avaliacao.revisao_critica") return null;
+  const alvo = String(meta.alvo_entidade || "").trim();
+  if (!alvo) return null;
+  return {
+    id: meta.id, alvo, estado: meta.estado, severidade: meta.severidade, ator: meta.ator,
+    criado_em: meta.criado_em ?? null, atualizado_em: meta.atualizado_em ?? null,
+    corpo_escrito: parecerTemCorpo(parsed.body),
+  };
+}
+
+const arquivoRelativo = (base, arquivo) => path.relative(base, arquivo).split(path.sep).join("/");
+
+// Caminho de REFERENCIA (T-281): o que a ferramenta fazia antes do indice — le e parseia todo
+// arquivo a cada chamada. Fica no codigo porque e contra ele que o teste compara o indice.
+function varrerPareceresDireto(raiz, base) {
   const achados = [];
-  for (const arquivo of listMarkdownFiles(raiz, { exclude: ["projecoes", "bundle", "lease", "outbox", "linhagens"] })) {
+  for (const arquivo of listMarkdownFiles(raiz, { exclude: EXCLUIDOS_DA_VARREDURA })) {
     let parsed;
     try { parsed = parseMarkdownFile(arquivo); } catch { continue; }
-    const meta = parsed.metadata || {};
-    if (meta.tipo_documento !== "avaliacao.revisao_critica") continue;
-    const alvo = String(meta.alvo_entidade || "").trim();
-    if (!alvo) continue;
-    achados.push({
-      id: meta.id, alvo, estado: meta.estado, severidade: meta.severidade, ator: meta.ator,
-      criado_em: meta.criado_em ?? null, atualizado_em: meta.atualizado_em ?? null,
-      corpo_escrito: parecerTemCorpo(parsed.body),
-      arquivo: path.relative(base, arquivo).split(path.sep).join("/"),
-    });
+    const achado = achadoDe(parsed);
+    if (achado) achados.push({ ...achado, arquivo: arquivoRelativo(base, arquivo) });
   }
+  return achados;
+}
+
+// Indice por processo (T-281, OP-964). Chave: raiz absoluta da varredura -> Map(arquivo absoluto
+// -> { assinatura, racy, achado }). A varredura continua listando a arvore e fazendo UM stat por
+// arquivo .md a cada chamada — e isso que detecta parecer criado (arquivo novo), alterado
+// (assinatura diferente) e removido (some da listagem; o Map novo nao o herda). So o que o stat
+// nao deixa reaproveitar e lido e parseado.
+//
+// Assinatura = mtime e ctime em ns + tamanho. Ela nao basta sozinha: o relogio de arquivo do NTFS
+// e grosso (ordem de ms a dezenas de ms), e duas reescritas do mesmo tamanho dentro do mesmo
+// tick dao a MESMA assinatura. Solucao do "racy timestamp" do git: arquivo cujo mtime esta a
+// menos de RACY_MS do instante em que foi lido nao e confiavel e e relido na chamada seguinte.
+// Em arvore parada (o caso que o indice acelera) nenhum arquivo cai nessa janela.
+const RACY_MS = 2500;
+const INDICE = new Map();
+
+function assinaturaDe(st) { return `${st.mtimeNs}:${st.ctimeNs}:${st.size}`; }
+
+function listarComAssinatura(raiz, saida) {
+  for (const entry of fs.readdirSync(raiz, { withFileTypes: true })) {
+    if (EXCLUIDOS_DA_VARREDURA.includes(entry.name)) continue;
+    const alvo = path.join(raiz, entry.name);
+    if (entry.isDirectory()) listarComAssinatura(alvo, saida);
+    else if (entry.isFile() && entry.name.endsWith(".md")) saida.push(alvo);
+  }
+}
+
+function lerArquivoNovo(arquivo) {
+  const resolvido = path.resolve(arquivo);
+  let fd;
+  try {
+    fd = fs.openSync(resolvido, "r");
+    const st = fs.fstatSync(fd, { bigint: true }); // stat ANTES de ler: se mudar no meio, a proxima chamada ve outra assinatura
+    const lidoEm = Date.now();
+    const texto = fs.readFileSync(fd, "utf8");
+    const parsed = parseMarkdown(texto, resolvido);
+    return { assinatura: assinaturaDe(st), racy: Number(st.mtimeNs / 1000000n) >= lidoEm - RACY_MS, achado: achadoDe(parsed) };
+  } catch {
+    return null; // a varredura direta tambem ignora o que nao le/parseia
+  } finally {
+    if (fd !== undefined) try { fs.closeSync(fd); } catch { /* nada a fechar */ }
+  }
+}
+
+function varrerPareceres(raiz, base) {
+  if (!fs.existsSync(raiz)) { INDICE.delete(path.resolve(raiz)); return []; }
+  const chave = path.resolve(raiz);
+  const anterior = INDICE.get(chave) || new Map();
+  const atual = new Map();
+  const arquivos = [];
+  listarComAssinatura(raiz, arquivos);
+  const achados = [];
+  for (const arquivo of arquivos) {
+    const st = fs.statSync(arquivo, { bigint: true, throwIfNoEntry: false });
+    if (!st) continue; // sumiu entre a listagem e o stat: igual a falha de leitura na varredura direta
+    const previo = anterior.get(arquivo);
+    let entrada;
+    if (previo && !previo.racy && previo.assinatura === assinaturaDe(st)) entrada = previo;
+    else { entrada = lerArquivoNovo(arquivo); if (!entrada) continue; }
+    atual.set(arquivo, entrada);
+    if (entrada.achado) achados.push({ ...structuredClone(entrada.achado), arquivo: arquivoRelativo(base, arquivo) });
+  }
+  INDICE.set(chave, atual);
   return achados;
 }
 
@@ -326,4 +402,4 @@ if (require.main === module) {
   catch (error) { console.error(`[REVISAO] ${error.message}`); process.exitCode = 1; }
 }
 
-module.exports = { ESTADOS, SECOES_PARECER, SEVERIDADES, alvoCobre, bloqueios, bloqueiosDoAlvo, conferirCriacao, criar, encerrar, pareceresDe, pareceresEm, parecerVigente, ultimaEntrega };
+module.exports = { ESTADOS, SECOES_PARECER, SEVERIDADES, alvoCobre, bloqueios, bloqueiosDoAlvo, conferirCriacao, criar, encerrar, pareceresDe, pareceresEm, parecerVigente, ultimaEntrega, varrerPareceresDireto };

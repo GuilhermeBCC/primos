@@ -1,0 +1,35 @@
+PRE-REGISTRO T-281 (ator cientifico-T281-s1, 2026-10-31). Gravado e hasheado ANTES de qualquer edicao em
+research/ferramentas/revisao-critica.js. Nao se ajusta depois; erratas ficam fora deste arquivo, com os dois sha256.
+
+Base: commit fcd2407045f2b4765787ae73b9fb09ff6cfaae48 (HEAD no inicio da etapa 1).
+Versao antiga: `git show fcd2407045f2b4765787ae73b9fb09ff6cfaae48:research/ferramentas/revisao-critica.js`
+  (sha256 sera registrado no resultado, convencao LF).
+Snapshot: `git archive fcd2407045f2b4765787ae73b9fb09ff6cfaae48 research lib package.json` extraido fora do repositorio;
+  o MESMO diretorio de corpus serve as duas versoes. Cada versao carrega a sua copia de research/ferramentas/
+  (identica exceto revisao-critica.js). Chamada: pareceresEm(<snapshot>/research, alvo, <snapshot>).
+Motor: Node v26.7.0, Windows 11; numero de arquivos do snapshot sera declarado.
+
+Quantidades:
+ Q1 = tempo de parede, em ms, de UMA chamada pareceresEm em processo Node novo (cronometro process.hrtime ao redor da
+      chamada, depois do require do modulo); mediana de 5 por versao, execucoes intercaladas (antiga, nova, antiga, ...).
+      Alvo da chamada isolada: T-279.
+ Q2 = tempo de parede, em ms, de K=20 chamadas consecutivas no mesmo processo, alvos distintos T-260..T-279, na ordem
+      crescente; mediana de 5 por versao, intercaladas.
+ Razao = Q2(nova)/Q2(antiga), dentro da mesma sessao. Q1 absoluto de outra sessao nao vale.
+
+A tarefa FALHA (resultado valido) se qualquer um ocorrer:
+ (1) Q1(antiga) < 100 ms;
+ (2) JSON.stringify do retorno da versao nova diferir, byte a byte, do da antiga em QUALQUER dos 20 alvos ou em QUALQUER
+     cenario do teste novo (cenarios: varios pareceres com faixa T-008..T-015; parecer criado entre duas chamadas;
+     parecer alterado entre duas chamadas; parecer removido entre duas chamadas);
+ (3) Razao > 0,50;
+ (4) Q1(nova) > 1,10 * Q1(antiga);
+ (5) o teste novo NAO falhar contra variante deliberadamente defeituosa (indice sem invalidacao: parecer criado,
+     alterado ou removido depois da primeira varredura no mesmo processo nao aparece), construida e declarada pelo
+     executor fora da arvore final;
+ (6) `npm test` (contagem de falhas apos > contagem antes, ou contagem de passou apos < antes sem o teste novo explicando)
+     ou `npm run research:preflight` (codigo de saida pior, ou mais linhas de erro) piorarem, medidos no mesmo commit base,
+     antes e depois, na mesma sessao.
+
+Limites declarados de antemao: nao se mede memoria; nao se mede medir_t279.js inteiro (ele esta fora do escopo; a
+razao e sobre K=20 chamadas); o tempo absoluto vale so para esta sessao e esta maquina nao-quiescente.

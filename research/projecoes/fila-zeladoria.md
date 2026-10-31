@@ -11,7 +11,7 @@ atualizado_em: 2026-10-31
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 4.** Esta fila termina toda rodada em zero — ver
+**Abertas: 5.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
@@ -20,6 +20,7 @@ atualizado_em: 2026-10-31
 | Z-100 | `tarefas.js` | Tarefa criada por tarefas.js create a partir de OP aberta, sem decisao do planejador nem vinculo em_tarefa (caso OP-941/T-268) |
 | Z-101 | `tarefas.js` | Frequencia do descompasso entre OP aceita e tarefa criada por tarefas.js create (completa Z-100) |
 | Z-102 | `tarefas.js` | tarefas.js grava titulo com ' #' no evento de criacao e a leitura o trunca como comentario: a cadeia de eventos reprova com Hash invalido no evento 1 (T-282, 1a tentativa) |
+| Z-103 | `tarefas.js` | Quanto da latencia de tarefas.js transition e pareceresEm, e se vale restringir a varredura a research/revisoes |
 
 ## Fechadas: 98
 

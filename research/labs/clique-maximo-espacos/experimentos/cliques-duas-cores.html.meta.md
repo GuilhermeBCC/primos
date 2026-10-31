@@ -11,7 +11,8 @@ alvo: research/labs/clique-maximo-espacos/experimentos/cliques-duas-cores.html
 # Página de cliques em duas cores
 
 Ferramenta interativa pedida pelo Guilherme em 2026-10-29. Publicada como artifact privado em
-`https://claude.ai/artifact/UkvVYnKLgSBN9JPzE4CafY`; a cópia desta pasta é a **versão 30**.
+`https://claude.ai/artifact/UkvVYnKLgSBN9JPzE4CafY`; a cópia desta pasta é a **versão 31** (a 31 só põe um disco opaco embaixo de cada nó das abas "todos" e 3D, para
+as linhas ficarem atrás e não aparecerem dentro dos nós).
 
 ## O que a página tem
 
@@ -65,7 +66,7 @@ divisórias das cópias até chegar na aresta.
 ## Cópia e testes
 
 Bytes idênticos à cópia do scratchpad da sessão (sha256
-`0fd4e16081f65ed3f20b29dc0d9028f58b10e7a334e166ae2efd74f77e839d92`, conferido por `sha256sum` nos dois
+`6eea32a86c8509cb47f01351d854c66dca536dd60a196821fbccc7375951b8f3`, conferido por `sha256sum` nos dois
 arquivos em 2026-10-31). Testes, nesta pasta:
 
 - `node teste-otimizar.js cliques-duas-cores.html`: a busca tabu contra força bruta, n = 5 a 16.

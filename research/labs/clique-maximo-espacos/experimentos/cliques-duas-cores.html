@@ -107,6 +107,7 @@ footer{font-size:.8rem;color:var(--muted);max-width:75ch}
 .tedge.f.hi{stroke-opacity:1}
 .tnode.nao{opacity:.45}
 .tnode.nao.on{opacity:1}
+.fundo{fill:var(--panel);stroke:none} /* disco opaco embaixo do nó: a linha não aparece dentro dele */
 .tlink.f{stroke-opacity:.45;stroke-width:1.4}
 .tlink.f.hi{stroke-opacity:1;stroke-width:3}
 .tlink{fill:none;stroke-width:2.2;stroke-dasharray:4 3}
@@ -599,7 +600,7 @@ function combToIndex(termo, max) {
       const on = foco === no.T, cheio = no.lin === primeira && no.c >= 0;
       if (cheio) cheios++;
       const cls = no.c >= 0 ? `ball b${no.c}${cheio ? " n" : ""}${on ? " hi" : ""}` : `tnode nao${on ? " on" : ""}`;
-      out += `<g data-a="${no.T}" style="cursor:pointer"><circle class="${cls}" cx="${no.x}" cy="${no.y}" r="13"><title>{${no.vs.join(",")}} · índice ${no.idx} = ${no.base} + combToIndex ${no.loc} · ${no.c >= 0 ? "clique " + NAME[no.c] : "duas cores, desce"}</title></circle><text class="bt${cheio ? " n" : ""}" x="${no.x}" y="${no.y}">${no.idx}</text></g>`;
+      out += `<g data-a="${no.T}" style="cursor:pointer"><circle class="fundo" cx="${no.x}" cy="${no.y}" r="13"/><circle class="${cls}" cx="${no.x}" cy="${no.y}" r="13"><title>{${no.vs.join(",")}} · índice ${no.idx} = ${no.base} + combToIndex ${no.loc} · ${no.c >= 0 ? "clique " + NAME[no.c] : "duas cores, desce"}</title></circle><text class="bt${cheio ? " n" : ""}" x="${no.x}" y="${no.y}">${no.idx}</text></g>`;
     }
     // ligações da mesma linha, em arco por cima da linha; o número no meio é o da aresta que junta os dois no pai
     // todo arco mostra o número da aresta; os do nó escolhido ficam por cima de tudo
@@ -690,7 +691,7 @@ function combToIndex(termo, max) {
     for (const no of nos) {
       const t = tela.get(no.T), on = foco === no.T, cheio = no.lin === primeira && no.c >= 0;
       const cls = no.c >= 0 ? `ball b${no.c}${cheio ? " n" : ""}${on ? " hi" : ""}` : `tnode nao${on ? " on" : ""}`;
-      out += `<g data-a="${no.T}" style="cursor:pointer"><circle class="${cls}" cx="${t.X.toFixed(1)}" cy="${t.Y.toFixed(1)}" r="${(12 * t.f).toFixed(1)}"><title>{${no.vs.join(",")}} · índice ${no.idx}</title></circle><text class="bt${cheio ? " n" : ""}" x="${t.X.toFixed(1)}" y="${t.Y.toFixed(1)}">${no.idx}</text></g>`;
+      out += `<g data-a="${no.T}" style="cursor:pointer"><circle class="fundo" cx="${t.X.toFixed(1)}" cy="${t.Y.toFixed(1)}" r="${(12 * t.f).toFixed(1)}"/><circle class="${cls}" cx="${t.X.toFixed(1)}" cy="${t.Y.toFixed(1)}" r="${(12 * t.f).toFixed(1)}"><title>{${no.vs.join(",")}} · índice ${no.idx}</title></circle><text class="bt${cheio ? " n" : ""}" x="${t.X.toFixed(1)}" y="${t.Y.toFixed(1)}">${no.idx}</text></g>`;
     }
     svg.setAttribute("viewBox", "0 0 560 540");
     svg.innerHTML = linhas + rotulos + lab + out + rotulosHi;

@@ -4,7 +4,7 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: pesquisa
-estado: em_tarefa
+estado: sem_desfecho
 origem: T-279 outbox/propostas.md #1, confirmada por critico-T279-s1
 criado_em: 2026-10-29
 atualizado_em: 2026-10-31

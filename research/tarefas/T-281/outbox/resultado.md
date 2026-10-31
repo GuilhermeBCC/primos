@@ -15,7 +15,7 @@ atualizado_em: 2026-10-31
 
 **Estado de execução: `passou`** (nenhum dos seis braços do critério de morte disparou **na versão final**; `passou` significa só isso). **Rigor: R1** (comparação antes/depois em um snapshot, uma máquina não quiescente, 5 repetições por versão). A tarefa muda uma ferramenta do fluxo: a barra de §2.5 (crítico e integrador) continua por fazer, e este texto não a antecipa.
 
-**Três rodadas de medição, e a primeira reprovaria o braço 4.** O código foi alterado entre as rodadas depois de eu ver o resultado da anterior (§3). Os limiares estavam congelados; a implementação, não. Quem julga deve pesar isso: o braço 4 passou com razão 1,029 contra o limite 1,10 (margem de 7,1 pontos percentuais), em 5 repetições, e a variação entre rodadas (1,198, 1,082, 1,029) é maior que essa margem: o número final é uma entre três amostras, não uma medida estável.
+**Três rodadas de medição, e a primeira reprovaria o braço 4.** O código foi alterado entre as rodadas depois de eu ver o resultado da anterior (§3). Os limiares estavam congelados; a implementação, não. Quem julga deve pesar isso: o braço 4 passou, na versão final, com razões na faixa 1,03–1,08 (minhas rodadas 2 e 3 e as quatro do crítico) contra o limite 1,10 (margem de 2 a 7 pontos percentuais), em 5 repetições, e a variação entre rodadas (1,198, 1,082, 1,029) é maior que essa margem: o número final é uma entre três amostras, não uma medida estável.
 
 ## 1. Pré-registro e base
 
@@ -29,7 +29,7 @@ atualizado_em: 2026-10-31
 ## 2. O que mudou (`research/ferramentas/revisao-critica.js`)
 
 - `varrerPareceres(raiz, base)` agora usa um índice em memória por processo: `Map` por raiz absoluta → `Map(arquivo → {mtimeNs, ctimeNs, size, racy, achado})`. Cada chamada **lista a árvore inteira** (mesma travessia e mesma ordem) e faz **um `stat` por arquivo já indexado**; só relê e parseia o que é novo ou mudou. Parecer criado (arquivo novo), alterado (assinatura diferente) e removido (some da listagem; o `Map` novo não o herda) aparecem na chamada seguinte.
-- Janela "racy" de 2500 ms (técnica do git): arquivo cujo `mtime` está a menos de 2,5 s do instante da leitura é relido na chamada seguinte, porque o relógio de arquivo do NTFS é grosso e duas reescritas do mesmo tamanho no mesmo tick dariam a mesma assinatura. **Esta defesa não é demonstrada por teste** (variante E em §5).
+- Janela "racy" de 2500 ms (técnica do git): arquivo cujo `mtime` está a menos de 2,5 s do instante da leitura é relido na chamada seguinte, porque o relógio de arquivo do NTFS é grosso e duas reescritas do mesmo tamanho no mesmo tick dariam a mesma assinatura. **A janela é necessária, não redundante** (RC-T-281 achado 1; medido por mim em §5): sem ela, o índice devolve parecer velho em 152 de 2000 reescritas imediatas do mesmo tamanho; o teste novo da janela está em §5.
 - O caminho antigo foi preservado como `varrerPareceresDireto` (referência do teste, E6) e a regra "o que é parecer" foi extraída para `achadoDe`, chamada pelos dois caminhos.
 - **Adição de exportação, declarada:** `varrerPareceresDireto` entra em `module.exports`. As assinaturas e os valores devolvidos de `pareceresEm`, `pareceresDe`, `bloqueios` e dos demais exports não mudam. Nada fora de `revisao-critica.js` foi editado, salvo o registro do teste novo em `test/run.js` (uma linha). `tarefas.js`, `validar.js` e `despertar.js` não foram tocados; `node research/ferramentas/catraca-normativa.js` → `PASSOU: 28 ancoras de nivel 3 intactas em 6 arquivos`.
 - O retorno é copiado a cada chamada (`structuredClone` por registro): quem muta o retorno não contamina o índice (coberto pelo teste).
@@ -63,15 +63,15 @@ Tempos por repetição da rodada final (ms): Q1 antiga 544,3 / 557,8 / 505,5 / 5
 | 1 | Q1 antiga < 100 ms | 557,8 ms (rodadas 1 e 2: 665,0 e 597,7) | não |
 | 2 | saída diferente byte a byte | idêntica (ver abaixo) | não |
 | 3 | Q2 nova/antiga > 0,50 | 0,364 (3348,0 ÷ 9201,2) | não |
-| 4 | Q1 nova > 1,10 × Q1 antiga | 1,029 (573,9 ÷ 557,8); **a rodada 1 teria disparado (1,198)** | não, na versão final |
+| 4 | Q1 nova > 1,10 × Q1 antiga | faixa **1,03–1,08** nas rodadas 2 e 3 minhas (1,082; 1,029) e nas do crítico (1,047; 1,080; 1,081; 1,042 com 1 repetição); **a rodada 1 (código superado) teria disparado: 1,198** | não, na versão final |
 | 5 | teste novo não falha contra a variante defeituosa | falha contra A, B e C (§5) | não |
-| 6 | `npm test` ou preflight pioram | §6 | não |
+| 6 | `npm test` ou preflight pioram | §6 (agora 488/480/0/8) | não |
 
 **Saída idêntica — como foi provado.** (a) `T281_DUMP=… isolada.js <dir> <snap> lote` nas duas versões grava o `JSON.stringify` dos 20 retornos; `cmp` das duas saídas: iguais, **6490 bytes cada**, sha256 `4174814e389d8afa1a68a78f61a8ff0dc9deea09d693d5edfc39003fd41f1153` (`outbox/tabelas/saida_20_alvos_sha256.txt`; os 21 pareceres dos 20 alvos). A mesma soma de verificação saiu nas 15 execuções de cada versão em cada rodada (`sha` no JSON). (b) `comparar_antigo_direto.js` (saída em `outbox/tabelas/comparar_antigo_direto.txt`): sobre os **362** pareceres do snapshot, **262** alvos distintos + 7 extras = **269 alvos**, `pareceresEm` da versão ANTIGA, `varrerPareceresDireto` da nova e `pareceresEm` (índice) da nova dão a mesma string em todos (`alvos_que_diferem: 0`); `bloqueios` (4775 bytes) e `pareceresDe(…, "T-012")` iguais. (c) o teste novo compara índice × direto em cenários com mutação (§5).
 
 ## 5. Teste novo e variantes defeituosas (E3, braço 5)
 
-`research/testes/revisao-critica-indice.test.js` (6 testes, registrado em `test/run.js`): saída igual à varredura direta com vários pareceres e a faixa `T-008..T-015`, em chamadas repetidas e em ordem inversa; `bloqueios` e `pareceresDe`; parecer **criado**, **alterado** (inclusive reescrita do mesmo tamanho logo em seguida) e **removido** entre duas chamadas; arquivo que deixa de ser parecer e nota que vira parecer; pastas excluídas; raiz ausente; retorno mutado pelo chamador; `base` diferente. O teste recua o `mtime` dos arquivos em 1 h (`utimesSync`) antes da primeira consulta: sem isso a janela racy releria tudo e esconderia um defeito na comparação de assinatura (primeira versão do teste, variante B passava).
+`research/testes/revisao-critica-indice.test.js` (7 testes; os 6 primeiros mais o da janela racy abaixo; registrado em `test/run.js`): saída igual à varredura direta com vários pareceres e a faixa `T-008..T-015`, em chamadas repetidas e em ordem inversa; `bloqueios` e `pareceresDe`; parecer **criado**, **alterado** (inclusive reescrita do mesmo tamanho logo em seguida) e **removido** entre duas chamadas; arquivo que deixa de ser parecer e nota que vira parecer; pastas excluídas; raiz ausente; retorno mutado pelo chamador; `base` diferente. O teste recua o `mtime` dos arquivos em 1 h (`utimesSync`) antes da primeira consulta: sem isso a janela racy releria tudo e esconderia um defeito na comparação de assinatura (primeira versão do teste, variante B passava).
 
 Variantes construídas **fora da árvore final** por `outbox/codigo/construir_variantes.js` (copia `research/ferramentas/` para o scratchpad e troca trechos de `revisao-critica.js`); o teste as carrega por `T281_REVISAO_MODULO=<caminho>`. Saída completa em `outbox/tabelas/teste_contra_variantes.txt`:
 
@@ -80,9 +80,13 @@ Variantes construídas **fora da árvore final** por `outbox/codigo/construir_va
 | A | cache fixo por raiz, sem invalidação (o defeito pré-registrado) | **reprova**: 5 de 6 falham, 1 passa |
 | B | ignora a assinatura (não vê parecer alterado) | **reprova**: 2 de 6 falham (alterado, removido) |
 | C | ignora arquivo novo depois da 1ª varredura (não vê parecer criado) | **reprova**: 2 de 6 falham (criado, bloqueios) |
-| E | sem a janela racy | **passa 6 de 6: o teste NÃO detecta a ausência da janela racy.** A defesa existe no código e não tem teste que a prenda; a assinatura inclui `ctime`, que o Windows atualiza em toda escrita, e por isso não consegui forçar colisão de tick |
+| E | sem a janela racy | os 6 testes originais passavam (6 de 6); **o 7º teste (laço de 300 reescritas imediatas, ver abaixo) reprova**: 10 de 10 execuções falham, com 2 a 34 respostas velhas em 300 |
 
-Contra o módulo vivo: 6/6. Contra a versão antiga (`git show`): reprova 6/6 por `varrerPareceresDireto is not a function`; isso só diz que ela não exporta a referência, não é evidência.
+Contra o módulo vivo: 7/7. Contra a versão antiga (`git show`): reprova 6/6 por `varrerPareceresDireto is not a function`; isso só diz que ela não exporta a referência, não é evidência.
+
+**Colisão de tick medida e teste da janela racy (devolução RC-T-281).** A frase anterior, "não consegui forçar colisão de tick", estava errada: no NTFS o `mtime` e o `ctime` usam o mesmo relógio grosso e colidem. Medi com `outbox/codigo/colisao_tick.js` (escreve, consulta o índice, reescreve com o mesmo tamanho e conteúdo diferente, consulta de novo, compara com `varrerPareceresDireto`; saída em `outbox/tabelas/colisao_tick.txt`), 2000 rodadas por módulo: código vivo, **0 respostas velhas** (215 pares com `mtimeNs` e `ctimeNs` idênticos); variante E, **152 respostas velhas de 2000** (152 pares idênticos), isto é, 7,6 % das reescritas imediatas devolvem parecer velho (numa execução anterior, 165 de 2000, 8,3 %). O crítico mediu 16889 de 20000 pares de escrita dupla seguida com `mtime`/`ctime` idênticos e 131 de 2000 respostas velhas na variante E, 0 de 2000 no vivo; as taxas diferem porque os protocolos diferem (a minha tem uma consulta entre as escritas) e todas dizem o mesmo: **a janela é necessária no NTFS desta máquina**.
+
+Teste novo (7º): laço de 300 iterações, escreve o parecer, consulta, reescreve com o mesmo tamanho e `severidade` diferente, consulta e compara com `varrerPareceresDireto`; sem injeção de relógio e sem recuar o `mtime`. Com ~8 % de colisão, 300 iterações dão chance ~1e-11 de zero colisão (estimativa, não medida). **Medido** (`outbox/tabelas/colisao_tick.txt`): contra a variante E, `T281_REVISAO_MODULO=<varE>/ferramentas/revisao-critica.js node --test research/testes/revisao-critica-indice.test.js` → **10 de 10 execuções reprovam** (`fail 1`, `N de 300 reescritas imediatas devolveram parecer velho`, N entre 2 e 34); contra o código vivo, o mesmo comando sem a variável → **10 de 10 passam** (`pass 7, fail 0`). Contra A: pass 1/fail 6; B: pass 5/fail 2; C: pass 5/fail 2. Limite: a taxa depende da carga e do sistema de arquivos; em outra máquina a taxa de colisão pode ser menor e o teste menos sensível (ele nunca reprova o vivo).
 
 ## 6. `npm test` e preflight (braço 6)
 
@@ -93,7 +97,7 @@ Medidos no **mesmo commit base**, num `git clone` limpo em `C:\t281d` (caminho c
 | `npm test` antes (clone, base) | 481 | 473 | 0 | 8 | 2 min 53,6 s |
 | `npm test` depois (clone, base + 3 arquivos) | 487 | 479 | 0 | 8 | 54 s |
 
-A diferença de 6 testes é o arquivo novo. A parede difere por cache de SO, não por mérito de nenhuma versão; não é métrica. `npm run research:preflight` no clone: **a saída é idêntica** antes e depois (`diff` vazio; 233 linhas `[AVISO]`, 10 linhas de erro de cópia de fonte externa `fontes-t225/…layout.txt` com sha256 divergente do sidecar, exit 1 nos dois). A divergência vem do checkout no clone, e não é a do repositório vivo; o preflight do repositório vivo está em §7.
+**Reentrega (com o 7º teste), repositório vivo:** `npm test` → `tests 488, pass 480, fail 0, skipped 8` (comando `npm test`; os 7 do arquivo novo explicam 488 − 481); catraca `PASSOU: 28 ancoras`. A diferença de testes é o arquivo novo. A parede difere por cache de SO, não por mérito de nenhuma versão; não é métrica. `npm run research:preflight` no clone: **a saída é idêntica** antes e depois (`diff` vazio; 233 linhas `[AVISO]`, 10 linhas de erro de cópia de fonte externa `fontes-t225/…layout.txt` com sha256 divergente do sidecar, exit 1 nos dois). A divergência vem do checkout no clone, e não é a do repositório vivo; o preflight do repositório vivo está em §7.
 
 ## 7. Preflight no repositório vivo
 
@@ -106,7 +110,7 @@ A diferença de 6 testes é o arquivo novo. A parede difere por cache de SO, nã
 - Razão CPU/parede e estado da máquina no instante das medições: não registrados (§1).
 - Um único corpus (snapshot `fcd2407`) e uma única máquina; sistema de arquivos NTFS. Em outro sistema de arquivos (relógio de 2 s do FAT, rede) a janela racy de 2,5 s é a única proteção e não foi exercitada.
 - Escritor em **outro processo** durante a vida do índice: a invalidação por `stat` vale para isso, mas o teste muta o disco a partir do mesmo processo.
-- A chamada isolada **não** ficou mais rápida: ficou 2,9 % mais lenta na rodada final (razão 1,029; 1,082 e 1,198 nas anteriores), dentro do limite de 10 % e com margem pequena frente à variação entre rodadas.
+- A chamada isolada **não** ficou mais rápida: ficou de 3 % a 8 % mais lenta (faixa 1,03–1,08; rodada 1: 1,198 com código superado), dentro do limite de 10 % e com margem pequena frente à variação entre rodadas.
 - Que a versão nova é correta em todo disco possível: não afirmo; afirmo igualdade de saída nos 269 alvos do snapshot e nos cenários do teste.
 - A aprovação da mudança é do `revisor-critico` e do `revisor-integrador`.
 

@@ -14,7 +14,7 @@ decididas: 3
 > Escrito pelo executor, criado pelo revisor. Nada aqui existe na fila ate ser
 > confirmado — propor e barato de proposito; admitir e de outro ator.
 
-### oportunidade: a janela racy do indice de pareceres nao tem teste que a prenda
+### oportunidade: [SUPERADA na reentrega: o 7o teste de revisao-critica-indice.test.js agora prende a janela racy; mantida so como registro] a janela racy do indice de pareceres nao tinha teste que a prendesse
 - decidido_por: critico-T281-s1
 - tipo: defeito
 - classe: nao-classificada

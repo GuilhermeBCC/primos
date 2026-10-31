@@ -9,7 +9,11 @@
 // porque a árvore de fileiras não mostra os cliques com buraco (no K4, 7 = {1,2,4} e 8 = {1,3,4}). Para cada grafo:
 // (1) a linha K_m tem C(n,m) nós; (2) os índices são 0 … 2^n − n − 2, sem repetir e sem faltar, e batem com a
 // contagem lexicográfica (arestas primeiro); (3) cada nó de m ≥ 3 vértices liga nos seus m filhos;
-// (4) a primeira linha, de cima para baixo, com clique de uma cor só tem tamanho max(ω azul, ω vermelho) da força bruta.
+// (4) a primeira linha, de cima para baixo, com clique de uma cor só tem tamanho max(ω azul, ω vermelho) da força bruta;
+// (5) ligações da mesma linha: cada nó tem m·(n−m) vizinhos que trocam um vértice, a aresta da ligação é {a,b} dos
+// vértices trocados, e na linha K_m cada aresta do K_n aparece C(n−2, m−1) vezes; (6) no 3D, a menor distância entre
+// dois nós (de qualquer andar) é impressa e precisa passar de 0,3.
+// atualizado_em 2026-10-31: (5) e (6) acrescentados junto com as abas e o 3D (versão 29 da página).
 // Uso: node teste-arvore-todos.js cliques-duas-cores.html
 const fs = require("fs");
 const js = fs.readFileSync(process.argv[2], "utf8").split("<script>")[1].split("</script>")[0];
@@ -31,7 +35,7 @@ for (const n of [4, 5, 6, 7, 8]) for (const sem of [1, 2, 3]) casos.push([n, sem
 for (const [n, sem] of casos) {
   const g = sem ? grafo(n, sem * 7919 + n) : { adj: [[...Array(n).keys()].map(v => ((1 << n) - 1) & ~(1 << v)), Array(n).fill(0)], col: [...Array(n)].map(() => Array(n).fill(0)) };
   const svg = { setAttribute() {}, innerHTML: "" }, tit = { textContent: "" };
-  const r = new Function("n", "pop", "sub", "$", "hl", "A", "col", "NAME", `${topo}; ${fonte}; drawTodos(A); return { nosA, svg: svg_.innerHTML, tit: tit_.textContent };`.replace("svg_", "$(\"aSvg\")").replace("tit_", "$(\"aTitle\")"))(n, pop, sub, id => (id === "aSvg" ? svg : tit), null, { adj: g.adj }, g.col, ["azul", "vermelho"]);
+  const r = new Function("n", "pop", "sub", "$", "hl", "A", "col", "NAME", `${topo}; ${fonte}; drawTodos(A); return { nosA, viz: vizinhosLinha, p3: posicoes3D(), svg: svg_.innerHTML, tit: tit_.textContent };`.replace("svg_", "$(\"aSvg\")").replace("tit_", "$(\"aTitle\")"))(n, pop, sub, id => (id === "aSvg" ? svg : tit), null, { adj: g.adj }, g.col, ["azul", "vermelho"]);
   const nos = [...r.nosA.values()];
   const porLinha = [...Array(n + 1).keys()].filter(m => m >= 2).every(m => nos.filter(w => w.m === m).length === C(n, m));
   const idx = nos.map(w => w.idx).sort((a, b) => a - b), seq = idx.every((v, i) => v === i) && idx.length === 2 ** n - n - 1;
@@ -39,9 +43,22 @@ for (const [n, sem] of casos) {
   const lex = nos.every(w => ordem.indexOf(w.vs.join(",")) === w.idx);
   const ligas = (r.svg.match(/<path class="tedge f/g) || []).length, ligasEsp = nos.reduce((a, w) => a + (w.m > 2 ? w.m : 0), 0);
   const w = Math.max(omega(n, g.adj[0]), omega(n, g.adj[1])), primeira = +(/primeira linha com clique de uma cor só é K(\d+)/.exec(r.tit) || [])[1];
-  const ok = porLinha && seq && lex && ligas === ligasEsp && primeira === w;
+  let vizOk = true; const usoAresta = new Map();
+  for (const no of nos) {
+    const V = r.viz(no);
+    if (V.length !== no.m * (n - no.m)) vizOk = false;
+    for (const l of V) {
+      const sai = no.vs.filter(v => !l.f.vs.includes(v)), entra = l.f.vs.filter(v => !no.vs.includes(v));
+      if (sai.length !== 1 || entra.length !== 1 || [sai[0], entra[0]].sort((a, b) => a - b).join() !== l.e.join() || ordem.indexOf(l.e.join(",")) !== l.id) vizOk = false;
+      if (l.f.T > no.T) { const k = no.m + ":" + l.id; usoAresta.set(k, (usoAresta.get(k) || 0) + 1); }
+    }
+  }
+  for (let m = 2; m < n; m++) for (let id = 0; id < C(n, 2); id++) if (usoAresta.get(m + ":" + id) !== C(n - 2, m - 1)) vizOk = false;
+  const pts = [...r.p3.values()]; let dmin = Infinity;
+  for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) dmin = Math.min(dmin, Math.hypot(pts[i][0] - pts[j][0], pts[i][1] - pts[j][1], pts[i][2] - pts[j][2]));
+  const ok = porLinha && seq && lex && ligas === ligasEsp && primeira === w && vizOk && dmin > 0.3;
   if (!ok) falhou = true;
-  console.log(`${sem ? `n=${n} semente ${sem}` : `K${n} completo`}`.padEnd(18) + ` | nós=${nos.length} por_linha=${porLinha ? "C(n,m)" : "ERRADO"} índices_0..${2 ** n - n - 2}=${seq ? "sim" : "NÃO"} lex=${lex ? "sim" : "NÃO"} | ligações=${ligas} esperado=${ligasEsp} | primeira linha K${primeira} ω=${w} | ${ok ? "PASSOU" : "FALHOU"}`);
+  console.log(`${sem ? `n=${n} semente ${sem}` : `K${n} completo`}`.padEnd(18) + ` | nós=${nos.length} por_linha=${porLinha ? "C(n,m)" : "ERRADO"} índices_0..${2 ** n - n - 2}=${seq ? "sim" : "NÃO"} lex=${lex ? "sim" : "NÃO"} | ligações=${ligas} esperado=${ligasEsp} | primeira linha K${primeira} ω=${w} | mesma_linha=${vizOk ? "ok" : "ERRADO"} 3D_dist_min=${dmin.toFixed(3)} | ${ok ? "PASSOU" : "FALHOU"}`);
 }
 console.log(falhou ? "FALHOU" : "PASSOU");
 process.exit(falhou ? 1 : 0);

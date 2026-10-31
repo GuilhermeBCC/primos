@@ -107,6 +107,8 @@ footer{font-size:.8rem;color:var(--muted);max-width:75ch}
 .tedge.f.hi{stroke-opacity:1}
 .tnode.nao{opacity:.45}
 .tnode.nao.on{opacity:1}
+.tlink.f{stroke-opacity:.45;stroke-width:1.4}
+.tlink.f.hi{stroke-opacity:1;stroke-width:3}
 .tlink{fill:none;stroke-width:2.2;stroke-dasharray:4 3}
 .tlink.c0{stroke:var(--blue)} .tlink.c1{stroke:var(--red)}
 .tlinkno{fill:var(--panel);stroke-width:1.6}
@@ -180,16 +182,35 @@ footer{font-size:.8rem;color:var(--muted);max-width:75ch}
     </section>
   </div>
 
-  <section class="card" aria-label="Árvore binária dos cliques">
+  <section class="card" aria-label="Árvores dos cliques">
+    <nav class="tabs" role="tablist" aria-label="Árvores dos cliques">
+      <button id="sub-janelas" role="tab" aria-selected="true" aria-controls="p-janelas">Árvore binária dos cliques</button>
+      <button id="sub-todos" role="tab" aria-selected="false" aria-controls="p-todos">Árvore de todos os cliques</button>
+      <button id="sub-espaco" role="tab" aria-selected="false" aria-controls="p-espaco">Todos os cliques em 3D</button>
+    </nav>
+  <div id="p-janelas" role="tabpanel" aria-labelledby="sub-janelas">
     <h2>Árvore binária dos cliques <small id="tTitle"></small></h2>
     <p class="hint">A primeira linha é o grafo inteiro. Cada nó é uma fileira de vértices seguidos e vira dois: à esquerda tira o último vértice (tracejado), à direita tira o primeiro (cheio). No K₅: {1,2,3,4} e {2,3,4,5}; depois {1,2,3}, {2,3,4} e {3,4,5}. A mesma fileira chega por mais de um caminho, então ela é desenhada uma vez só e recebe as setas dos dois pais; o "×2", "×3"… diz quantas vezes ela aparecia na árvore aberta. Para na aresta. O número no nó é único na árvore toda: as arestas vêm primeiro, com o combToIndex (0 a C(n,2)−1), depois os triângulos continuam a contagem, e assim por diante; clique no nó para ver a linha andando para a direita e a soma dos filhos. Se não couber na tela, role para o lado.</p>
     <div class="balls"><svg id="tSvg" role="img" aria-label="Árvore binária dos cliques de uma cor só"></svg></div>
-  </section>
+  </div>
 
-  <section class="card" aria-label="Árvore de todos os cliques">
+  <div id="p-todos" role="tabpanel" aria-labelledby="sub-todos" hidden>
     <h2>Árvore de todos os cliques <small id="aTitle"></small></h2>
-    <p class="hint">Aqui cada linha tem todos os conjuntos do seu tamanho, não só as fileiras. No K₄, a linha dos triângulos tem os quatro: 6 = {1,2,3}, 7 = {1,2,4}, 8 = {1,3,4} e 9 = {2,3,4}. Cada nó liga nos filhos que tiram um vértice qualquer, inclusive um do meio. O número é o mesmo índice da árvore de cima (arestas primeiro), então nenhum número se repete e nenhum falta. Nó colorido é clique de uma cor só e não desce; nó apagado tem as duas cores e desce. Descendo do topo, a primeira linha com nó colorido é a do maior clique de uma cor (nós cheios). Clique num nó para ver os vértices no grafo e os filhos. Desenhada até K₈; role para o lado se não couber.</p>
+    <p class="hint">Aqui cada linha tem todos os conjuntos do seu tamanho, não só as fileiras. No K₄, a linha dos triângulos tem os quatro: 6 = {1,2,3}, 7 = {1,2,4}, 8 = {1,3,4} e 9 = {2,3,4}. Cada nó liga nos filhos que tiram um vértice qualquer, inclusive um do meio. O número é o mesmo índice da árvore binária (arestas primeiro), então nenhum número se repete e nenhum falta. Nó colorido é clique de uma cor só e não desce; nó apagado tem as duas cores e desce. Descendo do topo, a primeira linha com nó colorido é a do maior clique de uma cor (nós cheios). Na mesma linha, dois nós que trocam um vértice (6 = {1,2,3} e 7 = {1,2,4}) se juntam no pai pela aresta entre os vértices trocados ({3,4} = 5): são as ligações da mesma linha, em arco, com o número dessa aresta. Clique num nó para ver os vértices no grafo, os filhos e as ligações dele. Desenhada até K₈; role para o lado se não couber.</p>
+    <div class="controls"><label for="aTodas"><input id="aTodas" type="checkbox"> todas as ligações da mesma linha (sem marcar: só as do nó escolhido)</label></div>
     <div class="balls"><svg id="aSvg" role="img" aria-label="Árvore de todos os cliques"></svg></div>
+  </div>
+
+  <div id="p-espaco" role="tabpanel" aria-labelledby="sub-espaco" hidden>
+    <h2>Todos os cliques em 3D <small id="eTitle"></small></h2>
+    <p class="hint">Os mesmos nós da árvore de todos os cliques, com cada linha num andar. Arraste para girar. Cada vértice do grafo é uma direção; o nó fica na soma das direções dos seus vértices, então nós que trocam um vértice ficam perto, e a ligação entre eles tem sempre a mesma direção para o mesmo par de vértices trocados. No K₄, os quatro triângulos formam um tetraedro: cada par deles se liga por uma aresta, e as 6 ligações usam as 6 arestas, uma vez cada. Clique num nó para escolher.</p>
+    <div class="controls">
+      <label for="eFilhos"><input id="eFilhos" type="checkbox" checked> pai–filho</label>
+      <label for="eLinha"><input id="eLinha" type="checkbox" checked> mesma linha</label>
+      <button id="eReset" type="button">Voltar ao ângulo inicial</button>
+    </div>
+    <div class="balls"><svg id="eSvg" role="img" aria-label="Todos os cliques em 3D" style="width:100%;max-width:680px;height:auto;touch-action:none;cursor:grab"></svg></div>
+  </div>
   </section>
 
   <footer>Clique = conjunto de vértices todos ligados entre si pela mesma cor. ω é o tamanho do maior clique. A área pintada no painel mostra um clique máximo. Os anéis tracejados no grafo marcam os vértices que formam cliques com a aresta escolhida. Lembrete de Ramsey: R(3,3)=6 e R(4,4)=18, então com 6 vértices sempre há um triângulo de uma cor só, e com 18 sempre há um K₄ de uma cor só.</footer>
@@ -425,6 +446,8 @@ function combToIndex(termo, max) {
         txt += `Não é clique de uma cor só: a aresta ${par(0)} é azul e a ${par(1)} é vermelha, então ele desce.`;
       }
       if (filhos.length) txt += ` Filhos (tira um vértice qualquer): ${filhos.map(f => `${L(f.vs)} = ${f.idx}`).join(" · ")}.`;
+      const viz = vizinhosLinha(hl);
+      if (viz.length) txt += ` Na mesma linha (troca um vértice; os dois se juntam no pai pela aresta entre os vértices trocados): ${viz.map(l => `${l.f.idx} por ${L(l.e)} = ${l.id}`).join(" · ")}.`;
       info.innerHTML = txt;
       return;
     }
@@ -523,7 +546,17 @@ function combToIndex(termo, max) {
   // qualquer, então os conjuntos com buraco ({1,2,4}, {1,3,4}…) também aparecem. Nó apagado não é clique de uma cor
   // só (desce); descendo do topo, a primeira linha com nó colorido é a do maior clique de uma cor.
   const TODOS_MAX = 8;
-  let nosA = new Map(); // nó por máscara de vértices
+  let nosA = new Map(), todasLinha = false; // nó por máscara de vértices; todasLinha: desenha todas as ligações da mesma linha
+  // Ligações da mesma linha: o nó T e o nó que troca o vértice a por b (ambos com m vértices) se juntam no pai
+  // T + {b} pela aresta {a,b}. Cada nó tem m·(n−m) delas.
+  const vizinhosLinha = no => {
+    const o = [];
+    for (const a of no.vs) for (let b = 1; b <= n; b++) if (!(no.T >> (b - 1) & 1)) {
+      const e = a < b ? [a, b] : [b, a];
+      o.push({ f: nosA.get((no.T & ~(1 << (a - 1))) | (1 << (b - 1))), a, b, e, id: combToIndex(e, n), c: col[e[0] - 1][e[1] - 1] });
+    }
+    return o;
+  };
   function drawTodos(A) {
     const svg = $("aSvg"), [a0, a1] = A.adj;
     nosA = new Map();
@@ -565,15 +598,90 @@ function combToIndex(termo, max) {
       const cls = no.c >= 0 ? `ball b${no.c}${cheio ? " n" : ""}${on ? " hi" : ""}` : `tnode nao${on ? " on" : ""}`;
       out += `<g data-a="${no.T}" style="cursor:pointer"><circle class="${cls}" cx="${no.x}" cy="${no.y}" r="13"><title>{${no.vs.join(",")}} · índice ${no.idx} = ${no.base} + combToIndex ${no.loc} · ${no.c >= 0 ? "clique " + NAME[no.c] : "duas cores, desce"}</title></circle><text class="bt${cheio ? " n" : ""}" x="${no.x}" y="${no.y}">${no.idx}</text></g>`;
     }
+    // ligações da mesma linha, em arco por cima da linha; o número no meio é o da aresta que junta os dois no pai
+    let arcos = "", rotulos = "", nLinha = 0;
+    for (const no of nosA.values()) for (const l of vizinhosLinha(no)) {
+      if (l.f.T < no.T) continue; // cada par uma vez
+      nLinha++;
+      const hi = foco && (foco === no.T || foco === l.f.T);
+      if (!todasLinha && !hi) continue;
+      const xm = (no.x + l.f.x) / 2, cy = no.y - Math.min(ROW * 0.75, 14 + Math.abs(l.f.x - no.x) * 0.35), ym = (no.y + cy) / 2;
+      arcos += `<path class="tlink c${l.c} f${hi ? " hi" : ""}" d="M${no.x} ${no.y - 13} Q${xm} ${cy} ${l.f.x} ${l.f.y - 13}"><title>${no.idx} e ${l.f.idx} trocam um vértice · juntam-se pela aresta {${l.e.join(",")}} = ${l.id}</title></path>`;
+      if (hi) rotulos += `<g data-e="${l.e[0] - 1},${l.e[1] - 1}" style="cursor:pointer"><circle class="tlinkno c${l.c}" cx="${xm}" cy="${ym - 6}" r="10"><title>aresta {${l.e.join(",")}} · número ${l.id} · junta ${no.idx} e ${l.f.idx} no pai</title></circle><text class="bt" x="${xm}" y="${ym - 6}">${l.id}</text></g>`;
+    }
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("width", W); svg.setAttribute("height", H);
-    svg.innerHTML = lab + e + out;
-    $("aTitle").textContent = `${nosA.size} nós, um por conjunto de 2 a ${n} vértices, sem número repetido · ${ligas} ligações · descendo do topo, a primeira linha com clique de uma cor só é K${sub(n - primeira)} (${cheios} nó${cheios > 1 ? "s" : ""} cheio${cheios > 1 ? "s" : ""})`;
+    svg.innerHTML = lab + e + arcos + out + rotulos;
+    $("aTitle").textContent = `${nosA.size} nós, um por conjunto de 2 a ${n} vértices, sem número repetido · ${ligas} ligações pai–filho · ${nLinha} ligações na mesma linha · descendo do topo, a primeira linha com clique de uma cor só é K${sub(n - primeira)} (${cheios} nó${cheios > 1 ? "s" : ""} cheio${cheios > 1 ? "s" : ""})`;
+  }
+
+  // Todos os cliques em 3D: cada linha da árvore de todos os cliques vira um andar. O vértice v do grafo tem uma
+  // direção U3[n][v−1]; o nó fica na soma das direções dos seus vértices, menos o centro do andar. As direções vieram
+  // de uma busca ao acaso que afasta os nós do mesmo andar (nenhum par fica a menos de 0,15 do raio do andar).
+  const U3 = {"4":[[0.678,0.243,-0.272],[-0.08,-0.204,0.725],[-0.974,0.341,-0.33],[-0.08,-0.344,-0.991]],"5":[[1.178,0.033,0.133],[0.602,0.35,0.932],[-0.668,-0.209,0.884],[-0.456,0.326,-0.701],[0.412,-0.111,-0.614]],"6":[[1.051,-0.207,-0.288],[0.454,0.258,0.919],[-0.617,-0.154,0.481],[-0.759,0.264,-0.247],[-0.663,-0.306,-0.716],[0.189,0.305,-1.017]],"7":[[0.793,-0.345,0.032],[0.528,-0.106,0.671],[0.098,0.336,0.986],[-0.703,0.246,0.827],[-1.016,-0.283,-0.242],[0.166,0.166,-0.879],[0.633,-0.278,-0.543]],"8":[[1.171,-0.174,-0.365],[0.54,-0.265,0.503],[-0.065,-0.293,1.26],[-0.654,-0.309,0.594],[-0.702,0.343,-0.086],[-0.606,-0.211,-1.139],[-0.312,0.012,-0.708],[0.532,-0.194,-0.618]]};
+  const ANDAR = 2, ROT0 = { yaw: 1.75, pitch: 0.55 }; // ângulo inicial que mais afasta os nós na tela (busca em grade)
+  let rot = { ...ROT0 }, ver3 = { filhos: true, linha: true };
+  function posicoes3D() {
+    const u = U3[n], S = u.reduce((a, v) => a.map((x, k) => x + v[k]), [0, 0, 0]), P = new Map();
+    for (const no of nosA.values()) {
+      const p = [0, 0, 0]; for (const v of no.vs) for (let k = 0; k < 3; k++) p[k] += u[v - 1][k];
+      P.set(no.T, [p[0] - no.m / n * S[0], p[1] - no.m / n * S[1] + (no.lin - (n - 2) / 2) * ANDAR, p[2] - no.m / n * S[2]]);
+    }
+    return P;
+  }
+  function draw3D() {
+    const svg = $("eSvg");
+    if (!nosA.size) { svg.setAttribute("viewBox", "0 0 10 10"); svg.innerHTML = ""; $("eTitle").textContent = `desenhada só até K${sub(TODOS_MAX)}`; return; }
+    const P = posicoes3D(), R = Math.max(...[...P.values()].map(p => Math.hypot(...p))), D = R * 4, foco = hl ? (hl.tipo === "todos" ? hl.T : hl.R) : 0;
+    const cy = Math.cos(rot.yaw), sy = Math.sin(rot.yaw), cp = Math.cos(rot.pitch), sp = Math.sin(rot.pitch);
+    const tela = new Map();
+    for (const [T, [x, y, z]] of P) {
+      const x1 = x * cy + z * sy, z1 = -x * sy + z * cy, y2 = y * cp - z1 * sp, z2 = y * sp + z1 * cp, f = D / (D - z2);
+      tela.set(T, { X: x1 * f, Y: y2 * f, z: z2, f });
+    }
+    // a escala acompanha o desenho girado, para ele ocupar o quadro (480 × 470, com margem para os rótulos)
+    const T_ = [...tela.values()], x0 = Math.min(...T_.map(t => t.X)), x1 = Math.max(...T_.map(t => t.X)), y0 = Math.min(...T_.map(t => t.Y)), y1 = Math.max(...T_.map(t => t.Y));
+    const SC = Math.min(470 / Math.max(x1 - x0, 1e-6), 470 / Math.max(y1 - y0, 1e-6));
+    for (const t of T_) { t.X = 270 + (t.X - (x0 + x1) / 2) * SC; t.Y = 270 + (t.Y - (y0 + y1) / 2) * SC; }
+    let linhas = "", rotulos = "", nF = 0, nL = 0;
+    for (const no of nosA.values()) {
+      const a = tela.get(no.T);
+      if (no.m > 2) for (const v of no.vs) {
+        const fT = no.T & ~(1 << (v - 1)), b = tela.get(fT), hi = foco && (foco === no.T || foco === fT);
+        nF++;
+        if (ver3.filhos || hi) linhas += `<path class="tedge f${hi ? " hi" : ""}" d="M${a.X.toFixed(1)} ${a.Y.toFixed(1)} L${b.X.toFixed(1)} ${b.Y.toFixed(1)}"/>`;
+      }
+      for (const l of vizinhosLinha(no)) {
+        if (l.f.T < no.T) continue;
+        const b = tela.get(l.f.T), hi = foco && (foco === no.T || foco === l.f.T);
+        nL++;
+        if (!ver3.linha && !hi) continue;
+        linhas += `<path class="tlink c${l.c} f${hi ? " hi" : ""}" d="M${a.X.toFixed(1)} ${a.Y.toFixed(1)} L${b.X.toFixed(1)} ${b.Y.toFixed(1)}"><title>${no.idx} e ${l.f.idx} · aresta {${l.e.join(",")}} = ${l.id}</title></path>`;
+        if (hi) { const xm = (a.X + b.X) / 2, ym = (a.Y + b.Y) / 2; rotulos += `<g data-e="${l.e[0] - 1},${l.e[1] - 1}" style="cursor:pointer"><circle class="tlinkno c${l.c}" cx="${xm.toFixed(1)}" cy="${ym.toFixed(1)}" r="10"><title>aresta {${l.e.join(",")}} · número ${l.id}</title></circle><text class="bt" x="${xm.toFixed(1)}" y="${ym.toFixed(1)}">${l.id}</text></g>`; }
+      }
+    }
+    // rótulo do andar, à direita do nó mais à direita do andar
+    let lab = "";
+    for (let lin = 0; lin <= n - 2; lin++) {
+      const L = [...nosA.values()].filter(no => no.lin === lin).map(no => tela.get(no.T)), X = Math.max(...L.map(t => t.X)) + 18, Y = L.reduce((s, t) => s + t.Y, 0) / L.length;
+      lab += `<text class="tlab v" x="${X.toFixed(1)}" y="${(Y + 4).toFixed(1)}">K${sub(n - lin)}</text>`;
+    }
+    const nos = [...nosA.values()].sort((p, q) => tela.get(p.T).z - tela.get(q.T).z);
+    let out = "";
+    const primeira = Math.min(...nos.filter(no => no.c >= 0).map(no => no.lin));
+    for (const no of nos) {
+      const t = tela.get(no.T), on = foco === no.T, cheio = no.lin === primeira && no.c >= 0;
+      const cls = no.c >= 0 ? `ball b${no.c}${cheio ? " n" : ""}${on ? " hi" : ""}` : `tnode nao${on ? " on" : ""}`;
+      out += `<g data-a="${no.T}" style="cursor:pointer"><circle class="${cls}" cx="${t.X.toFixed(1)}" cy="${t.Y.toFixed(1)}" r="${(12 * t.f).toFixed(1)}"><title>{${no.vs.join(",")}} · índice ${no.idx}</title></circle><text class="bt${cheio ? " n" : ""}" x="${t.X.toFixed(1)}" y="${t.Y.toFixed(1)}">${no.idx}</text></g>`;
+    }
+    svg.setAttribute("viewBox", "0 0 560 540");
+    svg.innerHTML = linhas + lab + out + rotulos;
+    $("eTitle").textContent = `${nosA.size} nós em ${n - 1} andares · ${nF} ligações pai–filho · ${nL} ligações na mesma linha`;
   }
 
   function render() {
     const A = analyse();
     drawMain(A); drawSide(A, 0, "b"); drawSide(A, 1, "r"); drawInfo(A);
-    if (!running) { drawTree(A); drawTodos(A); }
+    if (!running) { drawTree(A); drawTodos(A); draw3D(); }
     $("trocar").disabled = $("limpar").disabled = !sel || running;
   }
 
@@ -602,14 +710,36 @@ function combToIndex(termo, max) {
     hl = hl && hl.d === no.d && hl.s === no.s ? null : no; sel = null; msg = "";
     render();
   });
-  $("aSvg").addEventListener("click", e => {
-    if (running) return;
-    const g = e.target.closest("[data-a]");
-    if (!g) return;
-    const no = nosA.get(+g.dataset.a);
+  // clique num nó ([data-a]) ou num número de aresta ([data-e]) da árvore de todos os cliques ou do 3D
+  function escolher(alvo) {
+    if (!alvo || running) return;
+    if (alvo.dataset.e) { const [i, j] = alvo.dataset.e.split(",").map(Number); sel = isSel(i, j) ? null : [i, j]; hl = null; msg = ""; render(); return; }
+    const no = nosA.get(+alvo.dataset.a);
     hl = hl && hl.tipo === "todos" && hl.T === no.T ? null : no; sel = null; msg = "";
     render();
+  }
+  $("aSvg").addEventListener("click", e => escolher(e.target.closest("[data-e],[data-a]")));
+  $("aTodas").addEventListener("change", e => { todasLinha = e.target.checked; render(); });
+  $("eFilhos").addEventListener("change", e => { ver3.filhos = e.target.checked; draw3D(); });
+  $("eLinha").addEventListener("change", e => { ver3.linha = e.target.checked; draw3D(); });
+  $("eReset").addEventListener("click", () => { rot = { ...ROT0 }; draw3D(); });
+  // arrastar gira; soltar sem arrastar escolhe o nó ou a aresta que estava embaixo
+  let arraste = null, quadro = 0;
+  $("eSvg").addEventListener("pointerdown", e => {
+    arraste = { x: e.clientX, y: e.clientY, yaw: rot.yaw, pitch: rot.pitch, alvo: e.target.closest("[data-e],[data-a]"), mexeu: false };
+    try { $("eSvg").setPointerCapture(e.pointerId); } catch (err) {}
   });
+  $("eSvg").addEventListener("pointermove", e => {
+    if (!arraste) return;
+    const dx = e.clientX - arraste.x, dy = e.clientY - arraste.y;
+    if (Math.hypot(dx, dy) > 4) arraste.mexeu = true;
+    if (!arraste.mexeu) return;
+    rot.yaw = arraste.yaw + dx * 0.01; rot.pitch = Math.max(-1.5, Math.min(1.5, arraste.pitch + dy * 0.01));
+    if (!quadro) quadro = requestAnimationFrame(() => { quadro = 0; draw3D(); });
+  });
+  const soltar = () => { if (arraste && !arraste.mexeu) escolher(arraste.alvo); arraste = null; };
+  $("eSvg").addEventListener("pointerup", soltar);
+  $("eSvg").addEventListener("pointercancel", () => { arraste = null; });
   $("trocar").onclick = () => { msg = ""; flip(); };
   $("limpar").onclick = () => { sel = null; msg = ""; render(); };
   $("melhor").onclick = () => {
@@ -762,5 +892,13 @@ function combToIndex(termo, max) {
   }
   tabs.forEach(([b, p]) => $(b).addEventListener("click", () => abrir(p)));
   if (location.hash === "#dobra") abrir("dobra");
+  // abas das árvores, com #janelas, #todos e #espaco no link
+  const subs = [["sub-janelas", "p-janelas", "janelas"], ["sub-todos", "p-todos", "todos"], ["sub-espaco", "p-espaco", "espaco"]];
+  function abrirSub(qual) {
+    subs.forEach(([b, p, h]) => { $(b).setAttribute("aria-selected", h === qual); $(p).hidden = h !== qual; });
+    try { history.replaceState(null, "", "#" + qual); } catch (e) {}
+  }
+  subs.forEach(([b, , h]) => $(b).addEventListener("click", () => abrirSub(h)));
+  if (subs.some(([, , h]) => location.hash === "#" + h)) { const h = location.hash.slice(1); abrir("cores"); abrirSub(h); }
 })();
 </script>

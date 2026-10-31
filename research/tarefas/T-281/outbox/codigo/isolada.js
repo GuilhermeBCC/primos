@@ -7,6 +7,7 @@
 // criado_em: 2026-10-31
 // atualizado_em: 2026-10-31
 "use strict";
+function main() {
 // Uso: node isolada.js <dirFerramentas> <snapshotRoot> [lote]
 // Sem "lote": UMA chamada pareceresEm(T-279) em processo novo (Q1). Com "lote": K=20 chamadas T-260..T-279 (Q2).
 // Imprime JSON {ms, saidaSha256, n}. ms = process.hrtime ao redor das chamadas, depois do require.
@@ -23,3 +24,7 @@ const ms = Number(process.hrtime.bigint() - t0) / 1e6;
 const sha = crypto.createHash("sha256").update(saidas.join("\n")).digest("hex");
 console.log(JSON.stringify({ ms, saidaSha256: sha, n: saidas.reduce((s, x) => s + JSON.parse(x).length, 0) }));
 if (process.env.T281_DUMP) require("node:fs").writeFileSync(process.env.T281_DUMP, saidas.join("\n"));
+}
+
+if (require.main === module) main();
+module.exports = { main };

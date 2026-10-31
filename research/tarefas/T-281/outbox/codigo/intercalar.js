@@ -7,6 +7,7 @@
 // criado_em: 2026-10-31
 // atualizado_em: 2026-10-31
 "use strict";
+function main() {
 // Uso: node intercalar.js <dirAntiga> <dirNova|-> <snapshotRoot> <reps> <saida.json>
 // Para cada modo (isolada, lote) e cada repeticao, roda antiga e nova intercaladas, em processo novo.
 // Dir "-" = so antiga (medida do braco 1).
@@ -41,3 +42,7 @@ const dest = path.resolve(saida);
 if (!dest.includes(`${path.sep}T-281${path.sep}outbox${path.sep}`)) throw new Error("grava so na outbox de T-281");
 fs.writeFileSync(dest, JSON.stringify(res, null, 2) + "\n");
 console.log(JSON.stringify(res, null, 1));
+}
+
+if (require.main === module) main();
+module.exports = { main };

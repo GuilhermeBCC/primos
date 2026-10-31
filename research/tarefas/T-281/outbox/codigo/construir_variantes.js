@@ -6,6 +6,7 @@
 // criado_em: 2026-10-31
 // atualizado_em: 2026-10-31
 "use strict";
+function main() {
 // Uso (da raiz do repositorio): node construir_variantes.js <diretorioScratch>
 // Constroi FORA da arvore final quatro copias de research/ferramentas com revisao-critica.js defeituoso:
 // A = cache fixo por raiz (sem invalidacao); B = ignora a assinatura (nao ve alteracao);
@@ -20,3 +21,7 @@ E:[["if (previo && !previo.racy) {","if (previo) {"]],
 };
 for(const [n,subs] of Object.entries(V)){let t=src;for(const [a,b] of subs){if(!t.includes(a))throw new Error(n+" ancora "+a);t=t.replace(a,b);}
 const d=path.join(S,"var"+n,"ferramentas");fs.rmSync(path.join(S,"var"+n),{recursive:true,force:true});fs.cpSync("research/ferramentas",d,{recursive:true});fs.writeFileSync(path.join(d,"revisao-critica.js"),t);}
+}
+
+if (require.main === module) main();
+module.exports = { main };

@@ -11,7 +11,9 @@ alvo: research/labs/clique-maximo-espacos/experimentos/cliques-duas-cores.html
 # Página de cliques em duas cores
 
 Ferramenta interativa pedida pelo Guilherme em 2026-10-29. Publicada como artifact privado em
-`https://claude.ai/artifact/UkvVYnKLgSBN9JPzE4CafY`; a cópia desta pasta é a **versão 34**. A 34 só põe a aba "Todos os cliques em 3D" em primeiro lugar, aberta ao
+`https://claude.ai/artifact/UkvVYnKLgSBN9JPzE4CafY`; a cópia desta pasta é a **versão 35**. A 35 põe no 3D uma caixa por camada (K_n … K₂, pedido do
+Guilherme): caixa desligada apaga os nós daquela camada e todas as ligações que tocam neles, mesmo os da seleção, e
+a escala passa a caber só nas camadas ligadas. A 34 só põe a aba "Todos os cliques em 3D" em primeiro lugar, aberta ao
 carregar. A 31 só pôs um disco opaco embaixo de cada nó das abas "todos" e 3D,
 para as linhas ficarem atrás e não aparecerem dentro dos nós. A 32 só impede que o mouse selecione as letras e
 os números dos desenhos. A 33 destaca a seleção inteira (pedido do Guilherme): escolhido um nó, ficam acesos
@@ -70,7 +72,7 @@ divisórias das cópias até chegar na aresta.
 ## Cópia e testes
 
 Bytes idênticos à cópia do scratchpad da sessão (sha256
-`5c70c5597324651b916a8841571eee4d68a0555fce68f59dcb45545a86da7549`, conferido por `sha256sum` nos dois
+`f2dac59ee9514e7c43a6c387f9fc58a350f9458bfeac2abd146b0115a2b98868`, conferido por `sha256sum` nos dois
 arquivos em 2026-10-31). Testes, nesta pasta:
 
 - `node teste-otimizar.js cliques-duas-cores.html`: a busca tabu contra força bruta, n = 5 a 16.
@@ -85,7 +87,8 @@ arquivos em 2026-10-31). Testes, nesta pasta:
   (m·(n−m) por nó; aresta = par trocado; na linha K_m cada aresta aparece C(n−2, m−1) vezes) e a menor
   distância 3D entre dois nós (maior que 0,3). Desde a versão 30: nenhuma ligação na última linha, um
   número de aresta por ligação desenhada, e a distância 3D nos dois formatos. Desde a versão 33: escolhido um
-  nó de 3 vértices, ficam apagados todos menos ele, os 3 filhos, os n−3 pais e os 3·(n−3) vizinhos. Saída em
+  nó de 3 vértices, ficam apagados todos menos ele, os 3 filhos, os n−3 pais e os 3·(n−3) vizinhos. Desde a versão 35: com esse nó escolhido e a caixa K₃ desligada, o 3D
+  não tem nó de 3 vértices nem ligação que toque neles, e há n − 1 caixas. Saída em
   2026-10-31: `PASSOU` nos 17 grafos.
 - `node posicoes-3d.js`: regenera a tabela U3 do 3D; a última linha da saída é igual à tabela da página
   (conferido em 2026-10-31).

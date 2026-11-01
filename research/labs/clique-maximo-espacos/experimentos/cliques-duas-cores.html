@@ -215,6 +215,7 @@ svg{-webkit-user-select:none;user-select:none} /* clicar ou arrastar não seleci
       <label for="eLinha"><input id="eLinha" type="checkbox" checked> mesma linha</label>
       <button id="eReset" type="button">Voltar ao ângulo inicial</button>
     </div>
+    <div class="controls" id="eCamadas"></div>
     <div class="balls"><svg id="eSvg" role="img" aria-label="Todos os cliques em 3D" style="width:100%;max-width:680px;height:auto;touch-action:none;cursor:grab"></svg></div>
   </div>
   </section>
@@ -663,9 +664,24 @@ function combToIndex(termo, max) {
     }
     return P;
   }
+  // Camadas escondidas no 3D, pelo tamanho m do clique. Camada desligada some com os nós e com todas as ligações
+  // que tocam neles, mesmo as da seleção. As caixas são refeitas só quando n muda (camadasN).
+  const esconde3 = new Set();
+  let camadasN = 0;
+  function caixasCamadas() {
+    if (camadasN === n) return;
+    camadasN = n;
+    for (const m of [...esconde3]) if (m > n) esconde3.delete(m);
+    let h = "camadas";
+    for (let m = n; m >= 2; m--) h += ` <label for="eK${m}"><input id="eK${m}" type="checkbox" data-m="${m}"${esconde3.has(m) ? "" : " checked"}> K${sub(m)}</label>`;
+    $("eCamadas").innerHTML = h;
+  }
   function draw3D() {
     const svg = $("eSvg");
+    caixasCamadas();
     if (!nosA.size) { svg.setAttribute("viewBox", "0 0 10 10"); svg.innerHTML = ""; $("eTitle").textContent = `desenhada só até K${sub(TODOS_MAX)}`; return; }
+    const vis = no => !esconde3.has(no.m);
+    if (![...nosA.values()].some(vis)) { svg.setAttribute("viewBox", "0 0 560 540"); svg.innerHTML = ""; $("eTitle").textContent = "todas as camadas estão desligadas"; return; }
     const P = posicoes3D(), R = Math.max(...[...P.values()].map(p => Math.hypot(...p))), D = R * 4, foco = hl ? (hl.tipo === "todos" ? hl.T : hl.R) : 0;
     const cy = Math.cos(rot.yaw), sy = Math.sin(rot.yaw), cp = Math.cos(rot.pitch), sp = Math.sin(rot.pitch);
     const tela = new Map();
@@ -673,15 +689,17 @@ function combToIndex(termo, max) {
       const x1 = x * cy + z * sy, z1 = -x * sy + z * cy, y2 = y * cp - z1 * sp, z2 = y * sp + z1 * cp, f = D / (D - z2);
       tela.set(T, { X: x1 * f, Y: y2 * f, z: z2, f });
     }
-    // a escala acompanha o desenho girado, para ele ocupar o quadro (480 × 470, com margem para os rótulos)
-    const T_ = [...tela.values()], x0 = Math.min(...T_.map(t => t.X)), x1 = Math.max(...T_.map(t => t.X)), y0 = Math.min(...T_.map(t => t.Y)), y1 = Math.max(...T_.map(t => t.Y));
+    // a escala acompanha o desenho girado (só as camadas ligadas), para ele ocupar o quadro (480 × 470, com margem
+    // para os rótulos)
+    const T_ = [...nosA.values()].filter(vis).map(no => tela.get(no.T)), x0 = Math.min(...T_.map(t => t.X)), x1 = Math.max(...T_.map(t => t.X)), y0 = Math.min(...T_.map(t => t.Y)), y1 = Math.max(...T_.map(t => t.Y));
     const SC = Math.min(470 / Math.max(x1 - x0, 1e-6), 470 / Math.max(y1 - y0, 1e-6));
-    for (const t of T_) { t.X = 270 + (t.X - (x0 + x1) / 2) * SC; t.Y = 270 + (t.Y - (y0 + y1) / 2) * SC; }
+    for (const t of tela.values()) { t.X = 270 + (t.X - (x0 + x1) / 2) * SC; t.Y = 270 + (t.Y - (y0 + y1) / 2) * SC; }
     let linhas = "", rotulos = "", rotulosHi = "", nF = 0, nL = 0;
     const perto = foco ? pertoDe(foco) : null;
     for (const no of nosA.values()) {
+      if (!vis(no)) continue;
       const a = tela.get(no.T);
-      if (no.m > 2) for (const v of no.vs) {
+      if (no.m > 2 && !esconde3.has(no.m - 1)) for (const v of no.vs) {
         const fT = no.T & ~(1 << (v - 1)), b = tela.get(fT), hi = foco && (foco === no.T || foco === fT);
         nF++;
         if (ver3.filhos || hi) linhas += `<path class="tedge f${hi ? " hi" : foco ? " longe" : ""}" d="M${a.X.toFixed(1)} ${a.Y.toFixed(1)} L${b.X.toFixed(1)} ${b.Y.toFixed(1)}"/>`;
@@ -701,14 +719,15 @@ function combToIndex(termo, max) {
     // rótulo do andar, à direita do nó mais à direita do andar
     let lab = "";
     for (let lin = 0; lin <= n - 2; lin++) {
+      if (esconde3.has(n - lin)) continue;
       const L = [...nosA.values()].filter(no => no.lin === lin).map(no => tela.get(no.T)), X = Math.max(...L.map(t => t.X)) + 18, Y = L.reduce((s, t) => s + t.Y, 0) / L.length;
       lab += `<text class="tlab v" x="${X.toFixed(1)}" y="${(Y + 4).toFixed(1)}">K${sub(n - lin)}</text>`;
     }
     // de trás para a frente; com um nó escolhido, os de fora da seleção vêm todos antes (ficam atrás) e menores
     const longe = no => perto && !perto.has(no.T);
-    const nos = [...nosA.values()].sort((p, q) => (longe(q) - longe(p)) || tela.get(p.T).z - tela.get(q.T).z);
+    const primeira = Math.min(...[...nosA.values()].filter(no => no.c >= 0).map(no => no.lin));
+    const nos = [...nosA.values()].filter(vis).sort((p, q) => (longe(q) - longe(p)) || tela.get(p.T).z - tela.get(q.T).z);
     let out = "";
-    const primeira = Math.min(...nos.filter(no => no.c >= 0).map(no => no.lin));
     for (const no of nos) {
       const t = tela.get(no.T), on = foco === no.T, cheio = no.lin === primeira && no.c >= 0, r = (12 * t.f * (longe(no) ? 0.75 : 1)).toFixed(1);
       const cls = no.c >= 0 ? `ball b${no.c}${cheio ? " n" : ""}${on ? " hi" : ""}` : `tnode nao${on ? " on" : ""}`;
@@ -716,7 +735,7 @@ function combToIndex(termo, max) {
     }
     svg.setAttribute("viewBox", "0 0 560 540");
     svg.innerHTML = linhas + rotulos + lab + out + rotulosHi;
-    $("eTitle").textContent = `${forma3 === "cone" ? "cone" : "soma das direções"} · ${nosA.size} nós em ${n - 1} andares · ${nF} ligações pai–filho · ${nL} ligações na mesma linha, cada uma com o número da sua aresta`;
+    $("eTitle").textContent = `${forma3 === "cone" ? "cone" : "soma das direções"} · ${nos.length} nós em ${n - 1 - [...esconde3].filter(m => m <= n).length} andares à vista · ${nF} ligações pai–filho · ${nL} ligações na mesma linha, cada uma com o número da sua aresta`;
   }
 
   function render() {
@@ -764,6 +783,7 @@ function combToIndex(termo, max) {
   $("eFilhos").addEventListener("change", e => { ver3.filhos = e.target.checked; draw3D(); });
   $("eLinha").addEventListener("change", e => { ver3.linha = e.target.checked; draw3D(); });
   $("eReset").addEventListener("click", () => { rot = { ...ROT0[forma3] }; draw3D(); });
+  $("eCamadas").addEventListener("change", e => { const m = +e.target.dataset.m; if (!m) return; if (e.target.checked) esconde3.delete(m); else esconde3.add(m); draw3D(); });
   $("eForma").addEventListener("change", e => { forma3 = e.target.value; rot = { ...ROT0[forma3] }; draw3D(); });
   // arrastar gira; soltar sem arrastar escolhe o nó ou a aresta que estava embaixo
   let arraste = null, quadro = 0;

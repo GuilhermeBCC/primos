@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-281
 ator: critico-T281-s1
 severidade: maior
-estado: aberta
+estado: resolvida
 origem: tarefa T-281 resultado_entregue
 criado_em: 2026-10-31T20:48:17-03:00
-atualizado_em: 2026-10-31T20:48:17-03:00
+atualizado_em: 2026-10-31T21:00:06-03:00
 ---
 
 # RC-T-281 — T-281: teste nao prende a janela racy, que e necessaria no NTFS

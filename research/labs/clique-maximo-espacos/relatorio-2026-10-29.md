@@ -315,6 +315,14 @@ busca no projeto por pesquisas grafo-primo. O que o projeto já tinha:
 | G(12, 0.5), 300 grafos | 3 | 11.8 / 121 | 1.2 / 5 |
 | G(12, 0.5), 300 grafos | 4 | 148.7 / 495 | 11.8 / 102 |
 
+**A conta por camada** (pergunta do Guilherme: "como o cálculo por camada está sendo feito?"), passo a passo em
+`node exemplo-vertice-camadas.js` (grafo de 5 vértices sem {4,5}; outras arestas ausentes por argumento, ex.
+`node exemplo-vertice-camadas.js 15,45`). Para cada clique S guarda-se o candidato C_S = produto dos vértices ligados
+a todos de S. Começa em C_{x} = L_x / p_x (os vizinhos de x). Cada primo p_w que divide C_S dá o clique S ∪ {w}, da
+camada de cima, com C_{S∪{w}} = mdc(C_S, L_w) / p_w — um mdc por passo. Existe clique de k+1 vértices ⟺ algum clique
+de k vértices tem C_S > 1. No exemplo: K2 9, K3 7, K4 2, K5 0 cliques, iguais à força bruta; com 3 outros grafos,
+`PASSOU` também.
+
 O mdc de dois rótulos faz sozinho o "OU" sobre o terceiro vértice, que o mod por aresta não fazia; continua sendo
 uma operação por aresta, não uma por grafo. No K4 de 5 vértices fica pior (5 candidatos só). Ressalva de
 `primos-vs-bits`: o ganho vem de trocar "aresta" por "vizinhança", e o gêmeo em bits (adj[u] & adj[v]) faz o mesmo.

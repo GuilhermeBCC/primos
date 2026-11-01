@@ -238,6 +238,37 @@ outro; não medido. Amostra pequena, n ≤ 30.
 Precedência: de memória, núcleo por grau e dominância são regras conhecidas de busca de clique e de redução de
 cobertura de vértices (no complemento) `[NÃO LIDO]` — não reivindicar como novas.
 
+## 11. Conferência instantânea por camada (acréscimo de 2026-11-01)
+
+Pedido do Guilherme: em cada camada K_m, conferir "existe clique aqui?" de forma instantânea, como um mod ou uma
+divisão. Script: `node teste-camada-instantanea.js` (em `experimentos/`); saída de 2026-11-01 terminou em `PASSOU`.
+
+**Um conjunto, uma operação — funciona.** Cada aresta ganha um primo; o grafo vira N = produto dos primos das
+arestas presentes. Um conjunto S é clique exatamente quando N mod P_S = 0, com P_S = produto dos primos das arestas
+de S. A versão em bits é igual: (G & M_S) = M_S. Nos 4 grafos testados (n = 8 a 12), mod, bits e força bruta deram a
+mesma resposta em todo conjunto de toda camada.
+
+**A camada inteira, uma operação — funciona, mas depois de montar.** O número da camada L_m (bit ligado na posição
+de cada S que é clique) responde "existe?" com L_m ≠ 0. Montar L_m não precisa conferir aresta: para m ≥ 3, S é
+clique quando os m filhos estão em L_{m−1}, porque todo par de S cabe num filho. O custo vira olhar filhos.
+
+| grafo | ω | olhadas de filho p/ montar tudo | cliques guardados |
+|---|---|---|---|
+| K8 duas cores, azul | 3 | 35 | 11 |
+| K10 duas cores, azul | 4 | 111 | 39 |
+| G(12, 0.9) | 9 | 5084 | 1203 |
+| Moon–Moser n=12 | 4 | 702 | 243 |
+
+**Onde o custo fica.** De cima para baixo, a camada sem clique só diz "não" depois de testar todos os conjuntos dela
+(no Moon–Moser n=12: K5 testou 792 de 792, K6 924 de 924). De baixo para cima, o custo é guardar todos os cliques
+das camadas de baixo, e a quantidade de cliques pode crescer exponencialmente (Moon–Moser). O "instantâneo" não some
+com o trabalho: ele passa o trabalho para a montagem do número.
+
+**Barreira.** Decidir "existe clique de m vértices?" com m dado na entrada é NP-completo (Karp, de memória
+`[NÃO LIDO]`). Um número de camada montado em tempo polinomial, para todo grafo e todo m, decidiria isso em tempo
+polinomial — resolveria P vs NP. Isto não prova que é impossível; diz que é a pergunta aberta inteira, não um
+ajuste. Exceção conhecida: a camada dos triângulos tem fórmula, traço(A³)/6, e ela bateu com a contagem nos 4 grafos.
+
 ## Limites declarados
 
 - Amostras pequenas (4 grafos por família na seção 8; uma semente). Nada sobre n assintótico.

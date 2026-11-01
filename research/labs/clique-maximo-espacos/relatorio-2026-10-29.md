@@ -390,6 +390,35 @@ olhar o grafo, a peneira é força bruta feita em lote: cada subconjunto é visi
 **Precedência.** Marcar subconjuntos num vetor de 2^n bits é a forma direta de enumerar todos os subconjuntos; não
 foi feita busca de literatura para esta variante `[NÃO LIDO]`.
 
+## 14. Benchmark: força bruta, primos-mod, peneira-bits e ramificação (acréscimo de 2026-11-01)
+
+**Pergunta do Guilherme.** A peneira olha todos os 2^n conjuntos, mas o custo por operação dela pode compensar?
+
+`node experimentos/benchmark-quatro-metodos.js` (teto de 10000 ms por método; PASSOU: os quatro dão o mesmo
+clique máximo nos 1024 grafos de 5 vértices, em 300 grafos G(10, 0.5) e em todos os casos medidos que não estouraram).
+Força bruta e primos-mod vão de cima para baixo por tamanho e param no primeiro clique. "Ramificação" é ramificar e
+podar com limite por coloração gulosa (família MCQ de Tomita); não é um resolvedor de ponta.
+
+| grafo | força bruta ms | primos-mod ms | peneira-bits ms | ramificação nós | ns/op bruta | ns/op primos | ns/op peneira |
+|---|---|---|---|---|---|---|---|
+| G(20, 0.5) | 54.0 | 1327.8 | 1.0 | 10 | 52.6 | 1292.9 | 0.8 |
+| G(24, 0.9) | 84.5 | estourou | 9.3 | 14 | 17.3 | 3288.6 | 1.7 |
+| G(27, 0.5) | 1878.8 | estourou | 275.5 | 18 | 14.0 | 5699.9 | 1.1 |
+| G(27, 0.9) | 968.0 | estourou | 59.4 | 41 | 14.4 | 6526.1 | 1.1 |
+| Moon–Moser 27 | 1940.9 | estourou | 55.5 | 10 | 15.2 | 6500.4 | 1.2 |
+
+A ramificação mediu 0.0 ms (abaixo da resolução impressa) em todos os casos.
+
+**Leitura.**
+- Contra a força bruta, a peneira compensa: a operação dela (um AND em 32 subconjuntos de uma vez) custa perto de
+  1 ns, contra perto de 14 ns por subconjunto da força bruta, e ela ganhou em todos os grafos de 20 vértices ou mais,
+  menos G(24, 0.5) (399.5 ms contra 239.0 ms; uma rodada só, sem repetição, ponto a reconferir).
+- Primos-mod tem o mesmo número de operações da força bruta e cada uma custa centenas de vezes mais (BigInt).
+- A ramificação vence as três por ordens de grandeza: ela não visita os 2^n conjuntos.
+- A peneira para em n = 30 neste script (2^n bits de memória).
+
+**Limites.** Uma semente por família, uma rodada por método, tempo de relógio em JavaScript. Nada sobre n grande.
+
 ## Limites declarados
 
 - Amostras pequenas (4 grafos por família na seção 8; uma semente). Nada sobre n assintótico.

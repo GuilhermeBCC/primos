@@ -294,6 +294,31 @@ todos os candidatos (no K3, {1,2,3} e {3,4,5} não dividem aresta; no K4 de 5 v�
 "pelo menos uma aresta de K está lá", e uma aresta sozinha não faz clique. "Divide" é um E de arestas; "existe
 clique" é um OU de vários E — um mod só não faz o OU. O (d) faz, mas a tabela é que guarda a resposta.
 
+**Ajuste: primo por vértice em vez de primo por aresta.** Pedido do Guilherme, depois do resultado acima, com
+busca no projeto por pesquisas grafo-primo. O que o projeto já tinha:
+
+- este lab, §6, regra R1: com L_x = p_x · Π primos dos vizinhos, mdc(L_u, L_v) = p_u p_v · Π vizinhos comuns;
+- `primos-vs-bits-2026-10-29.md` e `N-008` (lab `inevitabilidade-estrutural-primos-ramsey`, arquivado): mdc, mmc e
+  divisão são operações de conjunto, e todo algoritmo só com elas tem um gêmeo em bits com os mesmos passos;
+- `sato-tate-vertical-cliques`: no grafo de Paley, que é feito de primos (símbolo de Legendre), a camada dos
+  triângulos tem fórmula fechada, c_3 = p(p−1)(p−5)/48 (`fontes-legadas/labs/sato_tate_vertical_cliques/referencias/FICHAMENTO_ESTADO_DA_ARTE.md`, l. 106);
+  fórmula numa operação existe quando o grafo tem estrutura aritmética, não para grafo qualquer;
+- `ramsey-isomorfismo-5v`: descritor local de aresta (c, d_1, d_2, n_11, n_00), invariante completo até M = 8.
+
+`node vertice-primo-mdc.js` (resposta = força bruta em todos os casos, `PASSOU`), operações até achar:
+
+| caso | k | primo por aresta: mods (média / pior) | primo por vértice: mdcs (média / pior) |
+|---|---|---|---|
+| 1024 grafos de 5 vértices | 3 | 6.4 / 10 | 2.2 / 6 |
+| 1024 grafos de 5 vértices | 4 | 4.9 / 5 | 7.5 / 20 |
+| G(8, 0.5), 300 grafos | 4 | 48.4 / 70 | 15.3 / 55 |
+| G(12, 0.5), 300 grafos | 3 | 11.8 / 121 | 1.2 / 5 |
+| G(12, 0.5), 300 grafos | 4 | 148.7 / 495 | 11.8 / 102 |
+
+O mdc de dois rótulos faz sozinho o "OU" sobre o terceiro vértice, que o mod por aresta não fazia; continua sendo
+uma operação por aresta, não uma por grafo. No K4 de 5 vértices fica pior (5 candidatos só). Ressalva de
+`primos-vs-bits`: o ganho vem de trocar "aresta" por "vizinhança", e o gêmeo em bits (adj[u] & adj[v]) faz o mesmo.
+
 ## 12. Triângulo com uma única operação (acréscimo de 2026-11-01)
 
 Pergunta do Guilherme: dá para saber se existe um 3-clique com uma única operação? Script:

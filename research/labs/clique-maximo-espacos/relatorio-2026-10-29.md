@@ -276,6 +276,36 @@ com o trabalho: ele passa o trabalho para a montagem do número.
 polinomial — resolveria P vs NP. Isto não prova que é impossível; diz que é a pergunta aberta inteira, não um
 ajuste. Exceção conhecida: a camada dos triângulos tem fórmula, traço(A³)/6, e ela bateu com a contagem nos 4 grafos.
 
+## 12. Triângulo com uma única operação (acréscimo de 2026-11-01)
+
+Pergunta do Guilherme: dá para saber se existe um 3-clique com uma única operação? Script:
+`node triangulo-uma-multiplicacao.js` (em `experimentos/`); saída de 2026-11-01 terminou em `PASSOU`.
+
+**Sim, com uma multiplicação de dois inteiros grandes e um E bit a bit.** A matriz de adjacência é guardada em dois
+números U e V, cada entrada numa gaveta de b bits; no produto U·V, a gaveta (i, j) recebe o número de vizinhos
+comuns de i e j, (A²)[i][j]. Uma máscara com as gavetas das arestas separa o que interessa: existe triângulo ⟺
+(U·V) & máscara ≠ 0, e somar essas gavetas dá traço(A³) = 6 × triângulos. Em 543 grafos (n = 4 a 30, aleatórios e
+bipartidos sem triângulo), "existe" e "quantos" bateram com a força bruta.
+
+**O preço fica no tamanho do número**, que cresce como n³:
+
+| n | bits de U | bits do produto |
+|---|---|---|
+| 4 | 341 | 437 |
+| 10 | 8591 | 9481 |
+| 30 | 308149 | 318577 |
+| 60 | 2949220 | 2998780 |
+
+Multiplicar dois números de n³ bits custa mais que uma conta de máquina; com multiplicação rápida, perto de n³
+operações de bit (estimativa, não medida). É "uma operação" no sentido de uma fórmula, não de tempo constante.
+
+**Precedência.** Triângulo por multiplicação de matrizes é de Itai e Rodeh (1978), segundo o abstract de
+arXiv:2403.01085 `[LIDO — abstract; artigo RETIRADO pelo autor, citado só pela atribuição]`. O artigo de Itai e
+Rodeh, "Finding a Minimum Circuit in a Graph", não foi lido: o PDF do site do autor é imagem escaneada, sem texto
+extraível `[NÃO LIDO — vão de literatura]`. Uma busca (2026-11-01) não achou fonte que use exatamente uma
+multiplicação de inteiros grandes para triângulo; isso NÃO é afirmação de ausência (§2.11: só resultados de busca,
+nenhum corpo lido). Guardar matriz dentro de inteiro é a substituição de Kronecker, técnica clássica `[NÃO LIDO]`.
+
 ## Limites declarados
 
 - Amostras pequenas (4 grafos por família na seção 8; uma semente). Nada sobre n assintótico.

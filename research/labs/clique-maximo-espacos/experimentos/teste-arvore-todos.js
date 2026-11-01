@@ -15,7 +15,8 @@
 // vezes; na última linha (m = 2) não há ligação; com "todas" marcado, o desenho tem um número de aresta por ligação;
 // (6) no 3D, nos formatos cone e soma, a menor distância entre dois nós é impressa e precisa passar de 0,3.
 // atualizado_em 2026-10-31: (5) e (6) acrescentados junto com as abas e o 3D (versão 29 da página); versão 30: sem
-// ligação na última linha, número em toda ligação, formato cone.
+// ligação na última linha, número em toda ligação, formato cone; versão 33: (7) escolhendo um nó de 3 vértices, ficam
+// apagados (class "longe") todos os nós menos ele, os 3 filhos, os n−3 pais e os 3·(n−3) vizinhos da mesma linha.
 // Uso: node teste-arvore-todos.js cliques-duas-cores.html
 const fs = require("fs");
 const js = fs.readFileSync(process.argv[2], "utf8").split("<script>")[1].split("</script>")[0];
@@ -37,7 +38,7 @@ for (const n of [4, 5, 6, 7, 8]) for (const sem of [1, 2, 3]) casos.push([n, sem
 for (const [n, sem] of casos) {
   const g = sem ? grafo(n, sem * 7919 + n) : { adj: [[...Array(n).keys()].map(v => ((1 << n) - 1) & ~(1 << v)), Array(n).fill(0)], col: [...Array(n)].map(() => Array(n).fill(0)) };
   const svg = { setAttribute() {}, innerHTML: "" }, tit = { textContent: "" };
-  const r = new Function("n", "pop", "sub", "$", "hl", "A", "col", "NAME", `${topo}; ${fonte}; drawTodos(A); return { nosA, viz: vizinhosLinha, p3: posicoes3D("cone"), p3s: posicoes3D("soma"), svg: svg_.innerHTML, tit: tit_.textContent };`.replace("svg_", "$(\"aSvg\")").replace("tit_", "$(\"aTitle\")"))(n, pop, sub, id => (id === "aSvg" ? svg : tit), null, { adj: g.adj }, g.col, ["azul", "vermelho"]);
+  const r = new Function("n", "pop", "sub", "$", "hl", "A", "col", "NAME", `${topo}; ${fonte}; drawTodos(A); const svg1 = svg_.innerHTML, tit1 = tit_.textContent; hl = [...nosA.values()].find(w => w.m === 3) || null; drawTodos(A); return { nosA, viz: vizinhosLinha, p3: posicoes3D("cone"), p3s: posicoes3D("soma"), svg: svg1, tit: tit1, svgSel: $(\"aSvg\").innerHTML };`.replace("svg_", "$(\"aSvg\")").replace("tit_", "$(\"aTitle\")"))(n, pop, sub, id => (id === "aSvg" ? svg : tit), null, { adj: g.adj }, g.col, ["azul", "vermelho"]);
   const nos = [...r.nosA.values()];
   const porLinha = [...Array(n + 1).keys()].filter(m => m >= 2).every(m => nos.filter(w => w.m === m).length === C(n, m));
   const idx = nos.map(w => w.idx).sort((a, b) => a - b), seq = idx.every((v, i) => v === i) && idx.length === 2 ** n - n - 1;
@@ -61,9 +62,10 @@ for (const [n, sem] of casos) {
   const numeros = (r.svg.match(/<g data-e=/g) || []).length;
   const dist = P => { const pts = [...P.values()]; let d = Infinity; for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) d = Math.min(d, Math.hypot(pts[i][0] - pts[j][0], pts[i][1] - pts[j][1], pts[i][2] - pts[j][2])); return d; };
   const dmin = dist(r.p3), dminS = dist(r.p3s);
-  const ok = porLinha && seq && lex && ligas === ligasEsp && primeira === w && vizOk && numeros === ligLinhaEsp && dmin > 0.3 && dminS > 0.3;
+  const longeTem = (r.svgSel.match(/<g class="longe" data-a=/g) || []).length, longeEsp = n >= 4 ? nos.length - (1 + 3 + (n - 3) + 3 * (n - 3)) : 0;
+  const ok = longeTem === longeEsp && porLinha && seq && lex && ligas === ligasEsp && primeira === w && vizOk && numeros === ligLinhaEsp && dmin > 0.3 && dminS > 0.3;
   if (!ok) falhou = true;
-  console.log(`${sem ? `n=${n} semente ${sem}` : `K${n} completo`}`.padEnd(18) + ` | nós=${nos.length} por_linha=${porLinha ? "C(n,m)" : "ERRADO"} índices_0..${2 ** n - n - 2}=${seq ? "sim" : "NÃO"} lex=${lex ? "sim" : "NÃO"} | ligações=${ligas} esperado=${ligasEsp} | primeira linha K${primeira} ω=${w} | mesma_linha=${vizOk ? "ok" : "ERRADO"} números=${numeros} esperado=${ligLinhaEsp} | 3D_dist_min cone=${dmin.toFixed(3)} soma=${dminS.toFixed(3)} | ${ok ? "PASSOU" : "FALHOU"}`);
+  console.log(`${sem ? `n=${n} semente ${sem}` : `K${n} completo`}`.padEnd(18) + ` | nós=${nos.length} por_linha=${porLinha ? "C(n,m)" : "ERRADO"} índices_0..${2 ** n - n - 2}=${seq ? "sim" : "NÃO"} lex=${lex ? "sim" : "NÃO"} | ligações=${ligas} esperado=${ligasEsp} | primeira linha K${primeira} ω=${w} | mesma_linha=${vizOk ? "ok" : "ERRADO"} números=${numeros} esperado=${ligLinhaEsp} | apagados_ao_escolher=${longeTem} esperado=${longeEsp} | 3D_dist_min cone=${dmin.toFixed(3)} soma=${dminS.toFixed(3)} | ${ok ? "PASSOU" : "FALHOU"}`);
 }
 console.log(falhou ? "FALHOU" : "PASSOU");
 process.exit(falhou ? 1 : 0);

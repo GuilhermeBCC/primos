@@ -109,6 +109,9 @@ footer{font-size:.8rem;color:var(--muted);max-width:75ch}
 .tnode.nao.on{opacity:1}
 .fundo{fill:var(--panel);stroke:none} /* disco opaco embaixo do nó: a linha não aparece dentro dele */
 svg{-webkit-user-select:none;user-select:none} /* clicar ou arrastar não seleciona letras e números dos desenhos */
+/* com um nó escolhido, o que não é da seleção fica para trás e apagado; o disco de fundo continua opaco */
+.longe > circle:not(.fundo), .longe > text{opacity:.2}
+.tedge.longe{stroke-opacity:.07} .tlink.longe{stroke-opacity:.1}
 .tlink.f{stroke-opacity:.45;stroke-width:1.4}
 .tlink.f.hi{stroke-opacity:1;stroke-width:3}
 .tlink{fill:none;stroke-width:2.2;stroke-dasharray:4 3}
@@ -562,6 +565,16 @@ function combToIndex(termo, max) {
     }
     return o;
   };
+  // A seleção: o nó escolhido, os filhos (tira um vértice), os pais (põe um vértice) e os vizinhos da mesma linha.
+  // Com um nó escolhido, o resto vai para trás e fica apagado.
+  const pertoDe = T => {
+    const no = nosA.get(T), S = new Set([T]);
+    if (!no) return S;
+    if (no.m > 2) for (const v of no.vs) S.add(T & ~(1 << (v - 1)));
+    for (let b = 1; b <= n; b++) if (!(T >> (b - 1) & 1)) S.add(T | (1 << (b - 1)));
+    for (const l of vizinhosLinha(no)) S.add(l.f.T);
+    return S;
+  };
   function drawTodos(A) {
     const svg = $("aSvg"), [a0, a1] = A.adj;
     nosA = new Map();
@@ -592,16 +605,20 @@ function combToIndex(termo, max) {
       if (primeira < 0 && nosLinha.some(({ vs }) => cor(vs.reduce((a, v) => a | (1 << (v - 1)), 0)) >= 0)) primeira = lin;
       lab += `<text class="tlab v" x="4" y="${y(lin) + 4}">K${sub(m)}</text>`;
     }
+    const perto = foco ? pertoDe(foco) : null;
+    let outLonge = "";
     for (const no of nosA.values()) {
       if (no.m > 2) for (const v of no.vs) {
         const f = nosA.get(no.T & ~(1 << (v - 1))), hi = foco && (no.T === foco || f.T === foco);
         ligas++;
-        e += `<path class="tedge f${hi ? " hi" : ""}" d="M${no.x} ${no.y} L${f.x} ${f.y}"/>`;
+        e += `<path class="tedge f${hi ? " hi" : foco ? " longe" : ""}" d="M${no.x} ${no.y} L${f.x} ${f.y}"/>`;
       }
-      const on = foco === no.T, cheio = no.lin === primeira && no.c >= 0;
+      const on = foco === no.T, cheio = no.lin === primeira && no.c >= 0, longe = perto && !perto.has(no.T);
       if (cheio) cheios++;
       const cls = no.c >= 0 ? `ball b${no.c}${cheio ? " n" : ""}${on ? " hi" : ""}` : `tnode nao${on ? " on" : ""}`;
-      out += `<g data-a="${no.T}" style="cursor:pointer"><circle class="fundo" cx="${no.x}" cy="${no.y}" r="13"/><circle class="${cls}" cx="${no.x}" cy="${no.y}" r="13"><title>{${no.vs.join(",")}} · índice ${no.idx} = ${no.base} + combToIndex ${no.loc} · ${no.c >= 0 ? "clique " + NAME[no.c] : "duas cores, desce"}</title></circle><text class="bt${cheio ? " n" : ""}" x="${no.x}" y="${no.y}">${no.idx}</text></g>`;
+      // os nós de fora da seleção são desenhados antes, então ficam atrás
+      if (longe) outLonge += `<g class="longe" data-a="${no.T}" style="cursor:pointer"><circle class="fundo" cx="${no.x}" cy="${no.y}" r="13"/><circle class="${cls}" cx="${no.x}" cy="${no.y}" r="13"><title>{${no.vs.join(",")}} · índice ${no.idx}</title></circle><text class="bt${cheio ? " n" : ""}" x="${no.x}" y="${no.y}">${no.idx}</text></g>`;
+      else out += `<g data-a="${no.T}" style="cursor:pointer"><circle class="fundo" cx="${no.x}" cy="${no.y}" r="13"/><circle class="${cls}" cx="${no.x}" cy="${no.y}" r="13"><title>{${no.vs.join(",")}} · índice ${no.idx} = ${no.base} + combToIndex ${no.loc} · ${no.c >= 0 ? "clique " + NAME[no.c] : "duas cores, desce"}</title></circle><text class="bt${cheio ? " n" : ""}" x="${no.x}" y="${no.y}">${no.idx}</text></g>`;
     }
     // ligações da mesma linha, em arco por cima da linha; o número no meio é o da aresta que junta os dois no pai
     // todo arco mostra o número da aresta; os do nó escolhido ficam por cima de tudo
@@ -612,12 +629,12 @@ function combToIndex(termo, max) {
       const hi = foco && (foco === no.T || foco === l.f.T);
       if (!todasLinha && !hi) continue;
       const xm = (no.x + l.f.x) / 2, cy = no.y - Math.min(ROW * 0.75, 14 + Math.abs(l.f.x - no.x) * 0.35), ym = (no.y + cy) / 2;
-      arcos += `<path class="tlink c${l.c} f${hi ? " hi" : ""}" d="M${no.x} ${no.y - 13} Q${xm} ${cy} ${l.f.x} ${l.f.y - 13}"><title>${no.idx} e ${l.f.idx} trocam um vértice · juntam-se pela aresta {${l.e.join(",")}} = ${l.id}</title></path>`;
-      const r = `<g data-e="${l.e[0] - 1},${l.e[1] - 1}" style="cursor:pointer"><circle class="tlinkno c${l.c}${hi ? " hi" : ""}" cx="${xm}" cy="${ym - 6}" r="10"><title>aresta {${l.e.join(",")}} · número ${l.id} · junta ${no.idx} e ${l.f.idx} no pai</title></circle><text class="bt" x="${xm}" y="${ym - 6}">${l.id}</text></g>`;
+      arcos += `<path class="tlink c${l.c} f${hi ? " hi" : foco ? " longe" : ""}" d="M${no.x} ${no.y - 13} Q${xm} ${cy} ${l.f.x} ${l.f.y - 13}"><title>${no.idx} e ${l.f.idx} trocam um vértice · juntam-se pela aresta {${l.e.join(",")}} = ${l.id}</title></path>`;
+      const r = `<g${!hi && foco ? ' class="longe"' : ""} data-e="${l.e[0] - 1},${l.e[1] - 1}" style="cursor:pointer"><circle class="tlinkno c${l.c}${hi ? " hi" : ""}" cx="${xm}" cy="${ym - 6}" r="10"><title>aresta {${l.e.join(",")}} · número ${l.id} · junta ${no.idx} e ${l.f.idx} no pai</title></circle><text class="bt" x="${xm}" y="${ym - 6}">${l.id}</text></g>`;
       if (hi) rotulosHi += r; else rotulos += r;
     }
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("width", W); svg.setAttribute("height", H);
-    svg.innerHTML = lab + e + arcos + rotulos + out + rotulosHi;
+    svg.innerHTML = lab + e + arcos + rotulos + outLonge + out + rotulosHi;
     $("aTitle").textContent = `${nosA.size} nós, um por conjunto de 2 a ${n} vértices, sem número repetido · ${ligas} ligações pai–filho · ${nLinha} ligações na mesma linha · descendo do topo, a primeira linha com clique de uma cor só é K${sub(n - primeira)} (${cheios} nó${cheios > 1 ? "s" : ""} cheio${cheios > 1 ? "s" : ""})`;
   }
 
@@ -661,22 +678,23 @@ function combToIndex(termo, max) {
     const SC = Math.min(470 / Math.max(x1 - x0, 1e-6), 470 / Math.max(y1 - y0, 1e-6));
     for (const t of T_) { t.X = 270 + (t.X - (x0 + x1) / 2) * SC; t.Y = 270 + (t.Y - (y0 + y1) / 2) * SC; }
     let linhas = "", rotulos = "", rotulosHi = "", nF = 0, nL = 0;
+    const perto = foco ? pertoDe(foco) : null;
     for (const no of nosA.values()) {
       const a = tela.get(no.T);
       if (no.m > 2) for (const v of no.vs) {
         const fT = no.T & ~(1 << (v - 1)), b = tela.get(fT), hi = foco && (foco === no.T || foco === fT);
         nF++;
-        if (ver3.filhos || hi) linhas += `<path class="tedge f${hi ? " hi" : ""}" d="M${a.X.toFixed(1)} ${a.Y.toFixed(1)} L${b.X.toFixed(1)} ${b.Y.toFixed(1)}"/>`;
+        if (ver3.filhos || hi) linhas += `<path class="tedge f${hi ? " hi" : foco ? " longe" : ""}" d="M${a.X.toFixed(1)} ${a.Y.toFixed(1)} L${b.X.toFixed(1)} ${b.Y.toFixed(1)}"/>`;
       }
       for (const l of vizinhosLinha(no)) {
         if (l.f.T < no.T) continue;
         const b = tela.get(l.f.T), hi = foco && (foco === no.T || foco === l.f.T);
         nL++;
         if (!ver3.linha && !hi) continue;
-        linhas += `<path class="tlink c${l.c} f${hi ? " hi" : ""}" d="M${a.X.toFixed(1)} ${a.Y.toFixed(1)} L${b.X.toFixed(1)} ${b.Y.toFixed(1)}"><title>${no.idx} e ${l.f.idx} · aresta {${l.e.join(",")}} = ${l.id}</title></path>`;
+        linhas += `<path class="tlink c${l.c} f${hi ? " hi" : foco ? " longe" : ""}" d="M${a.X.toFixed(1)} ${a.Y.toFixed(1)} L${b.X.toFixed(1)} ${b.Y.toFixed(1)}"><title>${no.idx} e ${l.f.idx} · aresta {${l.e.join(",")}} = ${l.id}</title></path>`;
         // toda ligação mostra o número da sua aresta; as do nó escolhido ficam por cima de tudo. O número fica a 40% do
         // caminho, e não no meio: no cone, as diagonais de um anel se cruzam no centro e os números se cobririam.
-        const xm = a.X + (b.X - a.X) * 0.4, ym = a.Y + (b.Y - a.Y) * 0.4, r = `<g data-e="${l.e[0] - 1},${l.e[1] - 1}" style="cursor:pointer"><circle class="tlinkno c${l.c}${hi ? " hi" : ""}" cx="${xm.toFixed(1)}" cy="${ym.toFixed(1)}" r="10"><title>aresta {${l.e.join(",")}} · número ${l.id} · junta ${no.idx} e ${l.f.idx}</title></circle><text class="bt" x="${xm.toFixed(1)}" y="${ym.toFixed(1)}">${l.id}</text></g>`;
+        const xm = a.X + (b.X - a.X) * 0.4, ym = a.Y + (b.Y - a.Y) * 0.4, r = `<g${!hi && foco ? ' class="longe"' : ""} data-e="${l.e[0] - 1},${l.e[1] - 1}" style="cursor:pointer"><circle class="tlinkno c${l.c}${hi ? " hi" : ""}" cx="${xm.toFixed(1)}" cy="${ym.toFixed(1)}" r="10"><title>aresta {${l.e.join(",")}} · número ${l.id} · junta ${no.idx} e ${l.f.idx}</title></circle><text class="bt" x="${xm.toFixed(1)}" y="${ym.toFixed(1)}">${l.id}</text></g>`;
         if (hi) rotulosHi += r; else rotulos += r;
       }
     }
@@ -686,13 +704,15 @@ function combToIndex(termo, max) {
       const L = [...nosA.values()].filter(no => no.lin === lin).map(no => tela.get(no.T)), X = Math.max(...L.map(t => t.X)) + 18, Y = L.reduce((s, t) => s + t.Y, 0) / L.length;
       lab += `<text class="tlab v" x="${X.toFixed(1)}" y="${(Y + 4).toFixed(1)}">K${sub(n - lin)}</text>`;
     }
-    const nos = [...nosA.values()].sort((p, q) => tela.get(p.T).z - tela.get(q.T).z);
+    // de trás para a frente; com um nó escolhido, os de fora da seleção vêm todos antes (ficam atrás) e menores
+    const longe = no => perto && !perto.has(no.T);
+    const nos = [...nosA.values()].sort((p, q) => (longe(q) - longe(p)) || tela.get(p.T).z - tela.get(q.T).z);
     let out = "";
     const primeira = Math.min(...nos.filter(no => no.c >= 0).map(no => no.lin));
     for (const no of nos) {
-      const t = tela.get(no.T), on = foco === no.T, cheio = no.lin === primeira && no.c >= 0;
+      const t = tela.get(no.T), on = foco === no.T, cheio = no.lin === primeira && no.c >= 0, r = (12 * t.f * (longe(no) ? 0.75 : 1)).toFixed(1);
       const cls = no.c >= 0 ? `ball b${no.c}${cheio ? " n" : ""}${on ? " hi" : ""}` : `tnode nao${on ? " on" : ""}`;
-      out += `<g data-a="${no.T}" style="cursor:pointer"><circle class="fundo" cx="${t.X.toFixed(1)}" cy="${t.Y.toFixed(1)}" r="${(12 * t.f).toFixed(1)}"/><circle class="${cls}" cx="${t.X.toFixed(1)}" cy="${t.Y.toFixed(1)}" r="${(12 * t.f).toFixed(1)}"><title>{${no.vs.join(",")}} · índice ${no.idx}</title></circle><text class="bt${cheio ? " n" : ""}" x="${t.X.toFixed(1)}" y="${t.Y.toFixed(1)}">${no.idx}</text></g>`;
+      out += `<g${longe(no) ? ' class="longe"' : ""} data-a="${no.T}" style="cursor:pointer"><circle class="fundo" cx="${t.X.toFixed(1)}" cy="${t.Y.toFixed(1)}" r="${r}"/><circle class="${cls}" cx="${t.X.toFixed(1)}" cy="${t.Y.toFixed(1)}" r="${r}"><title>{${no.vs.join(",")}} · índice ${no.idx}</title></circle><text class="bt${cheio ? " n" : ""}" x="${t.X.toFixed(1)}" y="${t.Y.toFixed(1)}">${no.idx}</text></g>`;
     }
     svg.setAttribute("viewBox", "0 0 560 540");
     svg.innerHTML = linhas + rotulos + lab + out + rotulosHi;

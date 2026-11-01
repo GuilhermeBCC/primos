@@ -11,9 +11,11 @@ alvo: research/labs/clique-maximo-espacos/experimentos/cliques-duas-cores.html
 # Página de cliques em duas cores
 
 Ferramenta interativa pedida pelo Guilherme em 2026-10-29. Publicada como artifact privado em
-`https://claude.ai/artifact/UkvVYnKLgSBN9JPzE4CafY`; a cópia desta pasta é a **versão 32**. A 31 só pôs um disco opaco embaixo de cada nó das abas "todos" e 3D,
+`https://claude.ai/artifact/UkvVYnKLgSBN9JPzE4CafY`; a cópia desta pasta é a **versão 33**. A 31 só pôs um disco opaco embaixo de cada nó das abas "todos" e 3D,
 para as linhas ficarem atrás e não aparecerem dentro dos nós. A 32 só impede que o mouse selecione as letras e
-os números dos desenhos.
+os números dos desenhos. A 33 destaca a seleção inteira (pedido do Guilherme): escolhido um nó, ficam acesos
+ele, os filhos, os pais e os vizinhos da mesma linha, com as ligações entre eles; o resto vai para trás e fica
+apagado (no 3D, também menor).
 
 ## O que a página tem
 
@@ -67,7 +69,7 @@ divisórias das cópias até chegar na aresta.
 ## Cópia e testes
 
 Bytes idênticos à cópia do scratchpad da sessão (sha256
-`6c01fcd14b00d1c583d349a7e18ce64bc5bebe133e687084f965cbfdc2579577`, conferido por `sha256sum` nos dois
+`b66fdb78f3fa041069eaafad3d0f9d3da09ff6d3b63ebf46a5715eb55d6945a0`, conferido por `sha256sum` nos dois
 arquivos em 2026-10-31). Testes, nesta pasta:
 
 - `node teste-otimizar.js cliques-duas-cores.html`: a busca tabu contra força bruta, n = 5 a 16.
@@ -81,8 +83,9 @@ arquivos em 2026-10-31). Testes, nesta pasta:
   max(ω azul, ω vermelho) da força bruta. Desde a versão 29 confere também as ligações da mesma linha
   (m·(n−m) por nó; aresta = par trocado; na linha K_m cada aresta aparece C(n−2, m−1) vezes) e a menor
   distância 3D entre dois nós (maior que 0,3). Desde a versão 30: nenhuma ligação na última linha, um
-  número de aresta por ligação desenhada, e a distância 3D nos dois formatos. Saída em 2026-10-31: `PASSOU`
-  nos 17 grafos.
+  número de aresta por ligação desenhada, e a distância 3D nos dois formatos. Desde a versão 33: escolhido um
+  nó de 3 vértices, ficam apagados todos menos ele, os 3 filhos, os n−3 pais e os 3·(n−3) vizinhos. Saída em
+  2026-10-31: `PASSOU` nos 17 grafos.
 - `node posicoes-3d.js`: regenera a tabela U3 do 3D; a última linha da saída é igual à tabela da página
   (conferido em 2026-10-31).
 

@@ -4,7 +4,7 @@ tipo_documento: estudo.relatorio
 estado_documental: rascunho
 autoria: Guilherme Farias Lima
 criado_em: 2026-10-29
-atualizado_em: 2026-10-29
+atualizado_em: 2026-11-01
 tipo_enunciado: resultado_computacional
 estado_epistemico: em_teste
 rigor: R1
@@ -193,6 +193,50 @@ para `ω=16`; o quarto fechou em `17`).
 - **H3 (não é hipótese de complexidade).** A escada vai de polinomial (nível fixo, custo ~`n^(L+1)`
   por rodada — estimativa, não medida) a força bruta (nível `k-1`); ela não contorna a
   NP-completude, só mede onde cada família fecha.
+
+## 10. Padrões que poupam conferência de aresta (acréscimo de 2026-11-01)
+
+Pedido do Guilherme: buscar padrões gerais que diminuam a conferência de arestas na busca do clique máximo.
+"Conferência" = uma consulta "u e v são vizinhos?". Script: `node busca-padroes-conferencia.js` (nesta pasta,
+`experimentos/`); números abaixo copiados da saída de 2026-11-01, que terminou em `PASSOU`.
+
+**Busca de padrões** (30000 grafos, n = 8 a 12, p = 0,3 a 0,9; força bruta dá todos os cliques máximos). Os
+nomes P1–P7 são desta seção; não confundir com as regras R1–R7 da seção 6.
+
+| padrão | aplicou | falhou | prova curta |
+|---|---|---|---|
+| P1 vizinho de todos está em todo clique máximo | 32058 | 0 | se K não tem u, K+u é clique maior |
+| P2 falta só a aresta {u,w}: algum clique máximo tem u | 42173 | 0 | K sem u tem w; K−w+u serve |
+| P3 dominado (u,w sem aresta, N(u) ⊆ N(w)): algum clique máximo evita u | 94815 | 0 | K−u+w serve |
+| P4 amarrado (u~w, N(u)−w ⊆ N(w)): clique máximo com u tem w | 162348 | 0 | senão K+w é maior |
+| P5 controle: maior grau está em algum clique máximo | 30000 | 736 | refutado |
+| P6 controle: mais triângulos está em algum clique máximo | 30000 | 173 | refutado |
+| P7 controle: menor grau fica fora de todo clique máximo | 30000 | 7342 | refutado |
+
+P1–P4 têm prova de poucas linhas (acima); a amostra só confere que o código as implementa certo. Os controles
+mostram que o teste pega regra falsa.
+
+**Economia** (média de 3 sementes; Moon–Moser, 1 grafo). C = sem v / com v com corte por contagem; D = C com corte
+por cores; "+red" = antes da busca, núcleo (grau + fixos < clique guloso L sai), P1 (entra fixo) e P3 (sai), com
+as conferências da redução somadas.
+
+| família | C conf. | C+red conf. | D conf. | D+red conf. |
+|---|---|---|---|---|
+| G(30,0.3) | 761 | 6981 | 1950 | 8146 |
+| G(30,0.5) | 1977 | 5810 | 3793 | 7519 |
+| G(30,0.7) | 6500 | 11544 | 4959 | 9667 |
+| G(30,0.9) | 41629 | 4042 | 8195 | 4445 |
+| G(30,0.5) + K12 plantado | 1556 | 7640 | 866 | 6994 |
+| Moon–Moser n=27 | 332235 | 1176 | 1098 | 1176 |
+| G(20,0.95) | 2133 | 541 | 1369 | 541 |
+
+Leitura: a redução vale em grafo **denso** e no Moon–Moser (nesse, P3 apaga dois vértices de cada trio e P1 fecha
+o resto, com 1 nó de busca), e **piora** em grafo esparso ou médio, porque conferir dominância uma aresta por vez
+custa mais que a busca que ela evita. Com bits (uma operação confere N(u) ⊆ N(w) inteiro) o custo da redução seria
+outro; não medido. Amostra pequena, n ≤ 30.
+
+Precedência: de memória, núcleo por grau e dominância são regras conhecidas de busca de clique e de redução de
+cobertura de vértices (no complemento) `[NÃO LIDO]` — não reivindicar como novas.
 
 ## Limites declarados
 

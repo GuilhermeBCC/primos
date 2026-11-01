@@ -532,6 +532,33 @@ Com L = 28 (`node experimentos/dobra-local.js 28 10000`) o tempo quase não muda
 **Precedência.** Dividir pelo último vértice com limite por subproblema é a estrutura do algoritmo de Östergård
 (Cliquer) e da "Russian doll search" `[NÃO LIDO — atribuição de memória]`.
 
+## 18. Dobra local com bits: a perda era da ideia ou da implementação? (acréscimo de 2026-11-01)
+
+**O que mudou em relação à §17.** Os vértices são renumerados uma vez pela ordem de degenerescência, então "vem
+antes" vira "índice menor" e N⁻(k) ∩ C sai de um AND por palavra, em vez de reordenar cada subproblema (O(m²)). A
+coloração do corte passa a ser feita em bitsets e para assim que as cores bastam para não pular. A folha é a mesma.
+
+`node experimentos/dobra-local-bits.js 20 30000` (PASSOU; = força bruta em 600 grafos de 8 a 14 vértices, = ramificação
+em 60 grafos de 40 e 30 de 70 vértices; mesmos grafos, mesmas sementes de dobra-local.js):
+
+| grafo | dobra local ms (§17) | dobra local com bits ms | ramificação ms | razão (bits ÷ ramificação) |
+|---|---|---|---|---|
+| G(100, 0.7) | 55.3 | 9.9 | 6.3 | 1.59 |
+| G(100, 0.9) | 1022.0 | 74.4 | 54.7 | 1.36 |
+| G(200, 0.5) | 146.3 | 23.8 | 12.3 | 1.94 |
+| G(200, 0.7) | 5848.9 | 871.5 | 562.1 | 1.55 |
+| G(200, 0.9) | estourou | estourou | estourou | - |
+
+**Leitura.**
+- A maior parte da perda da §17 era implementação: com bits, a dobra local ficou de 5 a 14 vezes mais rápida nos
+  quatro casos da tabela.
+- Ela ainda perde para a ramificação, agora por um fator entre 1.31 e 1.94 nos grafos de 100 e 200 vértices com
+  densidade 0.5 ou mais (e empata em G(100, 0.1), razão 0.99).
+- Nos grafos de 50 vértices as razões são maiores (2.46 a 17.28), mas os tempos ficam em 0.2 ms ou menos, perto da
+  resolução do relógio.
+- O resto da diferença vem de a dobra fazer mais divisões com limite mais fraco: a ramificação recolore em cada nó,
+  e a dobra usa uma ordem global fixa `[juizo]`.
+
 ## Limites declarados
 
 - Amostras pequenas (4 grafos por família na seção 8; uma semente). Nada sobre n assintótico.

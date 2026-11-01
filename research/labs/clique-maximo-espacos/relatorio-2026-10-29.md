@@ -419,6 +419,46 @@ A ramificação mediu 0.0 ms (abaixo da resolução impressa) em todos os casos.
 
 **Limites.** Uma semente por família, uma rodada por método, tempo de relógio em JavaScript. Nada sobre n grande.
 
+## 15. Peneira sem repetição: construir em vez de apagar (acréscimo de 2026-11-01)
+
+**Pedido do Guilherme.** Melhorar a peneira da §13 diminuindo ou zerando as repetições. Na peneira antiga, um
+subconjunto com várias arestas ausentes é apagado uma vez por aresta ausente.
+
+**Peneira por dobra.** O vetor de bits é construído um vértice por vez, em vez de começar cheio e ser apagado:
+B_0 = {vazio}; ao chegar o vértice k, B_{k+1} = B_k ∪ { T ∪ {k} : T em B_k e T ⊆ N(k) }.
+Prova curta: T ∪ {k} é clique ⟺ T é clique e todos os vértices de T são vizinhos de k. Cada palavra de 32 bits é
+escrita no máximo uma vez (o destino w + 2^(k−5) é único para cada par k, w), e só se leem as palavras cujo número
+é subconjunto dos vizinhos anteriores de k. Repetição zero, e o trabalho deixa de ser (arestas ausentes) × 2^(n−2).
+Com a ordem por degenerescência (tirar sempre o vértice de menor grau), cada vértice tende a ter poucos vizinhos
+anteriores.
+
+`node experimentos/peneira-sem-repeticao.js` (PASSOU; a dobra dá o vetor de cliques exato nos 1024 grafos de 5
+vértices, e todos os métodos dão o clique máximo da força bruta em 900 grafos de 8, 10 e 12 vértices):
+
+| grafo | repetição na antiga | ops antiga | ms antiga | ops dobra | ops dobra + degenerescência | ms dobra + degen. | nós ramificação |
+|---|---|---|---|---|---|---|---|
+| G(27, 0.5) | 41.75 | 251658240 | 244.5 | 7838 | 1824 | 0.2 | 18 |
+| G(30, 0.3) | 73.75 | 3321888768 | 3624.6 | 1466 | 544 | 1.0 | 13 |
+| G(30, 0.5) | 52.50 | 2390753280 | 3176.1 | 156593 | 5370 | 1.6 | 32 |
+| G(30, 0.9) | 9.27 | 461373440 | 711.7 | 7544416 | 3554308 | 11.9 | 25 |
+| Moon–Moser 30 | 7.51 | 402653184 | 479.0 | 14380476 | 8651268 | 24.6 | 11 |
+
+"Repetição" = bits apagados ÷ bits distintos apagados na peneira antiga.
+
+**Leitura.**
+- A dobra derruba o trabalho da peneira por ordens de grandeza em todos os casos medidos; a maior queda é no grafo
+  ralo, onde a antiga mais repetia.
+- A degenerescência diminuiu as operações em todos os casos menos G(27, 0.9) (480260 contra 338404 na ordem natural).
+- O trabalho da dobra é proporcional ao número de cliques (cada palavra escrita guarda pelo menos um), então ela vira
+  uma listagem de todos os cliques em lotes de 32. A ramificação continua visitando menos nós, porque poda pelo
+  limite de cores e não lista os cliques pequenos.
+- O vetor ainda ocupa 2^n bits de memória (n ≤ 30 neste script), mas só uma parte pequena é tocada.
+
+**Precedência.** Construir os cliques vértice por vértice, com T ∪ {k} quando T ⊆ N(k), é a programação dinâmica
+sobre subconjuntos; listar todos os cliques na ordem por degenerescência aparece na literatura de listagem de
+cliques (Chiba–Nishizeki; Eppstein–Löffler–Strash) `[NÃO LIDO — atribuição de memória, nenhum texto aberto]`.
+A forma em palavras de 32 bits com o vetor de 2^n bits não foi procurada.
+
 ## Limites declarados
 
 - Amostras pequenas (4 grafos por família na seção 8; uma semente). Nada sobre n assintótico.

@@ -11,7 +11,9 @@ alvo: research/labs/clique-maximo-espacos/experimentos/cliques-duas-cores.html
 # Página de cliques em duas cores
 
 Ferramenta interativa pedida pelo Guilherme em 2026-10-29. Publicada como artifact privado em
-`https://claude.ai/artifact/UkvVYnKLgSBN9JPzE4CafY`; a cópia desta pasta é a **versão 35**. A 35 põe no 3D uma caixa por camada (K_n … K₂, pedido do
+`https://claude.ai/artifact/UkvVYnKLgSBN9JPzE4CafY`; a cópia desta pasta é a **versão 36**. A 36 mostra no grafo completo o número de cada aresta (combToIndex, o
+mesmo das árvores), com a caixa "número das arestas" para esconder; conferido no navegador com o K₄: 6 números,
+{1,2} = 0 … {3,4} = 5, e os dois diâmetros sem sobrepor. A 35 põe no 3D uma caixa por camada (K_n … K₂, pedido do
 Guilherme): caixa desligada apaga os nós daquela camada e todas as ligações que tocam neles, mesmo os da seleção, e
 a escala passa a caber só nas camadas ligadas. A 34 só põe a aba "Todos os cliques em 3D" em primeiro lugar, aberta ao
 carregar. A 31 só pôs um disco opaco embaixo de cada nó das abas "todos" e 3D,
@@ -72,7 +74,7 @@ divisórias das cópias até chegar na aresta.
 ## Cópia e testes
 
 Bytes idênticos à cópia do scratchpad da sessão (sha256
-`f2dac59ee9514e7c43a6c387f9fc58a350f9458bfeac2abd146b0115a2b98868`, conferido por `sha256sum` nos dois
+`6e82e146e429aa800773d809f0dfd001e07e8cdbd74cec42181a9a58084bb5f5`, conferido por `sha256sum` nos dois
 arquivos em 2026-10-31). Testes, nesta pasta:
 
 - `node teste-otimizar.js cliques-duas-cores.html`: a busca tabu contra força bruta, n = 5 a 16.

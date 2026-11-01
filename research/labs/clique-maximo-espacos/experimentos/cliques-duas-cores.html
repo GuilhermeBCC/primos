@@ -162,7 +162,7 @@ svg{-webkit-user-select:none;user-select:none} /* clicar ou arrastar não seleci
       <svg id="mSvg" viewBox="0 0 400 400" role="img" aria-label="Grafo com arestas azuis e vermelhas"></svg>
       <div class="info" id="info"></div>
       <div class="row">
-        <p class="hint">Clique numa aresta para escolher. <kbd>T</kbd> troca a cor, <kbd>Esc</kbd> limpa.</p>
+        <p class="hint">Clique numa aresta para escolher. <kbd>T</kbd> troca a cor, <kbd>Esc</kbd> limpa. <label for="mNum"><input id="mNum" type="checkbox" checked> número das arestas</label></p>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <button id="limpar" disabled>Limpar</button>
           <button id="trocar" class="primary" disabled>Trocar cor</button>
@@ -361,6 +361,7 @@ function combToIndex(termo, max) {
   const vtx = (i, cls = "") => { const [x, y] = pos(i); return `<g class="v ${cls}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="13"/><text x="${x.toFixed(1)}" y="${y.toFixed(1)}">${i + 1}</text></g>`; };
   const ring = (i, c) => { const [x, y] = pos(i); return `<circle class="ring${c}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="19"/>`; };
   const isSel = (i, j) => sel && ((sel[0] === i && sel[1] === j) || (sel[0] === j && sel[1] === i));
+  let numArestas = true;
 
   function drawMain(A) {
     let s = "";
@@ -379,6 +380,13 @@ function combToIndex(termo, max) {
       if (vs.length >= 3) s = `<polygon class="poly${col[vs[0]][vs[1]]}" points="${vs.map(i => pos(i).map(z => z.toFixed(1)).join(",")).join(" ")}"/>` + s;
       for (let a = 0; a < vs.length; a++) for (let b = a + 1; b < vs.length; b++) s += ln(vs[a], vs[b], "halo") + ln(vs[a], vs[b], `e sel c${col[vs[a]][vs[b]]}`);
       for (let v = 0; v < n; v++) if (hl.R >> v & 1) s += ring(v, "S");
+    }
+    // número de cada aresta (combToIndex, o mesmo das árvores), no meio dela; os diâmetros (n par) cruzam todos no
+    // centro, então o número deles fica a 30% do caminho, saindo do vértice menor
+    if (numArestas) for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
+      const t = 2 * (j - i) === n ? 0.3 : 0.5, [x1, y1] = pos(i), [x2, y2] = pos(j), xm = (x1 + (x2 - x1) * t).toFixed(1), ym = (y1 + (y2 - y1) * t).toFixed(1);
+      const on = isSel(i, j), fora = hl && !sel && !((hl.S | hl.R) >> i & 1 && (hl.S | hl.R) >> j & 1), id = combToIndex([i + 1, j + 1], n);
+      s += `<g data-e="${i},${j}" style="cursor:pointer"${fora ? ' class="longe"' : ""}><circle class="tlinkno c${col[i][j]}${on ? " hi" : ""}" cx="${xm}" cy="${ym}" r="9"><title>aresta {${i + 1},${j + 1}} · número ${id}</title></circle><text class="bt" x="${xm}" y="${ym}">${id}</text></g>`;
     }
     for (let i = 0; i < n; i++) s += vtx(i, (sel && sel.includes(i)) || (!sel && mHl() >> i & 1) ? "end" : "");
     $("mSvg").innerHTML = s;
@@ -752,6 +760,7 @@ function combToIndex(termo, max) {
     render();
   }
 
+  $("mNum").addEventListener("change", e => { numArestas = e.target.checked; render(); });
   $("mSvg").addEventListener("click", e => {
     const t = e.target.closest("[data-e]");
     if (!t || running) return;

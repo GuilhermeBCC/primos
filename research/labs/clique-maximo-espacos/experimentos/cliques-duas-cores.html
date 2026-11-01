@@ -216,7 +216,10 @@ svg{-webkit-user-select:none;user-select:none} /* clicar ou arrastar não seleci
       <button id="eReset" type="button">Voltar ao ângulo inicial</button>
     </div>
     <div class="controls" id="eCamadas"></div>
-    <div class="balls"><svg id="eSvg" role="img" aria-label="Todos os cliques em 3D" style="width:100%;max-width:680px;height:auto;touch-action:none;cursor:grab"></svg></div>
+    <svg id="eSvg" role="img" aria-label="Todos os cliques em 3D" style="width:100%;height:auto;touch-action:none;cursor:grab"></svg>
+    <h3 class="sub" style="margin-top:8px">Arestas que cada camada toca</h3>
+    <p class="hint">Um clique de k vértices toca as arestas de dentro dele e as que ligam ele ao resto. As outras arestas formam o clique que sobra, com os n − k vértices de fora. Contagem feita aresta por aresta, com o primeiro nó da camada (no grafo completo, qualquer nó da camada dá o mesmo).</p>
+    <div class="tbl"><table id="eToca"></table></div>
   </div>
   </section>
 
@@ -462,6 +465,8 @@ function combToIndex(termo, max) {
       }
       if (filhos.length) txt += ` Filhos (tira um vértice qualquer): ${filhos.map(f => `${L(f.vs)} = ${f.idx}`).join(" · ")}.`;
       const viz = vizinhosLinha(hl);
+      const to = arestasTocadas(hl.T), fora = [...Array(n).keys()].map(v => v + 1).filter(v => !hl.vs.includes(v));
+      txt += ` Toca <b>${to.toca}</b> das ${to.total} arestas: ${to.dentro} dentro e ${to.fora} ligando para fora; ${fora.length >= 2 ? `sobra o clique ${L(fora)}, com ${to.sobra} aresta${to.sobra > 1 ? "s" : ""}` : fora.length === 1 ? `sobra só o vértice ${fora[0]}, sem aresta` : "não sobra nada"}.`;
       if (viz.length) txt += ` Na mesma linha (troca um vértice; os dois se juntam no pai pela aresta entre os vértices trocados): ${viz.map(l => `${l.f.idx} por ${L(l.e)} = ${l.id}`).join(" · ")}.`;
       info.innerHTML = txt;
       return;
@@ -684,12 +689,33 @@ function combToIndex(termo, max) {
     for (let m = n; m >= 2; m--) h += ` <label for="eK${m}"><input id="eK${m}" type="checkbox" data-m="${m}"${esconde3.has(m) ? "" : " checked"}> K${sub(m)}</label>`;
     $("eCamadas").innerHTML = h;
   }
+  // Arestas que um clique S toca: as de dentro (as duas pontas em S) e as que ligam S ao resto (uma ponta em S).
+  // Contadas aresta por aresta; o que não é tocado são as arestas do clique dos vértices de fora.
+  function arestasTocadas(T) {
+    let dentro = 0, fora = 0, sobra = 0;
+    for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
+      const k = (T >> i & 1) + (T >> j & 1);
+      if (k === 2) dentro++; else if (k === 1) fora++; else sobra++;
+    }
+    return { dentro, fora, toca: dentro + fora, sobra, total: dentro + fora + sobra };
+  }
+  function tabelaToca() {
+    let h = "<tr><th>camada</th><th>dentro</th><th>ligando para fora</th><th>toca</th><th>de</th><th>sobra</th></tr>";
+    for (let m = n; m >= 2; m--) {
+      const a = arestasTocadas((1 << m) - 1);
+      h += `<tr><td>K${sub(m)}</td><td>${a.dentro}</td><td>${a.fora}</td><td><b>${a.toca}</b></td><td>${a.total}</td><td>${n - m >= 2 ? `K${sub(n - m)}, ${a.sobra} aresta${a.sobra > 1 ? "s" : ""}` : n - m === 1 ? "1 vértice, 0 arestas" : "nada"}</td></tr>`;
+    }
+    $("eToca").innerHTML = h;
+  }
   function draw3D() {
     const svg = $("eSvg");
     caixasCamadas();
+    tabelaToca();
+    // o quadro tem a proporção da largura disponível (altura até 80% da janela), para o desenho ocupar a largura toda
+    const larg = svg.clientWidth || 560, alt = Math.min(larg * 0.75, (typeof innerHeight === "number" ? innerHeight : 720) * 0.8), VW = Math.max(560, 540 * larg / alt);
     if (!nosA.size) { svg.setAttribute("viewBox", "0 0 10 10"); svg.innerHTML = ""; $("eTitle").textContent = `desenhada só até K${sub(TODOS_MAX)}`; return; }
     const vis = no => !esconde3.has(no.m);
-    if (![...nosA.values()].some(vis)) { svg.setAttribute("viewBox", "0 0 560 540"); svg.innerHTML = ""; $("eTitle").textContent = "todas as camadas estão desligadas"; return; }
+    if (![...nosA.values()].some(vis)) { svg.setAttribute("viewBox", `0 0 ${VW.toFixed(0)} 540`); svg.innerHTML = ""; $("eTitle").textContent = "todas as camadas estão desligadas"; return; }
     const P = posicoes3D(), R = Math.max(...[...P.values()].map(p => Math.hypot(...p))), D = R * 4, foco = hl ? (hl.tipo === "todos" ? hl.T : hl.R) : 0;
     const cy = Math.cos(rot.yaw), sy = Math.sin(rot.yaw), cp = Math.cos(rot.pitch), sp = Math.sin(rot.pitch);
     const tela = new Map();
@@ -697,11 +723,11 @@ function combToIndex(termo, max) {
       const x1 = x * cy + z * sy, z1 = -x * sy + z * cy, y2 = y * cp - z1 * sp, z2 = y * sp + z1 * cp, f = D / (D - z2);
       tela.set(T, { X: x1 * f, Y: y2 * f, z: z2, f });
     }
-    // a escala acompanha o desenho girado (só as camadas ligadas), para ele ocupar o quadro (480 × 470, com margem
-    // para os rótulos)
+    // a escala acompanha o desenho girado (só as camadas ligadas), para ele ocupar o quadro (VW − 90 × 470, com
+    // margem para os rótulos)
     const T_ = [...nosA.values()].filter(vis).map(no => tela.get(no.T)), x0 = Math.min(...T_.map(t => t.X)), x1 = Math.max(...T_.map(t => t.X)), y0 = Math.min(...T_.map(t => t.Y)), y1 = Math.max(...T_.map(t => t.Y));
-    const SC = Math.min(470 / Math.max(x1 - x0, 1e-6), 470 / Math.max(y1 - y0, 1e-6));
-    for (const t of tela.values()) { t.X = 270 + (t.X - (x0 + x1) / 2) * SC; t.Y = 270 + (t.Y - (y0 + y1) / 2) * SC; }
+    const SC = Math.min((VW - 90) / Math.max(x1 - x0, 1e-6), 470 / Math.max(y1 - y0, 1e-6));
+    for (const t of tela.values()) { t.X = VW / 2 - 10 + (t.X - (x0 + x1) / 2) * SC; t.Y = 270 + (t.Y - (y0 + y1) / 2) * SC; }
     let linhas = "", rotulos = "", rotulosHi = "", nF = 0, nL = 0;
     const perto = foco ? pertoDe(foco) : null;
     for (const no of nosA.values()) {
@@ -741,7 +767,7 @@ function combToIndex(termo, max) {
       const cls = no.c >= 0 ? `ball b${no.c}${cheio ? " n" : ""}${on ? " hi" : ""}` : `tnode nao${on ? " on" : ""}`;
       out += `<g${longe(no) ? ' class="longe"' : ""} data-a="${no.T}" style="cursor:pointer"><circle class="fundo" cx="${t.X.toFixed(1)}" cy="${t.Y.toFixed(1)}" r="${r}"/><circle class="${cls}" cx="${t.X.toFixed(1)}" cy="${t.Y.toFixed(1)}" r="${r}"><title>{${no.vs.join(",")}} · índice ${no.idx}</title></circle><text class="bt${cheio ? " n" : ""}" x="${t.X.toFixed(1)}" y="${t.Y.toFixed(1)}">${no.idx}</text></g>`;
     }
-    svg.setAttribute("viewBox", "0 0 560 540");
+    svg.setAttribute("viewBox", `0 0 ${VW.toFixed(0)} 540`);
     svg.innerHTML = linhas + rotulos + lab + out + rotulosHi;
     $("eTitle").textContent = `${forma3 === "cone" ? "cone" : "soma das direções"} · ${nos.length} nós em ${n - 1 - [...esconde3].filter(m => m <= n).length} andares à vista · ${nF} ligações pai–filho · ${nL} ligações na mesma linha, cada uma com o número da sua aresta`;
   }
@@ -780,13 +806,18 @@ function combToIndex(termo, max) {
     render();
   });
   // clique num nó ([data-a]) ou num número de aresta ([data-e]) da árvore de todos os cliques ou do 3D
+  // escolher reescreve o texto de cima e ele muda de altura; o desenho clicado fica parado na tela
   function escolher(alvo) {
     if (!alvo || running) return;
-    if (alvo.dataset.e) { const [i, j] = alvo.dataset.e.split(",").map(Number); sel = isSel(i, j) ? null : [i, j]; hl = null; msg = ""; render(); return; }
+    const caixa = alvo.closest("svg"), y0 = caixa.getBoundingClientRect().top;
+    if (alvo.dataset.e) { const [i, j] = alvo.dataset.e.split(",").map(Number); sel = isSel(i, j) ? null : [i, j]; hl = null; msg = ""; render(); scrollBy(0, caixa.getBoundingClientRect().top - y0); return; }
     const no = nosA.get(+alvo.dataset.a);
     hl = hl && hl.tipo === "todos" && hl.T === no.T ? null : no; sel = null; msg = "";
-    render();
+    render(); scrollBy(0, caixa.getBoundingClientRect().top - y0);
   }
+  // a largura do 3D muda ao abrir a aba ou mudar a janela; aí o quadro é refeito
+  let largura3 = 0;
+  if (typeof ResizeObserver === "function") new ResizeObserver(() => { const w = $("eSvg").clientWidth; if (w && w !== largura3) { largura3 = w; draw3D(); } }).observe($("eSvg"));
   $("aSvg").addEventListener("click", e => escolher(e.target.closest("[data-e],[data-a]")));
   $("aTodas").addEventListener("change", e => { todasLinha = e.target.checked; render(); });
   $("eFilhos").addEventListener("change", e => { ver3.filhos = e.target.checked; draw3D(); });

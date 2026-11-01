@@ -12,7 +12,7 @@ atualizado_em: 2026-10-31
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 965.
+Total: 967.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -115,6 +115,8 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-965 | `pesquisa` | aberta | — | RC-T-280 | 2026-10-31 | [[research/oportunidades/OP-965-evento-de-saida-de-bloqueada-sem-campo-estruturado-de-causa-]] |
 | OP-966 | `defeito` | aberta | — | RC-T-281 achado 1; T-281 propostas.md | 2026-10-31 | [[research/oportunidades/OP-966-teste-do-indice-de-pareceres-nao-prende-a-janela-racy-varian]] |
 | OP-967 | `pesquisa` | aberta | — | T-282 | 2026-10-31 | [[research/oportunidades/OP-967-ler-o-corpo-de-ipz01-teoremas-3-a-5-para-o-circuito-s-s-e-a-]] |
+| OP-968 | `defeito` | aberta | — | T-282 | 2026-10-31 | [[research/oportunidades/OP-968-t-282-devolvida-motivo-do-evento-000009-e-x-por-erro-do-inte]] |
+| OP-969 | `registro` | aberta | — | T-282 | 2026-10-31 | [[research/oportunidades/OP-969-proof-paperindex-lean-de-anthropics-formal-math-nao-foi-copi]] |
 
 ## Aceitas
 

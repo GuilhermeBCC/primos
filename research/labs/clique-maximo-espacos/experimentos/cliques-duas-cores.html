@@ -189,11 +189,11 @@ svg{-webkit-user-select:none;user-select:none} /* clicar ou arrastar não seleci
 
   <section class="card" aria-label="Árvores dos cliques">
     <nav class="tabs" role="tablist" aria-label="Árvores dos cliques">
-      <button id="sub-janelas" role="tab" aria-selected="true" aria-controls="p-janelas">Árvore binária dos cliques</button>
+      <button id="sub-espaco" role="tab" aria-selected="true" aria-controls="p-espaco">Todos os cliques em 3D</button>
+      <button id="sub-janelas" role="tab" aria-selected="false" aria-controls="p-janelas">Árvore binária dos cliques</button>
       <button id="sub-todos" role="tab" aria-selected="false" aria-controls="p-todos">Árvore de todos os cliques</button>
-      <button id="sub-espaco" role="tab" aria-selected="false" aria-controls="p-espaco">Todos os cliques em 3D</button>
     </nav>
-  <div id="p-janelas" role="tabpanel" aria-labelledby="sub-janelas">
+  <div id="p-janelas" role="tabpanel" aria-labelledby="sub-janelas" hidden>
     <h2>Árvore binária dos cliques <small id="tTitle"></small></h2>
     <p class="hint">A primeira linha é o grafo inteiro. Cada nó é uma fileira de vértices seguidos e vira dois: à esquerda tira o último vértice (tracejado), à direita tira o primeiro (cheio). No K₅: {1,2,3,4} e {2,3,4,5}; depois {1,2,3}, {2,3,4} e {3,4,5}. A mesma fileira chega por mais de um caminho, então ela é desenhada uma vez só e recebe as setas dos dois pais; o "×2", "×3"… diz quantas vezes ela aparecia na árvore aberta. Para na aresta. O número no nó é único na árvore toda: as arestas vêm primeiro, com o combToIndex (0 a C(n,2)−1), depois os triângulos continuam a contagem, e assim por diante; clique no nó para ver a linha andando para a direita e a soma dos filhos. Se não couber na tela, role para o lado.</p>
     <div class="balls"><svg id="tSvg" role="img" aria-label="Árvore binária dos cliques de uma cor só"></svg></div>
@@ -206,7 +206,7 @@ svg{-webkit-user-select:none;user-select:none} /* clicar ou arrastar não seleci
     <div class="balls"><svg id="aSvg" role="img" aria-label="Árvore de todos os cliques"></svg></div>
   </div>
 
-  <div id="p-espaco" role="tabpanel" aria-labelledby="sub-espaco" hidden>
+  <div id="p-espaco" role="tabpanel" aria-labelledby="sub-espaco">
     <h2>Todos os cliques em 3D <small id="eTitle"></small></h2>
     <p class="hint">Os mesmos nós da árvore de todos os cliques, com cada linha num andar. Arraste para girar. No formato cone, o grafo inteiro fica na ponta e cada linha é um anel mais largo que o de cima, com os nós na ordem do índice. No formato soma, cada vértice do grafo é uma direção e o nó fica na soma das direções dos seus vértices. As ligações da mesma linha (tracejadas) existem da linha dos triângulos para cima, e cada uma mostra o número da sua aresta: no K₄, os quatro triângulos se ligam dois a dois, e as 6 ligações usam as 6 arestas, uma vez cada. Na última linha não há ligação. Clique num nó para escolher.</p>
     <div class="controls">
@@ -935,7 +935,7 @@ function combToIndex(termo, max) {
   tabs.forEach(([b, p]) => $(b).addEventListener("click", () => abrir(p)));
   if (location.hash === "#dobra") abrir("dobra");
   // abas das árvores, com #janelas, #todos e #espaco no link
-  const subs = [["sub-janelas", "p-janelas", "janelas"], ["sub-todos", "p-todos", "todos"], ["sub-espaco", "p-espaco", "espaco"]];
+  const subs = [["sub-espaco", "p-espaco", "espaco"], ["sub-janelas", "p-janelas", "janelas"], ["sub-todos", "p-todos", "todos"]];
   function abrirSub(qual) {
     subs.forEach(([b, p, h]) => { $(b).setAttribute("aria-selected", h === qual); $(p).hidden = h !== qual; });
     try { history.replaceState(null, "", "#" + qual); } catch (e) {}

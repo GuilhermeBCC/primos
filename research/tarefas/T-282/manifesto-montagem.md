@@ -24,6 +24,8 @@ EXIGENCIAS DO PLANEJADOR (planejador-OP962-964-s1, 2026-10-31; acrescentadas a m
 
 Use somente o bundle. Nao leia o repositorio nem escreva fora da outbox. Se faltar contexto, registre a lacuna sem pesquisar por conta propria.
 
+Nota do ator (cientifico-T282-s1, etapa 0, 2026-10-31): o corpo do paper foi lido em tmpdir durante a etapa 0 para decidir o que congelar (leitura, nao medicao); as conclusoes da etapa 1 serao escritas contra o texto extraido congelado em fontes-externas/paper-extraido.md. Criterio de aceitacao: medir, nao concordar. Afirmacao de ausencia sobre o paper ou o README exige motor com versao, denominador (paginas, arquivos, ilegiveis) e controle positivo (busca-literal.js; grep com -i e -F juntos proibido). Subexponencial nao e polinomial; nao afirmar independencia entre as fontes OpenAI e Anthropic; nao compilar o Lean; nao editar OBJETIVOS.md (proposta de nota em outbox/propostas.md).
+
 ## Arquivos
 
 | entidade | caminho | sha256 | finalidade | origem_estado |
@@ -66,11 +68,28 @@ Use somente o bundle. Nao leia o repositorio nem escreva fora da outbox. Se falt
 | research.protocolo.historico-arquivo.v1 | research/governanca/protocolos/historico-de-arquivo.md | 65b6f57bf3f2d0f844fa7b3b23151eba3447c6c43cea01ee3760b798c7ccf0c8 | Wikilink normativo de research/schemas/historico.schema.md |  |
 | research.protocolo.oportunidades.v1 | research/governanca/protocolos/oportunidades.md | 7ec6767b47386bef7e17a34b58fce39b7b18407553b95c96edd8bf698f127b0d | Wikilink normativo de research/governanca/protocolos/melhoria-continua.md |  |
 | research.schemas.oportunidade.v1 | research/schemas/oportunidade.schema.md | 2eb964914fa488abd383572650bd8be9625496d28b8c6ba8d9abc42d78cd2267 | Wikilink normativo de research/governanca/protocolos/oportunidades.md |  |
+| EXT-T282-ANTH-README | fontes-t282/anthropic-formal-math/eth/README.md | 844e0dd78593f728e6a6a1f52b7b3d1e162020c1746ac1f4b3c4e5f2ff7f494e | README da pasta eth/ (commit 16a5ce41304f), copia verbatim |  |
+| EXT-T282-ANTH-MAINRESULTS | fontes-t282/anthropic-formal-math/eth/MainResults.lean | 47f78a9550d95b37d8718dd1ee16ae824da893a5e17c319f737e6d0a5ed24944 | enunciados Lean ETHIsFalse e MainTheorem, copia verbatim |  |
+| EXT-T282-ANTH-LICENSE | fontes-t282/anthropic-formal-math/eth/LICENSE | c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4 | Apache-2.0, copia verbatim |  |
+| EXT-T282-ANTH-NOTICE | fontes-t282/anthropic-formal-math/eth/NOTICE | 5dc7b1516f2efe701c0917fd0b10ee89fc4d41f50a8b3576af0a6333cefb5b93 | NOTICE: declara paper.pdf sob Apache-2.0, copia verbatim |  |
+| research.tarefas.t-282.fontes-externas.paper-extraido | research/tarefas/T-282/fontes-externas/paper-extraido.md | 11d2deff96e71a24efe342093d9fe597ba499005ed778f6337904746605d8832 | texto integral extraido de paper.pdf (49 p.) por pdftotext 4.00; unica via de leitura do corpo no bundle |  |
+| RES-T-276 | research/tarefas/T-276/outbox/resultado.md | c9ac02bdf8ac52aa8aed78e670012e68ea7c2ac96e0b529675b134c2b1774b36 | o que T-276 afirma sobre a 378 e clique, para comparacao por afirmacao (E3) | falhou |
+| RC-T-276 | research/revisoes/RC-T-276-t-276-sobrevive-a-refutacao-teorema-1-1-conferido-no-pdf-cli.md | c5cdd4842a488f5c43715815c4981fdac1bf586e5cbbb8d0f4a65a74ee9263fd | parecer critico de T-276 (achados e ressalvas), para comparacao (E3) |  |
+| research.objetivos.v1 | research/objetivos/OBJETIVOS.md | a67525b3fb5a50653d54cf07d8711f54317d55612d5924731b2711ce2e0c4076 | Objetivo 7 (bloco do dono, nao se toca) e Nota 2 (T-276) |  |
+| OP-962 | research/oportunidades/OP-962-anthropic-publicou-refutacao-independente-de-eth-anthropics-.md | 562da581ad073c8202fdeb4ae93286421c206fd87aa8a90e71d6c054758e53d5 | oportunidade de origem, texto integral |  |
+| research.tarefas.t-276.fontes-externas.openai-math.378-excerto | research/tarefas/T-276/fontes-externas/openai-math/378-excerto-t276.md | bbb1c0f30c581831ca625abecec8c3a5c4d42064853ccac77c25c2e5c189abbb | excerto da 378 (OpenAI) congelado por T-276, para comparacao de enunciados |  |
+| research.tarefas.t-276.fontes-externas.literatura-complexidade | research/tarefas/T-276/fontes-externas/literatura-complexidade.md | b4e2da97fa295282b147d55cdbfd3c809bd76330d88523b0459e1e1f2f49d090 | profundidade de leitura de IPZ01, CHKX06, Karp registrada por T-276 |  |
 
 ## Exclusoes
 
 | caminho | motivo |
 |---|---|
+| fontes-t282/anthropic-formal-math/eth/paper.pdf | binario: o bundle congela texto; o corpo entra pelo extrato paper-extraido.md (sha256 do PDF 7af518b09342c967ea371c74b8989806684c5d02aabe5763ca08554aff5025a0 no sidecar) |
+| fontes-t282/anthropic-formal-math/eth/*.meta.md, *.log.md | sidecars e historicos da copia; cabecalho e proveniencia, nao conteudo cientifico |
+| fontes-t270/openai-math/** e fontes-t275/** | copias de outras tarefas; 378 entra so pelo excerto de T-276 e por RES-T-276 |
+| proof/PaperIndex.lean e demais arquivos do repositorio anthropics/formal-math fora de eth/README.md, MainResults.lean, LICENSE, NOTICE, paper.pdf | nao copiados: o contrato da tarefa (E1) lista cinco arquivos; PaperIndex.lean (mapa enunciado-paper para Lean) e citado pelo README e fica fora, vao registrado |
+| research/tarefas/T-276/bundle/** e demais arquivos de T-276 | duplicatas congeladas ou nao relevantes para a comparacao |
+| LICENSE e NOTICE da raiz de anthropics/formal-math | LICENSE da raiz tem o mesmo sha256 do de eth/; NOTICE da raiz devolveu HTTP 404 (curl -w %{http_code}), nao existe |
 
 ## Referencias nao resolvidas
 

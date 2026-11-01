@@ -11,7 +11,8 @@ alvo: research/labs/clique-maximo-espacos/experimentos/cliques-duas-cores.html
 # Página de cliques em duas cores
 
 Ferramenta interativa pedida pelo Guilherme em 2026-10-29. Publicada como artifact privado em
-`https://claude.ai/artifact/UkvVYnKLgSBN9JPzE4CafY`; a cópia desta pasta é a **versão 33**. A 31 só pôs um disco opaco embaixo de cada nó das abas "todos" e 3D,
+`https://claude.ai/artifact/UkvVYnKLgSBN9JPzE4CafY`; a cópia desta pasta é a **versão 34**. A 34 só põe a aba "Todos os cliques em 3D" em primeiro lugar, aberta ao
+carregar. A 31 só pôs um disco opaco embaixo de cada nó das abas "todos" e 3D,
 para as linhas ficarem atrás e não aparecerem dentro dos nós. A 32 só impede que o mouse selecione as letras e
 os números dos desenhos. A 33 destaca a seleção inteira (pedido do Guilherme): escolhido um nó, ficam acesos
 ele, os filhos, os pais e os vizinhos da mesma linha, com as ligações entre eles; o resto vai para trás e fica
@@ -69,7 +70,7 @@ divisórias das cópias até chegar na aresta.
 ## Cópia e testes
 
 Bytes idênticos à cópia do scratchpad da sessão (sha256
-`b66fdb78f3fa041069eaafad3d0f9d3da09ff6d3b63ebf46a5715eb55d6945a0`, conferido por `sha256sum` nos dois
+`5c70c5597324651b916a8841571eee4d68a0555fce68f59dcb45545a86da7549`, conferido por `sha256sum` nos dois
 arquivos em 2026-10-31). Testes, nesta pasta:
 
 - `node teste-otimizar.js cliques-duas-cores.html`: a busca tabu contra força bruta, n = 5 a 16.

@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: em_tarefa
+estado: sem_desfecho
 origem: T-279 outbox/propostas.md #2, confirmada por critico-T279-s1
 criado_em: 2026-10-29
 atualizado_em: 2026-10-31

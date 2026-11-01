@@ -499,6 +499,39 @@ com densidades 0.3 a 0.95, e = ramificação nos casos de 30 vértices):
 **Precedência.** Corte por coloração é o de Tomita (MCQ/MCS) e limite por vértice tirado em ordem lembra o algoritmo
 de Östergård (Cliquer) `[NÃO LIDO — atribuição de memória]`. A combinação com o vetor de bits da dobra não foi procurada.
 
+## 17. Dobra local: sem o vetor de 2^n bits (acréscimo de 2026-11-01)
+
+**Ideia.** Todo clique tem um vértice "último" k na ordem por degenerescência, e o resto dele está em N⁻(k), os
+vizinhos de k que vêm antes. Então ω(G[C]) = max_k 1 + ω(G[N⁻(k) ∩ C]). Quando N⁻(k) tem até L vértices, ele é
+resolvido pela dobra com poda da §16 num vetor local de 2^L bits, reaproveitado. Quando é maior, ele é dividido de
+novo do mesmo jeito. O vértice k é pulado quando 1 + (cores de uma coloração gulosa de N⁻(k)) não passa o recorde.
+
+`node experimentos/dobra-local.js 20 30000` (PASSOU; = força bruta em 600 grafos de 8 a 14 vértices, = ramificação em
+60 grafos de 40 vértices e em todos os casos abaixo que não estouraram):
+
+| grafo | ω | dobra local ms | divisões | folhas | ramificação ms | nós da ramificação |
+|---|---|---|---|---|---|---|
+| G(100, 0.5) | 10 | 5.4 | 77 | 15 | 1.7 | 505 |
+| G(100, 0.7) | 15 | 55.3 | 642 | 51 | 10.8 | 5716 |
+| G(100, 0.9) | 30 | 1022.0 | 2321 | 30 | 58.8 | 25740 |
+| G(200, 0.5) | 11 | 146.3 | 2118 | 187 | 13.6 | 10973 |
+| G(200, 0.7) | 19 | 5848.9 | 30396 | 22 | 556.7 | 317515 |
+| G(200, 0.9) | ? | estourou | 37888 | 40 | estourou | 10070016 |
+
+Com L = 28 (`node experimentos/dobra-local.js 28 10000`) o tempo quase não muda: G(200, 0.7) 5716.5 ms, G(100, 0.9)
+916.8 ms.
+
+**Leitura.**
+- O limite de 30 vértices caiu: a dobra local resolve grafos de 200 vértices, com a mesma resposta da ramificação.
+- Ela perdeu no relógio em todos os grafos de 50 vértices ou mais, por 2 a 27 vezes.
+- Quase todo o trabalho fica nas divisões, não nas folhas: nos grafos densos, N⁻(k) raramente cai abaixo de L, então
+  a peneira quase não é usada. Folha maior (L = 28) não mudou isso.
+- Ela faz menos divisões do que a ramificação faz nós, mas cada divisão custa mais aqui: ordem e coloração usam
+  testes de aresta um a um, O(m²), sem bitsets. Parte da diferença é implementação, não algoritmo `[juizo]`; não medido.
+
+**Precedência.** Dividir pelo último vértice com limite por subproblema é a estrutura do algoritmo de Östergård
+(Cliquer) e da "Russian doll search" `[NÃO LIDO — atribuição de memória]`.
+
 ## Limites declarados
 
 - Amostras pequenas (4 grafos por família na seção 8; uma semente). Nada sobre n assintótico.

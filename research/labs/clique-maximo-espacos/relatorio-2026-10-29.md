@@ -559,6 +559,40 @@ em 60 grafos de 40 e 30 de 70 vértices; mesmos grafos, mesmas sementes de dobra
 - O resto da diferença vem de a dobra fazer mais divisões com limite mais fraco: a ramificação recolore em cada nó,
   e a dobra usa uma ordem global fixa `[juizo]`.
 
+## 19. Ordem pelas cores dentro de cada pedaço: o que a peneira acrescenta (acréscimo de 2026-11-01)
+
+**Ideia.** Em cada pedaço C, colorir G[C] de forma gulosa e pôr os vértices na ordem das cores. Se k está na posição
+i com cor c_i, os vizinhos de k que vêm antes só têm cores menores que c_i, então um clique com k e esses vizinhos tem
+no máximo c_i vértices. Isso dá um corte de graça: pula k quando c_i ≤ recorde. Pedaço com até L vértices vai para a
+peneira da §16. Foram medidas duas direções. A **crescente** vai da cor 1 para a última, que é a direção da dobra. A
+**decrescente** vai da última cor para a 1 e tira cada vértice depois de usado: é a ramificação MCQ, e com L = 0 deve
+reproduzi-la. Com L > 0, ela isola o que a peneira nas folhas acrescenta.
+
+`node experimentos/dobra-cores.js 30000` (PASSOU; as 4 variantes = força bruta em 600 grafos de 8 a 14 vértices e =
+ramificação em 40 grafos de 70 vértices; mesmos grafos de dobra-local.js). Cada célula: ms (nós).
+
+| grafo | ramificação MCQ | decrescente, L=0 | decrescente, L=20 | crescente, L=20 |
+|---|---|---|---|---|
+| G(100, 0.9) | 50.7 (25740) | 39.9 (25740) | 39.4 (25673) | 122.6 (79188) |
+| G(200, 0.5) | 14.1 (10973) | 10.7 (10973) | 29.2 (10792) | 33.0 (14410) |
+| G(200, 0.7) | 537.2 (317515) | 406.8 (317515) | 426.8 (317112) | 557.6 (404217) |
+| G(300, 0.5) | 135.3 (92148) | 97.4 (92148) | 193.3 (91554) | 241.4 (108389) |
+| G(300, 0.7) | 20595.1 (9664433) | 14767.1 (9664433) | 14905.8 (9664144) | 17990.9 (11662385) |
+
+**Leitura.**
+- "Decrescente, L=0" fez exatamente o mesmo número de nós da ramificação MCQ em todos os casos: é a mesma busca. Ela
+  foi mais rápida no relógio só porque o laço de coloração começa na palavra do vértice; é implementação.
+- A peneira nas folhas quase não tira nós: em G(300, 0.7), de 9664433 para 9664144 (289 a menos). No relógio ela
+  empatou ou piorou; em G(200, 0.5) e G(300, 0.5), L = 20 levou perto do dobro do tempo de L = 0.
+- A direção crescente (a da dobra) fez mais nós que a decrescente em todos os casos medidos, por exemplo
+  11662385 contra 9664433 em G(300, 0.7). Achar cliques grandes cedo (começando pela última cor) poda mais.
+- Conclusão desta linha `[juizo]`: o ganho veio todo da ordem pelas cores, que é a ideia da ramificação. Com ela no
+  lugar, a peneira não acrescenta nada medível em grafos de 100 a 300 vértices. Ela fica útil sozinha em grafos de até
+  perto de 30 vértices (§15–§16).
+
+**Precedência.** Ordem pelas cores com corte c_i ≤ recorde é a MCQ de Tomita e Seki (2003) `[NÃO LIDO — atribuição de
+memória]`.
+
 ## Limites declarados
 
 - Amostras pequenas (4 grafos por família na seção 8; uma semente). Nada sobre n assintótico.

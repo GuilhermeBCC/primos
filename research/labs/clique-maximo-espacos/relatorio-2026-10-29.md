@@ -276,6 +276,24 @@ com o trabalho: ele passa o trabalho para a montagem do número.
 polinomial — resolveria P vs NP. Isto não prova que é impossível; diz que é a pergunta aberta inteira, não um
 ajuste. Exceção conhecida: a camada dos triângulos tem fórmula, traço(A³)/6, e ela bateu com a contagem nos 4 grafos.
 
+**Uma operação só, com primos, no grafo de 5 vértices?** Pergunta do Guilherme; `node uma-operacao-primos-5v.js`
+testa os 1024 grafos de 5 vértices (636 têm 3-clique, 66 têm 4-clique):
+
+| forma de uma operação | K3 | K4 |
+|---|---|---|
+| (a) N mod K = 0, todos os 1024 K | 0 acertam | 0 acertam |
+| (b) mdc(N, K) > 1, todos os 1024 K | 0 acertam | 0 acertam |
+| (c) N mod M ≥ t ou ≤ t, M de 2 a 200000 | 0 separam | 0 separam |
+| (d) N mod M + tabela: menor M que separa | 4154 | 3007 |
+| um mod por candidato | 10 mods, 0 erros | 5 mods, 0 erros |
+
+Por que (a) não pode dar certo, para qualquer n: se K dividisse N exatamente quando existe clique, o grafo que só
+tem um clique C também teria K | N, então todo primo de K é aresta de C — de todo C. Mas nenhuma aresta está em
+todos os candidatos (no K3, {1,2,3} e {3,4,5} não dividem aresta; no K4 de 5 vértices, a aresta {a,b} falta no
+4-clique sem a). Logo K = 1, e o grafo vazio diria "existe". Contradição. Por que (b) não pode: mdc(N, K) > 1 diz
+"pelo menos uma aresta de K está lá", e uma aresta sozinha não faz clique. "Divide" é um E de arestas; "existe
+clique" é um OU de vários E — um mod só não faz o OU. O (d) faz, mas a tabela é que guarda a resposta.
+
 ## 12. Triângulo com uma única operação (acréscimo de 2026-11-01)
 
 Pergunta do Guilherme: dá para saber se existe um 3-clique com uma única operação? Script:

@@ -18,7 +18,8 @@
 // ligação na última linha, número em toda ligação, formato cone; versão 33: (7) escolhendo um nó de 3 vértices, ficam
 // apagados (class "longe") todos os nós menos ele, os 3 filhos, os n−3 pais e os 3·(n−3) vizinhos da mesma linha;
 // versão 35: (8) com esse nó escolhido e a caixa K3 desligada, o 3D não tem nenhum nó de 3 vértices nem ligação que
-// toque neles, e há uma caixa por camada (n − 1).
+// toque neles, e há uma caixa por camada (n − 1); versão 38: (9) em todo nó, produto dos primos da cor mod produto
+// dos primos do clique cheio dá 0 exatamente quando o nó é clique daquela cor.
 // Uso: node teste-arvore-todos.js cliques-duas-cores.html
 const fs = require("fs");
 const js = fs.readFileSync(process.argv[2], "utf8").split("<script>")[1].split("</script>")[0];
@@ -40,7 +41,7 @@ for (const n of [4, 5, 6, 7, 8]) for (const sem of [1, 2, 3]) casos.push([n, sem
 for (const [n, sem] of casos) {
   const g = sem ? grafo(n, sem * 7919 + n) : { adj: [[...Array(n).keys()].map(v => ((1 << n) - 1) & ~(1 << v)), Array(n).fill(0)], col: [...Array(n)].map(() => Array(n).fill(0)) };
   const els = {}, el = id => (els[id] ||= { setAttribute() {}, innerHTML: "", textContent: "" });
-  const r = new Function("n", "pop", "sub", "$", "hl", "A", "col", "NAME", `${topo}; ${fonte}; drawTodos(A); const svg1 = $("aSvg").innerHTML, tit1 = $("aTitle").textContent; hl = [...nosA.values()].find(w => w.m === 3) || null; drawTodos(A); esconde3.add(3); draw3D(); return { nosA, viz: vizinhosLinha, p3: posicoes3D("cone"), p3s: posicoes3D("soma"), svg: svg1, tit: tit1, svgSel: $("aSvg").innerHTML, e3: $("eSvg").innerHTML, caixas: $("eCamadas").innerHTML };`)(n, pop, sub, el, null, { adj: g.adj }, g.col, ["azul", "vermelho"]);
+  const r = new Function("n", "pop", "sub", "$", "hl", "A", "col", "NAME", `${topo}; ${fonte}; drawTodos(A); const svg1 = $("aSvg").innerHTML, tit1 = $("aTitle").textContent; hl = [...nosA.values()].find(w => w.m === 3) || null; drawTodos(A); esconde3.add(3); draw3D(); return { nosA, viz: vizinhosLinha, p3: posicoes3D("cone"), p3s: posicoes3D("soma"), svg: svg1, tit: tit1, svgSel: $("aSvg").innerHTML, e3: $("eSvg").innerHTML, caixas: $("eCamadas").innerHTML, porMod };`)(n, pop, sub, el, null, { adj: g.adj }, g.col, ["azul", "vermelho"]);
   const nos = [...r.nosA.values()];
   const porLinha = [...Array(n + 1).keys()].filter(m => m >= 2).every(m => nos.filter(w => w.m === m).length === C(n, m));
   const idx = nos.map(w => w.idx).sort((a, b) => a - b), seq = idx.every((v, i) => v === i) && idx.length === 2 ** n - n - 1;
@@ -70,10 +71,12 @@ for (const [n, sem] of casos) {
   const nos3 = [...r.e3.matchAll(/data-a="(\d+)"/g)].map(x => +x[1]), sem3 = nos3.every(T => pop(T) !== 3) && nos3.length === nos.length - C(n, 3);
   let pf3 = 0, ml3 = 0; for (let m = 5; m <= n; m++) pf3 += C(n, m) * m; for (let m = 4; m < n; m++) ml3 += C(n, m) * m * (n - m) / 2;
   const pfTem = (r.e3.match(/<path class="tedge f/g) || []).length, mlTem = (r.e3.match(/ data-e=/g) || []).length, caixas = (r.caixas.match(/type="checkbox"/g) || []).length;
+  // (9) mod: para todo nó, produto da cor mod valor do clique cheio = 0 exatamente quando o nó é clique daquela cor
+  const modOk = nos.every(w => { const md = r.porMod(w.T); return [0, 1].every(c => (md.resto[c] === 0n) === (w.c === c || (w.m === 2 && g.col[w.vs[0] - 1][w.vs[1] - 1] === c))); });
   const camOk = sem3 && pfTem === pf3 && mlTem === ml3 && caixas === n - 1;
-  const ok = camOk && longeTem === longeEsp && porLinha && seq && lex && ligas === ligasEsp && primeira === w && vizOk && numeros === ligLinhaEsp && dmin > 0.3 && dminS > 0.3;
+  const ok = modOk && camOk && longeTem === longeEsp && porLinha && seq && lex && ligas === ligasEsp && primeira === w && vizOk && numeros === ligLinhaEsp && dmin > 0.3 && dminS > 0.3;
   if (!ok) falhou = true;
-  console.log(`${sem ? `n=${n} semente ${sem}` : `K${n} completo`}`.padEnd(18) + ` | nós=${nos.length} por_linha=${porLinha ? "C(n,m)" : "ERRADO"} índices_0..${2 ** n - n - 2}=${seq ? "sim" : "NÃO"} lex=${lex ? "sim" : "NÃO"} | ligações=${ligas} esperado=${ligasEsp} | primeira linha K${primeira} ω=${w} | mesma_linha=${vizOk ? "ok" : "ERRADO"} números=${numeros} esperado=${ligLinhaEsp} | apagados_ao_escolher=${longeTem} esperado=${longeEsp} | sem_K3: nós=${nos3.length} pai_filho=${pfTem}/${pf3} mesma_linha=${mlTem}/${ml3} caixas=${caixas} ${camOk ? "ok" : "ERRADO"} | 3D_dist_min cone=${dmin.toFixed(3)} soma=${dminS.toFixed(3)} | ${ok ? "PASSOU" : "FALHOU"}`);
+  console.log(`${sem ? `n=${n} semente ${sem}` : `K${n} completo`}`.padEnd(18) + ` | nós=${nos.length} por_linha=${porLinha ? "C(n,m)" : "ERRADO"} índices_0..${2 ** n - n - 2}=${seq ? "sim" : "NÃO"} lex=${lex ? "sim" : "NÃO"} | ligações=${ligas} esperado=${ligasEsp} | primeira linha K${primeira} ω=${w} | mesma_linha=${vizOk ? "ok" : "ERRADO"} números=${numeros} esperado=${ligLinhaEsp} | apagados_ao_escolher=${longeTem} esperado=${longeEsp} | sem_K3: nós=${nos3.length} pai_filho=${pfTem}/${pf3} mesma_linha=${mlTem}/${ml3} caixas=${caixas} ${camOk ? "ok" : "ERRADO"} | mod=${modOk ? "ok" : "ERRADO"} | 3D_dist_min cone=${dmin.toFixed(3)} soma=${dminS.toFixed(3)} | ${ok ? "PASSOU" : "FALHOU"}`);
 }
 console.log(falhou ? "FALHOU" : "PASSOU");
 process.exit(falhou ? 1 : 0);

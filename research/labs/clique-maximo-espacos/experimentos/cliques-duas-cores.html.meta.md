@@ -11,7 +11,10 @@ alvo: research/labs/clique-maximo-espacos/experimentos/cliques-duas-cores.html
 # Página de cliques em duas cores
 
 Ferramenta interativa pedida pelo Guilherme em 2026-10-29. Publicada como artifact privado em
-`https://claude.ai/artifact/UkvVYnKLgSBN9JPzE4CafY`; a cópia desta pasta é a **versão 37**. A 37 (pedido do Guilherme, 2026-11-01) faz o 3D ocupar a largura toda
+`https://claude.ai/artifact/UkvVYnKLgSBN9JPzE4CafY`; a cópia desta pasta é a **versão 38**. A 38 mostra, no nó escolhido da árvore de todos os cliques (e do 3D), a
+conferência por mod da ideia do Guilherme: cada aresta vale um primo na ordem do índice, cada cor vale o produto
+dos primos das suas arestas, o clique cheio vale o produto dos primos das arestas dele, e resto 0 quer dizer que o
+clique existe naquela cor (exemplo do K₄ em `node exemplo-k4-mod.js`). A 37 (pedido do Guilherme, 2026-11-01) faz o 3D ocupar a largura toda
 (o quadro segue a largura disponível, com altura até 80% da janela), segura a rolagem quando se clica num desenho
 (o texto de cima muda de altura e empurrava a página) e põe embaixo do 3D a tabela das **arestas que cada camada
 toca**: num K_n, um clique de k vértices toca as C(k,2) arestas de dentro e as k(n−k) que ligam ele ao resto, e
@@ -78,7 +81,7 @@ divisórias das cópias até chegar na aresta.
 ## Cópia e testes
 
 Bytes idênticos à cópia do scratchpad da sessão (sha256
-`4b0705dfaef655652fc5128c6664f213384d3b87332f4097e52f08c54a7a1525`, conferido por `sha256sum` nos dois
+`4b9b4e6e819df8c22855bca6ba4c1feb376b61c82ec52a92fd49da1d54678d56`, conferido por `sha256sum` nos dois
 arquivos em 2026-10-31). Testes, nesta pasta:
 
 - `node teste-otimizar.js cliques-duas-cores.html`: a busca tabu contra força bruta, n = 5 a 16.
@@ -94,7 +97,8 @@ arquivos em 2026-10-31). Testes, nesta pasta:
   distância 3D entre dois nós (maior que 0,3). Desde a versão 30: nenhuma ligação na última linha, um
   número de aresta por ligação desenhada, e a distância 3D nos dois formatos. Desde a versão 33: escolhido um
   nó de 3 vértices, ficam apagados todos menos ele, os 3 filhos, os n−3 pais e os 3·(n−3) vizinhos. Desde a versão 35: com esse nó escolhido e a caixa K₃ desligada, o 3D
-  não tem nó de 3 vértices nem ligação que toque neles, e há n − 1 caixas. Saída em
+  não tem nó de 3 vértices nem ligação que toque neles, e há n − 1 caixas. Desde a versão 38: em todo nó, o resto
+  do mod é 0 exatamente na cor em que o nó é clique. Saída em
   2026-10-31: `PASSOU` nos 17 grafos.
 - `node teste-arestas-tocadas.js cliques-duas-cores.html`: para n = 3 a 12 e todos os 2^n conjuntos de vértices,
   confere que a contagem da página bate com a contagem aresta por aresta, que toca = C(k,2) + k(n−k) e sobra =

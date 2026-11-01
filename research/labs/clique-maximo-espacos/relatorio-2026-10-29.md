@@ -248,6 +248,10 @@ arestas presentes. Um conjunto S é clique exatamente quando N mod P_S = 0, com 
 de S. A versão em bits é igual: (G & M_S) = M_S. Nos 4 grafos testados (n = 8 a 12), mod, bits e força bruta deram a
 mesma resposta em todo conjunto de toda camada.
 
+Exemplo do Guilherme no K4, por `node exemplo-k4-mod.js`: arestas {1,2}=2, {1,3}=3, {1,4}=5, {2,3}=7, {2,4}=11,
+{3,4}=13; sem a aresta {3,4}, N = 2310; 2310 mod 42 = 0 ({1,2,3} existe), 2310 mod 110 = 0 ({1,2,4} existe),
+2310 mod 195 = 165 e 2310 mod 1001 = 308 (não existem). Nos 64 grafos de 4 vértices, camadas K3 e K4: 0 erros.
+
 **A camada inteira, uma operação — funciona, mas depois de montar.** O número da camada L_m (bit ligado na posição
 de cada S que é clique) responde "existe?" com L_m ≠ 0. Montar L_m não precisa conferir aresta: para m ≥ 3, S é
 clique quando os m filhos estão em L_{m−1}, porque todo par de S cabe num filho. O custo vira olhar filhos.

@@ -466,6 +466,8 @@ function combToIndex(termo, max) {
       if (filhos.length) txt += ` Filhos (tira um vértice qualquer): ${filhos.map(f => `${L(f.vs)} = ${f.idx}`).join(" · ")}.`;
       const viz = vizinhosLinha(hl);
       const to = arestasTocadas(hl.T), fora = [...Array(n).keys()].map(v => v + 1).filter(v => !hl.vs.includes(v));
+      const md = porMod(hl.T);
+      txt += ` Pelo mod (cada aresta vale um primo na ordem do índice, {1,2} = 2, {1,3} = 3, …): o clique cheio vale <b>${md.P}</b>; ${NAME.map((nm, c) => `produto das ${nm === "azul" ? "azuis" : "vermelhas"} ${md.N[c]} mod ${md.P} = <b>${md.resto[c]}</b>`).join("; ")}. Resto 0 quer dizer que o clique existe naquela cor.`;
       txt += ` Toca <b>${to.toca}</b> das ${to.total} arestas: ${to.dentro} dentro e ${to.fora} ligando para fora; ${fora.length >= 2 ? `sobra o clique ${L(fora)}, com ${to.sobra} aresta${to.sobra > 1 ? "s" : ""}` : fora.length === 1 ? `sobra só o vértice ${fora[0]}, sem aresta` : "não sobra nada"}.`;
       if (viz.length) txt += ` Na mesma linha (troca um vértice; os dois se juntam no pai pela aresta entre os vértices trocados): ${viz.map(l => `${l.f.idx} por ${L(l.e)} = ${l.id}`).join(" · ")}.`;
       info.innerHTML = txt;
@@ -691,6 +693,16 @@ function combToIndex(termo, max) {
   }
   // Arestas que um clique S toca: as de dentro (as duas pontas em S) e as que ligam S ao resto (uma ponta em S).
   // Contadas aresta por aresta; o que não é tocado são as arestas do clique dos vértices de fora.
+  // Conferência por mod (ideia do Guilherme, 2026-11-01): cada aresta vale um primo, na ordem do índice da aresta
+  // ({1,2} = 2, {1,3} = 3, …); cada cor vale o produto dos primos das suas arestas; o clique cheio S vale o produto
+  // dos primos das arestas de S. S é clique daquela cor ⟺ produto da cor mod valor de S = 0 (primos distintos).
+  const PRIMOS = (() => { const o = []; for (let x = 2; o.length < 120; x++) if (o.every(p => x % p)) o.push(x); return o; })();
+  function porMod(T) {
+    const vs = []; for (let v = 0; v < n; v++) if (T >> v & 1) vs.push(v);
+    let P = 1n; for (let a = 0; a < vs.length; a++) for (let b = a + 1; b < vs.length; b++) P *= BigInt(PRIMOS[combToIndex([vs[a] + 1, vs[b] + 1], n)]);
+    const N = [1n, 1n]; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) N[col[i][j]] *= BigInt(PRIMOS[combToIndex([i + 1, j + 1], n)]);
+    return { P, N, resto: N.map(x => x % P) };
+  }
   function arestasTocadas(T) {
     let dentro = 0, fora = 0, sobra = 0;
     for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {

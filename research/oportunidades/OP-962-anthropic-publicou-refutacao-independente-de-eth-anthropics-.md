@@ -4,7 +4,7 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: pesquisa
-estado: em_tarefa
+estado: encerrada
 origem: dono (chat 2026-10-29) + busca do arquiteto
 papel_alvo: planejador
 criado_em: 2026-10-29

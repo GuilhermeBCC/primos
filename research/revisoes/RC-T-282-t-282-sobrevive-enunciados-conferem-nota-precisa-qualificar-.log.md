@@ -18,3 +18,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-10-31T21:14:06-03:00 | revisor-critico | T-282 | criacao | parecer RC-T-282 criado para T-282 por critico-T282-s1 | 759150c24fda |
 | 2 | 2026-10-31 | revisor-critico | T-282 | correcao | parecer preenchido: bytes, extracao e enunciados conferidos rodando; 2 achados menores, sem bloqueante | bd7a26010ed7 |
+| 3 | 2026-10-31T21:19:38-03:00 | revisor-critico | parecer resolvida por critico-T282-s1 | extensao | Reentrega retirou 'circuito de limiar' da nota e separou contagem/Dominating Set da decisao de Clique; conferido em p.txt linhas 74-75 e prova do Cor. 7 (RC-T-282-r2). | 8036519dc455 |

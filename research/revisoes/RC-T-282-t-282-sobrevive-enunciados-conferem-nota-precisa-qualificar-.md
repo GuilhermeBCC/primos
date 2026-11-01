@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-282
 ator: critico-T282-s1
 severidade: menor
-estado: aberta
+estado: resolvida
 origem: T-282
 criado_em: 2026-10-31T21:14:06-03:00
-atualizado_em: 2026-10-31T21:14:06-03:00
+atualizado_em: 2026-10-31T21:19:38-03:00
 ---
 
 # RC-T-282 — T-282 sobrevive: enunciados conferem, nota precisa qualificar circuito de limiar

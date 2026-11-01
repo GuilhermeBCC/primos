@@ -459,6 +459,46 @@ sobre subconjuntos; listar todos os cliques na ordem por degenerescência aparec
 cliques (Chiba–Nishizeki; Eppstein–Löffler–Strash) `[NÃO LIDO — atribuição de memória, nenhum texto aberto]`.
 A forma em palavras de 32 bits com o vetor de 2^n bits não foi procurada.
 
+## 16. Peneira por dobra com corte por cores (acréscimo de 2026-11-01)
+
+**Ideia.** Na dobra da §15, uma palavra criada no passo k guarda cliques cujo maior vértice é k, e eles só podem
+crescer com N⁺(k), os vizinhos de k que vêm depois. Um clique precisa de uma cor por vértice, então
+tamanho final ≤ tamanho atual + χ⁺(k), onde χ⁺(k) é o número de cores de uma coloração gulosa de G[N⁺(k)]. Quando
+pop(número da palavra) + maior popcount dentro dela + χ⁺(k) ≤ recorde, a palavra não é escrita. O recorde começa com
+um clique guloso a partir de cada vértice.
+
+**Segundo ajuste, necessário.** A primeira versão podava, mas ainda varria todas as palavras possíveis, inclusive
+as vazias, e o trabalho não caía. A versão final guarda a lista das palavras não vazias e, a cada vértice, percorre a
+lista ou enumera os subconjuntos de vizinhos, o que for menor.
+
+`node experimentos/peneira-com-poda.js` (PASSOU; dobra com e sem poda = força bruta em 2000 grafos de 5 a 14 vértices
+com densidades 0.3 a 0.95, e = ramificação nos casos de 30 vértices):
+
+| grafo | ω | dobra sem poda (ops) | dobra + poda, ordem natural (ops) | palavras guardadas sem / com poda | nós da ramificação |
+|---|---|---|---|---|---|
+| G(30, 0.3) | 4 | 544 | 155 | 186 / 5 | 13 |
+| G(30, 0.5) | 6 | 3909 | 473 | 644 / 169 | 32 |
+| G(30, 0.7) | 9 | 52684 | 4303 | 9436 / 1969 | 38 |
+| G(30, 0.9) | 16 | 994948 | 12947 | 278080 / 15665 | 25 |
+| G(30, 0.95) | 20 | 5820420 | 30 | 2949120 / 1 | 21 |
+| Moon–Moser 30 | 10 | 685147 | 30 | 248832 / 1 | 11 |
+
+"ops" = palavras de 32 bits lidas. "Palavras guardadas com poda" é da ordem por degenerescência.
+
+**Leitura.**
+- O corte reduz o trabalho da dobra em todos os casos medidos; nos grafos muito densos e no Moon–Moser, o clique
+  guloso já acha o máximo e o corte apaga quase tudo (30 leituras).
+- Com poda, a ordem natural fez menos leituras que a degenerescência em todos os casos menos G(30, 0.3) e os dois
+  em que ambas leem 30.
+- A ramificação ainda visita menos nós que a dobra lê palavras em G(30, 0.5), 0.7 e 0.9. Cada nó custa mais (uma
+  coloração inteira), então o que vale é o tempo; no relógio a ramificação ficou entre 0.0 e 0.1 ms e a dobra com poda
+  na ordem por degenerescência entre 0.0 e 2.8 ms.
+- O clique guloso inicial (perto de n³ passos) não entra em "ops".
+- Continua limitada a n ≤ 30 (inteiros de 32 bits, vetor de 2^n bits).
+
+**Precedência.** Corte por coloração é o de Tomita (MCQ/MCS) e limite por vértice tirado em ordem lembra o algoritmo
+de Östergård (Cliquer) `[NÃO LIDO — atribuição de memória]`. A combinação com o vetor de bits da dobra não foi procurada.
+
 ## Limites declarados
 
 - Amostras pequenas (4 grafos por família na seção 8; uma semente). Nada sobre n assintótico.

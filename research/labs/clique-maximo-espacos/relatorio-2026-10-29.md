@@ -357,6 +357,39 @@ extraível `[NÃO LIDO — vão de literatura]`. Uma busca (2026-11-01) não ach
 multiplicação de inteiros grandes para triângulo; isso NÃO é afirmação de ausência (§2.11: só resultados de busca,
 nenhum corpo lido). Guardar matriz dentro de inteiro é a substituição de Kronecker, técnica clássica `[NÃO LIDO]`.
 
+## 13. Peneira de bits: um bit por clique (acréscimo de 2026-11-01)
+
+**A ideia do Guilherme.** Um bit para cada subconjunto de vértices, todos ligados no começo. Cada aresta ausente
+{u,v} desliga os subconjuntos que contêm u e v. O que sobra ligado é exatamente o conjunto de cliques, e o maior
+popcount é o clique máximo.
+
+**Por que funciona (prova curta).** Um subconjunto S é clique ⟺ nenhuma aresta ausente tem as duas pontas em S. A
+peneira desliga S ⟺ alguma aresta ausente tem as duas pontas em S. As duas frases são negação uma da outra.
+
+**Custo.** Cada aresta ausente desliga 2^(n−2) bits, sempre, não importa o grafo. Feito em palavras de 32 bits, é
+um AND com máscara fixa em 2^(n−5) palavras divididas por 2 elevado ao número de pontas da aresta acima do vértice 5.
+A memória é 2^n bits.
+
+`node experimentos/peneira-bits-cliques.js` (PASSOU; peneira e subida batem com a força bruta, camada por camada,
+nos 1024 grafos de 5 vértices e em 300 grafos G(10, 0.5)):
+
+| grafo | n | arestas ausentes | palavras tocadas pela peneira | cliques (passos da subida) |
+|---|---|---|---|---|
+| completo | 24 | 0 | 0 | 16777215 |
+| Moon–Moser | 27 | 27 | 42991616 | 262143 |
+| G(24, 0.5) | 24 | 129 | 23724032 | 742 |
+| G(24, 0.9) | 24 | 28 | 5111808 | 150495 |
+| G(27, 0.5) | 27 | 167 | 247463936 | 1097 |
+| G(27, 0.9) | 27 | 38 | 50331648 | 317499 |
+
+**Leitura.** A peneira só ganha no grafo completo, onde não há nada para apagar mas a varredura final ainda lê
+todas as palavras. Em todos os outros casos medidos a subida por candidatos faz menos trabalho, porque o custo dela é
+o número de cliques que existem, e o da peneira é o número de subconjuntos que NÃO são clique. Como 2^n cresce sem
+olhar o grafo, a peneira é força bruta feita em lote: cada subconjunto é visitado `[juizo]`.
+
+**Precedência.** Marcar subconjuntos num vetor de 2^n bits é a forma direta de enumerar todos os subconjuntos; não
+foi feita busca de literatura para esta variante `[NÃO LIDO]`.
+
 ## Limites declarados
 
 - Amostras pequenas (4 grafos por família na seção 8; uma semente). Nada sobre n assintótico.

@@ -4,7 +4,7 @@ tipo_documento: estudo.relatorio
 estado_documental: rascunho
 autoria: Guilherme Farias Lima
 criado_em: 2026-10-29
-atualizado_em: 2026-11-01
+atualizado_em: 2026-11-02
 tipo_enunciado: resultado_computacional
 estado_epistemico: em_teste
 rigor: R1
@@ -687,6 +687,29 @@ direções, não hipótese testada.
 
 **Nota de 2026-11-01:** a versão viva destas regras, atualizada à medida que a pesquisa avança, está em
 [[research/labs/clique-maximo-espacos/regras-de-exclusao.md]]. Esta seção fica como registro datado da primeira versão.
+
+## 21. Repetição de arestas por camada (acréscimo de 2026-11-02)
+
+**Pergunta do Guilherme.** Na camada K3 do grafo de 5 vértices da página, cada aresta aparece 3 vezes. Como fica a
+tabela de repetições em 6 vértices?
+
+**Regra.** No grafo completo K_n, uma aresta aparece em C(n−2, k−2) cliques da camada K_k. Prova curta: as duas
+pontas estão fixas, e os outros k−2 vértices do clique são escolhidos entre os n−2 que sobram.
+
+`node experimentos/repeticoes-arestas.js 6 3` (PASSOU; contagem direta = fórmula em todas as camadas; com `5 3` dá
+3 vezes em K3, como na página):
+
+| camada | cliques | arestas por clique | aparições de aresta | vezes que cada aresta aparece |
+|---|---|---|---|---|
+| K2 | 15 | 1 | 15 | 1 |
+| K3 | 20 | 3 | 60 | 4 |
+| K4 | 15 | 6 | 90 | 6 |
+| K5 | 6 | 10 | 60 | 4 |
+| K6 | 1 | 15 | 15 | 1 |
+
+A coluna das repetições (1 4 6 4 1) é a linha 4 do triângulo de Pascal. É a mesma conta do §20 X5: tirar uma aresta
+remove exatamente essas aparições, uma por camada. O script também lista, para a camada pedida, em quais cliques cada
+índice de aresta aparece.
 
 ## Limites declarados
 

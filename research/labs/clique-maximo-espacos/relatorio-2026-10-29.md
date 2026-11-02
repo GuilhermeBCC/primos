@@ -1026,6 +1026,48 @@ pergunta: camada, resposta, nós gastos.
 
 **Precedência.** Busca binária sobre a versão de decisão `[NÃO LIDO]`, como na §27.
 
+## 29. Tetos mais fortes para a pergunta cara, "existe K_{ω+1}?" (acréscimo de 2026-11-02)
+
+**Continuação da §28.** Quase todo o custo está em provar que não existe clique de ω + 1 vértices. Aqui se testam
+tetos mais fortes que as cores gulosas nessa pergunta. Como na decisão o alvo k é conhecido, dá para usar o núcleo:
+com tam vértices escolhidos, faltam r = k − tam, e um candidato com menos de r − 1 vizinhos entre os candidatos nunca
+entra.
+
+- T0: cores gulosas (MCQ), a linha de base.
+- T1: T0 + núcleo com alvo.
+- T2: cores DSATUR (pinta primeiro o vértice que já vê mais cores) + núcleo.
+- T3: cores gulosas com recoloração (MCS: o vértice que passaria do limite tenta trocar de classe) + núcleo.
+
+`node experimentos/teto-limiar.js 60000` (PASSOU; D(ω) = sim e D(ω+1) = não com os quatro tetos em 160 grafos de 12
+a 45 vértices e em todos os casos abaixo). Cada célula: nós (ms).
+
+| grafo | pergunta | T0 cores | T1 + núcleo | T2 DSATUR | T3 recolore |
+|---|---|---|---|---|---|
+| G(100, 0.7) | K15 não | 2678 (5.4) | 2664 (5.1) | 684 (124.2) | 1491 (9.6) |
+| G(100, 0.9) | K32 não | 56257 (86.6) | 56211 (132.2) | 423 (97.4) | 15938 (293.2) |
+| G(200, 0.5) | K12 não | 10472 (9.4) | 10362 (15.4) | 3816 (208.6) | 6831 (39.3) |
+| G(200, 0.7) | K20 não | 216041 (317.3) | 216015 (485.2) | 39074 (4833.3) | 117338 (1709.9) |
+| G(150, 0.9) | K37 não | 3540871 (7737.7) | 3540870 (10519.4) | 101797 (27699.1) | 1298400 (40563.7) |
+| G(200, 0.5) + K30 | K31 não | 21 (0.1) | 21 (0.1) | 15 (11.7) | 15 (0.8) |
+| Moon–Moser 90 | K31 não | 1 (0.0) | 1 (0.0) | 1 (0.3) | 1 (0.0) |
+
+**Leitura.**
+1. **O núcleo com alvo quase não corta** nos grafos aleatórios: em G(150, 0.9), de 3540871 para 3540870 nós. Neles
+   os graus são parecidos e todos ficam acima do mínimo, então ninguém sai.
+2. **A coloração melhor corta muito.** Com DSATUR, a pergunta K32 em G(100, 0.9) caiu de 56257 para 423 nós, e K37
+   em G(150, 0.9) de 3540871 para 101797. A prova do "não" depende de quão justa é a coloração.
+3. **Mas DSATUR, do jeito que está escrito aqui, é lento:** usa listas e mapas, não bits, e o relógio piorou em quase
+   todos os casos (G(150, 0.9): 27699.1 ms contra 7737.7). Só em G(100, 0.9) ficou perto (97.4 contra 86.6). Pela
+   regra X12, isso mistura ideia com código: o corte é real, o preço por nó é da implementação.
+4. A recoloração fica no meio: de 2 a 4 vezes menos nós, e mais lenta no relógio.
+5. Clique plantado e Moon–Moser já eram fáceis (1 a 21 nós) com qualquer teto.
+
+**O que isto sugere** `[hipotese]`: uma DSATUR em bitsets, ou DSATUR só nos nós de cima da árvore (onde cada corte
+poupa uma subárvore inteira) e cores gulosas embaixo, pode transformar o corte em ganho de relógio.
+
+**Precedência.** Recoloração (Re-NUMBER) é da MCS de Tomita et al.; DSATUR é de Brélaz (1979); tetos por coloração
+mais fortes, com raciocínio de MaxSAT, aparecem em MaxCLQ, LMC e MoMC `[NÃO LIDO — atribuição de memória]`.
+
 ## Limites declarados
 
 - Amostras pequenas (4 grafos por família na seção 8; uma semente). Nada sobre n assintótico.

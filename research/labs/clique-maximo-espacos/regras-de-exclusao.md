@@ -57,6 +57,7 @@ Uma regra de exclusão é uma lição medida neste lab, não um teorema. Ela pod
 | X18 | ramificar numa aresta ausente quando dá para ramificar no vértice | trabalho | ativa desde 2026-11-02 |
 | X19 | procurar o difícil no centro de Pascal: o difícil é a camada ω + 1 | trabalho | ativa desde 2026-11-02 |
 | X20 | dividir em G − u e G − v só para mudar a paridade | trabalho | ativa desde 2026-11-02 |
+| X21 | contar com o núcleo por grau para provar "não existe K_{ω+1}" em grafo aleatório | trabalho | ativa desde 2026-11-02 |
 
 ## A. Representação
 
@@ -145,6 +146,13 @@ Uma regra de exclusão é uma lição medida neste lab, não um teorema. Ela pod
 - **Evidência:** dobrou o trabalho nos ímpares; em G(101, 0.9), 101724 nós contra 58887 sem dividir (relatório §27).
   Os dois pedaços repetem quase toda a busca. (Dividir por aresta ausente DENTRO da busca, com corte, é outra coisa:
   regra X18.)
+
+### X21. Não contar com o núcleo por grau para provar "não existe K_{ω+1}" em grafo aleatório
+- **Exclui:** esperar que tirar vértices de grau baixo (alvo conhecido) encurte a prova do "não" em grafos com graus
+  parecidos.
+- **Evidência:** em G(150, 0.9), a pergunta K37 caiu de 3540871 para 3540870 nós; em G(100, 0.9), K32 de 56257 para
+  56211 (`node experimentos/teto-limiar.js 60000`, relatório §29). O que cortou foi a coloração mais justa (DSATUR:
+  423 e 101797 nós).
 
 ## D. Medição
 

@@ -307,6 +307,60 @@ escada usa o modo D só sobre os cliques que existem:
 - Onde o modo direto serve (juízo): para perguntar sobre um k pequeno, ou para conferir de uma vez um
   k que já se suspeita.
 
+## Algum modo olha o grafo inteiro de uma vez? (acréscimo de 2026-11-02)
+
+Pergunta do Guilherme. Os modos A a F olham uma camada por vez. Já existe, no relatório, o que
+cruza a matriz inteira: a §34 (Nešetřil–Poljak, e Motzkin–Straus só citado) e a §35 (placar: os
+cruzamentos de matriz perdem para a MCQ). Aqui se medem três contas que usam a matriz A inteira e
+devolvem algo sobre ω de uma vez `[NÃO LIDO — enunciados de memória]`:
+
+- **teto espectral:** ω ≤ λ1 + 1 (λ1 = maior autovalor de A; Wilf 1967);
+- **piso espectral:** ω ≥ n / (n − λ1) (Wilf 1986);
+- **Motzkin–Straus:** o máximo de xᵀAx, com x ≥ 0 e soma 1, vale 1 − 1/ω. Ele é aproximado pela
+  dinâmica do replicador, x ← x∘(Ax)/(xᵀAx), que parte do centro e só faz contas com a matriz
+  inteira.
+
+Script: `node grafo-inteiro.js` (em `experimentos/`). Saída:
+
+| grafo | ω exato | piso espectral | Motzkin–Straus: k / tamanho do suporte / suporte é clique? | teto espectral |
+|---|--:|--:|---|--:|
+| G(20, 0.5) | 6 | 3 | 6 / 8 / não | 12 |
+| G(20, 0.9) | 13 | 8 | 13 / 13 / sim | 18 |
+| G(30, 0.5) | 6 | 2 | 6 / 6 / sim | 15 |
+| G(30, 0.7) | 9 | 3 | 8 / 10 / não | 20 |
+| G(30, 0.5) + K12 | 12 | 3 | 12 / 12 / sim | 18 |
+| G(40, 0.5) | 7 | 3 | 6 / 9 / não | 21 |
+| G(40, 0.8) | 12 | 5 | 12 / 15 / não | 31 |
+| G(40, 0.3) + K15 | 15 | 2 | 15 / 15 / sim | 18 |
+| G(60, 0.5) | 8 | 3 | 6 / 8 / não | 31 |
+| G(60, 0.9) | 25 | 9 | 25 / 28 / não | 53 |
+| G(60, 0.5) + K20 | 20 | 3 | 20 / 20 / sim | 35 |
+
+`ACERTOS de ω exato em 11 grafos | piso espectral 0 | Motzkin–Straus do centro 8 | teto espectral 0`.
+
+**Leitura.**
+
+- **Os dois tetos e pisos espectrais olham o grafo inteiro, mas ficam longe.** Nenhum dos dois
+  acertou ω em nenhum caso. O teto chega a ser o dobro de ω (G(60, 0.5): 31 contra 8).
+- **Motzkin–Straus é a única conta exata que olha o grafo inteiro.** O número que ela devolve "é" ω,
+  e o 8 de 11 acima precisa ser lido com cuidado:
+  - em 5 dos 8 acertos, o suporte final é um clique de tamanho ω. Só esses 5 estão **certificados**,
+    e 3 deles são cliques plantados;
+  - nos outros 3 acertos, o suporte não é clique: o replicador não chegou a um ponto limpo, e o k
+    veio de arredondar.
+- **Por que isso não resolve.** Achar o máximo **global** de xᵀAx é tão difícil quanto o clique
+  máximo `[NÃO LIDO — de memória]`. O replicador acha máximos **locais**, e um local dá um clique
+  maximal, que pode não ser o maior. Além disso, ele não dá a prova do "não existe maior": o único
+  teto aqui é o espectral, que está longe.
+- **Leitura geral (juízo).** Olhar o grafo inteiro de uma vez dá respostas **rápidas e vagas** (os
+  espectros) ou **exatas e difíceis** (Motzkin–Straus). É a mesma troca da §35: a matriz responde
+  muitas perguntas juntas, e o clique máximo é uma pergunta só.
+
+**Não medido, e é o próximo candidato forte:** o número theta de Lovász, ϑ(Ḡ). Ele olha o grafo
+inteiro, é um teto calculável em tempo polinomial (programação semidefinida) e fica entre ω e o
+número cromático `[NÃO LIDO — de memória]`. É o melhor teto "de uma vez" conhecido, e este lab ainda
+não tem um solver para ele.
+
 ## Perguntas abertas (hipóteses)
 
 - ~~Existe uma ordem dos k-conjuntos em que as k cópias tenham, todas, poucos blocos?~~ Respondida

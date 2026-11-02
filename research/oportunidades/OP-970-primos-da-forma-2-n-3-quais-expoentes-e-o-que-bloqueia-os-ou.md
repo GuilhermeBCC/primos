@@ -42,6 +42,41 @@ estrutura adicional.
     classes bloqueadas é o caso pequeno (n=1 e n=2).
 - (b) confere: `pares=10 impares=6` até n = 300.
 
+## Relação 2 (acrescentada em 2026-11-02, a pedido do dono): linha p de Pascal e cliques
+
+**Ideia do Guilherme**, a partir da figura "Triângulo de Pascal e números primos": na linha p,
+com p primo, os números do meio são múltiplos de p. Lida em grafos, a ideia é que "a quantidade
+de cliques de um grafo com número primo de vértices é múltipla do primo".
+
+**Conferência** (`node research/evidencias/cliques-multiplo-de-p.js`, 20 grafos por família;
+"sim" = todo c_k com 1 ≤ k < n é múltiplo de n):
+
+| n | primo | completo K_n | aleatório G(n,1/2) | circulante | Paley |
+|--:|:-:|:-:|--:|--:|:-:|
+| 5 | sim | sim | 0/20 | 20/20 | sim |
+| 7 | sim | sim | 0/20 | 20/20 | – |
+| 11 | sim | sim | 0/20 | 20/20 | – |
+| 13 | sim | sim | 0/20 | 20/20 | sim |
+| 17 | sim | sim | 0/20 | 20/20 | sim |
+| 6, 8, 9, 10, 12, 15 | não | não | 0 a 3/20 | 1 a 9/20 | – |
+
+- **Vale para o grafo completo:** c_k(K_p) = C(p,k), exatamente a linha p da figura.
+- **Vale para todo grafo circulante com p vértices** (as ligações dependem só da distância
+  i−j mod p), e o Paley é um deles.
+- **Não vale para um grafo qualquer:** 0/20 aleatórios em cada primo testado.
+- **Não vale para circulante com n composto:** com n=6 e ligações a distância 2, a saída é
+  `c = 6,6,2,0,0,0`. São 2 triângulos, e 2 não é múltiplo de 6.
+- **Ponte com a relação 1 (potências de 2):** a linha p soma 2^p. Tirando as pontas, os
+  números do meio somam 2^p − 2, que é múltiplo de p (pequeno teorema de Fermat). A saída
+  confere para p = 5 a 23, com `resto mod p = 0` em todos.
+
+**Por que vale (dedução).** Gire os vértices do circulante: i → i+1 (mod p). Os cliques vão para
+cliques. Um clique de tamanho k, com 1 ≤ k < p, só volta a si mesmo depois de p giros: se
+voltasse antes, o menor período d dividiria p, então d = 1, e o clique teria de conter todos
+os vértices. Os cliques se agrupam então em rodas de exatamente p, e c_k é múltiplo de p.
+Com n composto, existem rodas menores (no exemplo, {0,2,4} volta em 2 giros), e a conta falha.
+Num grafo qualquer não existe giro que preserve as arestas.
+
 ## Por que vale
 
 É uma família de primos de forma especial, perto da linha dos primos de Mersenne e de

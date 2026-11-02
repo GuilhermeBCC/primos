@@ -1108,8 +1108,62 @@ BAIXO para o pior caso). Célula: passos do pior grafo achado.
 4. **Ressalva central: o que é um passo.** Aqui um passo é um nó, uma pergunta ou um clique listado. Um nó da
    MCQ-DSATUR faz uma coloração inteira, mais cara que a gulosa, e um nó da descida faz as reduções P2. Para o pior caso
    valer como placar entre métodos diferentes, o passo precisa ser uma operação elementar igual para todos (por
-   exemplo, operações sobre uma palavra de bits ou consultas de aresta). Ainda não medido.
+   exemplo, operações sobre uma palavra de bits ou consultas de aresta). Ainda não medido. *(Nota de 2026-11-02:
+   medido na §31, e o placar muda.)*
 5. O lado (2) é só limite de baixo: a busca adversarial pode não ter achado o grafo mais difícil.
+
+## 31. Placar refeito com passo elementar igual para todos (acréscimo de 2026-11-02)
+
+Ordem do Guilherme ("Sim, refaça") para fechar a ressalva 4 da §30.
+
+**O passo.** Uma consulta "o vértice x está no conjunto A?", onde A é um conjunto de vértices ou a vizinhança de um
+vértice. Toda operação sobre um conjunto X custa |X| passos: X ∩ N(v), X − N(v), X ∩ Y, X − Y e contar |X|. Tirar o
+menor elemento, pôr ou tirar um vértice custa 1. Assim a palavra de 32 bits (32 consultas de uma vez) não dá vantagem
+a nenhum método: o passo é da ideia, não da máquina. Contar só consultas de aresta não serviria — ler as n(n−1)/2
+arestas uma vez e calcular de graça depois daria n² para qualquer método. Por isso o cálculo sobre conjuntos também é
+cobrado, inclusive dentro das colorações, das reduções P2 e das perguntas da busca por metades.
+
+`node experimentos/pior-caso-passos.js` (PASSOU; os seis métodos deram o mesmo ω em todos os grafos rotulados de 3 a
+7 vértices). Métodos iguais aos da §30; a DSATUR foi reescrita para calcular os graus uma vez por nó.
+
+**(1) Pior caso exato** (todos os grafos rotulados). Célula: maior número de passos (ω do pior grafo).
+
+| n | força bruta | subida | MCQ | MCQ-DSATUR | descida R3 | metades |
+|---|---|---|---|---|---|---|
+| 3 | 19 (ω=1) | 11 (ω=3) | 31 (ω=3) | 83 (ω=3) | 57 (ω=1) | 62 (ω=3) |
+| 4 | 57 (ω=1) | 26 (ω=4) | 54 (ω=4) | 174 (ω=4) | 140 (ω=1) | 108 (ω=4) |
+| 5 | 151 (ω=1) | 57 (ω=5) | 85 (ω=5) | 315 (ω=5) | 266 (ω=1) | 255 (ω=5) |
+| 6 | 391 (ω=2) | 120 (ω=6) | 125 (ω=6) | 517 (ω=6) | 444 (ω=1) | 375 (ω=6) |
+| 7 | 988 (ω=2) | 247 (ω=7) | 175 (ω=7) | 791 (ω=7) | 683 (ω=1) | 525 (ω=7) |
+
+Razão pior(n)/pior(n−1), n = 4..7: força bruta 3.00 2.65 2.59 2.53; subida 2.36 2.19 2.11 2.06; MCQ 1.74 1.57 1.47
+1.40; MCQ-DSATUR 2.10 1.81 1.64 1.53; descida R3 2.46 1.90 1.67 1.54; metades 1.74 2.36 1.47 1.40.
+
+**(2) Busca adversarial** (mesma subida de morro da §30, agora maximizando passos; só limite de BAIXO).
+
+| n | força bruta | subida | MCQ | MCQ-DSATUR | descida R3 | metades |
+|---|---|---|---|---|---|---|
+| 10 | 10221 (ω=1) | 2036 (ω=10) | 469 (ω=6) | 2155 (ω=10) | 1575 (ω=3) | 1015 (ω=5) |
+| 14 | 242395 (ω=6) | 32752 (ω=14) | 926 (ω=4) | 5649 (ω=14) | 4820 (ω=1) | 3556 (ω=14) |
+| 18 | 5994740 (ω=7) | 524268 (ω=18) | 11560 (ω=8) | 11703 (ω=18) | 10130 (ω=5) | 17791 (ω=8) |
+
+**Leitura.**
+1. **O placar virou.** Por nós (§30) a MCQ-DSATUR ganhava; por passos ela é a segunda pior no exato de n = 7 (791,
+   contra 175 da MCQ simples). O nó dela é barato em número e caro em trabalho: o pior grafo dela é o **completo**
+   (ω = n em todas as linhas), justamente o grafo mais fácil, onde ela gasta uma coloração inteira por nó.
+2. **No exato, a MCQ simples tem o menor pior caso em n = 7** (175) e a menor razão de crescimento, junto com a busca
+   por metades (1.40 nas duas em n = 7). Até n = 6 a subida (listar cliques) ainda ganha, porque o custo dela por
+   clique é 1 passo; a partir de n = 7 o 2^n dela passa na frente.
+3. **A descida R3 paga caro no grafo sem arestas** (ω = 1 é o pior dela de 3 a 7 vértices): cada vértice tem todas
+   as ausentes, e as reduções P2 e a escolha do vértice com mais ausentes varrem tudo em cada nó.
+4. **No adversarial de n = 18, descida R3, MCQ e MCQ-DSATUR ficam na mesma faixa** (10130, 11560, 11703). A busca é
+   fraca: a MCQ em n = 14 parou em 926, menos que o dobro do valor de n = 10, o que indica morro raso e não pior
+   caso. Esta linha não ordena os três.
+5. **Força bruta e subida seguem exponenciais** (razões perto de 2.5 e 2).
+
+**Consequência para o critério do Guilherme.** Contado com passo justo, nenhuma peça nova bate a MCQ simples no pior
+caso exato medido. O que custa caro em cada método é o trabalho dentro do nó (coloração, reduções), não o número de
+nós. Regra registrada como X23 em [[research/labs/clique-maximo-espacos/regras-de-exclusao.md]].
 
 ## Limites declarados
 

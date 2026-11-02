@@ -233,6 +233,22 @@ Leitura:
   e o de A, C, D e E não depende.
 - E (metades) é o pior: as arestas cruzadas crescem como (k/2)².
 
+**Os modos C, D e E também são contas sobre números.** Observação do Guilherme: A e B
+transformavam números (G = 509 → 198), e C, D e E tinham sido explicados conjunto por conjunto.
+Mas os três também são "copiar números de camada e fazer AND", como o modo A. Só muda **quais**
+cópias entram. Script: `node modos-numeros-5v.js` (em `experimentos/`), no grafo de 5 vértices
+sem {1,3} e {4,5}. Modo C, camada 4:
+
+```
+copia de L3 (sem o ultimo)         10100 = 20
+copia de L3 (sem o penultimo)      10111 = 23
+copia de G (penultimo-ultimo)      00011 = 3
+AND                                00000 = 0
+```
+
+Na camada 3, a saída é `todos: A=198 B=198 C=198 D=198 E=198`. Na camada 4, ela é
+`todos: A=0 B=0 C=0 D=0 E=0`.
+
 **Família diferente: modos que contam em vez de marcar.** Eles dão o **número** de cliques da
 camada, e não as luzes:
 

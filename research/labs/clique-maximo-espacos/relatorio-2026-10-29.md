@@ -593,6 +593,98 @@ ramificação em 40 grafos de 70 vértices; mesmos grafos de dobra-local.js). Ca
 **Precedência.** Ordem pelas cores com corte c_i ≤ recorde é a MCQ de Tomita e Seki (2003) `[NÃO LIDO — atribuição de
 memória]`.
 
+## 20. Regras de exclusão para uma abordagem nova (acréscimo de 2026-11-01)
+
+**Pedido do Guilherme.** Ele quer voltar ao conceito inicial: usar os índices para achar os cliques, porque no papel
+o problema está todo escrito, e primos-mod faz uma relação direta entre cliques e arestas. Na visão dele, para bater
+todos os algoritmos que existem é preciso uma abordagem nova, e essa abordagem tem regras de exclusão (o que não
+fazer). Esta seção levanta essas regras a partir do que este lab mediu ou provou. Cada regra diz o que exclui, a
+evidência e onde ela está.
+
+### A. Regras sobre a representação
+
+**X1. Não trocar só a codificação.** Primo por aresta, bits e mdc guardam a mesma informação: um conjunto. Mudar de
+um para o outro não muda quantos candidatos são conferidos, só o preço de cada conferência. Evidência: na §14,
+primos-mod conferiu o mesmo número de subconjuntos que a força bruta, com custo entre 1292.9 e 6526.1 ns por conferência,
+contra 14.0 a 52.6 ns da força bruta. O lab legado já tinha medido o mesmo (N-008; `primos-vs-bits-2026-10-29.md`).
+
+**X2. Não contar como "uma operação" algo cujo número cresce com o grafo.** A multiplicação única do triângulo
+(§12) funciona, mas o produto tem 2998780 bits para n = 60. Uma operação sobre um número de tamanho n³ não é uma
+operação de tempo constante.
+
+**X3. Não pré-calcular a resposta e chamar isso de consulta.** O número da camada L_m e a tabela do mod (§11) dão
+a resposta numa conta só, mas montar o número ou a tabela já é resolver o problema. O custo só muda de lugar.
+
+### B. Regras sobre a lógica
+
+**X4. Um teste "E" não responde um "OU".** Um mod confere se UM clique candidato está inteiro (todas as arestas
+dele, um E). "Existe clique de tamanho k" é um OU sobre todos os candidatos. Prova na §11: um único N mod K = 0 que
+servisse para todo grafo exigiria K dividindo o conjunto de arestas de cada candidato. A interseção desses conjuntos
+é vazia, então K = 1. Qualquer abordagem nova precisa de um mecanismo para o OU que não seja passar candidato por
+candidato.
+
+**X5. Não somar remoções por aresta sem tratar a sobreposição.** Tirar uma aresta do K5 remove 1 3 3 1 cliques
+(quem contém as duas pontas). Tirar duas remove 2 5 4 1, não 2 6 6 2, porque os cliques com as duas arestas
+cairiam duas vezes (`removidos.js 45,15`, scratchpad da sessão de 2026-11-01). Contar pelas arestas exige
+inclusão–exclusão, que tem um termo por grupo de arestas ausentes.
+
+**X6. Não confiar em regra de escolha sem prova.** Na §10, "o vértice de maior grau está num clique máximo" falhou
+736 vezes, "mais triângulos" falhou 173 e "menor grau fica fora" falhou 7342. Só sobreviveram as regras com prova
+curta (P1–P4).
+
+### C. Regras sobre o trabalho
+
+**X7. Não visitar todos os 2^n subconjuntos, nem em lote.** A peneira das §13–§14 custa perto de 1 ns por palavra,
+o mais barato de todos os métodos, e mesmo assim perdeu: em G(27, 0.5) ela leu 251658240 palavras, e a ramificação
+visitou 18 nós.
+
+**X8. Não fazer o mesmo trabalho duas vezes.** A peneira antiga apagava cada bit entre 9.27 e 73.75 vezes nos grafos
+aleatórios de 30 vértices (§15). Construir em vez de apagar zerou a repetição e cortou o trabalho por ordens de grandeza.
+
+**X9. Não listar todos os cliques para achar o maior.** A subida por candidatos e a dobra custam um passo por clique
+que existe, e o grafo completo de 24 vértices tem 16777215 cliques (§13). Clique pequeno que não pode bater o
+recorde não deve ser construído.
+
+**X10. Não crescer de baixo para cima sem um limite.** Na §19, a direção crescente fez mais nós que a decrescente
+em todos os grafos, por exemplo 11662385 contra 9664433 em G(300, 0.7). Achar cedo um clique grande é o que deixa o
+corte trabalhar.
+
+**X11. Não gastar mais conferindo do que a busca economiza.** A redução P1 + P3 da §10 piorou nos grafos ralos:
+em G(30, 0.3), de 761 para 6981 conferências. No Moon–Moser ela ajudou, de 332235 para 1176.
+
+### D. Regras sobre a medição
+
+**X12. Não julgar pelo relógio sem contar operações.** Na §18 a dobra ficou de 5 a 14 vezes mais rápida só por
+implementação. Na §19, "decrescente, L=0" fez o mesmo número de nós da ramificação e ainda assim foi mais rápida no
+relógio. Tempo sozinho mistura ideia com código.
+
+**X13. Não declarar vitória em grafos fáceis.** Grafos aleatórios ralos são resolvidos em microssegundos por
+qualquer método decente. Os casos que separam métodos são os densos e os de muitos cliques máximos (G(200, 0.9) estourou
+o teto de 30 s em todos os métodos da §17 à §19; Moon–Moser tem 3^(n/3) cliques maximais).
+
+**X14. Não comparar só com o algoritmo que nós escrevemos.** A ramificação deste lab é a MCQ, de 2003. "Bater todos os
+algoritmos" exige comparar com os resolvedores de ponta (família MCS, BBMC, MoMC, LMC) nos grafos de teste públicos
+(DIMACS, BHOSLIB) `[NÃO LIDO — nomes de memória; nenhum foi rodado]`.
+
+### E. Regras vindas da teoria (não medidas aqui)
+
+**X15. Não esperar um algoritmo subexponencial no pior caso.** Sob a Hipótese do Tempo Exponencial (ETH), clique
+máximo não tem algoritmo 2^{o(n)} `[NÃO LIDO — resultado conhecido, citado de memória]`. Então "bater todos" quer
+dizer uma de duas coisas: uma base exponencial menor no pior caso, ou ganhar de verdade numa família grande e bem
+definida de grafos. Prometer as duas ao mesmo tempo sem prova cai em §2.2 do AGENTS.md.
+
+**X16. Não reinventar a visão pelas arestas ausentes sem comparar.** "Cada aresta ausente proíbe pegar as duas
+pontas" é exatamente cobertura de vértices no grafo complemento: o clique máximo é o complemento da menor cobertura
+das arestas ausentes. Essa visão tem algoritmos parametrizados conhecidos `[NÃO LIDO]`, e uma abordagem nova pelos
+índices das arestas precisa se medir contra eles.
+
+### O que sobra permitido
+
+O que as regras deixam aberto `[juizo]`: um mecanismo para o OU que não passe candidato por candidato (X4); um limite
+superior mais forte que as cores e barato de calcular (X10, X11); e estrutura aritmética do próprio grafo, como nos
+grafos de Paley, onde a contagem por camada tem fórmula fechada (lab `sato-tate-vertical-cliques`). Isso é lista de
+direções, não hipótese testada.
+
 ## Limites declarados
 
 - Amostras pequenas (4 grafos por família na seção 8; uma semente). Nada sobre n assintótico.

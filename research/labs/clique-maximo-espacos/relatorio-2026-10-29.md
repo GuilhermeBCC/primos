@@ -711,6 +711,39 @@ A coluna das repetições (1 4 6 4 1) é a linha 4 do triângulo de Pascal. É a
 remove exatamente essas aparições, uma por camada. O script também lista, para a camada pedida, em quais cliques cada
 índice de aresta aparece.
 
+## 22. Onde a dobra gasta: o gargalo (acréscimo de 2026-11-02)
+
+**Pergunta do Guilherme.** A dobra (§15–§16) acha os cliques sem repetição. Onde fica o gargalo?
+
+`node experimentos/gargalo-dobra.js` (a mesma dobra de peneira-com-poda.js, com lista de palavras vivas e ordem natural,
+instrumentada; grafos de 30 vértices):
+
+| grafo | ω | leituras | vazias | cliques guardados | tamanho com mais cliques | cliques menores que ω | vértice mais caro |
+|---|---|---|---|---|---|---|---|
+| G(30, 0.5) | 6 | 2911 | 2206 (75.8%) | 1367 | 3 (549) | 1363 (99.7%) | v29: 20.6% |
+| G(30, 0.7) | 9 | 26789 | 19013 (71.0%) | 21189 | 5 (6614) | 21161 (99.9%) | v29: 22.1% |
+| G(30, 0.9) | 16 | 759084 | 404312 (53.3%) | 1755761 | 9 (376865) | 1755747 (100.0%) | v29: 28.3% |
+| Moon–Moser 30 | 10 | 262132 | 131056 (50.0%) | 1048575 | 8 (295245) | 989526 (94.4%) | v29: 37.5% |
+
+Cliques guardados por tamanho, de 1 até ω, em G(30, 0.9):
+30 398 3098 15824 56184 143281 267416 368796 376865 284415 156947 62115 17028 3037 313 14.
+
+Com o corte por cores (mesmo script), as leituras caem para 473, 4303, 12947 e 30. Mesmo assim, de 34.1% a 66.2% delas
+ainda acham palavra vazia nos três aleatórios, e de 98.5% a 100.0% dos cliques guardados são menores que ω.
+
+**Leitura.**
+1. **O gargalo principal são os degraus do meio.** Quase todos os cliques guardados (de 94.4% a 100.0%) são menores
+   que o clique máximo. Eles só servem de degrau para construir os maiores. A contagem por tamanho tem a forma de
+   uma linha do triângulo de Pascal: sobe, faz pico no meio e desce. Em G(30, 0.9) o pico é o tamanho 9, com 376865
+   cliques, contra 14 cliques do tamanho máximo, 16. É a mesma forma da §21 (1 4 6 4 1): o meio é a parte grossa.
+2. **O segundo gargalo é ler palavra vazia.** De 50.0% a 75.8% das leituras sem corte não acham nada. A dobra
+   pergunta "tem clique aqui que pode ganhar o vértice k?" em lugares onde a resposta é não.
+3. **O último vértice é o mais caro.** Na ordem natural, o vértice 29 tem mais vizinhos antes dele, então concentra
+   de 20.6% a 37.5% das leituras.
+
+A repetição foi zerada (§15), mas a dobra continua obrigada a construir cada degrau antes de subir (regra X9 em
+[[research/labs/clique-maximo-espacos/regras-de-exclusao.md]]).
+
 ## Limites declarados
 
 - Amostras pequenas (4 grafos por família na seção 8; uma semente). Nada sobre n assintótico.

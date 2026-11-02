@@ -3,8 +3,8 @@ id: research.projecao.fila-oportunidades
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-criado_em: 2026-10-31
-atualizado_em: 2026-10-31
+criado_em: 2026-11-02
+atualizado_em: 2026-11-02
 ---
 
 # Fila de oportunidades — projeção
@@ -12,7 +12,7 @@ atualizado_em: 2026-10-31
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 967.
+Total: 968.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -115,8 +115,8 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-965 | `pesquisa` | aberta | — | RC-T-280 | 2026-10-31 | [[research/oportunidades/OP-965-evento-de-saida-de-bloqueada-sem-campo-estruturado-de-causa-]] |
 | OP-966 | `defeito` | aberta | — | RC-T-281 achado 1; T-281 propostas.md | 2026-10-31 | [[research/oportunidades/OP-966-teste-do-indice-de-pareceres-nao-prende-a-janela-racy-varian]] |
 | OP-967 | `pesquisa` | aberta | — | T-282 | 2026-10-31 | [[research/oportunidades/OP-967-ler-o-corpo-de-ipz01-teoremas-3-a-5-para-o-circuito-s-s-e-a-]] |
-| OP-968 | `defeito` | aberta | — | T-282 | 2026-10-31 | [[research/oportunidades/OP-968-t-282-devolvida-motivo-do-evento-000009-e-x-por-erro-do-inte]] |
 | OP-969 | `registro` | aberta | — | T-282 | 2026-10-31 | [[research/oportunidades/OP-969-proof-paperindex-lean-de-anthropics-formal-math-nao-foi-copi]] |
+| OP-970 | `pesquisa` | aberta | — | ideia do dono em chat, 2026-11-02 (tabela n=0..35) | 2026-11-02 | [[research/oportunidades/OP-970-primos-da-forma-2-n-3-quais-expoentes-e-o-que-bloqueia-os-ou]] |
 
 ## Aceitas
 
@@ -348,7 +348,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-681 | `registro` | em_tarefa | — | DEC-009 secao 5, item aberto; constituido com portador apos parecer adversarial medir que o item sem portador era teste impossivel | 2026-09-08 | [[research/oportunidades/OP-681-guardiao-da-barra-de-evidencia-o-que-impede-o-fluxo-de-afrou]] |
 | OP-692 | `pesquisa` | em_tarefa | — | DEC-011, licao 4 (programa antes do enxame) | 2026-09-09 | [[research/oportunidades/OP-692-o-acervo-nao-declara-qual-problema-do-milenio-mira-nem-a-rot]] |
 | OP-694 | `defeito` | em_tarefa | — | DEC-011, licao 3 (prioridade sem publicar) | 2026-09-09 | [[research/oportunidades/OP-694-nenhum-artefato-do-acervo-tem-prova-de-existencia-fora-deste]] |
-| OP-962 | `pesquisa` | em_tarefa | — | dono (chat 2026-10-29) + busca do arquiteto | 2026-10-29 | [[research/oportunidades/OP-962-anthropic-publicou-refutacao-independente-de-eth-anthropics-]] |
 
 ## Sem desfecho (a tarefa terminou e nada as resolveu)
 
@@ -1011,4 +1010,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-943 | `registro` | encerrada | — | T-270 | 2026-10-26 | [[research/oportunidades/OP-943-sidecars-de-fontes-t225-dizem-que-o-license-nao-foi-baixado-]] |
 | OP-947 | `defeito` | encerrada | — | T-272 (revisor-integrador, integrador-T272-s1) | 2026-10-26 | [[research/oportunidades/OP-947-t-273-e-t-274-criadas-sem-apontar-rc-t-272-nem-as-correcoes-]] |
 | OP-952 | `registro` | encerrada | — | T-276 proposta 3 (RC-T-276, achado 4) | 2026-10-27 | [[research/oportunidades/OP-952-o-objetivo-7-algoritmo-polinomial-para-clique-maximo-equival]] |
+| OP-962 | `pesquisa` | encerrada | — | dono (chat 2026-10-29) + busca do arquiteto | 2026-10-29 | [[research/oportunidades/OP-962-anthropic-publicou-refutacao-independente-de-eth-anthropics-]] |
+| OP-968 | `defeito` | encerrada | — | T-282 | 2026-10-31 | [[research/oportunidades/OP-968-t-282-devolvida-motivo-do-evento-000009-e-x-por-erro-do-inte]] |
 

@@ -1,0 +1,20 @@
+---
+id: research.historico.oportunidades-op-970-primos-da-forma-2-n-3-quais-expoentes-e-o-que-bloqueia-os-ou
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-970-primos-da-forma-2-n-3-quais-expoentes-e-o-que-bloqueia-os-ou.md
+criado_em: 2026-11-02
+atualizado_em: 2026-11-02
+---
+
+# Histórico — OP-970-primos-da-forma-2-n-3-quais-expoentes-e-o-que-bloqueia-os-ou.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-11-02 | sistema | ideia do dono em chat, 2026-11-02 (tabela n=0..35) | criacao | achado em ideia do dono em chat, 2026-11-02 (tabela n=0..35): Primos da forma 2^n + 3: quais expoentes, e o que bloqueia os outros | 000c412d5641 |
+| 2 | 2026-11-02 | arquiteto | ordem do dono em chat, 2026-11-02 | extensao | preenche o corpo da OP com a ideia do dono (tabela 2^n+3, n=0..35), a conferencia por research/evidencias/potencias-2-mais-3.js (tabela confere; 16 expoentes ate 300; bloqueios por 5,7,11,13,19) e a busca de duplicata | b41d4bffe79f |

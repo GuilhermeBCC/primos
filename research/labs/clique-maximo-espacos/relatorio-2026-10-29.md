@@ -994,6 +994,38 @@ recorde inicial k − 1, parando no primeiro clique de k vértices.
 `[NÃO LIDO]`. A dificuldade concentrada perto do limiar é o fenômeno de transição de fase em problemas
 NP-completos `[NÃO LIDO — atribuição de memória]`.
 
+## 28. Busca por metades nas camadas, pergunta a pergunta (acréscimo de 2026-11-02)
+
+**Desenho do Guilherme.** Sem dividir o grafo (§27, X20). Perguntar na camada central se existe clique daquele
+tamanho. Se existe, procurar acima, na camada 3/4; se não, abaixo, na camada 1/4; sempre dividindo por dois.
+
+`node experimentos/busca-por-metades.js` (PASSOU; = ramificação em 180 grafos de 12, 20 e 30 vértices). Cada
+pergunta: camada, resposta, nós gastos.
+
+| grafo | ω | perguntas | total | K_ω + K_{ω+1} | MCQ de uma vez |
+|---|---|---|---|---|---|
+| G(51, 0.5) | 7 | K26 não 1, K13 não 1, K7 sim 24, K10 não 8, K8 não 28 | 62 | 24 + 28 = 52 | 48 |
+| G(51, 0.9) | 22 | K26 não 1, K13 sim 20, K19 sim 20, K22 sim 30, K24 não 40, K23 não 109 | 220 | 30 + 109 = 139 | 183 |
+| G(100, 0.7) | 14 | K51 não 1, K26 não 9, K13 sim 128, K19 não 218, K16 não 1319, K14 sim 1301, K15 não 2678 | 5654 | 1301 + 2678 = 3979 | 3482 |
+| G(100, 0.9) | 31 | K51 não 1, K26 sim 28, K38 não 181, K32 não 56257, K29 sim 2053, K30 sim 6578, K31 sim 12261 | 77359 | 12261 + 56257 = 68518 | 70887 |
+| Moon–Moser 60 | 20 | K31 não 1, K16 sim 21, K23 não 1, K19 sim 21, K21 não 1, K20 sim 21 | 66 | 21 + 1 = 22 | 21 |
+
+**Leitura.**
+1. **A divisão por dois acha ω em poucas perguntas:** de 5 a 7 nestes grafos.
+2. **Perguntas longe de ω são quase de graça.** O centro (K26, K51) e o 1/4 ou 3/4 longe do limiar custaram de 1 a
+   28 nós, com uma exceção: K38 em G(100, 0.9), 181 nós.
+3. **Duas perguntas são obrigatórias e caras:** "existe K_ω?" (sim) e "existe K_{ω+1}?" (não). A busca por metades
+   sempre termina fazendo as duas, porque é assim que ela confirma a resposta. Em G(100, 0.9) só elas somaram 68518
+   dos 77359 nós.
+4. **A MCQ de uma vez custa perto da soma dessas duas** (70887 contra 68518 em G(100, 0.9); 3482 contra 3979 em
+   G(100, 0.7)). Ela também acha um K_ω e prova que não há K_{ω+1}, só que numa passada. A busca por metades acrescenta
+   as perguntas de fora, então fica igual ou um pouco acima. No Moon–Moser, 66 contra 21.
+5. **Conclusão** `[juizo]`: o caminho por metades está certo e é o mais curto em número de perguntas, mas o custo
+   não está no caminho, está nas duas perguntas do limiar. Para bater a ramificação, o que precisa ficar mais barato
+   é responder "existe K_{ω+1}?" com "não". Isso confirma a regra X19.
+
+**Precedência.** Busca binária sobre a versão de decisão `[NÃO LIDO]`, como na §27.
+
 ## Limites declarados
 
 - Amostras pequenas (4 grafos por família na seção 8; uma semente). Nada sobre n assintótico.

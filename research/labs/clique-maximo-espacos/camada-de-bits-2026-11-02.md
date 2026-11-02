@@ -258,6 +258,55 @@ camada, e não as luzes:
 - para 3t-cliques, há a técnica de montar um grafo cujos vértices são os t-cliques e contar
   triângulos nele com multiplicação de matrizes [relato: Nešetřil–Poljak 1985, não lido].
 
+## Modos diretos e busca binária nas camadas (acréscimo de 2026-11-02)
+
+**Modos diretos.** Dois modos vão de G a qualquer camada sem passar pelas de baixo:
+
+- **B**, que apaga pelas arestas ausentes;
+- **F** (novo), que faz o AND das k(k−1)/2 cópias de G, uma para cada aresta do grupo. É o primo-mod da
+  §11 do relatório, aplicado ao número inteiro.
+
+No grafo de 6 vértices sem {1,2} e {5,6}, os dois vão de 16382 direto a 3264, os 4-cliques
+(`direto6v.js`, rodado em chat, no scratchpad da sessão).
+
+**Pergunta do Guilherme.** Isso faz deles o melhor modo para a busca binária nas camadas, que é o
+desenho da §28 do relatório (perguntar no meio; se sim, sobe; se não, desce)? Script:
+`node busca-binaria-camadas.js` (em `experimentos/`).
+
+Parte 1, por fórmula (montar a camada inteira, sem parar cedo):
+
+| n | ω | ausentes | perguntas | binária F | binária B | escada C até ω+1 | F / escada |
+|--:|--:|--:|---|--:|--:|--:|--:|
+| 20 | 5 | 95 | K11 não, K6 não, K3 sim, K4 sim, K5 sim | 1.00e+7 | 2.17e+7 | 180747 | 55.4 |
+| 20 | 12 | 20 | K11 sim, K16 não, K13 não, K12 sim | 2.42e+7 | 7.53e+6 | 2.96e+6 | 8.2 |
+| 30 | 7 | 218 | K16 não, K8 não, K4 sim, K6 sim, K7 sim | 1.77e+10 | 3.36e+10 | 2.60e+7 | 680.3 |
+| 40 | 28 | 78 | K21 sim, K31 não, K26 sim, K28 sim, K29 não | 3.83e+13 | 1.27e+13 | 3.29e+12 | 11.6 |
+
+Parte 2, em grafos reais. O modo F para na primeira luz acesa quando a resposta é "sim". A
+escada usa o modo D só sobre os cliques que existem:
+
+| grafo | ω | perguntas (camada, resposta, leituras) | binária F | escada | binária / escada |
+|---|--:|---|--:|--:|--:|
+| G(16, 0.5) | 6 | K9 não 19160, K5 sim 1834, K7 não 21282, K6 sim 4184 | 46460 | 1307 | 35.5 |
+| G(16, 0.9) | 10 | K9 sim 859, K13 não 5669, K11 não 50366, K10 sim 2067 | 58961 | 53929 | 1.1 |
+| G(20, 0.5) | 5 | K11 não 322277, K6 não 72687, K3 sim 21, K4 sim 761, K5 sim 5469 | 401215 | 1688 | 237.7 |
+| G(24, 0.5) | 5 | K13 não 5991901, K7 não 655378, K4 sim 412, K5 sim 4507, K6 não 251273 | 6903471 | 5056 | 1365.4 |
+| G(24, 0.85) | 11 | K13 não 13629699, K7 sim 11964, K10 sim 381236, K11 sim 791649, K12 não 14602722 | 29417270 | 288863 | 101.8 |
+
+**Leitura.**
+
+- **Não: para a busca binária, os modos diretos são o pior caminho.** Eles perderam para a escada em
+  todos os casos, de 1.1 a 1365.4 vezes.
+- **Por quê.** A primeira pergunta cai no meio, e o meio é a **maior** camada: C(n, n/2). Um "não"
+  obriga a ler a camada inteira, porque o modo direto não sabe quais luzes pular. A escada só visita
+  grupos que crescem de um clique que já existe. As luzes apagadas de baixo nunca viram trabalho em
+  cima.
+- **Isso confirma a §28 por outro lado.** Lá, a busca binária deu certo porque cada pergunta usava
+  ramificação, que poda. Com modo direto não há poda. Os modos que usam a camada de baixo (A, C, D)
+  é que poupam, porque a camada de baixo funciona como poda.
+- Onde o modo direto serve (juízo): para perguntar sobre um k pequeno, ou para conferir de uma vez um
+  k que já se suspeita.
+
 ## Perguntas abertas (hipóteses)
 
 - ~~Existe uma ordem dos k-conjuntos em que as k cópias tenham, todas, poucos blocos?~~ Respondida

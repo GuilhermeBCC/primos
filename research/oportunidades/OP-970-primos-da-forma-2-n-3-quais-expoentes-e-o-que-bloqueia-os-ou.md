@@ -134,6 +134,44 @@ aritmética de Z_p (circulantes, Paley). Nesses casos o que é exclusivo de prim
 - a multiplicação por qualquer número diferente de 0 é uma simetria possível, e é ela que
   permite fixar uma aresta no Paley.
 
+## Relação 5 (2026-11-02, pergunta do dono): as arestas desses grafos se relacionam de forma mais regular?
+
+**Ligação com o cone.** Na aba "Todos os cliques em 3D" de
+`research/labs/clique-maximo-espacos/experimentos/cliques-duas-cores.html`, dois cliques da
+mesma linha se ligam quando trocam um vértice, e a ligação leva o número da aresta formada
+pelos dois vértices trocados. Então "quantas ligações da linha k levam o número da aresta e" é
+igual a quantos K_(k+1) contêm e (dedução, a partir do texto da aba, l. 211 e 649). A pergunta
+"uma aresta tem relação mais regular com as outras?" vira: esse número é igual para todas as
+arestas?
+
+Saída de `node research/evidencias/regularidade-arestas-cone.js` ("valores distintos /
+coeficiente de variação / média", por linha):
+
+| grafo | classes de distância | linha K₃ | linha K₄ | linha K₅ |
+|---|--:|---|---|---|
+| Paley 29 | – | 1 / 0.000 / 6.0 | 1 / 0.000 / 6.0 | (sem K₅) |
+| Paley 41 | – | 1 / 0.000 / 9.0 | 1 / 0.000 / 15.0 | 1 / 0.000 / 5.0 |
+| circulante n=29 (primo) | 9 | 5 / 0.182 | 8 / 0.309 | 7 / 0.537 |
+| circulante n=30 | 8 | 4 / 0.211 | 5 / 0.328 | 5 / 0.476 |
+| aleatório G(29,1/2) | – | 13 / 0.292 | 43 / 0.610 | 42 / 0.918 |
+
+(As outras linhas estão na saída completa.)
+
+- **No Paley, toda aresta é igual a toda outra em todas as linhas**: 1 valor só, variação 0.
+  Toda aresta está em 9 triângulos, 15 K₄ e 5 K₅ (p = 41).
+- **Num circulante, as arestas na mesma distância são iguais.** O número de valores distintos
+  nunca passou do número de classes de distância, nas 8 linhas de circulante da saída, tanto
+  primo quanto composto. Essa regularidade vem do giro, e o giro existe para qualquer n.
+- **Num grafo qualquer, as arestas são bem diferentes:** 43 valores distintos na linha K₄.
+- **O que é do primo:** no Paley, a multiplicação por resíduo (só possível com p primo, ou
+  potência de primo) junta todas as classes de distância numa só.
+
+**Faca de dois gumes (juízo, ligando com o lab de clique):** essa regularidade é o que deixa
+fixar uma aresta na busca (relação 4: 45 → 3 nós no Paley 29). Mas é também o que torna inúteis
+os filtros por nível: se toda aresta tem o mesmo número de vizinhos comuns, o filtro de
+arestas não consegue separar nenhuma. Em `cruzamento-paley.js`, o limite do filtro de arestas
+foi 16 no Paley 61, onde ω = 5.
+
 ## Por que vale
 
 É uma família de primos de forma especial, perto da linha dos primos de Mersenne e de

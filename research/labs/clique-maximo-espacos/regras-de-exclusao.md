@@ -72,6 +72,7 @@ Definido pelo Guilherme em 2026-11-02:
 | X22 | escolher o método conforme a família ou a densidade do grafo | critério | ativa desde 2026-11-02 |
 | X23 | comparar métodos pelo número de nós | medição | ativa desde 2026-11-02 |
 | X24 | herdar as cores do pai para sempre | medição | ativa desde 2026-11-02 |
+| X25 | montar matriz de todas as cliques pequenas para achar a máxima | medição | ativa desde 2026-11-02 |
 
 ## A. Representação
 
@@ -217,6 +218,14 @@ Definido pelo Guilherme em 2026-11-02:
   (`node experimentos/cores-herdadas-grande.js`, relatório §33).
 - **Consequência:** em grafo denso o teto herdado fica preso perto do teto da raiz, porque classe pequena quase nunca
   esvazia. Economizar a coloração precisa de um teto que ainda caia nos nós fundos.
+
+### X25. Não montar matriz de todas as cliques pequenas para achar a máxima
+- **Exclui:** validar conjunto a conjunto por xᵀ(A+I)x (força bruta em matriz) e procurar K_k como triângulo na
+  matriz das cliques de tamanho k/3 (estilo Nešetřil–Poljak `[NÃO LIDO — de memória]`).
+- **Evidência:** pior caso exato em n = 7: MCQ 175, forma 2348, triângulo 11317 passos; crescimento por vértice 1.40,
+  2.58 e 3.22 (`node experimentos/matrizes-passos.js`, relatório §35).
+- **Consequência:** produto de matrizes responde todas as perguntas de uma vez e paga por todas. Linha por linha
+  (P ∩ N(v)), a matriz já está dentro da MCQ.
 
 ## E. Teoria (não medida neste lab)
 

@@ -1294,6 +1294,49 @@ No grafo sem {0,1} e {2,3} as mesmas contas deram 1 5 8 4 0 0, e (b) marcou {0,2
 4. Motzkin–Straus (1965) `[NÃO LIDO — de memória]` é a versão contínua de (a): o máximo de xᵀAx com x ≥ 0 e soma 1
    vale 1 − 1/ω.
 
+## 35. Cruzamentos de matriz no placar de passos (acréscimo de 2026-11-02)
+
+Ordem do Guilherme ("Sim, conta"). Passo elementar igual ao da §31; ler uma entrada de matriz custa 1. Produto de
+matrizes ingênuo: conta as entradas que de fato lê. Os cruzamentos (b) e (d) da §34 são a mesma conta da MCQ, então
+entram como a própria MCQ. Medidos: **forma (a)** (de cima para baixo, valida cada S por xᵀ(A+I)x = |S|²) e
+**triângulo (e)** (para k = 1, 2, …, decide K_k pelo triângulo na matriz de cliques de tamanho perto de k/3, no estilo
+de Nešetřil–Poljak `[NÃO LIDO — de memória]`; para no primeiro k sem triângulo).
+
+`node experimentos/matrizes-passos.js` (PASSOU; os três deram o mesmo ω em todos os grafos de 3 a 7 vértices, nos
+completos e nos do adversarial).
+
+**(1) Pior caso exato.**
+
+| n | MCQ | forma (a) | triângulo (e) |
+|---|---|---|---|
+| 3 | 31 | 36 | 86 |
+| 4 | 54 | 117 | 262 |
+| 5 | 85 | 338 | 889 |
+| 6 | 125 | 911 | 3519 |
+| 7 | 175 | 2348 | 11317 |
+
+Razão pior(n)/pior(n−1), n = 4..7: MCQ 1.74 1.57 1.47 1.40; forma (a) 3.25 2.89 2.70 2.58; triângulo (e) 3.05 3.39
+3.96 3.22.
+
+**(2) Grafo completo.** Em K14: MCQ 889, forma (a) 210, triângulo (e) 78946392 passos (maior matriz com 4008004
+entradas).
+
+**(3) Adversarial** (limite de BAIXO): n = 12, MCQ 604, forma (a) 188042, triângulo (e) 15316285.
+
+**Leitura.**
+1. **Os cruzamentos de matriz perdem para a MCQ em todo pior caso medido.** Em n = 7, a forma (a) gasta 13 vezes e o
+   triângulo (e) 65 vezes os passos da MCQ (2348 e 11317 contra 175). E crescem mais rápido: perto de 2.6 e de 3.2
+   por vértice, contra 1.40.
+2. **A forma (a) é a força bruta escrita em matriz**: o pior dela é o grafo sem arestas (ω = 1), onde testa todos os
+   conjuntos. Só ganha no grafo completo, onde o primeiro conjunto já é clique.
+3. **O triângulo (e) paga o tamanho das matrizes.** As linhas são todas as cliques de tamanho k/3, e no grafo cheio
+   isso é C(n, k/3), que explode (4008004 entradas em K14). O produto rápido de matrizes, que é o que torna esse
+   método o melhor conhecido para k fixo `[NÃO LIDO — de memória]`, troca leituras por contas algébricas e não cabe
+   neste modelo de passo. Mesmo com ele, a matriz continua com C(n, k/3) linhas.
+4. Matriz é boa para responder **muitas perguntas de uma vez** (todas as arestas, todos os pares). Para o clique
+   máximo, a pergunta é uma só, e responder todas junto paga por todas. Regra registrada como X25 em
+   [[research/labs/clique-maximo-espacos/regras-de-exclusao.md]].
+
 ## Limites declarados
 
 - Amostras pequenas (4 grafos por família na seção 8; uma semente). Nada sobre n assintótico.

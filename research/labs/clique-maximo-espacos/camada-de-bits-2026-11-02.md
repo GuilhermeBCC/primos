@@ -451,6 +451,50 @@ DISTANCIA MEDIA até ω é 16.46 para o emparelhamento, 3.92 para cores e 3.23 p
 todas no clique é a ideia dos limites por MaxSAT e "infra-cromáticos" (Li e Quan; San Segundo)
 `[NÃO LIDO — atribuição de memória]`. Não reivindicar como novo.
 
+## Modo contador: a aresta como conjunto, soma no lugar do AND (acréscimo de 2026-11-02)
+
+**Ideia do Guilherme.** "Uma aresta representa um conjunto (exemplo 1 3 3 1). Precisamos dar um valor a esse
+conjunto e uma forma automática de testar se um desses cliques foi completado."
+
+**Leitura usada `[juizo]`.** 1 3 3 1 é a linha 3 do triângulo de Pascal, o perfil de um K_3 completo:
+1 vazio, 3 vértices, 3 arestas e 1 triângulo. Um grupo de k vértices está completo quando tem as C(k,2)
+arestas da linha k.
+
+**Como funciona** (`node experimentos/contador-de-arestas.js`):
+1. Cada grupo de k vértices ganha uma **casa** de b bits num número inteiro.
+2. **O valor do conjunto da aresta e** é K_e, um 1 na casa de cada grupo que contém e.
+3. **N_k = soma dos K_e das arestas presentes.** Cada casa guarda quantas arestas o seu grupo tem.
+4. **Teste automático:** some 2^(b−1) − C(k,2) em toda casa. O bit de cima da casa acende **se e só
+   se** ela tinha C(k,2). Um AND com a máscara dos bits de cima marca todos os cliques de uma vez.
+   b é o menor com 2^(b−1) ≥ C(k,2), então nenhuma casa vaza para a vizinha.
+
+**Exemplo 5v** (sem {1,3} e {4,5}; saída EXEMPLO do script):
+
+| k | bits por casa | alvo | casas (grupo 1 primeiro) | resultado |
+|---|---|---|---|---|
+| 2 | 1 | 1 | 1 0 1 1 1 1 1 1 1 0 | L2 = 509 |
+| 3 | 3 | 3 | 2 3 3 2 2 2 3 3 2 2 | L3 = 198 = bruto |
+| 4 | 4 | 6 | 5 5 5 4 5 | L4 = 0 = bruto |
+
+Conferência: CONFERENCIA 23920/23920 contra força bruta, em todo k, com grafos de 6 vértices
+(1 em cada 7) e 60 grafos aleatórios de 7 a 12 vértices.
+
+**Leitura.**
+- **O modo funciona para todo k**, com uma soma e um teste de bit de cima.
+- **Ele guarda mais que os modos de AND.** A casa diz quantas arestas faltam. Em L4 do 5v, as casas
+  de valor 5 são "quase K_4", e falta só uma aresta. Aqui os 0 da seção anterior ganham uma medida:
+  falta = C(k,2) − casa.
+- **O preço é o tamanho.** Cada grupo gasta b bits em vez de 1. Em n = 30 o script dá TAMANHO
+  12180 bits contra 4060 luzes (k = 3) e 691945800 contra 86493225 (k = 12). O número ainda tem
+  uma casa por grupo de k, a mesma barreira C(n,k) de todos os modos de camada.
+- **Parentesco interno `[juizo]`:** é o primo-mod (§11 do relatório) com soma no lugar de produto.
+  No primo-mod, N é um produto de primos e o grupo está completo quando P_S divide N. Aqui, contar
+  arestas é o expoente desse produto, e completar é a casa chegar ao alvo. É também o modo B pelo
+  avesso: soma as presentes em vez de apagar pelas ausentes.
+
+**Precedência externa.** Somar contadores lado a lado numa palavra e testar pelo bit de cima é a
+técnica SWAR, "SIMD dentro de um registrador" `[NÃO LIDO — de memória]`.
+
 ## Perguntas abertas (hipóteses)
 
 - ~~Existe uma ordem dos k-conjuntos em que as k cópias tenham, todas, poucos blocos?~~ Respondida

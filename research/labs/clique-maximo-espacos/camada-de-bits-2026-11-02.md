@@ -194,6 +194,54 @@ Os casos n = 13 (densidade 0.95) e n = 16 (clique plantado de 16) saíram grafos
 linha deles é a linha do triângulo de Pascal. Isso serve de controle: a camada k do grafo completo
 tem C(n,k) cliques.
 
+## Outros modos além de A e B (acréscimo de 2026-11-02)
+
+Pergunta do Guilherme: existem mais modos? Script: `node camada-outros-modos.js` (em `experimentos/`).
+Com S = {s_1 < … < s_k}:
+
+| modo | regra | o que lê |
+|---|---|---|
+| A | todos os k filhos (S sem um vértice) | k luzes de L_{k−1} |
+| B | apagar pelas arestas ausentes | as arestas ausentes, até achar uma dentro de S |
+| **C** | 2 filhos (sem s_k e sem s_{k−1}) e a aresta {s_{k−1}, s_k} | 2 luzes de L_{k−1} + 1 de G |
+| D | 1 filho (sem s_k) e as k−1 arestas de s_k | 1 luz de L_{k−1} + k−1 de G (a "dobra" da §15 do relatório) |
+| E | metade de baixo e metade de cima, e as arestas cruzadas | 2 luzes de camadas do meio + a·b de G |
+
+**Por que C está certo (dedução).** S sem s_k e S sem s_{k−1} juntos contêm todos os pares de S,
+menos o par {s_{k−1}, s_k}. Esse par vem de G. Então os dois filhos e a aresta bastam.
+
+**Conferência:** `modos A,B,C,D,E = bruto em 99/99 camadas`, nos mesmos 9 grafos da seção
+anterior (n = 10..16, todas as camadas até k = n).
+
+**Leituras por luz nova** (grafo com n = 16, densidade 0.8 e clique plantado de 13):
+
+| modo | k = 3 | k = 4 | k = 6 | k = 8 | k = 12 |
+|---|--:|--:|--:|--:|--:|
+| A | 3.0 | 4.0 | 6.0 | 8.0 | 12.0 |
+| B | 6.5 | 6.1 | 4.9 | 3.7 | 1.8 |
+| **C** | 3.0 | 3.0 | 3.0 | 3.0 | 3.0 |
+| D | 3.0 | 4.0 | 6.0 | 8.0 | 12.0 |
+| E | 4.0 | 6.0 | 11.0 | 18.0 | 38.0 |
+
+Leitura:
+
+- **C lê sempre 3 luzes, em qualquer camada.** O modo A lê k. Para clique grande, C é k/3 vezes
+  mais barato que A.
+- Na ordem por giros em Z_p, todo pedaço fixo de um conjunto é um giro (S0 + t). Então C também
+  vira **3 giros por órbita**, em qualquer k (dedução, não medida aqui).
+- B lê pouco em camadas altas porque acha logo uma aresta ausente. O número dele depende do grafo,
+  e o de A, C, D e E não depende.
+- E (metades) é o pior: as arestas cruzadas crescem como (k/2)².
+
+**Família diferente: modos que contam em vez de marcar.** Eles dão o **número** de cliques da
+camada, e não as luzes:
+
+- o binômio corrigido (inclusão-exclusão sobre as arestas ausentes), em
+  [[research/labs/clique-maximo-espacos/binomio-corrigido-2026-10-29.md]];
+- traço(A³)/6 e a multiplicação de números grandes, na §12 do relatório;
+- para 3t-cliques, há a técnica de montar um grafo cujos vértices são os t-cliques e contar
+  triângulos nele com multiplicação de matrizes [relato: Nešetřil–Poljak 1985, não lido].
+
 ## Perguntas abertas (hipóteses)
 
 - ~~Existe uma ordem dos k-conjuntos em que as k cópias tenham, todas, poucos blocos?~~ Respondida

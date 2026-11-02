@@ -169,6 +169,31 @@ em blocos do mesmo tamanho, e com p perto de 64 o modo A fica a 5% do piso de pa
 que dá **dentro da camada**. O tamanho da camada continua C(n,k): a ordem nova arruma a fila, mas
 não encurta. O muro (listar a camada inteira) não mudou.
 
+## Cliques grandes: todas as camadas, até k = n (acréscimo de 2026-11-02)
+
+Pedido do Guilherme: os testes acima foram só até k = 5; testar cliques maiores. Script:
+`node camada-cliques-grandes.js` (em `experimentos/`). Os três métodos (modo A, modo B e giro em Z_p)
+rodam em **todas** as camadas, de k = 3 até k = n. Os grafos são densos, alguns com clique plantado,
+para que existam cliques grandes. Cada camada é comparada com a força bruta. Saída:
+
+| n | densidade | clique plantado | maior clique | cliques por camada, k = 3, 4, … (força bruta) | A = B = giro = bruto |
+|--:|--:|--:|--:|---|:-:|
+| 10 | 0.9 | 0 | 7 | 96 129 102 44 8 | sim |
+| 10 | 0.5 | 9 | 9 | 94 136 131 85 36 9 1 | sim |
+| 12 | 0.85 | 0 | 9 | 175 315 371 287 141 40 5 | sim |
+| 12 | 0.6 | 11 | 11 | 186 365 497 483 337 166 55 11 1 | sim |
+| 13 | 0.95 | 0 | 13 | 286 715 1287 1716 1716 1287 715 286 78 13 1 | sim |
+| 14 | 0.7 | 12 | 13 | 314 771 1357 1772 1744 1295 716 286 78 13 1 | sim |
+| 14 | 0.9 | 0 | 9 | 239 432 489 350 154 38 4 | sim |
+| 16 | 0.8 | 13 | 13 | 471 1303 2543 3622 3830 3019 1758 737 211 37 3 | sim |
+| 16 | 0.5 | 16 | 16 | 560 1820 4368 8008 11440 12870 11440 8008 4368 1820 560 120 16 1 | sim |
+
+`CONFERENCIA | camadas iguais nos 3 metodos e na forca bruta: 99/99 | maior clique testado: k=16`.
+
+Os casos n = 13 (densidade 0.95) e n = 16 (clique plantado de 16) saíram grafos completos, e a
+linha deles é a linha do triângulo de Pascal. Isso serve de controle: a camada k do grafo completo
+tem C(n,k) cliques.
+
 ## Perguntas abertas (hipóteses)
 
 - ~~Existe uma ordem dos k-conjuntos em que as k cópias tenham, todas, poucos blocos?~~ Respondida

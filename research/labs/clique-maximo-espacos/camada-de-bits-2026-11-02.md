@@ -356,6 +356,33 @@ Script: `node grafo-inteiro.js` (em `experimentos/`). Saída:
   espectros) ou **exatas e difíceis** (Motzkin–Straus). É a mesma troca da §35: a matriz responde
   muitas perguntas juntas, e o clique máximo é uma pergunta só.
 
+**O que a poda espectral poupa, em tempo** (pergunta do Guilherme: comparar o tempo dos tamanhos
+removidos com o tempo de calcular λ1). Script: `node espectro-poda.js` (em `experimentos/`). A
+busca binária usa uma ramificação com teto de cores por pergunta, como na §28 do relatório. Saída:
+
+| grafo | ω | λ1 (ms) | piso..teto | removidos | verificar removidos por modo F (leituras) | binária em [1, n]: perguntas / nós / ms | binária em [piso, teto] |
+|---|--:|--:|---|---|--:|---|---|
+| G(30, 0.5) | 6 | 12.9 | 2..15 | 16 de 30 | 6.71e+10 | 5 / 34 / 0.6 | 4 / 29 / 0.2 |
+| G(60, 0.5) | 8 | 15.5 | 3..31 | 31 de 60 | 2.28e+20 | 6 / 160 / 0.8 | 5 / 155 / 1.0 |
+| G(60, 0.9) | 26 | 15.7 | 10..54 | 15 de 60 | 6.22e+11 | 6 / 367 / 1.3 | 5 / 206 / 0.8 |
+| G(100, 0.5) | 9 | 36.9 | 2..50 | 51 de 100 | 8.47e+32 | 7 / 632 / 2.1 | 6 / 809 / 2.5 |
+| G(100, 0.7) | 16 | 71.6 | 4..71 | 32 de 100 | 2.07e+28 | 6 / 3859 / 13.2 | 6 / 4466 / 19.6 |
+| G(150, 0.5) | 10 | 72.9 | 3..77 | 75 de 150 | 1.61e+48 | 7 / 7088 / 21.2 | 7 / 6454 / 16.5 |
+
+(as linhas G(30, 0.9) e G(60, 0.7) estão na saída do script)
+
+- **Contra o modo F, a poda parece gigante:** os tamanhos removidos custariam até 1.61e+48 leituras.
+  Mas ninguém verifica esses tamanhos assim.
+- **Contra a busca binária com ramificação, a poda quase não poupa.** As perguntas longe de ω já
+  eram quase de graça: é a leitura 2 da §28. A busca com o intervalo podado economizou no máximo
+  uma pergunta. Em G(100, 0.5) e G(100, 0.7), ela gastou **mais** nós, porque o caminho das perguntas
+  mudou.
+- **Calcular λ1 custou mais que a busca inteira** em todos os casos medidos: de 10.1 a 72.9 ms,
+  contra 0.2 a 21.2 ms da busca. A potência da matriz com 2000 passos é cara, e um λ1 com menos
+  passos custaria menos `[hipotese]`. Mas a poda não tem o que poupar, porque o custo está nas duas
+  perguntas do limiar (K_ω e K_{ω+1}), e o espectro não chega perto delas.
+- **Juízo:** o espectro corta o que já era barato. Um teto só ajuda se ficar perto de ω+1.
+
 **Não medido, e é o próximo candidato forte:** o número theta de Lovász, ϑ(Ḡ). Ele olha o grafo
 inteiro, é um teto calculável em tempo polinomial (programação semidefinida) e fica entre ω e o
 número cromático `[NÃO LIDO — de memória]`. É o melhor teto "de uma vez" conhecido, e este lab ainda

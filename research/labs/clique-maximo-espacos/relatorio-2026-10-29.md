@@ -1068,6 +1068,49 @@ poupa uma subárvore inteira) e cores gulosas embaixo, pode transformar o corte 
 **Precedência.** Recoloração (Re-NUMBER) é da MCS de Tomita et al.; DSATUR é de Brélaz (1979); tetos por coloração
 mais fortes, com raciocínio de MaxSAT, aparecem em MaxCLQ, LMC e MoMC `[NÃO LIDO — atribuição de memória]`.
 
+## 30. Placar novo: passos no pior caso (acréscimo de 2026-11-02)
+
+**Critério do Guilherme** (registrado em [[research/labs/clique-maximo-espacos/regras-de-exclusao.md]]): solução
+elegante e geral, com o menor número de passos no **pior** caso; tempo é só pista. Esta seção troca o placar: em vez
+de média ou famílias escolhidas, mede o máximo de passos de cada método sobre os grafos de cada tamanho.
+
+`node experimentos/pior-caso.js` (PASSOU; os seis métodos deram o mesmo ω em todos os grafos rotulados de 3 a 7
+vértices).
+
+**(1) Pior caso exato** (todos os grafos rotulados; 2097152 grafos em n = 7). Célula: maior número de passos.
+
+| n | força bruta | subida | MCQ | MCQ-DSATUR | descida R3 | metades |
+|---|---|---|---|---|---|---|
+| 3 | 5 | 7 | 4 | 4 | 3 | 8 |
+| 4 | 12 | 15 | 5 | 5 | 5 | 10 |
+| 5 | 27 | 31 | 6 | 6 | 7 | 18 |
+| 6 | 58 | 63 | 8 | 7 | 9 | 21 |
+| 7 | 121 | 127 | 10 | 8 | 11 | 24 |
+
+Razão pior(7)/pior(6): força bruta 2.09, subida 2.02, MCQ 1.25, MCQ-DSATUR 1.14, descida R3 1.22, metades 1.14.
+
+**(2) Busca adversarial** (troca uma aresta por vez e fica com a troca se os passos não caem; dá só um limite de
+BAIXO para o pior caso). Célula: passos do pior grafo achado.
+
+| n | força bruta | subida | MCQ | MCQ-DSATUR | descida R3 | metades |
+|---|---|---|---|---|---|---|
+| 10 | 1014 | 1023 | 18 | 13 | 13 | 33 |
+| 14 | 16354 | 16383 | 92 | 20 | 25 | 80 |
+| 18 | 261992 | 262143 | 157 | 29 | 49 | 141 |
+
+**Leitura.**
+1. **Força bruta e subida dobram a cada vértice** (razões perto de 2): o pior caso delas é 2^n. O pior da subida é
+   sempre o grafo completo, e o da força bruta o grafo sem arestas.
+2. **Pelo novo placar, a melhor peça medida é a ramificação com coloração DSATUR**: o menor pior caso em n = 6, 7, 10,
+   14 e 18 (8 passos em n = 7; 29 no pior grafo achado com n = 18). Em seguida vem a descida R3 (49 em n = 18).
+3. **A busca por metades perde para a MCQ simples nos tamanhos pequenos** (24 contra 10 em n = 7) e empata perto
+   de n = 18 (141 contra 157).
+4. **Ressalva central: o que é um passo.** Aqui um passo é um nó, uma pergunta ou um clique listado. Um nó da
+   MCQ-DSATUR faz uma coloração inteira, mais cara que a gulosa, e um nó da descida faz as reduções P2. Para o pior caso
+   valer como placar entre métodos diferentes, o passo precisa ser uma operação elementar igual para todos (por
+   exemplo, operações sobre uma palavra de bits ou consultas de aresta). Ainda não medido.
+5. O lado (2) é só limite de baixo: a busca adversarial pode não ter achado o grafo mais difícil.
+
 ## Limites declarados
 
 - Amostras pequenas (4 grafos por família na seção 8; uma semente). Nada sobre n assintótico.

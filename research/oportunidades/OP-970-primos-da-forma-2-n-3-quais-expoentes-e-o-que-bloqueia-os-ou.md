@@ -77,6 +77,34 @@ os vértices. Os cliques se agrupam então em rodas de exatamente p, e c_k é m�
 Com n composto, existem rodas menores (no exemplo, {0,2,4} volta em 2 giros), e a conta falha.
 Num grafo qualquer não existe giro que preserve as arestas.
 
+## Relação 3 (2026-11-02, pergunta do dono): Pascal, primos e números de Ramsey
+
+R(k,k) > n quer dizer: existe um grafo com n vértices sem K_k e sem k vértices
+independentes. Saída de `node research/evidencias/ramsey-pascal-paley.js`:
+
+| k | cota de Erdős, por Pascal e potências de 2 | cota pelos primos (Paley, p ≤ 113) | valor conhecido `[relato, não conferido]` |
+|--:|--:|--:|---|
+| 3 | R > 3 | R > 5 | R(3,3) = 6 |
+| 4 | R > 6 | R > 17 | R(4,4) = 18 |
+| 5 | R > 11 | R > 37 | 43 ≤ R(5,5) ≤ 46 |
+| 6 | R > 17 | R > 101 | R(6,6) ≥ 102 |
+| 7 | R > 27 | R > 109 (só até p=113) | R(7,7) ≥ 205 [relato: memória do agente, não conferido] |
+
+- **Cota de Erdős (dedução, clássica):** se C(n,k)·2^(1−C(k,2)) < 1, uma coloração ao acaso tem
+  em média menos de 1 clique monocromático, então existe uma sem nenhum. É a linha n de Pascal
+  contra uma potência de 2.
+- **Cota pelos primos:** o Paley é autocomplementar, então ω(P_p) < k dá R(k,k) > p. Na saída,
+  ω(P_p) = 2, 3, 3, 4, 4, 5 … para p = 5, 13, 17, 29, 37, 41 …. **Nos casos k = 3 e k = 4 ela dá
+  o valor exato** (5 e 17 são R−1), e em k = 6 coincide com a melhor cota inferior conhecida
+  (por relato).
+- **Fatores de Ramsey nas fórmulas de contagem:** c₃(P_p) = p(p−1)(p−5)/48 (saída: 0, 26, 68,
+  406 para p = 5, 13, 17, 29). O fator (p−5) zera exatamente em R(3,3) − 1. EPS 1981 §1
+  `[LIDO — §1]` escrevem a sua cota w(p) para K₄ com os fatores (p − r_s), r_s = R(s,s) − 1, o
+  que inclui (p−5) e (p−17). Eles chamam isso de "pretty way of expressing w(p)".
+- **Ligação com a relação 2:** a contagem de cliques monocromáticos de uma coloração
+  circulante com p vértices é sempre 0 ou ≥ p (múltiplo de p). Por isso, em circulantes, "quase
+  sem cliques" já significa "sem cliques" ou "pelo menos p".
+
 ## Por que vale
 
 É uma família de primos de forma especial, perto da linha dos primos de Mersenne e de

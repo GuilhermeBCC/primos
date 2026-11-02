@@ -898,6 +898,45 @@ Grafos de 30 vértices (primeiro clique / nós até ele / nós até achar ω / n
 de vértices no complemento, e P1/P2 são reduções de grau 0 e 1 dessa linha `[NÃO LIDO — atribuição de memória]`.
 Coloração como limite é a da MCQ (Tomita) `[NÃO LIDO]`.
 
+## 26. Descida pelas ausentes no relógio, de 50 a 200 vértices (acréscimo de 2026-11-02)
+
+**Pedido do Guilherme.** Medir tempo, não só nós, e em grafos maiores que 30 vértices, para saber se a vitória da
+descida nos densos da §25 é de verdade.
+
+`node experimentos/descida-tempo.js 30000` (PASSOU; R3 e R4 = ramificação em 90 grafos de 40 e 45 de 70 vértices e
+em todos os casos abaixo que não estouraram). Mesmas regras R3 e R4 da §25, com limite pelas cores e bitsets de
+qualquer tamanho; a ramificação é a MCQ de dobra-local.js. Cada célula: ms (nós).
+
+| grafo | ω | ramificação MCQ | descida R3 + cores | descida R4 + cores |
+|---|---|---|---|---|
+| G(50, 0.9) | 22 | 0.2 (95) | 0.1 (23) | 0.9 (265) |
+| G(100, 0.5) | 10 | 0.8 (505) | 2.5 (1723) | 2.6 (1563) |
+| G(100, 0.7) | 15 | 5.7 (5716) | 15.3 (7947) | 60.9 (31013) |
+| G(100, 0.9) | 30 | 50.9 (25740) | 80.2 (11935) | 22361.3 (5811617) |
+| G(100, 0.95) | 45 | 46.2 (9795) | 1.2 (175) | 5630.0 (721247) |
+| G(200, 0.5) | 11 | 21.7 (10973) | 95.3 (35459) | 127.4 (47535) |
+| G(200, 0.7) | 19 | 603.7 (317515) | 1926.3 (513801) | 8339.3 (1747589) |
+| G(200, 0.9) | ? | estourou (9466880) | estourou (4351744) | estourou (5613056) |
+| G(100, 0.5) + K20 | 20 | 0.1 (140) | 0.3 (147) | 0.1 (29) |
+| G(200, 0.5) + K30 | 30 | 1.4 (883) | 1.6 (323) | 0.4 (65) |
+| Moon–Moser 90 | 30 | 0.0 (31) | 0.2 (61) | 0.2 (61) |
+
+**Leitura.**
+1. **A vitória nos densos é de verdade, mas estreita.** A descida R3 ganhou no relógio em G(100, 0.95): 1.2 ms
+   contra 46.2 ms. Ganhou também em G(50, 0.9), por pouco. Em G(100, 0.9) já perdeu: 80.2 ms contra 50.9 ms, mesmo
+   visitando menos nós (11935 contra 25740), porque cada nó faz as reduções P2 além da coloração.
+2. **A R4 ganhou nos cliques plantados:** em G(200, 0.5) + K30, 0.4 ms contra 1.4 ms. Ir direto em direção a um
+   clique ("fica u" primeiro) acha o clique escondido cedo. Mas nos densos aleatórios ela explode: 22361.3 ms em
+   G(100, 0.9).
+3. **Nos grafos médios a ramificação ganhou sempre:** G(100, 0.5), G(100, 0.7), G(200, 0.5), G(200, 0.7) e o
+   Moon–Moser.
+4. G(200, 0.9) e G(200, 0.95) estouraram o teto de 30 s nos três métodos.
+5. Os nós da descida custam mais que os da ramificação. Comparar só nós (§25) exagerou a vantagem, como a regra
+   X12 previa.
+
+**O que isto sugere** `[hipotese]`: R3 e R4 ganham em regiões diferentes (denso aleatório × clique escondido), e a
+ramificação no meio. Uma escolha de regra por nó, conforme a densidade do pedaço, poderia juntar as três. Não testado.
+
 ## Limites declarados
 
 - Amostras pequenas (4 grafos por família na seção 8; uma semente). Nada sobre n assintótico.

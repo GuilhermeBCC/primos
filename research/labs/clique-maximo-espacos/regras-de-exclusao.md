@@ -23,6 +23,17 @@ que existem é preciso uma abordagem nova, e essa abordagem tem regras de exclus
 **Estado:** exploratório. Nada aqui passou por `revisor-critico` nem por `revisor-integrador` (`AGENTS.md` §2.5).
 Uma regra de exclusão é uma lição medida neste lab, não um teorema. Ela pode cair se uma medição nova a contrariar.
 
+## Critério de sucesso
+
+Definido pelo Guilherme em 2026-11-02:
+
+- **Elegante e geral.** A mesma regra para todo grafo. Nada de gambiarra para uma família, nem de escolher o
+  método conforme a densidade.
+- **Menos passos no pior caso.** O placar é o número de passos (nós, perguntas, objetos construídos) no PIOR grafo
+  de cada tamanho n, e não a média nem uma família escolhida.
+- **Tempo de relógio é só pista.** A máquina tem preferências (algumas operações rodam mais rápido); tempo entra
+  como nota, nunca como prova.
+
 ## Como atualizar
 
 1. **Regra nova:** recebe o próximo número livre (X17, X18, …). Precisa da evidência e do comando, ou da prova
@@ -58,6 +69,7 @@ Uma regra de exclusão é uma lição medida neste lab, não um teorema. Ela pod
 | X19 | procurar o difícil no centro de Pascal: o difícil é a camada ω + 1 | trabalho | ativa desde 2026-11-02 |
 | X20 | dividir em G − u e G − v só para mudar a paridade | trabalho | ativa desde 2026-11-02 |
 | X21 | contar com o núcleo por grau para provar "não existe K_{ω+1}" em grafo aleatório | trabalho | ativa desde 2026-11-02 |
+| X22 | escolher o método conforme a família ou a densidade do grafo | critério | ativa desde 2026-11-02 |
 
 ## A. Representação
 
@@ -179,6 +191,13 @@ Uma regra de exclusão é uma lição medida neste lab, não um teorema. Ela pod
   `node experimentos/limite-vizinhos-comuns.js`). A busca olhou todas as arestas e perdeu para a ramificação
   (`node experimentos/arestas-ordenadas.js 30000`).
 - **Consequência:** a ordem só ajuda se o limite que a acompanha cai até perto de ω. Cores caem; vizinhos comuns não.
+
+### X22. Não escolher o método conforme a família ou a densidade do grafo
+- **Exclui:** híbridos do tipo "descida em grafo denso, ramificação no médio, R4 se houver clique escondido", como a
+  hipótese do fim da §26 do relatório.
+- **Por quê:** fere o critério de sucesso (geral, sem gambiarra). Ganhar em cada família com uma peça diferente não
+  diz nada sobre o pior caso.
+- **Origem:** critério do Guilherme, 2026-11-02 (não é medição).
 
 ## E. Teoria (não medida neste lab)
 

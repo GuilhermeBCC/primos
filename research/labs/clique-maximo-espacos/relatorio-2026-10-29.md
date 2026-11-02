@@ -1262,6 +1262,38 @@ não perde nada.
 4. Fica de pé o que a §31 mostrou: o custo está dentro do nó. Mas economizar a coloração sem perder a poda não saiu
    de graça aqui. Regra registrada como X24 em [[research/labs/clique-maximo-espacos/regras-de-exclusao.md]].
 
+## 34. Cruzar matrizes para validar cliques, em 5 vértices (acréscimo de 2026-11-02)
+
+Pergunta do Guilherme: "precisamos usar matrizes, existe alguma forma de cruzar as matrizes para validar cliques?
+comece por um grafo pequeno como 4 ou 5v". A é a matriz de adjacência, I a identidade, ∘ o produto elemento a
+elemento, x o vetor indicador do conjunto S.
+
+`node experimentos/matrizes-pequeno.js` (grafo sem {0,1} e {2,3}) e `node experimentos/matrizes-pequeno.js 01`
+(grafo sem {0,1}): PASSOU nos dois, com cada cruzamento conferido contra a força bruta.
+
+| cruzamento | o que responde | no grafo sem {0,1} |
+|---|---|---|
+| (a) xᵀ(A+I)x = \|S\|² | S é clique? | contou 1 5 9 7 2 0 cliques de K0 a K5, igual à força bruta; {0,2,3,4} dá 16 = 4², clique |
+| (b) (A+I)x | quem pode entrar em S (posição = \|S\|) | S = {0,2,4} dá [3 2 3 3 3]: só o 3 entra |
+| (c) A² ∘ A e traço(A³)/6 | triângulos por aresta e no total | 7 triângulos; a aresta 23 está em 3 |
+| (d) linha_i ∘ linha_j, depois cᵀAc/2 | K4 que contêm a aresta ij | 23, 24 e 34 estão em 2 K4; soma/6 = 2 |
+| (e) matriz B de arestas × arestas, B[e][f] = 1 se e ∪ f é K4 | K4 no total | matriz 9×9, soma 12, 12/6 = 2 K4 |
+
+No grafo sem {0,1} e {2,3} as mesmas contas deram 1 5 8 4 0 0, e (b) marcou {0,2,4} como maximal (vetor [3 2 3 2 3]).
+
+**Leitura** `[juizo]`.
+1. **Sim, dá para validar clique só com matriz**, e de dois jeitos: (a) testa um conjunto, e (b) testa todos os
+   candidatos a entrar de uma vez só.
+2. **(b) e (d) são a mesma conta que a ramificação já faz.** O produto elemento a elemento de duas linhas é o
+   P ∩ N(v) das máscaras de bits; aqui só está escrito como matriz.
+3. **O que a matriz traz de novo é (c) e (e): responder para todos os pares de uma vez.** Um produto A·A conta os
+   vizinhos comuns de todas as arestas juntas. (e) é a ideia de Nešetřil–Poljak (1985) `[NÃO LIDO — de memória]`:
+   para achar K_k, monta a matriz das cliques de tamanho k/3 e procura triângulo nela. Para k fixo é o melhor
+   método conhecido `[NÃO LIDO — de memória]`; para o clique máximo, onde k cresce com n, a matriz tem tamanho da
+   ordem de C(n, k/3) e o custo continua exponencial.
+4. Motzkin–Straus (1965) `[NÃO LIDO — de memória]` é a versão contínua de (a): o máximo de xᵀAx com x ≥ 0 e soma 1
+   vale 1 − 1/ω.
+
 ## Limites declarados
 
 - Amostras pequenas (4 grafos por família na seção 8; uma semente). Nada sobre n assintótico.

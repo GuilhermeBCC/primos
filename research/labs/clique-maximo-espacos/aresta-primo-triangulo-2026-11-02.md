@@ -21,6 +21,20 @@ script, rodou e registrou.
 **Estado:** exploratório, sem parecer de `revisor-critico` nem de `revisor-integrador`
 (`AGENTS.md` §2.5).
 
+## Precedência interna (conferida em 2026-11-02, depois da pergunta do Guilherme)
+
+Quase tudo aqui **já estava** em [[research/labs/clique-maximo-espacos/relatorio-2026-10-29.md]] §11
+(2026-11-01), lido com `sed -n 241,330p relatorio-2026-10-29.md`:
+
+- a regra exata "S é clique ⟺ N mod P_S = 0" é o `porMod` de `experimentos/cliques-duas-cores.html`
+  (l. 696–705) e o teste de `teste-camada-instantanea.js`;
+- "um mod só não decide; M + tabela decide" já estava medido em `uma-operacao-primos-5v.js`, com o
+  mesmo menor M = 4154 para K3 em n = 5 (a Parte 1 abaixo reencontra esse número);
+- "primo por vértice ganha de primo por aresta" já estava em `vertice-primo-mdc.js`.
+
+O que este documento acrescenta: a Parte 1 em n = 4, e a Parte 2 (custo em grafos sem triângulo,
+n = 30 e 60). O resto é repetição, registrada como tal.
+
 ## Como reproduzir
 
 Em `experimentos/`, com Node (`v26.7.0` na medição):

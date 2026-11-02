@@ -21,6 +21,15 @@ diga se há triângulo e pediu para trabalhar em cima de cada "por que não dá"
 **Estado:** exploratório, sem parecer de `revisor-critico` nem de `revisor-integrador`
 (`AGENTS.md` §2.5). A técnica (substituição de Kronecker) é conhecida `[relato, não lido]`.
 
+## Precedência interna (conferida em 2026-11-02, depois da pergunta do Guilherme)
+
+O ataque 1 **já estava** em [[research/labs/clique-maximo-espacos/relatorio-2026-10-29.md]] §12
+(2026-11-01, `triangulo-uma-multiplicacao.js`), lido com `sed -n 330,360p relatorio-2026-10-29.md`: lá
+é uma multiplicação de dois números (U·V) e um E com máscara; aqui são três fatores. A ideia é a
+mesma (substituição de Kronecker), e o preço também (números de ~n³ bits). O ataque 2 (por aresta)
+é a regra R1 da §6 e o gêmeo em bits já dito na §11. O que este documento acrescenta é só o
+encadeamento dos "por que não dá" e o argumento de leitura das arestas (ataque 3).
+
 ## Como reproduzir
 
 ```

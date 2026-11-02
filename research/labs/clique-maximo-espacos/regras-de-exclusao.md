@@ -4,7 +4,7 @@ tipo_documento: estudo.relatorio
 estado_documental: rascunho
 autoria: Guilherme Farias Lima
 criado_em: 2026-11-01
-atualizado_em: 2026-11-01
+atualizado_em: 2026-11-02
 tipo_enunciado: resultado_computacional
 estado_epistemico: em_teste
 rigor: R1
@@ -155,6 +155,9 @@ Uma regra de exclusão é uma lição medida neste lab, não um teorema. Ela pod
 Lista de direções `[juizo]`, não de hipóteses testadas:
 
 1. Um mecanismo para o OU que não passe candidato por candidato (X4).
+   - **Explorada em 2026-11-02** (relatório §23, `node experimentos/pular-o-meio.js`): a tabela do meio-a-meio,
+     f[S] = ω(G[S]) para todo S ⊆ B, responde o OU sobre os candidatos de B numa consulta. O preço é a tabela, de 2^|B|
+     entradas, e nas medições até 30 vértices a ramificação ainda visitou menos objetos. A direção continua aberta.
 2. Um limite superior mais forte que as cores e barato de calcular (X10, X11).
 3. Estrutura aritmética do próprio grafo, como nos grafos de Paley, onde a contagem por camada tem fórmula fechada
    (lab `sato-tate-vertical-cliques`).

@@ -744,6 +744,55 @@ ainda acham palavra vazia nos três aleatórios, e de 98.5% a 100.0% dos cliques
 A repetição foi zerada (§15), mas a dobra continua obrigada a construir cada degrau antes de subir (regra X9 em
 [[research/labs/clique-maximo-espacos/regras-de-exclusao.md]]).
 
+## 23. Dá para pular o meio? (acréscimo de 2026-11-02)
+
+**Pergunta do Guilherme.** A §22 mostrou que a dobra gasta quase tudo nos degraus do meio. Dá para chegar a um
+clique grande sem construir todos os degraus menores? Esta é a direção 1 de
+[[research/labs/clique-maximo-espacos/regras-de-exclusao.md]]: um mecanismo para o OU.
+
+`node experimentos/pular-o-meio.js` (PASSOU; as três buscas = ramificação MCQ em 600 grafos de 10, 16 e 20
+vértices e em todos os casos abaixo). Quatro formas, cada uma contando o que constrói:
+
+- **(0) Subida:** linha de base, um objeto por clique.
+- **(1) Limites que se encontram:** o clique guloso (de baixo) é igual ao número de cores gulosas (de cima)? Se for,
+  ω está provado sem nenhum degrau.
+- **(2) Descida pelas ausentes:** começa com todos os vértices. Enquanto houver aresta ausente {u,v}, ramifica em
+  "tira u" ou "tira v". Nunca constrói clique pequeno. Limite: |S| − (emparelhamento guloso de ausentes) ≥ ω(S).
+- **(3) Meio-a-meio com tabela do OU:** divide em A e B, monta f[S] = ω(G[S]) para todo S ⊆ B com
+  f[S] = max(f[S − v], 1 + f[S ∩ N(v)]), e para cada clique T de A faz uma consulta: |T| + f[B ∩ N(T)]. Uma consulta
+  responde "qual o maior clique que completa T dentro de B", um OU sobre todos os candidatos de B sem listá-los.
+
+| grafo | ω | guloso / cores | (0) cliques | (2) conjuntos | (3) cliques de A + tabela | nós da ramificação |
+|---|---|---|---|---|---|---|
+| G(30, 0.3) | 4 | 4 / 6 | 306 | 8442135 | 69 + 32768 | 13 |
+| G(30, 0.5) | 6 | 6 / 10 | 1367 | 620633 | 128 + 32768 | 32 |
+| G(30, 0.7) | 9 | 9 / 12 | 21189 | 19233 | 689 + 32768 | 38 |
+| G(30, 0.9) | 16 | 16 / 18 | 1755761 | 209 | 4079 + 32768 | 25 |
+| G(30, 0.95) | 20 | 20 / 20 (fecha) | 23721983 | 51 | 16383 + 32768 | 21 |
+| G(30, 0.5) + K12 plantado | 12 | 12 / 13 | 10928 | 6811 | 416 + 32768 | 23 |
+| Moon–Moser 30 | 10 | 10 / 10 (fecha) | 1048575 | 1048577 | 1023 + 32768 | 11 |
+
+Nos 600 grafos pequenos, os limites se encontraram em 226.
+
+**Leitura.**
+1. **Sim, dá para pular o meio, de três jeitos, cada um com um preço.**
+   - (1) Quando os limites se encontram, nada é construído. Aconteceu em 226 de 600 grafos pequenos, em G(30, 0.95) e
+     no Moon–Moser. Quando não se encontram, não diz nada.
+   - (2) A descida pula o meio por cima. Em G(30, 0.95) visitou 51 conjuntos, contra 23721983 cliques da subida. Mas
+     ela é o espelho da subida: explode no grafo ralo (8442135 em G(30, 0.3)) e não ganha no Moon–Moser (1048577). O
+     custo dela cresce com quantos vértices ficam fora do clique máximo; o da subida, com quantos cliques existem.
+   - (3) O meio-a-meio é o único que ficou estável em todas as famílias: 0.1 a 0.2 ms. A tabela f é um mecanismo para
+     o OU que funciona: uma consulta troca uma lista inteira de candidatos.
+2. **O preço do OU é a tabela.** Ela tem 2^|B| entradas (32768 aqui), não importa o grafo. É a regra X3 pela metade:
+   o custo muda de lugar, mas para um expoente de n/2 em vez de n.
+3. **A ramificação ainda visitou menos objetos** em todos os casos (11 a 38 nós). Nenhuma das três formas bate a
+   ramificação aqui.
+4. Medido só até 30 vértices (inteiros de 32 bits). Nada sobre n grande.
+
+**Precedência.** Meio-a-meio com tabela sobre subconjuntos é a ideia dos algoritmos exatos de 2^(n/2) para conjunto
+independente máximo (Tarjan–Trojanowski, 1977; Robson) `[NÃO LIDO — atribuição de memória]`. A descida pelas ausentes
+é ramificação de cobertura de vértices no complemento (regra X16) `[NÃO LIDO]`.
+
 ## Limites declarados
 
 - Amostras pequenas (4 grafos por família na seção 8; uma semente). Nada sobre n assintótico.

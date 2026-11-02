@@ -1165,6 +1165,64 @@ Razão pior(n)/pior(n−1), n = 4..7: força bruta 3.00 2.65 2.59 2.53; subida 2
 caso exato medido. O que custa caro em cada método é o trabalho dentro do nó (coloração, reduções), não o número de
 nós. Regra registrada como X23 em [[research/labs/clique-maximo-espacos/regras-de-exclusao.md]].
 
+## 32. Cores herdadas: colorir só na raiz (acréscimo de 2026-11-02)
+
+Ordem do Guilherme ("pode seguir") depois da §31, que mostrou que o caro é o trabalho dentro do nó.
+
+**Hipótese testada.** A MCQ recolore do zero em todo nó, e isso custa por volta de |P| por cor. Ao ramificar no
+vértice v da cor c, o filho pode **herdar** as classes de cor 1..c−1 do pai, cortadas por N(v). Cada classe cortada
+continua sem arestas por dentro, então segue sendo uma coloração válida do filho, e o número de classes não vazias
+segue sendo um teto para o clique. O corte custa a soma dos tamanhos das classes, que é o mesmo P ∩ N(v) que a MCQ já
+paga. Três variantes: **MCQ** (recolore sempre), **herda** (colore só na raiz) e **herda+rec** (herda e recolore só
+quando a herdada não poda).
+
+Precedência: cota superior herdada ou incremental provavelmente já existe na literatura de clique máximo
+`[NÃO LIDO — não procurado]`. Nada aqui é reivindicado como novo.
+
+`node experimentos/cores-herdadas.js` (PASSOU; os três deram o ω da força bruta em todos os grafos rotulados de 3 a 7
+vértices e nos grafos finais do adversarial). Passo elementar igual ao da §31.
+
+**(1) Pior caso exato.** Célula: passos (ω do pior grafo, nós).
+
+| n | MCQ | herda | herda+rec |
+|---|---|---|---|
+| 3 | 31 (ω=3, 4) | 21 (ω=3, 4) | 49 (ω=3, 4) |
+| 4 | 54 (ω=4, 5) | 32 (ω=4, 5) | 82 (ω=4, 5) |
+| 5 | 85 (ω=5, 6) | 45 (ω=5, 6) | 125 (ω=5, 6) |
+| 6 | 125 (ω=6, 7) | 60 (ω=4, 8) | 179 (ω=6, 7) |
+| 7 | 175 (ω=7, 8) | 84 (ω=4, 12) | 245 (ω=7, 8) |
+
+Razão pior(n)/pior(n−1), n = 4..7: MCQ 1.74 1.57 1.47 1.40; herda 1.52 1.41 1.33 1.40; herda+rec 1.67 1.52 1.43 1.37.
+
+**(2) Busca adversarial** (limite de BAIXO).
+
+| n | MCQ | herda | herda+rec |
+|---|---|---|---|
+| 10 | 544 (ω=6, 17) | 158 (ω=4, 19) | 595 (ω=6, 15) |
+| 14 | 1789 (ω=7, 37) | 1157 (ω=6, 181) | 1127 (ω=14, 15) |
+| 18 | 10004 (ω=8, 209) | 2880 (ω=7, 439) | 5933 (ω=8, 130) |
+
+**(3) Pista, não placar:** média em G(n, p), 20 grafos por célula. Em G(30, 0.9): MCQ 4278 passos e 32 nós; herda
+2006 passos e 115 nós; herda+rec 4618 passos e 34 nós. Nas seis células medidas (n = 24 e 30; p = 0.5, 0.7, 0.9) a
+herda tem menos passos e mais nós que a MCQ.
+
+**Leitura.**
+1. **Colorir só na raiz gasta cerca de metade dos passos no pior caso exato** (84 contra 175 em n = 7) e menos em
+   todas as linhas do adversarial (2880 contra 10004 em n = 18). Ela abre mais nós (12 contra 8 em n = 7), mas cada
+   nó é muito mais barato.
+2. **Até aqui o ganho é um fator constante, não um crescimento menor**: em n = 7 a razão é 1.40 nas duas. Um fator
+   de 2 não muda a classe do pior caso.
+3. **Recolorir "só quando precisa" piora o pior caso exato** (245 contra 175): quando a herdada não poda, a
+   recoloração custa o mesmo que na MCQ, e o teste da herdada vem por cima.
+4. **O risco da herda está em n grande**: o teto herdado só cai quando uma classe esvazia, então nós fundos ficam com
+   teto frouxo. Em G(30, 0.9) a herda já abre 115 nós contra 32 da MCQ. Não medido acima de 31 vértices (as máscaras
+   deste script têm 32 bits).
+5. A MCQ desta seção dá 175 em n = 7, igual à §31, mas no adversarial de n = 18 deu 10004 contra 11560 na §31: aqui
+   o filho é montado só com as classes anteriores, e a subida de morro achou outro grafo.
+
+**Próximo teste** `[juizo]`: medir a herda acima de 31 vértices, com vetor de palavras, para ver se a explosão de nós
+come o ganho por nó.
+
 ## Limites declarados
 
 - Amostras pequenas (4 grafos por família na seção 8; uma semente). Nada sobre n assintótico.

@@ -1221,7 +1221,46 @@ herda tem menos passos e mais nós que a MCQ.
    o filho é montado só com as classes anteriores, e a subida de morro achou outro grafo.
 
 **Próximo teste** `[juizo]`: medir a herda acima de 31 vértices, com vetor de palavras, para ver se a explosão de nós
-come o ganho por nó.
+come o ganho por nó. *(Nota de 2026-11-02: medido na §33; come.)*
+
+## 33. Cores herdadas acima de 31 vértices (acréscimo de 2026-11-02)
+
+Ordem do Guilherme ("Sim, mede"). Mesmos MCQ e herda da §32, agora com conjuntos em vetor de palavras e o mesmo passo
+elementar (operação sobre X custa |X| elementos, não palavras).
+
+`node experimentos/cores-herdadas-grande.js` (PASSOU: 2000 grafos aleatórios de 7 vértices conferidos contra força
+bruta; MCQ e herda deram o mesmo ω em todo grafo onde as duas terminaram; teto de 3000000 nós por execução).
+
+**(1) G(n, p)**, 5 grafos por célula. Razão = passos somados da herda ÷ passos somados da MCQ.
+
+| | p = 0.5 | p = 0.7 | p = 0.9 |
+|---|---|---|---|
+| n = 40 | 0.71 | 0.89 | 0.68 |
+| n = 60 | 0.88 | 1.02 | 1.48 |
+| n = 80 | 1.00 | 1.31 | 3.34 |
+| n = 100 | 1.12 | 1.69 | herda estourou o teto nos 5 grafos |
+
+Em G(100, 0.9) a MCQ terminou com média de 51494558 passos e 79284 nós; a herda passou de 3000000 nós nos 5. Em
+G(80, 0.9) a herda abriu em média 749407 nós contra 12187 da MCQ.
+
+**(2) Moon–Moser** (complemento de n/3 triângulos): a herda ganha e o ganho cresce. Em MM(75), 4050 contra 35550
+passos, com 76 nós nas duas. Aqui a coloração gulosa da raiz já é exata (cada triângulo vira uma cor), então herdar
+não perde nada.
+
+**(3) Adversarial curto** (2 partidas × 300 trocas; limite de BAIXO): n = 24 e 32 a herda ganha (8610 contra 13578;
+60117 contra 95985); em n = 40 perde por quase 5 vezes (1299976 contra 267890 passos, 98353 contra 2050 nós).
+
+**Leitura.**
+1. **A hipótese da §32 cai no critério do Guilherme.** O ganho por nó vale até uns 40 vértices; daí para cima, nos
+   grafos densos, os nós explodem mais rápido que o ganho. O pior caso, que é o que conta, é justamente onde ela perde
+   (n = 40 adversarial; p = 0.9 em n ≥ 60).
+2. **Por quê** `[juizo]`: o teto herdado só cai quando uma classe esvazia por inteiro. A MCQ recolore e reagrupa os
+   vértices que sobraram em menos cores. Em grafo denso as classes são pequenas e quase nunca esvaziam, então o teto
+   herdado fica preso perto do teto da raiz.
+3. **Moon–Moser não salva a hipótese**: é uma família onde a gulosa da raiz já é exata, e ganhar numa família é o que a
+   X22 proíbe usar como argumento.
+4. Fica de pé o que a §31 mostrou: o custo está dentro do nó. Mas economizar a coloração sem perder a poda não saiu
+   de graça aqui. Regra registrada como X24 em [[research/labs/clique-maximo-espacos/regras-de-exclusao.md]].
 
 ## Limites declarados
 

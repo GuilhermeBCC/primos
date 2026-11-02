@@ -25,3 +25,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | 7 | 2026-11-02 | arquiteto | ordem do dono em chat, 2026-11-02 | extensao | acrescenta X21 (nucleo por grau quase nao corta em grafo aleatorio), evidencia da §29 | 2a73e862033b |
 | 8 | 2026-11-02 | arquiteto | ordem do dono em chat, 2026-11-02 | extensao | registra o criterio de sucesso dado pelo Guilherme (elegante, geral, menos passos no pior caso; relogio so pista) e a regra X22 que dele decorre (nao escolher metodo por familia ou densidade) | c8f6bc348799 |
 | 9 | 2026-11-02 | arquiteto | ordem do dono em chat, 2026-11-02 | extensao | acrescenta X23 (nao comparar metodos pelo numero de nos), evidencia da §31: DSATUR ganhava por nos e perde por passos | 860a4e325c0a |
+| 10 | 2026-11-02 | arquiteto | ordem do dono em chat, 2026-11-02 | extensao | acrescenta X24 (nao herdar as cores do pai para sempre), evidencia das §32 e §33 | f1ee249f98dd |

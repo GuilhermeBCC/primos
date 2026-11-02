@@ -71,6 +71,7 @@ Definido pelo Guilherme em 2026-11-02:
 | X21 | contar com o núcleo por grau para provar "não existe K_{ω+1}" em grafo aleatório | trabalho | ativa desde 2026-11-02 |
 | X22 | escolher o método conforme a família ou a densidade do grafo | critério | ativa desde 2026-11-02 |
 | X23 | comparar métodos pelo número de nós | medição | ativa desde 2026-11-02 |
+| X24 | herdar as cores do pai para sempre | medição | ativa desde 2026-11-02 |
 
 ## A. Representação
 
@@ -207,6 +208,15 @@ Definido pelo Guilherme em 2026-11-02:
   simples ficou com o menor, 175 (`node experimentos/pior-caso-passos.js`, relatório §31). O pior grafo da DSATUR
   passou a ser o completo, o mais fácil.
 - **Consequência:** todo placar de pior caso conta o trabalho dentro do nó (coloração, reduções, perguntas).
+
+### X24. Não herdar as cores do pai para sempre
+- **Exclui:** colorir só na raiz e passar ao filho as classes cortadas por N(v), sem nunca recolorir.
+- **Evidência:** até 31 vértices cortou cerca de metade dos passos no pior caso exato (84 contra 175 em n = 7;
+  `node experimentos/cores-herdadas.js`, relatório §32). Acima disso perde: 3.34 vezes os passos da MCQ em G(80, 0.9),
+  estourou 3000000 nós nos 5 grafos de G(100, 0.9), e no adversarial de n = 40 fez 1299976 passos contra 267890
+  (`node experimentos/cores-herdadas-grande.js`, relatório §33).
+- **Consequência:** em grafo denso o teto herdado fica preso perto do teto da raiz, porque classe pequena quase nunca
+  esvazia. Economizar a coloração precisa de um teto que ainda caia nos nós fundos.
 
 ## E. Teoria (não medida neste lab)
 

@@ -103,10 +103,81 @@ Leitura:
   ~n/k. Uma ordem das luzes em que **todas** as cópias tenham poucos blocos tornaria o modo A
   quase uma conta de palavra cheia. Lex e colex não fazem isso.
 
+## Resposta à pergunta da ordem: girar em Z_p, com p primo (acréscimo de 2026-11-02)
+
+Pergunta do Guilherme: existe uma ordem das luzes em que as k cópias andem **todas** em blocos
+grandes? Script: `node camada-rotacao.js` (em `experimentos/`).
+
+**A ordem.** Os vértices viram 0, 1, …, p−1, com p primo. Um grafo com n não primo ganha vértices
+isolados até o primo seguinte. "Girar" um conjunto é somar 1 a cada vértice (mod p). Os k-conjuntos
+que viram uns aos outros por giro formam uma **órbita**. Cada órbita vira um **campo** de p luzes,
+em que a luz x é o conjunto R+x (R é o representante da órbita).
+
+**Por que p primo.** Um conjunto só volta a si mesmo depois de t giros, com 0 < t < p, se
+k·t ≡ 0 (mod p). Com p primo e 2 ≤ k < p, isso não acontece. Então toda órbita tem p elementos, e
+todo campo tem o mesmo tamanho. É o mesmo argumento de órbita da `OP-970` (Relação 2: cliques de
+grafo circulante com p vértices vêm em múltiplos de p). Aqui o giro arruma a memória e não é
+simetria do grafo: o grafo pode ser qualquer um.
+
+**Por que toda cópia vira um giro (dedução).** Tire o i-ésimo vértice de R. O que sobra é S0 + t,
+com S0 um representante da camada de baixo. Então, para todo x, o conjunto (R+x) sem o vértice
+correspondente é S0 + (t+x), e a luz x da cópia i é a luz (x+t) mod p do campo S0. Isso vale para o
+campo inteiro de uma vez: **a cópia i de um campo é um giro de t casas de um campo de baixo.** Fica
+
+  L_k[R] = giro(L_{k−1}[S0_1], t_1) AND … AND giro(L_{k−1}[S0_k], t_k).
+
+**Conferência:** `rotacao = bruto em 2264/2264`. Foram os 1024 grafos de 5 vértices (k = 3, 4) e
+72 grafos aleatórios com n = 7, 8, 11, 12, 13 e 16, completados até um primo (k = 3..5).
+
+**O exemplo do Guilherme** (5 vértices, faltam {1,3} e {4,5}). A saída é esta:
+
+```
+L2 campos: {1,2}+x: 10111 | {1,3}+x: 11110
+L3 campos: {1,2,3}+x: 10010 via rot(10111,1) & rot(11110,0) & rot(10111,0)
+         | {1,2,4}+x: 00011 via rot(11110,1) & rot(11110,3) & rot(10111,0)
+3-cliques = 4 (bruto 4)
+```
+
+O grafo inteiro cabe em 2 campos de 5 luzes: as arestas de "distância 1" e as de "distância 2".
+Os 3-cliques também cabem em 2 campos. Cada campo de cima é 3 giros e 2 ANDs.
+
+**Custo.** Saída (as rotações são as que a montagem da camada k faz):
+
+| n | p | k | luzes C(n,k) | luzes com folga | rotações | blocos lex (soma das k cópias) |
+|--:|--:|--:|--:|--:|--:|--:|
+| 13 | 13 | 3 | 286 | 286 | 66 | 143 |
+| 31 | 31 | 3 | 4495 | 4495 | 435 | 899 |
+| 31 | 31 | 4 | 31465 | 31465 | 4060 | 8554 |
+| 32 | 37 | 4 | 35960 | 66045 | 7140 | 9454 |
+| 61 | 61 | 3 | 35990 | 35990 | 1770 | — |
+| 61 | 61 | 4 | 521855 | 521855 | 34220 | — |
+
+Contas tiradas dela, com
+`node -e "const C=(n,k)=>k===0?1:C(n-1,k-1)*n/k;for(const[p,k,rot,lex] of [[31,3,435,899],[31,4,4060,8554],[61,3,1770,0],[61,4,34220,0]])console.log(p,k,'lex/rot=',lex?(lex/rot).toFixed(2):'-','piso_k_copias=k*C/64=',Math.ceil(k*C(p,k)/64),'rot/piso=',(rot/Math.ceil(k*C(p,k)/64)).toFixed(2),'C(p-1,k-1)=',C(p-1,k-1));console.log('folga 32->37 k=4:',(66045/35960).toFixed(2),'k=3:',(7770/4960).toFixed(2))"`:
+
+- **Contra lex:** em p = 31, a lex tem 2.07 vezes mais blocos (k = 3) e 2.11 vezes (k = 4). Além
+  disso, todo bloco da rotação é um campo inteiro de p luzes, e não um pedaço de ~n/k luzes.
+- **Contra o piso:** cada uma das k cópias precisa ao menos tocar todas as luzes da camada. Isso dá
+  um piso de k·C(n,k)/64 operações de palavra de 64 bits. Com p = 61, um campo cabe numa palavra, e a
+  rotação fica a 1.05 vez do piso (k = 3 e k = 4). Com p = 31, o campo usa meia palavra, e a razão
+  sobe para 2.06.
+- **Preço da folga:** com n não primo, os vértices extras custam luzes. De 32 para 37, a camada fica
+  1.57 vez maior (k = 3) e 1.84 vez (k = 4).
+
+**Leitura (juízo).** A resposta é **sim**. Girar em Z_p, com p primo, faz as k cópias andarem todas
+em blocos do mesmo tamanho, e com p perto de 64 o modo A fica a 5% do piso de palavras. É o melhor
+que dá **dentro da camada**. O tamanho da camada continua C(n,k): a ordem nova arruma a fila, mas
+não encurta. O muro (listar a camada inteira) não mudou.
+
 ## Perguntas abertas (hipóteses)
 
-- `[hipotese]` Existe uma ordem dos k-conjuntos em que as k cópias tenham, todas, bem menos que
-  C(n−1, k−1) blocos? Ou existe uma cota inferior que impede isso?
+- ~~Existe uma ordem dos k-conjuntos em que as k cópias tenham, todas, poucos blocos?~~ Respondida
+  acima: a ordem por giros em Z_p.
+- `[hipotese]` Com n não primo, dá para evitar a folga usando órbitas curtas (os conjuntos que voltam
+  a si mesmos antes de p giros) em vez de vértices extras?
+- `[hipotese]` O campo de 61 luzes casa com a palavra de 64 bits. Uma camada em que cada palavra
+  carrega um campo deixa de ter "vai um" entre campos. Isso pode servir à dobra local das §17 e
+  §18 do relatório.
 - `[hipotese]` Misturar os modos: usar B quando faltam poucas arestas e A no resto, com a
   escolha feita pela densidade de cada camada.
 - `[hipotese]` Em vez da camada inteira, montar só as luzes que interessam: os conjuntos dentro

@@ -105,6 +105,35 @@ independentes. Saída de `node research/evidencias/ramsey-pascal-paley.js`:
   circulante com p vértices é sempre 0 ou ≥ p (múltiplo de p). Por isso, em circulantes, "quase
   sem cliques" já significa "sem cliques" ou "pelo menos p".
 
+## Relação 4 (2026-11-02, pergunta do dono): número primo de vértices facilita o clique máximo?
+
+Saída de `node research/evidencias/clique-n-primo.js` (20 grafos por linha; busca com limite de
+coloração gulosa):
+
+- **(A) Grafo qualquer G(n,1/2), n = 26..31:** os nós médios foram 15, 16, 18, **17**, 20, **19**
+  (os em negrito são primos, n=29 e n=31). Não há salto nos primos. O custo sobe com n de forma
+  contínua.
+- **(D) Acolchoamento (dedução + execução):** juntar vértices soltos até o próximo primo não
+  muda ω (`mesmo omega em 20/20`). Pelo postulado de Bertrand `[relato, clássico]`, há um primo
+  entre n e 2n. Então um método rápido **só** para n primo resolveria qualquer grafo com no
+  máximo o dobro de vértices. O clique máximo é NP-difícil `[relato]`, logo n primo sozinho não
+  pode dar um caminho exclusivo e fácil, a menos que P = NP.
+- **(B) Circulantes:** fixar o vértice 0 no clique reduziu os nós por um fator de 2.6 a 4.5, e o
+  ω foi o mesmo em todas as linhas. Mas o ganho **não é exclusivo de primo**: os compostos
+  (26, 27, 28, 30) ganharam 3.5, 2.6, 2.8 e 3.8. O que vale é a transitividade nos vértices.
+- **(C) Paley 29:** fixando a aresta {0,1}, foram 3 nós; fixando só o vértice 0, 8 nós; sem
+  fixar nada, 45. O ω = 4 nos três casos. Aqui o primo **ajuda de verdade**: em Z_p todo número
+  diferente de 0 tem inverso, então multiplicar por um resíduo leva qualquer aresta para a
+  aresta {0,1}.
+
+**Conclusão (juízo):** o primo não ajuda o grafo **qualquer**. Ele ajuda quando o grafo usa a
+aritmética de Z_p (circulantes, Paley). Nesses casos o que é exclusivo de primo é:
+
+- as rodas de giro têm tamanho exato p (relação 2);
+- todo grafo transitivo nos vértices com p vértices é circulante `[relato: Turner 1967, não lido]`;
+- a multiplicação por qualquer número diferente de 0 é uma simetria possível, e é ela que
+  permite fixar uma aresta no Paley.
+
 ## Por que vale
 
 É uma família de primos de forma especial, perto da linha dos primos de Mersenne e de

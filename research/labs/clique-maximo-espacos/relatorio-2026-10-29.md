@@ -793,6 +793,50 @@ Nos 600 grafos pequenos, os limites se encontraram em 226.
 independente máximo (Tarjan–Trojanowski, 1977; Robson) `[NÃO LIDO — atribuição de memória]`. A descida pelas ausentes
 é ramificação de cobertura de vértices no complemento (regra X16) `[NÃO LIDO]`.
 
+## 24. Arestas ordenadas por conectividade (acréscimo de 2026-11-02)
+
+**Proposta do Guilherme.** Ordenar as arestas da maior conectividade para a menor. Ao encontrar um clique, excluir da
+lista de verificação todos os candidatos de mesmo tamanho e menores.
+
+**Como foi implementada.** Conectividade da aresta uv = |N(u) ∩ N(v)|, os vizinhos comuns (triângulos que passam por
+ela). Um clique com uv tem no máximo 2 + |N(u) ∩ N(v)| vértices. As arestas vão para uma fila, da maior para a menor.
+Para cada aresta, a busca com cores acha o maior clique que a contém, aceitando só cliques maiores que o recorde.
+Depois a aresta sai do grafo, e nenhum clique é visto duas vezes. A busca para quando 2 + conectividade da próxima ≤
+recorde. Na variante "atualizada", a conectividade é recalculada no grafo que sobrou antes de buscar.
+
+`node experimentos/arestas-ordenadas.js 30000` (PASSOU; = força bruta em 1200 grafos de 6 a 14 vértices, = ramificação
+em 40 grafos de 70 vértices e em todos os casos abaixo que terminaram):
+
+| grafo | ω | arestas | olhadas (fixa) | ms (fixa) | buscas (atualizada) | ms (atualizada) | ms ramificação |
+|---|---|---|---|---|---|---|---|
+| G(100, 0.9) | 30 | 4448 | 4448 | 105.6 | 2000 | 105.6 | 38.0 |
+| G(200, 0.7) | 19 | 14024 | 14024 | 404.7 | 7823 | 468.0 | 375.4 |
+| G(300, 0.7) | 20 | 31560 | 31560 | 18119.3 | 18017 | 19246.4 | 14804.9 |
+| G(300, 0.7) + K40 | 40 | 31783 | 31783 | 99.2 | 16247 | 197.8 | 83.8 |
+| Moon–Moser 60 | 20 | 1710 | 1710 | 0.9 | 853 | 1.5 | 0.0 |
+
+**Por que a parada não disparou.** `node experimentos/limite-vizinhos-comuns.js`, nos mesmos grafos:
+
+| grafo | ω | menor limite 2 + comuns | mediana | arestas com limite ≤ ω |
+|---|---|---|---|---|
+| G(100, 0.5) | 10 | 13 | 28 | 0 de 2531 |
+| G(100, 0.9) | 30 | 68 | 81 | 0 de 4448 |
+| G(200, 0.7) | 19 | 73 | 100 | 0 de 14024 |
+| G(300, 0.7) | 20 | 115 | 149 | 0 de 31560 |
+
+**Leitura.**
+- A regra "achou um clique de tamanho s, tira da lista quem não pode passar de s" está certa, e é a mesma poda que a
+  ramificação já faz.
+- O que falhou foi o número usado para ordenar e cortar. Vizinhos comuns é um limite fraco: ficou acima de ω em todas
+  as arestas medidas, então nenhuma aresta saiu da lista pela regra. A versão fixa olhou todas as arestas.
+- A versão atualizada abriu busca em perto de metade das arestas (2000 de 4448; 18017 de 31560), mas gastou mais
+  tempo recalculando.
+- A ramificação ganhou em todos os casos. Ela usa as cores como limite, e as cores chegam perto de ω.
+- Virou a regra X17 em [[research/labs/clique-maximo-espacos/regras-de-exclusao.md]].
+
+**Precedência.** Busca de clique por aresta, com limite por triângulos ou por k-truss, aparece na literatura
+`[NÃO LIDO — atribuição de memória]`.
+
 ## Limites declarados
 
 - Amostras pequenas (4 grafos por família na seção 8; uma semente). Nada sobre n assintótico.

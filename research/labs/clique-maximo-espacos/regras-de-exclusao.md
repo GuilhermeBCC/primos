@@ -53,6 +53,7 @@ Uma regra de exclusão é uma lição medida neste lab, não um teorema. Ela pod
 | X14 | comparar só com o algoritmo que nós escrevemos | medição | ativa desde 2026-11-01 |
 | X15 | esperar algoritmo subexponencial no pior caso | teoria (não medida) | ativa desde 2026-11-01 |
 | X16 | reinventar a visão pelas arestas ausentes sem comparar | teoria (não medida) | ativa desde 2026-11-01 |
+| X17 | parar a busca com um limite que nunca fica abaixo do recorde | trabalho | ativa desde 2026-11-02 |
 
 ## A. Representação
 
@@ -135,6 +136,16 @@ Uma regra de exclusão é uma lição medida neste lab, não um teorema. Ela pod
 - **Por quê:** a ramificação deste lab é a MCQ (Tomita, 2003). "Bater todos" exige comparar com os resolvedores de
   ponta (família MCS, BBMC, MoMC, LMC) nos grafos de teste públicos (DIMACS, BHOSLIB)
   `[NÃO LIDO — nomes de memória; nenhum foi rodado]`.
+
+### X17. Não parar a busca com um limite que nunca fica abaixo do recorde
+- **Exclui:** ordenar candidatos por um número e "cortar os de mesmo tamanho e menores" quando esse número, usado como
+  limite, fica sempre acima do clique máximo.
+- **Evidência:** ideia do Guilherme de 2026-11-02 (relatório §24). Ordenar as arestas por vizinhos comuns e parar
+  quando 2 + vizinhos comuns ≤ recorde: a parada nunca disparou. O limite 2 + vizinhos comuns ficou acima de ω em
+  todas as arestas medidas (0 de 31560 em G(300, 0.7), onde o menor limite é 115 e ω = 20;
+  `node experimentos/limite-vizinhos-comuns.js`). A busca olhou todas as arestas e perdeu para a ramificação
+  (`node experimentos/arestas-ordenadas.js 30000`).
+- **Consequência:** a ordem só ajuda se o limite que a acompanha cai até perto de ω. Cores caem; vizinhos comuns não.
 
 ## E. Teoria (não medida neste lab)
 

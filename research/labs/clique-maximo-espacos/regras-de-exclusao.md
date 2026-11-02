@@ -54,6 +54,7 @@ Uma regra de exclusão é uma lição medida neste lab, não um teorema. Ela pod
 | X15 | esperar algoritmo subexponencial no pior caso | teoria (não medida) | ativa desde 2026-11-01 |
 | X16 | reinventar a visão pelas arestas ausentes sem comparar | teoria (não medida) | ativa desde 2026-11-01 |
 | X17 | parar a busca com um limite que nunca fica abaixo do recorde | trabalho | ativa desde 2026-11-02 |
+| X18 | ramificar numa aresta ausente quando dá para ramificar no vértice | trabalho | ativa desde 2026-11-02 |
 
 ## A. Representação
 
@@ -120,6 +121,13 @@ Uma regra de exclusão é uma lição medida neste lab, não um teorema. Ela pod
 ### X11. Não gastar mais conferindo do que a busca economiza
 - **Evidência:** a redução P1 + P3 piorou nos grafos ralos, de 761 para 6981 conferências em G(30, 0.3), e ajudou
   no Moon–Moser, de 332235 para 1176 (`node experimentos/busca-padroes-conferencia.js`, relatório §10).
+
+### X18. Não ramificar numa aresta ausente quando dá para ramificar no vértice
+- **Exclui:** na descida pelas ausentes, dividir em "tira u" / "tira v" para uma aresta só.
+- **Por quê:** ramificar no vértice u ("tira u" ou "fica u") faz o ramo "fica u" tirar todos os vizinhos ausentes de
+  u de uma vez.
+- **Evidência:** em 600 grafos de 12 a 20 vértices, a média de nós até provar caiu de 2425.0 (aresta, R1) para 22.1
+  (vértice, R2), com a mesma escolha de u (`node experimentos/descida-dois-lados.js`, relatório §25).
 
 ## D. Medição
 

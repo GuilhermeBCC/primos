@@ -837,6 +837,67 @@ em 40 grafos de 70 vértices e em todos os casos abaixo que terminaram):
 **Precedência.** Busca de clique por aresta, com limite por triângulos ou por k-truss, aparece na literatura
 `[NÃO LIDO — atribuição de memória]`.
 
+## 25. Descida pelas ausentes: qual aresta escolher, e os dois lados (acréscimo de 2026-11-02)
+
+**Pedido do Guilherme.** Desenvolver o jeito 2 da §23: dividir o grafo em dois a partir da falta de uma aresta e
+seguir até achar o primeiro clique. A pergunta é qual aresta escolher para achar o maior clique. E fazer o mesmo no
+grafo contrário, atacando dos dois lados ao mesmo tempo.
+
+**Como o lado contrário entra.** No complemento, cada aresta de G vira uma ausente. A mesma descida no complemento
+acha conjuntos independentes de G, e um clique de G usa no máximo um vértice de cada conjunto independente. Então
+partir S em conjuntos independentes dá um limite de cima: ω(S) ≤ número de partes. A coloração gulosa é essa partição.
+O lado de G sobe o recorde (cliques achados), o lado contrário desce o limite, e a busca para quando os dois se
+encontram.
+
+**Regras de escolha medidas** (busca em profundidade; a primeira folha é o "primeiro clique"):
+- R0: primeira ausente pela ordem dos índices; ramos "tira u" / "tira v" (a da §23).
+- R1: u = vértice com mais ausentes, v = o vizinho ausente dele com mais ausentes; "tira u" primeiro.
+- R2: ramifica no vértice u de R1: "tira u" ou "fica u", e "fica u" tira todos os vizinhos ausentes de u de uma vez.
+- R3: R2 + reduções com prova curta da §10: vértice sem ausente fica (P1); se u tem uma só ausente {u,w}, algum
+  clique máximo tem u, então w sai (P2).
+- R4: R3, mas escolhe u com menos ausentes (> 0) e tenta "fica u" primeiro.
+
+`node experimentos/descida-dois-lados.js` (PASSOU; todas as variantes = ramificação MCQ em 600 grafos de 12, 16 e 20
+vértices e nos grafos de 30):
+
+| variante | primeiro clique = ω (de 600) | média de nós até provar |
+|---|---|---|
+| R0 + emparelhamento | 22 | 2294.0 |
+| R1 + emparelhamento | 472 | 2425.0 |
+| R2 + emparelhamento | 472 | 22.1 |
+| R3 + emparelhamento | 549 | 11.6 |
+| R4 + emparelhamento | 544 | 24.1 |
+| R3 + cores | 549 | 11.4 |
+| R4 + cores | 544 | 8.3 |
+
+Grafos de 30 vértices (primeiro clique / nós até ele / nós até achar ω / nós até provar):
+
+| grafo | ω | nós da ramificação | R0 + emparelhamento | R4 + cores |
+|---|---|---|---|---|
+| G(30, 0.5) | 6 | 32 | 2/29/74407/620633 | 6/6/6/59 |
+| G(30, 0.7) | 9 | 38 | 2/29/490/19233 | 9/9/9/139 |
+| G(30, 0.9) | 16 | 25 | 10/21/109/209 | 16/1/1/1 |
+| G(30, 0.95) | 20 | 21 | 17/14/45/51 | 20/1/1/1 |
+| G(30, 0.5) + K12 | 12 | 23 | 3/28/6810/6811 | 12/6/6/11 |
+| Moon–Moser 30 | 10 | 11 | 10/21/21/1048577 | 10/11/11/21 |
+
+**Leitura.**
+1. **Qual aresta escolher.** A aresta da ordem dos índices (R0) é a pior: o primeiro clique só foi o maior em 22 de
+   600 grafos. Escolher pelo vértice com mais ausentes (R1) sobe para 472. As reduções P1/P2 (R3) sobem para 549.
+2. **O que mais pesou não foi a aresta, foi ramificar no vértice.** De R1 para R2 a média de nós caiu de 2425.0 para
+   22.1. "Fica u" tira todos os vizinhos ausentes de u de uma vez, em vez de um por vez.
+3. **O lado contrário ajuda a provar.** No Moon–Moser, com R3 e R4, o limite pelas cores levou a prova de 2047 nós
+   para 21 (na saída completa).
+4. **Contra a ramificação:** R4 + cores visitou menos nós em G(30, 0.9) (1 contra 25), G(30, 0.95) (1 contra 21) e no
+   clique plantado (11 contra 23). Visitou mais em G(30, 0.5) (59 contra 32), G(30, 0.7) (139 contra 38) e no
+   Moon–Moser (21 contra 11). Um nó aqui custa as reduções P1/P2 além da coloração, então nó não é tempo. Tempo não
+   foi medido, e tudo isto é até 30 vértices.
+5. Em G(30, 0.9) e G(30, 0.95) as reduções P2 em cadeia sozinhas levaram ao clique máximo no primeiro nó.
+
+**Precedência.** Ramificar no vértice com "fica u ⇒ tira os vizinhos ausentes" é a ramificação clássica de cobertura
+de vértices no complemento, e P1/P2 são reduções de grau 0 e 1 dessa linha `[NÃO LIDO — atribuição de memória]`.
+Coloração como limite é a da MCQ (Tomita) `[NÃO LIDO]`.
+
 ## Limites declarados
 
 - Amostras pequenas (4 grafos por família na seção 8; uma semente). Nada sobre n assintótico.

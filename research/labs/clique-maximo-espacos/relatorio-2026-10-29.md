@@ -937,6 +937,63 @@ qualquer tamanho; a ramificação é a MCQ de dobra-local.js. Cada célula: ms (
 **O que isto sugere** `[hipotese]`: R3 e R4 ganham em regiões diferentes (denso aleatório × clique escondido), e a
 ramificação no meio. Uma escolha de regra por nó, conforme a densidade do pedaço, poderia juntar as três. Não testado.
 
+## 27. Do centro para o topo e a base (acréscimo de 2026-11-02)
+
+**Ideia do Guilherme.** Não sair do topo nem da base, mas do centro em direção aos dois. E, como a linha de Pascal
+não tem um centro só em certa paridade, dividir esses grafos em dois menores por uma aresta ausente.
+
+**Paridade, conferida.** Com a camada K0, a linha de n vértices tem n + 1 números. O grafo **ímpar** tem dois centros
+(5v: 1 5 10 10 5 1; 7v: 1 7 21 35 35 21 7 1), e o **par** tem um (4v: 1 4 6 4 1; 6v: 1 6 15 20 15 6 1). O Guilherme
+escreveu "par"; a divisão foi aplicada ao ímpar. Tirar u ou tirar v de uma aresta ausente {u,v} deixa dois grafos de
+n − 1 vértices, que é par, com um centro só. (Comando: `node -e` com C(n,k) para n = 4..7, saída na sessão de
+2026-11-02.)
+
+**Como foi lido.** Fazer primeiro, na camada do centro k = ⌈n/2⌉, a pergunta D(k): "existe clique com pelo menos k
+vértices?". Se sim, a resposta está acima; se não, abaixo; e segue em busca binária. D(k) é a ramificação MCQ com
+recorde inicial k − 1, parando no primeiro clique de k vértices.
+
+`node experimentos/centro-para-fora.js 20000` (PASSOU; as quatro estratégias dão o mesmo ω em 160 grafos de 15, 16,
+25 e 26 vértices e em todos os casos abaixo).
+
+**(1) Onde está o difícil.** Nós para responder D(k) em cada camada:
+
+| grafo | ω | k = ω − 1 | k = ω | k = ω + 1 | k = ω + 2 | k = centro |
+|---|---|---|---|---|---|---|
+| G(51, 0.5) | 7 | sim, 7 | sim, 24 | não, 28 | não, 14 | K26: não, 1 |
+| G(51, 0.9) | 22 | sim, 39 | sim, 30 | não, 109 | não, 40 | K26: não, 1 |
+| G(100, 0.7) | 14 | sim, 128 | sim, 1301 | não, 2678 | não, 1319 | K50: não, 1 |
+
+**(2) Total de nós** (ms entre parênteses):
+
+| grafo | ω | MCQ | centro | centro do intervalo [guloso, cores] | ímpar dividido por aresta |
+|---|---|---|---|---|---|
+| G(100, 0.7) | 15 | 3365 (6.7) | 4068 (9.1) | 5784 (18.0) | 4068 (22.2) |
+| G(100, 0.9) | 31 | 70887 (264.5) | 70781 (213.2) | 80042 (176.1) | 70781 (140.5) |
+| G(101, 0.7) | 15 | 2460 (3.2) | 3914 (5.5) | 3440 (5.2) | 6449 (8.4) |
+| G(101, 0.9) | 31 | 44136 (148.9) | 58887 (116.9) | 48757 (109.5) | 101724 (231.5) |
+| Moon–Moser 63 | 21 | 22 (0.0) | 69 (0.1) | 0 (0.2) | 74 (0.1) |
+
+(Em grafo par, "ímpar dividido" é igual a "centro".)
+
+**Leitura.**
+1. **O centro de Pascal não é onde o problema é difícil.** A pergunta no centro (K26, K50) foi respondida com 1 nó,
+   porque as cores já mostram que não cabe. O difícil fica logo acima de ω: provar que não existe clique de
+   ω + 1 vértices custou mais que qualquer outra camada nos três grafos (28, 109 e 2678 nós). O "centro" do
+   problema é ω, não n/2. O centro de Pascal é a camada com mais subconjuntos, mas num grafo quase nenhum deles é
+   clique.
+2. **Partir do centro não bateu a ramificação em nós.** A busca binária empatou ou fez mais nós que a MCQ, porque
+   ela também precisa responder a pergunta difícil em ω + 1, e às vezes repete trabalho em perguntas vizinhas.
+3. **Dividir o ímpar por uma aresta ausente dobrou o trabalho** nos grafos de 51 e 101 vértices. Em G(101, 0.9):
+   101724 nós contra 58887 sem dividir. Os dois grafos menores repetem quase toda a busca.
+4. Em G(100, 0.9) e G(101, 0.9) algumas estratégias fizeram quase os mesmos nós que a MCQ em menos ms. Com o mesmo
+   número de nós, a diferença de relógio é ruído de medição ou de compilação do JavaScript (regra X12), não ganho
+   da ideia.
+5. "Centro do intervalo [guloso, cores]" acertou de primeira no Moon–Moser (0 nós: os limites se encontram).
+
+**Precedência.** Busca binária em k sobre a decisão "existe k-clique" é a redução padrão de otimização para decisão
+`[NÃO LIDO]`. A dificuldade concentrada perto do limiar é o fenômeno de transição de fase em problemas
+NP-completos `[NÃO LIDO — atribuição de memória]`.
+
 ## Limites declarados
 
 - Amostras pequenas (4 grafos por família na seção 8; uma semente). Nada sobre n assintótico.

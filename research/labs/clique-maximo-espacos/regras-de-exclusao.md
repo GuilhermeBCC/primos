@@ -55,6 +55,8 @@ Uma regra de exclusão é uma lição medida neste lab, não um teorema. Ela pod
 | X16 | reinventar a visão pelas arestas ausentes sem comparar | teoria (não medida) | ativa desde 2026-11-01 |
 | X17 | parar a busca com um limite que nunca fica abaixo do recorde | trabalho | ativa desde 2026-11-02 |
 | X18 | ramificar numa aresta ausente quando dá para ramificar no vértice | trabalho | ativa desde 2026-11-02 |
+| X19 | procurar o difícil no centro de Pascal: o difícil é a camada ω + 1 | trabalho | ativa desde 2026-11-02 |
+| X20 | dividir em G − u e G − v só para mudar a paridade | trabalho | ativa desde 2026-11-02 |
 
 ## A. Representação
 
@@ -128,6 +130,21 @@ Uma regra de exclusão é uma lição medida neste lab, não um teorema. Ela pod
   u de uma vez.
 - **Evidência:** em 600 grafos de 12 a 20 vértices, a média de nós até provar caiu de 2425.0 (aresta, R1) para 22.1
   (vértice, R2), com a mesma escolha de u (`node experimentos/descida-dois-lados.js`, relatório §25).
+
+### X19. Não procurar o difícil no centro de Pascal
+- **Exclui:** tratar a camada k = n/2 (a mais larga da linha de Pascal) como o ponto onde a busca deve começar ou
+  onde está o trabalho.
+- **Por quê:** num grafo, quase nenhum subconjunto do centro é clique, e as cores respondem "não" ali de graça. O
+  trabalho fica no limiar: provar que não existe clique de ω + 1 vértices.
+- **Evidência:** a pergunta no centro custou 1 nó em G(51, 0.5), G(51, 0.9) e G(100, 0.7); a pergunta em ω + 1
+  custou 28, 109 e 2678 nós, a mais cara de cada grafo (`node experimentos/centro-para-fora.js 20000`, relatório §27).
+
+### X20. Não dividir em G − u e G − v só para mudar a paridade
+- **Exclui:** partir um grafo de n ímpar em dois de n − 1 vértices por uma aresta ausente, quando o motivo é só ter
+  um centro de Pascal único.
+- **Evidência:** dobrou o trabalho nos ímpares; em G(101, 0.9), 101724 nós contra 58887 sem dividir (relatório §27).
+  Os dois pedaços repetem quase toda a busca. (Dividir por aresta ausente DENTRO da busca, com corte, é outra coisa:
+  regra X18.)
 
 ## D. Medição
 

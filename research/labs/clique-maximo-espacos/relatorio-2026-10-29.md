@@ -685,6 +685,9 @@ superior mais forte que as cores e barato de calcular (X10, X11); e estrutura ar
 grafos de Paley, onde a contagem por camada tem fórmula fechada (lab `sato-tate-vertical-cliques`). Isso é lista de
 direções, não hipótese testada.
 
+**Nota de 2026-11-01:** a versão viva destas regras, atualizada à medida que a pesquisa avança, está em
+[[research/labs/clique-maximo-espacos/regras-de-exclusao.md]]. Esta seção fica como registro datado da primeira versão.
+
 ## Limites declarados
 
 - Amostras pequenas (4 grafos por família na seção 8; uma semente). Nada sobre n assintótico.

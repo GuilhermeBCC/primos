@@ -6,7 +6,7 @@ autoria: Guilherme Farias Lima
 estado_lab: aberta
 origem: ordem do dono em chat, 2026-10-29: salvar documentacao do experimento e do que foi descoberto
 criado_em: 2026-10-29
-atualizado_em: 2026-10-29
+atualizado_em: 2026-11-01
 ---
 
 # LAB-CLIQUE-MAXIMO-ESPACOS — clique-maximo-espacos
@@ -32,6 +32,9 @@ Encerra por resolvida se, para cada família testada (G(n,p) esparso e denso, cl
 <!-- Append-only. Cada linha: técnica, por que falhou, e onde está a evidência.
      Existe para impedir que um agente repita tentativa já marcada como falha —
      dado se recomputa, tentativa fracassada se repete. -->
+
+- Primos-mod como acelerador da busca: confere os mesmos candidatos que a força bruta, a um custo por conferência centenas de vezes maior (relatório §14; regra X1 em [[research/labs/clique-maximo-espacos/regras-de-exclusao.md]]).
+- Peneira de bits (um bit por subconjunto) acima de perto de 30 vértices: visita 2^n subconjuntos e, com a ordem pelas cores, a peneira nas folhas não tira nós medíveis (relatório §13–§19; regras X7 e X9).
 
 ## Dados a conferir
 

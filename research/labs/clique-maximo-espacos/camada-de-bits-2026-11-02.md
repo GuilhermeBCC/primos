@@ -388,6 +388,69 @@ inteiro, é um teto calculável em tempo polinomial (programação semidefinida)
 número cromático `[NÃO LIDO — de memória]`. É o melhor teto "de uma vez" conhecido, e este lab ainda
 não tem um solver para ele.
 
+## Os zeros da cadeia de bits (acréscimo de 2026-11-02)
+
+**Pedido do Guilherme.** "Precisamos usar a informação dos 0 da cadeia de bits também, estamos olhando
+apenas os 1."
+
+**O que um 0 diz.** Um 1 em L_k é um clique; um 0 é um grupo que não é clique.
+
+`node experimentos/zeros-certificado.js` (CONFERENCIA 1867776/1867776, em todos os grafos de 6 vértices):
+um grupo é 0 em L_k **se e só se** contém uma aresta ausente de G. Prova curta: se não é clique, falta
+um par; se falta um par, não é clique. Então:
+
+- os 0 de todas as camadas já estão nos 0 de G, porque NOT L_k = OU das máscaras das ausentes, que é o
+  modo B pelo avesso;
+- os 0 das camadas de cima não trazem informação nova; eles são a "sombra para cima" dos 0 de G.
+
+**Precedência interna.** Os 0 de G já foram usados no relatório:
+[[research/labs/clique-maximo-espacos/relatorio-2026-10-29.md]]:
+- §23 (2): descida pelas ausentes, com limite por emparelhamento;
+- §25: o "lado contrário", com coloração como limite;
+- regra X16: clique máximo = n − menor cobertura das ausentes.
+
+O que esta seção acrescenta é a leitura em bits. Os 0 servem para provar **"não existe K_m" sem ler as
+C(n, m) luzes**: um certificado curto feito só de 0 diz que L_m inteiro é zero.
+
+**Três certificados de 0**, todos com limite ≥ ω conferido em cada caso:
+- **emparelhamento:** r ausentes disjuntas, e um clique perde 1 vértice de cada, logo ω ≤ n − r;
+- **cores:** grupos sem aresta dentro, e um clique pega 1 de cada, logo ω ≤ cores (DSATUR);
+- **cores − blocos de 3:** três cores cuja união não tem triângulo, ou seja, o pedaço de L_3 ali dentro
+  é todo 0. Um clique pega no máximo 2 delas, e cada bloco poupa 1.
+
+| grafo | ω | emparelhamento | cores | cores − blocos de 3 | ms certificado | ms ramificação |
+|---|---|---|---|---|---|---|
+| G(30, 0.5) | 6 | 16 | 8 | 7 | 0.7 | 0.2 |
+| G(30, 0.7) | 10 | 17 | 11 | **10** | 0.2 | 0.3 |
+| G(30, 0.95) | 24 | **24** | **24** | **24** | 1.0 | 0.2 |
+| G(60, 0.5) | 8 | 31 | 12 | 11 | 0.9 | 0.5 |
+| G(60, 0.9) | 23 | 32 | 26 | 26 | 2.2 | 6.2 |
+| G(100, 0.7) | 15 | 51 | 28 | 27 | 5.9 | 9.0 |
+| G(100, 0.9) | 32 | 55 | 44 | 39 | 4.7 | 297.9 |
+| G(100, 0.5) + K25 | 25 | 51 | **25** | **25** | 5.4 | 0.1 |
+
+(13 grafos no total; as outras linhas estão na saída do script)
+
+O script dá FECHA (limite = ω) em 13 grafos: emparelhamento 1, cores 5, cores − blocos de 3 6. A
+DISTANCIA MEDIA até ω é 16.46 para o emparelhamento, 3.92 para cores e 3.23 para cores − blocos de 3.
+
+**Leitura.**
+- **Os 0 dão a prova do "não", que é o gargalo.** Quando o certificado fecha, "não existe K_{ω+1}" fica
+  provado sem ramificar e sem ler a camada.
+- **O emparelhamento é fraco** fora do grafo muito denso: em G(100, 0.5) dá 51 para ω = 9. Cada ausente
+  "custa" 2 vértices para poupar 1.
+- **As cores são o certificado de 0 que funciona.** Cada cor junta muitos 0 de uma vez.
+- **Os blocos de 3 (usar os 0 de L_3) ajudam um pouco:** fecharam um caso a mais (G(30, 0.7)) e
+  baixaram G(100, 0.9) de 44 para 39. Mas ainda ficam longe de ω no grafo aleatório médio.
+- **O certificado é rápido** (0.2 a 5.9 ms). Ganhou da ramificação inteira em G(60, 0.9) e
+  G(100, 0.9), mas nesses grafos não fechou.
+- **Juízo:** usar os 0 é exatamente a metade que faltava na escada; a escada só sabe dizer "sim".
+  O vão que sobra é χ > ω: há grafos em que nenhuma divisão em cores chega a ω.
+
+**Precedência externa.** Cores como limite são as da MCQ (Tomita). Juntar cores que não podem estar
+todas no clique é a ideia dos limites por MaxSAT e "infra-cromáticos" (Li e Quan; San Segundo)
+`[NÃO LIDO — atribuição de memória]`. Não reivindicar como novo.
+
 ## Perguntas abertas (hipóteses)
 
 - ~~Existe uma ordem dos k-conjuntos em que as k cópias tenham, todas, poucos blocos?~~ Respondida

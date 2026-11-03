@@ -893,6 +893,48 @@ Menor b exato, em bits por grupo:
 clique é registrar o que **falta**. Nenhum identificador tira a camada da barreira de C(n,k) luzes; o que se
 escolhe é só quantos bits cada luz custa, e o mínimo é 1.
 
+## Cores e descascar numa regra só, contra a fábrica de piores casos (acréscimo de 2026-11-02)
+
+**Pedido do Guilherme.** Testar as ideias 1 e 2 da lista de 2026-11-02:
+- a "fábrica de piores casos" (busca adversarial);
+- uma regra única que junta cores e descascar, aplicada em todo grafo, sem escolher por família.
+
+**A regra.** No nível J, uma peça S de tamanho i fica viva só se o conjunto W das suas extensões vivas precisa de
+≥ m − i cores (DSATUR). As cores de W são um teto para o clique dentro de W, então a regra nunca mata peça de um
+K_m. O script confere isso: em m = ω sempre sobra alguém. O nível 0 é "cores do grafo inteiro ≤ ω". A regra
+antiga (só contar) é o caso |W| ≥ m − i.
+
+`node experimentos/nao-cores-descascar.js` (partes 1 a 3) e `node experimentos/nao-cores-descascar.js construcao`
+(parte 4):
+
+| teste | só contar | cores + descascar |
+|---|---|---|
+| todos os grafos de 5 vértices: pior nível / grafos que exigem nível = ω | 2 / 97 | 1 / 0 |
+| todos os grafos de 6 vértices | 3 / 2872 | 1 / 0 |
+| piores antigos (nao-pior-caso-geral.js), n = 8, 10, 12, 14 | 4, 5, 5, 6 | **0, 0, 0, 0** |
+| fábrica nova contra a regra combinada, n = 8 a 16 | 2 (nos mesmos grafos) | **1** em todos (ω até 8) |
+| **construção:** junção de 1, 2, 3 grafos de Grötzsch (n = 11, 22, 33; ω = 2, 4, 6) | 2, 4, 6 | **1, 2, 3** |
+
+**Leitura.**
+- **A regra combinada é muito mais forte que as duas sozinhas.** Ela derrubou todos os piores grafos antigos já no
+  nível 0, e a fábrica não achou nenhum grafo geral de até 16 vértices que pedisse mais que o nível 1.
+- **Mas a fábrica sorteada é fraca, e uma construção a derrota.** A junção de t cópias do grafo de Grötzsch
+  (11 vértices, sem triângulo, precisa de 4 cores) tem ω = 2t e precisa de 4t cores. Cada vizinhança carrega cópias
+  inteiras, então as cores locais ficam sempre acima do clique local. A regra combinada precisou do nível
+  t = ω/2.
+- **Ganho medido:** do nível ω (só contar) para o nível ω/2. O custo do nível J é cerca de n^J, então é a raiz
+  quadrada da força bruta nessa família `[juizo]`. Continua exponencial.
+- **O ciclo da fábrica funcionou como ideia** `[juizo]`: a regra nova derrubou os piores antigos, e um pior novo
+  apareceu, desta vez por construção e não por sorteio. A próxima rodada seria uma regra que mate a junção de
+  Grötzsch: um teto local melhor que as cores gulosas, como o theta de Lovász, que nunca foi medido aqui.
+- **Limite esperado `[hipotese]`:** toda regra que roda em tempo polinomial deve ter o seu pior caso. Se não
+  tivesse, o clique máximo teria prova curta do "não", e isso é a pergunta NP vs coNP. A fábrica não resolve isso:
+  ela mede **quão longe** cada regra empurra o pior caso.
+
+**Precedência externa.** Usar cores na vizinhança de cada vértice como teto é o que fazem os algoritmos de clique
+com "re-coloração" e os limites por MaxSAT (Tomita, Li e Quan, San Segundo); a junção de Mycielski/Grötzsch como
+grafo com ω pequeno e χ grande é clássica `[NÃO LIDO — atribuição de memória]`.
+
 **Precedência externa (do descascar, seções acima).** Núcleo (k-core), k-truss e a generalização para cliques (decomposição em "nucleus",
 Sariyüce e outros, 2015) `[NÃO LIDO — atribuição de memória]`. Hierarquias de níveis desse tipo lembram
 Sherali–Adams `[NÃO LIDO]`. Não reivindicar como novo.

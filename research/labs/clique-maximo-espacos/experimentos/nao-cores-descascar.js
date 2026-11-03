@@ -38,23 +38,34 @@ function nivel(A, usaCores) { const n = A.length, w = omega(A); if (w <= 1) retu
   for (let J = 1; J <= w; J++) if (descascar(A, w + 1, J, niv, usaCores) === 0) { if (usaCores && descascar(A, w, J, niv, true) === 0) throw new Error("regra combinada matou um K_ω que existe"); return { w, J }; }
   throw new Error("nível ω não provou"); }
 const deArestas = (n, s) => { const A = Array.from({ length: n }, () => Array(n).fill(0)); for (const p of s.split(" ")) { const [a, b] = p.split("-").map(Number); A[a][b] = A[b][a] = 1; } return A; };
+const SO_CONSTRUCAO = process.argv[2] === "construcao";
 // (1) exaustivo
+if (!SO_CONSTRUCAO) {
 for (const n of [5, 6]) { const pares = []; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) pares.push([i, j]); const pior = { velha: 0, nova: 0 }, Jw = { velha: 0, nova: 0 };
   for (let g = 0; g < 1 << pares.length; g++) { const A = Array.from({ length: n }, () => Array(n).fill(0)); pares.forEach(([a, b], i) => { if (g >> i & 1) A[a][b] = A[b][a] = 1; });
     for (const [nome, uc] of [["velha", false], ["nova", true]]) { const R = nivel(A, uc); pior[nome] = Math.max(pior[nome], R.J); if (R.w >= 2 && R.J === R.w) Jw[nome]++; } }
   console.log(`EXAUSTIVO | n=${n} | pior nivel: so contar ${pior.velha}, cores+descascar ${pior.nova} | grafos que exigem nivel = ω: so contar ${Jw.velha}, cores+descascar ${Jw.nova}`); }
+}
 // (2) piores grafos de nao-pior-caso-geral.js (arestas copiadas da saída daquele script)
 const piores = [[8, "0-1 0-2 0-3 0-4 0-6 0-7 1-2 1-3 1-5 1-6 1-7 2-3 2-4 2-5 2-6 3-4 3-5 3-7 4-5 4-6 4-7 5-6 5-7 6-7"],
   [10, "0-1 0-2 0-3 0-5 0-6 0-7 0-8 0-9 1-2 1-3 1-4 1-5 1-6 1-7 1-9 2-3 2-4 2-5 2-7 2-8 2-9 3-4 3-5 3-6 3-7 3-8 4-5 4-6 4-7 4-8 4-9 5-6 5-8 5-9 6-7 6-8 6-9 7-8 7-9 8-9"],
   [12, "0-2 0-3 0-4 0-5 0-6 0-7 0-8 0-9 0-10 0-11 1-2 1-3 1-4 1-5 1-6 1-7 1-8 1-9 1-10 1-11 2-3 2-4 2-6 2-7 2-8 2-9 2-10 2-11 3-4 3-6 3-7 3-8 3-10 3-11 4-7 4-8 4-9 4-10 4-11 5-6 5-8 5-9 5-10 6-7 6-8 6-9 6-10 6-11 7-9 7-10 7-11 8-9 8-10 8-11 9-10 9-11"],
   [14, "0-2 0-3 0-4 0-5 0-6 0-7 0-8 0-9 0-10 0-11 0-12 0-13 1-2 1-3 1-4 1-5 1-6 1-8 1-9 1-10 1-11 1-12 1-13 2-3 2-4 2-5 2-6 2-7 2-8 2-9 2-11 2-12 2-13 3-4 3-5 3-7 3-9 3-10 3-11 3-12 3-13 4-5 4-6 4-8 4-9 4-10 4-11 4-13 5-7 5-8 5-10 5-11 5-12 5-13 6-10 6-12 7-9 8-9 8-10 8-11 8-12 8-13 9-10 9-11 9-12 9-13 10-11 10-12 10-13 11-12 12-13"]];
-for (const [n, s] of piores) { const A = deArestas(n, s), v = nivel(A, false), c = nivel(A, true); console.log(`PIORES ANTIGOS | n=${n} | ω=${v.w} | so contar: nivel ${v.J} | cores+descascar: nivel ${c.J}`); }
+if (!SO_CONSTRUCAO) for (const [n, s] of piores) { const A = deArestas(n, s), v = nivel(A, false), c = nivel(A, true); console.log(`PIORES ANTIGOS | n=${n} | ω=${v.w} | so contar: nivel ${v.J} | cores+descascar: nivel ${c.J}`); }
 // (3) fábrica de piores casos contra a regra nova
 const r = rng(149);
-for (const n of [8, 10, 12, 14, 16]) { let melhor = null, Am = null;
+if (!SO_CONSTRUCAO) for (const n of [8, 10, 12, 14, 16]) { let melhor = null, Am = null;
   for (let rep = 0; rep < 6; rep++) { const q = 0.4 + 0.1 * rep; const A = Array.from({ length: n }, () => Array(n).fill(0)); for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) if (r() < q) A[i][j] = A[j][i] = 1;
     let R = nivel(A, true); const nota = R => R.J * 100 + R.w;
     for (let it = 0; it < (n <= 10 ? 1500 : n <= 14 ? 600 : 300); it++) { const i = Math.floor(r() * n), j = Math.floor(r() * n); if (i === j) continue; A[i][j] = A[j][i] = 1 - A[i][j]; const R2 = nivel(A, true); if (nota(R2) >= nota(R)) R = R2; else A[i][j] = A[j][i] = 1 - A[i][j]; }
     if (!melhor || nota(R) > nota(melhor)) { melhor = R; Am = A.map(l => [...l]); } }
   const g = Am.map(l => l.reduce((s, x) => s + x, 0)), velha = nivel(Am, false);
   console.log(`FABRICA | n=${n} | pior contra cores+descascar: ω=${melhor.w}, nivel ${melhor.J} | o mesmo grafo so contando: nivel ${velha.J} | arestas ${g.reduce((s, x) => s + x, 0) / 2} | grau ${Math.min(...g)}..${Math.max(...g)} | ${Am.flatMap((l, i) => l.map((x, j) => x && i < j ? i + "-" + j : null)).filter(Boolean).join(" ")}`); }
+// (4) construção contra a regra: junção de t cópias do grafo de Grötzsch (11 vértices, sem triângulo, precisa de
+//     4 cores). Na junção, toda cópia liga em todas as outras: ω = 2t e χ = 4t. Cada vizinhança ainda carrega cópias
+//     inteiras, então as cores locais ficam acima do clique local. Rodar só esta parte: node ... construcao
+function grotzsch() { const A = Array.from({ length: 11 }, () => Array(11).fill(0)), e = (a, b) => { A[a][b] = A[b][a] = 1; };
+  for (let i = 0; i < 5; i++) { e(i, (i + 1) % 5); e(5 + i, (i + 1) % 5); e(5 + i, (i + 4) % 5); e(5 + i, 10); } return A; }
+function juncao(t) { const H = grotzsch(), n = 11 * t; return Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => Math.floor(i / 11) !== Math.floor(j / 11) ? 1 : H[i % 11][j % 11])); }
+for (const t of [1, 2, 3]) { const A = juncao(t), t0 = performance.now(), v = nivel(A, false), c = nivel(A, true);
+  console.log(`CONSTRUCAO | juncao de ${t} Grotzsch | n=${A.length} | ω=${c.w} | cores do grafo ${dsatur(A, [...Array(A.length).keys()])} | so contar: nivel ${v.J} | cores+descascar: nivel ${c.J} | ms ${(performance.now() - t0).toFixed(0)}`); }

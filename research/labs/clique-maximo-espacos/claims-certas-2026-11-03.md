@@ -322,7 +322,43 @@ Todas as 13 construções e sorteados desta seção caíram: 11 já no teto glob
   vértices), que a busca de tamanho fixo não acha, ou com tantos defeitos sobrepostos que nenhuma escolha gulosa de
   peças separa. Pela teoria (L4), alguma família tem de resistir a toda regra rápida.
 
+## 11. Buracos e antiburacos longos contra a regra de três (acréscimo de 2026-11-03)
+
+**Pedido do Guilherme.** Rodar a fábrica e os buracos e antiburacos longos (11, 13 vértices) contra o teto de três:
+o menor entre peças pela cor, peças pelos buracos C5/C7 e peças pelos antiburacos de 7 e 9.
+
+`node experimentos/pecas-longos.js` usa as mesmas guardas de §10: para se um teto ficar abaixo de ω, ou se o nível 1
+matar um K_ω que existe. Não parou. A fábrica faz 4 recomeços × 200 trocas por n.
+
+| grafo | n | ω | cores | teto de três | sobra nível 1 |
+|---|---|---|---|---|---|
+| junção de 3 buracos C11 | 33 | 6 | 9 | **6 (prova)** | 0 |
+| junção de 3 buracos C13 | 39 | 6 | 9 | **6 (prova)** | 0 |
+| antiburaco C11 | 11 | 5 | 6 | 6 | 0 |
+| junção de 2 antiburacos C11 | 22 | 10 | 12 | 12 | **22 (todos vivos)** |
+| junção de 3 antiburacos C11 | 33 | 15 | 18 | 18 | **33** |
+| junção de 2 antiburacos C13 | 26 | 12 | 14 | 14 | **26** |
+| junção de 3 antiburacos C11 sem 30 arestas entre cópias | 33 | 14 | 17 | 15 | 0 |
+
+Fábrica contra o teto de três, em n = 12, 16, 20: sobra do nível 1 = 0, e teto − ω = 0, 0, 2.
+
+**Leitura.**
+- **M23. Buracos longos caem sem peça nova:** a junção de buracos C11 e C13 já sai exata no teto global. Juntar 3
+  classes de cor sem triângulo basta, e isso não depende do comprimento do buraco.
+- **M24. Antiburacos longos derrubam o teto de três:**
+  - o antiburaco C̄(2k+1) tem ω = k e pede k+1 cores;
+  - juntar 2 ou 3 classes não o reconstrói, e a busca só acha antiburacos de 7 e 9;
+  - empilhado, cada cópia soma 1 de sobra, e o nível 1 não mata nenhum vértice.
+
+  A previsão do cabeçalho do script se confirmou: buracos caem, antiburacos resistem.
+- **A perturbação ajudou de novo:** tirar 30 arestas entre cópias quebrou a simetria, e o nível 1 fechou.
+- **O que isso diz `[juizo]`:** cada comprimento de antiburaco pede uma peça própria, e a busca por tamanho fixo custa
+  n^L para um antiburaco de L vértices. Então "uma peça por defeito" não é uma regra rápida geral: ela só empurra o
+  custo para a busca do defeito. Isso combina com L4: alguma família tem de resistir.
+
 ## Próximo passo
 
-- Rodar a fábrica contra o teto de três, e construir junções de buracos e antiburacos longos (11, 13 vértices).
+- Achar antiburacos de qualquer comprimento sem busca n^L. Um antiburaco é um buraco ímpar no complemento, e um
+  buraco ímpar induzido se acha em tempo polinomial `[NÃO LIDO — de memória, Chudnovsky et al. 2020]`. Medir se isso
+  fecha as junções de C̄11 e C̄13.
 - Medir se o theta verdadeiro prova a junção perturbada (otimizador melhor).

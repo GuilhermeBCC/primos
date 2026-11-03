@@ -65,9 +65,6 @@ function pecasAnti(A, V) { if (!V.length) return { teto: 0, pecas: [] }; const C
   const resto = V.filter(v => !usado.has(v)); for (const c of (resto.length ? dsatur(A, resto) : [])) P.push({ v: c, w: 1 }); return juntar(A, P); }
 const tTres = (A, W) => Math.min(tMin(A, W), pecasAnti(A, W).teto);
 const r = rng(191);
-function juntaVarios(...Gs) { const n = Gs.reduce((s, g) => s + g.length, 0), A = Array.from({ length: n }, () => Array(n).fill(1)); let o = 0; for (const g of Gs) { for (let i = 0; i < g.length; i++) for (let j = 0; j < g.length; j++) A[o + i][o + j] = g[i][j]; o += g.length; } for (let i = 0; i < n; i++) A[i][i] = 0; return A; }
-const ciclo = k => Array.from({ length: k }, (_, i) => Array.from({ length: k }, (_, j) => +(Math.abs(i - j) === 1 || Math.abs(i - j) === k - 1)));
-const comp = A => A.map((l, i) => l.map((x, j) => i === j ? 0 : 1 - x));
 const rep = (g, t) => juntaVarios(...Array(t).fill(g));
 console.log("CASO | grafo | n | ω | cores | teto de tres (global) | sobra nivel 1 | ms");
 const casos = [["juncao de 3 buracos C11", rep(ciclo(11), 3)], ["juncao de 3 buracos C13", rep(ciclo(13), 3)],

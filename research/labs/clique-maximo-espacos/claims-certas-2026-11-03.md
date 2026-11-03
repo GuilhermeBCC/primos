@@ -177,7 +177,57 @@ nada até 12 vértices. A nota dele ficou em 0 o tempo todo, então a busca ando
 - Padrão para a próxima rodada `[hipotese]`: uma prova que **tire o excesso de cada defeito antes de somar**, como a
   decomposição faz numa junção pura, mas que sobreviva a pequenas perturbações.
 
+## 8. Regra das peças: descontar o excesso antes de somar (acréscimo de 2026-11-03)
+
+**Pedido do Guilherme.** Seguir para uma regra que desconte o excesso de cada buraco ímpar.
+
+**A regra.** Partir os vértices em peças P_1..P_r. Um clique pega um clique de cada peça, então ω(G) ≤ soma de
+ω(P_i), e isso vale para **qualquer** partição (P13, prova de uma linha). Cores são peças com ω = 1. Se o C5
+inteiro for uma peça, ele conta 2 e não 3, e o excesso some antes da soma.
+
+**Como as peças nascem sem saber onde estão os defeitos:**
+- começa nas classes de cor (DSATUR);
+- junta 2 ou 3 peças sempre que o ω exato da união for menor que a soma (junta só se poupa);
+- peça de até 16 vértices.
+
+A versão local (nível 1) faz um vértice morrer se a regra das peças na vizinhança viva dele der < m − 1.
+
+`node experimentos/pecas-pequenas.js` (para com erro se o teto ficar abaixo de ω ou o nível 1 matar um K_ω; não
+parou):
+
+| grafo | n | ω | cores | teto das peças | sobra nível 1 com cores | sobra nível 1 com peças |
+|---|---|---|---|---|---|---|
+| junção de 2 C5 | 10 | 4 | 6 | **4 (prova)** | 10 | 0 |
+| junção de 5 C5 | 25 | 10 | 15 | **10 (prova)** | 25 | 0 |
+| junção de 8 C5 | 40 | 16 | 24 | **16 (prova)** | 40 | 0 |
+| junção de 5 C5 sem 10 arestas entre cópias | 25 | 10 | 13 | 12 | 25 | **0** |
+| **junção de 8 C5 sem 20 arestas entre cópias** | 40 | 16 | 20 | 19 | 40 | **39** |
+| junção de 8 C5 sem 60 arestas entre cópias | 40 | 15 | 21 | 18 | 37 | 0 |
+| junção de 3 Grötzsch | 33 | 6 | 12 | 8 | 33 | **0** |
+| junção de 3 Grötzsch sem 40 arestas | 33 | 6 | 10 | 8 | 33 | **0** |
+| G(60, 0.8) | 60 | 16 | 22 | 21 | 59 | **0** |
+
+(18 casos; as outras linhas estão na saída do script. O teto das peças levou de 0 a 9 ms em todos.)
+
+A fábrica contra as peças (n = 10 a 16) achou excesso global de até 2 (teto − ω), mas a sobra do nível 1 com peças
+foi 0 em todos os tamanhos.
+
+**Leitura.**
+- **M15. As peças desfazem o empilhamento puro:** o teto global ficou exato nas junções de 2 a 8 C5, onde cores e
+  theta falhavam. A sobra de cada C5 sumiu antes da soma, como pedido.
+- **M16. Com o nível 1, as peças derrubaram quase tudo:** junções de Grötzsch puras e perturbadas, C5 perturbados
+  e grafos sorteados, todos com sobra 0. Antes, só contar ou só cores deixavam tudo vivo.
+- **M17. Um caso resistiu: 8 C5 sem 20 arestas entre cópias** (sobra 39 de 40). Tirar arestas entre cópias deixa
+  vértices de cópias diferentes sem ligação, a gulosa põe esses vértices na mesma cor, e as peças nascem
+  **misturando cópias**. Aí os C5 não aparecem inteiros em nenhuma peça.
+- **Juízo:** a regra das peças é sólida e barata, e ataca o padrão certo (defeito que soma). O ponto fraco é
+  **achar as peças**: elas dependem da cor inicial. O próximo pior caso é o grafo em que os defeitos estão
+  "embaralhados" com o resto.
+
+**Precedência externa.** Partição em peças com ω conhecido é a ideia dos limites por MaxSAT e "infra-cromáticos"
+para clique máximo (Li e Quan; San Segundo) `[NÃO LIDO — atribuição de memória]`. Não reivindicar como novo.
+
 ## Próximo passo
 
-Medir se o theta verdadeiro prova a junção perturbada (otimizador melhor), e procurar uma regra que desconte o excesso
-de cada buraco ímpar sem precisar que a junção seja pura.
+- Medir se o theta verdadeiro prova a junção perturbada (otimizador melhor).
+- Achar as peças sem depender da cor inicial: procurar os buracos ímpares diretamente e fazer de cada um uma peça.

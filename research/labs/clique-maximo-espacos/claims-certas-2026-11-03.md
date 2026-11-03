@@ -505,8 +505,71 @@ A fábrica contra "barato com o de três" (3 recomeços × 100 trocas, n = 12, 1
   O pior caso que L4 promete ainda não apareceu no que se testou. Os candidatos são grafos grandes com defeitos muito
   sobrepostos, fora do alcance da fábrica atual.
 
+## 15. Fábrica grande: a regra combinada cai no nível 1 (acréscimo de 2026-11-03)
+
+**Pedido do Guilherme.** Rodar a fábrica maior (n = 30 a 60) contra "barato com o de três", com o nível 1 medido.
+
+`node experimentos/fabrica-grande.js 90000` faz o seguinte:
+- usa 5 pontos de partida por n: G(n, 0.5), G(n, 0.7), e junções perturbadas de C̄11, de Grötzsch e de C5, cortadas
+  para n vértices;
+- dá 90 s de orçamento a cada partida;
+- a nota é (sobra do nível 1, teto − ω, ω), e as trocas que não pioram são aceitas;
+- a guarda contra matar um K_ω que existe não parou.
+
+| n | partida | nota inicial | pior achado | avaliações | ms por avaliação |
+|---|---|---|---|---|---|
+| 30 | G(n, 0.5) | 0, 1, 6 | 0, 3, 5 | 1341 | 67 |
+| 30 | G(n, 0.7) | 0, 1, 9 | 0, 3, 7 | 1040 | 87 |
+| 30 | junção C̄11 perturbada | 0, 0, 14 | 0, 2, 10 | 1033 | 87 |
+| 30 | junção Grötzsch perturbada | 0, 3, 6 | 0, 3, 6 | 1078 | 84 |
+| 30 | junção C5 perturbada | 0, 0, 12 | 0, 3, 7 | 952 | 95 |
+| 40 | G(n, 0.5) | 0, 1, 8 | 0, 3, 7 | 297 | 305 |
+| 40 | G(n, 0.7) | 0, 2, 10 | 0, 4, 9 | 150 | 611 |
+| 40 | junção C̄11 perturbada | 0, 0, 19 | 0, 3, 16 | 265 | 344 |
+| 40 | junção Grötzsch perturbada | 0, 2, 8 | 0, 4, 9 | 103 | 911 |
+| 40 | junção C5 perturbada | 0, 0, 16 | 0, 3, 11 | 275 | 333 |
+| 50 | G(n, 0.5) | 0, 4, 7 | 0, 4, 7 | 140 | 649 |
+| 50 | G(n, 0.7) | 0, 4, 11 | 0, 4, 11 | 31 | 3230 |
+| 50 | junção C̄11 perturbada | 0, 0, 23 | 0, 3, 20 | 115 | 849 |
+| 50 | junção Grötzsch perturbada | **46**, 2, 10 | **46**, 2, 10 | 19 | 5019 |
+| 50 | junção C5 perturbada | 0, 0, 20 | 0, 3, 20 | 108 | 850 |
+| 60 | G(n, 0.5) | 0, 4, 8 | 0, 5, 8 | 84 | 1108 |
+| 60 | G(n, 0.7) | **58**, 5, 11 | **58**, 5, 11 | 4 | 32084 |
+| 60 | junção C̄11 perturbada | 0, 1, 28 | 0, 2, 27 | 42 | 2361 |
+| 60 | junção Grötzsch perturbada | **57**, 2, 12 | **57**, 2, 12 | 7 | 15381 |
+| 60 | junção C5 perturbada | 0, 0, 24 | 0, 2, 24 | 57 | 1737 |
+
+**Os três que escaparam já escapavam na partida:** a fábrica não precisou trocar nenhuma aresta. Até n = 40, ela não
+achou nenhum.
+
+**Por que escapam.** `node experimentos/vizinhanca-densa.js` olha 6 vértices de G(n, 0.7) (semente 7). Para matar v ao
+testar K_{ω+1}, o menor teto em N(v) precisa ficar ≤ ω − 1:
+
+| grafo | ω | vértices que morrem (de 6) | ω(N(v)) nos que sobrevivem | cores − ω(N(v)) nos que sobrevivem | menor teto − ω(N(v)) |
+|---|---|---|---|---|---|
+| G(40, 0.7) | 10 | 6 | — | — | — |
+| G(50, 0.7) | 12 | 4 | 11, 10 | 2, 3 | 1, 3 |
+| G(60, 0.7) | 13 | 1 | 12 em todos | 3 a 5 | 1 a 3 |
+
+**Leitura.**
+- **M31. Grafo sorteado denso, sem estrutura nenhuma, já derruba a regra combinada no nível 1 a partir de n ≈ 50 a 60.**
+  O pior caso que L4 promete não precisou de construção: veio do acaso.
+- **M32. O mecanismo:**
+  - nos vértices que sobrevivem, a vizinhança já tem um K_{ω−1}. Então o teto precisa ser **exato** ali, e qualquer
+    folga de 1 deixa v vivo;
+  - matar v vira o mesmo problema, um nível abaixo: provar ω(N(v)) exato;
+  - a folga das cores sobre ω na vizinhança cresce com n (até 5 em n = 60), e as peças só tiram 1 ou 2 dela.
+- **O limite honesto da medição:** a regra usa tetos de busca (60 testes por rodada, 200000 nós, 20000 buracos de
+  tamanho fixo, peças de no máximo 16 vértices). Não está medido se tetos maiores salvariam algum vértice. `[juizo]`
+  Pela tabela de vizinhanças, a folga é grande demais para isso: até 3 acima de ω(N(v)).
+- **O que isso diz `[juizo]`:** buracos e antiburacos explicam os defeitos **pequenos e estruturados**. Em grafo denso
+  sorteado, a folga entre cores e ω vem de muitos defeitos fracos ao mesmo tempo, não de poucos defeitos fortes, e
+  peça por defeito não a cobre. Esse é o caso geral, e é o que importa pelo critério do pior caso.
+
 ## Próximo passo
 
-- Fábrica maior (n = 30 a 60) contra "barato com o de três", com o nível 1 medido. Hoje o nível 1 só roda até n = 45.
-- Fábrica maior (n = 20 a 30) contra o teto de quatro, procurando defeitos sobrepostos.
+- Nível 2 nos que escaparam (G(60, 0.7) e a junção de Grötzsch em n = 50 e 60): o descascar em pares fecha? E a que custo,
+  comparado com um branch-and-bound comum?
+- Um teto que olhe o grafo inteiro em vez de peças, como o theta (já medido como fraco nas junções de C5). Medir na
+  vizinhança de G(60, 0.7), onde a folga é de 1 a 3.
 - Medir se o theta verdadeiro prova a junção perturbada (otimizador melhor).

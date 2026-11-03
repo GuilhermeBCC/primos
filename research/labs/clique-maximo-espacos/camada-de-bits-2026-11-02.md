@@ -574,6 +574,65 @@ vértices `[NÃO LIDO — de memória]`. Não reivindicar como novo.
 **Precedência externa.** A contagem por momentos é a ideia de Goodman e da contagem de subgrafos; Turán é o
 teorema clássico de densidade `[NÃO LIDO — de memória]`.
 
+## O gargalo pelas contagens de cliques inferiores (acréscimo de 2026-11-02)
+
+**Hipótese do Guilherme.** Foco no gargalo, que é provar que não existe um clique maior. "A contagem de cliques
+inferiores já nos diz se pode ou não ter um clique superior."
+
+**Por quê.** Um K_m tem C(m,j) cliques de tamanho j dentro dele. Sem cliques pequenos suficientes, não há o
+grande.
+
+`node experimentos/contagem-inferior.js` (para com erro se algum teste matar um K_ω que existe; não parou).
+
+**(G) Versão global: só os totais c_j.** Todos os 2^21 grafos de 7 vértices:
+
+| totais usados | decidem? | vetores ambíguos (um grafo com, outro sem) | exemplo |
+|---|---|---|---|
+| c_1, c_2 → K_3 | não | 10 de 22 | 7 vértices, 3 arestas |
+| c_1..c_3 → K_4 | não | 17 de 110 | 7, 9, 4 |
+| c_1..c_4 → K_5 | sim, em 7 vértices | 0 de 152 | − |
+
+Os totais **não** decidem em geral: com os mesmos 9 arestas e 4 triângulos, um grafo tem K_4 e outro não. É a
+lição da visão de contador: um total não enxerga onde as peças estão.
+
+**(L) Versão local: contar por peça e descascar.** Uma peça só pode estar num K_m se tem cliques maiores
+vivos em volta dela:
+- **L1:** vértice vivo só se está em ≥ m−1 arestas vivas (núcleo);
+- **L2:** + aresta viva só se está em ≥ m−2 triângulos vivos;
+- **L3:** + triângulo vivo só se está em ≥ m−3 K_4 vivos.
+
+Repete até parar. Se tudo morre, "não existe K_m" está provado. É uma prova curta e conferível.
+
+Em 1 de cada 16 grafos de 7 vértices (131072), o script mede quantos têm "não existe K_{ω+1}" provado:
+L1 110167, L2 131012, **L3 131072 (todos)**, cores DSATUR 127866.
+
+Grafos maiores, com m = ω+1 (vértices vivos depois de L1 / L2 / L3; 0 = provado):
+
+| grafo | ω | L1 / L2 / L3 | ms L3 | cores DSATUR |
+|---|---|---|---|---|
+| G(30, 0.3) | 5 | 29 / **0** / 0 | 0.6 | **5** |
+| G(30, 0.5) | 6 | 30 / **0** / 0 | 1.1 | 7 |
+| G(30, 0.9) | 18 | 30 / 30 / **0** | 31.2 | **18** |
+| G(60, 0.2) | 4 | 60 / **0** / 0 | 0.4 | 6 |
+| G(60, 0.5) | 8 | 60 / 60 / **0** | 15.3 | 12 |
+| G(60, 0.3) + K12 | 12 | 59 / **0** / 0 | 3.0 | **12** |
+| G(60, 0.9) | 24 | 60 / 60 / 60 | 284.2 | 27 |
+| Moon–Moser 30 | 10 | 30 / 30 / 30 | 14.3 | **10** |
+
+**Leitura.**
+- **A hipótese vale na forma local, não na global.** Total sozinho não decide. Contar **em volta de cada peça**
+  e repetir provou o "não" em 6 de 8 grafos e em todos os 131072 de 7 vértices testados.
+- **Descascar e cores se completam.** Em G(60, 0.5), L3 provou e as cores pararam em 12, para ω = 8. No
+  Moon–Moser foi o contrário: as cores provaram e L3 não. Juntas, só G(60, 0.9) ficou sem prova.
+- **Cada nível sobe um degrau e custa mais.** L2 olha triângulos (n³) e L3 olha K_4 (n⁴). Um nível m−1 seria
+  a força bruta inteira. A pergunta passa a ser **de qual nível cada grafo precisa** `[hipotese]`.
+- **Juízo:** este é o primeiro certificado do "não" deste lab que nasce das camadas, e não das cores. É a
+  escada das camadas usada ao contrário: as camadas de baixo, contadas peça por peça, matam a de cima.
+
+**Precedência externa.** Núcleo (k-core), k-truss e a generalização para cliques (decomposição em "nucleus",
+Sariyüce e outros, 2015) `[NÃO LIDO — atribuição de memória]`. Hierarquias de níveis desse tipo lembram
+Sherali–Adams `[NÃO LIDO]`. Não reivindicar como novo.
+
 ## Perguntas abertas (hipóteses)
 
 - ~~Existe uma ordem dos k-conjuntos em que as k cópias tenham, todas, poucos blocos?~~ Respondida

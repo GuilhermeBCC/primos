@@ -935,6 +935,47 @@ antiga (só contar) é o caso |W| ≥ m − i.
 com "re-coloração" e os limites por MaxSAT (Tomita, Li e Quan, San Segundo); a junção de Mycielski/Grötzsch como
 grafo com ω pequeno e χ grande é clássica `[NÃO LIDO — atribuição de memória]`.
 
+### Próxima rodada da fábrica: theta de Lovász no lugar das cores (acréscimo de 2026-11-02)
+
+**Pedido do Guilherme.** Testar o theta de Lovász como a regra que mata a junção de Grötzsch.
+
+**Como.** `node experimentos/theta-lovasz.js`. O teto usado é ω(G) ≤ ϑ(Ḡ) = menor λ_max(M) sobre matrizes M com 1 na
+diagonal e nas arestas, e entradas livres nas não-arestas `[relato: forma de memória, NÃO LIDO]`. Qualquer escolha
+das entradas livres dá um teto válido, então otimizar mal só enfraquece o teto e nunca o torna errado. O λ_max sai
+do método de Jacobi, e as entradas livres descem pelo subgradiente.
+
+Conferências do script:
+- C5 dá 2.2362, contra √5 = 2.2361 esperado `[relato]`;
+- o teto fica ≥ ω em 40/40 grafos sorteados;
+- a regra local nunca matou um K_ω que existe.
+
+A primeira rodada, com passo fixo, deu teto 10.190 na junção de 2, acima das 8 cores. O cálculo estava parando
+cedo. Com passo proporcional a n, o resultado foi:
+
+| grafo | n | ω | cores (DSATUR) | teto theta | nível cores + descascar | nível theta + descascar | ms theta |
+|---|---|---|---|---|---|---|---|
+| junção de 1 Grötzsch | 11 | 2 | 4 | 2.416 | 1 | **0** | 31 |
+| junção de 2 Grötzsch | 22 | 4 | 8 | 4.825 | 2 | **0** | 244 |
+| junção de 3 Grötzsch | 33 | 6 | 12 | 7.367 | 3 | **1** | 15575 |
+
+A fábrica contra theta + descascar (busca curta, 3 x 150 trocas) deu nível 0, 0, 0 em n = 8, 10, 12.
+
+**Leitura.**
+- **O theta derruba a junção de Grötzsch:** nível 0, 0, 1 contra 1, 2, 3 das cores. É a regra da próxima rodada
+  funcionando como o ciclo previa.
+- **Mas o vão já aparece:** o teto cresce cerca de 2.4 por cópia (2.416, 4.825, 7.367), enquanto ω cresce 2 por
+  cópia. O excesso soma, e com 3 cópias o teto global já passou de 7, por isso precisou do nível 1. A expectativa é
+  que o nível volte a crescer com mais cópias, mais devagar que nas cores `[hipotese]`, não medido: a junção de 4
+  não foi rodada pelo custo.
+- **O preço é alto:** 15575 ms na junção de 3 contra frações de segundo das cores. O theta é polinomial, mas pesado
+  nesta implementação.
+- **Juízo:** cada rodada da fábrica empurra o pior caso para mais longe: só contar (nível ω), depois cores (ω/2), e
+  agora theta, que é menor nesta família. Nenhuma rodada chegou a um nível fixo. Pela literatura, existem grafos
+  em que ϑ fica muito acima de ω `[NÃO LIDO — de memória: Feige; Juhász]`, então a próxima construção já existe.
+
+**Precedência externa.** O theta de Lovász (1979) como teto de ω, e o seu uso em ramificação de clique
+`[NÃO LIDO — atribuição de memória]`.
+
 **Precedência externa (do descascar, seções acima).** Núcleo (k-core), k-truss e a generalização para cliques (decomposição em "nucleus",
 Sariyüce e outros, 2015) `[NÃO LIDO — atribuição de memória]`. Hierarquias de níveis desse tipo lembram
 Sherali–Adams `[NÃO LIDO]`. Não reivindicar como novo.

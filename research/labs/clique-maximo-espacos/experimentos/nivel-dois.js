@@ -146,7 +146,9 @@ let nosBB = 0;
 function omegaContado(A, V0) { let best = 0; function cores(P) { const cl = []; for (const v of P) { let c = 0; while (cl[c] && cl[c].some(u => A[v][u])) c++; (cl[c] = cl[c] || []).push(v); } const o = []; cl.forEach((x, c) => x.forEach(v => o.push([v, c + 1]))); return o; }
   (function rec(t, P) { nosBB++; if (!P.length) { if (t > best) best = t; return; } const o = cores(P); for (let i = o.length - 1; i >= 0; i--) { const [v, c] = o[i]; if (t + c <= best) return; rec(t + 1, o.slice(0, i).map(([u]) => u).filter(u => A[v][u])); } })(0, V0); return best; }
 const R = rng(7);
-const grafos = [["G(60,0.7) semente 7 (o de vizinhanca-densa.js)", sorteado(60, 0.7, R)], ["G(60,0.7) outra", sorteado(60, 0.7, R)],
+// Modo grotzsch (2026-11-03, claims-certas §17): node nivel-dois.js grotzsch 5 6 7 mede junções de t cópias de Grötzsch
+// com 20 arestas tiradas entre cópias, sem corte, uma semente nova (11) por t.
+const grafos = process.argv[2] === "grotzsch" ? process.argv.slice(3).map(t => [`juncao de ${t} Grotzsch sem 20 arestas entre copias`, perturba(juncao(grotzsch(), +t), 20, 11, rng(11))]) : [["G(60,0.7) semente 7 (o de vizinhanca-densa.js)", sorteado(60, 0.7, R)], ["G(60,0.7) outra", sorteado(60, 0.7, R)],
   ["juncao de Grotzsch perturbada n=50", corta(perturba(juncao(grotzsch(), 5), 20, 11, R), 50)], ["juncao de Grotzsch perturbada n=60", corta(perturba(juncao(grotzsch(), 6), 20, 11, R), 60)]];
 console.log("NIVEL2 | grafo | n | ω | B&B: ms, nos | nivel 1: vivos, arestas, chamadas de teto, ms | nivel 2: vivos, arestas, chamadas de teto, ms");
 for (const [nome, A] of grafos) { const n = A.length, V = [...Array(n).keys()];

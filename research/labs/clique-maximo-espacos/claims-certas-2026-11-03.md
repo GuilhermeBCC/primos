@@ -566,10 +566,51 @@ testar K_{ω+1}, o menor teto em N(v) precisa ficar ≤ ω − 1:
   sorteado, a folga entre cores e ω vem de muitos defeitos fracos ao mesmo tempo, não de poucos defeitos fortes, e
   peça por defeito não a cobre. Esse é o caso geral, e é o que importa pelo critério do pior caso.
 
+> **Nota de correção (2026-11-03, mesmo dia, §16):** a tabela de vizinhanças olha só a **primeira passada**. O
+> descascar repete: quando um vértice morre, os vizinhos perdem um vizinho, e outros morrem em cadeia. O G(60, 0.7) da
+> semente 7, que tem 5 de 6 vértices "sobrevivendo" na tabela, **fecha** no nível 1 depois das cadeias (§16). M31
+> continua de pé por outros grafos (§15 e §16), mas a tabela não mede quem sobra no fim.
+
+## 16. Nível 2 nos que escaparam (acréscimo de 2026-11-03)
+
+**Pedido do Guilherme.** Testar o nível 2 nos grafos que escaparam do nível 1.
+
+`node experimentos/nivel-dois.js` faz o seguinte:
+- testa K_m, com m = ω + 1;
+- um vértice morre se tem menos de m − 1 vizinhos vivos, ou se o teto nos vizinhos vivos fica < m − 1;
+- uma aresta viva uv morre se o teto nos vizinhos comuns vivos fica < m − 2;
+- repete até parar. Se nada sobra, não existe K_m;
+- o teto é o da §14 (o menor entre o de três e o barato);
+- compara com o branch-and-bound `omega()` do mesmo arquivo, contando seus nós;
+- os grafos são regerados com a semente 7, então não são os mesmos da fábrica da §15.
+
+| grafo | n | ω | busca comum: ms, nós | nível 1: vivos, chamadas de teto, ms | nível 2: vivos, chamadas de teto, ms |
+|---|---|---|---|---|---|
+| G(60, 0.7) semente 7 | 60 | 13 | 3, 210 | **0**, 44, 2801 | — |
+| G(60, 0.7), o seguinte | 60 | 12 | 4, 352 | 59, 119, 25539 | **0**, 657, 32662 |
+| junção de Grötzsch perturbada, n = 50 | 50 | 10 | 104, 263928 | **0**, 69, 2854 | — |
+| junção de Grötzsch perturbada, n = 60 | 60 | 12 | 1986, 5676156 | 59, 119, 14249 | **0**, 1704, 82694 |
+
+**Leitura.**
+- **M33. O nível 2 fechou os dois que escaparam do nível 1.** Nenhum caso medido até aqui precisou do nível 3.
+- **M34. No relógio, a busca comum ganha com folga nesses tamanhos:**
+  - no G(60, 0.7) que precisou do nível 2, a busca comum levou 4 ms, contra 32662 ms. Ela é 8166× mais rápida;
+  - na junção de Grötzsch em n = 60, levou 1986 ms, contra 82694 ms. Ela é 41,6× mais rápida.
+- **M35. Mas a busca comum cresce mais rápido onde há estrutura:**
+  - na junção de Grötzsch, ela foi de 263928 nós (n = 50) para 5676156 (n = 60), ou seja 21,5× para 10 vértices a mais;
+  - o descascar faz no máximo uma chamada de teto por vértice e por aresta em cada rodada, e o número de rodadas é
+    limitado pelo número de vértices e arestas. Cada chamada tem tetos de busca fixos e peças de no máximo 16
+    vértices. Então o número de chamadas é polinomial em n.
+  - `[hipotese]` Existe um n a partir do qual o nível 2 ganha da busca comum na junção de Grötzsch. Não está medido:
+    com 41,6× de vantagem hoje e 21,5× de crescimento por 10 vértices, o cruzamento ficaria perto de n ≈ 70. É uma
+    extrapolação de dois pontos.
+- **O limite honesto:** o nível 2 fechar aqui não prova que ele fecha sempre. Pela teoria (L4), algum grafo tem de pedir
+  níveis cada vez maiores, e o nível J custa cerca de n^J chamadas.
+
 ## Próximo passo
 
-- Nível 2 nos que escaparam (G(60, 0.7) e a junção de Grötzsch em n = 50 e 60): o descascar em pares fecha? E a que custo,
-  comparado com um branch-and-bound comum?
+- Medir a junção de Grötzsch perturbada em n = 66 e 77 (busca comum contra nível 2), para ver se o cruzamento de
+  M35 acontece.
 - Um teto que olhe o grafo inteiro em vez de peças, como o theta (já medido como fraco nas junções de C5). Medir na
   vizinhança de G(60, 0.7), onde a folga é de 1 a 3.
 - Medir se o theta verdadeiro prova a junção perturbada (otimizador melhor).

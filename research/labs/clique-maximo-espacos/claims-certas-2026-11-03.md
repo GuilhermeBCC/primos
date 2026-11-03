@@ -455,12 +455,58 @@ A fábrica contra "um por vez junto com o teto de três" (n = 12, 16, 20) deu so
   Só o "menor de todos os tetos" salva esses casos.
 - **A junção de 3 Grötzsch continua de pé:** sobra 33 nos dois jeitos. Ela não tem buraco que ajude (§9), e é o caso
   aberto mais limpo até aqui.
+
+  > **Nota de correção (2026-11-03, mesmo dia, §14):** frase errada. Os 33 sobram só com a peça por buraco
+  > **sozinha**. A §8 (linha 206) já mediu sobra **0** com peças pela cor, e o teto de três usa o menor dos tetos.
+  > Então a junção de 3 Grötzsch **não** é um caso aberto da regra combinada. O erro foi comparar uma peça isolada
+  > com o histórico da regra inteira.
 - **O que isso pede `[hipotese]`:** pegar uma peça só quando ela custa menos por vértice que as cores ali. Isso é uma regra
   geral, não uma regra por família.
 
+## 14. Peça só quando baixa o teto (acréscimo de 2026-11-03)
+
+**Pedido do Guilherme.** Pegar uma peça só quando ela sai mais barata que as cores.
+
+`node experimentos/peca-barata.js` faz o seguinte:
+- aceita um buraco h só se w(h) + cores(resto sem h) < cores(resto). As cores são as do DSATUR;
+- procura os candidatos um a um: antiburacos primeiro, depois buracos;
+- testa no máximo 60 candidatos por rodada;
+- as guardas são as de §10, e mais uma: para se o teto "barato" passar das cores. Não parou.
+
+**Por que o teto barato nunca passa das cores.** Ele começa nas cores do DSATUR em V. Cada peça aceita baixa a conta
+w + cores(resto) em pelo menos 1. `juntar()` só troca peças quando a soma cai. Logo o teto final é ≤ cores(V).
+
+| grafo | n | ω | cores | um por vez | barato | barato com o de três | sobra nível 1 (barato / com o de três) | nós, testes |
+|---|---|---|---|---|---|---|---|---|
+| junção de 3 C̄11 | 33 | 15 | 18 | 15 | **15 (prova)** | 15 (prova) | 0 / 0 | 30, 3 |
+| junção de 3 C̄13 | 39 | 18 | 21 | 18 | **18 (prova)** | 18 (prova) | 0 / 0 | 36, 3 |
+| junção C̄11 + C̄13 + C̄7 | 31 | 14 | 17 | 14 | **14 (prova)** | 14 (prova) | 0 / 0 | 28, 3 |
+| junção de 3 C̄11 sem 5 arestas | 33 | 15 | 17 | 15 | 16 | 16 | 0 / 0 | 653, 5 |
+| junção de 3 C̄13 sem 10 arestas | 39 | 18 | 20 | 18 | 19 | 19 | 0 / 0 | 1128, 7 |
+| junção de 8 C5 sem 20 arestas | 40 | 16 | 20 | 16 | 18 | **16 (prova)** | 0 / 0 | 14376, 238 |
+| junção de 3 Grötzsch | 33 | 6 | 12 | 8 | 8 | 8 | **0 / 0** | 671, 120 |
+| G(30, 0.5) | 30 | 5 | 7 | 8 | 7 | 7 | 0 / 0 | 365, 120 |
+| G(30, 0.7) | 30 | 9 | 10 | 11 | **9 (prova)** | 9 (prova) | 0 / 0 | 200, 120 |
+| G(40, 0.6) | 40 | 9 | 11 | 14 | 10 | 10 | 0 / 0 | 111, 120 |
+| G(70, 0.6) | 70 | 10 | 18 | 25 | **16** | 16 | não rodado (n > 45) | 346, 204 |
+
+A fábrica contra "barato com o de três" (3 recomeços × 100 trocas, n = 12, 16, 20) deu sobra do nível 1 = 0.
+
+**Leitura.**
+- **M29. A regra "só se baixar" conserta M28:** nos sorteados, o teto barato fica **abaixo** das cores (G(70, 0.6): 16
+  contra 18, onde um por vez dava 25). G(30, 0.7) saiu provado no teto global. A garantia ≤ cores tem a prova de três
+  linhas acima.
+- **M30. Ela é gulosa, e às vezes perde para "um por vez":** nas junções perturbadas de C̄11 e C̄13, ela aceita o
+  primeiro buraco que baixa a conta, que nem sempre é o antiburaco inteiro (16 contra 15, e 19 contra 18). O nível 1
+  fechou esses casos do mesmo jeito.
+- **Todos os casos desta seção que rodaram o nível 1 fecharam nele.** Isso inclui a junção de 3 Grötzsch, que pela
+  nota de correção da §13 nunca esteve aberta na regra combinada.
+- **Estado do cerco `[juizo]`:** nenhuma construção nem a fábrica pequena (n ≤ 22) derrubou a regra combinada no nível 1.
+  O pior caso que L4 promete ainda não apareceu no que se testou. Os candidatos são grafos grandes com defeitos muito
+  sobrepostos, fora do alcance da fábrica atual.
+
 ## Próximo passo
 
-- Pegar uma peça só se ela custa menos por vértice que as cores do resto, e medir em sorteados e na junção de Grötzsch.
-- Atacar a junção de 3 Grötzsch: é a sobra mais limpa que resta.
+- Fábrica maior (n = 30 a 60) contra "barato com o de três", com o nível 1 medido. Hoje o nível 1 só roda até n = 45.
 - Fábrica maior (n = 20 a 30) contra o teto de quatro, procurando defeitos sobrepostos.
 - Medir se o theta verdadeiro prova a junção perturbada (otimizador melhor).

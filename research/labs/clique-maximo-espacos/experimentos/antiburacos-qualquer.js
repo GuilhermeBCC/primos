@@ -102,3 +102,6 @@ for (const n of [12, 16]) { let melhor = null;
     for (let it = 0; it < 100; it++) { const i = Math.floor(r() * n), j = Math.floor(r() * n); if (i === j) continue; A[i][j] = A[j][i] = 1 - A[i][j]; const s2 = nota(); if (melhorQue(s2, sc)) sc = s2; else A[i][j] = A[j][i] = 1 - A[i][j]; }
     if (!melhor || sc[0] > melhor[0] || (sc[0] === melhor[0] && sc[1] > melhor[1])) melhor = sc; }
   console.log(`FABRICA | n=${n} | pior contra a regra de quatro: sobra do nivel 1 = ${melhor[0]} | teto - ω = ${melhor[1]} | ω=${melhor[2]}`); }
+// crescimento do custo: uma busca de buracos de qualquer tamanho no complemento de G(n, 0.6), sem teto de nós útil
+for (const n of [20, 30, 40, 50, 60]) { const A = sorteado(n, 0.6, r), C = comp(A); zera(); const t0 = performance.now(); const H = buracosQualquer(C, [...Array(n).keys()]);
+  console.log(`CUSTO | n=${n} | nos no complemento de G(n,0.6) = ${custo.nos} | bateu no teto de ${NOS_MAX} nos = ${custo.estourou ? "sim" : "nao"} | buracos achados = ${H.length} | ms = ${(performance.now() - t0).toFixed(0)}`); }

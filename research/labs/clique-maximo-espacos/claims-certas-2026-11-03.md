@@ -356,9 +356,64 @@ Fábrica contra o teto de três, em n = 12, 16, 20: sobra do nível 1 = 0, e tet
   n^L para um antiburaco de L vértices. Então "uma peça por defeito" não é uma regra rápida geral: ela só empurra o
   custo para a busca do defeito. Isso combina com L4: alguma família tem de resistir.
 
+## 12. Antiburacos de qualquer tamanho pelo complemento (acréscimo de 2026-11-03)
+
+**Pedido do Guilherme.** Achar antiburacos de qualquer tamanho procurando buracos ímpares no complemento, e medir se
+isso fecha as junções de C̄11 e C̄13.
+
+**O que foi feito, e o que não foi:**
+- `node experimentos/antiburacos-qualquer.js` busca, em profundidade, caminhos induzidos que fecham num ciclo ímpar de
+  qualquer tamanho, de 5 até MAXP = 16;
+- a busca roda no grafo (buracos, w = 2) e no complemento (antiburacos, w = (L−1)/2);
+- **não** é o algoritmo polinomial de buraco ímpar `[NÃO LIDO — de memória, Chudnovsky et al. 2020]`;
+- o custo é medido em nós visitados, com um teto de 200000 nós por busca. A saída diz quando o teto foi atingido;
+- teto de quatro = o menor entre o teto de três (§10) e as peças por buracos e antiburacos de qualquer tamanho;
+- as guardas são as de §10, e não pararam.
+
+| grafo | n | ω | teto de três | teto de quatro | sobra nível 1 | nós da busca |
+|---|---|---|---|---|---|---|
+| junção de 2 antiburacos C11 | 22 | 10 | 12 | **10 (prova)** | 0 | 588 |
+| junção de 3 antiburacos C11 | 33 | 15 | 18 | **15 (prova)** | 0 | 1245 |
+| junção de 2 antiburacos C13 | 26 | 12 | 14 | **12 (prova)** | 0 | 826 |
+| junção de 3 antiburacos C13 | 39 | 18 | 21 | **18 (prova)** | 0 | 1746 |
+| junção C̄11 + C̄13 + C̄7 | 31 | 14 | 16 | **14 (prova)** | 0 | 1106 |
+| junção de 3 C̄11 sem 5 arestas entre cópias | 33 | 15 | 17 | 16 | 0 | 24819 |
+| junção de 3 C̄13 sem 10 arestas entre cópias | 39 | 18 | 19 | 19 | 0 | 31545 |
+| junção de 3 buracos C11 | 33 | 6 | 6 | **6 (prova)** | 0 | 2334 |
+| G(30, 0.5) | 30 | 6 | 7 | 7 | 0 | 24243 |
+| G(30, 0.7) | 30 | 9 | 9 | **9 (prova)** | 0 | 21287 |
+| G(40, 0.6) | 40 | 8 | 10 | 10 | 0 | 156227 |
+
+Nenhuma busca da tabela bateu no teto de nós. A fábrica contra o teto de quatro (3 recomeços × 100 trocas, n = 12 e
+16) deu sobra do nível 1 = 0, com teto − ω = 1.
+
+**Quanto a busca custa quando n cresce** (linhas CUSTO, uma busca no complemento de G(n, 0.6)):
+
+| n | nós | bateu no teto | buracos achados |
+|---|---|---|---|
+| 20 | 1544 | não | 180 |
+| 30 | 20470 | não | 2008 |
+| 40 | 124034 | não | 17233 |
+| 50 | 200000 | **sim** | 29675 |
+| 60 | 200000 | **sim** | 35286 |
+
+**Leitura.**
+- **M25. Peças por antiburaco de qualquer tamanho fecham o que M24 deixou aberto:** todas as junções puras de C̄11 e
+  C̄13 saem exatas no teto global, e as perturbadas fecham no nível 1.
+- **M26. A busca é barata onde o complemento é esparso, e explode onde ele é denso:** nas junções, o complemento é uma
+  união de ciclos soltos, e a busca leva menos de 2000 nós. No complemento de G(n, 0.6), o número de buracos ímpares
+  induzidos cresce rápido com n, e a busca bate no teto em n = 50.
+- **O que isso diz `[juizo]`:**
+  - o custo saiu do "achar o defeito de tamanho L" (n^L) e foi para "listar todos os defeitos", que cresce com o
+    número de buracos;
+  - listar todos não é necessário: a regra só precisa de **um** conjunto de peças disjuntas que baixe o teto;
+  - o algoritmo polinomial **acha um** buraco ímpar, mas não escolhe o melhor conjunto de peças. Isso continua guloso.
+- **Onde o próximo pior caso deve estar `[hipotese]`:** em grafos onde os defeitos se sobrepõem tanto que nenhuma escolha
+  de peças disjuntas baixa o teto até ω. A teoria (L4) diz que alguma família resiste. A fábrica pequena (n ≤ 16)
+  ainda não achou nenhuma.
+
 ## Próximo passo
 
-- Achar antiburacos de qualquer comprimento sem busca n^L. Um antiburaco é um buraco ímpar no complemento, e um
-  buraco ímpar induzido se acha em tempo polinomial `[NÃO LIDO — de memória, Chudnovsky et al. 2020]`. Medir se isso
-  fecha as junções de C̄11 e C̄13.
+- Trocar "listar todos os buracos" por "achar um buraco, tirar, repetir", e medir se o teto piora.
+- Fábrica maior (n = 20 a 30) contra o teto de quatro, procurando defeitos sobrepostos.
 - Medir se o theta verdadeiro prova a junção perturbada (otimizador melhor).

@@ -848,6 +848,51 @@ vértices, contra a força bruta (erros nas camadas 3 / 4 / 5 / 6):
 XOR (como Zobrist), e o isolamento por pesos aleatórios é Valiant–Vazirani e Mulmuley–Vazirani–Vazirani
 `[NÃO LIDO — atribuição de memória]`. Não reivindicar como novo.
 
+### Busca pelo melhor identificador (acréscimo de 2026-11-02)
+
+**Pedido do Guilherme.** "Faça uma busca pelo melhor identificador, que traria os melhores resultados."
+
+**Espaço de busca** (`node experimentos/melhor-identificador.js`):
+- cada posição de aresta do grupo (ab, ac, bc, …) recebe um identificador v_j de b bits;
+- operação: XOR, OR, AND ou SOMA mod 2^b;
+- a operação roda sobre as arestas **presentes** ou sobre as **ausentes**;
+- o teste é casa = alvo;
+- "exato" quer dizer que nenhum grupo incompleto bate no alvo, para todo subconjunto de arestas.
+
+A busca é exaustiva sobre os multiconjuntos de identificadores, com b crescente.
+
+Menor b exato, em bits por grupo:
+
+| operação | lado | k = 3 | k = 4 | k = 5 | exemplo |
+|---|---|---|---|---|---|
+| **OR** | **ausentes** | **1** | **1** | **1** | todos = 1 |
+| **AND** | **ausentes** | **1** | **1** | **1** | todos = 0 (De Morgan do OR) |
+| SOMA | presentes ou ausentes | 2 | 3 | > 3 (limite da busca) | todos = 1 (é o modo contador) |
+| XOR | presentes ou ausentes | 3 | > 4 (limite) | > 3 (limite) | 1, 2, 4 |
+| OR | presentes | 3 | > 4 (limite) | > 3 (limite) | 1, 2, 4 |
+| AND | presentes | 3 | > 4 (limite) | > 3 (limite) | 3, 5, 6 |
+
+**O melhor identificador é 1 bit por grupo, com OR sobre as arestas que faltam: é o modo B.**
+
+**Por que os outros precisam de mais bits** (provas curtas):
+- **XOR:** se b < C(k,2), os identificadores são linearmente dependentes, e algum conjunto deles dá XOR 0. Tirar
+  essas arestas deixa a casa no alvo, e o grupo incompleto passa por clique. Então b ≥ C(k,2).
+- **OR das presentes:** cada posição precisa de um bit que só ela acende. Sem isso, tirar aquela aresta não muda a
+  casa. Então b ≥ C(k,2).
+- **SOMA:** a casa conta as arestas e precisa distinguir C(k,2) das contagens menores, sem dar a volta. Então
+  2^b > C(k,2), e são log₂ bits: é o modo contador.
+- **OR das ausentes:** a pergunta "falta alguma aresta?" é um OU, e um bit guarda um OU. Pelo lado das presentes,
+  a pergunta é "estão todas?", e é preciso lembrar cada posição.
+
+**Custo do vencedor:**
+- C(n,k) bits por camada, uma luz por grupo;
+- uma operação por aresta **ausente** e por grupo que ela toca, C(n−2,k−2) grupos por aresta;
+- no grafo denso faltam poucas arestas, e o custo é baixo; no ralo faltam muitas.
+
+**Juízo:** a busca confirma, pelo lado dos identificadores, a seção dos zeros: o jeito mais barato de marcar um
+clique é registrar o que **falta**. Nenhum identificador tira a camada da barreira de C(n,k) luzes; o que se
+escolhe é só quantos bits cada luz custa, e o mínimo é 1.
+
 **Precedência externa (do descascar, seções acima).** Núcleo (k-core), k-truss e a generalização para cliques (decomposição em "nucleus",
 Sariyüce e outros, 2015) `[NÃO LIDO — atribuição de memória]`. Hierarquias de níveis desse tipo lembram
 Sherali–Adams `[NÃO LIDO]`. Não reivindicar como novo.

@@ -133,8 +133,8 @@ function ler(r) {
   if (f) {
     let O = 0, M = 0; for (const e of f.values()) { O += e; M = Math.max(M, e); }
     res.push(['Omega', O], ['distintos', f.size], ['maiorExp', M]);
-  }
-  return res;
+  } else res.push(['Omega', 'na'], ['distintos', 'na'], ['maiorExp', 'na']); // sem fatoração: 'na' entra na tabela,
+  return res;                                                                  // para a combinação cobrir todo grafo
 }
 
 // ---------- combinações
@@ -184,10 +184,16 @@ for (const n of [7, 8]) for (let i = 0; i < AMOSTRAS; i++) {
 }
 const prev = h => h.findIndex(x => x > 0);
 console.log(`\nCONSISTENTES NO TREINO (n=6), conferidas em ${2 * AMOSTRAS} grafos sorteados de 7 e 8 vértices:`);
+console.log('(combinações com a mesma tabela valor->ω e o mesmo teste ficam numa linha só, com "+ k iguais")');
 console.log('peça | cod | agregação | leitura || valores na tabela | contradições | sem resposta | custo de listar a peça');
-for (const v of [...cons.values()].sort((a, b) => a.c.contra - b.c.contra || a.c.semResp - b.c.semResp || a.c.tab.size - b.c.tab.size)) {
-  const pn = v.k.split(' | ')[0];
-  console.log(`${v.k} || ${v.c.tab.size} | ${v.c.contra}/${v.c.testados} | ${v.c.semResp}/${v.c.testados} | ${CUSTO[pn]}`);
+const grupos = new Map();
+for (const v of cons.values()) {
+  const sig = JSON.stringify([...v.c.tab].map(([x, h]) => [x, prev(h)]).sort()) + `|${v.c.contra}|${v.c.semResp}`;
+  if (!grupos.has(sig)) grupos.set(sig, []); grupos.get(sig).push(v);
+}
+for (const g of [...grupos.values()].sort((a, b) => a[0].c.contra - b[0].c.contra || a[0].c.semResp - b[0].c.semResp)) {
+  const v = g[0], pn = v.k.split(' | ')[0];
+  console.log(`${v.k}${g.length > 1 ? ` + ${g.length - 1} iguais` : ''} || ${v.c.tab.size} | ${v.c.contra}/${v.c.testados} | ${v.c.semResp}/${v.c.testados} | ${CUSTO[pn]}`);
 }
 console.log('\nMELHORES NÃO CONSISTENTES (menor erro no treino; erro = fração de grafos fora do ω da maioria do seu valor):');
 for (const v of vivas.filter(v => v.erro > 0).sort((a, b) => a.erro - b.erro).slice(0, 15))

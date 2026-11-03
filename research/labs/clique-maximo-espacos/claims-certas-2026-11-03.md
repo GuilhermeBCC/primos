@@ -607,10 +607,34 @@ testar K_{ω+1}, o menor teto em N(v) precisa ficar ≤ ω − 1:
 - **O limite honesto:** o nível 2 fechar aqui não prova que ele fecha sempre. Pela teoria (L4), algum grafo tem de pedir
   níveis cada vez maiores, e o nível J custa cerca de n^J chamadas.
 
+## 17. Junção de Grötzsch crescendo: o cruzamento não veio (acréscimo de 2026-11-03)
+
+**Pedido do Guilherme.** Medir n = 66 e 77, e ver se o nível 2 passa a busca comum (M35).
+
+`node experimentos/nivel-dois.js grotzsch 5 6 7` mede t cópias inteiras de Grötzsch (n = 11t), com 20 arestas tiradas
+entre cópias e semente 11. Não há corte, então os grafos não são os da §16.
+
+| t | n | ω | busca comum: ms, nós | nível 1: vivos, ms | nível 2: vivos, ms | descascar ÷ busca comum (tempo) |
+|---|---|---|---|---|---|---|
+| 5 | 55 | 10 | 369, 767252 | **0**, 3120 | — | 8,5× |
+| 6 | 66 | 12 | 6720, 19553615 | **0**, 34200 | — | 5,1× |
+| 7 | 77 | 14 | 163996, 410691661 | 77, 38430 | **0**, 541222 | 3,3× |
+
+**Leitura.**
+- **M36. A hipótese de M35, de um cruzamento perto de n ≈ 70, caiu.** Em n = 77, a busca comum ainda é 3,3× mais
+  rápida.
+- **M37. Mas a distância encolhe a cada cópia:** 8,5×, depois 5,1×, depois 3,3×. A cada 11 vértices:
+  - a busca comum cresceu 25,5× e depois 21,0× em nós, e 24,4× em tempo de n = 66 para 77;
+  - o descascar cresceu 15,8× em tempo de n = 66 para 77, e esse salto inclui a troca do nível 1 para o nível 2.
+- **M38. O nível 2 fechou de novo,** agora num grafo onde a busca comum visitou 410 milhões de nós.
+- **O que isso diz `[juizo]`:** são três pontos e uma só família. Se o ritmo de 24× contra 16× se mantiver, o
+  cruzamento fica perto de n ≈ 88 a 99. Isso continua sendo extrapolação, não medida. Pelo critério do pior caso,
+  o que conta é que a busca comum explode **nesta** família, e que o descascar continua polinomial no número de
+  chamadas enquanto o nível não sobe.
+
 ## Próximo passo
 
-- Medir a junção de Grötzsch perturbada em n = 66 e 77 (busca comum contra nível 2), para ver se o cruzamento de
-  M35 acontece.
+- Medir t = 8 (n = 88). A busca comum deve levar perto de uma hora, pelo ritmo medido. Isso testa o cruzamento.
 - Um teto que olhe o grafo inteiro em vez de peças, como o theta (já medido como fraco nas junções de C5). Medir na
   vizinhança de G(60, 0.7), onde a folga é de 1 a 3.
 - Medir se o theta verdadeiro prova a junção perturbada (otimizador melhor).

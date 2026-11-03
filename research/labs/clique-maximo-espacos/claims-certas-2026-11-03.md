@@ -412,8 +412,55 @@ Nenhuma busca da tabela bateu no teto de nós. A fábrica contra o teto de quatr
   de peças disjuntas baixa o teto até ω. A teoria (L4) diz que alguma família resiste. A fábrica pequena (n ≤ 16)
   ainda não achou nenhuma.
 
+## 13. Um buraco por vez (acréscimo de 2026-11-03)
+
+**Pedido do Guilherme.** Trocar "listar todos os buracos" por "achar um, tirar, repetir", e medir o teto e o custo.
+
+`node experimentos/um-por-vez.js` faz o seguinte:
+- acha **um** antiburaco (um buraco ímpar no complemento, de qualquer tamanho), tira seus vértices e repete;
+- depois faz o mesmo com buracos no grafo, e pinta o resto com cores;
+- por fim usa o mesmo `juntar()` guloso;
+- as guardas são as de §10, e não pararam.
+
+Os grafos sorteados aqui vêm de outra semente que os de §12, então os números não se comparam linha a linha.
+
+| grafo | n | ω | teto listando todos | teto um por vez | sobra nível 1 (todos / um) | nós totais com nível 1 (todos / um) |
+|---|---|---|---|---|---|---|
+| junção de 3 C̄11 | 33 | 15 | 15 (prova) | **15 (prova)** | 0 / 0 | 1245 / **30** |
+| junção de 3 C̄13 | 39 | 18 | 18 (prova) | **18 (prova)** | 0 / 0 | 1746 / **36** |
+| junção C̄11 + C̄13 + C̄7 | 31 | 14 | 14 (prova) | **14 (prova)** | 0 / 0 | 1106 / **28** |
+| junção de 3 C̄11 sem 5 arestas | 33 | 15 | 16 | **15 (prova)** | 0 / 0 | 24819 / **30** |
+| junção de 3 C̄13 sem 10 arestas | 39 | 18 | 19 | **18 (prova)** | 0 / 0 | 33543 / **36** |
+| junção de 8 C5 sem 20 arestas | 40 | 16 | 16 (prova) | **16 (prova)** | 0 / 0 | 14470 / **32** |
+| junção de 3 Grötzsch | 33 | 6 | 8 | 8 | **33 / 33** | 47424 / 11181 |
+| G(30, 0.5) | 30 | 5 | 7 | 8 | 0 / 0 | 25542 / 1023 |
+| G(30, 0.7) | 30 | 9 | 10 | 11 | 0 / 0 | 30955 / 2746 |
+| G(40, 0.6) | 40 | 9 | 13 | 14 | 0 / 0 | 162251 / 2944 |
+
+Custo de uma chamada em G(n, 0.6) (linhas CUSTO): de n = 20 a 70, entre 40 e 267 nós, sem bater no teto de nós. Mas o
+teto piora: em n = 70, ω = 10, as cores dão 17, e o teto um por vez dá **25**.
+
+A fábrica contra "um por vez junto com o teto de três" (n = 12, 16, 20) deu sobra do nível 1 = 0.
+
+**Leitura.**
+- **M27. Um por vez é muito mais barato, e não perdeu nas junções:** nas construções com antiburacos e C5, ele provou
+  tudo, e com 30 a 36 nós em vez de milhares. Nas perturbadas, ele foi **melhor** que listar todos: provou no teto
+  global, onde listar todos deixou 1 de sobra.
+- **M28. Em grafo sorteado denso, peça por defeito é pior que cor:**
+  - um C5 custa 2 por 5 vértices, ou seja 0,4 por vértice;
+  - em G(70, 0.6), as cores custam 17 por 70 vértices, ou seja cerca de 0,24 por vértice;
+  - pegar defeitos à toa sobe o teto. Isso vale para os dois jeitos (listar todos também ficou acima das cores em
+    G(40, 0.6)).
+
+  Só o "menor de todos os tetos" salva esses casos.
+- **A junção de 3 Grötzsch continua de pé:** sobra 33 nos dois jeitos. Ela não tem buraco que ajude (§9), e é o caso
+  aberto mais limpo até aqui.
+- **O que isso pede `[hipotese]`:** pegar uma peça só quando ela custa menos por vértice que as cores ali. Isso é uma regra
+  geral, não uma regra por família.
+
 ## Próximo passo
 
-- Trocar "listar todos os buracos" por "achar um buraco, tirar, repetir", e medir se o teto piora.
+- Pegar uma peça só se ela custa menos por vértice que as cores do resto, e medir em sorteados e na junção de Grötzsch.
+- Atacar a junção de 3 Grötzsch: é a sobra mais limpa que resta.
 - Fábrica maior (n = 20 a 30) contra o teto de quatro, procurando defeitos sobrepostos.
 - Medir se o theta verdadeiro prova a junção perturbada (otimizador melhor).

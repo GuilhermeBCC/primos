@@ -728,6 +728,48 @@ para com erro se alguma divergir):
 simetria em programação inteira `[NÃO LIDO — atribuição de memória]`. O grupo do Paley ser x → ax + b com a
 quadrado é `[relato: de memória; o script confere só circulante e Moon–Moser]`. Não reivindicar como novo.
 
+### Pior caso em grafos gerais, sem famílias (acréscimo de 2026-11-02)
+
+**Pedido do Guilherme.** "Sem Paley, apenas grafos gerais." O critério do lab vale: o pior caso sobre os grafos de
+cada n, sem famílias escolhidas.
+
+**Pergunta.** Qual é o **maior** nível J que algum grafo de n vértices exige para o descascar provar "não existe
+K_{ω+1}"? O nível J custa cerca de n^J, e J = ω é a força bruta.
+
+`node experimentos/nao-pior-caso-geral.js` roda em duas partes:
+- exaustivo: todos os grafos de 5 e 6 vértices;
+- adversarial: de 8 a 14 vértices, começa de grafos sorteados e troca uma aresta por vez, sempre em busca do
+  J maior.
+
+| n | como | pior achado | grafos que exigem J = ω (com ω ≥ 2) |
+|---|---|---|---|
+| 5 | todos os 1024 | ω = 3, J = 2 | 97 |
+| 6 | todos os 32768 | ω = 3, **J = 3 = ω** | 2872 |
+| 8 | adversarial | ω = 4, **J = 4 = ω**, grau 6..6 | − |
+| 10 | adversarial | ω = 5, **J = 5 = ω**, grau 8..8 | − |
+| 12 | adversarial | ω = 6, J = 5, grau 6..10 | − |
+| 14 | adversarial | ω = 6, **J = 6 = ω**, grau 5..12 | − |
+
+(as arestas de cada pior grafo estão na saída do script)
+
+**Leitura.**
+- **No pior caso geral, contar peças é força bruta.** Em todo n de 6 a 14 (menos n = 12), a busca achou um grafo
+  geral que exige J = ω. O J do pior caso cresce junto com ω.
+- **Não é só simetria.** Os piores de n = 8 e n = 10 são regulares, com todos os graus iguais. Os de n = 12 e
+  n = 14 têm graus de 6 a 10 e de 5 a 12. A busca começou de grafos sorteados e não recebeu família nenhuma.
+- **O adversário é só um piso do pior caso:** pode haver grafos piores que a busca não achou. Isso só reforça
+  a leitura.
+- **Juízo:** a hipótese "a contagem de cliques inferiores diz se pode ter um superior" vale peça por peça no grafo
+  típico. **No pior caso geral ela não poupa nada**, porque existe grafo em que só o último degrau decide. Junto
+  com as seções anteriores, as rotas medidas para o "não" ficam assim:
+
+| rota | falha no pior caso geral porque |
+|---|---|
+| totais e médias (contador, momentos, espectro) | não enxergam uma casa sozinha |
+| cores | χ > ω existe |
+| descascar por contagem | precisa de J = ω (esta tabela) |
+| simetria | grafo geral não tem simetria |
+
 **Precedência externa (do descascar, seções acima).** Núcleo (k-core), k-truss e a generalização para cliques (decomposição em "nucleus",
 Sariyüce e outros, 2015) `[NÃO LIDO — atribuição de memória]`. Hierarquias de níveis desse tipo lembram
 Sherali–Adams `[NÃO LIDO]`. Não reivindicar como novo.

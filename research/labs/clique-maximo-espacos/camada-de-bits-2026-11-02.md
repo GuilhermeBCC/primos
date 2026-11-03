@@ -629,6 +629,52 @@ Grafos maiores, com m = ω+1 (vértices vivos depois de L1 / L2 / L3; 0 = provad
 - **Juízo:** este é o primeiro certificado do "não" deste lab que nasce das camadas, e não das cores. É a
   escada das camadas usada ao contrário: as camadas de baixo, contadas peça por peça, matam a de cima.
 
+### De qual nível cada grafo precisa (acréscimo de 2026-11-02)
+
+**Pedido do Guilherme.** Testar níveis acima de L3 e achar o menor nível que prova o "não" em cada grafo.
+
+`node experimentos/descascar-niveis.js` usa o descascar no nível J:
+- um i-clique com i < J fica vivo só se está em ≥ m−i (i+1)-cliques vivos;
+- no topo, um J-clique fica vivo só se tem ≥ m−J extensões com todos os J-subconjuntos vivos;
+- o nível J = ω sempre prova, então J ≤ ω.
+
+Conferência: em m = ω nunca mata tudo (o script para com erro se matar; não parou).
+
+**Grafos pequenos.** Em 600 grafos de 8 a 12 vértices, a linha DISTRIBUICAO dá o menor J sempre entre 1 e 4.
+J = ω só apareceu com ω ≤ 2 (14 casos de J = 2, ω = 2).
+
+**Grafos maiores e famílias simétricas:**
+
+| grafo | ω | menor nível J | cliques guardados | ms descascar | ms ramificação |
+|---|---|---|---|---|---|
+| G(30, 0.5) | 6 | 2 | 236 | 3.4 | 0.0 |
+| G(30, 0.9) | 16 | 4 | 18354 | 907.6 | 0.1 |
+| G(60, 0.5) | 8 | 3 | 5249 | 73.5 | 0.7 |
+| G(60, 0.7) | 13 | 4 | 76427 | 3824.5 | 1.6 |
+| G(60, 0.9) | 24 | > 4 (passou de 2000000 cliques) | − | − | 7.0 |
+| G(60, 0.5) + K15 | 15 | 2 | 976 | 26.5 | 0.2 |
+| Paley 29 | 4 | **4 = ω** | 841 | 2.4 | 0.1 |
+| Paley 37 | 4 | **4 = ω** | 1813 | 5.4 | 0.4 |
+| Moon–Moser 15 | 5 | **5 = ω** | 1023 | 3.0 | 0.0 |
+| Moon–Moser 24 | 8 | **8 = ω** | 65535 | 358.5 | 0.0 |
+
+(13 casos; as outras linhas estão na saída do script)
+
+**Leitura.**
+- **No grafo aleatório basta um nível baixo:** J de 2 a 4, mesmo com ω = 16. As contagens locais de cliques
+  pequenos já matam o clique grande.
+- **No grafo simétrico, nenhum nível abaixo de ω basta.** Paley e Moon–Moser precisaram de J = ω, ou seja, de
+  listar todos os ω-cliques. É a força bruta.
+- **Por quê:** num grafo simétrico, toda peça de um mesmo tamanho tem o mesmo número de extensões. Se uma peça
+  passa no teste, todas passam, e nada morre até o último degrau. Contar só vê diferenças, e a simetria apaga as
+  diferenças. É a lição da visão de contador de novo, agora dentro do descascar.
+- **Pelo critério de pior caso do lab, os simétricos são o caso que importa.** Ali o descascar vira força bruta.
+- **Tempo:** a ramificação ganhou em todos os casos medidos. Este código guarda os cliques em conjuntos de texto e
+  não foi otimizado, então o ms do descascar está inflado `[juizo]`. Mas o número de cliques guardados (76427 em
+  G(60, 0.7)) já é muito maior que os nós da ramificação.
+- **Juízo:** para o "não" no pior caso, contar peças não basta. Falta algo que use a simetria em vez de sofrer com
+  ela, como o argumento de órbitas da OP-970 (Relação 2), já citado na seção dos giros em Z_p.
+
 **Precedência externa.** Núcleo (k-core), k-truss e a generalização para cliques (decomposição em "nucleus",
 Sariyüce e outros, 2015) `[NÃO LIDO — atribuição de memória]`. Hierarquias de níveis desse tipo lembram
 Sherali–Adams `[NÃO LIDO]`. Não reivindicar como novo.

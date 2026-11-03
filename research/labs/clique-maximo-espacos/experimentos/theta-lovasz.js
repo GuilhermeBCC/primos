@@ -10,7 +10,7 @@
 // Teto usado [relato: forma de memória, NÃO LIDO]: ω(G) <= ϑ(Ḡ) = min λ_max(M) sobre matrizes simétricas M com
 // M_ii = 1, M_ij = 1 nas arestas de G e M_ij livre nas não-arestas. QUALQUER escolha das entradas livres dá um teto
 // válido (é o mínimo que é ϑ), então otimizar mal só enfraquece o teto, nunca o torna errado.
-// λ_max é calculado por Jacobi (autovalores exatos até ~1e-12); as entradas livres descem pelo subgradiente
+// λ_max é calculado por Jacobi (autovalores exatos até ~1e-12); as entradas livres descem pelo subgradiente, passo 0.2·n/√it,
 // 2 v_i v_j (v = autovetor do maior autovalor). Conferências: ϑ(C5) = √5 ≈ 2.236 [relato]; teto >= ω em grafos
 // sorteados; a regra local nunca mata um K_ω que existe.
 // Regra local (igual à de nao-cores-descascar.js com ϑ no lugar das cores): no nível J, a peça S de tamanho i
@@ -24,10 +24,10 @@ function jacobi(M) { const n = M.length, a = M.map(l => [...l]), V = Array.from(
       for (let k = 0; k < n; k++) { const vkp = V[k][p], vkq = V[k][q]; V[k][p] = c * vkp - s * vkq; V[k][q] = s * vkp + c * vkq; } } }
   let im = 0; for (let i = 1; i < n; i++) if (a[i][i] > a[im][im]) im = i; return [a[im][im], V.map(l => l[im])]; }
 // teto de ω(G[V]) pelo theta; devolve o melhor λ_max achado (sempre >= ϑ >= ω)
-function teto(A, V, iters = 400) { const n = V.length; if (n <= 1) return n; const livres = []; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) if (!A[V[i]][V[j]]) livres.push([i, j]);
+function teto(A, V, iters = 600) { const n = V.length; if (n <= 1) return n; const livres = []; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) if (!A[V[i]][V[j]]) livres.push([i, j]);
   const M = Array.from({ length: n }, () => Array(n).fill(1)); for (const [i, j] of livres) M[i][j] = M[j][i] = 0;
   let melhor = Infinity; if (!livres.length) return n;
-  for (let it = 1; it <= iters; it++) { const [lam, v] = jacobi(M); if (lam < melhor) melhor = lam; const passo = 0.5 / Math.sqrt(it); for (const [i, j] of livres) { M[i][j] -= passo * v[i] * v[j]; M[j][i] = M[i][j]; } }
+  for (let it = 1; it <= iters; it++) { const [lam, v] = jacobi(M); if (lam < melhor) melhor = lam; const passo = 0.2 * n / Math.sqrt(it); for (const [i, j] of livres) { M[i][j] -= passo * v[i] * v[j]; M[j][i] = M[i][j]; } }
   return melhor; }
 function omega(A, V0) { let best = 0; function cores(P) { const cl = []; for (const v of P) { let c = 0; while (cl[c] && cl[c].some(u => A[v][u])) c++; (cl[c] = cl[c] || []).push(v); } const o = []; cl.forEach((x, c) => x.forEach(v => o.push([v, c + 1]))); return o; }
   (function rec(t, P) { if (!P.length) { if (t > best) best = t; return; } const o = cores(P); for (let i = o.length - 1; i >= 0; i--) { const [v, c] = o[i]; if (t + c <= best) return; rec(t + 1, o.slice(0, i).map(([u]) => u).filter(u => A[v][u])); } })(0, V0 || [...Array(A.length).keys()]); return best; }

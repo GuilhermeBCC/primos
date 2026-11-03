@@ -770,6 +770,43 @@ K_{ω+1}"? O nível J custa cerca de n^J, e J = ω é a força bruta.
 | descascar por contagem | precisa de J = ω (esta tabela) |
 | simetria | grafo geral não tem simetria |
 
+## Pular as camadas até o clique já achado (acréscimo de 2026-11-02)
+
+**Ideia do Guilherme.** Melhoria nos modos de camada: "quando encontrar um clique de tamanho X, ignorar os
+cálculos para aquele tamanho de clique ou menor".
+
+**Precedência interna.** A mesma ideia, na ramificação, é a §24 do relatório, e a poda por recorde da ramificação
+já faz isso. A regra X17 ([[research/labs/clique-maximo-espacos/regras-de-exclusao.md]]) registra quando a parada
+não dispara. Na busca guiada (seção "Busca guiada pelo quanto falta"), dar ω de presente encurtou a prova pouco.
+Falta medir a ideia **nos modos de camada**, e é isso que esta seção faz.
+
+**Como.** Na escada, L_{k+1} é montado a partir de L_k. Pular as camadas ≤ X obriga a montar L_{X+1} pelo modo
+direto F, parando em cada grupo na primeira ausente, e depois seguir a escada D dali. O clique de tamanho X é dado de
+graça, e X = ω é o melhor caso da ideia.
+
+`node experimentos/pular-camadas.js` (leituras de aresta; o script para com erro se pular errar ω):
+
+| grafo | ω | escada inteira = até L_ω + L_{ω+1} | pular, X = ω−2 | X = ω−1 | X = ω | pular / escada |
+|---|---|---|---|---|---|---|
+| G(20, 0.5) | 6 | 4117 = 4110 + 7 | 38754 | 99552 | 203126 | 9.41 |
+| G(24, 0.8) | 10 | 124895 = 124876 + 19 | 6772032 | 10404517 | 13557750 | 54.22 |
+| G(28, 0.7) | 9 | 86953 = 86934 + 19 | 8643333 | 18749469 | 34958150 | 99.40 |
+| G(32, 0.7) | 9 | 157824 = 157824 + 0 | 34827445 | 93055223 | 214158367 | 220.67 |
+| G(36, 0.6) | 9 | 115603 = 115594 + 9 | 71041775 | 219262342 | 587425900 | 614.53 |
+
+(9 grafos; as outras linhas estão na saída do script)
+
+**Leitura.**
+- **Pular piorou em todos os 9 grafos, de 9.41 a 614.53 vezes.** E piora mais quanto mais se pula: X = ω foi o
+  pior em todos.
+- **Por quê:** na escada, a camada L_{ω+1}, que é o "não", custou quase nada (de 0 a 74 leituras), porque ela só
+  estende os poucos ω-cliques que existem. Quem paga o "não" são as camadas de baixo: elas são a poda. Sem elas, o
+  modo direto tem de ler todos os C(n, X+1) grupos.
+- **Nos modos de camada, as camadas de baixo SÃO a prova do "não"** `[juizo]`. Na escada, o gargalo não é a última
+  camada, mas a soma das camadas do meio (a §22 do relatório já viu isso na dobra).
+- **Onde a ideia vale:** na ramificação, que já faz isso com o recorde (§24). Lá, um clique achado corta os ramos que
+  não passam dele, sem perder a poda.
+
 **Precedência externa (do descascar, seções acima).** Núcleo (k-core), k-truss e a generalização para cliques (decomposição em "nucleus",
 Sariyüce e outros, 2015) `[NÃO LIDO — atribuição de memória]`. Hierarquias de níveis desse tipo lembram
 Sherali–Adams `[NÃO LIDO]`. Não reivindicar como novo.

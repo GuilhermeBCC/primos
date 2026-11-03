@@ -807,6 +807,47 @@ graça, e X = ω é o melhor caso da ideia.
 - **Onde a ideia vale:** na ramificação, que já faz isso com o recorde (§24). Lá, um clique achado corta os ramos que
   não passam dele, sem perder a poda.
 
+## Impacto da aresta com identificadores que se cancelam (acréscimo de 2026-11-02)
+
+**Ideia do Guilherme.** Voltar ao impacto da aresta no grafo. Cada aresta soma, em cada camada, um número de
+identificação de cada grupo que ela toca (1 3 3 1). Não se contam cliques. A soma é numa operação em que os
+repetidos se eliminam, e uma operação no final diz se existe clique na camada.
+
+**O 1 3 3 1 é o impacto da aresta.** `node experimentos/xor-identificadores.js` imprime a linha IMPACTO: com 5
+vértices, a aresta {1,2} toca 1 3 3 1 grupos nas camadas 2 a 5, que é C(3, k−2). Em geral, uma aresta toca
+C(n−2, k−2) grupos da camada k: a linha n−2 do triângulo de Pascal.
+
+**"Repetidos se eliminam" = XOR** (soma sem vai-um, x XOR x = 0). Três versões, em todos os 32768 grafos de 6
+vértices, contra a força bruta (erros nas camadas 3 / 4 / 5 / 6):
+
+| versão | o que guarda | erros |
+|---|---|---|
+| X1: 1 bit por grupo | a paridade das arestas do grupo | 5757 / 27626 / 31572 / 16383 |
+| XR, 4 bits por grupo, id sorteado | XOR dos ids das arestas presentes; clique se bate no alvo | 4923 / 18142 / 10252 / 2047 |
+| XR, 8 bits | idem | 0 / 472 / 572 / 127 |
+| XR, 16 bits | idem | **0 / 0 / 0 / 0** |
+| XU, 16 bits: todas as casas num número só | um teste final num número | 26977 / 5142 / 171 / 0 |
+
+**Leitura.**
+- **Com 1 bit, cancelar repetidos apaga a conta.** Sobra só par ou ímpar. Um grupo com 1 aresta fica igual a um
+  triângulo, porque 1 e 3 são ímpares.
+- **Com identificadores sorteados de b bits, funciona.** Cada grupo termina igual ao seu alvo só se tem todas as
+  arestas, a menos de um acerto por acaso (chance 1/2^b). Com 16 bits, zero erros em 6 vértices. Mas cada grupo
+  gasta 16 bits, mais que os 3 a 5 bits do modo contador (TAMANHO de contador-de-arestas.js, k = 3 a 5), que é
+  exato.
+- **Um número só por camada (XU) não serve.** Somar todas as casas e comparar com o alvo total responde "**todos**
+  os grupos estão completos?", e não "**existe** um completo?". Só acertou na camada 6, que tem um grupo só.
+- **Por quê `[juizo]`:** somar (com ou sem vai-um) é linear, como a seção do contador mediu. "Todos completos" é
+  um E, e cabe numa soma. "Existe um completo" é um OU, e não cabe: o OU precisa olhar casa por casa. O SWAR do
+  modo contador olha todas as casas com um AND, mas o número ainda tem uma casa por grupo, C(n,k) casas.
+- **O que a ideia acrescenta:** o modo é **dinâmico**. Tirar uma aresta é fazer o mesmo XOR de novo, e o grupo
+  volta ao que era. Isso serve para um grafo que muda aresta a aresta. O modo contador também faz isso, com
+  subtração.
+
+**Precedência externa.** Identificadores sorteados com XOR e teste contra alvo são "fingerprinting" e hashing por
+XOR (como Zobrist), e o isolamento por pesos aleatórios é Valiant–Vazirani e Mulmuley–Vazirani–Vazirani
+`[NÃO LIDO — atribuição de memória]`. Não reivindicar como novo.
+
 **Precedência externa (do descascar, seções acima).** Núcleo (k-core), k-truss e a generalização para cliques (decomposição em "nucleus",
 Sariyüce e outros, 2015) `[NÃO LIDO — atribuição de memória]`. Hierarquias de níveis desse tipo lembram
 Sherali–Adams `[NÃO LIDO]`. Não reivindicar como novo.

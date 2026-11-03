@@ -227,7 +227,47 @@ foi 0 em todos os tamanhos.
 **Precedência externa.** Partição em peças com ω conhecido é a ideia dos limites por MaxSAT e "infra-cromáticos"
 para clique máximo (Li e Quan; San Segundo) `[NÃO LIDO — atribuição de memória]`. Não reivindicar como novo.
 
+## 9. Peças pelos buracos ímpares (acréscimo de 2026-11-03)
+
+**Pedido do Guilherme.** Achar as peças direto pelos buracos ímpares, sem depender da cor inicial.
+
+**Como.** `node experimentos/pecas-buracos.js`. O script:
+1. procura ciclos induzidos de 5 e 7 vértices, que têm ω = 2 e pedem 3 cores;
+2. escolhe buracos disjuntos, gulosamente, e cada um vira uma peça;
+3. colore o resto (DSATUR) e segue a junção de peças que poupa.
+
+O script para com erro se o teto ficar abaixo de ω ou se o nível 1 matar um K_ω que existe; não parou.
+
+| grafo | ω | teto: peças pela cor / pelos buracos | sobra nível 1: pela cor / pelos buracos |
+|---|---|---|---|
+| 8 C5 sem 20 arestas entre cópias | 16 | 19 / **16 (prova)** | 40 / **0** |
+| 8 C5 sem 40 arestas | 16 | 19 / 18 | 39 / **0** |
+| 10 C5 sem 30 arestas | 20 | 25 / **20 (prova)** | 50 / **0** |
+| 10 C5 sem 60 arestas | 20 | 24 / 22 | 50 / **0** |
+| junção de 3 Grötzsch | 6 | 8 / 8 | **0** / 33 |
+| G(45, 0.6) | 9 | **11** / 14 | 0 / 0 |
+| G(60, 0.8) | 17 | **19** / 22 | 0 / 0 |
+
+(13 casos; as outras linhas estão na saída)
+
+A fábrica contra as peças pelos buracos, de n = 10 a 20, deu sobra do nível 1 igual a 0 em todos os tamanhos. O
+maior excesso global foi teto − ω = 4, em n = 20.
+
+**Leitura.**
+- **M18. Buscar os buracos direto resolveu o caso que resistia:** as junções de C5 perturbadas caíram todas no
+  nível 1, e várias já no teto global.
+- **M19. Mas os dois jeitos de montar peças se completam, nenhum ganha sempre.** Pelos buracos ficou pior nos
+  grafos sorteados (teto 14 contra 11) e falhou no nível 1 da junção de 3 Grötzsch (33 vivos), onde pela cor
+  provava. Forçar buracos como peça às vezes gasta vértices que estariam melhor numa cor.
+- **P14. O menor dos dois tetos também é teto** (cada um vale para qualquer grafo). Tomar o menor em todo grafo
+  não é escolher método por família (regra X22): as duas contas rodam sempre. Nos 13 casos desta tabela e nos da
+  §8, o menor dos dois, no nível 1, provou o "não" em todos.
+- **Juízo:** o cerco avança assim: cada defeito achado (buraco ímpar, Grötzsch) vira um tipo de peça, e a pergunta
+  passa a ser **como escolher as peças**. Escolher a melhor partição em peças é, ela mesma, um problema difícil
+  `[hipotese]`. O pior caso deve migrar para grafos em que os defeitos se sobrepõem e nenhuma partição separa
+  todos.
+
 ## Próximo passo
 
+- Testar o "menor dos dois" contra a fábrica, e construir grafos com buracos ímpares sobrepostos.
 - Medir se o theta verdadeiro prova a junção perturbada (otimizador melhor).
-- Achar as peças sem depender da cor inicial: procurar os buracos ímpares diretamente e fazer de cada um uma peça.

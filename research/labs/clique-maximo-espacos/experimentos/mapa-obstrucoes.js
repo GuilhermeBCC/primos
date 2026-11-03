@@ -15,7 +15,9 @@
 // Padrão testado nos grafos com χ > ω: todos contêm um buraco ímpar induzido (C5, C7) ou o complemento de um
 // (C7 complementar; o de C5 é C5)? É o que o teorema forte dos grafos perfeitos diz [NÃO LIDO — de memória].
 // Contagem em grafos rotulados (cada desenho com vértices numerados conta uma vez).
-const n0 = +(process.argv[2] || 7);
+const n0 = +(process.argv[2] || 7), modo = process.argv[3] || "completo";
+// modo "rapido" (para n = 8): pula o χ exato (B some, os grafos dele caem em C) e roda só n0.
+// modo "adversario": busca, de n = 8 a n0, o grafo em que cores + descascar nível 1 deixa mais vértices vivos.
 function bits(x) { let c = 0; while (x) { x &= x - 1; c++; } return c; }
 function analisa(n, adj) { const todos = (1 << n) - 1;
   let w = 0; (function rec(R, P) { if (!P) { w = Math.max(w, bits(R)); return; } if (bits(R) + bits(P) <= w) return; let Q = P; while (Q) { const v = 31 - Math.clz32(Q & -Q); Q &= Q - 1; rec(R | 1 << v, P & adj[v] & Q); } })(0, todos);
@@ -40,14 +42,24 @@ function teto(n, adj, iters = 800) { const livres = []; for (let i = 0; i < n; i
 function temBuracoImpar(n, adj) { const comp = adj.map((a, v) => ((1 << n) - 1) & ~a & ~(1 << v));
   const ciclo = (A, S) => { let ok = true, Q = S; while (Q) { const v = 31 - Math.clz32(Q & -Q); Q &= Q - 1; if (bits(A[v] & S) !== 2) ok = false; } if (!ok) return false; const ini = 31 - Math.clz32(S & -S); let vis = 1 << ini, fila = [ini]; while (fila.length) { const v = fila.pop(); let N = A[v] & S & ~vis; while (N) { const u = 31 - Math.clz32(N & -N); N &= N - 1; vis |= 1 << u; fila.push(u); } } return vis === S; };
   for (let S = 0; S < 1 << n; S++) { const k = bits(S); if (k !== 5 && k !== 7) continue; if (ciclo(adj, S) || ciclo(comp, S)) return true; } return false; }
-for (let n = 5; n <= n0; n++) { const pares = []; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) pares.push([i, j]);
+if (modo !== "adversario") for (let n = modo === "rapido" ? n0 : 5; n <= n0; n++) { const pares = []; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) pares.push([i, j]);
   const cont = { A: 0, B: 0, C: 0, D: 0, E: 0 }; let imperfeitos = 0, comBuraco = 0, menorE = null, thetaMax = 0;
   for (let g = 0; g < 2 ** pares.length; g++) { const adj = new Array(n).fill(0); pares.forEach(([a, b], i) => { if (g / 2 ** i & 1) { adj[a] |= 1 << b; adj[b] |= 1 << a; } });
     const { w, dsat } = analisa(n, adj); if (dsat((1 << n) - 1) === w) { cont.A++; continue; }
-    const x = chi(n, adj); if (x === w) { cont.B++; continue; }
-    imperfeitos++; if (temBuracoImpar(n, adj)) comBuraco++;
+    if (modo !== "rapido") { const x = chi(n, adj); if (x === w) { cont.B++; continue; } imperfeitos++; if (temBuracoImpar(n, adj)) comBuraco++; }
     if (nivel1(n, adj, w, dsat)) { cont.C++; continue; }
+    if (modo === "rapido") { imperfeitos++; if (temBuracoImpar(n, adj)) comBuraco++; }
     const t = teto(n, adj); thetaMax = Math.max(thetaMax, t - w); if (Math.floor(t + 1e-6) === w) { cont.D++; continue; }
     cont.E++; if (!menorE) menorE = pares.filter((_, i) => g / 2 ** i & 1).map(p => p.join("-")).join(" "); }
   console.log(`MAPA | n=${n} | ${2 ** pares.length} grafos | A cores gulosas ${cont.A} | B so cores exatas ${cont.B} | C so cores+descascar 1 ${cont.C} | D so theta ${cont.D} | E nada ${cont.E}`);
   console.log(`PADRAO | n=${n} | grafos com χ > ω: ${imperfeitos} | destes, com buraco impar (C5, C7) ou complemento: ${comBuraco} | maior teto theta - ω entre os que chegaram ao theta: ${thetaMax.toFixed(3)}${menorE ? " | primeiro E: " + menorE : ""}`); }
+// adversário: maximizar os vértices que sobrevivem a cores + descascar nível 1 (com m = ω+1)
+function sobra1(n, adj, w, dsat) { const m = w + 1; let vivo = (1 << n) - 1, mudou = true; while (mudou) { mudou = false; for (let v = 0; v < n; v++) if (vivo >> v & 1) { const W = adj[v] & vivo; if (bits(W) < m - 1 || dsat(W) < m - 1) { vivo &= ~(1 << v); mudou = true; } } } return bits(vivo); }
+if (modo === "adversario") { let s = 163; const r = () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  for (let n = 8; n <= n0; n++) { let melhor = -1, Am = null, wm = 0;
+    for (let rep = 0; rep < 20; rep++) { const adj = new Array(n).fill(0); for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) if (r() < 0.3 + 0.03 * rep) { adj[i] |= 1 << j; adj[j] |= 1 << i; }
+      const nota = () => { const { w, dsat } = analisa(n, adj); return [sobra1(n, adj, w, dsat), w]; }; let [sc] = nota();
+      for (let it = 0; it < 4000; it++) { const i = Math.floor(r() * n), j = Math.floor(r() * n); if (i === j) continue; adj[i] ^= 1 << j; adj[j] ^= 1 << i; const [s2] = nota(); if (s2 >= sc) sc = s2; else { adj[i] ^= 1 << j; adj[j] ^= 1 << i; } }
+      if (sc > melhor) { melhor = sc; Am = [...adj]; wm = nota()[1]; } }
+    const fal = melhor > 0, t = fal ? teto(n, Am) : 0, arestas = []; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) if (Am[i] >> j & 1) arestas.push(i + "-" + j);
+    console.log(`ADVERSARIO | n=${n} | maior sobra de cores+descascar 1: ${melhor} vertices | ω=${wm}${fal ? " | teto theta " + t.toFixed(3) + (Math.floor(t + 1e-6) === wm ? " (theta prova)" : " (theta NAO prova)") + " | buraco impar: " + (temBuracoImpar(n, Am) ? "sim" : "nao") + " | arestas: " + arestas.join(" ") : ""}`); } }

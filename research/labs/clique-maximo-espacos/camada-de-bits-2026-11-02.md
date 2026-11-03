@@ -675,7 +675,60 @@ J = ω só apareceu com ω ≤ 2 (14 casos de J = 2, ω = 2).
 - **Juízo:** para o "não" no pior caso, contar peças não basta. Falta algo que use a simetria em vez de sofrer com
   ela, como o argumento de órbitas da OP-970 (Relação 2), já citado na seção dos giros em Z_p.
 
-**Precedência externa.** Núcleo (k-core), k-truss e a generalização para cliques (decomposição em "nucleus",
+### Usar a simetria em vez de sofrer com ela (acréscimo de 2026-11-02)
+
+**Pedido do Guilherme.** "Falta algo que use a simetria em vez de sofrer com ela, como o argumento de órbitas
+da OP-970. Explore mais."
+
+**Base.** A OP-970, Relação 2
+([[research/oportunidades/OP-970-primos-da-forma-2-n-3-quais-expoentes-e-o-que-bloqueia-os-ou.md]]), mostra que
+num circulante com p primo os cliques andam em rodas de exatamente p. Para o "não" isso dá: se existe um K_m,
+existe um em cada posição da roda, então basta procurar um que passe por um ponto fixo.
+
+`node experimentos/simetria-orbitas.js` compara cinco provas de ω, todas exatas e iguais entre si (o script
+para com erro se alguma divergir):
+- **(a)** ramificação com cores, sem simetria;
+- **(b)** fixar um vértice: ω = 1 + ω(vizinhos de 0);
+- **(c)** fixar uma aresta, só no Paley, onde todas as arestas são iguais: ω = 2 + ω(vizinhos comuns de 0 e 1);
+- **(d)** ramificação por órbitas: em cada nó, as simetrias que preservam o nó separam os candidatos em órbitas,
+  e a busca ramifica em "v entra" ou "ninguém da órbita de v entra";
+- **(e)** descascar (descascar-niveis.js) dentro do pedaço que sobra em (c).
+
+| grafo | simetrias | ω | (a) nós | (b) nós | (c) nós | (d) nós | (e) pedaço: vértices, menor nível |
+|---|---|---|---|---|---|---|---|
+| Paley 29 | 406 | 4 | 51 | 9 | 3 | 9 | 6, 2 de ω=2 |
+| Paley 53 | 1378 | 5 | 397 | 19 | 4 | 21 | 12, 3 de ω=3 |
+| Paley 73 | 2628 | 5 | 1384 | 77 | 13 | 25 | 17, 2 de ω=3 |
+| Paley 97 | 4656 | 6 | 4343 | 241 | 24 | 47 | 23, 4 de ω=4 |
+| Paley 101 | 5050 | 5 | 7692 | 344 | 27 | 43 | 24, 3 de ω=3 |
+| Paley 109 | 5886 | 6 | 6431 | 330 | 28 | 55 | 26, 4 de ω=4 |
+| Paley 113 | 6328 | 7 | 2610 | 128 | 14 | 31 | 27, 3 de ω=5 |
+| circulante 151 | 302 | 12 | 2191 | 137 | − | 163 | − |
+| Moon–Moser 12 | 31104 | 4 | 5 | 4 | − | 9 | − |
+
+(16 casos; as outras linhas estão na saída do script)
+
+**Leitura.**
+- **Usar a simetria funciona.** Fixar uma aresta no Paley 101 levou a prova de 7692 nós para 27. O ganho cresce com
+  p: de 51/3 no Paley 29 para 7692/27 no Paley 101.
+- **Mas o ganho tem teto, e o teto é o tamanho do grupo.** O grupo do Paley tem p(p−1)/2 simetrias (coluna
+  "simetrias", 406 = 29·28/2) e o grafo tem p(p−1)/4 arestas. Então uma aresta fixa só tem 2 simetrias sobrando
+  (conta: grupo ÷ arestas). Fixar a aresta gasta quase toda a simetria de uma vez. O pedaço que sobra quase não é
+  simétrico, e a parte exponencial mora nele.
+- **Por isso as órbitas mais fundo (d) não ganharam de (c):** depois do primeiro passo, quase não há órbita para
+  usar. Um grupo de tamanho polinomial só poupa um fator polinomial `[juizo]`.
+- **Dentro do pedaço, contar às vezes volta a funcionar:** no Paley 113 bastou o nível 3 para ω = 5, e no Paley 73
+  o nível 2 para ω = 3. Mas no Paley 53, 97 e 109 o pedaço ainda pediu nível = ω.
+- **Juízo:** a simetria resolve o **topo** da prova (um fator do tamanho do grupo), e a contagem ou as cores
+  precisam resolver o **pedaço**. Simetria e contagem se completam, como já se completavam descascar e cores.
+  Para o "não" no pior caso, o pedaço do Paley é o alvo `[hipotese]`: um grafo pequeno, com pouca simetria, onde
+  nenhuma das ferramentas medidas prova sempre com custo baixo.
+
+**Precedência externa.** Ramificação por órbitas ("orbital branching", Ostrowski, Linderoth e outros) e quebra de
+simetria em programação inteira `[NÃO LIDO — atribuição de memória]`. O grupo do Paley ser x → ax + b com a
+quadrado é `[relato: de memória; o script confere só circulante e Moon–Moser]`. Não reivindicar como novo.
+
+**Precedência externa (do descascar, seções acima).** Núcleo (k-core), k-truss e a generalização para cliques (decomposição em "nucleus",
 Sariyüce e outros, 2015) `[NÃO LIDO — atribuição de memória]`. Hierarquias de níveis desse tipo lembram
 Sherali–Adams `[NÃO LIDO]`. Não reivindicar como novo.
 

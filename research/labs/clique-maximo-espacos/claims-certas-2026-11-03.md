@@ -116,6 +116,68 @@ grupos). O "sim" se prova com um grupo, e o "não" precisa de um argumento que v
 tempo. Todas as rotas medidas para esse argumento (totais, cores, descascar, simetria, theta) têm um pior caso que
 cresce (P8 a P11, M2 a M6).
 
+## 7. Primeiro cerco: onde cada prova do "não" quebra (acréscimo de 2026-11-03)
+
+**Pedido do Guilherme.** Começar a cercar o problema pelos padrões.
+
+**Mapa completo dos grafos pequenos.** `node experimentos/mapa-obstrucoes.js 7` para n = 5 a 7, e
+`node experimentos/mapa-obstrucoes.js 8 rapido` para n = 8. A escada de provas é:
+- A: cores gulosas;
+- B: cores exatas (χ);
+- C: cores + descascar nível 1;
+- D: theta;
+- E: nada.
+
+Contagem em grafos rotulados:
+
+| n | grafos | A | B | C | D | E |
+|---|---|---|---|---|---|---|
+| 5 | 1024 | 1012 | 0 | 12 | 0 | 0 |
+| 6 | 32768 | 32084 | 0 | 684 | 0 | 0 |
+| 7 | 2097152 | 2036337 | 749 | 60066 | 0 | 0 |
+| 8 | 268435456 | 255804786 | (não medido) | 12630670 | 0 | 0 |
+
+No n = 8 o modo rápido pula o χ, então o B cai dentro do C. A linha PADRAO desse modo não vale.
+
+- **M11. Até 8 vértices, cores + descascar nível 1 prova o "não" em todo grafo.** O theta nunca foi preciso.
+- **M12. Todo grafo com χ > ω, até 7 vértices, tem um buraco ímpar induzido (C5, C7) ou o complemento de um:**
+  12/12, 684/684 e 60066/60066 (linha PADRAO). É o que diz o teorema forte dos grafos perfeitos
+  `[NÃO LIDO — de memória]`. **O defeito das cores tem uma forma: o buraco ímpar.**
+
+**A menor obstrução achada: C5 empilhados.** O adversário sorteado (`mapa-obstrucoes.js 12 adversario`) não achou
+nada até 12 vértices. A nota dele ficou em 0 o tempo todo, então a busca andou às cegas. A construção achou
+(`mapa-obstrucoes.js 6 c5`): junção de t ciclos C5, em que toda cópia liga em todas as outras.
+
+| t | n | ω | cores | sobra de cores + descascar 1 | teto theta |
+|---|---|---|---|---|---|
+| 1 | 5 | 2 | 3 | 0 | 2.237 (prova) |
+| 2 | 10 | 4 | 6 | **10 (todos vivos)** | 4.473 (prova) |
+| 4 | 20 | 8 | 12 | 20 | 8.945 (prova) |
+| 5 | 25 | 10 | 15 | 25 | **11.181 (não prova)** |
+
+(t = 3 e t = 6 estão na saída)
+
+- **M13. O padrão das obstruções é "defeito pequeno que soma".** Cada C5 dá um excesso: +1 nas cores e cerca de
+  +0.24 no theta, porque √5 = 2.236 para ω = 2. A junção soma os excessos. Cada teto quebra quando a soma passa de 1:
+  - cores + descascar com 2 cópias (n = 10);
+  - theta com 5 cópias (n = 25).
+  A junção de Grötzsch (seções da camada de bits) é o mesmo padrão, com outro defeito.
+- **P12. Junção se desmonta:** se o complemento de G é desconexo, ω(G) é a soma dos ω das partes. Um clique pega um
+  clique de cada parte, e partes diferentes estão todas ligadas. Essa regra resolve exatamente as duas construções.
+- **M14. Mas a desmontagem quebra fácil** (`mapa-obstrucoes.js 0 juncao`). Tirando 10 arestas entre as 5 cópias de C5,
+  o complemento fica conexo e ω continua 10. Cores + descascar 1 ainda deixam 24 de 25 vivos. O teto theta achado foi
+  11.465, mas esse número é só o que o meu otimizador alcançou: tirar arestas não pode subir o theta verdadeiro, que
+  fica ≤ 11.181. Se o theta verdadeiro prova ou não, ficou aberto. Tirando 30 arestas, tudo prova.
+
+**Leitura `[juizo]`.**
+- O cerco achou a forma da dificuldade nos grafos pequenos: **buracos ímpares**, e o que torna o "não" caro em grafos
+  maiores é **somar muitos defeitos pequenos**.
+- Cada defeito sozinho é fácil (C5: o theta prova). O difícil é que o excesso de cada um se acumula e nenhum teto
+  local "vê" que os excessos não viram um vértice a mais de clique.
+- Padrão para a próxima rodada `[hipotese]`: uma prova que **tire o excesso de cada defeito antes de somar**, como a
+  decomposição faz numa junção pura, mas que sobreviva a pequenas perturbações.
+
 ## Próximo passo
 
-Cercar o problema procurando padrões, a partir destas claims.
+Medir se o theta verdadeiro prova a junção perturbada (otimizador melhor), e procurar uma regra que desconte o excesso
+de cada buraco ímpar sem precisar que a junção seja pura.

@@ -42,7 +42,7 @@ function teto(n, adj, iters = 800) { const livres = []; for (let i = 0; i < n; i
 function temBuracoImpar(n, adj) { const comp = adj.map((a, v) => ((1 << n) - 1) & ~a & ~(1 << v));
   const ciclo = (A, S) => { let ok = true, Q = S; while (Q) { const v = 31 - Math.clz32(Q & -Q); Q &= Q - 1; if (bits(A[v] & S) !== 2) ok = false; } if (!ok) return false; const ini = 31 - Math.clz32(S & -S); let vis = 1 << ini, fila = [ini]; while (fila.length) { const v = fila.pop(); let N = A[v] & S & ~vis; while (N) { const u = 31 - Math.clz32(N & -N); N &= N - 1; vis |= 1 << u; fila.push(u); } } return vis === S; };
   for (let S = 0; S < 1 << n; S++) { const k = bits(S); if (k !== 5 && k !== 7) continue; if (ciclo(adj, S) || ciclo(comp, S)) return true; } return false; }
-if (modo !== "adversario") for (let n = modo === "rapido" ? n0 : 5; n <= n0; n++) { const pares = []; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) pares.push([i, j]);
+if (modo === "completo" || modo === "rapido") for (let n = modo === "rapido" ? n0 : 5; n <= n0; n++) { const pares = []; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) pares.push([i, j]);
   const cont = { A: 0, B: 0, C: 0, D: 0, E: 0 }; let imperfeitos = 0, comBuraco = 0, menorE = null, thetaMax = 0;
   for (let g = 0; g < 2 ** pares.length; g++) { const adj = new Array(n).fill(0); pares.forEach(([a, b], i) => { if (g / 2 ** i & 1) { adj[a] |= 1 << b; adj[b] |= 1 << a; } });
     const { w, dsat } = analisa(n, adj); if (dsat((1 << n) - 1) === w) { cont.A++; continue; }
@@ -63,3 +63,22 @@ if (modo === "adversario") { let s = 163; const r = () => { s = s + 0x6D2B79F5 |
       if (sc > melhor) { melhor = sc; Am = [...adj]; wm = nota()[1]; } }
     const fal = melhor > 0, t = fal ? teto(n, Am) : 0, arestas = []; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) if (Am[i] >> j & 1) arestas.push(i + "-" + j);
     console.log(`ADVERSARIO | n=${n} | maior sobra de cores+descascar 1: ${melhor} vertices | ω=${wm}${fal ? " | teto theta " + t.toFixed(3) + (Math.floor(t + 1e-6) === wm ? " (theta prova)" : " (theta NAO prova)") + " | buraco impar: " + (temBuracoImpar(n, Am) ? "sim" : "nao") + " | arestas: " + arestas.join(" ") : ""}`); } }
+// modo "c5": junção de t ciclos C5 (cada C5: ω = 2, χ = 3). A junção liga toda cópia a todas as outras: ω = 2t, χ = 3t.
+// Na vizinhança de um vértice ficam 2 vizinhos soltos + t−1 cópias inteiras: cores 1 + 3(t−1) >= 2t para t >= 2,
+// então cores + descascar nível 1 não mata ninguém. Mede: sobra do nível 1 e o teto theta.
+if (modo === "c5") for (let t = 1; t <= n0; t++) { const n = 5 * t, adj = new Array(n).fill(0);
+  for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) { const mesma = Math.floor(i / 5) === Math.floor(j / 5), d = Math.abs(i - j); if (!mesma || d === 1 || d === 4) { adj[i] |= 1 << j; adj[j] |= 1 << i; } }
+  const { w, dsat } = analisa(n, adj), t0 = performance.now(), th = teto(n, adj, 600);
+  console.log(`C5 | juncao de ${t} C5 | n=${n} | ω=${w} | cores ${dsat((1 << n) - 1)} | sobra de cores+descascar 1: ${sobra1(n, adj, w, dsat)} | teto theta ${th.toFixed(3)} ${Math.floor(th + 1e-6) === w ? "(theta prova)" : "(theta NAO prova)"} | ms ${(performance.now() - t0).toFixed(0)}`); }
+// modo "juncao": uma junção se desmonta. O complemento da junção fica desconectado, e ω(G) = soma dos ω das partes
+// (um clique pega um clique de cada parte, e partes diferentes estão todas ligadas). Então partir pelo complemento
+// resolve a junção de C5 exatamente. Teste do próximo pior caso: tirar r arestas entre cópias (o complemento volta a
+// ser conexo, a decomposição não se aplica) e ver se ω, as cores, o nível 1 e o theta mudam.
+if (modo === "juncao") { let s = 167; const r = () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const t = 5, n = 5 * t;
+  for (const tirar of [0, 1, 3, 10, 30]) { const adj = new Array(n).fill(0); const cruz = [];
+    for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) { const mesma = Math.floor(i / 5) === Math.floor(j / 5), d = Math.abs(i - j); if (!mesma || d === 1 || d === 4) { adj[i] |= 1 << j; adj[j] |= 1 << i; if (!mesma) cruz.push([i, j]); } }
+    for (let k = 0; k < tirar; k++) { const idx = Math.floor(r() * cruz.length), [i, j] = cruz.splice(idx, 1)[0]; adj[i] &= ~(1 << j); adj[j] &= ~(1 << i); }
+    const comp = adj.map((a, v) => ((1 << n) - 1) & ~a & ~(1 << v)); let vis = 1, fila = [0]; while (fila.length) { const v = fila.pop(); let N = comp[v] & ~vis; while (N) { const u = 31 - Math.clz32(N & -N); N &= N - 1; vis |= 1 << u; fila.push(u); } }
+    const { w, dsat } = analisa(n, adj), th = teto(n, adj, 600);
+    console.log(`JUNCAO | 5 C5, tirando ${tirar} arestas entre copias | complemento ${vis === (1 << n) - 1 ? "conexo (nao desmonta)" : "desconexo (desmonta)"} | ω=${w} | cores ${dsat((1 << n) - 1)} | sobra cores+descascar 1: ${sobra1(n, adj, w, dsat)} | teto theta ${th.toFixed(3)} ${Math.floor(th + 1e-6) === w ? "(prova)" : "(NAO prova)"}`); } }

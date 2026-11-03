@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-11-03 | arquiteto | ordem do dono em chat, 2026-11-03 | criacao | pedido do Guilherme: cercar o clique maximo levantando primeiro todas as claims de que temos certeza; junta provado, medido (com script) e literatura (NAO LIDO) do lab | 233c7da9937b |
+| 2 | 2026-11-03 | arquiteto | ordem do dono em chat, 2026-11-03 | extensao | acrescenta 'Primeiro cerco': mapa-obstrucoes.js mostra que ate 8 vertices cores+descascar 1 prova tudo, que todo chi>omega ate 7v tem buraco impar, e que a obstrucao minima achada e a juncao de C5 (defeitos pequenos que somam) | 056a47ceeff6 |

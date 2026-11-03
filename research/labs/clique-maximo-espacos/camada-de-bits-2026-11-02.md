@@ -533,6 +533,44 @@ camada, e só um tem o triângulo. Médias não enxergam uma casa sozinha.
   grande). O que custa é decidir "casa = alvo", e é ali que a pesquisa deve morar.
 - **Usar a casa como "quanto falta"** para guiar a busca até os quase-cliques `[hipotese]`, não medido.
 
+### Busca guiada pelo "quanto falta" (acréscimo de 2026-11-02)
+
+**Pedido do Guilherme.** Testar a casa como "quanto falta" para guiar a busca.
+
+**Como funciona** (`node experimentos/quanto-falta.js`):
+- Para um k fixo, a busca guarda **um só** grupo S e o seu quanto falta D = C(k,2) − e(S).
+- A cada passo, troca o vértice de S com mais ausentes dentro pelo vértice de fora que mais baixa D.
+- Uma lista tabu curta impede de voltar no passo seguinte.
+- Quando D = 0, achou K_k e sobe para k + 1.
+- Ela não guarda camada nenhuma: anda de casa em casa.
+- "Juntas" = a guiada dá o recorde, e a ramificação com cores só prova.
+
+| grafo | ω | ramificação: ms até ter ω / até provar | guiada: maior k / ms até ω | juntas: guiada + prova |
+|---|---|---|---|---|
+| G(100, 0.5) | 10 | 3.1 / 4.1 | 10 / 92.0 | 331.5 + 3.3 |
+| G(100, 0.7) | 14 | 0.4 / 31.2 | 14 / 0.8 | 140.5 + 25.0 |
+| G(100, 0.9) | 30 | 1.8 / 502.0 | 30 / 1.7 | 126.9 + 456.0 |
+| G(150, 0.7) | 18 | 6.3 / 145.7 | 16 / − | 229.9 + 145.6 |
+| G(200, 0.7) + K25 | 25 | 118.9 / 213.8 | 20 / − | 651.3 + 186.2 |
+| G(120, 0.9) | 33 | 1059.4 / 1860.3 | 33 / 33.9 | 177.2 + 1776.0 |
+
+(10 grafos; as outras linhas estão na saída do script)
+
+O script dá GUIADA CHEGOU A ω em 6 de 10 grafos, e JUNTAS mais rápidas que a ramificação sozinha em 0 de 10.
+
+**Leitura.**
+- **O quanto falta acha o "sim" rápido no grafo denso:** em G(120, 0.9), 33.9 ms contra 1059.4 ms da ramificação
+  até ter ω. Mas ela erra em 4 de 10: em G(200, 0.7) + K25 parou em 20 e não achou o clique plantado.
+- **Dar ω de presente quase não encurta a prova.** Em G(120, 0.9), a prova caiu de 1860.3 para 1776.0 ms. Em
+  G(100, 0.9), de 502.0 para 456.0 ms.
+- **Isto mede o gargalo direto:** mesmo sabendo a resposta, quase todo o tempo vai em provar "não existe
+  K_{ω+1}". A guiada também gasta a maior parte do tempo dela tentando, sem sucesso, o k = ω + 1.
+- **Juízo:** o quanto falta é bom para achar, inútil para provar. Ele confirma a lição da visão de contador.
+  O "não" tem de vir da arrumação dos zeros, e não da busca.
+
+**Precedência externa.** Busca local de k fixo com tabu é a família de heurísticas de clique por troca de
+vértices `[NÃO LIDO — de memória]`. Não reivindicar como novo.
+
 **Precedência externa.** A contagem por momentos é a ideia de Goodman e da contagem de subgrafos; Turán é o
 teorema clássico de densidade `[NÃO LIDO — de memória]`.
 

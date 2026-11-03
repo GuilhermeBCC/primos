@@ -267,7 +267,62 @@ maior excesso global foi teto − ω = 4, em n = 20.
   `[hipotese]`. O pior caso deve migrar para grafos em que os defeitos se sobrepõem e nenhuma partição separa
   todos.
 
+## 10. Buracos sobrepostos e antiburacos (acréscimo de 2026-11-03)
+
+**Pedido do Guilherme.** Testar o "menor dos dois" contra buracos ímpares sobrepostos.
+
+`node experimentos/pecas-sobrepostos.js` (para com erro se um teto ficar abaixo de ω, se uma peça tiver ω errado, ou
+se o nível 1 matar um K_ω que existe; não parou). As construções:
+- C5[K_s] e C7[K_s]: cada vértice do ciclo vira um clique, e os buracos se cruzam em toda parte;
+- antiburacos: o complemento de C7 e de C9, com ω = 3 e 4, e χ = 4 e 5;
+- junções desses, e misturas.
+
+**Primeira rodada: menor dos dois (peças pela cor, peças pelos buracos).**
+
+| grafo | n | ω | cores | menor dos dois | sobra nível 1 |
+|---|---|---|---|---|---|
+| C5[K3] | 15 | 6 | 9 | **6 (prova)** | 0 |
+| C7[K3] | 21 | 6 | 9 | **6 (prova)** | 0 |
+| junção de 2 antiburacos C7 | 14 | 6 | 8 | 8 | **14 (todos vivos)** |
+| junção de 3 antiburacos C7 | 21 | 9 | 12 | 12 | **21** |
+| junção de 2 antiburacos C9 | 18 | 8 | 10 | 10 | **18** |
+
+A fábrica contra o menor dos dois (n = 12, 16, 22) deu sobra do nível 1 igual a 0.
+
+- **M20. Buracos sobrepostos não derrubaram a regra:** em C5[K_s] e C7[K_s], o teto global já ficou exato.
+- **M21. O antiburaco derrubou:** ele é o defeito "do avesso", com ω = k e 2k+1 vértices. Ele pede k+1 cores, e juntar
+  2 ou 3 cores não o reconstrói. Empilhado, a sobra soma de novo.
+
+**Segunda rodada: antiburaco também vira peça.** Um antiburaco é um buraco no complemento. Os de 7 e 9 vértices
+viram peças com ω = 3 e 4. O teto passa a ser o menor dos três (linha ANTI da saída):
+
+| grafo | ω | menor dos três | sobra nível 1 |
+|---|---|---|---|
+| junção de 2 antiburacos C7 | 6 | **6 (prova)** | 0 |
+| junção de 3 antiburacos C7 | 9 | **9 (prova)** | 0 |
+| junção de 2 antiburacos C9 | 8 | **8 (prova)** | 0 |
+| junção C5[K2] + antiburaco C7 | 7 | **7 (prova)** | 0 |
+| G(30, 0.7) | 9 | 11 | 0 |
+| G(40, 0.6) | 8 | 11 | 0 |
+
+Todas as 13 construções e sorteados desta seção caíram: 11 já no teto global, as outras no nível 1.
+
+**Leitura.**
+- **M22. Com buracos e antiburacos como peças, todos os casos construídos até aqui foram provados.** Isso inclui C5
+  e Grötzsch empilhados (puros e perturbados, §8 e §9) e antiburacos empilhados (esta seção).
+- **O cerco fechou num formato conhecido `[juizo]`:** buracos ímpares e antiburacos são exatamente os grafos
+  imperfeitos mínimos do teorema forte dos grafos perfeitos `[NÃO LIDO — de memória]`. Os defeitos que fazem as cores
+  errarem são esses dois, e cada um vira uma peça.
+- **O que falta dizer com honestidade:**
+  - a fábrica não foi rodada contra o teto de três;
+  - procurar antiburacos de 9 vértices custa até n⁹ no pior caso, com um limite de 20000 achados por busca;
+  - escolher as peças continua guloso;
+  - nos sorteados, o teto global ficou 2 a 3 acima de ω, e foi o nível 1 que fechou.
+- **Onde o próximo pior caso deve estar `[hipotese]`:** em grafos com buracos e antiburacos **longos** (11, 13, …
+  vértices), que a busca de tamanho fixo não acha, ou com tantos defeitos sobrepostos que nenhuma escolha gulosa de
+  peças separa. Pela teoria (L4), alguma família tem de resistir a toda regra rápida.
+
 ## Próximo passo
 
-- Testar o "menor dos dois" contra a fábrica, e construir grafos com buracos ímpares sobrepostos.
+- Rodar a fábrica contra o teto de três, e construir junções de buracos e antiburacos longos (11, 13 vértices).
 - Medir se o theta verdadeiro prova a junção perturbada (otimizador melhor).

@@ -14,6 +14,9 @@
 //   - complemento do C7 (antiburaco: ω = 3, χ = 4) e junções dele;
 //   - junção de C5[K_2] com antiburacos; e grafos sorteados de 20 a 40 vértices;
 // e a fábrica de piores casos contra o "menor dos dois", n = 12 a 22.
+// Segunda rodada (mesmo dia): as junções de antiburacos resistiram, então entra um terceiro teto, "peças por
+// buracos e antiburacos": antiburaco de 2k+1 vértices (buraco no complemento, tamanhos 7 e 9) vira peça com ω = k.
+// O menor dos três é o teto da linha ANTI.
 function rng(s) { return () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 function omega(A, V0) { let best = 0; function cores(P) { const cl = []; for (const v of P) { let c = 0; while (cl[c] && cl[c].some(u => A[v][u])) c++; (cl[c] = cl[c] || []).push(v); } const o = []; cl.forEach((x, c) => x.forEach(v => o.push([v, c + 1]))); return o; }
   (function rec(t, P) { if (!P.length) { if (t > best) best = t; return; } const o = cores(P); for (let i = o.length - 1; i >= 0; i--) { const [v, c] = o[i]; if (t + c <= best) return; rec(t + 1, o.slice(0, i).map(([u]) => u).filter(u => A[v][u])); } })(0, V0); return best; }
@@ -68,6 +71,17 @@ for (const [nome, A] of casos) { const n = A.length, V = [...Array(n).keys()], w
   if (m < w) throw new Error("teto abaixo de ω"); const t0 = performance.now(), s1 = m === w ? 0 : sobra1(A, w + 1, tMin), ms = performance.now() - t0;
   if (sobra1(A, w, tMin) === 0) throw new Error("nivel 1 matou um K_ω que existe");
   console.log(`CASO | ${nome} | ${n} | ${w} | ${dsatur(A, V).length} | ${Pc} / ${Pb} / ${m}${m === w ? " (prova)" : ""} | ${s1} | ${ms.toFixed(0)}`); }
+function pecasAnti(A, V) { if (!V.length) return { teto: 0, pecas: [] }; const C = A.map((l, i) => l.map((x, j) => i === j ? 0 : 1 - x));
+  const H = [...buracos(A, V).map(h => ({ v: h, w: 2 })), ...buracos(C, V, [7, 9]).map(h => ({ v: h, w: (h.length - 1) / 2 }))];
+  for (const h of H) if (omega(A, h.v) !== h.w) throw new Error("peça com ω errado");
+  const toca = new Map(); for (const h of H) for (const v of h.v) toca.set(v, (toca.get(v) || 0) + 1);
+  H.sort((x, y) => (x.v.length - x.w) / x.v.length > (y.v.length - y.w) / y.v.length ? -1 : 1);
+  const usado = new Set(), P = []; for (const h of H) if (h.v.every(v => !usado.has(v))) { h.v.forEach(v => usado.add(v)); P.push(h); }
+  const resto = V.filter(v => !usado.has(v)); for (const c of (resto.length ? dsatur(A, resto) : [])) P.push({ v: c, w: 1 }); return juntar(A, P); }
+const tTres = (A, W) => Math.min(tMin(A, W), pecasAnti(A, W).teto);
+for (const [nome, A] of casos) { const n = A.length, V = [...Array(n).keys()], w = omega(A, V), T = tTres(A, V);
+  if (T < w) throw new Error("teto abaixo de ω"); const s1 = T === w ? 0 : sobra1(A, w + 1, tTres); if (sobra1(A, w, tTres) === 0) throw new Error("nivel 1 matou um K_ω que existe");
+  console.log(`ANTI | ${nome} | ω=${w} | teto com antiburacos (menor dos tres) ${T}${T === w ? " (prova)" : ""} | sobra nivel 1 ${s1}`); }
 for (const n of [12, 16, 22]) { let melhor = null;
   for (let rep = 0; rep < 5; rep++) { const A = sorteado(n, 0.45 + 0.1 * rep, r); const V = [...Array(n).keys()];
     const nota = () => { const w = omega(A, V), T = tMin(A, V); return [T === w ? 0 : sobra1(A, w + 1, tMin), T - w, w]; };

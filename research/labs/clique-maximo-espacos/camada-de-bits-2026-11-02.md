@@ -495,6 +495,47 @@ Conferência: CONFERENCIA 23920/23920 contra força bruta, em todo k, com grafos
 **Precedência externa.** Somar contadores lado a lado numa palavra e testar pelo bit de cima é a
 técnica SWAR, "SIMD dentro de um registrador" `[NÃO LIDO — de memória]`.
 
+### O que a visão de contador revela (acréscimo de 2026-11-02)
+
+**Pergunta do Guilherme.** "É outra forma de ver o problema, geralmente revela algo. O que podemos aprender e
+como usar o que aprendemos?"
+
+`node experimentos/contador-momentos.js` mede três coisas.
+
+**(1) Tudo é linear até o último passo.** O script imprime LINEAR 26123/26123: (k−2)·e(S) = soma de e(S−v) para
+todo grupo S, porque cada aresta de S fica em k−2 filhos. Então as casas de qualquer camada são somas das
+casas de baixo, e das arestas. A única conta que não é soma é o teste final "casa = C(k,2)".
+**Aprendizado:** toda a dificuldade mora num só passo, o limiar.
+
+**(2) As médias só dizem "sim", e dizem pouco.** Se nenhuma casa chega a m = C(k,2), então soma d² ≤ (m−1)·soma d.
+As duas somas saem só do número de arestas e das "cerejas" (pares de arestas com uma ponta em comum), sem
+olhar grupo nenhum (FORMULA 9/9 contra a contagem grupo a grupo). Quando a desigualdade quebra, K_k existe.
+
+| grafo | ω | maior k provado por momentos | maior k por Turán |
+|---|---|---|---|
+| G(30, 0.9) | 16 | 5 | 8 |
+| G(60, 0.9) | 23 | 5 | 9 |
+| G(100, 0.5) | 10 | 3 | 3 |
+| G(100, 0.9) | 32 | 5 | 10 |
+| G(100, 0.5) + K25 | 25 | 3 | 3 |
+
+O motivo: um clique é **uma casa fora da curva**, e a média dilui uma casa entre C(n,k).
+
+**(3) O "não" não sai de contagem.** O script mostra a linha NAO: o grafo 7 (estrela de 3 arestas, ω = 2) e o
+grafo 35 (triângulo, ω = 3) têm os mesmos |E| = 3 e P2 = 3. Então eles têm as mesmas somas d e d² em toda
+camada, e só um tem o triângulo. Médias não enxergam uma casa sozinha.
+
+**Como usar `[juizo]`:**
+- **Não procurar o "não" em totais.** Total, média, momento e espectro (seção "Algum modo olha o grafo
+  inteiro") são todos médias, e todos falharam no mesmo lugar. A prova do "não" tem de vir de **arrumação**
+  dos zeros, como as cores da seção dos zeros, e não de quantidade.
+- **Gastar esforço só no limiar.** A parte linear pode ser feita por qualquer conta rápida (matriz, número
+  grande). O que custa é decidir "casa = alvo", e é ali que a pesquisa deve morar.
+- **Usar a casa como "quanto falta"** para guiar a busca até os quase-cliques `[hipotese]`, não medido.
+
+**Precedência externa.** A contagem por momentos é a ideia de Goodman e da contagem de subgrafos; Turán é o
+teorema clássico de densidade `[NÃO LIDO — de memória]`.
+
 ## Perguntas abertas (hipóteses)
 
 - ~~Existe uma ordem dos k-conjuntos em que as k cópias tenham, todas, poucos blocos?~~ Respondida

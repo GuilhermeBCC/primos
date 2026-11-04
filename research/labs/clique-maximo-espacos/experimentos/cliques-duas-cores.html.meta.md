@@ -4,14 +4,14 @@ tipo_documento: evidencia.codigo
 estado_documental: rascunho
 autoria: Guilherme Farias Lima
 criado_em: 2026-10-29
-atualizado_em: 2026-10-31
+atualizado_em: 2026-11-04
 alvo: research/labs/clique-maximo-espacos/experimentos/cliques-duas-cores.html
 ---
 
 # Página de cliques em duas cores
 
 Ferramenta interativa pedida pelo Guilherme em 2026-10-29. Publicada como artifact privado em
-`https://claude.ai/artifact/UkvVYnKLgSBN9JPzE4CafY`; a cópia desta pasta é a **versão 38**. A 38 mostra, no nó escolhido da árvore de todos os cliques (e do 3D), a
+`https://claude.ai/artifact/UkvVYnKLgSBN9JPzE4CafY`; a cópia desta pasta é a **versão 39**. A 39 (pedido do Guilherme, 2026-11-04) põe no 3D a caixa "só ligações que formam clique maior": com um nó escolhido, apaga as ligações da mesma linha dele cujo pai (os dois juntos) não é clique de uma cor só; o título diz quantas formam clique maior e quantas foram apagadas. Conferido no navegador com 8 vértices: nos 18 cliques de 3 a 7 vértices, a contagem bateu com a feita à mão a partir das cores dos pais, e sobraram na tela só as ligações contadas. A 38 mostra, no nó escolhido da árvore de todos os cliques (e do 3D), a
 conferência por mod da ideia do Guilherme: cada aresta vale um primo na ordem do índice, cada cor vale o produto
 dos primos das suas arestas, o clique cheio vale o produto dos primos das arestas dele, e resto 0 quer dizer que o
 clique existe naquela cor (exemplo do K₄ em `node exemplo-k4-mod.js`). A 37 (pedido do Guilherme, 2026-11-01) faz o 3D ocupar a largura toda

@@ -213,6 +213,7 @@ svg{-webkit-user-select:none;user-select:none} /* clicar ou arrastar não seleci
       <label for="eForma">formato <select id="eForma"><option value="cone" selected>cone</option><option value="soma">soma das direções</option></select></label>
       <label for="eFilhos"><input id="eFilhos" type="checkbox" checked> pai–filho</label>
       <label for="eLinha"><input id="eLinha" type="checkbox" checked> mesma linha</label>
+      <label for="eSobe" title="Com um nó escolhido, apaga as ligações dele cujo pai (os dois juntos) não é clique de uma cor só"><input id="eSobe" type="checkbox"> só ligações que formam clique maior</label>
       <button id="eReset" type="button">Voltar ao ângulo inicial</button>
     </div>
     <div class="controls" id="eCamadas"></div>
@@ -662,7 +663,7 @@ function combToIndex(termo, max) {
   // nós na ordem do índice. "soma": cada vértice é uma direção U3 e o nó fica na soma das direções dos seus vértices.
   // ROT0[forma]: ângulo inicial (o da soma veio de uma busca em grade que afasta os nós na tela).
   const ANDAR = 2, ROT0 = { cone: { yaw: 0.3, pitch: 0.5 }, soma: { yaw: 1.75, pitch: 0.55 } };
-  let forma3 = "cone", rot = { ...ROT0.cone }, ver3 = { filhos: true, linha: true };
+  let forma3 = "cone", rot = { ...ROT0.cone }, ver3 = { filhos: true, linha: true, sobe: false };
   function posicoes3D(forma = forma3) {
     const P = new Map();
     if (forma === "cone") {
@@ -740,7 +741,7 @@ function combToIndex(termo, max) {
     const T_ = [...nosA.values()].filter(vis).map(no => tela.get(no.T)), x0 = Math.min(...T_.map(t => t.X)), x1 = Math.max(...T_.map(t => t.X)), y0 = Math.min(...T_.map(t => t.Y)), y1 = Math.max(...T_.map(t => t.Y));
     const SC = Math.min((VW - 90) / Math.max(x1 - x0, 1e-6), 470 / Math.max(y1 - y0, 1e-6));
     for (const t of tela.values()) { t.X = VW / 2 - 10 + (t.X - (x0 + x1) / 2) * SC; t.Y = 270 + (t.Y - (y0 + y1) / 2) * SC; }
-    let linhas = "", rotulos = "", rotulosHi = "", nF = 0, nL = 0;
+    let linhas = "", rotulos = "", rotulosHi = "", nF = 0, nL = 0, nApag = 0, nSobe = 0;
     const perto = foco ? pertoDe(foco) : null;
     for (const no of nosA.values()) {
       if (!vis(no)) continue;
@@ -754,6 +755,9 @@ function combToIndex(termo, max) {
         if (l.f.T < no.T) continue;
         const b = tela.get(l.f.T), hi = foco && (foco === no.T || foco === l.f.T);
         nL++;
+        // caixa "só ligações que formam clique maior": a ligação do nó escolhido some quando o pai (os dois juntos,
+        // no.T | l.f.T) não é clique de uma cor só; ou seja, quando a aresta que junta os dois não fecha um clique maior
+        if (hi) { if (nosA.get(no.T | l.f.T).c >= 0) nSobe++; else if (ver3.sobe) { nApag++; continue; } }
         if (!ver3.linha && !hi) continue;
         linhas += `<path class="tlink c${l.c} f${hi ? " hi" : foco ? " longe" : ""}" d="M${a.X.toFixed(1)} ${a.Y.toFixed(1)} L${b.X.toFixed(1)} ${b.Y.toFixed(1)}"><title>${no.idx} e ${l.f.idx} · aresta {${l.e.join(",")}} = ${l.id}</title></path>`;
         // toda ligação mostra o número da sua aresta; as do nó escolhido ficam por cima de tudo. O número fica a 40% do
@@ -781,7 +785,7 @@ function combToIndex(termo, max) {
     }
     svg.setAttribute("viewBox", `0 0 ${VW.toFixed(0)} 540`);
     svg.innerHTML = linhas + rotulos + lab + out + rotulosHi;
-    $("eTitle").textContent = `${forma3 === "cone" ? "cone" : "soma das direções"} · ${nos.length} nós em ${n - 1 - [...esconde3].filter(m => m <= n).length} andares à vista · ${nF} ligações pai–filho · ${nL} ligações na mesma linha, cada uma com o número da sua aresta`;
+    $("eTitle").textContent = `${forma3 === "cone" ? "cone" : "soma das direções"} · ${nos.length} nós em ${n - 1 - [...esconde3].filter(m => m <= n).length} andares à vista · ${nF} ligações pai–filho · ${nL} ligações na mesma linha, cada uma com o número da sua aresta${foco && nosA.get(foco) && nosA.get(foco).m >= 3 ? ` · do nó escolhido, ${nSobe} formam clique maior${ver3.sobe ? ` e ${nApag} foram apagadas` : ""}` : ""}`;
   }
 
   function render() {
@@ -834,6 +838,7 @@ function combToIndex(termo, max) {
   $("aTodas").addEventListener("change", e => { todasLinha = e.target.checked; render(); });
   $("eFilhos").addEventListener("change", e => { ver3.filhos = e.target.checked; draw3D(); });
   $("eLinha").addEventListener("change", e => { ver3.linha = e.target.checked; draw3D(); });
+  $("eSobe").addEventListener("change", e => { ver3.sobe = e.target.checked; draw3D(); });
   $("eReset").addEventListener("click", () => { rot = { ...ROT0[forma3] }; draw3D(); });
   $("eCamadas").addEventListener("change", e => { const m = +e.target.dataset.m; if (!m) return; if (e.target.checked) esconde3.delete(m); else esconde3.add(m); draw3D(); });
   $("eForma").addEventListener("change", e => { forma3 = e.target.value; rot = { ...ROT0[forma3] }; draw3D(); });

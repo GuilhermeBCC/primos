@@ -34,9 +34,10 @@ function grafo4(adj, n) { // vértices = 4-cliques (máscara), arestas = dividem
   const Q = [];
   for (let a = 0; a < n; a++) for (const b of bits(adj[a] & ~((2 << a) - 1))) { const Nab = adj[a] & adj[b];
     for (const c of bits(Nab & ~((2 << b) - 1))) for (const d of bits(Nab & adj[c] & ~((2 << c) - 1))) Q.push(1 << a | 1 << b | 1 << c | 1 << d); }
-  const A = Q.map(() => 0n);
-  for (let i = 0; i < Q.length; i++) for (let j = i + 1; j < Q.length; j++) if (pc(Q[i] & Q[j]) === 3) { A[i] |= 1n << BigInt(j); A[j] |= 1n << BigInt(i); }
-  return { Q, A };
+  const A = Q.map(() => 0n), B = Q.map(() => 0n); // A: dividem triângulo (3 vértices); B: dividem só uma aresta (2)
+  for (let i = 0; i < Q.length; i++) for (let j = i + 1; j < Q.length; j++) { const s = pc(Q[i] & Q[j]);
+    if (s === 3) { A[i] |= 1n << BigInt(j); A[j] |= 1n << BigInt(i); } else if (s === 2) { B[i] |= 1n << BigInt(j); B[j] |= 1n << BigInt(i); } }
+  return { Q, A, B };
 }
 const nome = q => bits(q).map(v => v + 1).join('');
 const adjDeAus = (N, aus) => { const a = new Array(N).fill((1 << N) - 1).map((x, i) => x & ~(1 << i)); if (aus) for (const s of aus.split(',')) { const [x, y] = s.split('-').map(t => +t - 1); a[x] &= ~(1 << y); a[y] &= ~(1 << x); } return a; };
@@ -48,7 +49,25 @@ function tabela(titulo, adj, n) {
 }
 function bits32(x) { let c = 0; while (x) { x &= x - 1n; c++; } return c; }
 function rng(s) { return () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-if (modo === 'exemplo') {
+if (modo === 'depara') { // depara N AUSENTES: cada clique de G -> o bloco que ele vira em G4, medido na tabela
+  const n = +a1, adj = adjDeAus(n, a2 || ''), { Q, A, B } = grafo4(adj, n), idx = new Map(Q.map((q, i) => [q, i]));
+  const Cn = (a, b) => { if (b < 0 || b > a) return 0; let x = 1; for (let i = 0; i < b; i++) x = x * (a - i) / (i + 1); return Math.round(x); };
+  const todos = []; (function rec(R, P) { if (pc(R) >= 4) todos.push(R); for (const v of bits(P)) rec(R | 1 << v, P & adj[v] & ~((2 << v) - 1)); })(0, (1 << n) - 1);
+  const maximal = R => { for (let v = 0; v < n; v++) if (!(R >> v & 1) && (adj[v] & R) === R) return false; return true; };
+  const E3 = A.reduce((s, x) => s + bits32(x), 0) / 2, E2 = B.reduce((s, x) => s + bits32(x), 0) / 2;
+  console.log(`G: ${n} vértices, ausentes [${a2 || 'nenhuma'}] | G4: ${Q.length} linhas, ${E3} ligações por triângulo, ${E2} por aresta`);
+  console.log('\nCONTAGEM: tamanho k | quantos k-cliques em G | linhas de G4 por bloco C(k,4) | lig. triângulo por linha 4(k−4) | lig. aresta por linha 6·C(k−4,2)');
+  for (let k = 4; k <= n; k++) { const c = todos.filter(R => pc(R) === k).length; if (c) console.log(`${k} | ${c} | ${Cn(k, 4)} | ${4 * (k - 4)} | ${6 * Cn(k - 4, 2)}`); }
+  console.log('\nDE-PARA dos cliques MAXIMAIS (não cabem num maior):');
+  console.log('clique de G | k | linhas de G4 no bloco | todas presentes? | lig. triângulo dentro (min-max) | lig. aresta dentro (min-max) | linhas');
+  for (const R of todos.filter(maximal).sort((x, y) => pc(y) - pc(x) || x - y)) {
+    const sub = []; for (const q of Q) if ((q & R) === q) sub.push(q);
+    const mask = sub.reduce((m, q) => m | 1n << BigInt(idx.get(q)), 0n);
+    const t = sub.map(q => bits32(A[idx.get(q)] & mask)), e = sub.map(q => bits32(B[idx.get(q)] & mask));
+    const k = pc(R);
+    console.log(`{${bits(R).map(v => v + 1).join(',')}} | ${k} | ${sub.length} | ${sub.length === Cn(k, 4) ? 'sim' : 'NAO'} | ${Math.min(...t)}-${Math.max(...t)} (esperado ${4 * (k - 4)}) | ${Math.min(...e)}-${Math.max(...e)} (esperado ${6 * Cn(k - 4, 2)}) | ${sub.map(nome).join(' ')}`);
+  }
+} else if (modo === 'exemplo') {
   tabela('K6 (todos ligados)', adjDeAus(6, ''), 6);
   tabela('6 vértices sem a aresta 1-2', adjDeAus(6, '1-2'), 6);
 } else if (modo === 'medir') {
@@ -78,11 +97,18 @@ if (modo === 'exemplo') {
   // Teto = maior k que sobrevive. Passos = uma visita a um 4-clique vivo numa rodada.
   const C = (a, b) => { if (b < 0 || b > a) return 0; let x = 1; for (let i = 0; i < b; i++) x = x * (a - i) / (i + 1); return Math.round(x); };
   let passos = 0;
-  function nucleoGrau(L, A, k) {
-    const viz = A.map(x => { const o = []; let i = 0; while (x) { if (x & 1n) o.push(i); x >>= 1n; i++; } return o; });
-    const vivo = L.map(() => true), grau = viz.map(v => v.length), fila = [];
-    L.forEach((_, i) => { passos++; if (grau[i] < 4 * (k - 4)) { vivo[i] = false; fila.push(i); } });
-    while (fila.length) { const i = fila.pop(); for (const j of viz[i]) { passos++; if (vivo[j] && --grau[j] < 4 * (k - 4)) { vivo[j] = false; fila.push(j); } } }
+  // Com B (ligação por aresta): também tira o 4-clique com menos de 6·C(k−4,2) vizinhos-por-aresta vivos.
+  // Dedução: dentro de um k-clique, cada 4-clique divide exatamente 2 vértices com 6·C(k−4,2) dos outros.
+  const lista = x => { const o = []; let i = 0; while (x) { if (x & 1n) o.push(i); x >>= 1n; i++; } return o; };
+  function nucleoGrau(L, A, k, B) {
+    const viz = A.map(lista), vizB = B ? B.map(lista) : L.map(() => []);
+    const lim = 4 * (k - 4), limB = B ? 6 * C(k - 4, 2) : 0;
+    const vivo = L.map(() => true), grau = viz.map(v => v.length), grauB = vizB.map(v => v.length), fila = [];
+    const tira = i => { vivo[i] = false; fila.push(i); };
+    L.forEach((_, i) => { passos++; if (grau[i] < lim || grauB[i] < limB) tira(i); });
+    while (fila.length) { const i = fila.pop();
+      for (const j of viz[i]) { passos++; if (vivo[j] && --grau[j] < lim) tira(j); }
+      for (const j of vizB[i]) { passos++; if (vivo[j] && --grauB[j] < limB) tira(j); } }
     let m = 0, c = 0; L.forEach((q, i) => { if (vivo[i]) { m |= q; c++; } });
     return pc(m) >= k && c >= C(k, 4);
   }
@@ -96,34 +122,39 @@ if (modo === 'exemplo') {
     }
   }
   const teto = (f, n) => { for (let k = n; k > 4; k--) if (f(k)) return k; return 4; };
-  const R = { tot: 0, g: 0, d: 0, gd: 0, excG: new Map(), excD: new Map(), pG: 0, pD: 0, pGm: 0, pDm: 0, ex: null };
+  const R = { tot: 0, g: 0, d: 0, gd: 0, excG: new Map(), excD: new Map(), pG: 0, pD: 0, pGm: 0, pDm: 0, ex: null,
+    b: 0, excB: new Map(), pB: 0, pBm: 0, bMelhorD3: 0, d3MelhorB: 0, exB: null };
+  const aus = (adj, n) => { const o = []; for (let b = 1; b < n; b++) for (let a = 0; a < b; a++) if (!(adj[a] >> b & 1)) o.push(`${a + 1}-${b + 1}`); return o.join(','); };
   const analisar = (adj, n) => {
-    const { Q: L, A } = grafo4(adj, n); if (!L.length) return; const om = omegaArr(adj.map(BigInt), n); if (om < 4) throw new Error('D4');
+    const { Q: L, A, B } = grafo4(adj, n); if (!L.length) return; const om = omegaArr(adj.map(BigInt), n); if (om < 4) throw new Error('D4');
     R.tot++;
     passos = 0; const tg = teto(k => nucleoGrau(L, A, k), n); R.pG += passos; R.pGm = Math.max(R.pGm, passos);
     passos = 0; const td = teto(k => nucleoD3(L, k), n); R.pD += passos; R.pDm = Math.max(R.pDm, passos);
-    if (tg < om || td < om) throw new Error(`teto abaixo de ω: grau=${tg} D3=${td} ω=${om}`);
-    if (tg === om) R.g++; if (td === om) R.d++; if (tg === td) R.gd++;
-    R.excG.set(tg - om, (R.excG.get(tg - om) || 0) + 1); R.excD.set(td - om, (R.excD.get(td - om) || 0) + 1);
-    if (tg > om && !R.ex) { const aus = []; for (let b = 1; b < n; b++) for (let a = 0; a < b; a++) if (!(adj[a] >> b & 1)) aus.push(`${a + 1}-${b + 1}`); R.ex = `n=${n} ω=${om} grau=${tg} D3=${td} ausentes=[${aus}]`; }
+    passos = 0; const tb = teto(k => nucleoGrau(L, A, k, B), n); R.pB += passos; R.pBm = Math.max(R.pBm, passos);
+    if (tg < om || td < om || tb < om) throw new Error(`teto abaixo de ω: grau=${tg} grau+aresta=${tb} D3=${td} ω=${om}`);
+    if (tg === om) R.g++; if (td === om) R.d++; if (tg === td) R.gd++; if (tb === om) R.b++;
+    if (tb < td) { R.bMelhorD3++; if (!R.exB) R.exB = `n=${n} ω=${om} grau+aresta=${tb} D3=${td} ausentes=[${aus(adj, n)}]`; }
+    if (td < tb) R.d3MelhorB++;
+    R.excG.set(tg - om, (R.excG.get(tg - om) || 0) + 1); R.excD.set(td - om, (R.excD.get(td - om) || 0) + 1); R.excB.set(tb - om, (R.excB.get(tb - om) || 0) + 1);
+    if (tg > om && !R.ex) R.ex = `n=${n} ω=${om} grau=${tg} D3=${td} ausentes=[${aus(adj, n)}]`;
   };
   const t0 = Date.now(); let n;
   if (modo === 'testemunhas') { // os grafos que enganaram o núcleo D3 (nucleo-j.js testemunhas)
     for (const [N, aus] of [[10, '1-2,2-3,3-4,1-5,2-5,2-6,3-6,4-7,4-8,8-9,4-10,7-10'],
       [12, '1-2,2-4,2-5,2-7,5-7,2-8,3-8,4-9,2-10,6-10,1-11,3-11,4-11,5-11,6-11,10-11,1-12'],
       [14, '2-3,3-4,3-5,1-7,3-7,4-7,5-7,2-8,7-8,3-9,4-9,1-10,5-11,7-11,6-12,7-12,1-13,2-13,3-13,4-13,6-13,8-13,9-13,1-14,3-14,5-14,8-14,9-14,10-14,12-14']]) {
-      const adj = adjDeAus(N, aus), { Q: L, A } = grafo4(adj, N);
-      console.log(`TESTEMUNHA n=${N} | ω=${omegaArr(adj.map(BigInt), N)} | nucleo grau=${teto(k => nucleoGrau(L, A, k), N)} | nucleo D3=${teto(k => nucleoD3(L, k), N)}`);
+      const adj = adjDeAus(N, aus), { Q: L, A, B } = grafo4(adj, N);
+      console.log(`TESTEMUNHA n=${N} | ω=${omegaArr(adj.map(BigInt), N)} | nucleo grau=${teto(k => nucleoGrau(L, A, k), N)} | grau+aresta=${teto(k => nucleoGrau(L, A, k, B), N)} | nucleo D3=${teto(k => nucleoD3(L, k), N)}`);
     }
     process.exit(0);
   }
   if (a1 === 'emparelhamento') { // nucleo emparelhamento NMAX: K_n sem m arestas que não se tocam (1-2, 3-4, ...)
-    console.log('n | m | ω | nucleo grau | nucleo D3 | excesso D3');
+    console.log('n | m | ω | nucleo grau | grau+aresta | nucleo D3 | excesso D3 | excesso grau+aresta');
     for (let N = 6; N <= +a2; N++) for (let m = 1; 2 * m <= N; m++) {
       const aus = []; for (let i = 0; i < m; i++) aus.push(`${2 * i + 1}-${2 * i + 2}`);
-      const adj = adjDeAus(N, aus.join(',')), { Q: L, A } = grafo4(adj, N), om = omegaArr(adj.map(BigInt), N);
-      const tg = teto(k => nucleoGrau(L, A, k), N), td = teto(k => nucleoD3(L, k), N);
-      console.log(`${N} | ${m} | ${om} | ${tg} | ${td} | ${td - om}`);
+      const adj = adjDeAus(N, aus.join(',')), { Q: L, A, B } = grafo4(adj, N), om = omegaArr(adj.map(BigInt), N);
+      const tg = teto(k => nucleoGrau(L, A, k), N), tb = teto(k => nucleoGrau(L, A, k, B), N), td = teto(k => nucleoD3(L, k), N);
+      console.log(`${N} | ${m} | ${om} | ${tg} | ${tb} | ${td} | ${td - om} | ${tb - om}`);
     }
     process.exit(0);
   }
@@ -131,8 +162,10 @@ if (modo === 'exemplo') {
   for (let i = 0; i < Q; i++) { const q = 0.3 + 0.68 * r(), adj = new Array(n).fill(0); for (let b = 1; b < n; b++) for (let a = 0; a < b; a++) if (r() < q) { adj[a] |= 1 << b; adj[b] |= 1 << a; } analisar(adj, n); }
   const h = m => [...m].sort((a, b) => a[0] - b[0]).map(([d, c]) => `+${d}:${c}`).join(' ');
   console.log(`NUCLEO | n=${n} | grafos com 4-clique: ${R.tot} | ${((Date.now() - t0) / 1000).toFixed(1)} s`);
-  console.log(`  teto = ω: grau em G4 ${R.g} | D3 ${R.d} | os dois iguais entre si: ${R.gd}`);
-  console.log(`  excesso grau: ${h(R.excG)} | excesso D3: ${h(R.excD)}`);
-  console.log(`  passos medio/MAXIMO: grau ${(R.pG / R.tot).toFixed(0)}/${R.pGm} | D3 ${(R.pD / R.tot).toFixed(0)}/${R.pDm}`);
+  console.log(`  teto = ω: grau em G4 ${R.g} | grau+aresta ${R.b} | D3 ${R.d} | grau e D3 iguais entre si: ${R.gd}`);
+  console.log(`  grau+aresta melhor que D3: ${R.bMelhorD3} | D3 melhor que grau+aresta: ${R.d3MelhorB}`);
+  console.log(`  excesso grau: ${h(R.excG)} | excesso grau+aresta: ${h(R.excB)} | excesso D3: ${h(R.excD)}`);
+  console.log(`  passos medio/MAXIMO: grau ${(R.pG / R.tot).toFixed(0)}/${R.pGm} | grau+aresta ${(R.pB / R.tot).toFixed(0)}/${R.pBm} | D3 ${(R.pD / R.tot).toFixed(0)}/${R.pDm}`);
   if (R.ex) console.log(`  ex de excesso no grau: ${R.ex}`);
+  if (R.exB) console.log(`  ex de grau+aresta melhor que D3: ${R.exB}`);
 }

@@ -416,3 +416,47 @@ saída; não fiz a conta deles.]
 **Leitura:** o núcleo só olha contagens perto de cada 4-clique. Neste grafo, toda vizinhança pequena parece um
 pedaço de um clique de tamanho n − 3. O defeito só aparece olhando os m pares ao mesmo tempo. [juizo: o corte por
 cores do BK pinta cada par com uma cor e daria n − m aqui; não medido nesta rodada.]
+
+### Ligação por aresta no núcleo, e de-para dos cliques (2026-11-04)
+
+**Pedido do Guilherme:** pôr a ligação "4-clique: aresta" nos testes, e mostrar como cada clique de um grafo de 7 ou
+8 vértices aparece na tabela de G4. Script: `experimentos/grafo-4-cliques.js`.
+
+**Núcleo grau+aresta** [dedução]: dentro de um k-clique, cada 4-clique divide só 2 vértices com exatamente
+6·C(k−4,2) outros. O núcleo agora tira também quem tem menos que isso de vizinhos-por-aresta vivos.
+
+```
+TESTEMUNHA n=10 | ω=4 | nucleo grau=5 | grau+aresta=5 | nucleo D3=5
+TESTEMUNHA n=12 | ω=5 | nucleo grau=7 | grau+aresta=7 | nucleo D3=7
+TESTEMUNHA n=14 | ω=5 | nucleo grau=7 | grau+aresta=7 | nucleo D3=7
+NUCLEO | n=10 | grafos com 4-clique: 830
+  teto = ω: grau em G4 826 | grau+aresta 826 | D3 828
+  grau+aresta melhor que D3: 0 | D3 melhor que grau+aresta: 2
+  passos medio/MAXIMO: grau 1893/7428 | grau+aresta 6455/28668 | D3 410/1240
+NUCLEO | n=12 | grafos com 4-clique: 259
+  teto = ω: grau em G4 258 | grau+aresta 258 | D3 258
+```
+
+E em `nucleo emparelhamento 14`, a coluna grau+aresta repete o núcleo grau em todas as linhas (excesso m − 3).
+**Leitura:** a ligação por aresta não acertou nenhum grafo a mais, e custou mais passos (28668 contra 7428 no
+máximo em n = 10).
+
+**De-para** (`node experimentos/grafo-4-cliques.js depara N AUSENTES`). Cada clique de G vira um bloco de linhas
+de G4. Os números abaixo foram conferidos contando dentro da tabela.
+
+```
+G: 7 vértices, ausentes [nenhuma] | G4: 35 linhas, 210 ligações por triângulo, 315 por aresta
+tamanho k | k-cliques em G | linhas por bloco C(k,4) | lig. triângulo por linha 4(k−4) | lig. aresta por linha 6·C(k−4,2)
+4 | 35 | 1 | 0 | 0
+5 | 21 | 5 | 4 | 0
+6 | 7 | 15 | 8 | 6
+7 | 1 | 35 | 12 | 18
+
+G: 8 vértices, ausentes [1-2,3-4,5-6] | G4: 28 linhas, 116 ligações por triângulo, 174 por aresta
+{1,3,5,7,8} | 5 | 5 | sim | 4-4 (esperado 4) | 0-0 (esperado 0) | 1357 1358 1378 1578 3578
+{2,3,5,7,8} | 5 | 5 | sim | 4-4 (esperado 4) | 0-0 (esperado 0) | 2357 2358 2378 2578 3578
+... (8 blocos de 5 linhas; saída inteira pelo comando)
+```
+
+No grafo de 8 vértices, os 8 blocos somam 40 linhas, mas G4 só tem 28: blocos vizinhos dividem linhas (1378 está
+em {1,3,5,7,8} e em {1,3,6,7,8}). É essa sobreposição que faz cada pedaço parecer parte de um clique maior.

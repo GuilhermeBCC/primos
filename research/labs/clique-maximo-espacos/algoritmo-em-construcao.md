@@ -363,3 +363,6 @@ Os dois nunca ficam abaixo de ω, e o script confere isso: não falhou.
 ## Histórico
 
 `algoritmo-em-construcao.log.md`.
+
+**Visualização da lógica dos pulos:** `experimentos/fita-ligacoes.html`, publicada em
+`https://claude.ai/artifact/JttjvYEXDi9Sujf3vBcCJ4`.

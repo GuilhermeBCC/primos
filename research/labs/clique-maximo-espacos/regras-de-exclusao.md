@@ -4,7 +4,7 @@ tipo_documento: estudo.relatorio
 estado_documental: rascunho
 autoria: Guilherme Farias Lima
 criado_em: 2026-11-01
-atualizado_em: 2026-11-02
+atualizado_em: 2026-11-04
 tipo_enunciado: resultado_computacional
 estado_epistemico: em_teste
 rigor: R1
@@ -25,12 +25,15 @@ Uma regra de exclusão é uma lição medida neste lab, não um teorema. Ela pod
 
 ## Critério de sucesso
 
-Definido pelo Guilherme em 2026-11-02:
+Definido pelo Guilherme em 2026-11-02 e 2026-11-04:
 
 - **Elegante e geral.** A mesma regra para todo grafo. Nada de gambiarra para uma família, nem de escolher o
   método conforme a densidade.
 - **Menos passos no pior caso.** O placar é o número de passos (nós, perguntas, objetos construídos) no PIOR grafo
   de cada tamanho n, e não a média nem uma família escolhida.
+- **Toda aresta conta, presente ou ausente** (Guilherme, 2026-11-04). O algoritmo passa por **todos** os pares
+  de vértices e registra a informação de cada um: a aresta está lá ou falta. Ele não pode olhar só para as arestas
+  presentes, nem só para as ausentes. As duas metades são a mesma informação, e o método usa as duas.
 - **Tempo de relógio é só pista.** A máquina tem preferências (algumas operações rodam mais rápido); tempo entra
   como nota, nunca como prova.
 

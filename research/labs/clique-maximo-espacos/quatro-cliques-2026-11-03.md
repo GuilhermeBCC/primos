@@ -384,3 +384,35 @@ O que a saída mostra:
    dizem 7. [hipotese: K_n menos um emparelhamento é uma família que engana os dois núcleos; não testado.]
 
 Conclusão: em G4, o grau é a mesma informação de D3, só que somada, e por isso mais fraca. Não é exato.
+
+### Família K_n menos emparelhamento (2026-11-04)
+
+**Pedido do Guilherme:** testar a família que enganou os dois núcleos: K_n sem m arestas que não se tocam
+(1-2, 3-4, ...). Comando: `node experimentos/grafo-4-cliques.js nucleo emparelhamento 16` (3,0 s). Trecho:
+
+```
+n | m | ω | nucleo grau | nucleo D3 | excesso D3
+10 | 3 | 7 | 7 | 7 | 0
+10 | 4 | 6 | 7 | 7 | 1
+10 | 5 | 5 | 7 | 7 | 2
+14 | 7 | 7 | 11 | 11 | 4
+16 | 3 | 13 | 13 | 13 | 0
+16 | 4 | 12 | 13 | 13 | 1
+16 | 8 | 8 | 13 | 13 | 5
+```
+
+O que a saída mostra (todas as linhas de n = 6 a 16):
+
+1. **ω = n − m** em todas as linhas (BK conferiu).
+2. **Os dois núcleos dão sempre o mesmo teto:** n − 3 quando m ≥ 3, e o ω certo quando m ≤ 3 (piso 4 do script em
+   n = 6, m = 3).
+3. **O erro cresce sem parar:** excesso = m − 3. Em n = 2m (emparelhamento perfeito), ω = m e o núcleo diz 2m − 3.
+
+**Por que n − 3** [dedução]: um triângulo com os 3 vértices em pares diferentes pode crescer para qualquer vértice
+que não é ele nem parceiro dele: n − 6 jeitos, e nenhum triângulo tem menos. O núcleo pede pelo menos k − 3. Então,
+para todo k ≤ n − 3, nenhum triângulo cai, e o núcleo não tira nada. [juizo: vértice e aresta também passam, pela
+saída; não fiz a conta deles.]
+
+**Leitura:** o núcleo só olha contagens perto de cada 4-clique. Neste grafo, toda vizinhança pequena parece um
+pedaço de um clique de tamanho n − 3. O defeito só aparece olhando os m pares ao mesmo tempo. [juizo: o corte por
+cores do BK pinta cada par com uma cor e daria n − m aqui; não medido nesta rodada.]

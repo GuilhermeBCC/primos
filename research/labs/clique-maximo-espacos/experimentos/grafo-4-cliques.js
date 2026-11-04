@@ -117,6 +117,16 @@ if (modo === 'exemplo') {
     }
     process.exit(0);
   }
+  if (a1 === 'emparelhamento') { // nucleo emparelhamento NMAX: K_n sem m arestas que não se tocam (1-2, 3-4, ...)
+    console.log('n | m | ω | nucleo grau | nucleo D3 | excesso D3');
+    for (let N = 6; N <= +a2; N++) for (let m = 1; 2 * m <= N; m++) {
+      const aus = []; for (let i = 0; i < m; i++) aus.push(`${2 * i + 1}-${2 * i + 2}`);
+      const adj = adjDeAus(N, aus.join(',')), { Q: L, A } = grafo4(adj, N), om = omegaArr(adj.map(BigInt), N);
+      const tg = teto(k => nucleoGrau(L, A, k), N), td = teto(k => nucleoD3(L, k), N);
+      console.log(`${N} | ${m} | ${om} | ${tg} | ${td} | ${td - om}`);
+    }
+    process.exit(0);
+  }
   n = +a1; const Q = +a2, r = rng(9090 + n);
   for (let i = 0; i < Q; i++) { const q = 0.3 + 0.68 * r(), adj = new Array(n).fill(0); for (let b = 1; b < n; b++) for (let a = 0; a < b; a++) if (r() < q) { adj[a] |= 1 << b; adj[b] |= 1 << a; } analisar(adj, n); }
   const h = m => [...m].sort((a, b) => a[0] - b[0]).map(([d, c]) => `+${d}:${c}`).join(' ');

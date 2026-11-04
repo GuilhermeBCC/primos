@@ -198,3 +198,37 @@ Leitura:
    [[research/labs/clique-maximo-espacos/claims-certas-2026-11-03.md]] vista por dentro. A pergunta
    que fica aberta e mensurável: **quão rápido o erro cai quando j sobe**, e se basta um j pequeno
    para grafos de um tamanho dado.
+
+## Peças de 4 a 8 (acréscimo de 2026-11-03)
+
+Pedido do Guilherme: continuar subindo o tamanho da peça. Script: `node nucleo-j.js denso N Q 8`
+(Q = 4000, 4000, 2000 e 1000 para N = 14, 16, 18 e 20; em `experimentos/`). Só entram grafos densos
+sorteados com ω ≥ 8, para que as peças de 4 a 8 existam em todos.
+
+Acerto (teto = ω) e maior erro, das linhas `nucleoJ:`:
+
+| n (grafos com ω ≥ 8) | peça 4 | peça 5 | peça 6 | peça 7 | peça 8 |
+|---|---|---|---|---|---|
+| 14 (802) | 95.76% / 2 | 99.75% / 1 | 100.00% / 0 | 100.00% / 0 | 100.00% / 0 |
+| 16 (973) | 91.68% / 3 | 99.08% / 2 | 99.90% / 1 | 100.00% / 0 | 100.00% / 0 |
+| 18 (562) | 87.01% / 4 | 98.58% / 3 | 99.82% / 2 | 99.82% / 1 | 100.00% / 0 |
+| 20 (296) | 85.47% / 2 | 98.31% / 1 | 100.00% / 0 | 100.00% / 0 | 100.00% / 0 |
+
+Passos MÁXIMO, n = 20: `1258727` (peça 4), `5710631` (5), `18827635` (6), `55876679` (7),
+`145448139` (8).
+
+Leitura:
+
+1. **O erro cai depressa com a peça.** Em todo n medido, a fração que erra cai várias vezes a cada
+   degrau, e o maior erro cai de 1 em 1 (em n = 18: 4, 3, 2, 1, 0).
+2. **A peça que basta parece crescer com o grafo** [hipotese: amostras pequenas]. Primeira peça sem
+   erro na amostra: 6 em n = 14, 7 em n = 16, 8 em n = 18. Em n = 20 foi 6, mas a amostra tem só 296
+   grafos.
+3. **Cuidado com a leitura dos 100%.** Aqui ω ≥ 8, então a peça 8 tem o tamanho de ω ou quase. Quando a
+   peça chega perto do clique inteiro, o núcleo fica perto de uma busca direta. A rodada anterior
+   (ω ≥ 6) teve a peça 6 errando. Então a peça que basta pode estar acompanhando **ω**, e não só n.
+   Separar as duas coisas pede rodar com ω fixo e n crescendo [hipotese, não medido].
+4. **O preço sobe a cada degrau.** Em n = 20, de 1258727 passos (peça 4) para 145448139 (peça 8).
+5. **Juntando com a claim L4 [juizo]:** se a peça que basta crescer com ω, o custo n^j deixa de ser
+   polinomial no pior caso. O que estes números mostram de novo é a **velocidade** com que o erro
+   some: poucos degraus acima de 4 já zeram as amostras.

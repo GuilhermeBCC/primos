@@ -13,7 +13,8 @@
 // Sem nenhum j-clique: ω < j, e o teto é j - 1.
 // Custo: listar j-cliques (até C(n,j)) + descascar (2^j - 2 subconjuntos por j-clique, por rodada): polinomial em n
 // para j fixo.
-// Uso: node nucleo-j.js testemunhas | node nucleo-j.js denso N Q | node nucleo-j.js adversario N R J
+// Uso: node nucleo-j.js testemunhas | node nucleo-j.js denso N Q [JMAX] | node nucleo-j.js adversario N R J
+// (denso sem JMAX = 6 repete a rodada de 4..6; com JMAX usa só grafos com ω >= JMAX)
 'use strict';
 const [modo, a1, a2, a3] = process.argv.slice(2);
 let passos = 0, n = 0;
@@ -63,15 +64,17 @@ if (modo === 'testemunhas') { // os grafos que a busca adversária de quatro-cli
     [12, '1-2,2-4,2-5,2-7,5-7,2-8,3-8,4-9,2-10,6-10,1-11,3-11,4-11,5-11,6-11,10-11,1-12'],
     [14, '2-3,3-4,3-5,1-7,3-7,4-7,5-7,2-8,7-8,3-9,4-9,1-10,5-11,7-11,6-12,7-12,1-13,2-13,3-13,4-13,6-13,8-13,9-13,1-14,3-14,5-14,8-14,9-14,10-14,12-14']];
   for (const [N, aus] of T) { n = N; const adj = adjDeAus(N, aus), om = omega(adj); console.log(`TESTEMUNHA n=${N} | ω=${om} | ` + [4, 5, 6].map(j => `nucleo${j}=${tetoJ(adj, j)}`).join(' | ')); }
-} else if (modo === 'denso') {
-  n = +a1; const Q = +a2, r = rng(8080 + n), R = { 4: [0, 0, 0], 5: [0, 0, 0], 6: [0, 0, 0] }, exc = { 4: 0, 5: 0, 6: 0 }; let tot = 0;
+} else if (modo === 'denso') { // denso N Q [JMAX]: só grafos com ω >= JMAX, núcleos de 4 até JMAX
+  n = +a1; const Q = +a2, JMAX = +(a3 || 6), JS = []; for (let j = 4; j <= JMAX; j++) JS.push(j);
+  const r = rng(8080 + n + (JMAX === 6 ? 0 : 1000 * JMAX)), R = {}, exc = {}, hist = {}; for (const j of JS) { R[j] = [0, 0, 0]; exc[j] = 0; hist[j] = new Map(); }
+  let tot = 0;
   for (let i = 0; i < Q; i++) {
     const q = 0.05 + 0.93 * r(), adj = adjDe(() => r() < q), om = omega(adj);
-    if (om < 6) continue; tot++;
-    for (const j of [4, 5, 6]) { passos = 0; const t = tetoJ(adj, j); if (t < om) throw new Error('teto abaixo'); if (t === om) R[j][0]++; exc[j] = Math.max(exc[j], t - om); R[j][1] += passos; R[j][2] = Math.max(R[j][2], passos); }
+    if (om < JMAX) continue; tot++;
+    for (const j of JS) { passos = 0; const t = tetoJ(adj, j); if (t < om) throw new Error('teto abaixo'); if (t === om) R[j][0]++; exc[j] = Math.max(exc[j], t - om); hist[j].set(t - om, (hist[j].get(t - om) || 0) + 1); R[j][1] += passos; R[j][2] = Math.max(R[j][2], passos); }
   }
-  console.log(`DENSO | n=${n} | grafos com ω>=6: ${tot} (de ${Q} sorteados) | ${((Date.now() - t0) / 1000).toFixed(1)} s`);
-  for (const j of [4, 5, 6]) console.log(`  nucleo${j}: teto = ω em ${(100 * R[j][0] / tot).toFixed(2)}% (${R[j][0]}) | maior excesso ${exc[j]} | passos medio/MAXIMO ${(R[j][1] / tot).toFixed(0)}/${R[j][2]}`);
+  console.log(`DENSO | n=${n} | grafos com ω>=${JMAX}: ${tot} (de ${Q} sorteados) | ${((Date.now() - t0) / 1000).toFixed(1)} s`);
+  for (const j of JS) console.log(`  nucleo${j}: teto = ω em ${(100 * R[j][0] / tot).toFixed(2)}% (${R[j][0]}) | maior excesso ${exc[j]} | excesso: ${[...hist[j]].sort((a, b) => a[0] - b[0]).map(([d, c]) => `+${d}:${c}`).join(' ')} | passos medio/MAXIMO ${(R[j][1] / tot).toFixed(0)}/${R[j][2]}`);
 } else if (modo === 'adversario') { // subida: troca arestas para aumentar tetoJ - ω
   n = +a1; const REIN = +a2, J = +a3, r = rng(1212 + n * 10 + J); let melhor = { d: 0 };
   for (let k = 0; k < REIN; k++) {

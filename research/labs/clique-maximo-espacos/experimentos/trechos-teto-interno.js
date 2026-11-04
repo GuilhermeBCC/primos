@@ -109,3 +109,18 @@ if (modo === 'juncao') {
     console.log(`${nome} | ${n} | ${K.map(k => mx(x => x[k] - x.om)).join(' / ')} | ${K.map(k => A.filter(x => x[k] === x.om).length + '/' + Q).join(' / ')} | ${mx(x => x.BK)} / ${K.map(k => mx(x => x['p' + k])).join(' / ')}`);
   }
 }
+// ---- modo outros (2026-11-04): junções de cópias de peças que PECAS (só C5) não conhece ----
+// C̄7 (complemento do ciclo de 7: ω = 3, precisa de 4 cores), C7 (ω = 2, 3 cores) e Grötzsch (11 vértices, sem
+// triângulo, ω = 2, 4 cores). Junção = todas as cópias ligadas entre si.
+function juncao(base, nb, t) { const n = nb * t, adj = new Array(n).fill(0); for (let u = 0; u < n; u++) for (let v = 0; v < n; v++) if (u !== v && (Math.floor(u / nb) !== Math.floor(v / nb) || base[u % nb] >> (v % nb) & 1)) adj[u] |= 1 << v; return adj; }
+function ciclo(k) { const a = new Array(k).fill(0); for (let i = 0; i < k; i++) { const j = (i + 1) % k; a[i] |= 1 << j; a[j] |= 1 << i; } return a; }
+const comp = (a, k) => a.map((m, i) => ((1 << k) - 1) & ~m & ~(1 << i));
+function grotzsch() { const E = [[0,1],[1,2],[2,3],[3,4],[4,0],[0,6],[1,5],[1,7],[2,6],[2,8],[3,7],[3,9],[4,8],[4,5],[0,9],[5,10],[6,10],[7,10],[8,10],[9,10]]; const a = new Array(11).fill(0); for (const [u, v] of E) { a[u] |= 1 << v; a[v] |= 1 << u; } return a; }
+if (modo === 'outros') {
+  console.log(`grafo | n | ω | cores em G | TRECHO com ${K.filter(k => k !== 'NIVEL2').join(' / ')} | passos BK / ${K.filter(k => k !== 'NIVEL2').join(' / ')}`);
+  delete INT.NIVEL2; K.splice(K.indexOf('NIVEL2'), 1);
+  for (const [nome, base, nb, ts] of [['C̄7', comp(ciclo(7), 7), 7, [2, 3, 4]], ['C7', ciclo(7), 7, [2, 3, 4]], ['Grötzsch', grotzsch(), 11, [2]]]) for (const t of ts) {
+    const x = medir(juncao(base, nb, t), nb * t);
+    console.log(`junção de ${t} ${nome} | ${nb * t} | ${x.om} | ${x.cores} | ${K.map(k => x[k]).join(' / ')} | ${x.BK} / ${K.map(k => x['p' + k]).join(' / ')}`);
+  }
+}

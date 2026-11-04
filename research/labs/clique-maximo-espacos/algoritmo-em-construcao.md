@@ -301,9 +301,57 @@ apoio de muitos trechos juntos pode ser mais justo que o teto de um trecho sozin
 sorteados e menos que a metade das cores nas junções de C5. Mas não é exato, e o erro na família
 montada cresce. Logo não fecha a parte 2.
 
+## Teto melhor dentro do trecho (acréscimo de 2026-11-04)
+
+**Pedido do Guilherme:** "pode seguir", isto é, fazer o passo 0 abaixo. O script
+`experimentos/trechos-teto-interno.js` troca o teto de dentro de cada trecho por:
+- **PECAS:** versão simples da regra das peças (`claims-certas` §14). Acha um C5 induzido e o aceita
+  se `2 + cores(resto)` baixa a conta. Um clique usa no máximo 2 vértices de um C5 induzido.
+  Limite de 60 tentativas, o mesmo de `peca-barata.js`.
+- **NIVEL2:** o próprio TRECHO, aplicado ao grafo do trecho.
+
+Os dois nunca ficam abaixo de ω, e o script confere isso: não falhou.
+
+**Junções de C5** (`node experimentos/trechos-teto-interno.js juncao`):
+
+| grafo | n | ω | TRECHO com CORES / PECAS / NIVEL2 | passos BK / CORES / PECAS / NIVEL2 |
+|---|--:|--:|---|---|
+| junção de 4 C5 | 20 | 8 | 9 / **8** / **8** | 4674 / 125161 / 170715 / 3338870 |
+| junção de 5 C5 | 25 | 10 | 12 / **10** / **10** | 23539 / 385071 / 661335 / 80013890 |
+| junção de 6 C5 | 30 | 12 | 15 / **12** / **12** | 117904 / 924391 / 1908315 / 749379393 |
+| junção de 6 C5 sem 6 arestas | 30 | 12 | 14 / **12** / **12** | 49971 / 1476380 / 2651820 / 1030796023 |
+
+- PECAS e NIVEL2 consertam as junções de C5.
+- PECAS custa até cerca de 2× o TRECHO com cores. NIVEL2 cresce rápido demais: 749379393 passos em
+  n = 30.
+
+**Sorteados** (`node experimentos/trechos-teto-interno.js sorteados 21`, n = 12..24, q = 0.5, 0.75,
+0.9): os três acertaram ω nos 252 grafos (12 linhas × 21). O pior caso de PECAS em G(24,0.9) foi
+809290 passos, contra 1746 do BK.
+
+**Peças que PECAS não conhece** (`node experimentos/trechos-teto-interno.js outros`):
+
+| grafo | n | ω | TRECHO com CORES / PECAS |
+|---|--:|--:|---|
+| junção de 3 C̄7 | 21 | 9 | 9 / 9 |
+| junção de 4 C̄7 | 28 | 12 | 13 / **13** |
+| junção de 4 C7 | 28 | 8 | 9 / **9** |
+| junção de 2 Grötzsch | 22 | 4 | 4 / 4 |
+
+**Leitura [juizo].**
+- O TRECHO **herda a fraqueza do teto de dentro**. Cada peça nova conserta a família dela (C5), e
+  uma família com outra obstrução (C7, C̄7) volta a errar a partir de 4 cópias.
+- É a mesma corrida de `claims-certas` §8–§21: peça nova, família nova que escapa.
+- O que a conferência entre trechos dá de verdade: com o mesmo teto de dentro, ela erra menos que esse
+  teto aplicado no grafo inteiro. Mas ela não vira exata sozinha.
+- Lembra as hierarquias de "levantar e projetar" (Sherali–Adams, Lasserre), que juntam
+  conferências locais em níveis [relato: de memória, NÃO LIDO]. Isso é precedência a ler antes de
+  seguir por esse caminho.
+
 ## Próximos passos possíveis
 
-0. **Trocar as cores dentro de cada trecho por um teto que conhece ciclos ímpares** (a regra das peças
+0. ~~**Trocar as cores dentro de cada trecho**~~ feito (seção acima): PECAS conserta C5 e cai em
+   C7/C̄7. Texto original do passo: **trocar as cores dentro de cada trecho por um teto que conhece ciclos ímpares** (a regra das peças
    de `claims-certas` §8–§14), ou por TRECHO de novo, dentro do trecho (nível 2). Medir se a junção de
    C5 fecha e quanto o custo sobe.
 

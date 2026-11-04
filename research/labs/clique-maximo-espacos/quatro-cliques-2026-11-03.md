@@ -266,3 +266,40 @@ Duas ligações, contadas como pares:
 Cada 4-clique liga-se a 4·(n−4) outros por triângulo e a 6·C(n−4,2) por aresta (dedução: escolher o
 que fica e o que entra). Em grafo que não é completo, os números são menores: só contam os 4-cliques
 que existem.
+
+## ω fixo e n crescendo (acréscimo de 2026-11-04)
+
+Pedido do Guilherme: separar se a peça que basta acompanha n ou ω. Script:
+`node nucleo-j.js omegafixo N Q W` (em `experimentos/`). Ele sorteia grafos e ajusta a densidade até
+o ω cair exatamente em W; só entram grafos com ω = W. Rodadas: W = 7 com N = 12, 15, 18, 21
+(Q = 1000) e 24, 27, 30 (Q = 400); W = 9 com N = 14, 18, 22, 26 (Q = 400).
+
+**ω = 7** (acerto da peça 4, peça 5; peças 6 e 7 ficaram em 100.00% em todos os n):
+
+| n | 12 | 15 | 18 | 21 | 24 | 27 | 30 |
+|---|--:|--:|--:|--:|--:|--:|--:|
+| peça 4 | 99.30% | 98.80% | 98.90% | 99.70% | 99.25% | 99.75% | 99.50% |
+| peça 5 | 100.00% | 100.00% | 100.00% | 100.00% | 100.00% | 100.00% | 100.00% |
+
+**ω = 9** (peças 6 a 9 ficaram em 100.00% em todos os n):
+
+| n | 14 | 18 | 22 | 26 |
+|---|--:|--:|--:|--:|
+| peça 4 | 97.75% | 93.00% | 93.25% | 93.25% |
+| peça 5 | 100.00% | 100.00% | 99.50% | 100.00% |
+
+Leitura:
+
+1. **Com ω fixo, o erro não sobe com n.** Para ω = 7, a peça 4 erra perto de 1% de 12 a 30 vértices,
+   sem tendência, e a peça 5 não errou em nenhum. O maior erro ficou em 1 o tempo todo.
+2. **Com ω maior, a peça erra mais.** A peça 4 vai de cerca de 1% de erro (ω = 7) para cerca de 7%
+   (ω = 9, n ≥ 18), e a peça 5 passa a errar em n = 22.
+3. **Então a peça que basta acompanha ω, não n** [hipotese: amostras de 400 a 1000 grafos, só ω = 7 e
+   9, e só sorteio; sem busca adversária nesta rodada]. Isso explica a rodada anterior: lá ω variava
+   de 8 para cima, e por isso a peça necessária parecia subir com n.
+4. **O que isso significa para a ideia do Guilherme [juizo].** Se a peça precisa crescer com ω, então
+   para ω limitado por uma constante a escada é polinomial. Isso já se sabe por outro caminho: com ω
+   fixo, procurar o clique custa no máximo cerca de n^ω [relato: busca por força bruta, de memória].
+   O que estes números acrescentam é que a peça necessária ficou **bem abaixo** de ω: peça 5 para
+   ω = 7, peça 6 para ω = 9. Medir essa folga (ω − peça necessária) com ω maior é o próximo passo
+   natural.

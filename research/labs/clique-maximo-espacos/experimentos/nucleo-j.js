@@ -75,6 +75,18 @@ if (modo === 'testemunhas') { // os grafos que a busca adversária de quatro-cli
   }
   console.log(`DENSO | n=${n} | grafos com ω>=${JMAX}: ${tot} (de ${Q} sorteados) | ${((Date.now() - t0) / 1000).toFixed(1)} s`);
   for (const j of JS) console.log(`  nucleo${j}: teto = ω em ${(100 * R[j][0] / tot).toFixed(2)}% (${R[j][0]}) | maior excesso ${exc[j]} | excesso: ${[...hist[j]].sort((a, b) => a[0] - b[0]).map(([d, c]) => `+${d}:${c}`).join(' ')} | passos medio/MAXIMO ${(R[j][1] / tot).toFixed(0)}/${R[j][2]}`);
+} else if (modo === 'omegafixo') { // omegafixo N Q W: Q grafos com ω exatamente W; núcleos de 4 até W
+  n = +a1; const Q = +a2, W = +a3, JS = []; for (let j = 4; j <= W; j++) JS.push(j);
+  const r = rng(3030 + 100 * n + W), R = {}, exc = {}; for (const j of JS) { R[j] = [0, 0]; exc[j] = 0; }
+  let q = 0.5, tot = 0, tent = 0;
+  while (tot < Q && tent < 200 * Q) {
+    tent++; const adj = adjDe(() => r() < q), om = omega(adj);
+    if (om !== W) { q = Math.min(0.98, Math.max(0.05, q + (om < W ? 0.01 : -0.01))); continue; } // densidade se ajusta para ω cair em W
+    tot++;
+    for (const j of JS) { passos = 0; const t = tetoJ(adj, j); if (t < om) throw new Error('teto abaixo'); if (t === om) R[j][0]++; exc[j] = Math.max(exc[j], t - om); R[j][1] = Math.max(R[j][1], passos); }
+  }
+  console.log(`OMEGA FIXO | ω=${W} | n=${n} | grafos=${tot} (densidade final ${q.toFixed(2)}) | ${((Date.now() - t0) / 1000).toFixed(1)} s`);
+  console.log('  ' + JS.map(j => `nucleo${j}: ${(100 * R[j][0] / tot).toFixed(2)}% erro max ${exc[j]} passos MAX ${R[j][1]}`).join(' | '));
 } else if (modo === 'adversario') { // subida: troca arestas para aumentar tetoJ - ω
   n = +a1; const REIN = +a2, J = +a3, r = rng(1212 + n * 10 + J); let melhor = { d: 0 };
   for (let k = 0; k < REIN; k++) {

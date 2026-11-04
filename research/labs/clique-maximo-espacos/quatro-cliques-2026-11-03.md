@@ -866,3 +866,22 @@ O que a saída mostra:
 
 [hipotese: o ganho de "clique pela metade" só aparece se a busca em H' crescer mais devagar que a de G quando n
 sobe; com n ≤ 16, ainda não dá para ver.]
+
+### Só a busca em H', com n maior (acréscimo de 2026-11-04)
+
+Fonte: `node experimentos/pares-paralelos.js busca 22 60 ordenado` (60 grafos densos sorteados por n; a busca é o
+total menos a montagem de H'):
+
+```
+n | DENSO: BK(G) MAX | busca H' MAX | razão busca/BK | montar H' MAX || EMPAR. m=n/4: BK | busca H' || m=n/2: BK | busca H'
+8 | 81 | 337 | 4.16 | 546 || 75 | 95 || 61 | 81
+12 | 170 | 2231 | 13.12 | 2619 || 157 | 265 || 127 | 225
+16 | 534 | 10973 | 20.55 | 8343 || 269 | 557 || 217 | 481
+20 | 733 | 46983 | 64.10 | 20179 || 411 | 1021 || 331 | 881
+22 | 1106 | 81041 | 73.27 | 29191 || 499 | 1363 || 397 | 1145
+```
+
+O que a saída mostra: **a hipótese caiu.** A busca em H' cresce **mais rápido** que o BK em G: a razão no pior caso
+sobe de 4.16 (n = 8) para 73.27 (n = 22). No emparelhamento a razão fica entre 1.3 e 2.9, sem cair.
+[juizo: o clique pela metade não compensa ter perto de n²/2 peças em vez de n; o corte por cores em H' é mais fraco,
+porque uma cor de H' junta arestas e não vértices.]

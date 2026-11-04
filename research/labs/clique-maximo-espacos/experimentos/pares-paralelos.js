@@ -19,7 +19,9 @@
 //   intervalos não se cruzam (b < c), e o vértice de peso 1 só se liga a arestas que ficam inteiras abaixo dele.
 //   Assim o k-clique v1<…<vk vira só o emparelhamento (v1v2)(v3v4)… mais vk se k é ímpar.
 // Passo = mesma unidade de representacoes-4-cliques.js (1 por nó + 1 por vértice olhado na cor/pivô).
-// Uso: node pares-paralelos.js contar | denso N Q [ordenado] | emparelhamento NMAX [ordenado]
+// Modo busca (pedido de 2026-11-04: "meço só a busca em H' para n maior"): com ordenado ligado, separa o passo de
+//   MONTAR H' do passo da BUSCA em H', e compara a busca com o BK em G, por n, no pior caso (denso) e no emparelhamento.
+// Uso: node pares-paralelos.js contar | denso N Q [ordenado] | emparelhamento NMAX [ordenado] | busca NMAX Q ordenado
 'use strict';
 const [modo, a1, a2] = process.argv.slice(2);
 let passos = 0;
@@ -82,5 +84,19 @@ if (modo === 'contar') {
     for (let i = 0; i < m; i++) { adj[2 * i] &= ~(1 << 2 * i + 1); adj[2 * i + 1] &= ~(1 << 2 * i); }
     const r = medir(adj, N);
     console.log(`${N} | ${m} | ${r.om} | ${r.pb} | ${r.nH} | ${r.pm} | ${r.ph}`);
+  }
+}
+if (modo === 'busca') {
+  if (!ORD) throw new Error('busca pede ordenado');
+  console.log("n | DENSO (Q grafos): BK(G) MAX | busca H' MAX | razão busca/BK | montar H' MAX || EMPARELHAMENTO m=n/4: BK(G) | busca H' || m=n/2: BK(G) | busca H'");
+  for (let n = 8; n <= +a1; n += 2) {
+    const Q = +a2, r = rng(777 + n); let mb = 0, ms = 0, mm = 0;
+    for (let i = 0; i < Q; i++) {
+      const q = 0.3 + 0.68 * r(), adj = new Array(n).fill(0);
+      for (let b = 1; b < n; b++) for (let a = 0; a < b; a++) if (r() < q) { adj[a] |= 1 << b; adj[b] |= 1 << a; }
+      const m = medir(adj, n); mb = Math.max(mb, m.pb); ms = Math.max(ms, m.ph - m.pm); mm = Math.max(mm, m.pm);
+    }
+    const emp = m => { const adj = new Array(n).fill((1 << n) - 1).map((x, i) => x & ~(1 << i)); for (let i = 0; i < m; i++) { adj[2 * i] &= ~(1 << 2 * i + 1); adj[2 * i + 1] &= ~(1 << 2 * i); } const x = medir(adj, n); return `${x.pb} | ${x.ph - x.pm}`; };
+    console.log(`${n} | ${mb} | ${ms} | ${(ms / mb).toFixed(2)} | ${mm} || ${emp(Math.floor(n / 4))} || ${emp(n / 2)}`);
   }
 }

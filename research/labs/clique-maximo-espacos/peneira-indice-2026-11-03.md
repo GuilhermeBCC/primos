@@ -106,3 +106,50 @@ Leitura:
 4. **O gargalo não é achar os índices, é visitar cada clique candidato.** Para o pior caso
    melhorar, a peneira teria de **não visitar** os trechos que não podem ganhar. Isso é poda, como
    em `experimentos/peneira-com-poda.js` [hipotese: não medido nesta ordem].
+
+## Apagar sem repetir (acréscimo de 2026-11-03)
+
+Ideia do Guilherme: a primeira aresta ausente apaga os "1 3 3 1" conjuntos que a contêm (n = 5). As
+seguintes só devem apagar o que ainda não caiu, tirando os vértices que já formam aresta ausente com
+as pontas: "1 2 1". Cada vértice entra uma vez nessa conta. Script: `node remocao-sem-repeticao.js`
+(em `experimentos/`).
+
+**Regra VERTICE (a pedida).** Para a aresta ausente {u,v}, W = vértices que **não** formam aresta
+ausente anterior com u nem com v. Apaga {u,v} ∪ T para todo T ⊆ W. Isso dá a linha de binômios de |W|.
+
+**Regra EXATA.** Igual, mas T também não pode conter uma aresta ausente anterior **inteira** dentro
+de W. Dedução: assim, cada não-clique cai uma vez só, pela primeira aresta ausente que contém.
+
+Passo a passo, 5 vértices sem {1,3} e {4,5} (o exemplo do lab):
+
+```
+  aresta ausente {1,3}: ... livres W = {2,4,5}
+    apaga, por tamanho do resto (0,1,2,…): 1 3 3 1  = 8 conjuntos
+  aresta ausente {4,5}: vertices tirados ...: nenhum | livres W = {1,2,3} | ausentes anteriores DENTRO de W: {1,3}
+ regra VERTICE:  1 3 3 1  -> apagados DE NOVO 2  ({1,3,4,5} e {1,2,3,4,5})
+ regra EXATA:    1 3 2 0  -> apagados DE NOVO 0, sobram 12 cliques
+```
+
+Com 5 vértices sem {1,3} e {1,4} (ponta comum), as duas regras dão `1 2 1` e não repetem nada.
+
+Sorteados (densidade sorteada, 50 grafos por n):
+
+```
+  n=8 | operacoes de apagar: VERTICE=11721 (de novo 1381) | EXATA=10340 (de novo 0) | EXATA apaga cada nao-clique uma vez: 50/50
+  n=10 | operacoes de apagar: VERTICE=56718 (de novo 10104) | EXATA=46614 (de novo 0) | EXATA apaga cada nao-clique uma vez: 50/50
+  n=12 | operacoes de apagar: VERTICE=255115 (de novo 62011) | EXATA=193104 (de novo 0) | EXATA apaga cada nao-clique uma vez: 50/50
+```
+
+Leitura:
+
+1. **A ideia do Guilherme está certa para arestas ausentes que tocam u ou v.** Nesse caso, tirar o
+   vértice basta, e cada vértice sai uma vez só, mesmo que forme várias ausentes.
+2. **Falta um caso: aresta ausente anterior com as duas pontas em W.** Ela não tira nenhum vértice,
+   mas proíbe o par. Por isso a linha não é mais um binômio: `1 3 2 0` em vez de `1 3 3 1`.
+3. **A linha da regra EXATA é uma contagem de cliques menor.** T não pode conter ausente anterior,
+   então T é um clique (incluindo o vazio) do grafo W, onde as arestas ausentes são as anteriores.
+   `1 3 2 0` são os cliques de {1,2,3} sem {1,3}: 1 vazio, 3 vértices, 2 arestas, 0 triângulos. O
+   problema chama a si mesmo, menor, a cada aresta ausente [dedução, conferida em 150/150 sorteados].
+4. **O que isso muda no custo:** zero repetição. Cada não-clique é tocado uma vez. O total ainda é o
+   número de não-cliques, que cresce como 2ⁿ. Repetição zero por outro caminho (construir em vez de
+   apagar) já estava em `experimentos/peneira-sem-repeticao.js` (2026-11-01).

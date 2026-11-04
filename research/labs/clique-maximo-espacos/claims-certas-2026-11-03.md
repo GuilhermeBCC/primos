@@ -664,10 +664,48 @@ usa **nós**:
   - o nível 2 fechou todo caso medido até aqui. A teoria (L4) diz que alguma família pede níveis cada vez maiores, e
     essa família ainda não apareceu.
 
+## 19. Corrida: os dois ao mesmo tempo (acréscimo de 2026-11-03)
+
+**Pedido do Guilherme.** Rodar a busca comum e o descascar juntos, e parar no primeiro que terminar.
+
+`node experimentos/corrida.js` faz o seguinte:
+- roda cada método num `worker_thread`, e o primeiro que devolve uma prova encerra o outro;
+- o descascar **não recebe ω**. Ele começa de um clique guloso, testa K_{m} com m = tamanho + 1, primeiro no nível 1 e
+  depois no nível 2, e desiste se sobrar algo;
+- os grafos são os da §16 (semente 7) e os da §17/§18 (semente 11).
+
+| grafo | n | vencedor | ω provado | ms até a prova | descascar: clique guloso, nível, ms |
+|---|---|---|---|---|---|
+| G(60, 0.7) semente 7 | 60 | busca comum | 13 | 28 | interrompido |
+| G(60, 0.7) o seguinte | 60 | busca comum | 12 | 27 | interrompido |
+| G(40, 0.5) | 40 | busca comum | 7 | 23 | interrompido |
+| junção de 3 C̄11 sem 5 arestas | 33 | busca comum | 15 | 28 | interrompido |
+| junção de 5 Grötzsch | 55 | busca comum | 10 | 390 | interrompido |
+| junção de 6 Grötzsch | 66 | busca comum | 12 | 8078 | interrompido |
+| junção de 7 Grötzsch | 77 | busca comum | 14 | 159894 | interrompido |
+| junção de 8 Grötzsch | 88 | **descascar** | 16 | **778069** | 16, 2, 778037 |
+
+**Leitura.**
+- **M41. A corrida acompanha o melhor dos dois em todas as famílias medidas:**
+  - onde a busca comum é rápida, ela venceu em cerca de 0,03 s;
+  - na junção de 8 Grötzsch, o descascar venceu em 13,0 min. A busca comum sozinha levou 3,22 h no relógio inflado
+    da §18, ou cerca de 72 min pela conta corrigida por nós. A corrida é 14,9× mais rápida pelo relógio e 5,6× pela
+    conta corrigida.
+- **M42. O preço de rodar os dois:**
+  - o descascar levou 1,28× mais tempo na corrida do que sozinho (778037 contra 610184 ms), porque divide a máquina;
+  - a busca comum na corrida ficou entre 0,97× e 1,20× do tempo sozinha (§17), nas três junções de Grötzsch onde
+    venceu;
+  - o custo de CPU é no máximo 2× o do vencedor.
+- **M43. O clique guloso achou ω** no único caso em que o descascar chegou ao fim (16 em n = 88). Nos outros, ele foi
+  interrompido antes de terminar, então não está medido se o guloso achou ω ali.
+- **O que isso diz `[juizo]`:**
+  - a corrida é uma regra geral: ela não escolhe método por família. Ela herda o pior caso do **melhor** dos dois em
+    cada grafo, não do pior;
+  - ela não muda a teoria (L4): continua existindo grafo onde os dois explodem. O ganho é que cada um cobre o ponto
+    fraco do outro nas famílias vistas até aqui.
+
 ## Próximo passo
 
-- Uma regra que roda os dois ao mesmo tempo (a busca comum e o descascar) e para no primeiro que terminar. No pior caso,
-  ela custa o dobro do melhor dos dois. Medir nas famílias da §15 à §18.
 - Procurar uma família que peça o nível 3: a fábrica da §15 com a nota "sobra do nível 2".
 - Um teto que olhe o grafo inteiro em vez de peças, como o theta (já medido como fraco nas junções de C5). Medir na
   vizinhança de G(60, 0.7), onde a folga é de 1 a 3.

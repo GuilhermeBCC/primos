@@ -804,10 +804,34 @@ soma (ou o máximo) dos pedaços e o `tFinal` do conjunto inteiro. Sem `MINIMO`,
   Ele custa mais tempo. A junção de 10 Grötzsch não se mexe com nenhuma das três versões, então lá o gargalo é outro:
   ou ω > 20, ou o nível 2 não basta.
 
+## 23. ω da junção perturbada de 10 Grötzsch (acréscimo de 2026-11-04)
+
+Pedido do Guilherme: descobrir ω do caso aberto da §22. Script: `experimentos/omega-dez-grotzsch.js`
+(`node experimentos/omega-dez-grotzsch.js "9,10"`, menos de um minuto). É um certificado em duas metades, sem busca:
+- **cima:** a regra das peças, ω ≤ Σ ω(P_i), tomando como peças as cópias. O script testa toda trinca dentro de cada
+  cópia e não acha triângulo, então cada cópia tem ω ≤ 2;
+- **baixo:** um clique achado pelo guloso, conferido par a par.
+
+| t | n | arestas tiradas entre cópias | trincas testadas | triângulos nas cópias | teto pelas peças | clique achado (por cópia) | resultado |
+|---|---|---|---|---|---|---|---|
+| 9 | 99 | 20 | 1485 | 0 | 18 | 18 (2 em cada) | ω = 18 provado |
+| 10 | 110 | 20 | 1650 | 0 | 20 | 20 (2 em cada) | **ω = 20 provado** |
+
+**Leitura.**
+- **M55. ω = 20 na junção perturbada de 10 Grötzsch.** O guloso não estava baixo. Então o descascar de nível 2 falha
+  de verdade ali, nas três versões do teto (§20, §21, §22): é uma família que **pede nível ≥ 3**.
+- **M56. Em t = 9 o certificado confere com a M52** (ω = 18), por um caminho independente.
+- **Ressalva:** as peças aqui vieram de **saber como o grafo foi montado** (as cópias). Isso é um certificado, não um
+  algoritmo geral: o algoritmo geral teria de **achar** peças sem triângulo sozinho.
+- **O que isso diz `[juizo]`:** o teto atual parte o grafo em peças de cor (independentes, peso 1), e o Grötzsch
+  precisa de 4 cores, então cada cópia custa 4 no teto em vez de 2. Uma regra geral que procure **peças sem
+  triângulo** (peso 2) fecharia esta família pelo teto do grafo inteiro `[hipotese]`. Achar a partição ótima em peças
+  sem triângulo é difícil no pior caso; um guloso é barato.
+
 ## Próximo passo
 
-- Descobrir ω da junção perturbada de 10 Grötzsch: rodar a busca comum em segundo plano, por horas, ou o nível 2 de
-  K_{22} (testar se ω ≤ 21), que diz se o guloso estava baixo.
+- Teto por peças sem triângulo, achadas por guloso (peso 2 cada), dentro do teto atual por mínimo. Medir na junção
+  perturbada de 10 Grötzsch e nos sorteados densos.
 - Testar se o nível 3 (trincas de vértices) fecha a junção pura de 6 Grötzsch, e a que custo.
 - Um teto que olhe o grafo inteiro em vez de peças, como o theta (já medido como fraco nas junções de C5). Medir na
   vizinhança de G(60, 0.7), onde a folga é de 1 a 3.

@@ -317,3 +317,37 @@ n | 4-cliques | por 4-clique: TRIANGULO | por 4-clique: ARESTA | total TRIANGULO
 ```
 
 Em n = 6: 15 4-cliques × 8 ligações ÷ 2 = 60 pares por triângulo, e 15 × 6 ÷ 2 = 45 por aresta.
+
+## 2026-11-04 — o grafo dos 4-cliques (G4)
+
+**Ideia do Guilherme:** montar um grafo novo, G4. Cada vértice de G4 é um 4-clique de G. Dois vértices de G4 se ligam
+quando os 4-cliques dividem um triângulo. Script: `experimentos/grafo-4-cliques.js`.
+
+**Exemplo** (`node grafo-4-cliques.js exemplo`):
+
+```
+K6 (todos ligados): G4 tem 15 vértices e 60 arestas | ω(G)=6 | ω(G4)=5
+6 vértices sem a aresta 1-2: G4 tem 9 vértices e 24 arestas | ω(G)=5 | ω(G4)=5
+```
+
+Em K6, todo vértice de G4 tem grau 8, que é o 4·(n−4) da tabela acima.
+
+**Medição** (`node grafo-4-cliques.js medir 8 3000`, `medir 10 1000`, `medir 12 300`):
+
+```
+n=8:  hipótese H ... vale em 2036 de 2036 | ω(G) -> ω(G4): 4->1:272 4->2:511 4->3:75 5->5:533 6->5:357 7->5:216 8->5:72
+n=10: hipótese H ... vale em 817 de 817
+n=12: hipótese H ... vale em 270 de 270
+```
+
+O que a saída mostra:
+
+1. **O clique máximo de G4 não é o clique máximo de G.** Em K6, ω(G) = 6, mas ω(G4) = 5. Em n = 8, grafos com ω(G)
+   de 5 a 8 deram todos ω(G4) = 5.
+2. **A hipótese H valeu em todos os grafos medidos:** ω(G4) = max(maior c4(t), 5 se ω(G) ≥ 5). Então o clique de G4
+   só repete a contagem por triângulo (o teto T), que já era conhecida. [juizo: a razão é que 4-conjuntos que se
+   cruzam dois a dois em 3 vértices têm um triângulo comum ou cabem num 5-conjunto; não provado aqui.]
+3. **O que um k-clique de G vira em G4** [dedução]: C(k,4) vértices, e cada um tem exatamente 4·(k−4) vizinhos dentro
+   desse grupo. Não é um clique de G4; é uma peça regular e densa (em K6: 15 vértices, grau 8). Procurar ω(G) em G4 é
+   procurar a maior dessas peças. O núcleo por grau em G4 (tirar quem tem menos de 4·(k−4) vizinhos vivos) é uma
+   versão mais fraca do núcleo por triângulo de D3, porque o grau soma os 4 triângulos e D3 olha cada um.

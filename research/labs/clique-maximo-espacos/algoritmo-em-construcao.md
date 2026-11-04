@@ -105,6 +105,67 @@ clique máximo **sem** passar pela barriga, isto é, sem listar todos os cliques
 **Limite externo.** Clique máximo é NP-difícil [relato: Karp 1972, de memória, NÃO LIDO]. Então a
 parte 2 só será polinomial no pior caso com uma **prova**. Medição em `n` pequeno não basta.
 
+## Parte 2 — exploratório: o que o lab já testou, aplicado às ligações vivas (2026-11-04)
+
+**Pedido do Guilherme:** "vamos para parte 2, começar com um exploratório de tudo que testamos
+aplicado a essa parte agora".
+
+**Fonte de todos os números desta seção:** `node experimentos/parte2-exploratorio.js 41`
+(2026-11-04). Usa 41 grafos sorteados por linha, com semente fixa; "MAX" é o pior caso entre eles.
+O passo é contado na mesma unidade de `subida-fita.js`. Os passos da parte 1 não entram (são
+`O(n^5)`, seção acima). O ω de todo método exato foi conferido contra o BK em G, e o script para se
+algum diverge: nenhum divergiu.
+
+**O que entrou:**
+
+| ideia do lab | de onde vem | como foi aplicada às ligações vivas |
+|---|---|---|
+| subida da fita, 1 conferência | `subida-fita.js`, `ligacoes-validas.js` | sobe a partir de L5 (as ligações vivas) |
+| BK com corte por cores | `subida-fita.js` (referência) | no grafo G' = só as arestas que estão em alguma ligação viva |
+| núcleo (descascar por contagem) | `nucleo-j.js`, `grafo-4-cliques.js` | teto: por vértice, contando 5-cliques vivos (NUCLEO5), e por aresta (ARESTA5) |
+| teto por cores | `claims-certas` §3 | coloração gulosa de G' |
+| clique guloso como piso | `motzkin-straus-ordem.js` (ordem barata) | ordem = quantos 5-cliques vivos contêm o vértice |
+| razões entre contagens | `razoes-omega.js` | palpite `4 + 5·c5/c4` |
+
+**Resultado (pior caso, n = 28):**
+
+| família | BK em G | BK em G' (só busca) | SUBIDA1 | ler as ligações (`10·c5`) | erro máx. do teto CORES / NUCLEO5 / ARESTA5 | fechou sem busca |
+|---|--:|--:|--:|--:|---|--:|
+| G(n,0.5) | 636 | 605 | 230 | 3040 | 4 / 0 / 0 | 26/41 |
+| G(n,0.75) | 1788 | 1788 | 52856 | 84750 | 4 / 3 / 1 | 15/41 |
+| G(n,0.9) | 4555 | 4555 | 4262076 | 452960 | 5 / 4 / 3 | 9/41 |
+| K_n − emparelhamento (n = 26) | 547 | 547 | 4658400 | 411840 | 0 / 0 / 0 | 1/1 |
+
+**Leitura (o que a medição mostra):**
+
+1. **Em grafo denso, a parte 1 não tira nada.** Em G(n,0.75), G(n,0.9) e K_n − emparelhamento, o
+   BK em G' deu os mesmos passos que o BK em G, em todas as linhas. O motivo (dedução): quando toda
+   aresta está em algum 5-clique, G' = G. Então a parte 2 recebe o problema inteiro. Qualquer método
+   aplicado às ligações vivas custa o mesmo que aplicado ao grafo original.
+2. **Em G(n,0.5) a parte 1 ajuda pouco:** o pior caso do BK caiu de 636 para 605 em n = 28.
+3. **A subida (exata) cresce rápido demais.** Em K_n − emparelhamento, o expoente local foi
+   12.8, 11.4, 12.1, 13.6 (subindo). O BK ficou em 1.8–1.9. Esta é a barriga: a família tem
+   `3^(n/2)` cliques [juizo: cada par do emparelhamento entra com 0, 1 ou o outro vértice].
+4. **Os tetos sem busca são polinomiais, mas não exatos.**
+   - NUCLEO5 e ARESTA5 acertaram ω em todo G(n,0.5) e em todo K_n − emparelhamento medido.
+   - No denso eles erram: até 4 (NUCLEO5) e 3 (ARESTA5) em G(28,0.9).
+   - "Fechou sem busca" (piso = teto) caiu de 41/41 para 9/41 em G(n,0.9), de n = 12 a n = 28.
+   - O custo deles no pior caso (465167 em G(28,0.9)) já passa o do BK (4555).
+5. **RAZAO não serve:** acertou 0/41 em G(n,0.9) a partir de n = 20.
+6. **Ler as ligações** teve expoente local entre 2.2 e 9.0 nas linhas medidas (n pequeno pula).
+   Mas ela é limitada por `10·C(n,5)`, então é `O(n^5)` (dedução).
+
+**Não entrou, e por quê.** H', Motzkin–Straus completo, peneira do índice, theta de Lovász, peças e
+buracos, complemento partido. Todos já foram medidos sobre o grafo G. Pela leitura 1, no denso a
+parte 2 recebe G' = G. Então, ali, o resultado deles é o mesmo já registrado no lab. Eles só mudariam
+em grafo esparso, onde a parte 1 tira arestas. Isso fica como teste possível, não feito.
+
+**Conclusão do exploratório [juizo].** Nada do que o lab já tinha, aplicado às ligações vivas, deu um
+método exato com crescimento menor que o do BK. O que é polinomial (núcleos, cores, piso) é teto ou
+piso. O que é exato (subida, BK) é a busca de sempre. A parte 2 precisa de uma ideia que use as
+ligações de um jeito que o grafo sozinho não dá. A leitura 1 diz onde isso é mais difícil: no denso,
+as ligações vivas carregam a mesma informação que o grafo.
+
 ## Próximos passos possíveis
 
 1. Medir quantas ligações vivas cada 5-clique tem com outros 5-cliques (o "grau" na fita de

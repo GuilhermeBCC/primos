@@ -203,6 +203,17 @@ ligações (`4·(n − 4)`, tabela de `ligacoes-4-cliques.js`). As duas contas m
   6 + 3 + 3 = 12 arestas, e as 3 ligações (pares de fora 45, 46, 56) cobrem as outras 3. Isso dá as 15
   arestas de 6 vértices.
 
+**"Basta olhar as 8 conexões seguidas" (observação do Guilherme, mesmo dia).** Na página, com 6
+vértices, as ligações do 49 têm os números de aresta **1 a 8, seguidos**. Fonte de tudo abaixo:
+`node experimentos/flor-de-4-cliques.js seguidas`.
+
+- **Quase.** No K6 sem a aresta {1,2}, as 8 ligações do 49 ficam vivas (8/8), e {1..6} **não** é
+  6-clique. Falta a aresta **0** = {1,2}. Com ela, os números 0 a 8 são exatamente as arestas que
+  saem de {1,2}. Junto com as arestas 9 a 14, que estão dentro do 49, isso dá as 15 arestas.
+- **"Seguidas" é coisa de 6 vértices.** Com 7 vértices, as 12 ligações do último 4-clique têm os
+  números 2–5 e 7–14: pula o 6 = {2,3}. Com 8, são 3–6, 9–12 e 14–21. Em 6 vértices sobra só um
+  par de fora, o {1,2}, e por isso não há buraco no meio (dedução).
+
 **O que isso diz sobre "o difícil".** Os `m − 3` 4-cliques têm os mesmos 3 primeiros vértices. Então
 eles estão no **mesmo trecho** da fita. Dentro de um trecho, as ligações vivas formam um grafo nos
 vértices de extensão. O clique máximo de G é 3 + o maior clique desse grafo, procurado em todos os

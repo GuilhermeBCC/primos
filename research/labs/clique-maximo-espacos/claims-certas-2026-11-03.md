@@ -828,10 +828,50 @@ Pedido do Guilherme: descobrir ω do caso aberto da §22. Script: `experimentos/
   triângulo** (peso 2) fecharia esta família pelo teto do grafo inteiro `[hipotese]`. Achar a partição ótima em peças
   sem triângulo é difícil no pior caso; um guloso é barato.
 
+## 24. Teto por peças sem triângulo (acréscimo de 2026-11-04)
+
+Pedido do Guilherme: o teto da §23, achado sem saber a montagem. Script: `experimentos/pecas-sem-triangulo.js`
+(`node experimentos/pecas-sem-triangulo.js`). Ele:
+- embaralha os rótulos de todo grafo (semente 5), para não usar a ordem das cópias;
+- monta peças sem triângulo por guloso. Cada peça começa no vértice de menor grau. A cada passo, entre os vértices que
+  não fecham triângulo, entra o que tem **menos vizinhos já na peça**. A peça vale 2, ou 1 se não tem aresta;
+- usa como teto o teto partido com mínimo (§22), em que cada folha é o menor entre `tFinal` e as peças sem triângulo.
+
+Uma primeira versão, com 4 a 32 ordens sorteadas, deu tetos de 35 a 39 no grafo inteiro da junção perturbada de 10
+cópias, onde ω = 20, e foi trocada antes da medição abaixo `[relato: diagnóstico em scratchpad, não guardado no lab]`.
+
+| grafo | n | guloso k | ω conhecido | teto do grafo inteiro: tFinal, sem triângulo | nível 1: vivos, chamadas, ms | nível 2: vivos, chamadas, ms | veredito |
+|---|---|---|---|---|---|---|---|
+| junção de 7 Grötzsch sem 20 arestas | 77 | 14 | 14 | 17, 16 | 0, 78, 13833 | — | nível 1 prova ω = 14 |
+| junção de 8 Grötzsch sem 20 arestas | 88 | 16 | 16 | 21, 22 | 87, 175, 104437 | 0, 2391, 235318 | nível 2 prova ω = 16 |
+| junção de 9 Grötzsch sem 20 arestas | 99 | 18 | 18 | 23, 22 | 0, 84, 26325 | — | nível 1 prova ω = 18 |
+| junção de 10 Grötzsch sem 20 arestas | 110 | 20 | 20 | 27, 26 | 110, 110, 169751 | **0**, 4619, 2051050 | **nível 2 prova ω = 20** |
+| junção pura de 10 Grötzsch | 110 | 20 | 20 | 25, **20** | 0, 88, 24972 | — | o teto sem triângulo já prova ω = 20 |
+| G(70, 0.7) | 70 | 13 | 13 | 20, 22 | 70, 70, 20137 | 0, 795, 30535 | nível 2 prova ω = 13 |
+| G(80, 0.75) | 80 | 15 | ver nota | 23, 27 | 80, 80, 33510 | 0, 1381, 89413 | nível 2 prova ω = 15 |
+
+Nota sobre G(80, 0.75): aqui ele é o **segundo** sorteio da semente 13. Na §20 ele foi o terceiro, depois de
+G(70, 0.8). Então **não é o mesmo grafo** da §20, e o "ω conhecido 15" que o script imprime vem de outro grafo. O
+nível 2 prova ω = 15 para este grafo por conta própria.
+
+**Leitura.**
+- **M57. A junção perturbada de 10 Grötzsch fecha no nível 2:** 0,57 h, contra nenhum fechamento em 2,11 h na §22.
+  A família que pedia nível ≥ 3 com os tetos antigos (§23, M55) volta a fechar no nível 2 com um teto melhor.
+- **M58. A junção perturbada de 9 Grötzsch fecha já no nível 1**, em 26,3 s. A §22 precisava do nível 2, com 1,99 h.
+- **M59. Nos sorteados densos o teto novo não ajuda**, porque o `tFinal` é menor ali (20 contra 22, 23 contra 27). O
+  mínimo garante que nada piora.
+- **M60. Uma esquisitice honesta:** t = 8 pede nível 2, mas t = 9 fecha no nível 1. O guloso é sensível a onde caem as
+  20 arestas tiradas e ao embaralhamento. Isso não está explicado.
+- **O que isso diz `[juizo]`:**
+  - a regra geral "peças com ω pequeno, não só peças de cor" levantou o teto um degrau: de peso 1 (sem aresta) para
+    peso 2 (sem triângulo). O próximo degrau natural é peso 3 (sem K4);
+  - a teoria L4 não muda: um guloso de peças tem sua própria família ruim. O que mudou é que a família que escapava
+    agora fecha, por uma regra que não sabe nada de Grötzsch.
+
 ## Próximo passo
 
-- Teto por peças sem triângulo, achadas por guloso (peso 2 cada), dentro do teto atual por mínimo. Medir na junção
-  perturbada de 10 Grötzsch e nos sorteados densos.
+- Testar peças sem K4 (peso 3) pelo mesmo guloso, em junções de grafos sem K4 com número cromático alto.
+- Entender a M60: medir a junção de 8 Grötzsch com outras sementes de embaralhamento.
 - Testar se o nível 3 (trincas de vértices) fecha a junção pura de 6 Grötzsch, e a que custo.
 - Um teto que olhe o grafo inteiro em vez de peças, como o theta (já medido como fraco nas junções de C5). Medir na
   vizinhança de G(60, 0.7), onde a folga é de 1 a 3.

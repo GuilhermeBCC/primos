@@ -18,7 +18,8 @@
 //   MS           reordena pela areia do replicador (decrescente) e piso = clique guloso nessa ordem; custo do replicador somado
 //   MS-T         MS com só T voltas do replicador (T = 2, 4, 8), custo cobrado. T = 1 a partir do centro dá a ordem por grau.
 //   MS-sem-custo o mesmo que MS, mas sem cobrar o replicador (só para ver se a ORDEM ajuda, não é candidato)
-// Uso: node motzkin-straus-ordem.js [NMAX=6] [métodos separados por vírgula, padrão todos] [semente=4242]
+// Uso: node motzkin-straus-ordem.js [NMAX=6] [métodos separados por vírgula, padrão todos] [semente=4242] [n do adversário=10,14,18] [trocas=1500]
+// Piscina cruzada (acréscimo de 2026-11-03): cada método também roda nos grafos difíceis achados contra os outros.
 const pop = x => { x = x - ((x >>> 1) & 0x55555555); x = (x & 0x33333333) + ((x >>> 2) & 0x33333333); return (((x + (x >>> 4)) & 0x0F0F0F0F) * 0x01010101) >>> 24; };
 let custo = 0;
 const E = (X, Y) => { custo += pop(X); return X & Y; };
@@ -100,28 +101,39 @@ for (let n = 3; n <= NMAX; n++) {
   }
   console.log(`${n} | ${max.map(r => `${r.passos} (ω=${r.w}, ${r.nos} nós)`.padEnd(22)).join(" | ")}`);
 }
-console.log("\n(2) busca adversarial (limite de BAIXO do pior caso): 4 partidas × 1500 trocas de aresta por método; célula = passos (ω, nós)");
+const NS = (process.argv[5] || "10,14,18").split(",").map(Number), TROCAS = Number(process.argv[6] || 1500), P0 = [0.3, 0.5, 0.7, 0.9];
+console.log(`
+(2) busca adversarial (limite de BAIXO do pior caso): ${P0.length} partidas × ${TROCAS} trocas de aresta por método; célula = passos (ω, nós)`);
+console.log("    depois, PISCINA CRUZADA: cada método roda também nos grafos difíceis achados contra os outros; vale o maior");
 console.log("n  | " + NOMES.map(x => x.padEnd(24)).join(" | "));
 let s = Number(process.argv[4] || 4242); const rnd = () => (s = (s * 1103515245 + 12345) % 2147483648) / 2147483648;
-for (const n of [10, 14, 18]) {
-  const cel = [];
+let cruzados = 0, discordancias = 0;
+for (const n of NS) {
+  const cel = [], piscina = [];
   for (const nm of NOMES) {
     let melhor = null;
-    for (const p0 of [0.3, 0.5, 0.7, 0.9]) {
+    for (const p0 of P0) {
       const adj = Array(n).fill(0); for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) if (rnd() < p0) { adj[i] |= 1 << j; adj[j] |= 1 << i; }
       let atual = roda(nm, n, adj).passos;
-      for (let t = 0; t < 1500; t++) {
+      for (let t = 0; t < TROCAS; t++) {
         const i = Math.floor(rnd() * n); let j = Math.floor(rnd() * (n - 1)); if (j >= i) j++;
         adj[i] ^= 1 << j; adj[j] ^= 1 << i;
         const r = roda(nm, n, adj);
         if (r.passos >= atual) atual = r.passos; else { adj[i] ^= 1 << j; adj[j] ^= 1 << i; }
       }
-      const r = roda(nm, n, adj); conferidos++; if (r.w !== bruto(n, adj)) erros++;
+      piscina.push(adj.slice());
+      const r = roda(nm, n, adj);
+      if (n <= 20) { conferidos++; if (r.w !== bruto(n, adj)) erros++; }
       if (!melhor || r.passos > melhor.passos) melhor = r;
     }
-    cel.push(`${melhor.passos} (ω=${melhor.w}, ${melhor.nos} nós)`);
+    cel.push(melhor);
   }
-  console.log(`${String(n).padEnd(2)} | ${cel.map(x => x.padEnd(24)).join(" | ")}`);
+  // piscina cruzada: ω de todos os métodos tem de concordar em cada grafo (n > 20 não tem força bruta)
+  for (const adj of piscina) { let w0 = null; cruzados++;
+    NOMES.forEach((nm, k) => { const r = roda(nm, n, adj); if (w0 === null) w0 = r.w; else if (r.w !== w0) discordancias++; if (r.passos > cel[k].passos) cel[k] = r; }); }
+  console.log(`${String(n).padEnd(2)} | ${cel.map(r => `${r.passos} (ω=${r.w}, ${r.nos} nós)`.padEnd(24)).join(" | ")}`);
 }
-console.log(`\nCONFERENCIA | ω de todos os métodos = força bruta em ${conferidos} grafos, ${erros} divergência(s)`);
-process.exit(erros ? 1 : 0);
+console.log(`
+CONFERENCIA | ω de todos os métodos = força bruta em ${conferidos} grafos (n ≤ 20), ${erros} divergência(s)`);
+console.log(`CONCORDANCIA | ω igual entre os métodos em ${cruzados} grafos da piscina, ${discordancias} discordância(s)`);
+process.exit(erros || discordancias ? 1 : 0);

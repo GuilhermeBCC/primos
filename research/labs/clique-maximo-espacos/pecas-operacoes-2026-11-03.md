@@ -231,3 +231,42 @@ vértice tem um "gêmeo" sem aresta com ele. A paridade sugere que as falhas vê
 família, em que trocar um vértice pelo gêmeo dá outro clique máximo. Se for isso, o erro é
 previsível pela **estrutura** (gêmeos trocáveis), e não por uma fórmula de probabilidade.
 Ainda não foi testado.
+
+## Toda falha vem de gêmeos trocáveis? (acréscimo de 2026-11-03)
+
+Pedido do Guilherme: testar a hipótese da seção anterior. Script: `node gemeos-trocaveis.js todos 7`
+e `node gemeos-trocaveis.js amostra N 200000` para N = 8 a 11 (em `experimentos/`), com aresta
+a 1/2.
+
+Duas versões de "gêmeo", olhando cada clique máximo K:
+
+- **TROCA:** existe y fora de K vizinho de exatamente ω−1 vértices de K. Então trocar o vértice
+  que falta por y dá outro clique máximo.
+- **GEMEO:** existe x em K e y fora de K com a mesma vizinhança (gêmeos falsos, como os
+  vértices opostos do octaedro).
+
+"Todos" quer dizer que todo clique máximo do grafo tem a propriedade.
+
+| n | falham | TROCA todos, nas falhas | GEMEO todos, nas falhas | TROCA todos, nas que acertam | P(falha \| GEMEO todos) |
+|--:|--:|--:|--:|--:|--:|
+| 7 (todos) | 1827 | 100.00% | 100.00% | 59.34% | 0.86% |
+| 8 | 251 | 100.00% | 94.42% | 58.56% | 2.03% |
+| 9 | 524 | 99.24% | 71.18% | 57.27% | 5.62% |
+| 10 | 1048 | 92.56% | 36.74% | 56.17% | 9.97% |
+| 11 | 1937 | 81.62% | 16.57% | 54.80% | 14.63% |
+
+Leitura:
+
+1. **A hipótese cai a partir de n = 9.** Em n = 7 toda falha tem gêmeos. Mas em n = 9 aparece
+   falha **sem troca nenhuma** e com **um só** clique máximo:
+   `ω=5 M=1 ausentes=[1-5,2-5,3-5,4-5,3-6,3-7,4-7,4-8,4-9,5-9,6-9,8-9]`. Em n = 11, os gêmeos
+   falsos explicam só 16.57% das falhas.
+2. **Os gêmeos também não preveem a falha.** A TROCA aparece em mais da metade dos grafos que
+   acertam. Com GEMEO em todos os cliques, a chance de falhar é no máximo 14.63%.
+3. **Leitura [hipotese]: são dois mecanismos.** Em grafo pequeno, a falha precisa de simetria
+   (gêmeos, como no octaedro). Em grafo maior, há vértices de fora suficientes para que cada
+   aresta do clique ganhe um vizinho comum de fora **por acaso**. Esse segundo mecanismo cresce
+   com n e toma o lugar do primeiro. Isso combinaria com o erro quase dobrando a cada vértice.
+4. **Resposta à pergunta "o erro é previsível?":** não por gêmeos. Prever exige olhar se cada
+   aresta de cada clique máximo tem vizinho comum de fora. Isso é a própria definição da falha,
+   e precisa conhecer os cliques máximos [juizo].

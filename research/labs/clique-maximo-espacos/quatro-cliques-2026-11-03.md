@@ -775,3 +775,47 @@ O que a saída mostra:
 
 [hipotese: para a subida ficar barata é preciso não subir a barriga inteira: ou cortar unidades que não chegam a um
 clique grande (é o núcleo de novo), ou descer de cima (testar os conjuntos grandes primeiro, que é o AUSENTES).]
+
+## O que os índices da camada 4 dizem sobre os pares que formam um 5-clique (acréscimo de 2026-11-04)
+
+Pedido do Guilherme: procurar nos índices originais (combToIndex lexicográfico, camada 4) uma pista sobre quais pares
+de 4-cliques conferir para formar um 5-clique.
+
+Fonte: `node experimentos/indices-pares-4-cliques.js exemplo 8`:
+
+```
+tira | 4-conjunto | índice | trecho (3 primeiros) | início do trecho | posição no trecho
+5 | 1234 | 0 | 123 | 0 | 0
+4 | 1235 | 1 | 123 | 0 | 1
+3 | 1245 | 5 | 124 | 5 | 0
+2 | 1345 | 15 | 134 | 15 | 0
+1 | 2345 | 35 | 234 | 35 | 0
+```
+
+Pistas (a 1 e a 2 são dedução a partir da ordem lexicográfica, já usada em `peneira-indice.js`):
+
+1. **O par que liga fica no mesmo trecho.** Os 4-conjuntos com os mesmos 3 primeiros vértices (a,b,c) ficam seguidos
+   na fita: um trecho de n − c bits, um bit para cada último vértice. O par 1234 + 1235 são os bits 0 e 1 do trecho 123.
+2. **As conferências estão em trechos conhecidos, na mesma posição.** Para o par {a,b,c,d} + {a,b,c,e}, as outras
+   três peças são o bit e dos trechos (a,b,d), (a,c,d) e (b,c,d). Então não é preciso conferir par a par: os
+   5-cliques que começam em {a,b,c,d} são o E (AND) dos trechos (a,b,c), (a,b,d), (a,c,d) e (b,c,d), olhando só
+   acima de d.
+3. **O trecho (a,b,c) é a vizinhança comum de a, b e c acima de c** (quando abc é triângulo). Medido:
+   `conferir N 200` deu igual em 8082/8082 (n = 10), 29506/29506 (n = 14), 60012/60012 (n = 18) e 110502/110502
+   (n = 22) trechos.
+
+Custo de ir da camada 4 à 5 (`conferir N 200`, passos médio/MÁXIMO; PARES = par a par, TRECHOS = E de 4 trechos):
+
+```
+n=10: PARES 121/1008    | TRECHOS 158/840
+n=14: PARES 1285/8008   | TRECHOS 976/4004
+n=18: PARES 4743/28704  | TRECHOS 2606/10868
+n=22: PARES 14674/97710 | TRECHOS 6131/27744
+```
+
+Os dois jeitos deram os mesmos 5-cliques em 200/200 grafos em cada n.
+
+O que a saída mostra: o índice troca "conferir pares" por "4 palavras por 4-clique", e isso corta o pior caso para
+metade ou menos (8008 → 4004 em n = 14). Mas ainda paga 1 vez por 4-clique vivo. [juizo: em n = 14 o pior caso
+4004 é 4 × C(14,4) = 4 × 1001, ou seja, o grafo completo.] E o E de trechos é a mesma conta que o BK com bits faz
+(cortar a vizinhança comum), feita para todos os 4-cliques em vez de só os que o corte deixa.

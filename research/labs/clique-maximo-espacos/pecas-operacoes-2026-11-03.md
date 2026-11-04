@@ -192,3 +192,42 @@ Leitura:
    ou quase.
 4. **Conclusão:** a leitura é um piso correto (cl ≤ ω sempre), mas **não é uma regra para ω**.
    O octaedro de n = 6 era o primeiro caso de uma família que cresce.
+
+## O erro é previsível? (acréscimo de 2026-11-03)
+
+Pergunta do Guilherme. Script: `node erro-peca-clique-modelo.js` (em `experimentos/`). As taxas
+da parte 1 foram copiadas das saídas de `maior-peca-clique.js`. A parte 2 sorteia 200000 grafos
+por n, com aresta a 1/2.
+
+**Ritmo.** Razão do erro de um n para o seguinte: `1.631`, `1.776`, `1.948`, `1.864`. Cresce
+perto de dobrar, mas a razão não é constante.
+
+**Modelo ingênuo falha.** Supõe um só clique máximo e arestas independentes. Ele prevê `44.366%`
+para n = 8 e ω = 3, e o medido é `0.095%`. Erra por centenas de vezes.
+
+**Modelo "cada clique máximo falha sozinho" também falha.** Mede q, a chance de um clique máximo
+falhar, e prevê q^M para um grafo com M cliques máximos:
+
+```
+n=8 | falha medida=0.157% | falha por clique max q=8.45% | prev q^M=2.431%
+n=11 | falha medida=0.884% | falha por clique max q=24.79% | prev q^M=7.508%
+```
+
+Prevê de 8 a 15 vezes mais falha que a medida. Então as falhas dos cliques **não** são
+independentes.
+
+**O padrão que aparece: paridade de M.** Falhas por número de cliques máximos, n = 8:
+
+```
+M1=54000/0 M2=39481/20 M3=29525/0 M4=24611/120 M5=18964/2 M6=13664/8 M7=8613/0 M8=5446/104
+```
+
+- Com **um só** clique máximo, n = 8 não falhou nenhuma vez.
+- Com M **par** (2, 4, 8), falha muito mais que com M ímpar (3, 5, 7). O mesmo vale em n = 9, 10
+  e 11.
+
+**Leitura [hipotese].** O octaedro tem 8 triângulos máximos, que vêm em pares trocáveis: cada
+vértice tem um "gêmeo" sem aresta com ele. A paridade sugere que as falhas vêm desse tipo de
+família, em que trocar um vértice pelo gêmeo dá outro clique máximo. Se for isso, o erro é
+previsível pela **estrutura** (gêmeos trocáveis), e não por uma fórmula de probabilidade.
+Ainda não foi testado.

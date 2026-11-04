@@ -351,3 +351,36 @@ O que a saída mostra:
    desse grupo. Não é um clique de G4; é uma peça regular e densa (em K6: 15 vértices, grau 8). Procurar ω(G) em G4 é
    procurar a maior dessas peças. O núcleo por grau em G4 (tirar quem tem menos de 4·(k−4) vizinhos vivos) é uma
    versão mais fraca do núcleo por triângulo de D3, porque o grau soma os 4 triângulos e D3 olha cada um.
+
+### Núcleo por grau em G4 (2026-11-04)
+
+**Pedido do Guilherme:** testar o núcleo por grau em G4. Para um k candidato, tira o 4-clique que tem menos de
+4·(k−4) vizinhos vivos em G4, e repete. Um k-clique nunca perde nada (dedução: dentro dele, cada 4-clique tem
+exatamente 4·(k−4) vizinhos). Teto = maior k que sobrevive. Script: `experimentos/grafo-4-cliques.js`, modos
+`testemunhas` e `nucleo N Q`.
+
+```
+TESTEMUNHA n=10 | ω=4 | nucleo grau=5 | nucleo D3=5
+TESTEMUNHA n=12 | ω=5 | nucleo grau=7 | nucleo D3=7
+TESTEMUNHA n=14 | ω=5 | nucleo grau=7 | nucleo D3=7
+NUCLEO | n=8 | grafos com 4-clique: 2048
+  teto = ω: grau em G4 2048 | D3 2048 | os dois iguais entre si: 2048
+NUCLEO | n=10 | grafos com 4-clique: 830
+  teto = ω: grau em G4 826 | D3 828 | os dois iguais entre si: 828
+  passos medio/MAXIMO: grau 1893/7428 | D3 410/1240
+  ex de excesso no grau: n=10 ω=6 grau=7 D3=7 ausentes=[3-5,6-7,2-8,4-10]
+NUCLEO | n=12 | grafos com 4-clique: 259
+  teto = ω: grau em G4 258 | D3 258 | os dois iguais entre si: 259
+  passos medio/MAXIMO: grau 6681/30684 | D3 1079/4026
+```
+
+O que a saída mostra:
+
+1. **O núcleo por grau erra nos mesmos grafos que D3** (as três testemunhas), e em mais 2 dos 830 em n = 10.
+   Ele nunca acertou onde D3 errou: "iguais entre si" 828 = acertos de D3.
+2. **Custou mais passos no pior caso** nesta implementação (7428 contra 1240 em n = 10). [juizo: as duas contam
+   visitas, mas o grau anda pela lista de vizinhos de G4, que tem até 4·(n−4) por 4-clique.]
+3. **Exemplo pequeno de erro:** K10 sem 4 arestas que não se tocam (3-5, 6-7, 2-8, 4-10). ω = 6, os dois núcleos
+   dizem 7. [hipotese: K_n menos um emparelhamento é uma família que engana os dois núcleos; não testado.]
+
+Conclusão: em G4, o grau é a mesma informação de D3, só que somada, e por isso mais fraca. Não é exato.

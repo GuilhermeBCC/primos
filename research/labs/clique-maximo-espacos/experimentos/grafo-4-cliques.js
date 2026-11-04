@@ -70,4 +70,59 @@ if (modo === 'exemplo') {
   console.log(`  G4 maior: ${maxV} vértices, ${maxE} arestas, grau máximo ${maxGrau} (teto em K_n: 4·(n−4) = ${4 * (n - 4)})`);
   console.log(`  hipótese H (ω(G4) = max(max c4(t), 5 se ω>=5)): vale em ${okH} de ${comQ}${ex ? ` | falha ex: ${ex}` : ''}`);
   console.log(`  ω(G) -> ω(G4): ${[...pares].sort().map(([k, c]) => `${k}:${c}`).join(' ')}`);
+} else if (modo === 'nucleo' || modo === 'testemunhas') {
+  // nucleo N Q: núcleo por GRAU em G4 contra ω(G) e contra o núcleo D3 (vértice/aresta/triângulo).
+  // Núcleo por grau, para k candidato: tira o 4-clique com menos de 4·(k−4) vizinhos vivos em G4; repete.
+  // Dedução: dentro de um k-clique, cada 4-clique tem exatamente 4·(k−4) vizinhos, então um k-clique nunca perde nada.
+  // Se sobram menos de k vértices de G (união dos 4-cliques vivos) ou menos de C(k,4) 4-cliques, ω < k.
+  // Teto = maior k que sobrevive. Passos = uma visita a um 4-clique vivo numa rodada.
+  const C = (a, b) => { if (b < 0 || b > a) return 0; let x = 1; for (let i = 0; i < b; i++) x = x * (a - i) / (i + 1); return Math.round(x); };
+  let passos = 0;
+  function nucleoGrau(L, A, k) {
+    const viz = A.map(x => { const o = []; let i = 0; while (x) { if (x & 1n) o.push(i); x >>= 1n; i++; } return o; });
+    const vivo = L.map(() => true), grau = viz.map(v => v.length), fila = [];
+    L.forEach((_, i) => { passos++; if (grau[i] < 4 * (k - 4)) { vivo[i] = false; fila.push(i); } });
+    while (fila.length) { const i = fila.pop(); for (const j of viz[i]) { passos++; if (vivo[j] && --grau[j] < 4 * (k - 4)) { vivo[j] = false; fila.push(j); } } }
+    let m = 0, c = 0; L.forEach((q, i) => { if (vivo[i]) { m |= q; c++; } });
+    return pc(m) >= k && c >= C(k, 4);
+  }
+  function nucleoD3(L, k) {
+    const vivo = L.map(() => true);
+    for (;;) {
+      const cnt = new Map(); L.forEach((q, i) => { if (!vivo[i]) return; passos++; for (let s = q; s; s = (s - 1) & q) if (s !== q) cnt.set(s, (cnt.get(s) || 0) + 1); });
+      let mudou = false;
+      L.forEach((q, i) => { if (!vivo[i]) return; passos++; for (let s = q; s; s = (s - 1) & q) if (s !== q && cnt.get(s) < C(k - pc(s), 4 - pc(s))) { vivo[i] = false; mudou = true; break; } });
+      if (!mudou) { let m = 0; L.forEach((q, i) => { if (vivo[i]) m |= q; }); return pc(m) >= k; }
+    }
+  }
+  const teto = (f, n) => { for (let k = n; k > 4; k--) if (f(k)) return k; return 4; };
+  const R = { tot: 0, g: 0, d: 0, gd: 0, excG: new Map(), excD: new Map(), pG: 0, pD: 0, pGm: 0, pDm: 0, ex: null };
+  const analisar = (adj, n) => {
+    const { Q: L, A } = grafo4(adj, n); if (!L.length) return; const om = omegaArr(adj.map(BigInt), n); if (om < 4) throw new Error('D4');
+    R.tot++;
+    passos = 0; const tg = teto(k => nucleoGrau(L, A, k), n); R.pG += passos; R.pGm = Math.max(R.pGm, passos);
+    passos = 0; const td = teto(k => nucleoD3(L, k), n); R.pD += passos; R.pDm = Math.max(R.pDm, passos);
+    if (tg < om || td < om) throw new Error(`teto abaixo de ω: grau=${tg} D3=${td} ω=${om}`);
+    if (tg === om) R.g++; if (td === om) R.d++; if (tg === td) R.gd++;
+    R.excG.set(tg - om, (R.excG.get(tg - om) || 0) + 1); R.excD.set(td - om, (R.excD.get(td - om) || 0) + 1);
+    if (tg > om && !R.ex) { const aus = []; for (let b = 1; b < n; b++) for (let a = 0; a < b; a++) if (!(adj[a] >> b & 1)) aus.push(`${a + 1}-${b + 1}`); R.ex = `n=${n} ω=${om} grau=${tg} D3=${td} ausentes=[${aus}]`; }
+  };
+  const t0 = Date.now(); let n;
+  if (modo === 'testemunhas') { // os grafos que enganaram o núcleo D3 (nucleo-j.js testemunhas)
+    for (const [N, aus] of [[10, '1-2,2-3,3-4,1-5,2-5,2-6,3-6,4-7,4-8,8-9,4-10,7-10'],
+      [12, '1-2,2-4,2-5,2-7,5-7,2-8,3-8,4-9,2-10,6-10,1-11,3-11,4-11,5-11,6-11,10-11,1-12'],
+      [14, '2-3,3-4,3-5,1-7,3-7,4-7,5-7,2-8,7-8,3-9,4-9,1-10,5-11,7-11,6-12,7-12,1-13,2-13,3-13,4-13,6-13,8-13,9-13,1-14,3-14,5-14,8-14,9-14,10-14,12-14']]) {
+      const adj = adjDeAus(N, aus), { Q: L, A } = grafo4(adj, N);
+      console.log(`TESTEMUNHA n=${N} | ω=${omegaArr(adj.map(BigInt), N)} | nucleo grau=${teto(k => nucleoGrau(L, A, k), N)} | nucleo D3=${teto(k => nucleoD3(L, k), N)}`);
+    }
+    process.exit(0);
+  }
+  n = +a1; const Q = +a2, r = rng(9090 + n);
+  for (let i = 0; i < Q; i++) { const q = 0.3 + 0.68 * r(), adj = new Array(n).fill(0); for (let b = 1; b < n; b++) for (let a = 0; a < b; a++) if (r() < q) { adj[a] |= 1 << b; adj[b] |= 1 << a; } analisar(adj, n); }
+  const h = m => [...m].sort((a, b) => a[0] - b[0]).map(([d, c]) => `+${d}:${c}`).join(' ');
+  console.log(`NUCLEO | n=${n} | grafos com 4-clique: ${R.tot} | ${((Date.now() - t0) / 1000).toFixed(1)} s`);
+  console.log(`  teto = ω: grau em G4 ${R.g} | D3 ${R.d} | os dois iguais entre si: ${R.gd}`);
+  console.log(`  excesso grau: ${h(R.excG)} | excesso D3: ${h(R.excD)}`);
+  console.log(`  passos medio/MAXIMO: grau ${(R.pG / R.tot).toFixed(0)}/${R.pGm} | D3 ${(R.pD / R.tot).toFixed(0)}/${R.pDm}`);
+  if (R.ex) console.log(`  ex de excesso no grau: ${R.ex}`);
 }

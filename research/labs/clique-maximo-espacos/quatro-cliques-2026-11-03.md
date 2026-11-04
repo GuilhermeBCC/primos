@@ -103,3 +103,42 @@ Leitura:
 5. **O papel natural do núcleo é o teto num método exato** [hipotese]. Ele dá um teto bom e
    polinomial, e corta os vértices que não podem estar no clique máximo. Rodar a busca só no que
    sobra, ou usar o núcleo como poda, ainda não foi medido.
+
+## O núcleo como corte numa busca exata (acréscimo de 2026-11-03)
+
+Pedido do Guilherme: testar o núcleo dentro da busca exata. Script: `node nucleo-poda.js todos 7`,
+`amostra 11 100000`, `denso 11 100000`, e `amostra N 2000` e `denso N 2000` para N = 20, 25 e 30 (em
+`experimentos/`).
+
+**Método NUCLEO.**
+
+1. Piso guloso: de cada vértice, junta sempre o candidato com mais vizinhos.
+2. Núcleo para k = piso + 1. Dedução: um clique maior que o piso nunca perde um 4-clique seu, então
+   ele está dentro dos vértices que sobram.
+3. Se sobram menos de k vértices, o piso é ω, sem busca. Senão, roda o BK só nos que sobraram.
+
+Comparado com o BK com corte simples (pc) e com corte por cores, na mesma unidade de passo. Todos os
+métodos deram o mesmo ω em todos os grafos (linha `todos os metodos deram o mesmo ω`).
+
+| grupo | BK pc | BK cores | núcleo + BK cores | núcleo resolve sem busca |
+|---|--:|--:|--:|--:|
+| n=7 todos | 48 | 64 | 287 | 93.63% |
+| n=11 denso | 210 | 269 | 1760 | 85.76% |
+| n=20 denso | 1398 | 1268 | 37020 | 90.80% |
+| n=30, aresta a 1/2 | 1298 | 977 | 8956 | 99.85% |
+| n=30 denso | 11266 | 7415 | 351396 | 82.45% |
+
+Passos no MÁXIMO, das linhas `passos medio / MAXIMO`. A média também perde em todos os grupos:
+n = 30 denso, `BK cores=838`, contra `nucleo+BK cores=34572`.
+
+Leitura:
+
+1. **O núcleo resolve a maioria dos grafos sem busca nenhuma**: de 82.45% a 100%.
+2. **Mas montar o núcleo custa mais que o BK resolver tudo.** Em todos os grupos, o núcleo perde em
+   média e no máximo. A conta é listar os 4-cliques, que crescem como n⁴ em grafo denso, e descascar
+   de novo a cada rodada.
+3. **Quando ele não resolve, corta pouco.** Em n = 30 denso, sobram em média 24.53 dos 30 vértices.
+4. **Conclusão [juizo]:** a informação dos 4-cliques é **forte** (teto quase exato), mas **cara de
+   obter**. No critério do lab, ela não ganha do BK com corte por cores. Para valer a pena, ela
+   precisaria sair da fita sem listar cada 4-clique, por exemplo por popcount de trechos seguidos
+   (D-fita acima). Isso ainda não foi medido.

@@ -494,3 +494,84 @@ O que a saída mostra:
 
 [juizo: o topo de s3 é um bom primeiro passo de uma busca, mas não um certificado; uma regra local de uma linha
 sozinha erra em n = 12, como já tinha acontecido com as peças.]
+
+## ω = 11 e 13: a folga (acréscimo de 2026-11-04)
+
+Pedido do Guilherme: medir a folga entre ω e a peça necessária com ω maior. Script:
+`node nucleo-j.js omegafixo N Q W 7` (peças de 4 a 7; cada núcleo começa do teto do anterior, o que
+não muda o resultado: a rodada ω = 9, n = 18 repetiu os mesmos números). Rodadas: W = 11 com
+N = 16, 20, 24 (Q = 300); W = 13 com N = 18, 22, 26 (Q = 200).
+
+Acerto / maior erro, das linhas `nucleoJ:`:
+
+| ω | n | peça 4 | peça 5 | peça 6 | peça 7 |
+|--:|--:|---|---|---|---|
+| 11 | 16 | 94.00% / 1 | 100.00% / 0 | 100.00% / 0 | 100.00% / 0 |
+| 11 | 20 | 83.33% / 2 | 98.00% / 1 | 100.00% / 0 | 100.00% / 0 |
+| 11 | 24 | 75.00% / 2 | 97.33% / 1 | 100.00% / 0 | 100.00% / 0 |
+| 13 | 18 | 85.50% / 2 | 99.50% / 1 | 100.00% / 0 | 100.00% / 0 |
+| 13 | 22 | 62.00% / 3 | 91.00% / 2 | 99.00% / 1 | 100.00% / 0 |
+| 13 | 26 | 40.50% / 4 | 89.50% / 3 | 99.00% / 2 | 99.50% / 1 |
+
+Passos MÁXIMO, ω = 13, n = 26: `5600942` (peça 4), `35511375` (5), `141650333` (6), `288107841` (7).
+
+**Correção da seção anterior.** O item 1 dela ("com ω fixo, o erro não sobe com n") vale para ω = 7,
+e não em geral. Com ω = 11 e 13, o erro **sobe** com n: a peça 4 vai de 85.50% para 40.50% de acerto
+quando n vai de 18 a 26 (ω = 13). O item 3 ("acompanha ω, não n") fica errado do jeito que foi
+escrito: a peça necessária depende das duas coisas.
+
+Menor peça sem erro na amostra (folga = ω − peça):
+
+| ω | n | menor peça sem erro | folga |
+|--:|--:|--:|--:|
+| 7 | 12–30 | 5 | 2 |
+| 9 | 14–26 | 6 (a 5 errou em n = 22) | 3 |
+| 11 | 16–24 | 6 | 5 |
+| 13 | 18 | 6 | 7 |
+| 13 | 22 | 7 | 6 |
+| 13 | 26 | maior que 7 (não medido acima de 7) | menos de 6 |
+
+Leitura:
+
+1. **A folga cresce com ω**, de 2 (ω = 7) até 7 (ω = 13, n = 18). A peça necessária fica bem abaixo do
+   clique.
+2. **Mas, com ω alto, a peça necessária também sobe com n.** Para ω = 13 ela passa de 6 (n = 18) para
+   7 (n = 22) e para mais de 7 (n = 26). Então a folga encolhe quando o grafo cresce.
+3. **O erro da peça 4 mostra o mesmo de forma mais clara:** 85.50%, 62.00% e 40.50% de acerto para
+   ω = 13 e n = 18, 22 e 26.
+4. **Para a ideia do Guilherme [juizo]:** a escada de peças é polinomial em cada degrau. O degrau que
+   basta depende de ω e de n juntos, e sobe quando os dois sobem. Isso é o que a claim L4 prevê. A
+   pergunta que sobra é a **taxa**: quanto a peça necessária sobe por vértice a mais. Estas amostras
+   (200 a 300 grafos, só sorteio) são pequenas demais para medir essa taxa.
+
+### Por que o topo de s3 errou em n = 12 (2026-11-04)
+
+**Pedido do Guilherme:** abrir um dos grafos em que s3 errou. Comandos: `raiox exemplo 12 AUS` e `depara 12 AUS`,
+com AUS = `1-2,2-4,3-5,4-5,3-6,4-6,2-7,4-7,6-7,2-8,4-8,5-8,1-9,2-9,3-9,4-9,7-9,8-9,2-10,3-10,4-10,6-10,7-10,8-10,9-10,4-11,7-12,11-12`.
+
+```
+G: 12 vértices ... | ω=5 | linhas de G4: 18
+linha (vértices) | s3 | ext | num clique máximo?
+{1,7,8,11}   | 6 | 1 | sim
+{1,5,6,11}   | 6 | 0 | nao
+{1,3,8,11}   | 6 | 1 | sim
+linhas num clique máximo: 5 de 18
+cliques maximais: {1,3,7,8,11} (o único 5-clique) e 13 4-cliques soltos
+```
+
+(O script imprime o nome da linha colando os números, então "15611" = {1,5,6,11}.)
+
+**O que aconteceu:** três linhas empataram no topo com s3 = 6, e uma delas, {1,5,6,11}, não está no 5-clique.
+Pelo `depara`, os 6 vizinhos-por-triângulo dela são {2,5,6,11}, {1,5,7,11}, {1,6,8,11}, {5,6,9,11}, {1,5,10,11} e
+{1,5,6,12}. Cada um entra com um vértice novo **diferente**: 2, 7, 8, 9, 10, 12.
+
+**A forma que engana — "flor":** a linha está muito ligada, mas cada ligação aponta para um lado. Num clique de
+verdade, as ligações **concordam**: no 5-clique {1,3,7,8,11}, os vizinhos de {1,7,8,11} dentro do bloco entram
+todos pelo mesmo vértice, o 3.
+
+- s3 conta ligações, mesmo quando apontam para lados diferentes; por isso a flor empata com o clique.
+- ext conta só os vértices que estendem os 4 triângulos ao mesmo tempo (ligações que concordam); aqui ext separa
+  certo: 1 contra 0.
+
+[hipotese: as 2 falhas de ext em n = 12 são a mesma forma um andar acima — uma flor de 5-cliques que não fecha
+num 6-clique; não conferido.]

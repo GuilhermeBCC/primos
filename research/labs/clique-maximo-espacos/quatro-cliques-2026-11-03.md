@@ -949,3 +949,57 @@ O que a saída mostra:
 fita só aparece quando ω é grande. Por isso todos parecem polinomiais aqui.]
 [relato: a literatura diz que o número de cliques de G(n,1/2) cresce como n^{c·log n}, mais rápido que qualquer
 polinômio e mais devagar que 2ⁿ; de memória, não conferido nesta sessão.]
+
+### Crescimento com n grande (acréscimo de 2026-11-04)
+
+Pedido do Guilherme: "pode fazer para n bem maior". Script novo sem o teto de 30 vértices (conjuntos de várias
+palavras), com os mesmos métodos e a mesma unidade de passo: `experimentos/crescimento-grande.js`. Conferido contra
+os números anteriores: `node experimentos/crescimento-grande.js 0.5 101 120 8,12,16,20` repete as medianas de
+`subida-fita.js familia` e `pares-paralelos.js familia` (BK 45/94/151/236, SUBIDA 55/203/525/1279, busca H'
+51/275/1027/3653). Teto: um método sai dos n seguintes quando passa de 120 s somados num n ("—").
+
+`node experimentos/crescimento-grande.js 0.5 21 120 16,24,32,48,64,96,128,192,256`:
+
+```
+n | ω med | BK | SUBIDA | H' montar | H' busca || p BK | p SUBIDA | p H' montar | p H' busca | segundos BK/SUBIDA/H'
+16 | 5 | 151 | 523 | 1897 | 1072 || - | - | - | - | 0.0/0.0/0.0
+24 | 6 | 326 | 2280 | 10510 | 8256 || 1.9 | 3.6 | 4.2 | 5.0 | 0.0/0.0/0.0
+32 | 6 | 627 | 7011 | 32721 | 31149 || 2.3 | 3.9 | 3.9 | 4.6 | 0.0/0.1/0.1
+48 | 7 | 2012 | 36990 | 162721 | 170742 || 2.9 | 4.1 | 4.0 | 4.2 | 0.0/0.2/1.3
+64 | 8 | 4585 | 129348 | 525226 | 569490 || 2.9 | 4.4 | 4.1 | 4.2 | 0.0/0.8/4.6
+96 | 9 | 22850 | 960315 | 2639724 | 3125134 || 4.0 | 4.9 | 4.0 | 4.2 | 0.0/6.0/28.2
+128 | 10 | 76315 | 3882703 | 8359309 | 11489928 || 4.2 | 4.9 | 4.0 | 4.5 | 0.2/39.3/230.4
+192 | 11 | 498228 | 39312017 | — | — || 4.6 | 5.7 | - | - | 1.0/497.5/0.0
+256 | 12 | 2146743 | — | — | — || 5.1 | - | - | - | 3.8/0.0/0.0
+```
+
+`node experimentos/crescimento-grande.js 0.9 21 120 12,16,20,24,32,40,48,64,96`:
+
+```
+n | ω med | BK | SUBIDA | H' montar | H' busca || p BK | p SUBIDA | p H' montar | p H' busca | segundos BK/SUBIDA/H'
+12 | 8 | 149 | 3187 | 2179 | 1049 || - | - | - | - | 0.0/0.0/0.0
+16 | 10 | 255 | 31156 | 7137 | 5618 || 1.9 | 7.9 | 4.1 | 5.8 | 0.0/0.2/0.0
+20 | 12 | 455 | 160390 | 16819 | 17318 || 2.6 | 7.3 | 3.8 | 5.0 | 0.0/1.7/0.0
+24 | 14 | 785 | 1095717 | 35041 | 65101 || 3.0 | 10.5 | 4.0 | 7.3 | 0.0/16.0/0.1
+32 | 16 | 2471 | 19688136 | 109533 | 512870 || 4.0 | 10.0 | 4.0 | 7.2 | 0.0/396.7/1.1
+40 | 19 | 10576 | — | 269251 | 4388420 || 6.5 | - | 4.0 | 9.6 | 0.0/0.0/44.6
+48 | 21 | 21640 | — | 554706 | 23187130 || 3.9 | - | 4.0 | 9.1 | 0.0/0.0/266.6
+64 | 25 | 150176 | — | — | — || 6.7 | - | - | - | 0.3/0.0/0.0
+96 | 30 | 5845792 | — | — | — || 9.0 | - | - | - | 9.9/0.0/0.0
+```
+
+O que a saída mostra:
+
+1. **Montar H' é polinomial de verdade**: p = 3.9 a 4.2 nas duas famílias, até n = 128 (metade) e n = 48 (denso).
+2. **Nenhuma busca é polinomial.** O p sobe com n em todos os métodos:
+   - BK: de 1.9 para 5.1 (metade, até n = 256) e de 1.9 para 9.0 (denso, até n = 96);
+   - SUBIDA: de 7.9 para 10.5 no denso, já em n = 24 (é a barriga da fita);
+   - busca em H': de 5.8 para 9.6 no denso.
+3. **O BK fica na frente em todo n e nas duas famílias.** Na metade, em n = 128, a busca em H' gasta 11489928 passos
+   contra 76315 do BK. No denso, em n = 48, gasta 23187130 contra 21640.
+4. Na metade, entre n = 48 e 128, o p da busca em H' (4.2–4.5) ficou perto do p do BK (2.9–4.2), mas a distância
+   não diminuiu: 170742/2012, 569490/4585, 3125134/22850, 11489928/76315 [juizo: as razões são perto de 85, 124, 137
+   e 150, ou seja, ainda crescem].
+
+[juizo: a parte polinomial (montar a peça) funciona; a parte que cresce rápido é sempre a busca, e o corte do BK
+continua sendo o mais forte.]

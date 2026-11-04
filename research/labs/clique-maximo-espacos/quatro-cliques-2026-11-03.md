@@ -727,3 +727,51 @@ diferente. Então nenhuma regra que olhe só pares de unidades separa um 5-cliqu
 
 [hipotese: para tratar o 4-clique como unidade sem voltar aos vértices, a relação mínima é de trios (o que três
 unidades dividem), não de pares. É o mesmo defeito que derrubou s3 e ext: os dois só olhavam pares.]
+
+## Subindo a fita a partir dos 4-cliques (acréscimo de 2026-11-04)
+
+Pedido do Guilherme: tirar os 4-cliques que usam aresta faltante e ver como a fita fica quando se sobe as camadas.
+Correção da seção anterior: "pares não bastam" vale para unidades **sem nome**. Na fita cada unidade tem nome (os
+seus 4 vértices), e com o nome a subida é exata.
+
+Regra de subida (D1): um (k+1)-conjunto é clique se e só se todos os seus k-subconjuntos estão vivos. Na prática:
+1. **ligar**: duas unidades que dividem k−1 vértices (em k = 4, a ligação "4-clique: triângulo") dão um candidato;
+2. **conferir**: o candidato só sobe se os outros k−1 subconjuntos dele também estão vivos.
+
+A ligação sozinha **não** garante o 5-clique. Na flor, {T+a} e {T+b} estão ligadas, mas a e b não se ligam, e falta
+a unidade com a e b. Uma conferência resolve: basta olhar a unidade que contém os dois vértices de fora.
+
+Fonte: `node experimentos/subida-fita.js exemplo 8 "4-5,4-6,4-7,4-8"`:
+
+```
+camada k | vivos | candidatos (pares ligados) | falharam na conferência | passos | exemplo de falha
+2 | 24 | 28 | 0 | 28 | -
+3 | 38 | 50 | 12 | 100 | 14 + 15 + 45
+4 | 36 | 48 | 12 | 132 | 124 + 125 + 245
+5 | 21 | 25 | 4 | 92 | 1234 + 1235 + 2345
+6 | 7 | 7 | 0 | 35 | -
+7 | 1 | 1 | 0 | 6 | -
+```
+
+(Na camada 5, as unidades 1234 e 1235 estão ligadas, mas falta 2345, porque 4-5 é aresta faltante.)
+
+Custo no pior caso, contra o BK (`denso N 200`; `emparelhamento 20`), passos médio/MÁXIMO:
+
+```
+n=10: SUBIDA 527/4097    | BK 83/130
+n=12: SUBIDA 1538/20481  | BK 113/231
+n=14: SUBIDA 5183/98305  | BK 156/288
+n=16: SUBIDA 11178/234015| BK 202/544
+emparelhamento n=20, m=5 (ω=15): SUBIDA 1825006 | BK 411
+  vivos por camada: L4=4090 L5=11584 L6=24650 L7=40140 L8=50445 L9=48940 L10=36365 ... L15=32
+```
+
+O que a saída mostra:
+
+1. **A subida é exata**: deu o mesmo ω do BK em todos os grafos medidos (o script para com erro se diferir).
+2. **A fita tem uma barriga.** As camadas crescem até perto de ω/2 e depois encolhem. No pior grafo de n = 14
+   (K14), L7 = 3432 = C(14,7). A subida passa por todas as camadas, e o custo é o tamanho da barriga.
+3. Por isso perde do BK por ordens de grandeza (234015 contra 544 em n = 16).
+
+[hipotese: para a subida ficar barata é preciso não subir a barriga inteira: ou cortar unidades que não chegam a um
+clique grande (é o núcleo de novo), ou descer de cima (testar os conjuntos grandes primeiro, que é o AUSENTES).]

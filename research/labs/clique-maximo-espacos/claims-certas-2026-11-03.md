@@ -632,9 +632,43 @@ entre cópias e semente 11. Não há corte, então os grafos não são os da §1
   o que conta é que a busca comum explode **nesta** família, e que o descascar continua polinomial no número de
   chamadas enquanto o nível não sobe.
 
+## 18. n = 88: o descascar passa a busca comum (acréscimo de 2026-11-03)
+
+**Pedido do Guilherme.** Rodar t = 8 (n = 88) para testar o cruzamento.
+
+`node experimentos/nivel-dois.js grotzsch 8` usa a mesma construção da §17.
+
+| n | ω | busca comum: ms, nós | nível 1: vivos, ms | nível 2: vivos, chamadas de teto, ms | descascar total, ms |
+|---|---|---|---|---|---|
+| 88 | 16 | 11592710, 10875157917 | 88, 41115 | **0**, 3136, 569069 | 610184 |
+
+**Cuidado com o relógio.** Os ms vêm de `performance.now()`, que conta tempo de relógio. Durante a rodada, o processo
+tinha 4330 s de CPU depois de cerca de 2 h 35 de relógio (`Get-Process node`, às 21:28). Então a máquina parou ou
+dividiu a CPU no meio, e o tempo da busca comum, que rodou primeiro, está **inflado**. Por isso a comparação justa
+usa **nós**:
+- em n = 77, a busca comum fez 2504 nós por ms (410691661 nós em 163996 ms, §17);
+- nesse ritmo, os 10875157917 nós de n = 88 levariam cerca de 72 min.
+
+**Leitura.**
+- **M39. Em n = 88, o descascar ganhou da busca comum.** Pelo relógio cru, ele foi 19,0× mais rápido. Pela
+  estimativa corrigida por nós, foi 7,1× mais rápido. Ganha nas duas contas.
+- **M40. Os ritmos de n = 77 para n = 88:**
+  - a busca comum cresceu 26,5× em nós;
+  - o nível 2 cresceu 1,05× em tempo: 569069 contra 541222 ms. O descascar inteiro cresceu 1,13×;
+  - o número de chamadas de teto no nível 2 foi de 2212 para 3136.
+- **O que isso diz, e o que não diz `[juizo]`:**
+  - nesta família, a busca comum explode, e o descascar de nível 2 quase não cresce. O cruzamento ficou entre
+    n = 77 e 88, dentro da faixa prevista na §17;
+  - é **uma** família construída. Nos sorteados G(60, 0.7), a busca comum ganhou por 8166× (§16). O critério do pior
+    caso pede as duas coisas juntas: uma regra que nunca perca feio em nenhuma família;
+  - o nível 2 fechou todo caso medido até aqui. A teoria (L4) diz que alguma família pede níveis cada vez maiores, e
+    essa família ainda não apareceu.
+
 ## Próximo passo
 
-- Medir t = 8 (n = 88). A busca comum deve levar perto de uma hora, pelo ritmo medido. Isso testa o cruzamento.
+- Uma regra que roda os dois ao mesmo tempo (a busca comum e o descascar) e para no primeiro que terminar. No pior caso,
+  ela custa o dobro do melhor dos dois. Medir nas famílias da §15 à §18.
+- Procurar uma família que peça o nível 3: a fábrica da §15 com a nota "sobra do nível 2".
 - Um teto que olhe o grafo inteiro em vez de peças, como o theta (já medido como fraco nas junções de C5). Medir na
   vizinhança de G(60, 0.7), onde a folga é de 1 a 3.
 - Medir se o theta verdadeiro prova a junção perturbada (otimizador melhor).

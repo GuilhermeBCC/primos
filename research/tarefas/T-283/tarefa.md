@@ -4,14 +4,14 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-283
-estado_operacional: criada
+estado_operacional: cancelada
 papel: agente-cientifico
 lab: clique-maximo-espacos
 classe: pesquisa
 prioridade: 5
 criterio_de_morte: PRE-REGISTRO: a hipotese MORRE se, em algum n medido (exaustivo ou adversarial), o maximo de nos com a ordem do replicador, somado ao custo do replicador em passos, for maior ou igual ao maximo da ordem por grau ou da MCQ no mesmo n. Empate conta como morte. Resultado valido de morte: 'densidade continua nao melhora o pior caso da ramificacao'.
 criado_em: 2026-11-04T01:17:32.202Z
-atualizado_em: 2026-11-04T01:17:32.202Z
+atualizado_em: 2026-11-04T01:18:42.256Z
 ---
 
 # T-283 — Motzkin-Straus como modo B continuo: ordem de ramificacao pelo replicador, medida no pior caso

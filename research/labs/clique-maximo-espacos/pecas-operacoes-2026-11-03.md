@@ -315,3 +315,72 @@ Leitura:
    mais vértices de fora, pares cobertos por acaso [hipotese: tendência de 3 pontos].
 3. **Isso descreve a falha, mas não a prevê barato.** A condição depende dos cliques máximos.
    Testá-la sem conhecê-los seria resolver o problema [juizo].
+
+## Atacar a falha de todos os lados (acréscimo de 2026-11-03)
+
+Pedido do Guilherme: "encontrar a falha é o primeiro passo, agora o próximo é atacá-la de todos
+os lados". O critério do lab vale aqui: método geral, medido por **passos no pior caso**
+(memória `clique-criterio-pior-caso`, `regras-de-exclusao.md`). Script:
+`node atacar-falha-peca.js todos 7`, `amostra N 100000` e `denso N 100000` para N = 8 a 11 (em
+`experimentos/`). Passo = uma operação de máscara (AND, OR, contagem) contada nos laços. O exato de
+referência é o BK com pivô, medido na mesma unidade.
+
+**Os ataques:**
+
+| ataque | ideia | tipo |
+|---|---|---|
+| cl0 | a leitura original | piso |
+| tri | peça de triângulo: só falha se os rastros cobrirem todos os trios | piso |
+| descasca | dentro de cada peça, tira o vértice com menos vizinhos até sobrar clique | piso |
+| prof d | peça dentro da peça, d níveis; d = ∞ é exato (ramificação por aresta) | piso, exato em ∞ |
+| teto | maior 2 + cores gulosas dos vizinhos comuns de uma aresta | teto |
+| cert | se piso = teto, acabou; senão roda prof ∞ | exato |
+
+**Erro dos pisos** (linha `erro dos pisos`), no pior grupo medido, `DENSO | n=11`:
+
+```
+cl0=8.4380% (8438) | tri=0.5040% (504) | descasca=0.0000% (0) | prof1=0.0110% (11) | prof2=0.0000% (0)
+```
+
+**Passos médio/MÁXIMO**, mesmo grupo:
+
+```
+cl0=67/468 | tri=163/1618 | descasca=332/1656 | prof1=565/8796 | prof2=2593/66330 | teto=116/473 | cert (exato)=683/35632 | prof inf (exato)=3950/129884 | BK pivo (exato)=60/224
+```
+
+**Certificado por piso = teto:** de `99.23%` (n = 7, todos) até `83.26%` (n = 11, aresta a 1/2)
+e `84.47%` (n = 11, denso).
+
+**O descascar sem erro: caçado.** Ele não errou em nenhum grupo acima, nem em 100000 sorteados de
+12, 14, 16 e 20 vértices (`node atacar-falha-peca.js cacar N 100000`: `descasca < ω: 0`), nem na
+busca adversária `node descasca-adversario.js N 200 3000` para N = 8 a 14
+(`grafos com descasca < ω: 0`). Então o contraexemplo foi **montado**, por dedução:
+
+- clique K de 6 vértices; blocos de K que cobrem cada par **exatamente uma vez**;
+- cada bloco ganha um "enfeite" ligado só a ele, com **muitos vizinhos e clique pequeno**: K₃,₃
+  para bloco de 3, octaedro para bloco de 2;
+- na peça de uv, o enfeite tem mais vizinhos que os vértices de K fora do bloco, e o descasque tira
+  os vértices de K primeiro.
+
+`node descasca-contraexemplo.js`:
+
+```
+A (k=6, 4 blocos K33 + 3 octaedros) | vertices=48 arestas=195 | ω=6 | descasca=5 | cl0=5
+B (k=6, um octaedro por par) | vertices=96 arestas=375 | ω=6 | descasca=5 | cl0=1
+```
+
+Leitura:
+
+1. **Todo piso de uma passada cai.** cl0, tri e descasca erram, e o descasca só cai em grafo
+   montado, porque ele é guloso e o sorteio não acha a armadilha. O caso B mostra a falha do cl0
+   no extremo: dá **1** num grafo com ω = 6.
+2. **O que fica exato é recursão.** prof ∞ e cert nunca erraram, e prof 2 não errou nas amostras.
+   Mas prof d com d fixo também deve cair: basta repetir a construção um nível abaixo [hipotese,
+   não montado].
+3. **No critério do lab, nenhum ataque ganha do BK com pivô.** Em todos os grupos, o MÁXIMO de
+   passos do BK é o menor dos exatos: `BK pivo (exato)=60/224` contra `cert (exato)=683/35632`
+   em n = 11 denso. A família das peças é ramificação por aresta **sem pivô**, e o pivô é o que
+   corta o pior caso [juizo].
+4. **O que se aproveita:** o teto (2 + cores dos vizinhos comuns) é barato (máximo 473 passos
+   naquele grupo) e certifica a resposta em mais de 80% dos grafos medidos. Como poda dentro do BK,
+   isso não foi medido aqui.

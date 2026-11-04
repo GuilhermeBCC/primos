@@ -704,9 +704,48 @@ usa **nós**:
   - ela não muda a teoria (L4): continua existindo grafo onde os dois explodem. O ganho é que cada um cobre o ponto
     fraco do outro nas famílias vistas até aqui.
 
+## 20. Caça ao nível 3 (acréscimo de 2026-11-04)
+
+Pedido do Guilherme: achar um grafo em que o nível 2 ainda deixa vértices vivos. Script:
+`experimentos/nivel-tres.js` (`node experimentos/nivel-tres.js`, cerca de 4,4 h no total). Ele:
+- acha um clique guloso de tamanho k e testa K_{k+1}, nível 1 e depois nível 2, como o lado descascar da §19;
+- sorteia G(70, 0.7), G(70, 0.8) e G(80, 0.75) com semente 13;
+- monta a junção **pura** (sem tirar arestas) de 6 e 7 Grötzsch, onde ω = 2t é conhecido (soma das partes);
+- monta a junção de 9 e 10 Grötzsch sem 20 arestas entre cópias, semente 11, como a §17.
+
+Nota do script: o cabeçalho `research-meta` falhou na montagem (arquivo de cabeçalho ausente no scratchpad, o `sed`
+avisou e a cadeia seguiu) e foi acrescentado depois da corrida. O corpo que rodou é o mesmo.
+
+| grafo | n | guloso k | ω conhecido | nível 1: vivos, ms | nível 2: vivos, arestas vivas, chamadas, ms | veredito |
+|---|---|---|---|---|---|---|
+| G(70, 0.7) | 70 | 13 | — | 70, 20912 | 0, 0, 853, 31866 | nível 2 prova ω = 13 |
+| G(70, 0.8) | 70 | 18 | — | 0, 33534 | — | nível 1 prova ω = 18 |
+| G(80, 0.75) | 80 | 15 | — | 80, 33384 | 0, 0, 1424, 124453 | nível 2 prova ω = 15 |
+| junção pura de 6 Grötzsch | 66 | 12 | 12 | 66, 10191 | **66, 1935, 2001, 201171** | **pede nível ≥ 3** |
+| junção pura de 7 Grötzsch | 77 | 14 | 14 | 77, 18769 | **77, 2681, 2758, 490686** | **pede nível ≥ 3** |
+| junção de 9 Grötzsch sem 20 arestas | 99 | 18 | — | 99, 82500 | 92, 3904, 17548, 8813077 | sobra: guloso abaixo de ω **ou** pede nível ≥ 3 |
+| junção de 10 Grötzsch sem 20 arestas | 110 | 20 | — | 110, 98166 | 110, 5625, 5735, 4335673 | sobra: guloso abaixo de ω **ou** pede nível ≥ 3 |
+
+**Leitura.**
+- **M44. Achada uma família que pede nível ≥ 3: a junção pura de Grötzsch.** Em t = 6 e t = 7 o guloso acha ω
+  (12 e 14), então K_{ω+1} não existe, e mesmo assim o nível 2 não mata **nenhum** vértice (66 de 66, 77 de 77).
+- **M45. Tirar arestas ajudou o descascar.** A junção perturbada de 7 Grötzsch fecha no nível 2 (§17, M38); a pura,
+  com o mesmo n = 77, não fecha. A pura é a mais simétrica: toda aresta enxerga a mesma vizinhança comum.
+- **M46. Os sorteados densos não pedem nível 3.** G(70, 0.7) e G(80, 0.75) fecham no nível 2; G(70, 0.8) fecha no
+  nível 1.
+- **M47. As junções perturbadas de 9 e 10 Grötzsch ficam em aberto.** O guloso achou 2t (18, 20), mas ω não é
+  conhecido, e o nível 2 levou 2,45 h e 1,20 h sem fechar. Não dá para separar "guloso baixo" de "pede nível 3".
+- **O que isso diz `[juizo]`:**
+  - confirma a teoria L4 dentro do descascar: cada nível fixo tem uma família que escapa, e aqui ela apareceu cedo;
+  - a junção pura tem uma regra geral e exata que o descascar não usa: se o **complemento** do grafo se parte em
+    pedaços desligados, ω é a soma de ω de cada pedaço. Isso não é truque de família: vale para todo grafo e custa
+    uma busca de componentes no complemento. Mas a perturbação (tirar arestas entre cópias) liga o complemento e
+    desarma a regra, então ela não resolve a junção perturbada `[hipotese]`.
+
 ## Próximo passo
 
-- Procurar uma família que peça o nível 3: a fábrica da §15 com a nota "sobra do nível 2".
+- Pôr a regra do complemento partido (soma das co-componentes) dentro do teto e medir nas junções puras.
+- Testar se o nível 3 (trincas de vértices) fecha a junção pura de 6 Grötzsch, e a que custo.
 - Um teto que olhe o grafo inteiro em vez de peças, como o theta (já medido como fraco nas junções de C5). Medir na
   vizinhança de G(60, 0.7), onde a folga é de 1 a 3.
 - Medir se o theta verdadeiro prova a junção perturbada (otimizador melhor).

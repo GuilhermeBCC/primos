@@ -702,3 +702,28 @@ O que a saída mostra:
 
 [juizo: a melhor forma depende de quantas arestas faltam: grafo denso → olhar as ausentes; grafo ralo → BK no G.
 Nenhuma forma baseada em 4-cliques ganhou.]
+
+## O 4-clique como unidade: pares não bastam (acréscimo de 2026-11-04)
+
+Enquadramento do Guilherme: o 4-clique é a **unidade** (como um vértice) e o grafo original serve só para
+comparação. A pergunta testada: olhando só as relações entre **pares** de unidades (quantos vértices dividem: 3, 2,
+1 ou 0), dá para saber o ω?
+
+Fonte: `node experimentos/unidades-pares.js`. Compara K5 (ω = 5) com a FLOR (triângulo {0,1,2} e pétalas 3..7
+ligadas só ao triângulo; ω = 4):
+
+```
+== K5 (ω=5): 5 unidades
+  pares por vértices em comum: {"3":10}
+  trios por vértices em comum: {"2":10}
+== FLOR (ω=4): 5 unidades
+  pares por vértices em comum: {"3":10}
+  trios por vértices em comum: {"3":10}
+```
+
+Os dois têm 5 unidades e os 10 pares dividem 3 vértices: **pelos pares, os dois tabuleiros são iguais**, e o ω é
+diferente. Então nenhuma regra que olhe só pares de unidades separa um 5-clique de uma flor. O que separa é o
+**trio**: no 5-clique, três unidades dividem 2 vértices; na flor, dividem 3.
+
+[hipotese: para tratar o 4-clique como unidade sem voltar aos vértices, a relação mínima é de trios (o que três
+unidades dividem), não de pares. É o mesmo defeito que derrubou s3 e ext: os dois só olhavam pares.]

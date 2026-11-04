@@ -767,8 +767,8 @@ não pagar `tFinal` em vizinhanças grandes, e a M50 mostra o preço.
 
 **Leitura.**
 - **M48. A família da §20 cai inteira.** Nas junções puras de 6 a 20 cópias, o teto partido do grafo inteiro já
-  é igual ao guloso, e isso é prova. Com 20 cópias (n = 220) levou 1,9 s. Antes, o nível 2 rodava 201 s e
-  491 s e não fechava (§20).
+  é igual ao guloso, e isso é prova. Com 20 cópias (n = 220) levou 1,9 s. Antes, o nível 2 rodava 201171 ms e
+  490686 ms e não fechava `[relato: §20, saída de nivel-tres.js]`.
 - **M49. Nas junções perturbadas o grafo inteiro não se parte** (1 pedaço), mas as vizinhanças se partem. Na junção
   de 7 cópias, o nível 2 fechou em 238 s, contra 541222 ms na §17, ou seja, 2,27× mais rápido.
 - **M50. A versão sem mínimo pode afrouxar o teto.** Na junção perturbada de 9 cópias, o nível 2 da §20 deixou 92

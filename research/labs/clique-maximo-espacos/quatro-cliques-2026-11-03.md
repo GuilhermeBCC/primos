@@ -917,3 +917,35 @@ O que a saída mostra:
 P = NP. Então "polinomial" aqui só pode ser afirmado por prova, não por medida em n pequeno.]
 [hipotese: para medir crescimento sem ruído, usar uma família fixa e difícil para o BK, em vez do pior caso de
 sorteio.]
+
+### Crescimento numa família fixa (acréscimo de 2026-11-04)
+
+Famílias: G(n,1/2) com semente fixa, **mediana** de 101 grafos por n (a mediana não pula como o máximo), e Paley
+P(p) para p = 5, 13, 17, 29 (p primo ≡ 1 mod 4; o limite de 30 vértices vem das máscaras de 32 bits).
+
+Fontes: `node experimentos/pares-paralelos.js familia 28 101 ordenado` e `node experimentos/subida-fita.js familia 30 101`.
+
+```
+n  | ω med | BK(G) | busca H' | SUBIDA || p BK | p busca H' | p SUBIDA
+8  | 3 | 45  | 51    | 55   || -   | -   | -
+12 | 4 | 94  | 275   | 203  || 1.5 | 4.4 | 3.4
+16 | 5 | 151 | 1027  | 525  || 2.0 | 6.3 | 3.1
+20 | 5 | 236 | 3653  | 1279 || 2.1 | 7.2 | 4.2
+24 | 6 | 310 | 8012  | 2322 || 0.7 | 3.7 | 3.5
+28 | 6 | 485 | 18141 | 4367 || 2.9 | 6.3 | 4.5
+PALEY 29 (ω=4): BK 965 | busca H' 25954 | SUBIDA 3147
+```
+
+(As linhas de n = 10, 14, 18, 22, 26 e 30 estão na saída completa e seguem o mesmo padrão.)
+
+O que a saída mostra:
+
+1. Em G(n,1/2), até n = 28, **os três parecem polinomiais**: BK com p perto de 2, SUBIDA perto de 3–4.5, busca em
+   H' entre 3.1 e 7.2. Nenhum p sobe de forma clara.
+2. **O BK tem o menor p em todo n medido.** Nem a subida nem H' crescem mais devagar que ele nesta família.
+3. Em Paley 29, H' perde feio (25954 contra 965); a subida fica 3 vezes atrás do BK.
+
+[juizo: G(n,1/2) com n ≤ 30 não é difícil de verdade, porque ω fica pequeno (mediana 6 em n = 28). A barriga da
+fita só aparece quando ω é grande. Por isso todos parecem polinomiais aqui.]
+[relato: a literatura diz que o número de cliques de G(n,1/2) cresce como n^{c·log n}, mais rápido que qualquer
+polinômio e mais devagar que 2ⁿ; de memória, não conferido nesta sessão.]

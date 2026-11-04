@@ -15,7 +15,7 @@
 // Para não ligar o mesmo par duas vezes, junta só os k-cliques com o mesmo "prefixo" (os k−1 menores vértices).
 // Passo = 1 por candidato + 1 por conferência. Camada 2 vem do grafo (1 passo por par de vértices).
 // ω = última camada não vazia. Referência: BK com corte por cores (mesma contagem de representacoes-4-cliques.js).
-// Uso: node subida-fita.js exemplo N AUSENTES | denso N Q | emparelhamento NMAX
+// Uso: node subida-fita.js exemplo N AUSENTES | denso N Q | emparelhamento NMAX | familia NMAX Q
 'use strict';
 const [modo, a1, a2] = process.argv.slice(2);
 let passos = 0;
@@ -90,4 +90,26 @@ if (modo === 'exemplo') {
     const r = medir(adjDeAus(N, aus.join(',')), N);
     console.log(`${N} | ${m} | ${r.om} | ${r.fita} | ${r.bk} | ${r.tabela.map(t => `L${t.k}=${t.vivos}`).join(' ')}`);
   }
+}
+
+// Família fixa (pedido de 2026-11-04: medir crescimento numa família fixa e difícil): G(n,1/2) com semente fixa,
+// MEDIANA de Q grafos por n (a mediana não pula como o máximo); e Paley P(p), p primo ≡ 1 (mod 4), a ≡ b quando a − b é
+// resíduo quadrático. Expoente local p entre n e o próximo n: ln(razão)/ln(n2/n1).
+function gnp(n, r) { const adj = new Array(n).fill(0); for (let b = 1; b < n; b++) for (let a = 0; a < b; a++) if (r() < 0.5) { adj[a] |= 1 << b; adj[b] |= 1 << a; } return adj; }
+function paley(p) { const R = new Set(); for (let x = 1; x < p; x++) R.add(x * x % p); const adj = new Array(p).fill(0); for (let a = 0; a < p; a++) for (let b = 0; b < p; b++) if (a !== b && R.has(((a - b) % p + p) % p)) adj[a] |= 1 << b; return adj; }
+const mediana = v => { const s = [...v].sort((x, y) => x - y); return s[s.length >> 1]; };
+const expo = (y1, y2, n1, n2) => (Math.log(y2 / y1) / Math.log(n2 / n1)).toFixed(1);
+
+if (modo === 'familia') {
+  console.log('G(n,1/2), mediana de Q grafos | n | SUBIDA | BK | p SUBIDA | p BK');
+  let ant = null;
+  for (let n = 8; n <= +a1; n += 2) {
+    const r = rng(2026 + n), S = [], B = [];
+    for (let i = 0; i < +a2; i++) { const x = medir(gnp(n, r), n); S.push(x.fita); B.push(x.bk); }
+    const s = mediana(S), b = mediana(B);
+    console.log(`GNP | ${n} | ${s} | ${b} | ${ant ? expo(ant.s, s, ant.n, n) : '-'} | ${ant ? expo(ant.b, b, ant.n, n) : '-'}`);
+    ant = { n, s, b };
+  }
+  ant = null;
+  for (const p of [5, 13, 17, 29]) { const x = medir(paley(p), p); console.log(`PALEY | ${p} | ω=${x.om} | SUBIDA ${x.fita} | BK ${x.bk} | p SUBIDA ${ant ? expo(ant.s, x.fita, ant.n, p) : '-'} | p BK ${ant ? expo(ant.b, x.bk, ant.n, p) : '-'}`); ant = { n: p, s: x.fita, b: x.bk }; }
 }

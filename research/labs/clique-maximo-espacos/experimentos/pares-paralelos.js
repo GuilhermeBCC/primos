@@ -21,7 +21,7 @@
 // Passo = mesma unidade de representacoes-4-cliques.js (1 por nó + 1 por vértice olhado na cor/pivô).
 // Modo busca (pedido de 2026-11-04: "meço só a busca em H' para n maior"): com ordenado ligado, separa o passo de
 //   MONTAR H' do passo da BUSCA em H', e compara a busca com o BK em G, por n, no pior caso (denso) e no emparelhamento.
-// Uso: node pares-paralelos.js contar | denso N Q [ordenado] | emparelhamento NMAX [ordenado] | busca NMAX Q ordenado
+// Uso: node pares-paralelos.js contar | denso N Q [ordenado] | emparelhamento NMAX [ordenado] | busca NMAX Q ordenado | familia NMAX Q ordenado
 'use strict';
 const [modo, a1, a2] = process.argv.slice(2);
 let passos = 0;
@@ -99,4 +99,27 @@ if (modo === 'busca') {
     const emp = m => { const adj = new Array(n).fill((1 << n) - 1).map((x, i) => x & ~(1 << i)); for (let i = 0; i < m; i++) { adj[2 * i] &= ~(1 << 2 * i + 1); adj[2 * i + 1] &= ~(1 << 2 * i); } const x = medir(adj, n); return `${x.pb} | ${x.ph - x.pm}`; };
     console.log(`${n} | ${mb} | ${ms} | ${(ms / mb).toFixed(2)} | ${mm} || ${emp(Math.floor(n / 4))} || ${emp(n / 2)}`);
   }
+}
+
+// Família fixa (pedido de 2026-11-04: medir crescimento numa família fixa e difícil): G(n,1/2) com semente fixa,
+// MEDIANA de Q grafos por n (a mediana não pula como o máximo); e Paley P(p), p primo ≡ 1 (mod 4), a ≡ b quando a − b é
+// resíduo quadrático. Expoente local p entre n e o próximo n: ln(razão)/ln(n2/n1).
+function gnp(n, r) { const adj = new Array(n).fill(0); for (let b = 1; b < n; b++) for (let a = 0; a < b; a++) if (r() < 0.5) { adj[a] |= 1 << b; adj[b] |= 1 << a; } return adj; }
+function paley(p) { const R = new Set(); for (let x = 1; x < p; x++) R.add(x * x % p); const adj = new Array(p).fill(0); for (let a = 0; a < p; a++) for (let b = 0; b < p; b++) if (a !== b && R.has(((a - b) % p + p) % p)) adj[a] |= 1 << b; return adj; }
+const mediana = v => { const s = [...v].sort((x, y) => x - y); return s[s.length >> 1]; };
+const expo = (y1, y2, n1, n2) => (Math.log(y2 / y1) / Math.log(n2 / n1)).toFixed(1);
+
+if (modo === 'familia') {
+  if (!ORD) throw new Error('familia pede ordenado');
+  console.log("G(n,1/2), mediana de Q grafos | n | ω mediano | BK(G) | busca H' | p BK | p busca H'");
+  let ant = null;
+  for (let n = 8; n <= +a1; n += 2) {
+    const r = rng(2026 + n), B = [], H = [], W = [];
+    for (let i = 0; i < +a2; i++) { const x = medir(gnp(n, r), n); B.push(x.pb); H.push(x.ph - x.pm); W.push(x.om); }
+    const b = mediana(B), h = mediana(H);
+    console.log(`GNP | ${n} | ${mediana(W)} | ${b} | ${h} | ${ant ? expo(ant.b, b, ant.n, n) : '-'} | ${ant ? expo(ant.h, h, ant.n, n) : '-'}`);
+    ant = { n, b, h };
+  }
+  ant = null;
+  for (const p of [5, 13, 17, 29]) { const x = medir(paley(p), p); console.log(`PALEY | ${p} | ω=${x.om} | BK ${x.pb} | busca H' ${x.ph - x.pm} | p BK ${ant ? expo(ant.b, x.pb, ant.n, p) : '-'} | p H' ${ant ? expo(ant.h, x.ph - x.pm, ant.n, p) : '-'}`); ant = { n: p, b: x.pb, h: x.ph - x.pm }; }
 }

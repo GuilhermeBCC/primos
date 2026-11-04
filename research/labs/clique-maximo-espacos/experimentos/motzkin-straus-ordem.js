@@ -18,7 +18,7 @@
 //   MS           reordena pela areia do replicador (decrescente) e piso = clique guloso nessa ordem; custo do replicador somado
 //   MS-T         MS com só T voltas do replicador (T = 2, 4, 8), custo cobrado. T = 1 a partir do centro dá a ordem por grau.
 //   MS-sem-custo o mesmo que MS, mas sem cobrar o replicador (só para ver se a ORDEM ajuda, não é candidato)
-// Uso: node motzkin-straus-ordem.js
+// Uso: node motzkin-straus-ordem.js [NMAX=6] [métodos separados por vírgula, padrão todos] [semente=4242]
 const pop = x => { x = x - ((x >>> 1) & 0x55555555); x = (x & 0x33333333) + ((x >>> 2) & 0x33333333); return (((x + (x >>> 4)) & 0x0F0F0F0F) * 0x01010101) >>> 24; };
 let custo = 0;
 const E = (X, Y) => { custo += pop(X); return X & Y; };
@@ -71,8 +71,20 @@ const METODOS = {
   "MS-4": (n, adj) => { const { x } = replicador(n, adj, 4); const a2 = reordena(n, adj, x); return ramifica(n, a2, cliqueGuloso(n, a2)); },
   "MS-8": (n, adj) => { const { x } = replicador(n, adj, 8); const a2 = reordena(n, adj, x); return ramifica(n, a2, cliqueGuloso(n, a2)); },
   "MS-sem-custo": (n, adj) => { const c0 = custo; const { x } = replicador(n, adj); custo = c0; const a2 = reordena(n, adj, x); return ramifica(n, a2, cliqueGuloso(n, a2)); },
+  // Ordens baratas (acréscimo de 2026-11-03, pedido do Guilherme: procurar uma conta tão barata quanto o grau que
+  // chegue perto da ordem do MS-sem-custo). Todas usam o mesmo piso (clique guloso na ordem).
+  // vizinhos: nota = grau, desempate pela soma dos graus dos vizinhos. Custo: 2m (graus) + 2m (somar).
+  "vizinhos": (n, adj) => { const g = adj.map(a => { custo += pop(a); return pop(a); }); const s = adj.map(a => { custo += pop(a); let t = 0; for (let j = 0; j < n; j++) if (a >> j & 1) t += g[j]; return t; }); const a2 = reordena(n, adj, g.map((d, i) => d * n * n + s[i])); return ramifica(n, a2, cliqueGuloso(n, a2)); },
+  // nucleo: descasca sempre o vértice de menor grau no que sobra; quem sai por último fica primeiro (ordem de
+  // degeneração). Custo por retirada: achar o menor (|R|) + atualizar os vizinhos que sobram (|N(v) ∩ R|).
+  "nucleo": (n, adj) => { const g = adj.map(a => { custo += pop(a); return pop(a); }), nota = Array(n); let R = (1 << n) - 1;
+    for (let t = 0; t < n; t++) { custo += pop(R); let v = -1; for (let u = 0; u < n; u++) if (R >> u & 1 && (v < 0 || g[u] < g[v])) v = u; nota[v] = t; R &= ~(1 << v); let N = E(R, adj[v]); while (N) { const u = 31 - Math.clz32(N & -N); N &= N - 1; g[u]--; } }
+    const a2 = reordena(n, adj, nota); return ramifica(n, a2, cliqueGuloso(n, a2)); },
+  // triangulos: nota = número de triângulos que passam pelo vértice (desempate pelo grau). Custo: Σ_v Σ_{u∈N(v)} |N(v)|.
+  "triangulos": (n, adj) => { const g = adj.map(a => pop(a)), t = adj.map((a, v) => { let s = 0, N = a; while (N) { const u = 31 - Math.clz32(N & -N); N &= N - 1; s += pop(E(a, adj[u])); } return s; }); const a2 = reordena(n, adj, t.map((x, i) => x * n + g[i])); return ramifica(n, a2, cliqueGuloso(n, a2)); },
 };
-const NOMES = Object.keys(METODOS);
+const SEL = process.argv[3] ? process.argv[3].split(",") : Object.keys(METODOS);
+const NOMES = SEL;
 const roda = (nm, n, adj) => { custo = 0; const r = METODOS[nm](n, adj); return { w: r.w, nos: r.nos, passos: custo }; };
 const deMascara = (n, g) => { const adj = Array(n).fill(0); let e = 0; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++, e++) if (g / 2 ** e % 2 >= 1) { adj[i] |= 1 << j; adj[j] |= 1 << i; } return adj; };
 const bruto = (n, adj) => { let w = 0; for (let S = 1; S < 1 << n; S++) { let ok = true; for (let v = 0; v < n && ok; v++) if (S >> v & 1 && (S & ~(1 << v) & ~adj[v])) ok = false; if (ok) w = Math.max(w, pop(S)); } return w; };
@@ -90,7 +102,7 @@ for (let n = 3; n <= NMAX; n++) {
 }
 console.log("\n(2) busca adversarial (limite de BAIXO do pior caso): 4 partidas × 1500 trocas de aresta por método; célula = passos (ω, nós)");
 console.log("n  | " + NOMES.map(x => x.padEnd(24)).join(" | "));
-let s = 4242; const rnd = () => (s = (s * 1103515245 + 12345) % 2147483648) / 2147483648;
+let s = Number(process.argv[4] || 4242); const rnd = () => (s = (s * 1103515245 + 12345) % 2147483648) / 2147483648;
 for (const n of [10, 14, 18]) {
   const cel = [];
   for (const nm of NOMES) {

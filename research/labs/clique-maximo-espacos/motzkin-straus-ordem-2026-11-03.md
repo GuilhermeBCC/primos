@@ -106,3 +106,72 @@ conferindo do que a busca economiza") e a do espectro em `camada-de-bits-2026-11
 
 **Pergunta que sobra** `[hipótese]`: existe uma conta tão barata quanto o grau (uma leitura de cada N(i)) que
 chegue perto da ordem do MS-sem-custo? O teste está pronto: é só acrescentar uma linha a `METODOS` no script.
+
+## Ordens baratas (acréscimo de 2026-11-03)
+
+**Pedido do Guilherme:** procurar uma conta tão barata quanto o grau que chegue perto da ordem do MS-sem-custo.
+Três candidatas entraram no script, todas com o mesmo piso (clique guloso na ordem) e o custo cobrado:
+
+| ordem | nota de cada vértice | custo cobrado |
+|---|---|---|
+| vizinhos | grau, com desempate pela soma dos graus dos vizinhos | 2m + 2m |
+| nucleo | quem sai por último ao descascar sempre o vértice de menor grau (ordem de degeneração) | por retirada: \|R\| + \|N(v) ∩ R\| |
+| triangulos | número de triângulos que passam pelo vértice | Σ_v Σ_{u∈N(v)} \|N(v)\| |
+
+Como a busca adversarial é ruidosa, ela rodou com três sementes, e vale o **pior** das três:
+
+```
+node experimentos/motzkin-straus-ordem.js 6 MCQ,grau,vizinhos,nucleo,triangulos,MS-sem-custo 4242
+node experimentos/motzkin-straus-ordem.js 2 MCQ,grau,vizinhos,nucleo,triangulos,MS-sem-custo 7
+node experimentos/motzkin-straus-ordem.js 2 MCQ,grau,vizinhos,nucleo,triangulos,MS-sem-custo 99
+```
+
+Exaustivo (semente 4242), pior caso em passos:
+
+```
+n | MCQ                    | grau                   | vizinhos               | nucleo                 | triangulos             | MS-sem-custo
+3 | 31 (ω=3, 4 nós)        | 30 (ω=3, 1 nós)        | 36 (ω=3, 1 nós)        | 39 (ω=3, 1 nós)        | 36 (ω=3, 1 nós)        | 24 (ω=3, 1 nós)
+4 | 54 (ω=4, 5 nós)        | 48 (ω=4, 1 nós)        | 60 (ω=4, 1 nós)        | 64 (ω=4, 1 nós)        | 72 (ω=4, 1 nós)        | 36 (ω=4, 1 nós)
+5 | 85 (ω=5, 6 nós)        | 70 (ω=5, 1 nós)        | 90 (ω=5, 1 nós)        | 95 (ω=3, 4 nós)        | 130 (ω=5, 1 nós)       | 50 (ω=2, 2 nós)
+6 | 125 (ω=6, 7 nós)       | 111 (ω=4, 5 nós)       | 126 (ω=6, 1 nós)       | 149 (ω=4, 5 nós)       | 216 (ω=6, 1 nós)       | 73 (ω=2, 3 nós)
+CONFERENCIA | ω de todos os métodos = força bruta em 33936 grafos, 0 divergência(s)
+```
+
+Adversarial, pior das três sementes (resumo feito com `node -e` sobre as três saídas; as duas sementes extras
+conferiram ω em 72 grafos cada, 0 divergência):
+
+```
+MCQ           max n=10,14,18: 482 2319 9881 | razao 14/10: 4.81 18/14: 4.26
+grau          max n=10,14,18: 403 1514 4456 | razao 14/10: 3.76 18/14: 2.94
+vizinhos      max n=10,14,18: 413 969 1914 | razao 14/10: 2.35 18/14: 1.98
+nucleo        max n=10,14,18: 500 1109 2055 | razao 14/10: 2.22 18/14: 1.85
+triangulos    max n=10,14,18: 960 2740 6130 | razao 14/10: 2.85 18/14: 2.24
+MS-sem-custo  max n=10,14,18: 209 645 1155 | razao 14/10: 3.09 18/14: 1.79
+```
+
+**Leitura.**
+
+1. **Em n pequeno, o grau ainda ganha.** No exaustivo (n ≤ 6), toda ordem mais rica perde para o grau: o custo
+   extra de 2m ou mais pesa mais que a busca, que já resolve em poucos nós.
+2. **Em n = 14 e 18, "vizinhos" e "nucleo" batem o grau.** Em n = 18: 1914 e 2055 contra 4456. E crescem mais
+   devagar: razão 18/14 de 1.98 e 1.85, contra 2.94 do grau e 1.79 do oráculo. "nucleo" é a que mais se parece
+   com o oráculo no crescimento.
+3. **"triangulos" perde.** Contar triângulos custa caro, e o adversário acha grafos em que essa conta sozinha já
+   passa do total das outras.
+4. **Ainda longe do oráculo:** o MS-sem-custo fica perto da metade de "vizinhos" e "nucleo" em n = 18.
+
+**Ressalvas.**
+
+- **Precedência externa:** usar a ordem de degeneração como ordem inicial já é prática em algoritmos de clique
+  conhecidos `[NÃO LIDO — de memória; nomes e artigos não conferidos]`. "nucleo" não é ideia nova, e o lab ainda
+  não comparou contra a implementação publicada (regra X14).
+- A busca adversarial é só um limite de baixo. Com três sementes, o pior do grau em n = 18 foi de 1973 a 4456:
+  o ruído é do tamanho da diferença entre métodos. O resultado do item 2 é **pista**, não placar.
+- n = 18 é pequeno. A razão entre tamanhos vizinhos é um sinal de crescimento, não uma medida dele.
+
+**Juízo.** As ordens "nucleo" e "vizinhos" são a versão barata mais próxima da ideia do Guilherme: as duas
+olham além do grau, na direção do "miolo mais denso". O ganho aparece só a partir de n ≈ 14, e mede-se com
+adversário fraco.
+
+**Próximo passo natural** `[hipótese]`: um adversário mais forte (mais trocas, mais partidas) e n = 22 ou 26,
+para ver se a razão de crescimento de "nucleo" continua abaixo da do grau.

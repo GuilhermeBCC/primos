@@ -1,0 +1,105 @@
+---
+id: research.labs.clique-maximo-espacos.quatro-cliques-2026-11-03
+tipo_documento: estudo.relatorio
+estado_documental: rascunho
+autoria: Guilherme Farias Lima
+criado_em: 2026-11-03
+atualizado_em: 2026-11-03
+tipo_enunciado: resultado_computacional
+estado_epistemico: em_teste
+rigor: R1
+fase_estudo: exploratorio
+---
+
+# O que a fita dos 4-cliques diz sobre o clique máximo
+
+**Autor intelectual:** Guilherme Farias Lima. A ideia dele: "o 4-clique é a peça chave para
+encontrar o clique máximo; busque na fita de bits o que a informação dos 4-cliques nos dá". A fita é a
+camada L4: um bit por 4-conjunto, no índice do lab. O agente (arquiteto, em chat) deduziu as regras,
+escreveu o script, rodou e registrou.
+
+**Estado:** exploratório, sem parecer de `revisor-critico` nem de `revisor-integrador`
+(`AGENTS.md` §2.5).
+
+**Precedência interna.** `grep` por `4-clique|K4|quatro-clique|camada 4|L_?4` nos `.md` do lab achou
+a contagem de K4 por aresta na tabela de matrizes de
+[[research/labs/clique-maximo-espacos/relatorio-2026-10-29.md]] (linhas 1279–1280) e a camada 4 dos
+modos de [[research/labs/clique-maximo-espacos/camada-de-bits-2026-11-02.md]]. Não achou teto nem
+núcleo por contagem de 4-cliques. Fora do lab, descascar por contagem de cliques pequenos lembra os
+núcleos de k-cliques da literatura [relato: de memória, NÃO LIDO].
+
+## Como reproduzir
+
+Em `experimentos/`, com Node `v26.7.0`:
+
+```
+node quatro-cliques.js todos 7
+node quatro-cliques.js amostra N 100000     (N = 9, 11)
+node quatro-cliques.js denso N 100000       (N = 9, 11)
+node quatro-cliques.js amostra N 2000       (N = 16, 20, 25, 30)
+node quatro-cliques.js denso N 2000         (N = 16, 20, 25, 30)
+node quatro-cliques.js adversario N 30      (N = 8, 10, 12, 14)
+```
+
+## O que a fita dá (deduções)
+
+- **D1. A fita dos 4-cliques decide tudo acima dela.** Para k ≥ 4, S é clique ⟺ todo 4-subconjunto
+  de S é 4-clique, porque cada par de S cabe num 4-subconjunto. Então L4 sozinha determina todas as
+  camadas de cima.
+- **D2. Contagens.** Num clique de k vértices, cada vértice está em C(k−1,3) dos seus 4-cliques, cada
+  aresta em C(k−2,2) e cada triângulo em k−3. Contando quantos 4-cliques tocam cada vértice, aresta e
+  triângulo, sai um teto para ω por vértice (V), por aresta (E) e por triângulo (T).
+- **D3. Núcleo.** Para um k candidato, tira repetidamente o vértice com menos de C(k−1,3) 4-cliques
+  vivos, a aresta com menos de C(k−2,2) e o triângulo com menos de k−3. Um clique de k vértices nunca
+  perde nada. Se sobrarem menos de k vértices, ω < k. O maior k que sobrevive é um teto.
+- **D4. Fita vazia.** L4 vazia ⟺ ω ≤ 3.
+- **Na fita.** Na ordem lexicográfica, os 4-conjuntos com o mesmo primeiro vértice ficam seguidos
+  (`peneira-indice-2026-11-03.md`). A contagem de 4-cliques que **começam** em v é o popcount de um
+  trecho seguido da fita.
+
+## Resultado
+
+Teto = ω, entre os grafos com 4-clique (linha `teto = ω`):
+
+| grupo | V | E | T | núcleo |
+|---|--:|--:|--:|--:|
+| n=7 todos (610555 com 4-clique) | 95.96% | 87.69% | 59.87% | **100.00%** |
+| n=9, aresta a 1/2 | 81.74% | 67.63% | 38.77% | 100.00% |
+| n=11, aresta a 1/2 | 58.98% | 44.76% | 21.30% | 100.00% (86462 de 86466) |
+| n=11 denso | 29.13% | 23.35% | 11.64% | 99.52% |
+| n=20, aresta a 1/2 | 0.45% | 0.15% | 0.00% | 100.00% |
+| n=20 denso | 14.29% | 11.85% | 7.71% | 93.73% |
+| n=30, aresta a 1/2 | 0.00% | 0.00% | 0.00% | 99.90% |
+| n=30 denso | 9.05% | 8.58% | 5.74% | 78.94% |
+
+Excesso do núcleo, n = 30 denso: `+1:204 +2:90 +3:54 +4:12 +5:3`.
+
+Busca adversária (troca de arestas para aumentar núcleo − ω):
+
+```
+ADVERSARIO | n=8 | ... | maior excesso nucleo - ω: 0
+ADVERSARIO | n=10 | ... | maior excesso nucleo - ω: 1 | ω=4 nucleo=5 ...
+ADVERSARIO | n=12 | ... | maior excesso nucleo - ω: 2 | ω=5 nucleo=7 ausentes=[1-2,2-4,2-5,2-7,5-7,2-8,3-8,4-9,2-10,6-10,1-11,3-11,4-11,5-11,6-11,10-11,1-12]
+```
+
+Passos médio/MÁXIMO, n = 30 denso:
+
+```
+listar4=4933/28698 | nucleo=76394/482812 | BK pivo=1433/12198
+```
+
+Leitura:
+
+1. **Os tetos de uma conta só (V, E, T) são fracos.** Em grafo grande com aresta a 1/2, eles quase
+   nunca acertam.
+2. **O núcleo de 4-cliques é forte.** Acertou ω em **todos** os grafos de 7 vértices que têm
+   4-clique, em todos os de n = 9, 16, 20 e 25 sorteados com aresta a 1/2, e não errou na busca
+   adversária de n = 8. Em grafo de aresta a 1/2, ele quase é exato.
+3. **Mas ele não é exato.** Ele perde força em grafo denso (78.94% em n = 30), e a busca adversária
+   acha excesso de 2 já em 12 vértices.
+4. **É polinomial, mas não barato.** Listar os 4-cliques custa no máximo C(n,4) e o descasque é
+   repetido. No critério do lab (pior caso), ele perde do BK com pivô em todos os grupos medidos de
+   n ≥ 9. Em n = 7, o MÁXIMO do núcleo (35) ficou abaixo do BK (48).
+5. **O papel natural do núcleo é o teto num método exato** [hipotese]. Ele dá um teto bom e
+   polinomial, e corta os vértices que não podem estar no clique máximo. Rodar a busca só no que
+   sobra, ou usar o núcleo como poda, ainda não foi medido.

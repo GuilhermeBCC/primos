@@ -105,8 +105,42 @@ Erro = fração dos grafos cujo ω não é o ω da maioria do seu valor de leitu
 4. **Isto é n ≤ 8.** O negativo vale para esta grade e estes tamanhos. Não é prova de que
    nenhuma operação funciona.
 
-## Próximo passo possível [hipotese]
+## "Ligada a uma aresta" em todos os grafos de 7 vértices (acréscimo de 2026-11-03)
 
-Medir só "ligada a uma aresta" em n = 7 inteiro, com a leitura Ω e sem limite de tabela, para
-separar regra de decoreba. Se o erro não for a zero, vale ver quais grafos erram: pode ser o
-mesmo buraco ímpar de [[research/labs/clique-maximo-espacos/claims-certas-2026-11-03.md]].
+Pedido do Guilherme: testar a melhor pista em n = 7 inteiro, sem limite de tabela. Script:
+`node ligada-aresta-n7.js` (em `experimentos/`), 2 s.
+
+Peça da aresta uv: P_uv = {u, v} ∪ (vizinhos comuns de u e v). Para cada aresta, s = |P_uv| e
+m = arestas dentro de P_uv. As leituras da força bruta são somas e máximos desses números. A
+leitura "E, produto, Ω" é Σ m, porque cada aresta dentro de cada peça põe um primo no produto.
+Entra uma leitura nova, a mais direta: **"maior peça que é clique"**, ou seja, o maior s entre
+as arestas com m = s(s−1)/2.
+
+Saída, n = 7 (2097152 grafos), com a tabela de n = 6 aplicada a n = 7:
+
+```
+E-produto-Omega (soma m)   valores= 128 | erro=1.736% (36414/2097152) | tabela n=6 em n=7: contradicoes=132251 sem_resposta=1017818
+E-maiorOmega (max m)       valores=  20 | erro=1.591% (33369/2097152) | tabela n=6 em n=7: contradicoes=6671 sem_resposta=9689
+V-produto-Omega (soma s)   valores=  89 | erro=9.240% (193774/2097152) | tabela n=6 em n=7: contradicoes=342811 sem_resposta=759168
+V-maiorOmega (max s)       valores=   7 | erro=13.016% (272966/2097152) | tabela n=6 em n=7: contradicoes=0 sem_resposta=17725
+maior peca que e clique    valores=   7 | erro=0.065% (1366/2097152) | tabela n=6 em n=7: contradicoes=1365 sem_resposta=1
+```
+
+Leitura:
+
+1. **O 0.03% de n = 6 era decoreba.** Em n = 7, Σ m erra 1.736%. A tabela aprendida em n = 6
+   dá 132251 contradições em n = 7. Não é regra.
+2. **"Maior peça que é clique" é a melhor leitura**: erra 0.065% em n = 7, com só 7 valores.
+   Ela nunca passa de ω, porque a peça é um clique (dedução). Então ela é um **piso**, e o erro
+   é sempre para baixo.
+3. **Onde ela erra: o octaedro.** O exemplo de n = 6 é `G16350`, com 12 arestas, ausentes
+   `[12,34,56]` e todos os graus iguais a 4. Esse é o octaedro: ω = 3, mas os vizinhos comuns de
+   cada aresta são um par **sem** aresta entre si. Então nenhuma peça é clique. O exemplo de
+   n = 7 (`G49118`, ausentes `[12,34,56,27,37,47,57,67]`) é o octaedro com um vértice pendurado
+   no vértice 1. Saída de um decodificador no scratchpad, que lê o número do grafo como bits de
+   aresta.
+4. **Consertar o octaedro pede recursão.** Dentro da peça, seria preciso procurar o maior
+   clique de novo. Isso é o próprio algoritmo de ramificação, não uma conta [juizo].
+
+Os buracos ímpares de [[research/labs/clique-maximo-espacos/claims-certas-2026-11-03.md]] não
+aparecem nos exemplos: o defeito aqui é o octaedro.

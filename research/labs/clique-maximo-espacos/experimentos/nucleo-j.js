@@ -4,7 +4,7 @@
 // estado_documental: rascunho
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-11-03
-// atualizado_em: 2026-11-03
+// atualizado_em: 2026-11-04
 // Pedido do Guilherme (2026-11-03): subir a peça do núcleo de 4 para 5 e 6 vértices (quatro-cliques.js, D3) e ver se o
 // grafo que enganou o núcleo de 4 também engana os de 5 e 6; medir quanto custa cada passo a mais de exatidão.
 // Núcleo de j (dedução, generaliza D2/D3): num k-clique, cada i-subconjunto (1 <= i < j) está em C(k-i, j-i) dos seus
@@ -13,7 +13,7 @@
 // Sem nenhum j-clique: ω < j, e o teto é j - 1.
 // Custo: listar j-cliques (até C(n,j)) + descascar (2^j - 2 subconjuntos por j-clique, por rodada): polinomial em n
 // para j fixo.
-// Uso: node nucleo-j.js testemunhas | node nucleo-j.js denso N Q [JMAX] | node nucleo-j.js adversario N R J
+// Uso: node nucleo-j.js minimo N Q W JMAX | node nucleo-j.js testemunhas | node nucleo-j.js denso N Q [JMAX] | node nucleo-j.js adversario N R J
 // (denso sem JMAX = 6 repete a rodada de 4..6; com JMAX usa só grafos com ω >= JMAX)
 'use strict';
 const [modo, a1, a2, a3] = process.argv.slice(2);
@@ -88,6 +88,18 @@ if (modo === 'testemunhas') { // os grafos que a busca adversária de quatro-cli
   }
   console.log(`OMEGA FIXO | ω=${W} | n=${n} | grafos=${tot} (densidade final ${q.toFixed(2)}) | ${((Date.now() - t0) / 1000).toFixed(1)} s`);
   console.log('  ' + JS.map(j => `nucleo${j}: ${(100 * R[j][0] / tot).toFixed(2)}% erro max ${exc[j]} passos MAX ${R[j][1]}`).join(' | '));
+} else if (modo === 'minimo') { // minimo N Q W JMAX: por grafo, a menor peça j (4..JMAX) cujo teto = ω; sobe j e para no primeiro acerto
+  n = +a1; const Q = +a2, W = +a3, JMAX = +process.argv[6];
+  const r = rng(5050 + 100 * n + W), hist = new Map(); let q = 0.5, tot = 0, tent = 0, pmax = 0, cert = 0;
+  while (tot < Q && tent < 200 * Q) {
+    tent++; const adj = adjDe(() => r() < q), om = omega(adj);
+    if (om !== W) { q = Math.min(0.98, Math.max(0.05, q + (om < W ? 0.01 : -0.01))); continue; }
+    tot++; passos = 0; let cap = Infinity, jm = JMAX + 1;
+    for (let j = 4; j <= JMAX; j++) { const t = tetoJ(adj, j, cap); cap = Math.min(cap, t); if (t === om) { jm = j; if (t === j) cert++; break; } }
+    hist.set(jm, (hist.get(jm) || 0) + 1); pmax = Math.max(pmax, passos);
+  }
+  const h = [...hist].sort((a, b) => a[0] - b[0]).map(([j, c]) => `${j > JMAX ? '>' + JMAX : j}:${c}`).join(' ');
+  console.log(`MINIMO | ω=${W} | n=${n} | grafos=${tot} (densidade final ${q.toFixed(2)}) | menor peça: ${h} | pararam com teto = j: ${cert} | passos MAX ${pmax} | ${((Date.now() - t0) / 1000).toFixed(1)} s`);
 } else if (modo === 'adversario') { // subida: troca arestas para aumentar tetoJ - ω
   n = +a1; const REIN = +a2, J = +a3, r = rng(1212 + n * 10 + J); let melhor = { d: 0 };
   for (let k = 0; k < REIN; k++) {

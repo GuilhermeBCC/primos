@@ -14,12 +14,13 @@
 //   cotas de baixo: Turán: ω >= n / (n - 2m/n); Caro–Wei no complemento: ω >= soma 1/(n - d_v);
 //                   Wilf: ω >= n / (n - λ); existência: c_j > 0 => ω >= j
 //   razões (não são cotas, são estimativas exatas no clique completo K_k): ω ≈ j + (j+1) c_{j+1} / c_j
+//   Aitken: extrapola r_3, r_4, r_5 supondo queda geométrica (pedido de 2026-11-04, depois do modo sequencia)
 // "Certificado" = a melhor cota de baixo encontra a melhor cota de cima: aí ω está provado sem busca.
 // Custo: c_j até J = 5 é polinomial (até C(n,5) cliques); λ por iteração de potência.
-// Uso: node razoes-omega.js todos N | node razoes-omega.js amostra N Q | node razoes-omega.js omegafixo N Q W
+// Uso: node razoes-omega.js sequencia N Q W | node razoes-omega.js todos N | node razoes-omega.js amostra N Q | node razoes-omega.js omegafixo N Q W
 'use strict';
 const [modo, a1, a2, a3] = process.argv.slice(2);
-const J = 5;
+let J = 5; // maior j contado (o modo sequencia sobe até ω + 1)
 let n = 0;
 const pc = m => { let c = 0; while (m) { m &= m - 1; c++; } return c; };
 const bits = m => { const o = []; while (m) { const v = 31 - Math.clz32(m & -m); o.push(v); m &= m - 1; } return o; };
@@ -67,6 +68,10 @@ function avaliar(adj) {
   };
   const raz = {};
   for (let j = 2; j <= J; j++) raz[`razao${j}`] = c[j] > 0 ? Math.round(j + (j + 1) * c[j + 1] / c[j]) : j - 1;
+  { // extrapolação de Aitken (Δ²) da sequência r_j: supõe que r_j - L cai como progressão geométrica; usa r_3, r_4, r_5 (c_j até 6)
+    const rr = j => j + (j + 1) * c[j + 1] / c[j], ok = c[5] > 0;
+    if (ok) { const d1 = rr(4) - rr(3), d2 = rr(5) - rr(4), L = d2 - d1 ? rr(5) - d2 * d2 / (d2 - d1) : rr(5); raz.aitkenR = Math.round(L); raz.aitkenC = Math.ceil(L - EPS); } else raz.aitkenR = raz.aitkenC = raz.razao5;
+  }
   for (const [k, v] of Object.entries(sup)) if (v < om) throw new Error(`cota de cima ${k}=${v} < ω=${om}`);
   for (const [k, v] of Object.entries(inf)) if (v > om) throw new Error(`cota de baixo ${k}=${v} > ω=${om}`);
   const melhorSup = Math.min(...Object.values(sup)), melhorInf = Math.max(...Object.values(inf));
@@ -96,4 +101,11 @@ if (modo === 'todos') { // todos os grafos rotulados de N vértices
   n = +a1; const Q = +a2, W = +a3, r = rng(9090 + 100 * n + W); let q = 0.5, tent = 0;
   while (tot < Q && tent < 200 * Q) { tent++; const adj = adjDe(() => r() < q), om = omega(adj); if (om !== W) { q = Math.min(0.98, Math.max(0.05, q + (om < W ? 0.01 : -0.01))); continue; } somar(avaliar(adj)); }
   relatar(`OMEGA FIXO | ω=${W} | n=${n} | densidade final ${q.toFixed(2)}`);
+}
+if (modo === 'sequencia') { // sequencia N Q W: a razão r_j = j + (j+1) c_{j+1} / c_j para j = 2..W, grafo a grafo
+  // r_j = j exatamente quando c_{j+1} = 0, isto é, quando j >= ω (dedução). Pergunta: a sequência dá para ver ω antes de chegar lá?
+  n = +a1; const Q = +a2, W = +a3, r = rng(4040 + 100 * n + W); J = W + 1; let q = 0.5;
+  while (tot < Q) { const adj = adjDe(() => r() < q), om = omega(adj); if (om !== W) { q = Math.min(0.98, Math.max(0.05, q + (om < W ? 0.01 : -0.01))); continue; } tot++;
+    const c = contar(adj), seq = []; for (let j = 2; j <= W; j++) seq.push((j + (j + 1) * c[j + 1] / c[j]).toFixed(2));
+    console.log(`SEQ | ω=${W} n=${n} | r_2..r_${W}: ${seq.join(' ')}`); }
 }

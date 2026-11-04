@@ -742,9 +742,47 @@ avisou e a cadeia seguiu) e foi acrescentado depois da corrida. O corpo que rodo
     uma busca de componentes no complemento. Mas a perturbação (tirar arestas entre cópias) liga o complemento e
     desarma a regra, então ela não resolve a junção perturbada `[hipotese]`.
 
+## 21. Teto com o complemento partido (acréscimo de 2026-11-04)
+
+Pedido do Guilherme: pôr no teto a regra da §20. Script: `experimentos/complemento-partido.js`
+(`node experimentos/complemento-partido.js "pura de 6,pura de 7"` e, em segundo plano,
+`node experimentos/complemento-partido.js "pura de 10,pura de 20,sem 20"`).
+
+A regra vale para todo grafo. Primeiro, ela parte o complemento de G[W] em pedaços desligados. Todo vértice de um
+pedaço é vizinho de todo vértice dos outros pedaços, então ω é a **soma** de ω dos pedaços. Depois, se o próprio G[W]
+se parte em pedaços desligados, ω é o **máximo** de ω dos pedaços. As duas regras se aplicam de forma recursiva, e o
+teto antigo (`tFinal`) só entra nos pedaços que não se partem. Quando há partição, o script usa **só** a soma ou o
+máximo dos tetos dos pedaços, **sem** tirar o mínimo com o teto antigo do conjunto inteiro. Isso foi escolhido para
+não pagar `tFinal` em vizinhanças grandes, e a M50 mostra o preço.
+
+| grafo | n | pedaços do complemento | guloso k | ω conhecido | teto do grafo inteiro: antigo, partido | nível 1: vivos, ms | nível 2: vivos, chamadas, ms | veredito |
+|---|---|---|---|---|---|---|---|---|
+| junção pura de 6 Grötzsch | 66 | 6 × 11 | 12 | 12 | 15, **12** | 0, 157 | — | o teto partido já prova ω = 12 |
+| junção pura de 7 Grötzsch | 77 | 7 × 11 | 14 | 14 | 18, **14** | 0, 196 | — | o teto partido já prova ω = 14 |
+| junção pura de 10 Grötzsch | 110 | 10 × 11 | 20 | 20 | não medido, **20** | 0, 507 | — | o teto partido já prova ω = 20 |
+| junção pura de 20 Grötzsch | 220 | 20 × 11 | 40 | 40 | não medido, **40** | 0, 1928 | — | o teto partido já prova ω = 40 |
+| junção de 7 Grötzsch sem 20 arestas | 77 | 1 × 77 | 14 | — | 18, 18 | 77, 30430 | 0, 2269, 238414 | nível 2 prova ω = 14 |
+| junção de 9 Grötzsch sem 20 arestas | 99 | 1 × 99 | 18 | — | não medido, 23 | 99, 86677 | 99, 4615, 2847367 | sobra |
+| junção de 10 Grötzsch sem 20 arestas | 110 | 1 × 110 | 20 | — | não medido, 25 | 110, 97643 | 110, 5735, 4024599 | sobra |
+
+**Leitura.**
+- **M48. A família da §20 cai inteira.** Nas junções puras de 6 a 20 cópias, o teto partido do grafo inteiro já
+  é igual ao guloso, e isso é prova. Com 20 cópias (n = 220) levou 1,9 s. Antes, o nível 2 rodava 201 s e
+  491 s e não fechava (§20).
+- **M49. Nas junções perturbadas o grafo inteiro não se parte** (1 pedaço), mas as vizinhanças se partem. Na junção
+  de 7 cópias, o nível 2 fechou em 238 s, contra 541222 ms na §17, ou seja, 2,27× mais rápido.
+- **M50. A versão sem mínimo pode afrouxar o teto.** Na junção perturbada de 9 cópias, o nível 2 da §20 deixou 92
+  vivos, e este deixou 99. Somar os tetos dos pedaços pode dar mais que o teto antigo do conjunto inteiro. O conserto
+  é usar o menor dos dois, mas isso custa um `tFinal` a mais por chamada. Não está medido.
+- **M51. As junções perturbadas de 9 e 10 cópias continuam em aberto.** O nível 2 rodou 0,79 h e 1,12 h e não fechou.
+  O ω delas continua desconhecido.
+- **O que isso diz `[juizo]`:** a regra é geral e barata, e matou uma família que escapava de todo nível fixo
+  testado. Ela não resolve a teoria L4. Tirar poucas arestas entre as cópias liga o complemento e desarma a regra no
+  grafo inteiro, então a família perturbada segue sendo o caso difícil.
+
 ## Próximo passo
 
-- Pôr a regra do complemento partido (soma das co-componentes) dentro do teto e medir nas junções puras.
+- Usar o menor entre o teto partido e o teto antigo (M50) e medir nas junções perturbadas de 9 e 10 cópias.
 - Testar se o nível 3 (trincas de vértices) fecha a junção pura de 6 Grötzsch, e a que custo.
 - Um teto que olhe o grafo inteiro em vez de peças, como o theta (já medido como fraco nas junções de C5). Medir na
   vizinhança de G(60, 0.7), onde a folga é de 1 a 3.

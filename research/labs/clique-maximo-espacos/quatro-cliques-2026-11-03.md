@@ -1003,3 +1003,39 @@ O que a saída mostra:
 
 [juizo: a parte polinomial (montar a peça) funciona; a parte que cresce rápido é sempre a busca, e o corte do BK
 continua sendo o mais forte.]
+
+## Regra dos índices: k-cliques que formam um (k+1)-clique (acréscimo de 2026-11-04)
+
+Pedido do Guilherme: olhar os índices dos 4-cliques que formam um 5-clique entre si, depois os dos 5-cliques que
+formam um 6-clique, e procurar uma regra.
+
+Fonte: `node experimentos/indices-subida.js exemplo 8` (trechos):
+
+```
+5-conjunto 12345 | tira | subconjunto | índice | salto até o próximo | R1 prevê
+                   x5=5 | 1234 | 0  | 1  | 1
+                   x4=4 | 1235 | 1  | 4  | 4
+                   x3=3 | 1245 | 5  | 10 | 10
+                   x2=2 | 1345 | 15 | 20 | 20
+                   x1=1 | 2345 | 35 | -  | -
+6-conjunto 123456 | x6..x1 | 12345 12346 12356 12456 13456 23456 | índices 0 1 4 10 20 35 | saltos 1 3 6 10 15
+6-conjunto 134678 | x6..x1 | índices 23 24 25 29 33 53 | saltos 1 1 4 4 20
+```
+
+Regras (dedução; S = x1 < … < x(k+1), D_i = S sem x_i):
+
+- **Ordem fixa.** Os k+1 filhos ficam sempre na ordem D_(k+1), D_k, …, D_1. Tirar o vértice MAIOR dá o menor índice;
+  tirar o MENOR dá o maior.
+- **R1 (salto).** idx(D_i) − idx(D_(i+1)) = C(n − x_i, k − i + 1) − C(n − x_(i+1), k − i + 1). O primeiro salto é
+  sempre x(k+1) − x_k: os dois filhos mais baixos estão no mesmo trecho (é o par "ligado" das seções anteriores).
+- **R2 (peso).** Com y = n − x, idx(A) = C(n,k) − 1 − Σ_i C(y_i, k − i + 1). O pai S tem os termos
+  T_j = C(y_j, k + 2 − j). O filho D_i fica com os termos do pai **depois** de i iguais, perde o termo i, e os termos
+  **antes** de i descem um grau: C(y_j, k + 1 − j).
+
+As duas regras valem igual de 4→5 e de 5→6 (é a mesma regra para todo k). Conferido em todo (k+1)-conjunto
+(`node experimentos/indices-subida.js conferir 14`): de n = 6 a 14, R1 e R2 certas em todos. Em n = 14:
+R1 8008/8008 e R2 10010/10010 (4→5), R1 15015/15015 e R2 18018/18018 (5→6).
+
+O que a regra dá: a partir dos vértices do candidato, os k+1 endereços saem por k+1 contas, sem procurar.
+[juizo: a regra diz ONDE conferir, não QUANTOS candidatos existem; o número de candidatos é o mesmo da subida, e a
+barriga continua.]

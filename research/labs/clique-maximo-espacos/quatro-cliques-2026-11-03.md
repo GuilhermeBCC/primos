@@ -1039,3 +1039,40 @@ R1 8008/8008 e R2 10010/10010 (4→5), R1 15015/15015 e R2 18018/18018 (5→6).
 O que a regra dá: a partir dos vértices do candidato, os k+1 endereços saem por k+1 contas, sem procurar.
 [juizo: a regra diz ONDE conferir, não QUANTOS candidatos existem; o número de candidatos é o mesmo da subida, e a
 barriga continua.]
+
+## A passada pelas arestas também apaga ligações (acréscimo de 2026-11-04)
+
+Observação do Guilherme: ao passar pelas arestas ausentes, somem os 4-cliques **e também as conexões** entre os
+4-cliques que sobram. Era o sentido da pergunta anterior ("ligação entre dois 4-cliques já dá um 5-clique").
+
+Regra (dedução): dois k-cliques ligados (dividem k−1 vértices) têm um **par de fora**, os 2 vértices que não dividem.
+A união é um (k+1)-clique se e só se o par de fora é aresta. Então a passada, para cada aresta ausente {u,v}, apaga
+também toda ligação cujo par de fora é {u,v}, e **toda ligação que sobra já é um (k+1)-clique**, sem outra
+conferência. A flor (seções anteriores) é exatamente uma ligação que a passada apaga. Com isso, a frase do Guilherme
+fica certa, e a objeção da flor cai.
+
+Fonte: `node experimentos/ligacoes-validas.js testar 10 100` e `testar 12 50`:
+
+```
+k=4→5 | n=10 | pares ligados 29633 | sobrevivem 26660 | apagados 2973 | "sobrevive ⇔ união é 5-clique" certo em 29633/29633
+k=5→6 | n=10 | pares ligados 19799 | sobrevivem 17625 | apagados 2174 | certo em 19799/19799
+k=4→5 | n=12 | pares ligados 28785 | sobrevivem 24650 | apagados 4135 | certo em 28785/28785
+k=5→6 | n=12 | pares ligados 57499 | sobrevivem 52080 | apagados 5419 | certo em 57499/57499
+```
+
+**Consequência para a subida:** basta 1 conferência por candidato (o par de fora é aresta?), em vez de k−1.
+`node experimentos/ligacoes-validas.js subida N 200`, passos médio/MÁXIMO:
+
+```
+n=10: confere k−1 subconjuntos 499/4097       | confere só o par de fora 343/1981
+n=14: confere k−1 subconjuntos 4807/70144     | confere só o par de fora 2310/24967
+n=18: confere k−1 subconjuntos 57814/1507330  | confere só o par de fora 19560/393027
+n=22: confere k−1 subconjuntos 704795/15929088| confere só o par de fora 187129/3542509
+```
+
+Mesmo ω nos dois jeitos em 200/200 grafos de cada n.
+
+O que a saída mostra: a regra é exata, e corta o pior caso da subida em 2 a 4.5 vezes. [juizo: os candidatos
+continuam sendo um por par ligado, e o número de pares ligados ainda passa pela barriga; o crescimento não muda de
+tipo. Em n = 22 o pior caso (3542509) segue muito acima do BK (1106 em `pares-paralelos.js busca 22 60 ordenado`,
+outra semente).]

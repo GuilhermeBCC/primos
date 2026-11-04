@@ -575,3 +575,35 @@ todos pelo mesmo vértice, o 3.
 
 [hipotese: as 2 falhas de ext em n = 12 são a mesma forma um andar acima — uma flor de 5-cliques que não fecha
 num 6-clique; não conferido.]
+
+### A falha de ext em n = 12: a flor um andar acima (2026-11-04)
+
+**Pedido do Guilherme:** abrir uma falha de ext. Comandos: `raiox exemplo 12 AUS` e `depara 12 AUS`, com AUS =
+`2-4,1-5,2-5,3-5,4-5,2-7,4-7,3-8,6-8,4-9,5-9,2-10,7-10,8-10,2-11,5-11,7-11,9-11,3-12,5-12,6-12,7-12,11-12`.
+
+```
+G: 12 vértices ... | ω=6 | linhas de G4: 37
+linha (vértices) | s3 | ext | num clique máximo?
+{1,3,6,9}   | 14 | 3 | nao
+{1,3,6,10}  | 14 | 3 | sim
+cliques maximais: {1,3,4,6,10,11} (o único 6-clique), {1,2,3,6,9}, {1,3,6,7,9}, {1,3,6,9,10}, {1,2,8,9,12}, ...
+```
+
+**A hipótese da rodada anterior se confirma neste grafo.** As duas linhas empatam em s3 = 14 e em ext = 3:
+
+- {1,3,6,9} cresce para 2, 7 e 10, e esses três **não se ligam entre si**: 2-7, 2-10 e 7-10 estão na lista de
+  ausentes. Então ela vira três 5-cliques separados ({1,2,3,6,9}, {1,3,6,7,9}, {1,3,6,9,10}, todos maximais no
+  `depara`) que não fecham num 6-clique. É a **flor de 5-cliques**.
+- {1,3,6,10} cresce para 4, 9 e 11, e 4-11 **se liga** (não está na lista de ausentes). Isso fecha o 6-clique
+  {1,3,4,6,10,11}.
+
+**O padrão das duas falhas:**
+
+| andar | sinal | engana com | o que separa |
+|---|---|---|---|
+| 4-cliques | s3 (ligações por triângulo) | flor de 4-cliques | ext: as ligações concordam num vértice? |
+| 5-cliques | ext (vértices que estendem) | flor de 5-cliques | os vértices de ext se ligam entre si? |
+
+[juizo: cada andar conserta a flor do andar de baixo olhando um andar acima. Perguntar "os vértices de ext formam
+um clique, e de que tamanho?" é rodar a mesma busca de novo dentro de ext, que é o que o BK já faz. Então este
+caminho, sozinho, volta para a busca.]

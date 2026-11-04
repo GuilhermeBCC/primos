@@ -153,3 +153,24 @@ Leitura:
 4. **O que isso muda no custo:** zero repetição. Cada não-clique é tocado uma vez. O total ainda é o
    número de não-cliques, que cresce como 2ⁿ. Repetição zero por outro caminho (construir em vez de
    apagar) já estava em `experimentos/peneira-sem-repeticao.js` (2026-11-01).
+
+## Onde a fita ficou, depois do grafo dos 4-cliques (acréscimo de 2026-11-04)
+
+O Guilherme perguntou como ficou a fita de bits. Rodei de novo `node experimentos/peneira-indice.js` (9 min 19 s)
+e a saída é a mesma de antes:
+
+```
+CONFERENCIA | sorteados n=8..22 | acertos 640/640
+  n=18 | bits=262125 | peneira=13346341/25991333 | de cima=13197856/25991349 | BK pivo=198/630
+```
+
+Ligação com o que se mediu em 2026-11-04 (`quatro-cliques-2026-11-03.md`, seção "outras formas de guardar os
+4-cliques"):
+
+1. **A camada de 4-cliques é um pedaço da fita.** O tabuleiro G4 é a camada L4 da fita, com C(n,4) bits. Pela
+   D1, ela sozinha decide todas as camadas de cima. Mas as formas que listam os 4-cliques perderam para o BK no
+   pior caso, pelo mesmo motivo da fita inteira: pagam por cada candidato antes de começar.
+2. **A regra EXATA de apagar sem repetir é o método AUSENTES.** A regra EXATA chama o mesmo problema, menor, a
+   cada aresta ausente. O método AUSENTES faz isso com corte: para cada aresta ausente, ou tira u, ou tira v, e
+   para quando não pode ganhar. Foi a única forma que às vezes ganhou de BASE (pior caso 232 contra 256 em n = 12,
+   364 contra 544 em n = 16). [juizo: a fita com poda, pedida na leitura 4 acima, é esse método.]

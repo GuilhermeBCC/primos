@@ -1,0 +1,19 @@
+---
+id: research.historico.labs-clique-maximo-espacos-algoritmo-em-construcao
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/labs/clique-maximo-espacos/algoritmo-em-construcao.md
+criado_em: 2026-11-04
+atualizado_em: 2026-11-04
+---
+
+# Histórico — algoritmo-em-construcao.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-11-04 | arquiteto | ordem do dono em chat, 2026-11-04 | criacao | Guilherme pediu um lugar fixo para o algoritmo em construcao (passada pelas arestas + relacionar ligacoes); registra a parte 1 como O(n^5) por deducao e medida (experimentos/passada-arestas.js 8..40: 0 erros, ligacoes vivas = 10x 5-cliques, p cai para 5) e a parte 2 como aberta | 6cfd6015e741 |

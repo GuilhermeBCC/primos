@@ -11,6 +11,10 @@ atualizado_em: 2026-11-01
 
 # LAB-CLIQUE-MAXIMO-ESPACOS — clique-maximo-espacos
 
+> **Algoritmo em construção do Guilherme (continuar daqui):**
+> [[research/labs/clique-maximo-espacos/algoritmo-em-construcao.md]]. A parte 1 (passada pelas
+> arestas) é polinomial. A parte 2 (relacionar as ligações que sobraram) está aberta.
+
 ## Objeto
 
 Em que nível L da escada de filtros (vértices L=1, arestas L=2, triângulos L=3, ...) o filtro de L-cliques, combinado com um clique guloso, já prova o clique máximo omega de cada família de grafos — e quanto custa cada nível. Pergunta de partida do Guilherme: vértices, arestas e cliques são a mesma informação (o mesmo número N, um bit por par) vista em espaços diferentes.

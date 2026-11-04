@@ -142,3 +142,59 @@ Leitura:
    obter**. No critério do lab, ela não ganha do BK com corte por cores. Para valer a pena, ela
    precisaria sair da fita sem listar cada 4-clique, por exemplo por popcount de trechos seguidos
    (D-fita acima). Isso ainda não foi medido.
+
+## Núcleos de 5 e de 6 (acréscimo de 2026-11-03)
+
+O Guilherme observou: n⁴ é polinomial, e, se o resto do algoritmo também for, o caminho está certo.
+Isso levou a subir a peça para 5 e 6 vértices. Para j fixo, o núcleo de j continua polinomial. Script:
+`node nucleo-j.js testemunhas`, `denso N 3000` para N = 14, 18, 22, e `adversario N 40 J` para
+N = 12, 14, 16 e J = 4, 5, 6 (em `experimentos/`).
+
+**Núcleo de j (dedução, generaliza D2 e D3).** Num clique de k vértices, cada subconjunto de i
+vértices (1 ≤ i < j) está em C(k−i, j−i) dos seus j-cliques. Tira repetidamente o j-clique que tem
+algum subconjunto abaixo disso. Sem nenhum j-clique, ω < j.
+
+**Nos grafos que enganaram o núcleo de 4:**
+
+```
+TESTEMUNHA n=10 | ω=4 | nucleo4=5 | nucleo5=4 | nucleo6=5
+TESTEMUNHA n=12 | ω=5 | nucleo4=7 | nucleo5=6 | nucleo6=5
+TESTEMUNHA n=14 | ω=5 | nucleo4=7 | nucleo5=6 | nucleo6=5
+```
+
+Aqui o núcleo de 6 acerta só porque esses grafos não têm 6-clique (a regra "sem j-clique, ω < j"). Em
+n = 10, essa mesma regra dá 5 para ω = 4. Então os núcleos de j diferentes devem ser combinados pelo
+**menor** teto.
+
+**Em grafos densos com ω ≥ 6** (o teste justo, linha `nucleoJ:`):
+
+| n | núcleo 4: acerto / maior erro | núcleo 5 | núcleo 6 | passos MÁXIMO 4 / 5 / 6 |
+|--:|---|---|---|---|
+| 14 | 96.89% / 3 | 99.65% / 2 | 99.91% / 1 | 140552 / 337140 / 749492 |
+| 18 | 92.65% / 3 | 98.93% / 2 | 99.86% / 1 | 662585 / 2599274 / 8186490 |
+| 22 | 88.61% / 3 | 97.40% / 2 | 99.61% / 1 | 2111762 / 11858676 / 47919418 |
+
+**Busca adversária** (agora só com grafos de ω ≥ J; a primeira versão aceitava grafo sem J-clique, e o
+"acerto de graça" virava falso erro):
+
+```
+ADVERSARIO | n=16 | nucleo4 | ... | maior excesso: 2 | ω=6 ...
+ADVERSARIO | n=16 | nucleo5 | ... | maior excesso: 1 | ω=6 ...
+ADVERSARIO | n=16 | nucleo6 | ... | maior excesso: 0
+```
+
+Leitura:
+
+1. **Cada peça maior erra menos.** Nos densos medidos, o maior erro cai de 3 (peça 4) para 2 (peça 5)
+   e para 1 (peça 6), e o acerto sobe em todos os n.
+2. **Nenhum é exato.** O núcleo de 6 errou por 1 em grafos densos sorteados de 14, 18 e 22 vértices.
+   A busca adversária não achou esses casos: ela é mais fraca que o sorteio aqui, então o "0" dela não
+   prova nada.
+3. **O preço de cada passo a mais de exatidão.** Em n = 22, o MÁXIMO de passos vai de 2111762 (peça
+   4) para 11858676 (peça 5) e para 47919418 (peça 6). O expoente cresce com j: n⁴, n⁵, n⁶.
+4. **A forma que a intuição do Guilherme ganha [hipotese].** Para cada j fixo, o núcleo de j é
+   polinomial e erra em algum grafo. Para ser exato em todo grafo, j teria de crescer com ω, e aí o
+   custo n^j deixa de ser polinomial. Isso é a claim L4 de
+   [[research/labs/clique-maximo-espacos/claims-certas-2026-11-03.md]] vista por dentro. A pergunta
+   que fica aberta e mensurável: **quão rápido o erro cai quando j sobe**, e se basta um j pequeno
+   para grafos de um tamanho dado.

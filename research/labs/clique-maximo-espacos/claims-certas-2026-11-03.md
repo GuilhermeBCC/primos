@@ -780,9 +780,34 @@ não pagar `tFinal` em vizinhanças grandes, e a M50 mostra o preço.
   testado. Ela não resolve a teoria L4. Tirar poucas arestas entre as cópias liga o complemento e desarma a regra no
   grafo inteiro, então a família perturbada segue sendo o caso difícil.
 
+## 22. Teto partido com mínimo (acréscimo de 2026-11-04)
+
+Pedido do Guilherme: consertar a M50. Mesmo script, com a variável `MINIMO=1`
+(`MINIMO=1 node experimentos/complemento-partido.js "sem 20"`). Quando há partição, o teto passa a ser o menor entre a
+soma (ou o máximo) dos pedaços e o `tFinal` do conjunto inteiro. Sem `MINIMO`, o script faz o mesmo que na §21.
+
+| junção de t Grötzsch sem 20 arestas | n | guloso k | nível 1: vivos, ms | nível 2: vivos, chamadas, ms | quebras co, g | veredito |
+|---|---|---|---|---|---|---|
+| t = 7 | 77 | 14 | 77, 36705 | 0, 2206, 358934 | 1721, 965 | nível 2 prova ω = 14 |
+| t = 9 | 99 | 18 | 99, 113754 | **0**, 9337, 7167169 | 6123, 5316 | **nível 2 prova ω = 18** |
+| t = 10 | 110 | 20 | 110, 126217 | 110, 5735, 7589246 | 2853, 2898 | sobra |
+
+**Leitura.**
+- **M52. A junção perturbada de 9 Grötzsch está provada: ω = 18.** É o primeiro fechamento dela: a §20 (só `tFinal`)
+  deixou 92 vivos, e a §21 (só partido) deixou 99. O nível 2 levou 1,99 h.
+- **M53. A junção perturbada de 10 Grötzsch continua em aberto.** O número de chamadas (5735) e de quebras
+  (2853, 2898) é igual ao da §21, então o mínimo não matou nenhuma aresta a mais ali. Só ficou mais lento: 2,11 h, ou
+  1,89× o tempo da §21. Também é igual ao número de chamadas da §20.
+- **M54. O preço do mínimo:** em t = 7, o nível 2 levou 359 s, 1,51× o da §21. Na junção pura de 6, o nível 1
+  levou 2819 ms, contra 157 ms sem mínimo (teste rápido do mesmo script).
+- **O que isso diz `[juizo]`:** o mínimo é a versão certa da regra, porque nunca fica pior que nenhum dos dois tetos.
+  Ele custa mais tempo. A junção de 10 Grötzsch não se mexe com nenhuma das três versões, então lá o gargalo é outro:
+  ou ω > 20, ou o nível 2 não basta.
+
 ## Próximo passo
 
-- Usar o menor entre o teto partido e o teto antigo (M50) e medir nas junções perturbadas de 9 e 10 cópias.
+- Descobrir ω da junção perturbada de 10 Grötzsch: rodar a busca comum em segundo plano, por horas, ou o nível 2 de
+  K_{22} (testar se ω ≤ 21), que diz se o guloso estava baixo.
 - Testar se o nível 3 (trincas de vértices) fecha a junção pura de 6 Grötzsch, e a que custo.
 - Um teto que olhe o grafo inteiro em vez de peças, como o theta (já medido como fraco nas junções de C5). Medir na
   vizinhança de G(60, 0.7), onde a folga é de 1 a 3.

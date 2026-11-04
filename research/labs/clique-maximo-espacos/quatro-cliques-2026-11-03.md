@@ -885,3 +885,35 @@ O que a saída mostra: **a hipótese caiu.** A busca em H' cresce **mais rápido
 sobe de 4.16 (n = 8) para 73.27 (n = 22). No emparelhamento a razão fica entre 1.3 e 2.9, sem cair.
 [juizo: o clique pela metade não compensa ter perto de n²/2 peças em vez de n; o corte por cores em H' é mais fraco,
 porque uma cor de H' junta arestas e não vértices.]
+
+### Crescimento, não tamanho (acréscimo de 2026-11-04)
+
+Ponto do Guilherme: passos a mais em n pequeno não importam; o que importa é o crescimento, porque o polinomial vence
+o exponencial quando n sobe. Teste: expoente local p = ln(passos(n+2)/passos(n)) / ln((n+2)/n). Se o crescimento for
+polinomial de grau d, p para perto de d; se for exponencial, p sobe junto com n.
+
+Fonte: `node experimentos/crescimento.js 22 60` (lê `pares-paralelos.js busca 22 60 ordenado`):
+
+```
+n→n+2 | BK(G) denso | busca H' denso | montar H' | BK(G) emp n/4 | busca H' emp n/4
+8→10  | 1.8 | 3.1  | 3.8 | 1.9 | 2.7
+12→14 | 2.7 | 3.0  | 4.4 | 2.0 | 2.9
+16→18 | 0.8 | 2.3  | 3.4 | 2.0 | 3.0
+18→20 | 2.1 | 11.2 | 4.5 | 1.8 | 2.4
+20→22 | 4.3 | 5.7  | 3.9 | 2.0 | 3.0
+```
+
+O que a saída mostra:
+
+1. **Montar H' é polinomial**: p fica perto de 4 (de 3.4 a 4.5), como a conta n⁴/8 previa.
+2. **No emparelhamento, os dois são polinomiais até aqui**: BK com p perto de 2, busca em H' com p perto de 2.5–3.
+   Nessa família o BK já é polinomial, então o H' não tem como ganhar no crescimento.
+3. **Nos densos sorteados, o p pula muito** (busca H': 3.1, 6.5, 3.0, 8.5, 2.3, 11.2, 5.7). O pior caso de 60
+   grafos sorteados é ruidoso demais para dizer se o crescimento é polinomial ou exponencial com n ≤ 22.
+4. **A subida da fita é exponencial no pior caso**, e isso não depende de medida (dedução): no grafo completo K_n, a
+   camada do meio tem C(n, n/2) peças vivas, e a subida passa por todas. C(n, n/2) cresce como 2ⁿ/√n.
+
+[relato: clique máximo é NP-difícil (Karp, 1972). Um método exato que fosse polinomial em TODO grafo provaria
+P = NP. Então "polinomial" aqui só pode ser afirmado por prova, não por medida em n pequeno.]
+[hipotese: para medir crescimento sem ruído, usar uma família fixa e difícil para o BK, em vez do pior caso de
+sorteio.]

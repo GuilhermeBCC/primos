@@ -144,3 +144,51 @@ Leitura:
 
 Os buracos ímpares de [[research/labs/clique-maximo-espacos/claims-certas-2026-11-03.md]] não
 aparecem nos exemplos: o defeito aqui é o octaedro.
+
+**Nota de correção (mesmo dia).** O 0.065% do item 2 é o erro de **tabela**: os grafos fora do ω
+da maioria do seu valor. A falha de verdade, cl < ω, é maior. Em n = 7 ela atinge 1827 grafos
+(0.0871%), pela saída de `node maior-peca-clique.js todos 7`. A tabela esconde a diferença
+porque, em alguns valores, a maioria já é o ω errado.
+
+## "Maior peça que é clique" de 8 a 11 vértices (acréscimo de 2026-11-03)
+
+Pedido do Guilherme: testar a leitura em 8, 9, 10 e 11 vértices. Script:
+`node maior-peca-clique.js todos 8` e `node maior-peca-clique.js amostra N 1000000` para
+N = 9, 10, 11 (em `experimentos/`, Node `v26.7.0`). Aqui **erro = cl < ω**, sem tabela.
+
+- n = 8 cabe inteiro (2^28 grafos rotulados, 158 s).
+- De 9 a 11 não cabe, então vai por amostra: 1000000 grafos com cada aresta a 1/2, que é a mesma
+  distribuição de "todos", e 1000000 com densidade sorteada, para chegar em ω alto [relato: o intervalo da densidade
+  está no cabeçalho de `maior-peca-clique.js`].
+
+| n | grafos | aresta a 1/2 | densidade sorteada | maior falta ω − cl vista |
+|--:|---|--:|--:|--:|
+| 7 | todos | 0.0871% | — | 3 |
+| 8 | todos | 0.1421% | — | 4 |
+| 9 | amostra | 0.2523% | 3.2230% | 5 |
+| 10 | amostra | 0.4916% | 5.4866% | 6 |
+| 11 | amostra | 0.9163% | 8.6028% | 7 |
+
+Linhas de saída, n = 8 e n = 11:
+
+```
+TODOS | n=8 | grafos=268435456 | erro=0.1421% (381493) | 158.0 s
+AMOSTRA p=1/2 | n=11 | grafos=1000000 | erro=0.9163% (9163) | 2.2 s
+AMOSTRA densidade sorteada | n=11 | grafos=1000000 | erro=8.6028% (86028) | 2.3 s
+   exemplo: ω=6 cl=1 ausentes=[2-4,4-6,5-6,3-7,5-8,7-8,6-9,8-9,5-10,1-11,10-11]
+```
+
+Leitura:
+
+1. **O erro cresce com n.** Com aresta a 1/2, ele fica perto do dobro a cada vértice a mais:
+   0.087, 0.142, 0.252, 0.492, 0.916%. A tendência aponta para a leitura falhar na maioria dos
+   grafos grandes [hipotese: extrapolação de 5 pontos, não medida acima de 11].
+2. **Em grafo denso a falha é grande e funda.** Com densidade sorteada, o erro vai a 8.6% em
+   n = 11, e a falta chega a ω − cl = 7. Há casos com **cl = 1 e ω = 6**: em todas as arestas, os
+   vizinhos comuns têm alguma aresta ausente, então nenhuma peça é clique. Um só par ausente
+   perto de cada aresta basta para estragar a peça.
+3. **Os erros se concentram no ω do meio.** Em n = 11, densidade sorteada: ω ≤ 3 quase não erra,
+   e ω ≥ 9 não erra. O erro fica em ω de 4 a 8. Nos dois extremos a peça já é o clique inteiro
+   ou quase.
+4. **Conclusão:** a leitura é um piso correto (cl ≤ ω sempre), mas **não é uma regra para ω**.
+   O octaedro de n = 6 era o primeiro caso de uma família que cresce.

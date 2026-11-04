@@ -5,6 +5,8 @@
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-11-04
 // atualizado_em: 2026-11-04
+// MINIMO=1 (pedido do Guilherme, 2026-11-04, §21 M50): quando há partição, usa o menor entre a soma/máximo dos pedaços
+// e o tFinal do conjunto inteiro. Sem MINIMO, o comportamento é o da §21.
 // Pedido do Guilherme (2026-11-04, claims-certas §20): pôr no teto a regra do complemento partido.
 // Regra (vale para todo grafo): se o complemento de G[W] se parte em pedaços soltos W1..Wr, todo vértice de Wi é
 // vizinho de todo vértice de Wj, então ω(G[W]) = Σ ω(G[Wi]) ≤ Σ teto(Wi). Se G[W] mesmo se parte, ω = max ω(G[Wi]).
@@ -149,14 +151,14 @@ function omegaContado(A, V0) { let best = 0; function cores(P) { const cl = []; 
 // ainda deixa vértices vivos. Não roda a busca comum (em Grötzsch com t ≥ 9 ela levaria horas): parte do clique guloso
 // k e testa K_{k+1}. Se o nível 2 zera, ω = k está provado. Se sobra algo, há duas leituras: o guloso ficou abaixo de ω,
 // ou o grafo pede nível ≥ 3. Para distinguir, a saída traz o ω conhecido quando há (junção pura: soma das partes).
-const quebras = { co: 0, g: 0 };
+const quebras = { co: 0, g: 0 }, MINIMO = process.env.MINIMO === "1";
 function pedacos(W, liga) { const resto = new Set(W), out = [];
   while (resto.size) { const s = resto.values().next().value, p = [s], fila = [s]; resto.delete(s);
     while (fila.length) { const v = fila.pop(); for (const u of [...resto]) if (liga(u, v)) { resto.delete(u); p.push(u); fila.push(u); } } out.push(p); }
   return out; }
 function tPartido(A, W) { if (!W.length) return 0;
-  const co = pedacos(W, (u, v) => !A[u][v]); if (co.length > 1) { quebras.co++; return co.reduce((s, P) => s + tPartido(A, P), 0); }
-  const g = pedacos(W, (u, v) => A[u][v]); if (g.length > 1) { quebras.g++; return Math.max(...g.map(P => tPartido(A, P))); }
+  const co = pedacos(W, (u, v) => !A[u][v]); if (co.length > 1) { quebras.co++; const soma = co.reduce((s, P) => s + tPartido(A, P), 0); return MINIMO ? Math.min(soma, tFinal(A, W)) : soma; }
+  const g = pedacos(W, (u, v) => A[u][v]); if (g.length > 1) { quebras.g++; const mx = Math.max(...g.map(P => tPartido(A, P))); return MINIMO ? Math.min(mx, tFinal(A, W)) : mx; }
   return tFinal(A, W); }
 function cliqueGuloso(A) { const n = A.length; let melhor = [];
   for (let s = 0; s < n; s++) { const K = [s]; let C = [...Array(n).keys()].filter(u => A[s][u]);
@@ -166,6 +168,7 @@ const sel = (process.argv[2] || "todos").split(",");
 const cand = [6, 7, 10, 20].map(t => [`juncao pura de ${t} Grotzsch`, () => juncao(grotzsch(), t), 2 * t])
   .concat([7, 9, 10].map(t => [`juncao de ${t} Grotzsch sem 20 arestas entre copias`, () => perturba(juncao(grotzsch(), t), 20, 11, rng(11)), null]))
   .filter(([nome]) => sel[0] === "todos" || sel.some(x => nome.includes(x)));
+console.log(`MODO | ${MINIMO ? "minimo entre teto partido e tFinal (MINIMO=1)" : "so o teto partido (padrao, §21)"}`);
 console.log("PARTIDO | grafo | n | co-pedacos do grafo inteiro (tamanhos) | guloso k | ω conhecido | teto do grafo inteiro: antigo, partido | nivel 1: vivos, ms | nivel 2: vivos, chamadas, ms | quebras co, g | veredito");
 for (const [nome, f, wC] of cand) { const A = f(), n = A.length, V = [...Array(n).keys()], k = cliqueGuloso(A);
   const co = pedacos(V, (u, v) => !A[u][v]).map(p => p.length).sort((a, b) => b - a);

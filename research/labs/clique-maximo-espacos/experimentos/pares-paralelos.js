@@ -1,0 +1,86 @@
+// research-meta
+// id: research.labs.clique-maximo-espacos.experimentos.pares-paralelos
+// tipo_documento: evidencia.codigo
+// estado_documental: rascunho
+// autoria: Guilherme Farias Lima
+// criado_em: 2026-11-04
+// atualizado_em: 2026-11-04
+// Observação do Guilherme (2026-11-04): "o 4-clique é uma peça homogênea do grafo quando analisamos as arestas (só
+// temos arestas adjacentes e paralelas)".
+// Parte 1 (contagem): em K_k, quantos pares de arestas são adjacentes (dividem 1 vértice) e paralelos (não dividem
+//   nenhum), e quantos de cada um cada aresta vê.
+// Parte 2 (teste): usar o par PARALELO como peça. Grafo H: vértice = aresta de G; duas arestas se ligam em H quando
+//   são paralelas e as 4 arestas cruzadas existem (o par forma um 4-clique). Dedução: m arestas paralelas, duas a
+//   duas ligadas em H, juntam 2m vértices dois a dois ligados em G: um 2m-clique. E todo k-clique de G tem
+//   floor(k/2) arestas paralelas assim. Para pegar o ímpar, H' acrescenta os vértices de G como peças de peso 1
+//   (ligadas à aresta {a,b} quando v ~ a e v ~ b; duas peças de peso 1 nunca se ligam); as arestas pesam 2.
+//   Então ω(G) = maior peso de clique em H'. Mede com BK de peso (corte: soma do maior peso de cada cor).
+// Variante ORDENADO (quebra de simetria; cada clique de G vira UM só clique de H'): duas arestas só se ligam se os
+//   intervalos não se cruzam (b < c), e o vértice de peso 1 só se liga a arestas que ficam inteiras abaixo dele.
+//   Assim o k-clique v1<…<vk vira só o emparelhamento (v1v2)(v3v4)… mais vk se k é ímpar.
+// Passo = mesma unidade de representacoes-4-cliques.js (1 por nó + 1 por vértice olhado na cor/pivô).
+// Uso: node pares-paralelos.js contar | denso N Q [ordenado] | emparelhamento NMAX [ordenado]
+'use strict';
+const [modo, a1, a2] = process.argv.slice(2);
+let passos = 0;
+const ORD = process.argv.includes('ordenado');
+const pc = m => { let c = 0; while (m) { m &= m - 1; c++; } return c; };
+const bits = m => { const o = []; while (m) { const v = 31 - Math.clz32(m & -m); o.push(v); m &= m - 1; } return o; };
+// BK de G (referência), igual ao do lab
+function cores(adj, S) { let k = 0; while (S) { k++; let livre = S, cls = 0; while (livre) { passos++; const v = 31 - Math.clz32(livre & -livre); cls |= 1 << v; livre &= ~(adj[v] | 1 << v); } S &= ~cls; } return k; }
+function bk(adj, V) { let best = 0; (function rec(r, P, X) { passos++; if (!P) { if (!X) best = Math.max(best, r); return; } if (r + cores(adj, P) <= best) return; let piv = -1, m = -1; for (const u of bits(P | X)) { passos++; const g = pc(P & adj[u]); if (g > m) { m = g; piv = u; } } for (const v of bits(P & ~adj[piv])) { rec(r + 1, P & adj[v], X & adj[v]); P &= ~(1 << v); X |= 1 << v; } })(0, V, 0); return best; }
+// H' com BigInt
+const bb = m => { const o = []; let i = 0; while (m) { if (m & 1n) o.push(i); m >>= 1n; i++; } return o; };
+function hLinha(adj, n, ord) {
+  const E = []; for (let a = 0; a < n; a++) for (const b of bits(adj[a] & ~((2 << a) - 1))) E.push([a, b]);
+  const N = E.length + n, w = [], H = new Array(N).fill(0n);
+  for (let i = 0; i < E.length; i++) w.push(2); for (let v = 0; v < n; v++) w.push(1);
+  const liga = (i, j) => { H[i] |= 1n << BigInt(j); H[j] |= 1n << BigInt(i); };
+  for (let i = 0; i < E.length; i++) {
+    const [a, b] = E[i], comum = adj[a] & adj[b];
+    for (let j = i + 1; j < E.length; j++) { passos++; const [c, d] = E[j]; if ((comum >> c & 1) && (comum >> d & 1) && (!ord || b < c || d < a)) liga(i, j); }
+    for (const v of bits(comum)) { passos++; if (!ord || v > b) liga(i, E.length + v); }
+  }
+  return { E, N, w, H };
+}
+function bkPeso({ N, w, H }) {
+  let best = 0;
+  const limite = P => { let s = 0; while (P) { let livre = P, cls = 0n, mx = 0; while (livre) { passos++; const v = bb(livre & -livre)[0]; mx = Math.max(mx, w[v]); cls |= 1n << BigInt(v); livre &= ~(H[v] | 1n << BigInt(v)); } s += mx; P &= ~cls; } return s; };
+  (function rec(r, P) {
+    passos++; if (r > best) best = r; if (!P) return;
+    if (r + limite(P) <= best) return;
+    for (const v of bb(P)) { rec(r + w[v], P & H[v]); P &= ~(1n << BigInt(v)); if (!P || r + limite(P) <= best) return; }
+  })(0, (1n << BigInt(N)) - 1n);
+  return best;
+}
+function rng(s) { return () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function medir(adj, n) {
+  passos = 0; const w = bk(adj, (1 << n) - 1), pb = passos;
+  passos = 0; const h = hLinha(adj, n, ORD), pm = passos, om = bkPeso(h), ph = passos;
+  if (om !== w) throw new Error(`H' deu ${om}, BK deu ${w}`);
+  return { om, pb, pm, ph, nH: h.N };
+}
+if (modo === 'contar') {
+  console.log('k | arestas | pares adjacentes | pares paralelos | por aresta: adjacentes | por aresta: paralelas');
+  for (let k = 3; k <= 8; k++) {
+    const E = []; for (let a = 0; a < k; a++) for (let b = a + 1; b < k; b++) E.push([a, b]);
+    let ad = 0, pa = 0; for (let i = 0; i < E.length; i++) for (let j = i + 1; j < E.length; j++) { const s = new Set([...E[i], ...E[j]]).size; if (s === 3) ad++; else pa++; }
+    console.log(`${k} | ${E.length} | ${ad} | ${pa} | ${2 * ad / E.length} | ${2 * pa / E.length}`);
+  }
+} else if (modo === 'denso') {
+  const n = +a1, Q = +a2, r = rng(4321 + n); let mb = 0, mh = 0, sb = 0, sh = 0, mm = 0;
+  for (let i = 0; i < Q; i++) {
+    const q = 0.3 + 0.68 * r(), adj = new Array(n).fill(0);
+    for (let b = 1; b < n; b++) for (let a = 0; a < b; a++) if (r() < q) { adj[a] |= 1 << b; adj[b] |= 1 << a; }
+    const m = medir(adj, n); sb += m.pb; sh += m.ph; mb = Math.max(mb, m.pb); mh = Math.max(mh, m.ph); mm = Math.max(mm, m.pm);
+  }
+  console.log(`DENSO n=${n} grafos=${Q} | H' deu o mesmo ω do BK em todos | passos medio/MAXIMO: BK(G) ${(sb / Q).toFixed(0)}/${mb} | H' montar+BK ${(sh / Q).toFixed(0)}/${mh} (só montar, MAX ${mm})`);
+} else if (modo === 'emparelhamento') {
+  console.log("n | m | ω | BK(G) passos | H' vértices | H' montar | H' total passos");
+  for (let N = 8; N <= +a1; N += 4) for (const m of [N / 4, N / 2].map(Math.floor)) {
+    const adj = new Array(N).fill((1 << N) - 1).map((x, i) => x & ~(1 << i));
+    for (let i = 0; i < m; i++) { adj[2 * i] &= ~(1 << 2 * i + 1); adj[2 * i + 1] &= ~(1 << 2 * i); }
+    const r = medir(adj, N);
+    console.log(`${N} | ${m} | ${r.om} | ${r.pb} | ${r.nH} | ${r.pm} | ${r.ph}`);
+  }
+}

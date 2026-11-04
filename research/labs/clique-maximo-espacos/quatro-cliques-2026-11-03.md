@@ -819,3 +819,50 @@ O que a saída mostra: o índice troca "conferir pares" por "4 palavras por 4-cl
 metade ou menos (8008 → 4004 em n = 14). Mas ainda paga 1 vez por 4-clique vivo. [juizo: em n = 14 o pior caso
 4004 é 4 × C(14,4) = 4 × 1001, ou seja, o grafo completo.] E o E de trechos é a mesma conta que o BK com bits faz
 (cortar a vizinhança comum), feita para todos os 4-cliques em vez de só os que o corte deixa.
+
+## O 4-clique visto pelas arestas: adjacentes e paralelas (acréscimo de 2026-11-04)
+
+Observação do Guilherme: olhando as arestas, o 4-clique é uma peça homogênea; entre duas arestas só existem duas
+relações, **adjacentes** (dividem 1 vértice) e **paralelas** (não dividem nenhum).
+
+Contagem (`node experimentos/pares-paralelos.js contar`):
+
+```
+k | arestas | pares adjacentes | pares paralelos | por aresta: adjacentes | por aresta: paralelas
+3 | 3 | 3 | 0 | 2 | 0
+4 | 6 | 12 | 3 | 4 | 1
+5 | 10 | 30 | 15 | 6 | 3
+```
+
+O 4-clique é o **menor** clique que tem par paralelo: cada aresta tem exatamente 1 paralela. São 3 pares paralelos,
+e cada um sozinho já define o 4-clique (as 2 arestas paralelas mais as 4 cruzadas).
+
+**Teste: usar o par paralelo como peça.** Grafo H': vértice = aresta de G; duas arestas se ligam quando são
+paralelas e as 4 cruzadas existem. m arestas duas a duas ligadas juntam um 2m-clique (dedução: cada dois vértices
+estão na mesma aresta ou em duas arestas ligadas). Para o ímpar, os vértices de G entram como peças de peso 1, e as
+arestas pesam 2. ω(G) = maior peso de clique em H'. **O clique procurado fica pela metade.**
+
+Medido: H' deu o mesmo ω do BK em todos os grafos (`denso 8..14 100` e `emparelhamento 16`; o script para com erro
+se diferir).
+
+Sem cuidado, explode: um 2m-clique vira muitos emparelhamentos iguais (simetria). Variante **ordenado**: duas arestas
+só se ligam se os intervalos não se cruzam (b < c), e a peça de peso 1 fica acima de todas. Assim cada clique vira
+um só emparelhamento ((v1v2)(v3v4)…). Passos médio/MÁXIMO:
+
+```
+                         sem ordem                ordenado            BK(G)
+denso n=12:  H' 17411/595033   →   1604/3999   | 112/178
+denso n=14:  H' 81668/2614006  →   3562/9916   | 154/270  (montar H', MAX 5061)
+emparelhamento n=16 m=4 (ω=12): sem ordem 6934561 → ordenado 8739 (montar 8182) | BK 269
+```
+
+O que a saída mostra:
+
+1. **A quebra de simetria é o que salva**: em n = 14, o pior caso cai de 2614006 para 9916.
+2. Ordenado, quase todo o custo é **montar** H' (8182 de 8739 em n = 16, m = 4). A busca em si custou
+   8739 − 8182 = 557 [juizo: subtração das duas colunas], contra 269 do BK em G.
+3. Montar é polinomial [juizo: um passo por par de arestas, perto de n⁴/8], e a parte exponencial é a busca.
+   Mesmo assim, ainda perde do BK em G no pior caso medido.
+
+[hipotese: o ganho de "clique pela metade" só aparece se a busca em H' crescer mais devagar que a de G quando n
+sobe; com n ≤ 16, ainda não dá para ver.]

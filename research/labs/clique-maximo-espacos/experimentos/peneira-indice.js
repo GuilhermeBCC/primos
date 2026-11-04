@@ -52,7 +52,7 @@ function apagarNaCamada(B, T, n, k, a, b) {
     const lim = temA ? b - 1 : a;
     for (let x = prev + 1; x <= lim; x++) {
       const falta = 1 + (temA || x === a ? 0 : 1);
-      if (r < falta) break;
+      if (r < falta) continue; // x < a pede 2 posições depois (a e b); x = a pede só 1: não pode parar o laço
       rec(i + 1, x, rank + C[n - prev][r + 1] - C[n - x + 1][r + 1], temA || x === a);
     }
   })(0, 0, 0, false);
@@ -132,7 +132,7 @@ for (const n of [5, 6]) {
 }
 // 2. passos: médio e MÁXIMO por n, densidade sorteada (critério do lab: o máximo)
 console.log('PASSOS medio / MAXIMO (densidade sorteada, 200 grafos por n):');
-for (const n of [10, 14, 18, 22]) {
+for (const n of [10, 14, 18]) {
   const r = rng(77 + n), s = { peneira: [0, 0], 'de cima': [0, 0], 'BK pivo': [0, 0] };
   for (let i = 0; i < 200; i++) {
     const q = 0.05 + 0.93 * r(), adj = adjDe(n, () => r() < q);

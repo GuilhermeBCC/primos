@@ -251,7 +251,61 @@ Isso é bom e ruim:
 O difícil continua sendo subir: a subida só troca o grafo grande por muitos grafos menores do mesmo
 tipo.
 
+## Conferência entre trechos (teste de 2026-11-04)
+
+**Pedido do Guilherme:** "pode testar". A ideia é o próximo passo proposto no chat: um m-clique aparece
+ao mesmo tempo em todos os `C(m,3)` trechos dos triângulos dentro dele. Então um teto que exige esse
+apoio de muitos trechos juntos pode ser mais justo que o teto de um trecho sozinho.
+
+**O teto TRECHO (dedução).**
+- O trecho de um triângulo `C` é o grafo dos vizinhos comuns dos 3 vértices. As ligações vivas
+  entre os 4-cliques `C+x` são as arestas entre os `x` (regra do par de fora).
+- Para um `m` candidato, o triângulo é **forte** se as cores gulosas do seu trecho dão ≥ `m − 3`.
+  No trecho só conta o `x` cujos 3 triângulos novos (`{a,b,x}`, `{a,c,x}`, `{b,c,x}`) também são
+  fortes.
+- Repete até parar. Se não sobra triângulo forte, ω < `m`.
+- **Nunca fica abaixo de ω.** Num m-clique, todo triângulo dele vê os outros `m − 3` vértices, e as
+  cores de um grafo com `(m − 3)`-clique são ≥ `m − 3`. O script também confere isso e para se
+  falhar; não falhou.
+- **Custo:** polinomial (triângulos `O(n^3)`, cores `O(n^2)`, rodadas e valores de `m` limitados).
+
+**Sorteados.** Fonte: `node experimentos/trechos-consistencia.js 41`, com as mesmas sementes de
+`parte2-exploratorio.js`.
+- TRECHO acertou ω em **todos** os 576 grafos com 5-clique (soma da coluna "TRECHO exato").
+- O NUCLEO5 errou até 4 (G(28,0.9)), e as cores até 5.
+- "Fechou sem busca" em G(28,0.9) subiu de 6/41 (piso = menor de CORES e NUCLEO5) para 30/41 (piso =
+  TRECHO). O que falta agora é o **piso** (clique guloso), não o teto.
+- **Custo:** TRECHO gasta mais passos que o BK em todo n medido. Por exemplo, em G(28,0.9) o pior caso
+  foi 819372 contra 4555.
+
+**Grafos difíceis.** Fonte: `node experimentos/trechos-consistencia.js dificil`.
+
+| grafo | n | ω | teto CORES | teto TRECHO |
+|---|--:|--:|--:|--:|
+| junção de 2 C5 | 10 | 4 | 6 | 4 |
+| junção de 3 C5 | 15 | 6 | 9 | 6 |
+| junção de 4 C5 | 20 | 8 | 12 | 9 |
+| junção de 5 C5 | 25 | 10 | 15 | 12 |
+| junção de 6 C5 | 30 | 12 | 18 | 15 |
+| Paley 29 | 29 | 4 | 10 | 4 |
+
+- **TRECHO não é exato.** Na junção de t cópias de C5, o erro é 0, 0, 1, 2, 3 para t = 2..6. Ele
+  cresce com t.
+- O motivo é o mesmo de sempre: o teto de cada trecho são cores, e cada C5 pede 3 cores para um
+  clique de 2 [juizo: o ciclo ímpar é a obstrução que `claims-certas` §8–§9 já tratou com peças].
+- A busca adversária não achou erro. Ela faz 1500 trocas de aresta (`it < 1500` no modo `dificil` de
+  `trechos-consistencia.js`), com 3 sementes, para n = 10, 12, 14. Mas ela
+  deriva para grafos de ω pequeno, onde TRECHO é fácil. Isso não conta como prova.
+
+**Leitura [juizo].** É o teto mais justo que o lab já mediu com custo polinomial: errou 0 nos
+sorteados e menos que a metade das cores nas junções de C5. Mas não é exato, e o erro na família
+montada cresce. Logo não fecha a parte 2.
+
 ## Próximos passos possíveis
+
+0. **Trocar as cores dentro de cada trecho por um teto que conhece ciclos ímpares** (a regra das peças
+   de `claims-certas` §8–§14), ou por TRECHO de novo, dentro do trecho (nível 2). Medir se a junção de
+   C5 fecha e quanto o custo sobe.
 
 1. Medir quantas ligações vivas cada 5-clique tem com outros 5-cliques (o "grau" na fita de
    ligações), em G(n,1/2) e em Paley. Ver se esse número separa ω.

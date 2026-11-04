@@ -49,7 +49,48 @@ function tabela(titulo, adj, n) {
 }
 function bits32(x) { let c = 0; while (x) { x &= x - 1n; c++; } return c; }
 function rng(s) { return () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-if (modo === 'depara') { // depara N AUSENTES: cada clique de G -> o bloco que ele vira em G4, medido na tabela
+if (modo === 'raiox') { // raiox exemplo N AUSENTES | raiox medir N Q
+  // Raio-x de cada linha q de G4 (um 4-clique), sem núcleo:
+  //   s3, s2, s1, s0 = quantas outras linhas dividem 3, 2, 1, 0 vértices com q (espectro de cruzamento);
+  //   ext  = vizinhos comuns dos 4 vértices de q em G (quantos 5-cliques contêm q);
+  //   minT = menor c4 entre os 4 triângulos de q.
+  //   noMax = q está dentro de algum clique máximo? (ω do G restrito a ext, + 4 == ω).
+  // Pergunta: a linha com o MAIOR valor de um sinal está sempre num clique máximo? Empate conta no pior caso: se
+  // alguma linha empatada no topo não está num clique máximo, conta como falha (critério do lab).
+  const raio = (adj, n) => {
+    const { Q } = grafo4(adj, n); if (!Q.length) return null;
+    const om = omegaArr(adj.map(BigInt), n), ct = new Map();
+    for (const x of Q) for (const v of bits(x)) { const t = x & ~(1 << v); ct.set(t, (ct.get(t) || 0) + 1); }
+    const rows = Q.map(q => {
+      const s = [0, 0, 0, 0]; for (const p of Q) if (p !== q) s[pc(p & q)]++;
+      let N = (1 << n) - 1; for (const v of bits(q)) N &= adj[v];
+      const sub = bits(N), sa = sub.map(v => BigInt(bits(adj[v] & N).reduce((m, u) => m | 1 << sub.indexOf(u), 0)));
+      const omSub = sub.length ? omegaArr(sa, sub.length) : 0;
+      return { q, s3: s[3], s2: s[2], s1: s[1], s0: s[0], ext: pc(N), minT: Math.min(...bits(q).map(v => ct.get(q & ~(1 << v)))), noMax: 4 + omSub === om };
+    });
+    return { om, rows };
+  };
+  const SINAIS = ['s3', 's2', 's1', 'ext', 'minT'];
+  if (a1 === 'exemplo') {
+    const n = +a2, adj = adjDeAus(n, process.argv[5] || ''), R = raio(adj, n);
+    console.log(`G: ${n} vértices, ausentes [${process.argv[5] || 'nenhuma'}] | ω=${R.om} | linhas de G4: ${R.rows.length}`);
+    console.log('linha | s3 | s2 | s1 | s0 | ext | minT | num clique máximo?');
+    for (const r of R.rows) console.log(`${nome(r.q)} | ${r.s3} | ${r.s2} | ${r.s1} | ${r.s0} | ${r.ext} | ${r.minT} | ${r.noMax ? 'sim' : 'nao'}`);
+  } else {
+    const n = +a2, Q = +process.argv[5], r = rng(5151 + n), ok = {}, t0 = Date.now(); let tot = 0, frac = 0; const ex = {};
+    for (const s of SINAIS) ok[s] = 0;
+    for (let i = 0; i < Q; i++) {
+      const q = 0.3 + 0.68 * r(), adj = new Array(n).fill(0);
+      for (let b = 1; b < n; b++) for (let a = 0; a < b; a++) if (r() < q) { adj[a] |= 1 << b; adj[b] |= 1 << a; }
+      const R = raio(adj, n); if (!R) continue; tot++; frac += R.rows.filter(x => x.noMax).length / R.rows.length;
+      for (const s of SINAIS) { const top = Math.max(...R.rows.map(x => x[s])); if (R.rows.filter(x => x[s] === top).every(x => x.noMax)) ok[s]++;
+        else if (!ex[s]) { const aus = []; for (let b = 1; b < n; b++) for (let a = 0; a < b; a++) if (!(adj[a] >> b & 1)) aus.push(`${a + 1}-${b + 1}`); ex[s] = `ω=${R.om} ausentes=[${aus}]`; } }
+    }
+    console.log(`RAIOX | n=${n} | grafos com 4-clique: ${tot} | linhas que estão num clique máximo, média: ${(100 * frac / tot).toFixed(1)}% | ${((Date.now() - t0) / 1000).toFixed(1)} s`);
+    console.log('  o topo do sinal está sempre num clique máximo (pior caso, empate conta contra): ' + SINAIS.map(s => `${s} ${ok[s]}/${tot}`).join(' | '));
+    for (const s of SINAIS) if (ex[s]) console.log(`  falha ${s}: ${ex[s]}`);
+  }
+} else if (modo === 'depara') { // depara N AUSENTES: cada clique de G -> o bloco que ele vira em G4, medido na tabela
   const n = +a1, adj = adjDeAus(n, a2 || ''), { Q, A, B } = grafo4(adj, n), idx = new Map(Q.map((q, i) => [q, i]));
   const Cn = (a, b) => { if (b < 0 || b > a) return 0; let x = 1; for (let i = 0; i < b; i++) x = x * (a - i) / (i + 1); return Math.round(x); };
   const todos = []; (function rec(R, P) { if (pc(R) >= 4) todos.push(R); for (const v of bits(P)) rec(R | 1 << v, P & adj[v] & ~((2 << v) - 1)); })(0, (1 << n) - 1);

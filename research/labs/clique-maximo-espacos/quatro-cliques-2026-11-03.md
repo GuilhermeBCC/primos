@@ -460,3 +460,37 @@ G: 8 vértices, ausentes [1-2,3-4,5-6] | G4: 28 linhas, 116 ligações por triâ
 
 No grafo de 8 vértices, os 8 blocos somam 40 linhas, mas G4 só tem 28: blocos vizinhos dividem linhas (1378 está
 em {1,3,5,7,8} e em {1,3,6,7,8}). É essa sobreposição que faz cada pedaço parecer parte de um clique maior.
+
+## 2026-11-04 — raio-x do tabuleiro G4 (sem núcleo)
+
+**Pedido do Guilherme:** sair do núcleo e entender melhor o tabuleiro. Para cada linha q de G4 (um 4-clique),
+`experimentos/grafo-4-cliques.js raiox` mede sinais locais:
+
+- s3, s2, s1, s0 = quantas outras linhas dividem 3, 2, 1, 0 vértices com q;
+- ext = vizinhos comuns dos 4 vértices de q (quantos 5-cliques contêm q);
+- minT = menor c4 entre os 4 triângulos de q;
+- e se q está dentro de algum clique máximo (rótulo, por BK).
+
+Pergunta: **a linha com o maior sinal está sempre num clique máximo?** Empate no topo conta no pior caso.
+
+```
+RAIOX | n=8 | grafos com 4-clique: 1352 | linhas que estão num clique máximo, média: 91.6%
+  ... s3 1352/1352 | s2 1081/1352 | s1 886/1352 | ext 1352/1352 | minT 1352/1352
+RAIOX | n=10 | grafos com 4-clique: 417 | linhas que estão num clique máximo, média: 84.8%
+  ... s3 417/417 | s2 350/417 | s1 215/417 | ext 417/417 | minT 417/417
+RAIOX | n=12 | grafos com 4-clique: 125 | linhas que estão num clique máximo, média: 76.2%
+  ... s3 122/125 | s2 104/125 | s1 46/125 | ext 123/125 | minT 120/125
+```
+
+O que a saída mostra:
+
+1. **s3, ext e minT acertam sempre em n = 8 e 10**, e começam a errar em n = 12 (s3 erra 3 de 125, ext 2, minT 5).
+   As falhas estão impressas com as arestas ausentes (comando `raiox medir 12 150`).
+2. **s2 e s1 são sinais ruins**: dividir só 1 ou 2 vértices não aponta para o clique máximo.
+3. **A fração de linhas que estão num clique máximo cai** com n: 91.6%, 84.8%, 76.2%. O tabuleiro fica com mais
+   "linhas de distração".
+4. No grafo de 8 vértices sem 1-2, 3-4, 5-6 (`raiox exemplo 8 1-2,3-4,5-6`), as linhas que têm os vértices livres
+   7 e 8 têm s3 = 10; as outras, 7. Todas estão num clique máximo.
+
+[juizo: o topo de s3 é um bom primeiro passo de uma busca, mas não um certificado; uma regra local de uma linha
+sozinha erra em n = 12, como já tinha acontecido com as peças.]

@@ -384,3 +384,49 @@ Leitura:
 4. **O que se aproveita:** o teto (2 + cores dos vizinhos comuns) é barato (máximo 473 passos
    naquele grupo) e certifica a resposta em mais de 80% dos grafos medidos. Como poda dentro do BK,
    isso não foi medido aqui.
+
+## O teto como poda dentro do BK (acréscimo de 2026-11-03)
+
+Pedido do Guilherme: testar o teto da seção anterior como corte dentro do BK com pivô. Script:
+`node bk-poda-teto.js todos 7`, `amostra N 100000` e `denso N 100000` para N = 9 e 11, e
+`amostra N 2000` e `denso N 2000` para N = 16, 20, 25 e 30 (em `experimentos/`). As quatro podas
+rodam no mesmo BK:
+
+- **pc:** corta se |R| + |P| ≤ melhor (a referência);
+- **cores:** corta se |R| + cores gulosas de P ≤ melhor [relato: é a poda por coloração da família
+  MCQ de Tomita, de memória, NÃO LIDO];
+- **teto:** corta se |R| + teto(P) ≤ melhor;
+- **cores>teto:** tenta cores e, se não cortar, tenta o teto.
+
+O custo de calcular a poda entra nos passos. "Nós que ramificam" conta só os nós que passaram pela
+poda, ou seja, o poder de corte sem o custo.
+
+Saída, n = 30 denso:
+
+```
+  passos medio / MAXIMO: pc=1381/10502 | cores=822/5251 | teto=18954/160724 | cores>teto=16292/153779
+  nos que ramificam medio / MAXIMO (sem o custo da poda): pc=135.6/1163 | cores=23.6/207 | teto=19.6/162 | cores>teto=19.4/162
+```
+
+Passos no MÁXIMO, por grupo (das linhas `passos medio / MAXIMO`):
+
+| grupo | pc | cores | teto | cores>teto |
+|---|--:|--:|--:|--:|
+| n=7 todos | 48 | 64 | 181 | 207 |
+| n=11 denso | 224 | 269 | 1408 | 1472 |
+| n=20 denso | 1400 | 1146 | 20029 | 18434 |
+| n=30 1/2 | 1236 | 1017 | 5650 | 5324 |
+| n=30 denso | 10502 | 5251 | 160724 | 153779 |
+
+Leitura:
+
+1. **O teto corta mais**, e corta sempre: menos nós que ramificam que cores em todos os grupos (n = 30
+   denso: 162 contra 207 no máximo).
+2. **Mas custa muito mais do que economiza.** Calcular o teto em cada nó passa por todas as arestas
+   de P. No total de passos ele perde em todos os grupos, por até 30 vezes no máximo (160724 contra
+   5251). Tentar cores antes (cores>teto) não salva.
+3. **Quem ganha é a poda por cores**, que já é conhecida: a partir de n = 20 ela tem o menor
+   máximo. Em grafo pequeno ganha o pc, porque colorir também custa.
+4. **Conclusão desta linha:** a família das peças não melhora o pior caso, nem como atalho nem como
+   poda. O que ela deu de útil foi o **mapa da falha** (cobertura de pares por rastros) e o
+   contraexemplo do descascar [juizo].

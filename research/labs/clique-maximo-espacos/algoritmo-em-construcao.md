@@ -191,6 +191,18 @@ ligações vivas.
 - Fonte: `node experimentos/flor-de-4-cliques.js conferir 11 30`. Olhou 72900 conjuntos de 5 a 8
   vértices, em 30 grafos por n, de n = 6 a 11. A regra acertou 72900/72900.
 
+**3 ou 8? (observação do Guilherme, mesmo dia).** Ele contou **8**: em 6 vértices, cada 4-clique tem 8
+ligações (`4·(n − 4)`, tabela de `ligacoes-4-cliques.js`). As duas contas medem coisas diferentes
+(dedução):
+
+- **8** = quantas ligações **um** 4-clique tem. Se os 6 vértices formam um 6-clique, as 8 ligações do
+  49 ficam vivas, então ver as 8 é **necessário**. Mas não é suficiente: os pares de fora delas são
+  sempre {vértice do 49, vértice de fora}, e a aresta {1,2}, entre os dois de fora, nunca é olhada.
+  Fecha com mais uma ligação, por exemplo {1,4,5,6}–{2,4,5,6}, cujo par de fora é {1,2}.
+- **3** = o menor grupo que **prova** o 6-clique: 1234, 1235 e 1236, ligados dois a dois. Eles cobrem
+  6 + 3 + 3 = 12 arestas, e as 3 ligações (pares de fora 45, 46, 56) cobrem as outras 3. Isso dá as 15
+  arestas de 6 vértices.
+
 **O que isso diz sobre "o difícil".** Os `m − 3` 4-cliques têm os mesmos 3 primeiros vértices. Então
 eles estão no **mesmo trecho** da fita. Dentro de um trecho, as ligações vivas formam um grafo nos
 vértices de extensão. O clique máximo de G é 3 + o maior clique desse grafo, procurado em todos os

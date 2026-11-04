@@ -303,3 +303,17 @@ Leitura:
    O que estes números acrescentam é que a peça necessária ficou **bem abaixo** de ω: peça 5 para
    ω = 7, peça 6 para ω = 9. Medir essa folga (ω − peça necessária) com ω maior é o próximo passo
    natural.
+
+**Nota (mesmo dia): por 4-clique e no total.** O Guilherme viu que, em 6 vértices, cada 4-clique tem 8
+ligações. É isso mesmo: a tabela acima mostra o **total de pares**, e cada par conta uma vez para os
+dois lados. Saída de `node ligacoes-4-cliques.js`, com as colunas por 4-clique:
+
+```
+n | 4-cliques | por 4-clique: TRIANGULO | por 4-clique: ARESTA | total TRIANGULO | total ARESTA | conferido por contagem
+5 | 5 | 4 | 0 | 10 | 0 | sim
+6 | 15 | 8 | 6 | 60 | 45 | sim
+7 | 35 | 12 | 18 | 210 | 315 | sim
+8 | 70 | 16 | 36 | 560 | 1260 | sim
+```
+
+Em n = 6: 15 4-cliques × 8 ligações ÷ 2 = 60 pares por triângulo, e 15 × 6 ÷ 2 = 45 por aresta.

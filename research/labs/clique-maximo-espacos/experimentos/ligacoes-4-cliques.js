@@ -11,6 +11,7 @@
 //   TRIANGULO: os dois dividem 3 vértices (um triângulo; trocar um vértice leva de um ao outro);
 //   ARESTA:    os dois dividem exatamente 2 vértices (uma aresta).
 // Fórmulas (dedução): 4-cliques = C(n,4); TRIANGULO = C(n,4)·4·(n−4)/2; ARESTA = C(n,4)·C(4,2)·C(n−4,2)/2.
+// Por 4-clique (cada um, sem dividir por 2): TRIANGULO = 4·(n−4); ARESTA = 6·C(n−4,2).
 // Confere as fórmulas por contagem direta até n = 14.
 // Uso: node ligacoes-4-cliques.js
 'use strict';
@@ -22,10 +23,10 @@ function contar(n) {
   for (let i = 0; i < Q.length; i++) for (let j = i + 1; j < Q.length; j++) { const s = pc(Q[i] & Q[j]); if (s === 3) tri++; else if (s === 2) are++; }
   return { q: Q.length, tri, are };
 }
-console.log('n | 4-cliques | ligacoes por TRIANGULO | ligacoes por ARESTA | conferido por contagem');
+console.log('n | 4-cliques | por 4-clique: TRIANGULO | por 4-clique: ARESTA | total TRIANGULO | total ARESTA | conferido por contagem');
 for (let n = 4; n <= 30; n++) {
   const q = C(n, 4), tri = q * 4n * BigInt(n - 4) / 2n, are = q * 6n * C(n - 4, 2) / 2n;
   let conf = '-';
   if (n <= 14) { const c = contar(n); conf = (BigInt(c.q) === q && BigInt(c.tri) === tri && BigInt(c.are) === are) ? 'sim' : `NAO (${c.q}, ${c.tri}, ${c.are})`; }
-  console.log(`${n} | ${q} | ${tri} | ${are} | ${conf}`);
+  console.log(`${n} | ${q} | ${4 * (n - 4)} | ${6n * C(n - 4, 2)} | ${tri} | ${are} | ${conf}`);
 }

@@ -270,3 +270,48 @@ Leitura:
 4. **Resposta à pergunta "o erro é previsível?":** não por gêmeos. Prever exige olhar se cada
    aresta de cada clique máximo tem vizinho comum de fora. Isso é a própria definição da falha,
    e precisa conhecer os cliques máximos [juizo].
+
+## As falhas sem gêmeos (acréscimo de 2026-11-03)
+
+Pedido do Guilherme: analisar o que sobra das falhas tirando os gêmeos. Script:
+`node falhas-sem-gemeos.js N 200000` para N = 9, 10, 11 (em `experimentos/`), com a mesma
+semente de `gemeos-trocaveis.js`.
+
+**Rastro.** Para um clique máximo K e um vértice w de fora, o rastro de w é T_w = N(w) ∩ K: os
+vértices de K que w enxerga.
+
+**Dedução.** A peça da aresta uv não é clique ⟺ algum w de fora vê u e v ⟺ {u, v} cabe em algum
+rastro. Então:
+
+> **falha ⟺ em todo clique máximo, os rastros cobrem todos os pares do clique.**
+
+Gêmeo e troca são casos disso: a troca é um rastro de tamanho ω − 1, quase o clique inteiro. Um
+rastro de tamanho ω não existe, porque K não seria máximo.
+
+**Três classes de falha** (saída, linha `classes:`):
+
+```
+n=9  | so TROCA=147  | GEMEO=373 | NENHUM (todo rastro <= ω-2)=4
+n=10 | so TROCA=585  | GEMEO=385 | NENHUM (todo rastro <= ω-2)=78
+n=11 | so TROCA=1260 | NENHUM (todo rastro <= ω-2)=347 | GEMEO=321 | TROCA em parte dos cliques=9
+```
+
+- **GEMEO:** a simetria do octaedro.
+- **só TROCA:** um vértice de fora vê ω − 1 vértices do clique e cobre quase todos os pares. Uns
+  poucos rastros pequenos cobrem o resto. O padrão mais comum é ω = 4 com rastros {3,3,2}. Em
+  n = 11, `K={5,6,8,11} rastros={5,6} {6,8,11} {5,8,11}`.
+- **NENHUM:** todos os rastros são pequenos (≤ ω − 2) e mesmo assim cobrem todos os pares. Os
+  padrões são `ω=5` com `{3,3,3,3}` e `ω=4` com `{2,2,2,2,2,2}`. No segundo, cada aresta do clique
+  tem o **seu próprio** vizinho de fora, por exemplo
+  `K={3,5,7,11} rastros={3,5} {3,7} {5,11} {3,11} {5,7} {7,11}`.
+
+Leitura:
+
+1. **O "algo a mais" é a cobertura de pares.** Gêmeos são o caso extremo e mais simétrico. A
+   troca é o caso de um rastro grande. A classe NENHUM é o caso genérico de muitos rastros
+   pequenos.
+2. **A classe genérica é a que mais cresce:** 4, 78 e 347 falhas em n = 9, 10 e 11. Os gêmeos
+   ficam parados, com 373, 385 e 321. Isso sustenta o segundo mecanismo da seção anterior: com
+   mais vértices de fora, pares cobertos por acaso [hipotese: tendência de 3 pontos].
+3. **Isso descreve a falha, mas não a prevê barato.** A condição depende dos cliques máximos.
+   Testá-la sem conhecê-los seria resolver o problema [juizo].

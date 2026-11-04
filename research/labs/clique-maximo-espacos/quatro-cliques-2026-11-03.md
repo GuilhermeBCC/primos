@@ -651,3 +651,54 @@ Leitura:
    Para saber que o teto é ω, é preciso de um clique daquele tamanho na mão (uma testemunha). A
    certificação sem testemunha (teto = j, ou seja, o próprio j já é ω) aconteceu 0 vezes. Sem testemunha,
    quem sobe a escada não sabe onde parar. Achar a testemunha é o problema original.
+
+## 2026-11-04 — outras formas de guardar os 4-cliques
+
+**Pedido do Guilherme:** a matriz de adjacência de G4 pode não ser a melhor forma; procurar outras e testar.
+Script: `experimentos/representacoes-4-cliques.js`. Cada forma vira um método. Todos contam passos do mesmo jeito,
+e os cinco exatos têm de dar o mesmo ω (o script para se não der).
+
+| forma | o que guarda | como acha ω |
+|---|---|---|
+| BASE | nada novo (G) | BK com corte por cores (referência) |
+| ARESTA | para cada aresta uv, o "link" N(u)∩N(v); os 4-cliques com uv são as arestas do link | 2 + maior ω de um link |
+| TRIANGULO | para cada triângulo, os vértices que o completam a 4-clique | 3 + maior ω desse grupo |
+| PESOS | matriz n×n: W(u,v) = quantos 4-cliques contêm uv (= Mᵀ·M, M = incidência 4-clique × vértice) | piso guloso por W, depois BASE |
+| AUSENTES | só as arestas que faltam; 4-clique = 4-conjunto sem aresta ausente | ω = n − menor cobertura das ausentes |
+| MS2 / MS4 | pesos contínuos nos vértices, sobre arestas / sobre 4-cliques | sobe a função até parar e lê o suporte (não exato) |
+
+**Saída** (`denso 12 500`, `denso 16 300`, `denso 20 150`, passos médio/MÁXIMO):
+
+```
+n=12: BASE=112/256 | ARESTA=352/3025 | TRIANGULO=432/4331 | PESOS=380/1300 | AUSENTES=144/232
+      MS2 488/500 | MS4 432/434 com ω>=4
+n=16: BASE=204/544 | ARESTA=1286/13911 | TRIANGULO=2222/30740 | PESOS=978/3622 | AUSENTES=259/364
+      MS2 291/300 | MS4 291/292 com ω>=4
+n=20: BASE=338/630 | ARESTA=3382/31712 | TRIANGULO=7433/95489 | PESOS=2152/8268 | AUSENTES=419/696
+      MS2 129/150 | MS4 138/150 com ω>=4 (passos MAX 9723240)
+```
+
+`emparelhamento 24` (K_n sem m arestas que não se tocam), passos:
+
+```
+n | m | ω | BASE | ARESTA | TRIANGULO | PESOS | AUSENTES
+24 | 6 | 18 | 583 | 6950 | 43116 | 14896 | 388
+24 | 12 | 12 | 469 | 6382 | 37212 | 11113 | 547
+```
+
+Nas 5 testemunhas (`testemunhas`), todos os exatos acertam; MS2 erra 1 (a flor de 4-cliques de n = 12), MS4 acerta
+as 5.
+
+O que a saída mostra:
+
+1. **Guardar os 4-cliques custa caro de saída.** ARESTA, TRIANGULO e PESOS ficam muito acima de BASE no pior caso
+   (em n = 20: 31712, 95489 e 8268 contra 630). [juizo: listar os 4-cliques é pagar até C(n,4) antes de começar;
+   o BK só paga o que explora.]
+2. **AUSENTES é a única forma que às vezes ganha de BASE.** Pior caso menor em n = 12 (232 contra 256) e n = 16
+   (364 contra 544), maior em n = 20 (696 contra 630). No emparelhamento, ganha quando faltam poucas arestas
+   (388 contra 583 com m = 6) e perde quando faltam muitas (547 contra 469 com m = 12).
+3. **MS4 acerta mais que MS2** (138 contra 129 de 150 em n = 20, e acerta a flor que MS2 erra), mas não é exato e
+   custa muito mais passos.
+
+[juizo: a melhor forma depende de quantas arestas faltam: grafo denso → olhar as ausentes; grafo ralo → BK no G.
+Nenhuma forma baseada em 4-cliques ganhou.]

@@ -10,7 +10,7 @@
 // (e ∈ S−C) são 4-cliques e todo par deles está ligado por ligação viva (o par de fora {e,f} é aresta).
 // Basta escolher C = os 3 menores vértices de S: então os m−3 4-cliques estão no MESMO TRECHO da fita.
 // Modo exemplo: lista índices (combToIndex 1..n, base do lab = soma das camadas maiores) para n=6.
-// Uso: node flor-de-4-cliques.js conferir NMAX Q | exemplo | seguidas
+// Uso: node flor-de-4-cliques.js conferir NMAX Q | exemplo | seguidas | blocos N
 'use strict';
 const [modo, a1, a2] = process.argv.slice(2);
 const bits = m => { const o = []; while (m) { const v = 31 - Math.clz32(m & -m); o.push(v); m &= m - 1; } return o; };
@@ -44,6 +44,21 @@ if (modo === 'conferir') {
   const P = 0b111100; let vivas = 0;
   for (const x of bits(P)) for (const y of [0, 1]) { const Q = (P & ~(1 << x)) | 1 << y; if (ehClique(adj, P) && ehClique(adj, Q) && (adj[x] >> y & 1)) vivas++; }
   console.log(`K6 sem {1,2}: ligações vivas do 49 = ${vivas}/8 | {1..6} é 6-clique? ${ehClique(adj, (1 << n) - 1)}`);
+} else if (modo === 'blocos') {
+  // Pedido do Guilherme: "pode ser seguida na primeira, e na 7 deve ter outra lógica". Para cada 4-conjunto P, escreve a
+  // fita das arestas 0..C(n,2)−1, linha por linha (linha a = arestas {a,b}, b > a), com uma letra por aresta:
+  //   d = dentro de P (o 4-clique já garante);  L = ligação de P (par de fora = 1 vértice de P + 1 de fora);
+  //   f = fora-fora (nenhum vértice em P: nenhuma ligação de P passa por ela).
+  // Número da página: base = C(n,2) + C(n,3) (camadas K2 e K3 vêm antes; n=6 dá 35, conferido no print).
+  const n = +a1, C2 = n * (n - 1) / 2, base = C2 + n * (n - 1) * (n - 2) / 6, L = [];
+  for (let S = 0; S < 1 << n; S++) if (bits(S).length === 4) L.push(bits(S).map(x => x + 1));
+  L.sort((a, b) => { for (let i = 0; i < 4; i++) if (a[i] !== b[i]) return a[i] - b[i]; return 0; });
+  console.log(`n=${n} | fita das arestas, uma linha por vértice a (arestas {a,b}, b>a), separadas por "|"; d dentro, L ligação, f fora-fora`);
+  L.forEach((P, i) => {
+    const em = new Set(P); let fita = '', nums = [], blocos = 0, ant = -9, id = 0;
+    for (let a = 1; a < n; a++) { for (let b = a + 1; b <= n; b++) { const k = em.has(a) + em.has(b); const c = k === 2 ? 'd' : k === 1 ? 'L' : 'f'; fita += c; if (c === 'L') { nums.push(id); if (id !== ant + 1) blocos++; ant = id; } id++; } fita += '|'; }
+    console.log(`${base + i} = {${P.join(',')}} | ${fita} | blocos de L seguidos: ${blocos} | números L: ${nums.join(' ')}`);
+  });
 } else {
   const n = 6, L = []; for (let S = 0; S < 1 << n; S++) if (bits(S).length === 4) L.push(bits(S).map(x => x + 1));
   L.sort((a, b) => { for (let i = 0; i < 4; i++) if (a[i] !== b[i]) return a[i] - b[i]; return 0; });

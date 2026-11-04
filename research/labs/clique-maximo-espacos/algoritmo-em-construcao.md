@@ -214,6 +214,29 @@ vértices, as ligações do 49 têm os números de aresta **1 a 8, seguidos**. F
   números 2–5 e 7–14: pula o 6 = {2,3}. Com 8, são 3–6, 9–12 e 14–21. Em 6 vértices sobra só um
   par de fora, o {1,2}, e por isso não há buraco no meio (dedução).
 
+**A lógica dos pulos (pedido do Guilherme: "pode ser seguida na primeira, e na 7 deve ter outra
+lógica").** Fonte: `node experimentos/flor-de-4-cliques.js blocos 6` e `blocos 7`. Para cada 4-conjunto
+P, o script escreve a fita das arestas, linha por linha (linha `a` = arestas `{a,b}` com `b > a`):
+`d` = dentro de P, `L` = ligação de P, `f` = fora-fora (nenhum vértice em P).
+
+- **Na primeira não é seguida.** {1,2,3,4} dá 3 blocos de `L` em 6 vértices (`dddLL|ddLL|dLL|LL|f|`)
+  e 3 em 7.
+- **O último 4-clique é o que tem menos blocos:** 1 em 6 vértices e 2 em 7 (o mínimo das duas
+  listas). A fita dele é uma escada. Cada vértice de fora tem uma linha "uns `f`, depois 4 `L`", e as
+  linhas do próprio P vêm por último, só com `d`.
+  - 7 vértices: `ffLLLL|fLLLL|LLLL|ddd|dd|d|`
+  - 6 vértices: `fLLLL|LLLL|ddd|dd|d|`
+- **Os pulos são os `f`, e os `f` são as arestas entre os vértices de fora** (dedução, visível nas
+  fitas). Em 6 vértices só existe um `f`, a aresta 0 = {1,2}, e ele cai antes do primeiro `L`. Por
+  isso as ligações saem seguidas, 1 a 8. Em 7 vértices são 3 `f`: as arestas 0, 1 e 6 ({1,2}, {1,3},
+  {2,3}). A 6 cai no meio e quebra a sequência.
+- **Contagem por 4-clique (dedução):** `6` d + `4·(n − 4)` L + `C(n − 4, 2)` f = `C(n,2)`. Em 7 vértices:
+  6 + 12 + 3 = 21.
+
+Leitura: os pulos não são ruído. Eles são exatamente as arestas que as ligações de P **não** olham.
+Para P crescer até um clique maior, os `f` entre os vértices escolhidos também têm de ser aresta, e
+escolher esses vértices é de novo o problema do clique, agora entre os vértices de fora.
+
 **O que isso diz sobre "o difícil".** Os `m − 3` 4-cliques têm os mesmos 3 primeiros vértices. Então
 eles estão no **mesmo trecho** da fita. Dentro de um trecho, as ligações vivas formam um grafo nos
 vértices de extensão. O clique máximo de G é 3 + o maior clique desse grafo, procurado em todos os

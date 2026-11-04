@@ -75,7 +75,8 @@ if (modo === 'testemunhas') { // os grafos que a busca adversária de quatro-cli
 } else if (modo === 'adversario') { // subida: troca arestas para aumentar tetoJ - ω
   n = +a1; const REIN = +a2, J = +a3, r = rng(1212 + n * 10 + J); let melhor = { d: 0 };
   for (let k = 0; k < REIN; k++) {
-    const adj = adjDe(() => r() < 0.6 + 0.3 * r()); let d = tetoJ(adj, J) - omega(adj);
+    let adj; do adj = adjDe(() => r() < 0.6 + 0.35 * r()); while (omega(adj) < J); // só vale grafo com ω >= J
+    let d = tetoJ(adj, J) - omega(adj);
     for (let p = 0; p < 300; p++) {
       const x = Math.floor(r() * n); let y = Math.floor(r() * (n - 1)); if (y >= x) y++;
       adj[x] ^= 1 << y; adj[y] ^= 1 << x;

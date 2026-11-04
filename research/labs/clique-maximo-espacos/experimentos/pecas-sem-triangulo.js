@@ -7,9 +7,10 @@
 // atualizado_em: 2026-11-04
 // Pedido do Guilherme (2026-11-04, claims-certas §23): teto por peças sem triângulo, achadas por guloso.
 // Regra das peças: ω ≤ Σ ω(P_i). Uma peça sem triângulo tem ω ≤ 2 (ω = 1 se não tem aresta). O guloso monta uma peça
-// por vez: percorre os vértices numa ordem e põe v na peça se v não fecha triângulo com dois vértices já nela.
-// Tenta ORDENS ordens (a de menor grau primeiro e ORDENS-1 sorteadas) e fica com a menor soma. Não usa a montagem do
-// grafo: os rótulos de todo grafo são embaralhados antes da medição (semente 5).
+// por vez: começa no vértice de menor grau e, a cada passo, entre os que não fecham triângulo com dois vértices já na
+// peça, põe o que tem menos vizinhos já nela (empate: menor grau). A 1ª versão, com ordens sorteadas, deu tetos de 35
+// a 39 onde ω = 20 (diagnóstico em chat, §24) e foi trocada. Não usa a montagem do grafo: os rótulos de todo grafo
+// são embaralhados antes da medição (semente 5).
 // Teto usado no descascar: o teto partido com mínimo (§22) em que cada folha é min(tFinal, peças sem triângulo).
 // Base copiada de nivel-dois.js; tPartido/pedacos copiados de complemento-partido.js.
 function rng(s) { return () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
@@ -150,19 +151,21 @@ function omegaContado(A, V0) { let best = 0; function cores(P) { const cl = []; 
 // ainda deixa vértices vivos. Não roda a busca comum (em Grötzsch com t ≥ 9 ela levaria horas): parte do clique guloso
 // k e testa K_{k+1}. Se o nível 2 zera, ω = k está provado. Se sobra algo, há duas leituras: o guloso ficou abaixo de ω,
 // ou o grafo pede nível ≥ 3. Para distinguir, a saída traz o ω conhecido quando há (junção pura: soma das partes).
-const ORDENS = +(process.env.ORDENS || 4), RO = rng(17), quebras = { co: 0, g: 0 };
+const quebras = { co: 0, g: 0 };
 function embaralha(A, r) { const n = A.length, p = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [p[i], p[j]] = [p[j], p[i]]; } return A.map((_, i) => A.map((__, j) => A[p[i]][p[j]])); }
-function pecasTri(A, W, ordem) { const resto = new Set(W); let soma = 0, npec = 0;
-  while (resto.size) { const P = []; let aresta = false;
-    for (const v of ordem) { if (!resto.has(v)) continue; let tri = false; const nv = P.filter(a => A[v][a]);
-      for (let i = 0; i < nv.length && !tri; i++) for (let j = i + 1; j < nv.length; j++) if (A[nv[i]][nv[j]]) { tri = true; break; }
-      if (!tri) { if (nv.length) aresta = true; P.push(v); } }
-    P.forEach(v => resto.delete(v)); soma += aresta ? 2 : 1; npec++; }
+// peça por "menos vizinhos na peça primeiro": começa no vértice de menor grau em W; a cada passo, entre os que não
+// fecham triângulo, põe o que tem menos vizinhos já na peça (empate: menor grau em W).
+function pecasTri2(A, W) { const resto = new Set(W), g = new Map(W.map(v => [v, W.reduce((s, u) => s + A[v][u], 0)])); let soma = 0;
+  while (resto.size) { let s0 = null; for (const v of resto) if (s0 === null || g.get(v) < g.get(s0)) s0 = v;
+    const P = [s0]; resto.delete(s0); let aresta = false; const nIn = new Map([...resto].map(v => [v, A[v][s0]]));
+    while (true) { let best = null;
+      for (const v of resto) { const nv = P.filter(a => A[v][a]); let tri = false;
+        for (let i = 0; i < nv.length && !tri; i++) for (let j = i + 1; j < nv.length; j++) if (A[nv[i]][nv[j]]) { tri = true; break; }
+        if (tri) continue; if (best === null || nIn.get(v) < nIn.get(best) || (nIn.get(v) === nIn.get(best) && g.get(v) < g.get(best))) best = v; }
+      if (best === null) break; if (nIn.get(best) > 0) aresta = true; P.push(best); resto.delete(best); for (const v of resto) nIn.set(v, nIn.get(v) + A[v][best]); }
+    soma += aresta ? 2 : 1; }
   return soma; }
-function tTri(A, W) { if (!W.length) return 0; const g = new Map(W.map(v => [v, W.reduce((s, u) => s + A[v][u], 0)]));
-  let melhor = pecasTri(A, W, [...W].sort((a, b) => g.get(a) - g.get(b)));
-  for (let o = 1; o < ORDENS; o++) { const ord = [...W]; for (let i = ord.length - 1; i > 0; i--) { const j = Math.floor(RO() * (i + 1)); [ord[i], ord[j]] = [ord[j], ord[i]]; } melhor = Math.min(melhor, pecasTri(A, W, ord)); }
-  return melhor; }
+const tTri = (A, W) => W.length ? pecasTri2(A, W) : 0;
 const tBase = (A, W) => Math.min(tFinal(A, W), tTri(A, W));
 function pedacos(W, liga) { const resto = new Set(W), out = [];
   while (resto.size) { const s = resto.values().next().value, p = [s], fila = [s]; resto.delete(s);
@@ -180,7 +183,7 @@ const RS = rng(13), RE = rng(5), sel = (process.argv[2] || "todos").split(",");
 const cand = [[7, 8, 9, 10].map(t => [`juncao de ${t} Grotzsch sem 20 arestas entre copias`, () => perturba(juncao(grotzsch(), t), 20, 11, rng(11)), 2 * t]),
   [["juncao pura de 10 Grotzsch", () => juncao(grotzsch(), 10), 20], ["G(70,0.7)", () => sorteado(70, 0.7, RS), 13], ["G(80,0.75)", () => sorteado(80, 0.75, RS), 15]]].flat()
   .filter(([nome]) => sel[0] === "todos" || sel.some(x => nome.includes(x)));
-console.log(`SEMTRI | ORDENS=${ORDENS} | rotulos embaralhados (semente 5); ω conhecido: §23 (Grotzsch), §20 (sorteados, nivel 2)`);
+console.log(`SEMTRI | regra: menos vizinhos na peca primeiro | rotulos embaralhados (semente 5); ω conhecido: §23 (Grotzsch), §20 (sorteados, nivel 2)`);
 console.log("SEMTRI | grafo | n | guloso k | ω conhecido | teto do grafo inteiro: tFinal, sem triangulo, ms | nivel 1: vivos, chamadas, ms | nivel 2: vivos, chamadas, ms | veredito");
 for (const [nome, f, wC] of cand) { const A = embaralha(f(), RE), n = A.length, V = [...Array(n).keys()], k = cliqueGuloso(A);
   let t0 = performance.now(); const tF = tFinal(A, V), tT = tTri(A, V), msT = performance.now() - t0;

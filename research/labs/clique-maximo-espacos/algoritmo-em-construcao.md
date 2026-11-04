@@ -166,6 +166,45 @@ piso. O que é exato (subida, BK) é a busca de sempre. A parte 2 precisa de uma
 ligações de um jeito que o grafo sozinho não dá. A leitura 1 diz onde isso é mais difícil: no denso,
 as ligações vivas carregam a mesma informação que o grafo.
 
+## Quantos 4-cliques fazem um m-clique (acréscimo de 2026-11-04)
+
+**Pergunta do Guilherme:** "o difícil é continuar subindo? para formar um 6-clique quantos 4-cliques
+precisamos?". Ela veio do exemplo da página, com 6 vértices: o nó 49 = {3,4,5,6}. Tirar as arestas
+de 2 apagou as ligações para 45–48. Sobraram 4 ligações, para 41 = {1,3,4,5}, 42 = {1,3,4,6},
+43 = {1,3,5,6} e 44 = {1,4,5,6}.
+
+- Os índices vêm de `node experimentos/flor-de-4-cliques.js exemplo`.
+- A leitura das ligações vem do print do Guilherme [relato].
+
+**Leitura do exemplo (dedução).** As 4 ligações vivas são **o mesmo 5-clique**, {1,3,4,5,6}, visto 4
+vezes. Cada uma junta o 49 com outro 4-clique dentro dele. Contar ligações vivas, então, não é contar
+5-cliques: um 5-clique aparece como 10 ligações.
+
+**A regra (dedução, conferida).** Um conjunto `S` de `m` vértices é clique ⇔ seus `m − 3` 4-cliques
+que têm em comum os **3 menores vértices** de `S` estão todos vivos e ligados dois a dois por
+ligações vivas.
+
+- Para um **6-clique**: bastam **3** 4-cliques, com o mesmo triângulo, ligados dois a dois (um
+  triângulo de ligações).
+- Para um m-clique: bastam `m − 3`.
+- Os 6 pares de fora dessas ligações são exatamente as arestas que nenhum dos 3 contém.
+- Fonte: `node experimentos/flor-de-4-cliques.js conferir 11 30`. Olhou 72900 conjuntos de 5 a 8
+  vértices, em 30 grafos por n, de n = 6 a 11. A regra acertou 72900/72900.
+
+**O que isso diz sobre "o difícil".** Os `m − 3` 4-cliques têm os mesmos 3 primeiros vértices. Então
+eles estão no **mesmo trecho** da fita. Dentro de um trecho, as ligações vivas formam um grafo nos
+vértices de extensão. O clique máximo de G é 3 + o maior clique desse grafo, procurado em todos os
+trechos (dedução).
+
+Isso é bom e ruim:
+- **Bom:** cada pedaço é menor e fica num lugar conhecido da fita.
+- **Ruim:** achar o maior clique dentro do trecho é o **mesmo problema**, num grafo menor. É o trecho
+  de `indices-pares-4-cliques.js`, que já se sabia ser a vizinhança comum dos 3 vértices
+  [juizo: é a recursão que o BK faz ao escolher vértices].
+
+O difícil continua sendo subir: a subida só troca o grafo grande por muitos grafos menores do mesmo
+tipo.
+
 ## Próximos passos possíveis
 
 1. Medir quantas ligações vivas cada 5-clique tem com outros 5-cliques (o "grau" na fita de

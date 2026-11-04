@@ -607,3 +607,47 @@ cliques maximais: {1,3,4,6,10,11} (o único 6-clique), {1,2,3,6,9}, {1,3,6,7,9},
 [juizo: cada andar conserta a flor do andar de baixo olhando um andar acima. Perguntar "os vértices de ext formam
 um clique, e de que tamanho?" é rodar a mesma busca de novo dentro de ext, que é o que o BK já faz. Então este
 caminho, sozinho, volta para a busca.]
+
+## A peça mínima de cada grafo (acréscimo de 2026-11-04)
+
+Perguntas do Guilherme: qual é a taxa de crescimento da peça, se cada grafo tem a sua peça e se ela é
+fácil de achar. Script: `node nucleo-j.js minimo N Q W JMAX`. Para cada grafo com ω = W, o script sobe
+j a partir de 4 e para no primeiro j cujo teto é igual a ω. Esse j é a "peça mínima" do grafo. A
+semente é outra (`rng(5050 + ...)`, `nucleo-j.js` linha 93), então os grafos são outros que os da seção anterior. Médias e porcentagens
+vêm de `media.js` (scratchpad da sessão) aplicado às linhas `MINIMO`.
+
+| ω | n | peça mínima (peça:grafos) | peça média | precisaram de mais que 4 | pior |
+|--:|--:|---|--:|--:|--:|
+| 9 | 14 | 4:190 5:9 6:1 | 4.05 | 5.0% | 6 |
+| 9 | 18 | 4:190 5:10 | 4.05 | 5.0% | 5 |
+| 9 | 22 | 4:189 5:11 | 4.05 | 5.5% | 5 |
+| 9 | 26 | 4:183 5:16 6:1 | 4.09 | 8.5% | 6 |
+| 9 | 30 | 4:192 5:8 | 4.04 | 4.0% | 5 |
+| 11 | 16 | 4:135 5:12 6:3 | 4.12 | 10.0% | 6 |
+| 11 | 20 | 4:121 5:26 6:2 7:1 | 4.22 | 19.3% | 7 |
+| 11 | 24 | 4:103 5:44 6:3 | 4.33 | 31.3% | 6 |
+| 11 | 28 | 4:100 5:48 6:2 | 4.35 | 33.3% | 6 |
+| 13 | 18 | 4:123 5:24 6:3 | 4.20 | 18.0% | 6 |
+| 13 | 22 | 4:92 5:52 6:4 7:2 | 4.44 | 38.7% | 7 |
+| 13 | 26 | 4:65 5:72 6:10 7:3 | 4.67 | 56.7% | 7 |
+| 13 | 30 | 4:54 5:79 6:15 7:2 | 4.77 | 64.0% | 7 |
+
+Em nenhum dos 2200 grafos (soma dos `grafos=` das linhas `MINIMO`) a subida parou com teto = j (coluna `pararam com teto = j: 0` em todas as
+linhas).
+
+Leitura:
+
+1. **Cada grafo tem uma peça (dedução).** Com j = ω + 1 não existe nenhum j-clique, e `tetoJ` devolve
+   j − 1 = ω. Então a peça mínima existe e é no máximo ω + 1. Mas a peça ω + 1 custa o mesmo que listar
+   todos os cliques, o que é força bruta.
+2. **A maioria dos grafos precisa de pouco.** Na amostra, quase todos pararam na peça 4 ou 5, e o pior
+   foi 7.
+3. **A taxa.** Com ω = 9, a peça média fica parada (4.05 a 4.09). Com ω = 13, ela sobe: 4.20, 4.44,
+   4.67 e 4.77 para n = 18, 22, 26 e 30. [juizo] A subida parece desacelerar, mas quatro pontos e 150
+   grafos não bastam para dizer a forma da curva. A média de sorteio também não mede o pior caso, que é o
+   critério do lab. O pior caso é raro: a semente `rng(3030 + ...)` (`nucleo-j.js` linha 81), na seção anterior, achou com ω = 13 e n = 26 um
+   grafo que precisou de mais que 7, e esta semente não achou nenhum.
+4. **Achar a peça certa não é fácil, porque não dá para saber que chegou.** O núcleo devolve só um teto.
+   Para saber que o teto é ω, é preciso de um clique daquele tamanho na mão (uma testemunha). A
+   certificação sem testemunha (teto = j, ou seja, o próprio j já é ω) aconteceu 0 vezes. Sem testemunha,
+   quem sobe a escada não sabe onde parar. Achar a testemunha é o problema original.

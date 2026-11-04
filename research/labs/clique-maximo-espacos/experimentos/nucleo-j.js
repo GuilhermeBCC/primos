@@ -37,7 +37,7 @@ function listarJ(adj, j) { // j-cliques como máscara
   return L;
 }
 function subs(q) { const vs = bits(q), o = []; for (let s = 1; s < (1 << vs.length) - 1; s++) { let m = 0; for (let i = 0; i < vs.length; i++) if (s >> i & 1) m |= 1 << vs[i]; o.push(m); } return o; }
-function tetoJ(adj, j) {
+function tetoJ(adj, j, cap = Infinity) { // cap: um teto já conhecido (o núcleo menor); k acima dele nem é testado
   const L = listarJ(adj, j);
   if (!L.length) return j - 1;
   const S = L.map(subs);
@@ -52,7 +52,7 @@ function tetoJ(adj, j) {
     }
   };
   let maxGrau = 0; for (let v = 0; v < n; v++) maxGrau = Math.max(maxGrau, pc(adj[v]));
-  for (let k = maxGrau + 1; k > j; k--) if (sobra(k) >= k) return k;
+  for (let k = Math.min(maxGrau + 1, cap); k > j; k--) if (sobra(k) >= k) return k;
   return j;
 }
 const adjDeAus = (N, aus) => { const a = new Array(N).fill((1 << N) - 1).map((x, i) => x & ~(1 << i)); for (const s of aus.split(',')) { const [x, y] = s.split('-').map(t => +t - 1); a[x] &= ~(1 << y); a[y] &= ~(1 << x); } return a; };
@@ -71,12 +71,13 @@ if (modo === 'testemunhas') { // os grafos que a busca adversária de quatro-cli
   for (let i = 0; i < Q; i++) {
     const q = 0.05 + 0.93 * r(), adj = adjDe(() => r() < q), om = omega(adj);
     if (om < JMAX) continue; tot++;
-    for (const j of JS) { passos = 0; const t = tetoJ(adj, j); if (t < om) throw new Error('teto abaixo'); if (t === om) R[j][0]++; exc[j] = Math.max(exc[j], t - om); hist[j].set(t - om, (hist[j].get(t - om) || 0) + 1); R[j][1] += passos; R[j][2] = Math.max(R[j][2], passos); }
+    let cap = Infinity; // cada núcleo começa do teto do anterior (os dois são tetos válidos)
+    for (const j of JS) { passos = 0; const t = tetoJ(adj, j, cap); cap = Math.min(cap, t); if (t < om) throw new Error('teto abaixo'); if (t === om) R[j][0]++; exc[j] = Math.max(exc[j], t - om); hist[j].set(t - om, (hist[j].get(t - om) || 0) + 1); R[j][1] += passos; R[j][2] = Math.max(R[j][2], passos); }
   }
   console.log(`DENSO | n=${n} | grafos com ω>=${JMAX}: ${tot} (de ${Q} sorteados) | ${((Date.now() - t0) / 1000).toFixed(1)} s`);
   for (const j of JS) console.log(`  nucleo${j}: teto = ω em ${(100 * R[j][0] / tot).toFixed(2)}% (${R[j][0]}) | maior excesso ${exc[j]} | excesso: ${[...hist[j]].sort((a, b) => a[0] - b[0]).map(([d, c]) => `+${d}:${c}`).join(' ')} | passos medio/MAXIMO ${(R[j][1] / tot).toFixed(0)}/${R[j][2]}`);
-} else if (modo === 'omegafixo') { // omegafixo N Q W: Q grafos com ω exatamente W; núcleos de 4 até W
-  n = +a1; const Q = +a2, W = +a3, JS = []; for (let j = 4; j <= W; j++) JS.push(j);
+} else if (modo === 'omegafixo') { // omegafixo N Q W [JMAX]: Q grafos com ω exatamente W; núcleos de 4 até JMAX (padrão W)
+  n = +a1; const Q = +a2, W = +a3, JMAX = +(process.argv[6] || W), JS = []; for (let j = 4; j <= JMAX; j++) JS.push(j);
   const r = rng(3030 + 100 * n + W), R = {}, exc = {}; for (const j of JS) { R[j] = [0, 0]; exc[j] = 0; }
   let q = 0.5, tot = 0, tent = 0;
   while (tot < Q && tent < 200 * Q) {

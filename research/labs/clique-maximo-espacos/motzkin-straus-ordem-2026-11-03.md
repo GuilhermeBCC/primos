@@ -175,3 +175,58 @@ adversário fraco.
 
 **Próximo passo natural** `[hipótese]`: um adversário mais forte (mais trocas, mais partidas) e n = 22 ou 26,
 para ver se a razão de crescimento de "nucleo" continua abaixo da do grau.
+
+## Adversário mais forte, n até 26 (acréscimo de 2026-11-03)
+
+**Pedido do Guilherme:** tirar a dúvida da seção anterior com um adversário mais forte e n maior.
+
+**O que mudou no adversário:** o número de trocas foi de 1500 para 3000 por partida, e entrou a **piscina
+cruzada**: cada método roda também nos grafos difíceis achados contra os outros, e vale o maior. Para n > 20
+não há força bruta; a conferência passa a ser a concordância de ω entre os quatro métodos, que são todos exatos.
+Isso é checagem de consistência, não independente.
+
+```
+node experimentos/motzkin-straus-ordem.js 2 grau,vizinhos,nucleo,MS-sem-custo 4242 14,18,22,26 3000
+node experimentos/motzkin-straus-ordem.js 2 grau,vizinhos,nucleo,MS-sem-custo 7    14,18,22,26 3000
+node experimentos/motzkin-straus-ordem.js 2 grau,vizinhos,nucleo,MS-sem-custo 99   14,18,22,26 3000
+```
+
+Cada semente: `CONFERENCIA | ... força bruta em 32 grafos (n ≤ 20), 0 divergência(s)` e
+`CONCORDANCIA | ω igual entre os métodos em 64 grafos da piscina, 0 discordância(s)`. Cerca de 26 s cada.
+
+Pior das três sementes (resumo com `node -e` sobre as três saídas):
+
+```
+grau          max n=14,18,22,26: 935 1663 5652 27543 | razoes 18/14 22/18 26/22: 1.78 3.40 4.87
+vizinhos      max n=14,18,22,26: 1004 2085 6228 14671 | razoes 18/14 22/18 26/22: 2.08 2.99 2.36
+nucleo        max n=14,18,22,26: 1109 2041 3548 8387 | razoes 18/14 22/18 26/22: 1.84 1.74 2.36
+MS-sem-custo  max n=14,18,22,26: 497 1103 2245 5101 | razoes 18/14 22/18 26/22: 2.22 2.04 2.27
+```
+
+**Correção da seção anterior.** O item 2 de "Ordens baratas" dizia que, em n = 14 e 18, "vizinhos" e "nucleo"
+batem o grau. **Isso não se reproduziu.** Agora o grau tem o menor pior caso nesses dois tamanhos: 935 e 1663,
+contra 1109 e 2041 de "nucleo". O pior do grau em n = 18 na seção anterior (4456) veio de uma semente só, e o
+adversário desta rodada não achou nada parecido. A ressalva de lá ("o ruído é do tamanho da diferença") estava
+certa, e a conclusão não se sustentou. O texto anterior fica como está, por ser registro datado.
+
+**Leitura.**
+
+1. **Em n = 22 e 26, "nucleo" é a melhor ordem barata, com folga.** Em n = 26 foram 8387 passos, contra 27543 do
+   grau. Por semente (`nucleo` 8360, 8387, 7224; `grau` 7304, 22042, 27543). A semente
+   4242 é exceção: nela o grau ficou abaixo (7304 contra 8360). Vale o pior das três, que é o critério do lab.
+2. **"nucleo" cresce como o oráculo.** Razões 1.74 e 2.36, contra 2.04 e 2.27 do MS-sem-custo. O grau acelera:
+   3.40 e depois 4.87.
+3. **"vizinhos" é instável.** Ganha do grau em n = 26 e perde em n = 22.
+4. **O oráculo continua na frente**, por um fator perto de 1.6 em n = 26 (5101 contra 8387) `[juízo; conta de
+   cabeça sobre os dois números acima]`.
+
+**Ressalvas.**
+
+- Ainda é limite de baixo. O pior do grau em n = 26 variou de 7304 a 27543 entre sementes: o adversário acha o
+  grafo ruim do grau só às vezes.
+- Quatro tamanhos de n, três sementes. É pista, não lei de crescimento.
+- A ordem de degeneração como ordem inicial é prática conhecida `[NÃO LIDO — de memória]`. O lab ainda não
+  comparou contra a implementação publicada (regra X14).
+
+**Juízo.** A versão barata da ideia do Guilherme que sobrevive é a ordem "nucleo": descascar pelo menor grau e pôr
+o miolo na frente. Ela ganha só a partir de n ≈ 22, e o ganho é sobre a ordem por grau, não sobre a literatura.

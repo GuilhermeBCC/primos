@@ -232,3 +232,37 @@ Leitura:
 5. **Juntando com a claim L4 [juizo]:** se a peça que basta crescer com ω, o custo n^j deixa de ser
    polinomial no pior caso. O que estes números mostram de novo é a **velocidade** com que o erro
    some: poucos degraus acima de 4 já zeram as amostras.
+
+## Tabela: 4-cliques e ligações entre eles no grafo completo (acréscimo de 2026-11-04)
+
+Pedido do Guilherme: tabela com o número de vértices, a quantidade de 4-cliques e a quantidade de
+ligações entre 4-cliques. Feita no grafo completo Kₙ (a fita inteira). Script:
+`node ligacoes-4-cliques.js` (em `experimentos/`); as fórmulas batem com a contagem direta até n = 14
+(coluna `conferido por contagem: sim`).
+
+Duas ligações, contadas como pares:
+
+- **por triângulo:** os dois 4-cliques dividem 3 vértices (trocar um vértice leva de um ao outro).
+  Fórmula: C(n,4) · 4 · (n−4) / 2.
+- **por aresta:** dividem exatamente 2 vértices. Fórmula: C(n,4) · 6 · C(n−4,2) / 2.
+
+| n | 4-cliques | ligações por triângulo | ligações por aresta |
+|--:|--:|--:|--:|
+| 4 | 1 | 0 | 0 |
+| 5 | 5 | 10 | 0 |
+| 6 | 15 | 60 | 45 |
+| 7 | 35 | 210 | 315 |
+| 8 | 70 | 560 | 1260 |
+| 9 | 126 | 1260 | 3780 |
+| 10 | 210 | 2520 | 9450 |
+| 12 | 495 | 7920 | 41580 |
+| 14 | 1001 | 20020 | 135135 |
+| 16 | 1820 | 43680 | 360360 |
+| 18 | 3060 | 85680 | 835380 |
+| 20 | 4845 | 155040 | 1744200 |
+| 25 | 12650 | 531300 | 7969500 |
+| 30 | 27405 | 1425060 | 26719875 |
+
+Cada 4-clique liga-se a 4·(n−4) outros por triângulo e a 6·C(n−4,2) por aresta (dedução: escolher o
+que fica e o que entra). Em grafo que não é completo, os números são menores: só contam os 4-cliques
+que existem.

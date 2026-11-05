@@ -868,9 +868,57 @@ nível 2 prova ω = 15 para este grafo por conta própria.
   - a teoria L4 não muda: um guloso de peças tem sua própria família ruim. O que mudou é que a família que escapava
     agora fecha, por uma regra que não sabe nada de Grötzsch.
 
+## 25. Teto por peças sem K4 (acréscimo de 2026-11-05)
+
+Pedido do Guilherme: o próximo degrau da §24. Script: `experimentos/pecas-sem-k4.js`
+(`node experimentos/pecas-sem-k4.js 3,4,5,6 k4,sem`, cortado por `timeout 28800`). Ele:
+- usa o mesmo guloso da §24, mas aceita v na peça se v não fecha K4 com três vértices dela. A peça vale ω(P), por
+  busca exata na peça, que é pequena;
+- escolhe o grafo de teste H. Antes, testou 900 grafos sorteados sem K4 com ω = 3 (n = 14, 18 e 22, semente 23), e o
+  `tFinal` deu 3, o valor exato, no melhor deles. Por isso H vem da construção de Mycielski, que mantém ω e sobe o
+  número de cores em 1. É a mesma que leva C5 ao Grötzsch, aqui partindo de grafos com ω = 3. A busca dos sorteados
+  rodou numa versão anterior do script e foi trocada `[relato: saída em chat, 2026-11-04]`;
+- monta junções de t cópias de H sem 20 arestas entre cópias, com os rótulos embaralhados (semente 5);
+- compara o teto com K4 contra o teto da §24, sem K4.
+
+Candidatos a H (todos com ω = 3):
+
+| H | n | cores (DSATUR) | tFinal | sem triângulo | sem K4 |
+|---|---|---|---|---|---|
+| M(K3) | 7 | 4 | 3 | 4 | 3 |
+| M(M(K3)) | 15 | 5 | 3 | 5 | 3 |
+| M(C̄7) | 15 | 5 | 3 | 5 | 3 |
+| **M(M(C̄7))**, o escolhido | 31 | 6 | 4 | 6 | 3 |
+
+Junções de H. Cada cópia tem ω = 3 e a perturbação só tira arestas, então ω ≤ 3t; o guloso achou 3t, logo ω = 3t:
+
+| t | n | teto | teto do grafo inteiro: tFinal, sem tri, sem K4 | nível 1: vivos, chamadas, ms | nível 2: vivos, chamadas, ms | veredito |
+|---|---|---|---|---|---|---|
+| 2 | 62 | com K4 | 9, 12, 6 | 0, 51, 1200 | — | o teto do grafo inteiro já prova ω = 6 |
+| 3 | 93 | com K4 | 15, 18, **9** | 0, 82, 20880 | — | o teto do grafo inteiro já prova ω = 9 |
+| 3 | 93 | sem K4 (§24) | 15, 18, 9 | 93, 93, 108187 | **84**, 6250, 1995497 | **pede nível ≥ 3** |
+| 4 | 124 | com K4 | 18, 23, **12** | 0, 114, 132677 | — | o teto do grafo inteiro já prova ω = 12 |
+| 4 | 124 | sem K4 (§24) | — | — | — | não terminou em 8 h (`timeout`) |
+
+A linha t = 2 é de um teste rápido do mesmo script (`node experimentos/pecas-sem-k4.js 2 k4`).
+
+**Leitura.**
+- **M61. Nova família que pede nível ≥ 3 para o teto da §24:** junções de M(M(C̄7)) sem 20 arestas. Em t = 3, o nível
+  2 rodou 0,55 h e deixou 84 de 93 vivos, com ω = 9 conhecido.
+- **M62. O degrau sem K4 fecha essa família pelo teto do grafo inteiro**, em t = 2, 3 e 4. O descascar de nível 1
+  também fecha: 20,9 s em t = 3, cerca de 101× menos que as 0,58 h do nível 1 + 2 sem K4, e 132,7 s em t = 4.
+- **M63. Os sorteados pequenos sem K4 não separam os tetos:** o `tFinal` já dava 3 no melhor deles.
+- **O que isso diz `[juizo]`:**
+  - aparece uma escada: para cada degrau r ("peças sem K_{r+1}"), a junção de cópias de um grafo de Mycielski com
+    ω = r escapa do degrau r − 1 e cai no degrau r. A §24 e esta seção são os dois primeiros casos;
+  - isso é a teoria L4 vista por dentro: subir o degrau fecha a família de baixo e cria uma nova acima. Um teto com
+    **todos** os degraus é ω(P) de cada peça, e para isso a peça precisa ser pequena;
+  - a pergunta de pior caso que sobra é quanto custa subir o degrau. Cada peça paga uma busca exata de ω nela.
+
 ## Próximo passo
 
-- Testar peças sem K4 (peso 3) pelo mesmo guloso, em junções de grafos sem K4 com número cromático alto.
+- Medir o custo do degrau r como função de r: o tamanho das peças e o tempo da busca exata nelas, em junções de
+  Mycielski com ω = 4 e 5.
 - Entender a M60: medir a junção de 8 Grötzsch com outras sementes de embaralhamento.
 - Testar se o nível 3 (trincas de vértices) fecha a junção pura de 6 Grötzsch, e a que custo.
 - Um teto que olhe o grafo inteiro em vez de peças, como o theta (já medido como fraco nas junções de C5). Medir na

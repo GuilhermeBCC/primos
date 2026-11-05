@@ -36,3 +36,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | 18 | 2026-11-04 | arquiteto | ordem do dono em chat, 2026-11-04 | extensao | §23: certificado por peças sem triângulo prova ω=20 na junção perturbada de 10 Grötzsch (omega-dez-grotzsch.js); logo o nível 2 falha de verdade ali | 278909f9e02b |
 | 19 | 2026-11-04 | arquiteto | ordem do dono em chat, 2026-11-04 | extensao | §24: teto por peças sem triângulo (pecas-sem-triangulo.js) fecha a junção perturbada de 10 Grötzsch no nível 2 e a de 9 no nível 1; rótulos embaralhados | 38e7f52f4498 |
 | 20 | 2026-11-04 | arquiteto | ordem do dono em chat, 2026-11-04 | correcao | §24: retira 'cerca de 0,8 h', duração total sem fonte regenerável | 30663631bc74 |
+| 21 | 2026-11-05 | arquiteto | ordem do dono em chat, 2026-11-04 | extensao | §25: teto por peças sem K4 (pecas-sem-k4.js); junções de M(M(C̄7)) pedem nível >= 3 no teto da §24 e caem pelo teto sem K4 | c8062fc92265 |

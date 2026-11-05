@@ -37,3 +37,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | 19 | 2026-11-04 | arquiteto | ordem do dono em chat, 2026-11-04 | extensao | §24: teto por peças sem triângulo (pecas-sem-triangulo.js) fecha a junção perturbada de 10 Grötzsch no nível 2 e a de 9 no nível 1; rótulos embaralhados | 38e7f52f4498 |
 | 20 | 2026-11-04 | arquiteto | ordem do dono em chat, 2026-11-04 | correcao | §24: retira 'cerca de 0,8 h', duração total sem fonte regenerável | 30663631bc74 |
 | 21 | 2026-11-05 | arquiteto | ordem do dono em chat, 2026-11-04 | extensao | §25: teto por peças sem K4 (pecas-sem-k4.js); junções de M(M(C̄7)) pedem nível >= 3 no teto da §24 e caem pelo teto sem K4 | c8062fc92265 |
+| 22 | 2026-11-05 | arquiteto | ordem do dono em chat, 2026-11-05 | extensao | §26: custo do degrau r (custo-degrau.js); exato e barato nas junções de Mycielski; no denso as peças crescem até a busca exata | 15bc8d02ccc5 |

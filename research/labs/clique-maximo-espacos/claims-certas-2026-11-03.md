@@ -915,10 +915,56 @@ A linha t = 2 é de um teste rápido do mesmo script (`node experimentos/pecas-s
     **todos** os degraus é ω(P) de cada peça, e para isso a peça precisa ser pequena;
   - a pergunta de pior caso que sobra é quanto custa subir o degrau. Cada peça paga uma busca exata de ω nela.
 
+## 26. Quanto custa subir o degrau (acréscimo de 2026-11-05)
+
+Pedido do Guilherme: medir o custo do degrau r. Script: `experimentos/custo-degrau.js`
+(`node experimentos/custo-degrau.js 2,3,4,5 2,3,4,6,8,10,13`). Ele:
+- usa o degrau r geral: peças sem K_{r+1}, pelo guloso da §24/§25, e cada peça vale ω(P) exato;
+- mede o teste "fecha K_{r+1}?" e o peso com a mesma busca contada (`omegaContado`). O custo sai em nós, ms e tamanho
+  da maior peça;
+- testa as famílias H_r = M(M(C̄_{2r+1})), com ω = r (para r = 2 é M(M(C5))), e as junções de 2 e 3 cópias sem 20
+  arestas, com os rótulos embaralhados;
+- testa também G(70, 0.7) da semente 13, com ω = 13 (§20).
+
+| grafo | n | ω | tFinal (ms) | degrau r−1: teto, peças, maior, nós | degrau r: teto, peças, maior, nós, ms |
+|---|---|---|---|---|---|
+| junção de 3 H_2 | 69 | 6 | 11 (1342) | 16, 16, 11, 1528 | **6**, 3, 23, 1350, 2 |
+| junção de 3 H_3 | 93 | 9 | 14 (2954) | 18, 9, 24, 1736 | **9**, 3, 31, 4947, 6 |
+| junção de 3 H_4 | 117 | 12 | 18 (6250) | 21, 7, 32, 1801 | **12**, 3, 39, 10912, 8 |
+| junção de 3 H_5 | 141 | 15 | 21 (6079) | 24, 6, 40, 2130 | **15**, 3, 47, 28007, 22 |
+
+As linhas de 1 e 2 cópias estão na saída do script e dão o mesmo padrão, com uma exceção: na junção de 2 H_2, o
+degrau 2 deu 6, contra ω = 4.
+
+| G(70, 0.7), ω = 13 | degrau 2 | 3 | 4 | 6 | 8 | 10 | 13 |
+|---|---|---|---|---|---|---|---|
+| teto | 21 | 21 | 20 | 17 | 16 | 15 | 13 |
+| peças | 11 | 7 | 5 | 3 | 2 | 2 | 1 |
+| maior peça | 10 | 14 | 21 | 31 | 44 | 58 | 70 |
+| nós | 1499 | 1498 | 1842 | 2254 | 5003 | 10070 | 10643 |
+
+**Leitura.**
+- **M64. Nas junções de Mycielski, o degrau r = ω(H) é exato e custa milissegundos.** O guloso acha uma cópia por
+  peça (a maior peça tem o tamanho de H: 23, 31, 39, 47). Os nós sobem com r, de 1350 a 28007 em 3 cópias, mas o tempo
+  fica abaixo de 25 ms. O `tFinal` levou de 1 a 6 s e errou por 5 a 6.
+- **M65. No sorteado denso, subir o degrau aperta o teto devagar, e as peças crescem.** De 21 no degrau 2 até 13 no
+  degrau 13, quando a peça é o grafo inteiro.
+- **M66. O degrau r ≥ ω não é um teto: é a busca exata.** Com uma peça só do tamanho do grafo, o peso ω(P) é a
+  própria resposta, calculada pela busca comum. Aqui custou 10643 nós porque G(70, 0.7) é fácil para a busca. Nas
+  junções de Grötzsch, a mesma busca no grafo inteiro custou 10875157917 nós (§18).
+- **O que isso diz `[juizo]`:**
+  - o degrau r é uma ponte entre colorir (r = 1, barato e frouxo) e buscar (r = ω, exato e caro). O custo está no
+    **tamanho das peças**: enquanto cada peça é pequena, a busca dentro dela é barata;
+  - o pior caso é uma peça grande que ainda tem cliques grandes. Aí o degrau paga a busca exata nela. A escada não
+    escapa da teoria L4; ela só escolhe onde gastar;
+  - a regra prática que sai daqui: subir o degrau enquanto a maior peça for pequena e o teto cair, e parar quando a
+    peça engolir o grafo.
+
 ## Próximo passo
 
-- Medir o custo do degrau r como função de r: o tamanho das peças e o tempo da busca exata nelas, em junções de
-  Mycielski com ω = 4 e 5.
+- Pôr no descascar um degrau adaptativo: subir r enquanto a maior peça ficar abaixo de um limite, e medir nas famílias
+  das §20 a §26.
+- Procurar uma família em que todo degrau barato falha: peças pequenas sem K_{r+1} que ainda somam muito mais que ω.
 - Entender a M60: medir a junção de 8 Grötzsch com outras sementes de embaralhamento.
 - Testar se o nível 3 (trincas de vértices) fecha a junção pura de 6 Grötzsch, e a que custo.
 - Um teto que olhe o grafo inteiro em vez de peças, como o theta (já medido como fraco nas junções de C5). Medir na

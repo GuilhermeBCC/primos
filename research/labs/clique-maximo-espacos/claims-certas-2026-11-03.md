@@ -1016,9 +1016,56 @@ Os sorteados são os mesmos grafos da §24: semente 13, na mesma ordem.
     grandes. Aí a escada para pela regra dos 60% e o teto fica frouxo;
   - as regras de parada (60%, dois degraus sem ganho) foram escolhidas à mão. Não estão justificadas, só medidas.
 
+## 28. Caça contra a escada (acréscimo de 2026-11-05)
+
+Pedido do Guilherme: caçar uma família que derrube a escada da §27. Script: `experimentos/cacar-escada.js`, rodado
+com um grafo por chamada e `timeout 7200` em cada um, por exemplo `node experimentos/cacar-escada.js "G(120,0.8)"`.
+Os grafos são de duas famílias gerais:
+- sorteados mais densos e maiores, com semente 13;
+- clique escondido camuflado, com semente 29. O grafo é um G(n, p) com um clique de s vértices plantado. Cada
+  vértice do clique perde arestas para fora até o grau voltar a cerca de p(n − 1), para que o grau não denuncie o
+  clique. É a ideia dos testes "brock" `[NÃO LIDO — de memória, Brockington e Culberson 1996]`.
+
+| grafo | densidade | busca comum: ω, nós, ms | guloso k | teto escada | descascar K_{k+1}: nível 1 vivos, ms / nível 2 vivos, ms | nós da escada |
+|---|---|---|---|---|---|---|
+| plantado n=100 p=0,75 s=20 | 0,733 | 20, 879, 10 | 20 | **20** | o teto já prova | 123418 |
+| plantado n=100 p=0,75 s=24 | 0,729 | 24, 1270, 9 | 24 | **24** | o teto já prova | 64092 |
+| G(100, 0.75) | 0,752 | 17, 6486, 44 | 17 | 24 | 100, 1665 / 0, 8195 | 17754748 |
+| G(100, 0.85) | 0,854 | 24, 32140, 121 | 24 | 36 | 100, 3106 / 0, 102420 | 216705700 |
+| plantado n=120 p=0,8 s=26 | 0,791 | 26, 20696, 72 | **25** | 33 | K_26: 26, 2218 / 26, 2223 | 9427837 |
+| G(120, 0.8) | 0,802 | 21, 49219, 173 | 21 | 32 | 120, 7058 / 0, 324658 | 604980602 |
+
+No plantado com n = 120, o guloso achou 25 < ω = 26. O descascar de K_27, partindo do ω certo, fecha no nível 1:
+0 vivos, 1601 ms.
+
+**Leitura.**
+- **M71. A escada não errou em nenhum grafo. Ela perde em custo, nos sorteados densos.** A busca comum resolve todos
+  em menos de 0,2 s. A escada precisa do nível 2 e gasta muito mais:
+
+  | grafo | tempo da escada | escada / busca comum, tempo | escada / busca comum, nós |
+  |---|---|---|---|
+  | G(100, 0.75) | — | cerca de 226× | cerca de 2737× |
+  | G(100, 0.85) | 106 s | cerca de 872× | cerca de 6743× |
+  | G(120, 0.8) | 332 s | cerca de 1918× | cerca de 12292× |
+
+  A razão cresce com n e com a densidade.
+- **M72. O clique escondido camuflado não engana a escada.** Com s = 20 e s = 24, o teto do grafo inteiro já é exato.
+  A escada põe o clique inteiro numa peça só, e ele é a peça que dá ω.
+- **M73. Quando o guloso erra, o descascar aponta o clique escondido.** No plantado de n = 120, testar K_26 deixou
+  vivos exatamente 26 vértices, nos dois níveis. É o tamanho do clique plantado. Que esses 26 são o próprio clique
+  é `[hipotese]`: o script não conferiu os vértices.
+- **O que isso diz `[juizo]`:**
+  - a família que "derruba" a escada já estava no lab: o sorteado denso. Ela não derruba a correção, derruba o
+    custo. Ali as peças da escada são grandes **e** têm cliques grandes, que é a fraqueza prevista na §27;
+  - na corrida (§19), a busca comum cobre esse caso. Então a família procurada pela teoria L4, ruim para os dois ao
+    mesmo tempo, continua sem exemplo medido neste lab;
+  - a M73 sugere um uso novo para o descascar: quando a prova falha, os vivos restantes podem conter o clique maior.
+
 ## Próximo passo
 
-- Procurar uma família em que a escada pare cedo e o teto fique frouxo: peças grandes com cliques grandes.
+- Corrida (§19) com a escada no lugar do descascar antigo, nas famílias das §20 a §28: medir se algum grafo é lento
+  para os dois.
+- Conferir a M73: os 26 vivos são o clique plantado? E usar os vivos como dica para a busca comum.
 - Medir a sensibilidade às regras de parada: FRAC = 0,4, 0,6, 0,8 e "sem ganho" = 1, 2, 3.
 - Corrida (§19) com a escada no lugar do descascar antigo, contra a busca comum, na escala n = 88 a 220.
 - Procurar uma família em que todo degrau barato falha: peças pequenas sem K_{r+1} que ainda somam muito mais que ω.

@@ -10,7 +10,7 @@
 // (e ∈ S−C) são 4-cliques e todo par deles está ligado por ligação viva (o par de fora {e,f} é aresta).
 // Basta escolher C = os 3 menores vértices de S: então os m−3 4-cliques estão no MESMO TRECHO da fita.
 // Modo exemplo: lista índices (combToIndex 1..n, base do lab = soma das camadas maiores) para n=6.
-// Uso: node flor-de-4-cliques.js conferir NMAX Q | exemplo | seguidas | blocos N | dentro6
+// Uso: node flor-de-4-cliques.js conferir NMAX Q | exemplo | seguidas | blocos N | dentro6 | clique N S
 'use strict';
 const [modo, a1, a2] = process.argv.slice(2);
 const bits = m => { const o = []; while (m) { const v = 31 - Math.clz32(m & -m); o.push(v); m &= m - 1; } return o; };
@@ -72,6 +72,23 @@ if (modo === 'conferir') {
     console.log(`n=${n} | camada K4 = ${base}..${base + L.length - 1} (${L.length}) | dentro de {1..6}: ${dentro.length} | números: ${dentro.map(x => x[1]).join(' ')}`);
     console.log(`   por trecho (prefixo:bits): ${[...trechos].map(([k, v]) => `${k}:${v.join('')}`).join(' ')}`);
   }
+} else if (modo === 'clique') {
+  // Pedido do Guilherme (2026-11-05): o padrão de trechos para o SEGUNDO clique, não só para o primeiro.
+  // Uso: node flor-de-4-cliques.js clique N S   (S = vértices do clique, ex.: 123457). Para cada trecho abc da camada K4
+  // de n vértices: bits (1 = o 4-clique está dentro de S) e quantos 1. Agrupa por a e por b, como a tabela do chat.
+  const n = +a1, S = new Set(String(a2).split('').map(Number)), base = n * (n - 1) / 2 + n * (n - 1) * (n - 2) / 6;
+  const L = []; for (let m = 0; m < 1 << n; m++) if (bits(m).length === 4) L.push(bits(m).map(x => x + 1));
+  L.sort((a, b) => { for (let i = 0; i < 4; i++) if (a[i] !== b[i]) return a[i] - b[i]; return 0; });
+  const dentro = [], porA = new Map();
+  L.forEach((P, i) => {
+    const k = P.every(v => S.has(v)); if (k) dentro.push(base + i);
+    const [a, b, c] = P; if (!porA.has(a)) porA.set(a, new Map()); const B = porA.get(a); if (!B.has(b)) B.set(b, new Map()); const Cm = B.get(b); if (!Cm.has(c)) Cm.set(c, ''); Cm.set(c, Cm.get(c) + (k ? '1' : '0'));
+  });
+  console.log(`n=${n} | clique {${[...S].join(',')}} | ${dentro.length} 4-cliques | números: ${dentro.join(' ')}`);
+  const cont = [], bitsTxt = [];
+  for (const [a, B] of porA) { const g = [], h = []; for (const [b, Cm] of B) { const u = [], w = []; for (const [c, s] of Cm) { u.push((s.match(/1/g) || []).length); w.push(`${a}${b}${c}:${s}`); } g.push('[' + u.join(' ') + ']'); h.push(w.join(' ')); } cont.push(`a=${a}: ${g.join(' ')}`); bitsTxt.push(h.join(' ')); }
+  console.log('quantos por trecho: ' + cont.join(' | '));
+  console.log('bits por trecho:    ' + bitsTxt.join(' | '));
 } else {
   const n = 6, L = []; for (let S = 0; S < 1 << n; S++) if (bits(S).length === 4) L.push(bits(S).map(x => x + 1));
   L.sort((a, b) => { for (let i = 0; i < 4; i++) if (a[i] !== b[i]) return a[i] - b[i]; return 0; });

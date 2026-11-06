@@ -257,6 +257,19 @@ Padrão (visto nas três saídas; a dedução é que o trecho `abc` lista o 4º 
 
 Então os 15 nunca se misturam: eles são o **começo de cada trecho** que tem prefixo dentro de {1..5}.
 
+**Segundo clique (pedido do Guilherme, 2026-11-05).** Fonte: `node experimentos/flor-de-4-cliques.js
+clique N S`.
+- O 2º 6-clique de 7 vértices é {1,2,3,4,5,7}. Ele tem as **mesmas contagens por trecho** que o 1º
+  ({1..6}): `a=1: [3 2 1 0] [2 1 0] [1 0] [0] | …`.
+- Os bits mudam: em cada trecho, o último 1 anda uma casa para a direita (`123:1110` vira
+  `123:1101`), porque o 4º vértice 6 foi trocado pelo 7.
+- Com 8 vértices vale o mesmo: o 1º e o 2º 7-clique ({1..7} e {1..6,8}) têm as mesmas contagens, e
+  `123:11110` vira `123:11101`.
+- O 3º 6-clique de 7 vértices, {1,2,3,4,6,7}, já muda as contagens (`a=1: [3 2 0 1] [2 0 1] [0 1] [0]`).
+  O vértice trocado agora é o 5, que aparece como 3º vértice de trechos (o 125 fica vazio).
+- Leitura (dedução): a contagem de cada trecho `abc` é quantos vértices do clique estão acima de `c`.
+  Então ela só muda quando a troca mexe nos vértices que podem ser `a`, `b` ou `c`.
+
 **O que isso diz sobre "o difícil".** Os `m − 3` 4-cliques têm os mesmos 3 primeiros vértices. Então
 eles estão no **mesmo trecho** da fita. Dentro de um trecho, as ligações vivas formam um grafo nos
 vértices de extensão. O clique máximo de G é 3 + o maior clique desse grafo, procurado em todos os

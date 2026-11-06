@@ -1105,10 +1105,49 @@ As junções têm os rótulos embaralhados com `rng(5)` novo em cada grafo, ent�
   - a família da teoria L4, ruim para os dois, continua sem exemplo medido. Para achá-la, o lab precisa de grafos em
     que a busca comum é ruim em **toda** ordem, e não só na ordem de montagem.
 
+## 30. A busca comum em várias ordens (acréscimo de 2026-11-05)
+
+Pedido do Guilherme: medir a busca comum (B&B, `omegaContado`) em várias ordens de vértice, para separar o efeito
+da ordem do efeito da família. Script: `experimentos/ordens-busca.js`
+(`node experimentos/ordens-busca.js 5` e `node experimentos/ordens-busca.js 6,7,8,9,10,G100,G120`).
+
+Ordens: a de montagem (cópia por cópia, como na §17), cinco sorteadas (`rng(1)` a `rng(5)`), grau crescente e
+grau decrescente. Cada corrida para em CAP = 200000000 nós; ">=" marca o estouro. As junções são
+`perturba(juncao(grotzsch(),t),20,11,rng(11))`, as mesmas da §17.
+
+Nós gastos até a prova (saída do script):
+
+| t | n | montagem | sorteadas 1..5 | grau cresc. | grau decr. |
+|---|---|---|---|---|---|
+| 5 | 55 | 767252 | 41966, 7677, 14852, 6639, 12805 | 8303 | 4886 |
+| 6 | 66 | 19553615 | 153020, 22485, 57229, 78975, 2273840 | 1600695 | 30195 |
+| 7 | 77 | >=200000001 | 5766240, 1224204, 186119, 2435655, 93847 | 21575944 | 859181 |
+| 8 | 88 | >=200000001 | 1091476, 1310443, 4832912, 2203116, 277163 | 25168463 | 4834357 |
+| 9 | 99 | >=200000001 | 17376844, 32800046, >=200000001, 27189073, 47638674 | >=200000001 | 6039373 |
+| 10 | 110 | >=200000001 | 7262710, >=200000001, >=200000001, >=200000001, >=200000001 | >=200000001 | 13278520 |
+| G(100,0.85) | 100 | 32140 | 35329, 31825, 24439, 35821, 57443 | 105448 | 10090 |
+| G(120,0.8) | 120 | 49219 | 70429, 51356, 60756, 84255, 65567 | 103238 | 34133 |
+
+Contas (`node -e` sobre a tabela, no chat de 2026-11-05): mediana das sorteadas 12805, 78975, 1224204, 1310443,
+32800046 e >=200000000 para t = 5..10; montagem ÷ mediana = 59,9 em t=5 e 247,6 em t=6; grau decrescente cresce
+2718× de t=5 a t=10, cerca de 4,86× por cópia.
+
+O que isso mostra:
+
+- **M77.** A ordem de montagem é o pior caso medido aqui. Em t=6 ela gasta 247,6× a mediana das sorteadas. Boa parte
+  da explosão das §17/§18 era da ordem, não só do grafo.
+- **M78.** Mas a família também é dura. Em t=10, 4 de 5 ordens sorteadas e o grau crescente estouram 2·10^8 nós.
+  Só uma sorteada e o grau decrescente terminam. A mediana sorteada sobe muito mais rápido que n.
+- **M79.** Grau decrescente foi a melhor ordem em t=5 e t=9 e nos dois sorteados densos. Em t=6, 7, 8 e 10 uma
+  sorteada ganhou dela, mas ela é a única ordem que terminou em toda linha. Ela não explode até t=10, mas cresce cerca de 4,86× por cópia: [hipotese] exponencial em t.
+- **M80.** Nos sorteados densos a ordem quase não importa: toda ordem fica entre 10090 e 105448 nós.
+- Comparação com a escada (§27, §29): na junção t=10 a escada provou em cerca de 14,5 s a 20,5 s; a busca comum
+  na melhor ordem gastou 13278520 nós em 29500 ms. [juizo] A corrida da §29 seguiu justa, mas a busca comum com
+  grau decrescente fica perto da escada em t=10.
+
 ## Próximo passo
 
-- Medir a busca comum em várias ordens (embaralhadas e por grau) nas junções de Grötzsch das §17 e §18. Separar o
-  efeito da ordem do efeito da família.
+- Rodar a corrida da §29 com a busca comum em grau decrescente, em t = 10 a 16, para ver quem cresce mais rápido.
 - Procurar grafos em que a busca comum é ruim em toda ordem, e rodar a corrida neles.
 - Conferir a M73: os 26 vivos são o clique plantado? E usar os vivos como dica para a busca comum.
 - Medir a sensibilidade às regras de parada: FRAC = 0,4, 0,6, 0,8 e "sem ganho" = 1, 2, 3.

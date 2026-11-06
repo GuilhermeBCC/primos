@@ -237,6 +237,26 @@ Leitura: os pulos não são ruído. Eles são exatamente as arestas que as liga�
 Para P crescer até um clique maior, os `f` entre os vértices escolhidos também têm de ser aresta, e
 escolher esses vértices é de novo o problema do clique, agora entre os vértices de fora.
 
+**Os 15 4-cliques do primeiro 6-clique, espalhados na fita (pergunta do Guilherme, 2026-11-05).**
+Fonte: `node experimentos/flor-de-4-cliques.js dentro6`. O 6-clique {1..6} tem `C(6,4)` = 15 4-cliques,
+com qualquer n. Na fita, eles ficam assim:
+
+- n = 6: ocupam a camada inteira, 35..49.
+- n = 7: 56 57 58 60 61 63 66 67 69 72 76 77 79 82 86. A camada vai de 56 a 90.
+- n = 8: 84 85 86 89 90 93 99 100 103 109 119 120 123 129 139. A camada vai de 84 a 153.
+
+Por trecho (mesmos 3 primeiros vértices), em bits (1 = está em {1..6}):
+
+- n = 6: `123:111 124:11 125:1 134:11 …`
+- n = 7: `123:1110 124:110 125:10 126:0 …`
+- n = 8: `123:11100 124:1100 125:100 126:00 127:0 …`
+
+Padrão (visto nas três saídas; a dedução é que o trecho `abc` lista o 4º vértice em ordem crescente):
+- cada trecho do 6-clique **guarda os seus 1 no começo** e ganha `n − 6` zeros no fim;
+- os trechos novos (prefixo com 6 ou mais) são só zeros.
+
+Então os 15 nunca se misturam: eles são o **começo de cada trecho** que tem prefixo dentro de {1..5}.
+
 **O que isso diz sobre "o difícil".** Os `m − 3` 4-cliques têm os mesmos 3 primeiros vértices. Então
 eles estão no **mesmo trecho** da fita. Dentro de um trecho, as ligações vivas formam um grafo nos
 vértices de extensão. O clique máximo de G é 3 + o maior clique desse grafo, procurado em todos os

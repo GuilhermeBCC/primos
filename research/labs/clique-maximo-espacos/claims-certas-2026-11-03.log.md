@@ -38,3 +38,5 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | 20 | 2026-11-04 | arquiteto | ordem do dono em chat, 2026-11-04 | correcao | §24: retira 'cerca de 0,8 h', duração total sem fonte regenerável | 30663631bc74 |
 | 21 | 2026-11-05 | arquiteto | ordem do dono em chat, 2026-11-04 | extensao | §25: teto por peças sem K4 (pecas-sem-k4.js); junções de M(M(C̄7)) pedem nível >= 3 no teto da §24 e caem pelo teto sem K4 | c8062fc92265 |
 | 22 | 2026-11-05 | arquiteto | ordem do dono em chat, 2026-11-05 | extensao | §26: custo do degrau r (custo-degrau.js); exato e barato nas junções de Mycielski; no denso as peças crescem até a busca exata | 15bc8d02ccc5 |
+| 23 | 2026-11-05 | arquiteto | ordem do dono em chat, 2026-11-05 | extensao | §27: escada adaptativa no descascar (escada-adaptativa.js); fecha todas as famílias §20-§26 no nível 1 ou pelo teto, exceto G(80,0.75) no nível 2; tFinal junto só piora | e9ed2ec32901 |
+| 24 | 2026-11-05 | arquiteto | ordem do dono em chat, 2026-11-05 | correcao | §27 M70: faixa de lentidão corrigida de 10×–99× para 5×–99× (conta: 27077/2631, 70677/14547, 27134/274, (35012+145516)/(419+2207)) | d4d0a04bb18d |

@@ -960,10 +960,67 @@ degrau 2 deu 6, contra ω = 4.
   - a regra prática que sai daqui: subir o degrau enquanto a maior peça for pequena e o teto cair, e parar quando a
     peça engolir o grafo.
 
+## 27. Escada adaptativa no descascar (acréscimo de 2026-11-05)
+
+Pedido do Guilherme: pôr no descascar o degrau da §26, subindo r sozinho. Script: `experimentos/escada-adaptativa.js`
+(`node experimentos/escada-adaptativa.js todos escada` e
+`node experimentos/escada-adaptativa.js "Grotzsch sem,G(" escada+tfinal`).
+
+O teto "escada" de W calcula o degrau r = 2, 3, ... (§26) e fica com o menor teto visto. Ele para de subir quando:
+- a maior peça passa de 60% de |W|, porque aí o degrau vira a busca exata;
+- r + 1 ≥ melhor teto;
+- dois degraus seguidos não baixam o teto.
+
+Por cima vai a regra do complemento partido com mínimo (§22). No modo "escada+tfinal", cada folha é
+min(`tFinal`, escada).
+
+A primeira versão, sem a terceira regra de parada, não terminou a junção pura de 10 Grötzsch em 550 s.
+
+| grafo | n | ω | teto do grafo inteiro, ms | nível 1: vivos, chamadas, ms | nível 2: vivos, chamadas, ms | degraus, r máx, nós | veredito |
+|---|---|---|---|---|---|---|---|
+| junção de 8 Grötzsch sem 20 arestas | 88 | 16 | 20, 17 | 0, 97, 2631 | — | 1224, 9, 7654608 | nível 1 prova ω = 16 |
+| junção de 10 Grötzsch sem 20 arestas | 110 | 20 | 22, 148 | 0, 104, 14547 | — | 2122, 8, 45116374 | nível 1 prova ω = 20 |
+| junção pura de 10 Grötzsch | 110 | 20 | **20**, 20 | — | — | 13, 4, 74183 | o teto já prova ω = 20 |
+| junção de 3 H_3 sem 20 arestas | 93 | 9 | **9**, 76 | — | — | 4, 5, 143891 | o teto já prova ω = 9 |
+| junção de 4 H_3 sem 20 arestas | 124 | 12 | **12**, 126 | — | — | 4, 5, 297052 | o teto já prova ω = 12 |
+| junção de 3 H_4 sem 20 arestas | 117 | 12 | **12**, 205 | — | — | 5, 6, 422792 | o teto já prova ω = 12 |
+| G(70, 0.7) | 70 | 13 | 16, 11 | 0, 208, 274 | — | 975, 8, 743111 | nível 1 prova ω = 13 |
+| G(80, 0.75) | 80 | 15 | 20, 21 | 80, 80, 419 | 0, 2008, 2207 | 10516, 9, 6271297 | nível 2 prova ω = 15 |
+
+Modo "escada+tfinal", nos mesmos grafos:
+
+| grafo | nível 1: vivos, ms | nível 2: vivos, ms |
+|---|---|---|
+| junção de 8 Grötzsch sem 20 arestas | 0, 27077 | — |
+| junção de 10 Grötzsch sem 20 arestas | 0, 70677 | — |
+| G(70, 0.7) | 0, 27134 | — |
+| G(80, 0.75) | 80, 35012 | 0, 145516 |
+
+Os sorteados são os mesmos grafos da §24: semente 13, na mesma ordem.
+
+**Leitura.**
+- **M67. A escada fecha todas as famílias da §20 à §26 no nível 1 ou pelo teto do grafo inteiro**, com uma exceção:
+  G(80, 0.75), que precisa do nível 2.
+- **M68. Em relação à §24**, o descascar ficou mais rápido em todos os grafos medidos dos dois lados:
+  - junção perturbada de 10 Grötzsch: 14,5 s contra 0,57 h no nível 2, mais o nível 1, cerca de 153× menos;
+  - junção de 8: 2,6 s, cerca de 129× menos;
+  - G(80, 0.75): 2,6 s, cerca de 47× menos.
+- **M69. Contra a busca comum**, na junção perturbada de 8 Grötzsch, a escada gastou 7654608 nós de busca dentro das
+  peças. A busca comum gastou 10875157917 nós (§18), cerca de 1421× mais. Os nós são da mesma busca contada
+  (`omegaContado`), aplicada a conjuntos diferentes.
+- **M70. Juntar o `tFinal` à escada só piorou o tempo** em todos os grafos acima: de 5× a 99× mais lento, sem fechar
+  nenhum caso a mais.
+- **O que isso diz `[juizo]`:**
+  - a escada adaptativa é hoje o melhor teto do lab. Ela é geral: não sabe nada de Grötzsch, Mycielski ou cópias;
+  - ela não escapa da teoria L4. Uma família ruim para ela precisa de peças que sejam grandes **e** tenham cliques
+    grandes. Aí a escada para pela regra dos 60% e o teto fica frouxo;
+  - as regras de parada (60%, dois degraus sem ganho) foram escolhidas à mão. Não estão justificadas, só medidas.
+
 ## Próximo passo
 
-- Pôr no descascar um degrau adaptativo: subir r enquanto a maior peça ficar abaixo de um limite, e medir nas famílias
-  das §20 a §26.
+- Procurar uma família em que a escada pare cedo e o teto fique frouxo: peças grandes com cliques grandes.
+- Medir a sensibilidade às regras de parada: FRAC = 0,4, 0,6, 0,8 e "sem ganho" = 1, 2, 3.
+- Corrida (§19) com a escada no lugar do descascar antigo, contra a busca comum, na escala n = 88 a 220.
 - Procurar uma família em que todo degrau barato falha: peças pequenas sem K_{r+1} que ainda somam muito mais que ω.
 - Entender a M60: medir a junção de 8 Grötzsch com outras sementes de embaralhamento.
 - Testar se o nível 3 (trincas de vértices) fecha a junção pura de 6 Grötzsch, e a que custo.

@@ -48,6 +48,16 @@ svg{width:100%;height:auto;display:block}
 .note li{margin:3px 0}
 code{font-family:ui-monospace,Consolas,monospace;font-size:13px;background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:1px 5px}
 .big{font-family:ui-monospace,Consolas,monospace;font-size:15px;letter-spacing:.06em;word-break:break-all}
+.cell.aus{opacity:.35;text-decoration:line-through}
+.cell{cursor:pointer}
+.tree{font-size:14px;margin-top:8px}
+.tree .nd{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:2px 8px;margin:2px 0;background:var(--bg);cursor:pointer}
+.tree .nd.top{border-color:var(--d);box-shadow:0 0 0 2px var(--dS)}
+.tree .nd .id{color:var(--mute);font-size:12px}
+.tree .nd.sel{outline:2px solid var(--ink)}
+.tree ul{list-style:none;margin:0;padding-left:22px;border-left:1px dashed var(--line)}
+.tree>ul{padding-left:0;border-left:none}
+.tree .lk{font-size:12px;color:var(--L);margin-left:4px}
 .big .d{color:var(--d);font-weight:700}.big .L{color:var(--L);font-weight:700}.big .f{color:var(--f);font-weight:700}
 </style>
 </head>
@@ -73,6 +83,13 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:13px;background:var(-
       <span><i class="sw" style="background:var(--d)"></i>d = dentro de P</span>
       <span><i class="sw" style="background:var(--L)"></i>L = ligação (1 dentro, 1 fora)</span>
       <span><i class="sw" style="background:var(--f)"></i>f = fora-fora (pulo)</span>
+      <span><i class="sw" style="background:transparent;border:2px dotted var(--mute)"></i>aresta tirada</span>
+    </div>
+    <p class="note" style="color:var(--mute)">Clique numa aresta (no grafo ou na fita) para tirá-la ou pô-la de volta.</p>
+    <div class="bar" style="margin:8px 0 0;padding:8px 10px">
+      <button id="limpa">grafo completo</button>
+      <button id="exemplo">exemplo: sem {1,2} e {5,7}</button>
+      <button id="sorteia">sortear arestas</button>
     </div>
   </div>
   <div class="card">
@@ -83,6 +100,14 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:13px;background:var(-
     <p class="note big" id="txt"></p>
     <div class="cnt" id="cnt"></div>
   </div>
+</div>
+
+<div class="card" style="margin-top:14px">
+  <h2>Árvore de subida</h2>
+  <p class="note" style="margin-top:0">Raízes = os 4-cliques vivos (depois da passada pelas arestas). Filho de S = S + v, com v maior que todos os vértices de S. Para saber se o filho existe, a árvore só lê a fita: com C = os 3 menores de S, o 4-clique C+v está vivo e as ligações dele com cada C+e (e no resto de S) estão vivas. O andar mais fundo é o maior clique. Clique num 4-clique da árvore para vê-lo como P lá em cima.</p>
+  <div class="cnt" id="arvCnt"></div>
+  <label class="note" style="display:flex;gap:6px;align-items:center;color:var(--mute)"><input type="checkbox" id="folhas"> mostrar também as raízes sem filho</label>
+  <div id="arv" class="tree"></div>
 </div>
 
 <div class="card" style="margin-top:14px">
@@ -102,7 +127,9 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:13px;background:var(-
 "use strict";
 const $ = id => document.getElementById(id);
 const C = (a, b) => { if (b < 0 || b > a) return 0; let x = 1; for (let i = 0; i < b; i++) x = x * (a - i) / (i + 1); return Math.round(x); };
-let n = 6, Ps = [], pi = 0, hot = -1;
+let n = 6, Ps = [], pi = 0, hot = -1, aus = new Set();
+const idE = (a, b) => { if (a > b) [a, b] = [b, a]; let r = 0; for (let x = 1; x < a; x++) r += n - x; return r + (b - a - 1); };
+const tem = (a, b) => !aus.has(idE(a, b));
 for (let k = 6; k <= 10; k++) $("n").insertAdjacentHTML("beforeend", `<option value="${k}">${k}</option>`);
 $("n").value = n;
 function quatros() { const L = []; for (let a = 1; a <= n; a++) for (let b = a + 1; b <= n; b++) for (let c = b + 1; c <= n; c++) for (let d = c + 1; d <= n; d++) L.push([a, b, c, d]); return L; }
@@ -119,9 +146,10 @@ function desenhar() {
   const ordem = ["f", "L", "d"];
   for (const T of ordem) E.forEach((e, id) => {
     if (tipo(e, P) !== T) return;
-    const [x1, y1] = pos(e[0]), [x2, y2] = pos(e[1]), h = hot === id;
-    const cor = T === "d" ? "var(--d)" : T === "L" ? "var(--L)" : "var(--f)";
-    s += `<line data-id="${id}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${cor}" stroke-width="${h ? 7 : T === "L" ? 2.4 : 3.2}" ${T === "f" ? 'stroke-dasharray="7 5"' : ""} opacity="${hot >= 0 && !h ? 0.25 : 1}" style="cursor:pointer"><title>aresta ${id} = {${e.join(",")}} · ${T}</title></line>`;
+    const [x1, y1] = pos(e[0]), [x2, y2] = pos(e[1]), h = hot === id, fora = aus.has(id);
+    const cor = fora ? "var(--mute)" : T === "d" ? "var(--d)" : T === "L" ? "var(--L)" : "var(--f)";
+    s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="transparent" stroke-width="14" data-id="${id}" style="cursor:pointer"/>`;
+    s += `<line data-id="${id}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${cor}" stroke-width="${h ? 7 : fora ? 1.6 : T === "L" ? 2.4 : 3.2}" ${fora ? 'stroke-dasharray="2 5"' : T === "f" ? 'stroke-dasharray="7 5"' : ""} opacity="${hot >= 0 && !h ? 0.25 : 1}" style="cursor:pointer"><title>aresta ${id} = {${e.join(",")}} · ${T}${fora ? " · TIRADA" : ""}</title></line>`;
     if (h) { const xm = (x1 + x2) / 2, ym = (y1 + y2) / 2; s += `<circle cx="${xm}" cy="${ym}" r="13" fill="var(--card)" stroke="${cor}" stroke-width="2"/><text x="${xm}" y="${ym + 4}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">${id}</text>`; }
   });
   for (let v = 1; v <= n; v++) { const [x, y] = pos(v), em = P.includes(v); s += `<circle cx="${x}" cy="${y}" r="17" fill="${em ? "var(--nodeP)" : "var(--node)"}" stroke="${em ? "var(--nodeP)" : "var(--mute)"}" stroke-width="2"/><text x="${x}" y="${y + 5}" text-anchor="middle" font-size="15" font-weight="700" fill="${em ? "#1d1d1f" : "var(--ink)"}">${v}</text>`; }
@@ -130,7 +158,7 @@ function desenhar() {
   let t = "", id = 0, txt = "", strip = "";
   for (let a = 1; a < n; a++) {
     t += `<div class="row"><div class="rowlab">linha ${a}</div>`;
-    for (let b = a + 1; b <= n; b++) { const T = tipo([a, b], P); t += `<div class="cell ${T}${hot === id ? " hot" : ""}" data-id="${id}" title="aresta ${id} = {${a},${b}}"><span class="k">${T}</span>${id}</div>`; strip += `<div class="cell ${T}${hot === id ? " hot" : ""}" data-id="${id}" title="aresta ${id} = {${a},${b}} · ${T}">${id}</div>`; txt += `<span class="${T}">${T}</span>`; id++; }
+    for (let b = a + 1; b <= n; b++) { const T = tipo([a, b], P), x = aus.has(id) ? " aus" : ""; t += `<div class="cell ${T}${x}${hot === id ? " hot" : ""}" data-id="${id}" title="aresta ${id} = {${a},${b}}${x ? " · tirada" : ""}"><span class="k">${T}</span>${id}</div>`; strip += `<div class="cell ${T}${x}${hot === id ? " hot" : ""}" data-id="${id}" title="aresta ${id} = {${a},${b}} · ${T}${x ? " · tirada" : ""}">${id}</div>`; txt += `<span class="${T}">${T}</span>`; id++; }
     t += `</div>`; txt += "|";
   }
   $("tape").innerHTML = t; $("strip").innerHTML = strip; $("txt").innerHTML = txt;
@@ -138,10 +166,49 @@ function desenhar() {
   let nd = 0, nL = 0, nf = 0, blocos = 0, ant = -9, pulos = [];
   E.forEach((e, k) => { const T = tipo(e, P); if (T === "d") nd++; else if (T === "L") { nL++; if (k !== ant + 1) blocos++; ant = k; } else { nf++; pulos.push(`${k}={${e.join(",")}}`); } });
   $("cnt").innerHTML = `<div class="pill"><b style="color:var(--d)">${nd}</b> d</div><div class="pill"><b style="color:var(--L)">${nL}</b> L = 4·(${n}−4)</div><div class="pill"><b style="color:var(--f)">${nf}</b> f = C(${n}−4, 2)</div><div class="pill">total <b>${nd + nL + nf}</b> = C(${n}, 2)</div><div class="pill">L seguidas em <b>${blocos}</b> bloco${blocos > 1 ? "s" : ""}</div>` + (pulos.length ? `<div class="pill">pulos: ${pulos.join(" · ")}</div>` : "");
+  arvore();
 }
-function liga(el) { el.addEventListener("mouseover", e => { const c = e.target.closest("[data-id]"); if (!c) return; const v = +c.dataset.id; if (v !== hot) { hot = v; desenhar(); } }); el.addEventListener("mouseleave", () => { hot = -1; desenhar(); }); }
+// ---- árvore de subida: lê só a fita (4-cliques vivos e ligações vivas), como experimentos/arvore-subida.js ----
+let leituras = 0;
+const chave = A => A.join(",");
+function arvore() {
+  const base = C(n, 2) + C(n, 3), idx = new Map(Ps.map((P, i) => [chave(P), base + i]));
+  const vivo = new Set(Ps.filter(P => { for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) if (!tem(P[i], P[j])) return false; return true; }).map(chave));
+  const vive = A => vivo.has(chave([...A].sort((x, y) => x - y)));
+  // ligação viva entre C+v e C+e: as duas pontas vivas e o par de fora {v,e} é aresta
+  const ligada = (Cc, v, e) => vive([...Cc, v]) && vive([...Cc, e]) && tem(v, e);
+  leituras = 0; let nos = 0, omega = 0;
+  function filhos(S) {
+    const Cc = S.slice(0, 3), resto = S.slice(3), out = [];
+    for (let v = S[S.length - 1] + 1; v <= n; v++) {
+      leituras++; if (!vive([...Cc, v])) continue;
+      let ok = true; for (const e of resto) { leituras++; if (!ligada(Cc, v, e)) { ok = false; break; } }
+      if (ok) out.push(v);
+    }
+    return out;
+  }
+  function no(S) { nos++; omega = Math.max(omega, S.length); const f = filhos(S); return { S, kids: f.map(v => no([...S, v])) }; }
+  const raizes = Ps.filter(P => vivo.has(chave(P))).map(P => { leituras++; return no(P); });
+  const fundo = t => t.kids.length ? 1 + Math.max(...t.kids.map(fundo)) : 0;
+  const mostrar = $("folhas").checked;
+  const html = t => { const top = t.S.length === omega, id = t.S.length === 4 ? `<span class="id">${idx.get(chave(t.S))}</span>` : ""; const sel = t.S.length === 4 && chave(t.S) === chave(Ps[pi]) ? " sel" : "";
+    return `<li><span class="nd${top ? " top" : ""}${sel}" data-p="${t.S.length === 4 ? Ps.findIndex(P => chave(P) === chave(t.S)) : ""}">${id}{${t.S.join(",")}}${top ? " ★" : ""}</span>${t.kids.length ? `<ul>${t.kids.map(html).join("")}</ul>` : ""}</li>`; };
+  const visiveis = raizes.filter(t => mostrar || t.kids.length);
+  $("arv").innerHTML = visiveis.length ? `<ul>${visiveis.map(html).join("")}</ul>` : `<p class="note">${raizes.length ? "Nenhuma raiz tem filho: o maior clique é um 4-clique. Marque a caixa para ver as raízes." : "Nenhum 4-clique vivo."}</p>`;
+  $("arvCnt").innerHTML = `<div class="pill"><b>${raizes.length}</b> 4-cliques vivos (raízes)</div><div class="pill"><b>${nos}</b> nós</div><div class="pill">maior clique <b>${raizes.length ? omega : "< 4"}</b> ★</div><div class="pill"><b>${leituras}</b> leituras da fita</div><div class="pill"><b>${raizes.filter(t => !t.kids.length).length}</b> raízes sem filho</div>`;
+}
+function liga(el) {
+  el.addEventListener("mouseover", e => { const c = e.target.closest("[data-id]"); if (!c) return; const v = +c.dataset.id; if (v !== hot) { hot = v; desenhar(); } });
+  el.addEventListener("mouseleave", () => { hot = -1; desenhar(); });
+  el.addEventListener("click", e => { const c = e.target.closest("[data-id]"); if (!c) return; const v = +c.dataset.id; aus.has(v) ? aus.delete(v) : aus.add(v); desenhar(); });
+}
 ["g", "tape", "strip"].forEach(k => liga($(k)));
-$("n").addEventListener("change", e => { n = +e.target.value; montarP(); pi = Ps.length - 1; desenhar(); });
+$("arv").addEventListener("click", e => { const c = e.target.closest("[data-p]"); if (!c || c.dataset.p === "") return; pi = +c.dataset.p; desenhar(); });
+$("folhas").addEventListener("change", desenhar);
+$("limpa").onclick = () => { aus.clear(); desenhar(); };
+$("exemplo").onclick = () => { if (n < 7) { n = 7; $("n").value = 7; montarP(); pi = Ps.length - 1; } aus = new Set([idE(1, 2), idE(5, 7)]); desenhar(); };
+$("sorteia").onclick = () => { aus.clear(); const E = arestas(); E.forEach((e, k) => { if (Math.random() < 0.25) aus.add(k); }); desenhar(); };
+$("n").addEventListener("change", e => { n = +e.target.value; aus.clear(); montarP(); pi = Ps.length - 1; desenhar(); });
 $("P").addEventListener("change", e => { pi = +e.target.value; desenhar(); });
 $("prim").onclick = () => { pi = 0; desenhar(); };
 $("ult").onclick = () => { pi = Ps.length - 1; desenhar(); };

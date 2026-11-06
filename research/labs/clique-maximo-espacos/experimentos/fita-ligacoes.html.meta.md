@@ -15,7 +15,19 @@ maneira visual") para a lógica dos pulos registrada em
 [[research/labs/clique-maximo-espacos/algoritmo-em-construcao.md]].
 
 Publicada como artifact privado em `https://claude.ai/artifact/JttjvYEXDi9Sujf3vBcCJ4`. A cópia desta pasta é a
-versão 1.
+versão 2.
+
+A versão 2 (pedido do Guilherme, 2026-11-05: "põe na página") acrescenta:
+- clique numa aresta, no grafo ou na fita, tira a aresta ou a põe de volta;
+- botões "grafo completo", "exemplo: sem {1,2} e {5,7}" e "sortear arestas";
+- o cartão **Árvore de subida**, com a mesma regra de `experimentos/arvore-subida.js`: raízes = 4-cliques
+  vivos, filho = S + v lido só da fita, ★ no maior clique, contagens de nós e leituras. Clicar num 4-clique da
+  árvore o mostra como P.
+
+Conferido no navegador em 2026-11-05:
+- o exemplo deu 16 raízes, 20 nós, maior clique 5 e 37 leituras, igual a `node arvore-subida.js exemplo`;
+- K6 completo deu 22 nós e maior clique 6;
+- K6 sem a aresta 14 deu 9 raízes, 11 nós e maior clique 5.
 
 ## O que a página tem
 

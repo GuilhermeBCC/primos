@@ -1061,10 +1061,55 @@ No plantado com n = 120, o guloso achou 25 < ω = 26. O descascar de K_27, parti
     mesmo tempo, continua sem exemplo medido neste lab;
   - a M73 sugere um uso novo para o descascar: quando a prova falha, os vivos restantes podem conter o clique maior.
 
+## 29. Corrida com a escada (acréscimo de 2026-11-05)
+
+Pedido do Guilherme: a corrida da §19, com a escada da §27 no lugar do descascar antigo, para achar um grafo lento
+para os dois. Script: `experimentos/corrida-escada.js` (`node experimentos/corrida-escada.js todos`).
+
+Cada grafo tem até 1 h, e se nenhum dos dois prova nesse tempo, ele é marcado "lento para os dois". O lado da escada:
+- acha um clique guloso de tamanho k;
+- calcula o teto escada do grafo inteiro;
+- se não basta, descasca K_{k+1} no nível 1 e depois no nível 2.
+
+As junções têm os rótulos embaralhados com `rng(5)` novo em cada grafo, então não são as mesmas matrizes da §27.
+
+| grafo | n | vencedor | ω | ms até a prova | busca comum | escada |
+|---|---|---|---|---|---|---|
+| junção de 8 Grötzsch sem 20 arestas | 88 | busca comum | 16 | 619 | 593 ms, 277163 nós | interrompida |
+| junção de 10 Grötzsch sem 20 arestas | 110 | escada | 20 | 20538 | interrompida | nível 1, teto 22 |
+| junção de 12 Grötzsch sem 20 arestas | 132 | escada | 24 | 386995 | interrompida | nível 1, teto 26 |
+| junção de 14 Grötzsch sem 20 arestas | 154 | escada | 28 | 865 | interrompida | o teto 28 já prova |
+| junção pura de 10 Grötzsch | 110 | escada | 20 | 105 | interrompida | o teto já prova |
+| junção de 4 H_3 sem 20 arestas | 124 | escada | 12 | 197 | interrompida | o teto já prova |
+| junção de 3 H_4 sem 20 arestas | 117 | escada | 12 | 395 | interrompida | o teto já prova |
+| junção de 8 G(15, 0.6) sem 20 arestas | 120 | escada | 40 | 157 | interrompida | o teto já prova |
+| G(70, 0.7) | 70 | busca comum | 13 | 33 | 645 nós | interrompida |
+| G(100, 0.85) | 100 | busca comum | 24 | 190 | 32140 nós | interrompida |
+| G(120, 0.8) | 120 | busca comum | 21 | 254 | 49219 nós | interrompida |
+| plantado n=120 p=0,8 s=26 | 120 | busca comum | 26 | 127 | 20696 nós | interrompida |
+
+**Leitura.**
+- **M74. Nenhum grafo foi lento para os dois.** O pior caso da corrida foi a junção de 12 Grötzsch: 6,4 min, ganhos
+  pela escada. Todos os outros terminaram em menos de 21 s.
+- **M75. A busca comum é muito sensível à ordem dos rótulos.** Na junção perturbada de 8 Grötzsch com os rótulos
+  embaralhados, ela gastou 277163 nós. Com os rótulos na ordem das cópias, gastou 10875157917 (§18), cerca de 39237×
+  mais. Então a explosão medida nas §17 e §18 era, em grande parte, da ordem dos vértices, e não só da família.
+  Por que a ordem pesa tanto é `[hipotese]`: a coloração gulosa que poda a busca depende da ordem.
+- **M76. A escada também varia muito entre grafos parecidos.** A junção de 12 levou 387 s no nível 1. A de 14 provou
+  só pelo teto, em 0,8 s. O guloso das peças é sensível a onde caem as 20 arestas tiradas e ao embaralhamento (como a
+  M60).
+- **O que isso diz `[juizo]`:**
+  - a corrida escada × busca comum cobriu tudo o que o lab sabe construir hoje, com folga;
+  - a M75 muda a leitura das §17–§19. Parte do "B&B explode" era a ordem ruim, que uma regra geral (embaralhar, ou
+    ordenar por grau) desfaz. Medir a busca comum em várias ordens é o próximo teste honesto;
+  - a família da teoria L4, ruim para os dois, continua sem exemplo medido. Para achá-la, o lab precisa de grafos em
+    que a busca comum é ruim em **toda** ordem, e não só na ordem de montagem.
+
 ## Próximo passo
 
-- Corrida (§19) com a escada no lugar do descascar antigo, nas famílias das §20 a §28: medir se algum grafo é lento
-  para os dois.
+- Medir a busca comum em várias ordens (embaralhadas e por grau) nas junções de Grötzsch das §17 e §18. Separar o
+  efeito da ordem do efeito da família.
+- Procurar grafos em que a busca comum é ruim em toda ordem, e rodar a corrida neles.
 - Conferir a M73: os 26 vivos são o clique plantado? E usar os vivos como dica para a busca comum.
 - Medir a sensibilidade às regras de parada: FRAC = 0,4, 0,6, 0,8 e "sem ganho" = 1, 2, 3.
 - Corrida (§19) com a escada no lugar do descascar antigo, contra a busca comum, na escala n = 88 a 220.

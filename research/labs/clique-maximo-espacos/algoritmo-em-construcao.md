@@ -381,6 +381,42 @@ Os dois nunca ficam abaixo de ω, e o script confere isso: não falhou.
   conferências locais em níveis [relato: de memória, NÃO LIDO]. Isso é precedência a ler antes de
   seguir por esse caminho.
 
+## Árvore de subida (ideia do Guilherme, 2026-11-05)
+
+**A ideia:** "seguir uma linha de verificação partindo do clique menor e sempre tentando chegar no clique
+maior", numa árvore. Script: `experimentos/arvore-subida.js`. Ele só lê o que a parte 1 deixou: os
+4-cliques vivos e as ligações vivas.
+
+- **Raízes:** os 4-cliques vivos.
+- **Filho de S:** S + v, com v maior que todos os vértices de S. Ele existe se, com C = os 3
+  menores de S, o 4-clique C+v está vivo e as ligações de C+v com cada C+e (e ∈ S − C) estão vivas.
+  É a regra dos m − 3. Custa 1 + (|S| − 3) leituras de bit.
+- Cada clique aparece uma vez, e ω é o andar mais fundo.
+- Com **corte**: só desce se |S| + (quantos filhos) > o melhor já achado.
+
+**Exemplo** (`node experimentos/arvore-subida.js exemplo`, K7 sem {1,2} e {5,7}):
+- 16 4-cliques vivos, 20 nós, ω = 5, 37 leituras da fita.
+- Os 4 ramos que sobem: {1,3,4,5} → {1,3,4,5,6}; {1,3,4,6} → {1,3,4,6,7}; {2,3,4,5} → {2,3,4,5,6};
+  {2,3,4,6} → {2,3,4,6,7}.
+
+**Medição** (`node experimentos/arvore-subida.js medir 21`; o ω foi conferido contra o BK em todos os
+grafos):
+
+| família | n | nós da árvore (pior caso) | leituras sem corte | leituras com corte | passos BK |
+|---|--:|--:|--:|--:|--:|
+| G(n,0.5) | 24 | 436 | 2538 | 2105 | 439 |
+| G(n,0.9) | 24 | 1315808 | 10180157 | 253095 | 4122 |
+| K_n − emparelhamento | 22 | 175584 | 1239648 | 614448 | 397 |
+
+- **Leitura (dedução):** sem corte, a árvore visita **todos** os cliques de 4 ou mais vértices.
+  Então o custo é o número de cliques, que é exponencial em K_n − emparelhamento (`3^(n/2)` cliques).
+- O corte ajuda (G(24,0.9): 10180157 → 253095), mas o expoente local segue subindo: 8.9, 9.7, 11.4 em
+  K_n − emparelhamento. O BK ficou em 1.8–1.9.
+- O BK ganha por dois motivos: o pivô (não entra em ramos que dariam o mesmo clique por outro
+  caminho) e o teto por cores em cada nó.
+- A árvore é a estrutura certa para **organizar** a conferência. Para ficar barata, ela precisa
+  cortar ramos inteiros antes de entrar neles, e o corte de "quantos filhos sobram" é fraco.
+
 ## Próximos passos possíveis
 
 0. ~~**Trocar as cores dentro de cada trecho**~~ feito (seção acima): PECAS conserta C5 e cai em

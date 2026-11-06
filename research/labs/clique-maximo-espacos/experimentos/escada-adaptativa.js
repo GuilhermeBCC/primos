@@ -9,7 +9,8 @@
 // Teto "escada" de W: para r = 2, 3, ... calcula o degrau r (peças sem K_{r+1}, guloso da §24–§26, cada peça vale
 // ω(P) exato) e fica com o menor teto visto. Para de subir quando (a) a maior peça passa de FRAC·|W| (FRAC = 0,6:
 // a peça está engolindo o conjunto e o degrau vira a busca exata), ou (b) r + 1 ≥ melhor teto (um degrau maior só
-// repetiria a busca no conjunto inteiro). Por cima, a regra do complemento partido (§21–§22).
+// repetiria a busca no conjunto inteiro), ou (c) dois degraus seguidos sem baixar o teto. A 1ª versão, sem (c), não
+// terminou em 550 s a junção pura de 10 Grötzsch (subia r até perto de 20 no grafo inteiro). Por cima, a regra do complemento partido (§21–§22).
 // Modo "escada": só isso. Modo "escada+tfinal": cada folha é min(tFinal, escada).
 // Base copiada de custo-degrau.js.
 function rng(s) { return () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
@@ -192,9 +193,9 @@ function degrau(A, W, r) { const t0 = performance.now(); nosBB = 0; if (!W.lengt
     soma += omegaContado(A, P); pecas++; maior = Math.max(maior, P.length); }
   return { teto: soma, pecas, maior, nos: nosBB, ms: performance.now() - t0 }; }
 const FRAC = 0.6, MODO = process.argv[3] || "escada", custoE = { nos: 0, degraus: 0, rmax: 0 };
-function escada(A, W) { if (!W.length) return 0; let melhor = Infinity;
-  for (let r = 2; ; r++) { const d = degrau(A, W, r); custoE.nos += d.nos; custoE.degraus++; custoE.rmax = Math.max(custoE.rmax, r); melhor = Math.min(melhor, d.teto);
-    if (d.maior > FRAC * W.length || r + 1 >= melhor) break; }
+function escada(A, W) { if (!W.length) return 0; let melhor = Infinity, semGanho = 0;
+  for (let r = 2; ; r++) { const d = degrau(A, W, r); custoE.nos += d.nos; custoE.degraus++; custoE.rmax = Math.max(custoE.rmax, r); if (d.teto < melhor) { melhor = d.teto; semGanho = 0; } else semGanho++;
+    if (d.maior > FRAC * W.length || r + 1 >= melhor || semGanho >= 2) break; }
   return melhor; }
 const folha = (A, W) => MODO === "escada+tfinal" ? Math.min(tFinal(A, W), escada(A, W)) : escada(A, W);
 function tPartido2(A, W) { if (!W.length) return 0;

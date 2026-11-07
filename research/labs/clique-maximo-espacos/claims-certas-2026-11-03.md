@@ -1145,9 +1145,48 @@ O que isso mostra:
   na melhor ordem gastou 13278520 nós em 29500 ms. [juizo] A corrida da §29 seguiu justa, mas a busca comum com
   grau decrescente fica perto da escada em t=10.
 
+## 31. Corrida: busca comum em grau decrescente contra a escada (acréscimo de 2026-11-06)
+
+Pedido do Guilherme: a corrida da §29 com a busca comum na ordem grau decrescente, a melhor da §30, nas junções de
+t Grötzsch sem 20 arestas, t = 10 a 16. Script: `experimentos/corrida-grau.js`
+(`node experimentos/corrida-grau.js 10,11,12,13,14,15,16`; o t=13 foi rodado de novo com
+`node experimentos/corrida-grau.js 13`).
+
+Diferente da §29, a corrida não para no primeiro que prova. Cada lado roda até provar ou até 1800000 ms. Os dois
+recebem a mesma matriz, com os rótulos embaralhados por `rng(5)`. O empate de grau se desfaz pelo rótulo
+embaralhado, então a ordem não é a mesma da §30.
+
+| t | n | busca comum (grau decr.) | escada |
+|---|---|---|---|
+| 10 | 110 | ω=20, 587311 ms, 390711385 nós | ω=20, 20629 ms, teto 22, nível 1 |
+| 11 | 121 | ω=22, 1004448 ms, 419644350 nós | ω=22, 14229 ms, teto 24, nível 1 |
+| 12 | 132 | interrompida, >=180000000 nós | ω=24, 446214 ms, teto 26, nível 1 |
+| 13 | 143 | interrompida, >=400000000 nós | ω=26, 211507 ms, teto 28, nível 1 |
+| 14 | 154 | interrompida, >=440000000 nós | ω=28, 1315 ms, só o teto |
+| 15 | 165 | interrompida, >=240000000 nós | ω=30, 18234 ms, só o teto |
+| 16 | 176 | interrompida, >=220000000 nós | interrompida |
+
+A primeira rodada do t=13 não vale: o computador hibernou durante ela, e o relógio contou o sono (busca comum com
+só >=40000000 nós em 1800000 ms). A linha acima é a segunda rodada. [relato: o Guilherme avisou a hibernação no
+chat de 2026-11-06]
+
+Contas (`node -e`, chat de 2026-11-06): busca comum ÷ escada em tempo = 28,5× em t=10 e 70,6× em t=11; nós da busca
+comum em t=10 com rótulos embaralhados ÷ nós da §30 = 29,4×.
+
+- **M81.** Com rótulos embaralhados, grau decrescente não salva a busca comum: de t=12 em diante ela não termina em
+  1800000 ms. A vitória dela em t=10 na §30 dependia do desempate (29,4× menos nós lá).
+- **M82.** A escada provou t = 10 a 15. Em t=14 e t=15 bastou o teto; em t = 10 a 13 bastou o nível 1.
+- **M83.** t=16 parou dos dois lados em 1800000 ms. É o primeiro candidato medido a "lento para os dois".
+  [hipotese] Não sei se a hibernação também tocou essa rodada, nem se o tempo da escada sobe só por acaso de
+  embaralhamento, como em t=12 contra t=13.
+- [juizo] O custo da escada não sobe junto com t: 446214 ms em t=12 e 1315 ms em t=14. Ele depende de o teto
+  fechar ou não, e isso varia de grafo para grafo.
+
 ## Próximo passo
 
-- Rodar a corrida da §29 com a busca comum em grau decrescente, em t = 10 a 16, para ver quem cresce mais rápido.
+- Rodar t=16 de novo com o PC acordado e sem limite curto: é mesmo lento para os dois? E com outras sementes de
+  embaralhamento?
+- Entender por que a escada leva 446214 ms em t=12 e 1315 ms em t=14: qual teto fecha e qual não.
 - Procurar grafos em que a busca comum é ruim em toda ordem, e rodar a corrida neles.
 - Conferir a M73: os 26 vivos são o clique plantado? E usar os vivos como dica para a busca comum.
 - Medir a sensibilidade às regras de parada: FRAC = 0,4, 0,6, 0,8 e "sem ganho" = 1, 2, 3.

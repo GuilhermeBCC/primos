@@ -114,3 +114,59 @@ com n = 20, 24 e 30; 0 de 1 em K_22 − emparelhamento.
   que ela poupa.
 - [juízo] O motivo provável é que o número a(P) é um só. Ele não diz **onde** estão as ausentes, e o teto
   precisa disso. As cores e o emparelhamento olham a posição.
+
+## 5. Todas as remoções a partir de K5 (e K6), contagem atualizada (acréscimo de 2026-11-07)
+
+**Pedido do Guilherme.** Fazer todas as remoções possíveis de arestas a partir de K5, mantendo atualizada a
+contagem de grupos em cada zona, inclusive a cinzenta, e analisar o que a zona cinzenta informa.
+
+**Como.** `node experimentos/zona-cinzenta-k5.js 5` (e `6`). Cada grupo S guarda a(S). Remover uv soma 1 só
+nos grupos que contêm u e v. O script percorre todos os grafos a partir de K_n, cada um alcançado por uma
+remoção, atualizando só esses grupos, e confere contra a contagem direta. O que se guarda por grafo é o
+histograma h[k][a]: quantos grupos de tamanho k têm a ausentes. Zona cinzenta = 0 < a < C(k,2), k ≥ 3.
+
+**Percurso.**
+
+| n | grafos | atualizações | grupos por remoção | falhas contra contagem direta | classes |
+|--:|--:|--:|--:|--:|--:|
+| 5 | 1024 | 8184 | 8 | 0 | 34 |
+| 6 | 32768 | 524272 | 16 | 0 | 156 |
+
+A tabela das 34 classes com n = 5 (G, cinzenta e complemento por k) sai na mesma execução.
+
+**O que a zona cinzenta determina** (DETERMINA: quantas chaves diferentes, e quantas apontam para mais de
+uma resposta):
+
+| chave → resposta | n=5 chaves / ambíguas | n=6 chaves / ambíguas |
+|---|---|---|
+| cinzenta inteira → ω | 33 / 1 | 155 / 1 |
+| cinzenta inteira → classe de isomorfismo | 33 / 1 | 155 / 1 |
+| só a camada k = 3 da cinzenta → ω | 18 / 8 | 95 / 18 |
+| só a = 1, em cada k → ω | 17 / 6 | 67 / 19 |
+| só o número de ausentes → ω | 11 / 6 | 16 / 11 |
+| ausentes + cinzenta k = 3 → ω | 32 / 0 | 112 / 4 |
+| zona G + complemento + ausentes → cinzenta | 32 / 2 | 122 / 26 |
+
+A única ambiguidade da cinzenta inteira, nos dois n, é K_n contra o grafo vazio: os dois têm a zona
+cinzenta vazia (ω = 5 e 1; 6 e 1).
+
+**Leis conferidas.**
+
+- **Soma linear:** em cada camada k, a soma de a(S) = (ausentes)·C(n−2, k−2). Falhas: 0 em 3072 (n = 5) e
+  0 em 131072 (n = 6). É P5 de [[research/labs/clique-maximo-espacos/claims-certas-2026-11-03.md]] somado.
+- **Piso pela camada a = 1:** se um grupo de k vértices tem só 1 ausente, tirar uma ponta deixa clique, então
+  ω ≥ k − 1. Falhas: 0. O piso acerta ω em 638 de 1024 grafos (n = 5) e em 20731 de 32768 (n = 6).
+
+**Leitura.**
+
+- **A zona cinzenta guarda o grafo inteiro**, a menos de isomorfismo, com n = 5 e 6. Dela sai ω, sai a zona G,
+  sai a classe. Só não distingue K_n do vazio. [relato: parece com a reconstrução de grafos por contagem de
+  subgrafos, de memória, NÃO LIDO]
+- **Ela carrega informação que G e complemento não têm:** com n = 6, saber as zonas G e complemento e o número
+  de ausentes deixa 26 chaves com mais de uma zona cinzenta possível.
+- **O preço é o tamanho.** A cinzenta inteira tem um número por grupo: 2^n grupos. Cada remoção mexe em 2^(n−2)
+  deles (8 com n = 5, 16 com n = 6, medido). Os pedaços pequenos (só k = 3, ou só a = 1) já ficam ambíguos
+  com n = 6.
+- [juízo] Então a zona cinzenta não é atalho. Ela contém a resposta porque contém tudo. O que interessa para
+  o algoritmo é achar um pedaço **polinomial** dela que ainda decida ω. Com n = 6, "ausentes + camada k = 3"
+  já falha em 4 chaves.

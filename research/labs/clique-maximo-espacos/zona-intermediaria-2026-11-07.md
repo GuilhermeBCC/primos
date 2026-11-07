@@ -75,3 +75,42 @@ C(k,2) − 1 para C(k,2). Como C(k,2) ≥ 3, o valor anterior não é 0. ∎ A c
 - [juízo] Para o clique máximo, a pergunta útil é inversa: ω(G) é o maior k com algum grupo na zona G. A
   zona intermediária diz de onde os cliques saíram, não onde está o maior que restou. Não mede custo no
   pior caso.
+
+## 4. A zona cinzenta como poda no BK (acréscimo de 2026-11-07)
+
+**Pedido do Guilherme.** Medir se registrar a zona cinzenta ajuda, com os algoritmos que o lab já usa.
+
+**O que foi testado.** O mesmo BK com pivô de `experimentos/bk-poda-teto.js`, com a mesma unidade de passo,
+trocando só a poda. Script: `experimentos/zona-cinzenta-poda.js`.
+
+- **zona:** usa só o número da zona cinzenta do grupo P de candidatos: a = ausentes dentro de P, D = maior
+  número de ausentes num vértice de P. Cada vértice tirado cobre no máximo D ausentes, então
+  ω(P) ≤ |P| − ⌈a/D⌉ (prova em uma linha).
+- **cores:** a poda de referência do lab. **emp:** o corte por emparelhamento de
+  [[research/labs/clique-maximo-espacos/arestas-ausentes-2026-10-29.md]]. **pc:** só |P|.
+- **cores+zona:** o menor dos dois tetos, pagando os dois.
+
+**Saída** (MÁXIMO de passos sobre os grafos, o critério do lab; nós = nós que passaram pela poda):
+
+| comando | pc | cores | zona | emp | cores+zona |
+|---|--:|--:|--:|--:|--:|
+| `todos 7` (2097152 grafos), passos | 48 | 64 | 64 | 66 | 92 |
+| `amostra 20 300`, passos | 425 | 341 | 555 | 497 | 518 |
+| `denso 24 300`, passos | 3111 | 1965 | 3045 | 2257 | 2735 |
+| `denso 30 300`, passos | 10502 | **4594** | 9003 | 4867 | 6077 |
+| `denso 30 300`, nós | 1092 | 149 | 258 | 210 | **112** |
+| `amostra 30 300`, passos | 1066 | **923** | 1270 | 1040 | 1449 |
+| `kmenosemp 22` (K_22 − emparelhamento), passos | 12261 | 397 | 397 | **276** | 639 |
+
+Teto do grafo inteiro, zona menor que cores: 17227 de 2097152 grafos com n = 7; 0 de 300 em cada amostra
+com n = 20, 24 e 30; 0 de 1 em K_22 − emparelhamento.
+
+**Leitura.**
+
+- **Sozinha, a zona cinzenta não ajuda.** Ela perde para as cores no máximo de passos em toda amostra
+  aleatória, e só empata em K_22 − emparelhamento.
+- **Junto com as cores, ela corta nós, mas custa mais passos.** Em `denso 30`, o máximo de nós cai de 149 para
+  112, e o máximo de passos sobe de 4594 para 6077. [juízo] Fazer a conta da zona custa mais do que os nós
+  que ela poupa.
+- [juízo] O motivo provável é que o número a(P) é um só. Ele não diz **onde** estão as ausentes, e o teto
+  precisa disso. As cores e o emparelhamento olham a posição.

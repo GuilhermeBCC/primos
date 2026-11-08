@@ -265,3 +265,50 @@ Com amostra (n = 8, 9), "decide" é otimista: uma chave vista uma vez parece dec
 - [juízo] O padrão se repete desde a §4: cada número polinomial novo empurra a falha para um n um pouco maior,
   e não a elimina. O pior caso não foi medido aqui: a tabela diz em quantos grafos acerta, não quanto erra no
   pior grafo.
+
+## 8. Pior caso da cobertura gulosa (acréscimo de 2026-11-08)
+
+**Pedido do Guilherme.** Seguir a §7: medir quanto a cobertura gulosa erra no pior grafo, que é o critério do
+lab.
+
+**Como.** `node experimentos/cobertura-gulosa-pior-caso.js todos 6`, `todos 7` e `familia 200`. Erro =
+cob − τ, onde τ = n − ω (a menor cobertura das ausentes).
+
+**Todos os grafos pequenos:**
+
+| n | grafos | erro 0 | erro 1 | erro 2 |
+|--:|--:|--:|--:|--:|
+| 6 | 32768 | 31176 | 1592 | — |
+| 7 | 2097152 | 1954080 | 143012 | 60 |
+
+Primeiro grafo com erro 2 (n = 7): ausentes AB,AD,AE,BF,BG,CD,CE,DG,EF; τ = 3, cob = 5.
+
+**Família montada para enganar.** Ausentes = grafo bipartido: um lado L com k vértices; o outro lado é a união
+de blocos R_i (i = 2..k), cada bloco com ⌊k/i⌋ vértices, cada vértice ligado a i vértices de L sem repetir
+dentro do bloco. O empate do guloso vai para R (índices menores). Como as ausentes são bipartidas, τ é o
+emparelhamento máximo [relato: teorema de König, de memória, NÃO LIDO], calculado no script por caminhos
+aumentantes. A ideia da família é a construção clássica contra o guloso de cobertura [relato: de memória, NÃO
+LIDO].
+
+| k | n | ω real | ω pela regra n − cob | erro | cob/τ |
+|--:|--:|--:|--:|--:|--:|
+| 5 | 10 | 5 | 5 | 0 | 1.000 |
+| 6 | 14 | 8 | 6 | 2 | 1.333 |
+| 12 | 35 | 23 | 12 | 11 | 1.917 |
+| 25 | 87 | 62 | 25 | 37 | 2.480 |
+| 50 | 207 | 157 | 50 | 107 | 3.140 |
+| 100 | 482 | 382 | 100 | 282 | 3.820 |
+| 200 | 1098 | 898 | 200 | 698 | 4.490 |
+
+**Leitura.**
+
+- **No pior caso, a cobertura gulosa erra muito.** Com 1098 vértices, o clique real tem 898 e a regra diz 200.
+  O erro cresce sem parar com k, e a razão cob/τ também (1.333 → 4.490 na tabela). [relato: a razão do guloso é
+  da ordem de ln k na literatura, de memória, NÃO LIDO]
+- **Os 93% a 95% de acerto da §7 eram média, não pior caso.** Os grafos pequenos e aleatórios escondem o erro:
+  com n = 7, só 60 de 2097152 grafos têm erro 2.
+- **O grafo que engana é denso e simples.** As ausentes não têm nem triângulo (bipartidas). Então a fatia 3 da
+  zona cinzenta vê ausentes sem triângulo e não ajuda a desconfiar [juízo: não medido nesta família].
+- O empate foi montado a favor do adversário. Com outro desempate o erro pode mudar; não foi medido.
+- [juízo] A regra da §7 não serve como algoritmo pelo critério do lab. Ela serve como piso: ω ≥ n − cob
+  continua valendo sempre, só fica longe do valor real.

@@ -13,7 +13,7 @@
 //   S (fraca): mesma coisa com cada trinca ordenada e o triangulo ordenado (sem saber quem e u, v, w).
 //   N (so contagem): (c_uv, c_uw, c_vw) + numero de x (para ver se a lista dos x acrescenta algo).
 // Chave guardada como impressao digital de 128 bits (duas FNV-1a de 64 bits com sementes diferentes).
-// Saida: linhas "<teste> <impressao> <delta> <exemplo>", juntadas por propagacao-aresta-juntar.js.
+// Saida: linhas "<teste> <impressao> <delta k=3..n> <exemplo> <vezes que a chave apareceu>", juntadas por propagacao-aresta-juntar.js.
 // O binario NAO fica no repositorio. Uso:
 //   gcc -O2 -o <scratch>/k4uw.exe propagacao-aresta-k4-uw.c
 //   <scratch>/k4uw.exe n ini fim [cap_log2] > parte.txt        (todo g em [ini, fim))
@@ -35,7 +35,7 @@ static void cont(int cand, int W) {
 static void porTam(int cand, int t, int *out) { out[t]++; while (cand) { int x = __builtin_ctz(cand); cand &= cand - 1; porTam(cand & viz[x], t + 1, out); } }
 
 #define VMAX 4
-typedef struct { uint64_t a, b; int used, nv; unsigned char v[VMAX][8]; long long ex[VMAX]; } Ent;
+typedef struct { uint64_t a, b; long long hits; int used, nv; unsigned char v[VMAX][8]; long long ex[VMAX]; } Ent;
 typedef struct { Ent *t; size_t cap, cnt; } Tab;
 static void tinit(Tab *T, size_t cap) { T->cap = cap; T->cnt = 0; T->t = calloc(cap, sizeof(Ent)); if (!T->t) { fprintf(stderr, "sem memoria\n"); exit(1); } }
 static uint64_t fnv(const unsigned char *k, int len, uint64_t h) { for (int i = 0; i < len; i++) { h ^= k[i]; h *= 1099511628211ULL; } return h; }
@@ -44,8 +44,8 @@ static void tadd(Tab *T, const unsigned char *k, int len, const unsigned char *v
   size_t i = a % T->cap;
   for (;;) { Ent *e = &T->t[i];
     if (!e->used) { if (T->cnt * 10 > T->cap * 7) { fprintf(stderr, "tabela cheia\n"); exit(1); }
-      e->used = 1; e->a = a; e->b = b; e->nv = 1; memcpy(e->v[0], v, 8); e->ex[0] = ex; T->cnt++; return; }
-    if (e->a == a && e->b == b) { for (int j = 0; j < e->nv; j++) if (!memcmp(e->v[j], v, 8)) return;
+      e->used = 1; e->hits = 1; e->a = a; e->b = b; e->nv = 1; memcpy(e->v[0], v, 8); e->ex[0] = ex; T->cnt++; return; }
+    if (e->a == a && e->b == b) { e->hits++; for (int j = 0; j < e->nv; j++) if (!memcmp(e->v[j], v, 8)) return;
       if (e->nv < VMAX) { memcpy(e->v[e->nv], v, 8); e->ex[e->nv] = ex; e->nv++; } return; }
     i = (i + 1) % T->cap; }
 }

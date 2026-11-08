@@ -13,9 +13,9 @@
 // deslocada |C|. Conta operações e compara com força bruta.
 // Uso: node meio-a-meio-contagem.js            (conferência + medição)
 function aleatorio(n, p, sem) { let s = sem; const r = () => (s = (s * 1103515245 + 12345) % 2147483648) / 2147483648;
-  const adj = Array(n).fill(0); for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) if (r() < p) { adj[i] |= 2 ** j; adj[j] |= 2 ** i; } return adj; }
-function semEmparelhamento(n) { const adj = Array(n).fill(0); for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) if (!(j === i + 1 && i % 2 === 0)) { adj[i] |= 2 ** j; adj[j] |= 2 ** i; } return adj; }
-const tem = (adj, i, j) => Math.floor(adj[i] / 2 ** j) % 2 === 1;
+  const adj = [...Array(n)].map(() => Array(n).fill(false)); for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) if (r() < p) adj[i][j] = adj[j][i] = true; return adj; }
+function semEmparelhamento(n) { const adj = [...Array(n)].map(() => Array(n).fill(false)); for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) if (!(j === i + 1 && i % 2 === 0)) adj[i][j] = adj[j][i] = true; return adj; }
+const tem = (adj, i, j) => adj[i][j];   // matriz: o |= em 32 bits cortava as arestas com j >= 31
 function bruta(n, adj) { const a = Array(n + 1).fill(0); a[0] = 1;
   for (let S = 1; S < 2 ** n; S++) { const v = []; for (let i = 0; i < n; i++) if (S >> i & 1) v.push(i);
     let ok = true; for (let x = 0; x < v.length && ok; x++) for (let y = x + 1; y < v.length; y++) if (!tem(adj, v[x], v[y])) { ok = false; break; }

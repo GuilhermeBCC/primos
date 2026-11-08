@@ -1,0 +1,81 @@
+---
+id: research.labs.clique-maximo-espacos.meio-a-meio-2026-11-08
+tipo_documento: estudo.relatorio
+estado_documental: rascunho
+autoria: Guilherme Farias Lima
+criado_em: 2026-11-08
+atualizado_em: 2026-11-08
+tipo_enunciado: resultado_computacional
+estado_epistemico: em_teste
+rigor: R1
+fase_estudo: exploratorio
+---
+
+# Meio a meio: número por vértice de n/2 bits, AND, e tabela de 2^(n/2)
+
+**Autor intelectual:** Guilherme Farias Lima. Continua a ideia dele do §3d de
+[[research/labs/clique-maximo-espacos/remocao-ordem-2026-11-08.md]]: um número pré-calculado por peça do grafo,
+combinado por uma "multiplicação" (AND), e o resultado lido como lista de cliques por tamanho. Pergunta dele:
+o que falta para ganhar? O agente (arquiteto, em chat) leu o lab, escolheu a rota, escreveu o script e rodou.
+
+**Estado:** exploratório, sem parecer de `revisor-critico` nem de `revisor-integrador` (`AGENTS.md` §2.5).
+
+## O que faltava (leitura do lab)
+
+O §3d tinha um bit por grupo de vértices em cada aresta: 2^n − 1 bits. Isso cai em duas regras de
+[[research/labs/clique-maximo-espacos/regras-de-exclusao.md]]: **X3** (pré-calcular a resposta e chamar de
+consulta) e **X7** (visitar os 2^n subconjuntos, mesmo em lote). A **X15** diz o que "ganhar" pode querer
+dizer: base exponencial menor no pior caso, não algoritmo subexponencial. Então falta um número **menor** que
+a tabela inteira.
+
+## A rota: partir em duas metades
+
+Vértices em A (n/2) e B (n/2).
+
+1. **Tabela de B, uma vez:** g[T] = lista por tamanho das cliques dentro de T, para todo T ⊆ B.
+   Recorrência com v = maior vértice de T: g[T] = g[T − v] + (g[T ∩ N(v)] deslocada 1). São 2^(n/2) entradas.
+2. **Número de cada vértice de A:** sua vizinhança em B, com n/2 bits (no §3d eram 2^n − 1).
+3. **Lado A:** percorrer só as cliques de A. Para cada clique C, o AND dos números de C dá o pedaço de B que
+   ainda se liga a todos de C. Somar g[AND] deslocada |C|.
+
+Cada clique de G é (clique de A) ∪ (clique de B dentro do AND), uma vez só: não há repetição a tratar (X5).
+
+## Conferência e medição
+
+`node experimentos/meio-a-meio-contagem.js` (Node `v26.7.0`):
+
+- `meio-a-meio = forca bruta em 59 de 59` (n = 2..18, p = 0,2 / 0,5 / 0,8 e K_n − emparelhamento).
+- Para n > 18 não há força bruta; o controle é K_n − emparelhamento, cujo ω = n/2 por construção, e a saída
+  dá `omega` = 16, 18, 20 para n = 32, 36, 40.
+
+| n | grafo | tabela | cliques de A | total | 2^n |
+|--:|---|--:|--:|--:|--:|
+| 32 | G(n,0.5) | 65535 | 160 | 65695 | 4294967296 |
+| 32 | K_n − emp | 65535 | 6561 | 72096 | 4294967296 |
+| 40 | G(n,0.5) | 1048575 | 542 | 1049117 | 1099511627776 |
+| 40 | G(n,0.9) | 1048575 | 44640 | 1093215 | 1099511627776 |
+| 40 | K_n − emp | 1048575 | 59049 | 1107624 | 1099511627776 |
+
+"Total" conta passos; cada passo mexe numa lista de n/2 + 1 números. Pior caso: 2^(n/2) passos de cada lado
+→ O(2^(n/2) · n), base √2 ≈ 1,414 (`node -e "console.log(Math.SQRT2.toFixed(3))"`) em vez de 2. Memória: a tabela, 2^(n/2) listas.
+
+Um defeito do primeiro rascunho do script (adjacência em `|=` de 32 bits, que cortava arestas com índice ≥ 31)
+deu ω = 2 em K_n − emparelhamento para n ≥ 32; foi corrigido para matriz antes da tabela acima.
+
+## O que isto é e o que não é
+
+- É exato: dá a **lista inteira** por tamanho (e daí ω) em O*(2^(n/2)), sem visitar 2^n.
+- Não é subexponencial (X15) e não é novidade de literatura: meio a meio é técnica clássica de algoritmos
+  exatos, e há algoritmos conhecidos com base menor para conjunto independente máximo e para contar
+  conjuntos independentes [relato: de memória, NÃO LIDO — valores perto de 1,2^n; precedência a conferir].
+- Para **só ω**, ramificar costuma ser melhor que contar tudo; esta rota vale quando se quer a lista.
+
+## O que falta agora (ideias, não medidas)
+
+1. **Recursão na tabela:** g[T] é ele mesmo "contar cliques num subgrafo". Partir B de novo troca tempo por
+   memória; não baixa a base sozinho [juizo].
+2. **Escolher a partição:** pôr em A os vértices de grau alto no complemento deixa A com poucas cliques
+   (`cliques de A` = 160 contra 6561 na saída acima); o custo dominante passa a ser só a tabela.
+3. **Tabela só até ω:** podar g[T] quando |T| + |C| não passa do recorde (liga com a camada ω + 1 da X19).
+4. **Ligar com o modo C da camada de bits** ([[research/labs/clique-maximo-espacos/camada-de-bits-2026-11-02.md]]),
+   que lê 3 luzes por conjunto em qualquer camada: a tabela de B é exatamente uma camada desse tipo.

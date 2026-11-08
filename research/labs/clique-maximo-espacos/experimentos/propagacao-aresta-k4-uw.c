@@ -21,6 +21,8 @@
 //   <scratch>/k4uw.exe n -f classes.bin parte partes [cap_log2] (UM grafo por classe de isomorfismo, de gerar-classes.c;
 //       cada aresta nos dois sentidos (u,v) e (v,u), porque a chave F guarda posicao; e completo: todo grafo rotulado
 //       e isomorfo a um representante, e as chaves e os deltas nao mudam por isomorfismo)
+//   ... -f classes.bin parte partes cap_log2 hp HP : so guarda chaves da fatia hp de HP (memoria cabe); imprime resumo
+//       'C <teste> chaves ambiguas vistas>=2' e 'X <teste> delta1 ex1 delta2 ex2' (primeira ambigua); somar os C entre fatias.
 //   O exemplo impresso usa sempre a mascara em ordem LEXICOGRAFICA (a de conferir-exemplo-k4-uw.js).
 #include <stdio.h>
 #include <stdlib.h>
@@ -45,8 +47,10 @@ static int cmpEnt(const void *x, const void *y) { const Ent *p = *(Ent *const *)
 typedef struct { Ent *t; size_t cap, cnt; } Tab;
 static void tinit(Tab *T, size_t cap) { T->cap = cap; T->cnt = 0; T->t = calloc(cap, sizeof(Ent)); if (!T->t) { fprintf(stderr, "sem memoria\n"); exit(1); } }
 static uint64_t fnv(const unsigned char *k, int len, uint64_t h) { for (int i = 0; i < len; i++) { h ^= k[i]; h *= 1099511628211ULL; } return h; }
+static uint64_t HP = 1, hp = 0; /* fatia de chaves: so guarda chaves com b % HP == hp */
 static void tadd(Tab *T, const unsigned char *k, int len, const unsigned char *v, long long ex) {
   uint64_t a = fnv(k, len, 1469598103934665603ULL), b = fnv(k, len, 0x9e3779b97f4a7c15ULL) ^ (uint64_t)len;
+  if (b % HP != hp) return;
   size_t i = a % T->cap;
   for (;;) { Ent *e = &T->t[i];
     if (!e->used) { if (T->cnt * 10 > T->cap * 7) { fprintf(stderr, "tabela cheia\n"); exit(1); }
@@ -65,7 +69,7 @@ int main(int argc, char **argv) {
   uint64_t *R = NULL; size_t nr = 0;
   if (classes) { FILE *F = fopen(argv[3], "rb"); if (!F) { fprintf(stderr, "nao abre %s\n", argv[3]); return 2; }
     fseek(F, 0, SEEK_END); long LL = ftell(F); fseek(F, 0, SEEK_SET); R = malloc(LL + 8); nr = fread(R, 8, LL / 8, F); fclose(F);
-    parte = atoi(argv[4]); partes = atoi(argv[5]); if (argc > 6) capl = atoi(argv[6]); ini = parte; fim = (long long)nr; }
+    parte = atoi(argv[4]); partes = atoi(argv[5]); if (argc > 6) capl = atoi(argv[6]); if (argc > 8) { hp = atoll(argv[7]); HP = atoll(argv[8]); } ini = parte; fim = (long long)nr; }
   else { ini = atoll(argv[2]); fim = atoll(argv[3]); if (argc > 4) capl = atoi(argv[4]); }
   M = 0; for (int u = 0; u < n; u++) for (int v = u + 1; v < n; v++) { PU[M] = u; PV[M] = v; IDX[u][v] = IDX[v][u] = M; M++; }
   L = n - 1;
@@ -102,6 +106,13 @@ int main(int argc, char **argv) {
         kf[T3] = (unsigned char)nx; tadd(&TN, kf, T3 + 1, val, g * 4096 + u * 256 + v * 16 + w);
       } } }
   printf("R %lld 0\n", casos);
+  if (HP > 1) { /* resumo: cada chave so existe nesta fatia, entao as contagens somam entre processos */
+    Tab *TR[3] = { &TF, &TN, &TS }; const char *nr3[3] = { "F", "N", "S" };
+    for (int t = 0; t < 3; t++) { long long ch = 0, am = 0, v2 = 0; int mostrou = 0;
+      for (size_t i = 0; i < TR[t]->cap; i++) { Ent *e = &TR[t]->t[i]; if (!e->used) continue; ch++; if (e->hits >= 2) v2++;
+        if (e->nv > 1) { am++; if (!mostrou) { mostrou = 1; printf("X %s", nr3[t]); for (int j = 0; j < 2; j++) { printf(" "); for (int q = 0; q < n - 2; q++) printf("%02x", e->v[j][q]); printf(" %lld", e->ex[j]); } printf("\n"); } } }
+      printf("C %s %lld %lld %lld\n", nr3[t], ch, am, v2); }
+    return 0; }
   /* saida ordenada por (tabela F < N < S, impressao digital): permite juntar partes grandes por intercalacao */
   Tab *TT[3] = { &TF, &TN, &TS }; const char *nm[3] = { "F", "N", "S" };
   for (int t = 0; t < 3; t++) { Ent **o = malloc(TT[t]->cnt * sizeof(Ent *) + 8); size_t k = 0;

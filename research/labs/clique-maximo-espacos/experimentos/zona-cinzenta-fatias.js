@@ -25,6 +25,8 @@ const CHAVES = {
   'fatias k3 + k4 inteiras': h => h[3].join('.') + '/' + h[4].join('.'),
   'fatias k3 + k4 + k5 inteiras': h => h[3].join('.') + '/' + h[4].join('.') + '/' + (h[5] ? h[5].join('.') : ''),
   // 2026-11-08, pedido do Guilherme: juntar "onde as ausentes estao" (cobertura gulosa, emparelhamento guloso)
+  'so cobertura gulosa': h => 'c' + h.cob,
+  'cobertura + emparelhamento': h => 'c' + h.cob + '/e' + h.emp,
   'fatia k3 + cobertura gulosa': h => h[3].join('.') + '/c' + h.cob,
   'fatia k3 + emparelhamento guloso': h => h[3].join('.') + '/e' + h.emp,
   'fatia k3 + cobertura + emparelhamento': h => h[3].join('.') + '/c' + h.cob + '/e' + h.emp,
@@ -40,7 +42,7 @@ const mapas = {}; for (const c in CHAVES) mapas[c] = new Map();
 const exemplos = {}; for (const c in CHAVES) exemplos[c] = new Map();
 const contagem = {}; for (const c in CHAVES) contagem[c] = new Map();
 // maior tamanho de grupo que cada chave enxerga: acima dele, acertar omega e previsao por contagem
-const VE = { 'fatia k3 + cobertura gulosa': 3, 'fatia k3 + emparelhamento guloso': 3, 'fatia k3 + cobertura + emparelhamento': 3, 'fatias k3 + k4 + cobertura + emparelhamento': 4, 'cinza k3': 3, 'ausentes + cinza k3': 3, 'fatia k3 inteira': 3, 'ausentes + cinza k3 + cinza k4': 4, 'fatias k3 + k4 inteiras': 4, 'fatias k3 + k4 + k5 inteiras': 5 };
+const VE = { 'so cobertura gulosa': 0, 'cobertura + emparelhamento': 0, 'fatia k3 + cobertura gulosa': 3, 'fatia k3 + emparelhamento guloso': 3, 'fatia k3 + cobertura + emparelhamento': 3, 'fatias k3 + k4 + cobertura + emparelhamento': 4, 'cinza k3': 3, 'ausentes + cinza k3': 3, 'fatia k3 inteira': 3, 'ausentes + cinza k3 + cinza k4': 4, 'fatias k3 + k4 inteiras': 4, 'fatias k3 + k4 + k5 inteiras': 5 };
 let falhaRel = 0;
 const nomeAus = g => P.filter((_, i) => Math.floor(g / 2 ** i) % 2).map(([u, v]) => L[u] + L[v]).join(',');
 const Q = +(process.argv[3] || 0); // Q > 0: amostra Q grafos aleatorios (densidade sorteada por grafo) em vez de todos
@@ -70,6 +72,6 @@ console.log(`RELACAO k3 = (m, soma C(d,2), triangulos das ausentes): falhas=${fa
 for (const c in CHAVES) { const amb = [...mapas[c]].filter(([, s]) => s.size > 1);
   const tipos = {}; for (const [, s] of amb) { const t = [...s].sort().join(" ou "); tipos[t] = (tipos[t] || 0) + 1; }
   console.log(`DETERMINA ${c} -> omega: chaves=${mapas[c].size} ambiguas=${amb.length} ${JSON.stringify(tipos)}`);
-  let acima = 0, acimaCerto = 0; for (const [k, mw] of contagem[c]) for (const [w, q] of mw) if (w > VE[c]) { acima += q; if (mw.size === 1) acimaCerto += q; }
-  console.log(`   ALEM do que ve (w > ${VE[c]}): grafos=${acima} omega decidido=${acimaCerto}`);
+  let acima = 0, acimaCerto = 0, tudoCerto = 0; for (const [, mw] of contagem[c]) if (mw.size === 1) for (const [, q] of mw) tudoCerto += q; for (const [k, mw] of contagem[c]) for (const [w, q] of mw) if (w > VE[c]) { acima += q; if (mw.size === 1) acimaCerto += q; }
+  console.log(`   ALEM do que ve (w > ${VE[c]}): grafos=${acima} omega decidido=${acimaCerto} | em TODOS os grafos, decidido=${tudoCerto}/${total}`);
   if (amb.length && amb.length <= 8) for (const [k] of amb) console.log('   ' + k + ' -> ' + [...exemplos[c].get(k)].map(([w, e]) => `w=${w} [${e}]`).join('  |  ')); }

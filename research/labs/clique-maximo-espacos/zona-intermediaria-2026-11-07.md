@@ -223,3 +223,45 @@ diz direto se ω ≥ k.
   algoritmo. O sinal medido aponta para o lado oposto: o tamanho da fatia necessária cresce com n.
 - **Próximo passo possível:** os pares ambíguos têm mesmos números e coberturas diferentes. A informação que
   falta é **onde** as ausentes estão (cobertura), não quantas. É o mesmo diagnóstico da §4.
+
+## 7. Fatia + "onde estão as ausentes" (acréscimo de 2026-11-08)
+
+**Pedido do Guilherme.** Seguir a §6: juntar à fatia um número que diga onde as ausentes estão.
+
+**Os dois números** (os dois em tempo polinomial; mesmo script, mesmos comandos da §6):
+
+- **cobertura gulosa:** tirar sempre o vértice com mais ausentes restantes, até acabar. O que sobra é clique,
+  então ω ≥ n − cob.
+- **emparelhamento guloso:** pares ausentes sem vértice em comum, escolhidos em ordem. Cada um custa um vértice
+  da cobertura, então ω ≤ n − emp.
+
+O script para com erro se algum grafo violar os dois limites; não parou.
+
+**Resultado.** "Decide" = todas as chaves iguais dão o mesmo ω (consulta a uma tabela). "Regra" = a conta direta
+ω = n − cob.
+
+| o que se olha | n=6 (todos) | n=7 (todos) | n=8 (amostra) | n=9 (amostra) |
+|---|--:|--:|--:|--:|
+| regra n − cob acerta | 31176 / 32768 | 1954080 / 2097152 | 1899961 / 2000000 | 932686 / 1000000 |
+| cob = emp (ω provado) | 13475 | 386789 | 595951 | 240065 |
+| fatia 3 sozinha, decide | 30896 | 1474439 | 1329866 | 531029 |
+| fatia 3 + cob, decide | 32768 (todos) | 2034947 | 1836291 | 840641 |
+| fatia 3 + cob + emp, decide | 32768 (todos) | 2036700 | 1849447 | 857103 |
+| fatias 3 + 4, decide | 32768 (todos) | 2097152 (todos) | 1986690 | 969123 |
+| fatias 3 + 4 + cob + emp, decide | 32768 (todos) | 2097152 (todos) | 1995768 | 988820 |
+| fatia 3 + cob: chaves ambíguas | 0 | 10 | 150 | 714 |
+
+Com amostra (n = 8, 9), "decide" é otimista: uma chave vista uma vez parece decidida.
+
+**Leitura.**
+
+- **A cobertura gulosa conserta os 4 casos da §6.** Com n = 6, fatia 3 + cobertura decide ω em todos os
+  32768 grafos. Era o que a §6 apontava: faltava saber onde estavam as ausentes.
+- **Mas a cobertura sozinha já faz quase todo o trabalho.** A regra n − cob acerta 93% a 95% dos grafos em
+  todos os n. Juntar a fatia 3 ajuda com n = 6 e 7. Com n = 8 e 9, a consulta "fatia 3 + cob" decide **menos**
+  grafos que a regra sozinha (1836291 contra 1899961; 840641 contra 932686). As duas medidas não são a mesma
+  conta: a consulta exige que a chave inteira concorde.
+- **Ninguém fecha todo n.** Com 9 vértices, até fatias 3 + 4 + cob + emp deixam 340 chaves ambíguas.
+- [juízo] O padrão se repete desde a §4: cada número polinomial novo empurra a falha para um n um pouco maior,
+  e não a elimina. O pior caso não foi medido aqui: a tabela diz em quantos grafos acerta, não quanto erra no
+  pior grafo.

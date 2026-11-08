@@ -170,3 +170,56 @@ cinzenta vazia (ω = 5 e 1; 6 e 1).
 - [juízo] Então a zona cinzenta não é atalho. Ela contém a resposta porque contém tudo. O que interessa para
   o algoritmo é achar um pedaço **polinomial** dela que ainda decida ω. Com n = 6, "ausentes + camada k = 3"
   já falha em 4 chaves.
+
+## 6. Pedaços polinomiais da zona cinzenta (acréscimo de 2026-11-08)
+
+**Pedido do Guilherme.** Seguir da §5: procurar um pedaço polinomial da zona cinzenta que ainda decida ω.
+
+**Como.** `node experimentos/zona-cinzenta-fatias.js 6` e `7` (todos os grafos); `8 2000000` e `9 1000000`
+(amostras com densidade sorteada por grafo). **Fatia k** = o histograma h[k][a] dos grupos de tamanho k:
+C(n,k) grupos, polinomial com k fixo.
+
+**Relação conferida.** A fatia k = 3 inteira é função de três números das ausentes: quantas são (m), a soma
+de C(d,2) sobre os graus delas, e quantos triângulos elas formam. `RELACAO … falhas=0` em todos os n. A
+camada k = 3 não traz nada além disso.
+
+**Os 4 casos ambíguos da §5** (n = 6, mesma fatia k = 3, ω diferente), da saída:
+
+| m | ω = 4 (ausentes) | ω = 3 (ausentes) |
+|--:|---|---|
+| 4 | AE,AF,BC,BD | AB,AF,BE,CD |
+| 5 | AC,AE,AF,BC,BD | AB,AC,AF,BE,CD |
+| 6 | AC,AD,AF,BC,BD,BE | AB,AD,AF,BC,BE,CD |
+| 7 | AB,AC,AD,AF,BC,BD,BE | AB,AC,AD,AE,AF,BE,CD |
+
+No primeiro par, as ausentes formam duas "cerejas" (A–E,F e B–C,D, cobertura 2) contra um caminho F–A–B–E mais
+a solta CD (cobertura 3). Mesmos graus, mesmos triângulos (zero), cobertura diferente.
+
+**Resultado** (ambíguas = chaves que apontam para mais de um ω; "além" = grafos com ω maior que o tamanho que a
+fatia enxerga, e quantos deles a fatia ainda decide):
+
+| fatias | n=6 (todos) | n=7 (todos) | n=8 (amostra) | n=9 (amostra) |
+|---|---|---|---|---|
+| k = 3 inteira: ambíguas | 4 | 51 | 372 | 1331 |
+| k = 3: além (ω > 3), decididos | 4332 / 5142 | 352108 / 610555 | 474476 / 975154 | 157697 / 533941 |
+| k = 3 + 4: ambíguas | 0 | 0 | 8 | 654 |
+| k = 3 + 4: além (ω > 4), decididos | 172 / 172 | 34308 / 34308 | 590928 / 596183 | 329140 / 347044 |
+| k = 3 + 4 + 5: ambíguas | 0 | 0 | 0 | 0 |
+
+Os tipos de confusão: k = 3 confunde "3 ou 4" e "4 ou 5" (n = 6, 7); k = 3 + 4 confunde "4 ou 5" (n = 8) e
+"4 ou 5", "5 ou 6" (n = 9). Ela nunca confunde dois valores abaixo do tamanho que enxerga, porque h[k][0] > 0
+diz direto se ω ≥ k.
+
+**Leitura.**
+
+- **A zona cinzenta de tamanho k prevê parte dos cliques maiores que k**, por contagem: com n = 7, a fatia
+  k = 3 decide ω em 352108 dos 610555 grafos com ω > 3. É a ideia do Guilherme vista em número: o meio diz
+  algo sobre os próximos cliques.
+- **Mas a previsão piora quando n cresce.** Para k = 3 + 4, a fatia decide todos os grafos além dela com
+  n = 6 e 7, e deixa de decidir uma parte com n = 8 e 9 (ver tabela). Com amostra, o "decidido" é otimista:
+  uma chave vista uma vez só parece decidida. Os números de n = 8 e 9 são teto, não medida exata.
+- [juízo] Uma fatia de tamanho fixo se calcula em tempo polinomial. Se alguma decidisse ω para todo n, o clique
+  máximo seria resolvido por consulta a uma tabela. A tabela cresceria com n, então isso sozinho não daria
+  algoritmo. O sinal medido aponta para o lado oposto: o tamanho da fatia necessária cresce com n.
+- **Próximo passo possível:** os pares ambíguos têm mesmos números e coberturas diferentes. A informação que
+  falta é **onde** as ausentes estão (cobertura), não quantas. É o mesmo diagnóstico da §4.

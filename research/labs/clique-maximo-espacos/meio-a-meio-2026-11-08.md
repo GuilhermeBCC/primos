@@ -146,3 +146,34 @@ Leitura:
 
 **Próximo passo sugerido pela medição:** o gargalo é o lado A. Trocar o corte |candidatos| pelo ω dos
 candidatos em A, calculado pelo mesmo truque (tabela preguiçosa dentro de A), em vez de contar candidatos.
+
+## Lado A com tabela também (testado em 2026-11-08)
+
+Escolha do Guilherme: atacar o gargalo do lado A. O corte passou a ser |C| + ω(candidatos em A) + ω(máscara em
+B), com as duas ω vindas de tabelas preguiçosas com memória (a mesma recorrência nos dois lados).
+`node experimentos/meio-a-meio-omega-a.js` (cópia da anterior, com o corte novo, um ramifica-e-limita com cota
+por coloração gulosa no estilo MCQ [relato: de memória, NÃO LIDO] e contadores de operação):
+
+- `omega ... = forca bruta em 306 de 306`; nenhuma linha `DIVERGE` entre os quatro métodos em n = 24..44.
+
+| n = 44 | ω | antes (total) | novo: estados B + estados A + nós A = total | B&B cores (nós) | ops novo | ops B&B cores |
+|---|--:|--:|---|--:|--:|--:|
+| G(n,0.5) | 7 | 1082 | 825 + 135 + 35 = 995 | 43 | 1128 | 2977 |
+| G(n,0.9) | 18 | 29463 | 11181 + 564 + 773 = 12518 | 208 | 16434 | 35500 |
+| K_n − emp | 22 | 177169 | 22 + 20 + 12 = 54 | 23 | 174 | 4279 |
+| K_n − triângulos | 15 | 32810 | 42 + 21 + 9 = 72 | 16 | 169 | 2368 |
+| K_n | 44 | 45 | 22 + 21 + 23 = 66 | 45 | 296 | 15136 |
+| plantado (n/3) | 14 | 961 | 811 + 93 + 83 = 987 | 24 | 1357 | 1450 |
+
+Leitura:
+
+- **O gargalo do lado A sumiu:** K_n − emp caiu de `177169` para `54` (razão `3281`, `node -e` na mesma sessão).
+- **Por nós, o B&B com cores ganha em toda linha.** Mas X23 proíbe comparar por nós: um nó do B&B com cores
+  colore os candidatos (muitas consultas), um estado da tabela é uma conta.
+- **Por operações, o meio a meio ganha em toda linha de n = 40 e 44.** Margem pequena onde importa: `2.16`× em
+  G(44, 0.9) e `1.07`× no plantado.
+- **A unidade ainda não é justa** [juizo]: "op" do meio a meio é um AND de palavra; "op" do B&B com cores é uma
+  consulta de adjacência. Um B&B com cores em bits (estilo BBMC [relato: de memória, NÃO LIDO]) faria vários
+  testes por palavra e pode virar o resultado. Comparar com uma implementação de referência continua pendente
+  (X14).
+- O grafo que mais cresce para o meio a meio é o denso aleatório: a tabela de B domina (11181 estados em n = 44).

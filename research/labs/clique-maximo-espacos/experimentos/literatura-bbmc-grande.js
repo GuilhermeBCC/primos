@@ -13,6 +13,7 @@
 // [relato: páginas impressas no PDF, lido como imagem]; limiar k_min = |S_max| − |S| + 1 (ver literatura-2026-11-08.md §2).
 // Uso: node literatura-bbmc-grande.js conferir
 //      CAP=<ops> node literatura-bbmc-grande.js medir "n:p;n:p;..."
+//      CAP=<ops> node literatura-bbmc-grande.js dimacs arq1.clq.b arq2.clq ...   (instâncias DIMACS, fora do repo)
 function rng(sem) { let s = sem >>> 0 || 1; return () => ((s = (s ^ (s << 13)) >>> 0, s = (s ^ (s >>> 17)) >>> 0, s = (s ^ (s << 5)) >>> 0) / 4294967296); }
 const CAP = Number(process.env.CAP || 2e8); class Teto extends Error {}
 let ops = 0, W = 1;
@@ -104,6 +105,24 @@ if (process.argv[2] === 'conferir') {
   let ig = 0, t2 = 0;
   for (const n of [33, 47, 64, 70, 96]) for (const p of [.5, .8]) { const a = aleat(n, p, n * 7 + p * 10); const r = nomes.map(m => rodar(m, n, a).o); t2++; if (new Set(r).size === 1) ig++; else console.log('DIVERGE', n, p, r); }
   console.log('conferencia 2: os 6 metodos concordam em', ig, 'de', t2, '(n=33..96, cruza fronteira de palavra)');
+} else if (process.argv[2] === 'dimacs') {
+  // Lê .clq (texto: linhas "e u v", vértices de 1 a n) ou .clq.b (binário DIMACS: 1ª linha = tamanho do preâmbulo;
+  // preâmbulo com "p col n m"; depois, para cada linha i, (i >> 3) + 1 bytes com a parte j ≤ i da matriz, bit mais
+  // alto primeiro). Imprime m lido, para conferir contra a tabela oficial (contents.tex).
+  const fs = require('fs');
+  const ler = arq => { const buf = fs.readFileSync(arq); let n = 0, m = 0, a;
+    const nova = k => [...Array(k)].map(() => Array(k).fill(0));
+    if (arq.endsWith('.b')) { const nl = buf.indexOf(10), L = Number(buf.slice(0, nl).toString()), pre = buf.slice(nl + 1, nl + 1 + L).toString();
+      n = Number(/^p\s+\S+\s+(\d+)/m.exec(pre)[1]); a = nova(n); let q = nl + 1 + L;
+      for (let i = 0; i < n; i++) { for (let j = 0; j <= i; j++) if (buf[q + (j >> 3)] & (128 >> (j & 7)) && i !== j) { if (!a[i][j]) m++; a[i][j] = a[j][i] = 1; } q += (i >> 3) + 1; }
+    } else { for (const lin of buf.toString().split(/\r?\n/)) { const t = lin.trim().split(/\s+/);
+        if (t[0] === 'p') { n = Number(t[2]); a = nova(n); } else if (t[0] === 'e') { const u = t[1] - 1, v = t[2] - 1; if (u !== v && !a[u][v]) { m++; a[u][v] = a[v][u] = 1; } } } }
+    return { n, m, a }; };
+  console.log('CAP =', CAP, '| arquivo | n | m lido | omega | ' + nomes.map(m => m + ' ops (ms)').join(' | ') + ' | melhor');
+  for (const arq of process.argv.slice(3)) { const { n, m, a } = ler(arq); W = (n + 31) >>> 5; const r = nomes.map(x => rodar(x, n, a));
+    const om = r.filter(x => x.o !== null).map(x => x.o); if (new Set(om).size > 1) console.log('DIVERGE', arq, om);
+    const b = r.reduce((i, x, j) => x.ops < r[i].ops ? j : i, 0);
+    console.log(`${require('path').basename(arq)} | ${n} | ${m} | ${om.length ? om[0] : '?'} | ${r.map(x => (x.ops === Infinity ? '>CAP' : x.ops) + ' (' + x.ms + ')').join(' | ')} | ${r[b].ops === Infinity ? '-' : nomes[b]}`); }
 } else {
   const casos = (process.argv[3] || '100:0.9;150:0.7;200:0.5').split(';').map(s => s.split(':').map(Number));
   console.log('CAP =', CAP, '| n | p | omega | ' + nomes.map(m => m + ' ops (ms)').join(' | ') + ' | melhor');

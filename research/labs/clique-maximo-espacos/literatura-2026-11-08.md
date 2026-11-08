@@ -132,5 +132,55 @@ Leitura:
   372 contra 476, 14 contra 16); em G(100, 0.9), G(200, 0.7) e G(300, 0.5)
   não. O custo por operação difere entre os métodos.
 
-Limites: uma semente por caso; só G(n, p); reimplementação nossa (X14 pendente); instâncias DIMACS (brock,
-p_hat, san) não testadas — pedem baixar arquivos.
+Limites: uma semente por caso; só G(n, p); reimplementação nossa (X14 pendente). DIMACS: ver §7.
+
+## 7. Instâncias DIMACS (brock, san, p_hat)
+
+Pedido do Guilherme ("Sim, baixa"). Dez instâncias baixadas em 2026-11-08 do arquivo oficial
+`https://archive.dimacs.rutgers.edu/archive/pub/challenge/graph/benchmarks/clique/<nome>.clq.b`, junto com a tabela
+`contents.tex` do mesmo diretório. O link antigo `iridia.ulb.ac.be/~fmascia/...` devolveu `404`. Os arquivos
+ficaram **fora do repositório**, no scratchpad da sessão: são dados de terceiros e se rebaixam pela URL.
+
+O modo novo do script é `CAP=<ops> node experimentos/literatura-bbmc-grande.js dimacs <arquivos>`. Ele lê o
+`.clq.b` binário e o `.clq` em texto.
+
+**Conferência do leitor:**
+
+- brock200_2 em binário (Rutgers) e em texto (`mat.tepper.cmu.edu/COLOR04/INSTANCES/brock200_2.clq`) deu as
+  mesmas linhas: m = `9876`, ω = `12`, ops idênticos nos 6 métodos.
+- O m lido bate com a coluna de arestas de `contents.tex` nas 10 instâncias.
+- Nas 6 instâncias em que `contents.tex` traz ω, o ω medido bate: brock200_1 21, brock200_2 12, brock200_4 17,
+  san200_0.7_1 30, san200_0.9_1 70, san400_0.7_1 40.
+- Para sanr200_0.7 e p_hat300-* a tabela deixa ω em branco. O valor abaixo é o que os 6 métodos acharam (sem
+  `DIVERGE`), e não foi conferido com fonte externa.
+
+Medição: `CAP=200000000` nas 10 instâncias. As três que bateram no teto foram refeitas com `CAP=2000000000`
+(brock200_1, san400_0.7_1, p_hat300-3), e a tabela usa essa segunda rodada para elas.
+
+| instância | n | ω | nosso BBMC | STD | STD+R | SEL | SEL+X | SEL+XR | nosso / SEL+X |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| brock200_1 | 200 | 21 | 364590542 | 244434471 | 243546194 | 240403787 | **127367673** | 167480704 | 2.86 |
+| brock200_2 | 200 | 12 | 1815153 | 1807970 | 1898666 | 1734169 | **1343541** | 1427419 | 1.35 |
+| brock200_4 | 200 | 17 | 34931651 | 32333333 | 33143317 | 30717329 | **18847972** | 22212684 | 1.85 |
+| sanr200_0.7 | 200 | 18 | 96677975 | 90190254 | 92293884 | 86377520 | **50627308** | 62429882 | 1.91 |
+| san200_0.7_1 | 200 | 30 | 12038573 | 6362451 | 4931660 | 5102469 | 2942064 | **2140937** | 4.09 |
+| san200_0.9_1 | 200 | 70 | 96192538 | 156281445 | 100070459 | 86820191 | **23546629** | 37411293 | 4.09 |
+| san400_0.7_1 | 400 | 40 | 223297396 | 257709349 | **141343165** | 344967216 | 182500311 | 156026752 | 1.22 |
+| p_hat300-1 | 300 | 8 | 701515 | 868021 | 932761 | 827119 | **698780** | 718761 | 1.00 |
+| p_hat300-2 | 300 | 25 | 5553165 | 7634201 | 9079583 | 7564361 | **4796880** | 6815166 | 1.16 |
+| p_hat300-3 | 300 | 36 | 1070517920 | 1033593547 | 1234490220 | 1012923498 | **530672164** | 902888649 | 2.02 |
+
+(Razões: `node -e` na mesma sessão.)
+
+Leitura:
+
+- **O resultado do §6 se repete nas instâncias padrão.** SEL+X é o melhor em 8 das 10 instâncias. O nosso BBMC
+  gasta de `1.00`× (p_hat300-1) a `4.09`× (san200_0.7_1 e san200_0.9_1) o que o SEL+X gasta.
+- **As duas exceções são grafos san**, que têm uma clique plantada. Em san200_0.7_1 ganha o SEL+XR, e o SEL+X
+  gasta `1.37`× o que ele gasta. Em san400_0.7_1 ganha o STD+R, e o SEL+X gasta `1.29`× o que ele gasta.
+  Nos dois, a recoloração ajuda. Nos grafos G(n, p) do §6, ela não ajudava.
+- **O nosso BBMC não é o melhor em nenhuma das 10.**
+
+Limites: uma instância de cada tipo e tamanho; n ≤ 400; os ω de sanr200_0.7 e p_hat300-* não foram conferidos com
+fonte externa. Reimplementação nossa: X14 continua pendente, e o §5 do artigo (onde os autores dão os números deles
+para estas instâncias) não foi lido.

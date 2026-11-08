@@ -312,3 +312,52 @@ LIDO].
 - O empate foi montado a favor do adversário. Com outro desempate o erro pode mudar; não foi medido.
 - [juízo] A regra da §7 não serve como algoritmo pelo critério do lab. Ela serve como piso: ω ≥ n − cob
   continua valendo sempre, só fica longe do valor real.
+
+## 9. Prever o que muda antes de remover a aresta (acréscimo de 2026-11-08)
+
+**Pedido do Guilherme.** Uma forma de saber exatamente o que vai entrar na zona cinzenta e no grafo oposto
+antes de remover uma aresta de G.
+
+**A regra** (olha só G antes da remoção). Para a aresta uv:
+
+- **C** = vizinhos comuns de u e v; **M** = vértices ligados a nenhum dos dois (fora u e v).
+- **G → cinzenta**, tamanho k ≥ 3: os grupos uv + T, com T clique de tamanho k − 2 dentro de C.
+- **cinzenta → oposto**, tamanho k ≥ 3: os grupos uv + T, com T sem nenhuma aresta (conjunto independente) de
+  tamanho k − 2 dentro de M.
+- **G → oposto direto:** só o par uv.
+- **cinzenta → cinzenta:** todo outro uv + T sobe de a para a + 1.
+
+**Prova.** Os grupos que mudam são os que contêm u e v: S = uv + T. Antes da remoção,
+a(S) = a(T) + |T fora de N(u)| + |T fora de N(v)|, porque uv é aresta. Então a(S) = 0 só se a(T) = 0 e T está em
+N(u) e em N(v): T é clique dentro de C. E a(S) = C(k,2) − 1 (só falta uv para tudo ser ausente) só se T não tem
+aresta e nenhum vértice de T é vizinho de u ou de v: T é independente dentro de M. A remoção soma 1 em a(S). ∎
+
+**Conferência** (`node experimentos/remocao-previsao-zonas.js …`): compara a previsão com a contagem feita
+antes e depois, por tamanho e por número de ausentes (o histograma inteiro).
+
+| comando | grafos | remoções testadas | falhas |
+|---|--:|--:|--:|
+| `todos 5` | 1024 | 5120 | 0 |
+| `todos 6` | 32768 | 245760 | 0 |
+| `amostra 7 50000` | 50000 | 528043 | 0 |
+| `amostra 9 5000` | 5000 | 91406 | 0 |
+
+**Exemplos** (`node experimentos/remocao-previsao-zonas.js exemplo`):
+
+- K5, remove AB: C = CDE, M vazio. G → cinzenta: 3, 3, 1 (k = 3, 4, 5); nada vai para o oposto além do par AB.
+  São os 1 3 3 1 de P4: os cliques de C = {C,D,E}.
+- 6 vértices com ausentes AC, BC, AD, BD, CD; remove AB: C = EF, M = CD. G → cinzenta: 2 (k = 3) e 1 (k = 4).
+  Cinzenta → oposto: 2 (ABC, ABD) e 1 (ABCD).
+
+**Leitura.**
+
+- **A remoção de uma aresta divide o problema em dois pedaços:** o que sai de G é ditado pelos **cliques** de C, e
+  o que entra no oposto é ditado pelos **independentes** de M (cliques do complemento de M). O resto da zona
+  cinzenta só anda um passo.
+- **Com tamanho fixo, é barato.** k = 3: |C| e |M|. k = 4: arestas dentro de C e não-arestas dentro de M. Com k
+  fixo, é polinomial.
+- **Prever tudo custa o mesmo problema.** Saber até que tamanho o que sai de G vai é saber o maior clique de C, e
+  C pode ter até n − 2 vértices. Em K_n, a lista exata do que muda tem 2^(n−2) grupos (8 em K5, no exemplo). É o
+  tamanho da resposta, então listar não fica mais barato que isso [juízo, por dedução].
+- [juízo] O ganho possível está no tamanho: C e M juntos têm no máximo n − 2 vértices, e não se sobrepõem. Se
+  houver um jeito de escolher a aresta para que C e M fiquem pequenos, a pergunta encolhe. Não foi medido.

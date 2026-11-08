@@ -177,3 +177,36 @@ Leitura:
   testes por palavra e pode virar o resultado. Comparar com uma implementação de referência continua pendente
   (X14).
 - O grafo que mais cresce para o meio a meio é o denso aleatório: a tabela de B domina (11181 estados em n = 44).
+
+## Comparação justa com coloração em bits (testado em 2026-11-08) — o resultado virou
+
+Pedido do Guilherme. `node experimentos/meio-a-meio-vs-bbmc.js`: os dois métodos com conjuntos em palavras
+(BigInt, n até 62) e a **mesma unidade**: cada primitiva sobre uma palavra conta 1 (AND, AND-NOT, menor/maior
+bit, popcount, consulta à memória). O rival é um ramifica-e-limita com cota por coloração gulosa em bits, estilo
+BBMC [relato: de memória, NÃO LIDO], escrito por nós.
+
+- `omega (meio a meio e BBMC) = forca bruta em 180 de 180`; nenhuma linha `DIVERGE` em n = 32..56.
+
+| n = 56 | ω | ops meio a meio | ops BBMC | BBMC / meio |
+|---|--:|--:|--:|--:|
+| G(n,0.5) | 8 | 17124 | 3037 | 0.18 |
+| G(n,0.7) | 12 | 104957 | 6859 | 0.07 |
+| G(n,0.9) | 22 | 516151 | 7652 | 0.01 |
+| K_n − emp | 28 | 1965 | 2898 | 1.47 |
+| K_n − triângulos | 19 | 1720 | 1881 | 1.09 |
+| plantado (n/3) | 18 | 20347 | 900 | 0.04 |
+
+Leitura:
+
+- **Na unidade justa, o BBMC ganha em todo grafo aleatório e no plantado:** em G(56, 0.9) o meio a meio gasta
+  `67.5`× mais (`node -e` na mesma sessão), e a distância cresce com n.
+- **O meio a meio só ganha nas famílias "K_n menos estrutura":** `1.27`× a `1.47`× em K_n − emp; empate em
+  K_n − triângulos. São exatamente as famílias em que a resposta tem forma fechada (X13).
+- **A vantagem da seção anterior vinha da unidade:** lá o rival olhava um par de vértices por operação.
+- **Por quê** [juizo]: a tabela de B guarda ω de subconjuntos que a coloração nunca precisaria visitar; em grafo
+  denso aleatório ela explode (dezenas de milhares de estados), enquanto a cota por cores corta a árvore cedo.
+
+**Conclusão para a pergunta "o que falta para ganhar":** o meio a meio dá a **lista inteira** por tamanho em
+O*(2^(n/2)), e isso é real. Para **só ω**, ele perde para a coloração em bits nos grafos que importam. O que
+ainda pode valer a pena testar é o contrário: usar a cota por cores **dentro** do lado A e da tabela de B, em
+vez de trocar uma pela outra.

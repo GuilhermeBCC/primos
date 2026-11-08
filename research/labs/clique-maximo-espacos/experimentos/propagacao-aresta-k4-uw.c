@@ -92,6 +92,7 @@ int main(int argc, char **argv) {
   Tab *TT[3] = { &TF, &TS, &TN }; const char *nm[3] = { "F", "S", "N" };
   for (int t = 0; t < 3; t++) for (size_t i = 0; i < TT[t]->cap; i++) { Ent *e = &TT[t]->t[i]; if (!e->used) continue;
     for (int j = 0; j < e->nv; j++) { printf("%s %016llx%016llx ", nm[t], (unsigned long long)e->a, (unsigned long long)e->b);
-      for (int b = 0; b < L; b++) printf("%02x", e->v[j][b]); printf(" %lld\n", e->ex[j]); } }
+      for (int b = 0; b < n - 2; b++) printf("%02x", e->v[j][b]);
+      printf(" %lld %lld\n", e->ex[j], j == 0 ? e->hits : 0LL); } }
   return 0;
 }

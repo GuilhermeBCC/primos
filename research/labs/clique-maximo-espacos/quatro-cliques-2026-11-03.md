@@ -1152,3 +1152,49 @@ O motivo é o da lista nos vértices: a lista de uma aresta não diz como os viz
 **O que a saída mostra:** em todo grafo até n=8, a perda é lida direto da aresta (P1) e o que cada aresta w–w' perde
 é decidido pelas 6 listas do K4 em volta. O triângulo não basta para u–w a partir de n=7. [hipotese: o K4 decide toda
 a propagação para todo n; não está provado, e falta testar se um K4 em volta de u–w decide o que ele perde.]
+
+### O K4 em volta de u–w: a regra fecha até n=8 (acréscimo de 2026-11-08)
+
+Pergunta do Guilherme: é verdade que testar o K4 em volta de u–w "fecharia a regra *tudo se decide pelos K4 em volta
+da aresta*"? Responde a hipótese do fim da seção anterior.
+
+**O teste** (`experimentos/propagacao-aresta-k4-uw.c`). Remover uv, w vizinho comum. O que u–w perde são os
+k-cliques que contêm u, v e w. "K4 em volta" do triângulo uvw = os K4 {u,v,w,x}, com x vizinho dos três. Três chaves:
+
+- **F (forte):** c_uv, c_uw, c_vw na posição + o multiconjunto das trincas (c_ux, c_vx, c_wx), uma por x.
+- **S (fraca):** a mesma coisa sem saber quem é u, v ou w (cada trinca e o triângulo ordenados).
+- **N (só contagem):** as 3 listas do triângulo + só o **número** de x.
+
+A chave é guardada como impressão digital de 128 bits (duas FNV-1a). A última coluna da saída conta quantas vezes a
+chave apareceu; numa amostra, chave vista uma vez só não testa nada (`vistas>=2`).
+
+```
+COMPLETO n=7 grafos=2097152   casos=27525120   | F chaves=1194  ambiguas=0 | S chaves=302   ambiguas=0 | N chaves=410   ambiguas=0
+COMPLETO n=8 grafos=268435456 casos=5637144576 | F chaves=13296 ambiguas=0 | S chaves=2711  ambiguas=0 | N chaves=1955  ambiguas=0
+AMOSTRA n=9  12 x 1000000 grafos | F chaves=219102  ambiguas=0 vistas>=2=218852  | S chaves=38079  ambiguas=0 vistas>=2=38079  | N chaves=10255 ambiguas=8   vistas>=2=10208
+AMOSTRA n=10 12 x 400000 grafos  | F chaves=3079574 ambiguas=0 vistas>=2=2087693 | S chaves=569048 ambiguas=0 vistas>=2=569048 | N chaves=47294 ambiguas=233 vistas>=2=42265
+```
+
+O n=8 levou `tempo 453s` (12 processos). A primeira rodada de n=10 imprimia 1 byte a mais do delta (lia memória vizinha);
+foi corrigida e rodada de novo, e as linhas acima são da rodada corrigida.
+
+Contraexemplo de N (n=9), conferido por um script independente em JS (lê o grafo do código do exemplo e recalcula):
+
+```
+remove {2,8}, w=0 | x comuns aos 3 = [3,4,7] | arestas entre os x: [3-7,4-7] | c_uv=1.5.6.2.0.0.0.0 c_uw=1.5.7.2.0.0.0.0 c_vw=1.5.7.2.0.0.0.0
+remove {4,7}, w=3 | x comuns aos 3 = [2,6,8] | arestas entre os x: [6-8]     | c_uv=1.5.6.2.0.0.0.0 c_uw=1.5.7.2.0.0.0.0 c_vw=1.5.7.2.0.0.0.0
+```
+
+Mesmo triângulo, 3 x nos dois; num há 2 arestas entre os x (perde 2 5-cliques), no outro 1 (perde 1). Então não basta
+contar os K4: as **listas** deles é que decidem.
+
+**Resposta à pergunta.** Até n=8, em todo grafo, sim, a regra fecha. Ao remover uv:
+
+1. a perda é c_uv (P1);
+2. o que u–w e v–w perdem é decidido pelo triângulo + as listas dos K4 {u,v,w,x} em volta (chaves F e S, 0 ambíguas);
+3. o que w–w' perde é decidido pelas 6 listas do K4 {u,v,w,w'} (seção anterior, 0 ambíguas);
+4. nenhum outro par muda (P2).
+
+[hipotese: vale para todo n. Em n=9 e 10 só há amostra, e a parte que falhou (N) mostra que contraexemplos começam a
+aparecer quando n cresce; a mesma coisa pode acontecer com F e S mais acima. Ressalvas: "decidido" quer dizer "é função
+de", não dá a fórmula; e achar os x pede saber as ligações diretas de u, v e w, não só as listas.]

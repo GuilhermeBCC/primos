@@ -110,3 +110,39 @@ Leitura:
   novo. A escolha ainda custa um passe extra (razão `0.44`). [juizo] O pior caso continua 2^(n/2) para todo
   grafo em que todo A grande tem muitas cliques; ganhar ali precisa de outra ideia, não de outra partição.
 - Cuidado com X13 (vitória em grafo fácil): os ganhos grandes são justamente nos grafos esparsos.
+
+## Tabela só até ω (ideia 3, testada em 2026-11-08)
+
+Escolha do Guilherme. Em vez da lista inteira g[T] para todo T ⊆ B, guarda só w[T] = ω(G[T]), e só para os
+T que o lado A pede (tabela preguiçosa com memória): w[T] = max(w[T − v], 1 + w[T ∩ N(v)]). No lado A, corta a
+clique C quando |C| + |candidatos| + |máscara B| ≤ recorde. Metades iguais.
+
+`node experimentos/meio-a-meio-omega.js`:
+
+- `omega ... = forca bruta em 306 de 306` (n = 2..18, 6 famílias, 3 sementes); para n = 24..44 nenhuma linha
+  `DIVERGE` entre este método e o ramifica-e-limita simples.
+
+| n = 44 | ω | estados da tabela | nós de A | total | lista inteira (2^\|B\|) | B&B simples (nós) |
+|---|--:|--:|--:|--:|--:|--:|
+| G(n,0.5) | 7 | 910 | 172 | 1082 | 4194303 | 618 |
+| G(n,0.9) | 18 | 17952 | 11511 | 29463 | 4194303 | 40738 |
+| K_n − emp | 22 | 22 | 177147 | 177169 | 4194303 | 225058681 |
+| K_n − triângulos | 15 | 42 | 32768 | 32810 | 4194303 | 114277370 |
+| K_n | 44 | 22 | 23 | 45 | 4194303 | 45 |
+| plantado (n/3) | 14 | 816 | 145 | 961 | 4194303 | 347 |
+
+Leitura:
+
+- **A tabela quase some.** Só os T pedidos são calculados: 22 estados em K_n e K_n − emp, contra 4194303.
+- **O custo passou para o lado A.** Em K_n − emp, os nós de A são `177147` = 3^11 (`node -e` na mesma sessão):
+  todas as cliques de A (11 pares). O corte |C| + |candidatos| é fraco ali, porque os candidatos de A não são
+  clique. Em K_n − triângulos, `32768` = 2^15.
+- **Contra a lista inteira:** de `23.7`× (K_n − emp) a `93206.7`× (K_n) menos trabalho em n = 44.
+- **Contra o B&B simples:** ganha `1270`× em K_n − emp e `3483`× em K_n − triângulos (razão dos totais, `node -e` na mesma sessão); empata ou
+  perde um pouco em grafo aleatório esparso e plantado. O B&B usado é nosso e sem cores: comparar com um
+  algoritmo de referência (X14) continua pendente.
+- **Pior caso não provado.** Estados ≤ 2^(n/2) e nós de A ≤ cliques(A) ≤ 2^(n/2); nenhuma das famílias aqui
+  chega perto dos dois ao mesmo tempo, mas isso não prova base menor. [juizo]
+
+**Próximo passo sugerido pela medição:** o gargalo é o lado A. Trocar o corte |candidatos| pelo ω dos
+candidatos em A, calculado pelo mesmo truque (tabela preguiçosa dentro de A), em vez de contar candidatos.

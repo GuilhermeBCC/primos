@@ -94,3 +94,43 @@ Leitura:
    san), onde o artigo diz que as cotas rendem.
 2. Colorir a raiz no STD/SEL, para separar o efeito da raiz do efeito das cotas.
 3. Ler o corpo de IncMaxCLQ e CliSAT antes de implementar.
+
+## 6. Grafos grandes (n = 100..300) — agora a infra-cromática ganha
+
+Pedido do Guilherme. `node experimentos/literatura-bbmc-grande.js` refaz os 6 métodos com conjuntos de várias
+palavras de 32 bits (Uint32Array), sem limite de n. Unidade: cada operação sobre **uma palavra de 32 bits** conta
+1 (um AND de conjunto com W palavras conta W).
+
+Conferência (`node experimentos/literatura-bbmc-grande.js conferir`): `os 6 metodos = forca bruta em 180 de 180`
+(n = 2..16) e `os 6 metodos concordam em 10 de 10` (n = 33..96, cruzando a fronteira de palavra).
+
+Medição: `CAP=200000000 node experimentos/literatura-bbmc-grande.js medir "100:0.9;125:0.9;150:0.7;150:0.8;200:0.5;200:0.7;300:0.5"`
+(uma semente por caso; nenhum método bateu no teto; nenhuma linha `DIVERGE`):
+
+| G(n, p) | ω | nosso BBMC | STD | STD+R | SEL | SEL+X | SEL+XR | nosso / SEL+X |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|
+| 100, 0.9 | 32 | 2110127 | 2315654 | 2364936 | 2763455 | **1606398** | 2761529 | 1.31 |
+| 125, 0.9 | 32 | 68186823 | 65138486 | 58582123 | 71789030 | **33366645** | 59499489 | 2.04 |
+| 150, 0.7 | 15 | 13603765 | 13090793 | 13415971 | 12549340 | **8052703** | 9878177 | 1.69 |
+| 150, 0.8 | 22 | 92765878 | 75968244 | 74550341 | 74956792 | **40287885** | 57544478 | 2.30 |
+| 200, 0.5 | 11 | 2135492 | 2984047 | 3112976 | 2798423 | **2076631** | 2240602 | 1.03 |
+| 200, 0.7 | 18 | 100942043 | 101932501 | 103639759 | 98473552 | **58885054** | 72442304 | 1.71 |
+| 300, 0.5 | 12 | 34039172 | 33650106 | 35923568 | 31767899 | **23042705** | 24795511 | 1.48 |
+
+(Razões: `node -e` na mesma sessão.)
+
+Leitura:
+
+- **A escala vira o resultado do §3.** Em n ≤ 64 o nosso BBMC ganhava de todos; em n = 100..300 a **coloração
+  seletiva + cota infra-cromática (SEL+X)** ganha nas 7 linhas, de `1.03`× (G(200, 0.5)) a `2.30`× (G(150, 0.8)).
+  O ganho é maior nos grafos densos, como o artigo antecipa [LIDO — §4.4].
+- **A combinação recoloração + infra-cromática (SEL+XR), que o artigo propõe como a mais forte, fica atrás da
+  SEL+X em todas as linhas aqui.** Pode ser defeito da nossa reimplementação ou diferença real nestes grafos; o
+  §5 do artigo (experimentos) não foi lido, então não dá para comparar com o que eles mediram [juizo].
+- **Recoloração sozinha (STD+R) quase não muda o STD.**
+- **Relógio** (só pista, X12): SEL+X foi mais rápido que o nosso em 4 das 7 linhas (ms na saída: 357 contra 432, 71 contra 226,
+  372 contra 476, 14 contra 16); em G(100, 0.9), G(200, 0.7) e G(300, 0.5)
+  não. O custo por operação difere entre os métodos.
+
+Limites: uma semente por caso; só G(n, p); reimplementação nossa (X14 pendente); instâncias DIMACS (brock,
+p_hat, san) não testadas — pedem baixar arquivos.

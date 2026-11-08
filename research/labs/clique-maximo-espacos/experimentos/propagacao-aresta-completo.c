@@ -1,20 +1,19 @@
-/* research-meta
- * id: research.labs.clique-maximo-espacos.experimentos.propagacao-aresta-completo
- * tipo_documento: evidencia.codigo
- * estado_documental: rascunho
- * autoria: Guilherme Farias Lima
- * criado_em: 2026-11-08
- * atualizado_em: 2026-11-08
- * Pedido do Guilherme (2026-11-08): teste COMPLETO (todo grafo rotulado) do que propagacao-cliques-aresta.js
- * so testou por amostra em n=7,8. Cada par e guarda c_e[k] = k-cliques que contem os dois pontas.
- * Ao remover uv:
- *   TRI: delta_uw (w comum) e funcao de (c_uv, c_uw, c_vw)?
- *   K4 : delta_wx (w,x comuns ligados) e funcao de (c_uv, c_wx, {{c_uw,c_vw},{c_ux,c_vx}})?  (mesma chave do .js)
- * Percorre os grafos g em [ini, fim) e imprime, por chave, os valores distintos vistos.
- * O binario NAO fica no repositorio (compile no scratchpad). Uso:
- *   gcc -O2 -o <scratch>/pac.exe propagacao-aresta-completo.c
- *   <scratch>/pac.exe n ini fim > parte.txt      (juntar as partes com propagacao-aresta-juntar.js)
- */
+// research-meta
+// id: research.labs.clique-maximo-espacos.experimentos.propagacao-aresta-completo
+// tipo_documento: evidencia.codigo
+// estado_documental: rascunho
+// autoria: Guilherme Farias Lima
+// criado_em: 2026-11-08
+// atualizado_em: 2026-11-08
+// Pedido do Guilherme (2026-11-08): teste COMPLETO (todo grafo rotulado) do que propagacao-cliques-aresta.js
+// so testou por amostra em n=7,8. Cada par e guarda c_e[k] = k-cliques que contem os dois pontas.
+// Ao remover uv:
+//   TRI: delta_uw (w comum) e funcao de (c_uv, c_uw, c_vw)?
+//   K4 : delta_wx (w,x comuns ligados) e funcao de (c_uv, c_wx, {{c_uw,c_vw},{c_ux,c_vx}})?  (mesma chave do .js)
+// Percorre os grafos g em [ini, fim) e imprime, por chave, os valores distintos vistos.
+// O binario NAO fica no repositorio (compile no scratchpad). Uso:
+//   gcc -O2 -o <scratch>/pac.exe propagacao-aresta-completo.c
+//   <scratch>/pac.exe n ini fim > parte.txt      (juntar as partes com propagacao-aresta-juntar.js)
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>

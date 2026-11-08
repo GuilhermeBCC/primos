@@ -4,7 +4,7 @@ tipo_documento: estudo.relatorio
 estado_documental: rascunho
 autoria: Guilherme Farias Lima
 criado_em: 2026-11-03
-atualizado_em: 2026-11-03
+atualizado_em: 2026-11-08
 tipo_enunciado: resultado_computacional
 estado_epistemico: em_teste
 rigor: R1
@@ -1076,3 +1076,79 @@ O que a saída mostra: a regra é exata, e corta o pior caso da subida em 2 a 4.
 continuam sendo um por par ligado, e o número de pares ligados ainda passa pela barriga; o crescimento não muda de
 tipo. Em n = 22 o pior caso (3542509) segue muito acima do BK (1106 em `pares-paralelos.js busca 22 60 ordenado`,
 outra semente).]
+
+## Lista de cliques nas arestas: ao remover uma aresta, o K4 decide a propagação (acréscimo de 2026-11-08)
+
+Ideia do Guilherme, em três passos no chat: (1) percorrer as arestas de um grafo de duas cores e atualizar a lista de
+cliques, que começa como uma linha do triângulo de Pascal; (2) guardar a lista em cada vértice e ver como a remoção se
+propaga; (3) passar a lista para as arestas. O agente (arquiteto, em chat) escreveu os scripts, rodou e registrou.
+
+**Precedência interna.** `grep -rniE "lista (de cliques )?(por|na|nas) (par|aresta)|c_uv|c_e\[|propaga|vizinhos? comu"`
+nos `.md` do lab (sem os `.log.md`) achou vizinhos comuns usados como teto, peça ou trecho
+([[research/labs/clique-maximo-espacos/pecas-operacoes-2026-11-03.md]],
+[[research/labs/clique-maximo-espacos/exemplo-6v-2026-11-04.md]]). Não achou uma lista por aresta mantida ao longo de
+remoções, nem o teste "o K4 decide a propagação". A regra de base (k-cliques perdidos ao remover uv = (k−2)-cliques nos
+vizinhos comuns) já está conferida em [[research/labs/clique-maximo-espacos/remocao-de-aresta-2026-11-05.md]].
+
+**Vocabulário.** c_e[k] = número de k-cliques que contêm as duas pontas do par e. Antes de qualquer remoção,
+c_e[k] = C(n−2, k−2). Remover uv tira de cada par e os k-cliques que continham u, v e as duas pontas de e.
+
+**Deduções (curtas).**
+- **P1.** A perda de remover uv é a própria lista c_uv: os cliques perdidos são os que contêm u e v.
+- **P2.** Só mudam pares dentro de um clique perdido: u–w e v–w (w vizinho comum) e w–w' (w, w' vizinhos comuns
+  ligados entre si). Nenhum outro par perde.
+- **P3.** Com a lista nos vértices, só mudam u, v e os vizinhos comuns; u e v perdem a mesma lista, e a soma do que os
+  vizinhos comuns perdem é (k−2) × perda (cada clique perdido de tamanho k tem k−2 vizinhos comuns dentro dele).
+
+**Como reproduzir** (em `experimentos/`, Node `v26.7.0`, gcc `15.2.0`; o executável fica fora do repositório):
+
+```
+node varredura-arestas-duas-cores.js 9 7 300
+node propagacao-cliques-vertice.js 8 1 50 100000
+node propagacao-cliques-aresta.js 7 1 100 200000
+gcc -O2 -o <scratch>/pac.exe propagacao-aresta-completo.c
+<scratch>/pac.exe n 0 2^C(n,2) > parte.txt    (n=8: 12 partes em paralelo)
+node propagacao-aresta-juntar.js n parte*.txt
+```
+
+**Conferências contra força bruta:** `varredura-arestas-duas-cores.js` 500/500 (n=5) e 300/300 (n=9);
+`propagacao-cliques-vertice.js` 300/300 (n=6) e 200/200 (n=9); `propagacao-cliques-aresta.js` 300/300 (n=5, 6),
+100/100 (n=7, 8). A versão em C deu as mesmas contagens de chaves que o JS em n=5 (22 e 7) e n=6 (93 e 52).
+
+### Lista nos vértices: não basta
+
+`propagacao-cliques-vertice.js`. A perda é função das listas de u, v e dos vizinhos comuns?
+
+```
+EXAUSTIVO n=6 remocoes=245760                      | so c_u,c_v: ambiguas=7   | + c_w dos comuns: ambiguas=0
+AMOSTRA grafos=300000 n=7 remocoes=3150183         | so c_u,c_v: ambiguas=37  | + c_w dos comuns: ambiguas=0
+AMOSTRA grafos=100000 n=8 remocoes=1399491         | so c_u,c_v: ambiguas=217 | + c_w dos comuns: ambiguas=14
+```
+
+Contraexemplo de n=8 (conferido à mão): mesmas listas de u, v e de dois vizinhos comuns; num grafo os dois comuns são
+ligados (perde 2 triângulos e 1 4-clique), no outro não (perde só 2 triângulos). As P1–P3 deram 0 falhas nas três linhas.
+
+### Lista nas arestas: teste completo
+
+Testes por **todo grafo rotulado** (`propagacao-aresta-completo.c` + `propagacao-aresta-juntar.js`):
+
+- **TRI:** o que u–w perde é função de (c_uv, c_uw, c_vw), as 3 arestas do triângulo uvw?
+- **K4:** o que w–w' perde é função das 6 listas do K4 {u,v,w,w'}? A chave **não guarda** qual lado veio de u e qual de
+  v (é mais fraca que a ordenada); ambíguas = 0 nela implica 0 na ordenada.
+
+```
+COMPLETO n=5 grafos=1024      remocoes=5120       | perda != c_uv: 0 | TRI chaves=22   ambiguas=0  | K4 chaves=7    ambiguas=0
+COMPLETO n=6 grafos=32768     remocoes=245760     | perda != c_uv: 0 | TRI chaves=93   ambiguas=0  | K4 chaves=52   ambiguas=0
+COMPLETO n=7 grafos=2097152   remocoes=22020096   | perda != c_uv: 0 | TRI chaves=409  ambiguas=1  | K4 chaves=396  ambiguas=0
+COMPLETO n=8 grafos=268435456 remocoes=3758096384 | perda != c_uv: 0 | TRI chaves=1945 ambiguas=10 | K4 chaves=3459 ambiguas=0
+```
+
+O n=8 levou `tempo 189s` (12 processos `pac.exe 8` em paralelo, medido com `date +%s`).
+
+Contraexemplo do triângulo (n=7, `propagacao-cliques-aresta.js`, conferido à mão): as três listas são
+`1.3.2.0.0.0` (k=2..7) nos dois grafos; num, u–w perde 1 triângulo e 2 4-cliques, no outro 1 triângulo e 1 4-clique.
+O motivo é o da lista nos vértices: a lista de uma aresta não diz como os vizinhos de fora se ligam entre si.
+
+**O que a saída mostra:** em todo grafo até n=8, a perda é lida direto da aresta (P1) e o que cada aresta w–w' perde
+é decidido pelas 6 listas do K4 em volta. O triângulo não basta para u–w a partir de n=7. [hipotese: o K4 decide toda
+a propagação para todo n; não está provado, e falta testar se um K4 em volta de u–w decide o que ele perde.]

@@ -27,13 +27,15 @@ typedef uint64_t u64;
 static int n; static u64 nb[64]; static uint16_t Ld[64][KL]; static int ok;
 static long long passos, limite = 2000000;
 
-static void porTam(u64 cand, int t, uint32_t *out) { out[t]++; if (++passos > limite) { ok = 0; return; }
+static void porTam(u64 cand, int t, uint32_t *out) { if (t > KL) { ok = 0; return; } /* clique grande demais: caso pulado */
+  out[t]++; if (++passos > limite) { ok = 0; return; }
   while (cand && ok) { int x = __builtin_ctzll(cand); cand &= cand - 1; porTam(cand & nb[x], t + 1, out); } }
 static int dif(int a, int b) { int d = ((b - a) % n + n) % n; return d; }
 static const uint16_t *Lp(int a, int b) { return Ld[dif(a, b)]; }
 
 /* tabela: chave (impressao 128) -> valor (impressao 64), 2 exemplos */
-typedef struct { u64 a, b, v0, v1; u64 e0, e1; uint32_t hits; uint8_t used, nv; } Ent;
+typedef struct { u64 a, b, v0, v1; u64 e0, e1; uint32_t hits; uint8_t used, nv, outro; } Ent; /* outro: chave vista em 2 grafos (n,S) diferentes */
+#define GRAFO(e) ((e) & ((1ULL << 30) - 1))
 typedef struct { Ent *t; size_t cap, cnt; long long amb; } Tab;
 static void tinit(Tab *T, size_t cap) { T->cap = cap; T->cnt = 0; T->amb = 0; T->t = calloc(cap, sizeof(Ent)); if (!T->t) { fprintf(stderr, "sem memoria\n"); exit(1); } }
 static u64 fnv(const void *p, int len, u64 h) { const unsigned char *k = p; for (int i = 0; i < len; i++) { h ^= k[i]; h *= 1099511628211ULL; } return h; }
@@ -43,7 +45,7 @@ static void tadd(Tab *T, const void *k, int len, const void *v, int vlen, u64 ex
   for (;;) { Ent *e = &T->t[i];
     if (!e->used) { if (T->cnt * 10 > T->cap * 7) { fprintf(stderr, "tabela cheia\n"); exit(1); }
       e->used = 1; e->a = a; e->b = b; e->v0 = vh; e->e0 = ex; e->nv = 1; e->hits = 1; T->cnt++; return; }
-    if (e->a == a && e->b == b) { if (e->hits < 0xffffffffu) e->hits++;
+    if (e->a == a && e->b == b) { if (e->hits < 0xffffffffu) e->hits++; if (GRAFO(ex) != GRAFO(e->e0)) e->outro = 1;
       if (e->nv == 1 && e->v0 != vh) { e->nv = 2; e->v1 = vh; e->e1 = ex; T->amb++; } return; }
     i = (i + 1) % T->cap; }
 }
@@ -149,9 +151,9 @@ int main(int argc, char **argv) {
     printf("n=%d grafos=%lld pulados(cliques demais)=%lld | U0 amb=%lld U1 amb=%lld U2 amb=%lld | W0 amb=%lld W1 amb=%lld W2 amb=%lld\n",
       N, feitos, pulados, TU[0].amb, TU[1].amb, TU[2].amb, TW[0].amb, TW[1].amb, TW[2].amb); fflush(stdout); }
   const char *nm[6] = { "U0", "U1", "U2", "W0", "W1", "W2" }; Tab *TT[6] = { &TU[0], &TU[1], &TU[2], &TW[0], &TW[1], &TW[2] };
-  for (int t = 0; t < 6; t++) { long long v2 = 0; Ent *pe = NULL;
-    for (size_t i = 0; i < TT[t]->cap; i++) { Ent *e = &TT[t]->t[i]; if (!e->used) continue; if (e->hits >= 2) v2++; if (e->nv > 1 && !pe) pe = e; }
-    printf("%s chaves=%zu ambiguas=%lld vistas>=2=%lld\n", nm[t], TT[t]->cnt, TT[t]->amb, v2);
+  for (int t = 0; t < 6; t++) { long long v2 = 0, og = 0; Ent *pe = NULL;
+    for (size_t i = 0; i < TT[t]->cap; i++) { Ent *e = &TT[t]->t[i]; if (!e->used) continue; if (e->hits >= 2) v2++; if (e->outro) og++; if (e->nv > 1 && !pe) pe = e; }
+    printf("%s chaves=%zu ambiguas=%lld vistas>=2=%lld em_2_grafos=%lld\n", nm[t], TT[t]->cnt, TT[t]->amb, v2, og);
     if (pe) { printf("  ex1: "); imprimeEx(pe->e0, t >= 3); printf("  ex2: "); imprimeEx(pe->e1, t >= 3); } }
   return 0;
 }

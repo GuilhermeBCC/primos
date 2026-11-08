@@ -1253,6 +1253,46 @@ remove {6,7}, w=3 | x comuns aos 3 = [2,4,5] | arestas entre os x: [4-5]     | c
 ```
 
 **O que a saída mostra:** em todo grafo até n=10, o que u–w perde é decidido pelo triângulo + as listas dos K4 em volta
-(F e S sem nenhuma ambígua), e só contar os K4 não basta (N falha desde n=9). Com a seção anterior, a regra "a remoção
-inteira se decide pelos K4 em volta da aresta" fica conferida até n=10 para u–w, e até n=8 para w–w' (o teste do K4
-uvww' ainda não rodou acima de 8). [hipotese: vale para todo n; sem prova.]
+(F e S sem nenhuma ambígua), e só contar os K4 não basta (N falha desde n=9).
+
+### w–w' acima de n=8: o K4 sozinho falha; com os K5 em volta, não (acréscimo de 2026-11-08)
+
+O mesmo programa ganhou dois testes para o par w–w' (w, x vizinhos comuns ligados; perde os cliques que contêm u, v, w, x):
+
+- **W:** as 6 listas do K4 {u,v,w,x}, mesma chave de `propagacao-aresta-completo.c` (não guarda qual lado é de u ou v).
+- **V:** W + os K5 {u,v,w,x,y} em volta (y ligado aos quatro): multiconjunto das quadras ordenadas (c_uy, c_vy, c_wy, c_xy).
+  É o mesmo passo que, para u–w, levou do triângulo ao triângulo + K4 em volta.
+
+Por classes, somando as 12 fatias (`... -f cN.bin 0 1 21 h 12`, n=10 com `20`). Em n=7 e 8 o W por classes deu as
+mesmas contagens do rotulado (396 e 3459 chaves):
+
+```
+n=7  W chaves=396    ambiguas=0   | V chaves=451     ambiguas=0
+n=8  W chaves=3459   ambiguas=0   | V chaves=5118    ambiguas=0
+n=9  W chaves=35966  ambiguas=7   | V chaves=85731   ambiguas=0
+n=10 W chaves=469962 ambiguas=293 | V chaves=2325407 ambiguas=0     (tempo 1297s; F, S, N repetiram os números acima)
+```
+
+Contraexemplo de W em n=9, por `node experimentos/conferir-exemplo-k4-wx.js 9 4217726546486119` e `... 9 4503496144475956`:
+
+```
+remove {2,3}, par 6-7 | y ligados aos 4 = [4,5,8] | arestas entre os y: [4-8] | c_uv=1.5.8.5.1.0.0.0 c_wx=1.6.11.6.1.0.0.0 | c_uw=c_vw=c_ux=c_vx=1.5.8.5.1.0.0.0
+remove {5,7}, par 3-4 | y ligados aos 4 = [6,8]   | arestas entre os y: [6-8] | c_uv=1.5.8.5.1.0.0.0 c_wx=1.6.11.6.1.0.0.0 | c_uw=c_vw=c_ux=c_vx=1.5.8.5.1.0.0.0
+```
+
+As quatro listas laterais são iguais, então nem uma chave que guardasse a posição separaria os dois: o K4 sozinho **não**
+decide w–w' a partir de n=9 (3 K5 perdidos num, 2 no outro). [O primeiro exemplo de W em n=10, `... 10 1693333582580058389`
+e `... 10 2159457295094274375`, difere na posição dos lados; ele cairia numa chave com posição. O de n=9 não cai.]
+
+**Correção da frase que motivou esta seção.** "Tudo se decide pelos K4 em volta da aresta" é **falso** a partir de n=9
+(contraexemplo acima). A seção "O K4 em volta de u–w: a regra fecha até n=8" está certa até n=8 e fica limitada a isso.
+O que a saída sustenta, em todo grafo até n=10, é uma regra em escada. Ao remover uv:
+
+1. a perda é c_uv (P1);
+2. u–w e v–w: o **triângulo** uvw + os **K4** em volta dele (F, S);
+3. w–w': o **K4** uvww' + os **K5** em volta dele (V);
+4. nenhum outro par muda (P2).
+
+Cada par que muda se decide pelo clique que ele forma com u e v, mais os cliques um tamanho acima em volta. [hipotese: a
+escada vale para todo n; não está provado, e o K4 que bastava até n=8 mostra que um degrau pode deixar de bastar quando n
+cresce.]

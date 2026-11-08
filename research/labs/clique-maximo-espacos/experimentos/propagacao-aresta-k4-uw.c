@@ -18,6 +18,10 @@
 //   gcc -O2 -o <scratch>/k4uw.exe propagacao-aresta-k4-uw.c
 //   <scratch>/k4uw.exe n ini fim [cap_log2] > parte.txt        (todo g em [ini, fim))
 //   <scratch>/k4uw.exe n -Q semente [cap_log2] > parte.txt     (AMOSTRA de Q grafos sorteados, cada aresta com 1/2; n<=10)
+//   <scratch>/k4uw.exe n -f classes.bin parte partes [cap_log2] (UM grafo por classe de isomorfismo, de gerar-classes.c;
+//       cada aresta nos dois sentidos (u,v) e (v,u), porque a chave F guarda posicao; e completo: todo grafo rotulado
+//       e isomorfo a um representante, e as chaves e os deltas nao mudam por isomorfismo)
+//   O exemplo impresso usa sempre a mascara em ordem LEXICOGRAFICA (a de conferir-exemplo-k4-uw.js).
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -34,8 +38,10 @@ static void cont(int cand, int W) {
 }
 static void porTam(int cand, int t, int *out) { out[t]++; while (cand) { int x = __builtin_ctz(cand); cand &= cand - 1; porTam(cand & viz[x], t + 1, out); } }
 
-#define VMAX 4
+#define VMAX 2 /* basta ver 2 valores diferentes para a chave ser ambigua */
 typedef struct { uint64_t a, b; long long hits; int used, nv; unsigned char v[VMAX][8]; long long ex[VMAX]; } Ent;
+static int cmpEnt(const void *x, const void *y) { const Ent *p = *(Ent *const *)x, *q = *(Ent *const *)y;
+  if (p->a != q->a) return p->a < q->a ? -1 : 1; if (p->b != q->b) return p->b < q->b ? -1 : 1; return 0; }
 typedef struct { Ent *t; size_t cap, cnt; } Tab;
 static void tinit(Tab *T, size_t cap) { T->cap = cap; T->cnt = 0; T->t = calloc(cap, sizeof(Ent)); if (!T->t) { fprintf(stderr, "sem memoria\n"); exit(1); } }
 static uint64_t fnv(const unsigned char *k, int len, uint64_t h) { for (int i = 0; i < len; i++) { h ^= k[i]; h *= 1099511628211ULL; } return h; }
@@ -55,20 +61,27 @@ static void ordena(unsigned char *buf, int cnt, int B) { BB = B; qsort(buf, cnt,
 
 int main(int argc, char **argv) {
   if (argc < 4) { fprintf(stderr, "uso: n ini fim [cap_log2=21]\n"); return 2; }
-  n = atoi(argv[1]); long long ini = atoll(argv[2]), fim = atoll(argv[3]); int capl = argc > 4 ? atoi(argv[4]) : 21;
+  n = atoi(argv[1]); int classes = !strcmp(argv[2], "-f"); long long ini = 0, fim = 0; int capl = 21, parte = 0, partes = 1;
+  uint64_t *R = NULL; size_t nr = 0;
+  if (classes) { FILE *F = fopen(argv[3], "rb"); if (!F) { fprintf(stderr, "nao abre %s\n", argv[3]); return 2; }
+    fseek(F, 0, SEEK_END); long LL = ftell(F); fseek(F, 0, SEEK_SET); R = malloc(LL + 8); nr = fread(R, 8, LL / 8, F); fclose(F);
+    parte = atoi(argv[4]); partes = atoi(argv[5]); if (argc > 6) capl = atoi(argv[6]); ini = parte; fim = (long long)nr; }
+  else { ini = atoll(argv[2]); fim = atoll(argv[3]); if (argc > 4) capl = atoi(argv[4]); }
   M = 0; for (int u = 0; u < n; u++) for (int v = u + 1; v < n; v++) { PU[M] = u; PV[M] = v; IDX[u][v] = IDX[v][u] = M; M++; }
   L = n - 1;
-  Tab TF, TS, TN; tinit(&TF, (size_t)1 << capl); tinit(&TS, (size_t)1 << capl); tinit(&TN, (size_t)1 << 16);
+  Tab TF, TS, TN; tinit(&TF, (size_t)1 << capl); tinit(&TS, (size_t)1 << (capl > 18 ? capl - 2 : 16)); tinit(&TN, (size_t)1 << 16);
   long long casos = 0;
-  int amostra = ini < 0; long long Q = -ini; uint64_t rs = (uint64_t)fim * 2654435761ULL + 1;
+  int amostra = !classes && ini < 0; long long Q = -ini; uint64_t rs = (uint64_t)fim * 2654435761ULL + 1;
   if (amostra) { ini = 0; fim = Q; }
-  for (long long t = ini; t < fim; t++) { long long g = t;
+  for (long long t = ini; t < fim; t += classes ? partes : 1) { long long g = t;
     if (amostra) { rs ^= rs << 13; rs ^= rs >> 7; rs ^= rs << 17; g = (long long)(rs & ((1ULL << M) - 1)); }
     memset(viz, 0, sizeof viz);
-    for (int i = 0; i < M; i++) if (g >> i & 1LL) { viz[PU[i]] |= 1 << PV[i]; viz[PV[i]] |= 1 << PU[i]; }
+    if (classes) { uint64_t r = R[t]; g = 0;
+      for (int b = 1; b < n; b++) for (int a = 0; a < b; a++) if (r >> (b * (b - 1) / 2 + a) & 1) { viz[a] |= 1 << b; viz[b] |= 1 << a; g |= 1LL << IDX[a][b]; } }
+    else for (int i = 0; i < M; i++) if (g >> i & 1LL) { viz[PU[i]] |= 1 << PV[i]; viz[PV[i]] |= 1 << PU[i]; }
     memset(c0, 0, sizeof c0); cont((1 << n) - 1, 0);
-    for (int i = 0; i < M; i++) { if (!(g >> i & 1LL)) continue;
-      int u = PU[i], v = PV[i], com = viz[u] & viz[v];
+    for (int io = 0; io < 2 * M; io++) { int i = io >> 1, o = io & 1; if (!(g >> i & 1LL)) continue; if (o && !classes) continue;
+      int u = o ? PV[i] : PU[i], v = o ? PU[i] : PV[i], com = viz[u] & viz[v];
       for (int w = 0; w < n; w++) if (com >> w & 1) { casos++;
         int X = com & viz[w], out[17] = {0}; porTam(X, 0, out);
         unsigned char val[8] = {0}; for (int k = 3; k <= n; k++) val[k - 3] = (unsigned char)out[k - 3];
@@ -89,10 +102,14 @@ int main(int argc, char **argv) {
         kf[T3] = (unsigned char)nx; tadd(&TN, kf, T3 + 1, val, g * 4096 + u * 256 + v * 16 + w);
       } } }
   printf("R %lld 0\n", casos);
-  Tab *TT[3] = { &TF, &TS, &TN }; const char *nm[3] = { "F", "S", "N" };
-  for (int t = 0; t < 3; t++) for (size_t i = 0; i < TT[t]->cap; i++) { Ent *e = &TT[t]->t[i]; if (!e->used) continue;
+  /* saida ordenada por (tabela F < N < S, impressao digital): permite juntar partes grandes por intercalacao */
+  Tab *TT[3] = { &TF, &TN, &TS }; const char *nm[3] = { "F", "N", "S" };
+  for (int t = 0; t < 3; t++) { Ent **o = malloc(TT[t]->cnt * sizeof(Ent *) + 8); size_t k = 0;
+    for (size_t i = 0; i < TT[t]->cap; i++) if (TT[t]->t[i].used) o[k++] = &TT[t]->t[i];
+    qsort(o, k, sizeof(Ent *), cmpEnt);
+    for (size_t i = 0; i < k; i++) { Ent *e = o[i];
     for (int j = 0; j < e->nv; j++) { printf("%s %016llx%016llx ", nm[t], (unsigned long long)e->a, (unsigned long long)e->b);
       for (int b = 0; b < n - 2; b++) printf("%02x", e->v[j][b]);
-      printf(" %lld %lld\n", e->ex[j], j == 0 ? e->hits : 0LL); } }
+      printf(" %lld %lld\n", e->ex[j], j == 0 ? e->hits : 0LL); } } free(o); }
   return 0;
 }

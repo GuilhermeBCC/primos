@@ -172,6 +172,11 @@ primo) por grupo de vértices: 2^n − 1. É a força bruta guardada de antemão
 palavra (2^n/64 operações por aresta tirada); não desce do teto 2^n. Para descer, o número da aresta teria de
 ser menor que a tabela de grupos.
 
+**Continuação (mesmo dia):** a versão C comprimida está em
+[[research/labs/clique-maximo-espacos/numero-por-aresta-diagrama-2026-11-08.md]]. Ali a aresta guarda só a
+regra "u e v não entram juntos", e os grupos se fundem pelo futuro que deixam. A lista por tamanho sai exata,
+com cota de pior caso da ordem de 2^(n/2), e bem abaixo disso nos grafos densos medidos.
+
 ## 4. Limites
 
 - Só n = 5 na varredura completa; n = 4..9 por amostra aleatória. As fórmulas valem para n qualquer pelas

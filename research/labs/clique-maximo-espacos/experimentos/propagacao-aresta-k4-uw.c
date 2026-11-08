@@ -73,7 +73,7 @@ int main(int argc, char **argv) {
   else { ini = atoll(argv[2]); fim = atoll(argv[3]); if (argc > 4) capl = atoi(argv[4]); }
   M = 0; for (int u = 0; u < n; u++) for (int v = u + 1; v < n; v++) { PU[M] = u; PV[M] = v; IDX[u][v] = IDX[v][u] = M; M++; }
   L = n - 1;
-  Tab TF, TS, TN; tinit(&TF, (size_t)1 << capl); tinit(&TS, (size_t)1 << (capl > 18 ? capl - 2 : 16)); tinit(&TN, (size_t)1 << 16);
+  Tab TF, TS, TN, TW, TV; tinit(&TV, (size_t)1 << (capl > 18 ? capl - 1 : 16)); tinit(&TW, (size_t)1 << (capl > 18 ? capl - 2 : 16)); tinit(&TF, (size_t)1 << capl); tinit(&TS, (size_t)1 << (capl > 18 ? capl - 2 : 16)); tinit(&TN, (size_t)1 << 18);
   long long casos = 0;
   int amostra = !classes && ini < 0; long long Q = -ini; uint64_t rs = (uint64_t)fim * 2654435761ULL + 1;
   if (amostra) { ini = 0; fim = Q; }
@@ -104,18 +104,40 @@ int main(int argc, char **argv) {
         memcpy(ks + T3, tmp, nx * T3); tadd(&TS, ks, T3 + nx * T3, val, g * 4096 + u * 256 + v * 16 + w);
         /* N */
         kf[T3] = (unsigned char)nx; tadd(&TN, kf, T3 + 1, val, g * 4096 + u * 256 + v * 16 + w);
+      }
+      /* W: delta_wx (w, x comuns ligados) pelas 6 listas do K4 uvwx; mesma chave de propagacao-aresta-completo.c
+         (c_uv, c_wx, par ordenado {c_uw,c_vw}, par ordenado {c_ux,c_vx}, os dois pares ordenados). Exemplo:
+         g*65536 + u*4096 + v*256 + w*16 + x. So no sentido o=0 (a chave nao depende do sentido). */
+      if (!o) for (int w = 0; w < n; w++) if (com >> w & 1) for (int x = w + 1; x < n; x++) if ((com >> x & 1) && (viz[w] >> x & 1)) {
+        int o2[17] = {0}; porTam(com & viz[w] & viz[x], 0, o2);
+        unsigned char vk[8] = {0}; for (int k = 4; k <= n; k++) vk[k - 4] = (unsigned char)o2[k - 4];
+        unsigned char P1[64], P2[64], kk[512];
+        const unsigned char *a1 = c0[IDX[u][w]] + 2, *b1 = c0[IDX[v][w]] + 2, *a2 = c0[IDX[u][x]] + 2, *b2 = c0[IDX[v][x]] + 2;
+        if (memcmp(a1, b1, L) <= 0) { memcpy(P1, a1, L); memcpy(P1 + L, b1, L); } else { memcpy(P1, b1, L); memcpy(P1 + L, a1, L); }
+        if (memcmp(a2, b2, L) <= 0) { memcpy(P2, a2, L); memcpy(P2 + L, b2, L); } else { memcpy(P2, b2, L); memcpy(P2 + L, a2, L); }
+        memcpy(kk, c0[i] + 2, L); memcpy(kk + L, c0[IDX[w][x]] + 2, L);
+        if (memcmp(P1, P2, 2 * L) <= 0) { memcpy(kk + 2 * L, P1, 2 * L); memcpy(kk + 4 * L, P2, 2 * L); }
+        else { memcpy(kk + 2 * L, P2, 2 * L); memcpy(kk + 4 * L, P1, 2 * L); }
+        tadd(&TW, kk, 6 * L, vk, g * 65536 + u * 4096 + v * 256 + w * 16 + x);
+        /* V: chave W + os K5 {u,v,w,x,y} em volta (y ligado aos quatro): multiconjunto das quadras ordenadas
+           (c_uy, c_vy, c_wy, c_xy). Mesmo passo que, para u-w, levou do triangulo ao triangulo + K4 em volta. */
+        { int Y = com & viz[w] & viz[x], ny = 0; unsigned char qd[16][64];
+          for (int y = 0; y < n; y++) if (Y >> y & 1) { memcpy(qd[ny], c0[IDX[u][y]] + 2, L); memcpy(qd[ny] + L, c0[IDX[v][y]] + 2, L);
+            memcpy(qd[ny] + 2 * L, c0[IDX[w][y]] + 2, L); memcpy(qd[ny] + 3 * L, c0[IDX[x][y]] + 2, L); ordena(qd[ny], 4, L); ny++; }
+          unsigned char tq[16 * 64]; for (int j = 0; j < ny; j++) memcpy(tq + j * 4 * L, qd[j], 4 * L); ordena(tq, ny, 4 * L);
+          memcpy(kk + 6 * L, tq, ny * 4 * L); tadd(&TV, kk, 6 * L + ny * 4 * L, vk, g * 65536 + u * 4096 + v * 256 + w * 16 + x); }
       } } }
   printf("R %lld 0\n", casos);
   if (HP > 1) { /* resumo: cada chave so existe nesta fatia, entao as contagens somam entre processos */
-    Tab *TR[3] = { &TF, &TN, &TS }; const char *nr3[3] = { "F", "N", "S" };
-    for (int t = 0; t < 3; t++) { long long ch = 0, am = 0, v2 = 0; int mostrou = 0;
+    Tab *TR[5] = { &TF, &TN, &TS, &TV, &TW }; const char *nr3[5] = { "F", "N", "S", "V", "W" };
+    for (int t = 0; t < 5; t++) { long long ch = 0, am = 0, v2 = 0; int mostrou = 0;
       for (size_t i = 0; i < TR[t]->cap; i++) { Ent *e = &TR[t]->t[i]; if (!e->used) continue; ch++; if (e->hits >= 2) v2++;
         if (e->nv > 1) { am++; if (!mostrou) { mostrou = 1; printf("X %s", nr3[t]); for (int j = 0; j < 2; j++) { printf(" "); for (int q = 0; q < n - 2; q++) printf("%02x", e->v[j][q]); printf(" %lld", e->ex[j]); } printf("\n"); } } }
       printf("C %s %lld %lld %lld\n", nr3[t], ch, am, v2); }
     return 0; }
   /* saida ordenada por (tabela F < N < S, impressao digital): permite juntar partes grandes por intercalacao */
-  Tab *TT[3] = { &TF, &TN, &TS }; const char *nm[3] = { "F", "N", "S" };
-  for (int t = 0; t < 3; t++) { Ent **o = malloc(TT[t]->cnt * sizeof(Ent *) + 8); size_t k = 0;
+  Tab *TT[5] = { &TF, &TN, &TS, &TV, &TW }; const char *nm[5] = { "F", "N", "S", "V", "W" };
+  for (int t = 0; t < 5; t++) { Ent **o = malloc(TT[t]->cnt * sizeof(Ent *) + 8); size_t k = 0;
     for (size_t i = 0; i < TT[t]->cap; i++) if (TT[t]->t[i].used) o[k++] = &TT[t]->t[i];
     qsort(o, k, sizeof(Ent *), cmpEnt);
     for (size_t i = 0; i < k; i++) { Ent *e = o[i];

@@ -1198,3 +1198,61 @@ contar os K4: as **listas** deles é que decidem.
 [hipotese: vale para todo n. Em n=9 e 10 só há amostra, e a parte que falhou (N) mostra que contraexemplos começam a
 aparecer quando n cresce; a mesma coisa pode acontecer com F e S mais acima. Ressalvas: "decidido" quer dizer "é função
 de", não dá a fórmula; e achar os x pede saber as ligações diretas de u, v e w, não só as listas.]
+
+### n = 9 e 10 completos, por classe de isomorfismo (acréscimo de 2026-11-08)
+
+Pedido do Guilherme: fazer para n > 8. Todos os grafos rotulados de n=9 são 2^36, e de n=10 são 2^45: fora de alcance
+um por um. Mas as chaves F, S, N e o delta não mudam quando se renomeiam os vértices. Então basta **um grafo por classe
+de isomorfismo**, com cada aresta nos dois sentidos (u,v) e (v,u), porque F guarda a posição. Isso é completo: todo grafo
+rotulado é uma cópia renomeada de um representante.
+
+**Classes** (`experimentos/gerar-classes.c`, escrito aqui, sem ferramenta externa): cada classe de n−1 vértices + um
+vértice novo ligado a cada subconjunto, forma canônica por individualização-refinamento com poda por automorfismos,
+repetidos tirados.
+
+```
+274668 classes em c9.bin      (n=9,  tempo 2s,   12 partes)
+12005168 classes em c10.bin   (n=10, tempo 137s, 12 partes)
+```
+
+Conferência que não usa a forma canônica: cada classe tem n!/|Aut| grafos rotulados, e a soma tem de dar 2^C(n,2).
+|Aut| contado por força bruta (`node experimentos/conferir-classes.js n arquivo`, n ≤ 8) e por um backtracking separado
+(`gerar-classes conferir n arquivo`):
+
+```
+n=8 classes=12346 soma n!/|Aut|=268435456 2^C(n,2)=268435456 BATE                    (conferir-classes.js)
+n=9 classes=274668 soma n!/|Aut|=68719476736 2^C(n,2)=68719476736 BATE               (gerar-classes conferir)
+n=10 classes=12005168 soma n!/|Aut|=35184372088832 2^C(n,2)=35184372088832 BATE      (gerar-classes conferir)
+```
+
+(n=3 a 7 também BATE nos dois.) As contagens de classes coincidem com a sequência conhecida [relato: de memória, OEIS
+A000088, NÃO LIDO]; a conferência acima não depende disso.
+
+**O modo por classes reproduz o completo rotulado.** `propagacao-aresta-k4-uw.c n -f classes.bin 0 1` deu as mesmas
+contagens de chaves das rodadas rotuladas: n=5 F/S/N = 25/11/22, n=6 150/49/93, n=7 1194/302/410, n=8 13296/2711/1955.
+
+**Resultado:**
+
+```
+COMPLETO n=9  (classes, 12 partes, tempo 3s)    | F chaves=220402  ambiguas=0 | S chaves=38417  ambiguas=0 | N chaves=10448 ambiguas=8
+COMPLETO n=10 (classes, 12 fatias, tempo 1020s) | F chaves=5795325 ambiguas=0 | S chaves=915316 ambiguas=0 | N chaves=64573 ambiguas=263
+```
+
+Em n=9 as duas formas de juntar (`propagacao-aresta-juntar.js` e `propagacao-aresta-intercalar.c`) deram as mesmas
+linhas. Em n=10 cada processo passou por **todas** as 12005168 classes (as 12 linhas `R` deram o mesmo número,
+`R 1096703472`) e guardou só a fatia de chaves com `b % 12 == h`; as contagens das fatias foram somadas. A primeira
+rodada de n=10 (12 partes por grafo) parou com `tabela cheia`: a tabela da chave N tinha 2^16 lugares para 64573 chaves.
+O limite subiu para 2^18; nenhum número acima vem daquela rodada.
+
+Contraexemplo de N em n=10, por `node experimentos/conferir-exemplo-k4-uw.js 10 31243653642913122` e
+`... 10 31525194163562099`:
+
+```
+remove {5,6}, w=2 | x comuns aos 3 = [3,4,9] | arestas entre os x: [3-9,4-9] | c_uv=1.5.6.2.0.0.0.0.0 c_uw=1.5.7.2.0.0.0.0.0 c_vw=1.5.7.2.0.0.0.0.0
+remove {6,7}, w=3 | x comuns aos 3 = [2,4,5] | arestas entre os x: [4-5]     | c_uv=1.5.6.2.0.0.0.0.0 c_uw=1.5.7.2.0.0.0.0.0 c_vw=1.5.7.2.0.0.0.0.0
+```
+
+**O que a saída mostra:** em todo grafo até n=10, o que u–w perde é decidido pelo triângulo + as listas dos K4 em volta
+(F e S sem nenhuma ambígua), e só contar os K4 não basta (N falha desde n=9). Com a seção anterior, a regra "a remoção
+inteira se decide pelos K4 em volta da aresta" fica conferida até n=10 para u–w, e até n=8 para w–w' (o teste do K4
+uvww' ainda não rodou acima de 8). [hipotese: vale para todo n; sem prova.]

@@ -210,3 +210,33 @@ Leitura:
 O*(2^(n/2)), e isso é real. Para **só ω**, ele perde para a coloração em bits nos grafos que importam. O que
 ainda pode valer a pena testar é o contrário: usar a cota por cores **dentro** do lado A e da tabela de B, em
 vez de trocar uma pela outra.
+
+## Híbrido: cores + memória de B (testado em 2026-11-08) — perde
+
+Escolha do Guilherme: juntar as cores com o meio a meio. `node experimentos/meio-a-meio-hibrido.js`: ramifica
+só nos vértices de A (inclui / exclui), com cota por coloração em bits de todos os candidatos a cada nó; quando
+não sobra vértice de A, os candidatos estão em B e a resposta vem de uma memória ω(pedaço de B), calculada por
+BBMC exato uma vez por pedaço. Mesma unidade de operação da seção anterior.
+
+- `omega (meio a meio, BBMC e hibrido) = forca bruta em 180 de 180`; nenhuma linha `DIVERGE` em n = 32..56.
+
+| n = 56 | ops BBMC | ops híbrido | híbrido / BBMC | pedidos a B | acertos de memória |
+|---|--:|--:|--:|--:|--:|
+| G(n,0.5) | 3037 | 18969 | 6.25 | 12 | 0 |
+| G(n,0.7) | 6859 | 57090 | 8.32 | 6 | 0 |
+| G(n,0.9) | 7652 | 371902 | 48.60 | 22 | 5 |
+| K_n − emp | 2898 | 5091 | 1.76 | 1 | 0 |
+| K_n − triângulos | 1881 | 3404 | 1.81 | 1 | 0 |
+| plantado (n/3) | 900 | 6894 | 7.66 | 5 | 4 |
+
+Leitura:
+
+- **Perde em toda linha de n = 32..56** (razão de `1.76` a `48.60`).
+- **A memória quase não acerta:** no máximo `5` acertos por grafo. A cota por cores corta antes de chegar ao
+  mesmo pedaço de B duas vezes; o reaproveitamento, que é o que o meio a meio tem de bom, não aparece numa busca
+  com poda.
+- O custo extra vem de ramificar só em A (inclui / exclui) em vez de seguir a ordem das cores [juizo].
+
+**Fecho da linha "meio a meio para só ω":** tabela inteira, tabela preguiçosa, tabela nos dois lados e híbrido
+com cores perderam para o ramifica-e-limita com cores em bits na mesma unidade. Fica de pé: o meio a meio para a
+**lista inteira** por tamanho, em O*(2^(n/2)).

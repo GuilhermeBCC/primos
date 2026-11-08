@@ -39,6 +39,7 @@ Encerra por resolvida se, para cada família testada (G(n,p) esparso e denso, cl
 
 - Primos-mod como acelerador da busca: confere os mesmos candidatos que a força bruta, a um custo por conferência centenas de vezes maior (relatório §14; regra X1 em [[research/labs/clique-maximo-espacos/regras-de-exclusao.md]]).
 - Peneira de bits (um bit por subconjunto) acima de perto de 30 vértices: visita 2^n subconjuntos e, com a ordem pelas cores, a peneira nas folhas não tira nós medíveis (relatório §13–§19; regras X7 e X9).
+- Meio a meio (tabela de B por subconjunto) para achar só ω: tabela inteira, preguiçosa, nos dois lados e híbrido com cores perdem para ramifica-e-limita com coloração em bits na mesma unidade de operação (até `48.60`× em G(56, 0.9)); a memória de B quase não reaproveita numa busca com poda. Vale só para a lista inteira por tamanho ([[research/labs/clique-maximo-espacos/meio-a-meio-2026-11-08.md]], últimas duas seções).
 
 ## Dados a conferir
 

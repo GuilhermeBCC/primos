@@ -16,7 +16,8 @@
 // Saida: linhas "<teste> <impressao> <delta> <exemplo>", juntadas por propagacao-aresta-juntar.js.
 // O binario NAO fica no repositorio. Uso:
 //   gcc -O2 -o <scratch>/k4uw.exe propagacao-aresta-k4-uw.c
-//   <scratch>/k4uw.exe n ini fim > parte.txt
+//   <scratch>/k4uw.exe n ini fim [cap_log2] > parte.txt        (todo g em [ini, fim))
+//   <scratch>/k4uw.exe n -Q semente [cap_log2] > parte.txt     (AMOSTRA de Q grafos sorteados, cada aresta com 1/2; n<=10)
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -59,11 +60,14 @@ int main(int argc, char **argv) {
   L = n - 1;
   Tab TF, TS, TN; tinit(&TF, (size_t)1 << capl); tinit(&TS, (size_t)1 << capl); tinit(&TN, (size_t)1 << 16);
   long long casos = 0;
-  for (long long g = ini; g < fim; g++) {
+  int amostra = ini < 0; long long Q = -ini; uint64_t rs = (uint64_t)fim * 2654435761ULL + 1;
+  if (amostra) { ini = 0; fim = Q; }
+  for (long long t = ini; t < fim; t++) { long long g = t;
+    if (amostra) { rs ^= rs << 13; rs ^= rs >> 7; rs ^= rs << 17; g = (long long)(rs & ((1ULL << M) - 1)); }
     memset(viz, 0, sizeof viz);
-    for (int i = 0; i < M; i++) if (g >> i & 1) { viz[PU[i]] |= 1 << PV[i]; viz[PV[i]] |= 1 << PU[i]; }
+    for (int i = 0; i < M; i++) if (g >> i & 1LL) { viz[PU[i]] |= 1 << PV[i]; viz[PV[i]] |= 1 << PU[i]; }
     memset(c0, 0, sizeof c0); cont((1 << n) - 1, 0);
-    for (int i = 0; i < M; i++) { if (!(g >> i & 1)) continue;
+    for (int i = 0; i < M; i++) { if (!(g >> i & 1LL)) continue;
       int u = PU[i], v = PV[i], com = viz[u] & viz[v];
       for (int w = 0; w < n; w++) if (com >> w & 1) { casos++;
         int X = com & viz[w], out[17] = {0}; porTam(X, 0, out);

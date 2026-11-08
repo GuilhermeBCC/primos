@@ -29,6 +29,7 @@ Em `experimentos/`, com Node `v26.7.0`:
 ```
 node remocao-ordem-k5.js
 node remocao-pascal.js
+node remocao-primos-mmc.js
 ```
 
 Índices das arestas (saída do script): `0=(0,1) 1=(0,2) 2=(0,3) 3=(0,4) 4=(1,2) 5=(1,3) 6=(1,4) 7=(2,3)
@@ -120,6 +121,30 @@ c carrega **exatamente** a mesma informação que a lista a. Calcular c inteiro 
 calcular a lista inteira rápido. Os c_p com p pequeno saem em O(n^p), o mesmo custo de contar k-cliques
 pequenas direto. ω depende de c_p com p perto de n, que são os caros. [juizo] A pergunta que fica aberta é se
 os pesos c_p têm padrão próprio (sinal, recorrência, cota) que dispense somar todos os F.
+
+## 3c. Primos por vértice: a repetição some pelo mmc, e o peso do mmc é circular
+
+Ideia do Guilherme: cada vértice é um primo, cada clique é o produto dos primos dos seus vértices; tirar a
+aresta uv remove as cliques divisíveis por p_u·p_v. O problema: somando o impacto de cada aresta medido em
+K_n, a mesma clique sai várias vezes.
+
+`node remocao-primos-mmc.js` (300 grafos aleatórios, n = 4..8):
+
+- **Repetição medida.** Pior caso da amostra: n = 8, m = 21, soma ingênua `1344` contra `239` removidas de
+  verdade (razão `5.62`).
+- **O mmc conserta a repetição.** As cliques divisíveis por todas as arestas de F são as divisíveis por
+  mmc(F) = produto dos primos de V(F). A inclusão-exclusão por mmc dá a quantidade removida certa em `300` de
+  `300`. É a fórmula do §3, escrita em divisores.
+- **Agrupar por mmc encolhe a soma.** Muitos F têm o mesmo mmc; mmc distintos ≤ 2^n. Na saída: n = 8, m = 21,
+  `termos 2097151` → `mmcDistintos 225`; n = 8, m = 16, `65535` → `225` (teto `256`).
+- **Mas o peso de cada mmc é circular.** O peso w(U) = Σ_{F com V(F)=U} (−1)^|F| é, a menos de sinal, a
+  transformada de Möbius de "U é clique de G": w(U) = −Σ_{W⊆U} (−1)^{|U|−|W|} [W é clique]. Conferido em
+  `300` de `300`. Prova curta: Σ_{F ⊆ E(H[U])} (−1)^|F| = [H[U] sem aresta] = [U é clique]; agrupando os F
+  pelo V(F) ⊆ U e invertendo por Möbius sai a identidade. Para ter os pesos é preciso já saber quais
+  subconjuntos são cliques.
+
+[juizo] O agrupamento por mmc tira o custo 2^m e deixa no máximo 2^n termos, o mesmo teto da força bruta; não
+desce abaixo dele. Para descer seria preciso um jeito de obter w(U) sem olhar os subconjuntos de U.
 
 ## 4. Limites
 

@@ -1178,7 +1178,7 @@ AMOSTRA n=10 12 x 400000 grafos  | F chaves=3079574 ambiguas=0 vistas>=2=2087693
 O n=8 levou `tempo 453s` (12 processos). A primeira rodada de n=10 imprimia 1 byte a mais do delta (lia memória vizinha);
 foi corrigida e rodada de novo, e as linhas acima são da rodada corrigida.
 
-Contraexemplo de N (n=9), conferido por um script independente em JS (lê o grafo do código do exemplo e recalcula):
+Contraexemplo de N (n=9), conferido por um script independente em JS, `node experimentos/conferir-exemplo-k4-uw.js 9 267687494021760` e `... 9 272673502299251`:
 
 ```
 remove {2,8}, w=0 | x comuns aos 3 = [3,4,7] | arestas entre os x: [3-7,4-7] | c_uv=1.5.6.2.0.0.0.0 c_uw=1.5.7.2.0.0.0.0 c_vw=1.5.7.2.0.0.0.0

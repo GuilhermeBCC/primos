@@ -28,6 +28,7 @@ Em `experimentos/`, com Node `v26.7.0`:
 
 ```
 node remocao-ordem-k5.js
+node remocao-pascal.js
 ```
 
 Índices das arestas (saída do script): `0=(0,1) 1=(0,2) 2=(0,3) 3=(0,4) 4=(1,2) 5=(1,3) 6=(1,4) 7=(2,3)
@@ -83,9 +84,46 @@ Conferência: `formula bate em 1024` de 1024 conjuntos.
 Que cliques de G sejam independentes do complemento é a definição de complemento; a fórmula é a contagem
 clássica de conjuntos independentes por inclusão-exclusão [relato: de memória, NÃO LIDO].
 
+## 3b. Cliques por tamanho com linhas do triângulo de Pascal
+
+Ideia do Guilherme: trocar o total pela lista de cliques por tamanho, usando as linhas de Pascal. No §3, o
+termo 2^(n−p) é a **soma** da linha n−p de Pascal. Sem somar a linha, cada termo conta os conjuntos de
+tamanho k que contêm V(F): escolher os k−p vértices que faltam entre os n−p restantes. Agrupando os F pelo
+número p = |V(F)| de vértices que tocam:
+
+```
+c_p = Σ_{F ⊆ E(H), |V(F)| = p} (−1)^|F|
+a_k = Σ_p c_p · C(n−p, k−p)        (a_k = cliques de tamanho k em G = K_n − H)
+```
+
+Ou seja: a lista de cliques por tamanho é uma soma de **linhas de Pascal deslocadas** (linha n−p, deslocada
+p casas), com pesos c_p. São só n+1 pesos. ω é o maior k com a_k > 0.
+
+Conferência: `node remocao-pascal.js` → `Pascal = forca bruta em 1324` de 1324 casos (1024 de K5 + 300
+aleatórios com n = 4..9).
+
+Exemplo da saída, n = 5:
+
+| removidas | c = (c_0..c_5) | linhas usadas | cliques por tamanho 1..5 |
+|---|---|---|---|
+| (0,1)+(0,2) | [1,0,−2,1,0,0] | 1·[1,5,10,10,5,1] − 2·[1,3,3,1]≫2 + 1·[1,2,1]≫3 | [5,8,5,1,0] |
+| (0,1)+(2,3) | [1,0,−2,0,1,0] | 1·[1,5,10,10,5,1] − 2·[1,3,3,1]≫2 + 1·[1,1]≫4 | [5,8,4,0,0] |
+
+(≫p = deslocada p casas.) A diferença entre os dois grafos está toda em **um peso**: c_3 = 1 contra c_4 = 1.
+
+**Pesos baixos são locais em H.** c_0 = 1, c_1 = 0, c_2 = −m (cada aresta ausente sozinha), c_3 = cerejas −
+triângulos de H (cereja = duas ausentes com um vértice em comum). Conferido: `c2=-m e c3=cerejas-tri em 1324`.
+Cada c_p olha só subgrafos de H com p vértices.
+
+**O que isto não dá.** A matriz que leva c em a é triangular com diagonal C(n−p, 0) = 1, então é inversível:
+c carrega **exatamente** a mesma informação que a lista a. Calcular c inteiro rápido é o mesmo problema que
+calcular a lista inteira rápido. Os c_p com p pequeno saem em O(n^p), o mesmo custo de contar k-cliques
+pequenas direto. ω depende de c_p com p perto de n, que são os caros. [juizo] A pergunta que fica aberta é se
+os pesos c_p têm padrão próprio (sinal, recorrência, cota) que dispense somar todos os F.
+
 ## 4. Limites
 
-- Só n = 5. A fórmula vale para n qualquer pela prova do §3, mas custa 2^|E(H)| termos: não é atalho de
-  pior caso, só mostra que a informação está toda no conjunto removido.
-- ω e número de cliques maximais não foram reduzidos a fórmula aqui; a tabela do §2 só mostra que a
-  quantidade removida não os determina.
+- Só n = 5 na varredura completa; n = 4..9 por amostra aleatória. As fórmulas valem para n qualquer pelas
+  provas dos §3 e §3b, mas custam 2^|E(H)| termos: não são atalho de pior caso.
+- Número de cliques maximais não foi reduzido a fórmula aqui; a tabela do §2 só mostra que a quantidade
+  removida não o determina.

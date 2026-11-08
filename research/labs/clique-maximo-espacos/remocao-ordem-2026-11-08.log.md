@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-11-08 | arquiteto | ordem do dono em chat, 2026-11-08 | criacao | pergunta do Guilherme: a ordem de remocao de arestas em K5 determina o total de cliques? ordem nao importa (so o conjunto); quantidade removida nao basta; formula de inclusao-exclusao so com as removidas bate em 1024/1024; saida de experimentos/remocao-ordem-k5.js | e387a0a24b3f |
+| 2 | 2026-11-08 | arquiteto | ordem do dono em chat, 2026-11-08 | extensao | ideia do Guilherme: lista de cliques por tamanho com linhas de Pascal deslocadas; a_k = soma c_p C(n-p,k-p), n+1 pesos; c2=-m, c3=cerejas-triangulos de H; 1324/1324 contra forca bruta (experimentos/remocao-pascal.js); c e inversivel para a, entao nao e atalho | 5fc4c5183a1c |

@@ -30,6 +30,7 @@ Em `experimentos/`, com Node `v26.7.0`:
 node remocao-ordem-k5.js
 node remocao-pascal.js
 node remocao-primos-mmc.js
+node numero-por-aresta-k4.js
 ```
 
 Índices das arestas (saída do script): `0=(0,1) 1=(0,2) 2=(0,3) 3=(0,4) 4=(1,2) 5=(1,3) 6=(1,4) 7=(2,3)
@@ -145,6 +146,31 @@ K_n, a mesma clique sai várias vezes.
 
 [juizo] O agrupamento por mmc tira o custo 2^m e deixa no máximo 2^n termos, o mesmo teto da força bruta; não
 desce abaixo dele. Para descer seria preciso um jeito de obter w(U) sem olhar os subconjuntos de U.
+
+## 3d. Um número por aresta, combinado por multiplicação (K4)
+
+Ideia do Guilherme: cada aresta recebe um número calculado de antemão; combinar os números das arestas
+tiradas por uma multiplicação que respeite a posição das arestas; ler do resultado a quantidade final de
+cliques. `node numero-por-aresta-k4.js`, nos 64 conjuntos de arestas de K4 (15 grupos não vazios):
+
+| versão | número da aresta | combinação | leitura | acerto |
+|---|---|---|---|---|
+| A | um primo por aresta | produto | tabela pronta produto → total | 64 produtos distintos, 0 colisões |
+| B | produto dos primos das cliques que a aresta destrói (um primo por grupo) | mmc | 15 − fatores primos do mmc | 64 de 64 |
+| C | máscara de 15 bits das cliques que sobrevivem | AND | popcount | 64 de 64 |
+
+- **A** identifica o conjunto (fatoração única), mas não carrega padrão: a leitura é uma tabela de 2^m
+  entradas. Totais possíveis na saída: `4,5,6,7,8,9,11,15`.
+- **B** é a forma com primos que respeita a posição: a posição da aresta está nos primos das cliques que ela
+  destrói. O **mmc** (não o produto) tira a repetição: arestas 0 e 1, `produto 44627421905`,
+  `mmc 55854095`, `cliques destruidas pelo mmc 6`, `final 9`.
+- **C** é B escrito em bits: mmc de números sem quadrado = OU dos conjuntos de primos; trocando "destruídas"
+  por "sobrevivem" vira AND. Contando bits por tamanho de grupo sai a lista por tamanho do §3b.
+
+[juizo] B e C resolvem a pergunta exatamente e sem repetição, mas o número de cada aresta tem um bit (ou um
+primo) por grupo de vértices: 2^n − 1. É a força bruta guardada de antemão e combinada em paralelo por
+palavra (2^n/64 operações por aresta tirada); não desce do teto 2^n. Para descer, o número da aresta teria de
+ser menor que a tabela de grupos.
 
 ## 4. Limites
 

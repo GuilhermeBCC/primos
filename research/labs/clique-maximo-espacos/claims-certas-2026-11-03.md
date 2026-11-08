@@ -1182,10 +1182,16 @@ comum em t=10 com rótulos embaralhados ÷ nós da §30 = 29,4×.
 - [juizo] O custo da escada não sobe junto com t: 446214 ms em t=12 e 1315 ms em t=14. Ele depende de o teto
   fechar ou não, e isso varia de grafo para grafo.
 
+
+**Nota de 2026-11-08 sobre a M83.** O t=16 rodou de novo com 14400000 ms por lado
+(`LIMITE=14400000 node experimentos/corrida-grau.js 16`). A escada provou ω=32 em 6993833 ms (1,94 h, conta por
+`node -e`), só pelo teto (nível 0, guloso 32, teto 32). A busca comum parou no limite com >=2700000000 nós. Então o
+t=16 não é "lento para os dois": é lento só para a busca comum. O custo da escada aqui veio todo do teto, não do
+descascar. [hipotese] Nenhuma hibernação foi avisada nesta rodada.
+
 ## Próximo passo
 
-- Rodar t=16 de novo com o PC acordado e sem limite curto: é mesmo lento para os dois? E com outras sementes de
-  embaralhamento?
+- Medir onde o teto da escada gasta as 1,94 h no t=16 (qual degrau, quantos nós) e se dá para cortar esse custo.
 - Entender por que a escada leva 446214 ms em t=12 e 1315 ms em t=14: qual teto fecha e qual não.
 - Procurar grafos em que a busca comum é ruim em toda ordem, e rodar a corrida neles.
 - Conferir a M73: os 26 vivos são o clique plantado? E usar os vivos como dica para a busca comum.

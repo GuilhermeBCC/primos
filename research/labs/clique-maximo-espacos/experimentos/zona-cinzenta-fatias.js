@@ -24,12 +24,23 @@ const CHAVES = {
   'ausentes + cinza k3 + cinza k4': h => h.m + '/' + h[3].slice(1, 3).join('.') + '/' + h[4].slice(1, 6).join('.'),
   'fatias k3 + k4 inteiras': h => h[3].join('.') + '/' + h[4].join('.'),
   'fatias k3 + k4 + k5 inteiras': h => h[3].join('.') + '/' + h[4].join('.') + '/' + (h[5] ? h[5].join('.') : ''),
+  // 2026-11-08, pedido do Guilherme: juntar "onde as ausentes estao" (cobertura gulosa, emparelhamento guloso)
+  'fatia k3 + cobertura gulosa': h => h[3].join('.') + '/c' + h.cob,
+  'fatia k3 + emparelhamento guloso': h => h[3].join('.') + '/e' + h.emp,
+  'fatia k3 + cobertura + emparelhamento': h => h[3].join('.') + '/c' + h.cob + '/e' + h.emp,
+  'fatias k3 + k4 + cobertura + emparelhamento': h => h[3].join('.') + '/' + h[4].join('.') + '/c' + h.cob + '/e' + h.emp,
 };
+// cobertura gulosa: tira sempre o vertice com mais ausentes restantes (empate: menor indice). Da omega >= n - cob.
+function cobGulosa(H0) { const Hc = H0.slice(); let c = 0; for (;;) { let b = -1, d = 0; for (let v = 0; v < n; v++) { const x = pc(Hc[v]); if (x > d) { d = x; b = v; } }
+  if (b < 0) return c; c++; for (let v = 0; v < n; v++) Hc[v] &= ~(1 << b); Hc[b] = 0; } }
+// emparelhamento guloso maximal das ausentes (pares em ordem). Da omega <= n - emp.
+function empGuloso(H0) { let usados = 0, e = 0; for (const [u, v] of P) if ((H0[u] >> v & 1) && !(usados >> u & 1) && !(usados >> v & 1)) { usados |= 1 << u | 1 << v; e++; } return e; }
+let fecha = 0, cobExata = 0;
 const mapas = {}; for (const c in CHAVES) mapas[c] = new Map();
 const exemplos = {}; for (const c in CHAVES) exemplos[c] = new Map();
 const contagem = {}; for (const c in CHAVES) contagem[c] = new Map();
 // maior tamanho de grupo que cada chave enxerga: acima dele, acertar omega e previsao por contagem
-const VE = { 'cinza k3': 3, 'ausentes + cinza k3': 3, 'fatia k3 inteira': 3, 'ausentes + cinza k3 + cinza k4': 4, 'fatias k3 + k4 inteiras': 4, 'fatias k3 + k4 + k5 inteiras': 5 };
+const VE = { 'fatia k3 + cobertura gulosa': 3, 'fatia k3 + emparelhamento guloso': 3, 'fatia k3 + cobertura + emparelhamento': 3, 'fatias k3 + k4 + cobertura + emparelhamento': 4, 'cinza k3': 3, 'ausentes + cinza k3': 3, 'fatia k3 inteira': 3, 'ausentes + cinza k3 + cinza k4': 4, 'fatias k3 + k4 inteiras': 4, 'fatias k3 + k4 + k5 inteiras': 5 };
 let falhaRel = 0;
 const nomeAus = g => P.filter((_, i) => Math.floor(g / 2 ** i) % 2).map(([u, v]) => L[u] + L[v]).join(',');
 const Q = +(process.argv[3] || 0); // Q > 0: amostra Q grafos aleatorios (densidade sorteada por grafo) em vez de todos
@@ -42,6 +53,9 @@ for (let it = 0; it < total; it++) {
   let w = 1; a[0] = 0;
   for (let S = 1; S < NG; S++) { const v = 31 - Math.clz32(S & -S), R = S & (S - 1); a[S] = a[R] + pc(H[v] & R);
     const k = tam[S]; if (a[S] === 0 && k > w) w = k; if (k >= 3 && k <= 5) h[k][a[S]]++; }
+  h.cob = cobGulosa(H); h.emp = empGuloso(H);
+  if (h.cob === h.emp) fecha++; if (n - h.cob === w) cobExata++;
+  if (n - h.cob > w || n - h.emp < w) throw new Error('teto/piso errado');
   // relacao da fatia k=3
   let sd = 0, tri = 0; for (let v = 0; v < n; v++) sd += C2(pc(H[v]));
   for (let x = 0; x < n; x++) for (let y = x + 1; y < n; y++) if (H[x] >> y & 1) tri += pc(H[x] & H[y] & ~((2 << y) - 1));
@@ -51,6 +65,7 @@ for (let it = 0; it < total; it++) {
     const ct = contagem[c]; if (!ct.has(k)) ct.set(k, new Map()); ct.get(k).set(w, (ct.get(k).get(w) || 0) + 1); }
 }
 console.log(`n=${n} grafos=${total}${Q ? " (amostra)" : " (todos)"}`);
+console.log(`SANDUICHE cobertura gulosa = emparelhamento guloso (omega exato = n - cob): ${fecha}/${total} | cobertura gulosa acerta omega: ${cobExata}/${total}`);
 console.log(`RELACAO k3 = (m, soma C(d,2), triangulos das ausentes): falhas=${falhaRel}`);
 for (const c in CHAVES) { const amb = [...mapas[c]].filter(([, s]) => s.size > 1);
   const tipos = {}; for (const [, s] of amb) { const t = [...s].sort().join(" ou "); tipos[t] = (tipos[t] || 0) + 1; }

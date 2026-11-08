@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-11-08 | arquiteto | ordem do dono em chat, 2026-11-08 | criacao | pergunta do Guilherme: o que falta para ganhar? leitura do lab (X3, X7, X15) e rota meio a meio: numero por vertice de n/2 bits, AND, tabela 2^(n/2); 59/59 contra forca bruta; omega=n/2 em K_n-emparelhamento ate n=40; saida de experimentos/meio-a-meio-contagem.js | cc46b2ff83d1 |
+| 2 | 2026-11-08 | arquiteto | ordem do dono em chat, 2026-11-08 | extensao | escolha do Guilherme: testar a particao; guloso + crescer A enquanto o custo cai; 160/160 contra forca bruta; ganha 201.93x em G(44,0.5), perde 0.44x em K_n; pior caso continua 2^(n/2); saida de experimentos/meio-a-meio-particao.js | e78153d0e4b1 |

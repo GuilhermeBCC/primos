@@ -79,3 +79,34 @@ deu ω = 2 em K_n − emparelhamento para n ≥ 32; foi corrigido para matriz an
 3. **Tabela só até ω:** podar g[T] quando |T| + |C| não passa do recorde (liga com a camada ω + 1 da X19).
 4. **Ligar com o modo C da camada de bits** ([[research/labs/clique-maximo-espacos/camada-de-bits-2026-11-02.md]]),
    que lê 3 luzes por conjunto em qualquer camada: a tabela de B é exatamente uma camada desse tipo.
+
+## Escolher a partição (ideia 2, testada em 2026-11-08)
+
+Escolha do Guilherme. Custo = 2^|B| (tabela) + cliques(G[A]) (lado A). Se A tiver poucas cliques, A pode
+crescer e B encolher. Regra única para todo grafo (não depende da família, X22): ordem gulosa (próximo vértice
+de A = o que tem menos vizinhos já em A); começa em |A| = n/2 e cresce A enquanto o custo total cai. O custo
+da escolha entra na conta.
+
+`node experimentos/meio-a-meio-particao.js`:
+
+- `lista por tamanho = forca bruta em 160 de 160` (n = 3..18, 5 famílias, metades e guloso); para n = 24..44
+  a coluna `listas iguais` deu `true` nas 20 linhas (guloso contra metades).
+
+| n | grafo | metades (total) | guloso: \|A\| \|B\| | guloso (total, com escolha) | metades / guloso |
+|--:|---|--:|---|--:|--:|
+| 44 | G(n,0.5) | 4194824 | 30 14 | 20774 | 201.93 |
+| 44 | G(n,0.9) | 4243687 | 29 15 | 458750 | 9.25 |
+| 44 | K_n − emp | 4371450 | 24 20 | 3699617 | 1.18 |
+| 44 | K_n − triângulos | 4227071 | 27 17 | 1459165 | 2.90 |
+| 44 | K_n | 8388607 | 22 22 | 18875357 | 0.44 |
+
+Em G(n,0.5) a razão cresce com n: `3.80`, `22.94`, `145.43`, `201.93` para n = 24, 32, 40, 44 (e |A| bate no
+teto de 30 bits do script a partir de n = 40, então o ganho ali está subestimado).
+
+Leitura:
+
+- **Ganha quando A pode ter poucas cliques:** grafo esparso ou médio. A tabela encolhe para 2^14 em G(44, 0.5).
+- **Não muda o pior caso.** Em K_n toda parte de A é clique: cliques(A) = 2^|A|, e o melhor é |A| = n/2 de
+  novo. A escolha ainda custa um passe extra (razão `0.44`). [juizo] O pior caso continua 2^(n/2) para todo
+  grafo em que todo A grande tem muitas cliques; ganhar ali precisa de outra ideia, não de outra partição.
+- Cuidado com X13 (vitória em grafo fácil): os ganhos grandes são justamente nos grafos esparsos.

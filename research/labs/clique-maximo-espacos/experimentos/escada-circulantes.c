@@ -15,6 +15,7 @@
 //   W0: w-w' pelas 6 listas do K4 (chave fraca)   W1: + K5 em volta (quadras ordenadas)                  W2: + K6 em volta
 // Em profundidade d a chave carrega, por construcao, quantos cliques de tamanho base+1..base+d existem em volta,
 // que sao as primeiras entradas do delta; o teste so mede se o RESTO do delta sai das listas.
+//   K5b: w-w' com o K5 {u,v,w,x,y} como base, listas nos papeis (pedido de 2026-11-09).
 // Uso: escada nmin nmax maxS semente   (por n: todos os S se 2^(n/2) <= maxS, senao maxS sorteados)
 //      escada mostrar n Smask u v w [x]   (imprime o caso; S como mascara de saltos 1..n/2)
 #include <stdio.h>
@@ -66,7 +67,7 @@ static u64 codEx(int N, u64 S, int v, int w, int x) { return ((u64)N) | (S << 6)
 static void delta(u64 X, uint16_t *val) { uint32_t out[KL + 2] = {0}; passos = 0; ok = 1; porTam(X, 0, out);
   for (int k = 0; k < KL; k++) val[k] = (uint16_t)(out[k] > 65535 ? 65535 : out[k]); }
 
-static Tab TU[3], TW[3];
+static Tab TU[3], TW[3], TK;
 static void caso(int N, u64 S) {
   int u = 0;
   for (int v = 1; v < n; v++) if (nb[0] >> v & 1) {
@@ -114,6 +115,20 @@ static void caso(int N, u64 S) {
       unsigned char k1[64 * 4 * LB]; for (int j = 0; j < ny; j++) memcpy(k1 + j * 4 * LB, qd[j], 4 * LB); ordena(k1, ny, 4 * LB);
       unsigned char *key1 = malloc(p + ny * 4 * LB + 8); memcpy(key1, key, p); memcpy(key1 + p, k1, ny * 4 * LB); int p1 = p + ny * 4 * LB;
       tadd(&TW[1], key1, p1, val, sizeof val, codEx(N, S, v, w, x));
+      /* K5b (pedido do Guilherme, 2026-11-09: "K5 como base"): cada K5 {u,v,w,x,y} inteiro, com as listas nos PAPEIS
+         (a,b = pontas removidas; c,d = o par olhado; y = quinto vertice). Chave = c_uv, c_wx, (c_ac, c_bc, c_ad, c_bd),
+         multiconjunto das quadras (c_ay, c_by, c_cy, c_dy); minimo sobre as 4 trocas a<->b, c<->d feitas JUNTAS em
+         tudo. W1 ordenava cada quadra sozinha e perdia quem era o lado de u. */
+      { int len = 6 * LB + ny * 4 * LB; unsigned char *best = malloc(len + 8), *buf = malloc(len + 8), *qq = malloc(ny * 4 * LB + 8); int tem = 0;
+        int yl[64], m = 0; for (int y = 0; y < n; y++) if (Y >> y & 1) yl[m++] = y;
+        for (int su = 0; su < 2; su++) for (int sw = 0; sw < 2; sw++) {
+          int a = su ? v : u, b = su ? u : v, c = sw ? x : w, d = sw ? w : x; int q = 0;
+          memcpy(buf + q, Lp(u, v), LB); q += LB; memcpy(buf + q, Lp(w, x), LB); q += LB;
+          memcpy(buf + q, Lp(a, c), LB); q += LB; memcpy(buf + q, Lp(b, c), LB); q += LB; memcpy(buf + q, Lp(a, d), LB); q += LB; memcpy(buf + q, Lp(b, d), LB); q += LB;
+          for (int j = 0; j < m; j++) { unsigned char *z = qq + j * 4 * LB; memcpy(z, Lp(a, yl[j]), LB); memcpy(z + LB, Lp(b, yl[j]), LB); memcpy(z + 2 * LB, Lp(c, yl[j]), LB); memcpy(z + 3 * LB, Lp(d, yl[j]), LB); }
+          ordena(qq, m, 4 * LB); memcpy(buf + q, qq, m * 4 * LB);
+          if (!tem || memcmp(buf, best, len) < 0) { memcpy(best, buf, len); tem = 1; } }
+        tadd(&TK, best, len, val, sizeof val, codEx(N, S, v, w, x)); free(best); free(buf); free(qq); }
       int ne = 0; unsigned char (*q2)[9 * LB] = malloc(sizeof(unsigned char[9 * LB]) * (ny * (ny - 1) / 2 + 1));
       for (int i = 0; i < ny; i++) for (int j = i + 1; j < ny; j++) if (nb[ys[i]] >> ys[j] & 1) {
         memcpy(q2[ne], Lp(ys[i], ys[j]), LB);
@@ -142,16 +157,16 @@ int main(int argc, char **argv) {
     return 0; }
   if (argc < 5) { fprintf(stderr, "uso: escada nmin nmax maxS semente | mostrar n S u v w [x]\n"); return 2; }
   int nmin = atoi(argv[1]), nmax = atoi(argv[2]); long long maxS = atoll(argv[3]); u64 rs = strtoull(argv[4], 0, 10) * 2654435761ULL + 1;
-  for (int t = 0; t < 3; t++) { tinit(&TU[t], 1 << 23); tinit(&TW[t], 1 << 23); }
+  for (int t = 0; t < 3; t++) { tinit(&TU[t], 1 << 23); tinit(&TW[t], 1 << 23); } tinit(&TK, 1 << 23);
   for (int N = nmin; N <= nmax; N++) {
     int h = N / 2; long long tot = 1LL << h, feitos = 0, pulados = 0;
     for (long long r = 0; r < (tot <= maxS ? tot : maxS); r++) {
       u64 S; if (tot <= maxS) S = (u64)r; else { rs ^= rs << 13; rs ^= rs >> 7; rs ^= rs << 17; S = rs & ((1ULL << h) - 1); }
       if (!S) continue; monta(N, S); if (!listas()) { pulados++; continue; } caso(N, S); feitos++; }
-    printf("n=%d grafos=%lld pulados(cliques demais)=%lld | U0 amb=%lld U1 amb=%lld U2 amb=%lld | W0 amb=%lld W1 amb=%lld W2 amb=%lld\n",
-      N, feitos, pulados, TU[0].amb, TU[1].amb, TU[2].amb, TW[0].amb, TW[1].amb, TW[2].amb); fflush(stdout); }
-  const char *nm[6] = { "U0", "U1", "U2", "W0", "W1", "W2" }; Tab *TT[6] = { &TU[0], &TU[1], &TU[2], &TW[0], &TW[1], &TW[2] };
-  for (int t = 0; t < 6; t++) { long long v2 = 0, og = 0; Ent *pe = NULL;
+    printf("n=%d grafos=%lld pulados(cliques demais)=%lld | U0 amb=%lld U1 amb=%lld U2 amb=%lld | W0 amb=%lld W1 amb=%lld W2 amb=%lld | K5b amb=%lld\n",
+      N, feitos, pulados, TU[0].amb, TU[1].amb, TU[2].amb, TW[0].amb, TW[1].amb, TW[2].amb, TK.amb); fflush(stdout); }
+  const char *nm[7] = { "U0", "U1", "U2", "W0", "W1", "W2", "K5b" }; Tab *TT[7] = { &TU[0], &TU[1], &TU[2], &TW[0], &TW[1], &TW[2], &TK };
+  for (int t = 0; t < 7; t++) { long long v2 = 0, og = 0; Ent *pe = NULL;
     for (size_t i = 0; i < TT[t]->cap; i++) { Ent *e = &TT[t]->t[i]; if (!e->used) continue; if (e->hits >= 2) v2++; if (e->outro) og++; if (e->nv > 1 && !pe) pe = e; }
     printf("%s chaves=%zu ambiguas=%lld vistas>=2=%lld em_2_grafos=%lld\n", nm[t], TT[t]->cnt, TT[t]->amb, v2, og);
     if (pe) { printf("  ex1: "); imprimeEx(pe->e0, t >= 3); printf("  ex2: "); imprimeEx(pe->e1, t >= 3); } }

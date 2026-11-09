@@ -47,6 +47,10 @@ Formulado pelo diretor (agente-1) em 2026-08-14. Encerra por `refutada` — e es
      dado se recomputa, tentativa fracassada se repete. -->
 
 - Tratar `Local(e)` (raio 1) como invariante completo além de `M = 8`: **quebra medida** em `M = 9` — 1.337 colisões em 274.668 grafos (0,48%), causadas por simetrias de longo alcance (grafos theta, caminhos longos) que excedem o raio do descritor. Aumentar `M` sem aumentar `T` não corrige a classe do defeito.
+- Tratar `FWL(M=8,T=3)` de `research/tarefas/T-144/outbox/codigo/fractal_wl_m8.py` (C-089) como teste de isomorfismo (2026-11-08, em chat, pedido do Guilherme; fora do rito de três atores). Fonte: `py -3.11 -I research/labs/ramsey-isomorfismo-5v/experimentos/testar-fwl.py research/tarefas/T-144/outbox/codigo`, semente 20261108 [relato: fixada em `random.Random(...)` dentro de `testar-fwl.py`]. Dois defeitos medidos:
+  1. **Não é invariante** — a egonet de 8 vértices desempata vizinhos de mesmo grau pelo índice do vértice, então renomear os vértices muda a assinatura. Contagem de grafos aleatórios `G(n,1/2)` (200 por `n`) cuja assinatura mudou com UMA renomeação aleatória: `n=8: 0`, `n=9: 98`, `n=10: 141`, `n=12: 179`, `n=16: 185`, `n=20: 199`. Shrikhande: mudou em 100 de 100 renomeações. Logo a separação Rook `L_2(4)` × Shrikhande do legado é artefato da rotulagem, não do método.
+  2. **Não é completo** — pares CFI (Cai–Fürer–Immerman) sobre `K_{3,3}`, prisma (60 vértices) e Petersen (100 vértices): o par recebe a MESMA assinatura, e ela não mudou em 50 renomeações de cada lado (1 assinatura por grafo, 1 em comum). A não-isomorfia dos pares é o teorema CFI, não reconferida aqui por algoritmo exato (sem `networkx` no ambiente).
+  Polinomial ele é: tempo medido `n=200: 0,067 s`, `n=400: 0,405 s` (×6 ao dobrar `n`, entre `n²` e `n³` com matriz de adjacência; não `O(N·d)`). Mas um teste polinomial que erra nos dois sentidos não resolve isomorfismo. O critério de encerramento `refutada` deste lab pede par em `N >= 10` com mesma `FWL(M=8,T=3)`: CFI(`K_{3,3}`) é um, com `N = 60`.
 
 ## Dados a conferir
 

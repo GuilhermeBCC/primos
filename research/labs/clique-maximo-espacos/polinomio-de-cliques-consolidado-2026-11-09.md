@@ -745,15 +745,18 @@ Pedido do Guilherme ("mesma coisa em ω = 4"). Fontes:
 - `node experimentos/omega4-direcao.js <pasta> 9`.
 
 **Proposição G (provada; vale para todo ω).** Seja G com ω(G) = k e c_j = número de cliques com j vértices
-(c_1 = n). P_G só tem raízes reais ⟺ existem pesos w_1, …, w_k ≥ 0 com soma 1 tais que c_j = n^j · e_j(w) para todo
+(c_1 = n). P_G só tem raízes reais ⟺ existem pesos w_1, …, w_k > 0 com soma 1 tais que c_j = n^j · e_j(w) para todo
 j. Aqui e_j é a função simétrica elementar.
+
+Peso zero é impossível: daria c_k = n^k·e_k(w) = 0, contra ω = k. Convenção de densidade: t(K_j, G) = j!·c_j/n^j
+(homomorfismos; sem laços, hom(K_j, G) = j!·c_j).
 
 Em palavras: P_G é real ⟺ G tem as mesmas densidades de cliques (K2, …, Kk) que um grafo k-partido completo
 "inflado", com partes de tamanhos proporcionais w_1, …, w_k.
 
 *Prova.*
-- (⇒) Os coeficientes são positivos, então toda raiz real é negativa. Logo P = Π(1 + r_i x), com r_i > 0. O grau é k
-  porque c_k > 0. Então Σ r_i = c_1 = n. Ponha w_i = r_i/n.
+- (⇒) Os coeficientes são positivos, então toda raiz real é negativa. Logo P = Π(1 + r_i x), com r_i > 0, raízes contadas com
+  multiplicidade (r_i podem repetir). O grau é k porque c_k > 0. Então Σ r_i = c_1 = n. Ponha w_i = r_i/n.
 - (⇐) P = Π(1 + n w_i x).
 - O k-partido completo com partes w_1, …, w_k (como grafon) tem densidade de K_j igual a j!·e_j(w). ∎
 
@@ -762,7 +765,9 @@ clique densities equal complete multipartite graph; …". Isso não é afirmaç�
 
 **Leitura do §6k por esta régua.** Para ω = 3, os pares (a, b) = (e_2, e_3) de 3 pesos formam uma região com duas
 bordas: a das duas partes iguais grandes (T₋) e a das duas partes iguais pequenas (T₊). O Teorema 1 diz que grafo
-nenhum cruza a borda de baixo, porque ela é o extremo de Razborov. Raiz não real em ω = 3, então, só aparece quando o
+nenhum cruza a borda de baixo, porque ela é o extremo de Razborov. Precisão: a borda de baixo é T₋ só para
+a ∈ [1/4, 1/3]; para a < 1/4, T₋ < 0 e a borda do conjunto de pesos é b = 0 (um peso zero), que nenhum grafo com
+ω = 3 atinge. Raiz não real em ω = 3, então, só aparece quando o
 grafo passa da borda de cima.
 
 **Medido em ω = 4** (fonte: `omega4-raizes.js`):
@@ -782,25 +787,39 @@ grafo passa da borda de cima.
    - Juntas, zero.
 3. **Newton não ajuda.** As desigualdades de Newton são necessárias para raízes reais. Mesmo assim, em n = 10, 1606367
    grafos não reais cumprem todas as três.
-4. **Não há uma direção só.** Em ω = 3, toda falha era "triângulos demais". Em ω = 4, n = 9, com n, m e t fixos e só q
-   variando (fonte: `omega4-direcao.js`):
-   - 31597 grafos ficam reais com menos K4;
-   - 2147 ficam reais com mais K4;
-   - 20251 não ficam reais com nenhum q.
+4. **Não há uma direção só.** Em ω = 3, toda falha era "triângulos demais". Em ω = 4, n = 9, a fonte é
+   `omega4-direcao.js`. O teste é algébrico: ele diz se existe um coeficiente inteiro que torna P real, não se existe
+   um grafo com aquele coeficiente.
+   - **Variando só q, com (n, m, t) fixos.**
+     - Em 31597 grafos, algum q' < q dá P real.
+     - Em 2147, só algum q' > q dá P real.
+     - Em 20251, nenhum q' dá. Parte desses pode já ter o cúbico (n, m, t) não real; isso não foi separado.
+   - **Variando só t, com (n, m, q) fixos.**
+     - "t menor serve": 2882.
+     - "só t maior serve": 41892.
+     - Nenhum t serve: 9221.
+     - A maioria vai no sentido oposto ao de ω = 3.
 
-   Então não existe um "Teorema 1 para ω = 4" na forma "só falha por excesso de K4".
+   Então, na forma estreita ("variando só q, só falha por excesso de K4"), não existe um Teorema 1 para ω = 4. Não
+   se conferiu se o conjunto de q' que dá P real é um intervalo.
 5. **Cordais.**
    - Cordal 2-conexo sem K5 teve zero não reais até n = 10. Isso confere com o enunciado de arXiv 2112.09744 como o
      resumo de busca o descreve [LIDO — resumo de busca; corpo não lido].
    - Cordal sem a exigência de 2-conexo falha muito: 31304 não reais de 55933 em n = 10.
 
 **Conjectura C4 (aberta, rascunho).** Se ω(G) = 4, m² ≥ 4nt e t² ≥ 4mq, então P_G só tem raízes reais.
-- É o Corolário 2 do §6k com mais um degrau. É também o Kurtz sem a condição n² > 4m.
+- É o Corolário 2 do §6k com mais um degrau. **Não** é um Kurtz algébrico. Para reais positivos, as duas
+  desigualdades sozinhas não bastam. Numa grade com m/n² ≤ 3/8 (Turán sem K5), 620 de 2592 pontos não têm nenhuma
+  raiz real. Exemplo: m/n² = 0,26, t/n³ = 0,0005, q/n⁴ = 2,4·10⁻⁷ [relato: grade do subagente revisor, scripts fora do
+  repositório]. Com m/n² ≤ 1/4, foram 0 de 705 [idem]. Então a C4 só pode valer por causa de uma cota de grafo na
+  região m > n²/4, como Razborov no §6k.
 - Evidência: zero exceções em 905942 grafos de n = 10 (e em todos os n ≤ 10).
 - A prova do §6k não se estende direto. Ela usava que Δ é quadrática em t e que a borda de baixo é Razborov. Em
   ω = 4 o espaço tem 3 dimensões, e a borda não é uma curva só.
-- Ferramenta candidata: o teorema de densidade de cliques de Reiher, que dá o mínimo de K_r para cada densidade de
-  arestas, com extremo multipartido completo [LIDO — resumo de busca].
+- Vizinho mais próximo: o teorema de densidade de cliques de Reiher, que dá o mínimo de K_r para cada densidade de
+  arestas. O extremo é o multipartido completo com partes iguais mais uma menor [LIDO — resumo de busca]. Só que ele
+  dá a cota em função de m. A C4 precisa de uma relação entre (m, t, q), e essa é uma lacuna aberta, não uma
+  ferramenta pronta.
 
 ## 7. O que está aberto (lista para a próxima rodada)
 

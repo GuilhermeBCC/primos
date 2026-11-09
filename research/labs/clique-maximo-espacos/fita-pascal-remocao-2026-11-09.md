@@ -208,3 +208,41 @@ invariante bonito, não um atalho.
 quadrados latinos de ordem 5. Não é prova, e famílias feitas para enganar testes locais (pares CFI, ver
 `research/labs/ramsey-isomorfismo-5v/lab.md`) ainda não foram testadas porque têm n ≥ 60. Literatura não lida:
 registrada como [[research/oportunidades/OP-971-vao-de-literatura-o-polinomio-enraizado-i8-soma-por-vertice-.md]].
+
+## 7. Literatura (acréscimo de 2026-11-09)
+
+**Pedido do Guilherme:** buscar se I8 já é conhecido. Quatro buscas web e uma leitura. Profundidade marcada por
+afirmação (`AGENTS.md` §2.11).
+
+**Makowsky & Rakita, "On Weakly Distinguishing Graph Polynomials", DMTCS 21:1 (2019), arXiv:1810.13300**
+`[LIDO — pp. 1–6 de 7+: Introdução, Def. 2–3, Teoremas 1–3, §5.1, início de §5.2]`.
+- Definem: P é **fracamente distinguidor** se quase todo grafo tem um "par" (outro grafo, não isomorfo, com o mesmo
+  P). P é **quase completo** se quase todo grafo é único para P.
+- Teorema 2: os polinômios de clique e de independência são fracamente distinguidores. É o nosso I1 e o I2 na
+  versão assintótica: a tabela do §6 mostra I1 empatando em quase tudo já em n = 9 (1638 valores para 274668 classes).
+- A prova é contagem: o polinômio de clique tem grau ≈ 2 log n, então há poucos polinômios possíveis e muitos
+  grafos. Teorema 3 generaliza para P_Q(G;X) = Σ_{A: G[A]∈Q} X^|A| quando Q tem cliques ou conjuntos independentes
+  grandes.
+- Página 2: "the status of P-uniqueness remains open" para Tutte, cromático, emparelhamento e característico.
+
+**Por que a contagem deles não alcança I7 nem I8 (dedução, não está no artigo).** I7 tem até (n+1)·(C(n,2)+1)
+coeficientes, cada um ≤ 2^n: no máximo (2^n+1)^((n+1)(C(n,2)+1)) = 2^(O(n⁴)) polinômios possíveis, mais que as ≈ 2^(n²/2)/n! classes. A
+contagem não força empate. Para I7 o empate existe de fato (medido em n = 7, §6); para I8 nenhum empate foi
+achado, e o argumento de contagem não diz nada.
+
+**Reconstrução (só resumo de busca, NÃO LIDO).** A busca devolveu: Cvetković (1973), a pergunta se o polinômio
+característico sai do baralho de polinômios, ainda aberta; Sciriha & Stanić, grafos não isomorfos com o mesmo
+baralho de polinômios característicos; Gonçalves & Thatte, arXiv:2312.17022 (2023), contagens **enraizadas** no
+vértice tirado não saem do baralho em geral `[LIDO — abstract, via página do arXiv]`. Isto toca o I8 de lado: I8
+é um baralho de polinômios bivariados (§6), não o polinômio característico.
+
+**Achado vizinho (só resumo de busca, NÃO LIDO).** Tittmann, Averbouch & Makowsky (arXiv:0812.4147) contam
+subgrafos induzidos por número de componentes; a busca diz que há um único par de árvores com 10 vértices com o
+mesmo polinômio. É a mesma ideia do I7 com outra estatística no lugar das arestas.
+
+**Resultado.** Não achei nenhuma fonte que estude exatamente I7 (vértices × arestas de cada conjunto) nem I8
+(a versão por vértice), nem como invariante completo nem com contraexemplo. Ausência medida por **quatro buscas
+web**, não por leitura de corpo: vale "as buscas não acharam", não "não existe". O que fica:
+1. I1 e I2 fracos: confirmado na literatura `[LIDO]`.
+2. I7 não completo: medido aqui (n = 7).
+3. I8 completo? **Aberto.** Até n = 10 sim; nenhuma fonte encontrada diz sim ou não.

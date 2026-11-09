@@ -37,3 +37,11 @@ Morre se a literatura já tiver o resultado (completo ou contraexemplo) — aí 
 ## Decisão
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+## Resultado da busca (2026-11-09, arquiteto)
+
+Feita no mesmo dia, registrada em `research/labs/clique-maximo-espacos/fita-pascal-remocao-2026-11-09.md` §7.
+Makowsky & Rakita (DMTCS 2019) `[LIDO — pp. 1–6]` provam que os polinômios de clique e de independência são
+fracamente distinguidores, por contagem; a contagem não alcança I7/I8. Quatro buscas web não acharam fonte sobre
+I7 ou I8. O vão continua aberto no ponto que importa: completude de I8. Próximo passo, se aceita: ler o corpo de
+Gonçalves & Thatte (arXiv:2312.17022) e de Sciriha & Stanić (baralho de polinômios).

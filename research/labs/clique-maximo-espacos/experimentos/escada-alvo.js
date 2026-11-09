@@ -5,6 +5,8 @@
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-11-09
 // atualizado_em: 2026-11-09
+// Acréscimo (2026-11-09, §36): NUCLEO=1 roda a busca comum nos vivos do nível 1 (pula o nível 2); NUCLEO=2 roda nos
+// vivos do nível 2. Todo K_{k+1} fica nos vivos, então ω = max(k, ω(vivos)).
 // Acréscimo (2026-11-09, §35): se o descascar de K_{k+1} deixa exatamente k+1 vivos e eles formam clique, ω = k+1;
 // no P120 conta quantos vivos estão no clique plantado.
 // Acréscimo (2026-11-09, §34): grafos G70, G100, G100b, G120, P120 pelo argumento; BB=1 roda também a busca comum.
@@ -230,18 +232,24 @@ function descascar(A, m, nivel) { const n = A.length, vivo = new Set([...Array(n
       const W = [...vivo].filter(u => u !== a && u !== b && E.has(k(u, a)) && E.has(k(u, b)));
       if (W.length < m - 2 || tPartido3(A, W, m - 3) < m - 2) { E.delete(e); mudou = true; } } }
   return { vivos: vivo.size, vivo: [...vivo] }; }
-const BB = process.env.BB === "1";
+const BB = process.env.BB === "1", NUCLEO = +(process.env.NUCLEO || 0);
 // refaz o sorteio de plantado() com a mesma semente para saber quais vértices formam o clique plantado
 function cPlantado(n, p, s0, seed) { const r = rng(seed); sorteado(n, p, r); const perm = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [perm[i], perm[j]] = [perm[j], perm[i]]; } return perm.slice(0, s0); }
 const outros = { G70: ["G(70,0.7)", () => sorteado(70, 0.7, rng(13))], G100: ["G(100,0.85)", () => sorteado(100, 0.85, rng(13))],
-  G100b: ["G(100,0.75)", () => sorteado(100, 0.75, rng(13))], G120: ["G(120,0.8)", () => sorteado(120, 0.8, rng(13))],
+  G100b: ["G(100,0.75)", () => sorteado(100, 0.75, rng(13))], G80: ["G(80,0.75)", () => sorteado(80, 0.75, rng(13))], G120: ["G(120,0.8)", () => sorteado(120, 0.8, rng(13))],
   P120: ["plantado n=120 p=0.8 s=26", () => plantado(120, 0.8, 26, rng(29))] };
 const sel = (process.argv[2] || "10,11,12,13,14,15,16").split(",");
 console.log(`ALVO | modo=${COM ? "alvo" : "sem"} | grafo | n | guloso k | teto | ms teto | nivel | vivos | ms total | escadas | degraus | veredito${BB ? " | busca comum: ω, nos, ms" : ""}`);
 for (const x of sel) { const [nome, f] = outros[x] || [`juncao de ${x} Grotzsch sem 20 arestas`, () => embaralha(perturba(juncao(grotzsch(), +x), 20, 11, rng(11)), rng(5))];
   const A = f(), V = [...Array(A.length).keys()];
   nEsc = 0; nDeg = 0; const t0 = performance.now(), kk = cliqueGuloso(A), tg = tPartido3(A, V, kk), t1 = performance.now(); let nivel = 0, vivos = "-", w = null;
-  if (tg <= kk) w = kk; else { let d = descascar(A, kk + 1, 1); nivel = 1; if (d.vivos > 0) { d = descascar(A, kk + 1, 2); nivel = 2; } vivos = d.vivos; if (d.vivos === 0) w = kk; else if (d.vivos === kk + 1 && d.vivo.every(a => d.vivo.every(b => a === b || A[a][b]))) { w = kk + 1; vivos += " (formam K_" + (kk + 1) + ")"; } if (x === "P120") { const C = cPlantado(120, 0.8, 26, 29), emC = new Set(C); vivos += ", " + d.vivo.filter(v => emC.has(v)).length + " de " + d.vivo.length + " no clique plantado"; } }
+  let nucleo = "";
+  const busca = d => { nosBB = 0; const n0 = performance.now(), wn = omegaContado(A, d.vivo); w = Math.max(kk, wn); nucleo = ` | nucleo: ${d.vivos} vivos, ω ${wn}, ${nosBB} nos, ${(performance.now() - n0).toFixed(0)} ms`; };
+  if (tg <= kk) w = kk; else { let d = descascar(A, kk + 1, 1); nivel = 1;
+    if (NUCLEO === 1 && d.vivos > 0) busca(d);
+    else { if (d.vivos > 0) { d = descascar(A, kk + 1, 2); nivel = 2; }
+      vivos = d.vivos; if (d.vivos === 0) w = kk; else if (d.vivos === kk + 1 && d.vivo.every(a => d.vivo.every(b => a === b || A[a][b]))) { w = kk + 1; vivos += " (formam K_" + (kk + 1) + ")"; } else if (NUCLEO === 2) busca(d);
+      if (x === "P120") { const C = cPlantado(120, 0.8, 26, 29), emC = new Set(C); vivos += ", " + d.vivo.filter(v => emC.has(v)).length + " de " + d.vivo.length + " no clique plantado"; } } }
   const ms = performance.now() - t0; let bb = "";
   if (BB) { nosBB = 0; const b0 = performance.now(), wb = omegaContado(A, V); bb = ` | ${wb}, ${nosBB}, ${(performance.now() - b0).toFixed(0)}`; }
-  console.log(`ALVO | modo=${COM ? "alvo" : "sem"} | ${nome} | ${A.length} | ${kk} | ${tg} | ${(t1 - t0).toFixed(0)} | ${nivel} | ${vivos} | ${ms.toFixed(0)} | ${nEsc} | ${nDeg} | ${w === null ? "nao provou" : "prova ω = " + w}${bb}`); }
+  console.log(`ALVO | modo=${COM ? "alvo" : "sem"} | ${nome} | ${A.length} | ${kk} | ${tg} | ${(t1 - t0).toFixed(0)} | ${nivel} | ${vivos} | ${ms.toFixed(0)} | ${nEsc} | ${nDeg} | ${w === null ? "nao provou" : "prova ω = " + w}${nucleo}${bb}`); }

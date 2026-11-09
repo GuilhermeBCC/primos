@@ -5,6 +5,8 @@
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-11-09
 // atualizado_em: 2026-11-09
+// Acréscimo (2026-11-09, §37): CEDO=B faz o nível 1 desistir se os B primeiros vértices testados (ordem dos rótulos)
+// não morrem; com NUCLEO=1 a busca comum roda então no grafo inteiro. Custo extra no pior caso: B escadas.
 // Acréscimo (2026-11-09, §36): NUCLEO=1 roda a busca comum nos vivos do nível 1 (pula o nível 2); NUCLEO=2 roda nos
 // vivos do nível 2. Todo K_{k+1} fica nos vivos, então ω = max(k, ω(vivos)).
 // Acréscimo (2026-11-09, §35): se o descascar de K_{k+1} deixa exatamente k+1 vivos e eles formam clique, ω = k+1;
@@ -225,14 +227,15 @@ function tPartido3(A, W, alvo = -Infinity) { if (!W.length) return 0; if (!COM) 
 function descascar(A, m, nivel) { const n = A.length, vivo = new Set([...Array(n).keys()]), E = new Set(), k = (a, b) => a < b ? a * n + b : b * n + a;
   for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) if (A[i][j]) E.add(k(i, j));
   const viz = v => [...vivo].filter(u => u !== v && E.has(k(u, v)));
-  let mudou = true;
-  while (mudou) { mudou = false;
-    for (const v of [...vivo]) { const N = viz(v); if (N.length < m - 1 || tPartido3(A, N, m - 2) < m - 1) { vivo.delete(v); for (const u of N) E.delete(k(u, v)); mudou = true; } }
+  let mudou = true, rodada = 0, testados = 0, mortos = 0;
+  while (mudou) { mudou = false; rodada++;
+    for (const v of [...vivo]) { const N = viz(v); if (N.length < m - 1 || tPartido3(A, N, m - 2) < m - 1) { vivo.delete(v); for (const u of N) E.delete(k(u, v)); mudou = true; mortos++; }
+      if (rodada === 1 && ++testados === CEDO && mortos === 0) return { vivos: vivo.size, vivo: [...vivo], desistiu: true }; }
     if (nivel >= 2 && !mudou) for (const e of [...E]) { const a = Math.floor(e / n), b = e % n; if (!vivo.has(a) || !vivo.has(b)) { E.delete(e); continue; }
       const W = [...vivo].filter(u => u !== a && u !== b && E.has(k(u, a)) && E.has(k(u, b)));
       if (W.length < m - 2 || tPartido3(A, W, m - 3) < m - 2) { E.delete(e); mudou = true; } } }
   return { vivos: vivo.size, vivo: [...vivo] }; }
-const BB = process.env.BB === "1", NUCLEO = +(process.env.NUCLEO || 0);
+const BB = process.env.BB === "1", NUCLEO = +(process.env.NUCLEO || 0), CEDO = +(process.env.CEDO || 0);
 // refaz o sorteio de plantado() com a mesma semente para saber quais vértices formam o clique plantado
 function cPlantado(n, p, s0, seed) { const r = rng(seed); sorteado(n, p, r); const perm = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [perm[i], perm[j]] = [perm[j], perm[i]]; } return perm.slice(0, s0); }
 const outros = { G70: ["G(70,0.7)", () => sorteado(70, 0.7, rng(13))], G100: ["G(100,0.85)", () => sorteado(100, 0.85, rng(13))],
@@ -244,7 +247,7 @@ for (const x of sel) { const [nome, f] = outros[x] || [`juncao de ${x} Grotzsch 
   const A = f(), V = [...Array(A.length).keys()];
   nEsc = 0; nDeg = 0; const t0 = performance.now(), kk = cliqueGuloso(A), tg = tPartido3(A, V, kk), t1 = performance.now(); let nivel = 0, vivos = "-", w = null;
   let nucleo = "";
-  const busca = d => { nosBB = 0; const n0 = performance.now(), wn = omegaContado(A, d.vivo); w = Math.max(kk, wn); nucleo = ` | nucleo: ${d.vivos} vivos, ω ${wn}, ${nosBB} nos, ${(performance.now() - n0).toFixed(0)} ms`; };
+  const busca = d => { nosBB = 0; const n0 = performance.now(), wn = omegaContado(A, d.vivo); w = Math.max(kk, wn); nucleo = ` | nucleo${d.desistiu ? " (nivel 1 desistiu apos " + CEDO + " testes sem morte)" : ""}: ${d.vivos} vivos, ω ${wn}, ${nosBB} nos, ${(performance.now() - n0).toFixed(0)} ms`; };
   if (tg <= kk) w = kk; else { let d = descascar(A, kk + 1, 1); nivel = 1;
     if (NUCLEO === 1 && d.vivos > 0) busca(d);
     else { if (d.vivos > 0) { d = descascar(A, kk + 1, 2); nivel = 2; }

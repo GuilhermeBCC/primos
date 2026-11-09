@@ -80,3 +80,6 @@ com `experimentos/polinomio-volta.js`, sobre todas as classes até n=8.
   - Classes de caminhos e ciclos resolvidas: Beaton–Brown–Cameron (2019) e Ng, arXiv:2105.01592 (ciclos com parceiro desconexo: só C6, C9, C15).
   - Sobra como possivelmente nosso só o critério 1+2x | I(C_n) ⟺ n ≡ 2 mod 4, de pouco valor. Precedência dos lemas de folha/pendente não buscada.
   - Marcadores de leitura no §6h do consolidado.
+- **2026-11-09, precedência dos lemas da folha/pendente: em aberto.**
+  - Levit–Mandrescu, arXiv:0904.4819, Lema 2.1: duas folhas a distância 3 ⇒ I(G;−1)=0, mesma técnica, caso particular, sem o grafo Y.
+  - Zhang 2012 (Appl. Math. Lett. 25, "A way to construct independence equivalent graphs") não lido: ScienceDirect 403. É o vão que decide a novidade.

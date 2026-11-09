@@ -283,6 +283,21 @@ garante raízes reais e cobre a maioria dos 5601. Ainda não foi formulada nem t
 
 ### 6f. Quem são os gêmeos de um join (G1, G2)
 
+> **Precedência dos lemas da folha (§6f) e do pendente (§6g) — busca de 2026-11-09, depois de escritos.**
+> - **Parente próximo, mais fraco:** Levit e Mandrescu, *The independence polynomial of a graph at −1*,
+>   arXiv:0904.4819 (2009), Lema 2.1 [LIDO — §2 em texto bruto, extraído do PDF com `pdftotext`].
+>   - O lema diz: se G tem duas folhas a 3 de distância, então I(G; −1) = 0.
+>   - A prova usa a mesma regra do vértice e chega a I(G) = (1+x)·[I(G−{a,v}) + x·I(G−{b}−N[v])].
+>   - É o nosso lema da folha no caso particular em que z também é folha. Eles não dão um grafo cujo I seja o
+>     colchete, ou seja, não constroem o gêmeo. O objetivo deles é só o valor em −1.
+> - **Não lido (vão de literatura):** Zhang, *A way to construct independence equivalent graphs*, Appl. Math. Lett.
+>   25 (2012) 1304–1308. Pelos trechos de busca, ele generaliza uma construção de Brown e Hoshino para grafos
+>   quaisquer [LIDO — só trechos de busca; ScienceDirect devolveu 403]. Pode conter os nossos lemas. Até ler o
+>   corpo, **a novidade dos lemas da folha, do pendente e do caminho pendurado fica em aberto**, sem afirmação para
+>   nenhum lado.
+> - O que parece não estar no Lema 2.1 (leitura do texto bruto): a condição geral N(z) ⊆ N(u) com z não folha, o
+>   grafo Y explícito, a versão para qualquer pedaço X (lema do pendente) e a cobertura medida.
+
 Pergunta do Guilherme (§7 item 3). Fica mais fácil no complemento: H = complemento de G e P(G) = I(H), o polinômio
 de independência de H. "G é join" vira "H é desconexo". Um **gêmeo** é um H conexo com o mesmo I de algum H'
 desconexo. Fonte de todos os números: `node experimentos/gemeos-join.js <pasta> 9`, sobre todas as classes de
@@ -487,7 +502,8 @@ parceiro" em n = 7. Então esse caso é exatamente o P7.
    desta seção): só C6, C9 e C15.
 2. ~~Prova combinatória de I(P_{2m}) = I(P_{m−1})·I(C_{m+1}).~~ Já existe na literatura (Zhang 2012; o corpo dessa
    prova não foi lido).
-3. Ainda aberto: a precedência dos lemas da folha, do pendente e do caminho pendurado (§6f, §6g).
+3. Precedência dos lemas da folha, do pendente e do caminho pendurado (§6f, §6g): parente mais fraco em
+   Levit–Mandrescu 2009 (Lema 2.1); Zhang 2012 não lido (paywall). Ver o quadro no topo do §6f.
 
 ---
 

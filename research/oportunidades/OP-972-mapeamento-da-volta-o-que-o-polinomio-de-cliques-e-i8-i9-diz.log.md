@@ -24,3 +24,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | 6 | 2026-11-09 | arquiteto | pedido do Guilherme em chat: lema da aresta (1+2x) | extensao | anota os dois lemas do fator (1+2x) e a cobertura pequena | bdb070967564 |
 | 7 | 2026-11-09 | arquiteto | pedido do Guilherme em chat: família dos ciclos | extensao | anota a família infinita dos caminhos pares e o critério 1+2x para ciclos | b685d04c7804 |
 | 8 | 2026-11-09 | arquiteto | pedido do Guilherme em chat: buscar na literatura | extensao | anota que a família dos ciclos já é conhecida na literatura | eed71289790a |
+| 9 | 2026-11-09 | arquiteto | pedido do Guilherme em chat: buscar lemas da folha | extensao | anota a precedência parcial dos lemas da folha e do pendente e o vão Zhang 2012 | 683f610ad5ba |

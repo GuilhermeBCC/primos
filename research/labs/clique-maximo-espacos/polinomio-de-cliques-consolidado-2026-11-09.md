@@ -401,18 +401,20 @@ n = 8, 23551 em n = 9).
 > **Precedência (busca de 2026-11-09, depois desta seção ser escrita): o teorema principal desta seção JÁ É
 > CONHECIDO, e o problema inteiro de caminhos e ciclos está resolvido na literatura.**
 > - P_{2n} ~ P_{n−1} ∪ C_{n+1} (n ≥ 2) é a Proposição 2.3 de Beaton, Brown e Cameron, *Independence equivalence
->   classes of paths and cycles*, arXiv:1810.05317 (Australas. J. Combin. 75, 2019), creditada a Chism (tese, 2009)
->   e a Zhang (Appl. Math. Lett. 25, 2012) [LIDO — texto completo pela versão ar5iv, extraído por ferramenta de
->   resumo]. Ng, *Independence equivalence classes of paths*, arXiv:2105.01592 v4, repete como Proposição 1.5
->   (Zhang) [LIDO — pp. 1–6 do PDF].
-> - A fórmula das raízes de I(C_n) é o Teorema 3.10 do mesmo artigo (Alikhani e Peng, 2011), na forma
->   −1/(2(1+cos((2i−1)π/n))), que é igual à do Fato 1 abaixo [LIDO — idem].
+>   classes of paths and cycles*, arXiv:1810.05317 (2019, pela citação de Ng; revista e volume não verificados).
+>   A proposição é creditada a Chism [8] e Zhang [21] do artigo; os anos e as revistas dessas referências não
+>   foram verificados. [LIDO — enunciados 2.3, 2.6, 3.5 e 3.10 pela versão ar5iv, via ferramenta que resume por
+>   modelo; corpo não lido linha a linha; conferido por um segundo leitor (subagente revisor)]. Ng, *Independence
+>   equivalence classes of paths*, arXiv:2105.01592 v4, repete como Proposição 1.5 (Zhang) [LIDO — pp. 1–6 do PDF].
+> - A fórmula das raízes de I(C_n) é o Teorema 3.10 do mesmo artigo (crédito a Alikhani e Peng), na forma
+>   −1/(2(1+cos((2i−1)π/n))). Ela é igual à do Fato 1 abaixo porque 2(1+cos φ) = 4cos²(φ/2) [LIDO — idem].
 > - P_{ímpar} é único (Beaton–Brown–Cameron, Teorema 2.6) [LIDO — idem]. Isso inclui o P7 da "dedução" abaixo.
 > - Classes dos ciclos (Ng, Teorema 1.6, citando Beaton–Brown–Cameron e Ng) [LIDO — p. 3 do PDF]:
 >   - I(C6) = {C6, D6, (K4−e) ∪ P2};
 >   - I(C9) tem 4 uniões C3 ∪ G;
 >   - C15 também é exceção;
->   - todo outro C_n (n ≥ 4) só tem C_n e D_n, um grafo conexo.
+>   - todo outro C_n (n ≥ 4) só tem C_n e D_n. D_n é um triângulo com um caminho pendurado, logo conexo
+>     [LIDO — Figura 1 de Ng, p. 2 do PDF].
 >   Isso bate com o C1 (C6: 1 parceiro desconexo; C9: 4) e responde ao item aberto sobre C10: o fator 1+2x divide
 >   I(C10), mas C10 não tem parceiro desconexo.
 > - A classe inteira dos caminhos pares está resolvida em Ng (o abstract diz "completely solved"; o enunciado final,

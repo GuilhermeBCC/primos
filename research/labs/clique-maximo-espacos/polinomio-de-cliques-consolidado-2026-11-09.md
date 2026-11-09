@@ -611,7 +611,8 @@ polinômio de independência; Def. 3.1 de Zhang lida pelo corpo, ver o quadro do
 
 ### 6j. Bipartido pelo I7: família infinita de pares conexos
 
-Pedido do Guilherme. Fonte: `node experimentos/i7-bipartido.js <pasta> 9` (todas as classes até n = 9) e
+Pedido do Guilherme. Fonte: `node experimentos/i7-bipartido.js <pasta> 9` (todas as classes até n = 9, as mesmas
+288266 do §6i) e
 `node experimentos/i7-comates.js 400` (base 2).
 
 **O que a Proposição 1 já diz.** Se a cintura (lida do I7) é ímpar, o grafo não é bipartido. Então os pares que
@@ -642,14 +643,18 @@ folha. A leitura das arestas foi feita à mão, a partir da saída do script.
 - Os dois são conexos, porque toda árvore encosta em R.
 - **Conferência:** 400 colagens com floresta aleatória (até 7 vértices; até 15 no total). Resultado: 400 com I7
   igual, 400 com G bipartido, 400 com H não-bipartido e 400 com os dois conexos.
+  - O gerador sempre põe em R o primeiro vértice de cada árvore.
+  - O revisor (subagente) variou R ao acaso em 300 florestas de até 9 vértices, com código próprio: 0 falhas
+    [relato: script do revisor no scratchpad, não reproduzido aqui].
 
 **Consequência (provada pelo mesmo teorema):** o I7 não decide bipartido, nem o tamanho do menor ciclo ímpar, nem
 mesmo entre grafos conexos com a mesma cintura.
 
 **Aberto.**
 - O par de n = 8 sem comates: é outra família, ou é isolado?
-- Existe algum invariante simples, além da cintura, que o I7 decida? Candidatos: número de ciclos de comprimento
-  g + 1, número de quadrados (que não é o mínimo).
+- Existe algum invariante simples de ciclos, além da cintura e do número de ciclos mais curtos, que o I7 decida?
+  Já se sabe que não serve o "número de ciclos de comprimento g + 1": a própria base o refuta (g = 4; ciclos de 5:
+  0 em G0b e 1 em H0b; correção do revisor).
 
 ---
 

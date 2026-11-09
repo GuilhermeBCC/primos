@@ -4,7 +4,7 @@
 // estado_documental: rascunho
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-11-08
-// atualizado_em: 2026-11-08
+// atualizado_em: 2026-11-09
 // Pedido do Guilherme (2026-11-08): ver como a escada (perda = c_uv; u-w pelo triangulo + cliques em volta; w-w' pelo
 // K4 + cliques em volta) cresce em grafos grandes. Em grafo grande sorteado as listas quase nunca se repetem e o teste
 // "a chave decide?" fica vazio. Aqui se usam CIRCULANTES (vertices em Z_n, a~b se b-a em +-S), onde as listas se repetem:

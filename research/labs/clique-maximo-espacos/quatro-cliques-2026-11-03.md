@@ -4,7 +4,7 @@ tipo_documento: estudo.relatorio
 estado_documental: rascunho
 autoria: Guilherme Farias Lima
 criado_em: 2026-11-03
-atualizado_em: 2026-11-08
+atualizado_em: 2026-11-09
 tipo_enunciado: resultado_computacional
 estado_epistemico: em_teste
 rigor: R1
@@ -1360,3 +1360,46 @@ O número de degraus fica em 3. A profundidade de cada degrau **sobe com n**: w�
 n=32. [hipotese: a profundidade necessária não tem teto fixo; para cada d há um n onde d falha, e no limite a chave
 tem de listar os próprios cliques que o delta conta, o que é o problema inteiro. Os dados mostram a subida em dois
 degraus de um só tipo (w–w'), não provam que ela continua, e não acharam a falha de U1.]
+
+### O K5 como base do degrau w–w' (acréscimo de 2026-11-09)
+
+Pedido do Guilherme: "tente 5-clique, talvez por ser um número inteiro"; perguntado, ele escolheu "o 5-clique como
+base da escada, no lugar do K4".
+
+**O teste K5b** (`experimentos/escada-circulantes.c`). Para o par w–w', a unidade é cada K5 {u,v,w,x,y} inteiro, com as
+listas **nos papéis**: a, b = as pontas removidas, c, d = o par olhado, y = o quinto vértice. Chave = c_uv, c_wx,
+(c_ac, c_bc, c_ad, c_bd) e o multiconjunto das quadras (c_ay, c_by, c_cy, c_dy), mínimo sobre as trocas a↔b e c↔d feitas
+**juntas** em tudo. O W1 ordenava cada quadra sozinha e perdia quem era o lado de u; o K5b guarda. O K5b determina o W1 e
+o V, então é mais fino que os dois.
+
+**Até n=10, em todos os grafos (dedução):** o V das classes de isomorfismo não teve ambígua até n=10
+(`V chaves=2325407 ambiguas=0`); uma chave mais fina não fica ambígua onde uma mais grossa não ficou.
+
+**O K5b separa o contraexemplo do W1 em n=32:** `node experimentos/conferir-circulante.js 32 61925 0 1 8 9` dá
+`chave K5b: 569 caracteres, resumo 10c4e10e`, e `... 8 25` dá `resumo 83798df0`: com os papéis, as chaves diferem.
+
+**Circulantes** (`escada 5 32 2500 7`, `escada 33 44 2500 13`, `escada 45 49 2500 11`; tabelas novas em cada faixa):
+
+```
+n=32 W1 amb=10 W2 amb=0 | K5b amb=0
+n=35 W1 amb=0  W2 amb=0 | K5b amb=0     (faixa 33..44)
+n=36 W1 amb=8  W2 amb=0 | K5b amb=2
+n=44 W1 amb=11 W2 amb=0 | K5b amb=2
+n=47 W1 amb=0  W2 amb=0 | K5b amb=0     (faixa 45..49)
+n=48 W1 amb=38 W2 amb=0 | K5b amb=6
+```
+
+Contraexemplo do K5b em n=36, por `node experimentos/conferir-circulante.js 36 146233 0 9 4 13` e `... 4 31`:
+
+```
+remove {0,9} par 4-13 | Y=[14,18,22,27,31,35] arestas em Y: 10 | delta=1.6.10.6.1 | chave K5b: 569 caracteres, resumo 9dfc8062
+remove {0,9} par 4-31 | Y=[5,13,18,22,27,35]  arestas em Y: 11 | delta=1.6.11.6.1 | chave K5b: 569 caracteres, resumo 9dfc8062
+```
+
+As quatro listas laterais são iguais (`1.12.43.62.41.12.1`), então os papéis não têm o que separar. A diferença é a
+mesma do W1 em n=32: 6 vértices em Y, com 10 contra 11 arestas, ou seja, quantos K6 há em volta.
+
+**O que a saída mostra.** Pôr o K5 inteiro como base, com papéis, empurra a primeira falha de n=32 para n=36 nos
+circulantes, mas não a remove: o que falta é sempre o tamanho seguinte (K6). Só o W2 (K4 + K5 + K6 em volta) não falhou
+até n=49. [juizo: o 5 não teve papel especial aqui; o padrão é "o degrau precisa ver um tamanho a mais do que vê",
+igual ao de antes. A ideia de "número inteiro" não foi testada em nenhuma forma além desta.]

@@ -384,6 +384,10 @@ Leitura:
   não sai em 2^o(n) [relato: de memória, NÃO LIDO]. Então, se a ETH vale, ou a janela de pior caso não é
   O(log n), ou achar a ordem é difícil.
 
+**Nota (mesmo dia):** a premissa da consequência acima, a ETH, tem duas refutações anunciadas e ainda não
+verificadas (Anthropic e OpenAI, outubro de 2026). Enquanto não houver veredito, o argumento fica suspenso. Ver
+[[research/labs/clique-maximo-espacos/eth-tensores-2026-11-08.md]].
+
 **Resumo:** log n ≲ w(G) ≤ n. O piso logarítmico está provado e medido até n = 800. O teto n é trivial. Os dados
 exatos (n ≤ 7) puxam para perto do teto.
 

@@ -332,6 +332,68 @@ Exemplo: P4 = a-b-c-d, com w = a, u = b, z = d. Y = triângulo b-c-d, e I(P4) = 
 3. Por que o quociente quase sempre é polinômio de grafo (só 76 de 59768 falham em n = 9). Isso é leitura dos
    dados, não teste.
 
+### 6g. O fator (1+2x): dois lemas, cobertura pequena (G3)
+
+Pedido do Guilherme: um lema irmão do lema da folha para a aresta solta, o fator 1+2x = I(K2). Fonte dos números:
+`node experimentos/gemeos-pendente.js <pasta> 9`. Mesma visão do §6f: H é o complemento, I é o polinômio de
+independência.
+
+**Lema do pendente (provado; generaliza o lema da folha).** Seja u um vértice de H. Seja X ⊆ N(u) uma componente de
+H − u. Seja Z uma componente de H − N[u] com I(Z) = I(X). Seja Y = H − X mais as arestas u–z para todo z em Z.
+Então I(H) = I(X)·I(Y).
+
+*Prova.*
+- X é componente de H − u: I(H−u) = I(X)·I(H−u−X).
+- X ⊆ N(u), então X não está em H − N[u], e Z é componente ali: I(H−N[u]) = I(Z)·I(H−N[u]−Z).
+- Em Y, tirar u dá H − u − X. Os vizinhos de u em Y são (N(u) − X) ∪ Z, então tirar N_Y[u] dá H − N[u] − Z.
+  Logo I(Y) = I(H−u−X) + x·I(H−N[u]−Z).
+- Com I(X) = I(Z), I(H) = I(H−u) + x·I(H−N[u]) = I(X)·I(Y). ∎
+
+Casos:
+- X = um vértice: é o lema da folha do §6f.
+- X = uma aresta a–b, com a e b ligados só a u e um ao outro (um **triângulo pendurado** em u), e Z uma aresta solta
+  de H − N[u]: fator 1+2x.
+
+**Lema do caminho pendurado (provado).** Seja u–a–b um caminho com N(b) = {a} e N(a) = {u, b}. Seja c–d uma aresta
+com c, d fora de N[u] e N(c), N(d) ⊆ N(u) ∪ {c, d}. Seja Y = H − a − b mais a aresta u–d. Então
+I(H) = (1+2x)·I(Y).
+
+*Prova.* Escreva H0 = H − a − b.
+- b é folha: I(H) = I(H−b) + x·I(H0).
+- Em H − b, a é folha presa em u: I(H−b) = I(H0) + x·I(H0−u).
+- Então I(H) = (1+x)·I(H0) + x·I(H0−u). Abrindo I(H0) = I(H0−u) + x·I(H0−N[u]):
+  I(H) = (1+2x)·I(H0−u) + x(1+x)·I(H0−N[u]).
+- Em H0 − N[u], c–d é aresta solta: I(H0−N[u]) = (1+2x)·I(H0−N[u]−c−d).
+- Em Y, tirar u dá H0 − u. Tirar N_Y[u] dá H0 − N[u] − d, onde c fica solto (seus vizinhos estão em N(u) ∪ {d}).
+  Então I(Y) = I(H0−u) + x(1+x)·I(H0−N[u]−c−d).
+- Comparando, I(H) = (1+2x)·I(Y). ∎
+
+Exemplo: o caminho P6 = p0-…-p5, com b = p0, a = p1, u = p2, c = p4, d = p5. Y = p2-p3-p4-p5 mais p2–p5 = C4. Então
+I(P6) = (1+2x)(1+4x+2x²) = I(K2 ∪ C4).
+
+**Conferência (G3).** O script monta Y e confere a identidade em todo H conexo até n = 9 onde algum dos dois lemas
+se aplica. Falhou em 0 casos. Controle: a parte "X = um vértice" repete os números do lema da folha do §6f (1479 em
+n = 8, 23551 em n = 9).
+
+**Cobertura do fator 1+2x (os dois lemas juntos):**
+
+| n | gêmeos com parceiro que tem aresta solta | explicados |
+|---|---|---|
+| 6 | 4 | 3 |
+| 7 | 49 | 23 |
+| 8 | 913 | 185 |
+| 9 | 25872 | 1999 (8%) |
+
+- Cada lema sozinho explica a mesma quantidade em n = 6..9 (2, 13, 100, 1051). Leitura, não provada: os dois lemas
+  pedem a mesma base (u e uma aresta c–d) e só trocam o enfeite (triângulo × caminho), então cada base dá um caso de
+  cada.
+- **A cobertura é pequena e cai com n.** A porta (1+2x) continua quase toda sem explicação.
+- **Exemplo fora dos dois lemas:** o ciclo C6. Ele não tem folha nem triângulo pendurado, e mesmo assim
+  I(C6) = 1+6x+9x²+2x³ = (1+2x)(1+4x+x²) = I(K2 ∪ (K4 menos uma aresta)). As duas contas cabem à mão: C6 tem 9 pares e 2 trios independentes; K4 menos
+  uma aresta tem 1 par.
+- Os gêmeos com parceiro de 3 ou mais vértices (I = 1,7,3 e outros) não são explicados por nenhum dos dois lemas em
+  n = 9 (0 de 4616 no maior tipo).
+
 ---
 
 ## 7. O que está aberto (lista para a próxima rodada)
@@ -341,7 +403,8 @@ Exemplo: P4 = a-b-c-d, com w = a, u = b, z = d. Y = triângulo b-c-d, e I(P4) = 
 2. ~~I7 recupera conexo e cordal para todo n?~~ **Não:** refutado em n=9 (§6e). Aberto: existe família infinita
    desses pares? E "floresta" é recuperável?
 3. **Quais grafos são gêmeos de um join?** (§6c, §6f) Primeira rodada no §6f: o fator (1+x) responde por 72% a 90%
-   dos gêmeos, e o lema da folha (provado) explica cerca de 40% desses. Aberto: o resto, e o fator (1+2x).
+   dos gêmeos, e o lema da folha (provado) explica cerca de 40% desses. §6g: dois lemas para o fator (1+2x),
+   provados, explicam só 8% em n=9; o C6 fica de fora. Aberto: o resto das duas portas e os fatores maiores.
 4. **Desigualdade (n, m, t) para raízes reais em ω = 3** (§6d).
 5. **I9 também quebra?** (§5) A pergunta aberta é onde cada degrau da escada I8 → I9 → … perde informação.
 6. **Precedência de I8/I9** (`OP-971`).
@@ -359,5 +422,6 @@ node experimentos/polinomio-volta.js <pasta> 8
 gcc -O2 -o i7c experimentos/i7-conexo.c && ./i7c <pasta>/c9.bin 9
 node experimentos/i7-conexo-confere.js
 node experimentos/gemeos-join.js <pasta> 9
+node experimentos/gemeos-pendente.js <pasta> 9
 node experimentos/i9-pares.js <arquivo de candidatos>
 ```

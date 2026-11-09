@@ -21,3 +21,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | 3 | 2026-11-09 | arquiteto | pedido do Guilherme em chat: siga para o mapeamento da volta | extensao | anota a primeira rodada do mapeamento da volta: fatorar = gêmeo de um join (prova + conferência 4244), raízes reais por ω, mapa de propriedades de I1 e I7 | cb85db8b99d8 |
 | 4 | 2026-11-09 | arquiteto | pedido do Guilherme em chat: provar conexo pelo I7 | extensao | anota a refutação de 'I7 decide conexo' (e cordal) em n=9 | 01bcef09cba8 |
 | 5 | 2026-11-09 | arquiteto | pedido do Guilherme em chat: gêmeos de um join | extensao | anota a primeira rodada sobre os gêmeos de um join: fator (1+x) dominante e lema da folha | 19c55be9e558 |
+| 6 | 2026-11-09 | arquiteto | pedido do Guilherme em chat: lema da aresta (1+2x) | extensao | anota os dois lemas do fator (1+2x) e a cobertura pequena | bdb070967564 |

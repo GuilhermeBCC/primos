@@ -66,3 +66,7 @@ com `experimentos/polinomio-volta.js`, sobre todas as classes até n=8.
   - Quase todo H conexo com I(H;−1)=0 é gêmeo: falham só 1, 5, 76 (n=7, 8, 9).
   - Lema da folha, provado e conferido sem falha: explica 48% (n=8) e 39% (n=9) dos gêmeos K1 ∪ Y.
   - Detalhes no §6f do consolidado.
+- **2026-11-09, pedido "lema da aresta (1+2x)": dois lemas provados, cobertura pequena.**
+  - Lema do pendente (generaliza a folha; triângulo pendurado dá 1+2x) e lema do caminho pendurado.
+  - `experimentos/gemeos-pendente.js`: identidade conferida sem falha até n=9; explicam 1999 de 25872 gêmeos (1+2x) em n=9.
+  - O C6 é gêmeo de K2 ∪ (K4 − aresta) e fica fora dos dois. Detalhes no §6g do consolidado.

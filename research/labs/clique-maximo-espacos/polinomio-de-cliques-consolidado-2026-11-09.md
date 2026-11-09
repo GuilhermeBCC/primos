@@ -73,8 +73,8 @@ nota de origem §9a.
 | P(−1) | 1 − χ (Euler) do complexo de cliques | prova abaixo; 0 falhas | conhecida |
 | subtração | tirar uma aresta (§1) | provado | lab |
 | produto | complemento desconexo | §2; volta: §6 | conhecida |
-| só raízes reais | se o complemento não tem garra | 0 falhas em 1715; volta: §6 | Chudnovsky & Seymour 2007 |
-| raiz de menor módulo | real, negativa, única | 0 falhas em 13590 | Goldwurm & Santini 2000 |
+| só raízes reais | se o complemento não tem garra | 0 falhas em 1715; volta: §6 | Chudnovsky & Seymour 2007 [LIDO — resumo de busca] |
+| raiz de menor módulo | real, negativa, única | 0 falhas em 13590 | Goldwurm & Santini 2000 [LIDO — resumo de busca] |
 
 *Prova da fórmula de todo k.* Uma clique S com s vértices contribui C(s,k)·x^(s−k) para P^(k)/k!. Do outro lado,
 cada k-subconjunto T ⊆ S é uma k-clique, e S∖T é uma clique dentro de N(T). Por isso S aparece C(s,k) vezes, cada
@@ -182,7 +182,8 @@ diferentes, e a coluna mostra o menor (arestas no formato `u-v`).
   x^(n−1) y^(m−d) conta os vértices de grau d. ∎
 - *α.* α = o maior k com coeficiente de x^k y^0 diferente de zero. ∎
 - *O I7 do complemento é função do I7:* basta trocar y^e por y^(C(k,2)−e) em cada camada x^k. Por isso, tudo que o
-  I7 recupera de G, ele também recupera do complemento. Exemplo: "complemento conexo" segue de "conexo". ∎
+  I7 recupera de G, ele também recupera do complemento. ∎ Aplicação **condicional**: "complemento conexo" é
+  recuperável sempre que "conexo" for, e "conexo" só está conferido até n=8, sem prova (próximo item).
 - *Conexo, nº de componentes, floresta, cordal:* recuperáveis até n=8 **sem prova**. É hipótese aberta.
 
 ### 6c. A volta do produto (V3): fatorar = ser gêmeo de um join
@@ -204,8 +205,8 @@ um triângulo em G. Ou seja: "G tem um triângulo e um vértice fora dele, sem n
 induzido).
 
 **Consequência:** ω ≤ 2 ⇒ sem garra no complemento ⇒ só raízes reais. Para ω ≤ 2 há também uma prova direta por
-Mantel: P = 1 + nx + mx² com m ≤ n²/4, então o discriminante n² − 4m ≥ 0. Não é família nova; está dentro de
-Chudnovsky–Seymour.
+Mantel: P = 1 + nx + mx² com m ≤ n²/4, então o discriminante n² − 4m ≥ 0. Não é família nova: está dentro de
+Chudnovsky–Seymour [LIDO — resumo de busca; o artigo não foi lido pelo corpo].
 
 Grafos por ω (n ≤ 8):
 
@@ -226,7 +227,7 @@ Grafos por ω (n ≤ 8):
 - O bloco V5 do mesmo script lista, por n, os pares (m, t) com raiz não real. O total, 345, bate com o V4, e o
   discriminante do cúbico concorda com Sturm em todos os grafos de ω = 3.
   - Em n = 8, os pares não reais vão de (3,1) a (18,13).
-  - O padrão é t grande para o m dado.
+  - Leitura da lista, não testada: os pares não reais parecem ter t grande para o m dado.
   - O menor caso é K3 + K1: P = 1 + 4x + 3x² + x³.
 
 **Hipótese (aberta).** Para ω = 3, existe uma desigualdade só entre n, m e t, mais fraca que "sem garra", que

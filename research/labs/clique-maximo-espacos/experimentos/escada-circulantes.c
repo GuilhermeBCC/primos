@@ -188,7 +188,7 @@ int main(int argc, char **argv) {
   if (argc < 5) { fprintf(stderr, "uso: escada nmin nmax maxS semente [p|c|i|e|m] | mostrar n S u v w [x] | pascal nmin nmax maxS\n"); return 2; }
   int nmin = atoi(argv[1]), nmax = atoi(argv[2]); long long maxS = atoll(argv[3]); u64 rs = strtoull(argv[4], 0, 10) * 2654435761ULL + 1;
   char filtro = argc > 5 ? argv[5][0] : 'a'; /* p = so n primo, c = so n nao primo, i = so n impar nao primo, e = so n par, m = todos sem o salto n/2, a = todos */
-  for (int t = 0; t < 3; t++) { tinit(&TU[t], 1 << 23); tinit(&TW[t], 1 << 23); } tinit(&TK, 1 << 23); for (int t = 0; t < 6; t++) tinit(&TR[t], 1 << 22);
+  for (int t = 0; t < 3; t++) { tinit(&TU[t], 1 << 23); tinit(&TW[t], 1 << 23); } tinit(&TK, 1 << 23); for (int t = 0; t < 6; t++) tinit(&TR[t], 1 << 23);
   for (int N = nmin; N <= nmax; N++) {
     { int primo = N > 1; for (int d = 2; d * d <= N; d++) if (N % d == 0) primo = 0;
       if ((filtro == 'p' && !primo) || (filtro == 'c' && primo) || (filtro == 'i' && (primo || N % 2 == 0)) || (filtro == 'e' && N % 2)) continue; }

@@ -523,14 +523,98 @@ parceiro" em n = 7. Então esse caso é exatamente o P7.
    Levit–Mandrescu 2009 (Lema 2.1 de Levit–Mandrescu); são casos do princípio de comates de Zhang 2012 (Def. 3.1), lido pelo corpo.
    Novidade pequena [juízo]. Ver o quadro no topo do §6f.
 
+### 6i. De volta ao I7: floresta, cintura e uma família infinita de pares conexo × desconexo
+
+Pedido do Guilherme: voltar às duas perguntas abertas do §6e. I7(G) = Σ_S x^|S| y^e(S), com e(S) = arestas de G[S].
+
+**Precedência (busca feita ANTES de provar, desta vez).** Três buscas não acharam este polinômio com nome. Os
+parentes achados contam outra coisa:
+- o *subgraph component polynomial* de Tittmann, Averbouch e Makowsky usa o número de componentes de G[S], e não
+  o de arestas [LIDO — trechos de busca];
+- o *polinômio de Ising bivariado* de Andrén e Markström (2009) conta arestas concordantes. Segundo um survey, ele
+  determina componentes e cintura [LIDO — resumo de busca do survey arXiv:1401.6335; o artigo original não foi
+  lido].
+- Para G d-regular, as arestas de corte de S são d|S| − 2e(S), então o I7 e o Ising se determinam mutuamente
+  [juízo; conta de uma linha, não conferida contra a definição exata do Ising]. Fora dos regulares, o I7 perde a
+  informação de corte, e é por isso que o §6e conseguiu quebrar "conexo".
+
+**Proposição 1 (provada): o I7 dá floresta, cintura e o número de ciclos mais curtos.**
+- Cintura g = o menor k tal que existe S com |S| = k e e(S) ≥ k. Se não existe, G é floresta.
+- O número de ciclos de comprimento g é o coeficiente de x^g y^g.
+
+*Prova.*
+- Se e(S) ≥ |S|, G[S] tem um ciclo, porque uma floresta com k vértices tem no máximo k − 1 arestas. Esse ciclo
+  tem comprimento ≤ |S|.
+- Um ciclo mais curto (comprimento g) não tem corda, senão haveria um ciclo menor. Então os vértices dele dão um S
+  com |S| = g e e(S) = g. Logo o mínimo é exatamente g.
+- Se |S| = g e e(S) = g, G[S] contém um ciclo de comprimento ≤ g, então = g, passando por todos os g vértices.
+  Como só há g arestas, G[S] é exatamente o ciclo. Cada ciclo de comprimento g dá um só S. ∎
+- Consequência: para florestas, o I7 decide se é conexo (árvore ⟺ floresta e m = n − 1). Os contraexemplos do §6e
+  precisam de ciclo.
+- **Conferência:** `node experimentos/i7-floresta-cintura.js <pasta> 9` compara a leitura do I7 com o cálculo
+  direto (BFS e contagem de ciclos induzidos) em todas as 288266 classes até n = 9: 0 diferenças. Controle: ela
+  conta 308 florestas, que é a soma de 1, 2, 3, 6, 10, 20, 37, 76, 153 (florestas com n = 1..9; números conferidos
+  só de memória [relato: memória do agente, não buscado]).
+
+**Busca entre unicíclicos** (`node experimentos/i7-unicicos.js 13`; unicíclico = conexo com um ciclo só):
+
+| n | unicíclicos conexos | pares conexo × (união de dois unicíclicos) com I7 igual |
+|---|---|---|
+| 3..8 | 1, 2, 5, 13, 33, 89 | 0 |
+| 9 | 240 | 1 |
+| 10 | 657 | 1 |
+| 11 | 1806 | 5 |
+| 12 | 5026 | 11 |
+| 13 | 13999 | 27 |
+
+- Controle 1: as contagens batem com a OEIS A001429 (1, 2, 5, 13, 33, 89, 240, 657, 1806, 5026, 13999) [LIDO —
+  página da OEIS].
+- Controle 2: em n = 9 e n = 10 a busca reencontra exatamente o par de cada n achado pela varredura exaustiva do
+  §6e.
+- A lista cresce, e quase todos os pares têm a mesma forma.
+
+**Lema de colagem para o I7 (provado).** Sejam G0 e H0 grafos, c ∈ G0 e q ∈ H0, com
+I7(G0) = I7(H0) e I7(G0 − c) = I7(H0 − q). Seja F um grafo qualquer e R ⊆ V(F). Seja G_F = G0 mais F mais as
+arestas c–r (r ∈ R), e H_F = H0 mais F mais as arestas q–r. Então I7(G_F) = I7(H_F).
+
+*Prova.* Separe S = S0 ∪ T, com S0 ⊆ V(G0) e T ⊆ V(F). As arestas de G_F[S] são e(S0) + e(T) mais |T ∩ R| se c ∈ S0.
+- Logo I7(G_F) = I7(G0 − c)·I7(F) + A_c(G0)·J_R(F), onde:
+  - A_c(G0) = Σ_{S0 ∋ c} x^|S0| y^e(S0) = I7(G0) − I7(G0 − c);
+  - J_R(F) = Σ_T x^|T| y^{e(T)+|T∩R|}.
+- A mesma conta vale para H_F com q. As duas hipóteses dizem que I7(G0 − c) = I7(H0 − q) e A_c(G0) = A_q(H0). ∎
+
+É o análogo, para o I7, dos *comates* de Zhang (2012, Def. 3.1) [juízo: a ideia é a mesma, com o I7 no lugar do
+polinômio de independência].
+
+**Teorema (provado): família infinita de pares conexo × desconexo com o mesmo I7.**
+- A base, achada na busca de unicíclicos com n = 9:
+  - G0 = triângulo {t1, t2, r} mais o caminho r–c–d1–d2–d3–d4–d5. É conexo; é o par de n = 9 do §6e.
+  - H0 = K3 ∪ (quadrado p–q–s–t–p mais o caminho p–e1–e2). É desconexo.
+- As duas igualdades da hipótese do lema são contas finitas e exatas em grafos de 9 vértices.
+  `node experimentos/i7-comates.js 400` imprime as duas como `true`.
+- Então, para todo F e todo R: G_F tem o mesmo I7 que H_F.
+- H_F é sempre desconexo, porque o K3 fica solto.
+- G_F é conexo quando toda componente de F encosta em R.
+- Isso dá infinitos pares. Exemplos: F = caminho de L vértices, ligado pela ponta, para todo L ≥ 0. Todos os pares
+  de "triângulo com cauda" da tabela acima (n = 10..13) seguem esse molde, com F = cauda ou árvore [leitura da
+  lista impressa com formas, não automatizada].
+- Também derruba "cordal" para sempre: H_F tem o quadrado induzido, e G_F, com F floresta, só tem o triângulo como
+  ciclo.
+- **Conferências do mesmo script:**
+  - 400 colagens com F aleatório (até 6 vértices, R aleatório): 400 com I7 igual, 0 diferentes, por força bruta.
+  - Controle: dos outros 8 vértices de H0, só 1 também serve no lugar de q. É o t, o espelho de q no quadrado.
+
+**Resposta às perguntas do §6e.** Floresta: SIM, o I7 decide (Proposição 1). Família infinita: SIM (Teorema).
+
 ---
 
 ## 7. O que está aberto (lista para a próxima rodada)
 
 1. **Precedência da fórmula de todo k** (§3, §4). Ler Hoede & Li 1994 pelo corpo e buscar "Taylor expansion of the
    multivariate independence polynomial". (`OP-972`)
-2. ~~I7 recupera conexo e cordal para todo n?~~ **Não:** refutado em n=9 (§6e). Aberto: existe família infinita
-   desses pares? E "floresta" é recuperável?
+2. ~~I7 recupera conexo e cordal para todo n?~~ **Não:** refutado em n=9 (§6e). §6i: há família infinita
+   (lema de colagem, provado) e floresta e cintura SÃO recuperáveis (provado). Aberto: número de componentes entre
+   grafos com o mesmo número de ciclos; bipartido.
 3. **Quais grafos são gêmeos de um join?** (§6c, §6f) Primeira rodada no §6f: o fator (1+x) responde por 72% a 90%
    dos gêmeos, e o lema da folha (provado) explica cerca de 40% desses. §6g: dois lemas para o fator (1+2x),
    provados, explicam só 8% em n=9; o C6 fica de fora. §6h: família infinita P_{2m} ~ P_{m−1} ∪ C_{m+1},
@@ -556,5 +640,8 @@ node experimentos/i7-conexo-confere.js
 node experimentos/gemeos-join.js <pasta> 9
 node experimentos/gemeos-pendente.js <pasta> 9
 node experimentos/gemeos-ciclos.js <pasta> 9 30
+node experimentos/i7-floresta-cintura.js <pasta> 9
+node experimentos/i7-unicicos.js 13
+node experimentos/i7-comates.js 400
 node experimentos/i9-pares.js <arquivo de candidatos>
 ```

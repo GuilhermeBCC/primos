@@ -86,3 +86,7 @@ com `experimentos/polinomio-volta.js`, sobre todas as classes até n=8.
 - **2026-11-09, Zhang 2012 lido pelo corpo (PDF do Guilherme): vão fechado.**
   - Def. 3.1 / Teo. 3.2 (coindependence mates) é o princípio por trás dos lemas da folha, do pendente e do caminho pendurado; os lemas são receitas dentro dele. Novidade pequena.
   - Lema 2.5 = critério P|P do §6h; Lema 2.6 = P_{2m} ~ P_{m−1} ∪ C_{m+1}.
+- **2026-11-09, "voltar ao I7": as duas perguntas do §6e respondidas.**
+  - Floresta, cintura e nº de ciclos mais curtos são recuperáveis pelo I7 (provado; conferido em 288266 classes até n=9).
+  - Família infinita de pares conexo × desconexo com o mesmo I7: lema de colagem (análogo dos comates de Zhang para o I7), com base de 9 vértices.
+  - Scripts: `i7-floresta-cintura.js`, `i7-unicicos.js`, `i7-comates.js`. Detalhes no §6i do consolidado.

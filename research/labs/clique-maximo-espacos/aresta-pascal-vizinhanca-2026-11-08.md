@@ -119,6 +119,55 @@ de Pascal de G′ (zero ruins), e depois tire as f arestas de G′ − G (no má
 - Precedência: a identidade do §1 é uma recorrência de remoção de aresta, e é provável que já seja conhecida
   [juizo]. Não foi buscada.
 
+## 5b. Em grafos grandes, quase toda aresta é ruim
+
+Pedido do Guilherme ("Medir ruins em grande"). Script `experimentos/aresta-ruins-grande.js`:
+
+- G′ cordal vem de uma ordem de eliminação, por menor grau ou por menor preenchimento;
+- **etapa 1:** de K_n até G′, por ordem de Pascal;
+- **etapa 2:** de G′ até G, tirando as F arestas de preenchimento e contando as ruins. Fica a melhor de três
+  ordens: inversa, direta e gulosa (a gulosa só com F ≤ 3000).
+
+Conferência: `node aresta-ruins-grande.js conferir` deu `etapa 1 sem ruins em 320 de 320 | telescopio completo =
+forca bruta em 320 de 320` (n = 3..12). É mais evidência para o sentido "cordal ⇒ ordem de Pascal" do §2.
+
+Medição: `node aresta-ruins-grande.js medir "20:0.5;20:0.9;40:0.3;40:0.5;40:0.7;40:0.9;60:0.5;60:0.9;100:0.5;100:0.9;150:0.7;200:0.5;200:0.9" <brock200_2> <san200_0.7_1> <p_hat300-1>`
+(uma semente; arquivos DIMACS da nota de literatura, §7). M é o número de não-arestas, ou seja, de arestas
+tiradas de K_n. Melhor regra por linha:
+
+| grafo | n | M | F | ruins | ruins / M | vizinhança comum das ruins: média | máx |
+|---|--:|--:|--:|--:|--:|--:|--:|
+| G(20, 0.5) | 20 | 94 | 46 | 46 | 0.489 | 9.0 | 14 |
+| G(40, 0.5) | 40 | 392 | 243 | 239 | 0.610 | 19.7 | 29 |
+| G(40, 0.9) | 40 | 81 | 67 | 66 | 0.815 | 34.1 | 36 |
+| G(60, 0.5) | 60 | 883 | 601 | 601 | 0.681 | 30.8 | 49 |
+| G(100, 0.5) | 100 | 2450 | 1989 | 1969 | 0.804 | 54.2 | 84 |
+| G(100, 0.9) | 100 | 460 | 416 | 416 | 0.904 | 88.9 | 97 |
+| G(200, 0.5) | 200 | 10139 | 9019 | 9019 | 0.890 | 110.3 | 186 |
+| G(200, 0.9) | 200 | 2088 | 1995 | 1994 | 0.955 | 177.6 | 193 |
+| brock200_2 | 200 | 10024 | 9022 | 9022 | 0.900 | 111.6 | 188 |
+| san200_0.7_1 | 200 | 5970 | 5526 | 5526 | 0.926 | 139.7 | 192 |
+| p_hat300-1 | 300 | 33917 | 22497 | 22497 | 0.663 | 110.3 | 242 |
+
+(As outras linhas, com as duas regras, estão na saída.)
+
+Leitura:
+
+- **Quase toda aresta de preenchimento sai ruim.** Ruins ficou igual a F, ou poucas abaixo, em todas as linhas.
+- **A fração de ruins sobe com n:** em G(n, 0.5), `0.489` (n = 20), `0.610` (40), `0.681` (60), `0.804`
+  (100), `0.890` (200).
+- **O subproblema quase não encolhe.** A vizinhança comum das ruins tem em média cerca de metade de n em
+  G(n, 0.5), e quase n em G(n, 0.9). O número dessas arestas é o polinômio de um grafo quase do tamanho do
+  original.
+- **Conclusão para esta receita:** em grafos aleatórios e DIMACS desse tamanho, o número de Pascal (um inteiro
+  por aresta) cobre de `0.045` (G(200, 0.9)) a `0.337` (p_hat300-1) das arestas tiradas. O resto pede
+  recursão em grafos grandes. Não escala [juizo].
+
+O que fica de fora: a vizinhança comum foi medida em G′, que é mais denso que G. Uma ordem que misture as duas
+etapas, em vez de passar por um G′ fixo, pode ter menos ruins, porque o mínimo exato do §3 às vezes ficou
+abaixo do fill-in. Isso não foi medido em grande. O fill-in de grafos aleatórios densos deve ser grande de
+qualquer jeito [relato: de memória, NÃO LIDO].
+
 ## 6. Próximos passos sugeridos
 
 1. Provar o "só se" do §2 para ciclos induzidos de comprimento ≥ 5.

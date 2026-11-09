@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-11-08 | arquiteto | pedido do Guilherme em chat: relação do número da aresta com o resultado final | criacao | registra a identidade da aresta (número = polinômio da vizinhança comum), a hipótese ordem de Pascal <=> cordal conferida em todos os grafos n<=6, e o defeito limitado pelo fill-in | dc92370fb56e |
+| 2 | 2026-11-08 | arquiteto | pedido do Guilherme em chat: Medir ruins em grande | extensao | §5b: mede em G(n,p) até n=200 e DIMACS que quase toda aresta de preenchimento é ruim e o subproblema quase não encolhe; o número de Pascal não escala por esta receita | e6345a8812bf |

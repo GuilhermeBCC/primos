@@ -1,0 +1,80 @@
+// research-meta
+// id: research.labs.clique-maximo-espacos.experimentos.aresta-multipartida
+// tipo_documento: evidencia.codigo
+// estado_documental: rascunho
+// autoria: Guilherme Farias Lima
+// criado_em: 2026-11-08
+// atualizado_em: 2026-11-08
+// Pedido do Guilherme ("Sim, testa", sobre deixar o número da aresta ter sinal; eth-tensores-2026-11-08.md §3.2).
+// Se a vizinhança comum S da aresta tirada é multipartida completa, com partes de tamanhos s_1..s_r (cada parte
+// sem arestas dentro, toda parte ligada a toda outra), então C(G[S]) = Π (1 + s_i x): escolhe-se no máximo um
+// vértice por parte. O número da aresta é x² · Π (1 + s_i x): uma lista de inteiros pequenos. A linha de Pascal é o
+// caso de todas as partes com tamanho 1. É a forma fechada da soma com sinal (1+x)^c − x²(1+x)^(c−2) + ...
+// Pergunta: com esse número mais largo, o C4 deixa de travar? Quem fecha? Quantas ruins sobram em grafo grande?
+// Uso: node aresta-multipartida.js conferir | fecha | minimo | grande "n:p;..." [arquivos DIMACS]
+const fs = require('fs'), path = require('path');
+function rng(sem) { let s = sem >>> 0 || 1; return () => ((s = (s ^ (s << 13)) >>> 0, s = (s ^ (s >>> 17)) >>> 0, s = (s ^ (s << 5)) >>> 0) / 4294967296); }
+const B1 = 1n, Z = 0n, M32 = 0xffffffffn, bit = i => B1 << BigInt(i);
+const pc32 = x => { x -= (x >>> 1) & 0x55555555; x = (x & 0x33333333) + ((x >>> 2) & 0x33333333); return (((x + (x >>> 4)) & 0x0f0f0f0f) * 0x01010101) >>> 24; };
+const pc = x => { let c = 0; while (x) { c += pc32(Number(x & M32)); x >>= 32n; } return c; };
+const baixo = x => { let k = 0; while (!(x & M32)) { x >>= 32n; k += 32; } const w = Number(x & M32); return k + 31 - Math.clz32(w & -w); };
+const ehClique = (h, S) => { let x = S; while (x) { const v = baixo(x); x &= ~bit(v); if (x & ~h[v]) return false; } return true; };
+// partes da multipartida completa, ou null
+function partes(h, S) { const r = []; let R = S;
+  while (R) { const v = baixo(R), C = S & ~h[v]; let x = C; while (x) { const w = baixo(x); x &= ~bit(w); if ((S & ~h[w]) !== C) return null; } r.push(pc(C)); R &= ~C; }
+  return r; }
+const aleat = (n, p, s) => { const r = rng(s), g = Array(n).fill(Z); for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) if (r() < p) { g[i] |= bit(j); g[j] |= bit(i); } return g; };
+const completo = n => Array(n).fill(0).map((_, i) => ((B1 << BigInt(n)) - B1) & ~bit(i));
+const naoArestas = g => { const r = []; for (let i = 0; i < g.length; i++) for (let j = i + 1; j < g.length; j++) if (!(g[i] & bit(j))) r.push([i, j]); return r; };
+function polC(h, S) { const a = []; const rec = (P, k) => { a[k] = (a[k] || 0) + 1; let Q = P; while (Q) { const v = baixo(Q); Q &= ~bit(v); rec(Q & h[v], k + 1); } }; rec(S, 0); return a; }
+const prodPartes = ps => ps.reduce((a, s) => { const b = Array(a.length + 1).fill(0); a.forEach((c, k) => { b[k] += c; b[k + 1] += c * s; }); return b; }, [1]);
+const pascal = c => prodPartes(Array(c).fill(1));
+const boa = (h, u, v, regra) => { const S = h[u] & h[v]; return regra === 'clique' ? ehClique(h, S) : partes(h, S) !== null; };
+function minRuins(g, regra) { const n = g.length, ne = naoArestas(g), m = ne.length, alvo = 2 ** m - 1, dist = new Map([[0, 0]]), dq = [0];
+  const grafo = S => { const h = completo(n); for (let k = 0; k < m; k++) if (S >> k & 1) { const [u, v] = ne[k]; h[u] &= ~bit(v); h[v] &= ~bit(u); } return h; };
+  while (dq.length) { const S = dq.shift(), d = dist.get(S); if (S === alvo) return d; const h = grafo(S);
+    for (let k = 0; k < m; k++) if (!(S >> k & 1)) { const [u, v] = ne[k], c = boa(h, u, v, regra) ? 0 : 1, T = S | 1 << k, dt = dist.get(T);
+      if (dt === undefined || d + c < dt) { dist.set(T, d + c); c ? dq.push(T) : dq.unshift(T); } } }
+  return null; }
+function guloso(n, g, regra) { const h = completo(n), pend = naoArestas(g), ruins = []; let boas = 0;
+  while (pend.length) { let k = -1, kr = -1, m = Infinity;
+    for (let i = 0; i < pend.length; i++) { const [u, v] = pend[i]; if (boa(h, u, v, regra)) { k = i; break; } const c = pc(h[u] & h[v]); if (c < m) { m = c; kr = i; } }
+    const j = k >= 0 ? k : kr, [u, v] = pend[j]; pend[j] = pend[pend.length - 1]; pend.pop();
+    if (k >= 0) boas++; else ruins.push(pc(h[u] & h[v])); h[u] &= ~bit(v); h[v] &= ~bit(u); }
+  return { ruins, boas }; }
+function lerDimacs(arq) { const buf = fs.readFileSync(arq); let n = 0, g; const poe = (i, j) => { g[i] |= bit(j); g[j] |= bit(i); };
+  if (arq.endsWith('.b')) { const nl = buf.indexOf(10), L = Number(buf.slice(0, nl).toString()), pre = buf.slice(nl + 1, nl + 1 + L).toString();
+    n = Number(/^p\s+\S+\s+(\d+)/m.exec(pre)[1]); g = Array(n).fill(Z); let q = nl + 1 + L;
+    for (let i = 0; i < n; i++) { for (let j = 0; j < i; j++) if (buf[q + (j >> 3)] & (128 >> (j & 7))) poe(i, j); q += (i >> 3) + 1; } }
+  else for (const lin of buf.toString().split(/\r?\n/)) { const t = lin.trim().split(/\s+/); if (t[0] === 'p') { n = Number(t[2]); g = Array(n).fill(Z); } else if (t[0] === 'e' && t[1] !== t[2]) poe(t[1] - 1, t[2] - 1); }
+  return { n, g }; }
+const modo = process.argv[2];
+if (modo === 'conferir') {   // (1) C(multipartida) = Π(1 + s x); (2) telescópio com números multipartidos = força bruta
+  let ok1 = 0, t1 = 0, ok2 = 0, t2 = 0;
+  for (let n = 3; n <= 11; n++) for (const p of [.3, .5, .7, .9]) for (let s = 1; s <= 4; s++) { const g = aleat(n, p, n * 53 + s * 7 + p * 10), ne = naoArestas(g), r = rng(n * 3 + s);
+    // (1) em toda vizinhança comum multipartida que aparecer numa ordem aleatória
+    let h = completo(n), soma = pascal(n).slice(), so = true; t2++;
+    for (const [u, v] of ne.sort(() => r() - .5)) { const S = h[u] & h[v], ps = partes(h, S), c = polC(h, S);
+      if (ps) { t1++; const f = prodPartes(ps); if (f.length === c.length && f.every((x, k) => x === c[k])) ok1++; else console.log('ERRO produto', n, p, s); }
+      for (let k = 0; k < c.length; k++) soma[k + 2] = (soma[k + 2] || 0) - c[k]; h[u] &= ~bit(v); h[v] &= ~bit(u); }
+    const ref = polC(g, (B1 << BigInt(n)) - B1); if (ref.every((x, k) => x === soma[k]) && soma.slice(ref.length).every(x => !x)) ok2++; else console.log('ERRO telescopio', n, p, s); }
+  console.log('conferencia: C(multipartida) = produto (1 + s x) em', ok1, 'de', t1, '| telescopio = forca bruta em', ok2, 'de', t2, '(n=3..11)');
+} else if (modo === 'fecha') {
+  for (const n of [4, 5, 6]) { const pares = []; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) pares.push([i, j]);
+    let tot = 0, fc = 0, fm = 0; const contra = [];
+    for (let E = 0; E < 2 ** pares.length; E++) { const g = Array(n).fill(Z); pares.forEach(([i, j], k) => { if (E >> k & 1) { g[i] |= bit(j); g[j] |= bit(i); } });
+      tot++; const a = minRuins(g, 'clique') === 0, b = minRuins(g, 'multi') === 0; fc += a; fm += b; if (!b && contra.length < 3) contra.push(g.map(Number)); }
+    console.log(`n=${n}: grafos ${tot} | fecham com Pascal (clique) ${fc} | fecham com multipartido ${fm} | exemplos que nao fecham: ${contra.map(x => JSON.stringify(x)).join(' ')}`); }
+} else if (modo === 'minimo') {
+  console.log('n | p | grafos | soma min ruins: clique | multipartido');
+  for (const n of [6, 7, 8]) for (const p of [.4, .6, .8]) { let t = 0, a = 0, b = 0;
+    for (let s = 1; s <= 60 && t < 30; s++) { const g = aleat(n, p, n * 389 + s * 17 + p * 10); if (naoArestas(g).length > 16) continue; t++; a += minRuins(g, 'clique'); b += minRuins(g, 'multi'); }
+    console.log(`${n} | ${p} | ${t} | ${a} | ${b}`); }
+} else if (modo === 'grande') {
+  const casos = [];
+  for (const s of (process.argv[3] || '').split(';').filter(Boolean)) { const [n, p] = s.split(':').map(Number); casos.push([`G(${n},${p})`, n, aleat(n, p, n * 31 + 1)]); }
+  for (const arq of process.argv.slice(4)) { const { n, g } = lerDimacs(arq); casos.push([path.basename(arq), n, g]); }
+  console.log('grafo | n | M | ruins guloso clique | /M | ruins guloso multipartido | /M | ms');
+  for (const [nome, n, g] of casos) { const t0 = Date.now(), a = guloso(n, g, 'clique').ruins.length, b = guloso(n, g, 'multi').ruins.length, M = naoArestas(g).length;
+    console.log(`${nome} | ${n} | ${M} | ${a} | ${(a / M).toFixed(3)} | ${b} | ${(b / M).toFixed(3)} | ${Date.now() - t0}`); }
+} else console.log('uso: conferir | fecha | minimo | grande "n:p;..." [arquivos DIMACS]');

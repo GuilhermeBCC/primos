@@ -10,6 +10,7 @@
 // k+1 vivos que formam clique dão ω = k+1 (§35); senão a busca comum roda só nos vivos). Sem CEDO. O primeiro que
 // prova vence e encerra o outro; LIMITE ms por grafo. Grafos: as famílias das §29, §33, §34.
 // Base copiada de escada-alvo.js.
+// Acréscimo (2026-11-09, §39): argumento "J:t:m:p,..." monta junções de t cópias de G(m,p) (rng(31)) sem 20 arestas.
 function rng(s) { return () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 function omega(A, V0) { let best = 0; function cores(P) { const cl = []; for (const v of P) { let c = 0; while (cl[c] && cl[c].some(u => A[v][u])) c++; (cl[c] = cl[c] || []).push(v); } const o = []; cl.forEach((x, c) => x.forEach(v => o.push([v, c + 1]))); return o; }
   (function rec(t, P) { if (!P.length) { if (t > best) best = t; return; } const o = cores(P); for (let i = o.length - 1; i >= 0; i--) { const [v, c] = o[i]; if (t + c <= best) return; rec(t + 1, o.slice(0, i).map(([u]) => u).filter(u => A[v][u])); } })(0, V0); return best; }
@@ -255,7 +256,10 @@ else {
   const sel = (process.argv[2] || "todos").split(",");
   console.log(`FINAL | LIMITE=${LIMITE} ms por grafo`);
   console.log("FINAL | grafo | n | vencedor | ω provado | ms ate a prova | busca comum | escada+nucleo");
-  (async () => { for (const [nome, f] of graf.filter(([x]) => sel[0] === "todos" || sel.some(s => x.includes(s)))) { const A = f(), t0 = performance.now();
+  // "J:t:m:p" = junção de t cópias de G(m,p) (rng(31)) sem 20 arestas, rótulos rng(5)
+  const lista = sel[0].startsWith("J:") ? sel.map(x => { const [, t, m, p] = x.split(":"); return [`juncao de ${t} G(${m},${p}) sem 20 arestas`, () => pj(sorteado(+m, +p, rng(31)), +t)]; })
+    : graf.filter(([x]) => sel[0] === "todos" || sel.some(s => x.includes(s)));
+  (async () => { for (const [nome, f] of lista) { const A = f(), t0 = performance.now();
       const res = await new Promise(ok => { const ws = [], fim = {}; let feito = false;
         const acabar = venc => { if (feito) return; feito = true; clearTimeout(tm); ws.forEach(x => x.terminate()); ok({ venc, fim }); };
         const tm = setTimeout(() => acabar(null), LIMITE);

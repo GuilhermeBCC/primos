@@ -821,6 +821,71 @@ grafo passa da borda de cima.
   dá a cota em função de m. A C4 precisa de uma relação entre (m, t, q), e essa é uma lacuna aberta, não uma
   ferramenta pronta.
 
+### 6m. A Conjectura C4 por trocas de sinal: provada fora de uma janela estreita
+
+Pedido do Guilherme ("provar o cúbico da C4"). Fontes:
+- `node experimentos/omega4-c4-pecas.js <pasta> 10`: confere cada peça abaixo em todo grafo com ω = 4 e C4, até n = 10;
+- `node experimentos/omega4-estrela.js <pasta> 10`.
+
+Notação: P = 1 + nx + mx² + tx³ + qx⁴, ω = 4. "C4" quer dizer m² ≥ 4nt e t² ≥ 4mq. O método é o de Kurtz: 4 trocas de
+sinal em (−∞, 0) dão 4 raízes reais.
+
+**Fato L0 (grafo).** 4q < nt. *Prova:* cada K4 contém 4 triângulos, e cada triângulo está em no máximo n − 3 K4.
+Então 4q ≤ (n − 3)t < nt. ∎
+
+**Lema A (provado, elementar).** Sob C4, com x0 = −t/(2q) e x1 = −m/(2t), vale x0 < x1 < 0, P(x0) < 0 e P(x1) > 0.
+Logo P tem uma raiz em (x0, x1) e uma em (−∞, x0).
+
+*Prova.*
+- x0 < x1 ⟺ mq < t², o que vale porque t² ≥ 4mq.
+- P(x0) = 1 + nx0 + x0²(m + tx0 + qx0²). O parêntese vale m − t²/(4q) ≤ 0. Então P(x0) ≤ 1 − nt/(2q) < 0, por L0.
+- P(x1) = 1 + x1(n + mx1 + tx1²) + qx1⁴. O parêntese vale n − m²/(4t) ≤ 0 e x1 < 0. Então P(x1) ≥ 1. ∎
+
+**Redução.** Raízes reais são negativas (coeficientes positivos). Contando paridade, (x1, 0) tem um número par de
+raízes. Então **basta achar y ∈ (x1, 0) com P(y) ≤ 0**: daí as 4 raízes são reais, contadas com multiplicidade.
+
+**Lema B (provado, elementar): o caso 4m ≤ n².** Use y = −n/(2m). Então y ∈ (x1, 0), porque nt < m².
+- Conta: 16m⁴·P(y) = 16m⁴ − 4n²m³ − 2tn³m + qn⁴.
+- Por C4, q ≤ t²/(4m) e t ≤ m²/(4n). Então qn⁴/(16m⁴) ≤ tn³/(256m³).
+- Logo P(y) ≤ (1 − n²/(4m)) − 31tn³/(256m³) < 0. ∎
+
+**Lema C (provado, com Razborov): acima de 8n²/27 a C4 não tem grafo.** Ponha a = m/n² e b = t/n³.
+- Se a > 4/13, Goodman (t ≥ m(4m − n²)/(3n), isto é, b ≥ a(4a − 1)/3) já dá b > a²/4. Isso contradiz m² ≥ 4nt.
+- Se 8/27 < a ≤ 4/13, usa-se a cota de Razborov, como no Corolário 2 do §6k.
+- [LIDO — Goodman de memória, não conferido em fonte; Razborov como no §6k.] ∎
+
+**O que sobra: a janela n²/4 < m ≤ 8n²/27.** O ponto de teste é y_R = −1/(x·n), com x = (1 + √(1 − 3m/n²))/3. y_R é
+a raiz dupla do cúbico no extremo de Razborov (§6k).
+- O cúbico Q = 1 + nx + mx² + tx³ é linear em t. Então Q(y_R) = −(t − T₋)/(xn)³.
+- Daí **P(y_R) ≤ 0 ⟺ (★) q ≤ x·n·(t − T₋)**. A redução também precisa de y_R > x1. O script confere isso; não
+  foi provado. Em palavras: cada K4 tem que ser "pago" com triângulos acima do
+  mínimo de Razborov.
+- (★) é **apertada**. No tripartido completo (p, p, r) com uma aresta a mais dentro de uma parte de tamanho p,
+  P(−1/p) = 0 exatamente. Ali o complemento é desconexo, e P = (1 + px + x²)(1 + px)(1 + rx) [conta à mão; a família
+  foi varrida até p, r ≤ 60 sem contraexemplo à C4, com um script de rascunho fora do repositório].
+
+**Medido** (fonte: `omega4-c4-pecas.js`):
+
+| n | ω = 4 e C4 | falhas de L0 / Lema A | caso 4m ≤ n² (falhas do Lema B) | a > 8/27 | janela | y_R dá P ≤ 0 |
+|---|---|---|---|---|---|---|
+| 8 | 106 | 0 / 0 | 78 (0) | 0 | 28 | 28 |
+| 9 | 8733 | 0 / 0 | 8243 (0) | 0 | 490 | 490 |
+| 10 | 905942 | 0 / 0 | 899429 (0) | 0 | 6513 | 6513 |
+
+**(★) não é uma desigualdade de grafo geral** (fonte: `omega4-estrela.js`). Com n = 10 e n²/4 ≤ m ≤ n²/3:
+- 128 de 3381007 grafos violam (★);
+- desses, 31 têm ω = 4;
+- nenhum dos 34040 grafos com ω = 4 e C4 viola.
+
+O grafo de menor folga em n = 9 é (m, t, q) = (27, 33, 23), entre todos os grafos. Ele tem t² < 4mq, então é a outra metade da C4 que segura.
+
+**Estado.**
+- C4 está provada no caso 4m ≤ n². Isso é elementar e cobre 899429 de 905942 grafos em n = 10.
+- C4 é vazia acima de 8n²/27 (Goodman e Razborov).
+- Fica **aberto um lema só**: na janela n²/4 < m ≤ 8n²/27, C4 ⇒ (★). Ele pede um resultado de estabilidade, do tipo
+  "perto do extremo de Razborov, cada K4 custa triângulos". Não foi provado.
+- Tudo é rascunho, sem parecer do revisor-critico.
+
 ## 7. O que está aberto (lista para a próxima rodada)
 
 1. **Precedência da fórmula de todo k** (§3, §4). Ler Hoede & Li 1994 pelo corpo e buscar "Taylor expansion of the
@@ -834,7 +899,7 @@ grafo passa da borda de cima.
    provada aqui e JÁ CONHECIDA (Zhang 2012; Beaton–Brown–Cameron 2019; Ng 2022, que resolvem caminhos e ciclos por
    inteiro). Aberto: o resto das duas portas e os fatores maiores. Lemas do §6f e do §6g: casos do princípio de
    comates de Zhang 2012.
-4. **Desigualdade (n, m, t) para raízes reais em ω = 3** (§6d). RESPONDIDA no §6k, com Razborov como caixa-preta: exata 27t ≤ 9mn − 2n³ + 2(n² − 3m)^{3/2}; suficiente m² ≥ 4nt. Aberto: uma prova sem Razborov. ω = 4 no §6l: regra geral (Proposição G) provada; Conjectura C4 (m² ≥ 4nt e t² ≥ 4mq ⇒ raízes reais) aberta, zero exceções até n = 10.
+4. **Desigualdade (n, m, t) para raízes reais em ω = 3** (§6d). RESPONDIDA no §6k, com Razborov como caixa-preta: exata 27t ≤ 9mn − 2n³ + 2(n² − 3m)^{3/2}; suficiente m² ≥ 4nt. Aberto: uma prova sem Razborov. ω = 4 no §6l: regra geral (Proposição G) provada; Conjectura C4 (m² ≥ 4nt e t² ≥ 4mq ⇒ raízes reais) aberta, zero exceções até n = 10. §6m: C4 provada para 4m ≤ n² (elementar) e vazia acima de 8n²/27; falta só a janela, reduzida à desigualdade (★) q ≤ x·n·(t − T₋) sob C4.
 5. **I9 também quebra?** (§5) A pergunta aberta é onde cada degrau da escada I8 → I9 → … perde informação.
 6. **Precedência de I8/I9** (`OP-971`).
 
@@ -860,5 +925,7 @@ node experimentos/i7-bipartido.js <pasta> 9
 node experimentos/omega3-raizes.js <pasta> 10 9
 node experimentos/omega4-raizes.js <pasta> 10
 node experimentos/omega4-direcao.js <pasta> 9
+node experimentos/omega4-c4-pecas.js <pasta> 10
+node experimentos/omega4-estrela.js <pasta> 10
 node experimentos/i9-pares.js <arquivo de candidatos>
 ```

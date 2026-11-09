@@ -99,3 +99,7 @@ com `experimentos/polinomio-volta.js`, sobre todas as classes até n=8.
 - **2026-11-09, "mesma coisa em ω=4": regra geral provada, ω=4 com conjectura aberta.**
   - Proposição G (todo ω): P real ⟺ as densidades de cliques de G são as de um k-partido completo inflado.
   - ω=4: 2250512 de 7269487 grafos não reais em n=10. m² ≥ 4nt e t² ≥ 4mq: zero não reais em 905942 (Conjectura C4); cada metade sozinha falha (`omega4-raizes.js <pasta> 10`). Falha sem direção única (`omega4-direcao.js`). §6l do consolidado.
+- **2026-11-09, "provar o cúbico da C4": C4 provada fora de uma janela estreita.**
+  - Caso 4m ≤ n²: provado e elementar (método de Kurtz + fato 4q < nt). Cobre 899429 de 905942 grafos C4 em n=10 (`omega4-c4-pecas.js <pasta> 10`).
+  - Acima de 8n²/27: C4 vazia (Goodman e Razborov).
+  - Janela n²/4 < m ≤ 8n²/27: reduzida a (★) q ≤ x·n·(t − T₋). É apertada, falha em grafos gerais (128 em n=10) e nunca falha sob C4 (`omega4-estrela.js`). Aberto. §6m do consolidado.

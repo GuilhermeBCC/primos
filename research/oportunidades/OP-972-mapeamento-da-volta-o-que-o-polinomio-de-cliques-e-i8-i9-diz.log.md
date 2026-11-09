@@ -30,3 +30,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | 12 | 2026-11-09 | arquiteto | pedido do Guilherme em chat: bipartido pelo I7 | extensao | anota que bipartido não é recuperável pelo I7, com família infinita | 4843c035ace7 |
 | 13 | 2026-11-09 | arquiteto | pedido do Guilherme em chat: raízes reais ω=3 | extensao | Andamento: rodada 'raízes reais ω=3' respondeu a hipótese do §6d no §6k do consolidado | 45bb79f9b5d2 |
 | 14 | 2026-11-09 | arquiteto | pedido do Guilherme em chat: mesma coisa em ω=4 | extensao | Andamento: rodada 'mesma coisa em ω=4' (§6l do consolidado) | c14a27dfd546 |
+| 15 | 2026-11-09 | arquiteto | pedido do Guilherme em chat: provar o cúbico da C4 | extensao | Andamento: rodada 'provar o cúbico da C4' (§6m do consolidado) | d1ec48fb4017 |

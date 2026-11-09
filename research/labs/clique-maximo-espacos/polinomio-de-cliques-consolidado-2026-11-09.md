@@ -161,9 +161,9 @@ diferentes, e a coluna mostra o menor (arestas no formato `u-v`).
 | só raízes reais | SIM | SIM |
 | sequência de graus | NÃO, n=4: `1-2 0-3` × `1-3 2-3` | SIM |
 | regular, grau máx./mín., vértices isolados | NÃO, n=4 | SIM |
-| conexo, nº de componentes | NÃO, n=5: `1-3 2-3 0-4 2-4` × `1-3 2-3 1-4 2-4` | SIM |
-| floresta | NÃO, n=5 (mesmo par) | SIM |
-| cordal | NÃO, n=5 (mesmo par) | SIM |
+| conexo, nº de componentes | NÃO, n=5: `1-3 2-3 0-4 2-4` × `1-3 2-3 1-4 2-4` | SIM até 8; **NÃO, n=9** (§6e) |
+| floresta | NÃO, n=5 (mesmo par) | SIM até 8 |
+| cordal | NÃO, n=5 (mesmo par) | SIM até 8; **NÃO, n=9** (§6e) |
 | α (independência) | NÃO, n=4 | SIM |
 | complemento conexo (não é join) | NÃO, n=4: P4 × K_{1,3} | SIM |
 | bipartido | NÃO, n=5 | **NÃO, n=8**: `2-3 3-4 2-5 4-5 0-6 1-6 5-6 0-7 1-7 4-7` × `2-3 1-4 0-5 4-5 1-6 3-6 5-6 0-7 2-7 4-7` |
@@ -182,9 +182,57 @@ diferentes, e a coluna mostra o menor (arestas no formato `u-v`).
   x^(n−1) y^(m−d) conta os vértices de grau d. ∎
 - *α.* α = o maior k com coeficiente de x^k y^0 diferente de zero. ∎
 - *O I7 do complemento é função do I7:* basta trocar y^e por y^(C(k,2)−e) em cada camada x^k. Por isso, tudo que o
-  I7 recupera de G, ele também recupera do complemento. ∎ Aplicação **condicional**: "complemento conexo" é
-  recuperável sempre que "conexo" for, e "conexo" só está conferido até n=8, sem prova (próximo item).
-- *Conexo, nº de componentes, floresta, cordal:* recuperáveis até n=8 **sem prova**. É hipótese aberta.
+  I7 recupera de G, ele também recupera do complemento. ∎
+- *Conexo e cordal:* recuperáveis até n=8, mas **refutados em n=9** (§6e). Floresta: recuperável até n=8, sem
+  prova e sem teste além disso.
+
+### 6e. I7 não decide se o grafo é conexo (refutado, 2026-11-09)
+
+Pedido do Guilherme: provar que I7 decide "conexo". Antes da prova, o teste foi estendido, e a hipótese caiu.
+
+Fonte: `experimentos/i7-conexo.c` (compilado com `gcc -O2`). Para cada classe de n, ele:
+- calcula a tabela I7 e o hash dela;
+- ordena por hash;
+- confere com a tabela exata todo grupo que mistura conexo e desconexo.
+
+Hash diferente prova tabela diferente. Então nenhum par escapa: só os grupos mistos precisam da conferência exata.
+
+| n | classes | conexas | grupos mistos | pares exatos conexo × desconexo |
+|---|---|---|---|---|
+| 5 | 34 | 21 | 0 | 0 |
+| 6 | 156 | 112 | 0 | 0 |
+| 7 | 1044 | 853 | 0 | 0 |
+| 8 | 12346 | 11117 | 0 | 0 |
+| 9 | 274668 | 261080 | 1 | **1** |
+| 10 | 12005168 | 11716571 | 1 | **1** |
+
+**Controles.**
+- Modo `dup` em n=8: o arquivo é lido duas vezes, e os 24692 registros acham o gêmeo de hash igual.
+- As contagens de conexas (11117, 261080, 11716571) são as conhecidas para n = 8, 9, 10. Isto é de memória: a
+  OEIS A001349 não foi aberta nesta rodada.
+
+**O par de n = 9.** Conferido por um segundo caminho: força bruta independente em `experimentos/i7-conexo-confere.js`.
+Os dois grafos têm I7 igual e graus 1,2,2,2,2,2,2,2,3.
+
+| grafo | arestas | o que é |
+|---|---|---|
+| A, desconexo | `3-4 3-5 4-5 1-6 2-6 0-7 1-8 2-8 7-8` | triângulo {3,4,5} ∪ quadrado 1-6-2-8 com cauda 8-7-0 |
+| B, conexo | `2-3 4-5 1-6 5-6 0-7 4-7 1-8 2-8 3-8` | triângulo {2,3,8} com cauda 8-1-6-5-4-7-0 |
+
+**O mesmo par refuta "cordal".** Lendo as arestas da tabela:
+- A tem o quadrado induzido 1-6-2-8. As arestas 1-2 e 6-8 faltam, então A não é cordal.
+- B é conexo, com 9 vértices e 9 arestas, então tem um ciclo só, o triângulo. Logo B é cordal. ∎
+
+**O par de n = 10** tem a mesma forma: um triângulo mais um quadrado com árvores × um triângulo com árvore.
+- desconexo: `2-3 4-5 4-6 5-6 1-7 3-8 7-8 0-9 2-9 8-9`
+- conexo: `3-4 2-6 5-6 1-7 5-7 3-8 4-8 0-9 2-9 8-9`
+
+**Não é uma família simples.** O palpite natural seria "girino T(3,L) × K3 ∪ T(4,L−4)", onde girino é um ciclo
+com um caminho pendurado. Ele só dá I7 igual em L = 6, e falha para os outros L de 4 a 14 (`experimentos/i7-conexo-confere.js`).
+
+**Leitura (juízo).** O I7 conta subconjuntos por tamanho e número de arestas. Por isso ele não distingue "o
+triângulo está no mesmo pedaço que o quadrado" de "estão separados", e as caudas compensam as contagens. Não há
+família infinita medida: são 2 pares em 12 milhões de classes.
 
 ### 6c. A volta do produto (V3): fatorar = ser gêmeo de um join
 
@@ -239,8 +287,8 @@ garante raízes reais e cobre a maioria dos 5601. Ainda não foi formulada nem t
 
 1. **Precedência da fórmula de todo k** (§3, §4). Ler Hoede & Li 1994 pelo corpo e buscar "Taylor expansion of the
    multivariate independence polynomial". (`OP-972`)
-2. **I7 recupera conexo e cordal para todo n?** (§6b) Há hipótese de prova para conexo via o baralho de I7, ainda
-   não escrita.
+2. ~~I7 recupera conexo e cordal para todo n?~~ **Não:** refutado em n=9 (§6e). Aberto: existe família infinita
+   desses pares? E "floresta" é recuperável?
 3. **Quais grafos são gêmeos de um join?** (§6c) Há 4244 até n=8, e a menor família é P4 ~ K_{1,3}.
 4. **Desigualdade (n, m, t) para raízes reais em ω = 3** (§6d).
 5. **I9 também quebra?** (§5) A pergunta aberta é onde cada degrau da escada I8 → I9 → … perde informação.
@@ -256,5 +304,7 @@ node experimentos/polinomio-por-vertice.js
 node experimentos/polinomio-isomorfismo.js <pasta> 9
 node experimentos/polinomio-dicionario.js <pasta> 8
 node experimentos/polinomio-volta.js <pasta> 8
+gcc -O2 -o i7c experimentos/i7-conexo.c && ./i7c <pasta>/c9.bin 9
+node experimentos/i7-conexo-confere.js
 node experimentos/i9-pares.js <arquivo de candidatos>
 ```

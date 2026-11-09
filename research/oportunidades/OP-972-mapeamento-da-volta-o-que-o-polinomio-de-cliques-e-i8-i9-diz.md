@@ -55,3 +55,8 @@ com `experimentos/polinomio-volta.js`, sobre todas as classes até n=8.
   - I7 recupera graus, α, conexo, cordal e join até n=8.
   - I7 falha em bipartido (n=8) e em χ, diâmetro e garra no complemento (n=7).
 - **Precedência da fórmula de todo k:** continua aberta.
+- **2026-11-09, pedido "provar conexo pelo I7": REFUTADO.**
+  - `experimentos/i7-conexo.c`, exaustivo, achou 1 par em n=9 e 1 par em n=10 (conexo × desconexo com I7 igual); 0 pares até n=8.
+  - Conferido por força bruta em `experimentos/i7-conexo-confere.js`.
+  - O par de n=9 também derruba "I7 decide cordal".
+  - Detalhes no §6e do consolidado.

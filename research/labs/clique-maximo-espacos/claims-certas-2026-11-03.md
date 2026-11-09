@@ -1291,11 +1291,35 @@ também a busca comum na ordem de montagem, depois da escada, na mesma thread.
 - O plantado não é falha do teto: o guloso acha 25 e ω = 26, então descascar K_26 tem de deixar o clique vivo. Os
   26 vivos batem com a M73. [hipotese] São o próprio clique plantado.
 
+## 35. Os vivos do plantado são o clique (acréscimo de 2026-11-09)
+
+Pedido do Guilherme: testar se os 26 vivos do plantado (M73, §34) formam o clique. Script:
+`experimentos/escada-alvo.js`, agora com a regra abaixo (`BB=1 node experimentos/escada-alvo.js P120,G70`). Para
+saber quais vértices são o clique plantado, o script refaz o sorteio de `plantado()` com a mesma semente (29).
+
+A regra nova: se o descascar de K_{k+1} deixa exatamente k+1 vivos e eles formam clique, então ω = k+1.
+Prova em poucas linhas:
+- ω >= k+1, porque os vivos formam um K_{k+1}.
+- O descascar nunca mata vértice de um K_{k+1}. Se existisse um K_{k+2}, cada um dos seus k+2 vértices está num
+  K_{k+1} dentro dele, então os k+2 sobreviveriam. Mas só k+1 sobreviveram. Logo não há K_{k+2}, e ω = k+1.
+
+Saída do script:
+
+| grafo | k | vivos após nível 2 | ms total | veredito | busca comum: ω, nós, ms |
+|---|---|---|---|---|---|
+| plantado n=120 s=26 | 25 | 26, formam K_26, 26 de 26 no clique plantado | 2414 | prova ω = 26 | 26, 20696, 65 |
+| G(70,0.7) | 13 | 0 | 264 | prova ω = 13 | 13, 645, 1 |
+
+- **M91.** A M73 se confirma: os 26 vivos são exatamente o clique plantado, e com a regra nova a escada prova
+  ω = 26 sozinha. Antes ela parava em "não provou" porque o guloso achou só 25.
+- A busca comum ainda é mais rápida no plantado: 2414 ms contra 65 ms, cerca de 37× (`node -e`, chat de
+  2026-11-09).
+
 ## Próximo passo
 
 - Nos sorteados densos, o custo está no descascar de nível 2 (milhares de escadas). Medir se um teto mais barato
   por aresta (degrau só até r pequeno) basta ali, já que a busca comum gasta só 6486 a 49219 nós.
-- Quando o descascar deixa exatamente k+1 vivos (plantado), testar se eles formam um K_{k+1}: isso dá ω = k+1.
+- Generalizar a M91: quando sobram mais de k+1 vivos, rodar a busca comum só neles (o núcleo que sobrou).
 - Baratear o teste "fecha K_{r+1}?" na montagem das peças (M86).
 - Entender por que a escada leva 446214 ms em t=12 e 1315 ms em t=14: qual teto fecha e qual não.
 - Procurar grafos em que a busca comum é ruim em toda ordem, e rodar a corrida neles.

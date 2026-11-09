@@ -328,6 +328,65 @@ grafo pequeno e falha quando n cresce. Mas não são a mesma afirmação:
 
 A proposição acima prova a versão "número da aresta". A hipótese da escada continua sem prova.
 
+## 5f. Quanto a janela cresce
+
+Pedido do Guilherme: "descubra o quanto essa janela cresce". Script `experimentos/aresta-janela.js`.
+
+**Definição.** A janela w(G) é o menor k tal que existe uma ordem de K_n até G, com passos que tiram arestas F
+com |V(F)| ≤ k, em que todo passo é bom. Sempre w(G) ≤ n: um passo só, saindo de K_n, é bom, porque em K_n toda
+vizinhança comum é clique. Esse passo é a fórmula de inclusão-exclusão do §3 da nota de remoção. Pelo §5e,
+w(G) ≥ s + 2 quando dois não-vizinhos têm, na vizinhança comum, um conjunto independente de tamanho s ≥ 2.
+
+**Janela exata em grafo pequeno** (`node aresta-janela.js pequeno`; n = 4, 5 todos ou 600 primeiros, n = 6, 7
+amostra de 600, só grafos com até 9 não-arestas, ou seja, densos):
+
+| n | grafos | janela = piso | janela > piso | distribuição da janela |
+|---|--:|--:|--:|---|
+| 4 | 64 | 64 | 0 | 2: 61, 4: 3 |
+| 5 | 600 | 583 | 17 | 2: 503, 4: 84, 5: 13 |
+| 6 | 600 | 483 | 117 | 2: 306, 4: 182, 5: 88, 6: 24 |
+| 7 | 600 | 264 | 336 | 2: 139, 4: 135, 5: 99, 6: 128, 7: 99 |
+
+- Janela 2 aconteceu exatamente nos cordais (`61 de 61`, `503 de 503`, `306 de 306`, `139 de 139`).
+- Janela 3 não apareceu em nenhum grafo.
+- **A fração que só fecha com a janela do grafo inteiro sobe:** `3` de 64 (n = 4), `13` de 600 (n = 5), `24` de
+  600 (n = 6), `99` de 600 (n = 7).
+- O piso do K_{2,s} fica fraco com n: em n = 7, a janela passou dele em `336` de 600.
+
+**Famílias fixas** (`node aresta-janela.js familias`):
+
+- C4, C5 e C6 têm janela `4`: o ciclo não faz a janela crescer;
+- K_{2,2}, K_{2,3} e K_{2,4} têm janela `4`, `5` e `6`, igual ao piso s + 2, que é o grafo inteiro.
+
+**Piso em grafo grande** (`PARES=300 node aresta-janela.js grande "25:0.5;50:0.5;100:0.5;200:0.5;400:0.5;800:0.5;25:0.9;50:0.9;100:0.9;200:0.9;400:0.9;800:0.9;100:0.7;200:0.7;400:0.7" <brock200_2> <san200_0.7_1> <p_hat300-1> <san400_0.7_1>`).
+Olha até 300 pares de não-vizinhos, os de maior vizinhança comum. Qualquer par vale como piso, então a amostra
+não invalida o piso; só pode deixá-lo mais baixo que o verdadeiro.
+
+| G(n, p) | 25 | 50 | 100 | 200 | 400 | 800 |
+|---|--:|--:|--:|--:|--:|--:|
+| p = 0.5 | 6 | 8 | 10 | 11 | 13 | 14 |
+| p = 0.7 | | | 8 | 9 | 10 | |
+| p = 0.9 | 5 | 5 | 6 | 6 | 7 | 7 |
+
+DIMACS: brock200_2 `12`, san200_0.7_1 `11`, p_hat300-1 `18`, san400_0.7_1 `13`.
+
+Leitura:
+
+- **O piso cresce como um logaritmo.** Cada vez que n dobra, ele sobe 1 ou 2 em p = 0.5. O K_{2,s} precisa de um
+  conjunto independente dentro da vizinhança comum, e em G(m, p) o maior independente tem cerca de
+  2 log_{1/(1−p)} m vértices [relato: resultado clássico de grafos aleatórios, de memória, NÃO LIDO]. Por isso o
+  piso sobe devagar e é mais baixo nos densos.
+- **A janela verdadeira parece crescer bem mais rápido** [hipotese]. Em n ≤ 7, uma fração crescente dos grafos só
+  fecha com a janela do grafo inteiro, e o piso deixa de acertar. Só o piso foi medido em grande.
+- **Consequência condicional** [juizo]. Um passo de janela k tira até C(k, 2) arestas, e o número dele tem até
+  2^C(k,2) linhas de Pascal. Se toda janela fosse O(log n) e a ordem fosse fácil de achar, a contagem de cliques
+  sairia em tempo 2^O(log² n). Isso contrariaria a hipótese do tempo exponencial (ETH), pela qual clique máximo
+  não sai em 2^o(n) [relato: de memória, NÃO LIDO]. Então, se a ETH vale, ou a janela de pior caso não é
+  O(log n), ou achar a ordem é difícil.
+
+**Resumo:** log n ≲ w(G) ≤ n. O piso logarítmico está provado e medido até n = 800. O teto n é trivial. Os dados
+exatos (n ≤ 7) puxam para perto do teto.
+
 ## 6. Próximos passos sugeridos
 
 1. Provar o "só se" do §2 para ciclos induzidos de comprimento ≥ 5.

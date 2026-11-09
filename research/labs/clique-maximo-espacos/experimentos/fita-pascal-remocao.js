@@ -57,3 +57,38 @@ for (let n = 2; n <= 12; n++) for (let m = 1; 2 * m <= n; m++) {
   t3++; if (p.some((q, k) => q !== c[k])) f3++;
 }
 console.log(`(3) m arestas disjuntas, n=2..12: testes=${t3} falhas=${f3}`);
+
+// (4) segunda aresta (acréscimo de 2026-11-09). Dois casos, a menos de simetria: as arestas não se tocam, ou se tocam.
+// Confere, para n = 3..10 e TODO par de arestas (e1, e2):
+//   (a) zeros novos ao tirar e2 = uw de G1 = K_n − e1 são exatamente {u,w} ∪ S, S clique de G1[N(u)∩N(w)];
+//       disjuntas: essa vizinhança é K_{n−2} − e1 (cópia da fita REMOVIDA, menor); se tocam: é K_{n−3} (cópia CHEIA);
+//   (b) polinômio: disjuntas (1+2x)²(1+x)^(n−4); se tocam (1+3x+x²)(1+x)^(n−3);
+//   (c) zeros totais na camada k: disjuntas 2C(n−2,k−2) − C(n−4,k−4); se tocam 2C(n−2,k−2) − C(n−3,k−3).
+const mostra2 = (aus, rot) => { const t = fita(n0, aus), t1 = fita(n0, aus.slice(0, 1));
+  console.log(`${rot.padEnd(18)}: ${linha(t)}   camadas=${camadas(n0, t).join(',')}`);
+  console.log(`${''.padEnd(18)}  zeros novos: ${ord.filter(x => t1[x] && !t[x]).map(nome).join(' ')}`); };
+console.log(`\n(4) segunda aresta, n=5`);
+mostra2([[0, 1], [2, 3]], 'sem {01},{23}');
+mostra2([[0, 1], [0, 2]], 'sem {01},{02}');
+let t4 = 0, f4 = 0; const casos = { disjuntas: 0, tocam: 0 };
+for (let n = 3; n <= 10; n++) {
+  const E = []; for (let v = 1; v < n; v++) for (let u = 0; u < v; u++) E.push([u, v]);
+  for (let i = 0; i < E.length; i++) for (let j = 0; j < E.length; j++) if (i !== j) {
+    const e1 = E[i], [u, w] = E[j], t1 = fita(n, [e1]), t2 = fita(n, [e1, E[j]]);
+    const toca = e1.includes(u) || e1.includes(w); casos[toca ? 'tocam' : 'disjuntas']++;
+    // (a) zeros novos = {u,w} ∪ cliques de G1 na vizinhança comum
+    const adj1 = (a, b) => a !== b && !((a === e1[0] && b === e1[1]) || (a === e1[1] && b === e1[0]));
+    const comum = [...Array(n).keys()].filter(z => z !== u && z !== w && adj1(u, z) && adj1(w, z));
+    const esperado = new Set(); const base = (1 << u) | (1 << w);
+    for (let s = 0; s < 1 << comum.length; s++) { const vs = comum.filter((_, b) => s >> b & 1);
+      if (vs.every((a, p) => vs.every((b, q) => p >= q || adj1(a, b)))) esperado.add(base | vs.reduce((m, z) => m | 1 << z, 0)); }
+    const novos = []; for (let x = 0; x < 1 << n; x++) if (t1[x] && !t2[x]) novos.push(x);
+    t4++; if (novos.length !== esperado.size || novos.some(x => !esperado.has(x))) f4++;
+    t4++; if (comum.length !== (toca ? n - 3 : n - 2) || (!toca && !(comum.includes(e1[0]) && comum.includes(e1[1])))) f4++;
+    // (b) polinômio e (c) zeros por camada
+    const c = camadas(n, t2), p = toca ? polyMul([1, 3, 1], polyPow([1, 1], n - 3)) : polyMul(polyPow([1, 2], 2), polyPow([1, 1], n - 4));
+    for (let k = 0; k <= n; k++) { t4++; const z = 2 * C(n - 2, k - 2) - (toca ? C(n - 3, k - 3) : C(n - 4, k - 4));
+      if ((p[k] || 0) !== c[k] || C(n, k) - c[k] !== z) f4++; }
+  }
+}
+console.log(`(4) segunda aresta, n=3..10, todos os pares: pares disjuntos=${casos.disjuntas} que se tocam=${casos.tocam} testes=${t4} falhas=${f4}`);

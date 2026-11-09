@@ -737,6 +737,71 @@ O ω = 3 só entra em dois lugares: no grau 3 de P e no Turán (a ≤ 1/3). O ca
 forma simples m² ≥ 4nt é suficiente e cobre 93,3% dos reais em n = 10. A parte que não sai do discriminante sozinho é
 que t nunca fica abaixo de T₋, e é ali que entra Razborov. Estado: **rascunho**, sem parecer do revisor-critico.
 
+### 6l. Raízes reais em ω = 4: a regra geral, e o que não passa de ω = 3
+
+Pedido do Guilherme ("mesma coisa em ω = 4"). Fontes:
+- `node experimentos/omega4-raizes.js <pasta> 10`: todas as classes com ω = 4 até n = 10. Usa Sturm exato, com cache
+  por (n, m, t, q).
+- `node experimentos/omega4-direcao.js <pasta> 9`.
+
+**Proposição G (provada; vale para todo ω).** Seja G com ω(G) = k e c_j = número de cliques com j vértices
+(c_1 = n). P_G só tem raízes reais ⟺ existem pesos w_1, …, w_k ≥ 0 com soma 1 tais que c_j = n^j · e_j(w) para todo
+j. Aqui e_j é a função simétrica elementar.
+
+Em palavras: P_G é real ⟺ G tem as mesmas densidades de cliques (K2, …, Kk) que um grafo k-partido completo
+"inflado", com partes de tamanhos proporcionais w_1, …, w_k.
+
+*Prova.*
+- (⇒) Os coeficientes são positivos, então toda raiz real é negativa. Logo P = Π(1 + r_i x), com r_i > 0. O grau é k
+  porque c_k > 0. Então Σ r_i = c_1 = n. Ponha w_i = r_i/n.
+- (⇐) P = Π(1 + n w_i x).
+- O k-partido completo com partes w_1, …, w_k (como grafon) tem densidade de K_j igual a j!·e_j(w). ∎
+
+Precedência: não achada em 1 consulta WebSearch (modo standard, 2026-11-09): "clique polynomial real roots if and only if
+clique densities equal complete multipartite graph; …". Isso não é afirmação de ausência. A prova tem duas linhas, então a novidade é pequena [juízo].
+
+**Leitura do §6k por esta régua.** Para ω = 3, os pares (a, b) = (e_2, e_3) de 3 pesos formam uma região com duas
+bordas: a das duas partes iguais grandes (T₋) e a das duas partes iguais pequenas (T₊). O Teorema 1 diz que grafo
+nenhum cruza a borda de baixo, porque ela é o extremo de Razborov. Raiz não real em ω = 3, então, só aparece quando o
+grafo passa da borda de cima.
+
+**Medido em ω = 4** (fonte: `omega4-raizes.js`):
+
+| n | ω = 4 | não reais | m² ≥ 4nt e t² ≥ 4mq (não reais entre eles) | cobre dos reais | Kurtz cobre | cordal 2-conexo (não reais) |
+|---|---|---|---|---|---|---|
+| 8 | 4985 | 2461 | 106 (0) | 4,2% | 0,0% | 254 (0) |
+| 9 | 142276 | 53995 | 8733 (0) | 9,9% | 5,8% | 1706 (0) |
+| 10 | 7269487 | 2250512 | 905942 (0) | 18,1% | 15,5% | 12962 (0) |
+
+**O que muda de ω = 3 para ω = 4.**
+1. **Raiz não real fica comum.** Em n = 10, ela aparece em 2250512 de 7269487 grafos. Em ω = 3 eram 26710 de
+   2882460.
+2. **Cada metade sozinha falha.**
+   - Em n = 10, só t² ≥ 4mq tem 70260 grafos não reais.
+   - Só m² ≥ 4nt tem 614563.
+   - Juntas, zero.
+3. **Newton não ajuda.** As desigualdades de Newton são necessárias para raízes reais. Mesmo assim, em n = 10, 1606367
+   grafos não reais cumprem todas as três.
+4. **Não há uma direção só.** Em ω = 3, toda falha era "triângulos demais". Em ω = 4, n = 9, com n, m e t fixos e só q
+   variando (fonte: `omega4-direcao.js`):
+   - 31597 grafos ficam reais com menos K4;
+   - 2147 ficam reais com mais K4;
+   - 20251 não ficam reais com nenhum q.
+
+   Então não existe um "Teorema 1 para ω = 4" na forma "só falha por excesso de K4".
+5. **Cordais.**
+   - Cordal 2-conexo sem K5 teve zero não reais até n = 10. Isso confere com o enunciado de arXiv 2112.09744 como o
+     resumo de busca o descreve [LIDO — resumo de busca; corpo não lido].
+   - Cordal sem a exigência de 2-conexo falha muito: 31304 não reais de 55933 em n = 10.
+
+**Conjectura C4 (aberta, rascunho).** Se ω(G) = 4, m² ≥ 4nt e t² ≥ 4mq, então P_G só tem raízes reais.
+- É o Corolário 2 do §6k com mais um degrau. É também o Kurtz sem a condição n² > 4m.
+- Evidência: zero exceções em 905942 grafos de n = 10 (e em todos os n ≤ 10).
+- A prova do §6k não se estende direto. Ela usava que Δ é quadrática em t e que a borda de baixo é Razborov. Em
+  ω = 4 o espaço tem 3 dimensões, e a borda não é uma curva só.
+- Ferramenta candidata: o teorema de densidade de cliques de Reiher, que dá o mínimo de K_r para cada densidade de
+  arestas, com extremo multipartido completo [LIDO — resumo de busca].
+
 ## 7. O que está aberto (lista para a próxima rodada)
 
 1. **Precedência da fórmula de todo k** (§3, §4). Ler Hoede & Li 1994 pelo corpo e buscar "Taylor expansion of the
@@ -750,7 +815,7 @@ que t nunca fica abaixo de T₋, e é ali que entra Razborov. Estado: **rascunho
    provada aqui e JÁ CONHECIDA (Zhang 2012; Beaton–Brown–Cameron 2019; Ng 2022, que resolvem caminhos e ciclos por
    inteiro). Aberto: o resto das duas portas e os fatores maiores. Lemas do §6f e do §6g: casos do princípio de
    comates de Zhang 2012.
-4. **Desigualdade (n, m, t) para raízes reais em ω = 3** (§6d). RESPONDIDA no §6k, com Razborov como caixa-preta: exata 27t ≤ 9mn − 2n³ + 2(n² − 3m)^{3/2}; suficiente m² ≥ 4nt. Aberto: ω = 4 (P de grau 4) e uma prova sem Razborov.
+4. **Desigualdade (n, m, t) para raízes reais em ω = 3** (§6d). RESPONDIDA no §6k, com Razborov como caixa-preta: exata 27t ≤ 9mn − 2n³ + 2(n² − 3m)^{3/2}; suficiente m² ≥ 4nt. Aberto: uma prova sem Razborov. ω = 4 no §6l: regra geral (Proposição G) provada; Conjectura C4 (m² ≥ 4nt e t² ≥ 4mq ⇒ raízes reais) aberta, zero exceções até n = 10.
 5. **I9 também quebra?** (§5) A pergunta aberta é onde cada degrau da escada I8 → I9 → … perde informação.
 6. **Precedência de I8/I9** (`OP-971`).
 
@@ -774,5 +839,7 @@ node experimentos/i7-unicicos.js 13
 node experimentos/i7-comates.js 400
 node experimentos/i7-bipartido.js <pasta> 9
 node experimentos/omega3-raizes.js <pasta> 10 9
+node experimentos/omega4-raizes.js <pasta> 10
+node experimentos/omega4-direcao.js <pasta> 9
 node experimentos/i9-pares.js <arquivo de candidatos>
 ```

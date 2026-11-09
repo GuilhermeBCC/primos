@@ -142,3 +142,69 @@ LIDO]`. A leitura nova aqui é ligar isso à fita: cada pedaço de ausentes é u
 
 **Limite (juízo).** A fatoração só ajuda quando H se parte em pedaços pequenos. Em grafo típico, H é conexo, e sobra
 um fator só: o problema inteiro.
+
+## 6. Grafos isomorfos e os polinômios: o que cada um separa (acréscimo de 2026-11-09)
+
+**Pedido do Guilherme:** "grafos isomorfos têm o mesmo polinômio?" e aprofundar para descobrir tudo.
+
+**Respostas curtas (provadas).**
+- Todo invariante abaixo é calculado sem olhar os nomes dos vértices, então grafos isomorfos dão o mesmo valor.
+  Conferido: `renomeações aleatórias (3 por classe, n=2..8): testes=40791 invariante mudou=0`.
+- Polinômio por vértice P_G (§5): muda com os nomes; as permutações que o fixam são exatamente os automorfismos.
+  Conferido por contagem: soma de n!/|{σ : P_G∘σ = P_G}| = 2^C(n,2) BATE para n = 1..7.
+- A volta (mesmo polinômio ⇒ isomorfos) depende do polinômio. Tabela abaixo.
+
+**Invariantes medidos** (`experimentos/polinomio-isomorfismo.js`), uma representante por classe
+(`experimentos/gerar-classes.c`; contagens 1, 2, 4, 11, 34, 156, 1044, 12346, 274668, 12005168 para n = 1..10,
+as mesmas já conferidas por n!/|Aut| em [[research/labs/clique-maximo-espacos/quatro-cliques-2026-11-03.md]]):
+
+| nome | o que é |
+|---|---|
+| I1 | P(G) em x: cliques por tamanho |
+| I2 | P(G) e P(complemento) |
+| I3 | multiconjunto de P(G[N(v)]) (número de cada vértice) |
+| I4 | multiconjunto de P(G[N(u)∩N(v)]), pares ligados e não ligados separados (número de cada aresta) |
+| I5 | I1 + I3 + I4 |
+| I6 | baralho de cliques: multiconjunto de P(G − v) |
+| I7 | fita de contagem: soma sobre todo S de x^\|S\| y^e(S) (a fita guarda o nº de arestas, não 0/1) |
+| I8 | I7 enraizado: multiconjunto, por vértice v, de soma sobre S∋v de x^\|S\| y^e(S) |
+
+`node experimentos/polinomio-isomorfismo.js <pasta das classes> 9` (valores distintos / classes que dividem valor):
+
+| n | classes | I1 | I2 | I3 | I4 | I5 | I6 | I7 | I8 |
+|---|---|---|---|---|---|---|---|---|---|
+| 4 | 11 | 9/4 | 11/0 | 11/0 | 11/0 | 11/0 | 11/0 | 11/0 | 11/0 |
+| 5 | 34 | 21/21 | 32/4 | 34/0 | 34/0 | 34/0 | 34/0 | 34/0 | 34/0 |
+| 6 | 156 | 54/132 | 122/60 | 150/12 | 143/24 | 153/6 | 150/12 | 156/0 | 156/0 |
+| 7 | 1044 | 152/991 | 538/712 | 945/178 | 845/336 | 998/90 | 945/178 | 1024/40 | 1044/0 |
+| 8 | 12346 | 471/12237 | 2876/11081 | 9761/4204 | 8224/6119 | 11242/2006 | 9761/4204 | 11906/835 | 12346/0 |
+| 9 | 274668 | 1638/274384 | 17905/269293 | 180221/137817 | 153599/164618 | 238173/62407 | 180221/137817 | 260799/24911 | 274668/0 |
+
+Menores pares que empatam (saída do script): I1 em n=4, A=[12 03] (caminho) e B=[13 23] (estrela + vértice solto);
+I2 em n=5; I3, I4 e I5 em n=6, A=[24 34 05 15] e B=[23 14 05 45]; I7 em n=7; I8 nenhum até n=9.
+
+**I8 em n = 10, todas as classes.** `experimentos/i8-colisoes.c` (hash de I8; hash diferente prova I8 diferente):
+`n=10 classes=12005168 pares_com_hash_igual=0`, mesmo resultado em n = 7, 8, 9. **Controle positivo:** cada classe
+de n=8 junto de uma cópia renomeada (`experimentos/i8-controle.js`, 24692 grafos) deu
+`pares_com_hash_igual=12346`, e os 12346 pares são exatamente (classe, cópia). O crivo estava lendo.
+
+**I8 em grafo difícil.** `node experimentos/i8-quadrados-latinos.js`: os 56 quadrados latinos reduzidos de ordem 5
+dão grafos fortemente regulares com os mesmos parâmetros (25, 12, 5, 6). I8 dá 2 valores: 50 quadrados que não são
+tabela de grupo, e 6 que são. Separa as duas famílias e não separa dentro delas. O par torre 4×4 × Shrikhande
+já cai em I1 (tem 4-clique contra não ter).
+
+**Relações entre eles (provadas).**
+- I6 ≡ I3 quando se conhece P(G): P(G − v) = P(G) − x·P(G[N(v)]). As colunas I3 e I6 batem em n ≥ 3; em n = 2
+  I6 falha sozinho porque não sabe P(G) (vazio × aresta).
+- I8 ≡ (I7, baralho de I7): o polinômio de v é I7(G) − I7(G − v). Logo I8 é função do baralho de Kelly (multiconjunto
+  dos G − v), e é **mais fraco** que ele. Se I8 for completo, o baralho também é (conjectura da reconstrução);
+  a volta não vale automaticamente.
+
+**O que isto NÃO é (juízo).** I8 olha todos os 2^n conjuntos: custa n·2^n. Não é teste rápido de isomorfismo; o
+problema de isomorfismo tem algoritmo quase polinomial (Babai 2016) `[relato: de memória, NÃO LIDO]`. É um
+invariante bonito, não um atalho.
+
+**Hipótese (aberta).** I8 separa todos os grafos não isomorfos. Evidência: todas as classes até n = 10 e os
+quadrados latinos de ordem 5. Não é prova, e famílias feitas para enganar testes locais (pares CFI, ver
+`research/labs/ramsey-isomorfismo-5v/lab.md`) ainda não foram testadas porque têm n ≥ 60. Literatura não lida:
+registrada como [[research/oportunidades/OP-971-vao-de-literatura-o-polinomio-enraizado-i8-soma-por-vertice-.md]].

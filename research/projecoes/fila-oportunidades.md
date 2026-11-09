@@ -3,8 +3,8 @@ id: research.projecao.fila-oportunidades
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-criado_em: 2026-11-02
-atualizado_em: 2026-11-02
+criado_em: 2026-11-09
+atualizado_em: 2026-11-09
 ---
 
 # Fila de oportunidades — projeção
@@ -12,7 +12,7 @@ atualizado_em: 2026-11-02
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 968.
+Total: 969.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -117,6 +117,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-967 | `pesquisa` | aberta | — | T-282 | 2026-10-31 | [[research/oportunidades/OP-967-ler-o-corpo-de-ipz01-teoremas-3-a-5-para-o-circuito-s-s-e-a-]] |
 | OP-969 | `registro` | aberta | — | T-282 | 2026-10-31 | [[research/oportunidades/OP-969-proof-paperindex-lean-de-anthropics-formal-math-nao-foi-copi]] |
 | OP-970 | `pesquisa` | aberta | — | ideia do dono em chat, 2026-11-02 (tabela n=0..35) | 2026-11-02 | [[research/oportunidades/OP-970-primos-da-forma-2-n-3-quais-expoentes-e-o-que-bloqueia-os-ou]] |
+| OP-971 | `registro` | aberta | — | research/labs/clique-maximo-espacos/fita-pascal-remocao-2026-11-09.md §6: I8 separou todas as classes até n=10 e os grafos de quadrado latino de ordem 5; precedência não lida (polinômio de subgrafos, reconstrução por baralho) | 2026-11-09 | [[research/oportunidades/OP-971-vao-de-literatura-o-polinomio-enraizado-i8-soma-por-vertice-]] |
 
 ## Aceitas
 

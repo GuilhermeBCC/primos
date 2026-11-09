@@ -1376,12 +1376,49 @@ a §36, e só 6,6× e 4,4× mais lenta que a busca comum sozinha. Na junção t=
   fica em no máximo 2× o da melhor das duas, sem precisar adivinhar quem vai ganhar. A regra CEDO só serve como
   dica de ordem, não como corte.
 
+## 38. Corrida final (acréscimo de 2026-11-09)
+
+Pedido do Guilherme: a corrida final, com a busca comum contra a escada com alvo (§33) e núcleo (§35, §36), sem
+CEDO, em todas as famílias. Script: `experimentos/corrida-final.js` (`node experimentos/corrida-final.js todos`).
+Os dois rodam juntos em threads separadas e o primeiro que prova vence. O limite é 3600000 ms por grafo.
+
+| grafo | n | vencedor | ω | ms da corrida | melhor sozinho, ms (fonte) | corrida ÷ sozinho |
+|---|---|---|---|---|---|---|
+| junção 8 Grötzsch | 88 | busca comum | 16 | 613 | — | — |
+| junção 10 | 110 | escada | 20 | 13267 | 12695 (§33) | 1,05 |
+| junção 12 | 132 | escada | 24 | 322692 | 285886 (§33) | 1,13 |
+| junção 13 | 143 | escada | 26 | 118172 | 87471 (§33) | 1,35 |
+| junção 14 | 154 | escada | 28 | 165 | 90 (§33) | 1,83 |
+| junção 15 | 165 | escada | 30 | 707 | 706 (§33) | 1,00 |
+| junção 16 | 176 | escada | 32 | 237935 | 197620 (§33) | 1,20 |
+| junção pura 10 | 110 | escada | 20 | 59 | — | — |
+| junção 4 H_3 | 124 | escada | 12 | 79 | — | — |
+| junção 3 H_4 | 117 | escada | 12 | 72 | — | — |
+| junção 8 G(15,0.6) | 120 | escada | 40 | 210 | — | — |
+| G(70,0.7) | 70 | busca comum | 13 | 26 | — | — |
+| G(80,0.75) | 80 | busca comum | 16 | 35 | — | — |
+| G(100,0.75) | 100 | busca comum | 17 | 49 | 26 (§34) | 1,88 |
+| G(100,0.85) | 100 | busca comum | 24 | 155 | 98 (§34) | 1,58 |
+| G(120,0.8) | 120 | busca comum | 21 | 211 | 150 (§34) | 1,41 |
+| plantado n=120 s=26 | 120 | busca comum | 26 | 133 | 52 (§34) | 2,56 |
+
+(Razões por `node -e`, chat de 2026-11-09. "Sozinho" veio de outra rodada, em outro momento da máquina.)
+
+- **M96.** Nenhum grafo ficou lento para os dois: os 17 terminam, o pior em 322692 ms (junção 12).
+- **M97.** A corrida custa de 1,00× a 1,88× o melhor sozinho, e 2,56× no plantado. [hipotese] O 2,56× é ruído de
+  tempos pequenos (dezenas de ms), com o custo de abrir as threads e a outra thread dividindo a máquina; a
+  busca comum gastou os mesmos 20696 nós nas duas rodadas.
+- **M98.** O quadro se mantém: a escada ganha nas junções (menos a de 8, onde a busca comum gasta só 277163 nós), e
+  a busca comum ganha nos sorteados e no plantado.
+- [juizo] Isso não é prova de pior caso geral. A teoria L4 diz que existe família ruim para os dois; nenhuma das
+  famílias medidas aqui é essa família.
+
 ## Próximo passo
 
 - Nos sorteados densos, o custo está no descascar de nível 2 (milhares de escadas). Medir se um teto mais barato
   por aresta (degrau só até r pequeno) basta ali, já que a busca comum gasta só 6486 a 49219 nós.
-- Corrida final: busca comum contra a escada com alvo + núcleo (sem CEDO), em todas as famílias deste arquivo.
-  Medir a razão "tempo da corrida ÷ melhor das duas" e confirmar que fica perto de 1×.
+- Construir uma família ruim para os dois: junção de grafos (a busca comum sofre) cujas peças são sorteados densos
+  (a escada sofre). Rodar a corrida final nela.
 - Baratear o teste "fecha K_{r+1}?" na montagem das peças (M86).
 - Entender por que a escada leva 446214 ms em t=12 e 1315 ms em t=14: qual teto fecha e qual não.
 - Procurar grafos em que a busca comum é ruim em toda ordem, e rodar a corrida neles.

@@ -90,3 +90,6 @@ com `experimentos/polinomio-volta.js`, sobre todas as classes até n=8.
   - Floresta, cintura e nº de ciclos mais curtos são recuperáveis pelo I7 (provado; conferido em 288266 classes até n=9).
   - Família infinita de pares conexo × desconexo com o mesmo I7: lema de colagem (análogo dos comates de Zhang para o I7), com base de 9 vértices.
   - Scripts: `i7-floresta-cintura.js`, `i7-unicicos.js`, `i7-comates.js`. Detalhes no §6i do consolidado.
+- **2026-11-09, "bipartido pelo I7": NÃO recuperável, família infinita de pares conexos.**
+  - Pares exaustivos: 0 até n=7, 2 em n=8, 7 em n=9 (`i7-bipartido.js`).
+  - Base de n=8 com comates (thetas 2-2-4 × 1-3-4 + folha) + lema de colagem do §6i: floresta colada por um vértice por árvore preserva bipartido × não-bipartido, ambos conexos (`i7-comates.js`). §6j do consolidado.

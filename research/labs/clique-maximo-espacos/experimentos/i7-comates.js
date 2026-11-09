@@ -13,6 +13,9 @@
 //   H0 = K3 ∪ (C4 p–q–s–t–p com caminho p–e1–e2)            (desconexo)
 // Este script (1) confere as duas igualdades exatas da base (é a prova computacional da hipótese do lema);
 // (2) testa o lema em F aleatórios (até |F| = 6, n ≤ 15), por força bruta.
+// Base 2 (§6j, achada por i7-bipartido.js, n=8): G0b bipartido [2-4 3-4 1-5 3-5 1-6 2-6 0-7 5-7 6-7], c=2;
+//   H0b não-bipartido [1-3 2-4 4-5 2-6 3-6 5-6 0-7 1-7 5-7], q=1. Colagens com F = floresta aleatória, cada árvore
+//   ligada por UM vértice (G_F continua bipartido; H_F contém H0b, que tem ciclo ímpar).
 // Uso: node i7-comates.js <amostras>
 'use strict';
 const AM = +(process.argv[2] || 300);
@@ -41,3 +44,18 @@ for (let s = 0; s < AM; s++) { const f = 1 + rnd(6), arF = [];
   const n = 9 + f, G = grafo(n, G0.concat(arF, R.map(v => [c, v]))), H = grafo(n, H0.concat(arF, R.map(v => [q, v])));
   if (i7(n, G) === i7(n, H)) ok++; else falha++; if (conexo(n, G)) conexoG++; if (!conexo(n, H)) desconexoH++; }
 console.log(`colagens aleatórias: ${AM}; I7 igual: ${ok}; diferente: ${falha}; G conexo: ${conexoG}; H desconexo: ${desconexoH}`);
+
+// --- base 2: bipartido × não-bipartido
+const bip = (n, a) => { const cor = Array(n).fill(-1); for (let s = 0; s < n; s++) if (cor[s] < 0) { cor[s] = 0; const f = [s]; while (f.length) { const v = f.pop(); for (let w = 0; w < n; w++) if (a[v] >> w & 1) { if (cor[w] < 0) { cor[w] = 1 - cor[v]; f.push(w); } else if (cor[w] === cor[v]) return false; } } } return true; };
+const G0b = [[2,4],[3,4],[1,5],[3,5],[1,6],[2,6],[0,7],[5,7],[6,7]], cb = 2, H0b = [[1,3],[2,4],[4,5],[2,6],[3,6],[5,6],[0,7],[1,7],[5,7]], qb = 1;
+console.log(`base 2: I7(G0b) = I7(H0b)? ${i7(8, grafo(8, G0b)) === i7(8, grafo(8, H0b))}   I7(G0b − c) = I7(H0b − q)? ${i7(8, grafo(8, G0b), cb) === i7(8, grafo(8, H0b), qb)}   G0b bipartido? ${bip(8, grafo(8, G0b))}  H0b bipartido? ${bip(8, grafo(8, H0b))}`);
+let ok2 = 0, f2 = 0, bipG = 0, naoBipH = 0, conG = 0;
+for (let s = 0; s < AM; s++) { const f = 1 + rnd(7), arF = [], R = []; let raiz = 8;
+  for (let i = 1; i < f; i++) { if (rnd(3) === 0) { R.push(raiz); raiz = 8 + i; } else arF.push([8 + i, 8 + rnd(i)]); }
+  // cada árvore é um bloco contíguo começando em 'raiz'; garante que a aresta interna não cruza blocos
+  R.push(raiz);
+  const ok = arF.every(([u, v]) => { const bl = x => R.filter(r => r <= x).length; return bl(u) === bl(v); });
+  if (!ok) { s--; continue; }
+  const n = 8 + f, G = grafo(n, G0b.concat(arF, R.map(v => [cb, v]))), H = grafo(n, H0b.concat(arF, R.map(v => [qb, v])));
+  if (i7(n, G) === i7(n, H)) ok2++; else f2++; if (bip(n, G)) bipG++; if (!bip(n, H)) naoBipH++; if (conexo(n, G) && conexo(n, H)) conG++; }
+console.log(`base 2, colagens de florestas: ${AM}; I7 igual: ${ok2}; diferente: ${f2}; G bipartido: ${bipG}; H não-bipartido: ${naoBipH}; ambos conexos: ${conG}`);

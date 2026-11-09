@@ -609,6 +609,48 @@ polinômio de independência; Def. 3.1 de Zhang lida pelo corpo, ver o quadro do
 
 **Resposta às perguntas do §6e.** Floresta: SIM, o I7 decide (Proposição 1). Família infinita: SIM (Teorema).
 
+### 6j. Bipartido pelo I7: família infinita de pares conexos
+
+Pedido do Guilherme. Fonte: `node experimentos/i7-bipartido.js <pasta> 9` (todas as classes até n = 9) e
+`node experimentos/i7-comates.js 400` (base 2).
+
+**O que a Proposição 1 já diz.** Se a cintura (lida do I7) é ímpar, o grafo não é bipartido. Então os pares que
+confundem bipartido têm cintura par: o ciclo ímpar existe, mas não é o mais curto.
+
+**Pares exaustivos** (bipartido × não-bipartido com o mesmo I7):
+
+| n | pares | com os dois conexos | desses, com comates (c, q) |
+|---|---|---|---|
+| ≤ 7 | 0 | 0 | 0 |
+| 8 | 2 | 2 | 1 |
+| 9 | 7 | 5 | 5 |
+
+**A base (n = 8), descrita em palavras.** As duas são *theta*: dois vértices ligados por três caminhos, mais uma
+folha. A leitura das arestas foi feita à mão, a partir da saída do script.
+- G0b, bipartido: caminhos de comprimento 2, 2 e 4 entre os vértices 5 e 6, e uma folha no meio de um dos caminhos
+  de comprimento 2. Ciclos 4, 6, 6. Arestas: 2-4 3-4 1-5 3-5 1-6 2-6 0-7 5-7 6-7; c = 2.
+- H0b, não-bipartido: caminhos de comprimento 1, 3 e 4 entre 5 e 6, e uma folha no caminho de comprimento 4.
+  Ciclos 4, 5, 7. Arestas: 1-3 2-4 4-5 2-6 3-6 5-6 0-7 1-7 5-7; q = 1.
+- Os dois têm cintura 4. O I7 vê o quadrado, mas não vê que o outro ciclo é de 5 e não de 6.
+
+**Teorema (provado): família infinita de pares conexos, um bipartido e outro não, com o mesmo I7.**
+- A hipótese do lema de colagem do §6i vale para (G0b, c, H0b, q). São duas contas exatas em 8 vértices, e
+  `i7-comates.js` imprime as duas como `true`.
+- Seja F uma floresta e R um conjunto com exatamente um vértice em cada árvore de F. Pelo lema, I7(G_F) = I7(H_F).
+- G_F é bipartido: colar árvores por um único vértice não cria ciclo.
+- H_F não é bipartido: contém H0b, que tem o ciclo de 5.
+- Os dois são conexos, porque toda árvore encosta em R.
+- **Conferência:** 400 colagens com floresta aleatória (até 7 vértices; até 15 no total). Resultado: 400 com I7
+  igual, 400 com G bipartido, 400 com H não-bipartido e 400 com os dois conexos.
+
+**Consequência (provada pelo mesmo teorema):** o I7 não decide bipartido, nem o tamanho do menor ciclo ímpar, nem
+mesmo entre grafos conexos com a mesma cintura.
+
+**Aberto.**
+- O par de n = 8 sem comates: é outra família, ou é isolado?
+- Existe algum invariante simples, além da cintura, que o I7 decida? Candidatos: número de ciclos de comprimento
+  g + 1, número de quadrados (que não é o mínimo).
+
 ---
 
 ## 7. O que está aberto (lista para a próxima rodada)
@@ -617,7 +659,7 @@ polinômio de independência; Def. 3.1 de Zhang lida pelo corpo, ver o quadro do
    multivariate independence polynomial". (`OP-972`)
 2. ~~I7 recupera conexo e cordal para todo n?~~ **Não:** refutado em n=9 (§6e). §6i: há família infinita
    (lema de colagem, provado) e floresta e cintura SÃO recuperáveis (provado). Aberto: número de componentes entre
-   grafos com o mesmo número de ciclos; bipartido.
+   grafos com o mesmo número de ciclos. §6j: bipartido NÃO é recuperável, nem entre conexos (família infinita).
 3. **Quais grafos são gêmeos de um join?** (§6c, §6f) Primeira rodada no §6f: o fator (1+x) responde por 72% a 90%
    dos gêmeos, e o lema da folha (provado) explica cerca de 40% desses. §6g: dois lemas para o fator (1+2x),
    provados, explicam só 8% em n=9; o C6 fica de fora. §6h: família infinita P_{2m} ~ P_{m−1} ∪ C_{m+1},
@@ -646,5 +688,6 @@ node experimentos/gemeos-ciclos.js <pasta> 9 30
 node experimentos/i7-floresta-cintura.js <pasta> 9
 node experimentos/i7-unicicos.js 13
 node experimentos/i7-comates.js 400
+node experimentos/i7-bipartido.js <pasta> 9
 node experimentos/i9-pares.js <arquivo de candidatos>
 ```

@@ -205,9 +205,9 @@ int main(int argc, char **argv) {
     printf("n=%d grafos=%lld pulados(cliques demais)=%lld desconexos=%lld | U0 amb=%lld U1 amb=%lld U2 amb=%lld | W0 amb=%lld W1 amb=%lld W2 amb=%lld | K5b amb=%lld\n",
       N, feitos, pulados, desconexos, TU[0].amb, TU[1].amb, TU[2].amb, TW[0].amb, TW[1].amb, TW[2].amb, TK.amb); fflush(stdout); }
   const char *nm[13] = { "U0", "U1", "U2", "W0", "W1", "W2", "K5b", "U0+1", "U0+2", "W0+1", "W0+2", "U0s", "W0s" }; Tab *TT[13] = { &TU[0], &TU[1], &TU[2], &TW[0], &TW[1], &TW[2], &TK, &TR[0], &TR[1], &TR[2], &TR[3], &TR[4], &TR[5] };
-  for (int t = 0; t < 13; t++) { long long v2 = 0, og = 0; Ent *pe = NULL;
-    for (size_t i = 0; i < TT[t]->cap; i++) { Ent *e = &TT[t]->t[i]; if (!e->used) continue; if (e->hits >= 2) v2++; if (e->outro) og++; if (e->nv > 1 && !pe) pe = e; }
-    printf("%s chaves=%zu ambiguas=%lld vistas>=2=%lld em_2_grafos=%lld\n", nm[t], TT[t]->cnt, TT[t]->amb, v2, og);
+  for (int t = 0; t < 13; t++) { long long v2 = 0, og = 0, mg = 0; Ent *pe = NULL;
+    for (size_t i = 0; i < TT[t]->cap; i++) { Ent *e = &TT[t]->t[i]; if (!e->used) continue; if (e->hits >= 2) v2++; if (e->outro) og++; if (e->nv > 1 && !pe) pe = e; if (e->nv > 1 && GRAFO(e->e0) == GRAFO(e->e1)) mg++; }
+    printf("%s chaves=%zu ambiguas=%lld vistas>=2=%lld em_2_grafos=%lld amb_no_mesmo_grafo=%lld\n", nm[t], TT[t]->cnt, TT[t]->amb, v2, og, mg);
     if (pe) { printf("  ex1: "); imprimeEx(pe->e0, t >= 3 && t != 7 && t != 8 && t != 11); printf("  ex2: "); imprimeEx(pe->e1, t >= 3 && t != 7 && t != 8 && t != 11); } }
   return 0;
 }

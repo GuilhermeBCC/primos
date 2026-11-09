@@ -1315,11 +1315,42 @@ Saída do script:
 - A busca comum ainda é mais rápida no plantado: 2414 ms contra 65 ms, cerca de 37× (`node -e`, chat de
   2026-11-09).
 
+## 36. Busca comum só no núcleo que sobra (acréscimo de 2026-11-09)
+
+Pedido do Guilherme: quando o descascar deixa vivos, rodar a busca comum só neles. Script: `experimentos/escada-alvo.js`
+com `NUCLEO=1` (busca nos vivos do nível 1, pula o nível 2) ou `NUCLEO=2` (busca nos vivos do nível 2)
+(`NUCLEO=1 BB=1 node experimentos/escada-alvo.js G70,P120,G80`; `NUCLEO=1 node experimentos/escada-alvo.js G100b,G100,G120`;
+`NUCLEO=2 node experimentos/escada-alvo.js P120,G100b,G100,G120`).
+
+Por que vale: todo K_{k+1} sobrevive ao descascar, então todo clique maior que k fica dentro dos vivos, e
+ω = max(k, ω(vivos)).
+
+| grafo | vivos após nível 1 | busca no núcleo: nós, ms | ms total, NUCLEO=1 | ms total, nível 2 (§34) | busca comum no grafo todo, ms (§34) |
+|---|---|---|---|---|---|
+| plantado n=120 s=26 | 26 | 27, 0 | 1249 | 2414 | 52 |
+| G(100,0.75) | 100 (todos) | 6486, 24 | 1775 | 7984 | 26 |
+| G(100,0.85) | 100 (todos) | 32140, 99 | 3377 | 97545 | 98 |
+| G(120,0.8) | 120 (todos) | 49219, 156 | 7948 | 323164 | 150 |
+
+O G(80,0.75) (`sorteado(80, 0.75, rng(13))`, k = 16, não é a matriz da §27) e o G(70,0.7) fecharam no nível 1 com
+0 vivos, sem precisar de núcleo. Com NUCLEO=2 os sorteados densos fecham no nível 2 com 0 vivos, e o plantado
+cai na regra da §35; nada muda.
+
+Contas (`node -e`, chat de 2026-11-09): nível 2 ÷ NUCLEO=1 = 4,5×, 28,9×, 40,7× e 1,9×; NUCLEO=1 ÷ busca comum =
+68×, 34×, 53× e 24×.
+
+- **M92.** Pular o nível 2 e buscar no núcleo deixa a escada de 1,9× a 40,7× mais rápida, com o mesmo ω.
+- **M93.** Nos sorteados densos o nível 1 não mata nenhum vértice. O núcleo é o grafo inteiro, e a busca nele
+  custa o mesmo que a busca comum sozinha. Todo o tempo a mais (de 24× a 68×) é o nível 1 jogado fora.
+- [juizo] Dá uma regra para o pior caso: rodar o nível 1, e se ele não mata quase nada, ir direto para a busca
+  comum. O custo extra fica limitado ao nível 1 (n escadas), e as junções da §33 continuam com a escada.
+
 ## Próximo passo
 
 - Nos sorteados densos, o custo está no descascar de nível 2 (milhares de escadas). Medir se um teto mais barato
   por aresta (degrau só até r pequeno) basta ali, já que a busca comum gasta só 6486 a 49219 nós.
-- Generalizar a M91: quando sobram mais de k+1 vivos, rodar a busca comum só neles (o núcleo que sobrou).
+- Baratear o nível 1 nos sorteados densos: parar o nível 1 cedo quando os primeiros vértices testados não morrem,
+  e ir para a busca comum. Medir o custo extra no pior caso contra a busca comum sozinha.
 - Baratear o teste "fecha K_{r+1}?" na montagem das peças (M86).
 - Entender por que a escada leva 446214 ms em t=12 e 1315 ms em t=14: qual teto fecha e qual não.
 - Procurar grafos em que a busca comum é ruim em toda ordem, e rodar a corrida neles.

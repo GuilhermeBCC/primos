@@ -109,15 +109,19 @@ if (modo === 'conferir') {   // (1) C(multipartida) = Π(1 + s x); (2) telescóp
   // duas pontas em N_G(e) (equivale a C4 induzido; relação simétrica). d(e) = grau em Γ = arestas de H em N_G(e).
   // Se e é boa (regra multipartida), as f ~ e tiradas ANTES de e formam, dentro de N_G(e), um grafo de grupos
   // (união disjunta de cliques de H), senão há P3 induzido na vizinhança. Então antes(e) ≤ K(e), com
-  // K(e) ≤ |N_G(e)|·(w(e) − 1)/2 e w(e) = cores de uma coloração gulosa de H[N_G(e)] (≥ maior clique de H ali).
+  // K(e) ≤ |N_G(e)|·(w(e) − 1)/2 e w(e) = maior clique de H[N_G(e)], exata.
   // Somando sobre as boas I: Σ_I d = Σ_I antes + Σ_I depois ≤ Σ_I K + (arestas de Γ[I]) + e(I, B)
   //                                ≤ 2 Σ_I K + Σ_B d.
   // Logo Σ_I (d − 2K) ≤ Σ_B d, e |B| é pelo menos o menor número de não-arestas cuja soma de d cobre o resto.
   const piso2 = (n, g) => { const Hn = g.map((m, v) => ((B1 << BigInt(n)) - B1) & ~m & ~bit(v)), ne = naoArestas(g), d = [], K = [];
-    for (const [u, v] of ne) { const S = g[u] & g[v]; let x = S, de = 0; const cor = new Map(); let w = 0;
-      while (x) { const a = baixo(x); x &= ~bit(a); de += pc(Hn[a] & S);
-        const usadas = new Set(); let y = Hn[a] & S; while (y) { const b = baixo(y); y &= ~bit(b); if (cor.has(b)) usadas.add(cor.get(b)); }
-        let c = 0; while (usadas.has(c)) c++; cor.set(a, c); if (c + 1 > w) w = c + 1; }
+    // w(e) = maior clique de H em N_G(e), exata (ramifica e poda pela coloração gulosa)
+    const omega = S => { let best = 0; const rec = (P, k) => { if (!P) { if (k > best) best = k; return; }
+        const vs = [], cs = []; let R = P, c = 0; while (R) { c++; let Q = R; while (Q) { const v = baixo(Q); Q &= ~bit(v); R &= ~bit(v); Q &= ~Hn[v]; vs.push(v); cs.push(c); } }
+        for (let i = vs.length - 1; i >= 0; i--) { if (k + cs[i] <= best) return; const v = vs[i]; rec(P & Hn[v], k + 1); P &= ~bit(v); } };
+      rec(S, 0); return best; };
+    for (const [u, v] of ne) { const S = g[u] & g[v]; let x = S, de = 0;
+      while (x) { const a = baixo(x); x &= ~bit(a); de += pc(Hn[a] & S); }
+      const w = omega(S);
       d.push(de / 2); K.push(pc(S) * Math.max(w - 1, 0) / 2); }
     // escolhe B pelos maiores (d + (d − 2K)) : trocar e de I para B soma d(e) à direita e tira d(e) − 2K(e) da esquerda
     const ord = d.map((_, i) => i).sort((i, j) => (2 * d[j] - 2 * K[j]) - (2 * d[i] - 2 * K[i]));

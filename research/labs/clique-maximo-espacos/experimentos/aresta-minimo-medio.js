@@ -80,4 +80,12 @@ if (modo === 'conferir') {   // A* = busca 0-1 antiga (aresta-passo-k4.js, modo 
       const gs = Array(200).fill(0).map(() => guloso(P, r)), melhor = Math.min(...gs), medio = gs.reduce((a, b) => a + b, 0) / gs.length;
       const { val, estados, lb } = exato(P, melhor + 1, LIMITE);
       console.log(`${n} | ${p} | ${s} | ${P.M} | ${cota(P, 0n)} | ${val === null ? 'entre ' + lb + ' e ' + melhor : val} | ${melhor} | ${medio.toFixed(1)} | ${estados} | ${Date.now() - t0}`); } }
-} else console.log('uso: conferir | medir "n:p:sementes;..." [LIMITE_ESTADOS]');
+} else if (modo === 'igualdade') {   // hipótese: mínimo de ruins = M − α(Γ) (a cota em S = ∅) — todos os grafos n ≤ 6, amostra n = 7..9
+  for (const n of [4, 5, 6, 7, 8, 9]) { const pares = []; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) pares.push([i, j]);
+    const tot = 2 ** pares.length, amostra = n <= 6 ? null : 400, r = rng(500 + n); let t = 0, ig = 0, dmax = 0; const contra = [];
+    for (let q = 0; q < (amostra || tot); q++) { const E = amostra ? Math.floor(r() * tot) : q, g = Array(n).fill(0);
+      pares.forEach(([i, j], k) => { if (Math.floor(E / 2 ** k) % 2) { g[i] |= 1 << j; g[j] |= 1 << i; } });
+      const P = preparar(g); if (amostra && P.M > 16) continue; t++; const lb = cota(P, 0n), e = ARESTA.minRuins(g, 'aresta');
+      dmax = Math.max(dmax, e - lb); if (lb === e) ig++; else if (contra.length < 3) contra.push(JSON.stringify(g) + ' piso ' + lb + ' min ' + e); }
+    console.log('n=' + n + (amostra ? ' amostra (M<=16) ' : ' todos ') + t + ' | minimo = M - alfa(Gamma) em ' + ig + ' | maior diferenca ' + dmax + (contra.length ? ' | contraexemplos: ' + contra.join(' ; ') : '')); }
+} else console.log('uso: conferir | igualdade | medir "n:p:sementes;..." [LIMITE_ESTADOS]');

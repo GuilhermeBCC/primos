@@ -658,6 +658,61 @@ Cada alargamento (do número ou do passo) sobe um degrau, e o degrau seguinte co
 5 a 7 vértices, que aparece em grande quantidade em grafo aleatório [juizo]. Juntar as duas regras é o melhor que
 o lab já mediu em grafo pequeno (1 passo ruim, ou nenhum, nas linhas acima). Em grafo grande, não foi medido.
 
+## 5k. O mínimo verdadeiro em n = 10 a 20: o piso do grafo de conflito quase acerta (2026-11-09)
+
+Pedido do Guilherme ("pode seguir", item 4 da lista). Regra de Pascal, uma aresta por vez. Script
+`experimentos/aresta-minimo-medio.js`.
+
+**A busca.** A* sobre o conjunto de não-arestas já tiradas, com duas ajudas:
+
+- **Cota inferior.** São as pendentes que já são ruins com certeza (há uma f tirada com as duas pontas em N_G(e)),
+  mais |resto| − α(Γ[resto]), com α exato. É o piso do §5d aplicado ao que falta.
+- **Fecho seguro.** Uma aresta boa agora, que não tem as duas pontas na vizinhança comum de nenhuma pendente, sai
+  na hora, sem ramificar. As vizinhanças comuns só encolhem, então ela nunca vai atrapalhar ninguém.
+
+Cota superior: o melhor de 200 gulosos aleatórios. Quando a busca passa de 40 s, devolve o intervalo.
+
+**Conferência.** `node aresta-minimo-medio.js conferir`: A* = busca exata antiga em `387 de 387`, e a cota ≤ mínimo
+em `387 de 387`.
+
+**Medição.** `TEMPO_MS=40000 node --max-old-space-size=12000 aresta-minimo-medio.js medir "10:0.5:5;10:0.7:5;…;20:0.7:5" 5000000`.
+O processo parou no primeiro grafo de n = 20, que levou `2758435` ms e deu "entre 39 e 41". As linhas de n = 10 a
+18 estão completas. Nas 50 linhas de n = 10 a 18, contadas da saída:
+
+- **34 terminaram, e em todas o mínimo exato foi igual ao piso** (a cota no início, M − α(Γ)). Exemplos:
+  n = 18, p = 0.7: `26`, `19`, `23`, `28`, `17`; n = 16, p = 0.7: `15`, `23`, `16`, `17`.
+- O melhor de 200 gulosos acertou o mínimo em 32 das 34. Nas outras duas, errou por 1 (n = 16 e n = 18, p = 0.7,
+  semente 5: `18` contra `17`). O guloso **médio** fica longe: n = 18, p = 0.5, semente 1, `37.4` contra `29`.
+- As 16 que não terminaram ficaram com intervalo de largura 1 a 4 (por exemplo, n = 16, p = 0.5, semente 1:
+  "entre 17 e 21").
+
+**Teste exaustivo da igualdade.** `node aresta-minimo-medio.js igualdade` compara mínimo exato e M − α(Γ):
+
+| n | grafos | mínimo = M − α(Γ) | maior diferença |
+|---|--:|--:|--:|
+| 4 | todos, 64 | 64 | 0 |
+| 5 | todos, 1024 | 1012 | 1 |
+| 6 | todos, 32768 | 31664 | 1 |
+| 7 | amostra com M ≤ 16, 400 | 384 | 1 |
+| 8 | amostra com M ≤ 16, 336 | 303 | 1 |
+| 9 | amostra com M ≤ 16, 34 | 31 | 1 |
+
+Os contraexemplos de n = 5 são o C5 (`[24,20,10,5,3]` e rotações): não há C4, então Γ não tem arestas e o piso dá
+0, mas o mínimo é 1 (§2: não cordal).
+
+**Hipótese** [hipotese]: o mínimo de ruins é M − α(Γ) ou M − α(Γ) + 1. Quando o grafo não tem buracos longos,
+é o primeiro. Testado só até n = 9 por completo e em 34 grafos de n = 10 a 18. Não há prova.
+
+**O que isso quer dizer** [juizo]:
+
+- **O mínimo de números grandes se calcula sem simular ordem nenhuma.** Basta o grafo de conflito Γ: as boas são
+  um conjunto independente máximo de Γ, a menos de uma aresta.
+- **Achar a melhor ordem vira achar α(Γ),** e α é um problema do mesmo tipo do clique, num grafo com M vértices.
+  Isso não barateia nada.
+- **A fração em grafo grande já tem medida.** O §5d mediu M − α(Γ) ≥ `0.684`·M em G(200, 0.5). Se a hipótese
+  vale, esse é praticamente o mínimo verdadeiro, e o buraco entre piso e guloso que o §5c deixou aberto se fecha
+  do lado do piso. O guloso é que era fraco.
+
 ## 6. Próximos passos sugeridos
 
 1. Provar o "só se" do §2 para ciclos induzidos de comprimento ≥ 5.

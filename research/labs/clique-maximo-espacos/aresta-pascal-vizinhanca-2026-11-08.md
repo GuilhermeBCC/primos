@@ -470,6 +470,75 @@ Leitura:
   cobrir tudo é exigir que o número da aresta seja o polinômio de um grafo qualquer, que é o problema inteiro. É o
   mesmo desenho da janela (§5f) e da escada do K4.
 
+## 5h. Número por componentes (2026-11-09)
+
+Pedido do Guilherme ("pode seguir com a 1"). Script `experimentos/aresta-componentes.js`.
+
+**A regra.** Ao tirar uv do grafo atual h, seja S = N(u) ∩ N(v). As arestas já tiradas dentro de S partem S em
+componentes S_1, …, S_r. Entre componentes diferentes, h tem todas as arestas, então h[S] é a junção dos h[S_i].
+
+**Proposição.** C(h[S]) = Π C(h[S_i]).
+
+*Demonstração.* Uma clique da junção é a união de uma clique de cada parte (vazia permitida), e toda união dessas é
+clique, porque as partes se ligam todas. ∎
+
+Então o número da aresta é x²·Π C(h[S_i]):
+
+- **Pascal** é o caso em que toda componente tem 1 vértice;
+- **multipartido** (§5g) é o caso em que toda componente é um grupo de vértices soltos.
+
+O custo do número fica no tamanho da maior componente, c_max: uma componente de c vértices é o mesmo problema em
+c vértices.
+
+**Conferência.** `node aresta-componentes.js conferir`: produto das componentes = C(vizinhança) em `1319 de 1319`;
+telescópio = força bruta em `144 de 144` (n = 3..11).
+
+**Medição por ordem.** `node aresta-componentes.js medir "20:0.5;40:0.5;40:0.9;60:0.5;60:0.9;100:0.5;100:0.9;200:0.5;200:0.9;400:0.9" <brock200_2> <san200_0.7_1> <p_hat300-1>`.
+Quatro ordens: aleatória, vizinhança em G crescente, decrescente, e gulosa (menor c_max a cada passo, só n ≤ 60).
+Melhor ordem por linha:
+
+| grafo | média de \|S\| | média de c_max | c_max no pior passo | log2 Σ 2^c_max |
+|---|--:|--:|--:|--:|
+| G(20, 0.5) | 10.6 | 3.8 (gulosa) | 9 | 13.1 |
+| G(60, 0.5) | 33.8 | 19.0 (gulosa) | 31 | 37.0 |
+| G(100, 0.5) | 57.5 | 46.3 (viz. cresc.) | 83 | 85.1 |
+| G(200, 0.5) | 114.2 | 99.2 (viz. cresc.) | 177 | 177.6 |
+| G(200, 0.9) | 177.8 | 138.0 (viz. cresc.) | 179 | 183.0 |
+| G(400, 0.9) | 359.9 | 310.1 (viz. cresc.) | 368 | 370.3 |
+| brock200_2 | 115.1 | 103.3 (viz. cresc.) | 183 | 184.2 |
+| p_hat300-1 | 128.9 | 83.7 (viz. cresc.) | 241 | 241.1 |
+
+**Piso para qualquer ordem.** A última aresta e = uv a sair vê o grafo G + e. A vizinhança comum dela é
+N_G(u) ∩ N_G(v), e todas as arestas tiradas lá dentro já saíram. Então o pior passo de qualquer ordem tem
+c_max ≥ min_e (maior componente de H[N_G(u) ∩ N_G(v)]).
+
+`node aresta-componentes.js piso "20:0.5;40:0.5;60:0.5;100:0.5;200:0.5;400:0.5;800:0.5;40:0.9;100:0.9;200:0.9;400:0.9;800:0.9;100:0.7;200:0.7;400:0.7" <brock200_2> <san200_0.7_1> <p_hat300-1>`:
+
+| G(n, p) | 100 | 200 | 400 | 800 |
+|---|--:|--:|--:|--:|
+| p = 0.5: piso / mediana / \|S\| médio | 12 / 25 / 25.1 | 24 / 47 / 47.6 | 66 / 100 / 99.5 | 146 / 199 / 198.8 |
+| p = 0.9: piso / mediana / \|S\| médio | 70 / 80 / 80.6 | 139 / 158 / 158.4 | 296 / 323 / 323.0 | 601 / 646 / 645.7 |
+
+DIMACS: brock200_2 `28`, san200_0.7_1 `63`, p_hat300-1 `0` (este tem uma não-aresta sem vizinho comum).
+
+Leitura:
+
+- **Em grafo grande, a vizinhança comum é um pedaço só.** A mediana do maior pedaço é praticamente o tamanho
+  médio da vizinhança (G(800, 0.5): `199` contra `198.8`). Partir em componentes quase não parte nada.
+- **O pior passo, em qualquer ordem, tem um pedaço linear em n,** e a fração cresce: em p = 0.5, piso/n = 24/200,
+  66/400, 146/800; em p = 0.9, 601 de 800.
+- **Somando o custo 2^c_max sobre as arestas, dá perto de 2^n** nas ordens medidas (G(200, 0.5): `177.6`;
+  G(400, 0.9): `370.3`). A ordem gulosa só ajuda em grafo pequeno: G(60, 0.5) cai de `56.9` (aleatória) para
+  `37.0`.
+- **O que isso quer dizer** [juizo]: em grafo grande, o número da aresta é o mesmo problema na vizinhança comum,
+  uma recursão que encolhe só pelo fator |S|/n ≈ p². É a recursão clássica de contar cliques pela vizinhança, e em
+  G(n, p) ela custa da ordem de listar as cliques, que já é n^O(log n). Não há ganho sobre listar.
+
+**Fecho da linha "regras mais largas para o número da aresta"** [juizo]: Pascal → multipartido → componentes.
+Cada passo destrava mais grafos pequenos, e em grafo grande a vizinhança comum vira um bloco conexo do tamanho de
+p²n. A forma compacta do número, que é o objetivo, só existe quando o grafo das arestas tiradas é esparso dentro
+das vizinhanças comuns. Em grafo aleatório denso ou médio, isso não acontece.
+
 ## 6. Próximos passos sugeridos
 
 1. Provar o "só se" do §2 para ciclos induzidos de comprimento ≥ 5.

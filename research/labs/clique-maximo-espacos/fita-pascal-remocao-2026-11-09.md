@@ -204,7 +204,7 @@ já cai em I1 (tem 4-clique contra não ter).
 problema de isomorfismo tem algoritmo quase polinomial (Babai 2016) `[relato: de memória, NÃO LIDO]`. É um
 invariante bonito, não um atalho.
 
-**Hipótese (aberta).** I8 separa todos os grafos não isomorfos. Evidência: todas as classes até n = 10 e os
+**Hipótese (REFUTADA no mesmo dia, ver §8).** I8 separa todos os grafos não isomorfos. Evidência: todas as classes até n = 10 e os
 quadrados latinos de ordem 5. Não é prova, e famílias feitas para enganar testes locais (pares CFI, ver
 `research/labs/ramsey-isomorfismo-5v/lab.md`) ainda não foram testadas porque têm n ≥ 60. Literatura não lida:
 registrada como [[research/oportunidades/OP-971-vao-de-literatura-o-polinomio-enraizado-i8-soma-por-vertice-.md]].
@@ -246,3 +246,76 @@ web**, não por leitura de corpo: vale "as buscas não acharam", não "não exis
 1. I1 e I2 fracos: confirmado na literatura `[LIDO]`.
 2. I7 não completo: medido aqui (n = 7).
 3. I8 completo? **Aberto.** Até n = 10 sim; nenhuma fonte encontrada diz sim ou não.
+
+## 8. Mais evidência sobre I8, e a refutação (acréscimo de 2026-11-09)
+
+**Pedido do Guilherme:** mais evidência sobre "não está provado que I8 sempre funciona".
+
+### 8a. Grafos fortemente regulares (I8 exato, sem hash)
+
+`node experimentos/i8-grafos-duros.js > duros.txt` e `i8-exato duros.txt` (`experimentos/i8-exato.c`, 27 s):
+
+| par | parâmetros | I8 |
+|---|---|---|
+| T(8) × Chang 1, 2, 3 | SRG(28,12,6,4), mesmo espectro | os quatro diferentes |
+| Torre 4×4 × Shrikhande | SRG(16,6,2,2) | diferentes |
+| LQ5 grupo × LQ5 não-grupo | SRG(25,12,5,6) | diferentes |
+| Paley(25) × LQ5 grupo | SRG(25,12,5,6) | **iguais**, e são isomorfos (busca de `i8-confere-candidatos.js`: `isomorfos=true`) |
+| controles T8 × T8ren, Chang1 × Chang1ren | renomeados | iguais, como devem |
+
+Os parâmetros SRG foram conferidos pelo próprio script. Que os Chang não são isomorfos a T(8) foi conferido aqui
+(`node experimentos/i8-confere-candidatos.js duros.txt --pares T8,Chang1`: `isomorfos=false  pol. característico
+igual=true`).
+
+### 8b. Amostras de grafos regulares, n = 11..20: CONTRAEXEMPLOS
+
+`experimentos/i8-amostra.c` sorteia grafos d-regulares; hash de I8 igual → teste exato de isomorfismo contra os
+representantes. **Validação do amostrador** contra a lista completa de n = 10: achou `classes_achadas=21` (d=3) e
+`60` (d=4); a contagem por grau em `c10.bin` dá `"3":21,"4":60`.
+
+| n | d | amostras | classes achadas | confirmações de isomorfismo | candidatos |
+|---|---|---|---|---|---|
+| 11 | 4 | 300000 | 265 | 299735 | 0 |
+| 12 | 3 | 300000 | 93 | 299907 | 0 |
+| 12 | 4 | 300000 | 1542 | 298458 | **1** |
+| 12 | 5 | 300000 | 7797 | 171317 | **5** |
+| 13 | 4 | 200000 | 10704 | 189296 | **2** |
+| 14 | 3 | 200000 | 536 | 199464 | 0 |
+| 14 | 4 | 100000 | 57792 | 42208 | **4** |
+| 16 | 3 | 60000 | 4007 | 55993 | **4** |
+| 16 | 4 | 40000 | 39895 | 105 | 0 |
+| 18 | 3 | 15000 | 12207 | 2793 | **3** |
+| 20 | 3 | 4000 | 3980 | 20 | 0 |
+| 12 | G(n,½) | 300000 | 300000 | 0 | 0 |
+
+**Conferência independente** (`node experimentos/i8-confere-candidatos.js cand.txt`, com os pares de n=12, d=4 e
+d=5): I8 recalculado de forma **exata** em JS, isomorfismo por outro caminho (cores 1-WL, sem I8, + busca
+exaustiva), e polinômio característico exato (Bareiss em BigInt, x = 0..n):
+
+```
+par 1 (n=12, arestas 24): I8 exato igual=true  isomorfos=false  pol. característico igual=false
+par 2 (n=12, arestas 30): I8 exato igual=true  isomorfos=false  pol. característico igual=true
+par 3 (n=12, arestas 30): I8 exato igual=true  isomorfos=false  pol. característico igual=false
+par 4 (n=12, arestas 30): I8 exato igual=true  isomorfos=false  pol. característico igual=true
+```
+
+**Proposição (refutação; prova por cálculo exato).** I8 não é invariante completo. O par 1, dois grafos 4-regulares
+com 12 vértices, tem I8 igual e polinômio característico diferente; polinômio característico diferente basta para
+não serem isomorfos, sem depender de nenhuma busca:
+
+```
+A: 0-2 1-2 2-3 0-4 1-4 2-5 3-5 1-6 4-7 5-7 0-8 3-8 6-8 4-9 5-9 8-9 1-10 6-10 7-10 9-10 0-11 3-11 6-11 7-11
+B: 0-1 0-3 2-3 0-4 2-4 3-6 4-6 5-6 1-7 3-7 5-7 2-8 6-8 0-9 2-9 5-9 1-10 5-10 8-10 9-10 1-11 4-11 7-11 8-11
+```
+
+**O que fica de pé.**
+- I8 separa **todos** os grafos com até 10 vértices (§6, exaustivo) e os 4-regulares de 11 vértices que a amostra
+  achou (265 classes). O menor contraexemplo tem 11 ou 12 vértices: n = 11 não foi varrido inteiro.
+- Os contraexemplos aparecem em grafos regulares, onde o grau não ajuda. Em G(12, ½), 300000 grafos sem empate.
+- I8 separou os grafos de Chang de T(8), que têm o mesmo espectro. E há pares com I8 igual e espectro diferente
+  (par 1). Então I8 e o espectro não se contêm: cada um vê coisas que o outro não vê.
+- Leitura do ganho (juízo): I8 é muito forte para um invariante de contagem, mas não fecha o isomorfismo. Isso bate
+  com a literatura do §7: nenhum polinômio conhecido é completo.
+
+**Correção do §6.** A linha "Hipótese (aberta)" do §6 passou a dizer "REFUTADA no mesmo dia, ver §8". A evidência
+de lá continua correta; foi a extrapolação que caiu.

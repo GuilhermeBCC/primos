@@ -68,7 +68,10 @@ int main(int argc, char **argv) {
     uint64_t g = hashI8(adj, H); int b = (int)(g & (TB - 1)), achou = 0, mesmoHash = 0;
     for (int r = tab[b]; r >= 0; r = rep[r].prox) if (rep[r].g == g) { mesmoHash = 1; if (iso(adj, H, rep[r].adj, rep[r].H)) { achou = 1; break; } }
     if (achou) { confirmacoes++; continue; }
-    if (mesmoHash) { contra++; if (contra <= 3) { printf("CONTRAEXEMPLO candidato: hash igual, nao isomorfos. arestas:"); for (int v = 1; v < n; v++) for (int u = 0; u < v; u++) if (adj[u] >> v & 1) printf(" %d-%d", u, v); printf("\n"); } }
+    if (mesmoHash) { contra++; if (contra <= 3) {
+        int par = -1; for (int r = tab[b]; r >= 0; r = rep[r].prox) if (rep[r].g == g) { par = r; break; }
+        printf("CANDIDATO A %d", n); for (int v = 1; v < n; v++) for (int u = 0; u < v; u++) if (adj[u] >> v & 1) printf(" %d-%d", u, v); printf("\n");
+        printf("CANDIDATO B %d", n); for (int v = 1; v < n; v++) for (int u = 0; u < v; u++) if (rep[par].adj[u] >> v & 1) printf(" %d-%d", u, v); printf("\n"); } }
     if (nrep == cap) { fprintf(stderr, "capacidade esgotada\n"); break; }
     rep[nrep].g = g; memcpy(rep[nrep].adj, adj, 4 * n); memcpy(rep[nrep].H, H, 8 * n); rep[nrep].prox = tab[b]; tab[b] = nrep; nrep++;
   }

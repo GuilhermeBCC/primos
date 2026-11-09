@@ -1265,9 +1265,37 @@ já está do lado certo do corte. Os vereditos abaixo batem nos dois modos.
 - O t=16 sem alvo levou 6995004 ms aqui, e 4487043 ms no perfil da §32, com a mesma regra. [hipotese] Variação da
   máquina; não medi.
 
+## 34. Escada com alvo nos sorteados densos (acréscimo de 2026-11-09)
+
+Pedido do Guilherme: rodar a escada com alvo (§33) onde ela perdia (§28, §29). Script: `experimentos/escada-alvo.js`,
+com os grafos G70, G100b, G100, G120 e P120 pelo argumento
+(`BB=1 node experimentos/escada-alvo.js G100b,G100,G120,P120`, `MODO=sem node experimentos/escada-alvo.js G70,G100b,G100,G120,P120`;
+G70 com alvo veio de `BB=1 node experimentos/escada-alvo.js G70,14`, cortado por `timeout` no t=14). BB=1 roda
+também a busca comum na ordem de montagem, depois da escada, na mesma thread.
+
+| grafo | k | teto | nível | com alvo, ms | sem alvo, ms | busca comum: nós, ms | escada ÷ busca |
+|---|---|---|---|---|---|---|---|
+| G(70,0.7) | 13 | 16 | 1 | 333 | 325 | 645, 5 | 67× |
+| G(100,0.75) | 17 | 24 | 2 | 7984 | 8013 | 6486, 26 | 307× |
+| G(100,0.85) | 24 | 36 | 2 | 97545 | 114287 | 32140, 98 | 995× |
+| G(120,0.8) | 21 | 32 | 2 | 323164 | 366682 | 49219, 150 | 2154× |
+| plantado n=120 s=26 | 25 | 33 | 2 | 2430 (não provou, 26 vivos) | 4718 (não provou) | 20696, 52 | 47× |
+
+(Razões por `node -e`, chat de 2026-11-09: sem ÷ com = 0,98, 1,00, 1,17, 1,13, 1,94.)
+
+- **M89.** Nos sorteados densos o alvo quase não ajuda (0,98× a 1,17×). O teto do topo fica longe de k (36 contra
+  24 no G(100,0.85)), então é preciso descascar no nível 2, com milhares de escadas (17064 a 35026), e quase
+  nenhuma chega ao alvo.
+- **M90.** A busca comum segue ganhando aqui, por 67× a 2154×. Junto com a §33, o quadro fica: a escada ganha nas
+  junções (estrutura que se parte em peças), a busca comum ganha nos sorteados densos.
+- O plantado não é falha do teto: o guloso acha 25 e ω = 26, então descascar K_26 tem de deixar o clique vivo. Os
+  26 vivos batem com a M73. [hipotese] São o próprio clique plantado.
+
 ## Próximo passo
 
-- Corrida com a escada com alvo contra a busca comum nos sorteados densos e no plantado (§28), onde a escada perdia.
+- Nos sorteados densos, o custo está no descascar de nível 2 (milhares de escadas). Medir se um teto mais barato
+  por aresta (degrau só até r pequeno) basta ali, já que a busca comum gasta só 6486 a 49219 nós.
+- Quando o descascar deixa exatamente k+1 vivos (plantado), testar se eles formam um K_{k+1}: isso dá ω = k+1.
 - Baratear o teste "fecha K_{r+1}?" na montagem das peças (M86).
 - Entender por que a escada leva 446214 ms em t=12 e 1315 ms em t=14: qual teto fecha e qual não.
 - Procurar grafos em que a busca comum é ruim em toda ordem, e rodar a corrida neles.

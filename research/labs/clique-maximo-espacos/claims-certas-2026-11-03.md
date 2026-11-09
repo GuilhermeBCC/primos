@@ -1413,12 +1413,49 @@ Os dois rodam juntos em threads separadas e o primeiro que prova vence. O limite
 - [juizo] Isso não é prova de pior caso geral. A teoria L4 diz que existe família ruim para os dois; nenhuma das
   famílias medidas aqui é essa família.
 
+## 39. Família ruim para os dois (acréscimo de 2026-11-09)
+
+Pedido do Guilherme: construir uma família em que a busca comum e a escada sofrem juntas. A ideia: junção de
+cópias (a busca comum sofre) cujas peças são sorteados densos (a escada sofre). Script:
+`experimentos/corrida-final.js`, com o argumento `J:t:m:p` = junção de t cópias de G(m,p) sorteado com rng(31),
+sem 20 arestas (rng(11)) e rótulos embaralhados (rng(5)). Exemplo:
+`LIMITE=600000 node experimentos/corrida-final.js J:8:30:0.7,J:4:40:0.7`.
+
+| grafo | n | limite, ms | vencedor | ω | ms até a prova | detalhe da escada |
+|---|---|---|---|---|---|---|
+| J:4:20:0.7 | 80 | 120000 | busca comum | — | 31 | — (187 nós na busca comum) |
+| J:6:20:0.7 | 120 | 120000 | escada | — | 126 | nível 0 |
+| J:4:30:0.7 | 120 | 120000 | escada | — | 879 | teto 41, nível 1 |
+| J:6:30:0.7 | 180 | 120000 | escada | — | 9826 | teto 61, nível 1 |
+| J:7:30:0.7 | 210 | 3600000 | escada | 63 | 23014 | guloso 63, teto 71, nível 1, 0 vivos |
+| **J:8:30:0.7** | **240** | **3600000** | **ninguém** | — | **> 3600006** | interrompida |
+| J:4:40:0.7 | 160 | 600000 | escada | 40 | 3896 | guloso 40, teto 54, nível 1, 0 vivos |
+| J:6:40:0.7 | 240 | 600000 | escada | 60 | 23208 | guloso 60, teto 81, nível 1, 0 vivos |
+| J:4:50:0.7 | 200 | 600000 | escada | 44 | 492959 | guloso 43, teto 44, nível 1, 159 vivos, núcleo 18168138 nós |
+| J:4:40:0.5 | 160 | 600000 | busca comum | 26 | 5393 | — (1371605 nós na busca comum) |
+| J:6:40:0.5 | 240 | 600000 | escada | 41 | 14215 | guloso 41, teto 42, nível 1, 0 vivos |
+| J:4:60:0.6 | 240 | 600000 | escada | 36 | 976 | guloso 36, teto 36, nível 0 |
+
+[relato: as linhas com limite 120000 vêm de uma varredura de chat de 2026-11-09 cuja saída tinha só vencedor e ms;
+as outras vêm das saídas `FINAL |` do script na mesma data. J:8:30:0.7 também parou com limite 600000, em 600006 ms.]
+
+- **M99.** J:8:30:0.7 (n = 240) é o primeiro grafo medido neste lab em que **nenhum dos dois prova em 1 h**. A
+  busca comum e a escada foram interrompidas. [juizo] É um exemplo concreto do que a teoria L4 prevê, não uma
+  prova de que a família é ruim para todo t.
+- **M100.** O salto é brusco: com 7 cópias a escada prova em 23014 ms; com 8, passa de 3600006 ms, mais de 156,4×
+  (`node -e`, chat de 2026-11-09). De 6 para 7 cópias o custo cresce só 2,3×. [hipotese] Em 8 cópias algum teto
+  deixa de fechar (como na §31, entre t=12 e t=14); a saída não diz qual, porque a escada foi interrompida.
+- **M101.** Ponto fraco novo do núcleo: em J:4:50:0.7 o guloso achou 43 e ω = 44. Com o alvo errado por 1, o
+  descascar deixou 159 vivos e o núcleo gastou 18168138 nós; o custo é 126,5× o de J:4:40:0.7
+  (`node -e`, chat de 2026-11-09). O alvo da §33 depende de o guloso acertar.
+
 ## Próximo passo
 
 - Nos sorteados densos, o custo está no descascar de nível 2 (milhares de escadas). Medir se um teto mais barato
   por aresta (degrau só até r pequeno) basta ali, já que a busca comum gasta só 6486 a 49219 nós.
-- Construir uma família ruim para os dois: junção de grafos (a busca comum sofre) cujas peças são sorteados densos
-  (a escada sofre). Rodar a corrida final nela.
+- Entender onde a escada trava em J:8:30:0.7 (M100): o teto, o guloso ou o núcleo? Rodar a escada sozinha com o
+  perfil por degrau da §32.
+- Quando o guloso erra por 1 (M101), subir o alvo: rodar o descascar com alvo k+1 antes do núcleo.
 - Baratear o teste "fecha K_{r+1}?" na montagem das peças (M86).
 - Entender por que a escada leva 446214 ms em t=12 e 1315 ms em t=14: qual teto fecha e qual não.
 - Procurar grafos em que a busca comum é ruim em toda ordem, e rodar a corrida neles.

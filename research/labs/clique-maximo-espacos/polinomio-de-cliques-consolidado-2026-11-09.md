@@ -293,10 +293,11 @@ garante raízes reais e cobre a maioria dos 5601. Ainda não foi formulada nem t
 > - **Zhang, *A way to construct independence equivalent graphs*, Appl. Math. Lett. 25 (2012) 1304–1308**
 >   [LIDO — texto completo, as 5 páginas, PDF fornecido pelo Guilherme em 2026-11-09].
 >   - **O princípio é dele.** A Definição 3.1 chama u ∈ G e v ∈ H de *coindependence mates* quando
->     I(G−u) = I(H−v) e I(G−N[u]) = I(H−N[v]). Pela regra do vértice (Lema 2.1 dele, de Hoede e Li), isso dá
+>     I(G−u) = I(H−v) e I(G−N[u]) = I(H−N[v]). Pela regra do vértice (Lema 2.1 de Zhang, creditado a Hoede e Li), isso dá
 >     I(G) = I(H). O Teorema 3.2 cola cópias de dois grafos com par de comates e obtém gêmeos.
 >   - **Os nossos três lemas são casos desse princípio.** Em cada prova, o vértice u de H e o vértice u da união
->     K ∪ Y são comates: (K ∪ Y) − u tem I = I(K)·I(Y−u) = I(H−u), e (K ∪ Y) − N[u] tem I = I(K)·I(Y−N[u]) = I(H−N[u]).
+>     K ∪ Y são comates, com K = K1 (folha), I(K) = I(X) (pendente) e K = K2 (caminho pendurado; ele não é caso do
+>     lema do pendente, porque b ∉ N(u), mas é caso do princípio): (K ∪ Y) − u tem I = I(K)·I(Y−u) = I(H−u), e (K ∪ Y) − N[u] tem I = I(K)·I(Y−N[u]) = I(H−N[u]).
 >   - **O que não está no artigo** (ausência sobre o texto completo, lido por imagem das páginas): as receitas
 >     específicas que dizem qual Y usar e quando ele existe (folha com N(z) ⊆ N(u); pedaço X pendurado com Z gêmeo;
 >     caminho pendurado com aresta c–d); o foco em "conexo gêmeo de desconexo"; e a cobertura medida.
@@ -454,8 +455,8 @@ n = 8, 23551 em n = 9).
 > **O que sobra desta seção como possivelmente nosso:** só o critério "1+2x divide I(C_n) ⟺ n ≡ 2 (mod 4)" e a
 > leitura por ângulos. Pelo resumo da ferramenta, Beaton–Brown–Cameron não falam desse critério; é uma consequência
 > curta das raízes conhecidas, com pouco valor próprio [juízo]. Os lemas do §6f e do §6g (folha, pendente, caminho
-> pendurado) usam a mesma técnica de Ng (Proposição 1.1 aplicada a um vértice). A precedência deles não foi
-> buscada.
+> pendurado) usam a mesma técnica de Ng (Proposição 1.1 aplicada a um vértice). A precedência deles está no quadro
+> do topo do §6f: são casos do princípio de comates de Zhang 2012.
 
 Pedido do Guilherme: entender por que o C6 tem o fator 1+2x. Fonte dos números:
 `node experimentos/gemeos-ciclos.js <pasta> 9 30`. Mesma visão do §6f: H = complemento, I = polinômio de
@@ -516,11 +517,11 @@ parceiro" em n = 7. Então esse caso é exatamente o P7.
 **O que fica aberto.**
 1. ~~Para quais ciclos o quociente vira grafo?~~ **Resolvido na literatura** (ver o quadro de precedência no topo
    desta seção): só C6, C9 e C15.
-2. ~~Prova combinatória de I(P_{2m}) = I(P_{m−1})·I(C_{m+1}).~~ Já existe na literatura (Zhang 2012; o corpo dessa
-   prova não foi lido).
+2. ~~Prova combinatória de I(P_{2m}) = I(P_{m−1})·I(C_{m+1}).~~ Já existe na literatura: Zhang 2012, Lema 2.6, prova de
+   uma linha por polinômios de Fibonacci (lido). Não é bijeção; uma prova bijetiva continua não vista.
 3. Precedência dos lemas da folha, do pendente e do caminho pendurado (§6f, §6g): parente mais fraco em
-   Levit–Mandrescu 2009 (Lema 2.1); são casos do princípio de comates de Zhang 2012 (Def. 3.1), lido pelo corpo.
-   Novidade pequena. Ver o quadro no topo do §6f.
+   Levit–Mandrescu 2009 (Lema 2.1 de Levit–Mandrescu); são casos do princípio de comates de Zhang 2012 (Def. 3.1), lido pelo corpo.
+   Novidade pequena [juízo]. Ver o quadro no topo do §6f.
 
 ---
 
@@ -534,7 +535,8 @@ parceiro" em n = 7. Então esse caso é exatamente o P7.
    dos gêmeos, e o lema da folha (provado) explica cerca de 40% desses. §6g: dois lemas para o fator (1+2x),
    provados, explicam só 8% em n=9; o C6 fica de fora. §6h: família infinita P_{2m} ~ P_{m−1} ∪ C_{m+1},
    provada aqui e JÁ CONHECIDA (Zhang 2012; Beaton–Brown–Cameron 2019; Ng 2022, que resolvem caminhos e ciclos por
-   inteiro). Aberto: o resto das duas portas, os fatores maiores, a precedência dos lemas do §6f e do §6g.
+   inteiro). Aberto: o resto das duas portas e os fatores maiores. Lemas do §6f e do §6g: casos do princípio de
+   comates de Zhang 2012.
 4. **Desigualdade (n, m, t) para raízes reais em ω = 3** (§6d).
 5. **I9 também quebra?** (§5) A pergunta aberta é onde cada degrau da escada I8 → I9 → … perde informação.
 6. **Precedência de I8/I9** (`OP-971`).

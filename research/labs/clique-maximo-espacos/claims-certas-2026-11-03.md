@@ -1230,9 +1230,44 @@ total. Nós de teste ÷ nós de soma = 156 no t=16. Cada degrau a mais custa 3,3
 - O tempo do perfil (4487043 ms, 1,25 h) é 1,56× menor que o da corrida (6993833 ms). [hipotese] Na corrida a
   busca comum rodava ao mesmo tempo, em outra thread, e dividia a máquina.
 
+## 33. Escada com alvo (acréscimo de 2026-11-09)
+
+Pedido do Guilherme: fazer a escada parar quando o teto chega ao alvo (M85). Script: `experimentos/escada-alvo.js`
+(`node experimentos/escada-alvo.js 10,...,16` e `MODO=sem node experimentos/escada-alvo.js ...`). Mesma matriz de
+`corrida-grau.js`.
+
+O alvo:
+- no topo é k, o clique guloso: teto <= k prova ω = k;
+- no descascar de K_m é o próprio corte: o vértice morre se teto(N) <= m-2, a aresta se teto(W) <= m-3;
+- no complemento partido (soma), as partes rodam sem alvo; se a soma já bate o alvo, a folha do todo não roda;
+- no grafo partido (máximo), cada parte recebe o alvo.
+
+Parar no alvo não muda nenhuma decisão: o valor devolvido continua sendo um teto válido, e só se para quando ele
+já está do lado certo do corte. Os vereditos abaixo batem nos dois modos.
+
+| t | k | teto | nível | com alvo, ms | sem alvo, ms | sem ÷ com |
+|---|---|---|---|---|---|---|
+| 10 | 20 | 22 | 1 | 12695 | 17879 | 1,41× |
+| 11 | 22 | 24 | 1 | 11051 | 14401 | 1,30× |
+| 12 | 24 | 26 | 1 | 285886 | 364993 | 1,28× |
+| 13 | 26 | 28 | 1 | 87471 | 103710 | 1,19× |
+| 14 | 28 | 28 | 0 | 90 | 725 | 8,06× |
+| 15 | 30 | 30 | 0 | 706 | 6995 | 9,91× |
+| 16 | 32 | 32 | 0 | 197620 | 6995004 | 35,40× |
+
+(Razões por `node -e`, chat de 2026-11-09.)
+
+- **M87.** Com alvo, a escada prova t = 10 a 16, todos em <= 285886 ms. O t=16 cai de 6995004 ms (1,94 h) para
+  197620 ms.
+- **M88.** O ganho é grande quando o teto do topo prova sozinho (nível 0: 8,06× a 35,40×) e pequeno quando é
+  preciso descascar (nível 1: 1,19× a 1,41×). No descascar, a maior parte das escadas não chega ao alvo, e então
+  roda inteira.
+- O t=16 sem alvo levou 6995004 ms aqui, e 4487043 ms no perfil da §32, com a mesma regra. [hipotese] Variação da
+  máquina; não medi.
+
 ## Próximo passo
 
-- Dar à escada o alvo k (clique guloso) e parar assim que o teto chega a k (M85). Medir de novo t = 10 a 16.
+- Corrida com a escada com alvo contra a busca comum nos sorteados densos e no plantado (§28), onde a escada perdia.
 - Baratear o teste "fecha K_{r+1}?" na montagem das peças (M86).
 - Entender por que a escada leva 446214 ms em t=12 e 1315 ms em t=14: qual teto fecha e qual não.
 - Procurar grafos em que a busca comum é ruim em toda ordem, e rodar a corrida neles.

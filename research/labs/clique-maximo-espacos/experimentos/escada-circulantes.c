@@ -17,6 +17,7 @@
 // que sao as primeiras entradas do delta; o teste so mede se o RESTO do delta sai das listas.
 //   K5b: w-w' com o K5 {u,v,w,x,y} como base, listas nos papeis (pedido de 2026-11-09).
 //   pascal: regra de Pascal com primos nos circulantes; filtro p/c: so n primo / so n nao primo (2026-11-09).
+//   filtros i/e/m (2026-11-09): so n impar nao primo / so n par / todos os n sem o salto n/2 em S.
 // Uso: escada nmin nmax maxS semente   (por n: todos os S se 2^(n/2) <= maxS, senao maxS sorteados)
 //      escada mostrar n Smask u v w [x]   (imprime o caso; S como mascara de saltos 1..n/2)
 #include <stdio.h>
@@ -170,17 +171,17 @@ int main(int argc, char **argv) {
         if (div < 0) { printf("ERRO n=%d: n*v_k/k nao inteiro\n", N); return 1; } todos += div; }
       printf("n=%d %s circulantes=%lld com todo T_k multiplo de n: %lld\n", N, primo ? "primo" : "nao-primo", feitos, todos); }
     return 0; }
-  if (argc < 5) { fprintf(stderr, "uso: escada nmin nmax maxS semente [p|c] | mostrar n S u v w [x] | pascal nmin nmax maxS\n"); return 2; }
+  if (argc < 5) { fprintf(stderr, "uso: escada nmin nmax maxS semente [p|c|i|e|m] | mostrar n S u v w [x] | pascal nmin nmax maxS\n"); return 2; }
   int nmin = atoi(argv[1]), nmax = atoi(argv[2]); long long maxS = atoll(argv[3]); u64 rs = strtoull(argv[4], 0, 10) * 2654435761ULL + 1;
-  char filtro = argc > 5 ? argv[5][0] : 'a'; /* p = so n primo, c = so n nao primo, a = todos */
+  char filtro = argc > 5 ? argv[5][0] : 'a'; /* p = so n primo, c = so n nao primo, i = so n impar nao primo, e = so n par, m = todos sem o salto n/2, a = todos */
   for (int t = 0; t < 3; t++) { tinit(&TU[t], 1 << 23); tinit(&TW[t], 1 << 23); } tinit(&TK, 1 << 23);
   for (int N = nmin; N <= nmax; N++) {
     { int primo = N > 1; for (int d = 2; d * d <= N; d++) if (N % d == 0) primo = 0;
-      if ((filtro == 'p' && !primo) || (filtro == 'c' && primo)) continue; }
+      if ((filtro == 'p' && !primo) || (filtro == 'c' && primo) || (filtro == 'i' && (primo || N % 2 == 0)) || (filtro == 'e' && N % 2)) continue; }
     int h = N / 2; long long tot = 1LL << h, feitos = 0, pulados = 0;
     for (long long r = 0; r < (tot <= maxS ? tot : maxS); r++) {
       u64 S; if (tot <= maxS) S = (u64)r; else { rs ^= rs << 13; rs ^= rs >> 7; rs ^= rs << 17; S = rs & ((1ULL << h) - 1); }
-      if (!S) continue; monta(N, S); if (!listas()) { pulados++; continue; } caso(N, S); feitos++; }
+      if (!S) continue; if (filtro == 'm' && N % 2 == 0 && (S >> (h - 1) & 1)) continue; monta(N, S); if (!listas()) { pulados++; continue; } caso(N, S); feitos++; }
     printf("n=%d grafos=%lld pulados(cliques demais)=%lld | U0 amb=%lld U1 amb=%lld U2 amb=%lld | W0 amb=%lld W1 amb=%lld W2 amb=%lld | K5b amb=%lld\n",
       N, feitos, pulados, TU[0].amb, TU[1].amb, TU[2].amb, TW[0].amb, TW[1].amb, TW[2].amb, TK.amb); fflush(stdout); }
   const char *nm[7] = { "U0", "U1", "U2", "W0", "W1", "W2", "K5b" }; Tab *TT[7] = { &TU[0], &TU[1], &TU[2], &TW[0], &TW[1], &TW[2], &TK };

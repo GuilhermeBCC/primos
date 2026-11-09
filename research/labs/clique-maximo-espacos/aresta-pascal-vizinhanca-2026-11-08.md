@@ -116,8 +116,11 @@ de Pascal de G′ (zero ruins), e depois tire as f arestas de G′ − G (no má
 - Fill-in e ruins medidos só até n = 8, e com até 16 não-arestas.
 - Para grafos aleatórios grandes, o fill-in não foi medido. Se ele for grande, o item 3 do §4 fica caro
   [juizo].
-- Precedência: a identidade do §1 é uma recorrência de remoção de aresta, e é provável que já seja conhecida
-  [juizo]. Não foi buscada.
+- Precedência: **a identidade do §1 já estava no lab.** "k-cliques perdidos ao remover uv = (k−2)-cliques nos
+  vizinhos comuns" está conferida em [[research/labs/clique-maximo-espacos/remocao-de-aresta-2026-11-05.md]] e
+  retomada como P1 em [[research/labs/clique-maximo-espacos/quatro-cliques-2026-11-03.md]] (seção "Lista de
+  cliques nas arestas", 2026-11-08) [relato: lido por `sed -n 1080,1120p` naquela nota]. O que esta nota
+  acrescenta é a parte de Pascal: a ordem de Pascal, a relação com grafos cordais e o piso do §5c.
 
 ## 5b. Em grafos grandes, quase toda aresta é ruim
 
@@ -220,6 +223,81 @@ Leitura:
 **Conclusão para o caminho "um inteiro de Pascal por aresta":** ele é exato e completo em grafos cordais. Em grafos
 aleatórios e DIMACS, pelo menos cerca de metade das arestas precisa guardar o polinômio de um grafo grande, por
 qualquer ordem. O número da aresta não fica pequeno por ordenação; teria de mudar de forma [juizo].
+
+## 5d. Passos de 4-clique
+
+Pergunta do Guilherme: "se usarmos 4-cliques?". O obstáculo do §5c é o quadrado sem diagonais, e um quadrado
+cabe num 4-conjunto.
+
+**O passo.** Tira de uma vez um conjunto F de arestas dentro de um mesmo 4-conjunto. O número do passo vem por
+inclusão-exclusão, no grafo **antes** do passo:
+
+  Σ_{∅≠F′⊆F} (−1)^(|F′|+1) · x^|V(F′)| · C(N(V(F′))),
+
+onde o termo é nulo se V(F′) não é clique. O passo é bom quando toda vizinhança comum dos termos é clique; aí o
+número é uma soma de no máximo 2^|F| − 1 linhas de Pascal. As duas diagonais de um quadrado, tiradas juntas,
+nenhuma vê a outra já tirada, e por isso o travamento do C4 some.
+
+Script: `experimentos/aresta-passo-k4.js`, com três modos de passo: `aresta` (uma por vez), `par` (uma, ou as
+duas diagonais disjuntas de um 4-conjunto) e `k4` (qualquer F dentro de um 4-conjunto).
+
+- **Conferência.** `node aresta-passo-k4.js conferir`: telescópio com passos de 4-clique aleatórios = força
+  bruta em `96 de 96` (n = 4..11).
+- **Quem fecha** (`node aresta-passo-k4.js fecha`), sem nenhum passo ruim:
+  - n = 5, todos os 1024 grafos: aresta `822`, par `984`, k4 `984`;
+  - n = 6, amostra de 1500: aresta `841`, par `1251`, k4 `1251`;
+  - `(fecha aresta)=(cordal)` em `1024` de 1024 e `1500` de 1500, mais evidência para o §2.
+- **Mínimo de ruins** (`node aresta-passo-k4.js minimo`, soma em 25 grafos por linha): n = 7, p = 0.4 cai de
+  `25` (aresta) para `11` (k4); n = 7, p = 0.6 cai de `28` para `14`.
+
+**A hipótese "fecha com 4-cliques ⟺ sem ciclo induzido de 5 ou mais vértices" caiu.** Ela bateu em `972` de
+1024 grafos com n = 5. O contraexemplo do script, `[28,28,3,3,3]`, é K_{2,3}: os vértices 0 e 1 se ligam a 2, 3
+e 4, e nada mais. A diagonal 01 está em três quadrados (com 23, 24 e 34). Um 4-conjunto junta 01 a só uma
+delas, e as outras duas travam.
+
+**Proposição (piso para qualquer ordem com passos de 4-clique).** Seja Γ o grafo de conflito: os vértices são as
+não-arestas de G, e uv ~ ab quando u–a–v–b é C4 induzido de G. Seja B o conjunto das não-arestas tiradas em
+passo ruim. Então o resto, I = (não-arestas) − B, induz em Γ grau máximo ≤ 1.
+
+*Demonstração.* Sejam uv ∉ B, no passo σ (bom), e ab uma parceira de uv em Γ que não está em σ.
+
+- Se ab saiu antes de σ: o termo de uv em σ tem a e b na vizinhança comum, já separados, e σ é ruim. Absurdo.
+- Então ab sai depois, e o termo de ab no passo dela tem u e v, já separados: ab ∈ B.
+- Um 4-conjunto que contém u e v tem só mais dois vértices, então σ contém no máximo uma parceira de uv.
+
+Logo uv tem no máximo um vizinho em I. ∎
+
+Consequências: |B| ≥ M − α₁(Γ) ≥ M − 2α(Γ), e passos ruins ≥ |B| / 6, porque um 4-conjunto tem 6 pares. Para uma
+aresta por vez, I é independente, e ruins ≥ M − α(Γ). O script usa α(Γ) ≤ min(κ, M − ν), com κ uma cobertura
+gulosa de Γ por cliques e ν um emparelhamento guloso.
+
+`node aresta-passo-k4-piso.js conferir`: piso aresta ≤ mínimo exato em `300 de 300`, piso k4 ≤ mínimo exato em
+`300 de 300`.
+
+`node --max-old-space-size=8000 aresta-passo-k4-piso.js medir "20:0.5;40:0.5;60:0.5;100:0.5;100:0.9;150:0.7;200:0.5;200:0.9" <brock200_2> <san200_0.7_1>`:
+
+| grafo | M | grau médio em Γ | piso ruins, uma aresta (/M) | piso arestas em passo ruim, k4 (/M) | piso passos ruins, k4 |
+|---|--:|--:|--:|--:|--:|
+| G(40, 0.5) | 392 | 21.4 | 207 (0.528) | 22 (0.056) | 4 |
+| G(60, 0.5) | 883 | 49.3 | 505 (0.572) | 127 (0.144) | 22 |
+| G(100, 0.5) | 2450 | 154.6 | 1557 (0.636) | 664 (0.271) | 111 |
+| G(100, 0.9) | 460 | 296.4 | 396 (0.861) | 332 (0.722) | 56 |
+| G(200, 0.5) | 10139 | 573.3 | 6939 (0.684) | 3739 (0.369) | 624 |
+| G(200, 0.9) | 2088 | 1305.7 | 1874 (0.898) | 1660 (0.795) | 277 |
+| brock200_2 | 10024 | 602.4 | 6887 (0.687) | 3750 (0.374) | 625 |
+| san200_0.7_1 | 5970 | 1132.0 | 4661 (0.781) | 3352 (0.561) | 559 |
+
+Leitura:
+
+- **O piso de uma aresta por vez ficou mais forte que o do §5c.** Em G(200, 0.5), `0.684` contra `0.498`; em
+  G(200, 0.9), `0.898`, perto da receita do §5b (`0.955`). Ali quase não há o que ganhar com ordem.
+- **Com 4-cliques, o piso cai, mas não some, e sobe com n.** Em G(n, 0.5): `0.056` (n = 40), `0.144` (60),
+  `0.271` (100), `0.369` (200). Nos densos, ao menos `0.795` das arestas caem em passo ruim em G(200, 0.9).
+- **Por quê** [juizo]: cada não-aresta está em centenas de quadrados (grau médio em Γ de `573.3` a `1305.7` em
+  n = 200), e um passo de 4-clique desfaz só um deles por aresta. O obstáculo deixa de ser o C4 e passa a ser
+  "muitos C4 na mesma diagonal", que é o K_{2,3} repetido.
+- Os pisos são cotas inferiores, e o verdadeiro mínimo pode ser maior. O mínimo com passos de 4-clique em grafo
+  grande não foi medido.
 
 ## 6. Próximos passos sugeridos
 

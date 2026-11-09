@@ -658,6 +658,77 @@ mesmo entre grafos conexos com a mesma cintura.
 
 ---
 
+### 6k. Raízes reais em ω = 3: a barreira de baixo é a cota de triângulos de Razborov
+
+Pedido do Guilherme, para responder a hipótese do §6d. Fonte: `node experimentos/omega3-raizes.js <pasta> 10 9`. O
+comando varre todas as classes com ω = 3 até n = 10 e confere o discriminante contra Sturm até n = 9.
+
+**Precedência.**
+- Kurtz (1992) / Hutchinson: n² > 4m e m² > 4nt bastam para raízes reais distintas
+  [LIDO — resumo de busca; o artigo não foi lido].
+- Hajiabolhassan–Mehrabadi (1998) usam o discriminante de 1 + nx + mx² para tirar Mantel. É o análogo de ω = 2
+  [LIDO — resumo de busca].
+- Razborov (2008) dá a menor densidade de triângulos para cada densidade de arestas. Para ρ ∈ [1/2, 2/3], o grafo
+  extremo é o tripartido completo com duas partes iguais e uma menor [LIDO — resumo de busca; usado como caixa-preta].
+- A ligação "raiz menor do discriminante = cota de Razborov" não apareceu em 4 consultas. Isso é resultado de busca,
+  não afirmação de ausência.
+
+**Fato 0 (álgebra).** Com ω = 3, P = 1 + nx + mx² + tx³. P tem só raízes reais ⟺ Δ ≥ 0, onde
+Δ = 18nmt − 4m³ + n²m² − 4n³t − 27t². Lido como quadrática em t:
+- Δ = −27t² + (18mn − 4n³)t + m²(n² − 4m);
+- o discriminante dessa quadrática é 16(n² − 3m)³;
+- as raízes são T± = (9mn − 2n³ ± 2(n² − 3m)^{3/2}) / 27.
+
+Δ tem grau 6 nos pesos n:1, m:2, t:3, então basta conferir com n = 1. Por Turán (sem K4), 3m ≤ n², então T± são
+reais. Logo: **só raízes reais ⟺ T₋ ≤ t ≤ T₊.** As identidades foram conferidas em 10 mil pontos aleatórios, com erro
+máximo de 1,2·10⁻¹⁴ [relato: script de conferência no scratchpad da sessão, `conf.js`, não versionado].
+
+**Teorema 1 (provado, com Razborov como caixa-preta).** Se ω(G) = 3, então t ≥ T₋ sempre. Logo:
+
+> **P só tem raízes reais ⟺ 27t ≤ 9mn − 2n³ + 2(n² − 3m)^{3/2}.**
+
+Em palavras: raiz não real só aparece com triângulos demais para aquele n e m.
+
+*Prova.* Ponha a = m/n² e b = t/n³.
+- **Caso 4m < n².** Em t = 0, Δ = m²(n² − 4m) > 0. Então T₋ < 0 ≤ t.
+- **Caso 4m ≥ n².** Aqui 1/4 ≤ a ≤ 1/3. Escreva a = 2x − 3x² com x ∈ [1/3, 1/2] (é uma bijeção).
+  - Então 1 − 3a = (3x − 1)².
+  - Substituindo, T₋/n³ = x²(1 − 2x). Isso é a densidade de triângulos (dividida por 6) do tripartido completo com
+    partes x, x, 1 − 2x, e esse é o extremo de Razborov para a densidade de arestas 2a ∈ [1/2, 2/3].
+  - O teorema de Razborov vale para grafons. O grafo finito G, visto como grafon em degraus, tem densidade de arestas
+    2m/n² e de triângulos 6t/n³. Logo 6t/n³ ≥ 6x²(1 − 2x), isto é, t ≥ T₋. ∎
+
+O ω = 3 só entra em dois lugares: no grau 3 de P e no Turán (a ≤ 1/3). O caso 4m < n² é elementar; só o caso
+4m ≥ n² usa Razborov.
+
+**Corolário 2 (a desigualdade pedida no §6d).** Se ω(G) = 3 e m² ≥ 4nt, então P só tem raízes reais.
+
+*Prova.* Seja b* = a²/4, o valor de t/n³ onde m² = 4nt. Então Δ(b*)/n⁶ = a³(1/2 − 27a/16).
+- **a ≤ 8/27.** Então Δ(b*) ≥ 0, ou seja, b* ∈ [T₋, T₊]/n³. Daí t ≤ b*·n³ ≤ T₊. Junto com o Teorema 1, as raízes
+  são reais.
+- **a > 8/27, isto é, x < 4/9.** Então T₋/n³ − b* = x³(4 − 9x)/4 > 0. Pelo Teorema 1, t ≥ T₋ > b*·n³, o que contradiz
+  m² ≥ 4nt. Esse caso não tem grafo. ∎
+
+**Medido** (fonte: o comando acima):
+
+| n | ω = 3 | não reais | não reais abaixo de T₋ | com m² ≥ 4nt (não reais entre eles) | m² ≥ 4nt cobre dos reais | Kurtz cobre dos reais |
+|---|---|---|---|---|---|---|
+| 8 | 6021 | 268 | 0 | 4818 (0) | 83,7% | 77,1% |
+| 9 | 101267 | 2134 | 0 | 89046 (0) | 89,8% | 85,4% |
+| 10 | 2882460 | 26710 | 0 | 2663006 (0) | 93,3% | 90,5% |
+
+- O zero na coluna "abaixo de T₋" é o que o Teorema 1 prevê. Ele confere o Razborov nas classes até n = 10, não o
+  prova.
+- **Cordais.** Em ω = 3, todo cordal é K4-livre cordal. Até n = 10, nenhum cordal **conexo** teve raiz não real. Já
+  K3 ∪ K1 é cordal, desconexo e não real (P = 1 + 4x + 3x² + x³). Então o resultado de Teimoori Faal, como o resumo
+  de busca o descreve ("K4-livre cordal ⇒ raízes reais"), precisa de conexidade. O corpo do artigo não foi lido.
+- **Cobertura.** Cordal e "sem garra no complemento" cobrem pouco em n = 10 (0,4% cada). A desigualdade
+  m² ≥ 4nt cobre a maioria, e sobe com n.
+
+**Resposta à hipótese do §6d.** A desigualdade (n, m, t) existe e é exata: 27t ≤ 9mn − 2n³ + 2(n² − 3m)^{3/2}. A
+forma simples m² ≥ 4nt é suficiente e cobre 93,3% dos reais em n = 10. A parte que não sai do discriminante sozinho é
+que t nunca fica abaixo de T₋, e é ali que entra Razborov. Estado: **rascunho**, sem parecer do revisor-critico.
+
 ## 7. O que está aberto (lista para a próxima rodada)
 
 1. **Precedência da fórmula de todo k** (§3, §4). Ler Hoede & Li 1994 pelo corpo e buscar "Taylor expansion of the
@@ -671,7 +742,7 @@ mesmo entre grafos conexos com a mesma cintura.
    provada aqui e JÁ CONHECIDA (Zhang 2012; Beaton–Brown–Cameron 2019; Ng 2022, que resolvem caminhos e ciclos por
    inteiro). Aberto: o resto das duas portas e os fatores maiores. Lemas do §6f e do §6g: casos do princípio de
    comates de Zhang 2012.
-4. **Desigualdade (n, m, t) para raízes reais em ω = 3** (§6d).
+4. **Desigualdade (n, m, t) para raízes reais em ω = 3** (§6d). RESPONDIDA no §6k, com Razborov como caixa-preta: exata 27t ≤ 9mn − 2n³ + 2(n² − 3m)^{3/2}; suficiente m² ≥ 4nt. Aberto: ω = 4 (P de grau 4) e uma prova sem Razborov.
 5. **I9 também quebra?** (§5) A pergunta aberta é onde cada degrau da escada I8 → I9 → … perde informação.
 6. **Precedência de I8/I9** (`OP-971`).
 
@@ -694,5 +765,6 @@ node experimentos/i7-floresta-cintura.js <pasta> 9
 node experimentos/i7-unicicos.js 13
 node experimentos/i7-comates.js 400
 node experimentos/i7-bipartido.js <pasta> 9
+node experimentos/omega3-raizes.js <pasta> 10 9
 node experimentos/i9-pares.js <arquivo de candidatos>
 ```

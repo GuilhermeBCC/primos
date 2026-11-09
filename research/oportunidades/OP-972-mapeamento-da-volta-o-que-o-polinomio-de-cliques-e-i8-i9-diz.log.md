@@ -28,3 +28,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | 10 | 2026-11-09 | arquiteto | PDF de Zhang 2012 entregue pelo Guilherme | extensao | fecha o vão Zhang 2012: princípio de comates cobre os lemas | da204178ad96 |
 | 11 | 2026-11-09 | arquiteto | pedido do Guilherme em chat: voltar ao I7 | extensao | anota as respostas às perguntas do I7: floresta recuperável e família infinita | dcca3b44660c |
 | 12 | 2026-11-09 | arquiteto | pedido do Guilherme em chat: bipartido pelo I7 | extensao | anota que bipartido não é recuperável pelo I7, com família infinita | 4843c035ace7 |
+| 13 | 2026-11-09 | arquiteto | pedido do Guilherme em chat: raízes reais ω=3 | extensao | Andamento: rodada 'raízes reais ω=3' respondeu a hipótese do §6d no §6k do consolidado | 45bb79f9b5d2 |

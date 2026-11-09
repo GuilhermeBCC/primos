@@ -93,3 +93,6 @@ com `experimentos/polinomio-volta.js`, sobre todas as classes até n=8.
 - **2026-11-09, "bipartido pelo I7": NÃO recuperável, família infinita de pares conexos.**
   - Pares exaustivos: 0 até n=7, 2 em n=8, 7 em n=9 (`i7-bipartido.js`).
   - Base de n=8 com comates (thetas 2-2-4 × 1-3-4 + folha) + lema de colagem do §6i: floresta colada por um vértice por árvore preserva bipartido × não-bipartido, ambos conexos (`i7-comates.js`). §6j do consolidado.
+- **2026-11-09, "raízes reais ω=3": hipótese do §6d RESPONDIDA (rascunho, Razborov como caixa-preta).**
+  - Exata: com ω=3, só raízes reais ⟺ 27t ≤ 9mn − 2n³ + 2(n² − 3m)^{3/2}. A raiz menor do discriminante em t é a cota de triângulos de Razborov, e todo grafo fica acima dela.
+  - Suficiente e simples: m² ≥ 4nt. Zero não reais em 2663006 grafos com n=10, cobrindo 93,3% dos reais (`omega3-raizes.js <pasta> 10 9`). §6k do consolidado.

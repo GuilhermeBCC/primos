@@ -290,19 +290,29 @@ garante raízes reais e cobre a maioria dos 5601. Ainda não foi formulada nem t
 >   - A prova usa a mesma regra do vértice e chega a I(G) = (1+x)·[I(G−{a,v}) + x·I(G−{b}−N[v])].
 >   - É o nosso lema da folha no caso particular em que z também é folha. Eles não dão um grafo cujo I seja o
 >     colchete, ou seja, não constroem o gêmeo. O objetivo deles é só o valor em −1.
-> - **Não lido (vão de literatura):** Zhang, *A way to construct independence equivalent graphs*, Appl. Math. Lett.
->   25 (2012) 1304–1308. Pelos trechos de busca, ele generaliza uma construção de Brown e Hoshino para grafos
->   quaisquer [LIDO — só trechos de busca; ScienceDirect devolveu 403]. Pode conter os nossos lemas. Até ler o
->   corpo, **a novidade dos lemas da folha, do pendente e do caminho pendurado fica em aberto**, sem afirmação para
->   nenhum lado.
+> - **Zhang, *A way to construct independence equivalent graphs*, Appl. Math. Lett. 25 (2012) 1304–1308**
+>   [LIDO — texto completo, as 5 páginas, PDF fornecido pelo Guilherme em 2026-11-09].
+>   - **O princípio é dele.** A Definição 3.1 chama u ∈ G e v ∈ H de *coindependence mates* quando
+>     I(G−u) = I(H−v) e I(G−N[u]) = I(H−N[v]). Pela regra do vértice (Lema 2.1 dele, de Hoede e Li), isso dá
+>     I(G) = I(H). O Teorema 3.2 cola cópias de dois grafos com par de comates e obtém gêmeos.
+>   - **Os nossos três lemas são casos desse princípio.** Em cada prova, o vértice u de H e o vértice u da união
+>     K ∪ Y são comates: (K ∪ Y) − u tem I = I(K)·I(Y−u) = I(H−u), e (K ∪ Y) − N[u] tem I = I(K)·I(Y−N[u]) = I(H−N[u]).
+>   - **O que não está no artigo** (ausência sobre o texto completo, lido por imagem das páginas): as receitas
+>     específicas que dizem qual Y usar e quando ele existe (folha com N(z) ⊆ N(u); pedaço X pendurado com Z gêmeo;
+>     caminho pendurado com aresta c–d); o foco em "conexo gêmeo de desconexo"; e a cobertura medida.
+>   - **Conclusão [juízo]:** a novidade dos lemas da folha, do pendente e do caminho pendurado é **pequena**. São
+>     receitas concretas dentro de um princípio publicado em 2012, e não uma técnica nova. Devem ser citados como
+>     "casos do princípio de comates de Zhang (2012)".
+>   - **Também no artigo:** o Lema 2.5 é o critério I(P_n) | I(P_m) ⟺ (n+2) | (m+2) do §6h; o Lema 2.6 é o teorema
+>     I(P_{2m}) = I(P_{m−1})·I(C_{m+1}) do §6h, provado por polinômios de Fibonacci; o Corolário 3.3 é C_n ~ D_n.
 > - O que parece não estar no artigo de Levit–Mandrescu: a condição geral N(z) ⊆ N(u) com z não folha, o grafo Y
 >   explícito, a versão para qualquer pedaço X (lema do pendente) e a cobertura medida. [LIDO — artigo inteiro em
 >   texto bruto, por um segundo leitor (subagente revisor), incluindo o §3; símbolos como ∪ e ⊆ se perdem na
 >   extração, então a ausência vale para a prosa e as fórmulas legíveis.] O Lema 2.1 tem ainda uma parte (a): com u
 >   folha e v vizinho de u, I(G; −1) = −I(G−N[v]; −1).
 > - Beaton–Brown–Cameron (Prop. 2.3 e 2.4) e Ng (Prop. 1.5) atribuem a Zhang e a Chism só os exemplos
->   P_{2n} ~ P_{n−1} ∪ C_{n+1} e C_n ~ D_n [LIDO — conferido pelo segundo leitor em texto bruto]. Nenhuma das duas
->   fontes descreve a construção geral de Zhang.
+>   P_{2n} ~ P_{n−1} ∪ C_{n+1} e C_n ~ D_n [LIDO — conferido pelo segundo leitor em texto bruto]. A construção geral
+>   está no próprio Zhang, acima.
 
 Pergunta do Guilherme (§7 item 3). Fica mais fácil no complemento: H = complemento de G e P(G) = I(H), o polinômio
 de independência de H. "G é join" vira "H é desconexo". Um **gêmeo** é um H conexo com o mesmo I de algum H'
@@ -470,7 +480,7 @@ polinômio divide outro se, e só se, os ângulos dele estão entre os do outro.
 - *Ida:* o menor ângulo do divisor tem de aparecer no outro, e isso força a divisibilidade dos denominadores.
 - *Volta (exemplo P|P):* se (a+2)·q = n+2, cada ângulo j/(a+2) vira jq/(n+2), e jq ≤ ⌊(n+1)/2⌋ porque
   j/(a+2) < 1/2. Os outros dois casos são iguais, com o numerador ímpar (2k−1) vezes q ímpar continuando ímpar.
-- I(P_a) divide I(P_n) ⟺ (a+2) divide (n+2).
+- I(P_a) divide I(P_n) ⟺ (a+2) divide (n+2). (É o Lema 2.5 de Zhang 2012.)
 - I(C_b) divide I(C_n) ⟺ n/b é inteiro ímpar.
 - I(C_b) divide I(P_n) ⟺ 2b divide (n+2).
 - **O caso do C6:** K2 = P2 tem um único ângulo, 1/4. Ele está em C_n ⟺ 1/4 = (2k−1)/(2n) ⟺ n = 2(2k−1). Então
@@ -509,7 +519,8 @@ parceiro" em n = 7. Então esse caso é exatamente o P7.
 2. ~~Prova combinatória de I(P_{2m}) = I(P_{m−1})·I(C_{m+1}).~~ Já existe na literatura (Zhang 2012; o corpo dessa
    prova não foi lido).
 3. Precedência dos lemas da folha, do pendente e do caminho pendurado (§6f, §6g): parente mais fraco em
-   Levit–Mandrescu 2009 (Lema 2.1); Zhang 2012 não lido (paywall). Ver o quadro no topo do §6f.
+   Levit–Mandrescu 2009 (Lema 2.1); são casos do princípio de comates de Zhang 2012 (Def. 3.1), lido pelo corpo.
+   Novidade pequena. Ver o quadro no topo do §6f.
 
 ---
 

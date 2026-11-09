@@ -83,3 +83,6 @@ com `experimentos/polinomio-volta.js`, sobre todas as classes até n=8.
 - **2026-11-09, precedência dos lemas da folha/pendente: em aberto.**
   - Levit–Mandrescu, arXiv:0904.4819, Lema 2.1: duas folhas a distância 3 ⇒ I(G;−1)=0, mesma técnica, caso particular, sem o grafo Y.
   - Zhang 2012 (Appl. Math. Lett. 25, "A way to construct independence equivalent graphs") não lido: ScienceDirect 403. É o vão que decide a novidade.
+- **2026-11-09, Zhang 2012 lido pelo corpo (PDF do Guilherme): vão fechado.**
+  - Def. 3.1 / Teo. 3.2 (coindependence mates) é o princípio por trás dos lemas da folha, do pendente e do caminho pendurado; os lemas são receitas dentro dele. Novidade pequena.
+  - Lema 2.5 = critério P|P do §6h; Lema 2.6 = P_{2m} ~ P_{m−1} ∪ C_{m+1}.

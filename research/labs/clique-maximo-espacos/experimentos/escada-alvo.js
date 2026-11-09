@@ -5,6 +5,7 @@
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-11-09
 // atualizado_em: 2026-11-09
+// Acréscimo (2026-11-09, §34): grafos G70, G100, G100b, G120, P120 pelo argumento; BB=1 roda também a busca comum.
 // Pedido do Guilherme (2026-11-09, claims-certas §32, M85): a escada recebe um alvo e para assim que o teto chega a
 // ele. No topo o alvo é k (clique guloso): teto <= k prova ω = k. No descascar de K_m o alvo é o corte: vértice
 // morre se teto(N) <= m-2, aresta morre se teto(W) <= m-3. No complemento partido (soma) as partes rodam sem alvo
@@ -227,9 +228,16 @@ function descascar(A, m, nivel) { const n = A.length, vivo = new Set([...Array(n
       const W = [...vivo].filter(u => u !== a && u !== b && E.has(k(u, a)) && E.has(k(u, b)));
       if (W.length < m - 2 || tPartido3(A, W, m - 3) < m - 2) { E.delete(e); mudou = true; } } }
   return { vivos: vivo.size }; }
-const ts = (process.argv[2] || "10,11,12,13,14,15,16").split(",").map(Number);
-console.log(`ALVO | modo=${COM ? "alvo" : "sem"} | grafo | n | guloso k | teto | ms teto | nivel | vivos | ms total | escadas | degraus | veredito`);
-for (const t of ts) { const A = embaralha(perturba(juncao(grotzsch(), t), 20, 11, rng(11)), rng(5)), V = [...Array(A.length).keys()];
+const BB = process.env.BB === "1";
+const outros = { G70: ["G(70,0.7)", () => sorteado(70, 0.7, rng(13))], G100: ["G(100,0.85)", () => sorteado(100, 0.85, rng(13))],
+  G100b: ["G(100,0.75)", () => sorteado(100, 0.75, rng(13))], G120: ["G(120,0.8)", () => sorteado(120, 0.8, rng(13))],
+  P120: ["plantado n=120 p=0.8 s=26", () => plantado(120, 0.8, 26, rng(29))] };
+const sel = (process.argv[2] || "10,11,12,13,14,15,16").split(",");
+console.log(`ALVO | modo=${COM ? "alvo" : "sem"} | grafo | n | guloso k | teto | ms teto | nivel | vivos | ms total | escadas | degraus | veredito${BB ? " | busca comum: ω, nos, ms" : ""}`);
+for (const x of sel) { const [nome, f] = outros[x] || [`juncao de ${x} Grotzsch sem 20 arestas`, () => embaralha(perturba(juncao(grotzsch(), +x), 20, 11, rng(11)), rng(5))];
+  const A = f(), V = [...Array(A.length).keys()];
   nEsc = 0; nDeg = 0; const t0 = performance.now(), kk = cliqueGuloso(A), tg = tPartido3(A, V, kk), t1 = performance.now(); let nivel = 0, vivos = "-", w = null;
   if (tg <= kk) w = kk; else { let d = descascar(A, kk + 1, 1); nivel = 1; if (d.vivos > 0) { d = descascar(A, kk + 1, 2); nivel = 2; } vivos = d.vivos; if (d.vivos === 0) w = kk; }
-  console.log(`ALVO | modo=${COM ? "alvo" : "sem"} | juncao de ${t} Grotzsch sem 20 arestas | ${A.length} | ${kk} | ${tg} | ${(t1 - t0).toFixed(0)} | ${nivel} | ${vivos} | ${(performance.now() - t0).toFixed(0)} | ${nEsc} | ${nDeg} | ${w === null ? "nao provou" : "prova ω = " + w}`); }
+  const ms = performance.now() - t0; let bb = "";
+  if (BB) { nosBB = 0; const b0 = performance.now(), wb = omegaContado(A, V); bb = ` | ${wb}, ${nosBB}, ${(performance.now() - b0).toFixed(0)}`; }
+  console.log(`ALVO | modo=${COM ? "alvo" : "sem"} | ${nome} | ${A.length} | ${kk} | ${tg} | ${(t1 - t0).toFixed(0)} | ${nivel} | ${vivos} | ${ms.toFixed(0)} | ${nEsc} | ${nDeg} | ${w === null ? "nao provou" : "prova ω = " + w}${bb}`); }

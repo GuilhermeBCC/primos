@@ -405,3 +405,35 @@ As confirmações são o controle positivo: o hash do I9 é igual nas cópias is
 2. Polinômios resumidos traduzem operações (9a), mas cada um empata grafos diferentes a partir de algum n:
    I1 em 4, I2 em 5, I3/I4/I5 em 6, I7 em 7, I8 em 12 (ou 11: n = 11 não foi varrido inteiro). I9 sem empate até 20 nas amostras.
 3. Quanto mais alto o ponto de vista (cliques → vértice → par), mais grafos o polinômio separa, e maior o custo.
+
+### 9d. O dicionário na literatura (busca de 2026-11-09)
+
+Pedido do Guilherme: o dicionário do 9a está na literatura? Resposta curta: **o sentido de ida, quase todo, sim; a
+volta é um problema aberto conhecido.** O polinômio de cliques de G é o polinômio de independência do complemento,
+então a literatura de "independence polynomial" vale aqui inteira.
+
+| regra do 9a | na literatura | profundidade da leitura |
+|---|---|---|
+| P' = Σ_v P(N(v)) | Hoede & Li (1994), *Discrete Math.* 125:219–228; forma parecida em Li & Gutman | [LIDO — Teorema 3.3 de arXiv:2205.08133, que atribui]; Hoede-Li **não lido** |
+| P''/2 = Σ_arestas P(N(u)∩N(v)) | arXiv:2205.08133, Teorema 3.4, dita "nova, até onde sabemos" | [LIDO — §1–5 pelo HTML ar5iv] |
+| P^(k)/k! = Σ_{k-cliques T} P(N(T)), **todo k** | **não achado.** arXiv:2205.08133 tem só k = 3, para G conexo e sem K5 (Teorema 4.3), e diz que não há fórmula para derivadas altas na literatura | [LIDO — §4–5 do mesmo] |
+| P(−1) = 1 − χ do complexo de cliques | conhecido: I(G;−1) = −χ̃ do complexo de independência (arXiv:1706.00863, 2409.14576) | [LIDO — resumo de busca]; corpo não lido |
+| produto ⇐ complemento desconexo | conhecido e imediato; a volta falha e é conhecida: i(C_p) divide i(C_{pⁿ}) (arXiv:1810.05317, Cor. 3.11) | [LIDO — §1–4 pelo HTML ar5iv] |
+| multivariado irredutível ⇔ conexo | Scott & Sokal, arXiv:cond-mat/0309352, Prop. 2.30 (forma geral, domínio de integridade) | [LIDO — resumo de busca]; corpo não lido |
+| sem garra ⇒ raízes reais | Chudnovsky & Seymour (2007); a volta falha e isso é conhecido; caracterização completa **aberta** | [LIDO — resumo de busca] |
+| raiz de menor módulo real | Goldwurm & Santini (2000), citado em Levit-Mandrescu | [LIDO — resumo de busca] |
+
+**A fórmula de todo k.** Prova em duas linhas, por contagem dupla: P^(k)/k! = Σ_C C(|C|,k) x^{|C|−k}. Escolher
+um conjunto T de k vértices dentro da clique C é o mesmo que escolher primeiro uma k-clique T e depois uma clique
+C∖T dentro de N(T), o conjunto dos vizinhos comuns de T. Não pede conexo nem sem K5. A ausência dela em
+arXiv:2205.08133 **não** prova que ela falta em toda a literatura: é a forma de Taylor do polinômio multivariado, e
+a busca foi curta (6 consultas). Registro como vão de precedência, não como novidade.
+
+**A volta (o que o 9a mostrou falhar) já é estudada com outros nomes:**
+- "independence equivalent / independence unique" = quais grafos têm o mesmo polinômio. Pouco se sabe além de
+  caminhos, ciclos, aranhas, grafos-limiar e circulantes (arXiv:1810.05317 e resumos de busca).
+- caracterizar raízes reais além de sem-garra: aberto.
+- "fatora sem o complemento partir": conhecido para ciclos; as 4244 fatorações acidentais do 9a não foram
+  comparadas com nada publicado.
+
+O que não se achou em lugar nenhum: os invariantes enraizados I8/I9 (já em OP-971).

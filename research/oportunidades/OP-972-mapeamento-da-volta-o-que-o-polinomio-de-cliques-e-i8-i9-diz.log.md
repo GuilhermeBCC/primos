@@ -1,0 +1,20 @@
+---
+id: research.historico.oportunidades-op-972-mapeamento-da-volta-o-que-o-polinomio-de-cliques-e-i8-i9-diz
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-972-mapeamento-da-volta-o-que-o-polinomio-de-cliques-e-i8-i9-diz.md
+criado_em: 2026-11-09
+atualizado_em: 2026-11-09
+---
+
+# Histórico — OP-972-mapeamento-da-volta-o-que-o-polinomio-de-cliques-e-i8-i9-diz.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-11-09 | sistema | research/labs/clique-maximo-espacos/fita-pascal-remocao-2026-11-09.md §9d | criacao | achado em research/labs/clique-maximo-espacos/fita-pascal-remocao-2026-11-09.md §9d: Mapeamento da volta: o que o polinômio de cliques (e I8/I9) diz sobre o grafo; precedência da fórmula P^(k)/k! = soma sobre k-cliques de P(N(T)) | 3e9dc1be1b3f |
+| 2 | 2026-11-09 | arquiteto | pergunta do Guilherme em chat: a volta ainda precisa ser pesquisada | extensao | preenche o corpo da OP com hipótese, critério de morte e busca de duplicata vindos do §9d | cf25d28b35ec |

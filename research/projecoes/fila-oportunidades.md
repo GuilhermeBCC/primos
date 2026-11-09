@@ -12,7 +12,7 @@ atualizado_em: 2026-11-09
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 969.
+Total: 970.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -118,6 +118,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-969 | `registro` | aberta | — | T-282 | 2026-10-31 | [[research/oportunidades/OP-969-proof-paperindex-lean-de-anthropics-formal-math-nao-foi-copi]] |
 | OP-970 | `pesquisa` | aberta | — | ideia do dono em chat, 2026-11-02 (tabela n=0..35) | 2026-11-02 | [[research/oportunidades/OP-970-primos-da-forma-2-n-3-quais-expoentes-e-o-que-bloqueia-os-ou]] |
 | OP-971 | `registro` | aberta | — | research/labs/clique-maximo-espacos/fita-pascal-remocao-2026-11-09.md §6: I8 separou todas as classes até n=10 e os grafos de quadrado latino de ordem 5; precedência não lida (polinômio de subgrafos, reconstrução por baralho) | 2026-11-09 | [[research/oportunidades/OP-971-vao-de-literatura-o-polinomio-enraizado-i8-soma-por-vertice-]] |
+| OP-972 | `pesquisa` | aberta | — | research/labs/clique-maximo-espacos/fita-pascal-remocao-2026-11-09.md §9d | 2026-11-09 | [[research/oportunidades/OP-972-mapeamento-da-volta-o-que-o-polinomio-de-cliques-e-i8-i9-diz]] |
 
 ## Aceitas
 

@@ -16,6 +16,7 @@
 // Em profundidade d a chave carrega, por construcao, quantos cliques de tamanho base+1..base+d existem em volta,
 // que sao as primeiras entradas do delta; o teste so mede se o RESTO do delta sai das listas.
 //   K5b: w-w' com o K5 {u,v,w,x,y} como base, listas nos papeis (pedido de 2026-11-09).
+//   pascal: regra de Pascal com primos nos circulantes; filtro p/c: so n primo / so n nao primo (2026-11-09).
 // Uso: escada nmin nmax maxS semente   (por n: todos os S se 2^(n/2) <= maxS, senao maxS sorteados)
 //      escada mostrar n Smask u v w [x]   (imprime o caso; S como mascara de saltos 1..n/2)
 #include <stdio.h>
@@ -155,10 +156,27 @@ int main(int argc, char **argv) {
     printf("  delta (k=tamanho base..): "); for (int k = 0; k < 8; k++) printf("%d ", val[k]); printf("\n");
     for (int i = 0; i < nbse; i++) for (int j = i + 1; j < nbse; j++) { printf("  c_%d,%d =", base[i], base[j]); const uint16_t *l = Lp(base[i], base[j]); for (int k = 0; k < 8; k++) printf(" %d", l[k]); printf("\n"); }
     return 0; }
-  if (argc < 5) { fprintf(stderr, "uso: escada nmin nmax maxS semente | mostrar n S u v w [x]\n"); return 2; }
+  if (argc >= 5 && !strcmp(argv[1], "pascal")) {
+    /* Regra de Pascal com primos (pedido de 2026-11-09): na linha p, C(p,k) e multiplo de p para 0<k<p. Num circulante
+       em Z_n, T_k = numero de k-cliques = n * v_k / k (v_k = k-cliques que contem o vertice 0). Conta, por n, quantos
+       circulantes tem T_k multiplo de n para todo 0<k<n. */
+    int a = atoi(argv[2]), b = atoi(argv[3]); long long maxS = atoll(argv[4]); u64 rs = 99991;
+    for (int N = a; N <= b; N++) { int h = N / 2; long long tot = 1LL << h, todos = 0, feitos = 0;
+      int primo = N > 1; for (int d = 2; d * d <= N; d++) if (N % d == 0) primo = 0;
+      for (long long r = 0; r < (tot <= maxS ? tot : maxS); r++) {
+        u64 S; if (tot <= maxS) S = (u64)r; else { rs ^= rs << 13; rs ^= rs >> 7; rs ^= rs << 17; S = rs & ((1ULL << h) - 1); }
+        if (!S) continue; monta(N, S); uint32_t out[KL + 2] = {0}; passos = 0; ok = 1; limite = 50000000; porTam(nb[0], 0, out); if (!ok) continue;
+        feitos++; int div = 1; for (int k = 1; k < N && k <= KL; k++) { u64 vk = out[k - 1]; if ((u64)N * vk % k) { div = -1; break; } u64 Tk = (u64)N * vk / k; if (Tk % N) { div = 0; } }
+        if (div < 0) { printf("ERRO n=%d: n*v_k/k nao inteiro\n", N); return 1; } todos += div; }
+      printf("n=%d %s circulantes=%lld com todo T_k multiplo de n: %lld\n", N, primo ? "primo" : "nao-primo", feitos, todos); }
+    return 0; }
+  if (argc < 5) { fprintf(stderr, "uso: escada nmin nmax maxS semente [p|c] | mostrar n S u v w [x] | pascal nmin nmax maxS\n"); return 2; }
   int nmin = atoi(argv[1]), nmax = atoi(argv[2]); long long maxS = atoll(argv[3]); u64 rs = strtoull(argv[4], 0, 10) * 2654435761ULL + 1;
+  char filtro = argc > 5 ? argv[5][0] : 'a'; /* p = so n primo, c = so n nao primo, a = todos */
   for (int t = 0; t < 3; t++) { tinit(&TU[t], 1 << 23); tinit(&TW[t], 1 << 23); } tinit(&TK, 1 << 23);
   for (int N = nmin; N <= nmax; N++) {
+    { int primo = N > 1; for (int d = 2; d * d <= N; d++) if (N % d == 0) primo = 0;
+      if ((filtro == 'p' && !primo) || (filtro == 'c' && primo)) continue; }
     int h = N / 2; long long tot = 1LL << h, feitos = 0, pulados = 0;
     for (long long r = 0; r < (tot <= maxS ? tot : maxS); r++) {
       u64 S; if (tot <= maxS) S = (u64)r; else { rs ^= rs << 13; rs ^= rs >> 7; rs ^= rs << 17; S = rs & ((1ULL << h) - 1); }

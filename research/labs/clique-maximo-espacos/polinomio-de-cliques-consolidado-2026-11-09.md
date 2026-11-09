@@ -553,8 +553,8 @@ parentes achados contam outra coisa:
   precisam de ciclo.
 - **Conferência:** `node experimentos/i7-floresta-cintura.js <pasta> 9` compara a leitura do I7 com o cálculo
   direto (BFS e contagem de ciclos induzidos) em todas as 288266 classes até n = 9: 0 diferenças. Controle: ela
-  conta 308 florestas, que é a soma de 1, 2, 3, 6, 10, 20, 37, 76, 153 (florestas com n = 1..9; números conferidos
-  só de memória [relato: memória do agente, não buscado]).
+  conta 308 florestas, que é a soma de 1, 2, 3, 6, 10, 20, 37, 76, 153 (florestas com n = 1..9; OEIS A005195,
+  conferida pelo revisor subagente [LIDO — página da OEIS, pelo revisor]).
 
 **Busca entre unicíclicos** (`node experimentos/i7-unicicos.js 13`; unicíclico = conexo com um ciclo só):
 
@@ -584,7 +584,7 @@ arestas c–r (r ∈ R), e H_F = H0 mais F mais as arestas q–r. Então I7(G_F)
 - A mesma conta vale para H_F com q. As duas hipóteses dizem que I7(G0 − c) = I7(H0 − q) e A_c(G0) = A_q(H0). ∎
 
 É o análogo, para o I7, dos *comates* de Zhang (2012, Def. 3.1) [juízo: a ideia é a mesma, com o I7 no lugar do
-polinômio de independência].
+polinômio de independência; Def. 3.1 de Zhang lida pelo corpo, ver o quadro do §6f].
 
 **Teorema (provado): família infinita de pares conexo × desconexo com o mesmo I7.**
 - A base, achada na busca de unicíclicos com n = 9:
@@ -595,11 +595,14 @@ polinômio de independência].
 - Então, para todo F e todo R: G_F tem o mesmo I7 que H_F.
 - H_F é sempre desconexo, porque o K3 fica solto.
 - G_F é conexo quando toda componente de F encosta em R.
-- Isso dá infinitos pares. Exemplos: F = caminho de L vértices, ligado pela ponta, para todo L ≥ 0. Todos os pares
-  de "triângulo com cauda" da tabela acima (n = 10..13) seguem esse molde, com F = cauda ou árvore [leitura da
-  lista impressa com formas, não automatizada].
-- Também derruba "cordal" para sempre: H_F tem o quadrado induzido, e G_F, com F floresta, só tem o triângulo como
-  ciclo.
+- Isso dá infinitos pares. Exemplo: F = caminho de L vértices, ligado pela ponta, para todo L ≥ 0.
+- Leitura da lista impressa, não automatizada: o script imprime até 12 pares por n. Entre os impressos de
+  n = 10..13, os de "triângulo com cauda" seguem esse molde, com F = cauda ou árvore. Os não impressos (15 dos 27 de
+  n = 13) não foram olhados.
+- Também derruba "cordal" para sempre, quando F é floresta e R tem no máximo um vértice em cada árvore de F. Nesse
+  caso G_F só tem o triângulo como ciclo, então é cordal, e H_F tem o quadrado induzido. Com 2 ou mais vértices de
+  R na mesma árvore aparecem ciclos novos em G_F (exemplo do revisor: F = P3, R = as duas pontas). O lema continua
+  valendo, mas a conclusão sobre cordal não.
 - **Conferências do mesmo script:**
   - 400 colagens com F aleatório (até 6 vértices, R aleatório): 400 com I7 igual, 0 diferentes, por força bruta.
   - Controle: dos outros 8 vértices de H0, só 1 também serve no lugar de q. É o t, o espelho de q no quadrado.

@@ -391,6 +391,85 @@ verificadas (Anthropic e OpenAI, outubro de 2026). Enquanto não houver veredito
 **Resumo:** log n ≲ w(G) ≤ n. O piso logarítmico está provado e medido até n = 800. O teto n é trivial. Os dados
 exatos (n ≤ 7) puxam para perto do teto.
 
+## 5g. Número com sinal: a vizinhança multipartida
+
+Pedido do Guilherme ("Sim, testa", sobre deixar o número da aresta ter sinal, como sugere
+[[research/labs/clique-maximo-espacos/eth-tensores-2026-11-08.md]] §3.2). Script `experimentos/aresta-multipartida.js`.
+
+**A ideia.** No quadrado travado, a segunda diagonal tem vizinhança comum "clique menos uma aresta", e o número dela
+é a soma com sinal (1 + x)^c − x²(1 + x)^(c−2) = (1 + 2x)(1 + x)^(c−2).
+
+**Proposição.** Se S é multipartida completa, com partes de tamanhos s_1, …, s_r (cada parte sem arestas dentro,
+toda parte ligada a toda outra), então C(G[S]) = Π (1 + s_i x).
+
+*Demonstração.* Uma clique de S não tem dois vértices da mesma parte, porque eles não se ligam. E qualquer escolha
+de no máximo um vértice por parte é clique, porque as partes se ligam todas. Cada parte contribui 1 (fica de fora)
+ou s_i·x (um dos seus vértices entra). ∎
+
+Então o número da aresta passa a ser x²·Π(1 + s_i x): a lista dos tamanhos das partes. A linha de Pascal é o caso
+em que todas as partes têm tamanho 1. Aresta **boa**, nesta regra, é a que tem vizinhança comum multipartida
+completa.
+
+**Resultados:**
+
+- `node aresta-multipartida.js conferir`: produto = polinômio em `1030 de 1030` vizinhanças multipartidas;
+  telescópio = força bruta em `144 de 144` grafos (n = 3..11).
+- `node aresta-multipartida.js fecha` (todos os grafos rotulados), sem nenhuma ruim:
+
+| n | grafos | fecham com Pascal | fecham com multipartido |
+|---|--:|--:|--:|
+| 4 | 64 | 61 | 64 |
+| 5 | 1024 | 822 | 1024 |
+| 6 | 32768 | 18154 | 32678 |
+
+- `node aresta-multipartida.js minimo` (soma do mínimo exato de ruins, 30 grafos por linha): n = 8, p = 0.4 cai
+  de `54` para `1`; n = 8, p = 0.6, de `64` para `7`; n = 6 vai a `0` nas três densidades.
+
+**O novo obstáculo.** Um dos 90 grafos de n = 6 que não fecham é `[58,57,56,23,15,7]`. Lido à mão, ele tem duas
+trincas {0, 1, 2} e {3, 4, 5}; as arestas tiradas são 02, 12, 35 e 45, isto é, dois caminhos de 3 vértices (P3),
+e todas as 9 ligações entre as trincas estão em G.
+
+**Proposição (piso, regra multipartida).** Sejam A e B dois P3 induzidos nas arestas tiradas (a–c–b com ac e bc
+tiradas e ab em G), com as 9 ligações entre eles em G. Então, em qualquer ordem, uma das 4 arestas de A ∪ B é ruim.
+
+*Demonstração.* Digamos que B se completa depois de A. Quando a última aresta de B sai, as pontas dela se ligam aos
+três vértices de A, que estão então na vizinhança comum. Ali, A já é um P3 de não-arestas, que não é união de
+grupos de não-vizinhos. Então a vizinhança não é multipartida. ∎
+
+É o mesmo desenho do quadrado (§5c) um nível acima. O quadrado são **duas arestas soltas** de H ligadas entre si; a
+regra de Pascal proíbe qualquer aresta de H na vizinhança comum. Aqui são **dois P3** de H ligados entre si; a regra
+multipartida proíbe um P3 de H na vizinhança.
+
+`node aresta-multipartida.js piso-conferir`: piso ≤ mínimo exato em `514 de 514`.
+`node aresta-multipartida.js piso "20:0.5;40:0.5;60:0.5;100:0.5;200:0.5;400:0.5;100:0.7;200:0.7;100:0.9;200:0.9;400:0.9" <brock200_2> <san200_0.7_1> <p_hat300-1>`
+(empacotamento guloso de pares com arestas disjuntas):
+
+| grafo | M | piso | piso / M |
+|---|--:|--:|--:|
+| G(20, 0.5) | 94 | 10 | 0.106 |
+| G(60, 0.5) | 883 | 186 | 0.211 |
+| G(100, 0.5) | 2450 | 579 | 0.236 |
+| G(200, 0.5) | 10139 | 2497 | 0.246 |
+| G(400, 0.5) | 39898 | 9929 | 0.249 |
+| G(400, 0.9) | 7913 | 1974 | 0.249 |
+| brock200_2 | 10024 | 2473 | 0.247 |
+| p_hat300-1 | 33917 | 5835 | 0.172 |
+
+Leitura:
+
+- **Em grafo pequeno, o número com sinal quase acaba com as ruins.**
+- **Em grafo grande, ao menos cerca de um quarto das arestas continua ruim, em qualquer ordem.** Esse piso não pode
+  passar de 1/4, porque cada par usa 4 arestas, e ele já está encostado no teto. O mínimo verdadeiro pode ser bem
+  maior: na regra de Pascal, o piso por emparelhamento parava em `0.498` e o piso pelo grafo de conflito (§5d)
+  subiu para `0.684` no mesmo G(200, 0.5).
+- `node aresta-multipartida.js grande …`: o guloso não melhorou com a regra nova em grafo grande (G(100, 0.5):
+  `0.899` com Pascal, `0.867` com multipartido; brock200_2: `0.921` e `0.931`). Mas esse guloso já ficava acima
+  do mínimo exato em grafo pequeno (§5c), então não decide.
+- **Padrão** [hipotese]: cada regra mais larga (clique → multipartida → …) tem como obstáculo dois "proibidos
+  mínimos" da regra, ligados entre si, e o obstáculo continua denso em grafo aleatório. Alargar a regra até
+  cobrir tudo é exigir que o número da aresta seja o polinômio de um grafo qualquer, que é o problema inteiro. É o
+  mesmo desenho da janela (§5f) e da escada do K4.
+
 ## 6. Próximos passos sugeridos
 
 1. Provar o "só se" do §2 para ciclos induzidos de comprimento ≥ 5.

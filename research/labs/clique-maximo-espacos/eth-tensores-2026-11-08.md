@@ -86,6 +86,22 @@ continua de pé. Enquanto não há veredito, o argumento fica suspenso.
 **3.4 O que não usar.** O algoritmo como algoritmo: as constantes põem o ganho além de qualquer grafo que caiba
 no mundo (p. 2; Dias & Lima). Nada aqui melhora a busca nas escalas que o lab mede.
 
+## 3b. Teste da identidade com 1, 2 e 3 bits
+
+Pedido do Guilherme ("Sim, testa"). `node experimentos/identidade-quadrados.js`, busca exaustiva de σ:
+
+- λ = 1: `8` das `16` funções σ satisfazem a identidade;
+- λ = 2: `256` das `65536`;
+- λ = 3: o σ do artigo satisfaz a identidade nas 4096 escolhas (`true`).
+
+O ganho líquido por retângulo é 2^(2λ) / (2·2^λ): `1` com λ = 1, `2` com λ = 2, `4` com λ = 3. **Com 1 bit por
+vértice, a identidade existe e não ganha nada.** Para ela render, é preciso juntar vértices em blocos de 2 ou 3
+bits.
+
+O lado "deixar o número ter sinal" foi testado direto no número da aresta, sem a identidade: ver
+[[research/labs/clique-maximo-espacos/aresta-pascal-vizinhanca-2026-11-08.md]] §5g. Lá, a soma com sinal do
+quadrado travado colapsa num produto Π(1 + s_i x), e isso destrava quase todos os grafos pequenos.
+
 ## 4. Próximos passos sugeridos
 
 1. Testar a identidade com 1 bit por vértice (a nossa escala): existe uma versão "dois quadrados" para cadeias de

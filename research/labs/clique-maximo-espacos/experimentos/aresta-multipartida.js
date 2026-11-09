@@ -77,4 +77,31 @@ if (modo === 'conferir') {   // (1) C(multipartida) = Π(1 + s x); (2) telescóp
   console.log('grafo | n | M | ruins guloso clique | /M | ruins guloso multipartido | /M | ms');
   for (const [nome, n, g] of casos) { const t0 = Date.now(), a = guloso(n, g, 'clique').ruins.length, b = guloso(n, g, 'multi').ruins.length, M = naoArestas(g).length;
     console.log(`${nome} | ${n} | ${M} | ${a} | ${(a / M).toFixed(3)} | ${b} | ${(b / M).toFixed(3)} | ${Date.now() - t0}`); }
-} else console.log('uso: conferir | fecha | minimo | grande "n:p;..." [arquivos DIMACS]');
+} else if (modo === 'piso' || modo === 'piso-conferir') {
+  // Piso para a regra multipartida, qualquer ordem. H = arestas tiradas. Um P3 induzido de H é a–c–b com ac, bc em H
+  // e ab em G. Se dois P3 induzidos A e B de H têm as 9 ligações entre eles em G, o P3 que se completa por último
+  // tem, na vizinhança comum da sua última aresta, o outro P3 já completo: a vizinhança não é multipartida, passo
+  // ruim. Pares (A, B) com as 4 arestas disjuntas de outros pares forçam ruins distintas: um empacotamento é piso.
+  const piso = (n, g, voltas = 2) => { const Hn = g.map((m, v) => ((B1 << BigInt(n)) - B1) & ~m & ~bit(v)); let melhor = 0;
+    for (let t = 0; t < voltas; t++) { const r = rng(t * 131 + n), used = Array(n).fill(Z), ordC = [...Array(n).keys()].sort(() => r() - .5); let k = 0;
+      const livre = (a, b) => !(used[a] & bit(b));
+      const usa = (a, b) => { used[a] |= bit(b); used[b] |= bit(a); };
+      for (const c of ordC) { let X = Hn[c] & ~used[c];
+        while (X) { const a = baixo(X); X &= ~bit(a); let Y = X & g[a]; let feito = false;
+          while (Y && !feito) { const b = baixo(Y); Y &= ~bit(b); if (!livre(c, a) || !livre(c, b)) break;
+            const J = g[a] & g[b] & g[c];   // vértices ligados em G aos três de A
+            let Cs = J; while (Cs && !feito) { const c2 = baixo(Cs); Cs &= ~bit(c2); let X2 = Hn[c2] & J & ~used[c2];
+              while (X2 && !feito) { const a2 = baixo(X2); X2 &= ~bit(a2); const Y2 = X2 & g[a2]; if (Y2) { const b2 = baixo(Y2); usa(c, a); usa(c, b); usa(c2, a2); usa(c2, b2); k++; feito = true; } } } }
+          if (!livre(c, a)) X &= ~used[c]; } }
+      if (k > melhor) melhor = k; }
+    return melhor; };
+  if (modo === 'piso-conferir') { let ok = 0, t = 0;
+    for (const n of [6, 7, 8]) for (const p of [.4, .6, .8]) for (let s = 1; s <= 60; s++) { const g = aleat(n, p, n * 389 + s * 17 + p * 10); if (naoArestas(g).length > 16) continue; t++;
+      const lb = piso(n, g), e = minRuins(g, 'multi'); if (lb <= e) ok++; else console.log('ERRO piso', n, p, s, lb, e); }
+    console.log('conferencia: piso multipartido <= minimo exato em', ok, 'de', t);
+  } else { const casos = [];
+    for (const s of (process.argv[3] || '').split(';').filter(Boolean)) { const [n, p] = s.split(':').map(Number); casos.push([`G(${n},${p})`, n, aleat(n, p, n * 31 + 1)]); }
+    for (const arq of process.argv.slice(4)) { const { n, g } = lerDimacs(arq); casos.push([path.basename(arq), n, g]); }
+    console.log('grafo | n | M | piso ruins multipartido | /M | ms');
+    for (const [nome, n, g] of casos) { const t0 = Date.now(), lb = piso(n, g), M = naoArestas(g).length; console.log(`${nome} | ${n} | ${M} | ${lb} | ${(lb / M).toFixed(3)} | ${Date.now() - t0}`); } }
+} else console.log('uso: conferir | fecha | minimo | grande "n:p;..." | piso-conferir | piso "n:p;..." [arquivos DIMACS]');

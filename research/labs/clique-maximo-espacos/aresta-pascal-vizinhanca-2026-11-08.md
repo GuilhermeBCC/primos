@@ -600,6 +600,64 @@ Leitura:
 - O mínimo verdadeiro pode ser maior que este piso. O guloso do §5g dava `0.867` em G(100, 0.5), e esse buraco
   continua sem medida.
 
+## 5j. As duas juntas: passos de 4-clique com número multipartido (2026-11-09)
+
+Pedido do Guilherme ("pode seguir"; item 3 da lista). Script `experimentos/aresta-passo-k4.js`, modo `juntas`. O
+passo de 4-clique do §5d passa a aceitar um termo cuja vizinhança comum é multipartida completa (§5g), e não só
+clique.
+
+**Conferência.** Nos passos de 4-clique aleatórios, o termo multipartido = Π(1 + s x) em `1313 de 1313`. O
+telescópio com passos de 4-clique continua = força bruta em `96 de 96` (`node aresta-passo-k4.js conferir`).
+
+**Quem fecha** (`node aresta-passo-k4.js juntas`, sem nenhum passo ruim):
+
+| n | grafos | aresta + clique | k4 + clique | aresta + multi | k4 + multi |
+|---|--:|--:|--:|--:|--:|
+| 5 | todos, 1024 | 822 | 984 | 1024 | 1024 |
+| 6 | amostra 3000 | 1667 | 2476 | 2992 | 3000 |
+| 7 | amostra 600 | 203 | 358 | 589 | 600 |
+
+**Soma do mínimo de passos ruins** (25 grafos por linha com até 12 não-arestas; 5 em n = 8, p = 0.4):
+
+| n | p | aresta + clique | k4 + clique | aresta + multi | k4 + multi |
+|---|---|--:|--:|--:|--:|
+| 7 | 0.6 | 28 | 14 | 2 | 0 |
+| 7 | 0.8 | 23 | 15 | 5 | 1 |
+| 8 | 0.6 | 51 | 23 | 6 | 1 |
+| 8 | 0.8 | 35 | 19 | 3 | 1 |
+
+As linhas de n = 6 e as de p = 0.4 ficaram em `0` com k4 + multi.
+
+**O novo obstáculo.** Um dos grafos que não fecham (n = 7, p = 0.8, semente 18) tem as não-arestas
+`[[0,5],[1,3],[1,6],[2,5],[4,5]]`. Lido a partir dessa lista: 5 é o centro de uma estrela com folhas 0, 2 e 4 (um
+"claw", K_{1,3}), e 3–1–6 é um P3. As folhas se ligam entre si, 3 e 6 se ligam, e todas as ligações entre
+{0, 2, 4, 5} e {1, 3, 6} estão em G. Os outros dois casos achados (n = 8) têm um P3 ligado a um pedaço maior: um
+caminho de 5 vértices, e um triângulo com duas pontas penduradas.
+
+**Proposição (piso, k4 + multi).** Sejam Y um claw de não-arestas (centro c, folhas ligadas entre si em G) e A um
+P3 de não-arestas (x–m–y, xy em G), sem vértice comum e com todas as ligações entre eles em G. Então qualquer ordem
+com passos de 4-clique tem um passo ruim.
+
+*Demonstração.* Seja σ o passo em que sai a última das 5 não-arestas. Os termos são avaliados no grafo antes de σ.
+
+- **σ não tem aresta de A.** Então A saiu inteiro antes. σ tem a última aresta g do claw, e o termo de g tem x, m e
+  y na vizinhança comum, com A já tirado: um P3 induzido, e o termo não é multipartido.
+- **σ tem uma aresta f de A e nenhuma do claw.** O claw saiu inteiro antes, e o termo de f tem na vizinhança comum
+  duas arestas do claw com o mesmo centro: um P3 induzido.
+- **σ tem f de A e g do claw.** São 4 vértices, então σ tem só essas duas. As outras duas do claw saíram antes, e o
+  termo de f (com g ainda presente) vê c e as duas folhas delas: um P3 induzido. ∎
+
+**A escada** [hipotese]. Cada regra tem um obstáculo feito de duas peças proibidas ligadas entre si:
+
+- aresta + clique: duas arestas soltas (C4, §5c);
+- k4 + clique: K_{2,3}, isto é, três C4 na mesma diagonal (§5d);
+- aresta + multi: dois P3 (§5g);
+- k4 + multi: claw + P3, ou P3 + pedaço maior.
+
+Cada alargamento (do número ou do passo) sobe um degrau, e o degrau seguinte continua sendo uma peça pequena, de
+5 a 7 vértices, que aparece em grande quantidade em grafo aleatório [juizo]. Juntar as duas regras é o melhor que
+o lab já mediu em grafo pequeno (1 passo ruim, ou nenhum, nas linhas acima). Em grafo grande, não foi medido.
+
 ## 6. Próximos passos sugeridos
 
 1. Provar o "só se" do §2 para ciclos induzidos de comprimento ≥ 5.

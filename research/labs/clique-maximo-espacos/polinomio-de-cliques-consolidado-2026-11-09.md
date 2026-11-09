@@ -402,21 +402,25 @@ Pedido do Guilherme: entender por que o C6 tem o fator 1+2x. Fonte dos números:
 `node experimentos/gemeos-ciclos.js <pasta> 9 30`. Mesma visão do §6f: H = complemento, I = polinômio de
 independência. P_n é o caminho e C_n o ciclo, com n vértices.
 
-**Fato 1: as raízes (provado; fórmula clássica, sem leitura de fonte nesta rodada).**
+**Fato 1: as raízes (provado; a fórmula me parece conhecida [juízo; nenhuma fonte lida]).**
 - I(P_n) = (1 + 4cos²θ₁·x)(1 + 4cos²θ₂·x)…, com θ_k = kπ/(n+2), k = 1..⌊(n+1)/2⌋.
 - I(C_n) = o mesmo produto, com θ_k = (2k−1)π/(2n), k = 1..⌊n/2⌋.
 
 *Prova.* As recorrências são I(P_n) = I(P_{n−1}) + x·I(P_{n−2}) e I(C_n) = I(P_{n−1}) + x·I(P_{n−3}), pela regra do
 vértice. Tome x = −1/(4cos²θ). As raízes de t² = t + x são t± = e^{±iθ}/(2cosθ). Por indução,
-I(P_n) = sen((n+2)θ) / (senθ·(2cosθ)^{n+1}); os casos n = 0 e n = −1 (com I(P_{−1}) = 1) dão 1. Daí
-I(C_n) = t₊ⁿ + t₋ⁿ = 2cos(nθ)/(2cosθ)ⁿ. Os zeros são os θ da lista, todos com cos² diferentes em (0, π/2). A
-quantidade de zeros é igual ao grau, e o termo constante é 1. ∎
+I(P_n) = (t₊^{n+2} − t₋^{n+2})/(t₊ − t₋) = sen((n+2)θ) / (senθ·(2cosθ)^{n+1}); os casos n = 0 e n = −1 (com
+I(P_{−1}) = 1) dão 1. Para o ciclo, use t₊t₋ = −x: x·t₊^{n−1} = −t₊ⁿt₋ e x·t₋^{n−1} = −t₋ⁿt₊. Então
+I(P_{n−1}) + x·I(P_{n−3}) = [t₊ⁿ(t₊ − t₋) + t₋ⁿ(t₊ − t₋)]/(t₊ − t₋) = t₊ⁿ + t₋ⁿ = 2cos(nθ)/(2cosθ)ⁿ.
+Os zeros são os θ da lista, todos com cos² diferentes em (0, π/2). O grau de I é α, o maior conjunto independente:
+⌈n/2⌉ no caminho e ⌊n/2⌋ no ciclo. Isso é exatamente a quantidade de θ da lista, e o termo constante é 1. ∎
 - **Conferência (C0):** o produto, calculado em ponto flutuante, bate com a recorrência inteira para P_1..P_40 e
   C_3..C_40. O pior erro relativo é 1,18·10⁻¹⁴.
 
 **Leitura em ângulos.** Cada fator é um "ângulo" r = θ/π em (0, 1/2). Nesse intervalo, cos² é injetivo. Então um
-polinômio divide outro se, e só se, os ângulos dele estão entre os do outro. Consequências (provadas pelo menor
-ângulo de cada um):
+polinômio divide outro se, e só se, os ângulos dele estão entre os do outro. Consequências:
+- *Ida:* o menor ângulo do divisor tem de aparecer no outro, e isso força a divisibilidade dos denominadores.
+- *Volta (exemplo P|P):* se (a+2)·q = n+2, cada ângulo j/(a+2) vira jq/(n+2), e jq ≤ ⌊(n+1)/2⌋ porque
+  j/(a+2) < 1/2. Os outros dois casos são iguais, com o numerador ímpar (2k−1) vezes q ímpar continuando ímpar.
 - I(P_a) divide I(P_n) ⟺ (a+2) divide (n+2).
 - I(C_b) divide I(C_n) ⟺ n/b é inteiro ímpar.
 - I(C_b) divide I(P_n) ⟺ 2b divide (n+2).
@@ -446,8 +450,9 @@ P6 ~ K2 ∪ C4, P8 ~ P3 ∪ C5.
   - Ciclos: só C6 (K2 ∪ (K4 menos uma aresta)) e C9 (4 parceiros, todos K3 ∪ um grafo de 6 vértices) têm parceiro.
     O C9 encaixa: 9/3 é ímpar, então I(C3) = 1+3x divide I(C9).
 
-**Dedução (dos dois comandos acima): divisor não basta.** I(P7) tem o fator 1+x, porque 3 divide 9. Mesmo assim, o
-C1 mostra que P7 não tem parceiro. Então P7 é exatamente o único caso "I(−1) = 0 sem parceiro" de n = 7 no §6f.
+**Dedução: divisor não basta.** I(P7) tem o fator 1+x, porque 3 divide 9. Mesmo assim, o C1 mostra que P7 não tem
+parceiro. O G1 de `gemeos-join.js` (§6f, `node experimentos/gemeos-join.js <pasta> 7`) conta 1 caso "I(−1) = 0 sem
+parceiro" em n = 7. Então esse caso é exatamente o P7.
 
 **O que fica aberto.**
 1. Para quais ciclos o quociente vira grafo? Até n = 9 só C6 e C9. O teste exaustivo em n = 10 (C10, que tem o

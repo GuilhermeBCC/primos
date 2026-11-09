@@ -1296,3 +1296,67 @@ O que a saída sustenta, em todo grafo até n=10, é uma regra em escada. Ao rem
 Cada par que muda se decide pelo clique que ele forma com u e v, mais os cliques um tamanho acima em volta. [hipotese: a
 escada vale para todo n; não está provado, e o K4 que bastava até n=8 mostra que um degrau pode deixar de bastar quando n
 cresce.]
+
+### Como a escada cresce em grafos grandes: circulantes até n=49 (acréscimo de 2026-11-08)
+
+Pergunta do Guilherme: como essa escada cresce, para grafos realmente grandes?
+
+**Duas coisas diferentes podem crescer.**
+
+1. **O número de degraus não cresce.** Ao remover uv, só mudam pares dentro de um clique perdido, e os dois pontas de
+   um par assim são de dois tipos: um de {u,v} e um comum (u–w), ou os dois comuns (w–w'). Isso é a P2, demonstrada; vale
+   para todo n. A escada tem sempre 3 degraus: perda, u–w, w–w'.
+2. **O quanto cada degrau olha em volta pode crescer.** Profundidade d = tamanho dos cliques em volta que a chave lê
+   (d=0: só o clique base; d=1: + um tamanho acima; d=2: + dois). Uma chave de profundidade d já traz, por construção,
+   quantos cliques de tamanho base+1 … base+d existem em volta, ou seja, as primeiras entradas do próprio delta; o teste
+   mede se as listas dão o **resto**. **Monotonia (dedução):** juntar um vértice isolado não muda listas, chaves nem
+   deltas, então um contraexemplo em n vale em todo n maior; a profundidade necessária nunca desce quando n sobe.
+
+**Por que circulantes.** Em grafo grande sorteado as listas quase nunca se repetem, e "nenhuma chave ambígua" fica vazio.
+Num circulante (vértices em Z_n, a~b se b−a ∈ ±S) a lista de um par só depende de b−a, e as listas se repetem. Casos de
+grafos diferentes, mesmo de n diferentes, vão para a mesma tabela: dois casos cabem num grafo só (união disjunta) sem
+mudar listas nem deltas, então ambiguidade entre grafos também é contraexemplo.
+
+`experimentos/escada-circulantes.c` (u fixo em 0, pela simetria): U0, U1, U2 = u–w com d = 0, 1, 2; W0, W1, W2 = w–w'
+com d = 0, 1, 2 (chaves fracas: listas laterais em pares ordenados, cliques em volta como multiconjuntos de listas
+ordenadas). `escada 5 48 2500 7` (todos os S até n=23, 2500 sorteados por n acima) e `escada 45 49 2500 11` (tabela nova;
+a primeira parou com `tabela cheia` depois de n=44). Ambíguas acumuladas:
+
+```
+n=16 U0 amb=3   U1 amb=0 U2 amb=0 | W0 amb=2    W1 amb=0  W2 amb=0     (escada 5 24 100000 1)
+n=24 U0 amb=439   U1 amb=0 U2 amb=0 | W0 amb=203  W1 amb=0  W2 amb=0
+n=31 U0 amb=2679  U1 amb=0 U2 amb=0 | W0 amb=589  W1 amb=0  W2 amb=0
+n=32 U0 amb=3654  U1 amb=0 U2 amb=0 | W0 amb=832  W1 amb=10 W2 amb=0
+n=40 U0 amb=13302 U1 amb=0 U2 amb=0 | W0 amb=2044 W1 amb=34 W2 amb=0
+n=44 U0 amb=19805 U1 amb=0 U2 amb=0 | W0 amb=2429 W1 amb=34 W2 amb=0
+n=49 U0 amb=7327  U1 amb=0 U2 amb=0 | W0 amb=939  W1 amb=38 W2 amb=0     (tabela nova, n=45..49)
+```
+
+Contraexemplo de W1 em n=32, conferido por `node experimentos/conferir-circulante.js 32 61925 0 1 8 9` e
+`... 32 61925 0 1 8 25` (JS, enumeração própria, sem o código C):
+
+```
+S={1,3,6,7,8,9,13,14,15,16} remove {0,1} par 8-9  | Y=[15,16,17,24,25,26] arestas em Y: 10 | delta=1.6.10.6.1
+S={1,3,6,7,8,9,13,14,15,16} remove {0,1} par 8-25 | Y=[7,9,16,17,24,26]   arestas em Y: 11 | delta=1.6.11.6.1
+```
+
+As 6 listas do K4 e as 6 quadras dos K5 em volta saem iguais nos dois (a saída imprime todas); como w=8 nos dois e
+c_0,9 = c_0,7 pela simetria, as listas laterais batem também na posição. Os K6 em volta (as arestas em Y) é que
+diferem: 10 contra 11.
+
+**Força do teste.** `em_2_grafos` (chave vista em dois circulantes (n,S) diferentes) foi 205924 das 498504 chaves de U1 em
+`escada 5 32 2500 7`, mas só 11120 das 1664209 em `escada 45 49 2500 11`. Em n grande quase toda repetição vem da
+simetria dentro do mesmo grafo, e repetição por automorfismo não testa nada. Então o 0 de U1 e W2 em n=45..49 é fraco.
+Circulantes isomorfos com S diferente também contam como "grafos diferentes" nessa medida. [juizo]
+
+**O que a saída mostra.** Juntando com os testes completos até n=10:
+
+| degrau | d=0 falha desde | d=1 falha desde | d=2 |
+|---|---|---|---|
+| u–w | n=7 (todos os grafos) | não falhou até n=10 (todos) e n=49 (circulantes) | não falhou |
+| w–w' | n=9 (todos os grafos) | n=32 (circulantes) | não falhou até n=49 (circulantes) |
+
+O número de degraus fica em 3. A profundidade de cada degrau **sobe com n**: w–w' precisou de d=1 em n=9 e de d=2 em
+n=32. [hipotese: a profundidade necessária não tem teto fixo; para cada d há um n onde d falha, e no limite a chave
+tem de listar os próprios cliques que o delta conta, o que é o problema inteiro. Os dados mostram a subida em dois
+degraus de um só tipo (w–w'), não provam que ela continua, e não acharam a falha de U1.]

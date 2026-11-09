@@ -12,16 +12,17 @@
 //       gêmeos sem parceiro K1 e os tipos (tamanhos das componentes) das uniões parceiras.
 //   G2  lema da folha: H com folha w (N(w)={u}) e z ∉ N[u] com N(z) ⊆ N(u) ⇒ I(H) = (1+x)·I(Y), Y = H − w + aresta uz.
 //       Confere a identidade em todo H conexo e conta quantos gêmeos K1∪Y ela explica.
-// Uso: node gemeos-join.js <pasta das classes c<n>.bin> <NMAX>
+// Uso: node gemeos-join.js <pasta das classes c<n>.bin> <NMAX> [geral]
+//   "geral": troca a folha por "w vizinho de u com N(w) ⊆ N[u]" (generalização ingênua; a identidade deve FALHAR).
 'use strict';
-const fs=require('fs');const dir=process.argv[2],NMAX=+process.argv[3];
+const fs=require("fs");const dir=process.argv[2],NMAX=+process.argv[3],GERAL=process.argv[4]==="geral";
 const pc=m=>{let c=0;while(m){m&=m-1;c++}return c};
 const ler=n=>{const b=fs.readFileSync(dir+'/c'+n+'.bin'),o=[];for(let i=0;i<b.length;i+=8)o.push(b.readBigUInt64LE(i));return o};
 const adjDe=(n,mask)=>{const a=new Array(n).fill(0);for(let b=1;b<n;b++)for(let x=0;x<b;x++)if((mask>>BigInt(b*(b-1)/2+x))&1n){a[x]|=1<<b;a[b]|=1<<x}return a};
 const conexo=(n,a)=>{let vis=1,fr=1;while(fr){let nx=0;for(let x=fr;x;x&=x-1)nx|=a[31-Math.clz32(x&-x)];nx&=~vis;vis|=nx;fr=nx}return vis===(1<<n)-1};
 function indep(n,a){const N=1<<n,ok=new Uint8Array(N);ok[0]=1;const I=new Array(n+1).fill(0);I[0]=1;for(let S=1;S<N;S++){const i=31-Math.clz32(S),R=S^(1<<i);ok[S]=ok[R]&&!(a[i]&R)?1:0;if(ok[S])I[pc(S)]++}while(I.length>1&&!I[I.length-1])I.pop();return I}
 const mul1=I=>{const r=new Array(I.length+1).fill(0);I.forEach((c,k)=>{r[k]+=c;r[k+1]+=c});return r};
-function folha(n,h){for(let w=0;w<n;w++)if(pc(h[w])===1){const u=31-Math.clz32(h[w]),Nu=h[u]|(1<<u);
+function folha(n,h){for(let w=0;w<n;w++)for(let u=0;u<n;u++)if(GERAL?((h[w]>>u&1)&&(h[w]&~(h[u]|(1<<u)))===0):(h[w]===(1<<u))){const Nu=h[u]|(1<<u);
   for(let z=0;z<n;z++)if(!(Nu>>z&1)&&(h[z]&~h[u])===0){ // Y: remove w, acrescenta u–z, reindexa
     const keep=[...Array(n).keys()].filter(v=>v!==w),idx=new Map(keep.map((v,i)=>[v,i])),y=new Array(n-1).fill(0);
     for(const v of keep)for(const t of keep)if(h[v]>>t&1)y[idx.get(v)]|=1<<idx.get(t);

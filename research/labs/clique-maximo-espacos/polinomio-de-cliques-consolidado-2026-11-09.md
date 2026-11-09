@@ -299,7 +299,8 @@ isomorfismo até n = 9. O total de gêmeos repete o V3 do §6c (1, 6, 42, 322, 3
 
 - (1+x) divide I(H) ⟺ I(H;−1) = 0. Isso é uma conta de um número só.
 - **Leitura medida:** quase todo H conexo com I(H;−1) = 0 é gêmeo. Só falham 1, 5 e 76 casos (n = 7, 8, 9); nesses,
-  o quociente I(H)/(1+x) não é polinômio de nenhum grafo.
+  o quociente I(H)/(1+x) não é polinômio de nenhum grafo de n − 1 vértices (dedução, não medida: se fosse I(Y),
+  K1 ∪ Y seria parceiro).
 - **A parte K1 cai com n:** 90%, 86%, 79%, 72% dos gêmeos (n = 6..9). O resto tem parceiro com componentes 2 + k
   (fator 1+2x, a aresta solta), e alguns poucos 3 + k, 4 + 5, 2 + 2 + 5. Contagem de pares por tipo na saída do G1.
 
@@ -319,8 +320,11 @@ Exemplo: P4 = a-b-c-d, com w = a, u = b, z = d. Y = triângulo b-c-d, e I(P4) = 
   n = 9.
 - **Quanto explica:** 1479 de 3051 (48%) em n = 8 e 23551 de 59692 (39%) em n = 9 dos gêmeos K1 ∪ Y.
 - **Generalização ingênua refutada:** trocar "folha" por "N(w) ⊆ N[u]" quebra a identidade (em n = 8, falha em 7899
-  dos 8090 casos). A conta foi feita com uma variante descartável do G2, fora do repositório; o motivo é a prova: w
-  deixa de ficar solto em H − u.
+  dos 8090 casos; `node experimentos/gemeos-join.js <pasta> 8 geral`). O motivo está na prova: w deixa de ficar
+  solto em H − u.
+- **Alcance da conferência:** o G2 testa só o primeiro par (w, z) válido de cada H. A prova cobre qualquer par.
+  [relato: revisor subagente, script dele fora do repositório, não reproduzido] 9032 grafos aleatórios, n = 10..14,
+  testados por outro código: 0 falhas.
 
 **O que fica aberto.**
 1. Uma regra que explique os outros ~60% dos gêmeos K1 ∪ Y.

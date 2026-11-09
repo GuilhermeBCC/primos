@@ -168,6 +168,59 @@ etapas, em vez de passar por um G′ fixo, pode ter menos ruins, porque o mínim
 abaixo do fill-in. Isso não foi medido em grande. O fill-in de grafos aleatórios densos deve ser grande de
 qualquer jeito [relato: de memória, NÃO LIDO].
 
+## 5c. Ordem misturada, e um piso que vale para qualquer ordem
+
+Pedido do Guilherme ("Sim, testa"). Script `experimentos/aresta-ruins-misturada.js`. A ideia era fechar a brecha
+do §5b, de que a receita com G′ fixo pode inflar as ruins.
+
+**Guloso misturado.** De K_n até G, tirando só as arestas que G não tem. Primeiro tira uma boa; se não há, a ruim
+de menor vizinhança comum.
+
+- Em n = 5..8, ele bate o mínimo exato em `286 de 346` e fica acima em `60` (soma `372` contra `285`).
+- Em grande, fica **pior** que a receita do §5b: G(60, 0.5) `678` contra `601`; G(100, 0.5) `2203` contra
+  `1969`.
+
+**Proposição (piso para qualquer ordem).** Se u–a–v–b é um ciclo de 4 vértices induzido em G (uv e ab não são
+arestas de G), então em toda ordem de retirada de K_n até G pelo menos uma de uv e ab é ruim.
+
+*Demonstração.* Suponha que ab sai depois de uv. Quando ab sai, u e v são vizinhos de a e de b (as arestas ua, ub,
+va, vb são de G e nunca saem), então estão na vizinhança comum de ab. Mas uv já saiu, então essa vizinhança comum
+não é clique, e ab é ruim. O caso simétrico é igual. ∎
+
+Então as ruins cobrem todo par conflitante {uv, ab}, e o número de pares conflitantes disjuntos (um
+emparelhamento) é um piso. O script usa um emparelhamento guloso, o melhor de 3 ordens.
+
+- Conferência: em n = 5..8 nenhuma linha `ERRO piso`, ou seja, o piso nunca passou do mínimo exato nos 346 grafos
+  (soma do piso `271`, do exato `285`).
+- Medição: `node aresta-ruins-misturada.js medir "20:0.5;40:0.5;40:0.9;60:0.5;60:0.9;100:0.5;100:0.9"` e
+  `SO_PISO=1 node aresta-ruins-misturada.js medir "150:0.7;200:0.5;200:0.9" <brock200_2> <san200_0.7_1> <p_hat300-1>`:
+
+| grafo | M | piso | piso / M | ruins da receita §5b |
+|---|--:|--:|--:|--:|
+| G(20, 0.5) | 94 | 31 | 0.330 | 46 |
+| G(60, 0.5) | 883 | 424 | 0.480 | 601 |
+| G(100, 0.5) | 2450 | 1216 | 0.496 | 1969 |
+| G(100, 0.9) | 460 | 230 | 0.500 | 416 |
+| G(200, 0.5) | 10139 | 5054 | 0.498 | 9019 |
+| G(200, 0.9) | 2088 | 1044 | 0.500 | 1994 |
+| brock200_2 | 10024 | 5002 | 0.499 | 9022 |
+| san200_0.7_1 | 5970 | 2982 | 0.499 | 5526 |
+| p_hat300-1 | 33917 | 15199 | 0.448 | 22497 |
+
+Leitura:
+
+- **Em grafos grandes, nenhuma ordem escapa de ter cerca de metade das arestas tiradas ruins.** O piso fica em
+  `0.448`..`0.500` de M a partir de n = 100. O teto 0.5 vem do emparelhamento: cada par usa duas arestas. O
+  mínimo verdadeiro fica entre o piso e a receita.
+- **A brecha do §5b fecha.** Misturar as etapas pode, no máximo, levar a fração de `0.890` (receita, G(200, 0.5))
+  para perto de `0.498` (piso). Não leva a zero.
+- **O subproblema das ruins continua grande.** A vizinhança comum de uma ruim uv contém pelo menos
+  N_G(u) ∩ N_G(v), que em G(n, p) tem em média (n − 2)p² vértices [juizo: conta de valor esperado, não medida].
+
+**Conclusão para o caminho "um inteiro de Pascal por aresta":** ele é exato e completo em grafos cordais. Em grafos
+aleatórios e DIMACS, pelo menos cerca de metade das arestas precisa guardar o polinômio de um grafo grande, por
+qualquer ordem. O número da aresta não fica pequeno por ordenação; teria de mudar de forma [juizo].
+
 ## 6. Próximos passos sugeridos
 
 1. Provar o "só se" do §2 para ciclos induzidos de comprimento ≥ 5.

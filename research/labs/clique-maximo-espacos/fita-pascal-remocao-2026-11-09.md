@@ -101,3 +101,44 @@ Leitura do fator: em "se tocam", os 3 vértices {v, a, b} com v no meio têm 5 e
 b, {a,b}): 1 + 3x + x².
 
 Conferência: `(4) segunda aresta, n=3..10, todos os pares: pares disjuntos=2772 que se tocam=1980 testes=56232 falhas=0`.
+
+## 5. Polinômio por vértice: qualquer grafo, e a fatoração (acréscimo de 2026-11-09)
+
+**Pergunta do Guilherme:** dá para representar qualquer grafo como um polinômio?
+
+**Uma variável x não basta.** O polinômio de cliques conta só quantas há de cada tamanho. Caminho P4 e estrela
+K_{1,3} dão os dois `1,4,3` (saída do script abaixo), sendo grafos diferentes.
+
+**Uma variável por vértice basta.** P_G = soma, sobre as cliques S (inclui a vazia), de ∏_{i∈S} x_i. É a fita do
+§1 escrita como polinômio. Os termos de grau 2 são as arestas, então P_G devolve G.
+
+**Fatoração (provada; conferida).** Seja H o grafo das arestas ausentes. Então P_G = ∏ sobre os pedaços conexos C
+de H de P_{G[C]}.
+
+*Demonstração.* Vértices de pedaços diferentes de H estão ligados em G. Logo S é clique de G ⟺ S∩C é clique de
+G[C] para todo pedaço C. As variáveis dos pedaços são disjuntas, então cada termo do produto é uma escolha
+independente por pedaço, e cada clique aparece uma vez só. ∎
+
+Fatores fechados: vértice sem ausente → (1 + x_i); ausente isolada uv → (1 + x_u + x_v); duas ausentes va, vb →
+(1 + x_v + x_a + x_b + x_a x_b); três ausentes num triângulo → (1 + x_a + x_b + x_c). Trocando cada x_i por x,
+caem as fórmulas do §3 e do §4.
+
+`node experimentos/polinomio-por-vertice.js 7`:
+
+```
+grafos rotulados n=1..7: 2131019
+(a) grau 2 = arestas: falhas=0
+(b) P_G = produto dos pedaços das ausentes: falhas=0
+(c) formas fechadas dos pedaços com <=3 vértices: pedaços testados=268141 falhas=0
+P4       uma variável: 1,4,3,0,0   por vértice: 1 + x0 + x1 + x0x1 + x2 + x1x2 + x3 + x2x3
+estrela  uma variável: 1,4,3,0,0   por vértice: 1 + x0 + x1 + x0x1 + x2 + x0x2 + x3 + x0x3
+```
+
+2131019 = soma de 2^C(n,2) para n = 1..7, isto é, todos os grafos rotulados até 7 vértices.
+
+**Precedência.** Que o polinômio de cliques de uma junção é o produto dos polinômios é fato conhecido de
+polinômio de cliques/independência (complemento de G = união disjunta dos pedaços de H) `[relato: de memória, NÃO
+LIDO]`. A leitura nova aqui é ligar isso à fita: cada pedaço de ausentes é um bloco independente da fita.
+
+**Limite (juízo).** A fatoração só ajuda quando H se parte em pedaços pequenos. Em grafo típico, H é conexo, e sobra
+um fator só: o problema inteiro.

@@ -539,6 +539,67 @@ Cada passo destrava mais grafos pequenos, e em grafo grande a vizinhança comum 
 p²n. A forma compacta do número, que é o objetivo, só existe quando o grafo das arestas tiradas é esparso dentro
 das vizinhanças comuns. Em grafo aleatório denso ou médio, isso não acontece.
 
+## 5i. Piso mais forte para a regra multipartida (2026-11-09)
+
+Pedido do Guilherme ("pode seguir para proxima ideia"; item 2 da lista do que faltava testar). O piso do §5g
+parava em 1/4 por construção. Script: `experimentos/aresta-multipartida.js`, modos `piso2-conferir` e `piso2`.
+
+**O grafo Γ de novo.** Liga as não-arestas e = uv e f = ab quando u–a–v–b é C4 induzido de G (o mesmo do §5d).
+Isso é o mesmo que dizer que f tem as duas pontas em N_G(e). Então o grau d(e) em Γ é o número de não-arestas de G
+dentro de N_G(e).
+
+**Proposição (piso por contagem, qualquer ordem).** Seja K(e) o maior número de arestas de um grafo de grupos
+(união disjunta de cliques) dentro de H[N_G(e)]. Sejam I as não-arestas boas e B as ruins. Então
+Σ_{e∈I} (d(e) − 2K(e)) ≤ Σ_{b∈B} d(b).
+
+*Demonstração.*
+
+- Seja e boa. As vizinhas f de e em Γ tiradas antes de e estão em N_G(e), que fica dentro da vizinhança comum na
+  hora de e. Se elas não formassem um grafo de grupos, haveria um P3 induzido ali, e e seria ruim. Então
+  antes(e) ≤ K(e).
+- Some d(e) = antes(e) + depois(e) sobre I. As parcelas "depois" com a outra ponta em I contam cada aresta de Γ[I]
+  uma vez, e cada aresta de Γ[I] é um "antes" da ponta mais tardia: total ≤ Σ_I K. As com a outra ponta em B somam
+  no máximo Σ_B d.
+- Logo Σ_I d ≤ Σ_I K + Σ_I K + Σ_B d. ∎
+
+O script calcula d(e) exato e usa K(e) ≤ |N_G(e)|·(w(e) − 1)/2, com w(e) a maior clique de H em N_G(e), exata.
+Um grafo de grupos com cliques de no máximo w vértices tem grau no máximo w − 1. Depois o script acha o menor |B|
+possível, pegando as não-arestas de maior 2d − 2K primeiro.
+
+**Teto deste argumento** [juizo]: com K = 0 e d igual para todas, a desigualdade dá |B| ≥ M/2. Este piso não passa
+de 1/2. O do §5g não passava de 1/4.
+
+**Conferência.** `node aresta-multipartida.js piso2-conferir`: piso2 ≤ mínimo exato em `514 de 514`.
+
+**Medição.** `node --max-old-space-size=8000 aresta-multipartida.js piso2 "20:0.5;40:0.5;60:0.5;100:0.5;200:0.5;400:0.5;100:0.7;200:0.7;400:0.7;100:0.9;200:0.9;400:0.9;800:0.9" <brock200_2> <san200_0.7_1> <p_hat300-1>`:
+
+| grafo | M | média d | média K | piso2 ruins | /M | piso do §5g /M |
+|---|--:|--:|--:|--:|--:|--:|
+| G(100, 0.5) | 2450 | 154.6 | 61.3 | 234 | 0.096 | 0.236 |
+| G(200, 0.5) | 10139 | 573.3 | 155.4 | 2248 | 0.222 | 0.246 |
+| G(400, 0.5) | 39898 | 2471.8 | 409.9 | 13187 | 0.331 | 0.249 |
+| G(200, 0.7) | 6086 | 1386.7 | 245.4 | 2016 | 0.331 | — |
+| G(400, 0.7) | 23876 | 5693.0 | 594.9 | 9510 | 0.398 | — |
+| G(200, 0.9) | 2088 | 1305.7 | 237.7 | 740 | 0.354 | — |
+| G(400, 0.9) | 7913 | 5161.1 | 644.0 | 3232 | 0.408 | 0.249 |
+| G(800, 0.9) | 32113 | 20916.3 | 1291.4 | 14539 | 0.453 | — |
+| brock200_2 | 10024 | 602.4 | 160.2 | 2334 | 0.233 | 0.247 |
+| san200_0.7_1 | 5970 | 1132.0 | 262.5 | 1740 | 0.291 | — |
+| p_hat300-1 | 33917 | 131.4 | 61.4 | 332 | 0.010 | 0.172 |
+
+Os de n ≤ 60 em p = 0.5 deram `0`.
+
+Leitura:
+
+- **A partir de n = 400, o piso novo passa de 1/4**: `0.331`, `0.398` e `0.408` nos três G(400, p), e `0.453` em
+  G(800, 0.9). Em grafo pequeno, o empacotamento do §5g continua melhor. Vale o maior dos dois.
+- **Por que cresce com n** [juizo]: d(e) cresce como |N_G(e)|², e K(e) só como |N_G(e)| vezes a maior clique, que
+  cresce devagar. A razão K/d vai a zero, e o piso sobe para 1/2.
+- **O que isso responde** [juizo]: em grafo grande, o número com sinal (multipartido) deixa **pelo menos perto de
+  metade** das arestas ruins, em qualquer ordem. O ganho dele fica em grafo pequeno, como já dizia o §5g.
+- O mínimo verdadeiro pode ser maior que este piso. O guloso do §5g dava `0.867` em G(100, 0.5), e esse buraco
+  continua sem medida.
+
 ## 6. Próximos passos sugeridos
 
 1. Provar o "só se" do §2 para ciclos induzidos de comprimento ≥ 5.

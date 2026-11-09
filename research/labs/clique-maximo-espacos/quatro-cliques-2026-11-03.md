@@ -1455,4 +1455,5 @@ S={1,2,4,5,7,9,11,12,13,14,15,16,17,18} remove {0,5} par 9-32 | arestas em Y: 41
   n=48); o salto n/2 só existe com n par e cria ligações de período 2, o tipo de simetria que a primalidade proíbe.]
 - [hipotese: em circulante de ordem prima, a escada com K5 em volta (W1) decide w–w'. Só há amostra, sem prova; a
   amostra de primos (35986 grafos na rodada grande, soma das linhas `grafos=` de n=37, 41, 43 por awk) não tem n acima de 43; e o 0 de K5b nos não primos desta rodada
-  contrasta com as 2 ambíguas de K5b em n=36 na rodada `escada 33 44 2500 13`, ou sej
+  contrasta com as 2 ambíguas de K5b em n=36 na rodada `escada 33 44 2500 13`, ou seja, amostras diferentes acham
+  coisas diferentes.]

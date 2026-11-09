@@ -17,6 +17,7 @@
 // que sao as primeiras entradas do delta; o teste so mede se o RESTO do delta sai das listas.
 //   K5b: w-w' com o K5 {u,v,w,x,y} como base, listas nos papeis (pedido de 2026-11-09).
 //   pascal: regra de Pascal com primos nos circulantes; filtro p/c: so n primo / so n nao primo (2026-11-09).
+//   U0+1/U0+2, W0+1/W0+2 (2026-11-09): degrau raso + so a CONTAGEM de cliques 1 e 2 tamanhos acima em volta (delta[1], delta[2]).
 //   filtros i/e/m (2026-11-09): so n impar nao primo / so n par / todos os n sem o salto n/2 em S.
 // Uso: escada nmin nmax maxS semente   (por n: todos os S se 2^(n/2) <= maxS, senao maxS sorteados)
 //      escada mostrar n Smask u v w [x]   (imprime o caso; S como mascara de saltos 1..n/2)
@@ -69,7 +70,7 @@ static u64 codEx(int N, u64 S, int v, int w, int x) { return ((u64)N) | (S << 6)
 static void delta(u64 X, uint16_t *val) { uint32_t out[KL + 2] = {0}; passos = 0; ok = 1; porTam(X, 0, out);
   for (int k = 0; k < KL; k++) val[k] = (uint16_t)(out[k] > 65535 ? 65535 : out[k]); }
 
-static Tab TU[3], TW[3], TK;
+static Tab TU[3], TW[3], TK, TR[4]; /* TR: U0+1, U0+2, W0+1, W0+2 (rasos com contagem em volta) */
 static void caso(int N, u64 S) {
   int u = 0;
   for (int v = 1; v < n; v++) if (nb[0] >> v & 1) {
@@ -81,6 +82,9 @@ static void caso(int N, u64 S) {
       memcpy(key + p, Lp(u, v), LB); p += LB; memcpy(key + p, Lp(u, w), LB); p += LB; memcpy(key + p, Lp(v, w), LB); p += LB;
       /* U0: triangulo na posicao (uv, uw, vw) */
       tadd(&TU[0], key, p, val, sizeof val, codEx(N, S, v, w, 0));
+      /* U0+1: + quantos K4 em volta (= delta[1]); U0+2: + quantos K5 em volta (= delta[2]) */
+      { unsigned char kr[3 * LB + 4]; memcpy(kr, key, p); memcpy(kr + p, &val[1], 2); tadd(&TR[0], kr, p + 2, val, sizeof val, codEx(N, S, v, w, 0));
+        memcpy(kr + p + 2, &val[2], 2); tadd(&TR[1], kr, p + 4, val, sizeof val, codEx(N, S, v, w, 0)); }
       /* U1: + trincas (c_ux, c_vx, c_wx) por x em X, cada trinca ordenada, multiconjunto ordenado */
       unsigned char tr[64][3 * LB]; int nx = 0; int xs[64];
       for (int x = 0; x < n; x++) if (X >> x & 1) { memcpy(tr[nx], Lp(u, x), LB); memcpy(tr[nx] + LB, Lp(v, x), LB); memcpy(tr[nx] + 2 * LB, Lp(w, x), LB);
@@ -111,6 +115,9 @@ static void caso(int N, u64 S) {
       if (memcmp(P1, P2, 2 * LB) <= 0) { memcpy(key + p, P1, 2 * LB); memcpy(key + p + 2 * LB, P2, 2 * LB); } else { memcpy(key + p, P2, 2 * LB); memcpy(key + p + 2 * LB, P1, 2 * LB); }
       p += 4 * LB;
       tadd(&TW[0], key, p, val, sizeof val, codEx(N, S, v, w, x));
+      /* W0+1: + quantos K5 em volta (= delta[1]); W0+2: + quantos K6 em volta (= delta[2]) */
+      { unsigned char kr[8 * LB + 4]; memcpy(kr, key, p); memcpy(kr + p, &val[1], 2); tadd(&TR[2], kr, p + 2, val, sizeof val, codEx(N, S, v, w, x));
+        memcpy(kr + p + 2, &val[2], 2); tadd(&TR[3], kr, p + 4, val, sizeof val, codEx(N, S, v, w, x)); }
       unsigned char qd[64][4 * LB]; int ny = 0, ys[64];
       for (int y = 0; y < n; y++) if (Y >> y & 1) { memcpy(qd[ny], Lp(u, y), LB); memcpy(qd[ny] + LB, Lp(v, y), LB); memcpy(qd[ny] + 2 * LB, Lp(w, y), LB); memcpy(qd[ny] + 3 * LB, Lp(x, y), LB);
         ordena(qd[ny], 4, LB); ys[ny] = y; ny++; }
@@ -174,7 +181,7 @@ int main(int argc, char **argv) {
   if (argc < 5) { fprintf(stderr, "uso: escada nmin nmax maxS semente [p|c|i|e|m] | mostrar n S u v w [x] | pascal nmin nmax maxS\n"); return 2; }
   int nmin = atoi(argv[1]), nmax = atoi(argv[2]); long long maxS = atoll(argv[3]); u64 rs = strtoull(argv[4], 0, 10) * 2654435761ULL + 1;
   char filtro = argc > 5 ? argv[5][0] : 'a'; /* p = so n primo, c = so n nao primo, i = so n impar nao primo, e = so n par, m = todos sem o salto n/2, a = todos */
-  for (int t = 0; t < 3; t++) { tinit(&TU[t], 1 << 23); tinit(&TW[t], 1 << 23); } tinit(&TK, 1 << 23);
+  for (int t = 0; t < 3; t++) { tinit(&TU[t], 1 << 23); tinit(&TW[t], 1 << 23); } tinit(&TK, 1 << 23); for (int t = 0; t < 4; t++) tinit(&TR[t], 1 << 22);
   for (int N = nmin; N <= nmax; N++) {
     { int primo = N > 1; for (int d = 2; d * d <= N; d++) if (N % d == 0) primo = 0;
       if ((filtro == 'p' && !primo) || (filtro == 'c' && primo) || (filtro == 'i' && (primo || N % 2 == 0)) || (filtro == 'e' && N % 2)) continue; }
@@ -184,10 +191,10 @@ int main(int argc, char **argv) {
       if (!S) continue; if (filtro == 'm' && N % 2 == 0 && (S >> (h - 1) & 1)) continue; monta(N, S); if (!listas()) { pulados++; continue; } caso(N, S); feitos++; }
     printf("n=%d grafos=%lld pulados(cliques demais)=%lld | U0 amb=%lld U1 amb=%lld U2 amb=%lld | W0 amb=%lld W1 amb=%lld W2 amb=%lld | K5b amb=%lld\n",
       N, feitos, pulados, TU[0].amb, TU[1].amb, TU[2].amb, TW[0].amb, TW[1].amb, TW[2].amb, TK.amb); fflush(stdout); }
-  const char *nm[7] = { "U0", "U1", "U2", "W0", "W1", "W2", "K5b" }; Tab *TT[7] = { &TU[0], &TU[1], &TU[2], &TW[0], &TW[1], &TW[2], &TK };
-  for (int t = 0; t < 7; t++) { long long v2 = 0, og = 0; Ent *pe = NULL;
+  const char *nm[11] = { "U0", "U1", "U2", "W0", "W1", "W2", "K5b", "U0+1", "U0+2", "W0+1", "W0+2" }; Tab *TT[11] = { &TU[0], &TU[1], &TU[2], &TW[0], &TW[1], &TW[2], &TK, &TR[0], &TR[1], &TR[2], &TR[3] };
+  for (int t = 0; t < 11; t++) { long long v2 = 0, og = 0; Ent *pe = NULL;
     for (size_t i = 0; i < TT[t]->cap; i++) { Ent *e = &TT[t]->t[i]; if (!e->used) continue; if (e->hits >= 2) v2++; if (e->outro) og++; if (e->nv > 1 && !pe) pe = e; }
     printf("%s chaves=%zu ambiguas=%lld vistas>=2=%lld em_2_grafos=%lld\n", nm[t], TT[t]->cnt, TT[t]->amb, v2, og);
-    if (pe) { printf("  ex1: "); imprimeEx(pe->e0, t >= 3); printf("  ex2: "); imprimeEx(pe->e1, t >= 3); } }
+    if (pe) { printf("  ex1: "); imprimeEx(pe->e0, t >= 3 && t != 7 && t != 8); printf("  ex2: "); imprimeEx(pe->e1, t >= 3 && t != 7 && t != 8); } }
   return 0;
 }

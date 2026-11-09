@@ -384,15 +384,17 @@ n = 8, 23551 em n = 9).
 | 8 | 913 | 185 |
 | 9 | 25872 | 1999 (8%) |
 
-- Cada lema sozinho explica a mesma quantidade em n = 6..9 (2, 13, 100, 1051). Leitura, não provada: os dois lemas
-  pedem a mesma base (u e uma aresta c–d) e só trocam o enfeite (triângulo × caminho), então cada base dá um caso de
-  cada.
+- A tabela junta o lema do pendente com X = aresta (triângulo pendurado) e o lema do caminho pendurado.
+- Cada um sozinho explica a mesma quantidade em n = 6..9 (2, 13, 100, 1051). Os dois se sobrepõem em 1, 3, 15, 103
+  grafos (saída do G3, "também com triângulo pendurado"); por isso 2 × 1051 > 1999. Leitura, não provada: os dois
+  lemas pedem a mesma base (u e uma aresta c–d) e só trocam o enfeite (triângulo × caminho).
 - **A cobertura é pequena e cai com n.** A porta (1+2x) continua quase toda sem explicação.
 - **Exemplo fora dos dois lemas:** o ciclo C6. Ele não tem folha nem triângulo pendurado, e mesmo assim
   I(C6) = 1+6x+9x²+2x³ = (1+2x)(1+4x+x²) = I(K2 ∪ (K4 menos uma aresta)). As duas contas cabem à mão: C6 tem 9 pares e 2 trios independentes; K4 menos
   uma aresta tem 1 par.
-- Os gêmeos com parceiro de 3 ou mais vértices (I = 1,7,3 e outros) não são explicados por nenhum dos dois lemas em
-  n = 9 (0 de 4616 no maior tipo).
+- **Parceiros de 3 ou mais vértices.** Os seis tipos mais comuns em n = 9 (I = 1,7,3 e outros, de 4616 grafos para
+  baixo) têm 0 explicados. Mas o lema do pendente geral (X com 3 vértices) explica 50 de 1483 gêmeos com parceiro P3
+  (I = 1,3,1) e 26 de 206 com parceiro K3 (I = 1,3). Correção do revisor: a primeira versão dizia "nenhum".
 
 ---
 

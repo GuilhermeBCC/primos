@@ -6,7 +6,7 @@
 // criado_em: 2026-11-09
 // atualizado_em: 2026-11-09
 // Pedido do Guilherme (2026-11-09): lema irmão do lema da folha para o fator (1+2x) (consolidado §6f, §6g; OP-972).
-// Lema do pendente (hipótese provada no §6g): u vértice de H; X ⊆ N(u) é uma componente de H − u; Z é uma componente
+// Lema do pendente (lema provado no §6g): u vértice de H; X ⊆ N(u) é uma componente de H − u; Z é uma componente
 // de H − N[u] com I(Z) = I(X). Y = H − X mais as arestas u–z (z ∈ Z). Então I(H) = I(X)·I(Y).
 // Também o lema do caminho pendurado (§6g), fator (1+2x), contado junto no fator I=1,2.
 // X = um vértice: lema da folha. X = uma aresta: "triângulo pendurado" em u, fator (1+2x).
@@ -44,9 +44,9 @@ function caminho(n,h,Ih,falhas){const todos=(1<<n)-1;
 for(let n=2;n<=NMAX;n++){const cl=new Map(),hs=[];
  for(const mask of ler(n)){const g=adjDe(n,mask),all=(1<<n)-1,h=g.map((x,i)=>all&~x&~(1<<i)),I=indep(n,h),k=I.join(',');
   const cs=compsMask(h,all);if(!cl.has(k))cl.set(k,new Set());if(cs.length>1)for(const c of cs)cl.get(k).add(Ipoly(h,c).join(','));hs.push({h,k,cx:cs.length===1})}
- const falhas={n:0},falhasB={n:0},porF=new Map();let caminhoAplica=0,gemeos=0,explQualquer=0,aplica=0;
- for(const x of hs){if(!x.cx)continue;const fs_=cl.get(x.k);const ach=pendente(n,x.h,x.k,falhas);if(caminho(n,x.h,x.k,falhasB)){ach.add("1,2");caminhoAplica++}if(ach.size)aplica++;
+ const falhas={n:0},falhasB={n:0},porF=new Map();let ambos=0,caminhoAplica=0,gemeos=0,explQualquer=0,aplica=0;
+ for(const x of hs){if(!x.cx)continue;const fs_=cl.get(x.k);const ach=pendente(n,x.h,x.k,falhas);const pk2=ach.has("1,2");if(caminho(n,x.h,x.k,falhasB)){ach.add("1,2");caminhoAplica++;if(pk2)ambos++}if(ach.size)aplica++;
   if(!fs_.size)continue;gemeos++;if(ach.size)explQualquer++;
   for(const f of fs_){if(!porF.has(f))porF.set(f,[0,0]);porF.get(f)[0]++;if(ach.has(f))porF.get(f)[1]++}}
- const lin=[...porF].filter(([f,v])=>v[0]>0).sort((a,b)=>b[1][0]-a[1][0]).slice(0,6).map(([f,v])=>`I=${f}: ${v[1]}/${v[0]}`).join(' ; ');
- console.log(`G3 n=${n}: lema se aplica a ${aplica} H conexos, identidade falhou ${falhas.n}x | caminho pendurado se aplica a ${caminhoAplica}, identidade falhou ${falhasB.n}x | gêmeos ${gemeos}, explicados por algum fator ${explQualquer} | por fator (explicados/gêmeos com esse fator no parceiro): ${lin}`)}
+ const lin=[...porF].filter(([f,v])=>v[0]>0).sort((a,b)=>b[1][0]-a[1][0]).filter((e,i)=>i<6||e[1][1]>0).map(([f,v])=>`I=${f}: ${v[1]}/${v[0]}`).join(' ; ');
+ console.log(`G3 n=${n}: lema se aplica a ${aplica} H conexos, identidade falhou ${falhas.n}x | caminho pendurado se aplica a ${caminhoAplica} (${ambos} também com triângulo pendurado), identidade falhou ${falhasB.n}x | gêmeos ${gemeos}, explicados por algum fator ${explQualquer} | por fator (explicados/gêmeos com esse fator no parceiro): ${lin}`)}

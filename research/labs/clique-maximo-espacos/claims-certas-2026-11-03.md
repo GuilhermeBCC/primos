@@ -1345,12 +1345,43 @@ Contas (`node -e`, chat de 2026-11-09): nível 2 ÷ NUCLEO=1 = 4,5×, 28,9×, 40
 - [juizo] Dá uma regra para o pior caso: rodar o nível 1, e se ele não mata quase nada, ir direto para a busca
   comum. O custo extra fica limitado ao nível 1 (n escadas), e as junções da §33 continuam com a escada.
 
+## 37. Nível 1 que desiste cedo (acréscimo de 2026-11-09)
+
+Pedido do Guilherme: fazer o nível 1 desistir cedo quando nada morre. Script: `experimentos/escada-alvo.js` com
+`CEDO=10 NUCLEO=1`: na primeira rodada do nível 1, se os 10 primeiros vértices testados (na ordem dos rótulos) não
+morrem, a escada desiste e a busca comum roda no grafo inteiro
+(`CEDO=10 NUCLEO=1 BB=1 node experimentos/escada-alvo.js G70,G80,P120,G100b`, idem `G100,G120`, e
+`CEDO=10 NUCLEO=1 node experimentos/escada-alvo.js t` para t = 10..16, com `timeout 1800` em cada).
+
+| grafo | desistiu? | ms total | antes (§36 ou §33), ms | busca comum sozinha, ms |
+|---|---|---|---|---|
+| G(70,0.7) | não (fecha no nível 1) | 322 | — | 3 |
+| G(80,0.75) | sim | 102 | — | 2 |
+| G(100,0.75) | sim | 179 | 1775 | 15 |
+| G(100,0.85) | sim | 671 | 3377 | 102 |
+| G(120,0.8) | sim | 683 | 7948 | 155 |
+| plantado n=120 s=26 | não (núcleo de 26) | 1333 | 1249 | 54 |
+| junção t=10 | **sim, errado** | 1340148 | 12695 | — |
+| junções t=11..13 | não | 9417, 274190, 88352 | 11051, 285886, 87471 | — |
+| junções t=14..16 | não chega ao nível 1 | 120, 563, 184032 | 90, 706, 197620 | — |
+
+Contas (`node -e`, chat de 2026-11-09): nos densos a regra deixa a escada 5,0× (G100) e 11,6× (G120) mais rápida que
+a §36, e só 6,6× e 4,4× mais lenta que a busca comum sozinha. Na junção t=10 ela fica 106× mais lenta que a §33.
+
+- **M94.** Nos sorteados densos a desistência cedo funciona: o custo extra cai para 10 escadas.
+- **M95.** Na junção t=10 os 10 primeiros vértices não morrem na primeira rodada, a escada desiste, e a busca
+  comum gasta 1391865507 nós em 1330195 ms. É um exemplo da teoria L4: qualquer regra barata de "desistir"
+  tem um grafo que a engana.
+- [juizo] O que dá pior caso limitado é a corrida da §29: as duas rodam juntas e a primeira que prova vence. O custo
+  fica em no máximo 2× o da melhor das duas, sem precisar adivinhar quem vai ganhar. A regra CEDO só serve como
+  dica de ordem, não como corte.
+
 ## Próximo passo
 
 - Nos sorteados densos, o custo está no descascar de nível 2 (milhares de escadas). Medir se um teto mais barato
   por aresta (degrau só até r pequeno) basta ali, já que a busca comum gasta só 6486 a 49219 nós.
-- Baratear o nível 1 nos sorteados densos: parar o nível 1 cedo quando os primeiros vértices testados não morrem,
-  e ir para a busca comum. Medir o custo extra no pior caso contra a busca comum sozinha.
+- Corrida final: busca comum contra a escada com alvo + núcleo (sem CEDO), em todas as famílias deste arquivo.
+  Medir a razão "tempo da corrida ÷ melhor das duas" e confirmar que fica perto de 1×.
 - Baratear o teste "fecha K_{r+1}?" na montagem das peças (M86).
 - Entender por que a escada leva 446214 ms em t=12 e 1315 ms em t=14: qual teto fecha e qual não.
 - Procurar grafos em que a busca comum é ruim em toda ordem, e rodar a corrida neles.

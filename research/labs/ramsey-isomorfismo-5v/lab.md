@@ -52,6 +52,16 @@ Formulado pelo diretor (agente-1) em 2026-08-14. Encerra por `refutada` — e es
   2. **Não é completo** — pares CFI (Cai–Fürer–Immerman) sobre `K_{3,3}`, prisma (60 vértices) e Petersen (100 vértices): o par recebe a MESMA assinatura, e ela não mudou em 50 renomeações de cada lado (1 assinatura por grafo, 1 em comum). A não-isomorfia dos pares é o teorema CFI, não reconferida aqui por algoritmo exato (sem `networkx` no ambiente).
   Polinomial ele é: tempo medido `n=200: 0,067 s`, `n=400: 0,405 s` (×6 ao dobrar `n`, entre `n²` e `n³` com matriz de adjacência; não `O(N·d)`). Mas um teste polinomial que erra nos dois sentidos não resolve isomorfismo. O critério de encerramento `refutada` deste lab pede par em `N >= 10` com mesma `FWL(M=8,T=3)`: CFI(`K_{3,3}`) é um, com `N = 60`.
 
+## Correção do FWL em duas camadas (2026-11-09)
+
+Pedido do Guilherme em chat, fora do rito de três atores; rascunho, não promove nada. Fonte: `py -3.11 -I research/labs/ramsey-isomorfismo-5v/experimentos/fwl-exato.py` (semente fixada no script).
+
+- **Camada 1 — FWL invariante (polinomial):** rótulo inicial = descritores `Local(e)` sobre a bola fechada `N[v]` **inteira**, centro marcado; depois 1-WL até estabilizar. Renomear não muda a resposta: 0 erros em 100 pares por `n ∈ {9,12,16,20,30}` e em 50 renomeações de Rook e de Shrikhande. Separa Rook × Shrikhande de verdade agora (vizinhança `2K_3` × `C_6`). Continua **incompleta**: diz "podem ser iguais" nos quatro pares CFI testados (`K_{3,3}`, prisma, Petersen, cubo).
+- **Camada 2 — busca exata (individualização-refinamento com retrocesso):** 0 discordâncias contra força bruta em 300 pares com `n = 7` (164 isomorfos); separa os quatro pares CFI e acha o isomorfismo de cada `G0` renomeado. Isso também confere por algoritmo a não-isomorfia dos pares CFI que ficou em aberto na entrada anterior.
+- **Custo da camada 2:** nós da busca para pares CFI não isomorfos sobre o prisma `C_k × K_2`: `n=60: 397`, `80: 3057`, `100: 2581`, `120: 6169`, `140: 21533`, `160: 32801` (160 vértices: 140,70 s). Seis pontos não decidem entre polinômio e exponencial, e a busca não poda por automorfismos. [hipotese] o pior caso é exponencial — a literatura de individualização-refinamento tem cotas inferiores exponenciais (Neuen–Schweitzer, NÃO LIDO).
+
+Em resumo: as duas camadas juntas sempre acertam, mas não são polinomiais garantidas. Polinomial **e** sempre certo é o problema de isomorfismo de grafos em P, em aberto (o melhor conhecido é quase-polinomial, Babai 2016, citado no preprint deste lab, NÃO LIDO aqui).
+
 ## Dados a conferir
 
 <!-- A conferir: o inventario do lab legado ainda nao foi verificado nesta camada. -->

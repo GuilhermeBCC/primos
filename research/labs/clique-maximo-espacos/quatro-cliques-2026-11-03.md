@@ -1453,7 +1453,51 @@ S={1,2,4,5,7,9,11,12,13,14,15,16,17,18} remove {0,5} par 9-32 | arestas em Y: 41
   Os degraus rasos (U0, W0) falham nos dois, com taxa menor nos primos (W0: 265 em 2251111 contra 2385 em 3756090).
 - [juizo: 5 dos 6 contraexemplos de W1/K5b impressos têm o salto n/2 em S (16 em n=32; 18 em n=36, três vezes; 24 em
   n=48); o salto n/2 só existe com n par e cria ligações de período 2, o tipo de simetria que a primalidade proíbe.]
+- [nota 2026-11-09: as duas afirmações abaixo caíram; ver "Fatores primos de n e a escada", W1 falha em n=37.]
 - [hipotese: em circulante de ordem prima, a escada com K5 em volta (W1) decide w–w'. Só há amostra, sem prova; a
   amostra de primos (35986 grafos na rodada grande, soma das linhas `grafos=` de n=37, 41, 43 por awk) não tem n acima de 43; e o 0 de K5b nos não primos desta rodada
   contrasta com as 2 ambíguas de K5b em n=36 na rodada `escada 33 44 2500 13`, ou seja, amostras diferentes acham
   coisas diferentes.]
+
+## Fatores primos de n e a escada (2026-11-09)
+
+Pergunta do Guilherme: todo número é produto de primos; grafo também? Dá para usar os fatores de n quando n não é primo?
+
+**Grafo também se fatora, mas não por n.** Lendo a literatura de memória, sem fonte aberta nesta rodada
+[LIDO — nenhuma; conhecimento geral, conferir antes de citar]: no produto cartesiano de grafos, todo grafo conexo se
+escreve de um jeito só como produto de grafos "primos" (Sabidussi 1960, Vizing 1963). Esses fatores vêm da estrutura
+do grafo, não do número de vértices n. [juizo: num grafo aleatório os fatores de n não dizem nada; o efeito de Pascal
+com primos dependia da rotação do circulante, que um grafo aleatório não tem.]
+
+**Teste: qual fator de n atrapalha a escada nos circulantes.** `escada-circulantes.c` ganhou os filtros `i` (só n
+ímpar não primo), `e` (só n par) e `m` (todos os n, sem o salto n/2 em S). Mesmo limite e semente da rodada anterior,
+`escada 5 44 2500 7 <filtro>`; total de grafos pela soma por awk das linhas `grafos=`:
+
+```
+i  n impar nao primo   13659 grafos | W1 amb=0  | W2 0 | K5b amb=0
+e  n par               31554 grafos | W1 amb=45 | W2 0 | K5b amb=2
+m  sem salto n/2       44935 grafos | W1 amb=21 | W2 0 | K5b amb=2
+```
+
+Por n (aumento de `W1 amb` entre linhas `n=` seguidas): `e` falha em 32, 36, 40, 44; `m` falha em 32, 37 e 40.
+
+**Contraexemplo de W1 em n primo.** Listando todas as ambíguas de W1 do filtro `m` (cópia de rascunho que imprime
+cada uma), 4 estão em n=37, todas no mesmo grafo. Conferido por `node experimentos/conferir-circulante.js 37 126883 0 2 1 17`
+e `... 0 2 10 22`:
+
+```
+S={1,2,6,8,9,10,11,12,14,15,16,17} remove {0,2} par 1-17  | arestas em Y: 9 | delta=1.6.9.3  | K5b resumo 1c2f19a7
+S={1,2,6,8,9,10,11,12,14,15,16,17} remove {0,2} par 10-22 | arestas em Y: 8 | delta=1.6.8.2  | K5b resumo e8e219e7
+```
+
+Mesma chave W1 (listas e quadras iguais na saída), perda diferente. Neste grafo só existem duas listas de aresta
+(`1.15.72.136.100.21` e `1.16.79.154.120.28`), por isso K5 em volta enxerga pouco. K5b separa os dois casos (resumos
+diferentes).
+
+**O que a saída mostra.**
+- Cai a hipótese da seção anterior ("em circulante de ordem prima, W1 decide w–w'"): falha em n=37. A rodada só de
+  primos não achou porque sorteou outros S.
+- Cai também o juízo de que o salto n/2 explica as falhas: sem ele, W1 ainda falha (21).
+- Nesta amostra, n ímpar não primo não falhou em W1 nem em K5b; as falhas de K5b ficaram todas em n=40. [hipotese:
+  o fator 2 de n pesa mais que os outros; só amostra, e a amostra de n ímpar não primo é a menor das três.]
+- W2 (K6 em volta) segue com 0 nos três recortes.

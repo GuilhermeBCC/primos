@@ -1189,9 +1189,51 @@ comum em t=10 com rótulos embaralhados ÷ nós da §30 = 29,4×.
 t=16 não é "lento para os dois": é lento só para a busca comum. O custo da escada aqui veio todo do teto, não do
 descascar. [hipotese] Nenhuma hibernação foi avisada nesta rodada.
 
+## 32. Onde o teto da escada gasta o tempo (acréscimo de 2026-11-08)
+
+Pedido do Guilherme: medir onde o teto da escada gastou as horas do t=16 (nota sobre a M83). Script:
+`experimentos/custo-teto-escada.js` (`node experimentos/custo-teto-escada.js t`, t = 10, 12, 13, 14, 15, 16). Mesma
+matriz de `corrida-grau.js`. Ele separa os nós do teste "este vértice fecha K_{r+1} na peça?" (montar) dos nós de
+ω exato de cada peça (somar). Só a chamada da escada no grafo inteiro foi cara; as das partes levaram <= 62 ms.
+
+| t | teto final | ms do teto | degrau mais caro |
+|---|---|---|---|
+| 10 | 22 | 170 | (nenhuma chamada >= 1000 ms) |
+| 12 | 26 | 6684 | r=8: 5260 ms |
+| 13 | 28 | 454 | (nenhuma chamada >= 1000 ms) |
+| 14 | 28 | 609 | (nenhuma chamada >= 1000 ms) |
+| 15 | 30 | 7025 | r=8: 5610 ms |
+| 16 | 32 | 4487110 | r=12: 3728128 ms |
+
+Degraus do t=16 (saída do script):
+
+| r | teto | peças | maior | nós teste | nós soma | ms |
+|---|---|---|---|---|---|---|
+| 2 | 40 | 20 | 11 | 15550 | 84 | 5 |
+| 6 | 36 | 6 | 33 | 1711899 | 11040 | 530 |
+| 8 | 34 | 5 | 44 | 19620820 | 173088 | 6666 |
+| 9 | 35 | 4 | 49 | 81696934 | 608971 | 27467 |
+| 10 | **32** | 4 | 55 | 467121430 | 4040136 | 166684 |
+| 11 | 35 | 4 | 59 | 1492884266 | 12975084 | 555836 |
+| 12 | 34 | 3 | 66 | 9493473578 | 56235411 | 3728128 |
+
+Contas (`node -e`, chat de 2026-11-08): até r=10 os degraus somam 203078 ms; r=11 e r=12 somam 4283964 ms, 95,5% do
+total. Nós de teste ÷ nós de soma = 156 no t=16. Cada degrau a mais custa 3,3× (r=10→11) e 6,7× (r=11→12).
+
+- **M84.** No t=16 o teto 32 já sai no degrau r=10. Ele é igual ao guloso (32), então a prova estava pronta ali.
+  Os degraus r=11 e r=12 só rodaram por causa da regra "dois degraus sem ganho", e gastaram 95,5% do tempo.
+- **M85.** A escada não sabe o tamanho k do clique guloso. Se parasse quando o teto chega a k, o t=16 levaria
+  203078 ms em vez de 4487042 ms (22,1× menos). [hipotese] Isso vale para toda chamada da escada no topo, onde k
+  é conhecido; nas partes do complemento partido o alvo não é k, e a regra precisa de outro alvo.
+- **M86.** O custo de cada degrau é quase todo do teste de montar peças (156× os nós de somar no t=16), e ele
+  cresce rápido com r porque as peças crescem (maior peça 55 → 66).
+- O tempo do perfil (4487043 ms, 1,25 h) é 1,56× menor que o da corrida (6993833 ms). [hipotese] Na corrida a
+  busca comum rodava ao mesmo tempo, em outra thread, e dividia a máquina.
+
 ## Próximo passo
 
-- Medir onde o teto da escada gasta as 1,94 h no t=16 (qual degrau, quantos nós) e se dá para cortar esse custo.
+- Dar à escada o alvo k (clique guloso) e parar assim que o teto chega a k (M85). Medir de novo t = 10 a 16.
+- Baratear o teste "fecha K_{r+1}?" na montagem das peças (M86).
 - Entender por que a escada leva 446214 ms em t=12 e 1315 ms em t=14: qual teto fecha e qual não.
 - Procurar grafos em que a busca comum é ruim em toda ordem, e rodar a corrida neles.
 - Conferir a M73: os 26 vivos são o clique plantado? E usar os vivos como dica para a busca comum.

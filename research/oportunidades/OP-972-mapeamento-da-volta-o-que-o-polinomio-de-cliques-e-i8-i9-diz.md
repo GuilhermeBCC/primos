@@ -75,3 +75,8 @@ com `experimentos/polinomio-volta.js`, sobre todas as classes até n=8.
   - 1+2x divide I(C_n) ⟺ n ≡ 2 mod 4; 1+x nunca divide I(C_n).
   - `experimentos/gemeos-ciclos.js`: fórmulas conferidas até 40, fatorações em caminhos e ciclos até 30, parceiros exaustivos até 9 (ciclos: só C6 e C9).
   - Detalhes no §6h do consolidado.
+- **2026-11-09, busca de precedência da família dos ciclos: JÁ CONHECIDA.**
+  - P_{2n} ~ P_{n−1} ∪ C_{n+1}: Zhang (2012), Chism (2009); Prop. 2.3 de Beaton–Brown–Cameron, arXiv:1810.05317.
+  - Classes de caminhos e ciclos resolvidas: Beaton–Brown–Cameron (2019) e Ng, arXiv:2105.01592 (ciclos com parceiro desconexo: só C6, C9, C15).
+  - Sobra como possivelmente nosso só o critério 1+2x | I(C_n) ⟺ n ≡ 2 mod 4, de pouco valor. Precedência dos lemas de folha/pendente não buscada.
+  - Marcadores de leitura no §6h do consolidado.

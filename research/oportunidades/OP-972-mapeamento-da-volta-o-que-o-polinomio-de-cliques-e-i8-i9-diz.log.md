@@ -23,3 +23,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | 5 | 2026-11-09 | arquiteto | pedido do Guilherme em chat: gêmeos de um join | extensao | anota a primeira rodada sobre os gêmeos de um join: fator (1+x) dominante e lema da folha | 19c55be9e558 |
 | 6 | 2026-11-09 | arquiteto | pedido do Guilherme em chat: lema da aresta (1+2x) | extensao | anota os dois lemas do fator (1+2x) e a cobertura pequena | bdb070967564 |
 | 7 | 2026-11-09 | arquiteto | pedido do Guilherme em chat: família dos ciclos | extensao | anota a família infinita dos caminhos pares e o critério 1+2x para ciclos | b685d04c7804 |
+| 8 | 2026-11-09 | arquiteto | pedido do Guilherme em chat: buscar na literatura | extensao | anota que a família dos ciclos já é conhecida na literatura | eed71289790a |

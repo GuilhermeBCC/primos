@@ -398,6 +398,32 @@ n = 8, 23551 em n = 9).
 
 ### 6h. A família dos caminhos e ciclos (C0, C1, C2)
 
+> **Precedência (busca de 2026-11-09, depois desta seção ser escrita): o teorema principal desta seção JÁ É
+> CONHECIDO, e o problema inteiro de caminhos e ciclos está resolvido na literatura.**
+> - P_{2n} ~ P_{n−1} ∪ C_{n+1} (n ≥ 2) é a Proposição 2.3 de Beaton, Brown e Cameron, *Independence equivalence
+>   classes of paths and cycles*, arXiv:1810.05317 (Australas. J. Combin. 75, 2019), creditada a Chism (tese, 2009)
+>   e a Zhang (Appl. Math. Lett. 25, 2012) [LIDO — texto completo pela versão ar5iv, extraído por ferramenta de
+>   resumo]. Ng, *Independence equivalence classes of paths*, arXiv:2105.01592 v4, repete como Proposição 1.5
+>   (Zhang) [LIDO — pp. 1–6 do PDF].
+> - A fórmula das raízes de I(C_n) é o Teorema 3.10 do mesmo artigo (Alikhani e Peng, 2011), na forma
+>   −1/(2(1+cos((2i−1)π/n))), que é igual à do Fato 1 abaixo [LIDO — idem].
+> - P_{ímpar} é único (Beaton–Brown–Cameron, Teorema 2.6) [LIDO — idem]. Isso inclui o P7 da "dedução" abaixo.
+> - Classes dos ciclos (Ng, Teorema 1.6, citando Beaton–Brown–Cameron e Ng) [LIDO — p. 3 do PDF]:
+>   - I(C6) = {C6, D6, (K4−e) ∪ P2};
+>   - I(C9) tem 4 uniões C3 ∪ G;
+>   - C15 também é exceção;
+>   - todo outro C_n (n ≥ 4) só tem C_n e D_n, um grafo conexo.
+>   Isso bate com o C1 (C6: 1 parceiro desconexo; C9: 4) e responde ao item aberto sobre C10: o fator 1+2x divide
+>   I(C10), mas C10 não tem parceiro desconexo.
+> - A classe inteira dos caminhos pares está resolvida em Ng (o abstract diz "completely solved"; o enunciado final,
+>   Teorema 1.16, não foi lido) [LIDO — abstract e pp. 1–6].
+>
+> **O que sobra desta seção como possivelmente nosso:** só o critério "1+2x divide I(C_n) ⟺ n ≡ 2 (mod 4)" e a
+> leitura por ângulos. Pelo resumo da ferramenta, Beaton–Brown–Cameron não falam desse critério; é uma consequência
+> curta das raízes conhecidas, com pouco valor próprio [juízo]. Os lemas do §6f e do §6g (folha, pendente, caminho
+> pendurado) usam a mesma técnica de Ng (Proposição 1.1 aplicada a um vértice). A precedência deles não foi
+> buscada.
+
 Pedido do Guilherme: entender por que o C6 tem o fator 1+2x. Fonte dos números:
 `node experimentos/gemeos-ciclos.js <pasta> 9 30`. Mesma visão do §6f: H = complemento, I = polinômio de
 independência. P_n é o caminho e C_n o ciclo, com n vértices.
@@ -455,13 +481,11 @@ parceiro. O G1 de `gemeos-join.js` (§6f, `node experimentos/gemeos-join.js <pas
 parceiro" em n = 7. Então esse caso é exatamente o P7.
 
 **O que fica aberto.**
-1. Para quais ciclos o quociente vira grafo? Até n = 9 só C6 e C9. O teste exaustivo em n = 10 (C10, que tem o
-   fator 1+2x) não foi feito.
-2. Uma prova combinatória (por bijeção de conjuntos independentes) de I(P_{2m}) = I(P_{m−1})·I(C_{m+1}). A prova
-   acima usa as raízes.
-3. Precedência: a fatoração dos polinômios de Fibonacci e de Lucas deve ser antiga [juízo; nenhuma fonte lida nesta
-   rodada]. A leitura como "caminho par = gêmeo de
-   uma união" não foi buscada na literatura.
+1. ~~Para quais ciclos o quociente vira grafo?~~ **Resolvido na literatura** (ver o quadro de precedência no topo
+   desta seção): só C6, C9 e C15.
+2. ~~Prova combinatória de I(P_{2m}) = I(P_{m−1})·I(C_{m+1}).~~ Já existe na literatura (Zhang 2012; o corpo dessa
+   prova não foi lido).
+3. Ainda aberto: a precedência dos lemas da folha, do pendente e do caminho pendurado (§6f, §6g).
 
 ---
 
@@ -473,8 +497,9 @@ parceiro" em n = 7. Então esse caso é exatamente o P7.
    desses pares? E "floresta" é recuperável?
 3. **Quais grafos são gêmeos de um join?** (§6c, §6f) Primeira rodada no §6f: o fator (1+x) responde por 72% a 90%
    dos gêmeos, e o lema da folha (provado) explica cerca de 40% desses. §6g: dois lemas para o fator (1+2x),
-   provados, explicam só 8% em n=9; o C6 fica de fora. §6h: família infinita provada, P_{2m} ~ P_{m−1} ∪ C_{m+1};
-   1+2x divide I(C_n) ⟺ n ≡ 2 mod 4. Aberto: o resto das duas portas, os fatores maiores, C10.
+   provados, explicam só 8% em n=9; o C6 fica de fora. §6h: família infinita P_{2m} ~ P_{m−1} ∪ C_{m+1},
+   provada aqui e JÁ CONHECIDA (Zhang 2012; Beaton–Brown–Cameron 2019; Ng 2022, que resolvem caminhos e ciclos por
+   inteiro). Aberto: o resto das duas portas, os fatores maiores, a precedência dos lemas do §6f e do §6g.
 4. **Desigualdade (n, m, t) para raízes reais em ω = 3** (§6d).
 5. **I9 também quebra?** (§5) A pergunta aberta é onde cada degrau da escada I8 → I9 → … perde informação.
 6. **Precedência de I8/I9** (`OP-971`).

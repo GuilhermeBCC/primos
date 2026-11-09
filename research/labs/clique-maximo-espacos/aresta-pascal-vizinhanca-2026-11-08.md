@@ -751,10 +751,13 @@ A diferença pode ser 2. Script: `node experimentos/aresta-buracos.js buracos` (
 |---|--:|--:|--:|--:|
 | C5, C6, C7, C8 | 5–8 | 5, 9, 14, 20 | 0 | 1 |
 | dois C5 com uma aresta comum | 8 | 19 | 0 | **2** |
+| dois C5 com um vértice comum | 9 | 26 | 0 | **2** |
 | dois C5 ligados por tudo (junção) | 10 | 10 | 5 | 6 |
 
-Nos ciclos e na junção, a busca terminou (`minimo 1`, `minimo 2`, `minimo 6`). Os casos com um vértice comum
-ou sem nada em comum passaram de 60 s e ficaram em "entre 1 e 2" e "entre 0 e 2".
+Nos ciclos e na junção, a busca terminou (`minimo 1`, `minimo 2`, `minimo 6`). Com um vértice comum, a rodada longa
+(`TEMPO_MS=400000 node --max-old-space-size=14000 experimentos/aresta-buracos.js buracos "2C5 com 1 vertice comum,C5 + C6 com 1 vertice comum,2C5 disjuntos"`)
+fechou em `entre 2 e 2` (`3089353` estados). C5 + C6 com um vértice comum e dois C5 disjuntos pararam no limite
+de memória, em "entre 0 e 2".
 
 Leitura [juizo]: Γ só enxerga C4. Os buracos de 5 ou mais vértices pagam à parte, e dois buracos podem pagar
 duas vezes. A forma certa deve ser "M − α(Γ) + um termo de buracos".

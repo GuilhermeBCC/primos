@@ -664,14 +664,19 @@ Pedido do Guilherme, para responder a hipótese do §6d. Fonte: `node experiment
 comando varre todas as classes com ω = 3 até n = 10 e confere o discriminante contra Sturm até n = 9.
 
 **Precedência.**
-- Kurtz (1992) / Hutchinson: n² > 4m e m² > 4nt bastam para raízes reais distintas
-  [LIDO — resumo de busca; o artigo não foi lido].
+- n² > 4m e m² > 4nt bastam para raízes reais distintas. O resumo de busca atribui isso a Kurtz (Amer. Math. Monthly,
+  1992) e diz que Hutchinson já tinha o resultado cerca de 70 anos antes [LIDO — resumo de busca; atribuição conforme o
+  resumo, nenhum dos dois foi lido].
 - Hajiabolhassan–Mehrabadi (1998) usam o discriminante de 1 + nx + mx² para tirar Mantel. É o análogo de ω = 2
   [LIDO — resumo de busca].
 - Razborov (2008) dá a menor densidade de triângulos para cada densidade de arestas. Para ρ ∈ [1/2, 2/3], o grafo
   extremo é o tripartido completo com duas partes iguais e uma menor [LIDO — resumo de busca; usado como caixa-preta].
-- A ligação "raiz menor do discriminante = cota de Razborov" não apareceu em 4 consultas. Isso é resultado de busca,
-  não afirmação de ausência.
+- A ligação "raiz menor do discriminante = cota de Razborov" não apareceu em 4 consultas WebSearch (modo standard) em
+  2026-11-09. Isso é resultado de busca, não afirmação de ausência. As consultas foram:
+  - (1) clique polynomials real roots K4-free chordal;
+  - (2) Kurtz sufficient condition real roots;
+  - (3) "clique polynomial" discriminant triangle density Razborov K4-free cubic;
+  - (4) Razborov triangle density complete tripartite cubic discriminant, Fisher 1989.
 
 **Fato 0 (álgebra).** Com ω = 3, P = 1 + nx + mx² + tx³. P tem só raízes reais ⟺ Δ ≥ 0, onde
 Δ = 18nmt − 4m³ + n²m² − 4n³t − 27t². Lido como quadrática em t:
@@ -680,10 +685,11 @@ comando varre todas as classes com ω = 3 até n = 10 e confere o discriminante 
 - as raízes são T± = (9mn − 2n³ ± 2(n² − 3m)^{3/2}) / 27.
 
 Δ tem grau 6 nos pesos n:1, m:2, t:3, então basta conferir com n = 1. Por Turán (sem K4), 3m ≤ n², então T± são
-reais. Logo: **só raízes reais ⟺ T₋ ≤ t ≤ T₊.** As identidades foram conferidas em 10 mil pontos aleatórios, com erro
-máximo de 1,2·10⁻¹⁴ [relato: script de conferência no scratchpad da sessão, `conf.js`, não versionado].
+reais. Logo: **só raízes reais ⟺ T₋ ≤ t ≤ T₊.** Conferência das identidades: à mão, pelo subagente revisor, linha a
+linha [relato: parecer em chat, 2026-11-09; não é o revisor-critico formal]. Exemplo: com n = 1, a quadrática dá
+(18m − 4)² + 108m²(1 − 4m) = 16 − 144m + 432m² − 432m³ = 16(1 − 3m)³.
 
-**Teorema 1 (provado, com Razborov como caixa-preta).** Se ω(G) = 3, então t ≥ T₋ sempre. Logo:
+**Teorema 1 (provado a partir do enunciado de Razborov 2008 como lembrado e resumido em busca; o enunciado exato não foi lido do artigo).** Se ω(G) = 3, então t ≥ T₋ sempre. Logo:
 
 > **P só tem raízes reais ⟺ 27t ≤ 9mn − 2n³ + 2(n² − 3m)^{3/2}.**
 
@@ -720,8 +726,10 @@ O ω = 3 só entra em dois lugares: no grau 3 de P e no Turán (a ≤ 1/3). O ca
 - O zero na coluna "abaixo de T₋" é o que o Teorema 1 prevê. Ele confere o Razborov nas classes até n = 10, não o
   prova.
 - **Cordais.** Em ω = 3, todo cordal é K4-livre cordal. Até n = 10, nenhum cordal **conexo** teve raiz não real. Já
-  K3 ∪ K1 é cordal, desconexo e não real (P = 1 + 4x + 3x² + x³). Então o resultado de Teimoori Faal, como o resumo
-  de busca o descreve ("K4-livre cordal ⇒ raízes reais"), precisa de conexidade. O corpo do artigo não foi lido.
+  K3 ∪ K1 é cordal, desconexo e não real: P = 1 + 4x + 3x² + x³, com Δ = −31. Pelo resumo de busca, Teimoori Faal
+  diz "K4-livre cordal ⇒ raízes reais". Com a convenção de clique, a leitura literal desse enunciado exige
+  conexidade. A convenção do artigo e o corpo dele **não foram lidos**: é vão de literatura, e não uma falha do
+  artigo.
 - **Cobertura.** Cordal e "sem garra no complemento" cobrem pouco em n = 10 (0,4% cada). A desigualdade
   m² ≥ 4nt cobre a maioria, e sobe com n.
 

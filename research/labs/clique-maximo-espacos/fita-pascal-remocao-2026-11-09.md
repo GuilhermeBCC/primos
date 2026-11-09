@@ -319,3 +319,89 @@ B: 0-1 0-3 2-3 0-4 2-4 3-6 4-6 5-6 1-7 3-7 5-7 2-8 6-8 0-9 2-9 5-9 1-10 5-10 8-1
 
 **Correção do §6.** A linha "Hipótese (aberta)" do §6 passou a dizer "REFUTADA no mesmo dia, ver §8". A evidência
 de lá continua correta; foi a extrapolação que caiu.
+
+## 9. Limites e dicionário polinômio ↔ grafo (acréscimo de 2026-11-09)
+
+**Perguntas do Guilherme:** dá para explorar os limites? Quanto do conhecimento de polinômios dá para aplicar a
+grafos?
+
+### 9a. Dicionário (P = polinômio de cliques, com a vazia)
+
+`node experimentos/polinomio-dicionario.js <pasta das classes> 8`, todas as 13598 classes com n = 1..8:
+
+```
+D1 P(1)=cliques, grau=ω, x¹=n, x²=arestas: classes=13598 falhas=0
+D2 P' = soma_v P(N(v)):               classes=13598 falhas=0
+D3 P'' = 2·soma_aresta P(N(u)∩N(v)):  classes=13598 falhas=0
+D6 P^(k)/k! = soma_{k-cliques T} P(N(T)), k=1..4: testes=54392 falhas=0
+D4 P(−1) = 1 − χ(complexo de cliques): classes=13598 falhas=0
+D5 n<=8: P(G) é produto de dois P menores em 5729 classes; dessas, 4244 com complemento CONEXO (fatoração sem razão no grafo)  ex.: n=4 P=1,4,3
+R1 n<=8: complemento sem garra: 1715 classes, raízes não reais=0
+   complemento COM garra: 11883 classes, das quais 8124 ainda têm só raízes reais
+R2 n<=8: raiz de menor módulo real, negativa e única: classes=13590 falhas=0 resolvidas exatamente por Sturm (só raízes reais)=9831, numéricas com raiz mínima múltipla=1
+```
+
+| operação no polinômio | fato no grafo | estado |
+|---|---|---|
+| P(1), grau, coef. de x e de x² | nº de cliques, ω, n, nº de arestas | conferido, 0 falhas |
+| derivada P' | soma dos polinômios das vizinhanças (o "número de cada vértice") | provado, 0 falhas |
+| 2ª derivada P'' | 2 × soma dos polinômios das vizinhanças comuns das arestas (o "número de cada aresta") | provado, 0 falhas |
+| k-ésima derivada / k! | soma, sobre as k-cliques T, do polinômio da vizinhança comum de T | provado, 0 falhas em 54392 testes |
+| P(−1) | 1 − característica de Euler do complexo de cliques (topologia) | provado, 0 falhas |
+| subtração | tirar uma aresta (§1 de `aresta-pascal-vizinhanca-2026-11-08.md`) | provado |
+| produto | complemento desconexo, um fator por pedaço (§5) | provado; **a volta falha**: 4244 classes fatoram sem razão no grafo, a menor é o caminho P4, 1+4x+3x² = (1+x)(1+3x) |
+| só raízes reais | vale se o complemento não tem garra (Chudnovsky–Seymour) | 0 falhas em 1715 classes; **a volta falha**: 8124 de 11883 com garra também têm só raízes reais |
+| raiz de menor módulo | real, negativa e única (Goldwurm–Santini) | 0 falhas em 13590 (9831 resolvidas exatamente por Sturm) |
+
+*Prova de D6 (derivadas).* Cada clique S com s vértices dá x^s; a k-ésima derivada dividida por k! dá C(s,k)·x^(s−k).
+Do outro lado, S aparece uma vez para cada k-subconjunto T ⊆ S (T é clique e S − T está na vizinhança comum de T),
+contribuindo x^(s−k); são C(s,k) subconjuntos. Os dois lados batem termo a termo. ∎ D2 e D3 são k = 1 e k = 2.
+
+*Prova de D4.* P(−1) = Σ_k (−1)^k c_k = 1 − Σ_{k≥1} (−1)^(k−1) c_k = 1 − χ, porque uma clique de k vértices é uma face
+de dimensão k−1. ∎
+
+Os dois teoremas de raízes estão marcados `[relato: de memória, NÃO LIDO]` no script. Aqui eles foram **conferidos**
+nos grafos pequenos, não lidos.
+
+**Leitura (juízo).** A álgebra de polinômios **traduz** bem: derivada, avaliação, produto, subtração e raízes têm um
+significado no grafo. Mas a tradução só vale num sentido. As voltas (fatora ⇒ grafo partido; raízes reais ⇒ sem
+garra) falham em milhares de casos, porque o polinômio esqueceu informação.
+
+### 9b. O limite: subir de vértice (I8) para par (I9)
+
+I9 = multiconjunto, por par {u,v} marcado como ligado ou não, de Σ_{S ⊇ {u,v}} x^|S| y^e(S). É o "número da aresta"
+do lab, em versão de duas variáveis. Custo: n²·2^n.
+
+1. Os 19 pares de contraexemplo do I8 coletados (n = 12..18): `i8-confere-candidatos.js` dá 19 de 19 não isomorfos
+   (16 com polinômio característico diferente, sem busca). `node experimentos/i9-pares.js todos-candidatos.txt`:
+   `total=19  I8 exato igual=19  I9 separa=19`.
+2. Amostrador em modo 9 (`i8-amostra.c`, 5º argumento `9`), com as mesmas sementes da tabela do §8b:
+
+| n | d | amostras | classes | confirmações de isomorfismo | empates não isomorfos |
+|---|---|---|---|---|---|
+| 12 | 4 | 300000 | 1542 | 298458 | 0 (I8: 1) |
+| 12 | 5 | 300000 | 7797 | 171317 | 0 (I8: 5) |
+| 13 | 4 | 200000 | 10704 | 189296 | 0 (I8: 2) |
+| 14 | 3 | 200000 | 536 | 199464 | 0 |
+| 14 | 4 | 100000 | 57792 | 42208 | 0 (I8: 4) |
+| 15 | 4 | 60000 | 57703 | 2297 | 0 |
+| 16 | 3 | 60000 | 4007 | 55993 | 0 (I8: 4) |
+| 16 | 4 | 40000 | 39895 | 105 | 0 |
+| 18 | 3 | 15000 | 12207 | 2793 | 0 (I8: 3) |
+| 20 | 3 | 4000 | 3980 | 20 | 0 |
+
+As confirmações são o controle positivo: o hash do I9 é igual nas cópias isomorfas, e o teste exato as reconhece.
+
+**O que isto mostra e o que não mostra.**
+- Subir um degrau (vértice → par) separou tudo o que foi medido. É evidência, não prova: são amostras.
+- Hipótese (aberta): I9 também falha em algum n maior, como I8 falhou em 12. Motivo para esperar isso (juízo):
+  cada degrau é um resumo, e no §9a todos os resumos perderam informação. Há uma escada I8 ⊂? I9 ⊂? I10 … que
+  termina no grafo inteiro quando a raiz tem n vértices. Onde cada degrau quebra não foi medido.
+- Os pares CFI, feitos para enganar testes por contagem local, têm n ≥ 60; com custo n²·2^n, estão fora do alcance.
+
+### 9c. Resumo do que se sabe agora
+
+1. Polinômio com uma variável por vértice = o grafo (§5). Exato, mas não ajuda a comparar.
+2. Polinômios resumidos traduzem operações (9a), mas cada um empata grafos diferentes a partir de algum n:
+   I1 em 4, I2 em 5, I3/I4/I5 em 6, I7 em 7, I8 em 12 (ou 11: n = 11 não foi varrido inteiro). I9 sem empate até 20 nas amostras.
+3. Quanto mais alto o ponto de vista (cliques → vértice → par), mais grafos o polinômio separa, e maior o custo.

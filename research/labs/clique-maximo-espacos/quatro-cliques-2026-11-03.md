@@ -1403,3 +1403,56 @@ mesma do W1 em n=32: 6 vértices em Y, com 10 contra 11 arestas, ou seja, quanto
 circulantes, mas não a remove: o que falta é sempre o tamanho seguinte (K6). Só o W2 (K4 + K5 + K6 em volta) não falhou
 até n=49. [juizo: o 5 não teve papel especial aqui; o padrão é "o degrau precisa ver um tamanho a mais do que vê",
 igual ao de antes. A ideia de "número inteiro" não foi testada em nenhuma forma além desta.]
+
+### Primos: a regra de Pascal nos circulantes e a escada (acréscimo de 2026-11-09)
+
+Correção do Guilherme: no pedido anterior era "número **primo**", não "inteiro", explorando a regra do triângulo de Pascal
+de que, na linha p (p primo), todos os números entre os 1s são múltiplos de p.
+
+**Por que a regra vale (dedução).** C(p,k) conta os k-subconjuntos de p pontos num círculo. Girar o círculo de um passo
+leva subconjunto em subconjunto; um subconjunto com 0<k<p só volta a si depois de p giros, porque o período divide p e
+não pode ser 1. Então os C(p,k) subconjuntos se dividem em grupos de exatamente p, e p divide C(p,k). Para p não primo,
+um subconjunto pode voltar antes (período d com d | p), e a divisão falha.
+
+**O mesmo vale para os circulantes (dedução).** Num circulante em Z_n, girar é automorfismo, então leva k-clique em
+k-clique. Se n é primo, todo k-clique com 0<k<n tem órbita de tamanho n, e o número de k-cliques T_k é múltiplo de n.
+Conferido com `escada-circulantes pascal 4 40 3000` (T_k = n·v_k/k, v_k = k-cliques que contêm o vértice 0; confere
+k ≤ 16):
+
+```
+n=29 primo circulantes=2999 com todo T_k multiplo de n: 2999
+n=31 primo circulantes=3000 com todo T_k multiplo de n: 3000
+n=32 nao-primo circulantes=3000 com todo T_k multiplo de n: 1497
+n=36 nao-primo circulantes=2999 com todo T_k multiplo de n: 768
+n=37 primo circulantes=3000 com todo T_k multiplo de n: 3000
+```
+
+Em todo n primo de 5 a 37 a contagem bateu com o total; em nenhum n não primo de 4 a 40 bateu.
+
+**A escada, separando n primo de n não primo.** Todos os contraexemplos de W1 e K5b achados até aqui estavam em n não
+primo (32, 36, 48). Rodadas com filtro (`escada 5 49 2500 7 p` e `escada 5 44 2500 7 c`, tabelas separadas):
+
+```
+primos     (17904 grafos)  | U0 ambiguas=5498 de 1097115 | W0 ambiguas=265 de 2251111  | W1 ambiguas=0  | W2 0 | K5b 0
+nao primos (45216 grafos)  | U0 ambiguas=15199 de 1867142 | W0 ambiguas=2385 de 3756090 | W1 ambiguas=30 | W2 0 | K5b 0
+```
+
+Amostra maior só com primos, `escada 37 47 12000 21 p`: até n=43 (11995 + 11998 + 11993 grafos em n = 37, 41, 43),
+`W1 amb=0` e `K5b amb=0`. A rodada parou com `tabela cheia` dentro de n=47, e nada de n=47 foi usado.
+
+Contraexemplo de W1 em n não primo, por `node experimentos/conferir-circulante.js 36 261467 0 5 9 14` e `... 9 32`:
+
+```
+S={1,2,4,5,7,9,11,12,13,14,15,16,17,18} remove {0,5} par 9-14 | arestas em Y: 40 | delta=1.10.40.86.110.86.40.10.1
+S={1,2,4,5,7,9,11,12,13,14,15,16,17,18} remove {0,5} par 9-32 | arestas em Y: 41 | delta=1.10.41.90.116.90.41.10.1
+```
+
+**O que a saída mostra.**
+- A regra de Pascal com primos passa para os circulantes: com n primo, toda contagem de k-cliques é múltiplo de n.
+- Nos circulantes com n primo, os degraus profundos (W1, K5b) não falharam em nenhuma amostra; com n não primo, W1 falhou.
+  Os degraus rasos (U0, W0) falham nos dois, com taxa menor nos primos (W0: 265 em 2251111 contra 2385 em 3756090).
+- [juizo: 5 dos 6 contraexemplos de W1/K5b impressos têm o salto n/2 em S (16 em n=32; 18 em n=36, três vezes; 24 em
+  n=48); o salto n/2 só existe com n par e cria ligações de período 2, o tipo de simetria que a primalidade proíbe.]
+- [hipotese: em circulante de ordem prima, a escada com K5 em volta (W1) decide w–w'. Só há amostra, sem prova; a
+  amostra de primos (35986 grafos na rodada grande, soma das linhas `grafos=` de n=37, 41, 43 por awk) não tem n acima de 43; e o 0 de K5b nos não primos desta rodada
+  contrasta com as 2 ambíguas de K5b em n=36 na rodada `escada 33 44 2500 13`, ou sej

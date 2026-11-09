@@ -71,7 +71,7 @@ e a lista por tamanho e o ω (o grau) saem só de inteiros e linhas de Pascal.
 um atalho. Ela está conferida em todos os grafos rotulados com n ≤ 6, mas não está provada. O meio "só se" tem
 um argumento no caso C4 induzido a–b–c–d: b e d continuam na vizinhança comum de a e c, então ac só sai depois
 que bd sai; pelo mesmo motivo, bd só sai depois de ac. Nenhuma das duas sai primeiro. Para ciclos maiores, o
-argumento não foi escrito.
+argumento não foi escrito. **Atualização 2026-11-09:** o "só se" está provado para todo G; ver §5l.
 
 **Como achar a ordem.** Um guloso que tira qualquer aresta com vizinhança comum clique trava: chega ao fim em
 `299 de 392` cordais aleatórios (n = 4..12). Exigindo também que o grafo continue cordal a cada passo
@@ -700,7 +700,7 @@ O processo parou no primeiro grafo de n = 20, que levou `2758435` ms e deu "entr
 Os contraexemplos de n = 5 são o C5 (`[24,20,10,5,3]` e rotações): não há C4, então Γ não tem arestas e o piso dá
 0, mas o mínimo é 1 (§2: não cordal).
 
-**Hipótese** [hipotese]: o mínimo de ruins é M − α(Γ) ou M − α(Γ) + 1. Quando o grafo não tem buracos longos,
+**Hipótese** [hipotese, **caiu no §5l**: há diferença 2 em n = 8]: o mínimo de ruins é M − α(Γ) ou M − α(Γ) + 1. Quando o grafo não tem buracos longos,
 é o primeiro. Testado só até n = 9 por completo e em 34 grafos de n = 10 a 18. Não há prova.
 
 **O que isso quer dizer** [juizo]:
@@ -712,6 +712,65 @@ Os contraexemplos de n = 5 são o C5 (`[24,20,10,5,3]` e rotações): não há C
 - **A fração em grafo grande já tem medida.** O §5d mediu M − α(Γ) ≥ `0.684`·M em G(200, 0.5). Se a hipótese
   vale, esse é praticamente o mínimo verdadeiro, e o buraco entre piso e guloso que o §5c deixou aberto se fecha
   do lado do piso. O guloso é que era fraco.
+
+## 5l. Tentativa de prova do §5k: o que fechou e o que caiu (2026-11-09)
+
+Pedido do Guilherme ("Sim, segue", sobre provar "mínimo = M − α(Γ), ou + 1").
+
+**Já provado (§5d):** ruins ≥ M − α(Γ), em qualquer ordem.
+
+### O que fechou: a ordem de Pascal só existe em grafo cordal
+
+**Lema.** Seja h cordal e uv uma aresta de h com N_h(u) ∩ N_h(v) clique. Então h − uv é cordal.
+
+*Demonstração.* Suponha um ciclo induzido C, com 4 ou mais vértices, em h − uv.
+
+- Se C não passa por u e v ao mesmo tempo, ele também é induzido em h, o que é absurdo.
+- Se passa pelos dois, uv é o único atalho de C em h, e u e v não são vizinhos em C. Ele parte C em dois
+  caminhos P1 e P2 de u a v. Cada Pi junto com uv é um ciclo de h, e o único atalho possível dele seria uv, que
+  é lado. Então Pi + uv é induzido em h. Como h é cordal, os dois Pi têm 2 arestas.
+- Logo C = u–a–v–b, com a e b na vizinhança comum e a, b não vizinhos (C é induzido). Isso contradiz a
+  vizinhança comum ser clique. ∎
+
+**Proposição ("só se" do §2).** Se existe ordem de Pascal até G, G é cordal.
+
+*Demonstração.* K_n é cordal. Cada passo bom é a situação do Lema, então cada grafo da sequência é cordal, e G
+também. ∎
+
+O "se" também se reduz a um passo só. Para h cordal, o Lema e o C4 u–a–v–b dizem que h − uv é cordal **se e só
+se** a vizinhança comum de uv é clique. Então "G cordal ⇒ existe ordem de Pascal" é o mesmo que: entre dois
+cordais G ⊊ H, existe uma aresta de H − G que se tira sem sair dos cordais. Isso é o resultado conhecido citado
+no §2 [relato: de memória, NÃO LIDO; atribuição não conferida], e o lab conferiu em `392 de 392` cordais. O §2
+fica: "só se" provado; "se" condicional a esse resultado.
+
+### O que caiu: "mínimo = M − α(Γ), ou + 1"
+
+A diferença pode ser 2. Script: `node experimentos/aresta-buracos.js buracos` (busca A* de `aresta-minimo-medio.js`, 60 s por grafo).
+
+| grafo | n | M | piso M − α(Γ) | mínimo exato |
+|---|--:|--:|--:|--:|
+| C5, C6, C7, C8 | 5–8 | 5, 9, 14, 20 | 0 | 1 |
+| dois C5 com uma aresta comum | 8 | 19 | 0 | **2** |
+| dois C5 ligados por tudo (junção) | 10 | 10 | 5 | 6 |
+
+Nos ciclos e na junção, a busca terminou (`minimo 1`, `minimo 2`, `minimo 6`). Os casos com um vértice comum
+ou sem nada em comum passaram de 60 s e ficaram em "entre 1 e 2" e "entre 0 e 2".
+
+Leitura [juizo]: Γ só enxerga C4. Os buracos de 5 ou mais vértices pagam à parte, e dois buracos podem pagar
+duas vezes. A forma certa deve ser "M − α(Γ) + um termo de buracos".
+
+**Um candidato para o termo de buracos também caiu.** Testei d_del(G): o menor número de arestas de G a apagar
+para G ficar cordal. Fiz `node experimentos/aresta-buracos.js ddel` em todos os grafos de n = 5 e 6, e numa
+amostra de n = 7, sempre com M ≤ 14: `34645` grafos.
+
+- "mínimo ≥ d_del" vale em `32991`.
+- "mínimo = max(piso, d_del)" vale nos mesmos `32991`.
+- Contraexemplo: K_{2,3} (`[28,28,3,3,3]`), com mínimo 1 e d_del 2. O K_{2,3} tem três C4, e apagar uma aresta
+  de G não desfaz todos, mas uma única retirada ruim desfaz.
+
+**Estado** [hipotese]: o mínimo é M − α(Γ) + (termo de buracos ≥ 5), e o termo ainda não tem forma. O que está
+firme é: piso provado; igualdade em 34 de 34 grafos aleatórios resolvidos de n = 10 a 18 (§5k); diferença 1 em
+C5..C8; diferença 2 num grafo de 8 vértices.
 
 ## 6. Próximos passos sugeridos
 

@@ -65,7 +65,8 @@ function exato(P, UB, LIMITE) { const t0 = Date.now(); const alvo = (B1 << BigIn
         if (old === undefined || gT < old) { g.set(T, gT); poe(T, gT); } } } }
   return { val: UB - 1, estados };   // nada abaixo de UB − 1 (o melhor guloso): ele já era ótimo
 }
-const modo = process.argv[2];
+module.exports = { preparar, cota, exato, guloso, rng };
+const modo = require.main === module ? process.argv[2] : 'lib';
 if (modo === 'conferir') {   // A* = busca 0-1 antiga (aresta-passo-k4.js, modo aresta) em grafos com até 14 não-arestas
   let ok = 0, t = 0, okL = 0;
   for (const n of [6, 7, 8, 9]) for (const p of [.4, .6, .8]) for (let s = 1; s <= 40 && t < 400; s++) { const g = aleat(n, p, n * 211 + s * 13 + p * 10); if (naoArestas(g).length > 14) continue;
@@ -88,4 +89,4 @@ if (modo === 'conferir') {   // A* = busca 0-1 antiga (aresta-passo-k4.js, modo 
       const P = preparar(g); if (amostra && P.M > 16) continue; t++; const lb = cota(P, 0n), e = ARESTA.minRuins(g, 'aresta');
       dmax = Math.max(dmax, e - lb); if (lb === e) ig++; else if (contra.length < 3) contra.push(JSON.stringify(g) + ' piso ' + lb + ' min ' + e); }
     console.log('n=' + n + (amostra ? ' amostra (M<=16) ' : ' todos ') + t + ' | minimo = M - alfa(Gamma) em ' + ig + ' | maior diferenca ' + dmax + (contra.length ? ' | contraexemplos: ' + contra.join(' ; ') : '')); }
-} else console.log('uso: conferir | igualdade | medir "n:p:sementes;..." [LIMITE_ESTADOS]');
+} else if (modo !== 'lib') console.log('uso: conferir | igualdade | medir "n:p:sementes;..." [LIMITE_ESTADOS]');

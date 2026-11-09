@@ -1538,3 +1538,39 @@ n nao primo  15199  1022   84     15    0   |  2385  727    157    59    30
 - O que fecha de vez é saber quais listas são do mesmo vizinho, o agrupamento. Esse agrupamento é o próprio K4 (ou K5)
   em volta, então a peça que falta nos degraus rasos é o degrau seguinte, sem atalho mais barato entre as peças testadas.
 - [juizo: nos primos o saco solto quase basta e nos não primos não; é o mesmo padrão das seções anteriores, só amostra.]
+
+## Só grafos conectados (2026-11-09)
+
+Pedido do Guilherme: fazer só com grafos conectados, separando os vértices que não têm caminho entre si.
+
+**Como se separa num circulante.** O circulante em Z_n com saltos S é conectado quando mdc(n, S) = 1. Se mdc = g > 1, ele
+se parte em g cópias iguais do circulante de ordem n/g; cada pedaço já entra na rodada como um n menor. Então o modo novo
+(6º argumento `k` de `escada-circulantes.c`) pula esses grafos e conta quantos pulou (`desconexos=`). Conferido à mão em
+n=6: `escada 6 12 2500 7 c k` dá `grafos=5 desconexos=2` (S={2} e S={3} são os desconexos). Com n primo e S não vazio,
+o mdc é sempre 1, então não existe circulante desconexo de ordem prima.
+
+**Rodadas** `escada 5 49 2500 7 p k` e `escada 5 44 2500 7 c k` (somas por awk das linhas `n=`):
+- primos: 17904 grafos, 0 desconexos;
+- não primos: 44950 grafos conectados, 266 desconexos pulados.
+
+As ambíguas de todos os testes saíram **iguais** às da rodada com desconexos (seção anterior): os 266 grafos
+desconexos não causavam nenhuma falha.
+
+**Falha dentro de um único grafo.** A tabela compara grafos diferentes, o que só vale para uma regra que precise
+funcionar em todos eles. A coluna nova `amb_no_mesmo_grafo` conta as chaves em que os dois exemplos guardados (os dois
+primeiros valores diferentes) são do mesmo grafo. É um piso: uma chave contada como "entre grafos" ainda pode ter
+conflito dentro de um grafo.
+
+```
+              U0          U0+1        U0+2      U0s     W0          W0+1       W0+2       W0s      W1
+primos        5498 / 613  213 / 81    18 / 18   0 / 0   265 / 265   135 / 135  69 / 69    1 / 1    0 / 0
+nao primos    15199/2619  1022 / 516  84 / 78   15 / 15 2385 / 2366 727 / 726  157 / 157  59 / 59  30 / 30
+(ambiguas / no mesmo grafo)
+```
+
+**O que a saída mostra.**
+- Tirar os desconexos não muda nada: toda falha vista nos circulantes estava em grafo conectado.
+- Quase toda falha de w–w' (W0, W0+1, W0+2, W0s, W1) acontece dentro de um único grafo conectado, sem juntar grafos.
+  Os contraexemplos de W1 em n não primo (30) são todos assim.
+- No degrau u–w raso (U0), a maior parte das falhas é entre grafos diferentes. Mesmo assim, há pelo menos 613 (primos)
+  e 2619 (não primos) dentro de um só grafo.

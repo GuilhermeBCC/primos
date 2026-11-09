@@ -37,3 +37,21 @@ Baixo para listar e classificar até n=8 (minutos). Médio para a precedência: 
 ## Decisão
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+## Andamento (2026-11-09, arquiteto, em chat)
+
+Primeira rodada no §6 de [[research/labs/clique-maximo-espacos/polinomio-de-cliques-consolidado-2026-11-09.md]],
+com `experimentos/polinomio-volta.js`, sobre todas as classes até n=8.
+
+- **Parte "fatorações acidentais": a hipótese de poucas famílias vira uma família só, com prova de duas linhas.**
+  - Fatorar em P(A)·P(B) equivale a ter o mesmo polinômio que o join A∨B.
+  - Conferido: 337 classes de polinômio contêm um join e guardam os 4244 grafos não-join.
+  - O problema passa a ser o de equivalência, que é aberto na literatura.
+- **Parte raízes reais:**
+  - 69% dos 8124 grafos com garra e só raízes reais têm ω = 3.
+  - A desigualdade em (n, m, t) ainda não foi formulada.
+- **Mapa de propriedades:**
+  - I1 só recupera o que está nos seus coeficientes.
+  - I7 recupera graus, α, conexo, cordal e join até n=8.
+  - I7 falha em bipartido (n=8) e em χ, diâmetro e garra no complemento (n=7).
+- **Precedência da fórmula de todo k:** continua aberta.

@@ -20,6 +20,9 @@ O agente (arquiteto, em chat) escreveu o script, rodou e deduziu as provas curta
 
 **Estado:** exploratório, sem parecer de `revisor-critico` nem de `revisor-integrador` (`AGENTS.md` §2.5).
 
+**Consolidado:** o §1–§9d desta nota, mais o mapeamento da volta, estão juntos em
+[[research/labs/clique-maximo-espacos/polinomio-de-cliques-consolidado-2026-11-09.md]].
+
 **Precedência interna.** A fita de 2^n bits é a peneira de
 [[research/labs/clique-maximo-espacos/relatorio-2026-10-29.md]] §13. A relação de contagem (item 3 abaixo) é o
 caso K_n da identidade C(G) − C(G − uv) = x²·C(G[N(u)∩N(v)]) de

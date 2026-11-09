@@ -15,6 +15,7 @@
 //       Conta as classes de P que contêm um join e quantos grafos NÃO-join estão nelas (deve repetir o 4244 do §9a).
 //   V4  raízes reais: quebra os grafos com garra no complemento e só raízes reais por ω (número de clique);
 //       ω ≤ 2 ⇒ P = 1 + n x + m x² com m ≤ n²/4 (Mantel) ⇒ discriminante ≥ 0, só raízes reais.
+//   V5  ω = 3: pares (m, t) com raiz não real por n; confere o discriminante do cúbico contra Sturm.
 // Uso: node polinomio-volta.js <pasta das classes c<n>.bin> <NMAX>
 'use strict';
 const fs = require('fs'), path = require('path');
@@ -104,3 +105,11 @@ for (const [rot, chave] of [['I1 = polinômio de cliques P(x)', G => G.Pk], ['I7
 { const t = {}; for (const G of grafos) { const k = G.omega; t[k] = t[k] || { garra: 0, garraReal: 0, total: 0, real: 0 }; t[k].total++; if (G.real) t[k].real++; if (G.garraC) { t[k].garra++; if (G.real) t[k].garraReal++; } }
   console.log(`\n== V4 por ω: total | só raízes reais | com garra no complemento | com garra e só raízes reais`);
   for (const k of Object.keys(t).sort((a, b) => a - b)) console.log(`ω=${k}: ${t[k].total} | ${t[k].real} | ${t[k].garra} | ${t[k].garraReal}`); }
+// V5: ω = 3, P = 1 + n x + m x² + t x³. Lista, por n, os pares (m, t) com raiz não real (discriminante do cúbico < 0).
+{ const disc = (a, b, c, d) => 18 * a * b * c * d - 4 * b ** 3 * d + b * b * c * c - 4 * a * c ** 3 - 27 * a * a * d * d; // a x³ + b x² + c x + d
+  console.log(`\n== V5 ω=3: pares (m,t) com raiz não real, por n (controle: total não real deve bater com V4)`); let tot = 0;
+  for (let n = 1; n <= NMAX; n++) { const pares = new Map(); let k = 0;
+    for (const G of grafos) if (G.n === n && G.omega === 3) { const D = disc(G.P[3], G.P[2], n, 1); if ((D < 0) !== !G.real) throw new Error('discriminante discorda de Sturm');
+      if (D < 0) { k++; const c = `${G.P[2]},${G.P[3]}`; pares.set(c, (pares.get(c) || 0) + 1); } }
+    tot += k; if (k) console.log(`n=${n}: ${k} grafos; (m,t): ${[...pares.keys()].sort((a, b) => a.split(',')[0] - b.split(',')[0] || a.split(',')[1] - b.split(',')[1]).join(' ')}`); }
+  console.log(`total ω=3 não real: ${tot}`); }

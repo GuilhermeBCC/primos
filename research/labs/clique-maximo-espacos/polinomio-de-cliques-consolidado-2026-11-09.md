@@ -1,0 +1,259 @@
+---
+id: research.labs.clique-maximo-espacos.polinomio-de-cliques-consolidado-2026-11-09
+tipo_documento: estudo.relatorio
+estado_documental: rascunho
+autoria: Guilherme Farias Lima
+criado_em: 2026-11-09
+atualizado_em: 2026-11-09
+tipo_enunciado: resultado_computacional
+estado_epistemico: em_teste
+rigor: R1
+fase_estudo: exploratorio
+---
+
+# Grafo ↔ polinômio de cliques: consolidado de 2026-11-09
+
+**Autor intelectual:** Guilherme Farias Lima. As ideias dele, nesta ordem, foram: a fita binária de cliques arrumada
+como a linha de Pascal; tirar arestas; "dá para representar qualquer grafo como polinômio?"; "isomorfos têm o mesmo
+polinômio?"; os limites; quanto de polinômios se aplica a grafos; e a volta, do polinômio para o grafo. O agente
+(arquiteto, em chat) escreveu os scripts, rodou, deduziu as provas curtas e buscou a literatura.
+
+**Estado:** exploratório. Nenhum parecer de `revisor-critico` ou de `revisor-integrador` (`AGENTS.md` §2.5). Nada
+aqui é afirmação canônica.
+
+**De onde vem.** Este documento junta, num lugar só, o que está espalhado em
+[[research/labs/clique-maximo-espacos/fita-pascal-remocao-2026-11-09.md]] (§1 a §9d). Cada número abaixo cita o
+script e a seção de origem, onde estão a saída completa e os detalhes. O §6 deste documento é novo: o mapeamento
+da volta (`OP-972`).
+
+**Notação.** G tem n vértices. P(G) = P(x) = Σ_{cliques C, com a vazia} x^|C|, o *polinômio de cliques*. Ele é o
+*polinômio de independência* do complemento de G, então a literatura de "independence polynomial" vale aqui
+inteira. N(T) = vizinhos comuns de todos os vértices de T.
+
+---
+
+## 1. A fita de Pascal e a remoção de arestas (provado)
+
+Fonte: `experimentos/fita-pascal-remocao.js`; detalhes no §1–§4 da nota de origem.
+
+- **Fita:** 2^n bits, um por conjunto de vértices, em camadas de tamanho k (as C(n,k) posições da linha de Pascal).
+  Bit 1 = o conjunto é clique. K_n: tudo 1.
+- **Uma aresta uv sai:** os bits que viram 0 são exatamente os conjuntos que contêm u e v. Eles formam uma cópia da
+  fita de K_{n−2}. Polinômio: (1+x)^n − x²(1+x)^(n−2) = (1+2x)(1+x)^(n−2).
+- **Duas arestas:**
+  - se não se tocam, (1+2x)²(1+x)^(n−4);
+  - se se tocam, (1+3x+x²)(1+x)^(n−3).
+  - Conferido em todos os pares até n=10.
+- **Regra geral** (caso K_n da identidade do lab, `aresta-pascal-vizinhanca-2026-11-08.md` §1):
+  P(G) − P(G − uv) = x²·P(G[N(u)∩N(v)]).
+
+## 2. Qualquer grafo é um polinômio (provado)
+
+Fonte: `experimentos/polinomio-por-vertice.js`; nota de origem §5.
+
+- Com **uma variável por vértice**, P_G = Σ_{cliques} ∏_{i∈C} x_i. Ele devolve o grafo: os monômios de grau 2 são as
+  arestas.
+- **Fatoração:** P_G é o produto dos P dos pedaços conexos do grafo das arestas *ausentes* (o complemento).
+  - Conferido em todos os 2131019 grafos rotulados até n=7.
+  - Na literatura, a forma geral "irredutível ⇔ conexo" é Scott & Sokal, cond-mat/0309352, Prop. 2.30 [LIDO —
+    resumo de busca].
+- Com **uma variável só**, a informação some: o caminho P4 e a estrela K_{1,3} dão o mesmo 1+4x+3x².
+
+## 3. O dicionário: álgebra de polinômios → grafo (provado, conferido)
+
+Fonte: `node experimentos/polinomio-dicionario.js <pasta> 8`, todas as 13598 classes de isomorfismo com n = 1..8;
+nota de origem §9a.
+
+| no polinômio | no grafo | prova / conferência | literatura (§4) |
+|---|---|---|---|
+| P(1), grau, coef. de x e de x² | nº de cliques, ω, n, nº de arestas | definição; 0 falhas | — |
+| P' | Σ_v P(N(v)) | caso k=1 abaixo; 0 falhas | Hoede & Li 1994 |
+| P''/2 | Σ_{arestas uv} P(N(u)∩N(v)) | caso k=2; 0 falhas | arXiv:2205.08133, Teor. 3.4 |
+| **P^(k)/k!, todo k** | **Σ_{k-cliques T} P(N(T))** | prova abaixo; 0 falhas em 54392 testes | **não achada** |
+| P(−1) | 1 − χ (Euler) do complexo de cliques | prova abaixo; 0 falhas | conhecida |
+| subtração | tirar uma aresta (§1) | provado | lab |
+| produto | complemento desconexo | §2; volta: §6 | conhecida |
+| só raízes reais | se o complemento não tem garra | 0 falhas em 1715; volta: §6 | Chudnovsky & Seymour 2007 |
+| raiz de menor módulo | real, negativa, única | 0 falhas em 13590 | Goldwurm & Santini 2000 |
+
+*Prova da fórmula de todo k.* Uma clique S com s vértices contribui C(s,k)·x^(s−k) para P^(k)/k!. Do outro lado,
+cada k-subconjunto T ⊆ S é uma k-clique, e S∖T é uma clique dentro de N(T). Por isso S aparece C(s,k) vezes, cada
+uma com x^(s−k). ∎ Não pede conexo nem sem K5.
+
+*Prova de P(−1).* P(−1) = Σ_k (−1)^k c_k = 1 − Σ_{k≥1} (−1)^(k−1) c_k = 1 − χ, porque uma clique de k vértices é uma
+face de dimensão k−1. ∎
+
+## 4. Literatura (busca de 2026-11-09, 6 consultas + leitura)
+
+Detalhes e profundidade de cada leitura: nota de origem §7 e §9d.
+
+- **Já publicado:**
+  - P' — Hoede & Li 1994 [não lido; atribuído por arXiv:2205.08133, LIDO pelo HTML ar5iv §1–5].
+  - P''/2 — arXiv:2205.08133, Teorema 3.4.
+  - P(−1) — arXiv:1706.00863 e 2409.14576 [LIDO — resumo de busca].
+  - Raízes reais sem garra; raiz de menor módulo [LIDO — resumo de busca].
+  - Invariantes I1/I2 fracamente distinguidores — Makowsky & Rakita 2019 [LIDO — pp. 1–6].
+- **Não achado:**
+  - A fórmula de todo k. arXiv:2205.08133 [LIDO — §4–5] tem só k=3, para G conexo e sem K5, e diz que não há
+    fórmula para derivadas altas na literatura. Ela é a expansão de Taylor do polinômio multivariado e a busca foi
+    curta: **vão de precedência, não novidade** (`OP-972`).
+  - Os invariantes enraizados I8/I9 (`OP-971`).
+- **A volta já é problema aberto conhecido:**
+  - grafos com o mesmo polinômio ("independence equivalent / unique": arXiv:1810.05317, LIDO pelo HTML ar5iv §1–4);
+  - raízes reais além de sem-garra [LIDO — resumo de busca].
+
+## 5. Isomorfismo: a escada de polinômios (medido)
+
+Fontes:
+- `experimentos/polinomio-isomorfismo.js`, `i8-colisoes.c` (+ controle `i8-controle.js`), `i8-grafos-duros.js`;
+- `i8-amostra.c`, `i8-exato.c`, `i8-confere-candidatos.js`, `i9-pares.js`;
+- nota de origem §6, §8 e §9b.
+
+Grafos isomorfos sempre dão o mesmo valor em todos estes polinômios. A pergunta é a volta: mesmo valor ⇒ isomorfos?
+
+| polinômio | o que olha | primeiro par não isomorfo com valor igual |
+|---|---|---|
+| I1 = P(x) | cliques | n = 4 |
+| I2 = I1 + complemento | cliques e conjuntos independentes | n = 5 |
+| I3, I4, I5 | vizinhanças, pares | n = 6 |
+| I7 = Σ_S x^|S| y^e(S) | todo subconjunto, com nº de arestas | n = 7 |
+| I8 = I7 enraizado por vértice | de cada vértice | **n = 12** (ou 11: n=11 não foi varrido inteiro) |
+| I9 = enraizado por par, com marca de aresta | de cada par | **nenhum** até n = 20 nas amostras |
+
+- **I8:**
+  - Separa todas as 12005168 classes de n=10 (crivo por hash com controle positivo).
+  - Separa os grafos fortemente regulares testados (Chang × T(8), torre × Shrikhande, quadrados latinos de ordem 5).
+  - **Refutado:** par 4-regular com n=12 (arestas no §8b da nota de origem). Os dois têm polinômio característico
+    diferente, então não são isomorfos, sem depender de busca. Ao todo, 19 pares não isomorfos coletados.
+- **I9:**
+  - Separa os 19 pares que enganam o I8.
+  - 0 empates não isomorfos em amostras regulares de n = 12 a 20 (tabela no §9b da nota de origem).
+  - É evidência, não prova.
+  - Os pares CFI (n ≥ 60) estão fora do alcance: o custo é n²·2^n.
+
+---
+
+## 6. A volta: o que o polinômio diz sobre o grafo (novo, `OP-972`)
+
+Fonte: `node experimentos/polinomio-volta.js <pasta das classes> 8` (Node `v26.7.0`). Roda sobre as 13598 classes
+de n = 1..8 geradas por `experimentos/gerar-classes.c`, em menos de 1 s.
+
+Pergunta: dado só o polinômio, o que dá para saber do grafo? Uma propriedade é **recuperável** se todos os grafos
+com o mesmo polinômio têm o mesmo valor dela.
+
+### 6a. Tamanho das classes de equivalência (V2)
+
+| polinômio | classes de grafos (n ≤ 8) | polinômios distintos | grafos únicos | maior classe |
+|---|---|---|---|---|
+| I1 = P(x) | 13598 | 714 | 213 | 345 |
+| I7 | 13598 | 13138 | 12723 | 5 |
+
+O I1 junta em média 19 grafos por polinômio. O I7 é quase injetivo até n=8.
+
+### 6b. Mapa de propriedades (V1)
+
+"SIM" = recuperável em todas as classes até n=8. "NÃO" = o script achou um par com o mesmo polinômio e valores
+diferentes, e a coluna mostra o menor (arestas no formato `u-v`).
+
+| propriedade | I1 = P(x) | I7 |
+|---|---|---|
+| nº de arestas, ω, nº de triângulos | SIM | SIM |
+| só raízes reais | SIM | SIM |
+| sequência de graus | NÃO, n=4: `1-2 0-3` × `1-3 2-3` | SIM |
+| regular, grau máx./mín., vértices isolados | NÃO, n=4 | SIM |
+| conexo, nº de componentes | NÃO, n=5: `1-3 2-3 0-4 2-4` × `1-3 2-3 1-4 2-4` | SIM |
+| floresta | NÃO, n=5 (mesmo par) | SIM |
+| cordal | NÃO, n=5 (mesmo par) | SIM |
+| α (independência) | NÃO, n=4 | SIM |
+| complemento conexo (não é join) | NÃO, n=4: P4 × K_{1,3} | SIM |
+| bipartido | NÃO, n=5 | **NÃO, n=8**: `2-3 3-4 2-5 4-5 0-6 1-6 5-6 0-7 1-7 4-7` × `2-3 1-4 0-5 4-5 1-6 3-6 5-6 0-7 2-7 4-7` |
+| χ (cromático) | NÃO, n=5 | **NÃO, n=7** (2 grafos com χ = 3 e 4) |
+| diâmetro | NÃO, n=4 | **NÃO, n=7** |
+| garra no complemento | NÃO, n=5 | **NÃO, n=7** |
+
+**Leitura.**
+- **I1 recupera só o que está escrito nos coeficientes:** m, ω e triângulos, e o que é função deles, como as raízes.
+  Todas as outras propriedades da lista caem já em n = 4 ou 5. A volta do I1 é pobre por construção, porque P só
+  conta cliques por tamanho.
+- **I7 recupera muito mais, mas não tudo.** Bipartido, χ, diâmetro e garra no complemento caem em n = 7 ou 8.
+
+**Por que I7 recupera algumas (provado):**
+- *Sequência de graus.* Na camada |S| = n−1, tirar o vértice v deixa m − grau(v) arestas. Então o coeficiente de
+  x^(n−1) y^(m−d) conta os vértices de grau d. ∎
+- *α.* α = o maior k com coeficiente de x^k y^0 diferente de zero. ∎
+- *O I7 do complemento é função do I7:* basta trocar y^e por y^(C(k,2)−e) em cada camada x^k. Por isso, tudo que o
+  I7 recupera de G, ele também recupera do complemento. Exemplo: "complemento conexo" segue de "conexo". ∎
+- *Conexo, nº de componentes, floresta, cordal:* recuperáveis até n=8 **sem prova**. É hipótese aberta.
+
+### 6c. A volta do produto (V3): fatorar = ser gêmeo de um join
+
+- **Fato (provado).** Se P(G) = P(A)·P(B) com |A| + |B| = n, o join A∨B (A e B mais todas as arestas entre eles) tem
+  n vértices e P(A∨B) = P(A)·P(B) (§2). Então G tem o mesmo polinômio que um grafo de complemento desconexo. A
+  recíproca vale pelo §2. ∎
+- **Consequência:** a pergunta "quando P fatora sem razão no grafo" é a pergunta "quando G é gêmeo de polinômio de um
+  join". O problema da fatoração reduz-se ao problema de equivalência (§4), que é aberto.
+- **Conferência (controle):** `polinomio-volta.js` conta 337 classes de polinômio (n ≥ 2) que contêm um join, com
+  **4244** grafos não-join dentro delas. Por n: 1, 6, 42, 322, 3873 (n = 4..8). Repete o 4244 que
+  `polinomio-dicionario.js` acha por outro caminho (fatoração direta).
+- **O que isto não diz:** quais grafos são gêmeos de um join. Ver §7.
+
+### 6d. A volta das raízes reais (V4)
+
+**Tradução da garra para G (provado).** Garra no complemento = um vértice c, mais três não-vizinhos de c que formam
+um triângulo em G. Ou seja: "G tem um triângulo e um vértice fora dele, sem nenhuma aresta até ele" (K3 + K1
+induzido).
+
+**Consequência:** ω ≤ 2 ⇒ sem garra no complemento ⇒ só raízes reais. Para ω ≤ 2 há também uma prova direta por
+Mantel: P = 1 + nx + mx² com m ≤ n²/4, então o discriminante n² − 4m ≥ 0. Não é família nova; está dentro de
+Chudnovsky–Seymour.
+
+Grafos por ω (n ≤ 8):
+
+| ω | total | só raízes reais | com garra no complemento | com garra e só raízes reais |
+|---|---|---|---|---|
+| 1 | 8 | 8 | 0 | 0 |
+| 2 | 574 | 574 | 0 | 0 |
+| 3 | 6700 | 6355 | 5946 | **5601** |
+| 4 | 5321 | 2683 | 5021 | 2383 |
+| 5 | 899 | 199 | 837 | 137 |
+| 6 | 87 | 16 | 74 | 3 |
+| 7 | 8 | 3 | 5 | 0 |
+| 8 | 1 | 1 | 0 | 0 |
+
+**Leitura.**
+- Dos 8124 grafos com garra e só raízes reais, 5601 (69%) têm ω = 3.
+- Em ω = 3, P = 1 + nx + mx² + tx³ (t = triângulos). Só 345 de 6700 têm raiz não real.
+- O bloco V5 do mesmo script lista, por n, os pares (m, t) com raiz não real. O total, 345, bate com o V4, e o
+  discriminante do cúbico concorda com Sturm em todos os grafos de ω = 3.
+  - Em n = 8, os pares não reais vão de (3,1) a (18,13).
+  - O padrão é t grande para o m dado.
+  - O menor caso é K3 + K1: P = 1 + 4x + 3x² + x³.
+
+**Hipótese (aberta).** Para ω = 3, existe uma desigualdade só entre n, m e t, mais fraca que "sem garra", que
+garante raízes reais e cobre a maioria dos 5601. Ainda não foi formulada nem testada.
+
+---
+
+## 7. O que está aberto (lista para a próxima rodada)
+
+1. **Precedência da fórmula de todo k** (§3, §4). Ler Hoede & Li 1994 pelo corpo e buscar "Taylor expansion of the
+   multivariate independence polynomial". (`OP-972`)
+2. **I7 recupera conexo e cordal para todo n?** (§6b) Há hipótese de prova para conexo via o baralho de I7, ainda
+   não escrita.
+3. **Quais grafos são gêmeos de um join?** (§6c) Há 4244 até n=8, e a menor família é P4 ~ K_{1,3}.
+4. **Desigualdade (n, m, t) para raízes reais em ω = 3** (§6d).
+5. **I9 também quebra?** (§5) A pergunta aberta é onde cada degrau da escada I8 → I9 → … perde informação.
+6. **Precedência de I8/I9** (`OP-971`).
+
+## 8. Como reproduzir
+
+```bash
+# classes de isomorfismo (binário fora do repositório; ver cabeçalho de gerar-classes.c)
+gcc -O2 -o gerar experimentos/gerar-classes.c
+node experimentos/fita-pascal-remocao.js
+node experimentos/polinomio-por-vertice.js
+node experimentos/polinomio-isomorfismo.js <pasta> 9
+node experimentos/polinomio-dicionario.js <pasta> 8
+node experimentos/polinomio-volta.js <pasta> 8
+node experimentos/i9-pares.js <arquivo de candidatos>
+```

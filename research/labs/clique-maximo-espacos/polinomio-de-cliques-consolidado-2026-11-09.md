@@ -281,6 +281,53 @@ Grafos por ω (n ≤ 8):
 **Hipótese (aberta).** Para ω = 3, existe uma desigualdade só entre n, m e t, mais fraca que "sem garra", que
 garante raízes reais e cobre a maioria dos 5601. Ainda não foi formulada nem testada.
 
+### 6f. Quem são os gêmeos de um join (G1, G2)
+
+Pergunta do Guilherme (§7 item 3). Fica mais fácil no complemento: H = complemento de G e P(G) = I(H), o polinômio
+de independência de H. "G é join" vira "H é desconexo". Um **gêmeo** é um H conexo com o mesmo I de algum H'
+desconexo. Fonte de todos os números: `node experimentos/gemeos-join.js <pasta> 9`, sobre todas as classes de
+isomorfismo até n = 9. O total de gêmeos repete o V3 do §6c (1, 6, 42, 322, 3873 em n = 4..8); isso é o controle.
+
+**A porta principal é o fator (1+x), ou seja, um vértice solto no parceiro.**
+
+| n | H conexos | I(H;−1) = 0 | gêmeos | com parceiro K1 ∪ Y | I(−1) = 0 sem parceiro | lema da folha explica |
+|---|---|---|---|---|---|---|
+| 6 | 112 | 38 | 42 | 38 | 0 | 22 |
+| 7 | 853 | 277 | 322 | 276 | 1 | 147 |
+| 8 | 11117 | 3056 | 3873 | 3051 | 5 | 1479 |
+| 9 | 261080 | 59768 | 82666 | 59692 | 76 | 23551 |
+
+- (1+x) divide I(H) ⟺ I(H;−1) = 0. Isso é uma conta de um número só.
+- **Leitura medida:** quase todo H conexo com I(H;−1) = 0 é gêmeo. Só falham 1, 5 e 76 casos (n = 7, 8, 9); nesses,
+  o quociente I(H)/(1+x) não é polinômio de nenhum grafo.
+- **A parte K1 cai com n:** 90%, 86%, 79%, 72% dos gêmeos (n = 6..9). O resto tem parceiro com componentes 2 + k
+  (fator 1+2x, a aresta solta), e alguns poucos 3 + k, 4 + 5, 2 + 2 + 5. Contagem de pares por tipo na saída do G1.
+
+**Lema da folha (provado).** Seja H com uma folha w, ligada só a u. Seja z um vértice fora de N[u] com N(z) ⊆ N(u).
+Seja Y = H − w com a aresta nova u–z. Então I(H) = (1+x)·I(Y), ou seja, H é gêmeo de K1 ∪ Y.
+
+*Prova.* Pela regra do vértice, I(H) = I(H−u) + x·I(H−N[u]).
+- Em H − u, w fica solto: I(H−u) = (1+x)·I(H−u−w).
+- Em H − N[u], z fica solto, porque todos os vizinhos de z estão em N(u): I(H−N[u]) = (1+x)·I(H−N[u]−z).
+- Em Y, tirar u dá H − u − w. Os vizinhos de u em Y são (N(u) − w) ∪ {z}, então tirar N_Y[u] dá H − N[u] − z.
+  Logo I(Y) = I(H−u−w) + x·I(H−N[u]−z).
+- Multiplicando, I(H) = (1+x)·I(Y). ∎
+
+Exemplo: P4 = a-b-c-d, com w = a, u = b, z = d. Y = triângulo b-c-d, e I(P4) = (1+x)(1+3x) = I(K1 ∪ K3).
+
+- **Conferência:** o G2 monta Y e confere a identidade em todo H conexo onde o lema se aplica. Falhou em 0 casos até
+  n = 9.
+- **Quanto explica:** 1479 de 3051 (48%) em n = 8 e 23551 de 59692 (39%) em n = 9 dos gêmeos K1 ∪ Y.
+- **Generalização ingênua refutada:** trocar "folha" por "N(w) ⊆ N[u]" quebra a identidade (em n = 8, falha em 7899
+  dos 8090 casos). A conta foi feita com uma variante descartável do G2, fora do repositório; o motivo é a prova: w
+  deixa de ficar solto em H − u.
+
+**O que fica aberto.**
+1. Uma regra que explique os outros ~60% dos gêmeos K1 ∪ Y.
+2. Um lema irmão para o fator (1+2x), a aresta solta.
+3. Por que o quociente quase sempre é polinômio de grafo (só 76 de 59768 falham em n = 9). Isso é leitura dos
+   dados, não teste.
+
 ---
 
 ## 7. O que está aberto (lista para a próxima rodada)
@@ -289,7 +336,8 @@ garante raízes reais e cobre a maioria dos 5601. Ainda não foi formulada nem t
    multivariate independence polynomial". (`OP-972`)
 2. ~~I7 recupera conexo e cordal para todo n?~~ **Não:** refutado em n=9 (§6e). Aberto: existe família infinita
    desses pares? E "floresta" é recuperável?
-3. **Quais grafos são gêmeos de um join?** (§6c) Há 4244 até n=8, e a menor família é P4 ~ K_{1,3}.
+3. **Quais grafos são gêmeos de um join?** (§6c, §6f) Primeira rodada no §6f: o fator (1+x) responde por 72% a 90%
+   dos gêmeos, e o lema da folha (provado) explica cerca de 40% desses. Aberto: o resto, e o fator (1+2x).
 4. **Desigualdade (n, m, t) para raízes reais em ω = 3** (§6d).
 5. **I9 também quebra?** (§5) A pergunta aberta é onde cada degrau da escada I8 → I9 → … perde informação.
 6. **Precedência de I8/I9** (`OP-971`).
@@ -306,5 +354,6 @@ node experimentos/polinomio-dicionario.js <pasta> 8
 node experimentos/polinomio-volta.js <pasta> 8
 gcc -O2 -o i7c experimentos/i7-conexo.c && ./i7c <pasta>/c9.bin 9
 node experimentos/i7-conexo-confere.js
+node experimentos/gemeos-join.js <pasta> 9
 node experimentos/i9-pares.js <arquivo de candidatos>
 ```

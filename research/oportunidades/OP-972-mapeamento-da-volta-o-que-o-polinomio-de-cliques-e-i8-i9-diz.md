@@ -60,3 +60,9 @@ com `experimentos/polinomio-volta.js`, sobre todas as classes até n=8.
   - Conferido por força bruta em `experimentos/i7-conexo-confere.js`.
   - O par de n=9 também derruba "I7 decide cordal".
   - Detalhes no §6e do consolidado.
+- **2026-11-09, pedido "gêmeos de um join": primeira rodada.**
+  - `experimentos/gemeos-join.js`, exaustivo até n=9, na visão do complemento (I = polinômio de independência).
+  - O fator (1+x) (parceiro com vértice solto) responde por 90%, 86%, 79%, 72% dos gêmeos em n=6..9.
+  - Quase todo H conexo com I(H;−1)=0 é gêmeo: falham só 1, 5, 76 (n=7, 8, 9).
+  - Lema da folha, provado e conferido sem falha: explica 48% (n=8) e 39% (n=9) dos gêmeos K1 ∪ Y.
+  - Detalhes no §6f do consolidado.

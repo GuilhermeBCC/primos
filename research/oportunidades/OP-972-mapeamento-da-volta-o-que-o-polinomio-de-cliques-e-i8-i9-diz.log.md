@@ -22,3 +22,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | 4 | 2026-11-09 | arquiteto | pedido do Guilherme em chat: provar conexo pelo I7 | extensao | anota a refutação de 'I7 decide conexo' (e cordal) em n=9 | 01bcef09cba8 |
 | 5 | 2026-11-09 | arquiteto | pedido do Guilherme em chat: gêmeos de um join | extensao | anota a primeira rodada sobre os gêmeos de um join: fator (1+x) dominante e lema da folha | 19c55be9e558 |
 | 6 | 2026-11-09 | arquiteto | pedido do Guilherme em chat: lema da aresta (1+2x) | extensao | anota os dois lemas do fator (1+2x) e a cobertura pequena | bdb070967564 |
+| 7 | 2026-11-09 | arquiteto | pedido do Guilherme em chat: família dos ciclos | extensao | anota a família infinita dos caminhos pares e o critério 1+2x para ciclos | b685d04c7804 |

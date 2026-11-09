@@ -396,6 +396,68 @@ n = 8, 23551 em n = 9).
   baixo) têm 0 explicados. Mas o lema do pendente geral (X com 3 vértices) explica 50 de 1483 gêmeos com parceiro P3
   (I = 1,3,1) e 26 de 206 com parceiro K3 (I = 1,3). Correção do revisor: a primeira versão dizia "nenhum".
 
+### 6h. A família dos caminhos e ciclos (C0, C1, C2)
+
+Pedido do Guilherme: entender por que o C6 tem o fator 1+2x. Fonte dos números:
+`node experimentos/gemeos-ciclos.js <pasta> 9 30`. Mesma visão do §6f: H = complemento, I = polinômio de
+independência. P_n é o caminho e C_n o ciclo, com n vértices.
+
+**Fato 1: as raízes (provado; fórmula clássica, sem leitura de fonte nesta rodada).**
+- I(P_n) = (1 + 4cos²θ₁·x)(1 + 4cos²θ₂·x)…, com θ_k = kπ/(n+2), k = 1..⌊(n+1)/2⌋.
+- I(C_n) = o mesmo produto, com θ_k = (2k−1)π/(2n), k = 1..⌊n/2⌋.
+
+*Prova.* As recorrências são I(P_n) = I(P_{n−1}) + x·I(P_{n−2}) e I(C_n) = I(P_{n−1}) + x·I(P_{n−3}), pela regra do
+vértice. Tome x = −1/(4cos²θ). As raízes de t² = t + x são t± = e^{±iθ}/(2cosθ). Por indução,
+I(P_n) = sen((n+2)θ) / (senθ·(2cosθ)^{n+1}); os casos n = 0 e n = −1 (com I(P_{−1}) = 1) dão 1. Daí
+I(C_n) = t₊ⁿ + t₋ⁿ = 2cos(nθ)/(2cosθ)ⁿ. Os zeros são os θ da lista, todos com cos² diferentes em (0, π/2). A
+quantidade de zeros é igual ao grau, e o termo constante é 1. ∎
+- **Conferência (C0):** o produto, calculado em ponto flutuante, bate com a recorrência inteira para P_1..P_40 e
+  C_3..C_40. O pior erro relativo é 1,18·10⁻¹⁴.
+
+**Leitura em ângulos.** Cada fator é um "ângulo" r = θ/π em (0, 1/2). Nesse intervalo, cos² é injetivo. Então um
+polinômio divide outro se, e só se, os ângulos dele estão entre os do outro. Consequências (provadas pelo menor
+ângulo de cada um):
+- I(P_a) divide I(P_n) ⟺ (a+2) divide (n+2).
+- I(C_b) divide I(C_n) ⟺ n/b é inteiro ímpar.
+- I(C_b) divide I(P_n) ⟺ 2b divide (n+2).
+- **O caso do C6:** K2 = P2 tem um único ângulo, 1/4. Ele está em C_n ⟺ 1/4 = (2k−1)/(2n) ⟺ n = 2(2k−1). Então
+  **1+2x divide I(C_n) ⟺ n ≡ 2 (mod 4)**: C6, C10, C14, … Já K1 (ângulo 1/3) nunca está em um ciclo, porque
+  1/3 = (2k−1)/(2n) daria 2n = 3(2k−1), par = ímpar. Logo I(C_n; −1) ≠ 0 para todo n.
+
+**Teorema (provado): todo caminho par é gêmeo.** Para m ≥ 2, I(P_{2m}) = I(P_{m−1})·I(C_{m+1}). Então o caminho
+P_{2m}, que é conexo, tem o mesmo I que a união P_{m−1} ∪ C_{m+1}. Isso é uma família infinita de gêmeos de um
+join.
+
+*Prova.* Os ângulos de P_{2m} são k/(2m+2), k = 1..m.
+- Os k ímpares, k = 2j−1, dão (2j−1)/(2(m+1)): são exatamente os ângulos de C_{m+1}.
+- Os k pares, k = 2j, dão j/(m+1), j = 1..⌊m/2⌋: são exatamente os ângulos de P_{m−1}.
+
+As duas listas não se repetem e juntas dão todos os ângulos. ∎ Exemplos: P4 ~ K1 ∪ C3 (o menor gêmeo de todos, §6c),
+P6 ~ K2 ∪ C4, P8 ~ P3 ∪ C5.
+
+**Conferências.**
+- **C2:** procura toda maneira de escrever I(P_n) e I(C_n), n ≤ 30, como produto de I de caminhos e ciclos. Confere
+  cada uma com polinômios inteiros: 0 falhas.
+  - Caminhos: aparecem só os P_n pares. P_{2m} = P_{m−1} ∪ C_{m+1} sempre aparece; quando m−1 é par, ele se parte
+    de novo (P10 = P1 ∪ C3 ∪ C6).
+  - Ciclos: nenhum C_n até 30 é produto de caminhos e ciclos.
+- **C1, exaustivo até n = 9** (todos os parceiros desconexos, de qualquer forma):
+  - P4: 1 parceiro. P6 e P8: 2 parceiros cada. P3, P5, P7, P9: nenhum.
+  - Ciclos: só C6 (K2 ∪ (K4 menos uma aresta)) e C9 (4 parceiros, todos K3 ∪ um grafo de 6 vértices) têm parceiro.
+    O C9 encaixa: 9/3 é ímpar, então I(C3) = 1+3x divide I(C9).
+
+**Dedução (dos dois comandos acima): divisor não basta.** I(P7) tem o fator 1+x, porque 3 divide 9. Mesmo assim, o
+C1 mostra que P7 não tem parceiro. Então P7 é exatamente o único caso "I(−1) = 0 sem parceiro" de n = 7 no §6f.
+
+**O que fica aberto.**
+1. Para quais ciclos o quociente vira grafo? Até n = 9 só C6 e C9. O teste exaustivo em n = 10 (C10, que tem o
+   fator 1+2x) não foi feito.
+2. Uma prova combinatória (por bijeção de conjuntos independentes) de I(P_{2m}) = I(P_{m−1})·I(C_{m+1}). A prova
+   acima usa as raízes.
+3. Precedência: a fatoração dos polinômios de Fibonacci e de Lucas deve ser antiga [juízo; nenhuma fonte lida nesta
+   rodada]. A leitura como "caminho par = gêmeo de
+   uma união" não foi buscada na literatura.
+
 ---
 
 ## 7. O que está aberto (lista para a próxima rodada)
@@ -406,7 +468,8 @@ n = 8, 23551 em n = 9).
    desses pares? E "floresta" é recuperável?
 3. **Quais grafos são gêmeos de um join?** (§6c, §6f) Primeira rodada no §6f: o fator (1+x) responde por 72% a 90%
    dos gêmeos, e o lema da folha (provado) explica cerca de 40% desses. §6g: dois lemas para o fator (1+2x),
-   provados, explicam só 8% em n=9; o C6 fica de fora. Aberto: o resto das duas portas e os fatores maiores.
+   provados, explicam só 8% em n=9; o C6 fica de fora. §6h: família infinita provada, P_{2m} ~ P_{m−1} ∪ C_{m+1};
+   1+2x divide I(C_n) ⟺ n ≡ 2 mod 4. Aberto: o resto das duas portas, os fatores maiores, C10.
 4. **Desigualdade (n, m, t) para raízes reais em ω = 3** (§6d).
 5. **I9 também quebra?** (§5) A pergunta aberta é onde cada degrau da escada I8 → I9 → … perde informação.
 6. **Precedência de I8/I9** (`OP-971`).
@@ -425,5 +488,6 @@ gcc -O2 -o i7c experimentos/i7-conexo.c && ./i7c <pasta>/c9.bin 9
 node experimentos/i7-conexo-confere.js
 node experimentos/gemeos-join.js <pasta> 9
 node experimentos/gemeos-pendente.js <pasta> 9
+node experimentos/gemeos-ciclos.js <pasta> 9 30
 node experimentos/i9-pares.js <arquivo de candidatos>
 ```

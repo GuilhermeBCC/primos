@@ -70,3 +70,8 @@ com `experimentos/polinomio-volta.js`, sobre todas as classes até n=8.
   - Lema do pendente (generaliza a folha; triângulo pendurado dá 1+2x) e lema do caminho pendurado.
   - `experimentos/gemeos-pendente.js`: identidade conferida sem falha até n=9; explicam 1999 de 25872 gêmeos (1+2x) em n=9.
   - O C6 é gêmeo de K2 ∪ (K4 − aresta) e fica fora dos dois. Detalhes no §6g do consolidado.
+- **2026-11-09, pedido "família dos ciclos": família infinita provada.**
+  - I(P_{2m}) = I(P_{m−1})·I(C_{m+1}): todo caminho par é gêmeo de um join (prova pelas raízes).
+  - 1+2x divide I(C_n) ⟺ n ≡ 2 mod 4; 1+x nunca divide I(C_n).
+  - `experimentos/gemeos-ciclos.js`: fórmulas conferidas até 40, fatorações em caminhos e ciclos até 30, parceiros exaustivos até 9 (ciclos: só C6 e C9).
+  - Detalhes no §6h do consolidado.

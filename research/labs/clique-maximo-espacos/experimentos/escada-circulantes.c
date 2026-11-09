@@ -19,6 +19,8 @@
 //   pascal: regra de Pascal com primos nos circulantes; filtro p/c: so n primo / so n nao primo (2026-11-09).
 //   U0+1/U0+2, W0+1/W0+2 (2026-11-09): degrau raso + so a CONTAGEM de cliques 1 e 2 tamanhos acima em volta (delta[1], delta[2]).
 //   U0s/W0s (2026-11-09): degrau raso + saco solto das listas que ligam a base aos vizinhos comuns (sem agrupar por vizinho).
+//   6o argumento k (2026-11-09, pedido do Guilherme): so grafos conexos; circulante com mdc(n,S)=g>1 e g copias do
+//   circulante de ordem n/g, que ja entra como n menor, e e pulado (contado em desconexos=).
 //   filtros i/e/m (2026-11-09): so n impar nao primo / so n par / todos os n sem o salto n/2 em S.
 // Uso: escada nmin nmax maxS semente   (por n: todos os S se 2^(n/2) <= maxS, senao maxS sorteados)
 //      escada mostrar n Smask u v w [x]   (imprime o caso; S como mascara de saltos 1..n/2)
@@ -185,19 +187,23 @@ int main(int argc, char **argv) {
         if (div < 0) { printf("ERRO n=%d: n*v_k/k nao inteiro\n", N); return 1; } todos += div; }
       printf("n=%d %s circulantes=%lld com todo T_k multiplo de n: %lld\n", N, primo ? "primo" : "nao-primo", feitos, todos); }
     return 0; }
-  if (argc < 5) { fprintf(stderr, "uso: escada nmin nmax maxS semente [p|c|i|e|m] | mostrar n S u v w [x] | pascal nmin nmax maxS\n"); return 2; }
+  if (argc < 5) { fprintf(stderr, "uso: escada nmin nmax maxS semente [p|c|i|e|m|a] [k] | mostrar n S u v w [x] | pascal nmin nmax maxS\n"); return 2; }
   int nmin = atoi(argv[1]), nmax = atoi(argv[2]); long long maxS = atoll(argv[3]); u64 rs = strtoull(argv[4], 0, 10) * 2654435761ULL + 1;
   char filtro = argc > 5 ? argv[5][0] : 'a'; /* p = so n primo, c = so n nao primo, i = so n impar nao primo, e = so n par, m = todos sem o salto n/2, a = todos */
+  int soConexo = argc > 6 && argv[6][0] == 'k'; /* 6o argumento k: so circulantes conexos (2026-11-09) */
   for (int t = 0; t < 3; t++) { tinit(&TU[t], 1 << 23); tinit(&TW[t], 1 << 23); } tinit(&TK, 1 << 23); for (int t = 0; t < 6; t++) tinit(&TR[t], 1 << 23);
   for (int N = nmin; N <= nmax; N++) {
     { int primo = N > 1; for (int d = 2; d * d <= N; d++) if (N % d == 0) primo = 0;
       if ((filtro == 'p' && !primo) || (filtro == 'c' && primo) || (filtro == 'i' && (primo || N % 2 == 0)) || (filtro == 'e' && N % 2)) continue; }
-    int h = N / 2; long long tot = 1LL << h, feitos = 0, pulados = 0;
+    int h = N / 2; long long tot = 1LL << h, feitos = 0, pulados = 0, desconexos = 0;
     for (long long r = 0; r < (tot <= maxS ? tot : maxS); r++) {
       u64 S; if (tot <= maxS) S = (u64)r; else { rs ^= rs << 13; rs ^= rs >> 7; rs ^= rs << 17; S = rs & ((1ULL << h) - 1); }
-      if (!S) continue; if (filtro == 'm' && N % 2 == 0 && (S >> (h - 1) & 1)) continue; monta(N, S); if (!listas()) { pulados++; continue; } caso(N, S); feitos++; }
-    printf("n=%d grafos=%lld pulados(cliques demais)=%lld | U0 amb=%lld U1 amb=%lld U2 amb=%lld | W0 amb=%lld W1 amb=%lld W2 amb=%lld | K5b amb=%lld\n",
-      N, feitos, pulados, TU[0].amb, TU[1].amb, TU[2].amb, TW[0].amb, TW[1].amb, TW[2].amb, TK.amb); fflush(stdout); }
+      if (!S) continue; if (filtro == 'm' && N % 2 == 0 && (S >> (h - 1) & 1)) continue;
+      if (soConexo) { int g = N; for (int s = 1; s <= h; s++) if (S >> (s - 1) & 1) { int a = g, b = s; while (b) { int t = a % b; a = b; b = t; } g = a; }
+        if (g > 1) { desconexos++; continue; } } /* mdc(n, S) > 1: o grafo se parte em g copias do circulante de ordem n/g */
+      monta(N, S); if (!listas()) { pulados++; continue; } caso(N, S); feitos++; }
+    printf("n=%d grafos=%lld pulados(cliques demais)=%lld desconexos=%lld | U0 amb=%lld U1 amb=%lld U2 amb=%lld | W0 amb=%lld W1 amb=%lld W2 amb=%lld | K5b amb=%lld\n",
+      N, feitos, pulados, desconexos, TU[0].amb, TU[1].amb, TU[2].amb, TW[0].amb, TW[1].amb, TW[2].amb, TK.amb); fflush(stdout); }
   const char *nm[13] = { "U0", "U1", "U2", "W0", "W1", "W2", "K5b", "U0+1", "U0+2", "W0+1", "W0+2", "U0s", "W0s" }; Tab *TT[13] = { &TU[0], &TU[1], &TU[2], &TW[0], &TW[1], &TW[2], &TK, &TR[0], &TR[1], &TR[2], &TR[3], &TR[4], &TR[5] };
   for (int t = 0; t < 13; t++) { long long v2 = 0, og = 0; Ent *pe = NULL;
     for (size_t i = 0; i < TT[t]->cap; i++) { Ent *e = &TT[t]->t[i]; if (!e->used) continue; if (e->hits >= 2) v2++; if (e->outro) og++; if (e->nv > 1 && !pe) pe = e; }

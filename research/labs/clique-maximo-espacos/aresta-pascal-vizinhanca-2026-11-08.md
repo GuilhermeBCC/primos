@@ -299,6 +299,35 @@ Leitura:
 - Os pisos são cotas inferiores, e o verdadeiro mínimo pode ser maior. O mínimo com passos de 4-clique em grafo
   grande não foi medido.
 
+## 5e. Nenhuma janela fixa fecha: K_{2,k−1}, e a ligação com a escada do K4
+
+Contexto trazido pelo Guilherme em chat: o resumo da "escada" de
+[[research/labs/clique-maximo-espacos/quatro-cliques-2026-11-03.md]] (seções de 2026-11-08). Lá, a profundidade
+d de que cada degrau precisa sobe com n (w–w′: d = 0 falha desde n = 9, d = 1 falha em n = 32), e a afirmação
+"para cada profundidade existe um n em que ela falha" está como hipótese.
+
+**Proposição.** Suponha passos que tiram, de uma vez, arestas dentro de um mesmo conjunto de k vértices, com o
+número do passo avaliado antes dele, como no §5d. Então K_{2,k−1} não tem ordem sem passo ruim.
+
+*Demonstração.* Em K_{2,k−1}, os vértices 0 e 1 se ligam aos k − 1 vértices de S, e não há outra aresta. Seja σ o
+passo que tira 01. Ele cabe no máximo k − 2 vértices de S, então existe x ∈ S fora de σ, e a aresta xy (y ∈ S,
+y ≠ x) não está em σ. Como 0x, 0y, 1x, 1y são arestas de G, 0–x–1–y é C4 induzido, e o argumento do §5d vale:
+
+- se xy sai antes de σ, o termo de 01 em σ tem x e y na vizinhança comum, já separados, e σ é ruim;
+- se sai depois, o termo de xy no passo dela tem 0 e 1, já separados, e esse passo é ruim. ∎
+
+(k = 2 é o C4 do §5c; k = 4 é o K_{2,3} do §5d, que `aresta-passo-k4.js fecha` achou como contraexemplo.)
+
+Então **nenhuma janela de tamanho fixo fecha todos os grafos**, e a falha já aparece com n = k + 1.
+
+**Ligação com a escada** [juizo]. As duas medem o mesmo fenômeno: uma janela local de tamanho fixo funciona em
+grafo pequeno e falha quando n cresce. Mas não são a mesma afirmação:
+
+- a escada pergunta se as listas dos pares em volta **preveem** a mudança de cada par;
+- aqui a pergunta é se o número de cada passo é uma **soma de linhas de Pascal**.
+
+A proposição acima prova a versão "número da aresta". A hipótese da escada continua sem prova.
+
 ## 6. Próximos passos sugeridos
 
 1. Provar o "só se" do §2 para ciclos induzidos de comprimento ≥ 5.

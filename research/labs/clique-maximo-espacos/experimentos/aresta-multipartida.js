@@ -4,7 +4,7 @@
 // estado_documental: rascunho
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-11-08
-// atualizado_em: 2026-11-08
+// atualizado_em: 2026-11-09
 // Pedido do Guilherme ("Sim, testa", sobre deixar o número da aresta ter sinal; eth-tensores-2026-11-08.md §3.2).
 // Se a vizinhança comum S da aresta tirada é multipartida completa, com partes de tamanhos s_1..s_r (cada parte
 // sem arestas dentro, toda parte ligada a toda outra), então C(G[S]) = Π (1 + s_i x): escolhe-se no máximo um
@@ -104,4 +104,34 @@ if (modo === 'conferir') {   // (1) C(multipartida) = Π(1 + s x); (2) telescóp
     for (const arq of process.argv.slice(4)) { const { n, g } = lerDimacs(arq); casos.push([path.basename(arq), n, g]); }
     console.log('grafo | n | M | piso ruins multipartido | /M | ms');
     for (const [nome, n, g] of casos) { const t0 = Date.now(), lb = piso(n, g), M = naoArestas(g).length; console.log(`${nome} | ${n} | ${M} | ${lb} | ${(lb / M).toFixed(3)} | ${Date.now() - t0}`); } }
-} else console.log('uso: conferir | fecha | minimo | grande "n:p;..." | piso-conferir | piso "n:p;..." [arquivos DIMACS]');
+} else if (modo === 'piso2' || modo === 'piso2-conferir') {
+  // Piso por contagem (2026-11-09, pedido "pode seguir para proxima ideia"). Γ: não-arestas e ~ f quando f tem as
+  // duas pontas em N_G(e) (equivale a C4 induzido; relação simétrica). d(e) = grau em Γ = arestas de H em N_G(e).
+  // Se e é boa (regra multipartida), as f ~ e tiradas ANTES de e formam, dentro de N_G(e), um grafo de grupos
+  // (união disjunta de cliques de H), senão há P3 induzido na vizinhança. Então antes(e) ≤ K(e), com
+  // K(e) ≤ |N_G(e)|·(w(e) − 1)/2 e w(e) = cores de uma coloração gulosa de H[N_G(e)] (≥ maior clique de H ali).
+  // Somando sobre as boas I: Σ_I d = Σ_I antes + Σ_I depois ≤ Σ_I K + (arestas de Γ[I]) + e(I, B)
+  //                                ≤ 2 Σ_I K + Σ_B d.
+  // Logo Σ_I (d − 2K) ≤ Σ_B d, e |B| é pelo menos o menor número de não-arestas cuja soma de d cobre o resto.
+  const piso2 = (n, g) => { const Hn = g.map((m, v) => ((B1 << BigInt(n)) - B1) & ~m & ~bit(v)), ne = naoArestas(g), d = [], K = [];
+    for (const [u, v] of ne) { const S = g[u] & g[v]; let x = S, de = 0; const cor = new Map(); let w = 0;
+      while (x) { const a = baixo(x); x &= ~bit(a); de += pc(Hn[a] & S);
+        const usadas = new Set(); let y = Hn[a] & S; while (y) { const b = baixo(y); y &= ~bit(b); if (cor.has(b)) usadas.add(cor.get(b)); }
+        let c = 0; while (usadas.has(c)) c++; cor.set(a, c); if (c + 1 > w) w = c + 1; }
+      d.push(de / 2); K.push(pc(S) * Math.max(w - 1, 0) / 2); }
+    // escolhe B pelos maiores (d + (d − 2K)) : trocar e de I para B soma d(e) à direita e tira d(e) − 2K(e) da esquerda
+    const ord = d.map((_, i) => i).sort((i, j) => (2 * d[j] - 2 * K[j]) - (2 * d[i] - 2 * K[i]));
+    let esq = d.reduce((s, x, i) => s + x - 2 * K[i], 0), dir = 0, b = 0;   // sem truncar: a desigualdade usa d − 2K com sinal
+    for (const i of ord) { if (dir >= esq) break; dir += d[i]; esq -= d[i] - 2 * K[i]; b++; }   // ganho 2d − 2K, maior primeiro: mínimo de |B|
+    const md = d.reduce((a, x) => a + x, 0) / d.length, mK = K.reduce((a, x) => a + x, 0) / K.length;
+    return { b, M: ne.length, md, mK }; };
+  if (modo === 'piso2-conferir') { let ok = 0, t = 0;
+    for (const n of [6, 7, 8]) for (const p of [.4, .6, .8]) for (let s = 1; s <= 60; s++) { const g = aleat(n, p, n * 389 + s * 17 + p * 10); if (naoArestas(g).length > 16) continue; t++;
+      const lb = piso2(n, g).b, e = minRuins(g, 'multi'); if (lb <= e) ok++; else console.log('ERRO piso2', n, p, s, lb, e); }
+    console.log('conferencia: piso2 multipartido <= minimo exato em', ok, 'de', t);
+  } else { const casos = [];
+    for (const s of (process.argv[3] || '').split(';').filter(Boolean)) { const [n, p] = s.split(':').map(Number); casos.push([`G(${n},${p})`, n, aleat(n, p, n * 31 + 1)]); }
+    for (const arq of process.argv.slice(4)) { const { n, g } = lerDimacs(arq); casos.push([path.basename(arq), n, g]); }
+    console.log('grafo | n | M | media d (grau em Γ) | media K | piso2 ruins | /M | ms');
+    for (const [nome, n, g] of casos) { const t0 = Date.now(), r = piso2(n, g); console.log(`${nome} | ${n} | ${r.M} | ${r.md.toFixed(1)} | ${r.mK.toFixed(1)} | ${r.b} | ${(r.b / r.M).toFixed(3)} | ${Date.now() - t0}`); } }
+} else console.log('uso: conferir | fecha | minimo | grande "n:p;..." | piso-conferir | piso "n:p;..." | piso2-conferir | piso2 "n:p;..." [arquivos DIMACS]');

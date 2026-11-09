@@ -1501,3 +1501,40 @@ diferentes).
 - Nesta amostra, n ímpar não primo não falhou em W1 nem em K5b; as falhas de K5b ficaram todas em n=40. [hipotese:
   o fator 2 de n pesa mais que os outros; só amostra, e a amostra de n ímpar não primo é a menor das três.]
 - W2 (K6 em volta) segue com 0 nos três recortes.
+
+## O que falta nos degraus rasos (2026-11-09)
+
+Pedido do Guilherme: os degraus rasos (U0 = só as 3 listas do triângulo; W0 = só as 6 listas do K4) falham mesmo com n
+primo. O que está faltando?
+
+**Peças testadas, da mais barata à mais cara.** Todas novas em `escada-circulantes.c`:
+- `+1`: um número a mais, quantos cliques de um tamanho acima contêm a base (K4 no triângulo, K5 no K4).
+- `+2`: dois números a mais, os de um e de dois tamanhos acima.
+- `s` (saco solto): todas as listas das arestas que ligam a base aos vizinhos comuns, numa pilha só, sem dizer de qual
+  vizinho cada lista veio.
+- U1/W1: as mesmas listas, mas agrupadas por vizinho (a trinca ou quadra de cada um).
+
+Rodadas `escada 5 49 2500 7 p` (17904 grafos) e `escada 5 44 2500 7 c` (45216 grafos), somas por awk das linhas
+`grafos=`; ambíguas por teste:
+
+```
+             U0     U0+1   U0+2   U0s   U1  |  W0    W0+1   W0+2   W0s   W1
+n primo      5498   213    18     0     0   |  265   135    69     1     0
+n nao primo  15199  1022   84     15    0   |  2385  727    157    59    30
+```
+
+**Conferido em JS** (`node experimentos/conferir-circulante.js`, que ganhou o modo u–w com 5 argumentos):
+- U0+2 em n primo, `43 917499 0 1 14` e `... 0 1 31`: mesmas listas do triângulo e mesmas contagens 23 e 203, mas
+  `delta=1.23.203.879.1979.2266.1210.264.26.1` contra `delta=1.23.203.877.1969.2265.1260.325.46.3`.
+- W0s em n primo, `43 917499 0 4 15 16` e `... 0 4 16 23`: mesmo saco (80 listas, resumo `7f9ae633`),
+  `delta=1.20.148.506.823.604.183.21.1` contra `delta=1.20.148.506.824.604.174.15`.
+- U0s em n não primo, `28 6999 0 3 13` e `... 0 3 15`: mesmo saco (21 listas, resumo `e927cb0a`), trincas agrupadas
+  diferentes (`5f480a44` contra `6677c688`), `delta=1.7.11.4` contra `1.7.12.5`.
+
+**O que a saída mostra.**
+- Contar os cliques em volta não basta. Ajuda (5498 → 213 → 18 nos primos), mas nunca zera.
+- O que mais pesa são as listas das arestas que saem da base para os vizinhos comuns. Só o saco solto já zera u–w nos
+  primos desta amostra e deixa 1 em w–w'.
+- O que fecha de vez é saber quais listas são do mesmo vizinho, o agrupamento. Esse agrupamento é o próprio K4 (ou K5)
+  em volta, então a peça que falta nos degraus rasos é o degrau seguinte, sem atalho mais barato entre as peças testadas.
+- [juizo: nos primos o saco solto quase basta e nos não primos não; é o mesmo padrão das seções anteriores, só amostra.]

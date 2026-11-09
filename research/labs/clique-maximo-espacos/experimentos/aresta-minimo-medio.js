@@ -28,22 +28,39 @@ const grafoDe = (P, S) => { const h = Array(P.n).fill(0).map((_, i) => ((2 ** P.
   for (let k = 0; k < P.M; k++) if (S >> BigInt(k) & 1n) { const [u, v] = P.ne[k]; h[u] &= ~(1 << v); h[v] &= ~(1 << u); } return h; };
 function cota(P, S) { let forc = 0; const resto = [];
   for (let k = 0; k < P.M; k++) { if (S >> BigInt(k) & 1n) continue; if (P.conf[k] & S) forc++; else resto.push(k); }
-  const livre = new Set(resto); let par = 0;
-  resto.sort((a, b) => P.viz[a].length - P.viz[b].length);
-  for (const k of resto) { if (!livre.has(k)) continue; for (const j of P.viz[k]) if (livre.has(j) && j !== k) { livre.delete(k); livre.delete(j); par++; break; } }
-  return forc + par; }
+  // (b') as boas entre as pendentes livres formam conjunto independente em Γ: ruins >= |resto| − α(Γ[resto]), α exato
+  let R = 0n; for (const k of resto) R |= bitB(k);
+  return forc + resto.length - alfa(P, R); }
+const pcB = x => { let c = 0; while (x) { x &= x - 1n; c++; } return c; };
+function alfa(P, R) { // maior conjunto independente de Γ dentro de R (ramifica no vértice de maior grau)
+  if (!R) return 0; let v = -1, dv = -1, iso = 0, x = R;
+  while (x) { const k = pcB((x & -x) - 1n); x &= x - 1n; const d = pcB(P.conf[k] & R & ~bitB(k)); if (d === 0) iso++; else if (d > dv) { dv = d; v = k; } }
+  if (v < 0) return iso;
+  let semIso = R; x = R; while (x) { const k = pcB((x & -x) - 1n); x &= x - 1n; if (!(P.conf[k] & R & ~bitB(k))) semIso &= ~bitB(k); }
+  const sem = semIso & ~bitB(v), com = semIso & ~bitB(v) & ~P.conf[v];
+  return iso + Math.max(alfa(P, sem), 1 + alfa(P, com)); }
 function guloso(P, r) { let S = 0n, ruins = 0; const h = grafoDe(P, 0n), pend = [...Array(P.M).keys()];
   while (pend.length) { const boas = [], todos = [];
     for (let i = 0; i < pend.length; i++) { const [u, v] = P.ne[pend[i]]; if (ehClique(h, h[u] & h[v])) boas.push(i); todos.push(i); }
     const lista = boas.length ? boas : todos, i = lista[Math.floor(r() * lista.length)], k = pend[i], [u, v] = P.ne[k];
     if (!boas.length) ruins++; pend[i] = pend[pend.length - 1]; pend.pop(); h[u] &= ~(1 << v); h[v] &= ~(1 << u); S |= bitB(k); }
   return ruins; }
-function exato(P, UB, LIMITE) { const alvo = (B1 << BigInt(P.M)) - B1, g = new Map([[0n, 0]]), baldes = []; let estados = 0, atual = 0;
-  const poe = (S, gS) => { const f = Math.max(gS + cota(P, S), atual); if (f >= UB) return; (baldes[f] = baldes[f] || []).push([S, gS]); };
+// Fecho seguro: e = uv boa agora e nenhuma pendente f com u e v em N_h(f). Vizinhança comum só encolhe com o tempo,
+// então e nunca entra na vizinhança de ninguém; tirá-la já custa 0 e só encolhe vizinhanças alheias (subconjunto de
+// clique é clique). Logo existe ordem ótima que a tira agora: não precisa ramificar.
+function fecho(P, S) { const h = grafoDe(P, S); let mudou = true;
+  while (mudou) { mudou = false;
+    for (let k = 0; k < P.M; k++) { if (S >> BigInt(k) & 1n) continue; const [u, v] = P.ne[k]; if (!ehClique(h, h[u] & h[v])) continue;
+      let livre = true; for (let j = 0; j < P.M && livre; j++) { if (j === k || S >> BigInt(j) & 1n) continue; const [a, b] = P.ne[j], N = h[a] & h[b]; if (N >> u & 1 && N >> v & 1) livre = false; }
+      if (livre) { S |= bitB(k); h[u] &= ~(1 << v); h[v] &= ~(1 << u); mudou = true; } } }
+  return S; }
+const TEMPO = Number(process.env.TEMPO_MS || 60000);
+function exato(P, UB, LIMITE) { const t0 = Date.now(); const alvo = (B1 << BigInt(P.M)) - B1, g = new Map([[0n, 0]]), baldes = []; let estados = 0, atual = 0;
+  const poe = (S0, gS) => { const S = fecho(P, S0); const old = g.get(S); if (S !== S0) { if (old !== undefined && old <= gS) return; g.set(S, gS); } const f = Math.max(gS + cota(P, S), atual); if (f >= UB) return; (baldes[f] = baldes[f] || []).push([S, gS]); };
   poe(0n, 0);
   for (let f = 0; f < UB; f++) { atual = f; const B = baldes[f]; if (!B) continue;
     while (B.length) { const [S, gS] = B.pop(); if (g.get(S) !== gS) continue; if (S === alvo) return { val: gS, estados };
-      if (++estados > LIMITE) return { val: null, estados }; const h = grafoDe(P, S);
+      if (++estados > LIMITE || g.size > 1.5e7 || (estados % 500 === 0 && Date.now() - t0 > TEMPO)) return { val: null, estados, lb: f }; const h = grafoDe(P, S);
       for (let k = 0; k < P.M; k++) { if (S >> BigInt(k) & 1n) continue; const [u, v] = P.ne[k], c = ehClique(h, h[u] & h[v]) ? 0 : 1, T = S | bitB(k), gT = gS + c, old = g.get(T);
         if (old === undefined || gT < old) { g.set(T, gT); poe(T, gT); } } } }
   return { val: UB - 1, estados };   // nada abaixo de UB − 1 (o melhor guloso): ele já era ótimo
@@ -61,6 +78,6 @@ if (modo === 'conferir') {   // A* = busca 0-1 antiga (aresta-passo-k4.js, modo 
   for (const s0 of process.argv[3].split(';').filter(Boolean)) { const [n, p, ns] = s0.split(':').map(Number);
     for (let s = 1; s <= ns; s++) { const g = aleat(n, p, n * 977 + s * 31 + Math.round(p * 100)), P = preparar(g), r = rng(s * 7 + n), t0 = Date.now();
       const gs = Array(200).fill(0).map(() => guloso(P, r)), melhor = Math.min(...gs), medio = gs.reduce((a, b) => a + b, 0) / gs.length;
-      const { val, estados } = exato(P, melhor + 1, LIMITE);
-      console.log(`${n} | ${p} | ${s} | ${P.M} | ${cota(P, 0n)} | ${val === null ? '>?' : val} | ${melhor} | ${medio.toFixed(1)} | ${estados} | ${Date.now() - t0}`); } }
+      const { val, estados, lb } = exato(P, melhor + 1, LIMITE);
+      console.log(`${n} | ${p} | ${s} | ${P.M} | ${cota(P, 0n)} | ${val === null ? 'entre ' + lb + ' e ' + melhor : val} | ${melhor} | ${medio.toFixed(1)} | ${estados} | ${Date.now() - t0}`); } }
 } else console.log('uso: conferir | medir "n:p:sementes;..." [LIMITE_ESTADOS]');

@@ -295,8 +295,14 @@ garante raízes reais e cobre a maioria dos 5601. Ainda não foi formulada nem t
 >   quaisquer [LIDO — só trechos de busca; ScienceDirect devolveu 403]. Pode conter os nossos lemas. Até ler o
 >   corpo, **a novidade dos lemas da folha, do pendente e do caminho pendurado fica em aberto**, sem afirmação para
 >   nenhum lado.
-> - O que parece não estar no Lema 2.1 (leitura do texto bruto): a condição geral N(z) ⊆ N(u) com z não folha, o
->   grafo Y explícito, a versão para qualquer pedaço X (lema do pendente) e a cobertura medida.
+> - O que parece não estar no artigo de Levit–Mandrescu: a condição geral N(z) ⊆ N(u) com z não folha, o grafo Y
+>   explícito, a versão para qualquer pedaço X (lema do pendente) e a cobertura medida. [LIDO — artigo inteiro em
+>   texto bruto, por um segundo leitor (subagente revisor), incluindo o §3; símbolos como ∪ e ⊆ se perdem na
+>   extração, então a ausência vale para a prosa e as fórmulas legíveis.] O Lema 2.1 tem ainda uma parte (a): com u
+>   folha e v vizinho de u, I(G; −1) = −I(G−N[v]; −1).
+> - Beaton–Brown–Cameron (Prop. 2.3 e 2.4) e Ng (Prop. 1.5) atribuem a Zhang e a Chism só os exemplos
+>   P_{2n} ~ P_{n−1} ∪ C_{n+1} e C_n ~ D_n [LIDO — conferido pelo segundo leitor em texto bruto]. Nenhuma das duas
+>   fontes descreve a construção geral de Zhang.
 
 Pergunta do Guilherme (§7 item 3). Fica mais fácil no complemento: H = complemento de G e P(G) = I(H), o polinômio
 de independência de H. "G é join" vira "H é desconexo". Um **gêmeo** é um H conexo com o mesmo I de algum H'

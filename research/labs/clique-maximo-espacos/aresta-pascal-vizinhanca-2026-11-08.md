@@ -941,7 +941,7 @@ bruta em 2000`. As contagens de cliques das famílias batem com a tabela do §5n
 - [relato, conhecido, NÃO LIDO] Pior caso: H aleatório tem largura de árvore linear em n, então isso não muda o pior
   caso.
 
-## 5p. Usar a forma das ausentes: o andador de fronteira (2026-11-10)
+## 5q. Usar a forma das ausentes: o andador de fronteira (2026-11-10)
 
 Pedido do Guilherme ("usar forma das ausentes"). É o item 4 do §6. Um subagente (Opus) escreveu e rodou
 `experimentos/aresta-pascal-ausentes.js`; o arquiteto, em chat, rodou de novo os comandos citados e escreveu esta
@@ -949,7 +949,7 @@ seção.
 
 **Relação com o §5o.** O §5o foi escrito no mesmo dia, em outra sessão, e descasca folhas das ausentes (o caso de
 largura 1). Ele aponta a programação dinâmica por largura como o passo seguinte. Esta seção é esse passo: o andador
-F abaixo. As duas seções usam scripts diferentes e não foram comparadas linha a linha.
+F abaixo. A mesma outra sessão escreveu em seguida o §5p (mais abaixo no arquivo), que faz a mesma eliminação com outro script, `ausentes-arvore.js`. Os dois scripts não foram comparados linha a linha. O que só esta seção tem: o teto estados ≤ n·cliques, o misto R2 e a medição em Paley.
 
 **A ideia.** Uma clique de G é um grupo sem nenhuma aresta no grafo A das ausentes. Então C(G) se calcula andando
 por A.
@@ -1062,6 +1062,6 @@ o limite é largura 20, e acima disso conta como 21 e não calcula):
 3. ~~Ver se as arestas ruins também se encaixam em Pascal depois de uma volta de recursão (número de dois níveis).~~
    Feito no §5n.
 4. ~~Dar à recursão do §5n um modo de usar a forma das ausentes (árvore, ciclo), que é onde ela explode sem
-   precisar.~~ Feito no §5o (descascar) e no §5p (andador de fronteira).
-5. Versão do andador do §5p só para o clique máximo: guardar o maior tamanho por estado, em vez do polinômio, e
+   precisar.~~ Feito no §5o (descascar), no §5p (largura) e no §5q (andador de fronteira).
+5. Versão do andador do §5q só para o clique máximo: guardar o maior tamanho por estado, em vez do polinômio, e
    cortar estados que não podem ganhar.

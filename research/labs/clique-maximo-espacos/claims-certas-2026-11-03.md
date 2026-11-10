@@ -1556,11 +1556,61 @@ node experimentos/corrida-final.js "de 10 Grotzsch sem"`), com as rodadas altern
   lenta hoje do que na rodada da §38; o código do caminho velho é o mesmo. Então tempos de dias diferentes não se
   comparam direto; comparar só dentro da mesma rodada.
 
+## 44. Junção de peças com clique camuflado (acréscimo de 2026-11-10)
+
+Pedido do Guilherme: procurar um grafo que engane a busca local (§41) e o descascar juntos. A ideia: junção de t
+cópias de `plantado(m, p, s, rng(31))`, peça com clique de s vértices cujo grau foi baixado ao grau médio (camuflado),
+sem 20 arestas e rótulos rng(5), como na §39. Scripts: `experimentos/perfil-escada-junta.js` com `PECA=s SO_GULOSO=1
+GULOSO=busca` (só o guloso) e `experimentos/corrida-final.js` com `GULOSO=busca` e o argumento `P:t:m:p:s`.
+
+**Guloso contra o teto t·ω(peça)** (`PECA=s SO_GULOSO=1 GULOSO=busca node experimentos/perfil-escada-junta.js t m p`):
+
+| peça | t | n | t·ω(peça) | guloso novo | guloso velho |
+|---|---|---|---|---|---|
+| plantado(30,0.7,10) | 4 / 8 | 120 / 240 | 40 / 80 | 40 / 79 | 37 / 73 |
+| plantado(30,0.7,11) | 4 / 8 | 120 / 240 | 44 / 88 | 44 / 76 | 36 / 66 |
+| plantado(40,0.7,11) | 4 / 8 | 160 / 320 | 48 / 96 | 42 / 83 | 40 / 76 |
+| plantado(40,0.7,12) | 4 / 8 | 160 / 320 | 52 / 104 | 47 / 90 | 43 / 82 |
+| plantado(50,0.7,13) | 4 / 8 | 200 / 400 | 52 / 104 | 43 / 85 | 43 / 83 |
+| plantado(40,0.8,14) | 4 / 8 | 160 / 320 | 56 / 112 | 53 / 109 | 50 / 92 |
+| plantado(60,0.6,11) | 4 / 8 | 240 / 480 | 44 / 88 | 39 / 74 | 36 / 72 |
+
+**Corrida** (`GULOSO=busca`; limite 600000 ms, menos a última linha, com 3600000 ms):
+
+| grafo | n | vencedor | ω | ms até a prova | nós da busca comum |
+|---|---|---|---|---|---|
+| P:4:30:0.7:11 | 120 | busca comum | 44 | 47 | 294 |
+| P:4:40:0.7:11 | 160 | busca comum | 45 | 6495 | 564679 |
+| P:4:50:0.7:13 | 200 | busca comum | 50 | 1854 | 67013 |
+| P:4:60:0.6:11 | 240 | busca comum | 44 | 11310 | 547203 |
+| P:8:30:0.7:11 | 240 | busca comum | 87 | 106 | 2162 |
+| P:8:30:0.7:10 | 240 | busca comum | 79 | 4562 | 145959 |
+| P:10:30:0.7:10 | 300 | busca comum | 99 | 19735 | 339280 |
+| P:6:40:0.7:11 | 240 | busca comum | 69 | 425645 | 18094388 |
+| P:8:40:0.7:12 (10 min) | 320 | ninguém | — | > 600005 | — |
+| **P:8:40:0.7:12 (1 h)** | **320** | **busca comum** | **101** | **1886580** | **36743499** |
+
+[relato: as tabelas vêm das saídas `PERFIL |` e `FINAL |` dos dois scripts, chat de 2026-11-10; a razão e a diferença
+abaixo, de `node -e` no mesmo chat. Em toda linha da corrida a escada foi interrompida.]
+
+- **M112.** O clique camuflado engana a busca local: em P:8:40:0.7:12 o guloso novo acha 90 e ω = 101, erro de
+  11. Com o alvo tão baixo, a escada perde em todas as 10 corridas.
+- **M113.** A busca comum não é enganada pelo camuflado: ela vence as 10 e, nos cliques plantados maiores que o
+  normal da peça, prova em até 11310 ms. Fica lenta quando a peça tem muitos cliques quase do tamanho máximo
+  (s perto do ω natural, p = 0,7, m = 40).
+- **M114.** P:8:40:0.7:12 (n = 320) é o grafo mais caro medido neste lab que ainda termina: 1886580 ms, 3,79× a
+  junção 12 de Grötzsch da §42. Não é "lento para os dois" no sentido da M99: a busca comum termina em menos de 1 h.
+- [juizo] As duas fraquezas agora têm nome. A escada depende do alvo, e o camuflado derruba o alvo. A busca comum
+  depende de as cores fecharem, e a junção de sorteados (§39) derruba as cores. Um grafo que tenha as duas coisas
+  juntas, peças sorteadas com clique camuflado e muitas cópias, é o candidato natural para a teoria L4.
+
 ## Próximo passo
 
 - Nos sorteados densos, o custo está no descascar de nível 2 (milhares de escadas). Medir se um teto mais barato
   por aresta (degrau só até r pequeno) basta ali, já que a busca comum gasta só 6486 a 49219 nós.
-- Procurar grafo que engane a busca local (§41) e o descascar juntos: por exemplo, clique plantado escondido em junção.
+- Escada sem depender do alvo (M112): quando o descascar com m = k+1 não mata ninguém, subir m até ele matar e
+  usar isso para achar o clique maior, em vez de cair na busca comum inteira. Medir em P:8:40:0.7:12.
+- Subir P:t:40:0.7:12 para t = 9 e 10, e ver se a busca comum passa de 1 h (M114).
 - Quando o guloso erra por 1 (M101), subir o alvo: rodar o descascar com alvo k+1 antes do núcleo.
 - Baratear o teste "fecha K_{r+1}?" na montagem das peças (M86).
 - Entender por que a escada leva 446214 ms em t=12 e 1315 ms em t=14: qual teto fecha e qual não.

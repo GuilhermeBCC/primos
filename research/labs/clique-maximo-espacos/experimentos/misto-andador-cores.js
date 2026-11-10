@@ -107,7 +107,7 @@ function misto(g, tau) { const A = compl(g); let best = 0, limM = Infinity, banc
       if (KAPPA > 0) { const c1 = MX.custo; cores = gulosaCores(P, g); // pinta antes; o teste de largura gasta do banco
         banco += KAPPA * (MX.custo - c1);
         if (!ADIADO) { let passa = true;
-          if (MMD) { const lim = RHO >= 0 ? RHO * tmax : tmax; if (tam === 0 && MX.mmdRaiz !== undefined) passa = MX.mmdRaiz <= lim; // raiz: MMD+ já calculada no início, sem cobrar de novo
+          if (MMD) { const v12 = process.env.MMD_LIM === "tau"; /* MMD_LIM=tau: versão C12 do §5v (limite τ em todo nó, raiz recalculada) */ const lim = RHO >= 0 && !v12 ? RHO * tmax : tmax; if (tam === 0 && MX.mmdRaiz !== undefined && !v12) passa = MX.mmdRaiz <= lim; // raiz: MMD+ já calculada no início, sem cobrar de novo
             else if (banco >= m * m) { const c3 = MX.custo; passa = mmdMais(A, P) <= lim; banco -= MX.custo - c3; } else passa = false; if (!passa) MX.filtroMMD = (MX.filtroMMD || 0) + 1; }
           if (passa) { const c2 = MX.custo; const ok = largAte(A, P, tmax, banco); banco -= MX.custo - c2; if (ok) { corrida(tam, P); return; } } }
         else { // item 9 (§5v): só começa o que o banco já paga inteiro; MMD+ (cota inferior) filtra antes do teste caro

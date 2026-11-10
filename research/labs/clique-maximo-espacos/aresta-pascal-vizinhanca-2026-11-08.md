@@ -1314,8 +1314,11 @@ mas a largura gulosa passa (48). Por isso o teste da raiz roda e falha ali, e é
 **2. As variantes.** Todas com `COTA_DENTRO=0 TAUS=c40 ORD_A=mg CONTA_MF=1 KAPPA=1 BANCO0=1`:
 - C9: o §5u (banco começa em n² + n·τ²).
 - C11 (`ADIADO=1 MMD=1`): o banco começa em n²; um teste só começa se o saldo cobre o preço cheio; MMD+ filtra antes.
-- C12 (`RHO=0.5 MMD=1`): o crédito n·τ² da raiz só entra se MMD+(A) ≤ τ/2; MMD+ filtra cada nó com limite τ.
-- C15: como C12, mas o filtro de cada nó usa ρ·τ, e a MMD+ da raiz é custo fixo, fora do banco.
+- C12: o crédito n·τ² da raiz só entra se MMD+(A) ≤ τ/2; MMD+ filtra cada nó com limite τ; a MMD+ da raiz sai do
+  banco. Foi rodado com uma versão anterior do código. Hoje se reproduz com `RHO=0.5 MMD=1 MMD_LIM=tau RAIZ_COBRA=1`:
+  `familias "G(n, 0.5),juncao"` dá de novo 37069 e 54060.
+- C15 (`RHO=0.5 MMD=1`, o código atual): como C12, mas o filtro de cada nó usa ρ·τ, e a MMD+ da raiz é custo fixo,
+  fora do banco.
 
 Custo (razão M ÷ MCQ por `node -e` quando os dois terminam):
 
@@ -1334,10 +1337,15 @@ Custo (razão M ÷ MCQ por `node -e` quando os dois terminam):
 
 - **Nenhuma variante ganha em tudo.** C11 e C12 tiram o 9,18 de G(60; 0,5) e deixam os DIMACS e Paley entre 1,81 e
   2,16 vezes o MCQ. Mas perdem a união, que o C9 fecha.
-- **Por que a união perde.** Na união, a junção só aparece depois de um ramo, num pedaço de largura 2. Para trocar
-  ali, o banco precisa ter saldo naquele nó. O C9 tinha a sobra do n·τ² inicial. Nas variantes novas, o teste e a
-  MMD+ dos nós de cima gastam o pouco que há, e o nó da junção chega sem saldo. C15 vai um pouco mais longe
-  (t = 8 com 74655, t = 10 com 6135762) e ainda estoura em t = 14.
+- **Por que a união perde.** Na união, a junção só aparece um nível abaixo da raiz, em pedaços de largura 2. O C9
+  troca ali porque tinha a sobra do n·τ² inicial. [relato: revisor, cópia instrumentada `mac2.js` + `t4.js` no
+  scratchpad] Nas variantes novas, as causas são duas:
+  - C11 (adiado): o preço cheio exigido fica muito acima do saldo. No primeiro nó da junção, em t = 8, o saldo era
+    527 e o preço, 52022 [relato: revisor]. O banco nunca chega lá.
+  - C12 e C15: a raiz da união tem largura gulosa 42 > 40 e não ganha o crédito. Os nós da junção aparecem logo
+    abaixo da raiz com saldo suficiente para um teste de largura 2, mas cada irmão no mesmo nível gasta cerca de
+    3 mil. [relato: revisor] Em t = 14, o saldo cai 16143, 13134, 10305, 7254, 4472, 1566 e acaba por volta do sexto irmão.
+  - C15 vai um pouco mais longe (t = 8 com 74655, t = 10 com 6135762) e ainda estoura em t = 14.
 - **A lição** [juízo]: a regra que para de gastar à toa nos grafos sem forma é a mesma que deixa a união sem saldo.
   Com um banco só, global, as duas metas brigam. [hipótese] Um banco por ramo (cada filho recebe a sua parte), ou
   testar primeiro os nós menores, separaria as duas. Não foi testado.

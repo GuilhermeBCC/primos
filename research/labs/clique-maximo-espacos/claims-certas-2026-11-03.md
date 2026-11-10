@@ -1604,12 +1604,46 @@ abaixo, de `node -e` no mesmo chat. Em toda linha da corrida a escada foi interr
   depende de as cores fecharem, e a junção de sorteados (§39) derruba as cores. Um grafo que tenha as duas coisas
   juntas, peças sorteadas com clique camuflado e muitas cópias, é o candidato natural para a teoria L4.
 
+## 45. Escada que desce do teto (acréscimo de 2026-11-10)
+
+Pedido do Guilherme: a escada não depender do guloso (M112). Script: `experimentos/perfil-escada-junta.js` com
+`ESCADA=desce` (`ESCADA=desce [PECA=s] GULOSO=… node experimentos/perfil-escada-junta.js t m p`).
+
+**Como funciona.** Seja U o teto do topo e k o guloso. Para m = U, U−1, …, k+1: descascar de nível 1 com m; se
+sobram menos de m vivos, ou se a busca `temClique` (B&B com cores que para no primeiro K_m) não acha K_m nos vivos,
+então ω < m e desce; se acha, ω = m. Se chega a k+1 sem achar, ω = k.
+
+**Por que está certo.** Se K é um K_m, cada vértice v de K tem K − v, um K_{m−1}, na vizinhança. Então todo teto
+dá ≥ m − 1 ali, e o descascar com m não mata v. Logo todo K_m está nos vivos, e "não há K_m nos vivos" prova
+"não há K_m no grafo". Quando acha K_m no passo m, todos os passos acima já provaram ω < m + 1. O guloso só serve
+de piso; errar não muda o veredito, só quantos passos a escada dá.
+
+| grafo | n | guloso | teto U | passos | ω | descascar em m = ω | total, ms | antes |
+|---|---|---|---|---|---|---|---|---|
+| P:4:40:0.7:11 | 160 | 42 (novo) | 47 | 3 | 45 | 89 vivos, 19546 ms | 24497 | busca comum 6495 ms (§44) |
+| J:8:30:0.7 | 240 | 69 (velho) | 85 | 14 | 72 | 184 vivos, 263968 ms | 342545 | ninguém em 3600006 ms (§39) |
+| **P:8:40:0.7:12** | **320** | **90 (novo)** | **104** | **4** | **101** | 104 vivos, 42121 ms | **76757** | busca comum 1886580 ms (§44) |
+
+[relato: tabela das saídas `PERFIL |`, chat de 2026-11-10; razões e partes de `node -e` no mesmo chat. Nas três, a
+busca nos vivos achou K_ω com no máximo 199235 nós e 1664 ms. O ω bate com o da busca comum nos dois grafos em que
+ela terminou.]
+
+- **M115.** Em P:8:40:0.7:12 a escada que desce prova ω = 101 em 76757 ms, 24,6× mais rápido que a busca comum
+  (1886580 ms, §44), com o guloso errando por 11. É o primeiro grafo deste lab em que a escada vence com o guloso
+  errado.
+- **M116.** Em J:8:30:0.7 com o guloso velho (erro de 3), ela prova ω = 72 em 342545 ms, mais de 10,5× melhor que a
+  corrida da §39. Com o guloso novo (§41) eram 8831 ms; descer custa 38,8× mais quando o guloso erra.
+- **M117.** O passo caro é sempre o de m = ω: os vivos ficam muitos e quase ninguém morre. Ele é 77,1% do total em
+  J:8:30:0.7 e 54,9% em P:8:40:0.7:12. Os passos com m > ω matam todos e custam de 2567 a 16811 ms cada.
+- [juizo] Com isso a escada não tem mais o ponto fraco da M112: o guloso pode errar e ela ainda prova. O custo
+  passa a depender de U − ω (quantos passos) e do descascar em m = ω.
+
 ## Próximo passo
 
 - Nos sorteados densos, o custo está no descascar de nível 2 (milhares de escadas). Medir se um teto mais barato
   por aresta (degrau só até r pequeno) basta ali, já que a busca comum gasta só 6486 a 49219 nós.
-- Escada sem depender do alvo (M112): quando o descascar com m = k+1 não mata ninguém, subir m até ele matar e
-  usar isso para achar o clique maior, em vez de cair na busca comum inteira. Medir em P:8:40:0.7:12.
+- Pôr a escada que desce (§45) no worker de `corrida-final.js` e rodar a corrida nos 29 grafos e nas junções P.
+- Baratear o passo m = ω (M117): no primeiro passo com vivos, rodar `temClique` antes de terminar o descascar.
 - Subir P:t:40:0.7:12 para t = 9 e 10, e ver se a busca comum passa de 1 h (M114).
 - Quando o guloso erra por 1 (M101), subir o alvo: rodar o descascar com alvo k+1 antes do núcleo.
 - Baratear o teste "fecha K_{r+1}?" na montagem das peças (M86).

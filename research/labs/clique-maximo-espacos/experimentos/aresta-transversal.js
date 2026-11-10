@@ -5,10 +5,10 @@
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-11-10
 // atualizado_em: 2026-11-10
-// §5t de aresta-pascal-vizinhanca-2026-11-08.md. Item 1 da lista do Guilherme: a forma do "termo de buracos" do §5l.
+// §7 de forma-das-ausentes/forma-das-ausentes-2026-11-10.md. Item 1 da lista do Guilherme: a forma do "termo de buracos" do §5l.
 // Hipergrafo dos buracos H(G): os vértices são as não-arestas de G; para cada conjunto S que induz um ciclo de
 // comprimento >= 4 em G, uma hiperaresta = as não-arestas de G dentro de S. tau(H) = menor conjunto de não-arestas
-// que toca toda hiperaresta. Cota provada no §5t: mínimo de ruins >= tau(H). O C4 dá hiperaresta de 2 (as diagonais),
+// que toca toda hiperaresta. Cota provada no §7: mínimo de ruins >= tau(H). O C4 dá hiperaresta de 2 (as diagonais),
 // que é a aresta de Γ; então tau(H) >= M − α(Γ).
 // Uso: node aresta-transversal.js todos [nmax] | amostra "n:quantos:Mmax;..." | nomeados | aleat "n:p:sementes;..."
 const K = require('./aresta-passo-k4.js'), A = require('./aresta-minimo-medio.js');
@@ -54,7 +54,9 @@ if (modo === 'todos' || modo === 'amostra') {
     'K23': [5, [[0, 2], [0, 3], [0, 4], [1, 2], [1, 3], [1, 4]]],
     'roda W5 sem centro = C5; roda W6': [7, [...C(6), ...[0, 1, 2, 3, 4, 5].map(i => [6, i])]],
     'prisma C3xK2': [6, [[0, 1], [1, 2], [2, 0], [3, 4], [4, 5], [5, 3], [0, 3], [1, 4], [2, 5]]],
-    'Petersen': [10, [...C(5), [5, 7], [7, 9], [9, 6], [6, 8], [8, 5], ...[0, 1, 2, 3, 4].map(i => [i, i + 5])]],
+    // achado pela amostra n = 9 (contra [320,488,344,326,484,402,159,114,63]) tirando o vértice 0; dado como lista de adjacência
+    'critico 8': [8, [[244, 172, 163, 242, 201, 79, 57, 31]].flatMap(g => g.flatMap((m, i) => [...Array(8).keys()].filter(j => j > i && m >> j & 1).map(j => [i, j])))],
+    'Petersen':[10, [...C(5), [5, 7], [7, 9], [9, 6], [6, 8], [8, 5], ...[0, 1, 2, 3, 4].map(i => [i, i + 5])]],
   };
   const sel = process.argv[3] ? process.argv[3].split(',') : Object.keys(L);
   for (const nome of sel) { const [n, E] = L[nome], g = deMascaras(n, E), { M, H } = hiper(g), tv = tau(H), t0 = Date.now(), m = minimo(g, Number(process.env.LIMITE || 3e6));

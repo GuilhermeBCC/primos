@@ -346,3 +346,98 @@ Os dois têm os mesmos passeios fechados até k = 6 e ω diferente.
   CN(X)∩resto, polinômio de cliques, posto do corte) não são feitos de passeios: eles veem quem está junto de quem,
   e por isso separam os dois (8 cliques de tamanho 4 contra 0).
 - Nenhum claim fora do lab dá um corte ou uma ordem que baixe o expoente medido nos §4 e §5.
+
+## 7. O termo de buracos: um piso novo, e onde ele também falha (2026-11-10)
+
+**Pedido do Guilherme.** Continuar a lista. O item 1 era provar "mínimo = M − α(Γ), ou + 1". O §5l de
+[[research/labs/clique-maximo-espacos/aresta-pascal-vizinhanca-2026-11-08.md]] já tinha derrubado o "+ 1": dois C5
+com uma aresta comum dão diferença 2. Faltava a forma do "termo de buracos". Esta seção fica aqui, e não na nota da
+aresta, porque outra sessão está escrevendo lá (§5t).
+
+**O objeto.** O hipergrafo dos buracos, H(G):
+- os pontos de H(G) são as não-arestas de G;
+- cada conjunto S que induz um ciclo de 4 ou mais vértices em G gera uma hiperaresta: as não-arestas de G dentro
+  de S;
+- τ(H) é o menor conjunto de não-arestas que toca todas as hiperarestas.
+
+Um C4 dá uma hiperaresta de 2 pontos (as duas diagonais), que é uma aresta de Γ. Então τ(H) ≥ M − α(Γ). O piso
+novo nunca é pior que o antigo.
+
+**Proposição (provada).** Em qualquer ordem, as ruins tocam toda hiperaresta. Logo o mínimo de ruins é ≥ τ(H).
+
+*Prova.*
+1. Fixe uma ordem de K_n até G e um S que induz um buraco.
+2. Olhe só os pares dentro de S. Na hora de tirar e ⊂ S, a vizinhança comum de e no grafo restrito é CN_h(e) ∩ S.
+   Se CN_h(e) é clique, o pedaço dela também é. Então um par bom na ordem de G é bom na ordem restrita. É o mesmo
+   passo do (≥) do §5m.
+3. A ordem restrita vai de K_S até G[S], que é um ciclo de 4 ou mais vértices, e um ciclo assim não é cordal. Pelo
+   "só se" do §5l, ela tem pelo menos uma ruim.
+4. Essa ruim é ruim também na ordem de G (passo 2), e é uma não-aresta de G dentro de S. ∎
+
+**Teste da igualdade** (`experimentos/aresta-transversal.js`, que compara com `minRuins` de `aresta-passo-k4.js`):
+
+| comando | grafos | mínimo = τ(H) | mínimo = M − α(Γ) | τ > mínimo |
+|---|--:|--:|--:|--:|
+| `node experimentos/aresta-transversal.js todos 6` (n = 4, 5, 6, todos) | 64 + 1024 + 32768 | 64 + 1024 + 32768 | 64 + 1012 + 31664 | 0 |
+| `amostra "7:3000:18;…"`, n = 7, M ≤ 18 | 2999 | 2999 | 2786 | 0 |
+| mesma rodada, n = 8, M ≤ 16 | 2506 | 2506 | 2300 | 0 |
+| mesma rodada, n = 9, M ≤ 16 | 315 | **314** | 296 | 0 |
+
+`τ > mínimo` em 0 é a conferência da proposição.
+
+**Grafos nomeados** (`TEMPO_MS=60000 node experimentos/aresta-transversal.js nomeados`; quando a busca para no
+prazo, o intervalo usa τ como piso):
+
+| grafo | n | M | buracos | M − α(Γ) | τ(H) | mínimo |
+|---|--:|--:|--:|--:|--:|--:|
+| C5, C6, C7, C8 | 5–8 | 5, 9, 14, 20 | 1 | 0 | 1 | 1 |
+| dois C5 com aresta comum | 8 | 19 | 2 | 0 | 2 | 2 |
+| dois C5 com vértice comum | 9 | 26 | 2 | 0 | 2 | 2 (fecha pelo τ) |
+| dois C5 disjuntos | 10 | 35 | 2 | 0 | 2 | 2 (fecha pelo τ) |
+| C5 + C6 com vértice comum | 10 | 34 | 2 | 0 | 2 | **2 (fecha pelo τ; no §5l era "entre 0 e 2")** |
+| junção de 2 C5 | 10 | 10 | 27 | 5 | 6 | 6 |
+| K_{2,3} | 5 | 4 | 3 | 1 | 1 | 1 |
+| roda W6 | 7 | 9 | 1 | 0 | 1 | 1 |
+| prisma C3 × K2 | 6 | 6 | 3 | 3 | 3 | 3 |
+| Petersen | 10 | 30 | 22 | 0 | 6 | entre 6 e 7 |
+| **crítico 8** | 8 | 10 | 9 | 2 | **2** | **3** |
+
+Tudo o que o §5l deixou explicado por "buracos" fecha com τ: os ciclos, os dois C5 em três posições e a junção. O
+d_del caía no K_{2,3}; o τ não cai.
+
+**Onde o τ falha.** A amostra de n = 9 achou `[320,488,344,326,484,402,159,114,63]`, com τ 2 e mínimo 3. Tirando o
+vértice 0, sobra o "crítico 8": `[244,172,163,242,201,79,57,31]` (listas de adjacência em bits). Não-arestas:
+0-1 0-3 1-4 1-6 2-3 2-4 2-6 4-5 5-7 6-7. Ele tem 9 buracos e mínimo 3, e cada subgrafo com 7 vértices tem mínimo 1
+ou 2. É uma obstrução **crítica**: nenhum pedaço menor mostra a falta. Comando da análise:
+`node aresta-transversal.js nomeados "critico 8"` (`piso M-alfa 2 | tau(H) 2 | minimo 3`).
+
+**Leitura.**
+- [juizo] O τ dos buracos é o melhor piso do lab para o número da aresta: provado, ≥ M − α(Γ), e exato em todos
+  os grafos até 6 vértices e em todas as amostras de 7 e 8.
+- [hipotese] Por que falha no crítico 8: o τ olha só os buracos que **já estão** em G. Ao andar pela ordem, os
+  passos ruins criam buracos novos no grafo do meio. Um termo exato teria de ver esses buracos do caminho.
+- **A lei limpa não existe nesta forma.** "M − α(Γ)" cai no C5, "+ 1" cai em n = 8, e "τ dos buracos" cai em n = 8.
+  Em todos os casos medidos a diferença entre o mínimo e o τ ficou em no máximo 1 (`maior min - tau 1` na amostra
+  de n = 9).
+- Não muda o pior caso [juizo]. O τ é um problema de cobertura num hipergrafo. Ele é do mesmo tipo que α(Γ), e
+  contar buracos já custa 2^n aqui (o script varre todos os S).
+
+**Item 4 da lista: mais sementes no piso do §5d.** `aresta-passo-k4-piso.js` ganhou "n:p:k", que roda as sementes
+1..k. A semente 1 repete o número antigo (`G(200,0.5) … 6939 | 0.684`). Comando:
+`node --max-old-space-size=8000 experimentos/aresta-passo-k4-piso.js medir "100:0.5:10;200:0.5:10;200:0.9:10"`,
+resumido com `node -e`:
+
+| grafo | sementes | piso de uma aresta /M: média (mín–máx) | piso k4 /M: média (mín–máx) |
+|---|--:|--|--|
+| G(100; 0,5) | 10 | 0.631 (0.619–0.638) | 0.261 (0.237–0.275) |
+| G(200; 0,5) | 10 | 0.689 (0.684–0.693) | 0.379 (0.369–0.385) |
+| G(200; 0,9) | 10 | 0.902 (0.898–0.905) | 0.805 (0.795–0.81) |
+
+Os números de uma semente do §5d se confirmam. Em G(200; 0,5), a semente 1 foi a mais baixa das 10.
+
+**O resto da lista.**
+- Item 2 (só ω): já feito no §5r, no §5s, no §5t da nota da aresta e na cadeia do §3 daqui.
+- Item 3 (prova da escada do K4): não atacado nesta rodada. Continua como hipótese em
+  [[research/labs/clique-maximo-espacos/quatro-cliques-2026-11-03.md]].
+- Item 5 (blocos de 2 ou 3 bits): descartado. Entrou em "Técnicas descartadas" do `lab.md`, com o §5 daqui e o §3b
+  de `eth-tensores` como evidência.

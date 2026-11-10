@@ -12,7 +12,7 @@
 // em passo ruim). Logo |B| ≥ M − α₁(Γ) ≥ M − 2α(Γ), e passos ruins ≥ |B| / 6.
 // Para uma aresta por vez, I é independente: ruins ≥ M − α(Γ).
 // α(Γ) ≤ κ (cobertura gulosa de Γ por cliques) e α(Γ) ≤ M − ν (ν = emparelhamento guloso).
-// Uso: node aresta-passo-k4-piso.js conferir | medir "n:p;..." [arquivos DIMACS ...]
+// Uso: node aresta-passo-k4-piso.js conferir | medir "n:p[:sementes];..." [arquivos DIMACS ...]
 const fs = require('fs'), path = require('path');
 function rng(sem) { let s = sem >>> 0 || 1; return () => ((s = (s ^ (s << 13)) >>> 0, s = (s ^ (s >>> 17)) >>> 0, s = (s ^ (s << 5)) >>> 0) / 4294967296); }
 const B1 = 1n, Z = 0n, M32 = 0xffffffffn, bit = i => B1 << BigInt(i);
@@ -48,7 +48,8 @@ if (modo === 'conferir') {   // pisos ≤ mínimos exatos de aresta-passo-k4.js 
   console.log('conferencia: piso aresta <= minimo exato em', okA, 'de', tot, '| piso k4 <= minimo exato em', okK, 'de', tot);
 } else if (modo === 'medir') {
   const casos = [];
-  for (const s of (process.argv[3] || '').split(';').filter(Boolean)) { const [n, p] = s.split(':').map(Number); casos.push([`G(${n},${p})`, n, aleat(n, p, n * 31 + 1)]); }
+  // "n:p" usa a semente 1 (a de 2026-11-08); "n:p:k" roda as sementes 1..k (acréscimo de 2026-11-10, item 4 da lista: mais sementes)
+  for (const s of (process.argv[3] || '').split(';').filter(Boolean)) { const [n, p, k = 1] = s.split(':').map(Number); for (let q = 1; q <= k; q++) casos.push([`G(${n},${p})${k > 1 ? ' s' + q : ''}`, n, aleat(n, p, n * 31 + q)]); }
   for (const arq of process.argv.slice(4)) { const { n, g } = lerDimacs(arq); casos.push([path.basename(arq), n, g]); }
   console.log('grafo | n | M | grau medio em conflito | kappa | nu | alfa<= | piso ruins (aresta) | /M | piso arestas em passo ruim (k4) | /M | piso passos ruins (k4) | ms');
   for (const [nome, n, g] of casos) { const t0 = Date.now(), c = cotas(conflito(n, g).adj);

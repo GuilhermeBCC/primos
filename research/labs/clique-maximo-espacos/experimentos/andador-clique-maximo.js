@@ -77,21 +77,22 @@ const compl = g => g.map((m, i) => cheio(g.length) & ~m & ~BIT[i]);
 const naoArestas = g => { const r = []; for (let i = 0; i < g.length; i++) for (let j = i + 1; j < g.length; j++) if (!(g[i] & BIT[j])) r.push([i, j]); return r; };
 function induz(h, S) { const vs = bits(S), idx = new Map(vs.map((v, i) => [v, i]));
   return vs.map(v => { let m = Z; for (const w of bits(h[v] & S)) m |= BIT[idx.get(w)]; return m; }); }
+const CONTA_MF = process.env.CONTA_MF === "1"; // item 8 do §6 (§5u): conta a ordem de eliminação no custo (padrão desligado, para o §5r reproduzir)
 // min-fill: cópia da de aresta-pascal-ausentes.js (com confere() para o prazo valer também aqui)
 function minFill(g) { const k = g.length, h = g.slice(), ordem = []; let vivo = cheio(k), larg = 0;
   while (vivo) { let v = -1, bf = Infinity, bd = Infinity;
-    for (const w of bits(vivo)) { confere(); const S = h[w] & vivo; let f = 0; for (const a of bits(S)) f += pc(S & ~h[a] & ~BIT[a]); f /= 2; const d = pc(S);
+    for (const w of bits(vivo)) { const S = h[w] & vivo; let f = 0; const bS = bits(S); if (CONTA_MF) ST.custo += 1 + bS.length; confere(); for (const a of bS) f += pc(S & ~h[a] & ~BIT[a]); f /= 2; const d = pc(S);
       if (f < bf || (f === bf && d < bd)) { bf = f; bd = d; v = w; } }
     ordem.push(v); const S = bits(h[v] & vivo); if (S.length > larg) larg = S.length;
-    for (let i = 0; i < S.length; i++) for (let j = i + 1; j < S.length; j++) if (!(h[S[i]] & BIT[S[j]])) { h[S[i]] |= BIT[S[j]]; h[S[j]] |= BIT[S[i]]; }
+    if (CONTA_MF) ST.custo += S.length * S.length; for (let i = 0; i < S.length; i++) for (let j = i + 1; j < S.length; j++) if (!(h[S[i]] & BIT[S[j]])) { h[S[i]] |= BIT[S[j]]; h[S[j]] |= BIT[S[i]]; }
     vivo &= ~BIT[v]; }
   return { H: h, ordem, larg }; }
 // menor grau no grafo preenchido
 function minGrau(g) { const k = g.length, h = g.slice(), ordem = []; let vivo = cheio(k), larg = 0;
   while (vivo) { let v = -1, bd = Infinity;
-    for (const w of bits(vivo)) { const d = pc(h[w] & vivo); if (d < bd) { bd = d; v = w; } }
+    for (const w of bits(vivo)) { if (CONTA_MF) { ST.custo++; confere(); } const d = pc(h[w] & vivo); if (d < bd) { bd = d; v = w; } }
     ordem.push(v); const S = bits(h[v] & vivo); if (S.length > larg) larg = S.length;
-    for (let i = 0; i < S.length; i++) for (let j = i + 1; j < S.length; j++) if (!(h[S[i]] & BIT[S[j]])) { h[S[i]] |= BIT[S[j]]; h[S[j]] |= BIT[S[i]]; }
+    if (CONTA_MF) ST.custo += S.length * S.length; for (let i = 0; i < S.length; i++) for (let j = i + 1; j < S.length; j++) if (!(h[S[i]] & BIT[S[j]])) { h[S[i]] |= BIT[S[j]]; h[S[j]] |= BIT[S[i]]; }
     vivo &= ~BIT[v]; }
   return { H: h, ordem, larg }; }
 // ---------- contadores, prazo ----------

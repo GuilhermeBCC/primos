@@ -49,6 +49,10 @@ function gulosaCores(P, g) { const ordem = [], cor = []; let U = P, c = 0;
 //  max(256, |P|²). O trabalho dos ensaios perdidos fica no custo. Cada lado que falha gastou ≤ b + (um passo), então
 //  o nó custa no máximo ≈ 8·min(custo do andador, custo do MCQ puro) [conta: o lado vencedor termina com b_final < 2·min; cada lado gastou ≤ b_final + b_final/2 + … ≤ 2·b_final; dois lados → ≤ 4·b_final < 8·min; por
 //  rodada]; o "custo do MCQ puro" aqui já usa o recorde melhorado pelos ensaios anteriores, que só pode ajudar.
+// Item 8 do §6 (§5u), cada um por variável de ambiente (padrão = §5t): ORDEM=MA (MCQ puro tenta primeiro; padrão AM),
+//  FRAC_A (o andador recebe b·FRAC_A; padrão 1), PMIN (só corre se |P| ≥ PMIN; padrão 2), ORD_A=mg (ordem de eliminação
+//  do andador na corrida; padrão mf), e CONTA_MF=1 em andador-clique-maximo.js (a ordem de eliminação entra no custo).
+const ORDEM = process.env.ORDEM === 'MA' ? 'MA' : 'AM', FRAC_A = Number(process.env.FRAC_A || 1), PMIN = Number(process.env.PMIN || 2), ORD_A = process.env.ORD_A === 'mg' ? 'mg' : 'mf';
 const ORC_M = new Error('ORC_M');
 function misto(g, tau) { const A = compl(g); let best = 0, limM = Infinity;
   const corre = typeof tau === 'string' && tau[0] === 'c', tmax = corre ? Number(tau.slice(1)) : 0;
@@ -58,17 +62,18 @@ function misto(g, tau) { const A = compl(g); let best = 0, limM = Infinity;
     for (let i = ordem.length - 1; i >= 0; i--) { if (tam + cor[i] <= best) return; const v = ordem[i]; MX.custo += pc(P); puro(tam + 1, P & g[v]); P &= ~BIT[v]; MX.custo++; } };
   const corrida = (tam, P) => { MX.trocas++; const m = pc(P); let b = process.env.ORC0 ? Number(process.env.ORC0) : Math.max(256, m * m); // ORC0: orçamento inicial forçado (conferência do caminho que estoura)
     let semA = false; // RangeError (tabela > limite do Map) é determinístico: o andador sai da corrida e o MCQ corre sozinho
-    for (;;) { const st = W.getST();
-      if (!semA) { W.setLimCusto(st.custo + b);
-      try { const r = andar(induz(A, P), { dom: 1, cota: 0, comp: 0, ord: 'mf' }); W.setLimCusto(Infinity); if (tam + r > best) best = tam + r; MX.venceA++; return; }
-      catch (e) { W.setLimCusto(Infinity); if (e instanceof RangeError) semA = true; else if (e.message !== 'ORC') throw e; } }
-      limM = semA ? Infinity : MX.custo + b;
-      try { puro(tam, P); limM = Infinity; MX.venceM++; return; } catch (e) { limM = Infinity; if (e !== ORC_M) throw e; }
+    const tentaA = () => { if (semA) return false; const st = W.getST(); W.setLimCusto(st.custo + Math.max(1, Math.floor(b * FRAC_A)));
+      try { const r = andar(induz(A, P), { dom: 1, cota: 0, comp: 0, ord: ORD_A }); W.setLimCusto(Infinity); if (tam + r > best) best = tam + r; MX.venceA++; return true; }
+      catch (e) { W.setLimCusto(Infinity); if (e instanceof RangeError) semA = true; else if (e.message !== 'ORC') throw e; return false; } };
+    const tentaM = () => { limM = semA ? Infinity : MX.custo + b;
+      try { puro(tam, P); limM = Infinity; MX.venceM++; return true; } catch (e) { limM = Infinity; if (e !== ORC_M) throw e; return false; } };
+    for (;;) {
+      if (ORDEM === 'MA') { if (tentaM() || tentaA()) return; } else { if (tentaA() || tentaM()) return; }
       b *= 2; MX.rodadas++; } };
   const expande = (tam, P) => { MX.nos++; confere();
     if (!P) { if (tam > best) best = tam; return; }
     const m = pc(P);
-    if (corre) { if (m >= 2 && largAte(A, P, tmax)) { corrida(tam, P); return; } }
+    if (corre) { if (m >= Math.max(2, PMIN) && largAte(A, P, tmax)) { corrida(tam, P); return; } }
     else { const t = tau === 'log' ? Math.floor(Math.log2(m)) : tau; // 'log': τ(P) = ⌊log2 |P|⌋ (andador ≈ |P|·2^τ ≤ |P|²)
     if (m >= t + 2 && largAte(A, P, t)) { MX.trocas++;
       const r = andar(induz(A, P), { dom: 1, cota: COTA_DENTRO, comp: 0, ord: 'mf', piso: best - tam });
@@ -127,9 +132,9 @@ if (modo === 'conferir') {
     for (const lin of (process.argv[3] || '').split(';').filter(Boolean)) { const [n, p, Q] = lin.split(':').map(Number);
       const S = cols.map(() => ({ s: 0, m: 0, ok: 0, e: 0, tr: 0 }));
       for (let q = 1; q <= Q; q++) { const g = aleat(n, p, n * 100003 + Math.round(p * 1000) * 101 + q); let ref = null;
-        cols.forEach(([, , run], i) => { const r = run(g), o = S[i]; if (r.est) { o.e++; return; } o.ok++; o.s += r.custo; o.m = Math.max(o.m, r.custo); o.tr += r.trocas || 0;
+        cols.forEach(([, , run], i) => { const r = run(g), o = S[i]; if (r.est) { o.e++; return; } o.ok++; o.s += r.custo; o.m = Math.max(o.m, r.custo); o.ms = (o.ms || 0) + r.ms; o.tr += r.trocas || 0;
           if (ref === null) ref = r.w; else if (r.w !== ref) { console.log('ERRO discordam', n, p, q, i, r.w, ref); process.exit(1); } }); }
-      const c = o => o.ok ? `${(o.s / o.ok).toFixed(0)} / ${o.m}${o.e ? ` (${o.e})` : ''}` : `- (${o.e})`;
+      const c = o => o.ok ? `${(o.s / o.ok).toFixed(0)} / ${o.m} [${o.ms} ms]${o.e ? ` (${o.e})` : ''}` : `- (${o.e})`;
       console.log(`${n} | ${p} | ${Q} | ${S.map(c).join(' | ')} | ${S.slice(1).map(o => o.ok ? (o.tr / o.ok).toFixed(1) : '-').join(', ')}`); }
   }
 } else console.log('uso: conferir | familias [nomes] [arquivos DIMACS] | amostra "n:p:Q;..."');

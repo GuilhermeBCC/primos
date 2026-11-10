@@ -885,6 +885,8 @@ a raiz dupla do cúbico no extremo de Razborov (§6k).
 - Também vale y_R > x1. Isso equivale a 2t < m·x·n. Pela C4, 2t ≤ m²/(2n), e m²/(2n) < m·x·n ⟺ a < 2x, que vale
   porque a = 2x − 3x². Então a janela fica reduzida a (★) e nada mais. Em palavras: cada K4 tem que ser "pago" com triângulos acima do
   mínimo de Razborov.
+- *Nota posterior (2026-11-09): a (★) é **falsa** sob C4 — contraexemplo K_{19,19,3,1}, ver "A (★) é falsa" no fim desta
+  seção. O parágrafo abaixo fica como registro.*
 - (★) **parece assintoticamente apertada.** O teste é o tripartido completo (p, p, r) com uma aresta a mais dentro de
   uma parte de tamanho p.
   - Ali o complemento é desconexo, e P = (1 + px + x²)(1 + px)(1 + rx), sempre real [conta à mão]. P(−1/p) = 0, mas
@@ -918,9 +920,28 @@ P(y) ≤ 0 é 5,2·10⁻⁴ em n = 10, no grafo (n, m, t, q) = (10, 28, 15, 2) (
 - C4 está provada no caso 4m ≤ n². Isso é elementar. Cobre 899429 de 905942 grafos em n = 10, mas só 78 de 106 em
   n = 8. A janela é cerca de 15% da faixa possível de a.
 - C4 é vazia acima de 8n²/27 (Goodman e Razborov).
-- Fica **aberto um lema só**: na janela n²/4 < m ≤ 8n²/27, C4 ⇒ (★). Ele pede um resultado de estabilidade, do tipo
-  "perto do extremo de Razborov, cada K4 custa triângulos". Não foi provado.
+- Ficava **aberto um lema só**: na janela n²/4 < m ≤ 8n²/27, C4 ⇒ (★). **Ele é falso** (abaixo). A primeira rota não
+  fecharia a janela; a C4 foi provada pela outra rota (§6n).
 - Tudo é rascunho, sem parecer do revisor-critico.
+
+**A (★) é falsa sob C4** (2026-11-09, pedido do Guilherme "atacar a (★)"). Fonte:
+`node experimentos/omega4-estrela-multipartido.js 150`, aritmética exata em BigInt.
+- **Contraexemplo.** O 4-partido completo K_{19,19,3,1} tem n = 42, m = 516, t = 1558, q = 1083 e ω = 4.
+  - C4 vale: m² = 266256 ≥ 4nt = 261744, e t² = 2427364 ≥ 4mq = 2235312.
+  - Está na janela: n²/4 = 441 < 516 ≤ 8n²/27 ≈ 522,7.
+  - A (★) falha: x·n = (42 + √216)/3 ≈ 18,90 e T₋ ≈ 1500,85, então x·n·(t − T₋) ≈ 1080,1 < q = 1083.
+  - As contas à mão acima batem com o script; o script decide o sinal sem arredondar (81E = α + β√D, por quadrados).
+- **Quantos.** Entre os 4-partidos completos com n ≤ 150, 24785 cumprem C4 na janela, e 680 violam a (★). O menor n
+  com violação é 42. Isso explica o zero em n ≤ 10: os contraexemplos começam bem acima.
+- **Por que falha** (prova curta). Num grafo com ω = 4 e C4, P só tem raízes reais (§6n): P = Π(1 + z_i x).
+  - Pelo Lema A, dois z_i são menores que 2t/m, e 2t/m ≤ m/(2n) = (a/2)·n, por C4. Como a/2 ≤ 4/27 < 4/9 ≤ x na janela,
+    esses dois ficam abaixo de x·n.
+  - Então P(y_R) = Π(1 − z_i/(x·n)) tem o sinal de (1 − z_A/(xn))(1 − z_B/(xn)), onde z_A ≥ z_B são os dois maiores.
+  - Logo **(★) ⟺ z_B ≤ x·n ≤ z_A**: a (★) pede que x·n fique entre os dois maiores z.
+  - No K_{19,19,3,1}, os z são as partes: 19, 19, 3, 1. Os dois maiores são iguais e ambos passam de x·n ≈ 18,90.
+    P tem raiz dupla em −1/19, e y_R = −1/(xn) cai do lado de fora dela, onde P > 0.
+- **O que isto muda.** A frase "cada K4 custa triângulos acima de Razborov" é falsa na forma da (★). A C4 continua
+  provada pelo §6n, que não usa a (★). A primeira rota (§6m) não teria como fechar a janela.
 
 ### 6n. A Conjectura C4 provada pela raiz de menor módulo (sem a (★))
 
@@ -996,7 +1017,7 @@ exato: 1 grafo em n = 8 e 2 em n = 10.
 
 **O que isto muda no §6m.**
 - Os Lemas B e C e a redução à (★) deixam de ser necessários para a C4. Ficam como registro da primeira rota.
-- A (★) continua uma pergunta própria, **aberta**: "sob C4, cada K4 custa triângulos acima de Razborov".
+- A (★) era uma pergunta própria. **Foi refutada** (fim do §6m): K_{19,19,3,1} cumpre C4, está na janela e viola a (★).
 
 **Próximo passo natural** (nota posterior, 2026-11-09: feito no §6o). O mesmo molde sugere que, para todo ω = k,
 c_j² ≥ 4c_{j−1}c_{j+1} para 2 ≤ j ≤ k − 1 ⇒ só raízes reais. Seria o Kurtz sem a condição j = 1, que GS substituiria.
@@ -1212,7 +1233,7 @@ Estado: **rascunho**, com parecer de mérito RC-T-284 (sobreviveu à refutação
    provada aqui e JÁ CONHECIDA (Zhang 2012; Beaton–Brown–Cameron 2019; Ng 2022, que resolvem caminhos e ciclos por
    inteiro). Aberto: o resto das duas portas e os fatores maiores. Lemas do §6f e do §6g: casos do princípio de
    comates de Zhang 2012.
-4. **Desigualdade (n, m, t) para raízes reais em ω = 3** (§6d). RESPONDIDA no §6k (a metade t ≥ T₋ é o teorema de Fisher 1989): exata 27t ≤ 9mn − 2n³ + 2(n² − 3m)^{3/2}; suficiente m² ≥ 4nt. Aberto: uma prova do critério exato sem Razborov (o Corolário 2 já tem uma, no §6n). ω = 4 no §6l: regra geral (Proposição G) provada; Conjectura C4 (m² ≥ 4nt e t² ≥ 4mq ⇒ raízes reais) aberta, zero exceções até n = 10. §6m: C4 provada para 4m ≤ n² (elementar) e vazia acima de 8n²/27; aberta na janela, reduzida à desigualdade (★) q ≤ x·n·(t − T₋) sob C4. §6n: C4 PROVADA inteira, pela raiz de menor módulo (Corolário 3.4 de Csikvári, lido pelo corpo; OP-973 resolvida), e o Corolário 2 do §6k sem Razborov; a (★) fica como pergunta própria, aberta. §6o: o análogo para todo ω está provado (Teorema Ck); em ω = 5 há 116 grafos aleatórios de teste; para todo k ≥ 3 a hipótese tem grafo 2-conexo (Proposições V, V′ e V″: blocos em anel; em ω = 5, n = 1260). Aberto [pergunta]: grafo 3-conexo que cumpra Ck com ω ≥ 5.
+4. **Desigualdade (n, m, t) para raízes reais em ω = 3** (§6d). RESPONDIDA no §6k (a metade t ≥ T₋ é o teorema de Fisher 1989): exata 27t ≤ 9mn − 2n³ + 2(n² − 3m)^{3/2}; suficiente m² ≥ 4nt. Aberto: uma prova do critério exato sem Razborov (o Corolário 2 já tem uma, no §6n). ω = 4 no §6l: regra geral (Proposição G) provada; Conjectura C4 (m² ≥ 4nt e t² ≥ 4mq ⇒ raízes reais) aberta, zero exceções até n = 10. §6m: C4 provada para 4m ≤ n² (elementar) e vazia acima de 8n²/27; aberta na janela, reduzida à desigualdade (★) q ≤ x·n·(t − T₋) sob C4. §6n: C4 PROVADA inteira, pela raiz de menor módulo (Corolário 3.4 de Csikvári, lido pelo corpo; OP-973 resolvida), e o Corolário 2 do §6k sem Razborov; a (★) foi refutada (K_{19,19,3,1}, fim do §6m). §6o: o análogo para todo ω está provado (Teorema Ck); em ω = 5 há 116 grafos aleatórios de teste; para todo k ≥ 3 a hipótese tem grafo 2-conexo (Proposições V, V′ e V″: blocos em anel; em ω = 5, n = 1260). Aberto [pergunta]: grafo 3-conexo que cumpra Ck com ω ≥ 5.
 5. **I9 também quebra?** (§5) A pergunta aberta é onde cada degrau da escada I8 → I9 → … perde informação.
 6. **Precedência de I8/I9** (`OP-971`).
 
@@ -1253,5 +1274,6 @@ node experimentos/omega-geral-uniao-cliques.js 3 2 0 forca
 node experimentos/omega-geral-uniao-cliques.js 3 12 0 construcao anel
 node experimentos/omega-geral-uniao-cliques.js 5 5 20 anel
 node experimentos/omega-geral-uniao-cliques.js 6 6 20 anel
+node experimentos/omega4-estrela-multipartido.js 150
 node experimentos/i9-pares.js <arquivo de candidatos>
 ```

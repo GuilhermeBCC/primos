@@ -36,3 +36,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | 18 | 2026-11-09 | arquiteto | pedido do Guilherme em chat: generalizar para todo ω | extensao | Andamento: rodada 'generalizar para todo ω' (§6o do consolidado) | 9ee071ab6d7a |
 | 19 | 2026-11-09 | arquiteto | parecer do subagente revisor em chat | correcao | Andamento da rodada 'generalizar para todo ω': números refeitos com gerador corrigido (achado do subagente revisor) | 5b1fec06ed0b |
 | 20 | 2026-11-09 | arquiteto | pedido do Guilherme em chat: ler o artigo de GS | extensao | Andamento: leitura de Csikvári 2013 retira a condição de GS; OP-973 encerrada | bd839bb164ac |
+| 21 | 2026-11-09 | arquiteto | pedido do Guilherme em chat: ler Fisher 1989 | extensao | Andamento: rodada 'ler Fisher 1989' (precedência da borda T₋ do §6k) | 4e8794d043de |

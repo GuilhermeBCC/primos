@@ -672,8 +672,18 @@ comando varre todas as classes com ω = 3 até n = 10 e confere o discriminante 
   [LIDO — resumo de busca].
 - Razborov (2008) dá a menor densidade de triângulos para cada densidade de arestas. Para ρ ∈ [1/2, 2/3], o grafo
   extremo é o tripartido completo com duas partes iguais e uma menor [LIDO — resumo de busca; usado como caixa-preta].
-- A ligação "raiz menor do discriminante = cota de Razborov" não apareceu em 4 consultas WebSearch (modo standard) em
-  2026-11-09. Isso é resultado de busca, não afirmação de ausência. As consultas foram:
+- **A metade de baixo é de Fisher (1989)** (nota posterior, 2026-11-09).
+  - Fisher, "Lower bounds on the number of triangles in a graph", J. Graph Theory 13(4), 1989, prova
+    t ≥ (9mn − 2n³ − 2(n² − 3m)^{3/2})/27 para n²/4 ≤ m ≤ n²/3. **Isso é exatamente t ≥ T₋**, e vale para grafo finito.
+  - Fonte: resumo do próprio Fisher, "The minimum number of triangles in a graph", CMS Winter Meeting 1998,
+    www2.cms.math.ca/Events/winter98/w98-abs/node56.html [LIDO — resumo do autor; o corpo de 1989 é pago e não foi lido].
+  - Segundo Csikvári (Observação 3.3), a prova de Fisher usa o polinômio de independência e tinha uma lacuna (|ρ| > β),
+    fechada por Goldwurm–Santini [LIDO — texto completo de Csikvári].
+  - O que fica do §6k como contribuição [juízo]: a leitura da cota de Fisher como a raiz menor do discriminante, a
+    equivalência "raízes reais ⟺ t ≤ T₊" e o Corolário 2. Se Fisher já faz essa leitura, só o corpo do artigo dele dirá
+    [hipótese].
+- Antes disso, a ligação "raiz menor do discriminante = cota de Razborov" não tinha aparecido em 4 consultas WebSearch
+  (modo standard) em 2026-11-09. As consultas foram:
   - (1) clique polynomials real roots K4-free chordal;
   - (2) Kurtz sufficient condition real roots;
   - (3) "clique polynomial" discriminant triangle density Razborov K4-free cubic;
@@ -690,7 +700,7 @@ reais. Logo: **só raízes reais ⟺ T₋ ≤ t ≤ T₊.** Conferência das ide
 linha [relato: parecer em chat, 2026-11-09; não é o revisor-critico formal]. Exemplo: com n = 1, a quadrática dá
 (18m − 4)² + 108m²(1 − 4m) = 16 − 144m + 432m² − 432m³ = 16(1 − 3m)³.
 
-**Teorema 1 (provado a partir do enunciado de Razborov 2008 como lembrado e resumido em busca; o enunciado exato não foi lido do artigo).** Se ω(G) = 3, então t ≥ T₋ sempre. Logo:
+**Teorema 1 (provado; a metade t ≥ T₋ é o teorema de Fisher 1989, que vale direto para grafo finito; a prova abaixo, por Razborov, é uma segunda rota, com Razborov lembrado e não lido).** Se ω(G) = 3, então t ≥ T₋ sempre. Logo:
 
 > **P só tem raízes reais ⟺ 27t ≤ 9mn − 2n³ + 2(n² − 3m)^{3/2}.**
 
@@ -737,7 +747,7 @@ segunda prova, sem Razborov, pelo Fato GS do §6n.)
 
 **Resposta à hipótese do §6d.** A desigualdade (n, m, t) existe e é exata: 27t ≤ 9mn − 2n³ + 2(n² − 3m)^{3/2}. A
 forma simples m² ≥ 4nt é suficiente e cobre 93,3% dos reais em n = 10. A parte que não sai do discriminante sozinho é
-que t nunca fica abaixo de T₋, e é ali que entra Razborov. Estado: **rascunho**, sem parecer do revisor-critico.
+que t nunca fica abaixo de T₋, e isso é o teorema de Fisher (1989), ou Razborov pela rota da prova. Estado: **rascunho**, sem parecer do revisor-critico.
 
 ### 6l. Raízes reais em ω = 4: a regra geral, e o que não passa de ω = 3
 
@@ -935,12 +945,10 @@ independence polynomial", Combin. Probab. Comput. 22(1):1–8, 2013, versão abe
 *Consequência usada.* Aplique a Ḡ: β = β(Ḡ) é real, positivo e de módulo mínimo entre as raízes. Logo **P_G(−β) = 0, e y\* = −β é uma raiz real negativa de
 menor módulo entre todas as de P_G.**
 
-**Pista de precedência para o §6k** [LIDO — Observação 3.3 de Csikvári].
-- Fisher (J. Graph Theory 13, 1989) usou o polinômio de independência para dar a cota inferior justa de triângulos
-  quando n²/4 ≤ m ≤ n²/3.
-- A prova dele tinha uma lacuna, que Goldwurm–Santini fecharam.
-- Essa é a faixa da borda T₋ do Teorema 1 do §6k. É provável que a metade "t ≥ T₋" seja o teorema de Fisher, e que a
-  prova dele seja próxima da nossa leitura pelo discriminante [hipótese; o artigo de Fisher não foi lido].
+**Precedência para o §6k** [LIDO — Observação 3.3 de Csikvári]. Fisher (J. Graph Theory 13, 1989) usou o polinômio de
+independência para dar a cota inferior justa de triângulos quando n²/4 ≤ m ≤ n²/3. A prova dele tinha uma lacuna, que
+Goldwurm–Santini fecharam. O resumo do próprio Fisher confirma que a cota é t ≥ T₋ (ver §6k, Precedência). Se a prova
+dele passa pelo discriminante, só o corpo do artigo dirá [hipótese; corpo não lido].
 
 **Notação.** Escreva P = Π(1 + z_i x), com z_i = −1/y_i (complexos). Então Σ z_i = n, e λ = max|z_i| = 1/|y\*| é real e
 positivo (por GS).
@@ -1080,7 +1088,7 @@ Estado: **rascunho**, sem parecer do revisor-critico.
    provada aqui e JÁ CONHECIDA (Zhang 2012; Beaton–Brown–Cameron 2019; Ng 2022, que resolvem caminhos e ciclos por
    inteiro). Aberto: o resto das duas portas e os fatores maiores. Lemas do §6f e do §6g: casos do princípio de
    comates de Zhang 2012.
-4. **Desigualdade (n, m, t) para raízes reais em ω = 3** (§6d). RESPONDIDA no §6k, com Razborov como caixa-preta: exata 27t ≤ 9mn − 2n³ + 2(n² − 3m)^{3/2}; suficiente m² ≥ 4nt. Aberto: uma prova do critério exato sem Razborov (o Corolário 2 já tem uma, no §6n). ω = 4 no §6l: regra geral (Proposição G) provada; Conjectura C4 (m² ≥ 4nt e t² ≥ 4mq ⇒ raízes reais) aberta, zero exceções até n = 10. §6m: C4 provada para 4m ≤ n² (elementar) e vazia acima de 8n²/27; aberta na janela, reduzida à desigualdade (★) q ≤ x·n·(t − T₋) sob C4. §6n: C4 PROVADA inteira, pela raiz de menor módulo (Corolário 3.4 de Csikvári, lido pelo corpo; OP-973 resolvida), e o Corolário 2 do §6k sem Razborov; a (★) fica como pergunta própria, aberta. §6o: o análogo para todo ω está provado (Teorema Ck); em ω = 5 há 116 grafos aleatórios de teste; em ω ≥ 6, só o teste abstrato.
+4. **Desigualdade (n, m, t) para raízes reais em ω = 3** (§6d). RESPONDIDA no §6k (a metade t ≥ T₋ é o teorema de Fisher 1989): exata 27t ≤ 9mn − 2n³ + 2(n² − 3m)^{3/2}; suficiente m² ≥ 4nt. Aberto: uma prova do critério exato sem Razborov (o Corolário 2 já tem uma, no §6n). ω = 4 no §6l: regra geral (Proposição G) provada; Conjectura C4 (m² ≥ 4nt e t² ≥ 4mq ⇒ raízes reais) aberta, zero exceções até n = 10. §6m: C4 provada para 4m ≤ n² (elementar) e vazia acima de 8n²/27; aberta na janela, reduzida à desigualdade (★) q ≤ x·n·(t − T₋) sob C4. §6n: C4 PROVADA inteira, pela raiz de menor módulo (Corolário 3.4 de Csikvári, lido pelo corpo; OP-973 resolvida), e o Corolário 2 do §6k sem Razborov; a (★) fica como pergunta própria, aberta. §6o: o análogo para todo ω está provado (Teorema Ck); em ω = 5 há 116 grafos aleatórios de teste; em ω ≥ 6, só o teste abstrato.
 5. **I9 também quebra?** (§5) A pergunta aberta é onde cada degrau da escada I8 → I9 → … perde informação.
 6. **Precedência de I8/I9** (`OP-971`).
 

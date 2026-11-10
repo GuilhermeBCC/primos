@@ -111,3 +111,4 @@ com `experimentos/polinomio-volta.js`, sobre todas as classes até n=8.
   - Enunciado: ω=k ≥ 3 e c_j² ≥ 4c_{j−1}c_{j+1} para 2 ≤ j ≤ k−1 ⇒ raízes reais. É Kurtz sem a condição j=1.
   - Prova: Lema A geral (sinais alternados nos pontos de Kurtz) + GS + c_2 < n²/2.
   - Teste abstrato do Lema A geral sem falha (`omega-geral-lema-a.js 9 200000`). Em ω=5, 116 grafos aleatórios cumprem a hipótese, todos reais; em ω ≥ 6, nenhum (`omega-geral-aleatorio.js 20000`, gerador corrigido). §6o do consolidado.
+- **2026-11-09, "ler o artigo de GS": a condição foi retirada.** Csikvári (CPC 22, 2013), lido por inteiro: a prova da C4 e do Ck usa só o Corolário 3.4 dele (β é raiz real de menor módulo). A Observação 3.3 aponta Fisher 1989 como provável precedente da borda T₋ do §6k. OP-973 encerrada. §6n do consolidado.

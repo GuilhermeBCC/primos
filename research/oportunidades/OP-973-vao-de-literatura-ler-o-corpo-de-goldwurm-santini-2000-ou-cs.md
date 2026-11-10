@@ -4,7 +4,7 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: encerrada
 origem: OP-972, §6n de research/labs/clique-maximo-espacos/polinomio-de-cliques-consolidado-2026-11-09.md; parecer do subagente revisor 2026-11-09
 destino: lab
 papel_alvo: agente-cientifico

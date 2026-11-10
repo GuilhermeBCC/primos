@@ -35,3 +35,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | 17 | 2026-11-09 | arquiteto | parecer do subagente revisor em chat | correcao | Andamento da rodada 'provar a (★)' rebaixado a 'condicional a Goldwurm–Santini' após parecer do subagente revisor; aponta OP-973 | 54cbd9b35afd |
 | 18 | 2026-11-09 | arquiteto | pedido do Guilherme em chat: generalizar para todo ω | extensao | Andamento: rodada 'generalizar para todo ω' (§6o do consolidado) | 9ee071ab6d7a |
 | 19 | 2026-11-09 | arquiteto | parecer do subagente revisor em chat | correcao | Andamento da rodada 'generalizar para todo ω': números refeitos com gerador corrigido (achado do subagente revisor) | 5b1fec06ed0b |
+| 20 | 2026-11-09 | arquiteto | pedido do Guilherme em chat: ler o artigo de GS | extensao | Andamento: leitura de Csikvári 2013 retira a condição de GS; OP-973 encerrada | bd839bb164ac |

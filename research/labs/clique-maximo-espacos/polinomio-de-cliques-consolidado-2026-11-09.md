@@ -924,7 +924,7 @@ P(y) ≤ 0 é 5,2·10⁻⁴ em n = 10, no grafo (n, m, t, q) = (10, 28, 15, 2) (
   fecha a janela. A Redução continua válida; a C4 foi provada pela outra rota (§6n).
 - Tudo é rascunho, sem parecer do revisor-critico.
 
-**A (★) é falsa sob C4** (2026-11-09, pedido do Guilherme "atacar a (★)"). Fonte:
+**A (★) é falsa sob C4** (2026-11-09, pedido do Guilherme "atacar a (★)"). Revisado na T-285 (parecer RC-T-285, sem achado bloqueante; 3 menores aplicados; tarefa concluída em 2026-11-10). Fonte:
 `node experimentos/omega4-estrela-multipartido.js 150`, aritmética exata em BigInt.
 - **Contraexemplo.** O 4-partido completo K_{19,19,3,1} tem n = 42, m = 516, t = 1558, q = 1083 e ω = 4.
   - C4 vale: m² = 266256 ≥ 4nt = 261744, e t² = 2427364 ≥ 4mq = 2235312.
@@ -1111,7 +1111,7 @@ desigualdades podem ter raiz não real. **GS carrega o peso**; ele foi lido pelo
 - **Cobertura.** Para ω = 5, o teste em grafos se resume aos 116 aleatórios acima. Para ω ≥ 6 há só os grafos da
   Proposição V, abaixo.
 
-**Proposição V (a hipótese Ck tem grafo para todo k ≥ 3).** Pedido do Guilherme ("achar grafo ω ≥ 6"). Fonte:
+**Proposição V (a hipótese Ck tem grafo para todo k ≥ 3).** V, V′ e V″ foram revisadas na T-285 (RC-T-285, sem achado bloqueante; concluída em 2026-11-10). Pedido do Guilherme ("achar grafo ω ≥ 6"). Fonte:
 `node experimentos/omega-geral-uniao-cliques.js <k mín> <k máx> <passos> [construcao]`.
 
 Seja G a união disjunta de N_s cópias de K_s, para s = 2, …, k, com

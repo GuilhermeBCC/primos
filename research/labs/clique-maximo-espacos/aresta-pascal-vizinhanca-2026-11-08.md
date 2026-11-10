@@ -941,6 +941,119 @@ bruta em 2000`. As contagens de cliques das famílias batem com a tabela do §5n
 - [relato, conhecido, NÃO LIDO] Pior caso: H aleatório tem largura de árvore linear em n, então isso não muda o pior
   caso.
 
+## 5p. Usar a forma das ausentes: o andador de fronteira (2026-11-10)
+
+Pedido do Guilherme ("usar forma das ausentes"). É o item 4 do §6. Um subagente (Opus) escreveu e rodou
+`experimentos/aresta-pascal-ausentes.js`; o arquiteto, em chat, rodou de novo os comandos citados e escreveu esta
+seção.
+
+**Relação com o §5o.** O §5o foi escrito no mesmo dia, em outra sessão, e descasca folhas das ausentes (o caso de
+largura 1). Ele aponta a programação dinâmica por largura como o passo seguinte. Esta seção é esse passo: o andador
+F abaixo. As duas seções usam scripts diferentes e não foram comparadas linha a linha.
+
+**A ideia.** Uma clique de G é um grupo sem nenhuma aresta no grafo A das ausentes. Então C(G) se calcula andando
+por A.
+
+- **F(A), o andador.** Os vértices saem um a um (ordem min-fill de A). Em cada passo só se guarda a **fronteira**:
+  os vértices ainda ligados, por ausentes, ao que já saiu. Para cada escolha permitida na fronteira, guarda-se um
+  polinômio. **estados** = soma dos tamanhos dessas tabelas (o trabalho). **largA** = maior fronteira.
+- **R2(G), o misto.** Parte pelos pedaços das ausentes; se o pedaço é cordal, Pascal; se 2^largA·n ≤ LIMIAR
+  (padrão 1048576), usa F; senão, a recursão do §5n.
+
+**Teto provado para F.** estados ≤ n · (número de cliques de G). *Prova.* São n tabelas. As chaves de cada uma são
+grupos distintos sem ausente dentro, e todo grupo assim é uma clique de G. ∎
+
+**Conferência.** `node aresta-pascal-ausentes.js conferir`: `(F e R2) = forca bruta em 312903 de 312903 execucoes`
+(todos os grafos rotulados com n ≤ 6 e 900 aleatórios de n = 7 a 12, em 8 limiares). Acima de n = 12, a
+conferência é só que R, F e R2 dão o mesmo polinômio em cada linha.
+
+**Todos os grafos com n = 6** (`node aresta-pascal-ausentes.js todos 6`): trabalho médio / máximo de R (§5n, com
+`comp`) 9,418 / 16; de F sozinho 14,925 / 31; de R2 com o limiar padrão 11,362 / 25. Em grafo pequeno, R é o mais
+barato.
+
+**Famílias** (`TEMPO_MS=20000 node aresta-pascal-ausentes.js familias "complemento de C_n,Paley"`):
+
+| grafo | n | cliques | R (§5n) | F | R2 | largA |
+|---|--:|--:|--:|--:|--:|--:|
+| complemento de C_38 | 38 | 87403803 | 2231813 | 146 | 146 | 2 |
+| complemento de C_60 | 60 | 3461452808002 | não terminou em 20 s | 234 | 234 | 2 |
+| Paley P_29 | 29 | 842 | 9841 | 4124 | 7161 | 22 |
+| Paley P_53 | 53 | 8322 | 1039839 | 65661 | 132949 | 44 |
+| Paley P_73 | 73 | 27230 | não terminou | 321678 | 1288159 | 63 |
+| Paley P_97 | 97 | 119602 | não terminou | 1715289 | não terminou | 86 |
+
+- **O complemento do ciclo deixou de explodir.** O trabalho de F sobe 4 a cada vértice nas linhas rodadas (130,
+  146, 158 em n = 34, 38, 41).
+- **Paley ainda cresce depressa.** Ele é igual ao próprio complemento, então G e as ausentes têm a mesma forma, e
+  nenhuma é simples (largA = 86 de 97 vértices). Mas o trabalho de F fica colado ao teto: em P_97 são 1715289
+  estados para 119602 cliques, dentro de 97 vezes a lista.
+- **O limiar atrapalha.** No Paley, F sozinho é mais barato que R2. A conta 2^largA·n superestima as tabelas,
+  porque elas só guardam escolhas sem ausente dentro.
+- [relato: subagente, saídas `aus-*.txt` no scratchpad, não rodadas de novo] complemento de árvore fica linear;
+  complemento de grade cresce com a largura √n; G(n, 0,5) cresce como o Paley; em grafo denso (p = 0,9) F faz
+  milhares de vezes menos estados do que a lista tem cliques.
+
+**Leitura.**
+
+- Com as duas ferramentas, o trabalho é pequeno quando **G ou as ausentes** têm forma simples.
+- Quando nenhum dos dois tem, o trabalho medido é da ordem de n vezes o tamanho da lista de cliques, e não 2^n.
+  Em Paley e em G(n, 0,5) a lista é curta, e por isso esses casos saem.
+- [juízo] O que sobra de difícil é o grafo com **lista enorme e nenhuma forma simples dos dois lados**. Nesse
+  caso, F e R ainda resumem muitas cliques por linha (p = 0,9), mas não há garantia nenhuma medida ou provada.
+- [juízo] Para o **clique máximo**, e não a lista inteira, o andador faz trabalho de sobra: ele conta todas as
+  cliques. Uma versão que guarde só o maior tamanho por estado, e corte estados que não podem ganhar, não foi
+  feita.
+- **Precedência** [relato: subagente, de memória, NÃO LIDO]: é a contagem de conjuntos independentes por
+  programação dinâmica em decomposição em árvore, com custo n·2^(largura de A). Não reivindicar como novo.
+- Não conferido: só a ordem min-fill e um critério de limiar; uma semente por tamanho. Estado: exploratório, sem
+  parecer de `revisor-critico`.
+
+## 5p. Largura de árvore nas ausentes: a escada cai (2026-11-10)
+
+Pedido do Guilherme ("Sim, testa"), seguindo o §5o.
+
+**A regra** (`experimentos/ausentes-arvore.js`, modo `largura`). É eliminação de variáveis em H, as ausentes. Cada
+aresta de H proíbe as duas pontas dentro; cada vértice pesa 1 (fora) ou x (dentro). Os vértices saem na ordem de
+menor grau. Cada saída junta as tabelas que contêm o vértice e soma as duas opções. O custo de um passo é perto de
+2^(largura). A "largura" medida é a da ordem gulosa, que é **cota superior** da largura de árvore verdadeira.
+O descascar do §5o é o caso de largura 1.
+
+**Conferência:** `node experimentos/ausentes-arvore.js largura "..."`. Saída: `largura = forca bruta em 2000 de 2000
+(n = 1 a 13)`. Nas famílias com n ≤ 60, o polinômio é igual ao do descascar (`true` em todas as linhas).
+
+**Famílias** (mesmo comando):
+
+| família | n | largura | ms |
+|---|--:|--:|--:|
+| complemento de C_n | 100 | 2 | 4 |
+| junção de 20 C5 | 100 | 2 | 3 |
+| complemento de escada 2 × m | 60 / 100 / 200 | 2 / 2 / 2 | 1 / 3 / 11 |
+| complemento de grade 4 × m | 60 / 100 | 4 / 4 | 2 / 4 |
+
+A escada, que no §5o ia de 265 para 4410 folhas, agora roda em n = 200 em `11` ms.
+
+**Aleatórios** (`node experimentos/ausentes-arvore.js largura "26:0.5:20;40:0.9:10;60:0.9:5;80:0.95:5;100:0.95:5;100:0.97:5;40:0.5:5"`;
+o limite é largura 20, e acima disso conta como 21 e não calcula):
+
+| n | p | largura média / máx | ms médio |
+|---|---|---|--:|
+| 26 | 0,5 | 16,5 / 18 | 793 |
+| 40 | 0,9 | 8,5 / 11 | 5 |
+| 60 | 0,9 | 20,4 / 21 (3 de 5 acima de 20) | 3918 |
+| 80 | 0,95 | 16,0 / 20 | 3879 |
+| 100 | 0,95 | 21,0 / 21 (5 de 5 acima de 20) | 2837 |
+| 100 | 0,97 | 14,8 / 19 | 4613 |
+| 40 | 0,5 | 21,0 / 21 (5 de 5 acima de 20) | 2473 |
+
+**Leitura.**
+- Toda família "fina" do repo cai: ciclo, árvore, C5 soltos, escada, grade de altura fixa. A largura não cresce
+  com n, e o tempo fica linear.
+- Em G(n, p) aleatório, a largura das ausentes cresce com n. Em p = 0,5 já passa de 20 com n = 40. Então o custo
+  volta a ser exponencial, e o pior caso não muda.
+- [relato, conhecido, NÃO LIDO] Contar conjuntos independentes por largura de árvore é técnica clássica, e achar
+  a largura exata é NP-difícil. Não reivindicar. O que é do lab é a pergunta: em quais grafos as ausentes são
+  finas. A resposta medida é: famílias estruturadas, sim; aleatórios, não.
+
 ## 6. Próximos passos sugeridos
 
 1. Provar o "só se" do §2 para ciclos induzidos de comprimento ≥ 5.
@@ -948,4 +1061,7 @@ bruta em 2000`. As contagens de cliques das famílias batem com a tabela do §5n
    ver como ele cresce com n e p.
 3. ~~Ver se as arestas ruins também se encaixam em Pascal depois de uma volta de recursão (número de dois níveis).~~
    Feito no §5n.
-4. Dar à recursão do §5n um modo de usar a forma das ausentes (árvore, ciclo), que é onde ela explode sem precisar.
+4. ~~Dar à recursão do §5n um modo de usar a forma das ausentes (árvore, ciclo), que é onde ela explode sem
+   precisar.~~ Feito no §5o (descascar) e no §5p (andador de fronteira).
+5. Versão do andador do §5p só para o clique máximo: guardar o maior tamanho por estado, em vez do polinômio, e
+   cortar estados que não podem ganhar.

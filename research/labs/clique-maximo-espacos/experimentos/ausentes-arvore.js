@@ -15,7 +15,8 @@
 //    Um ciclo vira caminho depois de UMA ramificação, e o caminho some descascando.
 // Contas: folhas = nº de ramos da árvore de ramificação (1 = sem ramificar). Modo sem-descascar: mesma coisa sem as
 // regras de grau 0 e 1 (só partes e ramificação), para medir o efeito da ideia.
-// Uso: node ausentes-arvore.js conferir | familias | aleatorios "n:p:Q;..."
+// Modo largura (§5p): mesma conta por eliminação de variáveis (largura de árvore), para a escada e o caso geral.
+// Uso: node ausentes-arvore.js conferir | familias | aleatorios "n:p:Q;..." | largura ["n:p:Q;..."]
 const modo = process.argv[2];
 const B = BigInt, um = [1n], X = [0n, 1n];
 const soma = (p, q) => { const r = []; for (let i = 0; i < Math.max(p.length, q.length); i++) r.push((p[i] || 0n) + (q[i] || 0n)); return r; };
@@ -76,4 +77,44 @@ if (modo === 'conferir') { const r = rng(2026); let t = 0, ok = 0, ok2 = 0;
     let fc = 0, fm = 0, fs = 0, cl = 0n, aus = 0;
     for (let q = 0; q < Q; q++) { const g = aleat(n, p, r), A = polinomio(g), S = n <= 40 ? polinomio(g, false) : { folhas: NaN }; fc += A.folhas; fm = Math.max(fm, A.folhas); fs += S.folhas; cl += cliques(A.p); aus += n * (n - 1) / 2 - g.reduce((s, x) => s + x.size, 0) / 2; }
     console.log(`${n} | ${p} | ${Q} | ${Number(cl) / Q} | ${(fc / Q).toFixed(1)} / ${fm} | ${(fs / Q).toFixed(1)} | ${(aus / Q).toFixed(1)}`); }
-} else console.log('uso: conferir | familias | aleatorios "n:p:Q;..."');
+}
+// Modo largura (§5p): eliminação de variáveis em H (= programação dinâmica por largura de árvore). Fatores: aresta
+// (u,w) de H proíbe u = w = 1; vértice v pesa 1 (fora) ou x (dentro). Elimina na ordem de menor grau (gulosa): junta os
+// fatores que contêm v e soma v = 0 e v = 1. Custo ~ 2^(largura+1) por passo; largura = maior escopo − 1 da ordem.
+function porLargura(g, LIM = 22) {
+  const n = g.length, H = ausentes(g); let fat = [];
+  for (let v = 0; v < n; v++) { fat.push({ esc: [v], tab: [um, X] }); for (const u of bits(H[v])) if (u > v) fat.push({ esc: [v, u], tab: [um, um, um, [0n]] }); }
+  const viz = H.map(m => new Set(bits(m))), vivo = new Set(range(0, n)); let largura = 0;
+  while (vivo.size) { let v = -1, dv = Infinity; for (const w of vivo) if (viz[w].size < dv) { dv = viz[w].size; v = w; }
+    const juntos = fat.filter(F => F.esc.includes(v)); fat = fat.filter(F => !F.esc.includes(v));
+    const U = [...new Set(juntos.flatMap(F => F.esc))].filter(w => w !== v); largura = Math.max(largura, U.length);
+    if (U.length > LIM) return { p: null, largura: '>' + LIM };
+    const pos = new Map(U.map((w, i) => [w, i])), mapas = juntos.map(F => F.esc.map(w => w === v ? -1 : pos.get(w)));
+    const tab = Array(2 ** U.length);
+    for (let m = 0; m < tab.length; m++) { let tot = [0n];
+      for (const val of [0, 1]) { let pr = um;
+        for (let k = 0; k < juntos.length && pr; k++) { let idx = 0; mapas[k].forEach((q, i) => { if (q === -1 ? val : (m >> q & 1)) idx |= 1 << i; }); const t = juntos[k].tab[idx]; pr = (t.length === 1 && t[0] === 0n) ? null : mult(pr, t); }
+        if (pr) tot = soma(tot, pr); }
+      tab[m] = tot; }
+    fat.push({ esc: U, tab });
+    for (const a of viz[v]) { viz[a].delete(v); for (const b of viz[v]) if (a !== b) viz[a].add(b); } vivo.delete(v); }
+  return { p: fat.reduce((acc, F) => mult(acc, F.tab[0]), um).map(c => c), largura }; }
+if (modo === 'largura') {
+  const r = rng(7); let ok = 0; for (let q = 0; q < 2000; q++) { const n = 1 + Math.floor(r() * 13), g = aleat(n, r(), r); if (igual(porLargura(g).p, bruta(g))) ok++; }
+  console.log('conferencia: largura = forca bruta em', ok, 'de 2000 (n = 1 a 13)');
+  const fam = [
+    ['complemento de C_n', [60, 100], n => comp(mk(n, ciclo(range(0, n))))],
+    ['juncao de t C5', [100], n => { const t = n / 5, E = range(0, t).flatMap(i => ciclo(range(5 * i, 5 * i + 5))); for (let a = 0; a < n; a++) for (let b = a + 1; b < n; b++) if (Math.floor(a / 5) !== Math.floor(b / 5)) E.push([a, b]); return mk(n, E); }],
+    ['complemento de grade 2 x m (escada)', [40, 60, 100, 200], n => { const m = n / 2, E = []; for (let i = 0; i < m; i++) { E.push([i, i + m]); if (i + 1 < m) E.push([i, i + 1], [i + m, i + 1 + m]); } return comp(mk(n, E)); }],
+    ['complemento de grade 4 x m', [40, 60, 100], n => { const m = n / 4, E = []; for (let l = 0; l < 4; l++) for (let i = 0; i < m; i++) { if (i + 1 < m) E.push([l * m + i, l * m + i + 1]); if (l < 3) E.push([l * m + i, (l + 1) * m + i]); } return comp(mk(n, E)); }],
+  ];
+  console.log('familia | n | largura | ms | cliques | igual ao descascar (n <= 60)');
+  for (const [nome, ns, fg] of fam) for (const n of ns) { const g = fg(n), t0 = Date.now(), L = porLargura(g), t = Date.now() - t0;
+    console.log(`${nome} | ${n} | ${L.largura} | ${t} | ${L.p ? cliques(L.p) : '-'} | ${n <= 60 && L.p ? igual(L.p, polinomio(g).p) : '-'}`); }
+  console.log('aleatorios: n | p | grafos | largura media / max | ms medio | folhas do descascar (media, n <= 60)');
+  for (const s0 of (process.argv[3] || '').split(';').filter(Boolean)) { const [n, p, Q] = s0.split(':').map(Number), rr = rng(n * 1000 + Math.round(p * 100));
+    let ls = 0, lm = 0, ts = 0, fs = 0, nl = 0;
+    for (let q = 0; q < Q; q++) { const g = aleat(n, p, rr), t0 = Date.now(), L = porLargura(g, 20); ts += Date.now() - t0;
+      const w = typeof L.largura === 'number' ? L.largura : 21; ls += w; lm = Math.max(lm, w); if (!L.p) nl++; if (n <= 60) fs += polinomio(g).folhas; }
+    console.log(`${n} | ${p} | ${Q} | ${(ls / Q).toFixed(1)} / ${lm}${nl ? ' (' + nl + ' acima de 20, contados como 21)' : ''} | ${(ts / Q).toFixed(0)} | ${n <= 60 ? (fs / Q).toFixed(1) : '-'}`); }
+} else console.log('uso: conferir | familias | aleatorios "n:p:Q;..." | largura ["n:p:Q;..."]');

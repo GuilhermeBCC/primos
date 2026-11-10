@@ -1132,8 +1132,15 @@ Pedido do Guilherme ("Sim, item 7"). É o item 7 do §6. O arquiteto escreveu e 
   dois lados, com um orçamento de custo que dobra a cada rodada. Primeiro roda o andador (só DOM) com orçamento b.
   Se estourar, roda o MCQ puro com orçamento b. Se estourar de novo, faz b ← 2b. O b começa em max(256, |P|²). O
   trabalho dos ensaios perdidos entra no custo.
-  - Conta: o lado que vence termina com b < 2·min. Cada lado gastou no máximo 2b no total. Então o nó custa no
-    máximo 8·min(andador, MCQ puro), mais o piso |P|² e o teste de largura.
+  - Conta: o lado que vence termina com b < 2·min. Cada lado gastou no máximo 2b no total, mais o que passa do
+    orçamento antes de ser parado. Então o nó custa no máximo 8·min(andador, MCQ puro), mais o piso |P|², o teste
+    de largura e esse excesso.
+  - O excesso é de um passo do MCQ (a cor de um nó, O(|P|²)) ou um passo da enumeração do andador. [relato:
+    revisor] Na primeira versão, a fase DOM do andador não conferia o orçamento, e o excesso chegou a 2,44·b em
+    G(100; 0,95). Isso quebrava a conta. Agora `confere()` roda dentro dos laços da DOM. O min-fill continua sem
+    custo; ele só aparece nos ms.
+  - Se o andador estoura o limite do Map (RangeError), ele sai da corrida, e o MCQ corre sem orçamento. Esse estouro
+    se repete igual a cada rodada, então não adianta tentar de novo.
   - É uma conta na unidade de custo do script, e não em tempo.
 
 **Conferência.** `node misto-andador-cores.js conferir`: `405537 execucoes em 36867 grafos`, todas iguais à força
@@ -1159,21 +1166,21 @@ misto-andador-cores.js familias todas`, custo de M(log):
 Na união com t = 14, a queda é de 45,28 vezes (razão por `node -e`). Na junção pura, o misto agora custa 0,31 do W
 sozinho.
 
-**A corrida limita a perda, mas o limite é largo.** Mesmo comando, mais `amostra` e DIMACS. Razões de custo por
+**A corrida limita a perda, mas o limite é largo.** Medido depois do conserto da DOM (saída `corrida-v2.txt`: `COTA_DENTRO=0 TAUS=c16,c40 TEMPO_MS=15000 ... amostra "60:0.95:10;100:0.95:5"` e `TAUS=c40 TEMPO_MS=90000 ... familias DIMACS`). Razões de custo por
 `node -e`:
 
 | grafo | MCQ | melhor misto | razão |
 |---|--:|--:|--:|
-| G(60; 0,95), média / máx. de 10 | 225903 / 1219651 | M(c16) 73713 / 157867 | 0,33 / 0,13 |
-| G(100; 0,95), média / máx. de 5 | 60662653 / 89200943 | M(c40) 319477520 / 576180314 | 5,27 / 6,46 |
-| san200_0.9_1 | 139263543 (2122 ms) | M(c40) 845746947 (76755 ms) | 6,07 |
-| brock200_2 | 1420604 | M(c40) 25187303 | 17,73 |
+| G(60; 0,95), média / máx. de 10 | 225903 / 1219651 | M(c16) 73710 / 157867 | 0,33 / 0,13 |
+| G(100; 0,95), média / máx. de 5 | 60662653 / 89200943 | M(c40) 303438035 / 575781597 | 5,00 / 6,45 |
+| san200_0.9_1 | 139263543 (2266 ms) | M(c40) 667161082 (79985 ms) | 4,79 |
+| brock200_2 | 1420604 | M(c40) 24926826 | 17,55 |
 
 - Em G(100; 0,95) e san200_0.9_1, **M(c40) é o único misto que termina**. Os outros estouram com qualquer τ. Ele
   fica dentro do 8 da conta, em custo.
-- **Em tempo, a conta não vale.** No san200_0.9_1 a razão de ms é 36,17. A unidade de custo conta pouco o trabalho
+- **Em tempo, a conta não vale.** No san200_0.9_1 a razão de ms é 35,30. A unidade de custo conta pouco o trabalho
   do andador: o min-fill, os Map e os BigInt ficam de fora. O andador gasta o orçamento devagar no relógio.
-- Em brock200_2 a razão passa de 8 (17,73). Lá houve 1994 corridas, e o piso |P|² e o teste de largura de cada uma
+- Em brock200_2 a razão passa de 8 (17,55). Lá houve 1994 corridas, e o piso |P|² e o teste de largura de cada uma
   dominam. A conta vale por nó, mas não soma bem quando há milhares de corridas pequenas.
 - Em p = 0,95 com n = 60, a corrida ganha do MCQ: 3,06 vezes na média e 7,73 vezes no máximo (`node -e`).
 

@@ -154,9 +154,9 @@ function andar(A, o) {
     if (o.dom && tab.size > 1) { fim = new Map(); const ent = [...tab.entries()].map(([s, r]) => [s, r, pcl(s)]).sort((a, b) => a[2] - b[2]);
       for (const [s, r, c] of ent) { let morto = false;
         if (c > 0) {
-          if (c <= 12) { for (let sub = (s - (BG ? 1n : 1)) & s; ; sub = (sub - (BG ? 1n : 1)) & s) { ST.custo++; const x = fim.get(sub); if (x !== undefined && x >= r + c - pcl(sub)) { morto = true; break; } if (sub === Z0) break; } }
+          if (c <= 12) { for (let sub = (s - (BG ? 1n : 1)) & s; ; sub = (sub - (BG ? 1n : 1)) & s) { ST.custo++; confere(); const x = fim.get(sub); if (x !== undefined && x >= r + c - pcl(sub)) { morto = true; break; } if (sub === Z0) break; } }
           else { let x = fim.get(Z0); ST.custo++; if (x !== undefined && x >= r + c) morto = true;
-            for (let j = 0; j < Ln && !morto; j++) if (tem(s, j)) { ST.custo++; x = fim.get(s & ~b_(j)); if (x !== undefined && x >= r + 1) morto = true; } } }
+            for (let j = 0; j < Ln && !morto; j++) if (tem(s, j)) { ST.custo++; confere(); x = fim.get(s & ~b_(j)); if (x !== undefined && x >= r + 1) morto = true; } } }
         if (morto) ST.cortaDom++; else fim.set(s, r); } }
     ST.estados += fim.size;
     fica.push({ esc: N, tab: fim, D: Dv, BG }); fatores = fica; }

@@ -57,11 +57,12 @@ function misto(g, tau) { const A = compl(g); let best = 0, limM = Infinity;
     const [ordem, cor] = gulosaCores(P, g);
     for (let i = ordem.length - 1; i >= 0; i--) { if (tam + cor[i] <= best) return; const v = ordem[i]; MX.custo += pc(P); puro(tam + 1, P & g[v]); P &= ~BIT[v]; MX.custo++; } };
   const corrida = (tam, P) => { MX.trocas++; const m = pc(P); let b = process.env.ORC0 ? Number(process.env.ORC0) : Math.max(256, m * m); // ORC0: orçamento inicial forçado (conferência do caminho que estoura)
+    let semA = false; // RangeError (tabela > limite do Map) é determinístico: o andador sai da corrida e o MCQ corre sozinho
     for (;;) { const st = W.getST();
-      W.setLimCusto(st.custo + b);
+      if (!semA) { W.setLimCusto(st.custo + b);
       try { const r = andar(induz(A, P), { dom: 1, cota: 0, comp: 0, ord: 'mf' }); W.setLimCusto(Infinity); if (tam + r > best) best = tam + r; MX.venceA++; return; }
-      catch (e) { W.setLimCusto(Infinity); if (e.message !== 'ORC' && !(e instanceof RangeError)) throw e; }
-      limM = MX.custo + b;
+      catch (e) { W.setLimCusto(Infinity); if (e instanceof RangeError) semA = true; else if (e.message !== 'ORC') throw e; } }
+      limM = semA ? Infinity : MX.custo + b;
       try { puro(tam, P); limM = Infinity; MX.venceM++; return; } catch (e) { limM = Infinity; if (e !== ORC_M) throw e; }
       b *= 2; MX.rodadas++; } };
   const expande = (tam, P) => { MX.nos++; confere();

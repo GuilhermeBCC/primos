@@ -57,9 +57,10 @@ function gulosaCores(P, g) { const ordem = [], cor = []; let U = P, c = 0;
 //  do andador na corrida; padrão mf), e CONTA_MF=1 em andador-clique-maximo.js (a ordem de eliminação entra no custo).
 const ORDEM = process.env.ORDEM === 'MA' ? 'MA' : 'AM', FRAC_A = Number(process.env.FRAC_A || 1), PMIN = Number(process.env.PMIN || 2), ORD_A = process.env.ORD_A === 'mg' ? 'mg' : 'mf';
 //  KAPPA (padrão 0 = sem limite): o teste de largura de cada nó gasta no máximo KAPPA × o custo da pintura do nó.
-const KAPPA = Number(process.env.KAPPA || 0);
+const KAPPA = Number(process.env.KAPPA || 0), BANCO0 = Number(process.env.BANCO0 || 1); // BANCO0: saldo inicial do banco, em unidades de n²
+const corre_tmax = tau => typeof tau === "string" && tau[0] === "c" ? Number(tau.slice(1)) : 0;
 const ORC_M = new Error('ORC_M');
-function misto(g, tau) { const A = compl(g); let best = 0, limM = Infinity;
+function misto(g, tau) { const A = compl(g); let best = 0, limM = Infinity, banco = BANCO0 * (g.length * g.length + (corre_tmax(tau) ** 2) * g.length); // banco do teste de largura (KAPPA > 0): começa em BANCO0·(n² + n·τ²) (o preço de um teste inteiro na raiz), recebe κ × cada pintura; total dos testes ≤ κ·(pinturas) + banco inicial + um passo
   const corre = typeof tau === 'string' && tau[0] === 'c', tmax = corre ? Number(tau.slice(1)) : 0;
   const puro = (tam, P) => { MX.nos++; confere(); if (MX.custo > limM) throw ORC_M;
     if (!P) { if (tam > best) best = tam; return; }
@@ -80,8 +81,9 @@ function misto(g, tau) { const A = compl(g); let best = 0, limM = Infinity;
     const m = pc(P);
     let cores = null;
     if (corre) { if (m >= Math.max(2, PMIN)) {
-      if (KAPPA > 0) { const c1 = MX.custo; cores = gulosaCores(P, g); // pinta antes; o teste de largura gasta no máximo κ × o custo da pintura
-        if (largAte(A, P, tmax, KAPPA * (MX.custo - c1))) { corrida(tam, P); return; } }
+      if (KAPPA > 0) { const c1 = MX.custo; cores = gulosaCores(P, g); // pinta antes; o teste de largura gasta do banco
+        banco += KAPPA * (MX.custo - c1); const c2 = MX.custo; const ok = largAte(A, P, tmax, banco); banco -= MX.custo - c2;
+        if (ok) { corrida(tam, P); return; } }
       else if (largAte(A, P, tmax)) { corrida(tam, P); return; } } }
     else { const t = tau === 'log' ? Math.floor(Math.log2(m)) : tau; // 'log': τ(P) = ⌊log2 |P|⌋ (andador ≈ |P|·2^τ ≤ |P|²)
     if (m >= t + 2 && largAte(A, P, t)) { MX.trocas++;

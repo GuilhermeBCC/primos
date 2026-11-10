@@ -1202,6 +1202,80 @@ G(60; 0,5) 1,27; Paley P_137 1,46; san200_0.7_1 2,05; G(60; 0,9) 2,38. Ele estou
 - Não conferido: sem parecer de `revisor-critico`; DIMACS fora do repositório (não verificados, §2.4); uma semente
   por linha nas famílias.
 
+## 5u. Apertar a corrida: o custo escondido era o teste de largura (2026-11-10)
+
+Pedido do Guilherme ("Sim, item 8"). É o item 8 do §6. O arquiteto escreveu e rodou em chat. Cada mudança é uma
+variável de ambiente de `experimentos/misto-andador-cores.js` (o padrão reproduz o §5t). `CONTA_MF=1` em
+`andador-clique-maximo.js` põe a ordem de eliminação no custo; desligada, o §5r reproduz. As saídas estão no
+scratchpad (`item8-C*.txt`, roteiros `item8*.sh`, calibração `calibra.js`).
+
+**Conferência.** `conferir` com várias combinações (`ORDEM=MA FRAC_A=0.25 PMIN=5 ORD_A=mg CONTA_MF=1 ORC0=1`;
+`KAPPA=1 ORD_A=mg CONTA_MF=1 COTA_DENTRO=0`; `KAPPA=0.3 BANCO0=0 ORC0=1 ...`): todas as `405537 execucoes em 36867
+grafos` iguais à força bruta. `node andador-clique-maximo.js conferir` continua com `645606 execucoes`, todas certas,
+e o controle P_53 dá `65661`, IGUAL.
+
+**1. Quanto tempo vale uma unidade de custo.** `CONTA_MF=0|1 node calibra.js mf|mg` (15 grafos densos, n de 40 a
+70), nanossegundos por unidade, andador ÷ MCQ: mf 3,69 sem contar a ordem e 3,47 contando; mg 1,84 e 1,70. A unidade
+do andador era cara por causa do min-fill, e não por falta de contagem. Trocar a ordem para menor grau (`ORD_A=mg`)
+resolve a maior parte. Os tempos são de poucos ms, então a calibração é grosseira.
+
+**2. O custo escondido era o teste de largura.** [relato: campo `larg` da saída de `COTA_DENTRO=0 TAUS=c40,c16,c8
+ORDEM=MA ORD_A=mg CONTA_MF=1 ... familias DIMACS brock200_2 p_hat300-1`] Com a corrida c40 no brock200_2, o teste de largura gastou
+20860112 de 22399402 unidades (0,93 do total, `node -e`). A causa é que todo pedaço com |P| ≤ 41 passa no teste com
+τ = 40, e o teste custa O(|P|² + |P|·τ²) por nó. Exigir |P| ≥ τ + 2 (`PMIN`) não resolve: o brock200_2 ainda fica com
+10397021.
+
+**3. O conserto: um banco para o teste.** Com `KAPPA=κ`, cada nó pinta primeiro. O banco recebe κ × o custo da
+pintura, e o teste de largura só gasta do banco: se o saldo acaba, o nó não troca e segue ramificando, o que é sempre
+correto. O banco começa em n² + n·τ², o preço de um teste inteiro na raiz. Então o total gasto em testes fica ≤
+κ·(custo das pinturas) + n² + n·τ² + um passo.
+- Com o teste limitado a κ × a pintura do próprio nó, sem banco, a junção de C5 voltou a explodir: na raiz o teste
+  custa mais que a pintura, aborta, e o misto nunca troca (junção 8 C5: 71225607 de custo).
+- Com o banco começando só em n², a junção volta a vencer, mas G(100; 0,95) e san200_0.9_1 voltam a estourar (o
+  teste da raiz com τ = 40 não cabe em n²).
+
+**4. As outras alavancas pedidas.** O MCQ primeiro (`ORDEM=MA`) e meio orçamento para o andador (`FRAC_A=0.5`) mudam
+pouco. O MCQ primeiro piora a junção (11640 para 39623 em n = 150) e melhora um pouco os casos em que o MCQ vence.
+Nenhum dos dois ataca o teste de largura.
+
+**Configuração final** (C9: `COTA_DENTRO=0 TAUS=c40 ORD_A=mg CONTA_MF=1 KAPPA=1 BANCO0=1`, `sh item8c.sh`). Razão de
+custo M ÷ MCQ por `node -e`:
+
+| grafo | MCQ | C9 | razão |
+|---|--:|--:|--:|
+| junção 30 C5 | não rodou (estoura em t = 14) | 30570 | — |
+| junção 14 C5 + G(40; 0,5) | não rodou | 126707 | — |
+| Paley P_137 | 943852 | 2116078 | 2,24 |
+| G(140; 0,5) | 385857 | 1006436 | 2,61 |
+| G(60; 0,5) | 17128 | 157247 | 9,18 |
+| G(100; 0,9) | 40230317 | 117238788 | 2,91 |
+| G(60; 0,95), média / máx. de 10 | 225903 / 1219651 | 99671 / 168291 | MCQ ÷ C9: 2,27 / 7,25 |
+| G(100; 0,95), média / máx. de 5 | 60662653 / 89200943 | 303441247 / 575785131 | 5,00 / 6,45 |
+| brock200_2 | 1420604 | 3076044 | 2,17 |
+| brock200_4 | 26757698 | 50753607 | 1,90 |
+| p_hat300-1 | 574263 | 1678132 | 2,92 |
+| san200_0.9_1 | 139263543 | 530058682 | 3,81 |
+
+- No §5t, brock200_2 ficava em 17,55; agora fica em 2,17. O brock200_4 estourava e agora termina (1,90).
+- Nos grafos pequenos sem forma, o banco inicial pesa: G(60; 0,5) fica em 9,18. É o termo aditivo n·τ².
+- Em p_hat300-2, san200_0.7_1 e sanr200_0.7, o C9 estourou nesta rodada. O MCQ também ficou mais lento nela (p_hat300-2:
+  5732 ms, contra 2017 a 2136 ms antes): havia outro processo node na máquina. Com κ = 1, mas sem o banco, os três
+  tinham terminado a cerca de 2 vezes o custo do MCQ. Os tempos desta seção são ruidosos; as razões de custo não
+  dependem da carga.
+- Em tempo, san200_0.9_1 ficou em 12,06 vezes o MCQ (contra 35,30 no §5t).
+
+**Leitura.**
+
+- O que fazia o misto perder nos DIMACS não era a corrida em si, mas o teste de largura em cada nó. Com o banco, o
+  custo fora das corridas fica limitado a (1 + κ) vezes as pinturas do MCQ, mais um termo fixo.
+- [juízo] O misto agora tem um limite escrito nas duas partes: o teste custa no máximo κ·pinturas + n² + n·τ², e cada
+  corrida custa no máximo 8·min. O pior caso medido continua acima do MCQ (até 9,18 vezes, em grafo pequeno), mas não
+  explode, e a união e a junção continuam polinomiais nas linhas medidas.
+- [hipótese] O termo n·τ² podia ser cobrado só quando a raiz tem chance de passar (por exemplo, pelo menor grau de
+  A, que custa O(n²)). Não testado.
+- Não conferido: sem parecer de `revisor-critico`; DIMACS fora do repositório (§2.4); uma semente por linha nas
+  famílias; a calibração usa poucos ms por grafo.
+
 ## 6. Próximos passos sugeridos
 
 1. Provar o "só se" do §2 para ciclos induzidos de comprimento ≥ 5.
@@ -1218,5 +1292,8 @@ G(60; 0,5) 1,27; Paley P_137 1,46; san200_0.7_1 2,05; G(60; 0,9) 2,38. Ele estou
 7. ~~Critério de troca do §5s por custo esperado (estados do andador ≈ |P|·2^largura contra nós do MCQ, estimados
    pelas cores), e andador sem COTA quando a largura é pequena. Alvo: san200_0.9_1 e G(100; 0,95) sem perder a união.~~
    Feito no §5t, por corrida com orçamento em vez de estimativa.
-8. Apertar a corrida do §5t: contar o min-fill e os Map do andador no custo (para custo seguir tempo), dar ao
-   andador só uma fração do orçamento, e não correr em pedaço pequeno (o piso |P|² domina em brock200_2).
+8. ~~Apertar a corrida do §5t: contar o min-fill e os Map do andador no custo (para custo seguir tempo), dar ao
+   andador só uma fração do orçamento, e não correr em pedaço pequeno (o piso |P|² domina em brock200_2).~~ Feito no
+   §5u: o custo escondido era o teste de largura, e o banco o limita.
+9. Cobrar o termo n·τ² do banco do §5u só quando a raiz pode passar no teste (menor grau de A como filtro), para
+   G(60; 0,5) não pagar 9 vezes o MCQ. E rodar de novo os DIMACS do §5u com a máquina livre.

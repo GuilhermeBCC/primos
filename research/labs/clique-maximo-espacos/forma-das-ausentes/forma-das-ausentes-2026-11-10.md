@@ -275,3 +275,43 @@ memo p=.9 20->30: 0.535 | memo p=.9 20->30: 0.326`):
   linhas distintas. A tabela 1 já mostra posto < linhas distintas em quase toda linha, então há folga para isso.
 - O artigo chega a 2^o(n), não a polinomial, e só ganha da força bruta acima de n ≈ 10^10000 (p. 2, lido em
   eth-tensores). Polinomial pediria posto polinomial em todo corte de todo grafo, o que nenhum teste aqui mostrou.
+
+## 5. Juntar estados "parecidos" com sinal: quanta folga existe (2026-11-10)
+
+Pedido do Guilherme ("Sim, testa"), seguindo a hipótese do §4.
+
+**A conta.** Para contar cliques por tamanho numa ordem fixa, o estado no corte i é S = CN(X) ∩ F (F = o que falta).
+A contagem é linear nos estados. Então eles podem ser trocados por uma **base com sinal** do espaço das linhas
+M_i[S, Y] = [Y ⊆ S], com Y clique de G[F]. O tamanho dessa base é o posto de M_i, e é o mínimo que **qualquer**
+combinação com sinal alcança num corte fixo (Def. 1 do artigo). A folga é estados distintos ÷ posto: é o máximo que
+"juntar parecidos" pode ganhar sobre "juntar iguais" (§4, teste 2), nessa ordem.
+
+**Teste** (`node experimentos/posto-ao-longo.js "12:0.5:5;16:0.5:5;20:0.5:4;24:0.5:3;12:0.8:5;16:0.8:4;20:0.8:2;12:0.9:5;16:0.9:4;20:0.9:2"`;
+ordem natural e ordem de grau crescente; médias):
+
+| n | p | ordem | log2 máx estados | log2 máx posto | soma estados | soma posto | folga da soma |
+|---|---|---|--:|--:|--:|--:|--:|
+| 16 | 0,5 | natural | 4,28 | 3,92 | 148 | 124 | 1,197 |
+| 20 | 0,5 | natural | 5,02 | 4,59 | 302 | 232 | 1,301 |
+| 24 | 0,5 | natural | 5,59 | 5,18 | 538 | 402 | 1,337 |
+| 24 | 0,5 | grau crescente | 5,46 | 5,25 | 450 | 402 | 1,120 |
+| 20 | 0,8 | natural | 5,66 | 5,43 | 429 | 374 | 1,147 |
+| 20 | 0,8 | grau crescente | 5,47 | 5,35 | 359 | 351 | 1,023 |
+| 16 | 0,9 | natural | 4,01 | 3,60 | 107 | 91 | 1,182 |
+| 16 | 0,9 | grau crescente | 3,44 | 3,44 | 72 | 72 | 1,000 |
+| 20 | 0,9 | natural | 5,49 | 5,36 | 398 | 338 | 1,179 |
+| 20 | 0,9 | grau crescente | 6,04 | 5,88 | 382 | 364 | 1,049 |
+
+**Leitura.**
+- **Folga pequena.** No pior corte, o posto fica no máximo 0,43 bit abaixo dos estados distintos (n = 20, p = 0,5,
+  natural: 5,02 contra 4,59; `node -e` sobre as 20 linhas da saída: `maior diferenca log2 (estados - posto): 0.43`). Na soma, a folga é no máximo 1,337 vezes.
+- **Ela é quase toda da ordem.** Com grau crescente, a folga cai para 1,000 a 1,120, e a soma de estados fica
+  perto da soma de posto da ordem natural (n = 24, p = 0,5: 450 contra 402).
+- [juizo] Num corte fixo, juntar parecidos com sinal ganha no máximo uma constante pequena sobre juntar iguais.
+  **Não muda o expoente.** A hipótese do §4 cai nesta forma.
+- [juizo] O que o artigo faz é outra coisa: ele **muda a rede**. Troca cada retângulo por uma soma de muitos termos,
+  e cada termo tem cortes diferentes (linhas ou colunas, o que for mais barato). O posto de um corte fixo é uma cota
+  para uma ordem fixa, não para essa troca. Testar o truque de verdade pede blocos de 3 bits (p. 17), ou seja,
+  agrupar vértices de 3 em 3, e um ganho de 12 para 11 por bloco a cada nível. É assintótico: o próprio artigo só
+  ganha da força bruta acima de n ≈ 10^10000.
+- Não testado: n > 24 (a enumeração dos cliques do prefixo cresce), outras ordens e grafos não aleatórios.

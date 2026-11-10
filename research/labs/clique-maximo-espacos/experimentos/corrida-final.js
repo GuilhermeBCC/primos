@@ -10,6 +10,7 @@
 // k+1 vivos que formam clique dão ω = k+1 (§35); senão a busca comum roda só nos vivos). Sem CEDO. O primeiro que
 // prova vence e encerra o outro; LIMITE ms por grafo. Grafos: as famílias das §29, §33, §34.
 // Base copiada de escada-alvo.js.
+// Acréscimo (2026-11-10, §44): "P:t:m:p:s" = junção de t cópias de plantado(m,p,s,rng(31)) sem 20 arestas.
 // Acréscimo (2026-11-10, §42): GULOSO=busca troca o guloso do worker da escada por cliqueBusca (§41, copiado de
 // perfil-escada-junta.js).
 // Acréscimo (2026-11-09, §39): argumento "J:t:m:p,..." monta junções de t cópias de G(m,p) (rng(31)) sem 20 arestas.
@@ -280,7 +281,7 @@ else {
   console.log(`FINAL | LIMITE=${LIMITE} ms por grafo`);
   console.log("FINAL | grafo | n | vencedor | ω provado | ms ate a prova | busca comum | escada+nucleo");
   // "J:t:m:p" = junção de t cópias de G(m,p) (rng(31)) sem 20 arestas, rótulos rng(5)
-  const lista = sel[0].startsWith("J:") ? sel.map(x => { const [, t, m, p] = x.split(":"); return [`juncao de ${t} G(${m},${p}) sem 20 arestas`, () => pj(sorteado(+m, +p, rng(31)), +t)]; })
+  const lista = sel[0].startsWith("J:") || sel[0].startsWith("P:") ? sel.map(x => { const [q, t, m, p, c] = x.split(":"); return q === "P" ? [`juncao de ${t} plantado(${m},${p},${c}) sem 20 arestas`, () => pj(plantado(+m, +p, +c, rng(31)), +t)] : [`juncao de ${t} G(${m},${p}) sem 20 arestas`, () => pj(sorteado(+m, +p, rng(31)), +t)]; })
     : graf.filter(([x]) => sel[0] === "todos" || sel.some(s => x.includes(s)));
   (async () => { for (const [nome, f] of lista) { const A = f(), t0 = performance.now();
       const res = await new Promise(ok => { const ws = [], fim = {}; let feito = false;

@@ -185,7 +185,7 @@ function mcq(g, piso) { let best = piso; MC = { nos: 0, custo: 0 };
   expande(0, cheio(g.length)); return best; }
 // ---------- execuções com prazo ----------
 function rodaW(g, o) { ST = novoST(); PRAZO = Date.now() + TEMPO; const t0 = Date.now(); let w = null;
-  try { w = resolveW(g, o); } catch (e) { if (e.message !== 'LIMITE') throw e; }
+  try { w = resolveW(g, o); } catch (e) { if (e.message !== 'LIMITE' && !(e instanceof RangeError)) throw e; } // RangeError = tabela passou do limite do Map (16777216): conta como estouro
   return { w, st: ST, ms: Date.now() - t0, est: w === null }; }
 function rodaM(g, comL) { ST = novoST(); PRAZO = Date.now() + TEMPO; const t0 = Date.now(); let w = null, L = 0;
   if (comL) L = g.length - cobGulosa(compl(g), cheio(g.length));

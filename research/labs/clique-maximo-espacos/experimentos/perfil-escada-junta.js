@@ -265,13 +265,17 @@ function cliqueBusca(A) { const L = cliqueGulosoLista(A), r = rng(7), vistos = n
   for (const K of L) { const c = [...K].sort((a, b) => a - b).join(","); if (vistos.has(c)) continue; vistos.add(c);
     melhor = Math.max(melhor, buscaLocal(A, K, r)); if (++ini >= INICIOS) break; } return melhor; }
 if (process.env.GULOSO === "busca") cliqueGuloso = cliqueBusca;
+// Acréscimo (2026-11-10, §44): PECA=s troca a peça por plantado(m, p, s, rng(31)) (clique de s com grau camuflado);
+// SO_GULOSO=1 para depois do guloso. Imprime também o guloso velho, para comparar.
+const PECA = +(process.env.PECA || 0), SO_GULOSO = process.env.SO_GULOSO === "1";
 const pj = (H, t) => embaralha(perturba(juncao(H, t), 20, H.length, rng(11)), rng(5));
 const [t, m, p] = [+(process.argv[2] || 8), +(process.argv[3] || 30), +(process.argv[4] || 0.7)];
 const LIM = +(process.env.LIMITE || 3600000); setTimeout(() => { console.log(`PERFIL | interrompido em ${LIM} ms`); process.exit(0); }, LIM).unref();
-const H = sorteado(m, p, rng(31)), A = pj(H, t), V = [...Array(A.length).keys()];
+const H = PECA ? plantado(m, p, PECA, rng(31)) : sorteado(m, p, rng(31)), A = pj(H, t), V = [...Array(A.length).keys()];
 const wp = omega(H, [...Array(m).keys()]);
-console.log(`PERFIL | juncao de ${t} G(${m},${p}) sem 20 arestas | n ${A.length} | ω(peça) ${wp} | t·ω(peça) ${t * wp}`);
-let T = performance.now(); const k = cliqueGuloso(A); console.log(`PERFIL | guloso ${k} | ${(performance.now() - T).toFixed(0)} ms`);
+console.log(`PERFIL | juncao de ${t} ${PECA ? `plantado(${m},${p},${PECA})` : `G(${m},${p})`} sem 20 arestas | n ${A.length} | ω(peça) ${wp} | t·ω(peça) ${t * wp}`);
+let T = performance.now(); const k = cliqueGuloso(A); console.log(`PERFIL | guloso ${k} | ${(performance.now() - T).toFixed(0)} ms${SO_GULOSO ? ` | guloso velho ${cliqueGulosoLista(A)[0].length}` : ""}`);
+if (SO_GULOSO) process.exit(0);
 T = performance.now(); nEsc = 0; nDeg = 0; const tg = tPartido3(A, V, k);
 console.log(`PERFIL | teto do topo ${tg} | ${(performance.now() - T).toFixed(0)} ms | escadas ${nEsc} | degraus ${nDeg}`);
 if (tg <= k) console.log("PERFIL | prova no nivel 0");

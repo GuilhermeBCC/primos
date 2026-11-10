@@ -969,7 +969,7 @@ exato: 1 grafo em n = 8 e 2 em n = 10.
 - Os Lemas B e C e a redução à (★) deixam de ser necessários para a C4. Ficam como registro da primeira rota.
 - A (★) continua uma pergunta própria, **aberta**: "sob C4, cada K4 custa triângulos acima de Razborov".
 
-**Próximo passo natural (aberto, não testado).** O mesmo molde sugere que, para todo ω = k,
+**Próximo passo natural** (nota posterior, 2026-11-09: feito no §6o, condicional a GS). O mesmo molde sugere que, para todo ω = k,
 c_j² ≥ 4c_{j−1}c_{j+1} para 2 ≤ j ≤ k − 1 ⇒ só raízes reais. Seria o Kurtz sem a condição j = 1, que GS substituiria.
 O passo que falta é o análogo do Lema A, com k − 2 trocas de sinal.
 
@@ -987,8 +987,11 @@ Notação: P = Σ c_j x^j, com c_0 = 1, c_1 = n, ω = k. As razões são r_l = c
 **Teorema Ck (provado, condicional a GS do §6n).** Seja G um grafo com ω(G) = k ≥ 3 e c_j² ≥ 4c_{j−1}c_{j+1} para
 2 ≤ j ≤ k − 1. Então P_G só tem raízes reais.
 
-Para k = 3 isso é o Corolário 2 do §6k. Para k = 4 é a C4 do §6n. É o critério de Kurtz sem a condição j = 1
-(n² > 4m); o papel dela passa para GS e para o fato c_2 < n²/2.
+Para k = 3, o enunciado é o do Corolário 2 do §6k; para k = 4, o da C4 do §6n. A prova é outra: aqui o passo 1 é o
+Lema A geral, e o passo 3 é o absurdo c_2 ≥ 3n²/5.
+
+É um análogo do critério de Kurtz [LIDO — resumo de busca; lá a desigualdade é estrita], com ≥ e sem a condição
+j = 1 (n² > 4m). O papel dela passa para GS e para o fato c_2 < n²/2.
 
 *Prova.* A hipótese diz r_l ≤ r_{l−1}/4 para 2 ≤ l ≤ k − 1. Além disso, r_1 = c_2/n ≤ (n − 1)/2 < r_0/2.
 
@@ -1021,17 +1024,25 @@ Lema A.
 desigualdades podem ter raiz não real. **GS carrega o peso**, e a leitura do corpo dele está pendente (OP-973).
 
 **Conferência.**
-- **Teste abstrato do Lema A geral.** k de 4 a 9, 200000 sorteios por k, nas razões extremas e dentro delas: nenhum
-  sinal errado. A menor margem relativa foi cerca de 1,6·10⁻³ (fonte: `omega-geral-lema-a.js`).
+- **Teste abstrato do Lema A geral.** k de 4 a 9, 200000 sorteios distintos por k, nas razões extremas e dentro
+  delas: nenhum sinal errado. A menor margem relativa foi 1,55·10⁻³ (fonte: `omega-geral-lema-a.js`, gerador
+  mulberry32).
+  - Um teste exato à parte (BigInt), com razões nos limites e r_1 = r_0/2 exato, deu 0 falhas em 673830 verificações
+    [relato: subagente revisor, script fora do repositório].
 - **Classes até n = 9.**
   - ω = 3: 94300 grafos cumprem Ck, e 0 são não reais.
-  - ω = 4: 8839 cumprem, 0 não reais.
+  - ω = 4: 8839 cumprem (cumulativo n ≤ 9: 106 + 8733, como no §6n), 0 não reais.
   - ω de 5 a 9: **nenhum** grafo cumpre Ck (fonte: `omega-geral-ck.js`).
-- **Grafos aleatórios.** Só 1 grafo com ω = 5 cumpriu Ck (real). Nenhum com ω ≥ 6 cumpriu (fonte:
-  `omega-geral-aleatorio.js`).
-- **Por que é raro.** Um K_k sozinho já viola a última desigualdade: C(k, k−1)² = k² < 4·C(k, k−2) = 2k(k − 1) para
-  k ≥ 3. Ck exige muito mais K_{k−1} do que um único K_k fornece. Então, para ω ≥ 5, **o teorema não tem teste em
-  grafos**: só a prova e o teste abstrato.
+- **Grafos aleatórios** (fonte: `omega-geral-aleatorio.js 20000`, gerador mulberry32; 18331 polinômios distintos):
+  - ω = 4: 1040 cumprem Ck, 0 não reais.
+  - ω = 5: 116 cumprem Ck, 0 não reais.
+  - ω ≥ 6: nenhum cumpre.
+  - A primeira versão usava um gerador em double com período de cerca de 10⁴. Ela repetia grafos e dava só 1 caso
+    com ω = 5. O subagente revisor achou o defeito, e o gerador foi trocado.
+- **Por que é raro** [juízo, heurística]. G = K_k viola a última desigualdade: C(k, k−1)² = k² < 4·C(k, k−2) =
+  2k(k − 1) para k ≥ 3. É preciso ter K_{k−1} que não estejam dentro de nenhum K_k.
+- **Cobertura.** Para ω = 5, o teste em grafos se resume aos 116 aleatórios acima. Para ω ≥ 6 não há teste em grafos:
+  só a prova e o teste abstrato.
 
 **Precedência.** 1 consulta WebSearch (modo standard, 2026-11-09): "clique polynomial independence polynomial
 real-rooted sufficient condition coefficients a_k^2 >= 4 a_{k-1} a_{k+1} Kurtz graph". Nada encontrado. Isso não é
@@ -1052,7 +1063,7 @@ Estado: **rascunho**, condicional a GS, sem parecer do revisor-critico.
    provada aqui e JÁ CONHECIDA (Zhang 2012; Beaton–Brown–Cameron 2019; Ng 2022, que resolvem caminhos e ciclos por
    inteiro). Aberto: o resto das duas portas e os fatores maiores. Lemas do §6f e do §6g: casos do princípio de
    comates de Zhang 2012.
-4. **Desigualdade (n, m, t) para raízes reais em ω = 3** (§6d). RESPONDIDA no §6k, com Razborov como caixa-preta: exata 27t ≤ 9mn − 2n³ + 2(n² − 3m)^{3/2}; suficiente m² ≥ 4nt. Aberto: uma prova do critério exato sem Razborov (o Corolário 2 já tem uma, no §6n, condicional a GS). ω = 4 no §6l: regra geral (Proposição G) provada; Conjectura C4 (m² ≥ 4nt e t² ≥ 4mq ⇒ raízes reais) aberta, zero exceções até n = 10. §6m: C4 provada para 4m ≤ n² (elementar) e vazia acima de 8n²/27; aberta na janela, reduzida à desigualdade (★) q ≤ x·n·(t − T₋) sob C4. §6n: C4 PROVADA inteira, CONDICIONAL a Goldwurm–Santini (lido por resumo; OP-973), e o Corolário 2 do §6k sem Razborov; a (★) fica como pergunta própria, aberta. §6o: o análogo para todo ω está provado (Teorema Ck, condicional a GS); para ω ≥ 5 ele não tem teste em grafos, só o teste abstrato.
+4. **Desigualdade (n, m, t) para raízes reais em ω = 3** (§6d). RESPONDIDA no §6k, com Razborov como caixa-preta: exata 27t ≤ 9mn − 2n³ + 2(n² − 3m)^{3/2}; suficiente m² ≥ 4nt. Aberto: uma prova do critério exato sem Razborov (o Corolário 2 já tem uma, no §6n, condicional a GS). ω = 4 no §6l: regra geral (Proposição G) provada; Conjectura C4 (m² ≥ 4nt e t² ≥ 4mq ⇒ raízes reais) aberta, zero exceções até n = 10. §6m: C4 provada para 4m ≤ n² (elementar) e vazia acima de 8n²/27; aberta na janela, reduzida à desigualdade (★) q ≤ x·n·(t − T₋) sob C4. §6n: C4 PROVADA inteira, CONDICIONAL a Goldwurm–Santini (lido por resumo; OP-973), e o Corolário 2 do §6k sem Razborov; a (★) fica como pergunta própria, aberta. §6o: o análogo para todo ω está provado (Teorema Ck, condicional a GS); em ω = 5 há 116 grafos aleatórios de teste; em ω ≥ 6, só o teste abstrato.
 5. **I9 também quebra?** (§5) A pergunta aberta é onde cada degrau da escada I8 → I9 → … perde informação.
 6. **Precedência de I8/I9** (`OP-971`).
 

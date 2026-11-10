@@ -110,4 +110,4 @@ com `experimentos/polinomio-volta.js`, sobre todas as classes até n=8.
 - **2026-11-09, "generalizar para todo ω": Teorema Ck provado, condicional a Goldwurm–Santini (OP-973).**
   - Enunciado: ω=k ≥ 3 e c_j² ≥ 4c_{j−1}c_{j+1} para 2 ≤ j ≤ k−1 ⇒ raízes reais. É Kurtz sem a condição j=1.
   - Prova: Lema A geral (sinais alternados nos pontos de Kurtz) + GS + c_2 < n²/2.
-  - Teste abstrato do Lema A geral sem falha (`omega-geral-lema-a.js 9 200000`). Para ω ≥ 5 quase não há grafo que cumpra a hipótese (`omega-geral-ck.js`, `omega-geral-aleatorio.js`). §6o do consolidado.
+  - Teste abstrato do Lema A geral sem falha (`omega-geral-lema-a.js 9 200000`). Em ω=5, 116 grafos aleatórios cumprem a hipótese, todos reais; em ω ≥ 6, nenhum (`omega-geral-aleatorio.js 20000`, gerador corrigido). §6o do consolidado.

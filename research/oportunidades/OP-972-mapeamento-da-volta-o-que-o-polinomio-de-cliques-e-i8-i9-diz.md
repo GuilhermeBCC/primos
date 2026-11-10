@@ -119,3 +119,13 @@ com `experimentos/polinomio-volta.js`, sobre todas as classes até n=8.
 - 2026-11-09: Proposição V″ (§6o): os blocos em anel dão grafo 2-conexo que cumpre Ck para todo k ≥ 3; em ω = 5, n = 1260 (`omega-geral-uniao-cliques.js 5 5 20 anel`). Defeito no script de força bruta (comparação de c_j, j ≥ 2, desligada na entrada 41) achado e corrigido. Aberto: 3-conexo.
 - 2026-11-09: a (★) é FALSA sob C4. K_{19,19,3,1} (n=42) cumpre C4, está na janela e viola; 680 de 24785 4-partidos completos com n ≤ 150 violam (`omega4-estrela-multipartido.js 150`, sinal exato). Sob C4, (★) ⟺ x·n fica entre os dois maiores z. A C4 segue provada pelo §6n.
 - 2026-11-10: T-285 levou as Proposições V, V′, V″ e a refutação da (★) pela cadeia cientifico → critico → integrador. RC-T-285: sobreviveram, 3 achados menores aplicados; T-285 concluída. Nada promovido à superfície canônica.
+- **2026-11-10, "fechar a linha": a linha das raízes reais (§6d → §6o) está fechada. §6p do consolidado.**
+  - Critério de morte (b), parte raízes reais: a hipótese do mapa sobreviveu. Em ω = 3 a regra é uma desigualdade
+    exata em (n, m, t). Em ω ≥ 4 a regra exata é a Proposição G (pesos de um k-partido inflado); a forma direta, Ck,
+    é só suficiente (C4 cobre 18,1% dos reais com ω = 4 e n = 10, `omega4-raizes.js`).
+  - Para a volta: "só raízes reais" depende só das contagens de cliques; Ck não força forma (vale em desconexo,
+    conexo e 2-conexo).
+  - Para o clique máximo [juízo]: pouco; ω é o grau de P.
+  - Segue aberto, sem rodada marcada: 3-conexo, violador da (★) fora dos 4-partidos (n = 11..41), corpo de Fisher
+    1989, ω = 3 sem Razborov, precedências. Ainda abertas nesta OP: a precedência da fórmula de todo k e os gêmeos
+    de um join.

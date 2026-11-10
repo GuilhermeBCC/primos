@@ -43,3 +43,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | 25 | 2026-11-09 | arquiteto | chat 2026-11-09 | extensao | Andamento: Proposição V″ (2-conexo) e defeito do script corrigido | 417d6da37fd8 |
 | 26 | 2026-11-09 | arquiteto | chat 2026-11-09 | extensao | Andamento: (★) refutada | 3e7a71d02175 |
 | 27 | 2026-11-10 | arquiteto | T-285 | extensao | Andamento: T-285 concluída | d46a6b598254 |
+| 28 | 2026-11-10 | arquiteto | chat 2026-11-10 | extensao | Andamento: linha das raizes reais fechada (§6p do consolidado), com veredito do criterio (b) nessa parte e o que segue aberto na OP. | c9c1795603db |

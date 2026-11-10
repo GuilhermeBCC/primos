@@ -1233,6 +1233,56 @@ afirmação de ausência.
 
 Estado: **rascunho**, com parecer de mérito RC-T-284 (sobreviveu à refutação; 2 achados menores aplicados) e conformidade na T-284 (concluída, 2026-11-09). Não promovido à superfície canônica.
 
+### 6p. Fechamento da linha das raízes reais (§6d → §6o)
+
+Pedido do Guilherme (2026-11-10, "fechar a linha"). Esta seção só junta o que está nas seções acima. Não traz número
+novo: cada número abaixo repete um que já está na seção citada, com o script dela.
+
+**A pergunta que abriu a linha.** No §6d, a parte "raízes reais" da `OP-972` perguntava se os grafos com garra no
+complemento e só raízes reais (8124 até n = 8, `polinomio-volta.js`) cabem numa regra curta em (n, m, t). O
+critério de morte (b) da `OP-972` diz que a parte do mapa morre se não houver descrição menor que a lista.
+
+**O que a linha respondeu, degrau por degrau.**
+
+| ω | o que vale | estado | seção |
+|---|---|---|---|
+| ≤ 2 | sempre só raízes reais (Mantel) | provado; dentro de Chudnovsky–Seymour [LIDO — resumo de busca] | §6d |
+| todo | só raízes reais ⟺ as densidades de cliques são as de um k-partido completo inflado (Proposição G) | provado, sem parecer de mérito | §6l |
+| 3 | critério exato: 27t ≤ 9mn − 2n³ + 2(n² − 3m)^{3/2} | provado, sem parecer de mérito; a metade t ≥ T₋ é de Fisher 1989 [LIDO — resumo do autor, CMS 1998] | §6k |
+| 4 | C4 (m² ≥ 4nt e t² ≥ 4mq) basta | provado; RC-T-284 | §6n |
+| todo k ≥ 3 | Ck (c_j² ≥ 4c_{j−1}c_{j+1}, 2 ≤ j ≤ k−1) basta | provado; RC-T-284 | §6o |
+| todo k ≥ 3 | Ck tem exemplos desconexos, conexos e 2-conexos | provado; RC-T-285 | §6o |
+| 4 | a rota pela (★) não serve: a (★) é falsa sob C4 | refutado; RC-T-285 | §6m |
+
+**Veredito para o critério (b), na parte raízes reais: a hipótese do mapa sobreviveu.**
+- Em ω = 3 a descrição é **uma desigualdade** em (n, m, t), e ela é exata: separa todos os casos.
+- Em ω ≥ 4 há uma regra exata (Proposição G), mas ela pede achar pesos, não é uma desigualdade direta. O que se tem
+  em forma direta é só **suficiente**: Ck. Em ω = 4 e n = 10, a C4 cobre 18,1% dos grafos reais (`omega4-raizes.js`,
+  tabela do §6l). O resto não tem regra curta conhecida.
+
+**O que a linha diz do grafo (a volta).**
+- "Só raízes reais" depende só das contagens de cliques, e não da forma do grafo. A Proposição G diz isso de modo
+  exato. Por isso o §6b marca a propriedade como recuperável pelo I1.
+- Em ω = 3, nenhum grafo passa da borda de baixo (Fisher). Raiz não real só aparece acima da borda de cima (§6l,
+  "Leitura do §6k por esta régua").
+- A hipótese Ck não força forma: vale em grafo desconexo, conexo e 2-conexo (Proposições V, V′ e V″).
+
+**O que a linha diz para o clique máximo, que é o tema do lab** [juízo]. Pouco. ω é o grau de P e se lê direto, e
+saber que as raízes são reais não ajuda a achar a clique. O ganho desta linha é para a volta da `OP-972`, não para
+um algoritmo de clique.
+
+**O que fica aberto.** Nada disto impede o fechamento:
+- grafo 3-conexo que cumpra Ck com ω ≥ 5 [pergunta] (§6o);
+- violador da (★) fora dos 4-partidos completos, com n de 11 a 41: não foi buscado (§6m);
+- o corpo de Fisher 1989, que é pago e não foi lido (§6k);
+- uma prova do critério exato de ω = 3 sem Razborov (§7, item 4);
+- precedência da Proposição G, do Teorema Ck e das uniões de cliques: cada uma teve no máximo 1 consulta, e isso não é
+  afirmação de ausência.
+
+**Estado.** A linha está fechada como sequência de rodadas: só continua com pedido novo. C4, Ck, V, V′, V″ e a
+refutação da (★) têm parecer de mérito (RC-T-284 e RC-T-285). O §6k e a Proposição G não têm. Nada foi promovido à
+superfície canônica. Promover exige tarefa nova, com as quatro condições da barra (AGENTS.md §2.5).
+
 ## 7. O que está aberto (lista para a próxima rodada)
 
 1. **Precedência da fórmula de todo k** (§3, §4). Ler Hoede & Li 1994 pelo corpo e buscar "Taylor expansion of the
@@ -1246,7 +1296,8 @@ Estado: **rascunho**, com parecer de mérito RC-T-284 (sobreviveu à refutação
    provada aqui e JÁ CONHECIDA (Zhang 2012; Beaton–Brown–Cameron 2019; Ng 2022, que resolvem caminhos e ciclos por
    inteiro). Aberto: o resto das duas portas e os fatores maiores. Lemas do §6f e do §6g: casos do princípio de
    comates de Zhang 2012.
-4. **Desigualdade (n, m, t) para raízes reais em ω = 3** (§6d). RESPONDIDA no §6k (a metade t ≥ T₋ é o teorema de Fisher 1989): exata 27t ≤ 9mn − 2n³ + 2(n² − 3m)^{3/2}; suficiente m² ≥ 4nt. Aberto: uma prova do critério exato sem Razborov (o Corolário 2 já tem uma, no §6n). ω = 4 no §6l: regra geral (Proposição G) provada; Conjectura C4 (m² ≥ 4nt e t² ≥ 4mq ⇒ raízes reais) aberta, zero exceções até n = 10. §6m: C4 provada para 4m ≤ n² (elementar) e vazia acima de 8n²/27; aberta na janela, reduzida à desigualdade (★) q ≤ x·n·(t − T₋) sob C4. §6n: C4 PROVADA inteira, pela raiz de menor módulo (Corolário 3.4 de Csikvári, lido pelo corpo; OP-973 resolvida), e o Corolário 2 do §6k sem Razborov; a (★) foi refutada (K_{19,19,3,1}, fim do §6m). §6o: o análogo para todo ω está provado (Teorema Ck); em ω = 5 há 116 grafos aleatórios de teste; para todo k ≥ 3 a hipótese tem grafo 2-conexo (Proposições V, V′ e V″: blocos em anel; em ω = 5, n = 1260). Aberto [pergunta]: grafo 3-conexo que cumpra Ck com ω ≥ 5.
+4. **Desigualdade (n, m, t) para raízes reais em ω = 3** (§6d). RESPONDIDA no §6k (a metade t ≥ T₋ é o teorema de Fisher 1989): exata 27t ≤ 9mn − 2n³ + 2(n² − 3m)^{3/2}; suficiente m² ≥ 4nt. Aberto: uma prova do critério exato sem Razborov (o Corolário 2 já tem uma, no §6n). ω = 4 no §6l: regra geral (Proposição G) provada; Conjectura C4 (m² ≥ 4nt e t² ≥ 4mq ⇒ raízes reais) aberta, zero exceções até n = 10. §6m: C4 provada para 4m ≤ n² (elementar) e vazia acima de 8n²/27; aberta na janela, reduzida à desigualdade (★) q ≤ x·n·(t − T₋) sob C4. §6n: C4 PROVADA inteira, pela raiz de menor módulo (Corolário 3.4 de Csikvári, lido pelo corpo; OP-973 resolvida), e o Corolário 2 do §6k sem Razborov; a (★) foi refutada (K_{19,19,3,1}, fim do §6m). §6o: o análogo para todo ω está provado (Teorema Ck); em ω = 5 há 116 grafos aleatórios de teste; para todo k ≥ 3 a hipótese tem grafo 2-conexo (Proposições V, V′ e V″: blocos em anel; em ω = 5, n = 1260). Aberto [pergunta]: grafo 3-conexo que cumpra Ck com ω ≥ 5. **Linha fechada em 2026-11-10 (§6p)**: o que segue
+   aberto aqui só volta com pedido novo.
 5. **I9 também quebra?** (§5) A pergunta aberta é onde cada degrau da escada I8 → I9 → … perde informação.
 6. **Precedência de I8/I9** (`OP-971`).
 

@@ -10,6 +10,8 @@
 // k+1 vivos que formam clique dão ω = k+1 (§35); senão a busca comum roda só nos vivos). Sem CEDO. O primeiro que
 // prova vence e encerra o outro; LIMITE ms por grafo. Grafos: as famílias das §29, §33, §34.
 // Base copiada de escada-alvo.js.
+// Acréscimo (2026-11-10, §46): ESCADA=desce troca o nível 1 + núcleo do worker da escada pela escada que desce
+// do teto (§45), com temClique copiado de perfil-escada-junta.js.
 // Acréscimo (2026-11-10, §44): "P:t:m:p:s" = junção de t cópias de plantado(m,p,s,rng(31)) sem 20 arestas.
 // Acréscimo (2026-11-10, §42): GULOSO=busca troca o guloso do worker da escada por cliqueBusca (§41, copiado de
 // perfil-escada-junta.js).
@@ -255,6 +257,9 @@ function cliqueBusca(A) { const L = cliqueGulosoLista(A), r = rng(7), vistos = n
   for (const K of L) { const c = [...K].sort((a, b) => a - b).join(","); if (vistos.has(c)) continue; vistos.add(c);
     melhor = Math.max(melhor, buscaLocal(A, K, r)); if (++ini >= INICIOS) break; } return melhor; }
 if (process.env.GULOSO === "busca") cliqueGuloso = cliqueBusca;
+// existe K_m dentro de V0? B&B com cores (como omegaContado) que para no primeiro K_m achado (§45)
+function temClique(A, V0, m) { let achou = false; function cores(P) { const cl = []; for (const v of P) { let c = 0; while (cl[c] && cl[c].some(u => A[v][u])) c++; (cl[c] = cl[c] || []).push(v); } const o = []; cl.forEach((x, c) => x.forEach(v => o.push([v, c + 1]))); return o; }
+  (function rec(t, P) { nosBB++; if (achou) return; if (t >= m) { achou = true; return; } if (!P.length) return; const o = cores(P); for (let i = o.length - 1; i >= 0 && !achou; i--) { const [v, c] = o[i]; if (t + c < m) return; rec(t + 1, o.slice(0, i).map(([u]) => u).filter(u => A[v][u])); } })(0, V0); return achou; }
 const { Worker, isMainThread, parentPort, workerData } = require("worker_threads");
 const LIMITE = +(process.env.LIMITE || 3600000);
 const H3 = mycielski(mycielski(comp(ciclo(7)))), H4 = mycielski(mycielski(comp(ciclo(9))));
@@ -271,6 +276,9 @@ if (!isMainThread) { const { modo, A } = workerData, t0 = performance.now(), V =
   if (modo === "bb") { nosBB = 0; const w = omegaContado(A, V); parentPort.postMessage({ modo, w, ms: performance.now() - t0, info: `${nosBB} nos` }); }
   else { const k = cliqueGuloso(A), tg = tPartido3(A, V, k); let w = null, info = `guloso ${k}, teto ${tg}`;
     if (tg <= k) { w = k; info += ", nivel 0"; }
+    else if (process.env.ESCADA === "desce") { w = k; let passos = 0; // §45: desce m do teto até k+1
+      for (let mm = tg; mm > k; mm--) { passos++; const d = descascar(A, mm, 1); if (d.vivos >= mm && temClique(A, d.vivo, mm)) { w = mm; break; } }
+      info += `, desce ${passos} passos`; }
     else { const d = descascar(A, k + 1, 1); info += `, nivel 1, ${d.vivos} vivos`;
       if (d.vivos === 0) w = k;
       else if (d.vivos === k + 1 && d.vivo.every(a => d.vivo.every(b => a === b || A[a][b]))) { w = k + 1; info += " formam clique"; }

@@ -958,6 +958,78 @@ barato.
 Migrada em 2026-11-10 para [[research/labs/clique-maximo-espacos/forma-das-ausentes/forma-das-ausentes-2026-11-10.md]] (a pedido do Guilherme, conflito com o §5q). O número da seção fica
 aqui para as referências continuarem valendo.
 
+## 5r. O andador só para o clique máximo, com cortes (2026-11-10)
+
+Pedido do Guilherme ("pode continuar"). É o item 5 do §6. Um subagente (Opus) escreveu e rodou
+`experimentos/andador-clique-maximo.js`; o arquiteto, em chat, rodou de novo os comandos citados e escreveu esta
+seção.
+
+**O que muda em relação ao §5q.**
+
+- **W0:** o mesmo andador, mas cada estado guarda só o maior tamanho achado, e não o polinômio.
+- **W:** W0 com três cortes, cada um ligável sozinho.
+  - **DOM (dominância):** o estado X sai se há X′ ⊆ X na mesma tabela com valor(X′) ≥ valor(X) + |X∖X′|. A prova
+    está no cabeçalho do script e não passou por revisor.
+  - **COTA:** piso n − cob e teto pelo emparelhamento das ausentes (os dois do §7 da nota da zona); o estado que não
+    pode passar do piso sai.
+  - **COMP:** parte as ausentes em pedaços e descasca folhas antes.
+- **Referência:** ramifica-e-corta com cores gulosas (regra MCQ), reescrito no mesmo script.
+- **gerados** = estados montados pelo andador. **custo** = conta aproximada de operações, feita para comparar com o
+  MCQ. É contabilidade do subagente, não a do §31 de `pior-caso-passos.js`.
+
+**Conferência.** `node andador-clique-maximo.js conferir`: `645606 execucoes em 35867 grafos, todas = forca bruta`
+(todos os grafos rotulados com n ≤ 6 e 2000 aleatórios de n = 7 a 14). O controle `W0[mf] gerados = 65661` em
+P_53 repete os estados de F no §5q.
+
+**Todos os grafos com n = 6** (`node andador-clique-maximo.js todos 6`), média / máximo:
+
+| | gerados (ou nós) | custo |
+|---|---|---|
+| W0 | 14,925 / 31 | 85,28 / 222 |
+| W com os três cortes | 0,661 / 17 | 90,08 / 274 |
+| MCQ | 4,045 / 8 | 59,27 / 125 |
+
+**Aleatórios com n = 60** (`TEMPO_MS=15000 node andador-clique-maximo.js amostra "60:0.5:10;60:0.95:10"`, 10 grafos
+por linha, média / máximo):
+
+| p | W0 gerados | só DOM | só COTA | W completo gerados | W completo custo | MCQ custo |
+|---|---|---|---|---|---|---|
+| 0,5 | 96237,7 / 112294 | 15251,1 / 17685 | 27908,6 / 31297 | 14779,2 / 17634 | 3286839 / 4549100 | 14671 / 18274 |
+| 0,95 | 1515,6 / 2902 | 458,2 / 762 | 1385,8 / 2711 | 168,2 / 437 | 29301 / 74731 | 225903 / 1219651 |
+
+**Famílias** (`TEMPO_MS=20000 node andador-clique-maximo.js familias "juncao,Paley"`), custo:
+
+| grafo | n | ω | W0 | W completo | MCQ |
+|---|--:|--:|--:|--:|--:|
+| junção de 8 C5 | 40 | 16 | 648 | 3340 | 38302884 |
+| junção de 30 C5 | 150 | 60 | 2430 | 37275 | não rodou (estourou antes) |
+| Paley P_73 | 73 | 5 | 42618774 | 13179433 | 72025 |
+| Paley P_109 | 109 | 6 | 587973978 | 142208743 | 406544 |
+| Paley P_137 | 137 | 7 | não terminou em 20 s | não terminou | 943852 |
+
+[relato: subagente, saídas `and-*.txt` no scratchpad, não rodadas de novo] nos três grafos de teste DIMACS
+(brock200_2, san200_0.7_1, p_hat300-1), W não terminou em 20 s e o MCQ terminou. Os arquivos não estão no
+repositório; vieram do scratchpad de outra sessão.
+
+**Leitura.**
+
+- **Os cortes tiram muito, e não bastam.** Em p = 0,5, a dominância sozinha derruba os gerados de 96237,7 para
+  15251,1. Mesmo assim, o custo de W fica mais de 200 vezes acima do MCQ nessa linha (3286839 contra 14671).
+- **W ganha quando as ausentes têm forma simples.** Na junção de C5 o MCQ gasta 38302884 e W gasta 3340. Em grafo
+  quase completo (p = 0,95) W ganha na média e no pior da amostra (74731 contra 1219651).
+- **W perde feio quando as ausentes não têm forma.** Paley, p = 0,5 e os DIMACS. Ali as cores do MCQ cortam muito
+  mais do que os cortes do andador.
+- **A COTA custa caro onde não precisa.** Na junção de C5, W0 gasta 648 e W completo gasta 3340.
+- [juízo] O andador não é um algoritmo geral de clique máximo. Ele é uma **peça** para o caso "ausentes de forma
+  simples", e esse caso inclui famílias em que o MCQ explode. O passo natural é um misto: medir a largura das
+  ausentes do pedaço e escolher entre andador e cores. Não foi feito.
+- [juízo] No critério do lab (menos passos no pior caso), o pior caso medido de W é pior que o do MCQ. O ganho é
+  cobrir uma família em que o MCQ é exponencial, não baixar o pior caso geral.
+- **Precedência** [relato: subagente, de memória, NÃO LIDO]: programação dinâmica de conjunto independente máximo
+  por eliminação de vértices, poda por dominância, e MCQ de Tomita–Seki. Não reivindicar como novo.
+- Não conferido: fronteira acima de 30 vértices só é checada por W e MCQ darem o mesmo ω; uma semente por linha;
+  o custo é aproximado. Estado: exploratório, sem parecer de `revisor-critico`.
+
 ## 6. Próximos passos sugeridos
 
 1. Provar o "só se" do §2 para ciclos induzidos de comprimento ≥ 5.
@@ -967,5 +1039,7 @@ aqui para as referências continuarem valendo.
    Feito no §5n.
 4. ~~Dar à recursão do §5n um modo de usar a forma das ausentes (árvore, ciclo), que é onde ela explode sem
    precisar.~~ Feito no §5o (descascar) e no §5p (largura), hoje em [[research/labs/clique-maximo-espacos/forma-das-ausentes/forma-das-ausentes-2026-11-10.md]], e no §5q (andador de fronteira).
-5. Versão do andador do §5q só para o clique máximo: guardar o maior tamanho por estado, em vez do polinômio, e
-   cortar estados que não podem ganhar.
+5. ~~Versão do andador do §5q só para o clique máximo: guardar o maior tamanho por estado, em vez do polinômio, e
+   cortar estados que não podem ganhar.~~ Feito no §5r.
+6. Misto do §5r: em cada pedaço, medir a largura das ausentes e escolher entre o andador e o ramifica-e-corta com
+   cores.

@@ -1211,7 +1211,9 @@ scratchpad (`item8-C*.txt`, roteiros `item8*.sh`, calibração `calibra.js`).
 
 **Conferência.** `conferir` com várias combinações (`ORDEM=MA FRAC_A=0.25 PMIN=5 ORD_A=mg CONTA_MF=1 ORC0=1`;
 `KAPPA=1 ORD_A=mg CONTA_MF=1 COTA_DENTRO=0`; `KAPPA=0.3 BANCO0=0 ORC0=1 ...`): todas as `405537 execucoes em 36867
-grafos` iguais à força bruta. `node andador-clique-maximo.js conferir` continua com `645606 execucoes`, todas certas,
+grafos` iguais à força bruta. [relato: revisor] A combinação com `BANCO0=0` não exercita a corrida: o banco nunca
+deixa o teste passar, e ela tem 0 trocas. O revisor cobriu a corrida com `BANCO0=0.1` e `0.2` (2095 e 1251 trocas) em
+um teste próprio de 360 grafos [relato: revisor] com n de 20 a 30 contra o MCQ, sem discordância. `node andador-clique-maximo.js conferir` continua com `645606 execucoes`, todas certas,
 e o controle P_53 dá `65661`, IGUAL.
 
 **1. Quanto tempo vale uma unidade de custo.** `CONTA_MF=0|1 node calibra.js mf|mg` (15 grafos densos, n de 40 a
@@ -1248,6 +1250,7 @@ custo M ÷ MCQ por `node -e`:
 | Paley P_137 | 943852 | 2116078 | 2,24 |
 | G(140; 0,5) | 385857 | 1006436 | 2,61 |
 | G(60; 0,5) | 17128 | 157247 | 9,18 |
+| G(60; 0,9) | 217482 | 911348 | 4,19 |
 | G(100; 0,9) | 40230317 | 117238788 | 2,91 |
 | G(60; 0,95), média / máx. de 10 | 225903 / 1219651 | 99671 / 168291 | MCQ ÷ C9: 2,27 / 7,25 |
 | G(100; 0,95), média / máx. de 5 | 60662653 / 89200943 | 303441247 / 575785131 | 5,00 / 6,45 |
@@ -1258,17 +1261,23 @@ custo M ÷ MCQ por `node -e`:
 
 - No §5t, brock200_2 ficava em 17,55; agora fica em 2,17. O brock200_4 estourava e agora termina (1,90).
 - Nos grafos pequenos sem forma, o banco inicial pesa: G(60; 0,5) fica em 9,18. É o termo aditivo n·τ².
-- Em p_hat300-2, san200_0.7_1 e sanr200_0.7, o C9 estourou nesta rodada. O MCQ também ficou mais lento nela (p_hat300-2:
-  5732 ms, contra 2017 a 2136 ms antes): havia outro processo node na máquina. Com κ = 1, mas sem o banco, os três
-  tinham terminado a cerca de 2 vezes o custo do MCQ. Os tempos desta seção são ruidosos; as razões de custo não
-  dependem da carga.
+- Em p_hat300-2, san200_0.7_1 e sanr200_0.7, o C9 estourou o prazo de 20 s nesta rodada. Com `TEMPO_MS=60000` (mesma
+  configuração, `familias DIMACS`), custo e ms, MCQ contra C9, razões por `node -e`:
+  - p_hat300-2: 71301612 contra 137609162 (1,93); 4300 ms contra 40554 ms (9,43).
+  - san200_0.7_1: 6570581 contra 13481492 (2,05); 378 ms contra 3400 ms (8,99).
+  - sanr200_0.7: 101706950 contra 192026428 (1,89); 6082 ms contra 38747 ms (6,37).
+  - Então o estouro é de tempo, e não de custo: em custo o misto fica perto de 2 vezes; em tempo, de 6 a 9 vezes. A
+    unidade de custo ainda conta pouco o teste de largura e o andador. A primeira versão desta seção culpava outro
+    processo na máquina; o revisor mostrou que isso não tinha comando, e a medição acima desfaz a ideia.
 - Em tempo, san200_0.9_1 ficou em 12,06 vezes o MCQ (contra 35,30 no §5t).
 
 **Leitura.**
 
 - O que fazia o misto perder nos DIMACS não era a corrida em si, mas o teste de largura em cada nó. Com o banco, o
-  custo fora das corridas fica limitado a (1 + κ) vezes as pinturas do MCQ, mais um termo fixo.
-- [juízo] O misto agora tem um limite escrito nas duas partes: o teste custa no máximo κ·pinturas + n² + n·τ², e cada
+  custo fora das corridas fica ≤ custo total do MCQ + κ·pinturas + n² + n·τ² + um passo. [relato: revisor] Isso foi
+  conferido em 600 execuções [relato: revisor] (150 grafos com n de 30 a 59), com 0 violações; é medição, não prova. A versão "(1 + κ)
+  vezes só as pinturas" é falsa: 51 das 600 execuções [relato: revisor] passam dela, porque o laço dos filhos também custa.
+- [juízo] O misto agora tem um limite escrito nas duas partes: o teste custa no máximo κ·pinturas + n² + n·τ² + um passo, e cada
   corrida custa no máximo 8·min. O pior caso medido continua acima do MCQ (até 9,18 vezes, em grafo pequeno), mas não
   explode, e a união e a junção continuam polinomiais nas linhas medidas.
 - [hipótese] O termo n·τ² podia ser cobrado só quando a raiz tem chance de passar (por exemplo, pelo menor grau de

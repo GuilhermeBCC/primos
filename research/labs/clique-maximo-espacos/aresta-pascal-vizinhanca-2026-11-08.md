@@ -803,7 +803,10 @@ Pergunta do Guilherme: separar os componentes conexos muda o mínimo de ruins?
   Então buracos separados cobram cada um.
 - Para a conta, vale resolver cada componente sozinho. A busca exata cresce com 2^M, e os pares cruzados eram a
   maior parte de M nesse caso.
-- Não muda o pior caso [juizo]: G(n,p) com p fixo é conexo quase sempre, e o caso difícil é conexo.
+- Não muda o pior caso [juizo]. Para ω, os dois cortes já estão no repo: G partido dá ω = máximo das partes, e
+  complemento partido (junção) dá ω = soma (`claims-certas-2026-11-03.md`, P12). O caso aberto é o que nenhum dos
+  dois corta: a junção perturbada (mesmo arquivo, M14 e M47). Para as ruins a junção **não** soma: dois C5 ligados
+  por tudo têm mínimo 6 (tabela do §5l), e cada C5 sozinho tem 1.
 
 ## 5n. Recursão completa: o número da aresta ruim vira o mesmo problema num grafo menor (2026-11-10)
 

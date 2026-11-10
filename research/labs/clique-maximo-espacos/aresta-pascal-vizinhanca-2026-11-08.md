@@ -1095,16 +1095,21 @@ ou seja, a COTA piora o misto quase 9 vezes ali. Com n = 100 e p = 0,95, quatro 
 
 **Leitura.**
 
-- **O misto pega o que nenhum dos dois pega sozinho.** Na união, o MCQ é exponencial (a junção) e o W também (a
-  parte sem forma). O misto fica polinomial nas linhas medidas. É o primeiro grafo do lab em que a troca por nó,
-  e não por pedaço inteiro, muda a classe do custo.
-- **Fora disso, M(log) paga um pedágio pequeno.** Fica entre 1,09 e 2,23 vezes o MCQ (razões de custo por node -e: brock200_2 1,09, san200_0.7_1 2,23) em Paley, G(n; 0,5) e cinco
-  DIMACS. O pedágio é o teste de largura e as trocas em pedaços pequenos.
-- **O pior caso medido do misto é pior que o do MCQ.** São san200_0.9_1 e G(100; 0,95). Ali há muitas trocas em
-  pedaços de largura média, e cada uma custa caro. [juízo] Falta um critério de troca que compare o custo
-  esperado dos dois lados, e não só a largura.
-- **Na junção pura, o misto é mais caro que W sozinho** (2010810 contra 37275 em n = 150). A diferença vem da COTA
-  na raiz, que custa O(n²) por passo. [juízo] O misto devia chamar o andador sem a COTA quando a largura é muito
+- **Na união, o misto termina onde o MCQ estoura.** Com Paley P_53 no pedaço sem forma, o W sozinho também
+  estoura (t = 6), e só o misto termina. Com G(40; 0,5), o W sozinho termina (0,6 a 1,7 s), mas custa de 10 a 100
+  vezes o misto. O custo de M(log) cresce 16223, 84505, 266864, 642156, 2633068 para t = 4, 6, 8, 10, 14: é
+  compatível com polinomial nas linhas medidas, mas 5 pontos não separam polinômio de exponencial de base baixa.
+- **Fora disso, M(log) paga um pedágio.** Fica entre 1,09 e 2,23 vezes o MCQ (razões de custo por node -e: brock200_2 1,09, san200_0.7_1 2,23) em Paley, G(n; 0,5) e cinco
+  DIMACS. Em G(n; 0,9) e G(n; 0,95) com a COTA de dentro ligada é pior: G(60; 0,9) 665063 contra 217482 (3,06 vezes);
+  [relato: revisor, mesmo script, `TAUS=log familias "G(n, 0.9),G(n, 0.95)"`] G(100; 0,9) 104082708 contra 40230317
+  (2,59 vezes) e [relato: revisor] G(60; 0,95) 3306817 contra 352180 (9,39 vezes). O pedágio é o teste de largura e as trocas.
+- **O pior caso medido do misto é pior que o do MCQ.** São san200_0.9_1 e G(100; 0,95), onde o misto estoura e o
+  MCQ termina. [hipótese] Ali há muitas trocas em pedaços de largura média, e cada uma custa caro. [juízo] Falta
+  um critério de troca que compare o custo esperado dos dois lados, e não só a largura.
+- **Os números DIMACS não são regeneráveis pelo repositório**: os arquivos estão só no scratchpad. Pela §2.4 do
+  AGENTS.md, valem como não verificados até os arquivos entrarem no repositório ou a fonte publicada ser citada.
+- **Na junção pura, o misto é mais caro que W sozinho** (2010810 contra 37275 em n = 150). [hipótese, não medida]
+  A diferença vem da COTA na raiz, que custa O(n²) por passo. [juízo] O misto devia chamar o andador sem a COTA quando a largura é muito
   pequena.
 - [juízo] No critério do lab (menos passos no pior caso), o misto não baixa o pior caso geral. O que ele faz é
   fechar uma família em que os dois métodos, cada um sozinho, explodem.

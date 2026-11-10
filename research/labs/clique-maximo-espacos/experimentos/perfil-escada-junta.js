@@ -4,7 +4,7 @@
 // estado_documental: rascunho
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-11-09
-// atualizado_em: 2026-11-09
+// atualizado_em: 2026-11-10
 // Pedido do Guilherme (2026-11-09, claims-certas §39, M100): onde a escada trava na junção de t cópias de G(m,p).
 // Roda o caminho do worker "esc" de corrida-final.js numa só thread e mede cada fase: guloso, teto do topo
 // (tPartido3 com alvo k), descascar de nível 1 (cada vértice testado, com |N| e ms; detalha os testes ≥ 1000 ms)

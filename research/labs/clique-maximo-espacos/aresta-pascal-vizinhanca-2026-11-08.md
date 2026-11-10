@@ -775,6 +775,36 @@ amostra de n = 7, sempre com M ≤ 14: `34645` grafos.
 firme é: piso provado; igualdade em 34 de 34 grafos aleatórios resolvidos de n = 10 a 18 (§5k); diferença 1 em
 C5..C8; diferença 2 num grafo de 8 vértices.
 
+## 5m. Componentes separados somam (2026-11-10)
+
+Pergunta do Guilherme: separar os componentes conexos muda o mínimo de ruins?
+
+**Proposição.** Se G = A ⊔ B (nenhuma aresta entre A e B), então mín(G) = mín(A) + mín(B), e o piso também soma.
+
+*Prova.*
+- (≤) Primeiro tire os pares cruzados (a_i, b_j) em ordem lexicográfica. Na hora de (a_i, b_j), a vizinhança
+  comum é {a_k : k > i} ∪ {b_l : l > j}. Nenhum desses pares foi tirado ainda, então é clique: todo cruzado sai bom.
+  Sobra K_A ⊔ K_B. Daí em diante, a vizinhança comum de um par de A fica dentro de A. Então siga a melhor ordem de A
+  e depois a melhor de B.
+- (≥) Pegue qualquer ordem de G e olhe só os pares de A. Na hora de e ⊂ A, a vizinhança comum na ordem restrita
+  é CN_h(e) ∩ A. Se CN_h(e) é clique, o pedaço dela em A também é. Então a ordem restrita tem no máximo as ruins de A
+  da ordem de G. O mesmo vale para B.
+- Piso: um par cruzado tem N_G = ∅, logo é isolado em Γ. Pares de A só se ligam a pares de A (N_G(e) ⊂ A).
+  Assim Γ(G) = Γ(A) ⊔ Γ(B) ⊔ isolados, e M − α soma.
+
+**Teste:** `node experimentos/aresta-buracos.js componentes 300` (TEMPO_MS=20000). Pares aleatórios com A e B de 3 a
+5 vértices e n ≤ 9.
+- `pares 268 | abertos (limite) 0`.
+- mín(A ⊔ B) = mín(A) + mín(B) em `268`.
+- O piso soma em `268`.
+
+**Consequências.**
+- O caso "2C5 disjuntos" do §5l, que ficou "entre 0 e 2" por memória, tem mínimo 1 + 1 = 2 (C5 tem mínimo 1, §5l).
+  Então buracos separados cobram cada um.
+- Para a conta, vale resolver cada componente sozinho. A busca exata cresce com 2^M, e os pares cruzados eram a
+  maior parte de M nesse caso.
+- Não muda o pior caso [juizo]: G(n,p) com p fixo é conexo quase sempre, e o caso difícil é conexo.
+
 ## 6. Próximos passos sugeridos
 
 1. Provar o "só se" do §2 para ciclos induzidos de comprimento ≥ 5.

@@ -4,11 +4,12 @@
 // estado_documental: rascunho
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-11-09
-// atualizado_em: 2026-11-09
+// atualizado_em: 2026-11-10
 // Pedido do Guilherme ("Sim, segue", provar mínimo = M − α(Γ) ou +1; aresta-pascal-vizinhanca §5l).
 // Modo buracos: mínimo exato e piso em grafos com buracos (ciclos induzidos ≥ 5). Modo ddel: compara o mínimo com
 // d_del(G), o menor nº de arestas de G a apagar para ficar cordal.
-// Uso: node aresta-buracos.js buracos [nomes separados por vírgula] | ddel
+// Modo componentes (§5m): confere mínimo(A ⊔ B) = mínimo(A) + mínimo(B).
+// Uso: node aresta-buracos.js buracos [nomes separados por vírgula] | ddel | componentes [quantos]
 const modoB = process.argv[2];
 if (modoB === 'buracos') {
 const A = require('./aresta-minimo-medio.js');
@@ -47,4 +48,16 @@ for (const n of [5, 6, 7]) { const pares = []; for (let i = 0; i < n; i++) for (
     if (m >= d) ge++; else if (contra.length < 3) contra.push('min<ddel ' + JSON.stringify(g) + ` min ${m} ddel ${d}`);
     if (m === Math.max(lb, d)) eqmax++; else if (contra.length < 6) contra.push('max falha ' + JSON.stringify(g) + ` min ${m} piso ${lb} ddel ${d}`); } }
 console.log('grafos', t, '| min >= d_del em', ge, '| min = max(piso, d_del) em', eqmax); contra.forEach(c => console.log(c));
-} else console.log('uso: buracos [nomes] | ddel');
+} else if (modoB === 'componentes') {   // §5m: mínimo de G = A ⊔ B (sem arestas entre A e B) contra mínimo(A) + mínimo(B)
+const A = require('./aresta-minimo-medio.js');
+const minimo = g => { const P = A.preparar(g), r = A.rng(3); if (!P.M) return { v: 0, piso: 0 }; const UB = Math.min(...Array(100).fill(0).map(() => A.guloso(P, r))) + 1, x = A.exato(P, UB, 3e6); return { v: x.val, piso: A.cota(P, 0n) }; };
+const aleatG = (n, p, r) => { const g = Array(n).fill(0); for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) if (r() < p) { g[i] |= 1 << j; g[j] |= 1 << i; } return g; };
+const uniao = (a, b) => [...a, ...b.map(m => m << a.length)];
+const r = A.rng(2026); let t = 0, ig = 0, igPiso = 0, abertos = 0; const contra = [];
+for (let q = 0; q < Number(process.argv[3] || 300); q++) { const n1 = 3 + Math.floor(r() * 3), n2 = 3 + Math.floor(r() * 3); if (n1 + n2 > 9) continue;
+  const a = aleatG(n1, .3 + .5 * r(), r), b = aleatG(n2, .3 + .5 * r(), r), g = uniao(a, b);
+  const ma = minimo(a), mb = minimo(b), mg = minimo(g); if (ma.v === null || mb.v === null || mg.v === null) { abertos++; continue; } t++;
+  if (mg.v === ma.v + mb.v) ig++; else if (contra.length < 5) contra.push(JSON.stringify([a, b]) + ` min(G) ${mg.v} min(A)+min(B) ${ma.v + mb.v}`);
+  if (mg.piso === ma.piso + mb.piso) igPiso++; }
+console.log('pares', t, '| abertos (limite)', abertos, '| min(A u B) = min(A) + min(B) em', ig, '| piso(A u B) = piso(A) + piso(B) em', igPiso); contra.forEach(c => console.log(c));
+} else console.log('uso: buracos [nomes] | ddel | componentes [quantos]');

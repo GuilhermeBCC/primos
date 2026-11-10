@@ -1471,11 +1471,48 @@ a junção sem arestas tiradas tem ω = t·ω(peça), e tirar arestas só baixa 
   está entre 69 e 72 e sobram todos os 240. [hipotese] Se ω = 72, nenhum descascar com m ≤ 72 mata vértice que está
   num K_72, e o caminho para provar passa por achar o clique maior, não por um teto melhor.
 
+## 41. Guloso com busca local (acréscimo de 2026-11-10)
+
+Pedido do Guilherme: um guloso melhor, para o alvo da §33 não ficar baixo (M101, M102). Script:
+`experimentos/perfil-escada-junta.js` com `GULOSO=busca` (`GULOSO=busca node experimentos/perfil-escada-junta.js t m p`).
+O guloso novo, `cliqueBusca`, roda o guloso de antes a partir de todo vértice e pega os 10 melhores cliques
+distintos. De cada um, faz até 5000 passos de busca local: põe um vértice ligado a todo o clique, se houver;
+senão troca um vértice do clique por um de fora que só falta ligar a ele (troca de platô), e o que sai fica
+proibido por 7 passos (tabu). Sorteios com rng(7). Não usa nada da junção: vale para qualquer grafo.
+
+| grafo | n | t·ω(peça) | guloso velho (§39, §40) | guloso novo, ms | teto do topo | resultado | soma das fases, ms |
+|---|---|---|---|---|---|---|---|
+| **J:8:30:0.7** | 240 | 72 | **69** | **72**, 908 | 85 | nível 1, 0 vivos: ω = 72 | **8831** |
+| **J:4:50:0.7** | 200 | 44 | **43** | **44**, 383 | 44 | **nível 0**: ω = 44 | **1174** |
+| J:7:30:0.7 | 210 | 63 | 63 | 63, 682 | 71 | nível 1, 0 vivos | 10399 |
+| J:6:30:0.7 | 180 | 54 | — | 54, 438 | 61 | nível 1, 0 vivos | — |
+| J:4:40:0.7 | 160 | 40 | 40 | 40, 257 | 54 | nível 1, 0 vivos | — |
+| J:6:40:0.7 | 240 | 60 | 60 | 60, 907 | 81 | nível 1, 0 vivos | — |
+| J:4:40:0.5 | 160 | 28 | — | 26, 117 | 27 | nível 1, 0 vivos: ω = 26 | — |
+| J:6:40:0.5 | 240 | 42 | 41 | 41, 555 | 42 | nível 1, 0 vivos: ω = 41 | — |
+| J:4:60:0.6 | 240 | 36 | 36 | 36, 481 | 36 | nível 0 | — |
+| J:6:20:0.7 | 120 | 48 | — | 48, 103 | 48 | nível 0 | — |
+
+[relato: a soma das fases e as razões abaixo vêm de `node -e`, chat de 2026-11-10; "—" = não somado ou não impresso
+antes. As rodadas são numa só thread, sem a corrida.]
+
+- **M104.** Com o guloso novo, J:8:30:0.7 sai com ω = 72 em 8831 ms (soma das fases). Antes, nem a escada nem a
+  busca comum provavam em 3600006 ms (§39): mais de 407,7× melhor. O teto do topo continua 85; o que mudou foi o
+  alvo, e com m = 73 o descascar mata todos.
+- **M105.** J:4:50:0.7 passa de 492959 ms (§39, com núcleo de 159 vivos) para 1174 ms, 419,9×, e agora prova no
+  nível 0: o teto 44 já era igual a ω, só faltava o guloso achar 44.
+- **M106.** Nos grafos em que o guloso velho já acertava, o novo dá o mesmo k e custa de 103 a 908 ms. Em J:7:30:0.7
+  a soma passa de 8272 ms (§40) para 10399 ms; [hipotese] a diferença está quase toda no descascar (7734 contra
+  9635 ms), com o mesmo k, então é ruído da máquina e não custo do guloso.
+- [juizo] Isso desfaz o único exemplo de "lento para os dois" (M99). A família da teoria L4 continua sem exemplo
+  medido neste lab: para quebrar a escada nova, o grafo precisa enganar também a busca local.
+
 ## Próximo passo
 
 - Nos sorteados densos, o custo está no descascar de nível 2 (milhares de escadas). Medir se um teto mais barato
   por aresta (degrau só até r pequeno) basta ali, já que a busca comum gasta só 6486 a 49219 nós.
-- Guloso melhor nas junções (M102): clique guloso por pedaço, ou busca local, antes do teto. Medir em J:8:30:0.7.
+- Pôr `cliqueBusca` (§41) no worker da escada em `corrida-final.js` e rodar a corrida final de novo, com as junções J.
+- Procurar grafo que engane a busca local (§41) e o descascar juntos: por exemplo, clique plantado escondido em junção.
 - Quando o guloso erra por 1 (M101), subir o alvo: rodar o descascar com alvo k+1 antes do núcleo.
 - Baratear o teste "fecha K_{r+1}?" na montagem das peças (M86).
 - Entender por que a escada leva 446214 ms em t=12 e 1315 ms em t=14: qual teto fecha e qual não.

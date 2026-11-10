@@ -1,0 +1,108 @@
+// research-meta
+// id: research.labs.clique-maximo-espacos.experimentos.misto-andador-cores
+// tipo_documento: evidencia.codigo
+// estado_documental: rascunho
+// autoria: Guilherme Farias Lima
+// criado_em: 2026-11-10
+// atualizado_em: 2026-11-10
+// Item 6 do §6 de aresta-pascal-vizinhanca-2026-11-08.md (pedido do Guilherme, 2026-11-10): o misto do §5r.
+//  M(τ): o ramifica-e-corta com cores gulosas (regra MCQ de andador-clique-maximo.js / pior-caso-passos.js), mas em
+//   cada nó, com candidatos P (|P| ≥ τ+2), mede a largura gulosa das ausentes A[P] (eliminação por menor grau no
+//   grafo preenchido, abandonada assim que o menor grau passa de τ). Se a largura cabe em τ, o nó NÃO ramifica:
+//   resolve α(A[P]) com o andador do §5r (W[DOM+COTA,mf], sem COMP) usando como piso externo recorde − tam, e fecha.
+//   Correção: o andador devolve max(α(A[P]), piso) (piso só serve para cortar); tam + α(A[P]) é o melhor clique
+//   que contém o caminho atual, que é o que o ramo inteiro do MCQ devolveria. M(0) ≈ MCQ (largura 0 = P sem
+//   ausentes, um clique) e τ = ∞ = andador na raiz.
+//  nós = nós do MCQ; gerados = gerados somados das chamadas do andador; trocas = quantas vezes trocou;
+//  custo = mesma unidade de andador-clique-maximo.js (MCQ: |X| por operação de conjunto; andador: o dele), mais o
+//   teste de largura (+1 por vértice examinado por passo, +|S|² por preenchimento). O min-fill dentro do andador NÃO
+//   é contado em custo (como no §5r); os ms o pegam.
+// Uso: node misto-andador-cores.js conferir
+//      node misto-andador-cores.js familias [nomes] [arquivos DIMACS]
+//      node misto-andador-cores.js amostra "n:p:Q;..."
+// Ambiente: TEMPO_MS (prazo por execução, padrão 20000), TAUS (lista, padrão "4,8,12,16").
+'use strict';
+const path = require('path');
+const W = require('./andador-clique-maximo.js');
+const { andar, compl, induz, mk, aleat, mulberry32, naoArestas, omegaBruta, lerDimacs, bits, baixo, pc, cheio, BIT, confere } = W;
+const TEMPO = Number(process.env.TEMPO_MS || 20000);
+const TAUS = (process.env.TAUS || '4,8,12,16').split(',').map(Number);
+let MX;
+// largura gulosa de A[P] ≤ τ? (menor grau no grafo preenchido; abandona no primeiro passo com grau > τ)
+function largAte(A, P, tau) { const h = new Map(); for (const v of bits(P)) h.set(v, A[v] & P);
+  let vivo = P;
+  while (vivo) { let v = -1, bd = Infinity;
+    for (const w of bits(vivo)) { MX.custo++; const d = pc(h.get(w) & vivo); if (d < bd) { bd = d; v = w; if (d === 0) break; } }
+    if (bd > tau) return false;
+    const S = bits(h.get(v) & vivo); MX.custo += S.length * S.length;
+    for (let i = 0; i < S.length; i++) for (let j = i + 1; j < S.length; j++) { h.set(S[i], h.get(S[i]) | BIT[S[j]]); h.set(S[j], h.get(S[j]) | BIT[S[i]]); }
+    vivo &= ~BIT[v]; }
+  return true; }
+function gulosaCores(P, g) { const ordem = [], cor = []; let U = P, c = 0;
+  while (U) { c++; let Q = U; while (Q) { const v = baixo(Q); MX.custo += 1 + pc(Q); Q &= ~(g[v] | BIT[v]); U &= ~BIT[v]; MX.custo++; ordem.push(v); cor.push(c); } }
+  return [ordem, cor]; }
+function misto(g, tau) { const A = compl(g); let best = 0;
+  const expande = (tam, P) => { MX.nos++; confere();
+    if (!P) { if (tam > best) best = tam; return; }
+    if (pc(P) >= tau + 2 && largAte(A, P, tau)) { MX.trocas++;
+      const r = andar(induz(A, P), { dom: 1, cota: 1, comp: 0, ord: 'mf', piso: best - tam });
+      if (tam + r > best) best = tam + r; return; }
+    const [ordem, cor] = gulosaCores(P, g);
+    for (let i = ordem.length - 1; i >= 0; i--) { if (tam + cor[i] <= best) return; const v = ordem[i]; MX.custo += pc(P); expande(tam + 1, P & g[v]); P &= ~BIT[v]; MX.custo++; } };
+  expande(0, cheio(g.length)); return best; }
+function rodaMisto(g, tau) { MX = { nos: 0, custo: 0, trocas: 0 }; W.setST(W.novoST()); W.setPrazo(Date.now() + TEMPO); const t0 = Date.now(); let w = null;
+  try { w = misto(g, tau); } catch (e) { if (e.message !== 'LIMITE' && !(e instanceof RangeError)) throw e; }
+  const st = W.getST(); return { w, nos: MX.nos, trocas: MX.trocas, gerados: st.gerados, custo: MX.custo + st.custo, ms: Date.now() - t0, est: w === null }; }
+const cel = r => r.est ? `estourou (${r.ms} ms)` : `${r.nos}/${r.trocas}/${r.gerados}, ${r.custo}, ${r.ms}`;
+const modo = process.argv[2];
+if (modo === 'conferir') {
+  const taus = [0, 1, 2, 3, 4, 6, 100]; let tot = 0, nG = 0, trocou = 0;
+  const testa = (g, rot) => { const ref = omegaBruta(g); nG++;
+    for (const t of taus) { const r = rodaMisto(g, t); tot++; if (r.trocas) trocou++; if (r.w !== ref) { console.log('ERRO tau', t, rot, JSON.stringify(naoArestas(g)), r.w, ref); process.exit(1); } } };
+  for (let n = 1; n <= 6; n++) { const pares = []; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) pares.push([i, j]);
+    for (let E = 0; E < 2 ** pares.length; E++) testa(mk(n, pares.filter((_, k) => E >> k & 1)), `n=${n} E=${E}`); }
+  const rr = mulberry32(20261111);
+  for (let q = 0; q < 3000; q++) { const n = 7 + (q % 12), p = 0.05 + 0.9 * rr(); testa(aleat(n, p, 8000000 + q), `n=${n} p=${p.toFixed(3)} sem=${8000000 + q}`); }
+  console.log(`conferencia: ${tot} execucoes em ${nG} grafos (todos os rotulados n<=6 + 3000 aleatorios n=7..18, p uniforme [0,05;0,95], mulberry32 20261111, sementes 8000000+q), taus ${taus.join(',')}: todas = forca bruta; execucoes que trocaram para o andador: ${trocou}`);
+} else if (modo === 'familias' || modo === 'amostra') {
+  const ciclo = vs => vs.map((v, i) => [v, vs[(i + 1) % vs.length]]);
+  const range = (a, b, s = 1) => { const r = []; for (let i = a; i < b; i += s) r.push(i); return r; };
+  const juncaoC5 = t => { const E = range(0, t).flatMap(i => ciclo(range(5 * i, 5 * i + 5))); for (let a = 0; a < 5 * t; a++) for (let b = a + 1; b < 5 * t; b++) if (Math.floor(a / 5) !== Math.floor(b / 5)) E.push([a, b]); return mk(5 * t, E); };
+  const uniao = (g1, g2) => { const n1 = g1.length, E = []; for (let i = 0; i < n1; i++) for (const j of bits(g1[i])) if (j > i) E.push([i, j]); for (let i = 0; i < g2.length; i++) for (const j of bits(g2[i])) if (j > i) E.push([n1 + i, n1 + j]); return mk(n1 + g2.length, E); };
+  const ehQR = q => { const s = new Set(); for (let x = 1; x < q; x++) s.add(x * x % q); return s; };
+  const paley = q => { const R = ehQR(q), E = []; for (let a = 0; a < q; a++) for (let b = a + 1; b < q; b++) if (R.has(b - a)) E.push([a, b]); return mk(q, E); };
+  const cols = [['MCQ', g => { const m = W.rodaM(g, false); return m.est ? `estourou (${m.ms} ms)` : `${m.nos}, ${m.custo}, ${m.ms}`; }, g => W.rodaM(g, false)],
+    ...TAUS.map(t => [`M(${t})`, null, g => rodaMisto(g, t)])];
+  if (modo === 'familias') {
+    const Fs = {
+      'Paley P_q': { tam: [29, 53, 73, 109, 137], g: paley },
+      'juncao de t C5 (n=5t)': { tam: [4, 8, 14, 30], g: juncaoC5 },
+      'uniao disjunta: juncao t C5 + G(40,0.5)': { tam: [4, 6, 8, 10, 14], g: t => uniao(juncaoC5(t), aleat(40, .5, 4000000 + t)) },
+      'uniao disjunta: juncao t C5 + Paley P_53': { tam: [4, 6, 8, 10], g: t => uniao(juncaoC5(t), paley(53)) },
+      'complemento de C_n': { tam: [40, 120, 200], g: n => compl(mk(n, ciclo(range(0, n)))) },
+      'G(n, 0.5)': { tam: [60, 100, 140], g: n => aleat(n, .5, n * 100003 + 500 * 101 + 1) },
+      'G(n, 0.9)': { tam: [60, 100, 140], g: n => aleat(n, .9, n * 100003 + 900 * 101 + 1) },
+      'G(n, 0.95)': { tam: [60, 100, 140], g: n => aleat(n, .95, n * 100003 + 950 * 101 + 1) },
+    };
+    const arqs = process.argv.slice(4); if (arqs.length) Fs['DIMACS'] = { tam: arqs, g: a => lerDimacs(a), nome: a => path.basename(a) };
+    const sel = process.argv[3] && process.argv[3] !== 'todas' ? process.argv[3].split(',') : Object.keys(Fs);
+    console.log(`TEMPO_MS=${TEMPO}; MCQ: nos, custo, ms; M(tau): nos/trocas/gerados, custo, ms; coluna que estoura deixa de rodar nas linhas seguintes`);
+    for (const nome of Object.keys(Fs)) { if (!sel.some(s => nome.startsWith(s))) continue; const f = Fs[nome];
+      console.log(`== ${nome}`); console.log(`param | n | ausentes | omega | ${cols.map(c => c[0]).join(' | ')}`); const para = cols.map(() => false);
+      for (const t of f.tam) { const g = f.g(t); let ref = null; const out = [];
+        cols.forEach(([, , run], i) => { if (para[i]) { out.push('-'); return; } const r = run(g); if (r.est) { para[i] = true; out.push(`estourou (${r.ms} ms)`); return; }
+          if (ref === null) ref = r.w; else if (r.w !== ref) { console.log('ERRO discordam', nome, t, i, r.w, ref); process.exit(1); }
+          out.push(i === 0 ? `${r.nos}, ${r.custo}, ${r.ms}` : cel(r)); });
+        console.log(`${f.nome ? f.nome(t) : t} | ${g.length} | ${naoArestas(g).length} | ${ref ?? '?'} | ${out.join(' | ')}`); if (para.every(Boolean)) break; } }
+  } else {
+    console.log(`TEMPO_MS=${TEMPO}; celula = custo medio / MAX (estouros); grafos = aleat(n,p,n*100003+round(1000p)*101+q), sementes de andador-clique-maximo.js`);
+    console.log(`n | p | Q | ${cols.map(c => c[0]).join(' | ')} | trocas medias por tau`);
+    for (const lin of (process.argv[3] || '').split(';').filter(Boolean)) { const [n, p, Q] = lin.split(':').map(Number);
+      const S = cols.map(() => ({ s: 0, m: 0, ok: 0, e: 0, tr: 0 }));
+      for (let q = 1; q <= Q; q++) { const g = aleat(n, p, n * 100003 + Math.round(p * 1000) * 101 + q); let ref = null;
+        cols.forEach(([, , run], i) => { const r = run(g), o = S[i]; if (r.est) { o.e++; return; } o.ok++; o.s += r.custo; o.m = Math.max(o.m, r.custo); o.tr += r.trocas || 0;
+          if (ref === null) ref = r.w; else if (r.w !== ref) { console.log('ERRO discordam', n, p, q, i, r.w, ref); process.exit(1); } }); }
+      const c = o => o.ok ? `${(o.s / o.ok).toFixed(0)} / ${o.m}${o.e ? ` (${o.e})` : ''}` : `- (${o.e})`;
+      console.log(`${n} | ${p} | ${Q} | ${S.map(c).join(' | ')} | ${S.slice(1).map(o => o.ok ? (o.tr / o.ok).toFixed(1) : '-').join(', ')}`); }
+  }
+} else console.log('uso: conferir | familias [nomes] [arquivos DIMACS] | amostra "n:p:Q;..."');

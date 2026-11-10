@@ -115,7 +115,7 @@ function andar(A, o) {
   const { H, ordem } = o.ord === 'mg' ? minGrau(A) : minFill(A);
   const pos = new Array(k); ordem.forEach((v, i) => pos[v] = i);
   const todos = cheio(k);
-  let L = NEG; if (o.cota) { L = k - cobGulosa(A, todos); if (L >= tetoResto(A, todos)) { ST.fechouSemAndar++; return L; } }
+  let L = NEG; if (o.cota) { L = k - cobGulosa(A, todos); if (o.piso !== undefined && o.piso > L) L = o.piso; /* piso externo (misto): resposta vira max(α, piso) */ if (L >= tetoResto(A, todos)) { ST.fechouSemAndar++; return L; } }
   let fatores = []; // {esc, tab: Map<chave local, valor>, D}
   for (const v of ordem) {
     const N = bits(H[v]).filter(w => pos[w] > pos[v]), Ln = N.length, idxN = new Map(N.map((w, j) => [w, j]));
@@ -206,7 +206,9 @@ function lerDimacs(arq) { const buf = fs.readFileSync(arq); let n = 0, g; const 
   else for (const lin of buf.toString().split(/\r?\n/)) { const t = lin.trim().split(/\s+/); if (t[0] === 'p') { n = Number(t[2]); g = Array(n).fill(Z); } else if (t[0] === 'e' && t[1] !== t[2]) poe(t[1] - 1, t[2] - 1); }
   return g; }
 // ---------- modos ----------
-const modo = process.argv[2];
+const modo = require.main === module ? process.argv[2] : null; // carregado por require (misto-andador-cores.js): não roda modo
+module.exports = { andar, compl, induz, mk, aleat, mulberry32, naoArestas, omegaBruta, lerDimacs, cobGulosa, bits, baixo, pc, cheio, BIT, Z,
+  setST: s => { ST = s; }, getST: () => ST, novoST, setPrazo: t => { PRAZO = t; }, confere, rodaM };
 if (modo === 'conferir') {
   TEMPO = 1e9; let tot = 0, nG = 0; const combos = [];
   for (const ord of ['mf', 'mg']) for (let d = 0; d < 2; d++) for (let c = 0; c < 2; c++) for (let p = 0; p < 2; p++) combos.push(O(d, c, p, ord));
@@ -282,4 +284,4 @@ if (modo === 'conferir') {
         cel.push(`${m.nos}, ${m.custo}, ${m.ms}`); });
       console.log(`${f.nome ? f.nome(t) : t} | ${n} | ${naoArestas(g).length} | ${ref ?? '?'} | ${cel.join(' | ')} | ${lmf} | ${lmg}`);
       if (para.every(Boolean)) break; } }
-} else console.log('uso: conferir | todos <n> | amostra "n:p:Q;..." | familias [nomes] [arquivos DIMACS]');
+} else if (modo !== null) console.log('uso: conferir | todos <n> | amostra "n:p:Q;..." | familias [nomes] [arquivos DIMACS]');

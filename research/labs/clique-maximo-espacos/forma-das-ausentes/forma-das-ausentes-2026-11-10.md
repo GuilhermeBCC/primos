@@ -315,3 +315,34 @@ ordem natural e ordem de grau crescente; médias):
   agrupar vértices de 3 em 3, e um ganho de 12 para 11 por bloco a cada nível. É assintótico: o próprio artigo só
   ganha da força bruta acima de n ≈ 10^10000.
 - Não testado: n > 24 (a enumeração dos cliques do prefixo cresce), outras ordens e grafos não aleatórios.
+
+## 6. Claims fora do lab: algum ajuda? (2026-11-10)
+
+**Pedido do Guilherme.** Olhar os claims do projeto fora do lab e ver se algum ajuda no problema atual (expoente da
+busca por ω no pior caso). Fonte: as 80 linhas `| C-` de [[fontes-legadas/brain/REGISTRY.md]], filtradas à mão
+pelos títulos (`grep "^| C-" fontes-legadas/brain/REGISTRY.md`). Os que tocam grafos: C-021, C-074 a C-089,
+C-095 a C-099, C-112. Os outros são de primos, curvas elípticas e crivos.
+
+| claim | o que diz | serve aqui? |
+|---|---|---|
+| C-080 | C(G±e) = C(G) ± t²·C(G[N(u)∩N(v)]) | **É a mesma proposição do §1 de [[research/labs/clique-maximo-espacos/aresta-pascal-vizinhanca-2026-11-08.md]]**, registrada em 22/mai. Não é ferramenta nova; é precedência. O lab não a citava (`grep -rl "C-080" research/labs/clique-maximo-espacos` vazio antes desta seção). |
+| C-112 | SRGs cospectrais com os mesmos parâmetros não se separam por nenhum nível 𝒫_k, e 𝒫_k ≡ f(A,…,A^k) (C-097) | **Sim, como barreira.** Ver abaixo. |
+| C-076 | ω(P_p) em O(p^1.88), condicional | Não. A condição esconde ω(P_p) = O(log p) (dossiê de C-076, entrada 6 do log, OP-178), e C-081 não regenera (OP-105). Só Paley. |
+| C-077, C-082, C-083, C-085 | poda e variância do excesso em Paley | Não para o pior caso: medidos só em Paley (C-077 só em P₁₇). |
+| C-095 a C-099, C-088, C-089, C-096 | invariantes para isomorfismo | Não decidem ω; servem para separar grafos. |
+| C-021, C-078, C-079 | analogias e padrões em Paley | Não. |
+
+**A barreira de C-112, conferida.** `node experimentos/torre-shrikhande.js`:
+
+| grafo | graus | tr(A^k), k = 2..6 | cliques por tamanho | ω |
+|---|---|---|---|---|
+| Shrikhande | 6 | 96 192 1536 7680 47616 | 1 16 48 32 | 3 |
+| torre 4×4 | 6 | 96 192 1536 7680 47616 | 1 16 48 32 8 | 4 |
+
+Os dois têm os mesmos passeios fechados até k = 6 e ω diferente.
+
+- [juizo] **Lição para a cadeia:** nenhum número feito só de passeios (A, A², …, espectro) decide ω. Contar
+  passeios é polinomial, então essa porta está fechada por exemplo, não por teorema geral. Os nossos números (estados
+  CN(X)∩resto, polinômio de cliques, posto do corte) não são feitos de passeios: eles veem quem está junto de quem,
+  e por isso separam os dois (8 cliques de tamanho 4 contra 0).
+- Nenhum claim fora do lab dá um corte ou uma ordem que baixe o expoente medido nos §4 e §5.

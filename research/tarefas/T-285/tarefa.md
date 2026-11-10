@@ -4,14 +4,14 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-285
-estado_operacional: criada
+estado_operacional: resultado_entregue
 papel: agente-cientifico
 lab: research/labs/clique-maximo-espacos
 classe: pesquisa
 prioridade: 5
 criterio_de_morte: Morre se o revisor-critico achar falha nao reparavel na prova de V, V' ou V'' (contagem de cliques em grafos de blocos, 2-conexidade) ou no contraexemplo da (★); nesse caso o item volta a aberto no consolidado.
 criado_em: 2026-11-10T02:58:56.803Z
-atualizado_em: 2026-11-10T02:58:56.803Z
+atualizado_em: 2026-11-10T03:03:07.247Z
 ---
 
 # T-285 — Revisao das Proposicoes V, V' e V'' (hipotese Ck tem grafo, conexo e 2-conexo) e da refutacao da (★)

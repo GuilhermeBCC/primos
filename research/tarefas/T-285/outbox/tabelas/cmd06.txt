@@ -1,0 +1,4 @@
+--- força bruta moinho: 400 grafos, 0 divergências da fórmula (c_0..c_7), 4 2-conexos
+--- força bruta arvore: 400 grafos, 0 divergências da fórmula (c_0..c_7), 3 2-conexos
+--- força bruta anel: 400 grafos, 0 divergências da fórmula (c_0..c_7), 400 2-conexos
+EXIT=0

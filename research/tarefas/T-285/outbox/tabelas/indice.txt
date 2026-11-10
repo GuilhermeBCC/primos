@@ -1,0 +1,11 @@
+cmd01: node experimentos/omega-geral-uniao-cliques.js 3 12 0 construcao  (1 s)
+cmd02: node experimentos/omega-geral-uniao-cliques.js 6 8 8  (6 s)
+cmd03: node experimentos/omega-geral-uniao-cliques.js 3 12 0 construcao moinho  (2 s)
+cmd04: node experimentos/omega-geral-uniao-cliques.js 6 8 8 moinho  (6 s)
+cmd05: node experimentos/omega-geral-uniao-cliques.js 6 6 20 moinho  (0 s)
+cmd06: node experimentos/omega-geral-uniao-cliques.js 3 2 0 forca  (0 s)
+cmd07: node experimentos/omega-geral-uniao-cliques.js 3 12 0 construcao anel  (3 s)
+cmd08: node experimentos/omega-geral-uniao-cliques.js 5 5 20 anel  (0 s)
+cmd09: node experimentos/omega-geral-uniao-cliques.js 6 6 20 anel  (0 s)
+cmd10: node experimentos/omega4-estrela-multipartido.js 150  (1 s)
+FIM

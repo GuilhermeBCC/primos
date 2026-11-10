@@ -1,0 +1,5 @@
+k=5: n=1260  N_s (s=2..k) = [140, 462, 64, 1]
+   c = [1, 1260, 1920, 728, 69, 1]
+   razões c_j²/(c_{j−1}c_{j+1}), j=2..k−1: 4.018 4.000 6.539
+   Sturm: 5 raízes reais distintas, grau do mdc(P,P') = 0, grau 5 → consistente com só reais
+EXIT=0

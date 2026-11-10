@@ -1,0 +1,11 @@
+n ≤ 150: 24785 grafos 4-partidos completos com C4 na janela; 680 violam a (★) (sinal exato); 0 com folga exatamente 0
+menor n com violação: 42
+  K_{19,19,3,1}: n=42 m=516 t=1558 q=1083
+  K_{20,20,3,1}: n=44 m=563 t=1720 q=1200
+  K_{21,21,3,1}: n=46 m=612 t=1890 q=1323
+  K_{22,22,3,1}: n=48 m=663 t=2068 q=1452
+  K_{23,23,3,1}: n=50 m=716 t=2254 q=1587
+  K_{23,23,4,1}: n=51 m=763 t=2829 q=2116
+  K_{24,24,2,1}: n=51 m=722 t=1824 q=1152
+  K_{24,24,3,1}: n=52 m=771 t=2448 q=1728
+EXIT=0

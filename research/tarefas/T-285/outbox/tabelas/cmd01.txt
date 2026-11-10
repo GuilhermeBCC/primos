@@ -1,0 +1,12 @@
+--- construção explícita
+k=3: N_k=1, n tem 5 dígitos; Ck vale; razões 16386.250; Sturm 3 reais distintas de 3 (mdc grau 0)
+k=4: N_k=1, n tem 11 dígitos; Ck vale; razões 32770.000 7.999; Sturm 4 reais distintas de 4 (mdc grau 0)
+k=5: N_k=1, n tem 19 dígitos; Ck vale; razões 65538.000 7.999 7.999; Sturm 5 reais distintas de 5 (mdc grau 0)
+k=6: N_k=1, n tem 28 dígitos; Ck vale; razões 131074.000 7.999 7.999 7.999; Sturm 6 reais distintas de 6 (mdc grau 0)
+k=7: N_k=1, n tem 38 dígitos; Ck vale; razões 262146.000 7.999 7.999 7.999 7.999; Sturm 7 reais distintas de 7 (mdc grau 0)
+k=8: N_k=1, n tem 50 dígitos; Ck vale; razões 524290.000 7.999 7.999 7.999 7.999 7.999; Sturm 8 reais distintas de 8 (mdc grau 0)
+k=9: N_k=1, n tem 64 dígitos; Ck vale; razões 1048578.000 7.999 7.999 7.999 7.999 7.999 7.999; Sturm 9 reais distintas de 9 (mdc grau 0)
+k=10: N_k=1, n tem 79 dígitos; Ck vale; razões 2097154.000 7.999 7.999 7.999 7.999 7.999 7.999 7.999; Sturm 10 reais distintas de 10 (mdc grau 0)
+k=11: N_k=1, n tem 96 dígitos; Ck vale; razões 4194306.000 7.999 7.999 7.999 7.999 7.999 7.999 7.999 7.999; Sturm 11 reais distintas de 11 (mdc grau 0)
+k=12: N_k=1, n tem 114 dígitos; Ck vale; razões 8388610.000 7.999 7.999 7.999 7.999 7.999 7.999 7.999 7.999 7.999; Sturm 12 reais distintas de 12 (mdc grau 0)
+EXIT=0

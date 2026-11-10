@@ -1,0 +1,5 @@
+k=6: n=478561  N_s (s=2..k) = [0, 214967, 15866, 256, 1]
+   c = [1, 478561, 742672, 281011, 17161, 262, 1]
+   razões c_j²/(c_{j−1}c_{j+1}), j=2..k−1: 4.101 6.195 4.000 4.000
+   Sturm: 6 raízes reais distintas, grau do mdc(P,P') = 0, grau 6 → consistente com só reais
+EXIT=0

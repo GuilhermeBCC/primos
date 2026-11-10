@@ -82,7 +82,8 @@ const corre_tmax = tau => typeof tau === "string" && tau[0] === "c" ? Number(tau
 const ORC_M = new Error('ORC_M');
 function misto(g, tau) { const A = compl(g); let best = 0, limM = Infinity, banco = BANCO0 * (g.length * g.length + (ADIADO || RHO >= 0 ? 0 : (corre_tmax(tau) ** 2) * g.length));
   if (RHO >= 0 && !ADIADO && g.length) { const c0 = MX.custo; const d = mmdMais(A, cheio(g.length)); // crédito da raiz (item 9, §5v): n·τ² só se MMD+(A) ≤ RHO·τ; o custo da MMD+ entra no custo
-    MX.mmdRaiz = d; if (d <= RHO * corre_tmax(tau)) banco += BANCO0 * (corre_tmax(tau) ** 2) * g.length; banco -= MX.custo - c0; } // banco do teste de largura (KAPPA > 0): começa em BANCO0·(n² + n·τ²) (o preço de um teste inteiro na raiz), recebe κ × cada pintura; total dos testes ≤ κ·(pinturas) + banco inicial + um passo
+    MX.mmdRaiz = d; if (d <= RHO * corre_tmax(tau)) banco += BANCO0 * (corre_tmax(tau) ** 2) * g.length;
+    if (process.env.RAIZ_COBRA === '1') banco -= MX.custo - c0; } // padrão: a MMD+ da raiz é custo fixo (≈ n²) fora do banco; cobrá-la do banco o zerava e fazia a união explodir (§5v) // banco do teste de largura (KAPPA > 0): começa em BANCO0·(n² + n·τ²) (o preço de um teste inteiro na raiz), recebe κ × cada pintura; total dos testes ≤ κ·(pinturas) + banco inicial + um passo
   const corre = typeof tau === 'string' && tau[0] === 'c', tmax = corre ? Number(tau.slice(1)) : 0;
   const puro = (tam, P) => { MX.nos++; confere(); if (MX.custo > limM) throw ORC_M;
     if (!P) { if (tam > best) best = tam; return; }
@@ -106,7 +107,8 @@ function misto(g, tau) { const A = compl(g); let best = 0, limM = Infinity, banc
       if (KAPPA > 0) { const c1 = MX.custo; cores = gulosaCores(P, g); // pinta antes; o teste de largura gasta do banco
         banco += KAPPA * (MX.custo - c1);
         if (!ADIADO) { let passa = true;
-          if (MMD) { if (banco >= m * m) { const c3 = MX.custo; passa = mmdMais(A, P) <= tmax; banco -= MX.custo - c3; if (!passa) MX.filtroMMD = (MX.filtroMMD || 0) + 1; } else passa = false; }
+          if (MMD) { const lim = RHO >= 0 ? RHO * tmax : tmax; if (tam === 0 && MX.mmdRaiz !== undefined) passa = MX.mmdRaiz <= lim; // raiz: MMD+ já calculada no início, sem cobrar de novo
+            else if (banco >= m * m) { const c3 = MX.custo; passa = mmdMais(A, P) <= lim; banco -= MX.custo - c3; } else passa = false; if (!passa) MX.filtroMMD = (MX.filtroMMD || 0) + 1; }
           if (passa) { const c2 = MX.custo; const ok = largAte(A, P, tmax, banco); banco -= MX.custo - c2; if (ok) { corrida(tam, P); return; } } }
         else { // item 9 (§5v): só começa o que o banco já paga inteiro; MMD+ (cota inferior) filtra antes do teste caro
           let passa = true;

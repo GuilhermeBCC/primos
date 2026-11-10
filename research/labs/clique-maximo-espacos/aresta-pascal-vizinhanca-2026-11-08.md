@@ -1285,6 +1285,68 @@ custo M ÷ MCQ por `node -e`:
 - Não conferido: sem parecer de `revisor-critico`; DIMACS fora do repositório (§2.4); uma semente por linha nas
   famílias; a calibração usa poucos ms por grafo.
 
+## 5v. Filtrar o crédito da raiz: ganha nos sem forma, perde a união (2026-11-10)
+
+Pedido do Guilherme ("Sim, item 9"). É o item 9 do §6. O arquiteto escreveu e rodou em chat. As mudanças são
+variáveis de ambiente novas de `experimentos/misto-andador-cores.js` (o padrão reproduz o §5u): `ADIADO`, `MMD`,
+`RHO`, `RAIZ_COBRA`. As saídas estão no scratchpad desta sessão, que mudou de pasta no meio do trabalho:
+`C:\Users\guilh\AppData\Local\Temp\claude\0a824a9529cd4241\4554c4d9-2fe6-495d-b5a2-ea1f64827407\scratchpad`
+(`item9-C*.txt`, roteiros `item9*.sh`, `larguras.js`). As cópias dos DIMACS foram para lá.
+
+**Conferência.** `conferir` com `ADIADO=1`, `ADIADO=1 MMD=1`, `ADIADO=1 MMD=1 BANCO0=0.2 KAPPA=3 ORC0=1`,
+`RHO=0.5 MMD=1 KAPPA=1 ...` e `RHO=0 MMD=1 KAPPA=0.3 BANCO0=0.2 ORC0=1`: todas as `405537 execucoes em 36867 grafos`
+iguais à força bruta, e todas com corridas (a menor tem 155639 trocas).
+
+**1. As cotas baratas não separam os casos na raiz.** `node larguras.js <DIMACS>`, largura das ausentes A na raiz:
+
+| grafo | menor grau | degeneração | MMD+ | largura gulosa |
+|---|--:|--:|--:|--:|
+| junção 30 C5 | 2 | 2 | 2 | 2 |
+| G(60; 0,5) | 20 | 22 | 26 | 48 |
+| G(100; 0,95) | 0 | 3 | 10 | 29 |
+| san200_0.9_1 | 8 | 14 | 34 | 74 |
+| Paley P_137 | 68 | 68 | 68 | 125 |
+
+MMD+ é a eliminação pelo menor grau com contração no vizinho de menor grau; o maior grau visto é cota inferior da
+largura de árvore [relato: técnica conhecida, de memória, NÃO LIDO]. Em G(60; 0,5) nenhuma cota passa de τ = 40,
+mas a largura gulosa passa (48). Por isso o teste da raiz roda e falha ali, e é ele que custa o 9,18 do §5u.
+
+**2. As variantes.** Todas com `COTA_DENTRO=0 TAUS=c40 ORD_A=mg CONTA_MF=1 KAPPA=1 BANCO0=1`:
+- C9: o §5u (banco começa em n² + n·τ²).
+- C11 (`ADIADO=1 MMD=1`): o banco começa em n²; um teste só começa se o saldo cobre o preço cheio; MMD+ filtra antes.
+- C12 (`RHO=0.5 MMD=1`): o crédito n·τ² da raiz só entra se MMD+(A) ≤ τ/2; MMD+ filtra cada nó com limite τ.
+- C15: como C12, mas o filtro de cada nó usa ρ·τ, e a MMD+ da raiz é custo fixo, fora do banco.
+
+Custo (razão M ÷ MCQ por `node -e` quando os dois terminam):
+
+| grafo | MCQ | C9 | C11 | C12 | C15 |
+|---|--:|--:|--:|--:|--:|
+| G(60; 0,5) | 17128 | 157247 (9,18) | 34326 (2,00) | 37069 (2,16) | 41001 (2,39) |
+| Paley P_137 | 943852 | 2116078 (2,24) | 1710473 (1,81) | 1961262 (2,08) | 2000841 |
+| brock200_2 | 1420604 | 3076044 (2,17) | 2641178 (1,86) | 2659138 (1,87) | 2713562 (1,91) |
+| san200_0.9_1 | 139263543 | 530058682 (3,81) | 272441163 (1,96) | 285371114 (2,05) | estourou em 60 s |
+| junção 30 C5 (MCQ estoura) | — | 30570 | estoura já em t = 14 | 54060 | 42315 |
+| união t = 10 (MCQ estoura) | — | 50551 | estoura | estoura | 6135762 |
+| união t = 14 | — | 126707 | não rodou | não rodou | estoura |
+| G(100; 0,95), 5 grafos | 60662653 média | 303441247 | 3 de 5 estouram | 303453588 | 303447417 |
+
+**Leitura.**
+
+- **Nenhuma variante ganha em tudo.** C11 e C12 tiram o 9,18 de G(60; 0,5) e deixam os DIMACS e Paley entre 1,81 e
+  2,16 vezes o MCQ. Mas perdem a união, que o C9 fecha.
+- **Por que a união perde.** Na união, a junção só aparece depois de um ramo, num pedaço de largura 2. Para trocar
+  ali, o banco precisa ter saldo naquele nó. O C9 tinha a sobra do n·τ² inicial. Nas variantes novas, o teste e a
+  MMD+ dos nós de cima gastam o pouco que há, e o nó da junção chega sem saldo. C15 vai um pouco mais longe
+  (t = 8 com 74655, t = 10 com 6135762) e ainda estoura em t = 14.
+- **A lição** [juízo]: a regra que para de gastar à toa nos grafos sem forma é a mesma que deixa a união sem saldo.
+  Com um banco só, global, as duas metas brigam. [hipótese] Um banco por ramo (cada filho recebe a sua parte), ou
+  testar primeiro os nós menores, separaria as duas. Não foi testado.
+- **Tempos.** Nas rodadas C14 e C15 o MCQ ficou mais lento (p_hat300-2: 5741 e 5040 ms contra
+  2316 ms no C9 da rodada `item9-C9.txt`, razões 2,48 e 2,18 por `node -e`). O san200_0.9_1 do C15 estourou em 60 s nessas condições; em custo, não se
+  sabe. As razões de custo das linhas que terminaram não dependem da carga.
+- O §5u continua a configuração padrão. As variantes ficam no script, desligadas.
+- Não conferido: sem parecer de `revisor-critico`; DIMACS fora do repositório (§2.4); uma semente por linha.
+
 ## 6. Próximos passos sugeridos
 
 1. Provar o "só se" do §2 para ciclos induzidos de comprimento ≥ 5.
@@ -1304,5 +1366,7 @@ custo M ÷ MCQ por `node -e`:
 8. ~~Apertar a corrida do §5t: contar o min-fill e os Map do andador no custo (para custo seguir tempo), dar ao
    andador só uma fração do orçamento, e não correr em pedaço pequeno (o piso |P|² domina em brock200_2).~~ Feito no
    §5u: o custo escondido era o teste de largura, e o banco o limita.
-9. Cobrar o termo n·τ² do banco do §5u só quando a raiz pode passar no teste (menor grau de A como filtro), para
-   G(60; 0,5) não pagar 9 vezes o MCQ. E rodar de novo os DIMACS do §5u com a máquina livre.
+9. ~~Cobrar o termo n·τ² do banco do §5u só quando a raiz pode passar no teste (menor grau de A como filtro), para
+   G(60; 0,5) não pagar 9 vezes o MCQ. E rodar de novo os DIMACS do §5u com a máquina livre.~~ Feito no §5v: tira o 9,18, mas perde a união; o §5u fica como padrão.
+10. Banco por ramo (cada filho recebe a sua parte do saldo) ou teste dos nós menores primeiro, para o misto ganhar
+    em G(60; 0,5) sem deixar a união sem saldo (§5v).

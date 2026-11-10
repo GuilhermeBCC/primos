@@ -33,3 +33,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | 15 | 2026-11-09 | arquiteto | pedido do Guilherme em chat: provar o cúbico da C4 | extensao | Andamento: rodada 'provar o cúbico da C4' (§6m do consolidado) | d1ec48fb4017 |
 | 16 | 2026-11-09 | arquiteto | pedido do Guilherme em chat: provar a (★) | extensao | Andamento: rodada 'provar a (★)' (§6n do consolidado: C4 provada) | 60a3dab2b887 |
 | 17 | 2026-11-09 | arquiteto | parecer do subagente revisor em chat | correcao | Andamento da rodada 'provar a (★)' rebaixado a 'condicional a Goldwurm–Santini' após parecer do subagente revisor; aponta OP-973 | 54cbd9b35afd |
+| 18 | 2026-11-09 | arquiteto | pedido do Guilherme em chat: generalizar para todo ω | extensao | Andamento: rodada 'generalizar para todo ω' (§6o do consolidado) | 9ee071ab6d7a |

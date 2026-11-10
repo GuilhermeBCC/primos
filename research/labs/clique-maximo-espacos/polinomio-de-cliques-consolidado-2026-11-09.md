@@ -975,6 +975,70 @@ O passo que falta é o análogo do Lema A, com k − 2 trocas de sinal.
 
 Estado: **rascunho**, sem parecer do revisor-critico. A prova é **condicional a GS**, lido só por resumo (OP-973).
 
+### 6o. Todo ω: "Kurtz sem a primeira condição" para polinômios de cliques (condicional a GS)
+
+Pedido do Guilherme ("generalizar para todo ω"). Fontes:
+- `node experimentos/omega-geral-ck.js <pasta> 9`: todas as classes até n = 9;
+- `node experimentos/omega-geral-aleatorio.js 20000`: grafos aleatórios com clique plantada, n de 12 a 31;
+- `node experimentos/omega-geral-lema-a.js 9 200000`: teste abstrato do Lema A geral.
+
+Notação: P = Σ c_j x^j, com c_0 = 1, c_1 = n, ω = k. As razões são r_l = c_{l+1}/c_l, então r_0 = n.
+
+**Teorema Ck (provado, condicional a GS do §6n).** Seja G um grafo com ω(G) = k ≥ 3 e c_j² ≥ 4c_{j−1}c_{j+1} para
+2 ≤ j ≤ k − 1. Então P_G só tem raízes reais.
+
+Para k = 3 isso é o Corolário 2 do §6k. Para k = 4 é a C4 do §6n. É o critério de Kurtz sem a condição j = 1
+(n² > 4m); o papel dela passa para GS e para o fato c_2 < n²/2.
+
+*Prova.* A hipótese diz r_l ≤ r_{l−1}/4 para 2 ≤ l ≤ k − 1. Além disso, r_1 = c_2/n ≤ (n − 1)/2 < r_0/2.
+
+1. **Lema A geral: sinal alternado em u_j = −c_j/(2c_{j+1}), para j = 2, …, k − 1.**
+   - Ponha T_i = c_i|u_j|^i > 0. Então (−1)^j P(u_j) = Σ_i (−1)^{i−j} T_i, e ρ_i = T_{i+1}/T_i = r_i/(2r_j).
+   - **Para cima (i ≥ j).** ρ_j = 1/2 e ρ_i ≤ 1/2 para i > j. Os T_i decrescem, e a soma alternada
+     T_j − T_{j+1} + T_{j+2} − … vale pelo menos T_j − T_{j+1} = T_j/2.
+   - **Para baixo (i < j).** ρ_{j−1} = r_{j−1}/(2r_j) ≥ 2, e ρ_i ≥ 2 para i = 1, …, j − 2. Além disso,
+     ρ_0 = r_0/(2r_j) > r_1/r_j ≥ 4. Então T_{j−1} ≤ T_j/2, e T_{j−2}, T_{j−3}, …, T_0 decrescem.
+   - A soma −T_{j−1} + (T_{j−2} − T_{j−3} + …) é **maior** que −T_{j−1}. A parte entre parênteses é alternada,
+     decrescente e começa com +, então é > 0. Ela existe porque j ≥ 2 garante o termo T_0 = 1.
+   - Logo (−1)^j P(u_j) > T_j/2 − T_{j−1} ≥ 0. ∎
+2. **k − 2 raízes reais "pequenas".** Os u_j decrescem com j, porque r_{j+1} < r_j. P(u_j) tem sinal (−1)^j, e
+   P(−∞) tem sinal (−1)^k. Então:
+   - há uma raiz em cada (u_{j+1}, u_j), para j = 2, …, k − 2;
+   - há uma raiz em (−∞, u_{k−1}).
+
+   Em z = −1/y, isso dá k − 2 valores reais: z ∈ (2r_{j+1}, 2r_j) e um z ∈ (0, 2r_{k−1}). A soma deles é menor que
+   2(r_2 + r_3 + …) ≤ 2r_2·(1 + 1/4 + 1/16 + …) = (8/3)r_2.
+3. **O z de GS é grande.** Seja λ = max|z_i|, real por GS. Suponha λ ≤ 2r_2. Como n = Σz_i, vem
+   n ≤ (8/3)r_2 + 2·2r_2 = (20/3)r_2. E r_2 ≤ r_1/4 = c_2/(4n), então c_2 ≥ (3/5)n². Isso contradiz
+   c_2 ≤ n(n − 1)/2. Logo λ > 2r_2, maior que todos os z pequenos.
+4. **Conclusão.** O z real de GS é diferente dos k − 2 pequenos. São k − 1 reais, contados com multiplicidade. O
+   último também é real, porque raízes não reais vêm em pares conjugados. ∎
+
+O Lema A geral não usa GS nem o L0 do §6m. Ele usa só a hipótese e c_2 < n²/2. Para k = 4, ele dá outra prova do
+Lema A.
+
+**Onde está o grafo.** Só em c_2 < n²/2 e em GS. Pelo relato do §6n, polinômios abstratos que cumprem as mesmas
+desigualdades podem ter raiz não real. **GS carrega o peso**, e a leitura do corpo dele está pendente (OP-973).
+
+**Conferência.**
+- **Teste abstrato do Lema A geral.** k de 4 a 9, 200000 sorteios por k, nas razões extremas e dentro delas: nenhum
+  sinal errado. A menor margem relativa foi cerca de 1,6·10⁻³ (fonte: `omega-geral-lema-a.js`).
+- **Classes até n = 9.**
+  - ω = 3: 94300 grafos cumprem Ck, e 0 são não reais.
+  - ω = 4: 8839 cumprem, 0 não reais.
+  - ω de 5 a 9: **nenhum** grafo cumpre Ck (fonte: `omega-geral-ck.js`).
+- **Grafos aleatórios.** Só 1 grafo com ω = 5 cumpriu Ck (real). Nenhum com ω ≥ 6 cumpriu (fonte:
+  `omega-geral-aleatorio.js`).
+- **Por que é raro.** Um K_k sozinho já viola a última desigualdade: C(k, k−1)² = k² < 4·C(k, k−2) = 2k(k − 1) para
+  k ≥ 3. Ck exige muito mais K_{k−1} do que um único K_k fornece. Então, para ω ≥ 5, **o teorema não tem teste em
+  grafos**: só a prova e o teste abstrato.
+
+**Precedência.** 1 consulta WebSearch (modo standard, 2026-11-09): "clique polynomial independence polynomial
+real-rooted sufficient condition coefficients a_k^2 >= 4 a_{k-1} a_{k+1} Kurtz graph". Nada encontrado. Isso não é
+afirmação de ausência.
+
+Estado: **rascunho**, condicional a GS, sem parecer do revisor-critico.
+
 ## 7. O que está aberto (lista para a próxima rodada)
 
 1. **Precedência da fórmula de todo k** (§3, §4). Ler Hoede & Li 1994 pelo corpo e buscar "Taylor expansion of the
@@ -988,7 +1052,7 @@ Estado: **rascunho**, sem parecer do revisor-critico. A prova é **condicional a
    provada aqui e JÁ CONHECIDA (Zhang 2012; Beaton–Brown–Cameron 2019; Ng 2022, que resolvem caminhos e ciclos por
    inteiro). Aberto: o resto das duas portas e os fatores maiores. Lemas do §6f e do §6g: casos do princípio de
    comates de Zhang 2012.
-4. **Desigualdade (n, m, t) para raízes reais em ω = 3** (§6d). RESPONDIDA no §6k, com Razborov como caixa-preta: exata 27t ≤ 9mn − 2n³ + 2(n² − 3m)^{3/2}; suficiente m² ≥ 4nt. Aberto: uma prova do critério exato sem Razborov (o Corolário 2 já tem uma, no §6n, condicional a GS). ω = 4 no §6l: regra geral (Proposição G) provada; Conjectura C4 (m² ≥ 4nt e t² ≥ 4mq ⇒ raízes reais) aberta, zero exceções até n = 10. §6m: C4 provada para 4m ≤ n² (elementar) e vazia acima de 8n²/27; aberta na janela, reduzida à desigualdade (★) q ≤ x·n·(t − T₋) sob C4. §6n: C4 PROVADA inteira, CONDICIONAL a Goldwurm–Santini (lido por resumo; OP-973), e o Corolário 2 do §6k sem Razborov; a (★) fica como pergunta própria, aberta. Aberto: o análogo para todo ω.
+4. **Desigualdade (n, m, t) para raízes reais em ω = 3** (§6d). RESPONDIDA no §6k, com Razborov como caixa-preta: exata 27t ≤ 9mn − 2n³ + 2(n² − 3m)^{3/2}; suficiente m² ≥ 4nt. Aberto: uma prova do critério exato sem Razborov (o Corolário 2 já tem uma, no §6n, condicional a GS). ω = 4 no §6l: regra geral (Proposição G) provada; Conjectura C4 (m² ≥ 4nt e t² ≥ 4mq ⇒ raízes reais) aberta, zero exceções até n = 10. §6m: C4 provada para 4m ≤ n² (elementar) e vazia acima de 8n²/27; aberta na janela, reduzida à desigualdade (★) q ≤ x·n·(t − T₋) sob C4. §6n: C4 PROVADA inteira, CONDICIONAL a Goldwurm–Santini (lido por resumo; OP-973), e o Corolário 2 do §6k sem Razborov; a (★) fica como pergunta própria, aberta. §6o: o análogo para todo ω está provado (Teorema Ck, condicional a GS); para ω ≥ 5 ele não tem teste em grafos, só o teste abstrato.
 5. **I9 também quebra?** (§5) A pergunta aberta é onde cada degrau da escada I8 → I9 → … perde informação.
 6. **Precedência de I8/I9** (`OP-971`).
 
@@ -1017,5 +1081,8 @@ node experimentos/omega4-direcao.js <pasta> 9
 node experimentos/omega4-c4-pecas.js <pasta> 10
 node experimentos/omega4-estrela.js <pasta> 10
 node experimentos/omega4-c4-prova.js <pasta> 10
+node experimentos/omega-geral-ck.js <pasta> 9
+node experimentos/omega-geral-aleatorio.js 20000
+node experimentos/omega-geral-lema-a.js 9 200000
 node experimentos/i9-pares.js <arquivo de candidatos>
 ```

@@ -107,3 +107,7 @@ com `experimentos/polinomio-volta.js`, sobre todas as classes até n=8.
   - Prova: Lema A (duas raízes pequenas) + Goldwurm–Santini (a raiz de menor módulo é real) + λ ≥ n/4 > 2t/m. Mesma rota prova o Corolário 2 do §6k sem Razborov.
   - Conferido em todas as tuplas com ω=4 até n=10 (`omega4-c4-prova.js <pasta> 10`). §6n do consolidado.
   - Aberto: o análogo para todo ω (Kurtz sem j=1) e a (★) como pergunta própria.
+- **2026-11-09, "generalizar para todo ω": Teorema Ck provado, condicional a Goldwurm–Santini (OP-973).**
+  - Enunciado: ω=k ≥ 3 e c_j² ≥ 4c_{j−1}c_{j+1} para 2 ≤ j ≤ k−1 ⇒ raízes reais. É Kurtz sem a condição j=1.
+  - Prova: Lema A geral (sinais alternados nos pontos de Kurtz) + GS + c_2 < n²/2.
+  - Teste abstrato do Lema A geral sem falha (`omega-geral-lema-a.js 9 200000`). Para ω ≥ 5 quase não há grafo que cumpra a hipótese (`omega-geral-ck.js`, `omega-geral-aleatorio.js`). §6o do consolidado.

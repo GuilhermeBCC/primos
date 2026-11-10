@@ -903,6 +903,64 @@ P(y) ≤ 0 é 5,2·10⁻⁴ em n = 10, no grafo (n, m, t, q) = (10, 28, 15, 2) (
   "perto do extremo de Razborov, cada K4 custa triângulos". Não foi provado.
 - Tudo é rascunho, sem parecer do revisor-critico.
 
+### 6n. A Conjectura C4 vira teorema, pela raiz de menor módulo (sem a (★))
+
+Pedido do Guilherme ("provar a (★)"). A (★) **não** foi provada. Achou-se outra rota que prova a C4 inteira e dispensa
+a (★). A rota também tira o Razborov do Corolário 2 do §6k. Fonte de conferência:
+`node experimentos/omega4-c4-prova.js <pasta> 10`.
+
+**Fato GS (literatura).** Goldwurm–Santini, "Clique polynomials have a unique root of smallest modulus", Inf. Process.
+Lett. 75(3):127–132, 2000. O polinômio Σ(−1)^j c_j z^j de qualquer grafo tem uma única raiz de menor módulo
+[LIDO — resumo de busca; corpo não lido]. Segundo Csikvári (2012), esse teorema fechou uma lacuna na prova de Fisher
+sobre o mínimo de triângulos [LIDO — resumo de busca].
+
+*Consequência usada.* Se a raiz de menor módulo é única, a conjugada dela também é raiz e tem o mesmo módulo, então é a
+mesma raiz: ela é real. Ela é positiva, porque esse polinômio em −z é P(z) > 0 para z ≥ 0. Trocando z por −x: **P tem
+uma raiz real negativa y\* que é de menor módulo entre todas.**
+
+**Notação.** Escreva P = Π(1 + z_i x), com z_i = −1/y_i (complexos). Então Σ z_i = n, e λ = max|z_i| = 1/|y\*| é real e
+positivo (por GS).
+
+**Teorema C4 (provado, com GS como caixa-preta).** Se ω(G) = 4, m² ≥ 4nt e t² ≥ 4mq, então P_G só tem raízes reais.
+
+*Prova.*
+1. **Duas raízes pequenas.** Pelo Lema A do §6m (elementar, usa 4q < nt), P tem duas raízes reais em (−∞, x1), com
+   x1 = −m/(2t). Em z, isso dá dois z_i reais em (0, 2t/m).
+2. **A maior.** |n| = |Σ z_i| ≤ 4λ, então λ ≥ n/4.
+3. **Comparação.** Pela C4, 8t ≤ 2m²/n. Logo n/4 > 2t/m ⟺ mn > 8t, o que vale porque 2m²/n < mn ⟺ 2m < n²
+   (todo grafo).
+4. **Conclusão.** λ > 2t/m. Então o z real de módulo λ (GS) é um terceiro z real, diferente dos dois do passo 1. O
+   quarto z também é real, porque raízes não reais vêm em pares conjugados. ∎
+
+**Bônus: o Corolário 2 do §6k sem Razborov.** Seja ω(G) = 3 com m² ≥ 4nt.
+- Em x1 = −m/(2t), P(x1) = 1 + x1(n + mx1 + tx1²) ≥ 1 > 0. Como P(−∞) < 0 (grau 3, t > 0), há uma raiz real em
+  (−∞, x1), isto é, um z real em (0, 2t/m).
+- λ ≥ n/3 > 2t/m ⟺ mn > 6t, o que vale porque 6t ≤ 3m²/(2n) < mn ⟺ 3m < 2n².
+- Então o z de GS é um segundo z real, e o terceiro é real por conjugação. ∎
+
+O Teorema 1 do §6k (o critério exato) continua usando Razborov. Só o Corolário 2 sai sem ele.
+
+**Conferência nos dados** (fonte: o comando acima; todas as tuplas (n, m, t, q) de grafos com ω = 4 até n = 10):
+
+| n | grafos ω = 4 | raiz de menor módulo não real-negativa | λ < n/4 | grafos C4 | C4 com λ ≤ 2t/m | C4 com raiz não real |
+|---|---|---|---|---|---|---|
+| 8 | 4985 | 0 | 0 | 106 | 0 | 0 |
+| 9 | 142276 | 0 | 0 | 8733 | 0 | 0 |
+| 10 | 7269487 | 0 | 0 | 905942 | 0 | 0 |
+
+Os casos com raiz múltipla, como (1 + x)⁴ e (1 + 2x)⁴, o método numérico não resolve. Eles foram decididos por Sturm
+exato: 1 grafo em n = 8 e 2 em n = 10.
+
+**O que isto muda no §6m.**
+- Os Lemas B e C e a redução à (★) deixam de ser necessários para a C4. Ficam como registro da primeira rota.
+- A (★) continua uma pergunta própria, **aberta**: "sob C4, cada K4 custa triângulos acima de Razborov".
+
+**Próximo passo natural (aberto, não testado).** O mesmo molde sugere que, para todo ω = k,
+c_j² ≥ 4c_{j−1}c_{j+1} para 2 ≤ j ≤ k − 1 ⇒ só raízes reais. Seria o Kurtz sem a condição j = 1, que GS substituiria.
+O passo que falta é o análogo do Lema A, com k − 2 trocas de sinal.
+
+Estado: **rascunho**, sem parecer do revisor-critico. A prova depende de GS, lido por resumo.
+
 ## 7. O que está aberto (lista para a próxima rodada)
 
 1. **Precedência da fórmula de todo k** (§3, §4). Ler Hoede & Li 1994 pelo corpo e buscar "Taylor expansion of the
@@ -916,7 +974,7 @@ P(y) ≤ 0 é 5,2·10⁻⁴ em n = 10, no grafo (n, m, t, q) = (10, 28, 15, 2) (
    provada aqui e JÁ CONHECIDA (Zhang 2012; Beaton–Brown–Cameron 2019; Ng 2022, que resolvem caminhos e ciclos por
    inteiro). Aberto: o resto das duas portas e os fatores maiores. Lemas do §6f e do §6g: casos do princípio de
    comates de Zhang 2012.
-4. **Desigualdade (n, m, t) para raízes reais em ω = 3** (§6d). RESPONDIDA no §6k, com Razborov como caixa-preta: exata 27t ≤ 9mn − 2n³ + 2(n² − 3m)^{3/2}; suficiente m² ≥ 4nt. Aberto: uma prova sem Razborov. ω = 4 no §6l: regra geral (Proposição G) provada; Conjectura C4 (m² ≥ 4nt e t² ≥ 4mq ⇒ raízes reais) aberta, zero exceções até n = 10. §6m: C4 provada para 4m ≤ n² (elementar) e vazia acima de 8n²/27; aberta na janela, reduzida à desigualdade (★) q ≤ x·n·(t − T₋) sob C4.
+4. **Desigualdade (n, m, t) para raízes reais em ω = 3** (§6d). RESPONDIDA no §6k, com Razborov como caixa-preta: exata 27t ≤ 9mn − 2n³ + 2(n² − 3m)^{3/2}; suficiente m² ≥ 4nt. Aberto: uma prova sem Razborov. ω = 4 no §6l: regra geral (Proposição G) provada; Conjectura C4 (m² ≥ 4nt e t² ≥ 4mq ⇒ raízes reais) aberta, zero exceções até n = 10. §6m: C4 provada para 4m ≤ n² (elementar) e vazia acima de 8n²/27; aberta na janela, reduzida à desigualdade (★) q ≤ x·n·(t − T₋) sob C4. §6n: C4 PROVADA inteira (Lema A + Goldwurm–Santini, lido por resumo), e o Corolário 2 do §6k sem Razborov; a (★) fica como pergunta própria, aberta. Aberto: o análogo para todo ω.
 5. **I9 também quebra?** (§5) A pergunta aberta é onde cada degrau da escada I8 → I9 → … perde informação.
 6. **Precedência de I8/I9** (`OP-971`).
 
@@ -944,5 +1002,6 @@ node experimentos/omega4-raizes.js <pasta> 10
 node experimentos/omega4-direcao.js <pasta> 9
 node experimentos/omega4-c4-pecas.js <pasta> 10
 node experimentos/omega4-estrela.js <pasta> 10
+node experimentos/omega4-c4-prova.js <pasta> 10
 node experimentos/i9-pares.js <arquivo de candidatos>
 ```

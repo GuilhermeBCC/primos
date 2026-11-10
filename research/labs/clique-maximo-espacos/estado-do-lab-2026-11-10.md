@@ -54,6 +54,9 @@ Todos os caminhos estão em `research/labs/clique-maximo-espacos/`.
   vizinhança comum dela. Prova no §1 de [[research/labs/clique-maximo-espacos/aresta-pascal-vizinhanca-2026-11-08.md]].
   **Precedência:** é o claim C-080 do REGISTRY legado, de 22/mai (§6 de forma-das-ausentes).
 - **Em grafo cordal, o número vira uma linha de Pascal** (§2 da mesma nota).
+- **Piso do número da aresta:** ruins ≥ τ dos buracos ≥ M − α(Γ) (forma-das-ausentes §7, acréscimo do mesmo dia).
+  O τ é exato em todos os grafos até 6 vértices e cai num grafo "crítico" de 8 vértices (τ 2, mínimo 3).
+- **Ordem de Pascal ⟹ cordal** (o "só se", §5l da nota da aresta).
 - **Componentes de G somam** no mínimo de arestas ruins e no piso (§5m). A **junção não soma**.
 - **Os dois cortes de ω:**
   - G partido em pedaços: ω é o máximo dos pedaços;
@@ -125,12 +128,12 @@ simetria, theta, estados e posto (`claims-certas` §6).
 
 1. **Mudar a rede, e não só juntar estados.** É a única porta que o §5 deixou: blocos de vértices e somas com
    termos de cortes diferentes, como no artigo da ETH. Se existe uma versão que ganhe em n pequeno, não foi testado.
-2. **Critério de troca do misto por custo esperado** (item 7 do §6 de aresta-pascal). Alvo: san200_0.9_1 e
-   G(100; 0,95), sem perder a união.
+2. ~~Critério de troca do misto~~: feito por outra sessão no §5t da nota da aresta (corrida por orçamento).
 3. **Peças sem triângulo e sem K4, achadas sozinhas** (`claims-certas` §23–§25). Hoje as peças vêm de saber como o
    grafo foi montado.
 4. **Parte 2 do algoritmo em construção:** relacionar as ligações que sobraram dos 4-cliques
    ([[research/labs/clique-maximo-espacos/algoritmo-em-construcao.md]]).
 5. **A lista aberta do polinômio** (consolidado de 11-09 §7): a precedência da fórmula de todo k (`OP-972`), os
    gêmeos de junção e I9.
-6. **O "só se" do §2 de aresta-pascal,** para ciclos induzidos de comprimento ≥ 5.
+6. ~~O "só se" do §2 de aresta-pascal~~: já provado no §5l (o item 1 do §6 de lá não estava riscado). Fica o termo exato
+   das ruins, que nem M − α(Γ) nem τ dos buracos dão (forma-das-ausentes §7).

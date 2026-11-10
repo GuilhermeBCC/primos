@@ -659,7 +659,7 @@ mesmo entre grafos conexos com a mesma cintura.
 
 ---
 
-### 6k. Raízes reais em ω = 3: a barreira de baixo é a cota de triângulos de Razborov
+### 6k. Raízes reais em ω = 3: a barreira de baixo é a cota de triângulos de Fisher (1989) e Razborov
 
 Pedido do Guilherme, para responder a hipótese do §6d. Fonte: `node experimentos/omega3-raizes.js <pasta> 10 9`. O
 comando varre todas as classes com ω = 3 até n = 10 e confere o discriminante contra Sturm até n = 9.
@@ -673,15 +673,19 @@ comando varre todas as classes com ω = 3 até n = 10 e confere o discriminante 
 - Razborov (2008) dá a menor densidade de triângulos para cada densidade de arestas. Para ρ ∈ [1/2, 2/3], o grafo
   extremo é o tripartido completo com duas partes iguais e uma menor [LIDO — resumo de busca; usado como caixa-preta].
 - **A metade de baixo é de Fisher (1989)** (nota posterior, 2026-11-09).
-  - Fisher, "Lower bounds on the number of triangles in a graph", J. Graph Theory 13(4), 1989, prova
-    t ≥ (9mn − 2n³ − 2(n² − 3m)^{3/2})/27 para n²/4 ≤ m ≤ n²/3. **Isso é exatamente t ≥ T₋**, e vale para grafo finito.
+  - Fisher (J. Graph Theory 13, 1989) prova t ≥ (9mn − 2n³ − 2(n² − 3m)^{3/2})/27 para n²/4 ≤ m ≤ n²/3, onde t é o
+    mínimo sobre grafos com n vértices e m arestas. **Isso é exatamente t ≥ T₋.** O título "Lower bounds on the number
+    of triangles in a graph" e o fascículo 13(4) vêm de memória e não foram conferidos na fonte lida.
+  - A faixa cobre tudo o que importa em ω = 3. Para m < n²/4, T₋ < 0 e não há nada a provar. Para m > n²/3, não existe
+    grafo K4-livre (Turán), então ω = 3 é impossível.
+  - Na página, a fórmula e a faixa são imagens. O texto lido é o alt-text delas.
   - Fonte: resumo do próprio Fisher, "The minimum number of triangles in a graph", CMS Winter Meeting 1998,
     www2.cms.math.ca/Events/winter98/w98-abs/node56.html [LIDO — resumo do autor; o corpo de 1989 é pago e não foi lido].
   - Segundo Csikvári (Observação 3.3), a prova de Fisher usa o polinômio de independência e tinha uma lacuna (|ρ| > β),
     fechada por Goldwurm–Santini [LIDO — texto completo de Csikvári].
   - O que fica do §6k como contribuição [juízo]: a leitura da cota de Fisher como a raiz menor do discriminante, a
     equivalência "raízes reais ⟺ t ≤ T₊" e o Corolário 2. Se Fisher já faz essa leitura, só o corpo do artigo dele dirá
-    [hipótese].
+    [hipótese]. A ligação com o discriminante segue não encontrada; o que apareceu foi só o enunciado de Fisher.
 - Antes disso, a ligação "raiz menor do discriminante = cota de Razborov" não tinha aparecido em 4 consultas WebSearch
   (modo standard) em 2026-11-09. As consultas foram:
   - (1) clique polynomials real roots K4-free chordal;
@@ -735,7 +739,7 @@ segunda prova, sem Razborov, pelo Fato GS do §6n.)
 | 9 | 101267 | 2134 | 0 | 89046 (0) | 89,8% | 85,4% |
 | 10 | 2882460 | 26710 | 0 | 2663006 (0) | 93,3% | 90,5% |
 
-- O zero na coluna "abaixo de T₋" é o que o Teorema 1 prevê. Ele confere o Razborov nas classes até n = 10, não o
+- O zero na coluna "abaixo de T₋" é o que o Teorema 1 prevê. Ele confere a cota de Fisher/Razborov nas classes até n = 10, não o
   prova.
 - **Cordais.** Em ω = 3, todo cordal é K4-livre cordal. Até n = 10, nenhum cordal **conexo** teve raiz não real. Já
   K3 ∪ K1 é cordal, desconexo e não real: P = 1 + 4x + 3x² + x³, com Δ = −31. Pelo resumo de busca, Teimoori Faal
@@ -747,7 +751,7 @@ segunda prova, sem Razborov, pelo Fato GS do §6n.)
 
 **Resposta à hipótese do §6d.** A desigualdade (n, m, t) existe e é exata: 27t ≤ 9mn − 2n³ + 2(n² − 3m)^{3/2}. A
 forma simples m² ≥ 4nt é suficiente e cobre 93,3% dos reais em n = 10. A parte que não sai do discriminante sozinho é
-que t nunca fica abaixo de T₋, e isso é o teorema de Fisher (1989), ou Razborov pela rota da prova. Estado: **rascunho**, sem parecer do revisor-critico.
+que t nunca fica abaixo de T₋, e isso é o teorema de Fisher (1989); a prova do §6k é uma segunda rota, via Razborov. Estado: **rascunho**, sem parecer do revisor-critico.
 
 ### 6l. Raízes reais em ω = 4: a regra geral, e o que não passa de ω = 3
 
@@ -777,7 +781,7 @@ clique densities equal complete multipartite graph; …". Isso não é afirmaç�
 
 **Leitura do §6k por esta régua.** Para ω = 3, os pares (a, b) = (e_2, e_3) de 3 pesos formam uma região com duas
 bordas: a das duas partes iguais grandes (T₋) e a das duas partes iguais pequenas (T₊). O Teorema 1 diz que grafo
-nenhum cruza a borda de baixo, porque ela é o extremo de Razborov. Precisão: a borda de baixo é T₋ só para
+nenhum cruza a borda de baixo, porque ela é o extremo de Fisher/Razborov. Precisão: a borda de baixo é T₋ só para
 a ∈ [1/4, 1/3]; para a < 1/4, T₋ < 0 e a borda do conjunto de pesos é b = 0 (um peso zero), que nenhum grafo com
 ω = 3 atinge. Raiz não real em ω = 3, então, só aparece quando o
 grafo passa da borda de cima.

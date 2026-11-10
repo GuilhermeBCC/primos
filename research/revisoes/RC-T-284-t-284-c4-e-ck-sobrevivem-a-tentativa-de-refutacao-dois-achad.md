@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-284
 ator: critico-T284-s1
 severidade: menor
-estado: aberta
+estado: resolvida
 origem: T-284
 criado_em: 2026-11-09T23:10:44-03:00
-atualizado_em: 2026-11-09T23:10:44-03:00
+atualizado_em: 2026-11-09T23:14:11-03:00
 ---
 
 # RC-T-284 — T-284 C4 e Ck sobrevivem a tentativa de refutacao; dois achados menores de rotulo e escopo

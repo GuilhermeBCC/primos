@@ -1002,7 +1002,7 @@ exato: 1 grafo em n = 8 e 2 em n = 10.
 c_j² ≥ 4c_{j−1}c_{j+1} para 2 ≤ j ≤ k − 1 ⇒ só raízes reais. Seria o Kurtz sem a condição j = 1, que GS substituiria.
 O passo que falta é o análogo do Lema A, com k − 2 trocas de sinal.
 
-Estado: **rascunho**, sem parecer do revisor-critico. A dependência de GS foi trocada pelo Corolário 3.4 de Csikvári, lido pelo corpo (OP-973 resolvida).
+Estado: **rascunho**, com parecer de mérito RC-T-284 (sobreviveu à refutação; 2 achados menores aplicados) e conformidade na T-284 (concluída, 2026-11-09). Não promovido à superfície canônica. A dependência de GS foi trocada pelo Corolário 3.4 de Csikvári, lido pelo corpo (OP-973 resolvida).
 
 ### 6o. Todo ω: "Kurtz sem a primeira condição" para polinômios de cliques
 
@@ -1081,7 +1081,7 @@ desigualdades podem ter raiz não real. **GS carrega o peso**; ele foi lido pelo
 real-rooted sufficient condition coefficients a_k^2 >= 4 a_{k-1} a_{k+1} Kurtz graph". Nada encontrado. Isso não é
 afirmação de ausência.
 
-Estado: **rascunho**, sem parecer do revisor-critico.
+Estado: **rascunho**, com parecer de mérito RC-T-284 (sobreviveu à refutação; 2 achados menores aplicados) e conformidade na T-284 (concluída, 2026-11-09). Não promovido à superfície canônica.
 
 ## 7. O que está aberto (lista para a próxima rodada)
 

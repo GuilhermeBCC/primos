@@ -266,8 +266,11 @@ function cliqueBusca(A) { const L = cliqueGulosoLista(A), r = rng(7), vistos = n
     melhor = Math.max(melhor, buscaLocal(A, K, r)); if (++ini >= INICIOS) break; } return melhor; }
 if (process.env.GULOSO === "busca") cliqueGuloso = cliqueBusca;
 // Acréscimo (2026-11-10, §44): PECA=s troca a peça por plantado(m, p, s, rng(31)) (clique de s com grau camuflado);
-// SO_GULOSO=1 para depois do guloso. Imprime também o guloso velho, para comparar.
+// SO_GULOSO=1 para depois do guloso. ESCADA=desce (§45): desce m do teto até k+1, com descascar e temClique nos vivos. Imprime também o guloso velho, para comparar.
 const PECA = +(process.env.PECA || 0), SO_GULOSO = process.env.SO_GULOSO === "1";
+// existe K_m dentro de V0? B&B com cores (como omegaContado) que para no primeiro K_m achado (§45)
+function temClique(A, V0, m) { let achou = false; function cores(P) { const cl = []; for (const v of P) { let c = 0; while (cl[c] && cl[c].some(u => A[v][u])) c++; (cl[c] = cl[c] || []).push(v); } const o = []; cl.forEach((x, c) => x.forEach(v => o.push([v, c + 1]))); return o; }
+  (function rec(t, P) { nosBB++; if (achou) return; if (t >= m) { achou = true; return; } if (!P.length) return; const o = cores(P); for (let i = o.length - 1; i >= 0 && !achou; i--) { const [v, c] = o[i]; if (t + c < m) return; rec(t + 1, o.slice(0, i).map(([u]) => u).filter(u => A[v][u])); } })(0, V0); return achou; }
 const pj = (H, t) => embaralha(perturba(juncao(H, t), 20, H.length, rng(11)), rng(5));
 const [t, m, p] = [+(process.argv[2] || 8), +(process.argv[3] || 30), +(process.argv[4] || 0.7)];
 const LIM = +(process.env.LIMITE || 3600000); setTimeout(() => { console.log(`PERFIL | interrompido em ${LIM} ms`); process.exit(0); }, LIM).unref();
@@ -279,5 +282,14 @@ if (SO_GULOSO) process.exit(0);
 T = performance.now(); nEsc = 0; nDeg = 0; const tg = tPartido3(A, V, k);
 console.log(`PERFIL | teto do topo ${tg} | ${(performance.now() - T).toFixed(0)} ms | escadas ${nEsc} | degraus ${nDeg}`);
 if (tg <= k) console.log("PERFIL | prova no nivel 0");
+else if (process.env.ESCADA === "desce") { const T0 = performance.now(); let w = k;
+  // Desce m do teto até k+1. Todo K_m sobrevive ao descascar com m (seus vértices têm K_{m-1} na vizinhança), então
+  // "busca exata nos vivos não acha K_m" prova ω < m; achar K_m prova ω ≥ m, e os m de cima já provaram ω < m+1.
+  for (let mm = tg; mm > k; mm--) { T = performance.now(); const d = descascar(A, mm, 1), md = performance.now() - T;
+    if (d.vivos < mm) { console.log(`PERFIL | desce | m ${mm} | ${d.vivos} vivos | descascar ${md.toFixed(0)} ms | sem K_m`); continue; }
+    T = performance.now(); nosBB = 0; const achou = temClique(A, d.vivo, mm);
+    console.log(`PERFIL | desce | m ${mm} | ${d.vivos} vivos | descascar ${md.toFixed(0)} ms | busca ${nosBB} nos, ${(performance.now() - T).toFixed(0)} ms | ${achou ? "achou K_m" : "sem K_m"}`);
+    if (achou) { w = mm; break; } }
+  console.log(`PERFIL | desce | prova ω = ${w} | ${(performance.now() - T0).toFixed(0)} ms`); }
 else { T = performance.now(); const d = descascar(A, k + 1, 1); console.log(`PERFIL | descascar nivel 1 | ${d.vivos} vivos | ${(performance.now() - T).toFixed(0)} ms`);
   if (d.vivos > 0) { T = performance.now(); nosBB = 0; const wn = omegaContado(A, d.vivo); console.log(`PERFIL | nucleo ω ${wn} | ${nosBB} nos | ${(performance.now() - T).toFixed(0)} ms`); } }

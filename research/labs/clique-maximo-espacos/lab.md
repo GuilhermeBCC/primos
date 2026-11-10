@@ -11,6 +11,9 @@ atualizado_em: 2026-11-01
 
 # LAB-CLIQUE-MAXIMO-ESPACOS — clique-maximo-espacos
 
+> **Estado consolidado em 2026-11-10 (ler primeiro):**
+> [[research/labs/clique-maximo-espacos/estado-do-lab-2026-11-10.md]].
+>
 > **Algoritmo em construção do Guilherme (continuar daqui):**
 > [[research/labs/clique-maximo-espacos/algoritmo-em-construcao.md]]. A parte 1 (passada pelas
 > arestas) é polinomial. A parte 2 (relacionar as ligações que sobraram) está aberta.

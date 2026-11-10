@@ -1119,6 +1119,82 @@ ou seja, a COTA piora o misto quase 9 vezes ali. Com n = 100 e p = 0,95, quatro 
 - Não conferido: sem parecer de `revisor-critico`; o min-fill dentro do andador não entra no custo (os ms o pegam);
   uma semente por linha nas famílias; τ = log foi escolhido por conta e não foi ajustado.
 
+## 5t. Critério de troca: tirar a COTA de dentro, e a corrida por orçamento (2026-11-10)
+
+Pedido do Guilherme ("Sim, item 7"). É o item 7 do §6. O arquiteto escreveu e rodou em chat. O código está em
+`experimentos/misto-andador-cores.js`, e `andador-clique-maximo.js` ganhou um orçamento de custo: `setLimCusto`, e
+`confere()` lança `ORC` quando o custo passa do orçamento. As saídas estão no scratchpad (`corrida-*.txt`).
+
+**Duas mudanças.**
+
+- **Andador de dentro sem COTA** (`COTA_DENTRO=0`). Só desliga a COTA dentro das trocas.
+- **Corrida, τ = cN.** No primeiro nó em que a largura gulosa de A[P] cabe em N, o misto não escolhe. Ele alterna os
+  dois lados, com um orçamento de custo que dobra a cada rodada. Primeiro roda o andador (só DOM) com orçamento b.
+  Se estourar, roda o MCQ puro com orçamento b. Se estourar de novo, faz b ← 2b. O b começa em max(256, |P|²). O
+  trabalho dos ensaios perdidos entra no custo.
+  - Conta: o lado que vence termina com b < 2·min. Cada lado gastou no máximo 2b no total. Então o nó custa no
+    máximo 8·min(andador, MCQ puro), mais o piso |P|² e o teste de largura.
+  - É uma conta na unidade de custo do script, e não em tempo.
+
+**Conferência.** `node misto-andador-cores.js conferir`: `405537 execucoes em 36867 grafos`, todas iguais à força
+bruta. Os τ testados são 0, 1, 2, 3, 4, 6, 100, log, c2, c8 e c100. Em 107003 corridas o andador venceu e em 3275 o
+MCQ puro venceu, com 913 orçamentos dobrados. Com `ORC0=1` (orçamento inicial 1, para forçar os estouros) também dá
+tudo igual, com 623590 orçamentos dobrados. Teste extra (`node extra2.js` no scratchpad, 1500 grafos com n de 19 a
+26 contra o MCQ, 9 valores de τ incluindo c4 e c16): `bad 0 tot 13500`.
+
+Nota sobre a revisão do §5s: o teste extra do revisor trocava `COTA_DENTRO` dentro de um laço. Esse valor é lido
+quando o script carrega, então o laço não mudava nada. O "com e sem COTA" daquele teste era um só modo. A conferência
+completa, com e sem a COTA, é a do `conferir`.
+
+**Tirar a COTA de dentro é a melhora grande.** `COTA_DENTRO=0 TAUS=log,c8,c16,c40 TEMPO_MS=20000 node
+misto-andador-cores.js familias todas`, custo de M(log):
+
+| grafo | M(log) com COTA dentro (§5s) | M(log) sem COTA dentro | W sozinho (§5r) |
+|---|--:|--:|--:|
+| junção 30 C5 (n = 150) | 2010810 | 11640 | 37275 |
+| junção 14 C5 + G(40; 0,5) | 2633068 | 58150 | 28918655 |
+| junção 10 C5 + Paley P_53 | 642888 | 25716 | estourou |
+| complemento de C_200 | 101594 | 26927 | 140204 |
+
+Na união com t = 14, a queda é de 45,28 vezes (razão por `node -e`). Na junção pura, o misto agora custa 0,31 do W
+sozinho.
+
+**A corrida limita a perda, mas o limite é largo.** Mesmo comando, mais `amostra` e DIMACS. Razões de custo por
+`node -e`:
+
+| grafo | MCQ | melhor misto | razão |
+|---|--:|--:|--:|
+| G(60; 0,95), média / máx. de 10 | 225903 / 1219651 | M(c16) 73713 / 157867 | 0,33 / 0,13 |
+| G(100; 0,95), média / máx. de 5 | 60662653 / 89200943 | M(c40) 319477520 / 576180314 | 5,27 / 6,46 |
+| san200_0.9_1 | 139263543 (2122 ms) | M(c40) 845746947 (76755 ms) | 6,07 |
+| brock200_2 | 1420604 | M(c40) 25187303 | 17,73 |
+
+- Em G(100; 0,95) e san200_0.9_1, **M(c40) é o único misto que termina**. Os outros estouram com qualquer τ. Ele
+  fica dentro do 8 da conta, em custo.
+- **Em tempo, a conta não vale.** No san200_0.9_1 a razão de ms é 36,17. A unidade de custo conta pouco o trabalho
+  do andador: o min-fill, os Map e os BigInt ficam de fora. O andador gasta o orçamento devagar no relógio.
+- Em brock200_2 a razão passa de 8 (17,73). Lá houve 1994 corridas, e o piso |P|² e o teste de largura de cada uma
+  dominam. A conta vale por nó, mas não soma bem quando há milhares de corridas pequenas.
+- Em p = 0,95 com n = 60, a corrida ganha do MCQ: 3,06 vezes na média e 7,73 vezes no máximo (`node -e`).
+
+**M(log) sem COTA dentro, nos grafos difíceis**, razão contra o MCQ (`node -e`): brock200_2 1,09; sanr200_0.7 1,20;
+G(60; 0,5) 1,27; Paley P_137 1,46; san200_0.7_1 2,05; G(60; 0,9) 2,38. Ele estoura em G(100; 0,95) e san200_0.9_1.
+
+**Leitura.**
+
+- O que mais pesava no §5s era a COTA de dentro, e não o critério de troca. Sem ela, o misto fecha as famílias
+  estruturadas com custo perto do linear nas linhas medidas.
+- A corrida dá o que o item 7 pedia nos dois alvos: san200_0.9_1 e G(100; 0,95) terminam, e a união não piora.
+  O preço é um fator de até 8 em custo, e bem mais em tempo.
+- [juízo] No critério do lab, o pior caso medido do misto continua pior que o do MCQ. A diferença é que agora ela tem
+  um limite escrito por nó, em vez de estouro.
+- [hipótese] Dar ao andador só uma fração do orçamento, e contar o min-fill no custo, baixaria o 8 e alinharia custo
+  com tempo. Não foi testado.
+- **Precedência** [NÃO LIDO, de memória]: alternar dois algoritmos com orçamento que dobra é uma técnica conhecida
+  (portfólio, ou execução intercalada com reinício). Não é nova.
+- Não conferido: sem parecer de `revisor-critico`; DIMACS fora do repositório (não verificados, §2.4); uma semente
+  por linha nas famílias.
+
 ## 6. Próximos passos sugeridos
 
 1. Provar o "só se" do §2 para ciclos induzidos de comprimento ≥ 5.
@@ -1132,5 +1208,8 @@ ou seja, a COTA piora o misto quase 9 vezes ali. Com n = 100 e p = 0,95, quatro 
    cortar estados que não podem ganhar.~~ Feito no §5r.
 6. ~~Misto do §5r: em cada pedaço, medir a largura das ausentes e escolher entre o andador e o ramifica-e-corta com
    cores.~~ Feito no §5s.
-7. Critério de troca do §5s por custo esperado (estados do andador ≈ |P|·2^largura contra nós do MCQ, estimados
-   pelas cores), e andador sem COTA quando a largura é pequena. Alvo: san200_0.9_1 e G(100; 0,95) sem perder a união.
+7. ~~Critério de troca do §5s por custo esperado (estados do andador ≈ |P|·2^largura contra nós do MCQ, estimados
+   pelas cores), e andador sem COTA quando a largura é pequena. Alvo: san200_0.9_1 e G(100; 0,95) sem perder a união.~~
+   Feito no §5t, por corrida com orçamento em vez de estimativa.
+8. Apertar a corrida do §5t: contar o min-fill e os Map do andador no custo (para custo seguir tempo), dar ao
+   andador só uma fração do orçamento, e não correr em pedaço pequeno (o piso |P|² domina em brock200_2).

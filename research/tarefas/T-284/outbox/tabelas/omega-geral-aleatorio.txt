@@ -1,0 +1,7 @@
+ω=4: grafos 3368; cumprem Ck 1040; desses não reais 0 ; sinal errado em algum u_j: 0
+ω=5: grafos 5437; cumprem Ck 116; desses não reais 0 ; sinal errado em algum u_j: 0
+ω=6: grafos 5788; cumprem Ck 0; desses não reais 0 ; sinal errado em algum u_j: 0
+ω=7: grafos 5289; cumprem Ck 0; desses não reais 0 ; sinal errado em algum u_j: 0
+ω=8: grafos 117; cumprem Ck 0; desses não reais 0 ; sinal errado em algum u_j: 0
+ω=9: grafos 1; cumprem Ck 0; desses não reais 0 ; sinal errado em algum u_j: 0
+polinômios distintos: 18331

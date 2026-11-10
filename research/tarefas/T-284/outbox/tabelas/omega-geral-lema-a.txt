@@ -1,0 +1,6 @@
+k=4: 200000 sorteios (200000 distintos); sinal errado em algum u_j: 0; menor margem relativa 1.549e-3 (j=3 razões=[272,121,1.50,0.375])
+k=5: 200000 sorteios (200000 distintos); sinal errado em algum u_j: 0; menor margem relativa 1.551e-3 (j=4 razões=[992,72.2,18.1,0.225,0.0562])
+k=6: 200000 sorteios (200000 distintos); sinal errado em algum u_j: 0; menor margem relativa 1.551e-3 (j=5 razões=[48.1,22.5,5.62,1.40,0.0175,0.00437])
+k=7: 200000 sorteios (200000 distintos); sinal errado em algum u_j: 0; menor margem relativa 1.551e-3 (j=6 razões=[47.3,14.5,3.62,0.0809,0.0202,0.000252,0.0000629])
+k=8: 200000 sorteios (200000 distintos); sinal errado em algum u_j: 0; menor margem relativa 1.551e-3 (j=7 razões=[207,19.7,4.92,0.928,0.232,0.0580,0.000722,0.000180])
+k=9: 200000 sorteios (200000 distintos); sinal errado em algum u_j: 0; menor margem relativa 1.551e-3 (j=8 razões=[109,48.3,1.96,0.0756,0.0189,0.00242,0.000605,0.00000752,0.00000188])

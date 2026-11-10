@@ -1,0 +1,11 @@
+n=4: grafos ω=4 1 (tuplas 1); menor raiz NÃO real-negativa: 0 (raiz múltipla resolvida por Sturm: 1); λ < n/4: 0; C4: 0, λ ≤ 2t/m: 0, com raiz não real: 0
+n=5: grafos ω=4 4 (tuplas 4); menor raiz NÃO real-negativa: 0 (raiz múltipla resolvida por Sturm: 0); λ < n/4: 0; C4: 0, λ ≤ 2t/m: 0, com raiz não real: 0
+n=6: grafos ω=4 30 (tuplas 17); menor raiz NÃO real-negativa: 0 (raiz múltipla resolvida por Sturm: 0); λ < n/4: 0; C4: 0, λ ≤ 2t/m: 0, com raiz não real: 0
+n=7: grafos ω=4 301 (tuplas 57); menor raiz NÃO real-negativa: 0 (raiz múltipla resolvida por Sturm: 1); λ < n/4: 0; C4: 0, λ ≤ 2t/m: 0, com raiz não real: 0
+n=8: grafos ω=4 4985 (tuplas 183); menor raiz NÃO real-negativa: 0 (raiz múltipla resolvida por Sturm: 1); λ < n/4: 0; C4: 106, λ ≤ 2t/m: 0, com raiz não real: 0
+n=9: grafos ω=4 142276 (tuplas 515); menor raiz NÃO real-negativa: 0 (raiz múltipla resolvida por Sturm: 0); λ < n/4: 0; C4: 8733, λ ≤ 2t/m: 0, com raiz não real: 0
+n=10: grafos ω=4 7269487 (tuplas 1360); menor raiz NÃO real-negativa: 0 (raiz múltipla resolvida por Sturm: 2); λ < n/4: 0; C4: 905942, λ ≤ 2t/m: 0, com raiz não real: 0
+
+real	0m25.704s
+user	0m0.000s
+sys	0m0.015s

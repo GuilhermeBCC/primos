@@ -186,6 +186,9 @@ Bron-Kerbosch em 1500 de 1500`, sem linha de erro para K = 0 e 3.
 
 As construções de Grötzsch são as de `experimentos/nivel-tres.js` (mesmas funções e sementes). Com K = 0 (sem
 eliminação, só partir, descascar e ramificar), o ω sai igual: 18 com 11442 folhas e 20 com 18539 folhas.
+Referência independente (`BK=1 timeout 900 node experimentos/cadeia-omega.js grotzsch`): o Bron-Kerbosch deu ω = 12 na
+junção pura de 6 Grötzsch, com 87578947 chamadas e 79865 ms. Nos outros três grafos ele não terminou dentro dos
+900 s.
 
 **Ressalva, que reduz o achado.** Tirar arestas nunca aumenta ω. Então a junção perturbada tem ω ≤ 2t (o ω da pura,
 P12). O guloso do M47 já achava 2t. Logo ω = 18 e ω = 20 já se deduziam dessas duas observações, sem busca. O que
@@ -198,3 +201,77 @@ O descascar não fechava.
   parecido com o do Bron-Kerbosch. Nenhum dos passos 1–4 mexe nesse expoente.
 - Para atacar o expoente, o próximo passo tem de ser uma regra nova que encolha G(n, p). Partir, descascar e largura
   não encolhem G(n, p), porque G(n, p) não tem parte, folha nem largura pequena.
+
+## 4. O conceito do artigo da ETH: o custo de um corte é o posto (2026-11-10)
+
+Pedido do Guilherme: "se P = NP … o limite para ser rápido pode estar muito alto; é bom você ler lá [o artigo da
+Anthropic sobre a ETH], deve ter uma pista". O artigo é o de
+[[research/labs/clique-maximo-espacos/eth-tensores-2026-11-08.md]]. Antes só tinham sido lidas as pp. 1–10.
+
+**Leitura** [LIDO — pp. 10–22: fim do §2.5, §2.6, §2.7, §3 (Def. 1–4, Lema 1), §4 (Lema 2), §5 (Prop. 3), §6,
+§7 (Cor. 5–7), §8 (Algoritmo 1); apêndices não lidos].
+- **Def. 1 (p. 14):** uma função dos dois lados de um corte "passa por c bits" quando a matriz dela tem posto
+  ≤ 2^c. O custo de cortar é o log do **posto**, não o nº de ligações que cruzam.
+- **§2.5 e Lema 2:** cada retângulo (as duas diagonais, o nosso C4) vira soma de termos. Em cada termo se escolhe
+  juntar linhas ou colunas, o que for mais barato. Com blocos de 3 bits, o custo cai de 12 para 11 a cada bloco
+  (ρ = 11/12). A p. 17 diz que com blocos de 2 bits (quatro quadrados) não há ganho, o que bate com o §3b de
+  eth-tensores.
+- **§2.6 e Lema 1:** agrupa os nós em K grupos equilibrados antes de recursar.
+- **§5 e §8:** recursão em grade com profundidade fixa, e o expoente vai a 0. O resultado é 2^o(n), **não
+  polinomial**.
+- **Cor. 7 (p. 21):** clique e conjunto independente em O(2^δn) para todo δ > 0. Para decidir, por redução a 3-SAT
+  (Impagliazzo–Paturi–Zane); para contar por tamanho, por um circuito que testa |S| = s.
+
+**O conceito, no nosso problema** [juizo, com prova curta]. Parta G em A e B. Para X clique de A e Y clique de B,
+X ∪ Y é clique se e só se Y ⊆ CN(X) ∩ B (CN = vizinhança comum). Duas linhas X e X' da matriz são iguais se e só se
+CN(X) ∩ B = CN(X') ∩ B. Volta: se os conjuntos diferem num b, Y = {b} separa as linhas. Então o nº de linhas
+distintas é o nº de **vizinhanças comuns distintas que atravessam o corte**. É a mesma vizinhança comum do número da
+aresta, agora como medida de custo.
+
+**Teste 1: posto do corte do meio** (`node experimentos/posto-do-corte.js "16:0.5:2;20:0.5:2;24:0.5:2;28:0.5:2;16:0.8:2;20:0.8:2;24:0.8:1;16:0.9:2;20:0.9:2"`, log2):
+
+| n | p | cliques de A | linhas distintas | posto | ausentes cruzando | largura (§2) |
+|---|---|--:|--:|--:|--:|--:|
+| 16 | 0,5 | 4,9 | 4,4 | 4,2 | 31 | 8 |
+| 20 | 0,5 | 5,6 | 4,9 | 4,6 | 48 | 11 |
+| 24 | 0,5 | 6,5 | 5,7 | 5,4 | 71 | 13 |
+| 28 | 0,5 | 7,0 | 5,7 | 5,6 | 100 | 18 |
+| 28 | 0,5 | 7,2 | 6,2 | 5,8 | 89 | 19 |
+| 20 | 0,8 | 7,1 | 6,1 | 6,0 | 23 | 6 |
+| 20 | 0,9 | 8,5 | 4,5 | 4,5 | 11 | 2 |
+
+Em p = 0,5 o posto (log2 de 4,2 a 5,8) fica muito abaixo da largura (8 a 19). **A largura mede mal o custo em
+grafo aleatório esparso em cliques.**
+
+**Teste 2: busca que junta estados com a mesma vizinhança comum** (`node experimentos/memo-vizinhanca.js "20:0.5:5;30:0.5:5;40:0.5:5;50:0.5:5;60:0.5:3;20:0.9:5;30:0.9:5;40:0.9:3;50:0.9:2" 3e6`).
+ω(P) = máx(ω(P − v), 1 + ω(P ∩ N(v))), com memória na chave P (= CN(X) ∩ resto). Os ω com e sem memória bateram
+(nenhuma linha `ERRO`).
+
+| n | p | log2 estados com memória | log2 chamadas sem memória |
+|---|---|--:|--:|
+| 20 | 0,5 | 6,73 | 9,29 |
+| 40 | 0,5 | 9,94 | 12,74 |
+| 60 | 0,5 | 12,25 | 15,37 |
+| 20 | 0,9 | 7,41 | 15,70 |
+| 30 | 0,9 | 10,67 | 21,05 |
+| 40 | 0,9 | 13,68 | estourou 3e6 |
+| 50 | 0,9 | 16,28 | estourou 3e6 |
+
+Ritmo por vértice (`node -e` sobre a tabela: `memo p=.9 por vertice 20->50: 0.296 | memo p=.5 20->60: 0.138 | sem
+memo p=.9 20->30: 0.535 | memo p=.9 20->30: 0.326`):
+- Juntar estados **baixa o expoente**: em p = 0,9, de 0,535 para 0,326 por vértice (n = 20 → 30). Não é só uma
+  constante, ao contrário da cadeia do §3.
+- Mas continua exponencial: 0,296 por vértice de 20 a 50 em p = 0,9.
+
+**Leitura.**
+- [juizo] O artigo dá a régua certa: o custo é o nº de estados que o futuro consegue distinguir (posto), e no
+  clique esse nº é o de vizinhanças comuns distintas. É a primeira medida deste lab cujo expoente cai em grafo
+  aleatório denso.
+- [relato, NÃO LIDO] Busca com memória sobre subgrafos induzidos é conhecida (algoritmos exatos de conjunto
+  independente, linha de Robson). Medidas por "linhas distintas" de um corte são a largura booleana / largura de
+  posto. Não reivindicar.
+- [hipotese] O passo seguinte do artigo, aplicado aqui: em vez de juntar só estados **iguais**, juntar estados cuja
+  diferença cabe em poucos termos com sinal (o retângulo vira soma de 2). Isso baixaria o posto abaixo do nº de
+  linhas distintas. A tabela 1 já mostra posto < linhas distintas em quase toda linha, então há folga para isso.
+- O artigo chega a 2^o(n), não a polinomial, e só ganha da força bruta acima de n ≈ 10^10000 (p. 2, lido em
+  eth-tensores). Polinomial pediria posto polinomial em todo corte de todo grafo, o que nenhum teste aqui mostrou.

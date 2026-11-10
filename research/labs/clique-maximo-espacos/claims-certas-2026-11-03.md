@@ -1702,12 +1702,47 @@ com o mesmo vencedor da §46 e o mesmo ω.]
 - [juizo] O híbrido é a melhor escada medida: nunca muito pior que a melhor das duas, e o primeiro descascar custa
   um passo a mais só quando o guloso erra. Os 38 grafos terminam; o pior é a junção 12 de Grötzsch, 740441 ms.
 
+## 48. Híbrido que desiste cedo do primeiro descascar (acréscimo de 2026-11-10)
+
+Pedido do Guilherme: cortar o descascar a mais da M121. Script: `experimentos/corrida-final.js` com `ESCADA=hibrido
+GULOSO=busca CEDO_H=10 LIMITE=3600000`. O primeiro descascar (m = k+1) desiste se os 10 primeiros testes não matam
+ninguém; aí a escada desce o grafo inteiro de m = teto até k+1, e os descascar da descida rodam sem desistir. Desistir
+não muda o veredito: o grafo inteiro contém todo K_m, e a descida até k+1 prova cada m.
+
+**A máquina estava mais rápida nesta rodada.** A busca comum, com os mesmos nós, levou 0,63× e 0,64× o tempo da §47
+(P:4:60:0.6:11, J:4:40:0.5; G(120,0.8), com 436 ms, deu 0,88). Fator usado abaixo: 0,64.
+
+| grafo | caminho agora | ms agora (§48) | ms na §47 | agora ÷ §47 | ÷ fator 0,64 |
+|---|---|---|---|---|---|
+| P:6:40:0.7:11 | desistiu, desce 3 | 198305 | 419849 | 0,47 | 0,74 |
+| P:8:40:0.7:12 | desistiu, desce 4 | 128619 | 189134 | 0,68 | 1,07 |
+| J:4:40:0.7 | nível 1, 0 vivos | 5452 | 10224 | 0,53 | — |
+| J:6:40:0.7 | nível 1, 0 vivos | 37256 | 58462 | 0,64 | — |
+| J:8:30:0.7 | nível 1, 0 vivos | 13059 | 20726 | 0,63 | — |
+| J:6:40:0.5 | nível 1, 0 vivos | 23450 | 38176 | 0,61 | — |
+| **junção 10 Grötzsch** | **desistiu por engano, desce 2** | **45851** | 20309 | **2,26** | **3,56** |
+| junção 12 Grötzsch | nível 1, 0 vivos | 489752 | 740441 | 0,66 | — |
+| junção 13 Grötzsch | nível 1, 0 vivos | 172728 | 232872 | 0,74 | — |
+
+[relato: tabela das saídas `FINAL |`, chat de 2026-11-10; razões e fator por `node -e` no mesmo chat. Os 12 grafos
+dão o mesmo vencedor e o mesmo ω da §47.]
+
+- **M123.** Em P:6:40:0.7:11 desistir cedo corta o passo a mais: 0,74 do tempo da §47 depois de descontar a máquina.
+  Em P:8:40:0.7:12 não muda nada (1,07): ali o descascar com k+1 já era barato.
+- **M124.** Nos grafos em que o guloso acerta e o nível 1 mata, a razão fica no fator da máquina (0,53 a 0,74): o
+  desistir cedo não dispara, porque alguém morre nos 10 primeiros testes.
+- **M125.** Na junção 10 de Grötzsch ele desiste por engano, como na §37: os 10 primeiros testes não matam, mas o
+  nível 1 inteiro mataria todos. A conta fica certa (ω = 20), mas o custo sobe 3,56× depois de descontar a máquina.
+  O estrago é muito menor que na §37 (106×), porque desistir agora leva à descida e não à busca comum inteira.
+- [juizo] É troca, não ganho limpo: ganha 26% num camuflado e perde 3,56× numa junção de Grötzsch. Pelo critério do
+  pior caso, `CEDO_H` fica desligado por padrão; o híbrido da §47 segue como a escada de referência.
+
 ## Próximo passo
 
 - Nos sorteados densos, o custo está no descascar de nível 2 (milhares de escadas). Medir se um teto mais barato
   por aresta (degrau só até r pequeno) basta ali, já que a busca comum gasta só 6486 a 49219 nós.
-- No híbrido, desistir do primeiro descascar cedo quando ele não mata ninguém (como o CEDO da §37, mas indo para a
-  descida em vez do núcleo), para cortar o passo a mais da M121.
+- Um sinal melhor que "10 testes sem morte" para pular o primeiro descascar (M125): por exemplo, o teto de cada
+  vizinhança ficar longe de k nos primeiros testes.
 - Baratear o passo m = ω (M117): no primeiro passo com vivos, rodar `temClique` antes de terminar o descascar.
 - Subir P:t:40:0.7:12 para t = 9 e 10, e ver se a busca comum passa de 1 h (M114).
 - Quando o guloso erra por 1 (M101), subir o alvo: rodar o descascar com alvo k+1 antes do núcleo.

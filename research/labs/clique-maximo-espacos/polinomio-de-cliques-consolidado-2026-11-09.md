@@ -74,7 +74,7 @@ nota de origem §9a.
 | subtração | tirar uma aresta (§1) | provado | lab |
 | produto | complemento desconexo | §2; volta: §6 | conhecida |
 | só raízes reais | se o complemento não tem garra | 0 falhas em 1715; volta: §6 | Chudnovsky & Seymour 2007 [LIDO — resumo de busca] |
-| raiz de menor módulo | real, negativa, única | 0 falhas em 13590 | Goldwurm & Santini 2000 [LIDO — resumo de busca] |
+| raiz de menor módulo | real, negativa, única | 0 falhas em 13590 | Goldwurm & Santini 2000 [LIDO — resumo de busca]; real e de módulo mínimo: Csikvári 2013, Cor. 3.4 [LIDO — texto completo, §6n] |
 
 *Prova da fórmula de todo k.* Uma clique S com s vértices contribui C(s,k)·x^(s−k) para P^(k)/k!. Do outro lado,
 cada k-subconjunto T ⊆ S é uma k-clique, e S∖T é uma clique dentro de N(T). Por isso S aparece C(s,k) vezes, cada
@@ -91,7 +91,8 @@ Detalhes e profundidade de cada leitura: nota de origem §7 e §9d.
   - P' — Hoede & Li 1994 [não lido; atribuído por arXiv:2205.08133, LIDO pelo HTML ar5iv §1–5].
   - P''/2 — arXiv:2205.08133, Teorema 3.4.
   - P(−1) — arXiv:1706.00863 e 2409.14576 [LIDO — resumo de busca].
-  - Raízes reais sem garra; raiz de menor módulo [LIDO — resumo de busca].
+  - Raízes reais sem garra; raiz de menor módulo [LIDO — resumo de busca] (o Cor. 3.4 de Csikvári, usado no §6n e
+    no §6o, foi lido pelo corpo).
   - Invariantes I1/I2 fracamente distinguidores — Makowsky & Rakita 2019 [LIDO — pp. 1–6].
 - **Não achado:**
   - A fórmula de todo k. arXiv:2205.08133 [LIDO — §4–5] tem só k=3, para G conexo e sem K5, e diz que não há
@@ -913,21 +914,25 @@ Pedido do Guilherme ("provar a (★)"). A (★) **não** foi provada. Achou-se o
 a (★). A rota também tira o Razborov do Corolário 2 do §6k. Fonte de conferência:
 `node experimentos/omega4-c4-prova.js <pasta> 10`.
 
-**Fato GS (literatura; corpo lido em 2026-11-09).** A fonte lida é Csikvári, "Note on the smallest root of the
+**Fato GS (literatura; corpo lido em 2026-11-09).** O rótulo "GS" é histórico. O fato usado é de Fisher–Solow e
+Fisher–Ryan, não de Goldwurm–Santini; Goldwurm–Santini acrescentam só a unicidade, que não é usada. A fonte lida é Csikvári, "Note on the smallest root of the
 independence polynomial", Combin. Probab. Comput. 22(1):1–8, 2013, versão aberta em real.mtak.hu/8016
 [LIDO — texto completo, 8 páginas].
-- **Convenção dele:** I(G, x) = Σ(−1)^k i_k(G) x^k. O polinômio de cliques de G é I(Ḡ, x) nessa notação. Então o nosso
+- **Convenção dele:** I(G, x) = Σ(−1)^k i_k(G) x^k. O polinômio de cliques de G é I(Ḡ, x) nessa notação, a menos do sinal de x.
+  Então o nosso
   P_G(x) = I(Ḡ, −x).
 - **O que a prova usa: Corolário 3.4** (atribuído a Fisher–Ryan 1992 e Fisher–Solow 1990). Seja β o raio de
   convergência de 1/I(G, z). Então β é raiz de I(G, z) e tem o menor módulo entre as raízes. A prova está na mesma
   página e foi lida:
   - o Lema 3.2(a) mostra, por indução com I(G) = I(G − u) − z·I(G − N[u]), que 1/I(G, z) tem coeficientes positivos;
   - o teorema de Pringsheim (Lema 2.1, clássico) põe uma singularidade em z = β real positivo.
+  - O corolário dá só |ρ| ≥ β, não >: outra raiz pode ter o mesmo módulo (Observação 3.5). A prova abaixo só precisa
+    que λ = max|z_i| seja atingido por um z real positivo, e isso o corolário dá.
 - **A unicidade (Teorema 1.1, de Goldwurm–Santini 2000) não é necessária para nós.** Csikvári dá uma prova nova dela e
   da simplicidade quando G é conexo (Lema 3.6). Para nós, isso vale com o complemento conexo. K4 mostra que, sem essa
   hipótese, a raiz pode ser múltipla: P = (1 + x)⁴.
 
-*Consequência usada.* β é real, positivo e de menor módulo. Logo **P_G(−β) = 0, e y\* = −β é uma raiz real negativa de
+*Consequência usada.* Aplique a Ḡ: β = β(Ḡ) é real, positivo e de módulo mínimo entre as raízes. Logo **P_G(−β) = 0, e y\* = −β é uma raiz real negativa de
 menor módulo entre todas as de P_G.**
 
 **Pista de precedência para o §6k** [LIDO — Observação 3.3 de Csikvári].

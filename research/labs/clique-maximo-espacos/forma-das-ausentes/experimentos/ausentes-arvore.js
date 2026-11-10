@@ -1,10 +1,11 @@
 // research-meta
-// id: research.labs.clique-maximo-espacos.experimentos.ausentes-arvore
+// id: research.labs.clique-maximo-espacos.forma-das-ausentes.experimentos.ausentes-arvore
 // tipo_documento: evidencia.codigo
 // estado_documental: rascunho
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-11-10
 // atualizado_em: 2026-11-10
+// Documento: forma-das-ausentes/forma-das-ausentes-2026-11-10.md (era §5o/§5p de aresta-pascal-vizinhanca).
 // Pedido do Guilherme (2026-11-10): "e se resolver árvore ou ciclo antes, assim como os grafos conectados".
 // Polinômio de cliques C(G) = polinômio de independência I(H), H = grafo das arestas AUSENTES de G.
 // Cada vértice v carrega um par (a_v, b_v): fator se v fica FORA, fator se v entra (começa a = 1, b = x).
@@ -15,7 +16,7 @@
 //    Um ciclo vira caminho depois de UMA ramificação, e o caminho some descascando.
 // Contas: folhas = nº de ramos da árvore de ramificação (1 = sem ramificar). Modo sem-descascar: mesma coisa sem as
 // regras de grau 0 e 1 (só partes e ramificação), para medir o efeito da ideia.
-// Modo largura (§5p): mesma conta por eliminação de variáveis (largura de árvore), para a escada e o caso geral.
+// Modo largura (§2): mesma conta por eliminação de variáveis (largura de árvore), para a escada e o caso geral.
 // Uso: node ausentes-arvore.js conferir | familias | aleatorios "n:p:Q;..." | largura ["n:p:Q;..."]
 const modo = process.argv[2];
 const B = BigInt, um = [1n], X = [0n, 1n];
@@ -78,7 +79,7 @@ if (modo === 'conferir') { const r = rng(2026); let t = 0, ok = 0, ok2 = 0;
     for (let q = 0; q < Q; q++) { const g = aleat(n, p, r), A = polinomio(g), S = n <= 40 ? polinomio(g, false) : { folhas: NaN }; fc += A.folhas; fm = Math.max(fm, A.folhas); fs += S.folhas; cl += cliques(A.p); aus += n * (n - 1) / 2 - g.reduce((s, x) => s + x.size, 0) / 2; }
     console.log(`${n} | ${p} | ${Q} | ${Number(cl) / Q} | ${(fc / Q).toFixed(1)} / ${fm} | ${(fs / Q).toFixed(1)} | ${(aus / Q).toFixed(1)}`); }
 }
-// Modo largura (§5p): eliminação de variáveis em H (= programação dinâmica por largura de árvore). Fatores: aresta
+// Modo largura (§2): eliminação de variáveis em H (= programação dinâmica por largura de árvore). Fatores: aresta
 // (u,w) de H proíbe u = w = 1; vértice v pesa 1 (fora) ou x (dentro). Elimina na ordem de menor grau (gulosa): junta os
 // fatores que contêm v e soma v = 0 e v = 1. Custo ~ 2^(largura+1) por passo; largura = maior escopo − 1 da ordem.
 function porLargura(g, LIM = 22) {
@@ -117,4 +118,4 @@ if (modo === 'largura') {
     for (let q = 0; q < Q; q++) { const g = aleat(n, p, rr), t0 = Date.now(), L = porLargura(g, 20); ts += Date.now() - t0;
       const w = typeof L.largura === 'number' ? L.largura : 21; ls += w; lm = Math.max(lm, w); if (!L.p) nl++; if (n <= 60) fs += polinomio(g).folhas; }
     console.log(`${n} | ${p} | ${Q} | ${(ls / Q).toFixed(1)} / ${lm}${nl ? ' (' + nl + ' acima de 20, contados como 21)' : ''} | ${(ts / Q).toFixed(0)} | ${n <= 60 ? (fs / Q).toFixed(1) : '-'}`); }
-} else console.log('uso: conferir | familias | aleatorios "n:p:Q;..." | largura ["n:p:Q;..."]');
+} else if (!['conferir', 'familias', 'aleatorios'].includes(modo)) console.log('uso: conferir | familias | aleatorios "n:p:Q;..." | largura ["n:p:Q;..."]');

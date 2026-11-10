@@ -805,9 +805,84 @@ Pergunta do Guilherme: separar os componentes conexos muda o mínimo de ruins?
   maior parte de M nesse caso.
 - Não muda o pior caso [juizo]: G(n,p) com p fixo é conexo quase sempre, e o caso difícil é conexo.
 
+## 5n. Recursão completa: o número da aresta ruim vira o mesmo problema num grafo menor (2026-11-10)
+
+Pedido do Guilherme ("polinômio por aresta", com a separação em pedaços em mente). É o item 3 do §6. Um subagente
+(Opus) escreveu e rodou `experimentos/aresta-pascal-recursivo.js`; o arquiteto, em chat, rodou de novo os comandos
+citados abaixo e escreveu esta seção.
+
+**A regra R(G).**
+
+1. Ache um grafo cordal H ⊇ G (ordem de eliminação min-fill). De K_n até H, toda aresta sai com número de Pascal.
+2. Tire as arestas de H − G, uma a uma. Se a vizinhança comum S é clique, é um termo de Pascal. Se não é, o número
+   da aresta é x²·C(h[S]), e C(h[S]) sai de R(h[S]): a mesma regra, no grafo menor.
+3. Com a opção `comp`, antes de tudo o grafo é partido pelos pedaços conectados do grafo das **ausentes**, e os
+   polinômios se multiplicam (§5h). Não é a separação do §5m, que é por pedaços de G.
+
+Contas: **termos** = linhas de Pascal somadas na árvore toda (o trabalho); **prof** = quantos níveis a recursão
+desce (o topo vale 1).
+
+**Conferência.** `node aresta-pascal-recursivo.js conferir`: `R(G) = forca bruta em 139068 de 139068 execucoes`
+(todos os grafos rotulados com n ≤ 6 e 900 aleatórios de n = 7 a 12, em 4 variantes).
+
+**Todos os grafos com n = 6** (`node aresta-pascal-recursivo.js todos 6`):
+
+| comp | prof 1 / 2 / 3 | termos, máximo | ruins do topo | fecham em dois níveis |
+|---|---|--:|--:|--:|
+| não | 18154 / 14599 / 15 | 16 | 16719 | 16704 |
+| sim | 19184 / 13584 / 0 | 16 | 15504 | 15504 |
+
+Os 18154 de prof 1 são os cordais do §2. Sem `comp`, o exemplo impresso que pede três níveis é K_{2,2,2}
+(ausentes 01, 23, 45). Com `comp`, tudo fecha em dois níveis.
+
+**Grafos aleatórios** (`node aresta-pascal-recursivo.js amostra "26:0.5:20;26:0.9:20"`, médias de 20 grafos):
+
+| n | p | ausentes | cliques | termos sem comp | termos com comp | prof sem / com |
+|---|---|--:|--:|--:|--:|---|
+| 26 | 0,5 | 160,7 | 852,8 | 3137,4 | 3350,6 | 4,85 / 4,55 |
+| 26 | 0,9 | 30,3 | 497108,2 | 4074,2 | 2170,8 | 6,60 / 5,65 |
+
+- Em grafo denso (p = 0,9), a recursão faz muito menos contas que o tamanho da lista de cliques: cada linha de
+  Pascal resume muitas cliques.
+- Em p = 0,5, faz mais contas que a lista tem cliques.
+- [relato: subagente, saídas `rec-amostra*.txt` no scratchpad, não rodadas de novo] até n = 40 a profundidade
+  cresce devagar, e os termos crescem mais rápido que o número de cliques em p = 0,5.
+
+**Famílias difíceis** (`TEMPO_MS=20000 LIMITE_TERMOS=50000000 node aresta-pascal-recursivo.js familias`; os
+padrões são leitura das linhas, sem prova):
+
+| família | n | cliques | termos sem comp | termos com comp |
+|---|--:|--:|--:|--:|
+| K_{2,…,2} (ausentes = emparelhamento) | 36 | 387420489 | 262144, prof 18 | 36, prof 1 |
+| junção de 7 C5 | 35 | 19487171 | 823543, prof 14 | 49, prof 2 |
+| complemento de C_34 (ausentes = um ciclo) | 34 | 12752043 | 490763, prof 11 | 486418, prof 11 |
+| complemento de C_41 | 41 | 370248451 | não terminou em 20 s | 7008835, prof 14 |
+
+- **A separação em pedaços das ausentes derruba de exponencial para linear as famílias que são junções.** No
+  K_{2,…,2}, os termos sem `comp` dobram a cada par (65536, 131072, 262144 em n = 32, 34, 36); com `comp`, são n.
+- **Ela não salva o complemento de um ciclo.** As ausentes formam um ciclo só, que é um pedaço único. Os termos
+  sobem de 334879 para 490763 entre n = 33 e 34, e o `comp` quase não muda isso.
+
+**Leitura.**
+
+- A recursão sempre fecha e dá a lista certa nos casos conferidos. O custo não é a profundidade: é o número de
+  ramos.
+- [juízo] O complemento de um ciclo é o exemplo que ensina mais. O grafo das ausentes ali é dos mais simples que
+  há, e mesmo assim a regra explode. Ela olha a forma de G (cordal ou não) e ignora a forma das ausentes. Contar
+  conjuntos independentes num ciclo se faz andando pelo ciclo, com custo linear [relato: de memória, NÃO LIDO].
+  Então falta à regra um modo de usar ausentes "em forma de árvore ou de ciclo".
+- [juízo] Isso não tira o pior caso: há grafos em que nem G nem as ausentes têm forma simples.
+- **Precedência** [relato: subagente, de memória, NÃO LIDO]: a identidade do §1 é a recorrência de aresta do
+  polinômio de independência do complemento; a separação em pedaços é a regra de junção dos cografos; a contagem
+  em cordais por ordem de eliminação é clássica. Nada disso foi buscado. Não reivindicar a recursão como nova.
+- Não conferido: acima de n = 12 o polinômio não foi comparado com outro método; só uma completação (min-fill) e
+  uma ordem para H − G foram testadas. Estado: exploratório, sem parecer de `revisor-critico`.
+
 ## 6. Próximos passos sugeridos
 
 1. Provar o "só se" do §2 para ciclos induzidos de comprimento ≥ 5.
 2. Medir, em grafos maiores, o número de ruins de uma completação cordal barata (por ordem de eliminação), e
    ver como ele cresce com n e p.
-3. Ver se as arestas ruins também se encaixam em Pascal depois de uma volta de recursão (número de dois níveis).
+3. ~~Ver se as arestas ruins também se encaixam em Pascal depois de uma volta de recursão (número de dois níveis).~~
+   Feito no §5n.
+4. Dar à recursão do §5n um modo de usar a forma das ausentes (árvore, ciclo), que é onde ela explode sem precisar.

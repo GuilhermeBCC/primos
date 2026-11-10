@@ -11,6 +11,8 @@
 // e núcleo. Imprime também ω de uma peça, para o teto Σ ω(peça) = t·ω(peça).
 // Base copiada de corrida-final.js (da linha de function rng até antes dos workers); descascar é redefinido abaixo.
 // Uso: LIMITE=ms node perfil-escada-junta.js t m p
+// Acréscimo (2026-11-10, §41): GULOSO=busca troca o guloso por cliqueBusca: o guloso de antes e, a partir dos
+// INICIOS melhores cliques dele, uma busca local com trocas 1-por-1 (platô) e tabu, PASSOS passos cada.
 function rng(s) { return () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 function omega(A, V0) { let best = 0; function cores(P) { const cl = []; for (const v of P) { let c = 0; while (cl[c] && cl[c].some(u => A[v][u])) c++; (cl[c] = cl[c] || []).push(v); } const o = []; cl.forEach((x, c) => x.forEach(v => o.push([v, c + 1]))); return o; }
   (function rec(t, P) { if (!P.length) { if (t > best) best = t; return; } const o = cores(P); for (let i = o.length - 1; i >= 0; i--) { const [v, c] = o[i]; if (t + c <= best) return; rec(t + 1, o.slice(0, i).map(([u]) => u).filter(u => A[v][u])); } })(0, V0); return best; }
@@ -242,6 +244,27 @@ function descascar(A, m, nivel) { const n = A.length, vivo = new Set([...Array(n
       if (ms >= 1000) console.log(`PERFIL | teste lento | rodada ${rodada} | v ${v} | |N| ${N.length} | teto ${tt} | precisa < ${m - 1} | ${morre ? "morre" : "vive"} | ${ms.toFixed(0)} ms | escadas ${nEsc - e0} | degraus ${nDeg - d0}`);
       if (testados % 20 === 0) console.log(`PERFIL | progresso | rodada ${rodada} | testados ${testados} | mortos ${mortos} | vivos ${vivo.size} | ${(performance.now() - t0).toFixed(0)} ms`); } }
   return { vivos: vivo.size, vivo: [...vivo] }; }
+function cliqueGulosoLista(A) { const n = A.length, out = [];
+  for (let s = 0; s < n; s++) { const K = [s]; let C = [...Array(n).keys()].filter(u => A[s][u]);
+    while (C.length) { let b = C[0], bg = -1; for (const u of C) { const g = C.reduce((x, w) => x + A[u][w], 0); if (g > bg) { bg = g; b = u; } } K.push(b); C = C.filter(u => u !== b && A[b][u]); }
+    out.push(K); } return out.sort((a, b) => b.length - a.length); }
+const INICIOS = +(process.env.INICIOS || 10), PASSOS = +(process.env.PASSOS || 5000), TABU = +(process.env.TABU || 7);
+function buscaLocal(A, K0, r) { const n = A.length, emK = new Uint8Array(n), falta = new Int32Array(n), tabu = new Int32Array(n);
+  let K = [...K0]; for (const v of K) emK[v] = 1; for (let u = 0; u < n; u++) for (const v of K) if (u !== v && !A[u][v]) falta[u]++;
+  let melhor = K.length;
+  const poe = u => { emK[u] = 1; K.push(u); for (let w = 0; w < n; w++) if (w !== u && !A[u][w]) falta[w]++; };
+  const tira = v => { emK[v] = 0; K = K.filter(x => x !== v); for (let w = 0; w < n; w++) if (w !== v && !A[v][w]) falta[w]--; };
+  for (let p = 1; p <= PASSOS; p++) {
+    const add = []; for (let u = 0; u < n; u++) if (!emK[u] && falta[u] === 0) add.push(u);
+    if (add.length) { poe(add[Math.floor(r() * add.length)]); if (K.length > melhor) melhor = K.length; continue; }
+    const tr = []; for (let u = 0; u < n; u++) if (!emK[u] && falta[u] === 1 && tabu[u] < p) tr.push(u);
+    if (!tr.length) break; const u = tr[Math.floor(r() * tr.length)], v = K.find(x => x !== u && !A[u][x]);
+    tira(v); tabu[v] = p + TABU; poe(u); }
+  return melhor; }
+function cliqueBusca(A) { const L = cliqueGulosoLista(A), r = rng(7), vistos = new Set(); let melhor = L[0].length, ini = 0;
+  for (const K of L) { const c = [...K].sort((a, b) => a - b).join(","); if (vistos.has(c)) continue; vistos.add(c);
+    melhor = Math.max(melhor, buscaLocal(A, K, r)); if (++ini >= INICIOS) break; } return melhor; }
+if (process.env.GULOSO === "busca") cliqueGuloso = cliqueBusca;
 const pj = (H, t) => embaralha(perturba(juncao(H, t), 20, H.length, rng(11)), rng(5));
 const [t, m, p] = [+(process.argv[2] || 8), +(process.argv[3] || 30), +(process.argv[4] || 0.7)];
 const LIM = +(process.env.LIMITE || 3600000); setTimeout(() => { console.log(`PERFIL | interrompido em ${LIM} ms`); process.exit(0); }, LIM).unref();

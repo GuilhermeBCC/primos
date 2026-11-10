@@ -58,9 +58,26 @@ function gulosaCores(P, g) { const ordem = [], cor = []; let U = P, c = 0;
 const ORDEM = process.env.ORDEM === 'MA' ? 'MA' : 'AM', FRAC_A = Number(process.env.FRAC_A || 1), PMIN = Number(process.env.PMIN || 2), ORD_A = process.env.ORD_A === 'mg' ? 'mg' : 'mf';
 //  KAPPA (padrão 0 = sem limite): o teste de largura de cada nó gasta no máximo KAPPA × o custo da pintura do nó.
 const KAPPA = Number(process.env.KAPPA || 0), BANCO0 = Number(process.env.BANCO0 || 1); // BANCO0: saldo inicial do banco, em unidades de n²
+// Item 9 do §6 (§5v): ADIADO=1 — o banco começa em BANCO0·n² (sem o termo n·τ²) e um teste de largura só começa se o
+//  saldo já cobre o preço cheio |P|² + |P|·min(τ,|P|)² (nada de teste abortado no meio). MMD=1 — antes, a cota
+//  inferior MMD+ (contração no vizinho de menor grau, custo ≈ |P|² sem preenchimento) descarta o nó se passa de τ.
+//  Com ADIADO=1, total dos testes ≤ BANCO0·n² + κ·pinturas + um teste (o preço é teto, o gasto real é menor ou igual).
+const ADIADO = process.env.ADIADO === '1', MMD = process.env.MMD === '1';
+// MMD+ (min-d) em A[P]: elimina o vértice de menor grau contraindo-o no vizinho de menor grau; o maior desses graus é
+//  cota inferior da largura de árvore de A[P] [relato: técnica da literatura de largura de árvore, de memória, NÃO LIDO]
+//  e, portanto, da largura gulosa que largAte mede.
+function mmdMais(A, P) { const h = new Map(); for (const v of bits(P)) h.set(v, A[v] & P); let vivo = P, L = 0;
+  while (vivo) { let v = -1, bd = Infinity;
+    for (const w of bits(vivo)) { MX.custo++; const x = pc(h.get(w) & vivo); if (x < bd) { bd = x; v = w; } }
+    if (bd > L) L = bd;
+    const nb = h.get(v) & vivo & ~BIT[v];
+    if (nb) { let u = -1, du = Infinity; for (const w of bits(nb)) { MX.custo++; const x = pc(h.get(w) & vivo); if (x < du) { du = x; u = w; } }
+      h.set(u, h.get(u) | (nb & ~BIT[u])); for (const w of bits(nb)) { MX.custo++; if (w !== u) h.set(w, h.get(w) | BIT[u]); } }
+    vivo &= ~BIT[v]; }
+  return L; }
 const corre_tmax = tau => typeof tau === "string" && tau[0] === "c" ? Number(tau.slice(1)) : 0;
 const ORC_M = new Error('ORC_M');
-function misto(g, tau) { const A = compl(g); let best = 0, limM = Infinity, banco = BANCO0 * (g.length * g.length + (corre_tmax(tau) ** 2) * g.length); // banco do teste de largura (KAPPA > 0): começa em BANCO0·(n² + n·τ²) (o preço de um teste inteiro na raiz), recebe κ × cada pintura; total dos testes ≤ κ·(pinturas) + banco inicial + um passo
+function misto(g, tau) { const A = compl(g); let best = 0, limM = Infinity, banco = BANCO0 * (g.length * g.length + (ADIADO ? 0 : (corre_tmax(tau) ** 2) * g.length)); // banco do teste de largura (KAPPA > 0): começa em BANCO0·(n² + n·τ²) (o preço de um teste inteiro na raiz), recebe κ × cada pintura; total dos testes ≤ κ·(pinturas) + banco inicial + um passo
   const corre = typeof tau === 'string' && tau[0] === 'c', tmax = corre ? Number(tau.slice(1)) : 0;
   const puro = (tam, P) => { MX.nos++; confere(); if (MX.custo > limM) throw ORC_M;
     if (!P) { if (tam > best) best = tam; return; }
@@ -82,8 +99,13 @@ function misto(g, tau) { const A = compl(g); let best = 0, limM = Infinity, banc
     let cores = null;
     if (corre) { if (m >= Math.max(2, PMIN)) {
       if (KAPPA > 0) { const c1 = MX.custo; cores = gulosaCores(P, g); // pinta antes; o teste de largura gasta do banco
-        banco += KAPPA * (MX.custo - c1); const c2 = MX.custo; const ok = largAte(A, P, tmax, banco); banco -= MX.custo - c2;
-        if (ok) { corrida(tam, P); return; } }
+        banco += KAPPA * (MX.custo - c1);
+        if (!ADIADO) { const c2 = MX.custo; const ok = largAte(A, P, tmax, banco); banco -= MX.custo - c2; if (ok) { corrida(tam, P); return; } }
+        else { // item 9 (§5v): só começa o que o banco já paga inteiro; MMD+ (cota inferior) filtra antes do teste caro
+          let passa = true;
+          if (MMD) { if (banco >= m * m) { const c3 = MX.custo; passa = mmdMais(A, P) <= tmax; banco -= MX.custo - c3; if (!passa) MX.filtroMMD = (MX.filtroMMD || 0) + 1; } else passa = false; }
+          const preco = m * m + m * Math.min(tmax, m) ** 2;
+          if (passa && banco >= preco) { const c2 = MX.custo; const ok = largAte(A, P, tmax); banco -= MX.custo - c2; if (ok) { corrida(tam, P); return; } } } }
       else if (largAte(A, P, tmax)) { corrida(tam, P); return; } } }
     else { const t = tau === 'log' ? Math.floor(Math.log2(m)) : tau; // 'log': τ(P) = ⌊log2 |P|⌋ (andador ≈ |P|·2^τ ≤ |P|²)
     if (m >= t + 2 && largAte(A, P, t)) { MX.trocas++;

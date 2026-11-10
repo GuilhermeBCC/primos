@@ -4,12 +4,14 @@
 // estado_documental: rascunho
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-11-09
-// atualizado_em: 2026-11-09
+// atualizado_em: 2026-11-10
 // Pedido do Guilherme (2026-11-09, claims-certas §37): corrida final. Dois worker_threads na mesma matriz: a busca
 // comum (omegaContado, ordem dos rótulos) e a escada com alvo (§33) + núcleo (§36, NUCLEO=1: depois do nível 1,
 // k+1 vivos que formam clique dão ω = k+1 (§35); senão a busca comum roda só nos vivos). Sem CEDO. O primeiro que
 // prova vence e encerra o outro; LIMITE ms por grafo. Grafos: as famílias das §29, §33, §34.
 // Base copiada de escada-alvo.js.
+// Acréscimo (2026-11-10, §42): GULOSO=busca troca o guloso do worker da escada por cliqueBusca (§41, copiado de
+// perfil-escada-junta.js).
 // Acréscimo (2026-11-09, §39): argumento "J:t:m:p,..." monta junções de t cópias de G(m,p) (rng(31)) sem 20 arestas.
 function rng(s) { return () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 function omega(A, V0) { let best = 0; function cores(P) { const cl = []; for (const v of P) { let c = 0; while (cl[c] && cl[c].some(u => A[v][u])) c++; (cl[c] = cl[c] || []).push(v); } const o = []; cl.forEach((x, c) => x.forEach(v => o.push([v, c + 1]))); return o; }
@@ -231,6 +233,27 @@ function descascar(A, m, nivel) { const n = A.length, vivo = new Set([...Array(n
 const BB = process.env.BB === "1", NUCLEO = +(process.env.NUCLEO || 0), CEDO = +(process.env.CEDO || 0);
 // refaz o sorteio de plantado() com a mesma semente para saber quais vértices formam o clique plantado
 function cPlantado(n, p, s0, seed) { const r = rng(seed); sorteado(n, p, r); const perm = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [perm[i], perm[j]] = [perm[j], perm[i]]; } return perm.slice(0, s0); }
+function cliqueGulosoLista(A) { const n = A.length, out = [];
+  for (let s = 0; s < n; s++) { const K = [s]; let C = [...Array(n).keys()].filter(u => A[s][u]);
+    while (C.length) { let b = C[0], bg = -1; for (const u of C) { const g = C.reduce((x, w) => x + A[u][w], 0); if (g > bg) { bg = g; b = u; } } K.push(b); C = C.filter(u => u !== b && A[b][u]); }
+    out.push(K); } return out.sort((a, b) => b.length - a.length); }
+const INICIOS = +(process.env.INICIOS || 10), PASSOS = +(process.env.PASSOS || 5000), TABU = +(process.env.TABU || 7);
+function buscaLocal(A, K0, r) { const n = A.length, emK = new Uint8Array(n), falta = new Int32Array(n), tabu = new Int32Array(n);
+  let K = [...K0]; for (const v of K) emK[v] = 1; for (let u = 0; u < n; u++) for (const v of K) if (u !== v && !A[u][v]) falta[u]++;
+  let melhor = K.length;
+  const poe = u => { emK[u] = 1; K.push(u); for (let w = 0; w < n; w++) if (w !== u && !A[u][w]) falta[w]++; };
+  const tira = v => { emK[v] = 0; K = K.filter(x => x !== v); for (let w = 0; w < n; w++) if (w !== v && !A[v][w]) falta[w]--; };
+  for (let p = 1; p <= PASSOS; p++) {
+    const add = []; for (let u = 0; u < n; u++) if (!emK[u] && falta[u] === 0) add.push(u);
+    if (add.length) { poe(add[Math.floor(r() * add.length)]); if (K.length > melhor) melhor = K.length; continue; }
+    const tr = []; for (let u = 0; u < n; u++) if (!emK[u] && falta[u] === 1 && tabu[u] < p) tr.push(u);
+    if (!tr.length) break; const u = tr[Math.floor(r() * tr.length)], v = K.find(x => x !== u && !A[u][x]);
+    tira(v); tabu[v] = p + TABU; poe(u); }
+  return melhor; }
+function cliqueBusca(A) { const L = cliqueGulosoLista(A), r = rng(7), vistos = new Set(); let melhor = L[0].length, ini = 0;
+  for (const K of L) { const c = [...K].sort((a, b) => a - b).join(","); if (vistos.has(c)) continue; vistos.add(c);
+    melhor = Math.max(melhor, buscaLocal(A, K, r)); if (++ini >= INICIOS) break; } return melhor; }
+if (process.env.GULOSO === "busca") cliqueGuloso = cliqueBusca;
 const { Worker, isMainThread, parentPort, workerData } = require("worker_threads");
 const LIMITE = +(process.env.LIMITE || 3600000);
 const H3 = mycielski(mycielski(comp(ciclo(7)))), H4 = mycielski(mycielski(comp(ciclo(9))));

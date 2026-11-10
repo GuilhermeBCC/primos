@@ -935,14 +935,17 @@ P(y) ≤ 0 é 5,2·10⁻⁴ em n = 10, no grafo (n, m, t, q) = (10, 28, 15, 2) (
     só o **sinal**, decidido sem arredondar (81E = α + β√D, por quadrados). O revisor subagente refez o sinal com outra
     técnica (racionais escalados e √ por bisseção em BigInt) e obteve E ≈ −2,904.
 - **Quantos.** Entre os 4-partidos completos com n ≤ 150, 24785 cumprem C4 na janela, e 680 violam a (★). O menor n
-  com violação é 42. Isso explica o zero em n ≤ 10: os contraexemplos começam bem acima.
+  com violação é 42, **só entre os 4-partidos completos** (RC-T-285, achado 1). O zero em n ≤ 10 é um fato à parte
+  (todos os grafos). Fora dessa família, de n = 11 a 41, não houve busca: pode haver violador menor.
 - **Por que falha** (prova curta). Num grafo com ω = 4 e C4, P só tem raízes reais (§6n): P = Π(1 + z_i x).
   - Pelo Lema A, dois z_i são menores que 2t/m, e 2t/m ≤ m/(2n) = (a/2)·n, por C4. Como a/2 ≤ 4/27 < 4/9 ≤ x na janela,
     esses dois ficam abaixo de x·n.
   - Então P(y_R) = Π(1 − z_i/(x·n)) tem o sinal de (1 − z_A/(xn))(1 − z_B/(xn)), onde z_A ≥ z_B são os dois maiores.
   - Há pelo menos dois z abaixo de x·n. Então P(y_R) ≤ 0 ⟺ exatamente um z fica acima de x·n (ou algum é igual).
     Isso é o mesmo que o maior ser ≥ x·n e o segundo maior ser ≤ x·n.
-  - Logo **(★) ⟺ z_B ≤ x·n ≤ z_A**: a (★) pede que x·n fique entre os dois maiores z.
+  - Logo **(★) ⟺ z_B ≤ x·n ≤ z_A**: a (★) pede que x·n fique entre os dois maiores z. Essa equivalência, para grafo
+    geral com C4, usa que as raízes são reais, isto é, o Fato GS do §6n (RC-T-285, achado 3). O contraexemplo
+    K_{19,19,3,1} não depende disso: ali as raízes são −1/a_i, conta direta, e o sinal da (★) é aritmética exata.
   - No K_{19,19,3,1}, os z são as partes: 19, 19, 3, 1. Os dois maiores são iguais e ambos passam de x·n ≈ 18,90.
     P tem raiz dupla em −1/19, e y_R = −1/(xn) cai do lado de fora dela, onde P > 0.
 - **O que isto muda.** A frase "cada K4 custa triângulos acima de Razborov" é falsa na forma da (★). A C4 continua
@@ -1178,8 +1181,9 @@ caso é o "moinho": todos os blocos dividem um só vértice. O grafo resultante 
 
   Todos são moinhos conexos, e Sturm dá k raízes reais distintas em cada um.
   - Com grade mais fina (`... 6 6 20 moinho`), k = 6 cai para n = 478562, com N_2 = 0: N_3..N_6 = 214967, 15866, 256, 1.
-  - O que c_1 menor faz, medido pelo revisor subagente com os mesmos N do moinho de k = 6: a união disjunta falha em
-    j = 2 (razão 2,765), e o moinho passa (4,105). A comparação 480154 × 28905647 é entre dois achados de grade, não
+  - O que c_1 menor faz, com os mesmos N do moinho de k = 6: a união disjunta (c_1 = 712835) falha em j = 2
+    (razão 2,765), e o moinho (c_1 = 480154) passa (4,105). Fonte: `node -e` com c_1 = Σ s·N_s ou 1 + Σ (s − 1)N_s,
+    c_2 = Σ N_s·C(s, 2), c_3 = Σ N_s·C(s, 3), em 2026-11-10 (RC-T-285, achado 2). A comparação 480154 × 28905647 é entre dois achados de grade, não
     entre mínimos provados.
 
 **Proposição V″ (versão 2-conexa).** Pedido do Guilherme ("achar 2-conexo"). Pegue os mesmos blocos, B ≥ 4 deles,

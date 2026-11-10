@@ -403,17 +403,19 @@ prazo, o intervalo usa τ como piso):
 | **crítico 8** | 8 | 10 | 9 | 2 | **2** | **3** |
 
 Tudo o que o §5l deixou explicado por "buracos" fecha com τ: os ciclos, os dois C5 em três posições e a junção. O
-d_del caía no K_{2,3}; o τ não cai.
+d_del do §5l (menor número de arestas de G a apagar para G ficar cordal) caía no K_{2,3}; o τ não cai.
 
 **Onde o τ falha.** A amostra de n = 9 achou `[320,488,344,326,484,402,159,114,63]`, com τ 2 e mínimo 3. Tirando o
 vértice 0, sobra o "crítico 8": `[244,172,163,242,201,79,57,31]` (listas de adjacência em bits). Não-arestas:
 0-1 0-3 1-4 1-6 2-3 2-4 2-6 4-5 5-7 6-7. Ele tem 9 buracos e mínimo 3, e cada subgrafo com 7 vértices tem mínimo 1
-ou 2. É uma obstrução **crítica**: nenhum pedaço menor mostra a falta. Comando da análise:
+ou 2. É uma obstrução **crítica**: nenhum pedaço menor mostra a falta. Basta conferir os 8 subgrafos de 7 vértices,
+porque o mínimo de um subgrafo induzido nunca passa o do grafo (restrição, passo 2 da prova acima). Comando da análise:
 `node aresta-transversal.js nomeados "critico 8"` (`piso M-alfa 2 | tau(H) 2 | minimo 3`).
 
 **Leitura.**
-- [juizo] O τ dos buracos é o melhor piso do lab para o número da aresta: provado, ≥ M − α(Γ), e exato em todos
-  os grafos até 6 vértices e em todas as amostras de 7 e 8.
+- [juizo] O τ dos buracos é o piso mais forte entre os que o lab comparou (M − α(Γ) e d_del): provado, ≥ M − α(Γ),
+  exato em todos os grafos até 6 vértices e nas amostras de 7 e 8. As amostras são filtradas por M ≤ 18 e
+  M ≤ 16, então pendem para grafos densos.
 - [hipotese] Por que falha no crítico 8: o τ olha só os buracos que **já estão** em G. Ao andar pela ordem, os
   passos ruins criam buracos novos no grafo do meio. Um termo exato teria de ver esses buracos do caminho.
 - **A lei limpa não existe nesta forma.** "M − α(Γ)" cai no C5, "+ 1" cai em n = 8, e "τ dos buracos" cai em n = 8.

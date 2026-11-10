@@ -1134,15 +1134,19 @@ caso é o "moinho": todos os blocos dividem um só vértice. O grafo resultante 
 **Conferência.**
 - **Fórmula** (`node experimentos/omega-geral-uniao-cliques.js 3 2 0 forca`). Foram montados 800 grafos de blocos
   pequenos (até 3 cópias de K_2..K_6), metade como moinho e metade como árvore aleatória. Contando as cliques uma a
-  uma, houve 0 divergências da fórmula.
+  uma, houve 0 divergências da fórmula, tanto nos c_j com j ≥ 2 quanto em c_1 = 1 + Σ N_s(s − 1).
 - **Construção** (`... 3 12 0 construcao moinho`). De k = 3 a 12, Ck vale e Sturm dá k raízes reais distintas.
-- **Exemplos menores por busca** (`... 6 8 8 moinho`; é o menor que a grade achou, **não um mínimo provado**):
+- **Exemplos menores por busca** (`... 6 8 8 moinho`, grade de 8 passos; é o menor que a grade achou, **não um mínimo
+  provado**):
   - k = 6: n = 480154, com N_2..N_6 = 1592, 214967, 15866, 256, 1;
   - k = 7: n = 469957860;
   - k = 8: n = 1889906319243.
 
-  Todos são moinhos conexos, e Sturm dá k raízes reais distintas em cada um. O de k = 6 é cerca de 60 vezes menor que
-  o da união disjunta (28905647), porque c_1 menor afrouxa a condição j = 2.
+  Todos são moinhos conexos, e Sturm dá k raízes reais distintas em cada um.
+  - Com grade mais fina (`... 6 6 20 moinho`), k = 6 cai para n = 478562, com N_2 = 0: N_3..N_6 = 214967, 15866, 256, 1.
+  - O que c_1 menor faz, medido pelo revisor subagente com os mesmos N do moinho de k = 6: a união disjunta falha em
+    j = 2 (razão 2,765), e o moinho passa (4,105). A comparação 480154 × 28905647 é entre dois achados de grade, não
+    entre mínimos provados.
 
 **O que as Proposições V e V′ não dizem.**
 - **Os exemplos são grafos de blocos** (cliques coladas em árvore). Se a hipótese Ck tem grafo 2-conexo com ω ≥ 6,
@@ -1171,7 +1175,7 @@ Estado: **rascunho**, com parecer de mérito RC-T-284 (sobreviveu à refutação
    provada aqui e JÁ CONHECIDA (Zhang 2012; Beaton–Brown–Cameron 2019; Ng 2022, que resolvem caminhos e ciclos por
    inteiro). Aberto: o resto das duas portas e os fatores maiores. Lemas do §6f e do §6g: casos do princípio de
    comates de Zhang 2012.
-4. **Desigualdade (n, m, t) para raízes reais em ω = 3** (§6d). RESPONDIDA no §6k (a metade t ≥ T₋ é o teorema de Fisher 1989): exata 27t ≤ 9mn − 2n³ + 2(n² − 3m)^{3/2}; suficiente m² ≥ 4nt. Aberto: uma prova do critério exato sem Razborov (o Corolário 2 já tem uma, no §6n). ω = 4 no §6l: regra geral (Proposição G) provada; Conjectura C4 (m² ≥ 4nt e t² ≥ 4mq ⇒ raízes reais) aberta, zero exceções até n = 10. §6m: C4 provada para 4m ≤ n² (elementar) e vazia acima de 8n²/27; aberta na janela, reduzida à desigualdade (★) q ≤ x·n·(t − T₋) sob C4. §6n: C4 PROVADA inteira, pela raiz de menor módulo (Corolário 3.4 de Csikvári, lido pelo corpo; OP-973 resolvida), e o Corolário 2 do §6k sem Razborov; a (★) fica como pergunta própria, aberta. §6o: o análogo para todo ω está provado (Teorema Ck); em ω = 5 há 116 grafos aleatórios de teste; em ω ≥ 6, só o teste abstrato.
+4. **Desigualdade (n, m, t) para raízes reais em ω = 3** (§6d). RESPONDIDA no §6k (a metade t ≥ T₋ é o teorema de Fisher 1989): exata 27t ≤ 9mn − 2n³ + 2(n² − 3m)^{3/2}; suficiente m² ≥ 4nt. Aberto: uma prova do critério exato sem Razborov (o Corolário 2 já tem uma, no §6n). ω = 4 no §6l: regra geral (Proposição G) provada; Conjectura C4 (m² ≥ 4nt e t² ≥ 4mq ⇒ raízes reais) aberta, zero exceções até n = 10. §6m: C4 provada para 4m ≤ n² (elementar) e vazia acima de 8n²/27; aberta na janela, reduzida à desigualdade (★) q ≤ x·n·(t − T₋) sob C4. §6n: C4 PROVADA inteira, pela raiz de menor módulo (Corolário 3.4 de Csikvári, lido pelo corpo; OP-973 resolvida), e o Corolário 2 do §6k sem Razborov; a (★) fica como pergunta própria, aberta. §6o: o análogo para todo ω está provado (Teorema Ck); em ω = 5 há 116 grafos aleatórios de teste; para todo k ≥ 3 a hipótese tem grafo conexo (Proposições V e V′, grafos de blocos). Aberto [pergunta]: grafo 2-conexo que cumpra Ck com ω ≥ 5 (a 2-conexidade dos 116 de ω = 5 não foi medida).
 5. **I9 também quebra?** (§5) A pergunta aberta é onde cada degrau da escada I8 → I9 → … perde informação.
 6. **Precedência de I8/I9** (`OP-971`).
 
@@ -1207,6 +1211,7 @@ node experimentos/omega-geral-uniao-cliques.js 3 12 0 construcao
 node experimentos/omega-geral-uniao-cliques.js 6 8 8
 node experimentos/omega-geral-uniao-cliques.js 3 12 0 construcao moinho
 node experimentos/omega-geral-uniao-cliques.js 6 8 8 moinho
+node experimentos/omega-geral-uniao-cliques.js 6 6 20 moinho
 node experimentos/omega-geral-uniao-cliques.js 3 2 0 forca
 node experimentos/i9-pares.js <arquivo de candidatos>
 ```

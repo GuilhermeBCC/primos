@@ -82,7 +82,7 @@ if (CONSTRUCAO) {
 
 // Conferência por força bruta (flag "forca"): monta grafos de blocos pequenos de verdade e conta cliques vértice a vértice.
 // Dois modos de colagem: todos os blocos num vértice comum (moinho) e árvore aleatória de blocos (cada bloco novo
-// cola um vértice seu num vértice já existente). Compara com c_j = Σ N_s·C(s, j) (j ≥ 2) e c_1 = n.
+// cola um vértice seu num vértice já existente). Compara com c_j = Σ N_s·C(s, j) (j ≥ 2) e c_1 = 1 + Σ N_s(s − 1).
 if (FLAGS.includes('forca')) {
   let seed = 12345; const rnd = () => { seed = (seed + 0x6D2B79F5) | 0; let t = seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   let casos = 0, erros = 0;
@@ -95,7 +95,7 @@ if (FLAGS.includes('forca')) {
     const n = adj.length, cont = Array(8).fill(0);
     const rec = (cl, cand) => { cont[cl.length]++; for (const v of cand) { if (cl.length && v <= cl[cl.length - 1]) continue; rec([...cl, v], [...cand].filter((u) => adj[v].has(u))); } };
     rec([], [...Array(n).keys()]);
-    const esper = [1, n]; for (let j = 2; j <= 7; j++) { let t = 0; for (let s = 2; s <= 6; s++) t += N[s] * Number(binom(s, j)); esper.push(t); }
+    let um = 1; for (let s = 2; s <= 6; s++) um += N[s] * (s - 1); const esper = [1, um]; // c_1 pela fórmula 1 + Σ N_s(s − 1), comparado com o grafo montado for (let j = 2; j <= 7; j++) { let t = 0; for (let s = 2; s <= 6; s++) t += N[s] * Number(binom(s, j)); esper.push(t); }
     casos++; if (esper.some((x, j) => x !== cont[j])) { erros++; if (erros < 4) console.log('DIVERGE', modo, N.join(','), cont.join(','), esper.join(',')); }
   }
   console.log(`--- força bruta: ${casos} grafos de blocos (moinho e árvore), ${erros} divergências da fórmula`);

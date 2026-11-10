@@ -26,7 +26,7 @@ const path = require('path');
 const W = require('./andador-clique-maximo.js');
 const { andar, compl, induz, mk, aleat, mulberry32, naoArestas, omegaBruta, lerDimacs, bits, baixo, pc, cheio, BIT, confere } = W;
 const TEMPO = Number(process.env.TEMPO_MS || 20000);
-const TAUS = (process.env.TAUS || '4,8,12,16,log').split(',').map(x => x === 'log' ? x : Number(x));
+const TAUS = (process.env.TAUS || '4,8,12,16,log').split(',').map(x => x === 'log' || x[0] === 'c' ? x : Number(x)); // 'cN' = corrida (§5t)
 const COTA_DENTRO = process.env.COTA_DENTRO === '0' ? 0 : 1; // COTA_DENTRO=0: andador interno só com DOM (a COTA custa O(n²) por passo, §5r)
 const W_SO = { dom: 1, cota: 1, comp: 1, ord: 'mf' }; // coluna "W" (andador sozinho, §5r) quando COM_W=1
 let MX;
@@ -43,30 +43,52 @@ function largAte(A, P, tau) { const h = new Map(); for (const v of bits(P)) h.se
 function gulosaCores(P, g) { const ordem = [], cor = []; let U = P, c = 0;
   while (U) { c++; let Q = U; while (Q) { const v = baixo(Q); MX.custo += 1 + pc(Q); Q &= ~(g[v] | BIT[v]); U &= ~BIT[v]; MX.custo++; ordem.push(v); cor.push(c); } }
   return [ordem, cor]; }
-function misto(g, tau) { const A = compl(g); let best = 0;
+// Corrida (item 7 do §6, §5t): τ = 'cN'. No primeiro nó (de cima para baixo) em que a largura gulosa de A[P] cabe em
+//  N, o misto não escolhe pela largura: alterna os dois lados com orçamento de custo que dobra. Andador (W[DOM], sem
+//  COTA) com orçamento b; se estoura, MCQ puro (sem troca dentro) com orçamento b; se estoura, b ← 2b. b começa em
+//  max(256, |P|²). O trabalho dos ensaios perdidos fica no custo. Cada lado que falha gastou ≤ b + (um passo), então
+//  o nó custa no máximo ≈ 4·min(custo do andador, custo do MCQ puro) [conta: soma geométrica, os dois lados por
+//  rodada]; o "custo do MCQ puro" aqui já usa o recorde melhorado pelos ensaios anteriores, que só pode ajudar.
+const ORC_M = new Error('ORC_M');
+function misto(g, tau) { const A = compl(g); let best = 0, limM = Infinity;
+  const corre = typeof tau === 'string' && tau[0] === 'c', tmax = corre ? Number(tau.slice(1)) : 0;
+  const puro = (tam, P) => { MX.nos++; confere(); if (MX.custo > limM) throw ORC_M;
+    if (!P) { if (tam > best) best = tam; return; }
+    const [ordem, cor] = gulosaCores(P, g);
+    for (let i = ordem.length - 1; i >= 0; i--) { if (tam + cor[i] <= best) return; const v = ordem[i]; MX.custo += pc(P); puro(tam + 1, P & g[v]); P &= ~BIT[v]; MX.custo++; } };
+  const corrida = (tam, P) => { MX.trocas++; const m = pc(P); let b = process.env.ORC0 ? Number(process.env.ORC0) : Math.max(256, m * m); // ORC0: orçamento inicial forçado (conferência do caminho que estoura)
+    for (;;) { const st = W.getST();
+      W.setLimCusto(st.custo + b);
+      try { const r = andar(induz(A, P), { dom: 1, cota: 0, comp: 0, ord: 'mf' }); W.setLimCusto(Infinity); if (tam + r > best) best = tam + r; MX.venceA++; return; }
+      catch (e) { W.setLimCusto(Infinity); if (e.message !== 'ORC' && !(e instanceof RangeError)) throw e; }
+      limM = MX.custo + b;
+      try { puro(tam, P); limM = Infinity; MX.venceM++; return; } catch (e) { limM = Infinity; if (e !== ORC_M) throw e; }
+      b *= 2; MX.rodadas++; } };
   const expande = (tam, P) => { MX.nos++; confere();
     if (!P) { if (tam > best) best = tam; return; }
-    const m = pc(P), t = tau === 'log' ? Math.floor(Math.log2(m)) : tau; // 'log': τ(P) = ⌊log2 |P|⌋ (andador ≈ |P|·2^τ ≤ |P|²)
+    const m = pc(P);
+    if (corre) { if (m >= 2 && largAte(A, P, tmax)) { corrida(tam, P); return; } }
+    else { const t = tau === 'log' ? Math.floor(Math.log2(m)) : tau; // 'log': τ(P) = ⌊log2 |P|⌋ (andador ≈ |P|·2^τ ≤ |P|²)
     if (m >= t + 2 && largAte(A, P, t)) { MX.trocas++;
       const r = andar(induz(A, P), { dom: 1, cota: COTA_DENTRO, comp: 0, ord: 'mf', piso: best - tam });
-      if (tam + r > best) best = tam + r; return; }
+      if (tam + r > best) best = tam + r; return; } }
     const [ordem, cor] = gulosaCores(P, g);
     for (let i = ordem.length - 1; i >= 0; i--) { if (tam + cor[i] <= best) return; const v = ordem[i]; MX.custo += pc(P); expande(tam + 1, P & g[v]); P &= ~BIT[v]; MX.custo++; } };
   expande(0, cheio(g.length)); return best; }
-function rodaMisto(g, tau) { MX = { nos: 0, custo: 0, trocas: 0 }; W.setST(W.novoST()); W.setPrazo(Date.now() + TEMPO); const t0 = Date.now(); let w = null;
+function rodaMisto(g, tau) { MX = { nos: 0, custo: 0, trocas: 0, venceA: 0, venceM: 0, rodadas: 0 }; W.setLimCusto(Infinity); W.setST(W.novoST()); W.setPrazo(Date.now() + TEMPO); const t0 = Date.now(); let w = null;
   try { w = misto(g, tau); } catch (e) { if (e.message !== 'LIMITE' && !(e instanceof RangeError)) throw e; }
-  const st = W.getST(); return { w, nos: MX.nos, trocas: MX.trocas, gerados: st.gerados, custo: MX.custo + st.custo, ms: Date.now() - t0, est: w === null }; }
-const cel = r => r.est ? `estourou (${r.ms} ms)` : `${r.nos}/${r.trocas}/${r.gerados}, ${r.custo}, ${r.ms}`;
+  const st = W.getST(); return { w, nos: MX.nos, trocas: MX.trocas, venceA: MX.venceA, venceM: MX.venceM, rodadas: MX.rodadas, gerados: st.gerados, custo: MX.custo + st.custo, ms: Date.now() - t0, est: w === null }; }
+const cel = r => r.est ? `estourou (${r.ms} ms)` : `${r.nos}/${r.trocas}/${r.gerados}, ${r.custo}, ${r.ms}${r.venceA || r.venceM ? ` [A${r.venceA} M${r.venceM} r${r.rodadas}]` : ''}`;
 const modo = process.argv[2];
 if (modo === 'conferir') {
-  const taus = [0, 1, 2, 3, 4, 6, 100, 'log']; let tot = 0, nG = 0, trocou = 0;
+  const taus = [0, 1, 2, 3, 4, 6, 100, 'log', 'c2', 'c8', 'c100']; let tot = 0, nG = 0, trocou = 0, rod = 0, vA = 0, vM = 0;
   const testa = (g, rot) => { const ref = omegaBruta(g); nG++;
-    for (const t of taus) { const r = rodaMisto(g, t); tot++; if (r.trocas) trocou++; if (r.w !== ref) { console.log('ERRO tau', t, rot, JSON.stringify(naoArestas(g)), r.w, ref); process.exit(1); } } };
+    for (const t of taus) { const r = rodaMisto(g, t); tot++; if (r.trocas) trocou++; rod += r.rodadas || 0; vA += r.venceA || 0; vM += r.venceM || 0; if (r.w !== ref) { console.log('ERRO tau', t, rot, JSON.stringify(naoArestas(g)), r.w, ref); process.exit(1); } } };
   for (let n = 1; n <= 6; n++) { const pares = []; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) pares.push([i, j]);
     for (let E = 0; E < 2 ** pares.length; E++) testa(mk(n, pares.filter((_, k) => E >> k & 1)), `n=${n} E=${E}`); }
   const rr = mulberry32(20261111);
   for (let q = 0; q < 3000; q++) { const n = 7 + (q % 12), p = 0.05 + 0.9 * rr(); testa(aleat(n, p, 8000000 + q), `n=${n} p=${p.toFixed(3)} sem=${8000000 + q}`); }
-  console.log(`conferencia: ${tot} execucoes em ${nG} grafos (todos os rotulados n<=6 + 3000 aleatorios n=7..18, p uniforme [0,05;0,95], mulberry32 20261111, sementes 8000000+q), taus ${taus.join(',')}: todas = forca bruta; execucoes que trocaram para o andador: ${trocou}`);
+  console.log(`conferencia: ${tot} execucoes em ${nG} grafos (todos os rotulados n<=6 + 3000 aleatorios n=7..18, p uniforme [0,05;0,95], mulberry32 20261111, sementes 8000000+q), taus ${taus.join(',')}: todas = forca bruta; execucoes que trocaram para o andador: ${trocou}; corridas: andador venceu ${vA}, MCQ puro venceu ${vM}, orcamentos dobrados ${rod}`);
 } else if (modo === 'familias' || modo === 'amostra') {
   const ciclo = vs => vs.map((v, i) => [v, vs[(i + 1) % vs.length]]);
   const range = (a, b, s = 1) => { const r = []; for (let i = a; i < b; i += s) r.push(i); return r; };

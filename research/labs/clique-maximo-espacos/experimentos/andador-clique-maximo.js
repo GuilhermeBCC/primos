@@ -97,7 +97,8 @@ function minGrau(g) { const k = g.length, h = g.slice(), ordem = []; let vivo = 
 // ---------- contadores, prazo ----------
 let ST, PRAZO = Infinity, TEMPO = Number(process.env.TEMPO_MS || 20000), tick = 0;
 const novoST = () => ({ estados: 0, gerados: 0, custo: 0, larg: 0, cortaDom: 0, cortaCota: 0, descascados: 0, pedacos: 0, fechouSemAndar: 0 });
-const confere = () => { if ((++tick & 1023) === 0 && Date.now() > PRAZO) throw new Error('LIMITE'); };
+let LIMC = Infinity; // orçamento de custo (misto-andador-cores.js, corrida): estourou → Error('ORC')
+const confere = () => { if (ST && ST.custo > LIMC) throw new Error('ORC'); if ((++tick & 1023) === 0 && Date.now() > PRAZO) throw new Error('LIMITE'); };
 // cobertura gulosa das ausentes de A[R]: tira sempre o vértice com mais ausentes restantes (zona-intermediaria §7)
 // (graus calculados uma vez, custo |R| cada; a cada retirada, |R| para achar o maior e grau(v) para atualizar)
 function cobGulosa(A, R) { let cob = 0; const vs = bits(R), deg = new Map(); for (const w of vs) { deg.set(w, pc(A[w] & R)); ST.custo += vs.length; }
@@ -208,7 +209,7 @@ function lerDimacs(arq) { const buf = fs.readFileSync(arq); let n = 0, g; const 
 // ---------- modos ----------
 const modo = require.main === module ? process.argv[2] : null; // carregado por require (misto-andador-cores.js): não roda modo
 module.exports = { andar, compl, induz, mk, aleat, mulberry32, naoArestas, omegaBruta, lerDimacs, cobGulosa, bits, baixo, pc, cheio, BIT, Z,
-  setST: s => { ST = s; }, getST: () => ST, novoST, setPrazo: t => { PRAZO = t; }, confere, rodaM, rodaW };
+  setST: s => { ST = s; }, getST: () => ST, novoST, setPrazo: t => { PRAZO = t; }, confere, rodaM, rodaW, setLimCusto: c => { LIMC = c; } };
 if (modo === 'conferir') {
   TEMPO = 1e9; let tot = 0, nG = 0; const combos = [];
   for (const ord of ['mf', 'mg']) for (let d = 0; d < 2; d++) for (let c = 0; c < 2; c++) for (let p = 0; p < 2; p++) combos.push(O(d, c, p, ord));

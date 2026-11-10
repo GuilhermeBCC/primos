@@ -40,3 +40,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | 22 | 2026-11-09 | arquiteto | T-284 | extensao | Andamento: T-284 concluída com RC-T-284 para C4 e Ck | bbffcf1861cc |
 | 23 | 2026-11-09 | arquiteto | chat 2026-11-09 | extensao | Andamento: Proposição V (Ck não vazio para todo k) | 4cdcb8fd250c |
 | 24 | 2026-11-09 | arquiteto | chat 2026-11-09 | extensao | Andamento: Proposição V′ (exemplo conexo) | fc2bc22a0a2e |
+| 25 | 2026-11-09 | arquiteto | chat 2026-11-09 | extensao | Andamento: Proposição V″ (2-conexo) e defeito do script corrigido | 417d6da37fd8 |

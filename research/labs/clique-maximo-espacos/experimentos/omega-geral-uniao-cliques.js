@@ -15,20 +15,24 @@
 // Uso: node omega-geral-uniao-cliques.js <k mínimo> <k máximo> <passos da grade> [construcao]
 //   (com "construcao", roda só a construção explícita, para k de <k mínimo> a <k máximo>; os passos são ignorados)
 //   (com "moinho", usa o grafo conexo: os blocos colados num vértice comum; pode combinar com "construcao")
-//   (com "forca", confere a fórmula dos c_j em grafos de blocos pequenos, contando cliques um a um)
+//   (com "anel", usa o grafo 2-conexo: os blocos em ciclo; pode combinar com "construcao")
+//   (com "forca", confere a fórmula dos c_j em grafos de blocos pequenos — moinho, árvore e anel —, contando cliques
+//    um a um, e mede a 2-conexidade)
 'use strict';
 const [K0, K1, PG] = process.argv.slice(2).map(Number); const PASSOS = PG || 12;
-const FLAGS = process.argv.slice(5); const CONSTRUCAO = FLAGS.includes('construcao'), MOINHO = FLAGS.includes('moinho');
+const FLAGS = process.argv.slice(5); const CONSTRUCAO = FLAGS.includes('construcao'), ANEL = FLAGS.includes('anel'), MOINHO = FLAGS.includes('moinho') || ANEL;
+// ANEL: os blocos em ciclo (o bloco b divide um vértice com o b−1 e outro com o b+1), grafo 2-conexo com ≥ 4 blocos.
+// Para j ≥ 2 os c_j não mudam; c_1 = Σ N_s(s − 1), um a menos que no moinho.
 // MOINHO: os mesmos blocos colados num só vértice comum (grafo conexo). Para j ≥ 2 os c_j não mudam; c_1 = 1 + Σ N_s(s − 1).
 const binom = (s, j) => { if (j < 0 || j > s) return 0n; let r = 1n; for (let i = 0; i < j; i++) r = r * BigInt(s - i) / BigInt(i + 1); return r; };
-const coefs = (N, k) => { const c = [1n]; for (let j = 1; j <= k; j++) { let t = 0n; for (let s = 2; s <= k; s++) t += N[s] * (MOINHO && j === 1 ? BigInt(s - 1) : binom(s, j)); if (MOINHO && j === 1) t += 1n; c.push(t); } return c; };
+const coefs = (N, k) => { const c = [1n]; for (let j = 1; j <= k; j++) { let t = 0n; for (let s = 2; s <= k; s++) t += N[s] * (MOINHO && j === 1 ? BigInt(s - 1) : binom(s, j)); if (MOINHO && !ANEL && j === 1) t += 1n; c.push(t); } return c; };
 const cumpre = (c, k) => { for (let j = 2; j <= k - 1; j++) if (c[j] * c[j] < 4n * c[j - 1] * c[j + 1]) return j; return 0; };
 // c_j restrito às cliques de tamanho ≥ m (as já escolhidas)
 const parcial = (N, k, m, j) => { let t = 0n; for (let s = m; s <= k; s++) t += N[s] * binom(s, j); return t; };
 
 function busca(k) {
   let melhor = null; const N = Array(k + 1).fill(0n);
-  const n = () => { let t = MOINHO ? 1n : 0n; for (let s = 2; s <= k; s++) t += BigInt(MOINHO ? s - 1 : s) * N[s]; return t; };
+  const n = () => { let t = MOINHO && !ANEL ? 1n : 0n; for (let s = 2; s <= k; s++) t += BigInt(MOINHO ? s - 1 : s) * N[s]; return t; };
   function desce(s) { // escolhe N_s, já fixados N_{s+1..k}
     if (s < 2) { const c = coefs(N, k); if (!cumpre(c, k)) { const v = n(); if (!melhor || v < melhor.n) melhor = { n: v, N: N.slice(), c }; } return; }
     // teto pela condição j = s+1 (2 ≤ s+1 ≤ k−1): c_s ≤ c_{s+1}²/(4c_{s+2}); c_{s+1}, c_{s+2} já são finais
@@ -85,18 +89,34 @@ if (CONSTRUCAO) {
 // cola um vértice seu num vértice já existente). Compara com c_j = Σ N_s·C(s, j) (j ≥ 2) e c_1 = 1 + Σ N_s(s − 1).
 if (FLAGS.includes('forca')) {
   let seed = 12345; const rnd = () => { seed = (seed + 0x6D2B79F5) | 0; let t = seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
-  let casos = 0, erros = 0;
-  for (let it = 0; it < 400; it++) for (const modo of ['moinho', 'arvore']) {
-    const N = [0, 0]; for (let s = 2; s <= 6; s++) N.push(Math.floor(rnd() * 4)); if (N.slice(2).every((x) => !x)) N[3] = 1;
-    const adj = [new Set()]; const blocos = []; for (let s = 2; s <= 6; s++) for (let r = 0; r < N[s]; r++) blocos.push(s);
-    for (const s of blocos) { const ancora = modo === 'moinho' ? 0 : Math.floor(rnd() * adj.length); const vs = [ancora];
-      for (let i = 1; i < s; i++) { adj.push(new Set()); vs.push(adj.length - 1); }
-      for (const a of vs) for (const b of vs) if (a !== b) adj[a].add(b); }
+  // 2-conexo: conexo e continua conexo sem qualquer um dos vértices
+  const conexoSem = (adj, fora) => { const n = adj.length, ini = fora === 0 ? 1 : 0, vis = new Set([ini]), pilha = [ini];
+    while (pilha.length) { const v = pilha.pop(); for (const u of adj[v]) if (u !== fora && !vis.has(u)) { vis.add(u); pilha.push(u); } }
+    return vis.size === n - (fora >= 0 ? 1 : 0); };
+  const doisConexo = (adj) => { if (!conexoSem(adj, -1)) return false; for (let v = 0; v < adj.length; v++) if (!conexoSem(adj, v)) return false; return true; };
+  const res = {};
+  for (let it = 0; it < 400; it++) for (const modo of ['moinho', 'arvore', 'anel']) {
+    const N = [0, 0]; for (let s = 2; s <= 6; s++) N.push(Math.floor(rnd() * 4));
+    const blocos = []; for (let s = 2; s <= 6; s++) for (let r = 0; r < N[s]; r++) blocos.push(s);
+    if (modo === 'anel') { while (blocos.length < 4) { N[3]++; blocos.push(3); } } else if (!blocos.length) { N[3] = 1; blocos.push(3); }
+    for (let i = blocos.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [blocos[i], blocos[j]] = [blocos[j], blocos[i]]; }
+    let adj; const B = blocos.length;
+    if (modo === 'anel') { // vértices de colagem 0..B−1 em ciclo; o bloco b contém b e (b+1) mod B, mais s − 2 vértices novos
+      adj = Array.from({ length: B }, () => new Set());
+      blocos.forEach((s, b) => { const vs = [b, (b + 1) % B]; for (let i = 2; i < s; i++) { adj.push(new Set()); vs.push(adj.length - 1); } for (const a of vs) for (const c of vs) if (a !== c) adj[a].add(c); });
+    } else { adj = [new Set()];
+      for (const s of blocos) { const ancora = modo === 'moinho' ? 0 : Math.floor(rnd() * adj.length); const vs = [ancora];
+        for (let i = 1; i < s; i++) { adj.push(new Set()); vs.push(adj.length - 1); } for (const a of vs) for (const b of vs) if (a !== b) adj[a].add(b); } }
     const n = adj.length, cont = Array(8).fill(0);
     const rec = (cl, cand) => { cont[cl.length]++; for (const v of cand) { if (cl.length && v <= cl[cl.length - 1]) continue; rec([...cl, v], [...cand].filter((u) => adj[v].has(u))); } };
     rec([], [...Array(n).keys()]);
-    let um = 1; for (let s = 2; s <= 6; s++) um += N[s] * (s - 1); const esper = [1, um]; // c_1 pela fórmula 1 + Σ N_s(s − 1), comparado com o grafo montado for (let j = 2; j <= 7; j++) { let t = 0; for (let s = 2; s <= 6; s++) t += N[s] * Number(binom(s, j)); esper.push(t); }
-    casos++; if (esper.some((x, j) => x !== cont[j])) { erros++; if (erros < 4) console.log('DIVERGE', modo, N.join(','), cont.join(','), esper.join(',')); }
+    // c_1 pela fórmula: árvore/moinho 1 + Σ N_s(s − 1); anel Σ N_s(s − 1). c_j (j ≥ 2) = Σ N_s·C(s, j). Compara c_0..c_7.
+    let um = modo === 'anel' ? 0 : 1; for (let s = 2; s <= 6; s++) um += N[s] * (s - 1);
+    const esper = [1, um];
+    for (let j = 2; j <= 7; j++) { let t = 0; for (let s = 2; s <= 6; s++) t += N[s] * Number(binom(s, j)); esper.push(t); }
+    if (esper.length !== 8) throw new Error('esper incompleto');
+    const r = res[modo] || (res[modo] = { casos: 0, erros: 0, doisCon: 0 }); r.casos++; if (doisConexo(adj)) r.doisCon++;
+    if (esper.some((x, j) => x !== cont[j])) { r.erros++; if (r.erros < 4) console.log('DIVERGE', modo, N.join(','), cont.join(','), esper.join(',')); }
   }
-  console.log(`--- força bruta: ${casos} grafos de blocos (moinho e árvore), ${erros} divergências da fórmula`);
+  for (const [m, r] of Object.entries(res)) console.log(`--- força bruta ${m}: ${r.casos} grafos, ${r.erros} divergências da fórmula (c_0..c_7), ${r.doisCon} 2-conexos`);
 }

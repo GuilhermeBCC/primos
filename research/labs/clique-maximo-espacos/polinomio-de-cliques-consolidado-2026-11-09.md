@@ -1008,7 +1008,7 @@ Estado: **rascunho**, com parecer de mérito RC-T-284 (sobreviveu à refutação
 
 > **Escopo (RC-T-284, achado 1).** A prova vale para todo ω ≥ 3. O parecer notou que, para ω ≥ 6, nenhum grafo testado
 > cumpria a hipótese. **Resolvido depois (2026-11-09): a hipótese tem grafo para todo k ≥ 3** (Proposição V, no fim
-> desta seção), e com grafo **conexo** (Proposição V′). Os exemplos são enormes.
+> desta seção), com grafo **conexo** (Proposição V′) e com grafo **2-conexo** (Proposição V″).
 
 Pedido do Guilherme ("generalizar para todo ω"). Fontes:
 - `node experimentos/omega-geral-ck.js <pasta> 9`: todas as classes até n = 9;
@@ -1132,9 +1132,12 @@ caso é o "moinho": todos os blocos dividem um só vértice. O grafo resultante 
   c_2² ≥ 4c_1c_3 só melhora quando c_1 diminui. ∎
 
 **Conferência.**
-- **Fórmula** (`node experimentos/omega-geral-uniao-cliques.js 3 2 0 forca`). Foram montados 800 grafos de blocos
-  pequenos (até 3 cópias de K_2..K_6), metade como moinho e metade como árvore aleatória. Contando as cliques uma a
-  uma, houve 0 divergências da fórmula, tanto nos c_j com j ≥ 2 quanto em c_1 = 1 + Σ N_s(s − 1).
+- **Fórmula** (`node experimentos/omega-geral-uniao-cliques.js 3 2 0 forca`). Foram montados 400 grafos de blocos
+  pequenos (até 3 cópias de K_2..K_6) em cada modo: moinho, árvore aleatória e anel (Proposição V″). Contando as
+  cliques uma a uma, houve 0 divergências da fórmula em c_0..c_7, nos três modos.
+  - *Correção (2026-11-09).* Na edição registrada na entrada 41 do histórico, um comentário mal posto desligou a comparação dos
+    c_j com j ≥ 2 no script, e só c_0 e c_1 eram conferidos. A primeira rodada (entrada 40) era anterior ao defeito e
+    conferia tudo. O script foi reescrito; a rodada atual confere c_0..c_7 e tem guarda contra lista incompleta.
 - **Construção** (`... 3 12 0 construcao moinho`). De k = 3 a 12, Ck vale e Sturm dá k raízes reais distintas.
 - **Exemplos menores por busca** (`... 6 8 8 moinho`, grade de 8 passos; é o menor que a grade achou, **não um mínimo
   provado**):
@@ -1148,9 +1151,38 @@ caso é o "moinho": todos os blocos dividem um só vértice. O grafo resultante 
     j = 2 (razão 2,765), e o moinho passa (4,105). A comparação 480154 × 28905647 é entre dois achados de grade, não
     entre mínimos provados.
 
-**O que as Proposições V e V′ não dizem.**
-- **Os exemplos são grafos de blocos** (cliques coladas em árvore). Se a hipótese Ck tem grafo 2-conexo com ω ≥ 6,
-  segue aberto [pergunta].
+**Proposição V″ (versão 2-conexa).** Pedido do Guilherme ("achar 2-conexo"). Pegue os mesmos blocos, B ≥ 4 deles,
+e ponha-os em **anel**. Há B vértices de colagem v_0, …, v_{B−1}. O bloco b contém v_b e v_{b+1} (índices mod B), mais
+s − 2 vértices só dele. O grafo é 2-conexo, tem ω = k, e cumpre Ck sempre que a união disjunta cumpre.
+
+*Prova.*
+- **2-conexo.** Tire um vértice.
+  - Se for de colagem, o anel vira uma fileira de blocos, que é conexa.
+  - Se for de um bloco só, esse bloco continua conexo e ligado aos vizinhos pelos seus dois vértices de colagem.
+- **Cliques.** Uma clique de tamanho ≥ 2 mora em exatamente um bloco:
+  - um vértice que é só do bloco b tem vizinhos só em b;
+  - entre vértices de colagem, v_a e v_b só são vizinhos se dividem um bloco, ou seja, se são consecutivos;
+  - com B ≥ 4, os vértices de colagem formam um ciclo C_B sem triângulos, e cada aresta dele está num bloco só.
+
+  Então c_j = Σ N_s·C(s, j) para j ≥ 2, como antes.
+- **Vértices.** c_1 = Σ N_s·s − B = Σ N_s(s − 1), um a menos que no moinho. A condição j = 2 só melhora; as outras não
+  mudam. ∎
+
+**Conferência.**
+- **Força bruta, modo anel** (`... 3 2 0 forca`): 400 grafos, 0 divergências, e os 400 deram 2-conexos, por teste
+  direto (tirar cada vértice e checar conexidade).
+- **Construção** (`... 3 12 0 construcao anel`): de k = 3 a 12, Ck vale e Sturm dá k raízes reais distintas.
+- **Exemplos por busca** (grade de 20 passos; não são mínimos provados):
+  - k = 5 (`... 5 5 20 anel`): n = 1260, com N_2..N_5 = 140, 462, 64, 1, e c = 1, 1260, 1920, 728, 69, 1;
+  - k = 6 (`... 6 6 20 anel`): n = 478561, com N_2..N_6 = 0, 214967, 15866, 256, 1.
+
+  Sturm dá k raízes reais distintas nos dois casos.
+
+**O que as Proposições V, V′ e V″ não dizem.**
+- **Os exemplos têm cortes de 2 vértices**: dois vértices de colagem do anel separam o grafo. Se a hipótese Ck tem
+  grafo 3-conexo com ω ≥ 5, segue aberto [pergunta].
+- [juízo] Subir a conexidade colando blocos parece não tocar no que importa. O que faz Ck valer é ter muitas cliques
+  pequenas fora das grandes, e colar não cria nem destrói clique.
 - **Não há cota de baixo para n.** O tamanho enorme dos exemplos é [juízo]: a hipótese pede que as razões caiam por 4 a
   cada passo, e isso parece exigir muitas cliques pequenas fora das grandes. Não foi provado.
 - Para uniões disjuntas de cliques, P = 1 + Σ N_s((1 + x)^s − 1). Que algumas dessas tenham só raízes reais pode ser
@@ -1175,7 +1207,7 @@ Estado: **rascunho**, com parecer de mérito RC-T-284 (sobreviveu à refutação
    provada aqui e JÁ CONHECIDA (Zhang 2012; Beaton–Brown–Cameron 2019; Ng 2022, que resolvem caminhos e ciclos por
    inteiro). Aberto: o resto das duas portas e os fatores maiores. Lemas do §6f e do §6g: casos do princípio de
    comates de Zhang 2012.
-4. **Desigualdade (n, m, t) para raízes reais em ω = 3** (§6d). RESPONDIDA no §6k (a metade t ≥ T₋ é o teorema de Fisher 1989): exata 27t ≤ 9mn − 2n³ + 2(n² − 3m)^{3/2}; suficiente m² ≥ 4nt. Aberto: uma prova do critério exato sem Razborov (o Corolário 2 já tem uma, no §6n). ω = 4 no §6l: regra geral (Proposição G) provada; Conjectura C4 (m² ≥ 4nt e t² ≥ 4mq ⇒ raízes reais) aberta, zero exceções até n = 10. §6m: C4 provada para 4m ≤ n² (elementar) e vazia acima de 8n²/27; aberta na janela, reduzida à desigualdade (★) q ≤ x·n·(t − T₋) sob C4. §6n: C4 PROVADA inteira, pela raiz de menor módulo (Corolário 3.4 de Csikvári, lido pelo corpo; OP-973 resolvida), e o Corolário 2 do §6k sem Razborov; a (★) fica como pergunta própria, aberta. §6o: o análogo para todo ω está provado (Teorema Ck); em ω = 5 há 116 grafos aleatórios de teste; para todo k ≥ 3 a hipótese tem grafo conexo (Proposições V e V′, grafos de blocos). Aberto [pergunta]: grafo 2-conexo que cumpra Ck com ω ≥ 5 (a 2-conexidade dos 116 de ω = 5 não foi medida).
+4. **Desigualdade (n, m, t) para raízes reais em ω = 3** (§6d). RESPONDIDA no §6k (a metade t ≥ T₋ é o teorema de Fisher 1989): exata 27t ≤ 9mn − 2n³ + 2(n² − 3m)^{3/2}; suficiente m² ≥ 4nt. Aberto: uma prova do critério exato sem Razborov (o Corolário 2 já tem uma, no §6n). ω = 4 no §6l: regra geral (Proposição G) provada; Conjectura C4 (m² ≥ 4nt e t² ≥ 4mq ⇒ raízes reais) aberta, zero exceções até n = 10. §6m: C4 provada para 4m ≤ n² (elementar) e vazia acima de 8n²/27; aberta na janela, reduzida à desigualdade (★) q ≤ x·n·(t − T₋) sob C4. §6n: C4 PROVADA inteira, pela raiz de menor módulo (Corolário 3.4 de Csikvári, lido pelo corpo; OP-973 resolvida), e o Corolário 2 do §6k sem Razborov; a (★) fica como pergunta própria, aberta. §6o: o análogo para todo ω está provado (Teorema Ck); em ω = 5 há 116 grafos aleatórios de teste; para todo k ≥ 3 a hipótese tem grafo 2-conexo (Proposições V, V′ e V″: blocos em anel; em ω = 5, n = 1260). Aberto [pergunta]: grafo 3-conexo que cumpra Ck com ω ≥ 5.
 5. **I9 também quebra?** (§5) A pergunta aberta é onde cada degrau da escada I8 → I9 → … perde informação.
 6. **Precedência de I8/I9** (`OP-971`).
 
@@ -1213,5 +1245,8 @@ node experimentos/omega-geral-uniao-cliques.js 3 12 0 construcao moinho
 node experimentos/omega-geral-uniao-cliques.js 6 8 8 moinho
 node experimentos/omega-geral-uniao-cliques.js 6 6 20 moinho
 node experimentos/omega-geral-uniao-cliques.js 3 2 0 forca
+node experimentos/omega-geral-uniao-cliques.js 3 12 0 construcao anel
+node experimentos/omega-geral-uniao-cliques.js 5 5 20 anel
+node experimentos/omega-geral-uniao-cliques.js 6 6 20 anel
 node experimentos/i9-pares.js <arquivo de candidatos>
 ```

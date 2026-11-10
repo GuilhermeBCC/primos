@@ -4,7 +4,7 @@ tipo_documento: estudo.relatorio
 estado_documental: rascunho
 autoria: Guilherme Farias Lima
 criado_em: 2026-11-07
-atualizado_em: 2026-11-07
+atualizado_em: 2026-11-10
 tipo_enunciado: resultado_computacional
 estado_epistemico: em_teste
 rigor: R1
@@ -361,3 +361,86 @@ antes e depois, por tamanho e por número de ausentes (o histograma inteiro).
   tamanho da resposta, então listar não fica mais barato que isso [juízo, por dedução].
 - [juízo] O ganho possível está no tamanho: C e M juntos têm no máximo n − 2 vértices, e não se sobrepõem. Se
   houver um jeito de escolher a aresta para que C e M fiquem pequenos, a pergunta encolhe. Não foi medido.
+
+## 10. A zona cinzenta em linguagem de polinômio, e o piso de Moon–Moser (acréscimo de 2026-11-10)
+
+**Pedido do Guilherme.** Juntar a pesquisa da zona cinzenta à dos polinômios e ver onde os polinômios ajudam a
+achar o clique máximo. Dois subagentes (Opus) escreveram e rodaram os scripts; o arquiteto, em chat, refez
+`node zona-cinzenta-i7-ponte.js 5 5` e `node piso-moon-moser.js todos 6`, releu as provas e escreveu esta seção.
+
+### 10a. A zona cinzenta é o polinômio I7 (reindexação)
+
+O I7 do consolidado ([[research/labs/clique-maximo-espacos/polinomio-de-cliques-consolidado-2026-11-09.md]], §5)
+é Σ_S x^|S| y^e(S), com e(S) = arestas dentro de S. Como e(S) = C(k,2) − a(S), vale
+h[k][a] = coeficiente de x^k y^(C(k,2)−a) do I7, para k ≥ 2. **Isso vale por definição**: não é resultado.
+
+- A ponta a = 0 é o polinômio de cliques (a linha de Pascal). A ponta a = C(k,2) é o do complemento. O meio é a
+  zona cinzenta.
+- Conferência de código (dois cálculos independentes): `node experimentos/zona-cinzenta-i7-ponte.js 7 7`, todos
+  os grafos rotulados com n = 5, 6 e 7: 0 falhas em 24576, 1310720 e 130023424 células.
+- Consequência: tudo que o consolidado mediu do I7 vale para a zona cinzenta inteira. Em especial, ela não separa
+  todos os grafos a partir de n = 7 (§5 do consolidado), e não decide "conexo" (n = 9) nem "bipartido" (n = 8)
+  (§6e e §6j do consolidado).
+
+### 10b. A regra de remoção de aresta para a tabela inteira
+
+Seja uv aresta de G, H = G − uv e R = V∖{u, v}.
+
+- **(R1)** I7(G) − I7(H) = (y − 1)·x²·Σ_{T⊆R} x^|T|·y^(e(T) + |N(u)∩T| + |N(v)∩T|).
+- **(R2)** I7(G) − I7(H) = (y − 1)·[I7(H) − I7(H−u) − I7(H−v) + I7(H−u−v)].
+
+*Prova.* Só os grupos S = {u, v} ∪ T mudam, e neles e(S) cai 1. A diferença é Σ x^|S|(y^e_G(S) − y^(e_G(S)−1)),
+com e_G(S) = 1 + e(T) + |N(u)∩T| + |N(v)∩T|: é (R1). Para (R2), a soma de x^|S| y^e_H(S) sobre S ⊇ {u, v} é, por
+inclusão–exclusão, o colchete; e y^e_G(S) = y·y^e_H(S). ∎
+
+- Conferido em todas as remoções de todos os grafos até n = 7 (5120, 245760 e 22020096 remoções), 0 falhas em (R1)
+  e em (R2). Mesmo comando.
+- **(R1) é a regra da §9 escrita como polinômio**: a fórmula de a(S) na prova da §9 é a mesma conta. O que é novo
+  aqui é a forma (R2) e o que segue.
+- **A regra não é local.** No polinômio de cliques, a diferença só olha G[N(u)∩N(v)] (§1 do consolidado). Na
+  tabela inteira, não: com n = 3 e uv = AB, G1 = {AB} e G2 = {AB, AC} têm os mesmos vizinhos comuns (nenhum) e
+  diferenças distintas, (y−1)x²(1+x) e (y−1)x²(1+xy). Saber também quantos vértices são vizinhos de um só e de
+  nenhum ainda não basta (exemplo com n = 5 na saída, linhas "(c)"). Por (R1), o que basta é G − u − v inteiro, com
+  cada vértice marcado como comum, de um só, ou de nenhum.
+- As duas pontas de (R1) são as duas metades da §9: a potência mais alta de y em cada x^k vem dos cliques dentro de
+  C (vizinhos comuns), e a mais baixa, dos independentes dentro de M. [leitura da fórmula; não foi rodada à parte]
+
+### 10c. Piso de ω pelos coeficientes baixos (Moon–Moser)
+
+Desigualdade usada: c_{j+1}/c_j ≥ (j²·c_j/c_{j−1} − n)/(j² − 1), quando c_j > 0. Fonte: Bollobás & Nikiforov,
+"Large joints in graphs", arXiv:1001.2073 [LIDO — pp. 1–4, Fact 2], que a atribui a Moon e Moser; a passagem do
+Fact 2 (s = j−1, t = j) para esta forma é álgebra feita aqui, e o arquiteto a refez à mão. Os artigos originais
+não foram lidos. Se o lado direito é positivo, existe clique de tamanho j + 1.
+
+Fonte dos números: `node experimentos/piso-moon-moser.js todos 6|7`, `amostra <n> 200000` (n = 8..12) e
+`densa <n> 20000` (n = 12..16, densidade em [0,70; 0,95)). Frações exatas em BigInt. O script para se algum piso
+passar de ω; não parou. Cada célula: grafos em que o piso acerta ω / pior folga ω − piso.
+
+| conjunto | MM2 (só n, m) | MM3 (+ t) | MM4 (+ q) | n − cob (§7) | max(MM4, n − cob) |
+|---|---|---|---|---|---|
+| n = 6, todos (32768) | 7542 / 2 | 29012 / 1 | 32768 / 0 | 31176 / 1 | 32768 / 0 |
+| n = 7, todos (2097152) | 218625 / 3 | 1548191 / 2 | 2079582 / 1 | 1954080 / 2 | 2097152 / 0 |
+| n = 12, amostra 200000 | 38571 / 5 | 83094 / 4 | 119344 / 3 | 175898 / 2 | 187666 / 2 |
+| n = 16, densa 20000 | 18 / 6 | 18 / 5 | 53 / 5 | 15964 / 3 | 15964 / 3 |
+
+- MM2 é igual à cota de Turán ⌈n²/(n² − 2m)⌉ em todos os grafos rodados (contador "MM2 != Turan: 0").
+- Controle: os acertos de n − cob com n = 6 e 7 repetem os da §7.
+- Com n = 7, MM4 é melhor que n − cob em 143072 grafos, e o máximo dos dois acerta ω em todos. Parte disso é efeito
+  de n pequeno: q > 0 já dá ω ≥ 4.
+- No regime denso, o ganho some: com n = 16, MM4 não melhora n − cob em nenhum dos 20000 grafos.
+- Os piores casos do piso polinomial são "clique grande menos uma estrela" (exemplo da saída, n = 10, ausentes
+  CG, DG, FG, GH, GI: ω = 9, MM2 = 5). As ausentes estão todas num vértice, e a contagem não vê isso.
+- Com amostra (n ≥ 8), a pior folga medida é só um limite inferior da pior folga real.
+- Não rodado: a família adversária da §8 contra MM3 e MM4.
+
+### 10d. Leitura
+
+- **O polinômio é a linguagem certa para a zona cinzenta, e não um atalho.** Ele junta as zonas G, cinzenta e
+  oposto numa tabela só (I7) e dá a regra de remoção numa linha. Mas a tabela custa 2^n, e a regra de remoção
+  precisa do grafo inteiro fora de u e v.
+- **Como piso de ω, os coeficientes baixos perdem para a cobertura gulosa**, na média e na pior folga, em todos os
+  conjuntos rodados com n ≥ 8. Ajudam como segundo palpite em grafo pequeno ou pouco denso.
+- [juízo] O motivo é o mesmo das §6 e §7: o polinômio conta **quantos** grupos há de cada tipo, e o que falta é
+  **onde** as ausentes estão. A parte do polinômio que guarda o lugar é a regra por aresta do §1 do consolidado
+  (P(G) − P(G − uv) = x²·P(G[N(u)∩N(v)])), que é a linha do número por aresta do lab.
+- Não mede custo no pior caso. Estado: exploratório, sem parecer de `revisor-critico`.

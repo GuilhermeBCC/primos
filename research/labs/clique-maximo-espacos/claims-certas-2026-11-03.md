@@ -1535,11 +1535,31 @@ ninguém) e J:4:50:0.7 (mesmo vencedor, outra fase). J:4:40:0.5 continua com a b
   novo custa menos de 1000 ms nesses n (§41), e o resto do caminho é o mesmo. [hipotese] A diferença é carga da
   máquina nesta rodada, não o guloso; não foi conferida.
 
+## 43. A lentidão da junção 10 é do guloso? (acréscimo de 2026-11-10)
+
+Pedido do Guilherme: conferir a M109. Script: `experimentos/corrida-final.js` (`GULOSO=velho|busca LIMITE=600000
+node experimentos/corrida-final.js "de 10 Grotzsch sem"`), com as rodadas alternadas: velho, busca, velho, busca...
+
+| rodada | guloso velho, ms | guloso novo, ms |
+|---|---|---|
+| 1 | 20160 | 20171 |
+| 2 | 20290 | 21592 |
+| 3 | 22777 | 21414 |
+| média | 21076 | 21059 |
+
+[relato: médias e razões por `node -e`, chat de 2026-11-10. Nas 6 rodadas: escada vence, guloso 20, teto 22, nível
+1, 0 vivos.]
+
+- **M110.** O guloso não explica a lentidão: média nova ÷ média velha = 1,00, e as 6 rodadas ficam entre 20160 e
+  22777 ms. A M109 se confirma na parte "não é o guloso".
+- **M111.** O guloso velho também ficou lento: a média é 1,59× os 13267 ms da §38. [hipotese] A máquina está mais
+  lenta hoje do que na rodada da §38; o código do caminho velho é o mesmo. Então tempos de dias diferentes não se
+  comparam direto; comparar só dentro da mesma rodada.
+
 ## Próximo passo
 
 - Nos sorteados densos, o custo está no descascar de nível 2 (milhares de escadas). Medir se um teto mais barato
   por aresta (degrau só até r pequeno) basta ali, já que a busca comum gasta só 6486 a 49219 nós.
-- Conferir a M109: rodar a junção 10 de Grötzsch várias vezes, com e sem `GULOSO=busca`, e ver a variação do tempo.
 - Procurar grafo que engane a busca local (§41) e o descascar juntos: por exemplo, clique plantado escondido em junção.
 - Quando o guloso erra por 1 (M101), subir o alvo: rodar o descascar com alvo k+1 antes do núcleo.
 - Baratear o teste "fecha K_{r+1}?" na montagem das peças (M86).

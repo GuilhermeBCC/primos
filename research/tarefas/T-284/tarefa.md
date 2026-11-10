@@ -4,14 +4,14 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-284
-estado_operacional: resultado_entregue
+estado_operacional: em_conformidade
 papel: agente-cientifico
 lab: research/labs/clique-maximo-espacos
 classe: pesquisa
 prioridade: 5
 criterio_de_morte: Morre se o revisor-critico achar falha nao reparavel na prova do Lema A geral ou no uso do Corolario 3.4 de Csikvari; nesse caso C4 e Ck voltam a conjectura no consolidado.
 criado_em: 2026-11-10T01:57:29.322Z
-atualizado_em: 2026-11-10T02:03:37.802Z
+atualizado_em: 2026-11-10T02:11:29.836Z
 ---
 
 # T-284 — Revisao do Teorema C4 e do Teorema Ck (raizes reais do polinomio de cliques, §6n e §6o)

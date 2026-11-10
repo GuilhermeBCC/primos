@@ -1006,6 +1006,9 @@ Estado: **rascunho**, sem parecer do revisor-critico. A dependência de GS foi t
 
 ### 6o. Todo ω: "Kurtz sem a primeira condição" para polinômios de cliques
 
+> **Escopo (RC-T-284, achado 1).** A prova vale para todo ω ≥ 3. Mas para ω ≥ 6 nenhum grafo testado cumpre a
+> hipótese, então **não está estabelecido que o teorema seja não vazio** nessa faixa.
+
 Pedido do Guilherme ("generalizar para todo ω"). Fontes:
 - `node experimentos/omega-geral-ck.js <pasta> 9`: todas as classes até n = 9;
 - `node experimentos/omega-geral-aleatorio.js 20000`: grafos aleatórios com clique plantada, n de 12 a 31;
@@ -1020,7 +1023,8 @@ Para k = 3, o enunciado é o do Corolário 2 do §6k; para k = 4, o da C4 do §6
 Lema A geral, e o passo 3 é o absurdo c_2 ≥ 3n²/5.
 
 É um análogo do critério de Kurtz [LIDO — resumo de busca; lá a desigualdade é estrita], com ≥ e sem a condição
-j = 1 (n² > 4m). O papel dela passa para GS e para o fato c_2 < n²/2.
+j = 1 (n² > 4m). Na nossa prova, o lugar dessa condição é ocupado pelo Fato GS e por c_2 < n²/2 (o corpo de Kurtz não
+foi lido; a comparação é com o enunciado do resumo).
 
 *Prova.* A hipótese diz r_l ≤ r_{l−1}/4 para 2 ≤ l ≤ k − 1. Além disso, r_1 = c_2/n ≤ (n − 1)/2 < r_0/2.
 

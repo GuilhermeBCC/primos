@@ -208,7 +208,7 @@ function lerDimacs(arq) { const buf = fs.readFileSync(arq); let n = 0, g; const 
 // ---------- modos ----------
 const modo = require.main === module ? process.argv[2] : null; // carregado por require (misto-andador-cores.js): não roda modo
 module.exports = { andar, compl, induz, mk, aleat, mulberry32, naoArestas, omegaBruta, lerDimacs, cobGulosa, bits, baixo, pc, cheio, BIT, Z,
-  setST: s => { ST = s; }, getST: () => ST, novoST, setPrazo: t => { PRAZO = t; }, confere, rodaM };
+  setST: s => { ST = s; }, getST: () => ST, novoST, setPrazo: t => { PRAZO = t; }, confere, rodaM, rodaW };
 if (modo === 'conferir') {
   TEMPO = 1e9; let tot = 0, nG = 0; const combos = [];
   for (const ord of ['mf', 'mg']) for (let d = 0; d < 2; d++) for (let c = 0; c < 2; c++) for (let p = 0; p < 2; p++) combos.push(O(d, c, p, ord));

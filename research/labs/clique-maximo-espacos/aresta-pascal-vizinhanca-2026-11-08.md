@@ -1030,6 +1030,90 @@ repositório; vieram do scratchpad de outra sessão.
 - Não conferido: fronteira acima de 30 vértices só é checada por W e MCQ darem o mesmo ω; uma semente por linha;
   o custo é aproximado. Estado: exploratório, sem parecer de `revisor-critico`.
 
+## 5s. O misto: cores por fora, andador onde as ausentes ficam finas (2026-11-10)
+
+Pedido do Guilherme ("vamos continuar o experimento"). É o item 6 do §6. O arquiteto escreveu e rodou, em chat,
+`experimentos/misto-andador-cores.js`. Para reusar o andador, `andador-clique-maximo.js` ganhou `module.exports`,
+não roda modo quando é carregado por `require`, e aceita um piso externo (`o.piso`). As saídas estão no scratchpad
+da sessão (`misto-*.txt`). Os DIMACS vieram do scratchpad de outras sessões e não estão no repositório.
+
+**O que é M(τ).** É o MCQ do §5r. Em cada nó, com candidatos P, ele mede a largura gulosa das ausentes A[P]
+(menor grau no grafo preenchido). A medição para assim que o menor grau passa de τ. Se a largura cabe em τ, o nó
+não ramifica: chama o andador W[DOM+COTA] em A[P], com piso recorde − tam, e fecha o ramo. M(log) usa
+τ = ⌊log₂ |P|⌋, para o andador custar perto de |P|·2^τ ≤ |P|². Com `COTA_DENTRO=0`, o andador de dentro roda sem a
+COTA.
+
+**Conferência.** `node misto-andador-cores.js conferir`, com e sem `COTA_DENTRO=0`: `294936 execucoes em 36867
+grafos`, todas iguais à força bruta. Os grafos são todos os rotulados com n ≤ 6 e 3000 aleatórios com n = 7 a 18.
+Os τ testados são 0, 1, 2, 3, 4, 6, 100 e log. Em 154678 execuções o misto trocou para o andador.
+
+**O resultado novo: a união.** O grafo é a união disjunta (em G) de uma junção de t C5 com um pedaço sem forma. Na
+raiz, as ausentes ligam os dois pedaços inteiros, então a largura é grande e o andador sozinho não serve. O MCQ
+sozinho explode na junção. O misto ramifica uma vez, cai dentro da junção e troca.
+`COM_W=1 TAUS=4,log TEMPO_MS=20000 node misto-andador-cores.js familias todas`, custo (ms):
+
+| grafo | n | MCQ | W sozinho (§5r) | M(log) |
+|---|--:|--:|--:|--:|
+| junção 8 C5 + G(40; 0,5) | 80 | 38304260 (1056) | 17854455 (1094) | 266864 (14) |
+| junção 10 C5 + G(40; 0,5) | 90 | estourou em 20 s | 24702650 (1342) | 642156 (21) |
+| junção 14 C5 + G(40; 0,5) | 110 | não rodou | 28918655 (1563) | 2633068 (60) |
+| junção 6 C5 + Paley P_53 | 83 | 891704 (30) | estourou | 86050 (5) |
+| junção 10 C5 + Paley P_53 | 103 | estourou em 20 s | não rodou | 642888 (28) |
+
+Com Paley no lugar do aleatório, o W sozinho estoura já em t = 6. Ele levou 274 s para notar o prazo. O motivo é
+que o prazo só é conferido a cada 1024 chamadas, e uma chamada pode ser longa. O misto termina todas as linhas em
+menos de 0,1 s.
+
+**Onde o misto empata ou perde.** Mesmo comando, custo, MCQ contra M(log):
+
+| grafo | MCQ | M(log) | razão M(log) ÷ MCQ (node -e, duas casas) |
+|---|--:|--:|--:|
+| Paley P_109 | 406544 | 693070 | 1,70 |
+| Paley P_137 | 943852 | 1510194 | 1,60 |
+| G(100; 0,5) | 131017 | 165539 | 1,26 |
+| G(140; 0,5) | 385857 | 436521 | 1,13 |
+| junção 30 C5 (n = 150) | não rodou | 2010810 | — (W sozinho: 37275) |
+| complemento de C_200 | 373505 | 101594 | 0,27 |
+
+DIMACS (`TAUS=4,log`, mesmo prazo), custo MCQ contra M(log): brock200_2 1420604 contra 1555006; brock200_4
+26757698 contra 30620674; p_hat300-1 574263 contra 622175; p_hat300-2 71301612 contra 88322018; san200_0.7_1
+6570581 contra 14628278. Ou seja, o misto fica entre 1,09 e 2,23 vezes o MCQ (razões de custo por node -e: brock200_2 1,09, san200_0.7_1 2,23). Em san200_0.9_1 o MCQ termina
+(139263543, 1,9 s) e o misto estoura em 20 s com qualquer τ, com e sem a COTA de dentro.
+
+**Aleatórios densos** (`amostra`, 10 grafos por linha com n = 60, custo médio / máximo):
+
+| p | MCQ | M(log) | M(16), sem COTA dentro |
+|---|---|---|---|
+| 0,5 | 14671 / 18274 | 18585 / 24384 | 268081 / 330667 |
+| 0,8 | 154804 / 234517 | 334785 / 543338 | 6663529 / 9180542 |
+| 0,9 | 272836 / 643526 | 648609 / 1685422 | 2880884 / 6641219 |
+| 0,95 | 225903 / 1219651 | 168869 / 655744 | 23668 / 48652 |
+
+As colunas M(log) e M(16) usam `COTA_DENTRO=0`. Com a COTA de dentro ligada, M(log) em p = 0,95 dá 1462389 / 6209876,
+ou seja, a COTA piora o misto quase 9 vezes ali. Com n = 100 e p = 0,95, quatro de cinco grafos estouram para todo
+τ medido, e o MCQ termina os cinco.
+
+**Leitura.**
+
+- **O misto pega o que nenhum dos dois pega sozinho.** Na união, o MCQ é exponencial (a junção) e o W também (a
+  parte sem forma). O misto fica polinomial nas linhas medidas. É o primeiro grafo do lab em que a troca por nó,
+  e não por pedaço inteiro, muda a classe do custo.
+- **Fora disso, M(log) paga um pedágio pequeno.** Fica entre 1,09 e 2,23 vezes o MCQ (razões de custo por node -e: brock200_2 1,09, san200_0.7_1 2,23) em Paley, G(n; 0,5) e cinco
+  DIMACS. O pedágio é o teste de largura e as trocas em pedaços pequenos.
+- **O pior caso medido do misto é pior que o do MCQ.** São san200_0.9_1 e G(100; 0,95). Ali há muitas trocas em
+  pedaços de largura média, e cada uma custa caro. [juízo] Falta um critério de troca que compare o custo
+  esperado dos dois lados, e não só a largura.
+- **Na junção pura, o misto é mais caro que W sozinho** (2010810 contra 37275 em n = 150). A diferença vem da COTA
+  na raiz, que custa O(n²) por passo. [juízo] O misto devia chamar o andador sem a COTA quando a largura é muito
+  pequena.
+- [juízo] No critério do lab (menos passos no pior caso), o misto não baixa o pior caso geral. O que ele faz é
+  fechar uma família em que os dois métodos, cada um sozinho, explodem.
+- **Precedência** [NÃO LIDO, de memória]: trocar de ramificação para programação dinâmica quando a largura fica
+  pequena é uma ideia conhecida na literatura de algoritmos exatos de conjunto independente máximo (ramificar até
+  a largura de árvore cair). Não reivindicar como novo antes de buscar.
+- Não conferido: sem parecer de `revisor-critico`; o min-fill dentro do andador não entra no custo (os ms o pegam);
+  uma semente por linha nas famílias; τ = log foi escolhido por conta e não foi ajustado.
+
 ## 6. Próximos passos sugeridos
 
 1. Provar o "só se" do §2 para ciclos induzidos de comprimento ≥ 5.
@@ -1041,5 +1125,7 @@ repositório; vieram do scratchpad de outra sessão.
    precisar.~~ Feito no §5o (descascar) e no §5p (largura), hoje em [[research/labs/clique-maximo-espacos/forma-das-ausentes/forma-das-ausentes-2026-11-10.md]], e no §5q (andador de fronteira).
 5. ~~Versão do andador do §5q só para o clique máximo: guardar o maior tamanho por estado, em vez do polinômio, e
    cortar estados que não podem ganhar.~~ Feito no §5r.
-6. Misto do §5r: em cada pedaço, medir a largura das ausentes e escolher entre o andador e o ramifica-e-corta com
-   cores.
+6. ~~Misto do §5r: em cada pedaço, medir a largura das ausentes e escolher entre o andador e o ramifica-e-corta com
+   cores.~~ Feito no §5s.
+7. Critério de troca do §5s por custo esperado (estados do andador ≈ |P|·2^largura contra nós do MCQ, estimados
+   pelas cores), e andador sem COTA quando a largura é pequena. Alvo: san200_0.9_1 e G(100; 0,95) sem perder a união.

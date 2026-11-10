@@ -26,7 +26,9 @@ const path = require('path');
 const W = require('./andador-clique-maximo.js');
 const { andar, compl, induz, mk, aleat, mulberry32, naoArestas, omegaBruta, lerDimacs, bits, baixo, pc, cheio, BIT, confere } = W;
 const TEMPO = Number(process.env.TEMPO_MS || 20000);
-const TAUS = (process.env.TAUS || '4,8,12,16').split(',').map(Number);
+const TAUS = (process.env.TAUS || '4,8,12,16,log').split(',').map(x => x === 'log' ? x : Number(x));
+const COTA_DENTRO = process.env.COTA_DENTRO === '0' ? 0 : 1; // COTA_DENTRO=0: andador interno só com DOM (a COTA custa O(n²) por passo, §5r)
+const W_SO = { dom: 1, cota: 1, comp: 1, ord: 'mf' }; // coluna "W" (andador sozinho, §5r) quando COM_W=1
 let MX;
 // largura gulosa de A[P] ≤ τ? (menor grau no grafo preenchido; abandona no primeiro passo com grau > τ)
 function largAte(A, P, tau) { const h = new Map(); for (const v of bits(P)) h.set(v, A[v] & P);
@@ -44,8 +46,9 @@ function gulosaCores(P, g) { const ordem = [], cor = []; let U = P, c = 0;
 function misto(g, tau) { const A = compl(g); let best = 0;
   const expande = (tam, P) => { MX.nos++; confere();
     if (!P) { if (tam > best) best = tam; return; }
-    if (pc(P) >= tau + 2 && largAte(A, P, tau)) { MX.trocas++;
-      const r = andar(induz(A, P), { dom: 1, cota: 1, comp: 0, ord: 'mf', piso: best - tam });
+    const m = pc(P), t = tau === 'log' ? Math.floor(Math.log2(m)) : tau; // 'log': τ(P) = ⌊log2 |P|⌋ (andador ≈ |P|·2^τ ≤ |P|²)
+    if (m >= t + 2 && largAte(A, P, t)) { MX.trocas++;
+      const r = andar(induz(A, P), { dom: 1, cota: COTA_DENTRO, comp: 0, ord: 'mf', piso: best - tam });
       if (tam + r > best) best = tam + r; return; }
     const [ordem, cor] = gulosaCores(P, g);
     for (let i = ordem.length - 1; i >= 0; i--) { if (tam + cor[i] <= best) return; const v = ordem[i]; MX.custo += pc(P); expande(tam + 1, P & g[v]); P &= ~BIT[v]; MX.custo++; } };
@@ -56,7 +59,7 @@ function rodaMisto(g, tau) { MX = { nos: 0, custo: 0, trocas: 0 }; W.setST(W.nov
 const cel = r => r.est ? `estourou (${r.ms} ms)` : `${r.nos}/${r.trocas}/${r.gerados}, ${r.custo}, ${r.ms}`;
 const modo = process.argv[2];
 if (modo === 'conferir') {
-  const taus = [0, 1, 2, 3, 4, 6, 100]; let tot = 0, nG = 0, trocou = 0;
+  const taus = [0, 1, 2, 3, 4, 6, 100, 'log']; let tot = 0, nG = 0, trocou = 0;
   const testa = (g, rot) => { const ref = omegaBruta(g); nG++;
     for (const t of taus) { const r = rodaMisto(g, t); tot++; if (r.trocas) trocou++; if (r.w !== ref) { console.log('ERRO tau', t, rot, JSON.stringify(naoArestas(g)), r.w, ref); process.exit(1); } } };
   for (let n = 1; n <= 6; n++) { const pares = []; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) pares.push([i, j]);
@@ -73,6 +76,7 @@ if (modo === 'conferir') {
   const paley = q => { const R = ehQR(q), E = []; for (let a = 0; a < q; a++) for (let b = a + 1; b < q; b++) if (R.has(b - a)) E.push([a, b]); return mk(q, E); };
   const cols = [['MCQ', g => { const m = W.rodaM(g, false); return m.est ? `estourou (${m.ms} ms)` : `${m.nos}, ${m.custo}, ${m.ms}`; }, g => W.rodaM(g, false)],
     ...TAUS.map(t => [`M(${t})`, null, g => rodaMisto(g, t)])];
+  if (process.env.COM_W === '1') cols.push(['W[DOM+COTA+COMP,mf]', null, g => { const r = W.rodaW(g, W_SO); return { w: r.w, est: r.est, ms: r.ms, nos: 0, trocas: 0, gerados: r.st.gerados, custo: r.st.custo }; }]);
   if (modo === 'familias') {
     const Fs = {
       'Paley P_q': { tam: [29, 53, 73, 109, 137], g: paley },

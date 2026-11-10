@@ -14,17 +14,21 @@
 // Aritmética exata em BigInt. Depois confere raízes reais por Sturm exato (BigInt, frações) no melhor de cada k.
 // Uso: node omega-geral-uniao-cliques.js <k mínimo> <k máximo> <passos da grade> [construcao]
 //   (com "construcao", roda só a construção explícita, para k de <k mínimo> a <k máximo>; os passos são ignorados)
+//   (com "moinho", usa o grafo conexo: os blocos colados num vértice comum; pode combinar com "construcao")
+//   (com "forca", confere a fórmula dos c_j em grafos de blocos pequenos, contando cliques um a um)
 'use strict';
 const [K0, K1, PG] = process.argv.slice(2).map(Number); const PASSOS = PG || 12;
+const FLAGS = process.argv.slice(5); const CONSTRUCAO = FLAGS.includes('construcao'), MOINHO = FLAGS.includes('moinho');
+// MOINHO: os mesmos blocos colados num só vértice comum (grafo conexo). Para j ≥ 2 os c_j não mudam; c_1 = 1 + Σ N_s(s − 1).
 const binom = (s, j) => { if (j < 0 || j > s) return 0n; let r = 1n; for (let i = 0; i < j; i++) r = r * BigInt(s - i) / BigInt(i + 1); return r; };
-const coefs = (N, k) => { const c = [1n]; for (let j = 1; j <= k; j++) { let t = 0n; for (let s = 2; s <= k; s++) t += N[s] * binom(s, j); c.push(t); } return c; };
+const coefs = (N, k) => { const c = [1n]; for (let j = 1; j <= k; j++) { let t = 0n; for (let s = 2; s <= k; s++) t += N[s] * (MOINHO && j === 1 ? BigInt(s - 1) : binom(s, j)); if (MOINHO && j === 1) t += 1n; c.push(t); } return c; };
 const cumpre = (c, k) => { for (let j = 2; j <= k - 1; j++) if (c[j] * c[j] < 4n * c[j - 1] * c[j + 1]) return j; return 0; };
 // c_j restrito às cliques de tamanho ≥ m (as já escolhidas)
 const parcial = (N, k, m, j) => { let t = 0n; for (let s = m; s <= k; s++) t += N[s] * binom(s, j); return t; };
 
 function busca(k) {
   let melhor = null; const N = Array(k + 1).fill(0n);
-  const n = () => { let t = 0n; for (let s = 2; s <= k; s++) t += BigInt(s) * N[s]; return t; };
+  const n = () => { let t = MOINHO ? 1n : 0n; for (let s = 2; s <= k; s++) t += BigInt(MOINHO ? s - 1 : s) * N[s]; return t; };
   function desce(s) { // escolhe N_s, já fixados N_{s+1..k}
     if (s < 2) { const c = coefs(N, k); if (!cumpre(c, k)) { const v = n(); if (!melhor || v < melhor.n) melhor = { n: v, N: N.slice(), c }; } return; }
     // teto pela condição j = s+1 (2 ≤ s+1 ≤ k−1): c_s ≤ c_{s+1}²/(4c_{s+2}); c_{s+1}, c_{s+2} já são finais
@@ -53,7 +57,7 @@ function raizesReaisDistintas(c) { const p = c.map((x) => fr(x)); const seq = [p
   const var_ = (neg) => { let v = 0, ant = 0; for (const q of seq) { const s = sgnInf(q, neg); if (ant && s !== ant) v++; ant = s; } return v; };
   const g = seq[seq.length - 1]; return { distintas: var_(true) - var_(false), grauMdc: g.length - 1 }; }
 
-if (process.argv[5] !== 'construcao') for (let k = K0; k <= K1; k++) {
+if (!CONSTRUCAO) for (let k = K0; k <= K1; k++) {
   const m = busca(k);
   if (!m) { console.log(`k=${k}: nenhum na grade`); continue; }
   const st = raizesReaisDistintas(m.c);
@@ -65,7 +69,7 @@ if (process.argv[5] !== 'construcao') for (let k = K0; k <= K1; k++) {
 
 // Construção explícita (Proposição V do §6o): N_s = M^{k−s} / 8^{(k−s)(k−s−1)/2}, s = 2..k, com M = 8^k·2^{k+3}.
 // Confere, para k = K0..K1, que N_s é inteiro, que a hipótese Ck vale (razões impressas) e conta raízes por Sturm.
-if (process.argv[5] === 'construcao') {
+if (CONSTRUCAO) {
   console.log('--- construção explícita');
   for (let k = K0; k <= K1; k++) {
     const M = (8n ** BigInt(k)) * (2n ** BigInt(k + 3)); const N = Array(k + 1).fill(0n);
@@ -74,4 +78,25 @@ if (process.argv[5] === 'construcao') {
     const raz = Array.from({ length: k - 2 }, (_, i) => { const j = i + 2; return (Number(c[j] * c[j] * 1000n / (c[j - 1] * c[j + 1])) / 1000).toFixed(3); });
     console.log(`k=${k}: N_k=${N[k]}, n tem ${String(c[1]).length} dígitos; Ck ${falha ? 'FALHA em j=' + falha : 'vale'}; razões ${raz.join(' ')}; Sturm ${st.distintas} reais distintas de ${k} (mdc grau ${st.grauMdc})`);
   }
+}
+
+// Conferência por força bruta (flag "forca"): monta grafos de blocos pequenos de verdade e conta cliques vértice a vértice.
+// Dois modos de colagem: todos os blocos num vértice comum (moinho) e árvore aleatória de blocos (cada bloco novo
+// cola um vértice seu num vértice já existente). Compara com c_j = Σ N_s·C(s, j) (j ≥ 2) e c_1 = n.
+if (FLAGS.includes('forca')) {
+  let seed = 12345; const rnd = () => { seed = (seed + 0x6D2B79F5) | 0; let t = seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  let casos = 0, erros = 0;
+  for (let it = 0; it < 400; it++) for (const modo of ['moinho', 'arvore']) {
+    const N = [0, 0]; for (let s = 2; s <= 6; s++) N.push(Math.floor(rnd() * 4)); if (N.slice(2).every((x) => !x)) N[3] = 1;
+    const adj = [new Set()]; const blocos = []; for (let s = 2; s <= 6; s++) for (let r = 0; r < N[s]; r++) blocos.push(s);
+    for (const s of blocos) { const ancora = modo === 'moinho' ? 0 : Math.floor(rnd() * adj.length); const vs = [ancora];
+      for (let i = 1; i < s; i++) { adj.push(new Set()); vs.push(adj.length - 1); }
+      for (const a of vs) for (const b of vs) if (a !== b) adj[a].add(b); }
+    const n = adj.length, cont = Array(8).fill(0);
+    const rec = (cl, cand) => { cont[cl.length]++; for (const v of cand) { if (cl.length && v <= cl[cl.length - 1]) continue; rec([...cl, v], [...cand].filter((u) => adj[v].has(u))); } };
+    rec([], [...Array(n).keys()]);
+    const esper = [1, n]; for (let j = 2; j <= 7; j++) { let t = 0; for (let s = 2; s <= 6; s++) t += N[s] * Number(binom(s, j)); esper.push(t); }
+    casos++; if (esper.some((x, j) => x !== cont[j])) { erros++; if (erros < 4) console.log('DIVERGE', modo, N.join(','), cont.join(','), esper.join(',')); }
+  }
+  console.log(`--- força bruta: ${casos} grafos de blocos (moinho e árvore), ${erros} divergências da fórmula`);
 }

@@ -1008,7 +1008,7 @@ Estado: **rascunho**, com parecer de mérito RC-T-284 (sobreviveu à refutação
 
 > **Escopo (RC-T-284, achado 1).** A prova vale para todo ω ≥ 3. O parecer notou que, para ω ≥ 6, nenhum grafo testado
 > cumpria a hipótese. **Resolvido depois (2026-11-09): a hipótese tem grafo para todo k ≥ 3** (Proposição V, no fim
-> desta seção). Os exemplos são desconexos e enormes.
+> desta seção), e com grafo **conexo** (Proposição V′). Os exemplos são enormes.
 
 Pedido do Guilherme ("generalizar para todo ω"). Fontes:
 - `node experimentos/omega-geral-ck.js <pasta> 9`: todas as classes até n = 9;
@@ -1115,8 +1115,38 @@ em grade; é o menor que a grade achou, **não um mínimo provado**):
 Em todos, Sturm dá k raízes reais distintas. Do j = 3 para cima, as razões impressas são 4,000 (truncadas): a busca encosta na igualdade. Que elas são ≥ 4
 vem do teste exato `cumpre` do script, não do número impresso.
 
-**O que a Proposição V não diz.**
-- **Não há exemplo conexo.** Se a hipótese Ck tem grafo conexo com ω ≥ 6, segue aberto [pergunta].
+**Proposição V′ (versão conexa).** Pedido do Guilherme ("achar exemplo conexo"). Pegue os mesmos blocos da
+Proposição V (N_s cópias de K_s) e cole-os em árvore: cada bloco novo divide **um** vértice com o grafo já montado. Um
+caso é o "moinho": todos os blocos dividem um só vértice. O grafo resultante é conexo, tem ω = k e cumpre Ck.
+
+*Prova.*
+- **Cada clique de tamanho j ≥ 2 mora em exatamente um bloco.** Só há arestas dentro dos blocos.
+  - Uma aresta está num bloco só, porque dois blocos dividem no máximo um vértice.
+  - Uma clique com ≥ 3 vértices é 2-conexa: tirar um vértice não a desconecta. Logo ela fica dentro de uma componente
+    2-conexa maximal do grafo. Na colagem em árvore, essas componentes são exatamente os K_s colados, porque cada
+    vértice de colagem é de corte.
+- **Logo c_j = Σ N_s·C(s, j) para j ≥ 2**, igual à união disjunta.
+- **Só c_1 muda.** O primeiro bloco traz s vértices, e cada bloco seguinte traz s − 1 novos. Então
+  c_1 = 1 + Σ N_s(s − 1), menor que Σ s·N_s.
+- **As condições.** Com j ≥ 3 elas não usam c_1, então valem como na Proposição V. Com j = 2, a condição
+  c_2² ≥ 4c_1c_3 só melhora quando c_1 diminui. ∎
+
+**Conferência.**
+- **Fórmula** (`node experimentos/omega-geral-uniao-cliques.js 3 2 0 forca`). Foram montados 800 grafos de blocos
+  pequenos (até 3 cópias de K_2..K_6), metade como moinho e metade como árvore aleatória. Contando as cliques uma a
+  uma, houve 0 divergências da fórmula.
+- **Construção** (`... 3 12 0 construcao moinho`). De k = 3 a 12, Ck vale e Sturm dá k raízes reais distintas.
+- **Exemplos menores por busca** (`... 6 8 8 moinho`; é o menor que a grade achou, **não um mínimo provado**):
+  - k = 6: n = 480154, com N_2..N_6 = 1592, 214967, 15866, 256, 1;
+  - k = 7: n = 469957860;
+  - k = 8: n = 1889906319243.
+
+  Todos são moinhos conexos, e Sturm dá k raízes reais distintas em cada um. O de k = 6 é cerca de 60 vezes menor que
+  o da união disjunta (28905647), porque c_1 menor afrouxa a condição j = 2.
+
+**O que as Proposições V e V′ não dizem.**
+- **Os exemplos são grafos de blocos** (cliques coladas em árvore). Se a hipótese Ck tem grafo 2-conexo com ω ≥ 6,
+  segue aberto [pergunta].
 - **Não há cota de baixo para n.** O tamanho enorme dos exemplos é [juízo]: a hipótese pede que as razões caiam por 4 a
   cada passo, e isso parece exigir muitas cliques pequenas fora das grandes. Não foi provado.
 - Para uniões disjuntas de cliques, P = 1 + Σ N_s((1 + x)^s − 1). Que algumas dessas tenham só raízes reais pode ser
@@ -1175,5 +1205,8 @@ node experimentos/omega-geral-aleatorio.js 20000
 node experimentos/omega-geral-lema-a.js 9 200000
 node experimentos/omega-geral-uniao-cliques.js 3 12 0 construcao
 node experimentos/omega-geral-uniao-cliques.js 6 8 8
+node experimentos/omega-geral-uniao-cliques.js 3 12 0 construcao moinho
+node experimentos/omega-geral-uniao-cliques.js 6 8 8 moinho
+node experimentos/omega-geral-uniao-cliques.js 3 2 0 forca
 node experimentos/i9-pares.js <arquivo de candidatos>
 ```

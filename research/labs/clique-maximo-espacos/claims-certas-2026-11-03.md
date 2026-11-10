@@ -1670,11 +1670,44 @@ vencedor e o ω são os de antes; os que provam no nível 0 não passam pela des
 - [juizo] As duas escadas se completam: a velha é barata quando o guloso acerta; a que desce não depende dele. Um
   híbrido testa m = k+1 primeiro (se 0 vivos, ω = k, como antes) e só desce do teto quando sobra alguém.
 
+## 47. Escada híbrida (acréscimo de 2026-11-10)
+
+Pedido do Guilherme: o híbrido da M119. Script: `experimentos/corrida-final.js` com `ESCADA=hibrido GULOSO=busca
+LIMITE=3600000` (os mesmos três argumentos da §46). O worker da escada faz o descascar de nível 1 com m = k+1. Com 0
+vivos, ω = k, como na §38. Se sobra alguém, desce dentro do grafo dos vivos S: teto u = min(teto do topo, teto de S),
+descascar de S com m = u, …, k+2 e `temClique`; se nenhum acha, testa K_{k+1} em S. Está certo pelo mesmo motivo da
+§45: todo K_m com m ≥ k+1 sobrevive ao descascar com k+1, e depois ao descascar de S com m.
+
+**A máquina estava mais lenta nesta rodada.** A busca comum gasta os mesmos nós que na §46, e o tempo dela subiu de
+1,69× a 1,81× (G(120,0.8), J:4:40:0.5, P:4:60:0.6:11, P:10:30:0.7:10). Então "agora ÷ antes" perto de 1,7 é empate.
+
+| grafo | caminho da escada | ms agora (§47) | ms com descida pura (§46) | agora ÷ §46 |
+|---|---|---|---|---|
+| J:8:30:0.7 | nível 1, 0 vivos | 20726 | 125245 | 0,17 |
+| J:6:40:0.7 | nível 1, 0 vivos | 58462 | 440829 | 0,13 |
+| J:4:40:0.7 | nível 1, 0 vivos | 10224 | 48745 | 0,21 |
+| P:8:40:0.7:12 | 320 vivos, desce 4 passos | 189134 | 112018 | 1,69 |
+| P:6:40:0.7:11 | 240 vivos, desce 3 passos | 419849 | 169180 | 2,48 |
+
+[relato: tabela das saídas `FINAL |`, chat de 2026-11-10; razões por `node -e` no mesmo chat. Os 38 grafos terminam,
+com o mesmo vencedor da §46 e o mesmo ω.]
+
+- **M120.** Onde o guloso acerta, o híbrido volta ao custo de antes: J:6:40:0.7 cai para 0,13 do tempo da descida
+  pura, mesmo com a máquina mais lenta.
+- **M121.** Onde o guloso erra, o primeiro descascar não mata ninguém (S é o grafo inteiro, 320 e 240 vivos) e o
+  teto de S é o mesmo do topo. Em P:8:40:0.7:12 a razão 1,69 é o fator da máquina. Em P:6:40:0.7:11, 2,48 passa do
+  fator; [hipotese] a diferença é o descascar a mais com m = k+1 = 63, que não mata nada e testa os 240 vértices.
+- **M122.** A escada híbrida ainda vence P:8:40:0.7:12 com folga: 9,97× a busca comum da §44 (1886580 ms), mesmo
+  sem descontar o fator da máquina. P:6:40:0.7:11 fica empatado com a busca comum da §44 (razão 1,01).
+- [juizo] O híbrido é a melhor escada medida: nunca muito pior que a melhor das duas, e o primeiro descascar custa
+  um passo a mais só quando o guloso erra. Os 38 grafos terminam; o pior é a junção 12 de Grötzsch, 740441 ms.
+
 ## Próximo passo
 
 - Nos sorteados densos, o custo está no descascar de nível 2 (milhares de escadas). Medir se um teto mais barato
   por aresta (degrau só até r pequeno) basta ali, já que a busca comum gasta só 6486 a 49219 nós.
-- Híbrido (M119): testar m = k+1 primeiro; com 0 vivos, ω = k; senão, descer do teto até k+2. Rodar nos 38 grafos.
+- No híbrido, desistir do primeiro descascar cedo quando ele não mata ninguém (como o CEDO da §37, mas indo para a
+  descida em vez do núcleo), para cortar o passo a mais da M121.
 - Baratear o passo m = ω (M117): no primeiro passo com vivos, rodar `temClique` antes de terminar o descascar.
 - Subir P:t:40:0.7:12 para t = 9 e 10, e ver se a busca comum passa de 1 h (M114).
 - Quando o guloso erra por 1 (M101), subir o alvo: rodar o descascar com alvo k+1 antes do núcleo.

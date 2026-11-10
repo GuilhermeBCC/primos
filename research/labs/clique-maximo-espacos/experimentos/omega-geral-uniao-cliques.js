@@ -1,0 +1,77 @@
+// research-meta
+// id: research.labs.clique-maximo-espacos.experimentos.omega-geral-uniao-cliques
+// tipo_documento: evidencia.codigo
+// estado_documental: rascunho
+// autoria: Guilherme Farias Lima
+// criado_em: 2026-11-09
+// atualizado_em: 2026-11-09
+// Pedido do Guilherme (2026-11-09, "achar grafo ω≥6"; consolidado §6o; achado 1 de RC-T-284; OP-972).
+// Procura grafos com ω = k ≥ 6 que cumprem a hipótese do Teorema Ck: c_j² ≥ 4c_{j−1}c_{j+1} para 2 ≤ j ≤ k−1.
+// Família: união disjunta de N_s cópias de K_s (s = 2..k, N_k ≥ 1). Então c_0 = 1 e c_j = Σ_s N_s·C(s, j) para j ≥ 1.
+// Busca em profundidade de cima para baixo: escolhido N_k..N_j, a condição j limita c_{j−1} por cima
+// (c_{j−1} ≤ c_j²/(4c_{j+1})), e N_{j−1} é escolhido numa grade geométrica abaixo desse teto (teto/2^p, p = 0..passos).
+// N_{k−1} não tem teto e varre 2^p, p = 0..40. Guarda o de menor n achado: é um exemplo, não o mínimo provado.
+// Aritmética exata em BigInt. Depois confere raízes reais por Sturm exato (BigInt, frações) no melhor de cada k.
+// Uso: node omega-geral-uniao-cliques.js <k mínimo> <k máximo> <passos da grade> [construcao]
+//   (com "construcao", roda só a construção explícita, para k de <k mínimo> a <k máximo>; os passos são ignorados)
+'use strict';
+const [K0, K1, PG] = process.argv.slice(2).map(Number); const PASSOS = PG || 12;
+const binom = (s, j) => { if (j < 0 || j > s) return 0n; let r = 1n; for (let i = 0; i < j; i++) r = r * BigInt(s - i) / BigInt(i + 1); return r; };
+const coefs = (N, k) => { const c = [1n]; for (let j = 1; j <= k; j++) { let t = 0n; for (let s = 2; s <= k; s++) t += N[s] * binom(s, j); c.push(t); } return c; };
+const cumpre = (c, k) => { for (let j = 2; j <= k - 1; j++) if (c[j] * c[j] < 4n * c[j - 1] * c[j + 1]) return j; return 0; };
+// c_j restrito às cliques de tamanho ≥ m (as já escolhidas)
+const parcial = (N, k, m, j) => { let t = 0n; for (let s = m; s <= k; s++) t += N[s] * binom(s, j); return t; };
+
+function busca(k) {
+  let melhor = null; const N = Array(k + 1).fill(0n);
+  const n = () => { let t = 0n; for (let s = 2; s <= k; s++) t += BigInt(s) * N[s]; return t; };
+  function desce(s) { // escolhe N_s, já fixados N_{s+1..k}
+    if (s < 2) { const c = coefs(N, k); if (!cumpre(c, k)) { const v = n(); if (!melhor || v < melhor.n) melhor = { n: v, N: N.slice(), c }; } return; }
+    // teto pela condição j = s+1 (2 ≤ s+1 ≤ k−1): c_s ≤ c_{s+1}²/(4c_{s+2}); c_{s+1}, c_{s+2} já são finais
+    const j = s + 1; let teto = null;
+    if (j >= 2 && j <= k - 1) { const cj = parcial(N, k, s + 1, j), cj1 = parcial(N, k, s + 1, j + 1);
+      const lim = cj * cj / (4n * cj1); const ja = parcial(N, k, s + 1, s); teto = lim - ja; if (teto < 0n) return; }
+    if (s === k) { N[k] = 1n; desce(k - 1); return; }
+    const vistos = new Set();
+    const cand = []; if (teto === null) { for (let p = 0; p <= 40; p++) cand.push(1n << BigInt(p)); } else for (let p = 0; p <= PASSOS; p++) cand.push(teto >> BigInt(p));
+    for (const v of cand) { if (vistos.has(v)) continue; vistos.add(v); N[s] = v; desce(s - 1); }
+    N[s] = 0n;
+  }
+  desce(k); return melhor;
+}
+
+// Sturm exato: polinômios com coeficientes racionais como [num, den] BigInt; conta raízes reais distintas e compara com o grau
+const gcd = (a, b) => { a = a < 0n ? -a : a; b = b < 0n ? -b : b; while (b) [a, b] = [b, a % b]; return a; };
+const fr = (n, d = 1n) => { if (d < 0n) { n = -n; d = -d; } const g = gcd(n, d) || 1n; return [n / g, d / g]; };
+const sub = (x, y) => fr(x[0] * y[1] - y[0] * x[1], x[1] * y[1]); const mul = (x, y) => fr(x[0] * y[0], x[1] * y[1]); const dv = (x, y) => fr(x[0] * y[1], x[1] * y[0]);
+const trim = (p) => { while (p.length && p[p.length - 1][0] === 0n) p.pop(); return p; };
+const rem = (a, b) => { a = a.map((x) => x.slice()); while (a.length >= b.length) { const q = dv(a[a.length - 1], b[b.length - 1]), off = a.length - b.length; for (let i = 0; i < b.length; i++) a[off + i] = sub(a[off + i], mul(q, b[i])); a.pop(); trim(a); } return a; };
+const deriv = (p) => p.slice(1).map((x, i) => mul(x, fr(BigInt(i + 1))));
+const sgnInf = (p, neg) => { const lc = p[p.length - 1][0]; const s = lc > 0n ? 1 : -1; return neg && (p.length - 1) % 2 ? -s : s; };
+function raizesReaisDistintas(c) { const p = c.map((x) => fr(x)); const seq = [p, deriv(p)];
+  while (true) { const r = rem(seq[seq.length - 2], seq[seq.length - 1]); if (!r.length) break; seq.push(r.map((x) => fr(-x[0], x[1]))); }
+  const var_ = (neg) => { let v = 0, ant = 0; for (const q of seq) { const s = sgnInf(q, neg); if (ant && s !== ant) v++; ant = s; } return v; };
+  const g = seq[seq.length - 1]; return { distintas: var_(true) - var_(false), grauMdc: g.length - 1 }; }
+
+if (process.argv[5] !== 'construcao') for (let k = K0; k <= K1; k++) {
+  const m = busca(k);
+  if (!m) { console.log(`k=${k}: nenhum na grade`); continue; }
+  const st = raizesReaisDistintas(m.c);
+  console.log(`k=${k}: n=${m.n}  N_s (s=2..k) = [${m.N.slice(2).join(', ')}]`);
+  console.log(`   c = [${m.c.join(', ')}]`);
+  console.log(`   razões c_j²/(c_{j−1}c_{j+1}), j=2..k−1: ${Array.from({ length: k - 2 }, (_, i) => { const j = i + 2; return (Number(m.c[j] * m.c[j] * 1000n / (m.c[j - 1] * m.c[j + 1])) / 1000).toFixed(3); }).join(' ')}`);
+  console.log(`   Sturm: ${st.distintas} raízes reais distintas, grau do mdc(P,P') = ${st.grauMdc}, grau ${k} → ${st.distintas + st.grauMdc >= k ? 'consistente com só reais' : 'TEM RAIZ NÃO REAL'}`);
+}
+
+// Construção explícita (Proposição V do §6o): N_s = M^{k−s} / 8^{(k−s)(k−s−1)/2}, s = 2..k, com M = 8^k·2^{k+3}.
+// Confere, para k = K0..K1, que N_s é inteiro, que a hipótese Ck vale (razões impressas) e conta raízes por Sturm.
+if (process.argv[5] === 'construcao') {
+  console.log('--- construção explícita');
+  for (let k = K0; k <= K1; k++) {
+    const M = (8n ** BigInt(k)) * (2n ** BigInt(k + 3)); const N = Array(k + 1).fill(0n);
+    for (let s = 2; s <= k; s++) { const a = BigInt(k - s), num = M ** a, den = 8n ** (a * (a - 1n) / 2n); if (num % den) throw new Error('não inteiro'); N[s] = num / den; }
+    const c = coefs(N, k), falha = cumpre(c, k), st = raizesReaisDistintas(c);
+    const raz = Array.from({ length: k - 2 }, (_, i) => { const j = i + 2; return (Number(c[j] * c[j] * 1000n / (c[j - 1] * c[j + 1])) / 1000).toFixed(3); });
+    console.log(`k=${k}: N_k=${N[k]}, n tem ${String(c[1]).length} dígitos; Ck ${falha ? 'FALHA em j=' + falha : 'vale'}; razões ${raz.join(' ')}; Sturm ${st.distintas} reais distintas de ${k} (mdc grau ${st.grauMdc})`);
+  }
+}

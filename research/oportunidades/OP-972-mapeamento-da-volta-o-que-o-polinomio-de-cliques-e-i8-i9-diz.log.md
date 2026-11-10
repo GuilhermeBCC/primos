@@ -38,3 +38,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | 20 | 2026-11-09 | arquiteto | pedido do Guilherme em chat: ler o artigo de GS | extensao | Andamento: leitura de Csikvári 2013 retira a condição de GS; OP-973 encerrada | bd839bb164ac |
 | 21 | 2026-11-09 | arquiteto | pedido do Guilherme em chat: ler Fisher 1989 | extensao | Andamento: rodada 'ler Fisher 1989' (precedência da borda T₋ do §6k) | 4e8794d043de |
 | 22 | 2026-11-09 | arquiteto | T-284 | extensao | Andamento: T-284 concluída com RC-T-284 para C4 e Ck | bbffcf1861cc |
+| 23 | 2026-11-09 | arquiteto | chat 2026-11-09 | extensao | Andamento: Proposição V (Ck não vazio para todo k) | 4cdcb8fd250c |

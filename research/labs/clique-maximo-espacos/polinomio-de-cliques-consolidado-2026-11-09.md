@@ -1006,8 +1006,9 @@ Estado: **rascunho**, com parecer de mérito RC-T-284 (sobreviveu à refutação
 
 ### 6o. Todo ω: "Kurtz sem a primeira condição" para polinômios de cliques
 
-> **Escopo (RC-T-284, achado 1).** A prova vale para todo ω ≥ 3. Mas para ω ≥ 6 nenhum grafo testado cumpre a
-> hipótese, então **não está estabelecido que o teorema seja não vazio** nessa faixa.
+> **Escopo (RC-T-284, achado 1).** A prova vale para todo ω ≥ 3. O parecer notou que, para ω ≥ 6, nenhum grafo testado
+> cumpria a hipótese. **Resolvido depois (2026-11-09): a hipótese tem grafo para todo k ≥ 3** (Proposição V, no fim
+> desta seção). Os exemplos são desconexos e enormes.
 
 Pedido do Guilherme ("generalizar para todo ω"). Fontes:
 - `node experimentos/omega-geral-ck.js <pasta> 9`: todas as classes até n = 9;
@@ -1074,8 +1075,52 @@ desigualdades podem ter raiz não real. **GS carrega o peso**; ele foi lido pelo
     com ω = 5. O subagente revisor achou o defeito, e o gerador foi trocado.
 - **Por que é raro** [juízo, heurística]. G = K_k viola a última desigualdade: C(k, k−1)² = k² < 4·C(k, k−2) =
   2k(k − 1) para k ≥ 3. É preciso ter K_{k−1} que não estejam dentro de nenhum K_k.
-- **Cobertura.** Para ω = 5, o teste em grafos se resume aos 116 aleatórios acima. Para ω ≥ 6 não há teste em grafos:
-  só a prova e o teste abstrato.
+- **Cobertura.** Para ω = 5, o teste em grafos se resume aos 116 aleatórios acima. Para ω ≥ 6 há só os grafos da
+  Proposição V, abaixo.
+
+**Proposição V (a hipótese Ck tem grafo para todo k ≥ 3).** Pedido do Guilherme ("achar grafo ω ≥ 6"). Fonte:
+`node experimentos/omega-geral-uniao-cliques.js <k mín> <k máx> <passos> [construcao]`.
+
+Seja G a união disjunta de N_s cópias de K_s, para s = 2, …, k, com
+N_s = M^{k−s} / 8^{(k−s)(k−s−1)/2} e M = 8^k·2^{k+3}. Então ω(G) = k e G cumpre c_j² ≥ 4c_{j−1}c_{j+1} para
+2 ≤ j ≤ k − 1.
+
+*Prova.*
+- **Inteiros.** M é potência de 2, com expoente 4k + 3. Com a = k − s ≤ k − 2, o numerador tem expoente a(4k + 3) e o
+  denominador 3a(a − 1)/2 ≤ 3a(k − 3)/2. Logo N_s é inteiro. N_k = 1, então ω = k.
+- **Fórmula.** Para j ≥ 1, c_j = Σ_{s ≥ j} N_s·C(s, j). Escreva c_j = N_j(1 + ε_j) para 2 ≤ j ≤ k.
+- **ε_j é minúsculo.** Para s = j + t, com a = k − j e b = k − s:
+  - log₈(N_s/N_j) = −t·log₈M + (a(a−1) − b(b−1))/2 = −t·log₈M + t(a + b − 1)/2;
+  - como a + b − 1 ≤ 2k − 6, isso dá N_s/N_j ≤ (8^{k−3}/M)^t = 2^{−(k+12)t};
+  - com C(s, j) ≤ 2^k, vem ε_j ≤ Σ_{t≥1} 2^{k}·2^{−(k+12)t} ≤ 2^{−11}.
+- **Termos puros.** Em N_j²/(N_{j−1}N_{j+1}), o M cancela, porque 2(k−j) − (k−j+1) − (k−j−1) = 0. Os expoentes de 8 dão
+  −[a(a−1) − (a+1)a/2 − (a−1)(a−2)/2] = 1, então a razão vale 8.
+- **3 ≤ j ≤ k − 1.** c_j²/(c_{j−1}c_{j+1}) ≥ 8/(1 + 2^{−11})² > 4.
+- **j = 2.** Aqui c_1 = n = Σ s·N_s = 2N_2(1 + ε'), com ε' ≤ Σ_{t≥1} k·2^{−(k+12)t} ≤ 2^{−11}. Então
+  c_2²/(c_1c_3) ≥ N_2/(2N_3(1 + 2^{−11})²), e N_2/N_3 = M/8^{k−3} = 2^{k+12}. A razão é perto de 2^{k+11}, bem acima de 4.
+  ∎
+
+**Conferência** (`node experimentos/omega-geral-uniao-cliques.js 3 12 0 construcao`, aritmética exata em BigInt):
+- de k = 3 a 12, todo N_s sai inteiro, Ck vale, e as razões dão cerca de 7,999 nos j ≥ 3;
+- no j = 2, a razão vai de 16386,25 (k = 3) a 8388610 (k = 12), conforme 2^{k+11};
+- Sturm exato acha k raízes reais distintas em cada caso (grau do mdc(P, P') = 0), como o Teorema Ck prevê;
+- n tem 28 dígitos em k = 6 e 114 em k = 12.
+
+**Exemplos menores, achados por busca** (`node experimentos/omega-geral-uniao-cliques.js 6 8 8`, mesma família, busca
+em grade; é o menor que a grade achou, **não um mínimo provado**):
+- k = 6: n = 28905647, com N_2..N_6 = 11459654, 1908583, 64506, 512, 1;
+- k = 7: n = 57377040541;
+- k = 8: n = 464559308643372.
+
+Em todos, Sturm dá k raízes reais distintas. As razões ficam presas em 4,000 do j = 3 para cima: a busca encosta na
+igualdade.
+
+**O que a Proposição V não diz.**
+- **Não há exemplo conexo.** Se a hipótese Ck tem grafo conexo com ω ≥ 6, segue aberto [pergunta].
+- **Não há cota de baixo para n.** O tamanho enorme dos exemplos é [juízo]: a hipótese pede que as razões caiam por 4 a
+  cada passo, e isso parece exigir muitas cliques pequenas fora das grandes. Não foi provado.
+- Para uniões disjuntas de cliques, P = 1 + Σ N_s((1 + x)^s − 1). Que algumas dessas tenham só raízes reais pode ser
+  conhecido; a precedência **não foi buscada**.
 
 **Precedência.** 1 consulta WebSearch (modo standard, 2026-11-09): "clique polynomial independence polynomial
 real-rooted sufficient condition coefficients a_k^2 >= 4 a_{k-1} a_{k+1} Kurtz graph". Nada encontrado. Isso não é
@@ -1128,5 +1173,7 @@ node experimentos/omega4-c4-prova.js <pasta> 10
 node experimentos/omega-geral-ck.js <pasta> 9
 node experimentos/omega-geral-aleatorio.js 20000
 node experimentos/omega-geral-lema-a.js 9 200000
+node experimentos/omega-geral-uniao-cliques.js 3 12 0 construcao
+node experimentos/omega-geral-uniao-cliques.js 6 8 8
 node experimentos/i9-pares.js <arquivo de candidatos>
 ```

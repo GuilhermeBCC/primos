@@ -881,6 +881,66 @@ padrões são leitura das linhas, sem prova):
 - Não conferido: acima de n = 12 o polinômio não foi comparado com outro método; só uma completação (min-fill) e
   uma ordem para H − G foram testadas. Estado: exploratório, sem parecer de `revisor-critico`.
 
+## 5o. Descascar árvores e ciclos das ausentes antes (2026-11-10)
+
+Pedido do Guilherme: "e se resolver árvore ou ciclo antes, assim como os grafos conectados". Responde ao furo do §5n,
+onde a regra explodia no complemento de um ciclo.
+
+**A regra** (`experimentos/ausentes-arvore.js`). Trabalha em H, o grafo das arestas ausentes, porque C(G) = I(H),
+o polinômio de conjuntos independentes de H. Cada vértice v leva um par (a_v, b_v): o fator com v fora e o fator com
+v dentro. No começo, a_v = 1 e b_v = x.
+- v sem vizinho em H: C ganha o fator (a_v + b_v), e v sai.
+- v folha em H, com vizinho u: a_u ← a_u·(a_v + b_v) e b_u ← b_u·a_v, e v sai. Uma árvore some inteira assim.
+- H partido em pedaços: produto dos pedaços (§5h).
+- Nenhuma das três: ramifica no vértice de maior grau, a_v·I(H − v) + b_v·Π a_u·I(H − N[v]). Um ciclo vira caminho
+  depois de uma ramificação, e o caminho some descascando.
+
+**Conferência:** `node experimentos/ausentes-arvore.js conferir`: `grafos 2000 (n = 1 a 13) | descascando = forca
+bruta em 2000`. As contagens de cliques das famílias batem com a tabela do §5n (C_34: `12752043`; C_41:
+`370248451`; K_{2,…,2} n = 36: `387420489`; junção de 7 C5: `19487171`).
+
+**Famílias** (`node experimentos/ausentes-arvore.js familias`; folhas = ramos da árvore de ramificação):
+
+| família | n | folhas descascando | folhas sem descascar |
+|---|--:|--:|--:|
+| complemento de C_n (ausentes = ciclo) | 41 | 2 | 202195 |
+| complemento de C_n | 60 | 2 | 42278516 (491829 ms) |
+| complemento de C_n | 100 | 2 | não rodado |
+| K_{2,…,2} (ausentes = emparelhamento) | 100 | 1 | não rodado |
+| junção de t C5 (ausentes = t C5 soltos) | 100 | 40 | não rodado |
+| complemento de árvore aleatória | 100 | 1 | não rodado |
+| complemento de grade 2 × m (ausentes = escada) | 40 / 60 | 265 / 4410 | 6098 / 139373 |
+| complemento de grade 4 × m | 40 / 60 | 151 / 1790 | 5957 / 138969 |
+
+- **O furo do §5n fecha.** Complemento de ciclo: 2 folhas em qualquer n. Árvore: 1 folha. C5 soltos: 4 folhas por C5.
+- **A escada ainda explode.** De 265 para 4410 folhas, de n = 40 para 60. Ela é quase uma árvore (largura de árvore
+  2), mas não tem folha, e a ramificação pelo maior grau não aproveita isso.
+
+**Aleatórios** (`node experimentos/ausentes-arvore.js aleatorios "26:0.5:20;26:0.9:20;40:0.9:10;60:0.9:5;40:0.95:10;80:0.95:5;40:0.5:5"`):
+
+| n | p | ausentes (média) | folhas descascando (média / máx) | sem descascar (média) |
+|---|---|--:|--:|--:|
+| 26 | 0,5 | 161,8 | 48,8 / 54 | 193,7 |
+| 26 | 0,9 | 31,5 | 6,8 / 17 | 127,2 |
+| 40 | 0,9 | 73,3 | 57,1 / 101 | 1584,3 |
+| 60 | 0,9 | 174,2 | 1847,8 / 2662 | não rodado |
+| 40 | 0,95 | 40,0 | 7,4 / 17 | 350,8 |
+| 80 | 0,95 | 155,2 | 2711,6 / 5622 | não rodado |
+| 40 | 0,5 | 384,4 | 197,8 / 218 | 841,2 |
+
+- Descascar sempre ajuda, de 4 vezes até mais de 20 vezes nas linhas medidas.
+- Ainda cresce rápido quando H tem mais arestas do que vértices (n = 60, p = 0,9: 174 ausentes em 60 vértices). Aí
+  H deixa de ser quase árvore, e sobra o caso geral.
+
+**Leitura.**
+- [juizo] A ideia funciona do jeito que o Guilherme previu: árvore e ciclo nas ausentes viram caso fácil, como
+  pedaços soltos. O que sobra é H com muitos ciclos entrelaçados.
+- [relato, de memória, NÃO LIDO] A generalização conhecida é programação dinâmica por largura de árvore: custo
+  ~2^(largura) · n. Ela resolveria a escada em tempo linear. É clássica, não reivindicar. O descascar de folhas é
+  o caso largura 1.
+- [relato, conhecido, NÃO LIDO] Pior caso: H aleatório tem largura de árvore linear em n, então isso não muda o pior
+  caso.
+
 ## 6. Próximos passos sugeridos
 
 1. Provar o "só se" do §2 para ciclos induzidos de comprimento ≥ 5.

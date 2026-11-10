@@ -71,7 +71,7 @@ if (modo === 'conferir') { const r = rng(2026); let t = 0, ok = 0, ok2 = 0;
     let sem = '-', t2 = '-'; if (n <= 60) { t0 = Date.now(); const S = polinomio(g, false); t2 = Date.now() - t0; sem = S.folhas; if (!igual(S.p, A.p)) sem += ' (DIFERE)'; }
     console.log(`${nome} | ${n} | ${cliques(A.p)} | ${A.folhas} | ${t1} | ${sem} | ${t2}`); }
 } else if (modo === 'aleatorios') {
-  console.log('n | p | grafos | cliques (media) | folhas descascando (media / max) | folhas sem descascar (media) | ramos/ arestas ausentes');
+  console.log('n | p | grafos | cliques (media) | folhas descascando (media / max) | folhas sem descascar (media) | arestas ausentes (media)');
   for (const s0 of process.argv[3].split(';').filter(Boolean)) { const [n, p, Q] = s0.split(':').map(Number), r = rng(n * 1000 + Math.round(p * 100));
     let fc = 0, fm = 0, fs = 0, cl = 0n, aus = 0;
     for (let q = 0; q < Q; q++) { const g = aleat(n, p, r), A = polinomio(g), S = n <= 40 ? polinomio(g, false) : { folhas: NaN }; fc += A.folhas; fm = Math.max(fm, A.folhas); fs += S.folhas; cl += cliques(A.p); aus += n * (n - 1) / 2 - g.reduce((s, x) => s + x.size, 0) / 2; }

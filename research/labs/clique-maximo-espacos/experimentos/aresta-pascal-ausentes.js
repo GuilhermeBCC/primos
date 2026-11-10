@@ -26,7 +26,7 @@
 //      node aresta-pascal-ausentes.js familias [nomes,separados]
 // Ambiente: LIMIAR (padrão 1048576), LIMIARES (lista separada por vírgula para conferir/todos/amostra),
 //           TEMPO_MS (prazo por execução e corte por coluna em familias, padrão 20000),
-//           LIMITE_TRABALHO (padrão 5e8). F guarda a fronteira em máscara de 32 bits: largA > 32 não roda F (R2 segue Pascal).
+//           LIMITE_TRABALHO (padrão 5e8). F guarda a fronteira em máscara Number (largA ≤ 30) ou BigInt (acima).
 // Nota medida: estados de F = subconjuntos INDEPENDENTES (em A) de cada fronteira, muito menos que 2^largA quando A é
 // denso; o critério 2^largA·n ≤ LIMIAR é o pedido, e é pessimista.
 'use strict';
@@ -80,7 +80,7 @@ function soma(n) { ST.termos += n; confere(); }
 function F(A, ordemPronta) {
   const k = A.length; if (k === 0) return [1n];
   const { H, ordem, larg } = ordemPronta || minFill(A);
-  if (larg > 32) throw new Error('LIMITE');
+  const G = larg > 30 || !!process.env.F_BIGINT, Z0 = G ? 0n : 0, b_ = G ? (j => BIT[j]) : (j => 1 << j), tem = G ? ((s, j) => (s & BIT[j]) !== 0n) : ((s, j) => (s >> j) & 1); // máscara local: Number até 30 bits, BigInt acima
   if (larg > ST.largMaxF) ST.largMaxF = larg;
   const pos = new Array(k); ordem.forEach((v, i) => pos[v] = i);
   let fatores = []; // {esc: [vértices], tab: Map<mask local, poli>}
@@ -90,22 +90,22 @@ function F(A, ordemPronta) {
     const usa = [], fica = []; for (const f of fatores) (f.esc.includes(v) ? usa : fica).push(f);
     // mapeamento de cada fator: posição local no fator -> posição em N (ou -1 = v)
     const mapas = usa.map(f => f.esc.map(w => w === v ? -1 : idxN.get(w)));
-    const adjN = N.map(w => { let m = 0; N.forEach((u, j) => { if (A[w] & BIT[u]) m |= 1 << j; }); return m; });
-    let adjV = 0; N.forEach((u, j) => { if (A[v] & BIT[u]) adjV |= 1 << j; });
+    const adjN = N.map(w => { let m = Z0; N.forEach((u, j) => { if (A[w] & BIT[u]) m |= b_(j); }); return m; });
+    let adjV = Z0; N.forEach((u, j) => { if (A[v] & BIT[u]) adjV |= b_(j); });
     const tab = new Map();
     const valor = (s, vb) => { let r = [1n];
-      for (let t = 0; t < usa.length; t++) { const mp = mapas[t]; let key = 0;
-        for (let q = 0; q < mp.length; q++) { const j = mp[q]; if (j < 0 ? vb : (s >> j) & 1) key |= 1 << q; }
+      for (let t = 0; t < usa.length; t++) { const mp = mapas[t]; let key = Z0;
+        for (let q = 0; q < mp.length; q++) { const j = mp[q]; if (j < 0 ? vb : tem(s, j)) key |= b_(q); }
         const p = usa[t].tab.get(key); if (!p) return null; r = r.length === 1 && r[0] === 1n ? p : mult(r, p); }
       return r; };
     const gera = (j, s) => { if (j === L) { ST.estados++; confere();
-        let r = valor(s, 0); const um = (s & adjV) ? null : valor(s, 1);
+        let r = valor(s, 0); const um = (s & adjV) !== Z0 ? null : valor(s, 1);
         if (um) { const xu = mult(X1, um); r = r ? somaP(r, xu) : xu; }
         if (r) tab.set(s, r); return; }
-      gera(j + 1, s); if (!(s & adjN[j])) gera(j + 1, s | (1 << j)); };
-    gera(0, 0);
+      gera(j + 1, s); if ((s & adjN[j]) === Z0) gera(j + 1, s | b_(j)); };
+    gera(0, Z0);
     fica.push({ esc: N, tab }); fatores = fica; }
-  let res = [1n]; for (const f of fatores) res = mult(res, f.tab.get(0) || [0n]);
+  let res = [1n]; for (const f of fatores) res = mult(res, f.tab.get(G ? 0n : 0) || [0n]);
   return apara(res); }
 // ---------- R2 ----------
 let LIMIAR = 0;
@@ -119,7 +119,7 @@ function R2(g, nivel) {
       return apara(res); } }
   const mf = minFill(g);
   if (mf.fill.length && LIMIAR > 0) { const A = compl(g), mfA = minFill(A);
-    if (mfA.larg <= 32 && 2 ** mfA.larg * k <= LIMIAR) { ST.chamadasF++; return F(A, mfA); } }
+    if (2 ** mfA.larg * k <= LIMIAR) { ST.chamadasF++; return F(A, mfA); } }
   const { H, fill, ordem } = mf, cs = pascalPEO(H, ordem);
   soma(1 + cs.length);
   const res = pascal(k).slice(); for (const c of cs) subX2(res, pascal(c));
@@ -145,7 +145,6 @@ function rodaR2(g, lim) { LIMIAR = lim; ST = novoST(); PRAZO = Date.now() + TEMP
   try { pol = R2(g, 1); } catch (e) { if (e.message !== 'LIMITE') throw e; est = true; }
   return { pol, st: ST, trab: ST.termos + ST.estados, ms: Date.now() - t0, est }; }
 function rodaF(g) { ST = novoST(); PRAZO = Date.now() + TEMPO; const t0 = Date.now(), A = compl(g), mf = minFill(A); let pol = null, est = false;
-  if (mf.larg > 32) return { pol, st: ST, trab: null, ms: 0, est: true, larg: mf.larg, pulou: true };
   try { pol = F(A, mf); } catch (e) { if (e.message !== 'LIMITE') throw e; est = true; }
   return { pol, st: ST, trab: ST.estados, ms: Date.now() - t0, est, larg: mf.larg }; }
 const somaCoef = p => p.reduce((a, b) => a + b, 0n);
@@ -228,7 +227,7 @@ if (modo === 'conferir') {
       const rs = [para[0] ? null : rodaR2(g, 0), para[1] ? null : rodaF(g), para[2] ? null : rodaR2(g, LIM_PADRAO)];
       const pols = rs.filter(r => r && !r.est).map(r => r.pol); for (const p of pols) if (!igual(p, pols[0])) { console.log('ERRO: variantes discordam'); process.exit(1); }
       const cl = pols.length ? somaCoef(pols[0]) : null;
-      const cel = (r, i, extra) => { if (!r) return '-'; if (r.est) { para[i] = true; return r.pulou ? `nao tentado (largA = ${r.larg} > 32)` : `estourou (${r.ms} ms)`; }
+      const cel = (r, i, extra) => { if (!r) return '-'; if (r.est) { para[i] = true; return `estourou (${r.ms} ms)`; }
         let s = `${r.trab}${extra ? ', ' + extra(r) : ''}, ${r.ms}`; const a = ant[i];
         if (a && a.trab > 0) { const raz = r.trab / a.trab; s += `, ${raz.toFixed(3)}, ${(Math.log(raz) / Math.log(n / a.n)).toFixed(2)}`; }
         ant[i] = { trab: r.trab, n }; if (r.ms > TEMPO) para[i] = true; return s; };

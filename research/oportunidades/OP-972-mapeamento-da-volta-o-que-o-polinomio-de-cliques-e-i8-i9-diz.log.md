@@ -44,3 +44,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | 26 | 2026-11-09 | arquiteto | chat 2026-11-09 | extensao | Andamento: (★) refutada | 3e7a71d02175 |
 | 27 | 2026-11-10 | arquiteto | T-285 | extensao | Andamento: T-285 concluída | d46a6b598254 |
 | 28 | 2026-11-10 | arquiteto | chat 2026-11-10 | extensao | Andamento: linha das raizes reais fechada (§6p do consolidado), com veredito do criterio (b) nessa parte e o que segue aberto na OP. | c9c1795603db |
+| 29 | 2026-11-10 | arquiteto | revisor subagente 2026-11-10 | correcao | Revisor subagente: veredito do criterio (b) enfraquecido para sobreviveu em omega<=3 e parcial em omega>=4, com as condicoes (Fisher nao lido, §6k e Prop. G sem parecer). | fc1e98e54328 |

@@ -18,7 +18,8 @@ como a linha de Pascal; tirar arestas; "dá para representar qualquer grafo como
 polinômio?"; os limites; quanto de polinômios se aplica a grafos; e a volta, do polinômio para o grafo. O agente
 (arquiteto, em chat) escreveu os scripts, rodou, deduziu as provas curtas e buscou a literatura.
 
-**Estado:** exploratório. Nenhum parecer de `revisor-critico` ou de `revisor-integrador` (`AGENTS.md` §2.5). Nada
+**Estado:** exploratório. Só o §6n, o §6o e o fim do §6m têm parecer (RC-T-284 e RC-T-285, tarefas T-284 e T-285);
+o resto não tem parecer de `revisor-critico` nem de `revisor-integrador` (`AGENTS.md` §2.5). Nada
 aqui é afirmação canônica.
 
 **De onde vem.** Este documento junta, num lugar só, o que está espalhado em
@@ -1254,11 +1255,14 @@ critério de morte (b) da `OP-972` diz que a parte do mapa morre se não houver 
 | todo k ≥ 3 | Ck tem exemplos desconexos, conexos e 2-conexos | provado; RC-T-285 | §6o |
 | 4 | a rota pela (★) não serve: a (★) é falsa sob C4 | refutado; RC-T-285 | §6m |
 
-**Veredito para o critério (b), na parte raízes reais: a hipótese do mapa sobreviveu.**
-- Em ω = 3 a descrição é **uma desigualdade** em (n, m, t), e ela é exata: separa todos os casos.
-- Em ω ≥ 4 há uma regra exata (Proposição G), mas ela pede achar pesos, não é uma desigualdade direta. O que se tem
-  em forma direta é só **suficiente**: Ck. Em ω = 4 e n = 10, a C4 cobre 18,1% dos grafos reais (`omega4-raizes.js`,
-  tabela do §6l). O resto não tem regra curta conhecida.
+**Veredito para o critério (b), na parte raízes reais: a hipótese do mapa sobreviveu em ω ≤ 3, e só em parte em
+ω ≥ 4.**
+- Em ω = 3 a descrição é **uma desigualdade** em (n, m, t). Ela separa todos os casos **dado t ≥ T₋**, que é o
+  teorema de Fisher 1989 (corpo não lido) ou de Razborov (lembrado, não lido). O §6k, que dá essa prova, não tem
+  parecer de mérito.
+- Em ω ≥ 4 há uma regra exata (Proposição G, sem parecer), mas ela pede achar pesos: não é uma descrição menor que
+  a lista. O que se tem em forma direta é só **suficiente**: Ck. Em ω = 4 e n = 10, a C4 cobre 18,1% dos grafos reais
+  (`omega4-raizes.js`, tabela do §6l). O resto não tem regra curta neste documento; a literatura não foi buscada.
 
 **O que a linha diz do grafo (a volta).**
 - "Só raízes reais" depende só das contagens de cliques, e não da forma do grafo. A Proposição G diz isso de modo
@@ -1276,8 +1280,8 @@ um algoritmo de clique.
 - violador da (★) fora dos 4-partidos completos, com n de 11 a 41: não foi buscado (§6m);
 - o corpo de Fisher 1989, que é pago e não foi lido (§6k);
 - uma prova do critério exato de ω = 3 sem Razborov (§7, item 4);
-- precedência da Proposição G, do Teorema Ck e das uniões de cliques: cada uma teve no máximo 1 consulta, e isso não é
-  afirmação de ausência.
+- precedência: a Proposição G e o Teorema Ck tiveram 1 consulta cada, o que não é afirmação de ausência; a das
+  uniões de cliques não foi buscada (§6o).
 
 **Estado.** A linha está fechada como sequência de rodadas: só continua com pedido novo. C4, Ck, V, V′, V″ e a
 refutação da (★) têm parecer de mérito (RC-T-284 e RC-T-285). O §6k e a Proposição G não têm. Nada foi promovido à

@@ -10,6 +10,7 @@
 // k+1 vivos que formam clique dão ω = k+1 (§35); senão a busca comum roda só nos vivos). Sem CEDO. O primeiro que
 // prova vence e encerra o outro; LIMITE ms por grafo. Grafos: as famílias das §29, §33, §34.
 // Base copiada de escada-alvo.js.
+// Acréscimo (2026-11-10, §47): ESCADA=hibrido faz o nível 1 com m = k+1; com vivos, desce dentro deles (§45).
 // Acréscimo (2026-11-10, §46): ESCADA=desce troca o nível 1 + núcleo do worker da escada pela escada que desce
 // do teto (§45), com temClique copiado de perfil-escada-junta.js.
 // Acréscimo (2026-11-10, §44): "P:t:m:p:s" = junção de t cópias de plantado(m,p,s,rng(31)) sem 20 arestas.
@@ -276,6 +277,11 @@ if (!isMainThread) { const { modo, A } = workerData, t0 = performance.now(), V =
   if (modo === "bb") { nosBB = 0; const w = omegaContado(A, V); parentPort.postMessage({ modo, w, ms: performance.now() - t0, info: `${nosBB} nos` }); }
   else { const k = cliqueGuloso(A), tg = tPartido3(A, V, k); let w = null, info = `guloso ${k}, teto ${tg}`;
     if (tg <= k) { w = k; info += ", nivel 0"; }
+    else if (process.env.ESCADA === "hibrido") { const d = descascar(A, k + 1, 1); info += `, nivel 1, ${d.vivos} vivos`; w = k; // §47
+      if (d.vivos > 0) { // todo K_m com m > k está nos vivos; desce dentro deles, do menor teto até k+2, e testa K_{k+1} no fim
+        const S = d.vivo, B = S.map(i => S.map(j => A[i][j])), VS = [...S.keys()], u = Math.min(tg, tPartido3(B, VS, k)); let passos = 0;
+        for (let mm = u; mm > k + 1; mm--) { passos++; const e = descascar(B, mm, 1); if (e.vivos >= mm && temClique(B, e.vivo, mm)) { w = mm; break; } }
+        if (w === k && temClique(B, VS, k + 1)) w = k + 1; info += `, teto nos vivos ${u}, desce ${passos} passos`; } }
     else if (process.env.ESCADA === "desce") { w = k; let passos = 0; // §45: desce m do teto até k+1
       for (let mm = tg; mm > k; mm--) { passos++; const d = descascar(A, mm, 1); if (d.vivos >= mm && temClique(A, d.vivo, mm)) { w = mm; break; } }
       info += `, desce ${passos} passos`; }

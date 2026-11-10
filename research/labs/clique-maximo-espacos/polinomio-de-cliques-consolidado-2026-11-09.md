@@ -1101,9 +1101,9 @@ N_s = M^{k−s} / 8^{(k−s)(k−s−1)/2} e M = 8^k·2^{k+3}. Então ω(G) = k 
   ∎
 
 **Conferência** (`node experimentos/omega-geral-uniao-cliques.js 3 12 0 construcao`, aritmética exata em BigInt):
-- de k = 3 a 12, todo N_s sai inteiro, Ck vale, e as razões dão cerca de 7,999 nos j ≥ 3;
+- de k = 3 a 12, todo N_s sai inteiro, Ck vale, e as razões dos j ≥ 3 ficam um pouco abaixo de 8 (o script trunca e imprime 7,999; o valor é 8/(1 + ε)²);
 - no j = 2, a razão vai de 16386,25 (k = 3) a 8388610 (k = 12), conforme 2^{k+11};
-- Sturm exato acha k raízes reais distintas em cada caso (grau do mdc(P, P') = 0), como o Teorema Ck prevê;
+- Sturm exato acha k raízes reais distintas em cada caso (grau do mdc(P, P') = 0). É conferência computacional, consistente com o Teorema Ck; não é prova independente;
 - n tem 28 dígitos em k = 6 e 114 em k = 12.
 
 **Exemplos menores, achados por busca** (`node experimentos/omega-geral-uniao-cliques.js 6 8 8`, mesma família, busca
@@ -1112,8 +1112,8 @@ em grade; é o menor que a grade achou, **não um mínimo provado**):
 - k = 7: n = 57377040541;
 - k = 8: n = 464559308643372.
 
-Em todos, Sturm dá k raízes reais distintas. As razões ficam presas em 4,000 do j = 3 para cima: a busca encosta na
-igualdade.
+Em todos, Sturm dá k raízes reais distintas. Do j = 3 para cima, as razões impressas são 4,000 (truncadas): a busca encosta na igualdade. Que elas são ≥ 4
+vem do teste exato `cumpre` do script, não do número impresso.
 
 **O que a Proposição V não diz.**
 - **Não há exemplo conexo.** Se a hipótese Ck tem grafo conexo com ω ≥ 6, segue aberto [pergunta].

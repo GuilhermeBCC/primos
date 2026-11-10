@@ -63,6 +63,9 @@ const KAPPA = Number(process.env.KAPPA || 0), BANCO0 = Number(process.env.BANCO0
 //  inferior MMD+ (contração no vizinho de menor grau, custo ≈ |P|² sem preenchimento) descarta o nó se passa de τ.
 //  Com ADIADO=1, total dos testes ≤ BANCO0·n² + κ·pinturas + um teste (o preço é teto, o gasto real é menor ou igual).
 const ADIADO = process.env.ADIADO === '1', MMD = process.env.MMD === '1';
+// RHO (padrão −1 = desligado, como no §5u): com RHO ≥ 0 e ADIADO desligado, o banco começa em BANCO0·n², e o crédito
+//  da raiz BANCO0·n·τ² só entra se a MMD+ de A inteiro for ≤ RHO·τ. MMD=1 aqui filtra cada nó antes do teste limitado.
+const RHO = process.env.RHO === undefined ? -1 : Number(process.env.RHO);
 // MMD+ (min-d) em A[P]: elimina o vértice de menor grau contraindo-o no vizinho de menor grau; o maior desses graus é
 //  cota inferior da largura de árvore de A[P] [relato: técnica da literatura de largura de árvore, de memória, NÃO LIDO]
 //  e, portanto, da largura gulosa que largAte mede.
@@ -77,7 +80,9 @@ function mmdMais(A, P) { const h = new Map(); for (const v of bits(P)) h.set(v, 
   return L; }
 const corre_tmax = tau => typeof tau === "string" && tau[0] === "c" ? Number(tau.slice(1)) : 0;
 const ORC_M = new Error('ORC_M');
-function misto(g, tau) { const A = compl(g); let best = 0, limM = Infinity, banco = BANCO0 * (g.length * g.length + (ADIADO ? 0 : (corre_tmax(tau) ** 2) * g.length)); // banco do teste de largura (KAPPA > 0): começa em BANCO0·(n² + n·τ²) (o preço de um teste inteiro na raiz), recebe κ × cada pintura; total dos testes ≤ κ·(pinturas) + banco inicial + um passo
+function misto(g, tau) { const A = compl(g); let best = 0, limM = Infinity, banco = BANCO0 * (g.length * g.length + (ADIADO || RHO >= 0 ? 0 : (corre_tmax(tau) ** 2) * g.length));
+  if (RHO >= 0 && !ADIADO && g.length) { const c0 = MX.custo; const d = mmdMais(A, cheio(g.length)); // crédito da raiz (item 9, §5v): n·τ² só se MMD+(A) ≤ RHO·τ; o custo da MMD+ entra no custo
+    MX.mmdRaiz = d; if (d <= RHO * corre_tmax(tau)) banco += BANCO0 * (corre_tmax(tau) ** 2) * g.length; banco -= MX.custo - c0; } // banco do teste de largura (KAPPA > 0): começa em BANCO0·(n² + n·τ²) (o preço de um teste inteiro na raiz), recebe κ × cada pintura; total dos testes ≤ κ·(pinturas) + banco inicial + um passo
   const corre = typeof tau === 'string' && tau[0] === 'c', tmax = corre ? Number(tau.slice(1)) : 0;
   const puro = (tam, P) => { MX.nos++; confere(); if (MX.custo > limM) throw ORC_M;
     if (!P) { if (tam > best) best = tam; return; }
@@ -100,7 +105,9 @@ function misto(g, tau) { const A = compl(g); let best = 0, limM = Infinity, banc
     if (corre) { if (m >= Math.max(2, PMIN)) {
       if (KAPPA > 0) { const c1 = MX.custo; cores = gulosaCores(P, g); // pinta antes; o teste de largura gasta do banco
         banco += KAPPA * (MX.custo - c1);
-        if (!ADIADO) { const c2 = MX.custo; const ok = largAte(A, P, tmax, banco); banco -= MX.custo - c2; if (ok) { corrida(tam, P); return; } }
+        if (!ADIADO) { let passa = true;
+          if (MMD) { if (banco >= m * m) { const c3 = MX.custo; passa = mmdMais(A, P) <= tmax; banco -= MX.custo - c3; if (!passa) MX.filtroMMD = (MX.filtroMMD || 0) + 1; } else passa = false; }
+          if (passa) { const c2 = MX.custo; const ok = largAte(A, P, tmax, banco); banco -= MX.custo - c2; if (ok) { corrida(tam, P); return; } } }
         else { // item 9 (§5v): só começa o que o banco já paga inteiro; MMD+ (cota inferior) filtra antes do teste caro
           let passa = true;
           if (MMD) { if (banco >= m * m) { const c3 = MX.custo; passa = mmdMais(A, P) <= tmax; banco -= MX.custo - c3; if (!passa) MX.filtroMMD = (MX.filtroMMD || 0) + 1; } else passa = false; }

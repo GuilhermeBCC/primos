@@ -103,7 +103,7 @@ com `experimentos/polinomio-volta.js`, sobre todas as classes até n=8.
   - Caso 4m ≤ n²: provado e elementar (método de Kurtz + fato 4q < nt). Cobre 899429 de 905942 grafos C4 em n=10 (`omega4-c4-pecas.js <pasta> 10`).
   - Acima de 8n²/27: C4 vazia (Goodman e Razborov).
   - Janela n²/4 < m ≤ 8n²/27: reduzida a (★) q ≤ x·n·(t − T₋). É apertada, falha em grafos gerais (128 em n=10) e nunca falha sob C4 (`omega4-estrela.js`). Aberto. §6m do consolidado.
-- **2026-11-09, "provar a (★)": a (★) não foi provada, mas a C4 virou teorema por outra rota.**
+- **2026-11-09, "provar a (★)": a (★) não foi provada, mas a C4 foi provada por outra rota, condicional a Goldwurm–Santini (lido por resumo; OP-973).**
   - Prova: Lema A (duas raízes pequenas) + Goldwurm–Santini (a raiz de menor módulo é real) + λ ≥ n/4 > 2t/m. Mesma rota prova o Corolário 2 do §6k sem Razborov.
   - Conferido em todas as tuplas com ω=4 até n=10 (`omega4-c4-prova.js <pasta> 10`). §6n do consolidado.
   - Aberto: o análogo para todo ω (Kurtz sem j=1) e a (★) como pergunta própria.

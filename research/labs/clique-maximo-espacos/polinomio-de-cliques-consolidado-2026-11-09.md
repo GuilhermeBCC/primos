@@ -707,7 +707,8 @@ Em palavras: raiz não real só aparece com triângulos demais para aquele n e m
 O ω = 3 só entra em dois lugares: no grau 3 de P e no Turán (a ≤ 1/3). O caso 4m < n² é elementar; só o caso
 4m ≥ n² usa Razborov.
 
-**Corolário 2 (a desigualdade pedida no §6d).** Se ω(G) = 3 e m² ≥ 4nt, então P só tem raízes reais.
+**Corolário 2 (a desigualdade pedida no §6d).** Se ω(G) = 3 e m² ≥ 4nt, então P só tem raízes reais. (O §6n dá uma
+segunda prova, sem Razborov e condicional a Goldwurm–Santini.)
 
 *Prova.* Seja b* = a²/4, o valor de t/n³ onde m² = 4nt. Então Δ(b*)/n⁶ = a³(1/2 − 27a/16).
 - **a ≤ 8/27.** Então Δ(b*) ≥ 0, ou seja, b* ∈ [T₋, T₊]/n³. Daí t ≤ b*·n³ ≤ T₊. Junto com o Teorema 1, as raízes
@@ -823,6 +824,9 @@ grafo passa da borda de cima.
 
 ### 6m. A Conjectura C4 por trocas de sinal: provada para m ≤ n²/4, aberta na janela n²/4 < m ≤ 8n²/27
 
+> **Nota posterior (2026-11-09):** a C4 inteira foi provada no §6n, por outra rota e condicionalmente a
+> Goldwurm–Santini. Esta seção fica como registro da primeira rota. O Lema A dela é usado no §6n.
+
 Pedido do Guilherme ("provar o cúbico da C4"). Fontes:
 - `node experimentos/omega4-c4-pecas.js <pasta> 10`: confere cada peça abaixo em todo grafo com ω = 4 e C4, até n = 10;
 - `node experimentos/omega4-estrela.js <pasta> 10`.
@@ -903,7 +907,7 @@ P(y) ≤ 0 é 5,2·10⁻⁴ em n = 10, no grafo (n, m, t, q) = (10, 28, 15, 2) (
   "perto do extremo de Razborov, cada K4 custa triângulos". Não foi provado.
 - Tudo é rascunho, sem parecer do revisor-critico.
 
-### 6n. A Conjectura C4 vira teorema, pela raiz de menor módulo (sem a (★))
+### 6n. A Conjectura C4 provada condicionalmente a Goldwurm–Santini, pela raiz de menor módulo (sem a (★))
 
 Pedido do Guilherme ("provar a (★)"). A (★) **não** foi provada. Achou-se outra rota que prova a C4 inteira e dispensa
 a (★). A rota também tira o Razborov do Corolário 2 do §6k. Fonte de conferência:
@@ -911,7 +915,10 @@ a (★). A rota também tira o Razborov do Corolário 2 do §6k. Fonte de confer
 
 **Fato GS (literatura).** Goldwurm–Santini, "Clique polynomials have a unique root of smallest modulus", Inf. Process.
 Lett. 75(3):127–132, 2000. O polinômio Σ(−1)^j c_j z^j de qualquer grafo tem uma única raiz de menor módulo
-[LIDO — resumo de busca; corpo não lido]. Segundo Csikvári (2012), esse teorema fechou uma lacuna na prova de Fisher
+[LIDO — resumo de busca; corpo não lido; vão registrado em OP-973].
+- "Única" é **como ponto**. Pode ter multiplicidade: K4 dá (1 + x)⁴.
+- Ela é simples quando o complemento é conexo [LIDO — introdução de arXiv 2510.09197, de terceiros].
+- A prova abaixo não precisa de simplicidade. Segundo Csikvári (2012), esse teorema fechou uma lacuna na prova de Fisher
 sobre o mínimo de triângulos [LIDO — resumo de busca].
 
 *Consequência usada.* Se a raiz de menor módulo é única, a conjugada dela também é raiz e tem o mesmo módulo, então é a
@@ -921,7 +928,7 @@ uma raiz real negativa y\* que é de menor módulo entre todas.**
 **Notação.** Escreva P = Π(1 + z_i x), com z_i = −1/y_i (complexos). Então Σ z_i = n, e λ = max|z_i| = 1/|y\*| é real e
 positivo (por GS).
 
-**Teorema C4 (provado, com GS como caixa-preta).** Se ω(G) = 4, m² ≥ 4nt e t² ≥ 4mq, então P_G só tem raízes reais.
+**Teorema C4 (provado condicionalmente a GS).** Se ω(G) = 4, m² ≥ 4nt e t² ≥ 4mq, então P_G só tem raízes reais.
 
 *Prova.*
 1. **Duas raízes pequenas.** Pelo Lema A do §6m (elementar, usa 4q < nt), P tem duas raízes reais em (−∞, x1), com
@@ -930,7 +937,14 @@ positivo (por GS).
 3. **Comparação.** Pela C4, 8t ≤ 2m²/n. Logo n/4 > 2t/m ⟺ mn > 8t, o que vale porque 2m²/n < mn ⟺ 2m < n²
    (todo grafo).
 4. **Conclusão.** λ > 2t/m. Então o z real de módulo λ (GS) é um terceiro z real, diferente dos dois do passo 1. O
-   quarto z também é real, porque raízes não reais vêm em pares conjugados. ∎
+   quarto z também é real, porque raízes não reais vêm em pares conjugados. Contando com multiplicidade: 3 ou mais
+   reais forçam os 4. ∎
+
+**Onde está o grafo na prova.** Só em três lugares: L0 (4q < nt), 2m < n² e GS. **Quem carrega o peso é GS.**
+- O subagente revisor sorteou 20000 polinômios abstratos que cumprem C4, L0 e 2m < n². Em 8840 deles há raiz não
+  real [relato: subagente revisor, script no scratchpad, fora do repositório].
+- Exemplo: (n, m, t, q) = (1; 0,3695; 0,03344; 0,000247), com raízes −8,465, −123,5 e −1,692 ± 1,005i [idem].
+- Esses polinômios não vêm de grafo. Se GS for mal lido, o teorema cai inteiro.
 
 **Bônus: o Corolário 2 do §6k sem Razborov.** Seja ω(G) = 3 com m² ≥ 4nt.
 - Em x1 = −m/(2t), P(x1) = 1 + x1(n + mx1 + tx1²) ≥ 1 > 0. Como P(−∞) < 0 (grau 3, t > 0), há uma raiz real em
@@ -942,7 +956,7 @@ O Teorema 1 do §6k (o critério exato) continua usando Razborov. Só o Corolár
 
 **Conferência nos dados** (fonte: o comando acima; todas as tuplas (n, m, t, q) de grafos com ω = 4 até n = 10):
 
-| n | grafos ω = 4 | raiz de menor módulo não real-negativa | λ < n/4 | grafos C4 | C4 com λ ≤ 2t/m | C4 com raiz não real |
+| n | grafos ω = 4 | menor raiz não é real negativa (não testa unicidade) | λ < n/4 | grafos C4 | C4 com λ ≤ 2t/m | C4 com raiz não real |
 |---|---|---|---|---|---|---|
 | 8 | 4985 | 0 | 0 | 106 | 0 | 0 |
 | 9 | 142276 | 0 | 0 | 8733 | 0 | 0 |
@@ -959,7 +973,7 @@ exato: 1 grafo em n = 8 e 2 em n = 10.
 c_j² ≥ 4c_{j−1}c_{j+1} para 2 ≤ j ≤ k − 1 ⇒ só raízes reais. Seria o Kurtz sem a condição j = 1, que GS substituiria.
 O passo que falta é o análogo do Lema A, com k − 2 trocas de sinal.
 
-Estado: **rascunho**, sem parecer do revisor-critico. A prova depende de GS, lido por resumo.
+Estado: **rascunho**, sem parecer do revisor-critico. A prova é **condicional a GS**, lido só por resumo (OP-973).
 
 ## 7. O que está aberto (lista para a próxima rodada)
 
@@ -974,7 +988,7 @@ Estado: **rascunho**, sem parecer do revisor-critico. A prova depende de GS, lid
    provada aqui e JÁ CONHECIDA (Zhang 2012; Beaton–Brown–Cameron 2019; Ng 2022, que resolvem caminhos e ciclos por
    inteiro). Aberto: o resto das duas portas e os fatores maiores. Lemas do §6f e do §6g: casos do princípio de
    comates de Zhang 2012.
-4. **Desigualdade (n, m, t) para raízes reais em ω = 3** (§6d). RESPONDIDA no §6k, com Razborov como caixa-preta: exata 27t ≤ 9mn − 2n³ + 2(n² − 3m)^{3/2}; suficiente m² ≥ 4nt. Aberto: uma prova sem Razborov. ω = 4 no §6l: regra geral (Proposição G) provada; Conjectura C4 (m² ≥ 4nt e t² ≥ 4mq ⇒ raízes reais) aberta, zero exceções até n = 10. §6m: C4 provada para 4m ≤ n² (elementar) e vazia acima de 8n²/27; aberta na janela, reduzida à desigualdade (★) q ≤ x·n·(t − T₋) sob C4. §6n: C4 PROVADA inteira (Lema A + Goldwurm–Santini, lido por resumo), e o Corolário 2 do §6k sem Razborov; a (★) fica como pergunta própria, aberta. Aberto: o análogo para todo ω.
+4. **Desigualdade (n, m, t) para raízes reais em ω = 3** (§6d). RESPONDIDA no §6k, com Razborov como caixa-preta: exata 27t ≤ 9mn − 2n³ + 2(n² − 3m)^{3/2}; suficiente m² ≥ 4nt. Aberto: uma prova do critério exato sem Razborov (o Corolário 2 já tem uma, no §6n, condicional a GS). ω = 4 no §6l: regra geral (Proposição G) provada; Conjectura C4 (m² ≥ 4nt e t² ≥ 4mq ⇒ raízes reais) aberta, zero exceções até n = 10. §6m: C4 provada para 4m ≤ n² (elementar) e vazia acima de 8n²/27; aberta na janela, reduzida à desigualdade (★) q ≤ x·n·(t − T₋) sob C4. §6n: C4 PROVADA inteira, CONDICIONAL a Goldwurm–Santini (lido por resumo; OP-973), e o Corolário 2 do §6k sem Razborov; a (★) fica como pergunta própria, aberta. Aberto: o análogo para todo ω.
 5. **I9 também quebra?** (§5) A pergunta aberta é onde cada degrau da escada I8 → I9 → … perde informação.
 6. **Precedência de I8/I9** (`OP-971`).
 

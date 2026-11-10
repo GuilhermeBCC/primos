@@ -8,7 +8,7 @@
 // Pedido do Guilherme (2026-11-09, "provar a (★)"; consolidado §6n; OP-972).
 // Confere a prova curta da C4 (§6n). Para cada tupla (n, m, t, q) de grafo com ω = 4 até NMAX (raízes por
 // Durand–Kerner em complexos):
-//   GS  a raiz de menor módulo de P é real e negativa (controle de Goldwurm–Santini nos dados); se a tolerância
+//   GS  a raiz de menor módulo de P é real e negativa (não testa unicidade; só controle parcial de GS); se a tolerância
 //       numérica falha (raiz múltipla), aceita quando Sturm exato diz que P só tem raízes reais (contado à parte);
 //   L   λ = 1/(menor módulo) ≥ n/4 (desigualdade usada; segue de Σ z_i = n);
 //   C   sob C4: λ > 2t/m (o passo da prova); e as 4 raízes reais.

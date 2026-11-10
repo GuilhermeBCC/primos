@@ -1136,8 +1136,9 @@ caso é o "moinho": todos os blocos dividem um só vértice. O grafo resultante 
   pequenos (até 3 cópias de K_2..K_6) em cada modo: moinho, árvore aleatória e anel (Proposição V″). Contando as
   cliques uma a uma, houve 0 divergências da fórmula em c_0..c_7, nos três modos.
   - *Correção (2026-11-09).* Na edição registrada na entrada 41 do histórico, um comentário mal posto desligou a comparação dos
-    c_j com j ≥ 2 no script, e só c_0 e c_1 eram conferidos. A primeira rodada (entrada 40) era anterior ao defeito e
-    conferia tudo. O script foi reescrito; a rodada atual confere c_0..c_7 e tem guarda contra lista incompleta.
+    c_j com j ≥ 2 no script, e só c_0 e c_1 eram conferidos. Medido com
+    `git show <commit>:experimentos/omega-geral-uniao-cliques.js`: no autocommit 168d3724 (rodada da entrada 40) o laço
+    `for (let j = 2; j <= 7 …)` está ativo; no 3afd4966 ele está depois de `//`, na mesma linha. O script foi reescrito; a rodada atual confere c_0..c_7 e tem guarda contra lista incompleta.
 - **Construção** (`... 3 12 0 construcao moinho`). De k = 3 a 12, Ck vale e Sturm dá k raízes reais distintas.
 - **Exemplos menores por busca** (`... 6 8 8 moinho`, grade de 8 passos; é o menor que a grade achou, **não um mínimo
   provado**):
@@ -1157,12 +1158,15 @@ s − 2 vértices só dele. O grafo é 2-conexo, tem ω = k, e cumpre Ck sempre 
 
 *Prova.*
 - **2-conexo.** Tire um vértice.
-  - Se for de colagem, o anel vira uma fileira de blocos, que é conexa.
+  - Se for de colagem, o anel vira uma fileira de blocos, que é conexa. Cada um dos dois blocos que perdem esse
+    vértice continua preso ao resto pelo seu outro vértice de colagem (num K_2, sobra só ele).
   - Se for de um bloco só, esse bloco continua conexo e ligado aos vizinhos pelos seus dois vértices de colagem.
 - **Cliques.** Uma clique de tamanho ≥ 2 mora em exatamente um bloco:
   - um vértice que é só do bloco b tem vizinhos só em b;
   - entre vértices de colagem, v_a e v_b só são vizinhos se dividem um bloco, ou seja, se são consecutivos;
   - com B ≥ 4, os vértices de colagem formam um ciclo C_B sem triângulos, e cada aresta dele está num bloco só.
+  - B ≥ 4 é necessário: com B = 3, v_0v_1v_2 é um K_3 fora dos blocos e c_3 sobe 1. O revisor subagente confirmou isso
+    por mutação do script (26 divergências em 400 só no anel).
 
   Então c_j = Σ N_s·C(s, j) para j ≥ 2, como antes.
 - **Vértices.** c_1 = Σ N_s·s − B = Σ N_s(s − 1), um a menos que no moinho. A condição j = 2 só melhora; as outras não
@@ -1170,7 +1174,8 @@ s − 2 vértices só dele. O grafo é 2-conexo, tem ω = k, e cumpre Ck sempre 
 
 **Conferência.**
 - **Força bruta, modo anel** (`... 3 2 0 forca`): 400 grafos, 0 divergências, e os 400 deram 2-conexos, por teste
-  direto (tirar cada vértice e checar conexidade).
+  direto (tirar cada vértice e checar conexidade). No moinho e na árvore, o mesmo teste dá 4 e 3 (só os de bloco único),
+  então ele discrimina. Uma mutação (+1 num c_j) fez a conferência acusar 400 divergências por modo (revisor subagente).
 - **Construção** (`... 3 12 0 construcao anel`): de k = 3 a 12, Ck vale e Sturm dá k raízes reais distintas.
 - **Exemplos por busca** (grade de 20 passos; não são mínimos provados):
   - k = 5 (`... 5 5 20 anel`): n = 1260, com N_2..N_5 = 140, 462, 64, 1, e c = 1, 1260, 1920, 728, 69, 1;

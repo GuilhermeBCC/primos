@@ -47,7 +47,7 @@ function gulosaCores(P, g) { const ordem = [], cor = []; let U = P, c = 0;
 //  N, o misto não escolhe pela largura: alterna os dois lados com orçamento de custo que dobra. Andador (W[DOM], sem
 //  COTA) com orçamento b; se estoura, MCQ puro (sem troca dentro) com orçamento b; se estoura, b ← 2b. b começa em
 //  max(256, |P|²). O trabalho dos ensaios perdidos fica no custo. Cada lado que falha gastou ≤ b + (um passo), então
-//  o nó custa no máximo ≈ 4·min(custo do andador, custo do MCQ puro) [conta: soma geométrica, os dois lados por
+//  o nó custa no máximo ≈ 8·min(custo do andador, custo do MCQ puro) [conta: o lado vencedor termina com b_final < 2·min; cada lado gastou ≤ b_final + b_final/2 + … ≤ 2·b_final; dois lados → ≤ 4·b_final < 8·min; por
 //  rodada]; o "custo do MCQ puro" aqui já usa o recorde melhorado pelos ensaios anteriores, que só pode ajudar.
 const ORC_M = new Error('ORC_M');
 function misto(g, tau) { const A = compl(g); let best = 0, limM = Infinity;

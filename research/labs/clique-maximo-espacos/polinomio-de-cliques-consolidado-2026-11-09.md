@@ -920,8 +920,8 @@ P(y) ≤ 0 é 5,2·10⁻⁴ em n = 10, no grafo (n, m, t, q) = (10, 28, 15, 2) (
 - C4 está provada no caso 4m ≤ n². Isso é elementar. Cobre 899429 de 905942 grafos em n = 10, mas só 78 de 106 em
   n = 8. A janela é cerca de 15% da faixa possível de a.
 - C4 é vazia acima de 8n²/27 (Goodman e Razborov).
-- Ficava **aberto um lema só**: na janela n²/4 < m ≤ 8n²/27, C4 ⇒ (★). **Ele é falso** (abaixo). A primeira rota não
-  fecharia a janela; a C4 foi provada pela outra rota (§6n).
+- Ficava **aberto um lema só**: na janela n²/4 < m ≤ 8n²/27, C4 ⇒ (★). **Ele é falso** (abaixo). O ponto de teste y_R não
+  fecha a janela. A Redução continua válida; a C4 foi provada pela outra rota (§6n).
 - Tudo é rascunho, sem parecer do revisor-critico.
 
 **A (★) é falsa sob C4** (2026-11-09, pedido do Guilherme "atacar a (★)"). Fonte:
@@ -930,18 +930,27 @@ P(y) ≤ 0 é 5,2·10⁻⁴ em n = 10, no grafo (n, m, t, q) = (10, 28, 15, 2) (
   - C4 vale: m² = 266256 ≥ 4nt = 261744, e t² = 2427364 ≥ 4mq = 2235312.
   - Está na janela: n²/4 = 441 < 516 ≤ 8n²/27 ≈ 522,7.
   - A (★) falha: x·n = (42 + √216)/3 ≈ 18,90 e T₋ ≈ 1500,85, então x·n·(t − T₋) ≈ 1080,1 < q = 1083.
-  - As contas à mão acima batem com o script; o script decide o sinal sem arredondar (81E = α + β√D, por quadrados).
+  - Os decimais acima são conta em double: `node -e` com D = n² − 3m, xn = (n + √D)/3 e
+    T₋ = (9mn − 2n³ − 2D√D)/27 dá xn = 18,8990, T₋ = 1500,849 e xn(t − T₋) = 1080,10. O script do repositório imprime
+    só o **sinal**, decidido sem arredondar (81E = α + β√D, por quadrados). O revisor subagente refez o sinal com outra
+    técnica (racionais escalados e √ por bisseção em BigInt) e obteve E ≈ −2,904.
 - **Quantos.** Entre os 4-partidos completos com n ≤ 150, 24785 cumprem C4 na janela, e 680 violam a (★). O menor n
   com violação é 42. Isso explica o zero em n ≤ 10: os contraexemplos começam bem acima.
 - **Por que falha** (prova curta). Num grafo com ω = 4 e C4, P só tem raízes reais (§6n): P = Π(1 + z_i x).
   - Pelo Lema A, dois z_i são menores que 2t/m, e 2t/m ≤ m/(2n) = (a/2)·n, por C4. Como a/2 ≤ 4/27 < 4/9 ≤ x na janela,
     esses dois ficam abaixo de x·n.
   - Então P(y_R) = Π(1 − z_i/(x·n)) tem o sinal de (1 − z_A/(xn))(1 − z_B/(xn)), onde z_A ≥ z_B são os dois maiores.
+  - Há pelo menos dois z abaixo de x·n. Então P(y_R) ≤ 0 ⟺ exatamente um z fica acima de x·n (ou algum é igual).
+    Isso é o mesmo que o maior ser ≥ x·n e o segundo maior ser ≤ x·n.
   - Logo **(★) ⟺ z_B ≤ x·n ≤ z_A**: a (★) pede que x·n fique entre os dois maiores z.
   - No K_{19,19,3,1}, os z são as partes: 19, 19, 3, 1. Os dois maiores são iguais e ambos passam de x·n ≈ 18,90.
     P tem raiz dupla em −1/19, e y_R = −1/(xn) cai do lado de fora dela, onde P > 0.
 - **O que isto muda.** A frase "cada K4 custa triângulos acima de Razborov" é falsa na forma da (★). A C4 continua
-  provada pelo §6n, que não usa a (★). A primeira rota (§6m) não teria como fechar a janela.
+  provada pelo §6n, que não usa a (★).
+- **O que cai e o que fica da primeira rota.** Cai o ponto de teste y_R: P(y_R) ≤ 0 ⟺ (★), e a (★) é falsa. A Redução
+  do §6m fica de pé, porque ela só pede **algum** y ∈ (x1, 0) com P(y) ≤ 0. Esse y existe: y = −1/z_A, com z_A o maior
+  z, já que z_A > 2t/m. No contraexemplo, y = −1/19 dá P = 0 e −1/19 > x1. Mas dar esse y exige saber que as raízes
+  são reais, ou seja, o Fato GS. Isso é o §6n (achado do revisor subagente).
 
 ### 6n. A Conjectura C4 provada pela raiz de menor módulo (sem a (★))
 

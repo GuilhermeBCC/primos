@@ -31,9 +31,12 @@ const COTA_DENTRO = process.env.COTA_DENTRO === '0' ? 0 : 1; // COTA_DENTRO=0: a
 const W_SO = { dom: 1, cota: 1, comp: 1, ord: 'mf' }; // coluna "W" (andador sozinho, §5r) quando COM_W=1
 let MX;
 // largura gulosa de A[P] ≤ τ? (menor grau no grafo preenchido; abandona no primeiro passo com grau > τ)
-function largAte(A, P, tau) { const h = new Map(); for (const v of bits(P)) h.set(v, A[v] & P);
+// lim (opcional, item 8): orçamento do próprio teste; passou dele, devolve false (não troca — escolha conservadora,
+//  a resposta continua certa porque o nó só segue ramificando)
+function largAte(A, P, tau, lim = Infinity) { const c0 = MX.custo; try { return largAte0(A, P, tau, c0 + lim); } finally { MX.custoLarg = (MX.custoLarg || 0) + MX.custo - c0; } }
+function largAte0(A, P, tau, ate) { const h = new Map(); for (const v of bits(P)) h.set(v, A[v] & P);
   let vivo = P;
-  while (vivo) { let v = -1, bd = Infinity;
+  while (vivo) { if (MX.custo > ate) { MX.largAbort = (MX.largAbort || 0) + 1; return false; } let v = -1, bd = Infinity;
     for (const w of bits(vivo)) { MX.custo++; const d = pc(h.get(w) & vivo); if (d < bd) { bd = d; v = w; if (d === 0) break; } }
     if (bd > tau) return false;
     const S = bits(h.get(v) & vivo); MX.custo += S.length * S.length;
@@ -53,6 +56,8 @@ function gulosaCores(P, g) { const ordem = [], cor = []; let U = P, c = 0;
 //  FRAC_A (o andador recebe b·FRAC_A; padrão 1), PMIN (só corre se |P| ≥ PMIN; padrão 2), ORD_A=mg (ordem de eliminação
 //  do andador na corrida; padrão mf), e CONTA_MF=1 em andador-clique-maximo.js (a ordem de eliminação entra no custo).
 const ORDEM = process.env.ORDEM === 'MA' ? 'MA' : 'AM', FRAC_A = Number(process.env.FRAC_A || 1), PMIN = Number(process.env.PMIN || 2), ORD_A = process.env.ORD_A === 'mg' ? 'mg' : 'mf';
+//  KAPPA (padrão 0 = sem limite): o teste de largura de cada nó gasta no máximo KAPPA × o custo da pintura do nó.
+const KAPPA = Number(process.env.KAPPA || 0);
 const ORC_M = new Error('ORC_M');
 function misto(g, tau) { const A = compl(g); let best = 0, limM = Infinity;
   const corre = typeof tau === 'string' && tau[0] === 'c', tmax = corre ? Number(tau.slice(1)) : 0;
@@ -73,18 +78,22 @@ function misto(g, tau) { const A = compl(g); let best = 0, limM = Infinity;
   const expande = (tam, P) => { MX.nos++; confere();
     if (!P) { if (tam > best) best = tam; return; }
     const m = pc(P);
-    if (corre) { if (m >= Math.max(2, PMIN) && largAte(A, P, tmax)) { corrida(tam, P); return; } }
+    let cores = null;
+    if (corre) { if (m >= Math.max(2, PMIN)) {
+      if (KAPPA > 0) { const c1 = MX.custo; cores = gulosaCores(P, g); // pinta antes; o teste de largura gasta no máximo κ × o custo da pintura
+        if (largAte(A, P, tmax, KAPPA * (MX.custo - c1))) { corrida(tam, P); return; } }
+      else if (largAte(A, P, tmax)) { corrida(tam, P); return; } } }
     else { const t = tau === 'log' ? Math.floor(Math.log2(m)) : tau; // 'log': τ(P) = ⌊log2 |P|⌋ (andador ≈ |P|·2^τ ≤ |P|²)
     if (m >= t + 2 && largAte(A, P, t)) { MX.trocas++;
       const r = andar(induz(A, P), { dom: 1, cota: COTA_DENTRO, comp: 0, ord: 'mf', piso: best - tam });
       if (tam + r > best) best = tam + r; return; } }
-    const [ordem, cor] = gulosaCores(P, g);
+    const [ordem, cor] = cores || gulosaCores(P, g);
     for (let i = ordem.length - 1; i >= 0; i--) { if (tam + cor[i] <= best) return; const v = ordem[i]; MX.custo += pc(P); expande(tam + 1, P & g[v]); P &= ~BIT[v]; MX.custo++; } };
   expande(0, cheio(g.length)); return best; }
 function rodaMisto(g, tau) { MX = { nos: 0, custo: 0, trocas: 0, venceA: 0, venceM: 0, rodadas: 0 }; W.setLimCusto(Infinity); W.setST(W.novoST()); W.setPrazo(Date.now() + TEMPO); const t0 = Date.now(); let w = null;
   try { w = misto(g, tau); } catch (e) { if (e.message !== 'LIMITE' && !(e instanceof RangeError)) throw e; }
-  const st = W.getST(); return { w, nos: MX.nos, trocas: MX.trocas, venceA: MX.venceA, venceM: MX.venceM, rodadas: MX.rodadas, gerados: st.gerados, custo: MX.custo + st.custo, ms: Date.now() - t0, est: w === null }; }
-const cel = r => r.est ? `estourou (${r.ms} ms)` : `${r.nos}/${r.trocas}/${r.gerados}, ${r.custo}, ${r.ms}${r.venceA || r.venceM ? ` [A${r.venceA} M${r.venceM} r${r.rodadas}]` : ''}`;
+  const st = W.getST(); return { w, nos: MX.nos, trocas: MX.trocas, venceA: MX.venceA, venceM: MX.venceM, rodadas: MX.rodadas, custoLarg: MX.custoLarg || 0, gerados: st.gerados, custo: MX.custo + st.custo, ms: Date.now() - t0, est: w === null }; }
+const cel = r => r.est ? `estourou (${r.ms} ms)` : `${r.nos}/${r.trocas}/${r.gerados}, ${r.custo}, ${r.ms}${r.venceA || r.venceM ? ` [A${r.venceA} M${r.venceM} r${r.rodadas} larg${r.custoLarg}]` : ''}`;
 const modo = process.argv[2];
 if (modo === 'conferir') {
   const taus = [0, 1, 2, 3, 4, 6, 100, 'log', 'c2', 'c8', 'c100']; let tot = 0, nG = 0, trocou = 0, rod = 0, vA = 0, vM = 0;

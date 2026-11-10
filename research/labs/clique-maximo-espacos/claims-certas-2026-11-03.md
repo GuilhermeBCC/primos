@@ -1638,11 +1638,43 @@ ela terminou.]
 - [juizo] Com isso a escada não tem mais o ponto fraco da M112: o guloso pode errar e ela ainda prova. O custo
   passa a depender de U − ω (quantos passos) e do descascar em m = ω.
 
+## 46. Corrida final com a escada que desce (acréscimo de 2026-11-10)
+
+Pedido do Guilherme: pôr a escada que desce (§45) na corrida final e rodar tudo. Script: `experimentos/corrida-final.js`
+com `ESCADA=desce GULOSO=busca LIMITE=3600000` (argumentos `todos`, a lista `J:…` da §39 e a lista `P:…` da §44). No
+worker da escada, quando o teto do topo passa de k, o nível 1 + núcleo dá lugar à descida de m = teto até k+1.
+
+**Os 38 grafos terminam.** Mudanças de vencedor ou de custo grande (antes = §42 para os 29 grafos antigos, §44 para os P):
+
+| grafo | n | vencedor agora | ω | ms agora | ms antes | agora ÷ antes |
+|---|---|---|---|---|---|---|
+| **P:8:40:0.7:12** | 320 | **escada** (guloso 90, 4 passos) | 101 | **112018** | 1886580, busca comum | 16,84× melhor |
+| **P:6:40:0.7:11** | 240 | **escada** (guloso 62, 3 passos) | 69 | **169180** | 425645, busca comum | 2,52× melhor |
+| J:8:30:0.7 | 240 | escada (13 passos) | 72 | 125245 | 9854 | 12,71× pior |
+| J:6:40:0.7 | 240 | escada (21 passos) | 60 | 440829 | 27750 | 15,89× pior |
+| J:4:40:0.7 | 160 | escada (14 passos) | 40 | 48745 | 5358 | 9,10× pior |
+| junção 12 Grötzsch | 132 | escada (2 passos) | 24 | 941715 | 497504 | 1,89× pior |
+| junção 13 Grötzsch | 143 | escada (2 passos) | 26 | 293705 | 140662 | 2,09× pior |
+| junção 10 Grötzsch | 110 | escada (2 passos) | 20 | 27415 | 31140 | 0,88 |
+
+[relato: tabela das saídas `FINAL |`, chat de 2026-11-10; razões por `node -e` no mesmo chat. Nos outros 30 grafos o
+vencedor e o ω são os de antes; os que provam no nível 0 não passam pela descida.]
+
+- **M118.** Com a descida, a escada passa a vencer os dois grafos de clique camuflado mais caros: P:8:40:0.7:12 em
+  112018 ms (16,84× melhor que a busca comum da §44) e P:6:40:0.7:11 em 169180 ms (2,52×). O pior grafo dos 38 é
+  agora a junção 12 de Grötzsch, 941715 ms.
+- **M119.** Quando o guloso já acerta, descer custa caro: a descida dá teto − k passos, um descascar por passo, onde
+  antes bastava um descascar com m = k+1. J:6:40:0.7 vai de 27750 para 440829 ms (21 passos). [hipotese] Nas
+  junções de Grötzsch (2 passos) a diferença de 1,89× e 2,09× é a mesma soma de um descascar a mais, e parte é carga
+  da máquina (M111).
+- [juizo] As duas escadas se completam: a velha é barata quando o guloso acerta; a que desce não depende dele. Um
+  híbrido testa m = k+1 primeiro (se 0 vivos, ω = k, como antes) e só desce do teto quando sobra alguém.
+
 ## Próximo passo
 
 - Nos sorteados densos, o custo está no descascar de nível 2 (milhares de escadas). Medir se um teto mais barato
   por aresta (degrau só até r pequeno) basta ali, já que a busca comum gasta só 6486 a 49219 nós.
-- Pôr a escada que desce (§45) no worker de `corrida-final.js` e rodar a corrida nos 29 grafos e nas junções P.
+- Híbrido (M119): testar m = k+1 primeiro; com 0 vivos, ω = k; senão, descer do teto até k+2. Rodar nos 38 grafos.
 - Baratear o passo m = ω (M117): no primeiro passo com vivos, rodar `temClique` antes de terminar o descascar.
 - Subir P:t:40:0.7:12 para t = 9 e 10, e ver se a busca comum passa de 1 h (M114).
 - Quando o guloso erra por 1 (M101), subir o alvo: rodar o descascar com alvo k+1 antes do núcleo.

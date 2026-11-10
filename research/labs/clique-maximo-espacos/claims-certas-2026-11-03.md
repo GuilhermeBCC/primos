@@ -1449,12 +1449,33 @@ as outras vêm das saídas `FINAL |` do script na mesma data. J:8:30:0.7 também
   descascar deixou 159 vivos e o núcleo gastou 18168138 nós; o custo é 126,5× o de J:4:40:0.7
   (`node -e`, chat de 2026-11-09). O alvo da §33 depende de o guloso acertar.
 
+## 40. Onde a escada trava nas 8 cópias (acréscimo de 2026-11-10)
+
+Pedido do Guilherme: medir onde a escada trava em J:8:30:0.7 (M100). Script:
+`experimentos/perfil-escada-junta.js` (`LIMITE=ms node experimentos/perfil-escada-junta.js t m p`). Ele roda o
+caminho do worker "esc" de `corrida-final.js` numa só thread e mede cada fase. Também imprime ω de uma peça; como
+a junção sem arestas tiradas tem ω = t·ω(peça), e tirar arestas só baixa ω, esse produto é um teto.
+
+| fase | 7 cópias (n = 210) | 8 cópias (n = 240) |
+|---|---|---|
+| ω(peça), t·ω(peça) | 9, 63 | 9, 72 |
+| guloso k | 63, 470 ms | **69**, 795 ms |
+| teto do topo (alvo k) | 71, 68 ms | 85, 82 ms |
+| descascar nível 1 (m = k+1) | 0 vivos, 7734 ms | **0 mortos em 240 testes, 240 vivos**, 40501 ms |
+| núcleo | não precisa | busca comum no grafo inteiro; interrompida a pedido do Guilherme |
+
+- **M102.** Nas 8 cópias o guloso acha 69, abaixo do teto 72. Com m = 70, nenhum vértice morre: o descascar não
+  corta nada, e o núcleo vira a busca comum no grafo inteiro, que já passou de 1 h na §39. Então a escada não
+  trava no teto; trava porque o alvo (o guloso) está baixo e o núcleo herda o pior caso da busca comum.
+- **M103.** É a mesma fraqueza da M101, mais forte: lá o guloso errou por 1 e sobraram 159 de 200; aqui o ω certo
+  está entre 69 e 72 e sobram todos os 240. [hipotese] Se ω = 72, nenhum descascar com m ≤ 72 mata vértice que está
+  num K_72, e o caminho para provar passa por achar o clique maior, não por um teto melhor.
+
 ## Próximo passo
 
 - Nos sorteados densos, o custo está no descascar de nível 2 (milhares de escadas). Medir se um teto mais barato
   por aresta (degrau só até r pequeno) basta ali, já que a busca comum gasta só 6486 a 49219 nós.
-- Entender onde a escada trava em J:8:30:0.7 (M100): o teto, o guloso ou o núcleo? Rodar a escada sozinha com o
-  perfil por degrau da §32.
+- Guloso melhor nas junções (M102): clique guloso por pedaço, ou busca local, antes do teto. Medir em J:8:30:0.7.
 - Quando o guloso erra por 1 (M101), subir o alvo: rodar o descascar com alvo k+1 antes do núcleo.
 - Baratear o teste "fecha K_{r+1}?" na montagem das peças (M86).
 - Entender por que a escada leva 446214 ms em t=12 e 1315 ms em t=14: qual teto fecha e qual não.

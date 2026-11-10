@@ -129,3 +129,72 @@ o limite é largura 20, e acima disso conta como 21 e não calcula):
 - [relato, conhecido, NÃO LIDO] Contar conjuntos independentes por largura de árvore é técnica clássica, e achar
   a largura exata é NP-difícil. Não reivindicar. O que é do lab é a pergunta: em quais grafos as ausentes são
   finas. A resposta medida é: famílias estruturadas, sim; aleatórios, não.
+
+## 3. A cadeia inteira para ω: partir, descascar, largura, ramificar (2026-11-10)
+
+Pedido do Guilherme: encadear "remover grafos não conectados → remover ciclos e árvores → achar o clique máximo",
+e não aceitar NP-difícil como teto. Fica registrado [juizo] que a dificuldade de ω é teorema (Karp, 1972; [relato,
+NÃO LIDO]). O que está aberto é P = NP. Então a régua desta seção é o **pior caso**: um passo só conta se encolhe
+o crescimento em grafos sem estrutura, não só em famílias.
+
+**A cadeia** (`experimentos/cadeia-omega.js`). ω(G) é o maior conjunto independente de peso máximo nas ausentes H,
+com pesos começando em 1. Em cada conjunto vivo S:
+1. G[S] partido → máximo das partes.
+2. H[S] partido → soma das partes (P12 de `claims-certas-2026-11-03.md`).
+3. Descascar H: vértice isolado soma o peso; folha v com vizinho u: se w_v ≥ w_u, pega v e tira u; senão
+   w_u −= w_v e soma w_v. É a regra exata para conjunto independente de peso máximo.
+4. Largura da ordem de menor grau ≤ K → eliminação máx-soma (a versão "maior" do §2).
+5. Senão, ramifica no vértice de maior grau em H, máx(ω(S − v), w_v + ω(S − N_H[v])), e volta ao passo 1.
+
+Não há cota de poda. Ela mede a estrutura (folhas = ramos), não um resolvedor afinado.
+
+**Conferência:** `node experimentos/cadeia-omega.js conferir`: `grafos 1500 (n = 1 a 30, K = 0, 3, 8) | cadeia =
+Bron-Kerbosch em 1500 de 1500`, sem linha de erro para K = 0 e 3.
+
+**Aleatórios** (`node experimentos/cadeia-omega.js medir "20:0.5:10;30:0.5:10;40:0.5:10;50:0.5:5;60:0.5:5;30:0.9:10;40:0.9:10;50:0.9:10;60:0.9:5;70:0.9:5;80:0.9:3" 8`):
+
+| n | p | log2(folhas) médio | folhas médias | chamadas BK médias | ms cadeia | ms BK |
+|---|---|--:|--:|--:|--:|--:|
+| 20 | 0,5 | 2,47 | 6,0 | 80,5 | 1 | 0 |
+| 30 | 0,5 | 3,86 | 14,6 | 206,2 | 3 | 0 |
+| 40 | 0,5 | 4,54 | 23,3 | 528,4 | 7 | 0 |
+| 50 | 0,5 | 6,15 | 72,4 | 1060,0 | 20 | 1 |
+| 60 | 0,5 | 7,36 | 164,8 | 2027,2 | 41 | 1 |
+| 40 | 0,9 | 0,59 | 1,9 | 5030,0 | 1 | 5 |
+| 50 | 0,9 | 2,69 | 7,8 | 25969,2 | 3 | 28 |
+| 60 | 0,9 | 3,83 | 15,2 | 182159,6 | 6 | 221 |
+| 70 | 0,9 | 6,64 | 112,6 | 518660,8 | 57 | 1579 |
+| 80 | 0,9 | 8,61 | 403,7 | 3273847,3 | 228 | 10737 |
+
+- Em p = 0,9 a cadeia abre muito menos ramos que o Bron-Kerbosch: em n = 80, 403,7 contra 3273847,3 chamadas, e
+  228 ms contra 10737 ms.
+- **Mas ela continua exponencial.** log2(folhas) sobe sem parar. Em p = 0,9, de n = 60 a 80, sobe 4,78 em 20
+  vértices; o Bron-Kerbosch, de 17,47 para 21,64 em log2, sobe 4,17 (`node -e` sobre os valores da tabela: `cadeia 60->80: 4.78 | BK log2: 17.47 21.64 sobe 4.17`). O expoente é parecido; o
+  ganho é de constante.
+- Em p = 0,5, o Bron-Kerbosch é mais rápido em ms, porque tem poda e a cadeia não.
+
+**Famílias que o repo marcava como abertas** (`node experimentos/cadeia-omega.js familias 8` e `... grotzsch`):
+
+| grafo | n | ω | folhas (K = 8) | ms | antes |
+|---|--:|--:|--:|--:|---|
+| junção de 5 C5 menos 10 cruzadas (M14) | 25 | 10 | 1 | 1 | teto theta não provou |
+| junção de 12 C5 menos 24 cruzadas | 60 | 24 | 1 | 1 | BK: 14374279 chamadas, 11878 ms |
+| junção de 20 C5 menos 100 cruzadas | 100 | 40 | 88 | 96 | não rodado |
+| junção pura de 7 Grötzsch (M44) | 77 | 14 | 7 | 4 | pedia nível ≥ 3 |
+| junção de 9 Grötzsch sem 20 (M47) | 99 | 18 | 1 | 5 | nível 2: 2,45 h sem fechar |
+| junção de 10 Grötzsch sem 20 (M47) | 110 | 20 | 1 | 5 | nível 2: 1,20 h sem fechar |
+
+As construções de Grötzsch são as de `experimentos/nivel-tres.js` (mesmas funções e sementes). Com K = 0 (sem
+eliminação, só partir, descascar e ramificar), o ω sai igual: 18 com 11442 folhas e 20 com 18539 folhas.
+
+**Ressalva, que reduz o achado.** Tirar arestas nunca aumenta ω. Então a junção perturbada tem ω ≤ 2t (o ω da pura,
+P12). O guloso do M47 já achava 2t. Logo ω = 18 e ω = 20 já se deduziam dessas duas observações, sem busca. O que
+esta seção mostra de novo é que **o método** fecha essas famílias sozinho, em milissegundos, sem conhecer a regra.
+O descascar não fechava.
+
+**Leitura** [juizo].
+- A cadeia resolve tudo que é "estruturado": junções, junções perturbadas, ausentes finas.
+- O núcleo duro é o grafo sem estrutura (G(n, p)), e lá o crescimento continua exponencial, com expoente
+  parecido com o do Bron-Kerbosch. Nenhum dos passos 1–4 mexe nesse expoente.
+- Para atacar o expoente, o próximo passo tem de ser uma regra nova que encolha G(n, p). Partir, descascar e largura
+  não encolhem G(n, p), porque G(n, p) não tem parte, folha nem largura pequena.

@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-11-10 | arquiteto | pedido do Guilherme: migrar para pasta à parte | criacao | nasce da migração do §5o e §5p de aresta-pascal-vizinhanca-2026-11-08.md, que conflitavam com o §5q (andador de fronteira, outra sessão) | a06bd22aa8f7 |
+| 2 | 2026-11-10 | arquiteto | pedido do Guilherme: encadear os passos e não aceitar NP-difícil como teto | extensao | §3: cadeia partir/descascar/largura/ramificar para ω, conferida em 1500 grafos; fecha M14, M44 e M47 em milissegundos (com a ressalva de que ω ali já se deduzia); em G(n,p) segue exponencial com expoente parecido ao do Bron-Kerbosch | 4b9e5b40337a |

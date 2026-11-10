@@ -1507,11 +1507,39 @@ antes. As rodadas são numa só thread, sem a corrida.]
 - [juizo] Isso desfaz o único exemplo de "lento para os dois" (M99). A família da teoria L4 continua sem exemplo
   medido neste lab: para quebrar a escada nova, o grafo precisa enganar também a busca local.
 
+## 42. Corrida final com o guloso novo (acréscimo de 2026-11-10)
+
+Pedido do Guilherme: pôr `cliqueBusca` (§41) no worker da escada e rodar a corrida final de novo. Script:
+`experimentos/corrida-final.js` com `GULOSO=busca` e `LIMITE=3600000` (`node experimentos/corrida-final.js todos` e a
+lista `J:…` das 12 junções da §39). Sem `GULOSO=busca`, o script roda como antes.
+
+| grafo | vencedor | ω | ms agora | ms antes (fonte) | agora ÷ antes |
+|---|---|---|---|---|---|
+| **J:8:30:0.7** | escada | 72 | **9854** | > 3600006 (§39) | < 0,01 (365,33× melhor) |
+| **J:4:50:0.7** | escada | 44 | **1211** | 492959 (§39) | < 0,01 (407,07× melhor) |
+| junção 10 Grötzsch | escada | 20 | 31140 | 13267 (§38) | 2,35 |
+| junção 12 Grötzsch | escada | 24 | 497504 | 322692 (§38) | 1,54 |
+| junção 13 Grötzsch | escada | 26 | 140662 | 118172 (§38) | 1,19 |
+| junção 14 Grötzsch | escada | 28 | 310 | 165 (§38) | 1,88 |
+| junção 16 Grötzsch | escada | 32 | 233096 | 237935 (§38) | 0,98 |
+| G(100,0.85) | busca comum | 24 | 180 | 155 (§38) | 1,16 |
+
+[relato: razões por `node -e`, chat de 2026-11-10. As outras linhas estão na saída `FINAL |` da mesma data: os 17
+grafos da §38 dão o mesmo vencedor e o mesmo ω; as junções J dão o vencedor da §39, menos J:8:30:0.7 (antes
+ninguém) e J:4:50:0.7 (mesmo vencedor, outra fase). J:4:40:0.5 continua com a busca comum, 6236 ms.]
+
+- **M107.** Os 29 grafos terminam (17 da §38 e 12 junções J). O pior é a junção 12 de Grötzsch, 497504 ms. Nenhum
+  grafo medido fica lento para os dois.
+- **M108.** O guloso novo acha o mesmo k que o velho em todo grafo da §38 (a coluna "guloso" da saída é igual).
+- **M109.** Mesmo assim, algumas junções de Grötzsch ficaram mais lentas: a de 10 foi 2,35× mais lenta. O guloso
+  novo custa menos de 1000 ms nesses n (§41), e o resto do caminho é o mesmo. [hipotese] A diferença é carga da
+  máquina nesta rodada, não o guloso; não foi conferida.
+
 ## Próximo passo
 
 - Nos sorteados densos, o custo está no descascar de nível 2 (milhares de escadas). Medir se um teto mais barato
   por aresta (degrau só até r pequeno) basta ali, já que a busca comum gasta só 6486 a 49219 nós.
-- Pôr `cliqueBusca` (§41) no worker da escada em `corrida-final.js` e rodar a corrida final de novo, com as junções J.
+- Conferir a M109: rodar a junção 10 de Grötzsch várias vezes, com e sem `GULOSO=busca`, e ver a variação do tempo.
 - Procurar grafo que engane a busca local (§41) e o descascar juntos: por exemplo, clique plantado escondido em junção.
 - Quando o guloso erra por 1 (M101), subir o alvo: rodar o descascar com alvo k+1 antes do núcleo.
 - Baratear o teste "fecha K_{r+1}?" na montagem das peças (M86).

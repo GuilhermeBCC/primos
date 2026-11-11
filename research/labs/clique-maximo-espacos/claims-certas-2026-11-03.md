@@ -1861,7 +1861,8 @@ dividiu a máquina com ela.]
 
 - **M131.** Três ordens fecham o teto em muitas junções: as junções 12 e 13 de Grötzsch e J:6:40:0.7 e J:6:40:0.5
   passam a provar no nível 0, de 0,01 a 0,13 do tempo da §47. O grafo travado da §50 sai em 82959 ms.
-- **M132.** O pior caso piorou: nos camuflados a escada desce com o descascar inteiro, e cada vértice que sobrevive
+- **M132.** [nota de 2026-11-11: o 5,57× compara sessões diferentes e o 189134 não se repete; no mesmo dia a piora é
+  de 1,64× a 1,86× — ver M136.] O pior caso piorou: nos camuflados a escada desce com o descascar inteiro, e cada vértice que sobrevive
   paga 3 tetos. P:8:40:0.7:12 vai de 189134 para 1052609 ms (5,57×), o maior tempo dos 38. Em P:6:40:0.7:11 a escada
   deixa de vencer.
 - [juizo] As ordens extras ajudam onde o teto decide (topo, primeiro descascar) e atrapalham onde ninguém morre
@@ -1887,7 +1888,7 @@ da §51 (P:10:30:0.7:10, J:4:40:0.5): máquina quase igual.
 [relato: saídas `FINAL |` e razões por `node -e`, chat de 2026-11-11. Os 38 dão o mesmo vencedor e o mesmo ω da §51.
 J:4:40:0.7 com rótulos trocados: nível 0, 1633 ms.]
 
-- **M133.** Uma ordem na descida não desfaz a piora da M132: P:8:40:0.7:12 fica em 0,97 do tempo da §51. Então o
+- **M133.** [nota de 2026-11-11: confirmado por fase na M135.] Uma ordem na descida não desfaz a piora da M132: P:8:40:0.7:12 fica em 0,97 do tempo da §51. Então o
   custo extra não está na descida; [hipotese] está no primeiro descascar com m = k+1, em que os 320 vértices
   sobrevivem e cada um paga os 3 tetos inteiros (nenhum chega ao alvo, então nenhum para cedo). Não foi medido por fase.
 - **M134.** Os ganhos da §51 ficam (junção 12 de Grötzsch e J:6:40:0.7 no nível 0). J:8:30:0.7 com rótulos trocados
@@ -1896,11 +1897,42 @@ J:4:40:0.7 com rótulos trocados: nível 0, 1633 ms.]
 - [juizo] O pior caso dos 38 continua sendo P:8:40:0.7:12, perto de 1 milhão de ms, contra 189134 ms com 1 ordem
   (§47). A troca é a mesma da §51: 3 ordens salvam os grafos de rótulo ruim e pesam nos camuflados.
 
+## 53. Onde P:8:40:0.7:12 gasta o tempo, e quanto o tempo varia (acréscimo de 2026-11-11)
+
+Pedido do Guilherme: medir por fase (M133). Script: `experimentos/corrida-final.js`, que agora imprime no híbrido o
+tempo até o teto, o do primeiro descascar e o total; `SO_ESC=1` roda só a escada, sem a thread da busca comum.
+Comando: `ESCADA=hibrido GULOSO=busca [SO_ESC=1] ORDENS=… node experimentos/corrida-final.js P:8:40:0.7:12`.
+
+| rodada (mesmo dia) | até o teto, ms | primeiro descascar, ms | total, ms |
+|---|---|---|---|
+| 1 ordem, só escada | 6717 | 298628 | 501287 |
+| 3 ordens (1 na descida), só escada | 6796 | 692695 | 821751 |
+| 1 ordem, corrida | 4069 | 213652 | 418592 |
+| 1 ordem, só escada, de novo | 3957 | 221472 | 441964 |
+| **script da §47** (`git show 22960899:…/corrida-final.js`), corrida | — | — | **462818** |
+
+[relato: saídas `FINAL |` e razões por `node -e`, chat de 2026-11-11. O ω é 101 em todas, com guloso 90, teto 104, 320
+vivos e 4 passos de descida.]
+
+- **M135.** O primeiro descascar é a fase cara: com 1 ordem, de 213652 a 298628 ms, cerca de metade do total. Com 3
+  ordens ele custa de 2,32× a 3,13× mais, e o total sobe de 1,64× a 1,86×. É menos que o 5,57× da M132.
+- **M136.** O 5,57× da M132 e o 0,97 da M133 se comparavam com os 189134 ms da §47, e **esse número não se repete**:
+  o próprio script da §47, rodado hoje, dá 462818 ms (2,45×). Com o código de hoje e 1 ordem, três rodadas dão de
+  418592 a 501287 ms. A referência da busca comum, no mesmo dia, estava mais rápida que na §47 (J:4:40:0.5 em 9842 ms
+  contra 12706). [hipotese] O tempo da escada neste grafo varia muito de uma sessão para outra, por algo da máquina que
+  a busca comum não sente (memória, coletor de lixo); não foi medido.
+- **Correção das M132 e M133.** A piora real das 3 ordens em P:8:40:0.7:12 é de 1,64× a 1,86× (mesmo dia), não 5,57×.
+  A conclusão da §52 (o custo extra está no primeiro descascar, não na descida) se confirma.
+- [juizo] Daqui em diante, comparação de tempo da escada só vale dentro da mesma sessão, com o caso de referência
+  rodado junto. Os números das §47 a §52 que comparam sessões diferentes ficam como pistas.
+
 ## Próximo passo
 
 - Nos sorteados densos, o custo está no descascar de nível 2 (milhares de escadas). Medir se um teto mais barato
   por aresta (degrau só até r pequeno) basta ali, já que a busca comum gasta só 6486 a 49219 nós.
-- Medir por fase P:8:40:0.7:12 com `ORDENS=3` (M133): quanto custa o primeiro descascar e quanto custa a descida.
+- Baratear o primeiro descascar nos camuflados (M135): nas ordens extras, parar quando a folga da primeira ordem
+  já é grande, e medir no mesmo dia contra 1 ordem e contra o grafo de rótulos trocados da §50.
+- Medir a variação do tempo da escada entre sessões (M136): rodar P:8:40:0.7:12 várias vezes, em horários diferentes.
 - Baratear o passo m = ω (M117): no primeiro passo com vivos, rodar `temClique` antes de terminar o descascar.
 - Subir P:t:40:0.7:12 para t = 9 e 10, e ver se a busca comum passa de 1 h (M114).
 - Quando o guloso erra por 1 (M101), subir o alvo: rodar o descascar com alvo k+1 antes do núcleo.

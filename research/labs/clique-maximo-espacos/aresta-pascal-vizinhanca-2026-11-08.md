@@ -1718,7 +1718,10 @@ scratchpad, mesmos alvos do §5z2. Razões por `node tempos.js` e `node medias.j
 
 Item 16 do §6. Ver se o τ' = 4 do §5z3 (C27) está ajustado à junção de C5, com larguras maiores e mais sementes.
 
-**Famílias.** Cópia do script em `scratchpad/item16/`. Cada família é a junção de t cópias de um grafo F (as ausentes
+**Famílias.** Medidas com uma cópia do script em `scratchpad/item16/`. Desde o item 17 elas estão em
+`experimentos/misto-andador-cores.js` (nomes JA, JB, JC, JK5 a JK8; chave `SEM`). O script do repositório reproduz os
+custos da cópia nas 3 sementes, em C22 e C27, em todas as linhas que não estouram o prazo (`semtempo.js` + `diff`,
+saídas `item17-C2{2,7}-S{0,1,2}.txt`). Cada família é a junção de t cópias de um grafo F (as ausentes
 de cada bloco são F), unida a G(40; 0,5), como a união do script:
 
 - JA, JB e JC, do revisor do §5z3: F = Q3, Petersen e complemento de C7 (largura 3, 4 e 4);
@@ -1768,8 +1771,10 @@ revisor achou o defeito [relato: revisor, `rev16b.js`], e os números abaixo vê
   perto de 2 em todas as larguras, de 3 (JA) a 8. [hipótese] O que decide é o orçamento da corrida, não a largura:
   quando o MCQ vence, a corrida custa perto de 2 vezes, qualquer que seja a largura.
 - **Recomendação:** C27 continua o padrão.
-- Não conferido: sem parecer de `revisor-critico`; três sementes; prazo de 10 s; famílias fora do repositório (cópia
-  no scratchpad).
+- Não conferido: sem parecer de `revisor-critico`; três sementes; prazo de 10 s.
+- Para regenerar, da pasta `experimentos`: `env COTA_DENTRO=0 TAUS=c40 ORD_A=mg CONTA_MF=1 KAPPA=1 BANCO0=1 RAMO=1
+  RETOMA=1 RAIZ_TETO=1 TETO=1 TEMPO_MS=10000 SEM=<0|1|2> [TAU_PEQ=4] node misto-andador-cores.js familias [relato: parâmetros do item16.sh]
+  "JK5,JK6,JK7,JK8,JA,JB,JC,uniao disjunta: juncao t C5"`.
 
 ## 6. Próximos passos sugeridos
 
@@ -1814,5 +1819,5 @@ revisor achou o defeito [relato: revisor, `rev16b.js`], e os números abaixo vê
     C30 perde até 83,5 vezes. Falta: mais sementes, e largura 5 a 8 (o C27 também deve perder lá). Feito no §5z4:
     o C27 perde em 4 de 89 linhas (no máximo 2,44, em t = 3), e o misto nunca passa de 1,98 vezes o MCQ em custo
     (3,01 em tempo).
-17. Levar as famílias JA a JK8 e a chave `SEM` do `scratchpad/item16/` para o script do repositório, para que o §5z4
-    se regenere sem a cópia.
+17. ~~Levar as famílias JA a JK8 e a chave `SEM` do `scratchpad/item16/` para o script do repositório, para que o §5z4
+    se regenere sem a cópia.~~ Feito: o script reproduz os custos da cópia (§5z4, "Famílias").

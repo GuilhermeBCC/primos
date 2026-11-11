@@ -78,6 +78,10 @@ function mmdMais(A, P) { const h = new Map(); for (const v of bits(P)) h.set(v, 
       h.set(u, h.get(u) | (nb & ~BIT[u])); for (const w of bits(nb)) { MX.custo++; if (w !== u) h.set(w, h.get(w) | BIT[u]); } }
     vivo &= ~BIT[v]; }
   return L; }
+// Item 10 do §6 (§5w): RAMO=1 — banco por ramo. Antes de descer no filho i (contando de trás, ainda restam ≤ i+1 filhos),
+//  o nó entrega ao filho ⌊saldo/(i+1)⌋ e guarda o resto; a sobra do filho volta ao nó. O dinheiro só muda de mão,
+//  então a cota do §5u (total dos testes ≤ banco inicial + κ·pinturas + um passo) continua valendo.
+const RAMO = process.env.RAMO === '1';
 const corre_tmax = tau => typeof tau === "string" && tau[0] === "c" ? Number(tau.slice(1)) : 0;
 const ORC_M = new Error('ORC_M');
 function misto(g, tau) { const A = compl(g); let best = 0, limM = Infinity, banco = BANCO0 * (g.length * g.length + (ADIADO || RHO >= 0 ? 0 : (corre_tmax(tau) ** 2) * g.length));
@@ -121,7 +125,10 @@ function misto(g, tau) { const A = compl(g); let best = 0, limM = Infinity, banc
       const r = andar(induz(A, P), { dom: 1, cota: COTA_DENTRO, comp: 0, ord: 'mf', piso: best - tam });
       if (tam + r > best) best = tam + r; return; } }
     const [ordem, cor] = cores || gulosaCores(P, g);
-    for (let i = ordem.length - 1; i >= 0; i--) { if (tam + cor[i] <= best) return; const v = ordem[i]; MX.custo += pc(P); expande(tam + 1, P & g[v]); P &= ~BIT[v]; MX.custo++; } };
+    for (let i = ordem.length - 1; i >= 0; i--) { if (tam + cor[i] <= best) return; const v = ordem[i]; MX.custo += pc(P);
+      if (RAMO) { const tot = banco, parte = Math.floor(tot / (i + 1)); banco = parte; expande(tam + 1, P & g[v]); banco = tot - parte + banco; } // item 10 (§5w): o filho só gasta a sua parte; a sobra volta ao pai
+      else expande(tam + 1, P & g[v]);
+      P &= ~BIT[v]; MX.custo++; } };
   expande(0, cheio(g.length)); return best; }
 function rodaMisto(g, tau) { MX = { nos: 0, custo: 0, trocas: 0, venceA: 0, venceM: 0, rodadas: 0 }; W.setLimCusto(Infinity); W.setST(W.novoST()); W.setPrazo(Date.now() + TEMPO); const t0 = Date.now(); let w = null;
   try { w = misto(g, tau); } catch (e) { if (e.message !== 'LIMITE' && !(e instanceof RangeError)) throw e; }

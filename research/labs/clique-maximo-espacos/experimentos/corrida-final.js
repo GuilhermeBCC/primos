@@ -10,6 +10,7 @@
 // k+1 vivos que formam clique dão ω = k+1 (§35); senão a busca comum roda só nos vivos). Sem CEDO. O primeiro que
 // prova vence e encerra o outro; LIMITE ms por grafo. Grafos: as famílias das §29, §33, §34.
 // Base copiada de escada-alvo.js.
+// Acréscimo (2026-11-11, §51): ORDENS=r faz o teto do topo e o do descascar como mínimo em r ordens (tetoOrd).
 // Acréscimo (2026-11-11, §50): REORDENA=g põe primeiro os vértices de folga ≥ g (mesmo grafo, outros rótulos).
 // Acréscimo (2026-11-10, §49): FOLGA_H=g só deixa o CEDO desistir se a menor folga teto(N(v)) − (m−1) dos testes
 // já feitos for ≥ g (com g = 0 é o CEDO de antes). SINAL=B imprime a folga do teto nos B primeiros testes do nível 1 e sai.
@@ -233,13 +234,18 @@ function descascar(A, m, nivel) { const n = A.length, vivo = new Set([...Array(n
   const viz = v => [...vivo].filter(u => u !== v && E.has(k(u, v)));
   let mudou = true, rodada = 0, testados = 0, mortos = 0, minFolga = Infinity;
   while (mudou) { mudou = false; rodada++;
-    for (const v of [...vivo]) { const N = viz(v), tt = N.length < m - 1 ? -1 : tPartido3(A, N, m - 2); if (rodada === 1) minFolga = Math.min(minFolga, tt - (m - 1)); if (N.length < m - 1 || tt < m - 1) { vivo.delete(v); for (const u of N) E.delete(k(u, v)); mudou = true; mortos++; }
+    for (const v of [...vivo]) { const N = viz(v), tt = N.length < m - 1 ? -1 : tetoOrd(A, N, m - 2); if (rodada === 1) minFolga = Math.min(minFolga, tt - (m - 1)); if (N.length < m - 1 || tt < m - 1) { vivo.delete(v); for (const u of N) E.delete(k(u, v)); mudou = true; mortos++; }
       if (rodada === 1 && ++testados === CEDO && mortos === 0 && minFolga >= FOLGA) return { vivos: vivo.size, vivo: [...vivo], desistiu: true }; }
     if (nivel >= 2 && !mudou) for (const e of [...E]) { const a = Math.floor(e / n), b = e % n; if (!vivo.has(a) || !vivo.has(b)) { E.delete(e); continue; }
       const W = [...vivo].filter(u => u !== a && u !== b && E.has(k(u, a)) && E.has(k(u, b)));
       if (W.length < m - 2 || tPartido3(A, W, m - 3) < m - 2) { E.delete(e); mudou = true; } } }
   return { vivos: vivo.size, vivo: [...vivo] }; }
-const BB = process.env.BB === "1", NUCLEO = +(process.env.NUCLEO || 0); let CEDO = +(process.env.CEDO || 0); const FOLGA = +(process.env.FOLGA_H || 0);
+const BB = process.env.BB === "1", NUCLEO = +(process.env.NUCLEO || 0); let CEDO = +(process.env.CEDO || 0); const FOLGA = +(process.env.FOLGA_H || 0), ORDENS = +(process.env.ORDENS || 1);
+// §51: o teto depende da ordem de W (desempates); com ORDENS=r roda tPartido3 em W e em r−1 ordens sorteadas (rng(97) a
+// cada chamada) e fica com o menor, parando assim que ele já basta (≤ alvo). Cada ordem dá um teto válido.
+function tetoOrd(A, W, alvo) { let t = tPartido3(A, W, alvo); if (ORDENS <= 1) return t; const r = rng(97);
+  for (let i = 1; i < ORDENS && t > alvo; i++) { const W2 = [...W]; for (let a = W2.length - 1; a > 0; a--) { const b = Math.floor(r() * (a + 1)); [W2[a], W2[b]] = [W2[b], W2[a]]; } t = Math.min(t, tPartido3(A, W2, alvo)); }
+  return t; }
 // refaz o sorteio de plantado() com a mesma semente para saber quais vértices formam o clique plantado
 function cPlantado(n, p, s0, seed) { const r = rng(seed); sorteado(n, p, r); const perm = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [perm[i], perm[j]] = [perm[j], perm[i]]; } return perm.slice(0, s0); }
 function cliqueGulosoLista(A) { const n = A.length, out = [];
@@ -280,7 +286,7 @@ const graf = [
   ["G(120,0.8)", () => sorteado(120, 0.8, rng(13))], ["plantado n=120 p=0.8 s=26", () => plantado(120, 0.8, 26, rng(29))]];
 if (!isMainThread) { const { modo, A } = workerData, t0 = performance.now(), V = [...Array(A.length).keys()];
   if (modo === "bb") { nosBB = 0; const w = omegaContado(A, V); parentPort.postMessage({ modo, w, ms: performance.now() - t0, info: `${nosBB} nos` }); }
-  else { const k = cliqueGuloso(A), tg = tPartido3(A, V, k); let w = null, info = `guloso ${k}, teto ${tg}`;
+  else { const k = cliqueGuloso(A), tg = tetoOrd(A, V, k); let w = null, info = `guloso ${k}, teto ${tg}`;
     if (tg <= k) { w = k; info += ", nivel 0"; }
     else if (process.env.ESCADA === "hibrido") { const CH = +(process.env.CEDO_H || 0); CEDO = CH; const d = descascar(A, k + 1, 1); CEDO = 0; w = k; // §47, §48
       info += d.desistiu ? `, nivel 1 desistiu apos ${CH} testes sem morte` : `, nivel 1, ${d.vivos} vivos`;

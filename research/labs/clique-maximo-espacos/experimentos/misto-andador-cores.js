@@ -119,7 +119,7 @@ function mmdMais(A, P) { const h = new Map(); for (const v of bits(P)) h.set(v, 
 // Item 10 do §6 (§5w): RAMO=1 — banco por ramo. Antes de descer no filho i (contando de trás, ainda restam ≤ i+1 filhos),
 //  o nó entrega ao filho ⌊saldo/(i+1)⌋ e guarda o resto; a sobra do filho volta ao nó. O dinheiro só muda de mão,
 //  então a cota do §5u (total dos testes ≤ banco inicial + κ·pinturas + um passo) continua valendo.
-const RAMO = process.env.RAMO === '1';
+const RAMO = process.env.RAMO === '1', RETOMA = process.env.RETOMA === '1';
 const corre_tmax = tau => typeof tau === "string" && tau[0] === "c" ? Number(tau.slice(1)) : 0;
 const ORC_M = new Error('ORC_M');
 function misto(g, tau) { const A = compl(g); let best = 0, limM = Infinity, banco = BANCO0 * (g.length * g.length + (ADIADO || RHO >= 0 ? 0 : (corre_tmax(tau) ** 2) * g.length));
@@ -131,12 +131,21 @@ function misto(g, tau) { const A = compl(g); let best = 0, limM = Infinity, banc
     if (!P) { if (tam > best) best = tam; return; }
     const [ordem, cor] = gulosaCores(P, g);
     for (let i = ordem.length - 1; i >= 0; i--) { if (tam + cor[i] <= best) return; const v = ordem[i]; MX.custo += pc(P); puro(tam + 1, P & g[v]); P &= ~BIT[v]; MX.custo++; } };
+  // Item 12 do §6 (§5y): RETOMA=1 — na corrida, o MCQ puro é um gerador que pausa quando passa do orçamento e continua
+  //  de onde parou na rodada seguinte, em vez de recomeçar. Quando o MCQ vence, o custo dele na corrida é o custo de
+  //  um MCQ só (mais o que o recorde do andador poupou), e não a soma das tentativas. Mesma árvore, mesma poda.
+  function* puroG(tam, P) { MX.nos++; confere(); while (MX.custo > limM) yield;
+    if (!P) { if (tam > best) best = tam; return; }
+    const [ordem, cor] = gulosaCores(P, g);
+    for (let i = ordem.length - 1; i >= 0; i--) { if (tam + cor[i] <= best) return; const v = ordem[i]; MX.custo += pc(P); yield* puroG(tam + 1, P & g[v]); P &= ~BIT[v]; MX.custo++; } }
   const corrida = (tam, P) => { MX.trocas++; const m = pc(P); let b = process.env.ORC0 ? Number(process.env.ORC0) : Math.max(256, m * m); // ORC0: orçamento inicial forçado (conferência do caminho que estoura)
     let semA = false; // RangeError (tabela > limite do Map) é determinístico: o andador sai da corrida e o MCQ corre sozinho
     const tentaA = () => { if (semA) return false; const st = W.getST(); W.setLimCusto(st.custo + Math.max(1, Math.floor(b * FRAC_A)));
       try { const r = andar(induz(A, P), { dom: 1, cota: 0, comp: 0, ord: ORD_A }); W.setLimCusto(Infinity); if (tam + r > best) best = tam + r; MX.venceA++; return true; }
       catch (e) { W.setLimCusto(Infinity); if (e instanceof RangeError) semA = true; else if (e.message !== 'ORC') throw e; return false; } };
+    let itM = null;
     const tentaM = () => { limM = semA ? Infinity : MX.custo + b;
+      if (RETOMA) { if (!itM) itM = puroG(tam, P); const r = itM.next(); limM = Infinity; if (r.done) { MX.venceM++; return true; } return false; }
       try { puro(tam, P); limM = Infinity; MX.venceM++; return true; } catch (e) { limM = Infinity; if (e !== ORC_M) throw e; return false; } };
     for (;;) {
       if (ORDEM === 'MA') { if (tentaM() || tentaA()) return; } else { if (tentaA() || tentaM()) return; }

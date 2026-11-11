@@ -49,27 +49,34 @@ function largAte0(A, P, tau, ate) { const h = new Map(); for (const v of bits(P)
 const LARG_VELHO = process.env.LARG_VELHO === '1';
 const pc32 = x => { x -= (x >>> 1) & 0x55555555; x = (x & 0x33333333) + ((x >>> 2) & 0x33333333); return (((x + (x >>> 4)) & 0x0f0f0f0f) * 0x01010101) >>> 24; };
 const LOC = new Int32Array(512), CEDO = process.env.CEDO !== '0', PESO_K = process.env.PESO_K === '1'; // CEDO=0 desliga o atalho do 1º passo (§5x)
-function largAte1(A, P, tau, ate) { const vs = bits(P), m = vs.length, K = (m + 31) >>> 5;
+// Palavras globais: A em Uint32Array (n linhas de G = ⌈n/32⌉ palavras), feito uma vez por grafo; a tabela do teste
+//  copia só as linhas de P, com as colunas nos índices globais. Montar vira E de palavras, sem quebrar BigInt em bits
+//  (a montagem por bits era 89% do tempo do teste no brock200_2, §5x).
+const PALAVRAS = new WeakMap();
+function palavras(A) { let r = PALAVRAS.get(A); if (r) return r; const n = A.length, G = (n + 31) >>> 5, W = new Uint32Array(n * G);
+  for (let v = 0; v < n; v++) { let x = A[v]; for (let k = 0; k < G; k++) { W[v * G + k] = Number(x & 0xffffffffn); x >>= 32n; } }
+  r = { W, G }; PALAVRAS.set(A, r); return r; }
+function largAte1(A, P, tau, ate) { const vs = bits(P), m = vs.length;
   if (CEDO && m > 0) { // 1º passo direto no BigInt, sem montar a tabela. Se ele já reprova, cobra a mesma varredura que
     //  largAte0 cobraria (m unidades, nunca há grau 0 aqui porque bd > τ ≥ 0) e sai; se aprova, não cobra nada: o laço
     //  abaixo refaz e cobra o 1º passo do jeito de sempre. O custo contado fica igual ao de largAte0.
     if (MX.custo > ate) { MX.largAbort = (MX.largAbort || 0) + 1; return false; }
     let bd = Infinity; for (let i = 0; i < m && bd > tau; i++) { const d = pc(A[vs[i]] & P); if (d < bd) bd = d; }
-    if (bd > tau) { MX.custo += m * (PESO_K ? K : 1); return false; } }
-  for (let i = 0; i < m; i++) LOC[vs[i]] = i;
-  const h = new Uint32Array(m * K), vivo = new Uint32Array(K);
-  for (let i = 0; i < m; i++) { vivo[i >>> 5] |= 1 << (i & 31); for (const u of bits(A[vs[i]] & P)) { const j = LOC[u]; h[i * K + (j >>> 5)] |= 1 << (j & 31); } }
-  const S = new Int32Array(m), UK = PESO_K ? K : 1; // PESO_K=1: cada grau custa K palavras, não 1 (§5x)
+    if (bd > tau) { MX.custo += m * (PESO_K ? (A.length + 31) >>> 5 : 1); return false; } }
+  const { W, G } = palavras(A), K = G, vivo = new Uint32Array(G); { let x = P; for (let k = 0; k < G; k++) { vivo[k] = Number(x & 0xffffffffn); x >>= 32n; } }
+  const h = new Uint32Array(m * G);
+  for (let i = 0; i < m; i++) { LOC[vs[i]] = i; const o = i * G, a = vs[i] * G; for (let k = 0; k < G; k++) h[o + k] = W[a + k] & vivo[k]; }
+  const S = new Int32Array(m), UK = PESO_K ? G : 1; // PESO_K=1: cada grau custa G palavras, não 1 (§5x)
   for (let resta = m; resta > 0; resta--) { if (MX.custo > ate) { MX.largAbort = (MX.largAbort || 0) + 1; return false; }
     let v = -1, bd = Infinity;
     varre: for (let k = 0; k < K; k++) { let x = vivo[k];
       while (x) { const b = x & -x, w = (k << 5) + 31 - Math.clz32(b); x ^= b; MX.custo += UK;
-        let d = 0; const o = w * K; for (let t = 0; t < K; t++) d += pc32(h[o + t] & vivo[t]);
+        let d = 0; const o = LOC[w] * K; for (let t = 0; t < K; t++) d += pc32(h[o + t] & vivo[t]);
         if (d < bd) { bd = d; v = w; if (d === 0) break varre; } } }
     if (bd > tau) return false;
-    let s = 0; const ov = v * K; for (let k = 0; k < K; k++) { let x = h[ov + k] & vivo[k]; while (x) { const b = x & -x; x ^= b; S[s++] = (k << 5) + 31 - Math.clz32(b); } }
+    let s = 0; const ov = LOC[v] * K; for (let k = 0; k < K; k++) { let x = h[ov + k] & vivo[k]; while (x) { const b = x & -x; x ^= b; S[s++] = (k << 5) + 31 - Math.clz32(b); } }
     MX.custo += s * s;
-    for (let i = 0; i < s; i++) { const oi = S[i] * K; for (let j = 0; j < s; j++) if (j !== i) h[oi + (S[j] >>> 5)] |= 1 << (S[j] & 31); }
+    for (let i = 0; i < s; i++) { const oi = LOC[S[i]] * K; for (let j = 0; j < s; j++) if (j !== i) h[oi + (S[j] >>> 5)] |= 1 << (S[j] & 31); }
     vivo[v >>> 5] &= ~(1 << (v & 31)); }
   return true; }
 function gulosaCores(P, g) { const ordem = [], cor = []; let U = P, c = 0;

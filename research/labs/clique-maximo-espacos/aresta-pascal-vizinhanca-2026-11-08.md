@@ -1614,6 +1614,47 @@ Item 13 do §6. No C20 (§5y), G(60; 0,5) custava 4,12 vezes o MCQ, quase tudo e
 - Não conferido: sem parecer de `revisor-critico`; DIMACS fora do repositório (§2.4); uma semente por linha nas
   famílias.
 
+## 5z2. Teto junto com o porteiro por preço: troca, não ganho (2026-11-11)
+
+Item 14 do §6: medir `TETO=1` com `PRECO_PULA` 1 e 2 em todos os alvos.
+
+**Correção.** `conferir` com C22 + `PRECO_PULA=1` e C22 + `PRECO_PULA=2`: 405537 execuções em 36867 grafos, todas
+iguais à força bruta.
+
+**Medição.** `sh item14.sh` no scratchpad. Configurações:
+
+- C22 = §5z;
+- C24 = C22 + `PRECO_PULA=1`;
+- C25 = C22 + `PRECO_PULA=2`;
+- C26 = C20 + `PRECO_PULA=1`, sem o `TETO`.
+
+Razões de custo por `node tempos.js item14-C2{2,4,5,6}.txt`; médias da amostra por `node medias.js` (mesma pasta).
+
+| grafo | C22 | C24 | C25 | C26 |
+|---|--:|--:|--:|--:|
+| G(60; 0,5), média de 10 | 3,04 | 3,30 | **2,56** | 3,30 |
+| G(60; 0,5), um grafo | 2,95 | 3,12 | 2,41 | 3,12 |
+| G(100; 0,5) | 2,40 | 1,88 | 1,72 | 2,00 |
+| G(60; 0,9), média de 10 | 1,99 | 1,37 | 1,33 | 1,70 |
+| G(100; 0,95), média de 5 | 1,95 | 1,85 | 1,85 | 1,87 |
+| Paley P_53 / P_109 / P_137 | 2,75 / 2,10 / 2,02 | 3,19 / 2,33 / 1,84 | 3,19 / 1,84 / 1,38 | 3,19 / 2,33 / 1,87 |
+| DIMACS (7) | 1,93 a 2,21 | 1,57 a 1,96 | 1,53 a 1,96 | 1,66 a 1,96 |
+| união t = 10 (custo) | 50551 | **44362** | 513881 | 44362 |
+| junção 30 C5, união t = 14 | 30570, 126707 | igual | igual | igual |
+
+**Leitura.**
+
+- **Nenhuma combinação ganha em tudo.** C24 (preço 1) ganha nos DIMACS, nos aleatórios densos e na união t = 10, mas
+  perde em G(60; 0,5) (3,04 → 3,30) e em Paley P_53 a P_109. C25 (preço 2) é a melhor em G(60; 0,5) (2,56) e Paley,
+  mas a união t = 10 fica 10 vezes mais cara que no C22.
+- **A meta de G(60; 0,5) perto de 1,5 sem perder a união não foi atingida.** O mais perto sem perder a união é o C22
+  (3,04 na média).
+- [juízo] O preço não separa "pedaço estreito" de "pedaço denso": os dois têm |P| ≤ τ+1 e pagam o mesmo. O que os
+  separa é a largura, e medir a largura é o teste que o preço queria evitar.
+- **Recomendação** [juízo]: C22 continua o padrão seguro. C24 é melhor quando os grafos se parecem com os DIMACS.
+- Não conferido: sem parecer de `revisor-critico`; DIMACS fora do repositório (§2.4); uma semente por linha nas
+  famílias.
+
 ## 6. Próximos passos sugeridos
 
 1. Provar o "só se" do §2 para ciclos induzidos de comprimento ≥ 5.
@@ -1647,6 +1688,8 @@ Item 13 do §6. No C20 (§5y), G(60; 0,5) custava 4,12 vezes o MCQ, quase tudo e
     eliminação quando restam ≤ τ+1 vértices, que dali em diante sempre aprova), ou corrida que não refaz o teste.~~
     Feito no §5z: teto c·|P|² em todo teste leva a 2,95 sem perda; o porteiro por preço leva a 1,52, mas perde a
     união t = 8 a 10.
-14. Juntar os dois do §5z: medir `TETO=1` com `PRECO_PULA` entre 1 e 2 em todos os alvos (o preço 1 não perde a
+14. ~~Juntar os dois do §5z: medir `TETO=1` com `PRECO_PULA` entre 1 e 2 em todos os alvos (o preço 1 não perde a
     união, pela medição do revisor), e, se não bastar, testar com limiar menor τ' quando |P| ≤ τ+1. Meta: G(60; 0,5)
-    perto de 1,5 sem perder a união média.
+    perto de 1,5 sem perder a união média.~~ Feito no §5z2: troca, não ganho; a meta não foi atingida.
+15. Com |P| ≤ τ+1, testar a largura com limiar menor τ' (por exemplo 8) e teto c·|P|²: o pedaço estreito passa
+    barato, e o denso falha cedo (§5z, §5z2).

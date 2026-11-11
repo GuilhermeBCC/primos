@@ -1692,16 +1692,27 @@ scratchpad, mesmos alvos do §5z2. Razões por `node tempos.js` e `node medias.j
 **Leitura.**
 
 - **C27 e C30 ganham ou empatam com C22 em todas as linhas lidas aqui**, e a junção e a união ficam com o mesmo custo.
-  É o primeiro ajuste desde o §5u que não troca uma família por outra. Quanto menor o limiar, melhor, até 2.
+  É o primeiro ajuste desde o §5u que não troca uma família por outra, **nestes alvos**. Nos alvos, quanto menor o
+  limiar, melhor, até 2; fora deles isso cai (abaixo).
 - **A meta do item 14 foi atingida:** G(60; 0,5) a 1,40 (1,43 na média de 10), sem perder a união.
-- **Ressalva de ajuste** [juízo]: 2 é exatamente a largura das ausentes na junção de C5, a família que mais pesa na
-  escolha. Um limiar escolhido olhando os alvos pode estar ajustado a eles. O 4 dá quase o mesmo (1,55) e deixa folga
-  para famílias de largura 3 e 4, que não estão nos alvos.
+- **O limiar 2 está ajustado à junção de C5; o 4 não.** 2 é a largura das ausentes na junção de C5. O revisor montou
+  três famílias novas, cada uma unida a G(40; 0,5) como a união do script: junção de t cópias com ausentes = Q3
+  (largura 3), = Petersen (largura 4) e = complemento de C7 (largura 4). Mediu C22, C27 e C30, prazo de 20 s
+  (`scratchpad/rev2/`, saída copiada em `item15-larg34.txt`):
+  - **C27 nunca fica pior que C22** nessas famílias: empata em quase todas, e o complemento de C7 com t = 4 cai de
+    38967 para 37203. Ele não ganha nada aqui, só não perde.
+  - **C30 perde onde o C27 não perde.** Complemento de C7, t = 6: 6338850 contra 75901 (83,5 vezes). Petersen, t = 4:
+    529959 contra 79608 (6,66 vezes). Petersen, t = 3: 46903 contra 35892. O motivo [juízo]: com limiar 2, os pedaços
+    de largura 3 ou 4 não passam no teste e não entram na corrida.
+  - Contrapartida: C30 resolve o complemento de C7 com t = 14 (13488921), que C22 e C27 não resolvem em 20 s. É uma
+    semente só e não muda o quadro.
 - **Tempo:** os DIMACS ficam entre 1,95 e 2,57 vezes o tempo do MCQ no C30, sem melhora clara sobre o C22. O ganho
   de custo nos DIMACS é pequeno (até 2,21 → 1,96), e o relógio tem o ruído do §5x.
-- **Recomendação:** C27 (`TAU_PEQ=4`) como padrão; C30 quando se sabe que as partes estreitas têm largura ≤ 2.
+- **Recomendação:** C27 (`TAU_PEQ=4`) como padrão. Não usar o C30: ele só ganha quando as partes estreitas têm
+  largura ≤ 2, e com largura 3 ou 4 chega a 83,5 vezes o custo do C22.
+- O "mesmo teto" vale só com `TETO=1`; sem ele, o teste de limiar t' usa o banco inteiro [relato: revisor].
 - Não conferido: sem parecer de `revisor-critico`; DIMACS fora do repositório (§2.4); uma semente por linha nas
-  famílias; nenhuma família de largura 3 ou 4 entre os alvos.
+  famílias, também nas de largura 3 e 4.
 
 ## 6. Próximos passos sugeridos
 
@@ -1741,5 +1752,6 @@ scratchpad, mesmos alvos do §5z2. Razões por `node tempos.js` e `node medias.j
     perto de 1,5 sem perder a união média.~~ Feito no §5z2: troca, não ganho; a meta não foi atingida.
 15. ~~Com |P| ≤ τ+1, testar a largura com limiar menor τ' (por exemplo 8) e teto c·|P|²: o pedaço estreito passa
     barato, e o denso falha cedo (§5z, §5z2).~~ Feito no §5z3: com τ' = 4, G(60; 0,5) cai para 1,55 sem perder nada.
-16. Testar o C27 em famílias de largura 3 e 4 (junção de grafos de largura 3 ou 4, unida a um pedaço sem forma),
-    para ver se o τ' = 4 do §5z3 não está ajustado à junção de C5.
+16. ~~Testar o C27 em famílias de largura 3 e 4 (junção de grafos de largura 3 ou 4, unida a um pedaço sem forma),
+    para ver se o τ' = 4 do §5z3 não está ajustado à junção de C5.~~ Feito pelo revisor no §5z3: o C27 não perde, o
+    C30 perde até 83,5 vezes. Falta: mais sementes, e largura 5 a 8 (o C27 também deve perder lá).

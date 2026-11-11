@@ -303,17 +303,24 @@ else {
   // "J:t:m:p" = junção de t cópias de G(m,p) (rng(31)) sem 20 arestas, rótulos rng(5)
   const lista = sel[0].startsWith("J:") || sel[0].startsWith("P:") ? sel.map(x => { const [q, t, m, p, c] = x.split(":"); return q === "P" ? [`juncao de ${t} plantado(${m},${p},${c}) sem 20 arestas`, () => pj(plantado(+m, +p, +c, rng(31)), +t)] : [`juncao de ${t} G(${m},${p}) sem 20 arestas`, () => pj(sorteado(+m, +p, rng(31)), +t)]; })
     : graf.filter(([x]) => sel[0] === "todos" || sel.some(s => x.includes(s)));
-  // §49: SINAL=B mede, sem corrida, a folga teto(N(v)) − k dos B primeiros testes do descascar com m = k+1 (morre se < 0)
-  if (process.env.SINAL) { const B = +process.env.SINAL; for (const [nome, f] of lista) { const A = f(), n = A.length, k = cliqueGuloso(A), fol = []; let ms = 0;
-      for (let v = 0; v < B && v < n; v++) { const N = [...Array(n).keys()].filter(u => A[v][u]), t1 = performance.now(); fol.push(tPartido3(A, N, k - 1) - k); ms += performance.now() - t1; }
-      console.log(`SINAL | ${nome} | n ${n} | guloso ${k} | folgas dos ${B} primeiros: ${fol.join(" ")} | min ${Math.min(...fol)} | ms ${ms.toFixed(0)}`); }
-    process.exit(0); }
   // §50: REORDENA=g renomeia os vértices para que os de folga teto(N(v)) − k ≥ g (medida no grafo inteiro) venham
   // primeiro, em folga decrescente; é o mesmo grafo com outros rótulos, e o descascar testa na ordem dos rótulos.
+  // Depois corrige: os 20 primeiros com folga < g nos rótulos novos vão para o fim (até 8 voltas).
   function reordena(A, g) { const n = A.length, k = cliqueGuloso(A), fol = [...Array(n).keys()].map(v => { const N = [...Array(n).keys()].filter(u => A[v][u]); return tPartido3(A, N, k - 1) - k; });
     const ord = [...Array(n).keys()].sort((x, y) => fol[y] - fol[x] || x - y);
     console.log(`REORDENA | guloso ${k} | folga >= ${g}: ${fol.filter(x => x >= g).length} | folga < 0: ${fol.filter(x => x < 0).length} | de ${n}`);
-    return ord.map(i => ord.map(j => A[i][j])); }
+    // o teto depende dos rótulos (desempates); repete: mede a folga dos 20 primeiros nos rótulos novos e manda os que
+    // falham para o fim, até 8 vezes
+    let B = ord.map(i => ord.map(j => A[i][j]));
+    for (let it = 1; it <= 8; it++) { const f20 = [...Array(20).keys()].map(v => tPartido3(B, [...Array(n).keys()].filter(u => B[v][u]), k - 1) - k), ruins = f20.map((x, i) => x < g ? i : -1).filter(i => i >= 0);
+      console.log(`REORDENA | volta ${it} | folgas dos 20 primeiros: ${f20.join(" ")}`); if (!ruins.length) break;
+      const o2 = [...[...Array(n).keys()].filter(i => !ruins.includes(i)), ...ruins]; B = o2.map(i => o2.map(j => B[i][j])); }
+    return B; }
+  // §49: SINAL=B mede, sem corrida, a folga teto(N(v)) − k dos B primeiros testes do descascar com m = k+1 (morre se < 0)
+  if (process.env.SINAL) { const B = +process.env.SINAL; for (const [nome, f] of lista) { const A = process.env.REORDENA ? reordena(f(), +process.env.REORDENA) : f(), n = A.length, k = cliqueGuloso(A), fol = []; let ms = 0;
+      for (let v = 0; v < B && v < n; v++) { const N = [...Array(n).keys()].filter(u => A[v][u]), t1 = performance.now(); fol.push(tPartido3(A, N, k - 1) - k); ms += performance.now() - t1; }
+      console.log(`SINAL | ${nome} | n ${n} | guloso ${k} | folgas dos ${B} primeiros: ${fol.join(" ")} | min ${Math.min(...fol)} | ms ${ms.toFixed(0)}`); }
+    process.exit(0); }
   (async () => { for (const [nome, f] of lista) { const A = process.env.REORDENA ? reordena(f(), +process.env.REORDENA) : f(), t0 = performance.now();
       const res = await new Promise(ok => { const ws = [], fim = {}; let feito = false;
         const acabar = venc => { if (feito) return; feito = true; clearTimeout(tm); ws.forEach(x => x.terminate()); ok({ venc, fim }); };

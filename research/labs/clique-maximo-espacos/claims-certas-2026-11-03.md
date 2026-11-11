@@ -1869,12 +1869,38 @@ dividiu a máquina com ela.]
   descida. As ordens vêm de rng(97) fixo, então um adversário que conhece o método ainda escolhe rótulos contra elas;
   só ordens sorteadas de verdade a cada rodada dão garantia em média, não no pior caso.
 
+## 52. Três ordens só no começo (acréscimo de 2026-11-11)
+
+Pedido do Guilherme: 3 ordens só no topo e no primeiro descascar, 1 na descida (M132). Script:
+`experimentos/corrida-final.js` com `ESCADA=hibrido GULOSO=busca ORDENS=3 ORDENS_DESCE=1 LIMITE=3600000` (os 38
+grafos e, com `REORDENA=4`, J:8:30:0.7 e J:4:40:0.7). A busca comum, com os mesmos nós, levou 0,93× e 0,96× o tempo
+da §51 (P:10:30:0.7:10, J:4:40:0.5): máquina quase igual.
+
+| grafo | caminho | ms agora | ms na §51 | ÷ §51 |
+|---|---|---|---|---|
+| **P:8:40:0.7:12** | 320 vivos, desce 4 | **1021513** | 1052609 | **0,97** |
+| P:6:40:0.7:11 | busca comum vence | 969090 | 934872 | 1,04 |
+| junção 12 Grötzsch | nível 0 | 21115 | 18880 | 1,12 |
+| J:6:40:0.7 | nível 0 | 4365 | 4034 | 1,08 |
+| J:8:30:0.7, rótulos trocados | nível 1, 0 vivos | 121240 | 82959 | 1,46 |
+
+[relato: saídas `FINAL |` e razões por `node -e`, chat de 2026-11-11. Os 38 dão o mesmo vencedor e o mesmo ω da §51.
+J:4:40:0.7 com rótulos trocados: nível 0, 1633 ms.]
+
+- **M133.** Uma ordem na descida não desfaz a piora da M132: P:8:40:0.7:12 fica em 0,97 do tempo da §51. Então o
+  custo extra não está na descida; [hipotese] está no primeiro descascar com m = k+1, em que os 320 vértices
+  sobrevivem e cada um paga os 3 tetos inteiros (nenhum chega ao alvo, então nenhum para cedo). Não foi medido por fase.
+- **M134.** Os ganhos da §51 ficam (junção 12 de Grötzsch e J:6:40:0.7 no nível 0). J:8:30:0.7 com rótulos trocados
+  segue o mesmo caminho da §51 e dá 1,46; [hipotese] é ruído, já que o caminho e as ordens do primeiro descascar são os
+  mesmos.
+- [juizo] O pior caso dos 38 continua sendo P:8:40:0.7:12, perto de 1 milhão de ms, contra 189134 ms com 1 ordem
+  (§47). A troca é a mesma da §51: 3 ordens salvam os grafos de rótulo ruim e pesam nos camuflados.
+
 ## Próximo passo
 
 - Nos sorteados densos, o custo está no descascar de nível 2 (milhares de escadas). Medir se um teto mais barato
   por aresta (degrau só até r pequeno) basta ali, já que a busca comum gasta só 6486 a 49219 nós.
-- Usar 3 ordens só no topo e no primeiro descascar do híbrido, e 1 ordem na descida (M132). Medir nos 38 grafos e
-  nos de rótulos trocados.
+- Medir por fase P:8:40:0.7:12 com `ORDENS=3` (M133): quanto custa o primeiro descascar e quanto custa a descida.
 - Baratear o passo m = ω (M117): no primeiro passo com vivos, rodar `temClique` antes de terminar o descascar.
 - Subir P:t:40:0.7:12 para t = 9 e 10, e ver se a busca comum passa de 1 h (M114).
 - Quando o guloso erra por 1 (M101), subir o alvo: rodar o descascar com alvo k+1 antes do núcleo.

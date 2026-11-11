@@ -1553,6 +1553,58 @@ iguais à força bruta, com o MCQ retomando em 247748 dobras [relato: revisor]. 
 andador com gerador pausado) não é exercitado pela conferência. Não conferido: sem parecer de `revisor-critico`; DIMACS fora do repositório
 (§2.4); uma semente por linha nas famílias.
 
+## 5z. G(60; 0,5): teto em todo teste de largura (2026-11-11)
+
+Item 13 do §6. No C20 (§5y), G(60; 0,5) custava 4,12 vezes o MCQ, quase tudo em testes de largura dos filhos.
+
+**Chaves novas** em `experimentos/misto-andador-cores.js` (todas desligadas por padrão):
+
+- `TETO=c`: todo teste de largura gasta no máximo c·|P|² (o `RAIZ_TETO` do §5y estendido a todos os nós). Pedaço
+  estreito termina o teste barato e entra na corrida; pedaço largo bate no teto e segue ramificando.
+- `PRECO_PULA=c`: com |P| ≤ τ+1 (o teste sempre aprovaria), não roda o teste; entra na corrida só se o banco tem
+  c·|P|², e desconta isso do banco.
+- `CORTA_FIM=1`: o teste aprova assim que restam ≤ τ+1 vértices (dali em diante todo grau é ≤ τ). Mesma decisão, menos
+  custo.
+
+**Correção.** `conferir` (405537 execuções em 36867 grafos, todas iguais à força bruta) com C20 mais cada uma:
+`CORTA_FIM=1`, `CORTA_FIM=1 PRECO_PULA=1`, `CORTA_FIM=1 PRECO_PULA=4`, `TETO=2`.
+
+**Medição.** `sh item13.sh` no scratchpad, mesmos alvos do §5y. C20 = §5y; C22 = C20 + `TETO=1`; C23 = C20 +
+`PRECO_PULA=4`. Razões de custo M ÷ MCQ por `node tempos.js item13-C{20,22,23}.txt`; médias da amostra por `node -e`.
+
+| grafo | C20 (§5y) | C22 | C23 |
+|---|--:|--:|--:|
+| G(60; 0,5), um grafo | 4,12 | 2,95 | **1,52** |
+| G(60; 0,5), média de 10 | 4,48 | 3,04 | **1,63** |
+| G(100; 0,5) | 2,53 | 2,40 | 1,59 |
+| G(60; 0,9), média de 10 | 2,00 | 1,99 | 1,71 |
+| G(100; 0,95), média de 5 | 1,95 | 1,95 | 1,87 |
+| Paley P_29 / P_137 | 4,98 / 2,03 | 2,60 / 2,02 | 2,30 / 1,50 |
+| brock200_2 / p_hat300-1 | 2,07 / 2,30 | 2,07 / 2,21 | 1,71 / 1,61 |
+| san200_0.9_1 | 1,96 | 1,96 | 1,96 |
+| junção 30 C5, união t = 14 | 30570, 126707 | igual | igual |
+| união t = 8 (custo) | 42576 | 42576 | 2442822 |
+| união t = 10 (custo) | 50551 | 50551 | **1008006** |
+
+**Leitura.**
+
+- **C22 ganha ou empata com C20 em custo nas linhas lidas aqui.** G(60; 0,5) cai de 4,12 para 2,95, e Paley P_29 de
+  4,98 para 2,60. A junção e a união ficam com o mesmo custo.
+- **C23 vai mais longe nos sem forma e perde nas uniões médias.** G(60; 0,5) cai para 1,52, os DIMACS e Paley ficam
+  entre 1,50 e 1,96. Mas a união t = 10 custa 19,9 vezes mais que no C20 (1008006 contra 50551), e a t = 8, 2442822
+  contra 42576. O MCQ estoura nessas linhas, então o misto ainda ganha dele, mas perde muito do que o andador dava.
+  [juízo] Na união, os pedaços estreitos da junção têm |P| ≤ τ+1; sem o teste, eles só entram na corrida se o banco
+  paga 4·|P|², e o banco repartido pelo `RAMO` não paga.
+- **`CORTA_FIM` é negativo** (rodada exploratória em chat sobre C20, prazo de 30 s [relato: comandos desta sessão,
+  não salvos em arquivo]). O teste barato deixa testes grandes passarem, e abre corridas caras: G(100; 0,95) volta
+  de 1,95 para 2,84 (253040091), G(100; 0,5) sobe para 3,29 (431579). O teste caro servia de porteiro sem querer.
+- **C22 passa a ser a configuração recomendada.** C23 fica registrada como a melhor nos aleatórios, com a perda na
+  união declarada. [hipótese] Para |P| ≤ τ+1, testar com um limiar menor que τ (por exemplo τ' = 8) separaria os
+  dois: o pedaço estreito da junção (largura 2) passa barato e entra na corrida, e o pedaço denso de G(60; 0,5) falha
+  cedo e não paga corrida. (Testar com τ em |P| ≤ τ+1 sempre aprova, que é o `PULA` do §5y, que perdeu.)
+- Não conferido: sem parecer de `revisor-critico`; DIMACS fora do repositório (§2.4); uma semente por linha nas
+  famílias.
+
 ## 6. Próximos passos sugeridos
 
 1. Provar o "só se" do §2 para ciclos induzidos de comprimento ≥ 5.
@@ -1582,5 +1634,9 @@ andador com gerador pausado) não é exercitado pela conferência. Não conferid
     32 bits o custo segue o tempo, e o misto fica entre 1,63 e 2,72 vezes o tempo do MCQ nos DIMACS.
 12. ~~Atacar o 4,22 de G(60; 0,5) e o 6,45 de G(100; 0,95), os piores custos do C16 que restam (§5w, §5x).~~ Feito
     no §5y: o MCQ que retoma e o teto do teste da raiz levam G(100; 0,95) a 1,95; G(60; 0,5) fica em 4,12.
-13. G(60; 0,5): os testes de largura dos filhos passam e custam caro. Um teste mais barato para quem passa (parar a
-    eliminação quando restam ≤ τ+1 vértices, que dali em diante sempre aprova), ou corrida que não refaz o teste.
+13. ~~G(60; 0,5): os testes de largura dos filhos passam e custam caro. Um teste mais barato para quem passa (parar a
+    eliminação quando restam ≤ τ+1 vértices, que dali em diante sempre aprova), ou corrida que não refaz o teste.~~
+    Feito no §5z: teto c·|P|² em todo teste leva a 2,95 sem perda; o porteiro por preço leva a 1,52, mas perde a
+    união t = 8 a 10.
+14. Juntar os dois do §5z: com |P| ≤ τ+1, testar a largura com limiar menor (τ' pequeno) em vez de pular ou pagar
+    preço, para G(60; 0,5) ficar perto de 1,5 sem perder a união média.

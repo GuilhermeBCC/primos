@@ -4,12 +4,13 @@
 // estado_documental: rascunho
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-11-09
-// atualizado_em: 2026-11-10
+// atualizado_em: 2026-11-11
 // Pedido do Guilherme (2026-11-09, claims-certas §37): corrida final. Dois worker_threads na mesma matriz: a busca
 // comum (omegaContado, ordem dos rótulos) e a escada com alvo (§33) + núcleo (§36, NUCLEO=1: depois do nível 1,
 // k+1 vivos que formam clique dão ω = k+1 (§35); senão a busca comum roda só nos vivos). Sem CEDO. O primeiro que
 // prova vence e encerra o outro; LIMITE ms por grafo. Grafos: as famílias das §29, §33, §34.
 // Base copiada de escada-alvo.js.
+// Acréscimo (2026-11-11, §50): REORDENA=g põe primeiro os vértices de folga ≥ g (mesmo grafo, outros rótulos).
 // Acréscimo (2026-11-10, §49): FOLGA_H=g só deixa o CEDO desistir se a menor folga teto(N(v)) − (m−1) dos testes
 // já feitos for ≥ g (com g = 0 é o CEDO de antes). SINAL=B imprime a folga do teto nos B primeiros testes do nível 1 e sai.
 // Acréscimo (2026-11-10, §48): CEDO_H=B faz o primeiro descascar do híbrido desistir após B testes sem morte e
@@ -307,7 +308,13 @@ else {
       for (let v = 0; v < B && v < n; v++) { const N = [...Array(n).keys()].filter(u => A[v][u]), t1 = performance.now(); fol.push(tPartido3(A, N, k - 1) - k); ms += performance.now() - t1; }
       console.log(`SINAL | ${nome} | n ${n} | guloso ${k} | folgas dos ${B} primeiros: ${fol.join(" ")} | min ${Math.min(...fol)} | ms ${ms.toFixed(0)}`); }
     process.exit(0); }
-  (async () => { for (const [nome, f] of lista) { const A = f(), t0 = performance.now();
+  // §50: REORDENA=g renomeia os vértices para que os de folga teto(N(v)) − k ≥ g (medida no grafo inteiro) venham
+  // primeiro, em folga decrescente; é o mesmo grafo com outros rótulos, e o descascar testa na ordem dos rótulos.
+  function reordena(A, g) { const n = A.length, k = cliqueGuloso(A), fol = [...Array(n).keys()].map(v => { const N = [...Array(n).keys()].filter(u => A[v][u]); return tPartido3(A, N, k - 1) - k; });
+    const ord = [...Array(n).keys()].sort((x, y) => fol[y] - fol[x] || x - y);
+    console.log(`REORDENA | guloso ${k} | folga >= ${g}: ${fol.filter(x => x >= g).length} | folga < 0: ${fol.filter(x => x < 0).length} | de ${n}`);
+    return ord.map(i => ord.map(j => A[i][j])); }
+  (async () => { for (const [nome, f] of lista) { const A = process.env.REORDENA ? reordena(f(), +process.env.REORDENA) : f(), t0 = performance.now();
       const res = await new Promise(ok => { const ws = [], fim = {}; let feito = false;
         const acabar = venc => { if (feito) return; feito = true; clearTimeout(tm); ws.forEach(x => x.terminate()); ok({ venc, fim }); };
         const tm = setTimeout(() => acabar(null), LIMITE);

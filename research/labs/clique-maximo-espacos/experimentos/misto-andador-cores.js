@@ -46,6 +46,8 @@ function largAte0(A, P, tau, ate) { const h = new Map(); for (const v of bits(P)
 // Item 11 do §6 (§5x): a mesma conta de largAte0, com vetores de 32 bits em índices locais 0..m−1 em vez de Map e
 //  BigInt. Mesma ordem de varredura (índice crescente), mesmo desempate, mesmo custo contado: só o tempo muda.
 //  LARG_VELHO=1 volta para largAte0 (conferência de que as duas dão o mesmo resultado e o mesmo custo).
+//  Domínio da igualdade: τ ≥ 0 (com τ < 0 o atalho CEDO cobra m e largAte0 para no grau 0) e n ≤ 512 (BIT e LOC);
+//  com PESO_K=1 o custo deixa de ser igual ao de largAte0.
 const LARG_VELHO = process.env.LARG_VELHO === '1';
 const pc32 = x => { x -= (x >>> 1) & 0x55555555; x = (x & 0x33333333) + ((x >>> 2) & 0x33333333); return (((x + (x >>> 4)) & 0x0f0f0f0f) * 0x01010101) >>> 24; };
 const LOC = new Int32Array(512), CEDO = process.env.CEDO !== '0', PESO_K = process.env.PESO_K === '1'; // CEDO=0 desliga o atalho do 1º passo (§5x)

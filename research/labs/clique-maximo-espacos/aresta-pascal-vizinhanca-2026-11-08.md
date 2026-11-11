@@ -1425,16 +1425,23 @@ pelo custo de cada parte. Com o teste antigo (`Map` + BigInt), C16 do §5w, `ite
 teste gasta 95–291 ns por unidade nos DIMACS, e o MCQ 15–33 ns (`item11e-V1.txt`). No san200_0.9_1 o teste é 94%
 do tempo do misto.
 
-**2. Onde estava o tempo.** Uma cópia instrumentada no scratchpad (`perfil/`) separou as partes no brock200_2:
-4072 testes, 366 ms no total, 327 ms em **montar a tabela** e 16 ms no laço da eliminação. Montar era quebrar cada
-linha BigInt de A[P] em bits, e isso nunca entrou no custo. Quase todo teste passava do primeiro passo (montaram
+**2. Onde estava o tempo (indício).** Uma cópia instrumentada no scratchpad (`perfil/`) separou as partes no
+brock200_2: 4072 testes, 366 ms no total, 327 ms em **montar a tabela** e 16 ms no laço da eliminação. O revisor
+rodou a mesma cópia e obteve 303, 273 e 12 ms [relato: revisor]. Ressalva: a cópia é uma **versão intermediária**
+(vetores de 32 bits no laço, montagem ainda quebrando BigInt em bits), não o teste antigo com `Map`, e o relógio
+embutido pesa. Então isso é indício, não medida do teste antigo. O que sustenta o conserto é o item 4: a montagem
+nova derrubou o tempo. Montar era quebrar cada linha BigInt de A[P] em bits, e isso nunca entrou no custo. Quase todo teste passava do primeiro passo (montaram
 4067 de 4072), então pular a montagem quando o 1º passo já reprova (`CEDO`, padrão ligado) quase não ajudou.
 
 **3. O conserto.** `largAte1` faz a mesma conta com vetores de 32 bits:
 
 - A vira palavras uma vez por grafo (`palavras(A)`), e cada linha da tabela é um E de palavras com P.
-- Mesma ordem de varredura (índice crescente), mesmo desempate, mesmo custo contado: só o tempo muda.
+- Mesma ordem de varredura (índice crescente), mesmo desempate, mesmo custo contado: só o tempo muda. Vale para
+  τ ≥ 0, que é todo uso real; com τ < 0 o atalho `CEDO` cobra m unidades e o velho para no grau 0, e os custos
+  diferem [relato: revisor, `tau=-1`, 215 contra 220]. Vale para n ≤ 512, limite do `BIT` e do `LOC`.
 - `LARG_VELHO=1` volta para o teste antigo.
+- O revisor comparou as duas funções direto em 20000 casos aleatórios (n de 1 a 300, bordas 31/32/33/63/64/65/…,
+  `ate` finito, `CEDO` ligado e desligado): decisão e custo iguais em todos [relato: revisor, `rev/teste.js`].
 
 Conferência:
 
@@ -1457,13 +1464,21 @@ Conferência:
 | G(100; 0,9) | 1,95 | 14,39 | 2,53 | 50 | 34 |
 
 - Nos DIMACS, a unidade do teste novo custa 20 a 23 ns, a mesma ordem da do MCQ (12 a 35 ns). **O custo agora segue
-  o tempo:** o misto leva de 1,63 a 2,72 vezes o tempo do MCQ, perto da razão de custo (1,93 a 2,30).
-- A união t = 14 termina com o mesmo custo (126707) nos dois testes. A amostra de 10 G(60; 0,5) leva 17 ms contra 42
-  ms do velho (`item11e-V*.txt`, linha `60 | 0.5`).
+  o tempo de perto, não exatamente:** o misto leva de 1,63 a 2,72 vezes o tempo do MCQ, contra razão de custo de 1,93
+  a 2,30. Nos dois piores (san200_0.9_1 2,72 contra 1,96; G(100; 0,9) 2,53 contra 1,95) o tempo ainda passa do custo.
+- **As razões de tempo têm ruído de uns 20% ou mais.** O revisor rodou o brock200_2 de novo duas vezes por lado:
+  custo igual (2934113) nas quatro, teste de largura 45–47 ms novo contra 193–206 ms velho, misto 110–117 ms contra
+  250–271 ms, mas razão M ÷ MCQ de 1,9 a 2,3, não 1,63 [relato: revisor]. No mesmo `item11e`, o MCQ da linha
+  `10 | 90` da união estourou 60 s numa execução e fechou em 25213 ms na outra. Leia as duas casas decimais da tabela
+  como ordem de grandeza.
+- A união t = 14 termina com o mesmo custo (126707) nos dois testes, mas levou 38 ms no novo contra 15 ms no velho:
+  aqui o novo não ganhou, e com tempos tão curtos não dá para separar ruído de diferença. A amostra de 10
+  G(60; 0,5) leva 17 ms contra 42 ms do velho (`item11e-V*.txt`, linha `60 | 0.5`).
 - Os grafos pequenos (Paley, G(60; ·)) rodam em poucos ms, e lá a razão de tempo é ruído de relógio.
 
 **Negativo, fica registrado.** Cobrar K palavras por grau (`PESO_K=1`, `item11d.txt`) não mexeu no tempo por unidade
-(o tempo estava na montagem, não no grau) e fez a união t = 14 estourar em 60 s. Fica desligado.
+(o tempo estava na montagem, não no grau) e fez a união t = 14 estourar em 60 s. Fica desligado. Com `PESO_K=1`
+o custo deixa de ser igual ao do teste antigo, que não tem essa opção.
 
 - O teste novo é o padrão. O `CEDO` fica ligado; não muda o custo.
 - Não conferido: sem parecer de `revisor-critico`; DIMACS fora do repositório (§2.4); uma execução por lado em

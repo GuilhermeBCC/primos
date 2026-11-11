@@ -1628,6 +1628,10 @@ iguais à força bruta.
 - C25 = C22 + `PRECO_PULA=2`;
 - C26 = C20 + `PRECO_PULA=1`, sem o `TETO`.
 
+As duas chaves não se somam. Com |P| ≤ τ+1, o preço decide sozinho e o `TETO` é ignorado. O `TETO` só vale com
+|P| > τ+1 [relato: revisor, leitura da linha 177]. Por isso C24 e C26 dão o mesmo custo em G(60; 0,5), na união e em
+P_53, e diferem só onde há pedaço grande.
+
 Razões de custo por `node tempos.js item14-C2{2,4,5,6}.txt`; médias da amostra por `node medias.js` (mesma pasta).
 
 | grafo | C22 | C24 | C25 | C26 |
@@ -1645,8 +1649,12 @@ Razões de custo por `node tempos.js item14-C2{2,4,5,6}.txt`; médias da amostra
 **Leitura.**
 
 - **Nenhuma combinação ganha em tudo.** C24 (preço 1) ganha nos DIMACS, nos aleatórios densos e na união t = 10, mas
-  perde em G(60; 0,5) (3,04 → 3,30) e em Paley P_53 a P_109. C25 (preço 2) é a melhor em G(60; 0,5) (2,56) e Paley,
-  mas a união t = 10 fica 10 vezes mais cara que no C22.
+  perde em G(60; 0,5) (3,04 → 3,30) e em Paley P_53 a P_109. C25 (preço 2) é a melhor **em custo** em G(60; 0,5)
+  (2,56), G(100; 0,5), G(60; 0,9) e Paley P_109 e P_137. Mas perde em P_53 (3,19 contra 2,75), e a união t = 10
+  fica 10 vezes mais cara que no C22.
+- **Em tempo, o G(60; 0,5) diz o contrário.** No grafo único, o tempo M ÷ MCQ é 4,00 no C22, 6,00 no C24, 13,00 no C25
+  e 9,00 no C26. O MCQ leva poucos ms ali, então é ruído de relógio em boa parte, mas a vitória do C25 nessa linha
+  é só em custo.
 - **A meta de G(60; 0,5) perto de 1,5 sem perder a união não foi atingida.** O mais perto sem perder a união é o C22
   (3,04 na média).
 - [juízo] O preço não separa "pedaço estreito" de "pedaço denso": os dois têm |P| ≤ τ+1 e pagam o mesmo. O que os

@@ -10,6 +10,8 @@
 // k+1 vivos que formam clique dão ω = k+1 (§35); senão a busca comum roda só nos vivos). Sem CEDO. O primeiro que
 // prova vence e encerra o outro; LIMITE ms por grafo. Grafos: as famílias das §29, §33, §34.
 // Base copiada de escada-alvo.js.
+// Acréscimo (2026-11-11, §54): ADAPTA=B: no descascar, depois de B testes da rodada 1, se as ordens extras baixaram o
+// teto em média menos de 1, desliga as extras até o fim daquele descascar.
 // Acréscimo (2026-11-11, §54): com ORDENS>1, SINAL imprime "folga em 1 ordem/folga no mínimo das ordens".
 // Acréscimo (2026-11-11, §53): o híbrido imprime ms até o teto, do primeiro descascar e total; SO_ESC=1 roda só a
 // escada (sem a thread da busca comum dividindo a máquina).
@@ -237,18 +239,19 @@ function tPartido3(A, W, alvo = -Infinity) { if (!W.length) return 0; if (!COM) 
 function descascar(A, m, nivel) { const n = A.length, vivo = new Set([...Array(n).keys()]), E = new Set(), k = (a, b) => a < b ? a * n + b : b * n + a;
   for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) if (A[i][j]) E.add(k(i, j));
   const viz = v => [...vivo].filter(u => u !== v && E.has(k(u, v)));
-  let mudou = true, rodada = 0, testados = 0, mortos = 0, minFolga = Infinity;
+  let mudou = true, rodada = 0, testados = 0, mortos = 0, minFolga = Infinity, quedas = 0, nQ = 0; const ord0 = ordensAgora;
   while (mudou) { mudou = false; rodada++;
-    for (const v of [...vivo]) { const N = viz(v), tt = N.length < m - 1 ? -1 : tetoOrd(A, N, m - 2); if (rodada === 1) minFolga = Math.min(minFolga, tt - (m - 1)); if (N.length < m - 1 || tt < m - 1) { vivo.delete(v); for (const u of N) E.delete(k(u, v)); mudou = true; mortos++; }
-      if (rodada === 1 && ++testados === CEDO && mortos === 0 && minFolga >= FOLGA) return { vivos: vivo.size, vivo: [...vivo], desistiu: true }; }
+    for (const v of [...vivo]) { const N = viz(v), tt = N.length < m - 1 ? -1 : tetoOrd(A, N, m - 2); if (rodada === 1 && ADAPTA && ordensAgora > 1 && N.length >= m - 1) { quedas += ultimoT1 - tt; nQ++; if (nQ === ADAPTA && quedas / nQ < 1) ordensAgora = 1; } if (rodada === 1) minFolga = Math.min(minFolga, tt - (m - 1)); if (N.length < m - 1 || tt < m - 1) { vivo.delete(v); for (const u of N) E.delete(k(u, v)); mudou = true; mortos++; }
+      if (rodada === 1 && ++testados === CEDO && mortos === 0 && minFolga >= FOLGA) { ordensAgora = ord0; return { vivos: vivo.size, vivo: [...vivo], desistiu: true }; } }
     if (nivel >= 2 && !mudou) for (const e of [...E]) { const a = Math.floor(e / n), b = e % n; if (!vivo.has(a) || !vivo.has(b)) { E.delete(e); continue; }
       const W = [...vivo].filter(u => u !== a && u !== b && E.has(k(u, a)) && E.has(k(u, b)));
       if (W.length < m - 2 || tPartido3(A, W, m - 3) < m - 2) { E.delete(e); mudou = true; } } }
-  return { vivos: vivo.size, vivo: [...vivo] }; }
-const BB = process.env.BB === "1", NUCLEO = +(process.env.NUCLEO || 0); let CEDO = +(process.env.CEDO || 0); const FOLGA = +(process.env.FOLGA_H || 0), ORDENS = +(process.env.ORDENS || 1), ORDENS_DESCE = +(process.env.ORDENS_DESCE || ORDENS); let ordensAgora = ORDENS;
+  ordensAgora = ord0; return { vivos: vivo.size, vivo: [...vivo] }; }
+const BB = process.env.BB === "1", NUCLEO = +(process.env.NUCLEO || 0); let CEDO = +(process.env.CEDO || 0); const FOLGA = +(process.env.FOLGA_H || 0), ORDENS = +(process.env.ORDENS || 1), ORDENS_DESCE = +(process.env.ORDENS_DESCE || ORDENS); let ordensAgora = ORDENS; const ADAPTA = +(process.env.ADAPTA || 0);
 // §51: o teto depende da ordem de W (desempates); com ORDENS=r roda tPartido3 em W e em r−1 ordens sorteadas (rng(97) a
 // cada chamada) e fica com o menor, parando assim que ele já basta (≤ alvo). Cada ordem dá um teto válido.
-function tetoOrd(A, W, alvo) { let t = tPartido3(A, W, alvo); if (ordensAgora <= 1) return t; const r = rng(97);
+let ultimoT1 = 0; // §54: teto da primeira ordem na última chamada de tetoOrd
+function tetoOrd(A, W, alvo) { let t = tPartido3(A, W, alvo); ultimoT1 = t; if (ordensAgora <= 1) return t; const r = rng(97);
   for (let i = 1; i < ordensAgora && t > alvo; i++) { const W2 = [...W]; for (let a = W2.length - 1; a > 0; a--) { const b = Math.floor(r() * (a + 1)); [W2[a], W2[b]] = [W2[b], W2[a]]; } t = Math.min(t, tPartido3(A, W2, alvo)); }
   return t; }
 // refaz o sorteio de plantado() com a mesma semente para saber quais vértices formam o clique plantado

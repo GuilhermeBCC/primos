@@ -4,7 +4,7 @@
 // estado_documental: rascunho
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-11-09
-// atualizado_em: 2026-11-10
+// atualizado_em: 2026-11-11
 // Pedido do Guilherme (2026-11-09, claims-certas §39, M100): onde a escada trava na junção de t cópias de G(m,p).
 // Roda o caminho do worker "esc" de corrida-final.js numa só thread e mede cada fase: guloso, teto do topo
 // (tPartido3 com alvo k), descascar de nível 1 (cada vértice testado, com |N| e ms; detalha os testes ≥ 1000 ms)
@@ -272,9 +272,20 @@ const PECA = +(process.env.PECA || 0), SO_GULOSO = process.env.SO_GULOSO === "1"
 function temClique(A, V0, m) { let achou = false; function cores(P) { const cl = []; for (const v of P) { let c = 0; while (cl[c] && cl[c].some(u => A[v][u])) c++; (cl[c] = cl[c] || []).push(v); } const o = []; cl.forEach((x, c) => x.forEach(v => o.push([v, c + 1]))); return o; }
   (function rec(t, P) { nosBB++; if (achou) return; if (t >= m) { achou = true; return; } if (!P.length) return; const o = cores(P); for (let i = o.length - 1; i >= 0 && !achou; i--) { const [v, c] = o[i]; if (t + c < m) return; rec(t + 1, o.slice(0, i).map(([u]) => u).filter(u => A[v][u])); } })(0, V0); return achou; }
 const pj = (H, t) => embaralha(perturba(juncao(H, t), 20, H.length, rng(11)), rng(5));
+// Acréscimo (2026-11-11, §50): REORDENA=g usa reordena() copiada de corrida-final.js (mesmo grafo, outros rótulos).
+function reordena(A, g) { const n = A.length, k = cliqueGuloso(A), fol = [...Array(n).keys()].map(v => { const N = [...Array(n).keys()].filter(u => A[v][u]); return tPartido3(A, N, k - 1) - k; });
+  const ord = [...Array(n).keys()].sort((x, y) => fol[y] - fol[x] || x - y);
+  console.log(`REORDENA | guloso ${k} | folga >= ${g}: ${fol.filter(x => x >= g).length} | folga < 0: ${fol.filter(x => x < 0).length} | de ${n}`);
+  // o teto depende dos rótulos (desempates); repete: mede a folga dos 20 primeiros nos rótulos novos e manda os que
+  // falham para o fim, até 8 vezes
+  let B = ord.map(i => ord.map(j => A[i][j]));
+  for (let it = 1; it <= 8; it++) { const f20 = [...Array(20).keys()].map(v => tPartido3(B, [...Array(n).keys()].filter(u => B[v][u]), k - 1) - k), ruins = f20.map((x, i) => x < g ? i : -1).filter(i => i >= 0);
+    console.log(`REORDENA | volta ${it} | folgas dos 20 primeiros: ${f20.join(" ")}`); if (!ruins.length) break;
+    const o2 = [...[...Array(n).keys()].filter(i => !ruins.includes(i)), ...ruins]; B = o2.map(i => o2.map(j => B[i][j])); }
+  return B; }
 const [t, m, p] = [+(process.argv[2] || 8), +(process.argv[3] || 30), +(process.argv[4] || 0.7)];
 const LIM = +(process.env.LIMITE || 3600000); setTimeout(() => { console.log(`PERFIL | interrompido em ${LIM} ms`); process.exit(0); }, LIM).unref();
-const H = PECA ? plantado(m, p, PECA, rng(31)) : sorteado(m, p, rng(31)), A = pj(H, t), V = [...Array(A.length).keys()];
+const H = PECA ? plantado(m, p, PECA, rng(31)) : sorteado(m, p, rng(31)), A0 = pj(H, t), A = process.env.REORDENA ? reordena(A0, +process.env.REORDENA) : A0, V = [...Array(A.length).keys()];
 const wp = omega(H, [...Array(m).keys()]);
 console.log(`PERFIL | juncao de ${t} ${PECA ? `plantado(${m},${p},${PECA})` : `G(${m},${p})`} sem 20 arestas | n ${A.length} | ω(peça) ${wp} | t·ω(peça) ${t * wp}`);
 let T = performance.now(); const k = cliqueGuloso(A); console.log(`PERFIL | guloso ${k} | ${(performance.now() - T).toFixed(0)} ms${SO_GULOSO ? ` | guloso velho ${cliqueGulosoLista(A)[0].length}` : ""}`);

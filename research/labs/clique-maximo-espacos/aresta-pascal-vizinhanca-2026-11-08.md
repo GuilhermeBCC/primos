@@ -1729,35 +1729,44 @@ de cada bloco são F), unida a G(40; 0,5), como a união do script:
   sementes repetem o mesmo grafo.
 
 **Medição.** `sh item16.sh`: C22 e C27 (`TAU_PEQ=4`), base do §5z, prazo de 10 s. Comparação por
-`node item16cmp.js` (94 linhas = 3 sementes × as famílias acima).
+`node item16cmp2.js <scratchpad>`. A família `familias` com nome "uniao" casa **duas** famílias do script: C5 +
+G(40; 0,5) e C5 + Paley P_53. Nenhuma usa `SEM`, então entram só com a semente 0. Total: 89 linhas.
 
-**C27 contra C22.** C27 é pior em 4 linhas, melhor em 14 e igual em 76.
+Correção desta medição: a primeira versão (`item16cmp.js`) usava só os 6 primeiros caracteres do nome da família.
+Ela fundia as duas uniões, contava 3 vezes a mesma instância e chamava de perda uma linha que o C22 nem rodou. O
+revisor achou o defeito [relato: revisor, `rev16b.js`], e os números abaixo vêm da versão corrigida.
 
-- As 4 perdas são todas com t = 3 (o menor tamanho): JK6 2,06, 2,44 e 1,22; JK5 2,23 (custo C27 ÷ C22).
-- Os ganhos vêm da união com C5 em t = 4 e 6 (0,64 e 0,92), de JC t = 4 (0,92 a 0,95) e de JK8 (0,73 a 0,99). Em
-  JK8 com t = 4 e semente 0, só o C27 termina (33606254); o C22 estoura.
+**C27 contra C22** (custo). C27 é pior em 4 linhas, melhor em 11 e igual em 74.
+
+- As 4 perdas são todas com t = 3 (o menor tamanho): JK6 2,06, 2,44 e 1,22; JK5 2,23. São perdas em custo; em JK6
+  t = 3, semente 1, o tempo foi 12 ms contra 13 ms [relato: revisor].
+- Os ganhos vêm de C5 + G(40; 0,5) t = 4 (0,88), C5 + Paley t = 4 e 6 (0,64 e 0,92), JC t = 4 (0,92 a 0,95) e JK8
+  (0,73 a 0,99). Em JK8 com t = 4 e semente 0, só o C27 termina (33606254); o C22 estoura.
 - [juízo] τ' = 4 não está ajustado à junção de C5 do jeito que τ' = 2 estava (§5z3): a pior perda é 2,44, em grafo
-  pequeno, contra 83,5 do τ' = 2.
+  pequeno, contra 83,5 do τ' = 2. O apoio é de 3 sementes.
 
-**O misto contra o MCQ, por família** (C27; por `node -e` sobre a saída de `item16cmp.js`):
+**O misto contra o MCQ, por família** (C27, mesma saída de `item16cmp2.js`). Razão de tempo só nas linhas com MCQ ≥
+100 ms:
 
-| família | linhas | misto < MCQ | misto ≥ MCQ (pior razão) | só o misto termina | os dois estouram |
-|---|--:|--:|--:|--:|--:|
-| união com C5 | 15 | 9 | 0 | 6 | 0 |
-| JA (Q3) | 15 | 3 | 12 (1,98) | 0 | 0 |
-| JB (Petersen) | 15 | 9 | 3 (1,11) | 3 | 0 |
-| JC (compl. C7) | 15 | 6 | 0 | 6 | 3 |
-| JK5 | 9 | 4 | 5 (1,96) | 0 | 0 |
-| JK6 | 9 | 6 | 1 (1,95) | 0 | 2 |
-| JK7 | 9 | 3 | 5 (1,97) | 0 | 1 |
-| JK8 | 7 | 0 | 4 (1,89) | 1 | 2 |
+| família | linhas | misto < MCQ | misto ≥ MCQ | pior razão de custo | pior razão de tempo | só o misto termina | os dois estouram |
+|---|--:|--:|--:|--:|--:|--:|--:|
+| C5 + G(40; 0,5) | 5 | 3 | 0 | 0,59 | — | 2 | 0 |
+| C5 + Paley P_53 | 4 | 3 | 0 | 0,66 | — | 1 | 0 |
+| JA (Q3) | 15 | 3 | 12 | 1,98 | — | 0 | 0 |
+| JB (Petersen) | 15 | 9 | 3 | 1,11 | 0,26 | 3 | 0 |
+| JC (compl. C7) | 15 | 6 | 0 | 0,63 | 0,10 | 6 | 3 |
+| JK5 | 9 | 4 | 5 | 1,96 | 2,87 | 0 | 0 |
+| JK6 | 9 | 6 | 1 | 1,95 | 3,00 | 0 | 2 |
+| JK7 | 9 | 3 | 5 | 1,97 | 2,94 | 0 | 1 |
+| JK8 | 8 | 0 | 4 | 1,89 | 3,01 | 1 | 3 |
 
-- **O misto nunca passa de 1,98 vezes o MCQ** nessas 94 linhas. Isso cabe na conta da corrida com o MCQ que retoma
-  (§5y), que permite até cerca de 3 vezes (o MCQ uma vez, o andador até o dobro); aqui o andador gastou perto de uma
-  vez o MCQ.
-- **Quando ganha, ganha muito:** em 16 linhas só o misto termina em 10 s.
-- **Onde perde** (JA, JK5, JK7, JK8): o MCQ já é rápido ali e a corrida paga o andador em vão. [hipótese] Com largura
-  5 a 8 o andador guarda até ~2^largura estados por passo, e o MCQ com cores resolve esses pedaços antes.
+- **Em custo, o misto nunca passa de 1,98 vezes o MCQ** nessas 89 linhas. Em tempo chega a 3,01 (JK8). As duas
+  cabem na conta da corrida com o MCQ que retoma (§5y): até cerca de 3 vezes o MCQ (ele uma vez, o andador até o
+  dobro). Em custo, o andador gastou perto de uma vez o MCQ.
+- **Quando ganha, ganha muito:** em 13 linhas só o misto termina em 10 s.
+- **Onde perde** (JA, JK5, JK7, JK8): o MCQ já é rápido ali e a corrida paga o andador em vão. As razões ficam
+  perto de 2 em todas as larguras, de 3 (JA) a 8. [hipótese] O que decide é o orçamento da corrida, não a largura:
+  quando o MCQ vence, a corrida custa perto de 2 vezes, qualquer que seja a largura.
 - **Recomendação:** C27 continua o padrão.
 - Não conferido: sem parecer de `revisor-critico`; três sementes; prazo de 10 s; famílias fora do repositório (cópia
   no scratchpad).
@@ -1803,6 +1812,7 @@ de cada bloco são F), unida a G(40; 0,5), como a união do script:
 16. ~~Testar o C27 em famílias de largura 3 e 4 (junção de grafos de largura 3 ou 4, unida a um pedaço sem forma),
     para ver se o τ' = 4 do §5z3 não está ajustado à junção de C5.~~ Feito pelo revisor no §5z3: o C27 não perde, o
     C30 perde até 83,5 vezes. Falta: mais sementes, e largura 5 a 8 (o C27 também deve perder lá). Feito no §5z4:
-    o C27 perde em 4 de 94 linhas (no máximo 2,44, em t = 3), e o misto nunca passa de 1,98 vezes o MCQ.
+    o C27 perde em 4 de 89 linhas (no máximo 2,44, em t = 3), e o misto nunca passa de 1,98 vezes o MCQ em custo
+    (3,01 em tempo).
 17. Levar as famílias JA a JK8 e a chave `SEM` do `scratchpad/item16/` para o script do repositório, para que o §5z4
     se regenere sem a cópia.

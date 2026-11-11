@@ -1362,11 +1362,14 @@ aparecer. Com um banco por ramo, cada filho gasta só a sua parte.
 
 **Regra** (`RAMO=1` em `experimentos/misto-andador-cores.js`). Antes de descer no filho i (contando de trás para a
 frente, ainda restam no máximo i+1 filhos), o nó entrega ao filho ⌊saldo/(i+1)⌋ e guarda o resto. A sobra do filho
-volta ao nó. O dinheiro só muda de mão, então a cota do §5u continua valendo: total dos testes ≤ banco inicial +
-κ·pinturas + um passo.
+volta ao nó. O dinheiro só muda de mão, e a poda, a corrida e a raiz não criam nem somem saldo [relato: revisor,
+leitura do código]. A cota do §5u fica mais frouxa: com um banco só, o saldo nunca passa de um passo abaixo de zero.
+Com bolsos separados, cada teste começado com saldo próprio ≥ 0 pode passar um passo. Então o total dos testes ≤ banco
+inicial + κ·pinturas + um passo **por teste iniciado**. [juízo] Isso continua limitado, mas não é mais "um passo" só.
 
 **Correção.** `conferir` com `RAMO=1` sobre C9, C11 (`ADIADO=1 MMD=1`) e C15 (`RHO=0.5 MMD=1`): nas três, 405537
-execuções em 36867 grafos, todas iguais à força bruta.
+execuções em 36867 grafos, todas iguais à força bruta (três comandos `conferir` nesta sessão, mesmo total nas
+três; o revisor reproduziu o de C16).
 
 **Medição.** `sh item10.sh` no scratchpad, mesmos alvos do `item9.sh`; saída `item10-C16.txt`, `item10-C17.txt`,
 `item10-C18.txt`. Razões por `node razoes.js item9-C9.txt item10-C16.txt`. Base: `COTA_DENTRO=0 TAUS=c40 ORD_A=mg
@@ -1395,13 +1398,17 @@ Todas as razões são custo M ÷ custo MCQ da mesma linha. Vêm de `node razoes.
 
 **Leitura.**
 
-- **C16 ganha ou empata em todas as linhas contra C9, em custo.** A união e a junção ficam com o mesmo custo
-  (126707 e 30570): o ramo que leva à junção recebe saldo próprio. G(60; 0,5) cai de 9,18 para 4,22.
-- **C17 e C18 ficam baratos nos sem forma, mas continuam perdendo a união** (C17 paga 66356539 em t = 14, C18
-  estoura). Lá o banco por ramo não basta: no C17 falta o preço cheio, no C18 a raiz fica sem o crédito.
+- **C16 ganha ou empata nas linhas da tabela contra C9, em custo.** Fora da tabela, piora pouco em três DIMACS:
+  brock200_4 1,90 → 1,94, p_hat300-2 1,93 → 1,96, sanr200_0.7 1,89 → 1,93 [relato: revisor, `razoes.js`]. A união
+  e a junção ficam com o mesmo custo (126707 e 30570): o ramo que leva à junção recebe saldo próprio. G(60; 0,5) cai
+  de 9,18 para 4,22.
+- **C17 e C18 ficam baratos em G(n; 0,5), brock, p_hat e Paley, mas não em tudo.** C18 paga 4,20 em G(60; 0,9),
+  3,82 em G(100; 0,9) e 3,99 no san200_0.9_1; C17 paga 2,38 em G(100; 0,9) [relato: revisor, `razoes.js`]. E os dois
+  continuam perdendo a união (C17 paga 66356539 em t = 14, C18 estoura). Lá o banco por ramo não basta: no C17 falta o preço cheio, no C18 a raiz fica sem o crédito.
   [juízo] As causas do §5v continuam valendo para eles.
 - **O custo não segue o tempo no san200_0.9_1.** Com `RAMO=1` o custo cai de 3,81 para 1,96, mas o tempo sobe de
-  10,65 para 26,45 vezes o do MCQ (36584 ms e 78780 ms, por `node -e`). O teste de largura é 49% do custo ali
+  10,65 para 26,45 vezes o do MCQ (36584 ms e 78780 ms, por `node -e`). É uma execução por lado, e o MCQ variou
+  entre as duas (3434 e 2979 ms); a direção é clara, o número exato tem ruído. O teste de largura é 49% do custo ali
   (larg 134199732 de 273356330). [hipótese] Uma unidade do teste de largura custa mais tempo que uma unidade do
   MCQ, como o §5u já tinha visto para o andador. Sem essa calibração, "ganha em custo" não quer dizer "ganha em
   tempo".

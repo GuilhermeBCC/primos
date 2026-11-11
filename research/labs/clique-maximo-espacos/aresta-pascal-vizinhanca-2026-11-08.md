@@ -1484,6 +1484,69 @@ o custo deixa de ser igual ao do teste antigo, que não tem essa opção.
 - Não conferido: sem parecer de `revisor-critico`; DIMACS fora do repositório (§2.4); uma execução por lado em
   cada linha de tempo.
 
+## 5y. Os dois piores: o MCQ da corrida retoma, e o teste da raiz ganha teto (2026-11-11)
+
+Item 12 do §6. Os dois piores custos do C16 (§5w) eram 4,22 em G(60; 0,5) e 6,45 em G(100; 0,95).
+
+**Diagnóstico.**
+
+- **G(100; 0,95):** uma corrida só, na raiz, que o MCQ venceu depois de 14 dobras. A cada rodada perdida o MCQ
+  **recomeçava do zero**: a soma das tentativas do MCQ dá cerca de 2·b_final, e a do andador outro tanto. Com b_final
+  entre o MCQ e o dobro dele, isso dá 4 a 8 vezes o MCQ [conta, §5t].
+- **G(60; 0,5):** o teste de largura é 75% do custo (larg 54184 de 72311, `item10-C16.txt`). Limitar só o teste da
+  raiz quase não mexe (72311 → 70576, abaixo), então o gasto está nos testes dos filhos.
+
+**Duas chaves novas** em `experimentos/misto-andador-cores.js`:
+
+- `RETOMA=1`: na corrida, o MCQ puro é um gerador (`puroG`). Quando passa do orçamento, ele pausa, e na rodada
+  seguinte continua de onde parou. É a mesma árvore e a mesma poda; o recorde que o andador acha no caminho só ajuda.
+  Quando o MCQ vence, ele custa um MCQ só, e o andador gastou no máximo cerca do mesmo [juízo, pela dobra].
+- `RAIZ_TETO=c`: o teste da raiz gasta no máximo c·n²; o resto do crédito inicial fica para os filhos (repartido pelo
+  `RAMO`).
+
+**Correção.** `conferir` (405537 execuções em 36867 grafos, todas iguais à força bruta) com:
+
+- `RETOMA=1`;
+- `RETOMA=1 ORC0=1`, que força muitas pausas e retomadas;
+- `RETOMA=1 RAIZ_TETO=1` e `=2`;
+- `RETOMA=1 RAIZ_TETO=1 PULA=1`.
+
+**Medição.** `sh item12.sh` no scratchpad, mesmos alvos do §5w. Base `COTA_DENTRO=0 TAUS=c40 ORD_A=mg CONTA_MF=1
+KAPPA=1 BANCO0=1 RAMO=1`; C16 = base, C21 = base + `RETOMA=1`, C20 = base + `RETOMA=1 RAIZ_TETO=1`. Razões de custo
+M ÷ MCQ por `node tempos.js item12-C{16,21,20}.txt`; médias da amostra por `node -e` sobre as linhas `n | p | Q`.
+
+| grafo | C16 (§5w) | C21 | C20 |
+|---|--:|--:|--:|
+| G(100; 0,95), um grafo | 6,45 | 2,84 | **1,95** |
+| G(100; 0,95), média de 5 | 5,00 | 2,42 | **1,95** |
+| G(60; 0,9), um grafo | 4,19 | 2,09 | **2,02** |
+| G(60; 0,9), média de 10 | 4,61 | 2,37 | **2,00** |
+| Paley P_29 | 7,49 | 4,84 | 4,98 |
+| G(60; 0,5), um grafo | 4,22 | 4,22 | 4,12 |
+| G(60; 0,5), média de 10 | 4,61 | 4,61 | 4,48 |
+| DIMACS (7 grafos) | 1,93 a 2,30 | igual | igual |
+| junção 30 C5, união t = 14 | 30570, 126707 | igual | igual |
+
+- **C20 ganha ou empata em custo em todas as linhas contra C16.** G(100; 0,95) cai de 6,45 para 1,95, e G(60; 0,9)
+  de 4,19 para 2,02. A união e a junção ficam iguais.
+- **O tempo acompanha:** G(100; 0,95) leva 2,84 vezes o tempo do MCQ no C20, contra 5,40 no C16. Nos DIMACS fica entre
+  1,54 e 2,57 no C20, e entre 1,70 e 2,66 no C16 (com o ruído do §5x).
+- **G(60; 0,5) não foi resolvido:** 4,12 a 4,48. O gasto lá está nos testes de largura dos filhos, que passam.
+
+**Tentativas que não ganharam** (rodadas exploratórias em chat, `familias` sobre junção, união, G(n; 0,5) e
+G(n; 0,95), prazo de 30 ou 60 s por execução, sobre C16 [relato: comandos desta sessão, não salvos em arquivo]):
+
+- `RHO=0` (sem o crédito n·τ² da raiz): G(60; 0,5) 41203 (2,41), G(100; 0,95) 174341234 (1,95), mas a união t = 10
+  **estoura**. Com `KAPPA=2` a união volta (t = 14: 140006), mas G(60; 0,5) fica em 58112 e G(100; 0,9) piora para
+  118166624. Com `KAPPA=4` piora tudo.
+- `ORDEM=MA` e `FRAC_A=0.5`: G(100; 0,95) 411945120 e 411950121, com a união mais cara. O `RETOMA` é melhor.
+- `PULA=1` (pular o teste quando |P| ≤ τ+1, que sempre aprova): G(60; 0,5) cai para 53424, mas G(100; 0,5) sobe para
+  453494 e G(60; 0,9) para 660948. O teste, mesmo abortado, servia de filtro: sem ele, o misto entra em corridas
+  pequenas que o MCQ vence com sobra. Fica desligado.
+
+**C20 passa a ser o padrão em custo.** Não conferido: sem parecer de `revisor-critico`; DIMACS fora do repositório
+(§2.4); uma semente por linha nas famílias.
+
 ## 6. Próximos passos sugeridos
 
 1. Provar o "só se" do §2 para ciclos induzidos de comprimento ≥ 5.
@@ -1511,4 +1574,7 @@ o custo deixa de ser igual ao do teste antigo, que não tem essa opção.
 11. ~~Calibrar a unidade de custo do teste de largura contra o tempo, como o §5u fez com o andador. No san200_0.9_1 o
     custo cai com `RAMO=1` e o tempo sobe (§5w).~~ Feito no §5x: o tempo estava em montar a tabela; com palavras de
     32 bits o custo segue o tempo, e o misto fica entre 1,63 e 2,72 vezes o tempo do MCQ nos DIMACS.
-12. Atacar o 4,22 de G(60; 0,5) e o 6,45 de G(100; 0,95), os piores custos do C16 que restam (§5w, §5x).
+12. ~~Atacar o 4,22 de G(60; 0,5) e o 6,45 de G(100; 0,95), os piores custos do C16 que restam (§5w, §5x).~~ Feito
+    no §5y: o MCQ que retoma e o teto do teste da raiz levam G(100; 0,95) a 1,95; G(60; 0,5) fica em 4,12.
+13. G(60; 0,5): os testes de largura dos filhos passam e custam caro. Um teste mais barato para quem passa (parar a
+    eliminação quando restam ≤ τ+1 vértices, que dali em diante sempre aprova), ou corrida que não refaz o teste.

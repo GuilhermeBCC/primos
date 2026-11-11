@@ -1714,6 +1714,54 @@ scratchpad, mesmos alvos do §5z2. Razões por `node tempos.js` e `node medias.j
 - Não conferido: sem parecer de `revisor-critico`; DIMACS fora do repositório (§2.4); uma semente por linha nas
   famílias, também nas de largura 3 e 4.
 
+## 5z4. Larguras 3 a 8 com três sementes: o τ' = 4 quase não perde, e o misto fica abaixo de 2× o MCQ (2026-11-11)
+
+Item 16 do §6. Ver se o τ' = 4 do §5z3 (C27) está ajustado à junção de C5, com larguras maiores e mais sementes.
+
+**Famílias.** Cópia do script em `scratchpad/item16/`. Cada família é a junção de t cópias de um grafo F (as ausentes
+de cada bloco são F), unida a G(40; 0,5), como a união do script:
+
+- JA, JB e JC, do revisor do §5z3: F = Q3, Petersen e complemento de C7 (largura 3, 4 e 4);
+- JK5 a JK8 (novas): F = k-árvore parcial em 2k+4 vértices, isto é, uma k-árvore sorteada da qual cada aresta fica
+  com probabilidade 0,6. A largura gulosa medida de F (por `node -e`, função gulosa do `larguras.js`) é de 4 a 8: por
+  semente, F_5 dá 4, 5, 4; F_6 dá 6, 5, 5; F_7 dá 7, 7, 6; F_8 dá 8, 8, 8.
+- `SEM` = 0, 1, 2 desloca as sementes de F e do G(40; 0,5). A família da união com C5 do script não usa `SEM`: as três
+  sementes repetem o mesmo grafo.
+
+**Medição.** `sh item16.sh`: C22 e C27 (`TAU_PEQ=4`), base do §5z, prazo de 10 s. Comparação por
+`node item16cmp.js` (94 linhas = 3 sementes × as famílias acima).
+
+**C27 contra C22.** C27 é pior em 4 linhas, melhor em 14 e igual em 76.
+
+- As 4 perdas são todas com t = 3 (o menor tamanho): JK6 2,06, 2,44 e 1,22; JK5 2,23 (custo C27 ÷ C22).
+- Os ganhos vêm da união com C5 em t = 4 e 6 (0,64 e 0,92), de JC t = 4 (0,92 a 0,95) e de JK8 (0,73 a 0,99). Em
+  JK8 com t = 4 e semente 0, só o C27 termina (33606254); o C22 estoura.
+- [juízo] τ' = 4 não está ajustado à junção de C5 do jeito que τ' = 2 estava (§5z3): a pior perda é 2,44, em grafo
+  pequeno, contra 83,5 do τ' = 2.
+
+**O misto contra o MCQ, por família** (C27; por `node -e` sobre a saída de `item16cmp.js`):
+
+| família | linhas | misto < MCQ | misto ≥ MCQ (pior razão) | só o misto termina | os dois estouram |
+|---|--:|--:|--:|--:|--:|
+| união com C5 | 15 | 9 | 0 | 6 | 0 |
+| JA (Q3) | 15 | 3 | 12 (1,98) | 0 | 0 |
+| JB (Petersen) | 15 | 9 | 3 (1,11) | 3 | 0 |
+| JC (compl. C7) | 15 | 6 | 0 | 6 | 3 |
+| JK5 | 9 | 4 | 5 (1,96) | 0 | 0 |
+| JK6 | 9 | 6 | 1 (1,95) | 0 | 2 |
+| JK7 | 9 | 3 | 5 (1,97) | 0 | 1 |
+| JK8 | 7 | 0 | 4 (1,89) | 1 | 2 |
+
+- **O misto nunca passa de 1,98 vezes o MCQ** nessas 94 linhas. Isso cabe na conta da corrida com o MCQ que retoma
+  (§5y), que permite até cerca de 3 vezes (o MCQ uma vez, o andador até o dobro); aqui o andador gastou perto de uma
+  vez o MCQ.
+- **Quando ganha, ganha muito:** em 16 linhas só o misto termina em 10 s.
+- **Onde perde** (JA, JK5, JK7, JK8): o MCQ já é rápido ali e a corrida paga o andador em vão. [hipótese] Com largura
+  5 a 8 o andador guarda até ~2^largura estados por passo, e o MCQ com cores resolve esses pedaços antes.
+- **Recomendação:** C27 continua o padrão.
+- Não conferido: sem parecer de `revisor-critico`; três sementes; prazo de 10 s; famílias fora do repositório (cópia
+  no scratchpad).
+
 ## 6. Próximos passos sugeridos
 
 1. Provar o "só se" do §2 para ciclos induzidos de comprimento ≥ 5.
@@ -1754,4 +1802,7 @@ scratchpad, mesmos alvos do §5z2. Razões por `node tempos.js` e `node medias.j
     barato, e o denso falha cedo (§5z, §5z2).~~ Feito no §5z3: com τ' = 4, G(60; 0,5) cai para 1,55 sem perder nada.
 16. ~~Testar o C27 em famílias de largura 3 e 4 (junção de grafos de largura 3 ou 4, unida a um pedaço sem forma),
     para ver se o τ' = 4 do §5z3 não está ajustado à junção de C5.~~ Feito pelo revisor no §5z3: o C27 não perde, o
-    C30 perde até 83,5 vezes. Falta: mais sementes, e largura 5 a 8 (o C27 também deve perder lá).
+    C30 perde até 83,5 vezes. Falta: mais sementes, e largura 5 a 8 (o C27 também deve perder lá). Feito no §5z4:
+    o C27 perde em 4 de 94 linhas (no máximo 2,44, em t = 3), e o misto nunca passa de 1,98 vezes o MCQ.
+17. Levar as famílias JA a JK8 e a chave `SEM` do `scratchpad/item16/` para o script do repositório, para que o §5z4
+    se regenere sem a cópia.

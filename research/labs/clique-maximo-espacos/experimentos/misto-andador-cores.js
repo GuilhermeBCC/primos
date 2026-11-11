@@ -33,7 +33,7 @@ let MX;
 // largura gulosa de A[P] ≤ τ? (menor grau no grafo preenchido; abandona no primeiro passo com grau > τ)
 // lim (opcional, item 8): orçamento do próprio teste; passou dele, devolve false (não troca — escolha conservadora,
 //  a resposta continua certa porque o nó só segue ramificando)
-function largAte(A, P, tau, lim = Infinity) { const c0 = MX.custo; try { return largAte0(A, P, tau, c0 + lim); } finally { MX.custoLarg = (MX.custoLarg || 0) + MX.custo - c0; } }
+function largAte(A, P, tau, lim = Infinity) { const c0 = MX.custo, t0 = process.hrtime.bigint(); try { return (LARG_VELHO ? largAte0 : largAte1)(A, P, tau, c0 + lim); } finally { MX.custoLarg = (MX.custoLarg || 0) + MX.custo - c0; MX.nsLarg = (MX.nsLarg || 0) + Number(process.hrtime.bigint() - t0); } } // nsLarg: tempo do teste (item 11, §5x)
 function largAte0(A, P, tau, ate) { const h = new Map(); for (const v of bits(P)) h.set(v, A[v] & P);
   let vivo = P;
   while (vivo) { if (MX.custo > ate) { MX.largAbort = (MX.largAbort || 0) + 1; return false; } let v = -1, bd = Infinity;
@@ -42,6 +42,29 @@ function largAte0(A, P, tau, ate) { const h = new Map(); for (const v of bits(P)
     const S = bits(h.get(v) & vivo); MX.custo += S.length * S.length;
     for (let i = 0; i < S.length; i++) for (let j = i + 1; j < S.length; j++) { h.set(S[i], h.get(S[i]) | BIT[S[j]]); h.set(S[j], h.get(S[j]) | BIT[S[i]]); }
     vivo &= ~BIT[v]; }
+  return true; }
+// Item 11 do §6 (§5x): a mesma conta de largAte0, com vetores de 32 bits em índices locais 0..m−1 em vez de Map e
+//  BigInt. Mesma ordem de varredura (índice crescente), mesmo desempate, mesmo custo contado: só o tempo muda.
+//  LARG_VELHO=1 volta para largAte0 (conferência de que as duas dão o mesmo resultado e o mesmo custo).
+const LARG_VELHO = process.env.LARG_VELHO === '1';
+const pc32 = x => { x -= (x >>> 1) & 0x55555555; x = (x & 0x33333333) + ((x >>> 2) & 0x33333333); return (((x + (x >>> 4)) & 0x0f0f0f0f) * 0x01010101) >>> 24; };
+const LOC = new Int32Array(512);
+function largAte1(A, P, tau, ate) { const vs = bits(P), m = vs.length, K = (m + 31) >>> 5;
+  for (let i = 0; i < m; i++) LOC[vs[i]] = i;
+  const h = new Uint32Array(m * K), vivo = new Uint32Array(K);
+  for (let i = 0; i < m; i++) { vivo[i >>> 5] |= 1 << (i & 31); for (const u of bits(A[vs[i]] & P)) { const j = LOC[u]; h[i * K + (j >>> 5)] |= 1 << (j & 31); } }
+  const S = new Int32Array(m);
+  for (let resta = m; resta > 0; resta--) { if (MX.custo > ate) { MX.largAbort = (MX.largAbort || 0) + 1; return false; }
+    let v = -1, bd = Infinity;
+    varre: for (let k = 0; k < K; k++) { let x = vivo[k];
+      while (x) { const b = x & -x, w = (k << 5) + 31 - Math.clz32(b); x ^= b; MX.custo++;
+        let d = 0; const o = w * K; for (let t = 0; t < K; t++) d += pc32(h[o + t] & vivo[t]);
+        if (d < bd) { bd = d; v = w; if (d === 0) break varre; } } }
+    if (bd > tau) return false;
+    let s = 0; const ov = v * K; for (let k = 0; k < K; k++) { let x = h[ov + k] & vivo[k]; while (x) { const b = x & -x; x ^= b; S[s++] = (k << 5) + 31 - Math.clz32(b); } }
+    MX.custo += s * s;
+    for (let i = 0; i < s; i++) { const oi = S[i] * K; for (let j = 0; j < s; j++) if (j !== i) h[oi + (S[j] >>> 5)] |= 1 << (S[j] & 31); }
+    vivo[v >>> 5] &= ~(1 << (v & 31)); }
   return true; }
 function gulosaCores(P, g) { const ordem = [], cor = []; let U = P, c = 0;
   while (U) { c++; let Q = U; while (Q) { const v = baixo(Q); MX.custo += 1 + pc(Q); Q &= ~(g[v] | BIT[v]); U &= ~BIT[v]; MX.custo++; ordem.push(v); cor.push(c); } }
@@ -132,8 +155,8 @@ function misto(g, tau) { const A = compl(g); let best = 0, limM = Infinity, banc
   expande(0, cheio(g.length)); return best; }
 function rodaMisto(g, tau) { MX = { nos: 0, custo: 0, trocas: 0, venceA: 0, venceM: 0, rodadas: 0 }; W.setLimCusto(Infinity); W.setST(W.novoST()); W.setPrazo(Date.now() + TEMPO); const t0 = Date.now(); let w = null;
   try { w = misto(g, tau); } catch (e) { if (e.message !== 'LIMITE' && !(e instanceof RangeError)) throw e; }
-  const st = W.getST(); return { w, nos: MX.nos, trocas: MX.trocas, venceA: MX.venceA, venceM: MX.venceM, rodadas: MX.rodadas, custoLarg: MX.custoLarg || 0, gerados: st.gerados, custo: MX.custo + st.custo, ms: Date.now() - t0, est: w === null }; }
-const cel = r => r.est ? `estourou (${r.ms} ms)` : `${r.nos}/${r.trocas}/${r.gerados}, ${r.custo}, ${r.ms}${r.venceA || r.venceM ? ` [A${r.venceA} M${r.venceM} r${r.rodadas} larg${r.custoLarg}]` : ''}`;
+  const st = W.getST(); return { w, nos: MX.nos, trocas: MX.trocas, venceA: MX.venceA, venceM: MX.venceM, rodadas: MX.rodadas, custoLarg: MX.custoLarg || 0, msLarg: Math.round((MX.nsLarg || 0) / 1e6), gerados: st.gerados, custo: MX.custo + st.custo, ms: Date.now() - t0, est: w === null }; }
+const cel = r => r.est ? `estourou (${r.ms} ms)` : `${r.nos}/${r.trocas}/${r.gerados}, ${r.custo}, ${r.ms}${r.venceA || r.venceM ? ` [A${r.venceA} M${r.venceM} r${r.rodadas} larg${r.custoLarg} tl${r.msLarg}]` : ''}`;
 const modo = process.argv[2];
 if (modo === 'conferir') {
   const taus = [0, 1, 2, 3, 4, 6, 100, 'log', 'c2', 'c8', 'c100']; let tot = 0, nG = 0, trocou = 0, rod = 0, vA = 0, vM = 0;

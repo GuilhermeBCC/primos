@@ -10,6 +10,8 @@
 // k+1 vivos que formam clique dão ω = k+1 (§35); senão a busca comum roda só nos vivos). Sem CEDO. O primeiro que
 // prova vence e encerra o outro; LIMITE ms por grafo. Grafos: as famílias das §29, §33, §34.
 // Base copiada de escada-alvo.js.
+// Acréscimo (2026-11-10, §49): FOLGA_H=g só deixa o CEDO desistir se a menor folga teto(N(v)) − (m−1) dos testes
+// já feitos for ≥ g (com g = 0 é o CEDO de antes). SINAL=B imprime a folga do teto nos B primeiros testes do nível 1 e sai.
 // Acréscimo (2026-11-10, §48): CEDO_H=B faz o primeiro descascar do híbrido desistir após B testes sem morte e
 // descer o grafo inteiro até k+1 (os descascar da descida rodam sem desistir).
 // Acréscimo (2026-11-10, §47): ESCADA=hibrido faz o nível 1 com m = k+1; com vivos, desce dentro deles (§45).
@@ -228,15 +230,15 @@ function tPartido3(A, W, alvo = -Infinity) { if (!W.length) return 0; if (!COM) 
 function descascar(A, m, nivel) { const n = A.length, vivo = new Set([...Array(n).keys()]), E = new Set(), k = (a, b) => a < b ? a * n + b : b * n + a;
   for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) if (A[i][j]) E.add(k(i, j));
   const viz = v => [...vivo].filter(u => u !== v && E.has(k(u, v)));
-  let mudou = true, rodada = 0, testados = 0, mortos = 0;
+  let mudou = true, rodada = 0, testados = 0, mortos = 0, minFolga = Infinity;
   while (mudou) { mudou = false; rodada++;
-    for (const v of [...vivo]) { const N = viz(v); if (N.length < m - 1 || tPartido3(A, N, m - 2) < m - 1) { vivo.delete(v); for (const u of N) E.delete(k(u, v)); mudou = true; mortos++; }
-      if (rodada === 1 && ++testados === CEDO && mortos === 0) return { vivos: vivo.size, vivo: [...vivo], desistiu: true }; }
+    for (const v of [...vivo]) { const N = viz(v), tt = N.length < m - 1 ? -1 : tPartido3(A, N, m - 2); if (rodada === 1) minFolga = Math.min(minFolga, tt - (m - 1)); if (N.length < m - 1 || tt < m - 1) { vivo.delete(v); for (const u of N) E.delete(k(u, v)); mudou = true; mortos++; }
+      if (rodada === 1 && ++testados === CEDO && mortos === 0 && minFolga >= FOLGA) return { vivos: vivo.size, vivo: [...vivo], desistiu: true }; }
     if (nivel >= 2 && !mudou) for (const e of [...E]) { const a = Math.floor(e / n), b = e % n; if (!vivo.has(a) || !vivo.has(b)) { E.delete(e); continue; }
       const W = [...vivo].filter(u => u !== a && u !== b && E.has(k(u, a)) && E.has(k(u, b)));
       if (W.length < m - 2 || tPartido3(A, W, m - 3) < m - 2) { E.delete(e); mudou = true; } } }
   return { vivos: vivo.size, vivo: [...vivo] }; }
-const BB = process.env.BB === "1", NUCLEO = +(process.env.NUCLEO || 0); let CEDO = +(process.env.CEDO || 0);
+const BB = process.env.BB === "1", NUCLEO = +(process.env.NUCLEO || 0); let CEDO = +(process.env.CEDO || 0); const FOLGA = +(process.env.FOLGA_H || 0);
 // refaz o sorteio de plantado() com a mesma semente para saber quais vértices formam o clique plantado
 function cPlantado(n, p, s0, seed) { const r = rng(seed); sorteado(n, p, r); const perm = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [perm[i], perm[j]] = [perm[j], perm[i]]; } return perm.slice(0, s0); }
 function cliqueGulosoLista(A) { const n = A.length, out = [];
@@ -300,6 +302,11 @@ else {
   // "J:t:m:p" = junção de t cópias de G(m,p) (rng(31)) sem 20 arestas, rótulos rng(5)
   const lista = sel[0].startsWith("J:") || sel[0].startsWith("P:") ? sel.map(x => { const [q, t, m, p, c] = x.split(":"); return q === "P" ? [`juncao de ${t} plantado(${m},${p},${c}) sem 20 arestas`, () => pj(plantado(+m, +p, +c, rng(31)), +t)] : [`juncao de ${t} G(${m},${p}) sem 20 arestas`, () => pj(sorteado(+m, +p, rng(31)), +t)]; })
     : graf.filter(([x]) => sel[0] === "todos" || sel.some(s => x.includes(s)));
+  // §49: SINAL=B mede, sem corrida, a folga teto(N(v)) − k dos B primeiros testes do descascar com m = k+1 (morre se < 0)
+  if (process.env.SINAL) { const B = +process.env.SINAL; for (const [nome, f] of lista) { const A = f(), n = A.length, k = cliqueGuloso(A), fol = []; let ms = 0;
+      for (let v = 0; v < B && v < n; v++) { const N = [...Array(n).keys()].filter(u => A[v][u]), t1 = performance.now(); fol.push(tPartido3(A, N, k - 1) - k); ms += performance.now() - t1; }
+      console.log(`SINAL | ${nome} | n ${n} | guloso ${k} | folgas dos ${B} primeiros: ${fol.join(" ")} | min ${Math.min(...fol)} | ms ${ms.toFixed(0)}`); }
+    process.exit(0); }
   (async () => { for (const [nome, f] of lista) { const A = f(), t0 = performance.now();
       const res = await new Promise(ok => { const ws = [], fim = {}; let feito = false;
         const acabar = venc => { if (feito) return; feito = true; clearTimeout(tm); ws.forEach(x => x.terminate()); ok({ venc, fim }); };

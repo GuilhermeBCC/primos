@@ -1663,6 +1663,46 @@ Razões de custo por `node tempos.js item14-C2{2,4,5,6}.txt`; médias da amostra
 - Não conferido: sem parecer de `revisor-critico`; DIMACS fora do repositório (§2.4); uma semente por linha nas
   famílias.
 
+## 5z3. Limiar menor nos pedaços pequenos: o primeiro ganho em todas as linhas (2026-11-11)
+
+Item 15 do §6. Com |P| ≤ τ+1, testar a largura com o próprio τ sempre aprova (§5y, `PULA`), e o preço não separa
+pedaço estreito de pedaço denso (§5z2). A ideia: testar esses pedaços com um limiar menor τ'.
+
+**Chave nova** `TAU_PEQ=t'` em `experimentos/misto-andador-cores.js` (desligada por padrão). Com |P| ≤ τ+1, o teste
+usa o limiar t' em vez de τ, com o mesmo teto c·|P|² do `TETO`. Pedaço estreito (largura ≤ t') passa e entra na
+corrida; pedaço denso falha cedo e segue ramificando. Tem precedência sobre `PRECO_PULA` e `PULA`.
+
+**Correção.** `conferir` com C22 + `TAU_PEQ` = 2, 4 e 8: 405537 execuções em 36867 grafos, todas iguais à força
+bruta.
+
+**Medição.** `sh item15.sh` (C27 = C22 + `TAU_PEQ=4`, C28 = `8`, C29 = `16`) e `sh item15b.sh` (C30 = `2`), no
+scratchpad, mesmos alvos do §5z2. Razões por `node tempos.js` e `node medias.js`; C22 de `item14-C22.txt`.
+
+| grafo | C22 | C29 (16) | C28 (8) | C27 (4) | C30 (2) |
+|---|--:|--:|--:|--:|--:|
+| G(60; 0,5), um grafo | 2,95 | 2,89 | 2,13 | 1,55 | **1,40** |
+| G(60; 0,5), média de 10 | 3,04 | 2,98 | 2,16 | 1,59 | **1,43** |
+| G(100; 0,5) | 2,40 | 2,35 | 2,11 | 1,67 | **1,54** |
+| G(60; 0,9) | 2,02 | 2,02 | 2,02 | 2,02 | **1,88** |
+| Paley P_29 / P_137 | 2,60 / 2,02 | 2,60 / 2,01 | 2,23 / 1,94 | 1,65 / 1,75 | **1,32 / 1,55** |
+| DIMACS (7) | 1,93 a 2,21 | 1,93 a 2,08 | 1,63 a 1,96 | 1,52 a 1,96 | **1,51 a 1,96** |
+| G(100; 0,95), média de 5 | 1,95 | 1,95 | 1,95 | 1,95 | 1,95 |
+| junção 30 C5, união t = 10 e 14 | 30570, 50551, 126707 | igual | igual | igual | igual |
+
+**Leitura.**
+
+- **C27 e C30 ganham ou empatam com C22 em todas as linhas lidas aqui**, e a junção e a união ficam com o mesmo custo.
+  É o primeiro ajuste desde o §5u que não troca uma família por outra. Quanto menor o limiar, melhor, até 2.
+- **A meta do item 14 foi atingida:** G(60; 0,5) a 1,40 (1,43 na média de 10), sem perder a união.
+- **Ressalva de ajuste** [juízo]: 2 é exatamente a largura das ausentes na junção de C5, a família que mais pesa na
+  escolha. Um limiar escolhido olhando os alvos pode estar ajustado a eles. O 4 dá quase o mesmo (1,55) e deixa folga
+  para famílias de largura 3 e 4, que não estão nos alvos.
+- **Tempo:** os DIMACS ficam entre 1,95 e 2,57 vezes o tempo do MCQ no C30, sem melhora clara sobre o C22. O ganho
+  de custo nos DIMACS é pequeno (até 2,21 → 1,96), e o relógio tem o ruído do §5x.
+- **Recomendação:** C27 (`TAU_PEQ=4`) como padrão; C30 quando se sabe que as partes estreitas têm largura ≤ 2.
+- Não conferido: sem parecer de `revisor-critico`; DIMACS fora do repositório (§2.4); uma semente por linha nas
+  famílias; nenhuma família de largura 3 ou 4 entre os alvos.
+
 ## 6. Próximos passos sugeridos
 
 1. Provar o "só se" do §2 para ciclos induzidos de comprimento ≥ 5.
@@ -1699,5 +1739,7 @@ Razões de custo por `node tempos.js item14-C2{2,4,5,6}.txt`; médias da amostra
 14. ~~Juntar os dois do §5z: medir `TETO=1` com `PRECO_PULA` entre 1 e 2 em todos os alvos (o preço 1 não perde a
     união, pela medição do revisor), e, se não bastar, testar com limiar menor τ' quando |P| ≤ τ+1. Meta: G(60; 0,5)
     perto de 1,5 sem perder a união média.~~ Feito no §5z2: troca, não ganho; a meta não foi atingida.
-15. Com |P| ≤ τ+1, testar a largura com limiar menor τ' (por exemplo 8) e teto c·|P|²: o pedaço estreito passa
-    barato, e o denso falha cedo (§5z, §5z2).
+15. ~~Com |P| ≤ τ+1, testar a largura com limiar menor τ' (por exemplo 8) e teto c·|P|²: o pedaço estreito passa
+    barato, e o denso falha cedo (§5z, §5z2).~~ Feito no §5z3: com τ' = 4, G(60; 0,5) cai para 1,55 sem perder nada.
+16. Testar o C27 em famílias de largura 3 e 4 (junção de grafos de largura 3 ou 4, unida a um pedaço sem forma),
+    para ver se o τ' = 4 do §5z3 não está ajustado à junção de C5.

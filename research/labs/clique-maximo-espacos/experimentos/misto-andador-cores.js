@@ -133,6 +133,10 @@ const PULA = process.env.PULA === '1';
 // TETO=c (§5z): todo teste de largura gasta no máximo c·|P|² (o RAIZ_TETO estendido a todos os nós). Pedaço estreito
 //  termina barato e entra na corrida; pedaço largo bate no teto e segue ramificando.
 const TETO = Number(process.env.TETO || 0);
+// TAU_PEQ=t (item 15, §5z3): com |P| ≤ τ+1, o teste usa o limiar t < τ em vez de τ (com τ ele sempre aprovaria).
+//  Pedaço estreito (largura ≤ t) passa e entra na corrida; pedaço denso falha cedo e segue ramificando. Tem
+//  precedência sobre PRECO_PULA e PULA; o TETO vale para ele também.
+const TAU_PEQ = Number(process.env.TAU_PEQ || 0);
 const CORTA_FIM = process.env.CORTA_FIM === '1', PRECO_PULA = Number(process.env.PRECO_PULA || 0);
 const corre_tmax = tau => typeof tau === "string" && tau[0] === "c" ? Number(tau.slice(1)) : 0;
 const ORC_M = new Error('ORC_M');
@@ -174,7 +178,7 @@ function misto(g, tau) { const A = compl(g); let best = 0, limM = Infinity, banc
         if (!ADIADO) { let passa = true;
           if (MMD) { const v12 = process.env.MMD_LIM === "tau"; /* MMD_LIM=tau: versão C12 do §5v (limite τ em todo nó, raiz recalculada) */ const lim = RHO >= 0 && !v12 ? RHO * tmax : tmax; if (tam === 0 && MX.mmdRaiz !== undefined && !v12) passa = MX.mmdRaiz <= lim; // raiz: MMD+ já calculada no início, sem cobrar de novo
             else if (banco >= m * m) { const c3 = MX.custo; passa = mmdMais(A, P) <= lim; banco -= MX.custo - c3; } else passa = false; if (!passa) MX.filtroMMD = (MX.filtroMMD || 0) + 1; }
-          if (passa) { const c2 = MX.custo; const ok = PRECO_PULA && m <= tmax + 1 ? (banco >= PRECO_PULA * m * m ? (banco -= PRECO_PULA * m * m, true) : false) : PULA && m <= tmax + 1 ? true : largAte(A, P, tmax, TETO ? Math.min(banco, TETO * m * m) : RAIZ_TETO && tam === 0 ? Math.min(banco, RAIZ_TETO * m * m) : banco); banco -= MX.custo - c2; if (ok) { corrida(tam, P); return; } } }
+          if (passa) { const c2 = MX.custo; const ok = TAU_PEQ && m <= tmax + 1 ? largAte(A, P, TAU_PEQ, TETO ? Math.min(banco, TETO * m * m) : banco) : PRECO_PULA && m <= tmax + 1 ? (banco >= PRECO_PULA * m * m ? (banco -= PRECO_PULA * m * m, true) : false) : PULA && m <= tmax + 1 ? true : largAte(A, P, tmax, TETO ? Math.min(banco, TETO * m * m) : RAIZ_TETO && tam === 0 ? Math.min(banco, RAIZ_TETO * m * m) : banco); banco -= MX.custo - c2; if (ok) { corrida(tam, P); return; } } }
         else { // item 9 (§5v): só começa o que o banco já paga inteiro; MMD+ (cota inferior) filtra antes do teste caro
           let passa = true;
           if (MMD) { if (banco >= m * m) { const c3 = MX.custo; passa = mmdMais(A, P) <= tmax; banco -= MX.custo - c3; if (!passa) MX.filtroMMD = (MX.filtroMMD || 0) + 1; } else passa = false; }

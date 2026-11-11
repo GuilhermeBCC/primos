@@ -48,22 +48,22 @@ function largAte0(A, P, tau, ate) { const h = new Map(); for (const v of bits(P)
 //  LARG_VELHO=1 volta para largAte0 (conferência de que as duas dão o mesmo resultado e o mesmo custo).
 const LARG_VELHO = process.env.LARG_VELHO === '1';
 const pc32 = x => { x -= (x >>> 1) & 0x55555555; x = (x & 0x33333333) + ((x >>> 2) & 0x33333333); return (((x + (x >>> 4)) & 0x0f0f0f0f) * 0x01010101) >>> 24; };
-const LOC = new Int32Array(512), CEDO = process.env.CEDO !== '0'; // CEDO=0 desliga o atalho do 1º passo (§5x)
+const LOC = new Int32Array(512), CEDO = process.env.CEDO !== '0', PESO_K = process.env.PESO_K === '1'; // CEDO=0 desliga o atalho do 1º passo (§5x)
 function largAte1(A, P, tau, ate) { const vs = bits(P), m = vs.length, K = (m + 31) >>> 5;
   if (CEDO && m > 0) { // 1º passo direto no BigInt, sem montar a tabela. Se ele já reprova, cobra a mesma varredura que
     //  largAte0 cobraria (m unidades, nunca há grau 0 aqui porque bd > τ ≥ 0) e sai; se aprova, não cobra nada: o laço
     //  abaixo refaz e cobra o 1º passo do jeito de sempre. O custo contado fica igual ao de largAte0.
     if (MX.custo > ate) { MX.largAbort = (MX.largAbort || 0) + 1; return false; }
     let bd = Infinity; for (let i = 0; i < m && bd > tau; i++) { const d = pc(A[vs[i]] & P); if (d < bd) bd = d; }
-    if (bd > tau) { MX.custo += m; return false; } }
+    if (bd > tau) { MX.custo += m * (PESO_K ? K : 1); return false; } }
   for (let i = 0; i < m; i++) LOC[vs[i]] = i;
   const h = new Uint32Array(m * K), vivo = new Uint32Array(K);
   for (let i = 0; i < m; i++) { vivo[i >>> 5] |= 1 << (i & 31); for (const u of bits(A[vs[i]] & P)) { const j = LOC[u]; h[i * K + (j >>> 5)] |= 1 << (j & 31); } }
-  const S = new Int32Array(m);
+  const S = new Int32Array(m), UK = PESO_K ? K : 1; // PESO_K=1: cada grau custa K palavras, não 1 (§5x)
   for (let resta = m; resta > 0; resta--) { if (MX.custo > ate) { MX.largAbort = (MX.largAbort || 0) + 1; return false; }
     let v = -1, bd = Infinity;
     varre: for (let k = 0; k < K; k++) { let x = vivo[k];
-      while (x) { const b = x & -x, w = (k << 5) + 31 - Math.clz32(b); x ^= b; MX.custo++;
+      while (x) { const b = x & -x, w = (k << 5) + 31 - Math.clz32(b); x ^= b; MX.custo += UK;
         let d = 0; const o = w * K; for (let t = 0; t < K; t++) d += pc32(h[o + t] & vivo[t]);
         if (d < bd) { bd = d; v = w; if (d === 0) break varre; } } }
     if (bd > tau) return false;

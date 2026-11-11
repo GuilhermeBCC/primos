@@ -1791,12 +1791,47 @@ levou 1,14× e 1,09× o tempo da §47 com os mesmos nós (P:4:60:0.6:11, J:4:40:
   grafos não provam que ele nunca engana. Fica como opção; o híbrido da §47 segue sendo a referência até haver uma
   família que tente enganar a folga.
 
+## 50. Enganar a folga trocando rótulos (acréscimo de 2026-11-11)
+
+Pedido do Guilherme: montar um grafo que engane a regra da §49. Como o descascar testa os vértices na ordem dos
+rótulos, o adversário escolhe os rótulos. Script: `experimentos/corrida-final.js` com `REORDENA=4`: mede a folga de
+todo vértice, põe primeiro os de folga ≥ 4 e, como o teto depende dos rótulos (desempates), repete até 8 vezes: mede
+os 20 primeiros nos rótulos novos e manda para o fim os de folga < 4. É o mesmo grafo, com outros rótulos.
+`experimentos/perfil-escada-junta.js` ganhou a mesma opção.
+
+| grafo, rótulos trocados | voltas até os 20 primeiros terem folga ≥ 4 | com a regra (`CEDO_H=20 FOLGA_H=4`) | sem a regra |
+|---|---|---|---|
+| J:4:40:0.7 | 2 (folgas 9 a 13) | desistiu, desce 13: **99151 ms** | nível 1, 0 vivos: 11021 ms |
+| J:8:30:0.7 | 2 (folgas 9 a 11) | **ninguém em 3600010 ms** | **ninguém em 3600006 ms** |
+| J:6:40:0.7 | não chegou em 8 | nível 0: 1321 ms | nível 0: 1250 ms |
+
+[relato: saídas `REORDENA |` e `FINAL |`, chat de 2026-11-11, `ESCADA=hibrido GULOSO=busca REORDENA=4 LIMITE=3600000`;
+razão por `node -e` no mesmo chat. Os ω que terminam batem com os da §47.]
+
+**Perfil de J:8:30:0.7 com rótulos trocados** (`GULOSO=busca REORDENA=4 node experimentos/perfil-escada-junta.js 8 30
+0.7`, uma thread): guloso 72 (o mesmo dos rótulos originais), e o descascar com m = 73 **mata só 2 dos 240** em 35237 ms
+(duas rodadas). Com os rótulos originais, o mesmo descascar matava todos (§41). Com 238 vivos, o caminho cai na busca
+comum em quase o grafo inteiro, que já passava de 1 h (§39). [relato: saída `PERFIL |`, chat de 2026-11-11; o
+processo foi encerrado com código 4 durante a busca no núcleo, depois da linha do descascar.]
+
+- **M128.** A regra da folga se engana com rótulos escolhidos: em J:4:40:0.7 ela desiste e a escada fica 9,00× mais
+  lenta que sem a regra. O sinal da §49 depende dos rótulos, e o adversário escolhe os rótulos.
+- **M129.** Mais grave: **o teto da escada depende dos rótulos**. Em J:8:30:0.7, só trocar os rótulos faz o descascar
+  de nível 1 passar de "mata todos" para "mata 2 de 240", sem regra nenhuma. O mesmo grafo fica lento para os dois
+  (híbrido e busca comum) por mais de 1 h. É um segundo exemplo medido do que a teoria L4 prevê, e o primeiro feito só
+  de rótulos.
+- **M130.** O efeito vai para os dois lados: em J:6:40:0.7 os rótulos trocados deixaram o teto do topo igual a ω e a
+  prova sai no nível 0, em 1250 ms, contra 58462 ms na §47.
+- [juizo] Pelo critério do pior caso, um teto que muda com os rótulos é uma fraqueza de método, não ruído: o pior caso
+  é o pior rótulo. A regra da §49 fica descartada. O caminho é tornar o teto menos sensível à ordem (rodar a escada em
+  mais de uma ordem e ficar com o menor, ou desempatar por algo do grafo e não do rótulo).
+
 ## Próximo passo
 
 - Nos sorteados densos, o custo está no descascar de nível 2 (milhares de escadas). Medir se um teto mais barato
   por aresta (degrau só até r pequeno) basta ali, já que a busca comum gasta só 6486 a 49219 nós.
-- Tentar enganar a folga da §49: grafo em que os 20 primeiros vértices têm folga ≥ 4 mas o nível 1 mataria
-  muitos (por exemplo, clique camuflado só em uma das peças da junção).
+- Teto menos sensível aos rótulos (M129): no descascar, rodar o teto de cada vizinhança em 2 ou 3 ordens (rótulos
+  sorteados) e ficar com o menor. Medir em J:8:30:0.7 com rótulos trocados (§50) e nos 38 grafos.
 - Baratear o passo m = ω (M117): no primeiro passo com vivos, rodar `temClique` antes de terminar o descascar.
 - Subir P:t:40:0.7:12 para t = 9 e 10, e ver se a busca comum passa de 1 h (M114).
 - Quando o guloso erra por 1 (M101), subir o alvo: rodar o descascar com alvo k+1 antes do núcleo.

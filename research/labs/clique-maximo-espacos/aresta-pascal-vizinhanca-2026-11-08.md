@@ -1500,7 +1500,9 @@ Item 12 do §6. Os dois piores custos do C16 (§5w) eram 4,22 em G(60; 0,5) e 6,
 
 - `RETOMA=1`: na corrida, o MCQ puro é um gerador (`puroG`). Quando passa do orçamento, ele pausa, e na rodada
   seguinte continua de onde parou. É a mesma árvore e a mesma poda; o recorde que o andador acha no caminho só ajuda.
-  Quando o MCQ vence, ele custa um MCQ só, e o andador gastou no máximo cerca do mesmo [juízo, pela dobra].
+  Quando o MCQ vence, ele custa um MCQ só. O andador, que recebe b em toda rodada com b dobrando, gasta até cerca de
+  2·b_final, ou seja, até cerca do **dobro** do MCQ. No C21, G(100; 0,95): custo 253053244 contra 89200943 do MCQ, e o
+  resto (cerca de 1,84 vezes o MCQ) é andador [relato: revisor, `node -e` sobre `item12-C21.txt`].
 - `RAIZ_TETO=c`: o teste da raiz gasta no máximo c·n²; o resto do crédito inicial fica para os filhos (repartido pelo
   `RAMO`).
 
@@ -1527,8 +1529,9 @@ M ÷ MCQ por `node tempos.js item12-C{16,21,20}.txt`; médias da amostra por `no
 | DIMACS (7 grafos) | 1,93 a 2,30 | igual | igual |
 | junção 30 C5, união t = 14 | 30570, 126707 | igual | igual |
 
-- **C20 ganha ou empata em custo em todas as linhas contra C16.** G(100; 0,95) cai de 6,45 para 1,95, e G(60; 0,9)
-  de 4,19 para 2,02. A união e a junção ficam iguais.
+- **C20 ganha ou empata em custo contra C16 em todas as linhas, menos uma:** G(60; 0,95) passa de 76874 para 76991
+  (117 unidades, razão 0,22 nos dois). G(100; 0,95) cai de 6,45 para 1,95, e G(60; 0,9) de 4,19 para 2,02. A junção
+  30 C5 e a união t = 14 ficam iguais; a união t = 4 cai de 24096 para 17996.
 - **O tempo acompanha:** G(100; 0,95) leva 2,84 vezes o tempo do MCQ no C20, contra 5,40 no C16. Nos DIMACS fica entre
   1,54 e 2,57 no C20, e entre 1,70 e 2,66 no C16 (com o ruído do §5x).
 - **G(60; 0,5) não foi resolvido:** 4,12 a 4,48. O gasto lá está nos testes de largura dos filhos, que passam.
@@ -1544,7 +1547,10 @@ G(n; 0,95), prazo de 30 ou 60 s por execução, sobre C16 [relato: comandos dest
   453494 e G(60; 0,9) para 660948. O teste, mesmo abortado, servia de filtro: sem ele, o misto entra em corridas
   pequenas que o MCQ vence com sobra. Fica desligado.
 
-**C20 passa a ser o padrão em custo.** Não conferido: sem parecer de `revisor-critico`; DIMACS fora do repositório
+**C20 passa a ser a configuração recomendada** (no código, `RETOMA` e `RAIZ_TETO` continuam desligados por padrão,
+para os números das seções anteriores se reproduzirem). O revisor também rodou `conferir` com C20 e com `ORC0=1`:
+iguais à força bruta, com o MCQ retomando em 247748 dobras [relato: revisor]. O caminho `semA` (RangeError do
+andador com gerador pausado) não é exercitado pela conferência. Não conferido: sem parecer de `revisor-critico`; DIMACS fora do repositório
 (§2.4); uma semente por linha nas famílias.
 
 ## 6. Próximos passos sugeridos

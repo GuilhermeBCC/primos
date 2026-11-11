@@ -1563,8 +1563,11 @@ Item 13 do §6. No C20 (§5y), G(60; 0,5) custava 4,12 vezes o MCQ, quase tudo e
   estreito termina o teste barato e entra na corrida; pedaço largo bate no teto e segue ramificando.
 - `PRECO_PULA=c`: com |P| ≤ τ+1 (o teste sempre aprovaria), não roda o teste; entra na corrida só se o banco tem
   c·|P|², e desconta isso do banco.
-- `CORTA_FIM=1`: o teste aprova assim que restam ≤ τ+1 vértices (dali em diante todo grau é ≤ τ). Mesma decisão, menos
-  custo.
+- `CORTA_FIM=1`: o teste aprova assim que restam ≤ τ+1 vértices (dali em diante todo grau é ≤ τ). Com orçamento
+  infinito é a mesma decisão, com menos custo. Com orçamento finito não é: o `return true` vem antes da conferência do
+  orçamento, então o teste aprova onde antes abortaria [relato: revisor, leitura da linha 72]. A resposta do clique
+  continua certa.
+- Se `TETO` e `RAIZ_TETO` estão os dois ligados, vale o `TETO`, também na raiz (nas medições abaixo os dois são 1).
 
 **Correção.** `conferir` (405537 execuções em 36867 grafos, todas iguais à força bruta) com C20 mais cada uma:
 `CORTA_FIM=1`, `CORTA_FIM=1 PRECO_PULA=1`, `CORTA_FIM=1 PRECO_PULA=4`, `TETO=2`.
@@ -1591,10 +1594,16 @@ Item 13 do §6. No C20 (§5y), G(60; 0,5) custava 4,12 vezes o MCQ, quase tudo e
 - **C22 ganha ou empata com C20 em custo nas linhas lidas aqui.** G(60; 0,5) cai de 4,12 para 2,95, e Paley P_29 de
   4,98 para 2,60. A junção e a união ficam com o mesmo custo.
 - **C23 vai mais longe nos sem forma e perde nas uniões médias.** G(60; 0,5) cai para 1,52, os DIMACS e Paley ficam
-  entre 1,50 e 1,96. Mas a união t = 10 custa 19,9 vezes mais que no C20 (1008006 contra 50551), e a t = 8, 2442822
-  contra 42576. O MCQ estoura nessas linhas, então o misto ainda ganha dele, mas perde muito do que o andador dava.
+  entre 1,50 e 1,96. Mas a união fica muito mais cara que no C20: t = 6 279966 contra 25104 (11,2 vezes), t = 8
+  2442822 contra 42576 (57,4), t = 10 1008006 contra 50551 (19,9). Ainda ganha do MCQ (que custa 38304260 em t = 8 e
+  estoura em t = 10), mas perde muito do que o andador dava.
   [juízo] Na união, os pedaços estreitos da junção têm |P| ≤ τ+1; sem o teste, eles só entram na corrida se o banco
-  paga 4·|P|², e o banco repartido pelo `RAMO` não paga.
+  paga 4·|P|², e o banco repartido pelo `RAMO` não paga. O revisor apoiou isso medindo só a união com outros preços:
+  com `PRECO_PULA=0.25` e `=1`, t = 8 custa 35659 e t = 10 custa 44362, menos que o C20; com `=4`, volta o
+  2442822 e o 1008006 [relato: revisor, `familias "uniao disjunta…"`, prazo de 20 s; o caso `=1` (35659 e 44362)
+  reproduzido depois com o mesmo comando]. O preço 4 é o problema, não a
+  ideia do porteiro. O efeito de `PRECO_PULA=1` em G(60; 0,5) e nos outros alvos não foi medido (no C23 com preço 1 e
+  `CORTA_FIM`, G(60; 0,5) ficou em 53424, mas era outra combinação).
 - **`CORTA_FIM` é negativo** (rodada exploratória em chat sobre C20, prazo de 30 s [relato: comandos desta sessão,
   não salvos em arquivo]). O teste barato deixa testes grandes passarem, e abre corridas caras: G(100; 0,95) volta
   de 1,95 para 2,84 (253040091), G(100; 0,5) sobe para 3,29 (431579). O teste caro servia de porteiro sem querer.
@@ -1638,5 +1647,6 @@ Item 13 do §6. No C20 (§5y), G(60; 0,5) custava 4,12 vezes o MCQ, quase tudo e
     eliminação quando restam ≤ τ+1 vértices, que dali em diante sempre aprova), ou corrida que não refaz o teste.~~
     Feito no §5z: teto c·|P|² em todo teste leva a 2,95 sem perda; o porteiro por preço leva a 1,52, mas perde a
     união t = 8 a 10.
-14. Juntar os dois do §5z: com |P| ≤ τ+1, testar a largura com limiar menor (τ' pequeno) em vez de pular ou pagar
-    preço, para G(60; 0,5) ficar perto de 1,5 sem perder a união média.
+14. Juntar os dois do §5z: medir `TETO=1` com `PRECO_PULA` entre 1 e 2 em todos os alvos (o preço 1 não perde a
+    união, pela medição do revisor), e, se não bastar, testar com limiar menor τ' quando |P| ≤ τ+1. Meta: G(60; 0,5)
+    perto de 1,5 sem perder a união média.

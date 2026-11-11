@@ -10,6 +10,8 @@
 // k+1 vivos que formam clique dão ω = k+1 (§35); senão a busca comum roda só nos vivos). Sem CEDO. O primeiro que
 // prova vence e encerra o outro; LIMITE ms por grafo. Grafos: as famílias das §29, §33, §34.
 // Base copiada de escada-alvo.js.
+// Acréscimo (2026-11-11, §52): ORDENS_DESCE=r usa r ordens só na descida do híbrido (o topo e o primeiro descascar
+// seguem com ORDENS).
 // Acréscimo (2026-11-11, §51): ORDENS=r faz o teto do topo e o do descascar como mínimo em r ordens (tetoOrd).
 // Acréscimo (2026-11-11, §50): REORDENA=g põe primeiro os vértices de folga ≥ g (mesmo grafo, outros rótulos).
 // Acréscimo (2026-11-10, §49): FOLGA_H=g só deixa o CEDO desistir se a menor folga teto(N(v)) − (m−1) dos testes
@@ -240,11 +242,11 @@ function descascar(A, m, nivel) { const n = A.length, vivo = new Set([...Array(n
       const W = [...vivo].filter(u => u !== a && u !== b && E.has(k(u, a)) && E.has(k(u, b)));
       if (W.length < m - 2 || tPartido3(A, W, m - 3) < m - 2) { E.delete(e); mudou = true; } } }
   return { vivos: vivo.size, vivo: [...vivo] }; }
-const BB = process.env.BB === "1", NUCLEO = +(process.env.NUCLEO || 0); let CEDO = +(process.env.CEDO || 0); const FOLGA = +(process.env.FOLGA_H || 0), ORDENS = +(process.env.ORDENS || 1);
+const BB = process.env.BB === "1", NUCLEO = +(process.env.NUCLEO || 0); let CEDO = +(process.env.CEDO || 0); const FOLGA = +(process.env.FOLGA_H || 0), ORDENS = +(process.env.ORDENS || 1), ORDENS_DESCE = +(process.env.ORDENS_DESCE || ORDENS); let ordensAgora = ORDENS;
 // §51: o teto depende da ordem de W (desempates); com ORDENS=r roda tPartido3 em W e em r−1 ordens sorteadas (rng(97) a
 // cada chamada) e fica com o menor, parando assim que ele já basta (≤ alvo). Cada ordem dá um teto válido.
-function tetoOrd(A, W, alvo) { let t = tPartido3(A, W, alvo); if (ORDENS <= 1) return t; const r = rng(97);
-  for (let i = 1; i < ORDENS && t > alvo; i++) { const W2 = [...W]; for (let a = W2.length - 1; a > 0; a--) { const b = Math.floor(r() * (a + 1)); [W2[a], W2[b]] = [W2[b], W2[a]]; } t = Math.min(t, tPartido3(A, W2, alvo)); }
+function tetoOrd(A, W, alvo) { let t = tPartido3(A, W, alvo); if (ordensAgora <= 1) return t; const r = rng(97);
+  for (let i = 1; i < ordensAgora && t > alvo; i++) { const W2 = [...W]; for (let a = W2.length - 1; a > 0; a--) { const b = Math.floor(r() * (a + 1)); [W2[a], W2[b]] = [W2[b], W2[a]]; } t = Math.min(t, tPartido3(A, W2, alvo)); }
   return t; }
 // refaz o sorteio de plantado() com a mesma semente para saber quais vértices formam o clique plantado
 function cPlantado(n, p, s0, seed) { const r = rng(seed); sorteado(n, p, r); const perm = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [perm[i], perm[j]] = [perm[j], perm[i]]; } return perm.slice(0, s0); }
@@ -291,7 +293,7 @@ if (!isMainThread) { const { modo, A } = workerData, t0 = performance.now(), V =
     else if (process.env.ESCADA === "hibrido") { const CH = +(process.env.CEDO_H || 0); CEDO = CH; const d = descascar(A, k + 1, 1); CEDO = 0; w = k; // §47, §48
       info += d.desistiu ? `, nivel 1 desistiu apos ${CH} testes sem morte` : `, nivel 1, ${d.vivos} vivos`;
       if (d.vivos > 0) { // todo K_m com m > k está nos vivos; desce dentro deles, do menor teto até k+2 (k+1 se o nível 1 desistiu)
-        const S = d.vivo, B = S.map(i => S.map(j => A[i][j])), VS = [...S.keys()], u = Math.min(tg, tPartido3(B, VS, k)); let passos = 0;
+        const S = d.vivo, B = S.map(i => S.map(j => A[i][j])), VS = [...S.keys()], u = Math.min(tg, tPartido3(B, VS, k)); let passos = 0; ordensAgora = ORDENS_DESCE;
         for (let mm = u; mm > (d.desistiu ? k : k + 1); mm--) { passos++; const e = descascar(B, mm, 1); if (e.vivos >= mm && temClique(B, e.vivo, mm)) { w = mm; break; } }
         if (w === k && !d.desistiu && temClique(B, VS, k + 1)) w = k + 1; info += `, teto nos vivos ${u}, desce ${passos} passos`; } }
     else if (process.env.ESCADA === "desce") { w = k; let passos = 0; // §45: desce m do teto até k+1

@@ -214,6 +214,20 @@ if (modo === 'conferir') {
   const range = (a, b, s = 1) => { const r = []; for (let i = a; i < b; i += s) r.push(i); return r; };
   const juncaoC5 = t => { const E = range(0, t).flatMap(i => ciclo(range(5 * i, 5 * i + 5))); for (let a = 0; a < 5 * t; a++) for (let b = a + 1; b < 5 * t; b++) if (Math.floor(a / 5) !== Math.floor(b / 5)) E.push([a, b]); return mk(5 * t, E); };
   const uniao = (g1, g2) => { const n1 = g1.length, E = []; for (let i = 0; i < n1; i++) for (const j of bits(g1[i])) if (j > i) E.push([i, j]); for (let i = 0; i < g2.length; i++) for (const j of bits(g2[i])) if (j > i) E.push([n1 + i, n1 + j]); return mk(n1 + g2.length, E); };
+
+  const juncaoF = (t, F, k) => { const E = []; for (let i = 0; i < t; i++) for (const [a, b] of F) E.push([k * i + a, k * i + b]); return compl(mk(k * t, E)); };
+  const Q3 = []; for (let a = 0; a < 8; a++) for (let b = a + 1; b < 8; b++) if (((a ^ b) & ((a ^ b) - 1)) === 0) Q3.push([a, b]);
+  const PET = []; for (let i = 0; i < 5; i++) { PET.push([i, (i + 1) % 5]); PET.push([i, i + 5]); PET.push([5 + i, 5 + (i + 2) % 5]); }
+  // Item 16 (§5z4): F_k = k-árvore parcial em 2k+4 vértices (k-árvore sorteada, depois cada aresta fica com prob. 0,6);
+  //  largura de árvore ≤ k. SEM desloca as sementes das famílias JA, JB, JC e JK5..JK8 (de F e do G(40; 0,5) delas);
+  //  as uniões com C5 não usam SEM. JA, JB e JC vêm do revisor do §5z3; JK5..JK8, do §5z4.
+  const SEM = Number(process.env.SEM || 0);
+  const ktreeParcial = (k, seed) => { const rr = mulberry32(seed), nv = 2 * k + 4, E = [];
+    for (let a = 0; a <= k; a++) for (let b = a + 1; b <= k; b++) E.push([a, b]); const cl = [[...Array(k + 1).keys()]];
+    for (let v = k + 1; v < nv; v++) { const C = cl[Math.floor(rr() * cl.length)], fora = Math.floor(rr() * (k + 1)); const S = C.filter((_, i) => i !== fora);
+      for (const u of S) E.push([u, v]); cl.push([...S, v]); }
+    return E.filter(() => rr() < 0.6); };
+  const CC7 = []; for (let a = 0; a < 7; a++) for (let b = a + 1; b < 7; b++) { const d = (b - a) % 7; if (d !== 1 && d !== 6) CC7.push([a, b]); }
   const ehQR = q => { const s = new Set(); for (let x = 1; x < q; x++) s.add(x * x % q); return s; };
   const paley = q => { const R = ehQR(q), E = []; for (let a = 0; a < q; a++) for (let b = a + 1; b < q; b++) if (R.has(b - a)) E.push([a, b]); return mk(q, E); };
   const cols = [['MCQ', g => { const m = W.rodaM(g, false); return m.est ? `estourou (${m.ms} ms)` : `${m.nos}, ${m.custo}, ${m.ms}`; }, g => W.rodaM(g, false)],
@@ -225,6 +239,11 @@ if (modo === 'conferir') {
       'juncao de t C5 (n=5t)': { tam: [4, 8, 14, 30], g: juncaoC5 },
       'uniao disjunta: juncao t C5 + G(40,0.5)': { tam: [4, 6, 8, 10, 14], g: t => uniao(juncaoC5(t), aleat(40, .5, 4000000 + t)) },
       'uniao disjunta: juncao t C5 + Paley P_53': { tam: [4, 6, 8, 10], g: t => uniao(juncaoC5(t), paley(53)) },
+
+      ...Object.fromEntries([5, 6, 7, 8].map(k => [`JK${k}: juncao t F_${k} (k-arvore parcial, larg <= ${k}) + G(40,.5)`, { tam: [3, 4, 6], g: t => uniao(juncaoF(t, ktreeParcial(k, 777 + 31 * k + 1000 * SEM), 2 * k + 4), aleat(40, .5, 4000000 + t + 100 * SEM)) }])),
+      'JA: juncao t Q3 (ausentes=Q3, larg 3) + G(40,.5)': { tam: [4, 6, 8, 10, 14], g: t => uniao(juncaoF(t, Q3, 8), aleat(40, .5, 4000000 + t + 100 * SEM)) },
+      'JB: juncao t Petersen (ausentes=Pet, larg 4) + G(40,.5)': { tam: [3, 4, 5, 6, 8], g: t => uniao(juncaoF(t, PET, 10), aleat(40, .5, 4000000 + t + 100 * SEM)) },
+      'JC: juncao t C7 (ausentes=compl C7, larg 4) + G(40,.5)': { tam: [4, 6, 8, 10, 14], g: t => uniao(juncaoF(t, CC7, 7), aleat(40, .5, 4000000 + t + 100 * SEM)) },
       'complemento de C_n': { tam: [40, 120, 200], g: n => compl(mk(n, ciclo(range(0, n)))) },
       'G(n, 0.5)': { tam: [60, 100, 140], g: n => aleat(n, .5, n * 100003 + 500 * 101 + 1) },
       'G(n, 0.9)': { tam: [60, 100, 140], g: n => aleat(n, .9, n * 100003 + 900 * 101 + 1) },

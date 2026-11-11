@@ -1826,12 +1826,55 @@ processo foi encerrado com código 4 durante a busca no núcleo, depois da linha
   é o pior rótulo. A regra da §49 fica descartada. O caminho é tornar o teto menos sensível à ordem (rodar a escada em
   mais de uma ordem e ficar com o menor, ou desempatar por algo do grafo e não do rótulo).
 
+## 51. Teto como mínimo em três ordens (acréscimo de 2026-11-11)
+
+Pedido do Guilherme: deixar o teto menos sensível aos rótulos (M129). Script: `experimentos/corrida-final.js` com
+`ORDENS=3`: o teto do topo e o de cada vizinhança no descascar viram o menor entre `tPartido3` na ordem dada e em 2
+ordens sorteadas (rng(97) a cada chamada), parando assim que um já basta. Cada ordem dá um teto válido, então o menor
+também é. Os testes de aresta (nível 2) e o teto dos vivos no híbrido não mudaram.
+
+**O grafo da §50** (`ESCADA=hibrido GULOSO=busca ORDENS=3`, chat de 2026-11-11): J:8:30:0.7 com rótulos trocados
+(`REORDENA=4`) sai em **82959 ms** (teto 83, nível 1, 0 vivos); antes, ninguém em 3600006 ms. Com os rótulos originais:
+25095 ms, teto 80.
+
+**Os 38 grafos e dois de rótulos trocados** (`ESCADA=hibrido GULOSO=busca ORDENS=3 LIMITE=3600000`). A busca comum,
+com os mesmos nós, levou de 1,03× a 1,11× o tempo da §47; a máquina estava quase igual.
+
+| grafo | caminho agora | ms agora | ms na §47 | ÷ §47 |
+|---|---|---|---|---|
+| junção 12 Grötzsch | **nível 0** (teto 24) | 18880 | 740441 | **0,03** |
+| junção 13 Grötzsch | **nível 0** (teto 26) | 2963 | 232872 | **0,01** |
+| J:6:40:0.7 | **nível 0** (teto 60) | 4034 | 58462 | 0,07 |
+| J:6:40:0.5 | **nível 0** (teto 41) | 5127 | 38176 | 0,13 |
+| junção 10 Grötzsch | nível 1, 0 vivos | 13363 | 20309 | 0,66 |
+| junção 16 Grötzsch | nível 0 | 512730 | 506244 | 1,01 |
+| J:8:30:0.7 | nível 1, 0 vivos (teto 80) | 26529 | 20726 | 1,28 |
+| **P:8:40:0.7:12** | 320 vivos, desce 4 | **1052609** | 189134 | **5,57** |
+| **P:6:40:0.7:11** | busca comum vence | **934872** | 419849 (escada) | **2,23** |
+| J:4:40:0.7, rótulos trocados | nível 0 (teto 40) | 847 | — | — |
+| J:6:40:0.7, rótulos trocados | nível 0 (teto 60) | 4288 | — | — |
+
+[relato: saídas `FINAL |` e `REORDENA |` e razões por `node -e`, chat de 2026-11-11. Os 38 dão o mesmo ω de antes. A
+junção 8 de Grötzsch agora é vencida pela escada no nível 0 (718 ms). Em P:6:40:0.7:11 a busca comum gastou os mesmos
+18094388 nós da §44, mas levou 934872 ms contra 425645; [hipotese] a thread da escada, mais pesada com 3 ordens,
+dividiu a máquina com ela.]
+
+- **M131.** Três ordens fecham o teto em muitas junções: as junções 12 e 13 de Grötzsch e J:6:40:0.7 e J:6:40:0.5
+  passam a provar no nível 0, de 0,01 a 0,13 do tempo da §47. O grafo travado da §50 sai em 82959 ms.
+- **M132.** O pior caso piorou: nos camuflados a escada desce com o descascar inteiro, e cada vértice que sobrevive
+  paga 3 tetos. P:8:40:0.7:12 vai de 189134 para 1052609 ms (5,57×), o maior tempo dos 38. Em P:6:40:0.7:11 a escada
+  deixa de vencer.
+- [juizo] As ordens extras ajudam onde o teto decide (topo, primeiro descascar) e atrapalham onde ninguém morre
+  (descida nos camuflados). O próximo ajuste é usar 3 ordens só no topo e no primeiro descascar, e 1 ordem na
+  descida. As ordens vêm de rng(97) fixo, então um adversário que conhece o método ainda escolhe rótulos contra elas;
+  só ordens sorteadas de verdade a cada rodada dão garantia em média, não no pior caso.
+
 ## Próximo passo
 
 - Nos sorteados densos, o custo está no descascar de nível 2 (milhares de escadas). Medir se um teto mais barato
   por aresta (degrau só até r pequeno) basta ali, já que a busca comum gasta só 6486 a 49219 nós.
-- Teto menos sensível aos rótulos (M129): no descascar, rodar o teto de cada vizinhança em 2 ou 3 ordens (rótulos
-  sorteados) e ficar com o menor. Medir em J:8:30:0.7 com rótulos trocados (§50) e nos 38 grafos.
+- Usar 3 ordens só no topo e no primeiro descascar do híbrido, e 1 ordem na descida (M132). Medir nos 38 grafos e
+  nos de rótulos trocados.
 - Baratear o passo m = ω (M117): no primeiro passo com vivos, rodar `temClique` antes de terminar o descascar.
 - Subir P:t:40:0.7:12 para t = 9 e 10, e ver se a busca comum passa de 1 h (M114).
 - Quando o guloso erra por 1 (M101), subir o alvo: rodar o descascar com alvo k+1 antes do núcleo.

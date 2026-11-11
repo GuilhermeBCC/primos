@@ -1355,6 +1355,59 @@ Custo (razão M ÷ MCQ por `node -e` quando os dois terminam):
 - O §5u continua a configuração padrão. As variantes ficam no script, desligadas.
 - Não conferido: sem parecer de `revisor-critico`; DIMACS fora do repositório (§2.4); uma semente por linha.
 
+## 5w. Banco por ramo: tira metade do 9,18 sem perder a união (2026-11-10)
+
+Hipótese do Guilherme, item 10 do §6: o §5v perdia a união porque os irmãos gastavam o banco global antes de a junção
+aparecer. Com um banco por ramo, cada filho gasta só a sua parte.
+
+**Regra** (`RAMO=1` em `experimentos/misto-andador-cores.js`). Antes de descer no filho i (contando de trás para a
+frente, ainda restam no máximo i+1 filhos), o nó entrega ao filho ⌊saldo/(i+1)⌋ e guarda o resto. A sobra do filho
+volta ao nó. O dinheiro só muda de mão, então a cota do §5u continua valendo: total dos testes ≤ banco inicial +
+κ·pinturas + um passo.
+
+**Correção.** `conferir` com `RAMO=1` sobre C9, C11 (`ADIADO=1 MMD=1`) e C15 (`RHO=0.5 MMD=1`): nas três, 405537
+execuções em 36867 grafos, todas iguais à força bruta.
+
+**Medição.** `sh item10.sh` no scratchpad, mesmos alvos do `item9.sh`; saída `item10-C16.txt`, `item10-C17.txt`,
+`item10-C18.txt`. Razões por `node razoes.js item9-C9.txt item10-C16.txt`. Base: `COTA_DENTRO=0 TAUS=c40 ORD_A=mg
+CONTA_MF=1 KAPPA=1 BANCO0=1`.
+
+- C16 = C9 + `RAMO=1`;
+- C17 = C11 + `RAMO=1`;
+- C18 = C15 + `RAMO=1`.
+
+| grafo | C9 (§5u) | C16 | C17 | C18 |
+|---|--:|--:|--:|--:|
+| G(60; 0,5) | 9,18 | 4,22 | 1,31 | 1,40 |
+| G(60; 0,5), média de 10 | 9,40 | 4,61 | 1,34 | 1,44 |
+| G(100; 0,5) | 3,82 | 2,53 | 1,33 | 1,42 |
+| Paley P_137 | 2,24 | 2,03 | 1,46 | 1,65 |
+| brock200_2 | 2,17 | 2,07 | 1,31 | 1,36 |
+| p_hat300-1 | 2,92 | 2,30 | 1,38 | 1,52 |
+| san200_0.9_1 | 3,81 | 1,96 (TEMPO_MS=400000) | 2,97 | 3,99 |
+| G(100; 0,95), um grafo | 6,45 | 6,45 | 3,34 | 6,45 |
+| junção 30 C5 (MCQ estoura) | 30570 | 30570 | estoura | 42315 |
+| união t = 14 (MCQ estoura) | 126707 | 126707 | 66356539 | estoura |
+
+Todas as razões são custo M ÷ custo MCQ da mesma linha. Vêm de `node razoes.js` sobre `item9-C9.txt` e
+`item10-C1{6,7,8}.txt`. A linha "média de 10" vem de `node -e` sobre os custos médios da amostra (MCQ 14671). O san200_0.9_1 de C16 estourou em 60 s no `item10.sh` e foi rodado de novo à parte
+(`item10-san09.txt`, `RAMO=0` e `RAMO=1` com `TEMPO_MS=400000`).
+
+**Leitura.**
+
+- **C16 ganha ou empata em todas as linhas contra C9, em custo.** A união e a junção ficam com o mesmo custo
+  (126707 e 30570): o ramo que leva à junção recebe saldo próprio. G(60; 0,5) cai de 9,18 para 4,22.
+- **C17 e C18 ficam baratos nos sem forma, mas continuam perdendo a união** (C17 paga 66356539 em t = 14, C18
+  estoura). Lá o banco por ramo não basta: no C17 falta o preço cheio, no C18 a raiz fica sem o crédito.
+  [juízo] As causas do §5v continuam valendo para eles.
+- **O custo não segue o tempo no san200_0.9_1.** Com `RAMO=1` o custo cai de 3,81 para 1,96, mas o tempo sobe de
+  10,65 para 26,45 vezes o do MCQ (36584 ms e 78780 ms, por `node -e`). O teste de largura é 49% do custo ali
+  (larg 134199732 de 273356330). [hipótese] Uma unidade do teste de largura custa mais tempo que uma unidade do
+  MCQ, como o §5u já tinha visto para o andador. Sem essa calibração, "ganha em custo" não quer dizer "ganha em
+  tempo".
+- **O C16 passa a ser o padrão em custo.** O 4,22 de G(60; 0,5) ainda é o pior caso do misto fora de G(100; 0,95).
+- Não conferido: sem parecer de `revisor-critico`; DIMACS fora do repositório (§2.4); uma semente por linha.
+
 ## 6. Próximos passos sugeridos
 
 1. Provar o "só se" do §2 para ciclos induzidos de comprimento ≥ 5.
@@ -1376,5 +1429,8 @@ Custo (razão M ÷ MCQ por `node -e` quando os dois terminam):
    §5u: o custo escondido era o teste de largura, e o banco o limita.
 9. ~~Cobrar o termo n·τ² do banco do §5u só quando a raiz pode passar no teste (menor grau de A como filtro), para
    G(60; 0,5) não pagar 9 vezes o MCQ. E rodar de novo os DIMACS do §5u com a máquina livre.~~ Feito no §5v: tira o 9,18, mas perde a união; o §5u fica como padrão.
-10. Banco por ramo (cada filho recebe a sua parte do saldo) ou teste dos nós menores primeiro, para o misto ganhar
-    em G(60; 0,5) sem deixar a união sem saldo (§5v).
+10. ~~Banco por ramo (cada filho recebe a sua parte do saldo) ou teste dos nós menores primeiro, para o misto ganhar
+    em G(60; 0,5) sem deixar a união sem saldo (§5v).~~ Feito no §5w: o banco por ramo leva o 9,18 a 4,22 e mantém
+    a união; o "nós menores primeiro" não foi testado.
+11. Calibrar a unidade de custo do teste de largura contra o tempo, como o §5u fez com o andador. No san200_0.9_1 o
+    custo cai com `RAMO=1` e o tempo sobe (§5w).

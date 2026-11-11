@@ -10,6 +10,7 @@
 // k+1 vivos que formam clique dão ω = k+1 (§35); senão a busca comum roda só nos vivos). Sem CEDO. O primeiro que
 // prova vence e encerra o outro; LIMITE ms por grafo. Grafos: as famílias das §29, §33, §34.
 // Base copiada de escada-alvo.js.
+// Acréscimo (2026-11-11, §54): com ORDENS>1, SINAL imprime "folga em 1 ordem/folga no mínimo das ordens".
 // Acréscimo (2026-11-11, §53): o híbrido imprime ms até o teto, do primeiro descascar e total; SO_ESC=1 roda só a
 // escada (sem a thread da busca comum dividindo a máquina).
 // Acréscimo (2026-11-11, §52): ORDENS_DESCE=r usa r ordens só na descida do híbrido (o topo e o primeiro descascar
@@ -328,8 +329,8 @@ else {
     return B; }
   // §49: SINAL=B mede, sem corrida, a folga teto(N(v)) − k dos B primeiros testes do descascar com m = k+1 (morre se < 0)
   if (process.env.SINAL) { const B = +process.env.SINAL; for (const [nome, f] of lista) { const A = process.env.REORDENA ? reordena(f(), +process.env.REORDENA) : f(), n = A.length, k = cliqueGuloso(A), fol = []; let ms = 0;
-      for (let v = 0; v < B && v < n; v++) { const N = [...Array(n).keys()].filter(u => A[v][u]), t1 = performance.now(); fol.push(tPartido3(A, N, k - 1) - k); ms += performance.now() - t1; }
-      console.log(`SINAL | ${nome} | n ${n} | guloso ${k} | folgas dos ${B} primeiros: ${fol.join(" ")} | min ${Math.min(...fol)} | ms ${ms.toFixed(0)}`); }
+      for (let v = 0; v < B && v < n; v++) { const N = [...Array(n).keys()].filter(u => A[v][u]), t1 = performance.now(); fol.push(ORDENS > 1 ? `${tPartido3(A, N, k - 1) - k}/${tetoOrd(A, N, k - 1) - k}` : tPartido3(A, N, k - 1) - k); ms += performance.now() - t1; }
+      console.log(`SINAL | ${nome} | n ${n} | guloso ${k} | folgas dos ${B} primeiros: ${fol.join(" ")} | min ${Math.min(...fol.map(x => +String(x).split("/").pop()))} | ms ${ms.toFixed(0)}`); }
     process.exit(0); }
   (async () => { for (const [nome, f] of lista) { const A = process.env.REORDENA ? reordena(f(), +process.env.REORDENA) : f(), t0 = performance.now();
       const res = await new Promise(ok => { const ws = [], fim = {}; let feito = false;

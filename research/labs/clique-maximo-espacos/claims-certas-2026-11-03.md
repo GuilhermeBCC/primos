@@ -1737,12 +1737,66 @@ dão o mesmo vencedor e o mesmo ω da §47.]
 - [juizo] É troca, não ganho limpo: ganha 26% num camuflado e perde 3,56× numa junção de Grötzsch. Pelo critério do
   pior caso, `CEDO_H` fica desligado por padrão; o híbrido da §47 segue como a escada de referência.
 
+## 49. Sinal para pular o primeiro descascar: a folga do teto (acréscimo de 2026-11-10)
+
+Pedido do Guilherme: um sinal melhor que "10 testes sem morte" (M125). Script: `experimentos/corrida-final.js`.
+
+**Medida.** `GULOSO=busca SINAL=20 node experimentos/corrida-final.js …` imprime, para os 20 primeiros vértices,
+a folga teto(N(v)) − k do descascar com m = k+1 (o vértice morre se a folga é < 0). [relato: saídas `SINAL |`, chat
+de 2026-11-10.]
+
+| grafo | guloso | folgas dos 20 primeiros | menor | nível 1 mata? (§47) |
+|---|---|---|---|---|
+| junção 8 Grötzsch | 16 | 1 a 3, um −1 | −1 | — (busca comum vence) |
+| junção 10 Grötzsch | 20 | 0 a 2, três −1 (o primeiro no 12º) | −1 | sim |
+| junção 12 Grötzsch | 24 | 1 a 3, cinco −1 | −1 | sim |
+| junção 13 Grötzsch | 26 | 1 a 2, quatro −1 | −1 | sim |
+| J:4:30:0.7 | 36 | 2 a 4, dois −1 | −1 | sim |
+| J:8:30:0.7 | 72 | 7 a 11, seis −1 | −1 | sim |
+| J:4:40:0.7 | 40 | 7 a 12, doze < 0 | −2 | sim |
+| J:6:40:0.7 | 60 | 16 a 19, oito −1 | −1 | sim |
+| J:6:40:0.5 | 41 | 0 a 1, sete < 0 | −2 | sim |
+| **P:6:40:0.7:11** | 62 | **4 a 8** | **4** | **não** |
+| **P:8:40:0.7:12** | 90 | **8 a 13** | **8** | **não** |
+| P:4:40:0.7:11 | 42 | 0 a 10, um −1 (o 20º) | −1 | — (busca comum vence) |
+
+**Regra.** `CEDO_H=20 FOLGA_H=4`: o primeiro descascar do híbrido só desiste se os 20 primeiros testes não matam
+ninguém **e** a menor folga deles é ≥ 4. Com `FOLGA_H=0` é o CEDO de antes. Desistir continua sem mudar o veredito
+(§48).
+
+**Corrida** (`ESCADA=hibrido GULOSO=busca CEDO_H=20 FOLGA_H=4 LIMITE=3600000`, os 12 grafos da §48). A busca comum
+levou 1,14× e 1,09× o tempo da §47 com os mesmos nós (P:4:60:0.6:11, J:4:40:0.5); fator médio 1,12.
+
+| grafo | caminho | ms agora | ms na §47 | ÷ §47 | ÷ §47 ÷ 1,12 |
+|---|---|---|---|---|---|
+| P:6:40:0.7:11 | desistiu, desce 3 | 364799 | 419849 | 0,87 | 0,78 |
+| P:8:40:0.7:12 | desistiu, desce 4 | 239995 | 189134 | 1,27 | 1,14 |
+| J:4:40:0.7 | nível 1, 0 vivos | 11651 | 10224 | 1,14 | 1,02 |
+| J:6:40:0.7 | nível 1, 0 vivos | 68184 | 58462 | 1,17 | 1,04 |
+| J:8:30:0.7 | nível 1, 0 vivos | 23626 | 20726 | 1,14 | 1,02 |
+| J:6:40:0.5 | nível 1, 0 vivos | 45137 | 38176 | 1,18 | 1,06 |
+| junção 10 Grötzsch | **nível 1, 0 vivos** | 33898 | 20309 | 1,67 | 1,50 |
+| junção 12 Grötzsch | nível 1, 0 vivos | 861007 | 740441 | 1,16 | 1,04 |
+| junção 13 Grötzsch | nível 1, 0 vivos | 277173 | 232872 | 1,19 | 1,07 |
+
+[relato: saídas `FINAL |` e razões por `node -e`, chat de 2026-11-10. Mesmo vencedor e mesmo ω da §47 nos 12.]
+
+- **M126.** Nestes 12 grafos a folga separa os dois casos sem erro: nos dois camuflados a menor folga é 4 e 8 e
+  ninguém morre; em todos os outros alguém morre nos 20 primeiros testes. Com a regra, a junção 10 de Grötzsch não
+  desiste mais (o engano da M125 some) e os dois camuflados desistem.
+- **M127.** O ganho medido é pequeno: 0,78 em P:6:40:0.7:11 depois de descontar a máquina; P:8:40:0.7:12 dá 1,14. Os
+  grafos que seguem o caminho de antes ficam entre 1,02 e 1,07. A junção 10 dá 1,50 com o mesmo caminho da §47;
+  [hipotese] é ruído: o tempo dela já variou de 20160 a 31140 ms nas §42, §43, §46 e §47.
+- [juizo] O sinal é bom (zero enganos em 12) e barato (usa testes que o descascar faz de qualquer jeito), mas 12
+  grafos não provam que ele nunca engana. Fica como opção; o híbrido da §47 segue sendo a referência até haver uma
+  família que tente enganar a folga.
+
 ## Próximo passo
 
 - Nos sorteados densos, o custo está no descascar de nível 2 (milhares de escadas). Medir se um teto mais barato
   por aresta (degrau só até r pequeno) basta ali, já que a busca comum gasta só 6486 a 49219 nós.
-- Um sinal melhor que "10 testes sem morte" para pular o primeiro descascar (M125): por exemplo, o teto de cada
-  vizinhança ficar longe de k nos primeiros testes.
+- Tentar enganar a folga da §49: grafo em que os 20 primeiros vértices têm folga ≥ 4 mas o nível 1 mataria
+  muitos (por exemplo, clique camuflado só em uma das peças da junção).
 - Baratear o passo m = ω (M117): no primeiro passo com vivos, rodar `temClique` antes de terminar o descascar.
 - Subir P:t:40:0.7:12 para t = 9 e 10, e ver se a busca comum passa de 1 h (M114).
 - Quando o guloso erra por 1 (M101), subir o alvo: rodar o descascar com alvo k+1 antes do núcleo.

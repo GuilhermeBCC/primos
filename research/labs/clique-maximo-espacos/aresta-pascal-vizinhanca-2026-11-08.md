@@ -1415,6 +1415,60 @@ Todas as razões são custo M ÷ custo MCQ da mesma linha. Vêm de `node razoes.
 - **O C16 passa a ser o padrão em custo.** O 4,22 de G(60; 0,5) ainda é o pior caso do misto fora de G(100; 0,95).
 - Não conferido: sem parecer de `revisor-critico`; DIMACS fora do repositório (§2.4); uma semente por linha.
 
+## 5x. Calibrar o teste de largura: o tempo estava em montar a tabela (2026-11-11)
+
+Item 11 do §6. No §5w, o san200_0.9_1 ficou mais barato em custo e mais lento em tempo. O motivo suspeito era que uma
+unidade de custo do teste de largura valia mais tempo do que uma unidade do MCQ.
+
+**1. Medir.** `largAte` passou a guardar o próprio tempo (`tl` em ms nas saídas). `node tempos.js` divide o tempo
+pelo custo de cada parte. Com o teste antigo (`Map` + BigInt), C16 do §5w, `item11-V1.txt` e `item11e-V1.txt`: o
+teste gasta 95–291 ns por unidade nos DIMACS, e o MCQ 15–33 ns (`item11e-V1.txt`). No san200_0.9_1 o teste é 94%
+do tempo do misto.
+
+**2. Onde estava o tempo.** Uma cópia instrumentada no scratchpad (`perfil/`) separou as partes no brock200_2:
+4072 testes, 366 ms no total, 327 ms em **montar a tabela** e 16 ms no laço da eliminação. Montar era quebrar cada
+linha BigInt de A[P] em bits, e isso nunca entrou no custo. Quase todo teste passava do primeiro passo (montaram
+4067 de 4072), então pular a montagem quando o 1º passo já reprova (`CEDO`, padrão ligado) quase não ajudou.
+
+**3. O conserto.** `largAte1` faz a mesma conta com vetores de 32 bits:
+
+- A vira palavras uma vez por grafo (`palavras(A)`), e cada linha da tabela é um E de palavras com P.
+- Mesma ordem de varredura (índice crescente), mesmo desempate, mesmo custo contado: só o tempo muda.
+- `LARG_VELHO=1` volta para o teste antigo.
+
+Conferência:
+
+- `conferir` com C16 e com `COTA_DENTRO=0`: as duas dão 405537 execuções em 36867 grafos, todas iguais à força bruta.
+- `familias` de junção, união, Paley e G(n; 0,5 e 0,9) com o teste novo e com o velho, sem os tempos
+  (`semtempo.js`): `diff` vazio (`CUSTOS IGUAIS AO VELHO`).
+
+**4. Resultado.** `sh item11e.sh`, C16 do §5w, novo (`item11e-V0.txt`) contra velho (`item11e-V1.txt`). Razões por
+`node tempos.js`.
+
+| grafo | custo M ÷ MCQ | tempo M ÷ MCQ, teste velho | tempo M ÷ MCQ, teste novo | ns/u do teste, novo | ns/u do MCQ |
+|---|--:|--:|--:|--:|--:|
+| brock200_2 | 2,07 | 4,62 | 1,63 | 21 | 32 |
+| brock200_4 | 1,94 | 6,14 | 1,96 | 22 | 23 |
+| p_hat300-1 | 2,30 | 5,05 | 1,80 | 20 | 35 |
+| p_hat300-2 | 1,96 | 9,00 | 1,83 | 23 | 28 |
+| san200_0.7_1 | 1,95 | 9,04 | 2,13 | 23 | 22 |
+| sanr200_0.7 | 1,93 | 6,85 | 1,98 | 21 | 22 |
+| san200_0.9_1 | 1,96 | 19,73 | 2,72 | 21 | 12 |
+| G(100; 0,9) | 1,95 | 14,39 | 2,53 | 50 | 34 |
+
+- Nos DIMACS, a unidade do teste novo custa 20 a 23 ns, a mesma ordem da do MCQ (12 a 35 ns). **O custo agora segue
+  o tempo:** o misto leva de 1,63 a 2,72 vezes o tempo do MCQ, perto da razão de custo (1,93 a 2,30).
+- A união t = 14 termina com o mesmo custo (126707) nos dois testes. A amostra de 10 G(60; 0,5) leva 17 ms contra 42
+  ms do velho (`item11e-V*.txt`, linha `60 | 0.5`).
+- Os grafos pequenos (Paley, G(60; ·)) rodam em poucos ms, e lá a razão de tempo é ruído de relógio.
+
+**Negativo, fica registrado.** Cobrar K palavras por grau (`PESO_K=1`, `item11d.txt`) não mexeu no tempo por unidade
+(o tempo estava na montagem, não no grau) e fez a união t = 14 estourar em 60 s. Fica desligado.
+
+- O teste novo é o padrão. O `CEDO` fica ligado; não muda o custo.
+- Não conferido: sem parecer de `revisor-critico`; DIMACS fora do repositório (§2.4); uma execução por lado em
+  cada linha de tempo.
+
 ## 6. Próximos passos sugeridos
 
 1. Provar o "só se" do §2 para ciclos induzidos de comprimento ≥ 5.
@@ -1439,5 +1493,7 @@ Todas as razões são custo M ÷ custo MCQ da mesma linha. Vêm de `node razoes.
 10. ~~Banco por ramo (cada filho recebe a sua parte do saldo) ou teste dos nós menores primeiro, para o misto ganhar
     em G(60; 0,5) sem deixar a união sem saldo (§5v).~~ Feito no §5w: o banco por ramo leva o 9,18 a 4,22 e mantém
     a união; o "nós menores primeiro" não foi testado.
-11. Calibrar a unidade de custo do teste de largura contra o tempo, como o §5u fez com o andador. No san200_0.9_1 o
-    custo cai com `RAMO=1` e o tempo sobe (§5w).
+11. ~~Calibrar a unidade de custo do teste de largura contra o tempo, como o §5u fez com o andador. No san200_0.9_1 o
+    custo cai com `RAMO=1` e o tempo sobe (§5w).~~ Feito no §5x: o tempo estava em montar a tabela; com palavras de
+    32 bits o custo segue o tempo, e o misto fica entre 1,63 e 2,72 vezes o tempo do MCQ nos DIMACS.
+12. Atacar o 4,22 de G(60; 0,5) e o 6,45 de G(100; 0,95), os piores custos do C16 que restam (§5w, §5x).

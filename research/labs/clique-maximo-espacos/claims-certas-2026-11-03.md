@@ -1926,12 +1926,56 @@ vivos e 4 passos de descida.]
 - [juizo] Daqui em diante, comparação de tempo da escada só vale dentro da mesma sessão, com o caso de referência
   rodado junto. Os números das §47 a §52 que comparam sessões diferentes ficam como pistas.
 
+## 54. Ordens extras que se desligam sozinhas (acréscimo de 2026-11-11)
+
+Pedido do Guilherme: baratear as 3 ordens no primeiro descascar (M135). Script: `experimentos/corrida-final.js`.
+
+**A ideia da M135 não serve.** `GULOSO=busca ORDENS=3 SINAL=30` imprime, para os 30 primeiros vértices, "folga em 1
+ordem / folga no mínimo das 3". [relato: saídas `SINAL |`, chat de 2026-11-11.]
+
+| grafo | o que as ordens extras fazem nos 30 primeiros |
+|---|---|
+| J:8:30:0.7 | vértices com folga 10 numa ordem caem para −1 (morrem) com 3 ordens |
+| J:8:30:0.7, rótulos trocados | baixam de 1 a 4 em quase todo vértice (folgas de 9–11 para 6–10) |
+| P:8:40:0.7:12 | baixam 0, 1 ou 2; quase sempre 0 |
+| P:6:40:0.7:11 | baixam 0, 1 ou 2; quase sempre 0 |
+
+Folga grande na primeira ordem não diz que as extras são inúteis: em J:8:30:0.7 é justo aí que elas matam. O que separa
+os casos é **quanto as extras baixam**, não a folga.
+
+**Regra.** `ADAPTA=20`: no descascar, depois de 20 testes da rodada 1, se as ordens extras baixaram o teto em média
+menos de 1, elas se desligam até o fim daquele descascar. O teto do topo não muda.
+
+**Mesma sessão, só a escada** (`ESCADA=hibrido GULOSO=busca SO_ESC=1 LIMITE=3600000`):
+
+| grafo | 1 ordem | 3 ordens (1 na descida) | 3 ordens + `ADAPTA=20` | 3 ÷ 1 | adapta ÷ 1 |
+|---|---|---|---|---|---|
+| P:8:40:0.7:12 | 547004 | 1099653 | **506416** | 2,01 | **0,93** |
+| P:6:40:0.7:11 | 561198 | 1017144 | **582485** | 1,81 | **1,04** |
+| J:8:30:0.7 | 15564 | 20529 | 20565 | 1,32 | 1,32 |
+| J:8:30:0.7, rótulos trocados | **ninguém em 3600014** | 146520 | **149940** | — | — |
+| junção 12 Grötzsch | — | — | 15855 (nível 0, teto 24) | — | — |
+
+[relato: saídas `FINAL |` e razões por `node -e`, chat de 2026-11-11; tempos em ms, total da escada. Mesmo ω em
+todas. A linha da junção 12 de Grötzsch nas três configurações falhou por erro meu de aspas no shell (o argumento foi
+partido e rodou outro grafo); só a configuração com `ADAPTA=20` foi refeita. Com 1 ordem ela leva 740441 ms (§47,
+outra sessão).]
+
+- **M137.** Com `ADAPTA=20`, os camuflados voltam ao custo de 1 ordem (0,93 e 1,04 na mesma sessão), e o grafo de
+  rótulos trocados da §50 continua saindo (149940 ms, 1,02 do tempo com 3 ordens sempre ligadas). A junção 12 de
+  Grötzsch segue no nível 0, porque o teto do topo não se adapta.
+- **M138.** O custo que fica é o de J:8:30:0.7 com rótulos originais: 3 ordens custam 1,32× ali, e a regra não desliga,
+  porque as extras baixam muito o teto (e matam vértices). O teto do topo cai de 85 para 80, mas o caminho é o mesmo.
+- [juizo] `ORDENS=3 ORDENS_DESCE=1 ADAPTA=20` é a melhor escada medida até aqui: nenhum dos grafos testados fica mais
+  de 1,32× pior que com 1 ordem, e o grafo que travava com 1 ordem sai. A regra olha só os 20 primeiros testes; um
+  adversário pode pôr na frente vértices em que as extras não ajudam, como fez na §50. Isso não foi testado.
+
 ## Próximo passo
 
 - Nos sorteados densos, o custo está no descascar de nível 2 (milhares de escadas). Medir se um teto mais barato
   por aresta (degrau só até r pequeno) basta ali, já que a busca comum gasta só 6486 a 49219 nós.
-- Baratear o primeiro descascar nos camuflados (M135): nas ordens extras, parar quando a folga da primeira ordem
-  já é grande, e medir no mesmo dia contra 1 ordem e contra o grafo de rótulos trocados da §50.
+- Rodar os 38 grafos com `ORDENS=3 ORDENS_DESCE=1 ADAPTA=20` e, na mesma sessão, com 1 ordem.
+- Tentar enganar o `ADAPTA` (M137): rótulos que põem na frente vértices em que as ordens extras não baixam o teto.
 - Medir a variação do tempo da escada entre sessões (M136): rodar P:8:40:0.7:12 várias vezes, em horários diferentes.
 - Baratear o passo m = ω (M117): no primeiro passo com vivos, rodar `temClique` antes de terminar o descascar.
 - Subir P:t:40:0.7:12 para t = 9 e 10, e ver se a busca comum passa de 1 h (M114).

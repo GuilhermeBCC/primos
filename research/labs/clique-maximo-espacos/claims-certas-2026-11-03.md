@@ -2002,11 +2002,52 @@ Nos outros 28 a razão fica entre 0,84 e 1,28 e o vencedor é o mesmo.
 - [juizo] `ORDENS=3 ORDENS_DESCE=1 ADAPTA=20` passa a ser a escada de referência no lugar do híbrido da §47. O pior caso
   agora são os camuflados, por volta de 500000 ms, e quase todo o custo deles está no primeiro descascar (M135).
 
+## 56. A descida como terceira thread da corrida (acréscimo de 2026-11-12)
+
+Pedido do Guilherme: baratear o primeiro descascar nos camuflados (M140).
+
+**Busca local mais forte não resolve.** `INICIOS=… PASSOS=… PECA=s SO_GULOSO=1 GULOSO=busca node
+experimentos/perfil-escada-junta.js t 40 0.7`: em P:8:40:0.7:12 o guloso vai de 90 (10 inícios) a 91 (50 inícios), com
+ω = 101; em P:6:40:0.7:11 fica em 62 em todas, com ω = 69. Passar de 5000 para 50000 passos não muda nada nem o tempo:
+a busca para antes, sem vizinho para pôr nem para trocar fora do tabu. [relato: saídas `PERFIL |`, chat de 2026-11-11.]
+
+**Terceira thread.** `experimentos/corrida-final.js` com `DESCE_JUNTO=1` põe na corrida, além da busca comum e da
+escada híbrida, a escada que desce do teto (§45), que não faz o primeiro descascar. Ganha a primeira que prova. A
+máquina tem 12 processadores lógicos (`node -e` com `os.cpus()`, Intel i5-13420H).
+
+**Os 38 grafos na mesma sessão** (`ESCADA=hibrido GULOSO=busca ORDENS=3 ORDENS_DESCE=1 ADAPTA=20 LIMITE=3600000`,
+alternando por família 2 threads e 3 threads; tabela por script de scratchpad que lê as linhas `FINAL |`, chat de
+2026-11-12). Os 38 terminam nas duas, com o mesmo ω.
+
+| grafo | 2 threads: vencedor, ms | 3 threads: vencedor, ms | 3 ÷ 2 |
+|---|---|---|---|
+| **P:6:40:0.7:11** | escada, **644956** | **descida**, 301124 | **0,47** |
+| **P:8:40:0.7:12** | escada, 470958 | **descida**, 211138 | **0,45** |
+| junção 16 Grötzsch | escada, 516137 | escada, **589817** | 1,14 |
+| junção 12 Grötzsch | escada, 12416 | escada, 22387 | 1,80 |
+| junção 13 Grötzsch | escada, 2123 | escada, 3656 | 1,72 |
+| junção 10 Grötzsch | escada, 9183 | escada, 15368 | 1,67 |
+| junção 15 Grötzsch | escada, 1629 | escada, 2629 | 1,61 |
+| junção 14 Grötzsch | escada, 517 | escada, 1089 | 2,11 |
+
+Nos outros 30 a razão fica entre 0,72 e 1,24; em 8 deles a descida vence por pouco, quase sempre no nível 0.
+
+- **M141.** A descida em paralelo corta o tempo dos dois camuflados para menos da metade (0,45 e 0,47): ela não paga o
+  primeiro descascar, que não mata ninguém ali.
+- **M142.** O pior caso dos 38 cai de 644956 ms (P:6:40:0.7:11, 2 threads) para 589817 ms (junção 16 de Grötzsch, 3
+  threads): 0,91. Os camuflados deixam de ser o pior caso.
+- **M143.** As junções de Grötzsch ficam de 1,14× a 2,11× mais lentas com 3 threads, sem mudar de vencedor nem de
+  caminho. Nelas a escada e a descida calculam o mesmo teto do topo, que é quase todo o trabalho. [hipotese] As threads
+  dividem recursos da máquina (o i5-13420H tem núcleos de dois tipos e 12 processadores lógicos); não foi medido.
+- [juizo] A terceira thread troca até 2,11× nas junções de Grötzsch por 2× nos camuflados, e baixa o pior caso. Fica
+  como configuração de referência: `DESCE_JUNTO=1` com a escada da §55.
+
 ## Próximo passo
 
 - Nos sorteados densos, o custo está no descascar de nível 2 (milhares de escadas). Medir se um teto mais barato
   por aresta (degrau só até r pequeno) basta ali, já que a busca comum gasta só 6486 a 49219 nós.
-- Baratear o primeiro descascar nos camuflados (M140): é a fase que fica no pior caso.
+- Na corrida de 3 threads, calcular o teto do topo uma vez só e mandar para as duas escadas (M143).
+- O pior caso agora é a junção 16 de Grötzsch (589817 ms), toda no teto do topo: medir onde esse teto gasta.
 - Tentar enganar o `ADAPTA` (M137): rótulos que põem na frente vértices em que as ordens extras não baixam o teto.
 - Medir a variação do tempo da escada entre sessões (M136): rodar P:8:40:0.7:12 várias vezes, em horários diferentes.
 - Baratear o passo m = ω (M117): no primeiro passo com vivos, rodar `temClique` antes de terminar o descascar.

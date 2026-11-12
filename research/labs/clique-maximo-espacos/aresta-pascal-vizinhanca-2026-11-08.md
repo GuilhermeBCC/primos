@@ -1787,8 +1787,18 @@ grade inteira: n = 20, 40, 60, 80, 100, 150, 200; p = 0.1, 0.3, 0.5, 0.7, 0.9; s
 `SEM`, que desloca a semente por 1000·SEM. Com `SEM=0`, as linhas G(20; 0,5), G(40; 0,9) e G(100; 0,9) saem iguais
 às do §5b. `conferir` continua dando 320 de 320.
 
-**Comando:** `scratchpad/item2.sh` (as 35 combinações × 3 sementes) e `scratchpad/item2agg.js` (melhor regra por
-semente, depois média e faixa mín–máx). M = não-arestas, F = arestas de preenchimento, ruins = arestas ruins.
+**Comando:** `scratchpad/item2.sh` (as 35 combinações × 3 sementes), `scratchpad/item2b.sh` (n = 150 e 200 de novo,
+com o método completo, ver abaixo) e `scratchpad/item2agg.js` (melhor regra por semente, depois média e faixa
+mín–máx), sobre `scratchpad/completo/` (n ≤ 100 de `item2.sh`, n ≥ 150 de `item2b.sh`). M = não-arestas, F = arestas
+de preenchimento, ruins = arestas ruins.
+
+**O método é o mesmo em todo n.** Na primeira versão desta seção, o script usava as duas regras (grau e fill) só
+com n ≤ 100, e a ordem gulosa da etapa 2 só com F ≤ 3000. Então n = 150 e 200 saíam com um método pior, e o
+revisor mostrou que isso explicava quase todo o salto em p = 0.1 [relato: revisor do item 2]. Agora a chave
+`TODAS=1` liga as duas regras e a ordem gulosa em todo n e todo F. A ordem gulosa ganhou uma versão rápida
+(`etapa2Rapida`), que só reexamina as arestas que a última retirada pode ter mudado. Conferência (`conferir`): a
+rápida dá a mesma lista de ruins que a lenta em 270 de 270 casos (n = 8..40). Controle: com `TODAS=1`, as linhas de
+n = 100 saem iguais às de `item2.sh` nas três sementes. Os números antigos de n ≥ 150 estão no histórico.
 
 | grafo | ruins/M | F/M | ruins/F | viz. comum média / n |
 |---|---|---|---|---|
@@ -1802,50 +1812,47 @@ semente, depois média e faixa mín–máx). M = não-arestas, F = arestas de pr
 | G(100,0.3) | 0.653 (0.627–0.688) | 0.683 | 0.957 | 0.378 |
 | G(100,0.5) | 0.797 (0.794–0.804) | 0.805 | 0.990 | 0.541 |
 | G(100,0.9) | 0.903 (0.902–0.904) | 0.903 | 1.000 | 0.881 |
-| G(150,0.1) | 0.447 (0.439–0.464) | 0.465 | 0.962 | 0.242 |
-| G(200,0.1) | 0.517 (0.497–0.538) | 0.527 | 0.980 | 0.258 |
-| G(200,0.3) | 0.800 (0.795–0.803) | 0.800 | 1.000 | 0.416 |
-| G(200,0.5) | 0.892 (0.890–0.897) | 0.892 | 1.000 | 0.556 |
-| G(200,0.9) | 0.952 (0.946–0.956) | 0.953 | 1.000 | 0.892 |
+| G(150,0.1) | 0.304 (0.286–0.330) | 0.458 | 0.664 | 0.158 |
+| G(150,0.5) | 0.849 (0.848–0.850) | 0.855 | 0.993 | 0.548 |
+| G(200,0.1) | 0.356 (0.353–0.362) | 0.529 | 0.673 | 0.173 |
+| G(200,0.3) | 0.781 (0.776–0.788) | 0.799 | 0.977 | 0.408 |
+| G(200,0.5) | 0.881 (0.874–0.887) | 0.886 | 0.994 | 0.554 |
+| G(200,0.7) | 0.923 (0.918–0.928) | 0.923 | 1.000 | 0.713 |
+| G(200,0.9) | 0.946 (0.936–0.955) | 0.946 | 1.000 | 0.892 |
 
-(As 35 linhas, com as faixas de todas as colunas, estão na saída de `item2agg.js`.)
+(As 35 linhas, com as faixas de todas as colunas, estão na saída de `item2agg.js` sobre `scratchpad/completo/`.)
 
 **Leitura.**
 
 - **A fração de ruins sobe com n, em todo p.** Por exemplo, em p = 0.5: `0.439` (n = 20), `0.697` (60), `0.797`
-  (100), `0.892` (200). As sementes variam: a faixa chega a `0.765–0.815` em G(40; 0,9) e a `0.165–0.237` em
+  (100), `0.881` (200). As sementes variam: a faixa chega a `0.765–0.815` em G(40; 0,9) e a `0.165–0.237` em
   G(100; 0,1).
-- **E sobe com p.** Em n = 200: `0.517` (p = 0.1), `0.800` (0.3), `0.892` (0.5), `0.952` (0.9).
-- **A fração boa (1 − ruins/M) cai com n, e cai mais rápido quanto maior n.** Não é uma potência só. Inclinação em
-  log-log (`scratchpad/item2fit.js`, média das sementes), nas faixas n = 40..100 e n = 100..200:
-  p = 0.1: `-0,19` e `-0,73`; p = 0.3: `-0,63` e `-0,80`; p = 0.5: `-0,71` e `-0,91`; p = 0.7: `-0,86` e `-1,01`;
-  p = 0.9: `-0,83` e `-1,03`. Em n = 200, a fração boa é `0,200` (p = 0.3), `0,108` (0.5), `0,069` (0.7),
-  `0,048` (0.9). A faixa 100..200 herda a quebra de método descrita abaixo, e em p = 0.1 ela pesa muito.
-- **Quase todo preenchimento sai ruim** quando p ≥ 0.5 (ruins/F de `0.965` a `1.000` na grade). Em p = 0.1 e
-  n ≤ 100, uma parte grande escapa (ruins/F perto de `0.6`); em p = 0.3 e n ≤ 80, uma parte menor (`0.846` a `0.935`).
-- **O subproblema não encolhe com n.** A vizinhança comum das ruins é uma fração fixa de n, que cresce com p:
-  perto de `0.55` em p = 0.5 e de `0.89` em p = 0.9, em n = 200.
-- **Conclusão** [juizo]: o §5b se confirma, com três sementes e na grade inteira. O número de Pascal (um inteiro
-  por aresta) cobre uma fração que vai a zero como potência de n, e o resto pede recursão num grafo de tamanho
-  proporcional a n. Esta receita não escala em nenhum p testado (0.1 a 0.9), até n = 200.
+- **E sobe com p.** Em n = 200: `0.356` (p = 0.1), `0.781` (0.3), `0.881` (0.5), `0.923` (0.7), `0.946` (0.9).
+- **A fração boa (1 − ruins/M) cai como potência de n, com expoente que depende de p.** Inclinação em log-log
+  (`scratchpad/item2fit.js` sobre `scratchpad/completo/`, média das sementes), nas faixas n = 40..100 e n = 100..200:
+  p = 0.1: `-0,19` e `-0,31`; p = 0.3: `-0,63` e `-0,67`; p = 0.5: `-0,71` e `-0,77`; p = 0.7: `-0,86` e `-0,85`;
+  p = 0.9: `-0,83` e `-0,86`. Com o método igual em todo n, as duas faixas ficam perto, menos em p = 0.1. A
+  "aceleração em n grande" da primeira versão era do método, não de n. Em n = 200 a fração boa é `0,644`
+  (p = 0.1), `0,219` (0.3), `0,119` (0.5), `0,077` (0.7), `0,054` (0.9).
+- **Quase todo preenchimento sai ruim** quando p ≥ 0.5 (ruins/F de `0.965` a `1.000` na grade). Em p = 0.1, uma
+  parte grande escapa em todo n (ruins/F de `0.598` a `0.673`); em p = 0.3, uma parte menor (de `0.846` a `0.977`).
+- **O subproblema não encolhe com n.** A vizinhança comum das ruins é uma fração quase fixa de n, que cresce com p:
+  perto de `0.55` em p = 0.5 e de `0.89` em p = 0.9, em n = 200. Em p = 0.1 ela sobe devagar (`0.132`, `0.158`,
+  `0.173` em n = 100, 150, 200).
+- **Conclusão** [juizo]: o §5b se confirma, com três sementes e na grade inteira. Com p ≥ 0.3, o número de Pascal
+  (um inteiro por aresta) cobre uma fração que cai como potência de n, e o resto pede recursão num grafo de
+  tamanho proporcional a n. Em p = 0.1 a queda é lenta (expoente `-0,31` em n = 100..200), e em n = 200 o número de Pascal
+  ainda cobre mais da metade. A receita não escala com p ≥ 0.3, até n = 200; com p = 0.1, a medição não decide.
 
-**Cuidado com a quebra em n = 150.** O script usa as duas regras (grau e fill) só com n ≤ 100, e a ordem gulosa
-da etapa 2 só com F ≤ 3000. Então de n = 100 para n = 150 o método muda. Em p = 0.1 isso aparece: ruins/F pula de
-`0.616` para `0.962`. **Quase todo esse pulo é do método:** o revisor rodou G(100; 0,1) só com a regra grau e sem
-a ordem gulosa, e deu ruins/F de 0.917 a 0.924 nas três sementes, e ruins/M de 0.269 a 0.327 [relato: revisor do
-item 2]. Em p = 0.3 a quebra também pesa um pouco (G(100; 0,3) sem a gulosa: 0.659 a 0.713) [relato: revisor do item 2].
-Com p ≥ 0.5 a diferença fica em 0.01 a 0.02 [relato: revisor do item 2]. Então as linhas de n ≥ 150 com p ≤ 0.3
-superestimam as ruins, e a inclinação de p = 0.1 na faixa 100..200 não vale como medida de n.
-
-**Não conferido:** sem parecer de `revisor-critico`; só G(n, p); três sementes; uma receita só (G′ fixo, sem a
-ordem misturada do §5c).
+**Não conferido:** sem parecer de `revisor-critico`; só G(n, p); três sementes; n ≤ 200; uma receita só (G′ fixo,
+sem a ordem misturada do §5c); o ajuste em log-log tem poucos pontos por faixa (4 e 3).
 
 ## 6. Próximos passos sugeridos
 
 1. Provar o "só se" do §2 para ciclos induzidos de comprimento ≥ 5.
 2. ~~Medir, em grafos maiores, o número de ruins de uma completação cordal barata (por ordem de eliminação), e
    ver como ele cresce com n e p.~~ Feito no §5b (uma semente) e no §5z5 (grade n × p, três sementes): a fração
-   boa cai com n em todo p, mais rápido em n grande; em p = 0.1 a medida de n ≥ 150 é do método pior.
+   boa cai como potência de n, com expoente de −0,31 (p = 0.1) a −0,86 (p = 0.9) em n = 100..200, com o mesmo método em todo n.
 3. ~~Ver se as arestas ruins também se encaixam em Pascal depois de uma volta de recursão (número de dois níveis).~~
    Feito no §5n.
 4. ~~Dar à recursão do §5n um modo de usar a forma das ausentes (árvore, ciclo), que é onde ela explode sem

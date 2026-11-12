@@ -1821,3 +1821,9 @@ revisor achou o defeito [relato: revisor, `rev16b.js`], e os números abaixo vê
     (3,01 em tempo).
 17. ~~Levar as famílias JA a JK8 e a chave `SEM` do `scratchpad/item16/` para o script do repositório, para que o §5z4
     se regenere sem a cópia.~~ Feito: o script reproduz os custos da cópia (§5z4, "Famílias").
+18. ~~Ligar o C27 como padrão em `experimentos/misto-andador-cores.js`.~~ Feito em 2026-11-11 (pedido do Guilherme
+    em chat): sem chaves no ambiente, o script roda o C27 (`TAUS=c40` e o resto do §5z3). Chave dada no ambiente
+    vence. `PERFIL=antigo` volta aos padrões desligados; **os comandos de regeneração do §5r ao §5z3 precisam dele**,
+    porque supõem os padrões antigos. Conferido por `scratchpad/item18.sh`: sem chaves, os custos de `SEM=1` são
+    iguais aos do C27 no §5z4 (55 linhas); `PERFIL=antigo` com as chaves do C22 dá os do C22 (55 linhas); `conferir`
+    dá 405537 execuções iguais à força bruta nos dois perfis.

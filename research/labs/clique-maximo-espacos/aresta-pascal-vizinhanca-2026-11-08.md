@@ -1778,11 +1778,68 @@ revisor achou o defeito [relato: revisor, `rev16b.js`], e os números abaixo vê
 - Nota de 2026-11-11 (item 18 do §6): o C27 virou o padrão do script. Para o C22, o comando acima precisa de
   `TAU_PEQ=0` (omitir `TAU_PEQ` agora dá o C27). Os "padrão desligado" do §5r ao §5z3 valem só com `PERFIL=antigo`.
 
+## 5z5. Item 2: ruins da completação cordal numa grade de n e p, com três sementes (2026-11-11)
+
+Pedido do Guilherme ("Item 2 (medir)"). O §5b já tinha medido isto com uma semente só e poucos p. Aqui é a
+grade inteira: n = 20, 40, 60, 80, 100, 150, 200; p = 0.1, 0.3, 0.5, 0.7, 0.9; sementes 0, 1, 2.
+
+**Receita:** a mesma do §5b, `experimentos/aresta-ruins-grande.js medir`. A única mudança no script é a chave
+`SEM`, que desloca a semente por 1000·SEM. Com `SEM=0`, as linhas G(20; 0,5), G(40; 0,9) e G(100; 0,9) saem iguais
+às do §5b. `conferir` continua dando 320 de 320.
+
+**Comando:** `scratchpad/item2.sh` (as 35 combinações × 3 sementes) e `scratchpad/item2agg.js` (melhor regra por
+semente, depois média e faixa mín–máx). M = não-arestas, F = arestas de preenchimento, ruins = arestas ruins.
+
+| grafo | ruins/M | F/M | ruins/F | viz. comum média / n |
+|---|---|---|---|---|
+| G(20,0.1) | 0.010 (0.006–0.012) | 0.016 | 0.611 | 0.108 |
+| G(20,0.5) | 0.439 (0.347–0.489) | 0.456 | 0.965 | 0.480 |
+| G(20,0.9) | 0.582 (0.533–0.625) | 0.582 | 1.000 | 0.835 |
+| G(60,0.1) | 0.109 (0.101–0.115) | 0.182 | 0.598 | 0.098 |
+| G(60,0.5) | 0.697 (0.681–0.708) | 0.704 | 0.991 | 0.518 |
+| G(60,0.9) | 0.844 (0.828–0.866) | 0.846 | 0.998 | 0.878 |
+| G(100,0.1) | 0.204 (0.165–0.237) | 0.329 | 0.616 | 0.132 |
+| G(100,0.3) | 0.653 (0.627–0.688) | 0.683 | 0.957 | 0.378 |
+| G(100,0.5) | 0.797 (0.794–0.804) | 0.805 | 0.990 | 0.541 |
+| G(100,0.9) | 0.903 (0.902–0.904) | 0.903 | 1.000 | 0.881 |
+| G(150,0.1) | 0.447 (0.439–0.464) | 0.465 | 0.962 | 0.242 |
+| G(200,0.1) | 0.517 (0.497–0.538) | 0.527 | 0.980 | 0.258 |
+| G(200,0.3) | 0.800 (0.795–0.803) | 0.800 | 1.000 | 0.416 |
+| G(200,0.5) | 0.892 (0.890–0.897) | 0.892 | 1.000 | 0.556 |
+| G(200,0.9) | 0.952 (0.946–0.956) | 0.953 | 1.000 | 0.892 |
+
+(As 35 linhas, com as faixas de todas as colunas, estão na saída de `item2agg.js`.)
+
+**Leitura.**
+
+- **A fração de ruins sobe com n, em todo p.** Por exemplo, em p = 0.5: `0.439` (n = 20), `0.697` (60), `0.797`
+  (100), `0.892` (200). As três sementes ficam perto umas das outras a partir de n = 40.
+- **E sobe com p.** Em n = 200: `0.517` (p = 0.1), `0.800` (0.3), `0.892` (0.5), `0.952` (0.9).
+- **A fração boa (1 − ruins/M) cai como potência de n.** Ajuste por mínimos quadrados em log-log, n = 40 a 200:
+  expoente `-0,71` (p = 0.3), `-0,80` (0.5), `-0,91` (0.7), `-0,92` (0.9). Em n = 200, a fração boa já é `0,200`,
+  `0,108`, `0,069`, `0,048`.
+- **Quase todo preenchimento sai ruim** quando p ≥ 0.3 (ruins/F de `0.957` a `1.000` em n = 100). Só em p = 0.1
+  e n ≤ 100 uma parte boa do preenchimento escapa (ruins/F perto de `0.6`).
+- **O subproblema não encolhe com n.** A vizinhança comum das ruins é uma fração fixa de n, que cresce com p:
+  perto de `0.55` em p = 0.5 e de `0.89` em p = 0.9, em n = 200.
+- **Conclusão** [juizo]: o §5b se confirma, com três sementes e na grade inteira. O número de Pascal (um inteiro
+  por aresta) cobre uma fração que vai a zero como potência de n, e o resto pede recursão num grafo de tamanho
+  proporcional a n. Esta receita não escala em nenhum p.
+
+**Cuidado com a quebra em n = 150.** O script usa as duas regras (grau e fill) só com n ≤ 100, e a ordem gulosa
+da etapa 2 só com F ≤ 3000. Então de n = 100 para n = 150 o método muda. Em p = 0.1 isso aparece: ruins/F pula de
+`0.616` para `0.962`. Parte desse pulo pode ser do método, e não do n. Com p ≥ 0.5, ruins/F já é `0.99` ou mais
+em n ≤ 100, e a quebra pesa pouco. O ajuste em log-log usa n = 150 e 200, então herda a quebra.
+
+**Não conferido:** sem parecer de `revisor-critico`; só G(n, p); três sementes; uma receita só (G′ fixo, sem a
+ordem misturada do §5c).
+
 ## 6. Próximos passos sugeridos
 
 1. Provar o "só se" do §2 para ciclos induzidos de comprimento ≥ 5.
-2. Medir, em grafos maiores, o número de ruins de uma completação cordal barata (por ordem de eliminação), e
-   ver como ele cresce com n e p.
+2. ~~Medir, em grafos maiores, o número de ruins de uma completação cordal barata (por ordem de eliminação), e
+   ver como ele cresce com n e p.~~ Feito no §5b (uma semente) e no §5z5 (grade n × p, três sementes): a fração
+   boa cai como n elevado a um expoente entre −0,71 e −0,92.
 3. ~~Ver se as arestas ruins também se encaixam em Pascal depois de uma volta de recursão (número de dois níveis).~~
    Feito no §5n.
 4. ~~Dar à recursão do §5n um modo de usar a forma das ausentes (árvore, ciclo), que é onde ela explode sem

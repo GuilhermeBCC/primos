@@ -1828,21 +1828,23 @@ n = 100 saem iguais às de `item2.sh` nas três sementes. Os números antigos de
   (100), `0.881` (200). As sementes variam: a faixa chega a `0.765–0.815` em G(40; 0,9) e a `0.165–0.237` em
   G(100; 0,1).
 - **E sobe com p.** Em n = 200: `0.356` (p = 0.1), `0.781` (0.3), `0.881` (0.5), `0.923` (0.7), `0.946` (0.9).
-- **A fração boa (1 − ruins/M) cai como potência de n, com expoente que depende de p.** Inclinação em log-log
+- **A fração boa (1 − ruins/M) cai com n, de um jeito compatível com potência, e o expoente depende de p.** São só 4 e
+  3 pontos por faixa, e nenhuma outra forma foi testada; o expoente ainda deriva um pouco entre as faixas. Inclinação em log-log
   (`scratchpad/item2fit.js` sobre `scratchpad/completo/`, média das sementes), nas faixas n = 40..100 e n = 100..200:
   p = 0.1: `-0,19` e `-0,31`; p = 0.3: `-0,63` e `-0,67`; p = 0.5: `-0,71` e `-0,77`; p = 0.7: `-0,86` e `-0,85`;
   p = 0.9: `-0,83` e `-0,86`. Com o método igual em todo n, as duas faixas ficam perto, menos em p = 0.1. A
   "aceleração em n grande" da primeira versão era do método, não de n. Em n = 200 a fração boa é `0,644`
   (p = 0.1), `0,219` (0.3), `0,119` (0.5), `0,077` (0.7), `0,054` (0.9).
 - **Quase todo preenchimento sai ruim** quando p ≥ 0.5 (ruins/F de `0.965` a `1.000` na grade). Em p = 0.1, uma
-  parte grande escapa em todo n (ruins/F de `0.598` a `0.673`); em p = 0.3, uma parte menor (de `0.846` a `0.977`).
+  parte grande escapa em todo n (ruins/F de `0.584` a `0.673`); em p = 0.3, uma parte menor (de `0.846` a `0.977`).
 - **O subproblema não encolhe com n.** A vizinhança comum das ruins é uma fração quase fixa de n, que cresce com p:
   perto de `0.55` em p = 0.5 e de `0.89` em p = 0.9, em n = 200. Em p = 0.1 ela sobe devagar (`0.132`, `0.158`,
   `0.173` em n = 100, 150, 200).
 - **Conclusão** [juizo]: o §5b se confirma, com três sementes e na grade inteira. Com p ≥ 0.3, o número de Pascal
-  (um inteiro por aresta) cobre uma fração que cai como potência de n, e o resto pede recursão num grafo de
+  (um inteiro por aresta) cobre uma fração que cai com n (expoente estimado entre `-0,63` e `-0,86`), e o resto pede recursão num grafo de
   tamanho proporcional a n. Em p = 0.1 a queda é lenta (expoente `-0,31` em n = 100..200), e em n = 200 o número de Pascal
-  ainda cobre mais da metade. A receita não escala com p ≥ 0.3, até n = 200; com p = 0.1, a medição não decide.
+  ainda cobre mais da metade. Esta heurística (a melhor de 2 regras × 3 ordens, um teto para a receita, não o mínimo) não escala com
+  p ≥ 0.3, até n = 200; com p = 0.1, a medição não decide.
 
 **Não conferido:** sem parecer de `revisor-critico`; só G(n, p); três sementes; n ≤ 200; uma receita só (G′ fixo,
 sem a ordem misturada do §5c); o ajuste em log-log tem poucos pontos por faixa (4 e 3).
@@ -1852,7 +1854,7 @@ sem a ordem misturada do §5c); o ajuste em log-log tem poucos pontos por faixa 
 1. Provar o "só se" do §2 para ciclos induzidos de comprimento ≥ 5.
 2. ~~Medir, em grafos maiores, o número de ruins de uma completação cordal barata (por ordem de eliminação), e
    ver como ele cresce com n e p.~~ Feito no §5b (uma semente) e no §5z5 (grade n × p, três sementes): a fração
-   boa cai como potência de n, com expoente de −0,31 (p = 0.1) a −0,86 (p = 0.9) em n = 100..200, com o mesmo método em todo n.
+   boa cai com n, de forma compatível com potência, com expoente de −0,31 (p = 0.1) a −0,86 (p = 0.9) em n = 100..200, com o mesmo método em todo n.
 3. ~~Ver se as arestas ruins também se encaixam em Pascal depois de uma volta de recursão (número de dois níveis).~~
    Feito no §5n.
 4. ~~Dar à recursão do §5n um modo de usar a forma das ausentes (árvore, ciclo), que é onde ela explode sem

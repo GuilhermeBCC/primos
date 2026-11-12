@@ -4,7 +4,7 @@
 // estado_documental: rascunho
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-11-08
-// atualizado_em: 2026-11-08
+// atualizado_em: 2026-11-11
 // Pedido do Guilherme: medir em grafos grandes quantas arestas "ruins" (vizinhança comum não clique) o caminho
 // da aresta-pascal-vizinhanca-2026-11-08.md precisa. Receita:
 //   etapa 1: de K_n até G' cordal (G' = G + arestas de preenchimento), por ordem de Pascal: zero ruins
@@ -38,11 +38,11 @@ function elimina(n, g, regra) { const h = g.slice(), fill = []; let vivo = (B1 <
     vivo &= ~bit(v); }
   return { fill, gc: h }; }
 // etapa 2: tira as arestas de preenchimento de G' até G; devolve as ruins com a vizinhança comum de cada uma
-function etapa2(gc, ordemArestas, guloso) { const h = gc.slice(), pend = ordemArestas.slice(), ruins = [], passos = [];
+function etapa2(gc, ordemArestas, guloso, guarda = true) { const h = gc.slice(), pend = ordemArestas.slice(), ruins = [], passos = [];
   while (pend.length) { let k = 0;
     if (guloso) { k = pend.findIndex(([u, v]) => ehClique(h, h[u] & h[v])); if (k < 0) { let m = Infinity; pend.forEach(([u, v], i) => { const c = pc(h[u] & h[v]); if (c < m) { m = c; k = i; } }); } }
     const [u, v] = pend.splice(k, 1)[0], S = h[u] & h[v], boa = ehClique(h, S);
-    passos.push({ u, v, S, h: h.slice(), boa }); if (!boa) ruins.push(pc(S)); tira(h, u, v); }
+    if (guarda) passos.push({ u, v, S, h: h.slice(), boa }); if (!boa) ruins.push(pc(S)); tira(h, u, v); }
   return { ruins, passos }; }
 // etapa 1 explícita (só para n pequeno): de G' até K_n pondo arestas com vizinhança comum clique e mantendo cordal
 function etapa1(gc, n) { const h = gc.slice(), cs = [];
@@ -57,7 +57,7 @@ function lerDimacs(arq) { const buf = fs.readFileSync(arq); let n = 0, g;
     for (let i = 0; i < n; i++) { for (let j = 0; j < i; j++) if (buf[q + (j >> 3)] & (128 >> (j & 7))) poe(g, i, j); q += (i >> 3) + 1; } }
   else for (const lin of buf.toString().split(/\r?\n/)) { const t = lin.trim().split(/\s+/); if (t[0] === 'p') { n = Number(t[2]); g = Array(n).fill(Z); } else if (t[0] === 'e' && t[1] !== t[2]) poe(g, t[1] - 1, t[2] - 1); }
   return { n, g }; }
-const modo = process.argv[2];
+const modo = process.argv[2], SEM = Number(process.env.SEM || 0); // SEM (item 2 do §6, 2026-11-11): desloca a semente dos G(n,p) por 1000·SEM; SEM=0 é a semente do §5b
 if (modo === 'conferir') {
   let ok = 0, tot = 0, e1 = 0;
   for (let n = 3; n <= 12; n++) for (const p of [.3, .5, .7, .9]) for (let s = 1; s <= 4; s++) { const g = aleat(n, p, n * 211 + s * 13 + p * 10);
@@ -69,13 +69,13 @@ if (modo === 'conferir') {
   console.log('conferencia: etapa 1 sem ruins em', e1, 'de', tot, '| telescopio completo = forca bruta em', ok, 'de', tot, '(n=3..12)');
 } else if (modo === 'medir') {
   const casos = [];
-  for (const s of (process.argv[3] || '').split(';').filter(Boolean)) { const [n, p] = s.split(':').map(Number); casos.push([`G(${n},${p})`, n, aleat(n, p, n * 31 + 1)]); }
+  for (const s of (process.argv[3] || '').split(';').filter(Boolean)) { const [n, p] = s.split(':').map(Number); casos.push([`G(${n},${p})`, n, aleat(n, p, n * 31 + 1 + 1000 * SEM)]); }
   for (const arq of process.argv.slice(4)) { const { n, g } = lerDimacs(arq); casos.push([path.basename(arq), n, g]); }
   console.log('grafo | n | nao-arestas M | regra | preenchimento F | ruins | ruins/M | viz. comum das ruins: media | max | ms');
   for (const [nome, n, g] of casos) { let M = 0; for (let i = 0; i < n; i++) M += n - 1 - pc(g[i]); M /= 2;
     for (const regra of n <= 100 ? ['grau', 'fill'] : ['grau']) { const t0 = Date.now(), { fill, gc } = elimina(n, g, regra);
       let best = null; for (const [ord, gul] of [[fill.slice().reverse(), false], [fill, false], ...(fill.length <= 3000 ? [[fill.slice().reverse(), true]] : [])]) {
-        const r = etapa2(gc, ord, gul).ruins; if (!best || r.length < best.length) best = r; }
+        const r = etapa2(gc, ord, gul, false).ruins; if (!best || r.length < best.length) best = r; }
       const med = best.length ? best.reduce((a, b) => a + b, 0) / best.length : 0;
       console.log(`${nome} | ${n} | ${M} | ${regra} | ${fill.length} | ${best.length} | ${(best.length / M).toFixed(3)} | ${med.toFixed(1)} | ${best.length ? Math.max(...best) : 0} | ${Date.now() - t0}`); } }
 } else console.log('uso: conferir | medir "n:p;..." [arquivos DIMACS]');

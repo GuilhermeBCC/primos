@@ -1813,23 +1813,29 @@ semente, depois média e faixa mín–máx). M = não-arestas, F = arestas de pr
 **Leitura.**
 
 - **A fração de ruins sobe com n, em todo p.** Por exemplo, em p = 0.5: `0.439` (n = 20), `0.697` (60), `0.797`
-  (100), `0.892` (200). As três sementes ficam perto umas das outras a partir de n = 40.
+  (100), `0.892` (200). As sementes variam: a faixa chega a `0.765–0.815` em G(40; 0,9) e a `0.165–0.237` em
+  G(100; 0,1).
 - **E sobe com p.** Em n = 200: `0.517` (p = 0.1), `0.800` (0.3), `0.892` (0.5), `0.952` (0.9).
-- **A fração boa (1 − ruins/M) cai como potência de n.** Ajuste por mínimos quadrados em log-log, n = 40 a 200:
-  expoente `-0,71` (p = 0.3), `-0,80` (0.5), `-0,91` (0.7), `-0,92` (0.9). Em n = 200, a fração boa já é `0,200`,
-  `0,108`, `0,069`, `0,048`.
-- **Quase todo preenchimento sai ruim** quando p ≥ 0.3 (ruins/F de `0.957` a `1.000` em n = 100). Só em p = 0.1
-  e n ≤ 100 uma parte boa do preenchimento escapa (ruins/F perto de `0.6`).
+- **A fração boa (1 − ruins/M) cai com n, e cai mais rápido quanto maior n.** Não é uma potência só. Inclinação em
+  log-log (`scratchpad/item2fit.js`, média das sementes), nas faixas n = 40..100 e n = 100..200:
+  p = 0.1: `-0,19` e `-0,73`; p = 0.3: `-0,63` e `-0,80`; p = 0.5: `-0,71` e `-0,91`; p = 0.7: `-0,86` e `-1,01`;
+  p = 0.9: `-0,83` e `-1,03`. Em n = 200, a fração boa é `0,200` (p = 0.3), `0,108` (0.5), `0,069` (0.7),
+  `0,048` (0.9). A faixa 100..200 herda a quebra de método descrita abaixo, e em p = 0.1 ela pesa muito.
+- **Quase todo preenchimento sai ruim** quando p ≥ 0.5 (ruins/F de `0.965` a `1.000` na grade). Em p = 0.1 e
+  n ≤ 100, uma parte grande escapa (ruins/F perto de `0.6`); em p = 0.3 e n ≤ 80, uma parte menor (`0.846` a `0.935`).
 - **O subproblema não encolhe com n.** A vizinhança comum das ruins é uma fração fixa de n, que cresce com p:
   perto de `0.55` em p = 0.5 e de `0.89` em p = 0.9, em n = 200.
 - **Conclusão** [juizo]: o §5b se confirma, com três sementes e na grade inteira. O número de Pascal (um inteiro
   por aresta) cobre uma fração que vai a zero como potência de n, e o resto pede recursão num grafo de tamanho
-  proporcional a n. Esta receita não escala em nenhum p.
+  proporcional a n. Esta receita não escala em nenhum p testado (0.1 a 0.9), até n = 200.
 
 **Cuidado com a quebra em n = 150.** O script usa as duas regras (grau e fill) só com n ≤ 100, e a ordem gulosa
 da etapa 2 só com F ≤ 3000. Então de n = 100 para n = 150 o método muda. Em p = 0.1 isso aparece: ruins/F pula de
-`0.616` para `0.962`. Parte desse pulo pode ser do método, e não do n. Com p ≥ 0.5, ruins/F já é `0.99` ou mais
-em n ≤ 100, e a quebra pesa pouco. O ajuste em log-log usa n = 150 e 200, então herda a quebra.
+`0.616` para `0.962`. **Quase todo esse pulo é do método:** o revisor rodou G(100; 0,1) só com a regra grau e sem
+a ordem gulosa, e deu ruins/F de 0.917 a 0.924 nas três sementes, e ruins/M de 0.269 a 0.327 [relato: revisor do
+item 2]. Em p = 0.3 a quebra também pesa um pouco (G(100; 0,3) sem a gulosa: 0.659 a 0.713) [relato: revisor do item 2].
+Com p ≥ 0.5 a diferença fica em 0.01 a 0.02 [relato: revisor do item 2]. Então as linhas de n ≥ 150 com p ≤ 0.3
+superestimam as ruins, e a inclinação de p = 0.1 na faixa 100..200 não vale como medida de n.
 
 **Não conferido:** sem parecer de `revisor-critico`; só G(n, p); três sementes; uma receita só (G′ fixo, sem a
 ordem misturada do §5c).
@@ -1839,7 +1845,7 @@ ordem misturada do §5c).
 1. Provar o "só se" do §2 para ciclos induzidos de comprimento ≥ 5.
 2. ~~Medir, em grafos maiores, o número de ruins de uma completação cordal barata (por ordem de eliminação), e
    ver como ele cresce com n e p.~~ Feito no §5b (uma semente) e no §5z5 (grade n × p, três sementes): a fração
-   boa cai como n elevado a um expoente entre −0,71 e −0,92.
+   boa cai com n em todo p, mais rápido em n grande; em p = 0.1 a medida de n ≥ 150 é do método pior.
 3. ~~Ver se as arestas ruins também se encaixam em Pascal depois de uma volta de recursão (número de dois níveis).~~
    Feito no §5n.
 4. ~~Dar à recursão do §5n um modo de usar a forma das ausentes (árvore, ciclo), que é onde ela explode sem

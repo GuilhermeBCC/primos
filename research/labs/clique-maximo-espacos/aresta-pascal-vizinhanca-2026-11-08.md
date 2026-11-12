@@ -1851,7 +1851,10 @@ sem a ordem misturada do §5c); o ajuste em log-log tem poucos pontos por faixa 
 
 ## 6. Próximos passos sugeridos
 
-1. Provar o "só se" do §2 para ciclos induzidos de comprimento ≥ 5.
+1. ~~Provar o "só se" do §2 para ciclos induzidos de comprimento ≥ 5.~~ Já estava feito no §5l (2026-11-09): o Lema
+   de lá vale para ciclo induzido de qualquer comprimento ≥ 4, e a Proposição dá o "só se" para todo G. Visto em
+   2026-11-12 (pedido do Guilherme, "Sim, item 1"); o item tinha ficado sem riscar. O que segue aberto é o "se"
+   (cordal ⇒ existe ordem de Pascal), condicional a um resultado conhecido que não foi lido (§2, §5l).
 2. ~~Medir, em grafos maiores, o número de ruins de uma completação cordal barata (por ordem de eliminação), e
    ver como ele cresce com n e p.~~ Feito no §5b (uma semente) e no §5z5 (grade n × p, três sementes): a fração
    boa cai com n, de forma compatível com potência, com expoente de −0,31 (p = 0.1) a −0,86 (p = 0.9) em n = 100..200, com o mesmo método em todo n.
@@ -1901,3 +1904,5 @@ sem a ordem misturada do §5c); o ajuste em log-log tem poucos pontos por faixa 
     porque supõem os padrões antigos. Conferido por `scratchpad/item18.sh`: sem chaves, os custos de `SEM=1` são
     iguais aos do C27 no §5z4 (55 linhas); `PERFIL=antigo` com as chaves do C22 dá os do C22 (55 linhas); `conferir`
     dá 405537 execuções iguais à força bruta nos dois perfis.
+19. Fechar o "se" do §2: provar que, entre dois cordais G ⊊ H, alguma aresta de H − G sai sem deixar H − e não
+    cordal, ou ler a fonte e citar com profundidade de leitura (§5l). Hoje o "se" é condicional.

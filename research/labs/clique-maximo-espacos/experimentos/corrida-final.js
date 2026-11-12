@@ -10,6 +10,8 @@
 // k+1 vivos que formam clique dão ω = k+1 (§35); senão a busca comum roda só nos vivos). Sem CEDO. O primeiro que
 // prova vence e encerra o outro; LIMITE ms por grafo. Grafos: as famílias das §29, §33, §34.
 // Base copiada de escada-alvo.js.
+// Acréscimo (2026-11-11, §56): DESCE_JUNTO=1 põe na corrida uma terceira thread, a escada que desce do teto (§45),
+// ao lado da busca comum e da escada de ESCADA.
 // Acréscimo (2026-11-11, §54): ADAPTA=B: no descascar, depois de B testes da rodada 1, se as ordens extras baixaram o
 // teto em média menos de 1, desliga as extras até o fim daquele descascar.
 // Acréscimo (2026-11-11, §54): com ORDENS>1, SINAL imprime "folga em 1 ordem/folga no mínimo das ordens".
@@ -292,17 +294,17 @@ const graf = [
   ["G(70,0.7)", () => sorteado(70, 0.7, rng(13))], ["G(80,0.75)", () => sorteado(80, 0.75, rng(13))],
   ["G(100,0.75)", () => sorteado(100, 0.75, rng(13))], ["G(100,0.85)", () => sorteado(100, 0.85, rng(13))],
   ["G(120,0.8)", () => sorteado(120, 0.8, rng(13))], ["plantado n=120 p=0.8 s=26", () => plantado(120, 0.8, 26, rng(29))]];
-if (!isMainThread) { const { modo, A } = workerData, t0 = performance.now(), V = [...Array(A.length).keys()];
+if (!isMainThread) { const { modo, A } = workerData, t0 = performance.now(), V = [...Array(A.length).keys()], ESC = modo === "desce" ? "desce" : process.env.ESCADA;
   if (modo === "bb") { nosBB = 0; const w = omegaContado(A, V); parentPort.postMessage({ modo, w, ms: performance.now() - t0, info: `${nosBB} nos` }); }
   else { const k = cliqueGuloso(A), tg = tetoOrd(A, V, k); let w = null, info = `guloso ${k}, teto ${tg}, ${(performance.now() - t0).toFixed(0)} ms ate o teto`;
     if (tg <= k) { w = k; info += ", nivel 0"; }
-    else if (process.env.ESCADA === "hibrido") { const CH = +(process.env.CEDO_H || 0); CEDO = CH; const t1 = performance.now(), d = descascar(A, k + 1, 1); CEDO = 0; w = k; info += `, primeiro descascar ${(performance.now() - t1).toFixed(0)} ms`; // §47, §48, §53
+    else if (ESC === "hibrido") { const CH = +(process.env.CEDO_H || 0); CEDO = CH; const t1 = performance.now(), d = descascar(A, k + 1, 1); CEDO = 0; w = k; info += `, primeiro descascar ${(performance.now() - t1).toFixed(0)} ms`; // §47, §48, §53
       info += d.desistiu ? `, nivel 1 desistiu apos ${CH} testes sem morte` : `, nivel 1, ${d.vivos} vivos`;
       if (d.vivos > 0) { // todo K_m com m > k está nos vivos; desce dentro deles, do menor teto até k+2 (k+1 se o nível 1 desistiu)
         const S = d.vivo, B = S.map(i => S.map(j => A[i][j])), VS = [...S.keys()], u = Math.min(tg, tPartido3(B, VS, k)); let passos = 0; ordensAgora = ORDENS_DESCE;
         for (let mm = u; mm > (d.desistiu ? k : k + 1); mm--) { passos++; const e = descascar(B, mm, 1); if (e.vivos >= mm && temClique(B, e.vivo, mm)) { w = mm; break; } }
         if (w === k && !d.desistiu && temClique(B, VS, k + 1)) w = k + 1; info += `, teto nos vivos ${u}, desce ${passos} passos`; } info += `, total ${(performance.now() - t0).toFixed(0)} ms`; }
-    else if (process.env.ESCADA === "desce") { w = k; let passos = 0; // §45: desce m do teto até k+1
+    else if (ESC === "desce") { w = k; let passos = 0; // §45: desce m do teto até k+1
       for (let mm = tg; mm > k; mm--) { passos++; const d = descascar(A, mm, 1); if (d.vivos >= mm && temClique(A, d.vivo, mm)) { w = mm; break; } }
       info += `, desce ${passos} passos`; }
     else { const d = descascar(A, k + 1, 1); info += `, nivel 1, ${d.vivos} vivos`;
@@ -339,7 +341,7 @@ else {
       const res = await new Promise(ok => { const ws = [], fim = {}; let feito = false;
         const acabar = venc => { if (feito) return; feito = true; clearTimeout(tm); ws.forEach(x => x.terminate()); ok({ venc, fim }); };
         const tm = setTimeout(() => acabar(null), LIMITE);
-        for (const modo of process.env.SO_ESC ? ["esc"] : ["bb", "esc"]) { const w = new Worker(__filename, { workerData: { modo, A } }); ws.push(w);
-          w.on("message", m => { fim[m.modo] = m; if (m.w !== null) acabar(m); else if (fim.bb && fim.esc) acabar(null); }); } });
+        for (const modo of [...(process.env.SO_ESC ? ["esc"] : ["bb", "esc"]), ...(process.env.DESCE_JUNTO ? ["desce"] : [])]) { const w = new Worker(__filename, { workerData: { modo, A } }); ws.push(w);
+          w.on("message", m => { fim[m.modo] = m; if (m.w !== null) acabar(m); else if (Object.keys(fim).length === ws.length) acabar(null); }); } });
       const ms = performance.now() - t0, d = m => m ? `${m.w ?? "-"}, ${m.ms.toFixed(0)} ms, ${m.info}` : "interrompido";
-      console.log(`FINAL | ${nome} | ${A.length} | ${res.venc ? (res.venc.modo === "bb" ? "busca comum" : "escada") : "NINGUEM"} | ${res.venc ? res.venc.w : "-"} | ${ms.toFixed(0)} | ${d(res.fim.bb)} | ${d(res.fim.esc)}`); } })(); }
+      console.log(`FINAL | ${nome} | ${A.length} | ${res.venc ? ({ bb: "busca comum", esc: "escada", desce: "descida" })[res.venc.modo] : "NINGUEM"} | ${res.venc ? res.venc.w : "-"} | ${ms.toFixed(0)} | ${d(res.fim.bb)} | ${d(res.fim.esc)}${process.env.DESCE_JUNTO ? ` | ${d(res.fim.desce)}` : ""}`); } })(); }

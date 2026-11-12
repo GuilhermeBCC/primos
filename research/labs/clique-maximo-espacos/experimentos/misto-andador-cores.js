@@ -20,8 +20,15 @@
 // Uso: node misto-andador-cores.js conferir
 //      node misto-andador-cores.js familias [nomes] [arquivos DIMACS]
 //      node misto-andador-cores.js amostra "n:p:Q;..."
-// Ambiente: TEMPO_MS (prazo por execução, padrão 20000), TAUS (lista, padrão "4,8,12,16").
+// Ambiente: TEMPO_MS (prazo por execução, padrão 20000), PERFIL (padrão C27; PERFIL=antigo = TAUS "4,8,12,16,log" e
+//  tudo desligado, como até o §5z3).
 'use strict';
+// PERFIL (item 18 do §6, pedido do Guilherme em 2026-11-11): o padrão é o C27 do §5z3/§5z4. Cada chave do C27 que
+//  não veio no ambiente recebe o valor do C27 ANTES de qualquer leitura (inclusive a de CONTA_MF em
+//  andador-clique-maximo.js). Chave dada no ambiente vence. PERFIL=antigo não preenche nada: volta aos padrões
+//  desligados de antes, que é o que os comandos de regeneração do §5r ao §5z3 supõem.
+const C27 = { COTA_DENTRO: '0', TAUS: 'c40', ORD_A: 'mg', CONTA_MF: '1', KAPPA: '1', BANCO0: '1', RAMO: '1', RETOMA: '1', RAIZ_TETO: '1', TETO: '1', TAU_PEQ: '4' };
+if (process.env.PERFIL !== 'antigo') for (const k in C27) if (process.env[k] === undefined) process.env[k] = C27[k];
 const path = require('path');
 const W = require('./andador-clique-maximo.js');
 const { andar, compl, induz, mk, aleat, mulberry32, naoArestas, omegaBruta, lerDimacs, bits, baixo, pc, cheio, BIT, confere } = W;

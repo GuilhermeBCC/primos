@@ -44,6 +44,22 @@ function etapa2(gc, ordemArestas, guloso, guarda = true) { const h = gc.slice(),
     const [u, v] = pend.splice(k, 1)[0], S = h[u] & h[v], boa = ehClique(h, S);
     if (guarda) passos.push({ u, v, S, h: h.slice(), boa }); if (!boa) ruins.push(pc(S)); tira(h, u, v); }
   return { ruins, passos }; }
+// etapa 2 gulosa rápida (item 2 do §6, 2026-11-11): mesma escolha que etapa2(gc, ordem, true) — a primeira aresta
+// pendente (na ordem dada) com vizinhança comum clique; senão, a primeira de menor |S| —, mas sem varrer todas a
+// cada passo. Tirar uv só muda S das arestas pendentes que tocam u ou v (S encolhe; pode virar clique), e só pode
+// estragar a clique de S das arestas cuja S contém u e v. Devolve só as ruins (|S| de cada).
+function etapa2Rapida(gc, ordemArestas) { const h = gc.slice(), E = ordemArestas, F = E.length, pend = new Uint8Array(F).fill(1), tam = new Int32Array(F), boa = new Uint8Array(F), inc = [], ruins = [];
+  const S = i => h[E[i][0]] & h[E[i][1]];
+  E.forEach(([u, v], i) => { (inc[u] ??= []).push(i); (inc[v] ??= []).push(i); const x = S(i); tam[i] = pc(x); boa[i] = ehClique(h, x) ? 1 : 0; });
+  const boas = new Set(); for (let i = 0; i < F; i++) if (boa[i]) boas.add(i);
+  for (let passo = 0; passo < F; passo++) { let k = -1;
+    for (const i of boas) if (k < 0 || i < k) k = i;
+    if (k < 0) { let m = Infinity; for (let i = 0; i < F; i++) if (pend[i] && tam[i] < m) { m = tam[i]; k = i; } }
+    const [u, v] = E[k], x = S(k); if (!ehClique(h, x)) ruins.push(pc(x)); pend[k] = 0; boas.delete(k); tira(h, u, v);
+    const bu = bit(u), bv = bit(v);
+    for (const i of [...boas]) { const y = S(i); if ((y & bu) && (y & bv)) { boa[i] = 0; boas.delete(i); } }
+    for (const w of [u, v]) for (const i of inc[w]) if (pend[i]) { const y = S(i); tam[i] = pc(y); boa[i] = ehClique(h, y) ? 1 : 0; if (boa[i]) boas.add(i); else boas.delete(i); } }
+  return ruins; }
 // etapa 1 explícita (só para n pequeno): de G' até K_n pondo arestas com vizinhança comum clique e mantendo cordal
 function etapa1(gc, n) { const h = gc.slice(), cs = [];
   for (;;) { const pend = []; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) if (!(h[i] & bit(j))) pend.push([i, j]); if (!pend.length) return cs;
@@ -58,6 +74,7 @@ function lerDimacs(arq) { const buf = fs.readFileSync(arq); let n = 0, g;
   else for (const lin of buf.toString().split(/\r?\n/)) { const t = lin.trim().split(/\s+/); if (t[0] === 'p') { n = Number(t[2]); g = Array(n).fill(Z); } else if (t[0] === 'e' && t[1] !== t[2]) poe(g, t[1] - 1, t[2] - 1); }
   return { n, g }; }
 const modo = process.argv[2], SEM = Number(process.env.SEM || 0); // SEM (item 2 do §6, 2026-11-11): desloca a semente dos G(n,p) por 1000·SEM; SEM=0 é a semente do §5b
+const TODAS = process.env.TODAS === '1'; // TODAS=1 (item 2, 2026-11-11): as duas regras e a ordem gulosa (rápida) em todo n e todo F; padrão = método do §5b
 if (modo === 'conferir') {
   let ok = 0, tot = 0, e1 = 0;
   for (let n = 3; n <= 12; n++) for (const p of [.3, .5, .7, .9]) for (let s = 1; s <= 4; s++) { const g = aleat(n, p, n * 211 + s * 13 + p * 10);
@@ -66,6 +83,9 @@ if (modo === 'conferir') {
       let soma = pascal(n).slice(); const sub = t => { soma = soma.map((x, k) => x - (t[k] || 0)); };
       for (const c of c1) sub([0, 0, ...pascal(c)]); for (const st of passos) sub([0, 0, ...polC(st.h, st.S)]);
       const ref = polC(g, (B1 << BigInt(n)) - B1); if (ref.every((x, k) => x === soma[k]) && soma.slice(ref.length).every(x => !x)) ok++; else console.log('ERRO', n, p, s, regra); } }
+  let gi = 0, gt = 0; for (let n = 8; n <= 40; n += 4) for (const p of [.1, .3, .5, .7, .9]) for (let s = 1; s <= 3; s++) { const g = aleat(n, p, n * 97 + s * 7 + p * 100);
+    for (const regra of ['grau', 'fill']) { const { fill, gc } = elimina(n, g, regra), o = fill.slice().reverse(), a = etapa2(gc, o, true, false).ruins, b = etapa2Rapida(gc, o); gt++; if (a.length === b.length && a.every((x, i) => x === b[i])) gi++; else console.log('GULOSO DIFERE', n, p, s, regra); } }
+  console.log('guloso rapido = guloso lento (lista de ruins, mesma ordem) em', gi, 'de', gt, '(n=8..40)');
   console.log('conferencia: etapa 1 sem ruins em', e1, 'de', tot, '| telescopio completo = forca bruta em', ok, 'de', tot, '(n=3..12)');
 } else if (modo === 'medir') {
   const casos = [];
@@ -73,9 +93,9 @@ if (modo === 'conferir') {
   for (const arq of process.argv.slice(4)) { const { n, g } = lerDimacs(arq); casos.push([path.basename(arq), n, g]); }
   console.log('grafo | n | nao-arestas M | regra | preenchimento F | ruins | ruins/M | viz. comum das ruins: media | max | ms');
   for (const [nome, n, g] of casos) { let M = 0; for (let i = 0; i < n; i++) M += n - 1 - pc(g[i]); M /= 2;
-    for (const regra of n <= 100 ? ['grau', 'fill'] : ['grau']) { const t0 = Date.now(), { fill, gc } = elimina(n, g, regra);
-      let best = null; for (const [ord, gul] of [[fill.slice().reverse(), false], [fill, false], ...(fill.length <= 3000 ? [[fill.slice().reverse(), true]] : [])]) {
-        const r = etapa2(gc, ord, gul, false).ruins; if (!best || r.length < best.length) best = r; }
+    for (const regra of n <= 100 || TODAS ? ['grau', 'fill'] : ['grau']) { const t0 = Date.now(), { fill, gc } = elimina(n, g, regra);
+      let best = null; for (const [ord, gul] of [[fill.slice().reverse(), false], [fill, false], ...(fill.length <= 3000 || TODAS ? [[fill.slice().reverse(), true]] : [])]) {
+        const r = gul && TODAS ? etapa2Rapida(gc, ord) : etapa2(gc, ord, gul, false).ruins; if (!best || r.length < best.length) best = r; }
       const med = best.length ? best.reduce((a, b) => a + b, 0) / best.length : 0;
       console.log(`${nome} | ${n} | ${M} | ${regra} | ${fill.length} | ${best.length} | ${(best.length / M).toFixed(3)} | ${med.toFixed(1)} | ${best.length ? Math.max(...best) : 0} | ${Date.now() - t0}`); } }
 } else console.log('uso: conferir | medir "n:p;..." [arquivos DIMACS]');

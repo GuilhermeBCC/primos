@@ -1970,11 +1970,43 @@ outra sessão).]
   de 1,32× pior que com 1 ordem, e o grafo que travava com 1 ordem sai. A regra olha só os 20 primeiros testes; um
   adversário pode pôr na frente vértices em que as extras não ajudam, como fez na §50. Isso não foi testado.
 
+## 55. Os 38 grafos: 1 ordem contra ordens que se adaptam (acréscimo de 2026-11-11)
+
+Pedido do Guilherme: rodar os 38 grafos com `ORDENS=3 ORDENS_DESCE=1 ADAPTA=20` e, na mesma sessão, com 1 ordem. Script:
+`experimentos/corrida-final.js` (`ESCADA=hibrido GULOSO=busca LIMITE=3600000`), corrida completa (as duas threads), as
+duas configurações alternadas por família: `todos`, a lista `J:…` da §39 e a lista `P:…` da §44. Tabela montada de
+saída por um script de scratchpad que lê as linhas `FINAL |`; razões por ele mesmo, chat de 2026-11-11.
+
+**Os 38 terminam nas duas, com o mesmo ω.** O que muda:
+
+| grafo | vencedor (1 ordem → adapta) | 1 ordem, ms | adapta, ms | adapta ÷ 1 ordem |
+|---|---|---|---|---|
+| junção 12 Grötzsch | escada → escada, nível 0 | **747535** | 17046 | **0,02** |
+| junção 13 Grötzsch | escada → escada, nível 0 | 219690 | 2765 | 0,01 |
+| J:6:40:0.7 | escada → escada, nível 0 | 54743 | 3672 | 0,07 |
+| J:6:40:0.5 | escada → escada, nível 0 | 36112 | 4206 | 0,12 |
+| junção 10 Grötzsch | escada → escada | 30943 | 11686 | 0,38 |
+| junção 8 Grötzsch | busca comum → escada, nível 0 | 834 | 431 | 0,52 |
+| junção 16 Grötzsch | escada → escada | 466451 | 474682 | 1,02 |
+| P:6:40:0.7:11 | escada → escada | 505848 | **513071** | 1,01 |
+| P:8:40:0.7:12 | escada → escada | 430142 | 455149 | 1,06 |
+| junção 14 Grötzsch | escada → escada | 545 | 729 | 1,34 |
+
+Nos outros 28 a razão fica entre 0,84 e 1,28 e o vencedor é o mesmo.
+
+- **M139.** Com as ordens que se adaptam, nenhum dos 38 fica mais de 1,34× mais lento que com 1 ordem (o 1,34 é na junção
+  14 de Grötzsch, de 545 para 729 ms). Seis ficam de 1,9× a 79× mais rápidos (`node -e`: 834/431 e 219690/2765), e a junção 8 de Grötzsch passa a ser vencida
+  pela escada.
+- **M140.** O pior caso dos 38 cai de 747535 ms (junção 12 de Grötzsch, 1 ordem) para 513071 ms (P:6:40:0.7:11, adapta):
+  0,69. Somando o grafo de rótulos trocados da §50, que com 1 ordem não termina em 1 h, a queda do pior caso é maior.
+- [juizo] `ORDENS=3 ORDENS_DESCE=1 ADAPTA=20` passa a ser a escada de referência no lugar do híbrido da §47. O pior caso
+  agora são os camuflados, por volta de 500000 ms, e quase todo o custo deles está no primeiro descascar (M135).
+
 ## Próximo passo
 
 - Nos sorteados densos, o custo está no descascar de nível 2 (milhares de escadas). Medir se um teto mais barato
   por aresta (degrau só até r pequeno) basta ali, já que a busca comum gasta só 6486 a 49219 nós.
-- Rodar os 38 grafos com `ORDENS=3 ORDENS_DESCE=1 ADAPTA=20` e, na mesma sessão, com 1 ordem.
+- Baratear o primeiro descascar nos camuflados (M140): é a fase que fica no pior caso.
 - Tentar enganar o `ADAPTA` (M137): rótulos que põem na frente vértices em que as ordens extras não baixam o teto.
 - Medir a variação do tempo da escada entre sessões (M136): rodar P:8:40:0.7:12 várias vezes, em horários diferentes.
 - Baratear o passo m = ω (M117): no primeiro passo com vivos, rodar `temClique` antes de terminar o descascar.

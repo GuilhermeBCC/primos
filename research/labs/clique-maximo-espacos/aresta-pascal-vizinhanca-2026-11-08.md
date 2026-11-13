@@ -1918,44 +1918,70 @@ Wang, não no original.
 
 Pedido do Guilherme: *"temos que levantar o que já é conhecido para não ficar redescobrindo a roda"*. Para cada
 afirmação desta nota, a tabela diz se ela já aparece na literatura, onde, e **o quanto da fonte foi lido**
-(AGENTS.md §2.11). As buscas foram feitas na web em 2026-11-13. "Não achado" quer dizer só que estas buscas não
-acharam; não quer dizer que não existe.
+(AGENTS.md §2.11). As buscas foram feitas na web em 2026-11-13.
+
+A coluna "estado" tem três valores:
+- **conhecida (lida):** o conteúdo foi lido no corpo da fonte;
+- **tema tratado (só resumo):** a fonte existe e trata do tema, mas só o resumo foi lido;
+- **não achada:** estas buscas não acharam. Isso não quer dizer que não existe.
 
 | afirmação da nota | estado | fonte | leitura |
 |---|---|---|---|
-| §1 identidade de aresta C(G) = C(G − uv) + x²·C(G[N(u) ∩ N(v)]) | **conhecida** | Teimoori Faal, *On clique incidence matrices and derivatives of clique polynomials*, arXiv:2205.08133 (2022), eq. (6); a de vértice é a eq. (5). Ele a dá como fácil de provar, sem atribuir a ninguém | [LIDO — pp. 1–12, §1–§4] |
-| C(G) = I(complemento de G) | **conhecida** | Hoede & Li, *Clique polynomials and independent set polynomials of graphs*, Discrete Math. 125 (1994) | [LIDO — resumo de busca (MathWorld); o PDF é escaneado e não foi lido] |
-| §2 em cordal, C(G) é soma com sinal de linhas de Pascal | **conhecida em outra forma** | Teimoori Faal, *Clique polynomials and chordal graphs*, arXiv:2206.02044 (2022), Teorema 2.2: C(G) = Σ (1+x)^(n_i) − Σ (1+x)^(l_j), colando cliques máximas ao longo das separadoras | [LIDO — texto completo, §1–§3] |
-| §2 a forma por arestas, (1+x)^n − Σ x²(1+x)^(c_e), saindo de K_n | não achada | — | 2 buscas |
-| §5l e §5z6 "a ordem de Pascal existe se e só se G é cordal"; o passo-chave do §5z6 (entre cordais G ⊊ H, alguma aresta de H − G sai e H continua cordal) | **conhecida** (é corolário) | Rose, Tarjan & Lueker, *Algorithmic aspects of vertex elimination on graphs*, SIAM J. Comput. 5 (1976) 266–283: uma triangulação é mínima se e só se toda aresta de preenchimento é o único atalho de um C4 | [LIDO — enunciado citado como Teorema 2 em Eschen & Wang, arXiv:1106.6061v2, §2; o artigo original NÃO LIDO] |
-| §3 mínimo de ruins ≤ preenchimento mínimo | não achada | — | o preenchimento mínimo é NP-completo (Yannakakis, SIAM J. Alg. Disc. Meth. 2 (1981) 77–79) [LIDO — resumo de busca] |
-| §5c piso por pares de C4 em conflito, §5d passos de 4-clique, §5k piso M − α(Γ) | não achada | — | 1 busca (cota inferior de preenchimento por C4 disjuntos, grafo de conflito) |
-| §5b e §5z5 o subproblema das ruins cresce com n em G(n, p) | **coerente com o conhecido** | Lee, Lee & Oum, *Rank-width of random graphs*, J. Graph Theory 70(3) (2012) 339–347: rank-width perto de n/3 com p constante; tree-width linear para p = c/n, c > 1 | [LIDO — abstract] |
-| §5o e §5q o andador (programação dinâmica de conjunto independente nas ausentes, por eliminação) | **conhecida** | Arnborg & Proskurowski, *Linear time algorithms for NP-hard problems restricted to partial k-trees*, Discrete Appl. Math. 23 (1989) 11–24: conjunto independente em tempo linear em n e exponencial na largura | [LIDO — resumo de busca e registro bibliográfico] |
-| §5s o misto (ramificar até a largura cair, depois programação dinâmica) | **ideia conhecida** em algoritmos exatos | Kneis, Mölle, Richter & Rossmanith, *A bound on the pathwidth of sparse graphs with applications to exact algorithms*, SIAM J. Discrete Math. 23 (2009) 407–427 | [LIDO — resumo de busca do abstract da versão WG 2005] |
+| §1 identidade de aresta C(G) = C(G − uv) + x²·C(G[N(u) ∩ N(v)]) | **conhecida (lida), desde 1994** | Hoede & Li, *Clique polynomials and independent set polynomials of graphs*, Discrete Math. 125 (1994) 219–228, Corolário 3.6 ("If M = {e}…"). Reaparece em Teimoori Faal, arXiv:2205.08133 (2022), eq. (6), num parágrafo que cita Hajiabolhassan e Mehrabadi (1998) | Hoede & Li: [LIDO — texto completo, pela camada de texto do PDF do repositório de Twente]. Teimoori Faal: [LIDO — pp. 1–12 de 15] |
+| §1 a versão de vértice, e C(G) = I(complemento de G) | **conhecida (lida)** | Hoede & Li (1994), Corolário 3.3 e §2. Eles dizem que os "dependence polynomials" de Fisher e Solow são essencialmente o mesmo polinômio | [LIDO — texto completo] |
+| §5d passo com várias arestas por inclusão-exclusão | **parente conhecido, com defeito** | Hoede & Li (1994), Teorema 3.4 (expansão por um conjunto M de arestas). Ibrahim, arXiv:1910.11196 (2019), dá contraexemplo a esse teorema e diz em que caso ele vale | Hoede & Li: [LIDO — texto completo]. Ibrahim: [LIDO — abstract]. A fórmula do §5d soma sobre subconjuntos F′ com sinal alternado, e não foi comparada termo a termo com a deles |
+| §2 em cordal, C(G) é soma de linhas de Pascal | **conhecida (lida), desde 1994, na forma por vértices** | Hoede & Li (1994), exemplos depois do Corolário 3.3: k-árvores e "generalized clique-trees" (acrescentar vértices ligados a uma clique), C(G) = (1+x)^k + Σ x(1+x)^(k_i). Teimoori Faal, arXiv:2206.02044 (2022), Teorema 2.2: colando cliques máximas ao longo das separadoras, C(G) = Σ (1+x)^(n_i) − Σ (1+x)^(l_j). Nenhum dos dois enuncia a ordem de Pascal por arestas nem o "se e só se" | [LIDO — texto completo, nos dois] |
+| §2 a forma por arestas, (1+x)^n − Σ x²(1+x)^(c_e), saindo de K_n | não achada | — | 3 buscas, mais o corpo dos dois artigos acima |
+| §5l e §5z6 "a ordem de Pascal existe se e só se G é cordal"; o passo-chave do §5z6 (entre cordais G ⊊ H, alguma aresta de H − G sai e H continua cordal) | **conhecida, como corolário** (enunciado lido; original não) | Rose, Tarjan & Lueker, *Algorithmic aspects of vertex elimination on graphs*, SIAM J. Comput. 5 (1976) 266–283: uma triangulação é mínima se e só se toda aresta de preenchimento é o único atalho de um C4 | [LIDO — enunciado citado como Teorema 2 em Eschen & Wang, arXiv:1106.6061v2, §2; o artigo original NÃO LIDO] |
+| §3 mínimo de ruins ≤ preenchimento mínimo | não achada | — | o preenchimento mínimo é NP-completo: Yannakakis, SIAM J. Alg. Disc. Meth. 2 (1981) 77–79 [tema tratado — só resumo de busca] |
+| §5c piso por pares de C4 em conflito, §5k piso M − α(Γ) | não achada | — | 1 busca. Lugar a olhar: Kaplan, Shamir & Tarjan, SIAM J. Comput. 28(5) (1999) 1906–1922, que usam ciclos sem atalho como testemunhas para o preenchimento mínimo [relato: revisor, só resumo de busca] |
+| §5b e §5z5 o subproblema das ruins cresce com n em G(n, p) | **coerente com o conhecido** (só resumo) | Lee, Lee & Oum, *Rank-width of random graphs*, J. Graph Theory 70(3) (2012) 339–347: rank-width perto de n/3 com p constante; tree-width linear para p = c/n, c > 1 | [LIDO — abstract] |
+| §5o e §5q o andador (programação dinâmica de conjunto independente nas ausentes) | **tema tratado (só resumo)** | Arnborg & Proskurowski, *Linear time algorithms for NP-hard problems restricted to partial k-trees*, Discrete Appl. Math. 23 (1989) 11–24: conjunto independente entre os problemas resolvidos em tempo linear em n e exponencial na largura. Hoede & Li (1994) citam o mesmo artigo para k-árvores | [LIDO — resumo de busca e registro bibliográfico] |
+| §5s o misto (ramificar até a largura cair, depois programação dinâmica) | **tema tratado (só resumo)** | Kneis, Mölle, Richter & Rossmanith, SIAM J. Discrete Math. 23 (2009) 407–427 | [LIDO — resumo de busca do abstract da versão de conferência, WG 2005, e não da versão de periódico citada] |
 | §5s o mesmo, para clique máximo, com cota de cores por fora e programação dinâmica no complemento por dentro | não achada | — | 1 busca |
-| §5t a corrida entre dois algoritmos, com orçamento que dobra | **conhecida** | Luby, Sinclair & Zuckerman, *Optimal speedup of Las Vegas algorithms*, Inf. Process. Lett. 47 (1993) 173–180; Gomes & Selman, *Algorithm portfolios*, Artif. Intell. 126 (2001) 43–62 (portfólio intercalado num processador) | [LIDO — resumo de busca] |
-| §5z6 todo cordal tem vértice simplicial | **conhecida** | Dirac (1961) | não buscado; [relato: de memória, NÃO LIDO] |
+| §5t a corrida entre dois algoritmos, com orçamento que dobra | **tema tratado (só resumo)** | Luby, Sinclair & Zuckerman, *Optimal speedup of Las Vegas algorithms*, Inf. Process. Lett. 47 (1993) 173–180; Gomes & Selman, *Algorithm portfolios*, Artif. Intell. 126 (2001) 43–62 (portfólio intercalado num processador) | [LIDO — resumo de busca] |
+| §5z6 todo cordal tem vértice simplicial | conhecida, de memória | Dirac (1961) | não buscado; [relato: de memória, NÃO LIDO] |
+
+**O que liga Rose, Tarjan e Lueker ao §5z6.** Para H cordal e uma aresta e = uv de H, as três frases dizem o mesmo:
+1. e é o único atalho de um C4 em H;
+2. H − e não é cordal;
+3. N_H(u) ∩ N_H(v) não é clique.
+
+A troca entre 2 e 3 é o Lema do §5l e o C4 u–a–v–b de lá. A troca entre 1 e 3 vale porque o C4 é u–a–v–b, com
+a, b ∈ N(u) ∩ N(v) não vizinhos.
+
+Então, se nenhuma aresta de H − G pudesse sair, toda aresta de preenchimento seria o único atalho de um C4, e
+H seria uma triangulação mínima de G. Mas G é cordal e G ⊊ H, então o preenchimento vazio já basta, e H não é
+mínima. Absurdo.
 
 **Leitura** [juizo]:
 
-- **A teoria desta nota já existe.** A identidade do §1, a forma de Pascal para cordais e o "se e só se" do §2 já
-  estão publicados, inteiros ou como corolário.
-- **A prova do §5z6 é uma prova independente de um resultado conhecido.** Não é nova. Ela segue de Rose, Tarjan e
-  Lueker: se nenhuma aresta de preenchimento saísse, H seria uma triangulação mínima de G, e G, que é cordal e
-  menor, contradiz isso.
-- **O que não foi achado** é sobre o número de ruins: a cota pelo preenchimento (§3), os pisos por C4 (§5c, §5d,
-  §5k) e a medição em grande (§5b, §5z5). E também a montagem do misto para clique máximo. As buscas foram poucas,
-  e então "não achado" é fraco.
-- **As peças algorítmicas do misto são conhecidas uma a uma:** o MCQ, a programação dinâmica por largura, ramificar
-  até a largura cair, e a corrida com orçamento que dobra. Se houver algo novo, é a combinação e a calibração (§5u
-  a §5z4), e isso pede uma comparação com resolvedores publicados antes de qualquer afirmação.
+- **A teoria desta nota já existe, quase toda desde 1994.** São de Hoede e Li:
+  - a identidade do §1;
+  - a versão de vértice;
+  - a expansão por conjuntos de arestas, que é parente do §5d;
+  - a soma de linhas de Pascal para grafos montados acrescentando vértices ligados a cliques.
+  O "se e só se" do §2 é corolário de Rose, Tarjan e Lueker.
+- **O que sobra como forma própria desta nota** é a ordem de Pascal **por arestas**, saindo de K_n, e o seu
+  "se e só se" com cordal. Ela é uma releitura do que já se sabe, não um resultado novo de peso.
+- **A prova do §5z6 é uma prova independente de um resultado conhecido.** Não é nova.
+- **O que não foi achado** é sobre o número de ruins:
+  - a cota pelo preenchimento (§3);
+  - os pisos por C4 (§5c, §5k);
+  - a medição em grande (§5b, §5z5);
+  - a montagem do misto para clique máximo.
+  As buscas foram poucas, então "não achado" é fraco. Para os pisos, o próximo lugar é Kaplan, Shamir e Tarjan.
+- **As peças algorítmicas do misto aparecem na literatura uma a uma:** o MCQ, a programação dinâmica por largura,
+  ramificar até a largura cair, e a corrida com orçamento que dobra. Mas, menos o MCQ, só pelo resumo. Se houver
+  algo novo, é a combinação e a calibração (§5u a §5z4), e isso pede comparação com resolvedores publicados antes
+  de qualquer afirmação.
 
 **Vãos de leitura (pendentes):**
 - o Rose, Tarjan e Lueker original;
-- o Hoede e Li original, que é PDF escaneado;
-- o texto completo de Kneis e outros;
-- uma busca melhor sobre cotas inferiores do preenchimento por ciclos C4.
+- o corpo de Ibrahim, para ver em que caso o Teorema 3.4 de Hoede e Li vale e comparar com o §5d;
+- Kaplan, Shamir e Tarjan (1999), para os pisos por C4;
+- Kneis e outros completo, e Arnborg e Proskurowski completo;
+- Luby, Sinclair e Zuckerman, e Gomes e Selman, no corpo.
 
 **Não conferido:** sem parecer de `revisor-critico`. As linhas "não achada" valem só pelas buscas descritas.
 
@@ -2017,6 +2043,6 @@ acharam; não quer dizer que não existe.
 19. ~~Fechar o "se" do §2: provar que, entre dois cordais G ⊊ H, alguma aresta de H − G sai sem deixar H − e não
     cordal, ou ler a fonte e citar com profundidade de leitura (§5l).~~ Feito no §5z6: provado por indução, tirando
     um vértice simplicial de H; conferido em todos os pares com n ≤ 6.
-20. Fechar os vãos de leitura do §5z7: o Rose, Tarjan e Lueker original; o Hoede e Li (escaneado); o Kneis e outros
-    completo; e buscar a fundo cotas inferiores do preenchimento por C4, que é onde os pisos do §5c, §5d e §5k podem
-    já existir.
+20. Fechar os vãos de leitura do §5z7: o Rose, Tarjan e Lueker original; o corpo de Ibrahim contra o §5d; Kaplan,
+    Shamir e Tarjan (1999) para os pisos do §5c e do §5k; e os corpos de Kneis e outros, Arnborg e Proskurowski, Luby e
+    outros, e Gomes e Selman.

@@ -4,12 +4,13 @@
 // estado_documental: rascunho
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-11-09
-// atualizado_em: 2026-11-12
+// atualizado_em: 2026-11-13
 // Pedido do Guilherme (2026-11-09, claims-certas §37): corrida final. Dois worker_threads na mesma matriz: a busca
 // comum (omegaContado, ordem dos rótulos) e a escada com alvo (§33) + núcleo (§36, NUCLEO=1: depois do nível 1,
 // k+1 vivos que formam clique dão ω = k+1 (§35); senão a busca comum roda só nos vivos). Sem CEDO. O primeiro que
 // prova vence e encerra o outro; LIMITE ms por grafo. Grafos: as famílias das §29, §33, §34.
 // Base copiada de escada-alvo.js.
+// Acréscimo (2026-11-13, §59): a descida imprime, por passo, ms do descascar, vivos e custo da busca nos vivos.
 // Acréscimo (2026-11-12, §58): LARGURA=Q faz o teto do topo com escadaLargura (Q ordens, r subindo junto).
 // Acréscimo (2026-11-12, §58): DEGRAUS=rmax ORDENS_TESTE=q imprime teto e ms por degrau em q ordens e sai.
 // Acréscimo (2026-11-12, §57): TETO_UNICO=1 (com DESCE_JUNTO) calcula guloso e teto do topo numa thread "teto" e só
@@ -323,8 +324,11 @@ if (!isMainThread) { const { modo, A } = workerData, t0 = performance.now(), V =
         for (let mm = u; mm > (d.desistiu ? k : k + 1); mm--) { passos++; const e = descascar(B, mm, 1); if (e.vivos >= mm && temClique(B, e.vivo, mm)) { w = mm; break; } }
         if (w === k && !d.desistiu && temClique(B, VS, k + 1)) w = k + 1; info += `, teto nos vivos ${u}, desce ${passos} passos`; } info += `, total ${(performance.now() - t0).toFixed(0)} ms`; }
     else if (ESC === "desce") { w = k; let passos = 0; // §45: desce m do teto até k+1
-      for (let mm = tg; mm > k; mm--) { passos++; const d = descascar(A, mm, 1); if (d.vivos >= mm && temClique(A, d.vivo, mm)) { w = mm; break; } }
-      info += `, desce ${passos} passos`; }
+      const pp = []; // §59: por passo, m, ms do descascar, vivos, nós e ms de temClique
+      for (let mm = tg; mm > k; mm--) { passos++; const t1 = performance.now(), d = descascar(A, mm, 1), t2 = performance.now(); let achou = false, nb = 0, tb = 0;
+        if (d.vivos >= mm) { nosBB = 0; const t3 = performance.now(); achou = temClique(A, d.vivo, mm); nb = nosBB; tb = performance.now() - t3; }
+        pp.push(`m${mm}: descascar ${(t2 - t1).toFixed(0)} ms, ${d.vivos} vivos${d.vivos >= mm ? `, busca ${nb} nos ${tb.toFixed(0)} ms` : ""}`); if (achou) { w = mm; break; } }
+      info += `, desce ${passos} passos [${pp.join("; ")}]`; }
     else { const d = descascar(A, k + 1, 1); info += `, nivel 1, ${d.vivos} vivos`;
       if (d.vivos === 0) w = k;
       else if (d.vivos === k + 1 && d.vivo.every(a => d.vivo.every(b => a === b || A[a][b]))) { w = k + 1; info += " formam clique"; }

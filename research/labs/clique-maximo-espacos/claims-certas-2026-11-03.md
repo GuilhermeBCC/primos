@@ -2130,11 +2130,40 @@ Nos outros 32 a razão fica entre 0,77 e 1,33. O ω é o mesmo em todos.
 - [juizo] Pelo critério do pior caso, `LARGURA=8` entra na configuração de referência: troca até 3,49× em grafos de
   poucos segundos por 61,76× no pior grafo.
 
+## 59. Onde a descida gasta nos camuflados (acréscimo de 2026-11-13)
+
+Pedido do Guilherme: medir por passo a descida nos camuflados, o pior caso da §58. Script: `experimentos/corrida-final.js`,
+que agora imprime, por passo da descida, os ms do descascar, os vivos e o custo de `temClique` nos vivos. Comando:
+`ESCADA=hibrido GULOSO=busca ORDENS=3 ORDENS_DESCE=1 ADAPTA=20 DESCE_JUNTO=1 LARGURA=8 SO_ESC=1 node
+experimentos/corrida-final.js P:6:40:0.7:11,P:8:40:0.7:12`. [relato: saída `FINAL |`, chat de 2026-11-13; parcela por
+`node -e` no mesmo chat.]
+
+| grafo | guloso, teto | passo m | descascar, ms | vivos | busca nos vivos |
+|---|---|---|---|---|---|
+| P:6:40:0.7:11 (ω 69) | 62, **70** | 70 | 19322 | 0 | — |
+| | | **69** | **164452** | 157 | 1017 nós, 30 ms |
+| P:8:40:0.7:12 (ω 101) | 90, 104 | 104 | 15313 | 0 | — |
+| | | 103 | 16888 | 0 | — |
+| | | 102 | 24677 | 0 | — |
+| | | **101** | **64533** | 104 | 102 nós, 7 ms |
+
+Totais da descida: 188905 ms e 127969 ms.
+
+- **M149.** O passo m = ω é o caro: 87,1% da descida em P:6:40:0.7:11 e 50,4% em P:8:40:0.7:12. Nele quase ninguém
+  morre ([hipotese] e o descascar testa todo vértice por mais de uma rodada; as rodadas não foram contadas). Os passos com m > ω matam todos e custam de 15313 a 24677 ms.
+- **M150.** Achar o clique nos vivos é quase de graça: 1017 e 102 nós, 30 e 7 ms. O descascar inteiro só serve para
+  encolher o conjunto onde a busca roda, e a busca já acharia K_m com bem menos encolhimento.
+- Nota: com a escada em largura (§58), o teto do topo de P:6:40:0.7:11 caiu de 71 para 70, e a descida tem 2 passos
+  em vez de 3.
+- [juizo] O caminho é tentar `temClique` com um limite de nós durante o descascar do passo m (por exemplo, ao fim de cada
+  rodada), e parar assim que achar K_m. Achar K_m prova ω ≥ m em qualquer conjunto de vértices, e os passos de cima já
+  provaram ω < m + 1, então parar ali não muda o veredito.
+
 ## Próximo passo
 
 - Nos sorteados densos, o custo está no descascar de nível 2 (milhares de escadas). Medir se um teto mais barato
   por aresta (degrau só até r pequeno) basta ali, já que a busca comum gasta só 6486 a 49219 nós.
-- O pior caso agora são os camuflados (P:6:40:0.7:11, 148148 ms), na descida: medir por passo onde a descida gasta.
+- Na descida, tentar `temClique` com limite de nós durante o descascar do passo m e parar ao achar K_m (M150).
 - Escada em largura também dentro do descascar (cada vizinhança), e medir contra a de 1 ordem por vizinhança.
 - Tentar enganar o `ADAPTA` (M137): rótulos que põem na frente vértices em que as ordens extras não baixam o teto.
 - Medir a variação do tempo da escada entre sessões (M136): rodar P:8:40:0.7:12 várias vezes, em horários diferentes.

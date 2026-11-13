@@ -2036,17 +2036,56 @@ Nos outros 30 a razão fica entre 0,72 e 1,24; em 8 deles a descida vence por po
   primeiro descascar, que não mata ninguém ali.
 - **M142.** O pior caso dos 38 cai de 644956 ms (P:6:40:0.7:11, 2 threads) para 589817 ms (junção 16 de Grötzsch, 3
   threads): 0,91. Os camuflados deixam de ser o pior caso.
-- **M143.** As junções de Grötzsch ficam de 1,14× a 2,11× mais lentas com 3 threads, sem mudar de vencedor nem de
+- **M143.** [nota de 2026-11-12: na mesma sessão o custo é de 1,13× a 1,25× — ver M145.] As junções de Grötzsch ficam de 1,14× a 2,11× mais lentas com 3 threads, sem mudar de vencedor nem de
   caminho. Nelas a escada e a descida calculam o mesmo teto do topo, que é quase todo o trabalho. [hipotese] As threads
   dividem recursos da máquina (o i5-13420H tem núcleos de dois tipos e 12 processadores lógicos); não foi medido.
 - [juizo] A terceira thread troca até 2,11× nas junções de Grötzsch por 2× nos camuflados, e baixa o pior caso. Fica
   como configuração de referência: `DESCE_JUNTO=1` com a escada da §55.
 
+## 57. Teto do topo numa thread só, e o custo real da terceira thread (acréscimo de 2026-11-12)
+
+Pedido do Guilherme: calcular o teto do topo uma vez e passar para as duas escadas (M143). Script:
+`experimentos/corrida-final.js` com `TETO_UNICO=1` (junto de `DESCE_JUNTO=1`): uma thread "teto" calcula guloso e teto
+do topo e só então lança a escada e a descida com esses valores. Comandos com `ESCADA=hibrido GULOSO=busca ORDENS=3
+ORDENS_DESCE=1 ADAPTA=20 LIMITE=3600000`; tabelas por script de scratchpad que lê as linhas `FINAL |`, chat de 2026-11-12.
+
+**Teto uma vez contra duas** (3 threads, mesma sessão, alternado por lista):
+
+| grafo | teto duas vezes, ms | teto uma vez, ms | uma ÷ duas |
+|---|---|---|---|
+| junção 16 Grötzsch | 235819 | 220073 | 0,93 |
+| junção 12 Grötzsch | 9242 | 7874 | 0,85 |
+| junção 10 Grötzsch | 6415 | 7646 | 1,19 |
+| P:6:40:0.7:11 | 166078 | 152479 | 0,92 |
+| P:8:40:0.7:12 | 100145 | 105550 | 1,05 |
+
+Nos outros 8 (as demais junções de Grötzsch, J:6:40:0.7, J:8:30:0.7, J:6:40:0.5) fica entre 0,81 e 1,03.
+
+**2 threads contra 3, de novo, na mesma sessão** (junções de Grötzsch; `DESCE_JUNTO=1` ou não):
+
+| grafo | 2 threads, ms | 3 threads, ms | 3 ÷ 2 |
+|---|---|---|---|
+| junção 16 Grötzsch | 208269 | 243632 | 1,17 |
+| junção 12 Grötzsch | 6927 | 8031 | 1,16 |
+| junção 10 Grötzsch | 5470 | 6196 | 1,13 |
+| junção 15 Grötzsch | 785 | 954 | 1,22 |
+| junção pura de 10 | 151 | 188 | 1,25 |
+
+[relato: as outras três junções de Grötzsch dão 0,85, 1,15 e 1,17. Os ω são os de sempre.]
+
+- **M144.** Calcular o teto do topo uma vez não traz ganho que se separe do ruído: de 0,81 a 1,19.
+- **M145.** Medido na mesma sessão, a terceira thread custa de 1,13× a 1,25× nas junções de Grötzsch, não de 1,14× a
+  2,11× como na M143. Nesta sessão a máquina estava muito mais rápida: a junção 16 levou 208269 ms com 2 threads,
+  contra 516137 ms na §56.
+- **Nota na M143.** O 1,14× a 2,11× da M143 juntou o custo da thread com a variação entre as duas listas rodadas em
+  momentos diferentes. O custo medido é o da M145.
+- [juizo] A corrida de 3 threads (`DESCE_JUNTO=1`) segue como referência, agora com custo de até 1,25× nas junções de
+  Grötzsch e ganho de 2× nos camuflados. `TETO_UNICO` fica como opção.
+
 ## Próximo passo
 
 - Nos sorteados densos, o custo está no descascar de nível 2 (milhares de escadas). Medir se um teto mais barato
   por aresta (degrau só até r pequeno) basta ali, já que a busca comum gasta só 6486 a 49219 nós.
-- Na corrida de 3 threads, calcular o teto do topo uma vez só e mandar para as duas escadas (M143).
 - O pior caso agora é a junção 16 de Grötzsch (589817 ms), toda no teto do topo: medir onde esse teto gasta.
 - Tentar enganar o `ADAPTA` (M137): rótulos que põem na frente vértices em que as ordens extras não baixam o teto.
 - Medir a variação do tempo da escada entre sessões (M136): rodar P:8:40:0.7:12 várias vezes, em horários diferentes.

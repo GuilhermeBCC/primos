@@ -10,6 +10,7 @@
 // k+1 vivos que formam clique dão ω = k+1 (§35); senão a busca comum roda só nos vivos). Sem CEDO. O primeiro que
 // prova vence e encerra o outro; LIMITE ms por grafo. Grafos: as famílias das §29, §33, §34.
 // Base copiada de escada-alvo.js.
+// Acréscimo (2026-11-12, §58): LARGURA=Q faz o teto do topo com escadaLargura (Q ordens, r subindo junto).
 // Acréscimo (2026-11-12, §58): DEGRAUS=rmax ORDENS_TESTE=q imprime teto e ms por degrau em q ordens e sai.
 // Acréscimo (2026-11-12, §57): TETO_UNICO=1 (com DESCE_JUNTO) calcula guloso e teto do topo numa thread "teto" e só
 // então lança a escada e a descida com esses valores.
@@ -233,7 +234,7 @@ function plantado(n, p, s, r) { const A = sorteado(n, p, r), perm = [...Array(n)
     let g = A[v].reduce((x, y) => x + y, 0); while (g > alvo && fora.length) { const u = fora.pop(); A[v][u] = A[u][v] = 0; g--; } }
   return A; }
 const COM = (process.env.MODO || "alvo") !== "sem"; let nEsc = 0, nDeg = 0;
-function escada(A, W, alvo = -Infinity) { if (!W.length) return 0; let melhor = Infinity, semGanho = 0; nEsc++;
+function escada(A, W, alvo = -Infinity) { if (!W.length) return 0; if (LARG_TOPO && W.length === A.length) return escadaLargura(A, W, alvo, LARG_TOPO); let melhor = Infinity, semGanho = 0; nEsc++;
   for (let r = 2; ; r++) { const d = degrau(A, W, r); nDeg++; if (d.teto < melhor) { melhor = d.teto; semGanho = 0; } else semGanho++;
     if ((COM && melhor <= alvo) || d.maior > FRAC * W.length || r + 1 >= melhor || semGanho >= 2) break; }
   return melhor; }
@@ -255,6 +256,19 @@ function descascar(A, m, nivel) { const n = A.length, vivo = new Set([...Array(n
 const BB = process.env.BB === "1", NUCLEO = +(process.env.NUCLEO || 0); let CEDO = +(process.env.CEDO || 0); const FOLGA = +(process.env.FOLGA_H || 0), ORDENS = +(process.env.ORDENS || 1), ORDENS_DESCE = +(process.env.ORDENS_DESCE || ORDENS); let ordensAgora = ORDENS; const ADAPTA = +(process.env.ADAPTA || 0);
 // §51: o teto depende da ordem de W (desempates); com ORDENS=r roda tPartido3 em W e em r−1 ordens sorteadas (rng(97) a
 // cada chamada) e fica com o menor, parando assim que ele já basta (≤ alvo). Cada ordem dá um teto válido.
+// §58: escada "em largura": Q ordens de W (a dada e Q−1 sorteadas com rng(97)), sobe r em todas ao mesmo tempo e para
+// assim que alguma chega a ≤ alvo; cada ordem segue as paradas da escada (FRAC, r+1 ≥ melhor, dois sem ganho).
+function escadaLargura(A, W, alvo, Q) { const r0 = rng(97), E = [];
+  for (let q = 0; q < Q; q++) { const Wq = [...W]; if (q > 0) for (let a = Wq.length - 1; a > 0; a--) { const b = Math.floor(r0() * (a + 1)); [Wq[a], Wq[b]] = [Wq[b], Wq[a]]; } E.push({ W: Wq, melhor: Infinity, sem: 0, ativo: true }); }
+  let melhor = Infinity;
+  for (let r = 2; E.some(e => e.ativo); r++) for (const e of E) { if (!e.ativo) continue; const d = degrau(A, e.W, r); nDeg++;
+    if (d.teto < e.melhor) { e.melhor = d.teto; e.sem = 0; } else e.sem++; melhor = Math.min(melhor, e.melhor); if (melhor <= alvo) return melhor;
+    if (d.maior > FRAC * W.length || r + 1 >= e.melhor || e.sem >= 2) e.ativo = false; }
+  return melhor; }
+// no topo, com LARGURA=Q, a chamada da escada no grafo inteiro (dentro de tPartido3) vira escadaLargura
+let LARG_TOPO = 0;
+function tetoTopo(A, V, k) { const L = +(process.env.LARGURA || 0); if (!L) return tetoOrd(A, V, k);
+  LARG_TOPO = L; const t = tPartido3(A, V, k); LARG_TOPO = 0; return t; }
 let ultimoT1 = 0; // §54: teto da primeira ordem na última chamada de tetoOrd
 function tetoOrd(A, W, alvo) { let t = tPartido3(A, W, alvo); ultimoT1 = t; if (ordensAgora <= 1) return t; const r = rng(97);
   for (let i = 1; i < ordensAgora && t > alvo; i++) { const W2 = [...W]; for (let a = W2.length - 1; a > 0; a--) { const b = Math.floor(r() * (a + 1)); [W2[a], W2[b]] = [W2[b], W2[a]]; } t = Math.min(t, tPartido3(A, W2, alvo)); }
@@ -298,9 +312,9 @@ const graf = [
   ["G(100,0.75)", () => sorteado(100, 0.75, rng(13))], ["G(100,0.85)", () => sorteado(100, 0.85, rng(13))],
   ["G(120,0.8)", () => sorteado(120, 0.8, rng(13))], ["plantado n=120 p=0.8 s=26", () => plantado(120, 0.8, 26, rng(29))]];
 if (!isMainThread) { const { modo, A } = workerData, t0 = performance.now(), V = [...Array(A.length).keys()], ESC = modo === "desce" ? "desce" : process.env.ESCADA;
-  if (modo === "teto") { const k = cliqueGuloso(A), tg = tetoOrd(A, V, k); parentPort.postMessage({ modo, k, tg, ms: performance.now() - t0 }); } // §57
+  if (modo === "teto") { const k = cliqueGuloso(A), tg = tetoTopo(A, V, k); parentPort.postMessage({ modo, k, tg, ms: performance.now() - t0 }); } // §57
   else if (modo === "bb") { nosBB = 0; const w = omegaContado(A, V); parentPort.postMessage({ modo, w, ms: performance.now() - t0, info: `${nosBB} nos` }); }
-  else { const k = workerData.k ?? cliqueGuloso(A), tg = workerData.tg ?? tetoOrd(A, V, k); let w = null, info = `guloso ${k}, teto ${tg}, ${(performance.now() - t0).toFixed(0)} ms ate o teto`;
+  else { const k = workerData.k ?? cliqueGuloso(A), tg = workerData.tg ?? tetoTopo(A, V, k); let w = null, info = `guloso ${k}, teto ${tg}, ${(performance.now() - t0).toFixed(0)} ms ate o teto`;
     if (tg <= k) { w = k; info += ", nivel 0"; }
     else if (ESC === "hibrido") { const CH = +(process.env.CEDO_H || 0); CEDO = CH; const t1 = performance.now(), d = descascar(A, k + 1, 1); CEDO = 0; w = k; info += `, primeiro descascar ${(performance.now() - t1).toFixed(0)} ms`; // §47, §48, §53
       info += d.desistiu ? `, nivel 1 desistiu apos ${CH} testes sem morte` : `, nivel 1, ${d.vivos} vivos`;

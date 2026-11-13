@@ -1934,7 +1934,7 @@ A coluna "estado" tem três valores:
 | §2 a forma por arestas, (1+x)^n − Σ x²(1+x)^(c_e), saindo de K_n | não achada | — | 3 buscas, mais o corpo dos dois artigos acima |
 | §5l e §5z6 "a ordem de Pascal existe se e só se G é cordal"; o passo-chave do §5z6 (entre cordais G ⊊ H, alguma aresta de H − G sai e H continua cordal) | **conhecida, como corolário** (enunciado lido; original não) | Rose, Tarjan & Lueker, *Algorithmic aspects of vertex elimination on graphs*, SIAM J. Comput. 5 (1976) 266–283: uma triangulação é mínima se e só se toda aresta de preenchimento é o único atalho de um C4 | [LIDO — enunciado citado como Teorema 2 em Eschen & Wang, arXiv:1106.6061v2, §2; o artigo original NÃO LIDO] |
 | §3 mínimo de ruins ≤ preenchimento mínimo | não achada | — | o preenchimento mínimo é NP-completo: Yannakakis, SIAM J. Alg. Disc. Meth. 2 (1981) 77–79 [tema tratado — só resumo de busca] |
-| §5c piso por pares de C4 em conflito, §5k piso M − α(Γ) | não achada | — | 1 busca. Lugar a olhar: Kaplan, Shamir & Tarjan, SIAM J. Comput. 28(5) (1999) 1906–1922, que usam ciclos sem atalho como testemunhas para o preenchimento mínimo [relato: revisor, só resumo de busca] |
+| §5c piso por pares de C4 em conflito, §5k piso M − α(Γ) | **mecanismo conhecido; a cota geral não achada** | O mecanismo ("todo C4 induzido pede uma das duas diagonais") é o da Proposição 2.1 de Cao & Sandeep, *Minimum fill-in: inapproximability and almost tight lower bounds*, arXiv:1606.08141 (2016), usada lá numa redução de cobertura por vértices para preenchimento mínimo. A cota geral "preenchimento mínimo ≥ cobertura por vértices de Γ" não apareceu. Kaplan, Shamir & Tarjan, SIAM J. Comput. 28(5) (1999) 1906–1922, não foi achado aberto (o PDF da SIAM deu 403); o resumo dos resultados deles em Fomin & Villanger, arXiv:1104.2230 (2011), §1, fala de núcleo e ramificação, não de cota por C4 | Cao & Sandeep: [LIDO — §2, Redução 1, Proposição 2.1, Lema 2.2]. Fomin & Villanger: [LIDO — §1 e §2.1]. Kaplan, Shamir & Tarjan: NÃO LIDO. 3 buscas |
 | §5b e §5z5 o subproblema das ruins cresce com n em G(n, p) | **coerente com o conhecido** (só resumo) | Lee, Lee & Oum, *Rank-width of random graphs*, J. Graph Theory 70(3) (2012) 339–347: rank-width perto de n/3 com p constante; tree-width linear para p = c/n, c > 1 | [LIDO — abstract] |
 | §5o e §5q o andador (programação dinâmica de conjunto independente nas ausentes) | **tema tratado (só resumo)** | Arnborg & Proskurowski, *Linear time algorithms for NP-hard problems restricted to partial k-trees*, Discrete Appl. Math. 23 (1989) 11–24: conjunto independente entre os problemas resolvidos em tempo linear em n e exponencial na largura. Hoede & Li (1994) citam o mesmo artigo para k-árvores | [LIDO — resumo de busca e registro bibliográfico] |
 | §5s o misto (ramificar até a largura cair, depois programação dinâmica) | **tema tratado (só resumo)** | Kneis, Mölle, Richter & Rossmanith, SIAM J. Discrete Math. 23 (2009) 407–427 | [LIDO — resumo de busca do abstract da versão de conferência, WG 2005, e não da versão de periódico citada] |
@@ -1954,6 +1954,17 @@ Então, se nenhuma aresta de H − G pudesse sair, toda aresta de preenchimento 
 H seria uma triangulação mínima de G. Mas G é cordal e G ⊊ H, então o preenchimento vazio já basta, e H não é
 mínima. Absurdo.
 
+**Os pisos do §5c e do §5k também valem para o preenchimento mínimo.** Seja M − α(Γ) = τ(Γ), o tamanho da menor
+cobertura por vértices de Γ (o grafo do §5d: vértices são as não-arestas de G, e uv ~ ab quando u–a–v–b é C4
+induzido de G).
+
+*Demonstração.* Seja F um preenchimento, isto é, G + F é cordal. Para cada C4 induzido u–a–v–b de G, G + F não
+tem esse C4 sem atalho, então F contém uv ou ab. Logo F cobre toda aresta de Γ, e |F| ≥ τ(Γ). ∎
+
+Junto com o §3 e o §5d: τ(Γ) ≤ mínimo de ruins ≤ preenchimento mínimo. É a mesma ideia da Proposição 2.1 de Cao e
+Sandeep. Escrita como cota geral, ela não apareceu nas buscas, mas o argumento tem duas linhas, e a chance de já
+estar escrita em algum lugar é alta [juizo].
+
 **Leitura** [juizo]:
 
 - **A teoria desta nota já existe, quase toda desde 1994.** São de Hoede e Li:
@@ -1970,7 +1981,8 @@ mínima. Absurdo.
   - os pisos por C4 (§5c, §5k);
   - a medição em grande (§5b, §5z5);
   - a montagem do misto para clique máximo.
-  As buscas foram poucas, então "não achado" é fraco. Para os pisos, o próximo lugar é Kaplan, Shamir e Tarjan.
+  As buscas foram poucas, então "não achado" é fraco. Para os pisos, o mecanismo é conhecido (Cao e Sandeep), e o
+  texto de Kaplan, Shamir e Tarjan não foi achado aberto.
 - **As peças algorítmicas do misto aparecem na literatura uma a uma:** o MCQ, a programação dinâmica por largura,
   ramificar até a largura cair, e a corrida com orçamento que dobra. Mas, menos o MCQ, só pelo resumo. Se houver
   algo novo, é a combinação e a calibração (§5u a §5z4), e isso pede comparação com resolvedores publicados antes
@@ -1979,7 +1991,7 @@ mínima. Absurdo.
 **Vãos de leitura (pendentes):**
 - o Rose, Tarjan e Lueker original;
 - o corpo de Ibrahim, para ver em que caso o Teorema 3.4 de Hoede e Li vale e comparar com o §5d;
-- Kaplan, Shamir e Tarjan (1999), para os pisos por C4;
+- Kaplan, Shamir e Tarjan (1999), para os pisos por C4: o PDF da SIAM deu 403, e é preciso outra via;
 - Kneis e outros completo, e Arnborg e Proskurowski completo;
 - Luby, Sinclair e Zuckerman, e Gomes e Selman, no corpo.
 
@@ -2044,5 +2056,5 @@ mínima. Absurdo.
     cordal, ou ler a fonte e citar com profundidade de leitura (§5l).~~ Feito no §5z6: provado por indução, tirando
     um vértice simplicial de H; conferido em todos os pares com n ≤ 6.
 20. Fechar os vãos de leitura do §5z7: o Rose, Tarjan e Lueker original; o corpo de Ibrahim contra o §5d; Kaplan,
-    Shamir e Tarjan (1999) para os pisos do §5c e do §5k; e os corpos de Kneis e outros, Arnborg e Proskurowski, Luby e
+    Shamir e Tarjan (1999) por outra via (SIAM deu 403); e os corpos de Kneis e outros, Arnborg e Proskurowski, Luby e
     outros, e Gomes e Selman.

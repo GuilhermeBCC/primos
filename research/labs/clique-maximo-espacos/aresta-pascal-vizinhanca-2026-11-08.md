@@ -101,6 +101,9 @@ no máximo o fill-in mínimo.
 *Demonstração.* Seja G′ ⊇ G cordal com f arestas a mais. Na ordem de retirada, tire de K_n até G′ por uma ordem
 de Pascal de G′ (zero ruins), e depois tire as f arestas de G′ − G (no máximo f ruins). ∎
 
+**Atualização 2026-11-13:** a hipótese usada aqui ("cordal ⇒ ordem de Pascal") está provada no §5z6 e é corolário
+de Rose, Tarjan e Lueker (§5z7). A Proposição deixa de ser condicional.
+
 ## 4. Resposta: o que cabe no número da aresta, e até onde ele revela a lista
 
 1. **Sempre:** o polinômio da vizinhança comum no momento da retirada. Revela a lista inteira, exata. Mas
@@ -741,7 +744,7 @@ O "se" também se reduz a um passo só. Para h cordal, o Lema e o C4 u–a–v�
 se** a vizinhança comum de uv é clique. Então "G cordal ⇒ existe ordem de Pascal" é o mesmo que: entre dois
 cordais G ⊊ H, existe uma aresta de H − G que se tira sem sair dos cordais. Isso é o resultado conhecido citado
 no §2 [relato: de memória, NÃO LIDO; atribuição não conferida], e o lab conferiu em `392 de 392` cordais. O §2
-fica: "só se" provado; "se" condicional a esse resultado.
+fica: "só se" provado; "se" condicional a esse resultado. **Atualização 2026-11-13:** o "se" está provado no §5z6.
 
 ### O que caiu: "mínimo = M − α(Γ), ou + 1"
 
@@ -1934,7 +1937,7 @@ A coluna "estado" tem três valores:
 | §2 a forma por arestas, (1+x)^n − Σ x²(1+x)^(c_e), saindo de K_n | não achada | — | 3 buscas, mais o corpo dos dois artigos acima |
 | §5l e §5z6 "a ordem de Pascal existe se e só se G é cordal"; o passo-chave do §5z6 (entre cordais G ⊊ H, alguma aresta de H − G sai e H continua cordal) | **conhecida, como corolário** (enunciado lido; original não) | Rose, Tarjan & Lueker, *Algorithmic aspects of vertex elimination on graphs*, SIAM J. Comput. 5 (1976) 266–283: uma triangulação é mínima se e só se toda aresta de preenchimento é o único atalho de um C4 | [LIDO — enunciado citado como Teorema 2 em Eschen & Wang, arXiv:1106.6061v2, §2; o artigo original NÃO LIDO] |
 | §3 mínimo de ruins ≤ preenchimento mínimo | não achada | — | o preenchimento mínimo é NP-completo: Yannakakis, SIAM J. Alg. Disc. Meth. 2 (1981) 77–79 [tema tratado — só resumo de busca] |
-| §5c piso por pares de C4 em conflito, §5k piso M − α(Γ) | **mecanismo conhecido; a cota geral não achada** | O mecanismo ("todo C4 induzido pede uma das duas diagonais") é o da Proposição 2.1 de Cao & Sandeep, *Minimum fill-in: inapproximability and almost tight lower bounds*, arXiv:1606.08141 (2016), usada lá numa redução de cobertura por vértices para preenchimento mínimo. A cota geral "preenchimento mínimo ≥ cobertura por vértices de Γ" não apareceu. Kaplan, Shamir & Tarjan, SIAM J. Comput. 28(5) (1999) 1906–1922, não foi achado aberto (o PDF da SIAM deu 403); o resumo dos resultados deles em Fomin & Villanger, arXiv:1104.2230 (2011), §1, fala de núcleo e ramificação, não de cota por C4 | Cao & Sandeep: [LIDO — §2, Redução 1, Proposição 2.1, Lema 2.2]. Fomin & Villanger: [LIDO — §1 e §2.1]. Kaplan, Shamir & Tarjan: NÃO LIDO. 3 buscas |
+| §5c piso por pares de C4 em conflito, §5k piso M − α(Γ) | **mecanismo conhecido; a cota geral não achada** | O mecanismo ("todo C4 induzido pede uma das duas diagonais") é o da Proposição 2.1 de Cao & Sandeep, *Minimum fill-in: inapproximability and almost tight lower bounds*, arXiv:1606.08141 (2016), usada lá numa redução de cobertura por vértices para preenchimento mínimo. A cota geral "preenchimento mínimo ≥ cobertura por vértices de Γ" não apareceu. Kaplan, Shamir & Tarjan, SIAM J. Comput. 28(5) (1999) 1906–1922, não foi achado aberto (o PDF da SIAM deu 403); Fomin & Villanger, arXiv:1104.2230 (2011), no passo P1 do núcleo do §7, usam o resultado deles: "todo ciclo sem atalho de comprimento ℓ ≥ 4 pede pelo menos ℓ − 3 arestas de preenchimento", aplicado a ciclos com vértices disjuntos. Para C4 isso é a cota por **emparelhamento** de Γ (C4 de vértices disjuntos dão arestas disjuntas de Γ), que é ≤ τ(Γ). Então a versão fraca do piso é conhecida; a forma por cobertura τ(Γ) não apareceu | Cao & Sandeep: [LIDO — §2, Redução 1, Proposição 2.1, Lema 2.2]. Fomin & Villanger: [LIDO — §1, §2.1 e §7, passos P1 e P2]. Kaplan, Shamir & Tarjan: NÃO LIDO. 5 buscas, 2 delas do revisor |
 | §5b e §5z5 o subproblema das ruins cresce com n em G(n, p) | **coerente com o conhecido** (só resumo) | Lee, Lee & Oum, *Rank-width of random graphs*, J. Graph Theory 70(3) (2012) 339–347: rank-width perto de n/3 com p constante; tree-width linear para p = c/n, c > 1 | [LIDO — abstract] |
 | §5o e §5q o andador (programação dinâmica de conjunto independente nas ausentes) | **tema tratado (só resumo)** | Arnborg & Proskurowski, *Linear time algorithms for NP-hard problems restricted to partial k-trees*, Discrete Appl. Math. 23 (1989) 11–24: conjunto independente entre os problemas resolvidos em tempo linear em n e exponencial na largura. Hoede & Li (1994) citam o mesmo artigo para k-árvores | [LIDO — resumo de busca e registro bibliográfico] |
 | §5s o misto (ramificar até a largura cair, depois programação dinâmica) | **tema tratado (só resumo)** | Kneis, Mölle, Richter & Rossmanith, SIAM J. Discrete Math. 23 (2009) 407–427 | [LIDO — resumo de busca do abstract da versão de conferência, WG 2005, e não da versão de periódico citada] |
@@ -1961,9 +1964,10 @@ induzido de G).
 *Demonstração.* Seja F um preenchimento, isto é, G + F é cordal. Para cada C4 induzido u–a–v–b de G, G + F não
 tem esse C4 sem atalho, então F contém uv ou ab. Logo F cobre toda aresta de Γ, e |F| ≥ τ(Γ). ∎
 
-Junto com o §3 e o §5d: τ(Γ) ≤ mínimo de ruins ≤ preenchimento mínimo. É a mesma ideia da Proposição 2.1 de Cao e
-Sandeep. Escrita como cota geral, ela não apareceu nas buscas, mas o argumento tem duas linhas, e a chance de já
-estar escrita em algum lugar é alta [juizo].
+Junto com o §5d (com uma aresta por vez) e o §3 (que vale sem condição desde o §5z6): τ(Γ) ≤ mínimo de ruins ≤
+preenchimento mínimo. O mecanismo é o da Proposição 2.1 de Cao e Sandeep, e a versão por emparelhamento (C4 de
+vértices disjuntos) está em Fomin e Villanger, §7, P1, creditada a Kaplan, Shamir e Tarjan. A forma por cobertura,
+τ(Γ), não apareceu nas buscas.
 
 **Leitura** [juizo]:
 
@@ -1992,6 +1996,8 @@ estar escrita em algum lugar é alta [juizo].
 - o Rose, Tarjan e Lueker original;
 - o corpo de Ibrahim, para ver em que caso o Teorema 3.4 de Hoede e Li vale e comparar com o §5d;
 - Kaplan, Shamir e Tarjan (1999), para os pisos por C4: o PDF da SIAM deu 403, e é preciso outra via;
+- Chung e Mumford, *Chordal completions of planar graphs*, onde as faces de 4 vértices da grade pedem uma diagonal
+  cada [relato: revisor, só trecho de busca];
 - Kneis e outros completo, e Arnborg e Proskurowski completo;
 - Luby, Sinclair e Zuckerman, e Gomes e Selman, no corpo.
 
@@ -2002,7 +2008,7 @@ estar escrita em algum lugar é alta [juizo].
 1. ~~Provar o "só se" do §2 para ciclos induzidos de comprimento ≥ 5.~~ Já estava feito no §5l (2026-11-09): o Lema
    de lá vale para ciclo induzido de qualquer comprimento ≥ 4, e a Proposição dá o "só se" para todo G. Visto em
    2026-11-12 (pedido do Guilherme, "Sim, item 1"); o item tinha ficado sem riscar. O que segue aberto é o "se"
-   (cordal ⇒ existe ordem de Pascal), condicional a um resultado conhecido que não foi lido (§2, §5l).
+   (cordal ⇒ existe ordem de Pascal), condicional a um resultado conhecido que não foi lido (§2, §5l). Fechado depois, no item 19 (§5z6).
 2. ~~Medir, em grafos maiores, o número de ruins de uma completação cordal barata (por ordem de eliminação), e
    ver como ele cresce com n e p.~~ Feito no §5b (uma semente) e no §5z5 (grade n × p, três sementes): a fração
    boa cai com n, de forma compatível com potência, com expoente de −0,31 (p = 0.1) a −0,86 (p = 0.9) em n = 100..200, com o mesmo método em todo n.
@@ -2056,5 +2062,5 @@ estar escrita em algum lugar é alta [juizo].
     cordal, ou ler a fonte e citar com profundidade de leitura (§5l).~~ Feito no §5z6: provado por indução, tirando
     um vértice simplicial de H; conferido em todos os pares com n ≤ 6.
 20. Fechar os vãos de leitura do §5z7: o Rose, Tarjan e Lueker original; o corpo de Ibrahim contra o §5d; Kaplan,
-    Shamir e Tarjan (1999) por outra via (SIAM deu 403); e os corpos de Kneis e outros, Arnborg e Proskurowski, Luby e
+    Shamir e Tarjan (1999) por outra via (SIAM deu 403); Chung e Mumford (grade); e os corpos de Kneis e outros, Arnborg e Proskurowski, Luby e
     outros, e Gomes e Selman.

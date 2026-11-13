@@ -1876,7 +1876,9 @@ clique. Como N é clique em H, G* ⊆ H′.
 - C não tem 3 vértices de N, porque eles seriam vizinhos dois a dois, e um ciclo sem atalho com 4 ou mais
   vértices não tem triângulo.
 - Se C tem 2 vértices s, t de N, eles são vizinhos em G*. Então são seguidos em C, senão st seria atalho.
-- Todas as outras arestas de C são de G, porque tocam no máximo um vértice de N.
+- Com 0 ou 1 vértice de N, todas as arestas de C são de G − x, e C é um ciclo sem atalho de G − x, que é
+  cordal. Absurdo.
+- Com 2, todas as outras arestas de C são de G, porque tocam no máximo um vértice de N.
 - Se st ∈ G, C é um ciclo sem atalho de G − x, que é cordal. Absurdo.
 - Se st ∉ G, troque st por s–x–t. Sai um ciclo de G com 5 ou mais vértices, e ele não tem atalho: x só é
   vizinho de N, e em C só s e t estão em N; st ∉ G; e um outro atalho já seria atalho de C em G*. Absurdo,
@@ -1901,7 +1903,8 @@ aresta do Teorema. São `1`, `19`, `611`, `40616` e `5673945` pares, e todos pas
 
 **Estado.** O §2 fica provado nos dois sentidos: **a ordem de Pascal existe se e só se G é cordal**.
 - O "só se" está no §5l.
-- O "se" está aqui, sem depender de fonte não lida.
+- O "se" está aqui. Ele depende só de "todo cordal tem vértice simplicial" (Dirac), que não foi relido nem
+  provado aqui; não depende mais do resultado de Rose, Tarjan e Lueker.
 
 **Precedência:** o Teorema é, até onde se lembra, um resultado de Rose, Tarjan e Lueker sobre retirar uma
 aresta de cada vez entre cordais (1976) [relato: de memória, NÃO LIDO; atribuição não conferida]. A prova acima foi escrita aqui e

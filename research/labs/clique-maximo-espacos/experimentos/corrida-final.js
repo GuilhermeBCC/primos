@@ -10,6 +10,7 @@
 // k+1 vivos que formam clique dão ω = k+1 (§35); senão a busca comum roda só nos vivos). Sem CEDO. O primeiro que
 // prova vence e encerra o outro; LIMITE ms por grafo. Grafos: as famílias das §29, §33, §34.
 // Base copiada de escada-alvo.js.
+// Acréscimo (2026-11-12, §58): DEGRAUS=rmax ORDENS_TESTE=q imprime teto e ms por degrau em q ordens e sai.
 // Acréscimo (2026-11-12, §57): TETO_UNICO=1 (com DESCE_JUNTO) calcula guloso e teto do topo numa thread "teto" e só
 // então lança a escada e a descida com esses valores.
 // Acréscimo (2026-11-11, §56): DESCE_JUNTO=1 põe na corrida uma terceira thread, a escada que desce do teto (§45),
@@ -335,6 +336,14 @@ else {
       console.log(`REORDENA | volta ${it} | folgas dos 20 primeiros: ${f20.join(" ")}`); if (!ruins.length) break;
       const o2 = [...[...Array(n).keys()].filter(i => !ruins.includes(i)), ...ruins]; B = o2.map(i => o2.map(j => B[i][j])); }
     return B; }
+  // §58: DEGRAUS=rmax ORDENS_TESTE=q imprime, para q ordens do grafo inteiro (a dos rótulos e q−1 sorteadas como em
+  // tetoOrd), o teto e os ms de cada degrau r = 2..rmax da escada, sem alvo, e sai.
+  if (process.env.DEGRAUS) { const RM = +process.env.DEGRAUS, Q = +(process.env.ORDENS_TESTE || 3);
+    for (const [nome, f] of lista) { const A = f(), n = A.length, k = cliqueGuloso(A), r0 = rng(97); console.log(`DEGRAUS | ${nome} | n ${n} | guloso ${k}`);
+      for (let q = 0; q < Q; q++) { const W = [...Array(n).keys()]; if (q > 0) for (let a = W.length - 1; a > 0; a--) { const b = Math.floor(r0() * (a + 1)); [W[a], W[b]] = [W[b], W[a]]; }
+        const linha = []; for (let r = 2; r <= RM; r++) { const d = degrau(A, W, r); linha.push(`r${r}: ${d.teto} (${d.ms.toFixed(0)} ms)`); if (d.teto <= k) break; }
+        console.log(`DEGRAUS | ordem ${q} | ${linha.join(" | ")}`); } }
+    process.exit(0); }
   // §49: SINAL=B mede, sem corrida, a folga teto(N(v)) − k dos B primeiros testes do descascar com m = k+1 (morre se < 0)
   if (process.env.SINAL) { const B = +process.env.SINAL; for (const [nome, f] of lista) { const A = process.env.REORDENA ? reordena(f(), +process.env.REORDENA) : f(), n = A.length, k = cliqueGuloso(A), fol = []; let ms = 0;
       for (let v = 0; v < B && v < n; v++) { const N = [...Array(n).keys()].filter(u => A[v][u]), t1 = performance.now(); fol.push(ORDENS > 1 ? `${tPartido3(A, N, k - 1) - k}/${tetoOrd(A, N, k - 1) - k}` : tPartido3(A, N, k - 1) - k); ms += performance.now() - t1; }

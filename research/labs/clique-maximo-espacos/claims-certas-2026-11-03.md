@@ -2082,11 +2082,60 @@ Nos outros 8 (as demais junções de Grötzsch, J:6:40:0.7, J:8:30:0.7, J:6:40:0
 - [juizo] A corrida de 3 threads (`DESCE_JUNTO=1`) segue como referência, agora com custo de até 1,25× nas junções de
   Grötzsch e ganho de 2× nos camuflados. `TETO_UNICO` fica como opção.
 
+## 58. Escada em largura no topo (acréscimo de 2026-11-12)
+
+Pedido do Guilherme: medir onde o teto do pior caso, a junção 16 de Grötzsch, gasta o tempo. A §32 já tinha a resposta
+para a ordem dos rótulos: o teto 32 só sai no degrau r = 10, que levou 166684 ms dos 203078 ms até ali.
+
+**Outras ordens chegam antes.** `GULOSO=busca DEGRAUS=9 ORDENS_TESTE=8 node experimentos/corrida-final.js "de 16
+Grotzsch"` imprime o teto e os ms de cada degrau em 8 ordens (a dos rótulos e 7 sorteadas com rng(97)). [relato: saída
+`DEGRAUS |`, chat de 2026-11-12.]
+
+| ordem | teto em r = 4, 6, 8 | chega a 32 em |
+|---|---|---|
+| 0 (rótulos) | 38, 36, 34 | não até r = 9 (r = 9 sozinho: 28427 ms) |
+| 2 | 36, **32** | **r = 6** (673 ms nesse degrau) |
+| 3 | 34, 34, **32** | r = 8 (13191 ms nesse degrau) |
+| 7 | 34, **32** | **r = 6** (542 ms nesse degrau) |
+| 1, 4, 5, 6 | 34 a 38 | não até r = 9 |
+
+**Escada em largura.** `experimentos/corrida-final.js` com `LARGURA=Q`: no topo, a chamada da escada no grafo inteiro
+(dentro de `tPartido3`) vira `escadaLargura`: Q ordens, todas sobem r juntas, e para quando alguma chega a ≤ alvo.
+Cada ordem segue as paradas da escada. O teto continua válido, porque cada ordem dá um teto válido.
+
+**Os 38 grafos e J:8:30:0.7 com rótulos trocados na mesma sessão** (`ESCADA=hibrido GULOSO=busca ORDENS=3
+ORDENS_DESCE=1 ADAPTA=20 DESCE_JUNTO=1 LIMITE=3600000`, com e sem `LARGURA=8`, alternado por lista; tabela por script de
+scratchpad que lê as linhas `FINAL |`):
+
+| grafo | sem largura: vencedor, ms | `LARGURA=8`: vencedor, ms | com ÷ sem |
+|---|---|---|---|
+| **junção 16 Grötzsch** | escada, **298426** | escada, **4832** | **0,02** |
+| junção 12 Grötzsch | descida, 10965 | descida, 545 | 0,05 |
+| J:4:40:0.7 | escada, 5574 | escada, 1315 | 0,24 |
+| P:8:40:0.7:12 | descida, 134875 | descida, 104361 | 0,77 |
+| P:6:40:0.7:11 | descida, 188868 | descida, **148148** | 0,78 |
+| J:4:50:0.7 | descida, 1469 | escada, 3843 | **2,62** |
+| J:4:60:0.6 | descida, 1630 | escada, 5696 | **3,49** |
+
+Nos outros 32 a razão fica entre 0,77 e 1,33. O ω é o mesmo em todos.
+
+- **M146.** A escada em largura leva a junção 16 de Grötzsch de 298426 ms para 4832 ms, 61,76× menos (`node -e`, chat de
+  2026-11-12). O teto do topo depende da ordem também no topo, e subir as ordens juntas acha a ordem boa sem pagar os
+  degraus altos da ordem ruim.
+- **M147.** O pior caso dos 39 cai de 298426 ms para 148148 ms (P:6:40:0.7:11): 0,50.
+- **M148.** O custo: quando a ordem dos rótulos já chegaria ao alvo num degrau barato, a largura paga os degraus baixos
+  das 8 ordens antes. J:4:60:0.6 fica 3,49× e J:4:50:0.7 2,62× mais lentos, os dois na casa de poucos segundos.
+  [hipotese] O teto de pior caso dessa troca é de Q vezes o custo da ordem boa até o degrau em que ela para; não foi
+  provado.
+- [juizo] Pelo critério do pior caso, `LARGURA=8` entra na configuração de referência: troca até 3,49× em grafos de
+  poucos segundos por 61,76× no pior grafo.
+
 ## Próximo passo
 
 - Nos sorteados densos, o custo está no descascar de nível 2 (milhares de escadas). Medir se um teto mais barato
   por aresta (degrau só até r pequeno) basta ali, já que a busca comum gasta só 6486 a 49219 nós.
-- O pior caso agora é a junção 16 de Grötzsch (589817 ms), toda no teto do topo: medir onde esse teto gasta.
+- O pior caso agora são os camuflados (P:6:40:0.7:11, 148148 ms), na descida: medir por passo onde a descida gasta.
+- Escada em largura também dentro do descascar (cada vizinhança), e medir contra a de 1 ordem por vizinhança.
 - Tentar enganar o `ADAPTA` (M137): rótulos que põem na frente vértices em que as ordens extras não baixam o teto.
 - Medir a variação do tempo da escada entre sessões (M136): rodar P:8:40:0.7:12 várias vezes, em horários diferentes.
 - Baratear o passo m = ω (M117): no primeiro passo com vivos, rodar `temClique` antes de terminar o descascar.

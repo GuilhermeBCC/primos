@@ -76,3 +76,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | 58 | 2026-11-12 | arquiteto | ordem do dono em chat, 2026-11-12 | extensao | §58: teto do topo depende da ordem; escada em largura (8 ordens subindo juntas) leva a junção 16 de Grötzsch a 4832 ms e o pior caso a 0,50; custa até 3,49× em grafos de poucos segundos | 63701db8fd04 |
 | 59 | 2026-11-13 | arquiteto | ordem do dono em chat, 2026-11-13 | extensao | §59: perfil por passo da descida nos camuflados; o passo m = ω é 50-87% do tempo e a busca nos vivos é quase de graça | 81236ceab687 |
 | 60 | 2026-11-13 | arquiteto | conferência própria no mesmo chat, 2026-11-13 | correcao | M149: 'várias rodadas' não foi medido; marcado como hipótese | 617b17c7dc64 |
+| 61 | 2026-11-13 | arquiteto | ordem do dono em chat, 2026-11-13 | extensao | §60: mede a tentativa de achar K_m durante o descascar da descida (TENTA=1) nos camuflados; ganho pequeno, opção fica desligada | 37c985fb9083 |

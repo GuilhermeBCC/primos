@@ -10,6 +10,7 @@
 // k+1 vivos que formam clique dão ω = k+1 (§35); senão a busca comum roda só nos vivos). Sem CEDO. O primeiro que
 // prova vence e encerra o outro; LIMITE ms por grafo. Grafos: as famílias das §29, §33, §34.
 // Base copiada de escada-alvo.js.
+// Acréscimo (2026-11-13, §60): TENTA=1 tenta temCliqueLim (TENTA_LIM nós) durante o descascar da descida e para ao achar K_m.
 // Acréscimo (2026-11-13, §59): a descida imprime, por passo, ms do descascar, vivos e custo da busca nos vivos.
 // Acréscimo (2026-11-12, §58): LARGURA=Q faz o teto do topo com escadaLargura (Q ordens, r subindo junto).
 // Acréscimo (2026-11-12, §58): DEGRAUS=rmax ORDENS_TESTE=q imprime teto e ms por degrau em q ordens e sai.

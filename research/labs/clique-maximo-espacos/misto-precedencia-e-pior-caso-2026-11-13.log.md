@@ -1,0 +1,19 @@
+---
+id: research.historico.labs-clique-maximo-espacos-misto-precedencia-e-pior-caso-2026-11-13
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/labs/clique-maximo-espacos/misto-precedencia-e-pior-caso-2026-11-13.md
+criado_em: 2026-11-13
+atualizado_em: 2026-11-13
+---
+
+# Histórico — misto-precedencia-e-pior-caso-2026-11-13.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-11-13 | arquiteto | pedido do Guilherme em chat: prosseguir como coordenador com subagentes | criacao | nota nova para guardar, de forma durável, os relatórios dos subagentes (precedência do misto, leituras fechadas, pior caso) e o resumo conferido pelo coordenador; o scratchpad não é durável | 5c346b1580c5 |

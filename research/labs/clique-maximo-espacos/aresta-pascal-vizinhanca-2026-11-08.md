@@ -71,7 +71,7 @@ e a lista por tamanho e o ω (o grau) saem só de inteiros e linhas de Pascal.
 um atalho. Ela está conferida em todos os grafos rotulados com n ≤ 6, mas não está provada. O meio "só se" tem
 um argumento no caso C4 induzido a–b–c–d: b e d continuam na vizinhança comum de a e c, então ac só sai depois
 que bd sai; pelo mesmo motivo, bd só sai depois de ac. Nenhuma das duas sai primeiro. Para ciclos maiores, o
-argumento não foi escrito. **Atualização 2026-11-09:** o "só se" está provado para todo G; ver §5l.
+argumento não foi escrito. **Atualização 2026-11-09:** o "só se" está provado para todo G; ver §5l. **Atualização 2026-11-12:** o "se" também está provado; ver §5z6.
 
 **Como achar a ordem.** Um guloso que tira qualquer aresta com vizinhança comum clique trava: chega ao fim em
 `299 de 392` cordais aleatórios (n = 4..12). Exigindo também que o grafo continue cordal a cada passo
@@ -1849,6 +1849,66 @@ n = 100 saem iguais às de `item2.sh` nas três sementes. Os números antigos de
 **Não conferido:** sem parecer de `revisor-critico`; só G(n, p); três sementes; n ≤ 200; uma receita só (G′ fixo,
 sem a ordem misturada do §5c); o ajuste em log-log tem poucos pontos por faixa (4 e 3).
 
+## 5z6. O "se" do §2: todo grafo cordal tem ordem de Pascal (2026-11-12)
+
+Pedido do Guilherme ("Sim, item 19"). Pelo §5l, basta provar um passo só:
+
+**Teorema.** Sejam G ⊊ H grafos cordais no mesmo conjunto de vértices. Existe uma aresta uv de H − G com
+N_H(u) ∩ N_H(v) clique em H.
+
+Com ele, o "se" sai assim. Comece em H = K_n, que é cordal. Tire uma aresta uv de H − G com vizinhança comum
+clique. Ela é um passo de Pascal, e pelo Lema do §5l H − uv continua cordal. Repita até chegar em G. ∎
+
+Uma palavra antes: um vértice é **simplicial** quando os vizinhos dele formam uma clique. Todo grafo cordal tem
+um vértice simplicial. É o teorema de Dirac (1961), clássico [relato: de memória, NÃO LIDO]. É também o que o
+`cordal()` dos scripts deste lab testa.
+
+*Demonstração do Teorema.* É por indução no número n de vértices. Com n ≤ 1, não existe G ⊊ H.
+
+Seja x simplicial em H, e N = N_H(x), que é clique em H.
+
+**Caso 1: x tem uma aresta de H − G, digamos xy.** Então N_H(x) ∩ N_H(y) ⊆ N, que é clique. Pronto.
+
+**Caso 2: nenhuma aresta de H − G toca x.** Então N_G(x) = N. Ponha H′ = H − x, e G* = (G − x) com N completado em
+clique. Como N é clique em H, G* ⊆ H′.
+
+*G\* é cordal.* Suponha um ciclo C sem atalho em G*, com 4 ou mais vértices.
+- C não tem 3 vértices de N, porque eles seriam vizinhos dois a dois, e um ciclo sem atalho com 4 ou mais
+  vértices não tem triângulo.
+- Se C tem 2 vértices s, t de N, eles são vizinhos em G*. Então são seguidos em C, senão st seria atalho.
+- Todas as outras arestas de C são de G, porque tocam no máximo um vértice de N.
+- Se st ∈ G, C é um ciclo sem atalho de G − x, que é cordal. Absurdo.
+- Se st ∉ G, troque st por s–x–t. Sai um ciclo de G com 5 ou mais vértices, e ele não tem atalho: x só é
+  vizinho de N, e em C só s e t estão em N; st ∉ G; e um outro atalho já seria atalho de C em G*. Absurdo,
+  porque G é cordal. ∎
+
+*Caso 2a: G\* = H′.* Então toda aresta de H − G está dentro de N, e existe ao menos uma, porque G ≠ H. Tome
+qualquer uma, uv ⊆ N, e um w que seja vizinho comum de u e v em H.
+- Se w = x ou w ∈ N, tudo bem.
+- Se não, w ∉ N ∪ {x}. As arestas wu e wv não estão dentro de N, então estão em G* e, portanto, em G. Então
+  u–w–v–x é um ciclo de G com 4 vértices e sem atalho: uv ∉ G, e wx ∉ G porque w ∉ N = N_G(x). Absurdo.
+- Logo N_H(u) ∩ N_H(v) ⊆ (N ∪ {x}) − {u, v}, que é clique. Pronto.
+
+*Caso 2b: G\* ⊊ H′.* Os dois são cordais, com n − 1 vértices. Pela indução, existe uv em H′ − G* com
+N_{H′}(u) ∩ N_{H′}(v) clique.
+- uv ∉ G* ⊇ G − x, então uv ∈ H − G.
+- uv não está dentro de N, porque todo par de N está em G*. Então x não é vizinho dos dois, e
+  N_H(u) ∩ N_H(v) = N_{H′}(u) ∩ N_{H′}(v), que é clique. Pronto. ∎
+
+**Conferência** (`scratchpad/item19exato.js`): todos os pares G ⊊ H de cordais rotulados com n = 2 a 6 têm a
+aresta do Teorema. São `1`, `19`, `611`, `40616` e `5673945` pares, e todos passam. Também foram conferidos
+`142403` pares aleatórios com n = 3 a 9 (`scratchpad/item19.js`).
+
+**Estado.** O §2 fica provado nos dois sentidos: **a ordem de Pascal existe se e só se G é cordal**.
+- O "só se" está no §5l.
+- O "se" está aqui, sem depender de fonte não lida.
+
+**Precedência:** o Teorema é, até onde se lembra, um resultado de Rose, Tarjan e Lueker sobre retirar uma
+aresta de cada vez entre cordais (1976) [relato: de memória, NÃO LIDO; atribuição não conferida]. A prova acima foi escrita aqui e
+não foi comparada com a deles. Não se reivindica novidade.
+
+**Não conferido:** sem parecer de `revisor-critico`.
+
 ## 6. Próximos passos sugeridos
 
 1. ~~Provar o "só se" do §2 para ciclos induzidos de comprimento ≥ 5.~~ Já estava feito no §5l (2026-11-09): o Lema
@@ -1904,5 +1964,6 @@ sem a ordem misturada do §5c); o ajuste em log-log tem poucos pontos por faixa 
     porque supõem os padrões antigos. Conferido por `scratchpad/item18.sh`: sem chaves, os custos de `SEM=1` são
     iguais aos do C27 no §5z4 (55 linhas); `PERFIL=antigo` com as chaves do C22 dá os do C22 (55 linhas); `conferir`
     dá 405537 execuções iguais à força bruta nos dois perfis.
-19. Fechar o "se" do §2: provar que, entre dois cordais G ⊊ H, alguma aresta de H − G sai sem deixar H − e não
-    cordal, ou ler a fonte e citar com profundidade de leitura (§5l). Hoje o "se" é condicional.
+19. ~~Fechar o "se" do §2: provar que, entre dois cordais G ⊊ H, alguma aresta de H − G sai sem deixar H − e não
+    cordal, ou ler a fonte e citar com profundidade de leitura (§5l).~~ Feito no §5z6: provado por indução, tirando
+    um vértice simplicial de H; conferido em todos os pares com n ≤ 6.

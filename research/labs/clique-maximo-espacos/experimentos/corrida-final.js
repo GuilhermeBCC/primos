@@ -10,6 +10,7 @@
 // k+1 vivos que formam clique dão ω = k+1 (§35); senão a busca comum roda só nos vivos). Sem CEDO. O primeiro que
 // prova vence e encerra o outro; LIMITE ms por grafo. Grafos: as famílias das §29, §33, §34.
 // Base copiada de escada-alvo.js.
+// Acréscimo (2026-11-13, §61): TENTA=passou busca K_m só entre os vértices que já passaram no teste da rodada 1 (todo K_m passa).
 // Acréscimo (2026-11-13, §60): TENTA=1 tenta temCliqueLim (TENTA_LIM nós) durante o descascar da descida e para ao achar K_m.
 // Acréscimo (2026-11-13, §59): a descida imprime, por passo, ms do descascar, vivos e custo da busca nos vivos.
 // Acréscimo (2026-11-12, §58): LARGURA=Q faz o teto do topo com escadaLargura (Q ordens, r subindo junto).
@@ -247,11 +248,12 @@ function tPartido3(A, W, alvo = -Infinity) { if (!W.length) return 0; if (!COM) 
 function descascar(A, m, nivel) { const n = A.length, vivo = new Set([...Array(n).keys()]), E = new Set(), k = (a, b) => a < b ? a * n + b : b * n + a;
   for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) if (A[i][j]) E.add(k(i, j));
   const viz = v => [...vivo].filter(u => u !== v && E.has(k(u, v)));
-  let mudou = true, rodada = 0, testados = 0, mortos = 0, minFolga = Infinity, quedas = 0, nQ = 0, contT = 0; const ord0 = ordensAgora;
+  let mudou = true, rodada = 0, testados = 0, mortos = 0, minFolga = Infinity, quedas = 0, nQ = 0, contT = 0; const ord0 = ordensAgora, passou = new Set();
   while (mudou) { mudou = false; rodada++;
-    if (TENTA && rodada === 1) { tentativas++; if (temCliqueLim(A, [...vivo], m, TENTA_LIM)) { ordensAgora = ord0; return { vivos: vivo.size, vivo: [...vivo], achou: true }; } }
-    for (const v of [...vivo]) { if (TENTA && ++contT % TENTA_CADA === 0) { tentativas++; if (temCliqueLim(A, [...vivo], m, TENTA_LIM)) { ordensAgora = ord0; return { vivos: vivo.size, vivo: [...vivo], achou: true }; } }
+    if (TENTA && !TENTA_PASSOU && rodada === 1) { tentativas++; if (temCliqueLim(A, [...vivo], m, TENTA_LIM)) { ordensAgora = ord0; return { vivos: vivo.size, vivo: [...vivo], achou: true }; } }
+    for (const v of [...vivo]) { if (TENTA && !TENTA_PASSOU && ++contT % TENTA_CADA === 0) { tentativas++; if (temCliqueLim(A, [...vivo], m, TENTA_LIM)) { ordensAgora = ord0; return { vivos: vivo.size, vivo: [...vivo], achou: true }; } }
       const N = viz(v), tt = N.length < m - 1 ? -1 : tetoOrd(A, N, m - 2); if (rodada === 1 && ADAPTA && ordensAgora > 1 && N.length >= m - 1) { quedas += ultimoT1 - tt; nQ++; if (nQ === ADAPTA && quedas / nQ < 1) ordensAgora = 1; } if (rodada === 1) minFolga = Math.min(minFolga, tt - (m - 1)); if (N.length < m - 1 || tt < m - 1) { vivo.delete(v); for (const u of N) E.delete(k(u, v)); mudou = true; mortos++; }
+      else if (TENTA && TENTA_PASSOU && rodada === 1) { passou.add(v); if (passou.size >= m && (passou.size - m) % TENTA_CADA === 0) { tentativas++; const P = [...passou].filter(u => vivo.has(u)); if (P.length >= m && temCliqueLim(A, P, m, TENTA_LIM)) { ordensAgora = ord0; return { vivos: vivo.size, vivo: [...vivo], achou: true, passou: P.length }; } } }
       if (rodada === 1 && ++testados === CEDO && mortos === 0 && minFolga >= FOLGA) { ordensAgora = ord0; return { vivos: vivo.size, vivo: [...vivo], desistiu: true }; } }
     if (nivel >= 2 && !mudou) for (const e of [...E]) { const a = Math.floor(e / n), b = e % n; if (!vivo.has(a) || !vivo.has(b)) { E.delete(e); continue; }
       const W = [...vivo].filter(u => u !== a && u !== b && E.has(k(u, a)) && E.has(k(u, b)));
@@ -304,7 +306,7 @@ if (process.env.GULOSO === "busca") cliqueGuloso = cliqueBusca;
 // §60: tenta achar K_m em V0 gastando no máximo lim nós; devolve true se achou (falso não prova nada)
 function temCliqueLim(A, V0, m, lim) { const n0 = nosBB; let achou = false, parou = false; function cores(P) { const cl = []; for (const v of P) { let c = 0; while (cl[c] && cl[c].some(u => A[v][u])) c++; (cl[c] = cl[c] || []).push(v); } const o = []; cl.forEach((x, c) => x.forEach(v => o.push([v, c + 1]))); return o; }
   (function rec(t, P) { if (achou || parou) return; if (++nosBB - n0 > lim) { parou = true; return; } if (t >= m) { achou = true; return; } if (!P.length) return; const o = cores(P); for (let i = o.length - 1; i >= 0 && !achou && !parou; i--) { const [v, c] = o[i]; if (t + c < m) return; rec(t + 1, o.slice(0, i).map(([u]) => u).filter(u => A[v][u])); } })(0, V0); return achou; }
-let TENTA = null; const TENTA_ON = !!process.env.TENTA; const TENTA_CADA = +(process.env.TENTA_CADA || 20), TENTA_LIM = +(process.env.TENTA_LIM || 20000); let tentativas = 0;
+let TENTA = null; const TENTA_ON = !!process.env.TENTA, TENTA_PASSOU = process.env.TENTA === "passou"; const TENTA_CADA = +(process.env.TENTA_CADA || 20), TENTA_LIM = +(process.env.TENTA_LIM || 20000); let tentativas = 0;
 function temClique(A, V0, m) { let achou = false; function cores(P) { const cl = []; for (const v of P) { let c = 0; while (cl[c] && cl[c].some(u => A[v][u])) c++; (cl[c] = cl[c] || []).push(v); } const o = []; cl.forEach((x, c) => x.forEach(v => o.push([v, c + 1]))); return o; }
   (function rec(t, P) { nosBB++; if (achou) return; if (t >= m) { achou = true; return; } if (!P.length) return; const o = cores(P); for (let i = o.length - 1; i >= 0 && !achou; i--) { const [v, c] = o[i]; if (t + c < m) return; rec(t + 1, o.slice(0, i).map(([u]) => u).filter(u => A[v][u])); } })(0, V0); return achou; }
 const { Worker, isMainThread, parentPort, workerData } = require("worker_threads");
@@ -334,7 +336,7 @@ if (!isMainThread) { const { modo, A } = workerData, t0 = performance.now(), V =
       const pp = []; // §59: por passo, m, ms do descascar, vivos, nós e ms de temClique
       for (let mm = tg; mm > k; mm--) { passos++; const t1 = performance.now(); TENTA = process.env.TENTA ? { m: mm } : null; tentativas = 0; const d = descascar(A, mm, 1), t2 = performance.now(); TENTA = null; let achou = !!d.achou, nb = 0, tb = 0;
         if (!achou && d.vivos >= mm) { nosBB = 0; const t3 = performance.now(); achou = temClique(A, d.vivo, mm); nb = nosBB; tb = performance.now() - t3; }
-        pp.push(`m${mm}: descascar ${(t2 - t1).toFixed(0)} ms, ${d.vivos} vivos${TENTA_ON ? `, ${tentativas} tentativas${d.achou ? " (achou)" : ""}` : ""}${d.vivos >= mm ? `, busca ${nb} nos ${tb.toFixed(0)} ms` : ""}`); if (achou) { w = mm; break; } }
+        pp.push(`m${mm}: descascar ${(t2 - t1).toFixed(0)} ms, ${d.vivos} vivos${TENTA_ON ? `, ${tentativas} tentativas${d.achou ? ` (achou${d.passou ? ` entre ${d.passou} que passaram` : ""})` : ""}` : ""}${d.vivos >= mm ? `, busca ${nb} nos ${tb.toFixed(0)} ms` : ""}`); if (achou) { w = mm; break; } }
       info += `, desce ${passos} passos [${pp.join("; ")}]`; }
     else { const d = descascar(A, k + 1, 1); info += `, nivel 1, ${d.vivos} vivos`;
       if (d.vivos === 0) w = k;

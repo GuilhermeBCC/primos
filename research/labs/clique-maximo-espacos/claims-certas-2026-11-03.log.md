@@ -77,3 +77,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | 59 | 2026-11-13 | arquiteto | ordem do dono em chat, 2026-11-13 | extensao | §59: perfil por passo da descida nos camuflados; o passo m = ω é 50-87% do tempo e a busca nos vivos é quase de graça | 81236ceab687 |
 | 60 | 2026-11-13 | arquiteto | conferência própria no mesmo chat, 2026-11-13 | correcao | M149: 'várias rodadas' não foi medido; marcado como hipótese | 617b17c7dc64 |
 | 61 | 2026-11-13 | arquiteto | ordem do dono em chat, 2026-11-13 | extensao | §60: mede a tentativa de achar K_m durante o descascar da descida (TENTA=1) nos camuflados; ganho pequeno, opção fica desligada | 37c985fb9083 |
+| 62 | 2026-11-14 | arquiteto | ordem do dono em chat, 2026-11-13 | extensao | §61: mede TENTA=passou contra TENTA=1 e sem tentativa, 3 corridas cada; nenhuma ganha da variação; nota datada na §60 corrige os 1,21x e 1,14x de uma corrida só | 2932111472f8 |

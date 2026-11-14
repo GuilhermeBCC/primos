@@ -2184,12 +2184,41 @@ e na 14ª tentativa. As 15 e 13 anteriores bateram no limite de 20000 nós sem a
 configuração sem a tentativa levou 306571 ms, contra 188905 ms na §59. [juizo] Com ganho dessa ordem e uma corrida por
 lado, não dá para separar o efeito da variação; a opção fica desligada por padrão e não foi rodada nos 38 grafos.
 
+> **Nota (2026-11-14, §61):** com 3 corridas por lado, as medianas dão 1,02× e 0,89× (em P:8:40:0.7:12, a tentativa
+> deixa mais lento). Os 1,21× e 1,14× acima eram variação, como a M152 temia.
+
+## 61. Buscar só entre os vértices que já passaram (acréscimo de 2026-11-14)
+
+Pedido do Guilherme: na tentativa da §60, buscar K_m só entre os vértices que já passaram no teste da rodada 1, e não
+entre todos os vivos. Todo vértice de um K_m passa (a prova da §45), então esse conjunto acaba contendo o clique.
+Script: `experimentos/corrida-final.js`, env `TENTA=passou`: uma tentativa quando os aprovados chegam a m e depois a
+cada 20 aprovados, com o mesmo limite de 20000 nós. Comando: o da §60, com `TENTA` vazio, `1` ou `passou`, as três em
+rodízio, 3 vezes, na mesma sessão (2026-11-13 para 2026-11-14). [relato: saída `FINAL |`, chat de 2026-11-14;
+medianas e razões por `node -e` no mesmo chat.]
+
+| grafo | sem, ms (3 corridas) | TENTA=1 | TENTA=passou | mediana sem / 1 / passou | razão sem÷1, sem÷passou |
+|---|---|---|---|---|---|
+| P:6:40:0.7:11 | 272026, 324931, 264995 | 266028, 235691, 265968 | 287003, 260029, 292614 | 272026 / 265968 / 287003 | 1,02×, 0,95× |
+| P:8:40:0.7:12 | 216466, 232381, 198856 | 229412, 249227, 242459 | 200541, 197332, 196161 | 216466 / 242459 / 197332 | 0,89×, 1,10× |
+
+**M153.** `TENTA=passou` não achou K_ω em nenhuma das 6 corridas: 7 tentativas no passo m = ω, todas no limite, e o
+clique veio da busca nos vivos depois do descascar, como sem a opção (157 e 104 vivos; 1017 e 102 nós). Nos passos
+sem clique ela fez 0 tentativas, porque os aprovados não chegaram a m.
+
+**M154.** Nenhuma das duas versões dá ganho que passe da variação entre corridas: a mesma configuração sem tentativa
+vai de 264995 a 324931 ms no mesmo grafo. [juizo] Achar o clique cedo não barateia o passo m = ω nesses grafos; o
+custo é o descascar inteiro, e as duas opções ficam desligadas.
+
+[hipotese] As tentativas entre aprovados falham porque o limite de 20000 nós não basta num conjunto de 69 a 189
+vértices densos, enquanto nos 157 vivos finais bastam 1017 nós: o que torna a busca barata é o descascar ter tirado
+os vértices de fora, não o conjunto ser pequeno.
+
 ## Próximo passo
 
 - Nos sorteados densos, o custo está no descascar de nível 2 (milhares de escadas). Medir se um teto mais barato
   por aresta (degrau só até r pequeno) basta ali, já que a busca comum gasta só 6486 a 49219 nós.
-- A tentativa da §60 só acha K_ω tarde (M151). [hipotese] Buscar só entre vértices que já passaram no teste, que
-  devem conter o clique mais cedo, e repetir cada lado 3 vezes na mesma sessão.
+- Achar o clique cedo não barateia o passo m = ω (M154): o custo é o descascar inteiro. Medir qual parte dele pesa
+  (rodadas, vértices de folga 0, ordens) no passo m = ω de P:6:40:0.7:11.
 - Escada em largura também dentro do descascar (cada vizinhança), e medir contra a de 1 ordem por vizinhança.
 - Tentar enganar o `ADAPTA` (M137): rótulos que põem na frente vértices em que as ordens extras não baixam o teto.
 - Medir a variação do tempo da escada entre sessões (M136): rodar P:8:40:0.7:12 várias vezes, em horários diferentes.

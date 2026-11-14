@@ -145,6 +145,13 @@ const TETO = Number(process.env.TETO || 0);
 //  precedência sobre PRECO_PULA e PULA; o TETO vale para ele também.
 const TAU_PEQ = Number(process.env.TAU_PEQ || 0);
 const CORTA_FIM = process.env.CORTA_FIM === '1', PRECO_PULA = Number(process.env.PRECO_PULA || 0);
+// Item 22 do §6 (pior caso, 2026-11-14): o C27 paga dois termos de ordem |P|² num nó que o MCQ fecha quase de graça —
+//  o orçamento da 1ª rodada da corrida, max(256, |P|²), e o teto do teste de largura, TETO·|P|². As duas chaves ligam
+//  esses gastos à PINTURA do nó, que o MCQ puro também paga:
+//   B1_PINTA=c    → 1ª rodada da corrida com orçamento max(B1_PISO, c·pintura); B1_PISO (padrão 0).
+//   TETO_PINTA=c  → cada teste de largura gasta no máximo c·pintura (tem precedência sobre TETO).
+//  Padrão: desligadas (o C27 não muda).
+const B1_PINTA = Number(process.env.B1_PINTA || 0), B1_PISO = Number(process.env.B1_PISO || 0), TETO_PINTA = Number(process.env.TETO_PINTA || 0);
 const corre_tmax = tau => typeof tau === "string" && tau[0] === "c" ? Number(tau.slice(1)) : 0;
 const ORC_M = new Error('ORC_M');
 function misto(g, tau) { const A = compl(g); let best = 0, limM = Infinity, banco = BANCO0 * (g.length * g.length + (ADIADO || RHO >= 0 ? 0 : (corre_tmax(tau) ** 2) * g.length));
@@ -163,7 +170,7 @@ function misto(g, tau) { const A = compl(g); let best = 0, limM = Infinity, banc
     if (!P) { if (tam > best) best = tam; return; }
     const [ordem, cor] = gulosaCores(P, g);
     for (let i = ordem.length - 1; i >= 0; i--) { if (tam + cor[i] <= best) return; const v = ordem[i]; MX.custo += pc(P); yield* puroG(tam + 1, P & g[v]); P &= ~BIT[v]; MX.custo++; } }
-  const corrida = (tam, P) => { MX.trocas++; const m = pc(P); let b = process.env.ORC0 ? Number(process.env.ORC0) : Math.max(256, m * m); // ORC0: orçamento inicial forçado (conferência do caminho que estoura)
+  const corrida = (tam, P, pinta) => { MX.trocas++; const m = pc(P); let b = process.env.ORC0 ? Number(process.env.ORC0) : B1_PINTA && pinta !== undefined ? Math.max(B1_PISO, Math.ceil(B1_PINTA * pinta)) : Math.max(256, m * m); // ORC0: orçamento inicial forçado (conferência do caminho que estoura)
     let semA = false; // RangeError (tabela > limite do Map) é determinístico: o andador sai da corrida e o MCQ corre sozinho
     const tentaA = () => { if (semA) return false; const st = W.getST(); W.setLimCusto(st.custo + Math.max(1, Math.floor(b * FRAC_A)));
       try { const r = andar(induz(A, P), { dom: 1, cota: 0, comp: 0, ord: ORD_A }); W.setLimCusto(Infinity); if (tam + r > best) best = tam + r; MX.venceA++; return true; }
@@ -181,11 +188,11 @@ function misto(g, tau) { const A = compl(g); let best = 0, limM = Infinity, banc
     let cores = null;
     if (corre) { if (m >= Math.max(2, PMIN)) {
       if (KAPPA > 0) { const c1 = MX.custo; cores = gulosaCores(P, g); // pinta antes; o teste de largura gasta do banco
-        banco += KAPPA * (MX.custo - c1);
+        const pintaC = MX.custo - c1; banco += KAPPA * pintaC; const teto = TETO_PINTA ? Math.min(banco, Math.ceil(TETO_PINTA * pintaC)) : TETO ? Math.min(banco, TETO * m * m) : -1;
         if (!ADIADO) { let passa = true;
           if (MMD) { const v12 = process.env.MMD_LIM === "tau"; /* MMD_LIM=tau: versão C12 do §5v (limite τ em todo nó, raiz recalculada) */ const lim = RHO >= 0 && !v12 ? RHO * tmax : tmax; if (tam === 0 && MX.mmdRaiz !== undefined && !v12) passa = MX.mmdRaiz <= lim; // raiz: MMD+ já calculada no início, sem cobrar de novo
             else if (banco >= m * m) { const c3 = MX.custo; passa = mmdMais(A, P) <= lim; banco -= MX.custo - c3; } else passa = false; if (!passa) MX.filtroMMD = (MX.filtroMMD || 0) + 1; }
-          if (passa) { const c2 = MX.custo; const ok = TAU_PEQ && m <= tmax + 1 ? largAte(A, P, TAU_PEQ, TETO ? Math.min(banco, TETO * m * m) : banco) : PRECO_PULA && m <= tmax + 1 ? (banco >= PRECO_PULA * m * m ? (banco -= PRECO_PULA * m * m, true) : false) : PULA && m <= tmax + 1 ? true : largAte(A, P, tmax, TETO ? Math.min(banco, TETO * m * m) : RAIZ_TETO && tam === 0 ? Math.min(banco, RAIZ_TETO * m * m) : banco); banco -= MX.custo - c2; if (ok) { corrida(tam, P); return; } } }
+          if (passa) { const c2 = MX.custo; const ok = TAU_PEQ && m <= tmax + 1 ? largAte(A, P, TAU_PEQ, teto >= 0 ? teto : banco) : PRECO_PULA && m <= tmax + 1 ? (banco >= PRECO_PULA * m * m ? (banco -= PRECO_PULA * m * m, true) : false) : PULA && m <= tmax + 1 ? true : largAte(A, P, tmax, teto >= 0 ? teto : RAIZ_TETO && tam === 0 ? Math.min(banco, RAIZ_TETO * m * m) : banco); banco -= MX.custo - c2; if (ok) { corrida(tam, P, pintaC); return; } } }
         else { // item 9 (§5v): só começa o que o banco já paga inteiro; MMD+ (cota inferior) filtra antes do teste caro
           let passa = true;
           if (MMD) { if (banco >= m * m) { const c3 = MX.custo; passa = mmdMais(A, P) <= tmax; banco -= MX.custo - c3; if (!passa) MX.filtroMMD = (MX.filtroMMD || 0) + 1; } else passa = false; }
@@ -251,6 +258,11 @@ if (modo === 'conferir') {
       'JA: juncao t Q3 (ausentes=Q3, larg 3) + G(40,.5)': { tam: [4, 6, 8, 10, 14], g: t => uniao(juncaoF(t, Q3, 8), aleat(40, .5, 4000000 + t + 100 * SEM)) },
       'JB: juncao t Petersen (ausentes=Pet, larg 4) + G(40,.5)': { tam: [3, 4, 5, 6, 8], g: t => uniao(juncaoF(t, PET, 10), aleat(40, .5, 4000000 + t + 100 * SEM)) },
       'JC: juncao t C7 (ausentes=compl C7, larg 4) + G(40,.5)': { tam: [4, 6, 8, 10, 14], g: t => uniao(juncaoF(t, CC7, 7), aleat(40, .5, 4000000 + t + 100 * SEM)) },
+      // MV(q,k) (item 22 do §6, do relatório de pior caso de 2026-11-13): multipartido completo com k partes de q vértices, mais
+      //  um vértice espia ligado só ao primeiro vértice das partes 0..k-2. ω = k. O MCQ o fecha quase de graça.
+      'MV: multipartido k partes de q, mais um espia (param q,k)': { tam: ['10,10', '15,15', '20,20', '26,19'], g: s => { const [q, k] = s.split(',').map(Number), v = q * k, E = [];
+        for (let x = 0; x < v; x++) for (let y = x + 1; y < v; y++) if (Math.floor(x / q) !== Math.floor(y / q)) E.push([x, y]);
+        for (let c = 0; c < k - 1; c++) E.push([c * q, v]); return mk(v + 1, E); } },
       'complemento de C_n': { tam: [40, 120, 200], g: n => compl(mk(n, ciclo(range(0, n)))) },
       'G(n, 0.5)': { tam: [60, 100, 140], g: n => aleat(n, .5, n * 100003 + 500 * 101 + 1) },
       'G(n, 0.9)': { tam: [60, 100, 140], g: n => aleat(n, .9, n * 100003 + 900 * 101 + 1) },

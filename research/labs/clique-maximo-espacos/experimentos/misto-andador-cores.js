@@ -150,7 +150,8 @@ const CORTA_FIM = process.env.CORTA_FIM === '1', PRECO_PULA = Number(process.env
 //  esses gastos à PINTURA do nó, que o MCQ puro também paga:
 //   B1_PINTA=c    → 1ª rodada da corrida com orçamento max(B1_PISO, c·pintura); B1_PISO (padrão 0).
 //   TETO_PINTA=c  → cada teste de largura gasta no máximo c·pintura (tem precedência sobre TETO).
-//  Padrão: desligadas (o C27 não muda).
+//  Padrão: desligadas (o C27 não muda). B1_PINTA só age no caminho KAPPA > 0 sem ADIADO, que é o do C27; nos outros
+//  dois (ADIADO=1, ou KAPPA=0) a corrida é chamada sem a pintura e usa o orçamento antigo.
 const B1_PINTA = Number(process.env.B1_PINTA || 0), B1_PISO = Number(process.env.B1_PISO || 0), TETO_PINTA = Number(process.env.TETO_PINTA || 0);
 const corre_tmax = tau => typeof tau === "string" && tau[0] === "c" ? Number(tau.slice(1)) : 0;
 const ORC_M = new Error('ORC_M');

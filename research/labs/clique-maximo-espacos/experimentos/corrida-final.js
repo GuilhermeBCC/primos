@@ -167,7 +167,6 @@ function descascar(A, m, nivel) { const n = A.length, vivo = new Set([...Array(n
   let mudou = true, rodadas = 0;
   while (mudou) { mudou = false; rodadas++;
     for (const v of [...vivo]) { const N = viz(v); if (N.length < m - 1 || teto(A, N) < m - 1) { vivo.delete(v); for (const u of N) E.delete(k(u, v)); mudou = true; } }
-    if (PD) PD.rodadas.push(`r${rodada}: ${tsR} testes, ${mortos - mR} mortos, ${(performance.now() - tR).toFixed(0)} ms`);
     if (nivel >= 2 && !mudou) for (const e of [...E]) { const a = Math.floor(e / n), b = e % n; if (!vivo.has(a) || !vivo.has(b)) { E.delete(e); continue; }
       const W = [...vivo].filter(u => u !== a && u !== b && E.has(k(u, a)) && E.has(k(u, b)));
       if (W.length < m - 2 || teto(A, W) < m - 2) { E.delete(e); mudou = true; } } }
@@ -258,6 +257,7 @@ function descascar(A, m, nivel) { const n = A.length, vivo = new Set([...Array(n
       if (PD) { PD.viz += tv1 - tv0; const dt = performance.now() - tv1; PD.teto += dt; if (oA > 1) { PD.tetoMulti += dt; PD.nMulti++; } if (rodada === 1) { const f = N.length < m - 1 ? "curta" : String(Math.max(-3, Math.min(5, tt - (m - 1)))); PD.folga[f] = (PD.folga[f] || 0) + 1; PD.msFolga[f] = (PD.msFolga[f] || 0) + dt; } } if (rodada === 1 && ADAPTA && ordensAgora > 1 && N.length >= m - 1) { quedas += ultimoT1 - tt; nQ++; if (nQ === ADAPTA && quedas / nQ < 1) ordensAgora = 1; } if (rodada === 1) minFolga = Math.min(minFolga, tt - (m - 1)); if (N.length < m - 1 || tt < m - 1) { vivo.delete(v); for (const u of N) E.delete(k(u, v)); mudou = true; mortos++; }
       else if (TENTA && TENTA_PASSOU && rodada === 1) { passou.add(v); if (passou.size >= m && (passou.size - m) % TENTA_CADA === 0) { tentativas++; const P = [...passou].filter(u => vivo.has(u)); if (P.length >= m && temCliqueLim(A, P, m, TENTA_LIM)) { ordensAgora = ord0; return { vivos: vivo.size, vivo: [...vivo], achou: true, passou: P.length }; } } }
       if (rodada === 1 && ++testados === CEDO && mortos === 0 && minFolga >= FOLGA) { ordensAgora = ord0; return { vivos: vivo.size, vivo: [...vivo], desistiu: true }; } }
+    if (PD) PD.rodadas.push(`r${rodada}: ${tsR} testes, ${mortos - mR} mortos, ${(performance.now() - tR).toFixed(0)} ms`);
     if (nivel >= 2 && !mudou) for (const e of [...E]) { const a = Math.floor(e / n), b = e % n; if (!vivo.has(a) || !vivo.has(b)) { E.delete(e); continue; }
       const W = [...vivo].filter(u => u !== a && u !== b && E.has(k(u, a)) && E.has(k(u, b)));
       if (W.length < m - 2 || tPartido3(A, W, m - 3) < m - 2) { E.delete(e); mudou = true; } } }

@@ -2213,12 +2213,47 @@ custo é o descascar inteiro, e as duas opções ficam desligadas.
 vértices densos, enquanto nos 157 vivos finais bastam 1017 nós: o que torna a busca barata é o descascar ter tirado
 os vértices de fora, não o conjunto ser pequeno.
 
+## 62. Onde o descascar gasta no passo m = ω (acréscimo de 2026-11-14)
+
+Pedido do Guilherme: medir qual parte do descascar pesa no passo m = ω dos camuflados (M154). Script:
+`experimentos/corrida-final.js`, env `PERFIL_D=1`: por passo da descida, ms em achar vizinhos (`viz`) e no teto, ms
+do teto nos testes que usaram as ordens extras, ms e mortes por rodada, e, na rodada 1, vértices e ms por folga
+(teto − (m−1), presa em −3..5; "curta" = menos de m−1 vizinhos). Comando: o da §59 com `PERFIL_D=1`, rodado duas vezes
+na mesma sessão (a primeira com o registro das rodadas quebrado, consertado antes da segunda). [relato: saída `FINAL |`,
+chat de 2026-11-14; parcelas por `node -e` no mesmo chat.] Os ms abaixo são da segunda corrida, menos a folga, que é
+da primeira.
+
+| passo | descascar, ms | teto com ordens extras (20 testes) | rodadas: testes, mortos, ms |
+|---|---|---|---|
+| P:6 m70 | 28658 | 14824 ms (51,8%) | r1 240, 218, 28655; r2 22, 22, 0 |
+| P:6 **m69** | **241398** | 27656 ms (11,5%) | r1 240, 42, 121454; r2 198, 35, 76575; r3 163, 6, 24792; r4 157, 0, 18574 |
+| P:8 m104 | 36620 | 9353 ms (25,6%) | r1 320, 318, 36604; r2 2, 2, 0 |
+| P:8 m103 | 42425 | 18518 ms (43,7%) | r1 320, 312, 42413; r2 8, 8, 1 |
+| P:8 m102 | 67946 | 24037 ms (35,4%) | r1 320, 219, 67930; r2 101, 101, 1 |
+| P:8 **m101** | **150832** | 31938 ms (21,2%) | r1 320, 94, 119547; r2 226, 57, 25965; r3 169, 64, 3300; r4 105, 1, 1015; r5 104, 0, 998 |
+
+Folga na rodada 1 de P:6 m69 (primeira corrida; vértices, ms): −2: 9, 4340 | −1: 33, 11134 | 0: 61, 43211 | 1: 53,
+27116 | 2: 29, 10458 | 3: 25, 5602 | 4: 18, 2366 | 5 ou mais: 12, 1120.
+
+**M155.** Achar vizinhos custa de 7 a 58 ms por passo. Todo o resto é o teto.
+
+**M156.** A amostra do `ADAPTA` (os 20 primeiros testes, com 3 ordens) custa de 11,5% a 51,8% de cada passo, e é
+refeita em todo passo da descida, porque cada descascar volta às 3 ordens no início.
+
+**M157.** No passo m = ω, as rodadas depois da primeira custam 49,7% (m69) e 20,7% (m101). A última rodada não mata
+ninguém e só confirma: 18574 e 998 ms.
+
+**M158.** Na rodada 1 de m69, os vértices de folga 0 e 1 levam 66,8% do tempo da rodada (70327 de 105347 ms; o total
+da rodada nessa corrida é maior porque inclui o `ADAPTA`). Um teste de folga 0 custa em média 708 ms; um de folga 5
+ou mais, 93 ms. O teto é caro justo onde ele quase não fecha.
+
 ## Próximo passo
 
 - Nos sorteados densos, o custo está no descascar de nível 2 (milhares de escadas). Medir se um teto mais barato
   por aresta (degrau só até r pequeno) basta ali, já que a busca comum gasta só 6486 a 49219 nós.
-- Achar o clique cedo não barateia o passo m = ω (M154): o custo é o descascar inteiro. Medir qual parte dele pesa
-  (rodadas, vértices de folga 0, ordens) no passo m = ω de P:6:40:0.7:11.
+- Decidir o `ADAPTA` uma vez só na descida, e não em todo passo (M156): a amostra custa de 11,5% a 51,8% de cada passo.
+- Nas rodadas 2 em diante, testar de novo só os vértices que perderam vizinho desde o último teste (M157). [hipotese]
+  Nas junções quase todo vértice é vizinho de um morto, e o ganho pode ser pequeno; medir antes.
 - Escada em largura também dentro do descascar (cada vizinhança), e medir contra a de 1 ordem por vizinhança.
 - Tentar enganar o `ADAPTA` (M137): rótulos que põem na frente vértices em que as ordens extras não baixam o teto.
 - Medir a variação do tempo da escada entre sessões (M136): rodar P:8:40:0.7:12 várias vezes, em horários diferentes.

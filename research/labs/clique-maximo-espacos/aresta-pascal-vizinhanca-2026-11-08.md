@@ -2005,6 +2005,78 @@ tem uma cota trivial de uma diagonal por face), Luby e outros, Gomes e Selman, e
 
 **Não conferido:** sem parecer de `revisor-critico`. As linhas "não achada" valem só pelas buscas descritas.
 
+## 5z8. Item 22: o pior caso do misto, com os dois gastos da raiz ligados à pintura (2026-11-14)
+
+Pedido do Guilherme ("Sim, item 22"). O relatório de pior caso
+([[research/labs/clique-maximo-espacos/misto-precedencia-e-pior-caso-2026-11-13.md]]) mostrou que o C27 paga dois
+termos de ordem |P|² num nó que o MCQ fecha quase de graça: o teto do teste de largura (`TETO`·|P|²) e o orçamento
+da primeira rodada da corrida (max(256, |P|²)). Na família MV isso dá razão `35,70` contra o MCQ.
+
+**A mudança.** Duas chaves novas em `experimentos/misto-andador-cores.js`, desligadas por padrão:
+- `TETO_PINTA=c`: cada teste de largura gasta no máximo c vezes o custo da **pintura** daquele nó (tem precedência
+  sobre `TETO`);
+- `B1_PINTA=c`: a primeira rodada da corrida começa com orçamento c vezes a pintura (`B1_PISO` dá um piso; padrão 0).
+
+A pintura é um gasto que o MCQ puro também faz no mesmo nó. Então os dois gastos passam a ser proporcionais a algo
+que o MCQ já paga. A família MV entrou no script (`familias MV`).
+
+**Chame de C31 = C27 + `B1_PINTA=4 TETO_PINTA=4`.**
+
+**Medição 1: todas as famílias do script, 61 linhas** (`scratchpad/item22.sh`, `item22b.sh`, comparação por
+`scratchpad/item22cmp.js`; prazo de 10 s; razão = custo do misto ÷ custo do MCQ):
+
+| configuração | pior razão | onde | só o misto termina | estoura onde o C27 termina |
+|---|--:|---|--:|--:|
+| C27 | 35,70 | MV(26,19) | 7 | — |
+| `B1_PINTA=1 TETO_PINTA=1` | 1,98 | complemento de C_200 | 0 | 9 |
+| `B1_PINTA=1 TETO_PINTA=2` | 2,64 | MV(26,19) | 5 | 4 |
+| `B1_PINTA=4 TETO_PINTA=3` | 3,48 | MV(26,19) | 7 | 1 |
+| **C31: `B1_PINTA=4 TETO_PINTA=4`** | **4,33** | MV(26,19) | **7** | **0** |
+| `B1_PINTA=1 TETO_PINTA=8` | 9,40 | MV(10,10) | 7 | 0 |
+
+A família MV, linha a linha:
+
+| grafo | n | custo MCQ | C27 (razão) | C31 (razão) |
+|---|--:|--:|--:|--:|
+| MV(10,10) | 101 | 1633 | 21887 (13,40) | 6457 (3,95) |
+| MV(15,15) | 226 | 4973 | 103752 (20,86) | 19876 (4,00) |
+| MV(20,20) | 401 | 11163 | 318067 (28,49) | 45364 (4,06) |
+| MV(26,19) | 495 | 14317 | 511157 (35,70) | 61958 (4,33) |
+
+**Leitura.**
+
+- **É um botão, não um ganho de graça.** Com o teto em 1 ou 2 vezes a pintura, o pior caso cai para perto de 2,
+  mas o teste da raiz não termina nas junções, e o misto perde as linhas em que só ele terminava. Com 3, perde
+  uma. Com 4, não perde nenhuma.
+- **No C31 a razão da MV quase não cresce com n:** `3,95`, `4,00`, `4,06`, `4,33`. No C27 ela ia de `13,40` a
+  `35,70`.
+- **O C31 contra o C27 nas 61 linhas:** melhor em 29, pior em 18, igual em 8. A maior piora é `1,78` vezes, em
+  Paley P_29, um grafo pequeno (custo 6817 contra 3824).
+- **Dos dois botões, o do teste é o que decide.** Com `TETO_PINTA=4`, trocar `B1_PINTA` de 1 para 4 melhora as
+  junções (com 1, a junção de 14 C5 custa `2,51` vezes o C27) e não muda o pior caso.
+
+**Medição 2: três sementes nas famílias do §5z4** (`scratchpad/item22c.sh`; C27 de `item16-C27-S*.txt`):
+
+| semente | linhas | pior razão C27 | pior razão C31 | C31 melhor / pior / igual | só o misto termina (C27, C31) | maior piora |
+|---|--:|--:|--:|---|---|--:|
+| 0 | 36 | 1,98 | 1,95 | 21 / 8 / 3 | 7, 7 | 1,19 |
+| 1 | 36 | 1,97 | 1,96 | 15 / 12 / 6 | 6, 6 | 1,10 |
+| 2 | 35 | 1,98 | 1,97 | 17 / 10 / 5 | 6, 6 | 1,12 |
+
+Na semente 2, uma linha estoura no C31 e termina no C27. O prazo é de relógio (10 s), então isso pode ser da
+máquina [hipotese].
+
+**Conferências.**
+- `B1_PINTA=4 TETO_PINTA=4 node misto-andador-cores.js conferir`: `405537` execuções, todas iguais à força bruta.
+- Sem as chaves, o script não mudou: os custos da semente 1 são iguais aos do item 16 (`item22c.sh`, "regressao").
+
+**O que não está feito.**
+- **A cota provada do relatório de pior caso vale para o C27, não para o C31.** Para o C31, a expectativa é uma
+  cota sem o termo n² (os dois gastos agora são múltiplos da pintura) [hipotese]. Não foi provada.
+- Não houve busca adversarial contra o C31. A MV foi montada para enganar o C27; o pior caso do C31 pode ser outro.
+- DIMACS não foram medidos nesta rodada.
+- Sem parecer de `revisor-critico`. O padrão do script continua sendo o C27.
+
 ## 6. Próximos passos sugeridos
 
 1. ~~Provar o "só se" do §2 para ciclos induzidos de comprimento ≥ 5.~~ Já estava feito no §5l (2026-11-09): o Lema
@@ -2068,6 +2140,9 @@ tem uma cota trivial de uma diagonal por face), Luby e outros, Gomes e Selman, e
     Proskurowski; e a versão de periódico de Rose, Tarjan e Lueker. Todos pedem acesso por biblioteca.
 21. Comparar o misto com resolvedores publicados (MoMC, CliSAT, e um de conjunto independente no complemento) antes
     de qualquer afirmação sobre ele (anexo A da nota acima).
-22. Pior caso do misto ([[research/labs/clique-maximo-espacos/misto-precedencia-e-pior-caso-2026-11-13.md]]): o C27 paga dois termos de ordem n² na raiz, e por isso perde
+22. ~~Pior caso do misto ([[research/labs/clique-maximo-espacos/misto-precedencia-e-pior-caso-2026-11-13.md]]): o C27 paga dois termos de ordem n² na raiz, e por isso perde
     para o MCQ por um fator que cresce com √n em grafos fáceis para o MCQ. Testar o orçamento da primeira rodada da
-    corrida ligado à pintura do nó, em vez de |P|², e medir de novo o MV e as 89 linhas do §5z4.
+    corrida ligado à pintura do nó, em vez de |P|², e medir de novo o MV e as 89 linhas do §5z4.~~ Feito no §5z8: com `B1_PINTA=4 TETO_PINTA=4` (C31), a pior razão cai de 35,70 para 4,33 sem
+    perder nenhuma linha que o C27 terminava.
+23. C31 (§5z8): provar a cota sem o termo n²; fazer busca adversarial contra o C31; medir DIMACS; e só então decidir se
+    ele vira o padrão do script.

@@ -4,7 +4,7 @@
 // estado_documental: rascunho
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-11-10
-// atualizado_em: 2026-11-11
+// atualizado_em: 2026-11-14
 // Item 6 do §6 de aresta-pascal-vizinhanca-2026-11-08.md (pedido do Guilherme, 2026-11-10): o misto do §5r.
 //  M(τ): o ramifica-e-corta com cores gulosas (regra MCQ de andador-clique-maximo.js / pior-caso-passos.js), mas em
 //   cada nó, com candidatos P (|P| ≥ τ+2), mede a largura gulosa das ausentes A[P] (eliminação por menor grau no

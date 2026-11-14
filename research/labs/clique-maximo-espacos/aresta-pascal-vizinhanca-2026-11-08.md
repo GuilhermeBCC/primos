@@ -1778,6 +1778,9 @@ revisor achou o defeito [relato: revisor, `rev16b.js`], e os números abaixo vê
 - Para regenerar, da pasta `experimentos`: `env COTA_DENTRO=0 TAUS=c40 ORD_A=mg CONTA_MF=1 KAPPA=1 BANCO0=1 RAMO=1
   RETOMA=1 RAIZ_TETO=1 TETO=1 TEMPO_MS=10000 SEM=<0|1|2> [TAU_PEQ=4] node misto-andador-cores.js familias [relato: parâmetros do item16.sh]
   "JK5,JK6,JK7,JK8,JA,JB,JC,uniao disjunta: juncao t C5"`.
+- **Nota de 2026-11-14: o "abaixo de 2 vezes o MCQ" desta seção não é geral.** Vale só nas famílias medidas aqui. Na
+  família MV (multipartido completo mais um vértice espia), a razão de custo chega a 35.703 em n = 495 e cresce com
+  n. A cota provada é bem mais fraca, e tem um termo de ordem n². Ver [[research/labs/clique-maximo-espacos/misto-precedencia-e-pior-caso-2026-11-13.md]].
 - Nota de 2026-11-11 (item 18 do §6): o C27 virou o padrão do script. Para o C22, o comando acima precisa de
   `TAU_PEQ=0` (omitir `TAU_PEQ` agora dá o C27). Os "padrão desligado" do §5r ao §5z3 valem só com `PERFIL=antigo`.
 
@@ -2065,3 +2068,6 @@ tem uma cota trivial de uma diagonal por face), Luby e outros, Gomes e Selman, e
     Proskurowski; e a versão de periódico de Rose, Tarjan e Lueker. Todos pedem acesso por biblioteca.
 21. Comparar o misto com resolvedores publicados (MoMC, CliSAT, e um de conjunto independente no complemento) antes
     de qualquer afirmação sobre ele (anexo A da nota acima).
+22. Pior caso do misto ([[research/labs/clique-maximo-espacos/misto-precedencia-e-pior-caso-2026-11-13.md]]): o C27 paga dois termos de ordem n² na raiz, e por isso perde
+    para o MCQ por um fator que cresce com √n em grafos fáceis para o MCQ. Testar o orçamento da primeira rodada da
+    corrida ligado à pintura do nó, em vez de |P|², e medir de novo o MV e as 89 linhas do §5z4.

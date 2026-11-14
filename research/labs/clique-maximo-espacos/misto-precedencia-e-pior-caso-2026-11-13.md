@@ -376,3 +376,371 @@ sem o dobrar do orçamento.
 8. Item 20 da §6: reescrever o que sobra: KST (1999 ou 1994), Kneis (2009 ou WG 2005), Arnborg–Proskurowski (1989), e a versão do periódico de Rose–Tarjan–Lueker
    (a dos três acima são só paywall).
 
+## Anexo C. Relatório do pior caso (subagente, na íntegra)
+
+
+Pedido do arquiteto, 2026-11-13. Objeto: `research/labs/clique-maximo-espacos/experimentos/misto-andador-cores.js`
+(padrão = C27) e `andador-clique-maximo.js`. Nenhum arquivo do repositório foi editado. Ideia e algoritmo:
+Guilherme Farias Lima. Aqui só se organiza, testa e critica.
+
+Pasta de trabalho (todos os scripts citados estão nela):
+`C:\Users\guilh\AppData\Local\Temp\claude\0a824a9529cd4241\4554c4d9-2fe6-495d-b5a2-ea1f64827407\scratchpad\coord\`.
+Os comandos abaixo rodam dessa pasta. As cópias instrumentadas do misto se regeneram com `sh gera-copias.sh`.
+O `sha256` do script do repositório que foi copiado é `253ccac0…9e2ed3` (`sha256sum`, nesta sessão).
+
+Nenhum número abaixo usa tempo de relógio. O único prazo é o padrão `TEMPO_MS=20000` do script, e só serve para
+cortar execuções do MCQ. Nas linhas em que ele cortou, isso está dito.
+
+---
+
+### 1. O que está provado
+
+#### Enunciado
+
+Hipóteses sobre o código: C27 exato (`COTA_DENTRO=0 TAUS=c40 ORD_A=mg CONTA_MF=1 KAPPA=1 BANCO0=1 RAMO=1 RETOMA=1
+RAIZ_TETO=1 TETO=1 TAU_PEQ=4`, `ORDEM=AM`, `FRAC_A=1`, sem `ORC0`), sem prazo de relógio, n ≤ 512. Supõe-se também
+que o andador devolve α(A[P]) exato. Isso é a correção do andador, que tem a prova da DOM no cabeçalho de
+`andador-clique-maximo.js` e o `conferir` do repositório. Não foi refeita aqui.
+
+**Teorema.** Com essas hipóteses, para todo grafo G de n vértices:
+
+  custo(misto) ≤ 501 · custo(MCQ) + n² + 1600·n.
+
+A constante 501 é grosseira. A forma útil é a decomposta, que mostra de onde vem cada termo:
+
+  custo(misto) ≤ 5·custo(MCQ) + B0 + Σ_{testes} od(x) + Σ_{corridas u} [ b1(u) + R_u·ovA(u) ]
+
+- B0 = n² + 1600·n é o saldo inicial do banco.
+- od(x) ≤ m + τ² é o passo que um teste dá além do orçamento.
+- b1(u) = max(256, m_u²) é o orçamento da 1ª rodada.
+- R_u é o número de rodadas.
+- ovA ≤ 4m(τ+1) + τ² + 1 é o passo que o andador dá além do orçamento.
+
+Com `ORDEM=MA`, o termo b1(u) some da corrida, e a mesma conta dá custo(misto) ≤ 22·custo(MCQ) + n² + 1600·n
+(Lema 3', abaixo).
+
+#### Notação
+
+T é a árvore do MCQ puro (`W.rodaM(g,false)`). Para um nó x, c(x) é o custo gasto no quadro de x (pintura mais o laço
+de ramificação), e custo(MCQ) = Σ_x c(x). pinta(x) é o custo de `gulosaCores(P_x)`, e pinta(x) ≤ c(x). C_M(u) é o
+custo da subárvore do MCQ em u. O é o conjunto dos nós externos visitados pelo misto, e Cr ⊆ O são os nós em que houve
+corrida.
+
+#### Lema 1 (mesma árvore e mesmo recorde)
+
+O é um subconjunto de T fechado para prefixos. A ordem de visita é a mesma, e o recorde `best` em cada ponto é o
+mesmo do MCQ.
+
+*Prova.* Indução na ordem de execução. Num nó x ∉ Cr, o misto pinta P com a mesma `gulosaCores` e o mesmo g, e
+percorre os filhos com a mesma regra de corte `tam + cor[i] ≤ best`. O teste de largura e o `RAMO` mexem só em
+`banco`, nunca em `best` nem em P.
+
+Num nó u ∈ Cr, a corrida termina com best = max(best_entrada, tam + ω(G[P_u])), por um dos dois caminhos:
+
+- o andador vence e faz `best = max(best, tam + α(A[P]))`, com α(A[P]) = ω(G[P]);
+- `puroG` termina. Ele é o MCQ com a mesma regra e o mesmo `best` compartilhado, porque um ensaio do andador que
+  estoura não escreve `best`.
+
+A subárvore do MCQ em u termina com o mesmo valor (correção do ramifica-e-corta com cota de cores). ∎
+
+O lema derruba dois mecanismos sugeridos no pedido:
+
+- O MCQ da corrida herda o recorde e a ordem: é a mesma variável `best`, e a mesma pintura.
+- A árvore não muda depois de um fechamento pelo andador, porque o valor de `best` que sai é o mesmo.
+
+*Medido* (`node checa-arvore.js 20000 5000000`): em 20000 grafos (n de 8 a 50, p uniforme em [0,05; 0,95]) valem duas
+coisas:
+
+- custo externo + custo do MCQ das corridas ≤ custo(MCQ) + pinturas repetidas, sem nenhuma violação;
+- nos 2409 grafos em que o andador não venceu nenhuma corrida, vale a **igualdade** exata nos 2409.
+
+#### Lema 2 (banco)
+
+  Σ testes ≤ B0 + Σ_{x∈O, m_x≥2} pinta(x) + Σ_x od(x),  com od(x) ≤ m_x + τ_x²
+
+Aqui τ = 4 quando m ≤ 41 (`TAU_PEQ`) e τ = 40 quando m ≥ 42.
+
+*Prova.* O dinheiro só entra por crédito (κ = 1 vezes a pintura externa, nos nós com m ≥ 2) e só sai por teste. O
+`RAMO` só reparte e devolve, então vale B0 + créditos − Σ testes = banco final. Resta mostrar que o banco final é
+≥ −Σ od.
+
+Cada teste começa com orçamento L = min(saldo, m²):
+
+- se L < 0, `largAte1` aborta antes de qualquer trabalho;
+- se L ≥ 0, ele gasta no máximo L mais um passo. O passo custa m no atalho `CEDO`, ou resta + s² no laço, com
+  s = bd ≤ τ, porque o preenchimento só roda se bd ≤ τ. Então o saldo local fica ≥ −od.
+
+A "massa negativa" (soma das partes negativas dos saldos guardados ao longo do caminho) só cresce num teste, e cresce
+no máximo od. A repartição não cria massa negativa:
+
+- se tot ≥ 0, ⌊tot/(i+1)⌋ ≥ 0 e o resto também é ≥ 0;
+- se tot < 0, as duas partes ficam ≤ 0, porque ⌊tot/(i+1)⌋ ≥ tot.
+
+A fusão não aumenta a massa negativa. ∎
+
+*Medido* (`node confere-banco.js 3000 6200000`, cópia `misto-instr3.js`): a conservação vale em todos os 3000 grafos,
+sem violação do lema e sem banco final abaixo de −Σ od.
+
+#### Lema 3 (corrida com RETOMA, ordem AM)
+
+  gasto(u) ≤ 3·C_M(u) + b1(u) + R_u·ovA(u)
+
+*Prova.*
+
+- `puroG` é um prefixo da execução da subárvore do MCQ em u (Lema 1), então gasta ≤ C_M(u).
+- O andador gasta ≤ Σ_{r≤R}(b_r + ovA) = (2^R − 1)·b1 + R·ovA.
+  - Se R ≥ 2, o MCQ pausou nas rodadas 1..R−1. Logo C_M(u) > Σ_{r<R} b_r = b1(2^{R−1} − 1), e
+    (2^R − 1)·b1 = 2·b1(2^{R−1} − 1) + b1 < 2·C_M(u) + b1.
+  - Se R = 1, o gasto é ≤ b1 + ovA.
+
+ovA é o maior bloco de custo entre duas chamadas de `confere()` dentro de `andar`:
+
+- no `gera`, as chaves custam ≤ 4·|usa|·τ;
+- no `minGrau`, o preenchimento custa s² ≤ τ².
+
+Isso usa que a ordem do andador (`minGrau` em `induz(A,P)`) é a mesma do teste: varredura por índice crescente,
+menor estrito, mesmo preenchimento. Logo toda fronteira tem ≤ τ vértices. ∎
+
+*Medido* (`node confere-corrida.js 3000 6000000`, cópia `misto-instr2.js`, com C_M(u) recalculado à parte com o
+recorde de entrada): 13984 corridas, nenhuma violação, menor folga 289, maior R = 7.
+
+**Lema 3' (variante `ORDEM=MA`).** Se o andador tentou R_A vezes, o MCQ já tinha pausado R_A vezes. Então
+C_M(u) > b1(2^{R_A} − 1) ≥ R_A·b1. O andador gasta < C_M + R_A·ovA. Daí gasto(u) ≤ 2·C_M(u) + R_A·ovA ≤ 6,82·C_M(u),
+**sem o termo b1**.
+
+#### Lema 4 (pintura de um pedaço que passou no teste)
+
+Se o teste de largura de u aprovou com limiar τ, toda classe de cor de G[P_u] tem ≤ τ+1 vértices. Uma classe é um
+clique de A, e o primeiro vértice dela a ser eliminado tem grau ≥ |classe| − 1, que o teste exigiu ser ≤ τ. Como
+Σ_c |U_c| = Σ_v cor(v), e cada classe custa pelo menos o primeiro `pc(Q)` mais 2 por vértice:
+
+  pinta(u) ≥ Σ_v cor(v) + 2m ≥ m²/(2(τ+1)) + m/2 + 2m
+
+O mínimo de Σ_v cor(v), com classes de tamanho ≤ q, vem de encher as primeiras classes (troca de duas classes). Daí:
+
+- m² ≤ 82·pinta(u) com τ = 40;
+- m² ≤ 10·pinta(u) com τ = 4;
+- o piso 256 (m ≤ 16, τ = 4) fica ≤ 47,4·pinta(u).
+
+Então b1(u) ≤ 82·pinta(u) ≤ 82·C_M(u).
+
+#### Montagem
+
+ovA/b1 ≤ 4,82 para todo m (máximo em m = 42: (164·42 + 1601)/42²). Com R ≤ 1 + (R−1) e (R−1)·b1 ≤ C_M(u), sai
+R·ovA ≤ 4,82·b1 + 4,82·C_M. Então gasto(u) ≤ 7,82·C_M(u) + 5,82·b1(u) ≤ 485,1·C_M(u).
+
+od(x) ≤ m + τ² ≤ 13,1·pinta(x), porque pinta ≥ 3m (cada escolha custa ≥ 3) e m ≥ 42 quando τ = 40.
+
+Somando, com O∖Cr e as subárvores de Cr disjuntas dentro de T:
+
+  custo(misto) ≤ 15,1·Σ_{O∖Cr} c(x) + 500,2·Σ_{Cr} C_M(u) + B0 ≤ 501·custo(MCQ) + n² + 1600n.  ∎
+
+Com `ORDEM=MA`, a parcela de Cr cai para 1 + 14,1 + 6,82 = 21,92 (a mesma soma com o Lema 3' no lugar do Lema 3),
+e sai a cota de 22.
+
+---
+
+### 2. O que caiu, e o mecanismo
+
+1. **"O misto fica abaixo de 2× o MCQ" (§5z4) não vale fora daquelas famílias.** O mecanismo é o termo aditivo da
+   corrida: **b1 = max(256, |P|²), gasto pelo andador na 1ª rodada mesmo quando a subárvore do MCQ custa muito
+   menos.** Com `ORDEM=AM` o andador sempre corre primeiro. Se ele custa mais que b1 e o MCQ custa menos, a corrida
+   paga b1 + C_M. A conta "≈ 8·min" do comentário da linha 99 do script vale só sem esse piso. A nota §5t inclui o
+   piso ("mais o piso |P|²"); o comentário não. E o "andador gasta até o dobro do MCQ" do §5y só vale quando
+   C_M(u) ≥ b1.
+2. **Na raiz entram dois n².** O teste da raiz pode gastar até n² (`TETO=1`), e a corrida da raiz paga b1 = n². Num
+   grafo em que o MCQ custa Θ(n^{1,5}), a razão cresce como √n (família MV, §3). Isso fica dentro do termo
+   b·poly = n² + 1600n da cota, mas é passo de verdade no pior caso.
+3. **Pedaços pequenos (m de 6 a 10).** O piso 256 é maior que a subárvore do MCQ (30 a 50 unidades), e o andador
+   nesses pedaços custa 260 a 450. Por corrida, mediu-se até 6,375 vezes C_M(u), com uma previsão de 9,8 para um
+   pedaço de 6 vértices.
+4. **Não é a causa:** nenhum dos três mecanismos sugeridos no pedido vale.
+   - O MCQ de dentro herda recorde e ordem (Lema 1).
+   - A árvore não muda depois de um fechamento pelo andador (Lema 1).
+   - O banco só recebe crédito de pinturas externas, que são exatamente pinturas do MCQ. A pintura repetida na raiz de
+     `puroG` não dá crédito, e o crédito fica limitado a 1 vez a pintura (Lema 2).
+5. **O "≈ 2" das medições é o próprio banco.** Com κ = 1, os testes gastam até a soma das pinturas externas, que é
+   quase todo o custo do MCQ. Com o MCQ bem acima de B0, o teste gasta ≈ 0,8 a 1,0 vez o MCQ (§3, tabela B), e a
+   razão fica perto de 2 mais o que as corridas perdem.
+6. **Resposta errada: nenhuma.** O misto foi conferido em mais de 2,1 milhões de grafos (soma das fontes abaixo), com
+   respostas iguais à força bruta ou ao MCQ em todas:
+   - exaustivo, todos os grafos rotulados com n ≤ 7, contra `omegaBruta`;
+   - 20000 + 3000 + 3000 + 3000 aleatórios;
+   - todas as famílias.
+
+   As linhas em que o MCQ estourou o prazo (`ckt(300,…)`, `G(140; 0,9)`) não foram conferidas.
+
+---
+
+### 3. Busca adversarial
+
+Razão = custo(misto C27) ÷ custo(MCQ) (`W.rodaM(g,false)`), na unidade do script. "liq" = (misto − n² − 1600n) ÷ MCQ,
+isto é, a razão depois de tirar o termo aditivo da cota.
+
+#### A. Exaustiva e subida de encosta em n pequeno (regime em que B0 ≫ MCQ)
+
+| busca | maior razão | onde | comando |
+|---|--:|---|---|
+| todos os rotulados, n = 3/4/5/6 | 2,200 / 3,269 / 3,879 / 4,205 | arestas no comando | `node exaustivo.js 6` |
+| todos os 2.097.152 rotulados, n = 7 | **4,655** | E = 665549, arestas `[[0,1],[0,3],[0,4],[1,2],[1,3],[1,4],[1,5],[1,6],[2,5],[3,6],[4,6]]` | `node exaustivo.js 7` (0 erradas) |
+| subida, n = 8 | **4,794** | semente 41 | `node subida.js 8 0.5 41 5000 bruta` |
+| subida, n = 10 / 12 / 16 / 20 / 24 | 3,678 / 4,099 / 3,963 / 4,394 / 4,522 | sementes 42 / 43 / 7 / 44 / 2 | `node subida.js 24 0.5 2 3000 bruta` (análogos) |
+| subida, n = 32 / 40 | 3,653 / 3,511 | semente 7 | `node subida.js 40 0.5 7 3000 bruta` |
+
+O grafo final da subida é impresso pelo próprio comando (campo `ausentes`). As sementes são deterministas.
+
+#### B. Subida no regime custo(MCQ) ≳ B0 (penalidade suave abaixo do piso `minMCQ`)
+
+| n, p inicial, semente, passos, piso | razão | MCQ | teste de largura | andador |
+|---|--:|--:|--:|--:|
+| 60, 0,9, 31, 800, 300000 | **2,353** | 302224 | 283631 | 87160 |
+| 60, 0,9, 33, 800, 300000 (alvo liq) | 2,229 (liq 2,079) | 665690 | 572070 | 200931 |
+| 30, 0,9, 13, 2000, 5000 | 3,474 | 5059 | 5318 | 5927 |
+| 40, 0,8, 11, 1500, 20000 | 2,423 | 20114 | 18706 | 9036 |
+| 40, 0,65, 21, 2500, 30000 | 2,207 | 30162 | 26117 | 9612 |
+| 50, 0,7, 12, 1000, 50000 | 2,035 | 50045 | 45188 | 7161 |
+| 70, 0,8, 32, 600, 300000 | 2,000 | 300165 | 299809 | 1220 |
+
+Comando: `node subida.js <n> <p> <sem> <passos> bruta|liq <minMCQ>`. Saídas em `sub-*.txt` (as linhas truncadas na
+lista de ausentes).
+
+[medido] Quando o MCQ passa de B0, o teste gasta quase exatamente o crédito das pinturas, e a razão fica entre 2,0 e
+2,35. Neste regime nenhuma subida passou de 2,35.
+
+#### C. Por corrida (gasto da corrida ÷ C_M da mesma subárvore)
+
+- `node por-corrida.js 3000 6000000` mediu 13984 corridas:
+  - m ≤ 41: máximo **6,375** (m = 9, C_M = 48, gasto 306; G(20; 0,648), semente 6001075);
+  - m ≥ 42: máximo 4,237.
+- `node pedaco.js <m> 30000 <m>` procurou pedaços de largura ≤ 4 em que o andador passa de 256. A tabela dá a razão
+  prevista (256 + pintura)/pintura:
+
+| m | razão prevista | andador | pintura |
+|--:|--:|--:|--:|
+| 6 | 9,83 | 264 | 29 |
+| 7 | 9,00 | 257 | 32 |
+| 8 | 7,74 | 319 | 38 |
+| 10 | 6,12 | — | — |
+| 12 | 5,00 | — | — |
+
+  As arestas ausentes dos pedaços saem na saída do comando. [palpite] Não foi montado um grafo em que muitos desses
+  pedaços sejam folhas podadas do MCQ: a árvore teria de ser superpolinomial, e os ancestrais teriam de reprovar no
+  teste.
+
+#### D. Famílias estruturadas
+
+| família (construção em `fam.js` / `fam-mv.js`) | n | razão | mecanismo | comando |
+|---|--:|--:|---|---|
+| MV(q,k): K_{q×k} mais um vértice espia ligado só a um transversal | | | teste da raiz ≈ n², andador da raiz perde b1 = n², MCQ = Θ(n^{1,5}) | `node fam-mv.js q,k` |
+| MV(10,10) | 101 | 13,40 | | |
+| MV(15,15) | 226 | 20,86 | | |
+| MV(20,20) | 401 | 28,49 | | |
+| MV(22,22) | 485 | 31,57 | | |
+| **MV(26,19)** | 495 | **35,70** | máximo da grade q = 14..32, n de 400 a 511 | saída `mv-grade.txt` |
+| multipartido K_{20×12} | 240 | 5,45 | corrida na raiz, andador perde n² | `node fam.js multi 20,12` |
+| multipartido K_{41×k} | 82 a 492 | 3,56 a 4,66 | teste da raiz aborta em n², sem corrida | `node fam.js multi 41,8` |
+| complemento de grade 8×8 / 14×14 | 64 / 196 | 3,41 / 2,88 | corrida da raiz; o MCQ vence com R = 3 ou 4 | `node fam.js cgrade 8,8` |
+| complemento de k-árvore parcial | até 200 | 0,000 a 3,70 | o misto ganha quando n cresce | `node fam.js ckt 60,8,0.7,100` |
+| junção t C5 + s cópias do pedaço de 6 | até 54 | 0,000 a 1,65 | corrida da raiz, o andador vence | `node fam-mix.js 4,2` |
+
+- **A razão cresce com n na família MV:** razão ÷ √n = 1,33 (n = 101), 1,39 (226), 1,42 (401), 1,43 (485), por conta
+  sobre as linhas acima.
+  - [provado, Lema 4] O crescimento para quando a parte chega a q = 41. Isso exige n ≳ 1700, fora do limite n ≤ 512 do
+    script (`BIT`, `LOC`).
+  - Em liq, MV é sempre negativo (−36 a −135). É termo aditivo, não multiplicativo.
+- A subida partindo de MV (`node subida-mv.js 15 15 2 300`) só leva o teste da raiz até n²: de 20,86 para 22,31.
+
+#### E. `ORDEM=MA` (o MCQ corre primeiro), medido
+
+- `ORDEM=MA node fam-mv.js 26,19`: 18,59. A parcela do andador da raiz some, e sobra o teste da raiz.
+- `ORDEM=MA node fam.js multi 20,12`: 3,30.
+- Famílias do script (`ORDEM=MA TEMPO_MS=10000 SEM=0 node <repo>/misto-andador-cores.js familias "..."`; saídas
+  `fam-C27MA.txt` contra `fam-C27.txt`), custo C27 → C27+MA:
+
+| família | C27 | C27+MA | efeito |
+|---|--:|--:|---|
+| Paley P_137 | 1647106 | 1589319 | melhora 3,5% |
+| G(140; 0,5) | 644438 | 644411 | igual |
+| junção 30 C5 | 30570 | 58553 | piora 1,9× |
+| união t = 14 | 126707 | 203106 | piora 1,6× |
+| JA t = 10 | 26964 | 38605 | piora |
+| JB t = 8 | 354795 | 491086 | piora |
+
+  Nos aleatórios densos o efeito é desprezível. Onde piora, continua muito abaixo do MCQ (que estoura ali), menos no
+  JA, em que os dois são baratos.
+
+---
+
+### 4. O que testar a seguir
+
+1. **Ligar b1 à pintura em vez de |P|².** Por exemplo b1 = max(c·pinta(u), …): a pintura já é calculada para o
+   crédito do banco. [hipótese] Isso tira o termo b1 da cota sem trocar a ordem para MA, que perde na junção e na
+   união (§3E), e baixaria a constante provada de 501 para algo da ordem de 15 a 20. Medir no MV, no pedaço de m = 6 e
+   nas 89 linhas do §5z4.
+2. **Medir C27 + `ORDEM=MA` nas 89 linhas do §5z4, com três sementes.** É a única variante já com cota provada pequena
+   (22·MCQ + n² + 1600n). O preço medido aqui é de até 1,9× na junção de C5.
+3. **O teste da raiz (n²) é o último termo aditivo grande** (MV com MA: 18,6). Limitar o teste da raiz por uma fração
+   de B0 ou pela pintura da raiz custa a junção de C5 (§5u, §5y). Registrar como troca, sem decidir aqui.
+4. **Constante do od.** O passo de τ² = 1600 por teste com m ≥ 42 dá a maior parcela da cota com MA (13,1). Ele é
+   pessimista: um teste só passa do orçamento uma vez, e o passo real é menor. Uma conta mais fina (s² só no passo
+   que estoura) deve baixar a constante. Isso é só conta, não muda o código.
+5. **Achar um caso multiplicativo acima de 2,4 com o MCQ ≫ B0.** Seriam exponencialmente muitas folhas-corrida do tipo
+   "pedaço de 6 a 10 vértices em que o andador perde", com ancestrais que reprovam no teste. Não foi achado. A
+   construção de §3C sugere o alvo.
+6. Nada disto tem parecer de `revisor-critico`. As provas são leitura do código, com conferência numérica das
+   desigualdades: os lemas 1 a 3 têm medições, e o Lema 4 não tem.
+
+#### Arquivos
+
+Scripts:
+
+- `h.js` (harness);
+- `gera-copias.sh`, `faz-instr2.js` (cópias instrumentadas `misto-mod.js`, `misto-instr*.js`);
+- `checa-arvore.js`, `confere-banco.js`, `confere-corrida.js` (lemas);
+- `exaustivo.js`, `subida.js`, `subida-mv.js`, `por-corrida.js`, `pedaco.js`, `sonda-andador.js`, `fam.js`,
+  `fam-mv.js`, `fam-mix.js`, `um.js`.
+
+Saídas: `mv-grade.txt`, `sub-*.txt`, `fam-C27.txt`, `fam-C27MA.txt`.
+
+## Pior caso: estado depois da revisão
+
+O anexo C é o relatório do subagente (opus). Um segundo subagente (opus), instruído a refutar, releu o código linha
+a linha e procurou violações. Não derrubou nenhum lema. O que fica, com as ressalvas dele:
+
+**Cota** [relato: anexo C, e revisor]. Para o C27 com as demais variáveis no padrão, `ORDEM=AM`, sem prazo de
+relógio, n ≤ 512, e supondo o andador exato:
+
+  custo(misto) ≤ 501 · custo(MCQ) + n² + 1600·n.
+
+- A constante 501 é grosseira. A forma decomposta do anexo C mostra as parcelas.
+- É prova por leitura do código, feita por um subagente e relida por outro. Não houve conferência formal
+  independente, nem parecer de `revisor-critico`.
+- O revisor testou a desigualdade em milhares de grafos aleatórios e não achou violação [relato: revisor,
+  `rev/cota.js`].
+
+**O "abaixo de 2 vezes" do §5z4 da nota-mãe não é geral.** Na família MV(q, k) — multipartido completo com q partes
+de k vértices, mais um vértice ligado a um só vértice de cada parte — a razão custo(misto) ÷ custo(MCQ) é grande.
+O coordenador rodou de novo `node fam-mv.js 26,19` e `node fam-mv.js 10,10`:
+
+| grafo | n | custo MCQ | custo misto | razão |
+|---|--:|--:|--:|--:|
+| MV(10,10) | 101 | 1633 | 21887 | 13.403 |
+| MV(26,19) | 495 | 14317 | 511157 | 35.703 |
+
+- **Mecanismo:** nesses grafos o MCQ custa pouco (perto de n elevado a 1,5), e o misto paga dois termos de ordem
+  n² na raiz: o teste de largura e a primeira rodada da corrida. É o termo aditivo da cota, não o multiplicativo.
+- A razão cresce com n nessa família, perto de c·√n com c entre 1,3 e 1,6 conforme a forma [relato: revisor]. Para
+  q de 29 para cima, o andador vence a corrida e só o teste da raiz pesa [relato: revisor].
+- No regime em que o MCQ custa mais que o saldo inicial do banco, a maior razão achada foi 2,35 [relato: anexo C].
+
+**Resposta errada: nenhuma achada**, incluindo todos os grafos rotulados com até 7 vértices contra força bruta
+[relato: anexo C]. Ressalva: isso vale sem prazo. Com o prazo padrão, o misto pode não terminar onde o MCQ termina
+[relato: revisor, um caso com n = 116].
+
+**O que fazer com isso** [juizo]:
+- pelo critério do Guilherme (pior caso), o misto C27 hoje **perde** para o MCQ puro por um fator que cresce com
+  √n em grafos fáceis para o MCQ. O ganho dele está nas famílias em que o MCQ não termina;
+- a recomendação do anexo C é ligar o orçamento da primeira rodada à pintura do nó, em vez de |P|². É hipótese, não
+  medida;
+- trocar para `ORDEM=MA` baixa o MV(26,19), mas piora a junção e a união [relato: anexo C]. É troca, não ganho.
+

@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-11-13 | arquiteto | pedido do Guilherme em chat: prosseguir como coordenador com subagentes | criacao | nota nova para guardar, de forma durável, os relatórios dos subagentes (precedência do misto, leituras fechadas, pior caso) e o resumo conferido pelo coordenador; o scratchpad não é durável | 5c346b1580c5 |
+| 2 | 2026-11-14 | arquiteto | pedido do Guilherme em chat: prosseguir como coordenador com subagentes | extensao | anexo C (relatório do pior caso, na íntegra) e seção de estado depois da revisão adversarial: cota 501·MCQ + n² + 1600n resistiu à releitura do código; família MV dá razão 35,703 em n=495, reconferida pelo coordenador; ressalvas do revisor (hipóteses, prazo, forma do crescimento) incorporadas | 4e23340558d9 |

@@ -2272,11 +2272,43 @@ mediana 369789 ms contra 272026). [juizo] A mudança não ataca o custo principa
 e 1 (M158). Fica desligada até rodar nos 38 grafos, onde uma família pode precisar das ordens extras só nos passos
 de baixo.
 
+## 64. `ADAPTA_UMA` nos 38 grafos (acréscimo de 2026-11-17)
+
+Pedido do Guilherme: rodar `ADAPTA_UMA=1` nos 38 grafos (M161). Script: `experimentos/corrida-final.js`
+(`ESCADA=hibrido GULOSO=busca ORDENS=3 ORDENS_DESCE=1 ADAPTA=20 DESCE_JUNTO=1 LARGURA=8 LIMITE=3600000`), corrida
+completa, com `ADAPTA_UMA` 0 e depois 1, alternado por lista: `todos` inteiro, depois cada grafo da lista `J:…` da §39
+e da lista `P:…` da §44, um por vez. Tabela pelo script de scratchpad `cmp56.js`, que lê as linhas `FINAL |`; razões
+e medianas por `node -e` sobre ela, chat de 2026-11-17.
+
+**Os 38 terminam nas duas, com o mesmo ω.** Os que mais mudam:
+
+| grafo | vencedor (sem → com) | sem, ms | com, ms | com ÷ sem |
+|---|---|---|---|---|
+| P:10:30:0.7:10 | busca comum → busca comum | 19123 | 46296 | **2,42** |
+| P:8:40:0.7:12 | descida → descida | 114728 | **192365** | 1,68 |
+| J:6:40:0.7 | descida → descida | 2261 | 3495 | 1,55 |
+| P:6:40:0.7:11 | descida → descida | **177866** | 151201 | 0,85 |
+| G(70,0.7) | busca comum → busca comum | 45 | 28 | 0,62 |
+
+O pior caso passa de 177866 ms (P:6:40:0.7:11) para 192365 ms (P:8:40:0.7:12).
+
+**M162.** Nos 15 grafos que a busca comum vence nas duas, `ADAPTA_UMA` não muda nada do que vence: a razão ali é só
+a variação da máquina, e vai de 0,62 a 2,42 (mediana 0,89). Nos outros 23, vai de 0,72 a 1,68 (mediana 0,94), dentro
+dessa faixa.
+
+**M163.** Uma corrida por grafo não separa `ADAPTA_UMA` da variação. P:8:40:0.7:12 contradiz a §63: lá as 3
+corridas com a opção foram todas mais rápidas; aqui uma corrida com ela foi 1,68× mais lenta. [juizo] A opção fica
+desligada; não há sinal de que ela piore o ω ou mude vencedor, nem de que ganhe nos 38.
+
+**M164.** A máquina variou entre sessões de novo: P:6:40:0.7:11 sem a opção levou 177866 ms aqui e teve mediana de
+369789 ms na §63, com o mesmo comando.
+
 ## Próximo passo
 
 - Nos sorteados densos, o custo está no descascar de nível 2 (milhares de escadas). Medir se um teto mais barato
   por aresta (degrau só até r pequeno) basta ali, já que a busca comum gasta só 6486 a 49219 nós.
-- Rodar `ADAPTA_UMA=1` nos 38 grafos, contra a referência, na mesma sessão (M161).
+- Para comparar opções de ganho pequeno, medir a variação da máquina antes: rodar a mesma configuração duas vezes nos
+  38 e usar a faixa dos que a busca comum vence como régua (M162).
 - Baratear o teto nos vértices de folga 0 e 1 (M158), que levam 66,8% da rodada 1 de m69.
 - Nas rodadas 2 em diante, testar de novo só os vértices que perderam vizinho desde o último teste (M157). [hipotese]
   Nas junções quase todo vértice é vizinho de um morto, e o ganho pode ser pequeno; medir antes.

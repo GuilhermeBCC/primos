@@ -10,6 +10,7 @@
 // k+1 vivos que formam clique dão ω = k+1 (§35); senão a busca comum roda só nos vivos). Sem CEDO. O primeiro que
 // prova vence e encerra o outro; LIMITE ms por grafo. Grafos: as famílias das §29, §33, §34.
 // Base copiada de escada-alvo.js.
+// Acréscimo (2026-11-17, §65): CACHE_P=1 guarda o teto de cada pedaço do complemento em tPartido3 (pedaços repetem entre vértices).
 // Acréscimo (2026-11-14, §63): ADAPTA_UMA=1 decide o ADAPTA no primeiro passo da descida e usa a decisão nos seguintes.
 // Acréscimo (2026-11-14, §62): PERFIL_D=1 imprime, por passo da descida, ms em viz e no teto, rodadas e folgas da rodada 1.
 // Acréscimo (2026-11-13, §61): TENTA=passou busca K_m só entre os vértices que já passaram no teste da rodada 1 (todo K_m passa).
@@ -243,8 +244,11 @@ function escada(A, W, alvo = -Infinity) { if (!W.length) return 0; if (LARG_TOPO
   for (let r = 2; ; r++) { const d = degrau(A, W, r); nDeg++; if (d.teto < melhor) { melhor = d.teto; semGanho = 0; } else semGanho++;
     if ((COM && melhor <= alvo) || d.maior > FRAC * W.length || r + 1 >= melhor || semGanho >= 2) break; }
   return melhor; }
+// §65: CACHE_P=1 guarda o teto de cada pedaço do complemento (chamado sem alvo, logo só depende de A e da lista P em ordem)
+const CACHE_P = process.env.CACHE_P === "1", cacheP = new WeakMap(); let cacheHit = 0, cacheMiss = 0;
+function tPedaco(A, P) { if (!CACHE_P) return tPartido3(A, P); let M = cacheP.get(A); if (!M) cacheP.set(A, M = new Map()); const key = P.join(","); let t = M.get(key); if (t === undefined) { cacheMiss++; t = tPartido3(A, P); M.set(key, t); } else cacheHit++; return t; }
 function tPartido3(A, W, alvo = -Infinity) { if (!W.length) return 0; if (!COM) alvo = -Infinity;
-  const co = pedacos(W, (u, v) => !A[u][v]); if (co.length > 1) { const s = co.reduce((x, P) => x + tPartido3(A, P), 0); return s <= alvo ? s : Math.min(s, escada(A, W, alvo)); }
+  const co = pedacos(W, (u, v) => !A[u][v]); if (co.length > 1) { const s = co.reduce((x, P) => x + tPedaco(A, P), 0); return s <= alvo ? s : Math.min(s, escada(A, W, alvo)); }
   const g = pedacos(W, (u, v) => A[u][v]); if (g.length > 1) { const s = Math.max(...g.map(P => tPartido3(A, P, alvo))); return s <= alvo ? s : Math.min(s, escada(A, W, alvo)); }
   return escada(A, W, alvo); }
 function descascar(A, m, nivel) { const n = A.length, vivo = new Set([...Array(n).keys()]), E = new Set(), k = (a, b) => a < b ? a * n + b : b * n + a;
@@ -340,9 +344,9 @@ if (!isMainThread) { const { modo, A } = workerData, t0 = performance.now(), V =
         if (w === k && !d.desistiu && temClique(B, VS, k + 1)) w = k + 1; info += `, teto nos vivos ${u}, desce ${passos} passos`; } info += `, total ${(performance.now() - t0).toFixed(0)} ms`; }
     else if (ESC === "desce") { w = k; let passos = 0; adaptaDec = null; // §45: desce m do teto até k+1
       const pp = []; // §59: por passo, m, ms do descascar, vivos, nós e ms de temClique
-      for (let mm = tg; mm > k; mm--) { passos++; const t1 = performance.now(); TENTA = process.env.TENTA ? { m: mm } : null; tentativas = 0; PD = PERFIL_D ? { viz: 0, teto: 0, tetoMulti: 0, nMulti: 0, folga: {}, msFolga: {}, rodadas: [] } : null; const d = descascar(A, mm, 1), t2 = performance.now(); const pdTxt = PD ? ` {viz ${PD.viz.toFixed(0)} ms, teto ${PD.teto.toFixed(0)} ms, teto com ordens extras ${PD.tetoMulti.toFixed(0)} ms em ${PD.nMulti} testes; ${PD.rodadas.join(", ")}; folga r1 ${Object.keys(PD.folga).sort((a, b) => (a === "curta" ? -9 : +a) - (b === "curta" ? -9 : +b)).map(f => `${f}: ${PD.folga[f]} v, ${PD.msFolga[f].toFixed(0)} ms`).join(" | ")}}` : ""; PD = null; TENTA = null; let achou = !!d.achou, nb = 0, tb = 0;
+      for (let mm = tg; mm > k; mm--) { passos++; const t1 = performance.now(); TENTA = process.env.TENTA ? { m: mm } : null; tentativas = 0; cacheHit = 0; cacheMiss = 0; PD = PERFIL_D ? { viz: 0, teto: 0, tetoMulti: 0, nMulti: 0, folga: {}, msFolga: {}, rodadas: [] } : null; const d = descascar(A, mm, 1), t2 = performance.now(); const pdTxt = PD ? ` {viz ${PD.viz.toFixed(0)} ms, teto ${PD.teto.toFixed(0)} ms, teto com ordens extras ${PD.tetoMulti.toFixed(0)} ms em ${PD.nMulti} testes; ${PD.rodadas.join(", ")}; folga r1 ${Object.keys(PD.folga).sort((a, b) => (a === "curta" ? -9 : +a) - (b === "curta" ? -9 : +b)).map(f => `${f}: ${PD.folga[f]} v, ${PD.msFolga[f].toFixed(0)} ms`).join(" | ")}}` : ""; PD = null; TENTA = null; let achou = !!d.achou, nb = 0, tb = 0;
         if (!achou && d.vivos >= mm) { nosBB = 0; const t3 = performance.now(); achou = temClique(A, d.vivo, mm); nb = nosBB; tb = performance.now() - t3; }
-        pp.push(`m${mm}: descascar ${(t2 - t1).toFixed(0)} ms${pdTxt}, ${d.vivos} vivos${TENTA_ON ? `, ${tentativas} tentativas${d.achou ? ` (achou${d.passou ? ` entre ${d.passou} que passaram` : ""})` : ""}` : ""}${d.vivos >= mm ? `, busca ${nb} nos ${tb.toFixed(0)} ms` : ""}`); if (achou) { w = mm; break; } }
+        pp.push(`m${mm}: descascar ${(t2 - t1).toFixed(0)} ms${CACHE_P ? ` (cache ${cacheHit} acertos, ${cacheMiss} faltas)` : ""}${pdTxt}, ${d.vivos} vivos${TENTA_ON ? `, ${tentativas} tentativas${d.achou ? ` (achou${d.passou ? ` entre ${d.passou} que passaram` : ""})` : ""}` : ""}${d.vivos >= mm ? `, busca ${nb} nos ${tb.toFixed(0)} ms` : ""}`); if (achou) { w = mm; break; } }
       info += `, desce ${passos} passos${ADAPTA_UMA ? `, ordens decididas ${adaptaDec}` : ""} [${pp.join("; ")}]`; }
     else { const d = descascar(A, k + 1, 1); info += `, nivel 1, ${d.vivos} vivos`;
       if (d.vivos === 0) w = k;

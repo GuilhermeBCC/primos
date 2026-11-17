@@ -2247,11 +2247,37 @@ ninguém e só confirma: 18574 e 998 ms.
 da rodada nessa corrida é maior porque inclui o `ADAPTA`). Um teste de folga 0 custa em média 708 ms; um de folga 5
 ou mais, 93 ms. O teto é caro justo onde ele quase não fecha.
 
+## 63. Decidir o `ADAPTA` uma vez só na descida (acréscimo de 2026-11-17)
+
+Pedido do Guilherme: a amostra do `ADAPTA` se refazia em todo passo da descida (M156); decidir uma vez só. Script:
+`experimentos/corrida-final.js`, env `ADAPTA_UMA=1`: a decisão tomada nos 20 primeiros testes do primeiro passo vale
+para os passos seguintes. A prova não muda: as ordens só trocam qual teto se usa, e todo teto é válido. Comando: o da
+§59 com `ADAPTA_UMA` 0 ou 1, em rodízio, 3 vezes, na mesma sessão (2026-11-14 para 2026-11-17). [relato: saída
+`FINAL |`, chat de 2026-11-17; medianas e razões por `node -e` no mesmo chat.]
+
+| grafo | sem, ms (3 corridas) | com, ms (3 corridas) | mediana sem / com | razão |
+|---|---|---|---|---|
+| P:6:40:0.7:11 | 437316, 369789, 359590 | 343104, 338679, 369858 | 369789 / 343104 | 1,08× |
+| P:8:40:0.7:12 | 345832, 269333, 263780 | 247001, 237900, 256306 | 269333 / 247001 | 1,09× |
+
+**M159.** Nos dois grafos a amostra decide 1 ordem, e os passos seguintes já começam com 1. Em P:8:40:0.7:12 as 3
+corridas com a mudança são todas mais rápidas que as 3 sem; em P:6:40:0.7:11 as faixas se cruzam (369858 com, 359590
+sem).
+
+**M160.** Com 1 ordem desde o início, o passo m69 deixa 152 vivos em vez de 157, e a busca neles cai de 1017 para 89
+nós. O teto de uma ordem não é sempre maior que o de três: aqui, ao contrário, matou mais.
+
+**M161.** O ganho é pequeno, 1,08× e 1,09×, e a máquina hoje está mais lenta que na §61 (mesmo comando sem a mudança:
+mediana 369789 ms contra 272026). [juizo] A mudança não ataca o custo principal, que é o teto nos vértices de folga 0
+e 1 (M158). Fica desligada até rodar nos 38 grafos, onde uma família pode precisar das ordens extras só nos passos
+de baixo.
+
 ## Próximo passo
 
 - Nos sorteados densos, o custo está no descascar de nível 2 (milhares de escadas). Medir se um teto mais barato
   por aresta (degrau só até r pequeno) basta ali, já que a busca comum gasta só 6486 a 49219 nós.
-- Decidir o `ADAPTA` uma vez só na descida, e não em todo passo (M156): a amostra custa de 11,5% a 51,8% de cada passo.
+- Rodar `ADAPTA_UMA=1` nos 38 grafos, contra a referência, na mesma sessão (M161).
+- Baratear o teto nos vértices de folga 0 e 1 (M158), que levam 66,8% da rodada 1 de m69.
 - Nas rodadas 2 em diante, testar de novo só os vértices que perderam vizinho desde o último teste (M157). [hipotese]
   Nas junções quase todo vértice é vizinho de um morto, e o ganho pode ser pequeno; medir antes.
 - Escada em largura também dentro do descascar (cada vizinhança), e medir contra a de 1 ordem por vizinhança.

@@ -2088,6 +2088,137 @@ máquina [hipotese].
 - DIMACS não foram medidos nesta rodada.
 - Sem parecer de `revisor-critico`. O padrão do script continua sendo o C27.
 
+## 5z9. Item 23: cota do C31 sem termo aditivo, busca adversarial e DIMACS (2026-11-17)
+
+Pedido do Guilherme ("Sim, item 23"). Os trabalhos pesados foram feitos por subagentes: um opus fez a prova e a busca,
+um sonnet mediu os DIMACS e um opus fez a revisão adversarial. O coordenador rodou de novo os números principais. Os
+arquivos estão em `scratchpad/coord23/` desta sessão; a pasta é temporária, e os comandos e os números ficam aqui.
+
+**Objeto.** O script `experimentos/misto-andador-cores.js` com o sha256 `e52f0cd2…99817ce`, impresso por
+`node gera-instr.js`. C31 = C27 + `B1_PINTA=4 TETO_PINTA=4`.
+
+**Cota (prova por leitura do código).** A hipótese é: C31 exato, sem relógio, n ≤ 512, andador exato. Sob ela, para
+todo grafo, a prova afirmava:
+
+  custo(misto C31) ≤ 20 · custo(MCQ)
+
+Não sobra termo aditivo. A revisão abaixo corrigiu a constante para 22,82. O C27 tinha 501·MCQ + n² + 1600n (anexo C de
+[[research/labs/clique-maximo-espacos/misto-precedencia-e-pior-caso-2026-11-13.md]]).
+
+**Por que o n² sai.** Com `TETO_PINTA`, cada teste de largura gasta no máximo 4·pinta + m + t², sem passar pelo banco
+(t = min(τ, m−1)). A corrida começa com orçamento 4·pinta. Cada rodada a mais só acontece se o MCQ da corrida já pagou
+o dobro, então as rodadas extras cabem no próprio custo do MCQ naquele nó.
+
+Lemas da prova:
+- **herdados do anexo C:** mesma árvore e banco;
+- **novos:**
+  - piso da pintura (pinta ≥ 2m + F(m));
+  - estouro do andador num passo;
+  - nó de corrida ≤ (10 + δ + 4ρ) · C_M(u).
+
+O pior caso da conta é m = 42, onde τ salta de 4 para 40: 10 + 4,80 + 4·1,29 = 19,96 (`node constantes.js`). Também
+vale a variante 17·MCQ + n² + 1600n.
+
+**Conferência por comando** (`node verifica.js`): 10.000 grafos aleatórios, de n = 6 a n = 90, nas três execuções da
+tabela do relatório. Nenhum lema foi violado. O passo do teste chega a 0,998 da cota dele, então essa parte é justa. Um
+nó de corrida chega a 9,5·C_M(u), e o estouro do andador usa no máximo 57% da cota dele [relato: subagente da prova].
+
+**Busca adversarial** (razão = custo C31 ÷ custo MCQ):
+
+| busca | maior razão | comando |
+|---|--:|---|
+| MV(40,10), referência do §5z8 | 4,84 | `node mv.js 40,10` |
+| todos os 2.097.152 grafos rotulados de 7 vértices | 6,94 | `node exaustivo.js 7` |
+| subida de encosta, n = 9 | 7,17 | `node subida.js 9 0.3 2 4000` |
+| **LEQUE2(4x1,5x13; t = 41), n = 114** | **7,67** | `node leque2.js 4x1,5x13 41` |
+
+O coordenador rodou de novo o LEQUE2 depois de regenerar a cópia do script atual (`node gera-instr.js`, mesmo sha256):
+MCQ 40840, C31 313272, razão `7.6707`. O C27 no mesmo grafo dá `7.6795`
+(`B1_PINTA=0 TETO_PINTA=0 node leque2.js 4x1,5x13 41`). Então esse pior caso não vem das chaves novas. Ele vem do
+mecanismo "pinta, testa, o andador perde, o MCQ pinta de novo", repetido em cada filho.
+
+**Leitura.**
+- O pior caso medido (7,67; 7,70 na busca do revisor) fica bem abaixo da cota. A constante é grosseira. O subagente da prova palpita que a real
+  fica entre 11 e 13 [hipotese].
+- No LEQUE2 a razão não cresce com n. Com partes maiores, ela cai: `node leque2.js 5x17 41` dá `3.2095`, rodado pelo
+  coordenador. O freio é o banco repartido por `RAMO`: cada filho da raiz recebe ⌊saldo/(i+1)⌋, e o teste aborta.
+- Os grafos pequenos (n ≤ 9) já chegam perto de 7. Ali a razão alta é custo fixo sobre um MCQ minúsculo.
+
+**DIMACS** (subagente sonnet, `scratchpad/coord23/dimacs/`, `node comparar.js`):
+
+| instância | n | ω | MCQ | C27 (razão) | C31 (razão) |
+|---|--:|--:|--:|--:|--:|
+| brock200_2 | 200 | 12 | 1420604 | 2334508 (1,64) | 2308327 (1,62) |
+| brock200_4 | 200 | 17 | 26757698 | 44828430 (1,68) | 44776553 (1,67) |
+| p_hat300-1 | 300 | 8 | 574263 | 874388 (1,52) | 873689 (1,52) |
+| p_hat300-2 | 300 | 25 | 71301612 | 138087592 (1,94) | 138083505 (1,94) |
+| san200_0.7_1 | 200 | 30 | 6570581 | 12538088 (1,91) | 12536988 (1,91) |
+| san200_0.9_1 | 200 | 70 | 139263543 | 273320729 (1,96) | 273319469 (1,96) |
+| sanr200_0.7 | 200 | 18 | 101706950 | 169621334 (1,67) | 169312905 (1,66) |
+
+`comparar.js` imprime "pior C27 1.96 pior C31 1.96 C31 melhor 7 pior 0 igual 0". O C31 é melhor nas 7, mas por muito
+pouco. Os 7 ω batem com o MCQ.
+
+**Revisão adversarial (subagente opus): SUSTENTA COM CORREÇÕES.** A forma da cota fica de pé: um fator constante do
+MCQ, sem termo aditivo. A constante 20 não fica.
+
+- **D1, que derruba o 20.** O Lema A dizia que, no `DOM` do andador, o gasto entre duas chamadas de `confere()` é no
+  máximo 2. É falso. Em `andador-clique-maximo.js`, linha 159, uma entrada que morre no teste contra o vazio não chama
+  `confere()`, e várias seguidas formam um bloco só.
+  - O coordenador rodou de novo `node gera-gap.js` e `node dom-gap2.js 15 15` (em `coord23/rev-cota/`): "maior bloco
+    entre dois confere() = 497", com uma cauda de 121 no fim do laço.
+  - Esse caso ainda não passa da conta do relatório. O que cai é a *prova* da cota do estouro.
+  - Correção provada: o andador gasta no máximo 2·b_r + ovA + 2 por rodada.
+- **D2, folga.** Um teste que aprova estoura o orçamento em no máximo 1 (`node od-aprov.js`: 7924 e 5375 aprovados,
+  maior estouro 1) [relato: revisor]. Isso baixa o δ nos nós de corrida.
+- **D3, só texto.** O Lema T não cita o ramo `RAIZ_TETO`. O resultado não muda.
+
+**A cota que fica provada, com D1 e D2** (`node constantes3.js`, rodado de novo pelo coordenador: "(c) max = 22.8145 em
+m = 136"):
+
+  **custo(misto C31) ≤ 22,82 · custo(MCQ)**
+
+Um esboço mais fino daria 19,67 ("(d) max = 19.6687"). Ele depende de uma desigualdade sobre a tabela do andador que
+ninguém provou [hipotese]. A variante com o banco passa de cerca de 17 para cerca de 20·MCQ + n² + 1600n, numa conta à
+mão do revisor que não foi conferida.
+
+O revisor também conferiu outros pontos e achou tudo certo [relato: revisor]:
+- os números de linha;
+- o Lema 1 com as chaves novas;
+- o caminho `CEDO`;
+- a ordem do andador igual à do teste;
+- os Lemas P e C;
+- a soma final;
+- o verificador, que reproduziu a linha do relatório.
+
+**Busca do revisor.**
+- Maior razão: `7.7012`, numa subida a partir do LEQUE2 (n = 114, MCQ 40409, C31 311197). Reproduz com
+  `node reroda.js melhor-leque2-4x1_5x13_41-13.json`, rodado de novo pelo coordenador.
+- Subida a partir de MV(40,10): 4,91. União e junção com MV: no máximo 5,44.
+- LEQUE3, um LEQUE2 com mais vértices para engordar o banco: no máximo 5,95 [relato: revisor].
+
+**Pista aberta, a mais séria.** Em subidas com n ≥ 401 (MV(40,10) e a união com MV), algumas avaliações do C31 passaram
+de 10 minutos. Com prazo de 15 s, o C31 estourou em 1, 2 e 5 grafos em que o MCQ terminava [relato: revisor]. Esses
+grafos não foram guardados.
+
+Pode ser uma de duas coisas:
+- razão alta (e então a cota tem um furo);
+- tempo gasto em trabalho que o contador de custo não cobre (e então a cota fala do contador, e não do tempo).
+
+Nenhuma das duas foi medida.
+
+**Decisão sobre o padrão: o C27 continua sendo o padrão do script, por enquanto.**
+- O C31 tem cota provada (22,82·MCQ, contra 501·MCQ + n² + 1600n do C27), empata nos DIMACS e é muito melhor na MV.
+- Mas a pista acima é justamente o tipo de caso que um padrão não pode ter: estourar onde o MCQ termina.
+- Com o item 24 resolvido, o C31 vira o padrão. O C31 continua disponível com `B1_PINTA=4 TETO_PINTA=4`.
+
+**O que não está feito.**
+- A busca não cobriu nós profundos, subida a partir de MV(40,10), junções de MV com outras famílias, nem n > 240.
+- A constante 22,82 não é justa, e o 19,67 do esboço fino não foi provado.
+- A pista dos estouros de tempo com n ≥ 401 (item 24).
+- A cota depende da correção do andador e do Lema 1 do anexo C, que não foram reprovados aqui.
+- Sem parecer formal de `revisor-critico` pelo fluxo de tarefa.
+
 ## 6. Próximos passos sugeridos
 
 1. ~~Provar o "só se" do §2 para ciclos induzidos de comprimento ≥ 5.~~ Já estava feito no §5l (2026-11-09): o Lema
@@ -2155,5 +2286,9 @@ máquina [hipotese].
     para o MCQ por um fator que cresce com √n em grafos fáceis para o MCQ. Testar o orçamento da primeira rodada da
     corrida ligado à pintura do nó, em vez de |P|², e medir de novo o MV e as 89 linhas do §5z4.~~ Feito no §5z8: com `B1_PINTA=4 TETO_PINTA=4` (C31), a pior razão das 61 linhas cai de 35,70
     para 4,33, sem perder nenhuma dessas linhas. O revisor achou 4,84 fora delas, em MV(40,10).
-23. C31 (§5z8): provar a cota sem o termo n²; fazer busca adversarial contra o C31; medir DIMACS; e só então decidir se
-    ele vira o padrão do script.
+23. ~~C31 (§5z8): provar a cota sem o termo n²; fazer busca adversarial contra o C31; medir DIMACS; e só então decidir se
+    ele vira o padrão do script.~~ Feito no §5z9: cota provada de 22,82·MCQ sem termo aditivo (o 20 da primeira prova
+    caiu na revisão); pior razão achada 7,70; DIMACS empatados. O padrão continua C27 até o item 24.
+24. Pista do §5z9: em subidas com n ≥ 401, o C31 estoura o prazo onde o MCQ termina. Guardar esses grafos, medir o
+    custo do contador e o tempo, e decidir se é furo da cota ou trabalho que o contador não cobre. Resolvido isso, o
+    C31 vira o padrão do script.

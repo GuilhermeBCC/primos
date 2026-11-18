@@ -2417,12 +2417,44 @@ vizinhança daquela rodada, e nenhum teste o mata.
 corridas iguais (M162). Em m101 a busca com lim 1000 e 5000 sai mais rápida (94499 e 103318 contra 148578 ms), dentro da
 mesma faixa. [juizo] `MATA` fica desligada.
 
+## 68. Quanto a máquina oscila (acréscimo de 2026-11-18)
+
+Pedido do Guilherme: medir a oscilação da máquina antes de novas comparações (M162, M174). Comando: a configuração de
+referência (`ESCADA=hibrido GULOSO=busca ORDENS=3 ORDENS_DESCE=1 ADAPTA=20 DESCE_JUNTO=1 LARGURA=8 LIMITE=3600000`),
+`node experimentos/corrida-final.js todos` e depois `P:6:40:0.7:11,P:8:40:0.7:12`, 3 vezes seguidas, sem mudar nada
+(início às 18:52, 18:59 e 19:09; fim às 19:21). Tabela e razões pelos scripts de scratchpad `var68.js` e `node -e`,
+que leem as linhas `FINAL |`, chat de 2026-11-18.
+
+| grafo | ms nas 3 corridas | maior ÷ menor |
+|---|---|---|
+| junção 10 Grötzsch | 7687, 13131, 16025 | 2,08 |
+| junção 8 G(15,0.6) | 306, 644, 718 | 2,35 |
+| G(120,0.8) | 248, 496, 553 | 2,23 |
+| P:6:40:0.7:11 | 219869, 301930, 320914 | 1,46 |
+| P:8:40:0.7:12 | 218371, 252417, 339463 | 1,55 |
+
+Nos 19 grafos, maior ÷ menor vai de 1,41 a 2,35, mediana 1,92. O ω é o mesmo nas 3 em todos.
+
+**M175.** A oscilação não é ruído: é uma deriva. A primeira corrida foi a mais rápida nos 19 grafos. A segunda levou
+de 1,16× a 2,10× a primeira (mediana 1,75); a terceira, de 1,41× a 2,35× (mediana 1,92). Entre a segunda e a
+terceira a razão fica entre 0,92 e 1,34 (mediana 1,11). A máquina fica mais lenta depois dos primeiros minutos de
+carga e não volta. [hipotese] Calor ou modo de energia.
+
+**M176.** O vencedor troca entre escada e descida de uma corrida para outra em 8 dos 11 grafos de junção de `todos`:
+os dois chegam perto, e a ordem depende do tempo de cada thread.
+
+**M177.** [juizo] Comparação "A, depois B" penaliza B. Isso atinge resultados já registrados: na §64, `ADAPTA_UMA`
+rodou sempre depois da referência, e na §67 os limites de `MATA` rodaram depois de lim = 0. As lentidões que essas
+seções mostram para a opção nova cabem na deriva. As conclusões ("fica desligada", "sem ganho visível") continuam de
+pé, porque nenhuma delas afirmou perda. Daqui em diante: alternar A e B grafo a grafo (A B B A) e preferir contagens
+de trabalho (degraus, nós, testes), que não dependem da máquina.
+
 ## Próximo passo
 
 - Nos sorteados densos, o custo está no descascar de nível 2 (milhares de escadas). Medir se um teto mais barato
   por aresta (degrau só até r pequeno) basta ali, já que a busca comum gasta só 6486 a 49219 nós.
-- Para comparar opções de ganho pequeno, medir a variação da máquina antes: rodar a mesma configuração duas vezes nos
-  38 e usar a faixa dos que a busca comum vence como régua (M162).
+- Imprimir, por passo da descida, uma contagem de trabalho do teto (degraus e nós de `degrau`), para comparar opções
+  sem depender da máquina (M175, M177).
 - A busca acha "tem" na maioria dos vértices de folga 0 e 1 das rodadas 2 em diante (M173). Medir em quantos deles o
   K_{m-1} achado usa vértices que morrem depois, o que diria se vale testar de novo só no fim.
 - Nas rodadas 2 em diante, testar de novo só os vértices que perderam vizinho desde o último teste (M157). [hipotese]

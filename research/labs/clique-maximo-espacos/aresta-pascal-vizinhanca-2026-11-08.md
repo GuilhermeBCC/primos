@@ -2487,6 +2487,94 @@ C32 não mudou.
 - As famílias rodaram com prazo de relógio e a máquina carregada.
 - Sem parecer formal de `revisor-critico` pelo fluxo de tarefa.
 
+## 5z13. Item 27: a cota do C33 desce para 5, e uma família chega a 4,966 (2026-11-18)
+
+Pedido do Guilherme ("Sim, item 27"). Os trabalhos pesados foram feitos por subagentes: um opus fez a cota e a família,
+e outro opus fez a revisão adversarial. O coordenador rodou de novo os números principais. Os arquivos estão em
+`scratchpad/coord27/` desta sessão.
+
+**De onde vinha o 5,2035.** O grafo de 4,588 do §5z12 tem quase todo o custo na raiz. Lá a pintura vale p = 1182, o
+teste custa 4p + 1 sem aprovar e o laço custa m + 1, o que dá razão 4,805 só na raiz [relato: subagente do item 27,
+`node nos.js`]. As desigualdades "teste ≤ 4p + 1" e "laço ≥ m + 1" são justas. O que punha a cota acima de 5 era só o
+termo 2·b_r da correção D1 do §5z9, no estouro do andador.
+
+**Lema D1' (prova por leitura do código).** Numa rodada, o andador gasta no máximo 1,5·b_r + ovA + 2,5. A prova tem
+três passos:
+1. As entradas de `tab_v` que o `DOM` percorre sem chamar `confere()` são folhas distintas da árvore de chamadas de
+   `gera`. Cada chamada custa 1.
+2. Numa árvore com no máximo 2 filhos por nó, chamadas ≥ 2·folhas − 1. Isso vale mesmo quando o 2º filho é
+   condicional, como no código.
+3. Logo |tab_v| ≤ (b_r + 1)/2.
+
+O lema vale com o andador em `cota: 0`, que é o modo da corrida do C33 [relato: revisor do item 27].
+
+**A cota nova.** Com o D1', os casos de corrida caem de 5,16243 para 4,76253. A conta é `node rev/cota-m.js 8192`,
+rodada de novo pelo coordenador, em m = 136. O nó sem corrida passa a mandar:
+
+  **custo(C33) ≤ 5 · custo(MCQ)**, sem termo aditivo.
+
+O 5 é o supremo de 1 + (4p+1)/(p+m+1), e não é atingido. No domínio do script (n ≤ 512), a pintura é limitada, e o teto
+explícito é **4,9845633** ("teto dominio: … razao=4.9845633", mesmo comando). Em m > 512, os casos de corrida ficam em
+no máximo 4,29166 (mesmo comando).
+
+**A família de baixo.** A família YPE(L, w, x) tem três partes:
+- um independente Y grande;
+- um bloco X cujas ausentes são a potência w de um caminho;
+- uma espia.
+
+A raiz paga o teste inteiro, 4p + 1, sem aprovar, e o MCQ visita um único filho barato.
+
+| n | 64 | 128 | 256 | 384 | 511 |
+|---|---|---|---|---|---|
+| YPE, razão | 4,7647 | 4,8874 | 4,9422 | 4,9580 | 4,9651 |
+
+A tabela vem de `node varre2.js n 39` [relato: subagente do item 27]. O coordenador rodou de novo o ponto n = 511
+(`node fam2.js 355 39 155 g/ype-355-39-155.json` e depois `node nos.js g/ype-355-39-155.json`): MCQ 68285, C33
+339043, razão 4.9651. O revisor rodou os quatro grafos pelo script do repositório (em DIMACS), e os custos bateram
+exatamente.
+
+**Maior razão achada: 4,96559.** O revisor achou com a YPE(354, 39, 156) de índices trocados: X com os índices baixos,
+Y com os altos. O coordenador rodou de novo pelo script do repositório:
+
+```
+node rev/xprim.js 354 39 156 g/xprim-354-39-156.json
+node rev/todimacs.js g/xprim-354-39-156.json g/xprim-354-39-156.dimacs
+TEMPO_MS=1000000000 node <repo>/misto-andador-cores.js familias DIMACS g/xprim-354-39-156.dimacs
+```
+
+Resultado: MCQ 69230, C33 343768, ω = 6, razão 4,96559. Só a ordem dos índices já muda a razão.
+
+Fora do domínio (n > 512), numa cópia com as tabelas aumentadas, a YPE sobe até 4,9725 em n = 1024 e cai depois: 4,9383
+em n = 4096 [relato: subagente do item 27]. Com τ = 40 fixo, pagar 4p com n grande exige muitas classes de cor, e o
+clique que fecha a raiz fica caro.
+
+**Revisão adversarial (opus): APROVA COM CORREÇÕES** [relato: revisor do item 27].
+- O D1' e a conta resistiram. O revisor refez a conta de forma independente: 0 diferenças contra `constantes4.js` em
+  m ≤ 512.
+- **Correção 1.** A conferência empírica do D1' não testa o limite: `node dom-run.js 13 13` imprime "pior K/((b+1)/2)
+  = 0.0000". O lema se apoia só na leitura do código.
+- **Correção 2.** O relatório dava o teto como 4,98457. O comando imprime 4.98456, e o valor exato é 4,9845633.
+- **Correção 3.** "Em n → ∞ a cota é 5" não tinha comando. Agora tem: `cota-m.js 8192`.
+
+**Onde fica [juizo].**
+
+| | valor |
+|---|--:|
+| pior caso achado (n ≤ 512) | 4,96559 |
+| cota provada no domínio | 4,9845633 |
+| cota provada para todo n | 5 (não atingido) |
+
+O intervalo em aberto no domínio é [4,96559; 4,98456]. O patamar não fechou. Pela conta do revisor, a forma YPE não
+deve passar de cerca de 4,972 [hipotese].
+
+**O que falta.**
+- Fechar o intervalo exige uma de duas coisas:
+  - uma família com outro mecanismo, que pague o teste em mais de um nó;
+  - ou uma prova que use o que a atual ignora: τ fixo, o custo do clique que fecha o nó, o `RECUO` e a repartição do
+    banco.
+- Sem parecer formal de `revisor-critico` pelo fluxo de tarefa.
+- O script não mudou neste item.
+
 ## 6. Próximos passos sugeridos
 
 1. ~~Provar o "só se" do §2 para ciclos induzidos de comprimento ≥ 5.~~ Já estava feito no §5l (2026-11-09): o Lema
@@ -2568,5 +2656,8 @@ C32 não mudou.
     o MCQ pinta de novo" em cada filho, e não do teste que reprova. Atacar esse mecanismo, ou provar que ~7,7 é o
     patamar.~~ Feito no §5z12: era um corte feito tarde (`PODA`); com `PODA=1 REUSA=1
     ORDEM=MA` (C33, padrão desde 2026-11-18), a cota cai para 5,2035·MCQ e o pior achado é 4,588.
-27. Fechar a distância entre 4,588 (pior achado, grafo esparso, custo no teste de largura) e 5,2035 (cota do C33): ou
-    achar grafo mais perto da cota, ou apertar a conta.
+27. ~~Fechar a distância entre 4,588 (pior achado, grafo esparso, custo no teste de largura) e 5,2035 (cota do C33): ou
+    achar grafo mais perto da cota, ou apertar a conta.~~ Feito em parte no §5z13: cota 5·MCQ (4,9845633 em n ≤ 512) com o
+    Lema D1'; família YPE chega a 4,96559. Intervalo aberto [4,96559; 4,98456].
+28. Fechar [4,96559; 4,98456] (§5z13): família que pague o teste inteiro em mais de um nó, ou prova que use τ fixo,
+    o custo do clique que fecha o nó, o RECUO e a repartição do banco.

@@ -2449,12 +2449,42 @@ seções mostram para a opção nova cabem na deriva. As conclusões ("fica desl
 pé, porque nenhuma delas afirmou perda. Daqui em diante: alternar A e B grafo a grafo (A B B A) e preferir contagens
 de trabalho (degraus, nós, testes), que não dependem da máquina.
 
+## 69. Contagem de trabalho no lugar do relógio (acréscimo de 2026-11-18)
+
+Pedido do Guilherme: comparar opções por uma contagem de trabalho que não dependa da máquina (M177). Script:
+`experimentos/corrida-final.js`, env `TRABALHO=1`: conta cada chamada de `degrau` e os nós de `omegaContado` dentro
+dela, e imprime por passo da descida e no total da thread. Comando: `TRABALHO=1 ESCADA=desce GULOSO=busca ORDENS=3
+ORDENS_DESCE=1 ADAPTA=20 LARGURA=8 SO_ESC=1 node experimentos/corrida-final.js J:4:60:0.6,P:6:40:0.7:11,P:8:40:0.7:12`
+(e, à parte, `"de 16 Grotzsch"`; nomes e listas `J:`/`P:` misturados na mesma chamada rodam só o primeiro), duas vezes
+seguidas. Sem corrida entre threads: com corrida, o trabalho da thread que vence depende de quando a outra para.
+[relato: saída `FINAL |`, chat de 2026-11-18; ms por milhão de nós e razões por `node -e` no mesmo chat.]
+
+| grafo / passo | degraus | nós | ms, corrida 1 | ms, corrida 2 |
+|---|---|---|---|---|
+| junção 16 Grötzsch (total) | 38 | 9185975 | 3470 | 3633 |
+| J:4:60:0.6 (total) | 57 | 3981270 | 3854 | 4091 |
+| P:6 m70 | 2095 | 30622781 | 15837 | 15779 |
+| P:6 m69 | 13992 | 203711890 | 106131 | 118921 |
+| P:8 m104 | 2899 | 23516911 | 9231 | 10141 |
+| P:8 m103 | 2989 | 28744507 | 10475 | 12317 |
+| P:8 m102 | 5576 | 58686548 | 19237 | 22349 |
+| P:8 m101 | 43931 | 138950430 | 50591 | 55642 |
+
+**M178.** As contagens saem idênticas nas duas corridas, em todos os grafos e passos; os ms não (P:6 total 1,10× e
+P:8 total 1,12× da corrida 1 para a 2).
+
+**M179.** Os nós acompanham o tempo dentro de um grafo: de 328 a 393 ms por milhão de nós nos passos de P:8, e 517 e
+521 nos de P:6 (corrida 1). Entre grafos a razão muda, então nós só comparam a mesma entrada.
+
+**M180.** [juizo] Daqui em diante, opção que só muda o caminho (não a resposta) se compara por degraus e nós, com
+`SO_ESC=1` e sem `DESCE_JUNTO`; o relógio fica para a decisão final, com A e B alternados.
+
 ## Próximo passo
 
 - Nos sorteados densos, o custo está no descascar de nível 2 (milhares de escadas). Medir se um teto mais barato
   por aresta (degrau só até r pequeno) basta ali, já que a busca comum gasta só 6486 a 49219 nós.
-- Imprimir, por passo da descida, uma contagem de trabalho do teto (degraus e nós de `degrau`), para comparar opções
-  sem depender da máquina (M175, M177).
+- Refazer por contagem de trabalho as comparações que o relógio deixou em aberto: `ADAPTA_UMA` (§63, §64), `MATA` (§67)
+  e `PODA` (§65), em P:6:40:0.7:11 e P:8:40:0.7:12 (M180).
 - A busca acha "tem" na maioria dos vértices de folga 0 e 1 das rodadas 2 em diante (M173). Medir em quantos deles o
   K_{m-1} achado usa vértices que morrem depois, o que diria se vale testar de novo só no fim.
 - Nas rodadas 2 em diante, testar de novo só os vértices que perderam vizinho desde o último teste (M157). [hipotese]

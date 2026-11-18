@@ -2303,13 +2303,65 @@ desligada; não há sinal de que ela piore o ω ou mude vencedor, nem de que gan
 **M164.** A máquina variou entre sessões de novo: P:6:40:0.7:11 sem a opção levou 177866 ms aqui e teve mediana de
 369789 ms na §63, com o mesmo comando.
 
+## 65. O teto por dentro no passo m = ω, e duas tentativas de baratear (acréscimo de 2026-11-17)
+
+Pedido do Guilherme: atacar o teto nos vértices de folga 0 e 1 (M158). Script: `experimentos/corrida-final.js`, três
+envs novas: `PERFIL_E=1` (mede, por passo da descida, `tetoOrd`, a soma dos pedaços do complemento, a escada no W
+inteiro depois da soma, e a escada nos W que não se dividem), `CACHE_P=1` e `PODA=c` (abaixo). Comando: o da §59 com
+essas envs. [relato: saídas `FINAL |`, chat de 2026-11-17; parcelas por `node -e` no mesmo chat.] Os contadores de
+`PERFIL_E` contam toda chamada com alvo, inclusive as das ordens extras e as recursivas com alvo; por isso as
+parcelas somam mais que o tempo da primeira ordem.
+
+**Onde vai o teto em P:6 m69** (corrida com o contador consertado: `tetoOrd` 758 chamadas, 185965 ms; primeira ordem
+170766 ms; ordens extras 8,2% do total):
+
+| parte | chamadas | ms | fecham (teto ≤ alvo) |
+|---|---|---|---|
+| W que não se divide no complemento: escada no W inteiro | 231 | 89966 (389 por chamada) | 27 |
+| soma dos pedaços do complemento | 558 | 46232 | 25 |
+| escada no W inteiro depois da soma | 533 | 49601 | 31 |
+
+Em P:8 m101, o W que não se divide leva 45890 de 72350 ms da primeira ordem (63,4%).
+
+**M165.** O W não se divide porque as 20 arestas tiradas entre peças ligam as peças no complemento. A escada no W
+inteiro é a parte mais cara, e fecha pouco: 27 de 231 em m69.
+
+**M166.** `CACHE_P=1` (guardar o teto de cada pedaço, que só depende de A e da lista em ordem) não ajuda: em m69, 2225
+acertos e 616 faltas, e o passo não fica mais rápido (208304 ms com, 190604 sem, mesma sessão). Os pedaços não são a
+parte cara.
+
+**`PODA=c`.** Para qualquer partição de W em partes B_1..B_t, ω(W) ≤ Σ ω(B_i): um clique K de W corta cada parte num
+clique, e |K| = Σ |K ∩ B_i|. Então posso partir W como quiser e somar os tetos das partes. A partição escolhida: os
+pedaços do complemento de W, ignorando as arestas do complemento cujos dois vértices têm menos de c não-vizinhos em
+comum dentro de W. Uma aresta tirada entre peças liga u e v que quase não têm não-vizinhos em comum, porque v é vizinho
+de toda a peça de u. O teto final é o mínimo entre essa soma e o caminho antigo, e continua válido.
+
+| passo | sem poda: W que não se divide, fecham | `PODA=1`: partidas, fecham só pela soma | `PODA=2`: partidas, fecham |
+|---|---|---|---|
+| P:6 m70 | 83, 49 | 83, 2 | 83, 2 |
+| P:6 **m69** | 231, 27 | 231, **1** | 231, **0** |
+| P:8 m104 | 78, 71 | 78, 70 | 78, 69 |
+| P:8 m103 | 88, 65 | 88, 50 | 88, 54 |
+| P:8 m102 | 95, 41 | 95, 15 | 95, 13 |
+| P:8 **m101** | 231, 59 | 231, **14** | 231, **10** |
+
+**M167.** A poda parte todo W que não se dividia, e custa pouco (2636 a 3418 ms no passo m = ω). Mas a soma das partes
+quase nunca fecha no passo m = ω: 1 e 14 de 231 com `PODA=1`. Nos passos acima de ω em P:8 ela fecha a maioria (70 de
+78 em m104), e o W que sobra para a escada cai de 78 para 8.
+
+**M168.** [juizo] No passo m = ω os vértices estão perto de um clique de verdade, e o teto por peças fica 1 ou 2 acima
+do alvo; não há partição barata que feche ali. Os tempos das corridas com poda não se comparam com os sem poda: a
+máquina estava mais lenta (P:6 sem poda, 217024 ms numa corrida desta sessão; com `PODA=1`, 370167 ms horas depois, com
+as mesmas contagens nos passos sem poda). As contagens de "fecham" não dependem da máquina. `PODA` fica desligada.
+
 ## Próximo passo
 
 - Nos sorteados densos, o custo está no descascar de nível 2 (milhares de escadas). Medir se um teto mais barato
   por aresta (degrau só até r pequeno) basta ali, já que a busca comum gasta só 6486 a 49219 nós.
 - Para comparar opções de ganho pequeno, medir a variação da máquina antes: rodar a mesma configuração duas vezes nos
   38 e usar a faixa dos que a busca comum vence como régua (M162).
-- Baratear o teto nos vértices de folga 0 e 1 (M158), que levam 66,8% da rodada 1 de m69.
+- No passo m = ω, o teto por peças fica 1 ou 2 acima do alvo (M168). Medir quanto o teto de cada vértice de folga 0
+  e 1 fica acima de ω(N(v)) exato, para saber se falta teto melhor ou se não há o que fechar.
 - Nas rodadas 2 em diante, testar de novo só os vértices que perderam vizinho desde o último teste (M157). [hipotese]
   Nas junções quase todo vértice é vizinho de um morto, e o ganho pode ser pequeno; medir antes.
 - Escada em largura também dentro do descascar (cada vizinhança), e medir contra a de 1 ordem por vizinhança.

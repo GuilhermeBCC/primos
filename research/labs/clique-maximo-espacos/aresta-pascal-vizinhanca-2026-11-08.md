@@ -2219,6 +2219,62 @@ Nenhuma das duas foi medida.
 - A cota depende da correção do andador e do Lema 1 do anexo C, que não foram reprovados aqui.
 - Sem parecer formal de `revisor-critico` pelo fluxo de tarefa.
 
+## 5z10. Item 24: os estouros do C31 com n ≥ 401 não eram furo da cota (2026-11-17)
+
+Pedido do Guilherme ("Sim, item 24"). O trabalho pesado foi feito por um subagente opus, e o coordenador rodou de novo os
+números. Arquivos em `scratchpad/coord24/` desta sessão.
+
+**A pergunta.** No §5z9, nas subidas com n ≥ 401, o C31 passava do prazo de 15 s em grafos em que o MCQ terminava. Havia
+três explicações possíveis:
+- (a) razão de custo alta, que seria um furo na cota;
+- (b) trabalho que o contador de custo não cobre;
+- (c) outra coisa.
+
+**O que foi feito.** O subagente fez o seguinte [relato: subagente do item 24]:
+- repetiu as subidas (`TEMPO_MS=15000 node salva3.js mv 40,10 11 420 6`, a semente 12 e
+  `uniaomv "40,10;60;0.5" 16 420`) e guardou os 13 grafos em que o C31 estourava e o MCQ terminava (`est-*.json`);
+- guardou mais 2 grafos que travavam sem prazo (`trava-*.json`);
+- mediu tudo sem prazo (`node mede.js <grafo>`; tabela por `node tabela.js`).
+
+**Resultado: é (c).** Nos 13 grafos `est-*` da tabela que o coordenador imprimiu com `node tabela.js`:
+
+| | faixa |
+|---|---|
+| razão de custo C31 ÷ MCQ | 2,0567 a 2,1309 |
+| razão de tempo | 1,60 a 2,17 |
+| nós do C31 ÷ nós do MCQ | iguais, ±10 nós |
+| custo do teste de largura ÷ custo do MCQ inteiro | 1,057 a 1,131 |
+
+Nos 2 grafos que travavam, o próprio MCQ já leva minutos: 252 s e 529 s. A razão de tempo do C31 é cerca de 2
+[relato: subagente do item 24].
+
+**Leitura.**
+- A busca sorteia grafos em que o MCQ é caro. Neles, o C31 percorre a mesma árvore e paga em todo nó um teste de largura
+  que reprova. Isso dá C31 ≈ MCQ + teste ≈ 2·MCQ, o mesmo patamar dos DIMACS (1,96 no §5z9). Com prazo de 15 s, ele
+  estoura sempre que o MCQ passa de uns 7,5 s.
+- Não é furo da cota: 2,13 está longe de 22,8145.
+- Não é trabalho escondido: o perfil de CPU (`node --cpu-prof`) põe uns 3 a 5% do tempo fora do contador [relato:
+  subagente do item 24].
+- Não é coisa do C31. O coordenador rodou de novo o grafo `est-uniaomv-40_10_60_0.5-16-1.json` com `node mede.js`:
+  - C31: custo 438634775, contra MCQ 211267451, razão `2.0762`;
+  - com `B1_PINTA=0 TETO_PINTA=0` (o C27): o mesmo custo, 438634775.
+- O defeito estava na busca. Prazo de relógio não separa (a) de (c). Uma busca futura deve limitar por custo, por exemplo
+  23·custo(MCQ). Aí um estouro vira contraexemplo de verdade [juizo].
+
+**Decisão: o C31 é o padrão do script desde 2026-11-17.** O item 24 era a única condição que faltava (§5z9).
+- `PERFIL=C27` volta ao C27.
+- `PERFIL=antigo` continua voltando aos padrões de antes do §5z3.
+- Conferido pelo coordenador:
+  - `node misto-andador-cores.js familias MV` dá 6457 em MV(10,10), o número do C31 no §5z8;
+  - `PERFIL=C27 node misto-andador-cores.js familias MV` dá 21887, o do C27;
+  - `node misto-andador-cores.js conferir`, no padrão novo: "405537 execucoes em 36867 grafos … todas = forca bruta".
+- Os comandos de regeneração do §5z4 ao §5z8 agora precisam de `PERFIL=C27`.
+
+**O que não está feito.**
+- O custo do misto em grafos difíceis para o MCQ continua em cerca de 2 vezes o MCQ. O teste de largura que reprova em
+  todo nó é o gasto a cortar, e a cota não fala disso.
+- Sem parecer formal de `revisor-critico` pelo fluxo de tarefa.
+
 ## 6. Próximos passos sugeridos
 
 1. ~~Provar o "só se" do §2 para ciclos induzidos de comprimento ≥ 5.~~ Já estava feito no §5l (2026-11-09): o Lema
@@ -2289,6 +2345,9 @@ Nenhuma das duas foi medida.
 23. ~~C31 (§5z8): provar a cota sem o termo n²; fazer busca adversarial contra o C31; medir DIMACS; e só então decidir se
     ele vira o padrão do script.~~ Feito no §5z9: cota provada de 22,82·MCQ sem termo aditivo (o 20 da primeira prova
     caiu na revisão); pior razão achada 7,70; DIMACS empatados. O padrão continua C27 até o item 24.
-24. Pista do §5z9: em subidas com n ≥ 401, o C31 estoura o prazo onde o MCQ termina. Guardar esses grafos, medir o
+24. ~~Pista do §5z9: em subidas com n ≥ 401, o C31 estoura o prazo onde o MCQ termina. Guardar esses grafos, medir o
     custo do contador e o tempo, e decidir se é furo da cota ou trabalho que o contador não cobre. Resolvido isso, o
-    C31 vira o padrão do script.
+    C31 vira o padrão do script.~~ Feito no §5z10: nem furo nem trabalho escondido; os grafos são caros para o próprio MCQ
+    e o C31 custa cerca de 2 vezes ele (o C27 também). O C31 é o padrão desde 2026-11-17 (`PERFIL=C27` volta).
+25. Cortar o teste de largura que reprova em todo nó dos grafos difíceis para o MCQ (§5z10): é ele que põe o misto em
+    cerca de 2 vezes o MCQ ali e nos DIMACS.

@@ -4,7 +4,7 @@
 // estado_documental: rascunho
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-11-10
-// atualizado_em: 2026-11-14
+// atualizado_em: 2026-11-17
 // Item 6 do §6 de aresta-pascal-vizinhanca-2026-11-08.md (pedido do Guilherme, 2026-11-10): o misto do §5r.
 //  M(τ): o ramifica-e-corta com cores gulosas (regra MCQ de andador-clique-maximo.js / pior-caso-passos.js), mas em
 //   cada nó, com candidatos P (|P| ≥ τ+2), mede a largura gulosa das ausentes A[P] (eliminação por menor grau no
@@ -20,15 +20,19 @@
 // Uso: node misto-andador-cores.js conferir
 //      node misto-andador-cores.js familias [nomes] [arquivos DIMACS]
 //      node misto-andador-cores.js amostra "n:p:Q;..."
-// Ambiente: TEMPO_MS (prazo por execução, padrão 20000), PERFIL (padrão C27; PERFIL=antigo = TAUS "4,8,12,16,log" e
+// Ambiente: TEMPO_MS (prazo por execução, padrão 20000), PERFIL (padrão C31; PERFIL=C27 = o C27; PERFIL=antigo = TAUS "4,8,12,16,log" e
 //  tudo desligado, como até o §5z3).
 'use strict';
 // PERFIL (item 18 do §6, pedido do Guilherme em 2026-11-11): o padrão é o C27 do §5z3/§5z4. Cada chave do C27 que
 //  não veio no ambiente recebe o valor do C27 ANTES de qualquer leitura (inclusive a de CONTA_MF em
 //  andador-clique-maximo.js). Chave dada no ambiente vence. PERFIL=antigo não preenche nada: volta aos padrões
 //  desligados de antes, que é o que os comandos de regeneração do §5r ao §5z3 supõem.
+// Item 24 do §6 (2026-11-17): o padrão passa a ser o C31 = C27 + B1_PINTA=4 TETO_PINTA=4 (§5z9, cota provada de
+//  22,8145·MCQ sem termo aditivo). PERFIL=C27 volta ao C27 (B1_PINTA e TETO_PINTA ficam em 0, desligadas), que é o
+//  que os comandos de regeneração do §5z4 ao §5z8 supõem.
 const C27 = { COTA_DENTRO: '0', TAUS: 'c40', ORD_A: 'mg', CONTA_MF: '1', KAPPA: '1', BANCO0: '1', RAMO: '1', RETOMA: '1', RAIZ_TETO: '1', TETO: '1', TAU_PEQ: '4' };
-if (process.env.PERFIL !== 'antigo') for (const k in C27) if (process.env[k] === undefined) process.env[k] = C27[k];
+const C31 = Object.assign({}, C27, { B1_PINTA: '4', TETO_PINTA: '4' });
+if (process.env.PERFIL !== 'antigo') { const P = process.env.PERFIL === 'C27' ? C27 : C31; for (const k in P) if (process.env[k] === undefined) process.env[k] = P[k]; }
 const path = require('path');
 const W = require('./andador-clique-maximo.js');
 const { andar, compl, induz, mk, aleat, mulberry32, naoArestas, omegaBruta, lerDimacs, bits, baixo, pc, cheio, BIT, confere } = W;
@@ -150,7 +154,8 @@ const CORTA_FIM = process.env.CORTA_FIM === '1', PRECO_PULA = Number(process.env
 //  esses gastos à PINTURA do nó, que o MCQ puro também paga:
 //   B1_PINTA=c    → 1ª rodada da corrida com orçamento max(B1_PISO, c·pintura); B1_PISO (padrão 0).
 //   TETO_PINTA=c  → cada teste de largura gasta no máximo c·pintura (tem precedência sobre TETO).
-//  Padrão: desligadas (o C27 não muda). B1_PINTA só age no caminho KAPPA > 0 sem ADIADO, que é o do C27; nos outros
+//  Padrão até 2026-11-16: desligadas. Desde o item 24 (2026-11-17) o PERFIL padrão as liga em 4 (C31); PERFIL=C27
+//  as desliga. B1_PINTA só age no caminho KAPPA > 0 sem ADIADO, que é o do C27; nos outros
 //  dois (ADIADO=1, ou KAPPA=0) a corrida é chamada sem a pintura e usa o orçamento antigo.
 const B1_PINTA = Number(process.env.B1_PINTA || 0), B1_PISO = Number(process.env.B1_PISO || 0), TETO_PINTA = Number(process.env.TETO_PINTA || 0);
 const corre_tmax = tau => typeof tau === "string" && tau[0] === "c" ? Number(tau.slice(1)) : 0;

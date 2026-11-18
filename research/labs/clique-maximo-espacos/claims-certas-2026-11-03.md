@@ -2354,14 +2354,44 @@ do alvo; não há partição barata que feche ali. Os tempos das corridas com po
 máquina estava mais lenta (P:6 sem poda, 217024 ms numa corrida desta sessão; com `PODA=1`, 370167 ms horas depois, com
 as mesmas contagens nos passos sem poda). As contagens de "fecham" não dependem da máquina. `PODA` fica desligada.
 
+## 66. Há o que fechar nos vértices de folga 0 e 1? (acréscimo de 2026-11-17)
+
+Pedido do Guilherme: medir se o teto dos vértices de folga 0 e 1 está acima do clique exato da vizinhança, ou se
+não há o que fechar (M168). Script: `experimentos/corrida-final.js`, env `EXATO=lim`: na rodada 1 de cada passo da
+descida, para todo vértice v com teto − (m−1) igual a 0 ou 1, procura K_{m−1} em N(v) com `temCliqueLim` (limite de
+lim nós). "tem": achou, então v está num K_m e nenhum teto o mata. "não tem": a busca terminou sem achar, então ω(N(v))
+< m−1 e um teto perfeito mataria v. "indeciso": bateu no limite. Comando: `ESCADA=desce GULOSO=busca ORDENS=3
+ORDENS_DESCE=1 ADAPTA=20 LARGURA=8 SO_ESC=1 EXATO=200000 node experimentos/corrida-final.js P:6:40:0.7:11,P:8:40:0.7:12`
+(só a descida, sem a corrida: com `DESCE_JUNTO` a medida atrasa a descida e a escada vence antes, e a saída da
+descida se perde). [relato: saída `FINAL |`, chat de 2026-11-17; somas por `node -e` no mesmo chat.]
+
+| passo | vértices de folga 0 e 1 | tem | não tem | indeciso |
+|---|---|---|---|---|
+| P:6 m70 | 16 | 0 | 6 | 10 |
+| P:6 **m69** | 114 | 29 | 14 | 71 |
+| P:8 m104 | 2 | 0 | 0 | 2 |
+| P:8 m103 | 8 | 0 | 3 | 5 |
+| P:8 m102 | 79 | 0 | 73 | 6 |
+| P:8 **m101** | 119 | 2 | **87** | 30 |
+
+**M169.** Em P:8 m101, 87 dos 119 vértices de folga 0 e 1 não estão em nenhum K_101: a busca prova isso dentro do
+limite, e o teto não. Há o que fechar, e a busca exata limitada fecha onde o teto não fecha.
+
+**M170.** Em P:6 m69 a resposta é outra: 29 dos 114 estão num K_69 de verdade e não morrem com teto nenhum, e 71
+ficam indecisos com 200000 nós.
+
+**M171.** A medida é cara: 437983 ms em m69 e 763033 ms em m101, em média 3842 e 6412 ms por vértice. A maior parte
+deve vir dos indecisos, que gastam o limite inteiro. [hipotese] Com limite pequeno, a busca pode servir de teste de
+morte: quem ela prova "não tem" morre, com prova exata; quem bate no limite segue vivo.
+
 ## Próximo passo
 
 - Nos sorteados densos, o custo está no descascar de nível 2 (milhares de escadas). Medir se um teto mais barato
   por aresta (degrau só até r pequeno) basta ali, já que a busca comum gasta só 6486 a 49219 nós.
 - Para comparar opções de ganho pequeno, medir a variação da máquina antes: rodar a mesma configuração duas vezes nos
   38 e usar a faixa dos que a busca comum vence como régua (M162).
-- No passo m = ω, o teto por peças fica 1 ou 2 acima do alvo (M168). Medir quanto o teto de cada vértice de folga 0
-  e 1 fica acima de ω(N(v)) exato, para saber se falta teto melhor ou se não há o que fechar.
+- Usar a busca limitada como teste de morte nos vértices de folga 0 e 1 (M171): medir o custo por limite (1000, 5000,
+  20000 nós) e quantos ela mata em P:8 m101 e P:6 m69.
 - Nas rodadas 2 em diante, testar de novo só os vértices que perderam vizinho desde o último teste (M157). [hipotese]
   Nas junções quase todo vértice é vizinho de um morto, e o ganho pode ser pequeno; medir antes.
 - Escada em largura também dentro do descascar (cada vizinhança), e medir contra a de 1 ordem por vizinhança.

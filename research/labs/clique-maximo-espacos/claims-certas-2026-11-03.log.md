@@ -82,3 +82,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | 64 | 2026-11-17 | arquiteto | ordem do dono em chat, 2026-11-14 | extensao | §63: ADAPTA_UMA=1 decide o ADAPTA uma vez na descida; 1,08x e 1,09x nos camuflados com 3 corridas; fica desligada até os 38 | a8f80dae7a81 |
 | 65 | 2026-11-17 | arquiteto | ordem do dono em chat, 2026-11-17 | extensao | §64: ADAPTA_UMA nos 38 grafos; mesmo ω, efeito dentro da variação da máquina; opção fica desligada | 3ccd7cbe5334 |
 | 66 | 2026-11-17 | arquiteto | ordem do dono em chat, 2026-11-17 | extensao | §65: perfil do teto no passo m = ω; CACHE_P e PODA medidos, nenhum fecha no passo m = ω; ficam desligados | bf36eecbbe6a |
+| 67 | 2026-11-17 | arquiteto | ordem do dono em chat, 2026-11-17 | extensao | §66: busca exata limitada em N(v) nos vértices de folga 0 e 1; em P:8 m101 87 de 119 não estão em K_101; em P:6 m69 29 estão | ba18b0ba3e5c |

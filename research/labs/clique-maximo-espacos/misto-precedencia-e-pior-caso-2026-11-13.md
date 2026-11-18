@@ -704,6 +704,10 @@ Saídas: `mv-grade.txt`, `sub-*.txt`, `fam-C27.txt`, `fam-C27MA.txt`.
 
 ## Pior caso: estado depois da revisão
 
+> **Nota de 2026-11-17:** o padrão de `misto-andador-cores.js` passou a ser o C31, com cota provada de 22,8145·MCQ
+> sem termo aditivo (§5z9 e §5z10 de [[research/labs/clique-maximo-espacos/aresta-pascal-vizinhanca-2026-11-08.md]]).
+> Os comandos deste relatório que chamam o script precisam agora de `PERFIL=C27` para reproduzir os números do C27.
+
 O anexo C é o relatório do subagente (opus). Um segundo subagente (opus), instruído a refutar, releu o código linha
 a linha e procurou violações. Não derrubou nenhum lema. O que fica, com as ressalvas dele:
 

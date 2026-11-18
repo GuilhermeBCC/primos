@@ -1719,6 +1719,9 @@ scratchpad, mesmos alvos do §5z2. Razões por `node tempos.js` e `node medias.j
 
 ## 5z4. Larguras 3 a 8 com três sementes: o τ' = 4 quase não perde, e o misto fica abaixo de 2× o MCQ (2026-11-11)
 
+> **Nota de 2026-11-17 (§5z10):** o padrão do script passou a ser o C31. Para regenerar os números desta seção e das
+> seções até o §5z8, acrescente `PERFIL=C27` aos comandos. Do §5r ao §5z3 vale `PERFIL=antigo`, como antes.
+
 Item 16 do §6. Ver se o τ' = 4 do §5z3 (C27) está ajustado à junção de C5, com larguras maiores e mais sementes.
 
 **Famílias.** Medidas com uma cópia do script em `scratchpad/item16/`. Desde o item 17 elas estão em
@@ -2245,17 +2248,24 @@ três explicações possíveis:
 | nós do C31 ÷ nós do MCQ | iguais, ±10 nós |
 | custo do teste de largura ÷ custo do MCQ inteiro | 1,057 a 1,131 |
 
-Nos 2 grafos que travavam, o próprio MCQ já leva minutos: 252 s e 529 s. A razão de tempo do C31 é cerca de 2
-[relato: subagente do item 24].
+Nos 2 grafos que travavam, o próprio MCQ já leva minutos: 252 s e 529 s [relato: subagente do item 24].
+
+Os 13 grafos não são 13 casos independentes. São o resíduo de uma busca que **maximiza** a razão, então "caros para o
+MCQ" vale por construção. Além disso, os 4 grafos `est-uniaomv-…-16-{1..4}` são quase o mesmo grafo (razão 2,0762 a
+2,0764). Na prática, são cerca de 8 casos distintos [relato: revisor do item 24].
+
+A razão de **tempo** depende da carga da máquina. O subagente rodou 6 processos juntos e mediu de 1,60 a 2,17. O
+revisor rodou com menos carga e mediu 2,84 e 2,62 em dois desses grafos [relato: revisor do item 24]. Mesmo assim fica
+longe de 22,8145.
 
 **Leitura.**
 - A busca sorteia grafos em que o MCQ é caro. Neles, o C31 percorre a mesma árvore e paga em todo nó um teste de largura
   que reprova. Isso dá C31 ≈ MCQ + teste ≈ 2·MCQ, o mesmo patamar dos DIMACS (1,96 no §5z9). Com prazo de 15 s, ele
-  estoura sempre que o MCQ passa de uns 7,5 s.
+  estoura quando o MCQ passa de uns 7 a 8 s, mas esse limite depende do relógio.
 - Não é furo da cota: 2,13 está longe de 22,8145.
 - Não é trabalho escondido: o perfil de CPU (`node --cpu-prof`) põe uns 3 a 5% do tempo fora do contador [relato:
   subagente do item 24].
-- Não é coisa do C31. O coordenador rodou de novo o grafo `est-uniaomv-40_10_60_0.5-16-1.json` com `node mede.js`:
+- Não parece ser coisa do C31. A evidência é de um grafo só. O coordenador rodou de novo o grafo `est-uniaomv-40_10_60_0.5-16-1.json` com `node mede.js`:
   - C31: custo 438634775, contra MCQ 211267451, razão `2.0762`;
   - com `B1_PINTA=0 TETO_PINTA=0` (o C27): o mesmo custo, 438634775.
 - O defeito estava na busca. Prazo de relógio não separa (a) de (c). Uma busca futura deve limitar por custo, por exemplo
@@ -2268,7 +2278,11 @@ Nos 2 grafos que travavam, o próprio MCQ já leva minutos: 252 s e 529 s. A raz
   - `node misto-andador-cores.js familias MV` dá 6457 em MV(10,10), o número do C31 no §5z8;
   - `PERFIL=C27 node misto-andador-cores.js familias MV` dá 21887, o do C27;
   - `node misto-andador-cores.js conferir`, no padrão novo: "405537 execucoes em 36867 grafos … todas = forca bruta".
-- Os comandos de regeneração do §5z4 ao §5z8 agora precisam de `PERFIL=C27`.
+- Os comandos de regeneração do §5z4 ao §5z8, e os do relatório de pior caso, agora precisam de `PERFIL=C27`. Há uma
+  nota datada no começo do §5z4 e no relatório.
+- **O C31 não ganha em todo lugar.** Em `amostra "30:0.5:20"`, o C31 custa 2926 e o C27 custa 2270 (`node
+  misto-andador-cores.js amostra "30:0.5:20"` e o mesmo com `PERFIL=C27`). São cerca de 29% a mais. É o mesmo
+  padrão das 18 linhas do §5z8 em que o C31 perde para o C27. O padrão foi escolhido pelo pior caso, não pela média.
 
 **O que não está feito.**
 - O custo do misto em grafos difíceis para o MCQ continua em cerca de 2 vezes o MCQ. O teste de largura que reprova em

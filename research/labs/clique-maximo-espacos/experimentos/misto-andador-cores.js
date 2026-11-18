@@ -20,7 +20,7 @@
 // Uso: node misto-andador-cores.js conferir
 //      node misto-andador-cores.js familias [nomes] [arquivos DIMACS]
 //      node misto-andador-cores.js amostra "n:p:Q;..."
-// Ambiente: TEMPO_MS (prazo por execução, padrão 20000), PERFIL (padrão C31; PERFIL=C27 = o C27; PERFIL=antigo = TAUS "4,8,12,16,log" e
+// Ambiente: TEMPO_MS (prazo por execução, padrão 20000), PERFIL (padrão C32; PERFIL=C31 ou PERFIL=C27 voltam a eles; PERFIL=antigo = TAUS "4,8,12,16,log" e
 //  tudo desligado, como até o §5z3).
 'use strict';
 // PERFIL (item 18 do §6, pedido do Guilherme em 2026-11-11): o padrão é o C27 do §5z3/§5z4. Cada chave do C27 que
@@ -31,8 +31,10 @@
 //  22,8145·MCQ sem termo aditivo). PERFIL=C27 volta ao C27 (B1_PINTA e TETO_PINTA ficam em 0, desligadas), que é o
 //  que os comandos de regeneração do §5z4 ao §5z8 supõem.
 const C27 = { COTA_DENTRO: '0', TAUS: 'c40', ORD_A: 'mg', CONTA_MF: '1', KAPPA: '1', BANCO0: '1', RAMO: '1', RETOMA: '1', RAIZ_TETO: '1', TETO: '1', TAU_PEQ: '4' };
+// Item 25 (2026-11-17): o padrão passa a ser o C32 = C31 + PARA=1 RECUO=2 (§5z11). PERFIL=C31 volta ao C31.
 const C31 = Object.assign({}, C27, { B1_PINTA: '4', TETO_PINTA: '4' });
-if (process.env.PERFIL !== 'antigo') { const P = process.env.PERFIL === 'C27' ? C27 : C31; for (const k in P) if (process.env[k] === undefined) process.env[k] = P[k]; }
+const C32 = Object.assign({}, C31, { PARA: '1', RECUO: '2' });
+if (process.env.PERFIL !== 'antigo') { const P = { C27, C31, C32 }[process.env.PERFIL || 'C32'] || C32; for (const k in P) if (process.env[k] === undefined) process.env[k] = P[k]; }
 const path = require('path');
 const W = require('./andador-clique-maximo.js');
 const { andar, compl, induz, mk, aleat, mulberry32, naoArestas, omegaBruta, lerDimacs, bits, baixo, pc, cheio, BIT, confere } = W;
@@ -70,6 +72,7 @@ function palavras(A) { let r = PALAVRAS.get(A); if (r) return r; const n = A.len
   for (let v = 0; v < n; v++) { let x = A[v]; for (let k = 0; k < G; k++) { W[v * G + k] = Number(x & 0xffffffffn); x >>= 32n; } }
   r = { W, G }; PALAVRAS.set(A, r); return r; }
 function largAte1(A, P, tau, ate) { const vs = bits(P), m = vs.length;
+  if (PARA && (CORTA_FIM ? m > tau + 1 : m > 1) && ate - MX.custo < (CORTA_FIM ? m - tau - 2 : m - 1) * (PESO_K ? (A.length + 31) >>> 5 : 1)) return false; // PARA: aprovar custa ≥ m−1 passos antes do último (com CORTA_FIM, ≥ m−τ−2: o laço aprova em resta = τ+1 sem olhar o orçamento; correção D1 do revisor do item 25)
   if (CEDO && m > 0) { // 1º passo direto no BigInt, sem montar a tabela. Se ele já reprova, cobra a mesma varredura que
     //  largAte0 cobraria (m unidades, nunca há grau 0 aqui porque bd > τ ≥ 0) e sai; se aprova, não cobra nada: o laço
     //  abaixo refaz e cobra o 1º passo do jeito de sempre. O custo contado fica igual ao de largAte0.
@@ -84,11 +87,12 @@ function largAte1(A, P, tau, ate) { const vs = bits(P), m = vs.length;
     if (MX.custo > ate) { MX.largAbort = (MX.largAbort || 0) + 1; return false; }
     let v = -1, bd = Infinity;
     varre: for (let k = 0; k < K; k++) { let x = vivo[k];
-      while (x) { const b = x & -x, w = (k << 5) + 31 - Math.clz32(b); x ^= b; MX.custo += UK;
+      while (x) { const b = x & -x, w = (k << 5) + 31 - Math.clz32(b); x ^= b; MX.custo += UK; if (PARA && MX.custo > ate && resta > 1 && !(CORTA_FIM && resta - 1 <= tau + 1)) return false; // PARA: o passo seguinte abortaria
         let d = 0; const o = LOC[w] * K; for (let t = 0; t < K; t++) d += pc32(h[o + t] & vivo[t]);
         if (d < bd) { bd = d; v = w; if (d === 0) break varre; } } }
     if (bd > tau) return false;
     let s = 0; const ov = LOC[v] * K; for (let k = 0; k < K; k++) { let x = h[ov + k] & vivo[k]; while (x) { const b = x & -x; x ^= b; S[s++] = (k << 5) + 31 - Math.clz32(b); } }
+    if (PARA && MX.custo + s * s > ate && resta > 1 && !(CORTA_FIM && resta - 1 <= tau + 1)) return false; // PARA: idem, sem pagar o preenchimento
     MX.custo += s * s;
     for (let i = 0; i < s; i++) { const oi = LOC[S[i]] * K; for (let j = 0; j < s; j++) if (j !== i) h[oi + (S[j] >>> 5)] |= 1 << (S[j] & 31); }
     vivo[v >>> 5] &= ~(1 << (v & 31)); }
@@ -158,6 +162,19 @@ const CORTA_FIM = process.env.CORTA_FIM === '1', PRECO_PULA = Number(process.env
 //  as desliga. B1_PINTA só age no caminho KAPPA > 0 sem ADIADO, que é o do C27; nos outros
 //  dois (ADIADO=1, ou KAPPA=0) a corrida é chamada sem a pintura e usa o orçamento antigo.
 const B1_PINTA = Number(process.env.B1_PINTA || 0), B1_PISO = Number(process.env.B1_PISO || 0), TETO_PINTA = Number(process.env.TETO_PINTA || 0);
+// Item 25 do §6 (2026-11-17): nos grafos difíceis para o MCQ o C31 paga em todo nó um teste de largura que reprova ou
+//  para no orçamento (soma ≈ 1,06 a 1,13 × o MCQ inteiro, §5z10). Duas chaves, desligadas por padrão:
+//   PARA=1   → o teste para assim que não pode mais aprovar: orçamento < m−1 antes de começar (aprovar custa ≥ m−1
+//              antes do último passo), ou orçamento já estourado com ≥ 2 vértices por eliminar (o passo seguinte
+//              abortaria). A resposta do teste é a mesma (false); deixa de pagar o resto do passo e o preenchimento.
+//              Com PARA, todo teste custa ≤ max(0, orçamento) + UK (UK = 1 no padrão; maior com PESO_K=1).
+//   RECUO=J  → cada teste sem aprovação no caminho dobra o intervalo até o próximo teste nesse caminho: com k testes
+//              reprovados no caminho, o nó só testa se pulou 2^min(k−1,J) − 1 nós desde o último (J = 0: desligado).
+//  As duas só pulam um teste ou baixam o seu gasto; não tocam em best, P nem na corrida. Mas o teste mais barato
+//  muda o saldo do banco que irmãos e filhos recebem, e por isso pode mudar QUAIS nós correm: a decisão é igual por
+//  teste, não por execução (revisor do item 25: em 103 de 3000 grafos o número de corridas mudou).
+//  Padrão desde 2026-11-17 (item 25): PARA=1 RECUO=2 (perfil C32 = C31 + essas duas). PERFIL=C31 as desliga.
+const PARA = process.env.PARA === '1', RECUO = Number(process.env.RECUO || 0);
 const corre_tmax = tau => typeof tau === "string" && tau[0] === "c" ? Number(tau.slice(1)) : 0;
 const ORC_M = new Error('ORC_M');
 function misto(g, tau) { const A = compl(g); let best = 0, limM = Infinity, banco = BANCO0 * (g.length * g.length + (ADIADO || RHO >= 0 ? 0 : (corre_tmax(tau) ** 2) * g.length));
@@ -188,7 +205,7 @@ function misto(g, tau) { const A = compl(g); let best = 0, limM = Infinity, banc
     for (;;) {
       if (ORDEM === 'MA') { if (tentaM() || tentaA()) return; } else { if (tentaA() || tentaM()) return; }
       b *= 2; MX.rodadas++; } };
-  const expande = (tam, P) => { MX.nos++; confere();
+  const expande = (tam, P, hk = 0, hz = 0) => { MX.nos++; confere(); let nk = hk, nz = hz + 1; // RECUO: hk testes reprovados no caminho, hz nós desde o último teste
     if (!P) { if (tam > best) best = tam; return; }
     const m = pc(P);
     let cores = null;
@@ -198,7 +215,8 @@ function misto(g, tau) { const A = compl(g); let best = 0, limM = Infinity, banc
         if (!ADIADO) { let passa = true;
           if (MMD) { const v12 = process.env.MMD_LIM === "tau"; /* MMD_LIM=tau: versão C12 do §5v (limite τ em todo nó, raiz recalculada) */ const lim = RHO >= 0 && !v12 ? RHO * tmax : tmax; if (tam === 0 && MX.mmdRaiz !== undefined && !v12) passa = MX.mmdRaiz <= lim; // raiz: MMD+ já calculada no início, sem cobrar de novo
             else if (banco >= m * m) { const c3 = MX.custo; passa = mmdMais(A, P) <= lim; banco -= MX.custo - c3; } else passa = false; if (!passa) MX.filtroMMD = (MX.filtroMMD || 0) + 1; }
-          if (passa) { const c2 = MX.custo; const ok = TAU_PEQ && m <= tmax + 1 ? largAte(A, P, TAU_PEQ, teto >= 0 ? teto : banco) : PRECO_PULA && m <= tmax + 1 ? (banco >= PRECO_PULA * m * m ? (banco -= PRECO_PULA * m * m, true) : false) : PULA && m <= tmax + 1 ? true : largAte(A, P, tmax, teto >= 0 ? teto : RAIZ_TETO && tam === 0 ? Math.min(banco, RAIZ_TETO * m * m) : banco); banco -= MX.custo - c2; if (ok) { corrida(tam, P, pintaC); return; } } }
+          if (RECUO && hk > 0 && hz + 1 < 2 ** Math.min(hk - 1, RECUO)) passa = false; // RECUO: pula o teste
+          else if (passa) { const c2 = MX.custo; const ok = TAU_PEQ && m <= tmax + 1 ? largAte(A, P, TAU_PEQ, teto >= 0 ? teto : banco) : PRECO_PULA && m <= tmax + 1 ? (banco >= PRECO_PULA * m * m ? (banco -= PRECO_PULA * m * m, true) : false) : PULA && m <= tmax + 1 ? true : largAte(A, P, tmax, teto >= 0 ? teto : RAIZ_TETO && tam === 0 ? Math.min(banco, RAIZ_TETO * m * m) : banco); banco -= MX.custo - c2; if (ok) { corrida(tam, P, pintaC); return; } nk = hk + 1; nz = 0; } }
         else { // item 9 (§5v): só começa o que o banco já paga inteiro; MMD+ (cota inferior) filtra antes do teste caro
           let passa = true;
           if (MMD) { if (banco >= m * m) { const c3 = MX.custo; passa = mmdMais(A, P) <= tmax; banco -= MX.custo - c3; if (!passa) MX.filtroMMD = (MX.filtroMMD || 0) + 1; } else passa = false; }
@@ -211,8 +229,8 @@ function misto(g, tau) { const A = compl(g); let best = 0, limM = Infinity, banc
       if (tam + r > best) best = tam + r; return; } }
     const [ordem, cor] = cores || gulosaCores(P, g);
     for (let i = ordem.length - 1; i >= 0; i--) { if (tam + cor[i] <= best) return; const v = ordem[i]; MX.custo += pc(P);
-      if (RAMO) { const tot = banco, parte = Math.floor(tot / (i + 1)); banco = parte; expande(tam + 1, P & g[v]); banco = tot - parte + banco; } // item 10 (§5w): o filho só gasta a sua parte; a sobra volta ao pai
-      else expande(tam + 1, P & g[v]);
+      if (RAMO) { const tot = banco, parte = Math.floor(tot / (i + 1)); banco = parte; expande(tam + 1, P & g[v], nk, nz); banco = tot - parte + banco; } // item 10 (§5w): o filho só gasta a sua parte; a sobra volta ao pai
+      else expande(tam + 1, P & g[v], nk, nz);
       P &= ~BIT[v]; MX.custo++; } };
   expande(0, cheio(g.length)); return best; }
 function rodaMisto(g, tau) { MX = { nos: 0, custo: 0, trocas: 0, venceA: 0, venceM: 0, rodadas: 0 }; W.setLimCusto(Infinity); W.setST(W.novoST()); W.setPrazo(Date.now() + TEMPO); const t0 = Date.now(); let w = null;

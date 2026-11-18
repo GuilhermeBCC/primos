@@ -2289,6 +2289,100 @@ longe de 22,8145.
   todo nó é o gasto a cortar, e a cota não fala disso.
 - Sem parecer formal de `revisor-critico` pelo fluxo de tarefa.
 
+## 5z11. Item 25: o teste de largura para cedo, e espaça depois de reprovar (C32) (2026-11-17)
+
+Pedido do Guilherme ("Sim, item 25"). Os trabalhos pesados foram feitos por subagentes: um opus propôs e mediu as
+regras, e outro opus fez a revisão adversarial. O coordenador rodou de novo os números principais. Os arquivos estão
+em `scratchpad/coord25/` desta sessão.
+
+**O que o custo do teste é de fato.** No §5z10 o teste parecia "reprovar em todo nó". Medido, quase todo o gasto vem
+de testes com τ = 40 que **param no orçamento**: gastam o crédito inteiro do banco e ainda pagam o estouro do último
+passo, de até m + 1600. No est-mv-11-1, isso é 280901209 de 280945014; no p_hat300-2, 92,9% (`MEDE_LACO=1 node
+mede.js`) [relato: subagente do item 25]. Em 65.365 testes cujo pai reprovou, só 4 aprovaram (`node mono.js`)
+[relato: subagente do item 25].
+
+**Duas chaves novas** em `experimentos/misto-andador-cores.js`:
+- **`PARA=1`.** O teste para assim que não pode mais aprovar. Há três cortes:
+  - o orçamento é menor que o mínimo que aprovar custa, que é m−1 passos;
+  - o orçamento já estourou e ainda faltam 2 ou mais vértices;
+  - o preenchimento não cabe.
+
+  A resposta do teste é a mesma, mas ele custa no máximo o orçamento + UK.
+- **`RECUO=J`.** A cada teste que não aprova num caminho, o intervalo até o próximo teste nesse caminho dobra, até
+  2^J. Esta regra pode pular um teste que aprovaria.
+
+**C32 = C31 + `PARA=1 RECUO=2`. É o padrão do script desde 2026-11-17.** `PERFIL=C31` e `PERFIL=C27` voltam aos
+perfis anteriores.
+
+**Medições.**
+
+| grafo | MCQ | C31 | C31 + `PARA` | C32 | comando |
+|---|--:|--:|--:|--:|---|
+| est-uniaomv-…-16-1 (n = 461) | 211267451 | 438634775 (2,08) | 396571913 (1,88) | 216656349 (**1,03**) | `node mede.js` em coord25 |
+| p_hat300-2 | 71301612 | 138083505 (1,94) | — | 91619276 (**1,28**) | idem |
+
+Pior razão contra o MCQ nos 4 grafos `est-*` mais os 7 DIMACS: C31 2,131; `PARA` 1,954; C32 1,558 [relato: subagente
+do item 25, `varre.sh` e `tabela.js`].
+
+Todas as famílias do script, 61 linhas, prazo de 10 s (`compara.js`) [relato: subagente do item 25]:
+
+| perfil | pior razão | melhor que o C31 | pior que o C31 | estouro novo |
+|---|--:|--:|--:|--:|
+| `PARA` | 4,3068 | 22 | 0 | 0 |
+| C32 | — | 23 | 1 | 0 |
+
+A linha em que o C32 perde é a JK8 t=4. Lá o C32 custa 1,83 vezes o C31, e ainda assim muito menos que o MCQ: sem
+prazo, 54,6 M contra 31,3 M do C31 e 485,8 M do MCQ.
+
+Conferido pelo coordenador:
+- `PERFIL=C31 node misto-andador-cores.js familias MV` dá 6457 em MV(10,10), o número do §5z8;
+- `PERFIL=C27` dá 21887;
+- o C32 dá 6339 em MV(10,10) e 61661 em MV(26,19);
+- em `amostra "30:0.5:20"`, o C32 custa 1991, contra 2926 do C31 e 2270 do C27. O C32 desfaz a perda do C31 contra o
+  C27 apontada no §5z10.
+
+**Regras rejeitadas** [relato: subagente do item 25]. Pioras de 93 a 888 vezes o C31, e estouros onde o C31 terminava:
+- `KAPPA` < 1;
+- teto que decai com a profundidade.
+
+As junções JB, JC e JK precisam do crédito do banco para aprovar perto da raiz. Já "pular quando o pai reprovou por
+muito" nunca disparou.
+
+**Cota.** A cota de 22,8145·MCQ, sem termo aditivo, continua valendo [relato: subagente e revisor do item 25].
+- Muda só o Lema T: teste(x) ≤ max(0, lim) + UK, e um nó que não testa paga 0 de teste.
+- O nó sem corrida cai de 9,80 para 5,143.
+- O nó de corrida, onde mora o 22,8145, não muda: ali o teste aprovou, e nenhuma das chaves toca em teste que aprova.
+- O Lema 1 vale para qualquer conjunto de nós que correm.
+
+Nenhuma regra que só mexe em teste que não aprova consegue baixar o 22,8145.
+
+**Revisão adversarial (opus): APROVA COM CORREÇÕES.**
+- **D1, defeito real.** Com `CORTA_FIM=1`, o primeiro corte da `PARA` cortava testes que aprovariam (`env CORTA_FIM=1
+  node ver-para.js 4000 7`: 5965 divergências em 51363 casos) [relato: revisor]. O laço aprova em resta = τ+1 sem olhar
+  o orçamento. Corrigido no script: com `CORTA_FIM`, o mínimo é m−τ−2 passos, e o corte só age com m > τ+1. No C32
+  (`CORTA_FIM` desligado) eram 0 divergências.
+- **D2.** O estouro é + UK, e não + 1. Com `PESO_K=1` chega a 2. Comentário corrigido.
+- **D3.** As chaves mudam o saldo do banco que irmãos e filhos recebem, e por isso podem mudar quais nós correm. Em 103
+  de 3000 grafos o número de corridas mudou, e a `PARA` sozinha chegou a 1,1241 vezes o C31 (`node busca-p.js 3000 6
+  60`) [relato: revisor]. Isso não quebra a cota. Comentário corrigido.
+- **Busca do revisor** em grafos "camadas", feitos para empurrar o nó estreito para a profundidade em que o `RECUO`
+  pula, e em 300 aleatórios. Nenhum caso muito pior que o C31: C32 ÷ C31 ficou entre 0,093 e 1,001. Nenhum acima da
+  cota. As versões grandes estouraram o prazo e ficaram inconclusivas [relato: revisor].
+
+**Correção do resultado.** O coordenador rodou de novo:
+- `node misto-andador-cores.js conferir`, no padrão C32 já com a correção D1: "405537 execucoes em 36867 grafos … todas
+  = forca bruta". As corridas deram 76157 vencidas pelo andador e 34255 pelo MCQ, os mesmos números que o revisor teve
+  sem a correção. Com `CORTA_FIM` desligado, a correção não muda nada.
+- `CORTA_FIM=1 node misto-andador-cores.js conferir`: também "todas = forca bruta".
+
+**O que não está feito.**
+- O pior caso conhecido contra o MCQ continua o LEQUE2, com 7,70. Ele não depende do teste que reprova, e as chaves
+  não o mexem.
+- O `RECUO` não é "nunca pior" que o C31: a JK8 t=4 fica em 1,83 vezes o C31.
+- A constante foi reimpressa pelo coordenador (`node constantes3.js`: "(c) max = 22.8145 em m = 136"), mas a
+  montagem dela não foi refeita com o Lema T novo. Aqui vale a leitura dos dois subagentes.
+- Sem parecer formal de `revisor-critico` pelo fluxo de tarefa.
+
 ## 6. Próximos passos sugeridos
 
 1. ~~Provar o "só se" do §2 para ciclos induzidos de comprimento ≥ 5.~~ Já estava feito no §5l (2026-11-09): o Lema
@@ -2363,5 +2457,9 @@ longe de 22,8145.
     custo do contador e o tempo, e decidir se é furo da cota ou trabalho que o contador não cobre. Resolvido isso, o
     C31 vira o padrão do script.~~ Feito no §5z10: nem furo nem trabalho escondido; os grafos são caros para o próprio MCQ
     e o C31 custa cerca de 2 vezes ele (o C27 também). O C31 é o padrão desde 2026-11-17 (`PERFIL=C27` volta).
-25. Cortar o teste de largura que reprova em todo nó dos grafos difíceis para o MCQ (§5z10): é ele que põe o misto em
-    cerca de 2 vezes o MCQ ali e nos DIMACS.
+25. ~~Cortar o teste de largura que reprova em todo nó dos grafos difíceis para o MCQ (§5z10): é ele que põe o misto em
+    cerca de 2 vezes o MCQ ali e nos DIMACS.~~ Feito no §5z11: `PARA=1 RECUO=2` (C32, padrão desde 2026-11-17); pior razão em
+    grafos difíceis e DIMACS de 2,131 para 1,558, cota de 22,8145·MCQ mantida.
+26. O pior caso conhecido contra o MCQ é o LEQUE2, com 7,70 (§5z9). Ele vem de "pinta, testa e aprova, o andador perde,
+    o MCQ pinta de novo" em cada filho, e não do teste que reprova. Atacar esse mecanismo, ou provar que ~7,7 é o
+    patamar.

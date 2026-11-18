@@ -4,7 +4,7 @@
 // estado_documental: rascunho
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-11-10
-// atualizado_em: 2026-11-17
+// atualizado_em: 2026-11-18
 // Item 6 do §6 de aresta-pascal-vizinhanca-2026-11-08.md (pedido do Guilherme, 2026-11-10): o misto do §5r.
 //  M(τ): o ramifica-e-corta com cores gulosas (regra MCQ de andador-clique-maximo.js / pior-caso-passos.js), mas em
 //   cada nó, com candidatos P (|P| ≥ τ+2), mede a largura gulosa das ausentes A[P] (eliminação por menor grau no
@@ -20,7 +20,7 @@
 // Uso: node misto-andador-cores.js conferir
 //      node misto-andador-cores.js familias [nomes] [arquivos DIMACS]
 //      node misto-andador-cores.js amostra "n:p:Q;..."
-// Ambiente: TEMPO_MS (prazo por execução, padrão 20000), PERFIL (padrão C32; PERFIL=C31 ou PERFIL=C27 voltam a eles; PERFIL=antigo = TAUS "4,8,12,16,log" e
+// Ambiente: TEMPO_MS (prazo por execução, padrão 20000), PERFIL (padrão C33; PERFIL=C32, C31 ou C27 voltam a eles; PERFIL=antigo = TAUS "4,8,12,16,log" e
 //  tudo desligado, como até o §5z3).
 'use strict';
 // PERFIL (item 18 do §6, pedido do Guilherme em 2026-11-11): o padrão é o C27 do §5z3/§5z4. Cada chave do C27 que
@@ -34,7 +34,10 @@ const C27 = { COTA_DENTRO: '0', TAUS: 'c40', ORD_A: 'mg', CONTA_MF: '1', KAPPA: 
 // Item 25 (2026-11-17): o padrão passa a ser o C32 = C31 + PARA=1 RECUO=2 (§5z11). PERFIL=C31 volta ao C31.
 const C31 = Object.assign({}, C27, { B1_PINTA: '4', TETO_PINTA: '4' });
 const C32 = Object.assign({}, C31, { PARA: '1', RECUO: '2' });
-if (process.env.PERFIL !== 'antigo') { const P = { C27, C31, C32 }[process.env.PERFIL || 'C32'] || C32; for (const k in P) if (process.env[k] === undefined) process.env[k] = P[k]; }
+// Item 26 (2026-11-18): o padrão passa a ser o C33 = C32 + PODA=1 REUSA=1 ORDEM=MA (§5z12; cota 5,2035·MCQ sem termo
+//  aditivo, contra 22,8145 do C32). PERFIL=C32 volta ao C32.
+const C33 = Object.assign({}, C32, { PODA: '1', REUSA: '1', ORDEM: 'MA' });
+if (process.env.PERFIL !== 'antigo') { const P = { C27, C31, C32, C33 }[process.env.PERFIL || 'C33'] || C33; for (const k in P) if (process.env[k] === undefined) process.env[k] = P[k]; }
 const path = require('path');
 const W = require('./andador-clique-maximo.js');
 const { andar, compl, induz, mk, aleat, mulberry32, naoArestas, omegaBruta, lerDimacs, bits, baixo, pc, cheio, BIT, confere } = W;
@@ -175,9 +178,16 @@ const B1_PINTA = Number(process.env.B1_PINTA || 0), B1_PISO = Number(process.env
 //  teste, não por execução (revisor do item 25: em 103 de 3000 grafos o número de corridas mudou).
 //  Padrão desde 2026-11-17 (item 25): PARA=1 RECUO=2 (perfil C32 = C31 + essas duas). PERFIL=C31 as desliga.
 const PARA = process.env.PARA === '1', RECUO = Number(process.env.RECUO || 0);
+// Item 26 do §6 (2026-11-18): no LEQUE2 cada filho da raiz é fechado pelo MCQ só com a pintura (cores ≤ recorde), mas o
+//  misto pinta, testa, corre o andador e o MCQ da corrida pinta de novo. Chaves, desligadas por padrão:
+//   PODA=1   → depois de pintar, se tam + (maior cor) ≤ best o nó fecha ali: é o 1º corte do laço do MCQ, feito antes
+//              do teste e da corrida em vez de depois. Não toca em best nem na árvore (o MCQ fecharia o mesmo nó).
+//   REUSA=1  → a corrida entrega ao 1º quadro do puroG a pintura já feita no nó (mesmo P, mesmo g: mesma pintura).
+//   ADAPTA=1 → a corrida começa pelo lado (AM ou MA) que venceu a corrida anterior; a primeira usa ORDEM.
+const PODA = process.env.PODA === '1', REUSA = process.env.REUSA === '1', ADAPTA = process.env.ADAPTA === '1'; let ULT = 'AM';
 const corre_tmax = tau => typeof tau === "string" && tau[0] === "c" ? Number(tau.slice(1)) : 0;
 const ORC_M = new Error('ORC_M');
-function misto(g, tau) { const A = compl(g); let best = 0, limM = Infinity, banco = BANCO0 * (g.length * g.length + (ADIADO || RHO >= 0 ? 0 : (corre_tmax(tau) ** 2) * g.length));
+function misto(g, tau) { ULT = ORDEM; const A = compl(g); let best = 0, limM = Infinity, banco = BANCO0 * (g.length * g.length + (ADIADO || RHO >= 0 ? 0 : (corre_tmax(tau) ** 2) * g.length));
   if (RHO >= 0 && !ADIADO && g.length) { const c0 = MX.custo; const d = mmdMais(A, cheio(g.length)); // crédito da raiz (item 9, §5v): n·τ² só se MMD+(A) ≤ RHO·τ; o custo da MMD+ entra no custo
     MX.mmdRaiz = d; if (d <= RHO * corre_tmax(tau)) banco += BANCO0 * (corre_tmax(tau) ** 2) * g.length;
     if (process.env.RAIZ_COBRA === '1') banco -= MX.custo - c0; } // padrão: a MMD+ da raiz é custo fixo (≈ n²) fora do banco; cobrá-la do banco o zerava e fazia a união explodir (§5v) // banco do teste de largura (KAPPA > 0): começa em BANCO0·(n² + n·τ²) (o preço de um teste inteiro na raiz), recebe κ × cada pintura; total dos testes ≤ κ·(pinturas) + banco inicial + um passo
@@ -189,21 +199,21 @@ function misto(g, tau) { const A = compl(g); let best = 0, limM = Infinity, banc
   // Item 12 do §6 (§5y): RETOMA=1 — na corrida, o MCQ puro é um gerador que pausa quando passa do orçamento e continua
   //  de onde parou na rodada seguinte, em vez de recomeçar. Quando o MCQ vence, o custo dele na corrida é o custo de
   //  um MCQ só (mais o que o recorde do andador poupou), e não a soma das tentativas. Mesma árvore, mesma poda.
-  function* puroG(tam, P) { MX.nos++; confere(); while (MX.custo > limM) yield;
+  function* puroG(tam, P, c0 = null) { MX.nos++; confere(); while (MX.custo > limM) yield;
     if (!P) { if (tam > best) best = tam; return; }
-    const [ordem, cor] = gulosaCores(P, g);
+    const [ordem, cor] = c0 || gulosaCores(P, g); // c0: pintura já feita no nó (REUSA)
     for (let i = ordem.length - 1; i >= 0; i--) { if (tam + cor[i] <= best) return; const v = ordem[i]; MX.custo += pc(P); yield* puroG(tam + 1, P & g[v]); P &= ~BIT[v]; MX.custo++; } }
-  const corrida = (tam, P, pinta) => { MX.trocas++; const m = pc(P); let b = process.env.ORC0 ? Number(process.env.ORC0) : B1_PINTA && pinta !== undefined ? Math.max(B1_PISO, Math.ceil(B1_PINTA * pinta)) : Math.max(256, m * m); // ORC0: orçamento inicial forçado (conferência do caminho que estoura)
+  const corrida = (tam, P, pinta, cores0 = null) => { MX.trocas++; const m = pc(P); let b = process.env.ORC0 ? Number(process.env.ORC0) : B1_PINTA && pinta !== undefined ? Math.max(B1_PISO, Math.ceil(B1_PINTA * pinta)) : Math.max(256, m * m); // ORC0: orçamento inicial forçado (conferência do caminho que estoura)
     let semA = false; // RangeError (tabela > limite do Map) é determinístico: o andador sai da corrida e o MCQ corre sozinho
     const tentaA = () => { if (semA) return false; const st = W.getST(); W.setLimCusto(st.custo + Math.max(1, Math.floor(b * FRAC_A)));
       try { const r = andar(induz(A, P), { dom: 1, cota: 0, comp: 0, ord: ORD_A }); W.setLimCusto(Infinity); if (tam + r > best) best = tam + r; MX.venceA++; return true; }
       catch (e) { W.setLimCusto(Infinity); if (e instanceof RangeError) semA = true; else if (e.message !== 'ORC') throw e; return false; } };
     let itM = null;
     const tentaM = () => { limM = semA ? Infinity : MX.custo + b;
-      if (RETOMA) { if (!itM) itM = puroG(tam, P); const r = itM.next(); limM = Infinity; if (r.done) { MX.venceM++; return true; } return false; }
+      if (RETOMA) { if (!itM) itM = puroG(tam, P, REUSA ? cores0 : null); const r = itM.next(); limM = Infinity; if (r.done) { MX.venceM++; return true; } return false; }
       try { puro(tam, P); limM = Infinity; MX.venceM++; return true; } catch (e) { limM = Infinity; if (e !== ORC_M) throw e; return false; } };
     for (;;) {
-      if (ORDEM === 'MA') { if (tentaM() || tentaA()) return; } else { if (tentaA() || tentaM()) return; }
+      if ((ADAPTA ? ULT : ORDEM) === 'MA') { if (tentaM()) { ULT = 'MA'; return; } if (tentaA()) { ULT = 'AM'; return; } } else { if (tentaA()) { ULT = 'AM'; return; } if (tentaM()) { ULT = 'MA'; return; } }
       b *= 2; MX.rodadas++; } };
   const expande = (tam, P, hk = 0, hz = 0) => { MX.nos++; confere(); let nk = hk, nz = hz + 1; // RECUO: hk testes reprovados no caminho, hz nós desde o último teste
     if (!P) { if (tam > best) best = tam; return; }
@@ -211,12 +221,12 @@ function misto(g, tau) { const A = compl(g); let best = 0, limM = Infinity, banc
     let cores = null;
     if (corre) { if (m >= Math.max(2, PMIN)) {
       if (KAPPA > 0) { const c1 = MX.custo; cores = gulosaCores(P, g); // pinta antes; o teste de largura gasta do banco
-        const pintaC = MX.custo - c1; banco += KAPPA * pintaC; const teto = TETO_PINTA ? Math.min(banco, Math.ceil(TETO_PINTA * pintaC)) : TETO ? Math.min(banco, TETO * m * m) : -1;
+        const pintaC = MX.custo - c1; banco += KAPPA * pintaC; if (PODA && tam + cores[1][cores[1].length - 1] <= best) return; const teto = TETO_PINTA ? Math.min(banco, Math.ceil(TETO_PINTA * pintaC)) : TETO ? Math.min(banco, TETO * m * m) : -1;
         if (!ADIADO) { let passa = true;
           if (MMD) { const v12 = process.env.MMD_LIM === "tau"; /* MMD_LIM=tau: versão C12 do §5v (limite τ em todo nó, raiz recalculada) */ const lim = RHO >= 0 && !v12 ? RHO * tmax : tmax; if (tam === 0 && MX.mmdRaiz !== undefined && !v12) passa = MX.mmdRaiz <= lim; // raiz: MMD+ já calculada no início, sem cobrar de novo
             else if (banco >= m * m) { const c3 = MX.custo; passa = mmdMais(A, P) <= lim; banco -= MX.custo - c3; } else passa = false; if (!passa) MX.filtroMMD = (MX.filtroMMD || 0) + 1; }
           if (RECUO && hk > 0 && hz + 1 < 2 ** Math.min(hk - 1, RECUO)) passa = false; // RECUO: pula o teste
-          else if (passa) { const c2 = MX.custo; const ok = TAU_PEQ && m <= tmax + 1 ? largAte(A, P, TAU_PEQ, teto >= 0 ? teto : banco) : PRECO_PULA && m <= tmax + 1 ? (banco >= PRECO_PULA * m * m ? (banco -= PRECO_PULA * m * m, true) : false) : PULA && m <= tmax + 1 ? true : largAte(A, P, tmax, teto >= 0 ? teto : RAIZ_TETO && tam === 0 ? Math.min(banco, RAIZ_TETO * m * m) : banco); banco -= MX.custo - c2; if (ok) { corrida(tam, P, pintaC); return; } nk = hk + 1; nz = 0; } }
+          else if (passa) { const c2 = MX.custo; const ok = TAU_PEQ && m <= tmax + 1 ? largAte(A, P, TAU_PEQ, teto >= 0 ? teto : banco) : PRECO_PULA && m <= tmax + 1 ? (banco >= PRECO_PULA * m * m ? (banco -= PRECO_PULA * m * m, true) : false) : PULA && m <= tmax + 1 ? true : largAte(A, P, tmax, teto >= 0 ? teto : RAIZ_TETO && tam === 0 ? Math.min(banco, RAIZ_TETO * m * m) : banco); banco -= MX.custo - c2; if (ok) { corrida(tam, P, pintaC, cores); return; } nk = hk + 1; nz = 0; } }
         else { // item 9 (§5v): só começa o que o banco já paga inteiro; MMD+ (cota inferior) filtra antes do teste caro
           let passa = true;
           if (MMD) { if (banco >= m * m) { const c3 = MX.custo; passa = mmdMais(A, P) <= tmax; banco -= MX.custo - c3; if (!passa) MX.filtroMMD = (MX.filtroMMD || 0) + 1; } else passa = false; }

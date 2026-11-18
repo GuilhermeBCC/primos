@@ -2383,6 +2383,110 @@ Nenhuma regra que só mexe em teste que não aprova consegue baixar o 22,8145.
   montagem dela não foi refeita com o Lema T novo. Aqui vale a leitura dos dois subagentes.
 - Sem parecer formal de `revisor-critico` pelo fluxo de tarefa.
 
+## 5z12. Item 26: o LEQUE2 era um corte feito tarde; com o MCQ antes na corrida, a cota cai para 5,2035 (C33) (2026-11-18)
+
+Pedido do Guilherme ("Sim, item 26"). Os trabalhos pesados foram feitos por subagentes: um opus propôs e mediu, e outro
+opus fez a revisão adversarial. O coordenador rodou de novo os números principais. Os arquivos estão em
+`scratchpad/coord26/` desta sessão.
+
+**O mecanismo.** No LEQUE2(4x1,5x13; t = 41), o MCQ fecha cada filho da raiz no 1º corte do laço:
+tam + maior cor ≤ recorde. O misto fazia esse mesmo corte só **depois** do teste de largura e da corrida.
+
+Por filho, o misto gastava, em múltiplos da pintura p = 833 [relato: subagente do item 26, `node mede.js
+leque2:4x1,5x13:41`]:
+
+| parcela | custo |
+|---|--:|
+| pintura | 1p |
+| teste | 3,01p |
+| andador | 4,00p |
+| MCQ da corrida (só uma pintura de novo) | 1p |
+| **total** | **≈ 9p** |
+
+**Três chaves novas** em `experimentos/misto-andador-cores.js`, mais uma antiga:
+- **`PODA=1`:** faz o 1º corte do MCQ logo depois da pintura. Usa a mesma desigualdade (com empate) e o mesmo recorde.
+  Com tam = 0 nunca corta.
+- **`REUSA=1`:** a corrida entrega ao MCQ a pintura já feita no nó.
+- **`ORDEM=MA`** (já existia): na corrida, o MCQ roda antes do andador em cada rodada.
+- **`ADAPTA=1`:** a corrida começa pelo lado que venceu a anterior. Ficou desligada, porque não mexe na cota.
+
+**C33 = C32 + `PODA=1 REUSA=1 ORDEM=MA`. É o padrão do script desde 2026-11-18.** `PERFIL=C32`, `C31` e `C27` voltam
+aos perfis anteriores.
+
+**Medições do coordenador.** Comando `node mede.js` em coord26 [o coordenador rodou de novo]:
+
+| grafo | MCQ | C32 | C32 + `PODA` | C33 |
+|---|--:|--:|--:|--:|
+| LEQUE2(4x1,5x13; 41) | 40840 | 313272 (7,67) | 46392 (**1,14**) | 47115 (1,15) |
+| K_400 | 10987800 | 162000 (0,015) | — | 563375 (0,051) |
+| aleat(60; 0,08), subida do revisor | 1364 | — | — | 6258 (**4,588**) |
+
+Pelo script do repositório, já com o padrão novo, o coordenador rodou `node misto-andador-cores.js familias MV`:
+- MV(10,10) dá 6531;
+- MV(26,19) dá 62509, contra MCQ 14317: razão 4,366.
+
+Os perfis antigos ficaram iguais (`PERFIL=C32`, `C31`, `C27` em MV(10,10)):
+
+| perfil | MV(10,10) |
+|---|--:|
+| C32 | 6339 |
+| C31 | 6457 |
+| C27 | 21887 |
+
+**Medições do subagente** [relato: subagente do item 26]:
+- **Os 11 grafos de comparação** (4 `est-*` e 7 DIMACS): com `PODA`, todos melhoram, e o pior vai de 1,558 para 1,459.
+- **As 61 linhas das famílias:** `PODA` melhora 29 linhas e não piora nenhuma.
+- **O `ORDEM=MA`** piora de 38 a 44 linhas contra o C32. São junções em que o misto já custa muito menos que o MCQ.
+
+**Cota** (`node constantes4.js`, rodado de novo pelo coordenador):
+
+| perfil | cota (× MCQ) |
+|---|--:|
+| C32 | 22,8145 |
+| C32 + `PODA` | 21,2918 |
+| C32 + `PODA` + `REUSA` | 20,3604 |
+| C32 + `ORDEM=MA` | 6,4536 |
+| **C33** | **5,2035** (m = 136) |
+
+Nenhuma tem termo aditivo. O MA derruba a cota porque o andador só roda depois que o MCQ já gastou o orçamento da
+rodada. Com isso, o gasto do andador fica limitado pelo do MCQ naquele nó, e some a parcela "4p + estouro sem
+pagador" do AM.
+
+**Revisão adversarial (opus): APROVA COM CORREÇÕES** [relato: revisor do item 26].
+
+O que resistiu:
+- A `PODA` está correta.
+- O Lema 1 vale com as três chaves.
+- "O andador só roda depois que o MCQ gastou b_r" vale na 1ª rodada, na última e quando o andador vence.
+- Nada fica sem cobrar com o `REUSA`.
+- Uma conta independente, rodada a rodada, dá máximo de 5,1624 (`node rev/cota-indep.js`).
+- `conferir` com as chaves: todas iguais à força bruta.
+- Verificador por nó com sementes novas: 0 violações.
+
+Correções:
+- **R1.** O C33 chega a **3,4776 vezes o C32** no K_400, e não 2,09 como o relatório dizia. É um grafo em que os dois
+  ficam muito abaixo do MCQ: 0,051 e 0,015, na tabela acima. A causa é que, com MA, o MCQ gasta cerca de 4,96p antes
+  de o andador vencer.
+- **R2.** A maior razão contra o MCQ achada é **4,588**, e não 4,1252. O grafo é esparso, e o custo vem do teste de
+  largura, não da corrida. Fica abaixo da cota de 5,2035.
+- **R3.** Cosmética: a forma do estouro do andador é 2b1 + ovA + 2. O `constantes4.js` já usava o + 2.
+
+**Decisão [juizo].** O critério do autor é o pior caso. O C33 baixa a cota provada de 22,8145 para 5,2035 vezes o MCQ,
+e o pior caso conhecido de cerca de 7,7 para 4,588. O preço são pioras de até 3,48 vezes contra o C32 em grafos onde os
+dois já ficam muito abaixo do MCQ. A alternativa sem nenhuma piora contra o C32 seria `PODA=1 REUSA=1`, com cota de
+20,3604. Fica disponível com `PERFIL=C32 PODA=1 REUSA=1`.
+
+**Correção do resultado.** O coordenador rodou de novo `node misto-andador-cores.js conferir` no padrão C33: "405537
+execucoes em 36867 grafos … todas = forca bruta". As corridas deram 338 vencidas pelo andador, 108841 pelo MCQ e 57
+dobras, as mesmas contagens que o revisor teve. Com `PERFIL=C32`, as contagens são as do §5z11 (76157 / 34255), então o
+C32 não mudou.
+
+**O que não está feito.**
+- A distância entre 4,588 (o pior achado) e 5,2035 (a cota).
+- A hipótese de que cerca de 5 é o piso de qualquer misto dessa forma, com `TETO_PINTA=4`, não foi provada [hipotese].
+- As famílias rodaram com prazo de relógio e a máquina carregada.
+- Sem parecer formal de `revisor-critico` pelo fluxo de tarefa.
+
 ## 6. Próximos passos sugeridos
 
 1. ~~Provar o "só se" do §2 para ciclos induzidos de comprimento ≥ 5.~~ Já estava feito no §5l (2026-11-09): o Lema
@@ -2460,6 +2564,9 @@ Nenhuma regra que só mexe em teste que não aprova consegue baixar o 22,8145.
 25. ~~Cortar o teste de largura que reprova em todo nó dos grafos difíceis para o MCQ (§5z10): é ele que põe o misto em
     cerca de 2 vezes o MCQ ali e nos DIMACS.~~ Feito no §5z11: `PARA=1 RECUO=2` (C32, padrão desde 2026-11-17); pior razão em
     grafos difíceis e DIMACS de 2,131 para 1,558, cota de 22,8145·MCQ mantida.
-26. O pior caso conhecido contra o MCQ é o LEQUE2, com 7,70 (§5z9). Ele vem de "pinta, testa e aprova, o andador perde,
+26. ~~O pior caso conhecido contra o MCQ é o LEQUE2, com 7,70 (§5z9). Ele vem de "pinta, testa e aprova, o andador perde,
     o MCQ pinta de novo" em cada filho, e não do teste que reprova. Atacar esse mecanismo, ou provar que ~7,7 é o
-    patamar.
+    patamar.~~ Feito no §5z12: era um corte feito tarde (`PODA`); com `PODA=1 REUSA=1
+    ORDEM=MA` (C33, padrão desde 2026-11-18), a cota cai para 5,2035·MCQ e o pior achado é 4,588.
+27. Fechar a distância entre 4,588 (pior achado, grafo esparso, custo no teste de largura) e 5,2035 (cota do C33): ou
+    achar grafo mais perto da cota, ou apertar a conta.

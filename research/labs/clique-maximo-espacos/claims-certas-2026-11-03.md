@@ -2384,14 +2384,47 @@ ficam indecisos com 200000 nós.
 deve vir dos indecisos, que gastam o limite inteiro. [hipotese] Com limite pequeno, a busca pode servir de teste de
 morte: quem ela prova "não tem" morre, com prova exata; quem bate no limite segue vivo.
 
+## 67. A busca limitada como teste de morte (acréscimo de 2026-11-18)
+
+Pedido do Guilherme: usar a busca limitada para matar vértices no descascar (M171). Script:
+`experimentos/corrida-final.js`, env `MATA=lim` (`MATA_F=1`): em toda rodada, se v sobrevive ao teto com folga 0 ou 1,
+roda `temCliqueLim(A, N(v), m−1, lim)`; se a busca termina sem achar, v morre. A morte é provada: ω(N(v)) < m−1,
+então v não está em nenhum K_m. Comando: `ESCADA=desce GULOSO=busca ORDENS=3 ORDENS_DESCE=1 ADAPTA=20 LARGURA=8 SO_ESC=1
+MATA=lim node experimentos/corrida-final.js P:6:40:0.7:11,P:8:40:0.7:12`, lim = 0, 1000, 5000, 20000, em sequência, na
+mesma sessão. [relato: saída `FINAL |`, chat de 2026-11-18.]
+
+| passo | lim | testes | mortes pela busca | "tem" | no limite | ms da busca | descascar, ms | vivos |
+|---|---|---|---|---|---|---|---|---|
+| P:6 m69 | 0 | — | — | — | — | — | 121236 | 157 |
+| | 1000 | 321 | 15 | 83 | 223 | 14173 | 392325 | 133 |
+| | 5000 | 337 | 36 | 126 | 175 | 38871 | 288127 | 110 |
+| | 20000 | 273 | 46 | 98 | 129 | 128995 | 383836 | 107 |
+| P:8 m101 | 0 | — | — | — | — | — | 148578 | 104 |
+| | 1000 | 303 | 34 | 193 | 76 | 8635 | 94499 | 104 |
+| | 5000 | 309 | 40 | 210 | 59 | 30703 | 103318 | 104 |
+| | 20000 | 301 | 41 | 215 | 45 | 98537 | 171620 | 104 |
+
+Totais: P:6 145026, 448023, 333741, 428139 ms; P:8 266879, 218544, 223384, 453818 ms. O ω é 69 e 101 em todas.
+
+**M172.** A busca mata pouco: no máximo 46 em m69 e 41 em m101. Em m101 os vivos ao fim não mudam (104): quem ela
+mata, o teto mataria numa rodada seguinte. Os 87 "não tem" da §66 precisavam de mais de 20000 nós cada para a prova.
+
+**M173.** Nas rodadas seguintes, a maioria dos testes dá "tem" (até 215 em m101): o vértice está mesmo num K_{m−1} da
+vizinhança daquela rodada, e nenhum teste o mata.
+
+**M174.** Os tempos não mostram ganho. Em m69 o descascar fica 2,4× a 3,2× mais lento, com a busca custando só 14173 a
+128995 ms; o resto da diferença é o teto, e [hipotese] pode ser variação da máquina, que já foi de 0,62× a 2,42× entre
+corridas iguais (M162). Em m101 a busca com lim 1000 e 5000 sai mais rápida (94499 e 103318 contra 148578 ms), dentro da
+mesma faixa. [juizo] `MATA` fica desligada.
+
 ## Próximo passo
 
 - Nos sorteados densos, o custo está no descascar de nível 2 (milhares de escadas). Medir se um teto mais barato
   por aresta (degrau só até r pequeno) basta ali, já que a busca comum gasta só 6486 a 49219 nós.
 - Para comparar opções de ganho pequeno, medir a variação da máquina antes: rodar a mesma configuração duas vezes nos
   38 e usar a faixa dos que a busca comum vence como régua (M162).
-- Usar a busca limitada como teste de morte nos vértices de folga 0 e 1 (M171): medir o custo por limite (1000, 5000,
-  20000 nós) e quantos ela mata em P:8 m101 e P:6 m69.
+- A busca acha "tem" na maioria dos vértices de folga 0 e 1 das rodadas 2 em diante (M173). Medir em quantos deles o
+  K_{m-1} achado usa vértices que morrem depois, o que diria se vale testar de novo só no fim.
 - Nas rodadas 2 em diante, testar de novo só os vértices que perderam vizinho desde o último teste (M157). [hipotese]
   Nas junções quase todo vértice é vizinho de um morto, e o ganho pode ser pequeno; medir antes.
 - Escada em largura também dentro do descascar (cada vizinhança), e medir contra a de 1 ordem por vizinhança.

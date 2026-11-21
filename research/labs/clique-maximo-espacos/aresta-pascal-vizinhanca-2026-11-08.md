@@ -2657,6 +2657,89 @@ pintura que nenhuma família realiza ao mesmo tempo [hipotese].
 - Sem parecer formal de `revisor-critico` pelo fluxo de tarefa.
 - O script não mudou neste item.
 
+## 5z15. Item 21: o misto contra resolvedores publicados (CliSAT, open-mcs) (2026-11-21)
+
+Pedido do Guilherme ("Item 21", e "Sim, pode baixar"). A medição foi feita por um subagente sonnet, e o coordenador rodou
+de novo os números principais. Um revisor sonnet aprovou com correções, já aplicadas aqui. Os arquivos estão em `scratchpad/coord21/` e `scratchpad/ext21/` desta sessão.
+
+**O que foi baixado, com o aval do Guilherme.**
+- `CliSAT_2025_05_21.exe`, de `github.com/psanse/CliSAT`, pasta `bin`. A licença é Unlicense. Tem 286720 bytes e
+  sha256 `20bb631d…` (`ls -la`, `sha256sum`). O código-fonte não é publicado.
+- O repositório `github.com/darrenstrash/open-mcs`, com MCQ, MCR e MCS em C++, licença GPL-3.0, 19 MB (`du -sh`).
+  Compilou com o g++ 15, com duas mudanças: um `#include <time.h>` e o link `-static` [relato: subagente do item 21].
+- O MoMC não tem código público. Não entrou na medição.
+
+**Grafos.** Os 7 DIMACS do §5z9, mais o `c33-s105`, o LEQUE2, a MV(26,19) e o K_400. O ω bateu nos 6 resolvedores e nos
+11 grafos (`node tabela.js`, sem "DISCORDA"). Cada par rodou uma vez só.
+
+**Tempo, em segundos** (`node tabela.js` em coord21). Para o CliSAT, a soma é t_par + t_pp + t_search:
+
+| grafo | CliSAT | open-mcs MCQ | open-mcs MCS | MCQ do script (JS) | C33 (JS) |
+|---|--:|--:|--:|--:|--:|
+| brock200_2 | 0,006 | 0,007 | 0,007 | 0,053 | 0,068 |
+| brock200_4 | 0,039 | 0,108 | 0,078 | 0,968 | 1,144 |
+| p_hat300-1 | 0,002 | 0,004 | 0,004 | 0,036 | 0,055 |
+| p_hat300-2 | 0,006 | 0,025 | 0,010 | 2,905 | 3,644 |
+| san200_0.7_1 | 0,001 | 0,006 | 0,004 | 0,239 | 0,285 |
+| san200_0.9_1 | 0,003 | 0,563 | 0,146 | 2,626 | 3,326 |
+| sanr200_0.7 | 0,092 | 0,331 | 0,181 | 3,302 | 4,008 |
+
+A coluna do CliSAT é com ordem 1 e heurística 0, a melhor das duas configurações testadas.
+
+**Uma comparação que não depende de linguagem, mas com ressalva.** O CliSAT conta "passos", que o `readme.txt` define
+como "chamadas recursivas". O script conta nós. **Não são a mesma unidade.** O pré-processamento do CliSAT fica fora
+da contagem: K_400, LEQUE2 e MV(26,19) dão 0 passos. Também não se sabe se a raiz conta.
+
+O revisor fez uma calibração em grafos pequenos (`scratchpad/rev21/gen.js`) [relato: revisor do item 21]:
+
+| grafo | passos do CliSAT | nós do script |
+|---|--:|--:|
+| C5 | 1 | 3 |
+| G(30; 0,5) | 7 | 19 |
+| G(60; 0,5) | 8 | 111 |
+| G(100; 0,5) | 27 | 612 |
+
+O open-mcs não conta nós.
+
+| grafo | passos do CliSAT (ordem 1, heurística 0) | nós do MCQ do script | razão |
+|---|--:|--:|--:|
+| brock200_2 | 186 | 4091 | 22,0 |
+| brock200_4 | 1591 | 61996 | 39,0 |
+| p_hat300-1 | 68 | 1821 | 26,8 |
+| p_hat300-2 | 62 | 89451 | 1442,8 |
+| san200_0.7_1 | 52 | 10086 | 194,0 |
+| san200_0.9_1 | 481 | 66269 | 137,8 |
+| sanr200_0.7 | 3220 | 233803 | 72,6 |
+
+As razões saem de `node -e` sobre a tabela. O coordenador rodou de novo o CliSAT em brock200_4: "w:17 … t_search: 0.034
+#steps: 1591". O C33 tem praticamente os mesmos nós do MCQ do script: em brock200_4, 62001 contra 61996.
+
+**Leitura [juizo].**
+- **A busca do CliSAT é bem menor.** O CliSAT faz muito menos chamadas recursivas do que o MCQ do script visita nós,
+  nos 7 DIMACS. A direção é firme. O tamanho exato da vantagem (22 a 1443 na tabela) não é medida comparável, por causa
+  da ressalva acima. O misto não muda isso: ele percorre a mesma árvore e paga em cima dela, de 1,14 a 1,28 vezes o custo do
+  MCQ (tabela do subagente). A cota provada (4,97·MCQ) compara o misto com o MCQ, e não com o estado da arte. O CliSAT
+  corta muito mais cedo, com cotas do tipo MaxSAT sobre as cores.
+- **A implementação também perde.** Para o algoritmo de mesmo nome, o MCQ do script leva de 4,7 a 10 vezes o tempo do MCQ do
+  open-mcs em 5 dos 7 grafos. Em p_hat300-2 e san200_0.7_1 ele leva 116 e 40 vezes. Essa diferença grande sugere que
+  as árvores não são iguais, por exemplo na ordem inicial dos vértices. Isso não foi conferido, porque o open-mcs não
+  conta nós [hipotese].
+- **Os 3 grafos de pior caso do misto (`c33-s105`, LEQUE2, MV) terminam em menos de 25 ms em todos os resolvedores, e o
+  K_400 em até 44 ms.** Esses grafos foram feitos para enganar o misto
+  contra o MCQ, e não são difíceis para ninguém.
+
+**Consequência para o lab [juizo].** Nestes 7 DIMACS (n ≤ 300, uma rodada cada), o misto não compete com o CliSAT nem com
+o open-mcs, e nada aqui sustenta uma afirmação de desempenho dele fora do lab. O que ele tem
+de seu é a cota contra o próprio MCQ. Se o objetivo for competir, a base teria de trocar o MCQ por uma cota mais forte,
+como a do CliSAT ou a do MoMC, e só depois voltar ao misto.
+
+**O que não está feito.**
+- Cada medição rodou uma vez só. O revisor repetiu quatro delas: passos, nós e custo saíram idênticos, e o tempo variou
+  de 10 a 20%. Então razões de tempo abaixo de 1,3 estão dentro do ruído [relato: revisor do item 21].
+- Os grafos são pequenos: os externos levam no máximo 0,6 s.
+- Faltam as instâncias difíceis do CliSAT (a pasta `instances` do repositório), que não foram baixadas.
+- Sem MoMC.
+
 ## 6. Próximos passos sugeridos
 
 1. ~~Provar o "só se" do §2 para ciclos induzidos de comprimento ≥ 5.~~ Já estava feito no §5l (2026-11-09): o Lema
@@ -2718,8 +2801,9 @@ pintura que nenhuma família realiza ao mesmo tempo [hipotese].
 20. ~~Fechar os vãos de leitura do §5z7.~~ Feito em parte em 2026-11-13, com subagentes: ver o §5z7 e
     [[research/labs/clique-maximo-espacos/misto-precedencia-e-pior-caso-2026-11-13.md]]. Sobram Kaplan, Shamir e Tarjan; Kneis e outros; Fomin e Høie; Arnborg e
     Proskurowski; e a versão de periódico de Rose, Tarjan e Lueker. Todos pedem acesso por biblioteca.
-21. Comparar o misto com resolvedores publicados (MoMC, CliSAT, e um de conjunto independente no complemento) antes
-    de qualquer afirmação sobre ele (anexo A da nota acima).
+21. ~~Comparar o misto com resolvedores publicados (MoMC, CliSAT, e um de conjunto independente no complemento) antes
+    de qualquer afirmação sobre ele (anexo A da nota acima).~~ Feito em parte no §5z15: CliSAT e open-mcs medidos nos 7 DIMACS; o misto não compete
+    (a busca do CliSAT é bem menor, e o JS é mais lento). MoMC sem código público; instâncias difíceis do CliSAT não medidas.
 22. ~~Pior caso do misto ([[research/labs/clique-maximo-espacos/misto-precedencia-e-pior-caso-2026-11-13.md]]): o C27 paga dois termos de ordem n² na raiz, e por isso perde
     para o MCQ por um fator que cresce com √n em grafos fáceis para o MCQ. Testar o orçamento da primeira rodada da
     corrida ligado à pintura do nó, em vez de |P|², e medir de novo o MV e as 89 linhas do §5z4.~~ Feito no §5z8: com `B1_PINTA=4 TETO_PINTA=4` (C31), a pior razão das 61 linhas cai de 35,70

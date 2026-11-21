@@ -2479,12 +2479,43 @@ P:8 total 1,12× da corrida 1 para a 2).
 **M180.** [juizo] Daqui em diante, opção que só muda o caminho (não a resposta) se compara por degraus e nós, com
 `SO_ESC=1` e sem `DESCE_JUNTO`; o relógio fica para a decisão final, com A e B alternados.
 
+## 70. As opções em aberto, refeitas por contagem de trabalho (acréscimo de 2026-11-21)
+
+Pedido do Guilherme: refazer pela contagem da §69 as comparações que o relógio deixou em aberto (M180). Script:
+`experimentos/corrida-final.js`, `TRABALHO=1`, que agora conta também os nós de `temCliqueLim` ("busca limitada").
+Comando: `TRABALHO=1 ESCADA=desce GULOSO=busca ORDENS=3 ORDENS_DESCE=1 ADAPTA=20 LARGURA=8 SO_ESC=1 [opção] node
+experimentos/corrida-final.js P:6:40:0.7:11,P:8:40:0.7:12`, uma corrida por opção (a contagem não muda entre corridas,
+M178). Trabalho = nós dentro de `degrau` + nós da busca limitada. A busca final nos vivos (1017 nós ou menos) fica de
+fora por ser pequena. Em `PODA`, a contagem de não-vizinhos comuns não entra; o trabalho dela é maior do que o da
+tabela. [relato: saída `FINAL |`, chat de 2026-11-21; razões por `node -e` no mesmo chat.] A referência repete
+exatamente as contagens da §69.
+
+| opção | P:6: degraus, trabalho | ÷ ref | P:8: degraus, trabalho | ÷ ref | pior dos dois ÷ pior da ref |
+|---|---|---|---|---|---|
+| referência | 16169, 239422193 | 1 | 55449, 254167354 | 1 | 1 |
+| `ADAPTA_UMA=1` | 20502, 245985030 | 1,027 | 56528, 214606108 | 0,844 | 0,968 |
+| `MATA=1000` | 20991, 233150894 | 0,974 | 36713, 211774491 | 0,833 | **0,917** |
+| `MATA=5000` | 34306, 239676783 | 1,001 | 36750, 201220759 | 0,792 | 0,943 |
+| `PODA=1` | 55440, 246659319 | 1,030 | 132594, 251294508 | 0,989 | 0,989 |
+
+O ω é 69 e 101 em todas.
+
+**M181.** Pela contagem, `ADAPTA_UMA` e `MATA` economizam de 15,6% a 20,8% do trabalho em P:8:40:0.7:12. Em
+P:6:40:0.7:11 o efeito fica entre −2,6% e +2,7%. `PODA=1` não economiza nos dois, mesmo sem contar o trabalho dela.
+
+**M182.** No critério do pior caso, o melhor é `MATA=1000`: o pior dos dois grafos cai de 254167354 para 233150894 nós
+(0,917). O pior passa a ser P:6:40:0.7:11.
+
+**M183.** Isso corrige a leitura do relógio: a §64 e a §67 não viam ganho porque a opção rodava em segundo e a máquina
+deriva (M175). `ADAPTA_UMA` e `MATA` ficam desligadas por enquanto: o ganho está nos camuflados, e falta conferir nos
+38 grafos, também por contagem.
+
 ## Próximo passo
 
 - Nos sorteados densos, o custo está no descascar de nível 2 (milhares de escadas). Medir se um teto mais barato
   por aresta (degrau só até r pequeno) basta ali, já que a busca comum gasta só 6486 a 49219 nós.
-- Refazer por contagem de trabalho as comparações que o relógio deixou em aberto: `ADAPTA_UMA` (§63, §64), `MATA` (§67)
-  e `PODA` (§65), em P:6:40:0.7:11 e P:8:40:0.7:12 (M180).
+- Rodar `MATA=1000`, `ADAPTA_UMA=1` e as duas juntas nos 38 grafos por contagem de trabalho (`SO_ESC=1`, sem corrida),
+  contra a referência, e decidir pelo pior caso (M182, M183).
 - A busca acha "tem" na maioria dos vértices de folga 0 e 1 das rodadas 2 em diante (M173). Medir em quantos deles o
   K_{m-1} achado usa vértices que morrem depois, o que diria se vale testar de novo só no fim.
 - Nas rodadas 2 em diante, testar de novo só os vértices que perderam vizinho desde o último teste (M157). [hipotese]

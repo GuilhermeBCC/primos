@@ -2510,12 +2510,43 @@ P:6:40:0.7:11 o efeito fica entre −2,6% e +2,7%. `PODA=1` não economiza nos d
 deriva (M175). `ADAPTA_UMA` e `MATA` ficam desligadas por enquanto: o ganho está nos camuflados, e falta conferir nos
 38 grafos, também por contagem.
 
+## 71. `MATA` e `ADAPTA_UMA` nos 38 grafos, por contagem de trabalho (acréscimo de 2026-11-21)
+
+Pedido do Guilherme: conferir nos 38 grafos o ganho da §70 (M183). Comando: `TRABALHO=1 ESCADA=desce GULOSO=busca
+ORDENS=3 ORDENS_DESCE=1 ADAPTA=20 LARGURA=8 SO_ESC=1 LIMITE=600000 [opção] node experimentos/corrida-final.js L`, com L =
+`todos`, cada grafo da lista `J:…` da §39 e cada um da lista `P:…` da §44; opções: nenhuma, `MATA=1000`,
+`ADAPTA_UMA=1`, as duas. Só a descida, sem corrida. Trabalho = nós em `degrau` + nós da busca limitada. Tabela e
+razões pelos scripts de scratchpad `t71.js` e `node -e`, que leem as linhas `FINAL |`, chat de 2026-11-21.
+
+**Os 38 terminam nas 4, com o mesmo ω, dentro do limite.** Razão do trabalho contra a referência (3 casas):
+
+| opção | menor | maior | pioram | melhoram | pior grafo, trabalho |
+|---|---|---|---|---|---|
+| referência | — | — | — | — | 254167354 (P:8:40:0.7:12) |
+| `MATA=1000` | 0,358 | 1,003 | 1 | 14 | 233150894 (P:6:40:0.7:11) |
+| `ADAPTA_UMA=1` | 0,524 | **1,827** | 4 | 6 | 245985030 (P:6:40:0.7:11) |
+| as duas | 0,246 | **1,827** | 2 | 15 | 233051052 (P:6:40:0.7:11) |
+
+Os que mais mudam: G(100,0.75) 0,358 com `MATA`; junção 10 de Grötzsch 1,827 com `ADAPTA_UMA` (27939933 →
+51035483 nós); P:4:40:0.7:11 0,601 com `MATA`; J:6:30:0.7 0,829 com `ADAPTA_UMA`.
+
+**M184.** `MATA=1000` não piora nenhum grafo além de 1,003 (P:10:30:0.7:10) e baixa o pior caso de 254167354 para
+233150894 nós (0,917). Ela ganha mais nos sorteados G(n, p), de 0,358 a 0,602, onde muitos vértices têm folga
+pequena e a busca prova rápido.
+
+**M185.** `ADAPTA_UMA=1` piora a junção 10 de Grötzsch em 1,827×. [hipotese] A amostra do primeiro passo decide 1
+ordem, e os passos de baixo precisavam das 3; a decisão não foi impressa nessa corrida. Juntas, as duas ganham 0,1 milhão de nós no pior caso sobre `MATA` sozinha e
+herdam essa piora.
+
+**M186.** [juizo] Pelo pior caso, `MATA=1000` entra na configuração de referência da descida. `ADAPTA_UMA` fica
+desligada. Ressalva: a medida é da descida sozinha; na corrida, a thread que vence pode mudar.
+
 ## Próximo passo
 
 - Nos sorteados densos, o custo está no descascar de nível 2 (milhares de escadas). Medir se um teto mais barato
   por aresta (degrau só até r pequeno) basta ali, já que a busca comum gasta só 6486 a 49219 nós.
-- Rodar `MATA=1000`, `ADAPTA_UMA=1` e as duas juntas nos 38 grafos por contagem de trabalho (`SO_ESC=1`, sem corrida),
-  contra a referência, e decidir pelo pior caso (M182, M183).
+- Com `MATA=1000` na referência, medir o limite por contagem (250, 500, 1000, 2000) nos 38, e ver se `MATA_F=2` ganha
+  (M184).
 - A busca acha "tem" na maioria dos vértices de folga 0 e 1 das rodadas 2 em diante (M173). Medir em quantos deles o
   K_{m-1} achado usa vértices que morrem depois, o que diria se vale testar de novo só no fim.
 - Nas rodadas 2 em diante, testar de novo só os vértices que perderam vizinho desde o último teste (M157). [hipotese]

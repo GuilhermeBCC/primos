@@ -2489,6 +2489,9 @@ C32 não mudou.
 
 ## 5z13. Item 27: a cota do C33 desce para 5, e uma família chega a 4,966 (2026-11-18)
 
+> **Nota de 2026-11-21 (§5z14):** o domínio do script é n ≤ 511, e não 512 (`cheio(512)` quebra). No domínio real
+> o teto desta seção é 4,9845334, e não 4,9845633; a cota de 5 para todo n não muda.
+
 Pedido do Guilherme ("Sim, item 27"). Os trabalhos pesados foram feitos por subagentes: um opus fez a cota e a família,
 e outro opus fez a revisão adversarial. O coordenador rodou de novo os números principais. Os arquivos estão em
 `scratchpad/coord27/` desta sessão.
@@ -2572,6 +2575,85 @@ deve passar de cerca de 4,972 [hipotese].
   - uma família com outro mecanismo, que pague o teste em mais de um nó;
   - ou uma prova que use o que a atual ignora: τ fixo, o custo do clique que fecha o nó, o `RECUO` e a repartição do
     banco.
+- Sem parecer formal de `revisor-critico` pelo fluxo de tarefa.
+- O script não mudou neste item.
+
+## 5z14. Item 28: a cota do C33 desce para 4,9738939 em n ≤ 511, e o pior grafo chega a 4,9673388 (2026-11-21)
+
+Pedido do Guilherme ("Sim, item 28"). Os trabalhos pesados foram feitos por subagentes: um opus fez a cota e a família,
+e outro opus fez a revisão adversarial. O coordenador rodou de novo os números principais. Os arquivos estão em
+`scratchpad/coord28/` desta sessão. O pior grafo foi copiado para o repositório.
+
+**O domínio do script é n ≤ 511, e não 512.** Com n = 512, `cheio` quebra com `TypeError` porque `BIT[512]` não
+existe [relato: subagente e revisor do item 28; o revisor rodou `familias DIMACS g/dois-512.dimacs`]. No domínio
+real, o teto da §5z13 é 4,9845334, e não 4,9845633: `node cota28e.js 511 4.9739` imprime "teto antigo em n=511 …
+4.9845334", rodado pelo coordenador.
+
+**As duas coisas acontecem juntas num nó só.** No grafo K_29 ⊔ K_482, a raiz tem, ao mesmo tempo:
+- pintura perto da máxima;
+- teste que gasta tudo e reprova.
+
+`node nos.js g/dois-511-29.json`, rodado pelo coordenador: pintura 131432, teste 525266, "razao do no 4.981". A razão
+do grafo inteiro, porém, é baixa, porque o MCQ precisa achar um clique de 482 vértices [relato: subagente do item 28].
+
+A cota justa tem de olhar a raiz junto com o que ela custa para fechar. Olhar um nó só não basta [juizo].
+
+**Cota nova.** Para n ≤ 511, sem termo aditivo:
+
+  **custo(C33) ≤ 4,9738939 · custo(MCQ)**
+
+`node cota28e.js 511 4.9739`, rodado pelo coordenador, imprime "COTA28 = 4.9738939 … ALVO 4.9739 CERTIFICADO". O
+pior ponto da conta é E = 157, K = 19, J = 1, p = 79846.
+
+A prova usa seis lemas novos [relato: subagente do item 28]:
+- **Q:** a pintura conta pares de vértices.
+- **V:** limita o custo natural do teste pelo número E de vértices eliminados.
+- **F:** se a raiz visita J filhos, o recorde é ≥ K − J e as subárvores custam ≥ L(K−J−1), da ordem de k³/6.
+- **S1:** um nó que não é a raiz recebe no máximo dinheiro/(m+1) do banco.
+- **S2:** nas subárvores, todo nó tem razão ≤ ρ̄ ≤ 4,93871.
+- **S3:** conservação do banco, com K5' = 3,96250.
+
+A prova também usa os lemas herdados: Lema 1, T', P e D1'.
+
+A conferência por grafo (`verif28.js`) deu 0 violações em 38 grafos.
+
+**Pior grafo achado: 4,9673388.** Veio de uma subida de encosta do revisor (semente 105, a partir do grafo de 4,9671420
+do subagente). A subida não se repete igual, então o grafo está guardado em
+`experimentos/grafos-pior-caso/c33-s105.dimacs`, com o sha256 `196dfac3…926f16aa`.
+
+O coordenador rodou de novo a partir dessa pasta:
+
+    TEMPO_MS=1000000000 node ../misto-andador-cores.js familias DIMACS c33-s105.dimacs
+
+Resultado: MCQ 69777, C33 346606, ω = 5. A razão 346606 ÷ 69777 dá 4.9673388.
+
+O subagente tentou pagar o teste inteiro em mais de um nó. Não dá: pelo Lema S1, os filhos da raiz recebem cerca de 1%
+do dinheiro que precisariam [relato: subagente do item 28].
+
+**Revisão adversarial (opus): APROVA COM CORREÇÕES** [relato: revisor do item 28].
+- O revisor leu os seis lemas contra o código, e todos conferem.
+- Ele refez a conta de forma independente, varrendo todos os J e K sem cortes (`node cota-indep.js 4.9739
+  511,510,448,256`). O resultado foi 4,9738938, no mesmo ponto da conta.
+- Nenhum grafo passou de 4,9739.
+- As correções, que não mudam o número:
+  - o "custo-base ≥ 7" está certo, mas pelo motivo errado: o 7 vem do laço, e não da pintura;
+  - a condição de o andador não estourar (`RangeError`) não estava declarada entre as hipóteses;
+  - a frase sobre "um nó de cada vez" estava forte demais, e foi reescrita acima.
+
+**Onde fica [juizo].**
+
+| | n ≤ 511 |
+|---|--:|
+| pior grafo achado | 4,9673388 |
+| cota provada | 4,9738939 |
+| distância | 0,0066 |
+
+Patamar não fechado. Segundo o subagente, a folga está no Lema Q: no pior ponto da conta, ele soma três termos de
+pintura que nenhuma família realiza ao mesmo tempo [hipotese].
+
+**O que não está feito.**
+- Fechar os 0,0066 que sobram.
+- Os lemas herdados (Lema 1, T', P, D1') não foram reabertos nesta rodada.
 - Sem parecer formal de `revisor-critico` pelo fluxo de tarefa.
 - O script não mudou neste item.
 
@@ -2659,5 +2741,7 @@ deve passar de cerca de 4,972 [hipotese].
 27. ~~Fechar a distância entre 4,588 (pior achado, grafo esparso, custo no teste de largura) e 5,2035 (cota do C33): ou
     achar grafo mais perto da cota, ou apertar a conta.~~ Feito em parte no §5z13: cota 5·MCQ (4,9845633 em n ≤ 512) com o
     Lema D1'; família YPE chega a 4,96559. Intervalo aberto [4,96559; 4,98456].
-28. Fechar [4,96559; 4,98456] (§5z13): família que pague o teste inteiro em mais de um nó, ou prova que use τ fixo,
-    o custo do clique que fecha o nó, o RECUO e a repartição do banco.
+28. ~~Fechar [4,96559; 4,98456] (§5z13): família que pague o teste inteiro em mais de um nó, ou prova que use τ fixo,
+    o custo do clique que fecha o nó, o RECUO e a repartição do banco.~~ Feito em parte no §5z14: cota 4,9738939 em n ≤ 511; pior grafo 4,9673388
+    (guardado em `experimentos/grafos-pior-caso/`). Sobram 0,0066. Não abre item novo [juizo]: o retorno caiu muito, e
+    fechar pede amarrar as cores ao clique no Lema Q.

@@ -2740,6 +2740,82 @@ como a do CliSAT ou a do MoMC, e só depois voltar ao misto.
 - Faltam as instâncias difíceis do CliSAT (a pasta `instances` do repositório), que não foram baixadas.
 - Sem MoMC.
 
+## 5z16. Item 29: o misto sobre uma base mais forte (MCS e cota infra-cromática) (2026-11-21)
+
+Pedido do Guilherme ("Trocar a base"). A implementação e a medição foram feitas por um subagente opus. Outro opus fez a
+revisão adversarial e aprovou com correções, que já estão aplicadas aqui. O coordenador rodou de novo um grafo. Os
+arquivos estão em `scratchpad/coord29/` desta sessão. Nada do script do repositório mudou.
+
+**O que foi implementado** (`bases.js`). As duas bases são conhecidas, não são ideias do autor. As descrições foram
+escritas de memória, e os artigos estão NÃO LIDOS:
+- **MCS** (Tomita e outros, 2010): ordem inicial por grau mínimo e recoloração (Re-NUMBER), em bitsets.
+- **MCS + cota infra-cromática simples.** É da família MaxSAT de Li e Quan (2010) e de San Segundo e outros (2015).
+  Um vértice que sobra e forma um trio inconsistente com duas classes não ramifica. Com trios disjuntos, clique ≤
+  número de classes − número de trios.
+- **O misto** (C33) foi posto em cima das duas, com chaves para ligar e desligar cada parte.
+
+A cópia do MCQ e do C33 dentro de `bases.js` é fiel: `node confere-copia.js` deu "11 de 11 grafos com MCQ e C33 iguais
+(nós e custo) ao script do repositório" [relato: subagente do item 29].
+
+**Correção.**
+- `node bases.js conferir`, com n ≤ 18: "968409 execucoes … 27 configuracoes: todas = forca bruta".
+- A mesma coisa com n de 19 a 30: "954909 execucoes … todas = forca bruta".
+
+O coordenador leu as duas linhas em `conferir.out` e `conferir2.out`. Esses testes quase não exercitam a cota infra: na
+primeira rodada ela só tirou 117 vértices. Por isso o revisor testou a infra à parte [relato: revisor do item 29]:
+- o invariante da pintura deu 0 falhas em 300000 casos densos (p de 0,6 a 0,95);
+- num mutante de controle, o mesmo teste acusou 39 falhas, então ele pega erro de verdade;
+- o resolvedor completo bateu com a força bruta em 21000 execuções densas.
+
+**Medição** (`node tabela.js`; 14 grafos, cada um rodado uma vez; ω igual em todas as 11 configurações e no CliSAT):
+
+| grafo | nós MCQ | nós MCS+infra | infra ÷ MCQ | misto sobre infra ÷ infra (custo) | infra ÷ CliSAT (tempo) |
+|---|--:|--:|--:|--:|--:|
+| brock200_2 | 4091 | 1868 | 0,457 | 1,585 | 13,0 |
+| brock200_4 | 61996 | 19690 | 0,318 | 1,366 | 25,7 |
+| brock200_1 | 852082 | 92748 | 0,109 | 1,764 | 18,2 |
+| p_hat300-1 | 1821 | 977 | 0,537 | 1,665 | 20,9 |
+| p_hat300-2 | 89451 | 1687 | 0,019 | 1,420 | 49,1 |
+| p_hat300-3 | 29500361 | 159572 | 0,005 | 1,712 | 144,7 |
+| san200_0.7_1 | 10086 | 8207 | 0,814 | **0,782** | 156,4 |
+| san200_0.9_1 | 66269 | 71 | 0,001 | 1,314 | 5,1 |
+| san400_0.7_1 | 201313 | 398856 | **1,981** | 1,434 | 944,8 |
+| sanr200_0.7 | 233803 | 60328 | 0,258 | 1,685 | 32,0 |
+
+No p_hat300-3, o MCQ do script leva 860 s e o MCS+infra leva 17 s (tabela 1).
+
+O coordenador rodou de novo o san200_0.7_1 (`node roda.js san200_0.7_1 "infra:LARG=0"` e `"infra"`):
+- a base sozinha visitou 8207 nós, com custo 2240368;
+- o misto sobre ela visitou 1317 nós, com custo 1752168.
+
+**Leitura [juizo].**
+- **A base mais forte encolhe muito a árvore.** Em 9 dos 10 DIMACS da tabela, os nós caem de 0,814 até 0,001 dos do
+  MCQ.
+- **O san400_0.7_1 piora, mas não é bug.** A causa é a ordem inicial por grau mínimo. O próprio MCQ com essa ordem faz
+  662743 nós, contra 201313 na ordem natural. Na ordem natural, o MCS faz 90174 nós e a infra faz 36079 [relato:
+  revisor, `rev/ordem-roda.js`]. Na MV(26,19), o excesso também é todo da ordem, e não do Re-NUMBER.
+- **O misto sobre a base forte perde em custo em 12 dos 14 grafos.** Ele custa de 1,24 a 1,79 vezes a base. Em tempo, 4
+  grafos ficam abaixo de 1, mas o tempo variou até 1,6 vez entre rodadas [relato: revisor].
+- **O andador vence poucas corridas.** Na maior parte dos grafos o misto só paga o teste de largura, que custa de 0,19 a
+  0,44 do total.
+- **O ganho no san200_0.7_1 é novo.** Sobre o MCQ, o C33 custa 1,27 vez mais nesse grafo (§5z15). Sobre a base forte, o
+  misto corta a árvore de 8207 para 1317 nós. É o único DIMACS em que isso acontece. O mecanismo não foi estudado.
+- **O CliSAT continua muito à frente.** A melhor base leva de 5,1 a 944,8 vezes o tempo dele nestes grafos. A distância
+  parece vir de cotas MaxSAT mais completas, e não do andador [hipotese].
+
+**Correções do revisor, já aplicadas.**
+- "10 dos 14" era 9 dos 10 DIMACS.
+- O mínimo contra os passos do CliSAT é 6,0, e não 8,2.
+- O teste de largura custa a partir de 0,19 do total, e não de 0,27.
+- O ganho no san200_0.7_1 não "já existia" sobre o MCQ.
+- A culpa do Re-NUMBER na MV era falsa.
+
+**O que não está feito.**
+- Rodar as bases na ordem natural, que o revisor mediu ser melhor no san400.
+- Entender por que o misto ganha no san200_0.7_1 sobre a base forte.
+- Ler os artigos: Tomita 2010, Li e Quan 2010, San Segundo 2015. A autoria do IncMaxCLQ ficou sem conferir.
+- Cada medição rodou uma vez só.
+
 ## 6. Próximos passos sugeridos
 
 1. ~~Provar o "só se" do §2 para ciclos induzidos de comprimento ≥ 5.~~ Já estava feito no §5l (2026-11-09): o Lema
@@ -2829,3 +2905,7 @@ como a do CliSAT ou a do MoMC, e só depois voltar ao misto.
     o custo do clique que fecha o nó, o RECUO e a repartição do banco.~~ Feito em parte no §5z14: cota 4,9738939 em n ≤ 511; pior grafo 4,9673388
     (guardado em `experimentos/grafos-pior-caso/`). Sobram 0,0066. Não abre item novo [juizo]: o retorno caiu muito, e
     fechar pede amarrar as cores ao clique no Lema Q.
+29. ~~Trocar a base do misto por uma cota mais forte (pedido do Guilherme, 2026-11-21).~~ Feito no §5z16: MCS e MCS +
+    cota infra encolhem a árvore, mas o misto sobre elas perde em custo em 12 de 14 grafos; o CliSAT segue muito à frente.
+30. Do §5z16: medir as bases na ordem natural (melhor no san400) e entender por que o misto corta a árvore de 8207 para
+    1317 nós no san200_0.7_1 só sobre a base forte.

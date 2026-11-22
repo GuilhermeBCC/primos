@@ -54,3 +54,10 @@ O 1,44 de `C-073` foi reproduzido (1.4359). É a inclinação de dois pontos, N 
 `25_densidade_nula_3d.py`; o mesmo estimador dá 2.0568 em (600, 1800). Detalhe em
 [[research/labs/crivagem-kummer-altas-dimensoes/expoente-squarefree-2026-11-22.md]], seção "De onde vem o 1,44". O "não reproduzido" de `T-286`
 vinha de outro estimador, não de erro na conta antiga.
+
+## Andamento (2026-11-22, arquiteto): T-287 concluída, notas aplicadas
+
+- `T-287` (cientista `cientifico-T287-s1`, crítico `critico-T287-s1`, integrador `integrador-T287-s1`, `accept_delivery`) aplicou notas datadas em `research/evidencias/brain/C-073/evidencia.md` e `research/evidencias/brain/C-094/evidencia.md`. Enunciado, `estado_epistemico`, `rigor` e `legado_*` ficaram intocados.
+- `C-073`: o 1,44 é a inclinação de dois pontos d(40), d(120); o mesmo estimador sobe até perto de 2.
+- `C-094`: o 0,415 é log2(4/3), expoente de uma cota analítica da Rota 23 (script `19_squarefree_binomial_density.py`, só no git). Não é medição.
+- `RC-T-287` segue aberta com cinco achados menores; OP-979 (congelar blobs) e OP-980 (descrição de `P-012`) os carregam em parte.

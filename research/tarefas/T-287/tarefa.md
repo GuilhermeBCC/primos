@@ -4,14 +4,14 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-287
-estado_operacional: em_conformidade
+estado_operacional: concluida
 papel: agente-cientifico
 lab: research/labs/crivagem-kummer-altas-dimensoes
 classe: pesquisa
 prioridade: 5
 criterio_de_morte: Morre se o revisor-critico mostrar que a nota de C-073 ou C-094 afirma mais do que RES-T-286, RC-T-286 e alfa-dois-pontos sustentam, ou se a definicao de densidade do script de C-094 nao for a do Corolario 1 e a diferenca mudar o expoente.
 criado_em: 2026-11-22T23:13:39.790Z
-atualizado_em: 2026-11-22T23:42:30.144Z
+atualizado_em: 2026-11-22T23:44:18.225Z
 ---
 
 # T-287 — Notas datadas em C-073 e C-094: o expoente medido e pre-assintotico; o limite e D-1 (T-286)

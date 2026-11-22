@@ -2541,12 +2541,36 @@ herdam essa piora.
 **M186.** [juizo] Pelo pior caso, `MATA=1000` entra na configuração de referência da descida. `ADAPTA_UMA` fica
 desligada. Ressalva: a medida é da descida sozinha; na corrida, a thread que vence pode mudar.
 
+## 72. Ajuste do limite da `MATA` nos 38 grafos (acréscimo de 2026-11-21)
+
+Pedido do Guilherme: ajustar o limite da `MATA` e ver se vale testar também folga 2 (M184). Comando: o da §71 com
+`MATA=250`, `MATA=500`, `MATA=2000` e `MATA=1000 MATA_F=2`. A referência e `MATA=1000` vêm da corrida da §71: a
+contagem não muda entre corridas (M178). Tabela e razões pelos scripts de scratchpad `t71.js` e `node -e`, chat de
+2026-11-21.
+
+**Os 38 terminam nas 4, com o mesmo ω.** Razão do trabalho contra `MATA=1000` (3 casas; o pior caso em 4 casas):
+
+| opção | menor | maior | pioram | melhoram | pior grafo, trabalho | pior ÷ pior de `MATA=1000` |
+|---|---|---|---|---|---|---|
+| `MATA=1000` | — | — | — | — | 233150894 (P:6:40:0.7:11) | 1 |
+| `MATA=250` | 0,996 | 1,431 | 11 | 2 | 263356092 (P:6) | 1,1296 |
+| `MATA=500` | 0,993 | 1,188 | 8 | 1 | 252525373 (P:6) | 1,0831 |
+| `MATA=2000` | 0,911 | 1,178 | 5 | 5 | 235773594 (P:6) | 1,0112 |
+| `MATA=1000 MATA_F=2` | 0,738 | 1,046 | 3 | 6 | 233232467 (P:6) | 1,0003 |
+| sem `MATA` | 0,996 (J:6:30:0.7) | 2,796 (G(100,0.75)) | 14 | 1 | 254167354 (P:8) | 1,0901 |
+
+**M187.** O limite 1000 é o melhor dos quatro no pior caso. Com 250 o pior caso fica acima do da referência sem
+`MATA` (263356092 contra 254167354): a busca curta quase não prova nada e ainda custa.
+
+**M188.** Folga 2 ajuda em alguns sorteados (G(100,0.75) 0,738) e piora outros (G(120,0.8) 1,046); no pior caso fica
+igual (1,0003). [juizo] Não entra. A referência da descida segue `MATA=1000`, `MATA_F=1`.
+
 ## Próximo passo
 
 - Nos sorteados densos, o custo está no descascar de nível 2 (milhares de escadas). Medir se um teto mais barato
   por aresta (degrau só até r pequeno) basta ali, já que a busca comum gasta só 6486 a 49219 nós.
-- Com `MATA=1000` na referência, medir o limite por contagem (250, 500, 1000, 2000) nos 38, e ver se `MATA_F=2` ganha
-  (M184).
+- O pior caso segue P:6:40:0.7:11, com 233150894 nós (M187). Medir por contagem onde vai esse trabalho com `MATA=1000`:
+  passo, rodada e folga.
 - A busca acha "tem" na maioria dos vértices de folga 0 e 1 das rodadas 2 em diante (M173). Medir em quantos deles o
   K_{m-1} achado usa vértices que morrem depois, o que diria se vale testar de novo só no fim.
 - Nas rodadas 2 em diante, testar de novo só os vértices que perderam vizinho desde o último teste (M157). [hipotese]

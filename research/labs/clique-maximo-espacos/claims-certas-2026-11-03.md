@@ -2552,6 +2552,9 @@ pequena e a busca prova rápido.
 ordem, e os passos de baixo precisavam das 3; a decisão não foi impressa nessa corrida. Juntas, as duas ganham 0,1 milhão de nós no pior caso sobre `MATA` sozinha e
 herdam essa piora.
 
+> **Nota (2026-11-22, §75):** a hipótese da M185 foi medida e se confirma: na junção 10 de Grötzsch a decisão é 1 ordem
+> em m22, e m21 passa de 17100 para 47303 ms com ela.
+
 **M186.** [juizo] Pelo pior caso, `MATA=1000` entra na configuração de referência da descida. `ADAPTA_UMA` fica
 desligada. Ressalva: a medida é da descida sozinha; na corrida, a thread que vence pode mudar.
 
@@ -2685,12 +2688,43 @@ ORDENS=3 ORDENS_DESCE=1 ADAPTA=20 LARGURA=8 TENTA_R=200`. `ADAPTA_UMA` reabre: s
 mas piora a junção 10 de Grötzsch em 1,905, e falta medi-la junto com a parada. Ressalva: tudo aqui é a descida sozinha,
 sem a corrida com as outras threads.
 
+## 75. `ADAPTA_UMA` junto com a parada cedo (acréscimo de 2026-11-22)
+
+Pedido do Guilherme: medir `ADAPTA_UMA=1` junto com `TENTA_R=200` (M195). Comando: o da §74 com as duas envs. A
+referência e cada opção sozinha vêm da corrida da §74; consultas não dependem da hora nem da carga da máquina. [relato:
+saídas `FINAL |`, tabuladas pelo script de scratchpad `t75.js`; razões por `node -e`; chat de 2026-11-22.]
+
+**Os 38 terminam, com o mesmo ω.** Consultas de aresta ("pioram" e "melhoram" = mais de 0,1%):
+
+| configuração | menor ÷ ref | maior ÷ ref | pioram | melhoram | pior grafo, consultas | ÷ pior da ref |
+|---|---|---|---|---|---|---|
+| referência da §74 sem opção | — | — | — | — | 12560454504 (P:6) | 1 |
+| `TENTA_R=200` | 0,922 | 1,002 | 2 | 6 | 11579315491 (P:6) | 0,9219 |
+| `ADAPTA_UMA=1` | 0,520 | 1,905 | 3 | 7 | 11399296265 (P:6) | 0,9076 |
+| **as duas** | 0,520 | 1,905 | 3 | 10 | **9449561139 (P:6)** | **0,7523** |
+
+Contra `TENTA_R=200`, que era a referência: o pior caso cai para 0,8161.
+
+**M196.** As duas juntas rendem mais que o produto de cada uma: 0,7523, contra 0,837 do produto. Nos dois camuflados
+grandes o clique continua saindo ao fim da rodada 2. [hipotese] Sem as ordens extras da amostra, as rodadas 1 e 2
+ficam mais baratas, e a parada corta as seguintes; o custo por rodada não foi medido nessa corrida.
+
+**M197.** O preço é a junção 10 de Grötzsch, 1,905 (799475425 → 1522950019 consultas). A causa está medida: a amostra de
+m22 decide 1 ordem, e em m21, que precisava das 3, os nós do teto sobem 2,67 vezes e o relógio 2,77 (corrida da §74).
+Esse grafo fica em 0,161 do pior caso novo. Os outros dois que pioram são J:4:30:0.7 (1,033) e P:10:30:0.7:10 (1,029
+contra `TENTA_R=200`).
+
+**M198.** [juizo] Pelo pior caso, as duas entram. Referência da descida: `ESCADA=desce GULOSO=busca ORDENS=3
+ORDENS_DESCE=1 ADAPTA=20 LARGURA=8 TENTA_R=200 ADAPTA_UMA=1`. O segundo pior é G(120,0.8), com 8897938683 consultas,
+0,942 do primeiro: baixar só P:6 rende pouco daqui em diante. Ressalva: um grafo maior com o defeito da junção 10 pode
+virar o pior caso, e isso ainda não foi procurado. Tudo aqui é a descida sozinha.
+
 ## Próximo passo
 
 - Nos sorteados densos, o custo está no descascar de nível 2 (milhares de escadas). Medir se um teto mais barato
   por aresta (degrau só até r pequeno) basta ali, já que a busca comum gasta só 6486 a 49219 nós.
-- Medir `ADAPTA_UMA=1 TENTA_R=200` nos 38 por consultas de aresta, contra `TENTA_R=200` sozinha, e decidir pelo pior
-  caso (M195).
+- Procurar um grafo em que `ADAPTA_UMA` erre caro o bastante para virar o pior caso: junções de Grötzsch de 9 e 11 peças
+  e outras sementes de rótulos da junção 10 (M197, M198). Medir por consultas de aresta.
 - A busca acha "tem" na maioria dos vértices de folga 0 e 1 das rodadas 2 em diante (M173). Medir em quantos deles o
   K_{m-1} achado usa vértices que morrem depois, o que diria se vale testar de novo só no fim.
 - Nas rodadas 2 em diante, testar de novo só os vértices que perderam vizinho desde o último teste (M157). [hipotese]

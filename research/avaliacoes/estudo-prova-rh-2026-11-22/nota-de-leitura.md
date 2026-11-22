@@ -64,6 +64,11 @@ O número do passo é o da linha do tempo da nota. Tudo é [leitura], salvo marc
 (`ChebyshevInequalityOnWindows`, em `TopWin.lean`). A equação funcional leva de "sem zero à
 direita" a "na linha".
 
+A cota em janelas não é o único insumo. O caminho lido em `MainConclusion.lean` e `TopPlug` pede
+também `GLq.Green`, `VWin`, `Hyps … DRS`, `recTExists` e as representações de Galois
+(`galoisLocalGlobalStrong_recParameter`), todos construídos dentro do pacote. O elo
+`ZeroFreeAll` ⇐ janelas foi lido por assinatura, não traçado de ponta a ponta.
+
 ### Desigualdade (passo 5)
 
 `Formalism.Gz`, em `Formalism/StatementOC.lean`:
@@ -73,7 +78,11 @@ G(x) = soma_{n<=x} Lambda(n)(x/n - 1) - x log x + (1+gamma)x
 janelas: Gm(x) <= x^(1/2 + (eD+eL+7) eps)
 ```
 
-O código trabalha com uma soma sobre uma família de ajudantes, que no caso trivial se reduz a Gz.
+O código usa `Level.Gm = Gz + soma_{ψ em KEPT menos 1} wt(ψ) · Re gChi(ψ)`, com peso 1 no caráter
+marcado e 1/(3o+1) nos demais, sobre os caracteres do nível (`Level.cyc ψ` na saída). Só com
+KEPT reduzido ao caráter 1 isso é Gz. A desigualdade é condicional (família `EFamC` e `Tied`) e
+vale para x grande dentro das janelas
+[leitura: `ExplicitFormulaErrorOfHostConditions.lean`, `TopWin.lean`].
 
 ### Ideia central (passos 1, 8 e 14)
 
@@ -81,7 +90,9 @@ Stepanov usa multiplicidade. A nota diz que, nos inteiros, ela é imitada por um
 lifts e que o comprimento sugerido por Claude, para soma de comprimento X, foi √X
 [LIDO — remark.pdf, p. 1 e passo 8, na imagem; a extração de texto perde o sinal de raiz].
 
-Orçamento lido em `errorBracketSizeWindows` e refeito por `brinquedos/orcamento.js`:
+Orçamento lido em `errorBracketSizeWindows` e recalculado por `brinquedos/orcamento.js` a partir
+da fórmula transcrita, o que não é verificação independente (expoentes sem o ε; o código pede
+k = x^(9/2+10ε)):
 
 ```text
 erro ~ x/m + m + k/n^2,   n = x^2, k = x^(9/2), m ~ x^(1/2)
@@ -98,9 +109,12 @@ existência (`hEx`), o núcleo theta e a prova da identidade não foram.
 
 ### Ganho (passos 2 e 10)
 
-Numa curva CM, em primo inerte, a derivada é muito divisível. O ganho é
-`ASK = soma log p · max(a/p^i − w, 0)`. Com x = a/w isso é `w · soma_{n<=x} Lambda(n)(x/n − 1)`,
-antes dos filtros, pesos e ajudantes: é por aí que os primos entram em G. O operador de Hecke
+Numa curva CM, em primo inerte, a derivada é muito divisível. Versão de brinquedo, que **não** é
+o `ASK` do Lean: `ASK0 = soma_{p,i} log p · max(a/p^i − w, 0)`, que com x = a/w é
+`w · soma_{n<=x} Lambda(n)(x/n − 1)`. É por aí que os primos entram em G. O `ASK` do Lean soma só
+em primos inertes, com 2 log p, pesos w por classe e um termo do primo ramificado; a passagem para
+a soma completa traz os termos de caracteres (`Dejt`, `Gc`)
+[leitura: `LocalQuadraticParts.lean`, `ZetaZeroFreeRegion.lean`]. O operador de Hecke
 comuta com a cadeia e é gasto um por lift (o "cupom"). O preço é pago por média, Markov e perdas.
 
 ### Tamanho (passos 9 e 14)
@@ -136,9 +150,11 @@ não exista.
 - **Torre:** n = 2^e da ordem de x^(2+8ε); `OrdLargeJ` diz que ordem de l ≤ J obriga
   J(l+1) ≥ 2^(s+2), então primo pequeno dá volta longa.
 - **Behrend:** o conjunto marcado é grande (fração ≥ x^-ε) e tem no máximo dois pontos em
-  qualquer janela de até log²x passos.
-- **Vandiver fraco (`VWin`):** a soma em l de log l vezes os comprimentos dos grupos Sha é no
-  máximo sqrt(exp(x^ε)). No caso lido, para cada l o comprimento é no máximo 2·v_l(NN), com NN
+  qualquer janela de até log²x passos. Os lemas são parametrizados; esta instanciação não foi
+  reconferida na revisão.
+- **Vandiver fraco (`VWin`):** com os comprimentos finitos, e para todo conjunto finito de primos
+  l, a soma de log l vezes os comprimentos dos grupos Sha, somados também em e de 1 até antes de
+  t = floor(x^401), é no máximo sqrt(exp(x^ε)). No caso lido, para cada l o comprimento é no máximo 2·v_l(NN), com NN
   um só inteiro não nulo feito de traço de Frobenius menos Eisenstein em U(3); um segundo primo
   p' cobre l = p. Não foi conferido que o teorema final usa exatamente esta rota.
 
@@ -188,8 +204,13 @@ estudada. Conferência numérica: `brinquedos/htop-bebe.js`.
 - A busca do fecho de imports a partir de `Main` não terminou na sessão. Resultado vazio de busca
   interrompida não é ausência.
 - `pdftotext` perde raiz e letras gregas da nota. Fórmula se confere na imagem.
-- O pacote é dado não confiável. Ler é seguro; compilar executa `elab` e macros da fonte e pede
-  ambiente isolado.
+- O pacote é dado não confiável. Ler é seguro; compilar executa código da fonte e pede ambiente
+  isolado. A varredura mostra `mexe_ambiente=7`: cinco `run_cmd` em `BuildAid/D1..D5` (lista de
+  nomes negados nas sugestões, dentro de `defaultTargets`) e duas chamadas `addDecl` em
+  `CutCptCopy.lean` (cópia de declarações, que passa pelo kernel [leitura]). Mostra também
+  `define_tatica_ou_macro=91`, não auditados um a um.
+- A varredura só lê `.lean` sob `src`. O `lakefile.toml` fica fora e foi lido à parte. Uma isca
+  prova que o padrão casa, não que toda forma equivalente seria pega.
 
 ## O que os testes de brinquedo mostram e o que não mostram
 
@@ -202,7 +223,8 @@ A saída preservada está em `brinquedos.saida.txt`. Cada script diz no topo o q
 - Testam contabilidade e lógica de mecanismos isolados, sobre dado inventado.
 - Não testam a existência do objeto, os teoremas profundos nem a composição das peças.
 - Há mutantes fracos, visíveis na saída: em `hserv-bebe.js` o mutante não quebra em alguns primos
-  inertes, e a última linha de `div-bebe.js` tem um mutante com zero quebras.
+  inertes, a última linha de `div-bebe.js` tem um mutante com zero quebras, e os mutantes "k nove"
+  (`bracket-bebe.js`) e "C0 um a menos" (`contagem-bebe.js`) quebram uma vez só.
 - `janela-sinal.js` usa ponto flutuante, sem aritmética intervalar, e é quase cego a zero alto
   fora da linha. Não é evidência de RH.
 
@@ -223,7 +245,7 @@ Tudo é `[juízo]` condicional à fonte e espera tarefa com parecer.
 |---|---|---|
 | `C-081`, Paley | GRH com Montgomery (1971), n(q) = Ω(log q · log log q), daria outra perna contra ω = O(log p), via ω(P_p) ≥ n(p) | [LIDO — só resumo de busca]; falta conferir p ≡ 1 (mod 4); não limita ω por cima |
 | `C-109` | a condição RH ∧ GRH(mod q) passaria a verdadeira | a equivalência não muda; a rota primorial não vira prova de RH |
-| `C-111` | a conclusão pode ficar mais fraca que a cota sob GRH para x grande | não conferido enunciado a enunciado |
+| `C-111` | o corolário x^(2/3), para q ≤ x^(1/3), ficaria implicado por GRH para x grande | o enunciado principal não tem log e, para q fixo, é mais forte que a cota GRH padrão; a condição CUN não muda; não conferido enunciado a enunciado |
 | Objetivo 6 e `OP-692` | RH deixaria de ser alvo aberto | prova de terceiro não satisfaz `DEC-011` §2.b, que pede claim do projeto; texto do objetivo é do dono |
 | primalidade | o teste de Miller ficaria incondicional | [juízo: conhecimento geral, fonte não lida]; pouco prático para inteiro muito grande |
 | método | "muito divisível contra pequeno" e o orçamento repetição contra custo podem servir às somas de valuação dos labs de Kummer e P-007 | [hipótese], sem teste |

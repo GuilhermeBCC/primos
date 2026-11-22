@@ -1,4 +1,4 @@
-motor=node v26.7.0 raiz=src arquivos_lean=175187 linhas=17374215 nao_decodificados=0 iscas_ok=17/17
+motor=node v26.7.0 raiz=src arquivos_lean=175187 linhas=17374215 nao_decodificados=0 links_ignorados=0 padroes=19 iscas_ok=27
 sorry=0
 admit=0
 axiom=0
@@ -21,5 +21,24 @@ mexe_ambiente=7
   BuildAid/D5.lean:4
   Formalism/HermitianCurvature/HermitianCurvatureProofs/CutCptCopy.lean:78
   Formalism/HermitianCurvature/HermitianCurvatureProofs/CutCptCopy.lean:82
+roda_no_build=5
+  BuildAid/D1.lean:4
+  BuildAid/D2.lean:4
+  BuildAid/D3.lean:4
+  BuildAid/D4.lean:4
+  BuildAid/D5.lean:4
+define_tatica_ou_macro=91
+  Development/AbelianVarietyTheory/Definitions/AutomorphicMembership/GoodPartEq.lean:17
+  Development/AbelianVarietyTheory/Definitions/AutomorphicMembership/PlaceModelImp.lean:27
+  Development/AbelianVarietyTheory/Definitions/AutomorphicMembership/RealIoX.lean:111
+  Development/AbelianVarietyTheory/Definitions/AutomorphicMembership/RealIoX.lean:90
+  Development/AbelianVarietyTheory/Definitions/AutomorphicMembership/RealIoX.lean:99
+  Development/AbelianVarietyTheory/Definitions/GaloisGeometry/NegOnePowBoundaryTermsCancel.lean:114
+  Development/AbelianVarietyTheory/Proofs/DivisorProofs/ExistsDlogAddCoboundaryAbLocus.lean:20
+  Development/AbelianVarietyTheory/Proofs/DivisorProofs/ExistsMeasY.lean:20
+  Development/AbelianVarietyTheory/Proofs/DivisorProofs/IsCechOneCoboundaryOfRefinement.lean:8
+  Development/AbelianVarietyTheory/Proofs/DivisorProofs/IsProperOfFiniteType.lean:30
+  Development/AbelianVarietyTheory/Proofs/FormalGroupCharts/ExistsFormalBiextMap.lean:87
+  Development/AbelianVarietyTheory/Proofs/FormalGroupCharts/ExistsFormalBiextMap.lean:96
 CONTROLE_import=156238
 CONTROLE_teorema_final=1

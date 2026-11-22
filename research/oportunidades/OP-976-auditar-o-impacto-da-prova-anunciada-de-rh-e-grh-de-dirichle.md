@@ -15,7 +15,7 @@ atualizado_em: 2026-11-22
 
 ## Oportunidade
 
-**Hipótese falseável:** se a prova anunciada estiver correta, ao menos um enunciado, escopo ou rota do projeto muda de leitura: a condição de `C-109` passa a verdadeira, a conclusão de `C-111` pode ficar superada, o Objetivo 6 perde o caráter de problema aberto, ou `OP-692` perde RH como alvo.
+**Hipótese falseável:** se a prova anunciada estiver correta, ao menos um enunciado, escopo ou rota do projeto muda de leitura: a condição de `C-109` passa a verdadeira, o corolário x^(2/3) de `C-111` passa a ser implicado por GRH (o enunciado principal, sem log, não), o Objetivo 6 perde o caráter de problema aberto, ou `OP-692` perde RH como alvo.
 
 Leitura registrada em [[research/avaliacoes/estudo-prova-rh-2026-11-22/nota-de-leitura.md]]. Condicional à correção da prova de Alpöge + Claude, que este projeto não verificou.
 

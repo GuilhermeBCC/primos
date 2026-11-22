@@ -35,7 +35,7 @@ Morre se a restrição p ≡ 1 (mod 4) não puder ser imposta no argumento, se o
 
 ## Busca de duplicata
 
-`git grep -l -I -w Montgomery -- research/oportunidades` e o mesmo com GRH em 2026-11-22. Vizinhas: `OP-895` (cota superior de n(p), direção oposta), `OP-209` e `OP-333` (profundidade da leitura de Graham–Ringrose). Nenhuma das abertas na busca trata desta cota inferior.
+`git grep -l -I -w Montgomery -- research/oportunidades` e o mesmo com GRH em 2026-11-22. Vizinhas: `OP-895` e `OP-879` (encerrada; cota superior de n(p), direção oposta), `OP-209` e `OP-333` (profundidade da leitura de Graham–Ringrose). Nenhuma das abertas na busca trata desta cota inferior.
 
 ## Decisão
 

@@ -6,7 +6,7 @@ autoria: Guilherme Farias Lima
 criado_em: 2026-11-22
 atualizado_em: 2026-11-22
 alvo: research/avaliacoes/estudo-prova-rh-2026-11-22/varredura-fonte.saida.txt
-alvo_sha256: 9bd95981f4367cccdde6e1fcb9eec41b11616bd423bcfabd05e7a2602eb39182
+alvo_sha256: ce4d87714fe4fdcdac0e092299390c387377ac8a93da10c81489d529153b8c46
 ---
 
 # Saída da varredura de texto do pacote Lean anunciado

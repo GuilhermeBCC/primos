@@ -4,7 +4,7 @@ tipo_documento: estudo.relatorio
 estado_documental: rascunho
 autoria: Guilherme Farias Lima
 criado_em: 2026-11-08
-atualizado_em: 2026-11-08
+atualizado_em: 2026-11-21
 tipo_enunciado: resultado_computacional
 estado_epistemico: em_teste
 rigor: R1
@@ -2816,6 +2816,105 @@ O coordenador rodou de novo o san200_0.7_1 (`node roda.js san200_0.7_1 "infra:LA
 - Ler os artigos: Tomita 2010, Li e Quan 2010, San Segundo 2015. A autoria do IncMaxCLQ ficou sem conferir.
 - Cada medição rodou uma vez só.
 
+## 5z17. Item 30: ordem natural e o mecanismo do ganho no san200_0.7_1 (2026-11-21)
+
+Pedido do Guilherme ("Sim, item 30"). O trabalho foi feito por um subagente opus, e a revisão adversarial por outro opus.
+O revisor aprovou com correções, que já estão aplicadas aqui. O coordenador rodou de novo os números principais. Os
+arquivos estão em `scratchpad/coord30/` (trabalho) e `scratchpad/rev30/` (revisão), desta sessão. Nada do script do
+repositório mudou.
+
+**Código.** `bases.js` do item 29 ganhou chaves novas, todas desligadas por padrão:
+- `NAT=1`: pula a ordem inicial por grau mínimo, mas mantém o Re-NUMBER e a infra;
+- `SEED` (best inicial), `REUSA=0` e `BANCO=0`;
+- `CONTRA=1`, em `basesB.js`: mede, fora da conta, quanto a base pura gastaria na mesma subárvore de cada corrida;
+- `MEMO=1`, em `rev30/basesM.js`, feito pelo revisor: guarda o resultado de cada conjunto P já resolvido e cobra pc(P)
+  por consulta e por gravação.
+
+As conferências contra a força bruta, todas lidas pelo coordenador:
+- `node bases.js conferir`: "1936818 execucoes … 54 configuracoes: todas = forca bruta";
+- `NMIN=19 NSPAN=12 NA=1500 node bases.js conferir`: "1909818 execucoes … todas = forca bruta";
+- `node basesB.js conferir`: "2152020 execucoes … 60 configuracoes: todas = forca bruta";
+- `node confM.js` (rev30): "430404 execucoes … 12 configuracoes: todas = forca bruta".
+
+O revisor rodou `node --stack-size=65500 reg.js <11 grafos>`, que deu "77 de 77 iguais em todos os campos" contra o item
+29. Com as chaves desligadas, o comportamento não muda [relato: revisor do item 30].
+
+**A. Ordem natural (NAT) contra grau mínimo (GM).** A tabela está em `coord30/tabelaA.md` (`node tabela30.js A`).
+O revisor recalculou os resumos direto dos `partes/A*.jsonl` (`node recA.js`) [relato: revisor do item 30].
+- **Para a base**, a GM ganha em 9 grafos e a NAT em 4. A média geométrica de NAT ÷ GM é 1,468 (mcs) e 1,322 (infra).
+  - A NAT ganha no san400_0.7_1 (0,166 na infra), na mv26-19 e, só pelo custo da própria ordem, no c33-s105 e no K400.
+  - A GM ganha por muito no san200_0.9_1, no p_hat300-2 e no brock200_1.
+  - O p_hat300-3 na NAT passou de 1200 s e não tem número [relato: subagente do item 30].
+- **O misto perde em custo em 12 de 14 grafos (GM) e em 12 de 13 (NAT).** A conclusão do item 29 não muda.
+- **No san200_0.7_1, o ganho some na NAT.** O coordenador rodou `node roda.js san200_0.7_1 "infra:LARG=0,NAT=1;infra:NAT=1"`
+  e obteve 2737 e 2736 nós. Em `tabelaA.md`, os custos são 3645622 e 5570451: a razão misto ÷ base vai de 0,782 (GM)
+  para 1,528 (NAT).
+
+**B. De onde vem o ganho no san200_0.7_1 (infra, GM).** O coordenador rodou de novo
+`node --stack-size=65500 mecB.js g/san200_0.7_1.dimacs infra 30`:
+- a base sozinha faz 8207 nós, com custo 2240368;
+- o misto faz 1317 nós, com custo 1752168;
+- o andador vence 9 de 41 corridas, todas na profundidade 7;
+- só 1 vitória melhora o best (de 16 para 17);
+- ω = 30 sai da base, no último nó, nas duas execuções.
+
+O andador nunca acha o clique grande. Semeando best = ω − 1, a base custa 75866 e o misto 111984. O revisor avisa, porém,
+que esse teste não separa os mecanismos: com best = 29, qualquer busca do tipo poda essas subárvores [relato: revisor do
+item 30].
+
+Corrida a corrida, com `node --stack-size=65500 mecC.js g/san200_0.7_1.dimacs infra` (o arquivo
+`C_san200_07_infra.json` foi lido pelo coordenador):
+- nas 9 vitórias, o andador gasta `"custo":95223`;
+- a base, na mesma subárvore, gastaria `"cCusto":968576`.
+
+O saldo fecha exatamente: 873353 − 51294 − 333859 = 488200 = 2240368 − 1752168 (`B2.js`, "fecha 0") [relato:
+subagente e revisor do item 30].
+
+O revisor conferiu o contrafactual: mesmo best de entrada, estado restaurado e `igualSemContra` = true. Sem a corrida,
+a trajetória é a da base, com os mesmos 8207 nós. Não há reordenação de ramos [relato: revisor do item 30].
+
+**O ganho é, na maior parte, subproblema repetido (correção principal do revisor).** As 8 vitórias que não melhoram o
+best são só 2 conjuntos P distintos, cada um 4 vezes, idênticos bit a bit (`repete.js`). Daí o revisor fez a base
+memoizar P, sem andador. O coordenador rodou de novo, em rev30:
+
+    node --stack-size=65500 basesM.js um ../coord30/g/san200_0.7_1.dimacs infra "LARG=0,MEMO=1"
+    node --stack-size=65500 basesM.js um ../coord30/g/san200_0.7_1.dimacs infra "MEMO=1"
+
+Os resultados (`tabM.out`):
+- a base com memo faz 987 nós e custa 1178533, ou 0,526 da base. É mais barata que o misto (1752168);
+- o misto com memo faz 1005 nós e custa 1519087: sobre a base com memo, ele volta a perder, 1,289;
+- no mcs, a memo dá 0,536;
+- no san400_0.7_1, a memo dá 0,781 e o misto sobre ela 1,706 (`tabMbig.out`);
+- nos outros grafos, a memo quase não poda e custa de 1,004 a 1,131 vez a base.
+
+Pela conta do revisor (`contas.js`), 663918 dos 873353 economizados vêm da 2ª à 4ª ocorrência de subproblemas
+idênticos. Sem as repetições, o saldo do misto seria −175718. É aritmética, não execução [relato: revisor do item 30].
+
+**Outras correções do revisor, já aplicadas.**
+- A única vitória que melhora o best custa mais que a base: 30131 contra 18260 (`C_rev.json`).
+- Nos 18 grafos G(200, p) com clique plantado (`node planta.js 200 p k s`), o efeito não aparece. O misto custa de 1,198 a
+  1,629 vez a base na GM. Na NAT, só 9 deles rodaram, com 1,086 a 1,341 [relato: subagente e revisor do item 30].
+- No plantado p0.7_k21_s1, ω = 22 porque o vértice 98 caiu adjacente aos 21 plantados (`node planta_chk.js 200 0.7 21 1`).
+- O rótulo "custo da ordem GM igual (56 de 56)" de `tabela30.js` compara `custoTot`, e não `custoOrdem`.
+- Defeito de ferramenta: o andador lê `CONTA_MF` quando é carregado. Se o `require` vier antes de `bases*.js`, o custo
+  muda sem aviso: 48 de 70 contra 77 de 77 (`reg_errado_CONTA_MF.out`). Os scripts de coord30 carregam na ordem certa
+  [relato: revisor do item 30].
+
+**Leitura [juizo].**
+- A ordem natural não salva o misto. Na média, ela piora a base e o misto.
+- O único ganho do misto sobre uma base forte, no san200_0.7_1, vem quase todo de a base resolver de novo os mesmos
+  subproblemas. Uma memo simples, sem andador, ganha mais. Com a memo, o misto volta a perder.
+- Nada nestes itens dá ao andador um papel na base forte. O que o misto tem de seu continua sendo a cota contra o próprio
+  MCQ (§5z14).
+- Os P repetidos indicam simetria no san200_0.7_1, por exemplo vértices gêmeos. Isso não foi medido [hipotese].
+
+**O que não está feito.**
+- O p_hat300-3 na ordem natural.
+- Outros grafos san (san200_0.7_2 etc.), que não estão no scratchpad.
+- Medir os gêmeos do san200_0.7_1.
+- H3: por que semear ω − 1 encarece a base em alguns grafos.
+- Cada célula rodou uma vez. Nós e custo são determinísticos, e o tempo não entra em nenhuma conclusão.
+
 ## 6. Próximos passos sugeridos
 
 1. ~~Provar o "só se" do §2 para ciclos induzidos de comprimento ≥ 5.~~ Já estava feito no §5l (2026-11-09): o Lema
@@ -2907,5 +3006,8 @@ O coordenador rodou de novo o san200_0.7_1 (`node roda.js san200_0.7_1 "infra:LA
     fechar pede amarrar as cores ao clique no Lema Q.
 29. ~~Trocar a base do misto por uma cota mais forte (pedido do Guilherme, 2026-11-21).~~ Feito no §5z16: MCS e MCS +
     cota infra encolhem a árvore, mas o misto sobre elas perde em custo em 12 de 14 grafos; o CliSAT segue muito à frente.
-30. Do §5z16: medir as bases na ordem natural (melhor no san400) e entender por que o misto corta a árvore de 8207 para
-    1317 nós no san200_0.7_1 só sobre a base forte.
+30. ~~Do §5z16: medir as bases na ordem natural (melhor no san400) e entender por que o misto corta a árvore de 8207 para
+    1317 nós no san200_0.7_1 só sobre a base forte.~~ Feito no §5z17: a ordem natural não salva o misto (perde em 12 de
+    13), e o ganho no san200_0.7_1 vem quase todo de subproblemas repetidos; uma memo por P, sem andador, ganha mais.
+31. Do §5z17: medir se os P repetidos do san200_0.7_1 vêm de vértices gêmeos, e se reduzir gêmeos (ou a memo) ajuda a
+    base forte em outros grafos san. Não toca no andador [juizo].

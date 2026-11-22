@@ -1,0 +1,168 @@
+#### ajudantes-bebe.js
+contas=11625 falhas=0 | mutante l menos um quebra=65 | mutante esquecer J quebra=4072 | mutante sem esfera quebra=18 | mutante base pequena quebra=153 | mutante circulo curto quebra=2054 | mutante so um primo quebra=4
+status=0
+#### botoes-bebe.js
+contas=17280 falhas=0 | mutante limiar sem o t quebra=11431 | mutante contar um botao so quebra=1890 | mutante andar de p em p quebra=4455 | mutante janela sem borda quebra=20
+status=0
+#### bracket-bebe.js
+contas=239748 falhas=0 | mutante sem teto c quebra=214 | mutante minimo no lugar de maximo quebra=346 | mutante perda quadruplicada quebra=16660 | mutante k nove quebra=1 | mutante sem repetir quebra=71 | mutante esquecer altura rho quebra=46254
+status=0
+#### caixa-bebe.js
+contas=119152 falhas=0 | mutante dedo-duro sem um fator quebra=114 | mutante chave sem potencia quebra=3256 | mutante conserto um passo a menos quebra=59664 | mutante pior pedaco em vez de soma quebra=2654 | mutante erro raso quebra=3952
+status=0
+#### cola-bebe.js
+r=1/6 m=4: falhas=0 troca_falha=0 mutante_escapa=0/100 | sem cupom=4 com cupom=16 mutante=4 | ganho extra=12 preco=2 lucro=10
+r=1/6 m=8: falhas=0 troca_falha=0 mutante_escapa=0/100 | sem cupom=8 com cupom=32 mutante=8 | ganho extra=24 preco=4 lucro=20
+r=1/6 m=12: falhas=0 troca_falha=0 mutante_escapa=0/100 | sem cupom=12 com cupom=48 mutante=12 | ganho extra=36 preco=6 lucro=30
+r=3/6 m=4: falhas=0 troca_falha=0 mutante_escapa=0/100 | sem cupom=4 com cupom=16 mutante=4 | ganho extra=12 preco=6 lucro=6
+r=3/6 m=8: falhas=0 troca_falha=0 mutante_escapa=0/100 | sem cupom=8 com cupom=32 mutante=8 | ganho extra=24 preco=12 lucro=12
+r=3/6 m=12: falhas=0 troca_falha=0 mutante_escapa=0/100 | sem cupom=12 com cupom=48 mutante=12 | ganho extra=36 preco=18 lucro=18
+status=0
+#### contagem-bebe.js
+contas=14966 falhas=0 | mutante esquecer o resto quebra=93 | mutante familia sem peso quebra=1106 | mutante pior familia uma vez quebra=2667 | mutante potencia a mais quebra=2511 | mutante descer sem m quebra=3044 | mutante C0 um a menos quebra=1
+status=0
+#### custo.js
+custo m^1: expoente do erro = 0.5000
+custo m^2: expoente do erro = 0.6667
+custo m^3: expoente do erro = 0.7500
+raiz(2/3) = 0.816 | 2 raiz(6) = 4.899
+status=0
+#### div-bebe.js
+n=3 X=12 M=2 casos=2197 zeros=481 falhas=0 iguais_a_M=66 | mutante sem 'zero ou' quebra=481 | mutante fator 2 a mais quebra=810
+n=4 X=10 M=12 casos=14641 zeros=6721 falhas=0 iguais_a_M=192 | mutante sem 'zero ou' quebra=6721 | mutante fator 2 a mais quebra=1296
+n=5 X=8 M=288 casos=59049 zeros=43929 falhas=0 iguais_a_M=600 | mutante sem 'zero ou' quebra=43929 | mutante fator 2 a mais quebra=6240
+n=6 X=7 M=34560 casos=262144 zeros=241984 falhas=0 iguais_a_M=2160 | mutante sem 'zero ou' quebra=241984 | mutante fator 2 a mais quebra=11520
+n=6 X=4 M=34560 casos=15625 zeros=15625 falhas=0 iguais_a_M=0 | mutante sem 'zero ou' quebra=15625 | mutante fator 2 a mais quebra=0
+status=0
+#### folgas-bebe.js
+A: X ate 10000000 falhas=0 pior theta/X=0.9998 teto=1.3863 | mutante teto 0.9 quebra=9999827
+B: primeira janela log x=1980 casos=18021 falhas=0 | mutante p0 grande como X linha quebra=18021 | mutante bo do tamanho de b quebra=18021 | mutante k pequeno (x^0) quebra=18021
+B: parte que nao some = 2 log 4 C = 2.7726 C vezes b, por topo e por lift
+status=0
+#### hserv-bebe.js
+node v26.7.0 | N=160 | confere t: 1/1 2/5 2/15
+p=7 inerte  falhas_da_cota=0 | min v em n=160: 23 | n*p/(p^2-1)=23.33 | falhas_do_mutante=16
+p=11 inerte  falhas_da_cota=0 | min v em n=160: 14 | n*p/(p^2-1)=14.67 | falhas_do_mutante=0
+p=19 inerte  falhas_da_cota=0 | min v em n=160: 8 | n*p/(p^2-1)=8.44 | falhas_do_mutante=0
+p=23 inerte  falhas_da_cota=0 | min v em n=160: 6 | n*p/(p^2-1)=6.97 | falhas_do_mutante=0
+p=5 partido falhas_da_cota=148 | min v em n=160: 0 | n*p/(p^2-1)=33.33 | falhas_do_mutante=151
+p=13 partido falhas_da_cota=130 | min v em n=160: 0 | n*p/(p^2-1)=12.38 | falhas_do_mutante=133
+p=17 partido falhas_da_cota=122 | min v em n=160: 0 | n*p/(p^2-1)=9.44 | falhas_do_mutante=124
+p=29 partido falhas_da_cota=96 | min v em n=160: 0 | n*p/(p^2-1)=5.52 | falhas_do_mutante=98
+status=0
+#### htop-bebe.js
+x=10 soma_primos=15.104 log(x!)=15.104 | G=1.86 teto_bebe=9.1 teto_RH=1.98
+x=1000 soma_primos=5912.128 log(x!)=5912.128 | G=1.53 teto_bebe=585.1 teto_RH=3.30
+x=100000 soma_primos=1051299.222 log(x!)=1051299.222 | G=3.67 teto_bebe=57734.1 teto_RH=16.44
+x=10000000 soma_primos=151180965.488 log(x!)=151180965.488 | G=27.86 teto_bebe=5772173.8 teto_RH=147.91
+falhas do teto bebe ate 10000000 : 0
+status=0
+#### janela-sinal.js 10000000
+N 10000000 | primos 664579 | c 0.046191 | log2pi 1.837877
+VIOLACOES de G <= c sqrt(x) + log2pi: 0 | menor folga 0.084148
+faixa 1e1..1e2: usa de +35.4% a -38.0% do teto; pico em x=34.4
+faixa 1e2..1e3: usa de +39.3% a -41.9% do teto; pico em x=207.9
+faixa 1e3..1e4: usa de +40.4% a -34.4% do teto; pico em x=3098.9
+faixa 1e4..1e5: usa de +35.8% a -37.7% do teto; pico em x=11014.5
+faixa 1e5..1e6: usa de +39.3% a -49.1% do teto; pico em x=164916.6
+faixa 1e6..1e7: usa de +39.8% a -38.0% do teto; pico em x=5604367.0
+CONTROLE primo 1000003 contado 2x: quebra em x= 9353657 | removido: quebra em x= 6797993
+zeros ate 1000 : 649 | formula de contagem 648.62 | primeiro 14.134725
+PRIMOS x ZEROS: 698 pontos | fora do erro permitido 0 | pior uso do erro 4.6%
+ZERO FALSO beta=0.6 altura=20.5: NAO pego ate N
+ZERO FALSO beta=0.6 altura=100.5: NAO pego ate N
+ZERO FALSO beta=0.6 altura=1000.5: NAO pego ate N
+ZERO FALSO beta=0.6 altura=10000.5: NAO pego ate N
+ZERO FALSO beta=0.75 altura=20.5: pego em x=7.17e+3
+ZERO FALSO beta=0.75 altura=100.5: NAO pego ate N
+ZERO FALSO beta=0.75 altura=1000.5: NAO pego ate N
+ZERO FALSO beta=0.75 altura=10000.5: NAO pego ate N
+ZERO FALSO beta=0.9 altura=20.5: pego em x=3.26e+2
+ZERO FALSO beta=0.9 altura=100.5: pego em x=3.69e+5
+ZERO FALSO beta=0.9 altura=1000.5: NAO pego ate N
+ZERO FALSO beta=0.9 altura=10000.5: NAO pego ate N
+zero falso beta=0.51 acima de H: so aparece com certeza perto de x=10^2362
+zero falso beta=0.6 acima de H: so aparece com certeza perto de x=10^236
+zero falso beta=0.75 acima de H: so aparece com certeza perto de x=10^94
+zero falso beta=0.9 acima de H: so aparece com certeza perto de x=10^59
+zero falso beta=0.99 acima de H: so aparece com certeza perto de x=10^48
+status=0
+#### media-bebe.js
+contas=1811880 falhas=0 | mutante sem raizes quebra=46592 | mutante sem lider quebra=1206 | mutante de p em p quebra=12740
+status=0
+#### objeto-bebe.js
+contas=114417 falhas=0 | mutante descer na ordem errada quebra=53028 | mutante esquecer o peso quebra=34992 | mutante um carater para todos quebra=2376 | mutante z sem ser unidade quebra=7776 | mutante somar em vez de multiplicar quebra=450 | mutante so olhar o tamanho quebra=7712
+status=0
+#### orcamento.js
+termos em m=x^0.5: {"base_x_sobre_m":0.5,"sobra_m2_k":-3,"custo_lifts":0.5,"media_k_n2":0.5}
+m=x^0.0000 -> G <= x^1.0000
+m=x^0.2500 -> G <= x^0.7500
+m=x^0.3333 -> G <= x^0.6667
+m=x^0.5000 -> G <= x^0.5000
+m=x^0.7500 -> G <= x^0.7500
+m=x^1.0000 -> G <= x^1.0000
+como no Lean: melhor expoente=0.5000 em a=0.5000
+MUTANTE custo total m^3: melhor expoente=0.6667 em a=0.3333
+MUTANTE sem um fator n da media: melhor expoente=2.5000 em a=0.0000
+custo do lift numero j, se o total e m^p: j=1,10,100
+total m^1: 1, 1, 1
+total m^2: 1, 19, 199
+total m^3: 1, 271, 29701
+status=0
+#### orcamento2.js
+fatores de n=2: k preso em 4.5 -> 0.5000 | k livre -> 0.5000 (a=0.5000, k=x^1.0000)
+fatores de n=1: k preso em 4.5 -> 2.5000 | k livre -> 0.5000 (a=0.5000, k=x^1.0000)
+fatores de n=0: k preso em 4.5 -> 4.5000 | k livre -> 0.6667 (a=0.3333, k=x^0.6667)
+status=0
+#### pares-bebe.js
+contas=38720 falhas=0 | mutante duas letras normais quebra=5004 | mutante pares com letra comum quebra=632 | mutante botoes que se misturam quebra=5427 | mutante guardar direcao ruim quebra=351 | mutante nao tirar o espaco ruim quebra=23085
+status=0
+#### ponte-bebe.js
+contas=161662 falhas=0 | mutante caixinha passa de cheia quebra=5760 | mutante janela sem folga quebra=546 | mutante sanduiche so com um lado quebra=86531 | mutante fracao sem o dobro quebra=2824 | mutante fracao sem eps quebra=1704
+status=0
+#### preco-bebe.js
+tabelas=16777216 falhas=0 | mutante sem media de um primo quebra=64028 | mutante qualquer peso serve quebra=13981662 | mutante um bom por primo quebra=4335120
+status=0
+#### stepanov.js
+== A. certificados explicitos
+p=101 d=3 m=8 J=5 D=44 incognitas=450 equacoes=448 grau<=622 | ok=true | PROVADO 55 <= N <= 147 | contado N=95 | R estragado reprovado=true | menor mult. no lado errado=0 | <tempo>
+p=211 d=3 m=12 J=7 D=102 incognitas=1442 equacoes=1440 grau<=1719 | ok=true | PROVADO 149 <= N <= 273 | contado N=203 | R estragado reprovado=true | menor mult. no lado errado=0 | <tempo>
+p=101 d=5 m=6 J=4 D=39 incognitas=320 equacoes=318 grau<=622 | ok=true | PROVADO 4 <= N <= 198 | contado N=100 | R estragado reprovado=true | menor mult. no lado errado=0 | <tempo>
+== B. todas as curvas cubicas em p pequeno
+p=31 m=3: curvas=930 falhas=0 estragado_nao_pego=0 | pior erro real=11 | erro provado=31.67
+p=43 m=3: curvas=1806 falhas=0 estragado_nao_pego=0 | pior erro real=13 | erro provado=39.67
+== C. quanto de multiplicidade usar, p=10007 d=3 (erro trivial = p)
+m=1 erro provado=20017.0
+m=2 erro provado=15017.0
+m=4 erro provado=7515.5
+m=8 erro provado=3769.3
+m=16 erro provado=1905.1
+m=32 erro provado=991.1
+m=64 erro provado=570.0
+m=100 erro provado=581.3
+m=128 erro provado=617.6
+m=256 erro provado=940.8
+m=512 erro provado=1686.5
+m=1024 erro provado=3445.9
+m=2048 erro provado=7745.8
+== D. melhor m e o expoente 1/2
+q=1009 m=26 m/raiz(q)=0.819 erro/raiz(q)=5.047
+q=10007 m=80 m/raiz(q)=0.800 erro/raiz(q)=5.001
+q=100003 m=258 m/raiz(q)=0.816 erro/raiz(q)=4.917
+q=1000003 m=816 m/raiz(q)=0.816 erro/raiz(q)=4.905
+q=10000019 m=2576 m/raiz(q)=0.815 erro/raiz(q)=4.906
+q=100000007 m=8164 m/raiz(q)=0.816 erro/raiz(q)=4.900
+q=1000000007 m=25766 m/raiz(q)=0.815 erro/raiz(q)=4.904
+== E. truque das potencias: constante ruim vira constante exata; p=101
+traco=20: nunca fura ate n=100000
+traco=21: fura erro<=8*raiz(q^n) em n=7
+traco=25: fura erro<=8*raiz(q^n) em n=4
+traco=30: fura erro<=8*raiz(q^n) em n=3
+status=0
+#### tamanho-bebe.js
+contas=5687 falhas=0 | mutante ganchos sem diferencas quebra=777 | mutante ganchos viram um quebra=132 | mutante e pequeno demais quebra=72 | mutante sem covolume quebra=4608 | mutante sem ganchos quebra=4608 | mutante topo uma vez quebra=4608 | mutante T sinal trocado quebra=4608 | mutante kapa contado duas vezes quebra=2304
+status=0
+#### tau-bebe.js
+casos=3503196 falhas=0 iguais=47124 | mutante sem cupom quebra=3409712 | mutante olhar para frente quebra=313632 | mutante sem o minimo quebra=1890340 | mutante cobrar dobrado quebra=1831068
+status=0
+motor=node v26.7.0 scripts=22 status_ruim=0

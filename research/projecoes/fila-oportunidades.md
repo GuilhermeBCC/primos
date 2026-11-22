@@ -3,8 +3,8 @@ id: research.projecao.fila-oportunidades
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-criado_em: 2026-11-09
-atualizado_em: 2026-11-09
+criado_em: 2026-11-22
+atualizado_em: 2026-11-22
 ---
 
 # Fila de oportunidades — projeção
@@ -12,7 +12,7 @@ atualizado_em: 2026-11-09
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 971.
+Total: 974.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -119,7 +119,9 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-970 | `pesquisa` | aberta | — | ideia do dono em chat, 2026-11-02 (tabela n=0..35) | 2026-11-02 | [[research/oportunidades/OP-970-primos-da-forma-2-n-3-quais-expoentes-e-o-que-bloqueia-os-ou]] |
 | OP-971 | `registro` | aberta | — | research/labs/clique-maximo-espacos/fita-pascal-remocao-2026-11-09.md §6: I8 separou todas as classes até n=10 e os grafos de quadrado latino de ordem 5; precedência não lida (polinômio de subgrafos, reconstrução por baralho) | 2026-11-09 | [[research/oportunidades/OP-971-vao-de-literatura-o-polinomio-enraizado-i8-soma-por-vertice-]] |
 | OP-972 | `pesquisa` | aberta | — | research/labs/clique-maximo-espacos/fita-pascal-remocao-2026-11-09.md §9d | 2026-11-09 | [[research/oportunidades/OP-972-mapeamento-da-volta-o-que-o-polinomio-de-cliques-e-i8-i9-diz]] |
-| OP-973 | `registro` | aberta | — | OP-972, §6n de research/labs/clique-maximo-espacos/polinomio-de-cliques-consolidado-2026-11-09.md; parecer do subagente revisor 2026-11-09 | 2026-11-09 | [[research/oportunidades/OP-973-vao-de-literatura-ler-o-corpo-de-goldwurm-santini-2000-ou-cs]] |
+| OP-974 | `pesquisa` | aberta | — | research/avaliacoes/estudo-prova-rh-2026-11-22/nota-de-leitura.md | 2026-11-22 | [[research/oportunidades/OP-974-estudar-a-prova-anunciada-da-rh-alpoge-claude-2026-11-para-e]] |
+| OP-975 | `pesquisa` | aberta | — | research/avaliacoes/estudo-prova-rh-2026-11-22/nota-de-leitura.md | 2026-11-22 | [[research/oportunidades/OP-975-se-grh-virou-teorema-montgomery-1971-da-perna-mais-forte-con]] |
+| OP-976 | `pesquisa` | aberta | — | research/avaliacoes/estudo-prova-rh-2026-11-22/nota-de-leitura.md | 2026-11-22 | [[research/oportunidades/OP-976-auditar-o-impacto-da-prova-anunciada-de-rh-e-grh-de-dirichle]] |
 
 ## Aceitas
 
@@ -1015,4 +1017,5 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-952 | `registro` | encerrada | — | T-276 proposta 3 (RC-T-276, achado 4) | 2026-10-27 | [[research/oportunidades/OP-952-o-objetivo-7-algoritmo-polinomial-para-clique-maximo-equival]] |
 | OP-962 | `pesquisa` | encerrada | — | dono (chat 2026-10-29) + busca do arquiteto | 2026-10-29 | [[research/oportunidades/OP-962-anthropic-publicou-refutacao-independente-de-eth-anthropics-]] |
 | OP-968 | `defeito` | encerrada | — | T-282 | 2026-10-31 | [[research/oportunidades/OP-968-t-282-devolvida-motivo-do-evento-000009-e-x-por-erro-do-inte]] |
+| OP-973 | `registro` | encerrada | — | OP-972, §6n de research/labs/clique-maximo-espacos/polinomio-de-cliques-consolidado-2026-11-09.md; parecer do subagente revisor 2026-11-09 | 2026-11-09 | [[research/oportunidades/OP-973-vao-de-literatura-ler-o-corpo-de-goldwurm-santini-2000-ou-cs]] |
 

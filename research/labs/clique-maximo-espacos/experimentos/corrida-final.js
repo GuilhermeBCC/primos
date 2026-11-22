@@ -380,7 +380,8 @@ else {
   console.log(`FINAL | LIMITE=${LIMITE} ms por grafo`);
   console.log("FINAL | grafo | n | vencedor | ω provado | ms ate a prova | busca comum | escada+nucleo");
   // "J:t:m:p" = junção de t cópias de G(m,p) (rng(31)) sem 20 arestas, rótulos rng(5)
-  const lista = sel[0].startsWith("J:") || sel[0].startsWith("P:") ? sel.map(x => { const [q, t, m, p, c] = x.split(":"); return q === "P" ? [`juncao de ${t} plantado(${m},${p},${c}) sem 20 arestas`, () => pj(plantado(+m, +p, +c, rng(31)), +t)] : [`juncao de ${t} G(${m},${p}) sem 20 arestas`, () => pj(sorteado(+m, +p, rng(31)), +t)]; })
+  // §76: "Z:t:sp:se" = junção de t Grötzsch sem 20 arestas, perturbação rng(sp), rótulos rng(se); Z:10:11:5 é a junção 10 de `graf`
+  const lista = sel[0].startsWith("J:") || sel[0].startsWith("P:") || sel[0].startsWith("Z:") ? sel.map(x => { const [q, t, m, p, c] = x.split(":"); if (q === "Z") return [`juncao de ${t} Grotzsch sem 20 arestas, sementes ${m} e ${p}`, () => embaralha(perturba(juncao(grotzsch(), +t), 20, 11, rng(+m)), rng(+p))]; return q === "P" ? [`juncao de ${t} plantado(${m},${p},${c}) sem 20 arestas`, () => pj(plantado(+m, +p, +c, rng(31)), +t)] : [`juncao de ${t} G(${m},${p}) sem 20 arestas`, () => pj(sorteado(+m, +p, rng(31)), +t)]; })
     : graf.filter(([x]) => sel[0] === "todos" || sel.some(s => x.includes(s)));
   // §50: REORDENA=g renomeia os vértices para que os de folga teto(N(v)) − k ≥ g (medida no grafo inteiro) venham
   // primeiro, em folga decrescente; é o mesmo grafo com outros rótulos, e o descascar testa na ordem dos rótulos.

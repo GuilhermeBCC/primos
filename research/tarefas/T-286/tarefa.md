@@ -4,14 +4,14 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-286
-estado_operacional: criada
+estado_operacional: executando
 papel: agente-cientifico
 lab: research/labs/crivagem-kummer-altas-dimensoes
 classe: pesquisa
 prioridade: 5
 criterio_de_morte: Morre se o revisor-critico achar falha nao reparavel na reducao ao binomial (contagem por (n,k) do maior nao-maximo), se um dos Teoremas 2, 6 ou 7 nao valer com a uniformidade usada, ou se a contagem exata dividida por N crescer sem limite nas escalas medidas.
 criado_em: 2026-11-22T21:17:48.451Z
-atualizado_em: 2026-11-22T21:17:48.451Z
+atualizado_em: 2026-11-22T21:20:03.309Z
 ---
 
 # T-286 — Corolario de Granville-Ramare: multinomiais squarefree sao Theta(N), expoente da densidade D-1

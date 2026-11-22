@@ -1,0 +1,4 @@
+C(4343,2081) squarefree: true
+A(2,2,2000) por Legendre direto: 21998 (lab: 21998)
+D=3 N=120: A(D,2,N)=4643; violacoes_da_reducao=0; cota D*r*soma=35388; A<=cota: true; A>=D*N+1: true
+D=4 N=40: A(D,2,N)=2175; violacoes_da_reducao=0; cota D*r*soma=49656; A<=cota: true; A>=D*N+1: true

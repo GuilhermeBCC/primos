@@ -1,0 +1,9 @@
+lema: testes=12600 falhas=0 mutante_sem_raizes=116
+uniao m=1 W=100000000: soma_dos_tetos=1.628 passa_de_um_em_p=11 fracao_livre_medida=0.6079
+uniao m=2 W=100000000: soma_dos_tetos=2.756 passa_de_um_em_p=3 fracao_livre_medida=0.4840
+uniao m=3 W=100000000: soma_dos_tetos=3.884 passa_de_um_em_p=2 fracao_livre_medida=0.2511
+uniao m=10 W=100000000: soma_dos_tetos=8.781 passa_de_um_em_p=2 fracao_livre_medida=0.2153
+tau7 ate k=10: 7.3401 artigo=10.66
+tau7 ate k=100: 10.3468 artigo=10.66
+tau7 ate k=500: 10.6542 artigo=10.66
+tau7 ate k=1500: 10.6647 artigo=10.66

@@ -124,6 +124,33 @@ Por que não serve:
 
 É o critério de morte (a) de `OP-974` para este par candidato–lab. Os outros seguem abertos.
 
+## De onde vem o 1,44 de `C-073`
+
+O script de origem existe: `research/tarefas/T-144/outbox/codigo/25_densidade_nula_3d.py` (o log de
+`C-073`, entrada de 2026-08-15, cita "alpha ~ 1.4359"). Lendo o código, o alpha **não** é ajuste sobre
+as doze escalas: é a inclinação log–log entre **dois** pontos, d(40) e d(120). O objeto é o mesmo desta
+nota (x+y+z ≤ N, teste de Legendre). Por isso a entrega de `T-286` mediu outra coisa (ajuste em
+N = 10..120) e não achou 1,44.
+
+`node research/labs/crivagem-kummer-altas-dimensoes/experimentos/alfa-dois-pontos.js 1800` refaz o mesmo estimador, d(N) contra d(3N):
+
+| par | alpha |
+|---|---|
+| (40, 120), o do script | 1.4359 |
+| (10, 30) | 1.0933 |
+| (100, 300) | 1.8017 |
+| (200, 600) | 1.8151 |
+| (300, 900) | 2.0391 |
+| (400, 1200) | 2.0005 |
+| (600, 1800) | 2.0568 |
+
+Leitura: o 1,44 está **certo** como conta e reproduz até a quarta casa. Ele é o valor, em N = 40..120,
+de um estimador que sobe com N e encosta em 2 a partir de N ≈ 300, como o Teorema prevê para D = 3. O
+número não é descartado: ele é explicado. O que cai é só a leitura de `P-008` de que ele seria o
+expoente-limite. As oscilações (por exemplo de 1.7839 para 1.7007) vêm de a contagem depender dos dígitos
+de N em base p [hipótese]. Isso responde ao achado maior 1 de `RC-T-286`: a frase "pode ser
+pré-assintótica" pode virar "é pré-assintótica, medido". Essa troca continua dependendo de tarefa própria.
+
 ## Buracos
 
 - As provas de Granville–Ramaré não foram lidas por inteiro; o corolário depende dos teoremas 2, 6

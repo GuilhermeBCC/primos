@@ -47,3 +47,10 @@ Morre se um dos teoremas 2, 6 ou 7 não valer com a uniformidade usada, se a red
 - Resultado: [[research/tarefas/T-286/outbox/resultado.md]]. Parecer: `research/revisoes/RC-T-286-*.md`, sem achado bloqueante.
 - O Θ(N) sobreviveu à refutação, condicional aos Teoremas 2, 6 e 7 de Granville–Ramaré 1996 (enunciados lidos, provas não lidas). Rigor R2.
 - A nota de escopo de `C-073` e `C-094` (§6 do resultado) **não pode ser aplicada como está**. Primeiro entram os dois achados maiores do parecer: em `C-073`, "pode ser" em vez de "é", porque o 1,44 não foi reproduzido; em `C-094`, a ressalva sobre a definição de densidade fica dentro da nota, e D=2 é citado como Corolário 1 de 1996. Aplicar exige tarefa própria.
+
+## Andamento (2026-11-22, arquiteto): origem do 1,44
+
+O 1,44 de `C-073` foi reproduzido (1.4359). É a inclinação de dois pontos, N = 40 e 120, de
+`25_densidade_nula_3d.py`; o mesmo estimador dá 2.0568 em (600, 1800). Detalhe em
+[[research/labs/crivagem-kummer-altas-dimensoes/expoente-squarefree-2026-11-22.md]], seção "De onde vem o 1,44". O "não reproduzido" de `T-286`
+vinha de outro estimador, não de erro na conta antiga.

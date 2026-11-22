@@ -7,7 +7,7 @@ estado_lab: aberta
 origem_legada: legacy/labs/crivagem_kummer_altas_dimensoes/
 origem: migracao do conceito de lab, a partir de obsidian/labs
 criado_em: 2026-08-12
-atualizado_em: 2026-08-14
+atualizado_em: 2026-11-22
 ---
 
 # LAB-CRIVAGEM-KUMMER-ALTAS-DIMENSOES — crivagem_kummer_altas_dimensoes
@@ -48,6 +48,9 @@ Ambos são resultado; (b) é o mais barato e deve ser testado antes de escalar `
      dado se recomputa, tentativa fracassada se repete. -->
 
 - Herdar a linguagem forte de `C-094` (expoente `-0,415` como se fosse teorema): é **fit empírico sem forma fechada**, tratável só como lei de potência empírica R2. Evidência: `LOG_PESQUISA.md` "O que NÃO fazer" item 1, ressalva de auditoria `P-012`. Literatura próxima identificada e não esgotada: Sarkozy; Granville-Ramare.
+
+- Lema de janela p-ádico da prova anunciada da RH, usado sozinho: limita valuação por cima (o decaimento pede cota por baixo) e, somado nos primos, diverge, sem certificar sequer fração positiva de n squarefree. Evidência: [[research/labs/crivagem-kummer-altas-dimensoes/expoente-squarefree-2026-11-22.md]].
+- Ler expoente assintótico de ajuste em N pequeno (1,44 de `C-073` em N=120): a contagem exata até N=8000 dá expoente local 2.014, compatível com D-1. Evidência: [[research/labs/crivagem-kummer-altas-dimensoes/expoente-squarefree-2026-11-22.md]].
 
 ## Dados a conferir
 

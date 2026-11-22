@@ -1,0 +1,42 @@
+---
+id: OP-977
+tipo_documento: investigacao.oportunidade
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+tipo: pesquisa
+estado: aberta
+origem: research/labs/crivagem-kummer-altas-dimensoes/expoente-squarefree-2026-11-22.md
+papel_alvo: agente-cientifico
+criado_em: 2026-11-22
+atualizado_em: 2026-11-22
+---
+
+# OP-977 — Levar pela barra o corolario de Granville-Ramare: expoente D-1 para multinomiais squarefree, com efeito em C-073, C-094 e no lab
+
+## Oportunidade
+
+**Hipótese falseável:** para D fixo, o número de multinomiais squarefree no simplexo até N é Theta(N), logo a densidade é Theta(N^-(D-1)).
+
+Dedução, testes exatos e revisão exploratória em [[research/labs/crivagem-kummer-altas-dimensoes/expoente-squarefree-2026-11-22.md]].
+
+Se passar: corrigir a leitura assintótica de `C-073` e `C-094` e avaliar o critério (a) de encerramento do lab para K = 2.
+
+## Por que vale
+
+`C-073` está confirmado e serve de precedente, e `P-008` lê seu 1,44 como expoente assintótico. Os teoremas publicados implicam 2. O lab pergunta exatamente por essa forma fechada.
+
+## Custo estimado
+
+Baixo a médio: conferir os teoremas 2, 6 e 7 no corpo do artigo, buscar precedência do caso multinomial e passar por crítico e integrador.
+
+## Critério de morte
+
+Morre se um dos teoremas 2, 6 ou 7 não valer com a uniformidade usada, se a redução tiver contraexemplo, ou se a contagem exata dividida por N crescer sem limite em escala maior. Se já estiver publicado, vira citação, sem reivindicação.
+
+## Busca de duplicata
+
+`git grep -l -I -E "C-073|C-094|K-free|squarefree binom|Granville.{0,4}Ramar" -- research/oportunidades` em 2026-11-22. A vizinha direta, `OP-051` (encerrada), decidiu qual número o script dá, não se ele é o expoente assintótico.
+
+## Decisão
+
+<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

@@ -49,6 +49,10 @@ Morre se, para cada candidato listado, ocorrer um de três: (a) o lema isolado j
 
 `git grep -l -I -E "Alp(ö|o)ge|riemannHypothesis|theta lift" -- research` em 2026-11-22: citações de outros trabalhos, nenhuma oportunidade sobre esta prova. Vizinhas: `OP-022` (ZETA23, outro resultado), `OP-876` (release openai/math), `OP-692` (escolha de alvo do milênio, não estudo de método).
 
+## Andamento (2026-11-22, arquiteto, em chat)
+
+Candidato "lema de janela p-ádico" contra `crivagem-kummer-altas-dimensoes`: **morto pelo critério (a)**; não melhora a quantidade do lab. A busca de precedência que ele exigiu rendeu, sem usar a prova da RH, um corolário de Granville–Ramaré 1996 para o expoente squarefree. Registro: [[research/labs/crivagem-kummer-altas-dimensoes/expoente-squarefree-2026-11-22.md]]. Os outros candidatos seguem sem teste.
+
 ## Decisão
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

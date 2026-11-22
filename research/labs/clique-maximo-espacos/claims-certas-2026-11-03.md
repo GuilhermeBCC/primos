@@ -2756,12 +2756,72 @@ novo é 0,289 do pior caso.
 depende dos rótulos, e não de ser junção de Grötzsch. Fica na referência. Não cobre: perturbações com outras sementes para
 t = 9, 11, 12 que façam teto > guloso; grafos fora da família.
 
+## 77. Varredura de sementes nas junções de Grötzsch de 9, 11 e 12 peças (acréscimo de 2026-11-22)
+
+Ordem do dono em chat, 2026-11-22 ("Sim, varrer"). Duas etapas, da pasta `experimentos/`.
+
+Etapa 1: `Z:t:sp:5` para t = 9, 11, 12 e sp = 1..30 (90 grafos), referência da §75 com `timeout 20`, lendo
+"guloso X, teto Y". 58 deram teto = guloso. Nos outros 32, ou o teto passou do guloso, ou a corrida passou de 20 s.
+Saída crua no scratchpad da sessão, `c77/varre.txt`.
+
+Etapa 2: os 32, com `ADAPTA_UMA` = 0 e 1, pelo comando da §76 (`conta-consultas.js`, `LIMITE=3600000`). Tabela por
+`c77/t77.js`. "sem" e "com" são consultas de aresta; "com/pior" divide pelo pior caso da §75, 9449561139.
+
+**M203.** Dois grafos não terminaram em uma hora em nenhuma das duas versões: `Z:11:10:5` e `Z:12:16:5` ("NINGUEM",
+3600007 a 3600014 ms). Os outros 30 terminaram com ω = guloso nas duas versões.
+
+| grafo | guloso/teto | ω | sem | com | com/sem | com/pior |
+|---|---|---|---|---|---|---|
+| `Z:11:22:5` | 22/24 | 22 | 58855823613 | 60702859607 | 1,031 | 6,424 |
+| `Z:12:24:5` | 24/26 | 24 | 15989074112 | 15989074112 | 1,000 | 1,692 |
+| `Z:12:4:5` | 24/26 | 24 | 10606237573 | 14684024496 | 1,384 | 1,554 |
+| `Z:12:6:5` | 24/26 | 24 | 23939903180 | 14320192647 | 0,598 | 1,515 |
+| `Z:11:28:5` | 22/24 | 22 | 16600422224 | 14192978973 | 0,855 | 1,502 |
+| `Z:12:9:5` | 24/26 | 24 | 24584023229 | 13901598652 | 0,565 | 1,471 |
+| `Z:11:25:5` | 22/24 | 22 | 2569015962 | 12271985166 | 4,777 | 1,299 |
+| `Z:11:24:5` | 22/24 | 22 | 12708244361 | 11158675048 | 0,878 | 1,181 |
+| `Z:12:14:5` | 24/26 | 24 | 8615620755 | 10124718463 | 1,175 | 1,071 |
+| `Z:12:7:5` | 24/26 | 24 | 46571819665 | 7225039019 | 0,155 | 0,765 |
+| `Z:11:6:5` | 22/24 | 22 | 28317943872 | 7164784504 | 0,253 | 0,758 |
+| `Z:9:30:5` | 18/20 | 18 | 532339676 | 6137574409 | 11,529 | 0,650 |
+| `Z:12:25:5` | 24/26 | 24 | 10372669233 | 5267130016 | 0,508 | 0,557 |
+| `Z:9:23:5` | 18/20 | 18 | 19206446949 | 5017254552 | 0,261 | 0,531 |
+| `Z:11:18:5` | 22/24 | 22 | 4833713168 | 4682129777 | 0,969 | 0,495 |
+| `Z:12:12:5` | 24/26 | 24 | 6446915799 | 4523032555 | 0,702 | 0,479 |
+| `Z:12:13:5` | 24/26 | 24 | 4379401960 | 4379401960 | 1,000 | 0,463 |
+| `Z:9:1:5` | 18/20 | 18 | 1710026580 | 3585562549 | 2,097 | 0,379 |
+| `Z:12:27:5` | 24/26 | 24 | 2805690389 | 2805690389 | 1,000 | 0,297 |
+| `Z:12:5:5` | 24/26 | 24 | 5210736227 | 2714080091 | 0,521 | 0,287 |
+| `Z:9:9:5` | 18/20 | 18 | 2787652473 | 2537847699 | 0,910 | 0,269 |
+| `Z:11:13:5` | 22/24 | 22 | 2018351628 | 1925572967 | 0,954 | 0,204 |
+| `Z:11:19:5` | 22/24 | 22 | 1931122873 | 1765465368 | 0,914 | 0,187 |
+| `Z:9:4:5` | 18/20 | 18 | 3696545091 | 1268665921 | 0,343 | 0,134 |
+| `Z:11:20:5` | 22/22 | 22 | 816050093 | 816050093 | 1,000 | 0,086 |
+| `Z:9:18:5` | 18/20 | 18 | 1722470864 | 1422266449 | 0,826 | 0,151 |
+| `Z:12:1:5` | 24/26 | 24 | 960743641 | 964076995 | 1,003 | 0,102 |
+| `Z:12:18:5` | 24/26 | 24 | 477247931 | 440907613 | 0,924 | 0,047 |
+| `Z:9:22:5` | 18/20 | 18 | 478766990 | 386041121 | 0,806 | 0,041 |
+| `Z:9:10:5` | 18/20 | 18 | 126871844 | 152040347 | 1,198 | 0,016 |
+
+**M204.** O pior caso da §75 não é o pior desta família. Dos 30 que terminaram, 11 passam de 9449561139 sem
+`ADAPTA_UMA` e 9 com ela. O maior, `Z:11:22:5`, gasta 6,228 vezes esse valor sem a opção e 6,424 com ela. Os 38 grafos
+das §§74–75 não traziam nenhuma destas junções. Contas por `node -e` sobre a tabela.
+
+**M205.** `ADAPTA_UMA` nesta família: das 30 razões, 8 pioram, 18 melhoram e 4 empatam. Mediana 0,924, mínimo 0,155
+(`Z:12:7:5`), máximo 11,529 (`Z:9:30:5`, que fica em 0,650 do pior antigo). No pior grafo, `Z:11:22:5`, a opção piora
+1,031. Soma das consultas com/sem: 0,727.
+
+**M206.** [juizo] A busca da §76 era para quebrar `ADAPTA_UMA`, e o que caiu foi a régua. Sem contar os dois que não
+terminam, o pior caso medido passa a ser `Z:11:22:5`, e lá a opção quase não muda nada (1,031). Por pior caso ela não
+ganha nem perde de forma clara. A referência fica como está, e o alvo passa a ser esta família. Não medido: quanto os dois
+que não terminam custam de fato, e em que passo m o custo de `Z:11:22:5` se concentra.
+
 ## Próximo passo
 
 - Nos sorteados densos, o custo está no descascar de nível 2 (milhares de escadas). Medir se um teto mais barato
   por aresta (degrau só até r pequeno) basta ali, já que a busca comum gasta só 6486 a 49219 nós.
-- Achar junções de Grötzsch com teto > guloso fora de `rng(11)`, t = 10 (M200), varrendo sementes de perturbação para
-  t = 9, 11, 12, e medir nelas o `ADAPTA_UMA` por consultas (M202).
+- Novo pior caso (M204, M206): medir em que passo m e em que parte (descascar, busca) vai o custo de `Z:11:22:5`, e
+  rodar `Z:11:10:5` e `Z:12:16:5` sem limite de uma hora, para saber quanto custam (M203). Somar esta família aos 38.
 - A busca acha "tem" na maioria dos vértices de folga 0 e 1 das rodadas 2 em diante (M173). Medir em quantos deles o
   K_{m-1} achado usa vértices que morrem depois, o que diria se vale testar de novo só no fim.
 - Nas rodadas 2 em diante, testar de novo só os vértices que perderam vizinho desde o último teste (M157). [hipotese]

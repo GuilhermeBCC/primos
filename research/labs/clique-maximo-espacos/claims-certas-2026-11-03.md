@@ -2209,6 +2209,9 @@ sem clique ela fez 0 tentativas, porque os aprovados não chegaram a m.
 vai de 264995 a 324931 ms no mesmo grafo. [juizo] Achar o clique cedo não barateia o passo m = ω nesses grafos; o
 custo é o descascar inteiro, e as duas opções ficam desligadas.
 
+> **Nota (2026-11-22, §74):** o [juizo] "achar o clique cedo não barateia" caiu. Pelo relógio com deriva o ganho não
+> aparecia; por consultas, tentar ao fim de cada rodada leva o pior dos 38 a 0,9219.
+
 [hipotese] As tentativas entre aprovados falham porque o limite de 20000 nós não basta num conjunto de 69 a 189
 vértices densos, enquanto nos 157 vivos finais bastam 1017 nós: o que torna a busca barata é o descascar ter tirado
 os vértices de fora, não o conjunto ser pequeno.
@@ -2483,6 +2486,10 @@ P:8 total 1,12× da corrida 1 para a 2).
 **M180.** [juizo] Daqui em diante, opção que só muda o caminho (não a resposta) se compara por degraus e nós, com
 `SO_ESC=1` e sem `DESCE_JUNTO`; o relógio fica para a decisão final, com A e B alternados.
 
+> **Nota (2026-11-22, §74): a régua desta seção está errada.** Nós não comparam opções, nem na mesma entrada: um nó da
+> busca custa de 30,8 a 176,7 vezes um nó do teto (tempos da corrida da §70), e fora dos nós há trabalho que varia por
+> opção. A contagem é determinística, como diz a M178, mas mede a coisa errada. A régua passa a ser consultas de aresta.
+
 ## 70. As opções em aberto, refeitas por contagem de trabalho (acréscimo de 2026-11-21)
 
 Pedido do Guilherme: refazer pela contagem da §69 as comparações que o relógio deixou em aberto (M180). Script:
@@ -2513,6 +2520,9 @@ P:6:40:0.7:11 o efeito fica entre −2,6% e +2,7%. `PODA=1` não economiza nos d
 **M183.** Isso corrige a leitura do relógio: a §64 e a §67 não viam ganho porque a opção rodava em segundo e a máquina
 deriva (M175). `ADAPTA_UMA` e `MATA` ficam desligadas por enquanto: o ganho está nos camuflados, e falta conferir nos
 38 grafos, também por contagem.
+
+> **Nota (2026-11-22, §74): a tabela, a M181, a M182 e a M183 caem** como comparação de custo. Elas usam nós. Por
+> consultas, `MATA=1000` dá 1,038 em P:6 e 1,032 em P:8, e `ADAPTA_UMA=1` dá 0,908 e 0,870.
 
 ## 71. `MATA` e `ADAPTA_UMA` nos 38 grafos, por contagem de trabalho (acréscimo de 2026-11-21)
 
@@ -2545,6 +2555,9 @@ herdam essa piora.
 **M186.** [juizo] Pelo pior caso, `MATA=1000` entra na configuração de referência da descida. `ADAPTA_UMA` fica
 desligada. Ressalva: a medida é da descida sozinha; na corrida, a thread que vence pode mudar.
 
+> **Nota (2026-11-22, §74): a M184 e a M186 estão revogadas.** Por consultas, `MATA=1000` piora o pior caso em 1,0384
+> e piora 12 dos 38 grafos. Ela sai da configuração de referência. O ω medido nesta seção continua valendo.
+
 ## 72. Ajuste do limite da `MATA` nos 38 grafos (acréscimo de 2026-11-21)
 
 Pedido do Guilherme: ajustar o limite da `MATA` e ver se vale testar também folga 2 (M184). Comando: o da §71 com
@@ -2571,6 +2584,9 @@ contagem não muda entre corridas (M178). Tabela e razões pelos scripts de scra
 
 **M188.** Folga 2 ajuda em alguns sorteados (G(100,0.75) 0,738) e piora outros (G(120,0.8) 1,046); no pior caso fica
 igual (1,0003). [juizo] Não entra. A referência da descida segue `MATA=1000`, `MATA_F=1`.
+
+> **Nota (2026-11-22, §74): o ajuste desta seção não vale.** Ele foi feito em nós, e `MATA` saiu da referência. Por
+> consultas, `MATA=250` também piora o pior caso (1,0824); os outros limites não foram refeitos.
 
 ## 73. Onde vai o trabalho do pior caso com `MATA=1000` (acréscimo de 2026-11-22)
 
@@ -2618,12 +2634,63 @@ levam 30,4% e não matam ninguém. A busca da `MATA` em si custa 0,1% do passo: 
 de matar um vértice nunca torna a resposta errada; o risco é a busca final ficar cara. A M154 disse que achar o
 clique cedo não barateia, mas foi julgada pelo relógio, antes de se conhecer a deriva (M175).
 
+> **Nota (2026-11-22, §74):** as parcelas desta seção são em nós e não valem como custo. O "0,1%" da busca da M190 está
+> errado: ela é 5,7% das consultas e 3,7% do relógio em P:6. A hipótese da M191 se confirmou, com ganho de 7,8%.
+
+## 74. Parar ao achar o clique, e a régua certa: consultas de aresta (acréscimo de 2026-11-22)
+
+Pedido do Guilherme: tentar achar o clique ao fim de cada rodada do descascar (M191). Antes de medir, a régua das §69 a
+§73 caiu: ela somava nós do teto e nós da busca como iguais, e nos tempos da corrida da §70 um nó da busca custa de 30,8
+a 176,7 vezes um do teto (script de scratchpad `reg.js`).
+
+**A régua.** O critério é do Guilherme (2026-11-04): toda aresta conta, presente e ausente. Script novo:
+`experimentos/conta-consultas.js`. Ele roda uma cópia instrumentada de `corrida-final.js` e conta toda leitura de
+`A[u][v]` e todo `E.has` de `viz`, dê 0 ou 1. Não conta operações de fila, conjunto e ordenação.
+
+**A parada.** `experimentos/corrida-final.js`, env `TENTA_R=lim`: ao fim de cada rodada da descida que matou alguém,
+com pelo menos m vivos, roda `temCliqueLim(A, vivos, m, lim)` e para se achar K_m. A prova não muda: o K_m achado dá
+ω ≥ m, e os passos de cima já deram ω < m+1.
+
+Comando: `ESCADA=desce GULOSO=busca ORDENS=3 ORDENS_DESCE=1 ADAPTA=20 LARGURA=8 SO_ESC=1 LIMITE=3600000 [opção] node
+experimentos/conta-consultas.js L`, com L = `todos`, a lista `J:…` da §39 e a lista `P:…` da §44, as 8 versões ao
+mesmo tempo. [relato: saídas `FINAL |`, tabuladas pelos scripts de scratchpad `t74.js` e `v74.js`, chat de 2026-11-22.]
+
+**Os 38 terminam nas 8, com o mesmo ω.** Consultas contra a referência sem opção ("pioram" e "melhoram" = mais de 0,1%):
+
+| opção | menor | maior | pioram | melhoram | pior grafo (P:6:40:0.7:11 em todas), consultas | ÷ pior da referência |
+|---|---|---|---|---|---|---|
+| referência | — | — | — | — | 12560454504 | 1 |
+| **`TENTA_R=200`** | 0,922 | 1,002 | 2 | 6 | **11579315491** | **0,9219** |
+| `TENTA_R=2000` | 0,759 | 1,003 | 2 | 7 | 11584147964 | 0,9223 |
+| `TENTA_R=20000` | 0,661 | 1,003 | 3 | 7 | 11631418322 | 0,9260 |
+| `MATA=1000` | 0,335 | 1,083 | 12 | 8 | 13042803588 | **1,0384** |
+| `MATA=250` | 0,379 | 1,144 | 9 | 8 | 13594869723 | 1,0824 |
+| `MATA=1000 TENTA_R=2000` | 0,335 | 1,060 | 11 | 9 | 12088100964 | 0,9624 |
+| `ADAPTA_UMA=1` | 0,520 | **1,905** | 3 | 7 | 11399296265 | 0,9076 |
+
+**A régua contra o relógio.** Nos grafos de mais de 10 s e nas opções que mudam o custo em 5% ou mais (40 pares), o erro
+mediano da razão contra a do relógio é 0,026 por consultas e 0,060 por nós; consultas ficam mais perto em 27 dos 40.
+
+**M192.** Consultas de aresta são a régua das comparações. Os nós trocavam até o sinal: em P:6, `MATA=1000` dá 0,974
+em nós e 1,038 em consultas; `ADAPTA_UMA` dá 1,027 em nós e 0,908 em consultas (0,933 no relógio).
+
+**M193.** Parar ao achar funciona. Em P:6:40:0.7:11 o K_69 sai ao fim da rodada 2, e o total cai para 0,9219 com limite
+200. Em nós a queda pareceria 0,847. A parada não piora nenhum dos 38 além de 1,002.
+
+**M194.** `MATA` piora o pior caso (1,0384; no relógio, 0,990 em P:6, sem ganho). Ela ajuda muito nos sorteados
+(G(100,0.75) 0,335), que não são o pior caso.
+
+**M195.** [juizo] Pelo pior caso, `TENTA_R=200` entra e `MATA` sai. Referência da descida: `ESCADA=desce GULOSO=busca
+ORDENS=3 ORDENS_DESCE=1 ADAPTA=20 LARGURA=8 TENTA_R=200`. `ADAPTA_UMA` reabre: sozinha tem o menor pior caso (0,9076),
+mas piora a junção 10 de Grötzsch em 1,905, e falta medi-la junto com a parada. Ressalva: tudo aqui é a descida sozinha,
+sem a corrida com as outras threads.
+
 ## Próximo passo
 
 - Nos sorteados densos, o custo está no descascar de nível 2 (milhares de escadas). Medir se um teto mais barato
   por aresta (degrau só até r pequeno) basta ali, já que a busca comum gasta só 6486 a 49219 nós.
-- Ao fim de cada rodada do descascar na descida, tentar `temCliqueLim` nos vivos e parar ao achar K_m (M191). Medir por
-  contagem em P:6:40:0.7:11 e P:8:40:0.7:12, depois nos 38.
+- Medir `ADAPTA_UMA=1 TENTA_R=200` nos 38 por consultas de aresta, contra `TENTA_R=200` sozinha, e decidir pelo pior
+  caso (M195).
 - A busca acha "tem" na maioria dos vértices de folga 0 e 1 das rodadas 2 em diante (M173). Medir em quantos deles o
   K_{m-1} achado usa vértices que morrem depois, o que diria se vale testar de novo só no fim.
 - Nas rodadas 2 em diante, testar de novo só os vértices que perderam vizinho desde o último teste (M157). [hipotese]

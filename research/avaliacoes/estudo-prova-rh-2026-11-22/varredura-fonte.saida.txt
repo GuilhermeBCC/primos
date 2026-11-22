@@ -1,0 +1,25 @@
+motor=node v26.7.0 raiz=src arquivos_lean=175187 linhas=17374215 nao_decodificados=0 iscas_ok=17/17
+sorry=0
+admit=0
+axiom=0
+sorryAx=0
+native_decide=0
+ofReduceBool=0
+implemented_by=0
+extern=0
+opaque_decl=0
+unsafe_decl=0
+skipKernel=0
+api_de_axioma=0
+sombra_enunciado=0
+apelido_enunciado=0
+mexe_ambiente=7
+  BuildAid/D1.lean:4
+  BuildAid/D2.lean:4
+  BuildAid/D3.lean:4
+  BuildAid/D4.lean:4
+  BuildAid/D5.lean:4
+  Formalism/HermitianCurvature/HermitianCurvatureProofs/CutCptCopy.lean:78
+  Formalism/HermitianCurvature/HermitianCurvatureProofs/CutCptCopy.lean:82
+CONTROLE_import=156238
+CONTROLE_teorema_final=1

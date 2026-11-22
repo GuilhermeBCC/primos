@@ -1,0 +1,5 @@
+grep (GNU grep) 3.0
+arquivos varridos: 1 (19_squarefree_binomial_density.py, 165 linhas, blob 50f813f2, obtido por git show do pai de 329f324e)
+ausencia: grep -c -E 'error|erro|0\.01|10\*\*7|1e7|1e\+7|polyfit|linregress|curve_fit|np\.log|math\.log' -> 0
+controle positivo: grep -c -E 'total_count|density_sf|bound = ' -> 17 (linhas)
+controle 2: grep -c -E 'np\.|math\.' -> 8

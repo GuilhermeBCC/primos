@@ -1,0 +1,62 @@
+pai de 329f324e = 4dcad5c430476578a5aa6779f8776a7ff8592e62
+script: bytes=6176 blob=50f813f2f69606029f83de17fbfb4adb4fdf2afe confere=true
+csv: bytes=564 blob=a5e83c13bc89183a6414d42905d85ccbbe4bf859 confere=true
+prova: bytes=6222 blob=314909bf50cf5b2ba3bb32d4342c8887d618fa01 confere=true
+ground truth: #primos<=1024 = 172 (esperado 172); v_3(C(10,5)) = 2 (esperado 2); v_2(C(7,3)) = 0 (esperado 0)
+m | linhas | total | SF | N4 | 3^m(1+(m-1)/9) | densSF | densBound | confere CSV legado (total, sf, bound)
+1 | 2 | 3 | 3 | 3 | 3.00 | 1.000000 | 1.000000 | true
+2 | 4 | 10 | 10 | 10 | 10.00 | 1.000000 | 1.000000 | true
+3 | 8 | 36 | 33 | 33 | 33.00 | 0.916667 | 0.916667 | true
+4 | 16 | 136 | 96 | 108 | 108.00 | 0.705882 | 0.794118 | true
+5 | 32 | 528 | 220 | 351 | 351.00 | 0.416667 | 0.664773 | true
+6 | 64 | 2080 | 586 | 1134 | 1134.00 | 0.281731 | 0.545192 | true
+7 | 128 | 8256 | 1290 | 3645 | 3645.00 | 0.156250 | 0.441497 | true
+8 | 256 | 32896 | 3036 | 11664 | 11664.00 | 0.092291 | 0.354572 | true
+9 | 512 | 131328 | 6246 | 37179 | 37179.00 | 0.047560 | 0.283100 | true
+10 | 1024 | 524800 | 12108 | 118098 | 118098.00 | 0.023072 | 0.225034 | true
+N4 conta == formula em todos os m: true; SF<=N4 em todos: true
+log2(4/3) = 0.415037  (2 - log2(3) = 0.415037)
+expoente local entre m-1 e m (alfa = -dlog dens / dlog N): m | densSF | densBound
+2 | 0.0000 | 0.0000
+3 | 0.1255 | 0.1255
+4 | 0.3770 | 0.2070
+5 | 0.7605 | 0.2565
+6 | 0.5646 | 0.2861
+7 | 0.8505 | 0.3044
+8 | 0.7596 | 0.3163
+9 | 0.9564 | 0.3248
+10 | 1.0436 | 0.3312
+ajuste OLS log-log, m=1..10 (10 pontos): densSF 0.6264  densBound 0.2533
+ajuste OLS log-log, m=3..10 (8 pontos): densSF 0.7621  densBound 0.2934
+ajuste OLS log-log, m=5..10 (6 pontos): densSF 0.8381  densBound 0.3133
+ajuste OLS log-log, m=7..10 (4 pontos): densSF 0.9235  densBound 0.3242
+SF / linhas (R = 2^m):
+m=1 1.5000
+m=2 2.5000
+m=3 4.1250
+m=4 6.0000
+m=5 6.8750
+m=6 9.1563
+m=7 10.0781
+m=8 11.8594
+m=9 12.1992
+m=10 11.8242
+SF(m=10)/SF(m=9) = 1.9385 (esperado 2 se contagem ~ N; N4 cresce 3.1765 = ~3)
+linhas do script legado que fixam a definicao:
+  total_count = 0
+  total_count += 1
+  return sf_count, total_count
+  rows = 2**m
+  total_count = 0
+  for n in range(rows):
+  total_count += 1
+  return sf_count, total_count
+  total_counts = []
+  total_counts.append(total)
+  bound = (3**m) * (1.0 + (m - 1) / 9.0)
+  density_sf = sf / total
+  density_bound = bound / total
+  total_counts = np.array(total_counts)
+  densities_sf = sf_counts / total_counts
+  densities_bound = bounds / total_counts
+  f.write(f"{m_vals[i]},{2**m_vals[i]},{total_counts[i]},{sf_counts[i]},{bounds[i]:.2f},{densities_sf[i]:.6f},{densities_bound[i]:.6f},{r:.6f}\n")

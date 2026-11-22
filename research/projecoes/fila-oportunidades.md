@@ -12,7 +12,7 @@ atualizado_em: 2026-11-22
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 976.
+Total: 978.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -124,6 +124,8 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-976 | `pesquisa` | aberta | — | research/avaliacoes/estudo-prova-rh-2026-11-22/nota-de-leitura.md | 2026-11-22 | [[research/oportunidades/OP-976-auditar-o-impacto-da-prova-anunciada-de-rh-e-grh-de-dirichle]] |
 | OP-977 | `pesquisa` | aberta | — | research/labs/crivagem-kummer-altas-dimensoes/expoente-squarefree-2026-11-22.md | 2026-11-22 | [[research/oportunidades/OP-977-levar-pela-barra-o-corolario-de-granville-ramare-expoente-d-]] |
 | OP-978 | `pesquisa` | aberta | — | research/labs/crivagem-kummer-altas-dimensoes/expoente-squarefree-2026-11-22.md | 2026-11-22 | [[research/oportunidades/OP-978-k-free-com-k-maior-ou-igual-a-3-decidir-se-sander-ou-wirsing]] |
+| OP-979 | `registro` | aberta | — | T-287 | 2026-11-22 | [[research/oportunidades/OP-979-congelar-em-fontes-tnnn-o-script-19-a-rota-23-e-o-csv-de-c-0]] |
+| OP-980 | `defeito` | aberta | — | T-287 | 2026-11-22 | [[research/oportunidades/OP-980-p-012-descreve-para-c-094-erro-0-01-e-n-10-7-que-o-script-19]] |
 
 ## Aceitas
 

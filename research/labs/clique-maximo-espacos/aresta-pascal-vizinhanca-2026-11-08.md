@@ -4,7 +4,7 @@ tipo_documento: estudo.relatorio
 estado_documental: rascunho
 autoria: Guilherme Farias Lima
 criado_em: 2026-11-08
-atualizado_em: 2026-11-21
+atualizado_em: 2026-11-22
 tipo_enunciado: resultado_computacional
 estado_epistemico: em_teste
 rigor: R1
@@ -2915,6 +2915,94 @@ idênticos. Sem as repetições, o saldo do misto seria −175718. É aritmétic
 - H3: por que semear ω − 1 encarece a base em alguns grafos.
 - Cada célula rodou uma vez. Nós e custo são determinísticos, e o tempo não entra em nenhuma conclusão.
 
+## 5z18. Item 31: gêmeos locais e a poda pelo irmão (2026-11-22)
+
+Pedido do Guilherme ("pode finalizar os itens"). O trabalho foi feito por um subagente opus, e a revisão adversarial por
+outro opus. O revisor aprovou com correções, já aplicadas aqui. O coordenador rodou de novo os números principais. Os
+arquivos estão em `scratchpad/coord31/` (trabalho) e `scratchpad/rev31/` (revisão), desta sessão. Nada do script do
+repositório mudou.
+
+**O san200_0.7_1 não tem simetria nenhuma.** O coordenador rodou `node simetria.js ../coord30/g/san200_0.7_1.dimacs`, e
+a saída foi `"gemeosVerd":[]`, `"gemeosFalsos":[]`, `"paresDominancia":0`, `"wlClasses":200` e `"autTrivial":true`.
+O 1-WL discreto certifica que o único automorfismo é a identidade. O revisor confirmou isso com outro código
+(`sim2.js`), no san200_0.7_1 e no san400_0.7_1 [relato: revisor do item 31].
+
+**Os P repetidos vêm de gêmeos falsos locais.** São dois vértices x e y, não adjacentes, que têm a mesma vizinhança
+dentro dos candidatos C daquele ramo, mas não no grafo inteiro.
+- Com `locais.js … 7`, 61 das 102 repetições na profundidade 7 são desse tipo. As outras 41 diferem em 2 a 4 vértices e
+  não foram analisadas [relato: subagente; o revisor reproduziu byte a byte].
+- No grafo inteiro, as vizinhanças de x e y diferem em 41 a 60 vértices [relato: subagente do item 31].
+- Exemplo (`exemplo.out`): a busca ramifica 178, depois 127, e chega ao mesmo filho. A subárvore de 14 nós é refeita
+  inteira.
+- Que isso venha do gerador de Sanchis é hipótese. O gerador não foi lido [hipotese].
+
+**Duas reduções exatas, sem andador** (`basesR.js` e `basesR2.js`):
+- **RED (dominância global):** se N(u)∖{v} ⊆ N(v), depois de ramificar v tiram-se v e u de P.
+- **IRM (poda pelo irmão):** se P∩N(u) ⊆ P∩N(v) para um irmão v já ramificado, u não ramifica. `IRM_K=1` compara só com
+  o irmão anterior.
+
+Exatidão:
+- `confR.out` e `confR2.out`, lidos pelo coordenador: "908808 execucoes … 24 configuracoes: todas = forca bruta".
+- Força bruta própria do revisor, com um Bron–Kerbosch conferido:
+  - `forca_R2.out`: "204000 execucoes, 4000 grafos (n base 19..40 …), 51 configs: todas = BK proprio";
+  - `forca2_R2.out`: "30600 execucoes, 600 grafos (n base 41..70 …) … todas = BK proprio".
+- Dois mutantes quebrados de propósito falham logo, então o teste pega erro [relato: revisor do item 31].
+
+**Números** (custo ÷ base infra sozinha, ordem GM). O coordenador rodou `basesR2.js um …/san200_0.7_1.dimacs infra`:
+- a base: 8207 nós, custo 2240368;
+- `LARG=0,IRM=1,IRM_K=1`: 763 nós, custo 1060508;
+- `LARG=0,IRM=1`: 749 nós, custo 1146394.
+
+O revisor mediu a sensibilidade à forma de cobrar o custo (`rev31/tabC14.out`). O modelo A é a cobrança do código. Os
+modelos B, C e D acrescentam, um por vez: o popcount dos candidatos, |F_v| por teste e a cópia guardada de F_v.
+
+| | IRM1, A | IRM1, C | IRM1, D | memo, A | memo, D |
+|---|--:|--:|--:|--:|--:|
+| san200_0.7_1 | 0,473 | 0,509 | 0,530 | 0,526 | 0,551 |
+| san400_0.7_1 | 0,727 | 0,788 | 0,821 | 0,781 | 0,816 |
+| média geométrica dos 14 | 0,934 | 0,977 | 1,009 | 0,989 | — |
+
+As linhas de IRM1 estão em `tabC14.out`, lidas pelo coordenador. As de memo vêm de `M.jsonl` e da §5z17 [relato:
+revisor do item 31].
+
+- No san200_0.7_1, a IRM1 vence a memo em qualquer cobrança.
+- No san400_0.7_1, com cobrança justa, é empate ou derrota.
+- A média 0,934 vem quase toda dos 2 san: em 5 dos 14 grafos a razão é 1,000, e em 7 fica entre 1,009 e 1,024 [relato:
+  revisor].
+- A RED custa caro: a média é 2,699. Nos grafos sem gêmeos ela não tira nada, e nos grafos com gêmeos a pré-computação
+  come o ganho [relato: subagente].
+- Somar memo à IRM sempre piorou [relato: subagente].
+
+**Fora da amostra.** O revisor gerou 13 grafos que ninguém tinha olhado: G(n,p), hamming, johnson e uma família de
+gêmeos locais (`rev31/tabO.out`, lida pelo coordenador):
+- média da IRM1 em 12 grafos: "A=1.006 … C=1.073";
+- média da IRM completa: "A=1.142";
+- no joh16-2-4, a memo dá 0,602 e a IRM não poda nada. Há P repetidos que não vêm de irmãos.
+
+O `IRM_K=1` foi escolhido olhando o san200_0.7_1. Fora dos san, ele não ganha [juizo].
+
+**H3, fechado.** No san200_0.9_1 e no K400, a base sem semente já faz ω+1 nós. Com best = ω−1 desde o início, T > 0 liga
+o Re-NUMBER e a infra em todo nó, e eles não reduzem nós: o Re-NUMBER absorve 2 de 70 vértices no san200_0.9_1 e 0 de
+398 no K400. Por isso o custo sobe de 127477 para 265978 e de 11148200 para 43068198 (`sh H3.sh`, reproduzido byte a
+byte pelo revisor) [relato: subagente e revisor do item 31].
+
+**Precedência, de memória e NÃO LIDO.** A RED é a regra de dominância de conjunto independente, aplicada no complemento:
+Fomin–Grandoni–Kratsch, Akiba–Iwata 2016, KaMIS. A IRM parece dominância entre subproblemas, como uma memo por
+inclusão. Nada disso é reivindicável sem leitura, e a suposição é que a regra já exista [juizo].
+
+**Leitura [juizo].**
+- A linha "andador / misto sobre base forte" se fecha aqui. O ganho do misto no san200_0.7_1 era subproblema repetido. Ele
+  vem de gêmeos locais, e uma regra barata sem andador pega mais.
+- Fora dos san, nem a memo nem a IRM ganham em média. O que o san tem de especial é a estrutura do gerador, não algo geral.
+- Não abro item novo. As sobras estão abaixo, e nenhuma volta ao andador.
+
+**O que não está feito.**
+- A IRM1 sobre o misto C33.
+- Uma versão local e barata da RED.
+- Ler o gerador de Sanchis e a literatura de dominância (FGK, Akiba–Iwata).
+- Os outros san (0.7_2, 0.9_2, 0.9_3), que não estão no scratchpad.
+- O joh10-4-4, que estourou 180 s.
+
 ## 6. Próximos passos sugeridos
 
 1. ~~Provar o "só se" do §2 para ciclos induzidos de comprimento ≥ 5.~~ Já estava feito no §5l (2026-11-09): o Lema
@@ -3009,5 +3097,6 @@ idênticos. Sem as repetições, o saldo do misto seria −175718. É aritmétic
 30. ~~Do §5z16: medir as bases na ordem natural (melhor no san400) e entender por que o misto corta a árvore de 8207 para
     1317 nós no san200_0.7_1 só sobre a base forte.~~ Feito no §5z17: a ordem natural não salva o misto (perde em 12 de
     13), e o ganho no san200_0.7_1 vem quase todo de subproblemas repetidos; uma memo por P, sem andador, ganha mais.
-31. Do §5z17: medir se os P repetidos do san200_0.7_1 vêm de vértices gêmeos, e se reduzir gêmeos (ou a memo) ajuda a
-    base forte em outros grafos san. Não toca no andador [juizo].
+31. ~~Do §5z17: medir se os P repetidos do san200_0.7_1 vêm de vértices gêmeos, e se reduzir gêmeos (ou a memo) ajuda a
+    base forte em outros grafos san. Não toca no andador [juizo].~~ Feito no §5z18: os P repetidos vêm de gêmeos falsos locais (o san200_0.7_1 não tem
+    simetria); a poda pelo irmão (IRM1) dá 0,473 no san200_0.7_1, mas fora dos san não ganha. Linha do andador fechada [juizo].

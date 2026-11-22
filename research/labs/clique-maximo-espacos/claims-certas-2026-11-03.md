@@ -2719,12 +2719,49 @@ ORDENS_DESCE=1 ADAPTA=20 LARGURA=8 TENTA_R=200 ADAPTA_UMA=1`. O segundo pior é 
 0,942 do primeiro: baixar só P:6 rende pouco daqui em diante. Ressalva: um grafo maior com o defeito da junção 10 pode
 virar o pior caso, e isso ainda não foi procurado. Tudo aqui é a descida sozinha.
 
+## 76. Procurar um grafo que quebre o `ADAPTA_UMA` (acréscimo de 2026-11-22)
+
+Ordem do dono em chat, 2026-11-22 ("Sim, procurar"). Seletor novo em `experimentos/corrida-final.js`: `Z:t:sp:se` =
+junção de t Grötzsch sem 20 arestas, perturbação `rng(sp)`, rótulos `rng(se)`; `Z:10:11:5` é a junção 10 de `graf`.
+Comando, por grafo e versão (U = 0 ou 1), da pasta `experimentos/`:
+
+```
+ESCADA=desce GULOSO=busca ORDENS=3 ORDENS_DESCE=1 ADAPTA=20 LARGURA=8 TENTA_R=200 ADAPTA_UMA=U SO_ESC=1 LIMITE=3600000 node conta-consultas.js Z:t:sp:se
+```
+
+Dez grafos: `Z:10:11:5` (controle), `Z:9:11:5`, `Z:11:11:5`, `Z:10:11:{6,7,8}`, `Z:10:12:5`, `Z:10:13:5`,
+`Z:10:12:6`, `Z:10:13:7`. Mesmo ω com e sem a opção nos dez (20, ou 18 para t = 9, ou 22 para t = 11).
+
+**M199.** Controle positivo: `Z:10:11:5` deu 799475425 consultas sem `ADAPTA_UMA` e 1522950019 com ela, os mesmos da §75.
+O seletor novo monta o mesmo grafo.
+
+**M200.** Em seis dos dez o teto já é igual ao guloso e não há descida: `Z:9:11:5`, `Z:11:11:5` e as quatro com
+perturbação 12 ou 13. Ali as duas versões gastam o mesmo número de consultas (de 15866890 a 134634938). Só a perturbação
+`rng(11)` com t = 10 deixou teto 22 contra guloso 20, nas sementes testadas.
+
+**M201.** Nas quatro que descem, razão das consultas com `ADAPTA_UMA` sobre sem ela, e fração do pior caso da §75
+(9449561139):
+
+| grafo | sem | com | com/sem | com/pior |
+|---|---|---|---|---|
+| `Z:10:11:5` | 799475425 | 1522950019 | 1,905 | 0,161 |
+| `Z:10:11:6` | 2251793418 | 1780075012 | 0,791 | 0,188 |
+| `Z:10:11:7` | 3386014346 | 2735385545 | 0,808 | 0,289 |
+| `Z:10:11:8` | 4049019524 | 1865390773 | 0,461 | 0,197 |
+
+Razões por `node -e` sobre esses números. Só a semente de rótulos 5 piora; nas outras três a opção ajuda. O maior custo
+novo é 0,289 do pior caso.
+
+**M202.** [juizo] Nesta busca nenhum grafo quebrou o `ADAPTA_UMA` a ponto de virar o pior caso. O defeito da junção 10
+depende dos rótulos, e não de ser junção de Grötzsch. Fica na referência. Não cobre: perturbações com outras sementes para
+t = 9, 11, 12 que façam teto > guloso; grafos fora da família.
+
 ## Próximo passo
 
 - Nos sorteados densos, o custo está no descascar de nível 2 (milhares de escadas). Medir se um teto mais barato
   por aresta (degrau só até r pequeno) basta ali, já que a busca comum gasta só 6486 a 49219 nós.
-- Procurar um grafo em que `ADAPTA_UMA` erre caro o bastante para virar o pior caso: junções de Grötzsch de 9 e 11 peças
-  e outras sementes de rótulos da junção 10 (M197, M198). Medir por consultas de aresta.
+- Achar junções de Grötzsch com teto > guloso fora de `rng(11)`, t = 10 (M200), varrendo sementes de perturbação para
+  t = 9, 11, 12, e medir nelas o `ADAPTA_UMA` por consultas (M202).
 - A busca acha "tem" na maioria dos vértices de folga 0 e 1 das rodadas 2 em diante (M173). Medir em quantos deles o
   K_{m-1} achado usa vértices que morrem depois, o que diria se vale testar de novo só no fim.
 - Nas rodadas 2 em diante, testar de novo só os vértices que perderam vizinho desde o último teste (M157). [hipotese]

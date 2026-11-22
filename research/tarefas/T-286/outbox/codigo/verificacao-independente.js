@@ -20,25 +20,29 @@ function sqfreeMulti(parts) { // multinomial (soma parts)!/prod parts_i! sem p^2
   return true;
 }
 const sq = (n, k) => sqfreeMulti([k, n - k]);
-let out = [];
-out.push(`C(4343,2081) squarefree: ${sq(4343, 2081)}`);
-let c2 = 0; for (let n = 0; n <= 2000; n++) for (let k = 0; k <= n; k++) if (sq(n, k)) c2++;
-out.push(`A(2,2,2000) por Legendre direto: ${c2} (lab: 21998)`);
-for (const [D, N] of [[3, 120], [4, 40]]) {
-  const r = D - 1; let A = 0, violacoes = 0;
-  const rec = (xs, s) => {
-    if (xs.length === D) {
-      if (!sqfreeMulti(xs)) return; A++;
-      const o = [...xs].sort((a, b) => b - a), n = s;
-      if (!sq(n, o[1])) violacoes++;
-      return;
-    }
-    for (let x = 0; s + x <= N; x++) rec([...xs, x], s + x);
-  };
-  rec([], 0);
-  let B = 0;
-  for (let n = 0; n <= N; n++) for (let k = 0; 2 * k <= n; k++) if (sq(n, k)) B += (k + 1) ** (r - 1);
-  B *= D * r;
-  out.push(`D=${D} N=${N}: A(D,2,N)=${A}; violacoes_da_reducao=${violacoes}; cota D*r*soma=${B}; A<=cota: ${A <= B}; A>=D*N+1: ${A >= D * N + 1}`);
+function principal() {
+  const out = [];
+  out.push(`C(4343,2081) squarefree: ${sq(4343, 2081)}`);
+  let c2 = 0; for (let n = 0; n <= 2000; n++) for (let k = 0; k <= n; k++) if (sq(n, k)) c2++;
+  out.push(`A(2,2,2000) por Legendre direto: ${c2} (lab: 21998)`);
+  for (const [D, N] of [[3, 120], [4, 40]]) {
+    const r = D - 1; let A = 0, violacoes = 0;
+    const rec = (xs, s) => {
+      if (xs.length === D) {
+        if (!sqfreeMulti(xs)) return; A++;
+        const o = [...xs].sort((a, b) => b - a);
+        if (!sq(s, o[1])) violacoes++;
+        return;
+      }
+      for (let x = 0; s + x <= N; x++) rec([...xs, x], s + x);
+    };
+    rec([], 0);
+    let B = 0;
+    for (let n = 0; n <= N; n++) for (let k = 0; 2 * k <= n; k++) if (sq(n, k)) B += (k + 1) ** (r - 1);
+    B *= D * r;
+    out.push(`D=${D} N=${N}: A(D,2,N)=${A}; violacoes_da_reducao=${violacoes}; cota D*r*soma=${B}; A<=cota: ${A <= B}; A>=D*N+1: ${A >= D * N + 1}`);
+  }
+  return out.join('\n');
 }
-console.log(out.join('\n'));
+module.exports = { leg, sqfreeMulti, sq, principal };
+if (require.main === module) console.log(principal());

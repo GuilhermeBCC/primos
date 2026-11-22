@@ -4,7 +4,7 @@ tipo_documento: estudo.relatorio
 estado_documental: rascunho
 autoria: Guilherme Farias Lima
 criado_em: 2026-11-03
-atualizado_em: 2026-11-03
+atualizado_em: 2026-11-22
 tipo_enunciado: resultado_computacional
 estado_epistemico: em_teste
 rigor: R1
@@ -2247,6 +2247,10 @@ ninguém e só confirma: 18574 e 998 ms.
 da rodada nessa corrida é maior porque inclui o `ADAPTA`). Um teste de folga 0 custa em média 708 ms; um de folga 5
 ou mais, 93 ms. O teto é caro justo onde ele quase não fecha.
 
+> **Nota (2026-11-22):** o parêntese da M158 "o total da rodada nessa corrida é maior porque inclui o `ADAPTA`" está
+> errado. Lendo o código, o tempo por folga mede `tetoOrd` inteiro, com as ordens extras, então os 105347 ms já as
+> incluem. O total da rodada 1 não foi impresso naquela corrida. Os 66,8% são da soma por folga.
+
 ## 63. Decidir o `ADAPTA` uma vez só na descida (acréscimo de 2026-11-17)
 
 Pedido do Guilherme: a amostra do `ADAPTA` se refazia em todo passo da descida (M156); decidir uma vez só. Script:
@@ -2559,18 +2563,67 @@ contagem não muda entre corridas (M178). Tabela e razões pelos scripts de scra
 | `MATA=1000 MATA_F=2` | 0,738 | 1,046 | 3 | 6 | 233232467 (P:6) | 1,0003 |
 | sem `MATA` | 0,996 (J:6:30:0.7) | 2,796 (G(100,0.75)) | 14 | 1 | 254167354 (P:8) | 1,0901 |
 
+> **Nota (2026-11-22):** na linha "sem `MATA`", o menor é 0,997 (P:10:30:0.7:10), e não 0,996 (J:6:30:0.7): o valor foi
+> copiado da linha `MATA=250`. Conferido na saída de `t71.js`. As outras colunas e a decisão não mudam.
+
 **M187.** O limite 1000 é o melhor dos quatro no pior caso. Com 250 o pior caso fica acima do da referência sem
 `MATA` (263356092 contra 254167354): a busca curta quase não prova nada e ainda custa.
 
 **M188.** Folga 2 ajuda em alguns sorteados (G(100,0.75) 0,738) e piora outros (G(120,0.8) 1,046); no pior caso fica
 igual (1,0003). [juizo] Não entra. A referência da descida segue `MATA=1000`, `MATA_F=1`.
 
+## 73. Onde vai o trabalho do pior caso com `MATA=1000` (acréscimo de 2026-11-22)
+
+Pedido do Guilherme: medir onde vai o trabalho de P:6:40:0.7:11, o pior caso da §72, por passo, rodada e folga. Script:
+`experimentos/corrida-final.js`, env `PERFIL_T=1`: por passo, rodada e folga, conta testes, mortes e trabalho (nós em
+`degrau` mais nós da busca limitada, §70). Comando: `TRABALHO=1 PERFIL_T=1 MATA=1000 ESCADA=desce GULOSO=busca ORDENS=3
+ORDENS_DESCE=1 ADAPTA=20 LARGURA=8 SO_ESC=1 node experimentos/corrida-final.js P:6:40:0.7:11`. [relato: saída `FINAL |`
+tabulada pelo script de scratchpad `tab73.js`; parcelas por `node -e`; chat de 2026-11-22.] O total repete o da §72,
+233150894, com ω = 69.
+
+| onde | trabalho | parcela do total |
+|---|---|---|
+| antes da descida (guloso e teto do topo) | 5087522 | 2,2% |
+| passo m70 (prova que não há K_70) | 30638797 | 13,1% |
+| **passo m69** (m = ω) | **197424575** | **84,7%** |
+
+Dentro de m69, por rodada:
+
+| rodada | testes | mortes | trabalho | parcela de m69 |
+|---|---|---|---|---|
+| 1 | 240 | 42 | 110499639 | 56,0% |
+| 2 | 198 | 43 | 54489261 | 27,6% |
+| 3 | 155 | 14 | 16341239 | 8,3% |
+| 4 | 141 | 8 | 8902971 | 4,5% |
+| 5 | 133 | 0 | 7191465 | 3,6% |
+
+Dentro de m69, por folga na hora do teste:
+
+| folga | testes | mortes | trabalho | parcela de m69 |
+|---|---|---|---|---|
+| negativa (o teto mata) | 92 | 92 | 28721910 | 14,5% |
+| **0** | 131 | 9 | 63422820 | **32,1%** |
+| **1** | 190 | 6 | 45319904 | **23,0%** |
+| 2 | 114 | 0 | 22466884 | 11,4% |
+| 3 ou mais | 340 | 0 | 37493057 | 19,0% |
+
+**M189.** O passo m = ω é 84,7% do trabalho. Dentro dele, 85,5% vai para testes com folga 0 ou mais, e só 14,5% para
+os testes em que o teto mata.
+
+**M190.** As folgas 0 e 1 levam 55,1% de m69 (321 testes, 15 mortes, todas pela busca da `MATA`). As folgas 2 ou mais
+levam 30,4% e não matam ninguém. A busca da `MATA` em si custa 0,1% do passo: o caro é o teto que vem antes dela.
+
+**M191.** As rodadas 2 a 5 levam 44,0% de m69. Elas só existem para encolher os vivos antes da busca final.
+[hipotese] A busca nos vivos já acharia o K_69 depois da rodada 1 ou 2. Parar o descascar ali é válido, porque deixar
+de matar um vértice nunca torna a resposta errada; o risco é a busca final ficar cara. A M154 disse que achar o
+clique cedo não barateia, mas foi julgada pelo relógio, antes de se conhecer a deriva (M175).
+
 ## Próximo passo
 
 - Nos sorteados densos, o custo está no descascar de nível 2 (milhares de escadas). Medir se um teto mais barato
   por aresta (degrau só até r pequeno) basta ali, já que a busca comum gasta só 6486 a 49219 nós.
-- O pior caso segue P:6:40:0.7:11, com 233150894 nós (M187). Medir por contagem onde vai esse trabalho com `MATA=1000`:
-  passo, rodada e folga.
+- Ao fim de cada rodada do descascar na descida, tentar `temCliqueLim` nos vivos e parar ao achar K_m (M191). Medir por
+  contagem em P:6:40:0.7:11 e P:8:40:0.7:12, depois nos 38.
 - A busca acha "tem" na maioria dos vértices de folga 0 e 1 das rodadas 2 em diante (M173). Medir em quantos deles o
   K_{m-1} achado usa vértices que morrem depois, o que diria se vale testar de novo só no fim.
 - Nas rodadas 2 em diante, testar de novo só os vértices que perderam vizinho desde o último teste (M157). [hipotese]

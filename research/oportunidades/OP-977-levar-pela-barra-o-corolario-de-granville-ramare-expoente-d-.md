@@ -40,3 +40,10 @@ Morre se um dos teoremas 2, 6 ou 7 não valer com a uniformidade usada, se a red
 ## Decisão
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+## Andamento (2026-11-22, arquiteto): T-286 concluída
+
+- `T-286` levou o corolário pela barra: cientista `cientifico-T286-s1`, crítico `critico-T286-s1`, integrador `integrador-T286-s1`, decisão `accept_delivery`.
+- Resultado: [[research/tarefas/T-286/outbox/resultado.md]]. Parecer: `research/revisoes/RC-T-286-*.md`, sem achado bloqueante.
+- O Θ(N) sobreviveu à refutação, condicional aos Teoremas 2, 6 e 7 de Granville–Ramaré 1996 (enunciados lidos, provas não lidas). Rigor R2.
+- A nota de escopo de `C-073` e `C-094` (§6 do resultado) **não pode ser aplicada como está**. Primeiro entram os dois achados maiores do parecer: em `C-073`, "pode ser" em vez de "é", porque o 1,44 não foi reproduzido; em `C-094`, a ressalva sobre a definição de densidade fica dentro da nota, e D=2 é citado como Corolário 1 de 1996. Aplicar exige tarefa própria.

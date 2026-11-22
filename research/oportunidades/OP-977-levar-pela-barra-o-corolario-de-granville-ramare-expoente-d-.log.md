@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-11-22 | sistema | research/labs/crivagem-kummer-altas-dimensoes/expoente-squarefree-2026-11-22.md | criacao | achado em research/labs/crivagem-kummer-altas-dimensoes/expoente-squarefree-2026-11-22.md: Levar pela barra o corolario de Granville-Ramare: expoente D-1 para multinomiais squarefree, com efeito em C-073, C-094 e no lab | 614f243f7dda |
+| 2 | 2026-11-22 | arquiteto | T-286 | extensao | Andamento: T-286 concluida com accept_delivery; registra que a nota de escopo de C-073 e C-094 so se aplica com os achados maiores de RC-T-286 e por tarefa propria | 74d0e4881cb1 |

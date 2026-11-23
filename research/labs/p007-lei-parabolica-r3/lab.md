@@ -7,7 +7,7 @@ estado_lab: aberta
 origem_legada: legacy/labs/p007_lei_parabolica_r3/
 origem: migracao do conceito de lab, a partir de obsidian/labs
 criado_em: 2026-08-12
-atualizado_em: 2026-08-14
+atualizado_em: 2026-11-23
 ---
 
 # LAB-P007-LEI-PARABOLICA-R3 — p007_lei_parabolica_r3
@@ -40,6 +40,21 @@ Formulado pelo diretor (agente-1) em 2026-08-14. Encerra quando:
 (a) a forma fechada de `C_infinito(theta)` existir e passar no teste fora da amostra com `r > 1` (`theta = 2/5` via `binom(5n,2n)`, `theta = 3/7`) — desfecho `resolvida`, e só então há R3;
 (b) se demonstrar que a estatística de carries não produz forma fechada para `theta` geral — desfecho `abandonada`, com o obstáculo escrito.
 Gate obrigatório por construção (§44): a palavra "lei" sugere fórmula fechada sobre quantidade aritmética, e **toda** candidata tem de ser avaliada FORA do domínio antes de qualquer promoção — erro semântico é invisível a controle estatístico (`LT-003`, já custou um R3 retratado ao lab `STV`).
+
+## Resultado intermediário (T-288, OP-981, 2026-11-23)
+
+Nota datada, aplicada pelo `revisor-integrador` como entregue em `RES-T-288` (parecer `RC-T-288`,
+sem bloqueante). Não altera o critério de encerramento acima.
+
+`T-288` levou pela barra a hipótese de `OP-981` (nota `forma-fechada-ruido-2026-11-23.md`). Estado em `RES-T-288`: o critério (a) **não está cumprido**, porque a forma é **condicional** a uma hipótese explícita H1.
+
+- **Provado** (Teorema A de `RES-T-288`, seção 3): para todo `i ≥ 2` fixo, `Σ_{p≤N^(1/i)} ln p · g(N/p^i) = c_i N^(1/i) + o(N^(1/i))`, com `c_i = −ζ(1/i)(Σ_j θ_j^(1/i) − 1)`; só usa o teorema dos números primos e a fórmula de Mellin de ζ. Em `i = 2` é o termo `−ζ(1/2)(Σ√θ_j − 1)`. A soma das parcelas `i ≥ 3` é `O(N^(1/3) ln N)`. Leitura linha a linha pelo `revisor-critico` (`RC-T-288`), sem comando para a prova em si.
+- **Provado** (Proposição B, seção 4.2): a média sobre `n` da parcela `i = 1`, `(1/X) Σ_{X≤n<2X} S_1(mn)/√(mn)`, tende a `(k−1)/2`.
+- **Hipótese H1** (aberta): `S_1(N)/√N → (k−1)/2` para cada `N`. Suficiente: `Σ_{p≤√N} ln p · ψ(aN/p) = o(√N)` para `a ∈ {θ_j, 1}` (soma exponencial sobre primos em `p ≤ √N`). Profundidade: [LIDO — Apêndice A integral de Du–Lagarias, arXiv 2006.15439] trata a faixa complementar `m > √n` (Granville–Ramaré, Teorema 9', só pelo enunciado citado ali; Ma–Wu, Proposição 3.1, não lido); o resto do corpo foi só varrido por palavra-chave. Isso não estabelece que a literatura não cobre este lado.
+- **Numérico** (código independente, `RES-T-288` seção 6): 18 casos, `N` de `1e8` a `7,9e15`; com a previsão corrigida (limite mais parcelas `i ≥ 3`, estas heurísticas), `|C/pred − 1| ≤ 0,29 %` em `N ≥ 1e13` e `≤ 0,05 %` em `N ≈ 7,9e15`. O limiar de 0,3 % é **descritivo**, não pré-registrado: `RES-T-288` o apresenta como pré-registro gravado no cabeçalho do código, mas `ls -l --time-style=full-iso` dá ao código mtime 16:37:23 e à saída 16:28:40, e `git log` só o mostra a partir do commit `e492d781` (16:40:32); a ordem em relação à primeira medição não é verificável (`RC-T-288`, achado 1), e 0,29 % cai a 0,01 ponto do limiar. Isso apoia a forma; não prova H1.
+- **Precedência:** a constante não foi achada publicada, em oito consultas de buscador e um corpo lido parcialmente. **Não** é negativo (`RES-T-288` seção 5); `T-291` continua a busca.
+
+A forma continua hipótese do Guilherme Farias Lima até H1 passar pela barra. Próximos passos abertos: `T-289` (H1 em média quadrática), `T-290` (H1 pontual), `T-291` (precedência).
 
 ## Técnicas descartadas
 

@@ -4,7 +4,7 @@ tipo_documento: evidencia.dossie
 estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-11
-atualizado_em: 2026-08-11
+atualizado_em: 2026-11-23
 alvo: "[[research/evidencias/brain/C-091/evidencia.md#^A-BRAIN-C-091]]"
 tipo_enunciado: identidade
 estado_epistemico: confirmado_no_escopo
@@ -43,6 +43,17 @@ relacoes:
 ## Limitações
 
 Equivalente em fase `preparada`: não é autoritativo e não altera o claim legado. Classificação e equivalência exigem revisão do revisor-integrador.
+
+## Nota datada 2026-11-23 — fonte analítica da constante (T-288)
+
+`T-288`, origem `OP-981`, parecer `RC-T-288` (sem bloqueante). Não toca o enunciado de C-091, nem
+`estado_epistemico`, `rigor` ou `legado_*`: registra só de onde pode vir a constante e o que está e
+não está provado. O defeito de escrita do enunciado (abaixo) fica com `OP-982`.
+
+- A forma `C_inf(θ) = (k−1)/2 − ζ(1/2)(Σ_j √θ_j − 1)`, em `k = 2`, `θ = 1/2`, dá `1/2 − ζ(1/2)(√2 − 1) = 1/2 + η(1/2)`, que é a primeira igualdade do enunciado deste dossiê. A segunda igualdade do enunciado, lida literalmente (`= (1−√2)ζ(1/2)`), omite o `1/2`: `(1−√2)ζ(1/2) = 0,60490`, o `c_2` de `binom 1/2` na tabela A de `T-288` (`tabelas/ruido-kummer-componentes.saida.txt`), e não `1,1048986`; o valor `1,1048986 = 1/2 + 0,60490` está certo (`telescopagem.js`, linha k = 2: forma `1,10490`). Ver `OP-982`.
+- A parcela `i = 2` do ruído (`p² ≤ N`) está **provada** (Teorema A de `RES-T-288`); a parcela `i = 1` depende da hipótese H1 (`S_1(N)/√N → (k−1)/2`, para a qual basta equidistribuição de `N/p` módulo `m` sobre primos `p ≤ √N`, **aberta**). Logo a "fonte analítica" da constante `1,1048986` é **condicional a H1**. Lendo o dossiê, ele não traz derivação da constante; esta nota não a completa.
+- Numérico independente em `N` até `7,9e15`: `C(N) = 1,10585` (`N = 7943282347242822`) contra `1,10490` (limite) e `1,10625` (limite mais parcelas `i ≥ 3`, estas heurísticas); o erro contra a previsão corrigida é `−0,04 %` e contra o limite `+0,09 %` nessa escala (`node research/tarefas/T-288/outbox/codigo/ruido-kummer-componentes.js`, tabela A, linha `binom 1/2`). Isso melhora a confirmação numérica de `~4 %` registrada acima (nesse dossiê, de `n ≤ 3M`). O critério de `|C/pred − 1| ≤ 0,3 %` de `T-288` é descritivo, não pré-registrado (`RC-T-288`, achado 1).
+- Profundidade da literatura: precedência da constante **não** estabelecida (`RES-T-288` seção 5; `T-291`).
 
 ## Proveniência e reprodução
 

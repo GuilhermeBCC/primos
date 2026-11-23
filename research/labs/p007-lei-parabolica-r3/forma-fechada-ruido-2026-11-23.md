@@ -124,3 +124,21 @@ ausência. O caso θ = 1/2 já estava no projeto (`C-091`), e a fonte analítica
   CORREÇÕES, sem contraexemplo; contador independente (dígitos de Kummer) bateu com a saída e com
   casos novos (θ = 3/10, 1:1:2, 1:2:3:4) a menos de 0,3% em N = 1e14 [relato: revisor]. Correções
   aplicadas: descrição do passo 1, passo 2 quase fechado, causa da convergência lenta, precedência.
+
+**Atualização T-288 (2026-11-23).** Nota datada aplicada pelo `revisor-integrador`; o corpo acima
+não foi reescrito (registro datado se clarifica por nota). Base: `RES-T-288`, parecer `RC-T-288`.
+
+1. O passo 2 deixa de ser "esboço": está provado, com constantes, no Teorema A de `RES-T-288`
+   (seção 3). O passo 1 ganha a média sobre `n` (Proposição B, seção 4.2); o pontual continua H1.
+2. A tabela de erros desta nota usa `Math.floor(N / q)` em ponto flutuante (linha 20 de
+   `experimentos/forma-fechada-ruido.js`); `T-288` usa floor com correção de inteiro
+   (`fl`, linha 39 de `ruido-kummer-componentes.js`). Comparação feita por
+   `node` sobre as duas saídas (script do integrador): as 45 células de erro contra o limite
+   que existem nas duas (casos binom 1/2, 2/5, 3/7, 1/3, 1/10, centrais k=3, 4, 6 e 1:2:4, em
+   N ≈ 1e8, 1e10, 1e12, 1e13, 1e14) coincidem a duas casas decimais; central k=5 não tem linha
+   equivalente em `T-288`. Os cinco resíduos da segunda tabela (N = 1e14) também coincidem
+   com a coluna `rel` de `T-288`, lidos lado a lado.
+3. O parágrafo "Precedência" fica como está (rasa); a leitura mais funda de `T-288` está em
+   `RES-T-288` seção 5 e também não estabelece ausência (`T-291` a continua).
+4. O limiar de 0,3 % de `RES-T-288` é descritivo, não pré-registrado (ver a nota datada em
+   `lab.md`, seção "Resultado intermediário").

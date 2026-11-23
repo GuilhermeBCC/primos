@@ -8,7 +8,7 @@ desfecho: absorvida
 origem_legada: legacy/labs/generalizacao_ruido_central/
 origem: migracao do conceito de lab, a partir de obsidian/labs
 criado_em: 2026-08-12
-atualizado_em: 2026-08-31
+atualizado_em: 2026-11-23
 ---
 
 # LAB-GENERALIZACAO-RUIDO-CENTRAL — generalizacao_ruido_central
@@ -51,6 +51,26 @@ rota numerica e a lei parabolica ja refutadas la), C_k herda a mesma pendencia -
 proprio a fazer aqui que LAB-P007-LEI-PARABOLICA-R3 nao ja precise fazer. Este lab encerra;
 generalizacao_ruido_central/01_modelo_ruido_k_central.md fica como historico legado, nao como
 objeto vivo.
+
+**Nota datada 2026-11-23 (T-288): a soma telescópica não é `C_k`.** Aplicada pelo `revisor-integrador`
+como entregue em `RES-T-288` (seção 7, achado 3; parecer `RC-T-288`, sem bloqueante). O texto acima
+não foi reescrito; o desfecho `absorvida` não foi alterado por esta nota, e o defeito está em `OP-983`.
+
+A fórmula `C_k = Σ_{j=2..k} C(1/j) √(j/k)` deste critério **não vale**. Comando:
+`node research/tarefas/T-288/outbox/codigo/telescopagem.js research/tarefas/T-288/outbox/tabelas/ruido-kummer-componentes.saida.txt`
+(reexecutado pelo integrador, saída idêntica à guardada em `tabelas/telescopagem.saida.txt`). Em
+`N ≈ 7,9e15`, com `C(θ)` pela forma candidata: `k = 3`, forma `2,06905`, soma telescópica `1,97730`
+(`−4,43 %`), medido `2,07148`; `k = 4`: `−7,21 %`, medido `2,96383`; `k = 6`: `−10,68 %`, medido
+`4,62132`; `k = 7`: `−11,88 %`, medido `5,40697`. A identidade `M_k(n) = ∏ binom((i+1)n, n)` é
+exata, mas `C(θ)` de `LAB-P007-LEI-PARABOLICA-R3` soma o ruído de `binom(jn, n)` só até
+`p ≤ √(jn)`, enquanto o multinomial usa `p ≤ √(kn)`; que os primos em `(√(jn), √(kn)]` expliquem
+a diferença é **leitura** do executor, não medida em comando separado. A forma candidata dá
+`C_k = (k−1)/2 − ζ(1/2)(√k − 1)` direto e concorda com a medida a `≤ 0,12 %` em `N ≈ 7,9e15`
+(`telescopagem.js`, coluna `(c)/(a)−1`; condicional a H1 de `LAB-P007-LEI-PARABOLICA-R3`).
+Os valores empíricos de `N = 10.000` listados no `## Objeto` ficam **acima** do valor da forma em
+cada `k` (comparação aritmética por `node -e` com a forma: `k = 2..6` dá `1,10490; 2,06905; 2,96035;
+3,80510; 4,61677`, contra `1,21; 2,19; 3,26; 3,96; 4,92`), no mesmo sentido do `relLim` positivo em
+`N` pequeno na tabela A de `T-288`.
 
 ## Técnicas descartadas
 

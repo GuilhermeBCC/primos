@@ -55,6 +55,13 @@ não está provado. O defeito de escrita do enunciado (abaixo) fica com `OP-982`
 - Numérico independente em `N` até `7,9e15`: `C(N) = 1,10585` (`N = 7943282347242822`) contra `1,10490` (limite) e `1,10625` (limite mais parcelas `i ≥ 3`, estas heurísticas); o erro contra a previsão corrigida é `−0,04 %` e contra o limite `+0,09 %` nessa escala (`node research/tarefas/T-288/outbox/codigo/ruido-kummer-componentes.js`, tabela A, linha `binom 1/2`). Isso melhora a confirmação numérica de `~4 %` registrada acima (nesse dossiê, de `n ≤ 3M`). O critério de `|C/pred − 1| ≤ 0,3 %` de `T-288` é descritivo, não pré-registrado (`RC-T-288`, achado 1).
 - Profundidade da literatura: precedência da constante **não** estabelecida (`RES-T-288` seção 5; `T-291`).
 
+Atualização `T-290` (2026-11-23), origem `OP-981`, parecer `RC-T-290` (sem bloqueante). Mesmas restrições: não toca o enunciado, `estado_epistemico`, `rigor` nem `legado_*`.
+
+- O item acima "a parcela `i = 1` depende de H1, aberta" muda de grau, não de mérito: `RES-T-290` cobre H1* por citação da Proposição 4.1, eq. (4.3), de Liu–Wu–Yang (arXiv 2105.10844 v1), com expoente final `6/13`. A fonte analítica da constante `1,1048986` de `θ = 1/2` passa a ser **condicional à Proposição 4.1 de LWY** (preprint v1, termo tipo I delegado a Ma–Wu eq. (5.16), não lido) **e** ao Teorema A de `RES-T-288`: vale incondicionalmente **se** essa proposição estiver certa. H1 segue hipótese até a verificação, que é a `T-292`.
+- Conferência numérica compatível, não independente do crivo do executor, até `x = 8e15` (`RES-T-290` §6); a anomalia de `4,11σ` foi explicada por medida em `RC-T-290`. O comando que o integrador rodou foi `node research/tarefas/T-290/outbox/codigo/expoentes-prop41.js` (saída igual à guardada em `tabelas/`).
+- Este dossiê continua sem promoção a claim; o rigor segue o que o dossiê declara.
+
+
 ## Proveniência e reprodução
 
 Fonte: [[research/linhagens/src/SRC-BRAIN-REGISTRY-036C032F.md]]. SHA-256 do arquivo: `036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463`.

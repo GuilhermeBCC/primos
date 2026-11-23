@@ -138,6 +138,10 @@ não foi reescrito (registro datado se clarifica por nota). Base: `RES-T-288`, p
    N ≈ 1e8, 1e10, 1e12, 1e13, 1e14) coincidem a duas casas decimais; central k=5 não tem linha
    equivalente em `T-288`. Os cinco resíduos da segunda tabela (N = 1e14) também coincidem
    com a coluna `rel` de `T-288`, lidos lado a lado.
+
+**Atualização T-290 (2026-11-23).** Nota datada aplicada pelo `revisor-integrador`; o corpo acima e a nota de `T-288` não foram reescritos. Base: `RES-T-290`, parecer `RC-T-290` (sem bloqueante).
+
+O buraco do passo 1 (H1 pontual) ganha fonte: `RES-T-290` o cobre por citação da Proposição 4.1, eq. (4.3), de Liu–Wu–Yang (arXiv 2105.10844 v1) com `δ = 0`, `Σ_{p≤√N} ln p ψ(aN/p) = O(N^(6/13+ε))` (expoente final `6/13`). Isso é **condicional à Proposição 4.1 de LWY**: a forma fechada vale incondicionalmente **se** ela estiver certa, e H1 segue hipótese até que a citação seja verificada. Preprint v1 sem referência publicada que o crítico tenha achado; termo tipo I delegado a Ma–Wu eq. (5.16), não lido; o crítico o refez por conta própria sem achar defeito. Fica aberto: a verificação independente da citação (`T-292`) e a precedência da constante (`T-291`). Conferência numérica compatível, não independente, até `x = 8e15`; a anomalia de `4,11σ` foi explicada por medida em `RC-T-290`.
 3. O parágrafo "Precedência" fica como está (rasa); a leitura mais funda de `T-288` está em
    `RES-T-288` seção 5 e também não estabelece ausência (`T-291` a continua).
 4. O limiar de 0,3 % de `RES-T-288` é descritivo, não pré-registrado (ver a nota datada em

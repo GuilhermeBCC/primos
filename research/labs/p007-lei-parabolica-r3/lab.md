@@ -56,6 +56,18 @@ sem bloqueante). Não altera o critério de encerramento acima.
 
 A forma continua hipótese do Guilherme Farias Lima até H1 passar pela barra. Próximos passos abertos: `T-289` (H1 em média quadrática), `T-290` (H1 pontual), `T-291` (precedência).
 
+### Atualização T-290 (2026-11-23): H1 por citação, condicional
+
+Nota datada, aplicada pelo `revisor-integrador` como entregue em `RES-T-290` (parecer `RC-T-290`, sem bloqueante, um achado maior e quatro menores, todos incorporados abaixo). Não altera o critério de encerramento nem o texto de `T-288` acima.
+
+`T-290` cobre H1\* (`Σ_{p≤√N} ln p · ψ(aN/p) = o(√N)`, `a ∈ {θ_j, 1}`) **por citação**, e a cobertura é **condicional à Proposição 4.1 de Liu–Wu–Yang (arXiv 2105.10844 v1)**: eq. (4.3), `Σ_{d∼D} Λ(d) ψ(x/(d+δ)) ≪ (x²D⁷)^(1/12) x^ε` para `x^(6/13) ≤ D ≤ x^(2/3)`, aqui com `δ = 0`, mais a cota de Chebyshev para `d ≤ 2x^(6/13)`. Resulta `Σ_{p≤√N} ln p · ψ(aN/p) = O(N^(6/13+ε))`; o **expoente final é 6/13** (os blocos não triviais dão `11/24`, menor que `6/13`, e não decidem o expoente). Com o Teorema A de `RES-T-288`, `C(N) → (k−1)/2 − ζ(1/2)(Σ_j √θ_j − 1)`, com erro do passo 1 `O(N^(−1/26+ε))`.
+
+- **Grau de certeza.** A forma fechada vale incondicionalmente **se** a Proposição 4.1 de LWY estiver certa. Isso não é prova do Guilherme nem verificada por quem a usou: é preprint v1 (a página arXiv consultada pelo `revisor-critico` em 2026-11-23 lista só v1, sem referência de periódico), o termo tipo I é delegado a Ma–Wu eq. (5.16), **não lido** por executor nem crítico, e a Proposição 3.1 e o Lema 2.1 de LWY não foram refereados. Por isso H1 **segue como hipótese até a verificação**; o que mudou é que ela passou a ter uma fonte nomeada. A verificação independente é a `T-292`.
+- **Profundidade.** [LIDO — §§3–5 de LWY, enunciado e prova; Ma–Wu (5.16) NÃO LIDO]. O `revisor-critico` refez à mão o termo tipo I (resulta `(x³D²)^(1/9)`, o terceiro termo de (4.2)) e o tipo II no caso crítico `M = N = x^(1/4)` (`x^(11/24)`): sem defeito achado, mas é reconstrução e não leitura de (5.16). A álgebra dos expoentes reproduz por `node research/tarefas/T-290/outbox/codigo/expoentes-prop41.js` (saída igual à guardada, conferida pelo integrador).
+- **Numérico.** Conferência numérica **compatível** com a cota (`RES-T-290` §6): `rms R(x)` com razão `0,929`–`1,086` ao modelo de somas independentes em `x` de `1e8` a `8e15`, expoente `−0,230` [relato: `RES-T-290` §6.1, saída de `h1star-pontual.js`, reproduzida pelo `revisor-critico` em `RC-T-290`; o integrador não a reexecutou, rodou só `expoentes-prop41.js` e `derivados.js`]. Não discrimina entre a tese e rivais de mesma ordem (efeito de borda `p ≈ √x`), e o teorema só exige `≤ −1/26`; é apoio, não prova.
+- **Anomalia de 4,11σ** (`h1star-adversarial.js`, `K = 10`, `X = 1e10`): explicada por medida do `revisor-critico` (`RC-T-290`): o máximo de 6000 valores consecutivos de `c` está dentro da janela de 60 e é o extremo de uma cauda (esperados `0,26` eventos a `4,09σ`) [relato: medida do `revisor-critico` em `RC-T-290`, script no scratchpad dele, não reexecutada pelo integrador]; o efeito de borda `p ≈ √x` foi medido e não a explica. Não ameaça a tese.
+- **Critério (a) deste lab.** Continua **não cumprido** para efeito de desfecho: depende da citação, e a barra de `AGENTS.md` §2.5 não promove nada por este lab. `T-289` (média quadrática) deixa de ser o único caminho para H1, mas segue com mérito como prova independente da citação (`OP-984`). Precedência da constante: `T-291`.
+
 ## Técnicas descartadas
 
 <!-- Append-only. Cada linha: técnica, por que falhou, e onde está a evidência.

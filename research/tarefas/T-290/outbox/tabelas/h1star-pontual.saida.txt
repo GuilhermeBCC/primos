@@ -1,0 +1,33 @@
+GROUND TRUTH pi(1e6)=78498 (78498) pi(1e7)=664579 (664579) pi(1e8)=5761455 (5761455)
+teta(sqrt(8e15))/sqrt(8e15) = 0.999886
+
+TABELA A: R(x) para x inteiro aleatorio em [X, 1.1X) (seed 20261123); null = sqrt(soma ln^2 p /12)/sqrt(x) (soma de u iid)
+X	n	media	rms	max|R|	null_rms	rms/null	x^(1/4)*rms
+1e+8	4000	-3.01e-4	8.108e-3	3.014e-2	8.146e-3	0.995	0.811
+1e+10	3000	-7.52e-5	2.916e-3	1.071e-2	2.924e-3	0.997	0.922
+1e+12	2000	1.36e-5	1.037e-3	4.481e-3	1.021e-3	1.015	1.037
+1e+13	1000	-4.39e-6	6.066e-4	2.138e-3	5.998e-4	1.011	1.079
+1e+14	600	-1.13e-6	3.450e-4	1.119e-3	3.508e-4	0.983	1.091
+1e+15	300	4.19e-7	1.901e-4	5.671e-4	2.047e-4	0.929	1.069
+4e+15	150	-1.36e-5	1.604e-4	4.936e-4	1.478e-4	1.086	1.276
+8e+15	120	4.08e-6	1.225e-4	3.399e-4	1.255e-4	0.976	1.159
+expoente OLS de rms(R) em x: -0.2298  (previsto: <= -1/24 = -0.0417 (teorema); modelo iid ~ -0.25 mais log)
+expoente OLS de max|R| em x: -0.2462
+
+NULO SIMULADO (u_p iid, 20 sementes x 40 realizacoes, X=1e14): rms medio 3.543e-4 dp 4.49e-5 min 2.447e-4 max 4.614e-4
+
+TABELA B: familias de x "maus": max|R| e R por escala (x inteiro seguro)
+quadrados m^2                     n=40 max=8.10e-3 rms=3.61e-3 | n=40 max=3.27e-3 rms=1.31e-3 | n=40 max=1.09e-3 rms=3.59e-4 | n=40 max=5.60e-4 rms=2.15e-4 | n=40 max=3.01e-4 rms=1.35e-4
+m^2-1                             n=40 max=8.09e-3 rms=3.62e-3 | n=40 max=3.27e-3 rms=1.31e-3 | n=40 max=1.09e-3 rms=3.59e-4 | n=40 max=5.60e-4 rms=2.15e-4 | n=40 max=3.01e-4 rms=1.35e-4
+m^2+1                             n=40 max=8.09e-3 rms=3.61e-3 | n=40 max=3.29e-3 rms=1.31e-3 | n=40 max=1.09e-3 rms=3.59e-4 | n=40 max=5.60e-4 rms=2.15e-4 | n=40 max=3.01e-4 rms=1.35e-4
+m^2+m                             n=40 max=9.83e-3 rms=3.91e-3 | n=40 max=2.26e-3 rms=1.03e-3 | n=40 max=1.15e-3 rms=3.55e-4 | n=40 max=5.38e-4 rms=2.26e-4 | n=40 max=2.93e-4 rms=1.24e-4
+m^2-m                             n=40 max=9.83e-3 rms=3.90e-3 | n=40 max=2.26e-3 rms=1.05e-3 | n=40 max=1.15e-3 rms=3.54e-4 | n=40 max=5.38e-4 rms=2.24e-4 | n=40 max=2.93e-4 rms=1.27e-4
+m(m+2)=(m+1)^2-1 e m^2+2m         n=40 max=8.09e-3 rms=3.60e-3 | n=40 max=3.27e-3 rms=1.24e-3 | n=40 max=1.09e-3 rms=3.59e-4 | n=40 max=5.60e-4 rms=2.14e-4 | n=40 max=3.01e-4 rms=1.30e-4
+primorial*c (c=1..40)             n=40 max=4.23e-3 rms=1.74e-3 | n=40 max=3.42e-3 rms=8.85e-4 | n=40 max=9.44e-4 rms=3.34e-4 | n=29 max=3.39e-4 rms=1.72e-4 | n=29 max=3.39e-4 rms=1.72e-4
+lcm(1..K)*c (c=1..40)             n=40 max=5.06e-3 rms=2.01e-3 | n=40 max=2.64e-3 rms=9.26e-4 | n=40 max=7.15e-4 rms=2.35e-4 | n=40 max=5.53e-4 rms=1.81e-4 | n=1 max=6.87e-6 rms=6.87e-6
+fatoriais n! e n!+-1              n=6 max=5.47e-3 rms=4.00e-3 | n=6 max=2.09e-3 rms=1.53e-3 | n=6 max=2.31e-3 rms=1.64e-3 | n=6 max=4.12e-4 rms=3.12e-4 | n=6 max=4.12e-4 rms=2.91e-4
+2^k, 2^k+-1, 10^k                 n=15 max=5.17e-3 rms=3.07e-3 | n=15 max=2.18e-3 rms=1.08e-3 | n=15 max=5.73e-4 rms=2.68e-4 | n=15 max=3.35e-4 rms=2.64e-4 | n=9 max=3.35e-4 rms=2.03e-4
+p*q, p,q ~ sqrt(X) (semiprimos)   n=40 max=7.52e-3 rms=3.11e-3 | n=40 max=2.76e-3 rms=1.16e-3 | n=40 max=9.74e-4 rms=4.35e-4 | n=40 max=5.82e-4 rms=2.45e-4 | n=40 max=2.03e-4 rms=1.12e-4
+multiplo de todo p<=1e3 nao       n=40 max=1.32e-2 rms=6.64e-3 | n=40 max=7.42e-3 rms=2.89e-3 | n=40 max=3.45e-3 rms=9.94e-4 | n=40 max=1.04e-3 rms=4.32e-4 | n=40 max=7.37e-4 rms=3.44e-4
+
+Tempo (parede, uma execucao): 47.7 s

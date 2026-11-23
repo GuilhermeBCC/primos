@@ -1,0 +1,24 @@
+TABELA A: X, rms/nulo (col 7 da saida), max/rms
+1e+8 0.995 3.72
+1e+10 0.997 3.67
+1e+12 1.015 4.32
+1e+13 1.011 3.52
+1e+14 0.983 3.24
+1e+15 0.929 2.98
+4e+15 1.086 3.08
+8e+15 0.976 2.77
+rms/nulo min..max 0.929 1.086
+max/rms min..max 2.77 4.32
+rms(1e14) vs nulo simulado: dif relativa -2.62 %, em dp: -0.21
+DIAGNOSTICO: X K rms(cL)/rms(aleat) media
+1e+10 6 0.957 -3.43e-5
+1e+10 10 0.942 -1.52e-4
+1e+10 14 0.951 -1.51e-4
+1e+10 18 0.905 -1.95e-4
+1e+12 6 1.003 1.58e-5
+1e+12 10 1.002 1.83e-5
+1e+12 14 0.973 2.52e-7
+1e+12 18 0.965 1.74e-6
+razao min..max 0.905 1.003
+1/2-6/13 = 0.03846 ; 1/26 = 0.03846
+L(10)=2520 theta(10)/2/sqrt(1e10) = 3.92e-5 (cota grosseira do vies CRT: (1/2) ln lcm / sqrt x, pois ln lcm(1..10) = theta-pronto)

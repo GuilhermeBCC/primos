@@ -4,14 +4,14 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-293
-estado_operacional: montando_contexto
+estado_operacional: resultado_entregue
 papel: agente-cientifico
 lab: LAB-P007-LEI-PARABOLICA-R3
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: abandona se a separação por Perron com `T = D²` não fechar o custo em `x^ε` (erro de truncamento `≫ x^(11/24)` em `D ≈ √x`), ou se algum dos três lemas, lido no original, exigir hipótese que as somas de §4.2 e §4.3 violam.
 criado_em: 2026-11-23T21:28:51.853Z
-atualizado_em: 2026-11-23T22:11:57.502Z
+atualizado_em: 2026-11-23T22:30:10.884Z
 ---
 
 # T-293 — fechar os passos citados e esboçados da derivação de LWY 4.1 (separação por Perron e lemas)

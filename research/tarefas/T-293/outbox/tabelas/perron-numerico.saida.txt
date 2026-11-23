@@ -1,0 +1,21 @@
+ground truth pi(10^6)=78498 OK
+controle I(50)=1.0000 (esperado ~1), I(1/50)=0.0000 (esperado ~0)
+x=3001 M=4 N=5 A=27.5 B=54.5 T=D(27) direta=-1.9310 perron=-1.9499 erro=1.888e-2 cota=5.034e-1 razao=0.0375 x^(11/24)=39.24
+x=3001 M=4 N=5 A=27.5 B=54.5 T=D^2(729) direta=-1.9310 perron=-1.9239 erro=7.068e-3 cota=1.865e-2 razao=0.3791 x^(11/24)=39.24
+x=3001 M=3 N=6 A=27.5 B=54.5 T=D(27) direta=1.9540 perron=1.8131 erro=1.409e-1 cota=7.829e-1 razao=0.1800 x^(11/24)=39.24
+x=3001 M=3 N=6 A=27.5 B=54.5 T=D^2(729) direta=1.9540 perron=1.9586 erro=4.637e-3 cota=2.900e-2 razao=0.1599 x^(11/24)=39.24
+x=3001 M=2 N=9 A=27.5 B=54.5 T=D(27) direta=0.0849 perron=0.1788 erro=9.396e-2 cota=6.249e-1 razao=0.1504 x^(11/24)=39.24
+x=3001 M=2 N=9 A=27.5 B=54.5 T=D^2(729) direta=0.0849 perron=0.0870 erro=2.100e-3 cota=2.314e-2 razao=0.0907 x^(11/24)=39.24
+x=4999 M=5 N=5 A=35.5 B=70.5 T=D(35) direta=1.9141 perron=1.8046 erro=1.095e-1 cota=4.071e-1 razao=0.2690 x^(11/24)=49.58
+x=4999 M=5 N=5 A=35.5 B=70.5 T=D^2(1225) direta=1.9141 perron=1.9146 erro=4.901e-4 cota=1.163e-2 razao=0.0421 x^(11/24)=49.58
+x=4999 M=3 N=8 A=35.5 B=70.5 T=D(35) direta=0.7612 perron=0.9886 erro=2.274e-1 cota=7.900e-1 razao=0.2878 x^(11/24)=49.58
+x=4999 M=3 N=8 A=35.5 B=70.5 T=D^2(1225) direta=0.7612 perron=0.7557 erro=5.466e-3 cota=2.257e-2 razao=0.2422 x^(11/24)=49.58
+x=4999 M=2 N=12 A=35.5 B=70.5 T=D(35) direta=0.0301 perron=0.1220 erro=9.197e-2 cota=4.732e-1 razao=0.1943 x^(11/24)=49.58
+x=4999 M=2 N=12 A=35.5 B=70.5 T=D^2(1225) direta=0.0301 perron=0.0336 erro=3.512e-3 cota=1.352e-2 razao=0.2597 x^(11/24)=49.58
+x=12007 M=6 N=6 A=55.5 B=110.5 T=D(55) direta=-0.1788 perron=-0.4683 erro=2.895e-1 cota=1.162e+0 razao=0.2490 x^(11/24)=74.09
+x=12007 M=6 N=6 A=55.5 B=110.5 T=D^2(3025) direta=-0.1788 perron=-0.1853 erro=6.542e-3 cota=2.114e-2 razao=0.3095 x^(11/24)=74.09
+x=12007 M=4 N=9 A=55.5 B=110.5 T=D(55) direta=2.3453 perron=2.4478 erro=1.025e-1 cota=6.232e-1 razao=0.1645 x^(11/24)=74.09
+x=12007 M=4 N=9 A=55.5 B=110.5 T=D^2(3025) direta=2.3453 perron=2.3459 erro=6.066e-4 cota=1.133e-2 razao=0.0535 x^(11/24)=74.09
+x=12007 M=2 N=18 A=55.5 B=110.5 T=D(55) direta=0.6751 perron=0.6613 erro=1.381e-2 cota=5.736e-1 razao=0.0241 x^(11/24)=74.09
+x=12007 M=2 N=18 A=55.5 B=110.5 T=D^2(3025) direta=0.6751 perron=0.6696 erro=5.572e-3 cota=1.043e-2 razao=0.5343 x^(11/24)=74.09
+celulas=18 violacoes=0

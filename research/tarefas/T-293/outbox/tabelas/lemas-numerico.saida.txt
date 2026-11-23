@@ -1,0 +1,13 @@
+ground truth pi(10^6)=78498 OK
+Vaaler H=1: max |psi+sum|/majorante (onde majorante>1e-3) = 1.000000 (<=1 esperado); max(|psi+sum| - majorante) = 1.949e-17 (<=0 esperado, ruido de ponto flutuante ~1e-16)
+Vaaler H=2: max |psi+sum|/majorante (onde majorante>1e-3) = 1.000000 (<=1 esperado); max(|psi+sum| - majorante) = 0.000e+0 (<=0 esperado, ruido de ponto flutuante ~1e-16)
+Vaaler H=3: max |psi+sum|/majorante (onde majorante>1e-3) = 1.000000 (<=1 esperado); max(|psi+sum| - majorante) = 2.536e-17 (<=0 esperado, ruido de ponto flutuante ~1e-16)
+Vaaler H=5: max |psi+sum|/majorante (onde majorante>1e-3) = 1.000000 (<=1 esperado); max(|psi+sum| - majorante) = 5.613e-18 (<=0 esperado, ruido de ponto flutuante ~1e-16)
+Vaaler H=10: max |psi+sum|/majorante (onde majorante>1e-3) = 1.000000 (<=1 esperado); max(|psi+sum| - majorante) = 0.000e+0 (<=0 esperado, ruido de ponto flutuante ~1e-16)
+Vaaler H=40: max |psi+sum|/majorante (onde majorante>1e-3) = 1.000000 (<=1 esperado); max(|psi+sum| - majorante) = 0.000e+0 (<=0 esperado, ruido de ponto flutuante ~1e-16)
+Vaaler: pontos=1200000 violacoes=0
+majorante minimo observado = 0.000e+0 (>=0 esperado)
+segunda derivada tipo II (g/n em (N,2N]): n=20000 R_max=0.3460 em N=2048 g=1.584e+3
+segunda derivada tipo I (hx/(mn) em (A/m,B/m]): n=2500 R_max=0.1901 em x=101307707 D=9754 m=6 h=1
+hipotese (H) tipo I: max de lam^(-1/2)/(L lam^(1/2)) = 1/(L lam) = 2.8405 (cota teorica 4.01 C^2 com C=1, de B^3/(2 hx m D) com B=2.001D e D<=C sqrt(x); ver resultado.md sec.4)
+RESULTADO: criterio de sucesso atendido

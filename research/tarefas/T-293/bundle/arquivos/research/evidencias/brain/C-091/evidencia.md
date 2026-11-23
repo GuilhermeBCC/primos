@@ -1,0 +1,67 @@
+---
+id: EVD-A-BRAIN-C-091
+tipo_documento: evidencia.dossie
+estado_documental: em_revisao
+autoria: Guilherme Farias Lima
+criado_em: 2026-08-11
+atualizado_em: 2026-11-23
+alvo: "[[research/evidencias/brain/C-091/evidencia.md#^A-BRAIN-C-091]]"
+tipo_enunciado: identidade
+estado_epistemico: confirmado_no_escopo
+rigor: R3
+originalidade: nao_avaliada
+modo_sustentacao:
+  - argumento_teorico
+  - evidencia_computacional
+legado_id: C-091
+legado_status: CONFIRMED
+legado_claim_sha256: d71ea8cca40543f4abe6bd0cfd821d4cee8e846658671b8e8b13e4e7411a00fa
+legado_evidencia_sha256: c596e03ab12fcf1c3ccd04e0990107c24d7ab62f938346347caa67042248ba96
+legado_registry_sha256: c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26
+relacoes:
+  cita:
+    - '[[research/linhagens/src/SRC-BRAIN-REGISTRY-036C032F.md]]'
+---
+
+# Dossiê preparado — C-091
+
+> [!afirmacao] A-BRAIN-C-091 — identidade
+> Fatoração Bipartida do Coeficiente Binomial Central $\binom{2n}{n} = A_n B_n$; ruído exato $C = \tfrac12+\eta(\tfrac12) = (1-\sqrt2)\zeta(\tfrac12) = 1.1048986$
+> Evidência: [[research/evidencias/brain/C-091/evidencia.md]]
+^A-BRAIN-C-091
+
+## Estado legado
+
+- Status: CONFIRMED
+- Escopo: F-08
+- Data: 30/mai
+
+## Evidência registrada no legado
+
+`06_central_binomial_factorization.py`. Constante **exata (analítica)**. ⚠️ Numérica $\ln A_n/\sqrt{2n}\approx 1.14$ (n≤3M) converge **devagar** — extrapolação 1/ln bracketa 1.1049 (lab `p007_lei_parabolica_r3`); confirmação numérica só a ~4%. Reconciliado com P-007 (mesma quantidade)
+
+## Limitações
+
+Equivalente em fase `preparada`: não é autoritativo e não altera o claim legado. Classificação e equivalência exigem revisão do revisor-integrador.
+
+## Nota datada 2026-11-23 — fonte analítica da constante (T-288)
+
+`T-288`, origem `OP-981`, parecer `RC-T-288` (sem bloqueante). Não toca o enunciado de C-091, nem
+`estado_epistemico`, `rigor` ou `legado_*`: registra só de onde pode vir a constante e o que está e
+não está provado. O defeito de escrita do enunciado (abaixo) fica com `OP-982`.
+
+- A forma `C_inf(θ) = (k−1)/2 − ζ(1/2)(Σ_j √θ_j − 1)`, em `k = 2`, `θ = 1/2`, dá `1/2 − ζ(1/2)(√2 − 1) = 1/2 + η(1/2)`, que é a primeira igualdade do enunciado deste dossiê. A segunda igualdade do enunciado, lida literalmente (`= (1−√2)ζ(1/2)`), omite o `1/2`: `(1−√2)ζ(1/2) = 0,60490`, o `c_2` de `binom 1/2` na tabela A de `T-288` (`tabelas/ruido-kummer-componentes.saida.txt`), e não `1,1048986`; o valor `1,1048986 = 1/2 + 0,60490` está certo (`telescopagem.js`, linha k = 2: forma `1,10490`). Ver `OP-982`.
+- A parcela `i = 2` do ruído (`p² ≤ N`) está **provada** (Teorema A de `RES-T-288`); a parcela `i = 1` depende da hipótese H1 (`S_1(N)/√N → (k−1)/2`, para a qual basta equidistribuição de `N/p` módulo `m` sobre primos `p ≤ √N`, **aberta**). Logo a "fonte analítica" da constante `1,1048986` é **condicional a H1**. Lendo o dossiê, ele não traz derivação da constante; esta nota não a completa.
+- Numérico independente em `N` até `7,9e15`: `C(N) = 1,10585` (`N = 7943282347242822`) contra `1,10490` (limite) e `1,10625` (limite mais parcelas `i ≥ 3`, estas heurísticas); o erro contra a previsão corrigida é `−0,04 %` e contra o limite `+0,09 %` nessa escala (`node research/tarefas/T-288/outbox/codigo/ruido-kummer-componentes.js`, tabela A, linha `binom 1/2`). Isso melhora a confirmação numérica de `~4 %` registrada acima (nesse dossiê, de `n ≤ 3M`). O critério de `|C/pred − 1| ≤ 0,3 %` de `T-288` é descritivo, não pré-registrado (`RC-T-288`, achado 1).
+- Profundidade da literatura: precedência da constante **não** estabelecida (`RES-T-288` seção 5; `T-291`).
+
+Atualização `T-290` (2026-11-23), origem `OP-981`, parecer `RC-T-290` (sem bloqueante). Mesmas restrições: não toca o enunciado, `estado_epistemico`, `rigor` nem `legado_*`.
+
+- O item acima "a parcela `i = 1` depende de H1, aberta" muda de grau, não de mérito: `RES-T-290` cobre H1* por citação da Proposição 4.1, eq. (4.3), de Liu–Wu–Yang (arXiv 2105.10844 v1), com expoente final `6/13`. A fonte analítica da constante `1,1048986` de `θ = 1/2` passa a ser **condicional à Proposição 4.1 de LWY** (preprint v1, termo tipo I delegado a Ma–Wu eq. (5.16), não lido) **e** ao Teorema A de `RES-T-288`: vale incondicionalmente **se** essa proposição estiver certa. H1 segue hipótese até a verificação, que é a `T-292`.
+- Conferência numérica compatível, não independente do crivo do executor, até `x = 8e15` (`RES-T-290` §6); a anomalia de `4,11σ` foi explicada por medida em `RC-T-290`. O comando que o integrador rodou foi `node research/tarefas/T-290/outbox/codigo/expoentes-prop41.js` (saída igual à guardada em `tabelas/`).
+- Este dossiê continua sem promoção a claim; o rigor segue o que o dossiê declara.
+
+
+## Proveniência e reprodução
+
+Fonte: [[research/linhagens/src/SRC-BRAIN-REGISTRY-036C032F.md]]. SHA-256 do arquivo: `036c032f34243aaf900c9e2d30da772225954a4edfb933f7365128950bf39463`.

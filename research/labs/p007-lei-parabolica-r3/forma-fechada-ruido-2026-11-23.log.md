@@ -1,0 +1,19 @@
+---
+id: research.historico.labs-p007-lei-parabolica-r3-forma-fechada-ruido-2026-11-23
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/labs/p007-lei-parabolica-r3/forma-fechada-ruido-2026-11-23.md
+criado_em: 2026-11-23
+atualizado_em: 2026-11-23
+---
+
+# Histórico — forma-fechada-ruido-2026-11-23.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-11-23 | arquiteto | pedido do Guilherme em chat, 2026-11-23: prosseguir com o entendimento da prova da RH e suas relacoes com os labs | criacao | o candidato da OP-974 sobre somas de valuacao levou a uma forma fechada candidata para C_inf(theta), pergunta do lab; sem registro, a derivacao e os testes fora da amostra se perderiam | fdffa55460c4 |

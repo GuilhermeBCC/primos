@@ -4,7 +4,7 @@ tipo_documento: estudo.relatorio
 estado_documental: rascunho
 autoria: Guilherme Farias Lima
 criado_em: 2026-11-03
-atualizado_em: 2026-11-22
+atualizado_em: 2026-11-23
 tipo_enunciado: resultado_computacional
 estado_epistemico: em_teste
 rigor: R1
@@ -2816,12 +2816,35 @@ terminam, o pior caso medido passa a ser `Z:11:22:5`, e lá a opção quase não
 ganha nem perde de forma clara. A referência fica como está, e o alvo passa a ser esta família. Não medido: quanto os dois
 que não terminam custam de fato, e em que passo m o custo de `Z:11:22:5` se concentra.
 
+## 78. Onde vai o custo de `Z:11:22:5` (acréscimo de 2026-11-23)
+
+Ordem do dono em chat, 2026-11-22 ("Sim, medir"). Perfil por passo lido das saídas da §77 (`c77/Z_11_22_5-r200.txt` e
+`-junto.txt`). Comparação nova, da pasta `experimentos/`:
+
+```
+ESCADA=hibrido GULOSO=busca ORDENS=3 ORDENS_DESCE=1 ADAPTA=20 LARGURA=8 TENTA_R=200 ADAPTA_UMA=1 SO_ESC=1 LIMITE=3600000 node conta-consultas.js Z:11:22:5
+```
+
+**M207.** Guloso 22, teto 24, ω = 22. A descida faz dois passos, m = 24 e m = 23, e os dois terminam com 0 vivos. Sem
+`ADAPTA_UMA`, o passo m = 24 leva 1438860082 dos 1689487689 nós (0,852) e 2741970 dos 3137823 ms (0,874). A busca
+quase não conta: 417 consultas de 58855823613. Com a opção, o passo m = 24 é igual (mesmos 1438860082 nós). O conversor
+só dá consultas por corrida, então a parte por passo está em nós e ms, que não são régua (§74); fica como pista.
+
+**M208.** O passo m = 24 não decide nada aqui: o passo m = 23 sozinho mata todos os vértices, e isso já prova ω ≤ 22.
+Testar primeiro m = k + 1 (`ESCADA=hibrido`, "primeiro descascar" com m = 23) deu 7783819824 consultas, 0 na busca, ω = 22.
+É 0,128 do custo da descida com `ADAPTA_UMA` (60702859607) e 0,824 do pior caso da §75. Contas por `node -e`.
+
+**M209.** [juizo] Nesta família ω = guloso nos 30 que terminaram (M203), e a descida paga o topo à toa. A §45 escolheu
+descer por causa dos grafos em que ω passa do guloso; ali começar por k + 1 erra. Em corrida só de consultas não há como
+ter as duas ao mesmo tempo de graça. Falta medir `hibrido` nos 38 e nos 32 desta família, para ver o pior caso das duas
+ordens lado a lado.
+
 ## Próximo passo
 
 - Nos sorteados densos, o custo está no descascar de nível 2 (milhares de escadas). Medir se um teto mais barato
   por aresta (degrau só até r pequeno) basta ali, já que a busca comum gasta só 6486 a 49219 nós.
-- Novo pior caso (M204, M206): medir em que passo m e em que parte (descascar, busca) vai o custo de `Z:11:22:5`, e
-  rodar `Z:11:10:5` e `Z:12:16:5` sem limite de uma hora, para saber quanto custam (M203). Somar esta família aos 38.
+- Medir `ESCADA=hibrido` (k + 1 primeiro) nos 38 e nos 32 da §77, por consultas, e comparar o pior caso com a descida
+  (M208, M209). Incluir `Z:11:10:5` e `Z:12:16:5`, que não terminam em uma hora descendo (M203).
 - A busca acha "tem" na maioria dos vértices de folga 0 e 1 das rodadas 2 em diante (M173). Medir em quantos deles o
   K_{m-1} achado usa vértices que morrem depois, o que diria se vale testar de novo só no fim.
 - Nas rodadas 2 em diante, testar de novo só os vértices que perderam vizinho desde o último teste (M157). [hipotese]

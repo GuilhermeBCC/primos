@@ -4,14 +4,14 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-288
-estado_operacional: resultado_entregue
+estado_operacional: em_revisao
 papel: agente-cientifico
 lab: research/labs/p007-lei-parabolica-r3
 classe: pesquisa
 prioridade: 5
 criterio_de_morte: Morre se a medicao em escala maior se afastar sistematicamente da previsao corrigida (limite mais parcelas i>=3), se o passo 1 for falso, ou se a constante ja estiver publicada (vira citacao).
 criado_em: 2026-11-23T19:18:08.499Z
-atualizado_em: 2026-11-23T19:39:43.173Z
+atualizado_em: 2026-11-23T19:46:22.542Z
 ---
 
 # T-288 — Forma fechada do ruido de Kummer: C_inf = (k-1)/2 - zeta(1/2)(soma sqrt(theta_j) - 1) (OP-981)

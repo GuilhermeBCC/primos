@@ -12,7 +12,7 @@ atualizado_em: 2026-11-23
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 979.
+Total: 981.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -127,6 +127,8 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-979 | `registro` | aberta | — | T-287 | 2026-11-22 | [[research/oportunidades/OP-979-congelar-em-fontes-tnnn-o-script-19-a-rota-23-e-o-csv-de-c-0]] |
 | OP-980 | `defeito` | aberta | — | T-287 | 2026-11-22 | [[research/oportunidades/OP-980-p-012-descreve-para-c-094-erro-0-01-e-n-10-7-que-o-script-19]] |
 | OP-981 | `pesquisa` | aberta | — | research/labs/p007-lei-parabolica-r3/forma-fechada-ruido-2026-11-23.md | 2026-11-23 | [[research/oportunidades/OP-981-levar-pela-barra-a-forma-fechada-candidata-do-ruido-de-kumme]] |
+| OP-982 | `defeito` | aberta | — | T-288 | 2026-11-23 | [[research/oportunidades/OP-982-enunciado-de-c-091-escreve-1-sqrt2-zeta-1-2-1-1048986-o-prod]] |
+| OP-983 | `defeito` | aberta | — | T-288 | 2026-11-23 | [[research/oportunidades/OP-983-soma-telescopica-do-criterio-de-encerramento-de-generalizaca]] |
 
 ## Aceitas
 

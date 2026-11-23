@@ -5,6 +5,8 @@ estado_documental: rascunho
 autoria: Guilherme Farias Lima
 criado_em: 2026-11-23
 atualizado_em: 2026-11-23
+decidido_por: critico-t288
+decididas: 6
 ---
 
 # Propostas desta tarefa
@@ -71,6 +73,7 @@ Três blocos: (A) notas datadas prontas para o `revisor-integrador` aplicar, com
 ## B. Propostas de tarefa
 
 ### tarefa: H1 em média quadrática (quase todo N), passo 1 de OP-981
+- decidido_por: critico-t288
 - objetivo: provar `(1/X) Σ_{X≤n<2X} |S_1(mn)/√(mn) − (k−1)/2|² → 0` para pesos inteiros fixos, e medir a variância empírica contra `X`.
 - morte: abandona se, após duas tentativas de prova por pares `(p, q)` com `n` em janela `X < pq`, o termo cruzado `Σ_{p≠q} ln p ln q · Cov(G({n/p}), G({n/q}))` não for limitado por `o(X)`, e se a variância empírica em `X` de `1e8` a `1e14` não decrescer em escala log-log.
 - classe: pesquisa
@@ -79,6 +82,7 @@ Três blocos: (A) notas datadas prontas para o `revisor-integrador` aplicar, com
 - porque: a Proposição B de `RES-T-288` fecha só o primeiro momento; a variância é o passo mais barato entre B e H1.
 
 ### tarefa: H1 pontual por soma exponencial sobre primos em p ≤ √N
+- decidido_por: critico-t288
 - objetivo: decidir se `Σ_{p≤y} ln p · e(h x/p) = o(y)`, `x ≍ y²`, segue de Granville–Ramaré (Teorema 9') ou Ma–Wu (Proposição 3.1) lidos no corpo, ou de Vaughan com somas bilineares.
 - morte: abandona se os dois artigos, lidos no corpo, só cobrem `p > √N` e a estimativa bilinear por Weyl–van der Corput não tiver economia de potência no caso crítico `M ≈ N' ≈ √y`, depois de uma tentativa com expoentes de pares.
 - classe: pesquisa
@@ -87,6 +91,7 @@ Três blocos: (A) notas datadas prontas para o `revisor-integrador` aplicar, com
 - porque: é o que faltou em `RES-T-288` seção 4.3; os dois artigos não foram abertos no corpo.
 
 ### tarefa: precedência local e externa da forma `C_inf(θ)`
+- decidido_por: critico-t288
 - objetivo: rodar o Portão de Precedência (`portao-precedencia.js buscar`) sobre o repositório com termos `C_inf`, `ζ(1/2)`, `ruído de Kummer`, `v_p` e `√θ`, e ler no corpo Du–Lagarias–Yangjit (arXiv 2112.14422) e Ma–Wu.
 - morte: encerra com o zero registrado (consultas, raízes, controles) se nenhuma fonte tiver a constante; muda de rumo para citação se alguma tiver.
 - classe: pesquisa
@@ -96,15 +101,27 @@ Três blocos: (A) notas datadas prontas para o `revisor-integrador` aplicar, com
 ## C. Oportunidades
 
 ### oportunidade: enunciado de C-091 escreve (1−√2)ζ(1/2) = 1,1048986, mas esse produto vale 0,60490
+- decidido_por: critico-t288
 - tipo: defeito
 - classe: nao-classificada
 - porque: o texto do dossiê (leitura de `research/evidencias/brain/C-091/evidencia.md`, linha `> Evidência`/`C = ½+η(½) = (1−√2)ζ(½) = 1.1048986`) encadeia três igualdades; a segunda perde o `½`. O valor numérico `1,1048986` está certo (`½ + η(½)`); só a expressão intermediária está errada. Conferência: `c_2` de `binom 1/2` na tabela A é `0,60490`. Registro histórico não se reescreve; cabe nota datada.
 
 ### oportunidade: soma telescópica do lab generalizacao-ruido-central erra C_k em 4 % a 12 %
+- decidido_por: critico-t288
 - tipo: defeito
 - classe: conclusao-alem-da-amostra
 - porque: o critério de encerramento do lab afirma `C_k = Σ C(1/j)√(j/k)`; `telescopagem.js` dá `−4,43 %` (k = 3) a `−11,88 %` (k = 7) contra a medida. Sem correção, o lab "absorvida" repousa numa fórmula refutável por um comando de um segundo.
 
 ### oportunidade: tabelas de saída sem id sob outbox não entram no bundle de montagem
+- decidido_por: critico-t288
 - tipo: registro
 - porque: `T-288`, como `T-287`, teve de declarar `forma-fechada-ruido*.saida.txt` por sha256 em `Exclusões`, e o executor regenerou os números. Se isso é regra desejada, vale registro; se não, o `sidecar` poderia ser congelável.
+
+## Decisão de critico-t288 em 2026-11-23
+
+- **criada** `T-289` — H1 em média quadrática (quase todo N), passo 1 de OP-981
+- **criada** `T-290` — H1 pontual por soma exponencial sobre primos em p ≤ √N
+- **criada** `T-291` — precedência local e externa da forma `C_inf(θ)`
+- **encaminhada** 4 (enunciado de C-091 escreve (1−√2)ζ(1/2) = 1,1048986, mas esse produto vale 0,60490): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe nao-classificada'
+- **encaminhada** 5 (soma telescópica do lab generalizacao-ruido-central erra C_k em 4 % a 12 %): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe conclusao-alem-da-amostra'
+- **recusada** 6 (tabelas de saída sem id sob outbox não entram no bundle de montagem): nao selecionada pelo revisor

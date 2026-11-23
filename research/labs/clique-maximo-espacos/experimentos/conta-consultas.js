@@ -4,7 +4,7 @@
 // estado_documental: rascunho
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-11-22
-// atualizado_em: 2026-11-22
+// atualizado_em: 2026-11-23
 // Pedido do Guilherme (2026-11-22, claims-certas §74; critério dele de 2026-11-04: toda aresta conta, presente e
 // ausente). Roda corrida-final.js com um contador em toda leitura de aresta, A[u][v] ou E.has do descascar, dê 0 ou 1.
 // É uma unidade só para teto e busca, ao contrário dos nós (§69 a §73), cujo custo difere muito entre os dois.
@@ -25,6 +25,10 @@ s = `const CQ = new Float64Array(2); // [0] todas as consultas, [1] as da busca
 function temCliqueLim(...a) { const c = CQ[0], r = temCliqueLim0(...a); CQ[1] += CQ[0] - c; return r; }
 function temClique(...a) { const c = CQ[0], r = temClique0(...a); CQ[1] += CQ[0] - c; return r; }
 ` + s;
+// §80: consultas gastas até o teto (as mesmas nas duas ordens, e na corrida completa o teto roda uma vez só);
+// SO_TETO=1 para logo depois do teto (o ω impresso é só o guloso, não vale como resultado)
+troca("ms ate o teto`;", "ms ate o teto, consultas no teto ${CQ[0]}`;");
+troca('if (tg <= k) { w = k; info += ", nivel 0"; }', 'if (tg <= k || process.env.SO_TETO) { w = k; info += ", nivel 0"; }');
 troca("nos de busca limitada`; parentPort", "nos de busca limitada, consultas ${CQ[0]}, na busca ${CQ[1]}`; parentPort");
 
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), "conta-consultas-")), copia = path.join(dir, "corrida.js");

@@ -68,6 +68,15 @@ Nota datada, aplicada pelo `revisor-integrador` como entregue em `RES-T-290` (pa
 - **Anomalia de 4,11σ** (`h1star-adversarial.js`, `K = 10`, `X = 1e10`): explicada por medida do `revisor-critico` (`RC-T-290`): o máximo de 6000 valores consecutivos de `c` está dentro da janela de 60 e é o extremo de uma cauda (esperados `0,26` eventos a `4,09σ`) [relato: medida do `revisor-critico` em `RC-T-290`, script no scratchpad dele, não reexecutada pelo integrador]; o efeito de borda `p ≈ √x` foi medido e não a explica. Não ameaça a tese.
 - **Critério (a) deste lab.** Continua **não cumprido** para efeito de desfecho: depende da citação, e a barra de `AGENTS.md` §2.5 não promove nada por este lab. `T-289` (média quadrática) deixa de ser o único caminho para H1, mas segue com mérito como prova independente da citação (`OP-984`). Precedência da constante: `T-291`.
 
+### Atualização T-292 (2026-11-23): tarefa encerrada pelo critério de morte; H1 segue condicional
+
+Nota datada, aplicada pelo `revisor-integrador` (`integrador-t292`). **Não altera nenhum grau de certeza da Atualização T-290 acima.** `T-292` foi contratada para ler Ma–Wu (5.16) no corpo e refazer a prova; o corpo não pôde ser obtido (paywall), a cláusula 2 do critério de morte disparou como escrita, e a tarefa **falhou por critério de morte**, sem integrar o que a entrega trouxe além do contrato. O vão está em `OP-985`. Fica então desatualizada a frase da Atualização T-290 de que a verificação "fica com `T-292`": a verificação de Ma–Wu (5.16) **não foi feita**.
+
+- **O que existe, sem integração.** A `outbox` de `T-292` contém uma prova própria, escrita por `cientista-t292`, da cota `Σ_{p≤C√x} ln p · ψ(x/p) ≪ x^(11/24+ε)` sem a Prop. 4.1 de LWY nem Ma–Wu (5.16); o `revisor-critico` a refez linha a linha em expoentes e não achou erro (`RC-T-292`, sem bloqueante). É **resultado excedente, fora do contrato original**, de rigor R2, e **não entra** nesta nota como evidência.
+- **Condicionantes que o parecer deixou.** A prova depende do Lema 1 de Fouvry–Iwaniec, citado e não lido na fonte, e o caso `H' ≠ M` da contagem não foi testado; a separação por Perron (§4.6) é tratável, mas está só esboçada. O fechamento dos passos citados e esboçados é `T-293`. Até lá, H1\* segue **hipótese**, e a forma segue condicional como escrito acima.
+- **Discordância com LWY v1.** O termo impresso em (4.7) difere do que se obtém por substituição, e não afeta a faixa `D ≤ √x`; a forma correta de (3.2) com a normalização exata não foi lida (`RC-T-292`, achado 6).
+- **Numérico.** O apoio de `contagem-lema21` vale só para a constante; a convergência a `c` oscila em torno dele para `δ = 0,05` (`RC-T-292`, achado 5).
+
 ## Técnicas descartadas
 
 <!-- Append-only. Cada linha: técnica, por que falhou, e onde está a evidência.

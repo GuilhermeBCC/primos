@@ -2839,12 +2839,114 @@ descer por causa dos grafos em que ω passa do guloso; ali começar por k + 1 er
 ter as duas ao mesmo tempo de graça. Falta medir `hibrido` nos 38 e nos 32 desta família, para ver o pior caso das duas
 ordens lado a lado.
 
+## 79. `k + 1` primeiro (`hibrido`) contra a descida, nos 38 e nos 32 (acréscimo de 2026-11-23)
+
+Ordem do dono em chat, 2026-11-23 ("Sim, medir"). Da pasta `experimentos/`, um processo por item (`todos`, cada J:, cada P:,
+cada Z: da §77):
+
+```
+ESCADA=hibrido GULOSO=busca ORDENS=3 ORDENS_DESCE=1 ADAPTA=20 LARGURA=8 TENTA_R=200 ADAPTA_UMA=1 SO_ESC=1 LIMITE=3600000 node conta-consultas.js <item>
+```
+
+A coluna "desce" vem das saídas da §75 (os 38) e da §77 (os 32, versão com `ADAPTA_UMA`). Tabela e contas por
+`c79/t79.js` e `node -e` no scratchpad da sessão. "-" = não terminou em uma hora.
+
+| grafo | ω desce | ω hibrido | desce | hibrido | hibrido/desce |
+|---|---|---|---|---|---|
+| `Z:12:16:5` | - | - | não termina | não termina | ? |
+| `Z:11:10:5` | - | 22 | não termina | 129351622533 | ? |
+| `Z:12:7:5` | 24 | 24 | 7225039019 | 42484953162 | 5,880 |
+| juncao de 10 plantado(30,0.7,10) | 99 | 99 | 5390669914 | 27875860372 | 5,171 |
+| `Z:11:6:5` | 22 | 22 | 7164784504 | 25476033535 | 3,556 |
+| juncao de 6 plantado(40,0.7,11) | 69 | 69 | 9449561139 | 19263215157 | 2,039 |
+| `Z:9:23:5` | 18 | 18 | 5017254552 | 17786091305 | 3,545 |
+| juncao de 8 plantado(40,0.7,12) | 101 | 101 | 7426563157 | 17475253149 | 2,353 |
+| juncao de 4 plantado(60,0.6,11) | 44 | 44 | 1629685583 | 16186419174 | 9,932 |
+| `Z:12:6:5` | 24 | 24 | 14320192647 | 12152677668 | 0,849 |
+| `Z:12:9:5` | 24 | 24 | 13901598652 | 11823864829 | 0,851 |
+| juncao de 4 plantado(50,0.7,13) | 50 | 50 | 2173162048 | 8775852369 | 4,038 |
+| `Z:12:24:5` | 24 | 24 | 15989074112 | 8461548844 | 0,529 |
+| `Z:11:22:5` | 22 | 22 | 60702859607 | 7783819824 | 0,128 |
+| `Z:11:24:5` | 22 | 22 | 11158675048 | 6792548757 | 0,609 |
+| `Z:12:14:5` | 24 | 24 | 10124718463 | 6429963346 | 0,635 |
+| `Z:12:4:5` | 24 | 24 | 14684024496 | 6420698861 | 0,437 |
+| `Z:12:25:5` | 24 | 24 | 5267130016 | 6383042834 | 1,212 |
+| juncao de 4 plantado(40,0.7,11) | 45 | 45 | 1898848003 | 5784538910 | 3,046 |
+| G(120,0.8) | 21 | 21 | 8897938683 | 3966276757 | 0,446 |
+| `Z:12:5:5` | 24 | 24 | 2714080091 | 3551190200 | 1,308 |
+| `Z:11:28:5` | 22 | 22 | 14192978973 | 3514019976 | 0,248 |
+| `Z:12:12:5` | 24 | 24 | 4523032555 | 3271769825 | 0,723 |
+| `Z:9:4:5` | 18 | 18 | 1268665921 | 2841628838 | 2,240 |
+| `Z:11:18:5` | 22 | 22 | 4682129777 | 2663949626 | 0,569 |
+| `Z:12:13:5` | 24 | 24 | 4379401960 | 2320554952 | 0,530 |
+| `Z:9:9:5` | 18 | 18 | 2537847699 | 2154231462 | 0,849 |
+| G(100,0.85) | 24 | 24 | 1331707693 | 1808663003 | 1,358 |
+| `Z:12:27:5` | 24 | 24 | 2805690389 | 1580288550 | 0,563 |
+| `Z:11:13:5` | 22 | 22 | 1925572967 | 1491722345 | 0,775 |
+| `Z:11:25:5` | 22 | 22 | 12271985166 | 1416893578 | 0,115 |
+| `Z:11:19:5` | 22 | 22 | 1765465368 | 1309218766 | 0,742 |
+| `Z:9:18:5` | 18 | 18 | 1422266449 | 1204375665 | 0,847 |
+| juncao de 8 G(30,0.7) | 72 | 72 | 5696992948 | 1072072537 | 0,188 |
+| juncao de 6 G(30,0.7) | 54 | 54 | 2654221260 | 1004608688 | 0,378 |
+| juncao de 4 G(40,0.5) | 26 | 26 | 1000831058 | 1000830341 | 1,000 |
+| juncao de 8 plantado(30,0.7,11) | 87 | 87 | 500278974 | 988310993 | 1,976 |
+| `Z:9:1:5` | 18 | 18 | 3585562549 | 942068564 | 0,263 |
+| `Z:11:20:5` | 22 | 22 | 816050093 | 816050093 | 1,000 |
+| juncao de 8 plantado(30,0.7,10) | 79 | 79 | 798735046 | 798735046 | 1,000 |
+| juncao de 7 G(30,0.7) | 63 | 63 | 4294318693 | 798202374 | 0,186 |
+| G(100,0.75) | 17 | 17 | 373457192 | 569841573 | 1,526 |
+| `Z:12:1:5` | 24 | 24 | 964076995 | 552335636 | 0,573 |
+| juncao de 10 Grotzsch | 20 | 20 | 1522950019 | 513876141 | 0,337 |
+| juncao de 4 G(60,0.6) | 36 | 36 | 402974268 | 402974268 | 1,000 |
+| juncao de 6 G(40,0.7) | 60 | 60 | 374689326 | 374689326 | 1,000 |
+| juncao de 16 Grotzsch | 32 | 32 | 328766695 | 328766695 | 1,000 |
+| `Z:9:22:5` | 18 | 18 | 386041121 | 319198240 | 0,827 |
+| `Z:12:18:5` | 24 | 24 | 440907613 | 313640156 | 0,711 |
+| `Z:9:30:5` | 18 | 18 | 6137574409 | 308882713 | 0,050 |
+| juncao de 4 G(50,0.7) | 44 | 44 | 287824524 | 287824524 | 1,000 |
+| juncao de 6 G(40,0.5) | 41 | 41 | 253328745 | 253328745 | 1,000 |
+| plantado n=120 p=0.8 s=26 | 26 | 26 | 242860714 | 242860714 | 1,000 |
+| juncao de 4 G(40,0.7) | 40 | 40 | 111979094 | 111979094 | 1,000 |
+| `Z:9:10:5` | 18 | 18 | 152040347 | 95105772 | 0,626 |
+| juncao de 15 Grotzsch | 30 | 30 | 84419875 | 84419875 | 1,000 |
+| juncao de 13 Grotzsch | 26 | 26 | 83760649 | 83760649 | 1,000 |
+| juncao de 4 G(30,0.7) | 36 | 36 | 197756950 | 77403970 | 0,391 |
+| G(80,0.75) | 16 | 16 | 75391012 | 63122091 | 0,837 |
+| juncao de 14 Grotzsch | 28 | 28 | 49903333 | 49903333 | 1,000 |
+| juncao de 12 Grotzsch | 24 | 24 | 38747432 | 38747432 | 1,000 |
+| juncao de 8 G(15,0.6) | 40 | 40 | 36436046 | 36436046 | 1,000 |
+| juncao de 6 G(20,0.7) | 48 | 48 | 27837483 | 27837483 | 1,000 |
+| G(70,0.7) | 13 | 13 | 22921733 | 24821049 | 1,083 |
+| juncao de 4 H_3 | 12 | 12 | 21222235 | 21222235 | 1,000 |
+| juncao de 3 H_4 | 12 | 12 | 20847893 | 20847893 | 1,000 |
+| juncao pura de 10 Grotzsch | 20 | 20 | 19678464 | 19678464 | 1,000 |
+| juncao de 4 plantado(30,0.7,11) | 44 | 44 | 15719340 | 15719340 | 1,000 |
+| juncao de 8 Grotzsch | 16 | 16 | 15563172 | 15563172 | 1,000 |
+| juncao de 4 G(20,0.7) | 32 | 32 | 5191961 | 5191961 | 1,000 |
+
+**M210.** Mesmo ω nos 68 grafos em que as duas terminam. `Z:11:10:5`, que não termina descendo, termina com `hibrido`
+(ω = 22, 129351622533 consultas). `Z:12:16:5` não termina em nenhuma das duas.
+
+**M211.** Nos 68 pares: `hibrido` piora 16, melhora 31 e empata 21; mediana 1,000, mínimo 0,050 (`Z:9:30:5`), máximo
+9,932 (`P:4:60:0.6:11`). Os plantados, em que ω passa do guloso, são os que pioram mais (de 1,976 a 9,932), como a §45 dizia.
+
+**M212.** Pior caso nos 68 pares: descendo, 60702859607 (`Z:11:22:5`); com `hibrido`, 42484953162 (`Z:12:7:5`), 0,700
+do da descida. Pegando por grafo a menor das duas, o pior é 12152677668 (`Z:12:6:5`).
+
+**M213.** [hipotese] A corrida completa (as duas ordens em threads, para na primeira que acaba) gastaria perto de 2 × a
+menor das duas: 2 × 12152677668 = 0,400 do pior descendo, nos 68 pares. Não medido: o conversor conta uma thread só, e a
+corrida completa ainda não foi rodada por consultas.
+
+**M214.** [juizo] Nenhuma das duas ordens sozinha manda no pior caso: a descida perde nos Grötzsch, o `hibrido` perde nos
+plantados. Com os 70, o pior medido passa a ser `Z:11:10:5`, 129351622533 com `hibrido` (2,131 do pior descendo dos 68),
+e `Z:12:16:5` fica sem número. A referência continua a da §75 até a corrida das duas ser medida.
+
 ## Próximo passo
 
 - Nos sorteados densos, o custo está no descascar de nível 2 (milhares de escadas). Medir se um teto mais barato
   por aresta (degrau só até r pequeno) basta ali, já que a busca comum gasta só 6486 a 49219 nós.
-- Medir `ESCADA=hibrido` (k + 1 primeiro) nos 38 e nos 32 da §77, por consultas, e comparar o pior caso com a descida
-  (M208, M209). Incluir `Z:11:10:5` e `Z:12:16:5`, que não terminam em uma hora descendo (M203).
+- Contar consultas da corrida completa (`hibrido` + `DESCE_JUNTO=1`, as duas threads), para testar a M213 nos 70.
+- Rodar `Z:12:16:5` sem o limite de uma hora, com as duas ordens, para saber quanto custa (M210, M214).
 - A busca acha "tem" na maioria dos vértices de folga 0 e 1 das rodadas 2 em diante (M173). Medir em quantos deles o
   K_{m-1} achado usa vértices que morrem depois, o que diria se vale testar de novo só no fim.
 - Nas rodadas 2 em diante, testar de novo só os vértices que perderam vizinho desde o último teste (M157). [hipotese]

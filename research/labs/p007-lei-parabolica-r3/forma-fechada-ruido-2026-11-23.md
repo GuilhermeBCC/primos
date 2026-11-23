@@ -1,6 +1,6 @@
 ---
 id: research.labs.p007-lei-parabolica-r3.forma-fechada-ruido-2026-11-23
-tipo_documento: investigacao.nota_de_trabalho
+tipo_documento: sintese.nota_tecnica
 estado_documental: rascunho
 autoria: Guilherme Farias Lima
 criado_em: 2026-11-23

@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-11-23 | arquiteto | pedido do Guilherme em chat, 2026-11-23: prosseguir com o entendimento da prova da RH e suas relacoes com os labs | criacao | o candidato da OP-974 sobre somas de valuacao levou a uma forma fechada candidata para C_inf(theta), pergunta do lab; sem registro, a derivacao e os testes fora da amostra se perderiam | fdffa55460c4 |
+| 2 | 2026-11-23 | arquiteto | preflight | correcao | tipo_documento inexistente na taxonomia; trocado pelo usado nas notas tecnicas de lab | 2624892326a1 |

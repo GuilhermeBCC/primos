@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-11-23
 atualizado_em: 2026-11-23
+decidido_por: critico-t292
+decididas: 1
 ---
 
 # Propostas desta tarefa
@@ -62,6 +64,7 @@ Todas dizem a mesma coisa: a condição "se a Proposição 4.1 de LWY estiver ce
 ## B. Propostas de tarefa
 
 ### tarefa: fechar os passos citados e esboçados da derivação de LWY 4.1 (separação por Perron e lemas)
+- decidido_por: critico-t292
 - objetivo: escrever por inteiro a separação de `D < mn ≤ 2D` por Perron truncado com `T = D²` e extremos meio-inteiros para o tipo II de `RES-T-292` §4.3, e reler no original o lema de Vaaler (Graham–Kolesnik, Teorema A.6), a contagem de Fouvry–Iwaniec e o teste da segunda derivada de van der Corput, conferindo as constantes `α` e `C` do §4.2 (ii) e §4.3 (d).
 - morte: abandona se a separação por Perron com `T = D²` não fechar o custo em `x^ε` (erro de truncamento `≫ x^(11/24)` em `D ≈ √x`), ou se algum dos três lemas, lido no original, exigir hipótese que as somas de §4.2 e §4.3 violam.
 - classe: pesquisa
@@ -79,3 +82,7 @@ Todas dizem a mesma coisa: a condição "se a Proposição 4.1 de LWY estiver ce
 - tipo: defeito
 - classe: residuo-de-conserto
 - porque: lendo a cópia congelada (`sed -n 126,148p`), os itens `3.` e `4.` da nota de `T-288` ficaram **depois** da nota de `T-290` (linhas 145–148), de modo que quem lê a nota de `T-290` encontra dois itens que não são dela e a lista de `T-288` parece sem os dois últimos. Custo de conserto: mover as linhas 142–144 para depois da 148, com entrada em `.log.md`; perda ao não fazer: leitura errada da proveniência da nota.
+
+## Decisão de critico-t292 em 2026-11-23
+
+- **criada** `T-293` — fechar os passos citados e esboçados da derivação de LWY 4.1 (separação por Perron e lemas)

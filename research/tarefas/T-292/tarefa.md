@@ -4,14 +4,14 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-292
-estado_operacional: resultado_entregue
+estado_operacional: em_conformidade
 papel: agente-cientifico
 lab: LAB-P007-LEI-PARABOLICA-R3
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: abandona se, depois de uma tentativa de reprodução do termo tipo I a partir do par `(1/2,1/2)` e da identidade de Vaughan, o expoente `(x³D²)^(1/9)` não se confirmar, ou se o texto de Ma–Wu não puder ser obtido (então é vão de literatura, registrar).
 criado_em: 2026-11-23T20:36:20.869Z
-atualizado_em: 2026-11-23T21:19:32.432Z
+atualizado_em: 2026-11-23T21:29:21.784Z
 ---
 
 # T-292 — verificação independente da Proposição 4.1 de Liu–Wu–Yang e do termo tipo I de Ma–Wu (5.16)

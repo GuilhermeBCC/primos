@@ -5,6 +5,8 @@ estado_documental: rascunho
 autoria: Guilherme Farias Lima
 criado_em: 2026-11-23
 atualizado_em: 2026-11-23
+decidido_por: critico-t290
+decididas: 4
 ---
 
 # Propostas desta tarefa
@@ -46,6 +48,7 @@ Nenhum arquivo de lab, dossiê ou `fontes-legadas/` foi tocado. Blocos: (A) nota
 ## B. Propostas de tarefa
 
 ### tarefa: verificação independente da Proposição 4.1 de Liu–Wu–Yang e do termo tipo I de Ma–Wu (5.16)
+- decidido_por: critico-t290
 - objetivo: ler no corpo Ma–Wu (Period. Math. Hung. 83, 2021, eq. (5.16)) e refazer a prova de `Σ_{d∼D} Λ(d) ψ(x/d) ≪ (x²D⁷)^(1/12) x^ε` em `x^(6/13) ≤ D ≤ x^(1/2)`, incluindo termos tipo I e II, sem tomar a Proposição 3.1 de LWY como caixa-preta; conferir se existe versão publicada ou corrigida de LWY.
 - morte: abandona se, depois de uma tentativa de reprodução do termo tipo I a partir do par `(1/2,1/2)` e da identidade de Vaughan, o expoente `(x³D²)^(1/9)` não se confirmar, ou se o texto de Ma–Wu não puder ser obtido (então é vão de literatura, registrar).
 - classe: pesquisa
@@ -54,6 +57,7 @@ Nenhum arquivo de lab, dossiê ou `fontes-legadas/` foi tocado. Blocos: (A) nota
 - porque: `RES-T-290` fecha H1* por citação de preprint v1 com um termo não lido; a barra pede que a prova mais frágil seja refeita por quem não a citou.
 
 ### tarefa: melhorar o expoente `6/13` do corte trivial em `H1*` (opcional)
+- decidido_por: critico-t290
 - objetivo: com os pares livres `(κ,λ)`, `(κ',λ')` de (4.2), estender a cota não trivial a `D < x^(6/13)` e obter um expoente final menor que `6/13`; verificar numericamente contra `rms R(x)`.
 - morte: abandona se o ótimo dos pares clássicos em `D ∈ [x^(1/3), x^(6/13)]` não ficar abaixo de `x^(6/13)`.
 - classe: pesquisa
@@ -72,3 +76,8 @@ Nenhum arquivo de lab, dossiê ou `fontes-legadas/` foi tocado. Blocos: (A) nota
 - decidido_por: (a decidir pelo revisor)
 - tipo: pesquisa
 - porque: `RES-T-290` §6.3: `max|R(cL)|` com 60 valores consecutivos de `c` ficou a `4,11σ` do modelo iid; o diagnóstico com 1500 valores espalhados não mostra viés. Origem do pico (correlação entre `c` consecutivos) não identificada.
+
+## Decisão de critico-t290 em 2026-11-23
+
+- **criada** `T-292` — verificação independente da Proposição 4.1 de Liu–Wu–Yang e do termo tipo I de Ma–Wu (5.16)
+- **recusada** 2 (melhorar o expoente `6/13` do corte trivial em `H1*` (opcional)): nao selecionada pelo revisor

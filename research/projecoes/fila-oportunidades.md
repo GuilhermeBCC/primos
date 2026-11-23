@@ -12,7 +12,7 @@ atualizado_em: 2026-11-23
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 981.
+Total: 982.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -129,6 +129,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-981 | `pesquisa` | aberta | — | research/labs/p007-lei-parabolica-r3/forma-fechada-ruido-2026-11-23.md | 2026-11-23 | [[research/oportunidades/OP-981-levar-pela-barra-a-forma-fechada-candidata-do-ruido-de-kumme]] |
 | OP-982 | `defeito` | aberta | — | T-288 | 2026-11-23 | [[research/oportunidades/OP-982-enunciado-de-c-091-escreve-1-sqrt2-zeta-1-2-1-1048986-o-prod]] |
 | OP-983 | `defeito` | aberta | — | T-288 | 2026-11-23 | [[research/oportunidades/OP-983-soma-telescopica-do-criterio-de-encerramento-de-generalizaca]] |
+| OP-984 | `registro` | aberta | — | T-290 | 2026-11-23 | [[research/oportunidades/OP-984-t-289-media-quadratica-de-h1-deixa-de-ser-o-unico-caminho-pa]] |
 
 ## Aceitas
 

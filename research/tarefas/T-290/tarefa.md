@@ -4,14 +4,14 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-290
-estado_operacional: resultado_entregue
+estado_operacional: em_conformidade
 papel: agente-cientifico
 lab: LAB-P007-LEI-PARABOLICA-R3
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: abandona se os dois artigos, lidos no corpo, só cobrem `p > √N` e a estimativa bilinear por Weyl–van der Corput não tiver economia de potência no caso crítico `M ≈ N' ≈ √y`, depois de uma tentativa com expoentes de pares.
 criado_em: 2026-11-23T19:46:14.569Z
-atualizado_em: 2026-11-23T20:28:32.262Z
+atualizado_em: 2026-11-23T20:39:33.942Z
 ---
 
 # T-290 — H1 pontual por soma exponencial sobre primos em p ≤ √N

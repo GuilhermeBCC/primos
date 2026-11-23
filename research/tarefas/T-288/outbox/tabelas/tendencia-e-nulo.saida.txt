@@ -1,0 +1,22 @@
+linhas lidas da tabela B: 126
+escala | n | rms r1 | rms r2 | rms r3
+1e8.0 | 18 | 3.05e-2 | 1.30e-2 | 1.13e-2
+1e10.0 | 18 | 1.30e-2 | 3.83e-3 | 2.18e-3
+1e12.0 | 18 | 2.92e-3 | 1.53e-3 | 3.85e-4
+1e13.0 | 18 | 1.30e-3 | 1.12e-3 | 1.64e-4
+1e14.0 | 18 | 1.18e-3 | 6.85e-4 | 6.41e-5
+1e15.0 | 18 | 4.23e-4 | 2.84e-4 | 1.69e-5
+1e16.0 | 18 | 6.37e-4 | 1.42e-4 | 1.23e-5
+expoente a em rms ~ N^a (OLS em 7 escalas): r1 a=-0.238  r2 a=-0.233  r3 a=-0.384  (referencia: N^(-1/4) = -0.250; r3 heuristico, esperado mais ingreme)
+
+NULO do passo 1 (N~1e14): TV(primos, g exato) vs TV(u iid uniforme, mesmos primos/pesos), 30 sementes
+w=1:1 L=4 nprimos=481507: TV(primos)=7.79e-4  nulo iid: media=5.95e-4 dp=4.52e-4 min=1.05e-5 max=1.78e-3  z=0.41
+w=1:1 L=16 nprimos=613593: TV(primos)=6.81e-4  nulo iid: media=4.77e-4 dp=3.43e-4 min=3.02e-5 max=1.28e-3  z=0.60
+w=2:3 L=4 nprimos=481507: TV(primos)=5.45e-4  nulo iid: media=6.32e-4 dp=4.83e-4 min=1.41e-5 max=1.77e-3  z=-0.18
+w=2:3 L=16 nprimos=613593: TV(primos)=4.37e-4  nulo iid: media=5.21e-4 dp=3.79e-4 min=9.63e-6 max=1.55e-3  z=-0.22
+w=1:1:1 L=4 nprimos=481507: TV(primos)=4.45e-4  nulo iid: media=7.31e-4 dp=4.24e-4 min=1.57e-4 max=1.73e-3  z=-0.67
+w=1:1:1 L=16 nprimos=613593: TV(primos)=3.46e-4  nulo iid: media=7.23e-4 dp=4.23e-4 min=1.07e-4 max=1.55e-3  z=-0.89
+w=1:2:4 L=4 nprimos=481507: TV(primos)=6.80e-4  nulo iid: media=6.36e-4 dp=3.88e-4 min=6.73e-5 max=1.62e-3  z=0.11
+w=1:2:4 L=16 nprimos=613593: TV(primos)=7.12e-4  nulo iid: media=6.28e-4 dp=3.85e-4 min=1.85e-4 max=1.97e-3  z=0.22
+w=1:2:3:4 L=4 nprimos=481507: TV(primos)=1.32e-3  nulo iid: media=7.33e-4 dp=3.30e-4 min=1.39e-4 max=1.50e-3  z=1.79
+w=1:2:3:4 L=16 nprimos=613593: TV(primos)=1.32e-3  nulo iid: media=7.11e-4 dp=3.40e-4 min=2.09e-4 max=1.78e-3  z=1.80

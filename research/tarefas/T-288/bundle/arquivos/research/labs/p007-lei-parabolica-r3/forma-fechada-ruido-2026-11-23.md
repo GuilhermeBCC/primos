@@ -1,0 +1,126 @@
+---
+id: research.labs.p007-lei-parabolica-r3.forma-fechada-ruido-2026-11-23
+tipo_documento: sintese.nota_tecnica
+estado_documental: rascunho
+autoria: Guilherme Farias Lima
+criado_em: 2026-11-23
+atualizado_em: 2026-11-23
+---
+
+# Forma fechada candidata para C_inf(θ) e para o ruído de multinomiais
+
+Exploratório, em chat, sem parecer. Pergunta do lab: forma fechada de `C_inf(θ)` que reproduza a
+âncora `C-091` e passe fora da amostra com r > 1. A pergunta e a linha são de Guilherme Farias Lima; derivação e conferência feitas pelo agente a pedido dele.
+
+## Resposta curta
+
+[hipótese, com esboço de prova e conferência numérica] Para um multinomial com k partes de
+proporções θ_1..θ_k (soma 1), N = soma das partes:
+
+```text
+C_inf(θ_1..θ_k) = (k−1)/2 − ζ(1/2) · (√θ_1 + … + √θ_k − 1)
+```
+
+- Binomial binom(mn, rn): C_inf(θ) = 1/2 − ζ(1/2)(√θ + √(1−θ) − 1).
+- θ = 1/2 dá 1/2 − ζ(1/2)(√2 − 1) = 1/2 + η(1/2), a âncora de `C-091`.
+- k-central (`generalizacao-ruido-central`): C_k = (k−1)/2 − ζ(1/2)(√k − 1).
+
+## Como sai (esboço)
+
+v_p(N!/∏x_j!) = Σ_{i≥1} g(N/p^i), com g(u) = ⌊u⌋ − Σ_j ⌊θ_j u⌋, função periódica de período m
+(θ_j = r_j/m) com valores inteiros entre 0 e k−1. Somando log p sobre p ≤ √N:
+
+1. **i = 1** (u = N/p ≥ √N): a média de g em um período é Σ_j E{θ_j u} − E{u} = (k−1)/2. Se
+   N/p se distribui uniformemente módulo m quando p corre os primos até √N com peso log p, a
+   parcela é ((k−1)/2)·√N + o(√N).
+2. **i = 2** (u = N/p² ≥ 1): pelo teorema dos números primos, a soma vira ∫ g(N/t²) dt, que com
+   t = √(N/u) é (√N/2)·∫_1^∞ g(u) u^(−3/2) du + o(√N). A conta usa
+   ζ(s) = s/(s−1) − s ∫_1^∞ {u} u^(−s−1) du em s = 1/2, e dá
+   ∫_1^∞ g(u) u^(−3/2) du = −2 ζ(1/2) (Σ_j √θ_j − 1).
+3. **i ≥ 3**: p ≤ N^(1/3) contribui O(N^(1/3)) = o(√N).
+
+ζ(1/2) aparece porque a parcela i = 2 é a transformada de Mellin das partes fracionárias em
+s = 1/2. Para θ = 1/2, a mesma soma é a série alternada que dá η(1/2).
+
+**O que não está provado.**
+- O passo 1 pede equidistribuição de N/p módulo m sobre primos p ∈ [√N/L, √N], com L fixo e
+  depois L → ∞. Abaixo de √N/L a parcela é majorada por (k−1)θ(√N/L). Na faixa restante a fase
+  hN/p tem derivada da ordem de 1 e os primos caem em intervalos de comprimento menor que 1: o
+  teorema dos números primos não basta e falta cota de soma exponencial sobre primos. Não li
+  resultado que cubra isso [vão de literatura].
+- No passo 2, p ≥ √N/L tem O(L²) saltos, cada um tratado pelo teorema dos números primos; o resto
+  pesa no máximo (k−1)θ(√N/L) e a cauda da integral é O(1/L). Falta só escrever com constantes.
+
+## Conferência numérica
+
+`node research/labs/p007-lei-parabolica-r3/experimentos/forma-fechada-ruido.js`, saída em
+`experimentos/forma-fechada-ruido.saida.txt`. Contagem exata de v_p por Legendre; a soma de
+log p é ponto flutuante. ζ(1/2) é constante tabelada no script; o script de correção abaixo a
+recalcula (controle `zeta(1/2)=-1.4603545088`). Erro relativo de C(N) contra a forma:
+
+| caso | previsto | N=1e8 | N=1e12 | N=1e14 |
+|---|---|---|---|---|
+| binom θ=1/2 (âncora `C-091`) | 1.1049 | 2.96% | 0.43% | 0.15% |
+| binom θ=2/5 (fora da amostra) | 1.0944 | 0.39% | 0.69% | 0.23% |
+| binom θ=3/7 (fora da amostra) | 1.0996 | 1.55% | 0.79% | 0.17% |
+| binom θ=1/10 | 0.8869 | 2.41% | 0.97% | 0.16% |
+| central k=3 | 2.0691 | 3.21% | 0.42% | 0.19% |
+| central k=6 | 4.6168 | 1.53% | 0.43% | 0.16% |
+| multinomial 1:2:4 | 1.9761 | 1.74% | 0.62% | 0.13% |
+
+Os dez casos da saída ficam acima do previsto, com erro que cai com N mas não monotonamente
+(θ = 2/5 sobe de 1e8 para 1e10).
+
+**Por que converge devagar.** As parcelas i ≥ 3 somam, pelo mesmo cálculo de Mellin em s = 1/i,
+−ζ(1/i)·N^(1/i)·(Σ_j θ_j^(1/i) − 1) cada [heurística; o erro do teorema dos números primos é
+ignorado]. Divididas por √N, decaem como N^(−1/6), N^(−1/4), … e são positivas. Achado do revisor
+adversarial; o script `experimentos/forma-fechada-ruido-correcao.js` soma essas parcelas:
+
+| caso | erro contra o limite, N=1e14 | erro contra o limite + parcelas i ≥ 3 |
+|---|---|---|
+| binom θ=1/2 | 0.15% | -0.11% |
+| binom θ=2/5 | 0.23% | -0.03% |
+| binom θ=3/7 | 0.17% | -0.09% |
+| central k=3 | 0.19% | -0.07% |
+| multinomial 1:2:4 | 0.13% | -0.12% |
+
+Com a correção o resíduo troca de sinal entre casos e entre N, sem deriva visível. O "~1,14" do
+lab em N pequeno é esse termo N^(−1/6), não outro limite.
+
+## O que muda
+
+- Critério (a) do lab: a forma existe e os dois testes fora da amostra exigidos (θ = 2/5 via
+  binom(5n,2n) e θ = 3/7) ficam a menos de 0,5% em N = 1e14. O lab **não** fecha por isso: falta a
+  barra, falta o passo 1 e falta precedência.
+- A parábola 0,76 + 1,65·θ(1−θ) (já descartada) dá 0,76 em θ → 0; a forma dá 1/2.
+- `generalizacao-ruido-central` encerrou esperando `C(θ)`; com a forma, C_k sai direto. Os valores
+  empíricos de N = 10.000 registrados lá (C_3 ~ 2,19 etc.) ficam acima do previsto, como aqui.
+- `R-04` (lei linear (k−1)C retratada) continua retratada: a forma tem um termo linear (k−1)/2 e
+  um termo em √k, e não é (k−1)·C(1/2).
+
+## Relação com a prova anunciada da RH
+
+O estudo de [[research/avaliacoes/estudo-prova-rh-2026-11-22/nota-de-leitura.md]] reduziu o
+"ganho" a `ASK0 = w Σ_{n≤x} Λ(n)(x/n − 1)`: soma de log p contra uma função de x/p^i, avaliada pelo
+teorema dos números primos. A soma deste lab tem a mesma forma, com g degrau no lugar da rampa. Foi
+ler o ASK0 que sugeriu tratar a soma como integral de Mellin. **Nada da prova é usado**: só o
+teorema dos números primos. O erro visível já tem termo dominante explícito (i ≥ 3, N^(−1/6)); o
+papel da RH no resto do erro não foi estudado [hipótese].
+
+## Precedência
+
+Quatro buscas web em 2026-11-23 (duas do arquiteto, duas do revisor), lidos só os trechos
+devolvidos pelo buscador e um abstract; nenhum corpo de artigo. Nenhum resultado listou a constante. A mais próxima, Du e
+Lagarias, "Partial factorizations of products of binomial coefficients" (arXiv 2006.15439), trata o
+produto da linha inteira com corte proporcional a n [LIDO — só abstract]. Isso **não** sustenta
+ausência. O caso θ = 1/2 já estava no projeto (`C-091`), e a fonte analítica dele não foi achada.
+
+## Buracos
+
+- Passo 1 sem prova (equidistribuição de N/p módulo m sobre primos).
+- Passo 2 em esboço.
+- Precedência rasa.
+- Sem parecer formal. Revisão adversarial por subagente (Sonnet) em 2026-11-23: PASSA COM
+  CORREÇÕES, sem contraexemplo; contador independente (dígitos de Kummer) bateu com a saída e com
+  casos novos (θ = 3/10, 1:1:2, 1:2:3:4) a menos de 0,3% em N = 1e14 [relato: revisor]. Correções
+  aplicadas: descrição do passo 1, passo 2 quase fechado, causa da convergência lenta, precedência.

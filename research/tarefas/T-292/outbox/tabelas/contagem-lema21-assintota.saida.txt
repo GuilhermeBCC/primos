@@ -1,0 +1,12 @@
+quadratura: integral f = 1.000000 (esperado 1)  integral f^2 = 1.000000  c = 2*integral f^2 = 2.000000
+L	delta	contagem/((MN)^2 delta)	diferenca relativa a c
+16	0.3	1.8370	-8.15 % (relativa a c; razao pura, sem unidade)
+32	0.3	1.8157	-9.21 % (relativa a c; razao pura, sem unidade)
+64	0.3	1.8067	-9.66 % (relativa a c; razao pura, sem unidade)
+128	0.3	1.8025	-9.88 % (relativa a c; razao pura, sem unidade)
+16	0.05	2.0801	4.00 % (relativa a c; razao pura, sem unidade)
+32	0.05	2.0179	0.90 % (relativa a c; razao pura, sem unidade)
+64	0.05	2.0045	0.22 % (relativa a c; razao pura, sem unidade)
+128	0.05	1.9984	-0.08 % (relativa a c; razao pura, sem unidade)
+
+RESULTADO: a razao converge ao termo principal c(MN)^2 delta; sem excesso > 10%; ultimos desvios relativos a c: {"0.3":0.09875081231196992,"0.05":0.000820517539981136}

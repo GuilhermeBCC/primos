@@ -1,0 +1,8 @@
+ground truth: pi(10^4) = 1229 (esperado 1229) OK
+U=V=3: n testados=39997  erro max com s=+1: 1.599e-14   com s=-1: 2.119e+1   (b <= n/V sempre: razao max 0.750; e <= n/U: razao max 0.600)
+U=V=5: n testados=39995  erro max com s=+1: 1.066e-14   com s=-1: 2.878e+1   (b <= n/V sempre: razao max 0.714; e <= n/U: razao max 0.833)
+U=V=10: n testados=39990  erro max com s=+1: 1.332e-14   com s=-1: 2.375e+1   (b <= n/V sempre: razao max 0.909; e <= n/U: razao max 0.909)
+U=V=20: n testados=39980  erro max com s=+1: 1.421e-14   com s=-1: 2.119e+1   (b <= n/V sempre: razao max 0.870; e <= n/U: razao max 0.952)
+U=V=30: n testados=39970  erro max com s=+1: 1.332e-14   com s=-1: 2.119e+1   (b <= n/V sempre: razao max 0.968; e <= n/U: razao max 0.968)
+
+RESULTADO: sinal s = +1 (identidade confere em todos os U); o outro sinal falha

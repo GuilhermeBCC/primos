@@ -1,0 +1,44 @@
+ground truth: pi(10^6)=78498 (78498) pi(10^7)=664579 (664579)  OK
+ground truth: psi_Chebyshev(10^6)/10^6 = 0.99959 (esperado ~0,9996)
+ground truth exercita: crivo e contagem; NAO exercita psi(x/d) (usa x % d exato em double para x < 2^53) nem a soma bilinear; por isso a comparacao e com a cota teorica, nao com tabela.
+
+## (A) razao |sum_{D<d<=2D} Lambda psi| / (x^2 D^7)^(1/12)  e (B) razao |sum_{d<=sqrt x}| / x^(11/24)   [seed 20260903, n=40 por celula]
+X	bloco	n	media	rms	max	
+10000000000	6/13	40	7.114e-3	8.461e-3	1.861e-2
+10000000000	0,48	40	5.910e-3	7.092e-3	1.699e-2
+10000000000	topo	40	6.351e-3	7.546e-3	1.578e-2
+10000000000	total(B)	40	7.127e-3	8.893e-3	1.901e-2
+1000000000000	6/13	40	2.346e-3	2.994e-3	7.898e-3
+1000000000000	0,48	40	2.846e-3	3.504e-3	9.501e-3
+1000000000000	topo	40	2.661e-3	3.161e-3	6.994e-3
+1000000000000	total(B)	40	2.294e-3	3.007e-3	8.095e-3
+100000000000000	6/13	40	1.164e-3	1.469e-3	3.651e-3
+100000000000000	0,48	40	1.161e-3	1.485e-3	3.506e-3
+100000000000000	topo	40	1.055e-3	1.312e-3	2.781e-3
+100000000000000	total(B)	40	1.064e-3	1.279e-3	2.409e-3
+expoente OLS (3 escalas) de rms(razao 6/13) em x: -0.190   max global 1.861e-2
+expoente OLS (3 escalas) de rms(razao 0,48) em x: -0.170   max global 1.699e-2
+expoente OLS (3 escalas) de rms(razao topo) em x: -0.190   max global 1.578e-2
+expoente OLS (3 escalas) de rms(razao total(B)) em x: -0.211   max global 1.901e-2
+
+## (C) tipo I: |sum_{m<=D^(1/3)} mu(m) sum_{D<mn<=2D} psi(x/(mn))| / (x^3 D^2)^(1/9), D=x^0,48   [n=20 por celula]
+X	n	media	rms	max
+100000000	20	4.176e-3	4.890e-3	1.069e-2
+10000000000	20	1.617e-3	2.047e-3	4.546e-3
+1000000000000	20	7.672e-4	9.562e-4	2.147e-3
+expoente OLS (3 escalas) de rms(razao tipo I) em x: -0.177   max global 1.069e-2
+(nota: psi(x/(mn)) usa x % (mn) exato, e (mn) <= 2D)
+
+## (D) tipo II com M=N: |sum_{m,n in (M,2M]} a_m b_n psi(x/(mn))| / (x^2 D^7)^(1/12), D=M^2   [n=20 por celula]
+X	coef	n	media	rms	max
+100000000	uns	20	8.025e-3	1.026e-2	2.201e-2
+100000000	sinais	20	4.133e-3	5.242e-3	9.532e-3
+10000000000	uns	20	3.739e-3	4.658e-3	9.602e-3
+10000000000	sinais	20	1.739e-3	2.357e-3	5.843e-3
+1000000000000	uns	20	1.567e-3	1.946e-3	4.076e-3
+1000000000000	sinais	20	7.865e-4	1.020e-3	2.484e-3
+expoente OLS (3 escalas) de rms(razao tipo II uns) em x: -0.180   max global 2.201e-2
+expoente OLS (3 escalas) de rms(razao tipo II sinais) em x: -0.178   max global 9.532e-3
+
+maior razao em todas as celulas: 2.201e-2   (criterio de morte: >= 1)  nenhuma celula dispara
+tempo de parede: 2.4 s (parede de uma sessao; CPU/parede nao registrado)

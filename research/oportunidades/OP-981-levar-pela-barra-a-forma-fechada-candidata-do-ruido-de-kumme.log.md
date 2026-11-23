@@ -1,0 +1,19 @@
+---
+id: research.historico.oportunidades-op-981-levar-pela-barra-a-forma-fechada-candidata-do-ruido-de-kumme
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-981-levar-pela-barra-a-forma-fechada-candidata-do-ruido-de-kumme.md
+criado_em: 2026-11-23
+atualizado_em: 2026-11-23
+---
+
+# Histórico — OP-981-levar-pela-barra-a-forma-fechada-candidata-do-ruido-de-kumme.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-11-23 | sistema | research/labs/p007-lei-parabolica-r3/forma-fechada-ruido-2026-11-23.md | criacao | achado em research/labs/p007-lei-parabolica-r3/forma-fechada-ruido-2026-11-23.md: Levar pela barra a forma fechada candidata do ruido de Kummer: C_inf = (k-1)/2 - zeta(1/2)(soma sqrt(theta_j) - 1) | c71fe3d17536 |

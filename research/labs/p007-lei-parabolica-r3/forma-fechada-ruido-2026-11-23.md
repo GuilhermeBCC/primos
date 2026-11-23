@@ -10,7 +10,7 @@ atualizado_em: 2026-11-23
 # Forma fechada candidata para C_inf(θ) e para o ruído de multinomiais
 
 Exploratório, em chat, sem parecer. Pergunta do lab: forma fechada de `C_inf(θ)` que reproduza a
-âncora `C-091` e passe fora da amostra com r > 1. A pergunta e a linha são de Guilherme Farias Lima.
+âncora `C-091` e passe fora da amostra com r > 1. A pergunta e a linha são de Guilherme Farias Lima; derivação e conferência feitas pelo agente a pedido dele.
 
 ## Resposta curta
 
@@ -43,17 +43,20 @@ v_p(N!/∏x_j!) = Σ_{i≥1} g(N/p^i), com g(u) = ⌊u⌋ − Σ_j ⌊θ_j u⌋,
 s = 1/2. Para θ = 1/2, a mesma soma é a série alternada que dá η(1/2).
 
 **O que não está provado.**
-- O passo 1 pede equidistribuição de N/p módulo m sobre primos p ≤ √N. Perto de p ≈ √N os
-  saltos de g(N/t) têm espaçamento comparável ao dos primos; mais abaixo, a oscilação é rápida e
-  pede soma exponencial sobre primos. Não li resultado que cubra isso [vão de literatura].
-- No passo 2, a troca da soma pela integral foi argumentada em esboço: corta em t ≥ √N/L, onde
-  os saltos são O(L²), e o resto pesa no máximo θ(√N/L). Não foi escrito com constantes.
+- O passo 1 pede equidistribuição de N/p módulo m sobre primos p ∈ [√N/L, √N], com L fixo e
+  depois L → ∞. Abaixo de √N/L a parcela é majorada por (k−1)θ(√N/L). Na faixa restante a fase
+  hN/p tem derivada da ordem de 1 e os primos caem em intervalos de comprimento menor que 1: o
+  teorema dos números primos não basta e falta cota de soma exponencial sobre primos. Não li
+  resultado que cubra isso [vão de literatura].
+- No passo 2, p ≥ √N/L tem O(L²) saltos, cada um tratado pelo teorema dos números primos; o resto
+  pesa no máximo (k−1)θ(√N/L) e a cauda da integral é O(1/L). Falta só escrever com constantes.
 
 ## Conferência numérica
 
 `node research/labs/p007-lei-parabolica-r3/experimentos/forma-fechada-ruido.js`, saída em
 `experimentos/forma-fechada-ruido.saida.txt`. Contagem exata de v_p por Legendre; a soma de
-log p é ponto flutuante. Erro relativo de C(N) contra a forma:
+log p é ponto flutuante. ζ(1/2) é constante tabelada no script; o script de correção abaixo a
+recalcula (controle `zeta(1/2)=-1.4603545088`). Erro relativo de C(N) contra a forma:
 
 | caso | previsto | N=1e8 | N=1e12 | N=1e14 |
 |---|---|---|---|---|
@@ -66,8 +69,23 @@ log p é ponto flutuante. Erro relativo de C(N) contra a forma:
 | multinomial 1:2:4 | 1.9761 | 1.74% | 0.62% | 0.13% |
 
 Os dez casos da saída ficam acima do previsto, com erro que cai com N mas não monotonamente
-(θ = 2/5 sobe de 1e8 para 1e10). A aproximação a partir de cima é compatível com o "~1,14" do lab
-em N pequeno: não é outro limite, é a mesma convergência lenta.
+(θ = 2/5 sobe de 1e8 para 1e10).
+
+**Por que converge devagar.** As parcelas i ≥ 3 somam, pelo mesmo cálculo de Mellin em s = 1/i,
+−ζ(1/i)·N^(1/i)·(Σ_j θ_j^(1/i) − 1) cada [heurística; o erro do teorema dos números primos é
+ignorado]. Divididas por √N, decaem como N^(−1/6), N^(−1/4), … e são positivas. Achado do revisor
+adversarial; o script `experimentos/forma-fechada-ruido-correcao.js` soma essas parcelas:
+
+| caso | erro contra o limite, N=1e14 | erro contra o limite + parcelas i ≥ 3 |
+|---|---|---|
+| binom θ=1/2 | 0.15% | -0.11% |
+| binom θ=2/5 | 0.23% | -0.03% |
+| binom θ=3/7 | 0.17% | -0.09% |
+| central k=3 | 0.19% | -0.07% |
+| multinomial 1:2:4 | 0.13% | -0.12% |
+
+Com a correção o resíduo troca de sinal entre casos e entre N, sem deriva visível. O "~1,14" do
+lab em N pequeno é esse termo N^(−1/6), não outro limite.
 
 ## O que muda
 
@@ -86,12 +104,13 @@ O estudo de [[research/avaliacoes/estudo-prova-rh-2026-11-22/nota-de-leitura.md]
 "ganho" a `ASK0 = w Σ_{n≤x} Λ(n)(x/n − 1)`: soma de log p contra uma função de x/p^i, avaliada pelo
 teorema dos números primos. A soma deste lab tem a mesma forma, com g degrau no lugar da rampa. Foi
 ler o ASK0 que sugeriu tratar a soma como integral de Mellin. **Nada da prova é usado**: só o
-teorema dos números primos. A RH, se verdadeira, entraria no tamanho do erro (o lab vê convergência
-lenta), não no valor do limite [hipótese].
+teorema dos números primos. O erro visível já tem termo dominante explícito (i ≥ 3, N^(−1/6)); o
+papel da RH no resto do erro não foi estudado [hipótese].
 
 ## Precedência
 
-Busca web de 2026-11-23, duas consultas: nenhuma fonte com esta constante. A mais próxima, Du e
+Quatro buscas web em 2026-11-23 (duas do arquiteto, duas do revisor), lidos só os trechos
+devolvidos pelo buscador e um abstract; nenhum corpo de artigo. Nenhum resultado listou a constante. A mais próxima, Du e
 Lagarias, "Partial factorizations of products of binomial coefficients" (arXiv 2006.15439), trata o
 produto da linha inteira com corte proporcional a n [LIDO — só abstract]. Isso **não** sustenta
 ausência. O caso θ = 1/2 já estava no projeto (`C-091`), e a fonte analítica dele não foi achada.
@@ -101,4 +120,7 @@ ausência. O caso θ = 1/2 já estava no projeto (`C-091`), e a fonte analítica
 - Passo 1 sem prova (equidistribuição de N/p módulo m sobre primos).
 - Passo 2 em esboço.
 - Precedência rasa.
-- Nenhum parecer.
+- Sem parecer formal. Revisão adversarial por subagente (Sonnet) em 2026-11-23: PASSA COM
+  CORREÇÕES, sem contraexemplo; contador independente (dígitos de Kummer) bateu com a saída e com
+  casos novos (θ = 3/10, 1:1:2, 1:2:3:4) a menos de 0,3% em N = 1e14 [relato: revisor]. Correções
+  aplicadas: descrição do passo 1, passo 2 quase fechado, causa da convergência lenta, precedência.

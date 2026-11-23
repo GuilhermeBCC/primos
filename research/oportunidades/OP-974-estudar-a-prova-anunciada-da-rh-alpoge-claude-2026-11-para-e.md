@@ -53,6 +53,8 @@ Morre se, para cada candidato listado, ocorrer um de três: (a) o lema isolado j
 
 Candidato "lema de janela p-ádico" contra `crivagem-kummer-altas-dimensoes`: **morto pelo critério (a)**; não melhora a quantidade do lab. A busca de precedência que ele exigiu rendeu, sem usar a prova da RH, um corolário de Granville–Ramaré 1996 para o expoente squarefree. Registro: [[research/labs/crivagem-kummer-altas-dimensoes/expoente-squarefree-2026-11-22.md]]. Os outros candidatos seguem sem teste.
 
+Candidato "somas de valuação" contra `p007-lei-parabolica-r3` (2026-11-23): a forma do brinquedo ASK0 (soma de log p contra função de x/p^i) sugeriu tratar o ruído de Kummer como integral de Mellin. Saiu uma forma fechada candidata para C_inf(θ) e para multinomiais, com testes fora da amostra e revisão adversarial: [[research/labs/p007-lei-parabolica-r3/forma-fechada-ruido-2026-11-23.md]], levada à barra por OP-981. **Nada da prova é usado**, só o teorema dos números primos: como no caso de Kummer, o ganho veio da leitura, não do mecanismo. Pelo critério (c) desta OP, o candidato não conta como mecanismo da prova.
+
 ## Decisão
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

@@ -3,8 +3,8 @@ id: research.projecao.fila-oportunidades
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-criado_em: 2026-11-22
-atualizado_em: 2026-11-22
+criado_em: 2026-11-23
+atualizado_em: 2026-11-23
 ---
 
 # Fila de oportunidades — projeção
@@ -12,7 +12,7 @@ atualizado_em: 2026-11-22
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 978.
+Total: 979.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -126,6 +126,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-978 | `pesquisa` | aberta | — | research/labs/crivagem-kummer-altas-dimensoes/expoente-squarefree-2026-11-22.md | 2026-11-22 | [[research/oportunidades/OP-978-k-free-com-k-maior-ou-igual-a-3-decidir-se-sander-ou-wirsing]] |
 | OP-979 | `registro` | aberta | — | T-287 | 2026-11-22 | [[research/oportunidades/OP-979-congelar-em-fontes-tnnn-o-script-19-a-rota-23-e-o-csv-de-c-0]] |
 | OP-980 | `defeito` | aberta | — | T-287 | 2026-11-22 | [[research/oportunidades/OP-980-p-012-descreve-para-c-094-erro-0-01-e-n-10-7-que-o-script-19]] |
+| OP-981 | `pesquisa` | aberta | — | research/labs/p007-lei-parabolica-r3/forma-fechada-ruido-2026-11-23.md | 2026-11-23 | [[research/oportunidades/OP-981-levar-pela-barra-a-forma-fechada-candidata-do-ruido-de-kumme]] |
 
 ## Aceitas
 

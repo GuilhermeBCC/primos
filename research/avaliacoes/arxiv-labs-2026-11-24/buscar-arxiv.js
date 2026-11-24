@@ -32,6 +32,13 @@ const CONSULTAS = [
   ['sato-tate-vertical-cliques', 'abs:"Sato-Tate" AND abs:"Legendre"'],
   ['unificacao-fine-structure-alpha', 'abs:squarefree AND abs:"error term" AND abs:zeros'],
   ['informacao-crivo-gaps', 'abs:"prime gaps" AND (abs:entropy OR abs:"residue classes" OR abs:"local statistics")'],
+  ['crivagem-kummer-altas-dimensoes', 'abs:"multinomial coefficient" AND cat:math.NT'],
+  ['curvas-elipticas-schoof', 'abs:"elliptic curves" AND abs:"Lang-Trotter"'],
+  ['curvas-elipticas-schoof', 'abs:"Schoof" AND abs:"point counting"'],
+  ['mertens-oscilacao-segunda-ordem', 'abs:Mertens AND cat:math.NT'],
+  ['sato-tate-vertical-cliques', 'abs:"Sato-Tate" AND cat:math.NT'],
+  ['unificacao-fine-structure-alpha', 'abs:squarefree AND abs:"Riemann" AND cat:math.NT'],
+  ['informacao-crivo-gaps', 'abs:"prime gaps" AND cat:math.NT'],
   ['programa-milenio-rota-ao-enunciado-oficial', 'abs:"Riemann hypothesis" AND abs:proof AND cat:math.NT'],
 ];
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
@@ -39,7 +46,7 @@ const tira = (s, tag) => { const m = s.match(new RegExp('<' + tag + '[^>]*>([^<]
 (async () => {
   const saida = { fonte: 'http://export.arxiv.org/api/query', desde: DESDE, rodado_em: new Date().toISOString(), consultas: [] };
   for (const [lab, q] of CONSULTAS) {
-    const url = 'http://export.arxiv.org/api/query?search_query=' + encodeURIComponent(q).replace(/%3A/g, ':') + '&sortBy=submittedDate&sortOrder=descending&max_results=40';
+    const url = 'http://export.arxiv.org/api/query?search_query=' + encodeURIComponent(q).replace(/%3A/g, ':') + '&sortBy=submittedDate&sortOrder=descending&max_results=100';
     let xml = null;
     for (let t = 0; t < 3 && !xml; t++) { try { const r = await fetch(url); if (r.ok) xml = await r.text(); } catch (e) {} if (!xml) await sleep(5000); }
     const total = xml ? Number(tira(xml, 'opensearch:totalResults')) : null;

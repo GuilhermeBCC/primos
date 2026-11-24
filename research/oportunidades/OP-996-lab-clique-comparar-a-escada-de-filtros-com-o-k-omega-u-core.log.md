@@ -1,0 +1,20 @@
+---
+id: research.historico.oportunidades-op-996-lab-clique-comparar-a-escada-de-filtros-com-o-k-omega-u-core
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-996-lab-clique-comparar-a-escada-de-filtros-com-o-k-omega-u-core.md
+criado_em: 2026-11-24
+atualizado_em: 2026-11-24
+---
+
+# Histórico — OP-996-lab-clique-comparar-a-escada-de-filtros-com-o-k-omega-u-core.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-11-24 | sistema | research/avaliacoes/arxiv-labs-2026-11-24/varredura.md secao 2; lido so pelo abstract | criacao | achado em research/avaliacoes/arxiv-labs-2026-11-24/varredura.md secao 2; lido so pelo abstract: Lab clique: comparar a escada de filtros com o (k,omega^u)-core/truss de Krpan-Povh (arXiv:2607.11726) | 1d0572fbe244 |
+| 2 | 2026-11-24 | arquiteto | pedido do Guilherme em chat, 2026-11-24: buscar no arxiv | extensao | preenche frase, ganho, custo, criterio de morte e busca de duplicata com controle | d470932a91a9 |

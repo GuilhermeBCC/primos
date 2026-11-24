@@ -12,7 +12,7 @@ atualizado_em: 2026-11-24
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 993.
+Total: 997.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -138,6 +138,10 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-993 | `pesquisa` | aberta | — | T-291 | 2026-11-24 | [[research/oportunidades/OP-993-ler-sander-1992-mathematika-39-teorema-1-j-reine-angew-math-]] |
 | OP-994 | `defeito` | aberta | — | T-291 | 2026-11-24 | [[research/oportunidades/OP-994-portao-de-precedencia-recusa-corpus-com-binarios-arquivos-ig]] |
 | OP-995 | `registro` | aberta | — | research/avaliacoes/pequalnp-lemas-2026-11-23/impacto.md secao 3.5; L-lib-018 (NP-completo em P sse P=NP) e L-pcx-007 (Cook-Reckhow) checados no site, Lean nao compilado aqui; dependem do mesmo elo ausente do L1 (clique NP-completo com reducao polinomial) | 2026-11-24 | [[research/oportunidades/OP-995-objetivo-7-nota-2-e-l4-de-claims-certas-podem-citar-l-lib-01]] |
+| OP-996 | `pesquisa` | aberta | — | research/avaliacoes/arxiv-labs-2026-11-24/varredura.md secao 2; lido so pelo abstract | 2026-11-24 | [[research/oportunidades/OP-996-lab-clique-comparar-a-escada-de-filtros-com-o-k-omega-u-core]] |
+| OP-997 | `pesquisa` | aberta | — | research/avaliacoes/arxiv-labs-2026-11-24/varredura.md secao 2; lido so pelo abstract | 2026-11-24 | [[research/oportunidades/OP-997-lab-schoof-obstrucoes-de-congruencia-de-lee-mayle-rakvi-arxi]] |
+| OP-998 | `pesquisa` | aberta | — | research/avaliacoes/arxiv-labs-2026-11-24/varredura.md secao 2; lido so pelo abstract | 2026-11-24 | [[research/oportunidades/OP-998-lab-gaps-modelo-exato-de-holt-para-o-ciclo-de-gaps-de-p-arxi]] |
+| OP-999 | `pesquisa` | aberta | — | research/avaliacoes/arxiv-labs-2026-11-24/varredura.md secao 2; lido so pelo abstract | 2026-11-24 | [[research/oportunidades/OP-999-lab-mertens-cotas-explicitas-de-broadbent-et-al-arxiv-2608-0]] |
 
 ## Aceitas
 

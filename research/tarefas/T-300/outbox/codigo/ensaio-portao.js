@@ -36,6 +36,7 @@ const path = require("node:path");
 const crypto = require("node:crypto");
 const { execFileSync, spawn } = require("node:child_process");
 
+function principal() {
 const [ROOT, SCRATCH, OUT, RASCUNHO, PATCH] = process.argv.slice(2).map((p) => path.resolve(p));
 if (!ROOT || !SCRATCH || !OUT || !RASCUNHO || !PATCH) { console.error("uso: ver cabecalho"); process.exit(2); }
 if (SCRATCH.startsWith(ROOT + path.sep)) { console.error("scratch tem de ficar FORA do repositorio"); process.exit(2); }
@@ -272,3 +273,7 @@ const aplicarDiff = (raiz, nomeDiff) => execFileSync("git", ["-c", "core.autocrl
   fs.writeFileSync(path.join(OUT, "ensaio-portao.saida.txt"), linhas.join("\n") + "\n", "utf8");
   console.log("\nSaidas gravadas em", OUT);
 })();
+}
+
+module.exports = { principal };
+if (require.main === module) principal();

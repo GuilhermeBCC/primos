@@ -52,6 +52,7 @@ function fixture({ extra = {}, semBloco = false, registry = "| C-001 | claim |\n
 const com = (opts, fn) => () => { const f = fixture(opts); try { fn(f); } finally { f.limpar(); } };
 const acusa = (achados, trecho) => assert(achados.some((x) => x.includes(trecho)), `esperava '${trecho}' em ${JSON.stringify(achados)}`);
 
+function registrar() {
 test("T-300 (d): claim nativo conforme gera zero achado e conta 1", com({}, (f) => { const { i, n } = f.issues(); assert.deepEqual(i, []); assert.equal(n, 1); }));
 test("T-300 (d): dossie COM legado_id nao e tocado (conta 0, zero achado)", com({ legado: true, extra: { origem_claim: null, tarefa_origem: null } }, (f) => { const { i, n } = f.issues(); assert.deepEqual(i, []); assert.equal(n, 0); }));
 test("T-300 (d): brain/ inexistente devolve 0", () => { const r = fs.mkdtempSync(path.join(os.tmpdir(), "t300-")); try { assert.equal(g.conferirClaimsNativos(r, []), 0); } finally { fs.rmSync(r, { recursive: true, force: true }); } });
@@ -85,3 +86,7 @@ test("T-300 projetar.js: renderHtml aceita claim so_research com text null (ante
   assert.match(html, /<td>C-2<\/td>/);
   assert.match(html, /a &lt; b/);
 });
+}
+
+module.exports = { registrar };
+if (require.main === module) registrar();

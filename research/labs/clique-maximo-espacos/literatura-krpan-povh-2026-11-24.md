@@ -127,6 +127,17 @@ Pedido do Guilherme em chat: *"Sim, baixar"*.
   (`paper_results/DSatur/tc/C125-9.out`). A sequência de tetos bate linha por linha: de 52 até 38, e depois d sobe até
   3. Foram 21 linhas em 120 s e 19 linhas em 60 s, refeito com o binário da receita. Só o piso difere (31 aqui, 34 lá),
   porque o programa em lote deles lê o piso de um arquivo `lower_bounds.lbs`.
+- **Controle completo (mesmo dia).** O agente fez, porque o subagente revisor parou no limite de uso antes de
+  terminar. Então **não houve revisão independente** desta seção.
+  - Os grafos foram rodados com o mesmo piso que o registro deles usa (`lower_bounds.lbs`: MANN-a9 16, brock200-2 12,
+    1dc.128 16) e com o teto DSatur.
+  - `tc_struc`: nos três grafos, a sequência de `lb/ub` e o `Clique number` final são **iguais** linha por linha (6, 22
+    e 8 linhas).
+  - `tc`: nos três grafos, a sequência de tetos e o ω final são iguais. O nosso imprime uma linha a mais no fim
+    ("teto = ω" antes de "Clique number"). `[juízo]` Isso é diferença de impressão: os registros deles vieram do
+    programa em lote, não do `ub_improve`.
+  - Leitura do código: nenhum `dbs_t` é usado como chave de mapa nem com hash. O construtor `dbs_t(n, true)`
+    (`reductions.cpp` l. 435) liga só o bit 0, tanto no Boost quanto no substituto.
 - **O que ainda não foi feito.** Rodar nos grafos do lab. Para responder `OP-996` na régua do lab, falta:
   - converter os 70 grafos da §79 para o formato deles (`n m` e as arestas numeradas a partir de 1);
   - contar consultas de aresta na régua da §74. O código deles trabalha com palavras de bits, não com consulta a

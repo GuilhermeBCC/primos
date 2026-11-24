@@ -7,7 +7,7 @@ fonte_autoria: frota de agentes do site pequalnp.com e contribuidores listados e
 fonte_url: https://pequalnp.com/
 fonte_data: 2026-11-24T00:24:51.687Z
 criado_em: 2026-11-23
-atualizado_em: 2026-11-23
+atualizado_em: 2026-11-24
 ---
 
 # Impacto dos lemas checados do pequalnp.com no projeto — primeira passada
@@ -43,23 +43,32 @@ lidos **só pela triagem**, não pelo título.
 > `cover|probe|leaf|leaves|independent|clique|matching` no título ou no enunciado (parecer do
 > subagente revisor, 2026-11-23, script `r4.js` no scratchpad da sessão — **não regenerado aqui**).
 
+> **Triagem v2 (2026-11-24).** O script ganhou os padrões `cover`, `covers`, `covering`, `matching`,
+> `tau` (A1) e `decision tree`, `decision-tree`, `leaf`, `leaves`, `probe` (A3), e um **controle de
+> recall**: os nove lemas centrais desta nota têm de cair fora de `D-nenhuma`. Saída: `controle de
+> recall: 9 de 9 centrais fora de D-nenhuma`. `D-nenhuma` caiu de 648 para 566, e **82** lemas saíram
+> dele; nenhum entrou (comparação v1 × v2 por script de diff no scratchpad, linha `sairam de D: 82 |
+> entraram em D: 0`). Os 82 foram lidos **por título**; o que deu está na §3.4. Os 566 restantes
+> continuam lidos só pela triagem, e `D-nenhuma` continua não querendo dizer "sem impacto".
+
 
 
 ## 2. A triagem em números
 
-Fonte: `triagem-impacto.saida.txt`, bloco "contagem por frente". Um lema pode cair em várias.
+Fonte: `triagem-impacto.saida.txt` **v2**, bloco "contagem por frente". Um lema pode cair em várias.
+Entre parênteses, a contagem da v1 (2026-11-23), quando ela mudou.
 
 | frente do projeto | lemas | o que a palavra pegou de fato (leitura dos títulos) |
 |---|--:|---|
-| A1 clique / conj. independente / cobertura | 242 | quase tudo é **circuito para a função-aresta** de um grafo fixo, onde τ aparece como tamanho de circuito. Não é o problema de achar ω |
+| A1 clique / conj. independente / cobertura | 303 (v1: 242) | quase tudo é **circuito para a função-aresta** de um grafo fixo, onde τ aparece como tamanho de circuito. Não é o problema de achar ω |
 | A2 monótono | 69 | circuitos monótonos da função-aresta. **Não** há a cota de Razborov para CLIQUE (0 títulos com "sunflower"; 0 com "k-clique") |
-| A3 prova / ramificação | 80 | pombal (Haken, Res(+), Res(lin), cálculo polinomial); CDCL ⊂ resolução. As sondas de árvore de decisão `L-pcx-107` e `L-pcx-109` **não** caíram aqui (ficaram em D) |
+| A3 prova / ramificação | 171 (v1: 80) | pombal (Haken, Res(+), Res(lin), cálculo polinomial); CDCL ⊂ resolução; as sondas de árvore de decisão `L-pcx-107` e `L-pcx-109` (na v1 tinham caído em D). O resto do salto é "leaf size" de fórmulas da função-aresta |
 | A4 posto / comunicação | 59 | partições em retângulos dos pares (aresta, conj. independente); posto em GCT |
 | A5 SAT / ETH | 67 | Cook-Levin, 3-SAT NP-completo, 2-SAT em P. ETH aparece só de passagem (`L-meta-054`, MCSP parcial); nada sobre #k-SAT subexponencial |
 | A6 polinômio algébrico | 46 | permanente × determinante (GCT) |
 | B teoria dos números | 36 | só "p primo" em circuitos AC0[p], corpo finito em plano afim, conjunto de diferenças perfeito |
 | C barreira | 33 | Baker-Gill-Solovay, Razborov-Rudich, Aaronson-Wigderson |
-| D nenhuma | 648 | — |
+| D nenhuma | 566 (v1: 648) | — |
 
 Busca de controle sobre os 1197 títulos (`grep` GNU 3.0, `-i -E`, coluna 5 das linhas `L-`):
 `paley|quadratic residue` 0, `treewidth|tree-width` 0, `karp` 0, `algorithm` 0, `razborov` 5 (todos
@@ -145,6 +154,22 @@ um algoritmo polinomial para ω não pode relativizar `[juízo]`. Não afeta nen
 Os 36 lemas da frente B usam "primo" e "corpo finito" como parâmetro de circuito (AC0[p], MOD q),
 de geometria finita (plano afim, conjunto de diferenças perfeito) ou de GCT. Nenhum fala de
 distribuição de primos, ζ, crivo, resíduo quadrático ou grafo de Paley (0 títulos, §2).
+
+### 3.4 Os 82 que a triagem v2 tirou de `D-nenhuma` — **nenhum impacto novo**
+
+Lidos por título (2026-11-24). Fora `L-pcx-107` e `L-pcx-109`, já tratados na §3.1(a), eles se dividem assim:
+
+- **a maioria** é tamanho exato de circuito ou de fórmula de Morgan ("leaf size") da **função-aresta** de grafos
+  pequenos: caminho, ciclo, touro, pata, borboleta, amizade. Exemplos: `L-meta-121`, `L-meta-122`, `L-meta-181`,
+  `L-meta-468`. É o mesmo tema da linha A1 da §2, e não é o problema de achar ω;
+- **"peelable"** (`L-lib-147` a `L-lib-150`, `L-meta-532`) parece o "descascar" da cadeia do lab, mas **não é**.
+  Lendo o enunciado de `L-meta-532` [LIDO — plain], "peelable" é uma condição sobre folhas boas e "runs" de
+  vértices de grau 2. Ela serve para provar que **circuitos da função-aresta** são grandes. Não fala de achar
+  conjunto independente;
+- o resto bate por acaso de palavra: `matching` em pebbling (`L-lib-140`, `L-lib-141`), `tau` como permutação
+  (`L-gct-119`), `covers` em geometria (`L-gct-043`), `probe` em padding (`L-lib-094`);
+- `L-meta-301` (cobertura de caminho tem pelo menos k vértices internos) é combinatória elementar, que o lab usa
+  sem precisar de citação.
 
 ## 4. O que **não** foi feito
 

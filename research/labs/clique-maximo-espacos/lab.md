@@ -76,3 +76,8 @@ controle positivo: [[research/avaliacoes/pequalnp-lemas-2026-11-23/impacto.md]] 
 lab.** Zero lemas sobre achar ω, complemento ou largura de árvore; nenhuma consulta de aresta. O programa de busca de
 P = NP do site tem 6 lemas, todos por SAT e sistemas de prova. Isso vale só para o pequalnp.com; a comparação com a
 literatura (etapa 3 de [[research/labs/clique-maximo-espacos/roteiro-2026-11-23.md]]) continua aberta.
+
+**Precedência externa da escada (2026-11-24).** Krpan e Povh, arXiv:2607.11726, submetido em 2026-07-13, já têm o
+descascar por teto da vizinhança (vértice e aresta) e a escada que desce do teto. O lab construiu as mesmas peças em
+novembro (`claims-certas` §26–§80). Leitura completa e o que sobra de próprio:
+[[research/labs/clique-maximo-espacos/literatura-krpan-povh-2026-11-24.md]].

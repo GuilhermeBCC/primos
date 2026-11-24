@@ -44,3 +44,10 @@ Leitura em [[research/labs/clique-maximo-espacos/literatura-krpan-povh-2026-11-2
 a ideia a testar é **descascar pelo teto da vizinhança comum** em vez de pela contagem de cliques (NUCLEO5/ARESTA5).
 O código dos autores é público; usá-lo pede baixar o repositório, o que precisa do sim do Guilherme. O critério de
 morte continua o mesmo e não foi medido.
+
+## Correção datada (2026-11-24, mesmo dia): a nota acima errou
+
+O lab **já** descasca pelo teto da vizinhança (`claims-certas-2026-11-03.md` l. 1269) e já tem a escada que desce
+(l. 1640–1644). O artigo, de 2026-07-13, tem **precedência** sobre essas duas peças. A pergunta desta OP passa a ser:
+o truss com clique testemunha d > 0 e as structions baixam o pior caso de consultas da descida do lab nos 70 grafos
+da §79? Critério de morte: nenhum dos dois baixa o pior caso, na régua de consultas da §74.

@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-11-24 | arquiteto | pedido do Guilherme em chat, 2026-11-24: Sim, ler Krpan-Povh | criacao | registra a leitura completa do artigo mais perto da escada do lab, para que ninguem leia de novo e para separar o que ja e do lab do que e novo (descascar por teto) | 29f2bf0c6017 |
+| 2 | 2026-11-24 | arquiteto | parecer do subagente revisor (sonnet), 2026-11-24, sobre a leitura de Krpan-Povh | correcao | a primeira versao dizia que o lab nao descasca por teto; claims-certas l.1269 mostra que descasca, e o artigo (julho) tem precedencia sobre a escada (novembro); corrige tambem Fig. 3, sdp hibrido, Prop. 19, DSatur, citacao de nucleus e o paragrafo da 9.2 | ca79e7c1108a |

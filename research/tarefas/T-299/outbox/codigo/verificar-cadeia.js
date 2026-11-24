@@ -6,6 +6,7 @@
 // criado_em: 2026-11-24
 // atualizado_em: 2026-11-24
 "use strict";
+function principal() {
 // Verificacao ALGEBRICA da cadeia da prova (nao e prova; so confere a transcricao dos passos):
 //  (P1) v_p = soma_i g(N/p^i), g(u)=floor(u)-soma floor(theta_j u), contra Legendre direto (BigInt-free, N<2^53).
 //  (P2) p*g(N/p) = p(k-1)/2 + soma_j p*psi(x_j/p) - p*psi(N/p)  (identidade exata, inteiros escalados por 2p).
@@ -67,3 +68,6 @@ for (const [name, w] of cases) {
   }
 }
 console.log(`estado_execucao: ${falhas === 0 ? "passou" : "falhou"} (falhas de identidade: ${falhas}; r1,r2,C/lim sao informativos, nao criterio)`);
+}
+module.exports = { principal };
+if (require.main === module) principal();

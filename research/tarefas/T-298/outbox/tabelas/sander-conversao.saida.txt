@@ -1,0 +1,5 @@
+GT eta(1/2) = 0.6048986434 (esperado 0.6048986434)
+C_2 pela forma fechada (2^(1/2)-2)(1/2)zeta(1/2) = 0.4277279327
+C_2 pela serie (K=20000000, sem cauda)              = 0.4276720310
+(sqrt2/2 - 1) zeta(1/2)                         = 0.4277279327
+sqrt(2)*C_2 = 0.6048986434  vs eta(1/2) = 0.6048986434  diferenca = -1.11e-16

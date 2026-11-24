@@ -19,7 +19,10 @@ atualizado_em: 2026-11-23
 O L1 de `research/labs/clique-maximo-espacos/claims-certas-2026-11-03.md` (linha 99: clique é
 NP-difícil, Karp, `[NÃO LIDO — de memória]`) pode citar `L-lib-031` (Cook-Levin), `L-lib-032`
 (3-SAT NP-completo) e `L-meta-103` (CNF → cobertura de vértices, mínimo a menos de um), todos
-`checked` no pequalnp.com. Junta-se α(H) = n − τ(H) e ω(G) = α(Ḡ).
+`checked` no pequalnp.com, **como ingredientes**. `L-meta-103` declara não tratar tempo de execução;
+a parte de tempo polinomial parece estar em `L-meta-478`, `L-meta-499`, `L-meta-508` (lidos só pelo
+título). Nenhum lema do retrato enuncia "cobertura é NP-difícil" pronto. Junta-se α(H) = n − τ(H) e
+ω(G) = α(Ḡ).
 
 ## Por que vale
 

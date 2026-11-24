@@ -36,6 +36,15 @@ citados na §3: `L-pcx-107`, `L-pcx-109`,
 `L-meta-103`, `L-lib-031`, `L-lib-032`, `L-lib-112`, `L-pcx-009`. Os 648 `D-nenhuma` foram
 lidos **só pela triagem**, não pelo título.
 
+> [!aviso] **`D-nenhuma` não quer dizer "sem impacto".** A triagem tem recall ruim, e isso foi
+> medido: `L-pcx-107` e `L-pcx-109`, os dois lemas centrais da §3.1(a), caíram em `D-nenhuma`
+> (`grep -E '^L-pcx-(107|109)<TAB>' triagem-impacto.saida.txt`), porque nenhum padrão do script
+> contém "cover" sozinho. O revisor achou 94 lemas `D-nenhuma` que casam com
+> `cover|probe|leaf|leaves|independent|clique|matching` no título ou no enunciado (parecer do
+> subagente revisor, 2026-11-23, script `r4.js` no scratchpad da sessão — **não regenerado aqui**).
+
+
+
 ## 2. A triagem em números
 
 Fonte: `triagem-impacto.saida.txt`, bloco "contagem por frente". Um lema pode cair em várias.
@@ -44,9 +53,9 @@ Fonte: `triagem-impacto.saida.txt`, bloco "contagem por frente". Um lema pode ca
 |---|--:|---|
 | A1 clique / conj. independente / cobertura | 242 | quase tudo é **circuito para a função-aresta** de um grafo fixo, onde τ aparece como tamanho de circuito. Não é o problema de achar ω |
 | A2 monótono | 69 | circuitos monótonos da função-aresta. **Não** há a cota de Razborov para CLIQUE (0 títulos com "sunflower"; 0 com "k-clique") |
-| A3 prova / ramificação | 80 | pombal (Haken, Res(+), Res(lin), cálculo polinomial); CDCL ⊂ resolução; sondas de "cobertura de tamanho τ−1" |
+| A3 prova / ramificação | 80 | pombal (Haken, Res(+), Res(lin), cálculo polinomial); CDCL ⊂ resolução. As sondas de árvore de decisão `L-pcx-107` e `L-pcx-109` **não** caíram aqui (ficaram em D) |
 | A4 posto / comunicação | 59 | partições em retângulos dos pares (aresta, conj. independente); posto em GCT |
-| A5 SAT / ETH | 67 | Cook-Levin, 3-SAT NP-completo, 2-SAT em P; nada sobre ETH ou #k-SAT subexponencial |
+| A5 SAT / ETH | 67 | Cook-Levin, 3-SAT NP-completo, 2-SAT em P. ETH aparece só de passagem (`L-meta-054`, MCSP parcial); nada sobre #k-SAT subexponencial |
 | A6 polinômio algébrico | 46 | permanente × determinante (GCT) |
 | B teoria dos números | 36 | só "p primo" em circuitos AC0[p], corpo finito em plano afim, conjunto de diferenças perfeito |
 | C barreira | 33 | Baker-Gill-Solovay, Razborov-Rudich, Aaronson-Wigderson |
@@ -64,18 +73,23 @@ Razborov-Rudich), `decision.tree` 2. Controle positivo pelo mesmo caminho: `clea
 Enunciado (`L-pcx-109`, [LIDO — plain + início do Lean]): L(G) é o menor número de folhas de uma
 árvore de decisão nas variáveis dos vértices que refuta "G tem cobertura de tamanho τ − 1". Vale
 (τ+1)(τ+2)/2 ≤ L ≤ 2^(τ+1) − 1, com os casos de igualdade nomeados. A cota de cima é atingida
-quando G é um emparelhamento. `L-pcx-107` dá L exato em caminhos e ciclos (Fibonacci).
+quando o grafo do lema é um emparelhamento ou quando toda aresta toca um mesmo vértice.
+`L-pcx-107` dá L exato em caminhos e ciclos (Fibonacci) e na aranha de pernas 2 (2^k + k).
 
-Por que importa ao lab `[juízo]`: no lab, clique em G = conjunto independente nas ausentes H, e
-α(H) = n − τ(H). Então essa árvore é **exatamente** um certificado de que G não tem clique de
-tamanho ω + 1, construído só ramificando em vértices. Duas leituras:
+**Tradução:** o grafo do lema é o **H do lab** (as ausentes), não o G.
 
-- **Piso fraco.** A cota de baixo é polinomial em τ. Não dá parede nenhuma para o lab.
+Por que importa ao lab `[juízo]`: no lab, clique em G = conjunto independente em H, e
+α(H) = n − τ(H). Refutar "H tem cobertura de tamanho τ − 1" é refutar "H tem conjunto independente
+de tamanho α(H) + 1", ou seja, "G tem clique de tamanho ω + 1". Então essa árvore é **exatamente**
+um certificado de otimalidade de ω, construído só ramificando em vértices. Duas leituras:
+
+- **Piso fraco só no pior caso entre grafos.** A cota universal de baixo é polinomial em τ. Em
+  caminho e ciclo, porém, L = F(τ+4) − 2 cresce exponencialmente em τ. Não dá parede geral.
 - **O que ramificar sozinho não faz.** Se H é um emparelhamento perfeito, ramificar em vértices
-  precisa de 2^(n/2+1) − 1 folhas. A cadeia do lab parte H em componentes e resolve esse caso sem
-  ramificar ("componentes somam", `estado-do-lab-2026-11-10` §3). Logo a cadeia **não** é uma
-  árvore de decisão em vértices, e é por isso que ela escapa dessa cota. É consistente com o lab,
-  não é novidade para ele.
+  precisa de 2^(n/2+1) − 1 folhas. Para a cadeia do lab esse caso é o complemento partido: G é a
+  junção dos pedaços e ω é a soma deles (P12 de `claims-certas`, listado no §3 de
+  `estado-do-lab-2026-11-10`). Logo a cadeia **não** é uma árvore de decisão em vértices, e é por
+  isso que ela escapa dessa cota. É consistente com o lab, não é novidade para ele.
 
 Uso concreto: os valores exatos de `L-pcx-107` em caminhos e ciclos são um gabarito para contar as
 folhas da cadeia quando H é caminho ou ciclo. Registrado como oportunidade (§5).
@@ -87,15 +101,27 @@ Lendo, parece sobra da proposta; não conferido no site.
 O claim L1 de `claims-certas-2026-11-03.md` (linha 99) diz que clique é NP-difícil e cita Karp
 `[NÃO LIDO — de memória]`. O site tem, checados em Lean por eles: Cook-Levin (`L-lib-031`), 3-SAT
 NP-completo (`L-lib-032`) e uma redução de CNF para cobertura de vértices que acerta o mínimo a
-menos de um (`L-meta-103`, cita Karp 1972 e Garey-Johnson GT1). Com α(H) = n − τ(H) e
-ω(G) = α(Ḡ), isso dá a NP-dificuldade de ω. O L1 pode trocar "de memória" por esses três IDs,
-**com a ressalva de que o Lean não foi compilado aqui**. Não muda nenhuma conclusão do lab.
+menos de um (`L-meta-103`, cita Karp 1972 e Garey-Johnson GT1).
+
+**Isso não fecha sozinho.** `L-meta-103` diz de si mesmo: "no running time, no encoding, no
+circuit". Ele dá a construção, não a redução em tempo polinomial. A parte de tempo parece estar em
+`L-meta-478`, `L-meta-499` e `L-meta-508` (títulos falam de escrever o grafo/código em tempo
+polinomial) — **lidos só pelo título**. Nenhum lema do retrato enuncia "cobertura (ou clique) é
+NP-difícil" (busca do revisor no texto inteiro, 2026-11-23, não regenerada aqui). Então o L1 pode
+citar esses IDs como **ingredientes**, não como prova pronta, e com a ressalva de que o Lean não foi
+compilado aqui. Não muda nenhuma conclusão do lab.
 
 **(c) `L-lib-111` / `L-lib-112`: CDCL é simulado por resolução.** Todo resolvedor CDCL que
 aprende cláusulas RUP vira refutação por resolução de tamanho t·(2v+1)². Para o lab: se alguém
 codificar "ω ≤ k" como CNF e mandar a um resolvedor SAT, o custo fica preso às cotas de resolução
 para clique. **Essas cotas não estão no site** (0 títulos com "k-clique"); o lab citaria literatura
 externa, não lida aqui.
+
+**(d) Recorrência de ramificação em H.** `L-meta-164` (τ(G) = min(τ(G−v)+1, τ(G−N[v])+deg v)),
+`L-meta-725` (tirar um vértice baixa τ em no máximo 1), `L-meta-727` (vértice de grau maior que τ
+está em toda cobertura mínima, o núcleo de Buss) e `L-meta-533` (König, H bipartido). Lidos pelo
+título. São exatamente o passo "ramificar" e o caso bipartido da cadeia, aplicados a H. Insumo
+pequeno, já conhecido; nenhum muda conclusão.
 
 **O que o site não traz e o lab poderia esperar:** cota monótona de Razborov para CLIQUE,
 cotas de resolução para fórmulas de clique, qualquer coisa sobre largura de árvore. A ausência é
@@ -104,7 +130,8 @@ cotas de resolução para fórmulas de clique, qualquer coisa sobre largura de �
 ### 3.2 `programa-milenio-rota-ao-enunciado-oficial` — **insumo, sem mudança**
 
 As barreiras checadas (`L-lib-061` e `L-lib-062` Baker-Gill-Solovay; `L-lib-035`, `L-lib-074` e
-`L-lib-086` Razborov-Rudich; `L-lib-065` e `L-lib-076` Aaronson-Wigderson) são o mapa de "técnicas que não provam
+`L-lib-086` Razborov-Rudich; `L-lib-065` e `L-lib-076` Aaronson-Wigderson; lista **parcial** —
+há variantes em `L-lib-075`, `L-lib-087`, `L-lib-063`, `L-lib-070`, `L-lib-077`, `L-lib-079`) são o mapa de "técnicas que não provam
 P ≠ NP". Interessam à escolha do alvo do milênio (OP-692, alvo **não** escolhido; DEC-011). Não
 decidem nada: só dizem que, se o alvo for P vs NP, esse terreno já está formalizado fora daqui.
 

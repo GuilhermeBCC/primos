@@ -37,7 +37,8 @@ Força da ligação `[juízo]`: **forte** quer dizer que o artigo trata a quanti
 
 - **forte — arXiv:2607.11726, Krpan e Povh, "Improving Upper Bounds for the Maximum Clique Problem using Reduction
   Rules".** Pelo resumo, juntam core e truss com um teste de teto para ω, o (k,ω^u)-core e o (k,d,ω^u)-truss, com
-  algoritmo de descascar e prova de correção. É vizinho da escada de filtros do lab (core, truss, nucleus) e dos tetos
+  algoritmo de descascar e prova de correção. **Lido no texto completo em 2026-11-24:**
+  [[research/labs/clique-maximo-espacos/literatura-krpan-povh-2026-11-24.md]]. É vizinho da escada de filtros do lab (core, truss, nucleus) e dos tetos
   NUCLEO5 e ARESTA5 de `algoritmo-em-construcao.md`. O critério "superada" do lab fala da nucleus decomposition de
   Sariyüce 2015, não deste artigo. Precedência: `Krpan|Povh` deu 0 arquivos nos labs. `truss` deu 10,
   porque o lab já conhece core, truss e nucleus (`camada-de-bits-2026-11-02.md` l. 979).

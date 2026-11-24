@@ -37,3 +37,10 @@ Morre se, nos grafos de `comparacao-niveis-2026-10-29.md`, o (k,omega^u)-truss d
 ## Decisão
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+## Nota datada (2026-11-24): artigo lido no texto completo
+
+Leitura em [[research/labs/clique-maximo-espacos/literatura-krpan-povh-2026-11-24.md]]. O que ela muda nesta OP:
+a ideia a testar é **descascar pelo teto da vizinhança comum** em vez de pela contagem de cliques (NUCLEO5/ARESTA5).
+O código dos autores é público; usá-lo pede baixar o repositório, o que precisa do sim do Guilherme. O critério de
+morte continua o mesmo e não foi medido.

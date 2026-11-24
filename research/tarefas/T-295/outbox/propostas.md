@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-11-23
 atualizado_em: 2026-11-23
+decidido_por: critico-t295
+decididas: 2
 ---
 
 # Propostas desta tarefa
@@ -67,11 +69,18 @@ Nenhuma. A única continuação natural (comparar a identidade de `A₂` com a f
 ## C. Oportunidades
 
 ### oportunidade: Tarefa T-295 copiou a faixa de blocos diádicos de RES-T-292 4.3 (2D^(2/3)) para elementos que 4.1 delimita em 2,001D^(2/3); criterio de morte literal disparou por isso
+- decidido_por: critico-t295
 - tipo: registro
 - porque: `RES-T-295` §4. `tarefa.md` de `T-295` escreve o tipo II como `m, n ∈ [D^(1/3)/2, 2D^(2/3)]`, que é a faixa de rótulos de blocos (`RES-T-292` §4.3: `D^(1/3)/2 ≤ M ≤ N ≤ 2D^(2/3)`), enquanto §4.1 delimita os elementos em `(D^(1/3), 2,001·D^(2/3)]`. A enumeração acha `83` pares ativos fora da primeira, todos em `D = c³ − 1` e `n ∈ (2D, 2,001D]`, e `0` fora da segunda (`vaughan-faixas.js`). Sem registro, outro leitor pode tomar o `falhou` de `T-295` como cadeia quebrada. Custo: uma errata datada ao lado de `tarefa.md` de `T-295` e uma frase em quem citar a tarefa.
 
 ### oportunidade: Divisao de Vaughan com U = V = D^(1/6) so teve a algebra dos termos secundarios conferida; K* e Lambda_0 de RES-T-292 4.3 (b)-(f) nao foram refeitos com M pequeno
+- decidido_por: critico-t295
 - tipo: pesquisa
 - porque: `expoentes-cadeia.js` mostra o secundário `M^(1/2)N ≤ D^(11/12)` com expoente `11d/12 ≤ (2+7d)/12` e `≤ 11/24` (igualdade em `d = 1/2`), o que tornaria o tipo I mais barato (`A₂` em `r ≤ D^(1/3)`), mas as condições `K* ∈ [1, H'M]` de §4.3 (f) e o `Λ₀` de (d) dependem de `M`, e não foram refeitos. Pode simplificar a prova própria de `H1*` ou revelar que a divisão de §4.1 é a única que fecha; o custo é uma tarefa de álgebra de expoentes em frações exatas, com critério de morte natural: `K*` fora do intervalo em algum `(d, M)`.
 
 [relato: os números vêm de `research/tarefas/T-295/outbox/tabelas/vaughan-faixas.saida.txt` (contagens `A1:`, `A2:`, `A3:` e `fora das faixas da tarefa`), de `vaughan-faixas-fora.csv` (`106` linhas) e de `expoentes-cadeia.saida.txt`; os decimais com vírgula são as saídas, que usam ponto decimal, com separador brasileiro: `3.553e-14` impresso como `3,553e−14`.]
+
+## Decisão de critico-t295 em 2026-11-23
+
+- **encaminhada** 2 (Divisao de Vaughan com U = V = D^(1/6) so teve a algebra dos termos secundarios conferida; K* e Lambda_0 de RES-T-292 4.3 (b)-(f) nao foram refeitos com M pequeno): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo pesquisa'
+- **recusada** 1 (Tarefa T-295 copiou a faixa de blocos diádicos de RES-T-292 4.3 (2D^(2/3)) para elementos que 4.1 delimita em 2,001D^(2/3); criterio de morte literal disparou por isso): nao selecionada pelo revisor

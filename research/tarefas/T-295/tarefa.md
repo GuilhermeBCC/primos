@@ -4,14 +4,14 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-295
-estado_operacional: resultado_entregue
+estado_operacional: em_conformidade
 papel: agente-cientifico
 lab: LAB-P007-LEI-PARABOLICA-R3
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: abandona se algum termo da enumeração cair fora das duas faixas (então a classificação por leitura está errada e a cadeia perde um passo), ou se a enumeração não reproduzir a identidade de `vaughan-identidade.js` com erro máximo `≤ 1e-12`.
 criado_em: 2026-11-24T01:03:25.312Z
-atualizado_em: 2026-11-24T01:21:05.674Z
+atualizado_em: 2026-11-24T01:31:17.826Z
 ---
 
 # T-295 — Conferir por enumeração a classificação em tipos I e II da decomposição de Vaughan usada em RES-T-292 §4.1

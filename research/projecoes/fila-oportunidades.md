@@ -12,7 +12,7 @@ atualizado_em: 2026-11-23
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 989.
+Total: 990.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -135,6 +135,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-987 | `defeito` | aberta | — | T-293 | 2026-11-23 | [[research/oportunidades/OP-987-res-t-292-4-2-ii-usa-lambda2-0-25-mas-o-minimo-exato-com-b-2]] |
 | OP-990 | `registro` | aberta | — | pequalnp.com 2026-11-23, research/avaliacoes/pequalnp-lemas-2026-11-23/impacto.md §3.2 | 2026-11-23 | [[research/oportunidades/OP-990-barreiras-checadas-em-lean-no-pequalnp-com-baker-gill-solova]] |
 | OP-991 | `defeito` | aberta | — | T-294 | 2026-11-23 | [[research/oportunidades/OP-991-res-t-292-4-2-e-res-t-293-4-2-aplicam-o-teorema-2-2-de-graha]] |
+| OP-992 | `pesquisa` | aberta | — | T-295 | 2026-11-23 | [[research/oportunidades/OP-992-vaughan-com-u-v-d-1-6-so-a-algebra-dos-secundarios-foi-confe]] |
 
 ## Aceitas
 

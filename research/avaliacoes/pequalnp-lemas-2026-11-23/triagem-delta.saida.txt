@@ -1,0 +1,741 @@
+fonte: delta.json campo novos_checados version 30a9804346211eae generated_at 2026-11-24T13:22:12.033Z
+lemas lidos: 532; sem plain_statement: 0
+controle positivo "petersen graph minus a vertex": 92 (L-meta-1667,L-meta-1668,L-meta-1669,L-meta-1670,L-meta-1671,L-meta-1672,L-meta-1697,L-meta-1791,L-meta-1866,L-meta-1908,L-meta-1912,L-meta-1914,L-meta-1916,L-meta-1918,L-meta-1920,L-meta-1926,L-meta-1928,L-meta-2010,L-meta-2012,L-meta-2014,L-meta-2018,L-meta-2020,L-meta-2022,L-meta-2024,L-meta-2036,L-meta-2038,L-meta-2042,L-meta-2044,L-meta-2048,L-meta-2138,L-meta-2140,L-meta-2155,L-meta-2165,L-meta-2169,L-meta-2171,L-meta-2181,L-meta-2183,L-meta-2189,L-meta-2208,L-meta-2289,L-meta-2291,L-meta-2293,L-meta-2295,L-meta-2301,L-meta-2305,L-meta-2307,L-meta-2315,L-meta-2317,L-meta-2319,L-meta-2331,L-meta-2333,L-meta-2335,L-meta-2496,L-meta-2502,L-meta-2507,L-meta-2511,L-meta-2513,L-meta-2521,L-meta-2523,L-meta-2525,L-meta-2529,L-meta-2531,L-meta-2533,L-meta-2535,L-meta-2537,L-meta-2539,L-meta-2543,L-meta-2545,L-meta-2547,L-meta-2549,L-meta-2553,L-meta-2555,L-meta-2565,L-meta-2681,L-meta-2738,L-meta-2746,L-meta-2756,L-meta-2764,L-meta-2770,L-meta-2776,L-meta-2800,L-meta-2802,L-meta-2804,L-meta-2826,L-meta-2832,L-meta-2839,L-meta-2848,L-meta-2904,L-meta-2913,L-meta-2926,L-meta-2936,L-meta-2954)
+controle de recall: nao se aplica (nenhum central neste arquivo)
+
+## contagem por frente (um lema pode cair em varias)
+A1-clique	42
+A2-monotono	22
+A3-prova-ramificacao	31
+A5-sat-eth	2
+B-teoria-dos-numeros	18
+D-nenhuma	430
+
+## contagem por programa x frente
+library A1-clique	12
+library A3-prova-ramificacao	11
+library B-teoria-dos-numeros	9
+library D-nenhuma	48
+meta_complexity A1-clique	30
+meta_complexity A2-monotono	22
+meta_complexity A3-prova-ramificacao	20
+meta_complexity A5-sat-eth	2
+meta_complexity B-teoria-dos-numeros	9
+meta_complexity D-nenhuma	382
+
+## por lema: id, programa, tipo, frentes[termos], titulo
+L-lib-260	library	known	D-nenhuma	Cleaned non-edge sanity (non-example): on the path 0-1-2-3, in (x0 OR x2)(x1 OR x3)(x0 OR x1), the dirty gate has no cleaned non-edge
+L-lib-261	library	known	D-nenhuma	Merge cost sanity: x0 AND NOT(x1 OR x2) on 3 inputs has merge cost J_1 - S1 = 1
+L-lib-262	library	known	D-nenhuma	Merge cost sanity: x0 AND NOT(x1 OR x2) needs exactly 3 gates with at most one NOT gate
+L-lib-263	library	known	D-nenhuma	Merge cost sanity: x0 AND NOT(x1 OR x2) has S1 = 2 (up-set split: two NOT-free faces and the carving)
+L-lib-264	library	known	D-nenhuma	Merge cost sanity: on 4 inputs, f = (x3 ? x0 x1 x2 : x0 OR x1 OR x2) has S1 = 3
+L-lib-265	library	known	D-nenhuma	Merge cost sanity: on 4 inputs, f = (x3 ? x0 x1 x2 : x0 OR x1 OR x2) has a 7-gate fan-in-2 list with at most one NOT
+L-lib-266	library	known	D-nenhuma	Merge cost sanity: the constant false on 3 inputs has merge cost -1 (J_1 = 0, S1 = 1, an artifact of the +1)
+L-lib-267	library	known	A1-clique[cover]	Carried product sanity: in the 5-cycle star circuit over the cover {0,2,3}, the star AND at vertex 0 carries exactly the edges 01 and 04
+L-lib-268	library	known	A1-clique[cover]	Carried product sanity: in the 5-cycle star circuit over the cover {0,2,3}, every edge has a carrier
+L-lib-269	library	known	D-nenhuma	Carried product sanity: in a fixed 8-gate AND/OR circuit for the 5-cycle, the three AND gates carry {01}, {04, 34} and {12, 23}
+L-lib-270	library	known	D-nenhuma	Carried product sanity: on the path 0-1-2, an AND gate can own the edge 01 without carrying it (it is not live there)
+L-lib-271	library	known	D-nenhuma	Carried product sanity: on the path 0-1-2, two listings of the same circuit x0x1 OR x1(x0 OR x2) give different carried products
+L-lib-272	library	known	D-nenhuma	Top form sanity: a fixed 22-gate AND/OR circuit computes the edge function of an 11-vertex graph with no 4-cycle
+L-lib-273	library	known	D-nenhuma	Top form sanity: a fixed 22-gate AND/OR circuit for an 11-vertex graph has exactly one junk AND gate (gate 15)
+L-lib-274	library	known	D-nenhuma	Top form sanity: a fixed 22-gate AND/OR circuit for an 11-vertex graph is in top form
+L-lib-275	library	known	A3-prova-ramificacao[leaf|leaves]	Top form sanity: a fixed 8-gate AND/OR circuit computes the edge function of the net (triangle with three pendant leaves)
+L-lib-276	library	known	A3-prova-ramificacao[leaf]	Top form sanity (non-example): a fixed 8-gate AND/OR circuit for the net is not in top form
+L-lib-277	library	known	D-nenhuma	Syntactic multilinearity sanity: (x0 OR x1) AND (x2 OR x3) is syntactically multilinear
+L-lib-278	library	known	D-nenhuma	Syntactic multilinearity sanity: an AND reading the same input twice is not syntactically multilinear
+L-lib-279	library	known	D-nenhuma	Syntactic multilinearity sanity: (x0 OR x1) AND (x1 OR x2) is not syntactically multilinear
+L-lib-280	library	known	D-nenhuma	Syntactic multilinearity sanity: the star circuit for the triangle incidence function is syntactically multilinear
+L-lib-281	library	known	D-nenhuma	Syntactic multilinearity sanity: the star circuit computes the triangle incidence function
+L-lib-282	library	known	D-nenhuma	Syntactic multilinearity sanity: (OR of the 3 points) AND (OR of the 3 lines) is syntactically multilinear
+L-lib-283	library	known	D-nenhuma	Syntactic multilinearity sanity: (OR of the 3 points) AND (OR of the 3 lines) does not compute the triangle incidence function
+L-lib-284	library	known	D-nenhuma	Top form names sanity: in a fixed 22-gate AND/OR circuit for an 11-vertex graph, the cone gates of the junk AND gate 15 are gates 13 and 14
+L-lib-285	library	known	D-nenhuma	Top form names sanity: in a fixed 22-gate AND/OR circuit for an 11-vertex graph, no vertex is a single-input side of a top reaching gate 15 (formU is empty)
+L-lib-286	library	known	D-nenhuma	NoFourCycle bridge: 'two distinct vertices share at most one neighbour' iff 'no 4 distinct vertices a, b, c, d with ab, bc, cd, da edges'
+L-lib-287	library	known	A1-clique[cover]	Heptad cover sanity: on the Fano plane, with every incident pair forbidden, the heptad cover number is 7
+L-lib-288	library	known	A1-clique[cover|covers]	Heptad cover sanity: on the Fano plane, with no pair forbidden, the heptad cover number is 1
+L-lib-289	library	known	A1-clique[cover]	Heptad cover sanity: the Singer plane of order 3 (lines {l, l+1, l+3, l+9} mod 13) has 234 quadrangles
+L-lib-290	library	known	A1-clique[cover]	Heptad cover sanity: in the Singer plane of order 3, every one of the 234 quadrangles misses exactly 3 lines
+L-lib-291	library	known	A1-clique[cover]	Heptad cover sanity: in the Singer plane of order 3, forbidding the two incident pairs (0,0) and (1,1) gives heptad cover number 3
+L-lib-292	library	known	A1-clique[cover]	Heptad cover sanity (non-example): a set holding point 0 and line 0, an incident pair outside the allowed set, is not compatible
+L-lib-293	library	known	A3-prova-ramificacao[leaves] B-teoria-dos-numeros[prime]	Read-k sanity: the fan-in-2 AND/OR formula (x0 AND x1) OR (x2 AND x3) on 4 inputs is read-1
+L-lib-294	library	known	A3-prova-ramificacao[leaves] B-teoria-dos-numeros[prime]	Read-k sanity: the fan-in-2 AND/OR circuit (x0 AND x1) AND (x0 OR x1) on 2 inputs is read-2
+L-lib-295	library	known	A3-prova-ramificacao[leaves] B-teoria-dos-numeros[prime]	Read-k sanity (non-example): the fan-in-2 AND/OR circuit (x0 AND x1) AND (x0 OR x1) on 2 inputs is not read-1
+L-lib-296	library	known	D-nenhuma	Double re-read sanity: the 27-gate fan-in-2 AND/OR star circuit for the Fano incidence function has an empty double re-read set
+L-lib-297	library	known	D-nenhuma	Double re-read sanity: a fixed 29-gate fan-in-2 AND/OR circuit on the Fano plane has double re-read set exactly the pairs (2,9) and (5,9)
+L-lib-298	library	known	D-nenhuma	Generic rejection sanity: the Fano plane has no generic maximal false input (each side of size at least 2)
+L-lib-299	library	known	D-nenhuma	Generic rejection sanity: the Singer plane of order 3 has exactly 468 generic maximal false inputs
+L-lib-300	library	known	D-nenhuma	Generic rejection sanity: on the Singer plane of order 3, the fan-in-unbounded AND/OR star circuit rejects every generic maximal false input
+L-lib-301	library	known	D-nenhuma	Generic rejection sanity: on the Singer plane of order 3, the OR of all line inputs rejects no generic maximal false input
+L-lib-302	library	known	D-nenhuma	Cross AND sanity: on the 4-cycle with marked side {1,3}, the fan-in-2 AND/OR circuit (x0 OR x2) AND (x1 OR x3) has no cross AND
+L-lib-303	library	known	D-nenhuma	Cross AND sanity: the fan-in-2 AND/OR circuit (x0 OR x2) AND (x1 OR x3) computes the edge function of the 4-cycle 0-1-2-3-0
+L-lib-304	library	known	D-nenhuma	Cross AND sanity: the 4-cycle has a fan-in-2 AND/OR circuit with at most 3 gates and no cross AND (marked side {1,3})
+L-lib-305	library	known	D-nenhuma	Cross AND sanity: with marked side {1}, the gate x0 AND (x0 OR x1) is a cross AND
+L-lib-306	library	known	D-nenhuma	Cross AND sanity (non-example): with marked side {1}, the gate x0 AND x1 is not a cross AND
+L-lib-307	library	known	A3-prova-ramificacao[leaf|leaves]	Join sanity: in the fan-in-2 AND/OR Fano star circuit, the AND of line i is a join of (p, line j) exactly when i = j and p is on line i
+L-lib-308	library	known	A3-prova-ramificacao[leaves]	Join sanity: in a fixed 10-gate fan-in-2 AND/OR circuit on 5 inputs, a junk AND and its cleaning AND are both joins in one read-2 proof tree of each flag
+L-lib-309	library	known	D-nenhuma	OR cost sanity: the sets {0,1,2} and {0,1,3} together have OR cost exactly 3, one less than apart (they share the OR of {0,1})
+L-lib-310	library	known	D-nenhuma	OR cost sanity: one set of 4 inputs has OR cost exactly 3
+L-lib-311	library	known	A1-clique[covers]	Shared block cost sanity: the 4-cycle has shared block cost exactly 3
+L-lib-312	library	known	A1-clique[covers]	Shared block cost sanity: the complete bipartite graph with sides of sizes 2 and 3 has shared block cost exactly 4
+L-lib-313	library	known	A1-clique[covers] A3-prova-ramificacao[leaves]	Shared block cost sanity: a 6-vertex graph made of two stars sharing two leaves has shared block cost at most 6
+L-lib-314	library	known	A1-clique[covers]	Shared block cost sanity: for every graph the shared block cost is at most the biclique block cost
+L-lib-315	library	known	D-nenhuma	Read-2 vocabulary sanity: the Fano incidence has no two points on two common lines
+L-lib-316	library	known	D-nenhuma	Read-2 vocabulary sanity: points at wires 0 to 6 and lines at wires 7 to 13 form a layout on 14 inputs
+L-lib-317	library	known	D-nenhuma	Read-2 vocabulary sanity (non-example): two points both on two common lines break the no-two-common-lines condition
+L-lib-318	library	known	A3-prova-ramificacao[leaves]	Read-2 vocabulary sanity: in a 3-gate fan-in-2 AND/OR circuit, the skeleton AND over leaves 0 and 1 is a read-2 tree of the incidence
+L-lib-319	library	known	D-nenhuma	Read-2 vocabulary sanity: the single gate x0 AND x1 is sound on two points and two lines for the incidence of one point with one line
+L-lib-320	library	known	D-nenhuma	Read-2 vocabulary sanity (non-example): the single gate x0 OR x1 is not sound on two points and two lines
+L-lib-321	library	known	A3-prova-ramificacao[leaf]	Read-2 vocabulary: a shape template fits a skeleton at a layout exactly when its dual fits at the transposed layout
+L-lib-322	library	known	D-nenhuma	Plane of order q: some fan-in-2 AND/OR circuit with no constants computes incidence, is read-2, and has at most N(q+2) gates
+L-lib-323	library	known	D-nenhuma	Core sanity: a fixed 30-gate fan-in-2 AND/OR circuit for the Fano incidence has two maximal cores, each accepting 3 incidences, cones sharing 3 gates, union 8
+L-lib-324	library	known	D-nenhuma	Core sanity: a fixed 30-gate fan-in-2 AND/OR circuit computes the incidence function of the Fano plane
+L-lib-325	library	known	D-nenhuma	Core sanity: a fixed 30-gate AND/OR circuit on the Fano incidence has every gate reading exactly two earlier wires and no constants
+L-lib-326	library	known	D-nenhuma	Point types sanity: if C is false at every one-point negative, a frame of g views has at most 2^g - 1 point types
+L-lib-327	library	known	D-nenhuma	Point types sanity: the single-view frame of C has exactly one point type when C is false at every one-point negative
+L-lib-328	library	known	D-nenhuma	Point types sanity: on the Fano plane at level 1, a two-view frame of the incidence function has exactly 2 point types
+L-lib-329	library	known	B-teoria-dos-numeros[factor]	Factor substitution sanity: in a fixed 13-gate fan-in-2 AND/OR circuit, the OR closure of gate 2 is exactly gates 3 and 4
+L-lib-330	library	known	B-teoria-dos-numeros[factor]	Factor substitution sanity: in a fixed 13-gate fan-in-2 AND/OR circuit, the frontier of gate 2 is exactly gate 5
+L-lib-331	library	known	A3-prova-ramificacao[leaves] B-teoria-dos-numeros[factor]	Factor substitution sanity: substituting wire 7 for every read of gate 2 in a fixed 13-gate AND/OR circuit leaves its function unchanged
+L-lib-332	library	known	B-teoria-dos-numeros[factor]	Factor substitution sanity: that substitution in a fixed 13-gate AND/OR circuit drops the live size from 13 to 12
+L-lib-333	library	known	B-teoria-dos-numeros[factor]	Factor substitution sanity: in a fixed 35-gate fan-in-2 AND/OR circuit on the Fano incidence, the frontier of gate 3 is exactly gates 5 and 6
+L-lib-334	library	known	B-teoria-dos-numeros[factor]	Factor substitution sanity: substituting at gate 3 in a fixed 35-gate AND/OR circuit on the Fano incidence drops the live size to 34
+L-meta-314	meta_complexity	helper	D-nenhuma	Cycles: no least circuit of the cycle on n >= 5 vertices has a NOT gate, and every gate computes an edge OR, a star OR or a tying-block piece
+L-meta-1338	meta_complexity	helper	D-nenhuma	Combined line-degree-3 bound given the diagonal lemma: incidences at most 888 size + 9 N + 444 for every AND/OR circuit of line-degree 3
+L-meta-1389	meta_complexity	helper	D-nenhuma	One NOT gate saves nothing on the plane of order 2: fan-in-two AND/OR/NOT lists with at most one NOT gate for its seven line-ORs need at least 14 gates
+L-meta-1390	meta_complexity	helper	D-nenhuma	Line-degree 3, unconditional: every AND/OR circuit of line-degree at most 3 computing the incidence function has at most 888 size + 9N + 444 incidences
+L-meta-1391	meta_complexity	helper	D-nenhuma	Line-degree 3, unconditional, below the incidence function: a circuit true only at incident inputs accepts at most 888 size + 9N + 444 incident pairs
+L-meta-1402	meta_complexity	helper	A2-monotono[monotone] A3-prova-ramificacao[probe]	Probe: with each input of the 5-cycle replaced by an OR of two fresh inputs, monotone fan-in-two AND/OR formulas need depth at least 5
+L-meta-1415	meta_complexity	helper	A2-monotono[monotone]	One NOT gate saves nothing on 10 monotone functions of five inputs (shard 01 of 18), fan-in-two AND/OR/NOT lists
+L-meta-1417	meta_complexity	helper	A2-monotono[monotone]	One NOT gate saves nothing on 10 monotone functions of five inputs (shard 02 of 18), fan-in-two AND/OR/NOT lists
+L-meta-1423	meta_complexity	helper	A2-monotono[monotone]	One NOT gate saves nothing on 10 monotone functions of five inputs (shard 05 of 18), fan-in-two AND/OR/NOT lists
+L-meta-1427	meta_complexity	helper	A2-monotono[monotone]	One NOT gate saves nothing on 10 monotone functions of five inputs (shard 07 of 18), fan-in-two AND/OR/NOT lists
+L-meta-1433	meta_complexity	helper	A2-monotono[monotone]	One NOT gate saves nothing on 10 monotone functions of five inputs (shard 10 of 18), fan-in-two AND/OR/NOT lists
+L-meta-1439	meta_complexity	helper	A2-monotono[monotone]	One NOT gate saves nothing on 10 monotone functions of five inputs (shard 13 of 18), fan-in-two AND/OR/NOT lists
+L-meta-1441	meta_complexity	helper	A2-monotono[monotone]	One NOT gate saves nothing on 10 monotone functions of five inputs (shard 14 of 18), fan-in-two AND/OR/NOT lists
+L-meta-1443	meta_complexity	helper	A2-monotono[monotone]	One NOT gate saves nothing on 10 monotone functions of five inputs (shard 15 of 18), fan-in-two AND/OR/NOT lists
+L-meta-1447	meta_complexity	helper	A2-monotono[monotone]	One NOT gate saves nothing on 10 monotone functions of five inputs (shard 17 of 18), fan-in-two AND/OR/NOT lists
+L-meta-1449	meta_complexity	helper	A2-monotono[monotone]	One NOT gate saves nothing on 10 monotone functions of five inputs (shard 18 of 18), fan-in-two AND/OR/NOT lists
+L-meta-1483	meta_complexity	helper	D-nenhuma	Heawood graph (the Fano plane's point-line graph), unconditional: every AND/OR circuit for its edge function has at least 20 gates
+L-meta-1484	meta_complexity	helper	D-nenhuma	Plane of order 3, unconditional: every AND/OR circuit for its point-line edge function has at least 38 gates
+L-meta-1485	meta_complexity	helper	D-nenhuma	In a least AND/OR circuit for the edge function of a graph with an edge, every non-output gate below the function is read by exactly one gate, an OR gate
+L-meta-1490	meta_complexity	helper	D-nenhuma	No 4-cycle, least top-form AND/OR circuit for an edge function: each top's sides form a star, and each edge off the stars is true at a junk AND under a top
+L-meta-1491	meta_complexity	helper	A1-clique[vertex cover|cover]	No 4-cycle, least top-form AND/OR circuit for an edge function: an upper bound on edges, tops, junk ANDs and OR gates, and a cover bound by the centred tops
+L-meta-1492	meta_complexity	helper	A1-clique[cover]	No 4-cycle, least top-form AND/OR circuit with one junk AND g: a cover of the tops' cross pairs with forced centres, plus a penalty, is at most the centred tops
+L-meta-1495	meta_complexity	helper	D-nenhuma	In a least AND/OR circuit for a graph's edge function, no non-output gate computes the same function as an earlier gate or as an input variable
+L-meta-1496	meta_complexity	helper	D-nenhuma	In an AND/OR circuit with gates reading exactly two earlier wires, an OR cone cut at a gate set Z has at most one more stop wire than OR gates outside Z
+L-meta-1498	meta_complexity	helper	D-nenhuma	Least top-form AND/OR circuit for an edge function: non-output gates below it have one reader, an OR below it; output unread; OR below = AND below - 1
+L-meta-1499	meta_complexity	helper	D-nenhuma	Least AND/OR circuit for an edge function with an AND below it inside an AND's cone: another least one has fewer nested AND pairs and the same junk AND count
+L-meta-1500	meta_complexity	helper	D-nenhuma	Order 3 plane, line-degree at most 1: every fan-in-two AND/OR list false off incidence on arcs, true at incident pairs, has at least 64 gates
+L-meta-1501	meta_complexity	helper	D-nenhuma	Every least AND/OR circuit for the edge function of a graph with an edge has a least one in top form with the same size and the same number of junk AND gates
+L-meta-1502	meta_complexity	helper	D-nenhuma	AND/OR circuit with gates reading exactly two earlier wires: inputs under an OR cone cut at gate set Z form at most (OR gates outside Z) + 1 allowed blocks
+L-meta-1503	meta_complexity	helper	D-nenhuma	Least top-form AND/OR circuit for an edge function with one junk AND g: a top with an empty side reads g, and its other side is nonempty with g AND x_w below it
+L-meta-1504	meta_complexity	helper	A2-monotono[monotone]	Arcs at line-degree 1: if OR of (y_l AND t_l), t_l monotone, is below incidence on arcs and true at incident pairs, then t_l is the OR of l on arcs
+L-meta-1505	meta_complexity	helper	D-nenhuma	No 4-cycle, least top-form AND/OR circuit with one junk AND g: every top operand reaching g through ORs with nonempty S reaches a mixing gate reading g
+L-meta-1506	meta_complexity	helper	D-nenhuma	No 4-cycle, least top-form AND/OR circuit with one junk AND g: the other input y of a mixing gate reading g fixes what the tops through it carry
+L-meta-1507	meta_complexity	helper	A2-monotono[monotone] A3-prova-ramificacao[probe]	Probe: every monotone fan-in-two AND/OR formula for the edge function of the Petersen graph has depth at least 5
+L-meta-1510	meta_complexity	helper	D-nenhuma	AND/OR circuits of fan-in at most two on N points and N lines: one with gate count at most 9 s + 1, line-degree at most 2, below it, equal where echo is 1 or 2
+L-meta-1511	meta_complexity	helper	D-nenhuma	AND/OR circuits of fan-in at most two, true only where an incident point and line are on: at most 432 s + 2N + 48 incident pairs with echo 1 or 2 accepted
+L-meta-1512	meta_complexity	helper	D-nenhuma	AND/OR lists of fan-in at most two: a wire false off M and true at a test for each point of A inside M forces at least |A| - 1 joining OR gates
+L-meta-1513	meta_complexity	helper	D-nenhuma	AND/OR/NOT lists of fan-in at most two, exactly one NOT gate on gate h, h true on every co-set, set-ORs: at least m q - Lambda + k + 2 + E gates
+L-meta-1514	meta_complexity	helper	D-nenhuma	Sides meeting pairwise in single vertices: an AND of two ORs of points false on all three co-sides holds at a side point plus its vertex for at most one side
+L-meta-1515	meta_complexity	helper	D-nenhuma	AND/OR/NOT lists of fan-in at most two, exactly one NOT gate, on gate h: an AND/OR list with gate count at most |C| - k - 2 matches the outputs where h is true
+L-meta-1516	meta_complexity	helper	D-nenhuma	AND/OR lists of fan-in at most two with outputs OR(M) for the 13 lines of Z13 on an upward closed D: at least 3|Lam| + max(13 - |Lam|, a) gates
+L-meta-1517	meta_complexity	helper	D-nenhuma	AND/OR/NOT lists of fan-in at most two, one NOT gate on gate h true on every co-line, 13 line-ORs on Z13: at least k + 2 + 3|Lam| + max(13 - |Lam|, a) gates
+L-meta-1518	meta_complexity	helper	D-nenhuma	AND/OR/NOT lists of fan-in at most two, one NOT gate on gate h true on co-lines and at 3 collinear points, 13 line-ORs on Z13: at least 38 + k + max(1, a) gates
+L-meta-1519	meta_complexity	helper	D-nenhuma	AND/OR/NOT lists of fan-in at most two, one NOT gate on gate h true on every co-line and at one point, 13 line-ORs on Z13: at least 29 + k + max(4, a) gates
+L-meta-1520	meta_complexity	helper	D-nenhuma	Z13 with lines {t, t+1, t+3, t+9}: inputs true at 0, 1 or 3 or false only inside a line number 7170, form an up-set, and add just two inputs
+L-meta-1521	meta_complexity	helper	D-nenhuma	AND/OR lists of fan-in at most two on Z13: a wire true at two of the single points 0, 1, 3 is true off every line but {0, 1, 3, 9}
+L-meta-1522	meta_complexity	helper	D-nenhuma	AND/OR lists of fan-in at most two on Z13, a wire false off {0, 1, 3, 9}, true at points 0, 1, 3: two distinct OR gates false off it, true at two, at all three
+L-meta-1523	meta_complexity	helper	D-nenhuma	AND/OR lists of fan-in at most two, line-ORs on Dom0 in Z13: a set of OR gates of size 36, three per line other than {0, 1, 3, 9}, each false off its line
+L-meta-1524	meta_complexity	helper	D-nenhuma	Lists of OR gates of fan-in at most two whose outputs equal the OR over each of the 13 lines of Z13 on Dom0 have at least 39 gates
+L-meta-1525	meta_complexity	helper	D-nenhuma	AND/OR lists of fan-in at most two whose outputs equal the OR over each of the 13 lines of Z13 on Dom0 have at least 39 gates
+L-meta-1526	meta_complexity	helper	D-nenhuma	AND/OR/NOT lists of fan-in at most two, one NOT gate on gate h true at points 0, 1, 3 and every co-line, 13 line-ORs on Z13: at least 41 + k gates
+L-meta-1527	meta_complexity	helper	D-nenhuma	Model bridge: a fan-in-2 AND/OR circuit (Monotone2) for an edge function gives a no-constant, fan-in-exactly-2 AND/OR circuit (IsAO2) for it, no larger
+L-meta-1528	meta_complexity	helper	A1-clique[cover|covers]	No 4-cycle, least top-form AND/OR circuit with one junk AND g: edges, a cover, mixing and cone OR gates, twice the centreless tops, at most gates plus |U*| + 1
+L-meta-1529	meta_complexity	helper	D-nenhuma	No 4-cycle, W the vertices meeting every clause {p, q} with p in P, q in Q: a W vertex in P misses Q and sees all of Q; P and Q's common points see all of W
+L-meta-1530	meta_complexity	helper	D-nenhuma	No 4-cycle, W the vertices meeting every clause {p, q}, p in P, q in Q: at most one W vertex in P if |Q| >= 2, edges at W fixed, at most one W neighbour
+L-meta-1532	meta_complexity	helper	A1-clique[vertex cover|cover|tau]	Removing a set U of edges all through one vertex x lowers the least vertex cover size by at most one: tau(G) <= tau(G minus U) + 1
+L-meta-1533	meta_complexity	helper	D-nenhuma	No 4-cycle, U a set of edges, Y vertices y with xy in U: a set B of 2 or more vertices with a common neighbour c joined to it outside U meets Y at most once
+L-meta-1534	meta_complexity	helper	D-nenhuma	Normalization: a fan-in-two AND/OR list right on a domain with all singletons for ORs of sets has a normalized list of no more gates
+L-meta-1535	meta_complexity	helper	D-nenhuma	Normalized fan-in-two AND/OR lists, sets meeting pairwise at most once: if each output has a core-hitting zero input, gates >= sum (|S_w| - 1)
+L-meta-1538	meta_complexity	helper	D-nenhuma	Conditional on Boolean sums: OR over l of (y_l AND G_l) is incidence, G_l on a fan-in-two AND/OR point list: the list has at least |E| - N gates
+L-meta-1539	meta_complexity	helper	B-teoria-dos-numeros[finite field]	Lines missing fewer than q/2 points of an affine plane reach outside every set of at most q/2 values of m a + b
+L-meta-1540	meta_complexity	helper	D-nenhuma	Plane of order q >= 2, T0 = q points of a line M0: inputs true on T0 or false only inside a line add two to those true on T0, and form an up-set
+L-meta-1541	meta_complexity	helper	D-nenhuma	Plane of order q >= 2, q points T0 of a line M0: a map of T0 with no fixed point or 2-cycle exists iff q >= 3, and its rotor bases give no conflict
+L-meta-1542	meta_complexity	helper	D-nenhuma	AND/OR lists of fan-in at most two on a plane of order q >= 2: a wire true at two single points of a line M0 is true off every other line
+L-meta-1543	meta_complexity	helper	A1-clique[vertex cover|cover] A3-prova-ramificacao[leaves]	Every fan-in-two AND/OR/NOT circuit for the 7-cycle 0..6 with leaves 7, 8, 9 at 0, 1, 2 has at least 14 gates
+L-meta-1544	meta_complexity	helper	D-nenhuma	Plane of order q >= 2, AND/OR lists of fan-in at most two with outputs OR over each line on an up-set D: at least q|Lam| + max(N - |Lam|, a) gates
+L-meta-1547	meta_complexity	helper	A1-clique[vertex cover|cover] A3-prova-ramificacao[leaves]	Every fan-in-two AND/OR/NOT circuit for the 7-cycle 0..6 with leaves 7, 8, 9 at 0, 1, 4 has at least 14 gates
+L-meta-1549	meta_complexity	helper	A1-clique[vertex cover|cover]	Every fan-in-two AND/OR/NOT circuit for the theta graph joining 0 and 1 by paths 0-2-3-1, 0-4-5-6-1, 0-7-8-9-1 has at least 15 gates
+L-meta-1550	meta_complexity	helper	D-nenhuma	Plane of order q >= 3, q points T0 of a line: lists of OR gates of fan-in at most two right on each line-OR on Dom0 have at least N q gates
+L-meta-1552	meta_complexity	helper	D-nenhuma	Plane of order q >= 3, q points T0 of a line: AND/OR lists of fan-in at most two right on each line-OR on Dom0 have at least N q gates
+L-meta-1553	meta_complexity	helper	D-nenhuma	Plane of order q >= 3, AND/OR/NOT lists of fan-in at most two, one NOT gate on gate h true at q points of line M0 and its co-line: at least N q + k + 2 gates
+L-meta-1554	meta_complexity	helper	D-nenhuma	Z13 with lines {t, t+1, t+3, t+9}: inputs true at a cross pair are those with true points in no line through 0, number 8134, form an up-set
+L-meta-1555	meta_complexity	helper	D-nenhuma	Z13 with lines {t, t+1, t+3, t+9} and a given table of bases: tests in Dz, 12 lines conflict-free, M_12 conflicts only with M_3 and M_5
+L-meta-1557	meta_complexity	helper	D-nenhuma	AND/OR lists of fan-in at most two, sets L, M meeting in one point: a gate false off L and off M, true at tests of two points of L, has an AND gate below it
+L-meta-1558	meta_complexity	helper	D-nenhuma	AND/OR lists of fan-in at most two whose outputs equal the OR over each of the 13 lines of Z13 on inputs true at a cross pair have at least 39 gates
+L-meta-1559	meta_complexity	helper	D-nenhuma	AND/OR/NOT lists of fan-in at most two, one NOT gate on gate h true at every cross pair of Z13, 13 line-ORs: at least 41 + k gates
+L-meta-1560	meta_complexity	helper	A2-monotono[monotone]	Plane of order 4 on Z21, T three points on no line: a monotone function equals a line-OR on inputs true on T iff it passes 3 kinds of tests, 78 in all
+L-meta-1561	meta_complexity	helper	D-nenhuma	Plane of order 4 on Z21, triangle T = {0, 1, 2}: oriented bases give exactly 12 conflicting line pairs, and 12 is the least over the 2^9 choices
+L-meta-1562	meta_complexity	helper	A2-monotono[monotone]	Negation of L-meta-991: Search: a monotone list with wires below set-ORs firing on a base plus any set point, with fewer gates than the cross-family count allow
+L-meta-1563	meta_complexity	helper	D-nenhuma	Z13 with lines {t, t+1, t+3, t+9}: inputs true at 0, at 1, or everywhere off M_0 form an up-set of exactly 6148, holding every co-line
+L-meta-1564	meta_complexity	helper	D-nenhuma	Z13 with lines {t, t+1, t+3, t+9}: the test inputs of the system A* lie in F01 and meet their line only at their point
+L-meta-1565	meta_complexity	helper	D-nenhuma	Z13 with lines {t, t+1, t+3, t+9}, LS = {4, 10, 12}, MS = {1, 5, 11}: incidence facts of these six lines with M_0
+L-meta-1566	meta_complexity	helper	D-nenhuma	Z13 with lines {t, t+1, t+3, t+9} and tests A*: 21 mutual pairs, M_0 with all and LS with MS; cliques of 3 or more are {M_0, l, m}
+L-meta-1567	meta_complexity	helper	D-nenhuma	AND/OR lists of fan-in at most two on Z13, no constants, outputs line-ORs on F: gates + sum of (merges per gate - 1) equals 39 + E
+L-meta-1568	meta_complexity	helper	D-nenhuma	AND/OR lists of fan-in at most two on Z13: a wire alive for two lines with two witness points on each makes the lines point at each other
+L-meta-1569	meta_complexity	helper	D-nenhuma	Z13 lines: for cliques C(i) of the graph with edges M_0 to all and LS to MS, sum of (|C(i)| - 1)^+ counts those holding M_0 plus those with an LS-MS pair
+L-meta-1570	meta_complexity	helper	D-nenhuma	AND/OR lists of fan-in at most two, no constants, line-ORs right on F01 in Z13: the output of M_0 is a gate, false off M_0 only among co-lines
+L-meta-1572	meta_complexity	helper	D-nenhuma	AND/OR lists of fan-in at most two, no constants, Z13: a wire alive for M_l and M_m true at two tests of M_l has an AND atom seeing a point off 0 and c
+L-meta-1573	meta_complexity	helper	D-nenhuma	AND/OR lists of fan-in at most two on Z13: a wire alive for a line of MS and true at a test of M_l, l in LS, is alive for no other LS line (and the mirror)
+L-meta-1574	meta_complexity	helper	D-nenhuma	AND/OR lists of fan-in at most two, no constants, Z13: two gates each a merge for both of two lines need two AND atoms seeing each line off the meet
+L-meta-1575	meta_complexity	helper	A1-clique[covers|covering]	AND/OR lists of fan-in at most two, no constants, Z13, six lines in one class: at least as many covering AND gates as gates merging an LS and an MS line
+L-meta-1576	meta_complexity	helper	D-nenhuma	AND/OR lists of fan-in at most two whose outputs equal the OR over each of the 13 lines of Z13 on F01 (true at 0, at 1, or off M_0) have at least 37 gates
+L-meta-1577	meta_complexity	helper	D-nenhuma	AND/OR lists of fan-in at most two, no constants, Z13: a wire alive for M_0 and M_t, true at two tests of M_0, has an AND atom alive for both seeing 3 or 9
+L-meta-1578	meta_complexity	helper	D-nenhuma	AND/OR lists of fan-in at most two, no constants, Z13: the earliest AND gate alive for M_0, M_l, M_m and true off M_0 plus 3 or 9 splits across its two wires
+L-meta-1579	meta_complexity	helper	D-nenhuma	AND/OR lists of fan-in at most two on Z13: an AND gate u AND v, u alive for M_l and M_m, true at a test off 0 and c, has an earlier AND atom of u true there
+L-meta-1580	meta_complexity	helper	D-nenhuma	AND/OR lists of fan-in at most two whose outputs equal the OR over each of the 13 lines of Z13 on F01 (true at 0, at 1, or off M_0) have at least 38 gates
+L-meta-1581	meta_complexity	helper	D-nenhuma	AND/OR/NOT lists of fan-in at most two, one NOT gate on gate h true at points 0, 1 and off M_0, 13 line-ORs on Z13: at least 40 + k gates
+L-meta-1582	meta_complexity	helper	D-nenhuma	Plane of order q >= 3, m points T0 of a line, m >= 3, m <= q: Dom0 (true on T0 or off M0) is an up-set holding every co-line and the line-OR tests
+L-meta-1583	meta_complexity	helper	D-nenhuma	Plane of order q >= 3, m points T0 of a line M0, m >= 3, m <= q: an m-cycle of T0 exists and its rotor bases are valid, no two other lines conflicting
+L-meta-1584	meta_complexity	helper	D-nenhuma	AND/OR lists of fan-in at most two on a plane of order q >= 3, m >= 2: a wire true at two single points of T0 on M0 is true off every other line
+L-meta-1587	meta_complexity	helper	D-nenhuma	AND/OR lists of fan-in at most two, plane of order q >= 3, m >= 3: a node false off M0 and off a line L meeting M0 at y has OR-top inputs only at y
+L-meta-1588	meta_complexity	helper	D-nenhuma	AND/OR lists of fan-in at most two, plane of order q >= 3, m >= 3: each rim point of M0 is an OR-top input of o or of a chosen child of a rim-carrying AND
+L-meta-1589	meta_complexity	helper	D-nenhuma	AND/OR lists of fan-in at most two, plane of order q >= 3, m >= 1 core points: q + 1 - m is at most the rim-carrying AND gates plus the stranded OR gates
+L-meta-1590	meta_complexity	helper	D-nenhuma	Plane of order q >= 3, m >= 3, m <= q points T0 of a line M0: AND/OR lists of fan-in at most two right on each line-OR on Dom0(m) have at least N q gates
+L-meta-1591	meta_complexity	helper	D-nenhuma	Plane of order q >= 3, AND/OR/NOT lists of fan-in at most two, one NOT gate on gate h true at 3 points of a line and its co-line: at least N q + k + 2 gates
+L-meta-1592	meta_complexity	helper	A1-clique[vertex cover|cover|tau] A3-prova-ramificacao[leaf]	Leaf step, edge function plus OR-variables, max degree 3, cycles at least 7: at least |A|+|E|+tau-1 fan-in-two AND/OR/NOT gates, G - l to G
+L-meta-1594	meta_complexity	helper	D-nenhuma	Conditional on constant propagation and the k-window count: one-NOT AND/OR/NOT lists, fan-in two: min(|y|, |S|) - 1 gates with single points in S
+L-meta-1595	meta_complexity	helper	D-nenhuma	Conditional on constant propagation and the sum bound: one-NOT AND/OR/NOT lists, fan-in two: each set S missing y has |S| - 1 gates with P_y in S
+L-meta-1598	meta_complexity	helper	D-nenhuma	AND/OR circuits, any fan-in: a wire true at 1_U with every AND gate of its OR closure false there is true at some single input of U
+L-meta-1599	meta_complexity	helper	D-nenhuma	In a circuit of AND and OR gates of any fan-in for the edge function of a graph, every edge is owned by some AND gate
+L-meta-1600	meta_complexity	helper	D-nenhuma	No 4-cycle, AND/OR gates of fan-in at most two: an AND gate true only where the edge function is true owns a star of edges
+L-meta-1601	meta_complexity	helper	A1-clique[vertex cover|cover|tau]	Conditional on the clean bound for graphs with no 4-cycle: clean AND/OR fan-in-two circuits on girth-5 graphs have at least |E| + tau - 1 gates
+L-meta-1602	meta_complexity	helper	A1-clique[vertex cover|cover|tau]	Conditional on the clean bound: no 4-cycle, AND/OR fan-in two, AND gates false at single inputs and non-edge pairs: >= |E| + tau - 1 gates
+L-meta-1603	meta_complexity	helper	D-nenhuma	AND/OR fan-in two, right at weight at most 2, AND gates false at single inputs: each edge has a carrier, and it splits the edge across its two sides
+L-meta-1610	meta_complexity	helper	D-nenhuma	AND/OR lists of fan-in at most two, earlier wires, sets L, M meeting in one point: gates merging blocks for both have at most min(|D(L, M)|, |D(M, L)|) members
+L-meta-1611	meta_complexity	helper	D-nenhuma	AND/OR lists of fan-in at most two, plane of order q >= 3, m >= 3, wire false off M0 and true at m points of it: exactly m - 1 core merges, each joining two
+L-meta-1612	meta_complexity	helper	D-nenhuma	AND/OR lists of fan-in at most two on Z13: if a line of LS ends in one class, at most 2 of its merges are alive for a line of MS (and the mirror)
+L-meta-1613	meta_complexity	helper	D-nenhuma	Plane of order q >= 2, AND/OR/NOT lists of fan-in at most two, one NOT gate on gate h true at co-lines: at least k + 2 + q|Lam| + max(N - |Lam|, a) gates
+L-meta-1614	meta_complexity	helper	A1-clique[covering] B-teoria-dos-numeros[factor]	Conditional on the pivot-set count: diagonal pairs at line-degree 4 with a covering factor sound off a line missing p, at most 192 (size + 2J) + 8N
+L-meta-1618	meta_complexity	helper	B-teoria-dos-numeros[factor]	Assembly: the three soundness classes of a diagonal pair give the diagonal count for fan-in-two AND/OR circuits, 400 (size + J) + 16N
+L-meta-1619	meta_complexity	helper	D-nenhuma	Order-3 plane, fan-in-two AND/OR list whose output for each line has singleton part that line: 3|B| + 2|H| <= 2 (gates) for every set B of lines
+L-meta-1620	meta_complexity	helper	A2-monotono[monotone] A3-prova-ramificacao[probe]	Probe: every monotone fan-in-two AND/OR formula for the edge function of the Heawood graph has depth at least 6
+L-meta-1622	meta_complexity	helper	D-nenhuma	Transposition: a fan-in-two AND/OR circuit with no AND of two line-dependent wires has, per line, an x-only correction of size + 3t + m gates
+L-meta-1623	meta_complexity	helper	D-nenhuma	One-line envelope at a price per cross AND: a fan-in-two AND/OR circuit with s gates and k cross ANDs has a one-line-equivalent multiplexer circuit
+L-meta-1624	meta_complexity	helper	D-nenhuma	OR-count for partial line sums: fan-in-two AND/OR wires accepting the single points of A_j and rejecting the complement of L_j need sum (|A_j| - 1) gates
+L-meta-1625	meta_complexity	helper	D-nenhuma	Incident pairs accepted by a one-line-sound fan-in-two AND/OR circuit with s gates and k cross ANDs: at most (6k+6)s + (12k^2+13k+2)m + 6k^2 + 5k
+L-meta-1628	meta_complexity	helper	D-nenhuma	Greedy arc extension: an arc off a line of a plane of order q gains one point from each of two sets of more than (|T| + 1)|T|q/2 affine points
+L-meta-1630	meta_complexity	helper	D-nenhuma	Plane of order q >= 3, points 0, 1 of a line M0: inputs true at 0, at 1 or everywhere off M0 form an up-set holding each co-line and each line test
+L-meta-1631	meta_complexity	helper	D-nenhuma	AND/OR lists of fan-in at most two, plane of order q >= 3: wires equal the line-ORs on F iff right at each co-line and a finite list of inputs
+L-meta-1632	meta_complexity	helper	D-nenhuma	AND/OR lists of fan-in at most two, plane of order q >= 3, points 0, 1: incidences of lines through 0 or 1; an input wire is false off L iff on L
+L-meta-1633	meta_complexity	helper	D-nenhuma	Plane of order q >= 3, points 0, 1 of a line M0, line tests T(t,p): two distinct lines other than M0 point at each other iff one is in LS, one in MS
+L-meta-1634	meta_complexity	helper	D-nenhuma	AND/OR lists of fan-in at most two, plane of order q >= 3: a wire false off two lines, true at tests of two points of each, makes them point at each other
+L-meta-1635	meta_complexity	helper	D-nenhuma	AND/OR lists of fan-in at most two right on F, plane of order q >= 3: a live gate's test points lie in one class; each line has exactly q merges
+L-meta-1636	meta_complexity	helper	D-nenhuma	AND/OR lists of fan-in at most two, plane of order q >= 3: a wire false off an MS line and true at a test of l in LS is true off every other LS line
+L-meta-1637	meta_complexity	helper	D-nenhuma	AND/OR lists of fan-in at most two, plane of order q >= 3: a two-sided wire has in its cone the meeting-point input or a hinge with smaller test sets
+L-meta-1638	meta_complexity	helper	D-nenhuma	AND/OR lists of fan-in at most two, plane of order q >= 3, m >= 1: the OR-top of a wire false off M0 is false there, has inputs in M0, passes its rim on
+L-meta-1639	meta_complexity	helper	D-nenhuma	AND/OR lists of fan-in at most two, plane of order q >= 3, m >= 1: a wire false off M0 and off a line L meeting M0 at y has OR-top inputs only at y
+L-meta-1640	meta_complexity	helper	D-nenhuma	AND/OR lists of fan-in at most two, plane of order q >= 3, m >= 1: each rim point of M0 is an OR-top input of o or of a chosen input of a rim-carrying AND
+L-meta-1641	meta_complexity	helper	D-nenhuma	AND/OR lists of fan-in at most two, plane of order q >= 3: unanchored blocks of M0 fall by at most one per gate, only at X*, so q - 1 <= |X*| + final ones
+L-meta-1642	meta_complexity	helper	D-nenhuma	AND/OR lists of fan-in at most two, plane of order q >= 3, a wire right on the tests of M0: q - 1 is at most the delivering AND gates plus |X*|
+L-meta-1644	meta_complexity	helper	D-nenhuma	AND/OR/NOT lists of fan-in at most two, plane of order q >= 3, exactly one NOT gate, on a gate h true at 0, at 1 and off M0: at least N q + k + 2 gates
+L-meta-1645	meta_complexity	helper	A2-monotono[monotone]	AND/OR/NOT lists of fan-in at most two, exactly one NOT gate, q >= 2, h true at 0, 1 only, false off M0: values of h and NOT h on the rows
+L-meta-1646	meta_complexity	helper	A1-clique[cover|covering]	No 4-cycle, U edges, Y vertices y with xy in U: a cover of R by single vertices and common-neighbour blocks off U has at least |R cap Y| members
+L-meta-1648	meta_complexity	helper	D-nenhuma	AND/OR/NOT lists of fan-in at most two, plane of order q >= 2, exactly one NOT gate on h true at 0, 1 only, false off M0: at least N q + k + 1 gates
+L-meta-1649	meta_complexity	helper	D-nenhuma	AND/OR/NOT lists of fan-in at most two, plane of order q >= 2, exactly one NOT gate, its input h false off a line: at least N q + k + 1 gates, + 2 if thin
+L-meta-1651	meta_complexity	helper	D-nenhuma	AND/OR/NOT lists of fan-in at most two, plane of order q >= 3, exactly one NOT gate, h true at 3 non-collinear points, AND readers: at least N q + k + 2 gates
+L-meta-1652	meta_complexity	helper	A3-prova-ramificacao[leaves]	No 4-cycle, least top-form AND/OR circuit, gates reading exactly two earlier wires: tops plus Lambda ORs at a centre pay for its leaves and blocks
+L-meta-1653	meta_complexity	helper	D-nenhuma	Each member of a minimal unhittable family of k sets lies on the secants of an arc of at most k - 1 points missing it
+L-meta-1654	meta_complexity	helper	D-nenhuma	If no arc off l turns on both G and K, every singleton point of G off l is on a secant of each arc off l turning K on
+L-meta-1655	meta_complexity	helper	D-nenhuma	AND/OR/NOT lists of fan-in at most two, exactly one NOT gate, q >= 2, cell B: wires below a line-OR on the rows see only points of the line
+L-meta-1656	meta_complexity	helper	A2-monotono[monotone]	A monotone list whose output is 0 at y and 1 at each point of S has |S| - 1 OR gates, 0 at y, whose two children each turn on with y plus a point of S
+L-meta-1657	meta_complexity	helper	D-nenhuma	AND/OR/NOT lists of fan-in at most two, q >= 3, exactly one NOT gate, h true at 3 non-collinear points, AND readers: z set to 0 loses nothing at vertices
+L-meta-1658	meta_complexity	helper	D-nenhuma	In a normalized AND/OR list, a line's core has at least half as many gates as the line has boundary wires
+L-meta-1659	meta_complexity	helper	D-nenhuma	Rung 0 arithmetic: q >= 2, N = q^2 + q + 1, c5 <= 300; the Q-bound, pencil-price and input-count inequalities in s and k give N q <= 100 s
+L-meta-1660	meta_complexity	helper	D-nenhuma	Plane of order q >= 2: fan-in-two AND/OR circuits reading earlier wires, accepting incident pairs, sound up to q lines, have at least 2N - 1 gates
+L-meta-1661	meta_complexity	helper	D-nenhuma	Exactly one NOT gate, fan-in two, earlier wires only: on {h = 1} an AND/OR list of at most |C| - k - 2 - w gates matches every output, w the AND-reader readers
+L-meta-1662	meta_complexity	helper	D-nenhuma	Projective plane order q >= 3, non-collinear v, s, p: incidences of a spoke of v with M_p, M_v, other spokes of v and lines missing v, s, p
+L-meta-1663	meta_complexity	helper	D-nenhuma	Projective plane order q >= 3, non-collinear v, s, p: no point test of M_s or M_p meets a spoke of v and M_v; none of M_v meets spokes of v and of s or p
+L-meta-1664	meta_complexity	helper	A1-clique[cover]	Petersen graph minus two vertices at distance two: no circuit of AND, OR (fan-in two) and NOT gates with at most 11 gates computes its edge function
+L-meta-1667	meta_complexity	helper	A1-clique[covering]	Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_1) computes its edge function
+L-meta-1668	meta_complexity	helper	A1-clique[covering]	Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_2) computes its edge function
+L-meta-1669	meta_complexity	helper	A1-clique[covering]	Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_3) computes its edge function
+L-meta-1670	meta_complexity	helper	A1-clique[covering]	Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_4) computes its edge function
+L-meta-1671	meta_complexity	helper	A1-clique[covering]	Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_6) computes its edge function
+L-meta-1672	meta_complexity	helper	A1-clique[covering]	Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_4, x_6) computes its edge function
+L-meta-1680	meta_complexity	helper	D-nenhuma	Deletion lemma: a fan-in-two AND/OR/NOT circuit for a non-constant function with a gate computing a constant or an input copy loses a gate
+L-meta-1690	meta_complexity	helper	D-nenhuma	Sets meeting pairwise at most once: fan-in-two AND/OR circuits with at most k cross ANDs have incidences at most (6k+6) size + (12k^2+13k+2) m + 6k^2 + 5k
+L-meta-1693	meta_complexity	helper	D-nenhuma	Plane of order 3: every two-level AND/OR list of fan-in at most two accepting incident point-line inputs and rejecting quadrangle inputs has at least 64 gates
+L-meta-1694	meta_complexity	helper	D-nenhuma	Conditional on the promise-sum count: plane of order q, AND/OR fan-in-two circuits on lines with a pencil wire per point, sound at <= q lines, have >= Nq gates
+L-meta-1695	meta_complexity	helper	D-nenhuma	If the transposition count holds: fan-in-two AND/OR circuits, pairwise-once sets, at most k cross ANDs: sum |L_j| at most (6k+6)size+(12k^2+13k+2)m+6k^2+5k
+L-meta-1697	meta_complexity	helper	D-nenhuma	If least circuits are reduced and 14 first-gate cases hold: no fan-in-two AND/OR/NOT circuit of at most 15 gates computes Petersen-minus-vertex edges
+L-meta-1700	meta_complexity	helper	D-nenhuma	Affine plane of order 4 minus verticals: an explicit fan-in-two AND/OR circuit of exactly 302 gates, line-degree at most 3, computes the incidence function
+L-meta-1701	meta_complexity	helper	D-nenhuma	Affine plane of order 4 minus verticals: an explicit fan-in-two AND/OR circuit of exactly 231 gates is right on every input with at most 2 points on
+L-meta-1702	meta_complexity	helper	D-nenhuma	Affine plane of order 4 without verticals: the explicit 231-gate AND/OR circuit of fan-in two is wrong at points {0, 3, 5} with six lines missing them on
+L-meta-1703	meta_complexity	helper	D-nenhuma	Plane of order 8: an explicit fan-in-two AND/OR circuit of exactly 711 gates agrees with the incidence function on every input with at most 2 inputs on
+L-meta-1704	meta_complexity	helper	D-nenhuma	Plane of order 8: the explicit 711-gate fan-in-two AND/OR circuit is true at points 0, 1 and line 3, where the incidence function is false
+L-meta-1705	meta_complexity	helper	D-nenhuma	Plane of order 4: an explicit fan-in-two AND/OR circuit of exactly 228 gates agrees with the incidence function on every input with at most 2 inputs on
+L-meta-1706	meta_complexity	helper	D-nenhuma	Plane of order 4: the explicit 228-gate fan-in-two AND/OR circuit is true at points 0, 1 and line 3, where the incidence function is false
+L-meta-1708	meta_complexity	helper	D-nenhuma	Part 1 of 2 of a proof of: Conjecture: circuits of AND and OR gates for the edge function of a graph with no cycle shorter than 5 have size linear in the number
+L-meta-1712	meta_complexity	helper	D-nenhuma	AND/OR fan-in-two circuits, outputs exact on units of S_i, zero off U_i containing S_i, U_i pairwise meeting at most once: at least sum c_i gates
+L-meta-1713	meta_complexity	helper	A2-monotono[monotone]	Flag lemma and normal form at mixed wires, for AND/OR fan-in-two circuits whose AND gates have a line-free input or two point-free inputs
+L-meta-1714	meta_complexity	helper	D-nenhuma	Transposition count: AND/OR fan-in-two KM0 circuits have their point coefficients in a point circuit of at most t_x + 3 t_m gates
+L-meta-1715	meta_complexity	helper	D-nenhuma	Normalisation inside KM0: a non-constant AND/OR circuit of fan-in at most two in KM0 has a KM0 circuit of at most as many gates listing two wires each
+L-meta-1716	meta_complexity	helper	D-nenhuma	Spill lemma for two AND/OR fan-in-two circuits: a failure of one confines the other to reject a residual structure
+L-meta-1717	meta_complexity	helper	D-nenhuma	Spill lemma with base lines on, for an AND over a set of AND/OR fan-in-two views: a failure of one view passes the rejection to the rest
+L-meta-1718	meta_complexity	helper	D-nenhuma	Restriction inside KM0: fixing inputs of an AND/OR fan-in-two KM0 circuit gives, if not constant, a KM0 circuit of at most as many gates
+L-meta-1719	meta_complexity	helper	D-nenhuma	Residual count of one spill step on a projective plane of order q: lines removed and points lost per remaining line
+L-meta-1720	meta_complexity	helper	D-nenhuma	If the flag lemma and transposition count hold: on a plane of order q, a sound AND/OR fan-in-two KM0 circuit splits into circuits of at most 5t gates
+L-meta-1721	meta_complexity	helper	D-nenhuma	If the reference-set bound and KM0 split hold: on a plane of order q, sound AND/OR fan-in-two KM0 circuits need at least N(q-1)min(k,q)/(5q) gates
+L-meta-1722	meta_complexity	helper	D-nenhuma	If the KM0 bound at k lines and the KM0 normalisation hold: on a plane of order q, sound AND/OR fan-in-two KM0 circuits need at least Nq/100 gates
+L-meta-1723	meta_complexity	helper	D-nenhuma	If the spill lemma and KM0-SIGMA hold: on planes of order q >= 8, two AND/OR fan-in-two KM0 circuits with sound AND have max size >= N min(k/2,q/4)/10
+L-meta-1724	meta_complexity	helper	D-nenhuma	If ONE-CROSS-TOP, the 2N - 1 count and KM0[1] normalisation hold: sound AND/OR fan-in-two circuits, one non-KM0 AND gate, need at least Nq/100 gates
+L-meta-1725	meta_complexity	helper	D-nenhuma	If MANY VIEWS and KM0[k_m] normal form hold: sound AND/OR fan-in-2 circuits, at most k_m non-KM0 ANDs, 8*2^k_m <= q: at least N(q/4)/(20*2^k_m) gates
+L-meta-1726	meta_complexity	helper	D-nenhuma	If the reference-set bound, normal form and transposition count hold: AND/OR fan-in-two KM0 circuits ignoring inputs off (S, W) obey KM0-SIGMA
+L-meta-1727	meta_complexity	helper	D-nenhuma	If KM0 restriction and functional KM0-SIGMA hold: a KM0 AND/OR fan-in-two circuit with inputs off (S, W) fixed obeys the H-SIGMA bound
+L-meta-1728	meta_complexity	helper	D-nenhuma	If the base-line spill, the residual count and H-SIGMA hold: MANY VIEWS for v KM0 AND/OR fan-in-two views of at most t gates, 8v <= q
+L-meta-1730	meta_complexity	helper	D-nenhuma	Plane of order 3: a shift-invariant AND/OR circuit of fan-in two with exactly 64 gates, true at every incident pair, false at 704 listed non-incident inputs
+L-meta-1731	meta_complexity	helper	D-nenhuma	Plane of order 4: a shift-invariant AND/OR circuit of fan-in two with exactly 104 gates, true at every incident pair, true at a weight-17 non-incident input
+L-meta-1733	meta_complexity	helper	D-nenhuma	Part 1 of 2 of a proof of: Conjecture: circuits of AND and OR gates for the edge function of a graph with no cycle shorter than 5 have size linear in the number
+L-meta-1737	meta_complexity	helper	A1-clique[vertex cover|cover|tau]	Part 1 of 2 of a proof of: Graphs without a 4-cycle: every circuit of AND and OR gates for the edge function has at least |E| + tau - 1 gates
+L-meta-1741	meta_complexity	helper	D-nenhuma	Order-3 projective plane: a fan-in-two AND/OR circuit of exactly 69 gates, true on every incident pair, false on 378 inputs with at most 3 lines
+L-meta-1742	meta_complexity	helper	D-nenhuma	A 7-point, 7-line incidence, 3 lines per point, no two points on exactly one line: a fan-in-two AND/OR circuit of exactly 19 gates computes it exactly
+L-meta-1743	meta_complexity	helper	D-nenhuma	Part 1 of 2 of a proof of: Cubic piece, cycles at least 7, edge function plus OR-variables: a vertex whose deletion lowers fan-in-two AND/OR/NOT size by at leas
+L-meta-1747	meta_complexity	helper	D-nenhuma	Order-3 projective plane: a fan-in-two AND/OR circuit of exactly 23 gates accepts exactly 4 incident pairs and rejects all 234 quadrangle inputs
+L-meta-1748	meta_complexity	helper	D-nenhuma	Fano plane: a fan-in-two AND/OR circuit of exactly 125 gates computes the point-line incidence function on all 2^14 inputs
+L-meta-1751	meta_complexity	helper	D-nenhuma	Part 2 of 2 of a proof of: Plane of order 3: every AND/OR list of fan-in at most two accepting every incident point-line input and rejecting every quadrangle in
+L-meta-1753	meta_complexity	helper	A3-prova-ramificacao[leaf]	A 6-gate AND/OR circuit of fan-in two computes the edge function of the bull on all 32 inputs
+L-meta-1754	meta_complexity	helper	D-nenhuma	A 6-gate AND/OR circuit of fan-in two computes the edge function of the wheel K_{1,2,2} on all 32 inputs
+L-meta-1755	meta_complexity	helper	D-nenhuma	A 20-gate AND/OR circuit of fan-in two computes the edge function of the Petersen graph on all 1024 inputs
+L-meta-1756	meta_complexity	helper	D-nenhuma	A 29-gate AND/OR circuit of fan-in two agrees with the order-2 incidence function on every input with at most 3 true bits
+L-meta-1757	meta_complexity	helper	D-nenhuma	A 27-gate AND/OR circuit of fan-in two is false at exactly 2 of the 21 point-line incidences of the plane of order 2
+L-meta-1758	meta_complexity	helper	D-nenhuma	An 88-gate AND/OR list of fan-in two decodes each single line of the affine plane of order 4 and fails at two lines
+L-meta-1759	meta_complexity	helper	D-nenhuma	A 127-gate AND/OR circuit of fan-in two outputs 1 at every point-line incident pair of the affine plane of order 4 minus verticals
+L-meta-1760	meta_complexity	helper	D-nenhuma	A 127-gate AND/OR circuit of fan-in two is 1 on a 3-element input of the affine plane of order 4 minus verticals where the incidence function is 0
+L-meta-1761	meta_complexity	helper	D-nenhuma	A 223-gate AND/OR circuit of fan-in two is 1 on a 3-element input of the projective plane of order 4 where the incidence function is 0
+L-meta-1762	meta_complexity	helper	D-nenhuma	A step toward: Part 2 of 2 of a proof of: Conjecture: circuits of AND and OR gates for the edge function of a graph with no cycle shorter than 5 have size linea
+L-meta-1766	meta_complexity	helper	D-nenhuma	A step toward: Conjecture: circuits of AND and OR gates for the edge function of a graph with no cycle shorter than 5 have size linear in the number of edges
+L-meta-1778	meta_complexity	helper	D-nenhuma	A step toward: Rung 0 target: on a plane of order q, fan-in-two AND/OR circuits accepting incident pairs, sound with at most q lines on, need at least Nq/100 ga
+L-meta-1784	meta_complexity	helper	D-nenhuma	The scaled split count is the split count times m factorial
+L-meta-1785	meta_complexity	helper	D-nenhuma	The split count of a Fano line is 2 on the star circuit and 3 on a redundant circuit
+L-meta-1786	meta_complexity	helper	D-nenhuma	A gate serving two lines contributes one half to each
+L-meta-1787	meta_complexity	helper	D-nenhuma	Every Fano line has split count 2 on the star circuit
+L-meta-1788	meta_complexity	helper	D-nenhuma	Every Fano line has scaled split count 10080 on the star circuit
+L-meta-1789	meta_complexity	helper	D-nenhuma	Every line of the plane of order 3 has split count 3 on the star circuit
+L-meta-1790	meta_complexity	helper	D-nenhuma	On the triangle's star circuit the split counts of the edges are 0, 1, 0
+L-meta-1791	meta_complexity	helper	D-nenhuma	A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_1) computes its edge function
+L-meta-1797	meta_complexity	helper	D-nenhuma	On the 4-cycle's star circuit every edge has split count 0
+L-meta-1798	meta_complexity	helper	D-nenhuma	AND step for low wires: in an AND/OR circuit, an AND of two earlier wires that is low for a line has an operand low for that line
+L-meta-1799	meta_complexity	helper	D-nenhuma	Pair passing for low wires: in an AND/OR circuit, a low AND or OR of two earlier wires passes each point of its alive set to a low operand
+L-meta-1800	meta_complexity	helper	D-nenhuma	Bipartite graph g2x2-f, points 2, lines 2, 4 edges: a fan-in-two AND/OR circuit with at most 3 gates computes its edge function
+L-meta-1801	meta_complexity	helper	D-nenhuma	Bipartite graph g2x3-3e, points 2, lines 3, 5 edges: a fan-in-two AND/OR circuit with at most 5 gates computes its edge function
+L-meta-1802	meta_complexity	helper	D-nenhuma	Bipartite graph g2x3-3f, points 2, lines 3, 6 edges: a fan-in-two AND/OR circuit with at most 4 gates computes its edge function
+L-meta-1803	meta_complexity	helper	D-nenhuma	Bipartite graph g3x3-dc, points 3, lines 3, 5 edges: a fan-in-two AND/OR circuit with at most 5 gates computes its edge function
+L-meta-1804	meta_complexity	helper	D-nenhuma	Bipartite graph g3x3-1f4, points 3, lines 3, 6 edges: a fan-in-two AND/OR circuit with at most 7 gates computes its edge function
+L-meta-1805	meta_complexity	helper	D-nenhuma	Bipartite graph g3x3-1fc, points 3, lines 3, 7 edges: a fan-in-two AND/OR circuit with at most 6 gates computes its edge function
+L-meta-1806	meta_complexity	helper	D-nenhuma	Bipartite graph g3x3-1dc, points 3, lines 3, 6 edges: a fan-in-two AND/OR circuit with at most 6 gates computes its edge function
+L-meta-1807	meta_complexity	helper	D-nenhuma	Bipartite graph g3x3-1ee, points 3, lines 3, 7 edges: a fan-in-two AND/OR circuit with at most 7 gates computes its edge function
+L-meta-1808	meta_complexity	helper	D-nenhuma	Bipartite graph g3x3-1fe, points 3, lines 3, 8 edges: a fan-in-two AND/OR circuit with at most 6 gates computes its edge function
+L-meta-1809	meta_complexity	helper	D-nenhuma	Bipartite graph g3x3-1ff, points 3, lines 3, 9 edges: a fan-in-two AND/OR circuit with at most 5 gates computes its edge function
+L-meta-1810	meta_complexity	helper	D-nenhuma	Bipartite graph g2x4-fc, points 2, lines 4, 6 edges: a fan-in-two AND/OR circuit with at most 6 gates computes its edge function
+L-meta-1811	meta_complexity	helper	D-nenhuma	Bipartite graph g2x4-de, points 2, lines 4, 6 edges: a fan-in-two AND/OR circuit with at most 6 gates computes its edge function
+L-meta-1812	meta_complexity	helper	D-nenhuma	Bipartite graph g2x4-fe, points 2, lines 4, 7 edges: a fan-in-two AND/OR circuit with at most 6 gates computes its edge function
+L-meta-1813	meta_complexity	helper	D-nenhuma	Bipartite graph g2x4-ff, points 2, lines 4, 8 edges: a fan-in-two AND/OR circuit with at most 5 gates computes its edge function
+L-meta-1814	meta_complexity	helper	D-nenhuma	Bipartite graph g3x4-fc8, points 3, lines 4, 7 edges: a fan-in-two AND/OR circuit with at most 8 gates computes its edge function
+L-meta-1815	meta_complexity	helper	D-nenhuma	Bipartite graph g3x4-768, points 3, lines 4, 6 edges: a fan-in-two AND/OR circuit with at most 7 gates computes its edge function
+L-meta-1816	meta_complexity	helper	D-nenhuma	Bipartite graph g3x4-f68, points 3, lines 4, 7 edges: a fan-in-two AND/OR circuit with at most 8 gates computes its edge function
+L-meta-1817	meta_complexity	helper	D-nenhuma	Bipartite graph g3x4-de8, points 3, lines 4, 7 edges: a fan-in-two AND/OR circuit with at most 8 gates computes its edge function
+L-meta-1818	meta_complexity	helper	D-nenhuma	Bipartite graph g3x4-fe8, points 3, lines 4, 8 edges: a fan-in-two AND/OR circuit with at most 8 gates computes its edge function
+L-meta-1819	meta_complexity	helper	D-nenhuma	Bipartite graph g3x4-7e8, points 3, lines 4, 7 edges: a fan-in-two AND/OR circuit with at most 8 gates computes its edge function
+L-meta-1820	meta_complexity	helper	D-nenhuma	Bipartite graph g3x4-778, points 3, lines 4, 7 edges: a fan-in-two AND/OR circuit with at most 6 gates computes its edge function
+L-meta-1821	meta_complexity	helper	D-nenhuma	Bipartite graph g3x4-ff8, points 3, lines 4, 9 edges: a fan-in-two AND/OR circuit with at most 7 gates computes its edge function
+L-meta-1822	meta_complexity	helper	D-nenhuma	Bipartite graph g3x4-3cc, points 3, lines 4, 6 edges: a fan-in-two AND/OR circuit with at most 6 gates computes its edge function
+L-meta-1823	meta_complexity	helper	D-nenhuma	Bipartite graph g3x4-f78, points 3, lines 4, 8 edges: a fan-in-two AND/OR circuit with at most 7 gates computes its edge function
+L-meta-1824	meta_complexity	helper	D-nenhuma	Bipartite graph g3x4-fcc, points 3, lines 4, 8 edges: a fan-in-two AND/OR circuit with at most 7 gates computes its edge function
+L-meta-1825	meta_complexity	helper	D-nenhuma	Bipartite graph g3x4-bcc, points 3, lines 4, 7 edges: a fan-in-two AND/OR circuit with at most 7 gates computes its edge function
+L-meta-1826	meta_complexity	helper	D-nenhuma	Bipartite graph g3x4-dac, points 3, lines 4, 7 edges: a fan-in-two AND/OR circuit with at most 8 gates computes its edge function
+L-meta-1827	meta_complexity	helper	D-nenhuma	Bipartite graph g3x4-fac, points 3, lines 4, 8 edges: a fan-in-two AND/OR circuit with at most 9 gates computes its edge function
+L-meta-1828	meta_complexity	helper	D-nenhuma	Bipartite graph g3x4-dec, points 3, lines 4, 8 edges: a fan-in-two AND/OR circuit with at most 8 gates computes its edge function
+L-meta-1829	meta_complexity	helper	D-nenhuma	Bipartite graph g3x4-3ec, points 3, lines 4, 7 edges: a fan-in-two AND/OR circuit with at most 8 gates computes its edge function
+L-meta-1830	meta_complexity	helper	D-nenhuma	Bipartite graph g3x4-fec, points 3, lines 4, 9 edges: a fan-in-two AND/OR circuit with at most 8 gates computes its edge function
+L-meta-1831	meta_complexity	helper	D-nenhuma	Bipartite graph g3x4-f3c, points 3, lines 4, 8 edges: a fan-in-two AND/OR circuit with at most 7 gates computes its edge function
+L-meta-1833	meta_complexity	helper	A3-prova-ramificacao[leaves]	Cross-gate kill: fixing inputs so that a view is true and the AND/OR fan-in-two circuit false leaves at most m - 1 cross gates
+L-meta-1834	meta_complexity	helper	D-nenhuma	Views of an AND/OR fan-in-two circuit: selection identity, each view a KM0 circuit of equal size above it, and view expansion
+L-meta-1835	meta_complexity	helper	D-nenhuma	Bipartite graph g3x4-bbc, points 3, lines 4, 8 edges: a fan-in-two AND/OR circuit with at most 7 gates computes its edge function
+L-meta-1836	meta_complexity	helper	D-nenhuma	Conditional on the path-coefficient transposition count: OR-relaxation transfer for AND/OR fan-in-two circuits (soundness, domination, cost)
+L-meta-1839	meta_complexity	helper	D-nenhuma	Bipartite graph g3x4-bec, points 3, lines 4, 8 edges: a fan-in-two AND/OR circuit with at most 9 gates computes its edge function
+L-meta-1840	meta_complexity	helper	D-nenhuma	Conditional on the reference-set bound: line side of THEOREM LV, a point AND/OR fan-in-two circuit with outputs zero on R points off w
+L-meta-1842	meta_complexity	helper	D-nenhuma	Bipartite graph g3x4-fbc, points 3, lines 4, 9 edges: a fan-in-two AND/OR circuit with at most 8 gates computes its edge function
+L-meta-1844	meta_complexity	helper	D-nenhuma	If THEOREM LV and normalisation: AND/OR fan-in-2 circuits, at most m cross gates, sound at q lines: (3N-4m)(q-m)(q-4m) <= 48mq size
+L-meta-1845	meta_complexity	helper	D-nenhuma	If LV, normalisation, SCAN, TAIL: sound AND/OR fan-in-two circuits on PG(2, q) with at most 7 cross gates have at least Nq/100 gates
+L-meta-1846	meta_complexity	helper	D-nenhuma	Bipartite graph g3x4-ffc, points 3, lines 4, 10 edges: a fan-in-two AND/OR circuit with at most 7 gates computes its edge function
+L-meta-1850	meta_complexity	helper	D-nenhuma	Bipartite graph g3x4-dee, points 3, lines 4, 9 edges: a fan-in-two AND/OR circuit with at most 7 gates computes its edge function
+L-meta-1851	meta_complexity	helper	D-nenhuma	Bipartite graph g3x4-fee, points 3, lines 4, 10 edges: a fan-in-two AND/OR circuit with at most 7 gates computes its edge function
+L-meta-1852	meta_complexity	helper	D-nenhuma	Bipartite graph g3x4-7bc, points 3, lines 4, 8 edges: a fan-in-two AND/OR circuit with at most 9 gates computes its edge function
+L-meta-1853	meta_complexity	helper	D-nenhuma	Bipartite graph g3x4-fde, points 3, lines 4, 10 edges: a fan-in-two AND/OR circuit with at most 8 gates computes its edge function
+L-meta-1854	meta_complexity	helper	D-nenhuma	Bipartite graph g3x4-ffe, points 3, lines 4, 11 edges: a fan-in-two AND/OR circuit with at most 7 gates computes its edge function
+L-meta-1855	meta_complexity	helper	D-nenhuma	Bipartite graph g3x4-fff, points 3, lines 4, 12 edges: a fan-in-two AND/OR circuit with at most 6 gates computes its edge function
+L-meta-1856	meta_complexity	helper	D-nenhuma	Bipartite graph g4x4-fc88, points 4, lines 4, 8 edges: a fan-in-two AND/OR circuit with at most 9 gates computes its edge function
+L-meta-1857	meta_complexity	helper	D-nenhuma	Bipartite graph g4x4-7688, points 4, lines 4, 7 edges: a fan-in-two AND/OR circuit with at most 8 gates computes its edge function
+L-meta-1858	meta_complexity	helper	D-nenhuma	Bipartite graph g4x4-f688, points 4, lines 4, 8 edges: a fan-in-two AND/OR circuit with at most 9 gates computes its edge function
+L-meta-1859	meta_complexity	helper	D-nenhuma	Bipartite graph g4x4-7e88, points 4, lines 4, 8 edges: a fan-in-two AND/OR circuit with at most 9 gates computes its edge function
+L-meta-1860	meta_complexity	helper	D-nenhuma	Bipartite graph g4x4-de88, points 4, lines 4, 8 edges: a fan-in-two AND/OR circuit with at most 9 gates computes its edge function
+L-meta-1861	meta_complexity	helper	D-nenhuma	Bipartite graph g4x4-7788, points 4, lines 4, 8 edges: a fan-in-two AND/OR circuit with at most 7 gates computes its edge function
+L-meta-1862	meta_complexity	helper	D-nenhuma	Bipartite graph g4x4-fe88, points 4, lines 4, 9 edges: a fan-in-two AND/OR circuit with at most 9 gates computes its edge function
+L-meta-1863	meta_complexity	helper	D-nenhuma	Bipartite graph g4x4-ff88, points 4, lines 4, 10 edges: a fan-in-two AND/OR circuit with at most 8 gates computes its edge function
+L-meta-1864	meta_complexity	helper	D-nenhuma	Bipartite graph g4x4-f788, points 4, lines 4, 9 edges: a fan-in-two AND/OR circuit with at most 8 gates computes its edge function
+L-meta-1865	meta_complexity	helper	D-nenhuma	Bipartite graph g4x4-ba48, points 4, lines 4, 7 edges: a fan-in-two AND/OR circuit with at most 9 gates computes its edge function
+L-meta-1866	meta_complexity	helper	D-nenhuma	A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_3) computes its edge function
+L-meta-1876	meta_complexity	helper	D-nenhuma	A step toward: Part 2 of 2 of a proof of: Conjecture: circuits of AND and OR gates for the edge function of a graph with no cycle shorter than 5 have size linea
+L-meta-1878	meta_complexity	helper	D-nenhuma	A step toward: Part 2 of 2 of a proof of: Conjecture: circuits of AND and OR gates for the edge function of a graph with no cycle shorter than 5 have size linea
+L-meta-1902	meta_complexity	helper	A1-clique[vertex cover|cover|covering|tau]	A step toward: Graphs without a 4-cycle: every circuit of AND and OR gates for the edge function has at least |E| + tau - 1 gates
+L-meta-1906	meta_complexity	helper	D-nenhuma	A step toward: On graphs with no triangle and no 4-cycle, some least AND/OR circuit of fan-in two for the edge function has every AND gate owning a star of edge
+L-meta-1908	meta_complexity	helper	D-nenhuma	A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate OR(x_4, x_6) computes its edge function
+L-meta-1912	meta_complexity	helper	D-nenhuma	A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_4, x_6) computes its edge function
+L-meta-1914	meta_complexity	helper	D-nenhuma	A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_4, x_6) computes its edge function
+L-meta-1916	meta_complexity	helper	D-nenhuma	A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_4, x_6) computes its edge function
+L-meta-1918	meta_complexity	helper	D-nenhuma	A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate NOT x_4 computes its edge function
+L-meta-1920	meta_complexity	helper	D-nenhuma	A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate NOT x_4 computes its edge function
+L-meta-1926	meta_complexity	helper	D-nenhuma	A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_4) computes its edge function
+L-meta-1928	meta_complexity	helper	D-nenhuma	A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_4) computes its edge function
+L-meta-1942	meta_complexity	helper	D-nenhuma	Plane of order q: fan-in-two AND/OR circuits computing incidence, each incident pair proved reading its point and its line at most twice: at least Nq/100 gates
+L-meta-1944	meta_complexity	helper	D-nenhuma	Conditional on the cross-gate kill: a view accepting (X2, w0) gives an AND/OR fan-in-two residual instance with one cross gate less
+L-meta-1945	meta_complexity	helper	A5-sat-eth[cnf]	Conditional on transfer, point side and line side: CNF bypass at a stop for AND/OR fan-in-two circuits with at most m cross gates
+L-meta-1946	meta_complexity	helper	D-nenhuma	Conditional on the transposition count, views and transfer: point side of THEOREM LV for AND/OR fan-in-two circuits with at most m cross gates
+L-meta-1947	meta_complexity	helper	A5-sat-eth[cnf] B-teoria-dos-numeros[integer]	Conditional on spill step, views, CNF bypass, residual count: THEOREM LV from per-stage integer inequalities, AND/OR fan-in-two, at most m cross gates
+L-meta-1949	meta_complexity	helper	D-nenhuma	Conditional on the KM0 flag and normal-form lemma: in AND/OR fan-in-2 KM0 circuits no mixed OR below the output reads a line-free wire
+L-meta-1950	meta_complexity	helper	D-nenhuma	Conditional on the KM0 flag lemma: live paths, the route split and A(h) x L(h) inside the incidence, AND/OR fan-in-2 KM0 circuits, no 4-cycle
+L-meta-1951	meta_complexity	helper	D-nenhuma	Conditional on live paths: cross-line lemma for AND/OR fan-in-2 KM0 circuits on an incidence with no 4-cycle
+L-meta-1953	meta_complexity	helper	D-nenhuma	Conditional on reference-set Theorem P and live paths: the point side of THEOREM N for AND/OR fan-in-2 KM0 circuits, no 4-cycle
+L-meta-1954	meta_complexity	helper	A1-clique[vertex cover|cover|tau]	Conditional on the four THEOREM N steps: on an incidence with no 4-cycle, AND/OR fan-in-2 KM0 circuits: served counts + tau <= size + 1
+L-meta-1955	meta_complexity	helper	D-nenhuma	Conditional on THEOREM N and live paths: on a plane of order q, AND/OR fan-in-2 KM0 circuits sound at k <= q lines have at least (k + 2)N - 1 gates
+L-meta-1956	meta_complexity	helper	D-nenhuma	Conditional on the plane bound at k lines: on a plane of order q, AND/OR fan-in-2 KM0 circuits sound at q lines have at least N(q + 2) - 1 gates
+L-meta-1958	meta_complexity	helper	A1-clique[vertex cover|cover|tau]	4-cycle-free bipartite edge function: the |E| + tau - 1 bound for AND/OR fan-in-2 circuits with a guard free of one side, widened to KM0 circuits
+L-meta-1959	meta_complexity	helper	D-nenhuma	A step toward: Part 1 of 2 of a proof of: Plane of order 3: every AND/OR list of fan-in at most two accepting every incident point-line input and rejecting ever
+L-meta-1977	meta_complexity	helper	D-nenhuma	A step toward: Search: an order-3 plane circuit of at most 63 fan-in-two AND/OR gates, true at incident pairs, false at every generic maximal false input
+L-meta-1981	meta_complexity	helper	D-nenhuma	A step toward: Every circuit of AND and OR gates for the edge function of the Heawood graph has at least 27 gates
+L-meta-1983	meta_complexity	helper	D-nenhuma	A step toward: Every circuit of AND and OR gates for the edge function of the Heawood graph has at least 27 gates
+L-meta-1994	meta_complexity	helper	A1-clique[independent set]	A step toward: Petersen graph: some circuit with at most 6 AND gates, ORs free, is correct on its partial function with each variable bare in at most two gates
+L-meta-1996	meta_complexity	helper	D-nenhuma	A step toward: Petersen graph: some circuit with at most 6 AND gates, ORs free, is correct on its partial function with each variable bare in at most two gates
+L-meta-2004	meta_complexity	helper	D-nenhuma	A step toward: Rung 0 target: on a plane of order q, fan-in-two AND/OR circuits accepting incident pairs, sound with at most q lines on, need at least Nq/100 ga
+L-meta-2006	meta_complexity	helper	D-nenhuma	A step toward: Rung 0 target: on a plane of order q, fan-in-two AND/OR circuits accepting incident pairs, sound with at most q lines on, need at least Nq/100 ga
+L-meta-2010	meta_complexity	helper	D-nenhuma	A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate OR(x_0, x_4) computes its edge function
+L-meta-2012	meta_complexity	helper	D-nenhuma	A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate OR(x_0, x_4) computes its edge function
+L-meta-2014	meta_complexity	helper	D-nenhuma	A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate OR(x_0, x_4) computes its edge function
+L-meta-2018	meta_complexity	helper	D-nenhuma	A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_4, x_6) computes its edge function
+L-meta-2020	meta_complexity	helper	D-nenhuma	A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_4, x_6) computes its edge function
+L-meta-2022	meta_complexity	helper	D-nenhuma	A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_4, x_6) computes its edge function
+L-meta-2024	meta_complexity	helper	D-nenhuma	A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_4, x_6) computes its edge function
+L-meta-2036	meta_complexity	helper	D-nenhuma	A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate NOT x_4 computes its edge function
+L-meta-2038	meta_complexity	helper	D-nenhuma	A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate NOT x_4 computes its edge function
+L-meta-2042	meta_complexity	helper	D-nenhuma	A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_2) computes its edge function
+L-meta-2044	meta_complexity	helper	D-nenhuma	A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_2) computes its edge function
+L-meta-2048	meta_complexity	helper	D-nenhuma	A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_2) computes its edge function
+L-meta-2050	meta_complexity	helper	D-nenhuma	The line star: on a plane of order q, an AND/OR fan-in-2 KM0 circuit of exactly N(q + 2) - 1 gates computes the incidence function
+L-meta-2051	meta_complexity	helper	D-nenhuma	4-cycle-free incidence: fan-in-two AND/OR circuits whose every AND reads one point-OR wire and one line-OR wire have at least |E| - 1 gates
+L-meta-2052	meta_complexity	helper	A2-monotono[monotone]	A clean monotone fan-in-two AND/OR circuit for a 4-cycle-free incidence has a rewrite, at most 5 times its gates, whose every AND reads a point-OR and a line-OR
+L-meta-2053	meta_complexity	helper	A2-monotono[monotone]	Clean monotone fan-in-two AND/OR circuits for a 4-cycle-free point-line incidence, ANDs off at one-hot inputs, have at least (|E| - 1)/5 gates
+L-meta-2054	meta_complexity	helper	D-nenhuma	A step toward: Search: a circuit of AND and OR gates with at most 63 gates for the point-line graph of the projective plane of order 3
+L-meta-2058	meta_complexity	helper	D-nenhuma	Order-q plane: fan-in-two AND/OR circuits computing incidence, each incident pair proved reading its point and line at most twice: at least N(q+1)/112 gates
+L-meta-2059	meta_complexity	helper	D-nenhuma	A step toward: Part 1 of 2 of a proof of: Plane of order 3: every AND/OR list of fan-in at most two accepting every incident point-line input and rejecting ever
+L-meta-2061	meta_complexity	helper	D-nenhuma	A step toward: Part 1 of 2 of a proof of: Plane of order 3: every AND/OR list of fan-in at most two accepting every incident point-line input and rejecting ever
+L-meta-2067	meta_complexity	helper	A3-prova-ramificacao[leaf]	A step toward: Order 3 plane: no circuit of at most 64 AND/OR gates of fan-in two (distinct earlier wires) computes incidence and has a double re-read incidence
+L-meta-2074	meta_complexity	helper	D-nenhuma	A step toward: Part 2 of 2 of a proof of: Conjecture: circuits of AND and OR gates for the edge function of a graph with no cycle shorter than 5 have size linea
+L-meta-2079	meta_complexity	helper	A2-monotono[monotone]	A step toward: Order 3 plane: a circuit of at most 64 AND/OR gates of fan-in two (distinct earlier wires) computes incidence and has a double re-read incidence
+L-meta-2086	meta_complexity	helper	A1-clique[vertex cover|cover]	A step toward: Cubic piece, cycles at least 7, edge function plus OR-variables: a vertex whose deletion lowers fan-in-two AND/OR/NOT size by at least 4
+L-meta-2099	meta_complexity	helper	D-nenhuma	A step toward: Search: an order-3 plane circuit of at most 63 fan-in-two AND/OR gates, true at incident pairs, false at every degenerate maximal false input
+L-meta-2101	meta_complexity	helper	D-nenhuma	A step toward: Search: an order-3 plane circuit of at most 63 fan-in-two AND/OR gates, true at incident pairs, false at every degenerate maximal false input
+L-meta-2103	meta_complexity	helper	D-nenhuma	A step toward: Search: an order-3 plane circuit of at most 63 fan-in-two AND/OR gates, true at incident pairs, false at every degenerate maximal false input
+L-meta-2106	meta_complexity	helper	A1-clique[tau]	It is false that: A step toward: Graphs without a 4-cycle: every circuit of AND and OR gates for the edge function has at least |E| + tau - 1 gates
+L-meta-2128	meta_complexity	helper	D-nenhuma	A step toward: Rung 0 target: on a plane of order q, fan-in-two AND/OR circuits accepting incident pairs, sound with at most q lines on, need at least Nq/100 ga
+L-meta-2138	meta_complexity	helper	D-nenhuma	A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_6) computes its edge function
+L-meta-2140	meta_complexity	helper	D-nenhuma	A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_6) computes its edge function
+L-meta-2143	meta_complexity	helper	D-nenhuma	A step toward: Order-3 plane: every fan-in-two AND/OR circuit true at incident pairs and false at all generic maximal false inputs has at least 64 gates
+L-meta-2145	meta_complexity	helper	D-nenhuma	A step toward: Order-3 plane: every fan-in-two AND/OR circuit true at incident pairs and false at all generic maximal false inputs has at least 64 gates
+L-meta-2155	meta_complexity	helper	D-nenhuma	A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate OR(x_0, x_4) computes its edge function
+L-meta-2165	meta_complexity	helper	D-nenhuma	A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate OR(x_0, x_2) computes its edge function
+L-meta-2169	meta_complexity	helper	D-nenhuma	A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_4, x_6) computes its edge function
+L-meta-2171	meta_complexity	helper	D-nenhuma	A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_4, x_6) computes its edge function
+L-meta-2181	meta_complexity	helper	D-nenhuma	A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_4) computes its edge function
+L-meta-2183	meta_complexity	helper	D-nenhuma	A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_4) computes its edge function
+L-meta-2189	meta_complexity	helper	D-nenhuma	A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate NOT x_4 computes its edge function
+L-meta-2208	meta_complexity	helper	D-nenhuma	A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_2) computes its edge function
+L-meta-2217	meta_complexity	helper	D-nenhuma	A step toward: Search: a circuit of AND and OR gates with at most 63 gates for the point-line graph of the projective plane of order 3
+L-meta-2227	meta_complexity	helper	A3-prova-ramificacao[leaf]	A step toward: Fano plane: no circuit of at most 27 AND/OR gates of fan-in two (distinct earlier wires) computes incidence and has a double re-read incidence
+L-meta-2245	meta_complexity	helper	D-nenhuma	A step toward: Part 1 of 2 of a proof of: Plane of order 3: every AND/OR list of fan-in at most two accepting every incident point-line input and rejecting ever
+L-meta-2289	meta_complexity	helper	D-nenhuma	A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_6) computes its edge function
+L-meta-2291	meta_complexity	helper	D-nenhuma	A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_6) computes its edge function
+L-meta-2293	meta_complexity	helper	D-nenhuma	A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_6) computes its edge function
+L-meta-2295	meta_complexity	helper	A3-prova-ramificacao[leaves]	A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_4) computes its edge function
+L-meta-2301	meta_complexity	helper	D-nenhuma	A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate OR(x_0, x_6) computes its edge function
+L-meta-2305	meta_complexity	helper	D-nenhuma	A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate NOT x_0 computes its edge function
+L-meta-2307	meta_complexity	helper	D-nenhuma	A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate NOT x_0 computes its edge function
+L-meta-2315	meta_complexity	helper	D-nenhuma	A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_1) computes its edge function
+L-meta-2317	meta_complexity	helper	D-nenhuma	A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_1) computes its edge function
+L-meta-2319	meta_complexity	helper	D-nenhuma	A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_1) computes its edge function
+L-meta-2331	meta_complexity	helper	D-nenhuma	A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_6) computes its edge function
+L-meta-2333	meta_complexity	helper	D-nenhuma	A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_6) computes its edge function
+L-meta-2335	meta_complexity	helper	D-nenhuma	A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_6) computes its edge function
+L-meta-2350	meta_complexity	helper	A3-prova-ramificacao[leaf]	Read-2 bridge: if the read-2 test accepts [u, w] in a fan-in-two AND/OR circuit false on u and on w alone, a skeleton tree reads each 1 or 2 times
+L-meta-2403	meta_complexity	helper	D-nenhuma	A step toward: Search: an order-3 plane circuit of at most 63 fan-in-two AND/OR gates, true at incident pairs, false at every generic maximal false input
+L-meta-2458	meta_complexity	helper	D-nenhuma	A step toward: It is false that: Plane of order q: fan-in-two AND/OR circuits computing incidence, each incident pair proved reading its point and its line at m
+L-meta-2462	meta_complexity	helper	A3-prova-ramificacao[leaf]	A step toward: Plane of order q: fan-in-two AND/OR circuits computing incidence, each incident pair proved reading its point and its line at most twice: at leas
+L-meta-2464	meta_complexity	helper	A3-prova-ramificacao[leaf]	A step toward: Plane of order q: fan-in-two AND/OR circuits computing incidence, each incident pair proved reading its point and its line at most twice: at leas
+L-meta-2466	meta_complexity	helper	A3-prova-ramificacao[leaf]	A step toward: Plane of order q: fan-in-two AND/OR circuits computing incidence, each incident pair proved reading its point and its line at most twice: at leas
+L-meta-2473	meta_complexity	helper	D-nenhuma	A step toward: A step toward: Rung 0 target: on a plane of order q, fan-in-two AND/OR circuits accepting incident pairs, sound with at most q lines on, need at 
+L-meta-2496	meta_complexity	helper	D-nenhuma	A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate OR(x_0, x_1) computes its edge function
+L-meta-2502	meta_complexity	helper	D-nenhuma	A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate OR(x_0, x_6) computes its edge function
+L-meta-2506	meta_complexity	helper	D-nenhuma	The read-2 plane bound N q <= 100 size gives N (q + 1) <= 112 size for the same fan-in-two AND/OR read-2 incidence circuits
+L-meta-2507	meta_complexity	helper	D-nenhuma	A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate NOT x_4 computes its edge
+L-meta-2511	meta_complexity	helper	D-nenhuma	A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_4) computes it
+L-meta-2513	meta_complexity	helper	D-nenhuma	A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_4) computes it
+L-meta-2521	meta_complexity	helper	D-nenhuma	A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_1) computes it
+L-meta-2523	meta_complexity	helper	D-nenhuma	A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_1) computes it
+L-meta-2525	meta_complexity	helper	D-nenhuma	A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate OR(x_0, x_4) computes its
+L-meta-2529	meta_complexity	helper	D-nenhuma	A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_6) computes it
+L-meta-2531	meta_complexity	helper	D-nenhuma	A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_6) computes it
+L-meta-2533	meta_complexity	helper	D-nenhuma	A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_4, x_6) computes it
+L-meta-2535	meta_complexity	helper	D-nenhuma	A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_4, x_6) computes it
+L-meta-2537	meta_complexity	helper	D-nenhuma	A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_4, x_6) computes it
+L-meta-2539	meta_complexity	helper	D-nenhuma	A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate NOT x_0 computes its edge
+L-meta-2543	meta_complexity	helper	D-nenhuma	A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_4) computes it
+L-meta-2545	meta_complexity	helper	D-nenhuma	A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_4) computes it
+L-meta-2547	meta_complexity	helper	D-nenhuma	A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_4) computes it
+L-meta-2549	meta_complexity	helper	D-nenhuma	A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate OR(x_0, x_4) computes its
+L-meta-2553	meta_complexity	helper	D-nenhuma	A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate OR(x_0, x_4) computes its
+L-meta-2555	meta_complexity	helper	D-nenhuma	A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate OR(x_0, x_4) computes its
+L-meta-2565	meta_complexity	helper	D-nenhuma	A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_4, x_6) computes it
+L-meta-2575	meta_complexity	helper	B-teoria-dos-numeros[prime]	Read-2 bound non-vacuous: every plane of order q >= 2 has a fan-in-two AND/OR circuit with at most N(q + 2) gates, read-2, computing the incidence function
+L-meta-2604	meta_complexity	helper	D-nenhuma	Implicant lift: in a fan-in-two AND/OR circuit, an OR gate's input t that implies the output can be moved to a new top OR without changing the function
+L-meta-2610	meta_complexity	helper	B-teoria-dos-numeros[prime]	Graph g3x3-1d4 (4-cycle-free, 5 edges): an explicit fan-in-two AND/OR circuit of exactly 7 gates computes its edge function and is read-3 but not read-2
+L-meta-2611	meta_complexity	helper	B-teoria-dos-numeros[prime]	Graph g3x4-bc8 (4-cycle-free, 6 edges): an explicit fan-in-two AND/OR circuit of exactly 8 gates computes its edge function and is read-3 but not read-2
+L-meta-2672	meta_complexity	helper	D-nenhuma	Plane of order q: fan-in-two AND/OR circuits computing incidence have N q <= 32 size + 3 N + (number of double re-read incidences)
+L-meta-2681	meta_complexity	helper	D-nenhuma	A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate NOT x_0 computes its edge function
+L-meta-2686	meta_complexity	helper	A1-clique[cover]	The bull (triangle 012, pendant edges 03, 14): a 6-gate fan-in-two AND/OR circuit for its edge function with only its output gate below the function
+L-meta-2687	meta_complexity	helper	D-nenhuma	Graph n6-015 (a triangle with pendant edges, no 4-cycle): an explicit fan-in-two AND/OR circuit of exactly 8 gates computes the edge function, lift-stuck
+L-meta-2692	meta_complexity	helper	D-nenhuma	Graph n7-029 (no 4-cycle, 7 edges): an explicit fan-in-two AND/OR circuit of exactly 9 gates computes the edge function and is lift-stuck
+L-meta-2715	meta_complexity	helper	D-nenhuma	Implicant lift to a fixed point: an AND/OR fan-in-two circuit has one no larger, same function, whose OR gates reading a wire below the output are all top ORs
+L-meta-2726	meta_complexity	helper	D-nenhuma	If 4-cycle-free bipartite incidences always have no-larger two-level circuits, fan-in-two AND/OR circuits computing plane incidence need N(q+1) - 1 gates
+L-meta-2734	meta_complexity	helper	D-nenhuma	A step toward: Search: a circuit of AND and OR gates with at most 26 gates for the edge function of the Heawood graph
+L-meta-2738	meta_complexity	helper	D-nenhuma	A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_6) computes it
+L-meta-2746	meta_complexity	helper	D-nenhuma	A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate OR(x_4, x_6) computes its edge function
+L-meta-2756	meta_complexity	helper	D-nenhuma	A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate NOT x_0 computes its edge
+L-meta-2764	meta_complexity	helper	D-nenhuma	A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate OR(x_0, x_3) computes its edge function
+L-meta-2770	meta_complexity	helper	D-nenhuma	A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate OR(x_0, x_3) computes its edge function
+L-meta-2776	meta_complexity	helper	D-nenhuma	A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate OR(x_0, x_4) computes its
+L-meta-2780	meta_complexity	helper	D-nenhuma	A step toward: A step toward: A step toward: Rung 0 target: on a plane of order q, fan-in-two AND/OR circuits accepting incident pairs, sound with at most q lin
+L-meta-2792	meta_complexity	helper	D-nenhuma	A step toward: A step toward: Rung 0 target: on a plane of order q, fan-in-two AND/OR circuits accepting incident pairs, sound with at most q lines on, need at 
+L-meta-2800	meta_complexity	helper	D-nenhuma	A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate OR(x_0, x_6) computes its
+L-meta-2802	meta_complexity	helper	D-nenhuma	A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate OR(x_0, x_6) computes its
+L-meta-2804	meta_complexity	helper	D-nenhuma	A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate OR(x_0, x_6) computes its
+L-meta-2826	meta_complexity	helper	D-nenhuma	A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate OR(x_0, x_1) computes its edge function
+L-meta-2832	meta_complexity	helper	D-nenhuma	A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate OR(x_0, x_4) computes its
+L-meta-2839	meta_complexity	helper	D-nenhuma	A step toward: A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate OR(x_0, x_
+L-meta-2848	meta_complexity	helper	D-nenhuma	A step toward: A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate NOT x_0 co
+L-meta-2862	meta_complexity	helper	D-nenhuma	A step toward: A step toward: Rung 0 target: on a plane of order q, fan-in-two AND/OR circuits accepting incident pairs, sound with at most q lines on, need at 
+L-meta-2864	meta_complexity	helper	D-nenhuma	A step toward: A step toward: Rung 0 target: on a plane of order q, fan-in-two AND/OR circuits accepting incident pairs, sound with at most q lines on, need at 
+L-meta-2868	meta_complexity	helper	D-nenhuma	A step toward: A step toward: A step toward: Rung 0 target: on a plane of order q, fan-in-two AND/OR circuits accepting incident pairs, sound with at most q lin
+L-meta-2874	meta_complexity	helper	A1-clique[vertex cover|cover]	A step toward: 4-cycle-free bipartite incidence: every fan-in-two AND/OR circuit for it can be replaced by a two-level one (point ORs, line ORs, their ANDs, ORs
+L-meta-2878	meta_complexity	helper	D-nenhuma	A step toward: Search: a circuit of AND and OR gates with at most 26 gates for the edge function of the Heawood graph
+L-meta-2880	meta_complexity	helper	D-nenhuma	A step toward: Search: a circuit of AND and OR gates with at most 26 gates for the edge function of the Heawood graph
+L-meta-2904	meta_complexity	helper	D-nenhuma	A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate OR(x_0, x_4) computes its
+L-meta-2913	meta_complexity	helper	D-nenhuma	A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate NOT x_0 computes its edge
+L-meta-2925	meta_complexity	helper	A3-prova-ramificacao[leaves]	Given swap and merge: an edge function has a least fan-in-two AND/OR circuit, lift-fixed, no AND reading a below-function wire, no two top ANDs sharing input
+L-meta-2926	meta_complexity	helper	D-nenhuma	A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate NOT x_0 computes its edge
+L-meta-2936	meta_complexity	helper	D-nenhuma	A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_2) computes it
+L-meta-2954	meta_complexity	helper	D-nenhuma	A step toward: A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate OR(x_0, x_
+L-meta-2970	meta_complexity	helper	D-nenhuma	A step toward: A step toward: Rung 0 target: on a plane of order q, fan-in-two AND/OR circuits accepting incident pairs, sound with at most q lines on, need at 
+L-meta-3006	meta_complexity	helper	D-nenhuma	A step toward: Search: a circuit of AND and OR gates with at most 26 gates for the edge function of the Heawood graph
+L-meta-3008	meta_complexity	helper	D-nenhuma	A step toward: Search: a circuit of AND and OR gates with at most 26 gates for the edge function of the Heawood graph
+L-meta-3016	meta_complexity	helper	A1-clique[vertex cover|cover]	Arithmetic glue: the core-cover and rest inequalities together give |E| + |T| <= gates + 1 for any circuit and vertex sets T, T' (edges plus cover minus one)
+L-meta-3019	meta_complexity	helper	B-teoria-dos-numeros[factor]	Given swap, merge and drop, an edge function has a least AND/OR fan-in-two circuit: lift-fixed, no AND reading a below-F wire, no merge or drop situation
+L-meta-3097	meta_complexity	helper	D-nenhuma	Sandwich rewrite: in a fan-in-two AND/OR circuit, readers of a wire may read instead an earlier wire lying between it and it OR the output
+L-meta-3145	meta_complexity	helper	A3-prova-ramificacao[leaf]	Leaf bound: in a fan-in-two AND/OR circuit on a graph, a core gate's accepted edges have all ends in at most as many vertices as its cone has gates
+L-meta-3151	meta_complexity	helper	A3-prova-ramificacao[leaves]	Given merge, an edge function has a least AND/OR fan-in-two circuit, lift-fixed, no AND reading a below-function wire, no two top ANDs sharing an input
+L-meta-3158	meta_complexity	helper	B-teoria-dos-numeros[factor]	Given merge and drop, an edge function has a least AND/OR fan-in-two circuit: lift-fixed, no AND reading a below-F wire, no merge or drop situation
+L-meta-3282	meta_complexity	helper	A3-prova-ramificacao[leaf]	Leaf bound for any gate below the graph function read twice at an accepted edge: the ends of its accepted edges lie in at most |cone| vertices
+L-meta-3312	meta_complexity	helper	D-nenhuma	Live size: every exact fan-in-two AND/OR circuit has an equivalent one whose size is its live size (gates the output depends on)
+
+########
+
+fonte: delta.json campo refutados version 30a9804346211eae generated_at 2026-11-24T13:22:12.033Z
+lemas lidos: 154; sem plain_statement: 0
+controle positivo "petersen graph minus a vertex": 83 (L-meta-1792,L-meta-1867,L-meta-1909,L-meta-1913,L-meta-1915,L-meta-1917,L-meta-1921,L-meta-1929,L-meta-2011,L-meta-2013,L-meta-2015,L-meta-2019,L-meta-2021,L-meta-2023,L-meta-2025,L-meta-2037,L-meta-2039,L-meta-2043,L-meta-2045,L-meta-2049,L-meta-2139,L-meta-2141,L-meta-2156,L-meta-2166,L-meta-2170,L-meta-2172,L-meta-2182,L-meta-2184,L-meta-2190,L-meta-2209,L-meta-2290,L-meta-2292,L-meta-2294,L-meta-2296,L-meta-2302,L-meta-2306,L-meta-2308,L-meta-2316,L-meta-2318,L-meta-2320,L-meta-2332,L-meta-2334,L-meta-2336,L-meta-2497,L-meta-2503,L-meta-2508,L-meta-2512,L-meta-2514,L-meta-2522,L-meta-2524,L-meta-2526,L-meta-2530,L-meta-2532,L-meta-2534,L-meta-2536,L-meta-2538,L-meta-2540,L-meta-2544,L-meta-2546,L-meta-2548,L-meta-2550,L-meta-2554,L-meta-2556,L-meta-2566,L-meta-2682,L-meta-2739,L-meta-2747,L-meta-2757,L-meta-2765,L-meta-2771,L-meta-2777,L-meta-2801,L-meta-2803,L-meta-2805,L-meta-2827,L-meta-2833,L-meta-2840,L-meta-2849,L-meta-2905,L-meta-2914,L-meta-2927,L-meta-2937,L-meta-2955)
+controle de recall: nao se aplica (nenhum central neste arquivo)
+
+## contagem por frente (um lema pode cair em varias)
+A1-clique	9
+A2-monotono	4
+A3-prova-ramificacao	11
+A5-sat-eth	2
+A6-polinomio-algebrico	1
+B-teoria-dos-numeros	1
+D-nenhuma	129
+
+## contagem por programa x frente
+gct A6-polinomio-algebrico	1
+library D-nenhuma	1
+meta_complexity A1-clique	9
+meta_complexity A2-monotono	4
+meta_complexity A3-prova-ramificacao	8
+meta_complexity D-nenhuma	128
+p_eq_np_search A3-prova-ramificacao	3
+p_eq_np_search A5-sat-eth	2
+p_eq_np_search B-teoria-dos-numeros	1
+
+## por lema: id, programa, tipo, frentes[termos], titulo
+L-alg-002	p_eq_np_search	helper	A3-prova-ramificacao[resolution|refutation] A5-sat-eth[sat|cnf|3-sat]	Candidate 1: width-k resolution saturation decides 3-SAT
+L-alg-003	p_eq_np_search	helper	A3-prova-ramificacao[refutation|tree-like] A5-sat-eth[cnf]	Candidate 3 premise: unsatisfiable 3-CNFs have polynomial-size Res(lin) refutations
+L-alg-004	p_eq_np_search	helper	A3-prova-ramificacao[refutation|cutting planes] B-teoria-dos-numeros[integer]	HARD LINK: bit PHP needs superpolynomial dag-like Res(lin) refutations over the integers
+L-gct-016	gct	helper	A6-polinomio-algebrico[determinant]	The adjugate kills the radical of the determinant's Hessian
+L-lib-082	library	known	D-nenhuma	Exponential clock: writing 2^(n^k) ones takes O(2^(n^k)) steps
+L-meta-624	meta_complexity	helper	D-nenhuma	Graphs without a 4-cycle: in a circuit of AND and OR gates, AND gates plus OR gates true at two single-vertex inputs number at least the edges
+L-meta-632	meta_complexity	helper	A1-clique[independent set|vertex cover|cover]	Graphs without 4-cycles: the least size of a partial-function AND-count circuit equals the vertex cover number
+L-meta-656	meta_complexity	helper	A2-monotono[monotone]	Short threads under a monotone passenger: g OR a path through 1, 2 or 3 fresh inputs has the size the passenger formula gives from four core sizes
+L-meta-662	meta_complexity	helper	A1-clique[vertex cover|cover|tau]	Graphs without a 4-cycle: AND gates plus wide OR gates plus twice the narrow OR gates number at least |E| + 2 tau - 2
+L-meta-1039	meta_complexity	helper	D-nenhuma	Search: (q+1)-sets meeting pairwise once, base y, some c <= q with cq < K or n <= |y|+K, a fan-in-two AND/OR list right above y below sum min(c, |S_i\y|-1)
+L-meta-1531	meta_complexity	helper	A1-clique[vertex cover|cover|covers|tau]	No 4-cycle, fan-in-two AND/OR circuits for the edge function: #AND + #wide OR + 2 x #thin OR + #reached fat AND >= |E| + 2 tau - 2
+L-meta-1792	meta_complexity	helper	D-nenhuma	It is false that: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_1) computes
+L-meta-1867	meta_complexity	helper	D-nenhuma	It is false that: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_3) computes
+L-meta-1907	meta_complexity	helper	D-nenhuma	It is false that: A step toward: On graphs with no triangle and no 4-cycle, some least AND/OR circuit of fan-in two for the edge function has every AND gate own
+L-meta-1909	meta_complexity	helper	D-nenhuma	It is false that: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate OR(x_4, x_6) computes
+L-meta-1913	meta_complexity	helper	D-nenhuma	It is false that: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_4, x_6) computes
+L-meta-1915	meta_complexity	helper	D-nenhuma	It is false that: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_4, x_6) computes
+L-meta-1917	meta_complexity	helper	D-nenhuma	It is false that: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_4, x_6) computes
+L-meta-1921	meta_complexity	helper	D-nenhuma	It is false that: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate NOT x_4 computes its e
+L-meta-1929	meta_complexity	helper	D-nenhuma	It is false that: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_4) computes
+L-meta-1948	meta_complexity	helper	D-nenhuma	It is false that: Plane of order q: fan-in-two AND/OR circuits computing incidence, each incident pair proved reading its point and its line at most twice: at l
+L-meta-1960	meta_complexity	helper	D-nenhuma	It is false that: A step toward: Part 1 of 2 of a proof of: Plane of order 3: every AND/OR list of fan-in at most two accepting every incident point-line input
+L-meta-1978	meta_complexity	helper	D-nenhuma	It is false that: A step toward: Search: an order-3 plane circuit of at most 63 fan-in-two AND/OR gates, true at incident pairs, false at every generic maximal
+L-meta-1982	meta_complexity	helper	D-nenhuma	It is false that: A step toward: Every circuit of AND and OR gates for the edge function of the Heawood graph has at least 27 gates
+L-meta-1984	meta_complexity	helper	D-nenhuma	It is false that: A step toward: Every circuit of AND and OR gates for the edge function of the Heawood graph has at least 27 gates
+L-meta-1995	meta_complexity	helper	A1-clique[independent set]	It is false that: A step toward: Petersen graph: some circuit with at most 6 AND gates, ORs free, is correct on its partial function with each variable bare in
+L-meta-1997	meta_complexity	helper	D-nenhuma	It is false that: A step toward: Petersen graph: some circuit with at most 6 AND gates, ORs free, is correct on its partial function with each variable bare in
+L-meta-2011	meta_complexity	helper	D-nenhuma	It is false that: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate OR(x_0, x_4) computes
+L-meta-2013	meta_complexity	helper	D-nenhuma	It is false that: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate OR(x_0, x_4) computes
+L-meta-2015	meta_complexity	helper	D-nenhuma	It is false that: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate OR(x_0, x_4) computes
+L-meta-2019	meta_complexity	helper	D-nenhuma	It is false that: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_4, x_6) computes
+L-meta-2021	meta_complexity	helper	D-nenhuma	It is false that: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_4, x_6) computes
+L-meta-2023	meta_complexity	helper	D-nenhuma	It is false that: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_4, x_6) computes
+L-meta-2025	meta_complexity	helper	D-nenhuma	It is false that: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_4, x_6) computes
+L-meta-2037	meta_complexity	helper	D-nenhuma	It is false that: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate NOT x_4 computes its e
+L-meta-2039	meta_complexity	helper	D-nenhuma	It is false that: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate NOT x_4 computes its e
+L-meta-2043	meta_complexity	helper	D-nenhuma	It is false that: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_2) computes
+L-meta-2045	meta_complexity	helper	D-nenhuma	It is false that: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_2) computes
+L-meta-2049	meta_complexity	helper	D-nenhuma	It is false that: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_2) computes
+L-meta-2055	meta_complexity	helper	D-nenhuma	It is false that: A step toward: Search: a circuit of AND and OR gates with at most 63 gates for the point-line graph of the projective plane of order 3
+L-meta-2060	meta_complexity	helper	D-nenhuma	It is false that: A step toward: Part 1 of 2 of a proof of: Plane of order 3: every AND/OR list of fan-in at most two accepting every incident point-line input
+L-meta-2062	meta_complexity	helper	D-nenhuma	It is false that: A step toward: Part 1 of 2 of a proof of: Plane of order 3: every AND/OR list of fan-in at most two accepting every incident point-line input
+L-meta-2065	meta_complexity	helper	D-nenhuma	It is false that: Conditional on the KM0 flag and normal-form lemma: in AND/OR fan-in-2 KM0 circuits no mixed OR below the output reads a line-free wire
+L-meta-2066	meta_complexity	helper	D-nenhuma	It is false that: Conditional on the KM0 flag lemma: live paths, the route split and A(h) x L(h) inside the incidence, AND/OR fan-in-2 KM0 circuits, no 4-cycle
+L-meta-2068	meta_complexity	helper	A3-prova-ramificacao[leaf]	It is false that: A step toward: Order 3 plane: no circuit of at most 64 AND/OR gates of fan-in two (distinct earlier wires) computes incidence and has a double
+L-meta-2073	meta_complexity	helper	D-nenhuma	It is false that: Conditional on live paths: cross-line lemma for AND/OR fan-in-2 KM0 circuits on an incidence with no 4-cycle
+L-meta-2075	meta_complexity	helper	D-nenhuma	It is false that: A step toward: Part 2 of 2 of a proof of: Conjecture: circuits of AND and OR gates for the edge function of a graph with no cycle shorter than
+L-meta-2080	meta_complexity	helper	A2-monotono[monotone]	It is false that: A step toward: Order 3 plane: a circuit of at most 64 AND/OR gates of fan-in two (distinct earlier wires) computes incidence and has a double
+L-meta-2083	meta_complexity	helper	D-nenhuma	It is false that: Conditional on reference-set Theorem P and live paths: the point side of THEOREM N for AND/OR fan-in-2 KM0 circuits, no 4-cycle
+L-meta-2087	meta_complexity	helper	A1-clique[vertex cover|cover]	It is false that: A step toward: Cubic piece, cycles at least 7, edge function plus OR-variables: a vertex whose deletion lowers fan-in-two AND/OR/NOT size by a
+L-meta-2088	meta_complexity	helper	A1-clique[vertex cover|cover|tau]	It is false that: Conditional on the four THEOREM N steps: on an incidence with no 4-cycle, AND/OR fan-in-2 KM0 circuits: served counts + tau <= size + 1
+L-meta-2093	meta_complexity	helper	D-nenhuma	It is false that: Conditional on THEOREM N and live paths: on a plane of order q, AND/OR fan-in-2 KM0 circuits sound at k <= q lines have at least (k + 2)N - 1
+L-meta-2094	meta_complexity	helper	D-nenhuma	It is false that: Conditional on the plane bound at k lines: on a plane of order q, AND/OR fan-in-2 KM0 circuits sound at q lines have at least N(q + 2) - 1 gat
+L-meta-2095	meta_complexity	helper	D-nenhuma	It is false that: The line star: on a plane of order q, an AND/OR fan-in-2 KM0 circuit of exactly N(q + 2) - 1 gates computes the incidence function
+L-meta-2096	meta_complexity	helper	A1-clique[vertex cover|cover|tau]	It is false that: 4-cycle-free bipartite edge function: the |E| + tau - 1 bound for AND/OR fan-in-2 circuits with a guard free of one side, widened to KM0 circu
+L-meta-2100	meta_complexity	helper	D-nenhuma	It is false that: A step toward: Search: an order-3 plane circuit of at most 63 fan-in-two AND/OR gates, true at incident pairs, false at every degenerate maxim
+L-meta-2102	meta_complexity	helper	D-nenhuma	It is false that: A step toward: Search: an order-3 plane circuit of at most 63 fan-in-two AND/OR gates, true at incident pairs, false at every degenerate maxim
+L-meta-2104	meta_complexity	helper	D-nenhuma	It is false that: A step toward: Search: an order-3 plane circuit of at most 63 fan-in-two AND/OR gates, true at incident pairs, false at every degenerate maxim
+L-meta-2105	meta_complexity	helper	A1-clique[tau]	A step toward: Graphs without a 4-cycle: every circuit of AND and OR gates for the edge function has at least |E| + tau - 1 gates
+L-meta-2109	meta_complexity	helper	D-nenhuma	It is false that: 4-cycle-free incidence: fan-in-two AND/OR circuits whose every AND reads one point-OR wire and one line-OR wire have at least |E| - 1 gates
+L-meta-2118	meta_complexity	helper	A2-monotono[monotone]	It is false that: A clean monotone fan-in-two AND/OR circuit for a 4-cycle-free incidence has a rewrite, at most 5 times its gates, whose every AND reads a poin
+L-meta-2119	meta_complexity	helper	A2-monotono[monotone]	It is false that: Clean monotone fan-in-two AND/OR circuits for a 4-cycle-free point-line incidence, ANDs off at one-hot inputs, have at least (|E| - 1)/5 gates
+L-meta-2120	meta_complexity	helper	D-nenhuma	It is false that: Order-q plane: fan-in-two AND/OR circuits computing incidence, each incident pair proved reading its point and line at most twice: at least N(
+L-meta-2129	meta_complexity	helper	D-nenhuma	It is false that: A step toward: Rung 0 target: on a plane of order q, fan-in-two AND/OR circuits accepting incident pairs, sound with at most q lines on, need
+L-meta-2139	meta_complexity	helper	D-nenhuma	It is false that: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_6) computes
+L-meta-2141	meta_complexity	helper	D-nenhuma	It is false that: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_6) computes
+L-meta-2144	meta_complexity	helper	D-nenhuma	It is false that: A step toward: Order-3 plane: every fan-in-two AND/OR circuit true at incident pairs and false at all generic maximal false inputs has at leas
+L-meta-2146	meta_complexity	helper	D-nenhuma	It is false that: A step toward: Order-3 plane: every fan-in-two AND/OR circuit true at incident pairs and false at all generic maximal false inputs has at leas
+L-meta-2156	meta_complexity	helper	D-nenhuma	It is false that: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate OR(x_0, x_4) computes
+L-meta-2166	meta_complexity	helper	D-nenhuma	It is false that: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate OR(x_0, x_2) computes
+L-meta-2170	meta_complexity	helper	D-nenhuma	It is false that: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_4, x_6) computes
+L-meta-2172	meta_complexity	helper	D-nenhuma	It is false that: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_4, x_6) computes
+L-meta-2182	meta_complexity	helper	D-nenhuma	It is false that: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_4) computes
+L-meta-2184	meta_complexity	helper	D-nenhuma	It is false that: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_4) computes
+L-meta-2190	meta_complexity	helper	D-nenhuma	It is false that: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate NOT x_4 computes its e
+L-meta-2209	meta_complexity	helper	D-nenhuma	It is false that: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_2) computes
+L-meta-2218	meta_complexity	helper	D-nenhuma	It is false that: A step toward: Search: a circuit of AND and OR gates with at most 63 gates for the point-line graph of the projective plane of order 3
+L-meta-2228	meta_complexity	helper	A3-prova-ramificacao[leaf]	It is false that: A step toward: Fano plane: no circuit of at most 27 AND/OR gates of fan-in two (distinct earlier wires) computes incidence and has a double re
+L-meta-2246	meta_complexity	helper	D-nenhuma	It is false that: A step toward: Part 1 of 2 of a proof of: Plane of order 3: every AND/OR list of fan-in at most two accepting every incident point-line input
+L-meta-2290	meta_complexity	helper	D-nenhuma	It is false that: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_6) computes
+L-meta-2292	meta_complexity	helper	D-nenhuma	It is false that: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_6) computes
+L-meta-2294	meta_complexity	helper	D-nenhuma	It is false that: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_6) computes
+L-meta-2296	meta_complexity	helper	A3-prova-ramificacao[leaves]	It is false that: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_4) computes
+L-meta-2302	meta_complexity	helper	D-nenhuma	It is false that: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate OR(x_0, x_6) computes
+L-meta-2306	meta_complexity	helper	D-nenhuma	It is false that: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate NOT x_0 computes its e
+L-meta-2308	meta_complexity	helper	D-nenhuma	It is false that: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate NOT x_0 computes its e
+L-meta-2316	meta_complexity	helper	D-nenhuma	It is false that: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_1) computes
+L-meta-2318	meta_complexity	helper	D-nenhuma	It is false that: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_1) computes
+L-meta-2320	meta_complexity	helper	D-nenhuma	It is false that: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_1) computes
+L-meta-2332	meta_complexity	helper	D-nenhuma	It is false that: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_6) computes
+L-meta-2334	meta_complexity	helper	D-nenhuma	It is false that: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_6) computes
+L-meta-2336	meta_complexity	helper	D-nenhuma	It is false that: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_6) computes
+L-meta-2404	meta_complexity	helper	D-nenhuma	It is false that: A step toward: Search: an order-3 plane circuit of at most 63 fan-in-two AND/OR gates, true at incident pairs, false at every generic maximal
+L-meta-2459	meta_complexity	helper	D-nenhuma	It is false that: A step toward: It is false that: Plane of order q: fan-in-two AND/OR circuits computing incidence, each incident pair proved reading its point
+L-meta-2463	meta_complexity	helper	A3-prova-ramificacao[leaf]	It is false that: A step toward: Plane of order q: fan-in-two AND/OR circuits computing incidence, each incident pair proved reading its point and its line at m
+L-meta-2465	meta_complexity	helper	A3-prova-ramificacao[leaf]	It is false that: A step toward: Plane of order q: fan-in-two AND/OR circuits computing incidence, each incident pair proved reading its point and its line at m
+L-meta-2467	meta_complexity	helper	A3-prova-ramificacao[leaf]	It is false that: A step toward: Plane of order q: fan-in-two AND/OR circuits computing incidence, each incident pair proved reading its point and its line at m
+L-meta-2468	meta_complexity	helper	A3-prova-ramificacao[leaf]	It is false that: Read-2 bridge: if the read-2 test accepts [u, w] in a fan-in-two AND/OR circuit false on u and on w alone, a skeleton tree reads each 1 or 2 t
+L-meta-2474	meta_complexity	helper	D-nenhuma	It is false that: A step toward: A step toward: Rung 0 target: on a plane of order q, fan-in-two AND/OR circuits accepting incident pairs, sound with at most q
+L-meta-2497	meta_complexity	helper	D-nenhuma	It is false that: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate OR(x_0, x_1) computes
+L-meta-2503	meta_complexity	helper	D-nenhuma	It is false that: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate OR(x_0, x_6) computes
+L-meta-2508	meta_complexity	helper	D-nenhuma	It is false that: A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate NOT x_4
+L-meta-2512	meta_complexity	helper	D-nenhuma	It is false that: A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0
+L-meta-2514	meta_complexity	helper	D-nenhuma	It is false that: A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0
+L-meta-2522	meta_complexity	helper	D-nenhuma	It is false that: A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0
+L-meta-2524	meta_complexity	helper	D-nenhuma	It is false that: A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0
+L-meta-2526	meta_complexity	helper	D-nenhuma	It is false that: A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate OR(x_0,
+L-meta-2530	meta_complexity	helper	D-nenhuma	It is false that: A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0
+L-meta-2532	meta_complexity	helper	D-nenhuma	It is false that: A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0
+L-meta-2534	meta_complexity	helper	D-nenhuma	It is false that: A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_4
+L-meta-2536	meta_complexity	helper	D-nenhuma	It is false that: A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_4
+L-meta-2538	meta_complexity	helper	D-nenhuma	It is false that: A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_4
+L-meta-2540	meta_complexity	helper	D-nenhuma	It is false that: A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate NOT x_0
+L-meta-2544	meta_complexity	helper	D-nenhuma	It is false that: A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0
+L-meta-2546	meta_complexity	helper	D-nenhuma	It is false that: A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0
+L-meta-2548	meta_complexity	helper	D-nenhuma	It is false that: A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0
+L-meta-2550	meta_complexity	helper	D-nenhuma	It is false that: A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate OR(x_0,
+L-meta-2554	meta_complexity	helper	D-nenhuma	It is false that: A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate OR(x_0,
+L-meta-2556	meta_complexity	helper	D-nenhuma	It is false that: A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate OR(x_0,
+L-meta-2566	meta_complexity	helper	D-nenhuma	It is false that: A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_4
+L-meta-2627	meta_complexity	helper	D-nenhuma	It is false that: Implicant lift: in a fan-in-two AND/OR circuit, an OR gate's input t that implies the output can be moved to a new top OR without changing the
+L-meta-2682	meta_complexity	helper	D-nenhuma	It is false that: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate NOT x_0 computes its e
+L-meta-2699	meta_complexity	helper	D-nenhuma	It is false that: Plane of order q: fan-in-two AND/OR circuits computing incidence have N q <= 32 size + 3 N + (number of double re-read incidences)
+L-meta-2735	meta_complexity	helper	D-nenhuma	It is false that: A step toward: Search: a circuit of AND and OR gates with at most 26 gates for the edge function of the Heawood graph
+L-meta-2739	meta_complexity	helper	D-nenhuma	It is false that: A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0
+L-meta-2747	meta_complexity	helper	D-nenhuma	It is false that: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate OR(x_4, x_6) computes
+L-meta-2757	meta_complexity	helper	D-nenhuma	It is false that: A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate NOT x_0
+L-meta-2765	meta_complexity	helper	D-nenhuma	It is false that: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate OR(x_0, x_3) computes
+L-meta-2771	meta_complexity	helper	D-nenhuma	It is false that: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate OR(x_0, x_3) computes
+L-meta-2777	meta_complexity	helper	D-nenhuma	It is false that: A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate OR(x_0,
+L-meta-2781	meta_complexity	helper	D-nenhuma	It is false that: A step toward: A step toward: A step toward: Rung 0 target: on a plane of order q, fan-in-two AND/OR circuits accepting incident pairs, sound
+L-meta-2793	meta_complexity	helper	D-nenhuma	It is false that: A step toward: A step toward: Rung 0 target: on a plane of order q, fan-in-two AND/OR circuits accepting incident pairs, sound with at most q
+L-meta-2801	meta_complexity	helper	D-nenhuma	It is false that: A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate OR(x_0,
+L-meta-2803	meta_complexity	helper	D-nenhuma	It is false that: A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate OR(x_0,
+L-meta-2805	meta_complexity	helper	D-nenhuma	It is false that: A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate OR(x_0,
+L-meta-2827	meta_complexity	helper	D-nenhuma	It is false that: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate OR(x_0, x_1) computes
+L-meta-2833	meta_complexity	helper	D-nenhuma	It is false that: A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate OR(x_0,
+L-meta-2840	meta_complexity	helper	D-nenhuma	It is false that: A step toward: A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and fir
+L-meta-2849	meta_complexity	helper	D-nenhuma	It is false that: A step toward: A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and fir
+L-meta-2863	meta_complexity	helper	D-nenhuma	It is false that: A step toward: A step toward: Rung 0 target: on a plane of order q, fan-in-two AND/OR circuits accepting incident pairs, sound with at most q
+L-meta-2865	meta_complexity	helper	D-nenhuma	It is false that: A step toward: A step toward: Rung 0 target: on a plane of order q, fan-in-two AND/OR circuits accepting incident pairs, sound with at most q
+L-meta-2869	meta_complexity	helper	D-nenhuma	It is false that: A step toward: A step toward: A step toward: Rung 0 target: on a plane of order q, fan-in-two AND/OR circuits accepting incident pairs, sound
+L-meta-2875	meta_complexity	helper	A1-clique[vertex cover|cover]	It is false that: A step toward: 4-cycle-free bipartite incidence: every fan-in-two AND/OR circuit for it can be replaced by a two-level one (point ORs, line OR
+L-meta-2879	meta_complexity	helper	D-nenhuma	It is false that: A step toward: Search: a circuit of AND and OR gates with at most 26 gates for the edge function of the Heawood graph
+L-meta-2881	meta_complexity	helper	D-nenhuma	It is false that: A step toward: Search: a circuit of AND and OR gates with at most 26 gates for the edge function of the Heawood graph
+L-meta-2905	meta_complexity	helper	D-nenhuma	It is false that: A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate OR(x_0,
+L-meta-2914	meta_complexity	helper	D-nenhuma	It is false that: A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate NOT x_0
+L-meta-2927	meta_complexity	helper	D-nenhuma	It is false that: A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate NOT x_0
+L-meta-2937	meta_complexity	helper	D-nenhuma	It is false that: A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0
+L-meta-2955	meta_complexity	helper	D-nenhuma	It is false that: A step toward: A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and fir
+L-meta-2971	meta_complexity	helper	D-nenhuma	It is false that: A step toward: A step toward: Rung 0 target: on a plane of order q, fan-in-two AND/OR circuits accepting incident pairs, sound with at most q
+L-meta-3007	meta_complexity	helper	D-nenhuma	It is false that: A step toward: Search: a circuit of AND and OR gates with at most 26 gates for the edge function of the Heawood graph
+L-meta-3009	meta_complexity	helper	D-nenhuma	It is false that: A step toward: Search: a circuit of AND and OR gates with at most 26 gates for the edge function of the Heawood graph
+L-meta-3150	meta_complexity	helper	A3-prova-ramificacao[leaf]	Leaf bound fails: some fan-in-two AND/OR circuit on a graph has a core gate whose accepted edges need more vertices than its cone has gates

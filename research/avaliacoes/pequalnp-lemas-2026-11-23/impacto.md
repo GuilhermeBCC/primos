@@ -49,7 +49,7 @@ lidos **só pela triagem**, não pelo título.
 > recall: 9 de 9 centrais fora de D-nenhuma`. `D-nenhuma` caiu de 648 para 566, e **82** lemas saíram
 > dele; nenhum entrou (comparação v1 × v2 por script de diff no scratchpad, linha `sairam de D: 82 |
 > entraram em D: 0`). Os 82 foram lidos **por título**; o que deu está na §3.4. Os 566 restantes
-> continuam lidos só pela triagem, e `D-nenhuma` continua não querendo dizer "sem impacto".
+> foram lidos por título em 2026-11-24 (§3.5), e `D-nenhuma` continua não querendo dizer "sem impacto".
 
 
 
@@ -173,13 +173,45 @@ Lidos por título (2026-11-24). Fora `L-pcx-107` e `L-pcx-109`, já tratados na 
 - `L-meta-301` (cobertura de caminho tem pelo menos k vértices internos) é combinatória elementar, que o lab usa
   sem precisar de citação.
 
+### 3.5 Segunda passada (2026-11-24): delta do site, refutados e os 566 `D-nenhuma` — **nenhum impacto novo**
+
+Dados: [[research/avaliacoes/pequalnp-lemas-2026-11-23/delta.json.meta.md]] (export `30a9804346211eae`) e
+[[research/avaliacoes/pequalnp-lemas-2026-11-23/triagem-delta.saida.txt.meta.md]].
+
+- **O site cresceu.** `head.json` conta 1722 checados e 154 refutados; o mapa tem 532 checados novos além dos 1197 de
+  `checados.json` (linha do `baixar-delta.js`). Os dois números do site não fecham com o mapa, como na primeira passada.
+  **Nenhum** lema de 2026-11-23 perdeu o `checked` (`sairam_de_checked` vazio).
+- **Os 532 novos** foram lidos por título (script `titulos.js` no scratchpad). São todos circuitos e fórmulas da
+  função-aresta de grafos pequenos e de planos projetivos — o tema da linha A1 da §2. Nenhum é sobre achar ω.
+- **Os 154 refutados.** 141 deles têm título "It is false that…" (`filter(/^It is false that/i)` sobre `delta.json`):
+  são negações refutadas, ou seja, concordam com o enunciado original. Os do programa de busca de P = NP são só três,
+  [LIDO — plain]:
+  - `L-alg-002`: saturar resolução de largura k decide 3-SAT. Refutado, como Ben-Sasson e Wigderson já previam.
+  - `L-alg-003`: toda 3-CNF insatisfazível tem refutação Res(lin) polinomial. Refutado. Isso derruba "CDCL sobre
+    paridades" como algoritmo polinomial. A refutação se apoia em preprints de 2026 **sem revisão por pares** (campo
+    `known` do lema).
+  - `L-alg-004`: o pombal em bits precisa de Res(lin) sobre os inteiros superpolinomial. O enunciado diz "Open", mas o
+    status é `refuted`, e o texto não explica. Lendo, parece incoerente; não conferido no site.
+
+  Para o lab de clique: são **rotas de algoritmo descartadas por outros**, não pelo lab. Nenhuma é a cadeia do lab.
+- **Os 18 da frente B no delta** são falsos positivos: "prime" como ordem de plano, "factor" de circuito, "integer"
+  e "finite field" em geometria (`L-lib-293`, `L-lib-329`, `L-meta-1539`, `L-meta-1947`, `L-alg-004` e outros). Nenhum
+  é teoria dos números.
+- **Os 566 `D-nenhuma`** foram lidos por título. Só dois servem, e só como **ingrediente**:
+  - `L-lib-018` [LIDO — plain]: linguagem NP-completa está em P se e só se P = NP. É a frase da Nota 2 do Objetivo 7,
+    agora com ID.
+  - `L-pcx-007` [LIDO — plain]: Cook-Reckhow, NP = coNP se e só se algum sistema de prova é polinomialmente limitado. É
+    a base do L4 de `claims-certas` (que cita coNP "de memória").
+
+  Os dois precisam do mesmo elo que falta ao L1: "clique é NP-completo" com redução em tempo polinomial, que nenhum lema
+  do retrato enuncia (§3.1b).
+
 ## 4. O que **não** foi feito
 
 - Não li o enunciado inteiro de cada lema marcado; li o título. Um título enganoso pode
-  esconder impacto. Os 648 `D-nenhuma` não foram lidos.
-- Não compilei Lean. "checked" é a palavra do site.
-- Não conferi se o site tem lemas `refuted` que contradizem algo do projeto (o retrato só baixou
-  `checked`; o site contava 10 refutados no `head.json`).
+  esconder impacto. Os 566 `D-nenhuma` foram lidos **só por título** (§3.5).
+- Não compilei Lean. "checked" e "refuted" são palavras do site.
+- Dos 154 refutados, li o enunciado só dos três do programa P = NP; os outros, por título.
 
 ## 5. Oportunidades registradas (§2.9)
 

@@ -16,7 +16,7 @@ atualizado_em: 2026-11-24
 
 ## Oportunidade
 
-A Nota 2 do Objetivo 7 ("algoritmo polinomial para clique equivale a P = NP") pode citar `L-lib-018`, e o L4 de `research/labs/clique-maximo-espacos/claims-certas-2026-11-03.md` (hoje "definição de coNP, de memória") pode citar `L-pcx-007` (Cook-Reckhow), ambos `checked` no pequalnp.com [LIDO — plain], como **ingredientes**.
+A Nota 2 do Objetivo 7 ("algoritmo polinomial para clique equivale a P = NP") pode citar `L-lib-018`, e o L4 de `research/labs/clique-maximo-espacos/claims-certas-2026-11-03.md` (hoje "definição de coNP, de memória") pode citar `L-lib-043` ou `L-pcx-010` (se P = NP, então NP = coNP; só uma direção), todos `checked` no pequalnp.com [LIDO — plain], como **ingredientes**.
 
 ## Por que vale
 
@@ -32,7 +32,7 @@ Morre se o enunciado Lean de `L-lib-018` ou `L-pcx-007` não disser o que o plai
 
 ## Busca de duplicata
 
-`grep -l "L-lib-018|L-pcx-007" -r research/labs research/objetivos research/oportunidades` (GNU grep): só esta OP. Controle positivo pelo mesmo caminho: `L-lib-031` acha `claims-certas-2026-11-03.md`.
+`grep -rlE "L-lib-018|L-lib-043|L-pcx-010" research/labs research/objetivos` (GNU grep 3.0): nada. Controle positivo pelo mesmo caminho, com alternância: `grep -rlE "L-lib-031|L-pcx-107" research/labs` acha `claims-certas-2026-11-03.md`. Correção da revisão: a versão anterior citava `L-pcx-007`, que enuncia a caracterização de NP por Cook-Reckhow e não fala de coNP; e o grep sem `-E` tratava `|` como literal.
 
 ## Decisão
 

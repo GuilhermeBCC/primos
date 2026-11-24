@@ -10,7 +10,7 @@ criado_em: 2026-11-23
 atualizado_em: 2026-11-24
 ---
 
-# Impacto dos lemas checados do pequalnp.com no projeto — primeira passada
+# Impacto dos lemas checados do pequalnp.com no projeto — primeira e segunda passadas
 
 > [!aviso] **Os lemas não são deste projeto nem de Guilherme Farias Lima.** Esta nota foi pedida
 > pelo Guilherme em chat (2026-11-23: *"extraia todos os lemas checados, salve no repositório e
@@ -33,8 +33,8 @@ atualizado_em: 2026-11-24
 `grep '^L-' triagem-impacto.saida.txt | cut -f4 | grep -v -c '^D-nenhuma$'`) e o enunciado inteiro
 em inglês, mais o Lean cortado em 700 caracteres (`slice(0, 700)` do script de leitura), dos sete
 citados na §3: `L-pcx-107`, `L-pcx-109`,
-`L-meta-103`, `L-lib-031`, `L-lib-032`, `L-lib-112`, `L-pcx-009`. Os 648 `D-nenhuma` foram
-lidos **só pela triagem**, não pelo título.
+`L-meta-103`, `L-lib-031`, `L-lib-032`, `L-lib-112`, `L-pcx-009`. Os 648 `D-nenhuma` da v1 foram
+lidos **só pela triagem** na primeira passada; os 566 que sobraram na v2 foram lidos por título na segunda (§3.5).
 
 > [!aviso] **`D-nenhuma` não quer dizer "sem impacto".** A triagem tem recall ruim, e isso foi
 > medido: `L-pcx-107` e `L-pcx-109`, os dois lemas centrais da §3.1(a), caíram em `D-nenhuma`
@@ -181,29 +181,39 @@ Dados: [[research/avaliacoes/pequalnp-lemas-2026-11-23/delta.json.meta.md]] (exp
 - **O site cresceu.** `head.json` conta 1722 checados e 154 refutados; o mapa tem 532 checados novos além dos 1197 de
   `checados.json` (linha do `baixar-delta.js`). Os dois números do site não fecham com o mapa, como na primeira passada.
   **Nenhum** lema de 2026-11-23 perdeu o `checked` (`sairam_de_checked` vazio).
-- **Os 532 novos** foram lidos por título (script `titulos.js` no scratchpad). São todos circuitos e fórmulas da
-  função-aresta de grafos pequenos e de planos projetivos — o tema da linha A1 da §2. Nenhum é sobre achar ω.
+- **Os 532 novos** foram lidos por título (script `titulos.js` no scratchpad). Quase todos são circuitos e fórmulas da
+  função-aresta de grafos pequenos e de planos projetivos — o tema da linha A1 da §2. As exceções achadas pelo revisor
+  (`L-meta-1532`, τ cai no máximo 1 ao tirar arestas de um vértice; `L-meta-1566` e `L-meta-1569`, cliques no grafo de
+  Z13; `L-lib-311` a `L-lib-314`; `L-lib-286`) também não são sobre achar ω nem sobre algoritmo.
 - **Os 154 refutados.** 141 deles têm título "It is false that…" (`filter(/^It is false that/i)` sobre `delta.json`):
   são negações refutadas, ou seja, concordam com o enunciado original. Os do programa de busca de P = NP são só três,
   [LIDO — plain]:
   - `L-alg-002`: saturar resolução de largura k decide 3-SAT. Refutado, como Ben-Sasson e Wigderson já previam.
-  - `L-alg-003`: toda 3-CNF insatisfazível tem refutação Res(lin) polinomial. Refutado. Isso derruba "CDCL sobre
-    paridades" como algoritmo polinomial. A refutação se apoia em preprints de 2026 **sem revisão por pares** (campo
+  - `L-alg-003`: toda 3-CNF insatisfazível tem refutação Res(lin) polinomial. O site marca como refutado, o que
+    tiraria "CDCL sobre paridades" como algoritmo polinomial. Mas o próprio enunciado diz "Open; a refutation would be a
+    new result", e a refutação se apoia em preprints de 2026 **sem revisão por pares** (campo
     `known` do lema).
   - `L-alg-004`: o pombal em bits precisa de Res(lin) sobre os inteiros superpolinomial. O enunciado diz "Open", mas o
     status é `refuted`, e o texto não explica. Lendo, parece incoerente; não conferido no site.
 
-  Para o lab de clique: são **rotas de algoritmo descartadas por outros**, não pelo lab. Nenhuma é a cadeia do lab.
+  Para o lab de clique: são **rotas de algoritmo descartadas por outros**, não pelo lab. Nenhuma das três é a cadeia do lab.
+  Dos 13 refutados sem "It is false that", cinco são cotas de circuito da função-aresta em grafos sem 4-ciclo, ligadas a
+  τ (`L-meta-624`, `L-meta-632`, `L-meta-662`, `L-meta-1531`, `L-meta-2105`). Foram vistos **só por título**; tratam de
+  tamanho de circuito, não de achar ω.
 - **Os 18 da frente B no delta** são falsos positivos: "prime" como ordem de plano, "factor" de circuito, "integer"
   e "finite field" em geometria (`L-lib-293`, `L-lib-329`, `L-meta-1539`, `L-meta-1947`, `L-alg-004` e outros). Nenhum
   é teoria dos números.
-- **Os 566 `D-nenhuma`** foram lidos por título. Só dois servem, e só como **ingrediente**:
-  - `L-lib-018` [LIDO — plain]: linguagem NP-completa está em P se e só se P = NP. É a frase da Nota 2 do Objetivo 7,
-    agora com ID.
-  - `L-pcx-007` [LIDO — plain]: Cook-Reckhow, NP = coNP se e só se algum sistema de prova é polinomialmente limitado. É
-    a base do L4 de `claims-certas` (que cita coNP "de memória").
+- **Os 566 `D-nenhuma`** foram lidos por título. Os que servem, e só como **ingrediente** [LIDO — plain]:
+  - `L-lib-018`: linguagem NP-completa está em P se e só se P = NP. É a frase da Nota 2 do Objetivo 7, agora com ID.
+  - `L-lib-043` e `L-pcx-010`: se P = NP, então NP = coNP. Encostam no L4 de `claims-certas` (que cita coNP "de
+    memória"), mas só numa direção.
+  - `L-lib-017` e `L-lib-020`: NP e NP-completude passam adiante por redução polinomial. Mesma família de `L-lib-041`.
 
-  Os dois precisam do mesmo elo que falta ao L1: "clique é NP-completo" com redução em tempo polinomial, que nenhum lema
+  **Correção da revisão:** a primeira versão desta seção dizia que `L-pcx-007` enuncia "NP = coNP se e só se algum
+  sistema de prova é polinomialmente limitado". Não enuncia: o plain e o Lean dão a caracterização de NP por sistemas de
+  prova; a frase sobre coNP aparece só entre parênteses, como "forma geral". Ele não sustenta o L4.
+
+  Todos precisam do mesmo elo que falta ao L1: "clique é NP-completo" com redução em tempo polinomial, que nenhum lema
   do retrato enuncia (§3.1b).
 
 ## 4. O que **não** foi feito
@@ -212,6 +222,7 @@ Dados: [[research/avaliacoes/pequalnp-lemas-2026-11-23/delta.json.meta.md]] (exp
   esconder impacto. Os 566 `D-nenhuma` foram lidos **só por título** (§3.5).
 - Não compilei Lean. "checked" e "refuted" são palavras do site.
 - Dos 154 refutados, li o enunciado só dos três do programa P = NP; os outros, por título.
+- Não li o Lean de nenhum lema da §3.5, salvo `L-lib-018` e `L-pcx-007`, que o revisor leu.
 
 ## 5. Oportunidades registradas (§2.9)
 

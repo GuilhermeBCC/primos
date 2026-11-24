@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-300
-estado_operacional: em_revisao
+estado_operacional: em_conformidade
 papel: agente-cientifico
 classe: plataforma
 prioridade: 3
 criterio_de_morte: Morre se, medindo, ja existir caminho no portao e na norma que aceite claim sem origem legada (o rito existe sob outro nome: apontar onde), ou se a unica forma de aceitar claim nativo exigir afrouxar a conferencia de propriedade ou alguma condicao de AGENTS 2.5 (isso e decisao exclusiva do dono: registrar e parar).
 criado_em: 2026-11-24T20:43:36.296Z
-atualizado_em: 2026-11-24T21:49:30.201Z
+atualizado_em: 2026-11-24T23:46:41.598Z
 ---
 
 # T-300 — Escrever o rito de claim nativo (sem origem legada) em research/evidencias/ (OP-1001)

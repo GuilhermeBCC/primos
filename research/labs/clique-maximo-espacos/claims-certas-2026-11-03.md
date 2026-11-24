@@ -97,6 +97,25 @@ Documentos citados: [[research/labs/clique-maximo-espacos/camada-de-bits-2026-11
 ## 5. Literatura (L), não conferida pelo lab
 
 - **L1.** Clique máximo é NP-difícil, e a versão de decisão é NP-completa (Karp, 1972) `[NÃO LIDO — de memória]`.
+
+  > **Nota datada — 2026-11-23 (OP-989; base [[research/avaliacoes/pequalnp-lemas-2026-11-23/impacto.md]] §3.1b).**
+  > O texto do L1 acima não foi alterado. O site pequalnp.com tem, com status `checked` pelo verificador Lean
+  > **deles** (nada foi compilado aqui), estas peças [LIDO — enunciado em inglês e início do Lean, retrato
+  > `checados.json` versão `1b4701072c8906a1`]:
+  > - `L-lib-031`: SAT é NP-completo (Cook-Levin);
+  > - `L-lib-032`: 3-SAT é NP-completo (Karp 1972);
+  > - `L-lib-041`: se L₁ é NP-difícil e L₁ se reduz a L₂ em tempo polinomial, então L₂ é NP-difícil;
+  > - `L-meta-103`: de uma CNF φ sai um grafo e uma cobertura que fica a no máximo 1 da mínima, e que é mínima
+  >   **se e só se** φ é insatisfatível. O enunciado diz de si mesmo: "no running time, no encoding, no circuit";
+  > - `L-meta-478`: a numeração dos vértices desse grafo fica abaixo de 3(E + 1), com E o tamanho do código de φ.
+  >   É uma cota de tamanho, **não** um enunciado de tempo polinomial.
+  >
+  > **O que falta para fechar.** Não achei, entre os lemas lidos, um que diga que o mapa φ ↦ grafo de `L-meta-103`
+  > é computável em tempo polinomial. `L-meta-499` e `L-meta-508` têm esse tipo de enunciado, mas sobre **outro**
+  > grafo (subdividido em fendas) e sobre o circuito de cobertura, não sobre este. A busca não foi exaustiva nos
+  > 1197 lemas. Com o elo que falta, a conta fica assim `[juízo]`: cobertura com alvo τ é NP-difícil; α(H) = n − τ(H);
+  > e ω(G) = α(Ḡ). Logo o L1 segue. As peças acima trocam parte do "de memória" por artefato externo nomeado. Não são
+  > prova pronta, e o L1 continua `[NÃO LIDO]` quanto a Karp.
 - **L2.** Aproximar ω dentro de n^(1−ε) é NP-difícil (Håstad; Zuckerman) `[NÃO LIDO — de memória]`.
 - **L3.** Os algoritmos exatos conhecidos são exponenciais com base menor que 2 (Tarjan–Trojanowski, Robson)
   `[NÃO LIDO]`. Sob a hipótese ETH, não existe 2^(o(n)) `[NÃO LIDO]`. Regra X15.

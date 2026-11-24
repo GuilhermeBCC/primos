@@ -104,9 +104,11 @@ NP-completo (`L-lib-032`) e uma redução de CNF para cobertura de vértices que
 menos de um (`L-meta-103`, cita Karp 1972 e Garey-Johnson GT1).
 
 **Isso não fecha sozinho.** `L-meta-103` diz de si mesmo: "no running time, no encoding, no
-circuit". Ele dá a construção, não a redução em tempo polinomial. A parte de tempo parece estar em
-`L-meta-478`, `L-meta-499` e `L-meta-508` (títulos falam de escrever o grafo/código em tempo
-polinomial) — **lidos só pelo título**. Nenhum lema do retrato enuncia "cobertura (ou clique) é
+circuit". Ele dá a construção, não a redução em tempo polinomial. A primeira versão desta nota disse que a
+parte de tempo "parece estar" em `L-meta-478`, `L-meta-499` e `L-meta-508`. Lendo os enunciados em 2026-11-23
+(OP-989), isso **não** se confirma: `L-meta-478` é só uma cota de tamanho da numeração, e os outros dois tratam de
+outro grafo e de outro circuito. `L-lib-041` (NP-difícil passa adiante por redução) é a peça de transitividade.
+Detalhe na nota datada do L1 em `claims-certas-2026-11-03.md`. Nenhum lema do retrato enuncia "cobertura (ou clique) é
 NP-difícil" (busca do revisor no texto inteiro, 2026-11-23, não regenerada aqui). Então o L1 pode
 citar esses IDs como **ingredientes**, não como prova pronta, e com a ressalva de que o Lean não foi
 compilado aqui. Não muda nenhuma conclusão do lab.

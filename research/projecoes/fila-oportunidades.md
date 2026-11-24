@@ -133,7 +133,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-985 | `registro` | aberta | — | T-292 | 2026-11-23 | [[research/oportunidades/OP-985-vao-de-literatura-corpos-de-ma-wu-period-math-hung-83-2021-e]] |
 | OP-986 | `defeito` | aberta | — | T-292 | 2026-11-23 | [[research/oportunidades/OP-986-nota-viva-forma-fechada-ruido-2026-11-23-md-a-atualizacao-t-]] |
 | OP-987 | `defeito` | aberta | — | T-293 | 2026-11-23 | [[research/oportunidades/OP-987-res-t-292-4-2-ii-usa-lambda2-0-25-mas-o-minimo-exato-com-b-2]] |
-| OP-989 | `registro` | aberta | — | pequalnp.com 2026-11-23, research/avaliacoes/pequalnp-lemas-2026-11-23/impacto.md §3.1(b) | 2026-11-23 | [[research/oportunidades/OP-989-claim-l1-de-claims-certas-cita-karp-de-memoria-o-pequalnp-co]] |
 | OP-990 | `registro` | aberta | — | pequalnp.com 2026-11-23, research/avaliacoes/pequalnp-lemas-2026-11-23/impacto.md §3.2 | 2026-11-23 | [[research/oportunidades/OP-990-barreiras-checadas-em-lean-no-pequalnp-com-baker-gill-solova]] |
 | OP-991 | `defeito` | aberta | — | T-294 | 2026-11-23 | [[research/oportunidades/OP-991-res-t-292-4-2-e-res-t-293-4-2-aplicam-o-teorema-2-2-de-graha]] |
 
@@ -1033,4 +1032,5 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-968 | `defeito` | encerrada | — | T-282 | 2026-10-31 | [[research/oportunidades/OP-968-t-282-devolvida-motivo-do-evento-000009-e-x-por-erro-do-inte]] |
 | OP-973 | `registro` | encerrada | — | OP-972, §6n de research/labs/clique-maximo-espacos/polinomio-de-cliques-consolidado-2026-11-09.md; parecer do subagente revisor 2026-11-09 | 2026-11-09 | [[research/oportunidades/OP-973-vao-de-literatura-ler-o-corpo-de-goldwurm-santini-2000-ou-cs]] |
 | OP-988 | `pesquisa` | encerrada | — | pequalnp.com 2026-11-23, research/avaliacoes/pequalnp-lemas-2026-11-23/impacto.md §3.1(a) | 2026-11-23 | [[research/oportunidades/OP-988-gabarito-externo-para-a-cadeia-do-lab-de-clique-l-pcx-107-da]] |
+| OP-989 | `registro` | encerrada | — | pequalnp.com 2026-11-23, research/avaliacoes/pequalnp-lemas-2026-11-23/impacto.md §3.1(b) | 2026-11-23 | [[research/oportunidades/OP-989-claim-l1-de-claims-certas-cita-karp-de-memoria-o-pequalnp-co]] |
 

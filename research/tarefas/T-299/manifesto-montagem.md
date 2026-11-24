@@ -71,15 +71,15 @@ Use somente o bundle. Nao leia o repositorio nem escreva fora da outbox. Se falt
 | RES-T-291 | research/tarefas/T-291/outbox/resultado.md | eeb01afbac7a9ab302ff9ea75162bbf79fc0808806f0e3a4a61fda8bd217e07c | precedencia: eta(1/2) de Sarkozy 1985 via Sander | concluida |
 | COD-T-298-CONVERSAO | research/tarefas/T-298/outbox/codigo/sander-conversao.js | 0cac9f8af5febf5ea5af40f4caddd767d343c7d4e3267bcb1f1f9c4dd9c8a7c5 | conversao n->N de Sander Teorema 1 | concluida |
 | RC-T-298 | research/revisoes/RC-T-298-h1-sai-de-sander-teorema-3-com-uniformidade-em-sigma-lida-da.md | 0becebbe0e72c81c852cb9bb4d6663c0dc9db9b137bbeb15357ff538f4e51a19 | parecer de merito: tres correcoes (c(eps); (4+J)gamma+c<=1/6; borda sigma>1-4Delta) |  |
-| research.labs.p007.forma-fechada | research/labs/p007-lei-parabolica-r3/forma-fechada-ruido-2026-11-23.md | 0893b6fc226fb166361367985e487af1cb09ecb0207d5a3e32a29dc77991cfe7 | nota de entrada: enunciado da forma e notas datadas |  |
+| research.labs.p007-lei-parabolica-r3.forma-fechada-ruido-2026-11-23 | research/labs/p007-lei-parabolica-r3/forma-fechada-ruido-2026-11-23.md | 0893b6fc226fb166361367985e487af1cb09ecb0207d5a3e32a29dc77991cfe7 | nota de entrada: enunciado da forma e notas datadas |  |
 | LAB-P007-LEI-PARABOLICA-R3 | research/labs/p007-lei-parabolica-r3/lab.md | 5ab75ba0c5a5d396213fee558252db0fa909e4ab90c0eafa323593f00296e6c8 | definicao de C_infinito(theta) e atualizacoes T-288 a T-298 |  |
 | EVD-A-BRAIN-C-091 | research/evidencias/brain/C-091/evidencia.md | 35420c9b228fdc5f0cee145430db59c1ca55a306c8ee21f7780be605df22b15d | ancora theta=1/2 e notas datadas (CRLF) |  |
 | OP-981 | research/oportunidades/OP-981-levar-pela-barra-a-forma-fechada-candidata-do-ruido-de-kumme.md | 623afa28fd7d6d233c30ae866dcef0d34bb269ee3c9bd980c84260607c8342d3 | oportunidade de origem |  |
 | OP-993 | research/oportunidades/OP-993-ler-sander-1992-mathematika-39-teorema-1-j-reine-angew-math-.md | 4c4a7de54eb38f0c503f5e83a5a1e806e8a6c5ef69b47e58bcc79121ca79d33d | oportunidade Sander |  |
-| research.template.prova | research/evidencias/_templates/prova.md | 4aa4678dfccdc78509d44874f291454bff944fade8860e06181a17ed11ae9d8e | formato exigido de prova.md |  |
-| research.template.evidencia | research/evidencias/_templates/evidencia.md | a4cbde86007dc38bc78d2f51bc5917b086bb6577dc5cc33baf520ae4311071cc | formato exigido de evidencia.md |  |
-| research.protocolo.migracao-entidade | research/governanca/protocolos/migracao-entidade.md | 36dcc763686baa872107b1cd8459a8852d116a0184882adb76a64c0756a65c9c | rito de entidade: verificar se existe rito para claim nativo |  |
-| research.exemplo.formal-prova | research/linhagens/ccl/CCL-teorema-cascata-exata-v1.md | c4ae20f178ab9f675c3446b6fca4039de82de5470e9b475367c3ee604aa8ce6e | exemplo de cabecalho formal.prova (so formato) |  |
+| research.template.prova.v1 | research/evidencias/_templates/prova.md | 4aa4678dfccdc78509d44874f291454bff944fade8860e06181a17ed11ae9d8e | formato exigido de prova.md |  |
+| research.template.evidencia.v1 | research/evidencias/_templates/evidencia.md | a4cbde86007dc38bc78d2f51bc5917b086bb6577dc5cc33baf520ae4311071cc | formato exigido de evidencia.md |  |
+| research.protocolo.migracao-entidade.v1 | research/governanca/protocolos/migracao-entidade.md | 36dcc763686baa872107b1cd8459a8852d116a0184882adb76a64c0756a65c9c | rito de entidade: verificar se existe rito para claim nativo |  |
+| CCL-teorema-cascata-exata-v1 | research/linhagens/ccl/CCL-teorema-cascata-exata-v1.md | c4ae20f178ab9f675c3446b6fca4039de82de5470e9b475367c3ee604aa8ce6e | exemplo de cabecalho formal.prova (so formato) |  |
 | RC-T-288 | research/revisoes/RC-T-288-teorema-a-e-proposicao-b-sustentam-se-pre-registro-nao-verif.md | b6347c2e02aa5c547b07d0ca510f61e522f8b081b8d238eb79ca152c3d0cd983 | parecer de merito do Teorema A e da Proposicao B (defeitos a herdar) |  |
 | RC-T-291 | research/revisoes/RC-T-291-precedencia-sobrevive-sander-1992-aberto-nao-lido-muda-a-pro.md | 13d8ab62e38db39c457b48402ca7eb7e010ac4c6c0a0dedeaadb8a578523d153 | parecer de merito da precedencia (o que se pode dizer de eta(1/2) e do 1/2) |  |
 

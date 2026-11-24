@@ -230,6 +230,7 @@ do JavaScript (Node v26.7.0) em título + enunciado; denominador 3930 lemas, nen
 | ideia do lab | lemas que casam | o que são |
 |---|--:|---|
 | achar clique máximo / ω / k-clique | 0 | — |
+| conjunto independente máximo / α | 1 | `L-meta-731`: orientações de grafo 3-colorível; α entra só como parcela de uma cota |
 | complemento (as ausentes, H) | 0 | — |
 | largura de árvore, decomposição | 0 | — |
 | consultas de aresta (o custo do lab) | 4 | consultas a **oráculo** e "query evasion" de corpos; nenhum é consulta de aresta |
@@ -245,7 +246,12 @@ inteira. Nenhum vai por grafo nem por clique.
 
 **Leitura** `[juízo]`: a rota do lab (passada pelas arestas, cadeia em G e em H, número por aresta, custo em
 consultas de aresta no pior caso) **não aparece** no site. Isso não diz que a rota é nova no mundo. Diz só que o
-pequalnp.com não a tentou até este export. A literatura de fora (BBMC, SEL+X, a etapa 3 do roteiro do lab)
+pequalnp.com não a tentou até este export. O vizinho mais perto é a **cobertura de vértices como medida de
+dificuldade**: largura de resolução, grau e folhas de árvore de decisão da fórmula "cobertura de tamanho τ − 1"
+(`L-pcx-101` a `L-pcx-110`), a redução de `L-meta-103` e custos de circuito com cobertura somada. Ela mede quão
+difícil é **provar** o ótimo, e não propõe um algoritmo. A árvore de `L-pcx-107` consulta vértices, não arestas.
+O revisor refez a busca com outros termos e também sobre o Lean (`formal_statement`): `cliqueNum`, `IsClique`,
+`CliqueFree`, `treewidth` e `compl` deram 0. A literatura de fora (BBMC, SEL+X, a etapa 3 do roteiro do lab)
 continua sendo a comparação que vale.
 
 O tema que domina o site, a **função-aresta** de um grafo G fixo (entrada: um conjunto de vértices; saída: 1 se ele

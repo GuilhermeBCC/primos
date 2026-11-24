@@ -405,7 +405,7 @@ else {
         console.log(`DEGRAUS | ordem ${q} | ${linha.join(" | ")}`); } }
     process.exit(0); }
   // §81: DUMP=pasta grava cada grafo da lista em JSON ({ nome, linhas: "0110…" por vértice }), sem rodar nada, e sai
-  if (process.env.DUMP) { for (const [nome, f] of lista) { const A = f(); require("fs").writeFileSync(require("path").join(process.env.DUMP, nome.replace(/[^w.,()=-]+/g, "_") + ".json"), JSON.stringify({ nome, linhas: A.map(l => l.map(x => x ? 1 : 0).join("")) })); console.log("DUMP | " + nome + " | " + A.length); }
+  if (process.env.DUMP) { for (const [nome, f] of lista) { const A = f(); require("fs").writeFileSync(require("path").join(process.env.DUMP, nome.replace(/[^A-Za-z0-9.,()=-]+/g, "_") + ".json"), JSON.stringify({ nome, linhas: A.map(l => l.map(x => x ? 1 : 0).join("")) })); console.log("DUMP | " + nome + " | " + A.length); }
     process.exit(0); }
   // §49: SINAL=B mede, sem corrida, a folga teto(N(v)) − k dos B primeiros testes do descascar com m = k+1 (morre se < 0)
   if (process.env.SINAL) { const B = +process.env.SINAL; for (const [nome, f] of lista) { const A = process.env.REORDENA ? reordena(f(), +process.env.REORDENA) : f(), n = A.length, k = cliqueGuloso(A), fol = []; let ms = 0;

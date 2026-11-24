@@ -124,6 +124,10 @@ function aplicarRito(raiz, opcoes = {}) {
   const e6 = ev("000006"), e9 = ev("000009");
   const atores = { executor: evMeta(e6, "ator"), critico: rcMeta("ator"), integrador: evMeta(e9, "ator") };
   rel.push(`passos 3-4 (cond. 3 e 4): parecer ${rcMeta("id")} alvo_entidade ${rcMeta("alvo_entidade")} severidade ${rcMeta("severidade")} ator ${atores.critico}; evento 000006 (entrega) ator ${atores.executor}; evento 000009 estado_destino ${evMeta(e9, "estado_destino")} ator ${atores.integrador}; tres atores distintos: ${new Set(Object.values(atores)).size === 3 ? "sim" : "NAO"}`);
+  // passo 4 — rigor: R0, R1 e R2 NAO entram em brain/. O candidato de T-299 e R2: o rito RECUSA aqui.
+  const rigorCandidato = (draft.match(/^rigor: (R\d)$/m) || [])[1];
+  const recusa = !new Set(["R3", "R4"]).has(rigorCandidato);
+  rel.push(`passo 4 (rigor): candidato com rigor ${rigorCandidato}; ${recusa ? (opcoes.rigorR2 ? "o rito RECUSARIA (R0/R1/R2 nao entram); este caso CONTORNA o rito de proposito para medir o que o portao aceita sem a guarda" : "o rito RECUSA (R0/R1/R2 nao entram) e C-113 NAO seria criado; o que segue neste caso e SIMULACAO com rigor elevado a R3 so para exercitar a mecanica") : "entra"}`);
   // passo 5 — ID e reserva
   const maxDir = Number(bash("ls research/evidencias/brain | grep -E '^C-[0-9]+$' | sed 's/^C-//' | sort -n | tail -1", raiz));
   const maxReg = Number(bash("grep -o -E '^\\| C-[0-9]+ ' fontes-legadas/brain/REGISTRY.md | sed -E 's/^\\| C-([0-9]+) $/\\1/' | sort -n | tail -1", raiz));
@@ -158,6 +162,12 @@ function aplicarRito(raiz, opcoes = {}) {
   sub("(0 falhas em 12 casos)", "(0 falhas em 12 casos; a coluna P1 reescreve a mesma soma de Legendre termo a termo e é só verificação de transcrição, não de Legendre — o contador independente de `v_p` é o de `RC-T-288`; P2 e P3 comparam representações diferentes)", "conserto RC-T-299 achado 3 (P1 tautologica)");
   sub("Node do ambiente, `estado_execucao: passou`.", "Node v26.7.0 (reexecutado por RC-T-299 e pelo integrador), `estado_execucao: passou`.", "conserto RC-T-299 achado 5(c) (versao do Node)");
   sub("- `tarefa_id: T-299`; autor de execução `cientista-t299`.", "- `tarefa_id: T-299`; autor de execução `cientista-t299`.\n- Varredura de pareceres bloqueantes (condição 2), feita por `RC-T-299` e **citada, não refeita aqui**: GNU grep 3.0; denominador 376 pareceres em `research/revisoes/`, 239 `estado: aberta`, 25 `severidade: bloqueante`; nenhum bloqueante aberto contra `T-299`, `T-288`, `T-298`, `T-291`, `OP-981`, `C-091`; controle positivo: `grep -l \"Sander\"` reencontra `RC-T-291` e `RC-T-298` (conserto `RC-T-299` achado 4).\n\n### Criação do dossiê (rito `claim-nativo`)\n\n- ID `C-" + N + "` reservado por `mkdir` sem `-p`; ausente do `REGISTRY` legado e de `propriedade.md` (passos 5 e 6 do rito, saídas no histórico).\n- Candidato: `research/tarefas/T-299/outbox/evidencia.md`, `sha256` (LF) `" + rascunhoSha + "` (campo `rascunho_sha256`); criado por `ator_criacao`, distinto do executor e do crítico.\n- Edições em relação ao candidato: só as mecânicas do §7(1) e os três consertos ditados por `RC-T-299` (achados 3, 4 e 5c), listados na entrada 1 do histórico.\n- Sem linha em `research/migracao/propriedade.md` e sem `legado_id`: não há legado a transcrever.", "conserto RC-T-299 achado 4 (varredura de bloqueantes) + secao de criacao");
+  if (!opcoes.rigorR2) {
+    t = t.replace("estado_documental: rascunho", "estado_documental: em_revisao").replace(/^rigor: R2$/m, "rigor: R3");
+    t = t.trimEnd() + "\n- SIMULAÇÃO DE ENSAIO (T-300): `rigor` e `estado_documental` foram elevados a `R3` e `em_revisao` só para exercitar a mecânica do rito. O candidato real é R2 e o rito o recusa no passo 4; este dossiê não é a classificação de T-299 e não existe no repositório.\n";
+  }
+  if (opcoes.legadoInventado) t = t.replace(/^origem_claim: nativa$/m, `legado_id: C-${N}\norigem_claim: nativa`);
+  if (opcoes.eventoCriacao) t = t.replace(/^conformidade_evento: .*$/m, "conformidade_evento: research/tarefas/T-299/eventos/000001-tarefa-criada.md");
   if (opcoes.semCampos) for (const campo of ["origem_claim", "tarefa_origem", "parecer_merito", "conformidade_evento", "ator_executor", "ator_critico", "ator_criacao", "rascunho_sha256"]) t = t.replace(new RegExp(`^${campo}: .*\\n`, "m"), "");
   if (opcoes.atoresIguais) t = t.replace(/^ator_critico: .*$/m, `ator_critico: ${atores.executor}`);
   fs.writeFileSync(path.join(pasta, "evidencia.md"), t, "utf8");
@@ -190,7 +200,7 @@ const aplicarDiff = (raiz, nomeDiff) => execFileSync("git", ["-c", "core.autocrl
   // F: rito aplicado
   casos.F = BASE_CASO("F");
   const rito = aplicarRito(casos.F);
-  say("## 1. O rito aplicado ao rascunho de T-299 (caso F)");
+  say("## 1. O rito aplicado ao rascunho de T-299 (caso F; o passo 4 RECUSA o candidato R2, e o resto e SIMULACAO com R3)");
   say("");
   rito.rel.forEach((l) => say(`- ${l}`));
   say("");
@@ -209,7 +219,14 @@ const aplicarDiff = (raiz, nomeDiff) => execFileSync("git", ["-c", "core.autocrl
   casos.I = BASE_CASO("I");
   casos.J = BASE_CASO("J");
   const ritoJ = aplicarRito(casos.J, { atoresIguais: true });
-  for (const k of ["G", "H", "I", "J"]) aplicarDiff(casos[k], "guardas-superficie.diff.txt");
+  // R: o candidato REAL (R2), contornando o rito de proposito; K1: legado_id inventado; K2: evento de criacao como conformidade
+  casos.R = BASE_CASO("R");
+  const ritoR = aplicarRito(casos.R, { rigorR2: true });
+  casos.K1 = BASE_CASO("K1");
+  aplicarRito(casos.K1, { legadoInventado: true });
+  casos.K2 = BASE_CASO("K2");
+  aplicarRito(casos.K2, { eventoCriacao: true });
+  for (const k of ["G", "H", "I", "J", "R", "K1", "K2"]) aplicarDiff(casos[k], "guardas-superficie.diff.txt");
 
   // projetar.js e projetar-espinha.js sobre F, antes e depois do conserto de projetar.js
   say("## 2. Projecoes sobre o caso F (copia temporaria)");
@@ -259,7 +276,7 @@ const aplicarDiff = (raiz, nomeDiff) => execFileSync("git", ["-c", "core.autocrl
   const grandes = ["A", "C", "D", "F"];
   const resultados = {};
   await Promise.all(grandes.map(async (k) => { resultados[k] = await rodar(k, ["research/ferramentas/validar.js"], casos[k]); }));
-  for (const k of ["A", "C", "D", "F", "G", "H", "I", "J"]) {
+  for (const k of ["A", "C", "D", "F", "G", "H", "I", "J", "R", "K1", "K2"]) {
     const g = await rodar(k, ["research/ferramentas/guardas-superficie.js"], casos[k]);
     const v = resultados[k];
     say(`### caso ${k}`);

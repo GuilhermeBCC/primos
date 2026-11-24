@@ -27,9 +27,9 @@ const N = "C-200";
 const ANCORA = `[[research/evidencias/brain/${N}/evidencia.md#^A-BRAIN-${N}]]`;
 const cabecalho = (extra = {}) => {
   const c = {
-    id: `EVD-A-BRAIN-${N}`, tipo_documento: "evidencia.dossie", estado_documental: "rascunho", autoria: "Guilherme Farias Lima",
+    id: `EVD-A-BRAIN-${N}`, tipo_documento: "evidencia.dossie", estado_documental: "em_revisao", autoria: "Guilherme Farias Lima",
     criado_em: "2026-11-24", atualizado_em: "2026-11-24", alvo: `"${ANCORA}"`, tipo_enunciado: "afirmacao_condicional",
-    estado_epistemico: "apoiado", rigor: "R2", originalidade: "nao_avaliada",
+    estado_epistemico: "apoiado", rigor: "R3", originalidade: "nao_avaliada",
     origem_claim: "nativa", tarefa_origem: "T-900", parecer_merito: "RC-T-900", conformidade_evento: "research/tarefas/T-900/eventos/000009-tarefa-transicao.md",
     ator_executor: "exec-a", ator_critico: "crit-b", ator_criacao: "integ-c", rascunho_sha256: "ab" + "0".repeat(62), ...extra,
   };
@@ -38,14 +38,17 @@ const cabecalho = (extra = {}) => {
 };
 const corpo = `\n\n# ${N}\n\n> [!afirmacao] A-BRAIN-${N} — afirmacao_condicional\n> enunciado\n> Evidência: [[research/evidencias/brain/${N}/evidencia.md]]\n^A-BRAIN-${N}\n\n## Enunciado-alvo\n\ntexto\n`;
 
-function fixture({ extra = {}, semBloco = false, registry = "| C-001 | claim |\n", propriedade = null, parecer = true, evento = true, tarefa = true, legado = false } = {}) {
+function fixture({ extra = {}, semBloco = false, registry = "| C-001 | claim |\n", propriedade = null, parecer = true, evento = true, tarefa = true, legado = null, eventoMeta = "tarefa_id: T-900\nestado_destino: concluida" } = {}) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "t300-"));
   const w = (rel, txt) => { const d = path.join(root, rel); fs.mkdirSync(path.dirname(d), { recursive: true }); fs.writeFileSync(d, txt); };
-  w(`research/evidencias/brain/${N}/evidencia.md`, cabecalho({ ...extra, ...(legado ? { legado_id: N } : {}) }) + (semBloco ? "\n\n# x\n" : corpo));
+  w(`research/evidencias/brain/${N}/evidencia.md`, cabecalho({ ...extra, ...(legado ? { legado_id: legado } : {}) }) + (semBloco ? "\n\n# x\n" : corpo));
   w("fontes-legadas/brain/REGISTRY.md", registry);
   w("research/migracao/propriedade.md", propriedade || "# vazio\n");
   if (tarefa) w("research/tarefas/T-900/tarefa.md", "---\nid: T-900\n---\n");
-  if (evento) w("research/tarefas/T-900/eventos/000009-tarefa-transicao.md", "---\ntarefa_id: T-900\n---\n");
+  if (evento) {
+    w("research/tarefas/T-900/eventos/000009-tarefa-transicao.md", `---\n${eventoMeta}\n---\n`);
+    w("research/tarefas/T-900/eventos/000001-tarefa-criada.md", "---\ntarefa_id: T-900\ntipo_evento: tarefa.criada\n---\n");
+  }
   if (parecer) w("research/revisoes/RC-T-900-x.md", "---\nid: RC-T-900\nalvo_entidade: T-900\n---\n");
   return { root, issues: () => { const i = []; const n = g.conferirClaimsNativos(root, i); return { i, n }; }, limpar: () => fs.rmSync(root, { recursive: true, force: true }) };
 }
@@ -54,7 +57,14 @@ const acusa = (achados, trecho) => assert(achados.some((x) => x.includes(trecho)
 
 function registrar() {
 test("T-300 (d): claim nativo conforme gera zero achado e conta 1", com({}, (f) => { const { i, n } = f.issues(); assert.deepEqual(i, []); assert.equal(n, 1); }));
-test("T-300 (d): dossie COM legado_id nao e tocado (conta 0, zero achado)", com({ legado: true, extra: { origem_claim: null, tarefa_origem: null } }, (f) => { const { i, n } = f.issues(); assert.deepEqual(i, []); assert.equal(n, 0); }));
+test("T-300 (d): dossie legado de verdade (legado_id = pasta, ID no REGISTRY) nao conta como nativo e nao gera achado", com({ legado: N, registry: `| ${N} | claim legado |\n`, extra: { origem_claim: null, tarefa_origem: null, rigor: "R2" } }, (f) => { const { i, n } = f.issues(); assert.deepEqual(i, []); assert.equal(n, 0); }));
+test("T-300 K1: legado_id INVENTADO (ID fora do REGISTRY e de propriedade.md) reprova: nativo disfarcado nao escapa", com({ legado: N, extra: { origem_claim: null, tarefa_origem: null } }, (f) => { const { i, n } = f.issues(); acusa(i, "sem linha no REGISTRY legado nem em propriedade.md"); assert.equal(n, 0); }));
+test("T-300 K1: legado_id diferente da pasta reprova", com({ legado: "C-001", registry: "| C-001 | claim |\n| C-200 | claim |\n", extra: { origem_claim: null, tarefa_origem: null } }, (f) => acusa(f.issues().i, "legado_id C-001 difere da pasta C-200")));
+test("T-300 K1: legado_id com linha so em propriedade.md (sem REGISTRY) passa", com({ legado: N, propriedade: `| Entidade | Origem atual |\n|---|---|\n| ${N} | obsidian |\n`, extra: { origem_claim: null, tarefa_origem: null } }, (f) => assert.deepEqual(f.issues().i, [])));
+test("T-300 K2: evento de CRIACAO da tarefa (000001, sem estado_destino) como conformidade_evento reprova", com({ extra: { conformidade_evento: "research/tarefas/T-900/eventos/000001-tarefa-criada.md" } }, (f) => acusa(f.issues().i, "o evento de aceite exige 'concluida'")));
+test("T-300 K2: evento com estado_destino diferente de concluida reprova", com({ eventoMeta: "tarefa_id: T-900\nestado_destino: em_conformidade" }, (f) => acusa(f.issues().i, "estado_destino 'em_conformidade'")));
+test("T-300 K2: evento concluida de OUTRA tarefa (tarefa_id) reprova", com({ eventoMeta: "tarefa_id: T-777\nestado_destino: concluida" }, (f) => acusa(f.issues().i, "tarefa_id 'T-777' diferente de tarefa_origem T-900")));
+test("T-300 K3 (controle): o fixture conforme que K1 e K2 mutilam passa limpo, com 1 nativo contado; entao K1 e K2 reprovaram pela regra, nao por fixture quebrado", com({}, (f) => { const { i, n } = f.issues(); assert.deepEqual(i, []); assert.equal(n, 1); }));
 test("T-300 (d): brain/ inexistente devolve 0", () => { const r = fs.mkdtempSync(path.join(os.tmpdir(), "t300-")); try { assert.equal(g.conferirClaimsNativos(r, []), 0); } finally { fs.rmSync(r, { recursive: true, force: true }); } });
 
 for (const campo of ["origem_claim", "tarefa_origem", "parecer_merito", "conformidade_evento", "ator_executor", "ator_critico", "ator_criacao", "rascunho_sha256"]) {
@@ -66,9 +76,12 @@ test("T-300 (d): alvo placeholder reprova (o portao de validar.js nao confere is
 test("T-300 (d): sem o block ID reprova", com({ semBloco: true }, (f) => acusa(f.issues().i, `falta o block ID ^A-BRAIN-${N}`)));
 test("T-300 (d): ID existente no REGISTRY reprova (dual-write)", com({ registry: `| ${N} | claim legado |\n` }, (f) => acusa(f.issues().i, "existe no REGISTRY legado")));
 test("T-300 (d): linha em propriedade.md reprova", com({ propriedade: `| Entidade | Origem atual |\n|---|---|\n| ${N} | obsidian |\n` }, (f) => acusa(f.issues().i, "tem linha em propriedade.md")));
-test("T-300 (d): R1 reprova", com({ extra: { rigor: "R1" } }, (f) => acusa(f.issues().i, "R0/R1 nao entra")));
-test("T-300 (d): R2 fora de rascunho reprova", com({ extra: { estado_documental: "em_revisao" } }, (f) => acusa(f.issues().i, "exige R3 ou R4")));
-test("T-300 (d): R3 em em_revisao passa", com({ extra: { estado_documental: "em_revisao", rigor: "R3" } }, (f) => assert.deepEqual(f.issues().i, [])));
+for (const rigor of ["R0", "R1", "R2"]) {
+  for (const estado of ["rascunho", "em_revisao", "ativo"]) {
+    test(`T-300 (d): rigor ${rigor} em ${estado} reprova (R0, R1 e R2 nao entram em brain/)`, com({ extra: { rigor, estado_documental: estado } }, (f) => acusa(f.issues().i, `rigor ${rigor} nao entra na superficie canonica`)));
+  }
+}
+test("T-300 (d): R3 em em_revisao e R4 passam", () => { for (const rigor of ["R3", "R4"]) { const f = fixture({ extra: { rigor } }); try { assert.deepEqual(f.issues().i, []); } finally { f.limpar(); } } });
 test("T-300 (d): tarefa_origem inexistente reprova", com({ tarefa: false }, (f) => acusa(f.issues().i, "tarefa_origem T-900 nao existe")));
 test("T-300 (d): evento de conformidade inexistente reprova", com({ evento: false }, (f) => acusa(f.issues().i, "conformidade_evento research/tarefas/T-900/eventos/000009-tarefa-transicao.md nao existe")));
 test("T-300 (d): evento de OUTRA tarefa reprova", com({ extra: { conformidade_evento: "research/tarefas/T-901/eventos/000009-tarefa-transicao.md" } }, (f) => acusa(f.issues().i, "deve estar em research/tarefas/T-900/eventos/")));

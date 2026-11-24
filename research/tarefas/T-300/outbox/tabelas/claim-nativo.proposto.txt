@@ -16,8 +16,11 @@ dossiê que tem `legado_id` é migração; um que não tem é nativo.
 
 Ele só **acrescenta** passos. Nenhuma das quatro condições de `AGENTS.md` §2.5 é dispensada ou
 reescrita aqui, e a conferência de propriedade de [[research/migracao/propriedade.md]] não muda.
-Este arquivo é norma de governança (nível 2, `DEC-010`): mudá-lo exige tarefa com critério de
-morte, parecer de mérito e conformidade, como qualquer protocolo.
+Este arquivo é norma de governança (nível 2, [[research/governanca/PAPEIS.md]] §7, que fixa nível
+3 para `AGENTS.md`, `escalada-ao-dono.md` §1 e `DEC-009` e nível 2 para o resto de
+`research/governanca/`): mudá-lo exige tarefa com critério de morte, parecer de mérito e
+conformidade, como qualquer protocolo. **Este protocolo, a guarda do §11 e o conserto de
+`projetar.js` entram no mesmo ato de instalação**: sem a guarda, o §10 seria promessa sem código.
 
 ## 1. O que é um claim nativo, e como se lista
 
@@ -32,6 +35,8 @@ Medido em 2026-11-24 (GNU grep 3.0): 76 dossiês `C-*`, 76 com `legado_id`, **0*
 controle positivo da mesma varredura (`grep -l -E '^legado_id:' …`) reencontra os 76. A saída
 vazia do primeiro comando é o estado de hoje, não uma ausência a ser tomada como garantia: conte
 o denominador sempre. Esta listagem **é** o registro dos nativos; não existe segundo ledger.
+`legado_id` não é salvo-conduto: a guarda do §11 (K1) reprova dossiê cujo `legado_id` difere da
+pasta ou cujo ID não está no `REGISTRY` legado nem em `propriedade.md`.
 
 ## 2. Raiz e ID
 
@@ -48,9 +53,14 @@ o denominador sempre. Esta listagem **é** o registro dos nativos; não existe s
   do repositório nesse dia (`AGENTS.md` §4).
 - **Quem atribui, sem colisão:** o integrador que cria, e só ele, **reservando a pasta**. O ID é
   `max(C-NNN em research/evidencias/brain/, C-NNN no REGISTRY) + 1`, e a reserva é um `mkdir`
-  **sem `-p`**: se a pasta já existe, o `mkdir` falha e outro ator tomou o número — recalcule. O
-  `mkdir` do bash é o único primitivo atômico que o ambiente oferece aqui; o `New-Item` do
-  PowerShell **não** falha quando a pasta existe, e não serve de reserva.
+  **sem `-p`**: se a pasta já existe, o `mkdir` falha e outro ator tomou o número — recalcule. No
+  Windows PowerShell 5.1, `New-Item -ItemType Directory` e `mkdir` **também falham** quando a
+  pasta existe (medido por `RC-T-300`); só `-Force` os torna idempotentes, e por isso `-Force`
+  e `mkdir -p` são **proibidos** na reserva.
+  **Escopo da reserva:** vale para **uma árvore de trabalho**. Duas worktrees ou clones
+  distintos não se enxergam, e o `mkdir` de cada um tem sucesso com o mesmo número; a colisão só
+  aparece no merge. O rito não resolve isso — hoje há uma árvore. Pasta **vazia órfã** (reservada
+  e não preenchida) é removida ou reutilizada **no mesmo ato**, nunca deixada para o ator seguinte.
 - **Hoje o próximo é `C-113`**, e só vale se os comandos do passo 6 disserem o mesmo no instante
   da criação.
 
@@ -66,17 +76,32 @@ O dossiê nativo **não** ganha linha em `research/migracao/propriedade.md`. Tr�
    legada falsa**: justamente o dual-write que a propriedade existe para impedir.
 2. Na fase `migrada`, com o dossiê como a própria origem, cada acréscimo legítimo ao dossiê
    mudaria o hash e reprovaria o portão (`origem legada mudou depois do hash registrado`).
-3. Já há precedente de dossiê em `brain/` sem linha que passa o portão: `C-020`.
+3. **`C-020` não é precedente de nativo.** Ele tem `legado_id: C-020` e linha no `REGISTRY`
+   (`grep -c -E '^\| C-020 ' fontes-legadas/brain/REGISTRY.md` → 1), e não tem linha em
+   `propriedade.md` (→ 0): é uma **anomalia conhecida** (`OP-007`, `T-175`), isto é, claim
+   legado cuja linha de propriedade nunca foi criada. Não use `C-020` como modelo; a guarda do §11
+   trata a ausência de linha com `legado_id` ausente do `REGISTRY` como achado (K1).
 
 O que declara a autoridade é o próprio dossiê (`origem_claim: nativa` no cabeçalho) e a
 **exclusão ativa** do passo 6: o ID não está no `REGISTRY` e não está em `propriedade.md`. Quem
 quiser dar linha de propriedade a nativo no futuro precisa mudar `propriedade.js`, que é decisão
 de norma e não deste rito.
 
-Efeitos medidos, que o rito aceita e declara: o nativo **não** entra em `fronteiras.md` e
-`objetivos.md` de `projetar-espinha.js` (que só lê dossiê com linha em `propriedade.md` e seção
-`Estado legado`; `C-020` também fica de fora), e **entra** em `graph.json` e `index.md` de
-`projetar.js` como `so_research`.
+Efeitos medidos, que o rito aceita e declara:
+
+- O nativo **não aparece** em `fronteiras.md` e `objetivos.md` de `projetar-espinha.js`, as
+  projeções que alimentam o planejador e o diretor (`RC-T-300` achado 5): `projetar-espinha.js` só lê dossiê com linha em
+  `propriedade.md` e seção `Estado legado`. O claim existe e não é visto por quem decide a fila;
+  ver o nativo exige ler `graph.json`/`index.md` ou listar com o comando do §1.
+- Ele **entra** em `graph.json` e `index.md` de `projetar.js` como `so_research` (e, sem o conserto
+  de uma linha de `projetar.diff.txt`, derruba `renderHtml`).
+- `validateCriticalReviews` (`validar.js`) só confere entidade com linha em `propriedade.md`, então
+  **não alcança** o nativo: parecer `bloqueante` aberto contra ele só é conferido por
+  `revisao-critica.js bloqueios`, a cada promoção.
+- Os campos `origem_claim`, `tarefa_origem`, `parecer_merito`, `conformidade_evento`,
+  `ator_executor`, `ator_critico`, `ator_criacao` e `rascunho_sha256` não estão em
+  `research/schemas/`: a lacuna de schema fica registrada como oportunidade, e a guarda do §11 é
+  hoje a única que os lê.
 
 ## 4. Quem cria, e quando
 
@@ -113,7 +138,8 @@ controle (`AGENTS.md` §2.10): `grep` é GNU grep 3.0 e **nunca** com `-i` e `-F
    ou contra uma tarefa de que ela depende: **pare**.
 3. Reconfira as condições 3 e 4: o parecer e o evento existem, os três atores são distintos, e
    nenhum achado `maior` ou `bloqueante` do parecer está aberto.
-4. Confira o rigor (§8): `R0` e `R1` não entram; `R2` entra só como `rascunho`.
+4. Confira o rigor (§8): `R0`, `R1` e `R2` **não entram**; só `R3` e `R4`. Candidato abaixo de
+   `R3` **para aqui**: fica na `outbox/` (ou em estudo) e não ganha ID nem pasta.
 5. Calcule o ID e **reserve a pasta**:
    ```bash
    ls research/evidencias/brain | grep -E '^C-[0-9]+$' | sed 's/^C-//' | sort -n | tail -1
@@ -162,11 +188,16 @@ deixam o diff antes/depois reproduzível por qualquer um.
 
 ## 8. Rigor e estado documental
 
-`revisor-integrador.md` §5: R0 e R1 não entram na superfície; R2 é "proposta, em estado de
-rascunho"; R3 é a superfície canônica. Logo, claim nativo com **R2 nasce com
-`estado_documental: rascunho`**; com R3 ou R4 pode nascer `em_revisao`. Passar de `rascunho` a
-`em_revisao` ou `ativo` é **promoção** e paga a barra inteira de novo, com rigor R3 ou mais.
-`originalidade` nasce `nao_avaliada` e só decisão humana, após busca de precedência, a muda.
+`revisor-integrador.md` §5 (linha "É proibido integrar R0/R1/R2 na superfície canônica, mesmo com
+red team completo"): **R0, R1 e R2 não entram em `research/evidencias/brain/`**, em nenhum
+`estado_documental` — `rascunho` não tira o dossiê da superfície (medido: dossiê em `rascunho` passa
+`validar.js` e aparece como `so_research` em `graph.json`). Só **R3 e R4** nascem, com
+`estado_documental: em_revisao`. Candidato R2 permanece na `outbox/` ou em estudo. Se R2 pode ter
+dossiê-rascunho em `brain/` é **pergunta aberta** (`OP-1002`), não regra deste rito; este
+protocolo não abre esse canal. Passar de `em_revisao` a `ativo` é **promoção** e paga a barra
+inteira de novo. `originalidade` nasce `nao_avaliada` e só decisão humana, após busca de
+precedência, a muda. A regra vale para claim **nativo**; dossiê legado já em `brain/` (muitos R2,
+fase `preparada`) segue sob `migracao-entidade.md`.
 
 ## 9. Molde do cabeçalho
 
@@ -174,14 +205,14 @@ rascunho"; R3 é a superfície canônica. Logo, claim nativo com **R2 nasce com
 ---
 id: EVD-A-BRAIN-C-<N>
 tipo_documento: evidencia.dossie
-estado_documental: rascunho            # R2; em_revisao/ativo exigem R3 ou R4 (§8)
+estado_documental: em_revisao          # so R3/R4 entram (§8)
 autoria: Guilherme Farias Lima
 criado_em: AAAA-MM-DD
 atualizado_em: AAAA-MM-DD
 alvo: "[[research/evidencias/brain/C-<N>/evidencia.md#^A-BRAIN-C-<N>]]"
 tipo_enunciado: <valor canonico>
 estado_epistemico: <valor canonico>
-rigor: <R2|R3|R4>
+rigor: <R3|R4>
 originalidade: nao_avaliada
 modo_sustentacao: [<valores canonicos>]
 origem_claim: nativa
@@ -206,17 +237,36 @@ O dossiê **não** carrega `legado_id` nem seção `Estado legado`: não há leg
 
 - Não cria a linha de `propriedade.md`, não migra, não promove, não declara originalidade.
 - Não dispensa nem substitui nenhuma das quatro condições; um dossiê nativo criado fora deste
-  rito não passa a barra por existir em `brain/`.
+  rito não passa a barra por existir em `brain/`, e o preflight o reprova se lhe faltar a
+  proveniência do §9 (§11). O que a guarda não alcança é falsificação coerente (§11, último
+  parágrafo).
+- Não abre canal para R2 em `brain/` (`OP-1002`).
 - Não resolve retratação de claim nativo: retratação continua sendo mudança na superfície e paga
   a barra do §2.5.
 - Número já visto por preflight verde não se reusa: conserto de claim criado é nova entrada no
   histórico, e desistência é retratação, não remoção.
 
-## 11. Guarda de código (opcional, e não é o rito)
+## 11. Guarda de código (obrigatória, instalada com este protocolo)
 
-Se `research/ferramentas/guardas-superficie.js` carregar a guarda `(d) claims nativos`
-(proposta de T-300), o `research:preflight` reprova dossiê sem `legado_id` a que falte qualquer
-campo do §9, cujo parecer não exista com `alvo_entidade` igual à tarefa, cujo ID esteja no
-`REGISTRY` ou em `propriedade.md`, ou cujos três atores não sejam distintos. A guarda confere
-**presença e coerência** do que o §9 manda escrever, não a verdade dele: o mérito continua do
-parecer, e a conformidade do integrador.
+`research/ferramentas/guardas-superficie.js` carrega a guarda `(d) claims nativos`, e **o
+preflight confere** (`npm run research:preflight` roda `guardas-superficie.js` depois de
+`validar.js`). Ela reprova:
+
+- dossiê sem `legado_id` a que falte qualquer campo do §9, com `origem_claim` diferente de
+  `nativa`, `id`/`alvo`/block ID fora do padrão, ID no `REGISTRY` ou em `propriedade.md`, ou
+  `rigor` diferente de `R3`/`R4` em **qualquer** `estado_documental`;
+- **K1:** dossiê com `legado_id` diferente da pasta, ou cujo ID não está no `REGISTRY` nem em
+  `propriedade.md` (nativo disfarçado de legado);
+- **K2:** `conformidade_evento` que não exista, que não esteja em `research/tarefas/<tarefa_origem>/eventos/`,
+  cujo `estado_destino` não seja `concluida` ou cujo `tarefa_id` não seja `tarefa_origem` (o evento de
+  criação da tarefa não serve);
+- parecer inexistente ou com `alvo_entidade` diferente da tarefa, e três atores não distintos.
+
+Cada regra tem teste (`research/testes/claims-nativos.test.js`, saído de
+`outbox/codigo/teste-claims-nativos.js`), inclusive o controle **K3**: o fixture conforme passa
+limpo com 1 nativo contado, o que prova que K1 e K2 reprovam pela regra e não por fixture quebrado.
+
+A guarda confere **presença e coerência** do que o §9 manda escrever, **não a verdade** dele: um
+agente que forje um evento `concluida` de outra tarefa com `tarefa_id` certo, ou invente um
+parecer com o `alvo_entidade` certo, passa; o mérito continua do parecer e a conformidade do
+integrador. Ela fecha a edição silenciosa e a omissão, não a falsificação.

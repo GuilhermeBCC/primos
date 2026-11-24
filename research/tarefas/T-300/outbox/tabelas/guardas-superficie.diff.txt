@@ -1,6 +1,6 @@
 --- a/research/ferramentas/guardas-superficie.js
 +++ b/research/ferramentas/guardas-superficie.js
-@@ -232,13 +232,76 @@
+@@ -232,13 +232,93 @@
    return resumo;
  }
  
@@ -13,7 +13,9 @@
 +// ferramenta existir. LIMITE DECLARADO: confere PRESENCA e COERENCIA dos campos de proveniencia
 +// (arquivo existe, `alvo_entidade` bate, tres atores distintos), nao a verdade deles: o merito
 +// continua sendo do parecer e a conformidade do integrador. Dossie com `legado_id` (os 76 de hoje)
-+// nao e tocado: continua sob `migracao-entidade.md`.
++// continua sob `migracao-entidade.md` e so e conferido quanto a K1: o `legado_id` tem de bater com a
++// pasta e o ID tem de existir no REGISTRY legado ou em propriedade.md (do contrario e nativo disfarcado).
++// K2: o `conformidade_evento` tem de ser o evento de aceite (concluida) da tarefa de origem.
 +const CAMPOS_NATIVOS = ["origem_claim", "tarefa_origem", "parecer_merito", "conformidade_evento", "ator_executor", "ator_critico", "ator_criacao", "rascunho_sha256"];
 +
 +function conferirClaimsNativos(root, issues) {
@@ -32,7 +34,16 @@
 +    let parsed;
 +    try { parsed = parseMarkdownFile(arquivo); } catch { continue; }
 +    const meta = parsed.metadata || {};
-+    if (meta.legado_id) continue;
++    if (meta.legado_id) {
++      // K1: `legado_id` nao pode ser a porta dos fundos. Dossie que se diz legado tem de ter o ID na pasta,
++      // no REGISTRY ou em propriedade.md; senao e um nativo disfarcado e sai da guarda sem prova nenhuma.
++      const rl = `research/evidencias/brain/${e.name}/evidencia.md`;
++      const noRegistry = new RegExp(`^\\| ${e.name} \\|`, "m").test(registry);
++      const noManifesto = new RegExp(`^\\| ${e.name} \\|`, "m").test(propriedade);
++      if (String(meta.legado_id) !== e.name) issues.push(`${rl}: legado_id ${meta.legado_id} difere da pasta ${e.name}`);
++      if (!noRegistry && !noManifesto) issues.push(`${rl}: legado_id ${meta.legado_id} sem linha no REGISTRY legado nem em propriedade.md; dossie sem origem legada e nativo e paga o rito de claim-nativo.md`);
++      continue;
++    }
 +    nativos += 1;
 +    const n = e.name;
 +    const r = `research/evidencias/brain/${n}/evidencia.md`;
@@ -43,14 +54,20 @@
 +    if (!new RegExp(`^\\^A-BRAIN-${n}\\s*$`, "m").test(parsed.body)) issues.push(`${r}: falta o block ID ^A-BRAIN-${n}`);
 +    if (new RegExp(`^\\| ${n} \\|`, "m").test(registry)) issues.push(`${r}: ${n} existe no REGISTRY legado; claim nativo nao reutiliza ID (dual-write)`);
 +    if (new RegExp(`^\\| ${n} \\|`, "m").test(propriedade)) issues.push(`${r}: ${n} tem linha em propriedade.md; claim nativo nao tem origem legada a declarar`);
-+    if (new Set(["R0", "R1"]).has(String(meta.rigor))) issues.push(`${r}: R0/R1 nao entra na superficie canonica (revisor-integrador secao 5)`);
-+    if (meta.estado_documental !== "rascunho" && !new Set(["R3", "R4"]).has(String(meta.rigor))) issues.push(`${r}: estado_documental ${meta.estado_documental} exige R3 ou R4; R2 fica em 'rascunho' (revisor-integrador secao 5)`);
++    if (!new Set(["R3", "R4"]).has(String(meta.rigor))) issues.push(`${r}: rigor ${meta.rigor} nao entra na superficie canonica; claim nativo exige R3 ou R4, em qualquer estado_documental (revisor-integrador secao 5)`);
 +    const tarefa = String(meta.tarefa_origem || "");
 +    if (tarefa && !fs.existsSync(path.join(root, "research", "tarefas", tarefa, "tarefa.md"))) issues.push(`${r}: tarefa_origem ${tarefa} nao existe`);
 +    if (meta.conformidade_evento) {
 +      const ev = String(meta.conformidade_evento);
 +      if (!ev.startsWith(`research/tarefas/${tarefa}/eventos/`)) issues.push(`${r}: conformidade_evento deve estar em research/tarefas/${tarefa}/eventos/`);
 +      else if (!fs.existsSync(path.join(root, ev))) issues.push(`${r}: conformidade_evento ${ev} nao existe`);
++      else {
++        // K2: o evento tem de ser o de aceite (estado_destino concluida) DA tarefa de origem; o evento de criacao nao serve.
++        let em = {};
++        try { em = parseMarkdownFile(path.join(root, ev)).metadata || {}; } catch { /* ilegivel: cai nos achados abaixo */ }
++        if (String(em.estado_destino) !== "concluida") issues.push(`${r}: conformidade_evento tem estado_destino '${em.estado_destino}'; o evento de aceite exige 'concluida'`);
++        if (String(em.tarefa_id) !== tarefa) issues.push(`${r}: conformidade_evento tem tarefa_id '${em.tarefa_id}' diferente de tarefa_origem ${tarefa}`);
++      }
 +    }
 +    if (meta.parecer_merito) {
 +      const pasta = path.join(root, "research", "revisoes");
@@ -78,7 +95,7 @@
  }
  
  function main() {
-@@ -249,12 +312,12 @@
+@@ -249,12 +329,12 @@
      r.issues.forEach((i) => console.error(`- ${i}`));
      return 1;
    }

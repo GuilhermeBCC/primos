@@ -1,0 +1,1248 @@
+fonte: checados.json version 1b4701072c8906a1 generated_at 2026-11-24T00:24:51.687Z
+lemas lidos: 1197; sem plain_statement: 0
+controle positivo "clean circuits": 1 (L-meta-1407)
+
+## contagem por frente (um lema pode cair em varias)
+A1-clique	242
+A2-monotono	69
+A3-prova-ramificacao	80
+A4-posto-comunicacao	59
+A5-sat-eth	67
+A6-polinomio-algebrico	46
+B-teoria-dos-numeros	36
+C-barreira	33
+D-nenhuma	648
+
+## contagem por programa x frente
+circuit_lower_bounds A2-monotono	1
+circuit_lower_bounds A4-posto-comunicacao	3
+circuit_lower_bounds A5-sat-eth	4
+circuit_lower_bounds B-teoria-dos-numeros	8
+circuit_lower_bounds D-nenhuma	15
+gct A2-monotono	1
+gct A4-posto-comunicacao	18
+gct A6-polinomio-algebrico	46
+gct B-teoria-dos-numeros	6
+gct C-barreira	8
+gct D-nenhuma	79
+library A1-clique	4
+library A2-monotono	2
+library A3-prova-ramificacao	20
+library A4-posto-comunicacao	6
+library A5-sat-eth	21
+library B-teoria-dos-numeros	6
+library C-barreira	24
+library D-nenhuma	165
+meta_complexity A1-clique	235
+meta_complexity A2-monotono	63
+meta_complexity A4-posto-comunicacao	26
+meta_complexity A5-sat-eth	25
+meta_complexity B-teoria-dos-numeros	15
+meta_complexity D-nenhuma	370
+proof_complexity A1-clique	3
+proof_complexity A2-monotono	2
+proof_complexity A3-prova-ramificacao	60
+proof_complexity A4-posto-comunicacao	6
+proof_complexity A5-sat-eth	17
+proof_complexity B-teoria-dos-numeros	1
+proof_complexity C-barreira	1
+proof_complexity D-nenhuma	19
+
+## por lema: id, programa, tipo, frentes[termos], titulo
+L-clb-001	circuit_lower_bounds	helper	A2-monotono[monotone]	SIZE is monotone in the size bound
+L-clb-002	circuit_lower_bounds	helper	D-nenhuma	AC0 is contained in ACC0
+L-clb-003	circuit_lower_bounds	helper	D-nenhuma	Every unary language is in P/poly
+L-clb-004	circuit_lower_bounds	helper	D-nenhuma	Every language has circuits of size (n + 2) 2^n
+L-clb-005	circuit_lower_bounds	helper	D-nenhuma	Some language is not in P/poly
+L-clb-006	circuit_lower_bounds	helper	D-nenhuma	P is contained in P/poly
+L-clb-007	circuit_lower_bounds	helper	D-nenhuma	Parity is not in AC0
+L-clb-008	circuit_lower_bounds	helper	B-teoria-dos-numeros[primes|mod p]	MOD q is not in AC0[p] for distinct primes p and q
+L-clb-012	circuit_lower_bounds	helper	D-nenhuma	MAJORITY is in TC0
+L-clb-014	circuit_lower_bounds	helper	D-nenhuma	Parity has depth-two threshold circuits with n bottom gates
+L-clb-016	circuit_lower_bounds	helper	A4-posto-comunicacao[rectangle]	Lindsey's lemma: inner product has small sum on every rectangle
+L-clb-017	circuit_lower_bounds	helper	D-nenhuma	The encoding of depth-two threshold circuits is injective
+L-clb-018	circuit_lower_bounds	helper	D-nenhuma	Some language has no polynomial-size depth-two threshold circuits
+L-clb-019	circuit_lower_bounds	helper	A4-posto-comunicacao[rectangle] B-teoria-dos-numeros[modulo]	Inner product needs large top weight over bottom gates whose first half takes few values
+L-clb-020	circuit_lower_bounds	helper	B-teoria-dos-numeros[integer]	One threshold gate of any weights has small correlation with inner product
+L-clb-021	circuit_lower_bounds	helper	B-teoria-dos-numeros[modulo|integer]	Inner product needs exponential top weight in depth-two threshold circuits
+L-clb-023	circuit_lower_bounds	helper	A4-posto-comunicacao[rank] B-teoria-dos-numeros[modulo|integer]	Inner product needs many gates as a threshold of small-weight gates, whatever the top weights
+L-clb-025	circuit_lower_bounds	helper	B-teoria-dos-numeros[integer]	Every threshold gate on s inputs has integer weights of total size at most (s + 2)^(s + 2)
+L-clb-026	circuit_lower_bounds	helper	B-teoria-dos-numeros[modulo]	Inner product needs about n / log n gates as a threshold of thresholds
+L-clb-027	circuit_lower_bounds	helper	D-nenhuma	Depth-two threshold circuits with s gates have encodings of length polynomial in n and s
+L-clb-029	circuit_lower_bounds	helper	D-nenhuma	THRTHR is closed under complement with the same number of gates
+L-clb-030	circuit_lower_bounds	helper	D-nenhuma	The XOR of two depth-two threshold circuits is one of polynomial size
+L-clb-031	circuit_lower_bounds	helper	D-nenhuma	Non-vacuity of the AC0 lower bounds: every language has depth 3 circuits of size (n+2) 2^n in the AC0 model
+L-clb-032	circuit_lower_bounds	helper	B-teoria-dos-numeros[prime|mod p]	Average case: AC0[p] circuits, p an odd prime, agree with parity on at most half plus a vanishing fraction of inputs
+L-clb-034	circuit_lower_bounds	helper	D-nenhuma	Sanity: the fan-in cap of SizeDepth excludes the AND of n bits at size bound 1
+L-clb-037	circuit_lower_bounds	helper	A5-sat-eth[sat]	At length 6q, q >= 2, every input position of SAT matters
+L-clb-039	circuit_lower_bounds	helper	A5-sat-eth[sat]	Every fan-in two circuit deciding SAT at length 6q, q >= 2, has at least 6q - 1 gates
+L-clb-040	circuit_lower_bounds	helper	A5-sat-eth[sat]	Linear bound for SAT: no size function s with 100 s(n) <= 99 n + c has SAT in SIZE(s)
+L-clb-041	circuit_lower_bounds	helper	A5-sat-eth[sat]	Every fan-in two circuit deciding SAT at length 4k + 2, k >= 4, has at least 5k + 1 gates
+L-gct-001	gct	helper	A6-polinomio-algebrico[determinant]	The determinant has a determinantal expression of its own size
+L-gct-002	gct	helper	A6-polinomio-algebrico[determinant]	Determinantal expressions pad to any larger size
+L-gct-003	gct	helper	A6-polinomio-algebrico[determinant]	A determinantal expression of size n bounds the degree by n
+L-gct-004	gct	helper	A6-polinomio-algebrico[permanent|determinant]	The 2 x 2 permanent is a determinant
+L-gct-005	gct	helper	A6-polinomio-algebrico[determinant]	Valiant: every polynomial over a field has a determinantal expression
+L-gct-006	gct	helper	A6-polinomio-algebrico[permanent|determinant]	A determinantal expression puts the padded permanent in the orbit closure of the determinant
+L-gct-007	gct	helper	A6-polinomio-algebrico[permanent|determinant]	Grenet: the permanent has a determinantal expression of size 2^m - 1
+L-gct-008	gct	helper	A6-polinomio-algebrico[permanent|determinant]	Marcus and Minc: no size-m determinantal expression of perm_m for m >= 3
+L-gct-009	gct	helper	D-nenhuma	Mignon and Ressayre: dc(perm_m) >= m^2/2
+L-gct-010	gct	helper	D-nenhuma	Landsberg, Manivel and Ressayre: border dc(perm_m) >= m^2/2
+L-gct-012	gct	helper	A4-posto-comunicacao[rank] A6-polinomio-algebrico[determinant]	Hessian of the determinant has rank at most 2n on its zero set
+L-gct-013	gct	helper	A4-posto-comunicacao[rank] A6-polinomio-algebrico[permanent]	The permanent has a zero with nondegenerate Hessian
+L-gct-014	gct	helper	A4-posto-comunicacao[rank] A6-polinomio-algebrico[determinant]	Hessian rank at zeros is at most 2n under a size-n determinantal expression
+L-gct-015	gct	helper	D-nenhuma	Beyond Mignon-Ressayre by one: dc(perm_m) >= m^2/2 + 1 for m >= 3
+L-gct-018	gct	helper	D-nenhuma	A polynomial vanishing on a smooth hypersurface near a point has derivative zero on its tangent space
+L-gct-019	gct	helper	D-nenhuma	Dimension count for MR+1: tangent directions killed by A0 span at most 2n-3 dimensions
+L-gct-020	gct	helper	A6-polinomio-algebrico[determinant]	The adjugate kills the radical of the determinant's Hessian (n >= 2)
+L-gct-021	gct	helper	A4-posto-comunicacao[rank]	Pointwise step of MR+1 (on the corrected radical lemma)
+L-gct-022	gct	helper	A6-polinomio-algebrico[permanent|determinant]	Non-vacuity of the determinantal complexity bounds: perm_m has a determinantal expression for every m
+L-gct-023	gct	helper	A6-polinomio-algebrico[permanent]	Border determinantal expressions survive an affine substitution of the variables
+L-gct-024	gct	helper	A6-polinomio-algebrico[permanent|determinant]	A smooth form of degree r in d variables has border determinantal complexity at least (r-1)(d-1)/11
+L-gct-027	gct	helper	A6-polinomio-algebrico[permanent]	Assembly: the cubic border bound follows from its three chain links
+L-gct-029	gct	helper	D-nenhuma	From the smooth-form bound: power sums have border determinantal complexity at least (r-1)(d-1)/11
+L-gct-030	gct	helper	D-nenhuma	Nondegenerate zeros of a polynomial map persist under coefficientwise limits of bounded degree
+L-gct-031	gct	helper	D-nenhuma	An exact determinantal expression is a border expression
+L-gct-032	gct	helper	A6-polinomio-algebrico[determinant]	At a zero of det A(x) with nonzero gradient, A(x) has kernel vectors u, v and the gradient is v^T (dA) u
+L-gct-034	gct	helper	D-nenhuma	Half (a) of L-gct-024, sharp form: a smooth form of degree r has at least (r-1)^(h+1) simple polar points on an affine chart
+L-gct-035	gct	helper	D-nenhuma	Subspace reduction: dc(perm_m) >= m^2 - k when some zero y of perm_m has no linear space of dim > k through it inside the hypersurface
+L-gct-038	gct	helper	B-teoria-dos-numeros[modulo]	Elementary Bezout: n polynomials of degrees at most D_i in n variables have at most prod (D_i + 1) nondegenerate zeros
+L-gct-039	gct	helper	D-nenhuma	Weighted Bezout: nondegenerate zeros times the product of the weights is at most the product of the weighted degrees
+L-gct-040	gct	helper	A6-polinomio-algebrico[determinant]	Half (b) of L-gct-024: weighted count of simple polar points of a determinant of size n
+L-gct-041	gct	helper	D-nenhuma	Arithmetic of L-gct-024: the weighted count forces (r-1)(h+1) <= 11 n
+L-gct-042	gct	helper	D-nenhuma	Count lemma B: a square system with no zeros at infinity and only simple zeros has at least the product of the degrees many zeros
+L-gct-043	gct	helper	D-nenhuma	The Fermat form has r(r-1)^h simple polar points on a chart, exhibited
+L-gct-044	gct	helper	D-nenhuma	Ceiling of the subspace method: every zero of perm_m has a linear space of dimension 2m-2 through it inside the hypersurface
+L-gct-045	gct	helper	A6-polinomio-algebrico[determinant] B-teoria-dos-numeros[factor]	TARGET: border determinantal complexity of the power sum x_1^r + ... + x_d^r is at least (r-1)(d-1)/11
+L-gct-046	gct	helper	A6-polinomio-algebrico[determinant]	Assembly: half (b) as stated in L-gct-040 implies the power sum target L-gct-045
+L-gct-047	gct	helper	D-nenhuma	H4: a smooth form has polar directions with independent gradients at every nonzero zero of the polar cone
+L-gct-048	gct	helper	D-nenhuma	Chart choice for L-gct-034: a nondegenerate polar cone meets some hyperplane a.x = 0 only at 0
+L-gct-049	gct	helper	D-nenhuma	Assembly: H4 (L-gct-047) and the chart choice (L-gct-048), as stated, imply L-gct-034
+L-gct-050	gct	helper	A6-polinomio-algebrico[permanent]	Cone reduction: a linear space through a zero y inside the permanent hypersurface extends by the line of y
+L-gct-051	gct	helper	A6-polinomio-algebrico[permanent]	First and second order conditions on a linear space through a zero y inside the permanent hypersurface
+L-gct-052	gct	helper	D-nenhuma	Every polarized Taylor coefficient of perm at y vanishes on a linear space through y inside the hypersurface
+L-gct-053	gct	helper	D-nenhuma	Smooth section from a transversal subspace: if the gradient of a form vanishes nowhere on a d-dimensional subspace, some d-dimensional linear section is smooth
+L-gct-054	gct	helper	D-nenhuma	Independent restatement of the power sum target (limits of determinants, coefficients spelled out, real bound) is equivalent to L-gct-045
+L-gct-055	gct	helper	D-nenhuma	Block-only case at Sigma_4: a linear space on which perm_3(J + t) stays 6 has dimension at most 4
+L-gct-056	gct	helper	A6-polinomio-algebrico[permanent]	Superquadratic: border determinantal complexity of perm_m is not O(m^2)
+L-gct-057	gct	helper	A6-polinomio-algebrico[permanent]	The permanent restricts to smooth forms with (r-1)(d-1) / m^2 unbounded
+L-gct-058	gct	helper	D-nenhuma	Bertini-lite: a form whose singular points lie in finitely many subspaces of dimension at most q has a smooth linear section in n - q variables
+L-gct-059	gct	helper	D-nenhuma	Fact Z: zeros of a square system with fixed top forms are bounded uniformly in the lower-order data
+L-gct-060	gct	helper	D-nenhuma	Bertini-lite inside a subspace: full-gradient zeros in V lying in finitely many subspaces of dimension at most q give a smooth section of dimension dim V - q
+L-gct-061	gct	helper	D-nenhuma	Fermat lemma: a complex linear space on which both power sums x1^2+...+xM^2 and x1^3+...+xM^3 vanish has dimension at most M/3
+L-gct-062	gct	helper	D-nenhuma	Reduction at Sigma_m: l(Sigma_m) <= 4(m-1) + F, F the largest dim of a space of (m-1)x(m-1) matrices killing both power sums of the entries
+L-gct-063	gct	helper	D-nenhuma	Weak Fermat lemma: for large n a space of n x n complex matrices killing both power sums of the entries has dim <= n^2/2 - 3n - 2
+L-gct-064	gct	helper	D-nenhuma	TARGET: dc(perm_m) >= (2m^2 - 10m + 11)/3 over C, past Mignon-Ressayre m^2/2 for m >= 20
+L-gct-065	gct	helper	D-nenhuma	Kneser for codes over C (Mirandola-Zemor 2015, Thm 3.3): dim S*T >= dim S + dim T - dim St(S*T)
+L-gct-066	gct	helper	D-nenhuma	Kneser for codes over C implies the sharp Fermat lemma (L-gct-065 implies L-gct-061)
+L-gct-067	gct	helper	D-nenhuma	Iterated Fermat lemma: a complex linear space on which the power sums p2, .., pk all vanish has dimension at most M/k
+L-gct-068	gct	helper	A6-polinomio-algebrico[permanent|determinant]	Red team restatement of the permanent bound (explicit sum over permutations, matrices of affine polynomials, real inequality) is equivalent to L-gct-064
+L-gct-069	gct	helper	D-nenhuma	Border subspace reduction: L-gct-035 holds for border determinantal expressions
+L-gct-070	gct	helper	D-nenhuma	TARGET: border dc(perm_m) >= (2m^2 - 10m + 11)/3, the border form of L-gct-064
+L-gct-071	gct	helper	D-nenhuma	Border subspace reduction: border dc(perm_m) >= m^2 - k when some zero of perm_m has no linear space of dim > k through it in the hypersurface
+L-gct-072	gct	helper	D-nenhuma	TARGET: border dc(perm_m) >= (2m^2 - 10m + 11)/3 over C, past the border bound m^2/2 for m >= 19
+L-gct-073	gct	helper	A6-polinomio-algebrico[permanent]	Red team restatement of the superquadratic border bound for the permanent (limits of determinants spelled out) is equivalent to L-gct-056
+L-gct-074	gct	helper	A2-monotono[monotone]	Border determinantal complexity of perm_m exceeds R m^2 for all large m, for every R
+L-gct-075	gct	helper	D-nenhuma	Assembly: the border subspace reduction (L-gct-069) as stated implies the border target L-gct-070
+L-gct-076	gct	helper	A6-polinomio-algebrico[permanent]	Red team restatement of the border permanent bound (limits of determinants and the permanent written out) is equivalent to L-gct-070
+L-gct-077	gct	helper	D-nenhuma	Reduction of L-gct-037 to the level-space problem: a bound G on spaces where perm(J_n + t) = n! gives border dc(perm_(n+1)) >= (n+1)^2 - 2(n+1) + 1 - G
+L-gct-079	gct	helper	A6-polinomio-algebrico[permanent]	Product-type linear spaces through Sigma_m inside the permanent hypersurface have dimension at most 2m - 2
+L-gct-080	gct	helper	A6-polinomio-algebrico[permanent] C-barreira[barrier]	Level spaces of the permanent: for n >= 2 a linear space of dimension 2n - 3 on which perm(J_n + t) stays n!
+L-gct-081	gct	helper	A6-polinomio-algebrico[permanent] C-barreira[barrier]	A zero of perm_m to avoid: a linear space of dimension (m-1)(m-2)/2 through it inside the permanent hypersurface
+L-gct-082	gct	helper	A6-polinomio-algebrico[permanent|determinant]	Pointwise: the permanent polynomial and the two notions of determinantal expression written out without project definitions
+L-gct-083	gct	helper	A6-polinomio-algebrico[permanent]	First-order extension bound for level spaces: dim L + dim of the span of the permanental adjugates of J + L is at most n^2
+L-gct-084	gct	helper	C-barreira[barrier]	Expansion of perm(J_n + t) in sums of subpermanents: perm(J + t) = sum over k of (n-k)! M_k(t)
+L-gct-085	gct	helper	A6-polinomio-algebrico[permanent] C-barreira[barrier]	The zero [[-1, e1^T],[e1, I]] of perm_m, written out: a linear space of dimension (m-1)(m-2)/2 through it inside the permanent hypersurface
+L-gct-087	gct	helper	D-nenhuma	Sigma_4 = J - 4 E_44 has a 7-dimensional linear space through it inside the zero set of perm_4
+L-gct-088	gct	helper	A4-posto-comunicacao[rank] C-barreira[barrier]	Injection form of the subpermanent sums: k! M_k(t) is the sum over pairs of injections of the product of entries
+L-gct-089	gct	helper	A4-posto-comunicacao[rank]	Subpermanent sums of a rank-one matrix: M_k(x y^T) = k! e_k(x) e_k(y)
+L-gct-090	gct	helper	C-barreira[barrier]	Conjecture C: subspaces S_1..S_n of C^n with all column product sums vanishing have total dimension at most n - 1
+L-gct-092	gct	helper	D-nenhuma	Reduction: a bound G on doubly centred level spaces gives G + 2n on all level spaces
+L-gct-094	gct	helper	A6-polinomio-algebrico[permanent] C-barreira[barrier]	Level spaces of the 3 x 3 permanent have dimension at most 3
+L-gct-095	gct	helper	A4-posto-comunicacao[rank]	Riffle rank: the tensor square of the 2 by 2 identity is a sum of three riffle-basic functions, over every field
+L-gct-096	gct	helper	A4-posto-comunicacao[rank]	Riffle rank: the bound for [a = b][c = d] is multiplicative under products of index sets
+L-gct-097	gct	helper	A4-posto-comunicacao[rank]	Riffle rank: [a = b][c = d] on n indices is a sum of 3^t riffle-basic functions when n is at most 2^t
+L-gct-098	gct	helper	D-nenhuma	Lemma I: a space of P x m matrices on which every column-set injective sum vanishes has dimension at most P - 1
+L-gct-099	gct	helper	A4-posto-comunicacao[rank] A6-polinomio-algebrico[permanent]	Support expansion: the permanent of J plus a combination of rank-one matrices, as a sum over monomials of the two product polynomials
+L-gct-100	gct	helper	D-nenhuma	Conjecture S at one row: a sum-zero space L of rows and any space X of appendable rows have dim L + dim X + 1 <= q; no nonzero appendable column
+L-gct-101	gct	helper	D-nenhuma	Two-row level spaces: a space of 2 x q complex matrices with zero entry sum and zero sum of 2 x 2 subpermanents has dimension at most q - 1
+L-gct-102	gct	helper	D-nenhuma	Conjecture S for product-type spaces: independent row subspaces W_i plus an appendable row space X and zero-sum columns Y have total dimension at most p + q - 2
+L-gct-105	gct	helper	D-nenhuma	Order 2 on doubly centred rectangles: the sum over pairs of cells in distinct rows and columns equals the sum of squares
+L-gct-106	gct	helper	D-nenhuma	Order 3 on doubly centred rectangles: the sum over triples of cells in distinct rows and columns equals 4 times the sum of cubes
+L-gct-107	gct	helper	A4-posto-comunicacao[rank]	Order 2 cross term of two rank-one matrices factors as a product of the form of J - I on each side
+L-gct-108	gct	helper	D-nenhuma	Two-row level spaces: the bound q - 1 is attained for every q >= 2
+L-gct-109	gct	helper	D-nenhuma	Small case of L-gct-086: doubly centred level spaces of 3 x 3 matrices have dimension at most 1
+L-gct-110	gct	helper	B-teoria-dos-numeros[factor]	Direct sums of level spaces on disjoint row and column blocks are level
+L-gct-111	gct	helper	D-nenhuma	Level form of the row product bound: if perm(J_n + t) = n! whenever row i of t lies in V_i, then dim V_1 + ... + dim V_n <= n - 1
+L-gct-112	gct	helper	A6-polinomio-algebrico[permanent]	Laplace expansion of the 4 x 4 permanent along the first two rows, written out
+L-gct-114	gct	helper	D-nenhuma	Row-product plus column-product level spaces have total dimension at most 2n - 2
+L-gct-116	gct	helper	B-teoria-dos-numeros[character] C-barreira[barrier]	Barrier B9: the sum of all k x k subpermanents vanishes on a strip of m character rows when k m < n
+L-gct-118	gct	helper	A4-posto-comunicacao[rank] A6-polinomio-algebrico[permanent]	Rank-one line formula: perm(J + mu u v^T) = sum_k mu^k k! (n-k)! e_k(u) e_k(v)
+L-gct-119	gct	helper	D-nenhuma	Permutation eigenspaces are level: if t(sigma i, tau j) = z t(i, j) and z^k != 1 for 1 <= k <= n then perm(J_n + t) = n!
+L-gct-120	gct	helper	A4-posto-comunicacao[rank]	A constant-row rank-one line c 1 w^T is level only if c = 0 or w = 0
+L-gct-121	gct	helper	A4-posto-comunicacao[rank]	A nonzero level rank-one line u v^T has supports of different sizes
+L-gct-123	gct	helper	A6-polinomio-algebrico[permanent]	Level form of the column product bound: if perm(J_n + t) = n! whenever column j of t lies in S_j, then dim S_1 + ... + dim S_n <= n - 1
+L-gct-134	gct	helper	B-teoria-dos-numeros[integer]	TRACTABLE: order-4 identity on doubly centred rectangles (24 M_4 = 36 p4 - 18 (R4 + C4) + 6 Q + 3 p2^2)
+L-gct-142	gct	helper	D-nenhuma	A linear space on which every even elementary symmetric polynomial vanishes has dimension at most 1
+L-gct-150	gct	helper	A4-posto-comunicacao[rank]	Gap lemma: a polynomial with nonzero constant term and s distinct roots has no run of s zero coefficients followed by a nonzero one
+L-gct-151	gct	helper	D-nenhuma	Circuit lemma: a vector of nonzero sum and minimal support in a subspace spans everything supported inside its support
+L-gct-152	gct	helper	D-nenhuma	An isotropic subspace orthogonal to a non-isotropic vector has dimension below half: 2 dim A + 1 <= dim V
+L-gct-153	gct	helper	D-nenhuma	Two-row key lemma: an isotropic space R of row pairs orthogonal to all-ones has dim R <= dim of the span of its row sums and column permanents
+L-gct-156	gct	helper	D-nenhuma	Level spaces of 3 by q matrices have dimension at most q + 1
+L-gct-157	gct	helper	D-nenhuma	Three-row level spaces with every row sum zero have dimension at most q - 1
+L-gct-158	gct	helper	D-nenhuma	Real level spaces: a space of real p x q matrices with zero entry sum and zero order-2 sum has dimension at most p + q - 2
+L-gct-159	gct	helper	D-nenhuma	Twice the sum of 2 x 2 subpermanents of a p x q matrix is S^2 minus squared row sums minus squared column sums plus squared entries
+L-gct-163	gct	helper	D-nenhuma	Three subspaces: A + B isotropic, C orthogonal to A, B and A*B, and the fourth power sum zero on A, give dim A + dim B + dim C <= m
+L-gct-169	gct	helper	A6-polinomio-algebrico[permanent] B-teoria-dos-numeros[factor]	Corner lemma: a 7-dimensional linear space killing perm_4 has, for every row pair and column pair, a nonzero member with those rows zero or those columns zero
+L-gct-170	gct	helper	D-nenhuma	Three-row core: a space of 3 x q matrices containing J on which the sum of column products is q times the cube of a linear form has dimension at most q
+L-gct-171	gct	helper	A4-posto-comunicacao[rank]	TRACTABLE: Rado's theorem for linear independence: finite vector sets A_j whose unions have rank at least their size have an independent transversal
+L-gct-175	gct	helper	D-nenhuma	Column-product core for every number of rows: if J is in V and the sum of the column products is q lam(x)^p on V then dim V <= q
+L-gct-176	gct	helper	D-nenhuma	Append lemma: if the column-product sum is q c^p plus N p-th powers of linear forms on V then dim V <= q + N - 1
+L-gct-177	gct	helper	D-nenhuma	General append lemma: linear columns appended so the shifted column-product sum is (q + N) s^p give dim V + 1 <= q + N
+L-gct-178	gct	helper	A4-posto-comunicacao[rank]	Row-span bound at four rows: a row-centred space of 4 x q matrices killing the pair and triple sums has dim <= q - 1 + the rank of any one row
+L-gct-180	gct	helper	D-nenhuma	SEARCH: a row-centred level space of 4 x 5 matrices of dimension 6 (witness for the four-row death of the bound q - 1)
+L-gct-189	gct	helper	D-nenhuma	Witness to formalize: a level space of 5 x 5 complex matrices of dimension 7
+L-gct-193	gct	helper	A6-polinomio-algebrico[permanent]	Witness to formalize: the 4 x 4 circulant with first row (1, i, -i, -1) spans a level line
+L-gct-197	gct	helper	D-nenhuma	SEARCH: a row-centred level space of 4 x 4 matrices of dimension 5 (witness F_4)
+L-gct-198	gct	helper	D-nenhuma	SEARCH: a row-centred level space of 4 x 6 matrices of dimension 7 (witness F_6)
+L-gct-202	gct	helper	D-nenhuma	Constant row lemma at four rows: a 4 x q matrix (q >= 4) whose subpermanent sums all vanish has no nonzero constant row
+L-gct-204	gct	helper	D-nenhuma	Block-diagonal sums of level spaces are level
+L-gct-205	gct	helper	A6-polinomio-algebrico[permanent]	Lemma FK: if the permanent vanishes on a linear space Z, the all-ones matrix is not in L + Z for any level space L
+L-gct-206	gct	helper	D-nenhuma	SEARCH: a level space of 4 x 6 matrices of dimension 7 (witness G(4))
+L-gct-207	gct	helper	D-nenhuma	SEARCH: a level space of 5 x 7 matrices of dimension 9 (witness G(5))
+L-gct-208	gct	helper	D-nenhuma	Witness to formalize: a level space of 4 x 6 complex matrices of dimension 7
+L-gct-212	gct	helper	D-nenhuma	Two rows, two columns: level space, appendable rows and appendable columns have total dimension at most 2
+L-gct-213	gct	helper	D-nenhuma	Two rows, three columns: level space, appendable rows and appendable columns have total dimension at most 3
+L-gct-214	gct	helper	D-nenhuma	Small case at four rows: a level space of 4 x 4 matrices has dimension at most 6 = p + q - 2
+L-gct-215	gct	helper	D-nenhuma	Small case at four rows: a level space of 4 x 5 matrices has dimension at most 7 = p + q - 2
+L-gct-216	gct	helper	D-nenhuma	Bound: a doubly centred level space of 4 x 4 matrices has dimension at most 3
+L-gct-217	gct	helper	D-nenhuma	Bound: a row-centred level space of 4 x 4 matrices has dimension at most 5
+L-gct-218	gct	helper	A4-posto-comunicacao[rank]	For every field, every c > 0 and every d, the riffle rank of [a = b][c = d] on n indices is below c n^2 / (log n)^d for all large n
+L-gct-220	gct	helper	A6-polinomio-algebrico[permanent]	A 4 x 4 circulant with entries 1, i, -i, -1 keeps the permanent of the all-ones matrix plus any multiple of it equal to 24
+L-gct-221	gct	helper	A6-polinomio-algebrico[permanent]	The 4 x 4 circulant with entries 1, i, -1, -i added to the all-ones matrix has permanent 48
+L-gct-222	gct	helper	A6-polinomio-algebrico[permanent]	The 4 x 4 hook: a zero-sum first row plus a zero-sum first column below it keeps the permanent of the all-ones matrix plus it at 24
+L-gct-224	gct	helper	A6-polinomio-algebrico[permanent]	Probe: no two-dimensional space of 6 x 6 circulant complex matrices keeps the permanent of the all-ones matrix plus it at 720
+L-gct-226	gct	helper	A6-polinomio-algebrico[permanent]	Probe: over the field with 5 elements, no four-dimensional space of 3 x 3 matrices keeps the permanent of the all-ones matrix plus it at 6
+L-lib-001	library	known	D-nenhuma	Polynomial-time reducibility is reflexive
+L-lib-002	library	known	A2-monotono[monotone]	DTIME is monotone in the time bound
+L-lib-003	library	known	D-nenhuma	P is the union of DTIME over polynomial bounds
+L-lib-004	library	known	D-nenhuma	P is the union of DTIME(n^k + k)
+L-lib-005	library	known	D-nenhuma	A machine has at most one output on each input
+L-lib-006	library	known	D-nenhuma	The empty language is in P
+L-lib-007	library	known	D-nenhuma	Polynomial-time computable functions compose
+L-lib-008	library	known	D-nenhuma	P is closed under complement
+L-lib-009	library	known	D-nenhuma	Polynomial-time reducibility is transitive
+L-lib-010	library	known	D-nenhuma	P is contained in NP
+L-lib-011	library	known	D-nenhuma	Polynomial time hierarchy: P is not inside any DTIME(n^k + k)
+L-lib-012	library	known	A5-sat-eth[exponential time]	P is strictly inside exponential time
+L-lib-014	library	known	A5-sat-eth[exponential time]	NP is inside exponential time
+L-lib-015	library	known	A5-sat-eth[sat]	Some language is NP-complete
+L-lib-016	library	known	D-nenhuma	P is closed under polynomial-time reductions
+L-lib-017	library	known	D-nenhuma	NP is closed under polynomial-time reductions
+L-lib-018	library	known	D-nenhuma	An NP-complete language is in P exactly when P = NP
+L-lib-019	library	known	D-nenhuma	Ladner: if P differs from NP, an NP language is neither in P nor NP-hard
+L-lib-020	library	known	D-nenhuma	NP-completeness transfers along reductions inside NP
+L-lib-021	library	known	D-nenhuma	Deciding any language takes linear time on these machines
+L-lib-022	library	known	A5-sat-eth[cnf]	A CNF formula containing the empty clause is unsatisfiable
+L-lib-023	library	known	A5-sat-eth[cnf]	A CNF formula in which every clause has a positive literal is satisfiable
+L-lib-024	library	known	A3-prova-ramificacao[resolution]	The resolution rule is sound
+L-lib-025	library	known	A5-sat-eth[cnf]	Splitting rule: a formula is satisfiable exactly when one of its two branches on a variable is
+L-lib-026	library	known	A5-sat-eth[sat|cnf]	The binary encoding of CNF formulas is injective
+L-lib-027	library	known	D-nenhuma	Pure literal rule preserves satisfiability
+L-lib-028	library	known	A5-sat-eth[cnf]	A k-CNF formula with fewer than 2^k clauses on distinct variables is satisfiable
+L-lib-029	library	known	A5-sat-eth[sat]	SAT is in NP
+L-lib-030	library	known	A5-sat-eth[sat|cnf]	2-SAT is in P
+L-lib-031	library	known	A5-sat-eth[sat]	SAT is NP-complete (Cook-Levin)
+L-lib-032	library	known	A5-sat-eth[sat|cnf|3-sat]	3-SAT is NP-complete
+L-lib-034	library	known	D-nenhuma	Hastad: parity needs depth-d circuits of size 2^(Omega(n^(1/(d-1))))
+L-lib-035	library	known	D-nenhuma	Razborov-Rudich: an exponentially secure pseudorandom function rules out natural proofs against P/poly
+L-lib-036	library	known	A5-sat-eth[sat|cnf]	If SAT is in P, satisfying assignments can be found in polynomial time (variables below the code length)
+L-lib-037	library	known	A5-sat-eth[sat|cnf]	No polynomial-time function outputs satisfying assignments indexed by variable number
+L-lib-038	library	known	A3-prova-ramificacao[resolution] A5-sat-eth[sat|cnf]	A CNF formula is satisfiable exactly when its set of clauses (as finite sets) is
+L-lib-039	library	known	D-nenhuma	The full language is in P
+L-lib-040	library	known	D-nenhuma	A reduction also reduces the complements
+L-lib-041	library	known	D-nenhuma	NP-hardness transfers along reductions
+L-lib-042	library	known	D-nenhuma	P is inside NP and coNP
+L-lib-043	library	known	D-nenhuma	If P = NP then NP = coNP
+L-lib-044	library	known	D-nenhuma	P is inside EXP
+L-lib-045	library	known	D-nenhuma	NP verifiers can be taken to reject long witnesses
+L-lib-046	library	known	D-nenhuma	P is closed under intersection
+L-lib-047	library	known	D-nenhuma	P is closed under union
+L-lib-048	library	known	D-nenhuma	NP is inside NEXP
+L-lib-049	library	known	D-nenhuma	P is contained in EXP
+L-lib-050	library	known	D-nenhuma	NP is contained in NEXP
+L-lib-051	library	known	D-nenhuma	P is strictly inside EXP
+L-lib-052	library	known	D-nenhuma	NP is inside EXP
+L-lib-053	library	known	D-nenhuma	NP is strictly inside NEXP (nondeterministic time hierarchy)
+L-lib-054	library	known	A3-prova-ramificacao[refutation]	Res(lin) is sound: a formula with a Res(lin) refutation is unsatisfiable
+L-lib-055	library	known	D-nenhuma	Polynomial clocks: writing p(n) ones takes polynomial time
+L-lib-056	library	known	A3-prova-ramificacao[resolution|refutation]	Res(lin) simulates resolution with at most four lines per line
+L-lib-057	library	known	C-barreira[oracle]	Relative to any oracle, P is inside P^A
+L-lib-058	library	known	C-barreira[oracle]	Polynomial-time oracle machines form one countable family with few queries
+L-lib-059	library	known	C-barreira[oracle]	BGS diagonal: from the enumeration, an oracle whose length test is outside P^B
+L-lib-060	library	known	C-barreira[oracle]	The BGS length test is in NP^B for every oracle B
+L-lib-061	library	known	C-barreira[oracle]	Baker-Gill-Solovay: some oracle collapses NP to P
+L-lib-062	library	known	C-barreira[barrier|oracle]	Baker-Gill-Solovay: some oracle separates P from NP
+L-lib-063	library	known	C-barreira[barrier]	Aaronson-Wigderson query evasion: multiquadratic indicators vanishing on queried points
+L-lib-064	library	known	D-nenhuma	Query evasion across finitely many fields: one Boolean point good for all
+L-lib-065	library	known	B-teoria-dos-numeros[finite field] C-barreira[barrier|oracle]	Aaronson-Wigderson: algebrization barrier, an oracle A and a multiquadratic extension E with NP^A not inside P^E
+L-lib-066	library	known	D-nenhuma	Constant functions on strings are polynomial-time computable
+L-lib-067	library	known	C-barreira[oracle]	Every oracle is in P relative to itself
+L-lib-068	library	known	C-barreira[oracle]	P^A is closed under preimages of polynomial-time functions
+L-lib-069	library	known	C-barreira[oracle]	P^A is inside NP^A for every oracle
+L-lib-070	library	known	C-barreira[oracle]	Algebrization diagonal: from the oracle machine enumeration, NP^A not inside P^E for a multiquadratic extension E
+L-lib-071	library	known	C-barreira[oracle]	Polynomial-time oracle verifiers form one countable family, local in short strings
+L-lib-072	library	known	C-barreira[oracle]	Padded oracle: from the verifier enumeration, an oracle with P^A = NP^A
+L-lib-073	library	known	C-barreira[barrier]	Machines to circuits: DTIME(t) has circuits of size O((t + n)^3)
+L-lib-074	library	known	C-barreira[barrier]	Razborov-Rudich from the circuit simulation: L-lib-035 assuming DTIME(t) has circuits of size O((t+n)^3)
+L-lib-075	library	known	D-nenhuma	Razborov-Rudich from the circuit simulation: L-lib-073 implies L-lib-035
+L-lib-076	library	known	B-teoria-dos-numeros[finite field] C-barreira[oracle]	Algebrization blocks P != NP proofs: an oracle A and multiquadratic extension E with NP^E inside P^A
+L-lib-077	library	known	C-barreira[oracle]	Algebrizing collapse from the verifier enumeration: NP^E inside P^A for a padded A and its multilinear extension
+L-lib-078	library	known	C-barreira[oracle]	Non-vacuity of the oracle classes: for every oracle some language is outside P^A
+L-lib-079	library	known	B-teoria-dos-numeros[finite field] C-barreira[oracle]	Non-vacuity of the extension oracle: every oracle has an extension of degree at most 2 per variable
+L-lib-080	library	known	C-barreira[oracle]	Non-vacuity of the oracle classes: for every oracle some language is outside NP^A
+L-lib-081	library	known	A3-prova-ramificacao[refutation]	Res(lin) over the integers is sound
+L-lib-083	library	known	D-nenhuma	Exponential clock for k >= 1: writing 2^(n^k) ones takes O(2^(n^k)) steps
+L-lib-084	library	known	C-barreira[oracle]	With the empty oracle, P^A is P
+L-lib-085	library	known	C-barreira[oracle]	With the empty oracle, NP^A is NP
+L-lib-086	library	known	D-nenhuma	Razborov-Rudich with fan-in-two distinguishers: an exponentially secure PRF in P rules out natural proofs against P/poly
+L-lib-087	library	known	D-nenhuma	Razborov-Rudich with fan-in-two distinguishers, from the circuit simulation
+L-lib-088	library	known	D-nenhuma	Time hierarchy for constructible bounds, polynomial gap
+L-lib-089	library	known	A3-prova-ramificacao[refutation] A4-posto-comunicacao[rectangle]	Narrow, small-coefficient Res(lin) refutations become small rectangle dags
+L-lib-090	library	known	A4-posto-comunicacao[rectangle]	Beame-Whitmeyer: rectangle dags for the bit pigeonhole search problem are superpolynomial
+L-lib-091	library	known	A3-prova-ramificacao[refutation] A4-posto-comunicacao[rectangle]	Restricted R(lin) lower bound: bit PHP needs superpolynomial refutations with lines of O(log n) equations and coefficients up to n
+L-lib-092	library	known	D-nenhuma	Upward padding: an exponential-time language, padded, is in P
+L-lib-093	library	known	D-nenhuma	The hypothesis of L-lib-035 is false: no function fools every circuit of the model
+L-lib-094	library	known	D-nenhuma	Exponential padding map: x to 1^(2^(|x|^k)+k) 0 x within O(2^(n^k)) steps, k >= 1
+L-lib-095	library	known	A5-sat-eth[exponential time]	A polynomial-time test after exact exponential padding runs in exponential time
+L-lib-096	library	known	D-nenhuma	A relation on unary-padded inputs is an NP language
+L-lib-097	library	known	D-nenhuma	NP is closed under polynomially bounded existential projection
+L-lib-098	library	known	D-nenhuma	Lookup by a binary index is polynomial time
+L-lib-099	library	known	D-nenhuma	Reversing a string is polynomial time
+L-lib-100	library	known	D-nenhuma	Linear clock: writing n ones takes linear time
+L-lib-101	library	known	D-nenhuma	Quadratic clock: writing n^2 ones takes O(n^2) steps
+L-lib-102	library	known	A3-prova-ramificacao[refutation]	Res(lin) over the integers needs lines of n^Omega(1) equations on bit PHP
+L-lib-103	library	known	A3-prova-ramificacao[refutation|tree-like]	Tree-like Res(lin) over the integers needs superpolynomially many lines on bit PHP
+L-lib-104	library	known	A3-prova-ramificacao[refutation|tree-like]	Witness for L-lib-103: bit pigeonhole has a tree-like Res(lin) refutation for every l
+L-lib-105	library	known	D-nenhuma	Beame-Whitmeyer: triangle dags for the bit pigeonhole search problem are superpolynomial
+L-lib-106	library	known	A3-prova-ramificacao[refutation|cutting planes] A5-sat-eth[cnf]	Cutting planes refutations give triangle dags of no more nodes, under any split
+L-lib-107	library	known	A3-prova-ramificacao[refutation|cutting planes]	Cutting planes refutations of bit pigeonhole are superpolynomial in lines
+L-lib-108	library	known	A3-prova-ramificacao[resolution|refutation|cutting planes] A5-sat-eth[cnf]	Witness for L-lib-107: every unsatisfiable CNF has a cutting planes refutation
+L-lib-109	library	known	A3-prova-ramificacao[refutation] A5-sat-eth[cnf]	Width-k Res(+) refutations become polynomial calculus refutations over F2 of degree max(2k+2, k+w)
+L-lib-110	library	known	A3-prova-ramificacao[refutation] A5-sat-eth[cnf]	Bounded-width Res(+) is incomplete on 3-CNFs: for every k some unsatisfiable 3-CNF needs a line with more than k equations
+L-lib-111	library	known	A3-prova-ramificacao[resolution|refutation]	Clause learning by unit propagation: a run that learns the empty clause gives a resolution refutation of polynomial size
+L-lib-112	library	known	A3-prova-ramificacao[resolution|refutation]	CDCL by unit-propagation learning is simulated by resolution: a run of t learned clauses gives a refutation of at most t (2v+1)^2 clauses
+L-lib-114	library	known	A3-prova-ramificacao[resolution|refutation] A5-sat-eth[cnf]	Witness for L-lib-113: every unsatisfiable CNF has a RUP-learning run that learns the empty clause
+L-lib-115	library	known	A3-prova-ramificacao[refutation]	Sum of squares on parity systems: no refutation of half-degree D when no refutation by adding equations has width 2D
+L-lib-116	library	known	A3-prova-ramificacao[refutation|tree-like]	Witness for L-lib-102: bit pigeonhole has a dag-like Res(lin) refutation over the integers at every size L-lib-102 names
+L-lib-117	library	known	C-barreira[oracle]	Sanity: oracle machines escape the linear time floor (a constant-time oracle decider for A or for its reversal)
+L-lib-118	library	known	D-nenhuma	TRACTABLE: a subspace on which a nondegenerate bilinear form vanishes has at most half the dimension
+L-lib-122	library	known	D-nenhuma	Conditional: if time 2^(qm) is inside three-alternation time O(2^(pm)), nondeterministic linear time is not inside time O(n^(u/v)) when p u^3 < q v^3
+L-lib-127	library	known	D-nenhuma	One level of routing by 2-colouring: every permutation of (pair, bit) splits into two permutations of the pairs, colour given by bit xor a pair colouring
+L-lib-128	library	known	D-nenhuma	A sequence with f 0 = 1 and f (i+1) + 2^i = 2 f i + 2^(i+1) (4i+5) satisfies 2 f i = (4i^2 + 5i + 2) 2^i
+L-lib-130	library	known	D-nenhuma	A square matrix of rational polynomials that some rational point sends to a permutation matrix has linearly independent rows over the fraction field
+L-lib-131	library	known	D-nenhuma	Seven threshold inequalities over the naturals for m at least 16, from linear hypotheses with coefficients up to 64
+L-lib-132	library	known	D-nenhuma	Subdivision sanity: the 2-fold subdivision of a single edge has 3 edges
+L-lib-133	library	known	D-nenhuma	Subdivision sanity: the 2-fold subdivision of a triangle has 9 edges
+L-lib-134	library	known	D-nenhuma	Subdivision sanity: the 2-fold subdivision of a single edge is the path 0, 4, 5, 1 exactly
+L-lib-135	library	known	D-nenhuma	Subdivision sanity: an index owned by a non-edge slot is isolated
+L-lib-136	library	known	D-nenhuma	Subdivision sanity: with k = 0 the subdivision of the path on three vertices is that path
+L-lib-137	library	known	D-nenhuma	Subdivision sanity: thread positions on the 2-fold subdivision of a single edge
+L-lib-138	library	known	D-nenhuma	Subdivision: the 2k-fold subdivision of H has (2k + 1) times as many edges as H
+L-lib-139	library	known	D-nenhuma	Subdivision: a vertex of H keeps its degree in the 2k-fold subdivision
+L-lib-140	library	known	D-nenhuma	Three-way pebble price lies between the black price and the matching price
+L-lib-141	library	known	D-nenhuma	Every black move is a three-way move; a three-way move is a matching move placing at most one node
+L-lib-142	library	known	D-nenhuma	Co-level sanity: the single unit 1 + y has co-level 1 over the rationals
+L-lib-143	library	known	D-nenhuma	Co-level sanity: the empty multiset of p-units has co-level 0
+L-lib-144	library	known	D-nenhuma	Co-level sanity: two copies of one p-unit have co-level 0 in characteristic 2
+L-lib-145	library	known	D-nenhuma	Co-level sanity: minus a p-unit is never a sum of p-units over the rationals
+L-lib-146	library	known	A1-clique[vertex cover]	AND-count circuit sanity: the star circuit of a vertex cover computes the edge function with one gate per cover vertex
+L-lib-147	library	known	D-nenhuma	Peelable sanity: every forest is peelable
+L-lib-148	library	known	D-nenhuma	Peelable sanity: the 6-cycle is peelable
+L-lib-149	library	known	D-nenhuma	Peelable sanity: the 5-cycle is not peelable
+L-lib-150	library	known	D-nenhuma	Peelable sanity: the 6-cycle with one pendant leaf is not peelable
+L-lib-151	library	known	D-nenhuma	Peelable sanity: deleting vertices keeps a graph peelable
+L-lib-152	library	known	D-nenhuma	Nested cover circuit sanity: the 5-gate circuit of the path on five vertices is nested
+L-lib-153	library	known	D-nenhuma	Nested cover circuit sanity: the 4-gate circuit of the path on four vertices with a tie is nested
+L-lib-154	library	known	D-nenhuma	Nested cover circuit sanity: two terms centred at one vertex are not nested
+L-lib-155	library	known	D-nenhuma	Literal partition sanity: a constant function has a literal partition with 0 parts
+L-lib-156	library	known	A4-posto-comunicacao[rectangle]	Literal partition sanity: a single input has partition number exactly 1
+L-lib-157	library	known	D-nenhuma	Literal partition sanity: AND of two inputs has no literal partition with 1 part
+L-lib-158	library	known	A4-posto-comunicacao[rectangle]	Literal partition sanity: XOR of two inputs has no literal partition with 3 parts
+L-lib-159	library	known	A4-posto-comunicacao[rank]	Literal partition number bounds typed rank from above
+L-lib-160	library	known	D-nenhuma	De Morgan leaf size bounds the literal partition number from above
+L-lib-161	library	known	D-nenhuma	Minimum complex sanity: AND of three inputs needs exactly 2 gates
+L-lib-162	library	known	D-nenhuma	Minimum complex sanity: AND of three inputs has exactly three minimum gate sets
+L-lib-163	library	known	D-nenhuma	Minimum complex sanity: XOR of two inputs needs exactly 4 gates
+L-lib-164	library	known	D-nenhuma	Minimum complex sanity: XOR of two inputs is rigid, its reduced complex is the empty face
+L-lib-165	library	known	D-nenhuma	Minimum complex sanity: majority of three inputs needs exactly 4 gates
+L-lib-166	library	known	D-nenhuma	Minimum complex sanity: for majority of three only the output is forced
+L-lib-167	library	known	D-nenhuma	Pendant bit sanity: AND of two inputs has least size 1
+L-lib-168	library	known	D-nenhuma	Pendant bit sanity: AND of two inputs has pendant bit 1 at its first input
+L-lib-169	library	known	D-nenhuma	Pendant bit sanity: the 4-cycle function has least size 3
+L-lib-170	library	known	D-nenhuma	Pendant bit sanity: constant true has pendant bit 2 at every input
+L-lib-171	library	known	D-nenhuma	Pendant bit sanity: the input x_v itself has pendant bit 2 at v
+L-lib-172	library	known	D-nenhuma	Pendant bit sanity: constant false has pendant bit 1 at every input
+L-lib-173	library	known	D-nenhuma	Borrowed cover sanity: an 11-gate circuit computes the edge function of the 5-cycle with three leaves
+L-lib-174	library	known	D-nenhuma	Borrowed cover sanity: that 11-gate circuit is a borrowed cover circuit
+L-lib-175	library	known	D-nenhuma	Borrowed cover sanity: that 11-gate circuit is not a nested cover circuit
+L-lib-176	library	known	D-nenhuma	Borrowed cover sanity: the mirror 11-gate circuit is a borrowed cover circuit
+L-lib-177	library	known	D-nenhuma	Line-degree sanity: (x AND y1) OR (x AND y2) with y marked has line-degree 1
+L-lib-178	library	known	D-nenhuma	Line-degree sanity: (y1 OR y2) AND (y3 OR x) has line-degree 2
+L-lib-179	library	known	D-nenhuma	Line-degree sanity: y AND y has line-degree 2 although it computes y
+L-lib-180	library	known	D-nenhuma	Line-degree sanity: an AND of a degree-1 gate with an unmarked-only gate has degree 1
+L-lib-181	library	known	D-nenhuma	Line-degree sanity: a circuit with no marked input has line-degree 0
+L-lib-186	library	known	D-nenhuma	Circuit moves sanity: a JUNK DROP can change the function
+L-lib-187	library	known	D-nenhuma	Circuit moves sanity: a JUNK DROP on the 11-gate circuit keeps its function, full statement
+L-lib-188	library	known	D-nenhuma	Circuit moves sanity: a LIFT on the spider circuit keeps its function, full statement
+L-lib-189	library	known	D-nenhuma	Circuit moves sanity: a gate not below the output cannot be lifted, full statement
+L-lib-190	library	known	D-nenhuma	Circuit moves sanity: erasing an unread gate keeps the function, full statement
+L-lib-191	library	known	D-nenhuma	Low merge sanity: in a star circuit on 3 points and 2 lines, the inner OR gates of each line's sum are low merges
+L-lib-196	library	known	D-nenhuma	Low merge sanity: the output of the star circuit is low for both lines, with its alive set
+L-lib-197	library	known	D-nenhuma	Low merge sanity: in the star circuit the sum of line 1 is also a low merge at line 0, aligned
+L-lib-198	library	known	D-nenhuma	Low merge sanity: for two points on two common lines, their OR is a low merge at both lines, aligned
+L-lib-199	library	known	D-nenhuma	Low merge sanity: a line input is not low for its line, and an OR of two line inputs is low for neither, aligned
+L-lib-200	library	known	B-teoria-dos-numeros[finite field]	Affine plane sanity: every line of the affine plane over a finite field has q points
+L-lib-201	library	known	B-teoria-dos-numeros[finite field]	Affine plane sanity: two distinct lines of the affine plane share at most one point
+L-lib-202	library	known	B-teoria-dos-numeros[finite field]	Affine plane sanity: two distinct points of the affine plane lie on exactly one common line
+L-lib-203	library	known	D-nenhuma	New low merge sanity: an input wire is never a new low merge
+L-lib-204	library	known	D-nenhuma	New low merge sanity: a new low merge that is an OR of two earlier wires is a low merge
+L-lib-207	library	known	D-nenhuma	New low merge sanity: in the star circuit the new low merges at each line number its points minus one
+L-lib-208	library	known	D-nenhuma	New low merge sanity: the new low merges of the star circuit are gates 5 and 6 at line 0 and gate 8 at line 1, numerals
+L-lib-209	library	known	D-nenhuma	New low merge sanity: gate 8 of the star circuit is a low merge at line 0 but not a new one, numerals
+L-lib-210	library	known	D-nenhuma	Edge ownership sanity: the stated 5-cycle circuit has a star profile
+L-lib-211	library	known	D-nenhuma	Pencil gate sanity: on the Fano plane, the gate x_P AND F_C has line set the two lines through P other than PC
+L-lib-212	library	known	D-nenhuma	Blind gate sanity: x0 AND x1 on two inputs is visible
+L-lib-213	library	known	D-nenhuma	Blind gate sanity: a stated 20-gate Petersen edge-function circuit has no blind gate
+L-lib-214	library	known	D-nenhuma	Blind gate sanity: the star circuit of the 7-point plane has no blind gate
+L-lib-215	library	known	D-nenhuma	Edge ownership sanity: every edge of the 5-cycle is owned by some AND gate of the stated circuit
+L-lib-216	library	known	D-nenhuma	Edge ownership sanity: the circuit (x0 OR x2) AND (x1 OR x3) of the 4-cycle has no star profile
+L-lib-217	library	known	D-nenhuma	Edge ownership sanity: the stated least circuit of the bull graph has no star profile
+L-lib-218	library	known	D-nenhuma	Pencil gate sanity: on the Fano plane, a copy of the input x_P is a pencil gate
+L-lib-219	library	known	D-nenhuma	Pencil gate sanity: on the Fano plane, F_C alone is not a pencil gate
+L-lib-220	library	known	D-nenhuma	Pencil gate sanity: the plain 14-gate list of the Fano line-ANDs has no pencil gate
+L-lib-221	library	known	D-nenhuma	Biclique block cost sanity: the 4-cycle has block cost exactly 3
+L-lib-222	library	known	D-nenhuma	Biclique block cost sanity: the complete graph on 4 vertices has block cost exactly 7
+L-lib-223	library	known	A1-clique[vertex cover]	Biclique block cost sanity: on a graph without a 4-cycle a block cover of cost c gives a vertex cover with edges plus cover at most c + 1
+L-lib-224	library	known	A1-clique[vertex cover]	Biclique block cost sanity: the 5-cycle has block cost exactly 7
+L-lib-225	library	known	D-nenhuma	Sharing order sanity: x0 AND x1 together with x0 AND x1 AND x2 has sharing order 2
+L-lib-226	library	known	D-nenhuma	NOT premium sanity: the ORs of {0,1,2}, {0,3}, {1,3}, {2,3} on 4 inputs have a NOT-free fan-in-2 AND/OR list of at most 5 gates
+L-lib-227	library	known	D-nenhuma	NOT premium sanity: the ORs of {0,1,2}, {0,3}, {1,3}, {2,3} on 4 inputs have a fan-in-2 list of at most 9 gates with one essential NOT
+L-lib-228	library	known	D-nenhuma	NOT premium sanity: the ORs of {0,1,2,3}, {0,4}, {1,4}, {2,4}, {3,4} on 5 inputs have a fan-in-2 list of at most 11 gates with one essential NOT
+L-lib-229	library	known	D-nenhuma	NOT premium sanity: the ORs of the seven lines {i, i+1, i+3} mod 7 have a NOT-free fan-in-2 AND/OR list of at most 14 gates
+L-lib-230	library	known	D-nenhuma	NOT premium sanity: the ORs of the seven lines {i, i+1, i+3} mod 7 have a fan-in-2 list of at most 18 gates with one essential NOT
+L-lib-231	library	known	D-nenhuma	NOT premium sanity (non-example): in the list whose one gate is NOT of input 0, with output wire input 0, replacing that gate by true changes no output
+L-lib-232	library	known	A2-monotono[monotone]	NOT bracket sanity: every family of monotone outputs on at least one input has a NOT bracket
+L-lib-233	library	known	D-nenhuma	NOT bracket sanity: the ORs of {0,1,2}, {0,3}, {1,3}, {2,3} on 4 inputs have a bracket list of at most 5 fan-in-2 AND/OR gates
+L-lib-234	library	known	D-nenhuma	NOT bracket sanity: the ORs of {0,1,2,3}, {0,4}, {1,4}, {2,4}, {3,4} on 5 inputs have a bracket list of at most 7 fan-in-2 AND/OR gates
+L-lib-235	library	known	D-nenhuma	NOT bracket sanity (non-example): G_i = z AND f_i with h = x0 is not a NOT bracket of the ORs of {0,1,2}, {0,3}, {1,3}, {2,3}
+L-lib-236	library	known	D-nenhuma	NOT bracket sanity (non-example): in a one-gate list on 4 inputs plus z, the z wire (wire 4) cannot carry h
+L-lib-237	library	known	D-nenhuma	NOT bracket sanity (non-example): in a one-gate list on 4 inputs plus z, the gate x0 AND z cannot carry h
+L-lib-238	library	known	D-nenhuma	Pair shadow sanity: on the Petersen graph, the gate (x6 OR x0 AND x5) AND (x0 OR x9) has the non-edge {0,6} in its pair shadow
+L-lib-239	library	known	D-nenhuma	Pair shadow sanity: on the Petersen graph, the circuit (x0 OR x6) AND (x5 OR x6) is shadow-free
+L-lib-240	library	known	A1-clique[vertex cover]	Pair shadow sanity: on the 5-cycle, the 7-gate star circuit over the vertex cover {0,2,3} is shadow-free
+L-lib-241	library	known	D-nenhuma	Pair shadow sanity: a 20-gate AND/OR circuit with 7 AND gates on the Petersen graph has a nonempty pair shadow on exactly gates 11 and 12
+L-lib-242	library	known	D-nenhuma	Pair shadow sanity: a 20-gate AND/OR circuit with 6 AND gates on the Petersen graph is shadow-free
+L-lib-243	library	known	D-nenhuma	Invisible wire sanity: on 3 inputs, the gate x0 AND x1 is invisible (false on every input with at most one true bit)
+L-lib-244	library	known	D-nenhuma	Invisible wire sanity: on 3 inputs, the wire x0 OR x1 OR x2 is not invisible
+L-lib-245	library	known	D-nenhuma	Invisible wire sanity: on 6 inputs, (x0 OR x2) AND (x1 OR x5), ORs of disjoint pairs, is invisible
+L-lib-246	library	known	D-nenhuma	Invisible wire sanity: on 6 inputs, (x0 OR x2) AND (x0 OR x5), ORs of pairs meeting at 0, is not invisible
+L-lib-247	library	known	D-nenhuma	Invisible wire sanity: on 3 inputs, NOT NOT (x0 AND x1) is invisible
+L-lib-248	library	known	D-nenhuma	Invisible wire sanity: in any circuit, no input wire is invisible
+L-lib-249	library	known	D-nenhuma	Shared OR sanity: on the plane of order 2, an OR gate whose true users are three lines with no common point is a shared OR gate
+L-lib-250	library	known	D-nenhuma	Shared OR sanity: on the plane of order 2, an OR gate whose true users are two lines through one point is not a shared OR gate
+L-lib-251	library	known	D-nenhuma	Shared OR sanity: on the plane of order 2, an OR gate no output reads (no true users) is not a shared OR gate
+L-lib-252	library	known	D-nenhuma	Shared OR sanity: the plain 14-gate AND list for the seven lines of the plane of order 2 has no shared OR gate
+L-lib-253	library	known	D-nenhuma	Shared OR sanity: a fixed 83-gate AND/OR list for the 21 line-ANDs of a plane of order 4 has a shared OR gate (wire 21)
+L-lib-254	library	known	D-nenhuma	Shared OR sanity: a fixed 140-gate AND/OR list for the 31 line-ANDs of a plane of order 5 has a shared OR gate (wire 31)
+L-lib-255	library	known	D-nenhuma	Cleaned non-edge sanity: in a fixed 25-gate AND/OR circuit on an 11-vertex graph, the AND gate (x6 OR x9) AND (x7 OR x10) is dirty
+L-lib-256	library	known	D-nenhuma	Cleaned non-edge sanity: in a fixed 25-gate AND/OR circuit on an 11-vertex graph, gate (x6 OR x9) AND (x7 OR x10) with non-edge {9,10} is a cleaned non-edge
+L-lib-257	library	known	D-nenhuma	Cleaned non-edge sanity: a fixed 25-gate AND/OR circuit on an 11-vertex graph is never true where the graph's edge function is false
+L-lib-258	library	known	D-nenhuma	Cleaned non-edge sanity: on the path 0-1-2-3, in (x0 OR x2)(x1 OR x3)(x1 OR x2), the gate (x0 OR x2) AND (x1 OR x3) with non-edge {0,3} is cleaned
+L-lib-259	library	known	D-nenhuma	Cleaned non-edge sanity: on the path 0-1-2, in (x0 AND x2) AND x1, the gate x0 AND x2 is dirty and with non-edge {0,2} is cleaned
+L-meta-001	meta_complexity	helper	D-nenhuma	Every Boolean function has a circuit of size at most 5 * 2^n
+L-meta-002	meta_complexity	helper	D-nenhuma	Shannon counting: some function needs more than 2^n / (4n) gates
+L-meta-003	meta_complexity	helper	D-nenhuma	Lupanov: every function has a circuit of size O(2^n / n)
+L-meta-004	meta_complexity	helper	D-nenhuma	Circuit size hierarchy for single functions
+L-meta-005	meta_complexity	helper	D-nenhuma	P is contained in P/poly
+L-meta-006	meta_complexity	helper	D-nenhuma	P/poly contains a language that no machine decides
+L-meta-007	meta_complexity	helper	D-nenhuma	MCSP is in NP
+L-meta-008	meta_complexity	helper	D-nenhuma	If MCSP is in P there is a natural property useful against every polynomial size
+L-meta-009	meta_complexity	helper	D-nenhuma	Murray and Williams: NP-hardness of MCSP separates EXP from NP intersect P/poly
+L-meta-010	meta_complexity	helper	D-nenhuma	If P = NP then MCSP is in P
+L-meta-011	meta_complexity	helper	D-nenhuma	A function that depends on all n inputs needs at least n - 1 gates
+L-meta-012	meta_complexity	helper	D-nenhuma	The OR of n inputs has circuit size exactly n - 1
+L-meta-014	meta_complexity	helper	D-nenhuma	Gate elimination: fixing an input the function depends on saves a gate
+L-meta-015	meta_complexity	helper	D-nenhuma	Partial circuit size of a hitting set table: minimum hitting set minus one
+L-meta-016	meta_complexity	helper	D-nenhuma	TARGET: NP-hardness of partial MCSP separates EXP from NP intersect P/poly
+L-meta-017	meta_complexity	helper	D-nenhuma	Zero completion: a small circuit for the 1-entries makes a partial MCSP instance a member
+L-meta-018	meta_complexity	helper	D-nenhuma	Hardwiring: fixing the last k inputs of a circuit costs at most one gate
+L-meta-019	meta_complexity	helper	D-nenhuma	SIZE and HasCircuitSize agree on every slice of a language
+L-meta-020	meta_complexity	helper	D-nenhuma	Parity of n inputs needs at least 2(n - 1) gates
+L-meta-021	meta_complexity	helper	D-nenhuma	Partial MCSP is in NP
+L-meta-022	meta_complexity	helper	D-nenhuma	Equality of two strings is decided in polynomial time
+L-meta-023	meta_complexity	helper	D-nenhuma	Partial MCSP has a verifier whose witness is short when the circuit is small
+L-meta-024	meta_complexity	helper	D-nenhuma	Zero completion from a circuit family for the bit language
+L-meta-025	meta_complexity	helper	D-nenhuma	Parity of n inputs needs at least 3(n - 1) gates
+L-meta-026	meta_complexity	helper	D-nenhuma	Parity of n inputs has a circuit with 4(n - 1) gates
+L-meta-027	meta_complexity	helper	A5-sat-eth[cnf] B-teoria-dos-numeros[integer]	Isolated solutions of a width-k CNF on m variables number at most 2k * 2^(m - m/(2k))
+L-meta-028	meta_complexity	helper	D-nenhuma	Parity of m bits is not an OR of fewer than 2^(m/(2k)) / (4k) CNFs of width k
+L-meta-029	meta_complexity	helper	D-nenhuma	A q-local map sending odd inputs into partial MCSP sends the zero input to a well-formed instance
+L-meta-030	meta_complexity	helper	D-nenhuma	CORE: a q-local reduction of parity to partial MCSP builds a hard partial table on the zero input
+L-meta-031	meta_complexity	helper	D-nenhuma	Parity of n inputs needs at least 4(n - 1) gates: with L-meta-026 the exact size
+L-meta-032	meta_complexity	helper	D-nenhuma	No q-local reduction of parity to partial MCSP with a simple zero-input table, unless n is small (finite form)
+L-meta-033	meta_complexity	helper	D-nenhuma	TARGET: no q-local reduction of parity to partial MCSP for q below n^(a/b), a/b < 1/2, with a simple zero-input table
+L-meta-034	meta_complexity	helper	D-nenhuma	If MCSP is in P, one natural property is useful against every polynomial size
+L-meta-035	meta_complexity	helper	A1-clique[vertex cover]	A q-local reduction of parity to partial MCSP exists, with outputs of length 2^(2m+1) + m, m = ceil(n/q)
+L-meta-036	meta_complexity	helper	D-nenhuma	Witnessable core: a q-local reduction of parity to partial MCSP, well-formed at zero, has a large size bound there (3q < n)
+L-meta-037	meta_complexity	helper	D-nenhuma	If MCSP is in P, no exponentially secure pseudorandom function family is in P
+L-meta-038	meta_complexity	helper	D-nenhuma	Private witnesses: in a 1-local reduction of parity to partial MCSP of fixed format, each odd input has a circuit fitting only its table
+L-meta-039	meta_complexity	helper	D-nenhuma	No q-local reduction of parity to total MCSP for q below n^(a/b), a/b < 1/2, with a simple zero-input table
+L-meta-040	meta_complexity	helper	D-nenhuma	Core for total MCSP: a q-local reduction of parity to MCSP has a large size bound on the zero input (3q < n)
+L-meta-041	meta_complexity	helper	B-teoria-dos-numeros[factor]	No gap at q = 1: in a 1-local reduction of parity to partial MCSP of fixed format, every output table has a consistent circuit of size 3s + 4
+L-meta-042	meta_complexity	helper	D-nenhuma	A q-local reduction of parity to total MCSP exists for n <= 4q, with outputs of length 13
+L-meta-043	meta_complexity	helper	B-teoria-dos-numeros[factor]	No large gap at any locality: a q-local reduction of parity to partial MCSP of fixed format gives every table a circuit of size (4q+1)s + 3(4q+1)^2
+L-meta-044	meta_complexity	helper	D-nenhuma	A 1-local fixed-format reduction of parity to partial MCSP needs 2^(n-1) circuits of size s: explicit count
+L-meta-045	meta_complexity	helper	D-nenhuma	REFUTED FORM: private witnesses fail at locality 2
+L-meta-046	meta_complexity	helper	D-nenhuma	Private witnesses survive a variable format: 1-local reductions of parity to partial MCSP
+L-meta-047	meta_complexity	helper	D-nenhuma	Sparse partial MCSP contains hitting set: the table of a set family (list of rows) has a consistent circuit of size s iff a hitting set of size s + 1 exists
+L-meta-049	meta_complexity	helper	D-nenhuma	Near-linear length: a 1-local fixed-format reduction of parity to partial MCSP has size bound s below (2(N - n) + 4)(log N + 1) + 4
+L-meta-050	meta_complexity	helper	D-nenhuma	WITNESS: a q-local reduction of parity to partial MCSP of fixed format (size bound ceil(n/q) - 1, table on 2 ceil(n/q) variables)
+L-meta-051	meta_complexity	helper	D-nenhuma	WITNESS: the hypotheses of L-meta-036 are met for every 3q < n, with zero-input size bound ceil(n/q) - 1
+L-meta-052	meta_complexity	helper	D-nenhuma	A q-local reduction of parity to partial MCSP outputs a hard table at EVERY even input: linear size bound
+L-meta-053	meta_complexity	helper	D-nenhuma	Partial circuit size is Lipschitz: changing k entries of a partial table costs at most (2n' + 2)k gates
+L-meta-054	meta_complexity	helper	A5-sat-eth[eth]	KNOWN: hitting set on n points maps to a partial MCSP instance of length about 2^(n+1): the exponential-size reduction, explicit
+L-meta-055	meta_complexity	helper	A5-sat-eth[sat|cnf]	KNOWN: a CNF with N literal occurrences maps to a partial MCSP instance of length about 2^(2N+1): SAT in the dense table form
+L-meta-059	meta_complexity	helper	D-nenhuma	Price of a uniform local reduction of parity to partial MCSP: one EXP language whose circuit size pays n/(8 q log M)
+L-meta-095	meta_complexity	helper	D-nenhuma	Last-gate problem, sanity: at every number of inputs there is a minimal circuit and a near-minimal circuit that is not minimal
+L-meta-096	meta_complexity	helper	D-nenhuma	Last-gate problem, sanity: a minimal circuit with one dead gate appended is near-minimal and not minimal
+L-meta-097	meta_complexity	helper	D-nenhuma	Last-gate problem, sanity: the one-gate AND of two inputs is minimal; the same with the gate duplicated is one gate above the minimum
+L-meta-098	meta_complexity	helper	D-nenhuma	Last-gate problem, sanity: for every n some minimal circuit computes the OR of n inputs with exactly n - 1 gates
+L-meta-099	meta_complexity	helper	D-nenhuma	Last-gate problem, sanity: two NO instances with every gate on a path to the output (AND of an input with itself; AND(AND(x0, x1), x0))
+L-meta-100	meta_complexity	helper	D-nenhuma	Exact circuit size: the majority of three inputs (the triangle function) has circuits with s gates exactly when s >= 4
+L-meta-101	meta_complexity	helper	D-nenhuma	Exact circuit size: the path function on four inputs, x0 x1 or x1 x2 or x2 x3, has circuits with s gates exactly when s >= 4
+L-meta-102	meta_complexity	helper	D-nenhuma	Exact circuit size: the path function on n inputs (OR of x_i AND x_(i+1)) has circuits with s gates exactly when n + floor(n/2) <= s + 2
+L-meta-103	meta_complexity	helper	A1-clique[clique|vertex cover] A5-sat-eth[cnf]	Vertex cover within one of minimum: an explicit map from CNF formulas to a graph and a cover that is minimum exactly when the formula is unsatisfiable
+L-meta-104	meta_complexity	helper	A1-clique[vertex cover]	Circuit size of the edge function of a forest: every circuit has at least (number of edges) + (vertex cover number) - 1 gates
+L-meta-105	meta_complexity	helper	A1-clique[vertex cover]	Circuit size of the edge function of a graph: at most (edges) + (size of any vertex cover) - 1 gates
+L-meta-106	meta_complexity	helper	D-nenhuma	Exact circuit size: the cycle function on n >= 5 inputs (OR of x_i AND x_(i+1), indices mod n) has circuits with s gates exactly when n + ceil(n/2) <= s + 1
+L-meta-107	meta_complexity	helper	D-nenhuma	Three or four gate elimination at some input: a function with no pair funnel loses 3 gates at some input fixed false or 4 at some input fixed true
+L-meta-108	meta_complexity	helper	A1-clique[vertex cover]	Last-gate problem on the path with four vertices: the circuit of the minimum cover is a yes instance and the circuit of a cover one larger is a no instance
+L-meta-109	meta_complexity	helper	D-nenhuma	If P = NP then the last-gate problem is in P (as a promise problem)
+L-meta-110	meta_complexity	helper	A1-clique[independent set|vertex cover] A2-monotono[monotone] A4-posto-comunicacao[rectangle]	Rectangle partitions of (edge, independent set) pairs need at least edges plus vertex cover parts, on graphs of degree at most 3 without triangles and 4-cycles
+L-meta-112	meta_complexity	helper	D-nenhuma	Exact circuit size: the edge function of the 4-cycle on four inputs has circuits with s gates exactly when s >= 3
+L-meta-113	meta_complexity	helper	D-nenhuma	OPEN: on graphs with long threads, NOT gates never save a gate for the edge function (any circuit can be made NOT-free at no greater size)
+L-meta-114	meta_complexity	helper	A5-sat-eth[sat]	A polynomial-time reduction into the last-gate promise, with a polynomial-time test on the promise, puts SAT in P
+L-meta-115	meta_complexity	helper	A1-clique[vertex cover] A2-monotono[monotone]	Monotone circuits for the edge function on graphs with long threads have at least (edges) + (cover number) - 1 gates
+L-meta-116	meta_complexity	helper	A1-clique[vertex cover] A2-monotono[monotone]	Selector family of a graph, inside the class of monotone one-AND-level circuits: every such circuit has at least 3m - 1 - ex + vc gates
+L-meta-117	meta_complexity	helper	A1-clique[vertex cover] A2-monotono[monotone]	Selector family of a graph, inside the class of monotone one-AND-level circuits: the least size is exactly 3m - 1 - ex + vc
+L-meta-118	meta_complexity	helper	A1-clique[vertex cover] A2-monotono[monotone]	Selector family, inside the class of monotone one-AND-level circuits: a class circuit of the size given by a cover is least iff the cover is minimum
+L-meta-119	meta_complexity	helper	A2-monotono[monotone] A5-sat-eth[sat]	A polynomial-time reduction into the monotone last-gate promise, with a polynomial-time test on that promise, puts SAT in P
+L-meta-121	meta_complexity	helper	D-nenhuma	Exact leaf size: the path function on n >= 2 inputs has de Morgan formulas with s leaves exactly when n + floor(n/2) <= s + 1
+L-meta-122	meta_complexity	helper	D-nenhuma	Exact leaf size: the cycle function on n >= 5 inputs has de Morgan formulas with s leaves exactly when n + ceil(n/2) <= s
+L-meta-125	meta_complexity	helper	A1-clique[independent set|vertex cover] A2-monotono[monotone] A4-posto-comunicacao[rectangle]	Rectangle partitions of (edge, independent set of size at most 2) pairs need at least edges plus vertex cover parts (degree 3, no triangle, no 4-cycle)
+L-meta-126	meta_complexity	helper	B-teoria-dos-numeros[prime|mod p]	The last-gate promise problem is not in AC0 with MOD p gates, for any prime p
+L-meta-128	meta_complexity	helper	D-nenhuma	Padding by a fresh OR variable costs exactly one gate
+L-meta-130	meta_complexity	helper	D-nenhuma	Exchange lemma (statement without match): a wire whose falsity forces the function true costs at most size + 2 - (its readers)
+L-meta-131	meta_complexity	helper	D-nenhuma	In a minimal circuit, a wire whose falsity forces the function true has at most two readers (statement without match)
+L-meta-132	meta_complexity	helper	A1-clique[vertex cover]	Lower bound with NOT gates on induced subgraphs of 2k-fold subdivisions (k >= 3), with extra variables
+L-meta-133	meta_complexity	helper	A1-clique[independent set|vertex cover] A2-monotono[monotone] A4-posto-comunicacao[rectangle]	Rectangle partitions of (edge, independent set) pairs need at least edges plus vertex cover parts on every graph without triangles and 4-cycles, any degrees
+L-meta-135	meta_complexity	helper	A1-clique[independent set]	Witness: the 5-cycle has a partition of its (edge, independent set) pairs into 8 vertex-labelled rectangles
+L-meta-136	meta_complexity	helper	A1-clique[independent set]	Witness: the 4-cycle has a partition of its (edge, independent set) pairs into only 4 vertex-labelled rectangles
+L-meta-137	meta_complexity	helper	A4-posto-comunicacao[rank|rectangle]	Three distinct 0/1 rows that pairwise share a one are linearly independent over the rationals
+L-meta-138	meta_complexity	helper	D-nenhuma	Exact circuit size: the edge function of the paw (a triangle with one pendant edge) has circuits with s gates exactly when s >= 5
+L-meta-139	meta_complexity	helper	D-nenhuma	Exact circuit size: the edge function of the bull (a triangle with pendant edges at two corners) has circuits with s gates exactly when s >= 6
+L-meta-140	meta_complexity	helper	D-nenhuma	Exact circuit size: (x0 AND x1) OR (NOT x2) has circuits with s gates exactly when s >= 3
+L-meta-142	meta_complexity	helper	D-nenhuma	Exact leaf size: x0(x1+x2) + (x1+x2)x3 + x3x4, the path on four vertices with one middle vertex doubled, has formulas with s leaves exactly when s >= 6
+L-meta-143	meta_complexity	helper	D-nenhuma	Least circuits of the path on three vertices: every least circuit for x0 x1 or x1 x2 has exactly two gates and no NOT gate
+L-meta-145	meta_complexity	helper	D-nenhuma	Leaf size of the path on four vertices with each vertex replaced by an OR of a block of variables: the four block sizes plus the smaller middle block
+L-meta-150	meta_complexity	helper	A2-monotono[monotone]	AND count under restriction: removing a non-isolated vertex with its neighbours saves at least one AND gate
+L-meta-152	meta_complexity	helper	A1-clique[vertex cover] A2-monotono[monotone]	The path on 4 vertices has no monotone circuit with at most 1 AND gate
+L-meta-153	meta_complexity	helper	D-nenhuma	x AND y is a rigid summand: OR with any non-constant function on fresh variables costs exactly two more gates
+L-meta-154	meta_complexity	helper	A1-clique[vertex cover]	Edge function of any graph: a circuit with no NOT gate and at most (edges) + (cover size) - 1 gates, from any vertex cover
+L-meta-155	meta_complexity	helper	D-nenhuma	The essential vectors of a family are linearly independent
+L-meta-158	meta_complexity	helper	A1-clique[vertex cover]	A marking of edge ends gives a vertex cover of bounded size
+L-meta-159	meta_complexity	helper	A1-clique[independent set] A4-posto-comunicacao[rectangle]	The bowtie needs at least 9 rectangles: the edges plus cover bound on a graph with triangles
+L-meta-161	meta_complexity	helper	D-nenhuma	Threshold-2 of four inputs has a 7-gate circuit of AND and OR gates with exactly two AND gates
+L-meta-163	meta_complexity	helper	D-nenhuma	The edge function of two disjoint triangles has least circuit size exactly 9
+L-meta-164	meta_complexity	helper	A1-clique[vertex cover]	Vertex cover number at a vertex: tau(G) = min(tau(G - v) + 1, tau(G - N[v]) + deg v)
+L-meta-165	meta_complexity	helper	A1-clique[vertex cover]	A vertex lies in some minimum vertex cover iff tau(G - v) + 1 <= tau(G - N[v]) + deg v
+L-meta-166	meta_complexity	helper	A1-clique[vertex cover]	A vertex lies in every minimum vertex cover iff tau(G - v) + 1 < tau(G - N[v]) + deg v
+L-meta-168	meta_complexity	helper	D-nenhuma	Unit lifting at false: when fixing the last input to false saves exactly one gate, every least circuit has exactly one gate reading that input
+L-meta-169	meta_complexity	helper	D-nenhuma	Unit lifting at false: the single reader of the last input in a least circuit is an OR of that input and one earlier wire
+L-meta-170	meta_complexity	helper	D-nenhuma	Unit lifting at true: when fixing the last input to true saves exactly one gate, every least circuit has exactly one gate reading that input
+L-meta-171	meta_complexity	helper	D-nenhuma	Unit lifting at true: the single reader of the last input in a least circuit is an AND of that input and one earlier wire
+L-meta-172	meta_complexity	helper	D-nenhuma	Even paths: no least circuit of the path on 2m vertices has a NOT gate, and every gate computes an edge OR, a star OR or a tying-block piece
+L-meta-173	meta_complexity	helper	A1-clique[vertex cover]	Rigid trees: with a unique minimum cover T containing no edge, every gate of a least circuit of the edge function is a star gate of T
+L-meta-174	meta_complexity	helper	D-nenhuma	Padding with AND: for a non-constant f, the least circuit size of x AND f, x a variable outside f, is the least size of f plus one
+L-meta-175	meta_complexity	helper	D-nenhuma	Contraction by AND: replacing a variable z that g depends on by z1 AND z2, z2 a further input, raises the least circuit size by exactly one
+L-meta-176	meta_complexity	helper	D-nenhuma	Contraction by OR: replacing a variable z that g depends on by z1 OR z2, z2 a further input, raises the least circuit size by exactly one
+L-meta-177	meta_complexity	helper	B-teoria-dos-numeros[modulo]	Thread lemma: in a labelled 2k-fold subdivision, every walk between two distinct hubs has length at least 2k + 1
+L-meta-178	meta_complexity	helper	D-nenhuma	A graph embedded in a labelled 2k-fold subdivision: its cycles have length at least 6k + 3 and its vertices of degree 3 map to hubs
+L-meta-179	meta_complexity	helper	D-nenhuma	The edge function of K4 minus an edge with a pendant at each of two vertices has a de Morgan formula with at most 8 leaves
+L-meta-180	meta_complexity	helper	D-nenhuma	De Morgan leaf size is additive under OR on disjoint variables, for non-constant functions
+L-meta-181	meta_complexity	helper	D-nenhuma	The edge function of the bull has de Morgan leaf size exactly 7
+L-meta-182	meta_complexity	helper	D-nenhuma	The edge function of the net has de Morgan leaf size exactly 9
+L-meta-183	meta_complexity	helper	D-nenhuma	The edge function of the 6-cycle has de Morgan leaf size exactly 9
+L-meta-184	meta_complexity	helper	D-nenhuma	The edge function of the paw has de Morgan leaf size exactly 6
+L-meta-185	meta_complexity	helper	D-nenhuma	The edge function of a triangle with a two-edge tail has de Morgan leaf size exactly 8
+L-meta-186	meta_complexity	helper	D-nenhuma	The edge function of two triangles joined by an edge has de Morgan leaf size exactly 11
+L-meta-187	meta_complexity	helper	D-nenhuma	Every de Morgan formula for x0x1 OR x1x2 OR x2x3 has at least three leaves reading x1 or x2
+L-meta-188	meta_complexity	helper	A1-clique[independent set]	The star K(1,4) has a partition of its (edge, independent set) cells into 7 typed rectangles, 3 of centre type, with 4 distinct centre classes
+L-meta-189	meta_complexity	helper	A1-clique[vertex cover]	Graphs whose cycles are triangles, each with a degree-2 vertex, triangle vertices of degree at most 3: de Morgan leaf size |E| + tau
+L-meta-190	meta_complexity	helper	D-nenhuma	Strict exchange lemma: readers of an OR or NOT reader of the wire are removed too
+L-meta-191	meta_complexity	helper	D-nenhuma	The least circuit of the path on 5 vertices is unique up to gate order: its five wire functions are forced
+L-meta-192	meta_complexity	helper	D-nenhuma	An explicit size-keeping exchange: two 7-gate circuits of NOT x OR ((NOT p OR r) AND (NOT q OR s)), x read by two gates in one
+L-meta-193	meta_complexity	helper	D-nenhuma	Absorbing a node below the output: circuit size plus the number of its readers is at most size + 1
+L-meta-194	meta_complexity	helper	D-nenhuma	In a least circuit a wire below the output is read by at most one gate
+L-meta-195	meta_complexity	helper	D-nenhuma	Adding NOT of a fresh input by OR costs at most two gates: NOT x OR g has a circuit of size s + 2 when g has one of size s
+L-meta-196	meta_complexity	helper	D-nenhuma	Lift error map: aliasing an OR gate or[a, h] to or[a] and appending OR(output, h) errs only where the circuit errs or h is true and f false
+L-meta-197	meta_complexity	helper	D-nenhuma	Exchange error map: gate j set to constant true, then OR with NOT of its old wire, errs only where C errs or that wire and f are both false
+L-meta-198	meta_complexity	helper	A1-clique[vertex cover]	Cover circuit with extra inputs: OR of the inputs in A and the edge function of G has |A| + |E| + |T| - 1 gates for every vertex cover T
+L-meta-199	meta_complexity	helper	D-nenhuma	NOT of an ignored input OR g costs at least one gate more than g, for g not constant
+L-meta-200	meta_complexity	helper	D-nenhuma	A fan-in-two circuit whose last gate is a NOT and the output gives NOT x_p OR its function with one gate more
+L-meta-201	meta_complexity	helper	D-nenhuma	In a NOT-free fan-in-two circuit of the edge function of a graph, every edge is born at some AND gate
+L-meta-202	meta_complexity	helper	D-nenhuma	Lift keeps the function: if wire h implies the output, aliasing or[a, h] to or[a] and appending OR(output, h) keeps fan-in two and the function
+L-meta-203	meta_complexity	helper	D-nenhuma	Two minimal circuits of the 4-vertex path with different birth patterns: x1(x0 OR x2) OR x2x3 and x0x1 OR x2(x1 OR x3)
+L-meta-204	meta_complexity	helper	A1-clique[vertex cover]	Edge function with extra OR-variables, on graphs with cycles and hub distances at least 7: every AND/OR/NOT circuit has at least |A| + |E| + vc - 1 gates
+L-meta-205	meta_complexity	helper	A4-posto-comunicacao[rank]	A constant function has typed rank zero
+L-meta-207	meta_complexity	helper	A2-monotono[monotone] A4-posto-comunicacao[rank]	Typed rank bounds are monotone in the bound
+L-meta-208	meta_complexity	helper	A4-posto-comunicacao[rank]	The typed rank of the AND of two inputs is exactly two
+L-meta-210	meta_complexity	helper	A4-posto-comunicacao[rank]	The typed rank of the parity of two inputs is exactly four
+L-meta-214	meta_complexity	helper	A1-clique[vertex cover] A2-monotono[monotone]	Star circuit: the edge function of a graph has a monotone circuit with at most |T| AND gates for every vertex cover T
+L-meta-215	meta_complexity	helper	A1-clique[vertex cover]	If every vertex of a graph lies in a minimum vertex cover, the graph has at most twice its cover number of vertices
+L-meta-216	meta_complexity	helper	A2-monotono[monotone]	A monotone circuit with k AND gates has at most 2^k maximal zeros
+L-meta-217	meta_complexity	helper	A1-clique[vertex cover] A2-monotono[monotone]	AND count equals the cover number up to 5: on graphs without 4-cycles of cover number t <= 5, every monotone circuit has at least t AND gates
+L-meta-218	meta_complexity	helper	A2-monotono[monotone]	Monotone leaf size of the friendship graph with b triangles: formulas with s leaves exist exactly when 4b + 1 <= s
+L-meta-220	meta_complexity	helper	D-nenhuma	Leaf size of the friendship graph with b triangles: de Morgan formulas with s leaves exist exactly when 4b + 1 <= s
+L-meta-221	meta_complexity	helper	A1-clique[vertex cover]	Edge function of any graph: a circuit with no NOT gate and exactly (edges) + (cover size) - 1 gates, from any vertex cover
+L-meta-222	meta_complexity	helper	A1-clique[vertex cover]	Leaf size when every cycle is a triangle and no vertex lies on two triangles: formulas with s leaves exist exactly when |E| + tau <= s
+L-meta-223	meta_complexity	helper	A4-posto-comunicacao[rank]	Typed rank is subadditive under OR
+L-meta-224	meta_complexity	helper	A4-posto-comunicacao[rank]	Typed rank is subadditive under AND
+L-meta-225	meta_complexity	helper	A4-posto-comunicacao[rank]	Typed rank is unchanged by negating the function
+L-meta-226	meta_complexity	helper	A4-posto-comunicacao[rank]	Typed rank is unchanged by flipping one input
+L-meta-227	meta_complexity	helper	A4-posto-comunicacao[rank]	Fixing one input does not increase typed rank
+L-meta-228	meta_complexity	helper	A4-posto-comunicacao[rank]	Typed rank is at least the number of inputs the function depends on
+L-meta-229	meta_complexity	helper	A4-posto-comunicacao[rank]	The OR of n inputs has typed rank exactly n
+L-meta-230	meta_complexity	helper	A4-posto-comunicacao[rank]	Majority of three inputs has typed rank exactly 5
+L-meta-231	meta_complexity	helper	A4-posto-comunicacao[rank]	Parity of three inputs has typed rank exactly 10
+L-meta-232	meta_complexity	helper	A4-posto-comunicacao[rank]	Parity of four inputs does not have typed rank at most 15
+L-meta-233	meta_complexity	helper	A4-posto-comunicacao[rank]	At most one of three inputs has typed rank at most 5
+L-meta-234	meta_complexity	helper	A4-posto-comunicacao[rank]	At most one of three inputs does not have typed rank at most 4
+L-meta-235	meta_complexity	helper	A4-posto-comunicacao[rank]	The OR of two disjoint majorities of three does not have typed rank at most 9
+L-meta-237	meta_complexity	helper	D-nenhuma	A fan-in-two AND, OR, NOT circuit with at most s gates gives a circuit over all two-input gates with at most s gates
+L-meta-238	meta_complexity	helper	D-nenhuma	Over all two-input gates, the exclusive or of two inputs has size exactly one
+L-meta-239	meta_complexity	helper	D-nenhuma	Over all two-input gates, a function that depends on each of its n inputs needs at least n - 1 gates
+L-meta-240	meta_complexity	helper	D-nenhuma	Over all two-input gates, the constant true function on any number of inputs has size exactly one
+L-meta-241	meta_complexity	helper	D-nenhuma	Over all two-input gates, the constant false function on any number of inputs has size zero
+L-meta-242	meta_complexity	helper	A2-monotono[monotone]	Over all two-input gates, size bounds are monotone: at most s gates implies at most s + 1 gates
+L-meta-243	meta_complexity	helper	A1-clique[vertex cover]	Over all two-input gates, the edge function of a forest with an edge and cover number t has size exactly |E| + t - 1
+L-meta-244	meta_complexity	helper	A1-clique[vertex cover]	Over all two-input gates, a forest edge function OR the variables of a set A of isolated vertices has size exactly |A| + |E| + t - 1
+L-meta-245	meta_complexity	helper	D-nenhuma	The circuit ((x0 AND x1) OR x2) AND (x1 OR x3) is a minimal circuit of the 4-vertex path, and its output gate is an AND
+L-meta-246	meta_complexity	helper	D-nenhuma	A 7-gate circuit of the spider S(1,2,2) edge function in which one gate wire is read by two gates
+L-meta-247	meta_complexity	helper	D-nenhuma	NOT x3 OR (x2 AND (x0 OR x1)) on 4 inputs has a fan-in-two circuit with at most s gates exactly when 4 <= s
+L-meta-248	meta_complexity	helper	D-nenhuma	A thread labelling with values 0 to 2k of a symmetric relation forces every simple cycle to have length at least 2k + 1
+L-meta-249	meta_complexity	helper	D-nenhuma	Under a thread labelling of a symmetric relation, walks between distinct hubs have length >= 2k + 1; inner vertices have no three neighbours
+L-meta-250	meta_complexity	helper	D-nenhuma	The reflection of a thread labelling, pos' with pos + pos' divisible by 2k + 1, is again a thread labelling
+L-meta-251	meta_complexity	helper	D-nenhuma	A lift at an OR gate outside the top OR-tree raises the number of OR gates in the top tree by at least one
+L-meta-252	meta_complexity	helper	A1-clique[vertex cover] A2-monotono[monotone]	Monotone leaf size |E| + tau for graphs without 4-cycles in which every triangle has two vertices of degree 2
+L-meta-253	meta_complexity	helper	D-nenhuma	Edge function of a graph with one input fixed to false: the edge function of the graph with that vertex's edges removed
+L-meta-254	meta_complexity	helper	D-nenhuma	Edge function of a graph with one input fixed to true: OR of the neighbours of v, OR the edge function of G - N[v]
+L-meta-255	meta_complexity	helper	A2-monotono[monotone]	If every leaf of a de Morgan formula for a monotone function reading input i is negated, the function does not depend on input i
+L-meta-257	meta_complexity	helper	A2-monotono[monotone]	A de Morgan formula for a monotone function that reads an essential input exactly once reads it as a positive literal
+L-meta-258	meta_complexity	helper	A2-monotono[monotone]	A minimum de Morgan formula for a monotone function that reads an essential input at most twice reads it only positively
+L-meta-259	meta_complexity	helper	D-nenhuma	If a function restricts to ab + bc + ca on three inputs, every de Morgan formula for it has at least 3 leaves reading a or b
+L-meta-261	meta_complexity	helper	D-nenhuma	A non-constant de Morgan formula in which a leaf and its sibling subtree read the same input has a smaller equivalent formula
+L-meta-263	meta_complexity	helper	D-nenhuma	Every de Morgan formula for the butterfly reading each triangle's private pair exactly 3 times reads the centre at least 3 times
+L-meta-264	meta_complexity	helper	D-nenhuma	De Morgan leaf size of the graph with edges 01 12 02 03 14 25 56: formulas with s leaves exist exactly when 10 <= s
+L-meta-265	meta_complexity	helper	A2-monotono[monotone]	No monotone circuit with at most 2 AND gates computes the edge function of the 6-cycle
+L-meta-267	meta_complexity	helper	A2-monotono[monotone]	No monotone circuit with at most 3 AND gates computes the edge function of two disjoint triangles
+L-meta-269	meta_complexity	helper	A2-monotono[monotone]	An explicit 11-gate monotone circuit with 3 AND gates computes the edge function of the complete graph on 5 vertices
+L-meta-270	meta_complexity	helper	D-nenhuma	AND/OR fan-in-two circuits with outputs for sets meeting pairwise in at most one index need the sum over i of min(k, |S_i| - 1) gates
+L-meta-271	meta_complexity	helper	D-nenhuma	Two outputs for index sets sharing at most one index, with k + 1 at least both sizes, need |S_1| + |S_2| - 2 AND/OR fan-in-two gates
+L-meta-272	meta_complexity	helper	D-nenhuma	The circuit (x0 x2 OR x1 x3) AND (x0 x1 OR x2 x3) has 7 gates, exactly 5 of them ANDs, and computes threshold 3 of 4
+L-meta-273	meta_complexity	helper	D-nenhuma	No AND/OR fan-in-two circuit of at most 5 gates has outputs for the triangle of triples {0,1,2}, {2,3,4}, {4,5,0} with k = 2
+L-meta-274	meta_complexity	helper	D-nenhuma	No circuit of AND, OR, NOT gates of fan-in at most two with at most 6 gates computes threshold 3 of 4
+L-meta-275	meta_complexity	helper	D-nenhuma	No AND/OR fan-in-two circuit of at most 7 gates has outputs for the lines 012, 034, 056, 135 of the 7-point plane with k = 2
+L-meta-276	meta_complexity	helper	D-nenhuma	The set of single-index inputs on which a wire is true: union of the two read wires' sets at an OR gate, intersection at an AND gate
+L-meta-277	meta_complexity	helper	A2-monotono[monotone]	An explicit 6-gate monotone circuit computes the edge function of the bull graph
+L-meta-278	meta_complexity	helper	D-nenhuma	One output for an index set S forces min(k, |S| - 1) AND/OR fan-in-two gates whose single-index set lies in S and has two or more indices
+L-meta-279	meta_complexity	helper	A1-clique[vertex cover]	Subdividing every edge of a graph 2k times, k at least 1, raises the vertex cover number by exactly k times the number of edges
+L-meta-280	meta_complexity	helper	D-nenhuma	Subdivision numbering: thread indices m + 2k(um + v) + i with i < 2k decode uniquely to the slot (u, v) and offset i
+L-meta-281	meta_complexity	helper	D-nenhuma	The 2k-fold subdivision of any graph, numbered on Fin, satisfies the two filed thread-labelling hypotheses with its position labels
+L-meta-282	meta_complexity	helper	A2-monotono[monotone]	No monotone circuit with at most 3 AND gates computes the edge function of two triangles joined by one edge
+L-meta-283	meta_complexity	helper	A2-monotono[monotone]	An explicit 9-gate monotone circuit with 2 AND gates computes the edge function of a 6-vertex graph of cover number 4
+L-meta-284	meta_complexity	helper	A2-monotono[monotone]	A 7-gate monotone circuit matches the net edge function on inputs of weight at most 2 and differs exactly when 3, 4, 5 are true with no edge
+L-meta-285	meta_complexity	helper	D-nenhuma	Every cycle of the 2k-fold subdivision of a graph, numbered on Fin, has length at least 6k + 3
+L-meta-286	meta_complexity	helper	D-nenhuma	The 2k-fold subdivision of a graph on Fin has exactly 2k + 1 times as many edges as the graph
+L-meta-287	meta_complexity	helper	A1-clique[vertex cover]	Forest instances: every least circuit has no NOT gate, exactly tau AND gates and exactly |A| + |E| - 1 OR gates
+L-meta-288	meta_complexity	helper	A1-clique[vertex cover]	Forward cover map: a vertex cover T of H gives a vertex cover of its 2k-fold subdivision of size |T| + k times the edge count
+L-meta-290	meta_complexity	helper	A1-clique[vertex cover]	Cover shift: if every vertex cover of H has at least c vertices, every cover of its 2k-fold subdivision has at least c + k times the edge count
+L-meta-291	meta_complexity	helper	A1-clique[vertex cover]	The forward cover map keeps inclusion-minimality: from a minimal cover of H every member of the image cover has a private neighbour
+L-meta-292	meta_complexity	helper	A2-monotono[monotone]	None of the three 8-vertex graphs T1, T2, T3 without 4-cycles and with cover number 5 has a monotone circuit with at most 4 AND gates for its edge function
+L-meta-294	meta_complexity	helper	D-nenhuma	Thread indices decode uniquely: m + 2k(u m + v) + i determines u, v and i when i < 2k
+L-meta-301	meta_complexity	helper	D-nenhuma	A cover of a path of 2k + 2 vertices has at least k inner vertices, and k + 1 if it misses both ends
+L-meta-307	meta_complexity	helper	D-nenhuma	Placing a graph on Fin N along a numbering injective on its edges keeps every lower bound on cover size
+L-meta-313	meta_complexity	helper	A1-clique[vertex cover]	Forest instances are additive under AND: g AND h has least size cc(g) + |A| + |E| + tau for every non-constant g on disjoint variables
+L-meta-315	meta_complexity	helper	D-nenhuma	The least number of leaves of a de Morgan formula for the edge function of the butterfly with a pendant edge at the hub is 10
+L-meta-316	meta_complexity	helper	D-nenhuma	The least number of leaves of a de Morgan formula for the edge function of the butterfly with a pendant edge at a non-hub vertex is 10
+L-meta-344	meta_complexity	helper	D-nenhuma	Line graph of the Petersen graph: some nonempty edge set S has no S-connected vertex set with independent S-boundary met by an odd number of S-edges
+L-meta-345	meta_complexity	helper	D-nenhuma	Bowtie: every nonempty edge set S has an S-connected vertex set with independent S-boundary met by an odd number of S-edges
+L-meta-347	meta_complexity	helper	D-nenhuma	Net: every nonempty edge set S has an S-connected vertex set with independent S-boundary met by an odd number of S-edges
+L-meta-349	meta_complexity	helper	A1-clique[independent set] A2-monotono[monotone]	Lock lemma: in a normal-form monotone circuit for q_G, every summand of a locked AND input is 0 at an independent set where the gate H is true
+L-meta-351	meta_complexity	helper	A1-clique[independent set] A2-monotono[monotone]	No-delivery theorem: if every input of every AND gate other than H is locked, each edge ab has a gate other than H with an end of ab bare in both inputs
+L-meta-352	meta_complexity	helper	A5-sat-eth[sat|cnf]	A map correct on CNF codes and sending non-codes to YES meets the hypothesis of the last-gate hardness row
+L-meta-353	meta_complexity	helper	A2-monotono[monotone]	Truncated tetrahedron: no wiring of the seven AND gates (A | B) and the six inside-edge singleton pairs gives a monotone circuit for q
+L-meta-355	meta_complexity	helper	A1-clique[independent set] A2-monotono[monotone]	Lock lemma on the 4-path: it holds for every normal-form monotone circuit with two AND gates computing q
+L-meta-357	meta_complexity	helper	D-nenhuma	The binary code of the length of a polynomial-time computable string is polynomial-time computable
+L-meta-361	meta_complexity	helper	D-nenhuma	A function whose encoded output is polynomial-time computable is polynomial-time computable for that encoding
+L-meta-365	meta_complexity	helper	A1-clique[independent set]	Zero in-degree weightings: the weights on the star of a vertex with independent neighbourhood sum to 0, and a pendant edge has weight 0
+L-meta-366	meta_complexity	helper	A1-clique[independent set|vertex cover]	The 5-cycle: any family of orientations, one per independent set J with no dart into J, has GF(2) affine dimension at least the cover number 3
+L-meta-367	meta_complexity	helper	A1-clique[independent set|vertex cover]	The 6-cycle: any family of orientations, one per independent set J with no dart into J, has GF(2) affine dimension at least the cover number 3
+L-meta-368	meta_complexity	helper	D-nenhuma	Two literal codes agree after their first two bits exactly when the literals have the same variable
+L-meta-369	meta_complexity	helper	A1-clique[independent set|vertex cover]	The 7-cycle: any family of orientations, one per independent set J with no dart into J, has GF(2) affine dimension at least the cover number 4
+L-meta-370	meta_complexity	helper	D-nenhuma	The earliest index of a unary range where a polynomial-time test fires is polynomial-time computable
+L-meta-376	meta_complexity	helper	A1-clique[vertex cover]	Given the lower bound and the cover upper bound, an edge-function circuit of size |E| + |T| - 1 is minimal iff the cover T is minimum
+L-meta-378	meta_complexity	helper	D-nenhuma	Printing one AND or OR gate whose two wire indices are given in unary is polynomial-time
+L-meta-383	meta_complexity	helper	D-nenhuma	Counting the indices below a unary bound that pass a polynomial-time test is computable in polynomial time
+L-meta-384	meta_complexity	helper	D-nenhuma	A function into any type is polynomial time for an output encoding exactly when its composite with the encoding is
+L-meta-388	meta_complexity	helper	A1-clique[vertex cover]	Given the lower and upper bounds, a cover one above the minimum yields a NO instance of the last-gate problem
+L-meta-395	meta_complexity	helper	A1-clique[vertex cover]	Cover circuit: with every owner list nonempty its size is (sum of the list lengths) + (number of owners) - 1
+L-meta-398	meta_complexity	helper	D-nenhuma	Cover circuit: with all listed wires among the inputs it is true exactly when some owner and a wire on its list are both true
+L-meta-402	meta_complexity	helper	A2-monotono[monotone]	Cover circuit: every gate is an AND or an OR reading exactly two wires (no NOT gate)
+L-meta-444	meta_complexity	helper	A5-sat-eth[sat]	TARGET (open): a polynomial-time map sends strings outside SAT to minimal circuits and strings in SAT to circuits one gate above minimum
+L-meta-454	meta_complexity	helper	D-nenhuma	In the 2k-subdivision of H on Fin (m + 2k m^2), every vertex of H keeps its number of neighbours
+L-meta-459	meta_complexity	helper	A1-clique[independent set]	On the bowtie, for every typing, an edge weighting with zero weighted in-degree in every admissible orientation is zero
+L-meta-460	meta_complexity	helper	D-nenhuma	In the 2k-subdivision of H on Fin (m + 2k m^2), distinct vertices of degree at least 3 are at walk distance at least 2k + 1
+L-meta-468	meta_complexity	helper	D-nenhuma	Forest edge function with extra OR variables, OR any non-constant g on fresh variables: least circuit size is |A| + |E| + cover number + cc(g)
+L-meta-470	meta_complexity	helper	A1-clique[vertex cover]	If every vertex cover of H has at least c vertices, every vertex cover of its 2k-subdivision has at least c + k |E(H)|
+L-meta-471	meta_complexity	helper	A1-clique[vertex cover]	If each member of a cover T of H has a neighbour outside T, the same holds for its alternating lift to the 2k-subdivision
+L-meta-473	meta_complexity	helper	A1-clique[vertex cover]	Numbering a graph onto Fin N injectively on its edge vertices sends a cover made of edge vertices to a cover of the same size
+L-meta-474	meta_complexity	helper	A5-sat-eth[cnf]	Every vertex of the cover cvcCover phi has a neighbour in the graph cvcGraph phi
+L-meta-475	meta_complexity	helper	A5-sat-eth[cnf]	The graph cvcGraph phi has an edge for every CNF formula phi
+L-meta-478	meta_complexity	helper	D-nenhuma	Placing cvcGraph phi on numbers puts every vertex lying on an edge below 3(|encodeCNF phi| + 1)
+L-meta-479	meta_complexity	helper	D-nenhuma	The placement of cvcGraph phi on numbers is injective on the vertices lying on edges
+L-meta-481	meta_complexity	helper	A5-sat-eth[sat]	Given a polynomial-time reduction of the complement of SAT to the last-gate promise problem, that problem is in P exactly when P = NP
+L-meta-485	meta_complexity	helper	D-nenhuma	The placement on numbers maps the cover cvcCover phi onto an explicit set of numbers
+L-meta-489	meta_complexity	helper	A5-sat-eth[cnf]	The index of the earliest occurrence of a variable in the clause item list of phi is below |encodeCNF phi| and injective
+L-meta-491	meta_complexity	helper	D-nenhuma	Index arithmetic: for u < v < 3(E + 1) and p < 2k, 3(E + 1) + 2k(3(E + 1)u + v) + p < 3(E + 1) + 18k(E + 1)^2
+L-meta-492	meta_complexity	helper	D-nenhuma	In the 2k-fold subdivision of a graph on Fin, two distinct vertices with at least three neighbours are joined by no walk shorter than 2k + 1
+L-meta-494	meta_complexity	helper	A5-sat-eth[cnf]	The binary code of a CNF formula has at least 4 bits per literal and 2 per clause, hence at least twice its item count
+L-meta-495	meta_complexity	helper	A5-sat-eth[cnf]	The first item of a CNF item list whose literal has variable z is a literal of z, and no earlier item is
+L-meta-496	meta_complexity	helper	A1-clique[clique] A5-sat-eth[cnf]	Placed cover graph of a CNF formula: every edge is covered by the explicit cover and is a variable, clique or literal edge
+L-meta-497	meta_complexity	helper	A1-clique[clique] A5-sat-eth[cnf]	Placed cover graph of a CNF formula: the member list written clause by clause has no repeats and is the forward cover
+L-meta-498	meta_complexity	helper	A5-sat-eth[cnf]	A polynomial-time map on CNF codes extends to all strings, sending strings that code no formula to the empty circuit on no inputs
+L-meta-499	meta_complexity	helper	A1-clique[clique] A5-sat-eth[cnf]	The owner lists in rounds of the slot-subdivided placed graph of a renamed CNF are polynomial time to write from E, k and the code
+L-meta-500	meta_complexity	helper	A5-sat-eth[cnf]	Renaming each variable of a CNF to the item index of its earliest occurrence in the code is polynomial time
+L-meta-501	meta_complexity	helper	A5-sat-eth[cnf]	After renaming to earliest-occurrence item indices, a CNF keeps its clause widths and every variable is below its item count
+L-meta-502	meta_complexity	helper	D-nenhuma	Concatenating a polynomial-time block over a list of tuples of unary numbers, with a fixed context tuple, is polynomial time
+L-meta-503	meta_complexity	helper	D-nenhuma	Writing the circuit code of a gate list whose wire references are absolute or backward distances is polynomial time
+L-meta-504	meta_complexity	helper	D-nenhuma	Two polynomial-time functions of the same input, their outputs written one after the other, give a polynomial-time pair
+L-meta-506	meta_complexity	helper	A5-sat-eth[cnf]	The length of the binary code of a CNF, written in unary, is polynomial time from the code
+L-meta-507	meta_complexity	helper	D-nenhuma	Any fixed list of polynomials with natural coefficients is computable in polynomial time on tuples of unary numbers
+L-meta-508	meta_complexity	helper	D-nenhuma	The block cover circuit of a list of owner lists, with its number of inputs, is polynomial time to write as a circuit code
+L-meta-514	meta_complexity	helper	A1-clique[vertex cover]	Edge function of the 6-cycle with a leaf at each of two adjacent cycle vertices: every circuit has at least 11 gates
+L-meta-515	meta_complexity	helper	A1-clique[vertex cover]	Edge function of the 6-cycle with a leaf at each of two opposite cycle vertices: every circuit has at least 11 gates
+L-meta-516	meta_complexity	helper	A1-clique[vertex cover]	Edge function of two vertices joined by three paths of length 3: every circuit has at least 12 gates
+L-meta-517	meta_complexity	helper	A1-clique[vertex cover]	Edge function of the theta graph with paths of lengths 2, 3, 3: every circuit has at least 11 gates
+L-meta-520	meta_complexity	helper	A1-clique[vertex cover]	Edge function on graphs in which every cycle contains six consecutive vertices of degree 2: at least edges plus cover number minus one gates
+L-meta-521	meta_complexity	helper	D-nenhuma	Edge function with extra OR-variables, graphs whose every cycle carries a run of six degree-2 vertices: AND/OR/NOT circuits need |A| + |E| + vc - 1 gates
+L-meta-522	meta_complexity	helper	A1-clique[vertex cover]	Edge function, cycles and hub distances at least 7, with extra OR variables, OR any non-constant g on fresh inputs: least size |A| + |E| + cover + cc(g)
+L-meta-524	meta_complexity	helper	A1-clique[vertex cover]	Edge function of the 7-cycle with one leaf: every circuit has at least 11 gates
+L-meta-525	meta_complexity	helper	A1-clique[vertex cover]	Edge function of the 8-cycle with one leaf: every circuit has at least 12 gates
+L-meta-526	meta_complexity	helper	A1-clique[vertex cover]	Edge function of the 6-cycle with one leaf: every circuit has at least 9 gates
+L-meta-527	meta_complexity	helper	A1-clique[vertex cover]	Edge function of the 5-cycle with one leaf: every circuit has at least 8 gates
+L-meta-528	meta_complexity	helper	A1-clique[vertex cover]	Edge function of the 6-cycle with leaves at two cycle vertices at distance 2: every circuit has at least 10 gates
+L-meta-529	meta_complexity	helper	A2-monotono[monotone]	Boolean sums with pairwise intersections of size at most one need sum (|S_w| - 1) monotone gates (known; multi-output, AND and OR allowed)
+L-meta-530	meta_complexity	helper	A2-monotono[monotone] A4-posto-comunicacao[rectangle]	A monotone formula with L leaves splits every set of its true inputs times every set of its false inputs into at most L labelled rectangles
+L-meta-531	meta_complexity	helper	A1-clique[vertex cover] A2-monotono[monotone]	Graphs with no triangle and no 4-cycle: a monotone formula for the edge function has at least (edges) + (cover size) leaves for some vertex cover
+L-meta-532	meta_complexity	helper	D-nenhuma	Edge function with extra OR-variables on peelable graphs: every AND/OR/NOT circuit has at least |A| + |E| + vc - 1 gates
+L-meta-533	meta_complexity	helper	A1-clique[vertex cover]	In a bipartite graph some matching and some vertex cover have the same size
+L-meta-534	meta_complexity	helper	D-nenhuma	A least fan-in-two circuit of a non-constant function is reduced: no constant gate, no gate equal to an earlier wire, output last, every gate read
+L-meta-535	meta_complexity	helper	A1-clique[vertex cover]	Every nested cover circuit of a graph K and an input set A has exactly |A| + |E| + t - 1 gates, t the vertex cover number of K
+L-meta-536	meta_complexity	helper	D-nenhuma	On forests the least circuits of the edge function with extra OR-inputs are exactly the nested cover circuits
+L-meta-537	meta_complexity	helper	D-nenhuma	Long threads, free step at an extra input: if least circuits equal nested cover circuits for (K, A - a), they do for (K, A)
+L-meta-538	meta_complexity	helper	D-nenhuma	Long threads, free step at a two-vertex component l p: least equals nested for (K minus l and p, {p}) gives least equals nested for (K, no input)
+L-meta-539	meta_complexity	helper	A1-clique[vertex cover]	Long threads, free step at a leaf in no minimum cover: least equals nested for K minus the leaf gives least equals nested for K
+L-meta-540	meta_complexity	helper	D-nenhuma	Long threads, free step at a leaf l whose neighbour p has degree 2: least equals nested for K - l and for K - l - p with p an input gives it for K
+L-meta-542	meta_complexity	helper	D-nenhuma	Adding a pendant AND term on a fresh input to any Boolean function costs at most two more gates
+L-meta-543	meta_complexity	helper	D-nenhuma	A pendant AND term on a fresh input costs at least one gate when the function is non-constant and the pendant input alone does not force it true
+L-meta-544	meta_complexity	helper	D-nenhuma	Widening a pendant AND term into an AND with an OR of d + 1 fresh inputs costs at most d more gates
+L-meta-545	meta_complexity	helper	D-nenhuma	A star of d + 1 fresh leaves at an input costs at least d more gates than a single pendant AND term when the input alone does not force the function
+L-meta-546	meta_complexity	helper	D-nenhuma	Hanging an edge from a fresh input to v together with a fresh pendant input costs at most three more gates
+L-meta-547	meta_complexity	helper	D-nenhuma	Hanging an edge from a fresh input to v with a fresh pendant input costs at least three more gates when g is true somewhere and false on both sides of v
+L-meta-548	meta_complexity	helper	A1-clique[vertex cover]	An OR of a graph's edge terms, extra inputs and a function g sharing one vertex v costs at most the edges plus inputs plus g's cost plus any vertex cover
+L-meta-549	meta_complexity	helper	A1-clique[vertex cover]	An OR of a forest's edge terms, extra inputs and a function g sharing one vertex v costs at least the edges plus inputs plus the best cover-plus-g term
+L-meta-550	meta_complexity	helper	A1-clique[vertex cover]	Edge function of the 5-cycle with a leaf at each of three of its vertices: every circuit has at least 11 gates
+L-meta-551	meta_complexity	helper	A1-clique[vertex cover]	Forests: a reduced circuit at most one gate above the least size of the edge function with extra OR-inputs has no NOT gate
+L-meta-553	meta_complexity	helper	A1-clique[vertex cover]	On graphs with cycles of length >= 7 and branch vertices 7 apart, NOT z OR F(K, A) has least size |A| + |E| + tau + 1 for a fresh input z
+L-meta-554	meta_complexity	helper	A1-clique[vertex cover] A5-sat-eth[sat|cnf]	The last-gate reduction from thirteen stated facts on placement, subdivision and a renaming map: a polynomial-time map to minimal or one-above-minimal circuits
+L-meta-558	meta_complexity	helper	D-nenhuma	Exact additivity: on graphs with cycles and hub distances at least 7, least size of (edge function OR g) = least size of each part, plus one gate
+L-meta-559	meta_complexity	helper	D-nenhuma	Given the value of (edge function OR g) on graphs with cycles and hub distances at least 7, exact additivity: least size of the OR = sum of least sizes + 1
+L-meta-561	meta_complexity	helper	D-nenhuma	A circuit computing the edge function of a graph reads no vertex in its output, and each of its output gates is false at every single vertex
+L-meta-562	meta_complexity	helper	D-nenhuma	Every well-formed AND-count circuit has a well-formed one of no larger size, same value everywhere, no empty side, every gate true at the full vertex set
+L-meta-563	meta_complexity	helper	D-nenhuma	Every AND-count circuit has one of no larger size with the same value everywhere, every gate false at each single vertex, disjoint bare sets on each gate
+L-meta-564	meta_complexity	helper	D-nenhuma	Every well-formed AND-count circuit has a well-formed one of no larger size, same value everywhere, in which every gate is an output or read by a gate
+L-meta-565	meta_complexity	helper	D-nenhuma	If a well-formed circuit computes an edge function and Y is a set of its gates false at every edge point, a circuit with |Y| fewer gates computes it
+L-meta-566	meta_complexity	helper	D-nenhuma	A well-formed circuit for the edge function of G has at least as many gates as those killed by a vertex set S plus a circuit for G with the edges at S removed
+L-meta-567	meta_complexity	helper	D-nenhuma	Majority with two fresh inputs costs exactly four gates more than the function: MAJ(X, z1, z2) has size s iff X has size at most s - 4
+L-meta-568	meta_complexity	helper	D-nenhuma	Free input chain: in a least circuit of x OR H, H non-constant and free of the last input x, the gates above x are one OR chain to the output
+L-meta-569	meta_complexity	helper	D-nenhuma	An explicit 11-gate circuit for the 5-cycle with three leaves has an AND gate that is true at an input where the function is false
+L-meta-570	meta_complexity	helper	D-nenhuma	Paying input with a base point: a function with the deep-set conditions and a false point off the deep set loses 3 gates at false or 4 at true
+L-meta-571	meta_complexity	helper	D-nenhuma	g OR the edges of a path through 2h fresh inner inputs joining inputs u and v costs at most 3h more than g OR a pendant edge at u or at v
+L-meta-572	meta_complexity	helper	D-nenhuma	g OR the edges of a path through 2h+1 fresh inner inputs joining u and v costs at most 3h+3 more than g, and 3h more than g OR both pendant edges
+L-meta-573	meta_complexity	helper	D-nenhuma	For g false at the all-false input: g OR a path through 2h fresh inner inputs joining u and v costs at least 3h more than g OR a pendant edge at an end
+L-meta-574	meta_complexity	helper	D-nenhuma	For g false at the all-false input: g OR a path through 2h+1 fresh inputs joining u, v costs 3h+3 more than g or 3h more than g OR both pendant edges
+L-meta-575	meta_complexity	helper	D-nenhuma	For g false somewhere at each value of each end: g OR a path through 2h fresh inner inputs costs at least 3h more than g OR a pendant edge at an end
+L-meta-576	meta_complexity	helper	D-nenhuma	For g false somewhere at each value of each end: g OR a path through 2h+1 fresh inputs costs 3h+3 more than g or 3h more than g OR both pendants
+L-meta-577	meta_complexity	helper	D-nenhuma	Conditional: if the 5-cycle with three leaves needs 11 gates, an explicit 11-gate circuit is minimal and has an AND gate true where the function is false
+L-meta-578	meta_complexity	helper	A2-monotono[monotone]	Run of four: the edge function with free OR inputs and D the four run vertices meet five conditions: non-constant, no pair funnel, window, monotone, base point
+L-meta-579	meta_complexity	helper	A1-clique[vertex cover]	Run-of-four bound: on the class with good leaves or runs of four, every circuit of the edge function with free OR inputs has |A| + |E| + tau - 1 gates
+L-meta-580	meta_complexity	helper	A1-clique[vertex cover]	Peeling a subgraph of a path with a passenger: circuit size of (edges OR free inputs OR g) pays for edges, an end-state vertex cover and a terminal function
+L-meta-584	meta_complexity	helper	D-nenhuma	An explicit circuit of AND and OR gates for the edge function of the Petersen graph has 20 gates, of which 13 are OR gates
+L-meta-587	meta_complexity	helper	D-nenhuma	An explicit circuit of AND and OR gates for the edge function of the Petersen graph has 20 gates, of which 14 are OR gates and 6 are AND gates
+L-meta-588	meta_complexity	helper	D-nenhuma	NOT state at an input read only through a NOT, then an AND, then an OR: fixing it to 1 saves four gates, five when the AND has a private gate operand
+L-meta-589	meta_complexity	helper	D-nenhuma	Cofactor step through a joint circuit: a function has size at most four more than any circuit computing both of its cofactors at one input
+L-meta-590	meta_complexity	helper	D-nenhuma	Joint size of a function and its OR with a fresh input is exactly one more than the size of the function
+L-meta-591	meta_complexity	helper	D-nenhuma	Identifying two inputs never increases circuit size
+L-meta-592	meta_complexity	helper	D-nenhuma	Setting one input to the negation of another costs at most one gate
+L-meta-593	meta_complexity	helper	D-nenhuma	Identifying the two ends of an edge in a graph edge function costs exactly one gate more than deleting both ends
+L-meta-596	meta_complexity	helper	D-nenhuma	Far-side theorem, circuit form: a least circuit with two OR readers at an input and an OR then AND above a second input leaves a restriction five gates smaller
+L-meta-597	meta_complexity	helper	D-nenhuma	Two triangles sharing a vertex: every circuit of AND and OR gates for the edge function has at least 5 OR gates
+L-meta-598	meta_complexity	helper	D-nenhuma	Every circuit of AND and OR gates for the edge function of a graph has at least n' - c - 1 OR gates
+L-meta-599	meta_complexity	helper	D-nenhuma	If every component is a tree or has one cycle, not of length 4, every circuit of AND and OR gates for the edge function has |E| - 1 OR gates
+L-meta-600	meta_complexity	helper	D-nenhuma	If the output of a circuit of AND and OR gates depends on x_v and is not below x_v, some OR gate reads a wire that is 0 once x_v = 0
+L-meta-601	meta_complexity	helper	D-nenhuma	A circuit of AND and OR gates false at the zero input and true at d inputs of weight one has at least d - 1 OR gates
+L-meta-603	meta_complexity	helper	D-nenhuma	On the 5-cycle with leaves at 3, 4 and 0, every circuit of AND and OR gates with at most 11 gates for the edge function has exactly 4 AND gates
+L-meta-605	meta_complexity	helper	D-nenhuma	Paying input for two outputs: under the five deep-set conditions for both functions, some input of the set saves three joint gates at false or four at true
+L-meta-607	meta_complexity	helper	D-nenhuma	Two edge-disjoint paths on four vertices have joint circuit size exactly eight, the sum of their single sizes
+L-meta-609	meta_complexity	helper	D-nenhuma	Thread of four inner vertices with passenger u AND v AND a: exact circuit size nine
+L-meta-610	meta_complexity	helper	D-nenhuma	A circuit of AND and OR gates with no AND over two line-dependent inputs, right on edges and on two kinds of tests, computes the edge function
+L-meta-611	meta_complexity	helper	D-nenhuma	Thread of four inner vertices with passenger (u OR v) AND a: exact circuit size ten
+L-meta-613	meta_complexity	helper	D-nenhuma	Flat circuits of AND and OR gates on graphs without a 4-cycle: at least |E| + k - 1 gates, k the number of centres of the AND gates
+L-meta-614	meta_complexity	helper	D-nenhuma	Circuits of AND and OR gates for the edge function have at least n - 1 + the cover number of the degree-2 part, under two neighbourhood conditions
+L-meta-615	meta_complexity	helper	A1-clique[vertex cover]	Theta graphs without a 4-cycle: the edge function has a circuit of AND and OR gates with s gates exactly when |E| + tau - 1 <= s
+L-meta-616	meta_complexity	helper	A1-clique[vertex cover]	Cubic graphs without a 4-cycle: every circuit of AND and OR gates for the edge function has at least n + tau gates
+L-meta-622	meta_complexity	helper	A5-sat-eth[cnf]	Renaming each variable of a CNF to the item index of its earliest occurrence in the code is polynomial time
+L-meta-627	meta_complexity	helper	D-nenhuma	A function has size at most eight more than any joint circuit for its two restrictions identifying an input with another or with its negation
+L-meta-629	meta_complexity	helper	D-nenhuma	Test lemma for line-degree: an AND/OR circuit of line-degree at most D right on edges and on inputs with at most D lines is right everywhere
+L-meta-630	meta_complexity	helper	A5-sat-eth[cnf]	The renaming of a CNF by earliest occurrence is polynomial time on CNF codes (built on the project's machine library)
+L-meta-634	meta_complexity	helper	B-teoria-dos-numeros[modulo]	Heawood graph: some well-formed AND-count circuit with 7 gates computes its edge function, and none with at most 6 gates does
+L-meta-635	meta_complexity	helper	A1-clique[independent set]	Petersen graph: the least size of a well-formed AND-count circuit false at every maximal independent set and true at each one-vertex extension is 6
+L-meta-640	meta_complexity	helper	D-nenhuma	The seven lines of the plane of order two, as ORs of their three points: joint circuit size exactly fourteen, the sum of the single sizes
+L-meta-645	meta_complexity	helper	A2-monotono[monotone] B-teoria-dos-numeros[factor]	Honest factor: if a point-only monotone function AND a list of monotone functions is true only on incident pairs, some member is honest at a point
+L-meta-649	meta_complexity	helper	D-nenhuma	Line-degree at most 2: circuits of AND and OR gates for point-line incidence with no two points on two common lines need (incidences - 2N) / 48 gates
+L-meta-653	meta_complexity	helper	D-nenhuma	For every g: g OR a path through 2h fresh inner inputs joining inputs u and v costs at most 3h more than g OR a pendant edge at u or at v
+L-meta-654	meta_complexity	helper	D-nenhuma	For every g: g OR a path through 2h+1 fresh inner inputs joining u and v costs at most 3h+3 more than g, and at most 3h more than g OR both pendant edges
+L-meta-657	meta_complexity	helper	A1-clique[vertex cover]	Edge function of the theta graph with three paths of 4 edges: every circuit has at least 16 gates
+L-meta-658	meta_complexity	helper	A1-clique[vertex cover]	Run-of-four bound given the free-input chain law: on the class with good leaves or runs of four, circuits of the edge function have |A| + |E| + tau - 1 gates
+L-meta-659	meta_complexity	helper	A1-clique[vertex cover]	A forest with free inputs taken jointly with any system of non-constant outputs meeting it in at most one input costs exactly its own value more
+L-meta-663	meta_complexity	helper	D-nenhuma	Bipartite edge functions: in every circuit of AND and OR gates of fan-in at most two, each line has at least its number of points minus one low-merge OR gates
+L-meta-664	meta_complexity	helper	B-teoria-dos-numeros[finite field]	Anisotropic quadratic form in characteristic 2: on every affine line of F x F the values landing in an additive subgroup A number 0 or |A|
+L-meta-665	meta_complexity	helper	A5-sat-eth[sat]	Given a polynomial-time reduction of the complement of SAT to the last-gate promise problem, that problem is in P exactly when P = NP (second proof)
+L-meta-666	meta_complexity	helper	D-nenhuma	Plane of order 2, light inputs: AND and OR gates of fan-in at most two right on inputs with at most one true coordinate for all seven line-ORs need 14 gates
+L-meta-667	meta_complexity	helper	D-nenhuma	Plane of order 3, light inputs: AND and OR gates of fan-in at most two right on inputs with at most two true coordinates for all 13 line-ORs need 39 gates
+L-meta-668	meta_complexity	helper	D-nenhuma	An explicit circuit for the 6-cycle with three leaves has 6 AND gates and 2 OR gates true at two single-vertex inputs: 8, below its 9 edges
+L-meta-669	meta_complexity	helper	D-nenhuma	Constant propagation: after fixing inputs, each non-constant wire of an AND/OR gate list is computed by a no longer list of gates reading exactly two wires
+L-meta-671	meta_complexity	helper	D-nenhuma	The multiplexer with two address bits and four data bits: least circuit size exactly 11 over AND, OR (fan-in two) and NOT gates
+L-meta-673	meta_complexity	helper	D-nenhuma	Circuits: a list of AND, OR and NOT gates of fan-in at most two with at most one NOT gate has no NOT gate or splits around its NOT gate
+L-meta-675	meta_complexity	helper	A2-monotono[monotone]	Circuits: if the gates before a NOT gate are AND and OR gates of fan-in at most two, the value the NOT gate reads is monotone in the input
+L-meta-677	meta_complexity	helper	D-nenhuma	Circuits: on inputs where a NOT gate reads false, replacing it in place by an AND gate with no inputs changes no wire read at any output
+L-meta-678	meta_complexity	helper	D-nenhuma	Circuits: on inputs where a NOT gate reads true, replacing it in place by an OR gate with no inputs changes no wire read at any output
+L-meta-679	meta_complexity	helper	D-nenhuma	Circuits: on inputs where a NOT gate reads true, it can be deleted, the later gates' inputs and the output renumbered by one map of wire indices
+L-meta-680	meta_complexity	helper	B-teoria-dos-numeros[modulo]	Two distinct translates of a perfect difference set modulo n share exactly one element, and each residue lies in |D| translates
+L-meta-681	meta_complexity	helper	D-nenhuma	Circuits: one renumbering of the read wire indices gives, on every input, the old values on the input cut down to a set a, with the same gates
+L-meta-682	meta_complexity	helper	D-nenhuma	Circuits: an AND gate with no inputs put in front and one renumbering give the old values on the input set to true on a set b
+L-meta-683	meta_complexity	helper	B-teoria-dos-numeros[finite field]	In every finite field of characteristic 2 some quadratic X^2 + bX + 1 has no root
+L-meta-684	meta_complexity	helper	D-nenhuma	The preimage of a coset under an additive map of finite abelian groups is empty or has |ker L| times |A meet range L| elements
+L-meta-685	meta_complexity	helper	B-teoria-dos-numeros[prime|finite field]	For an additive subgroup A of a finite field of characteristic p, the number of x with x^p - m x + k in A is 0, |A| or p|A|
+L-meta-686	meta_complexity	helper	D-nenhuma	Any b points of a regular pairwise-covering set system lie in at most b(r - 1) + 1 of the sets
+L-meta-687	meta_complexity	helper	D-nenhuma	The last-gate promise problem is in P exactly when P = NP
+L-meta-693	meta_complexity	helper	D-nenhuma	A labelling of a parent-closed gate set Q, true at the root, whose true outside wires reach outside S, forces k gates in Q under the k-promise
+L-meta-695	meta_complexity	helper	D-nenhuma	From a gate whose single-index set lies in S with two or more indices: a closed set Q of such gates and a gate-respecting labelling exist
+L-meta-696	meta_complexity	helper	D-nenhuma	Bipartite edge functions: in AND/OR circuits of fan-in two, low-merge pairs (gate, line) plus the number of lines are at least the edges
+L-meta-697	meta_complexity	helper	D-nenhuma	A wire whose value ignores the line inputs is a low merge at one line at most, when no two points share two lines
+L-meta-698	meta_complexity	helper	D-nenhuma	XOR funnel: two inputs with single readers whose single common reader is XOR or XNOR never give OR or AND under any setting
+L-meta-700	meta_complexity	helper	A1-clique[vertex cover]	Weighted count on the bowtie (two triangles sharing a vertex): AND gates plus wide OR gates plus twice the narrow OR gates number at least 10
+L-meta-701	meta_complexity	helper	A1-clique[vertex cover]	Weighted count on a triangle with a pendant path of two edges: AND gates plus wide OR gates plus twice the narrow OR gates number at least 9
+L-meta-702	meta_complexity	helper	A1-clique[vertex cover]	Every circuit of AND and OR gates for the edge function of the bowtie (two triangles sharing a vertex) has at least 8 gates
+L-meta-703	meta_complexity	helper	A1-clique[vertex cover]	Every circuit of AND and OR gates for the edge function of the net (a triangle with a pendant edge at each corner) has at least 8 gates
+L-meta-704	meta_complexity	helper	A1-clique[independent set|vertex cover]	The star circuit of a vertex cover is a well-formed AND-count circuit with one gate per cover vertex, false at maximal independent sets, true one vertex beyond
+L-meta-705	meta_complexity	helper	A1-clique[independent set]	A partial-function AND-count circuit for a graph gives one with a gate fewer for the graph with the closed neighbourhood of a non-isolated vertex made isolated
+L-meta-706	meta_complexity	helper	D-nenhuma	An AND gate that equals on a set of inputs an OR of variables and earlier gates can be removed without changing the circuit's values on that set
+L-meta-707	meta_complexity	helper	D-nenhuma	All AND gates that equal on a set of inputs an OR of variables and earlier gates can be removed together, keeping the circuit's values on that set
+L-meta-708	meta_complexity	helper	D-nenhuma	The sets of a family missing a given set y can be re-indexed by Fin m' injectively, m' their number, keeping set size and pairwise intersections
+L-meta-709	meta_complexity	helper	D-nenhuma	A gate list with at most s NOT gates either has none or splits at its first NOT gate, and replacing it by an AND or OR gate leaves at most s-1 NOT gates
+L-meta-711	meta_complexity	helper	D-nenhuma	Assuming two stated facts, AND/OR/NOT lists with at most one NOT gate computing the 73 line-ORs of the plane of order 8 have at least 292 gates
+L-meta-712	meta_complexity	helper	D-nenhuma	Assuming two stated facts, AND/OR/NOT lists with at most two NOT gates computing the 73 line-ORs of the plane of order 8 have at least 112 gates
+L-meta-713	meta_complexity	helper	D-nenhuma	Sets met by a set of points: if each point lies in at most r sets, any set B of points meets at most |B| r of the sets
+L-meta-716	meta_complexity	helper	D-nenhuma	XOR with a fresh input costs at most four gates more than a circuit for the function or for its negation
+L-meta-717	meta_complexity	helper	D-nenhuma	In a least circuit for a fresh input XOR a non-constant function, the fresh input is not read by exactly one gate that is an AND or an OR
+L-meta-718	meta_complexity	helper	A1-clique[vertex cover]	Every circuit of AND and OR gates for the edge function of the triangular prism has at least 9 gates
+L-meta-719	meta_complexity	helper	A1-clique[vertex cover]	Every circuit of AND and OR gates for the edge function of the wheel with five spokes has at least 9 gates
+L-meta-720	meta_complexity	helper	A1-clique[vertex cover]	Subdivided K4: a circuit of AND and OR gates in which every AND gate has an operand free of one side of the bipartition has at least 15 gates
+L-meta-721	meta_complexity	helper	A1-clique[vertex cover]	An explicit circuit for the net has 3 AND gates, 4 wide OR gates and 1 narrow OR gate: weighted count 9, below edges + 2 cover - 2 = 10
+L-meta-722	meta_complexity	helper	A1-clique[vertex cover]	Edge function of the theta graph with paths of 1, 2 and 5 edges: every circuit of AND, OR and NOT gates has at least 11 gates
+L-meta-723	meta_complexity	helper	A1-clique[vertex cover]	Every circuit of AND and OR gates for the edge function of the complete graph on 4 vertices with every edge subdivided once has at least 15 gates
+L-meta-724	meta_complexity	helper	D-nenhuma	Two 5-cycles sharing an edge: every circuit of AND and OR gates for the edge function has at least 8 OR gates
+L-meta-725	meta_complexity	helper	A1-clique[vertex cover]	Deleting a vertex lowers the vertex cover number by at most one, and by exactly one iff the vertex lies in some minimum vertex cover
+L-meta-726	meta_complexity	helper	D-nenhuma	Fixing one input of a circuit of AND and OR gates saves every gate that lists it, unless the restricted function is constant true
+L-meta-727	meta_complexity	helper	A1-clique[vertex cover]	A vertex whose degree exceeds the vertex cover number lies in every minimum vertex cover
+L-meta-728	meta_complexity	helper	A1-clique[independent set]	An oriented graph has an absorbing kernel after deleting some independent set iff some maximal independent set leaves its non-absorbed vertices independent
+L-meta-729	meta_complexity	helper	A1-clique[independent set]	A finite digraph without loops, without opposite arc pairs and with no closed directed walk of odd length has an independent set absorbing every other vertex
+L-meta-730	meta_complexity	helper	D-nenhuma	Every orientation of a finite graph has an absorbing kernel if and only if the graph is 2-colourable
+L-meta-731	meta_complexity	helper	A1-clique[independent set|independence number]	Every orientation of a 3-colourable graph has a maximal independent set I such that at least n minus the independence number vertices are counted by I
+L-meta-732	meta_complexity	helper	A1-clique[independent set]	An explicit orientation of an 8-vertex graph such that deleting any independent set leaves no absorbing kernel
+L-meta-733	meta_complexity	helper	A1-clique[independent set]	In a bipartite graph with sides X and Y, the maximal independent sets are exactly B plus the X-vertices outside N(B), for B a saturated subset of Y
+L-meta-734	meta_complexity	helper	A1-clique[independent set]	In a bipartite graph without 4-cycles and minimum degree 3, a set of at most 5 vertices meeting every maximal independent set contains a closed neighbourhood
+L-meta-735	meta_complexity	helper	D-nenhuma	Setting the inputs in Z to false: the same gate list with wire indices renumbered computes every old wire on the remaining inputs, in order
+L-meta-736	meta_complexity	helper	D-nenhuma	Setting the inputs in O to true: one AND gate of no inputs in front plus the renumbered gate list computes every old wire on the remaining inputs, G + 1 gates
+L-meta-738	meta_complexity	helper	D-nenhuma	Transposition at line-degree 1: an AND/OR circuit with t gates, N' lines reaching the output, gives its line coefficients with t + 1 - N' gates
+L-meta-739	meta_complexity	helper	D-nenhuma	Conditional: line-degree 1 and equal to the line sum on one-line inputs with at most k points needs N min(k, q - 1) + N - 1 gates
+L-meta-740	meta_complexity	helper	A1-clique[vertex cover]	Every circuit of AND and OR gates for the edge function of the 3-cube has at least 11 gates
+L-meta-742	meta_complexity	helper	D-nenhuma	Every circuit of AND and OR gates for the edge function of the triangular prism has at least 10 gates
+L-meta-744	meta_complexity	helper	D-nenhuma	Every circuit of AND and OR gates for the edge function of the wheel with five spokes has at least 10 gates
+L-meta-745	meta_complexity	helper	D-nenhuma	Conditional: circuits with at most s NOT gates for the ORs of a family of d-point sets need at least a recursively defined number of gates
+L-meta-746	meta_complexity	helper	A1-clique[vertex cover]	Exact circuit size: the edge function of the star with three leaves has circuits with s gates exactly when s >= 3
+L-meta-747	meta_complexity	helper	A1-clique[vertex cover]	Exact circuit size: the edge function of the star with four leaves has circuits with s gates exactly when s >= 4
+L-meta-748	meta_complexity	helper	A1-clique[vertex cover]	Exact circuit size: the edge function of the star with five leaves has circuits with s gates exactly when s >= 5
+L-meta-749	meta_complexity	helper	D-nenhuma	Circuits: on a set of inputs with a least element y, all NOT gates replaced at once by constants chosen at y change no wire on the set
+L-meta-750	meta_complexity	helper	A2-monotono[monotone]	Monotone functions on the cube, K >= 1: an input y and index set D, h_j true at y for j in D, false near y otherwise, with |y| <= K|D|
+L-meta-751	meta_complexity	helper	A2-monotono[monotone]	Circuits: a wire all of whose gates below it (reached backwards through reads of earlier wires) are AND or OR gates is monotone in the input
+L-meta-752	meta_complexity	helper	A1-clique[vertex cover]	Exact circuit size: the edge function of two disjoint edges has circuits with s gates exactly when s >= 3
+L-meta-753	meta_complexity	helper	A1-clique[vertex cover]	Exact circuit size: the edge function of a path on three vertices and a disjoint edge has circuits with s gates exactly when s >= 4
+L-meta-754	meta_complexity	helper	A1-clique[vertex cover]	Exact circuit size: the edge function of the spider with legs 1, 1, 2 (the fork) has circuits with s gates exactly when s >= 5
+L-meta-755	meta_complexity	helper	A1-clique[vertex cover]	Exact circuit size: the edge function of the star with three leaves and a disjoint edge has circuits with s gates exactly when s >= 5
+L-meta-756	meta_complexity	helper	A1-clique[vertex cover]	Exact circuit size: the edge function of the spider with legs 1, 1, 1, 2 has circuits with s gates exactly when s >= 6
+L-meta-757	meta_complexity	helper	A1-clique[vertex cover]	Exact circuit size: the edge function of two disjoint paths on three vertices has circuits with s gates exactly when s >= 5
+L-meta-758	meta_complexity	helper	A1-clique[vertex cover]	Exact circuit size: the edge function of the double star: two adjacent centres with two leaves each has circuits with s gates exactly when s >= 6
+L-meta-759	meta_complexity	helper	A1-clique[vertex cover]	Exact circuit size: the edge function of the spider with legs 1, 1, 3 has circuits with s gates exactly when s >= 6
+L-meta-760	meta_complexity	helper	A1-clique[vertex cover]	Exact circuit size: the edge function of three disjoint edges has circuits with s gates exactly when s >= 5
+L-meta-762	meta_complexity	helper	A1-clique[vertex cover]	Every circuit of AND and OR gates for the edge function of the 6-cycle with leaves at three alternate vertices has at least 11 gates
+L-meta-763	meta_complexity	helper	A1-clique[vertex cover]	Exact circuit size: the edge function of a path on four vertices and a disjoint edge has circuits with s gates exactly when s >= 6
+L-meta-776	meta_complexity	helper	A1-clique[vertex cover]	An explicit circuit with 7 gates computes the edge function of the 5-cycle
+L-meta-782	meta_complexity	helper	D-nenhuma	Promise bound for AND/OR circuits when an output accepts only part of its set: at least the sum of c_i, c_i at most k and below |L_i|
+L-meta-785	meta_complexity	helper	A1-clique[vertex cover]	An explicit circuit with 8 gates computes the edge function of the 6-cycle
+L-meta-786	meta_complexity	helper	A1-clique[vertex cover]	An explicit circuit with 10 gates computes the edge function of the 7-cycle
+L-meta-788	meta_complexity	helper	A1-clique[vertex cover]	An explicit circuit with 11 gates computes the edge function of the 8-cycle
+L-meta-789	meta_complexity	helper	A1-clique[vertex cover]	An explicit circuit with 5 gates computes the edge function of the path on 5 vertices
+L-meta-790	meta_complexity	helper	A1-clique[vertex cover]	An explicit circuit with 7 gates computes the edge function of the path on 6 vertices
+L-meta-791	meta_complexity	helper	A1-clique[vertex cover]	An explicit circuit with 8 gates computes the edge function of the path on 7 vertices
+L-meta-792	meta_complexity	helper	D-nenhuma	A labelling of a child-closed set Q of gates with sets in S, false at a root whose single-index set L lies in S, forces |L| - 1 gates in Q
+L-meta-801	meta_complexity	helper	A1-clique[vertex cover]	An explicit circuit with 8 gates computes the edge function of the 5-cycle with one leaf
+L-meta-805	meta_complexity	helper	A1-clique[vertex cover]	An explicit circuit with 9 gates computes the edge function of the 5-cycle with leaves at adjacent vertices
+L-meta-809	meta_complexity	helper	A1-clique[vertex cover]	An explicit circuit with 9 gates computes the edge function of the 5-cycle with leaves at non-adjacent vertices
+L-meta-813	meta_complexity	helper	A1-clique[vertex cover]	An explicit circuit with 9 gates computes the edge function of the 6-cycle with one leaf
+L-meta-818	meta_complexity	helper	A1-clique[vertex cover]	An explicit circuit with 11 gates computes the edge function of the 6-cycle with leaves at adjacent vertices
+L-meta-820	meta_complexity	helper	A1-clique[vertex cover]	An explicit circuit with 10 gates computes the edge function of the 6-cycle with leaves at distance 2
+L-meta-885	meta_complexity	helper	A2-monotono[monotone]	Conditional: ORs of a plane-like family by AND, OR, NOT gates with at most T NOT gates, each reading a monotone wire: an explicit lower bound
+L-meta-890	meta_complexity	helper	A2-monotono[monotone]	Conditional on the few-NOT bound for monotone reads: plane of order 8, at most 2 NOT gates each reading a monotone wire: at least 144 gates
+L-meta-894	meta_complexity	helper	A2-monotono[monotone]	Conditional on the few-NOT bound for monotone reads: plane of order 8, at most 3 NOT gates each reading a monotone wire: at least 80 gates
+L-meta-899	meta_complexity	helper	A2-monotono[monotone]	Conditional on the few-NOT bound for monotone reads: plane of order 9, at most 2 NOT gates each reading a monotone wire: at least 189 gates
+L-meta-900	meta_complexity	helper	A2-monotono[monotone]	Conditional on the few-NOT bound for monotone reads: plane of order 9, at most 3 NOT gates each reading a monotone wire: at least 108 gates
+L-meta-902	meta_complexity	helper	A1-clique[vertex cover]	Exact circuit sizes of the edge functions of all 16 forests on 7 vertices without isolated vertices other than the path
+L-meta-903	meta_complexity	helper	A1-clique[vertex cover]	Exact circuit sizes of the edge functions of all 22 trees on 8 vertices other than the path
+L-meta-904	meta_complexity	helper	A1-clique[independent set]	Every graph without a 4-cycle on at most 15 vertices: each orientation has an independent set I whose non-absorbed outside vertices are independent
+L-meta-905	meta_complexity	helper	A1-clique[independent set]	Petersen graph: no circuit with at most 6 AND gates, ORs free, is correct on its partial function with each variable bare in at most two gates
+L-meta-906	meta_complexity	helper	A1-clique[independent set]	Exact AND counts, ORs free, for three partial functions: two disjoint triangles need 4, the 5-cycle 3, the complement of the 7-cycle 3
+L-meta-907	meta_complexity	helper	D-nenhuma	Nine affine-line ORs over Z_3: no fan-in-two circuit with at most 17 AND/OR gates and at most one NOT gate computes all nine
+L-meta-908	meta_complexity	helper	A1-clique[independent set]	The partial function of a 9-vertex graph with no 4-cycle and two triangles needs 6 AND gates in circuits with ORs free
+L-meta-910	meta_complexity	helper	A1-clique[independent set]	The Heawood graph's partial function needs 7 AND gates in circuits with ORs free
+L-meta-917	meta_complexity	helper	A1-clique[vertex cover]	Exact circuit sizes of the edge functions of all 16 forests on 8 vertices with at least two components and no isolated vertex
+L-meta-922	meta_complexity	helper	D-nenhuma	Conditional: an AND/OR circuit whose output is a product of factors of line-degree 2 and 1 needs (incidences - 5N - 2q)/96 gates
+L-meta-923	meta_complexity	helper	D-nenhuma	Promise bound when each output accepts only part L_i of its set, given the three labelling lemmas: at least the sum of c_i gates
+L-meta-924	meta_complexity	helper	D-nenhuma	Sets of q + 1 points meeting pairwise in exactly one point: AND/OR lists right on heavy inputs need at least m min(q, ceil((n - T)/q) - 1) gates
+L-meta-925	meta_complexity	helper	D-nenhuma	Sets of q + 1 points meeting pairwise in exactly one point: AND/OR lists right on light inputs for all set-ANDs need at least m min(q, ceil(K/q) - 1) gates
+L-meta-927	meta_complexity	helper	A1-clique[vertex cover]	Edge functions of 85 small graphs with no 4-cycle: no circuit of AND, OR and NOT of fan-in two with fewer than edges + cover - 1 gates
+L-meta-928	meta_complexity	helper	A1-clique[vertex cover]	Explicit circuits of 7 AND/OR gates for the edge functions of all graphs with no 4-cycle on 8 vertices of formula value 7
+L-meta-929	meta_complexity	helper	A1-clique[vertex cover]	Edge functions of 85 small graphs with no 4-cycle: circuits of AND and OR of fan-in two with edges + cover - 1 gates
+L-meta-930	meta_complexity	helper	A1-clique[vertex cover]	Explicit circuits of 8 AND/OR gates for the edge functions of all graphs with no 4-cycle on 8 vertices of formula value 8
+L-meta-931	meta_complexity	helper	A1-clique[vertex cover]	Edge functions of 85 small graphs with no 4-cycle: no circuit of AND and OR of fan-in two with fewer than edges + cover - 1 gates
+L-meta-932	meta_complexity	helper	A1-clique[vertex cover]	Explicit circuits of 9 AND/OR gates for the edge functions of all graphs with no 4-cycle on 8 vertices of formula value 9, disconnected
+L-meta-933	meta_complexity	helper	A1-clique[vertex cover]	Explicit circuits of 9 AND/OR gates for the edge functions of all graphs with no 4-cycle on 8 vertices of formula value 9, connected
+L-meta-934	meta_complexity	helper	A1-clique[vertex cover]	Explicit circuits of 10 AND/OR gates for the edge functions of all graphs with no 4-cycle on 8 vertices of formula value 10, disconnected
+L-meta-935	meta_complexity	helper	A1-clique[vertex cover]	Explicit circuits of 10 AND/OR gates for the edge functions of all graphs with no 4-cycle on 8 vertices of formula value 10, connected, part 1
+L-meta-936	meta_complexity	helper	A1-clique[vertex cover]	Explicit circuits of 10 AND/OR gates for the edge functions of all graphs with no 4-cycle on 8 vertices of formula value 10, connected, part 2
+L-meta-937	meta_complexity	helper	A1-clique[vertex cover]	Explicit circuits of 11 AND/OR gates for the edge functions of all graphs with no 4-cycle on 8 vertices of formula value 11, disconnected
+L-meta-938	meta_complexity	helper	A1-clique[vertex cover]	Explicit circuits of 11 AND/OR gates for the edge functions of all graphs with no 4-cycle on 8 vertices of formula value 11, connected, part 1
+L-meta-939	meta_complexity	helper	A1-clique[vertex cover]	Explicit circuits of 11 AND/OR gates for the edge functions of all graphs with no 4-cycle on 8 vertices of formula value 11, connected, part 2
+L-meta-940	meta_complexity	helper	A1-clique[vertex cover]	Explicit circuits of 12 AND/OR gates for the edge functions of all graphs with no 4-cycle on 8 vertices of formula value 12, disconnected
+L-meta-941	meta_complexity	helper	A1-clique[vertex cover]	Explicit circuits of 12 AND/OR gates for the edge functions of all graphs with no 4-cycle on 8 vertices of formula value 12, connected, part 1
+L-meta-942	meta_complexity	helper	A1-clique[vertex cover]	Explicit circuits of 12 AND/OR gates for the edge functions of all graphs with no 4-cycle on 8 vertices of formula value 12, connected, part 2
+L-meta-943	meta_complexity	helper	A1-clique[vertex cover]	Explicit circuits of 12 AND/OR gates for the edge functions of all graphs with no 4-cycle on 8 vertices of formula value 12, connected, part 3
+L-meta-944	meta_complexity	helper	A1-clique[vertex cover]	Explicit circuits of 13 AND/OR gates for the edge functions of all graphs with no 4-cycle on 8 vertices of formula value 13, disconnected
+L-meta-945	meta_complexity	helper	A1-clique[vertex cover]	Explicit circuits of 13 AND/OR gates for the edge functions of all graphs with no 4-cycle on 8 vertices of formula value 13, connected, part 1
+L-meta-946	meta_complexity	helper	A1-clique[vertex cover]	Explicit circuits of 13 AND/OR gates for the edge functions of all graphs with no 4-cycle on 8 vertices of formula value 13, connected, part 2
+L-meta-947	meta_complexity	helper	A1-clique[vertex cover]	Explicit circuits of 14 AND/OR gates for the edge functions of all graphs with no 4-cycle on 8 vertices of formula value 14
+L-meta-948	meta_complexity	helper	A1-clique[vertex cover]	Explicit circuits of 15 AND/OR gates for the edge functions of all graphs with no 4-cycle on 8 vertices of formula value 15
+L-meta-950	meta_complexity	helper	A1-clique[independent set]	Graphs on 6 vertices: every partial-function AND-count circuit has at least as many gates as some biclique cover of the edges has bicliques
+L-meta-958	meta_complexity	helper	A1-clique[independent set|vertex cover]	Graphs without a 4-cycle and with vertex cover number at least 4: every partial-function AND-count circuit has at least 4 gates
+L-meta-959	meta_complexity	helper	D-nenhuma	Output factorization: if the output gate is an AND listing exactly wires a and b, the circuit is true iff both are earlier wires and true
+L-meta-960	meta_complexity	helper	D-nenhuma	Fixing some inputs of a fan-in-two AND/OR circuit to constants: such a circuit, no larger, of no larger line-degree, does it
+L-meta-961	meta_complexity	helper	D-nenhuma	No two points on two common lines, lines of q points: lines other than w missing T carry at least (N - 1 - q|T|)(q - 1) pairs
+L-meta-962	meta_complexity	helper	A1-clique[independent set|vertex cover]	Graphs without a 4-cycle and with vertex cover number at least 5: every partial-function AND-count circuit has at least 5 gates
+L-meta-963	meta_complexity	helper	D-nenhuma	Line-degree at most 2, circuit only below the incidence function: the incident pairs it accepts at one-point-one-line inputs number at most 48 size + 2N
+L-meta-964	meta_complexity	helper	D-nenhuma	Line-degree at most 3: an AND/OR circuit of s gates is OR(OR_j AND(a_j, b_j), r) with at most 2s + 1 gates, degrees 2, 1 and 2
+L-meta-965	meta_complexity	helper	B-teoria-dos-numeros[factor]	Conditional: guard lemma: pairs whose first factor is true at a fixed line set W0 number at most lines off W0 + 2 size + 2 (products)
+L-meta-966	meta_complexity	helper	D-nenhuma	Conditional: line-degree at most 3 with half the lines good: incidences are at most 1632 size + 196 N (many products)
+L-meta-970	meta_complexity	helper	A1-clique[vertex cover]	Every circuit of AND and OR gates for the edge function of the 3-cube has at least 12 gates
+L-meta-977	meta_complexity	helper	D-nenhuma	Boolean sums, any number of NOT gates: each point set false along an elimination order, and each set left with two points, costs a two-wire gate
+L-meta-978	meta_complexity	helper	A4-posto-comunicacao[rank]	Boolean sums whose point-set incidence graph has cycle rank at most one: at least the sum of (set size - 1) two-wire AND or OR gates, any NOT gates
+L-meta-979	meta_complexity	helper	A4-posto-comunicacao[rank]	Boolean sums whose point-set incidence graph has cycle rank at most two: at least the sum of (set size - 1) minus one two-wire AND or OR gates
+L-meta-981	meta_complexity	helper	A1-clique[vertex cover]	Edge functions of 31 more small graphs with no 4-cycle: circuits of AND, OR and NOT of fan-in two with edges + cover - 1 gates
+L-meta-983	meta_complexity	helper	A1-clique[vertex cover]	Edge functions of 31 more small graphs with no 4-cycle: circuits of AND and OR of fan-in two with edges + cover - 1 gates
+L-meta-984	meta_complexity	helper	A1-clique[vertex cover]	Edge functions of 31 more small graphs with no 4-cycle: no circuit of AND and OR of fan-in two with fewer than edges + cover - 1 gates
+L-meta-985	meta_complexity	helper	B-teoria-dos-numeros[factor]	Symmetric guard lemma: first factor of line-degree at most 2, second any; the pairs counted at a fixed line set number at most 48 (2 size + 2J) + 2N
+L-meta-986	meta_complexity	helper	D-nenhuma	Clause lemma for one NOT gate on Boolean sums: a set T of inputs below the NOT gate's wire pays for all but the most frequent input of T
+L-meta-988	meta_complexity	helper	A2-monotono[monotone]	Monotone lists with wires below set-ORs that fire on a base plus any set point: D times the gate count plus m is at least the total set size
+L-meta-989	meta_complexity	helper	A2-monotono[monotone]	In a projective plane over a field, one function safe for k lines and two-point on base plus line for each serves at most C(b + 2, 2) lines, attained
+L-meta-994	meta_complexity	helper	D-nenhuma	Petersen graph: no circuit of AND, OR (fan-in two) and NOT gates with at most 14 gates computes its edge function
+L-meta-995	meta_complexity	helper	A4-posto-comunicacao[rank]	Conditional on the no-NOT bound: one NOT gate saves nothing on Boolean sums whose incidence graph has cycle rank at most two
+L-meta-996	meta_complexity	helper	D-nenhuma	Assuming two stated facts, AND/OR/NOT lists with at most one NOT gate computing the 57 line-ORs of the plane of order 7 have at least 175 gates
+L-meta-1001	meta_complexity	helper	D-nenhuma	Petersen graph minus a vertex: some circuit of AND, OR (fan-in two) and NOT gates with at most 16 gates computes its edge function
+L-meta-1003	meta_complexity	helper	D-nenhuma	Petersen graph minus two adjacent vertices: some circuit of AND, OR (fan-in two) and NOT gates with at most 13 gates computes its edge function
+L-meta-1004	meta_complexity	helper	D-nenhuma	Dumbbell (two triangles joined by an edge): no circuit of AND, OR (fan-in two) and NOT gates with at most 9 gates computes its edge function
+L-meta-1006	meta_complexity	helper	A1-clique[independent set|vertex cover]	Some graph without 4-cycles has no partial-function AND-count circuit of size its vertex cover number, or has one smaller than every vertex cover
+L-meta-1007	meta_complexity	helper	D-nenhuma	Petersen graph minus two adjacent vertices: no circuit of AND, OR (fan-in two) and NOT gates with at most 12 gates computes its edge function
+L-meta-1016	meta_complexity	helper	D-nenhuma	Boolean sums, any number of NOT gates: setting a point false costs as many two-wire gates as two-point sets through it, or one if it lies in a larger set
+L-meta-1017	meta_complexity	helper	D-nenhuma	Line-degree 3 normal form OR(OR_j AND(a_j, b_j), r), at most 2s + 1 gates, at most that many products, the form of line-degree 3
+L-meta-1018	meta_complexity	helper	D-nenhuma	Plane of order 3, three lines forming a triangle: every AND/OR list of fan-in two right on every input of weight 6 or 7 for their line-ANDs has at least 9 gates
+L-meta-1019	meta_complexity	helper	D-nenhuma	Plane of order 3, three concurrent lines: every AND/OR list of fan-in two right on every input of weight 6 or 7 for their line-ANDs has at least 9 gates
+L-meta-1020	meta_complexity	helper	D-nenhuma	Diagonal lemma at line-degree 3: pairs that every firing product needs its own line for number at most 100 (size + J) + 4N
+L-meta-1022	meta_complexity	helper	D-nenhuma	The 7 line-ORs of the plane of order 2, right on every input with exactly 4 or 5 false points, need at least 14 AND/OR gates of fan-in two
+L-meta-1036	meta_complexity	helper	A2-monotono[monotone]	Search: on at most 7 inputs, monotone outputs where an AND/OR/NOT list of fan-in two with at most one NOT gate beats every NOT-free list of fan-in two
+L-meta-1037	meta_complexity	helper	A2-monotono[monotone]	Search: at most 6 inputs, monotone outputs where an AND/OR/NOT list of fan-in two, at most one NOT gate reading a threshold, beats NOT-free fan-in-two lists
+L-meta-1041	meta_complexity	helper	D-nenhuma	(q+1)-sets, q >= 2, pairwise meeting once, base y, c <= q, cq < K or n <= |y|+K: fan-in-2 AND/OR lists right above y need at least sum min(c,|S_i\y|-1) gates
+L-meta-1042	meta_complexity	helper	D-nenhuma	Conditional on the no-NOT bound: AND/OR/NOT lists of fan-in two with at most one NOT gate for the Pasch configuration need at least 8 gates
+L-meta-1044	meta_complexity	helper	D-nenhuma	Search: a graph without a 4-cycle and an AND/OR circuit with a choice below the reached-fat weighted count
+L-meta-1046	meta_complexity	helper	D-nenhuma	Plane of order 2 less a point: every AND/OR/NOT list of fan-in two with at most one NOT gate for its seven set-ORs has at least 11 two-wire AND/OR gates
+L-meta-1049	meta_complexity	helper	D-nenhuma	Ladder: fan-in-two lists with at most t NOT gates for the line-ORs of a plane of order 2^h, h >= 1, with a nested chain need the 2^t-run level game many gates
+L-meta-1050	meta_complexity	helper	D-nenhuma	Pasch configuration, any number of NOT gates: AND/OR/NOT lists of fan-in two computing its four ORs have at least 7 AND or OR gates reading two wires
+L-meta-1082	meta_complexity	helper	A2-monotono[monotone]	Known result, rebuilt: a circuit of AND and OR gates only computes a monotone function
+L-meta-1088	meta_complexity	helper	D-nenhuma	Known result, rebuilt: a function that depends on n inputs needs n - 1 gates of fan-in two
+L-meta-1101	meta_complexity	helper	D-nenhuma	Known result, rebuilt: threshold two has a circuit of AND and OR gates of fan-in two with at most 3n gates
+L-meta-1105	meta_complexity	helper	D-nenhuma	Known result, rebuilt: a circuit with one NOT gate is a NOT-free circuit fed its inputs and the negation of a NOT-free circuit
+L-meta-1106	meta_complexity	helper	D-nenhuma	Known result, rebuilt: on inputs of weight exactly k, NOT x_i equals 'at least k of the other inputs are true'
+L-meta-1143	meta_complexity	helper	A1-clique[vertex cover]	Edge function of the 8-vertex graph with edges 01 23 45 67: a circuit of AND and OR gates of fan-in two with 7 gates
+L-meta-1144	meta_complexity	helper	A1-clique[vertex cover]	Edge function of the 8-vertex graph with edges 01 02 03 45 67: a circuit of AND and OR gates of fan-in two with 7 gates
+L-meta-1146	meta_complexity	helper	A1-clique[vertex cover]	Edge function of the 8-vertex graph with edges 01 02 13 45 67: a circuit of AND and OR gates of fan-in two with 8 gates
+L-meta-1147	meta_complexity	helper	A1-clique[vertex cover]	Edge function of the 8-vertex graph with edges 01 02 34 35 67: a circuit of AND and OR gates of fan-in two with 7 gates
+L-meta-1148	meta_complexity	helper	A1-clique[vertex cover]	Edge function of the 8-vertex graph with edges 01 02 03 04 05 67: a circuit of AND and OR gates of fan-in two with 7 gates
+L-meta-1149	meta_complexity	helper	A1-clique[vertex cover]	Edge function of the 8-vertex graph with edges 01 02 03 04 15 67: a circuit of AND and OR gates of fan-in two with 8 gates
+L-meta-1150	meta_complexity	helper	A1-clique[vertex cover]	Edge function of the 8-vertex graph with edges 01 02 03 04 56 57: a circuit of AND and OR gates of fan-in two with 7 gates
+L-meta-1151	meta_complexity	helper	A1-clique[vertex cover]	Edge function of the 8-vertex graph with edges 01 02 03 12 45 67: a circuit of AND and OR gates of fan-in two with 9 gates
+L-meta-1152	meta_complexity	helper	A1-clique[vertex cover]	Edge function of the 8-vertex graph with edges 01 02 03 14 15 67: a circuit of AND and OR gates of fan-in two with 8 gates
+L-meta-1153	meta_complexity	helper	A1-clique[vertex cover]	Edge function of the 8-vertex graph with edges 01 02 03 14 25 67: a circuit of AND and OR gates of fan-in two with 9 gates
+L-meta-1154	meta_complexity	helper	A1-clique[vertex cover]	Edge function of the 8-vertex graph with edges 01 02 03 14 45 67: a circuit of AND and OR gates of fan-in two with 8 gates
+L-meta-1157	meta_complexity	helper	A1-clique[vertex cover]	Edge function of the 8-vertex graph with edges 01 02 03 14 56 57: a circuit of AND and OR gates of fan-in two with 8 gates
+L-meta-1159	meta_complexity	helper	A1-clique[vertex cover]	Edge function of the 8-vertex graph with edges 01 02 03 45 46 47: a circuit of AND and OR gates of fan-in two with 7 gates
+L-meta-1161	meta_complexity	helper	A1-clique[vertex cover]	Edge function of the 8-vertex graph with edges 01 02 03 45 46 57: a circuit of AND and OR gates of fan-in two with 8 gates
+L-meta-1162	meta_complexity	helper	A1-clique[vertex cover]	Edge function of the 8-vertex graph with edges 01 02 12 34 35 67: a circuit of AND and OR gates of fan-in two with 9 gates
+L-meta-1163	meta_complexity	helper	A1-clique[vertex cover]	Edge function of the 8-vertex graph with edges 01 02 13 24 35 67: a circuit of AND and OR gates of fan-in two with 9 gates
+L-meta-1164	meta_complexity	helper	A1-clique[vertex cover]	Edge function of the 8-vertex graph with edges 01 02 13 24 56 57: a circuit of AND and OR gates of fan-in two with 8 gates
+L-meta-1165	meta_complexity	helper	A1-clique[vertex cover]	Edge function of the 8-vertex graph with edges 01 02 13 45 46 57: a circuit of AND and OR gates of fan-in two with 9 gates
+L-meta-1166	meta_complexity	helper	A1-clique[vertex cover]	Edge function of the 8-vertex graph with edges 01 02 03 04 05 06 07: a circuit of AND and OR gates of fan-in two with 7 gates
+L-meta-1167	meta_complexity	helper	A1-clique[vertex cover]	Edge function of the 8-vertex graph with edges 01 02 03 04 05 06 17: a circuit of AND and OR gates of fan-in two with 8 gates
+L-meta-1168	meta_complexity	helper	A1-clique[vertex cover]	Edge function of the 8-vertex graph with edges 01 02 03 04 05 12 67: a circuit of AND and OR gates of fan-in two with 9 gates
+L-meta-1169	meta_complexity	helper	A1-clique[vertex cover]	Edge function of the 8-vertex graph with edges 01 02 03 04 05 16 17: a circuit of AND and OR gates of fan-in two with 8 gates
+L-meta-1170	meta_complexity	helper	A1-clique[vertex cover]	Edge function of the 8-vertex graph with edges 01 02 03 04 05 16 27: a circuit of AND and OR gates of fan-in two with 9 gates
+L-meta-1171	meta_complexity	helper	A1-clique[vertex cover]	Edge function of the 8-vertex graph with edges 01 02 03 04 05 16 67: a circuit of AND and OR gates of fan-in two with 8 gates
+L-meta-1172	meta_complexity	helper	A1-clique[vertex cover]	Edge function of the 8-vertex graph with edges 01 02 03 04 12 15 67: a circuit of AND and OR gates of fan-in two with 9 gates
+L-meta-1173	meta_complexity	helper	A1-clique[vertex cover]	Edge function of the 8-vertex graph with edges 01 02 03 04 12 35 67: a circuit of AND and OR gates of fan-in two with 10 gates
+L-meta-1174	meta_complexity	helper	A1-clique[vertex cover]	Edge function of the 8-vertex graph with edges 01 02 03 04 12 56 57: a circuit of AND and OR gates of fan-in two with 9 gates
+L-meta-1175	meta_complexity	helper	A1-clique[vertex cover]	Edge function of the 8-vertex graph with edges 01 02 03 04 15 16 17: a circuit of AND and OR gates of fan-in two with 8 gates
+L-meta-1176	meta_complexity	helper	A1-clique[vertex cover]	Edge function of the 8-vertex graph with edges 01 02 03 04 15 16 27: a circuit of AND and OR gates of fan-in two with 9 gates
+L-meta-1177	meta_complexity	helper	A1-clique[vertex cover]	Edge function of the 8-vertex graph with edges 01 02 03 04 15 16 57: a circuit of AND and OR gates of fan-in two with 9 gates
+L-meta-1178	meta_complexity	helper	A1-clique[vertex cover]	Edge function of the 8-vertex graph with edges 01 02 03 04 15 26 37: a circuit of AND and OR gates of fan-in two with 10 gates
+L-meta-1179	meta_complexity	helper	A1-clique[vertex cover]	Edge function of the 8-vertex graph with edges 01 02 03 04 15 26 57: a circuit of AND and OR gates of fan-in two with 9 gates
+L-meta-1180	meta_complexity	helper	A1-clique[vertex cover]	Edge function of the 8-vertex graph with edges 01 02 03 04 15 56 57: a circuit of AND and OR gates of fan-in two with 8 gates
+L-meta-1181	meta_complexity	helper	A1-clique[vertex cover]	Edge function of the 8-vertex graph with edges 01 02 03 04 15 56 67: a circuit of AND and OR gates of fan-in two with 9 gates
+L-meta-1182	meta_complexity	helper	A1-clique[vertex cover]	Edge function of the 8-vertex graph with edges 01 02 03 04 56 57 67: a circuit of AND and OR gates of fan-in two with 9 gates
+L-meta-1183	meta_complexity	helper	A1-clique[vertex cover]	Edge function of the 8-vertex graph with edges 01 02 03 12 14 25 67: a circuit of AND and OR gates of fan-in two with 10 gates
+L-meta-1184	meta_complexity	helper	A1-clique[vertex cover]	Edge function of the 8-vertex graph with edges 01 02 03 12 14 35 67: a circuit of AND and OR gates of fan-in two with 10 gates
+L-meta-1185	meta_complexity	helper	A1-clique[vertex cover]	Edge function of the 8-vertex graph with edges 01 02 03 12 14 56 57: a circuit of AND and OR gates of fan-in two with 9 gates
+L-meta-1186	meta_complexity	helper	A1-clique[vertex cover]	Edge function of the 8-vertex graph with edges 01 02 03 12 34 35 67: a circuit of AND and OR gates of fan-in two with 10 gates
+L-meta-1187	meta_complexity	helper	A1-clique[vertex cover]	Edge function of the 8-vertex graph with edges 01 02 03 12 34 45 67: a circuit of AND and OR gates of fan-in two with 10 gates
+L-meta-1188	meta_complexity	helper	A1-clique[vertex cover]	Edge function of the 8-vertex graph with edges 01 02 03 12 34 56 57: a circuit of AND and OR gates of fan-in two with 10 gates
+L-meta-1189	meta_complexity	helper	A1-clique[vertex cover]	Edge function of the 8-vertex graph with edges 01 02 03 12 45 46 47: a circuit of AND and OR gates of fan-in two with 9 gates
+L-meta-1190	meta_complexity	helper	A1-clique[vertex cover]	Edge function of the 8-vertex graph with edges 01 02 03 12 45 46 57: a circuit of AND and OR gates of fan-in two with 10 gates
+L-meta-1191	meta_complexity	helper	A1-clique[vertex cover]	Edge function of the 8-vertex graph with edges 01 02 03 14 15 26 27: a circuit of AND and OR gates of fan-in two with 9 gates
+L-meta-1192	meta_complexity	helper	A1-clique[vertex cover]	Edge function of the 8-vertex graph with edges 01 02 03 14 15 26 37: a circuit of AND and OR gates of fan-in two with 9 gates
+L-meta-1193	meta_complexity	helper	A1-clique[vertex cover]	Edge function of the 8-vertex graph with edges 01 02 03 14 15 26 47: a circuit of AND and OR gates of fan-in two with 10 gates
+L-meta-1194	meta_complexity	helper	A1-clique[vertex cover]	Edge function of the 8-vertex graph with edges 01 02 03 14 15 26 67: a circuit of AND and OR gates of fan-in two with 9 gates
+L-meta-1195	meta_complexity	helper	A1-clique[vertex cover]	Edge function of the 8-vertex graph with edges 01 02 03 14 25 36 47: a circuit of AND and OR gates of fan-in two with 10 gates
+L-meta-1197	meta_complexity	helper	A1-clique[vertex cover]	Edge function of the 8-vertex graph with edges 01 02 03 14 25 45 67: a circuit of AND and OR gates of fan-in two with 10 gates
+L-meta-1198	meta_complexity	helper	A1-clique[vertex cover]	Edge function of the 8-vertex graph with edges 01 02 03 14 25 46 47: a circuit of AND and OR gates of fan-in two with 9 gates
+L-meta-1199	meta_complexity	helper	A1-clique[vertex cover]	Edge function of the 8-vertex graph with edges 01 02 03 14 25 46 57: a circuit of AND and OR gates of fan-in two with 9 gates
+L-meta-1200	meta_complexity	helper	A1-clique[vertex cover]	Edge function of the 8-vertex graph with edges 01 02 03 14 25 46 67: a circuit of AND and OR gates of fan-in two with 10 gates
+L-meta-1201	meta_complexity	helper	A1-clique[vertex cover]	Edge function of the 8-vertex graph with edges 01 02 03 14 45 56 57: a circuit of AND and OR gates of fan-in two with 9 gates
+L-meta-1202	meta_complexity	helper	A1-clique[vertex cover]	Edge function of the 8-vertex graph with edges 01 02 03 14 45 56 67: a circuit of AND and OR gates of fan-in two with 9 gates
+L-meta-1203	meta_complexity	helper	A1-clique[vertex cover]	Edge function of the 8-vertex graph with edges 01 02 03 14 56 57 67: a circuit of AND and OR gates of fan-in two with 10 gates
+L-meta-1204	meta_complexity	helper	A1-clique[vertex cover]	Edge function of the 8-vertex graph with edges 01 02 12 34 35 45 67: a circuit of AND and OR gates of fan-in two with 11 gates
+L-meta-1205	meta_complexity	helper	A1-clique[vertex cover]	Edge function of the 8-vertex graph with edges 01 02 12 34 35 46 57: a circuit of AND and OR gates of fan-in two with 10 gates
+L-meta-1206	meta_complexity	helper	A1-clique[vertex cover]	Edge function of the 8-vertex graph with edges 01 02 13 24 34 56 57: a circuit of AND and OR gates of fan-in two with 10 gates
+L-meta-1319	meta_complexity	helper	D-nenhuma	One pivot line: a line-degree-2 wire sound on inputs avoiding a line l accepts at most 48 size + 2N incident pairs off l
+L-meta-1320	meta_complexity	helper	D-nenhuma	Pivots meeting each point at most d times: J sound line-degree-2 wires accept at most 2^(d+1) (48 (size + J) + 2N) pairs off their pivots
+L-meta-1321	meta_complexity	helper	D-nenhuma	Pivot sets (PIVOT-2W): line-degree-2 wires sound when the points miss some line of W_j accept at most 192 (size + J) + 8N pairs
+L-meta-1322	meta_complexity	helper	D-nenhuma	Fan-in-two AND/OR/NOT lists have a same-length dual, NOT gates only where the list has them, whose every wire is the negated wire at the complemented input
+L-meta-1323	meta_complexity	helper	D-nenhuma	Fan-in-two AND/OR/NOT lists with at most s NOT gates: an inclusion chain of inputs changing some NOT gate's read at every step has at most 2^s - 1 steps
+L-meta-1329	meta_complexity	helper	D-nenhuma	Tile instance k = 3, affine plane of order 9: no AND/OR list of fan-in at most two with at most 160 gates accepts all 486 off-pivot pairs soundly
+L-meta-1330	meta_complexity	helper	D-nenhuma	Conditional on the no-NOT bound: an AND/OR/NOT list of fan-in two whose one NOT gate can be made a constant has at least sum (set size - 1) gates
+L-meta-1331	meta_complexity	helper	D-nenhuma	Gate lists: if only the gates of a set G list input wires, each non-input wire the earliest gate of G lists has one value on all inputs
+L-meta-1332	meta_complexity	helper	D-nenhuma	AND/OR/NOT lists of fan-in two for Boolean sums: two two-wire AND/OR gates listing input p, set p false: two fewer two-wire AND/OR gates
+L-meta-1333	meta_complexity	helper	D-nenhuma	AND/OR/NOT lists of fan-in two for Boolean sums: input p listed only by a two-wire AND gate that is no output, set p false: two fewer two-wire gates
+L-meta-1334	meta_complexity	helper	D-nenhuma	Replacing a gate that no gate lists changes no other wire
+L-meta-1339	meta_complexity	helper	D-nenhuma	Zeroing a set of lines: wires each sound off one of them accept at most 48 (size + their number) + 2N incident pairs off those lines
+L-meta-1340	meta_complexity	helper	D-nenhuma	Pivots concurrent at most d times off a point set X: the accepted pairs at points outside X number at most 3 (d + 1)(48 (size + J) + 2N)
+L-meta-1341	meta_complexity	helper	D-nenhuma	Combined line-degree-3 bound given four lemmas (constant propagation, degree-1 transposition, partial promise, diagonal): at most 888 size + 9 N + 444
+L-meta-1346	meta_complexity	helper	D-nenhuma	Fan-in-two AND/OR/NOT lists, at most one NOT, for set ORs: a reduced list with no more two-wire AND/OR gates, or a NOT a constant can replace
+L-meta-1347	meta_complexity	helper	D-nenhuma	Reduced AND/OR/NOT lists of fan-in two, one NOT, for set ORs: the NOT and a two-wire gate read input p; set p false, two fewer two-wire gates
+L-meta-1349	meta_complexity	helper	D-nenhuma	The ladder's level game for a plane of order q = 2^h with at most 2^t runs is at least (q^2/2)(2^(g-1) - 1), g = ceil((h+3)/2^t) - 1
+L-meta-1350	meta_complexity	helper	D-nenhuma	Reduced AND/OR/NOT lists of fan-in two, one NOT, sets meeting in at most one input, every input in two sets: some input has a paying reader
+L-meta-1351	meta_complexity	helper	D-nenhuma	Renaming the inputs of a gate list by a permutation keeps each gate's operation and number of listed wires and moves the inputs
+L-meta-1352	meta_complexity	helper	D-nenhuma	Plane of order 2: deleting any one point gives, up to renaming points and lines, the same seven sets on six points
+L-meta-1353	meta_complexity	helper	D-nenhuma	One NOT gate, fan-in two, q >= 2, ORs of (q+1)-sets meeting pairwise once: NOT wire false above weight s gives at least m min(q, ceil((n-s-1)/q)-1)+k+1 gates
+L-meta-1354	meta_complexity	helper	D-nenhuma	Fixing the last input false keeps the gate list length and gate types
+L-meta-1355	meta_complexity	helper	D-nenhuma	If the ladder's level game is at least (q^2/2)(2^(g-1)-1), circuits with at most t NOT gates for a plane of order 2^h with a chain need that many gates
+L-meta-1356	meta_complexity	helper	D-nenhuma	AND/OR/NOT lists of fan-in two with at most one NOT computing ORs of sets of at least two inputs: every input in a set is listed by an AND or OR gate
+L-meta-1357	meta_complexity	helper	D-nenhuma	Ladder: fan-in-two AND/OR/NOT lists, at most t NOT gates, line-ORs of a plane of order 2^h, h >= 1, with a nested chain: at least the level game's value
+L-meta-1358	meta_complexity	helper	D-nenhuma	Projective plane of order q >= 2: fan-in-two AND/OR/NOT lists with at most s NOT gates for all line-ORs need at least G(s,0,N) and the min over bases P, R gates
+L-meta-1362	meta_complexity	helper	D-nenhuma	Pivot averaging: in a fan-in-two AND/OR circuit, if m pivot index sets catch every counted pair t times, t times the pairs is at most m(48(s + J) + 2N)
+L-meta-1372	meta_complexity	helper	D-nenhuma	Conditional on eleven cut statements: fan-in-two AND/OR/NOT lists with at most one NOT gate for the seven line-ORs of the plane of order 2 need 14 gates
+L-meta-1373	meta_complexity	helper	D-nenhuma	On two stated facts: fan-in-two AND/OR/NOT lists, at most one NOT gate, a plane's line-ORs, q >= 2: at least min over w >= 1 of 1 + max(N min(w-1,q), q(N-wq-1))
+L-meta-1374	meta_complexity	helper	D-nenhuma	Private entries, q >= 2: fan-in-two AND/OR lists right off R and on its single points, for (q+1)-sets meeting pairwise at most once: at least mq - Phi(R) gates
+L-meta-1375	meta_complexity	helper	D-nenhuma	One set S as transversal, q >= 2: fan-in-two AND/OR lists right off S and on its single points, for (q+1)-sets meeting at most once: at least mq gates
+L-meta-1376	meta_complexity	helper	D-nenhuma	Exactly one NOT gate, fan-in two, AND/OR/NOT, q >= 2, NOT output true off R and on R's points: at least mq - Phi(R) + k + 1 gates, mq + k + 1 if R is a set
+L-meta-1377	meta_complexity	helper	D-nenhuma	Exactly one NOT gate, fan-in two, AND/OR/NOT, q >= 2, NOT output true on every input missing R: at least mq - Phi(R) + 1 gates for the set-ORs
+L-meta-1378	meta_complexity	helper	D-nenhuma	Any number of NOT gates: fan-in-two AND/OR/NOT lists for the ORs of m >= 2 sets of at least 3 inputs, pairwise sharing at most one, have at least 2m gates
+L-meta-1379	meta_complexity	helper	D-nenhuma	Conditional on four stated facts (light-input count, constant propagation, duality, NOT-chain bound): the ladder for every plane order, AND/OR/NOT, fan-in two
+L-meta-1380	meta_complexity	helper	D-nenhuma	Line-degree-3 bound for a circuit only below the incidence function, given four lemmas: accepted incident pairs at most 888 size + 9 N + 444
+L-meta-1381	meta_complexity	helper	D-nenhuma	Fan-in-two AND/OR/NOT lists with at most t NOT gates for the line-ORs of a plane of order q = 2^h with a nested chain: at least (q^2/2)(2^(g-1) - 1) gates
+L-meta-1382	meta_complexity	helper	D-nenhuma	Line-degree at most 2, AND/OR fan-in at most two: wires each only below the incidence function accept at most 48 (size + J) + 2N incident pairs
+L-meta-1383	meta_complexity	helper	B-teoria-dos-numeros[factor]	Line-degree at most 4: a fan-in-two AND/OR circuit of s gates is OR(OR_j AND(a_j, b_j), r) with at most 7s + 1 gates, factor degrees 2 and 2, r at most 3
+L-meta-1384	meta_complexity	helper	B-teoria-dos-numeros[factor]	Conditional on DIAG-4 with constants c, c': the diagonal lemma at line-degree 3 holds with 2c, c' (padding each degree-1 factor to degree 2)
+L-meta-1386	meta_complexity	helper	D-nenhuma	Fano plane: an explicit 14-gate AND/OR list of fan-in two whose wires x, z of line-degree 1 are sound off no line, yet AND(x, z) is below incidence
+L-meta-1388	meta_complexity	helper	D-nenhuma	On the Fano plane no AND/OR list of fan-in two with at most 16 gates and 6 products of degree-2 wires has s + J + 7 or more diagonal pairs
+L-meta-1392	meta_complexity	helper	D-nenhuma	Line-degree 4, conditional: given the degree-3 count, the degree-4 normal form and the degree-4 diagonal count, accepted pairs at most 14504 size + 29N + 2516
+L-meta-1395	meta_complexity	helper	D-nenhuma	Ladder value for every order, arithmetic: for q >= 2 and s >= 0, G(s, 0, q^2+q+1) is at least q * floor(q (q + 1 - 2^s) / 2^(s+1))
+L-meta-1396	meta_complexity	helper	D-nenhuma	If the all-order ladder and its value bound hold: fan-in-two AND/OR/NOT lists, at most s NOT gates, plane of order q >= 2: at least q*floor(q(q+1-2^s)/2^(s+1))
+L-meta-1397	meta_complexity	helper	D-nenhuma	Every plane order: fan-in-two AND/OR/NOT lists, at most s NOT gates, line-ORs of a plane of order q >= 2: at least q*floor(q(q+1-2^s)/2^(s+1)) gates
+L-meta-1398	meta_complexity	helper	A2-monotono[monotone]	Probe: every monotone fan-in-two AND/OR formula for the edge function of the 5-cycle has depth at least 4
+L-meta-1400	meta_complexity	helper	A2-monotono[monotone]	Probe: with each input of the 5-cycle replaced by an AND of two fresh inputs, monotone fan-in-two AND/OR formulas need depth at least 5
+L-meta-1406	meta_complexity	helper	A1-clique[vertex cover]	Lemma CLEAN: on a graph with no 4-cycle, a fan-in-two AND/OR circuit for the edge function with every AND gate below it has at least tau AND gates
+L-meta-1407	meta_complexity	helper	A1-clique[vertex cover]	Clean circuits: on a graph with no 4-cycle, a fan-in-two AND/OR circuit for the edge function with every AND gate below it has at least |E| + tau - 1 gates
+L-meta-1409	meta_complexity	helper	D-nenhuma	Probe: every 7-gate AND/OR/NOT fan-in-two circuit for the 5-cycle edge function has a tight single input substitution
+L-meta-1411	meta_complexity	helper	D-nenhuma	Probe: every 8-gate AND/OR/NOT fan-in-two circuit for the 6-cycle edge function has a tight single input substitution
+L-meta-1413	meta_complexity	helper	D-nenhuma	Probe: every 10-gate AND/OR/NOT fan-in-two circuit for the 7-cycle edge function has a tight single input substitution
+L-meta-1419	meta_complexity	helper	A2-monotono[monotone]	One NOT gate saves nothing on 10 monotone functions of five inputs (shard 03 of 18), fan-in-two AND/OR/NOT lists
+L-meta-1421	meta_complexity	helper	A2-monotono[monotone]	One NOT gate saves nothing on 10 monotone functions of five inputs (shard 04 of 18), fan-in-two AND/OR/NOT lists
+L-meta-1425	meta_complexity	helper	A2-monotono[monotone]	One NOT gate saves nothing on 10 monotone functions of five inputs (shard 06 of 18), fan-in-two AND/OR/NOT lists
+L-meta-1429	meta_complexity	helper	A2-monotono[monotone]	One NOT gate saves nothing on 10 monotone functions of five inputs (shard 08 of 18), fan-in-two AND/OR/NOT lists
+L-meta-1431	meta_complexity	helper	A2-monotono[monotone]	One NOT gate saves nothing on 10 monotone functions of five inputs (shard 09 of 18), fan-in-two AND/OR/NOT lists
+L-meta-1435	meta_complexity	helper	A2-monotono[monotone]	One NOT gate saves nothing on 10 monotone functions of five inputs (shard 11 of 18), fan-in-two AND/OR/NOT lists
+L-meta-1437	meta_complexity	helper	A2-monotono[monotone]	One NOT gate saves nothing on 10 monotone functions of five inputs (shard 12 of 18), fan-in-two AND/OR/NOT lists
+L-meta-1445	meta_complexity	helper	A2-monotono[monotone]	One NOT gate saves nothing on 10 monotone functions of five inputs (shard 16 of 18), fan-in-two AND/OR/NOT lists
+L-meta-1452	meta_complexity	helper	A2-monotono[monotone]	Partition lemma: AND over splitting colourings of OR over colours of monotone one-point tests is "some on-point lies in L" when at most w are on
+L-meta-1453	meta_complexity	helper	D-nenhuma	Splitting families: for n >= 2 and w >= 1, w * ceil(log2 n) + 1 colourings of n points with w^2 colours split every set of at most w points
+L-meta-1454	meta_complexity	helper	A2-monotono[monotone]	AND/OR/NOT list, fan-in at most two, at most one NOT gate, its output true on every input false on T: every wire is monotone on inputs false on T
+L-meta-1455	meta_complexity	helper	D-nenhuma	AND/OR/NOT list, fan-in at most two, at most one NOT gate, true on inputs false on T: an AND gate false there has an input wire false there or not yet built
+L-meta-1456	meta_complexity	helper	D-nenhuma	AND/OR/NOT list, fan-in at most two, exactly one NOT gate true off a (q+1)-set L, computing set-ORs: at least q OR gates false off L, true at two points of L
+L-meta-1457	meta_complexity	helper	D-nenhuma	q >= 1, (q+1)-sets meeting pairwise in at most one, AND/OR/NOT list, fan-in at most two, exactly one NOT gate true off L: at least q gates below each other OR
+L-meta-1458	meta_complexity	helper	D-nenhuma	q >= 2, (q+1)-sets meeting pairwise in at most one: an AND/OR/NOT list of fan-in at most two, exactly one NOT gate true off one set, has at least m q + 1 gates
+L-meta-1459	meta_complexity	helper	D-nenhuma	q >= 2, (q+1)-sets pairwise meeting in at most one: AND/OR/NOT, fan-in at most two, exactly one NOT gate true off a set, on a thin gate: at least m q + 2 gates
+L-meta-1460	meta_complexity	helper	D-nenhuma	q >= 1, (q+1)-sets meeting pairwise in at most one, rows with no mutual pointing: an AND/OR list of fan-in at most two has at least m q two-input OR gates
+L-meta-1461	meta_complexity	helper	D-nenhuma	q >= 1, m >= 1, separated rows: AND/OR/NOT list, fan-in at most two, exactly one NOT gate false on co-sets and rows, set-ORs: at least m q + k + 2 gates
+L-meta-1462	meta_complexity	helper	D-nenhuma	Rows {p} on X and {p, f i} off X, from an antisymmetric domination choice f into B, meet their own set only at p and no two sets point at each other
+L-meta-1463	meta_complexity	helper	D-nenhuma	If 7 points A meet every set in at most two points, an antisymmetric relation and points f i in A off S i dominate every trace S i meet A
+L-meta-1464	meta_complexity	helper	D-nenhuma	If S i0 has at least three points and meets every other set in at most one, an antisymmetric relation and points f i of S i0 off S i dominate each trace
+L-meta-1465	meta_complexity	helper	D-nenhuma	Sets meeting pairwise in at most one, 7 points F meeting each in at most three, triple traces meeting in F: an antisymmetric relation dominates every trace
+L-meta-1466	meta_complexity	helper	D-nenhuma	q >= 2, plane of q^2 + q + 1 points, lines of q + 1: every set of at least 15 q - 8 points holds 7 meeting each line in at most two
+L-meta-1467	meta_complexity	helper	D-nenhuma	q >= 2, lines of q + 1 points, two meeting in exactly one, two points on one, a point off one: points b(i) off S i, never b(i) on S j and b(j) on S i
+L-meta-1468	meta_complexity	helper	D-nenhuma	q >= 2, plane, lines of q + 1 points: AND/OR/NOT list, fan-in at most two, exactly one NOT gate false on two true bits, line-ORs: at least m q + k + 2 gates
+L-meta-1469	meta_complexity	helper	D-nenhuma	q >= 2, m >= 1, n >= q + 3, a 7-set, at most two per set: AND/OR/NOT, fan-in at most two, exactly one NOT gate false on pairs: at least m q + k + 2 gates
+L-meta-1470	meta_complexity	helper	D-nenhuma	q >= 2, m >= 1, Y holding a set and a point off it: AND/OR/NOT list, fan-in at most two, exactly one NOT gate false when Y is hit: at least m q + k + 2 gates
+L-meta-1471	meta_complexity	helper	D-nenhuma	q >= 2, m >= 1, Y has 7 points, at most two per set: AND/OR/NOT, fan-in at most two, exactly one NOT gate false when Y is hit: at least m q + k + 2 gates
+L-meta-1472	meta_complexity	helper	D-nenhuma	q >= 2, m >= 1, Y has 7 points, at most three per set: AND/OR/NOT, fan-in at most two, exactly one NOT gate false when Y is hit: at least m q + k + 2 gates
+L-meta-1476	meta_complexity	helper	A1-clique[vertex cover]	Heawood graph (the Fano plane's point-line graph), given the n - 1 + cover bound as hypothesis: every AND/OR circuit for its edge function has at least 20 gates
+L-meta-1478	meta_complexity	helper	A1-clique[vertex cover]	Plane of order 3, given the n - 1 + cover bound as hypothesis: every AND/OR circuit for its point-line edge function has at least 38 gates
+L-pcx-001	proof_complexity	helper	A3-prova-ramificacao[resolution]	The resolution rule is sound
+L-pcx-002	proof_complexity	helper	A3-prova-ramificacao[resolution|refutation]	Resolution is sound: a refutable clause set is unsatisfiable
+L-pcx-003	proof_complexity	helper	D-nenhuma	The pigeonhole formula is satisfiable when pigeons fit
+L-pcx-004	proof_complexity	helper	D-nenhuma	The pigeonhole formula is unsatisfiable with more pigeons than holes
+L-pcx-005	proof_complexity	helper	A3-prova-ramificacao[resolution|refutation]	Resolution is complete
+L-pcx-006	proof_complexity	helper	A3-prova-ramificacao[resolution|refutation|tree-like]	Every unsatisfiable clause set has a refutation of length below 2^(n+1)
+L-pcx-007	proof_complexity	helper	D-nenhuma	Cook and Reckhow: NP is the class of languages with polynomially bounded proof systems
+L-pcx-008	proof_complexity	helper	A3-prova-ramificacao[resolution|refutation]	Ben-Sasson and Wigderson: short refutations give narrow refutations
+L-pcx-009	proof_complexity	helper	A3-prova-ramificacao[resolution|refutation]	Haken: resolution refutations of the pigeonhole formula are exponentially long
+L-pcx-010	proof_complexity	helper	D-nenhuma	If P = NP then NP is closed under complement
+L-pcx-011	proof_complexity	helper	A2-monotono[monotone] A3-prova-ramificacao[resolution|refutation]	Wide clause lemma: every refutation of the pigeonhole formula has a clause with 2(n+1)^2/9 monotone variables
+L-pcx-012	proof_complexity	helper	A3-prova-ramificacao[resolution|refutation] A5-sat-eth[cnf]	Res(+) is sound: a clause set with a refutation over linear equations is unsatisfiable
+L-pcx-013	proof_complexity	helper	A3-prova-ramificacao[resolution|refutation] A5-sat-eth[cnf]	Res(+) simulates resolution line by line
+L-pcx-014	proof_complexity	helper	A3-prova-ramificacao[refutation]	Every Res(+) refutation of the pigeonhole formula has a line of medium critical complexity
+L-pcx-015	proof_complexity	helper	A3-prova-ramificacao[refutation|tree-like]	TARGET (open problem): dag-like Res(+) refutations of the pigeonhole formula are superpolynomially long
+L-pcx-016	proof_complexity	helper	A3-prova-ramificacao[refutation]	Every Res(+) refutation of PHP 2 1 has at least two lines
+L-pcx-017	proof_complexity	helper	A3-prova-ramificacao[tree-like]	TARGET (open problem): Res(+) refutations of the pigeonhole formula are not polynomially bounded
+L-pcx-018	proof_complexity	helper	A3-prova-ramificacao[refutation] C-barreira[barrier]	Bridge: a Res(lin) refutation in the Search definitions gives a Res(+) refutation at most twice as long
+L-pcx-019	proof_complexity	helper	D-nenhuma	Obstruction: a single parity equation has any prescribed critical complexity on the pigeonhole variables
+L-pcx-020	proof_complexity	helper	A3-prova-ramificacao[refutation] A4-posto-comunicacao[rank]	Every Res(+) refutation of the bit pigeonhole formula has a line of rank at least a quarter of the holes
+L-pcx-021	proof_complexity	helper	D-nenhuma	The bit pigeonhole formula is unsatisfiable with more pigeons than holes
+L-pcx-022	proof_complexity	helper	D-nenhuma	TARGET (open in refereed work): Res(+) refutations of bit pigeonhole are not polynomially bounded
+L-pcx-023	proof_complexity	helper	A3-prova-ramificacao[refutation]	Baseline: a Res(+) refutation of bit pigeonhole with 2^l + 1 pigeons uses every one of its about n^3/2 clauses
+L-pcx-024	proof_complexity	helper	D-nenhuma	Polynomial calculus: a derived line times any polynomial is derivable within the degree of the product bound
+L-pcx-025	proof_complexity	helper	D-nenhuma	Polynomial calculus: weighted replay of a derivation under a polynomial substitution
+L-pcx-026	proof_complexity	helper	A3-prova-ramificacao[refutation]	Polynomial calculus is sound, and the bit pigeonhole polynomial system has no common zero
+L-pcx-027	proof_complexity	helper	A3-prova-ramificacao[refutation]	HARD LINK: functional pigeonhole has no polynomial calculus refutation over F2 of degree B when the holes number at least 2B - 1
+L-pcx-028	proof_complexity	helper	A3-prova-ramificacao[refutation]	Reduction: moment extension at every level below B rules out degree-B polynomial calculus refutations of functional pigeonhole
+L-pcx-029	proof_complexity	helper	D-nenhuma	HARD CORE: moment extension holds at level k when there are at least 2k + 1 holes
+L-pcx-030	proof_complexity	helper	A3-prova-ramificacao[resolution|refutation]	Non-vacuity of Haken's bound: a resolution refutation of the pigeonhole formula exists at every n
+L-pcx-031	proof_complexity	helper	D-nenhuma	Chain A: the bit decoder maps PC consequences of bit pigeonhole to PC consequences of functional pigeonhole
+L-pcx-032	proof_complexity	helper	D-nenhuma	Chain B: no nonzero row-linear polynomial is a low-degree PC consequence of bit pigeonhole
+L-pcx-033	proof_complexity	helper	A3-prova-ramificacao[refutation]	Chain C: a Res(+) refutation of bit pigeonhole gives a low-degree PC refutation with one block of extension variables per line
+L-pcx-034	proof_complexity	helper	A3-prova-ramificacao[refutation]	Chain D: removing blocks from a PC refutation leaves a nonzero row-linear consequence of bit pigeonhole
+L-pcx-035	proof_complexity	helper	A3-prova-ramificacao[refutation]	Chain E1: links B, C and D give the exponential bound for bit pigeonhole
+L-pcx-036	proof_complexity	helper	A3-prova-ramificacao[refutation]	Dag-like Res(+) refutations of bit pigeonhole have more than exp(n / (32768 log^2 n)) lines
+L-pcx-037	proof_complexity	helper	D-nenhuma	Chain E2: the exponential bound implies that Res(+) is not polynomially bounded on bit pigeonhole
+L-pcx-038	proof_complexity	helper	A3-prova-ramificacao[refutation] A4-posto-comunicacao[rank]	Block removal: a degree-D refutation with extension blocks gives the weight f in the degree-k(D+1) PC closure of the old system
+L-pcx-039	proof_complexity	helper	A3-prova-ramificacao[resolution|refutation]	Non-vacuity of the Res(+) bounds: bit pigeonhole has a Res(+) refutation whenever it is unsatisfiable
+L-pcx-040	proof_complexity	helper	A3-prova-ramificacao[refutation]	Non-vacuity of the polynomial calculus degree bound: two pigeons and one hole are refuted in degree 2
+L-pcx-041	proof_complexity	helper	A3-prova-ramificacao[refutation] A5-sat-eth[cnf]	General criterion: the size of a Res(+) refutation of a CNF bounds the dimension of any separated space of low-degree polynomials
+L-pcx-042	proof_complexity	helper	A3-prova-ramificacao[refutation] A5-sat-eth[cnf]	Degree to size: a CNF with no F2 polynomial calculus refutation of degree D needs Res(+) refutations of exp(D^2 / (1024 v)) lines
+L-pcx-043	proof_complexity	helper	D-nenhuma	Bounded-degree bipartite boundary expanders exist (n+1 pigeons, n holes)
+L-pcx-044	proof_complexity	helper	A2-monotono[monotone] A4-posto-comunicacao[rank] B-teoria-dos-numeros[modulo]	Monotone normalised rank: modulo a variable-closed subspace containing the Boolean multiples, dim(V_k / Z) / N(k) does not increase with k
+L-pcx-045	proof_complexity	helper	A3-prova-ramificacao[resolution|refutation] A5-sat-eth[cnf]	Res(+) is closed under restriction: a refutation of length S gives one of the restricted formula of length at most 2S
+L-pcx-046	proof_complexity	helper	A3-prova-ramificacao[refutation]	Pigeonhole on a boundary expander has no F2 polynomial calculus refutation of degree D when 2(D+1) is at most the expansion size
+L-pcx-047	proof_complexity	helper	A3-prova-ramificacao[refutation]	Re-typing: a Res(+) refutation of the pigeonhole formula gives one of the pigeonhole formula on any bipartite graph, at most twice as long
+L-pcx-048	proof_complexity	helper	A3-prova-ramificacao[resolution] A5-sat-eth[cnf]	TARGET: some unsatisfiable 3-CNFs have no polynomially bounded dag-like Res(+) refutations
+L-pcx-049	proof_complexity	helper	A3-prova-ramificacao[refutation]	Functional pigeonhole on a boundary expander of left degree d has no F2 polynomial calculus refutation of degree D when d D is at most the expansion size
+L-pcx-050	proof_complexity	helper	A3-prova-ramificacao[resolution|refutation]	Non-vacuity of L-pcx-017: a Res(+) refutation of the pigeonhole formula exists at every n, of length below 2^(n(n+1)+1)
+L-pcx-051	proof_complexity	helper	A3-prova-ramificacao[refutation] A5-sat-eth[cnf]	Res(k,+) with full semantic weakening is trivial: every unsatisfiable CNF of width at most k with m clauses is refuted in 2m + 1 lines
+L-pcx-052	proof_complexity	helper	A3-prova-ramificacao[refutation] A5-sat-eth[cnf]	Res(1,+) is Res(+): refutations of the same length exist in both systems
+L-pcx-053	proof_complexity	helper	A3-prova-ramificacao[refutation]	Baseline for weak pigeonhole: a Res(+) refutation of PHP m N has at least exp(D^2 / (256 b m)) / 2 lines when some degree-b graph expands sets up to 2(D+1)
+L-pcx-054	proof_complexity	helper	A3-prova-ramificacao[resolution|refutation]	TARGET: resolution over conjunctions of at most k parity equations (termwise weakening) is not polynomially bounded on functional pigeonhole, for every k
+L-pcx-055	proof_complexity	helper	A3-prova-ramificacao[resolution|refutation]	Non-vacuity of L-pcx-054: functional pigeonhole on any graph with more pigeons than holes has a Res(k,+) refutation, for every k at least 1
+L-pcx-056	proof_complexity	helper	A3-prova-ramificacao[refutation] A5-sat-eth[cnf]	Strength: Res(k,+) contains Res(+) for every k >= 1, at equal length
+L-pcx-057	proof_complexity	helper	A3-prova-ramificacao[resolution|refutation] A5-sat-eth[cnf]	Strength: Res(k,+) contains k-DNF resolution Res(k), line for line
+L-pcx-058	proof_complexity	helper	D-nenhuma	Strength: termwise weakening contains adding terms and projection
+L-pcx-059	proof_complexity	helper	A3-prova-ramificacao[refutation]	TARGET: Res(k,+) with k growing like log n is not polynomially bounded on functional pigeonhole
+L-pcx-060	proof_complexity	helper	A5-sat-eth[cnf]	TARGET: for every k some unsatisfiable 3-CNFs have no polynomially bounded Res(k,+) refutations
+L-pcx-061	proof_complexity	helper	A3-prova-ramificacao[refutation]	TARGET: Res(k,+) (termwise weakening) is not polynomially bounded on bit pigeonhole, for every k
+L-pcx-062	proof_complexity	helper	A3-prova-ramificacao[refutation]	Red team restatement of L-pcx-017 with the proof system written out rule by rule (no project definition) is equivalent to it
+L-pcx-063	proof_complexity	helper	D-nenhuma	Strength: Res(k,+) splits a term on any linear form in five lines
+L-pcx-064	proof_complexity	helper	D-nenhuma	Strength: every sound case split is derivable in Res(k,+), in at most 3(k+1)^c lines
+L-pcx-065	proof_complexity	helper	A3-prova-ramificacao[refutation] A4-posto-comunicacao[rank] A5-sat-eth[cnf]	Low F2 degree does not bound Res(+) rank: constant-width, constant-degree CNFs whose Res(+) refutations have a line of linear rank
+L-pcx-066	proof_complexity	helper	A3-prova-ramificacao[refutation] A5-sat-eth[cnf]	Sanity upper bound: Res(2,+) refutes a four-variable formula in 11 lines, with a cut on a two-equation term
+L-pcx-068	proof_complexity	helper	A3-prova-ramificacao[refutation]	Res(k,+) (termwise weakening) is not polynomially bounded on functional pigeonhole formulas on bipartite graphs, for every k (corrects the title of L-pcx-054)
+L-pcx-069	proof_complexity	helper	A3-prova-ramificacao[refutation]	Res(k,+) with k up to about log n is not polynomially bounded on functional pigeonhole formulas on bipartite graphs (corrects the title of L-pcx-059)
+L-pcx-070	proof_complexity	helper	A3-prova-ramificacao[resolution|refutation]	Pointwise: a list is a Res(+) refutation of the pigeonhole formula exactly when it meets the rule-by-rule description of L-pcx-062
+L-pcx-072	proof_complexity	helper	A3-prova-ramificacao[refutation] A4-posto-comunicacao[rank] A5-sat-eth[cnf]	Quadratic size at constant F2 degree: constant-width, constant-degree CNFs whose dag-like Res(+) refutations have at least n^2 / c lines
+L-pcx-074	proof_complexity	helper	A3-prova-ramificacao[resolution|refutation] A5-sat-eth[cnf]	Class bound: Res(+) refutations of an inner-product lift with few cross-block incidences per line give resolution width 3(w - 1 + I0)
+L-pcx-075	proof_complexity	helper	A3-prova-ramificacao[resolution|refutation] A4-posto-comunicacao[rank]	Recombination in rank form: refutations on the two sides of a hyperplane give a Res(+) refutation of the same rank
+L-pcx-093	proof_complexity	helper	A3-prova-ramificacao[resolution|refutation]	Probe: the covering formula CS has least resolution width 3 on the 5-cycle with 3 labels and 4 on two disjoint triangles with 4 labels
+L-pcx-095	proof_complexity	helper	A3-prova-ramificacao[resolution|refutation]	Probe: the covering formula CS on two disjoint triangles with 3 labels has least resolution width 4, one above its widest axiom
+L-pcx-097	proof_complexity	helper	A1-clique[independent set] A3-prova-ramificacao[resolution|refutation] A5-sat-eth[cnf]	Probe: the CNF for an AND-count circuit with tau - 1 gates fitting the partial function has least resolution width 3 on K3 and 4 on P4
+L-pcx-100	proof_complexity	helper	A1-clique[independent set] A3-prova-ramificacao[resolution|refutation] A5-sat-eth[cnf]	Probe: NOT (on the 5-cycle with 2 gates, the AND-count CNF with every output-vertex variable set to 0 has least resolution width 4)
+L-pcx-101	proof_complexity	helper	A1-clique[vertex cover] A3-prova-ramificacao[resolution|refutation]	Probe: the formula 'vertex cover of size tau - 1' has least resolution width tau on the Petersen graph (6) and on an 11-vertex graph W (7)
+L-pcx-103	proof_complexity	helper	A3-prova-ramificacao[resolution|refutation]	Probe: the counter-encoded cover formula has least width 3 and F2 degree 3 on Petersen, width 3 and degree 4 on K_(4,4) side by side
+L-pcx-105	proof_complexity	helper	A3-prova-ramificacao[resolution|refutation]	Probe: counter-encoded cover formula: F2 degree 3 on K_(4,4) interleaved; degree 4 and a width-3 refutation on K_(6,6) side by side
+L-pcx-107	proof_complexity	helper	D-nenhuma	Probe: decision-tree leaf count of 'cover of size tau - 1': F(tau + 4) - 2 on paths and cycles, 2^k + k on spiders, at most 2^(tau + 1) - 1
+L-pcx-109	proof_complexity	helper	D-nenhuma	Probe: decision-tree leaf count of 'cover of size tau - 1' lies between C(tau + 2, 2) and 2^(tau + 1) - 1, with both equality cases named

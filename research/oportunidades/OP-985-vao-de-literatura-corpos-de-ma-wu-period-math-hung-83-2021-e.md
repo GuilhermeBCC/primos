@@ -85,6 +85,15 @@ Estado do vão: o corpo de Ma–Wu (5.16) segue não lido. A cota de que o lab p
 apoios: LWY v1, com o enunciado lido; Zhang JNT 2024, com o uso lido; e a prova própria excedente da
 T-292, conferida pelo crítico. Falta só fechar o tipo I por fonte lida ou por prova escrita completa (T-293).
 
+## Andamento 2026-11-23 — T-293: Vaaler e Fouvry–Iwaniec também não abrem
+
+[relato: `RES-T-293` §4 e `propostas.md` C1 (executor `cientista-t293`); o 403 foi reproduzido pelo `integrador-t293` (`curl -s -o /dev/null -w "%{http_code}" -m 20` na URL de `ams.org` do artigo de Vaaler, Bull. AMS 12 (1985): `403`; controle positivo, o mesmo comando em `arxiv.org/abs/2105.10844`: `200`)]
+
+- `T-293` tentou abrir Vaaler (Bull. AMS 1985) em `ams.org`: HTTP 403 a `curl` e ao `WebFetch`. Nenhuma rota de contorno foi tentada.
+- A busca de Fouvry–Iwaniec (J. Number Theory 33 (1989) 311–333, Lema 1), pelo título completo, autores, ano e páginas, devolveu só referências, o registro MaRDI `Q1262889` e o zbMATH `Zbl 0687.10028`, sem texto.
+- Graham–Kolesnik (livro, Teoremas A.6 e 2.2) não foi obtido.
+- O vão é o mesmo (acesso institucional) e agora cobre **três** fontes além de Ma–Wu e do LWY publicado: o original de Vaaler, o de Fouvry–Iwaniec e o livro de Graham–Kolesnik, isto é, a leitura "no original" dos três lemas de `RES-T-292` §4.6. `T-293` fechou Perron e substituiu Fouvry–Iwaniec por prova própria (`α = β = 1`), mas a leitura de Vaaler e de van der Corput no original continua pendente aqui (`RC-T-293`, achado 1). A proposta B1 do executor (tarefa de leitura por quem tem acesso) foi recusada como tarefa pelo crítico e absorvida por esta oportunidade.
+
 ## Decisão
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

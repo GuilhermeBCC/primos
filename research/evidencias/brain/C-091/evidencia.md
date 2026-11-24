@@ -61,6 +61,10 @@ Atualização `T-290` (2026-11-23), origem `OP-981`, parecer `RC-T-290` (sem blo
 - Conferência numérica compatível, não independente do crivo do executor, até `x = 8e15` (`RES-T-290` §6); a anomalia de `4,11σ` foi explicada por medida em `RC-T-290`. O comando que o integrador rodou foi `node research/tarefas/T-290/outbox/codigo/expoentes-prop41.js` (saída igual à guardada em `tabelas/`).
 - Este dossiê continua sem promoção a claim; o rigor segue o que o dossiê declara.
 
+Atualização `T-293` (2026-11-23), parecer `RC-T-293` (sem bloqueante). Mesmas restrições: não toca o enunciado, `estado_epistemico`, `rigor` nem `legado_*`.
+
+- A condição "condicional à Proposição 4.1 de LWY" da nota de `T-290` segue **sem promoção**. `RES-T-293` fechou a separação por Perron (custo `2F ≈ 1,2·ln x`, erro `≪ x^(−1/2+ε)`, cláusula 1 do critério de morte não disparada) e substituiu a contagem de Fouvry–Iwaniec por prova direta **só para `α = β = 1`**, que é o que a derivação usa. **Pendência de Perron e de Fouvry–Iwaniec fechada; a leitura de Vaaler e de van der Corput no original continua aberta** (`OP-985`): nenhum original foi lido (HTTP 403 em Vaaler, reproduzido pelo integrador; Graham–Kolesnik é livro), os enunciados vêm de fontes secundárias e a cláusula 2 do critério de morte não pôde disparar sem leitura. A fonte analítica da constante `1,1048986` de `θ = 1/2` depende dessa derivação e do Teorema A de `RES-T-288`. Dossiê continua sem promoção a claim; o rigor segue o que o dossiê declara.
+
 
 ## Proveniência e reprodução
 

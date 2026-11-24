@@ -4,14 +4,14 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-299
-estado_operacional: em_conformidade
+estado_operacional: concluida
 papel: agente-cientifico
 lab: research/labs/p007-lei-parabolica-r3
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: Abandona se, montada a cadeia, algum passo ficar sem fonte (nem prova no repositorio revista por critico, nem teorema publicado lido no original), alem das caixas-pretas declaradas; ou se o enunciado que as pecas provam diferir do enunciado da forma fechada (normalizacao, faixa de theta ou de N). Vira rascunho de claim se a cadeia fechar.
 criado_em: 2026-11-24T16:34:07.217Z
-atualizado_em: 2026-11-24T18:44:34.766Z
+atualizado_em: 2026-11-24T18:47:42.010Z
 ---
 
 # T-299 — Montar a prova completa da forma fechada C_inf (P-007) e o rascunho de claim para a barra (OP-981)

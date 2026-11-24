@@ -1,0 +1,225 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Mapa Primos e Grafos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: um mapa clicável no topo; abaixo, duas colunas de fichas (literatura | projeto) que viram uma em tela estreita. */
+:root{
+  --bg:#f3f5f8; --surface:#ffffff; --fg:#141a22; --muted:#596273; --line:#c7cdd6; --line-soft:#e2e6ec;
+  --lit:#0d7566; --lit-bg:#e2f3f0; --proj:#a95a0b; --proj-bg:#fbefe1; --bad:#ae2a20; --bad-bg:#fbe7e5; --warn:#8a6a00; --warn-bg:#fbf3d6;
+  --node:#ffffff; --node-sel:#141a22; --node-sel-fg:#ffffff;
+  --f-display:"Space Grotesk",ui-sans-serif,system-ui,sans-serif;
+  --f-body:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e1217; --surface:#161b22; --fg:#e5e9ef; --muted:#9aa4b2; --line:#39424e; --line-soft:#232a33;
+  --lit:#55c7b3; --lit-bg:#12302b; --proj:#f0a552; --proj-bg:#33240f; --bad:#f08a80; --bad-bg:#3a1714; --warn:#e8c95a; --warn-bg:#2f2a12;
+  --node:#1b212a; --node-sel:#e5e9ef; --node-sel-fg:#0e1217; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1217; --surface:#161b22; --fg:#e5e9ef; --muted:#9aa4b2; --line:#39424e; --line-soft:#232a33;
+  --lit:#55c7b3; --lit-bg:#12302b; --proj:#f0a552; --proj-bg:#33240f; --bad:#f08a80; --bad-bg:#3a1714; --warn:#e8c95a; --warn-bg:#2f2a12;
+  --node:#1b212a; --node-sel:#e5e9ef; --node-sel-fg:#0e1217; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:2rem 4rem}
+.wrap{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:2rem}
+h1,h2,h3{font-family:var(--f-display);font-weight:600;text-wrap:balance;margin:0;letter-spacing:-0.01em}
+h1{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.1}
+h2{font-size:1.35rem}
+h3{font-size:1rem;line-height:1.35}
+p{margin:0}
+.lede{color:var(--muted);max-width:68ch}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.mapbox{background:var(--surface);border:1px solid var(--line-soft);border-radius:14px;padding:1rem;overflow-x:auto}
+.mapbox svg{display:block;width:100%;min-width:560px;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:1.25rem;font-size:13px;color:var(--muted);align-items:center}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.sw{display:inline-block;width:28px;height:0;border-top:2px solid var(--line)}
+.sw.p{border-top:2px dashed var(--proj)}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{font:500 13px var(--f-body);border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:6px 12px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.chip:focus-visible,.node:focus-visible{outline:2px solid var(--lit);outline-offset:2px}
+.status{font-size:13px;color:var(--muted)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem;align-items:start}
+@media (max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
+.col{display:flex;flex-direction:column;gap:12px;min-width:0}
+.colhead{display:flex;flex-direction:column;gap:4px;padding-bottom:8px;border-bottom:2px solid var(--lit)}
+.col.proj .colhead{border-bottom-color:var(--proj)}
+.card{background:var(--surface);border:1px solid var(--line-soft);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pair{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.badge{font:500 12px var(--f-body);border-radius:6px;padding:2px 8px;white-space:nowrap}
+.b-ok{background:var(--lit-bg);color:var(--lit)}
+.b-adj{background:var(--warn-bg);color:var(--warn)}
+.b-syn{background:var(--line-soft);color:var(--fg)}
+.b-proj{background:var(--proj-bg);color:var(--proj)}
+.b-bad{background:var(--bad-bg);color:var(--bad)}
+.body{color:var(--fg)}
+.note{font-size:13.5px;color:var(--muted)}
+.note b{color:var(--fg);font-weight:600}
+.src{font-size:13px;display:flex;flex-wrap:wrap;gap:4px 12px}
+.src a{color:var(--lit);text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
+.col.proj .src a{color:var(--proj)}
+code,.path{font-family:var(--f-mono);font-size:12.5px;overflow-wrap:anywhere}
+.path{color:var(--muted)}
+.method{background:var(--surface);border:1px solid var(--line-soft);border-radius:14px;padding:1.25rem 1.5rem;display:flex;flex-direction:column;gap:10px}
+.method ul{margin:0;padding-left:1.2rem;display:flex;flex-direction:column;gap:6px;color:var(--muted)}
+.method li b{color:var(--fg);font-weight:600}
+.empty{color:var(--muted);font-size:14px;padding:12px 0}
+@media (prefers-reduced-motion:no-preference){.card{transition:opacity .15s}}
+</style>
+
+<div class="wrap">
+  <header style="display:flex;flex-direction:column;gap:10px">
+    <div class="eyebrow">Teoria dos números · combinatória · grafos</div>
+    <h1>Mapa primos e grafos</h1>
+    <p class="lede">Seis áreas e as pontes entre elas. À esquerda, relações clássicas da literatura, cada uma conferida em fontes publicadas. À direita, relações que o projeto do Guilherme registrou, com o status que cada uma tem hoje.</p>
+  </header>
+
+  <section style="display:flex;flex-direction:column;gap:12px" aria-label="Mapa">
+    <div class="mapbox"><svg id="map" viewBox="0 0 680 400" role="img" aria-labelledby="mt md"><title id="mt">Mapa das seis áreas</title><desc id="md">Linhas cinzas são relações da literatura; linhas tracejadas laranja são relações registradas no projeto.</desc></svg></div>
+    <div class="legend">
+      <span><i class="sw"></i>literatura</span>
+      <span><i class="sw p"></i>registrada no projeto</span>
+      <span>linha mais grossa = mais relações</span>
+    </div>
+    <div class="controls" role="group" aria-label="Filtros">
+      <button class="chip" id="f-all" aria-pressed="true">Todas as áreas</button>
+      <span id="f-areas" style="display:contents"></span>
+    </div>
+    <p class="status" id="status" aria-live="polite"></p>
+  </section>
+
+  <div class="cols">
+    <section class="col lit" aria-labelledby="h-lit">
+      <div class="colhead"><h2 id="h-lit">Literatura</h2><p class="note">Conferida em 2026-11-24 por busca na web. Profundidade: <b>[LIDO — trechos de busca]</b>, salvo onde a ficha diz outra coisa.</p></div>
+      <div id="lit"></div>
+    </section>
+    <section class="col proj" aria-labelledby="h-proj">
+      <div class="colhead"><h2 id="h-proj">No projeto</h2><p class="note">Achadas com <code>grep</code> no repositório. O status é o que o arquivo declara, não um parecer novo.</p></div>
+      <div id="proj"></div>
+    </section>
+  </div>
+
+  <section class="method" aria-labelledby="h-met">
+    <h2 id="h-met">Como foi conferido</h2>
+    <ul>
+      <li><b>Literatura:</b> uma busca por relação, lendo os trechos que a busca devolveu. Nenhum artigo foi lido por inteiro aqui, então as fichas afirmam o que as fontes dizem e nunca o que elas deixam de dizer.</li>
+      <li><b>"Confirmado com ajuste"</b> quer dizer que a fonte confirma a relação, mas corrige um detalhe da versão anterior do mapa. O ajuste está escrito na ficha.</li>
+      <li><b>"Síntese"</b> marca uma ponte que as fontes sustentam por partes, sem que nenhuma delas a enuncie inteira.</li>
+      <li><b>Projeto:</b> as linhas do <code>fontes-legadas/brain/REGISTRY.md</code> vieram de <code>grep -nE "^\| *C-0NN"</code>. As notas de lab vieram de <code>grep -rn</code> em <code>research/labs/</code>. Uma marca ✅ no REGISTRY é status do legado e não significa que a entidade passou pela barra de evidência (AGENTS.md §2.5).</li>
+      <li><b>Números conferidos por conta:</b> as fichas de e e de √e trazem números de simulação e de soma em Node rodados na conversa de 2026-11-24. São conferência, não fonte.</li>
+      <li><b>Fora do mapa:</b> relações que existem mas não foram conferidas aqui. O mapa não diz que elas não existem.</li>
+    </ul>
+  </section>
+</div>
+
+<script>
+const AREAS={P:'Primos',Z:'Zeta',B:'Binomiais',L:'Polinômios',C:'Combinatória',G:'Grafos'};
+const POS={Z:[125,100],P:[340,100],B:[555,100],C:[125,300],G:[340,300],L:[555,300]};
+const SUB={Z:'produto de Euler',P:'fatoração única',B:'triângulo de Pascal',C:'permutações, e, n!',G:'ciclos, matrizes',L:'séries geradoras'};
+const W=170,H=56;
+const S={ok:['b-ok','confirmado'],adj:['b-adj','confirmado com ajuste'],syn:['b-syn','síntese'],der:['b-syn','derivação curta']};
+const LIT=[
+{a:'P',b:'Z',t:'Produto de Euler',d:'ζ(s) é a soma sobre todos os n e também o produto de 1/(1−p^−s) sobre os primos. A ponte vem da fatoração única.',s:'ok',n:'Euler (1737). Com s = 1 os dois lados divergem, e Euler tirou daí que a soma dos 1/p diverge. A versão rigorosa é posterior (Kronecker).',src:[['Wikipedia: divergência de Σ1/p','https://en.wikipedia.org/wiki/Divergence_of_the_sum_of_the_reciprocals_of_the_primes'],['cut-the-knot','https://www.cut-the-knot.org/proofs/AfterEuler.shtml']]},
+{a:'P',b:'Z',t:'Polo em s = 1 e zeros',d:'O polo de ζ em s = 1 dá infinitos primos. ζ não ter zeros na reta Re(s) = 1 dá o Teorema dos Números Primos.',s:'ok',n:'Hadamard e de la Vallée Poussin, 1896, de forma independente, sobre o trabalho de Riemann.',src:[['MIT 18.785, notas 16','https://math.mit.edu/classes/18.785/2019fa/LectureNotes16.pdf'],['Wikipedia: PNT','https://www.wikipedia.org/wiki/Prime_number_theorem']]},
+{a:'P',b:'B',t:'p divide C(p,k)',d:'Para p primo e 0 < k < p, p divide C(p,k). Logo (a+b)^p ≡ a^p + b^p mod p, e daí sai o pequeno teorema de Fermat por indução.',s:'ok',n:'A prova por indução é atribuída a Euler.',src:[['Wikipedia: provas do pequeno teorema de Fermat','https://Www.wikipedia.org/wiki/Proofs_of_Fermat%27s_little_theorem'],['John D. Cook','https://www.johndcook.com/blog/2017/09/14/pascals-triangle-and-fermats-little-theorem/']]},
+{a:'P',b:'B',t:'Lucas e Kummer',d:'Lucas: C(n,k) mod p é o produto dos binomiais dos dígitos em base p. Kummer: a potência de p que divide C(m+n,m) é o número de "vai-um" ao somar m e n em base p.',s:'ok',n:'Kummer 1852, Lucas 1878. Generalizado para potências de primo por Davis–Webb e Granville.',src:[['Wikipedia: Kummer','https://en.wikipedia.org/wiki/Kummer%27s_theorem'],['Wikipedia: Lucas','https://en.wikipedia.org/wiki/Lucas%27s_theorem'],['Granville, Lucas mod p^k','https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/granville-ocr.pdf']]},
+{a:'P',b:'B',t:'Legendre, Erdős e Bertrand',d:'A fórmula de Legendre dá a potência de p em n!. Aplicada a C(2n,n), junto com cotas para C(2n,n), ela prova que sempre existe primo entre n e 2n.',s:'adj',n:'<b>Ajuste:</b> a prova elementar é de Erdős (1932). Ela usa cota inferior e superior de C(2n,n), e os casos pequenos são checados à mão.',src:[['Wikipedia: prova do postulado de Bertrand','https://en.wikipedia.org/wiki/Proof_of_Bertrand%27s_postulate'],['Chvátal, notas','https://kam.mff.cuni.cz/~chvatal/bertrand.pdf']]},
+{a:'P',b:'L',t:'Teste AKS',d:'n é primo exatamente quando (x − a)^n ≡ x^n − a mod n, para a coprimo com n. Isso vira um teste determinístico em tempo polinomial.',s:'adj',n:'<b>Ajuste:</b> o algoritmo real testa a congruência módulo (x^r − 1, n), com r pequeno. A forma direta custa tempo proporcional a n. Agrawal, Kayal, Saxena, Annals 160 (2004).',src:[['Annals: PRIMES is in P','https://annals.math.princeton.edu/2004/160-2/p12'],['Wikipedia: AKS','https://en.wikipedia.org/wiki/AKS_primality_test']]},
+{a:'P',b:'L',t:'Polinômios ciclotômicos',d:'Um primo que divide Φn(b) divide n ou é ≡ 1 mod n. Um argumento à moda de Euclides dá infinitos primos ≡ 1 mod n.',s:'adj',n:'<b>Ajuste:</b> a regra exata é "divide n ou é ≡ 1 mod n", e não um "quase sempre". É o caso a = 1 de Dirichlet, com prova algébrica.',src:[['Dotsenko, TCD','https://www.maths.tcd.ie/~vdots/teaching/files/MA2316-1314/Cyclotomic.pdf'],['arXiv 2508.13165','https://arxiv.org/pdf/2508.13165']]},
+{a:'P',b:'L',t:'Primos de polinômios',d:'Sobre F_q, polinômios mônicos irredutíveis fazem o papel de primos. Gauss conta os de grau n exatamente.',s:'adj',n:'<b>Ajuste:</b> a contagem exata é (1/n)·Σ_{d|n} μ(d) q^{n/d}. O valor q^n/n é só o termo principal.',src:[['Chebolu–Mináč, arXiv 1001.0409','https://arxiv.org/pdf/1001.0409']]},
+{a:'P',b:'C',t:'Anatomia de inteiros e permutações',d:'Os fatores primos de um inteiro sorteado e os ciclos de uma permutação sorteada têm estatísticas paralelas: Erdős–Kac, maior fator e maior ciclo, e assim por diante.',s:'adj',n:'<b>Ajuste:</b> a janela (y, y^e] com média de um primo foi ilustração minha nesta conversa, não citação. Livro: A. e J. Granville, <i>Prime Suspects</i>.',src:[['Ford, notas de curso','https://ford126.web.illinois.edu/Anatomy_lectnotes.pdf'],['Granville, E-JC','https://www.combinatorics.org/ojs/index.php/eljc/article/download/v13i1r107/pdf'],['Physics World','https://physicsworld.com/?p=86305']]},
+{a:'P',b:'G',t:'Zeta de Ihara',d:'Um grafo tem zeta própria: produto de Euler sobre ciclos primos, isto é, fechados, sem volta e primitivos. Os polos dão um Teorema dos Números Primos de grafos.',s:'ok',n:'A fórmula de determinante de Ihara mostra que é o inverso de um polinômio. Sunada: um grafo regular é Ramanujan se e só se sua zeta satisfaz uma Hipótese de Riemann análoga.',src:[['Wikipedia: Ihara','https://en.wikipedia.org/wiki/Ihara_zeta_function'],['Terras, survey','https://mathweb.ucsd.edu/~aterras/msripaper.pdf']]},
+{a:'P',b:'G',t:'Grafos de Paley',d:'Vértices são os elementos de F_q, com aresta quando a diferença é um quadrado não nulo.',s:'adj',n:'<b>Ajuste:</b> vale para q potência de primo com q ≡ 1 mod 4, condição que torna −1 um quadrado e o grafo não direcionado. É fortemente regular.',src:[['Wikipedia: Paley','https://en.wikipedia.org/wiki/Paley_graph'],['arXiv 1702.00285','https://arxiv.org/pdf/1702.00285']]},
+{a:'P',b:'G',t:'Grafos de Ramanujan (LPS)',d:'Lubotzky–Phillips–Sarnak (1988) constroem grafos (p+1)-regulares ótimos a partir de dois primos p, q ≡ 1 mod 4 e de quatérnios inteiros.',s:'ok',n:'Margulis achou construções parecidas de forma independente. A condição de Legendre muda de fonte para fonte.',src:[['Notas UIUC','https://courses.engr.illinois.edu/cs598sgt/sp2015/LPS.pdf'],['Stier, Berkeley','https://math.berkeley.edu/~zstier/LPSRamanujanGraphs.pdf']]},
+{a:'Z',b:'C',t:'Fórmula exponencial',d:'1/(1−x) = exp(Σ x^k/k): permutação é conjunto de ciclos. log ζ(s) = Σ_p Σ_k p^(−ks)/k tem a mesma forma.',s:'syn',n:'As duas identidades estão confirmadas. O paralelo entre elas não aparece enunciado inteiro em nenhuma fonte achada.',src:[['Wikipedia: fórmula exponencial','https://www.wikipedia.com/wiki/Exponential_formula'],['arXiv 1409.2562','https://arxiv.org/pdf/1409.2562']]},
+{a:'Z',b:'L',t:'Zeta sobre corpos finitos',d:'A zeta dos polinômios mônicos sobre F_q é 1/(1 − qT). Para curvas sobre corpos finitos, a Hipótese de Riemann análoga está provada.',s:'der',n:'<b>Derivação curta:</b> há q^n mônicos de grau n, então Σ q^n T^n = 1/(1 − qT). Nenhuma fonte achada trata F_q[T] direto. Weil provou o caso de curvas e Deligne (1974) o caso geral.',src:[['Wikipedia: conjecturas de Weil','https://www.Wikipedia.com/wiki/Weil_conjectures'],['Milne, arXiv 1509.00797','https://arxiv.org/pdf/1509.00797']]},
+{a:'B',b:'C',t:'Inclusão–exclusão e n!/e',d:'Uma soma alternada de binomiais conta permutações sem ponto fixo. O resultado é o inteiro mais próximo de n!/e.',s:'ok',n:'OEIS A000166. ⌊e·n!⌋ (listas sem repetição) foi conferido por contagem nesta conversa, para n de 1 a 8. A ficha A000522 não foi aberta.',src:[['Wikipedia: desarranjo','https://en.wikipedia.org/wiki/Derangement'],['OEIS A000166','https://oeis.org/A000166']]},
+{a:'C',b:'L',t:'e pela série de Taylor: 1/n! como chance',d:'e^x = Σ x^n/n!, e com x = 1 vem e = Σ 1/n!. Cada 1/n! é uma chance: n sorteios uniformes saírem em ordem crescente, ou n sorteios somarem menos que 1. Somar as chances de "o jogo ainda não parou" dá a duração média do jogo, e essa média é e.',s:'ok',n:'A soma passa de 1 porque é uma <b>média</b>, não uma probabilidade. O resultado "média de sorteios até a soma passar de 1 é e" é um problema do Putnam de 1958, segundo o trecho de busca. Conferido por simulação com 2 milhões de rodadas: média 2,71777 (até a ordem quebrar) e 2,71719 (até a soma passar de 1), contra e = 2,71828.',src:[['ProofWiki','https://www.proofwiki.org/wiki/Number_of_Random_Fractional_Reals_whose_Total_Exceeds_1'],['cut-the-knot','https://www.cut-the-knot.org/Probability/RoadToOne.shtml'],['MathWorld','https://mathworld.wolfram.com/UniformSumDistribution.html']]},
+{a:'B',b:'C',t:'√e e o triângulo de Pascal',d:'√e = e^(1/2) = Σ 1/(2^n·n!): o 2^n vem do expoente 1/2, não de tirar a raiz de cada termo. Ao elevar essa série ao quadrado (produto de Cauchy), o termo n vira (1/(2^n·n!))·Σ_k C(n,k). A linha n de Pascal soma 2^n, que cancela o 2^n de baixo e devolve 1/n!, a série de e.',s:'ok',n:'É o caso x = y = 1/2 da prova padrão de e^x·e^y = e^(x+y), em que o teorema binomial agrupa os termos do produto. A raiz não entra termo a termo: Σ 1/√(n!) dá 3,4695, e √e = 1,6487. Conferido por conta para n = 2, 3 e 4, termo a termo. <b>Aviso:</b> √e = 1,6487 fica perto de ζ(2) = 1,6449, mas não são iguais (diferença 0,0038). Nenhuma fórmula ligando os dois foi procurada.',src:[['Book of Proofs','https://bookofproofs.github.io/branches/analysis/functional-equation-of-the-exponential-function-proof.html'],['Oxford, notas de análise','https://courses.maths.ox.ac.uk/mod/resource/view.php?id=8144']]},
+{a:'B',b:'L',t:'Teorema binomial e Sierpinski',d:'(1+x)^n gera a linha n de Pascal. Pascal mod 2 tende ao triângulo de Sierpinski, de dimensão log 3 / log 2.',s:'ok',n:'Para Pascal mod p a dimensão é ln[p(p+1)/2] / ln p (Reiter, 1993, visto só em trecho de busca).',src:[['OEIS A047999','https://oeis.org/A047999'],['Wikipedia: fractais por dimensão','https://en.wikipedia.org/wiki/List_of_fractals_by_Hausdorff_dimension']]},
+{a:'B',b:'G',t:'Polinômio de cliques (Hoede–Li)',d:'O polinômio de cliques de G é o polinômio de independência do complemento. Em grafo cordal ele se escreve com linhas de Pascal.',s:'ok',n:'Hoede e Li, Discrete Math. 125 (1994) 219–228. A parte "linhas de Pascal em cordais" foi conferida no texto completo pelo lab do projeto (ficha ao lado).',src:[['Repositório UTwente','https://research.utwente.nl/en/publications/clique-polynomials-and-independent-set-polynomials/'],['MathWorld','https://mathworld.wolfram.com/CliquePolynomial.html']]},
+{a:'C',b:'G',t:'Permutação como grafo de ciclos',d:'Desenhando i → σ(i), toda permutação vira um grafo feito só de ciclos disjuntos. Os números de Stirling de primeira espécie contam permutações pelo número de ciclos.',s:'ok',n:'A função geradora (1/(1−x))^y dá os números de Stirling.',src:[['arXiv 1409.2562','https://arxiv.org/pdf/1409.2562'],['Fink, QMUL','https://webspace.maths.qmul.ac.uk/a.fink/enumcombi/notes04.pdf']]},
+{a:'C',b:'G',t:'Ciclos pela matriz',d:'O traço de A^k conta os passeios fechados de comprimento k, e é igual à soma dos λ^k dos autovalores.',s:'ok',n:'Passeio fechado não é ciclo: ele pode repetir vértice.',src:[['Reiner, UMN','https://www-users.cse.umn.edu/~reiner/Classes/Matrices.pdf'],['UC Davis','https://www.math.ucdavis.edu/~anne/SQ2014/walks.pdf']]},
+{a:'G',b:'L',t:'Polinômios de grafo',d:'Cromático, característico, de independência, de cliques, de emparelhamentos e Tutte: cada um guarda contagens do grafo nos coeficientes.',s:'ok',n:'O cromático é especialização do Tutte. O de independência no grafo de linhas dá o de emparelhamentos.',src:[['Dong, arXiv 2007.05217','https://arxiv.org/pdf/2007.05217'],['Ellis-Monaghan–Merino','https://arxiv.org/pdf/0806.4699']]},
+{a:'C',b:'L',t:'Funções geradoras',d:'Contar vira ler coeficientes de uma série. e^x = Σ x^n/n! é a série exponencial de conjuntos.',s:'ok',n:'Clássico. Fonte de entrada aberta só por título e trecho.',src:[['arXiv 2205.00879','https://arxiv.org/pdf/2205.00879']]}
+];
+const PS={leg:['b-proj','✅ no legado'],part:['b-adj','🟡 parcial'],known:['b-ok','conhecido na literatura'],ret:['b-bad','retratado'],refut:['b-bad','refutado por contraexemplo'],pend:['b-bad','retratação pendente'],aberto:['b-adj','em teste']};
+const PROJ=[
+{a:'P',b:'G',id:'C-021',t:'Crivo de primos ↔ crivo de cliques',d:'O registro diz que o crivo dos primos e o crivo das cliques são o mesmo problema, com curvatura k(k−1)/((k−2)(k−3)). Os quatro pilares citados são espectral, roda, curvatura e Ihara PNT, com 8 grafos de Paley Ramanujan.',st:['leg'],n:'O dossiê de migração está <code>em_revisao</code> e há um parecer crítico em <code>research/revisoes/RC-PSQ-C-021-…</code>. Isso não passou pela barra.',path:'fontes-legadas/brain/REGISTRY.md:117 · research/linhagens/psq/PSQ-c-021-isomorfismo-crivo-clique.md'},
+{a:'P',b:'G',id:'C-074',t:'c₄ do Paley por somas de Jacobi',d:'A contagem c₄(P_p) tem fórmula fechada polinomial em (p, u), com p = a² + b².',st:['leg','known'],n:'O próprio registro diz "Evans+1981 reproduzido": é reprodução de resultado conhecido.',path:'fontes-legadas/brain/REGISTRY.md:123'},
+{a:'P',b:'G',id:'C-081',t:'ω(P_p)/ln p ≈ 1,17',d:'Conjectura empírica sobre o tamanho da maior clique do grafo de Paley.',st:['pend'],n:'O registro marca: o número não regenera, e a retratação está pendente de rito por <code>OP-105</code>. Não use.',path:'fontes-legadas/brain/REGISTRY.md:130'},
+{a:'Z',b:'G',id:'C-100 · C-101 · C-105',t:'Grafo de coprimalidade e 6/π²',d:'No grafo em que i ~ j quando mdc(i,j) = 1, o maior autovalor dividido por N tende a um produto de Euler. Em C-101, a "energia" tende a ∏(1 − 1/p²) = 6/π² = 1/ζ(2). Em C-105, o gap espectral tende a um valor perto de 6/π², mas diferente.',st:['leg'],n:'É a ponte direta entre ζ(2), primos ao quadrado e grafos, a pergunta que abriu esta conversa. O registro de C-105 traz uma correção (P-005) do valor.',path:'fontes-legadas/brain/REGISTRY.md:211–213'},
+{a:'B',b:'Z',id:'C-091',t:'C(2n,n) = A_n·B_n e ζ(1/2)',d:'O binomial central se parte em um bloco de primos pequenos e um de primos grandes. O "ruído" do bloco tem constante exata (1 − √2)·ζ(1/2).',st:['leg','known'],n:'Pelas notas do projeto, o η(1/2) vem de Sárközy (1985), via Sander (1992). O próprio registro avisa que a convergência numérica é lenta.',path:'fontes-legadas/brain/REGISTRY.md:207 · research/labs/p007-lei-parabolica-r3/'},
+{a:'B',b:'P',id:'LAB',t:'Fronteira de Kummer mod p² no Pascal',d:'Na coluna central de Pascal, os primos p ≤ √(2n) dão ruído O(√n). Os primos p > √(2n) aparecem no máximo uma vez, então esse bloco é livre de quadrados.',st:['leg'],n:'O lab está <code>encerrada</code>, com desfecho <code>resolvida</code> e dois preprints compilados. É a versão em binomiais de "primo ou primo ao quadrado".',path:'research/labs/relacao-primo-quadrado-avancado/lab.md'},
+{a:'B',b:'P',id:'C-093',t:'Carries de Kummer mod p²',d:'Sete teoremas sobre carries e valorações no triângulo de Pascal.',st:['part','known'],n:'A auditoria P-012 atribui os itens 1–2 a Kummer (1852) e os itens 3–4 a Legendre. Só o resto pode ser próprio.',path:'fontes-legadas/brain/REGISTRY.md:209'},
+{a:'B',b:'P',id:'C-094 · C-073',t:'Binomiais e trinomiais livres de quadrados',d:'A densidade de coeficientes livres de quadrados vai a zero conforme N cresce, em lei de potência.',st:['part','known'],n:'Pelas notas do projeto, o expoente vem de Granville–Ramaré (1996). O registro chama 0,415 de "fit empírico", e a nota posterior diz que ele é cota analítica.',path:'fontes-legadas/brain/REGISTRY.md:205, 210'},
+{a:'Z',b:'P',id:'C-090',t:'Zeros de Riemann no crivo de quadrados',d:'A FFT do resíduo do crivo squarefree mostra picos nas frequências γ/2, previstas por ζ(s)/ζ(2s).',st:['leg'],n:'O registro se declara verificação numérica de um efeito previsto pela fórmula explícita, e não teorema novo.',path:'fontes-legadas/brain/REGISTRY.md:206'},
+{a:'Z',b:'P',id:'C-034',t:'disp_min = 1 − 6/π²',d:'Afirmava que uma dispersão mínima valia 1 − 6/π².',st:['ret'],n:'Retratado (R-08): a deriva ln(x) e viés de confirmação. Fica no mapa como aviso, porque 6/π² aparece fácil onde não deve.',path:'fontes-legadas/brain/REGISTRY.md:154'},
+{a:'B',b:'G',id:'LAB',t:'Número da aresta e linhas de Pascal',d:'C(G) = C(G − uv) + x²·C(G[N(u) ∩ N(v)]). Em grafo cordal, tirando arestas na ordem certa, a lista vira uma linha de Pascal. A "ordem de Pascal" existe se e só se G é cordal.',st:['known'],n:'A nota se declara conhecida: Hoede–Li (1994), lido em texto completo. O "se e só se" sai como corolário de Rose–Tarjan–Lueker (1976).',path:'research/labs/clique-maximo-espacos/aresta-pascal-vizinhanca-2026-11-08.md §5z6–§5z7'},
+{a:'G',b:'L',id:'LAB',t:'Raízes reais do polinômio de cliques',d:'Um teorema sobre a raiz de menor módulo, provado pelo Corolário 3.4 de Csikvári.',st:['known'],n:'[LIDO — texto completo] de Csikvári (2013), segundo a nota. A borda T₋ é de Fisher (1989), então não é reivindicação própria.',path:'research/labs/clique-maximo-espacos/polinomio-de-cliques-consolidado-2026-11-09.md'},
+{a:'G',b:'L',id:'LAB',t:'Gêmeos de caminhos e ciclos',d:'Caminhos e ciclos com o mesmo polinômio de independência, por exemplo P_2n e P_(n−1) ∪ C_(n+1).',st:['known'],n:'Zhang (2012), Chism, Beaton–Brown–Cameron, Ng. Zhang não foi lido (erro 403) e ficou registrado como vão, então a novidade dos lemas segue em aberto.',path:'research/labs/clique-maximo-espacos/polinomio-de-cliques-consolidado-2026-11-09.md'},
+{a:'G',b:'L',id:'LAB',t:'Invariante I8 (polinômio enraizado)',d:'Um polinômio enraizado por vértice separou todas as classes de grafo até n = 10.',st:['refut'],n:'Não é completo: há contraexemplo 4-regular com n = 12, segundo o estado do lab de 2026-11-10.',path:'research/labs/clique-maximo-espacos/fita-pascal-remocao-2026-11-09.md · estado-do-lab-2026-11-10.md:101'}
+];
+const svg=document.getElementById('map'),NS='http://www.w3.org/2000/svg';
+function el(n,a,p){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e}
+function clip(c,t){const dx=t[0]-c[0],dy=t[1]-c[1];const s=Math.min(dx?(W/2+5)/Math.abs(dx):1e9,dy?(H/2+5)/Math.abs(dy):1e9);return[c[0]+dx*s,c[1]+dy*s]}
+const key=(a,b)=>[a,b].sort().join('');
+const pairs={};
+LIT.forEach(r=>{const k=key(r.a,r.b);(pairs[k]=pairs[k]||{a:r.a,b:r.b,lit:0,proj:0}).lit++});
+PROJ.forEach(r=>{const k=key(r.a,r.b);(pairs[k]=pairs[k]||{a:r.a,b:r.b,lit:0,proj:0}).proj++});
+const CURVE={BZ:-1,CL:1};
+const edges=[];
+const gE=el('g',{}),gN=el('g',{});
+Object.entries(pairs).forEach(([k,p])=>{
+  const A=POS[p.a],B=POS[p.b];
+  const draw=(off,kind,count)=>{
+    let d;
+    if(CURVE[k]){const s=CURVE[k],y0=A[1]+s*(H/2+4),cy=A[1]+s*(H/2+4)+s*(80+off*2);d=`M${A[0]} ${y0} Q${(A[0]+B[0])/2} ${cy} ${B[0]} ${y0}`}
+    else{const p1=clip(A,B),p2=clip(B,A);const dx=p2[0]-p1[0],dy=p2[1]-p1[1],L=Math.hypot(dx,dy),nx=-dy/L*off,ny=dx/L*off;d=`M${p1[0]+nx} ${p1[1]+ny} L${p2[0]+nx} ${p2[1]+ny}`}
+    const e=el('path',{d,fill:'none','stroke-width':Math.min(1+count*0.9,5),'stroke-linecap':'round',style:kind==='lit'?'stroke:var(--line)':'stroke:var(--proj)','stroke-dasharray':kind==='lit'?'':'6 5'},gE);
+    edges.push({e,a:p.a,b:p.b});
+  };
+  const both=p.lit&&p.proj;
+  if(p.lit)draw(both?-4:0,'lit',p.lit);
+  if(p.proj)draw(both?4:0,'proj',p.proj);
+});
+const nodes={};
+Object.entries(POS).forEach(([id,[x,y]])=>{
+  const g=el('g',{class:'node',tabindex:0,role:'button','aria-label':'Filtrar por '+AREAS[id],style:'cursor:pointer'},gN);
+  const r=el('rect',{x:x-W/2,y:y-H/2,width:W,height:H,rx:10,style:'fill:var(--node);stroke:var(--line)','stroke-width':1},g);
+  const t1=el('text',{x,y:y-6,'text-anchor':'middle','dominant-baseline':'central',style:'font:600 15px var(--f-display);fill:var(--fg)'},g);t1.textContent=AREAS[id];
+  const t2=el('text',{x,y:y+13,'text-anchor':'middle','dominant-baseline':'central',style:'font:400 12px var(--f-body);fill:var(--muted)'},g);t2.textContent=SUB[id];
+  nodes[id]={g,r,t1,t2};
+  g.addEventListener('click',()=>pick(id));
+  g.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();pick(id)}});
+});
+const fa=document.getElementById('f-areas');
+const chips={};
+Object.keys(AREAS).forEach(id=>{const b=document.createElement('button');b.className='chip';b.id='f-'+id;b.textContent=AREAS[id];b.setAttribute('aria-pressed','false');b.onclick=()=>pick(id);fa.appendChild(b);chips[id]=b});
+document.getElementById('f-all').onclick=()=>pick(null);
+function badge(cls,txt){return `<span class="badge ${cls}">${txt}</span>`}
+function litCard(r){return `<article class="card" data-a="${r.a}" data-b="${r.b}"><div class="meta"><span class="pair">${AREAS[r.a]} ↔ ${AREAS[r.b]}</span>${badge(S[r.s][0],S[r.s][1])}</div><h3>${r.t}</h3><p class="body">${r.d}</p><p class="note">${r.n}</p><div class="src">${r.src.map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a>`).join('')}</div></article>`}
+function projCard(r){return `<article class="card" data-a="${r.a}" data-b="${r.b}"><div class="meta"><span class="pair">${r.id} · ${AREAS[r.a]} ↔ ${AREAS[r.b]}</span>${r.st.map(s=>badge(PS[s][0],PS[s][1])).join('')}</div><h3>${r.t}</h3><p class="body">${r.d}</p><p class="note">${r.n}</p><p class="path">${r.path}</p></article>`}
+document.getElementById('lit').innerHTML=LIT.map(litCard).join('');
+document.getElementById('proj').innerHTML=PROJ.map(projCard).join('');
+let cur=null;
+function pick(id){
+  cur=(id&&cur!==id)?id:null;
+  Object.entries(nodes).forEach(([k,n])=>{const on=k===cur;n.r.style.fill=on?'var(--node-sel)':'var(--node)';n.t1.style.fill=on?'var(--node-sel-fg)':'var(--fg)';n.t2.style.fill=on?'var(--node-sel-fg)':'var(--muted)'});
+  edges.forEach(x=>{x.e.style.opacity=(!cur||x.a===cur||x.b===cur)?1:0.12});
+  document.getElementById('f-all').setAttribute('aria-pressed',String(!cur));
+  Object.entries(chips).forEach(([k,b])=>b.setAttribute('aria-pressed',String(k===cur)));
+  let nl=0,np=0;
+  document.querySelectorAll('#lit .card').forEach(c=>{const on=!cur||c.dataset.a===cur||c.dataset.b===cur;c.hidden=!on;if(on)nl++});
+  document.querySelectorAll('#proj .card').forEach(c=>{const on=!cur||c.dataset.a===cur||c.dataset.b===cur;c.hidden=!on;if(on)np++});
+  document.getElementById('status').textContent=(cur?AREAS[cur]+': ':'Todas as áreas: ')+nl+' relações da literatura e '+np+' do projeto.';
+}
+pick(null);
+</script>
+
+</body></html>

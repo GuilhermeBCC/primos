@@ -12,7 +12,7 @@ atualizado_em: 2026-11-23
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 984.
+Total: 985.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -132,6 +132,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-984 | `registro` | aberta | — | T-290 | 2026-11-23 | [[research/oportunidades/OP-984-t-289-media-quadratica-de-h1-deixa-de-ser-o-unico-caminho-pa]] |
 | OP-985 | `registro` | aberta | — | T-292 | 2026-11-23 | [[research/oportunidades/OP-985-vao-de-literatura-corpos-de-ma-wu-period-math-hung-83-2021-e]] |
 | OP-986 | `defeito` | aberta | — | T-292 | 2026-11-23 | [[research/oportunidades/OP-986-nota-viva-forma-fechada-ruido-2026-11-23-md-a-atualizacao-t-]] |
+| OP-987 | `defeito` | aberta | — | T-293 | 2026-11-23 | [[research/oportunidades/OP-987-res-t-292-4-2-ii-usa-lambda2-0-25-mas-o-minimo-exato-com-b-2]] |
 
 ## Aceitas
 

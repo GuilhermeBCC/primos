@@ -33,6 +33,10 @@ Abandona se o enunciado do Teorema 3 exigir `x` em uma classe que exclui `⌊θ_
 
 `OP-978` (K-free com K ≥ 3) nomeia o mesmo paper de Sander, J. reine angew. Math. 430, como fonte a ler, mas para outra pergunta (expoente `β = D−1` no lab de Kummer), e o chama de vão de literatura; esta OP não a substitui, e a cópia aberta serve às duas. `OP-985` (Ma–Wu, LWY publicado) trata de outro vão. Busca: ferramenta `Grep` (ripgrep) por `Sander` em `research/` devolveu 10 ocorrências em 7 arquivos antes de estourar o tempo e em `fontes-legadas/` 3 em 2; nenhuma é uma OP sobre Sander e H1 ou `S_sq`. Controle positivo: `OP-978` reencontrada. A varredura de `research/` foi incompleta (a própria ferramenta avisou do limite de tempo): não é prova de ausência.
 
+## Andamento 2026-11-24 — T-298
+
+`T-298` (`RES-T-298`) executou o critério de morte à letra: nenhuma das duas cláusulas disparou (o Teorema 3 não exige classe sobre `x`; o erro é `o(π(P))` com `J = 1`, `P = ⌊√N⌋`). A soma parcial fechou e o parecer `RC-T-298` (maior, sem bloqueante) sustenta no mérito a dedução de H1\* a partir do Teorema 3, com a uniformidade em `σ` lida da prova: **vira citação (H1\* por Sander 1992, `δ` não efetivo, cota qualitativa)**; H1\* segue hipótese até a barra de `AGENTS.md` §2.5. **Correção ao texto desta OP:** `A(X,Y) = (log X / log Y)²` está na §2 (p. 2), não na §3 (a §3 é Vaughan). O Teorema 1 de Mathematika 39 `[LIDO — pp. 1–4]` confere com a parcela `η(1/2)` de C-091 (0.6048986434); o `1/2` não consta nos Teoremas 1 e 2 nem em busca no texto extraído das pp. 5–12 (não lidas linha a linha). Lemas 1–8 e Teorema 2 de Sander tomados como publicados (Karatsuba [8] não lido). Cópias abertas obtidas em `repo.uni-hannover.de` (handles `123456789/3179` e `123456789/2684`); `core.ac.uk` devolveu desafio Cloudflare e não foi contornado.
+
 ## Decisão
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

@@ -18,3 +18,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-11-24 | sistema | T-291 | criacao | achado em T-291: Ler Sander 1992 (Mathematika 39 Teorema 1; J. reine angew. Math. 430 Teorema 3) como fonte do caso theta=1/2 de C_inf e de H1; copia aberta no repositorio de Hannover | 067f1077cbe6 |
 | 2 | 2026-11-24 | revisor-critico | T-291 | extensao | corpo preenchido pelo critico de T-291: oportunidade, valor, custo, criterio de morte e busca de duplicata | 35004fb9b102 |
+| 3 | 2026-11-24 | revisor-integrador | T-298 | extensao | integrador-t298 acrescenta Andamento T-298 (nota A5): criterio de morte nao disparou, vira citacao (H1* por Sander) sustentada por RC-T-298; corrige A(P,x) na secao 2 e nao na 3. Estado inalterado: aberta, Decisao e do planejador. | 4c4a7de54eb3 |

@@ -16,6 +16,8 @@
 // confere o sha256 dos brutos contra os digests declarados e resume. Nao conta como segunda
 // varredura independente.
 "use strict";
+
+function principal() {
 const fs = require("fs"), path = require("path"), crypto = require("crypto");
 const [,, f1, f2, outDir] = process.argv;
 const esperado = { 1: "e68232e51c35643adc21297a6e5ea5832d14cdbc9ad14801b4a8ad77b9aa55aa", 2: "d5cbc20e384d6fbc7828aa026dd7c77dc6e0599c1ddbef0f50a2e57615d0729a" };
@@ -65,3 +67,7 @@ fs.writeFileSync(path.join(outDir, "portao-consultas-locais.tsv"), linhas.join("
 fs.writeFileSync(path.join(outDir, "portao-exemplos-fora-de-bundle.tsv"), exemplos.join("\n") + "\n");
 fs.writeFileSync(path.join(outDir, "portao-controles.tsv"), controlesTab.join("\n") + "\n");
 console.log(`linhas de consulta: ${linhas.length - 1}; exemplos: ${exemplos.length - 1}; controles: ${controlesTab.length - 1}`);
+}
+
+if (require.main === module) principal();
+module.exports = { principal };

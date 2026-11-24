@@ -15,6 +15,8 @@
 // consecutivas, comparando com o expoente -1/6 por decada em N que a heuristica de T-288
 // (parcelas i>=3, ordem N^(-1/6)) preve. N cresce 100x por escala (n0 em passos de 100).
 "use strict";
+
+function principal() {
 const fs = require("fs");
 const txt = fs.readFileSync(process.argv[2], "utf8").split(/\r?\n/);
 const i0 = txt.findIndex((l) => l.startsWith("escala_n0;A:"));
@@ -31,3 +33,7 @@ const k = dados.length;
 const slope = Math.log10(dados[k - 1].erro / dados[0].erro) / (2 * (k - 1));
 console.log(`expoente medio em N (primeira a ultima escala): ${slope.toFixed(3)}; referencia heuristica -1/6 = ${(-1 / 6).toFixed(3)}`);
 console.log("leitura: a magnitude do erro cai monotonicamente em 5 escalas; o expoente observado e so descritivo (5 pontos, 20 amostras por ponto).");
+}
+
+if (require.main === module) principal();
+module.exports = { principal };

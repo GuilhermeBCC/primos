@@ -4,14 +4,14 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-291
-estado_operacional: executando
+estado_operacional: resultado_entregue
 papel: agente-cientifico
 lab: research/labs/p007-lei-parabolica-r3
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: encerra com o zero registrado (consultas, raízes, controles) se nenhuma fonte tiver a constante; muda de rumo para citação se alguma tiver.
 criado_em: 2026-11-23T19:46:14.590Z
-atualizado_em: 2026-11-24T02:18:24.499Z
+atualizado_em: 2026-11-24T13:08:06.165Z
 ---
 
 # T-291 — precedência local e externa da forma `C_inf(θ)`

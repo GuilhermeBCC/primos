@@ -47,6 +47,8 @@
 // limite por cima/por baixo com erro de ordem 0,1 a 1 % em N entre 1e12 e 1e14.
 "use strict";
 
+function principal() {
+
 // ---------- ground truth (verificado no proprio output; falhou, nada vale) ----------
 const LIM = 15_000_000;
 const sieve = new Uint8Array(LIM + 1);
@@ -150,3 +152,7 @@ for (const l of linhas) {
 }
 console.log(`\ncriterio (N>=1e12, 1,0 %): leitura A ${sucessoA ? "PASSA" : "NAO passa"}; leitura B ${sucessoB ? "PASSA" : "NAO passa"}  [escalas com N>=1e12 presentes: ${algumaAcima12}]`);
 console.log("estado de execucao: " + ((sucessoA || sucessoB) ? "passou" : "falhou") + " (estado de execucao nao e hipotese provada)");
+}
+
+if (require.main === module) principal();
+module.exports = { principal };

@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-11-23 | sistema | research/labs/p007-lei-parabolica-r3/forma-fechada-ruido-2026-11-23.md | criacao | achado em research/labs/p007-lei-parabolica-r3/forma-fechada-ruido-2026-11-23.md: Levar pela barra a forma fechada candidata do ruido de Kummer: C_inf = (k-1)/2 - zeta(1/2)(soma sqrt(theta_j) - 1) | c71fe3d17536 |
+| 2 | 2026-11-23 | revisor-integrador | T-296 (RC-T-296), integrador-t296 | extensao | secao Andamento 2026-11-23 de T-296 antes de Decisao (linha 38); estado inalterado, Decisao nao preenchida (e do planejador); H1 segue hipotese; Vaughan 1980, 4.2-4.3, A.6, Ma-Wu e LWY seguem abertos (OP-985) | a04d1acf5540 |

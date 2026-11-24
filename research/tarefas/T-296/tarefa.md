@@ -4,14 +4,14 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-296
-estado_operacional: em_conformidade
+estado_operacional: concluida
 papel: agente-cientifico
 lab: research/labs/p007-lei-parabolica-r3
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: Morre se, no dominio fixado nas instrucoes, (a) existir r <= floor(D^(2/3)) com |c(r)| > log r + 1e-12; ou (b) existir e com |beta(e)| > log e + 1e-12; ou (c) algum n em (D, floor(2,001 D)] tiver coeficiente de psi(x/n) diferente entre o lado esquerdo e a soma dos tres lados direitos; ou (d) existir par ativo (coeficiente nao nulo) de A3 com b fora de (U, B/V] ou e fora de (V, B/U], ou de A2 com r > D^(2/3).
 criado_em: 2026-11-24T01:38:55.195Z
-atualizado_em: 2026-11-24T01:58:17.073Z
+atualizado_em: 2026-11-24T02:02:13.312Z
 ---
 
 # T-296 — Conferir por comando as cotas de coeficiente e o rearranjo da decomposicao de Vaughan de RES-T-292 secao 4.1

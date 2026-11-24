@@ -1,0 +1,143 @@
+{
+ "fonte": "http://export.arxiv.org/api/query",
+ "desde": "2026-05-01",
+ "rodado_em": "2026-11-24T16:30:30.252Z",
+ "consultas": [
+  {
+   "lab": "clique-maximo-espacos",
+   "consulta": "abs:\"maximum clique\" AND (abs:algorithm OR abs:exact)",
+   "ok": true,
+   "total_no_arxiv": 0,
+   "recentes": 0,
+   "artigos": []
+  },
+  {
+   "lab": "clique-maximo-espacos",
+   "consulta": "abs:\"maximum independent set\" AND abs:\"exact algorithm\"",
+   "ok": true,
+   "total_no_arxiv": 0,
+   "recentes": 0,
+   "artigos": []
+  },
+  {
+   "lab": "clique-maximo-espacos",
+   "consulta": "abs:clique AND abs:\"query complexity\"",
+   "ok": true,
+   "total_no_arxiv": 0,
+   "recentes": 0,
+   "artigos": []
+  },
+  {
+   "lab": "clique-maximo-espacos",
+   "consulta": "abs:\"branch and bound\" AND abs:clique",
+   "ok": true,
+   "total_no_arxiv": 0,
+   "recentes": 0,
+   "artigos": []
+  },
+  {
+   "lab": "crivagem-kummer-altas-dimensoes",
+   "consulta": "abs:\"multinomial coefficients\" AND (abs:\"p-adic\" OR abs:squarefree OR abs:\"square-free\" OR abs:divisibility)",
+   "ok": true,
+   "total_no_arxiv": 0,
+   "recentes": 0,
+   "artigos": []
+  },
+  {
+   "lab": "p007-lei-parabolica-r3",
+   "consulta": "abs:\"binomial coefficient\" AND (abs:\"prime factorization\" OR abs:Kummer OR abs:squarefree OR abs:\"square-free\")",
+   "ok": true,
+   "total_no_arxiv": 0,
+   "recentes": 0,
+   "artigos": []
+  },
+  {
+   "lab": "crivo-tensorial-bridge",
+   "consulta": "abs:\"primes in arithmetic progressions\" AND abs:variance",
+   "ok": true,
+   "total_no_arxiv": 0,
+   "recentes": 0,
+   "artigos": []
+  },
+  {
+   "lab": "crivo-tensorial-bridge",
+   "consulta": "abs:primorial AND abs:primes",
+   "ok": true,
+   "total_no_arxiv": 0,
+   "recentes": 0,
+   "artigos": []
+  },
+  {
+   "lab": "curvas-elipticas-schoof",
+   "consulta": "abs:\"elliptic curve\" AND abs:\"number of points\" AND abs:divisib*",
+   "ok": true,
+   "total_no_arxiv": 0,
+   "recentes": 0,
+   "artigos": []
+  },
+  {
+   "lab": "curvas-elipticas-schoof",
+   "consulta": "abs:Koblitz AND abs:conjecture",
+   "ok": true,
+   "total_no_arxiv": 0,
+   "recentes": 0,
+   "artigos": []
+  },
+  {
+   "lab": "generalizacao-espectral-algebrica",
+   "consulta": "abs:\"coprime graph\" OR abs:\"coprimality graph\"",
+   "ok": true,
+   "total_no_arxiv": 0,
+   "recentes": 0,
+   "artigos": []
+  },
+  {
+   "lab": "mertens-oscilacao-segunda-ordem",
+   "consulta": "abs:Mertens AND (abs:product OR abs:theorem) AND abs:oscillat*",
+   "ok": true,
+   "total_no_arxiv": 0,
+   "recentes": 0,
+   "artigos": []
+  },
+  {
+   "lab": "sato-tate-vertical-cliques",
+   "consulta": "abs:\"Paley graph\"",
+   "ok": true,
+   "total_no_arxiv": 0,
+   "recentes": 0,
+   "artigos": []
+  },
+  {
+   "lab": "sato-tate-vertical-cliques",
+   "consulta": "abs:\"Sato-Tate\" AND abs:\"Legendre\"",
+   "ok": true,
+   "total_no_arxiv": 0,
+   "recentes": 0,
+   "artigos": []
+  },
+  {
+   "lab": "unificacao-fine-structure-alpha",
+   "consulta": "abs:squarefree AND abs:\"error term\" AND abs:zeros",
+   "ok": true,
+   "total_no_arxiv": 0,
+   "recentes": 0,
+   "artigos": []
+  },
+  {
+   "lab": "informacao-crivo-gaps",
+   "consulta": "abs:\"prime gaps\" AND (abs:entropy OR abs:\"residue classes\" OR abs:\"local statistics\")",
+   "ok": true,
+   "total_no_arxiv": 0,
+   "recentes": 0,
+   "artigos": []
+  },
+  {
+   "lab": "programa-milenio-rota-ao-enunciado-oficial",
+   "consulta": "abs:\"Riemann hypothesis\" AND abs:proof AND cat:math.NT",
+   "ok": true,
+   "total_no_arxiv": 0,
+   "recentes": 0,
+   "artigos": []
+  }
+ ]
+}

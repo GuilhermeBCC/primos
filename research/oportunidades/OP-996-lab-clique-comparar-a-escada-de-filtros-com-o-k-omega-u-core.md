@@ -51,3 +51,9 @@ O lab **já** descasca pelo teto da vizinhança (`claims-certas-2026-11-03.md` l
 (l. 1640–1644). O artigo, de 2026-07-13, tem **precedência** sobre essas duas peças. A pergunta desta OP passa a ser:
 o truss com clique testemunha d > 0 e as structions baixam o pior caso de consultas da descida do lab nos 70 grafos
 da §79? Critério de morte: nenhum dos dois baixa o pior caso, na régua de consultas da §74.
+
+## Nota datada (2026-11-24): código compilado
+
+O código dos autores compila aqui sem Boost e sem MOSEK, pela receita em
+`research/labs/clique-maximo-espacos/experimentos/krpan-povh/compilar.sh`. O controle em C125-9 bate com o registro
+deles. O teste desta OP ainda não foi feito: falta converter os grafos da §79 e contar consultas na régua da §74.

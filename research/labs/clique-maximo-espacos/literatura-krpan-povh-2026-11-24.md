@@ -112,3 +112,22 @@ A primeira versão dizia que o lab **não** tinha "descascar pelo teto da vizinh
 - O caminho barato é o código público. Usá-lo pede baixar o repositório, e isso precisa do sim do Guilherme.
 - Qualquer texto do lab que apresente a escada que desce, ou o descascar por teto, como contribuição própria precisa
   citar este artigo.
+
+## 5. O código deles, compilado aqui (2026-11-24)
+
+Pedido do Guilherme em chat: *"Sim, baixar"*.
+
+- **Download.** Clone raso do GitHub, commit `79d3fe7dcfb09237042ad5059a4f1352838e3ba2`, numa pasta temporária fora do
+  repositório. O repositório deles **não tem licença** (API do GitHub: `license null`), então o código deles não entra
+  aqui. Fica só a receita: [[research/labs/clique-maximo-espacos/experimentos/krpan-povh/compilar.sh]].
+- **O que faltava nesta máquina.** Boost e MOSEK. O código usa só o `boost::dynamic_bitset`, trocado por um substituto
+  escrito aqui (`experimentos/krpan-povh/shim/`). Sem MOSEK, o teto **sdp** (theta e coloração vetorial) não roda. Os
+  tetos trivial, degree_density e dsatur rodam.
+- **Controle.** Rodamos C125-9 com `greedy dsatur tc` e comparamos com o registro salvo por eles
+  (`paper_results/DSatur/tc/C125-9.out`). A sequência de tetos bate linha por linha: de 52 até 38, e depois d sobe até
+  3. Foram 21 linhas em 120 s e 19 linhas em 60 s, refeito com o binário da receita. Só o piso difere (31 aqui, 34 lá),
+  porque o programa em lote deles lê o piso de um arquivo `lower_bounds.lbs`.
+- **O que ainda não foi feito.** Rodar nos grafos do lab. Para responder `OP-996` na régua do lab, falta:
+  - converter os 70 grafos da §79 para o formato deles (`n m` e as arestas numeradas a partir de 1);
+  - contar consultas de aresta na régua da §74. O código deles trabalha com palavras de bits, não com consulta a
+    consulta, então essa contagem pede instrumentar `reductions.cpp` ou reimplementar o truss com d > 0 no lab.

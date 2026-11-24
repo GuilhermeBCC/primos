@@ -21,3 +21,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | 3 | 2026-11-24 | arquiteto | parecer do subagente revisor (sonnet), 2026-11-24 | correcao | frase e criterio de morte iam alem do abstract ou nao eram mensuraveis; reescritos | 20f65fb298e9 |
 | 4 | 2026-11-24 | arquiteto | pedido do Guilherme em chat, 2026-11-24: Sim, ler Krpan-Povh | extensao | nota datada: artigo lido inteiro; a ideia a testar e descascar por teto; codigo publico pede sim do dono para baixar | 0cb41dafa1d7 |
 | 5 | 2026-11-24 | arquiteto | parecer do subagente revisor (sonnet), 2026-11-24, sobre a leitura de Krpan-Povh | correcao | a nota anterior propunha testar o que o lab ja faz; a pergunta passa a ser d>0 e structions, com criterio de morte na regua de consultas | b575870e611c |
+| 6 | 2026-11-24 | arquiteto | pedido do Guilherme em chat, 2026-11-24: Sim, baixar | extensao | codigo compilado e conferido; teste da OP ainda aberto | e4a07d7741b1 |

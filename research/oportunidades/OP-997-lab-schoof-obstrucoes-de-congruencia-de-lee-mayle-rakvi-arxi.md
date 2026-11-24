@@ -16,7 +16,7 @@ atualizado_em: 2026-11-24
 
 ## Oportunidade
 
-A classificação de obstruções de congruência de arXiv:2609.30573 (Lee, Mayle e Rakvi) dá um valor teórico de rho(q,d) que se compara com o medido no lab. [LIDO — abstract]
+A classificação de obstruções de congruência de arXiv:2609.30573 (Lee, Mayle e Rakvi) pode, se o método passar ao caso CM, dar um valor teórico de rho(q,d) para comparar com o medido no lab. Hipótese: o resumo trata só de curvas sem CM. [LIDO — abstract]
 
 ## Por que vale
 
@@ -28,7 +28,7 @@ Horas a dias: ler o corpo e adaptar ao caso CM, que o resumo deixa de fora.
 
 ## Critério de morte
 
-Morre se o corpo tratar só de curvas sem CM e não houver passagem para o discriminante CM d do lab.
+Morre se o corpo não tiver nenhum resultado nem método que valha para curvas com CM; o resumo já indica isso, então a chance é baixa.
 
 ## Busca de duplicata
 

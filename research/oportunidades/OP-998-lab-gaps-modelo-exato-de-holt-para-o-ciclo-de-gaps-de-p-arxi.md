@@ -28,7 +28,7 @@ Dias: ler e reimplementar a recursão para os primoriais que o lab usa.
 
 ## Critério de morte
 
-Morre se o modelo de Holt não cobrir as classes de gap que o lab mede, por exemplo se só vale para constelações de vão menor que 2p_1.
+Morre se o modelo de Holt não cobrir as classes de gap que o lab mede, isto é, se os vãos das classes do lab passarem de 2p_1, onde p_1 é o primo seguinte ao primorial inicial do modelo (a definir lendo o corpo).
 
 ## Busca de duplicata
 

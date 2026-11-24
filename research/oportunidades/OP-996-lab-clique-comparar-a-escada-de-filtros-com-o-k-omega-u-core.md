@@ -16,7 +16,7 @@ atualizado_em: 2026-11-24
 
 ## Oportunidade
 
-Ler o corpo de arXiv:2607.11726 (Krpan e Povh) decide se a escada de filtros do lab, com teto, já é o (k,omega^u)-core/truss deles; o critério de encerramento "superada" do lab depende disso. [LIDO — abstract]
+Ler o corpo de arXiv:2607.11726 (Krpan e Povh) decide se a escada de filtros do lab, com teto, já é o (k,omega^u)-core/truss deles; a comparação também ajuda o critério "superada" do lab, que fala da nucleus decomposition de Sariyüce 2015. [LIDO — abstract]
 
 ## Por que vale
 
@@ -28,7 +28,7 @@ Horas: ler um artigo e comparar com `comparacao-niveis-2026-10-29.md` e `camada-
 
 ## Critério de morte
 
-Morre se o corpo mostrar que o teste deles é só core/truss sem teto de omega, ou outra coisa que o lab não faz.
+Morre se, nos grafos de `comparacao-niveis-2026-10-29.md`, o (k,omega^u)-truss deles não der teto menor que o melhor teto do lab (NUCLEO5/ARESTA5) em nenhum grafo.
 
 ## Busca de duplicata
 

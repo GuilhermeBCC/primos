@@ -18,3 +18,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-11-24 | sistema | research/avaliacoes/arxiv-labs-2026-11-24/varredura.md secao 2; lido so pelo abstract | criacao | achado em research/avaliacoes/arxiv-labs-2026-11-24/varredura.md secao 2; lido so pelo abstract: Lab clique: comparar a escada de filtros com o (k,omega^u)-core/truss de Krpan-Povh (arXiv:2607.11726) | 1d0572fbe244 |
 | 2 | 2026-11-24 | arquiteto | pedido do Guilherme em chat, 2026-11-24: buscar no arxiv | extensao | preenche frase, ganho, custo, criterio de morte e busca de duplicata com controle | d470932a91a9 |
+| 3 | 2026-11-24 | arquiteto | parecer do subagente revisor (sonnet), 2026-11-24 | correcao | frase e criterio de morte iam alem do abstract ou nao eram mensuraveis; reescritos | 20f65fb298e9 |

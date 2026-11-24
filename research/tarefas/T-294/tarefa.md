@@ -4,14 +4,14 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-294
-estado_operacional: criada
+estado_operacional: resultado_entregue
 papel: agente-cientifico
 lab: research/labs/p007-lei-parabolica-r3
 classe: pesquisa
 prioridade: 4
 criterio_de_morte: Morre (registra falha cientifica do uso, nao da hipotese) se o enunciado lido no original de Vaaler ou de Graham-Kolesnik Teorema 2.2 exigir hipotese que as somas de RES-T-292 secoes 4.2-4.3 violam, ou se a constante/forma no original mudar um expoente da cadeia (11/24 ou o corte 3/7).
 criado_em: 2026-11-24T00:43:21.522Z
-atualizado_em: 2026-11-24T00:43:21.522Z
+atualizado_em: 2026-11-24T00:58:56.635Z
 ---
 
 # T-294 — Ler no original Vaaler 1985 e Graham-Kolesnik Teorema 2.2 e conferir contra RES-T-292/RES-T-293

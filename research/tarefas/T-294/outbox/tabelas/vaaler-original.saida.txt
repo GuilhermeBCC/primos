@@ -1,0 +1,11 @@
+ground truth pi(10^6)=78498 OK
+(d) J^ em [0,1], 100001 pontos: nao-negativa=true decrescente=true J^(0)=1 J^(1-)=1.02e-7 (Teorema 6, p.192)
+(a) psi de Vaaler (6.6): pontos=154049 violacoes de (7.14)=0; de (7.15)=0; de (7.13)=0
+(b) psi_std={t}-1/2: violacoes de (7.14)=0; em x inteiro |psi_std - psi*j_N| = majorante (=1/2) com erro max 2.85e-14
+(c) max diferenca entre forma complexa (7.4), forma sin (RES-T-293), majorante R_H (RES-T-292) e 1/(2H+2)+sum cos: 1.221e-15; serie k_N vs Fejer fechado: 4.931e-10
+(f) convolucao numerica (ponto medio, 400000 nos) vs serie de Theorem 18: max |diferenca| = 1.30e-11 (esperado <~1e-4, erro de quadratura do salto)
+(e) N=1: p_N(0) com (2N+2)^-1 k_N = 0.500000 (exigido: 1/2, eq. (7.21)); com (2N+1)^-1 k_N = 0.666667; integral de p_N-psi (k_N tem media 1, psi tem media 0) = coeficiente: 2.5000e-1 com (2N+2)^-1 [igual ao piso (7.16), 1/(2N+2) = 2.5000e-1], 3.3333e-1 com (2N+1)^-1 [acima do piso: nao e extremal]
+(e) N=5: p_N(0) com (2N+2)^-1 k_N = 0.500000 (exigido: 1/2, eq. (7.21)); com (2N+1)^-1 k_N = 0.545455; integral de p_N-psi (k_N tem media 1, psi tem media 0) = coeficiente: 8.3333e-2 com (2N+2)^-1 [igual ao piso (7.16), 1/(2N+2) = 8.3333e-2], 9.0909e-2 com (2N+1)^-1 [acima do piso: nao e extremal]
+(e) N=40: p_N(0) com (2N+2)^-1 k_N = 0.500000 (exigido: 1/2, eq. (7.21)); com (2N+1)^-1 k_N = 0.506173; integral de p_N-psi (k_N tem media 1, psi tem media 0) = coeficiente: 1.2195e-2 com (2N+2)^-1 [igual ao piso (7.16), 1/(2N+2) = 1.2195e-2], 1.2346e-2 com (2N+1)^-1 [acima do piso: nao e extremal]
+coeficientes c_h = J^(h/(H+1))/(2 pi h): max 2 pi h |c_h| = 0.999980 (<=1 esperado); c_h positivo e decrescente em h, H em {1,2,5,17,100,400}: true
+RESULTADO: criterio de sucesso atendido (nenhuma violacao)

@@ -4,7 +4,7 @@ tipo_documento: evidencia.dossie
 estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-11
-atualizado_em: 2026-11-23
+atualizado_em: 2026-11-24
 alvo: "[[research/evidencias/brain/C-091/evidencia.md#^A-BRAIN-C-091]]"
 tipo_enunciado: identidade
 estado_epistemico: confirmado_no_escopo
@@ -74,6 +74,12 @@ Atualização `T-296` (2026-11-23), base `RES-T-296`, parecer `RC-T-296` (menor,
 
 - A condição "condicional à Proposição 4.1 de LWY" segue **sem promoção**. `T-295` (encerrada `falhou` por critério de morte, por redação da tarefa) reproduzira a identidade de Vaughan da prova própria de `RES-T-292` §4.1; `RC-T-295` achado 2 apontou que as cotas `|c(r)| ≤ log r` e `|β(e)| ≤ log e` e o rearranjo por coeficiente não tinham comando. `RES-T-296` os conferiu por **enumeração exata** (`D` de `27` a `3000` todos e mais cinco valores até `10^6`; `6739839` valores de `n`; `0` violações; cinco controles por mutação falham, de valor e não de domínio) e por **prova curta de uma a cinco linhas**, do executor e refeita linha a linha pelo `revisor-critico` em `RC-T-296`, sem achado de mérito. A cota `|c(r)| ≤ log r` é justa em `r` primo `≤ V`, não em primo acima de `V` (`RC-T-296` achado 1). O critério de morte não disparou (estado de execução `passou`).
 - **Seguem sem comando ou sem leitura no original:** a comparação com Vaughan 1980 (fórmula (3)); as cotas de soma de `RES-T-292` §§4.2–4.3 e os expoentes `11/24` e `3/7` (dadas as cotas); o Teorema A.6 de Graham–Kolesnik; Ma–Wu e o LWY publicado (`OP-985`). Nada aqui é teorema; H1\* segue **hipótese**.
+
+Atualização `T-291` (2026-11-24), base `RES-T-291`, parecer `RC-T-291` (maior, sem bloqueante). Mesmas restrições: não toca o enunciado, `estado_epistemico`, `rigor`, `originalidade` nem `legado_*`.
+
+- **Parcela `η(1/2)`: conhecida, com crédito.** Teorema de Sárközy (J. Number Theory 20, 1985), enunciado por Sander (Mathematika 39, 1992, §1 e Teorema 1, pp. 25–26) `[LIDO pelo crítico — §1 e Teorema 1]`: o maior quadrado que divide `C(2n,n)` é `s(n)²` com `ln s(n) ∼ (√2/2 − 1)ζ(1/2)√n`, isto é, `ln(maior quadrado) = η(1/2)·√N`, `N = 2n`. Sárközy no original **não foi lido**. Para essa parcela o dossiê deixa de ser "sem fonte analítica"; a conferência numérica própria (`node research/tarefas/T-291/outbox/codigo/sarkozy-conferencia.js`, erro `0,39 %` em `N ≈ 1,6e14`, limiar pré-registrado de `1,0 %` não cumprido em `N ≈ 1,4e12`) é R1 e não é a base da identificação.
+- **Não achado (não é "inédito"):** o `1/2` (`S_sf/√N`, medido `0,49992`), a soma `C = 1/2 + η(1/2) = 1,1048986…` inteira, a forma geral `C_inf(θ)` e os multinomiais; Portão local sobre `26 949` arquivos com controles e leituras externas com profundidade declarada, em `RES-T-291`. Isso **não** é originalidade (campo `originalidade` mantido `nao_avaliada`; só decisão humana a altera, `revisor-integrador.md` §9). Não lidos: Sárközy 1985, Granville–Ramaré 1996, Broughan 2002, Ma–Wu, Sander J. Number Theory 46 (multinomiais).
+- **Pista aberta, não afirmada (`OP-993`):** Sander, J. reine angew. Math. 430 (1992), Teorema 3, como possível fonte de H1 (só o enunciado foi lido, pelo crítico).
 
 ## Proveniência e reprodução
 

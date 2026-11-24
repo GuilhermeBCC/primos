@@ -142,7 +142,9 @@ cotas de resolução para fórmulas de clique, qualquer coisa sobre largura de �
 
 As barreiras checadas (`L-lib-061` e `L-lib-062` Baker-Gill-Solovay; `L-lib-035`, `L-lib-074` e
 `L-lib-086` Razborov-Rudich; `L-lib-065` e `L-lib-076` Aaronson-Wigderson; lista **parcial** —
-há variantes em `L-lib-075`, `L-lib-087`, `L-lib-063`, `L-lib-070`, `L-lib-077`, `L-lib-079`) são o mapa de "técnicas que não provam
+há variantes em `L-lib-075`, `L-lib-087`, `L-lib-063`, `L-lib-070`, `L-lib-077`, `L-lib-079`; e o próprio
+retrato declara **vazios** `L-lib-035`, `L-lib-074` e `L-lib-075`, porque, segundo `L-lib-093` [LIDO — plain], a
+hipótese deles não vale para nenhuma função, e o corrigido é `L-lib-086`) são o mapa de "técnicas que não provam
 P ≠ NP". Interessam à escolha do alvo do milênio (OP-692, alvo **não** escolhido; DEC-011). Não
 decidem nada: só dizem que, se o alvo for P vs NP, esse terreno já está formalizado fora daqui.
 

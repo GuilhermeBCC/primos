@@ -110,10 +110,19 @@ Documentos citados: [[research/labs/clique-maximo-espacos/camada-de-bits-2026-11
   > - `L-meta-478`: a numeração dos vértices desse grafo fica abaixo de 3(E + 1), com E o tamanho do código de φ.
   >   É uma cota de tamanho, **não** um enunciado de tempo polinomial.
   >
-  > **O que falta para fechar.** Não achei, entre os lemas lidos, um que diga que o mapa φ ↦ grafo de `L-meta-103`
-  > é computável em tempo polinomial. `L-meta-499` e `L-meta-508` têm esse tipo de enunciado, mas sobre **outro**
-  > grafo (subdividido em fendas) e sobre o circuito de cobertura, não sobre este. A busca não foi exaustiva nos
-  > 1197 lemas. Com o elo que falta, a conta fica assim `[juízo]`: cobertura com alvo τ é NP-difícil; α(H) = n − τ(H);
+  > **O que falta para fechar.** Nenhum lema do retrato diz que o mapa φ ↦ grafo de `L-meta-103` (`cvcGraph`) é
+  > computável em tempo polinomial. A busca foi exaustiva (revisor subagente, 2026-11-24, `JSON.stringify` de cada
+  > um dos 1197 lemas, Lean incluído; reconferida pelo arquiteto com `conf2.js` no scratchpad da sessão):
+  > `cvcGraph` aparece em 9 lemas — `L-meta-103`, `L-meta-474`, `L-meta-475`, `L-meta-478`, `L-meta-479`,
+  > `L-meta-485`, `L-meta-496`, `L-meta-497`, `L-meta-554`. O controle positivo é o próprio `L-meta-103`. Só `L-meta-554` junta `cvcGraph` com
+  > `ComputableInPolyTime`, mas ele depende de 13 fatos dados como hipótese e conclui uma redução para circuitos,
+  > sem enunciar a computabilidade de `cvcGraph`. `L-meta-499` e `L-meta-508` são polinomiais, mas sobre **outro**
+  > grafo (subdividido em fendas) e sobre o circuito de cobertura. Nenhum lema junta clique, conjunto independente
+  > ou cobertura com `NPHard`, `NPComplete` ou `PolyTimeReducible`. Para fechar faltam mais duas coisas:
+  > - `L-meta-103` dá uma lacuna de 1. O alvo da redução é c₀ − 1, com c₀ o tamanho da cobertura explícita, e c₀
+  >   também tem de ser calculável em tempo polinomial;
+  > - `L-lib-041` fala de linguagens sobre `Bool`. Precisa de uma codificação das instâncias de cobertura ou de
+  >   clique, e o retrato não traz essa codificação. Com o elo que falta, a conta fica assim `[juízo]`: cobertura com alvo τ é NP-difícil; α(H) = n − τ(H);
   > e ω(G) = α(Ḡ). Logo o L1 segue. As peças acima trocam parte do "de memória" por artefato externo nomeado. Não são
   > prova pronta, e o L1 continua `[NÃO LIDO]` quanto a Karp.
 - **L2.** Aproximar ω dentro de n^(1−ε) é NP-difícil (Håstad; Zuckerman) `[NÃO LIDO — de memória]`.

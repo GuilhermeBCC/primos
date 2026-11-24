@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-11-24
 atualizado_em: 2026-11-24
+decidido_por: critico-t291
+decididas: 3
 ---
 
 # Propostas desta tarefa
@@ -66,6 +68,7 @@ Três blocos: (A) notas datadas prontas para o `revisor-integrador` aplicar, com
 ## B. Propostas de tarefa
 
 ### tarefa: ler Sárközy 1985 no original e conferir o enunciado de MathWorld
+- decidido_por: critico-t291
 - objetivo: confirmar, com o artigo `J. Number Theory 20 (1985) 70–80` aberto pelo dono (copia em `fontes-externas/`), se o teorema é `ln(maior quadrado que divide C(2n,n)) ∼ η(1/2)·√(2n)`, em que página, e se a prova cobre a paridade de `⌊N/p⌋` para `p` perto de `√N`.
 - morte: abandona se o enunciado do original não for `ln s(n) ∼ (√2 − 2)ζ(1/2)√n` para o maior quadrado (a atribuição de MathWorld cai e a precedência de θ = 1/2 volta a "não achada"), ou se o artigo não puder ser aberto depois de uma tentativa com a cópia do dono.
 - classe: pesquisa
@@ -74,6 +77,7 @@ Três blocos: (A) notas datadas prontas para o `revisor-integrador` aplicar, com
 - porque: é a única fonte achada que toca a constante, e `RES-T-291` §1 item 3 e §7 a deixam não lida.
 
 ### tarefa: decomposição S_sq e S_sf em C(n,k) e multinomial com k fixo
+- decidido_por: critico-t291
 - objetivo: medir `S_sq/√N` e `S_sf/√N` para `C(N,k)` com `k = θN` (θ ≠ 1/2) e multinomiais, e testar se `S_sf/√N → (k−1)/2`-análogo e `S_sq/√N → −ζ(1/2)(Σ√θ_j − 1)`, em ≥ 5 escalas e ≥ 20 amostras por escala.
 - morte: abandona se, em `N ≥ 1e13`, `S_sq/√N` ficar a mais de 3 % de `−ζ(1/2)(Σ√θ_j − 1)` em algum caso com o erro não decrescente em log-log, ou se `S_sf/√N` não convergir.
 - classe: pesquisa
@@ -84,6 +88,7 @@ Três blocos: (A) notas datadas prontas para o `revisor-integrador` aplicar, com
 ## C. Oportunidades
 
 ### oportunidade: Portão de Precedência recusa corpus com binários e casa só por token inteiro
+- decidido_por: critico-t291
 - tipo: defeito
 - classe: nao-classificada
 - porque: em `T-291`, a CLI `portao-precedencia.js buscar --em research --em fontes-legadas` falhou com `ARQUIVOS_IGNORADOS` por 93 arquivos não-UTF-8 (26 pdf, 50 png, 2 exe, 10 pyc, 4 olean, 1 txt), o que força quem quiser varrer o repositório a escrever um driver; e o casamento por token inteiro transforma `1.10489` e `partial factorization` em zero silencioso diante de `1.1048986` e `partial factorizations`. Sem ferramenta de exclusão explícita e sem aviso de prefixo numérico, o zero local "cobre" menos do que parece.
@@ -91,3 +96,9 @@ Três blocos: (A) notas datadas prontas para o `revisor-integrador` aplicar, com
 ## Origem dos números
 
 `26949` e `93` vêm de `tabelas/portao-denominador.txt` (saída do driver sobre `portao-precedencia.js`); `0,49992` (`S_sf/√N`), `0,39 %` e `1,08 %` vêm de `tabelas/sarkozy-conferencia.saida.txt` (`node codigo/sarkozy-conferencia.js`); `1.4603545` é um termo de consulta do Portão, não um resultado [relato: saídas listadas em `RES-T-291` §9 e §10].
+
+## Decisão de critico-t291 em 2026-11-24
+
+- **criada** `T-297` — decomposição S_sq e S_sf em C(n,k) e multinomial com k fixo
+- **encaminhada** 3 (Portão de Precedência recusa corpus com binários e casa só por token inteiro): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe nao-classificada'
+- **recusada** 1 (ler Sárközy 1985 no original e conferir o enunciado de MathWorld): nao selecionada pelo revisor

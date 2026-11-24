@@ -3,8 +3,8 @@ id: research.projecao.fila-oportunidades
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-criado_em: 2026-11-23
-atualizado_em: 2026-11-23
+criado_em: 2026-11-24
+atualizado_em: 2026-11-24
 ---
 
 # Fila de oportunidades — projeção
@@ -12,7 +12,7 @@ atualizado_em: 2026-11-23
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 990.
+Total: 992.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -135,6 +135,8 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-987 | `defeito` | aberta | — | T-293 | 2026-11-23 | [[research/oportunidades/OP-987-res-t-292-4-2-ii-usa-lambda2-0-25-mas-o-minimo-exato-com-b-2]] |
 | OP-991 | `defeito` | aberta | — | T-294 | 2026-11-23 | [[research/oportunidades/OP-991-res-t-292-4-2-e-res-t-293-4-2-aplicam-o-teorema-2-2-de-graha]] |
 | OP-992 | `pesquisa` | aberta | — | T-295 | 2026-11-23 | [[research/oportunidades/OP-992-vaughan-com-u-v-d-1-6-so-a-algebra-dos-secundarios-foi-confe]] |
+| OP-993 | `pesquisa` | aberta | — | T-291 | 2026-11-24 | [[research/oportunidades/OP-993-ler-sander-1992-mathematika-39-teorema-1-j-reine-angew-math-]] |
+| OP-994 | `defeito` | aberta | — | T-291 | 2026-11-24 | [[research/oportunidades/OP-994-portao-de-precedencia-recusa-corpus-com-binarios-arquivos-ig]] |
 
 ## Aceitas
 

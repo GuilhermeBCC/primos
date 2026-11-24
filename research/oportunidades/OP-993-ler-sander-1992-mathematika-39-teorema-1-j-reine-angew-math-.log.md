@@ -1,0 +1,20 @@
+---
+id: research.historico.oportunidades-op-993-ler-sander-1992-mathematika-39-teorema-1-j-reine-angew-math-
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-993-ler-sander-1992-mathematika-39-teorema-1-j-reine-angew-math-.md
+criado_em: 2026-11-24
+atualizado_em: 2026-11-24
+---
+
+# Histórico — OP-993-ler-sander-1992-mathematika-39-teorema-1-j-reine-angew-math-.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-11-24 | sistema | T-291 | criacao | achado em T-291: Ler Sander 1992 (Mathematika 39 Teorema 1; J. reine angew. Math. 430 Teorema 3) como fonte do caso theta=1/2 de C_inf e de H1; copia aberta no repositorio de Hannover | 067f1077cbe6 |
+| 2 | 2026-11-24 | revisor-critico | T-291 | extensao | corpo preenchido pelo critico de T-291: oportunidade, valor, custo, criterio de morte e busca de duplicata | 35004fb9b102 |

@@ -1,0 +1,38 @@
+---
+id: OP-993
+tipo_documento: investigacao.oportunidade
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+tipo: pesquisa
+estado: aberta
+origem: T-291
+papel_alvo: agente-cientifico
+criado_em: 2026-11-24
+atualizado_em: 2026-11-24
+---
+
+# OP-993 — Ler Sander 1992 (Mathematika 39 Teorema 1; J. reine angew. Math. 430 Teorema 3) como fonte do caso theta=1/2 de C_inf e de H1; copia aberta no repositorio de Hannover
+
+## Oportunidade
+
+Se o Teorema 3 de Sander, J. reine angew. Math. 430 (1992) 1–20, p. 14 (`D(σ; P, x) = σ₁…σ_J π(P) + O(P^(1−cA(P,x)) + P^((J+2)/2+ε) x^(−1/2) (log x)^(4J))`, para `2 ≤ P ≤ x^(1/J)`), vale para `x` inteiro com `J = 1` e `P = √N`, então `Σ_{p≤√N} ln p · ψ(x/p) = o(√N)` sai dele por soma parcial e H1\* (a forma pontual que o lab chama de H1) fica incondicional para cada `x = ⌊θ_j N⌋`; e o Teorema 1 de Sander, Mathematika 39 (1992) 25–36, p. 25, dá a parcela `η(1/2)` de `C_inf(1/2)` como o `C` de Sárközy (1985) restrito ao maior quadrado que divide `C(2n,n)`.
+
+## Por que vale
+
+`RES-T-291` deixou Sárközy 1985 como "o original é o próximo item de leitura" e H1 como condicional à Proposição 4.1 de LWY (preprint v1). As duas pistas têm texto aberto: [LIDO — §1 e Teorema 1, pp. 25–26, e Lema 1 (§2, p. 26) de Sander, Mathematika 39; cópia do repositório da Universidade de Hannover, PDF de 12 páginas, sha256 `c76ca473947522e16524f5647e55bb1a2362a86130f4dcdb39c789e7fb5b0df8`; fórmulas lidas na imagem das páginas] e [LIDO — Teorema 3, p. 14, de Sander, J. reine angew. Math. 430; PDF de 20 páginas, sha256 `d50c8b7111b31fd064931e2dc9db1f15b3686fd2395a1e8259a1d86c4fe079e6`; só o enunciado e o cabeçalho de §§1–2 foram lidos, a prova não]. Nenhum dos dois foi checado contra o uso que o lab faria. Se H1 já é teorema publicado, o passo 1 de `OP-981` deixa de depender de um preprint, e `T-289` (média quadrática) perde a razão de ser. Se não vale, o ganho é saber por quê (o enunciado exige `P ≤ x^(1/J)` e o erro `P^(3/2+ε) x^(−1/2)` para `J = 1`).
+
+## Custo estimado
+
+Médio: ler a prova do Teorema 3 (paper de 20 páginas, o grosso é a estimativa de soma exponencial de Sander [12]) e conferir (i) se `x` pode ser inteiro qualquer, (ii) o que é `A(P,x)` (a definição está na §3 do mesmo paper), (iii) se a soma parcial de `D(σ)` para `ψ` não perde o `o(P)`. Obter o texto não custou nada além de uma requisição pública ao repositório.
+
+## Critério de morte
+
+Abandona se o enunciado do Teorema 3 exigir `x` em uma classe que exclui `⌊θ_j N⌋`, ou se o termo de erro com `P = √N` e `J = 1` não for `o(P)` uma vez lida a definição de `A(P,x)`; vira citação se a soma parcial fechar.
+
+## Busca de duplicata
+
+`OP-978` (K-free com K ≥ 3) nomeia o mesmo paper de Sander, J. reine angew. Math. 430, como fonte a ler, mas para outra pergunta (expoente `β = D−1` no lab de Kummer), e o chama de vão de literatura; esta OP não a substitui, e a cópia aberta serve às duas. `OP-985` (Ma–Wu, LWY publicado) trata de outro vão. Busca: ferramenta `Grep` (ripgrep) por `Sander` em `research/` devolveu 10 ocorrências em 7 arquivos antes de estourar o tempo e em `fontes-legadas/` 3 em 2; nenhuma é uma OP sobre Sander e H1 ou `S_sq`. Controle positivo: `OP-978` reencontrada. A varredura de `research/` foi incompleta (a própria ferramenta avisou do limite de tempo): não é prova de ausência.
+
+## Decisão
+
+<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

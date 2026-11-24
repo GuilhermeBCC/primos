@@ -4,7 +4,7 @@ tipo_documento: estudo.relatorio
 estado_documental: rascunho
 autoria: Guilherme Farias Lima
 criado_em: 2026-11-03
-atualizado_em: 2026-11-23
+atualizado_em: 2026-11-24
 tipo_enunciado: resultado_computacional
 estado_epistemico: em_teste
 rigor: R1
@@ -2960,12 +2960,60 @@ corrida completa ainda não foi rodada por consultas.
 plantados. Com os 70, o pior medido passa a ser `Z:11:10:5`, 129351622533 com `hibrido` (2,131 do pior descendo dos 68),
 e `Z:12:16:5` fica sem número. A referência continua a da §75 até a corrida das duas ser medida.
 
+## 80. As duas ordens correndo juntas, contadas por consultas (acréscimo de 2026-11-24)
+
+Ordem do dono em chat, 2026-11-23 ("Sim, medir"). Etapa 1 de [[research/labs/clique-maximo-espacos/roteiro-2026-11-23.md]].
+
+**Definição.** Na corrida completa o teto roda uma vez, e depois as duas ordens (`desce` e `hibrido`) andam juntas até a
+primeira acabar. Contada em consultas, com as duas avançando consulta a consulta, o custo é
+T + 2 · min(d − T, h − T), em que T é o custo do teto, d o da descida e h o do `hibrido`. Essa conta é determinística. A
+corrida real por threads anda pelo relógio, que não é régua (§68, §74).
+
+**Ferramenta.** `conta-consultas.js` passou a imprimir "consultas no teto" e aceita `SO_TETO=1`, que para logo depois do teto.
+Com ela, o ω impresso é só o guloso e não vale como resultado. A entrada 88 do histórico desta nota registra essa mudança
+da ferramenta, feita antes de a §80 existir. T veio de `SO_TETO=1 ESCADA=hibrido …` com os mesmos envs da §79. d e h vêm das
+§§75, 77 e 79, mais `Z:11:10:5` descendo sem o limite de uma hora (`LIMITE=86400000`), que deu 127719858276 consultas, ω = 22.
+Contas por `c80/t80.js` e `node -e` no scratchpad da sessão.
+
+**M215.** `Z:12:16:5` sem limite morreu nas duas ordens depois de cerca de 7 h, sem imprimir nada (o `xargs` saiu com 4). A
+causa não foi medida. Está rodando de novo, com `--max-old-space-size=8192`. Os números abaixo são dos outros 69.
+
+As 12 corridas mais caras:
+
+| grafo | T (teto) | d (desce) | h (hibrido) | corrida | corrida ÷ min(d, h) |
+|---|---|---|---|---|---|
+| `Z:11:10:5` | 30802164828 | 127719858276 | 129351622533 | 224637551724 | 1,759 |
+| `Z:12:6:5` | 333779632 | 14320192647 | 12152677668 | 23971575704 | 1,973 |
+| `Z:12:9:5` | 151916632 | 13901598652 | 11823864829 | 23495813026 | 1,987 |
+| juncao de 6 plantado(40,0.7,11) | 560353600 | 9449561139 | 19263215157 | 18338768678 | 1,941 |
+| `Z:12:24:5` | 601257717 | 15989074112 | 8461548844 | 16321839971 | 1,929 |
+| `Z:11:22:5` | 93522653 | 60702859607 | 7783819824 | 15474116995 | 1,988 |
+| `Z:12:7:5` | 165420792 | 7225039019 | 42484953162 | 14284657246 | 1,977 |
+| juncao de 8 plantado(40,0.7,12) | 902148070 | 7426563157 | 17475253149 | 13950978244 | 1,879 |
+| `Z:11:6:5` | 854261939 | 7164784504 | 25476033535 | 13475307069 | 1,881 |
+| `Z:11:24:5` | 885201936 | 11158675048 | 6792548757 | 12699895578 | 1,870 |
+| `Z:12:14:5` | 514501149 | 10124718463 | 6429963346 | 12345425543 | 1,920 |
+| `Z:12:4:5` | 1989576930 | 14684024496 | 6420698861 | 10851820792 | 1,690 |
+
+**M216.** O pior dos 69 é `Z:11:10:5` nas três formas. Descendo: 127719858276; `hibrido`: 129351622533 (1,013 da descida);
+corrida: 224637551724 (1,759 da descida). Só o teto custa 30802164828 ali, 0,241 da descida.
+
+**M217.** A corrida piora o pior caso. Ela paga até 2 vezes a ordem que vence (máximo de corrida ÷ min(d, h) nos 69: 1,991).
+Isso só compensa quando uma das ordens é muito pior que a outra. No pior grafo as duas custam quase o mesmo, e a corrida
+paga o dobro. Sem `Z:11:10:5`, a corrida ficaria em 23971575704, que é 0,395 do pior descendo da §79. Mas o pior caso
+inclui `Z:11:10:5`.
+
+**M218.** [juizo] Pelo pior caso dos 69, a descida da §75 fica como referência, e fica **congelada** pelo roteiro. Ela
+ganha do `hibrido` por pouco (1,013) e da corrida por muito (1,759). A M213 (corrida perto de 2 × a menor) está certa como
+conta, mas a conclusão de que a corrida baixaria o pior caso caiu: o pior caso mudou de grafo com a §77 e a §80. Ainda
+aberto: o número do `Z:12:16:5`.
+
 ## Próximo passo
 
 - Nos sorteados densos, o custo está no descascar de nível 2 (milhares de escadas). Medir se um teto mais barato
   por aresta (degrau só até r pequeno) basta ali, já que a busca comum gasta só 6486 a 49219 nós.
-- Contar consultas da corrida completa (`hibrido` + `DESCE_JUNTO=1`, as duas threads), para testar a M213 nos 70.
-- Rodar `Z:12:16:5` sem o limite de uma hora, com as duas ordens, para saber quanto custa (M210, M214).
+- Fechar o número do `Z:12:16:5` nas duas ordens (M215); rodando em 2026-11-24.
+- Seguir o roteiro (`roteiro-2026-11-23.md`): referência congelada; próxima etapa é o consolidado da §26 à §80.
 - A busca acha "tem" na maioria dos vértices de folga 0 e 1 das rodadas 2 em diante (M173). Medir em quantos deles o
   K_{m-1} achado usa vértices que morrem depois, o que diria se vale testar de novo só no fim.
 - Nas rodadas 2 em diante, testar de novo só os vértices que perderam vizinho desde o último teste (M157). [hipotese]

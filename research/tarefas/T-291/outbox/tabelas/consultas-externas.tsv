@@ -1,0 +1,23 @@
+n	data	motor	consulta	resposta (o que voltou)	acha a constante ou a forma geral?
+1	2026-11-23	WebSearch (standard)	"smooth part" of central binomial coefficient binom(2n,n) primes up to sqrt(2n) asymptotic constant zeta(1/2)	OEIS A361077 (definicao da parte sqrt(2n)-lisa, sem assintotica), arXiv 2006.15439, arXiv 1909.03903; nenhuma constante	nao
+2	2026-11-23	WebSearch (standard)	sum over primes p<=sqrt(n) v_p(binom(2n,n)) log p asymptotic, zeta(1/2), fractional parts, Legendre	arXiv 2006.15439 e vizinhos; nada com zeta(1/2)	nao
+3	2026-11-23	WebSearch (standard)	OEIS 1.1048986 constant 1/2 + eta(1/2) Dirichlet eta	paginas de eta(s); nenhuma sequencia para 1,1048986	nao
+4	2026-11-23	WebSearch (extended)	"partial factorization" binomial coefficient prime factors p<=sqrt n sum v_p log p ... Erdos Graham Ruzsa Straus	Du-Lagarias (versao publicada World Scientific, DOI 10.1142/S1793042122500373), Pomerance, EGRS citado; nada no limiar sqrt n	nao
+5	2026-11-23	WebSearch (standard) + WebFetch arxiv.org/abs/2303.12347	Zhang arXiv 2303.12347	"On a variant of the prime number theorem", soma de Lambda(floor(x/n)), constante soma Lambda(n)/(n(n+1))	nao (outro objeto)
+6	2026-11-23	WebSearch (standard)	Ma Wu "On a sum involving the Mangoldt function" Period. Math. Hungar.	Ma-Wu, 83 (2021) 39-48, soma de Lambda([x/n]), expoente 35/71 (snippet); texto completo nao acessado	nao (so snippet)
+7	2026-11-23	WebFetch arxiv.org/abs/2205.08773	Ma-Wu, soma f([x/n])/[x/n]	abstract apenas	nao
+8	2026-11-23	WebSearch (standard)	Granville Ramare Mathematika 1996 pdf	pagina da Cambridge (paywall); sem PDF livre	nao lido
+9	2026-11-23	WebSearch (standard)	sum_{p<=sqrt x} log p {x/p} asymptotic zeta(1/2) eta(1/2)	arXiv 1005.4708 (soma ((x/p)) log p = (1-c0)x + O(x^(1/2) log x) para quase todo x), arXiv 1207.0232 e de la Vallee Poussin soma {x/p} ~ (1-gamma) x/log x; nenhum com zeta(1/2)	nao (so snippet)
+10	2026-11-23	WebSearch (standard)	binom(2n,n) sqrt(2n)-smooth smooth part asymptotic zeta(1/2) central binomial small primes	A361077; Ford-Konyagin 1909.03903; Broughan (parte livre de quadrados de n!) com O(sqrt n)	nao (O(sqrt n) sem constante)
+11	2026-11-23	WebSearch (standard)	Du Lagarias central binomial f_BC(alpha) alpha->0	2006.15439 (secao 5), 2112.14422	nao (f_BC(0)=0, escala n e nao sqrt n)
+12	2026-11-23	WebSearch (standard)	Broughan square-free part of central binomial coefficient INTEGERS	"Asymptotic order of the square-free part of n!" Integers 2 (2002) A10; Broughan-Casey; copia emis HTTP 503	nao (A10 nao aberto)
+13	2026-11-23	WebSearch (standard)	Sarkozy "On divisors of binomial coefficients I" 1985 square-full part estimate	MathWorld "Sarkozy's Theorem" (ln s(n) ~ (sqrt2 - 2) zeta(1/2) sqrt(n)); MaRDI Q1176399 (estimativas de Jutila); Sander (Mathematika)	SIM, secundaria (ver leituras-externas.tsv)
+14	2026-11-23	WebFetch mathworld.wolfram.com/SarkoezysTheorem.html	enunciado de Sarkozy	"Sarkozy (1985) showed that if s(n) is the square part of the binomial coefficient (2n; n), then" ln s(n) ~ (sqrt(2)-2) zeta(1/2) sqrt(n); referencia J. Number Th. 20, 70-80	SIM, secundaria
+15	2026-11-23	WebFetch sciencedirect.com/science/article/pii/0022314X85900174	Sarkozy 1985 original	HTTP 403	nao lido
+16	2026-11-23	curl www.ams.org (EGRS 1975, Math. Comp. 29)	EGRS	pagina de verificacao de conexao (HTML), nao PDF; nao contornada	nao lido
+17	2026-11-24	WebFetch oeis.org/search?q=1,1,0,4,8,9,8,6,4,3,4&fmt=text	digitos de 1,1048986 (1/2+eta(1/2))	"No results."	nao
+18	2026-11-24	WebFetch oeis.org/search?q=1,1,0,4,8,9,8,6&fmt=text	idem, prefixo mais curto	"No results."	nao
+19	2026-11-24	WebFetch oeis.org/search?q=6,0,4,8,9,8,6,4,3,4&fmt=text	digitos de eta(1/2)	1 resultado: A113024 "Decimal expansion of Sum_{k>=1} -(-1)^k/sqrt(k)" = (1-sqrt2) zeta(1/2); sem comentario sobre binomiais, primos, parte lisa ou Sarkozy	eta(1/2) isolada sim; uso em binomiais nao
+20	2026-11-24	WebFetch oeis.org/search?q=1,4,6,0,3,5,4,5,0,8,8&fmt=text	digitos de zeta(1/2)	1 resultado: A059750 (zeta(1/2) negada)	controle positivo do motor OEIS
+21	2026-11-24	WebFetch oeis.org/search?q=8,5,5,4,5,5,8,6,5&fmt=text	digitos da expressao de Sarkozy (2-sqrt2)(-zeta(1/2)) = 0,855455865...	"no results"	nao
+22	2026-11-24	WebFetch oeis.org/A361077	verbete A361077	"largest sqrt(2*n)-smooth divisor of binomial(2*n, n)"; formula binomial(2n,n)/Produto(p: p^2>2n, floor(2n/p) impar); links: tabela, MathWorld Erdos Squarefree; asymptotic statements/constants: none	nao

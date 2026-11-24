@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-11-23
 atualizado_em: 2026-11-23
+decidido_por: critico-t296
+decididas: 1
 ---
 
 # Propostas desta tarefa
@@ -69,9 +71,14 @@ Nenhuma. O que resta da cadeia é leitura de originais (Vaughan 1980, A.6, Ma–
 ## C. Oportunidades
 
 ### oportunidade: Vaughan 1980 fórmula (3), a fonte da decomposição de RES-T-292 4.1, nunca foi lida no original e nao esta entre os vaos de literatura registrados
+- decidido_por: critico-t296
 - tipo: registro
 - porque: `RES-T-296` §4 deriva `Λ = A₁ + A₂ + A₃` a partir de Möbius e `Σ_{b|m} μ(b) = [m=1]`; `RES-T-292` §4.1 diz que Liu–Wu–Yang citam "Vaughan 1980, fórmula (3), que **não li**" e que a rota é "diferença de rota, não de enunciado". Nenhuma tarefa abriu o original para comparar a forma clássica `Λ·1_{≤U} + μ_{≤V}*log − μ_{≤V}*Λ_{≤U}*1 + μ_{>V}*Λ_{>U}*1` com a identidade usada. `OP-985` lista Ma–Wu e o LWY publicado, não Vaughan. Custo: obter a fonte (vão de literatura se o PDF não abrir, §2.11) e ler a fórmula; pode ser que `OP-985` seja o lugar certo para acrescentar, em vez de OP nova. Quem decide é o planejador.
 
 [relato: os números das notas vêm de `research/tarefas/T-296/outbox/tabelas/cotas-controles.saida.txt`, `cotas-pequeno.saida.txt`, `cotas-grandes.saida.txt` e dos CSVs `cotas-por-D-*.csv`; comando e `sha256` em `resultado.md` §8. `6739839 = 4504152 + 2235687`, por `echo $((…))`.]
 
 [relato: `2974` valores contíguos de `D` e `4504152` valores de `n` em `tabelas/cotas-pequeno.saida.txt`; `123456` e `999999` são dois dos cinco `D` grandes de `tabelas/cotas-grandes.saida.txt` (`2235687` valores de `n`); `6739839` é a soma, por `echo $((4504152+2235687))`.]
+
+## Decisão de critico-t296 em 2026-11-23
+
+- **recusada** 1 (Vaughan 1980 fórmula (3), a fonte da decomposição de RES-T-292 4.1, nunca foi lida no original e nao esta entre os vaos de literatura registrados): recusada por '--aceitar nenhuma'

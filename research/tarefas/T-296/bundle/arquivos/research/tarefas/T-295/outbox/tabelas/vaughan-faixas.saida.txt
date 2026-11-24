@@ -1,0 +1,25 @@
+ground truth: pi(10^4) = 1229 (esperado 1229) OK; pi(10^5) = 9592 (esperado 9592) OK
+Node v26.7.0; modo=completo; NMAX do crivo=476916
+
+== PARTE A: identidade de vaughan-identidade.js (U=V inteiro, n em (V, 40000]) ==
+script original executado de ..\..\T-292\outbox\codigo\vaughan-identidade.js (exit 0), 8 linhas de saida
+U=V=3: n testados=39997; vetores exatos: 0 falhas; erro max float = 1.599e-14; original imprimiu 1.599e-14 (|dif| = 2.79e-18)
+U=V=5: n testados=39995; vetores exatos: 0 falhas; erro max float = 1.066e-14; original imprimiu 1.066e-14 (|dif| = 1.86e-18)
+U=V=10: n testados=39990; vetores exatos: 0 falhas; erro max float = 1.332e-14; original imprimiu 1.332e-14 (|dif| = 2.68e-18)
+U=V=20: n testados=39980; vetores exatos: 0 falhas; erro max float = 1.421e-14; original imprimiu 1.421e-14 (|dif| = 8.55e-19)
+U=V=30: n testados=39970; vetores exatos: 0 falhas; erro max float = 1.332e-14; original imprimiu 1.332e-14 (|dif| = 2.68e-18)
+PARTE A: REPRODUZ (exatas: 0 falhas; erro float max = 1.599e-14; limite 1e-12)
+
+== PARTE B: enumeracao; 1315 valores de D (todos 27..1200; t^3+-1 e 8t^3+-1 para t=3..31; 30 aleatorios <= 100000, seed 20261123); D max = 238329 ==
+identidade exata por D: 8561421 valores de n, 0 falhas; erro float max (1 em 50 n, 171228 n, definicao independente) = 3.553e-14
+A1: {"pares":28089528,"ativos":28089528,"I":28089528,"II":0,"fora":0,"fora_ativos":0,"foraTexto_ativos":0,"II_so_faixa_tarefa":0}
+A2: {"pares":40433316,"ativos":40433316,"I":27744109,"II":12689152,"fora":55,"fora_ativos":55,"foraTexto_ativos":0,"II_so_faixa_tarefa":0}
+A3: {"pares":21169147,"ativos":12118725,"I":0,"II":21169096,"fora":51,"fora_ativos":28,"foraTexto_ativos":0,"II_so_faixa_tarefa":0}
+fora das faixas da tarefa (todos, ativos ou nao): {"alto":106,"baixo":0,"ratioMax":1.000482114321641,"n_le_2D_ativos":0,"n_le_2D_todos":0} (ratioMax = max(m,k)/(2 D^(2/3)) entre os pares fora)
+A2 subdivisao: {"r_leq_Uc":27744109,"r_gt_Uc":12689207,"r_gt_Uc_em_II":12689152,"r_gt_Uc_fora_II":55,"r_gt_Uc2":0}
+razoes extremas observadas: {"A1_m_sobre_cbrtD_max":1,"A2_r_sobre_D23_max":1.0000000000000004,"A2_k_sobre_cbrtD_min":1.0164866566248039,"A2_k_sobre_D23_max":62.031043964618576,"A3_min_sobre_cbrtD_min":1.0000013986366092,"A3_max_sobre_D23_max":2.0009588844299526}
+"todos os pares" (sem exigir coeficiente != 0; 188 valores de D): {"A2":{"pares":9029455,"fora":14},"A3":{"pares":4643723,"fora":28}}
+exemplos fora das faixas (ativos): [{"D":2196,"n":4394,"F":"A3","m":13,"k":338},{"D":2743,"n":5488,"F":"A2","m":14,"k":392},{"D":2743,"n":5488,"F":"A3","m":14,"k":392},{"D":3374,"n":6750,"F":"A2","m":15,"k":450},{"D":3374,"n":6750,"F":"A3","m":15,"k":450},{"D":4095,"n":8192,"F":"A2","m":16,"k":512},{"D":4912,"n":9826,"F":"A3","m":17,"k":578},{"D":5831,"n":11664,"F":"A2","m":18,"k":648},{"D":6858,"n":13718,"F":"A3","m":19,"k":722},{"D":7999,"n":16000,"F":"A2","m":20,"k":800},{"D":9260,"n":18522,"F":"A2","m":21,"k":882},{"D":9260,"n":18522,"F":"A3","m":21,"k":882},{"D":10647,"n":21296,"F":"A2","m":22,"k":968},{"D":10647,"n":21296,"F":"A3","m":22,"k":968},{"D":12166,"n":24334,"F":"A3","m":23,"k":1058},{"D":13823,"n":27648,"F":"A2","m":24,"k":1152},{"D":15624,"n":31250,"F":"A2","m":25,"k":1250},{"D":17575,"n":35152,"F":"A2","m":26,"k":1352},{"D":17575,"n":35152,"F":"A3","m":26,"k":1352},{"D":19682,"n":39366,"F":"A2","m":27,"k":1458}]
+
+RESUMO: pares ativos fora das faixas da tarefa = 83; todos os pares (amostra) fora = 42; ativos fora da faixa textual de 4.1 = 0; identidade reproduzida = true
+CRITERIO DE MORTE: DISPAROU

@@ -1,0 +1,25 @@
+== cadeia de RES-T-292 4.4 em fracoes exatas ==
+d = 3/7 (0.42857): tipo I (m<=D^(1/3)) = 3/7; tipo II principal = 5/12; secundarios 5d/6 = 5/14, 3d/4 = 9/28
+d = 6/13 (0.46154): tipo I (m<=D^(1/3)) = 17/39; tipo II principal = 17/39; secundarios 5d/6 = 5/13, 3d/4 = 9/26
+d = 47/100 (0.47000): tipo I (m<=D^(1/3)) = 197/450; tipo II principal = 529/1200; secundarios 5d/6 = 47/120, 3d/4 = 141/400
+d = 1/2 (0.50000): tipo I (m<=D^(1/3)) = 4/9; tipo II principal = 11/24; secundarios 5d/6 = 5/12, 3d/4 = 3/8
+OK    max sobre d em [3/7,1/2] (grade de 105 pontos incl. 3/7, 6/13, 47/100, 1/2) de todos os termos = 11/24 (esperado 11/24)
+OK    tipo II em d = 1/2: (2+7/2)/12 = 11/24 = 11/24
+OK    corte 3/7: tipo I em d = 3/7 vale (3+6/7)/9 = 3/7 = 3/7 (cruza o trivial)
+OK    secundarios 5d/6 e 3d/4 <= principal (2+7d)/12 em toda a grade (equivale a d <= 2/3)
+
+== sensibilidade a faixa: o que as constantes 1/2, 2, 2,001 mudam? ==
+NOTA (argumento, nao medicao): passar de [D^(1/3)/2, 2 D^(2/3)] a [D^(1/3)/2, 2,001 D^(2/3)] muda so constantes: o secundario M^(1/2)N = D M^(-1/2) depende do limite inferior de M (expoente 1/3), logo 5/6 fica; o limite superior de N vem de MN <= 2,001 D, com razao 2,001/2 = 1,0005 sobre a constante.
+
+== controle: A2 com r em (D^(1/3), D^(2/3)] tratado como tipo I com m ate D^(2/3) ==
+d = 3/7: tipo I (m<=D^(2/3)) = 3/7
+d = 6/13: tipo I (m<=D^(2/3)) = 6/13
+d = 47/100: tipo I (m<=D^(2/3)) = 47/100
+d = 1/2: tipo I (m<=D^(2/3)) = 1/2
+OK    com m ate D^(2/3), o topo (d = 1/2) fica em 1/2 = 0.50000 (a cota trivial; a de tipo I da 5/9 > 1/2), maior que 11/24 = 0.45833 e nao e o(sqrt x): a cadeia nao fecha assim (e nao e o tratamento de 4.1)
+(o deslocamento do pedaco r em (D^(1/3), D^(2/3)] do A2 para o tipo II, feito em RES-T-292 4.1, e necessario; a enumeracao confirma que ele cabe na faixa do tipo II)
+
+== divisao com U = V = D^(1/6) (A2 em r <= D^(1/3), tipo I intacto; so a algebra dos secundarios do tipo II) ==
+OK    secundario 11d/12 <= principal e <= 11/24 em toda a grade (igualdade em d = 1/2: 11/24); NAO foram rechecados K*, Lambda_0 etc. de 4.3 (b)-(f) com M pequeno: nao e prova de que esta divisao fecha
+
+TODAS AS CONFERENCIAS OK

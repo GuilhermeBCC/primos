@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-11-23
 atualizado_em: 2026-11-23
+decidido_por: critico-t294
+decididas: 5
 ---
 
 # Propostas desta tarefa
@@ -71,6 +73,7 @@ Nenhum arquivo de lab, dossiê, `fontes-externas/` ou `fontes-legadas/` foi toca
 ## B. Proposta de tarefa
 
 ### tarefa: Conferir por enumeração a classificação em tipos I e II da decomposição de Vaughan usada em RES-T-292 §4.1
+- decidido_por: critico-t294
 - objetivo: enumerar, para `D` até um teto fixo, os termos `A₁`, `A₂`, `A₃` da identidade de Vaughan com `U = V = D^(1/3)` e conferir que cada par `(m, n)` cai nas faixas de tipo I (`m ≤ D^(1/3)`) ou tipo II (`m, n` em `[D^(1/3)/2, 2D^(2/3)]`) como `RES-T-292` §4.1 afirma.
 - morte: abandona se algum termo da enumeração cair fora das duas faixas (então a classificação por leitura está errada e a cadeia perde um passo), ou se a enumeração não reproduzir a identidade de `vaughan-identidade.js` com erro máximo `≤ 1e-12`.
 - classe: pesquisa
@@ -81,20 +84,32 @@ Nenhum arquivo de lab, dossiê, `fontes-externas/` ou `fontes-legadas/` foi toca
 ## C. Oportunidades
 
 ### oportunidade: RES-T-292 4.2(ii) e RES-T-293 4.2 aplicam o Teorema 2.2 de Graham-Kolesnik a intervalo de extremos nao inteiros, e G-K 2.1 supoe a e b inteiros; conserto (floor, floor] e identidade, sem efeito em expoente
+- decidido_por: critico-t294
 - tipo: defeito
 - classe: nao-classificada
 - porque: a hipótese literal do Teorema 2.2 (§2.1, p. 6) não vale para `(A/m, B/m]` com `A, B` meio-inteiros; o conserto `(⌊A/m⌋, ⌊B/m⌋]` está escrito e conferido em `RES-T-294` §5.4 (`vdc-hipoteses.js` (2): conjunto de inteiros idêntico em 20 000 configurações, `λ'` não piora, `α' ≤ 8,0472`). Nenhum expoente muda. Sem registro, a próxima releitura de `RES-T-292` §4.2 reabre a dúvida; custo baixo: errata datada ao lado de `RES-T-292` e de `RES-T-293` §4.2, junto com a de `OP-987` (mesmo parágrafo, `λ₂ = 0,25`).
 
 ### oportunidade: Constante implicita do teorema de van der Corput nao e 1 em fase adversarial (razao 1,197 em f quadratica), e RES-T-293 4.2 testou so fases reais
+- decidido_por: critico-t294
 - tipo: registro
 - porque: `RES-T-293` §4.2 reporta razão máxima `0,346` (fases reais, constante 1) e escreve que o enunciado "com constante 1 é folgado nas fases reais"; `RES-T-294` §5.3 mede `1,197` em fase quadrática adversarial (`α = 1`) e deriva `C = 10` da prova. A frase de `RES-T-293` está correta como escrita (só fases reais); o registro evita que alguém reaproveite "constante 1" fora delas. Sem efeito em expoente.
 
 ### oportunidade: Vaaler 1985 p. 210 imprime (2N+1)^-1 k_N na linha "Moreover" do Teorema 18, onde a prova pede (2N+2)^-1
+- decidido_por: critico-t294
 - tipo: registro
 - porque: leitura da imagem ampliada de p. 210 e verificação numérica (`vaaler-original.js` (e): só `(2N+2)^(−1)` dá `p_N(0) = 1/2`). Não afeta (7.14), a desigualdade usada; serve a quem citar o caso de igualdade (extremal). Outro leitor com o original em mãos deve confirmar que não é artefato da cópia.
 
 ### oportunidade: OP-985 — pedir ao dono a pagina do Teorema A.6 de Graham-Kolesnik (apendice) e o capitulo 1 (convencao de ≪)
+- decidido_por: critico-t294
 - tipo: registro
 - porque: único ponto da leitura pedida que `T-294` não pôde cumprir (§4.3 de `RES-T-294`): sem o A.6, "a forma citada pelos outros artigos é a do original" fica inferência. Custo: duas páginas do livro, que o dono já forneceu (p. 6–9). Entra na nota A4 como pendência dentro de `OP-985`; este item só existe para o revisor decidir se vale nota própria.
 
 [relato: os decimais com vírgula vêm das saídas de `RES-T-294`, que usam ponto decimal: `pontos=154049` e `1.221e-15` em `tabelas/vaaler-original.saida.txt`; `0.249625`, `1.1971`, `0.3460`, `8.04715` em `tabelas/vdc-hipoteses.saida.txt`. `154 049`, `1,197`, `0,249625` e `0,346` são essas grandezas com separador brasileiro.]
+
+## Decisão de critico-t294 em 2026-11-23
+
+- **criada** `T-295` — Conferir por enumeração a classificação em tipos I e II da decomposição de Vaughan usada em RES-T-292 §4.1
+- **encaminhada** 2 (RES-T-292 4.2(ii) e RES-T-293 4.2 aplicam o Teorema 2.2 de Graham-Kolesnik a intervalo de extremos nao inteiros, e G-K 2.1 supoe a e b inteiros; conserto (floor, floor] e identidade, sem efeito em expoente): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe nao-classificada'
+- **recusada** 3 (Constante implicita do teorema de van der Corput nao e 1 em fase adversarial (razao 1,197 em f quadratica), e RES-T-293 4.2 testou so fases reais): nao selecionada pelo revisor
+- **recusada** 4 (Vaaler 1985 p. 210 imprime (2N+1)^-1 k_N na linha "Moreover" do Teorema 18, onde a prova pede (2N+2)^-1): nao selecionada pelo revisor
+- **recusada** 5 (OP-985 — pedir ao dono a pagina do Teorema A.6 de Graham-Kolesnik (apendice) e o capitulo 1 (convencao de ≪)): nao selecionada pelo revisor

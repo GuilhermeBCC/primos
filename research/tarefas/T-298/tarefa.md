@@ -4,14 +4,14 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-298
-estado_operacional: resultado_entregue
+estado_operacional: em_conformidade
 papel: agente-cientifico
 lab: research/labs/p007-lei-parabolica-r3
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: Abandona se o enunciado do Teorema 3 de Sander (Crelle 430) exigir x em uma classe que exclui x = floor(theta N) para algum theta racional fixo em (0,1], ou se, lida a definicao de A(P,x), o termo de erro com P = floor(sqrt(N)) e J = 1 nao for o(pi(P)); vira citacao (H1* incondicional por Sander) se a soma parcial fechar.
 criado_em: 2026-11-24T13:48:42.939Z
-atualizado_em: 2026-11-24T14:04:22.594Z
+atualizado_em: 2026-11-24T14:16:24.759Z
 ---
 
 # T-298 — Ler Sander 1992 (Crelle 430, Teorema 3) e decidir se H1* sai dele para x inteiro, J=1, P=sqrt(N) (OP-993)

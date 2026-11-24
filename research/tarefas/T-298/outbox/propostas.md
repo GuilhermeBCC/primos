@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-11-24
 atualizado_em: 2026-11-24
+decidido_por: critico-t298
+decididas: 4
 ---
 
 # Propostas desta tarefa
@@ -70,6 +72,7 @@ Três blocos: (A) notas datadas prontas para o `revisor-integrador` aplicar, com
 ## B. Propostas de tarefa
 
 ### tarefa: auditar a uniformidade em σ do Teorema 3 de Sander e o Lema 1 de Karatsuba
+- decidido_por: critico-t298
 - objetivo: decidir, lendo Crelle 430 eqs. (33)–(38) e Karatsuba [8] (Proc. Steklov 112, 1971), se o O(·) do Teorema 3 é uniforme em σ em (0,1]^J e em x ≥ P com constantes dependentes só de J e ε, e se γ pequeno absorve P^(5/6)Δ^(−4).
 - morte: abandona se alguma eq. de (33)–(38) fizer R depender de A, B, ou se o Lema 1 exigir condição sobre x não satisfeita por x = ⌊θN⌋; vira citação se Sander ou o crítico confirmarem a uniformidade no texto.
 - classe: pesquisa
@@ -78,6 +81,7 @@ Três blocos: (A) notas datadas prontas para o `revisor-integrador` aplicar, com
 - porque: é a única hipótese de leitura em que a dedução de H1* se apoia (RES-T-298 §1 item 5 e §10 item 1).
 
 ### tarefa: aplicar o Lema 8 de Sander à faixa √n < m ≤ n^(2/3) do Apêndice A de Du–Lagarias
+- decidido_por: critico-t298
 - objetivo: dizer se Σ_{√n<m≤n^(2/3)} Λ(m) B_1({n/m}) é o(n^(1/2)) pelo Teorema 2 e Lema 8 de Sander com J = 1 e N = n^(2/3), e com que expoente.
 - morte: abandona se a faixa exigir cota efetiva que o c não explícito de Sander não dá, ou se a série de Fourier de B_1 exigir H crescente além do que (★) de RES-T-298 §5 comporta.
 - classe: pesquisa
@@ -88,9 +92,18 @@ Três blocos: (A) notas datadas prontas para o `revisor-integrador` aplicar, com
 ## C. Oportunidades
 
 ### oportunidade: T-289 (média quadrática) pode ter perdido a razão de existir
+- decidido_por: critico-t298
 - tipo: registro
 - porque: se a dedução de RES-T-298 §5 passar pelo crítico, o pontual H1* está dado e a variância de S_1 deixa de ser a lacuna entre a Proposição B e H1; priorizar ou arquivar T-289 é decisão do planejador. Ganho: não gastar uma tarefa; perda ao não registrar: T-289 rodar sobre premissa superada.
 
 ### oportunidade: OP-993 cita a §3 para A(P,x)
+- decidido_por: critico-t298
 - tipo: registro
 - porque: a definição está na §2, p. 2; a §3 é Vaughan. Erro pequeno, já propagado ao texto da tarefa T-298; RES-T-298 corrige.
+
+## Decisão de critico-t298 em 2026-11-24
+
+- **recusada** 1 (auditar a uniformidade em σ do Teorema 3 de Sander e o Lema 1 de Karatsuba): recusada por '--aceitar nenhuma'
+- **recusada** 2 (aplicar o Lema 8 de Sander à faixa √n < m ≤ n^(2/3) do Apêndice A de Du–Lagarias): recusada por '--aceitar nenhuma'
+- **recusada** 3 (T-289 (média quadrática) pode ter perdido a razão de existir): recusada por '--aceitar nenhuma'
+- **recusada** 4 (OP-993 cita a §3 para A(P,x)): recusada por '--aceitar nenhuma'

@@ -1,0 +1,194 @@
+total 3930 ids unicos 3930
+
+### controle 555
+L-meta-1001 [checked] Petersen graph minus a vertex: some circuit of AND, OR (fan-in two) and NOT gates with at most 16 gates computes its edge function
+L-meta-1667 [checked] Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_1) computes its edge fun
+L-meta-1668 [checked] Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_2) computes its edge fun
+L-meta-1669 [checked] Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_3) computes its edge fun
+L-meta-1670 [checked] Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_4) computes its edge fun
+L-meta-1671 [checked] Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_6) computes its edge fun
+L-meta-1672 [checked] Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_4, x_6) computes its edge fun
+L-meta-1697 [checked] If least circuits are reduced and 14 first-gate cases hold: no fan-in-two AND/OR/NOT circuit of at most 15 gates computes Petersen-minus-ver
+L-meta-1791 [checked] A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_1) comput
+L-meta-1866 [checked] A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_3) comput
+L-meta-1908 [checked] A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate OR(x_4, x_6) compute
+L-meta-1912 [checked] A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_4, x_6) comput
+L-meta-1914 [checked] A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_4, x_6) comput
+L-meta-1916 [checked] A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_4, x_6) comput
+L-meta-1918 [checked] A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate NOT x_4 computes its
+L-meta-1920 [checked] A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate NOT x_4 computes its
+L-meta-1926 [checked] A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_4) comput
+L-meta-1928 [checked] A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_4) comput
+L-meta-2010 [checked] A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate OR(x_0, x_4) compute
+L-meta-2012 [checked] A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate OR(x_0, x_4) compute
+L-meta-2014 [checked] A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate OR(x_0, x_4) compute
+L-meta-2018 [checked] A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_4, x_6) comput
+L-meta-2020 [checked] A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_4, x_6) comput
+L-meta-2022 [checked] A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_4, x_6) comput
+L-meta-2024 [checked] A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_4, x_6) comput
+L-meta-2036 [checked] A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate NOT x_4 computes its
+L-meta-2038 [checked] A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate NOT x_4 computes its
+L-meta-2042 [checked] A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_2) comput
+L-meta-2044 [checked] A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_2) comput
+L-meta-2048 [checked] A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_2) comput
+L-meta-2138 [checked] A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_6) comput
+L-meta-2140 [checked] A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_6) comput
+L-meta-2155 [checked] A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate OR(x_0, x_4) compute
+L-meta-2165 [checked] A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate OR(x_0, x_2) compute
+L-meta-2169 [checked] A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_4, x_6) comput
+L-meta-2171 [checked] A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_4, x_6) comput
+L-meta-2181 [checked] A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_4) comput
+L-meta-2183 [checked] A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_4) comput
+L-meta-2189 [checked] A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate NOT x_4 computes its
+L-meta-2208 [checked] A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_2) comput
+L-meta-2289 [checked] A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_6) comput
+L-meta-2291 [checked] A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_6) comput
+L-meta-2293 [checked] A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_6) comput
+L-meta-2295 [checked] A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_4) comput
+L-meta-2301 [checked] A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate OR(x_0, x_6) compute
+L-meta-2305 [checked] A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate NOT x_0 computes its
+L-meta-2307 [checked] A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate NOT x_0 computes its
+L-meta-2315 [checked] A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_1) comput
+L-meta-2317 [checked] A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_1) comput
+L-meta-2319 [checked] A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_1) comput
+L-meta-2331 [checked] A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_6) comput
+L-meta-2333 [checked] A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_6) comput
+L-meta-2335 [checked] A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x_0, x_6) comput
+L-meta-2496 [checked] A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate OR(x_0, x_1) compute
+L-meta-2502 [checked] A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate OR(x_0, x_6) compute
+L-meta-2507 [checked] A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate NOT x
+L-meta-2511 [checked] A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x
+L-meta-2513 [checked] A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x
+L-meta-2521 [checked] A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x
+L-meta-2523 [checked] A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x
+L-meta-2525 [checked] A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate OR(x_
+L-meta-2529 [checked] A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x
+L-meta-2531 [checked] A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x
+L-meta-2533 [checked] A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x
+L-meta-2535 [checked] A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x
+L-meta-2537 [checked] A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x
+L-meta-2539 [checked] A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate NOT x
+L-meta-2543 [checked] A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x
+L-meta-2545 [checked] A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x
+L-meta-2547 [checked] A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x
+L-meta-2549 [checked] A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate OR(x_
+L-meta-2553 [checked] A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate OR(x_
+L-meta-2555 [checked] A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate OR(x_
+L-meta-2565 [checked] A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x
+L-meta-2681 [checked] A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate NOT x_0 computes its
+L-meta-2738 [checked] A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate AND(x
+L-meta-2746 [checked] A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate OR(x_4, x_6) compute
+L-meta-2756 [checked] A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate NOT x
+L-meta-2764 [checked] A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate OR(x_0, x_3) compute
+L-meta-2770 [checked] A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate OR(x_0, x_3) compute
+
+### clique_busca 0
+
+### indep_busca 1
+L-meta-731 [checked] Every orientation of a 3-colourable graph has a maximal independent set I such that at least n minus the independence number vertices are co
+
+### algoritmo 31
+L-clb-027 [checked] Depth-two threshold circuits with s gates have encodings of length polynomial in n and s
+L-lib-095 [checked] A polynomial-time test after exact exponential padding runs in exponential time
+L-meta-103 [checked] Vertex cover within one of minimum: an explicit map from CNF formulas to a graph and a cover that is minimum exactly when the formula is uns
+L-alg-002 [refuted] Candidate 1: width-k resolution saturation decides 3-SAT
+L-alg-004 [refuted] HARD LINK: bit PHP needs superpolynomial dag-like Res(lin) refutations over the integers
+L-clb-015 [conjecture] Satisfiability of polynomial-size depth-two threshold circuits beats exhaustive search (open problem)
+L-clb-022 [conjecture] Transfer: a satisfiability algorithm for depth-two threshold circuits gives the NEXP lower bound
+L-meta-1155 [retired] Graph on 5 vertices with edges 01 02 03 04 13 14 23 24: every circuit of AND and OR gates for its edge function has at least 6 gates
+L-meta-1156 [conjecture] Search: a circuit of AND and OR gates with at most 5 gates for the edge function of the graph on 5 vertices with edges 01 02 03 04 13 14 23 
+L-meta-1158 [retired] Graph on 5 vertices with edges 01 02 03 04 12 13 14 23 24: every circuit of AND and OR gates for its edge function has at least 8 gates
+L-meta-1160 [conjecture] Search: a circuit of AND and OR gates with at most 7 gates for the edge function of the graph on 5 vertices with edges 01 02 03 04 12 13 14 
+L-meta-1209 [retired] Graph on 6 vertices with edges 02 03 05 12 13 14: every circuit of AND and OR gates for its edge function has at least 6 gates
+L-meta-1210 [conjecture] Search: a circuit of AND and OR gates with at most 5 gates for the edge function of the graph on 6 vertices with edges 02 03 05 12 13 14
+L-meta-1211 [retired] Graph on 6 vertices with edges 01 02 03 05 12 13 14: every circuit of AND and OR gates for its edge function has at least 7 gates
+L-meta-1213 [conjecture] Search: a circuit of AND and OR gates with at most 6 gates for the edge function of the graph on 6 vertices with edges 01 02 03 05 12 13 14
+L-meta-1215 [retired] Graph on 6 vertices with edges 02 03 05 12 13 14 23: every circuit of AND and OR gates for its edge function has at least 8 gates
+L-meta-1217 [conjecture] Search: a circuit of AND and OR gates with at most 7 gates for the edge function of the graph on 6 vertices with edges 02 03 05 12 13 14 23
+L-meta-1219 [retired] Graph on 6 vertices with edges 01 02 03 04 05 13 14 23 24: every circuit of AND and OR gates for its edge function has at least 7 gates
+L-meta-1234 [conjecture] Search: a circuit of AND and OR gates with at most 6 gates for the edge function of the graph on 6 vertices with edges 01 02 03 04 05 13 14 
+L-meta-1235 [retired] Graph on 5 vertices with edges 01 02 03 04 12 13 14 23: every circuit of AND and OR gates for its edge function has at least 8 gates
+L-meta-1240 [conjecture] Search: a circuit of AND and OR gates with at most 7 gates for the edge function of the graph on 5 vertices with edges 01 02 03 04 12 13 14 
+L-meta-1242 [retired] Graph on 6 vertices with edges 01 02 03 04 05 12 14 15 23: every circuit of AND and OR gates for its edge function has at least 8 gates
+L-meta-1244 [conjecture] Search: a circuit of AND and OR gates with at most 7 gates for the edge function of the graph on 6 vertices with edges 01 02 03 04 05 12 14 
+L-meta-1256 [conjecture] Graph on 5 vertices with edges 01 02 03 04 13 14 23 24: every fan-in-two AND/OR circuit for its edge function has at least 6 gates
+L-meta-1263 [conjecture] Graph on 5 vertices with edges 01 02 03 04 12 13 14 23 24: every fan-in-two AND/OR circuit for its edge function has at least 8 gates
+L-meta-1264 [conjecture] Graph on 6 vertices with edges 02 03 05 12 13 14: every fan-in-two AND/OR circuit for its edge function has at least 6 gates
+L-meta-1271 [conjecture] Graph on 6 vertices with edges 01 02 03 05 12 13 14: every fan-in-two AND/OR circuit for its edge function has at least 7 gates
+L-meta-1276 [conjecture] Graph on 6 vertices with edges 02 03 05 12 13 14 23: every fan-in-two AND/OR circuit for its edge function has at least 8 gates
+L-meta-1282 [conjecture] Graph on 6 vertices with edges 01 02 03 04 05 13 14 23 24: every fan-in-two AND/OR circuit for its edge function has at least 7 gates
+L-meta-1287 [conjecture] Graph on 5 vertices with edges 01 02 03 04 12 13 14 23: every fan-in-two AND/OR circuit for its edge function has at least 8 gates
+L-meta-1290 [conjecture] Graph on 6 vertices with edges 01 02 03 04 05 12 14 15 23: every fan-in-two AND/OR circuit for its edge function has at least 8 gates
+
+### consultas 4
+L-lib-058 [checked] Polynomial-time oracle machines form one countable family with few queries
+L-lib-064 [checked] Query evasion across finitely many fields: one Boolean point good for all
+L-lib-065 [checked] Aaronson-Wigderson: algebrization barrier, an oracle A and a multiquadratic extension E with NP^A not inside P^E
+L-meta-094 [conjecture] Magnification chain 1 on our definitions, HARD LINK (open): some slice MCSP[n^c] is not decidable in time N polylog N on our machines
+
+### complemento 0
+
+### tw 0
+
+### cor 8
+L-gct-105 [checked] Order 2 on doubly centred rectangles: the sum over pairs of cells in distinct rows and columns equals the sum of squares
+L-gct-134 [checked] TRACTABLE: order-4 identity on doubly centred rectangles (24 M_4 = 36 p4 - 18 (R4 + C4) + 6 Q + 3 p2^2)
+L-lib-115 [checked] Sum of squares on parity systems: no refutation of half-degree D when no refutation by adding equations has width 2D
+L-lib-127 [checked] One level of routing by 2-colouring: every permutation of (pair, bit) splits into two permutations of the pairs, colour given by bit xor a p
+L-meta-730 [checked] Every orientation of a finite graph has an absorbing kernel if and only if the graph is 2-colourable
+L-meta-731 [checked] Every orientation of a 3-colourable graph has a maximal independent set I such that at least n minus the independence number vertices are co
+L-meta-1452 [checked] Partition lemma: AND over splitting colourings of OR over colours of monotone one-point tests is "some on-point lies in L" when at most w ar
+L-meta-1453 [checked] Splitting families: for n >= 2 and w >= 1, w * ceil(log2 n) + 1 colourings of n points with w^2 colours split every set of at most w points
+
+### nucleo 10
+L-gct-043 [checked] The Fermat form has r(r-1)^h simple polar points on a chart, exhibited
+L-meta-580 [checked] Peeling a subgraph of a path with a passenger: circuit size of (edges OR free inputs OR g) pays for edges, an end-state vertex cover and a t
+L-meta-1462 [checked] Rows {p} on X and {p, f i} off X, from an antisymmetric domination choice f into B, meet their own set only at p and no two sets point at ea
+L-meta-1463 [checked] If 7 points A meet every set in at most two points, an antisymmetric relation and points f i in A off S i dominate every trace S i meet A
+L-meta-1464 [checked] If S i0 has at least three points and meets every other set in at most one, an antisymmetric relation and points f i of S i0 off S i dominat
+L-meta-1465 [checked] Sets meeting pairwise in at most one, 7 points F meeting each in at most three, triple traces meeting in F: an antisymmetric relation domina
+L-meta-1836 [checked] Conditional on the path-coefficient transposition count: OR-relaxation transfer for AND/OR fan-in-two circuits (soundness, domination, cost)
+L-meta-2471 [conjecture] AND/OR circuits of fan-in at most two, false at all-false, not constant: no more gates at fan-in exactly two, same function, dominated count
+L-meta-2480 [conjecture] Line-sound AND/OR circuits of fan-in exactly two: if the output dominates K, F1, F2 and line l reaches F1 and F2, K is true on no single poi
+L-meta-2481 [conjecture] Line-sound AND/OR circuits, fan-in exactly two: if the output dominates K, F1, F2 and point p reaches K, F1 or F2 is true on lone lines thro
+
+### contagem 13
+L-meta-116 [checked] Selector family of a graph, inside the class of monotone one-AND-level circuits: every such circuit has at least 3m - 1 - ex + vc gates
+L-meta-117 [checked] Selector family of a graph, inside the class of monotone one-AND-level circuits: the least size is exactly 3m - 1 - ex + vc
+L-pcx-101 [checked] Probe: the formula 'vertex cover of size tau - 1' has least resolution width tau on the Petersen graph (6) and on an 11-vertex graph W (7)
+L-pcx-103 [checked] Probe: the counter-encoded cover formula has least width 3 and F2 degree 3 on Petersen, width 3 and degree 4 on K_(4,4) side by side
+L-pcx-105 [checked] Probe: counter-encoded cover formula: F2 degree 3 on K_(4,4) interleaved; degree 4 and a width-3 refutation on K_(6,6) side by side
+L-pcx-107 [checked] Probe: decision-tree leaf count of 'cover of size tau - 1': F(tau + 4) - 2 on paths and cycles, 2^k + k on spiders, at most 2^(tau + 1) - 1
+L-pcx-109 [checked] Probe: decision-tree leaf count of 'cover of size tau - 1' lies between C(tau + 2, 2) and 2^(tau + 1) - 1, with both equality cases named
+L-meta-127 [conjecture] De Morgan leaf size of the edge function is (edges) + (cover number) on graphs acyclic after removing middle edges
+L-pcx-102 [conjecture] Probe: NOT (the formula 'vertex cover of size tau - 1' has least resolution width tau on the Petersen graph (6) and on an 11-vertex graph W 
+L-pcx-104 [conjecture] Probe: NOT (the counter-encoded cover formula has least width 3 and F2 degree 3 on Petersen, width 3 and degree 4 on K_(4,4) side by side)
+L-pcx-106 [conjecture] Probe: NOT (counter-encoded cover formula: F2 degree 3 on K_(4,4) interleaved; degree 4 and a width-3 refutation on K_(6,6) side by side)
+L-pcx-108 [conjecture] Probe: NOT (decision-tree leaf count of 'cover of size tau - 1': F(tau + 4) - 2 on paths and cycles, 2^k + k on spiders, at most 2^(tau + 1)
+L-pcx-110 [conjecture] Probe: NOT (decision-tree leaf count of 'cover of size tau - 1' lies between C(tau + 2, 2) and 2^(tau + 1) - 1, with both equality cases nam
+
+CONTAGEM {"controle":555,"clique_busca":0,"indep_busca":1,"algoritmo":31,"consultas":4,"complemento":0,"tw":0,"cor":8,"nucleo":10,"contagem":13}
+
+### clique_qualquer 14
+L-lib-221 [checked] Biclique block cost sanity: the 4-cycle has block cost exactly 3
+L-lib-222 [checked] Biclique block cost sanity: the complete graph on 4 vertices has block cost exactly 7
+L-lib-223 [checked] Biclique block cost sanity: on a graph without a 4-cycle a block cover of cost c gives a vertex cover with edges plus cover at most c + 1
+L-lib-224 [checked] Biclique block cost sanity: the 5-cycle has block cost exactly 7
+L-meta-103 [checked] Vertex cover within one of minimum: an explicit map from CNF formulas to a graph and a cover that is minimum exactly when the formula is unsatisfiable
+L-meta-496 [checked] Placed cover graph of a CNF formula: every edge is covered by the explicit cover and is a variable, clique or literal edge
+L-meta-497 [checked] Placed cover graph of a CNF formula: the member list written clause by clause has no repeats and is the forward cover
+L-meta-499 [checked] The owner lists in rounds of the slot-subdivided placed graph of a renamed CNF are polynomial time to write from E, k and the code
+L-meta-950 [checked] Graphs on 6 vertices: every partial-function AND-count circuit has at least as many gates as some biclique cover of the edges has bicliques
+L-lib-314 [checked] Shared block cost sanity: for every graph the shared block cost is at most the biclique block cost
+L-meta-1566 [checked] Z13 with lines {t, t+1, t+3, t+9} and tests A*: 21 mutual pairs, M_0 with all and LS with MS; cliques of 3 or more are {M_0, l, m}
+L-meta-1569 [checked] Z13 lines: for cliques C(i) of the graph with edges M_0 to all and LS to MS, sum of (|C(i)| - 1)^+ counts those holding M_0 plus those with an LS-MS p
+L-meta-328 [retired] An explicit edge list in the layout of record lists exactly the placed edges
+L-meta-949 [conjecture] Some graph on 6 vertices has a partial-function AND-count circuit with fewer gates than every biclique cover of its edges has bicliques
+
+### programa_alg 6
+L-alg-001 [conjecture] SAT is in P (the program's goal)
+L-alg-002 [refuted] Candidate 1: width-k resolution saturation decides 3-SAT
+L-alg-003 [refuted] Candidate 3 premise: unsatisfiable 3-CNFs have polynomial-size Res(lin) refutations
+L-alg-004 [refuted] HARD LINK: bit PHP needs superpolynomial dag-like Res(lin) refutations over the integers
+L-alg-005 [retired] HARD LINK (restated): bit PHP needs superpolynomial dag-like R(lin) refutations over the integers with SYNTACTIC rules
+L-alg-006 [conjecture] HARD LINK (restated, corrected): bit PHP needs superpolynomial dag-like R(lin) refutations over the integers with SYNTACTIC rules

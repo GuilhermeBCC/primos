@@ -1,0 +1,20 @@
+---
+id: research.historico.oportunidades-op-989-claim-l1-de-claims-certas-cita-karp-de-memoria-o-pequalnp-co
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-989-claim-l1-de-claims-certas-cita-karp-de-memoria-o-pequalnp-co.md
+criado_em: 2026-11-23
+atualizado_em: 2026-11-23
+---
+
+# Histórico — OP-989-claim-l1-de-claims-certas-cita-karp-de-memoria-o-pequalnp-co.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-11-23 | sistema | pequalnp.com 2026-11-23, research/avaliacoes/pequalnp-lemas-2026-11-23/impacto.md §3.1(b) | criacao | achado em pequalnp.com 2026-11-23, research/avaliacoes/pequalnp-lemas-2026-11-23/impacto.md §3.1(b): Claim L1 de claims-certas cita Karp de memoria; o pequalnp.com tem Cook-Levin, 3-SAT NP-completo e CNF para cobertura de vertices checados em Lean | b5c0c88d4074 |
+| 2 | 2026-11-23 | arquiteto | pedido do Guilherme em chat, 2026-11-23 (lemas do pequalnp.com) | extensao | o corpo saiu vazio da ferramenta; sem oportunidade, criterio de morte e busca de duplicata a fila nao consegue triar | 90d26377f281 |

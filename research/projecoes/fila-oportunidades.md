@@ -12,7 +12,7 @@ atualizado_em: 2026-11-23
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 985.
+Total: 988.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -133,6 +133,9 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-985 | `registro` | aberta | — | T-292 | 2026-11-23 | [[research/oportunidades/OP-985-vao-de-literatura-corpos-de-ma-wu-period-math-hung-83-2021-e]] |
 | OP-986 | `defeito` | aberta | — | T-292 | 2026-11-23 | [[research/oportunidades/OP-986-nota-viva-forma-fechada-ruido-2026-11-23-md-a-atualizacao-t-]] |
 | OP-987 | `defeito` | aberta | — | T-293 | 2026-11-23 | [[research/oportunidades/OP-987-res-t-292-4-2-ii-usa-lambda2-0-25-mas-o-minimo-exato-com-b-2]] |
+| OP-988 | `pesquisa` | aberta | — | pequalnp.com 2026-11-23, research/avaliacoes/pequalnp-lemas-2026-11-23/impacto.md §3.1(a) | 2026-11-23 | [[research/oportunidades/OP-988-gabarito-externo-para-a-cadeia-do-lab-de-clique-l-pcx-107-da]] |
+| OP-989 | `registro` | aberta | — | pequalnp.com 2026-11-23, research/avaliacoes/pequalnp-lemas-2026-11-23/impacto.md §3.1(b) | 2026-11-23 | [[research/oportunidades/OP-989-claim-l1-de-claims-certas-cita-karp-de-memoria-o-pequalnp-co]] |
+| OP-990 | `registro` | aberta | — | pequalnp.com 2026-11-23, research/avaliacoes/pequalnp-lemas-2026-11-23/impacto.md §3.2 | 2026-11-23 | [[research/oportunidades/OP-990-barreiras-checadas-em-lean-no-pequalnp-com-baker-gill-solova]] |
 
 ## Aceitas
 

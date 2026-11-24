@@ -4,7 +4,7 @@
 // estado_documental: rascunho
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-11-09
-// atualizado_em: 2026-11-22
+// atualizado_em: 2026-11-24
 // Pedido do Guilherme (2026-11-09, claims-certas §37): corrida final. Dois worker_threads na mesma matriz: a busca
 // comum (omegaContado, ordem dos rótulos) e a escada com alvo (§33) + núcleo (§36, NUCLEO=1: depois do nível 1,
 // k+1 vivos que formam clique dão ω = k+1 (§35); senão a busca comum roda só nos vivos). Sem CEDO. O primeiro que
@@ -403,6 +403,9 @@ else {
       for (let q = 0; q < Q; q++) { const W = [...Array(n).keys()]; if (q > 0) for (let a = W.length - 1; a > 0; a--) { const b = Math.floor(r0() * (a + 1)); [W[a], W[b]] = [W[b], W[a]]; }
         const linha = []; for (let r = 2; r <= RM; r++) { const d = degrau(A, W, r); linha.push(`r${r}: ${d.teto} (${d.ms.toFixed(0)} ms)`); if (d.teto <= k) break; }
         console.log(`DEGRAUS | ordem ${q} | ${linha.join(" | ")}`); } }
+    process.exit(0); }
+  // §81: DUMP=pasta grava cada grafo da lista em JSON ({ nome, linhas: "0110…" por vértice }), sem rodar nada, e sai
+  if (process.env.DUMP) { for (const [nome, f] of lista) { const A = f(); require("fs").writeFileSync(require("path").join(process.env.DUMP, nome.replace(/[^w.,()=-]+/g, "_") + ".json"), JSON.stringify({ nome, linhas: A.map(l => l.map(x => x ? 1 : 0).join("")) })); console.log("DUMP | " + nome + " | " + A.length); }
     process.exit(0); }
   // §49: SINAL=B mede, sem corrida, a folga teto(N(v)) − k dos B primeiros testes do descascar com m = k+1 (morre se < 0)
   if (process.env.SINAL) { const B = +process.env.SINAL; for (const [nome, f] of lista) { const A = process.env.REORDENA ? reordena(f(), +process.env.REORDENA) : f(), n = A.length, k = cliqueGuloso(A), fol = []; let ms = 0;

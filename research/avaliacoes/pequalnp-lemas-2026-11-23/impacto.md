@@ -194,7 +194,9 @@ Dados: [[research/avaliacoes/pequalnp-lemas-2026-11-23/delta.json.meta.md]] (exp
     new result", e a refutação se apoia em preprints de 2026 **sem revisão por pares** (campo
     `known` do lema).
   - `L-alg-004`: o pombal em bits precisa de Res(lin) sobre os inteiros superpolinomial. O enunciado diz "Open", mas o
-    status é `refuted`, e o texto não explica. Lendo, parece incoerente; não conferido no site.
+    status é `refuted`. `L-alg-005` explica [LIDO — plain]: a regra de enfraquecimento "semântico" de `L-alg-004`
+    prova o pombal numa linha só, então o enunciado era falso por defeito de definição. `L-alg-006` refaz com regras
+    sintáticas, como conjectura "parada: sem rota".
 
   Para o lab de clique: são **rotas de algoritmo descartadas por outros**, não pelo lab. Nenhuma das três é a cadeia do lab.
   Dos 13 refutados sem "It is false that", cinco são cotas de circuito da função-aresta em grafos sem 4-ciclo, ligadas a
@@ -215,6 +217,40 @@ Dados: [[research/avaliacoes/pequalnp-lemas-2026-11-23/delta.json.meta.md]] (exp
 
   Todos precisam do mesmo elo que falta ao L1: "clique é NP-completo" com redução em tempo polinomial, que nenhum lema
   do retrato enuncia (§3.1b).
+
+### 3.6 Alguém já tentou o que o lab de clique faz? (2026-11-24) — **não, no site inteiro**
+
+Pedido do Guilherme: *"procurar se alguém já tentou igual"*. Busca em **todo** o site: 3930 lemas, todos os status
+(checados, refutados, 1770 conjecturas, 271 aposentados, 6 em trabalho;
+[[research/avaliacoes/pequalnp-lemas-2026-11-23/resto.json.meta.md]]). Comando, motor e controle em
+[[research/avaliacoes/pequalnp-lemas-2026-11-23/busca-precedencia-clique.saida.txt.meta.md]]: expressões regulares
+do JavaScript (Node v26.7.0) em título + enunciado; denominador 3930 lemas, nenhum ilegível; controle positivo
+"petersen graph minus a vertex" achou 555.
+
+| ideia do lab | lemas que casam | o que são |
+|---|--:|---|
+| achar clique máximo / ω / k-clique | 0 | — |
+| complemento (as ausentes, H) | 0 | — |
+| largura de árvore, decomposição | 0 | — |
+| consultas de aresta (o custo do lab) | 4 | consultas a **oráculo** e "query evasion" de corpos; nenhum é consulta de aresta |
+| algoritmo, ramificar, resolvedor | 31 | a maioria é tamanho de circuito da função-aresta de grafos de 5 e 6 vértices (buscas "Search:" e cotas); o resto é SAT de circuitos de limiar, padding, a redução de `L-meta-103` e dois L-alg |
+| coloração, Motzkin-Straus, SDP | 8 | coloração como ferramenta de circuito; nenhum é teto para ω |
+| núcleo, descascar, dominação | 10 | "dominate" em circuitos e geometria; nenhum é k-core |
+| contagem por aresta | 13 | cobertura de vértices em provas e árvores de decisão (`L-pcx-107`, `L-pcx-109`, já na §3.1a) |
+| a palavra "clique" em qualquer sentido | 14 | biclique em custo de bloco, a redução de `L-meta-103`, cliques num grafo auxiliar de Z13 |
+
+**O programa de busca de P = NP do site tem só 6 lemas** (`L-alg-001` a `L-alg-006`). Todos vão por **SAT e
+sistemas de prova**: saturar resolução de largura k, CDCL sobre paridades (Res(lin)), resolvedores de aritmética
+inteira. Nenhum vai por grafo nem por clique.
+
+**Leitura** `[juízo]`: a rota do lab (passada pelas arestas, cadeia em G e em H, número por aresta, custo em
+consultas de aresta no pior caso) **não aparece** no site. Isso não diz que a rota é nova no mundo. Diz só que o
+pequalnp.com não a tentou até este export. A literatura de fora (BBMC, SEL+X, a etapa 3 do roteiro do lab)
+continua sendo a comparação que vale.
+
+O tema que domina o site, a **função-aresta** de um grafo G fixo (entrada: um conjunto de vértices; saída: 1 se ele
+contém uma aresta de G), **não** é o modelo do lab. Lá o grafo é fixo e se mede o tamanho do circuito. No lab o
+grafo é a entrada e se contam as consultas de aresta.
 
 ## 4. O que **não** foi feito
 

@@ -68,3 +68,11 @@ aleatório), o que a `N-008` já tinha medido no `TCG_n`. O que fica como própr
 nova varredura: a escada de filtros por nível com a armadilha K₂,…,₂, a ramificação nas
 ausentes e o binômio corrigido. Todos três são rotas conhecidas da literatura (`[NÃO LIDO]`), e
 sua precedência externa não foi verificada.
+
+## Precedência externa: pequalnp.com (conferida em 2026-11-24)
+
+Pedido do Guilherme: *"procurar se alguém já tentou igual"*. Busca nos 3930 lemas do site, todos os status, com
+controle positivo: [[research/avaliacoes/pequalnp-lemas-2026-11-23/impacto.md]] §3.6. **Nada lá tenta a rota deste
+lab.** Zero lemas sobre achar ω, complemento ou largura de árvore; nenhuma consulta de aresta. O programa de busca de
+P = NP do site tem 6 lemas, todos por SAT e sistemas de prova. Isso vale só para o pequalnp.com; a comparação com a
+literatura (etapa 3 de [[research/labs/clique-maximo-espacos/roteiro-2026-11-23.md]]) continua aberta.

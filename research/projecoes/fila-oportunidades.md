@@ -12,7 +12,7 @@ atualizado_em: 2026-11-24
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 997.
+Total: 999.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -24,6 +24,8 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 
 | ID | tipo | estado | evidência | origem | criada | documento |
 |:--:|:----:|:------:|:---------:|--------|:------:|-----------|
+| OP-1000 | `pesquisa` | aberta | — | T-299 (RC-T-299) | 2026-11-24 | [[research/oportunidades/OP-1000-demonstrar-ou-refutar-que-ln-a-n-sqrt-2n-de-c-091-fatoracao-]] |
+| OP-1001 | `registro` | aberta | — | T-299 (RC-T-299) | 2026-11-24 | [[research/oportunidades/OP-1001-nao-existe-rito-documentado-para-criar-claim-nativo-nao-migr]] |
 | OP-826 | `defeito` | aberta | — | T-216 (varredura ampla, tabelas/v0-menos-v2.md) | 2026-10-04 | [[research/oportunidades/OP-826-portao-precedencia-js-normalizar-troca-letra-grega-pelo-nome]] |
 | OP-827 | `defeito` | aberta | — | T-217 (agente-3, zelador, 2026-10-04), passo (3) das Instrucoes; Z-091 item OP-408 | 2026-10-04 | [[research/oportunidades/OP-827-op-408-esta-aceita-com-o-criterio-de-morte-disparado-pela-le]] |
 | OP-828 | `defeito` | aberta | — | Z-092, promovido por agente-3 (zelador) em T-217, 2026-10-04 | 2026-10-04 | [[research/oportunidades/OP-828-o-ato-aceita-encerrada-que-t-217-escreve-para-o-revisor-inte]] |

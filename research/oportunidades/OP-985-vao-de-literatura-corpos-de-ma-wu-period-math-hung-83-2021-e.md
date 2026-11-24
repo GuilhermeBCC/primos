@@ -94,6 +94,15 @@ T-292, conferida pelo crítico. Falta só fechar o tipo I por fonte lida ou por 
 - Graham–Kolesnik (livro, Teoremas A.6 e 2.2) não foi obtido.
 - O vão é o mesmo (acesso institucional) e agora cobre **três** fontes além de Ma–Wu e do LWY publicado: o original de Vaaler, o de Fouvry–Iwaniec e o livro de Graham–Kolesnik, isto é, a leitura "no original" dos três lemas de `RES-T-292` §4.6. `T-293` fechou Perron e substituiu Fouvry–Iwaniec por prova própria (`α = β = 1`), mas a leitura de Vaaler e de van der Corput no original continua pendente aqui (`RC-T-293`, achado 1). A proposta B1 do executor (tarefa de leitura por quem tem acesso) foi recusada como tarefa pelo crítico e absorvida por esta oportunidade.
 
+## Andamento 2026-11-23 — T-294: Vaaler e Graham–Kolesnik lidos no original
+
+[relato: `RES-T-294` §§3–6 (executor `cientista-t294`), parecer `RC-T-294` (`critico-t294`); fontes fornecidas pelo dono em chat em 2026-11-23, `sha256` conferido contra os sidecars `.meta.md`: `vaaler-1985-bull-ams.pdf` `e606ccef…cd4c1a`; `graham-kolesnik-1991-p6.png` a `p9.png`]
+
+- **Vaaler, Bull. AMS 12 (1985), Teorema 18** `[LIDO — p. 192 e 206–212, incluindo a p. 209 lida pelo crítico; as demais págs. não]`: confere com a forma de `RES-T-292`/`RES-T-293`. O vão de leitura de Vaaler **fecha**.
+- **Graham–Kolesnik (1991), págs. 6–9** `[LIDO — págs. 6 a 9]`: Teoremas 2.1 e 2.2 com prova; posição de `α` e hipótese "extremos inteiros" lidas no original. O vão de leitura de van der Corput **fecha** para o Teorema 2.2. A constante `C = 10` é derivação do executor, conferida pelo crítico, e não do livro.
+- **Continua aberto neste vão:** Graham–Kolesnik Teorema A.6 (apêndice; não fornecido, não lido); capítulo 1 do livro (convenção de `≪`); Ma–Wu (5.16); LWY publicado. Fouvry–Iwaniec: **substituído** pelo Lema C (`T-293`), não lido.
+- O vão "acesso institucional" que `T-293` registrou ficou **resolvido para Vaaler e para as págs. 6–9 do livro** pela entrega do dono, que não passou por `ams.org`.
+
 ## Decisão
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

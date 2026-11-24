@@ -1,0 +1,80 @@
+rodada	termo_original	consulta_efetiva	casamento	code_points	hits	arquivos	arquivos_fora_de_bundle	arquivos_fora_de_research/tarefas	controle_da_mesma_grafia
+1	"C_inf"	"c inf"	sem_comparador	U+0043 U+005F U+0069 U+006E U+0066	108	41	15	9	sim
+1	"C_\\infty"	"c infty"	sem_comparador	U+0043 U+005F U+005C U+0069 U+006E U+0066 U+0074 U+0079	19	5	1	1	nao
+1	"ζ(1/2)"	"ζ 1 2"	sem_comparador	U+03B6 U+0028 U+0031 U+002F U+0032 U+0029	232	53	14	7	sim
+1	"zeta(1/2)"	"zeta 1 2"	sem_comparador	U+007A U+0065 U+0074 U+0061 U+0028 U+0031 U+002F U+0032 U+0029	77	56	17	9	sim
+1	"\\zeta(1/2)"	"zeta 1 2"	sem_comparador	U+005C U+007A U+0065 U+0074 U+0061 U+0028 U+0031 U+002F U+0032 U+0029	77	56	17	9	nao
+1	"ζ(0.5)"	"ζ 0 5"	sem_comparador	U+03B6 U+0028 U+0030 U+002E U+0035 U+0029	0	0	0	0	nao
+1	"zeta(0.5)"	"zeta 0 5"	sem_comparador	U+007A U+0065 U+0074 U+0061 U+0028 U+0030 U+002E U+0035 U+0029	10	7	3	2	nao
+1	"η(1/2)"	"η 1 2"	sem_comparador	U+03B7 U+0028 U+0031 U+002F U+0032 U+0029	53	25	4	2	sim
+1	"eta(1/2)"	"eta 1 2"	sem_comparador	U+0065 U+0074 U+0061 U+0028 U+0031 U+002F U+0032 U+0029	144	63	15	9	sim
+1	"\\eta(1/2)"	"eta 1 2"	sem_comparador	U+005C U+0065 U+0074 U+0061 U+0028 U+0031 U+002F U+0032 U+0029	144	63	15	9	nao
+1	"1,1048986"	"1 1048986"	sem_comparador	U+0031 U+002C U+0031 U+0030 U+0034 U+0038 U+0039 U+0038 U+0036	646	540	27	18	sim
+1	"1.1048986"	"1 1048986"	sem_comparador	U+0031 U+002E U+0031 U+0030 U+0034 U+0038 U+0039 U+0038 U+0036	646	540	27	18	sim
+1	"1.10489"	"1 10489"	sem_comparador	U+0031 U+002E U+0031 U+0030 U+0034 U+0038 U+0039	0	0	0	0	nao
+1	"0,6048986"	"0 6048986"	sem_comparador	U+0030 U+002C U+0036 U+0030 U+0034 U+0038 U+0039 U+0038 U+0036	2	2	2	2	nao
+1	"0.6048986"	"0 6048986"	sem_comparador	U+0030 U+002E U+0036 U+0030 U+0034 U+0038 U+0039 U+0038 U+0036	2	2	2	2	nao
+1	"1.4603545"	"1 4603545"	sem_comparador	U+0031 U+002E U+0034 U+0036 U+0030 U+0033 U+0035 U+0034 U+0035	0	0	0	0	nao
+1	"ruído de Kummer"	"ruido de kummer"	sem_comparador	U+0072 U+0075 U+00ED U+0064 U+006F U+0020 U+0064 U+0065 U+0020 U+004B U+0075 U+006D U+006D U+0065 U+0072	79	63	20	12	sim
+1	"Kummer noise"	"kummer noise"	sem_comparador	U+004B U+0075 U+006D U+006D U+0065 U+0072 U+0020 U+006E U+006F U+0069 U+0073 U+0065	0	0	0	0	nao
+1	"ruído central"	"ruido central"	sem_comparador	U+0072 U+0075 U+00ED U+0064 U+006F U+0020 U+0063 U+0065 U+006E U+0074 U+0072 U+0061 U+006C	753	509	61	28	nao
+1	"parte lisa"	"parte lisa"	sem_comparador	U+0070 U+0061 U+0072 U+0074 U+0065 U+0020 U+006C U+0069 U+0073 U+0061	2	2	0	0	nao
+1	"parte friável"	"parte friavel"	sem_comparador	U+0070 U+0061 U+0072 U+0074 U+0065 U+0020 U+0066 U+0072 U+0069 U+00E1 U+0076 U+0065 U+006C	0	0	0	0	nao
+1	"smooth part"	"smooth part"	sem_comparador	U+0073 U+006D U+006F U+006F U+0074 U+0068 U+0020 U+0070 U+0061 U+0072 U+0074	0	0	0	0	nao
+1	"smooth divisor"	"smooth divisor"	sem_comparador	U+0073 U+006D U+006F U+006F U+0074 U+0068 U+0020 U+0064 U+0069 U+0076 U+0069 U+0073 U+006F U+0072	6	2	0	0	nao
+1	"sqrt(N)-smooth"	"sqrt n smooth"	sem_comparador	U+0073 U+0071 U+0072 U+0074 U+0028 U+004E U+0029 U+002D U+0073 U+006D U+006F U+006F U+0074 U+0068	0	0	0	0	nao
+1	"√N-smooth"	"n smooth"	sem_comparador	U+221A U+004E U+002D U+0073 U+006D U+006F U+006F U+0074 U+0068	27	3	1	0	nao
+1	"√N-lisa"	"n lisa"	sem_comparador	U+221A U+004E U+002D U+006C U+0069 U+0073 U+0061	0	0	0	0	nao
+1	"smooth"	"smooth"	sem_comparador	U+0073 U+006D U+006F U+006F U+0074 U+0068	847	133	52	30	nao
+1	"lisa"	"lisa"	sem_comparador	U+006C U+0069 U+0073 U+0061	74	24	12	10	nao
+1	"binomial"	"binomial"	sem_comparador	U+0062 U+0069 U+006E U+006F U+006D U+0069 U+0061 U+006C	3322	996	229	93	sim
+1	"Kummer"	"kummer"	sem_comparador	U+004B U+0075 U+006D U+006D U+0065 U+0072	9483	1612	356	181	sim
+1	"v_p"	"v p"	sem_comparador	U+0076 U+005F U+0070	1717	465	233	134	sim
+1	"sqrt(theta)"	"sqrt theta"	sem_comparador	U+0073 U+0071 U+0072 U+0074 U+0028 U+0074 U+0068 U+0065 U+0074 U+0061 U+0029	19	16	6	3	sim
+1	"sqrt(θ_j)"	"sqrt theta j"	sem_comparador	U+0073 U+0071 U+0072 U+0074 U+0028 U+03B8 U+005F U+006A U+0029	16	13	5	3	nao
+1	"√θ"	"theta"	sem_comparador	U+221A U+03B8	22693	3880	873	354	nao
+1	"Lagarias"	"lagarias"	sem_comparador	U+004C U+0061 U+0067 U+0061 U+0072 U+0069 U+0061 U+0073	119	50	14	4	sim
+1	"Yangjit"	"yangjit"	sem_comparador	U+0059 U+0061 U+006E U+0067 U+006A U+0069 U+0074	14	9	3	0	sim
+1	"2112.14422"	"2112 14422"	sem_comparador	U+0032 U+0031 U+0031 U+0032 U+002E U+0031 U+0034 U+0034 U+0032 U+0032	14	9	3	0	sim
+1	"2006.15439"	"2006 15439"	sem_comparador	U+0032 U+0030 U+0030 U+0036 U+002E U+0031 U+0035 U+0034 U+0033 U+0039	62	41	7	3	sim
+1	"Ma–Wu"	"ma wu"	sem_comparador	U+004D U+0061 U+2013 U+0057 U+0075	534	99	42	13	sim
+1	"Granville–Ramaré"	"granville ramare"	sem_comparador	U+0047 U+0072 U+0061 U+006E U+0076 U+0069 U+006C U+006C U+0065 U+2013 U+0052 U+0061 U+006D U+0061 U+0072 U+00E9	652	541	36	21	sim
+1	"Zhang"	"zhang"	sem_comparador	U+005A U+0068 U+0061 U+006E U+0067	219	48	25	14	nao
+1	"2303.12347"	"2303 12347"	sem_comparador	U+0032 U+0033 U+0030 U+0033 U+002E U+0031 U+0032 U+0033 U+0034 U+0037	22	16	3	1	nao
+1	"A361077"	"a 361077"	sem_comparador	U+0041 U+0033 U+0036 U+0031 U+0030 U+0037 U+0037	0	0	0	0	nao
+1	"Liu–Wu–Yang"	"liu wu yang"	sem_comparador	U+004C U+0069 U+0075 U+2013 U+0057 U+0075 U+2013 U+0059 U+0061 U+006E U+0067	129	62	20	7	sim
+1	"partial factorization"	"partial factorization"	sem_comparador	U+0070 U+0061 U+0072 U+0074 U+0069 U+0061 U+006C U+0020 U+0066 U+0061 U+0063 U+0074 U+006F U+0072 U+0069 U+007A U+0061 U+0074 U+0069 U+006F U+006E	0	0	0	0	nao
+1	"partial factorizations"	"partial factorizations"	sem_comparador	U+0070 U+0061 U+0072 U+0074 U+0069 U+0061 U+006C U+0020 U+0066 U+0061 U+0063 U+0074 U+006F U+0072 U+0069 U+007A U+0061 U+0074 U+0069 U+006F U+006E U+0073	39	26	3	1	nao
+1	"Pluntz"	"pluntz"	sem_comparador	U+0050 U+006C U+0075 U+006E U+0074 U+007A	0	0	0	0	nao
+2	"Sárközy"	"sarkozy"	sem_comparador	U+0053 U+00E1 U+0072 U+006B U+00F6 U+007A U+0079	516	500	19	14	nao
+2	"Sarkozy"	"sarkozy"	sem_comparador	U+0053 U+0061 U+0072 U+006B U+006F U+007A U+0079	516	500	19	14	nao
+2	"square part"	"square part"	sem_comparador	U+0073 U+0071 U+0075 U+0061 U+0072 U+0065 U+0020 U+0070 U+0061 U+0072 U+0074	0	0	0	0	nao
+2	"squarefull"	"squarefull"	sem_comparador	U+0073 U+0071 U+0075 U+0061 U+0072 U+0065 U+0066 U+0075 U+006C U+006C	20	11	2	0	nao
+2	"square-full"	"square full"	sem_comparador	U+0073 U+0071 U+0075 U+0061 U+0072 U+0065 U+002D U+0066 U+0075 U+006C U+006C	0	0	0	0	nao
+2	"squarefree part"	"squarefree part"	sem_comparador	U+0073 U+0071 U+0075 U+0061 U+0072 U+0065 U+0066 U+0072 U+0065 U+0065 U+0020 U+0070 U+0061 U+0072 U+0074	12	12	2	1	nao
+2	"square-free part"	"square free part"	sem_comparador	U+0073 U+0071 U+0075 U+0061 U+0072 U+0065 U+002D U+0066 U+0072 U+0065 U+0065 U+0020 U+0070 U+0061 U+0072 U+0074	0	0	0	0	nao
+2	"parte quadrada"	"parte quadrada"	sem_comparador	U+0070 U+0061 U+0072 U+0074 U+0065 U+0020 U+0071 U+0075 U+0061 U+0064 U+0072 U+0061 U+0064 U+0061	0	0	0	0	nao
+2	"parte livre de quadrados"	"parte livre de quadrados"	sem_comparador	U+0070 U+0061 U+0072 U+0074 U+0065 U+0020 U+006C U+0069 U+0076 U+0072 U+0065 U+0020 U+0064 U+0065 U+0020 U+0071 U+0075 U+0061 U+0064 U+0072 U+0061 U+0064 U+006F U+0073	1	1	1	1	nao
+2	"Broughan"	"broughan"	sem_comparador	U+0042 U+0072 U+006F U+0075 U+0067 U+0068 U+0061 U+006E	0	0	0	0	nao
+2	"Pomerance"	"pomerance"	sem_comparador	U+0050 U+006F U+006D U+0065 U+0072 U+0061 U+006E U+0063 U+0065	197	88	26	12	nao
+2	"Sander"	"sander"	sem_comparador	U+0053 U+0061 U+006E U+0064 U+0065 U+0072	32	21	7	6	nao
+2	"Erdős squarefree"	"erdos squarefree"	sem_comparador	U+0045 U+0072 U+0064 U+0151 U+0073 U+0020 U+0073 U+0071 U+0075 U+0061 U+0072 U+0065 U+0066 U+0072 U+0065 U+0065	0	0	0	0	nao
+2	"harmonic prime number theorem"	"harmonic prime number theorem"	sem_comparador	U+0068 U+0061 U+0072 U+006D U+006F U+006E U+0069 U+0063 U+0020 U+0070 U+0072 U+0069 U+006D U+0065 U+0020 U+006E U+0075 U+006D U+0062 U+0065 U+0072 U+0020 U+0074 U+0068 U+0065 U+006F U+0072 U+0065 U+006D	0	0	0	0	nao
+2	"(√2 − 2)ζ(1/2)"	"2 2 ζ 1 2"	sem_comparador	U+0028 U+221A U+0032 U+0020 U+2212 U+0020 U+0032 U+0029 U+03B6 U+0028 U+0031 U+002F U+0032 U+0029	5	5	1	0	nao
+2	"sqrt(2)-2"	"sqrt 2 2"	sem_comparador	U+0073 U+0071 U+0072 U+0074 U+0028 U+0032 U+0029 U+002D U+0032	11	10	4	1	nao
+2	"smooth part of"	"smooth part of"	sem_comparador	U+0073 U+006D U+006F U+006F U+0074 U+0068 U+0020 U+0070 U+0061 U+0072 U+0074 U+0020 U+006F U+0066	0	0	0	0	nao
+2	"largest smooth divisor"	"largest smooth divisor"	sem_comparador	U+006C U+0061 U+0072 U+0067 U+0065 U+0073 U+0074 U+0020 U+0073 U+006D U+006F U+006F U+0074 U+0068 U+0020 U+0064 U+0069 U+0076 U+0069 U+0073 U+006F U+0072	0	0	0	0	nao
+2	"Weisstein"	"weisstein"	sem_comparador	U+0057 U+0065 U+0069 U+0073 U+0073 U+0074 U+0065 U+0069 U+006E	0	0	0	0	nao
+2	"MathWorld"	"mathworld"	sem_comparador	U+004D U+0061 U+0074 U+0068 U+0057 U+006F U+0072 U+006C U+0064	28	14	0	0	nao
+2	"Bordellès"	"bordelles"	sem_comparador	U+0042 U+006F U+0072 U+0064 U+0065 U+006C U+006C U+00E8 U+0073	5	5	1	0	nao
+2	"Jutila"	"jutila"	sem_comparador	U+004A U+0075 U+0074 U+0069 U+006C U+0061	0	0	0	0	nao
+2	"Legendre"	"legendre"	sem_comparador	U+004C U+0065 U+0067 U+0065 U+006E U+0064 U+0072 U+0065	7571	1681	412	204	nao
+2	"carries"	"carries"	sem_comparador	U+0063 U+0061 U+0072 U+0072 U+0069 U+0065 U+0073	4336	1108	187	97	nao
+2	"v_p(C(2n,n))"	"v p c 2 n n"	sem_comparador	U+0076 U+005F U+0070 U+0028 U+0043 U+0028 U+0032 U+006E U+002C U+006E U+0029 U+0029	54	29	6	3	nao
+2	"central binomial"	"central binomial"	sem_comparador	U+0063 U+0065 U+006E U+0074 U+0072 U+0061 U+006C U+0020 U+0062 U+0069 U+006E U+006F U+006D U+0069 U+0061 U+006C	908	600	50	23	nao
+2	"binom(2n,n)"	"binom 2 n n"	sem_comparador	U+0062 U+0069 U+006E U+006F U+006D U+0028 U+0032 U+006E U+002C U+006E U+0029	857	533	22	16	nao
+2	"η(1/2)"	"η 1 2"	sem_comparador	U+03B7 U+0028 U+0031 U+002F U+0032 U+0029	53	25	4	2	sim
+2	"(1−√2)ζ(1/2)"	"1 2 ζ 1 2"	sem_comparador	U+0028 U+0031 U+2212 U+221A U+0032 U+0029 U+03B6 U+0028 U+0031 U+002F U+0032 U+0029	138	48	12	7	nao
+2	"ζ(1/2)(√2−1)"	"ζ 1 2 2 1"	sem_comparador	U+03B6 U+0028 U+0031 U+002F U+0032 U+0029 U+0028 U+221A U+0032 U+2212 U+0031 U+0029	27	22	3	2	nao
+2	"ζ(1/2)(√2 − 1)"	"ζ 1 2 2 1"	sem_comparador	U+03B6 U+0028 U+0031 U+002F U+0032 U+0029 U+0028 U+221A U+0032 U+0020 U+2212 U+0020 U+0031 U+0029	27	22	3	2	nao
+2	"−ζ(1/2)"	"ζ 1 2"	sem_comparador	U+2212 U+03B6 U+0028 U+0031 U+002F U+0032 U+0029	232	53	14	7	nao

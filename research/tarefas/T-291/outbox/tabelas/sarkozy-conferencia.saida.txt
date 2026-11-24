@@ -1,0 +1,28 @@
+ground truth pi(1000000) = 78498 esperado 78498 OK
+ground truth pi(10000000) = 664579 esperado 664579 OK
+controle zeta(2) = 1.64493406684823 contra pi^2/6 = 1.64493406684823 |dif| = 1.78e-15
+zeta(1/2) calculada = -1.46035450880964 contra tabelado -1.4603545088095868 |dif| = 5.00e-14
+eta(1/2) = (1 - sqrt2) zeta(1/2) = 0.6048986434
+expressao da fonte (sqrt2 - 2) zeta(1/2) = 0.8554558654
+identidade: fonte*sqrt(n) = eta12*sqrt(2n): fonte/sqrt2 = 0.6048986434 vs eta12 = 0.6048986434
+C_inf(1/2) = 1/2 + eta(1/2) = 1.1048986434
+validacao interna: v_p por Legendre contra carries de Kummer, n=1..3000, todos os primos p<=2n: 0 discordancias
+
+escala_n0;amostras;N_medio;smooth/sqrtN media;sd;sq/sqrtN media;sd;sq/sqrtN/eta12;(sq/2)/sqrt(n) media;sf/sqrtN media;g1/sqrtN media;smooth/(sqrtN*(1/2+eta12))
+5e+5;20;1.459e+6;1.15139;0.04004;0.67159;0.04975;1.11024;0.47488;0.47981;0.49045;1.04208
+5e+7;20;1.438e+8;1.12853;0.01540;0.63239;0.01920;1.04545;0.44717;0.49614;0.49570;1.02139
+5e+9;20;1.498e+10;1.11442;0.00465;0.61601;0.00795;1.01837;0.43558;0.49841;0.49772;1.00862
+5e+11;20;1.363e+12;1.11009;0.00130;0.61143;0.00216;1.01079;0.43234;0.49866;0.49956;1.00470
+5e+13;20;1.564e+14;1.10716;0.00066;0.60725;0.00087;1.00388;0.42939;0.49992;0.49981;1.00205
+
+Leitura A (ln s := ln do maior quadrado = S_sq): S_sq/sqrt(n) contra (sqrt2-2)zeta(1/2) = 0.85546
+Leitura B (ln s := ln da raiz do maior quadrado = S_sq/2): (S_sq/2)/sqrt(n) contra o mesmo valor
+escala_n0;A: S_sq/sqrt(n) media;erro rel;B: (S_sq/2)/sqrt(n) media;erro rel;min,max de S_sq/sqrtN (20 amostras)
+5e+5;0.94977;11.024%;0.47488;-44.488%;0.54634,0.74022
+5e+7;0.89433;4.545%;0.44717;-47.728%;0.58738,0.66910
+5e+9;0.87117;1.837%;0.43558;-49.082%;0.60525,0.63104
+5e+11;0.86469;1.079%;0.43234;-49.460%;0.60546,0.61460
+5e+13;0.85877;0.388%;0.42939;-49.806%;0.60584,0.60903
+
+criterio (N>=1e12, 1,0 %): leitura A NAO passa; leitura B NAO passa  [escalas com N>=1e12 presentes: true]
+estado de execucao: falhou (estado de execucao nao e hipotese provada)

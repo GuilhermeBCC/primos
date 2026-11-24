@@ -1,0 +1,8 @@
+escala n0; |erro rel| leitura A; razao com a escala anterior; expoente (log10 razao / log10 100) em N
+5e+5;0.11024;-;-
+5e+7;0.04545;0.412;-0.192
+5e+9;0.01837;0.404;-0.197
+5e+11;0.01079;0.587;-0.116
+5e+13;0.00388;0.360;-0.222
+expoente medio em N (primeira a ultima escala): -0.182; referencia heuristica -1/6 = -0.167
+leitura: a magnitude do erro cai monotonicamente em 5 escalas; o expoente observado e so descritivo (5 pontos, 20 amostras por ponto).

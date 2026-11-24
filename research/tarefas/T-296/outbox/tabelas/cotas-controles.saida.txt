@@ -1,0 +1,9 @@
+ground truth: pi(10^4)=1229 (1229) pi(10^5)=9592 (9592) pi(10^6)=78498 (78498) psi(10^6)/10^6=0.99959 (aprox 1,0000)
+Node v26.7.0; modo=controles; crivo ate 2001010
+normal (D 27..700): a_viol=0 b_viol=0 c_falhas=0 d_viol=0
+CONTROLE sinalA2: c_falhas = 118062 em 674 D de 674  -> FALHOU como devia (verificador pega o erro)
+CONTROLE cortaA2: c_falhas = 21546 em 667 D de 674  -> FALHOU como devia (verificador pega o erro)
+CONTROLE aMeio: a_viol = 5540 em 674 D de 674  -> FALHOU como devia (verificador pega o erro)
+CONTROLE bMeio: b_viol = 416967 em 674 D de 674  -> FALHOU como devia (verificador pega o erro)
+CONTROLE faixaA3: d_A3_viol = 86103 em 674 D de 674  -> FALHOU como devia (verificador pega o erro)
+CONTROLES: TODOS OK

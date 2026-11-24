@@ -1,0 +1,9 @@
+ground truth: pi(10^4)=1229 (1229) pi(10^5)=9592 (9592) pi(10^6)=78498 (78498) psi(10^6)/10^6=0.99959 (aprox 1,0000)
+Node v26.7.0; modo=pequeno; crivo ate 2001010
+
+RESUMO (pequeno): 2974 valores de D (27..3000); n total = 4504152
+(a) r<=floor(D^(2/3)): violacoes = 0; maior |c(r)|-log r = 0; r com igualdade (<1e-9 de folga) = 44330; termwise |k_p|<=v_p(r) violado = 0
+(b) e<=B: violacoes = 0; maior |beta(e)|-log e = 1.776e-15; e com igualdade (<1e-9) = 1847006; termwise m_p<=v_p(e) violado = 0
+(c) n em (D,B]: 4504152 n; vetores exatos com LE != LD: 0 (D afetados: 0); float independente (180166 n): max|LE-LD| = 2.887e-15
+(d) pares ativos: A3 5397304 (fora de (U,B/V]x(V,B/U]: 0); A2 10781339 (com r>D^(2/3): 0); divisores r>D^(2/3) com alguma parcela (b,c): 0
+CRITERIO DE MORTE: NAO DISPAROU

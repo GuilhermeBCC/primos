@@ -70,7 +70,13 @@ A rival mais barata para "a guarda obrigatória é a menor mudança que fecha o 
 
 ## Reprodução do ensaio
 
-(preenchido ao fim da reexecução)
+Scratch novo `scratchpad/t300-critico2/`, saída em `scratchpad/t300-critico2-out/`; `run.log` termina em `done 0`. Os scratches antigos não foram apagados. `diff` (após `tr -d '\r'`) contra cada arquivo de `outbox/tabelas/`:
+
+- `ensaio-dossie-C-113.evidencia.txt` e `.log.txt`: idênticos.
+- `ensaio-diff-rascunho-para-dossie.txt`: só caminhos e datas dos cabeçalhos do `diff -u`.
+- `ensaio-portao.saida.txt`: mesmos veredictos caso a caso (A, C, D, F, G, I, H, J, R, K1, K2). Só mudam contagens que cresceram porque o repositório recebeu arquivos desde a entrega: rastreados 27421 contra 27415, copiados 10811 contra 10805, e `[RESEARCH] PASSOU: N documentos` com N maior em 3 nos três casos mostrados.
+
+Conclusão: o ensaio reentregue é reproduzível e as saídas em `outbox/tabelas/` correspondem ao que os scripts da `outbox/` produzem hoje.
 
 ## Oportunidades
 

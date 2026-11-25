@@ -98,3 +98,19 @@ KP | tc_struc | 200 | 18248 | 35 | 51 | ? | limite | - | 300.1 | juncao de 4 pla
 KP | tc | 240 | 25668 | 31 | 45 | 1 | limite | - | 300.1 | juncao de 4 plantado(60,0.6,11) sem 20 arestas
 KP | tc_struc | 240 | 25668 | 31 | 45 | ? | limite | - | 300.1 | juncao de 4 plantado(60,0.6,11) sem 20 arestas
 KP | tc | 120 | 6772 | 45 | 48 | 7 | limite | - | 300.1 | juncao de 6 G(20,0.7) sem 20 arestas
+KP | tc | 180 | 15346 | 51 | 59 | 2 | limite | - | 300.0 | juncao de 6 G(30,0.7) sem 20 arestas
+KP | tc | 240 | 26344 | 38 | 48 | 0 | limite | - | 300.1 | juncao de 6 G(40,0.5) sem 20 arestas
+KP | tc | 120 | 6728 | 40 | 40 | 1 | omega 40 | clique ok | 28.0 | juncao de 8 G(15,0.6) sem 20 arestas
+KP | tc_struc | 120 | 6728 | 40 | 40 | ? | omega 40 | clique ok | 0.2 | juncao de 8 G(15,0.6) sem 20 arestas
+KP | tc_struc | 240 | 26344 | 38 | 48 | ? | limite | - | 300.0 | juncao de 6 G(40,0.5) sem 20 arestas
+KP | tc | 240 | 27280 | 60 | 73 | 1 | limite | - | 300.1 | juncao de 6 G(40,0.7) sem 20 arestas
+KP | tc_struc | 240 | 27280 | 60 | 73 | ? | limite | - | 300.1 | juncao de 6 G(40,0.7) sem 20 arestas
+KP | tc | 240 | 27196 | 52 | 72 | 1 | limite | - | 300.1 | juncao de 6 plantado(40,0.7,11) sem 20 arestas
+KP | tc_struc | 88 | 3528 | 16 | 16 | ? | omega 16 | clique ok | 0.6 | juncao de 8 Grotzsch sem 20 arestas
+KP | tc_struc | 240 | 27196 | 52 | 72 | ? | limite | - | 300.1 | juncao de 6 plantado(40,0.7,11) sem 20 arestas
+KP | tc | 240 | 27428 | 87 | 87 | 1 | omega 87 | clique ok | 4.9 | juncao de 8 plantado(30,0.7,11) sem 20 arestas
+KP | tc_struc | 240 | 27460 | 79 | 79 | ? | omega 79 | clique ok | 7.3 | juncao de 8 plantado(30,0.7,10) sem 20 arestas
+KP | tc | 240 | 27460 | 79 | 79 | 1 | omega 79 | clique ok | 8.0 | juncao de 8 plantado(30,0.7,10) sem 20 arestas
+KP | tc | 210 | 21057 | 56 | 71 | 1 | limite | - | 300.0 | juncao de 7 G(30,0.7) sem 20 arestas
+KP | tc_struc | 240 | 27428 | 87 | 87 | ? | omega 87 | clique ok | 4.2 | juncao de 8 plantado(30,0.7,11) sem 20 arestas
+KP | tc_struc | 99 | 4516 | 18 | 18 | ? | omega 18 | clique ok | 0.1 | juncao de 9 Grotzsch sem 20 arestas, sementes 10 e 5

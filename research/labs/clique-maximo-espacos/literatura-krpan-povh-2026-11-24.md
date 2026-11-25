@@ -138,7 +138,46 @@ Pedido do Guilherme em chat: *"Sim, baixar"*.
     programa em lote, não do `ub_improve`.
   - Leitura do código: nenhum `dbs_t` é usado como chave de mapa nem com hash. O construtor `dbs_t(n, true)`
     (`reductions.cpp` l. 435) liga só o bit 0, tanto no Boost quanto no substituto.
-- **O que ainda não foi feito.** Rodar nos grafos do lab. Para responder `OP-996` na régua do lab, falta:
-  - converter os 70 grafos da §79 para o formato deles (`n m` e as arestas numeradas a partir de 1);
-  - contar consultas de aresta na régua da §74. O código deles trabalha com palavras de bits, não com consulta a
-    consulta, então essa contagem pede instrumentar `reductions.cpp` ou reimplementar o truss com d > 0 no lab.
+- **O que ainda não foi feito.** A corrida nos 70 grafos foi feita (§6). Falta contar consultas de aresta na régua da
+  §74. O código deles trabalha com palavras de bits, não consulta a consulta. Então essa contagem pede instrumentar o
+  código deles ou reimplementar as structions no lab.
+
+## 6. O código deles nos 70 grafos da §79 (2026-11-24)
+
+Pedido do Guilherme em chat: *"Sim, rodar nos 70"*. Nada aqui passou por revisor independente ainda.
+
+**Como.**
+- Os grafos saíram do próprio lab: `DUMP=<pasta> node experimentos/corrida-final.js <itens>`. Os itens são `todos`,
+  os 22 J:/P: tirados dos nomes da tabela da §79 e os 32 Z: da §77.
+- [[research/labs/clique-maximo-espacos/experimentos/krpan-povh/rodar-70.js]] converte cada grafo e roda
+  `greedy dsatur tc` e `greedy dsatur tc_struc`, 300 s cada, 8 corridas ao mesmo tempo.
+- O script confere, contra a matriz do lab, o clique que o programa imprime.
+- [[research/labs/clique-maximo-espacos/experimentos/krpan-povh/comparar-70.js]] junta tudo com a tabela da §79.
+- Saídas: `rodar-70.saida.txt` e `comparar-70.saida.txt` (sidecars com sha256).
+
+**O que deu** (`comparar-70.saida.txt`, última linha e contagens por `grep`/`awk` na mesma saída):
+- `tc_struc` certificou ω em **56 de 70**. `tc` certificou em **9 de 70**.
+- Em todos os certificados o ω é igual ao do lab, e o clique impresso é um clique de verdade. Zero falsos.
+- **Junções de Grötzsch:** as 32 `Z:` e as 8 junções sem semente (8 a 16 peças, mais a pura) saíram todas com
+  `tc_struc`. A mais lenta das `Z:` levou 0,5 s.
+  - Isso inclui as duas que o lab nunca terminou: `Z:12:16:5` (ω = 24, primeiro número para esse grafo) e
+    `Z:11:10:5` (ω = 22, que só o `hibrido` tinha dado).
+  - Inclui também o pior caso da descida, `Z:11:22:5` (60702859607 consultas no lab), em 0,2 s.
+  - No registro dela, a struction encolhe o grafo de 121 vértices para 10 e põe 21 no clique
+    (`[struction:end] n=10 m=0 clique_reduced=21`).
+- **Falharam 14**, todos junções de grafos sorteados: 6 junções de plantados e 8 junções de G(n,p). Nessas, o teto
+  parou de 3 a 29 acima do piso (`awk` sobre a coluna `tc_struc` de `comparar-70.saida.txt`). O lab resolve todas em menos de uma hora.
+- **G(n,p) soltos e o plantado n=120:** saíram todos. O mais lento foi G(120, 0.8), com 116,9 s.
+
+**O que isso diz** `[juízo]`:
+1. As structions vencem justo onde a descida do lab perde, que são as junções de Grötzsch. A descida vence onde as
+   structions perdem, que são as junções de sorteados. Nenhum dos dois manda no conjunto todo.
+2. O pior caso medido do lab (§79, M212 e M214) sai inteiro de junções de Grötzsch. Contra structions, essa família
+   não é difícil. Então os 70 grafos medem mal o pior caso, se o adversário tiver structions.
+3. `[hipotese]` As structions vencem nas junções porque o complemento de uma junção é a união disjunta dos
+   complementos das peças. Aí reduzir conjunto independente funciona peça por peça. Não conferido no código deles.
+4. **Isto não mede a régua do lab.** O tempo é de relógio, com 8 processos juntos, e não conta consultas. O critério de
+   morte de `OP-996` continua sem medir.
+
+**Próximo passo para responder `OP-996`:** contar as consultas de aresta das structions. Ou se instrumenta o código
+deles, ou se escreve no lab uma struction que conte cada consulta.

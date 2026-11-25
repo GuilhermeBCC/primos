@@ -1,0 +1,55 @@
+## A. as duas constantes
+e   = 2.718281828459045
+e-1 = 1.718281828459045
+soma 1/k!, k=0..15 = 2.718281828458995
+soma 1/k!, k=1..15 = 1.7182818284589947
+juros continuos, saldo (1+1/n)^n, n=1e6 = 2.7182804690957534
+juros continuos, lucro (1+1/n)^n - 1, n=1e6 = 1.7182804690957534
+
+## B. regra de partida (Euler explicito, passo 1e-6, de x=0 a x=1)
+f(0)=1, f'=f     -> f(1) = 2.7182804693194718
+g(0)=0, g'=g+1   -> g(1) = 1.7182804693193672
+
+## C. inclinacao de B^x em x=0 (diferenca finita, h=1e-8) contra ln(B)
+base e: inclinacao = 1.000000   ln = 1.000000
+base e-1: inclinacao = 0.541325   ln = 0.541325
+base 2: inclinacao = 0.693147   ln = 0.693147
+base 3: inclinacao = 1.098612   ln = 1.098612
+
+## D. e^x - 1 para x pequeno
+x=1e-12  Math.exp(x)-1 = 1.000088900582341e-12   Math.expm1(x) = 1.0000000000005e-12
+
+## E. zeta(s) - 1
+zeta(2)-1 = 0.644934
+zeta(3)-1 = 0.202057
+zeta(4)-1 = 0.082323
+zeta(5)-1 = 0.036928
+zeta(10)-1 = 0.000995
+termo do n=1: 1/1^2 = 1  1/1^3 = 1  1/1^10 = 1
+
+## F. soma por linha: sum_{s>=2} 1/n^s contra 1/(n(n-1))
+n=2: linha = 0.500000   1/(n(n-1)) = 0.500000
+n=3: linha = 0.166667   1/(n(n-1)) = 0.166667
+n=4: linha = 0.083333   1/(n(n-1)) = 0.083333
+n=5: linha = 0.050000   1/(n(n-1)) = 0.050000
+
+## G. escada telescopica: soma n=2..M de 1/(n(n-1)) contra 1 - 1/M
+M=2: soma = 0.500000   1-1/M = 0.500000
+M=3: soma = 0.666667   1-1/M = 0.666667
+M=4: soma = 0.750000   1-1/M = 0.750000
+M=10: soma = 0.900000   1-1/M = 0.900000
+M=200000: soma = 0.999995   1-1/M = 0.999995
+
+## H. somar zeta(s) com e sem o termo do n=1, s=2..K
+K=3: soma zeta = 2.846990   soma zeta-1 = 0.846990   parcelas = 2
+K=5: soma zeta = 4.966241   soma zeta-1 = 0.966241   parcelas = 4
+K=10: soma zeta = 9.999014   soma zeta-1 = 0.999014   parcelas = 9
+K=20: soma zeta = 19.999999   soma zeta-1 = 0.999999   parcelas = 19
+K=40: soma zeta = 39.999999   soma zeta-1 = 0.999999   parcelas = 39
+
+## I. Bell por recorrencia contra Dobinski (1/e) sum k^n/k!
+Bell(3): recorrencia = 5   Dobinski = 5.000000
+Bell(5): recorrencia = 52   Dobinski = 52.000000
+Bell(9): recorrencia = 21147   Dobinski = 21147.000000
+
+motor=node v26.7.0

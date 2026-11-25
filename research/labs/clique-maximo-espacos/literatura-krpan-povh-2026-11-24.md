@@ -144,7 +144,9 @@ Pedido do Guilherme em chat: *"Sim, baixar"*.
 
 ## 6. O código deles nos 70 grafos da §79 (2026-11-24)
 
-Pedido do Guilherme em chat: *"Sim, rodar nos 70"*. Nada aqui passou por revisor independente ainda.
+Pedido do Guilherme em chat: *"Sim, rodar nos 70"*. Um subagente revisor (2026-11-24) conferiu de novo, por conta
+própria, os 65 cliques impressos e as contagens. Não achou nada bloqueante, e as três correções dele estão aplicadas.
+Nada passou por `revisor-critico` nem `revisor-integrador`.
 
 **Como.**
 - Os grafos saíram do próprio lab: `DUMP=<pasta> node experimentos/corrida-final.js <itens>`. Os itens são `todos`,
@@ -165,15 +167,21 @@ Pedido do Guilherme em chat: *"Sim, rodar nos 70"*. Nada aqui passou por revisor
   - Inclui também o pior caso da descida, `Z:11:22:5` (60702859607 consultas no lab), em 0,2 s.
   - No registro dela, a struction encolhe o grafo de 121 vértices para 10 e põe 21 no clique
     (`[struction:end] n=10 m=0 clique_reduced=21`).
-- **Falharam 14**, todos junções de grafos sorteados: 6 junções de plantados e 8 junções de G(n,p). Nessas, o teto
-  parou de 3 a 29 acima do piso (`awk` sobre a coluna `tc_struc` de `comparar-70.saida.txt`). O lab resolve todas em menos de uma hora.
+- **Falharam 14** em 300 s, todos junções de grafos sorteados: 6 junções de plantados e 8 junções de G(n,p). Nessas, o
+  teto parou de 3 a 29 acima do piso (`awk` sobre a coluna `tc_struc` de `comparar-70.saida.txt`). A tabela da §79 traz
+  ω para as 14, então o lab terminou nelas dentro do limite de uma hora. A §79 não dá o tempo de cada uma.
+- **Identidade dos grafos.** Nos 56 certificados, o ω igual ao do lab confirma que o grafo é o mesmo. Os 14 que falharam
+  casam **só pelo nome**: mesmo item, mesmo gerador (`DUMP` de `corrida-final.js`). Não há conferência de ω, n ou m
+  neles.
 - **G(n,p) soltos e o plantado n=120:** saíram todos. O mais lento foi G(120, 0.8), com 116,9 s.
 
 **O que isso diz** `[juízo]`:
-1. As structions vencem justo onde a descida do lab perde, que são as junções de Grötzsch. A descida vence onde as
-   structions perdem, que são as junções de sorteados. Nenhum dos dois manda no conjunto todo.
+1. As structions vencem justo onde a descida do lab perde, que são as junções de Grötzsch. Nas junções de sorteados, o
+   lab terminou em até uma hora e as structions não terminaram em 300 s, com 8 processos juntos. Isso **não** mostra
+   que elas perdem com o mesmo tempo. Com essa ressalva, nenhum dos dois manda no conjunto todo.
 2. O pior caso medido do lab (§79, M212 e M214) sai inteiro de junções de Grötzsch. Contra structions, essa família
-   não é difícil. Então os 70 grafos medem mal o pior caso, se o adversário tiver structions.
+   não é difícil. Então o pior caso **medido** nos 70 grafos é fraco contra um adversário com structions. Fora dessa
+   família, o pior caso pode estar nos sorteados, onde as structions falharam.
 3. `[hipotese]` As structions vencem nas junções porque o complemento de uma junção é a união disjunta dos
    complementos das peças. Aí reduzir conjunto independente funciona peça por peça. Não conferido no código deles.
 4. **Isto não mede a régua do lab.** O tempo é de relógio, com 8 processos juntos, e não conta consultas. O critério de

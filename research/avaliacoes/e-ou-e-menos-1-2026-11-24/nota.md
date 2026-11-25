@@ -30,7 +30,8 @@ A hipótese do Guilherme: a constante fundamental talvez devesse ser
 `e − 1 = 1.718281828459045` e não `e = 2.718281828459045` `[saída §A]`.
 
 Ela surgiu depois de uma conversa sobre ζ(2), ζ(1) e o produto de Euler, em que o padrão
-"tirar o primeiro termo" (o termo do n = 1, ou o 1/0!) apareceu várias vezes.
+"tirar o primeiro termo" (o termo do n = 1, ou o 1/0!) apareceu várias vezes
+`[relato: conversa em chat com o Guilherme, 2026-11-24]`.
 
 ## 2. Escolher constante é escolher convenção
 
@@ -47,11 +48,13 @@ e contar se ficou mais curta ou mais longa. Esse teste **não foi feito** aqui.
 | juros contínuos, n = 10⁶ | saldo: `2.7182804690957534` | lucro: `1.7182804690957534` | `[saída §A]` |
 | regra de partida | f(0) = 1, f′ = f → `2.71828046931947` | g(0) = 0, g′ = g + 1 → `1.71828046931936` | `[saída §B]` |
 
-Leitura do Guilherme, posta como axioma: **e parte de "já ter 1"; e − 1 parte do nada**.
-Conjunto vazio, lucro zero e distância zero são pontos de partida comuns `[hipótese]`.
+Leitura proposta pelo agente ao defender a hipótese, posta como axioma: **e parte de "já ter
+1"; e − 1 parte do nada**. Conjunto vazio, lucro zero e distância zero são pontos de partida
+comuns `[hipótese]`.
 
-Também conta a favor que programadores já tratam eˣ − 1 como peça própria. Para x = 10⁻¹²:
-`Math.exp(x)-1 = 1.000088900582341e-12`, que está errado no quinto dígito, e
+Também conta a favor que eˣ − 1 tem função própria nas bibliotecas, como `Math.expm1`
+`[juízo, a partir da existência dessa função]`. Para x = 10⁻¹²:
+`Math.exp(x)-1 = 1.000088900582341e-12`, que já erra na quinta casa decimal da mantissa, e
 `Math.expm1(x) = 1.0000000000005e-12` `[saída §D]`.
 
 ## 4. ζ(s) − 1: o mesmo gesto na zeta
@@ -77,9 +80,9 @@ passos:
 3. 1/(n(n−1)) = 1/(n−1) − 1/n. A soma até M vale 1 − 1/M, e em M = 200000 dá `0.999995`
    `[saída §G]`. Com M → ∞, o total tende a 1.
 
-**Sem tirar o 1, a soma não dá 2: ela diverge.** O 1 sai de cada parcela, então somá-lo
-K − 1 vezes leva junto K − 1. Para K = 40: a soma de ζ dá `39.999999` e a de ζ − 1 dá
-`0.999999` `[saída §H]`.
+**Sem tirar o 1, a soma diverge.** No chat se cogitou que daria 2. Não dá: cada ζ(s) ≥ 1,
+então a soma das parcelas de s = 2 até K é pelo menos K − 1, que cresce sem limite. Para
+K = 40, a soma de ζ dá `39.999999` e a de ζ − 1 dá `0.999999` `[saída §H]`.
 
 O 1 que se tira (termo do n = 1) e o 1 do resultado (topo da escada telescópica) são
 objetos diferentes. A coincidência de valor não indica derivação de um a partir do outro
@@ -98,8 +101,9 @@ objetos diferentes. A coincidência de valor não indica derivação de um a par
 - e − 1 é a peça natural para **incrementos**: o que começa do zero, como lucro, eˣ − 1 e
   ζ(s) − 1 `[juízo]`.
 - e é a peça natural para **taxa de crescimento**, que domina a análise `[juízo]`.
-- Não há contraexemplo nem prova a favor de trocar a convenção. O teste do §2 (contar
-  fórmulas) está em aberto.
+- Esta nota não traz nem prova nem contraexemplo a favor de trocar a convenção. A literatura
+  não foi buscada, então isso não afirma ausência. O teste do §2 (contar fórmulas) está em
+  aberto.
 
 ## 7. Perguntas abertas
 

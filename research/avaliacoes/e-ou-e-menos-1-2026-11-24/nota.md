@@ -470,10 +470,13 @@ Cortes: primos e r até 5·10⁶, ζ com n até 5·10⁶, e k·s ≤ 70.
 - Em s = 2, as diferenças aparecem na sétima casa, nas duas comparações:
   - ln ζ(2) dá `0.4977001809` e Σ P(2k)/k dá `0.4977002903`;
   - P(2) direto dá `0.4522474078` e por Möbius dá `0.4522472985`.
-- A causa são os cortes, segundo a conta do revisor (subagente, com `node -e`):
-  - a cauda perdida em ln ζ(2) vale 1,2159·10⁻⁷;
-  - a cauda perdida em P(2) vale cerca de 1/(N ln N) = 1,30·10⁻⁸;
-  - a diferença prevista é 1,086·10⁻⁷, e a observada é 1,094·10⁻⁷.
+- A causa são os cortes. A conta do revisor foi refeita pelo script `caudas.js` no scratchpad
+  da sessão:
+  - a cauda perdida em ln ζ(2) vale `1.2159e-7`;
+  - a cauda perdida em P(2) vale cerca de 1/(N ln N) = `1.2966e-8`;
+  - a diferença prevista é `1.0862e-7`;
+  - a observada é `1.0930e-7` em P(2) e `1.0940e-7` em ln ζ(2).
+- O corte k·s ≤ 70 é o `k * s > 70` do script.
 - Em s = 2, a concordância de ζ − 1 com Σ R(2k) não é evidência independente: os dois lados
   perdem a mesma cauda.
 
@@ -484,8 +487,9 @@ consultas com 10 links cada. Os links foram lidos só pelos trechos resumidos pe
 
 - **P(s) = Σ μ(k)/k · ln ζ(ks) é clássica.**
   - O MathWorld atribui a notação P(s) e o nome "prime zeta function" a Fröberg (1968).
-  - O MathWorld credita a fórmula de Möbius a Glaisher (1891), Fröberg (1968) e Cohen
-    (2000). Isso foi conferido pelo revisor (subagente), que abriu a página com WebFetch.
+  - `[relato: MathWorld, aberto pelo revisor]` O MathWorld credita a fórmula de Möbius a Glaisher (1891),
+    Fröberg (1968) e Cohen (2000). O revisor (subagente) abriu a página com WebFetch e leu o
+    texto completo.
   - Ela é usada para calcular P(s) com alta precisão.
   - `[LIDO — trechos devolvidos pela busca: mathworld.wolfram.com/PrimeZetaFunction.html e
     arXiv:0811.4739; texto completo não lido]`.

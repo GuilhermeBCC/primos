@@ -5,7 +5,7 @@ grupo | formula | tokens A | tokens B | B-A | traducao confere | A | B
 1 | desarranjos | 12 | 16 | 4 | sim | D(n)/n! -> 1/e | D(n)/n! -> 1/(1+c)
 1 | Bell, funcao geradora | 9 | 9 | 0 | sim | exp(exp(x)-1) | 1+E(E(x))
 1 | Dobinski | 20 | 24 | 4 | sim | B(n) = (1/e)*sum(k^n/k!) | B(n) = (1/(1+c))*sum(k^n/k!)
-1 | Mertens | 19 | 26 | 7 | sim | prod(1-1/p) ~ exp(-g)/ln(x) | prod(1-1/p) ~ 1/((1+E(g))*ln(x))
+1 | Mertens | 19 | 23 | 4 | sim | prod(1-1/p) ~ exp(-g)/ln(x) | prod(1-1/p) ~ (1+E(-g))/ln(x)
 1 | derivada da exponencial | 10 | 12 | 2 | sim | exp'(x) = exp(x) | E'(x) = 1+E(x)
 1 | ln da constante | 6 | 8 | 2 | sim | ln(e) = 1 | ln(1+c) = 1
 1 | g(0)=0, g'=g+1 | 11 | 9 | -2 | sim | g(x) = exp(x)-1 | g(x) = E(x)
@@ -25,8 +25,8 @@ grupo | formula | tokens A | tokens B | B-A | traducao confere | A | B
 2 | Bernoulli, funcao geradora | 10 | 6 | -4 | sim | x/(exp(x)-1) | x/E(x)
 2 | sobrejecoes, funcao geradora | 10 | 10 | 0 | sim | 1/(2-exp(x)) | 1/(1-E(x))
 
-GRUPO 1: formulas=10 tokensA=134 tokensB=157 mais_curta_em_A=7 mais_curta_em_B=1 empate=2
+GRUPO 1: formulas=10 tokensA=134 tokensB=154 mais_curta_em_A=7 mais_curta_em_B=1 empate=2
 
 GRUPO 2: formulas=15 tokensA=202 tokensB=220 mais_curta_em_A=7 mais_curta_em_B=3 empate=5
-TOTAL: formulas=25 tokensA=336 tokensB=377 traducoes_que_nao_conferem=0
+TOTAL: formulas=25 tokensA=336 tokensB=374 traducoes_que_nao_conferem=0
 motor=node v26.7.0

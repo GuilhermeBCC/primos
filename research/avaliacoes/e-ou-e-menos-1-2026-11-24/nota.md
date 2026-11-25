@@ -125,7 +125,8 @@ numericamente em quatro pontos: `traducoes_que_nao_conferem=0` `[saída contar-f
 
 **Dois grupos, para separar o viés de escolha:**
 
-- grupo 1: as 10 fórmulas que já estavam nesta nota ou na conversa **antes** do teste;
+- grupo 1: as 10 fórmulas que já estavam nesta nota ou na conversa **antes** do teste
+  `[relato: conversa em chat de 2026-11-24; o repositório não registra a conversa]`;
 - grupo 2: 15 fórmulas famosas escolhidas pelo agente **ao escrever** o script, que podem
   carregar viés.
 
@@ -133,20 +134,28 @@ numericamente em quatro pontos: `traducoes_que_nao_conferem=0` `[saída contar-f
 
 | grupo | fórmulas | tokens A | tokens B | mais curta em A | mais curta em B | empate |
 |---|---|---|---|---|---|---|
-| 1 (herdado) | 10 | 134 | 157 | 7 | 1 | 2 |
+| 1 (herdado) | 10 | 134 | 154 | 7 | 1 | 2 |
 | 2 (escolhido) | 15 | 202 | 220 | 7 | 3 | 5 |
-| total | 25 | 336 | 377 | | | |
+| total | 25 | 336 | 374 | | | |
 
-**Onde B ganha** `[saída contar-formulas]`: em todas as fórmulas que já contêm `exp(x) − 1`.
+A primeira rodada deu 377 no total de B. O revisor achou uma forma B de Mertens mais curta,
+`(1+E(-g))/ln(x)`, que foi adotada e baixou o total para 374. O script e a saída são os da
+segunda rodada.
+
+**Onde B ganha** `[saída contar-formulas]`: em quatro fórmulas que contêm `exp(x) − 1`.
 São elas Bose-Einstein (10 → 6), a função geradora de Bernoulli (10 → 6), tanh (21 → 17) e
-g′ = g + 1 (11 → 9).
+g′ = g + 1 (11 → 9). Ter `exp(x) − 1` não basta: Bell, `exp(exp(x)-1)`, empata (9 → 9).
 
-**Onde B perde mais**: na soma no expoente, `exp(a+b) = exp(a)·exp(b)` (16 → 26), em Mertens
-(19 → 26) e em toda fórmula com `1/e` ou `exp(−x)`.
+**Onde B perde mais**: na soma no expoente, `exp(a+b) = exp(a)·exp(b)` (16 → 26), e com 4
+tokens a mais em Stirling, desarranjos, Dobinski, Mertens, densidade normal, Poisson,
+decaimento e Gama. Sigmoide, sinh e Fermi-Dirac empatam, mesmo tendo `exp(−x)` ou `+1`.
 
-**Leitura** `[juízo]`: a convenção A fica mais curta no agregado dos dois grupos. B não é pior
-em tudo: vence exatamente onde a fórmula fala de **incremento** (eˣ − 1). A maior perda de B
-é estrutural, porque `exp` transforma soma em produto e `E` não.
+**Leitura** `[juízo]`, válida só para esta amostra de 25 fórmulas e para a métrica de tokens:
+
+- A fica mais curta no agregado.
+- B vence nas quatro fórmulas em que `exp(x) − 1` aparece sozinho como peça. A classe
+  "incremento" foi nomeada depois de ver os dados, então é descrição e não predição.
+- A maior perda de B parece estrutural: `exp` transforma soma em produto e `E` não.
 
 **Limites do teste:**
 
@@ -155,27 +164,42 @@ em tudo: vence exatamente onde a fórmula fala de **incremento** (eˣ − 1). A 
   foi tentada;
 - nos pares constantes (juros, desarranjos, Dobinski, ln) a conferência numérica é
   tautológica;
-- na fórmula de Euler só a parte real foi conferida.
+- algumas conferências são parciais:
+  - Dobinski compara só o fator 1/e e não calcula a soma;
+  - Gama compara só o integrando;
+  - Poisson usa k = 3 fixo;
+  - na fórmula de Euler só a parte real foi conferida.
 
 ## 9. Literatura: o padrão "tirar o 1" tem nome
 
-Busca feita com WebSearch em modo `standard`, em quatro consultas, em 2026-11-24. A
-profundidade de cada leitura vai junto de cada item.
+Busca feita em 2026-11-24 com a ferramenta WebSearch do Claude Code, modo `standard`, que não
+expõe versão. Foram quatro consultas, com 10 a 18 links devolvidos em cada uma. Os links foram
+lidos só pelos trechos que a ferramenta resumiu.
 
-- **Σ_{s≥2}(ζ(s) − 1) = 1 é o teorema de Goldbach–Euler, na versão com repetições.** O
-  enunciado clássico é: a soma de 1/(p − 1) sobre as potências perfeitas p > 1 vale 1.
-  Euler publicou em 1737 e atribuiu a Goldbach. A soma também vale 1 contando as potências
-  repetidas, que é exatamente a tabela 1/nˢ do §4 `[LIDO — trechos devolvidos pela busca:
-  verbete "Goldbach–Euler theorem" da Wikipedia e prova curta de Zeilberger em
-  sites.math.rutgers.edu/~zeilberg/goldbach.pdf; texto completo não lido]`.
-  - Isso corrige o §4, que marcava a identidade só como `[relato: identidade conhecida]`. O
-    nome dela é este.
+Controle positivo: a consulta sobre "e − 1" devolveu a definição padrão de e (Britannica,
+MathWorld), que comprovadamente existe. Isso mostra que a ferramenta estava lendo, não que o
+resto está ausente.
+
+A profundidade de cada leitura vai junto de cada item.
+
+- **Σ_{s≥2}(ζ(s) − 1) = 1 é equivalente à variante com repetições do teorema de
+  Goldbach–Euler.**
+  - O enunciado clássico: a soma de 1/(p − 1) sobre as potências perfeitas p > 1, sem
+    repetição, vale 1. Euler publicou em 1737 e atribuiu a Goldbach.
+  - A fonte também diz que a soma vale 1 contando as potências repetidas. Isso é a tabela
+    dupla 1/nˢ do §4.
+  - A fonte **não** escreve a identidade na forma ζ(s) − 1. A equivalência é derivação do
+    agente `[juízo]`.
+  - `[LIDO — verbete "Goldbach–Euler theorem" da Wikipedia, aberto pelo revisor com WebFetch;
+    prova de Zeilberger em sites.math.rutgers.edu/~zeilberg/goldbach.pdf não lida]`.
+  - Isso completa o §4, que marcava a identidade só como `[relato: identidade conhecida]`.
 - **eˣ − 1 é uma espécie combinatória com nome: E₊, a espécie dos conjuntos não vazios.**
-  - Ela é peça padrão nas construções: partições de conjunto = E(E₊), com função geradora
-    exp(eˣ − 1); e listas de blocos (ballots) = L ∘ E₊, com função geradora 1/(2 − eˣ).
+  - Partições de conjunto = E(E₊), com função geradora exp(eˣ − 1) `[LIDO — verbete
+    "Combinatorial species" da Wikipedia, aberto pelo revisor com WebFetch]`.
+  - Listas de blocos (ballots) = L ∘ E₊, com 1/(2 − eˣ). Isso **não** está no verbete: veio do
+    trecho de outro resultado da busca, que não foi aberto `[LIDO — só o trecho da busca]`.
+    Também sai por composição, já que L(x) = 1/(1 − x) `[juízo]`.
   - As duas aparecem na contagem do §8 (Bell e sobrejeções).
-  - `[LIDO — trechos devolvidos pela busca: verbete "Combinatorial species" da Wikipedia e
-    notas de aula da QMUL; texto completo não lido]`.
 - **expm1 existe por precisão numérica.** Para x pequeno, exp(x) − 1 perde dígitos por
   cancelamento. A função é padrão em C99 e POSIX.1-2001 `[LIDO — trechos devolvidos pela
   busca: man7.org expm1(3) e relatório de Beebe em math.utah.edu; texto completo não lido]`.
@@ -188,12 +212,15 @@ profundidade de cada leitura vai junto de cada item.
 
 ## 10. Estado depois do §8 e do §9
 
-- A convenção e fica mais curta no agregado. A convenção e − 1 vence só nas fórmulas de
-  incremento `[saída contar-formulas]`.
-- O "lado e − 1" já tem casa na literatura, mas como **peça**, não como base:
+- Nesta amostra de 25 fórmulas e na métrica de tokens, a convenção e fica mais curta no
+  agregado (336 contra 374). A convenção e − 1 vence em 4 fórmulas, todas com eˣ − 1 como
+  peça isolada `[saída contar-formulas]`.
+- O "lado e − 1" aparece na literatura como **peça**, não como base. Todos os itens abaixo
+  vêm de verbetes ou trechos, não de texto completo:
   - E₊ (conjuntos não vazios) na combinatória;
   - expm1 no cálculo numérico;
-  - Goldbach–Euler na teoria dos números.
+  - na teoria dos números, a variante com repetições de Goldbach–Euler, que é equivalente a
+    Σ(ζ(s) − 1) = 1 por derivação do agente.
 - A hipótese do Guilherme fica reformulada assim `[hipótese]`: e e e − 1 não competem. Um
   dá a base e o outro dá o átomo "não vazio", e a relação entre eles é exp = 1 + E.
 - Em aberto, se valer a pena:

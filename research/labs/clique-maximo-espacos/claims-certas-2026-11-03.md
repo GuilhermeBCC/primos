@@ -3017,6 +3017,21 @@ ganha do `hibrido` por pouco (1,013) e da corrida por muito (1,759). A M213 (cor
 conta, mas a conclusão de que a corrida baixaria o pior caso caiu: o pior caso mudou de grafo com a §77 e a §80. Ainda
 aberto: o número do `Z:12:16:5`.
 
+## 81. Structions de Krpan-Povh contadas por consultas nos 70 (acréscimo de 2026-11-24)
+
+Pedido do dono em chat, 2026-11-24 ("Sim, rodar nos 70", depois "Sim, contar"). Tudo em
+[[research/labs/clique-maximo-espacos/literatura-krpan-povh-2026-11-24.md]] §6 e §7. A peça é **de Krpan e Povh**
+(arXiv:2607.11726), não do lab. Saídas em `experimentos/krpan-povh/`.
+
+**M219.** A struction deles, reescrita em `struction-contada.js` e contada como na §74, certifica ω sozinha em 43 dos 70.
+O ω é igual ao do lab nos 43, e o estado final bate com o registro deles nos 70 (`comparar-struction.saida.txt`). Isso
+inclui `Z:11:10:5`, com 5727322 consultas contra 127719858276 descendo, e `Z:12:16:5`, com ω = 24 e 8158558 consultas.
+Com o ω da struction, a M215 tem um número.
+
+**M220.** "Struction, senão a descida da §75 no grafo original" tem pior caso de 9457251351 nos 70, na junção de
+6 plantado(40,0.7,11). São 0.0740 do pior caso congelado (M216). [juizo] A referência da §75 continua congelada pelo
+roteiro. Trocá-la por esse algoritmo é decisão de outra etapa, e pede citar o artigo.
+
 ## Próximo passo
 
 - Nos sorteados densos, o custo está no descascar de nível 2 (milhares de escadas). Medir se um teto mais barato

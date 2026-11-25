@@ -6,7 +6,7 @@ autoria: Guilherme Farias Lima
 criado_em: 2026-11-24
 atualizado_em: 2026-11-24
 alvo: research/avaliacoes/e-ou-e-menos-1-2026-11-24/contar-formulas.saida.txt
-alvo_sha256: 5796d5b79ee2b47fed250413888c3740226c5adc4ee0009ba22b4176350b7dac
+alvo_sha256: 43bf90ce8497217c61c386161d5ea3d1e60d96b6d4ea31365464e438c9fdca47
 ---
 
 # Saída de contar-formulas.js

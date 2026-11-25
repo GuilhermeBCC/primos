@@ -72,3 +72,14 @@ Pedido do Guilherme em chat: *"Sim, rodar nos 70"*. Resultado em
 - **Isso ainda não responde o critério de morte.** Ele fala em consultas de aresta na régua da §74, e o código deles não
   conta consultas. Para fechar a OP, falta contar as consultas das structions. Só por tempo, a parte (b) desta OP
   parece viva: as structions derrubam o pior caso medido `[juízo]`.
+
+## Nota datada (2026-11-24): structions contadas por consultas
+
+Pedido do Guilherme em chat: *"Sim, contar"*. Detalhes em
+[[research/labs/clique-maximo-espacos/literatura-krpan-povh-2026-11-24.md]] §7.
+
+- A reescrita em JS das structions bate com o registro deles nos 70 grafos (`comparar-struction.saida.txt`: `bate 70`).
+- O algoritmo "struction, senão descida no original" tem pior caso de 9457251351 consultas nos 70. São 0.0740 do pior
+  caso congelado da descida, que é 127719858276 (`comparar-struction.saida.txt`, últimas linhas).
+- **Critério de morte, parte (b): não se cumpriu.** As structions baixam o pior caso. A parte (a), o truss com d > 0,
+  não foi medida.

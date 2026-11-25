@@ -189,3 +189,51 @@ Nada passou por `revisor-critico` nem `revisor-integrador`.
 
 **Próximo passo para responder `OP-996`:** contar as consultas de aresta das structions. Ou se instrumenta o código
 deles, ou se escreve no lab uma struction que conte cada consulta.
+
+## 7. Structions contadas na régua do lab (2026-11-24)
+
+Pedido do Guilherme em chat: *"Sim, contar"*.
+
+**Como.**
+- [[research/labs/clique-maximo-espacos/experimentos/krpan-povh/struction-contada.js]] é uma reescrita própria, em JS,
+  da fase inicial de structions do `tc_struc`. O código deles foi só lido, não copiado.
+- Cada leitura de par conta 1, presente ou ausente, como na §74. Isso vale também nos grafos reduzidos.
+- Achar os vizinhos do pivô custa n − 1. Achar as arestas entre os não vizinhos custa |B|(|B| − 1)/2.
+- A ordem é a deles, inclusive a parada antecipada. A única diferença declarada é a ordem dos grupos C-C. Essa ordem
+  muda onde a contagem para, mas não muda qual pivô ganha.
+- **Controle.** Nos 70 grafos, o n final, o m final e o número de structions batem com a primeira linha
+  `[struction:end]` do registro deles. `comparar-struction.saida.txt`, primeira linha: `bate 70, difere 0`.
+- A struction sozinha certifica ω quando termina com m = 0. Aí ω = structions + 1, porque cada struction baixa ω em
+  exatamente 1. O artigo afirma isso, e o código deles testa em `tests.cpp` l. 150.
+
+**O que deu** (`comparar-struction.saida.txt`):
+- A struction sozinha certifica ω em **43 dos 70**: as 40 junções de Grötzsch e mais 3. O ω é igual ao do lab em
+  todos.
+- **Nos 42 certificados que têm número no lab, a struction custa menos consultas que a descida em todos.** A razão
+  struction ÷ descida vai de `4.48e-5` (`Z:11:10:5`) a `3.30e-1` (junção de 4 G(20, 0.7)), na coluna
+  `struction/desce` da saída.
+- O pior caso congelado do lab é `Z:11:10:5`: 127719858276 consultas descendo (§80, M216). A struction certifica esse
+  grafo com 5727322 consultas.
+- `Z:12:16:5`, sem número no lab (M215): ω = 24, com 8158558 consultas.
+- O mais caro dos 43 é a junção de 16 Grötzsch, com 24606440 consultas.
+- Nos outros 27, a struction não certifica. Em 23 deles ela não aplica nenhuma: o grafo fica igual. Nos 4 restantes,
+  junções de G(30, 0.7), ela aplica de 10 a 18 structions, mas sobram arestas.
+
+**Algoritmo junto.** `[juízo]` A forma mais simples de usar isso: rodar as structions; se não certificarem, rodar a
+descida da §75 no grafo **original**. O custo é struction + descida.
+- Pior caso nos 70: **9457251351** consultas, na junção de 6 plantado(40, 0.7, 11). São **0,0740** do pior caso
+  congelado da descida.
+- Cobre os 70, inclusive os dois que a descida não tinha fechado em uma hora.
+- Trocar a descida pela menor de descida e `hibrido`, quando a struction falha, dá o mesmo pior caso.
+
+**O que isso diz** `[juízo]`:
+1. O critério de morte de `OP-996` era "nenhum dos dois baixa o pior caso, na régua de consultas da §74". As
+   structions baixam. A parte (b) da OP fica **viva**. A parte (a), o truss com clique testemunha d > 0, não foi medida.
+2. O pior caso do lab passa das junções de Grötzsch para as junções de plantados. Isso vale só para este conjunto de 70
+   e para o algoritmo junto.
+3. As structions são peça **de Krpan-Povh** e da literatura que eles citam, não do lab. Se o lab adotar, tem de citar.
+4. **Limites:**
+   - a reescrita é minha; o controle compara só o estado final, não pivô a pivô;
+   - nos 4 grafos em que sobram arestas, a descida rodaria no grafo reduzido, que é menor; usar o original superestima o
+     custo, e o número real não foi medido;
+   - a descida não foi rodada de novo aqui; os números dela são os da §79 e da §80.

@@ -6,3 +6,19 @@ KP | tc_struc | 80 | 2385 | 16 | 16 | ? | omega 16 | clique ok | 1.6 | G(80,0.75
 KP | tc_struc | 110 | 5625 | 20 | 20 | ? | omega 20 | clique ok | 0.2 | juncao de 10 Grotzsch sem 20 arestas
 KP | tc_struc | 100 | 3720 | 17 | 17 | ? | omega 17 | clique ok | 7.9 | G(100,0.75)
 KP | tc_struc | 100 | 4228 | 24 | 24 | ? | omega 24 | clique ok | 36.0 | G(100,0.85)
+KP | tc | 100 | 3720 | 17 | 17 | 16 | omega 17 | clique ok | 48.8 | G(100,0.75)
+KP | tc_struc | 121 | 6855 | 22 | 22 | ? | omega 22 | clique ok | 0.5 | juncao de 11 Grotzsch sem 20 arestas, sementes 10 e 5
+KP | tc_struc | 120 | 5723 | 21 | 21 | ? | omega 21 | clique ok | 116.9 | G(120,0.8)
+KP | tc_struc | 121 | 6855 | 22 | 22 | ? | omega 22 | clique ok | 0.3 | juncao de 11 Grotzsch sem 20 arestas, sementes 13 e 5
+KP | tc | 120 | 5723 | 19 | 23 | 3 | limite | - | 300.0 | G(120,0.8)
+KP | tc | 100 | 4228 | 19 | 25 | 4 | limite | - | 300.1 | G(100,0.85)
+KP | tc_struc | 121 | 6855 | 22 | 22 | ? | omega 22 | clique ok | 0.3 | juncao de 11 Grotzsch sem 20 arestas, sementes 18 e 5
+KP | tc_struc | 121 | 6855 | 22 | 22 | ? | omega 22 | clique ok | 0.2 | juncao de 11 Grotzsch sem 20 arestas, sementes 19 e 5
+KP | tc | 110 | 5625 | 20 | 30 | 5 | limite | - | 300.0 | juncao de 10 Grotzsch sem 20 arestas
+KP | tc_struc | 121 | 6855 | 22 | 22 | ? | omega 22 | clique ok | 0.3 | juncao de 11 Grotzsch sem 20 arestas, sementes 20 e 5
+KP | tc | 300 | 43330 | 74 | 99 | 0 | limite | - | 300.0 | juncao de 10 plantado(30,0.7,10) sem 20 arestas
+KP | tc_struc | 121 | 6855 | 22 | 22 | ? | omega 22 | clique ok | 0.2 | juncao de 11 Grotzsch sem 20 arestas, sementes 22 e 5
+KP | tc_struc | 300 | 43330 | 74 | 99 | ? | limite | - | 300.0 | juncao de 10 plantado(30,0.7,10) sem 20 arestas
+KP | tc_struc | 121 | 6855 | 22 | 22 | ? | omega 22 | clique ok | 0.3 | juncao de 11 Grotzsch sem 20 arestas, sementes 24 e 5
+KP | tc | 121 | 6855 | 22 | 34 | 4 | limite | - | 300.0 | juncao de 11 Grotzsch sem 20 arestas, sementes 10 e 5
+KP | tc_struc | 121 | 6855 | 22 | 22 | ? | omega 22 | clique ok | 0.2 | juncao de 11 Grotzsch sem 20 arestas, sementes 25 e 5

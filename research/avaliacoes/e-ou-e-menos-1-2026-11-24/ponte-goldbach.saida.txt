@@ -1,0 +1,19 @@
+## 0. potencias perfeitas ate 2000000: 1551 (as primeiras: 4, 8, 9, 16, 25, 27, 32, 36, 49, 64)
+unicidade de n = r^k (r nao potencia perfeita, k>=1), n=2..20000: escritas fora de 1 = 0
+
+## 1 e 2. zeta(s)-1 de tres jeitos
+s=2: zeta(s)-1=0.644933867  (+)_primos u_p=0.644934014  soma_r(nao PP) u_r=0.644933567  corte=2000000
+s=3: zeta(s)-1=0.202056903  (+)_primos u_p=0.202056903  soma_r(nao PP) u_r=0.202056903  corte=2000000
+s=4: zeta(s)-1=0.082323234  (+)_primos u_p=0.082323234  soma_r(nao PP) u_r=0.082323234  corte=2000000
+
+## 3. Goldbach-Euler: soma de 1/(m-1) sobre potencias perfeitas m <= M, sem repeticao
+M=10000: potencias=124  soma=0.988948026  1-soma=1.105e-2  1/sqrt(M)=1.000e-2
+M=1000000: potencias=1110  soma=0.998948377  1-soma=1.052e-3  1/sqrt(M)=1.000e-3
+M=100000000: potencias=10490  soma=0.999897595  1-soma=1.024e-4  1/sqrt(M)=1.000e-4
+M=10000000000: potencias=102230  soma=0.999989890  1-soma=1.011e-5  1/sqrt(M)=1.000e-5
+M=1000000000000: potencias=1010195  soma=0.999998995  1-soma=1.005e-6  1/sqrt(M)=1.000e-6
+
+## 4. mesma soma pela ponte: sum_{s>=2} sum_{r nao PP} 1/(r^s - 1), r <= R
+soma = 0.999999500  1-soma=4.999e-7
+
+motor=node v26.7.0

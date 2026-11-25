@@ -308,4 +308,95 @@ buscada para esta forma.
   1,847… e suja a derivada e o Teorema dos Números Primos.
 - O bom é o **log1p**. Ele tem derivada limpa, vale 1 em c, coincide com ln na escala dos
   primos e soma as potências não vazias da zeta `[juízo]`.
-- Em aberto: investigar a ponte entre 1/(pˢ − 1) e o 1/(m − 1) de Goldbach–Euler.
+- Em aberto: investigar a ponte entre 1/(pˢ − 1) e o 1/(m − 1) de Goldbach–Euler. → §12.
+
+## 12. A ponte entre 1/(pˢ − 1) e Goldbach–Euler
+
+Pedido do Guilherme em 2026-11-24: resolver o que ficou aberto no §11d. Regenerar:
+
+```bash
+node research/avaliacoes/e-ou-e-menos-1-2026-11-24/ponte-goldbach.js > research/avaliacoes/e-ou-e-menos-1-2026-11-24/ponte-goldbach.saida.txt
+```
+
+### 12a. O mesmo átomo, duas fatorações
+
+Chame de **átomo** u_b(s) = 1/(bˢ − 1) = b⁻ˢ + b⁻²ˢ + b⁻³ˢ + …, as potências não vazias de b.
+Existem duas maneiras de quebrar todo inteiro n ≥ 2 em peças únicas:
+
+| fatoração | peças (as "bases") | escrita única | o que ela dá para ζ(s) − 1 |
+|---|---|---|---|
+| multiplicativa | primos p | n = ∏ p^(a_p) | **⊕** dos átomos: ζ(s) − 1 = ⊕_p u_p(s) |
+| exponencial | r que **não** é potência perfeita | n = r^k, k ≥ 1 | **soma comum** dos átomos: ζ(s) − 1 = Σ_r u_r(s) |
+
+- A primeira linha é o §11c.
+- A segunda sai de agrupar os termos n⁻ˢ pela base r: cada n é r^k de um jeito só, e
+  Σ_{k≥1} r⁻ᵏˢ = u_r(s).
+- A unicidade de n = r^k foi conferida para n = 2..20000, com
+  `escritas fora de 1 = 0` `[saída ponte-goldbach §0]`.
+
+**Goldbach–Euler sai da segunda linha.**
+
+1. Some a segunda linha em s ≥ 2. Pelo §4, o lado esquerdo vale 1.
+2. No lado direito, cada par (r, s ≥ 2) dá a potência perfeita m = rˢ, e cada potência
+   perfeita aparece uma vez só.
+3. Então Σ_{m potência perfeita} 1/(m − 1) = 1, que é o teorema.
+
+A conta é a de uma linha a mais: trocar a ordem da soma é permitido porque os termos são
+positivos `[juízo]`.
+
+### 12b. Conferência numérica `[saída ponte-goldbach]`
+
+| s | ζ(s) − 1 | ⊕ sobre primos ≤ 2·10⁶ | Σ sobre r não PP ≤ 2·10⁶ |
+|---|---|---|---|
+| 3 | `0.202056903` | `0.202056903` | `0.202056903` |
+| 4 | `0.082323234` | `0.082323234` | `0.082323234` |
+| 2 | `0.644933867` | `0.644934014` | `0.644933567` |
+
+- Em s = 2, as três colunas diferem na sétima casa por causa do corte de cada soma.
+- O valor exato é π²/6 − 1 = `0.6449340668482264`, de
+  `node -e "console.log(Math.PI**2/6-1)"`. As três estão abaixo dele, como deve ser numa soma
+  truncada de termos positivos `[juízo]`.
+
+**Goldbach–Euler, contando direto** (soma de 1/(m − 1) sobre potências perfeitas m ≤ M, sem
+repetição):
+
+| M | potências | soma | 1 − soma | 1/√M |
+|---|---|---|---|---|
+| 10⁴ | 124 | `0.988948026` | `1.105e-2` | `1.000e-2` |
+| 10⁸ | 10490 | `0.999897595` | `1.024e-4` | `1.000e-4` |
+| 10¹² | 1010195 | `0.999998995` | `1.005e-6` | `1.000e-6` |
+
+- A falta acompanha 1/√M, porque os quadrados dominam a cauda `[juízo]`.
+- Pela ponte, a soma dupla com r ≤ 2·10⁶ dá `0.999999500`, com falta de `4.999e-7`. A falta
+  fica perto de 1/R = 5·10⁻⁷ `[juízo]`.
+
+### 12c. Precedência: a segunda linha é de Zeilberger
+
+`[LIDO — texto completo da prova, extraído com pdftotext do PDF baixado de
+sites.math.rutgers.edu/~zeilberg/goldbach.pdf, sha256 c3cd463c1b65…]`
+
+- A prova de Zeilberger, "A Proof of the Celebrated Goldbach's Theorem", usa exatamente o
+  conjunto R dos inteiros > 1 que não são potência perfeita.
+  - Ela usa as duas escritas únicas: potência perfeita = rˢ com s ≥ 2, e inteiro ≥ 2 = rˢ com
+    s ≥ 1.
+  - Ela expande 1/(rˢ − 1) na série das potências, que é o átomo do §12a.
+- A prova **não** escreve ζ: o passo do meio dela é a soma dupla que no §4 aparece como
+  Σ(ζ(s) − 1).
+- A Wikipedia diz que o crivo da prova original de Goldbach se parece com o método do produto
+  de Euler `[LIDO — verbete "Goldbach–Euler theorem", texto completo, lido por subagente com
+  WebFetch]`. A semelhança é de método, e o verbete não dá fórmula.
+
+**O que sobra para esta nota** `[juízo]`: nenhum teorema novo. Sobra a **arrumação** da tabela
+do §12a, que põe lado a lado as duas fatorações com o mesmo átomo u_b(s) e mostra que elas
+diferem só na operação (⊕ ou +). Não se afirma que essa arrumação seja inédita: a busca
+dela não foi feita.
+
+### 12d. Estado
+
+- A pergunta do §11d está respondida. 1/(pˢ − 1) e 1/(m − 1) são o **mesmo átomo**
+  1/(bˢ − 1), aplicado a dois conjuntos de bases:
+  - primos, na fatoração por produto;
+  - não potências perfeitas, na fatoração por potência.
+- Goldbach–Euler é a segunda linha somada em s, e o mecanismo já está em Zeilberger.
+- Pergunta que surge daqui, não respondida `[hipótese]`: o log1p transforma ⊕ em + na primeira
+  linha. Existe uma operação análoga que relacione a primeira linha com a segunda?

@@ -205,7 +205,7 @@ Pedido do Guilherme em chat: *"Sim, contar"*.
   `[struction:end]` do registro deles. `comparar-struction.saida.txt`, primeira linha: `bate 70, difere 0`.
 - A struction sozinha certifica ω quando termina com m = 0. Aí ω = structions + 1, porque cada struction baixa ω em
   exatamente 1. O código deles testa isso em `tests.cpp` l. 150. O revisor (2026-11-24) comparou ω(G) com ω(G') + 1
-  por força bruta em 3000 G(n,p) com n ≤ 12, em todos os pivôs: 19482 pares, nenhum contraexemplo.
+  por força bruta em 3000 G(n,p) com n ≤ 12, em todos os pivôs: 19482 pares, nenhum contraexemplo `[relato: revisor subagente, script dele no scratchpad, não guardado aqui]`.
 - A leitura inicial do grafo, n(n − 1)/2, é cobrada: o limite m0 pede saber o m do grafo inteiro. A primeira versão
   esquecia essa parcela (achado do revisor); com ela, o pior caso subiu menos de 0,001%.
 

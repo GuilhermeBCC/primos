@@ -80,6 +80,7 @@ Pedido do Guilherme em chat: *"Sim, contar"*. Detalhes em
 
 - A reescrita em JS das structions bate com o registro deles nos 70 grafos (`comparar-struction.saida.txt`: `bate 70`).
 - O algoritmo "struction, senão descida no original" tem pior caso de 9457280031 consultas nos 70. São 0.0740 do pior
-  caso congelado da descida, que é 127719858276 (`comparar-struction.saida.txt`, últimas linhas).
+  caso congelado da descida, que é 127719858276 (`comparar-struction.saida.txt`, últimas linhas). Vale para estes 70
+  grafos fixos, e o congelado é o máximo dos 69 (falta o custo da descida em `Z:12:16:5`).
 - **Critério de morte, parte (b): não se cumpriu.** As structions baixam o pior caso. A parte (a), o truss com d > 0,
   não foi medida.

@@ -3030,7 +3030,8 @@ O que a M215 deixa aberto continua aberto: o custo da descida e do `hibrido` em 
 esse custo.
 
 **M220.** "Struction, senão a descida da §75 no grafo original" tem pior caso de 9457280031 nos 70, na junção de
-6 plantado(40,0.7,11). São 0.0740 do pior caso congelado (M216). [juizo] A referência da §75 continua congelada pelo
+6 plantado(40,0.7,11). São 0.0740 do pior caso congelado (M216), que é o máximo dos 69; o d de `Z:12:16:5` não é conhecido. É o máximo
+sobre 70 grafos fixos, não um pior caso adversarial. [juizo] A referência da §75 continua congelada pelo
 roteiro. Trocá-la por esse algoritmo é decisão de outra etapa, e pede citar o artigo.
 
 ## Próximo passo
@@ -3059,4 +3060,5 @@ roteiro. Trocá-la por esse algoritmo é decisão de outra etapa, e pede citar o
 - Entender a M60: medir a junção de 8 Grötzsch com outras sementes de embaralhamento.
 - Testar se o nível 3 (trincas de vértices) fecha a junção pura de 6 Grötzsch, e a que custo.
 - Um teto que olhe o grafo inteiro em vez de peças, como o theta (já medido como fraco nas junções de C5). Medir na
-  vizinhança de G(60, 0.7), onde a folga é de 
+  vizinhança de G(60, 0.7), onde a folga é de 1 a 3.
+- Medir se o theta verdadeiro prova a junção perturbada (otimizador melhor).

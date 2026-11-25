@@ -3,8 +3,8 @@ id: research.projecao.fila-oportunidades
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-criado_em: 2026-11-24
-atualizado_em: 2026-11-24
+criado_em: 2026-11-25
+atualizado_em: 2026-11-25
 ---
 
 # Fila de oportunidades — projeção
@@ -12,7 +12,7 @@ atualizado_em: 2026-11-24
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 1005.
+Total: 1006.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -32,6 +32,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-1005 | `defeito` | aberta | — | T-300 RC-T-300: projetar.js:529 interpola claim.text e status nulos | 2026-11-24 | [[research/oportunidades/OP-1005-projetar-js-imprime-null-para-claim-so-research-em-renderind]] |
 | OP-1006 | `defeito` | aberta | — | T-300 RC-T-300-r2 | 2026-11-24 | [[research/oportunidades/OP-1006-campos-de-proveniencia-do-claim-nativo-fora-de-research-sche]] |
 | OP-1007 | `registro` | aberta | — | T-300 RC-T-300-r2 | 2026-11-24 | [[research/oportunidades/OP-1007-a-guarda-de-claim-nativo-nao-detecta-falsificacao-coerente-d]] |
+| OP-1008 | `defeito` | aberta | — | T-300; integrador-t300 | 2026-11-25 | [[research/oportunidades/OP-1008-guarda-de-claims-nativos-nao-cruza-o-ator-do-parecer-com-ato]] |
 | OP-826 | `defeito` | aberta | — | T-216 (varredura ampla, tabelas/v0-menos-v2.md) | 2026-10-04 | [[research/oportunidades/OP-826-portao-precedencia-js-normalizar-troca-letra-grega-pelo-nome]] |
 | OP-827 | `defeito` | aberta | — | T-217 (agente-3, zelador, 2026-10-04), passo (3) das Instrucoes; Z-091 item OP-408 | 2026-10-04 | [[research/oportunidades/OP-827-op-408-esta-aceita-com-o-criterio-de-morte-disparado-pela-le]] |
 | OP-828 | `defeito` | aberta | — | Z-092, promovido por agente-3 (zelador) em T-217, 2026-10-04 | 2026-10-04 | [[research/oportunidades/OP-828-o-ato-aceita-encerrada-que-t-217-escreve-para-o-revisor-inte]] |

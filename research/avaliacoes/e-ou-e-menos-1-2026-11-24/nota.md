@@ -433,11 +433,13 @@ Chame de P(s) = Σ_p p⁻ˢ (primos) e R(s) = Σ_r r⁻ˢ (r não potência perf
 | 1, multiplicar | ln ζ(s) = Σ_k P(ks) / k | 1/k | primos |
 | 2, elevar | ζ(s) − 1 = Σ_k R(ks) | 1 | não potências perfeitas |
 
-**A resposta à pergunta** `[juízo]`:
+**A resposta à pergunta.** As duas linhas da tabela e as inversas abaixo são identidades,
+provadas por agrupar os termos por k e por Σ_{k|m} μ(k) = [m = 1]. A leitura delas é
+`[juízo]`:
 
 - A ferramenta comum é a **dilatação no expoente**: trocar s por ks e somar em k com um peso.
-- O log1p é o que põe o primeiro jeito nessa forma, e ele é exatamente a troca de peso 1 →
-  1/k.
+- O log1p é o que põe o primeiro jeito nessa forma. **Em cada átomo**, ele é exatamente a troca
+  de peso 1 → 1/k, pelo §13a.
 - Depois disso, os dois jeitos diferem em só duas coisas: o **peso** (1/k ou 1) e o **conjunto
   de bases** (primos ou não potências perfeitas).
 - A dilatação se desfaz com a função de Möbius μ(k), que vale 0 quando k tem fator repetido e
@@ -445,12 +447,14 @@ Chame de P(s) = Σ_p p⁻ˢ (primos) e R(s) = Σ_r r⁻ˢ (r não potência perf
   - P(s) = Σ_k μ(k)/k · ln ζ(ks);
   - R(s) = Σ_k μ(k) · (ζ(ks) − 1).
 
-Não existe, então, um log1p que leve um jeito diretamente no outro. Os dois saem de ζ pela
-mesma máquina, com pesos diferentes `[juízo]`.
+**No total**, o log1p leva um jeito no outro: ln ζ = log1p(ζ − 1) = log1p(Σ_k R(ks)).
+**Termo a termo, por base**, ele não leva. Σ_r log1p(u_r) não dá ln ζ, porque o log1p não é
+aditivo e as bases são outras. Os dois jeitos saem de ζ pela mesma máquina, com pesos **e**
+bases diferentes `[juízo]`.
 
 ### 13c. Conferência `[saída ponte-pesos]`
 
-Cortes: primos e r até 5·10⁶, ζ com n até 5·10⁶, e k até 60.
+Cortes: primos e r até 5·10⁶, ζ com n até 5·10⁶, e k·s ≤ 70.
 
 | s | ln ζ(s) | Σ P(ks)/k | ζ(s) − 1 | Σ R(ks) |
 |---|---|---|---|---|
@@ -463,9 +467,15 @@ Cortes: primos e r até 5·10⁶, ζ com n até 5·10⁶, e k até 60.
 | 4 | `0.0769931398` | `0.0769931398` | `0.0779988929` | `0.0779988929` |
 
 - Em s = 3 e s = 4, tudo bate nas dez casas.
-- Em s = 2 há diferenças na sétima casa. Por exemplo, P(2) direto dá `0.4522474078` e por
-  Möbius dá `0.4522472985`. A causa provável é o corte da ζ em 5·10⁶, cuja cauda em s = 2 é
-  da ordem de 2·10⁻⁷ (§12b) `[juízo]`.
+- Em s = 2, as diferenças aparecem na sétima casa, nas duas comparações:
+  - ln ζ(2) dá `0.4977001809` e Σ P(2k)/k dá `0.4977002903`;
+  - P(2) direto dá `0.4522474078` e por Möbius dá `0.4522472985`.
+- A causa são os cortes, segundo a conta do revisor (subagente, com `node -e`):
+  - a cauda perdida em ln ζ(2) vale 1,2159·10⁻⁷;
+  - a cauda perdida em P(2) vale cerca de 1/(N ln N) = 1,30·10⁻⁸;
+  - a diferença prevista é 1,086·10⁻⁷, e a observada é 1,094·10⁻⁷.
+- Em s = 2, a concordância de ζ − 1 com Σ R(2k) não é evidência independente: os dois lados
+  perdem a mesma cauda.
 
 ### 13d. Precedência
 
@@ -473,16 +483,23 @@ Busca em 2026-11-25 com a ferramenta WebSearch do Claude Code, modo `standard`, 
 consultas com 10 links cada. Os links foram lidos só pelos trechos resumidos pela ferramenta.
 
 - **P(s) = Σ μ(k)/k · ln ζ(ks) é clássica.**
-  - O MathWorld atribui a notação P(s), o nome "prime zeta function" e essa fórmula de Möbius
-    a Fröberg (1968).
+  - O MathWorld atribui a notação P(s) e o nome "prime zeta function" a Fröberg (1968).
+  - O MathWorld credita a fórmula de Möbius a Glaisher (1891), Fröberg (1968) e Cohen
+    (2000). Isso foi conferido pelo revisor (subagente), que abriu a página com WebFetch.
   - Ela é usada para calcular P(s) com alta precisão.
   - `[LIDO — trechos devolvidos pela busca: mathworld.wolfram.com/PrimeZetaFunction.html e
     arXiv:0811.4739; texto completo não lido]`.
 - **R(s) = Σ μ(k) (ζ(ks) − 1) aparece no OEIS para s = 2.**
   - A sequência A335590 é a soma dos inversos dos quadrados das potências perfeitas, com a
     fórmula Σ_{k≥2} μ(k)(1 − ζ(2k)).
-  - Somar ζ(2) − 1 a essa fórmula dá R(2), mas essa conta não foi conferida contra o OEIS.
-  - `[LIDO — trecho devolvido pela busca: oeis.org/A335590; página não aberta]`.
+  - Chamando essa soma de A, R(2) = ζ(2) − 1 − A.
+    - O script `a335590.js` no scratchpad da sessão deu A = `0.1004753272` e
+      ζ(2) − 1 − A = `0.5444587396`. R(2) direto dá `0.5444585397` `[saída ponte-pesos]`.
+    - A diferença, cerca de 2·10⁻⁷, é a cauda do corte de R `[juízo]`.
+    - A primeira redação desta nota dizia "somar", o que dá `0.7454093940`. O revisor pegou o
+      erro de sinal.
+  - `[LIDO — oeis.org/A335590, aberto pelo revisor (subagente) com WebFetch: o nome e a
+    fórmula conferem]`.
   - A forma geral em s, como está no §13b, não apareceu nos trechos `[juízo: derivação do
     agente]`.
 

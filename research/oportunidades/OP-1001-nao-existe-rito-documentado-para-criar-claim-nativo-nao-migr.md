@@ -4,11 +4,11 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: encerrada
 origem: T-299 (RC-T-299)
 papel_alvo: planejador
 criado_em: 2026-11-24
-atualizado_em: 2026-11-24
+atualizado_em: 2026-11-25
 ---
 
 # OP-1001 — Nao existe rito documentado para criar claim nativo (nao migrado do legado) em research/evidencias/brain/; a forma fechada de P-007 nao tem por onde passar a barra

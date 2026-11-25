@@ -225,7 +225,8 @@ Pedido do Guilherme em chat: *"Sim, contar"*.
 **Algoritmo junto.** `[juízo]` A forma mais simples de usar isso: rodar as structions; se não certificarem, rodar a
 descida da §75 no grafo **original**. O custo é struction + descida.
 - Pior caso nos 70: **9457280031** consultas, na junção de 6 plantado(40, 0.7, 11). São **0,0740** do pior caso
-  congelado da descida.
+  congelado da descida. Esse pior caso é o máximo dos 69 da §80: o custo da descida em `Z:12:16:5` não é conhecido e
+  pode ser maior.
 - Cobre os 70, inclusive os dois que a descida não tinha fechado em uma hora.
 - Trocar a descida pela menor de descida e `hibrido`, quando a struction falha, dá o mesmo pior caso.
 
@@ -233,7 +234,7 @@ descida da §75 no grafo **original**. O custo é struction + descida.
 1. O critério de morte de `OP-996` era "nenhum dos dois baixa o pior caso, na régua de consultas da §74". As
    structions baixam. A parte (b) da OP fica **viva**. A parte (a), o truss com clique testemunha d > 0, não foi medida.
 2. O pior caso do lab passa das junções de Grötzsch para as junções de plantados. Isso vale só para este conjunto de 70
-   e para o algoritmo junto.
+   e para o algoritmo junto. É o máximo sobre 70 grafos fixos, não um pior caso contra um adversário.
 3. As structions são peça **de Krpan-Povh** e da literatura que eles citam, não do lab. Se o lab adotar, tem de citar.
 4. **Limites:**
    - a reescrita é minha; o controle compara só o estado final, não pivô a pivô;

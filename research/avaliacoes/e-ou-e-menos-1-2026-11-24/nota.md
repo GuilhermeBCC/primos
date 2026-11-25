@@ -253,8 +253,9 @@ Há **dois** candidatos, e eles respondem perguntas diferentes `[juízo]`:
 - A derivada fica feia: em x = 2, a derivada de L dá `0.923660`, que é 1/(x ln c), e não
   1/x = `0.500000` `[saída §A]`.
 - **Nos primos**, π(x) · L(x)/x dá `2.143820`, `2.040032` e `1.978802` em x = 10³, 10⁵ e 10⁷
-  `[saída §C]`. Isso se aproxima de 1/ln c, e não de 1. O Teorema dos Números Primos ganharia
-  uma constante: π(x) ~ x / (ln c · L(x)) `[juízo]`.
+  `[saída §C]`. Os valores descem rumo a 1/ln c, e não a 1. Três pontos não mostram o limite:
+  ele sai do Teorema dos Números Primos, porque L = ln / ln c. É o mesmo teorema escrito com
+  uma constante a mais: π(x) ~ x / (ln c · L(x)) `[juízo]`.
 
 ### 11b. log1p: o ln natural do mundo "começa do zero"
 
@@ -271,7 +272,9 @@ Há **dois** candidatos, e eles respondem perguntas diferentes `[juízo]`:
   - Isso é a versão em log da regra feia do §8, E(a+b) = E(a) + E(b) + E(a)E(b).
 - Para y grande, P(y) − ln(y) = `1.000e-6` em y = 10⁶ `[saída §B]`. A diferença some como 1/y.
 - **Nos primos**, π(x) · P(x)/x dá `1.071175` em x = 10⁷, igual ao valor com ln até a sexta
-  casa `[saída §C]`. O Teorema dos Números Primos não muda nesse mundo `[juízo]`.
+  casa. Em x = 10³ ainda difere: `1.160671` contra `1.160503` `[saída §C]`. A razão geral é
+  P(x) − ln x = ln(1 + 1/x) ≈ 1/x. Por isso o Teorema dos Números Primos não muda nesse mundo
+  `[juízo]`.
 
 ### 11c. Zeta no mundo B: cada primo contribui com as suas potências "não vazias"
 
@@ -279,7 +282,8 @@ Com u_p = 1/(pˢ − 1) = p⁻ˢ + p⁻²ˢ + p⁻³ˢ + …, o produto de Euler
 
 ζ(s) = ∏_p (1 + u_p),   então   ζ(s) − 1 = ⊕_p u_p   e   ln ζ(s) = Σ_p P(u_p).
 
-Conferido com os 664579 primos até 10⁷ `[saída §D]`:
+A identidade é exata, porque 1 + u_p = 1/(1 − p⁻ˢ). A conta abaixo é só um controle numérico,
+feito com os 664579 primos até 10⁷, para s = 2 e s = 3, com seis casas `[saída §D]`:
 
 | s | ζ(s) − 1 | ∏(1 + u_p) − 1 | ln ζ(s) | Σ P(u_p) |
 |---|---|---|---|---|

@@ -55,7 +55,8 @@ if (!PJ) { console.error("uso: node struction-contada.js <pasta_json> [arquivo.j
 const arqs = so.length ? so : fs.readdirSync(PJ).filter(x => x.endsWith(".json")).sort();
 for (const f of arqs) { const { nome, linhas } = JSON.parse(fs.readFileSync(path.join(PJ, f), "utf8")), n = linhas.length;
   let g = novo(n); for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) if (linhas[i][j] === "1") liga(g, i, j);
-  const n0 = n, m0 = g.m, t0 = Date.now(); Q = 0; let k = 0;
+  // o limite m0 pede saber m do grafo inteiro: n(n-1)/2 leituras, cobradas aqui (achado do revisor, 2026-11-24)
+  const n0 = n, m0 = g.m, t0 = Date.now(); Q = n * (n - 1) / 2; let k = 0;
   while (g.m > 0 && g.m <= m0) { const h = aplicar(g, m0); if (!h) break; g = h; k++; }
   const w = g.m === 0 && g.n > 0 ? String(k + 1) : "-";
   console.log(`ST | ${n0} ${m0} | ${k} | ${g.n} ${g.m} | ${w} | ${Q} | ${Date.now() - t0} | ${nome}`); }

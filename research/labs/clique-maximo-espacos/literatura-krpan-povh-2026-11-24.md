@@ -204,24 +204,27 @@ Pedido do Guilherme em chat: *"Sim, contar"*.
 - **Controle.** Nos 70 grafos, o n final, o m final e o número de structions batem com a primeira linha
   `[struction:end]` do registro deles. `comparar-struction.saida.txt`, primeira linha: `bate 70, difere 0`.
 - A struction sozinha certifica ω quando termina com m = 0. Aí ω = structions + 1, porque cada struction baixa ω em
-  exatamente 1. O artigo afirma isso, e o código deles testa em `tests.cpp` l. 150.
+  exatamente 1. O código deles testa isso em `tests.cpp` l. 150. O revisor (2026-11-24) comparou ω(G) com ω(G') + 1
+  por força bruta em 3000 G(n,p) com n ≤ 12, em todos os pivôs: 19482 pares, nenhum contraexemplo.
+- A leitura inicial do grafo, n(n − 1)/2, é cobrada: o limite m0 pede saber o m do grafo inteiro. A primeira versão
+  esquecia essa parcela (achado do revisor); com ela, o pior caso subiu menos de 0,001%.
 
 **O que deu** (`comparar-struction.saida.txt`):
-- A struction sozinha certifica ω em **43 dos 70**: as 40 junções de Grötzsch e mais 3. O ω é igual ao do lab em
-  todos.
+- A struction sozinha certifica ω em **43 dos 70**: as 40 junções de Grötzsch e mais 3 (junções de 4 G(20, 0.7),
+  6 G(20, 0.7) e 8 G(15, 0.6)). O ω é igual ao do lab nos 42 que têm ω no lab; `Z:12:16:5` não tem com o que comparar.
 - **Nos 42 certificados que têm número no lab, a struction custa menos consultas que a descida em todos.** A razão
-  struction ÷ descida vai de `4.48e-5` (`Z:11:10:5`) a `3.30e-1` (junção de 4 G(20, 0.7)), na coluna
+  struction ÷ descida vai de `4.49e-5` (`Z:11:10:5`) a `3.30e-1` (junção de 4 G(20, 0.7)), na coluna
   `struction/desce` da saída.
 - O pior caso congelado do lab é `Z:11:10:5`: 127719858276 consultas descendo (§80, M216). A struction certifica esse
-  grafo com 5727322 consultas.
-- `Z:12:16:5`, sem número no lab (M215): ω = 24, com 8158558 consultas.
-- O mais caro dos 43 é a junção de 16 Grötzsch, com 24606440 consultas.
+  grafo com 5734582 consultas.
+- `Z:12:16:5`, sem número no lab (M215): ω = 24, com 8167204 consultas.
+- O mais caro dos 43 é a junção de 16 Grötzsch, com 24621840 consultas.
 - Nos outros 27, a struction não certifica. Em 23 deles ela não aplica nenhuma: o grafo fica igual. Nos 4 restantes,
   junções de G(30, 0.7), ela aplica de 10 a 18 structions, mas sobram arestas.
 
 **Algoritmo junto.** `[juízo]` A forma mais simples de usar isso: rodar as structions; se não certificarem, rodar a
 descida da §75 no grafo **original**. O custo é struction + descida.
-- Pior caso nos 70: **9457251351** consultas, na junção de 6 plantado(40, 0.7, 11). São **0,0740** do pior caso
+- Pior caso nos 70: **9457280031** consultas, na junção de 6 plantado(40, 0.7, 11). São **0,0740** do pior caso
   congelado da descida.
 - Cobre os 70, inclusive os dois que a descida não tinha fechado em uma hora.
 - Trocar a descida pela menor de descida e `hibrido`, quando a struction falha, dá o mesmo pior caso.

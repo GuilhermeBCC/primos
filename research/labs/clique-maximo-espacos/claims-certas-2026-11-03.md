@@ -3025,10 +3025,10 @@ Pedido do dono em chat, 2026-11-24 ("Sim, rodar nos 70", depois "Sim, contar"). 
 
 **M219.** A struction deles, reescrita em `struction-contada.js` e contada como na §74, certifica ω sozinha em 43 dos 70.
 O ω é igual ao do lab nos 43, e o estado final bate com o registro deles nos 70 (`comparar-struction.saida.txt`). Isso
-inclui `Z:11:10:5`, com 5727322 consultas contra 127719858276 descendo, e `Z:12:16:5`, com ω = 24 e 8158558 consultas.
+inclui `Z:11:10:5`, com 5734582 consultas contra 127719858276 descendo, e `Z:12:16:5`, com ω = 24 e 8167204 consultas.
 Com o ω da struction, a M215 tem um número.
 
-**M220.** "Struction, senão a descida da §75 no grafo original" tem pior caso de 9457251351 nos 70, na junção de
+**M220.** "Struction, senão a descida da §75 no grafo original" tem pior caso de 9457280031 nos 70, na junção de
 6 plantado(40,0.7,11). São 0.0740 do pior caso congelado (M216). [juizo] A referência da §75 continua congelada pelo
 roteiro. Trocá-la por esse algoritmo é decisão de outra etapa, e pede citar o artigo.
 

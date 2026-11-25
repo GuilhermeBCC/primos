@@ -6,7 +6,7 @@ autoria: Guilherme Farias Lima
 criado_em: 2026-11-24
 atualizado_em: 2026-11-24
 alvo: research/labs/clique-maximo-espacos/experimentos/krpan-povh/struction-contada.saida.txt
-alvo_sha256: b6e981ca7e510d60d96b07df00e34cca2f8d48e6627f9be014bc62e185b28b21
+alvo_sha256: ce6264fd6340e98d2dd1c9afbeb12e58e69308ce2d3fdde8053b8399159e31ef
 ---
 
 # Structions contadas por consultas nos 70 grafos da §79

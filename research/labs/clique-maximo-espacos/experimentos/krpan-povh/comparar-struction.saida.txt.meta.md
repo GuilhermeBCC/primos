@@ -6,7 +6,7 @@ autoria: Guilherme Farias Lima
 criado_em: 2026-11-24
 atualizado_em: 2026-11-24
 alvo: research/labs/clique-maximo-espacos/experimentos/krpan-povh/comparar-struction.saida.txt
-alvo_sha256: eed5b94ec5edeae1290fbf9352f36eeda778610922e24f8caffe4b793b05b6d4
+alvo_sha256: 7c8181de590794c43ecadd218a918b98778ea8ef4d5f996a12cfe116c1e64378
 ---
 
 # Structions contadas contra o registro de Krpan-Povh e contra a descida

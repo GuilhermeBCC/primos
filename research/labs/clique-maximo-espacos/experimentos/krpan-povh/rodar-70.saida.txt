@@ -133,3 +133,9 @@ KP | tc_struc | 110 | 5645 | 20 | 20 | ? | omega 20 | clique ok | 0.2 | juncao p
 KP | tc | 120 | 5649 | 26 | 26 | 1 | omega 26 | clique ok | 14.0 | plantado n=120 p=0.8 s=26
 KP | tc_struc | 120 | 5649 | 26 | 26 | ? | omega 26 | clique ok | 14.2 | plantado n=120 p=0.8 s=26
 KP | tc | 99 | 4516 | 18 | 26 | 5 | limite | - | 300.0 | juncao de 9 Grotzsch sem 20 arestas, sementes 1 e 5
+KP | tc | 99 | 4516 | 18 | 26 | 5 | limite | - | 300.1 | juncao de 9 Grotzsch sem 20 arestas, sementes 22 e 5
+KP | tc | 99 | 4516 | 18 | 26 | 5 | limite | - | 300.0 | juncao de 9 Grotzsch sem 20 arestas, sementes 23 e 5
+KP | tc | 99 | 4516 | 18 | 25 | 5 | limite | - | 300.0 | juncao de 9 Grotzsch sem 20 arestas, sementes 30 e 5
+KP | tc | 99 | 4516 | 18 | 26 | 6 | limite | - | 300.0 | juncao de 9 Grotzsch sem 20 arestas, sementes 4 e 5
+KP | tc | 99 | 4516 | 18 | 26 | 6 | limite | - | 300.0 | juncao de 9 Grotzsch sem 20 arestas, sementes 9 e 5
+KP | tc | 110 | 5645 | 20 | 34 | 4 | limite | - | 300.0 | juncao pura de 10 Grotzsch

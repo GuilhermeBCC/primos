@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-300
 ator: critico-t300
 severidade: maior
-estado: aberta
+estado: resolvida
 origem: T-300
 criado_em: 2026-11-24T18:49:40-03:00
-atualizado_em: 2026-11-24T19:30:00-03:00
+atualizado_em: 2026-11-24T21:59:54-03:00
 ---
 
 # RC-T-300 — O rito de claim nativo fecha o ID e a propriedade, mas admite R2 na superficie canonica e deixa a guarda opcional e contornavel; dois maiores, nenhum bloqueante

@@ -1,0 +1,73 @@
+CMP | grafos na §79: 70 | grafos na saída: 70
+CMP | item | ω lab (desce/hibrido) | consultas desce | tc: resultado, s | tc_struc: resultado, s
+CMP | `Z:12:16:5` | -/- | não termina | 24..38 (limite), 300.0 | omega 24, 0.3
+CMP | `Z:11:10:5` | -/22 | não termina | 22..34 (limite), 300.0 | omega 22, 0.5
+CMP | `Z:12:7:5` | 24/24 | 7225039019 | 24..38 (limite), 300.0 | omega 24, 0.2
+CMP | juncao de 10 plantado(30,0.7,10) | 99/99 | 5390669914 | 74..99 (limite), 300.0 | 74..99 (limite), 300.0
+CMP | `Z:11:6:5` | 22/22 | 7164784504 | 22..34 (limite), 300.0 | omega 22, 0.2
+CMP | juncao de 6 plantado(40,0.7,11) | 69/69 | 9449561139 | 52..72 (limite), 300.1 | 52..72 (limite), 300.1
+CMP | `Z:9:23:5` | 18/18 | 5017254552 | 18..26 (limite), 300.0 | omega 18, 0.3
+CMP | juncao de 8 plantado(40,0.7,12) | 101/101 | 7426563157 | 72..101 (limite), 300.1 | 72..101 (limite), 300.1
+CMP | juncao de 4 plantado(60,0.6,11) | 44/44 | 1629685583 | 31..45 (limite), 300.1 | 31..45 (limite), 300.1
+CMP | `Z:12:6:5` | 24/24 | 14320192647 | 24..37 (limite), 300.0 | omega 24, 0.2
+CMP | `Z:12:9:5` | 24/24 | 13901598652 | 24..39 (limite), 300.0 | omega 24, 0.2
+CMP | juncao de 4 plantado(50,0.7,13) | 50/50 | 2173162048 | 35..51 (limite), 300.1 | 35..51 (limite), 300.1
+CMP | `Z:12:24:5` | 24/24 | 15989074112 | 24..38 (limite), 300.0 | omega 24, 0.4
+CMP | `Z:11:22:5` | 22/22 | 60702859607 | 22..34 (limite), 300.0 | omega 22, 0.2
+CMP | `Z:11:24:5` | 22/22 | 11158675048 | 22..34 (limite), 300.0 | omega 22, 0.3
+CMP | `Z:12:14:5` | 24/24 | 10124718463 | 24..38 (limite), 300.1 | omega 24, 0.3
+CMP | `Z:12:4:5` | 24/24 | 14684024496 | 24..38 (limite), 300.0 | omega 24, 0.2
+CMP | `Z:12:25:5` | 24/24 | 5267130016 | 24..38 (limite), 300.0 | omega 24, 0.2
+CMP | juncao de 4 plantado(40,0.7,11) | 45/45 | 1898848003 | 35..45 (limite), 300.0 | 35..45 (limite), 300.1
+CMP | G(120,0.8) | 21/21 | 8897938683 | 19..23 (limite), 300.0 | omega 21, 116.9
+CMP | `Z:12:5:5` | 24/24 | 2714080091 | 24..38 (limite), 300.0 | omega 24, 0.3
+CMP | `Z:11:28:5` | 22/22 | 14192978973 | 22..34 (limite), 300.0 | omega 22, 0.3
+CMP | `Z:12:12:5` | 24/24 | 4523032555 | 24..39 (limite), 300.0 | omega 24, 0.3
+CMP | `Z:9:4:5` | 18/18 | 1268665921 | 18..26 (limite), 300.0 | omega 18, 0.4
+CMP | `Z:11:18:5` | 22/22 | 4682129777 | 22..34 (limite), 300.0 | omega 22, 0.3
+CMP | `Z:12:13:5` | 24/24 | 4379401960 | 24..39 (limite), 300.0 | omega 24, 0.2
+CMP | `Z:9:9:5` | 18/18 | 2537847699 | 18..26 (limite), 300.0 | omega 18, 0.2
+CMP | G(100,0.85) | 24/24 | 1331707693 | 19..25 (limite), 300.1 | omega 24, 36.0
+CMP | `Z:12:27:5` | 24/24 | 2805690389 | 24..38 (limite), 300.0 | omega 24, 0.2
+CMP | `Z:11:13:5` | 22/22 | 1925572967 | 22..34 (limite), 300.0 | omega 22, 0.3
+CMP | `Z:11:25:5` | 22/22 | 12271985166 | 22..34 (limite), 300.0 | omega 22, 0.2
+CMP | `Z:11:19:5` | 22/22 | 1765465368 | 22..34 (limite), 300.0 | omega 22, 0.2
+CMP | `Z:9:18:5` | 18/18 | 1422266449 | 18..26 (limite), 300.1 | omega 18, 0.4
+CMP | juncao de 8 G(30,0.7) | 72/72 | 5696992948 | 67..80 (limite), 300.0 | 66..76 (limite), 300.1
+CMP | juncao de 6 G(30,0.7) | 54/54 | 2654221260 | 51..59 (limite), 300.0 | omega 54, 111.8
+CMP | juncao de 4 G(40,0.5) | 26/26 | 1000831058 | 24..30 (limite), 300.0 | 24..30 (limite), 300.1
+CMP | juncao de 8 plantado(30,0.7,11) | 87/87 | 500278974 | omega 87, 4.9 | omega 87, 4.2
+CMP | `Z:9:1:5` | 18/18 | 3585562549 | 18..26 (limite), 300.0 | omega 18, 0.3
+CMP | `Z:11:20:5` | 22/22 | 816050093 | 22..35 (limite), 300.0 | omega 22, 0.3
+CMP | juncao de 8 plantado(30,0.7,10) | 79/79 | 798735046 | omega 79, 8.0 | omega 79, 7.3
+CMP | juncao de 7 G(30,0.7) | 63/63 | 4294318693 | 56..71 (limite), 300.0 | 58..67 (limite), 300.1
+CMP | G(100,0.75) | 17/17 | 373457192 | omega 17, 48.8 | omega 17, 7.9
+CMP | `Z:12:1:5` | 24/24 | 964076995 | 24..38 (limite), 300.0 | omega 24, 0.2
+CMP | juncao de 10 Grotzsch | 20/20 | 1522950019 | 20..30 (limite), 300.0 | omega 20, 0.2
+CMP | juncao de 4 G(60,0.6) | 36/36 | 402974268 | 28..47 (limite), 300.1 | 28..47 (limite), 300.1
+CMP | juncao de 6 G(40,0.7) | 60/60 | 374689326 | 60..73 (limite), 300.1 | 60..73 (limite), 300.1
+CMP | juncao de 16 Grotzsch | 32/32 | 328766695 | 32..55 (limite), 300.0 | omega 32, 0.4
+CMP | `Z:9:22:5` | 18/18 | 386041121 | 18..26 (limite), 300.1 | omega 18, 0.3
+CMP | `Z:12:18:5` | 24/24 | 440907613 | 24..39 (limite), 300.0 | omega 24, 0.3
+CMP | `Z:9:30:5` | 18/18 | 6137574409 | 18..25 (limite), 300.0 | omega 18, 0.2
+CMP | juncao de 4 G(50,0.7) | 44/44 | 287824524 | 35..51 (limite), 300.1 | 35..51 (limite), 300.1
+CMP | juncao de 6 G(40,0.5) | 41/41 | 253328745 | 38..48 (limite), 300.1 | 38..48 (limite), 300.0
+CMP | plantado n=120 p=0.8 s=26 | 26/26 | 242860714 | omega 26, 14.0 | omega 26, 14.2
+CMP | juncao de 4 G(40,0.7) | 40/40 | 111979094 | 40..45 (limite), 300.0 | 40..43 (limite), 300.1
+CMP | `Z:9:10:5` | 18/18 | 152040347 | 18..27 (limite), 300.2 | omega 18, 0.1
+CMP | juncao de 15 Grotzsch | 30/30 | 84419875 | 30..49 (limite), 300.0 | omega 30, 0.3
+CMP | juncao de 13 Grotzsch | 26/26 | 83760649 | 26..42 (limite), 300.0 | omega 26, 0.3
+CMP | juncao de 4 G(30,0.7) | 36/36 | 197756950 | 34..38 (limite), 300.0 | omega 36, 35.7
+CMP | G(80,0.75) | 16/16 | 75391012 | omega 16, 1.3 | omega 16, 1.6
+CMP | juncao de 14 Grotzsch | 28/28 | 49903333 | 28..47 (limite), 300.0 | omega 28, 0.2
+CMP | juncao de 12 Grotzsch | 24/24 | 38747432 | 24..38 (limite), 300.0 | omega 24, 0.2
+CMP | juncao de 8 G(15,0.6) | 40/40 | 36436046 | omega 40, 28.0 | omega 40, 0.2
+CMP | juncao de 6 G(20,0.7) | 48/48 | 27837483 | 45..48 (limite), 300.1 | omega 48, 0.2
+CMP | G(70,0.7) | 13/13 | 22921733 | omega 13, 0.8 | omega 13, 0.8
+CMP | juncao de 4 H_3 | 12/12 | 21222235 | 12..15 (limite), 300.1 | omega 12, 233.5
+CMP | juncao de 3 H_4 | 12/12 | 20847893 | 11..13 (limite), 300.0 | omega 12, 61.0
+CMP | juncao pura de 10 Grotzsch | 20/20 | 19678464 | 20..34 (limite), 300.0 | omega 20, 0.2
+CMP | juncao de 4 plantado(30,0.7,11) | 44/44 | 15719340 | omega 44, 0.5 | omega 44, 0.5
+CMP | juncao de 8 Grotzsch | 16/16 | 15563172 | 16..22 (limite), 300.1 | omega 16, 0.6
+CMP | juncao de 4 G(20,0.7) | 32/32 | 5191961 | omega 32, 2.1 | omega 32, 0.1
+CMP | certificados: tc 9, tc_struc 56, por algum dos dois 56 | ω diferente do lab: 0 | clique falso: 0

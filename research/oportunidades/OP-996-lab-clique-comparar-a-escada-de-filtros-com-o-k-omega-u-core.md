@@ -57,3 +57,18 @@ da §79? Critério de morte: nenhum dos dois baixa o pior caso, na régua de con
 O código dos autores compila aqui sem Boost e sem MOSEK, pela receita em
 `research/labs/clique-maximo-espacos/experimentos/krpan-povh/compilar.sh`. O controle em C125-9 bate com o registro
 deles. O teste desta OP ainda não foi feito: falta converter os grafos da §79 e contar consultas na régua da §74.
+
+## Nota datada (2026-11-24): rodado nos 70 grafos da §79
+
+Pedido do Guilherme em chat: *"Sim, rodar nos 70"*. Resultado em
+[[research/labs/clique-maximo-espacos/literatura-krpan-povh-2026-11-24.md]] §6, gerado por
+`experimentos/krpan-povh/rodar-70.js` e `comparar-70.js`.
+
+- Com 300 s por corrida, `tc_struc` certificou ω em 56 dos 70 e `tc` em 9 (`comparar-70.saida.txt`, última linha).
+  Nenhum ω diferente do lab, e nenhum clique falso.
+- As structions certificam em menos de 1 s todas as junções de Grötzsch, que são o pior caso da descida do lab, e
+  também as duas que o lab nunca terminou (`Z:12:16:5` e `Z:11:10:5`).
+- Os 14 que falham são junções de G(n,p) e de plantados.
+- **Isso ainda não responde o critério de morte.** Ele fala em consultas de aresta na régua da §74, e o código deles não
+  conta consultas. Para fechar a OP, falta contar as consultas das structions. Só por tempo, a parte (b) desta OP
+  parece viva: as structions derrubam o pior caso medido `[juízo]`.

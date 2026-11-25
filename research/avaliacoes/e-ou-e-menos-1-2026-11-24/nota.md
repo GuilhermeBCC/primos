@@ -228,3 +228,80 @@ A profundidade de cada leitura vai junto de cada item.
   - procurar se existe uma teoria que use E₊ e ζ − 1 juntos, como os "não vazios" da
     multiplicação;
   - medir clareza, e não só tokens.
+
+## 11. O "novo ln" com c = e − 1
+
+Pedido do Guilherme em 2026-11-24: explorar a diferença entre o ln e o logaritmo que viria
+com c. Regenerar:
+
+```bash
+node research/avaliacoes/e-ou-e-menos-1-2026-11-24/explorar-ln.js > research/avaliacoes/e-ou-e-menos-1-2026-11-24/explorar-ln.saida.txt
+```
+
+Há **dois** candidatos, e eles respondem perguntas diferentes `[juízo]`:
+
+- **(a) logaritmo na base c**, L(x) = ln x / ln c: o inverso de cˣ;
+- **(b) P(y) = ln(1 + y)**, o `log1p`: o inverso de E(x) = eˣ − 1, que é a primitiva do mundo
+  B no §8.
+
+### 11a. Base c: é só o ln esticado
+
+- ln c = `0.541325`, e L(x)/ln(x) = `1.847320` para todo x testado `[saída explorar-ln §A]`.
+  Ou seja, L = 1,847… × ln: mesma curva, outra escala.
+- Ele continua transformando produto em soma: L(21) − L(3) − L(7) = `8.88e-16`, que é erro de
+  arredondamento `[saída §A]`.
+- A derivada fica feia: em x = 2, a derivada de L dá `0.923660`, que é 1/(x ln c), e não
+  1/x = `0.500000` `[saída §A]`.
+- **Nos primos**, π(x) · L(x)/x dá `2.143820`, `2.040032` e `1.978802` em x = 10³, 10⁵ e 10⁷
+  `[saída §C]`. Isso se aproxima de 1/ln c, e não de 1. O Teorema dos Números Primos ganharia
+  uma constante: π(x) ~ x / (ln c · L(x)) `[juízo]`.
+
+### 11b. log1p: o ln natural do mundo "começa do zero"
+
+- P(c) = `1.000000` e P(0) = `0` `[saída §B]`. O c tem nesse mundo o papel que o e tem no
+  mundo do ln.
+- P e E se desfazem: E(P(y)) = y e P(E(y)) = y para y = 0,5, 1 e 3 `[saída §B]`.
+- A derivada é limpa: 1/(1 + y), que dá `1.000000` em y = 0 `[saída §B]`.
+- A série é a de Mercator, y − y²/2 + y³/3 − …, e dá `0.262364` em y = 0,3, igual a P(0,3)
+  `[saída §B]` `[relato: série de Mercator]`.
+- **A regra-chave.** P não transforma produto em soma. Ele transforma **u ⊕ v = u + v + uv**
+  em soma. Para u = 0,5 e v = 2, P(u + v + uv) = `1.504077` = P(u) + P(v) `[saída §B]`.
+  - A operação ⊕ é a multiplicação "vista a partir do zero": u ⊕ v = (1 + u)(1 + v) − 1
+    `[juízo]`.
+  - Isso é a versão em log da regra feia do §8, E(a+b) = E(a) + E(b) + E(a)E(b).
+- Para y grande, P(y) − ln(y) = `1.000e-6` em y = 10⁶ `[saída §B]`. A diferença some como 1/y.
+- **Nos primos**, π(x) · P(x)/x dá `1.071175` em x = 10⁷, igual ao valor com ln até a sexta
+  casa `[saída §C]`. O Teorema dos Números Primos não muda nesse mundo `[juízo]`.
+
+### 11c. Zeta no mundo B: cada primo contribui com as suas potências "não vazias"
+
+Com u_p = 1/(pˢ − 1) = p⁻ˢ + p⁻²ˢ + p⁻³ˢ + …, o produto de Euler fica
+
+ζ(s) = ∏_p (1 + u_p),   então   ζ(s) − 1 = ⊕_p u_p   e   ln ζ(s) = Σ_p P(u_p).
+
+Conferido com os 664579 primos até 10⁷ `[saída §D]`:
+
+| s | ζ(s) − 1 | ∏(1 + u_p) − 1 | ln ζ(s) | Σ P(u_p) |
+|---|---|---|---|---|
+| 2 | `0.644934` | `0.644934` | `0.497700` | `0.497700` |
+| 3 | `0.202057` | `0.202057` | `0.184034` | `0.184034` |
+
+**Leitura** `[juízo]`:
+
+- u_p é a soma das potências **não vazias** de p, ou seja k ≥ 1. É o mesmo gesto de E₊ do §9,
+  feito em cada primo.
+- O ζ − 1 do §4 é a "soma ⊕" desses átomos.
+- O log1p é a ferramenta que soma essas peças, assim como o ln soma os fatores de Euler.
+- O 1/(pˢ − 1) tem a mesma forma do 1/(m − 1) de Goldbach–Euler, mas aqui o m é potência de
+  primo, e lá é potência perfeita. A semelhança **não** foi explorada `[hipótese]`.
+
+É reescrita elementar do produto de Euler. Não se afirma novidade: a literatura não foi
+buscada para esta forma.
+
+### 11d. Estado
+
+- O "ln de e − 1" bom **não** é o logaritmo na base c. Esse é só o ln multiplicado por
+  1,847… e suja a derivada e o Teorema dos Números Primos.
+- O bom é o **log1p**. Ele tem derivada limpa, vale 1 em c, coincide com ln na escala dos
+  primos e soma as potências não vazias da zeta `[juízo]`.
+- Em aberto: investigar a ponte entre 1/(pˢ − 1) e o 1/(m − 1) de Goldbach–Euler.

@@ -1,0 +1,36 @@
+## A. candidato (a): log na base c
+ln(c) = 0.541325   1/ln(c) = 1.847320
+x=1.718282  ln(x)=0.541325  L(x)=1.000000  L(x)/ln(x)=1.847320
+x=2.000000  ln(x)=0.693147  L(x)=1.280464  L(x)/ln(x)=1.847320
+x=2.718282  ln(x)=1.000000  L(x)=1.847320  L(x)/ln(x)=1.847320
+x=10.000000  ln(x)=2.302585  L(x)=4.253611  L(x)/ln(x)=1.847320
+x=1000000.000000  ln(x)=13.815511  L(x)=25.521663  L(x)/ln(x)=1.847320
+derivada de L em x=1: numerica=1.847320  1/x=1.000000  1/(x ln c)=1.847320
+derivada de L em x=2: numerica=0.923660  1/x=0.500000  1/(x ln c)=0.923660
+derivada de L em x=5: numerica=0.369464  1/x=0.200000  1/(x ln c)=0.369464
+L(a*b) - (L(a)+L(b)), a=3, b=7: 8.88e-16
+
+## B. candidato (b): P(y) = ln(1+y), inverso de E
+P(c) = 1.000000   P(0) = 0
+y=0.5: E(P(y))=0.500000  P(E(y))=0.500000
+y=1: E(P(y))=1.000000  P(E(y))=1.000000
+y=3: E(P(y))=3.000000  P(E(y))=3.000000
+derivada de P em y=0: numerica=1.000000  1/(1+y)=1.000000
+derivada de P em y=1: numerica=0.500000  1/(1+y)=0.500000
+derivada de P em y=4: numerica=0.200000  1/(1+y)=0.200000
+serie y - y^2/2 + y^3/3 - ... em y=0.3 (40 termos) = 0.262364   P(0.3) = 0.262364
+u=0.5 v=2: u+v+uv=3.500000  P(u+v+uv)=1.504077  P(u)+P(v)=1.504077
+u=1 v=1: u+v+uv=3.000000  P(u+v+uv)=1.386294  P(u)+P(v)=1.386294
+u=3 v=0.1: u+v+uv=3.400000  P(u+v+uv)=1.481605  P(u)+P(v)=1.481605
+P(y) - ln(y) para y grande: y=10: 9.531e-2  y=1000: 9.995e-4  y=1000000: 1.000e-6
+
+## C. primos ate x: pi(x) contra x/ln(x), x/L(x), x/P(x)
+x=1000: pi=168  x/ln=144.764827  x/L=78.364799  x/P=144.743884  pi*ln/x=1.160503  pi*L/x=2.143820  pi*P/x=1.160671
+x=100000: pi=9592  x/ln=8685.889638  x/L=4701.887946  x/P=8685.882094  pi*ln/x=1.104320  pi*L/x=2.040032  pi*P/x=1.104321
+x=10000000: pi=664579  x/ln=620420.688433  x/L=335849.138965  x/P=620420.684584  pi*ln/x=1.071175  pi*L/x=1.978802  pi*P/x=1.071175
+
+## D. zeta(s)-1 como "soma B" sobre primos: produto de (1+u_p) - 1, u_p = 1/(p^s-1)
+s=2: zeta(s)-1=0.644934  prod_p(1+u_p)-1=0.644934  ln zeta(s)=0.497700  soma_p P(u_p)=0.497700  primos usados=664579
+s=3: zeta(s)-1=0.202057  prod_p(1+u_p)-1=0.202057  ln zeta(s)=0.184034  soma_p P(u_p)=0.184034  primos usados=664579
+
+motor=node v26.7.0

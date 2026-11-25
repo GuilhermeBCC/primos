@@ -1,0 +1,26 @@
+cortes: primos e r ate 5000000; zeta com n ate 5e6; k ate 60; mu(1..10) = 1,-1,-1,0,-1,1,-1,0,0,1
+
+## s=2
+(1) ln zeta(s)=0.4977001809   sum_k P(ks)/k=0.4977002903
+(2) zeta(s)-1 =0.6449338668   sum_k R(ks)  =0.6449338669
+(3) P(s) direto=0.4522474078   sum_k mu(k)/k ln zeta(ks)=0.4522472985
+    R(s) direto=0.5444585397   sum_k mu(k)(zeta(ks)-1) =0.5444585396
+
+## s=3
+(1) ln zeta(s)=0.1840341754   sum_k P(ks)/k=0.1840341754
+(2) zeta(s)-1 =0.2020569032   sum_k R(ks)  =0.2020569032
+(3) P(s) direto=0.1747626393   sum_k mu(k)/k ln zeta(ks)=0.1747626393
+    R(s) direto=0.1826782013   sum_k mu(k)(zeta(ks)-1) =0.1826782013
+
+## s=4
+(1) ln zeta(s)=0.0791098731   sum_k P(ks)/k=0.0791098731
+(2) zeta(s)-1 =0.0823232337   sum_k R(ks)  =0.0823232337
+(3) P(s) direto=0.0769931398   sum_k mu(k)/k ln zeta(ks)=0.0769931398
+    R(s) direto=0.0779988929   sum_k mu(k)(zeta(ks)-1) =0.0779988929
+
+## (4) o atomo nos dois pesos
+b=2 s=2: u_b=0.3333333333 sum_k b^-ks=0.3333333333   log1p(u_b)=0.2876820725 sum_k b^-ks/k=0.2876820725
+b=3 s=1.5: u_b=0.2383135547 sum_k b^-ks=0.2383135547   log1p(u_b)=0.2137504174 sum_k b^-ks/k=0.2137504174
+b=10 s=2: u_b=0.0101010101 sum_k b^-ks=0.0101010101   log1p(u_b)=0.0100503359 sum_k b^-ks/k=0.0100503359
+
+motor=node v26.7.0

@@ -405,4 +405,95 @@ dela não foi feita.
   - não potências perfeitas, na fatoração por potência.
 - Goldbach–Euler é a segunda linha somada em s, e o mecanismo já está em Zeilberger.
 - Pergunta que surge daqui, não respondida `[hipótese]`: o log1p transforma ⊕ em + na primeira
-  linha. Existe uma operação análoga que relacione a primeira linha com a segunda?
+  linha. Existe uma operação análoga que relacione a primeira linha com a segunda? → §13.
+
+## 13. A ferramenta que liga os dois jeitos: pesos no expoente
+
+Pedido do Guilherme em 2026-11-25: responder a pergunta do §12d. Regenerar:
+
+```bash
+node research/avaliacoes/e-ou-e-menos-1-2026-11-24/ponte-pesos.js > research/avaliacoes/e-ou-e-menos-1-2026-11-24/ponte-pesos.saida.txt
+```
+
+### 13a. O log1p só troca os pesos do átomo
+
+O átomo se escreve u_b(s) = Σ_{k≥1} b⁻ᵏˢ, com **peso 1** em cada k. O log1p dele é
+log1p(u_b(s)) = −ln(1 − b⁻ˢ) = Σ_{k≥1} b⁻ᵏˢ / k, com **peso 1/k** `[relato: série de
+Mercator]`.
+
+Conferido para b = 2, 3 e 10. Em b = 2 e s = 2: u_b = `0.3333333333` e log1p(u_b) =
+`0.2876820725`, iguais às séries com pesos 1 e 1/k `[saída ponte-pesos §4]`.
+
+### 13b. Os dois jeitos ficam com a mesma forma
+
+Chame de P(s) = Σ_p p⁻ˢ (primos) e R(s) = Σ_r r⁻ˢ (r não potência perfeita). Agrupando por k:
+
+| jeito | depois de linearizar | pesos | conjunto de bases |
+|---|---|---|---|
+| 1, multiplicar | ln ζ(s) = Σ_k P(ks) / k | 1/k | primos |
+| 2, elevar | ζ(s) − 1 = Σ_k R(ks) | 1 | não potências perfeitas |
+
+**A resposta à pergunta** `[juízo]`:
+
+- A ferramenta comum é a **dilatação no expoente**: trocar s por ks e somar em k com um peso.
+- O log1p é o que põe o primeiro jeito nessa forma, e ele é exatamente a troca de peso 1 →
+  1/k.
+- Depois disso, os dois jeitos diferem em só duas coisas: o **peso** (1/k ou 1) e o **conjunto
+  de bases** (primos ou não potências perfeitas).
+- A dilatação se desfaz com a função de Möbius μ(k), que vale 0 quando k tem fator repetido e
+  ±1 nos outros casos. Isso dá a inversa de cada linha:
+  - P(s) = Σ_k μ(k)/k · ln ζ(ks);
+  - R(s) = Σ_k μ(k) · (ζ(ks) − 1).
+
+Não existe, então, um log1p que leve um jeito diretamente no outro. Os dois saem de ζ pela
+mesma máquina, com pesos diferentes `[juízo]`.
+
+### 13c. Conferência `[saída ponte-pesos]`
+
+Cortes: primos e r até 5·10⁶, ζ com n até 5·10⁶, e k até 60.
+
+| s | ln ζ(s) | Σ P(ks)/k | ζ(s) − 1 | Σ R(ks) |
+|---|---|---|---|---|
+| 3 | `0.1840341754` | `0.1840341754` | `0.2020569032` | `0.2020569032` |
+| 4 | `0.0791098731` | `0.0791098731` | `0.0823232337` | `0.0823232337` |
+
+| s | P(s) direto | Möbius | R(s) direto | Möbius |
+|---|---|---|---|---|
+| 3 | `0.1747626393` | `0.1747626393` | `0.1826782013` | `0.1826782013` |
+| 4 | `0.0769931398` | `0.0769931398` | `0.0779988929` | `0.0779988929` |
+
+- Em s = 3 e s = 4, tudo bate nas dez casas.
+- Em s = 2 há diferenças na sétima casa. Por exemplo, P(2) direto dá `0.4522474078` e por
+  Möbius dá `0.4522472985`. A causa provável é o corte da ζ em 5·10⁶, cuja cauda em s = 2 é
+  da ordem de 2·10⁻⁷ (§12b) `[juízo]`.
+
+### 13d. Precedência
+
+Busca em 2026-11-25 com a ferramenta WebSearch do Claude Code, modo `standard`, em duas
+consultas com 10 links cada. Os links foram lidos só pelos trechos resumidos pela ferramenta.
+
+- **P(s) = Σ μ(k)/k · ln ζ(ks) é clássica.**
+  - O MathWorld atribui a notação P(s), o nome "prime zeta function" e essa fórmula de Möbius
+    a Fröberg (1968).
+  - Ela é usada para calcular P(s) com alta precisão.
+  - `[LIDO — trechos devolvidos pela busca: mathworld.wolfram.com/PrimeZetaFunction.html e
+    arXiv:0811.4739; texto completo não lido]`.
+- **R(s) = Σ μ(k) (ζ(ks) − 1) aparece no OEIS para s = 2.**
+  - A sequência A335590 é a soma dos inversos dos quadrados das potências perfeitas, com a
+    fórmula Σ_{k≥2} μ(k)(1 − ζ(2k)).
+  - Somar ζ(2) − 1 a essa fórmula dá R(2), mas essa conta não foi conferida contra o OEIS.
+  - `[LIDO — trecho devolvido pela busca: oeis.org/A335590; página não aberta]`.
+  - A forma geral em s, como está no §13b, não apareceu nos trechos `[juízo: derivação do
+    agente]`.
+
+**O que sobra para esta nota** `[juízo]`: nenhum teorema novo. As duas inversas são
+conhecidas. Sobra a leitura de que **o log1p é a troca de peso 1 → 1/k** e de que, por isso,
+os dois jeitos do §12 são a mesma máquina de dilatação com pesos e bases diferentes. A
+novidade dessa leitura não foi buscada.
+
+### 13e. Estado
+
+- A pergunta do §12d está respondida no sentido do §13b `[juízo]`.
+- Pergunta que surge daqui `[hipótese]`: e se o peso for outro? Por exemplo, μ(k), ou 1/k²,
+  sobre os primos ou sobre os não potências perfeitas. Isso daria uma família de funções
+  entre P e R, e talvez uma delas tenha forma fechada.

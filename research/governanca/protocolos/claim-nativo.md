@@ -233,7 +233,10 @@ relacoes:
 ```
 
 O corpo segue [[research/schemas/evidencia.schema.md]] (sete seções obrigatórias) e abre com o
-bloco `> [!afirmacao] A-BRAIN-C-<N> — <tipo_enunciado>` terminado em `^A-BRAIN-C-<N>`.
+bloco de afirmação, que é o callout `[!afirmacao]` do Obsidian (citação com `>` na frente),
+com o título `A-BRAIN-C-<N> — <tipo_enunciado>` e terminado em `^A-BRAIN-C-<N>`. A linha não é
+escrita aqui na forma literal porque o `validar.js` a tomaria por afirmação real e reprovaria
+este protocolo por falta de dossiê; o modelo é o de qualquer dossiê de `research/evidencias/brain/`.
 O dossiê **não** carrega `legado_id` nem seção `Estado legado`: não há legado a transcrever.
 
 ## 10. O que o rito não faz

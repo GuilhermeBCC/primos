@@ -22,3 +22,79 @@ KP | tc_struc | 300 | 43330 | 74 | 99 | ? | limite | - | 300.0 | juncao de 10 pl
 KP | tc_struc | 121 | 6855 | 22 | 22 | ? | omega 22 | clique ok | 0.3 | juncao de 11 Grotzsch sem 20 arestas, sementes 24 e 5
 KP | tc | 121 | 6855 | 22 | 34 | 4 | limite | - | 300.0 | juncao de 11 Grotzsch sem 20 arestas, sementes 10 e 5
 KP | tc_struc | 121 | 6855 | 22 | 22 | ? | omega 22 | clique ok | 0.2 | juncao de 11 Grotzsch sem 20 arestas, sementes 25 e 5
+KP | tc | 121 | 6855 | 22 | 34 | 4 | limite | - | 300.0 | juncao de 11 Grotzsch sem 20 arestas, sementes 13 e 5
+KP | tc_struc | 121 | 6855 | 22 | 22 | ? | omega 22 | clique ok | 0.3 | juncao de 11 Grotzsch sem 20 arestas, sementes 28 e 5
+KP | tc | 121 | 6855 | 22 | 34 | 4 | limite | - | 300.0 | juncao de 11 Grotzsch sem 20 arestas, sementes 18 e 5
+KP | tc_struc | 121 | 6855 | 22 | 22 | ? | omega 22 | clique ok | 0.2 | juncao de 11 Grotzsch sem 20 arestas, sementes 6 e 5
+KP | tc | 121 | 6855 | 22 | 34 | 4 | limite | - | 300.0 | juncao de 11 Grotzsch sem 20 arestas, sementes 19 e 5
+KP | tc_struc | 132 | 8206 | 24 | 24 | ? | omega 24 | clique ok | 0.3 | juncao de 12 Grotzsch sem 20 arestas, sementes 12 e 5
+KP | tc | 121 | 6855 | 22 | 35 | 4 | limite | - | 300.0 | juncao de 11 Grotzsch sem 20 arestas, sementes 20 e 5
+KP | tc_struc | 132 | 8206 | 24 | 24 | ? | omega 24 | clique ok | 0.2 | juncao de 12 Grotzsch sem 20 arestas, sementes 13 e 5
+KP | tc | 121 | 6855 | 22 | 34 | 4 | limite | - | 300.0 | juncao de 11 Grotzsch sem 20 arestas, sementes 22 e 5
+KP | tc_struc | 132 | 8206 | 24 | 24 | ? | omega 24 | clique ok | 0.3 | juncao de 12 Grotzsch sem 20 arestas, sementes 14 e 5
+KP | tc | 121 | 6855 | 22 | 34 | 4 | limite | - | 300.0 | juncao de 11 Grotzsch sem 20 arestas, sementes 24 e 5
+KP | tc_struc | 132 | 8206 | 24 | 24 | ? | omega 24 | clique ok | 0.3 | juncao de 12 Grotzsch sem 20 arestas, sementes 16 e 5
+KP | tc | 121 | 6855 | 22 | 34 | 4 | limite | - | 300.0 | juncao de 11 Grotzsch sem 20 arestas, sementes 25 e 5
+KP | tc_struc | 132 | 8206 | 24 | 24 | ? | omega 24 | clique ok | 0.3 | juncao de 12 Grotzsch sem 20 arestas, sementes 18 e 5
+KP | tc | 121 | 6855 | 22 | 34 | 4 | limite | - | 300.0 | juncao de 11 Grotzsch sem 20 arestas, sementes 28 e 5
+KP | tc_struc | 132 | 8206 | 24 | 24 | ? | omega 24 | clique ok | 0.2 | juncao de 12 Grotzsch sem 20 arestas, sementes 1 e 5
+KP | tc | 121 | 6855 | 22 | 34 | 4 | limite | - | 300.0 | juncao de 11 Grotzsch sem 20 arestas, sementes 6 e 5
+KP | tc_struc | 132 | 8206 | 24 | 24 | ? | omega 24 | clique ok | 0.4 | juncao de 12 Grotzsch sem 20 arestas, sementes 24 e 5
+KP | tc | 132 | 8206 | 24 | 39 | 3 | limite | - | 300.0 | juncao de 12 Grotzsch sem 20 arestas, sementes 12 e 5
+KP | tc_struc | 132 | 8206 | 24 | 24 | ? | omega 24 | clique ok | 0.2 | juncao de 12 Grotzsch sem 20 arestas, sementes 25 e 5
+KP | tc | 132 | 8206 | 24 | 39 | 3 | limite | - | 300.0 | juncao de 12 Grotzsch sem 20 arestas, sementes 13 e 5
+KP | tc_struc | 132 | 8206 | 24 | 24 | ? | omega 24 | clique ok | 0.2 | juncao de 12 Grotzsch sem 20 arestas, sementes 27 e 5
+KP | tc | 132 | 8206 | 24 | 38 | 4 | limite | - | 300.1 | juncao de 12 Grotzsch sem 20 arestas, sementes 14 e 5
+KP | tc_struc | 132 | 8206 | 24 | 24 | ? | omega 24 | clique ok | 0.2 | juncao de 12 Grotzsch sem 20 arestas, sementes 4 e 5
+KP | tc | 132 | 8206 | 24 | 38 | 3 | limite | - | 300.0 | juncao de 12 Grotzsch sem 20 arestas, sementes 16 e 5
+KP | tc_struc | 132 | 8206 | 24 | 24 | ? | omega 24 | clique ok | 0.3 | juncao de 12 Grotzsch sem 20 arestas, sementes 5 e 5
+KP | tc | 132 | 8206 | 24 | 39 | 4 | limite | - | 300.0 | juncao de 12 Grotzsch sem 20 arestas, sementes 18 e 5
+KP | tc_struc | 132 | 8206 | 24 | 24 | ? | omega 24 | clique ok | 0.2 | juncao de 12 Grotzsch sem 20 arestas, sementes 6 e 5
+KP | tc | 132 | 8206 | 24 | 38 | 4 | limite | - | 300.0 | juncao de 12 Grotzsch sem 20 arestas, sementes 1 e 5
+KP | tc_struc | 132 | 8206 | 24 | 24 | ? | omega 24 | clique ok | 0.2 | juncao de 12 Grotzsch sem 20 arestas, sementes 7 e 5
+KP | tc | 132 | 8206 | 24 | 38 | 3 | limite | - | 300.0 | juncao de 12 Grotzsch sem 20 arestas, sementes 24 e 5
+KP | tc_struc | 132 | 8206 | 24 | 24 | ? | omega 24 | clique ok | 0.2 | juncao de 12 Grotzsch sem 20 arestas, sementes 9 e 5
+KP | tc | 132 | 8206 | 24 | 38 | 4 | limite | - | 300.0 | juncao de 12 Grotzsch sem 20 arestas, sementes 25 e 5
+KP | tc_struc | 132 | 8206 | 24 | 24 | ? | omega 24 | clique ok | 0.2 | juncao de 12 Grotzsch sem 20 arestas
+KP | tc | 132 | 8206 | 24 | 38 | 3 | limite | - | 300.0 | juncao de 12 Grotzsch sem 20 arestas, sementes 27 e 5
+KP | tc_struc | 143 | 9678 | 26 | 26 | ? | omega 26 | clique ok | 0.3 | juncao de 13 Grotzsch sem 20 arestas
+KP | tc | 132 | 8206 | 24 | 38 | 3 | limite | - | 300.0 | juncao de 12 Grotzsch sem 20 arestas, sementes 4 e 5
+KP | tc_struc | 154 | 11271 | 28 | 28 | ? | omega 28 | clique ok | 0.2 | juncao de 14 Grotzsch sem 20 arestas
+KP | tc | 132 | 8206 | 24 | 38 | 3 | limite | - | 300.0 | juncao de 12 Grotzsch sem 20 arestas, sementes 5 e 5
+KP | tc_struc | 165 | 12985 | 30 | 30 | ? | omega 30 | clique ok | 0.3 | juncao de 15 Grotzsch sem 20 arestas
+KP | tc | 132 | 8206 | 24 | 37 | 4 | limite | - | 300.0 | juncao de 12 Grotzsch sem 20 arestas, sementes 6 e 5
+KP | tc | 132 | 8206 | 24 | 38 | 3 | limite | - | 300.0 | juncao de 12 Grotzsch sem 20 arestas, sementes 7 e 5
+KP | tc_struc | 176 | 14820 | 32 | 32 | ? | omega 32 | clique ok | 0.4 | juncao de 16 Grotzsch sem 20 arestas
+KP | tc | 132 | 8206 | 24 | 39 | 3 | limite | - | 300.0 | juncao de 12 Grotzsch sem 20 arestas, sementes 9 e 5
+KP | tc | 80 | 2908 | 32 | 32 | 1 | omega 32 | clique ok | 2.1 | juncao de 4 G(20,0.7) sem 20 arestas
+KP | tc_struc | 80 | 2908 | 32 | 32 | ? | omega 32 | clique ok | 0.1 | juncao de 4 G(20,0.7) sem 20 arestas
+KP | tc | 132 | 8206 | 24 | 38 | 4 | limite | - | 300.0 | juncao de 12 Grotzsch sem 20 arestas
+KP | tc | 143 | 9678 | 26 | 42 | 3 | limite | - | 300.0 | juncao de 13 Grotzsch sem 20 arestas
+KP | tc_struc | 117 | 5410 | 12 | 12 | ? | omega 12 | clique ok | 61.0 | juncao de 3 H_4 sem 20 arestas
+KP | tc_struc | 120 | 6624 | 36 | 36 | ? | omega 36 | clique ok | 35.7 | juncao de 4 G(30,0.7) sem 20 arestas
+KP | tc | 154 | 11271 | 28 | 47 | 3 | limite | - | 300.0 | juncao de 14 Grotzsch sem 20 arestas
+KP | tc | 165 | 12985 | 30 | 49 | 3 | limite | - | 300.0 | juncao de 15 Grotzsch sem 20 arestas
+KP | tc | 176 | 14820 | 32 | 55 | 2 | limite | - | 300.0 | juncao de 16 Grotzsch sem 20 arestas
+KP | tc | 117 | 5410 | 11 | 13 | 7 | limite | - | 300.0 | juncao de 3 H_4 sem 20 arestas
+KP | tc | 120 | 6624 | 34 | 38 | 11 | limite | - | 300.0 | juncao de 4 G(30,0.7) sem 20 arestas
+KP | tc | 160 | 11156 | 24 | 30 | 3 | limite | - | 300.0 | juncao de 4 G(40,0.5) sem 20 arestas
+KP | tc_struc | 160 | 11156 | 24 | 30 | ? | limite | - | 300.1 | juncao de 4 G(40,0.5) sem 20 arestas
+KP | tc | 160 | 11780 | 40 | 45 | 3 | limite | - | 300.0 | juncao de 4 G(40,0.7) sem 20 arestas
+KP | tc | 120 | 6504 | 44 | 44 | 1 | omega 44 | clique ok | 0.5 | juncao de 4 plantado(30,0.7,11) sem 20 arestas
+KP | tc_struc | 120 | 6504 | 44 | 44 | ? | omega 44 | clique ok | 0.5 | juncao de 4 plantado(30,0.7,11) sem 20 arestas
+KP | tc_struc | 160 | 11780 | 40 | 43 | ? | limite | - | 300.1 | juncao de 4 G(40,0.7) sem 20 arestas
+KP | tc_struc | 124 | 6394 | 12 | 12 | ? | omega 12 | clique ok | 233.5 | juncao de 4 H_3 sem 20 arestas
+KP | tc | 200 | 18408 | 35 | 51 | 2 | limite | - | 300.1 | juncao de 4 G(50,0.7) sem 20 arestas
+KP | tc_struc | 200 | 18408 | 35 | 51 | ? | limite | - | 300.1 | juncao de 4 G(50,0.7) sem 20 arestas
+KP | tc | 240 | 25760 | 28 | 47 | 1 | limite | - | 300.1 | juncao de 4 G(60,0.6) sem 20 arestas
+KP | tc_struc | 240 | 25760 | 28 | 47 | ? | limite | - | 300.1 | juncao de 4 G(60,0.6) sem 20 arestas
+KP | tc | 124 | 6394 | 12 | 15 | 3 | limite | - | 300.1 | juncao de 4 H_3 sem 20 arestas
+KP | tc_struc | 120 | 6772 | 48 | 48 | ? | omega 48 | clique ok | 0.2 | juncao de 6 G(20,0.7) sem 20 arestas
+KP | tc | 160 | 11724 | 35 | 45 | 1 | limite | - | 300.0 | juncao de 4 plantado(40,0.7,11) sem 20 arestas
+KP | tc_struc | 160 | 11724 | 35 | 45 | ? | limite | - | 300.1 | juncao de 4 plantado(40,0.7,11) sem 20 arestas
+KP | tc_struc | 180 | 15346 | 54 | 54 | ? | omega 54 | clique ok | 111.8 | juncao de 6 G(30,0.7) sem 20 arestas
+KP | tc | 200 | 18248 | 35 | 51 | 0 | limite | - | 300.1 | juncao de 4 plantado(50,0.7,13) sem 20 arestas
+KP | tc_struc | 200 | 18248 | 35 | 51 | ? | limite | - | 300.1 | juncao de 4 plantado(50,0.7,13) sem 20 arestas
+KP | tc | 240 | 25668 | 31 | 45 | 1 | limite | - | 300.1 | juncao de 4 plantado(60,0.6,11) sem 20 arestas
+KP | tc_struc | 240 | 25668 | 31 | 45 | ? | limite | - | 300.1 | juncao de 4 plantado(60,0.6,11) sem 20 arestas
+KP | tc | 120 | 6772 | 45 | 48 | 7 | limite | - | 300.1 | juncao de 6 G(20,0.7) sem 20 arestas

@@ -1,0 +1,76 @@
+CS | registro deles: bate 70, difere 0, sem registro 0
+CS | G(100,0.75) | ω lab 17 | ω struction - | consultas struction 649294 | desce 373457192 | struction/desce - | bate
+CS | G(100,0.85) | ω lab 24 | ω struction - | consultas struction 639590 | desce 1331707693 | struction/desce - | bate
+CS | G(120,0.8) | ω lab 21 | ω struction - | consultas struction 1101564 | desce 8897938683 | struction/desce - | bate
+CS | G(70,0.7) | ω lab 13 | ω struction - | consultas struction 246552 | desce 22921733 | struction/desce - | bate
+CS | G(80,0.75) | ω lab 16 | ω struction - | consultas struction 353743 | desce 75391012 | struction/desce - | bate
+CS | juncao de 10 Grotzsch | ω lab 20 | ω struction 20 | consultas struction 4070537 | desce 1522950019 | struction/desce 2.67e-3 | bate
+CS | juncao de 10 plantado(30,0.7,10) | ω lab 99 | ω struction - | consultas struction 14531060 | desce 5390669914 | struction/desce - | bate
+CS | `Z:11:10:5` | ω lab 22 | ω struction 22 | consultas struction 5727322 | desce 127719858276 | struction/desce 4.48e-5 | bate
+CS | `Z:11:13:5` | ω lab 22 | ω struction 22 | consultas struction 5854175 | desce 1925572967 | struction/desce 3.04e-3 | bate
+CS | `Z:11:18:5` | ω lab 22 | ω struction 22 | consultas struction 5754874 | desce 4682129777 | struction/desce 1.23e-3 | bate
+CS | `Z:11:19:5` | ω lab 22 | ω struction 22 | consultas struction 5735078 | desce 1765465368 | struction/desce 3.25e-3 | bate
+CS | `Z:11:20:5` | ω lab 22 | ω struction 22 | consultas struction 5838963 | desce 816050093 | struction/desce 7.16e-3 | bate
+CS | `Z:11:22:5` | ω lab 22 | ω struction 22 | consultas struction 5720355 | desce 60702859607 | struction/desce 9.42e-5 | bate
+CS | `Z:11:24:5` | ω lab 22 | ω struction 22 | consultas struction 5821550 | desce 11158675048 | struction/desce 5.22e-4 | bate
+CS | `Z:11:25:5` | ω lab 22 | ω struction 22 | consultas struction 5722491 | desce 12271985166 | struction/desce 4.66e-4 | bate
+CS | `Z:11:28:5` | ω lab 22 | ω struction 22 | consultas struction 5788235 | desce 14192978973 | struction/desce 4.08e-4 | bate
+CS | `Z:11:6:5` | ω lab 22 | ω struction 22 | consultas struction 5814408 | desce 7164784504 | struction/desce 8.12e-4 | bate
+CS | `Z:12:12:5` | ω lab 24 | ω struction 24 | consultas struction 8051631 | desce 4523032555 | struction/desce 1.78e-3 | bate
+CS | `Z:12:13:5` | ω lab 24 | ω struction 24 | consultas struction 8077344 | desce 4379401960 | struction/desce 1.84e-3 | bate
+CS | `Z:12:14:5` | ω lab 24 | ω struction 24 | consultas struction 8162685 | desce 10124718463 | struction/desce 8.06e-4 | bate
+CS | `Z:12:16:5` | ω lab - | ω struction 24 | consultas struction 8158558 | desce não termina | struction/desce - | bate
+CS | `Z:12:18:5` | ω lab 24 | ω struction 24 | consultas struction 7986229 | desce 440907613 | struction/desce 1.81e-2 | bate
+CS | `Z:12:1:5` | ω lab 24 | ω struction 24 | consultas struction 8095380 | desce 964076995 | struction/desce 8.40e-3 | bate
+CS | `Z:12:24:5` | ω lab 24 | ω struction 24 | consultas struction 8066347 | desce 15989074112 | struction/desce 5.04e-4 | bate
+CS | `Z:12:25:5` | ω lab 24 | ω struction 24 | consultas struction 8148407 | desce 5267130016 | struction/desce 1.55e-3 | bate
+CS | `Z:12:27:5` | ω lab 24 | ω struction 24 | consultas struction 8083196 | desce 2805690389 | struction/desce 2.88e-3 | bate
+CS | `Z:12:4:5` | ω lab 24 | ω struction 24 | consultas struction 8118141 | desce 14684024496 | struction/desce 5.53e-4 | bate
+CS | `Z:12:5:5` | ω lab 24 | ω struction 24 | consultas struction 8065826 | desce 2714080091 | struction/desce 2.97e-3 | bate
+CS | `Z:12:6:5` | ω lab 24 | ω struction 24 | consultas struction 8178006 | desce 14320192647 | struction/desce 5.71e-4 | bate
+CS | `Z:12:7:5` | ω lab 24 | ω struction 24 | consultas struction 8089869 | desce 7225039019 | struction/desce 1.12e-3 | bate
+CS | `Z:12:9:5` | ω lab 24 | ω struction 24 | consultas struction 8035728 | desce 13901598652 | struction/desce 5.78e-4 | bate
+CS | juncao de 12 Grotzsch | ω lab 24 | ω struction 24 | consultas struction 8073758 | desce 38747432 | struction/desce 2.08e-1 | bate
+CS | juncao de 13 Grotzsch | ω lab 26 | ω struction 26 | consultas struction 10979058 | desce 83760649 | struction/desce 1.31e-1 | bate
+CS | juncao de 14 Grotzsch | ω lab 28 | ω struction 28 | consultas struction 14437195 | desce 49903333 | struction/desce 2.89e-1 | bate
+CS | juncao de 15 Grotzsch | ω lab 30 | ω struction 30 | consultas struction 18948752 | desce 84419875 | struction/desce 2.24e-1 | bate
+CS | juncao de 16 Grotzsch | ω lab 32 | ω struction 32 | consultas struction 24606440 | desce 328766695 | struction/desce 7.48e-2 | bate
+CS | juncao de 3 H_4 | ω lab 12 | ω struction - | consultas struction 1122576 | desce 20847893 | struction/desce - | bate
+CS | juncao de 4 G(20,0.7) | ω lab 32 | ω struction 32 | consultas struction 1712621 | desce 5191961 | struction/desce 3.30e-1 | bate
+CS | juncao de 4 G(30,0.7) | ω lab 36 | ω struction - | consultas struction 11941326 | desce 197756950 | struction/desce - | bate
+CS | juncao de 4 G(40,0.5) | ω lab 26 | ω struction - | consultas struction 2552365 | desce 1000831058 | struction/desce - | bate
+CS | juncao de 4 G(40,0.7) | ω lab 40 | ω struction - | consultas struction 2374934 | desce 111979094 | struction/desce - | bate
+CS | juncao de 4 G(50,0.7) | ω lab 44 | ω struction - | consultas struction 4627095 | desce 287824524 | struction/desce - | bate
+CS | juncao de 4 G(60,0.6) | ω lab 36 | ω struction - | consultas struction 8300226 | desce 402974268 | struction/desce - | bate
+CS | juncao de 4 H_3 | ω lab 12 | ω struction - | consultas struction 1262180 | desce 21222235 | struction/desce - | bate
+CS | juncao de 4 plantado(30,0.7,11) | ω lab 44 | ω struction - | consultas struction 1031353 | desce 15719340 | struction/desce - | bate
+CS | juncao de 4 plantado(40,0.7,11) | ω lab 45 | ω struction - | consultas struction 2392269 | desce 1898848003 | struction/desce - | bate
+CS | juncao de 4 plantado(50,0.7,13) | ω lab 50 | ω struction - | consultas struction 4686046 | desce 2173162048 | struction/desce - | bate
+CS | juncao de 4 plantado(60,0.6,11) | ω lab 44 | ω struction - | consultas struction 8337448 | desce 1629685583 | struction/desce - | bate
+CS | juncao de 6 G(20,0.7) | ω lab 48 | ω struction 48 | consultas struction 8274241 | desce 27837483 | struction/desce 2.97e-1 | bate
+CS | juncao de 6 G(30,0.7) | ω lab 54 | ω struction - | consultas struction 65171230 | desce 2654221260 | struction/desce - | bate
+CS | juncao de 6 G(40,0.5) | ω lab 41 | ω struction - | consultas struction 8065186 | desce 253328745 | struction/desce - | bate
+CS | juncao de 6 G(40,0.7) | ω lab 60 | ω struction - | consultas struction 7650891 | desce 374689326 | struction/desce - | bate
+CS | juncao de 6 plantado(40,0.7,11) | ω lab 69 | ω struction - | consultas struction 7690212 | desce 9449561139 | struction/desce - | bate
+CS | juncao de 7 G(30,0.7) | ω lab 63 | ω struction - | consultas struction 84053941 | desce 4294318693 | struction/desce - | bate
+CS | juncao de 8 G(15,0.6) | ω lab 40 | ω struction 40 | consultas struction 7413964 | desce 36436046 | struction/desce 2.03e-1 | bate
+CS | juncao de 8 G(30,0.7) | ω lab 72 | ω struction - | consultas struction 146719544 | desce 5696992948 | struction/desce - | bate
+CS | juncao de 8 Grotzsch | ω lab 16 | ω struction 16 | consultas struction 1706458 | desce 15563172 | struction/desce 1.10e-1 | bate
+CS | juncao de 8 plantado(30,0.7,10) | ω lab 79 | ω struction - | consultas struction 7571351 | desce 798735046 | struction/desce - | bate
+CS | juncao de 8 plantado(30,0.7,11) | ω lab 87 | ω struction - | consultas struction 7584117 | desce 500278974 | struction/desce - | bate
+CS | juncao de 8 plantado(40,0.7,12) | ω lab 101 | ω struction - | consultas struction 17790623 | desce 7426563157 | struction/desce - | bate
+CS | `Z:9:10:5` | ω lab 18 | ω struction 18 | consultas struction 2686545 | desce 152040347 | struction/desce 1.77e-2 | bate
+CS | `Z:9:18:5` | ω lab 18 | ω struction 18 | consultas struction 2703786 | desce 1422266449 | struction/desce 1.90e-3 | bate
+CS | `Z:9:1:5` | ω lab 18 | ω struction 18 | consultas struction 2719077 | desce 3585562549 | struction/desce 7.58e-4 | bate
+CS | `Z:9:22:5` | ω lab 18 | ω struction 18 | consultas struction 2658963 | desce 386041121 | struction/desce 6.89e-3 | bate
+CS | `Z:9:23:5` | ω lab 18 | ω struction 18 | consultas struction 2762377 | desce 5017254552 | struction/desce 5.51e-4 | bate
+CS | `Z:9:30:5` | ω lab 18 | ω struction 18 | consultas struction 2745627 | desce 6137574409 | struction/desce 4.47e-4 | bate
+CS | `Z:9:4:5` | ω lab 18 | ω struction 18 | consultas struction 2704529 | desce 1268665921 | struction/desce 2.13e-3 | bate
+CS | `Z:9:9:5` | ω lab 18 | ω struction 18 | consultas struction 2704968 | desce 2537847699 | struction/desce 1.07e-3 | bate
+CS | juncao pura de 10 Grotzsch | ω lab 20 | ω struction 20 | consultas struction 3944762 | desce 19678464 | struction/desce 2.00e-1 | bate
+CS | plantado n=120 p=0.8 s=26 | ω lab 26 | ω struction - | consultas struction 1090263 | desce 242860714 | struction/desce - | bate
+CS | struction sozinha certifica ω em 43 | ω diferente do lab: 0 | maior custo entre os certificados: 24606440 (juncao de 16 Grotzsch)
+CS | entre os certificados, o pior da descida: `Z:11:10:5` com 127719858276; struction 5727322
+CS | pior da descida sozinha (grafos com número): 127719858276 (`Z:11:10:5`)
+CS | pior de "struction, senão descida no original": 9457251351 (juncao de 6 plantado(40,0.7,11)) = 0.0740 do pior da descida | sem número: nenhum
+CS | pior de "struction, senão a menor de descida e hibrido": 9457251351 (juncao de 6 plantado(40,0.7,11)) = 0.0740 do pior da descida | sem número: nenhum

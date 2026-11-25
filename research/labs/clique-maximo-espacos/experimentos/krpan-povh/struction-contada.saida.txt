@@ -1,0 +1,70 @@
+ST | 100 3720 | 0 | 100 3720 | - | 649294 | 37 | G(100,0.75)
+ST | 100 4228 | 0 | 100 4228 | - | 639590 | 14 | G(100,0.85)
+ST | 120 5723 | 0 | 120 5723 | - | 1101564 | 28 | G(120,0.8)
+ST | 70 1713 | 0 | 70 1713 | - | 246552 | 9 | G(70,0.7)
+ST | 80 2385 | 0 | 80 2385 | - | 353743 | 9 | G(80,0.75)
+ST | 110 5625 | 19 | 10 0 | 20 | 4070537 | 107 | juncao de 10 Grotzsch sem 20 arestas
+ST | 300 43330 | 0 | 300 43330 | - | 14531060 | 155 | juncao de 10 plantado(30,0.7,10) sem 20 arestas
+ST | 121 6855 | 21 | 10 0 | 22 | 5727322 | 76 | juncao de 11 Grotzsch sem 20 arestas, sementes 10 e 5
+ST | 121 6855 | 21 | 10 0 | 22 | 5854175 | 76 | juncao de 11 Grotzsch sem 20 arestas, sementes 13 e 5
+ST | 121 6855 | 21 | 10 0 | 22 | 5754874 | 76 | juncao de 11 Grotzsch sem 20 arestas, sementes 18 e 5
+ST | 121 6855 | 21 | 10 0 | 22 | 5735078 | 83 | juncao de 11 Grotzsch sem 20 arestas, sementes 19 e 5
+ST | 121 6855 | 21 | 10 0 | 22 | 5838963 | 70 | juncao de 11 Grotzsch sem 20 arestas, sementes 20 e 5
+ST | 121 6855 | 21 | 10 0 | 22 | 5720355 | 73 | juncao de 11 Grotzsch sem 20 arestas, sementes 22 e 5
+ST | 121 6855 | 21 | 10 0 | 22 | 5821550 | 71 | juncao de 11 Grotzsch sem 20 arestas, sementes 24 e 5
+ST | 121 6855 | 21 | 10 0 | 22 | 5722491 | 67 | juncao de 11 Grotzsch sem 20 arestas, sementes 25 e 5
+ST | 121 6855 | 21 | 10 0 | 22 | 5788235 | 69 | juncao de 11 Grotzsch sem 20 arestas, sementes 28 e 5
+ST | 121 6855 | 21 | 10 0 | 22 | 5814408 | 71 | juncao de 11 Grotzsch sem 20 arestas, sementes 6 e 5
+ST | 132 8206 | 23 | 10 0 | 24 | 8051631 | 99 | juncao de 12 Grotzsch sem 20 arestas, sementes 12 e 5
+ST | 132 8206 | 23 | 10 0 | 24 | 8077344 | 93 | juncao de 12 Grotzsch sem 20 arestas, sementes 13 e 5
+ST | 132 8206 | 23 | 10 0 | 24 | 8162685 | 97 | juncao de 12 Grotzsch sem 20 arestas, sementes 14 e 5
+ST | 132 8206 | 23 | 10 0 | 24 | 8158558 | 100 | juncao de 12 Grotzsch sem 20 arestas, sementes 16 e 5
+ST | 132 8206 | 23 | 10 0 | 24 | 7986229 | 100 | juncao de 12 Grotzsch sem 20 arestas, sementes 18 e 5
+ST | 132 8206 | 23 | 10 0 | 24 | 8095380 | 100 | juncao de 12 Grotzsch sem 20 arestas, sementes 1 e 5
+ST | 132 8206 | 23 | 10 0 | 24 | 8066347 | 100 | juncao de 12 Grotzsch sem 20 arestas, sementes 24 e 5
+ST | 132 8206 | 23 | 10 0 | 24 | 8148407 | 97 | juncao de 12 Grotzsch sem 20 arestas, sementes 25 e 5
+ST | 132 8206 | 23 | 10 0 | 24 | 8083196 | 97 | juncao de 12 Grotzsch sem 20 arestas, sementes 27 e 5
+ST | 132 8206 | 23 | 10 0 | 24 | 8118141 | 100 | juncao de 12 Grotzsch sem 20 arestas, sementes 4 e 5
+ST | 132 8206 | 23 | 10 0 | 24 | 8065826 | 96 | juncao de 12 Grotzsch sem 20 arestas, sementes 5 e 5
+ST | 132 8206 | 23 | 10 0 | 24 | 8178006 | 96 | juncao de 12 Grotzsch sem 20 arestas, sementes 6 e 5
+ST | 132 8206 | 23 | 10 0 | 24 | 8089869 | 98 | juncao de 12 Grotzsch sem 20 arestas, sementes 7 e 5
+ST | 132 8206 | 23 | 10 0 | 24 | 8035728 | 97 | juncao de 12 Grotzsch sem 20 arestas, sementes 9 e 5
+ST | 132 8206 | 23 | 10 0 | 24 | 8073758 | 99 | juncao de 12 Grotzsch sem 20 arestas
+ST | 143 9678 | 25 | 10 0 | 26 | 10979058 | 145 | juncao de 13 Grotzsch sem 20 arestas
+ST | 154 11271 | 27 | 10 0 | 28 | 14437195 | 169 | juncao de 14 Grotzsch sem 20 arestas
+ST | 165 12985 | 29 | 10 0 | 30 | 18948752 | 223 | juncao de 15 Grotzsch sem 20 arestas
+ST | 176 14820 | 31 | 10 0 | 32 | 24606440 | 283 | juncao de 16 Grotzsch sem 20 arestas
+ST | 117 5410 | 0 | 117 5410 | - | 1122576 | 15 | juncao de 3 H_4 sem 20 arestas
+ST | 80 2908 | 31 | 1 0 | 32 | 1712621 | 22 | juncao de 4 G(20,0.7) sem 20 arestas
+ST | 120 6624 | 10 | 124 6547 | - | 11941326 | 146 | juncao de 4 G(30,0.7) sem 20 arestas
+ST | 160 11156 | 0 | 160 11156 | - | 2552365 | 31 | juncao de 4 G(40,0.5) sem 20 arestas
+ST | 160 11780 | 0 | 160 11780 | - | 2374934 | 26 | juncao de 4 G(40,0.7) sem 20 arestas
+ST | 200 18408 | 0 | 200 18408 | - | 4627095 | 52 | juncao de 4 G(50,0.7) sem 20 arestas
+ST | 240 25760 | 0 | 240 25760 | - | 8300226 | 107 | juncao de 4 G(60,0.6) sem 20 arestas
+ST | 124 6394 | 0 | 124 6394 | - | 1262180 | 19 | juncao de 4 H_3 sem 20 arestas
+ST | 120 6504 | 0 | 120 6504 | - | 1031353 | 11 | juncao de 4 plantado(30,0.7,11) sem 20 arestas
+ST | 160 11724 | 0 | 160 11724 | - | 2392269 | 27 | juncao de 4 plantado(40,0.7,11) sem 20 arestas
+ST | 200 18248 | 0 | 200 18248 | - | 4686046 | 59 | juncao de 4 plantado(50,0.7,13) sem 20 arestas
+ST | 240 25668 | 0 | 240 25668 | - | 8337448 | 97 | juncao de 4 plantado(60,0.6,11) sem 20 arestas
+ST | 120 6772 | 47 | 1 0 | 48 | 8274241 | 100 | juncao de 6 G(20,0.7) sem 20 arestas
+ST | 180 15346 | 18 | 185 15319 | - | 65171230 | 739 | juncao de 6 G(30,0.7) sem 20 arestas
+ST | 240 26344 | 0 | 240 26344 | - | 8065186 | 92 | juncao de 6 G(40,0.5) sem 20 arestas
+ST | 240 27280 | 0 | 240 27280 | - | 7650891 | 89 | juncao de 6 G(40,0.7) sem 20 arestas
+ST | 240 27196 | 0 | 240 27196 | - | 7690212 | 86 | juncao de 6 plantado(40,0.7,11) sem 20 arestas
+ST | 210 21057 | 15 | 212 20825 | - | 84053941 | 956 | juncao de 7 G(30,0.7) sem 20 arestas
+ST | 120 6728 | 39 | 1 0 | 40 | 7413964 | 88 | juncao de 8 G(15,0.6) sem 20 arestas
+ST | 240 27668 | 18 | 242 27348 | - | 146719544 | 1646 | juncao de 8 G(30,0.7) sem 20 arestas
+ST | 88 3528 | 15 | 10 0 | 16 | 1706458 | 21 | juncao de 8 Grotzsch sem 20 arestas
+ST | 240 27460 | 0 | 240 27460 | - | 7571351 | 81 | juncao de 8 plantado(30,0.7,10) sem 20 arestas
+ST | 240 27428 | 0 | 240 27428 | - | 7584117 | 94 | juncao de 8 plantado(30,0.7,11) sem 20 arestas
+ST | 320 49036 | 0 | 320 49036 | - | 17790623 | 196 | juncao de 8 plantado(40,0.7,12) sem 20 arestas
+ST | 99 4516 | 17 | 10 0 | 18 | 2686545 | 33 | juncao de 9 Grotzsch sem 20 arestas, sementes 10 e 5
+ST | 99 4516 | 17 | 10 0 | 18 | 2703786 | 33 | juncao de 9 Grotzsch sem 20 arestas, sementes 18 e 5
+ST | 99 4516 | 17 | 10 0 | 18 | 2719077 | 34 | juncao de 9 Grotzsch sem 20 arestas, sementes 1 e 5
+ST | 99 4516 | 17 | 10 0 | 18 | 2658963 | 32 | juncao de 9 Grotzsch sem 20 arestas, sementes 22 e 5
+ST | 99 4516 | 17 | 10 0 | 18 | 2762377 | 35 | juncao de 9 Grotzsch sem 20 arestas, sementes 23 e 5
+ST | 99 4516 | 17 | 10 0 | 18 | 2745627 | 35 | juncao de 9 Grotzsch sem 20 arestas, sementes 30 e 5
+ST | 99 4516 | 17 | 10 0 | 18 | 2704529 | 37 | juncao de 9 Grotzsch sem 20 arestas, sementes 4 e 5
+ST | 99 4516 | 17 | 10 0 | 18 | 2704968 | 32 | juncao de 9 Grotzsch sem 20 arestas, sementes 9 e 5
+ST | 110 5645 | 19 | 10 0 | 20 | 3944762 | 54 | juncao pura de 10 Grotzsch
+ST | 120 5649 | 0 | 120 5649 | - | 1090263 | 18 | plantado n=120 p=0.8 s=26

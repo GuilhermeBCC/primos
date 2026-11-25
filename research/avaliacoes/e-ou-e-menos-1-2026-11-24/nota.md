@@ -101,12 +101,103 @@ objetos diferentes. A coincidência de valor não indica derivação de um a par
 - e − 1 é a peça natural para **incrementos**: o que começa do zero, como lucro, eˣ − 1 e
   ζ(s) − 1 `[juízo]`.
 - e é a peça natural para **taxa de crescimento**, que domina a análise `[juízo]`.
-- Esta nota não traz nem prova nem contraexemplo a favor de trocar a convenção. A literatura
-  não foi buscada, então isso não afirma ausência. O teste do §2 (contar fórmulas) está em
-  aberto.
+- Esta nota não traz nem prova nem contraexemplo a favor de trocar a convenção. O teste do §2
+  foi feito depois, no §8, e a busca de literatura está no §9.
 
-## 7. Perguntas abertas
+## 7. Perguntas abertas (estado em 2026-11-24, primeira redação)
 
-- Fazer o teste do §2 com uma lista fixa de fórmulas, escolhida antes de contar.
+- Fazer o teste do §2 com uma lista fixa de fórmulas, escolhida antes de contar. → §8.
 - Ver se o padrão "tirar o termo do 1" (ζ − 1, eˣ − 1, Σ_{k≥1}) tem nome e teoria na
-  literatura. **Não foi buscado.**
+  literatura. → §9.
+
+## 8. Teste do §2: contar símbolos nas duas convenções
+
+Regenerar:
+
+```bash
+node research/avaliacoes/e-ou-e-menos-1-2026-11-24/contar-formulas.js > research/avaliacoes/e-ou-e-menos-1-2026-11-24/contar-formulas.saida.txt
+```
+
+**Desenho.** No mundo A as primitivas são `e` e `exp(x)`. No mundo B são `c = e − 1` e
+`E(x) = exp(x) − 1`. A tradução é `e = 1 + c` e `exp(y) = 1 + E(y)`. A métrica são os tokens
+da forma linear, e um nome de várias letras conta como 1. Cada par A/B foi conferido
+numericamente em quatro pontos: `traducoes_que_nao_conferem=0` `[saída contar-formulas]`.
+
+**Dois grupos, para separar o viés de escolha:**
+
+- grupo 1: as 10 fórmulas que já estavam nesta nota ou na conversa **antes** do teste;
+- grupo 2: 15 fórmulas famosas escolhidas pelo agente **ao escrever** o script, que podem
+  carregar viés.
+
+**Resultado** `[saída contar-formulas]`:
+
+| grupo | fórmulas | tokens A | tokens B | mais curta em A | mais curta em B | empate |
+|---|---|---|---|---|---|---|
+| 1 (herdado) | 10 | 134 | 157 | 7 | 1 | 2 |
+| 2 (escolhido) | 15 | 202 | 220 | 7 | 3 | 5 |
+| total | 25 | 336 | 377 | | | |
+
+**Onde B ganha** `[saída contar-formulas]`: em todas as fórmulas que já contêm `exp(x) − 1`.
+São elas Bose-Einstein (10 → 6), a função geradora de Bernoulli (10 → 6), tanh (21 → 17) e
+g′ = g + 1 (11 → 9).
+
+**Onde B perde mais**: na soma no expoente, `exp(a+b) = exp(a)·exp(b)` (16 → 26), em Mertens
+(19 → 26) e em toda fórmula com `1/e` ou `exp(−x)`.
+
+**Leitura** `[juízo]`: a convenção A fica mais curta no agregado dos dois grupos. B não é pior
+em tudo: vence exatamente onde a fórmula fala de **incremento** (eˣ − 1). A maior perda de B
+é estrutural, porque `exp` transforma soma em produto e `E` não.
+
+**Limites do teste:**
+
+- tokens não medem clareza;
+- a forma B de cada fórmula foi escrita à mão, e pode existir uma forma B mais curta que não
+  foi tentada;
+- nos pares constantes (juros, desarranjos, Dobinski, ln) a conferência numérica é
+  tautológica;
+- na fórmula de Euler só a parte real foi conferida.
+
+## 9. Literatura: o padrão "tirar o 1" tem nome
+
+Busca feita com WebSearch em modo `standard`, em quatro consultas, em 2026-11-24. A
+profundidade de cada leitura vai junto de cada item.
+
+- **Σ_{s≥2}(ζ(s) − 1) = 1 é o teorema de Goldbach–Euler, na versão com repetições.** O
+  enunciado clássico é: a soma de 1/(p − 1) sobre as potências perfeitas p > 1 vale 1.
+  Euler publicou em 1737 e atribuiu a Goldbach. A soma também vale 1 contando as potências
+  repetidas, que é exatamente a tabela 1/nˢ do §4 `[LIDO — trechos devolvidos pela busca:
+  verbete "Goldbach–Euler theorem" da Wikipedia e prova curta de Zeilberger em
+  sites.math.rutgers.edu/~zeilberg/goldbach.pdf; texto completo não lido]`.
+  - Isso corrige o §4, que marcava a identidade só como `[relato: identidade conhecida]`. O
+    nome dela é este.
+- **eˣ − 1 é uma espécie combinatória com nome: E₊, a espécie dos conjuntos não vazios.**
+  - Ela é peça padrão nas construções: partições de conjunto = E(E₊), com função geradora
+    exp(eˣ − 1); e listas de blocos (ballots) = L ∘ E₊, com função geradora 1/(2 − eˣ).
+  - As duas aparecem na contagem do §8 (Bell e sobrejeções).
+  - `[LIDO — trechos devolvidos pela busca: verbete "Combinatorial species" da Wikipedia e
+    notas de aula da QMUL; texto completo não lido]`.
+- **expm1 existe por precisão numérica.** Para x pequeno, exp(x) − 1 perde dígitos por
+  cancelamento. A função é padrão em C99 e POSIX.1-2001 `[LIDO — trechos devolvidos pela
+  busca: man7.org expm1(3) e relatório de Beebe em math.utah.edu; texto completo não lido]`.
+- **Proposta de e − 1 como base natural: a busca não achou nenhuma.**
+  - Uma consulta só não sustenta afirmação de ausência (AGENTS.md §2.10 e §2.11): isto
+    registra o que a busca devolveu, não o que existe.
+  - O item mais próximo defende o próprio e: Po-Shen Loh, "A cute proof that makes e
+    natural", arXiv:2504.10664, que caracteriza e pela inclinação 1 da tangente em x = 0. É
+    o mesmo critério do §5 `[LIDO — trecho devolvido pela busca; artigo não lido]`.
+
+## 10. Estado depois do §8 e do §9
+
+- A convenção e fica mais curta no agregado. A convenção e − 1 vence só nas fórmulas de
+  incremento `[saída contar-formulas]`.
+- O "lado e − 1" já tem casa na literatura, mas como **peça**, não como base:
+  - E₊ (conjuntos não vazios) na combinatória;
+  - expm1 no cálculo numérico;
+  - Goldbach–Euler na teoria dos números.
+- A hipótese do Guilherme fica reformulada assim `[hipótese]`: e e e − 1 não competem. Um
+  dá a base e o outro dá o átomo "não vazio", e a relação entre eles é exp = 1 + E.
+- Em aberto, se valer a pena:
+  - ler o texto completo de Zeilberger e do verbete de espécies;
+  - procurar se existe uma teoria que use E₊ e ζ − 1 juntos, como os "não vazios" da
+    multiplicação;
+  - medir clareza, e não só tokens.

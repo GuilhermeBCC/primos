@@ -1,0 +1,32 @@
+grupo | formula | tokens A | tokens B | B-A | traducao confere | A | B
+1 | serie de 1/k! | 16 | 16 | 0 | sim | e = sum(k=0..inf, 1/k!) | c = sum(k=1..inf, 1/k!)
+1 | juros continuos | 12 | 14 | 2 | sim | lim (1+1/n)^n = e | lim (1+1/n)^n = 1+c
+1 | Stirling | 19 | 23 | 4 | sim | n! ~ sqrt(2*pi*n)*(n/e)^n | n! ~ sqrt(2*pi*n)*(n/(1+c))^n
+1 | desarranjos | 12 | 16 | 4 | sim | D(n)/n! -> 1/e | D(n)/n! -> 1/(1+c)
+1 | Bell, funcao geradora | 9 | 9 | 0 | sim | exp(exp(x)-1) | 1+E(E(x))
+1 | Dobinski | 20 | 24 | 4 | sim | B(n) = (1/e)*sum(k^n/k!) | B(n) = (1/(1+c))*sum(k^n/k!)
+1 | Mertens | 19 | 26 | 7 | sim | prod(1-1/p) ~ exp(-g)/ln(x) | prod(1-1/p) ~ 1/((1+E(g))*ln(x))
+1 | derivada da exponencial | 10 | 12 | 2 | sim | exp'(x) = exp(x) | E'(x) = 1+E(x)
+1 | ln da constante | 6 | 8 | 2 | sim | ln(e) = 1 | ln(1+c) = 1
+1 | g(0)=0, g'=g+1 | 11 | 9 | -2 | sim | g(x) = exp(x)-1 | g(x) = E(x)
+2 | identidade de Euler | 10 | 10 | 0 | sim | exp(i*pi)+1 = 0 | E(i*pi)+2 = 0
+2 | formula de Euler | 18 | 20 | 2 | sim | exp(i*x) = cos(x)+i*sin(x) | E(i*x) = cos(x)-1+i*sin(x)
+2 | densidade normal | 16 | 20 | 4 | sim | exp(-x^2/2)/sqrt(2*pi) | (1+E(-x^2/2))/sqrt(2*pi)
+2 | Poisson | 12 | 16 | 4 | sim | L^k*exp(-L)/k! | L^k*(1+E(-L))/k!
+2 | decaimento | 9 | 13 | 4 | sim | N*exp(-L*t) | N*(1+E(-L*t))
+2 | funcao Gama | 21 | 25 | 4 | sim | G(s) = int(t^(s-1)*exp(-t)) | G(s) = int(t^(s-1)*(1+E(-t)))
+2 | soma no expoente | 16 | 26 | 10 | sim | exp(a+b) = exp(a)*exp(b) | E(a+b) = E(a)+E(b)+E(a)*E(b)
+2 | cosh | 14 | 16 | 2 | sim | (exp(x)+exp(-x))/2 | 1+(E(x)+E(-x))/2
+2 | sinh | 14 | 14 | 0 | sim | (exp(x)-exp(-x))/2 | (E(x)-E(-x))/2
+2 | tanh | 21 | 17 | -4 | sim | (exp(2*x)-1)/(exp(2*x)+1) | E(2*x)/(E(2*x)+2)
+2 | sigmoide | 11 | 11 | 0 | sim | 1/(1+exp(-x)) | 1/(2+E(-x))
+2 | Bose-Einstein | 10 | 6 | -4 | sim | 1/(exp(x)-1) | 1/E(x)
+2 | Fermi-Dirac | 10 | 10 | 0 | sim | 1/(exp(x)+1) | 1/(E(x)+2)
+2 | Bernoulli, funcao geradora | 10 | 6 | -4 | sim | x/(exp(x)-1) | x/E(x)
+2 | sobrejecoes, funcao geradora | 10 | 10 | 0 | sim | 1/(2-exp(x)) | 1/(1-E(x))
+
+GRUPO 1: formulas=10 tokensA=134 tokensB=157 mais_curta_em_A=7 mais_curta_em_B=1 empate=2
+
+GRUPO 2: formulas=15 tokensA=202 tokensB=220 mais_curta_em_A=7 mais_curta_em_B=3 empate=5
+TOTAL: formulas=25 tokensA=336 tokensB=377 traducoes_que_nao_conferem=0
+motor=node v26.7.0

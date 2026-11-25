@@ -534,7 +534,7 @@ function renderIndex(graph) {
 }
 
 function renderHtml(graph) {
-  const rows = graph.claims.map((claim) => `<tr><td>${claim.id}</td><td>${claim.status}</td><td>${claim.text.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c])}</td><td>${claim.source}</td></tr>`).join("\n");
+  const rows = graph.claims.map((claim) => `<tr><td>${claim.id}</td><td>${claim.status}</td><td>${String(claim.text ?? "").replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c])}</td><td>${claim.source}</td></tr>`).join("\n");
   return `<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Projecao da pesquisa</title><body><h1>Projecao da pesquisa</h1><p><strong>Gerado automaticamente; nao e fonte cientifica.</strong></p><table border="1"><thead><tr><th>ID</th><th>Estado</th><th>Enunciado</th><th>Fonte</th></tr></thead><tbody>${rows}</tbody></table></body></html>`;
 }
 

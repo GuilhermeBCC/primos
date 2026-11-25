@@ -232,13 +232,93 @@ function conferirNotasEmArtigos(root, issues) {
   return resumo;
 }
 
+// ---- (d) claims nativos -----------------------------------------------------------------
+
+// T-300 (OP-1001): claim NATIVO e o dossie `research/evidencias/brain/C-NNN/evidencia.md` sem `legado_id`.
+// Esta guarda so ACRESCENTA conferencia e torna VISIVEL, no preflight, o que o rito de
+// `research/governanca/protocolos/claim-nativo.md` manda existir. Mora aqui e nao em `validar.js`
+// porque `validar.js` e nivel 3 (`ARQUIVOS_N3` de `catraca-normativa.js`) — mesma razao desta
+// ferramenta existir. LIMITE DECLARADO: confere PRESENCA e COERENCIA dos campos de proveniencia
+// (arquivo existe, `alvo_entidade` bate, tres atores distintos), nao a verdade deles: o merito
+// continua sendo do parecer e a conformidade do integrador. Dossie com `legado_id` (os 76 de hoje)
+// continua sob `migracao-entidade.md` e so e conferido quanto a K1: o `legado_id` tem de bater com a
+// pasta e o ID tem de existir no REGISTRY legado ou em propriedade.md (do contrario e nativo disfarcado).
+// K2: o `conformidade_evento` tem de ser o evento de aceite (concluida) da tarefa de origem.
+const CAMPOS_NATIVOS = ["origem_claim", "tarefa_origem", "parecer_merito", "conformidade_evento", "ator_executor", "ator_critico", "ator_criacao", "rascunho_sha256"];
+
+function conferirClaimsNativos(root, issues) {
+  const dir = path.join(root, "research", "evidencias", "brain");
+  if (!fs.existsSync(dir)) return 0;
+  const registryPath = path.join(root, "fontes-legadas", "brain", "REGISTRY.md");
+  const registry = fs.existsSync(registryPath) ? fs.readFileSync(registryPath, "utf8") : "";
+  // leitura por linha de tabela, sem `propriedade.js`: o teste CLI de T-242 copia so tres modulos para a raiz temporaria
+  const propriedadePath = path.join(root, "research", "migracao", "propriedade.md");
+  const propriedade = fs.existsSync(propriedadePath) ? fs.readFileSync(propriedadePath, "utf8") : "";
+  let nativos = 0;
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (!e.isDirectory() || !/^C-\d+$/.test(e.name)) continue;
+    const arquivo = path.join(dir, e.name, "evidencia.md");
+    if (!fs.existsSync(arquivo)) continue;
+    let parsed;
+    try { parsed = parseMarkdownFile(arquivo); } catch { continue; }
+    const meta = parsed.metadata || {};
+    if (meta.legado_id) {
+      // K1: `legado_id` nao pode ser a porta dos fundos. Dossie que se diz legado tem de ter o ID na pasta,
+      // no REGISTRY ou em propriedade.md; senao e um nativo disfarcado e sai da guarda sem prova nenhuma.
+      const rl = `research/evidencias/brain/${e.name}/evidencia.md`;
+      const noRegistry = new RegExp(`^\\| ${e.name} \\|`, "m").test(registry);
+      const noManifesto = new RegExp(`^\\| ${e.name} \\|`, "m").test(propriedade);
+      if (String(meta.legado_id) !== e.name) issues.push(`${rl}: legado_id ${meta.legado_id} difere da pasta ${e.name}`);
+      if (!noRegistry && !noManifesto) issues.push(`${rl}: legado_id ${meta.legado_id} sem linha no REGISTRY legado nem em propriedade.md; dossie sem origem legada e nativo e paga o rito de claim-nativo.md`);
+      continue;
+    }
+    nativos += 1;
+    const n = e.name;
+    const r = `research/evidencias/brain/${n}/evidencia.md`;
+    for (const campo of CAMPOS_NATIVOS) if (!meta[campo]) issues.push(`${r}: claim nativo (sem legado_id) sem campo ${campo}`);
+    if (meta.origem_claim && meta.origem_claim !== "nativa") issues.push(`${r}: origem_claim deve ser 'nativa'`);
+    if (meta.id !== `EVD-A-BRAIN-${n}`) issues.push(`${r}: id deve ser EVD-A-BRAIN-${n}`);
+    if (meta.alvo !== `[[research/evidencias/brain/${n}/evidencia.md#^A-BRAIN-${n}]]`) issues.push(`${r}: alvo deve ser a ancora do proprio dossie`);
+    if (!new RegExp(`^\\^A-BRAIN-${n}\\s*$`, "m").test(parsed.body)) issues.push(`${r}: falta o block ID ^A-BRAIN-${n}`);
+    if (new RegExp(`^\\| ${n} \\|`, "m").test(registry)) issues.push(`${r}: ${n} existe no REGISTRY legado; claim nativo nao reutiliza ID (dual-write)`);
+    if (new RegExp(`^\\| ${n} \\|`, "m").test(propriedade)) issues.push(`${r}: ${n} tem linha em propriedade.md; claim nativo nao tem origem legada a declarar`);
+    if (!new Set(["R3", "R4"]).has(String(meta.rigor))) issues.push(`${r}: rigor ${meta.rigor} nao entra na superficie canonica; claim nativo exige R3 ou R4, em qualquer estado_documental (revisor-integrador secao 5)`);
+    const tarefa = String(meta.tarefa_origem || "");
+    if (tarefa && !fs.existsSync(path.join(root, "research", "tarefas", tarefa, "tarefa.md"))) issues.push(`${r}: tarefa_origem ${tarefa} nao existe`);
+    if (meta.conformidade_evento) {
+      const ev = String(meta.conformidade_evento);
+      if (!ev.startsWith(`research/tarefas/${tarefa}/eventos/`)) issues.push(`${r}: conformidade_evento deve estar em research/tarefas/${tarefa}/eventos/`);
+      else if (!fs.existsSync(path.join(root, ev))) issues.push(`${r}: conformidade_evento ${ev} nao existe`);
+      else {
+        // K2: o evento tem de ser o de aceite (estado_destino concluida) DA tarefa de origem; o evento de criacao nao serve.
+        let em = {};
+        try { em = parseMarkdownFile(path.join(root, ev)).metadata || {}; } catch { /* ilegivel: cai nos achados abaixo */ }
+        if (String(em.estado_destino) !== "concluida") issues.push(`${r}: conformidade_evento tem estado_destino '${em.estado_destino}'; o evento de aceite exige 'concluida'`);
+        if (String(em.tarefa_id) !== tarefa) issues.push(`${r}: conformidade_evento tem tarefa_id '${em.tarefa_id}' diferente de tarefa_origem ${tarefa}`);
+      }
+    }
+    if (meta.parecer_merito) {
+      const pasta = path.join(root, "research", "revisoes");
+      const candidatos = fs.existsSync(pasta) ? fs.readdirSync(pasta).filter((f) => f.startsWith(`${meta.parecer_merito}-`) && f.endsWith(".md") && !f.endsWith(".log.md")) : [];
+      const confere = candidatos.some((f) => {
+        try { const p = parseMarkdownFile(path.join(pasta, f)).metadata || {}; return p.id === meta.parecer_merito && p.alvo_entidade === tarefa; } catch { return false; }
+      });
+      if (!confere) issues.push(`${r}: parecer_merito ${meta.parecer_merito} nao existe com alvo_entidade ${tarefa}`);
+    }
+    const atores = [meta.ator_executor, meta.ator_critico, meta.ator_criacao].filter(Boolean);
+    if (atores.length === 3 && new Set(atores).size !== 3) issues.push(`${r}: ator_executor, ator_critico e ator_criacao devem ser tres atores distintos`);
+  }
+  return nativos;
+}
+
 // ---- conjunto ----------------------------------------------------------------------------
 
 function conferirSuperficies(projectRoot, issues = []) {
   const bloco = conferirBlocoDoDono(projectRoot, issues);
   const raizes = conferirFontesExternas(projectRoot, issues);
   const artigos = conferirNotasEmArtigos(projectRoot, issues);
-  return { ok: issues.length === 0, issues, bloco, raizes, artigos };
+  const nativos = conferirClaimsNativos(projectRoot, issues);
+  return { ok: issues.length === 0, issues, bloco, raizes, artigos, nativos };
 }
 
 function main() {
@@ -249,12 +329,12 @@ function main() {
     r.issues.forEach((i) => console.error(`- ${i}`));
     return 1;
   }
-  console.log(`[SUPERFICIES] PASSOU: bloco do dono ${r.bloco ? "conferido" : "nao conferido"}, ${r.raizes} raiz(es) fontes-tNNN (excecao historica: ${[...EXCECOES_FONTES_T].join(", ")}), artigos/ ${r.artigos.varridos} arquivo(s) texto varridos, ${r.artigos.ignorados} ignorado(s), ${r.artigos.comNota} com nota datada`);
+  console.log(`[SUPERFICIES] PASSOU: bloco do dono ${r.bloco ? "conferido" : "nao conferido"}, ${r.raizes} raiz(es) fontes-tNNN (excecao historica: ${[...EXCECOES_FONTES_T].join(", ")}), artigos/ ${r.artigos.varridos} arquivo(s) texto varridos, ${r.artigos.ignorados} ignorado(s), ${r.artigos.comNota} com nota datada, ${r.nativos} claim(s) nativo(s) conferido(s)`);
   return 0;
 }
 
 if (require.main === module) process.exitCode = main();
 
 module.exports = {
-  EXCECOES_FONTES_T, blocoDoDono, conferirBlocoDoDono, conferirFontesExternas, conferirNotasEmArtigos, conferirSuperficies, main,
+  EXCECOES_FONTES_T, blocoDoDono, conferirBlocoDoDono, conferirFontesExternas, conferirNotasEmArtigos, conferirClaimsNativos, conferirSuperficies, main,
 };

@@ -336,7 +336,8 @@ Existem duas maneiras de quebrar todo inteiro n ≥ 2 em peças únicas:
 
 **Goldbach–Euler sai da segunda linha.**
 
-1. Some a segunda linha em s ≥ 2. Pelo §4, o lado esquerdo vale 1.
+1. Some a segunda linha em s ≥ 2. O lado esquerdo vale 1 pela prova em três passos do §4,
+   que não depende de fonte externa.
 2. No lado direito, cada par (r, s ≥ 2) dá a potência perfeita m = rˢ, e cada potência
    perfeita aparece uma vez só.
 3. Então Σ_{m potência perfeita} 1/(m − 1) = 1, que é o teorema.
@@ -346,7 +347,7 @@ positivos `[juízo]`.
 
 ### 12b. Conferência numérica `[saída ponte-goldbach]`
 
-| s | ζ(s) − 1 | ⊕ sobre primos ≤ 2·10⁶ | Σ sobre r não PP ≤ 2·10⁶ |
+| s | ζ(s) − 1, com n ≤ 5·10⁶ | ⊕ sobre primos ≤ 2·10⁶ | Σ sobre r não PP ≤ 2·10⁶ |
 |---|---|---|---|
 | 3 | `0.202056903` | `0.202056903` | `0.202056903` |
 | 4 | `0.082323234` | `0.082323234` | `0.082323234` |
@@ -354,8 +355,11 @@ positivos `[juízo]`.
 
 - Em s = 2, as três colunas diferem na sétima casa por causa do corte de cada soma.
 - O valor exato é π²/6 − 1 = `0.6449340668482264`, de
-  `node -e "console.log(Math.PI**2/6-1)"`. As três estão abaixo dele, como deve ser numa soma
-  truncada de termos positivos `[juízo]`.
+  `node -e "console.log(Math.PI**2/6-1)"`.
+- As três ficam abaixo dele, como deve ser: duas são somas truncadas de termos positivos, e a
+  outra é um produto truncado de fatores maiores que 1 `[juízo]`.
+- A coluna ζ trunca em n = 5·10⁶ (ver a função `zeta` no script), e as outras duas em 2·10⁶.
+  A falta da coluna ζ, 1,998·10⁻⁷, é perto de 1/(5·10⁶) `[juízo]`.
 
 **Goldbach–Euler, contando direto** (soma de 1/(m − 1) sobre potências perfeitas m ≤ M, sem
 repetição):
@@ -368,7 +372,8 @@ repetição):
 
 - A falta acompanha 1/√M, porque os quadrados dominam a cauda `[juízo]`.
 - Pela ponte, a soma dupla com r ≤ 2·10⁶ dá `0.999999500`, com falta de `4.999e-7`. A falta
-  fica perto de 1/R = 5·10⁻⁷ `[juízo]`.
+  fica perto de 1/R = 5·10⁻⁷, que é a cauda dos termos com s = 2 e r > R, Σ 1/r² ≈ 1/R
+  `[juízo]`.
 
 ### 12c. Precedência: a segunda linha é de Zeilberger
 
@@ -380,8 +385,9 @@ sites.math.rutgers.edu/~zeilberg/goldbach.pdf, sha256 c3cd463c1b65…]`
   - Ela usa as duas escritas únicas: potência perfeita = rˢ com s ≥ 2, e inteiro ≥ 2 = rˢ com
     s ≥ 1.
   - Ela expande 1/(rˢ − 1) na série das potências, que é o átomo do §12a.
-- A prova **não** escreve ζ: o passo do meio dela é a soma dupla que no §4 aparece como
-  Σ(ζ(s) − 1).
+- A prova **não** escreve ζ. Para cada r, ela soma primeiro em s, como série geométrica, e
+  depois telescopa. É a mesma soma dupla do §4, em outra ordem, e ζ(s) − 1 não aparece como
+  etapa.
 - A Wikipedia diz que o crivo da prova original de Goldbach se parece com o método do produto
   de Euler `[LIDO — verbete "Goldbach–Euler theorem", texto completo, lido por subagente com
   WebFetch]`. A semelhança é de método, e o verbete não dá fórmula.

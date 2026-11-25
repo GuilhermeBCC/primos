@@ -114,3 +114,7 @@ KP | tc | 240 | 27460 | 79 | 79 | 1 | omega 79 | clique ok | 8.0 | juncao de 8 p
 KP | tc | 210 | 21057 | 56 | 71 | 1 | limite | - | 300.0 | juncao de 7 G(30,0.7) sem 20 arestas
 KP | tc_struc | 240 | 27428 | 87 | 87 | ? | omega 87 | clique ok | 4.2 | juncao de 8 plantado(30,0.7,11) sem 20 arestas
 KP | tc_struc | 99 | 4516 | 18 | 18 | ? | omega 18 | clique ok | 0.1 | juncao de 9 Grotzsch sem 20 arestas, sementes 10 e 5
+KP | tc_struc | 210 | 21057 | 58 | 67 | ? | limite | - | 300.1 | juncao de 7 G(30,0.7) sem 20 arestas
+KP | tc_struc | 99 | 4516 | 18 | 18 | ? | omega 18 | clique ok | 0.4 | juncao de 9 Grotzsch sem 20 arestas, sementes 18 e 5
+KP | tc | 240 | 27668 | 67 | 80 | 0 | limite | - | 300.0 | juncao de 8 G(30,0.7) sem 20 arestas
+KP | tc_struc | 99 | 4516 | 18 | 18 | ? | omega 18 | clique ok | 0.3 | juncao de 9 Grotzsch sem 20 arestas, sementes 1 e 5

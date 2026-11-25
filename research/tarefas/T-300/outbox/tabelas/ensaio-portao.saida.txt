@@ -1,0 +1,169 @@
+# Ensaio do portao — T-300 (OP-1001)
+
+## 0. Instrumento e ground truth
+- Node v26.7.0; grep (GNU grep) 3.0; git version 2.47.1.windows.2; plataforma win32
+- arquivos rastreados (research, fontes-legadas, lib, package.json): 27415; copiados (menos bundle/lease/outbox/projecoes, mais 9 de outbox citados por wikilink): 10805
+- maior C-NNN em brain/: `ls research/evidencias/brain | grep -E '^C-[0-9]+$' | sed 's/^C-//' | sort -n | tail -1` -> 112 (esperado 112) OK
+- maior C-NNN no REGISTRY: `grep -o -E '^\| C-[0-9]+ ' fontes-legadas/brain/REGISTRY.md | sed -E 's/^\| C-([0-9]+) $/\1/' | sort -n | tail -1` -> 112 (esperado 112) OK
+- claims no REGISTRY (denominador): `grep -c -E '^\| C-[0-9]+ ' fontes-legadas/brain/REGISTRY.md` -> 80 (esperado 80) OK
+- dossies C-* com legado_id: `grep -l -E '^legado_id:' research/evidencias/brain/C-*/evidencia.md | wc -l | tr -d ' '` -> 76 (esperado 76) OK
+- dossies C-* sem legado_id (nativos): `grep -L -E '^legado_id:' research/evidencias/brain/C-*/evidencia.md | wc -l | tr -d ' '` -> 0 (esperado 0) OK
+- controle positivo do zero acima: `grep -c -E '^\| C-112 ' propriedade.md REGISTRY.md` -> research/migracao/propriedade.md:1 | fontes-legadas/brain/REGISTRY.md:1 (esperado 1 em cada)
+- linha de propriedade.md para C-020 (dossie sem linha, precedente): `grep -c -E '^\| C-020 ' propriedade.md` -> 0; dossie existe: true
+- sha256 das ferramentas copiadas contra a prova de contexto do bundle (coluna manifest_sha256):
+  - research/ferramentas/busca-literal.js: IGUAL (d494c4811ea1)
+  - research/ferramentas/extrair-declaracao-js.js: IGUAL (27e435d6635d)
+  - research/ferramentas/validar.js: IGUAL (34c10b7631db)
+  - research/ferramentas/propriedade.js: IGUAL (593f4e70f4c2)
+  - research/ferramentas/migrar.js: IGUAL (aef3a063c17c)
+  - research/ferramentas/preparar-linhagem.js: IGUAL (acad415ee881)
+  - research/ferramentas/projetar.js: IGUAL (56efd47dffa2)
+  - research/ferramentas/projetar-espinha.js: IGUAL (dcb280696bdf)
+  - research/ferramentas/sobrepor-nota.js: IGUAL (0d7fb4755bc5)
+  - research/ferramentas/guardas-superficie.js: IGUAL (5490347fcf5a)
+  - research/ferramentas/revisao-critica.js: IGUAL (979d88bc70a2)
+  - research/ferramentas/metadata.js: IGUAL (0d005579c0f2)
+  - research/ferramentas/historico.js: IGUAL (c0d8247080b4)
+  - research/ferramentas/artefatos-aposentados.js: IGUAL (bdab9cbaca50)
+  - lib/registry-parser.js: IGUAL (4b804d694514)
+  - lib/legado.js: IGUAL (718a8bad7613)
+  - total conferidas: 16
+
+## 1. O rito aplicado ao rascunho de T-299 (caso F; o passo 4 RECUSA o candidato R2, e o resto e SIMULACAO com R3)
+
+- passo 1 (cond. 1): reexecucao de verificar-cadeia.js: exit 0; sha256(LF) codigo IGUAL ao declarado (ced98bc4); saida IGUAL ao declarado (f0f5896a); ground truth na saida: pi(1e6)=78498 presente
+- passo 2 (cond. 2): revisao-critica.js bloqueios -> "25 entidade(s) bloqueada(s) para 'migrada'"; chaves lidas: 25; alguma chave em {T-299, T-288, T-298, T-291, OP-981, C-091}: nenhuma; controle positivo (PSQ-RH-C-K-SERIE aparece): sim
+- passos 3-4 (cond. 3 e 4): parecer RC-T-299 alvo_entidade T-299 severidade menor ator critico-t299; evento 000006 (entrega) ator cientista-t299; evento 000009 estado_destino concluida ator integrador-t299; tres atores distintos: sim
+- passo 4 (rigor): candidato com rigor R2; o rito RECUSA (R0/R1/R2 nao entram) e C-113 NAO seria criado; o que segue neste caso e SIMULACAO com rigor elevado a R3 so para exercitar a mecanica
+- passo 5 (ID): max dossies 112, max REGISTRY 112, denominador REGISTRY 80; ID = C-113; mkdir sem -p: ok; segundo mkdir: falha EEXIST (esperado EEXIST)
+- passo 6 (dual-write): C-113 -> EXIT 1 | research/migracao/propriedade.md:0 | fontes-legadas/brain/REGISTRY.md:0; controle C-112 -> research/migracao/propriedade.md:1 | fontes-legadas/brain/REGISTRY.md:1
+-   edicao: mecanica: id
+-   edicao: mecanica: alvo
+-   edicao: mecanica: relacoes.apoia
+-   edicao: mecanica: campos de proveniencia do molde
+-   edicao: mecanica: titulo
+-   edicao: mecanica: bloco [!afirmacao] no lugar do aviso de rascunho
+-   edicao: conserto RC-T-299 achado 3 (P1 tautologica)
+-   edicao: conserto RC-T-299 achado 5(c) (versao do Node)
+-   edicao: conserto RC-T-299 achado 4 (varredura de bloqueantes) + secao de criacao
+- passo 8 (historico): historico.js criar -> exit 0 criado: research/evidencias/brain/C-113/evidencia.log.md
+
+## 2. Projecoes sobre o caso F (copia temporaria)
+- projetar.js ORIGINAL (sha256 56efd47dffa2): exit 1; TypeError: Cannot read properties of null (reading 'replace')
+  - arquivos escritos antes da falha (research/projecoes): graph.json, index.md
+- projetar.js ORIGINAL sobre o controle A: exit 0; [PROJECAO] PASSOU: 80 claims, 13 retratacoes
+- projetar.js COM o conserto de uma linha: exit 0; [PROJECAO] PASSOU: 81 claims, 13 retratacoes
+  - claim C-113 em graph.json: {"presente_em":"so_research","source":"research","rigor":"R3","statement_type":"afirmacao_condicional"}; so_research: ["C-113"]
+- projetar-espinha.js sobre F: espinha: 75 claims, 13 retratacoes; sobre o controle A: espinha: 75 claims, 13 retratacoes (diferenca = 0 mostra que o nativo, como C-020, nao entra; entra so dossie com linha em propriedade.md)
+
+## 3. propriedade.js isolado (a conferencia que nao pode enfraquecer)
+- controle (propriedade.md do repositorio, sem linha nova): { "ok": true, "linhas": 635, "warnings": [] } 
+- E1 linha nativa com origem_legada e hash_legado VAZIOS (fase migrada): exit 1; { "ok": false, "issues": [ "<arquivo>:706: origem_legada e hash_legado ausente(s); origem_legada e hash_legado sao obrigatorios em toda fase (fase migrada)" ], "warnings": [] } 
+- E2 linha AUTORREFERENTE (origem_legada = o proprio dossie, hash conferindo, fase migrada): exit 0; { "ok": true, "linhas": 636, "warnings": [] } 
+- E3 linha com origem FINGIDA no REGISTRY (C-N que o REGISTRY nao contem, fase preparada): exit 0; { "ok": true, "linhas": 636, "warnings": [] } 
+
+## 4. validar.js e guardas-superficie.js por caso
+### caso A
+validar.js:
+```
+exit 0
+[AVISO] research/objetivos/OBJETIVOS.md: mudou fora do protocolo — digest nao bate com a ultima entrada do historico
+[RESEARCH] PASSOU: 9302 documentos, 9302 IDs, 1 aviso(s)
+```
+guardas-superficie.js:
+```
+exit 0
+[SUPERFICIES] PASSOU: bloco do dono conferido, 0 raiz(es) fontes-tNNN (excecao historica: fontes-t225), artigos/ 0 arquivo(s) texto varridos, 0 ignorado(s), 0 com nota datada
+```
+### caso C
+validar.js:
+```
+exit 1
+[AVISO] research/objetivos/OBJETIVOS.md: mudou fora do protocolo — digest nao bate com a ultima entrada do historico
+[RESEARCH] FALHOU (1 erro(s))
+- research/evidencias/brain/C-113/evidencia.md: sem historico companheiro 'evidencia.log.md'
+```
+guardas-superficie.js:
+```
+exit 0
+[SUPERFICIES] PASSOU: bloco do dono conferido, 0 raiz(es) fontes-tNNN (excecao historica: fontes-t225), artigos/ 0 arquivo(s) texto varridos, 0 ignorado(s), 0 com nota datada
+```
+### caso D
+validar.js:
+```
+exit 0
+[AVISO] research/migracao/propriedade.md: mudou fora do protocolo — digest nao bate com a ultima entrada do historico
+[AVISO] research/objetivos/OBJETIVOS.md: mudou fora do protocolo — digest nao bate com a ultima entrada do historico
+[RESEARCH] PASSOU: 9304 documentos, 9304 IDs, 2 aviso(s)
+```
+guardas-superficie.js:
+```
+exit 0
+[SUPERFICIES] PASSOU: bloco do dono conferido, 0 raiz(es) fontes-tNNN (excecao historica: fontes-t225), artigos/ 0 arquivo(s) texto varridos, 0 ignorado(s), 0 com nota datada
+```
+### caso F
+validar.js:
+```
+exit 0
+[AVISO] research/objetivos/OBJETIVOS.md: mudou fora do protocolo — digest nao bate com a ultima entrada do historico
+[RESEARCH] PASSOU: 9304 documentos, 9304 IDs, 1 aviso(s)
+```
+guardas-superficie.js:
+```
+exit 0
+[SUPERFICIES] PASSOU: bloco do dono conferido, 0 raiz(es) fontes-tNNN (excecao historica: fontes-t225), artigos/ 0 arquivo(s) texto varridos, 0 ignorado(s), 0 com nota datada
+```
+### caso G
+guardas-superficie.js:
+```
+exit 0
+[SUPERFICIES] PASSOU: bloco do dono conferido, 0 raiz(es) fontes-tNNN (excecao historica: fontes-t225), artigos/ 0 arquivo(s) texto varridos, 0 ignorado(s), 0 com nota datada, 1 claim(s) nativo(s) conferido(s)
+```
+### caso H
+guardas-superficie.js:
+```
+exit 1
+[SUPERFICIES] FALHOU (8 erro(s))
+- research/evidencias/brain/C-113/evidencia.md: claim nativo (sem legado_id) sem campo origem_claim
+- research/evidencias/brain/C-113/evidencia.md: claim nativo (sem legado_id) sem campo tarefa_origem
+- research/evidencias/brain/C-113/evidencia.md: claim nativo (sem legado_id) sem campo parecer_merito
+- research/evidencias/brain/C-113/evidencia.md: claim nativo (sem legado_id) sem campo conformidade_evento
+- research/evidencias/brain/C-113/evidencia.md: claim nativo (sem legado_id) sem campo ator_executor
+- research/evidencias/brain/C-113/evidencia.md: claim nativo (sem legado_id) sem campo ator_critico
+- research/evidencias/brain/C-113/evidencia.md: claim nativo (sem legado_id) sem campo ator_criacao
+- research/evidencias/brain/C-113/evidencia.md: claim nativo (sem legado_id) sem campo rascunho_sha256
+```
+### caso I
+guardas-superficie.js:
+```
+exit 0
+[SUPERFICIES] PASSOU: bloco do dono conferido, 0 raiz(es) fontes-tNNN (excecao historica: fontes-t225), artigos/ 0 arquivo(s) texto varridos, 0 ignorado(s), 0 com nota datada, 0 claim(s) nativo(s) conferido(s)
+```
+### caso J
+guardas-superficie.js:
+```
+exit 1
+[SUPERFICIES] FALHOU (1 erro(s))
+- research/evidencias/brain/C-113/evidencia.md: ator_executor, ator_critico e ator_criacao devem ser tres atores distintos
+```
+### caso R
+guardas-superficie.js:
+```
+exit 1
+[SUPERFICIES] FALHOU (1 erro(s))
+- research/evidencias/brain/C-113/evidencia.md: rigor R2 nao entra na superficie canonica; claim nativo exige R3 ou R4, em qualquer estado_documental (revisor-integrador secao 5)
+```
+### caso K1
+guardas-superficie.js:
+```
+exit 1
+[SUPERFICIES] FALHOU (1 erro(s))
+- research/evidencias/brain/C-113/evidencia.md: legado_id C-113 sem linha no REGISTRY legado nem em propriedade.md; dossie sem origem legada e nativo e paga o rito de claim-nativo.md
+```
+### caso K2
+guardas-superficie.js:
+```
+exit 1
+[SUPERFICIES] FALHOU (1 erro(s))
+- research/evidencias/brain/C-113/evidencia.md: conformidade_evento tem estado_destino 'undefined'; o evento de aceite exige 'concluida'
+```

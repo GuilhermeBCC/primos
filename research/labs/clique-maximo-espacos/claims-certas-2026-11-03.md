@@ -3091,6 +3091,18 @@ que derrubou o pior caso foi externa (structions de Krpan-Povh, §81); a descida
 em que os B&B estouram. Limites: reimplementação, não o código dos autores (X14); o limite de 1,3e11 esconde quanto os
 B&B passam; 70 grafos fixos, não um adversário; a escada que desce tem precedência em Krpan-Povh (§81).
 
+> **Nota (2026-11-26, revisor subagente Sonnet; nada bloqueante):**
+> - **Rótulo.** O 13,746 da M223 e o "mais de 13 vezes" da M225 comparam **S + literatura** com **S + descida**, e não a
+>   literatura sozinha. Sem struction, a literatura fica só em ≥ 1,018 do pior da descida sozinha (> 1,3e11 contra
+>   127719858276, M216).
+> - **Piso.** Esse 13,746 é **piso**, porque os três B&B batem no limite. SEL+X na junção de 6 G(40,0.7) parou no limite
+>   depois de 17185414 ms (`lit.txt`, coluna ms).
+> - **Viés a favor da descida.** A descida foi ajustada nesses mesmos grafos (§54, §76, §77); a literatura não foi.
+> - **"Nosso BBMC" não é da literatura:** ordem por grau decrescente, e não MDL. A literatura que conta é STD e SEL+X.
+> - **Conferido pelo revisor:** a junção refeita sem `t82.js` reproduz a M222–M224. São 169 comparações de ω com o lab, sem
+>   divergência. O vazamento de contagem do complemento na descida foi medido em `J:3:30:0.6`: +130 consultas sobre
+>   51689192, ou 0,0003%.
+
 ## Próximo passo
 
 - Nos sorteados densos, o custo está no descascar de nível 2 (milhares de escadas). Medir se um teto mais barato

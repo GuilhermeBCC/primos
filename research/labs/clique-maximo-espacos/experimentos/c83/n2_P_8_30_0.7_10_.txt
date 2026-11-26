@@ -1,0 +1,3 @@
+FINAL | LIMITE=10800000 ms por grafo
+FINAL | grafo | n | vencedor | ω provado | ms ate a prova | busca comum | escada+nucleo
+FINAL | juncao de 8 plantado(30,0.7,10) sem 20 arestas | 240 | escada | 79 | 28254 | interrompido | 79, 28195 ms, guloso 79, teto 80, 3941 ms ate o teto, consultas no teto 318628325, desce 1 passos, ordens decididas 3 [m80: descascar 24253 ms [trabalho 1904 degraus, 17663892 nos, 0 nos de busca limitada], 0 vivos], trabalho total 1945 degraus, 18861334 nos, 0 nos de busca limitada, consultas 798735046, na busca 0

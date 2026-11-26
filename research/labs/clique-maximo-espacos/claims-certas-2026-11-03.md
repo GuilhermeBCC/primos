@@ -4,7 +4,7 @@ tipo_documento: estudo.relatorio
 estado_documental: rascunho
 autoria: Guilherme Farias Lima
 criado_em: 2026-11-03
-atualizado_em: 2026-11-24
+atualizado_em: 2026-11-26
 tipo_enunciado: resultado_computacional
 estado_epistemico: em_teste
 rigor: R1
@@ -3033,6 +3033,63 @@ esse custo.
 6 plantado(40,0.7,11). São 0.0740 do pior caso congelado (M216), que é o máximo dos 69; o d de `Z:12:16:5` não é conhecido. É o máximo
 sobre 70 grafos fixos, não um pior caso adversarial. [juizo] A referência da §75 continua congelada pelo
 roteiro. Trocá-la por esse algoritmo é decisão de outra etapa, e pede citar o artigo.
+
+## 82. Só literatura contra struction + descida, nos 70 (acréscimo de 2026-11-26)
+
+Ordem do dono em chat ("Sim, comparar", 2026-11-24; "Sim, medir isso", 2026-11-26). Etapa 3 de
+[[research/labs/clique-maximo-espacos/roteiro-2026-11-23.md]].
+
+**Como.** `experimentos/literatura-consultas.js` (novo) roda, na régua da §74, três B&B das variantes de
+`literatura-bbmc-variantes.js`: o "nosso BBMC" do lab, STD (≈ BBMC) e SEL+X (≈ BBMCX_S), de San Segundo et al. 2016
+(cabeçalho daquele script). A reimplementação é do lab, não o código dos autores (X14 segue pendente). Cada "x & N[v]" ou
+"x & ~N[v]" conta |x| consultas, as que uma versão sem bits faria; a preparação conta cada leitura de adj. Limite
+`CAP=1.3e11` por grafo e método, acima do pior caso congelado (127719858276, M216). Os grafos são os 70 da §79, gravados por
+`DUMP=<pasta> node corrida-final.js <itens>` (modo novo em `corrida-final.js`). Conferência: `CONFERE=1` dá ω igual à
+força bruta nos 6 métodos em 117 de 117 grafos pequenos. A struction é a da §81 (`comparar-struction.saida.txt`).
+Junção por `c81/t82.js` no scratchpad da sessão. "S + X" = struction e, se ela não certificar, X no grafo original, como na M220.
+
+**M221.** ω igual ao do lab em todo grafo e método que terminou (`t82.js`: "ω diverge: nenhum").
+
+**M222.** Sozinhos, os três B&B passam do limite em parte dos 70: nosso BBMC em 29, STD em 7, SEL+X em 3 (junções de Grötzsch
+e de plantados). A struction tira as de Grötzsch. Mesmo com ela, S + SEL+X passa do limite em 1 grafo, a junção de
+6 G(40,0.7); S + STD em 3; S + nosso BBMC em 3.
+
+**M223.** Pior caso nos 70, de cada algoritmo com struction na frente:
+
+| algoritmo | pior caso | grafo |
+|---|---|---|
+| S + descida da §75 | 9457280031 | junção de 6 plantado(40,0.7,11) |
+| S + SEL+X | > 1,3e11 | junção de 6 G(40,0.7) |
+| S + STD | > 1,3e11 | junção de 4 G(60,0.6) |
+| S + nosso BBMC | > 1,3e11 | junção de 10 plantado(30,0.7,10) |
+
+Os 10 mais caros de S + SEL+X (struction certifica? / S + descida / S + nosso BBMC / S + STD / S + SEL+X):
+
+| grafo | cert. | S + desce | S + nosso BBMC | S + STD | S + SEL+X |
+|---|---|---|---|---|---|
+| juncao de 6 G(40,0.7) | não | 382368897 | > 1,3e11 | > 1,3e11 | > 1,3e11 |
+| juncao de 8 G(30,0.7) | não | 5843741172 | > 1,3e11 | > 1,3e11 | 127982053577 |
+| juncao de 4 G(60,0.6) | não | 411303174 | 98412667659 | > 1,3e11 | 95442674674 |
+| juncao de 4 G(50,0.7) | não | 292471519 | 10815726668 | 25533516877 | 17023258793 |
+| juncao de 7 G(30,0.7) | não | 4378394579 | 90317868199 | 41249967380 | 14442012309 |
+| juncao de 6 G(30,0.7) | não | 2719408600 | 7663873478 | 9256559475 | 4730713551 |
+| juncao de 6 G(40,0.5) | não | 261422611 | 45512782577 | 10907614201 | 3850187833 |
+| juncao de 4 plantado(60,0.6,11) | não | 1638051711 | 176684485 | 582853955 | 372280783 |
+| juncao de 4 G(40,0.7) | não | 114366748 | 590851906 | 450332149 | 326885595 |
+| juncao de 10 plantado(30,0.7,10) | não | 5405245824 | > 1,3e11 | 31743502 | 322251815 |
+
+Na junção de 6 G(40,0.7), S + descida gasta 382368897, que é 0,040 do seu próprio pior caso. Só literatura fica acima de
+13,746 vezes esse pior caso (> 1,3e11 ÷ 9457280031, por `node -e`).
+
+**M224.** Nos 27 que a struction não certifica, SEL+X gasta menos que a descida em 19, e STD também em 19. A literatura ganha
+na maioria dos grafos e perde no pior. Correr a descida e um B&B juntos (S + 2 · min, como na §80) dá pior caso
+11540734120 com STD ou SEL+X (junção de 8 G(30,0.7)), 1,2203 de S + descida: o dobro pesa mais que o ganho.
+
+**M225.** [juizo] Nesta régua e nestes 70 grafos, a descida da §75 não é superada pelos B&B da literatura reimplementados
+aqui: com a struction na frente, ela dá o menor pior caso medido, e o "só literatura" fica mais de 13 vezes acima. A peça
+que derrubou o pior caso foi externa (structions de Krpan-Povh, §81); a descida aguenta as junções de grafos sorteados,
+em que os B&B estouram. Limites: reimplementação, não o código dos autores (X14); o limite de 1,3e11 esconde quanto os
+B&B passam; 70 grafos fixos, não um adversário; a escada que desce tem precedência em Krpan-Povh (§81).
 
 ## Próximo passo
 

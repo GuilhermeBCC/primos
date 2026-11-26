@@ -4,14 +4,14 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-301
-estado_operacional: criada
+estado_operacional: executando
 papel: agente-cientifico
 lab: research/labs/p007-lei-parabolica-r3
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: Morre se errata ou citacao posterior invalidar ou restringir o Teorema 3 de Sander na faixa usada (J=1, P=sqrt(N), x>=theta0 N), ou se a reproducao numerica em 2 escalas e 3 configuracoes contradisser a forma fechada alem do termo de correcao N^(-1/6) explicito; vira rascunho R3 se os dois passarem e as correcoes entrarem.
 criado_em: 2026-11-26T23:39:12.015Z
-atualizado_em: 2026-11-26T23:39:12.015Z
+atualizado_em: 2026-11-26T23:42:56.921Z
 ---
 
 # T-301 — Levar a cadeia da forma fechada C_inf (T-299) de R2 a R3 para o rito de claim nativo (OP-981)

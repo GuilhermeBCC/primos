@@ -217,4 +217,5 @@ function main() {
   console.log(`estado_execucao: ${sucesso && !morteA && !derivaTodas ? 'passou' : 'falhou'}`);
   console.log(`tempo ${(Date.now() - t0) / 1000} s (nao e criterio)`);
 }
-main();
+module.exports = { vpKummer, vpLegendre, vpBig, zeta, lim, pred, ci, cauda, medir, groundTruth, main };
+if (require.main === module) main();

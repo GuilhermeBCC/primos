@@ -1,0 +1,3 @@
+FINAL | LIMITE=10800000 ms por grafo
+FINAL | grafo | n | vencedor | ω provado | ms ate a prova | busca comum | escada+nucleo
+FINAL | plantado n=120 p=0.8 s=26 | 120 | escada | 26 | 11701 | interrompido | 26, 11615 ms, guloso 26, teto 27, 9499 ms ate o teto, consultas no teto 205415175, desce 1 passos, ordens decididas 1 [m27: descascar 2116 ms [trabalho 334 degraus, 1142358 nos, 0 nos de busca limitada], 0 vivos], trabalho total 412 degraus, 3261317 nos, 0 nos de busca limitada, consultas 242860714, na busca 0

@@ -3103,6 +3103,55 @@ B&B passam; 70 grafos fixos, não um adversário; a escada que desce tem preced�
 >   divergência. O vazamento de contagem do complemento na descida foi medido em `J:3:30:0.6`: +130 consultas sobre
 >   51689192, ou 0,0003%.
 
+## 83. Etapa 4: o número da aresta vê a junção? (acréscimo de 2026-11-26)
+
+Ordem do dono em chat, 2026-11-26 ("Sim, etapa 4"). Etapa 4 de [[research/labs/clique-maximo-espacos/roteiro-2026-11-23.md]].
+
+**A pergunta, vinda da engenharia.** Nos 70 grafos, o pior caso da descida veio de junções de Grötzsch (§77–§80), e a
+struction de Krpan-Povh as resolve barato (§81). [hipotese de `literatura-krpan-povh-2026-11-24` §6, item 3] Ela ganha porque o complemento de uma
+junção é a união das peças. Na linha do lab, o número da aresta uv é x²·C(G[W]), com W = N(u) ∩ N(v) (identidade da
+aresta, `aresta-pascal-vizinhanca` §1). A pergunta é: **o número da aresta já carrega a estrutura de junção, localmente,
+nas arestas desses grafos?**
+
+**Lema (fatoração do número da aresta).** Se o complemento de G[W] tem componentes W1, …, Wr, então
+C(G[W]) = C(G[W1]) · … · C(G[Wr]), e ω(W) = ω(W1) + … + ω(Wr).
+*Prova.* Vértices de componentes diferentes do complemento não são ligados no complemento, então são vizinhos em G.
+Assim, um conjunto S ⊆ W é clique em G se e só se cada S ∩ Wi é clique em G[Wi]. Escolher um clique em cada Wi, de forma
+independente, dá todo clique de G[W] uma única vez. Isso é o produto dos polinômios. O grau de um produto é a soma dos
+graus. ∎ (É o P12 de `claims-certas`, aplicado dentro da vizinhança comum de uma aresta.)
+
+**Como se mediu.** `experimentos/aresta-fatora.js` (novo) lê os grafos gravados por `DUMP` (§82). Para cada aresta, ele
+acha W e as componentes do complemento de G[W], contando consultas como na §74. Conferência:
+`CONFERE=1 node aresta-fatora.js` dá "produto dos pedacos = polinomio do grafo em 400 de 400" (força bruta, n ≤ 12).
+Comando: `node aresta-fatora.js <7 arquivos de c81/g2>`.
+
+| grafo | arestas | fatoram | fração | r médio | r máx | maior pedaço ÷ |W| (média) |
+|---|---|---|---|---|---|---|
+| junção pura de 10 Grötzsch | 5645 | 5645 | 1.000 | 9.96 | 10 | 0.115 |
+| `Z:11:10:5` | 6855 | 5290 | 0.772 | 2.60 | 5 | 0.874 |
+| `Z:11:22:5` | 6855 | 3157 | 0.461 | 2.17 | 4 | 0.957 |
+| junção de 8 G(30,0.7) | 27668 | 5407 | 0.195 | 2.23 | 6 | 0.966 |
+| junção de 6 G(40,0.7) | 27280 | 2995 | 0.110 | 2.03 | 4 | 0.865 |
+| junção de 6 plantado(40,0.7,11) | 27196 | 2479 | 0.091 | 2.02 | 4 | 0.864 |
+| G(120,0.8) | 5723 | 0 | 0.000 | – | 0 | – |
+
+(r = número de componentes do complemento de G[W], nas arestas que fatoram. Medir custou de 3418560 a 342282544
+consultas por grafo, na mesma saída.)
+
+**M226.** Na junção **pura**, todo número de aresta fatora, em cerca de 10 pedaços de cerca de 0.115 de W cada: a junção
+inteira está visível em cada aresta.
+
+**M227.** Tirar 20 arestas entre as peças apaga quase tudo isso. Nas junções perturbadas, a fração que fatora cai para
+0.772 ou menos. Nas que fatoram, o maior pedaço fica com 0.864 a 0.966 de W, e os outros são pequenos. Então
+ω(W) = Σ ω(Wi) quase não encolhe o problema. O pior grafo de S + descida, a junção de 6 plantado(40,0.7,11) (M220), é
+o de menor fração: 0.091. No sorteado G(120,0.8), nenhuma aresta fatora.
+
+**M228.** [juizo] Resposta ao primeiro teste: **não**. A fatoração exata do número da aresta vê a junção só quando ela
+está intacta. As 20 arestas tiradas ligam as peças no complemento (M165), e a fatoração é exata, então ela quebra. A
+struction não precisa da junção intacta e é por isso que ganha. [hipotese] A pergunta que fica para a etapa 4 é uma
+fatoração **aproximada**: partir o complemento de G[W] tirando poucas arestas (um corte pequeno) e pagar pelo erro com
+um termo de correção da identidade da aresta. Não testado.
+
 ## Próximo passo
 
 - Nos sorteados densos, o custo está no descascar de nível 2 (milhares de escadas). Medir se um teto mais barato

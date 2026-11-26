@@ -1,0 +1,3 @@
+FINAL | LIMITE=10800000 ms por grafo
+FINAL | grafo | n | vencedor | ω provado | ms ate a prova | busca comum | escada+nucleo
+FINAL | juncao de 6 G(40,0.5) sem 20 arestas | 240 | escada | 41 | 5262 | interrompido | 41, 5177 ms, guloso 41, teto 41, 5177 ms ate o teto, consultas no teto 253328745, nivel 0, trabalho total 42 degraus, 1869475 nos, 0 nos de busca limitada, consultas 253328745, na busca 0

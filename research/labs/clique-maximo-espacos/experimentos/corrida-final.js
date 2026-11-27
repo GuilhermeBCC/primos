@@ -4,7 +4,7 @@
 // estado_documental: rascunho
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-11-09
-// atualizado_em: 2026-11-24
+// atualizado_em: 2026-11-27
 // Pedido do Guilherme (2026-11-09, claims-certas §37): corrida final. Dois worker_threads na mesma matriz: a busca
 // comum (omegaContado, ordem dos rótulos) e a escada com alvo (§33) + núcleo (§36, NUCLEO=1: depois do nível 1,
 // k+1 vivos que formam clique dão ω = k+1 (§35); senão a busca comum roda só nos vivos). Sem CEDO. O primeiro que
@@ -353,7 +353,20 @@ function temClique(A, V0, m) { let achou = false; function cores(P) { const cl =
 const { Worker, isMainThread, parentPort, workerData } = require("worker_threads");
 const LIMITE = +(process.env.LIMITE || 3600000);
 const H3 = mycielski(mycielski(comp(ciclo(7)))), H4 = mycielski(mycielski(comp(ciclo(9))));
-const pj = (H, t) => embaralha(perturba(juncao(H, t), 20, H.length, rng(11)), rng(5));
+// §87: ADVERSARIO=cereja|triangulo tira as 20 arestas entre peças COM vizinho comum no complemento, para enganar o corte
+// da §84 ("ausência sem vizinho comum"). cereja: y numa peça, x e z não vizinhos noutra; tira xy e zy (10 vezes).
+// triangulo: x, y, z em três peças; tira xy, xz e yz (6 vezes, mais 1 cereja). Desligado, nada muda.
+function perturbaAdv(A, base, r, modo) { const B = A.map(l => [...l]), n = B.length, t = n / base, pe = i => Math.floor(i / base), sorte = k => Math.floor(r() * k);
+  const tira = (i, j) => { B[i][j] = B[j][i] = 0; }; let tirou = 0;
+  const cereja = () => { for (let tent = 0; tent < 100000; tent++) { const y = sorte(n); let a = sorte(t); if (a === pe(y)) continue;
+      const x = a * base + sorte(base), z = a * base + sorte(base); if (x === z || B[x][z] || !B[x][y] || !B[z][y]) continue;
+      tira(x, y); tira(z, y); tirou += 2; return; } throw new Error("ADVERSARIO cereja: sem par não vizinho"); };
+  if (modo === "triangulo") { if (t < 3) throw new Error("ADVERSARIO triangulo pede 3 peças");
+    for (let k = 0; k < 6; k++) for (let tent = 0; tent < 100000; tent++) { const ps = [sorte(t), sorte(t), sorte(t)]; if (new Set(ps).size < 3) continue;
+      const [x, y, z] = ps.map(p => p * base + sorte(base)); if (!B[x][y] || !B[x][z] || !B[y][z]) continue; tira(x, y); tira(x, z); tira(y, z); tirou += 3; break; } }
+  while (tirou < 20) cereja(); return B; }
+const ADV = process.env.ADVERSARIO;
+const pj = (H, t) => embaralha(ADV ? perturbaAdv(juncao(H, t), H.length, rng(11), ADV) : perturba(juncao(H, t), 20, H.length, rng(11)), rng(5));
 const graf = [
   ...[8, 10, 12, 13, 14, 15, 16].map(t => [`juncao de ${t} Grotzsch sem 20 arestas`, () => pj(grotzsch(), t)]),
   ["juncao pura de 10 Grotzsch", () => embaralha(juncao(grotzsch(), 10), rng(5))],
@@ -392,6 +405,7 @@ else {
   // §76: "Z:t:sp:se" = junção de t Grötzsch sem 20 arestas, perturbação rng(sp), rótulos rng(se); Z:10:11:5 é a junção 10 de `graf`
   const lista = sel[0].startsWith("J:") || sel[0].startsWith("P:") || sel[0].startsWith("Z:") ? sel.map(x => { const [q, t, m, p, c] = x.split(":"); if (q === "Z") return [`juncao de ${t} Grotzsch sem 20 arestas, sementes ${m} e ${p}`, () => embaralha(perturba(juncao(grotzsch(), +t), 20, 11, rng(+m)), rng(+p))]; return q === "P" ? [`juncao de ${t} plantado(${m},${p},${c}) sem 20 arestas`, () => pj(plantado(+m, +p, +c, rng(31)), +t)] : [`juncao de ${t} G(${m},${p}) sem 20 arestas`, () => pj(sorteado(+m, +p, rng(31)), +t)]; })
     : graf.filter(([x]) => sel[0] === "todos" || sel.some(s => x.includes(s)));
+  if (ADV) for (const x of lista) x[0] += ` (adversario ${ADV})`; // §87
   // §50: REORDENA=g renomeia os vértices para que os de folga teto(N(v)) − k ≥ g (medida no grafo inteiro) venham
   // primeiro, em folga decrescente; é o mesmo grafo com outros rótulos, e o descascar testa na ordem dos rótulos.
   // Depois corrige: os 20 primeiros com folga < g nos rótulos novos vão para o fim (até 8 voltas).

@@ -15,7 +15,7 @@
       "claims_with_external_neighbours": 3,
       "retractions_total": 13,
       "claims_so_legado": 4,
-      "claims_so_research": 0,
+      "claims_so_research": 1,
       "claims_em_ambos": 76,
       "entidades_total": 635,
       "entidades_migradas": 0
@@ -29,9 +29,9 @@
     ]
   },
   "reconciliacao": {
-    "total": 80,
+    "total": 81,
     "no_registry": 80,
-    "com_dossie": 76,
+    "com_dossie": 77,
     "ambos": 76,
     "so_legado": [
       "C-012",
@@ -39,7 +39,9 @@
       "C-083",
       "C-044"
     ],
-    "so_research": [],
+    "so_research": [
+      "C-113"
+    ],
     "divergencias_de_id": []
   },
   "objectives": [
@@ -1252,6 +1254,20 @@
       "retraction": null,
       "source": "obsidian",
       "presente_em": "ambos"
+    },
+    {
+      "id": "C-113",
+      "text": null,
+      "status": null,
+      "frontier": null,
+      "date": null,
+      "detail": null,
+      "evidence": null,
+      "retraction": null,
+      "source": "research",
+      "presente_em": "so_research",
+      "rigor": "R3",
+      "statement_type": "afirmacao_condicional"
     }
   ],
   "retractions": [

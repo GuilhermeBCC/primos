@@ -3238,6 +3238,26 @@ destes 70, inclusive nos que a struction não certifica. Os limites são fortes:
 
 Próximo teste: um ω(W) exato por ramos e pedaços, contado em consultas, contra o B&B em W, em arestas do pior grafo de S + descida.
 
+> **Nota (2026-11-26, revisor subagente Sonnet; nada bloqueante, a matemática se sustenta):**
+> - **Conferido pelo revisor.** O teto, a cota do erro e a exatidão por ramos se sustentam. Toda ausência entre pedaços
+>   está em F. A exatidão foi testada em 1500 de 1500 grafos pequenos [relato: revisor, `scratchpad/rev/t1.js`]. A
+>   CONFERE não é vazia: o erro é positivo em 438 dos 600 [relato: revisor, `t3.js`]. A tabela se reproduz em três linhas.
+> - **Redação.** "corte |F|" na tabela é |Fx|, as cortadas que ficaram **entre** pedaços. É só sobre elas que o script mede
+>   e ramifica.
+> - **Os ramos estão contados a mais.** Basta ramificar sobre os conjuntos independentes **maximais** do grafo de F, e isso
+>   continua exato. Em amostras do revisor, log2 dos ramos cai de 32.15 para 13.79 (junção de 4 G(30,0.7)) e de 38.13 para
+>   12.76 (junção de 6 G(30,0.7)) [relato: revisor, `t4.js`, 30 arestas por grafo]. Então os "2^20 a 2^59" superestimam, e
+>   os bits líquidos estão subestimados. Componentes do grafo de F com mais de 22 vértices entram como 2^tamanho, que é
+>   cota superior: 9 componentes em 1050 arestas [relato: revisor, `t2.js`].
+> - **O erro real é bem menor que a cota.** Na junção de 4 G(20,0.7), 25 arestas deram média 4.16 e máximo 7, contra cota
+>   média 25.44 [relato: revisor, `t5.js`]. O "até 46" da M235 é cota, e não erro medido.
+> - **"Vê" é forte demais.** M233 e M235 devem ser lidas como "o modelo de custo 2^tamanho indica". O modelo ignora que o
+>   custo é a soma dos pedaços, e não só o maior, e usa a partição inicial em todo ramo. A mediana dos 70 é 75.095 (média
+>   dos dois centrais, `awk` sobre `aprox70.resumo.txt`), e não 75.3. As 64 junções incluem as `Z:`.
+> - **Precedência provável** [de memória, não verificada]: edição para cografo ou co-cluster editing, decomposição modular
+>   aproximada, poda de arestas sem triângulo no complemento (tipo k-truss) e ramificação FPT por cobertura do grafo de
+>   cortes. Buscar antes de reivindicar qualquer parte.
+
 ## Próximo passo
 
 - Nos sorteados densos, o custo está no descascar de nível 2 (milhares de escadas). Medir se um teto mais barato

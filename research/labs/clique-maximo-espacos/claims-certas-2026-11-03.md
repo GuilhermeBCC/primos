@@ -3179,6 +3179,65 @@ falha. Então, nestes 70, a fatoração exata do número da aresta não alcança
 pergunta da fatoração aproximada (M228, último período) continua a próxima, agora com um alvo: as junções de peças
 sorteadas grandes.
 
+## 84. Fatoração aproximada do número da aresta (acréscimo de 2026-11-26)
+
+Ordem do dono em chat, 2026-11-26 ("Sim, testar"). Continua a M231.
+
+**A ideia.** Na aresta uv, W = N(u) ∩ N(v) e H = complemento de G[W]. Corta-se em H o conjunto F das arestas xy **sem
+vizinho comum em H**. O palpite é que as arestas tiradas entre as peças são assim, e as de dentro de uma peça sorteada
+não. Os pedaços W1..Wr são as componentes de H − F.
+- **Teto:** ω(W) ≤ Σ ω(Wi) vale para qualquer partição (regra das peças, §8).
+- **Erro:** juntar um clique de cada Wi dá um clique de G[W] se ele não tiver par de F. Então Σ ω(Wi) − ω(W) ≤ τ(F) ≤ |F|.
+- **Exato:** o clique ótimo de G[W] escolhe um conjunto independente do grafo de F. Ramificar sobre esses conjuntos dá,
+  em cada ramo, uma junção exata, que fatora pelo lema da §83.
+
+**Como se mediu.** `experimentos/aresta-fatora-aprox.js` (novo). Ele usa 100 arestas sorteadas por grafo (`rng(17)`) e
+roda `AMOSTRA=100` nos 70 de `c81/g2`, 10 por vez. Para cada aresta mede:
+- o corte |F|;
+- a cota do erro, min(|F|, 2·emparelhamento guloso);
+- os vértices fora do maior pedaço;
+- log2 do número de ramos (conjuntos independentes do grafo de F, contados por componente);
+- os **bits líquidos** = fora − log2(ramos), o que se pouparia se o custo fosse 2^tamanho, já pagando os ramos.
+
+Conferência: `CONFERE=1` dá "omega <= soma dos pedacos <= omega + cobertura em 600 de 600 (com corte em 543)", por força
+bruta com n ≤ 12. Resumo junto da coluna exata da M229 em `c81/aprox70.resumo.txt` (scratchpad da sessão).
+
+| grafo | parte | corte |F| | erro ≤ | fora | log2 ramos | bits líquidos | exata (M229) |
+|---|---|---|---|---|---|---|---|
+| junção de 6 plantado(40,0.7,11) | 1 | 19.6 | 19.6 | 174.24 | 25.57 | 148.67 | 2.63 |
+| junção de 6 G(40,0.7) | 1 | 21.47 | 21.47 | 175.02 | 27.29 | 147.73 | 3.15 |
+| junção de 8 plantado(40,0.7,12) | 1 | 20.89 | 20.89 | 253.15 | 29.22 | 223.93 | 1.54 |
+| junção de 8 G(30,0.7) | 1 | 59.49 | 46.22 | 171.19 | 59.21 | 111.98 | 1.45 |
+| `Z:11:10:5` | 1 | 15.36 | 15.36 | 94.99 | 20.3 | 74.69 | 10.27 |
+| junção pura de 10 Grötzsch | 1 | 0 | 0 | 84.35 | 0 | 84.35 | 81.4 |
+| G(120,0.8) | 0.01 | 0.06 | 0.02 | 0.01 | 0.06 | −0.05 | 0 |
+| G(100,0.85) | 0.77 | 8.59 | 3.32 | 1.66 | 8.15 | −6.49 | 0 |
+
+(médias por aresta da amostra; "parte" = fração das arestas em que W se partiu)
+
+**M232.** Nas 64 junções (todas menos os 6 sorteados soltos), W se parte em toda aresta da amostra em 63; na junção de 3 H_4, em 0.87, e os bits líquidos vão de
+14.46 (junção de 3 H_4) a 223.93. A mediana dos 70 é 75.3. Em 64 grafos são ≥ 10 bits, e em 63 passam a fatoração exata
+por mais de 5 bits.
+
+**M233.** Nas junções de peças sorteadas grandes, que a fatoração exata não via (M230), a aproximada vê: o pior grafo de
+S + descida passa de 2.63 para 148.67 bits. Ali o corte médio (19.6) fica perto das 20 arestas tiradas na montagem. Na
+junção de 8 G(30,0.7) o corte é 59.49, maior que 20: o critério também corta arestas de dentro das peças. Isso custa ramos,
+mas não quebra a exatidão.
+
+**M234.** Nos sorteados soltos não há o que achar. W quase não se parte, e quando se parte (G(100,0.85)) os ramos custam
+mais que o ganho: −6.49 bits.
+
+**M235.** [juizo] O número da aresta, com a fatoração aproximada, vê a estrutura de junção em 63 dos 64 grafos-junção (e em 0.87 das arestas do outro)
+destes 70, inclusive nos que a struction não certifica. Os limites são fortes:
+- "bits líquidos" é um **modelo** de custo 2^tamanho, e não consultas medidas. A descida e os B&B não custam 2^tamanho
+  nas peças.
+- Os ramos ainda são 2^20 a 2^59 por aresta. Isso é exato, mas caro, e não foi medido contra a descida.
+- O erro do teto sem ramificar (até 46 vértices de clique) torna o teto inútil para o descascar sem os ramos.
+- O critério de corte é um palpite que acerta nessas montagens. Um adversário pode tirar arestas com vizinho comum.
+- [hipotese] A mesma fatoração aproximada no grafo inteiro (W = V) talvez já baste, sem passar por cada aresta. Não testado.
+
+Próximo teste: um ω(W) exato por ramos e pedaços, contado em consultas, contra o B&B em W, em arestas do pior grafo de S + descida.
+
 ## Próximo passo
 
 - Nos sorteados densos, o custo está no descascar de nível 2 (milhares de escadas). Medir se um teto mais barato

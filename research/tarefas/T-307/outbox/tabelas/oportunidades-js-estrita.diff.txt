@@ -1,0 +1,32 @@
+diff --git a/research/ferramentas/oportunidades.js b/research/ferramentas/oportunidades.js
+index ddd2b365..4629ac0a 100644
+--- a/research/ferramentas/oportunidades.js
++++ b/research/ferramentas/oportunidades.js
+@@ -361,6 +361,15 @@ function pareceresBloqueantesDaOrigem(record, raiz = projectRoot()) {
+   return { alvo, pareceres };
+ }
+ 
++// T-307 (OP-1018). `encerrarOportunidade` so recusava `encerrada` e parecer bloqueante: aceitava
++// encerrar de QUALQUER estado. `oportunidades.md` §5 (linhas 95 e 104-111) so escreve duas arestas
++// para `encerrada`: `aceita -> encerrada` (ato do `revisor-integrador`, tres provas) e
++// `em_tarefa -> encerrada`. Medido por `outbox/codigo/medir-origem-encerrar.js`: antes, 5 de 5
++// estados de origem aceitos. `aberta -> encerrada`, `sem_desfecho -> encerrada` e
++// `recusada -> encerrada` NAO estao escritas na §5. Leitura estrita: recusa as tres.
++// Leitura B (DEC-007:86, `DEC-003` §4.1) admitiria `aberta`; e decisao do planejador ou do dono
++// e, se vier, e acrescentar "aberta" neste conjunto — nada mais muda.
++const ORIGENS_QUE_ENCERRAM = new Set(["aceita", "em_tarefa"]);
+ // Z-065. `--artefato` e obrigatorio, e nao e adorno: `oportunidade.schema.md:47` diz que
+ // `estado: encerrada` EXIGE apontar o artefato que a resolveu, e ate aqui nada no caminho de
+ // `encerrar` cobrava isso. O unico portao era `pareceresBloqueantesDaOrigem` (acima), e ele so
+@@ -388,6 +397,11 @@ function encerrarOportunidade(id, { motivo, artefato, papel, mesmoComParecer, ra
+   const arquivo = path.join(dir, nome);
+   const record = parseMarkdownFile(arquivo).metadata || {};
+   if (record.estado === "encerrada") throw new Error(id + " ja esta encerrada");
++  if (!ORIGENS_QUE_ENCERRAM.has(record.estado)) {
++    throw new Error(id + ": aresta " + (record.estado || "(sem estado)") + " -> encerrada nao existe em research/governanca/protocolos/oportunidades.md secao 5; " +
++      "encerrar so sai de " + [...ORIGENS_QUE_ENCERRAM].join(" ou ") + " (aceita -> encerrada e ato do revisor-integrador com tres provas; em_tarefa -> encerrada). " +
++      "Para uma OP aberta, o planejador decide aceita ou recusada antes (DEC-004).");
++  }
+   const { alvo, pareceres } = pareceresBloqueantesDaOrigem(record, raiz);
+   if (pareceres.length && mesmoComParecer !== true) {
+     const lista = pareceres.map((p) => p.id).join(", ");

@@ -1,0 +1,11 @@
+--- a/research/ferramentas/oportunidades.js
++++ b/research/ferramentas/oportunidades.js
+@@ -369,7 +369,7 @@
+ // `recusada -> encerrada` NAO estao escritas na §5. Leitura estrita: recusa as tres.
+ // Leitura B (DEC-007:86, `DEC-003` §4.1) admitiria `aberta`; e decisao do planejador ou do dono
+ // e, se vier, e acrescentar "aberta" neste conjunto — nada mais muda.
+-const ORIGENS_QUE_ENCERRAM = new Set(["aceita", "em_tarefa"]);
++const ORIGENS_QUE_ENCERRAM = new Set(["aberta", "aceita", "em_tarefa"]);
+ // Z-065. `--artefato` e obrigatorio, e nao e adorno: `oportunidade.schema.md:47` diz que
+ // `estado: encerrada` EXIGE apontar o artefato que a resolveu, e ate aqui nada no caminho de
+ // `encerrar` cobrava isso. O unico portao era `pareceresBloqueantesDaOrigem` (acima), e ele so

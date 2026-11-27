@@ -1,0 +1,4 @@
+18239d2d224f6387c571c14829bcc23950e9880f177460864c62e9528ba8d9f6  operacao-test-t307.diff.txt
+f9791f200d004a3a68e8d6414f9a95c6f89eeb8271d2b47be7d9e44fbe3b24be  oportunidades-js-estrita.diff.txt
+52a54a33a33a6b38afdf21283af9939916aec37c0e5ad54fe986ab31d3e043b7  oportunidades-js-leitura-B-sobre-estrita.diff.txt
+(sha256 sobre bytes em LF)

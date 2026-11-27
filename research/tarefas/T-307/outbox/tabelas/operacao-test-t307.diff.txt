@@ -1,0 +1,67 @@
+diff --git a/research/testes/operacao.test.js b/research/testes/operacao.test.js
+index f587d6e8..939ed1b2 100644
+--- a/research/testes/operacao.test.js
++++ b/research/testes/operacao.test.js
+@@ -5642,7 +5642,7 @@ test("Z-003: encerrar oportunidade nomeia os pareceres bloqueantes abertos da or
+ 
+   const escreverOp = (id, origem) => {
+     const arquivo = path.join(ops, `${id}-causa.md`);
+-    fs.writeFileSync(arquivo, `---\nid: ${id}\ntipo_documento: investigacao.oportunidade\nestado_documental: ativo\nestado: aberta\norigem: ${origem}\ncriado_em: 2026-08-26\natualizado_em: 2026-08-26\n---\n\n# ${id} — causa\n`);
++    fs.writeFileSync(arquivo, `---\nid: ${id}\ntipo_documento: investigacao.oportunidade\nestado_documental: ativo\nestado: aceita\norigem: ${origem}\ncriado_em: 2026-08-26\natualizado_em: 2026-08-26\n---\n\n# ${id} — causa\n`);
+     fs.writeFileSync(arquivo.replace(/\.md$/, ".log.md"), "# Histórico\n\n## Entradas\n\n| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |\n|--:|------|-------|--------|--------------|--------|---------------|\n");
+     return arquivo;
+   };
+@@ -5690,7 +5690,7 @@ test("Z-065: encerrar exige o artefato que resolveu, e o grava na linha do ato",
+   // `origem` SEM `T-NNN`, que e a instancia medida (`OP-018`): ali o portao de parecer nao
+   // dispara, e ate Z-065 nao restava nenhuma exigencia no caminho de `encerrar`.
+   const arquivo = path.join(ops, "OP-920-causa.md");
+-  fs.writeFileSync(arquivo, "---\nid: OP-920\ntipo_documento: investigacao.oportunidade\nestado_documental: ativo\nestado: aberta\norigem: retrospectiva:bloqueios-abertos (2026-08-12)\ncriado_em: 2026-09-07\natualizado_em: 2026-09-07\n---\n\n# OP-920 causa\n");
++  fs.writeFileSync(arquivo, "---\nid: OP-920\ntipo_documento: investigacao.oportunidade\nestado_documental: ativo\nestado: aceita\norigem: retrospectiva:bloqueios-abertos (2026-08-12)\ncriado_em: 2026-09-07\natualizado_em: 2026-09-07\n---\n\n# OP-920 causa\n");
+   fs.writeFileSync(arquivo.replace(/\.md$/, ".log.md"), "# Historico\n\n## Entradas\n\n| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |\n|--:|------|-------|--------|--------------|--------|---------------|\n");
+ 
+   const motivo = "a causa medida foi consertada fora da tarefa de origem";
+@@ -6462,3 +6462,44 @@ test("T-177: entrega que toca arquivo ancorado so fecha com 3 linhagens com pape
+   await transitionTask(root, "T-952", "concluida", { reason: "conformidade atestada", ator: "diretor" });
+   assert.equal(readTask(root, "T-952").state.status, "concluida");
+ });
++
++// T-307 (OP-1018). `encerrarOportunidade` aceitava encerrar de qualquer estado de origem
++// (medido antes do conserto por `T-307/outbox/codigo/medir-origem-encerrar.js`: 5 de 5).
++// `oportunidades.md` §5 so escreve `aceita -> encerrada` e `em_tarefa -> encerrada`. O teste
++// trava os CINCO estados e a mensagem: a recusa nomeia a aresta e a secao da norma, e a OP
++// recusada continua no estado de origem, sem entrada de historico do ato.
++test("T-307: encerrar so aceita as arestas aceita e em_tarefa -> encerrada (oportunidades.md §5)", (t) => {
++  const { encerrarOportunidade } = require("../ferramentas/oportunidades.js");
++  const motivo = "T-307: o artefato resolveu a oportunidade e o criterio foi reconferido";
++  const artefato = "research/ferramentas/oportunidades.js";
++  const esperado = { aberta: false, aceita: true, em_tarefa: true, sem_desfecho: false, recusada: false };
++  for (const [estado, deveEncerrar] of Object.entries(esperado)) {
++    const raiz = temporaryRoot(t);
++    const ops = path.join(raiz, "research", "oportunidades");
++    fs.mkdirSync(ops, { recursive: true });
++    const arquivo = path.join(ops, "OP-950-causa.md");
++    fs.writeFileSync(arquivo, `---\nid: OP-950\ntipo_documento: investigacao.oportunidade\nestado_documental: ativo\nestado: ${estado}\norigem: fixture sem tarefa\ncriado_em: 2026-11-27\natualizado_em: 2026-11-27\n---\n\n# OP-950 causa\n`);
++    const log = arquivo.replace(/\.md$/, ".log.md");
++    fs.writeFileSync(log, "# Historico\n\n## Entradas\n\n| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |\n|--:|------|-------|--------|--------------|--------|---------------|\n");
++    if (deveEncerrar) {
++      const feito = encerrarOportunidade("OP-950", { motivo, artefato, papel: "revisor-integrador", raiz });
++      assert.equal(feito.id, "OP-950", estado);
++      assert.match(fs.readFileSync(arquivo, "utf8"), /^estado: encerrada$/m, `${estado} -> encerrada tem de passar`);
++      assert.match(fs.readFileSync(log, "utf8"), /oportunidades\.js encerrar/, `${estado}: o ato grava historico`);
++    } else {
++      assert.throws(
++        () => encerrarOportunidade("OP-950", { motivo, artefato, papel: "revisor-integrador", raiz }),
++        (e) => e.message.includes(`aresta ${estado} -> encerrada`) && /oportunidades\.md secao 5/.test(e.message),
++        `${estado} -> encerrada tem de ser recusada nomeando aresta e secao`,
++      );
++      assert.match(fs.readFileSync(arquivo, "utf8"), new RegExp(`^estado: ${estado}$`, "m"), `${estado}: o estado nao pode mudar`);
++      assert.doesNotMatch(fs.readFileSync(log, "utf8"), /oportunidades\.js encerrar/, `${estado}: recusa nao grava historico`);
++    }
++  }
++  // a guarda de duplicata continua primeiro: encerrada nao vira "aresta inexistente"
++  const raiz = temporaryRoot(t);
++  const ops = path.join(raiz, "research", "oportunidades");
++  fs.mkdirSync(ops, { recursive: true });
++  fs.writeFileSync(path.join(ops, "OP-951-causa.md"), "---\nid: OP-951\ntipo_documento: investigacao.oportunidade\nestado_documental: ativo\nestado: encerrada\norigem: fixture sem tarefa\ncriado_em: 2026-11-27\natualizado_em: 2026-11-27\n---\n\n# OP-951\n");
++  assert.throws(() => encerrarOportunidade("OP-951", { motivo, artefato, raiz }), /ja esta encerrada/);
++});

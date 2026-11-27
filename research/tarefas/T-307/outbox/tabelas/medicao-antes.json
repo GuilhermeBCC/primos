@@ -1,0 +1,42 @@
+{
+ "repo": "C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\872ed86d-6b7d-4e5c-88e1-210d20e5c593\\scratchpad\\t307\\repo",
+ "aceitas": [
+  "aberta",
+  "aceita",
+  "em_tarefa",
+  "sem_desfecho",
+  "recusada"
+ ],
+ "linhas": [
+  {
+   "origem": "aberta",
+   "veredito": "ACEITA",
+   "estado_depois": "encerrada",
+   "detalhe": ""
+  },
+  {
+   "origem": "aceita",
+   "veredito": "ACEITA",
+   "estado_depois": "encerrada",
+   "detalhe": ""
+  },
+  {
+   "origem": "em_tarefa",
+   "veredito": "ACEITA",
+   "estado_depois": "encerrada",
+   "detalhe": ""
+  },
+  {
+   "origem": "sem_desfecho",
+   "veredito": "ACEITA",
+   "estado_depois": "encerrada",
+   "detalhe": ""
+  },
+  {
+   "origem": "recusada",
+   "veredito": "ACEITA",
+   "estado_depois": "encerrada",
+   "detalhe": ""
+  }
+ ]
+}

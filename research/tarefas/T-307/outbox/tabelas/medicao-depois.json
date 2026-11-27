@@ -1,0 +1,39 @@
+{
+ "repo": "C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\872ed86d-6b7d-4e5c-88e1-210d20e5c593\\scratchpad\\t307\\repo",
+ "aceitas": [
+  "aceita",
+  "em_tarefa"
+ ],
+ "linhas": [
+  {
+   "origem": "aberta",
+   "veredito": "RECUSA",
+   "estado_depois": "aberta",
+   "detalhe": "OP-950: aresta aberta -> encerrada nao existe em research/governanca/protocolos/oportunida"
+  },
+  {
+   "origem": "aceita",
+   "veredito": "ACEITA",
+   "estado_depois": "encerrada",
+   "detalhe": ""
+  },
+  {
+   "origem": "em_tarefa",
+   "veredito": "ACEITA",
+   "estado_depois": "encerrada",
+   "detalhe": ""
+  },
+  {
+   "origem": "sem_desfecho",
+   "veredito": "RECUSA",
+   "estado_depois": "sem_desfecho",
+   "detalhe": "OP-950: aresta sem_desfecho -> encerrada nao existe em research/governanca/protocolos/opor"
+  },
+  {
+   "origem": "recusada",
+   "veredito": "RECUSA",
+   "estado_depois": "recusada",
+   "detalhe": "OP-950: aresta recusada -> encerrada nao existe em research/governanca/protocolos/oportuni"
+  }
+ ]
+}

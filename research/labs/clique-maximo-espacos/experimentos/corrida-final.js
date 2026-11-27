@@ -284,14 +284,14 @@ function descascar(A, m, nivel) { const n = A.length, vivo = new Set([...Array(n
     if (nivel >= 2 && !mudou) for (const e of [...E]) { const a = Math.floor(e / n), b = e % n; if (!vivo.has(a) || !vivo.has(b)) { E.delete(e); continue; }
       const W = [...vivo].filter(u => u !== a && u !== b && E.has(k(u, a)) && E.has(k(u, b)));
       if (W.length < m - 2 || tPartido3(A, W, m - 3) < m - 2) { E.delete(e); mudou = true; } }
-    // §83 (OP-996 parte a; truss de Krpan-Povh com d = 1): nivel >= 3 e nada mudou. A aresta ab morre se nenhum
+    // §85 (OP-996 parte a; truss de Krpan-Povh com d = 1): nivel >= 3 e nada mudou. A aresta ab morre se nenhum
     // triângulo abw tem vizinhança comum W2 com teto >= m - 3 (todo K_m com a, b passa por algum w de W).
     if (nivel >= 3 && !mudou) for (const e of [...E]) { const a = Math.floor(e / n), b = e % n; if (!vivo.has(a) || !vivo.has(b)) { E.delete(e); continue; }
       TRI.a++; const W = [...vivo].filter(u => u !== a && u !== b && E.has(k(u, a)) && E.has(k(u, b))); let vive = false;
       if (W.length >= m - 2) for (const w of W) { const W2 = W.filter(u => u !== w && E.has(k(u, w))); if (W2.length >= m - 3 && tPartido3(A, W2, m - 4) >= m - 3) { vive = true; break; } }
       if (!vive) { E.delete(e); mudou = true; TRI.m++; } } }
   ordensAgora = ord0; return { vivos: vivo.size, vivo: [...vivo] }; }
-// §83: nível do descascar dentro da descida (ESCADA=desce). 1 = só vértices, a referência congelada da §75 e da §80;
+// §85: nível do descascar dentro da descida (ESCADA=desce). 1 = só vértices, a referência congelada da §75 e da §80;
 // 2 = mais a regra de aresta (d = 0); 3 = mais a de triângulo (d = 1). Sem a variável, 1.
 const NIVEL_DESCE = +(process.env.NIVEL_DESCE || 1), TRI = { a: 0, m: 0 }; // TRI: arestas testadas e mortas pela regra de triângulo
 const BB = process.env.BB === "1", NUCLEO = +(process.env.NUCLEO || 0); let CEDO = +(process.env.CEDO || 0); const FOLGA = +(process.env.FOLGA_H || 0), ORDENS = +(process.env.ORDENS || 1), ORDENS_DESCE = +(process.env.ORDENS_DESCE || ORDENS); let ordensAgora = ORDENS; const ADAPTA = +(process.env.ADAPTA || 0);

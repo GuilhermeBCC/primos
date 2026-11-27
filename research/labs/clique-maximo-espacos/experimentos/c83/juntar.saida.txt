@@ -1,6 +1,0 @@
-C83 | nível 1 | grafos 4 | sem struction: nenhum | pior de struction + descida nos não certificados: 8899047387 (G(120,0.8)) | máximo dos certificados pela struction: 24621840
-C83 | nível 2 | grafos 27 | sem struction: nenhum | pior de struction + descida nos não certificados: 42718923496 (G(120,0.8)) | máximo dos certificados pela struction: 24621840
-C83 | nível 2 | diferente do nível 1 (onde o nível 1 foi rodado): G(100,0.75): 373457192 -> 625434476 (1.675) ; G(100,0.85): 1331707693 -> 9965885087 (7.484) ; G(120,0.8): 8897938683 -> 42717814792 (4.801) ; juncao de 4 plantado(40,0.7,11) sem 20 arestas: 1898848003 -> 2183675976 (1.150)
-C83 | nível 3 | grafos 27 | sem struction: nenhum | pior de struction + descida nos não certificados: 42718923496 (G(120,0.8)) | máximo dos certificados pela struction: 24621840
-C83 | nível 3 | diferente do nível 1 (onde o nível 1 foi rodado): G(100,0.75): 373457192 -> 625434476 (1.675) ; G(100,0.85): 1331707693 -> 9965885087 (7.484) ; G(120,0.8): 8897938683 -> 42717814792 (4.801) ; juncao de 4 plantado(40,0.7,11) sem 20 arestas: 1898848003 -> 2183675976 (1.150)
-C83 | nível 3 contra nível 2: 27 grafos, consultas ou ω diferentes em 0

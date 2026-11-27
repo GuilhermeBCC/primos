@@ -1,0 +1,152 @@
+# Ensaio — T-302 (OP-1011): test/brain-file-backend.test.js e claim nativo
+
+## 0. Instrumento e ground truth
+- Node v26.7.0; git version 2.47.1.windows.2; plataforma win32
+- arquivos rastreados nas raizes copiadas: 27721; copiados (existem no disco): 27712; copia em scratch fora do repositorio
+- sha256 das fontes JS copiadas contra manifesto-montagem.md: conferidas 12, divergentes 0
+- REGISTRY (parseRegistryFile da copia): 80 claims, 13 retractions, 72 CONFIRMED
+- dossies C-* em research/evidencias/brain da copia: 76; com legado_id: 76; nativos (sem legado_id): 0
+- controle positivo: C-046 esta no REGISTRY: true; C-113 NAO esta (colisao): true; pasta C-113 inexistente na copia: true
+
+## 1. Como projetar.js marca o claim nativo (grafo da copia)
+- sem nativo: claims 80, retractions 13, claims_confirmed 72, claims_so_research 0, claims_so_legado 4, claims_em_ambos 76
+- com nativo (C-113 ficticio): claims 81, retractions 13, claims_confirmed 72, claims_so_research 1, claims_so_legado 4, claims_em_ambos 76
+- diferenca (com - sem), por quantidade: claims 1, retractions 0, claims_confirmed 0, claims_partial 0, claims_retracted 0, claims_contested 0
+- C-046 status: sem retracted; com retracted
+- reconciliacao com nativo: total 81, no_registry 80, com_dossie 77, ambos 76, so_legado ["C-012","C-013","C-083","C-044"], so_research ["C-113"]
+### entrada do nativo em graph.claims
+```
+[
+  {
+    "id": "C-113",
+    "text": null,
+    "status": null,
+    "frontier": null,
+    "date": null,
+    "detail": null,
+    "evidence": null,
+    "retraction": null,
+    "source": "research",
+    "presente_em": "so_research",
+    "rigor": "R3",
+    "statement_type": "afirmacao_condicional"
+  }
+]
+```
+- chaves da entrada nativa: ["id","text","status","frontier","date","detail","evidence","retraction","source","presente_em","rigor","statement_type"]
+
+## 2. Teste ORIGINAL (sha256 LF 28503a75d216) na copia
+- sem nativo: exit 0; pass 7; fail 0
+- com nativo: exit 1; pass 6; fail 1; reprovou: grafo e projetado do REGISTRY sem banco ou arquivo estatico; expected 80; actual 81
+- leitura: os asserts de brain-file-backend.test.js que mudam com um nativo sao os que comparam body.claims.length ao REGISTRY; os de retractions, claims_confirmed e C-046 estao na mesma funcao de teste e so nao rodam se o primeiro falhar (assert lanca). Os tres foram medidos isoladamente na secao 1 (diferenca zero).
+
+## 3. Varredura de asserts que contam claims contra o REGISTRY
+- motor: git grep -n -E (git version 2.47.1.windows.2), sem -i e sem -F; denominador: 22 arquivos rastreados em test/ e research/testes/ (22 .js)
+- `parseRegistryFile` (parseRegistryFile): 11 linhas
+    research/testes/nucleo.test.js:19:const { parseRegistryFile } = require("../../lib/registry-parser");
+    research/testes/nucleo.test.js:174:  const registry = parseRegistryFile(caminhoLegado(PROJECT_ROOT, "brain", "REGISTRY.md"));
+    test/brain-file-backend.test.js:10:const { parseRegistryFile } = require("../lib/registry-parser.js");
+    test/brain-file-backend.test.js:67:  const registry = parseRegistryFile(caminhoLegado(path.resolve(__dirname, ".."), "brain", "REGISTRY.md"));
+    test/registry-parser.test.js:10:  parseRegistryFile,
+    test/registry-parser.test.js:49:  const registry = parseRegistryFile(REAL_REGISTRY);
+    test/registry-parser.test.js:92:    const registry = parseRegistryFile(registryPath);
+    test/registry-parser.test.js:111:      () => parseRegistryFile(registryPath),
+    test/registry-parser.test.js:126:      () => parseRegistryFile(registryPath),
+    test/registry-parser.test.js:142:      () => parseRegistryFile(registryPath),
+    test/registry-parser.test.js:161:      () => parseRegistryFile(registryPath),
+- `registry\.claims` (registry.claims (uso do REGISTRY como contagem)): 9 linhas
+    research/testes/nucleo.test.js:175:  assert(registry.claims.length >= 79, "REGISTRY nao deveria encolher abaixo do medido em 2026-08-21");
+    research/testes/nucleo.test.js:181:  assert.equal(graph.claims.length, registry.claims.length + graph.reconciliacao.so_research.length);
+    research/testes/nucleo.test.js:182:  assert.equal(graph.reconciliacao.ambos + graph.reconciliacao.so_legado.length, registry.claims.length);
+    test/brain-file-backend.test.js:69:  assert.equal(body.claims.length, registry.claims.length);
+    test/brain-file-backend.test.js:71:  assert.equal(body.meta.stats.claims_confirmed, registry.claims.filter((claim) => claim.status === "CONFIRMED").length);
+    test/registry-parser.test.js:70:  const c046 = registry.claimsById.get("C-046");
+    test/registry-parser.test.js:76:  assert.equal(registry.claimsById.get("C-013").statusMarker, "⚠️");
+    test/registry-parser.test.js:77:  assert.equal(registry.claimsById.get("C-092").statusMarker, "🟡");
+    test/registry-parser.test.js:93:    assert.equal(registry.claimsById.get("C-001").claim, "desigualdade |x| < |y|");
+- `claims\.length` (claims.length): 4 linhas
+    research/testes/nucleo.test.js:175:  assert(registry.claims.length >= 79, "REGISTRY nao deveria encolher abaixo do medido em 2026-08-21");
+    research/testes/nucleo.test.js:181:  assert.equal(graph.claims.length, registry.claims.length + graph.reconciliacao.so_research.length);
+    research/testes/nucleo.test.js:182:  assert.equal(graph.reconciliacao.ambos + graph.reconciliacao.so_legado.length, registry.claims.length);
+    test/brain-file-backend.test.js:69:  assert.equal(body.claims.length, registry.claims.length);
+- `retractions\.length` (retractions.length): 3 linhas
+    research/testes/nucleo.test.js:188:  assert.equal(graph.retractions.length, registry.retractions.length);
+    research/testes/nucleo.test.js:189:  assert.equal(graph.retractions.length, 13);
+    test/brain-file-backend.test.js:70:  assert.equal(body.retractions.length, registry.retractions.length);
+- `claims_confirmed|claims_so_|claims_em_ambos` (claims_confirmed / claims_so_*): 5 linhas
+    research/testes/nucleo.test.js:183:  assert.equal(graph.meta.stats.claims_so_legado, graph.reconciliacao.so_legado.length);
+    research/testes/nucleo.test.js:200:// isso o defeito passou: lendo `claims_so_legado` sozinho, a projecao publicava "as duas
+    research/testes/nucleo.test.js:214:      claims_confirmed: 0, claims_partial: 0, claims_retracted: 0, claims_contested: 0,
+    research/testes/nucleo.test.js:216:      claims_em_ambos: 70, claims_so_legado: so_legado, claims_so_research: so_research,
+    test/brain-file-backend.test.js:71:  assert.equal(body.meta.stats.claims_confirmed, registry.claims.filter((claim) => claim.status === "CONFIRMED").length);
+- `so_research` (so_research): 7 linhas
+    research/testes/claims-nativos.test.js:96:test("T-300 projetar.js: renderHtml aceita claim so_research com text null (antes: TypeError)", () => {
+    research/testes/nucleo.test.js:181:  assert.equal(graph.claims.length, registry.claims.length + graph.reconciliacao.so_research.length);
+    research/testes/nucleo.test.js:202:// uma delas, no regime `so_legado == 0` com `so_research > 0`. O mecanismo escrito para tornar
+    research/testes/nucleo.test.js:205:  const grafo = (so_legado, so_research, entidades_migradas) => ({
+    research/testes/nucleo.test.js:210:      so_research: Array.from({ length: so_research }, (_, i) => `R-${i}`),
+    research/testes/nucleo.test.js:216:      claims_em_ambos: 70, claims_so_legado: so_legado, claims_so_research: so_research,
+    research/testes/nucleo.test.js:222:  assert.doesNotMatch(renderIndex(grafo(0, 3, 0)), COINCIDE, "so_research>0 diverge: era este o regime que mentia");
+- `reconciliacao` (reconciliacao): 6 linhas
+    research/testes/nucleo.test.js:181:  assert.equal(graph.claims.length, registry.claims.length + graph.reconciliacao.so_research.length);
+    research/testes/nucleo.test.js:182:  assert.equal(graph.reconciliacao.ambos + graph.reconciliacao.so_legado.length, registry.claims.length);
+    research/testes/nucleo.test.js:183:  assert.equal(graph.meta.stats.claims_so_legado, graph.reconciliacao.so_legado.length);
+    research/testes/nucleo.test.js:184:  for (const id of graph.reconciliacao.so_legado) {
+    research/testes/nucleo.test.js:207:    reconciliacao: {
+    research/testes/zeladoria.test.js:323:test("Z-066: a reconciliacao nao reprova o acervo — item coerente segue como estava", () => {
+- `buildGraph` (buildGraph): 6 linhas
+    research/testes/nucleo.test.js:20:const { buildGraph, renderHtml, renderIndex, validateRetractionLedger } = require("../ferramentas/projetar");
+    research/testes/nucleo.test.js:168:  const graph = buildGraph({ projectRoot: PROJECT_ROOT });
+    research/testes/nucleo.test.js:193:  assert.deepEqual(buildGraph({ projectRoot: PROJECT_ROOT }), graph);
+    research/testes/nucleo.test.js:250:  const index = renderIndex(buildGraph({ projectRoot: PROJECT_ROOT }));
+    research/testes/operacao.test.js:2633:  const { buildGraph } = require("../ferramentas/projetar.js");
+    research/testes/operacao.test.js:2634:  const g = buildGraph({});
+- `api/brain/graph` (/api/brain/graph): 1 linhas
+    test/brain-file-backend.test.js:64:  const { response } = callApi("GET", "/api/brain/graph");
+- controle positivo: `parseRegistryFile` em test/brain-file-backend.test.js: 2 linhas (esperado >= 1; o instrumento le)
+- leitura (comentario do executor, nao comando): so test/brain-file-backend.test.js linhas 69-71 comparam o grafo ao REGISTRY por contagem; research/testes/nucleo.test.js linhas 181-182 ja usam graph.reconciliacao.so_research; test/registry-parser.test.js nao chama buildGraph.
+
+## 4. Diff aplicado e os casos (teste NOVO vs ORIGINAL)
+- diff: brain-file-backend.diff.txt, 28 linhas, sha256 (LF) a9cf35fd4ede329d
+- git apply -p1 --check na copia: exit 0 
+- sha256 (LF) do teste: original 28503a75d216 -> novo d34b4295c636
+- ground truth do teste novo: o caso 1 abaixo tem de passar; os casos 3, 4, 5 e 6 reprovam pela regra apenas se o caso 2 (nativo valido) tambem passa (controle K3: o instrumento nao reprova por quebra do proprio ensaio)
+
+### Caso 1 — sem nativo
+- grafo: claims 80 (REGISTRY 80), so_research [], so_legado ["C-012","C-013","C-083","C-044"]
+- teste NOVO: exit 0; pass 7; fail 0
+- teste ORIGINAL (contraste): exit 0; pass 7; fail 0
+- veredicto do teste novo: PASSA; esperado: PASSA; CONFERE
+
+### Caso 2 — com nativo valido (C-113 ficticio, sem legado_id)
+- grafo: claims 81 (REGISTRY 80), so_research ["C-113"], so_legado ["C-012","C-013","C-083","C-044"]
+- teste NOVO: exit 0; pass 7; fail 0
+- teste ORIGINAL (contraste): exit 1; pass 6; fail 1; reprovou: grafo e projetado do REGISTRY sem banco ou arquivo estatico; expected 80; actual 81
+- veredicto do teste novo: PASSA; esperado: PASSA; CONFERE
+
+### Caso 3 — extra NAO nativo no grafo (C-999, source obsidian, so_legado)
+- grafo: claims 81 (REGISTRY 80), so_research [], so_legado ["C-012","C-013","C-083","C-044"]
+- teste NOVO: exit 1; pass 6; fail 1; reprovou: grafo e projetado do REGISTRY sem banco ou arquivo estatico; expected 'so_research'; actual 'so_legado'
+- teste ORIGINAL (contraste): exit 1; pass 6; fail 1; reprovou: grafo e projetado do REGISTRY sem banco ou arquivo estatico; expected 80; actual 81
+- veredicto do teste novo: FALHA; esperado: FALHA; CONFERE
+
+### Caso 4 — legado faltando (C-016 some do grafo)
+- grafo: claims 79 (REGISTRY 80), so_research [], so_legado ["C-012","C-013","C-083","C-044"]
+- teste NOVO: exit 1; pass 6; fail 1; reprovou: grafo e projetado do REGISTRY sem banco ou arquivo estatico; expected true; actual false
+- teste ORIGINAL (contraste): exit 1; pass 6; fail 1; reprovou: grafo e projetado do REGISTRY sem banco ou arquivo estatico; expected 80; actual 79
+- veredicto do teste novo: FALHA; esperado: FALHA; CONFERE
+
+### Caso 5 — nativo disfarcado: dossie C-998 com legado_id: C-998 (ID fora do REGISTRY)
+- grafo: claims 81 (REGISTRY 80), so_research ["C-998"], so_legado ["C-012","C-013","C-083","C-044"]
+- teste NOVO: exit 1; pass 6; fail 1; reprovou: grafo e projetado do REGISTRY sem banco ou arquivo estatico; actual |-
+- teste ORIGINAL (contraste): exit 1; pass 6; fail 1; reprovou: grafo e projetado do REGISTRY sem banco ou arquivo estatico; expected 80; actual 81
+- veredicto do teste novo: FALHA; esperado: FALHA; CONFERE
+
+### Caso 6 — nativo valido + legado faltando (C-016): a contagem total do grafo iguala a do REGISTRY
+- grafo: claims 80 (REGISTRY 80), so_research ["C-113"], so_legado ["C-012","C-013","C-083","C-044"]
+- teste NOVO: exit 1; pass 6; fail 1; reprovou: grafo e projetado do REGISTRY sem banco ou arquivo estatico; expected true; actual false
+- teste ORIGINAL (contraste): exit 1; pass 6; fail 1; reprovou: grafo e projetado do REGISTRY sem banco ou arquivo estatico; expected 72; actual 71
+- veredicto do teste novo: FALHA; esperado: FALHA; CONFERE
+
+## Resumo dos casos: 6 de 6 conferem com o esperado. CRITERIO DE MORTE NAO DISPARADO pelos casos
+

@@ -84,3 +84,16 @@ Pedido do Guilherme em chat: *"Sim, contar"*. Detalhes em
   grafos fixos, e o congelado é o máximo dos 69 (falta o custo da descida em `Z:12:16:5`).
 - **Critério de morte, parte (b): não se cumpriu.** As structions baixam o pior caso. A parte (a), o truss com d > 0,
   não foi medida.
+
+## Nota datada (2026-11-26): parte (a) medida
+
+Pedido do Guilherme em chat: *"finalize o que ficou em aberto"*. Detalhes em
+`research/labs/clique-maximo-espacos/claims-certas-2026-11-03.md` §85 (M236 a M240).
+
+- A descida congelada só descasca vértices; a regra de aresta (d = 0) estava desligada. As duas regras foram ligadas por
+  `NIVEL_DESCE` nos 27 grafos que a struction não fecha.
+- d = 0 **piora** o pior caso de "struction, senão descida" para 4.517 vezes. d = 1 nunca recebe uma aresta viva
+  (contador 0) e dá as mesmas consultas que d = 0.
+- **Critério de morte, parte (a): cumpriu-se.** Parte (b): não se cumpriu (nota anterior).
+- Resultado da OP: das peças novas do artigo, só as structions baixam o pior caso do lab, nos 70 grafos fixos. Limite: o
+  truss como certificador sozinho, sem a busca da descida, não foi medido.

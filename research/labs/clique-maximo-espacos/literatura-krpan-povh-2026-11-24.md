@@ -241,3 +241,14 @@ descida da §75 no grafo **original**. O custo é struction + descida.
    - nos 4 grafos em que sobram arestas, a descida rodaria no grafo reduzido, que é menor; usar o original superestima o
      custo, e o número real não foi medido;
    - a descida não foi rodada de novo aqui; os números dela são os da §79 e da §80.
+
+## 8. O truss com d = 0 e d = 1 na descida (2026-11-26)
+
+Medido em `claims-certas-2026-11-03.md` §85. Pedido do Guilherme em chat: *"finalize o que ficou em aberto"*.
+
+- A descida congelada do lab só descasca vértices, que é o (k, ω^u)-core do artigo.
+- Ligar a regra de aresta (o truss com d = 0) piora o pior caso de "struction, senão descida" para 4.517 vezes, nos 27
+  grafos que a struction não fecha.
+- A regra de triângulo (d = 1) nunca recebe uma aresta viva ali (contador 0).
+- `[juízo]` Das peças novas do artigo, só as structions ajudam na régua do lab, nestes 70 grafos. Não foi medido o truss
+  usado como o artigo usa: certificando ω < k sozinho, sem a busca da descida.

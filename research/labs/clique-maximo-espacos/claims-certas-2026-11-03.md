@@ -3258,6 +3258,50 @@ Próximo teste: um ω(W) exato por ramos e pedaços, contado em consultas, contr
 >   aproximada, poda de arestas sem triângulo no complemento (tipo k-truss) e ramificação FPT por cobertura do grafo de
 >   cortes. Buscar antes de reivindicar qualquer parte.
 
+## 85. Truss de Krpan-Povh na descida: regra de aresta (d = 0) e de triângulo (d = 1) (acréscimo de 2026-11-26)
+
+Pedido do dono em chat, 2026-11-26 ("finalize o que ficou em aberto"). É a parte (a) de `OP-996`: o truss com d > 0
+baixa o pior caso de "struction, senão descida" (M220)?
+
+**Achado de leitura, conferido com `grep -n -o -E "descascar\([^)]*\)" corrida-final.js`.** As quatro chamadas da descida
+passam `nivel = 1`. Ou seja, a referência congelada (§75, §80) só descasca **vértices**: é o (k, ω^u)-core de Krpan-Povh.
+A regra de aresta do descascar (l. 1269 desta nota, o truss com d = 0) existe no código, mas está desligada na descida.
+
+**Como.**
+- `corrida-final.js` ganhou `NIVEL_DESCE`. Sem a variável, ela vale 1, que é a referência.
+  - `2` liga a regra de aresta que já existia.
+  - `3` acrescenta uma regra nova de triângulo (d = 1): a aresta ab morre se nenhum triângulo abw tem vizinhança comum com
+    teto ≥ m − 3. Ela roda só quando as regras de vértice e de aresta não mudam mais nada.
+  - Um contador imprime quantas arestas a regra de triângulo testou e quantas matou.
+- `experimentos/c85/rodar.sh` roda os níveis 2 e 3 nos 27 grafos da §79 que a struction não certifica (M219), com o
+  comando da referência (§77, `ADAPTA_UMA=1`) e limite de 3 h por grafo. Os outros 43 não mudam o pior caso: a struction
+  já os fecha.
+- `experimentos/c85/juntar.js` junta o resultado com as consultas da struction (`c85/juntar.saida.txt`).
+- **Controle:** sem a variável, `J:4:20:0.7` dá 5191961 consultas e `G(100` dá 373457192 e 1331707693, que são os números
+  da §79, antes e depois de todas as edições.
+
+**M236.** O ω é igual ao da §79 nos 27, nos dois níveis (conferido por script no scratchpad contra
+`krpan-povh/comparar-struction.saida.txt`).
+
+**M237.** O nível 3 dá **as mesmas consultas e o mesmo ω** que o nível 2 nos 27 (`c85/juntar.saida.txt`, última linha).
+O contador da regra de triângulo dá **0 arestas testadas** em `J:4:30:0.7`, `G(70,0.7)`, `G(100,0.75)` e `G(100,0.85)`.
+[juizo] A regra nunca recebe uma aresta viva: quando as regras de vértice e de aresta param, o grafo já está vazio, ou o
+clique já foi achado.
+
+**M238.** A regra de aresta (nível 2) dá as consultas da §79 em 23 dos 27 e **piora** os outros 4
+(`c85/juntar.saida.txt`): G(100,0.75) 1.675×, G(100,0.85) 7.484×, G(120,0.8) 4.801× e a junção de 4 plantado(40,0.7,11)
+1.150×. Nenhum melhora. O controle no nível 1 desses quatro reproduz a §79.
+
+**M239.** Pior caso de "struction, senão descida" nos 70: no nível 1, 9457280031 (M220); nos níveis 2 e 3, 42718923496,
+em G(120,0.8). São 4.517 vezes o pior caso do nível 1 (`node -p`).
+
+**M240.** [juizo] Parte (a) de `OP-996`: **morreu pelo critério dela**. Nem d = 0 nem d = 1 baixam o pior caso. O d = 0
+piora, e o d = 1 nunca age. A descida da §75, só com vértices, fica como está. Limites:
+- 27 grafos fixos;
+- o d = 1 foi testado só como regra a mais no fim do descascar. Krpan-Povh usam o truss para certificar ω < k sozinho,
+  sem a busca que a descida roda nos vivos, e isso não foi medido aqui;
+- o teto é o do lab (`tPartido3`), não o DSatur nem o theta do artigo.
+
 ## Próximo passo
 
 - Nos sorteados densos, o custo está no descascar de nível 2 (milhares de escadas). Medir se um teto mais barato

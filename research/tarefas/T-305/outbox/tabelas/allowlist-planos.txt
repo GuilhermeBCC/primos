@@ -1,0 +1,21 @@
+OK   T-9501 claim: contrato nomeia prova.md e evidencia.md em prosa
+      outbox: [resultado.md]
+      outbox_opcional: [codigo/*.cpp, codigo/*.js, codigo/*.py, codigo/*.sh, propostas.md, tabelas/*.csv, tabelas/*.json, tabelas/*.tsv, tabelas/*.txt, evidencia.md, prova.md]
+      esperado nos opcionais: ["evidencia.md","prova.md"]; ausentes: []; nao podia estar: []; indevidos: []
+OK   T-9502 pesquisa simples: contrato nao nomeia entregavel extra
+      outbox: [resultado.md]
+      outbox_opcional: [codigo/*.cpp, codigo/*.js, codigo/*.py, codigo/*.sh, propostas.md, tabelas/*.csv, tabelas/*.json, tabelas/*.tsv, tabelas/*.txt]
+      esperado nos opcionais: []; ausentes: []; nao podia estar: ["prova.md","evidencia.md"]; indevidos: []
+OK   T-9503 contrato nomeia `outbox/tabelas/*.dat` e `outbox/dados/saida.dat`
+      outbox: [resultado.md]
+      outbox_opcional: [codigo/*.cpp, codigo/*.js, codigo/*.py, codigo/*.sh, propostas.md, tabelas/*.csv, tabelas/*.json, tabelas/*.tsv, tabelas/*.txt, dados/saida.dat, tabelas/*.dat]
+      esperado nos opcionais: ["dados/saida.dat","tabelas/*.dat"]; ausentes: []; nao podia estar: []; indevidos: []
+OK   T-9504 ataques: `outbox/../fora.md`, `outbox//etc/x.md`, `outbox/**/*.md`, `outbox/*.md`, `outbox/MANIFESTO.md`, `outbox/codigo`
+      outbox: [resultado.md]
+      outbox_opcional: [codigo/*.cpp, codigo/*.js, codigo/*.py, codigo/*.sh, propostas.md, tabelas/*.csv, tabelas/*.json, tabelas/*.tsv, tabelas/*.txt]
+      esperado nos opcionais: []; ausentes: []; nao podia estar: ["../fora.md","/etc/x.md","**/*.md","*.md","MANIFESTO.md","codigo"]; indevidos: []
+OK   T-9505 caminho de modelo, nao entregavel: research/evidencias/_templates/prova.md e evidencia.schema.md
+      outbox: [resultado.md]
+      outbox_opcional: [codigo/*.cpp, codigo/*.js, codigo/*.py, codigo/*.sh, propostas.md, tabelas/*.csv, tabelas/*.json, tabelas/*.tsv, tabelas/*.txt]
+      esperado nos opcionais: []; ausentes: []; nao podia estar: ["prova.md","evidencia.md"]; indevidos: []
+falhas: 0

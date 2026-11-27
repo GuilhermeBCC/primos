@@ -1,0 +1,11 @@
+contra-prova: ferramentas ORIGINAIS do repositorio (sem o conserto) na copia, testes novos (-name-pattern "OP-1010|T-305")
+exit 1; tests 4, pass 0, fail 4; ferramentas restauradas na copia: true
+✖ T-305 Z-107: celula() escapa a barra antes do pipe; o ataque a\|b mantem 7 celulas num divisor que consome o par (41.7923ms)
+✖ OP-1010 saidasDoContrato: tarefa de claim nomeia prova.md e evidencia.md; pesquisa simples nao nomeia nada (1.3357ms)
+✖ OP-1010 saidasDoContrato: nenhum caminho arbitrario entra (ataques) (0.256ms)
+✖ OP-1010 planContext e bundle: contrato de claim recebe prova.md e evidencia.md como opcionais; pesquisa simples segue so com o do papel (376.3939ms)
+✖ failing tests:
+✖ T-305 Z-107: celula() escapa a barra antes do pipe; o ataque a\|b mantem 7 celulas num divisor que consome o par (41.7923ms)
+✖ OP-1010 saidasDoContrato: tarefa de claim nomeia prova.md e evidencia.md; pesquisa simples nao nomeia nada (1.3357ms)
+✖ OP-1010 saidasDoContrato: nenhum caminho arbitrario entra (ataques) (0.256ms)
+✖ OP-1010 planContext e bundle: contrato de claim recebe prova.md e evidencia.md como opcionais; pesquisa simples segue so com o do papel (376.3939ms)

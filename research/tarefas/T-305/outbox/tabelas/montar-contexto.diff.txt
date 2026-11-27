@@ -1,0 +1,59 @@
+diff --git a/research/ferramentas/montar-contexto.js b/research/ferramentas/montar-contexto.js
+--- a/research/ferramentas/montar-contexto.js
++++ b/research/ferramentas/montar-contexto.js
+@@ -675,6 +675,39 @@ function saidasDoPapel(projectRoot, rolePath) {
+   return [...achadas].sort();
+ }
+ 
++// OP-1010 (T-305, RC-T-301 A7). O padrao `["resultado.md"]` ignorava o que o CONTRATO da tarefa manda
++// entregar: T-299 e T-301 pediam `prova.md` e `evidencia.md` e o MANIFESTO.md da outbox so listava
++// `resultado.md` e as saidas do papel, entao o executor ou entregava fora da allowlist ou nao entregava.
++//
++// A allowlist continua FECHADA; o que muda e de onde vem o vocabulario. Duas fontes, so no contrato
++// (`## Objetivo` e `## Instrucoes` de `tarefa.md`, que `taskContractDigest` ja autentica e que o executor nao escreve):
++//   (a) token entre crases `outbox/<caminho>`, que passa por `validOutboxPolicy` (sem `..`, sem absoluto,
++//       sem `**`, sem curinga fora de `dir/*.ext`) e tem de terminar em nome com extensao — `outbox/codigo`
++//       (um DIRETORIO) nao vira arquivo chamado `codigo`;
++//   (b) os nomes bare `prova.md` e `evidencia.md` — lista fechada de entregaveis de tarefa de claim —, so como
++//       palavra inteira e nunca depois de `/`, `.` ou `-` (`research/evidencias/_templates/prova.md`,
++//       `evidencia.schema.md` e `minha-prova.md` nao contam).
++// Tudo entra como OPCIONAL: pode ser escrito e nao e cobrado na entrega, igual a `propostas.md`; o que o
++// contrato quer obrigatorio o montador declara em `--outbox`. `MANIFESTO.md` e reservado e nunca entra.
++const ENTREGAVEIS_NOMEADOS_EM_PROSA = ["prova.md", "evidencia.md"];
++function saidasDoContrato(corpoDaTarefa) {
++  const corpo = String(corpoDaTarefa || "");
++  const texto = ["Objetivo", "Instrucoes", "Instruções"].map((titulo) => section(corpo, titulo)).join("\n");
++  const achadas = new Set();
++  for (const m of texto.matchAll(/`outbox\/([^`\r\n]+)`/g)) {
++    let politica;
++    try { politica = validOutboxPolicy(m[1], "saida nomeada pelo contrato"); } catch { continue; /* mencao em prosa, nao politica */ }
++    // Sem espaco, virgula, parenteses ou dois-pontos: a lista viaja em `outbox_opcional: [a, b]`, a marca
++    // ` (opcional)` e texto, e `C:/x` e absoluto no Windows e relativo no POSIX (o mesmo contrato nao pode valer diferente).
++    if (politica === "MANIFESTO.md" || /[\s,():]/.test(politica) || !/\.[A-Za-z0-9]+$/.test(politica)) continue;
++    achadas.add(politica);
++  }
++  for (const nome of ENTREGAVEIS_NOMEADOS_EM_PROSA) {
++    if (new RegExp(`(?<![\\w./-])${nome.replace(".", "\\.")}(?![\\w-]|\\.\\w)`).test(texto)) achadas.add(nome);
++  }
++  return [...achadas].sort();
++}
++
+ // Ferramenta nomeada pelo proprio papel faz parte do mundo necessario para cumpri-lo. A
+ // lista nasce do documento normativo, nao de uma tabela paralela por papel; o fechamento de
+ // `require()` abaixo traz as dependencias. OP-213 mediu o diretor obrigado a produzir
+@@ -979,7 +1012,7 @@ function planContext(options) {
+   const taskInstructions = section(taskParsed.body, "Instrucoes") || section(taskParsed.body, "Instruções");
+   const instructions = [taskInstructions, "Use somente o bundle. Nao leia o repositorio nem escreva fora da outbox. Se faltar contexto, registre a lacuna sem pesquisar por conta propria."].filter(Boolean).join("\n\n");
+   const outbox = (options.outbox || ["resultado.md"]).map((item, index) => validRelative(item, `outbox[${index}]`));
+-  const outboxOpcional = [...new Set([...saidasDoPapel(projectRoot, rolePath), ...companheirosDeLog(outbox)])]
++  const outboxOpcional = [...new Set([...saidasDoPapel(projectRoot, rolePath), ...saidasDoContrato(taskParsed.body), ...companheirosDeLog(outbox)])]
+     .filter((nome) => !outbox.includes(nome));
+   if (unresolved.length && options.allowUnresolved !== true) {
+     const error = bundleError("CONTEXT_UNRESOLVED", `O contexto automatico possui ${unresolved.length} referencia(s) nao resolvida(s).`);
+@@ -1135,5 +1168,5 @@ function validateOutboxWrite(bundlePath, relative) {
+ function parseFlags(argv) { const [command, ...rest] = argv, flags = {}; for (let i = 0; i < rest.length; i += 2) { if (!rest[i]?.startsWith("--") || rest[i + 1] === undefined) throw bundleError("INVALID_ARGUMENT", "Flags invalidas."); flags[rest[i].slice(2)] = rest[i + 1]; } return { command, flags }; }
+ function main(argv = process.argv.slice(2)) { const { command, flags } = parseFlags(argv); let result; const common = { taskDir: flags["task-dir"], projectRoot: flags["project-root"], ownershipPath: flags.ownership, entities: flags.entities ? flags.entities.split(",").filter(Boolean) : [], outbox: flags.outbox ? flags.outbox.split(",").filter(Boolean) : undefined, maxBytes: flags["max-bytes"] ? Number(flags["max-bytes"]) : undefined }; if (command === "plan") result = planContext({ ...common, output: flags.output }); else if (command === "assemble") { const plan = planContext(common); const bundle = mountContext({ taskDir: common.taskDir, projectRoot: common.projectRoot, manifestPath: plan.output, ownershipPath: common.ownershipPath, maxBytes: flags["max-bytes"] ? Number(flags["max-bytes"]) : undefined }); result = { plan, bundle }; } else if (command === "build") result = mountContext({ taskDir: flags["task-dir"], projectRoot: flags["project-root"], manifestPath: flags.manifest, ownershipPath: flags.ownership, output: flags.output, maxBytes: flags["max-bytes"] ? Number(flags["max-bytes"]) : undefined }); else if (command === "refresh") result = refreshManifest({ manifestPath: flags.manifest, projectRoot: flags["project-root"] }); else if (command === "validate-outbox") result = { path: validateOutboxWrite(flags.bundle, flags.path) }; else throw bundleError("INVALID_ARGUMENT", "Uso: montar-contexto.js plan|assemble|build|refresh|validate-outbox."); process.stdout.write(`${JSON.stringify(result, null, 2)}\n`); }
+ 
+-module.exports = { artefatoOutboxConcluida, CORE_ENTITIES, cruzarRegistro, DEFAULT_MAX_BYTES, entidadesDoCruzamento, entradasNaoCongeladas, entradasPorCaminhoDaTarefa, ferramentasDoPapel, lerAllowlist, mountContext, planContext, refreshManifest, requireRelativos, saidasDoPapel, sha256, textFileForTest: textFile, validarFechoDependencias, validateOutboxWrite };
++module.exports = { artefatoOutboxConcluida, CORE_ENTITIES, cruzarRegistro, DEFAULT_MAX_BYTES, entidadesDoCruzamento, entradasNaoCongeladas, entradasPorCaminhoDaTarefa, ferramentasDoPapel, lerAllowlist, mountContext, planContext, refreshManifest, requireRelativos, saidasDoContrato, saidasDoPapel, sha256, textFileForTest: textFile, validarFechoDependencias, validateOutboxWrite };
+ if (require.main === module) { try { main(); } catch (error) { process.stderr.write(`[${error.code || "ERROR"}] ${error.message}\n`); process.exitCode = 1; } }

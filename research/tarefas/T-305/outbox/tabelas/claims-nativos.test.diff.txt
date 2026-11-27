@@ -1,0 +1,56 @@
+diff --git a/research/testes/claims-nativos.test.js b/research/testes/claims-nativos.test.js
+--- a/research/testes/claims-nativos.test.js
++++ b/research/testes/claims-nativos.test.js
+@@ -164,13 +164,50 @@ test("T-304 projetar-espinha: lerNativos lista so dossie sem legado_id (parser:
+   } finally { fs.rmSync(raiz, { recursive: true, force: true }); }
+ });
+ 
++// Z-107 (T-305, RC-T-304-r2 achado 1): divisor de linha de tabela que CONSOME o par `\\` e o par `\|` (estilo
++// CommonMark). O `split(/(?<!\\)\|/)` de antes tratava toda barra antes de pipe como escape e por isso era cego a
++// `a\\|b`: um `|` precedido de barra DUPLA e separador solto. Conta pedacos; 7 celulas = 9 pedacos (um vazio em cada ponta).
++function dividirConsumindoPar(linha) {
++  const partes = []; let atual = "";
++  for (let i = 0; i < linha.length; i += 1) {
++    if (linha[i] === "\\" && (linha[i + 1] === "\\" || linha[i + 1] === "|")) { atual += linha[i] + linha[i + 1]; i += 1; continue; }
++    if (linha[i] === "|") { partes.push(atual); atual = ""; continue; }
++    atual += linha[i];
++  }
++  partes.push(atual);
++  return partes;
++}
++
++test("T-305 Z-107: celula() escapa a barra antes do pipe; o ataque a\\|b mantem 7 celulas num divisor que consome o par", () => {
++  const espinha = require("../ferramentas/projetar-espinha.js");
++  const linhaCom = (epistemico) => espinha.renderizarNativos([{ id: "C-200", origem: "nativa", epistemico, rigor: "R3", enunciado: "e", documental: "ativo", tarefa: "T-900" }]).find((l) => l.startsWith("| `C-200`"));
++  // Implementacao ANTERIOR de celula() (so escapava o pipe): controle negativo, prova que o divisor novo ve o defeito.
++  const celulaAntiga = (v) => String(v).replace(/\s+/g, " ").trim().replace(/\|/g, "\\|");
++  const antiga = `| \`C-200\` | nativa | ${celulaAntiga("a\\|b")} | R3 | e | ativo | T-900 |`;
++  assert.equal(dividirConsumindoPar(antiga).length, 10, "controle: a celula antiga desloca uma coluna (10 pedacos) para o divisor que consome o par");
++  assert.equal(antiga.split(/(?<!\\)\|/).length, 9, "controle: o divisor antigo do teste NAO via o defeito (9 pedacos)");
++  for (const [valor, textoEsperado] of [
++    ["a\\|b", "a\\\\\\|b"],
++    ["fim\\", "fim\\\\"],
++    ["a\\\\|b", "a\\\\\\\\\\|b"],
++    ["so|pipe", "so\\|pipe"],
++    ["abc", "abc"],
++  ]) {
++    const linha = linhaCom(valor);
++    assert(linha, `linha para ${JSON.stringify(valor)}`);
++    assert.equal(dividirConsumindoPar(linha).length, 9, `7 celulas (9 pedacos) para ${JSON.stringify(valor)}: ${linha}`);
++    assert.equal(linha.split(/(?<!\\)\|/).length, 9, `o divisor antigo tambem da 9 para ${JSON.stringify(valor)}`);
++    assert(linha.includes(`| ${textoEsperado} |`), `celula ${JSON.stringify(textoEsperado)} em ${linha}`);
++  }
++});
++
+ test("T-304 projetar-espinha (RC-T-304 achado 4): renderizarNativos escapa pipe, colapsa espacos e trata objeto, lista e vazio como traco", () => {
+   const espinha = require("../ferramentas/projetar-espinha.js");
+   const linhas = espinha.renderizarNativos([{ id: "C-200", origem: "nativa", epistemico: "apoiado | confirmado | `x`", rigor: "R3", enunciado: {}, documental: ["a", "b"], tarefa: "T-900 |\n   x" }]);
+   const linha = linhas.find((l) => l.startsWith("| `C-200`"));
+   assert(linha, "linha do nativo");
+-  const celulas = linha.split(/(?<!\\)\|/);
+-  assert.equal(celulas.length, 9, `7 celulas (9 pedacos entre barras nao escapadas), achou ${celulas.length}: ${linha}`);
++  const celulas = dividirConsumindoPar(linha);
++  assert.equal(celulas.length, 9, `7 celulas (9 pedacos entre barras nao escapadas, divisor que consome o par), achou ${celulas.length}: ${linha}`);
+   assert.match(linha, /apoiado \\\| confirmado \\\| `x`/);
+   assert.match(linha, /\| — \| — \| T-900 \\\| x \|$/, "objeto e lista viram traco; quebra e espacos colapsam");
+   assert.doesNotMatch(linha, /\[object Object\]|a,b/);

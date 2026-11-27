@@ -1,0 +1,19 @@
+copia: C:\Users\guilh\AppData\Local\Temp\claude\0a824a9529cd4241\872ed86d-6b7d-4e5c-88e1-210d20e5c593\scratchpad\t305\com-git
+.git presente: true
+git: git version 2.47.1.windows.2; node v26.7.0
+comando: node --test --test-name-pattern "T-174 E3" research/testes/frente-cientifica.test.js (cwd = a copia)
+exit 0
+tests 8, pass 8, fail 0, skipped 0
+--- saida (linhas de teste) ---
+✔ T-174 E3.1: frente em 'criada' e servida antes de manutencao em 'em_conformidade' (15778.43ms)
+✔ T-174 E3.2: frente em 'em_revisao' recusa o proprio executor e serve um critico distinto (884.4103ms)
+✔ T-174 E3.3: frente sob lease viva nao e duplicada (602.4502ms)
+✔ T-174 E3.4: frente sem etapa elegivel para o ator registra recusa e a fila ordinaria segue como hoje (495.4308ms)
+✔ T-174 E3.5: frente 'bloqueada' com causa viva e servida ao diretor, exceto ao ator que produziu o bloqueio (158.3013ms)
+✔ T-174 E3.6: frente terminal serve o lab dela ao diretor, mesmo com outra tarefa viva no lab (691.4364ms)
+✔ T-174 E3.7: sem piloto-frente-admitida.md, a saida de selecionar() e identica a do codigo anterior (1184.4531ms)
+✔ T-174 E3.8: modo --tarefa de subator continua com saida identica a anterior (1137.1512ms)
+ℹ tests 8
+ℹ pass 8
+ℹ fail 0
+ℹ skipped 0

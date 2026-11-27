@@ -1,0 +1,21 @@
+motor: node v26.7.0, require de research/ferramentas/catraca-normativa.js (export ARQUIVOS_N3)
+ARQUIVOS_N3 (6):
+  AGENTS.md
+  research/governanca/protocolos/escalada-ao-dono.md
+  research/governanca/DEC-009-diretrizes-primarias.md
+  research/ferramentas/catraca-normativa.js
+  research/ferramentas/validar.js
+  research/testes/catraca-normativa.test.js
+ARQUIVOS_ANCORADOS (7):
+  AGENTS.md
+  research/governanca/protocolos/escalada-ao-dono.md
+  research/governanca/DEC-009-diretrizes-primarias.md
+  research/ferramentas/validar.js
+  research/testes/catraca-normativa.test.js
+  research/ferramentas/catraca-normativa.js
+  research/ferramentas/tarefas.js
+ARQUIVOS_N3.includes("research/ferramentas/montar-contexto.js") = false
+ARQUIVOS_ANCORADOS.includes("research/ferramentas/montar-contexto.js") = false
+controle positivo: ARQUIVOS_N3.includes("research/ferramentas/validar.js") = true (esperado true: prova que a leitura da lista funciona)
+git grep -n -c "montar-contexto" catraca-normativa.js: status 1, saida "" (0 ocorrencias = status 1; o nome do arquivo nao aparece na catraca)
+veredito: montar-contexto.js NAO e nivel 3 (nem ancorado); o item 1 segue

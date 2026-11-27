@@ -1,0 +1,16 @@
+OK   controle: pipe simples `a|b`: valor "a|b"; pedacos da linha NOVA (divisor lookbehind) 9; (divisor que consome o par) 9; esperado 9 (7 celulas)
+      linha NOVA:     | `C-200` | nativa | a\|b | R3 | x | ativo | T-900 |
+      linha ANTERIOR: | `C-200` | nativa | a\|b | R3 | x | ativo | T-900 |; pedacos (lookbehind) 9; (consome o par) 9
+OK   ataque RC-T-304-r2 achado 1: valor `a\|b` (barra, pipe): valor "a\\|b"; pedacos da linha NOVA (divisor lookbehind) 9; (divisor que consome o par) 9; esperado 9 (7 celulas)
+      linha NOVA:     | `C-200` | nativa | a\\\|b | R3 | x | ativo | T-900 |
+      linha ANTERIOR: | `C-200` | nativa | a\\|b | R3 | x | ativo | T-900 |; pedacos (lookbehind) 9; (consome o par) 10
+OK   valor terminado em barra `fim\`: valor "fim\\"; pedacos da linha NOVA (divisor lookbehind) 9; (divisor que consome o par) 9; esperado 9 (7 celulas)
+      linha NOVA:     | `C-200` | nativa | fim\\ | R3 | x | ativo | T-900 |
+      linha ANTERIOR: | `C-200` | nativa | fim\ | R3 | x | ativo | T-900 |; pedacos (lookbehind) 9; (consome o par) 9
+OK   duas barras e pipe `a\\|b`: valor "a\\\\|b"; pedacos da linha NOVA (divisor lookbehind) 9; (divisor que consome o par) 9; esperado 9 (7 celulas)
+      linha NOVA:     | `C-200` | nativa | a\\\\\|b | R3 | x | ativo | T-900 |
+      linha ANTERIOR: | `C-200` | nativa | a\\\|b | R3 | x | ativo | T-900 |; pedacos (lookbehind) 9; (consome o par) 9
+OK   controle sem especiais: valor "abc"; pedacos da linha NOVA (divisor lookbehind) 9; (divisor que consome o par) 9; esperado 9 (7 celulas)
+      linha NOVA:     | `C-200` | nativa | abc | R3 | x | ativo | T-900 |
+      linha ANTERIOR: | `C-200` | nativa | abc | R3 | x | ativo | T-900 |; pedacos (lookbehind) 9; (consome o par) 9
+falhas: 0

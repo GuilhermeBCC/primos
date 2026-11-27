@@ -1,0 +1,3 @@
+FINAL | LIMITE=10800000 ms por grafo
+FINAL | grafo | n | vencedor | ω provado | ms ate a prova | busca comum | escada+nucleo
+FINAL | juncao de 4 plantado(40,0.7,11) sem 20 arestas | 160 | escada | 45 | 65633 | interrompido | 45, 65583 ms, guloso 42, teto 45, 3459 ms ate o teto, consultas no teto 151244325, desce 1 passos, ordens decididas 1 [m45: descascar 62115 ms [trabalho 10251 degraus, 50082672 nos, 1206 nos de busca limitada], 89 vivos, busca 213 nos 10 ms], trabalho total 10323 degraus, 51797696 nos, 1206 nos de busca limitada, consultas 1898848003, na busca 1647932

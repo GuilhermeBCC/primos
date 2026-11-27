@@ -52,6 +52,10 @@ Ambos são resultado; (b) é o mais barato e deve ser testado antes de escalar `
 - Lema de janela p-ádico da prova anunciada da RH, usado sozinho: limita valuação por cima (o decaimento pede cota por baixo) e, somado nos primos, diverge, sem certificar sequer fração positiva de n squarefree. Evidência: [[research/labs/crivagem-kummer-altas-dimensoes/expoente-squarefree-2026-11-22.md]].
 - Ler expoente assintótico de ajuste em N pequeno (1,44 de `C-073` em N=120): a contagem exata até N=8000 dá expoente local 2.014, compatível com D-1. Evidência: [[research/labs/crivagem-kummer-altas-dimensoes/expoente-squarefree-2026-11-22.md]].
 
+## Referências do lab
+
+- Razão de chances dos inteiros livres de quadrados, `(1 - 1/ζ(2))/(1/ζ(2)) = ζ(2) - 1 ≈ 0,644934` (caso de base em inteiros, densidade constante; [relato: saída de `experimentos/razao-chances-squarefree.js`]): [[research/labs/crivagem-kummer-altas-dimensoes/razao-chances-squarefree-2026-11-27.md]].
+
 ## Dados a conferir
 
 <!-- A conferir: o inventario do lab legado ainda nao foi verificado nesta camada. -->

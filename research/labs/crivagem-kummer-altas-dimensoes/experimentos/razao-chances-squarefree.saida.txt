@@ -1,0 +1,10 @@
+zeta(2) = pi^2/6           = 1.644934
+p = 1/zeta(2) (densidade)  = 0.607927
+1 - p                      = 0.392073
+(1-p)/p                    = 0.644934
+zeta(2) - 1                = 0.644934
+diferenca das duas linhas  = 0.00e+0
+p/(1-p) = 1/(zeta(2)-1)    = 1.550546
+--- empirico, n <= 10000000
+livres de quadrados        = 6079291 (fracao 0.607929)
+(1-pe)/pe                  = 0.644929

@@ -1,0 +1,9 @@
+1) p = 1 + 30*c30 + 6*c6 + 2*c2 exato: falhas=0 em 17982 primos 5..200000
+2) M=30: classes=8; pares (a,b) com a*b=N mod M, por N: 8
+2) M=210: classes=48; pares (a,b) com a*b=N mod M, por N: 48
+2) M=2310: classes=480; pares (a,b) com a*b=N mod M, por N: 480
+3) semiprimos p*q<=1000000, 5<=p<=q: 139833; par verdadeiro compativel mod 30: 139833
+4) M=30: fracao de inteiros que sobram como candidato = 8/30 = 0.2667
+4) M=210: fracao de inteiros que sobram como candidato = 48/210 = 0.2286
+4) M=2310: fracao de inteiros que sobram como candidato = 480/2310 = 0.2078
+motor: node v26.7.0

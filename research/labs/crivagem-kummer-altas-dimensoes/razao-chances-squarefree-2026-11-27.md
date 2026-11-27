@@ -41,7 +41,7 @@ saída em [[research/labs/crivagem-kummer-altas-dimensoes/experimentos/razao-cha
 | contagem de livres de quadrados em `1..10^7` | 6079291 (fração 0,607929) |
 | `(1-p)/p` empírico, `n ≤ 10^7` | 0,644929 |
 
-**Correção ao texto de origem.** O texto colado no chat dava a razão inversa como `≈ 1,5503`. O
+**Correção ao texto de origem.** O texto colado no chat dava a razão inversa como `≈ 1,5503` [relato: texto colado pelo Guilherme no chat, 2026-11-27]. O
 script dá `1,550546`, ou seja `≈ 1,5505`.
 
 ## Ligação com este lab

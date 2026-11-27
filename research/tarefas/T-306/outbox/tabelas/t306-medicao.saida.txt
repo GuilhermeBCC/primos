@@ -1,0 +1,31 @@
+# t306-medicao.js — motor: node v26.7.0; plataforma win32
+GT pi(10^6) = 78498 (esperado 78498): OK
+GT pi(10^7) = 664579 (esperado 664579): OK
+GT binom exato BigInt n=1..400: 30631 pares (n,p) conferidos nas 3 rotas; falhas = 0
+GT n=10: binom(20,10) = 184756 (esperado 184756 = 2^2*11*13*17*19); A_10 = 2^2 * 3^0 = 4
+
+C_inf (forma de C-113, k=2, theta=1/2) = 1.1048986434   [zeta(1/2) = -1.4603545088095868 recalculado por t306-op982.js]
+
+n | N=2n | isqrt(N) | #primos<=sqrt | lnA (06, rota L, p<=sqrt(2n) float) | sqrtN*C(N) (C-113, rota F, p<=isqrt) | rota K = L em todos os p? | #p onde L!=F | #p onde L!=K | lnA - sqrtN*C(N) | lnA/sqrtN | lnA - sqrtN*C_inf | (lnA - sqrtN*C_inf)/sqrtN
+1e+3 | 2.0e+3 | 44 | 14 | 42.529106168 | 42.529106168 | sim | 0 | 0 | 0.00e+0 | 0.9509797 | -6.883463 | -0.1539189   [sum v_p = 20; p divergentes do conjunto = 0]
+1e+4 | 2.0e+4 | 141 | 34 | 175.751718209 | 175.751718209 | sim | 0 | 0 | 0.00e+0 | 1.2427523 | 19.495454 | 0.1378537   [sum v_p = 53; p divergentes do conjunto = 0]
+1e+5 | 2.0e+5 | 447 | 86 | 517.173715369 | 517.173715369 | sim | 0 | 0 | 0.00e+0 | 1.1564356 | 23.048020 | 0.0515369   [sum v_p = 118; p divergentes do conjunto = 0]
+1e+6 | 2.0e+6 | 1414 | 223 | 1468.844824306 | 1468.844824306 | sim | 0 | 0 | 0.00e+0 | 1.0386301 | -93.717822 | -0.0662685   [sum v_p = 258; p divergentes do conjunto = 0]
+3e+6 | 6.0e+6 | 2449 | 363 | 2738.395851339 | 2738.395851339 | sim | 0 | 0 | 0.00e+0 | 1.1179454 | 31.957957 | 0.0130468   [sum v_p = 435; p divergentes do conjunto = 0]
+1e+8 | 2.0e+8 | 14142 | 1663 | 15951.926727339 | 15951.926727339 | sim | 0 | 0 | 0.00e+0 | 1.1279716 | 326.300262 | 0.0230729   [sum v_p = 1928; p divergentes do conjunto = 0]
+1e+10 | 2.0e+10 | 141421 | 13132 | 157007.731560629 | 157007.731560629 | sim | 0 | 0 | 0.00e+0 | 1.1102123 | 751.466903 | 0.0053137   [sum v_p = 14632; p divergentes do conjunto = 0]
+1e+12 | 2.0e+12 | 1414213 | 108108 | 1567745.165830118 | 1567745.165830118 | sim | 0 | 0 | 0.00e+0 | 1.1085632 | 5182.519256 | 0.0036646   [sum v_p = 119498; p divergentes do conjunto = 0]
+1e+14 | 2.0e+14 | 14142135 | 918738 | 15657583.158659108 | 15657583.158659108 | sim | 0 | 0 | 0.00e+0 | 1.1071583 | 31956.692914 | 0.0022597   [sum v_p = 1013024; p divergentes do conjunto = 0]
+1e+15 | 2.0e+15 | 44721359 | 2702357 | 49472220.327141039 | 49472220.327141039 | sim | 0 | 0 | 0.00e+0 | 1.1062325 | 59650.828380 | 0.0013338   [sum v_p = 2976733; p divergentes do conjunto = 0]
+4e+15 | 8.0e+15 | 89442719 | 5186735 | 98918772.356496468 | 98918772.356496468 | sim | 0 | 0 | 0.00e+0 | 1.1059455 | 93633.358974 | 0.0010469   [sum v_p = 5711415; p divergentes do conjunto = 0]
+
+Leitura da ultima coluna: (lnA - sqrtN*C_inf)/sqrtN = C(N) - C_inf. Se tende a 0, a diferenca em relacao ao limite e o(sqrt N).
+n = 3e6: lnA/sqrt(2n) = 1.117945 (dossie C-091 registra ~1.14 em n<=3M; limite 1.1048986)
+
+Leitura alternativa (prosa de P-012: 'B_n = prod_{sqrt(2n) < p <= 2n} p'): ln A' := ln binom - [theta(2n) - theta(sqrt(2n))]
+n | ln binom(2n,n) (soma exata de v_p ln p, todos p<=2n) | theta(2n)-theta(sqrt2n) | ln A' | ln A'/sqrt(2n)
+1e+3 | 1382.2680 | 1902.7291 | -520.4611 | -11.6379
+1e+4 | 13857.7661 | 19678.6660 | -5820.8999 | -41.1600
+1e+5 | 138623.1073 | 199099.8289 | -60476.7216 | -135.2301
+1e+6 | 1386286.8810 | 1997242.1599 | -610955.2789 | -432.0106
+1e+7 | 13862934.9798 | 19991453.9198 | -6128518.9400 | -1370.3785

@@ -166,6 +166,10 @@ Nota datada, aplicada pelo `revisor-integrador` (`integrador-t301`) como entregu
 - **Errata (L1) segue aberta.** Nenhuma errata achada nas fontes abertas; dos 11 citantes do OpenAlex, 5 fechados e 5 abertos **não obtidos em forma extraível** (a tentativa do crítico: 403, página vazia, PDF de imagem); a ausência **não está estabelecida**. O vão é `OP-1009`. A rota LWY **não conta** como método alternativo independente.
 - **Estado.** `T-301` `concluida` (`tarefas.js verify`: `status concluida`, `events 9`). A barra de `AGENTS.md` §2.5: condições 1 a 4 conferidas na entrega; a criação do dossiê, se ainda conferir no instante, é ato posterior pelo rito de `research/governanca/protocolos/claim-nativo.md`, e se acontecer fica registrada no histórico do próprio dossiê. A forma e H1\* continuam **hipótese do Guilherme Farias Lima**; crédito externo a J. W. Sander (H1\*, Crelle 430) e a A. Sárközy (`η(1/2)`, 1985, via Sander, Mathematika 39). `originalidade: nao_avaliada`.
 
+### Atualização C-113 (2026-11-26): claim nativo criado em `research/evidencias/brain/C-113/evidencia.md`
+
+Nota datada, aplicada pelo `revisor-integrador` (`integrador-t301`). O dossiê `C-113` (`afirmacao_condicional`, `apoiado`, `R3`, `originalidade: nao_avaliada`) existe pelo rito de `research/governanca/protocolos/claim-nativo.md`, a partir do candidato aceito de `T-301`. Foi criado uma primeira vez e **desfeito no mesmo dia** porque `npm test` reprovava com 81 claims contra 80 (`OP-1011`); resolvida por `T-302`, foi recriado, com as conferências do §6 refeitas no instante (histórico do dossiê, entradas 1 e 2). R3 aqui é dedução condicional revista mais reprodução da consequência, não limite verificado numericamente; L1 segue aberta (`OP-1009`). A forma e H1\* continuam **hipótese do Guilherme Farias Lima**; crédito a J. W. Sander (Crelle 430) e A. Sárközy (1985, via Sander).
+
 ## Técnicas descartadas
 
 <!-- Append-only. Cada linha: técnica, por que falhou, e onde está a evidência.

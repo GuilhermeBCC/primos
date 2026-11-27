@@ -9,7 +9,7 @@ autoria: Guilherme Farias Lima
 
 > GERADO AUTOMATICAMENTE. Nao editar; nao e fonte cientifica.
 
-- Claims: 80
+- Claims: 81
 - Confirmados: 72
 - Parciais: 4
 - Retratados: 4
@@ -32,11 +32,11 @@ autoria: Guilherme Farias Lima
 
 - nas duas camadas: **76**
 - so no legado, ainda sem dossie em `research/`: **4** — C-012, C-013, C-083, C-044
-- so em `research/`, sem linha no `REGISTRY`: **0**
+- so em `research/`, sem linha no `REGISTRY`: **1** — C-113
 
 > **Quando a leitura do legado pode cair:** quando as duas listas acima ficarem vazias
 > E todas as entidades estiverem em fase `migrada`. As duas condicoes, nao uma. Hoje
-> falta dossie em `research/` para 4 claim(s), e nenhuma das 635 entidades do manifesto alcancou a fase `migrada`
+> falta dossie em `research/` para 4 claim(s) e 1 claim(s) existem so em `research/`, sem linha no `REGISTRY`, e nenhuma das 635 entidades do manifesto alcancou a fase `migrada`
 > — a promocao tem comando proprio desde 2026-08-31 (`migrar.js promote`) e e ato do
 > revisor-integrador, nao desta projecao.
 

@@ -4,11 +4,11 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: pesquisa
-estado: aberta
+estado: aceita
 origem: T-291
 papel_alvo: agente-cientifico
 criado_em: 2026-11-24
-atualizado_em: 2026-11-24
+atualizado_em: 2026-11-27
 ---
 
 # OP-993 — Ler Sander 1992 (Mathematika 39 Teorema 1; J. reine angew. Math. 430 Teorema 3) como fonte do caso theta=1/2 de C_inf e de H1; copia aberta no repositorio de Hannover
@@ -39,4 +39,9 @@ Abandona se o enunciado do Teorema 3 exigir `x` em uma classe que exclui `⌊θ_
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Aceita pelo planejador em 2026-11-27.** Pronta para o `revisor-integrador` fazer `aceita → encerrada`.
+
+- **Critério:** pergunta 4 e pergunta 1: o critério de morte da OP ("vira citação se a soma parcial fechar") foi exercido por `T-298` e a pergunta está respondida; nada a executar.
+- **Artefato:** `research/tarefas/T-298/outbox/resultado.md` (`RES-T-298` §5, parecer `RC-T-298`), consumido por `research/evidencias/brain/C-113/evidencia.md` (linhas 51 e 60, "Sander, Crelle 430, Teorema 3").
+- **Fato e comando:** `grep -m1 -n -E "^estado_operacional" research/tarefas/T-298/tarefa.md` devolveu `7:estado_operacional: concluida`; `grep -n -E "Sander" research/evidencias/brain/C-113/evidencia.md` acha as linhas 33, 51, 60. O desfecho (citação, `δ` não efetivo, correção `A(X,Y)` na §2 e não na §3) está no "Andamento 2026-11-24 — T-298" desta OP, que li inteiro.
+- **Nota para o integrador:** a OP-993 foi uma **leitura**; verificar se o critério "vira citação" se satisfaz por leitura reconferida e não só por transcrição (§5 do protocolo: não vale se o critério só foi satisfeito por leitura).

@@ -4,10 +4,10 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: aceita
 origem: T-292
 criado_em: 2026-11-23
-atualizado_em: 2026-11-23
+atualizado_em: 2026-11-27
 ---
 
 # OP-985 — Vao de literatura: corpos de Ma-Wu (Period. Math. Hung. 83, 2021) e de LWY publicado (Indag. Math. 33, 2022) nao obtidos; so o dono, por acesso institucional, os abre
@@ -105,4 +105,9 @@ T-292, conferida pelo crítico. Falta só fechar o tipo I por fonte lida ou por 
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Aceita pelo planejador em 2026-11-27.** Não pronta para encerrar: o vão segue aberto.
+
+- **Critério:** pergunta 3 (artefato existe ou é produzível?) e a barra de oportunidade registrada: o vão é real e ainda vale **por outro motivo** que o original: a rota LWY é a única candidata a método independente de Sander/Karatsuba, e o `C-113` declara (linhas 82 e 97) que ela segue condicional a preprint v1 com Ma–Wu e LWY publicado não lidos. Fechar o vão é pré-condição para essa rota subir de "não conta" para "método alternativo".
+- **Escopo remanescente:** Ma–Wu (Period. Math. Hung. 83, eq. (5.16)), LWY publicado (Indag. Math. 33), Graham–Kolesnik A.6 e Vaughan 1980. Vaaler e G–K págs. 6–9 já estão fechados (`T-294`, `RC-T-294`).
+- **Fato e comando:** `grep -n -E "Ma–Wu|OP-985" research/evidencias/brain/C-113/evidencia.md` acha as linhas 97 (e `OP-985` citada) com os itens abertos; li o Andamento de `T-294` desta OP que lista o que continua aberto.
+- **Dependência:** quem tem acesso institucional (o dono) abre os PDFs; sem isso a execução do agente é impossível (HTTP 403, tentativa por contorno negada).

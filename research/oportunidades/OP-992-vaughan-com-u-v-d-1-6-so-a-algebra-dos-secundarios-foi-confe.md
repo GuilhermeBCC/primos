@@ -4,12 +4,12 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: pesquisa
-estado: aberta
+estado: aceita
 origem: T-295
 destino: lab
 papel_alvo: agente-cientifico
 criado_em: 2026-11-23
-atualizado_em: 2026-11-23
+atualizado_em: 2026-11-27
 ---
 
 # OP-992 — Vaughan com U = V = D^(1/6): so a algebra dos secundarios foi conferida em T-295; K* e Lambda_0 de RES-T-292 4.3 (b)-(f) nao foram refeitos com M pequeno
@@ -36,4 +36,9 @@ Morre se, para algum `(d, M)` com `d ∈ [3/7, 1/2]` e `D^(1/6)/2 ≤ M ≤ D^(1
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Aceita pelo planejador em 2026-11-27.** Prioridade baixa (classe 3, sem urgência); não encerrar.
+
+- **Critério:** seis perguntas: (1) critérios vivos: o critério de morte (algum `(d, M)` com `K*` fora de `[1, H'M]`) não foi tocado por `T-298`, que provou H1* por outra via; (2) há critério de morte falseável; (3) artefato produzível (BigInt, frações exatas, porte de `expoentes-cadeia.js`); (4) não duplica (busca da própria OP); (5) o conserto está nomeado; (6) cabe num ciclo.
+- **Por que ainda vale:** é o único passo que faria a prova própria de H1* (rota LWY/Vaughan) ficar sem o deslocamento de `RES-T-292` §4.1, e a rota é a candidata a tirar o `C-113` da dependência de Sander/Karatsuba (`C-113` linhas 82 e 97). Não é obsoleta por `T-298`, só deixa de ser caminho necessário.
+- **Ressalva:** `T-292` e `T-295` falharam; se a rota LWY inteira for abandonada (por decisão do dono ou por `OP-985` negativo), esta OP vira candidata a recusa, e o planejador seguinte deve reler este parágrafo.
+- **Fato e comando:** `grep -m1 -n -E "^estado_operacional" research/tarefas/T-295/tarefa.md` devolveu `falhou`; leitura de `OP-992` inteira confirma o critério de morte intacto.

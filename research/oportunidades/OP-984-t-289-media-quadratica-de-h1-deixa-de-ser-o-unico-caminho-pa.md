@@ -4,11 +4,11 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: recusada
 origem: T-290
 papel_alvo: diretor
 criado_em: 2026-11-23
-atualizado_em: 2026-11-23
+atualizado_em: 2026-11-27
 ---
 
 # OP-984 — T-289 (media quadratica de H1) deixa de ser o unico caminho para a forma fechada: LWY Prop 4.1 a cobre se a citacao passar na verificacao T-292
@@ -35,4 +35,8 @@ Conferido em research/oportunidades: OP-982 e OP-983 (origem T-288) tratam de ou
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Recusada pelo planejador em 2026-11-27.** Reversível pelo dono.
+
+- **Critério:** pergunta 1 (critério de morte já disparado diante da evidência escrita) e pergunta 4. A OP é de prioridade condicionada a "se a Prop. 4.1 de LWY sobreviver a T-292"; o critério de morte dela diz "morre se T-292 reprovar".
+- **Motivo:** a condição morreu e a pergunta que a OP queria decidir foi respondida por outro caminho. `T-292` terminou `falhou`; `T-295` também. A forma fechada não ficou sem H1: ficou com H1* por Sander 1992 (`T-298`, `RC-T-298`), e `T-289` deixou de ser o único caminho por essa via, não pela LWY. Executar o que ela pede não decide nada. A rota LWY como prova independente continua viva em `OP-992` e `OP-985`, aceitas hoje; nada se perde ao recusar esta.
+- **Fato e comando:** `grep -m1 -n -E "^estado_operacional" research/tarefas/T-292/tarefa.md research/tarefas/T-295/tarefa.md` devolveu `falhou` nos dois; `grep -n -E "T-289 deixa de ser o único caminho" research/oportunidades/OP-981-*.md` acha o Andamento de T-298 que registra isso. `T-289` segue `estado_operacional: criada` (`grep -m1 -n -E "^estado_operacional" research/tarefas/T-289/tarefa.md`).

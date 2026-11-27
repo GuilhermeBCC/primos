@@ -206,3 +206,4 @@
 {"numero":107,"id":"Z-107","evento":"reserva","em":"2026-11-27T18:21:49.830Z"}
 {"numero":108,"id":"Z-108","evento":"reserva","em":"2026-11-27T19:09:44.664Z"}
 {"numero":null,"id":"Z-107","evento":"resolvida","de":"aberta","ator":"integrador-t305","motivo":"integrador-t305: node test/run.js -> tests 557 pass 549 fail 0 skipped 8, incluindo T-305 Z-107 com o ataque a\\|b; celula() de projetar-espinha.js escapa a barra antes do pipe; artefato produzido por executor-t305 (projetar-espinha.diff.txt e claims-nativos.test.diff.txt). RC-T-305 mediu 16 de 16 valores hostis voltando identicos.","op":null,"em":"2026-11-27T19:16:00.547Z"}
+{"numero":109,"id":"Z-109","evento":"reserva","em":"2026-11-27T21:05:04.023Z"}

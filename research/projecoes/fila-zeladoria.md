@@ -11,7 +11,7 @@ atualizado_em: 2026-11-27
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 7.** Esta fila termina toda rodada em zero — ver
+**Abertas: 8.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
@@ -23,6 +23,7 @@ atualizado_em: 2026-11-27
 | Z-103 | `tarefas.js` | Quanto da latencia de tarefas.js transition e pareceresEm, e se vale restringir a varredura a research/revisoes |
 | Z-104 | `validar.js` | validar.js nao confere se o alvo (wikilink) do front matter de um dossie resolve |
 | Z-108 | `MANIFESTO.md` | saidasDoContrato compara MANIFESTO.md com caixa e pode liberar nome que o contrato manda nao entregar ou nome reservado do Windows |
+| Z-109 | `oportunidades.js` | Falta subcomando oportunidades.js aceitar e tarefas.js create nao grava vinculo OP->tarefa: OP aberta resolvida nao tem saida por ferramenta e tarefa feita a mao nunca move a OP |
 
 ## Fechadas: 101
 

@@ -6518,3 +6518,92 @@ test("T-307: encerrar so aceita aberta, aceita e em_tarefa, e so do revisor-inte
   const g = fixture("encerrada");
   assert.throws(() => encerrarOportunidade("OP-950", { motivo, artefato, papel: "revisor-integrador", raiz: g.raiz }), /ja esta encerrada/);
 });
+
+// T-308 (Z-109 parte a, OP-1018 leitura C). `aberta -> aceita` era a unica aresta da secao 5 de
+// `oportunidades.md` sem comando: nenhum arquivo de `research/ferramentas/` escrevia
+// `estado: aceita` (medido por `T-308/outbox/codigo/medir-escritores-aceita.js`). O teste trava
+// a aresta nova: `aberta` aceita com `--papel planejador` e grava estado, data e historico no
+// mesmo ato; as cinco outras origens, a falta de motivo, a falta de papel e outro papel sao
+// recusadas sem tocar o arquivo nem o historico; parecer bloqueante aberto contra a origem
+// recusa, e `--mesmo-com-parecer` o supera dizendo isso no historico.
+test("T-308: aceitar so sai de aberta, so do planejador, com motivo, e escreve estado e historico no mesmo ato (oportunidades.md §5)", (t) => {
+  const { aceitarOportunidade } = require("../ferramentas/oportunidades.js");
+  const motivo = "T-308: criterio de DEC-004 satisfeito e destino tarefa";
+  const fixture = (estado, origem = "fixture sem tarefa") => {
+    const raiz = temporaryRoot(t);
+    const ops = path.join(raiz, "research", "oportunidades");
+    fs.mkdirSync(ops, { recursive: true });
+    const arquivo = path.join(ops, "OP-951-causa.md");
+    fs.writeFileSync(arquivo, `---\nid: OP-951\ntipo_documento: investigacao.oportunidade\nestado_documental: ativo\nestado: ${estado}\norigem: ${origem}\ncriado_em: 2026-11-01\natualizado_em: 2026-11-01\n---\n\n# OP-951 causa\n`);
+    const log = arquivo.replace(/\.md$/, ".log.md");
+    fs.writeFileSync(log, "# Historico\n\n## Entradas\n\n| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |\n|--:|------|-------|--------|--------------|--------------|---------------|\n");
+    return { raiz, arquivo, log };
+  };
+  const estadoDe = (arquivo) => (fs.readFileSync(arquivo, "utf8").match(/^estado: (.+)$/m) || [])[1];
+  const intacta = (f, estado, rotulo) => {
+    assert.equal(estadoDe(f.arquivo), estado, `${rotulo}: o estado nao pode mudar`);
+    assert.match(fs.readFileSync(f.arquivo, "utf8"), /^atualizado_em: 2026-11-01$/m, `${rotulo}: atualizado_em nao pode mudar`);
+    assert.doesNotMatch(fs.readFileSync(f.log, "utf8"), /oportunidades\.js aceitar/, `${rotulo}: recusa nao grava historico`);
+  };
+
+  // aberta + planejador + motivo: aceita, e o ato escreve estado, data e a linha do historico juntos
+  const ok = fixture("aberta");
+  const feito = aceitarOportunidade("OP-951", { motivo, papel: "planejador", raiz: ok.raiz });
+  assert.equal(feito.id, "OP-951");
+  assert.equal(feito.estado_anterior, "aberta");
+  assert.equal(feito.estado, "aceita");
+  assert.equal(estadoDe(ok.arquivo), "aceita");
+  assert.doesNotMatch(fs.readFileSync(ok.arquivo, "utf8"), /^atualizado_em: 2026-11-01$/m, "atualizado_em tem de avancar no mesmo ato");
+  const historico = fs.readFileSync(ok.log, "utf8");
+  assert.match(historico, /planejador \| oportunidades\.js aceitar \| reclassificacao \|/, "o ato grava historico com papel, origem e tipo");
+  assert.ok(historico.includes(motivo), "o --motivo vai para a linha do historico");
+
+  // as cinco origens que nao sao `aberta`: recusa nomeando aresta e secao, ate com o papel certo
+  for (const estado of ["aceita", "em_tarefa", "sem_desfecho", "recusada", "encerrada"]) {
+    const f = fixture(estado);
+    assert.throws(
+      () => aceitarOportunidade("OP-951", { motivo, papel: "planejador", raiz: f.raiz }),
+      (e) => e.message.includes(`${estado} -> aceita`) && /oportunidades\.md secao 5/.test(e.message),
+      `${estado} -> aceita tem de ser recusada nomeando aresta e secao`,
+    );
+    intacta(f, estado, estado);
+  }
+
+  // motivo ausente, curto ou so "true" da CLI: recusa
+  for (const ruim of [undefined, null, "", "curto", "true"]) {
+    const f = fixture("aberta");
+    assert.throws(() => aceitarOportunidade("OP-951", { motivo: ruim, papel: "planejador", raiz: f.raiz }), /--motivo obrigatorio/, `motivo ${JSON.stringify(ruim)}`);
+    intacta(f, "aberta", `motivo ${JSON.stringify(ruim)}`);
+  }
+
+  // papel ausente e papel diferente (rotulo declarado, comparado como texto): recusa nomeando o exigido
+  for (const papel of [undefined, null, "", "revisor-integrador", "agente-cientifico", "Planejador"]) {
+    const f = fixture("aberta");
+    assert.throws(
+      () => aceitarOportunidade("OP-951", { motivo, papel, raiz: f.raiz }),
+      (e) => /--papel planejador/.test(e.message) && (papel ? e.message.includes(`'${papel}'`) : /ausente/.test(e.message)),
+      `papel ${JSON.stringify(papel)}`,
+    );
+    intacta(f, "aberta", `papel ${JSON.stringify(papel)}`);
+  }
+
+  // id fora do formato e OP inexistente
+  assert.throws(() => aceitarOportunidade("951", { motivo, papel: "planejador", raiz: ok.raiz }), /--id obrigatorio/);
+  assert.throws(() => aceitarOportunidade("OP-952", { motivo, papel: "planejador", raiz: ok.raiz }), /nao encontrada/);
+
+  // parecer bloqueante aberto contra a tarefa de origem: recusa como encerrar recusa; o contorno
+  // exige --mesmo-com-parecer e deixa a marca no historico
+  const bloqueada = fixture("aberta", "T-960 (diretor)");
+  const revisoes = path.join(bloqueada.raiz, "research", "revisoes");
+  fs.mkdirSync(revisoes, { recursive: true });
+  fs.writeFileSync(path.join(revisoes, "RC-T-960.md"), "---\nid: RC-T-960\ntipo_documento: avaliacao.revisao_critica\nestado_documental: ativo\nalvo_entidade: T-960\nseveridade: bloqueante\nestado: aberta\n---\n\n# RC-T-960\n");
+  assert.throws(
+    () => aceitarOportunidade("OP-951", { motivo, papel: "planejador", raiz: bloqueada.raiz }),
+    (e) => /RC-T-960/.test(e.message) && /reavaliado/.test(e.message),
+  );
+  intacta(bloqueada, "aberta", "parecer bloqueante");
+  const porCima = aceitarOportunidade("OP-951", { motivo, papel: "planejador", mesmoComParecer: true, raiz: bloqueada.raiz });
+  assert.deepEqual(porCima.pareceres, ["RC-T-960"]);
+  assert.equal(estadoDe(bloqueada.arquivo), "aceita");
+  assert.ok(fs.readFileSync(bloqueada.log, "utf8").includes("RC-T-960"), "o parecer superado tem de ficar no historico");
+});

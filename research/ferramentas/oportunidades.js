@@ -514,6 +514,59 @@ function marcarSemDesfecho(id, { motivo, tarefa, papel, raiz = projectRoot() } =
   return { id, arquivo: path.relative(raiz, arquivo).split(path.sep).join("/"), tarefa, estado_anterior: anterior, estado: "sem_desfecho" };
 }
 
+// T-308 (Z-109 parte a, `OP-1018`). A aresta `aberta -> aceita` de `oportunidades.md` secao 5 era
+// a unica sem comando: nenhum arquivo de `research/ferramentas/` escrevia `estado: aceita`
+// (medido por `T-308/outbox/codigo/medir-escritores-aceita.js`; `planejar.marcarEmTarefa` salta
+// de `aberta` direto para `em_tarefa`). Quem decidia aceitar sem criar tarefa na hora editava o
+// campo a mao — estado sem rastro, o defeito que `encerrar` e `sem-desfecho` ja fecharam.
+//
+// No molde de `marcarSemDesfecho`: estado, `atualizado_em` e a linha do `.log.md` no MESMO ato.
+// `--motivo` e o criterio declarado que a secao 5 pede (`DEC-004`). `--papel planejador` e rotulo
+// declarado, comparado como texto, como `encerrar` faz desde `T-307`: a ferramenta nao autentica
+// quem o escreve, e a separacao de atores continua sendo do rito. Origem unica: `aberta`. As
+// outras cinco recusam nomeando aresta e secao — `aceita` repetida, `em_tarefa`, `sem_desfecho`,
+// `recusada` e `encerrada` ja passaram por uma decisao, e voltar a `aceita` seria criar arestas
+// que a norma nao escreve (`sem_desfecho` nao volta sozinha; `aceita -> recusada` segue sem decisao).
+// O portao de parecer bloqueante e o de `encerrar`, com o mesmo contorno `--mesmo-com-parecer`.
+const PAPEL_QUE_ACEITA = "planejador";
+function aceitarOportunidade(id, { motivo, papel, mesmoComParecer, raiz = projectRoot() } = {}) {
+  if (!new RegExp("^OP-\\d{3,}$").test(String(id || ""))) throw new Error("--id obrigatorio no formato OP-NNN");
+  if (!motivo || String(motivo).trim().length < 20) throw new Error("--motivo obrigatorio, minimo 20 caracteres: o criterio de aceite declarado (DEC-004)");
+  if (papel !== PAPEL_QUE_ACEITA) {
+    throw new Error(id + ": aceitar exige --papel " + PAPEL_QUE_ACEITA + " (research/governanca/protocolos/oportunidades.md secao 5; DEC-004); recebido: " + (papel ? "'" + papel + "'" : "ausente"));
+  }
+  const dir = path.join(raiz, "research", "oportunidades");
+  const nome = fs.readdirSync(dir).find((a) => a.startsWith(id + "-") && a.endsWith(".md") && !a.endsWith(".log.md"));
+  if (!nome) throw new Error("oportunidade nao encontrada: " + id);
+  const arquivo = path.join(dir, nome);
+  const record = parseMarkdownFile(arquivo).metadata || {};
+  const anterior = String(record.estado || "");
+  if (anterior !== "aberta") {
+    throw new Error(id + ": aresta " + (anterior || "(sem estado)") + " -> aceita nao existe em research/governanca/protocolos/oportunidades.md secao 5; aceitar so sai de aberta.");
+  }
+  const { alvo, pareceres } = pareceresBloqueantesDaOrigem(record, raiz);
+  if (pareceres.length && mesmoComParecer !== true) {
+    throw new Error([
+      "ha " + pareceres.length + " parecer(es) bloqueante(s) aberto(s) contra " + alvo,
+      "que esta oportunidade cita na origem: " + pareceres.map((p) => p.id).join(", ") + ".",
+      "Reconfira antes de aceitar: se a causa que o parecer mediu foi consertada, o parecer",
+      "precisa ser reavaliado, e nao esquecido. Para aceitar assim mesmo, use",
+      "--mesmo-com-parecer true e diga no --motivo por que o parecer nao impede.",
+    ].join(" "));
+  }
+  let texto = fs.readFileSync(arquivo, "utf8");
+  texto = texto.replace(new RegExp("^estado:\\s*.+$", "m"), "estado: aceita")
+    .replace(new RegExp("^atualizado_em:\\s*.+$", "m"), "atualizado_em: " + dataLocal());
+  fs.writeFileSync(arquivo, texto, "utf8");
+  const sufixo = pareceres.length ? " [aceita com " + pareceres.length + " parecer(es) bloqueante(s) aberto(s): " + pareceres.map((p) => p.id).join(", ") + "]" : "";
+  try {
+    appendHistory(arquivo, { motivo: String(motivo).trim() + sufixo, papel, origem: "oportunidades.js aceitar", tipo: "reclassificacao" });
+  } catch (error) {
+    console.error("[OPORTUNIDADES] historico nao registrado para " + id + ": " + error.message);
+  }
+  return { id, arquivo: path.relative(raiz, arquivo).split(path.sep).join("/"), estado_anterior: anterior, estado: "aceita", alvo, pareceres: pareceres.map((p) => p.id) };
+}
+
 // A fila de oportunidades e SO CIENCIA (regra do dono, 2026-08-26). Ferramenta do proprio
 // fluxo, norma, processo e texto sao da zeladoria. A regra existia so dentro de
 // `zeladoria.js criar` — que recusa o que nao e dela — e nada nesta ponta. Resultado medido no
@@ -663,6 +716,16 @@ function main(argv) {
     console.log(`historico escrito no mesmo ato em ${r.arquivo.replace(/\.md$/, ".log.md")}`);
     return 0;
   }
+  if (command === "aceitar") {
+    const r = aceitarOportunidade(options.id !== "true" ? options.id : null, {
+      motivo: options.motivo !== "true" ? options.motivo : null,
+      papel: options.papel !== "true" ? options.papel : null,
+      mesmoComParecer: options["mesmo-com-parecer"] === "true" || options["mesmo-com-parecer"] === true,
+    });
+    console.log(`${r.id}: ${r.estado_anterior} -> ${r.estado}${r.pareceres.length ? " (por cima de " + r.pareceres.join(", ") + ")" : ""}`);
+    console.log(`historico escrito no mesmo ato em ${r.arquivo.replace(/\.md$/, ".log.md")}`);
+    return 0;
+  }
   if (command === "listar") {
     // Os dois filtros existem porque a ordem do despertar passou a citar este comando: ela
     // cabe 12 oportunidades e diz quantas ficaram de fora, e "veja o resto" so vale se o
@@ -684,7 +747,7 @@ function main(argv) {
   // A enumeracao aqui e PROSA, e prosa nao aparece na varredura literal da lista de estados —
   // foi por isso que ela ficou fora dos "4 pontos" de `DEC-006` secao 4 e entrou pelo
   // inventario de T-170. `sem_desfecho` entra na lista de `--estado` junto com as outras.
-  console.log("uso: oportunidades.js <criar|fila|listar|encerrar|sem-desfecho|aferir|gravar-medicao> [--titulo T] [--tipo pesquisa|defeito|registro] [--origem O] [--destino tarefa|lab] [--papel-alvo P] [--estado aberta|aceita|em_tarefa|sem_desfecho|recusada|encerrada] [--id OP-NNN] [--tarefa T-NNN] [--motivo M] [--artefato A: obrigatorio em encerrar, o que resolveu a OP] [--papel P: quem age em encerrar/sem-desfecho; sem ela o historico grava 'sistema' e o ator se perde] [--mesmo-com-parecer true]");
+  console.log("uso: oportunidades.js <criar|fila|listar|aceitar|encerrar|sem-desfecho|aferir|gravar-medicao> [--titulo T] [--tipo pesquisa|defeito|registro] [--origem O] [--destino tarefa|lab] [--papel-alvo P] [--estado aberta|aceita|em_tarefa|sem_desfecho|recusada|encerrada] [--id OP-NNN] [--tarefa T-NNN] [--motivo M] [--artefato A: obrigatorio em encerrar, o que resolveu a OP] [--papel P: quem age em aceitar/encerrar/sem-desfecho; aceitar exige planejador (aberta -> aceita, --motivo = criterio), encerrar exige revisor-integrador; sem ela o historico de sem-desfecho grava 'sistema' e o ator se perde] [--mesmo-com-parecer true: vale em aceitar e encerrar]");
   return 1;
 }
 
@@ -697,4 +760,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { rotaDoTitulo, encerrarOportunidade, marcarSemDesfecho, pareceresBloqueantesDaOrigem, CLASSES_DEFEITO, STATES, TYPES, aferirFila, createOpportunity, gravarMedicao, listOpportunities, main, renderQueue, reserveId, writeQueue };
+module.exports = { rotaDoTitulo, aceitarOportunidade, encerrarOportunidade, marcarSemDesfecho, pareceresBloqueantesDaOrigem, CLASSES_DEFEITO, STATES, TYPES, aferirFila, createOpportunity, gravarMedicao, listOpportunities, main, renderQueue, reserveId, writeQueue };

@@ -4,7 +4,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-12
-atualizado_em: 2026-09-01
+atualizado_em: 2026-11-27
 ---
 
 # Papel: planejador
@@ -188,6 +188,15 @@ Uma tarefa via `node research/ferramentas/planejar.js`, com:
 
 Escreva o "não faça". Metade dos defeitos que esta arquitetura registrou vieram de alguém
 fazendo o adjacente razoável em vez do pedido.
+
+### Aceitar sem criar a tarefa agora
+
+Quando a decisão é só **aceitar** a oportunidade e a tarefa fica para outra rodada, o ato é
+`node research/ferramentas/oportunidades.js aceitar --id OP-NNN --motivo "<critério declarado>" --papel planejador`
+(`aberta → aceita`, [[research/governanca/protocolos/oportunidades.md]] §5). O `--motivo` é o
+critério que a §2 exige, escrito; sem ele o comando recusa. Não edite o campo `estado` à mão:
+o comando grava estado, data e histórico no mesmo ato. Quando você cria a tarefa na hora, o
+`planejar.js` já leva a oportunidade a `em_tarefa` e este comando não se aplica.
 
 ## 6. Limite
 

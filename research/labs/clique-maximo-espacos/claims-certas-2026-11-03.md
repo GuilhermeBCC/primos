@@ -3515,6 +3515,46 @@ Próximo teste, se o dono quiser: um critério de corte que aceite até c vizinh
 > - **M248 (redação).** De novo o teste é ω(V), com W = V, e não o número de uma aresta. A nota da §86 já corrigiu isso. "Faixa
 >   do B&B direto, ou acima" só se sustenta com folga em 6 G(30,0.7) com triângulos.
 
+## 88. Corte que aceita até c vizinhos comuns, contra o adversário (acréscimo de 2026-11-27)
+
+Ordem do dono em chat, 2026-11-27 ("Sim, testar"). É o "próximo teste" da §87. **Sem revisor ainda:** o limite de uso da
+sessão acabou antes.
+
+**O que mudou.** `experimentos/aresta-pedacos-exato.js` ganhou `CORTE=c`: corta a ausência com até c vizinhos comuns no
+complemento (c = 0 é o da §84). A exatidão não depende do critério, só os ramos. Ganhou também `ROTULOS=1`: cada pedaço na
+ordem dos rótulos, para tirar o efeito de ordem da M247. Conferência: `CORTE=c ROTULOS=1 CONFERE=1` dá 500 de 500 para
+c = 0, 1, 2, 4. Sem as opções, o pior grafo segue dando 9362938.
+
+**Como se mediu.** Os 18 grafos de `c81/g3`, c = 0, 1, 2, `ROTULOS=1 SO_PEDACOS=1 CAP=2e10`, `timeout 2700` (segundos),
+3 por vez → `c81/p88.txt`; resumo por `c81/r88.js`.
+
+| grafo | c = 0 | c = 1 | c = 2 |
+|---|---|---|---|
+| 6 plantado(40,0.7,11) controle | 9325148 | 11962356 | 11962356 |
+| 6 plantado cereja | 137097059 | 6906184 | 793317 |
+| 6 plantado triângulo | 281938640 | 40278629 | 860031 |
+| 6 G(40,0.7) controle | 149577 | 11354067 | 11354067 |
+| 6 G(40,0.7) cereja | > 2e10 | 6389862 | 944120 |
+| 6 G(40,0.7) triângulo | > 2e10 | 57105975 | 843425 |
+| 4 plantado(50,0.7,13) controle | 507269223 | 72082778 | 72082778 |
+| 4 plantado cereja | 65117693 | 13138752 | 2100214 |
+| 4 plantado triângulo | 9829576 | 2118341 | 2118341 |
+| 6 G(30,0.7) triângulo | 7144494471 | 72415579 | tempo |
+| as outras 8 de G(30,0.7) | de 31867461 a 5756241931 | tempo | tempo |
+
+("tempo" = passou de 2700 s sem acabar; a de 8 G(30,0.7) com triângulos morreu por tempo também com c = 0. ω igual ao da
+§86/§87 em todos os que acabaram.)
+
+**M249.** Nas famílias de peças de 40 e 50 vértices, c = 2 vê a junção mesmo com o adversário: 12 pedaços de no máximo 39
+nas de 6 peças de 40, e o pior delas cai de mais de 2e10 (c = 0) para 72082778.
+
+**M250.** Nas de peças G(30,0.7), c ≥ 1 não acaba em 2700 s em 17 de 18 rodadas. [hipotese] Nas peças pequenas, muitas
+ausências de dentro têm ≤ 2 vizinhos comuns, o corte vira centenas de cortes e os ramos explodem (o tempo vai para a
+enumeração, que não é consulta). Não medido o número de ramos ali.
+
+**M251.** [juizo] Nenhum c serve a todas as famílias: c = 0 perde para o adversário, c ≥ 1 explode nas peças pequenas. O c
+teria de depender do grafo (por exemplo, da densidade das peças). Não testado.
+
 ## Próximo passo
 
 - Nos sorteados densos, o custo está no descascar de nível 2 (milhares de escadas). Medir se um teto mais barato

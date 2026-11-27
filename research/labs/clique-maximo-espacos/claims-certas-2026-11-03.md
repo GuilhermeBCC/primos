@@ -3426,6 +3426,74 @@ Próximo teste: o mesmo método contra um adversário, junções com arestas tir
 >   - Contra a descida sozinha, sem struction (127719858276, M216), o pior caso por pedaços é 0.0040 (`node -e`).
 >   - Os dois piores casos são de grafos diferentes. "Correr os dois" é conta, não corrida medida.
 
+## 87. ω por pedaços contra um adversário (acréscimo de 2026-11-27)
+
+Ordem do dono em chat, 2026-11-27 ("Sim, testar"). É o "próximo teste" da §86.
+
+**O adversário.** O corte da §84 só corta ausências **sem** vizinho comum no complemento. O adversário tira as 20
+arestas entre peças de modo que cada uma tenha vizinho comum. A opção nova `ADVERSARIO` de `experimentos/corrida-final.js`
+(`perturbaAdv`) faz isso de dois jeitos:
+- **cereja**: y numa peça, x e z não vizinhos noutra; tira xy e zy (10 vezes);
+- **triangulo**: x, y, z em três peças; tira xy, xz e yz (6 vezes, mais 1 cereja).
+
+Desligado, nada muda: o grafo de controle gravado com a corrida nova é byte a byte o de `c81/g2` (`cmp`). Os três jeitos
+tiram as mesmas 20 arestas em número: a contagem de arestas é igual nos três, em cada família (`node -e` sobre os JSON).
+
+**Como se mediu.** As 6 famílias que mandaram na §86, com os dois adversários, gravadas por
+`ADVERSARIO=<modo> DUMP=c81/g3 node corrida-final.js P:6:40:0.7:11,P:4:50:0.7:13,J:4:30:0.7,J:6:30:0.7,J:8:30:0.7,J:6:40:0.7`.
+- Por pedaços: `SO_PEDACOS=1 CAP=2e10 node experimentos/aresta-pedacos-exato.js inteiro <json>`, 3 por vez →
+  `c81/p87-ped.txt`.
+- SEL+X direto: `CAP=2e10 node experimentos/literatura-consultas.js SEL+X <json>`, 3 por vez → `c81/p87-dir.txt`.
+- O controle é a §86 (`p85-70.txt`, `p85-6.txt`). S + descida **não** foi medido nos adversários.
+
+| família | modo | pedaços (maior) | por pedaços | SEL+X direto | razão |
+|---|---|---|---|---|---|
+| 4 G(30,0.7) | controle | 6 (59) | 370605240 | 10028478 | 36.9553 |
+| | cereja | 4 (117) | 49621820 | 20910063 | 2.3731 |
+| | triângulo | 5 (116) | 114012828 | 15460242 | 7.3746 |
+| 4 plantado(50,0.7,13) | controle | 3 (100) | 504637350 | 13300349 | 37.9417 |
+| | cereja | 1 (200) | 73412594 | 65097793 | 1.1277 |
+| | triângulo | 1 (200) | 10926155 | 9809676 | 1.1138 |
+| 6 G(30,0.7) | controle | 9 (88) | 204011114 | 4665526211 (§82) | — |
+| | cereja | 7 (146) | 613589826 | 1109294585 | 0.5531 |
+| | triângulo | — | > 2e10 | 982498679 | > 20.36 |
+| 6 G(40,0.7) | controle | 6 (40) | 151094 | > 1.3e11 (§82) | — |
+| | cereja | — | > 2e10 | > 2e10 | — |
+| | triângulo | — | > 2e10 | > 2e10 | — |
+| 6 plantado(40,0.7,11) | controle | 6 (40) | 9362938 | 82283385 | 0.1138 |
+| | cereja | 1 (240) | 446952229 | 137068379 | 3.2608 |
+| | triângulo | 1 (240) | 973849193 | 281909960 | 3.4545 |
+| 8 G(30,0.7) | controle | 15 (58) | 36232219 | 127835305353 (§82) | — |
+| | cereja | 10 (175) | 5358574214 | > 2e10 | < 0.27 |
+| | triângulo | — | > 2e10 | > 2e10 | — |
+
+(razões por `node -e`; ω igual nos 7 em que os dois terminaram)
+
+**M244.** O adversário quebra o método. Nos 12 grafos adversários, o pior caso por pedaços passa de 2e10 consultas em 4.
+Na §86, nos 70, o pior era 504637350; 2e10 é 39.6 vezes isso. Com o adversário, o corte junta as peças: o maior pedaço vai
+de 40 para 240 na junção de 6 plantado(40,0.7,11).
+
+**M245.** Contra o SEL+X direto, por pedaços perde em 6 dos 7 em que os dois terminaram (de 1.1138 a 7.3746 vezes) e ganha
+em 1 (0.5531). Na junção de 6 G(30,0.7) com triângulos, perde por mais de 20.36 vezes. Na de 8 G(30,0.7) com cerejas, ganha
+(5358574214 contra mais de 2e10).
+
+**M246.** O adversário também é difícil para o SEL+X direto: 4 dos 12 passam de 2e10. Na junção de 6 G(40,0.7), o controle
+já passava de 1.3e11 (§82). Então o adversário não cria grafos que só o método novo acha difíceis. Ele tira do método novo a
+vantagem que ele tinha.
+
+**M247.** [leitura, não medido] Com um pedaço só (as linhas "1 (200)" e "1 (240)"), por pedaços deveria custar o SEL+X direto
+mais a partição. Mas custa de 1.1138 a 3.4545 vezes o direto. Lendo `aresta-pedacos-exato.js`, o pedaço único entra na ordem
+da busca em profundidade da partição, e não na ordem dos rótulos. O SEL+X depende da ordem de entrada nos desempates. Isso
+seria a mesma fraqueza da §50 (teto que depende dos rótulos). Não testado.
+
+**M248.** [juizo] O ganho da §86 dependia do critério de corte acertar a montagem. Um adversário que tira as mesmas 20 arestas,
+só que com vizinho comum no complemento, devolve o pior caso para a faixa do B&B direto, ou acima. A pergunta da etapa 4
+("o número da aresta vê a junção?") fica assim: o critério "sem vizinho comum" vê a junção quando o ruído entre peças é
+espalhado; ruído arrumado o esconde. Ver a junção nesse caso pede outro critério, por exemplo cortes que tolerem poucos
+vizinhos comuns. Não testado.
+
+Próximo teste, se o dono quiser: um critério de corte que aceite até c vizinhos comuns, contra este mesmo adversário.
+
 ## Próximo passo
 
 - Nos sorteados densos, o custo está no descascar de nível 2 (milhares de escadas). Medir se um teto mais barato

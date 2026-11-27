@@ -110,7 +110,11 @@ const CASOS_GUARDA = [
   { nome: "K0 controle: conforme (parecer.ator == ator_critico; evento.ator == integrador, distinto dos dois)", spec: { n: 901, eventoAtor: "integ-c" }, antes: null, esperado: null },
   { nome: "P1 ator do parecer difere de ator_critico", spec: { n: 902, eventoAtor: "integ-c", parecer: [{ ator: "outro-x" }] }, antes: null, esperado: "ator_critico crit-b difere do ator do parecer" },
   { nome: "P2 parecer sem campo ator", spec: { n: 903, eventoAtor: "integ-c", parecer: [{}] }, antes: null, esperado: "ator_critico crit-b difere do ator do parecer" },
-  { nome: "P3 controle: dois pareceres com o mesmo id, um deles do ator_critico (rodada r1 de outro ator + r2 do critico)", spec: { n: 904, eventoAtor: "integ-c", parecer: [{ ator: "outro-x" }, { ator: "crit-b" }] }, antes: null, esperado: null },
+  { nome: "B3 dois pareceres de mesmo id e alvo, um do ator_critico e outro do EXECUTOR (RC-T-304 achado 1; com `some` passava)", spec: { n: 904, eventoAtor: "integ-c", parecer: [{ ator: "crit-b" }, { ator: "exec-a" }] }, antes: null, esperado: "difere do ator do parecer" },
+  { nome: "B3b o mesmo, com o parecer do executor primeiro (a ordem dos arquivos nao decide)", spec: { n: 909, eventoAtor: "integ-c", parecer: [{ ator: "exec-a" }, { ator: "crit-b" }] }, antes: null, esperado: "difere do ator do parecer" },
+  { nome: "B3c controle: dois pareceres de mesmo id e alvo, ambos do ator_critico", spec: { n: 910, eventoAtor: "integ-c", parecer: [{ ator: "crit-b" }, { ator: "crit-b" }] }, antes: null, esperado: null },
+  { nome: "B14 ator_executor presente mas VAZIO (parser devolve {}, truthy; RC-T-304 achado 2)", spec: { n: 911, eventoAtor: "integ-c", dossie: { ator_executor: "" } }, antes: null, esperado: "sem campo ator_executor" },
+  { nome: "B14b rascunho_sha256 presente mas VAZIO", spec: { n: 912, eventoAtor: "integ-c", dossie: { rascunho_sha256: "" } }, antes: null, esperado: "sem campo rascunho_sha256" },
   { nome: "E1 evento de conformidade com ator == ator_executor", spec: { n: 905, eventoAtor: "exec-a" }, antes: null, esperado: "ator_executor" },
   { nome: "E2 evento de conformidade com ator == ator_critico", spec: { n: 906, eventoAtor: "crit-b" }, antes: null, esperado: "ator_critico" },
   { nome: "E3 evento de conformidade sem campo ator", spec: { n: 907 }, antes: null, esperado: "sem ator" },
@@ -209,6 +213,19 @@ function espinha(copia) {
   };
 }
 
+// RC-T-304 achado 4: nativo com valor hostil (pipe, objeto) nao desalinha a tabela da espinha. Devolve {linha, pedacos}.
+function espinhaPipe(copia) {
+  const limpa = montarFixture(copia, { n: 995, dossie: { estado_epistemico: "apoiado | confirmado | `x`", tarefa_origem: "T-900 |", tipo_enunciado: "" } });
+  let linha = null;
+  try {
+    const r = spawnSync(process.execPath, ["research/ferramentas/projetar-espinha.js"], { cwd: copia, encoding: "utf8", maxBuffer: 1 << 28 });
+    const f = fs.readFileSync(path.join(copia, "research", "projecoes", "fronteiras.md"), "utf8");
+    linha = f.split("\n").find((l) => l.startsWith("| `C-995`")) || null;
+    if (r.status !== 0) linha = `exit ${r.status}: ${r.stderr}`;
+  } finally { limpa(); spawnSync(process.execPath, ["research/ferramentas/projetar-espinha.js"], { cwd: copia, encoding: "utf8" }); }
+  return { linha, pedacos: linha ? linha.split(/(?<!\\)\|/).length : 0 };
+}
+
 // ---- fases --------------------------------------------------------------------------------------------------
 
 function dossies(copia) {
@@ -302,6 +319,9 @@ function fase(copia, saida, { aplicar, diffDir, manifesto, base }) {
   say(`- exit ${e.code}; saida: ${e.saida.replace(/\n/g, " / ")}`);
   say(`- sha256 (LF) de fronteiras.md: ${e.sha_fronteiras}; de objetivos.md: ${e.sha_objetivos}`);
   say(`- projecoes citam C-113: ${e.cita_c113}; secao "Claims nativos" presente: ${e.secao_nativos}; ${e.claims_projetados}`);
+  const pipe = espinhaPipe(copia);
+  say(`- pipe: nativo C-995 com \`estado_epistemico: apoiado | confirmado | x\`, \`tarefa_origem: T-900 |\` e \`tipo_enunciado:\` vazio: pedacos entre barras nao escapadas = ${pipe.pedacos} (esperado 9 = 7 celulas); linha: \`${pipe.linha}\``);
+  if (aplicar && (pipe.pedacos !== 9 || /\[object Object\]/.test(String(pipe.linha)))) { say("- FALHOU: o pipe desalinhou a tabela da espinha"); falhas += 1; }
   say(`- sha256 (LF) da parte dos LEGADOS (sem linhas de digest, sem a secao de nativos): fronteiras ${e.sha_legados_fronteiras}; objetivos ${e.sha_legados_objetivos}`);
   say(`- sha256 (LF) de index.md de projetar.js: ${sha(lf(r.index))}; de index.html sem a linha do nativo: ${sha(lf(r.html.split("\n").filter((l) => !r.nativos.some((c) => l.includes(`<td>${c.id}</td>`))).join("\n")))}`);
   if (aplicar && baseTxt) {

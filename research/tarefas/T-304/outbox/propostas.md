@@ -40,3 +40,8 @@ decididas: 3
 - **encaminhada** 1 (a guarda (d) confere so a PRESENCA de rascunho_sha256, nunca o valor): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe nao-classificada'
 - **encaminhada** 3 (Wikilink de norma normativa para o protocolo de claim nativo derruba a montagem de qualquer bundle): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe nao-classificada'
 - **recusada** 2 (a guarda nao cruza ator_criacao com nada que o fluxo grave): nao selecionada pelo revisor
+
+### oportunidade: a guarda e a projecao leem campo de front matter como texto sem validar o tipo (RC-T-304 achados 2, 3 e 4, mesmo defeito de fundo)
+- tipo: defeito
+- classe: nao-classificada
+- porque: apos a reentrega de T-304 os oito campos exigem texto nao vazio e a espinha escapa celula, mas o `ator` do parecer e do evento ainda e comparado como `String` crua: `ator: Exec-A` (caixa) ou lista em evento FORJADO escapam do cruzamento (RC-T-304 achado 3, declarado como limite em `claim-nativo.md`). Normalizar (`trim().toLowerCase()` e exigir `typeof` string) exige decidir a norma de normalizacao de ator em todo o fluxo, nao so aqui. O evento real e gerado pelo sistema com `ator` escalar (`T-301/eventos/000009`: `ator: integrador-t301`). Criterio de morte sugerido: morre se a normalizacao acusar o C-113 ou algum evento real de aceite.

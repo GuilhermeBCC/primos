@@ -1,8 +1,8 @@
 diff --git a/research/ferramentas/projetar-espinha.js b/research/ferramentas/projetar-espinha.js
-index 0a41372f..49714f5b 100644
+index 0a41372f..f611e2eb 100644
 --- a/research/ferramentas/projetar-espinha.js
 +++ b/research/ferramentas/projetar-espinha.js
-@@ -56,6 +56,50 @@ function lerEspinha() {
+@@ -56,6 +56,58 @@ function lerEspinha() {
    return { claims, retratacoes };
  }
  
@@ -34,6 +34,14 @@ index 0a41372f..49714f5b 100644
 +  return nativos;
 +}
 +
++// RC-T-304 achado 4: valor de front matter e texto nao confiavel numa celula de tabela. Escapa `|`, colapsa espacos e quebras, e trata
++// objeto, lista ou vazio como traco (o parser devolve `{}` para chave sem valor).
++function celula(v) {
++  if (typeof v !== "string" && typeof v !== "number" && typeof v !== "boolean") return "—";
++  const t = String(v).replace(/\s+/g, " ").trim().replace(/\|/g, "\\|");
++  return t === "" ? "—" : t;
++}
++
 +function renderizarNativos(nativos) {
 +  if (!nativos.length) return [];
 +  const linhas = [
@@ -45,7 +53,7 @@ index 0a41372f..49714f5b 100644
 +    "| claim | origem | estado epistemico | rigor | tipo de enunciado | estado documental | tarefa de origem |",
 +    "|---|---|---|---|---|---|---|",
 +  ];
-+  for (const n of nativos) linhas.push(`| \`${n.id}\` | ${n.origem} | ${n.epistemico} | ${n.rigor} | ${n.enunciado} | ${n.documental} | ${n.tarefa} |`);
++  for (const n of nativos) linhas.push(`| \`${n.id}\` | ${[n.origem, n.epistemico, n.rigor, n.enunciado, n.documental, n.tarefa].map(celula).join(" | ")} |`);
 +  linhas.push("");
 +  return linhas;
 +}
@@ -53,7 +61,7 @@ index 0a41372f..49714f5b 100644
  // O escopo vive no corpo do dossie, na secao `Estado legado` escrita por `prepare-claim`.
  // Falha alto se faltar: um escopo silenciosamente ausente sairia da projecao sem deixar
  // rastro, e uma fronteira que perde claim sem aviso e pior que uma projecao que nao roda.
-@@ -93,7 +137,14 @@ function digest(dossies) {
+@@ -93,7 +145,14 @@ function digest(dossies) {
    return hash.digest("hex");
  }
  
@@ -69,7 +77,7 @@ index 0a41372f..49714f5b 100644
    const linhas = [
      "---",
      `id: ${id}`,
-@@ -112,6 +163,7 @@ function renderizar({ titulo, id, prefixo, grupos, total, fonteDigest, naoDeriva
+@@ -112,6 +171,7 @@ function renderizar({ titulo, id, prefixo, grupos, total, fonteDigest, naoDeriva
      `- escopos \`${prefixo}\` presentes na espinha: **${grupos.size}**`,
      `- claims projetados: **${total}**`,
      `- digest da fonte: \`${fonteDigest}\``,
@@ -77,7 +85,7 @@ index 0a41372f..49714f5b 100644
      "",
    ];
    if (naoDerivavel) linhas.push(naoDerivavel, "");
-@@ -124,6 +176,7 @@ function renderizar({ titulo, id, prefixo, grupos, total, fonteDigest, naoDeriva
+@@ -124,6 +184,7 @@ function renderizar({ titulo, id, prefixo, grupos, total, fonteDigest, naoDeriva
      }
      linhas.push("");
    }
@@ -85,7 +93,7 @@ index 0a41372f..49714f5b 100644
    return linhas.join("\n");
  }
  
-@@ -132,17 +185,18 @@ function projetar() {
+@@ -132,17 +193,18 @@ function projetar() {
    const fonteDigest = digest([...claims, ...retratacoes]);
    const fronteiras = agrupar(claims, "F-");
    const objetivos = agrupar(claims, "O-");
@@ -106,7 +114,7 @@ index 0a41372f..49714f5b 100644
        // O dossie carrega um unico `Escopo`; a relacao objetivo->fronteira so existe no
        // documento legado. Declarar a lacuna e mais honesto que ir busca-la em `obsidian/`.
        naoDerivavel: "> **Nao derivavel da espinha:** a relacao objetivo -> fronteira. O dossie de claim\n"
-@@ -153,16 +207,16 @@ function projetar() {
+@@ -153,16 +215,16 @@ function projetar() {
    ];
    fs.mkdirSync(SAIDA, { recursive: true });
    for (const [arquivo, conteudo] of arquivos) fs.writeFileSync(arquivo, conteudo, "utf8");

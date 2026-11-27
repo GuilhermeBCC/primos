@@ -1,7 +1,7 @@
 # Ensaio T-304 — FASE 2: com os diffs aplicados
 
 ## 0. Instrumento e ground truth
-- Node v26.7.0; git version 2.47.1.windows.2; plataforma win32; copia em C:\Users\guilh\AppData\Local\Temp\claude\0a824a9529cd4241\872ed86d-6b7d-4e5c-88e1-210d20e5c593\scratchpad\t304\A (fora do repositorio)
+- Node v26.7.0; git version 2.47.1.windows.2; plataforma win32; copia em C:\Users\guilh\AppData\Local\Temp\claude\0a824a9529cd4241\872ed86d-6b7d-4e5c-88e1-210d20e5c593\scratchpad\t304\N (fora do repositorio)
 - .git na copia: true
 - sha256 de ferramentas/testes/C-113/protocolo copiados contra o manifesto de montagem: conferidas 17, divergentes 0
 - diffs aplicados (git apply -p1, --check antes): brain-file-backend.test.diff.txt, claim-nativo.diff.txt, claims-nativos.test.diff.txt, evidencia.schema.diff.txt, guardas-superficie.diff.txt, projetar.diff.txt
@@ -24,7 +24,11 @@
 | K0 controle: conforme (parecer.ator == ator_critico; evento.ator == integrador, distinto dos dois) | 0 | — | 0 | ok |
 | P1 ator do parecer difere de ator_critico | 1 | ator_critico crit-b difere do ator do parecer RC-T-902 (outro-x) | 0 | ok |
 | P2 parecer sem campo ator | 1 | ator_critico crit-b difere do ator do parecer RC-T-903 (sem ator) | 0 | ok |
-| P3 controle: dois pareceres com o mesmo id, um deles do ator_critico (rodada r1 de outro ator + r2 do critico) | 0 | — | 0 | ok |
+| B3 dois pareceres de mesmo id e alvo, um do ator_critico e outro do EXECUTOR (RC-T-304 achado 1; com `some` passava) | 1 | ator_critico crit-b difere do ator do parecer RC-T-904 (crit-b, exec-a) | 0 | ok |
+| B3b o mesmo, com o parecer do executor primeiro (a ordem dos arquivos nao decide) | 1 | ator_critico crit-b difere do ator do parecer RC-T-909 (exec-a, crit-b) | 0 | ok |
+| B3c controle: dois pareceres de mesmo id e alvo, ambos do ator_critico | 0 | — | 0 | ok |
+| B14 ator_executor presente mas VAZIO (parser devolve {}, truthy; RC-T-304 achado 2) | 1 | claim nativo (sem legado_id) sem campo ator_executor | 0 | ok |
+| B14b rascunho_sha256 presente mas VAZIO | 1 | claim nativo (sem legado_id) sem campo rascunho_sha256 | 0 | ok |
 | E1 evento de conformidade com ator == ator_executor | 1 | ator do conformidade_evento (exec-a) e o ator_executor; a condicao 4 exige ator distinto do executor | 0 | ok |
 | E2 evento de conformidade com ator == ator_critico | 1 | ator do conformidade_evento (crit-b) e o ator_critico; a condicao 4 exige ator distinto do critico | 0 | ok |
 | E3 evento de conformidade sem campo ator | 1 | conformidade_evento sem ator; a condicao 4 exige conferir o ator do evento de aceite contra ator_executor e ator_critico | 0 | ok |
@@ -53,6 +57,7 @@
 - exit 0; saida: espinha: 75 claims, 13 retratacoes / fronteiras: 9  objetivos: 1  nativos: 1 / gerado: research/projecoes/fronteiras.md / gerado: research/projecoes/objetivos.md
 - sha256 (LF) de fronteiras.md: 944c9f47ddc833be10fac9370956cd31946575ed1dd1c1376bcbba956e05415c; de objetivos.md: cfe0776a18ec626b0e4604da895ef1ebe2bff87455a86f8b092e247b95b596f9
 - projecoes citam C-113: true; secao "Claims nativos" presente: true; claims projetados: **71** | claims projetados: **4**
+- pipe: nativo C-995 com `estado_epistemico: apoiado | confirmado | x`, `tarefa_origem: T-900 |` e `tipo_enunciado:` vazio: pedacos entre barras nao escapadas = 9 (esperado 9 = 7 celulas); linha: `| `C-995` | nativa | apoiado \| confirmado \| `x` | R3 | — | ativo | T-900 \| |`
 - sha256 (LF) da parte dos LEGADOS (sem linhas de digest, sem a secao de nativos): fronteiras a7e4aa7ce8d618098b4ccc8dac606827248dffb72eaf6697740fa4eed6c95344; objetivos f3ebeb8f990f2f6091c3ba931d28c37edbf09642075b5ac232753a57ade6163f
 - sha256 (LF) de index.md de projetar.js: cae1ac0d2ec269ac25852158af622ccb1938f89728ec36fa04252a354cf5d02b; de index.html sem a linha do nativo: fc749aef2fb5051382d7aaea4708a69378f4483e0b240699949805dcae1e4ed2
 - fronteiras legados: antes a7e4aa7ce8d6 depois a7e4aa7ce8d6 -> IGUAL

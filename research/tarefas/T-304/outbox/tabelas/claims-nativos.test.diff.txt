@@ -1,5 +1,5 @@
 diff --git a/research/testes/claims-nativos.test.js b/research/testes/claims-nativos.test.js
-index 5a7691c0..7f7ea6e8 100644
+index 5a7691c0..4944ddf0 100644
 --- a/research/testes/claims-nativos.test.js
 +++ b/research/testes/claims-nativos.test.js
 @@ -38,7 +38,9 @@ const cabecalho = (extra = {}) => {
@@ -25,14 +25,21 @@ index 5a7691c0..7f7ea6e8 100644
    return { root, issues: () => { const i = []; const n = g.conferirClaimsNativos(root, i); return { i, n }; }, limpar: () => fs.rmSync(root, { recursive: true, force: true }) };
  }
  const com = (opts, fn) => () => { const f = fixture(opts); try { fn(f); } finally { f.limpar(); } };
-@@ -93,6 +98,65 @@ test("T-300 (d): parecer com alvo_entidade de outra tarefa reprova", com({ extra
+@@ -93,6 +98,84 @@ test("T-300 (d): parecer com alvo_entidade de outra tarefa reprova", com({ extra
  test("T-300 (d): executor igual ao critico reprova", com({ extra: { ator_critico: "exec-a" } }, (f) => acusa(f.issues().i, "tres atores distintos")));
  test("T-300 (d): criador igual ao executor reprova", com({ extra: { ator_criacao: "exec-a" } }, (f) => acusa(f.issues().i, "tres atores distintos")));
  
 +// ---- T-304 (OP-1008): a guarda cruza o ATOR do parecer e o ATOR do evento com os atores do dossie ----
 +test("T-304 OP-1008: ator do parecer diferente de ator_critico reprova", com({ parecerAtor: "outro-x" }, (f) => { acusa(f.issues().i, "ator_critico crit-b difere do ator do parecer RC-T-900 (outro-x)"); }));
 +test("T-304 OP-1008: parecer sem campo ator reprova (nao ha ator a cruzar)", com({ parecerAtor: null }, (f) => acusa(f.issues().i, "difere do ator do parecer RC-T-900 (sem ator)")));
-+test("T-304 OP-1008: dois pareceres de mesmo id (rodadas), um deles do ator_critico, passam", com({ pareceres: [{ ator: "outro-x" }, { ator: "crit-b" }] }, (f) => assert.deepEqual(f.issues().i, [])));
++test("T-304 OP-1008 B3 (RC-T-304 achado 1): dois pareceres de mesmo id e alvo, um do ator_critico e outro do EXECUTOR, reprova", com({ pareceres: [{ ator: "crit-b" }, { ator: "exec-a" }] }, (f) => acusa(f.issues().i, "ator_critico crit-b difere do ator do parecer RC-T-900 (crit-b, exec-a)")));
++test("T-304 OP-1008 B3 (inverso): o parecer do executor vindo primeiro tambem reprova (a ordem dos arquivos nao decide)", com({ pareceres: [{ ator: "exec-a" }, { ator: "crit-b" }] }, (f) => acusa(f.issues().i, "difere do ator do parecer RC-T-900")));
++test("T-304 OP-1008 B3 (controle): dois pareceres de mesmo id e alvo, ambos do ator_critico, passam", com({ pareceres: [{ ator: "crit-b" }, { ator: "crit-b" }] }, (f) => assert.deepEqual(f.issues().i, [])));
++// RC-T-304 achado 2 (B14): presenca = texto nao vazio; chave sem valor devolve `{}` do parser, que e truthy
++for (const campo of ["ator_executor", "ator_critico", "ator_criacao", "rascunho_sha256", "tarefa_origem"]) {
++  test(`T-304 B14: ${campo} presente mas VAZIO reprova como campo ausente`, com({ extra: { [campo]: "" } }, (f) => acusa(f.issues().i, `sem campo ${campo}`)));
++}
++test("T-304 B14: ator_executor com lista (nao texto) reprova", com({ extra: { ator_executor: "[exec-a, exec-z]" } }, (f) => { const i = f.issues().i; assert(i.length >= 1, JSON.stringify(i)); }));
 +test("T-304 OP-1008: ator do evento de conformidade igual a ator_executor reprova", com({ eventoMeta: "tarefa_id: T-900\nestado_destino: concluida\nator: exec-a" }, (f) => acusa(f.issues().i, "e o ator_executor")));
 +test("T-304 OP-1008: ator do evento de conformidade igual a ator_critico reprova", com({ eventoMeta: "tarefa_id: T-900\nestado_destino: concluida\nator: crit-b" }, (f) => acusa(f.issues().i, "e o ator_critico")));
 +test("T-304 OP-1008: evento de conformidade sem ator reprova", com({ eventoMeta: "tarefa_id: T-900\nestado_destino: concluida" }, (f) => acusa(f.issues().i, "conformidade_evento sem ator")));
@@ -68,7 +75,7 @@ index 5a7691c0..7f7ea6e8 100644
 +
 +// ---- T-304 (item 5): projetar-espinha.js lista o nativo, sem escopo, e nao toca nos legados ----
 +test("T-304 projetar-espinha: lerNativos lista so dossie sem legado_id (parser: legado_id com recuo e legado), pula pasta fora do padrao e dossie ilegivel", () => {
-+  const espinha = require(process.env.ESPINHA || "../ferramentas/projetar-espinha.js");
++  const espinha = require("../ferramentas/projetar-espinha.js");
 +  const raiz = fs.mkdtempSync(path.join(os.tmpdir(), "t304-esp-"));
 +  try {
 +    const w = (pasta, txt) => { fs.mkdirSync(path.join(raiz, pasta), { recursive: true }); fs.writeFileSync(path.join(raiz, pasta, "evidencia.md"), txt); };
@@ -86,6 +93,18 @@ index 5a7691c0..7f7ea6e8 100644
 +    assert.match(txt, /## Claims nativos — 1 claim\(s\), sem escopo/);
 +    assert.match(txt, /\| `C-200` \| nativa \| apoiado \| R3 \| afirmacao_condicional \| ativo \| T-900 \|/);
 +  } finally { fs.rmSync(raiz, { recursive: true, force: true }); }
++});
++
++test("T-304 projetar-espinha (RC-T-304 achado 4): renderizarNativos escapa pipe, colapsa espacos e trata objeto, lista e vazio como traco", () => {
++  const espinha = require("../ferramentas/projetar-espinha.js");
++  const linhas = espinha.renderizarNativos([{ id: "C-200", origem: "nativa", epistemico: "apoiado | confirmado | `x`", rigor: "R3", enunciado: {}, documental: ["a", "b"], tarefa: "T-900 |\n   x" }]);
++  const linha = linhas.find((l) => l.startsWith("| `C-200`"));
++  assert(linha, "linha do nativo");
++  const celulas = linha.split(/(?<!\\)\|/);
++  assert.equal(celulas.length, 9, `7 celulas (9 pedacos entre barras nao escapadas), achou ${celulas.length}: ${linha}`);
++  assert.match(linha, /apoiado \\\| confirmado \\\| `x`/);
++  assert.match(linha, /\| — \| — \| T-900 \\\| x \|$/, "objeto e lista viram traco; quebra e espacos colapsam");
++  assert.doesNotMatch(linha, /\[object Object\]|a,b/);
 +});
 +
  test("T-300 projetar.js: renderHtml aceita claim so_research com text null (antes: TypeError)", () => {

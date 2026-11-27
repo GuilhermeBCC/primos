@@ -1,4 +1,4 @@
-# Medicao do item 5 (projetar-espinha.js) sobre a copia, com os diffs aplicados; as 4 primeiras linhas valem para o original, que nao foi tocado nestas funcoes
+# Medicao do item 5 (projetar-espinha.js) sobre a copia NOVA (N), com os diffs aplicados; as 4 primeiras linhas valem para o original, que nao foi tocado nestas funcoes
 dossie medido: research/evidencias/brain/C-113/evidencia.md (copia)
 linhas de propriedade.md que comecam por "| C-113 |": 0  (denominador: 75 linhas "| C-NNN |")
 controle positivo: linhas "| C-112 |": 1
@@ -7,18 +7,18 @@ corpo do C-113 casa /^-\s*Escopo:\s*(\S+)\s*$/m: false
 escopoDe(C-113): research/evidencias/brain/C-113/evidencia.md: dossie sem 'Escopo' na secao Estado legado
 lerNativos() existe: true; devolve C-113
 
-# Fase 1 (original), trecho da saida do ensaio:
-45:## 5. projetar-espinha.js (roda NA COPIA; o PROJECT_ROOT dele e a copia)
-48:- projecoes citam C-113: false; secao "Claims nativos" presente: false; claims projetados: **71** | claims projetados: **4**
+# Fase 1 (original), trecho:
+52:- projecoes citam C-113: false; secao "Claims nativos" presente: false; claims projetados: **71** | claims projetados: **4**
 
 # Fase 2 (com diff), trecho:
 14:- dossies C-* em research/evidencias/brain: 77; com legado_id (parser metadata.js): 76; nativos: 1 (C-113)
-53:- exit 0; saida: espinha: 75 claims, 13 retratacoes / fronteiras: 9  objetivos: 1  nativos: 1 / gerado: research/projecoes/fronteiras.md / gerado: research/projecoes/objetivos.md
-55:- projecoes citam C-113: true; secao "Claims nativos" presente: true; claims projetados: **71** | claims projetados: **4**
-58:- fronteiras legados: antes a7e4aa7ce8d6 depois a7e4aa7ce8d6 -> IGUAL
-59:- objetivos legados: antes f3ebeb8f990f depois f3ebeb8f990f -> IGUAL
-60:- index.md: antes cae1ac0d2ec2 depois cae1ac0d2ec2 -> IGUAL
-61:- index.html sem nativo: antes fc749aef2fb5 depois fc749aef2fb5 -> IGUAL
+57:- exit 0; saida: espinha: 75 claims, 13 retratacoes / fronteiras: 9  objetivos: 1  nativos: 1 / gerado: research/projecoes/fronteiras.md / gerado: research/projecoes/objetivos.md
+59:- projecoes citam C-113: true; secao "Claims nativos" presente: true; claims projetados: **71** | claims projetados: **4**
+60:- pipe: nativo C-995 com `estado_epistemico: apoiado | confirmado | x`, `tarefa_origem: T-900 |` e `tipo_enunciado:` vazio: pedacos entre barras nao escapadas = 9 (esperado 9 = 7 celulas); linha: `| `C-995` | nativa | apoiado \| confirmado \| `x` | R3 | —
+63:- fronteiras legados: antes a7e4aa7ce8d6 depois a7e4aa7ce8d6 -> IGUAL
+64:- objetivos legados: antes f3ebeb8f990f depois f3ebeb8f990f -> IGUAL
+65:- index.md: antes cae1ac0d2ec2 depois cae1ac0d2ec2 -> IGUAL
+66:- index.html sem nativo: antes fc749aef2fb5 depois fc749aef2fb5 -> IGUAL
 
 # Secao gerada em fronteiras.md da copia:
 ## Claims nativos — 1 claim(s), sem escopo

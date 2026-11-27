@@ -4,7 +4,7 @@ tipo_documento: governanca.protocolo
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-10
-atualizado_em: 2026-10-04
+atualizado_em: 2026-11-27
 ---
 
 # Protocolo de detecção e fila de oportunidades
@@ -92,8 +92,8 @@ artefato onde a oportunidade apareceu — sem isso ela vira folclore em três se
 
 ## 5. Estados
 
-`aberta → aceita → em_tarefa → encerrada`, `aceita → encerrada`, `em_tarefa → sem_desfecho`, e
-`aberta → recusada`.
+`aberta → aceita → em_tarefa → encerrada`, `aceita → encerrada`, `aberta → encerrada`,
+`em_tarefa → sem_desfecho`, e `aberta → recusada`.
 
 - **`aceita`** e **`recusada`** são decisões do `planejador` (`DEC-004`), tomadas com
   critério declarado. O dono pode reverter qualquer uma, e não é esperado para nenhuma;
@@ -101,14 +101,23 @@ artefato onde a oportunidade apareceu — sem isso ela vira folclore em três se
   elaborada — mas **silêncio não é recusa**. Item parado sem decisão trava a fila e é
   exatamente o que a retrospectiva vai cobrar;
 - **`encerrada`** exige apontar o que a resolveu.
-- **`aceita → encerrada` é ato do `revisor-integrador`, e de nenhum outro papel.** Vale para
-  oportunidade aceita que um artefato já resolveu sem que ela fosse origem `em_tarefa` de
-  tarefa. Exige três provas, escritas no papel
+- **`aberta → encerrada` e `aceita → encerrada` são ato do `revisor-integrador`, e de nenhum
+  outro papel** (`em_tarefa → encerrada` também: é o ato do item 10 do papel). Vale para
+  oportunidade `aberta` ou `aceita` que um artefato já resolveu sem que ela fosse origem
+  `em_tarefa` de tarefa — a `aberta` nasce de proposta, e uma tarefa feita à mão pode resolvê-la
+  sem passar pela triagem. A decisão `aceita` do `planejador` (`DEC-004`) decide **destino**, e
+  não é pré-requisito de encerrar por artefato que já existe. Exige as mesmas três provas nas
+  duas origens, escritas no papel
   ([[research/governanca/papeis/revisor-integrador.md]] §1, depois do item 10): o artefato
   existe no repositório no instante do ato; o `--motivo` nomeia o comando que reconfere ali o
   critério da própria oportunidade e a saída dele; e quem encerra não produziu o artefato. Não
   vale para oportunidade cuja tarefa derivada esteja em curso, nem quando o critério só foi
   satisfeito por leitura. Não cria `aceita → recusada`: esse rótulo segue sem decisão.
+  **`sem_desfecho` e `recusada` não têm aresta para `encerrada`.** `oportunidades.js encerrar`
+  recusa essas origens, e recusa também qualquer `--papel` diferente de `revisor-integrador`
+  (`T-307`, `OP-1018`); a recusa nomeia a aresta e esta seção. O `--papel` é rótulo declarado,
+  comparado como texto: a ferramenta não autentica quem o escreve, e a separação de atores
+  continua sendo do rito (`tarefas.js`).
 
 ### `sem_desfecho` — a saída de `em_tarefa` (`DEC-006`)
 

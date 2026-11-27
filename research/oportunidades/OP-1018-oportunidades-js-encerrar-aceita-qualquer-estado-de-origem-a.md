@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aceita
+estado: encerrada
 origem: T-305 e T-306 (integrador encerrou OP-1010, OP-1012, OP-1000, OP-982 a partir de aberta; medido por grep estado nos .md e leitura de oportunidades.js:378-410)
 papel_alvo: zelador
 criado_em: 2026-11-27

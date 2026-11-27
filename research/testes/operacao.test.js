@@ -5655,20 +5655,20 @@ test("Z-003: encerrar oportunidade nomeia os pareceres bloqueantes abertos da or
   const motivo = "a causa medida foi consertada fora da tarefa de origem";
   const artefato = "research/tarefas/T-910/outbox/resultado.md";
   assert.throws(
-    () => encerrarOportunidade("OP-910", { motivo, artefato, raiz }),
+    () => encerrarOportunidade("OP-910", { motivo, artefato, raiz, papel: "revisor-integrador" }),
     (e) => /RC-T-910/.test(e.message) && /reavaliado/.test(e.message),
   );
   // parecer resolvido: encerra sem atrito
-  const limpa = encerrarOportunidade("OP-911", { motivo, artefato, raiz });
+  const limpa = encerrarOportunidade("OP-911", { motivo, artefato, raiz, papel: "revisor-integrador" });
   assert.equal(limpa.pareceres.length, 0);
   assert.match(fs.readFileSync(path.join(ops, "OP-911-causa.md"), "utf8"), /^estado: encerrada$/m);
 
   // a saida por cima existe, mas fica escrita no historico com o id do parecer
-  const porCima = encerrarOportunidade("OP-910", { motivo, artefato, raiz, mesmoComParecer: true });
+  const porCima = encerrarOportunidade("OP-910", { motivo, artefato, raiz, mesmoComParecer: true, papel: "revisor-integrador" });
   assert.deepEqual(porCima.pareceres, ["RC-T-910"]);
   const log = fs.readFileSync(path.join(ops, "OP-910-causa.log.md"), "utf8");
   assert.ok(log.includes("RC-T-910"), "o parecer superado tem de ficar no historico");
-  assert.throws(() => encerrarOportunidade("OP-910", { motivo, artefato, raiz }), /ja esta encerrada/);
+  assert.throws(() => encerrarOportunidade("OP-910", { motivo, artefato, raiz, papel: "revisor-integrador" }), /ja esta encerrada/);
 });
 
 test("Z-003: encerrar exige id valido e motivo com substancia", (t) => {
@@ -5699,7 +5699,7 @@ test("Z-065: encerrar exige o artefato que resolveu, e o grava na linha do ato",
   // `parseArgs` transforma flag sem valor em "true": aceitar isso gravaria rastro falso
   assert.throws(() => encerrarOportunidade("OP-920", { motivo, artefato: "true", raiz }), /--artefato obrigatorio/);
 
-  const feito = encerrarOportunidade("OP-920", { motivo, artefato: "research/ferramentas/validar.js", raiz });
+  const feito = encerrarOportunidade("OP-920", { motivo, artefato: "research/ferramentas/validar.js", raiz, papel: "revisor-integrador" });
   assert.equal(feito.artefato, "research/ferramentas/validar.js");
   assert.match(fs.readFileSync(arquivo, "utf8"), /^estado: encerrada$/m);
   // o rastro vai na MESMA linha do ato que gravou o estado, e com o prefixo que a guarda de
@@ -6461,4 +6461,60 @@ test("T-177: entrega que toca arquivo ancorado so fecha com 3 linhagens com pape
   fs.utimesSync(agents, agora2, agora2);
   await transitionTask(root, "T-952", "concluida", { reason: "conformidade atestada", ator: "diretor" });
   assert.equal(readTask(root, "T-952").state.status, "concluida");
+});
+
+// T-307 (OP-1018, leitura C). `encerrarOportunidade` aceitava encerrar de qualquer estado e de
+// qualquer papel (medido antes do conserto: 5 de 5 origens; 10 chamadas em `operacao.test.js`,
+// nenhuma com papel, por `T-307/outbox/codigo/medir-chamadores-sem-papel.js`). A norma passa a
+// escrever `aberta`, `aceita` e `em_tarefa` como origens e o `revisor-integrador` como unico
+// papel. O teste trava: as tres origens aceitas COM o papel; as tres recusadas SEM papel e com
+// OUTRO papel; `sem_desfecho` e `recusada` recusadas ate com o papel certo, nomeando aresta e
+// secao; e que a OP recusada nao muda de estado nem ganha historico do ato.
+test("T-307: encerrar so aceita aberta, aceita e em_tarefa, e so do revisor-integrador (oportunidades.md §5)", (t) => {
+  const { encerrarOportunidade } = require("../ferramentas/oportunidades.js");
+  const motivo = "T-307: o artefato resolveu a oportunidade e o criterio foi reconferido";
+  const artefato = "research/ferramentas/oportunidades.js";
+  const fixture = (estado) => {
+    const raiz = temporaryRoot(t);
+    const ops = path.join(raiz, "research", "oportunidades");
+    fs.mkdirSync(ops, { recursive: true });
+    const arquivo = path.join(ops, "OP-950-causa.md");
+    fs.writeFileSync(arquivo, `---\nid: OP-950\ntipo_documento: investigacao.oportunidade\nestado_documental: ativo\nestado: ${estado}\norigem: fixture sem tarefa\ncriado_em: 2026-11-27\natualizado_em: 2026-11-27\n---\n\n# OP-950 causa\n`);
+    const log = arquivo.replace(/\.md$/, ".log.md");
+    fs.writeFileSync(log, "# Historico\n\n## Entradas\n\n| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |\n|--:|------|-------|--------|--------------|--------------|---------------|\n");
+    return { raiz, arquivo, log };
+  };
+  const estadoDe = (arquivo) => (fs.readFileSync(arquivo, "utf8").match(/^estado: (.+)$/m) || [])[1];
+  const intacta = (f, estado, rotulo) => {
+    assert.equal(estadoDe(f.arquivo), estado, `${rotulo}: o estado nao pode mudar`);
+    assert.doesNotMatch(fs.readFileSync(f.log, "utf8"), /oportunidades\.js encerrar/, `${rotulo}: recusa nao grava historico`);
+  };
+
+  for (const estado of ["aberta", "aceita", "em_tarefa"]) {
+    const f = fixture(estado);
+    // sem papel e com outro papel: recusa nomeando o papel exigido
+    assert.throws(() => encerrarOportunidade("OP-950", { motivo, artefato, raiz: f.raiz }), (e) => /--papel revisor-integrador/.test(e.message) && /ausente/.test(e.message), `${estado} sem papel`);
+    intacta(f, estado, `${estado} sem papel`);
+    assert.throws(() => encerrarOportunidade("OP-950", { motivo, artefato, papel: "planejador", raiz: f.raiz }), (e) => /--papel revisor-integrador/.test(e.message) && /'planejador'/.test(e.message), `${estado} com outro papel`);
+    intacta(f, estado, `${estado} com outro papel`);
+    // com o papel certo: encerra e grava o historico do ato
+    const feito = encerrarOportunidade("OP-950", { motivo, artefato, papel: "revisor-integrador", raiz: f.raiz });
+    assert.equal(feito.id, "OP-950");
+    assert.equal(estadoDe(f.arquivo), "encerrada", `${estado} -> encerrada tem de passar com o papel certo`);
+    assert.match(fs.readFileSync(f.log, "utf8"), /revisor-integrador \| oportunidades\.js encerrar/, `${estado}: o ato grava historico com o papel`);
+  }
+
+  for (const estado of ["sem_desfecho", "recusada"]) {
+    const f = fixture(estado);
+    assert.throws(
+      () => encerrarOportunidade("OP-950", { motivo, artefato, papel: "revisor-integrador", raiz: f.raiz }),
+      (e) => e.message.includes(`aresta ${estado} -> encerrada`) && /oportunidades\.md secao 5/.test(e.message),
+      `${estado} -> encerrada tem de ser recusada nomeando aresta e secao, ate com o papel certo`,
+    );
+    intacta(f, estado, estado);
+  }
+
+  // a guarda de duplicata continua antes da de origem: encerrada nao vira "aresta inexistente"
+  const g = fixture("encerrada");
+  assert.throws(() => encerrarOportunidade("OP-950", { motivo, artefato, papel: "revisor-integrador", raiz: g.raiz }), /ja esta encerrada/);
 });

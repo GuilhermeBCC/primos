@@ -361,6 +361,17 @@ function pareceresBloqueantesDaOrigem(record, raiz = projectRoot()) {
   return { alvo, pareceres };
 }
 
+// T-307 (OP-1018, leitura C decidida pelo planejador). `encerrarOportunidade` so recusava
+// `encerrada` e parecer bloqueante: aceitava encerrar de QUALQUER estado e de QUALQUER papel
+// (medido por `T-307/outbox/codigo/medir-origem-encerrar.js`: 5 de 5 origens aceitas; e
+// `papel || "sistema"` so ia para o historico). A norma (`oportunidades.md` §5) passa a
+// escrever tres origens para `encerrada` — `aberta`, `aceita` e `em_tarefa` — e UM papel, o
+// `revisor-integrador`, com as tres provas de `revisor-integrador.md` §1. `sem_desfecho` e
+// `recusada` nao tem aresta para `encerrada`. A decisao `aceita` do planejador (`DEC-004`) decide
+// DESTINO e nao e pre-requisito de encerrar por artefato que ja existe.
+const ORIGENS_QUE_ENCERRAM = new Set(["aberta", "aceita", "em_tarefa"]);
+const PAPEL_QUE_ENCERRA = "revisor-integrador";
+
 // Z-065. `--artefato` e obrigatorio, e nao e adorno: `oportunidade.schema.md:47` diz que
 // `estado: encerrada` EXIGE apontar o artefato que a resolveu, e ate aqui nada no caminho de
 // `encerrar` cobrava isso. O unico portao era `pareceresBloqueantesDaOrigem` (acima), e ele so
@@ -382,12 +393,19 @@ function encerrarOportunidade(id, { motivo, artefato, papel, mesmoComParecer, ra
   if (artefatoLimpo.length < 3 || artefatoLimpo === "true") {
     throw new Error("--artefato obrigatorio: \'encerrada\' e o unico estado que aponta o artefato que resolveu a oportunidade (oportunidade.schema.md:47). Passe o caminho, id ou referencia do que a resolveu — minimo 3 caracteres");
   }
+  if (papel !== PAPEL_QUE_ENCERRA) {
+    throw new Error(id + ": encerrar exige --papel " + PAPEL_QUE_ENCERRA + " (research/governanca/protocolos/oportunidades.md secao 5; research/governanca/papeis/revisor-integrador.md secao 1); recebido: " + (papel ? "'" + papel + "'" : "ausente"));
+  }
   const dir = path.join(raiz, "research", "oportunidades");
   const nome = fs.readdirSync(dir).find((a) => a.startsWith(id + "-") && a.endsWith(".md") && !a.endsWith(".log.md"));
   if (!nome) throw new Error("oportunidade nao encontrada: " + id);
   const arquivo = path.join(dir, nome);
   const record = parseMarkdownFile(arquivo).metadata || {};
   if (record.estado === "encerrada") throw new Error(id + " ja esta encerrada");
+  if (!ORIGENS_QUE_ENCERRAM.has(record.estado)) {
+    throw new Error(id + ": aresta " + (record.estado || "(sem estado)") + " -> encerrada nao existe em research/governanca/protocolos/oportunidades.md secao 5; " +
+      "encerrar so sai de " + [...ORIGENS_QUE_ENCERRAM].join(", ") + " (ato do " + PAPEL_QUE_ENCERRA + " com tres provas).");
+  }
   const { alvo, pareceres } = pareceresBloqueantesDaOrigem(record, raiz);
   if (pareceres.length && mesmoComParecer !== true) {
     const lista = pareceres.map((p) => p.id).join(", ");

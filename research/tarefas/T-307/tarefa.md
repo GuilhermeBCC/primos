@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-307
-estado_operacional: resultado_entregue
+estado_operacional: em_revisao
 papel: agente-cientifico
 classe: plataforma
 prioridade: 3
 criterio_de_morte: Morre se uma norma vigente (DEC, schema ou protocolo, citada por arquivo:linha) ja admitir aberta->encerrada por artefato para qualquer papel; entao o defeito e so de redacao do protocolo secao 5, a ferramenta fica como esta e a entrega vira nota de redacao. Falha se o diff, aplicado numa copia, quebrar algum teste existente de npm test que nao dependa da aresta removida.
 criado_em: 2026-11-27T20:31:06.886Z
-atualizado_em: 2026-11-27T20:53:05.331Z
+atualizado_em: 2026-11-27T21:02:52.994Z
 ---
 
 # T-307 — oportunidades.js encerrar passa a conferir o estado de origem segundo oportunidades.md secao 5, e os quatro encerramentos de 2026-11-27 a partir de aberta sao reconferidos (OP-1018)

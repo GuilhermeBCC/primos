@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-11-27T18:00:42-03:00 | revisor-critico | T-307 | criacao | parecer RC-T-307 criado para T-307 por critico-t307 | 61c4dbb32998 |
+| 2 | 2026-11-27 | revisor-critico | T-307 | extensao | corpo do parecer preenchido: reproducao dos diffs e da suite (558/550/0/8) em clone, achados 1 e 2 (sem comando aceitar; create nao liga OP) e leitura B como precedente | b85c7283cb54 |

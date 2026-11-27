@@ -72,7 +72,8 @@ if (process.env.CONFERE) { const r = rng(5); let ok = 0, tot = 0, comFx = 0;
     const V = [...Array(n).keys()], a = porPedacos(A, V); tot++; if (a.Fx) comFx++; if (a.w === omegaFB(A, V)) ok++; }
   console.log(`CONFERE | ${MET} por pedacos = forca bruta em ${ok} de ${tot} (com cortes entre pedacos em ${comFx})`); process.exit(0); }
 const modo = process.argv[2], arq = process.argv[3], g = JSON.parse(fs.readFileSync(arq, "utf8")), A = g.linhas.map(l => [...l].map(c => c === "1")), n = A.length;
-const linha = (rot, W) => { const t0 = Date.now(), d = direto(A, W), t1 = Date.now(), p = porPedacos(A, W), t2 = Date.now();
+const teto = f => { try { return f(); } catch (e) { if (e.constructor.name !== "Teto") throw e; return { w: "-", q: ">" + (process.env.CAP || 1.3e11), qPart: "-", qBB: "-", pedacos: "-", maior: "-", Fx: "-", ramos: "-", ramosPossiveis: "-", memo: "-" }; } }; // CAP de literatura-consultas.js
+const linha = (rot, W) => { const t0 = Date.now(), d = teto(() => direto(A, W)), t1 = Date.now(), p = teto(() => porPedacos(A, W)), t2 = Date.now();
   console.log(`PEDACOS | ${g.nome} | ${rot} | |W| ${W.length} | ${MET} | omega direto ${d.w} pedacos ${p.w} ${d.w === p.w ? "igual" : "DIFERENTE"} | consultas direto ${d.q} pedacos ${p.q} (particao ${p.qPart}, B&B ${p.qBB}) | razao ${(p.q / Math.max(d.q, 1)).toFixed(4)} | pedacos ${p.pedacos}, maior ${p.maior}, cortes ${p.Fx}, ramos ${p.ramos} de ${p.ramosPossiveis}, memo ${p.memo} | ms ${t1 - t0} / ${t2 - t1}`); return { d, p }; };
 if (modo === "inteiro") linha("inteiro", [...Array(n).keys()]);
 else { const ar = []; for (let u = 0; u < n; u++) for (let v = u + 1; v < n; v++) if (A[u][v]) ar.push([u, v]);

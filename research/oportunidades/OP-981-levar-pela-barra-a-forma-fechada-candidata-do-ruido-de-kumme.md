@@ -4,7 +4,7 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: pesquisa
-estado: aceita
+estado: encerrada
 origem: research/labs/p007-lei-parabolica-r3/forma-fechada-ruido-2026-11-23.md
 papel_alvo: agente-cientifico
 criado_em: 2026-11-23

@@ -1,0 +1,22 @@
+diff --git a/research/governanca/protocolos/oportunidades.md b/research/governanca/protocolos/oportunidades.md
+index b7b0496..d64d30c 100644
+--- a/research/governanca/protocolos/oportunidades.md
++++ b/research/governanca/protocolos/oportunidades.md
+@@ -97,6 +97,17 @@ artefato onde a oportunidade apareceu — sem isso ela vira folclore em três se
+ 
+ - **`aceita`** e **`recusada`** são decisões do `planejador` (`DEC-004`), tomadas com
+   critério declarado. O dono pode reverter qualquer uma, e não é esperado para nenhuma;
++- **`aberta → aceita` é ato com rastro, não edição à mão** (`T-308`, `Z-109` parte a):
++  `node research/ferramentas/oportunidades.js aceitar --id OP-NNN --motivo "<critério declarado>" --papel planejador`.
++  O comando escreve `estado: aceita`, `atualizado_em` e a linha do `.log.md` (origem
++  `oportunidades.js aceitar`) no mesmo ato, e recusa: `--motivo` ausente ou com menos de 20
++  caracteres; `--papel` diferente de `planejador` (rótulo declarado, comparado como texto — a
++  ferramenta não autentica quem o escreve, como em `encerrar`); qualquer origem que não seja
++  `aberta` (`aceita`, `em_tarefa`, `sem_desfecho`, `recusada`, `encerrada`), nomeando a aresta
++  e esta seção; e parecer bloqueante aberto contra a tarefa citada na `origem`, que só se
++  contorna com `--mesmo-com-parecer true` dito no `--motivo`. O caminho de
++  `planejar.js --criar` não passa por aqui: ele leva `aberta` direto a `em_tarefa` e escreve a
++  marca "Aceita pelo planejador" no corpo (`marcarEmTarefa`);
+ - **`recusada` exige motivo escrito.** Recusar é legítimo e não precisa de justificativa
+   elaborada — mas **silêncio não é recusa**. Item parado sem decisão trava a fila e é
+   exatamente o que a retrospectiva vai cobrar;

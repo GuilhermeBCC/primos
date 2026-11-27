@@ -1,0 +1,4 @@
+3c34ffd108a9e70e81303a43af01cc5e525f90aa25e576c77b7b0fa42f26732d  operacao.test.js.diff.txt
+4fb307458170f2806c1b1a7c844a4370c1968723c46774ecda8d947e595263a0  oportunidades.js.diff.txt
+d429f83e7541d3e5483d4f29ef2bfb228fec40f07d139f61d3dccb1d11d0fce9  planejador.md.diff.txt
+e79ba63f9e248885da1b33d5a1394b00059604935e9cfd921840293298589fc2  protocolo-oportunidades.md.diff.txt

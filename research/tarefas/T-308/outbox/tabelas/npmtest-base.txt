@@ -1,0 +1,17 @@
+# suite completa na copia (base): node test/run.js < /dev/null, cwd = copia, HEAD 0dbea53c, node v26.7.0
+exit=1
+ℹ 5 comandos sanos aceitos, 5 perigosos recusados
+ℹ OP-698 2026-11-27T23:01:37.859Z: CODIGO_SEM_INTERFACE preservou lease byte a byte e 6 eventos
+ℹ Ollama nao alcancavel em http://127.0.0.1:11434; TODA a suite deste arquivo sera pulada — sem embedding real nao ha indexacao a medir, e stub e proibido pelo papel (§0.6, §3).
+ℹ cancelled 0
+ℹ corpus veio de: ANEXO A do bundle de T-150
+ℹ duration_ms 137664.9245
+ℹ fail 1
+ℹ mutante recusado por: a implementacao nao acha o proprio termo atestado 'cabecalho'
+ℹ pass 546
+ℹ skipped 11
+ℹ suites 0
+ℹ tests 558
+ℹ todo 0
+✖ T-242: a arvore real do repositorio passa nas tres guardas (126.8939ms)
+✖ failing tests:

@@ -4,7 +4,7 @@
 // estado_documental: rascunho
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-11-24
-// atualizado_em: 2026-11-24
+// atualizado_em: 2026-11-26
 // §81 de claims-certas (etapa 3 do roteiro-2026-11-23): os algoritmos da literatura de literatura-bbmc-variantes.js
 // (San Segundo et al. 2016, Alg. 1–8; STD ≈ BBMC, SEL+X ≈ BBMCX_S) medidos na régua da §74, consultas de aresta.
 // Mesmo código das variantes, com três mudanças:
@@ -90,6 +90,9 @@ function seletiva(n, adj, filtro) { const N = preparar(n, adj, true); let best =
   const T = (B1 << BigInt(n)) - B1; refclqS(T, 0, T); return best; }
 const metodos = { "nosso BBMC": nossoBBMC, STD: (n, a) => padrao(n, a, false), "STD+R": (n, a) => padrao(n, a, true),
   SEL: (n, a) => seletiva(n, a, null), "SEL+X": (n, a) => seletiva(n, a, "X"), "SEL+XR": (n, a) => seletiva(n, a, "XR") };
+// §85: exporta os métodos e o contador para aresta-pedacos-exato.js; roda como antes quando chamado direto
+module.exports = { metodos, consultas: () => CQ, zera: () => { CQ = 0; } };
+if (require.main === module) {
 if (process.env.CONFERE) { let s = 7, ok = 0, tot = 0; const r = () => ((s = (s * 1103515245 + 12345) >>> 0) / 4294967296);
   for (let n = 2; n <= 14; n++) for (const p of [0.3, 0.6, 0.9]) for (let t = 0; t < 3; t++) { const adj = [...Array(n)].map(() => Array(n).fill(false));
     for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) if (r() < p) adj[i][j] = adj[j][i] = true;
@@ -102,3 +105,4 @@ for (const arq of process.argv.slice(3)) { const g = JSON.parse(fs.readFileSync(
   for (const m of nomes) { CQ = 0; const t0 = Date.now(); let w;
     try { w = metodos[m](n, adj); } catch (e) { if (!(e instanceof Teto)) throw e; w = null; }
     console.log(`LIT | ${g.nome} | ${n} | ${m} | ${w ?? "-"} | ${w === null ? ">" + CAP : CQ} | ${Date.now() - t0} ms`); } }
+}

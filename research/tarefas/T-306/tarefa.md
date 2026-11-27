@@ -4,14 +4,14 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-306
-estado_operacional: em_conformidade
+estado_operacional: concluida
 papel: agente-cientifico
 lab: research/labs/p007-lei-parabolica-r3
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: Morre se, na definicao de A_n de C-091 lida na fonte, ln A_n e Sum_{p<=sqrt(2n)} v_p ln p exatamente (a identidade e definicional e vira nota); ou se a diferenca ln A_n - sqrt(2n) C(2n) crescer como constante vezes sqrt(2n) (as quantidades diferem e a reconciliacao de C-091 deixa de valer). Falha se a definicao de A_n nao puder ser lida em nenhuma fonte do repositorio (registrar o vao). OP-982 morre se (1-sqrt2)*zeta(1/2) recalculado der 1,1048986.
 criado_em: 2026-11-27T19:17:09.747Z
-atualizado_em: 2026-11-27T19:38:06.060Z
+atualizado_em: 2026-11-27T19:50:58.532Z
 ---
 
 # T-306 — Demonstrar ou refutar que ln A_n/sqrt(2n) de C-091 e C(N) do C-113 em theta=1/2 (OP-1000), e conferir o 1/2 do enunciado de C-091 (OP-982)

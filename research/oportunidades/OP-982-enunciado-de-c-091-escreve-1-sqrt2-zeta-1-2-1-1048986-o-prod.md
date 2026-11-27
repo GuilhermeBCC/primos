@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aberta
+estado: encerrada
 origem: T-288
 criado_em: 2026-11-23
-atualizado_em: 2026-11-23
+atualizado_em: 2026-11-27
 ---
 
 # OP-982 — Enunciado de C-091 escreve (1-sqrt2)zeta(1/2) = 1,1048986; o produto vale 0,60490

@@ -12,7 +12,7 @@ atualizado_em: 2026-11-27
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 1015.
+Total: 1016.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -24,22 +24,17 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 
 | ID | tipo | estado | evidência | origem | criada | documento |
 |:--:|:----:|:------:|:---------:|--------|:------:|-----------|
-| OP-1000 | `pesquisa` | aberta | — | T-299 (RC-T-299) | 2026-11-24 | [[research/oportunidades/OP-1000-demonstrar-ou-refutar-que-ln-a-n-sqrt-2n-de-c-091-fatoracao-]] |
 | OP-1002 | `registro` | aberta | — | T-300 RC-T-300 achado 1: revisor-integrador secao 5 proibe integrar R2 na superficie canonica; decisao de emenda e do arquiteto/dono | 2026-11-24 | [[research/oportunidades/OP-1002-pergunta-r2-pode-ter-dossie-rascunho-em-brain-ou-espera-como]] |
 | OP-1003 | `pesquisa` | aberta | — | T-300 RC-T-300 | 2026-11-24 | [[research/oportunidades/OP-1003-retratacao-de-claim-nativo-nao-tem-rito-migracao-entidade-md]] |
 | OP-1004 | `defeito` | aberta | — | T-300 RC-T-300: caso C do ensaio passou com alvo [[A-A-DEFINIR-PELO-REVISOR-INTEGRADOR]]; so reprovou pelo historico | 2026-11-24 | [[research/oportunidades/OP-1004-validar-js-nao-confere-se-o-alvo-wikilink-do-front-matter-de]] |
-| OP-1005 | `defeito` | aberta | — | T-300 RC-T-300: projetar.js:529 interpola claim.text e status nulos | 2026-11-24 | [[research/oportunidades/OP-1005-projetar-js-imprime-null-para-claim-so-research-em-renderind]] |
-| OP-1006 | `defeito` | aberta | — | T-300 RC-T-300-r2 | 2026-11-24 | [[research/oportunidades/OP-1006-campos-de-proveniencia-do-claim-nativo-fora-de-research-sche]] |
 | OP-1007 | `registro` | aberta | — | T-300 RC-T-300-r2 | 2026-11-24 | [[research/oportunidades/OP-1007-a-guarda-de-claim-nativo-nao-detecta-falsificacao-coerente-d]] |
-| OP-1008 | `defeito` | aberta | — | T-300; integrador-t300 | 2026-11-25 | [[research/oportunidades/OP-1008-guarda-de-claims-nativos-nao-cruza-o-ator-do-parecer-com-ato]] |
 | OP-1009 | `pesquisa` | aberta | — | T-301 | 2026-11-26 | [[research/oportunidades/OP-1009-ler-no-corpo-os-cinco-citantes-abertos-do-teorema-3-de-sande]] |
-| OP-1010 | `defeito` | aberta | — | T-301 | 2026-11-26 | [[research/oportunidades/OP-1010-montar-contexto-js-usa-allowlist-padrao-so-com-resultado-md-]] |
-| OP-1012 | `defeito` | aberta | — | T-302 | 2026-11-26 | [[research/oportunidades/OP-1012-t-174-e3-7-e-e3-8-usam-git-show-e-falham-em-copia-do-reposit]] |
 | OP-1013 | `registro` | aberta | — | chat 2026-11-26 (analise da Tabela 5 de public/index.html) | 2026-11-26 | [[research/oportunidades/OP-1013-tabela-5-do-site-as-colunas-c2-c6-c30-so-reescrevem-p-e-n-mo]] |
 | OP-1014 | `pesquisa` | aberta | — | T-303 | 2026-11-27 | [[research/oportunidades/OP-1014-obter-por-rota-humana-kolesnik-2001-erdos-kolesnik-1999-e-ac]] |
 | OP-1015 | `registro` | aberta | — | T-303 | 2026-11-27 | [[research/oportunidades/OP-1015-lista-de-citantes-de-fonte-externa-e-a-uniao-de-pelo-menos-d]] |
 | OP-1016 | `defeito` | aberta | — | T-304 | 2026-11-27 | [[research/oportunidades/OP-1016-guarda-d-confere-so-a-presenca-de-rascunho-sha256-e-aceita-c]] |
 | OP-1017 | `defeito` | aberta | — | T-304 | 2026-11-27 | [[research/oportunidades/OP-1017-wikilink-normativo-para-claim-nativo-md-derruba-a-montagem-d]] |
+| OP-1018 | `defeito` | aberta | — | T-305 e T-306 (integrador encerrou OP-1010, OP-1012, OP-1000, OP-982 a partir de aberta; medido por grep estado nos .md e leitura de oportunidades.js:378-410) | 2026-11-27 | [[research/oportunidades/OP-1018-oportunidades-js-encerrar-aceita-qualquer-estado-de-origem-a]] |
 | OP-826 | `defeito` | aberta | — | T-216 (varredura ampla, tabelas/v0-menos-v2.md) | 2026-10-04 | [[research/oportunidades/OP-826-portao-precedencia-js-normalizar-troca-letra-grega-pelo-nome]] |
 | OP-827 | `defeito` | aberta | — | T-217 (agente-3, zelador, 2026-10-04), passo (3) das Instrucoes; Z-091 item OP-408 | 2026-10-04 | [[research/oportunidades/OP-827-op-408-esta-aceita-com-o-criterio-de-morte-disparado-pela-le]] |
 | OP-828 | `defeito` | aberta | — | Z-092, promovido por agente-3 (zelador) em T-217, 2026-10-04 | 2026-10-04 | [[research/oportunidades/OP-828-o-ato-aceita-encerrada-que-t-217-escreve-para-o-revisor-inte]] |
@@ -143,7 +138,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-979 | `registro` | aberta | — | T-287 | 2026-11-22 | [[research/oportunidades/OP-979-congelar-em-fontes-tnnn-o-script-19-a-rota-23-e-o-csv-de-c-0]] |
 | OP-980 | `defeito` | aberta | — | T-287 | 2026-11-22 | [[research/oportunidades/OP-980-p-012-descreve-para-c-094-erro-0-01-e-n-10-7-que-o-script-19]] |
 | OP-981 | `pesquisa` | aberta | — | research/labs/p007-lei-parabolica-r3/forma-fechada-ruido-2026-11-23.md | 2026-11-23 | [[research/oportunidades/OP-981-levar-pela-barra-a-forma-fechada-candidata-do-ruido-de-kumme]] |
-| OP-982 | `defeito` | aberta | — | T-288 | 2026-11-23 | [[research/oportunidades/OP-982-enunciado-de-c-091-escreve-1-sqrt2-zeta-1-2-1-1048986-o-prod]] |
 | OP-983 | `defeito` | aberta | — | T-288 | 2026-11-23 | [[research/oportunidades/OP-983-soma-telescopica-do-criterio-de-encerramento-de-generalizaca]] |
 | OP-984 | `registro` | aberta | — | T-290 | 2026-11-23 | [[research/oportunidades/OP-984-t-289-media-quadratica-de-h1-deixa-de-ser-o-unico-caminho-pa]] |
 | OP-985 | `registro` | aberta | — | T-292 | 2026-11-23 | [[research/oportunidades/OP-985-vao-de-literatura-corpos-de-ma-wu-period-math-hung-83-2021-e]] |
@@ -618,9 +612,15 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-098 | `defeito` | encerrada | ok | T-050 (agente-1, montador-contexto) | 2026-08-15 | [[research/oportunidades/OP-098-250-dos-1-195-arquivos-textuais-do-lab-sato-tate-vertical-cl]] |
 | OP-099 | `defeito` | encerrada | — | T-038 | 2026-08-15 | [[research/oportunidades/OP-099-a-ordem-de-destravar-retorna-em-vez-de-continuar-a-fila-e-pr]] |
 | OP-100 | `defeito` | encerrada | ok | T-038 (agente-3, diretor, ordem de destravar) | 2026-08-15 | [[research/oportunidades/OP-100-parecer-bloqueante-nao-e-reavaliado-quando-a-causa-que-ele-m]] |
+| OP-1000 | `pesquisa` | encerrada | — | T-299 (RC-T-299) | 2026-11-24 | [[research/oportunidades/OP-1000-demonstrar-ou-refutar-que-ln-a-n-sqrt-2n-de-c-091-fatoracao-]] |
 | OP-1001 | `registro` | encerrada | — | T-299 (RC-T-299) | 2026-11-24 | [[research/oportunidades/OP-1001-nao-existe-rito-documentado-para-criar-claim-nativo-nao-migr]] |
+| OP-1005 | `defeito` | encerrada | — | T-300 RC-T-300: projetar.js:529 interpola claim.text e status nulos | 2026-11-24 | [[research/oportunidades/OP-1005-projetar-js-imprime-null-para-claim-so-research-em-renderind]] |
+| OP-1006 | `defeito` | encerrada | — | T-300 RC-T-300-r2 | 2026-11-24 | [[research/oportunidades/OP-1006-campos-de-proveniencia-do-claim-nativo-fora-de-research-sche]] |
+| OP-1008 | `defeito` | encerrada | — | T-300; integrador-t300 | 2026-11-25 | [[research/oportunidades/OP-1008-guarda-de-claims-nativos-nao-cruza-o-ator-do-parecer-com-ato]] |
 | OP-101 | `defeito` | encerrada | **movida** | T-042 (agente-1, montador-contexto) | 2026-08-15 | [[research/oportunidades/OP-101-montar-contexto-build-antes-da-transicao-para-montando-conte]] |
+| OP-1010 | `defeito` | encerrada | — | T-301 | 2026-11-26 | [[research/oportunidades/OP-1010-montar-contexto-js-usa-allowlist-padrao-so-com-resultado-md-]] |
 | OP-1011 | `defeito` | encerrada | — | T-301; integrador-t301 | 2026-11-26 | [[research/oportunidades/OP-1011-test-brain-file-backend-test-js-exige-graph-claims-registry-]] |
+| OP-1012 | `defeito` | encerrada | — | T-302 | 2026-11-26 | [[research/oportunidades/OP-1012-t-174-e3-7-e-e3-8-usam-git-show-e-falham-em-copia-do-reposit]] |
 | OP-102 | `defeito` | encerrada | **movida** | T-040 (agente-2, revisor-critico), achado 1 de RC-T-040 | 2026-08-15 | [[research/oportunidades/OP-102-divisao-sim-talvez-do-lote-sato-s4-nao-segue-a-assinatura-qu]] |
 | OP-103 | `defeito` | encerrada | — | T-040 (agente-2, revisor-critico), achado 2 de RC-T-040 | 2026-08-15 | [[research/oportunidades/OP-103-comentario-do-conserto-de-op-095-afirma-que-propriedade-md-n]] |
 | OP-104 | `defeito` | encerrada | **movida** | T-040 (agente-2, revisor-critico), achados 2 e 4/5 de RC-T-040 | 2026-08-15 | [[research/oportunidades/OP-104-criterio-de-morte-de-bundle-mede-objeto-diferente-do-que-a-f]] |
@@ -1056,6 +1056,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-962 | `pesquisa` | encerrada | — | dono (chat 2026-10-29) + busca do arquiteto | 2026-10-29 | [[research/oportunidades/OP-962-anthropic-publicou-refutacao-independente-de-eth-anthropics-]] |
 | OP-968 | `defeito` | encerrada | — | T-282 | 2026-10-31 | [[research/oportunidades/OP-968-t-282-devolvida-motivo-do-evento-000009-e-x-por-erro-do-inte]] |
 | OP-973 | `registro` | encerrada | — | OP-972, §6n de research/labs/clique-maximo-espacos/polinomio-de-cliques-consolidado-2026-11-09.md; parecer do subagente revisor 2026-11-09 | 2026-11-09 | [[research/oportunidades/OP-973-vao-de-literatura-ler-o-corpo-de-goldwurm-santini-2000-ou-cs]] |
+| OP-982 | `defeito` | encerrada | — | T-288 | 2026-11-23 | [[research/oportunidades/OP-982-enunciado-de-c-091-escreve-1-sqrt2-zeta-1-2-1-1048986-o-prod]] |
 | OP-988 | `pesquisa` | encerrada | — | pequalnp.com 2026-11-23, research/avaliacoes/pequalnp-lemas-2026-11-23/impacto.md §3.1(a) | 2026-11-23 | [[research/oportunidades/OP-988-gabarito-externo-para-a-cadeia-do-lab-de-clique-l-pcx-107-da]] |
 | OP-989 | `registro` | encerrada | — | pequalnp.com 2026-11-23, research/avaliacoes/pequalnp-lemas-2026-11-23/impacto.md §3.1(b) | 2026-11-23 | [[research/oportunidades/OP-989-claim-l1-de-claims-certas-cita-karp-de-memoria-o-pequalnp-co]] |
 | OP-990 | `registro` | encerrada | — | pequalnp.com 2026-11-23, research/avaliacoes/pequalnp-lemas-2026-11-23/impacto.md §3.2 | 2026-11-23 | [[research/oportunidades/OP-990-barreiras-checadas-em-lean-no-pequalnp-com-baker-gill-solova]] |

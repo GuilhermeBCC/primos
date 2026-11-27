@@ -4,11 +4,11 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: pesquisa
-estado: aberta
+estado: encerrada
 origem: T-299 (RC-T-299)
 papel_alvo: agente-cientifico
 criado_em: 2026-11-24
-atualizado_em: 2026-11-24
+atualizado_em: 2026-11-27
 ---
 
 # OP-1000 — Demonstrar ou refutar que ln A_n/sqrt(2n) de C-091 (fatoracao bipartida de binom(2n,n)) e a quantidade C(N) de P-007 para theta=1/2

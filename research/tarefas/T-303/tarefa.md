@@ -4,14 +4,14 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-303
-estado_operacional: em_conformidade
+estado_operacional: concluida
 papel: agente-cientifico
 lab: research/labs/p007-lei-parabolica-r3
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: Falha se nenhum citante aberto for obtido em forma legivel (o vao permanece, registrar); vira nota de limitacao no C-113 em qualquer outro caso; se algum citante restringir o Teorema 3 na faixa usada, parar e registrar como achado bloqueante contra o C-113.
 criado_em: 2026-11-27T15:54:39.126Z
-atualizado_em: 2026-11-27T16:16:12.104Z
+atualizado_em: 2026-11-27T16:17:51.424Z
 ---
 
 # T-303 — Ler no corpo os citantes abertos do Teorema 3 de Sander (Crelle 430) e fechar ou manter a lacuna L1 do C-113 (OP-1009)

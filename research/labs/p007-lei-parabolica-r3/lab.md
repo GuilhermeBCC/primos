@@ -170,6 +170,10 @@ Nota datada, aplicada pelo `revisor-integrador` (`integrador-t301`) como entregu
 
 Nota datada, aplicada pelo `revisor-integrador` (`integrador-t301`). O dossiê `C-113` (`afirmacao_condicional`, `apoiado`, `R3`, `originalidade: nao_avaliada`) existe pelo rito de `research/governanca/protocolos/claim-nativo.md`, a partir do candidato aceito de `T-301`. Foi criado uma primeira vez e **desfeito no mesmo dia** porque `npm test` reprovava com 81 claims contra 80 (`OP-1011`); resolvida por `T-302`, foi recriado, com as conferências do §6 refeitas no instante (histórico do dossiê, entradas 1 e 2). R3 aqui é dedução condicional revista mais reprodução da consequência, não limite verificado numericamente; L1 segue aberta (`OP-1009`). A forma e H1\* continuam **hipótese do Guilherme Farias Lima**; crédito a J. W. Sander (Crelle 430) e A. Sárközy (1985, via Sander).
 
+### Atualização T-303 (2026-11-27): citantes de Sander 1992 lidos no corpo; L1 do C-113 segue aberta
+
+Nota datada, aplicada pelo `revisor-integrador` (`integrador-t303`) como entregue por `cientista-t303`, com o parecer `RC-T-303` (`critico-t303`, sem bloqueante) incorporado. **Não altera nenhum grau de certeza do C-113.** Dos 13 citantes de Sander 1992, 5 obras foram lidas no corpo e 4 citam Sander no texto (Sanna v1 não cita); 2 reenunciam o Teorema 3 sem restringi-lo (Mathematika 39, do próprio Sander, e Granville 1999, preprint), 1 usa outro resultado de Sander 1992 e 1 só menciona. Nenhuma restringe o Teorema 3 na faixa do C-113, o que é aceitação por reenunciação e não verificação. 8 não lidas: 3 abertas por captcha (`OP-1014`) e 5 fechadas. **Ausência parcial, não estabelecida.** A nota correspondente está em Limitações do `C-113` (`L1, nota datada de 2026-11-27`); a leitura é R0 e não muda o rigor.
+
 ## Técnicas descartadas
 
 <!-- Append-only. Cada linha: técnica, por que falhou, e onde está a evidência.

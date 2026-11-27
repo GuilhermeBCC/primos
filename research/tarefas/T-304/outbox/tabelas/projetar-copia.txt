@@ -1,0 +1,3 @@
+[PROJECAO] PASSOU: 81 claims, 13 retratacoes
+[PROJECAO] 3 claim(s) com vizinhanca externa registrada — selo neutro, nao e apoio nem contestacao.
+[PROJECAO] AVISO: 1 claim(s) com contradicao no REGISTRY — a projecao marca, nao resolve: resolver e revisao cientifica sobre o registro canonico.

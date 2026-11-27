@@ -1,0 +1,10 @@
+[AVISO] research/governanca/protocolos/claim-nativo.md: mudou fora do protocolo — digest nao bate com a ultima entrada do historico
+[AVISO] research/labs/crivagem-kummer-altas-dimensoes/razao-chances-squarefree-2026-11-27.md: mudou fora do protocolo — digest nao bate com a ultima entrada do historico
+[AVISO] research/objetivos/OBJETIVOS.md: mudou fora do protocolo — digest nao bate com a ultima entrada do historico
+[AVISO] research/oportunidades/OP-1010-montar-contexto-js-usa-allowlist-padrao-so-com-resultado-md-.md: mudou fora do protocolo — digest nao bate com a ultima entrada do historico
+[AVISO] research/oportunidades/OP-1014-obter-por-rota-humana-kolesnik-2001-erdos-kolesnik-1999-e-ac.md: mudou fora do protocolo — digest nao bate com a ultima entrada do historico
+[AVISO] research/oportunidades/OP-1015-lista-de-citantes-de-fonte-externa-e-a-uniao-de-pelo-menos-d.md: mudou fora do protocolo — digest nao bate com a ultima entrada do historico
+[AVISO] research/schemas/evidencia.schema.md: mudou fora do protocolo — digest nao bate com a ultima entrada do historico
+[RESEARCH] PASSOU: 9407 documentos, 9407 IDs, 7 aviso(s)
+
+[exited with code 0]

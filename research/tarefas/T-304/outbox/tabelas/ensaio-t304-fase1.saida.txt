@@ -1,0 +1,64 @@
+# Ensaio T-304 — FASE 1: ferramentas originais, sem diff
+
+## 0. Instrumento e ground truth
+- Node v26.7.0; git version 2.47.1.windows.2; plataforma win32; copia em C:\Users\guilh\AppData\Local\Temp\claude\0a824a9529cd4241\872ed86d-6b7d-4e5c-88e1-210d20e5c593\scratchpad\t304\A (fora do repositorio)
+- .git na copia: true
+- sha256 de ferramentas/testes/C-113/protocolo copiados contra o manifesto de montagem: conferidas 17, divergentes 0
+- dossies C-* em research/evidencias/brain: 77; com legado_id (parser metadata.js): 76; nativos: 1 (C-113)
+
+## 1. Guarda (d) sobre o estado real da copia (C-113 real + legados)
+- conferirClaimsNativos: 1 nativo(s) contado(s), 0 achado(s)
+- achados contra o C-113: 0; achados contra outros dossies (os 76 legados e demais): 0
+
+## 2. Ataques a guarda (d): guarda ORIGINAL, o que ela diz de cada ataque
+
+| caso | achados do caso | achados | achados fora do caso | resultado |
+|---|---|---|---|---|
+| K0 controle: conforme (parecer.ator == ator_critico; evento.ator == integrador, distinto dos dois) | 0 | — | 0 | (medido) |
+| P1 ator do parecer difere de ator_critico | 0 | — | 0 | (medido) |
+| P2 parecer sem campo ator | 0 | — | 0 | (medido) |
+| P3 controle: dois pareceres com o mesmo id, um deles do ator_critico (rodada r1 de outro ator + r2 do critico) | 0 | — | 0 | (medido) |
+| E1 evento de conformidade com ator == ator_executor | 0 | — | 0 | (medido) |
+| E2 evento de conformidade com ator == ator_critico | 0 | — | 0 | (medido) |
+| E3 evento de conformidade sem campo ator | 0 | — | 0 | (medido) |
+| E4 controle: evento.ator == ator_criacao (o caso normal do rito) | 0 | — | 0 | (medido) |
+
+## 3. Z-106: test/brain-file-backend.test.js com dossies de ataque (node --test, na copia)
+
+| caso | pass | fail | exit | primeira mensagem | resultado |
+|---|---|---|---|---|---|
+| controle: sem fixture | 7 | 0 | 0 | — | (medido) |
+| A1 ataque de RC-T-302: ` legado_id: C-998` com um espaco de recuo (fora do REGISTRY) | 7 | 0 | 0 | — | (medido) |
+| A2 controle: `legado_id: C-997` na coluna 0 (fora do REGISTRY) | 6 | 1 | 1 | C-997: dossie com legado_id nao e nativo' | (medido) |
+| A3 dossie sem front matter (era TypeError no `match(...)[1]`) | 6 | 1 | 1 | Cannot read properties of null (reading '1')" | (medido) |
+
+## 4. projetar.js: o que o C-113 real vira em renderIndex e renderHtml
+- claims no grafo: 81; so_research: C-113 (status null, text null, frontier null, rigor R3, tipo afirmacao_condicional)
+- palavra null no html: 1; undefined no html: 0; null no index.md: 0; undefined no index.md: 0
+- linhas do html que citam o nativo:
+  - `<tr><td>C-113</td><td>null</td><td></td><td>research</td></tr></tbody></table></body></html>`
+- linhas do index.md que citam o nativo:
+  - `- so em `research/`, sem linha no `REGISTRY`: **1** — C-113`
+- linhas do index.md com null/undefined: 0
+- grafo sintetico (so_research COM frontier F-01): linhas do index.md com C-777: `- C-777: null (null)`; null no html: 2
+
+## 5. projetar-espinha.js (roda NA COPIA; o PROJECT_ROOT dele e a copia)
+- exit 0; saida: espinha: 75 claims, 13 retratacoes / fronteiras: 9  objetivos: 1 / gerado: research/projecoes/fronteiras.md / gerado: research/projecoes/objetivos.md
+- sha256 (LF) de fronteiras.md: a65eab4dee36ff0ed4d8d65af519c71917f2cec50106ba545a524379f8644d82; de objetivos.md: 1d78ca97dd9c8dacf50c5b5b39769c7a2af3285dda64271ac31b4ff8e508a8d6
+- projecoes citam C-113: false; secao "Claims nativos" presente: false; claims projetados: **71** | claims projetados: **4**
+- sha256 (LF) da parte dos LEGADOS (sem linhas de digest, sem a secao de nativos): fronteiras a7e4aa7ce8d618098b4ccc8dac606827248dffb72eaf6697740fa4eed6c95344; objetivos f3ebeb8f990f2f6091c3ba931d28c37edbf09642075b5ac232753a57ade6163f
+- sha256 (LF) de index.md de projetar.js: cae1ac0d2ec269ac25852158af622ccb1938f89728ec36fa04252a354cf5d02b; de index.html sem a linha do nativo: fc749aef2fb5051382d7aaea4708a69378f4483e0b240699949805dcae1e4ed2
+
+## 6. node research/ferramentas/guardas-superficie.js na copia: exit 0
+```
+[SUPERFICIES] PASSOU: bloco do dono conferido, 0 raiz(es) fontes-tNNN (excecao historica: fontes-t225), artigos/ 51 arquivo(s) texto varridos, 0 ignorado(s), 4 com nota datada, 1 claim(s) nativo(s) conferido(s)
+```
+
+## 6. node research/ferramentas/projetar.js na copia: exit 0
+```
+[PROJECAO] PASSOU: 81 claims, 13 retratacoes
+[PROJECAO] 3 claim(s) com vizinhanca externa registrada — selo neutro, nao e apoio nem contestacao.
+[PROJECAO] AVISO: 1 claim(s) com contradicao no REGISTRY — a projecao marca, nao resolve: resolver e revisao cientifica sobre o registro canonico.
+```
+
+## Veredito do ensaio: medicao (sem expectativa)

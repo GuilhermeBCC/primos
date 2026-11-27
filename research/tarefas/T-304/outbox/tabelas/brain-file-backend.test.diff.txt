@@ -1,0 +1,49 @@
+diff --git a/test/brain-file-backend.test.js b/test/brain-file-backend.test.js
+index 12072ac0..2fdad1c2 100644
+--- a/test/brain-file-backend.test.js
++++ b/test/brain-file-backend.test.js
+@@ -9,6 +9,16 @@ const test = require("node:test");
+ const { api } = require("../brain.js");
+ const { parseRegistryFile } = require("../lib/registry-parser.js");
+ const { caminhoLegado } = require("../lib/legado.js");
++const { parseMarkdownFile } = require("../research/ferramentas/metadata.js");
++
++// Z-106: `legado_id` do dossie pelo MESMO parser que `projetar.js` usa para classificar legado x nativo
++// (`parseMarkdownFile(...).metadata.legado_id`). A regex `/^legado_id:/m` perdia a chave com recuo, que o parser
++// aceita (RC-T-302 achado 1, ataque A1). Dossie sem front matter nao tem metadata: devolve undefined, e nao TypeError.
++function legadoIdDoDossie(arquivo) {
++  let metadata;
++  try { ({ metadata } = parseMarkdownFile(arquivo)); } catch (erro) { assert.fail(`${arquivo}: dossie ilegivel pelo parser (${erro.message})`); }
++  return metadata ? metadata.legado_id : undefined;
++}
+ 
+ function callApi(method, pathname) {
+   const req = new EventEmitter();
+@@ -79,13 +89,26 @@ test("grafo e projetado do REGISTRY sem banco ou arquivo estatico", () => {
+     assert.equal(extra.source, "research", extra.id);
+     const dossie = path.resolve(__dirname, "..", "research", "evidencias", "brain", extra.id, "evidencia.md");
+     assert(fs.existsSync(dossie), `${extra.id}: sem dossie em research/evidencias/brain`);
+-    assert.doesNotMatch(fs.readFileSync(dossie, "utf8").match(/^---\r?\n([\s\S]*?)\r?\n---/)[1], /^legado_id:/m, `${extra.id}: dossie com legado_id nao e nativo`);
++    // Z-106: a mesma definicao de `projetar.js` (parser, nao regex): `legado_id` com recuo tambem conta.
++    assert.equal(legadoIdDoDossie(dossie), undefined, `${extra.id}: dossie com legado_id nao e nativo`);
+   }
+   assert.equal(body.retractions.length, registry.retractions.length);
+   assert.equal(body.meta.stats.claims_confirmed, registry.claims.filter((claim) => claim.status === "CONFIRMED").length);
+   assert.equal(body.claims.find((claim) => claim.id === "C-046").status, "retracted");
+ });
+ 
++test("Z-106: o classificador de nativo e o parser, nao uma regex (A1 recuo, A2 coluna 0, sem front matter, front matter aberto)", () => {
++  const dir = fs.mkdtempSync(path.join(require("node:os").tmpdir(), "z106-"));
++  try {
++    const escreve = (nome, texto) => { const p = path.join(dir, nome); fs.writeFileSync(p, texto); return p; };
++    assert.equal(legadoIdDoDossie(escreve("coluna0.md", "---\nid: X\nlegado_id: C-998\n---\n# x\n")), "C-998", "A2: coluna 0");
++    assert.equal(legadoIdDoDossie(escreve("recuo.md", "---\nid: X\n legado_id: C-998\n---\n# x\n")), "C-998", "A1: com recuo (a regex nao via)");
++    assert.equal(legadoIdDoDossie(escreve("nativo.md", "---\nid: X\norigem_claim: nativa\n---\n# x\n")), undefined, "nativo: sem legado_id");
++    assert.equal(legadoIdDoDossie(escreve("sem-fm.md", "# x\nsem front matter\n")), undefined, "sem front matter: undefined, nao TypeError");
++    assert.throws(() => legadoIdDoDossie(escreve("aberto.md", "---\nid: X\nlegado_id: C-998\n# x\n")), /dossie ilegivel pelo parser/, "front matter nao fechado: mensagem legivel");
++  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
++});
++
+ test("toda API mutavel do brain permanece removida", () => {
+   for (const method of ["POST", "PUT", "PATCH", "DELETE"]) {
+     for (const route of ["/api/brain/claims", "/api/brain/retractions", "/api/brain/events"]) {

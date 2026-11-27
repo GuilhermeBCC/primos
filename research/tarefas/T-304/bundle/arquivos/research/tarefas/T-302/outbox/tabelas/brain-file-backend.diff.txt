@@ -1,0 +1,27 @@
+diff --git a/test/brain-file-backend.test.js b/test/brain-file-backend.test.js
+index d84fdd1..12072ac 100644
+--- a/test/brain-file-backend.test.js
++++ b/test/brain-file-backend.test.js
+@@ -66,7 +66,21 @@ test("grafo e projetado do REGISTRY sem banco ou arquivo estatico", () => {
+   const body = JSON.parse(response.body);
+   const registry = parseRegistryFile(caminhoLegado(path.resolve(__dirname, ".."), "brain", "REGISTRY.md"));
+   assert.equal(body.meta.projection, true);
+-  assert.equal(body.claims.length, registry.claims.length);
++  // OP-1011: a contagem sozinha nao distingue um claim nativo (dossie sem `legado_id`, que a
++  // projecao marca `so_research`) de um legado que sumiu. Entao: (a) todo claim do REGISTRY esta
++  // no grafo, uma vez cada; (b) todo claim a mais e nativo — `so_research` e dossie em
++  // `research/evidencias/brain/` sem `legado_id`.
++  const ids = body.claims.map((claim) => claim.id);
++  assert.equal(new Set(ids).size, ids.length);
++  for (const claim of registry.claims) assert(ids.includes(claim.id), `claim legado ${claim.id} ausente do grafo`);
++  const noRegistry = new Set(registry.claims.map((claim) => claim.id));
++  for (const extra of body.claims.filter((claim) => !noRegistry.has(claim.id))) {
++    assert.equal(extra.presente_em, "so_research", `${extra.id} esta no grafo, nao esta no REGISTRY e nao e nativo`);
++    assert.equal(extra.source, "research", extra.id);
++    const dossie = path.resolve(__dirname, "..", "research", "evidencias", "brain", extra.id, "evidencia.md");
++    assert(fs.existsSync(dossie), `${extra.id}: sem dossie em research/evidencias/brain`);
++    assert.doesNotMatch(fs.readFileSync(dossie, "utf8").match(/^---\r?\n([\s\S]*?)\r?\n---/)[1], /^legado_id:/m, `${extra.id}: dossie com legado_id nao e nativo`);
++  }
+   assert.equal(body.retractions.length, registry.retractions.length);
+   assert.equal(body.meta.stats.claims_confirmed, registry.claims.filter((claim) => claim.status === "CONFIRMED").length);
+   assert.equal(body.claims.find((claim) => claim.id === "C-046").status, "retracted");

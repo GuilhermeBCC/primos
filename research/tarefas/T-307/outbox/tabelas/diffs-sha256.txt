@@ -1,4 +1,5 @@
-18239d2d224f6387c571c14829bcc23950e9880f177460864c62e9528ba8d9f6  operacao-test-t307.diff.txt
-f9791f200d004a3a68e8d6414f9a95c6f89eeb8271d2b47be7d9e44fbe3b24be  oportunidades-js-estrita.diff.txt
-52a54a33a33a6b38afdf21283af9939916aec37c0e5ad54fe986ab31d3e043b7  oportunidades-js-leitura-B-sobre-estrita.diff.txt
+93138a9bdda90d4eb5df8038c2907ea588ff392c338016351b8c621954b14bb6  oportunidades-js-leitura-c.diff.txt
+b9517c07e913d7019f67d27f52e10ada9f5ad9efb03925082aeb9262f53bc926  operacao-test-leitura-c.diff.txt
+ec188c967b887141fda398dbc25001c265478e63ec1ed262dfd660145d3190c9  protocolo-oportunidades-sec5.diff.txt
+15869dc976e567ed3a0cc7d58d4f15c29303ee5b1e38e7a4412305b7f2b69035  papel-revisor-integrador-sec1.diff.txt
 (sha256 sobre bytes em LF)

@@ -1,0 +1,73 @@
+{
+ "repo": "C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\872ed86d-6b7d-4e5c-88e1-210d20e5c593\\scratchpad\\t307\\repo2",
+ "arquivos_varridos": 74,
+ "chamadas": [
+  {
+   "arquivo": "research/ferramentas/oportunidades.js",
+   "linha": 633,
+   "com_papel": true,
+   "texto": "const r = encerrarOportunidade(options.id, { motivo: options.motivo, artefato: options.artefato, papel: options.papel !== \"true\" ? options.p"
+  },
+  {
+   "arquivo": "research/testes/operacao.test.js",
+   "linha": 5658,
+   "com_papel": false,
+   "texto": "() => encerrarOportunidade(\"OP-910\", { motivo, artefato, raiz }),"
+  },
+  {
+   "arquivo": "research/testes/operacao.test.js",
+   "linha": 5662,
+   "com_papel": false,
+   "texto": "const limpa = encerrarOportunidade(\"OP-911\", { motivo, artefato, raiz });"
+  },
+  {
+   "arquivo": "research/testes/operacao.test.js",
+   "linha": 5667,
+   "com_papel": false,
+   "texto": "const porCima = encerrarOportunidade(\"OP-910\", { motivo, artefato, raiz, mesmoComParecer: true });"
+  },
+  {
+   "arquivo": "research/testes/operacao.test.js",
+   "linha": 5671,
+   "com_papel": false,
+   "texto": "assert.throws(() => encerrarOportunidade(\"OP-910\", { motivo, artefato, raiz }), /ja esta encerrada/);"
+  },
+  {
+   "arquivo": "research/testes/operacao.test.js",
+   "linha": 5677,
+   "com_papel": false,
+   "texto": "assert.throws(() => encerrarOportunidade(\"nada\", { motivo: \"x\".repeat(30), raiz }), /--id obrigatorio/);"
+  },
+  {
+   "arquivo": "research/testes/operacao.test.js",
+   "linha": 5678,
+   "com_papel": false,
+   "texto": "assert.throws(() => encerrarOportunidade(\"OP-912\", { motivo: \"curto\", raiz }), /--motivo obrigatorio/);"
+  },
+  {
+   "arquivo": "research/testes/operacao.test.js",
+   "linha": 5697,
+   "com_papel": false,
+   "texto": "assert.throws(() => encerrarOportunidade(\"OP-920\", { motivo, raiz }), /--artefato obrigatorio/);"
+  },
+  {
+   "arquivo": "research/testes/operacao.test.js",
+   "linha": 5698,
+   "com_papel": false,
+   "texto": "assert.throws(() => encerrarOportunidade(\"OP-920\", { motivo, artefato: \"  \", raiz }), /--artefato obrigatorio/);"
+  },
+  {
+   "arquivo": "research/testes/operacao.test.js",
+   "linha": 5700,
+   "com_papel": false,
+   "texto": "assert.throws(() => encerrarOportunidade(\"OP-920\", { motivo, artefato: \"true\", raiz }), /--artefato obrigatorio/);"
+  },
+  {
+   "arquivo": "research/testes/operacao.test.js",
+   "linha": 5702,
+   "com_papel": false,
+   "texto": "const feito = encerrarOportunidade(\"OP-920\", { motivo, artefato: \"research/ferramentas/validar.js\", raiz });"
+  }
+ ],
+ "sem_papel": 10
+}

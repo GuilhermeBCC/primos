@@ -86,9 +86,12 @@ function lerNativos(espinha = ESPINHA) {
 
 // RC-T-304 achado 4: valor de front matter e texto nao confiavel numa celula de tabela. Escapa `|`, colapsa espacos e quebras, e trata
 // objeto, lista ou vazio como traco (o parser devolve `{}` para chave sem valor).
+// Z-107 (T-305, RC-T-304-r2 achado 1): a barra invertida e escapada ANTES do pipe. Sem isso o valor `a\|b`
+// virava `a\\|b`, e um divisor que consome o par `\\` (estilo CommonMark) le o `|` como separador solto e
+// desloca uma coluna; com `\\` -> `\\\\` e `|` -> `\|` o valor `a\|b` vira `a\\\|b`, que qualquer divisor le inteiro.
 function celula(v) {
   if (typeof v !== "string" && typeof v !== "number" && typeof v !== "boolean") return "—";
-  const t = String(v).replace(/\s+/g, " ").trim().replace(/\|/g, "\\|");
+  const t = String(v).replace(/\s+/g, " ").trim().replace(/\\/g, "\\\\").replace(/\|/g, "\\|");
   return t === "" ? "—" : t;
 }
 

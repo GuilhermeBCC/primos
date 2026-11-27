@@ -3,9 +3,10 @@ id: Z-107
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-estado: aberta
+estado: resolvida
 alvo: projetar-espinha.js
 origem: T-304 RC-T-304-r2 achado 1; integrador-t304
+ator_fechamento: integrador-t305
 criado_em: 2026-11-27
 atualizado_em: 2026-11-27
 ---

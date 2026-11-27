@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aberta
+estado: encerrada
 origem: T-302
 criado_em: 2026-11-26
-atualizado_em: 2026-11-26
+atualizado_em: 2026-11-27
 ---
 
 # OP-1012 — T-174 E3.7 e E3.8 usam git show e falham em copia do repositorio sem .git

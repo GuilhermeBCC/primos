@@ -240,6 +240,18 @@ test("T-174 E3.6: frente terminal serve o lab dela ao diretor, mesmo com outra t
 // 2026-09-17 20:42 ja tinha varrido o import de `TERMINAL` desta tarefa (evento 000010, OP-657).
 const COMMIT_BASE = "31a9b3fc";
 
+// OP-1012 (T-305): E3.7 e E3.8 leem o `despertar.js` do commit-base por `git show`, e uma copia
+// do repositorio SEM `.git` (o ensaio em pasta temporaria que o fluxo manda fazer) nao tem
+// historico para ler. Nessa copia os dois pulam, com o motivo escrito; num checkout com `.git`
+// eles rodam como sempre, e commit-base ausente continua sendo falha alta (o `assert.equal` de
+// `prepararComparacao`), nao salto: o salto depende so de a PASTA nao ser repositorio git.
+const TEM_GIT = fs.existsSync(path.join(PROJECT_ROOT, ".git"));
+function pularSemGit(t, temGit = TEM_GIT) {
+  if (temGit) return false;
+  t.skip(`sem ${path.join(PROJECT_ROOT, ".git")}: copia do repositorio sem historico, e \`git show ${COMMIT_BASE}:research/ferramentas/despertar.js\` nao tem de onde ler (OP-1012); roda em checkout com .git`);
+  return true;
+}
+
 // Prepara duas copias completas de `research/ferramentas`: uma com o `despertar.js` de ANTES
 // deste conserto (lido do commit-base por `git show`), outra com o arquivo atual. As duas
 // rodam sobre a MESMA fixture, e a saida e comparada por igualdade estrutural profunda —
@@ -272,7 +284,22 @@ function prepararComparacao(t) {
   };
 }
 
+test("T-305 OP-1012: pularSemGit pula com motivo escrito sem .git e nao pula com .git", () => {
+  const motivos = [];
+  const falso = { skip: (m) => motivos.push(m) };
+  assert.equal(pularSemGit(falso, false), true, "sem .git: pula");
+  assert.equal(motivos.length, 1, "t.skip chamado uma vez");
+  assert.match(motivos[0], /OP-1012/);
+  assert.match(motivos[0], /sem .*\.git/);
+  assert.match(motivos[0], new RegExp(COMMIT_BASE), "o motivo nomeia o commit-base que nao pode ser lido");
+  assert.equal(pularSemGit(falso, true), false, "com .git: nao pula");
+  assert.equal(motivos.length, 1, "com .git t.skip nao e chamado");
+  // Que E3.7 e E3.8 RODAM num checkout com .git nao se prova aqui (seria circular): e o ensaio
+  // em copia com .git clonado que mostra `pass 8 fail 0 skipped 0` para `T-174 E3`.
+});
+
 test("T-174 E3.7: sem piloto-frente-admitida.md, a saida de selecionar() e identica a do codigo anterior", async (t) => {
+  if (pularSemGit(t)) return;
   const { antigo, novo, root } = prepararComparacao(t);
   await createTask(root, { id: "T-9071", title: "Tarefa comum", role: "agente-cientifico", objective: "obj", instructions: "inst", morte: "criterio" });
   const antes = antigo.selecionar(root, "ator-comparacao-7");
@@ -281,6 +308,7 @@ test("T-174 E3.7: sem piloto-frente-admitida.md, a saida de selecionar() e ident
 });
 
 test("T-174 E3.8: modo --tarefa de subator continua com saida identica a anterior", async (t) => {
+  if (pularSemGit(t)) return;
   const { antigo, novo, raiz, root } = prepararComparacao(t);
   await createTask(root, { id: "T-9081", title: "Tarefa vinculada", role: "agente-cientifico", objective: "obj", instructions: "inst", morte: "criterio" });
   // Uma frente ADMITIDA, apontando para OUTRA tarefa: se o modo vinculado vazasse a logica

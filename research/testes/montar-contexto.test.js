@@ -246,6 +246,68 @@ function registrar() {
     assert.equal(r.sources.length, todos.length);
     assert.ok(r.sources.every((s) => s.origin === "repositorio"));
   });
+
+  // ------------------------------------------------------------------ OP-1010 (T-305): allowlist derivada do contrato
+
+  // Contrato de tarefa de claim (a redacao de T-299/T-301: nomes bare, em prosa) e de pesquisa simples.
+  const CLAIM_PROSA = "Entregar prova.md e evidencia.md novos (rascunho do dossie C-113), com resultado.md e propostas.md.";
+  const MANIFESTO_TAREFA = (corpo) => `# T\n\n## Objetivo\n\nObjetivo.\n\n## Instrucoes\n\n${corpo}\n`;
+
+  test("OP-1010 saidasDoContrato: tarefa de claim nomeia prova.md e evidencia.md; pesquisa simples nao nomeia nada", () => {
+    const { saidasDoContrato } = require("../ferramentas/montar-contexto.js");
+    assert.deepEqual(saidasDoContrato(MANIFESTO_TAREFA(CLAIM_PROSA)), ["evidencia.md", "prova.md"]);
+    assert.deepEqual(saidasDoContrato(MANIFESTO_TAREFA("Medir a tabela e relatar.")), []);
+    assert.deepEqual(saidasDoContrato(""), []);
+    assert.deepEqual(saidasDoContrato(undefined), []);
+    // Forma com `outbox/` entre crases (T-300 usa `outbox/evidencia.md`), caminho concreto e padrao tipado.
+    assert.deepEqual(saidasDoContrato(MANIFESTO_TAREFA("Gravar `outbox/dados/saida.dat` e `outbox/tabelas/*.dat`.")), ["dados/saida.dat", "tabelas/*.dat"]);
+    assert.deepEqual(saidasDoContrato(MANIFESTO_TAREFA("Gravar `outbox/evidencia.md`.")), ["evidencia.md"]);
+    // So `## Objetivo` e `## Instrucoes` contam: o mesmo nome em outra secao nao entra.
+    assert.deepEqual(saidasDoContrato("# T\n\n## Objetivo\n\nx\n\n## Notas\n\nprova.md `outbox/y.md`\n"), []);
+  });
+
+  test("OP-1010 saidasDoContrato: nenhum caminho arbitrario entra (ataques)", () => {
+    const { saidasDoContrato } = require("../ferramentas/montar-contexto.js");
+    const ataques = [
+      "`outbox/../fora.md`", "`outbox//etc/x.md`", "`outbox/C:/x.md`", "`outbox/**/*.md`", "`outbox/*.md`", "`outbox/a/b/*`", "`outbox/dir/*`",
+      "`outbox/MANIFESTO.md`", "`outbox/codigo`", "`outbox/`", "`outbox/com espaco.md`", "`outbox/a,b.md`", "`outbox/x (opcional).md`", "`outbox/a/../../b.md`",
+      "`outbox/x.md\u0000`", "`outbox/a/?.md`", "`outbox/a/[ab].md`", "`outbox/a/*.m*d`",
+    ];
+    for (const ataque of ataques) assert.deepEqual(saidasDoContrato(MANIFESTO_TAREFA(`Gravar ${ataque}.`)), [], `nao pode entrar: ${ataque}`);
+    // Os dois nomes bare sao uma lista FECHADA e so valem como palavra inteira, fora de caminho.
+    for (const prosa of ["ver research/evidencias/_templates/prova.md", "seguir research/schemas/evidencia.schema.md", "minha-prova.md", "reprova.md", "prova.md.bak", "evidencias.md", "outro.md", "./prova.md", "a/evidencia.md"]) {
+      assert.deepEqual(saidasDoContrato(MANIFESTO_TAREFA(prosa)), [], `nao pode entrar: ${prosa}`);
+    }
+    // E o que e permitido sai ordenado e sem duplicata.
+    assert.deepEqual(saidasDoContrato(MANIFESTO_TAREFA("prova.md, prova.md, `outbox/prova.md` e evidencia.md")), ["evidencia.md", "prova.md"]);
+  });
+
+  test("OP-1010 planContext e bundle: contrato de claim recebe prova.md e evidencia.md como opcionais; pesquisa simples segue so com o do papel", async (t) => {
+    const { validateOutboxWrite, lerAllowlist } = require("../ferramentas/montar-contexto.js");
+    const raiz = temporario(t), tarefas = path.join(raiz, "tarefas");
+    const morte = "criterio de teste: a asercao seguinte nao se sustenta";
+    const claim = await createTask(tarefas, { morte, id: "T-9601", title: "Claim ficticia", objective: "Fechar o rascunho de claim.", role: "agente-cientifico", instructions: CLAIM_PROSA });
+    const simples = await createTask(tarefas, { morte, id: "T-9602", title: "Pesquisa simples", objective: "Medir uma tabela.", role: "agente-cientifico", instructions: "Medir e relatar em resultado.md." });
+    const planoClaim = planContext({ taskDir: claim.directory, projectRoot: RAIZ_VIVA, includeCore: false, entities: [], outbox: ["resultado.md"] });
+    const textoClaim = fs.readFileSync(planoClaim.output, "utf8");
+    assert.match(textoClaim, /^outbox: \[resultado\.md\]$/m, "so resultado.md e obrigatorio");
+    const opcionaisClaim = (textoClaim.match(/^outbox_opcional: \[(.*)\]$/m) || [])[1].split(", ");
+    for (const nome of ["prova.md", "evidencia.md", "propostas.md"]) assert.ok(opcionaisClaim.includes(nome), `${nome} nos opcionais: ${opcionaisClaim}`);
+    const bundleClaim = mountContext({ taskDir: claim.directory, projectRoot: RAIZ_VIVA, manifestPath: planoClaim.output });
+    const dirBundle = path.join(bundleClaim.output);
+    for (const nome of ["resultado.md", "prova.md", "evidencia.md", "propostas.md"]) assert.equal(validateOutboxWrite(dirBundle, nome), path.join(claim.directory, "outbox", nome));
+    for (const negado of ["extra.md", "../fora.md", "prova.md.bak", "dados/prova.md"]) assert.throws(() => validateOutboxWrite(dirBundle, negado), undefined, `nao pode escrever ${negado}`);
+    const lista = lerAllowlist(fs.readFileSync(path.join(dirBundle, "outbox", "MANIFESTO.md"), "utf8").split("---")[2]);
+    assert.deepEqual(lista.filter((a) => a.obrigatoria).map((a) => a.nome), ["resultado.md"], "a entrega continua cobrando so resultado.md");
+    assert.ok(lista.some((a) => a.nome === "prova.md" && !a.obrigatoria));
+
+    const planoSimples = planContext({ taskDir: simples.directory, projectRoot: RAIZ_VIVA, includeCore: false, entities: [], outbox: ["resultado.md"] });
+    const opcionaisSimples = (fs.readFileSync(planoSimples.output, "utf8").match(/^outbox_opcional: \[(.*)\]$/m) || [])[1].split(", ");
+    assert.ok(!opcionaisSimples.includes("prova.md") && !opcionaisSimples.includes("evidencia.md"), `pesquisa simples nao ganha prova.md/evidencia.md: ${opcionaisSimples}`);
+    assert.ok(opcionaisSimples.includes("propostas.md"), "o que o papel autoriza continua la");
+    const bundleSimples = mountContext({ taskDir: simples.directory, projectRoot: RAIZ_VIVA, manifestPath: planoSimples.output });
+    assert.throws(() => validateOutboxWrite(bundleSimples.output, "prova.md"), /nao autorizada/);
+  });
 }
 
 if (require.main === module) registrar();

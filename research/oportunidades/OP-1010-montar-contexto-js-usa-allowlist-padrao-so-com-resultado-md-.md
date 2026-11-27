@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aberta
+estado: encerrada
 origem: T-301
 papel_alvo: agente-cientifico
 criado_em: 2026-11-26
-atualizado_em: 2026-11-26
+atualizado_em: 2026-11-27
 ---
 
 # OP-1010 — montar-contexto.js usa allowlist padrao so com resultado.md e ignora prova.md e evidencia.md pedidos pelo contrato

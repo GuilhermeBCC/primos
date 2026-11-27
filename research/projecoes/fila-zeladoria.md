@@ -22,9 +22,9 @@ atualizado_em: 2026-11-27
 | Z-102 | `tarefas.js` | tarefas.js grava titulo com ' #' no evento de criacao e a leitura o trunca como comentario: a cadeia de eventos reprova com Hash invalido no evento 1 (T-282, 1a tentativa) |
 | Z-103 | `tarefas.js` | Quanto da latencia de tarefas.js transition e pareceresEm, e se vale restringir a varredura a research/revisoes |
 | Z-104 | `validar.js` | validar.js nao confere se o alvo (wikilink) do front matter de um dossie resolve |
-| Z-107 | `projetar-espinha.js` | celula() de projetar-espinha.js escapa | sem escapar a barra antes, e o teste dos 9 pedacos usa o mesmo divisor |
+| Z-108 | `MANIFESTO.md` | saidasDoContrato compara MANIFESTO.md com caixa e pode liberar nome que o contrato manda nao entregar ou nome reservado do Windows |
 
-## Fechadas: 100
+## Fechadas: 101
 
 Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 
@@ -130,3 +130,4 @@ Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 | Z-098 | promovida | `OP-908` |
 | Z-105 | resolvida | `OP-1005` |
 | Z-106 | resolvida | — |
+| Z-107 | resolvida | — |

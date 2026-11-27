@@ -4,7 +4,7 @@ tipo_documento: estudo.relatorio
 estado_documental: rascunho
 autoria: Guilherme Farias Lima
 criado_em: 2026-11-03
-atualizado_em: 2026-11-26
+atualizado_em: 2026-11-27
 tipo_enunciado: resultado_computacional
 estado_epistemico: em_teste
 rigor: R1
@@ -131,6 +131,12 @@ Documentos citados: [[research/labs/clique-maximo-espacos/camada-de-bits-2026-11
 - **L4.** Uma prova curta do "não" para todo grafo daria NP = coNP `[relato: definição de coNP, de memória]`.
 - **L5.** Com k fixo, K_k se acha em cerca de n^(ωk/3) pela multiplicação de matrizes (Nešetřil–Poljak), onde ω
   é o expoente da multiplicação `[NÃO LIDO]`. Relatório §34 e §35.
+  - *Nota de 2026-11-27.* A OpenAI publicou em 2026-11-24 um preprint que diz que esse expoente é **exatamente 9/4**
+    sobre todo corpo `[LIDO — README de github.com/openai/math, preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026; paper não lido]`.
+    O Lean deles cobre só circuitos **sem divisão**, um escopo menor que o do paper `[LIDO — mesmo README]`. Não há
+    revisão humana `[relato: busca web, 2026-11-26]`. Se valer, L5 vira n^(3k/4): k=3 → n^2.25, k=6 → n^4.5, k=12 → n^9
+    (`node -p "[3,6,9,12].map(k=>2.25*k/3)"`). Não muda X15 nem X25 `[juizo]`: com k que cresce o custo segue
+    exponencial, e o produto de matrizes continua pagando por todas as perguntas de uma vez.
 - **L6.** Grafos perfeitos têm ω = χ, e lá o problema é polinomial `[NÃO LIDO]`.
 - **L7.** ϑ(Ḡ) fica entre ω e χ e se calcula em tempo polinomial (Lovász, 1979; Grötschel–Lovász–Schrijver)
   `[NÃO LIDO]`. Há grafos em que ϑ fica muito acima de ω (Feige; Juhász) `[NÃO LIDO]`.

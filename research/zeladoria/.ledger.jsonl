@@ -201,3 +201,6 @@
 {"numero":104,"id":"Z-104","evento":"reserva","em":"2026-11-24T23:42:29.712Z"}
 {"numero":105,"id":"Z-105","evento":"reserva","em":"2026-11-24T23:42:31.250Z"}
 {"numero":106,"id":"Z-106","evento":"reserva","em":"2026-11-27T01:08:43.702Z"}
+{"numero":null,"id":"Z-105","evento":"resolvida","de":"aberta","ator":"integrador-t304","motivo":"integrador-t304: T-304 concluida; null em index.html do C-113 real 0 apos research:project; produzido por executor-t304","op":"OP-1005","em":"2026-11-27T18:21:41.116Z"}
+{"numero":null,"id":"Z-106","evento":"resolvida","de":"aberta","ator":"integrador-t304","motivo":"integrador-t304: T-304 concluida; test/brain-file-backend.test.js usa parseMarkdownFile, npm test real 552/544/0/8; produzido por executor-t304","op":null,"em":"2026-11-27T18:21:41.365Z"}
+{"numero":107,"id":"Z-107","evento":"reserva","em":"2026-11-27T18:21:49.830Z"}

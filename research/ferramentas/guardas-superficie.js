@@ -244,6 +244,8 @@ function conferirNotasEmArtigos(root, issues) {
 // continua sob `migracao-entidade.md` e so e conferido quanto a K1: o `legado_id` tem de bater com a
 // pasta e o ID tem de existir no REGISTRY legado ou em propriedade.md (do contrario e nativo disfarcado).
 // K2: o `conformidade_evento` tem de ser o evento de aceite (concluida) da tarefa de origem.
+// T-304 (OP-1008): o `ator` do parecer apontado por `parecer_merito` tem de ser `ator_critico`, e o `ator` do evento tem de ser distinto de
+// `ator_executor` e de `ator_critico`. Antes disso a separacao dos tres atores era conferida so entre tres campos de texto livre do dossie.
 const CAMPOS_NATIVOS = ["origem_claim", "tarefa_origem", "parecer_merito", "conformidade_evento", "ator_executor", "ator_critico", "ator_criacao", "rascunho_sha256"];
 
 function conferirClaimsNativos(root, issues) {
@@ -275,7 +277,10 @@ function conferirClaimsNativos(root, issues) {
     nativos += 1;
     const n = e.name;
     const r = `research/evidencias/brain/${n}/evidencia.md`;
-    for (const campo of CAMPOS_NATIVOS) if (!meta[campo]) issues.push(`${r}: claim nativo (sem legado_id) sem campo ${campo}`);
+    // RC-T-304 achado 2: presenca = texto nao vazio. `parseYamlSubset` devolve `{}` (truthy) para chave sem valor, e um `ator_executor:` vazio
+    // deixaria os cruzamentos de ator vacuosos.
+    const textoNaoVazio = (v) => typeof v === "string" && v.trim() !== "";
+    for (const campo of CAMPOS_NATIVOS) if (!textoNaoVazio(meta[campo])) issues.push(`${r}: claim nativo (sem legado_id) sem campo ${campo}`);
     if (meta.origem_claim && meta.origem_claim !== "nativa") issues.push(`${r}: origem_claim deve ser 'nativa'`);
     if (meta.id !== `EVD-A-BRAIN-${n}`) issues.push(`${r}: id deve ser EVD-A-BRAIN-${n}`);
     if (meta.alvo !== `[[research/evidencias/brain/${n}/evidencia.md#^A-BRAIN-${n}]]`) issues.push(`${r}: alvo deve ser a ancora do proprio dossie`);
@@ -295,15 +300,30 @@ function conferirClaimsNativos(root, issues) {
         try { em = parseMarkdownFile(path.join(root, ev)).metadata || {}; } catch { /* ilegivel: cai nos achados abaixo */ }
         if (String(em.estado_destino) !== "concluida") issues.push(`${r}: conformidade_evento tem estado_destino '${em.estado_destino}'; o evento de aceite exige 'concluida'`);
         if (String(em.tarefa_id) !== tarefa) issues.push(`${r}: conformidade_evento tem tarefa_id '${em.tarefa_id}' diferente de tarefa_origem ${tarefa}`);
+        // T-304 (OP-1008): o ATOR do evento de aceite, lido do proprio evento (nao do dossie), tem de ser distinto do executor e do
+        // critico (condicao 4 de AGENTS.md 2.5). Nao se exige igualdade com `ator_criacao`: o contrato pede so a distincao.
+        const atorEvento = em.ator === undefined || em.ator === null ? "" : String(em.ator);
+        if (!atorEvento) issues.push(`${r}: conformidade_evento sem ator; a condicao 4 exige conferir o ator do evento de aceite contra ator_executor e ator_critico`);
+        else {
+          if (meta.ator_executor && atorEvento === String(meta.ator_executor)) issues.push(`${r}: ator do conformidade_evento (${atorEvento}) e o ator_executor; a condicao 4 exige ator distinto do executor`);
+          if (meta.ator_critico && atorEvento === String(meta.ator_critico)) issues.push(`${r}: ator do conformidade_evento (${atorEvento}) e o ator_critico; a condicao 4 exige ator distinto do critico`);
+        }
       }
     }
     if (meta.parecer_merito) {
       const pasta = path.join(root, "research", "revisoes");
       const candidatos = fs.existsSync(pasta) ? fs.readdirSync(pasta).filter((f) => f.startsWith(`${meta.parecer_merito}-`) && f.endsWith(".md") && !f.endsWith(".log.md")) : [];
-      const confere = candidatos.some((f) => {
-        try { const p = parseMarkdownFile(path.join(pasta, f)).metadata || {}; return p.id === meta.parecer_merito && p.alvo_entidade === tarefa; } catch { return false; }
-      });
-      if (!confere) issues.push(`${r}: parecer_merito ${meta.parecer_merito} nao existe com alvo_entidade ${tarefa}`);
+      const doParecer = candidatos
+        .map((f) => { try { return parseMarkdownFile(path.join(pasta, f)).metadata || {}; } catch { return {}; } })
+        .filter((p) => p.id === meta.parecer_merito && p.alvo_entidade === tarefa);
+      if (!doParecer.length) issues.push(`${r}: parecer_merito ${meta.parecer_merito} nao existe com alvo_entidade ${tarefa}`);
+      // T-304 (OP-1008; RC-T-304 achado 1): o ator que assinou o parecer tem de ser o `ator_critico` declarado no dossie, e isso vale para
+      // TODO parecer de mesmo id e alvo (`every`): medido, nenhum id de parecer se repete hoje (0 repetidos em 383 ids distintos), entao nao ha rodada legitima a tolerar,
+      // e `some` deixaria um parecer do executor passar ao lado de um do critico. Limite declarado (achado 3): o `ator` e comparado como
+      // texto cru (`String`), sem normalizar caixa nem tipo; lista ou caixa diferente em evento FORJADO escapa.
+      else if (meta.ator_critico && !doParecer.every((p) => p.ator !== undefined && p.ator !== null && String(p.ator) === String(meta.ator_critico))) {
+        issues.push(`${r}: ator_critico ${meta.ator_critico} difere do ator do parecer ${meta.parecer_merito} (${[...new Set(doParecer.map((p) => p.ator ?? "sem ator"))].join(", ")})`);
+      }
     }
     const atores = [meta.ator_executor, meta.ator_critico, meta.ator_criacao].filter(Boolean);
     if (atores.length === 3 && new Set(atores).size !== 3) issues.push(`${r}: ator_executor, ator_critico e ator_criacao devem ser tres atores distintos`);

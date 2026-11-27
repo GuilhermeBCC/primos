@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aberta
+estado: encerrada
 origem: T-300; integrador-t300
 criado_em: 2026-11-25
-atualizado_em: 2026-11-25
+atualizado_em: 2026-11-27
 ---
 
 # OP-1008 — Guarda de claims nativos nao cruza o ator do parecer com ator_critico nem o ator do evento com os tres atores (RC-T-300-r2 achado 3)

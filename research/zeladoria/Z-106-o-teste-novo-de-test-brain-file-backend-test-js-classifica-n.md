@@ -3,11 +3,12 @@ id: Z-106
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-estado: aberta
+estado: resolvida
 alvo: test/brain-file-backend.test.js
 origem: T-302; RC-T-302 achado 1
+ator_fechamento: integrador-t304
 criado_em: 2026-11-26
-atualizado_em: 2026-11-26
+atualizado_em: 2026-11-27
 ---
 
 # Z-106 — O teste novo de test/brain-file-backend.test.js classifica nativo por regex e ignora legado_id com recuo, que projetar.js trata como legado

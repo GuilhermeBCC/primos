@@ -56,6 +56,58 @@ function lerEspinha() {
   return { claims, retratacoes };
 }
 
+// T-304 (item 5 / RC-T-300 achado 5): claim NATIVO (dossie sem `legado_id`, protocolo claim-nativo.md) nao tem linha em
+// `propriedade.md` (entao `lerEspinha` o pula) nem secao `Estado legado` com `Escopo` (entao `escopoDe` falharia): nao ha
+// fronteira ou objetivo a atribuir-lhe, e inventar um seria completar o dado que a espinha nao tem. Em vez disso ele e LISTADO
+// numa secao propria, sem escopo, nas duas projecoes. Nao altera nenhuma linha de claim legado nem a contagem de `claims`.
+function lerNativos(espinha = ESPINHA) {
+  const nativos = [];
+  if (!fs.existsSync(espinha)) return nativos;
+  for (const entrada of fs.readdirSync(espinha).sort()) {
+    const absoluto = path.join(espinha, entrada, "evidencia.md");
+    if (!/^C-\d+$/.test(entrada) || !fs.existsSync(absoluto)) continue;
+    let metadata = null;
+    try { metadata = parseMarkdownFile(absoluto).metadata; } catch { continue; } // dossie ilegivel: validar.js reporta
+    if (!metadata || metadata.legado_id) continue;
+    nativos.push({
+      id: entrada,
+      origem: metadata.origem_claim || "—",
+      epistemico: metadata.estado_epistemico || "—",
+      rigor: metadata.rigor || "—",
+      enunciado: metadata.tipo_enunciado || "—",
+      documental: metadata.estado_documental || "—",
+      tarefa: metadata.tarefa_origem || "—",
+      caminho: `research/evidencias/brain/${entrada}/evidencia.md`,
+      bytes: fs.readFileSync(absoluto),
+    });
+  }
+  return nativos;
+}
+
+// RC-T-304 achado 4: valor de front matter e texto nao confiavel numa celula de tabela. Escapa `|`, colapsa espacos e quebras, e trata
+// objeto, lista ou vazio como traco (o parser devolve `{}` para chave sem valor).
+function celula(v) {
+  if (typeof v !== "string" && typeof v !== "number" && typeof v !== "boolean") return "—";
+  const t = String(v).replace(/\s+/g, " ").trim().replace(/\|/g, "\\|");
+  return t === "" ? "—" : t;
+}
+
+function renderizarNativos(nativos) {
+  if (!nativos.length) return [];
+  const linhas = [
+    `## Claims nativos — ${nativos.length} claim(s), sem escopo`, "",
+    "> Dossie sem `legado_id` (`research/governanca/protocolos/claim-nativo.md`). **Nao tem fronteira nem objetivo**: a espinha",
+    "> so atribui escopo pela secao `Estado legado`, que o nativo nao tem. Listado aqui para que quem decide a fila o veja; o",
+    "> enunciado esta no proprio dossie. Nao entra na contagem de claims projetados acima.",
+    "",
+    "| claim | origem | estado epistemico | rigor | tipo de enunciado | estado documental | tarefa de origem |",
+    "|---|---|---|---|---|---|---|",
+  ];
+  for (const n of nativos) linhas.push(`| \`${n.id}\` | ${[n.origem, n.epistemico, n.rigor, n.enunciado, n.documental, n.tarefa].map(celula).join(" | ")} |`);
+  linhas.push("");
+  return linhas;
+}
+
 // O escopo vive no corpo do dossie, na secao `Estado legado` escrita por `prepare-claim`.
 // Falha alto se faltar: um escopo silenciosamente ausente sairia da projecao sem deixar
 // rastro, e uma fronteira que perde claim sem aviso e pior que uma projecao que nao roda.
@@ -93,7 +145,14 @@ function digest(dossies) {
   return hash.digest("hex");
 }
 
-function renderizar({ titulo, id, prefixo, grupos, total, fonteDigest, naoDerivavel }) {
+// So existe digest de nativos quando ha nativo: sem nativo a saida e byte a byte a de antes de T-304.
+function digestNativos(nativos) {
+  const hash = crypto.createHash("sha256");
+  for (const n of nativos) hash.update(n.caminho).update("\0").update(n.bytes).update("\0");
+  return hash.digest("hex");
+}
+
+function renderizar({ titulo, id, prefixo, grupos, total, fonteDigest, naoDerivavel, nativos = [] }) {
   const linhas = [
     "---",
     `id: ${id}`,
@@ -112,6 +171,7 @@ function renderizar({ titulo, id, prefixo, grupos, total, fonteDigest, naoDeriva
     `- escopos \`${prefixo}\` presentes na espinha: **${grupos.size}**`,
     `- claims projetados: **${total}**`,
     `- digest da fonte: \`${fonteDigest}\``,
+    ...(nativos.length ? [`- digest dos nativos (fora do digest da fonte acima): \`${digestNativos(nativos)}\``] : []),
     "",
   ];
   if (naoDerivavel) linhas.push(naoDerivavel, "");
@@ -124,6 +184,7 @@ function renderizar({ titulo, id, prefixo, grupos, total, fonteDigest, naoDeriva
     }
     linhas.push("");
   }
+  linhas.push(...renderizarNativos(nativos));
   return linhas.join("\n");
 }
 
@@ -132,17 +193,18 @@ function projetar() {
   const fonteDigest = digest([...claims, ...retratacoes]);
   const fronteiras = agrupar(claims, "F-");
   const objetivos = agrupar(claims, "O-");
+  const nativos = lerNativos();
 
   const arquivos = [
     [path.join(SAIDA, "fronteiras.md"), renderizar({
       titulo: "Projecao de fronteiras — a partir da espinha migrada",
       id: "PROJ-FRONTEIRAS-ESPINHA", prefixo: "F-", grupos: fronteiras,
-      total: [...fronteiras.values()].reduce((n, l) => n + l.length, 0), fonteDigest,
+      total: [...fronteiras.values()].reduce((n, l) => n + l.length, 0), fonteDigest, nativos,
     })],
     [path.join(SAIDA, "objetivos.md"), renderizar({
       titulo: "Projecao de objetivos — a partir da espinha migrada",
       id: "PROJ-OBJETIVOS-ESPINHA", prefixo: "O-", grupos: objetivos,
-      total: [...objetivos.values()].reduce((n, l) => n + l.length, 0), fonteDigest,
+      total: [...objetivos.values()].reduce((n, l) => n + l.length, 0), fonteDigest, nativos,
       // O dossie carrega um unico `Escopo`; a relacao objetivo->fronteira so existe no
       // documento legado. Declarar a lacuna e mais honesto que ir busca-la em `obsidian/`.
       naoDerivavel: "> **Nao derivavel da espinha:** a relacao objetivo -> fronteira. O dossie de claim\n"
@@ -153,16 +215,16 @@ function projetar() {
   ];
   fs.mkdirSync(SAIDA, { recursive: true });
   for (const [arquivo, conteudo] of arquivos) fs.writeFileSync(arquivo, conteudo, "utf8");
-  return { claims: claims.length, retratacoes: retratacoes.length, fronteiras, objetivos, fonteDigest, arquivos: arquivos.map(([a]) => path.relative(PROJECT_ROOT, a).split(path.sep).join("/")) };
+  return { claims: claims.length, retratacoes: retratacoes.length, nativos: nativos.length, fronteiras, objetivos, fonteDigest, arquivos: arquivos.map(([a]) => path.relative(PROJECT_ROOT, a).split(path.sep).join("/")) };
 }
 
 if (require.main === module) {
   try {
     const resultado = projetar();
     console.log(`espinha: ${resultado.claims} claims, ${resultado.retratacoes} retratacoes`);
-    console.log(`fronteiras: ${resultado.fronteiras.size}  objetivos: ${resultado.objetivos.size}`);
+    console.log(`fronteiras: ${resultado.fronteiras.size}  objetivos: ${resultado.objetivos.size}  nativos: ${resultado.nativos}`);
     resultado.arquivos.forEach((a) => console.log(`gerado: ${a}`));
   } catch (error) { console.error(`[PROJECAO] ${error.message}`); process.exitCode = 1; }
 }
 
-module.exports = { escopoDe, lerEspinha, projetar };
+module.exports = { escopoDe, lerEspinha, lerNativos, renderizarNativos, projetar };

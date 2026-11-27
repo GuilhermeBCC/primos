@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aberta
+estado: encerrada
 origem: T-300 RC-T-300-r2
 criado_em: 2026-11-24
-atualizado_em: 2026-11-24
+atualizado_em: 2026-11-27
 ---
 
 # OP-1006 — Campos de proveniencia do claim nativo fora de research/schemas/

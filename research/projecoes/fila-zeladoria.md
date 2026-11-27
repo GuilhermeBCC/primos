@@ -3,15 +3,15 @@ id: research.projecao.fila-zeladoria
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-criado_em: 2026-11-26
-atualizado_em: 2026-11-26
+criado_em: 2026-11-27
+atualizado_em: 2026-11-27
 ---
 
 # Fila de zeladoria
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 8.** Esta fila termina toda rodada em zero — ver
+**Abertas: 7.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
@@ -22,10 +22,9 @@ atualizado_em: 2026-11-26
 | Z-102 | `tarefas.js` | tarefas.js grava titulo com ' #' no evento de criacao e a leitura o trunca como comentario: a cadeia de eventos reprova com Hash invalido no evento 1 (T-282, 1a tentativa) |
 | Z-103 | `tarefas.js` | Quanto da latencia de tarefas.js transition e pareceresEm, e se vale restringir a varredura a research/revisoes |
 | Z-104 | `validar.js` | validar.js nao confere se o alvo (wikilink) do front matter de um dossie resolve |
-| Z-105 | `projetar.js` | projetar.js imprime null para claim so_research em renderIndex e na coluna de estado |
-| Z-106 | `test/brain-file-backend.test.js` | O teste novo de test/brain-file-backend.test.js classifica nativo por regex e ignora legado_id com recuo, que projetar.js trata como legado |
+| Z-107 | `projetar-espinha.js` | celula() de projetar-espinha.js escapa | sem escapar a barra antes, e o teste dos 9 pedacos usa o mesmo divisor |
 
-## Fechadas: 98
+## Fechadas: 100
 
 Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 
@@ -129,3 +128,5 @@ Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 | Z-096 | resolvida | — |
 | Z-097 | resolvida | — |
 | Z-098 | promovida | `OP-908` |
+| Z-105 | resolvida | `OP-1005` |
+| Z-106 | resolvida | — |

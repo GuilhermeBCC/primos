@@ -446,6 +446,21 @@ function descreveCondicaoMigracao(stats) {
   return `as ${restantes} entidades restantes alcancarem a fase \`migrada\``;
 }
 
+// T-304 (OP-1005/Z-105): claim `so_research` (dossie nativo) nasce com `text` e `status` nulos no grafo — nao ha linha de REGISTRY de onde
+// tira-los. Na renderizacao, nulo vira ROTULO do dossie (id, rigor e tipo de enunciado, que o grafo ja carrega) e estado "so research",
+// nunca a palavra `null`. O grafo (`graph.json`) nao muda.
+function rotuloDoClaim(claim) {
+  if (claim.text !== null && claim.text !== undefined) return claim.text;
+  if (claim.presente_em === "so_research") {
+    return `dossie nativo ${claim.id} (${[claim.rigor, claim.statement_type].filter(Boolean).join(", ") || "sem rigor declarado"}); enunciado em research/evidencias/brain/${claim.id}/evidencia.md`;
+  }
+  return "";
+}
+function estadoDoClaim(claim) {
+  if (claim.status !== null && claim.status !== undefined) return claim.status;
+  return claim.presente_em === "so_research" ? "so research" : "sem estado";
+}
+
 function renderIndex(graph) {
   return [
     "---",
@@ -526,7 +541,7 @@ function renderIndex(graph) {
       ...graph.claims.filter((claim) => claim.frontier === frontier.id).map((claim) => {
         const selo = [claim.contested ? `**[CONTESTADO: ${claim.contested_by.join(", ")}]**` : null, claim.registry_contradiction ? `**[REGISTRY SE CONTRADIZ: prosa diz retratado, tabela diz ${claim.registry_contradiction.tabela}]**` : null, claim.external_neighbours ? `**[VIZINHANCA EXTERNA: ${claim.external_neighbours.map((f) => f.id).join(", ")}]**` : null].filter(Boolean).join(" ");
         const sufixo = selo ? ` ${selo}` : "";
-        return `- ${claim.id}: ${claim.text} (${claim.status})${sufixo}`;
+        return `- ${claim.id}: ${rotuloDoClaim(claim)} (${estadoDoClaim(claim)})${sufixo}`;
       }),
       "",
     ]),
@@ -534,7 +549,7 @@ function renderIndex(graph) {
 }
 
 function renderHtml(graph) {
-  const rows = graph.claims.map((claim) => `<tr><td>${claim.id}</td><td>${claim.status}</td><td>${String(claim.text ?? "").replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c])}</td><td>${claim.source}</td></tr>`).join("\n");
+  const rows = graph.claims.map((claim) => `<tr><td>${claim.id}</td><td>${estadoDoClaim(claim)}</td><td>${String(rotuloDoClaim(claim)).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c])}</td><td>${claim.source}</td></tr>`).join("\n");
   return `<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Projecao da pesquisa</title><body><h1>Projecao da pesquisa</h1><p><strong>Gerado automaticamente; nao e fonte cientifica.</strong></p><table border="1"><thead><tr><th>ID</th><th>Estado</th><th>Enunciado</th><th>Fonte</th></tr></thead><tbody>${rows}</tbody></table></body></html>`;
 }
 

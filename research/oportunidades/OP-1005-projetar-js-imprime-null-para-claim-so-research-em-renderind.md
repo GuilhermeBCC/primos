@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aberta
+estado: encerrada
 origem: T-300 RC-T-300: projetar.js:529 interpola claim.text e status nulos
 criado_em: 2026-11-24
-atualizado_em: 2026-11-24
+atualizado_em: 2026-11-27
 ---
 
 # OP-1005 — projetar.js imprime null para claim so_research em renderIndex e na coluna de estado

@@ -102,6 +102,13 @@ Efeitos medidos, que o rito aceita e declara:
   `ator_executor`, `ator_critico`, `ator_criacao` e `rascunho_sha256` não estão em
   `research/schemas/`: a lacuna de schema fica registrada como oportunidade, e a guarda do §11 é
   hoje a única que os lê.
+- **Nota de 2026-11-27 (T-304):** os oito campos agora têm contrato em
+  [[research/schemas/evidencia.schema.md]] (seção condicional a `origem_claim: nativa`, `OP-1006`);
+  `projetar.js` não imprime mais `null` para o nativo em `index.html` (`OP-1005`); e
+  `projetar-espinha.js` **lista** o nativo, sem escopo, numa seção própria de `fronteiras.md` e de
+  `objetivos.md` (o parágrafo sobre `projetar-espinha.js` acima descreve o estado anterior a esta
+  nota: o nativo continua sem fronteira e sem linha de `propriedade.md`, mas deixou de ser invisível
+  a quem decide a fila).
 
 ## 4. Quem cria, e quando
 
@@ -267,6 +274,18 @@ preflight confere** (`npm run research:preflight` roda `guardas-superficie.js` d
   cujo `estado_destino` não seja `concluida` ou cujo `tarefa_id` não seja `tarefa_origem` (o evento de
   criação da tarefa não serve);
 - parecer inexistente ou com `alvo_entidade` diferente da tarefa, e três atores não distintos.
+- **Nota de 2026-11-27 (T-304, `OP-1008`):** a guarda passou a **cruzar atores**, não só comparar
+  três campos de texto livre do dossiê: (i) o `ator` do parecer apontado por `parecer_merito` tem de
+  ser `ator_critico`, e isso vale para **todo** parecer de mesmo `id` e alvo (medido: nenhum `id`
+  de parecer se repete hoje, 0 repetidos em 383 ids distintos, `git grep -h -E "^id: RC-" -- research/revisoes ":!*.log.md" | sort | uniq -d`); (ii) o `ator` do evento `conformidade_evento` tem de existir e ser distinto de
+  `ator_executor` e de `ator_critico`. Não se exige que seja igual a `ator_criacao`: o §5 pede só
+  a distinção. Parecer ou evento sem campo `ator` reprova, porque não há ator a cruzar. Cada
+  conferência tem teste em `research/testes/claims-nativos.test.js`, com o controle de que o
+  fixture conforme passa limpo. Os oito campos passaram a exigir **texto não vazio** (chave sem
+  valor, lista ou objeto reprovam). **Limite declarado:** o `ator` é comparado como texto cru,
+  sem normalizar caixa nem tipo; `ator: Exec-A` ou uma lista num evento **forjado** escapam do
+  cruzamento. O evento de aceite real é gerado pelo sistema com `ator` escalar, e a falsificação
+  coerente já é o limite deste parágrafo.
 
 Cada regra tem teste (`research/testes/claims-nativos.test.js`, saído de
 `outbox/codigo/teste-claims-nativos.js`), inclusive o controle **K3**: o fixture conforme passa

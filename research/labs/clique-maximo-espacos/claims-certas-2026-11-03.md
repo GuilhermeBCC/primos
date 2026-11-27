@@ -3152,6 +3152,33 @@ struction não precisa da junção intacta e é por isso que ganha. [hipotese] A
 fatoração **aproximada**: partir o complemento de G[W] tirando poucas arestas (um corte pequeno) e pagar pelo erro com
 um termo de correção da identidade da aresta. Não testado.
 
+> **Nota (2026-11-26, revisor subagente Sonnet): a M227 e a M228 caem.** Os 7 grafos da tabela foram escolhidos por mim
+> e ficaram entre os de **menor** fração. Medido nos 70 (`ls c81/g2/*.json | xargs -0 -n 1 -P 10 node aresta-fatora.js`,
+> resumo em `c81/fatora70.resumo.txt` no scratchpad da sessão), a fração de arestas que fatoram vai de 0 a 1, com mediana
+> 0.519, e é ≥ 0.99 em 13 dos 70 grafos, todos junções de peças pequenas com 20 arestas tiradas (por exemplo `Z:12:5:5` e
+> as junções de 13, 14 e 16 Grötzsch). "Tirar 20 arestas apaga quase tudo" é falso como regra. Também está errada a
+> medida: o maior pedaço ÷ |W| esconde o ganho, que num custo exponencial vem do **número** de vértices fora do maior
+> pedaço. As correções seguem.
+>
+> **Precedência** [de memória, não conferido]: o lema é folclore. É o caso "série" da decomposição modular: o complemento
+> de uma junção é a união disjunta, e o polinômio de cliques de uma junção é o produto. O que é do lab é só a aplicação à
+> vizinhança comum de cada aresta e esta medida.
+
+**M229.** Medidas novas, sobre **todas** as arestas, em `aresta-fatora.js`: "fora do maior" (|W| − maior |Wi|) e o ganho
+log2(2^|W| ÷ Σ 2^|Wi|), que é o que a fatoração pouparia se o custo fosse 2^tamanho. Nos 70, o ganho médio por aresta vai
+de 0 a 81.4 bits, com mediana 3.16. São 15 grafos com ganho ≥ 10. Os 6 sorteados soltos dão 0.
+
+**M230.** O ganho é grande nas junções de peças pequenas: Grötzsch (11 vértices) com de 10.27 a 39.8 bits em muitas sementes,
+e junção de 6 G(20,0.7) com 9.31. Ele é pequeno nas junções de peças sorteadas maiores (30 a 60 vértices): de 0.02 a 5.88.
+O pior grafo de S + descida, a junção de 6 plantado(40,0.7,11) (M220), dá 2.63. Os grafos que a struction não certifica
+(§81) ficam todos em 5.88 ou menos.
+
+**M231.** [juizo] No lugar da M228: o número da aresta vê a junção **localmente** quando as peças são pequenas, mesmo com
+20 arestas tiradas, e quase não a vê quando as peças são grandes e sorteadas. Esse é o mesmo lugar em que a struction
+falha. Então, nestes 70, a fatoração exata do número da aresta não alcança os grafos que hoje mandam no pior caso. A
+pergunta da fatoração aproximada (M228, último período) continua a próxima, agora com um alvo: as junções de peças
+sorteadas grandes.
+
 ## Próximo passo
 
 - Nos sorteados densos, o custo está no descascar de nível 2 (milhares de escadas). Medir se um teto mais barato

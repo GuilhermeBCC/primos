@@ -134,7 +134,9 @@ Documentos citados: [[research/labs/clique-maximo-espacos/camada-de-bits-2026-11
   - *Nota de 2026-11-27.* A OpenAI publicou em 2026-11-24 um preprint que diz que esse expoente é **exatamente 9/4**
     sobre todo corpo `[LIDO — README de github.com/openai/math, preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026; paper não lido]`.
     O Lean deles cobre só circuitos **sem divisão**, um escopo menor que o do paper `[LIDO — mesmo README]`. Não há
-    revisão humana `[relato: busca web, 2026-11-26]`. Se valer, L5 vira n^(3k/4): k=3 → n^2.25, k=6 → n^4.5, k=12 → n^9
+    revisão humana `[relato: busca web feita em 2026-11-26, a véspera desta nota]`. L5 usa o produto de matrizes de
+    inteiros, e inteiros cabem em ℚ, que é um corpo. Mas a ponte entre o expoente "sobre todo corpo" do preprint e o
+    custo de L5 não foi conferida `[hipotese]`. Se valer, L5 vira n^(3k/4): k=3 → n^2.25, k=6 → n^4.5, k=12 → n^9
     (`node -p "[3,6,9,12].map(k=>2.25*k/3)"`). Não muda X15 nem X25 `[juizo]`: com k que cresce o custo segue
     exponencial, e o produto de matrizes continua pagando por todas as perguntas de uma vez.
 - **L6.** Grafos perfeitos têm ω = χ, e lá o problema é polinomial `[NÃO LIDO]`.

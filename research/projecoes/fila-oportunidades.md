@@ -12,7 +12,7 @@ atualizado_em: 2026-11-27
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 1013.
+Total: 1015.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -38,6 +38,8 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-1013 | `registro` | aberta | — | chat 2026-11-26 (analise da Tabela 5 de public/index.html) | 2026-11-26 | [[research/oportunidades/OP-1013-tabela-5-do-site-as-colunas-c2-c6-c30-so-reescrevem-p-e-n-mo]] |
 | OP-1014 | `pesquisa` | aberta | — | T-303 | 2026-11-27 | [[research/oportunidades/OP-1014-obter-por-rota-humana-kolesnik-2001-erdos-kolesnik-1999-e-ac]] |
 | OP-1015 | `registro` | aberta | — | T-303 | 2026-11-27 | [[research/oportunidades/OP-1015-lista-de-citantes-de-fonte-externa-e-a-uniao-de-pelo-menos-d]] |
+| OP-1016 | `defeito` | aberta | — | T-304 | 2026-11-27 | [[research/oportunidades/OP-1016-guarda-d-confere-so-a-presenca-de-rascunho-sha256-e-aceita-c]] |
+| OP-1017 | `defeito` | aberta | — | T-304 | 2026-11-27 | [[research/oportunidades/OP-1017-wikilink-normativo-para-claim-nativo-md-derruba-a-montagem-d]] |
 | OP-826 | `defeito` | aberta | — | T-216 (varredura ampla, tabelas/v0-menos-v2.md) | 2026-10-04 | [[research/oportunidades/OP-826-portao-precedencia-js-normalizar-troca-letra-grega-pelo-nome]] |
 | OP-827 | `defeito` | aberta | — | T-217 (agente-3, zelador, 2026-10-04), passo (3) das Instrucoes; Z-091 item OP-408 | 2026-10-04 | [[research/oportunidades/OP-827-op-408-esta-aceita-com-o-criterio-de-morte-disparado-pela-le]] |
 | OP-828 | `defeito` | aberta | — | Z-092, promovido por agente-3 (zelador) em T-217, 2026-10-04 | 2026-10-04 | [[research/oportunidades/OP-828-o-ato-aceita-encerrada-que-t-217-escreve-para-o-revisor-inte]] |

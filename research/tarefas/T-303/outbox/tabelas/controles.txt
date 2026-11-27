@@ -1,0 +1,60 @@
+grep (GNU grep) 3.0
+--- sha256 dos arquivos baixados
+3d981b8c38f2c96749773bf22413e708766923cc8c1abe320a9b2cde29d2fe0a */c/Users/guilh/AppData/Local/Temp/claude/0a824a9529cd4241/872ed86d-6b7d-4e5c-88e1-210d20e5c593/scratchpad/t303/fontes/sander1993-cambridge/file.bin
+c76ca473947522e16524f5647e55bb1a2362a86130f4dcdb39c789e7fb5b0df8 */c/Users/guilh/AppData/Local/Temp/claude/0a824a9529cd4241/872ed86d-6b7d-4e5c-88e1-210d20e5c593/scratchpad/t303/fontes/sander1992-mathematika39/file.bin
+11d27103cdeb823e138e6943e23bfa2fdc6d410138347a64296fda4078bb5183 */c/Users/guilh/AppData/Local/Temp/claude/0a824a9529cd4241/872ed86d-6b7d-4e5c-88e1-210d20e5c593/scratchpad/t303/fontes/arxiv2606.29062/file.bin
+fdd14c404079816b91ea62023240306372cb84d148526aa76db43104ea71a2b5 */c/Users/guilh/AppData/Local/Temp/claude/0a824a9529cd4241/872ed86d-6b7d-4e5c-88e1-210d20e5c593/scratchpad/t303/fontes/arxiv2004.05376/file.bin
+dee383f14db083bd18a79f5efe9c62a3d49d67c0f38fcbf61a0da84c6e20da81 */c/Users/guilh/AppData/Local/Temp/claude/0a824a9529cd4241/872ed86d-6b7d-4e5c-88e1-210d20e5c593/scratchpad/t303/fontes/granville1999-powerful/file.bin
+dd2ca1e7533091e3eb92c70e12ae3df7bfc540ac670a55e12376e13178859871 */c/Users/guilh/AppData/Local/Temp/claude/0a824a9529cd4241/872ed86d-6b7d-4e5c-88e1-210d20e5c593/scratchpad/t303/fontes/lista/oa-citantes.json
+8d0ef12e9d5b6e021e2a2e65ea850c5dd8a50c7d97d8ba60dde071807d4ea7d2 */c/Users/guilh/AppData/Local/Temp/claude/0a824a9529cd4241/872ed86d-6b7d-4e5c-88e1-210d20e5c593/scratchpad/t303/fontes/lista/s2.json
+b41cf1996a644e9e67ceff289fa95afb8a8fb2bb3c3113eca932fde96ed2c2c0 */c/Users/guilh/AppData/Local/Temp/claude/0a824a9529cd4241/872ed86d-6b7d-4e5c-88e1-210d20e5c593/scratchpad/t303/fontes/acta1995/file.bin
+b4487314e2fb703ad9c0f40bf0d3700f473b41d9132d1e6274ac8baeddb283de */c/Users/guilh/AppData/Local/Temp/claude/0a824a9529cd4241/872ed86d-6b7d-4e5c-88e1-210d20e5c593/scratchpad/t303/fontes/kolesnik2001/file.bin
+a8583a4412a953a27b954fcb869a639bc70cc0e92297b4ef42367c0951a66048 */c/Users/guilh/AppData/Local/Temp/claude/0a824a9529cd4241/872ed86d-6b7d-4e5c-88e1-210d20e5c593/scratchpad/t303/fontes/erdos-kolesnik1999/file.bin
+--- citacoes a Sander 1992 (autor ou numero de referencia) por texto; denominador = paginas do PDF
+## sander1993-cambridge (text.txt) paginas: Pages: 8
+11:                                     BY J. W. SANDER
+52:226                                      J. W. SANDER
+178:228                      J. W. SANDER
+281:230                        J. W. SANDER
+361:232  J. W. SANDER
+375:[5] J. W. SANDER. On a sum over primes, to appear.
+376:[6] J. W. SANDER. Prime power divisors of binomial coefficients. J. Reine Angew. Math., 430
+## sander1992-mathematika39 (text.txt) paginas: Pages: 12
+4:                                            J. W. SANDER
+43:26     J. W. SANDER
+130:28                             J. W. SANDER
+227:30                                     J. W. SANDER
+340:32                                       J. W. SANDER
+440:34                             J. W. SANDER
+547: 6. J. W. Sander. On prime powers dividing (2n"). To appear.
+548: 7. J. W. Sander. Prime power divisors of (V). /. Number Theory, 39 (1991), 65-74.
+549: 8. J. W. Sander. On prime divisors of binomial coefficients. To appear in Bull. London Math. Soc.
+550: 9. J. W. Sander. Prime power divisors of multinomial coefficients and Artin's conjecture. To
+553:10. J.W.Sander. Prime power divisors of binomial coefficients. To appear in J. reine angew. Math.
+556:Herr J. W. Sander,        11B65: NUMBER THEORY; Sequences and
+## arxiv2606.29062 (text.txt) paginas: Pages: 24
+159:Several related results precede the present argument. Sárkzy, Sander, and Granville­Ramaré
+163:coefficients [20, 15, 16, 17, 18, 14]. In particular, Sander's 1993 paper concerns aggregate information
+1733:[8] E. E. Kummer, Über die Ergänzungssätze zu den allgemeinen Reziprozitätsgesetzen, J. Reine Angew. Math. 44
+1759:[15] J. W. Sander, Prime power divisors of binomial coefficients, J. Reine Angew. Math. 430 (1992), 1­20.
+1761:[16] J. W. Sander, On primes not dividing binomial coefficients, Math. Proc. Cambridge Philos. Soc. 113 (1993),
+1765:[17] J. W. Sander, On the order of prime powers dividing central binomial coefficients, Acta Math. 174 (1995), 85­118.
+1767:[18] J. W. Sander, A story of binomial coefficients and primes, Amer. Math. Monthly 102 (1995), no. 9, 802­807.
+## arxiv2004.05376 (text.txt) paginas: Pages: 3
+192: 1. P. Erdos and G. Kolesnik, Prime power divisors of binomial coefficients, vol. 200, 1999, Paul Erdos memorial
+202: 5. E. E. Kummer, U¨ber die Erga¨nzungss¨atze zu den allgemeinen Reciprocit¨atsgesetzen, J. Reine Angew. Math.
+## granville1999-powerful (ocr.txt) paginas: Pages: 14
+99:using Sander's estimates for exponential sums 11]. In the next section we prove
+240:A recent paper of Sander 11 gives us a useful lemma with which to study the
+769:J. W. Sander, Prime power divisors of binomial coefficients, J. reine angew Math 430 (1992),
+--- varredura de palavras de erro perto de Sander (zero e informativo, nao prova)
+## sander1993-cambridge: 0 linhas com termo de erro
+## sander1992-mathematika39: 0 linhas com termo de erro
+## arxiv2606.29062: 1 linhas com termo de erro
+74:and synthesised promising elements, and discarded or corrected unsuccessful or flawed suggestions.
+## arxiv2004.05376: 0 linhas com termo de erro
+## granville1999-powerful: 0 linhas com termo de erro
+--- controle de leitura: termo que comprovadamente esta no texto
+2
+2
+15

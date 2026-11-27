@@ -1,0 +1,9 @@
+obra	onde	trecho (resumo; sem reproducao longa)	classe	J	P	x ou n
+Sander Crelle 430 (c430.pdf, sha d50c8b71...)	p. 14, Teorema 3	2<=P<=x^(1/J), 0<sigma_j<=1: D(sigma)=sigma_1..sigma_J pi(P)+O(P^(1-cA(P,x))+P^((J+2)/2+eps) x^(-1/2) (log x)^(4J))	enunciado de referencia	J>=1	P<=x^(1/J)	sem piso em x
+Sander Cambridge 1993	p. 226, Preliminares, Lema 1 "(see [6])"	soma sobre p<=t de e(n(m1/p^j1+...+mr/p^jr)) <= c1(t^(1-c2 Lambda(t,Mn)) + t^((k+2)/2) n^(-1/2) + t^(5/6) M^2)(log Mn)^(4k), 2<=t<=n^(1/k); usado em soma parcial e Fourier de Vinogradov (p. 230)	so-usa (lema de somas exponenciais)	r,k gerais	t<=n^(1/k)	n
+Sander Mathematika 39 (1992)	p. 25, Introducao	"proved by the author [10]" a conjetura de Erdos sobre a-esimas potencias	menciona	-	-	-
+Sander Mathematika 39 (1992)	p. 26, Lema 1 "([10], Theorem 3)"	reenunciado: D(sigma)=sigma_1..sigma_J pi(P)+O((P^(1-c1(log P/log n)^2)+P^((J+2)/2+eps) n^(-1/2))(log n)^(4J)), J>=1, 2<=P<=n^(1/J)	reenuncia e so-usa (Corolario, J=a-1)	J>=1	P<=n^(1/J)	n
+Granville 1999 (preprint)	p. 2, Introducao	"using Sander's estimates for exponential sums [11]"	menciona	-	-	-
+Granville 1999 (preprint)	p. 5, Lema 2	"Fix eps>0 and integer J>=1. exists c2>0 such that for any y<=n^(1/J)" mesma formula com exp c2 (log y/log n)^2 e y^(J/2+1+eps) n^(-1/2) (log n)^(4J); usado com J=1, sigma_1=k/y e depois J=2	reenuncia e so-usa	1 e 2	y=2 n^(1/2)	n
+arXiv 2606.29062	p. 3, "Several related results precede"	[20,15,16,17,18,14] em lista; Sander 1993 descrito como informacao agregada sobre primos nao divisores	menciona	-	-	-
+arXiv 2004.05376 v1	bibliografia (11 itens) e corpo	nenhuma ocorrencia de Sander	nao-cita	-	-	-

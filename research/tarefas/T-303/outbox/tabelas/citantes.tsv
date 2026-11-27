@@ -1,0 +1,14 @@
+n	obra	lista(s)	acesso	obtido	profundidade	veredito
+1	Granville-Ramare, Mathematika 43 (1996) 73-107	OpenAlex	fechado (OpenAlex); UCL discovery 404; citeseerx 429	nao	nenhuma	nao lida
+2	Sander, Amer. Math. Monthly 102 (1995) 802-807	OpenAlex, S2	fechado	nao	nenhuma	nao lida
+3	Sander, Math. Proc. Camb. Phil. Soc. 113 (1993) 225-232	OpenAlex	aberto (repo.uni-hannover.de, PDF 8 pp)	sim	[LIDO - texto completo, 8 pp; pp. 2 e 3 por imagem, restante por camada de texto OCR do editor]	USA: Lema 1 (ver [6]) e a estimativa de somas exponenciais de Sander 1992, nao o Teorema 3 literal; nao corrige nem restringe
+4	Erdos-Kolesnik, Discrete Math. 200 (1999) 101-117	OpenAlex, S2	bronze (leitura gratis no editor); curl so recebe pagina de redirecionamento de 2660 B; navegador nao tentado	nao	nenhuma	nao lida
+5	Sander, Acta Math. 174 (1995) 85-118	OpenAlex	aberto (Project Euclid) mas Incapsula 403 em curl e captcha no navegador; nao contornado	nao	nenhuma	nao lida
+6	Sander, Mathematika 39 (1992)	OpenAlex	aberto (repo.uni-hannover.de, PDF 12 pp)	sim	[LIDO - texto completo, 12 pp, camada de texto do editor; p. 2 por imagem]	USA: Lema 1 ([10], Teorema 3) reenuncia o Teorema 3 para J>=1, 2<=P<=n^(1/J), sem alteracao do erro; nao corrige nem restringe
+7	Granville, On the scarcity of powerful binomial coefficients (Mathematika 46, 1999; preprint do autor, 14 pp)	OpenAlex, S2	OpenAlex diz fechado; preprint em dms.umontreal.ca/~andrew/PDF/powerful.pdf (HTTP 200)	sim	[LIDO - texto completo, 14 pp, por OCR local Windows.Media.Ocr; p. 5 conferida por imagem]	USA: Lema 2 reenuncia o Teorema 3 (J>=1, y<=n^(1/J)); usa com J=1, sigma=k/y e com J=2; nao corrige nem restringe. Versao e preprint, nao a publicada
+8	Kolesnik, J. Number Theory (2001), multinomiais e q-multinomiais	OpenAlex, S2	bronze (ScienceDirect); curl recebeu pagina Cloudflare; navegador recebeu captcha; nao contornado	nao	nenhuma	nao lida
+9	Divisibility (Springer 1994, cap.)	OpenAlex	fechado	nao	nenhuma	nao lida
+10	On the exponent average of integer sequences, Math. Programming (1995)	OpenAlex, S2	fechado	nao	nenhuma	nao lida
+11	arXiv 2606.29062 (Erdos 731 sob regularidade diadica), 2026	OpenAlex	aberto (arXiv, PDF 24 pp)	sim	[LIDO - texto completo, 24 pp, camada de texto]	MENCIONA: [15]=Sander 1992 so numa lista de resultados anteriores; nao usa o Teorema 3
+12	arXiv 2004.05376 v1 (Sanna, practical central binomial), 2020	S2 apenas	aberto (arXiv, 3 pp; so v1 existe)	sim	[LIDO - texto completo, 3 pp, camada de texto]	NAO CITA Sander 1992 na v1 (bibliografia sem Sander); atribuicao do S2 nao confirmada; versao publicada nao obtida
+13	IJNT 2007, divisibilidade de C(n-i-1,i-1) por i	S2 apenas	fechado	nao	nenhuma	nao lida

@@ -73,7 +73,7 @@ Use o bundle para o repositorio. Nao leia o repositorio nem escreva fora da outb
 | research.protocolo.historico-arquivo.v1 | research/governanca/protocolos/historico-de-arquivo.md | 65b6f57bf3f2d0f844fa7b3b23151eba3447c6c43cea01ee3760b798c7ccf0c8 | Wikilink normativo de research/schemas/historico.schema.md |  |
 | research.protocolo.oportunidades.v1 | research/governanca/protocolos/oportunidades.md | 7ec6767b47386bef7e17a34b58fce39b7b18407553b95c96edd8bf698f127b0d | Wikilink normativo de research/governanca/protocolos/melhoria-continua.md |  |
 | research.schemas.oportunidade.v1 | research/schemas/oportunidade.schema.md | 2eb964914fa488abd383572650bd8be9625496d28b8c6ba8d9abc42d78cd2267 | Wikilink normativo de research/governanca/protocolos/oportunidades.md |  |
-| C-113-EVID | research/evidencias/brain/C-113/evidencia.md | da5e29a610107b6100da2ac2363e271ae7a04248095119aac1501fc4135be911 | alvo: Limitacoes L1 | |
+| EVD-A-BRAIN-C-113 | research/evidencias/brain/C-113/evidencia.md | da5e29a610107b6100da2ac2363e271ae7a04248095119aac1501fc4135be911 | alvo: Limitacoes L1 | |
 | RES-T-301 | research/tarefas/T-301/outbox/resultado.md | 81796bc863a9522f5317104ba4433793d91730c07b5c93615ed5b73bdf1927b2 | busca anterior de citantes (secao 3) | concluida |
 | RC-T-301 | research/revisoes/RC-T-301-r3-pela-letra-do-par-5-se-sustenta-como-afirmacao-condiciona.md | 3adc6e178e5852fbe124399eb41cb44fb1d257b6d6a3b5b1838dfb264d4c8b97 | achado A2 | |
 
@@ -81,8 +81,12 @@ Use o bundle para o repositorio. Nao leia o repositorio nem escreva fora da outb
 
 | caminho | motivo |
 |---|---|
+| research/oportunidades/OP-1009-ler-no-corpo-os-cinco-citantes-abertos-do-teorema-3-de-sande.md | origem da tarefa; conteudo ja transcrito no contrato e no RC-T-301 A2 (sha256 5cea1cec7cdb...) |
+| research/evidencias/brain/C-113/ (demais arquivos) | so a evidencia.md e o alvo; nao escrevo la |
+| research/tarefas/T-301/outbox/ (prova.md, evidencia.md, codigo, tabelas) | a busca de citantes esta so no resultado.md |
 
 ## Referencias nao resolvidas
 
 | referencia | motivo |
 |---|---|
+| scratchpad/crelle430/c430.pdf (sha256 d50c8b7111b31fd064931e2dc9db1f15b3686fd2395a1e8259a1d86c4fe079e6) | PDF de Sander fora do repositorio; indicado pelo chamador; nao e fonte de bundle, sha registrado no pre-registro e conferido no resultado |

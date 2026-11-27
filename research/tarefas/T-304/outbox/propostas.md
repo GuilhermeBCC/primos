@@ -6,7 +6,7 @@ autoria: Guilherme Farias Lima
 criado_em: 2026-11-27
 atualizado_em: 2026-11-27
 decidido_por: critico-t304
-decididas: 3
+decididas: 4
 ---
 
 # Propostas desta tarefa
@@ -42,6 +42,11 @@ decididas: 3
 - **recusada** 2 (a guarda nao cruza ator_criacao com nada que o fluxo grave): nao selecionada pelo revisor
 
 ### oportunidade: a guarda e a projecao leem campo de front matter como texto sem validar o tipo (RC-T-304 achados 2, 3 e 4, mesmo defeito de fundo)
+- decidido_por: critico-t304
 - tipo: defeito
 - classe: nao-classificada
 - porque: apos a reentrega de T-304 os oito campos exigem texto nao vazio e a espinha escapa celula, mas o `ator` do parecer e do evento ainda e comparado como `String` crua: `ator: Exec-A` (caixa) ou lista em evento FORJADO escapam do cruzamento (RC-T-304 achado 3, declarado como limite em `claim-nativo.md`). Normalizar (`trim().toLowerCase()` e exigir `typeof` string) exige decidir a norma de normalizacao de ator em todo o fluxo, nao so aqui. O evento real e gerado pelo sistema com `ator` escalar (`T-301/eventos/000009`: `ator: integrador-t301`). Criterio de morte sugerido: morre se a normalizacao acusar o C-113 ou algum evento real de aceite.
+
+## Decisão de critico-t304 em 2026-11-27
+
+- **recusada** 4 (a guarda e a projecao leem campo de front matter como texto sem validar o tipo (RC-T-304 achados 2, 3 e 4, mesmo defeito de fundo)): recusada por '--aceitar nenhuma'

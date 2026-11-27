@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-304
 ator: critico-t304
 severidade: maior
-estado: aberta
+estado: resolvida
 origem: T-304
 criado_em: 2026-11-27T14:04:31-03:00
-atualizado_em: 2026-11-27T14:04:31-03:00
+atualizado_em: 2026-11-27T15:17:02-03:00
 ---
 
 # RC-T-304 — os 6 diffs reproduzem (543/534/0/9, ensaio PASSOU) e cumprem os 5 itens; a guarda aceita parecer de outro ator se um parecer de mesmo id for do critico (premissa de id repetido falsa: 0 de 382), campo vazio passa a presenca e a tabela da espinha nao escapa pipe; nenhum bloqueante

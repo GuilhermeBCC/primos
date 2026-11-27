@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-304
-estado_operacional: resultado_entregue
+estado_operacional: em_conformidade
 papel: agente-cientifico
 classe: plataforma
 prioridade: 3
 criterio_de_morte: Morre se alguma das mudancas so passar acusando o C-113 ou algum dos 76 dossies legados, ou se exigir tocar validar.js; nesse caso entregar as outras e registrar a que caiu.
 criado_em: 2026-11-27T16:19:39.632Z
-atualizado_em: 2026-11-27T17:21:19.169Z
+atualizado_em: 2026-11-27T18:17:04.232Z
 ---
 
 # T-304 — Endurecer o rito de claim nativo: guarda cruza atores, teste usa parser, projecoes mostram o nativo, schema dos campos (OP-1008, Z-106, OP-1005/Z-105, OP-1006)

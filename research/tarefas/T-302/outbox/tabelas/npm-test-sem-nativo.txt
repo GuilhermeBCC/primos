@@ -1,67 +1,52 @@
 # npm test (node test/run.js) na copia — SEM nativo, teste NOVO
-# exit 1; parede 88.7 s; teste novo aplicado
+# exit 1; parede 103.7 s; teste novo aplicado
 
 ## linhas de resumo
 [suite] `legacy/` ausente: 3 arquivo(s) cujo objeto de teste vive la nao foram executados:
 ℹ tests 530
 ℹ suites 0
-ℹ pass 501
-ℹ fail 20
+ℹ pass 519
+ℹ fail 2
 ℹ cancelled 0
 ℹ skipped 9
 ℹ todo 0
-ℹ duration_ms 88142.7538
+ℹ duration_ms 102870.3022
 
 ## primeiras linhas de falha (max 20)
-✖ T-176: a arvore real de hoje passa na catraca (10.3354ms)
-✖ T-176: a catraca reprova a remocao de qualquer ancora de nivel 3 (29.5307ms)
-✖ T-176: apagar a condicao 3 de AGENTS.md 2.5 vira erro em validar.js (20.4685ms)
-✖ T-176: raiz sintetica sem a catraca fica FORA do escopo, e a raiz real fica DENTRO (3.5202ms)
-✖ T-177: clausula rebaixada a apendice reprova, ainda que o texto continue no arquivo (19.0677ms)
-✖ T-177: marcador de anulacao dentro da janela reprova; fora da janela nao (18.1606ms)
-✖ T-177: comentario HTML nao esconde ancora — o texto comentado some da normalizacao (24.2349ms)
-✖ T-177: comentar ou condicionar o ponto de chamada reprova — ancora e LINHA INTEIRA (158.3804ms)
-✖ T-177: ponta-a-ponta — validar.js sobre arvore afrouxada sai com exit != 0 e nomeia a ancora (11280.3656ms)
-✖ T-177: copia do repositorio esta DENTRO do escopo mesmo sem a catraca no lugar (2.1572ms)
-✖ T-177: janelaDe recorta do titulo ao proximo titulo de nivel igual ou mais alto (1.0461ms)
-✖ T-177: a varredura de marcadores acha ZERO ocorrencia dentro das janelas protegidas (0.5408ms)
-✖ T-196 rota A: edicao real de AGENTS.md com mtime rebobinado por utimesSync nao dispensa o quorum de nivel 3 (5.9476ms)
-✖ T-196 rota B: edicao de nivel 3 na rodada 1, devolucao e reexecucao sem retocar nao dispensa o quorum (14.2726ms)
-✖ T-196 nao-regressao: tarefa que nao toca arquivo ancorado continua fechando com uma linhagem pela CLI (4.497ms)
-✖ T-174 E3.7: sem piloto-frente-admitida.md, a saida de selecionar() e identica a do codigo anterior (339.0317ms)
-✖ T-174 E3.8: modo --tarefa de subator continua com saida identica a anterior (264.0989ms)
-✖ a projecao cita a norma de autoridade no endereco que existe (0.8221ms)
-✖ T-177: a cobranca de quorum de nivel 3 e estreita — tarefa que nao toca arquivo ancorado transiciona como sempre (5.0649ms)
-✖ T-177: entrega que toca arquivo ancorado so fecha com 3 linhagens com papel (4.5191ms)
+✖ T-174 E3.7: sem piloto-frente-admitida.md, a saida de selecionar() e identica a do codigo anterior (312.4431ms)
+✖ T-174 E3.8: modo --tarefa de subator continua com saida identica a anterior (323.923ms)
+✖ failing tests:
+✖ T-174 E3.7: sem piloto-frente-admitida.md, a saida de selecionar() e identica a do codigo anterior (312.4431ms)
+✖ T-174 E3.8: modo --tarefa de subator continua com saida identica a anterior (323.923ms)
 
 ## ultimas 30 linhas
-      at Test.run (node:internal/test_runner/test:1397:25)
-      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
-      at Test.postRun (node:internal/test_runner/test:1537:19)
-      at Test.run (node:internal/test_runner/test:1462:12)
-      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
-    errno: -4058,
-    code: 'ENOENT',
-    syscall: 'copyfile',
-    path: 'C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\872ed86d-6b7d-4e5c-88e1-210d20e5c593\\scratchpad\\t302\\run1\\copia\\AGENTS.md',
-    dest: 'C:\\Users\\guilh\\AppData\\Local\\Temp\\research-t177-quorum-OXq5ul\\AGENTS.md'
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 128,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
   }
 
-test at research\testes\operacao.test.js:6430:1
-✖ T-177: entrega que toca arquivo ancorado so fecha com 3 linhagens com papel (4.5191ms)
-  Error: ENOENT: no such file or directory, copyfile 'C:\Users\guilh\AppData\Local\Temp\claude\0a824a9529cd4241\872ed86d-6b7d-4e5c-88e1-210d20e5c593\scratchpad\t302\run1\copia\AGENTS.md' -> 'C:\Users\guilh\AppData\Local\Temp\research-t177-n3-X8kSFC\AGENTS.md'
-      at Object.copyFileSync (node:fs:3674:11)
-      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\claude\0a824a9529cd4241\872ed86d-6b7d-4e5c-88e1-210d20e5c593\scratchpad\t302\run1\copia\research\testes\operacao.test.js:6436:6)
+test at research\testes\frente-cientifica.test.js:283:1
+✖ T-174 E3.8: modo --tarefa de subator continua com saida identica a anterior (323.923ms)
+  AssertionError [ERR_ASSERTION]: git show 31a9b3fc:research/ferramentas/despertar.js precisa funcionar neste checkout
+  
+  128 !== 0
+  
+      at prepararComparacao (C:\Users\guilh\AppData\Local\Temp\claude\0a824a9529cd4241\872ed86d-6b7d-4e5c-88e1-210d20e5c593\scratchpad\t302\run1\copia\research\testes\frente-cientifica.test.js:254:10)
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\claude\0a824a9529cd4241\872ed86d-6b7d-4e5c-88e1-210d20e5c593\scratchpad\t302\run1\copia\research\testes\frente-cientifica.test.js:284:40)
       at Test.runInAsyncScope (node:async_hooks:226:14)
       at Test.run (node:internal/test_runner/test:1397:25)
       at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
       at Test.postRun (node:internal/test_runner/test:1537:19)
       at Test.run (node:internal/test_runner/test:1462:12)
       at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
-    errno: -4058,
-    code: 'ENOENT',
-    syscall: 'copyfile',
-    path: 'C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\872ed86d-6b7d-4e5c-88e1-210d20e5c593\\scratchpad\\t302\\run1\\copia\\AGENTS.md',
-    dest: 'C:\\Users\\guilh\\AppData\\Local\\Temp\\research-t177-n3-X8kSFC\\AGENTS.md'
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 128,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
   }
 

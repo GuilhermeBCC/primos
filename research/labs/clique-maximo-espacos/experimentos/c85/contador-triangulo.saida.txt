@@ -1,0 +1,19 @@
+== c85/cont_G_100_.tmp
+FINAL | G(100,0.75) | 100 | escada | 17
+triangulo 0 testadas 0 mortas
+consultas 625434476, na busca 178793
+FINAL | G(100,0.85) | 100 | escada | 24
+triangulo 0 testadas 0 mortas
+consultas 9965885087, na busca 682090
+== c85/cont_G_70_.tmp
+FINAL | G(70,0.7) | 70 | escada | 13
+triangulo 0 testadas 0 mortas
+consultas 22921733, na busca 60623
+== c85/cont_J_4_30_0.7_.tmp
+FINAL | juncao de 4 G(30,0.7) sem 20 arestas | 120 | escada | 36
+triangulo 0 testadas 0 mortas
+consultas 197756950, na busca 0
+== c85/cont_P_6_40_0.7_11_.tmp
+FINAL | juncao de 6 plantado(40,0.7,11) sem 20 arestas | 240 | escada | 69
+triangulo 0 testadas 0 mortas
+consultas 9449561139, na busca 506270

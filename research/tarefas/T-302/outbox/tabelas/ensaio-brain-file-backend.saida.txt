@@ -150,3 +150,7 @@
 
 ## Resumo dos casos: 6 de 6 conferem com o esperado. CRITERIO DE MORTE NAO DISPARADO pelos casos
 
+## 5. npm test inteiro na copia
+- sem nativo, teste novo: exit 1; ℹ tests 530; ℹ pass 519; ℹ fail 2; ℹ skipped 9
+- com nativo, teste novo: exit 1; ℹ tests 530; ℹ pass 519; ℹ fail 2; ℹ skipped 9
+- com nativo, teste ORIGINAL (reproducao de OP-1011): exit 1; ℹ tests 530; ℹ pass 518; ℹ fail 3; ℹ skipped 9

@@ -5,14 +5,14 @@ comando: node --test --test-name-pattern "T-174 E3" research/testes/frente-cient
 exit 0
 tests 8, pass 6, fail 0, skipped 2
 --- saida (linhas de teste) ---
-✔ T-174 E3.1: frente em 'criada' e servida antes de manutencao em 'em_conformidade' (9611.6783ms)
-✔ T-174 E3.2: frente em 'em_revisao' recusa o proprio executor e serve um critico distinto (740.2408ms)
-✔ T-174 E3.3: frente sob lease viva nao e duplicada (650.0251ms)
-✔ T-174 E3.4: frente sem etapa elegivel para o ator registra recusa e a fila ordinaria segue como hoje (504.1316ms)
-✔ T-174 E3.5: frente 'bloqueada' com causa viva e servida ao diretor, exceto ao ator que produziu o bloqueio (184.1657ms)
-✔ T-174 E3.6: frente terminal serve o lab dela ao diretor, mesmo com outra tarefa viva no lab (736.2734ms)
-﹣ T-174 E3.7: sem piloto-frente-admitida.md, a saida de selecionar() e identica a do codigo anterior (0.4424ms) # sem C:\Users\guilh\AppData\Local\Temp\claude\0a824a9529cd4241\872ed86d-6b7d-4e5c-88e1-210d20e5c593\scratchpad\t305\sem-git\.git: copia do repositorio sem historico, e `git show 31a9b3fc:research/ferramentas/despertar.js` nao tem de onde ler (OP-1012); roda em checkout com .git
-﹣ T-174 E3.8: modo --tarefa de subator continua com saida identica a anterior (0.3038ms) # sem C:\Users\guilh\AppData\Local\Temp\claude\0a824a9529cd4241\872ed86d-6b7d-4e5c-88e1-210d20e5c593\scratchpad\t305\sem-git\.git: copia do repositorio sem historico, e `git show 31a9b3fc:research/ferramentas/despertar.js` nao tem de onde ler (OP-1012); roda em checkout com .git
+✔ T-174 E3.1: frente em 'criada' e servida antes de manutencao em 'em_conformidade' (1520.824ms)
+✔ T-174 E3.2: frente em 'em_revisao' recusa o proprio executor e serve um critico distinto (788.3274ms)
+✔ T-174 E3.3: frente sob lease viva nao e duplicada (1127.9432ms)
+✔ T-174 E3.4: frente sem etapa elegivel para o ator registra recusa e a fila ordinaria segue como hoje (1388.3199ms)
+✔ T-174 E3.5: frente 'bloqueada' com causa viva e servida ao diretor, exceto ao ator que produziu o bloqueio (343.8636ms)
+✔ T-174 E3.6: frente terminal serve o lab dela ao diretor, mesmo com outra tarefa viva no lab (1784.455ms)
+﹣ T-174 E3.7: sem piloto-frente-admitida.md, a saida de selecionar() e identica a do codigo anterior (0.3982ms) # sem C:\Users\guilh\AppData\Local\Temp\claude\0a824a9529cd4241\872ed86d-6b7d-4e5c-88e1-210d20e5c593\scratchpad\t305\sem-git\.git: copia do repositorio sem historico, e `git show 31a9b3fc:research/ferramentas/despertar.js` nao tem de onde ler (OP-1012); roda em checkout com .git
+﹣ T-174 E3.8: modo --tarefa de subator continua com saida identica a anterior (0.2861ms) # sem C:\Users\guilh\AppData\Local\Temp\claude\0a824a9529cd4241\872ed86d-6b7d-4e5c-88e1-210d20e5c593\scratchpad\t305\sem-git\.git: copia do repositorio sem historico, e `git show 31a9b3fc:research/ferramentas/despertar.js` nao tem de onde ler (OP-1012); roda em checkout com .git
 ℹ tests 8
 ℹ pass 6
 ℹ fail 0

@@ -1,11 +1,5 @@
-## derivar sem-git
-{"arquivos":28022}
-## diffs
-montar-contexto.diff.txt: +35 -2, sha256 (LF) 2ecb66c94568f8f54632898bf76ad6348f8736af366dd8879d80565b2837ac72; base b315784b0a8b2dec1fb54daacb05221251acc1f8c24884206e0c4b23987603e5 -> depois af274720b37df32012ca05d472443e708c671e6c006eb957002fe08e3a2333a1
-montar-contexto.test.diff.txt: +62 -0, sha256 (LF) b007130e7890dc696916ab544a69fb3b921ab9479fd9a19dccc96b4428dcecbe; base 02b09c80fa33f6c1632c34efedf538a40dc54b9471e8e25c5a1b2b188e2bd9ce -> depois b758b6caf367f6cbe853efb1fd302d3ebde769ddd780cfa6c46c260788b7181e
-frente-cientifica.test.diff.txt: +28 -0, sha256 (LF) 893e0b6d1ebadffd6bdce729186d3d2f1c645b51af72b496a031192849dfbc7d; base 5f3df355a857b6a34a2e7e8b44195973d34a89703d96c5f72bb048f8f4bbf1c1 -> depois c462b60d4b5479a7a3df112cf48777051b2d03412e4fa4a563ce3ca2c7887b7c
-projetar-espinha.diff.txt: +4 -1, sha256 (LF) 31e86a834f9f74df0ed21adae75c07fc56d4084971d8e74a4659465249ffb0de; base e77eebf2bddb9f5858da5a17f3b55b9846994769dc67636ad65b4c9b97c2bc6b -> depois 32bb618c07b8e206cfce05d39c49610318870327113c8799ed0824eab1e7f050
-claims-nativos.test.diff.txt: +39 -2, sha256 (LF) 99f96204a75e035de0554724431d6b946ca40776e20f32a156a1c7d1d6e1bc08; base e27c7d9e3ab665f2b39c8c94816f727c00eb8a658e770f3efdae1584490ca78f -> depois 68f415fbec10cf07aacaafa8c30beb947dcc63f8c0cfd5c53eba301d64015d6f
+## catraca
+exit 0
 ## e3 com-git
 {"status":0,"temGit":true,"pass":8,"fail":0,"skipped":0,"tests":8}
 ## e3 sem-git
@@ -16,3 +10,9 @@ exit 0
 exit 0
 ## contra
 exit 0
+## diffs
+montar-contexto.diff.txt: +35 -2, sha256 (LF) f792d0adc3ce6d3d8fd34e91c2f68a39625c3f55181254c9146aa34fca389efa; base b315784b0a8b2dec1fb54daacb05221251acc1f8c24884206e0c4b23987603e5 -> depois af274720b37df32012ca05d472443e708c671e6c006eb957002fe08e3a2333a1
+montar-contexto.test.diff.txt: +62 -0, sha256 (LF) 81076e4f0d2fea51492ac5c0ac418b9b86e57f6770356e57bf71f2ea880ee327; base 02b09c80fa33f6c1632c34efedf538a40dc54b9471e8e25c5a1b2b188e2bd9ce -> depois b758b6caf367f6cbe853efb1fd302d3ebde769ddd780cfa6c46c260788b7181e
+frente-cientifica.test.diff.txt: +28 -0, sha256 (LF) a7b1648d14e89daaa31d1223c050a705902854372dc94afba0ee878d66494e59; base 5f3df355a857b6a34a2e7e8b44195973d34a89703d96c5f72bb048f8f4bbf1c1 -> depois c462b60d4b5479a7a3df112cf48777051b2d03412e4fa4a563ce3ca2c7887b7c
+projetar-espinha.diff.txt: +4 -1, sha256 (LF) e4aab7574026ccf54beb0dfb29ad515c10d7952dd00388ded8553aa8420fbb4a; base e77eebf2bddb9f5858da5a17f3b55b9846994769dc67636ad65b4c9b97c2bc6b -> depois 32bb618c07b8e206cfce05d39c49610318870327113c8799ed0824eab1e7f050
+claims-nativos.test.diff.txt: +39 -2, sha256 (LF) ba590abb0c5b0dc3ccf9d63aabcb77e66ff13809afda9d141724ade2e963b529; base e27c7d9e3ab665f2b39c8c94816f727c00eb8a658e770f3efdae1584490ca78f -> depois 68f415fbec10cf07aacaafa8c30beb947dcc63f8c0cfd5c53eba301d64015d6f

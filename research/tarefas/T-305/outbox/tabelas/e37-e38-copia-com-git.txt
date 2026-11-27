@@ -5,14 +5,14 @@ comando: node --test --test-name-pattern "T-174 E3" research/testes/frente-cient
 exit 0
 tests 8, pass 8, fail 0, skipped 0
 --- saida (linhas de teste) ---
-✔ T-174 E3.1: frente em 'criada' e servida antes de manutencao em 'em_conformidade' (524.5524ms)
-✔ T-174 E3.2: frente em 'em_revisao' recusa o proprio executor e serve um critico distinto (491.8738ms)
-✔ T-174 E3.3: frente sob lease viva nao e duplicada (581.3316ms)
-✔ T-174 E3.4: frente sem etapa elegivel para o ator registra recusa e a fila ordinaria segue como hoje (561.0637ms)
-✔ T-174 E3.5: frente 'bloqueada' com causa viva e servida ao diretor, exceto ao ator que produziu o bloqueio (172.1004ms)
-✔ T-174 E3.6: frente terminal serve o lab dela ao diretor, mesmo com outra tarefa viva no lab (827.5401ms)
-✔ T-174 E3.7: sem piloto-frente-admitida.md, a saida de selecionar() e identica a do codigo anterior (1360.2944ms)
-✔ T-174 E3.8: modo --tarefa de subator continua com saida identica a anterior (1355.0151ms)
+✔ T-174 E3.1: frente em 'criada' e servida antes de manutencao em 'em_conformidade' (1161.6553ms)
+✔ T-174 E3.2: frente em 'em_revisao' recusa o proprio executor e serve um critico distinto (679.8722ms)
+✔ T-174 E3.3: frente sob lease viva nao e duplicada (1230.7467ms)
+✔ T-174 E3.4: frente sem etapa elegivel para o ator registra recusa e a fila ordinaria segue como hoje (616.9085ms)
+✔ T-174 E3.5: frente 'bloqueada' com causa viva e servida ao diretor, exceto ao ator que produziu o bloqueio (331.7891ms)
+✔ T-174 E3.6: frente terminal serve o lab dela ao diretor, mesmo com outra tarefa viva no lab (901.1504ms)
+✔ T-174 E3.7: sem piloto-frente-admitida.md, a saida de selecionar() e identica a do codigo anterior (1695.6362ms)
+✔ T-174 E3.8: modo --tarefa de subator continua com saida identica a anterior (2243.7181ms)
 ℹ tests 8
 ℹ pass 8
 ℹ fail 0

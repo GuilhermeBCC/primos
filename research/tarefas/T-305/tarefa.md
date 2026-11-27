@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-305
-estado_operacional: executando
+estado_operacional: resultado_entregue
 papel: agente-cientifico
 classe: plataforma
 prioridade: 3
 criterio_de_morte: Morre o item que so passar afrouxando a allowlist para caminho arbitrario, ou deixando de rodar E3.7/E3.8 no repositorio real; os outros itens seguem e o caido e registrado.
 criado_em: 2026-11-27T18:22:36.708Z
-atualizado_em: 2026-11-27T18:28:59.176Z
+atualizado_em: 2026-11-27T18:47:00.936Z
 ---
 
 # T-305 — Montagem deriva a allowlist da outbox do contrato; testes T-174 E3 sem .git; celula() escapa barra antes do pipe (OP-1010, OP-1012, Z-107)

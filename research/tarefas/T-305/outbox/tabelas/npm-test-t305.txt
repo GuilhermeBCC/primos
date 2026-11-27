@@ -1,0 +1,44 @@
+copia: C:\Users\guilh\AppData\Local\Temp\claude\0a824a9529cd4241\872ed86d-6b7d-4e5c-88e1-210d20e5c593\scratchpad\t305\com-git (.git presente: true)
+comando: node test/run.js (o que `npm test` executa; cwd = a copia); node v26.7.0
+exit 0; parede 285.9 s
+--- fim da saida (ultimas 40 linhas) ---
+✔ criar recusa alvo de outra fila e alvo ausente (1.1941ms)
+✔ codigo de experimento e ciencia; ferramenta do fluxo nao e (0.5607ms)
+✔ ciencia e reconhecida por caminho, por nome puro e por prefixo (0.4432ms)
+✔ norma casa por caminho E por nome puro (0.6008ms)
+✔ F11: projetar recusa raiz de teste sem --saida, em vez de escrever na fila real (3.116ms)
+✔ F11: projetar honra --saida e devolve o destino que realmente escreveu (29.959ms)
+✔ F11: criar numa raiz de teste nao publica a fixture na fila real (25.139ms)
+✔ Z-066: item fechado no ledger nao volta a ser 'aberta' porque o front matter foi reescrito (27.7893ms)
+✔ Z-066: o segundo fechamento e recusado, e a recusa nomeia a divergencia (29.2043ms)
+✔ Z-066: a reconciliacao nao reprova o acervo — item coerente segue como estava (36.2937ms)
+[BRAIN] ACERVO PARCIAL: `legacy/brain/` nao existe e as rotas /api/brain/* estao lendo
+        `fontes-legadas/brain/`, que guarda so as origens DECLARADAS no manifesto de
+        propriedade. As respostas sao 200 com lista INCOMPLETA, nao lista vazia.
+        Documento ausente aqui nao significa documento inexistente — significa nao
+        declarado. Ver OP-414.
+✔ backend inicia sem qualquer artefato brain.db (3.1832ms)
+✔ status declara arquivos como armazenamento e projecao do grafo (1.8672ms)
+✔ grafo e projetado do REGISTRY sem banco ou arquivo estatico (159263.0992ms)
+✔ Z-106: o classificador de nativo e o parser, nao uma regex (A1 recuo, A2 coluna 0, sem front matter, front matter aberto) (107.9698ms)
+✔ toda API mutavel do brain permanece removida (1.0291ms)
+✔ guard mutavel precede inclusive a rota SSE (0.3442ms)
+✔ propostas sao projetadas de PROPOSTA.md, sem proposal.json (25.0057ms)
+✔ rotas documentais continuam lendo arquivos do projeto (1.7398ms)
+﹣ frontend nao contem escrita nem segunda fonte estatica do grafo (0.2471ms) # legacy/index.html e o visualizador do vault legado, nao o frontend vivo (public/index.html): sai com a pasta
+✔ parseia o REGISTRY real, incluindo C-046 e todos os marcadores (97.7166ms)
+✔ aceita pipes internos nao escapados sem deslocar o status (256.9161ms)
+✔ rejeita claim duplicado (367.868ms)
+✔ rejeita linha de claim com status desconhecido (17.8464ms)
+✔ rejeita claim fora de uma fronteira ou objetivo (16.5617ms)
+✔ rejeita retratacao duplicada e referencia de retratacao ausente (13.6187ms)
+﹣ CLI retorna codigo diferente de zero para Registry invalido (0.2342ms) # scripts/validate_registry.js so existe em legacy/ e nao e origem declarada: sai com a pasta
+ℹ tests 557
+ℹ suites 0
+ℹ pass 548
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 9
+ℹ todo 0
+ℹ duration_ms 282538.2476
+

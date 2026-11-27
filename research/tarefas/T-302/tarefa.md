@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-302
-estado_operacional: em_conformidade
+estado_operacional: concluida
 papel: agente-cientifico
 classe: plataforma
 prioridade: 3
 criterio_de_morte: Morre se a unica forma de passar com um claim nativo for afrouxar a exigencia de que todo claim legado do REGISTRY esteja no grafo, ou aceitar claim extra nao nativo; ou se a falha vier de defeito em projetar.js ou brain.js que o teste esta certo em pegar (registrar e parar).
 criado_em: 2026-11-27T00:20:42.774Z
-atualizado_em: 2026-11-27T01:04:44.563Z
+atualizado_em: 2026-11-27T01:09:12.080Z
 ---
 
 # T-302 — Consertar test/brain-file-backend.test.js para distinguir claim nativo (so_research) do REGISTRY legado (OP-1011)

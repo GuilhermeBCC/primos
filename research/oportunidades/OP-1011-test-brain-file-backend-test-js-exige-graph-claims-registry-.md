@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: regressao
-estado: aberta
+estado: encerrada
 origem: T-301; integrador-t301
 papel_alvo: planejador
 criado_em: 2026-11-26

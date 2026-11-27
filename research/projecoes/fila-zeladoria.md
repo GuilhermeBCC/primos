@@ -3,15 +3,15 @@ id: research.projecao.fila-zeladoria
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-criado_em: 2026-11-24
-atualizado_em: 2026-11-24
+criado_em: 2026-11-26
+atualizado_em: 2026-11-26
 ---
 
 # Fila de zeladoria
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 7.** Esta fila termina toda rodada em zero — ver
+**Abertas: 8.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
@@ -23,6 +23,7 @@ atualizado_em: 2026-11-24
 | Z-103 | `tarefas.js` | Quanto da latencia de tarefas.js transition e pareceresEm, e se vale restringir a varredura a research/revisoes |
 | Z-104 | `validar.js` | validar.js nao confere se o alvo (wikilink) do front matter de um dossie resolve |
 | Z-105 | `projetar.js` | projetar.js imprime null para claim so_research em renderIndex e na coluna de estado |
+| Z-106 | `test/brain-file-backend.test.js` | O teste novo de test/brain-file-backend.test.js classifica nativo por regex e ignora legado_id com recuo, que projetar.js trata como legado |
 
 ## Fechadas: 98
 

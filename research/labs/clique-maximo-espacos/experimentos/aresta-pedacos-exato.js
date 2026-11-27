@@ -17,10 +17,14 @@
 // Compara com o mesmo B&B direto em G[W].
 // Uso: MET=SEL+X node aresta-pedacos-exato.js inteiro <json>      (W = todos os vértices)
 //      MET=SEL+X AMOSTRA=20 node aresta-pedacos-exato.js arestas <json>   (W = N(u) ∩ N(v), arestas sorteadas)
+// §88: CORTE=c corta a ausência com até c vizinhos comuns no complemento (padrão 0, o da §84; a exatidão não depende
+//      do critério, só os ramos). ROTULOS=1 põe cada pedaço na ordem dos rótulos (a §87 mostrou que a ordem da busca em
+//      profundidade muda o custo do B&B).
 //      SO_PEDACOS=1 pula o B&B direto (§86: ele estoura o tempo nas junções de G(n,p) grandes)
 //      CONFERE=1 node aresta-pedacos-exato.js   (ω por pedaços = força bruta)
 const fs = require("fs"), lit = require("./literatura-consultas.js");
 const MET = process.env.MET || "SEL+X", bb = lit.metodos[MET];
+const CORTE = +(process.env.CORTE || 0), ROTULOS = !!process.env.ROTULOS; // §88
 let CQ = 0; // consultas da partição; as do B&B ficam em lit.consultas()
 function rng(s) { s = s >>> 0 || 1; return () => ((s = (s ^ (s << 13)) >>> 0, s = (s ^ (s >>> 17)) >>> 0, s = (s ^ (s << 5)) >>> 0) / 4294967296); }
 const sub = (A, V) => V.map(x => V.map(y => x !== y && A[x][y]));
@@ -30,11 +34,11 @@ function porPedacos(A, W) {
   for (let i = 0; i < m; i++) for (let j = i + 1; j < m; j++) { CQ++; if (!A[W[i]][W[j]]) aus[i][j] = aus[j][i] = true; }
   const corta = new Set();
   for (let i = 0; i < m; i++) for (let j = i + 1; j < m; j++) if (aus[i][j]) {
-    let c = false; for (let z = 0; z < m && !c; z++) if (aus[i][z] && aus[j][z]) c = true; if (!c) corta.add(i * m + j); }
+    let c = 0; for (let z = 0; z < m && c <= CORTE; z++) if (aus[i][z] && aus[j][z]) c++; if (c <= CORTE) corta.add(i * m + j); }
   const qual = new Array(m).fill(-1), comps = [];
   for (let s = 0; s < m; s++) { if (qual[s] >= 0) continue; const p = [s], c = []; qual[s] = comps.length;
     while (p.length) { const i = p.pop(); c.push(i); for (let j = 0; j < m; j++) if (qual[j] < 0 && aus[i][j] && !corta.has(Math.min(i, j) * m + Math.max(i, j))) { qual[j] = comps.length; p.push(j); } }
-    comps.push(c); }
+    comps.push(ROTULOS ? c.sort((x, y) => x - y) : c); }
   const nbF = new Map(); let nFx = 0;
   for (const k of corta) { const i = Math.floor(k / m), j = k % m; if (qual[i] === qual[j]) continue; nFx++;
     for (const [a, b] of [[i, j], [j, i]]) { if (!nbF.has(a)) nbF.set(a, new Set()); nbF.get(a).add(b); } }

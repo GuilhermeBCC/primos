@@ -3494,6 +3494,27 @@ vizinhos comuns. Não testado.
 
 Próximo teste, se o dono quiser: um critério de corte que aceite até c vizinhos comuns, contra este mesmo adversário.
 
+> **Nota (2026-11-27, revisor subagente Sonnet; nada bloqueante):**
+> - **Conferido pelo revisor.** O adversário faz o que diz. Nos 12 grafos: 20 arestas tiradas, nenhuma dentro de uma peça,
+>   e todas com vizinho comum no complemento [relato: revisor subagente, `scratchpad/rev87/cf.js`]. O controle é igual ao de
+>   `g2` (`cmp`). A tabela e as contagens 4 de 12, 6 de 7 e 4 de 12 se reproduzem.
+> - **M247 agora é medida, e é verdadeira (corrigir).** Com os vértices na ordem da partição, o SEL+X direto custa
+>   exatamente o B&B do "por pedaços" nos 4 casos de pedaço único [relato: revisor subagente, `rev87/perm.js part`]. O
+>   arquiteto repetiu um caso: `node rev87/perm.js <4 plantado triângulo> eu.json part` e depois `literatura-consultas.js
+>   SEL+X` dão 10906255. Isso é igual a 10926155 − 19900 (`node -e`). Então as razões das linhas "1 (200)" e "1 (240)",
+>   de 1.1138 a 3.4545, são **só a ordem dos rótulos**, mais a partição.
+> - **M245 corrigida.** Das 6 perdas, 4 são ordem. Sobram 2 perdas plausivelmente reais, nas duas de 4 G(30,0.7). A
+>   coluna "SEL+X direto" é **uma ordem só**. Em ordens sorteadas, o direto varia mais de 5 vezes: na de 4 plantado com
+>   cereja, de 3.0e7 a 1.7e8 [relato: revisor subagente, 8 permutações]. Na de 4 G(30,0.7) de controle, a perda é real: o
+>   direto vai de 7.5e6 a 1.85e7, contra 3.7e8 por pedaços [relato: revisor subagente, 6 permutações].
+> - **M244 (redação).** O "> 2e10" é piso, pelo `CAP`, e não valor. Ele não diz nada contra S + descida (9457280031 no
+>   controle), que não foi medido nos adversários. Cada célula é um grafo e uma semente, e não houve curva de dose (2, 5 ou
+>   10 arestas adversárias). Leia "quebra" como: "as 20 arestas adversárias tiram o ganho nestes 6 grafos".
+> - **M246 (redação).** O direto fica mais fácil com o adversário em 6 G(30,0.7) e mais difícil nas plantadas. "Ele tira a
+>   vantagem" vale para o método novo, não para os dois juntos.
+> - **M248 (redação).** De novo o teste é ω(V), com W = V, e não o número de uma aresta. A nota da §86 já corrigiu isso. "Faixa
+>   do B&B direto, ou acima" só se sustenta com folga em 6 G(30,0.7) com triângulos.
+
 ## Próximo passo
 
 - Nos sorteados densos, o custo está no descascar de nível 2 (milhares de escadas). Medir se um teto mais barato

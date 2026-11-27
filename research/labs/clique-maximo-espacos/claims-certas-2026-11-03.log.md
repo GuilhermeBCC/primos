@@ -124,3 +124,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | 106 | 2026-11-27 | arquiteto | revisor subagente da §86 | correcao | nota do revisor na §86: M243 media o grafo inteiro e não o número por aresta; contagens 52 de 62 e mediana 0.000149; 50 de 70 param com 2 ramos | 108f3b2ddca1 |
 | 107 | 2026-11-27 | arquiteto | chat 2026-11-27, Sim, testar | extensao | §87: a §86 deixou aberto o teste com adversário; tirar as 20 arestas com vizinho comum no complemento quebra o corte e o pior caso por pedaços passa de 2e10 (M244–M248) | 561fb46dfc0f |
 | 108 | 2026-11-27 | arquiteto | conferência do arquiteto | correcao | §87: os dois terminaram em 7 grafos, não 8; contagem refeita linha a linha da tabela | 456c841de970 |
+| 109 | 2026-11-27 | arquiteto | revisor subagente da §87 | correcao | nota do revisor na §87: M247 medida (a perda com pedaço único é só ordem dos rótulos), M245 cai de 6 para 2 perdas reais, >2e10 é piso | 43227c7ea36f |

@@ -3263,9 +3263,11 @@ Próximo teste: um ω(W) exato por ramos e pedaços, contado em consultas, contr
 Pedido do dono em chat, 2026-11-26 ("finalize o que ficou em aberto"). É a parte (a) de `OP-996`: o truss com d > 0
 baixa o pior caso de "struction, senão descida" (M220)?
 
-**Achado de leitura, conferido com `grep -n -o -E "descascar\([^)]*\)" corrida-final.js`.** As quatro chamadas da descida
-passam `nivel = 1`. Ou seja, a referência congelada (§75, §80) só descasca **vértices**: é o (k, ω^u)-core de Krpan-Povh.
-A regra de aresta do descascar (l. 1269 desta nota, o truss com d = 0) existe no código, mas está desligada na descida.
+**Achado de leitura, conferido com `grep -n -o -E "descascar\([^)]*\)" corrida-final.js`.** Antes desta seção, as quatro chamadas de `descascar` no
+ramo das threads passavam `nivel = 1`, inclusive a da descida (hoje `corrida-final.js` l. 378, que passou a usar
+`NIVEL_DESCE`). Ou seja, a referência congelada (§75, §80) só descasca **vértices**: é o (k, ω^u)-core de Krpan-Povh.
+A regra de aresta do descascar (`corrida-final.js` l. 286; o corte está descrito na l. 1269 desta nota; é o truss com
+d = 0) existe no código, mas estava desligada na descida.
 
 **Como.**
 - `corrida-final.js` ganhou `NIVEL_DESCE`. Sem a variável, ela vale 1, que é a referência.
@@ -3284,7 +3286,9 @@ A regra de aresta do descascar (l. 1269 desta nota, o truss com d = 0) existe no
 `krpan-povh/comparar-struction.saida.txt`).
 
 **M237.** O nível 3 dá **as mesmas consultas e o mesmo ω** que o nível 2 nos 27 (`c85/juntar.saida.txt`, última linha).
-O contador da regra de triângulo dá **0 arestas testadas** em `J:4:30:0.7`, `G(70,0.7)`, `G(100,0.75)` e `G(100,0.85)`.
+O contador da regra de triângulo dá **0 arestas testadas** em `J:4:30:0.7`, `G(70,0.7)`, `G(100,0.75)`,
+`G(100,0.85)` e na junção de 6 plantado(40,0.7,11), o pior grafo (`c85/contador-triangulo.saida.txt`, rodado de novo depois
+de o contador entrar; as corridas `c85/n3_*` são de antes do contador).
 [juizo] A regra nunca recebe uma aresta viva: quando as regras de vértice e de aresta param, o grafo já está vazio, ou o
 clique já foi achado.
 
@@ -3295,12 +3299,17 @@ clique já foi achado.
 **M239.** Pior caso de "struction, senão descida" nos 70: no nível 1, 9457280031 (M220); nos níveis 2 e 3, 42718923496,
 em G(120,0.8). São 4.517 vezes o pior caso do nível 1 (`node -p`).
 
-**M240.** [juizo] Parte (a) de `OP-996`: **morreu pelo critério dela**. Nem d = 0 nem d = 1 baixam o pior caso. O d = 0
-piora, e o d = 1 nunca age. A descida da §75, só com vértices, fica como está. Limites:
+**M240.** [juizo] Parte (a) de `OP-996`, pelo critério dela ("não baixa o pior caso"): **d = 0 morreu**, porque piora;
+**d = 1 não foi exercitada**. Ela nunca recebeu aresta viva, porque nestes grafos o guloso já acha ω, a descida só testa
+m > ω e, com a regra de aresta ligada, cada passo termina com 0 vivos `[relato: revisor subagente, 2026-11-26]`. Isso vale para qualquer regra a mais posta nesse lugar: o teste
+não distingue d = 1 de nada. A solidez dela foi conferida por leitura, não por corrida. A descida da §75, só com vértices, fica como está. Limites:
 - 27 grafos fixos;
 - o d = 1 foi testado só como regra a mais no fim do descascar. Krpan-Povh usam o truss para certificar ω < k sozinho,
   sem a busca que a descida roda nos vivos, e isso não foi medido aqui;
-- o teto é o do lab (`tPartido3`), não o DSatur nem o theta do artigo.
+- o teto é o do lab (`tPartido3`), não o DSatur nem o theta do artigo;
+- `conta-consultas.js` conta `E.has(k(u, v))`, e as regras de aresta e de triângulo leem `E.has(k(u, a))` e
+  `E.has(k(u, b))`, que ficam fora da conta. O custo dos níveis 2 e 3 está subcontado, o que não muda a conclusão: o
+  nível 2 já piora (achado do revisor).
 
 ## Próximo passo
 

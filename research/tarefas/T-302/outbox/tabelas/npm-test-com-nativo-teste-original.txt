@@ -1,0 +1,67 @@
+# npm test (node test/run.js) na copia — COM nativo (C-113 ficticio), teste ORIGINAL (reproduz OP-1011)
+# exit 1; parede 94.9 s; teste original restaurado
+
+## linhas de resumo
+[suite] `legacy/` ausente: 3 arquivo(s) cujo objeto de teste vive la nao foram executados:
+ℹ tests 530
+ℹ suites 0
+ℹ pass 499
+ℹ fail 22
+ℹ cancelled 0
+ℹ skipped 9
+ℹ todo 0
+ℹ duration_ms 94708.8177
+
+## primeiras linhas de falha (max 20)
+✖ T-176: a arvore real de hoje passa na catraca (14.5868ms)
+✖ T-176: a catraca reprova a remocao de qualquer ancora de nivel 3 (19.3116ms)
+✖ T-176: apagar a condicao 3 de AGENTS.md 2.5 vira erro em validar.js (15.6335ms)
+✖ T-176: raiz sintetica sem a catraca fica FORA do escopo, e a raiz real fica DENTRO (3.1747ms)
+✖ T-177: clausula rebaixada a apendice reprova, ainda que o texto continue no arquivo (32.0577ms)
+✖ T-177: marcador de anulacao dentro da janela reprova; fora da janela nao (16.2211ms)
+✖ T-177: comentario HTML nao esconde ancora — o texto comentado some da normalizacao (40.2617ms)
+✖ T-177: comentar ou condicionar o ponto de chamada reprova — ancora e LINHA INTEIRA (147.0723ms)
+✖ T-177: ponta-a-ponta — validar.js sobre arvore afrouxada sai com exit != 0 e nomeia a ancora (7977.1458ms)
+✖ T-177: copia do repositorio esta DENTRO do escopo mesmo sem a catraca no lugar (2.2292ms)
+✖ T-177: janelaDe recorta do titulo ao proximo titulo de nivel igual ou mais alto (0.984ms)
+✖ T-177: a varredura de marcadores acha ZERO ocorrencia dentro das janelas protegidas (0.5132ms)
+✖ T-196 rota A: edicao real de AGENTS.md com mtime rebobinado por utimesSync nao dispensa o quorum de nivel 3 (4.6093ms)
+✖ T-196 rota B: edicao de nivel 3 na rodada 1, devolucao e reexecucao sem retocar nao dispensa o quorum (33.3682ms)
+✖ T-196 nao-regressao: tarefa que nao toca arquivo ancorado continua fechando com uma linhagem pela CLI (5.2618ms)
+✖ T-174 E3.7: sem piloto-frente-admitida.md, a saida de selecionar() e identica a do codigo anterior (377.7129ms)
+✖ T-174 E3.8: modo --tarefa de subator continua com saida identica a anterior (265.9881ms)
+✖ T-242: a arvore real do repositorio passa nas tres guardas (117.6351ms)
+✖ a projecao cita a norma de autoridade no endereco que existe (0.8723ms)
+✖ T-177: a cobranca de quorum de nivel 3 e estreita — tarefa que nao toca arquivo ancorado transiciona como sempre (9.2317ms)
+
+## ultimas 30 linhas
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    errno: -4058,
+    code: 'ENOENT',
+    syscall: 'copyfile',
+    path: 'C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\872ed86d-6b7d-4e5c-88e1-210d20e5c593\\scratchpad\\t302\\run1\\copia\\AGENTS.md',
+    dest: 'C:\\Users\\guilh\\AppData\\Local\\Temp\\research-t177-n3-90GYhe\\AGENTS.md'
+  }
+
+test at test\brain-file-backend.test.js:63:1
+✖ grafo e projetado do REGISTRY sem banco ou arquivo estatico (4466.9034ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  81 !== 80
+  
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\claude\0a824a9529cd4241\872ed86d-6b7d-4e5c-88e1-210d20e5c593\scratchpad\t302\run1\copia\test\brain-file-backend.test.js:69:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 81,
+    expected: 80,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+

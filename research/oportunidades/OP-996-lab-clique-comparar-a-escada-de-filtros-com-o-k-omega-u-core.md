@@ -94,6 +94,7 @@ Pedido do Guilherme em chat: *"finalize o que ficou em aberto"*. Detalhes em
   `NIVEL_DESCE` nos 27 grafos que a struction não fecha.
 - d = 0 **piora** o pior caso de "struction, senão descida" para 4.517 vezes. d = 1 nunca recebe uma aresta viva
   (contador 0) e dá as mesmas consultas que d = 0.
-- **Critério de morte, parte (a): cumpriu-se.** Parte (b): não se cumpriu (nota anterior).
+- **Critério de morte, parte (a):** cumpriu-se para d = 0. Para d = 1 o teste foi vazio: nestes grafos a regra nunca
+  recebe aresta viva, então não diz nada sobre ela. Parte (b): não se cumpriu (nota anterior).
 - Resultado da OP: das peças novas do artigo, só as structions baixam o pior caso do lab, nos 70 grafos fixos. Limite: o
   truss como certificador sozinho, sem a busca da descida, não foi medido.

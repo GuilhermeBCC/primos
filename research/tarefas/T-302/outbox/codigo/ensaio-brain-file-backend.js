@@ -67,7 +67,7 @@ function principal() {
   fs.rmSync(SCRATCH, { recursive: true, force: true });
   const COPIA = path.join(SCRATCH, "copia");
   fs.mkdirSync(COPIA, { recursive: true });
-  const rastreados = git("ls-files", "-z", "research", "fontes-legadas", "lib", "test", "public", "artigos", "brain.js", "server.js", "package.json", "package-lock.json").split("\0").filter(Boolean);
+  const rastreados = git("ls-files", "-z", "research", "fontes-legadas", "lib", "test", "public", "artigos", "brain.js", "server.js", "package.json", "package-lock.json", ".gitattributes", ".gitignore", "AGENTS.md", "CLASSIFICACAO-2026-08-31.md", "FUNCIONAMENTO.md", "LEIA-ME-WORKTREE.md", "info_clique.txt").split("\0").filter(Boolean);
   // so o que o git rastreia E existe no disco (arquivo apagado e ainda nao commitado nao e copiado)
   let copiados = 0;
   for (const f of rastreados) {
@@ -123,8 +123,24 @@ function principal() {
     const cab = ["---", ...Object.entries(c).map(([k, v]) => `${k}: ${v}`), "modo_sustentacao:", "  - argumento_teorico", "---"].join("\n");
     return `${cab}\n\n# ${N}\n\n> [!afirmacao] A-BRAIN-${N} — afirmacao_condicional\n> enunciado ficticio do ensaio T-302\n> Evidência: [[research/evidencias/brain/${N}/evidencia.md]]\n^A-BRAIN-${N}\n\n## Enunciado-alvo\n\ntexto\n`;
   };
-  const poeDossie = (pasta, opcoes) => { fs.mkdirSync(P("research/evidencias/brain", pasta), { recursive: true }); fs.writeFileSync(P("research/evidencias/brain", pasta, "evidencia.md"), dossie(pasta, opcoes)); };
-  const tiraDossie = (pasta) => fs.rmSync(P("research/evidencias/brain", pasta), { recursive: true, force: true });
+  // Tarefa, evento de aceite e parecer FICTICIOS (T-900/RC-T-900), na copia, para o dossie passar a guarda (d)
+  // e o npm test com nativo nao reprovar por fixture quebrado (fixture de teste-claims-nativos.js).
+  const apoio = [
+    ["research/tarefas/T-900/tarefa.md", "---\nid: T-900\n---\n"],
+    ["research/tarefas/T-900/eventos/000009-tarefa-transicao.md", "---\ntarefa_id: T-900\nestado_destino: concluida\n---\n"],
+    ["research/tarefas/T-900/eventos/000001-tarefa-criada.md", "---\ntarefa_id: T-900\ntipo_evento: tarefa.criada\n---\n"],
+    ["research/revisoes/RC-T-900-x.md", "---\nid: RC-T-900\nalvo_entidade: T-900\n---\n"],
+  ];
+  const poeDossie = (pasta, opcoes) => {
+    fs.mkdirSync(P("research/evidencias/brain", pasta), { recursive: true });
+    fs.writeFileSync(P("research/evidencias/brain", pasta, "evidencia.md"), dossie(pasta, opcoes));
+    for (const [rel, txt] of apoio) { fs.mkdirSync(path.dirname(P(rel)), { recursive: true }); fs.writeFileSync(P(rel), txt); }
+  };
+  const tiraDossie = (pasta) => {
+    fs.rmSync(P("research/evidencias/brain", pasta), { recursive: true, force: true });
+    fs.rmSync(P("research/tarefas/T-900"), { recursive: true, force: true });
+    fs.rmSync(P("research/revisoes/RC-T-900-x.md"), { force: true });
+  };
 
   // ---- mutacoes da projecao (so na copia): simulam defeito de projetar.js --------------------
   const PROJETAR = P("research/ferramentas/projetar.js");
@@ -172,7 +188,7 @@ function principal() {
     const pass = Number((r.out.match(/^# pass (\d+)/m) || [])[1]);
     const fail = Number((r.out.match(/^# fail (\d+)/m) || [])[1]);
     const falhas = [...r.out.matchAll(/^not ok \d+ - (.+)$/gm)].map((m) => m[1]);
-    const msg = [...r.out.matchAll(/^\s+(expected|actual): (.+)$/gm)].map((m) => `${m[1]} ${m[2]}`).slice(0, 4).join("; ");
+    const msg = [...r.out.matchAll(/^\s+(error|expected|actual): (.+)$/gm)].map((m) => `${m[1]} ${m[2]}`).slice(0, 4).join("; ");
     return { code: r.code, pass, fail, falhas, msg, out: r.out };
   };
   const fmt = (r) => `exit ${r.code}; pass ${r.pass}; fail ${r.fail}${r.falhas.length ? `; reprovou: ${r.falhas.join(" | ")}` : ""}${r.msg ? `; ${r.msg}` : ""}`;

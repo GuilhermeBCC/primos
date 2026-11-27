@@ -249,6 +249,7 @@ Medido em `claims-certas-2026-11-03.md` §85. Pedido do Guilherme em chat: *"fin
 - A descida congelada do lab só descasca vértices, que é o (k, ω^u)-core do artigo.
 - Ligar a regra de aresta (o truss com d = 0) piora o pior caso de "struction, senão descida" para 4.517 vezes, nos 27
   grafos que a struction não fecha.
-- A regra de triângulo (d = 1) nunca recebe uma aresta viva ali (contador 0).
+- A regra de triângulo (d = 1) nunca recebe uma aresta viva ali (contador 0). O teste é vazio para ela: não mostra que
+  ajuda nem que não ajuda.
 - `[juízo]` Das peças novas do artigo, só as structions ajudam na régua do lab, nestes 70 grafos. Não foi medido o truss
   usado como o artigo usa: certificando ω < k sozinho, sem a busca da descida.

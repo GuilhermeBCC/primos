@@ -2,7 +2,7 @@
 
 ## 0. Instrumento e ground truth
 - Node v26.7.0; git version 2.47.1.windows.2; plataforma win32
-- arquivos rastreados nas raizes copiadas: 27721; copiados (existem no disco): 27712; copia em scratch fora do repositorio
+- arquivos rastreados nas raizes copiadas: 27807; copiados (existem no disco): 27798; copia em scratch fora do repositorio
 - sha256 das fontes JS copiadas contra manifesto-montagem.md: conferidas 12, divergentes 0
 - REGISTRY (parseRegistryFile da copia): 80 claims, 13 retractions, 72 CONFIRMED
 - dossies C-* em research/evidencias/brain da copia: 76; com legado_id: 76; nativos (sem legado_id): 0
@@ -37,7 +37,7 @@
 
 ## 2. Teste ORIGINAL (sha256 LF 28503a75d216) na copia
 - sem nativo: exit 0; pass 7; fail 0
-- com nativo: exit 1; pass 6; fail 1; reprovou: grafo e projetado do REGISTRY sem banco ou arquivo estatico; expected 80; actual 81
+- com nativo: exit 1; pass 6; fail 1; reprovou: grafo e projetado do REGISTRY sem banco ou arquivo estatico; error |-; expected 80; actual 81
 - leitura: os asserts de brain-file-backend.test.js que mudam com um nativo sao os que comparam body.claims.length ao REGISTRY; os de retractions, claims_confirmed e C-046 estao na mesma funcao de teste e so nao rodam se o primeiro falhar (assert lanca). Os tres foram medidos isoladamente na secao 1 (diferenca zero).
 
 ## 3. Varredura de asserts que contam claims contra o REGISTRY
@@ -121,31 +121,31 @@
 ### Caso 2 — com nativo valido (C-113 ficticio, sem legado_id)
 - grafo: claims 81 (REGISTRY 80), so_research ["C-113"], so_legado ["C-012","C-013","C-083","C-044"]
 - teste NOVO: exit 0; pass 7; fail 0
-- teste ORIGINAL (contraste): exit 1; pass 6; fail 1; reprovou: grafo e projetado do REGISTRY sem banco ou arquivo estatico; expected 80; actual 81
+- teste ORIGINAL (contraste): exit 1; pass 6; fail 1; reprovou: grafo e projetado do REGISTRY sem banco ou arquivo estatico; error |-; expected 80; actual 81
 - veredicto do teste novo: PASSA; esperado: PASSA; CONFERE
 
 ### Caso 3 — extra NAO nativo no grafo (C-999, source obsidian, so_legado)
 - grafo: claims 81 (REGISTRY 80), so_research [], so_legado ["C-012","C-013","C-083","C-044"]
-- teste NOVO: exit 1; pass 6; fail 1; reprovou: grafo e projetado do REGISTRY sem banco ou arquivo estatico; expected 'so_research'; actual 'so_legado'
-- teste ORIGINAL (contraste): exit 1; pass 6; fail 1; reprovou: grafo e projetado do REGISTRY sem banco ou arquivo estatico; expected 80; actual 81
+- teste NOVO: exit 1; pass 6; fail 1; reprovou: grafo e projetado do REGISTRY sem banco ou arquivo estatico; error |-; expected 'so_research'; actual 'so_legado'
+- teste ORIGINAL (contraste): exit 1; pass 6; fail 1; reprovou: grafo e projetado do REGISTRY sem banco ou arquivo estatico; error |-; expected 80; actual 81
 - veredicto do teste novo: FALHA; esperado: FALHA; CONFERE
 
 ### Caso 4 — legado faltando (C-016 some do grafo)
 - grafo: claims 79 (REGISTRY 80), so_research [], so_legado ["C-012","C-013","C-083","C-044"]
-- teste NOVO: exit 1; pass 6; fail 1; reprovou: grafo e projetado do REGISTRY sem banco ou arquivo estatico; expected true; actual false
-- teste ORIGINAL (contraste): exit 1; pass 6; fail 1; reprovou: grafo e projetado do REGISTRY sem banco ou arquivo estatico; expected 80; actual 79
+- teste NOVO: exit 1; pass 6; fail 1; reprovou: grafo e projetado do REGISTRY sem banco ou arquivo estatico; error 'claim legado C-016 ausente do grafo'; expected true; actual false
+- teste ORIGINAL (contraste): exit 1; pass 6; fail 1; reprovou: grafo e projetado do REGISTRY sem banco ou arquivo estatico; error |-; expected 80; actual 79
 - veredicto do teste novo: FALHA; esperado: FALHA; CONFERE
 
 ### Caso 5 — nativo disfarcado: dossie C-998 com legado_id: C-998 (ID fora do REGISTRY)
 - grafo: claims 81 (REGISTRY 80), so_research ["C-998"], so_legado ["C-012","C-013","C-083","C-044"]
-- teste NOVO: exit 1; pass 6; fail 1; reprovou: grafo e projetado do REGISTRY sem banco ou arquivo estatico; actual |-
-- teste ORIGINAL (contraste): exit 1; pass 6; fail 1; reprovou: grafo e projetado do REGISTRY sem banco ou arquivo estatico; expected 80; actual 81
+- teste NOVO: exit 1; pass 6; fail 1; reprovou: grafo e projetado do REGISTRY sem banco ou arquivo estatico; error 'C-998: dossie com legado_id nao e nativo'; actual |-
+- teste ORIGINAL (contraste): exit 1; pass 6; fail 1; reprovou: grafo e projetado do REGISTRY sem banco ou arquivo estatico; error |-; expected 80; actual 81
 - veredicto do teste novo: FALHA; esperado: FALHA; CONFERE
 
 ### Caso 6 — nativo valido + legado faltando (C-016): a contagem total do grafo iguala a do REGISTRY
 - grafo: claims 80 (REGISTRY 80), so_research ["C-113"], so_legado ["C-012","C-013","C-083","C-044"]
-- teste NOVO: exit 1; pass 6; fail 1; reprovou: grafo e projetado do REGISTRY sem banco ou arquivo estatico; expected true; actual false
-- teste ORIGINAL (contraste): exit 1; pass 6; fail 1; reprovou: grafo e projetado do REGISTRY sem banco ou arquivo estatico; expected 72; actual 71
+- teste NOVO: exit 1; pass 6; fail 1; reprovou: grafo e projetado do REGISTRY sem banco ou arquivo estatico; error 'claim legado C-016 ausente do grafo'; expected true; actual false
+- teste ORIGINAL (contraste): exit 1; pass 6; fail 1; reprovou: grafo e projetado do REGISTRY sem banco ou arquivo estatico; error |-; expected 72; actual 71
 - veredicto do teste novo: FALHA; esperado: FALHA; CONFERE
 
 ## Resumo dos casos: 6 de 6 conferem com o esperado. CRITERIO DE MORTE NAO DISPARADO pelos casos

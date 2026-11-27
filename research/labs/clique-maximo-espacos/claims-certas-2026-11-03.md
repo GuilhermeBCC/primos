@@ -3395,6 +3395,37 @@ junta peças (maior pedaço de 100 em 200) ou quando há muitos ramos sobre peda
 
 Próximo teste: o mesmo método contra um adversário, junções com arestas tiradas **com** vizinho comum no complemento.
 
+> **Nota (2026-11-27, revisor subagente Sonnet; nada bloqueante. A exatidão e a contagem se sustentam, e os números
+> principais se reproduzem):**
+> - **Conferido pelo revisor.** O revisor reproduziu as linhas do pior grafo e da junção de 4 plantado(50,0.7,13) e
+>   conferiu as contas. O teste próprio dele contra força bruta, inclusive com ausências com vizinho comum, não deu
+>   nenhum erro [relato: revisor subagente, `scratchpad/rev86/t1.js` e `t2.js`]. O Bron–Kerbosch dele bate com a enumeração
+>   bruta [relato: revisor subagente, `t3.js`].
+> - **M243 sobe demais (corrigir).** O pior caso 504637350 é de ω(V) com W = V, um resolvedor exato do grafo inteiro. Não
+>   é o número de uma aresta. Leia a M243 como: "o ω exato do grafo inteiro por pedaços (a hipótese do fim da M235, W = V)
+>   muda o pior caso em consultas". O caso por aresta fica **pendente**. Só 20 arestas de um grafo foram medidas, sem
+>   comparar com S + descida. A extrapolação do revisor, não medida, é ~1.2e11 se toda aresta fosse calculada [relato:
+>   revisor subagente].
+> - **Contagens erradas.** "54 dos 64, acima em 10" é **52 de 62** com o direto medido, acima em 10. Os outros 2 são as
+>   junções de 14 e 15 Grötzsch, em que o direto passou do `CAP`. A mediana da razão é **0.000149**, e não 0.0002. As duas
+>   contas saíram de `node -e` sobre `p85-70.txt` + `p85-6.txt`.
+> - **Por que o ganho é tão grande.** Em 50 dos 70, o método para com 2 ramos ou menos (mesmo `node -e`). Isso acontece
+>   porque Σ ω dos pedaços inteiros já é o ω, e a poda corta o resto. Nesses grafos ele custa a partição mais um B&B por
+>   pedaço. Os 20 restantes têm todos os casos caros e as 10 pioras.
+> - **"Vira o direto mais partição e ramos" subestima (M243).** A junção de 4 plantado(50,0.7,13), que não é adversário,
+>   já custa 37.9417 vezes o direto. Num teste adversarial pequeno do revisor, com ausências com vizinho comum, a razão foi
+>   3.29 [relato: revisor subagente, `adv.js`]. O teste com adversário é necessário.
+> - **Redação.**
+>   - O contador mede só consultas de aresta. O teste de vizinho comum, O(m³), e a enumeração dos ramos ficam de fora.
+>     O tempo serve de controle: soma de 179975 ms por pedaços contra 8819839 ms direto [relato: revisor subagente,
+>     `ms.js`].
+>   - O pivô do Bron–Kerbosch maximiza |P ∩ N[u]|. Está correto, mas não é o padrão e é mais lento. Isso não muda as
+>     consultas.
+>   - O "0.6248 nos grafos baratos" é o máximo sobre os 64 de `p85-70.txt`, e não tem critério de "barato".
+>   - A faixa por aresta é 0.0096 a 0.2720 com SEL+X e 0.0026 a 0.1101 com STD.
+>   - Contra a descida sozinha, sem struction (127719858276, M216), o pior caso por pedaços é 0.0040 (`node -e`).
+>   - Os dois piores casos são de grafos diferentes. "Correr os dois" é conta, não corrida medida.
+
 ## Próximo passo
 
 - Nos sorteados densos, o custo está no descascar de nível 2 (milhares de escadas). Medir se um teto mais barato

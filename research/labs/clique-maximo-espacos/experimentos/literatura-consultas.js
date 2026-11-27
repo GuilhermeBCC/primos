@@ -90,7 +90,7 @@ function seletiva(n, adj, filtro) { const N = preparar(n, adj, true); let best =
   const T = (B1 << BigInt(n)) - B1; refclqS(T, 0, T); return best; }
 const metodos = { "nosso BBMC": nossoBBMC, STD: (n, a) => padrao(n, a, false), "STD+R": (n, a) => padrao(n, a, true),
   SEL: (n, a) => seletiva(n, a, null), "SEL+X": (n, a) => seletiva(n, a, "X"), "SEL+XR": (n, a) => seletiva(n, a, "XR") };
-// §85: exporta os métodos e o contador para aresta-pedacos-exato.js; roda como antes quando chamado direto
+// §86: exporta os métodos e o contador para aresta-pedacos-exato.js; roda como antes quando chamado direto
 module.exports = { metodos, consultas: () => CQ, zera: () => { CQ = 0; } };
 if (require.main === module) {
 if (process.env.CONFERE) { let s = 7, ok = 0, tot = 0; const r = () => ((s = (s * 1103515245 + 12345) >>> 0) / 4294967296);

@@ -5,7 +5,7 @@
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-11-26
 // atualizado_em: 2026-11-26
-// §85 de claims-certas (etapa 4 do roteiro-2026-11-23): ω(W) EXATO pela fatoração aproximada da §84, contado em consultas.
+// §86 de claims-certas (etapa 4 do roteiro-2026-11-23): ω(W) EXATO pela fatoração aproximada da §84, contado em consultas.
 // 1. Lê todos os pares de W (cada leitura conta 1). H = complemento de G[W]. F = ausências sem vizinho comum em H.
 //    Pedaços W1..Wr = componentes de H − F. Fx = cortes de F entre pedaços diferentes.
 // 2. Todo clique de G[W] evita os pares de Fx (são ausências), então seus vértices em V(Fx) formam um conjunto
@@ -17,6 +17,7 @@
 // Compara com o mesmo B&B direto em G[W].
 // Uso: MET=SEL+X node aresta-pedacos-exato.js inteiro <json>      (W = todos os vértices)
 //      MET=SEL+X AMOSTRA=20 node aresta-pedacos-exato.js arestas <json>   (W = N(u) ∩ N(v), arestas sorteadas)
+//      SO_PEDACOS=1 pula o B&B direto (§86: ele estoura o tempo nas junções de G(n,p) grandes)
 //      CONFERE=1 node aresta-pedacos-exato.js   (ω por pedaços = força bruta)
 const fs = require("fs"), lit = require("./literatura-consultas.js");
 const MET = process.env.MET || "SEL+X", bb = lit.metodos[MET];
@@ -73,7 +74,7 @@ if (process.env.CONFERE) { const r = rng(5); let ok = 0, tot = 0, comFx = 0;
   console.log(`CONFERE | ${MET} por pedacos = forca bruta em ${ok} de ${tot} (com cortes entre pedacos em ${comFx})`); process.exit(0); }
 const modo = process.argv[2], arq = process.argv[3], g = JSON.parse(fs.readFileSync(arq, "utf8")), A = g.linhas.map(l => [...l].map(c => c === "1")), n = A.length;
 const teto = f => { try { return f(); } catch (e) { if (e.constructor.name !== "Teto") throw e; return { w: "-", q: ">" + (process.env.CAP || 1.3e11), qPart: "-", qBB: "-", pedacos: "-", maior: "-", Fx: "-", ramos: "-", ramosPossiveis: "-", memo: "-" }; } }; // CAP de literatura-consultas.js
-const linha = (rot, W) => { const t0 = Date.now(), d = teto(() => direto(A, W)), t1 = Date.now(), p = teto(() => porPedacos(A, W)), t2 = Date.now();
+const linha = (rot, W) => { const t0 = Date.now(), d = process.env.SO_PEDACOS ? { w: "-", q: "nao medido" } : teto(() => direto(A, W)), t1 = Date.now(), p = teto(() => porPedacos(A, W)), t2 = Date.now();
   console.log(`PEDACOS | ${g.nome} | ${rot} | |W| ${W.length} | ${MET} | omega direto ${d.w} pedacos ${p.w} ${d.w === p.w ? "igual" : "DIFERENTE"} | consultas direto ${d.q} pedacos ${p.q} (particao ${p.qPart}, B&B ${p.qBB}) | razao ${(p.q / Math.max(d.q, 1)).toFixed(4)} | pedacos ${p.pedacos}, maior ${p.maior}, cortes ${p.Fx}, ramos ${p.ramos} de ${p.ramosPossiveis}, memo ${p.memo} | ms ${t1 - t0} / ${t2 - t1}`); return { d, p }; };
 if (modo === "inteiro") linha("inteiro", [...Array(n).keys()]);
 else { const ar = []; for (let u = 0; u < n; u++) for (let v = u + 1; v < n; v++) if (A[u][v]) ar.push([u, v]);

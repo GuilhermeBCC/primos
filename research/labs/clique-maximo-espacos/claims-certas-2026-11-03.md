@@ -3319,6 +3319,82 @@ não distingue d = 1 de nada. A solidez dela foi conferida por leitura, não por
   `E.has(k(u, b))`, que ficam fora da conta. O custo dos níveis 2 e 3 está subcontado, o que não muda a conclusão: o
   nível 2 já piora (achado do revisor).
 
+## 86. ω exato por pedaços, contado em consultas (acréscimo de 2026-11-27)
+
+Número: a §85 é da outra sessão (truss de Krpan-Povh), escrita enquanto esta corria.
+
+Ordem do dono em chat, 2026-11-26 ("Sim, medir"). É o "próximo teste" da §84.
+
+**O método.** Para um conjunto W de vértices:
+1. Lê todos os pares de W, cada leitura conta 1. Acha os pedaços e os cortes Fx como na §84.
+2. Todo clique de G[W] evita os pares de Fx, porque são ausências. Então os vértices dele em V(Fx) formam um conjunto
+   independente do grafo de Fx, contido num **maximal** I (nota do revisor da §84). Entre pedaços, fora de Fx, não há
+   ausência. Logo ω(W) = max sobre I maximal de Σ ω(Wi − (V(Fx) − I)). Isso é exato.
+3. Cada ω de pedaço vem de um B&B da literatura (SEL+X ou STD de `literatura-consultas.js`), com as consultas dele
+   contadas. A preparação do B&B relê pares que o passo 1 já leu, e isso conta a mais, contra o método. Há memo por
+   pedaço e poda pelo teto Σ ω(Wi inteiro).
+
+**Como se mediu.** `experimentos/aresta-pedacos-exato.js` (novo). `literatura-consultas.js` passou a exportar os métodos
+e o contador (`module.exports`, dentro do mesmo arquivo; o uso direto não mudou: `CONFERE=1` segue dando "117 de 117").
+- Conferência: `CONFERE=1` dá "SEL+X por pedacos = forca bruta em 500 de 500 (com cortes entre pedacos em 449)", e o
+  mesmo com `MET=STD`.
+- Pior grafo de S + descida, inteiro: `MET=SEL+X node aresta-pedacos-exato.js inteiro <json>` e `MET=STD`.
+- 20 arestas sorteadas desse grafo (`rng(17)`), W = N(u) ∩ N(v): `AMOSTRA=20 … arestas <json>`.
+- Os 70 de `c81/g2`, inteiros, `CAP=2e10 MET=SEL+X`, `timeout 900`. Os 6 que estouraram o tempo (o B&B direto não
+  acabou) rodaram de novo com `SO_PEDACOS=1`. Saídas em `c81/p85.txt`, `p85.txt.arestas`, `p85-70.txt`, `p85-6.txt`
+  (scratchpad da sessão).
+
+**Pior grafo de S + descida (junção de 6 plantado(40,0.7,11), n = 240), inteiro:**
+
+| método | ω | consultas | razão |
+|---|---|---|---|
+| SEL+X direto | 69 | 82283385 | 1 |
+| SEL+X por pedaços | 69 | 9362938 | 0.1138 |
+| STD direto | 69 | 499933044 | 1 |
+| STD por pedaços | 69 | 6557176 | 0.0131 |
+| S + descida (§81, §82) | 69 | 9457280031 | — |
+
+Os diretos repetem os números da §82. Pedaços: 6, maior 40, cortes 20, ramos 98304, memo 1124 entradas.
+Por pedaços com SEL+X custa 0.000990 de S + descida; com STD, 0.000693 (`node -e`).
+
+**Nas 20 arestas desse grafo:** ω igual nas 40 medidas (20 × 2 métodos). Somas: SEL+X 1412598040 direto contra 89434911
+por pedaços (0.0633); STD 3623145741 contra 62931588 (0.0174). Por aresta, a razão vai de 0.0026 a 0.2720.
+
+**Nos 70, inteiros, com SEL+X:**
+- ω por pedaços igual ao de referência nos 70: 67 contra `lit.txt` da §82 (`c81/w85.js`), e 3 contra a corrida
+  (linhas `FINAL`): junção de 15 Grötzsch (30), de 16 Grötzsch (32) e de 6 G(40,0.7) (60). Nas de 14 e 15 Grötzsch o
+  direto bateu no `CAP`, e o script imprimiu "DIFERENTE" só por isso.
+- **Pior caso por pedaços: 504637350**, na junção de 4 plantado(50,0.7,13). É 0.0534 do pior de S + descida
+  (9457280031). Ali os pedaços são 3, com maior 100: o critério de corte juntou duas peças.
+- Por pedaços fica abaixo do direto em 54 dos 64 que têm os dois, e acima em 10. A razão vai de 0.0000 a 37.9417
+  (mediana 0.0002). Os dois piores: junção de 4 plantado(50,0.7,13) (37.9417) e junção de 4 G(30,0.7) (36.9553).
+- Nos 6 que estouraram, por pedaços foi de 25517 consultas (16 Grötzsch) a 204011114 (6 G(30,0.7)). Ali o SEL+X direto
+  da §82 custou de 4665526211 a mais de 1.3e11.
+- A partição (ler todos os pares) chega a 0.6248 do custo por pedaços, nos grafos baratos.
+- Correr os dois juntos e ficar com o primeiro que acabar daria no pior caso 2 × 204011114 = 408022228
+  (junção de 6 G(30,0.7)). Isso é conta sobre as medidas, não corrida medida.
+
+**M241.** Nestes 70, o ω exato por pedaços dá o ω certo em todos e tem pior caso 504637350 consultas, 0.0534 do de
+S + descida. Nos grafos que mandavam no pior caso da literatura (junções de G(n,p) grandes), ele passa de 4.7e9 a
+mais de 1.3e11 para no máximo 2.1e8.
+
+**M242.** Não é ganho em todo grafo. Em 10 dos 64 ele custa mais que o SEL+X direto, até 37.9417 vezes, quando o corte
+junta peças (maior pedaço de 100 em 200) ou quando há muitos ramos sobre pedaços médios.
+
+**M243.** [juizo] Esta é a primeira medida em consultas em que o número por aresta (via a fatoração aproximada da
+§84) muda o pior caso do lab. Os limites:
+- O critério de corte é palpite que acerta nas montagens destes 70: "junção de peças, menos 20 arestas". Um adversário
+  pode tirar arestas com vizinho comum no complemento. Aí o corte falha e o método vira o B&B direto, mais o custo da
+  partição e dos ramos.
+- O pior caso medido é sobre um conjunto escolhido pelo lab (estado-do-lab-2026-11-24 §7). Aqui ele ainda é a família
+  que o método foi feito para ver.
+- O teste usou W = V, e não o número de cada aresta. O ganho por aresta (0.0633 e 0.0174 nas somas) foi medido só no
+  pior grafo.
+- Precedência provável, não buscada: decomposição modular aproximada, edição para cografo, ramificação FPT sobre o grafo
+  de cortes (nota da §84).
+
+Próximo teste: o mesmo método contra um adversário, junções com arestas tiradas **com** vizinho comum no complemento.
+
 ## Próximo passo
 
 - Nos sorteados densos, o custo está no descascar de nível 2 (milhares de escadas). Medir se um teto mais barato

@@ -12,7 +12,7 @@ atualizado_em: 2026-11-28
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 1027.
+Total: 1028.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -43,7 +43,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-1026 | `defeito` | aberta | — | T-310 (integrador-T310-s1, conferencia da correcao | 2026-11-28 | [[research/oportunidades/OP-1026-parecer-com-criterio-de-morte-disparado-severidade-bloqueant]] |
 | OP-1027 | `defeito` | aberta | — | arquiteto, aviso de OBJETIVOS.md em 2026-11-28 | 2026-11-28 | [[research/oportunidades/OP-1027-historico-js-grava-motivo-com-barra-vertical-sem-escapar-a-l]] |
 | OP-1028 | `defeito` | aberta | — | RC-T-311 e T-311/outbox/propostas.md | 2026-11-28 | [[research/oportunidades/OP-1028-sem-desfecho-nao-tem-comando-de-saida-e-a-justificativa-de-t]] |
-| OP-1029 | `defeito` | aberta | — | integrador-T311-s1: tarefas.js transition concluida T-311 recusou QUORUM_N3_INSUFICIENTE; catraca-normativa.js quorum --id T-311 deu 1 linhagem com papel | 2026-11-28 | [[research/oportunidades/OP-1029-t-311-nao-conclui-quorum-de-nivel-3-conta-arquivos-tocados-p]] |
+| OP-1030 | `defeito` | aberta | — | sub-orq-c integrador T-312; parecer RC-T-312 achado 1, medido por sub-orq-b com linhagensDaTarefa | 2026-11-28 | [[research/oportunidades/OP-1030-rotulode-nao-normaliza-acento-critico-com-acento-e-sub-criti]] |
 | OP-826 | `defeito` | aberta | — | T-216 (varredura ampla, tabelas/v0-menos-v2.md) | 2026-10-04 | [[research/oportunidades/OP-826-portao-precedencia-js-normalizar-troca-letra-grega-pelo-nome]] |
 | OP-827 | `defeito` | aberta | — | T-217 (agente-3, zelador, 2026-10-04), passo (3) das Instrucoes; Z-091 item OP-408 | 2026-10-04 | [[research/oportunidades/OP-827-op-408-esta-aceita-com-o-criterio-de-morte-disparado-pela-le]] |
 | OP-828 | `defeito` | aberta | — | Z-092, promovido por agente-3 (zelador) em T-217, 2026-10-04 | 2026-10-04 | [[research/oportunidades/OP-828-o-ato-aceita-encerrada-que-t-217-escreve-para-o-revisor-inte]] |
@@ -386,6 +386,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-992 | `pesquisa` | aceita | — | T-295 | 2026-11-23 | [[research/oportunidades/OP-992-vaughan-com-u-v-d-1-6-so-a-algebra-dos-secundarios-foi-confe]] |
 | OP-993 | `pesquisa` | aceita | — | T-291 | 2026-11-24 | [[research/oportunidades/OP-993-ler-sander-1992-mathematika-39-teorema-1-j-reine-angew-math-]] |
 | OP-1020 | `pesquisa` | em_tarefa | — | dono (chat 2026-11-27) + busca do arquiteto | 2026-11-27 | [[research/oportunidades/OP-1020-google-research-cogentic-gemini-4-publicou-fatoracao-incondi]] |
+| OP-1029 | `defeito` | em_tarefa | — | integrador-T311-s1: tarefas.js transition concluida T-311 recusou QUORUM_N3_INSUFICIENTE; catraca-normativa.js quorum --id T-311 deu 1 linhagem com papel | 2026-11-28 | [[research/oportunidades/OP-1029-t-311-nao-conclui-quorum-de-nivel-3-conta-arquivos-tocados-p]] |
 | OP-670 | `registro` | em_tarefa | — | revisao adversarial da migracao do passivo de DEC-006 7.3, achado 2; conferido por zelador em 2026-09-07 | 2026-09-07 | [[research/oportunidades/OP-670-a-subfaixa-falhou-cancelada-de-dec-006-secao-6b-perdeu-o-uni]] |
 | OP-692 | `pesquisa` | em_tarefa | — | DEC-011, licao 4 (programa antes do enxame) | 2026-09-09 | [[research/oportunidades/OP-692-o-acervo-nao-declara-qual-problema-do-milenio-mira-nem-a-rot]] |
 

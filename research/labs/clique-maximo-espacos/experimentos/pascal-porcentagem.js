@@ -1,5 +1,5 @@
 // research-meta
-// id: pascal-cliques.script
+// id: research.labs.clique-maximo-espacos.experimentos.pascal-porcentagem
 // tipo_documento: evidencia.codigo
 // estado_documental: rascunho
 // autoria: Guilherme Farias Lima
@@ -7,7 +7,7 @@
 // atualizado_em: 2026-11-28
 
 // Linha de Pascal nas arestas de um grafo.
-// Uso: node pascal_cliques.js [n=7] [p=0.5] [seed=1] [testes=2000]
+// Uso: node pascal-porcentagem.js [n=7] [p=0.5] [seed=1] [testes=2000]
 //
 // Ideia:
 //  - No grafo completo K_n, cada aresta e=(u,w) esta em C(n-2, j) cliques

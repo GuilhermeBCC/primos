@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aceita
+estado: em_tarefa
 origem: integrador-T311-s1: tarefas.js transition concluida T-311 recusou QUORUM_N3_INSUFICIENTE; catraca-normativa.js quorum --id T-311 deu 1 linhagem com papel
 papel_alvo: planejador
 criado_em: 2026-11-28
@@ -35,6 +35,8 @@ Morre se for medido que o executor de T-311 editou de fato esses arquivos (a rec
 integrador-T311-s1, 2026-11-28: nao feita; duplicata nao verificada. Ressalva declarada.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-11-28 por `sub-orq-p`.** Encaminhada para `T-312`.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
 

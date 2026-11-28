@@ -1,1 +1,1 @@
-{"raiz":"C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\872ed86d-6b7d-4e5c-88e1-210d20e5c593\\scratchpad\\t309","tarefas_varridas":309,"sem_primeiro_evento":0,"com_campo_oportunidade_no_primeiro_evento":0,"vinculadas_a_OP_1":0,"varredura_ms":83}
+{"raiz":"C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\872ed86d-6b7d-4e5c-88e1-210d20e5c593\\scratchpad\\t309","tarefas_varridas":309,"sem_primeiro_evento":0,"com_campo_oportunidade_no_primeiro_evento":0,"vinculadas_a_OP_1":0,"varredura_ms":78}

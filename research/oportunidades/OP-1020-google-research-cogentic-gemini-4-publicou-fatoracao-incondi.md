@@ -4,7 +4,7 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: pesquisa
-estado: aberta
+estado: em_tarefa
 origem: dono (chat 2026-11-27) + busca do arquiteto
 papel_alvo: planejador
 criado_em: 2026-11-27
@@ -31,8 +31,10 @@ Morre se, lido o corpo, nenhum enunciado dos dois papers tocar afirmacao do Obje
 
 ## Busca de duplicata
 
-A fazer na triagem: `busca-literal.js buscar` por "cogentic" e "L_N[1/3" em research/oportunidades.
+planejador-OP1020-s1, 2026-11-27. Comando: `node research/ferramentas/busca-literal.js buscar --termo cogentic --termo "L_N[1/3" --termo "Lenstra-Pomerance" --em research/oportunidades --em research/tarefas --em research/objetivos --em research/claims --ignorar-caso`. Motor: `rg-harness`, ripgrep 14.1.1 [relato: saida de busca-literal.js motor], paridade bidirecional nao aferida; `research/claims` nao existe neste checkout (nao varrido). Denominador: 24335 arquivos varridos nas raizes existentes, 24 ilegiveis (relato do script de resumo do hit; raizes de `research/tarefas`). Controle positivo: a propria OP-1020 (.md e .log.md) foi reencontrada pelos tres termos pelo mesmo caminho; nenhum outro arquivo casou nenhum dos tres termos. Ausencia relatada so para essas tres cadeias em research/oportunidades, research/tarefas e research/objetivos, nao em fontes-legadas/. Nenhuma duplicata.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Aceita pelo planejador em 2026-11-27 por `planejador-OP1020-s1`.** Encaminhada para `T-310`.
+
+**aceita** — planejador-OP1020-s1, 2026-11-27, por ordem do dono no chat ("pode seguir com OP-1020"). Criterio: pesquisa com artefato produzivel (fonte publica em repositorio com commit fixavel; os READMEs foram lidos por `curl` pelo arquiteto em 2026-11-27, relato da propria OP), criterio de morte mensuravel (a OP o declara), nao duplicata (busca acima, com denominador e controle positivo), cabe num ciclo (copia verbatim de duas pastas, leitura do corpo de dois papers em tres trechos, comparacao por afirmacao com o Objetivo 3). Motivo: o Objetivo 3 diz que a reducao para sub-exponencial nao basta para 2048 bits; um resultado incondicional em L[1/3] e fonte primaria nova para o contexto assintotico desse enunciado, e so a leitura do corpo (AGENTS.md secao 2.11) diz se ele toca o texto, o complementa ou o deixa intocado. Limites declarados: o Objetivo 3 trata de semiprimos fracos via Fermat/Cayley e nao de cota assintotica geral; a tarefa nao reivindica que o Objetivo 3 mude. Lean nao publicado, nao compilar. Qualquer mudanca em `research/objetivos/OBJETIVOS.md` so como nota datada proposta em outbox/propostas.md, fora do bloco do dono.

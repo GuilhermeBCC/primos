@@ -1,2 +1,1 @@
-{"exit":0,"estado_da_OP_depois":"aberta","evento_tem_campo_oportunidade":false,"tarefa_criada":true}
-restaurado: true
+{"exit":0,"estado_da_OP_depois":"aberta","evento_tem_campo_oportunidade":false,"tarefa_criada":true,"restaurado":true}

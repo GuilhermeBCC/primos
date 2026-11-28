@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: aceita
 origem: integrador-T311-s1: tarefas.js transition concluida T-311 recusou QUORUM_N3_INSUFICIENTE; catraca-normativa.js quorum --id T-311 deu 1 linhagem com papel
 papel_alvo: planejador
 criado_em: 2026-11-28
@@ -37,3 +37,5 @@ integrador-T311-s1, 2026-11-28: nao feita; duplicata nao verificada. Ressalva de
 ## Decisão
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+**Aceita** pelo planejador `sub-orq-p`, 2026-11-28. Critério: `DEC-014` decidiu que subagente independente conta como linhagem própria; o menor conserto está nomeado (`linhagensDaTarefa` conta o rótulo completo normalizado, nome de papel puro continua não contando, `ANCORAS` e `ANCORAS_SHA256` intocados) e cabe num ciclo. Esta OP pede também 'tarefa de nível 3 sobre `tarefas.js`'; o conserto escolhido não toca `tarefas.js`, só `catraca-normativa.js`. Duplicata: `grep -rlE 'linhagensDaTarefa|QUORUM_N3_INSUFICIENTE|exigirQuorumNivel3|DEC-014' research/oportunidades research/tarefas` (sem `.log.md`, `eventos`, `bundle`) achou `OP-701` (sem_desfecho, rota mtime/janela) e `OP-780` (aceita, teste da janela): nenhuma trata da contagem de rótulo; controle positivo: o mesmo comando reencontrou a própria `OP-1029` e `T-177/tarefa.md`. Denominador: 2061 entradas em `research/oportunidades` (`ls | wc -l`).

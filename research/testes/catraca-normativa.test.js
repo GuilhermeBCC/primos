@@ -160,12 +160,12 @@ test("T-176: linhagemDe colapsa subator na linhagem do pai", () => {
 // exige que ela exista neste arquivo, de modo que rebaixar os textos das ancoras deixe de ser
 // uma edicao de um arquivo so.
 test("T-177: o digesto da lista de ancoras bate e esta espelhado neste arquivo de teste", () => {
-  assert.equal(ANCORAS_SHA256, "ff695981421ae267aa8254369b00ad828c38652cdee98a73c23cb2b734724c7d");
+  assert.equal(ANCORAS_SHA256, "8011a1da8f2276448086c3c99762bc867929b6e341078bcb97cc7671e9a652df");
   assert.equal(digestoDasAncoras(), ANCORAS_SHA256, "a lista de ancoras mudou sem atualizar ANCORAS_SHA256");
   assert.ok(ANCORAS.length >= ANCORAS_MINIMAS);
 });
 
-// Contorno 9 — as 26 (hoje 22, DEC-013) ancoras rebaixadas a tokens inocuos, contagem intacta.
+// Contorno 9 — as 26 (hoje 28, DEC-013) ancoras rebaixadas a tokens inocuos, contagem intacta.
 test("T-177: rebaixar as ancoras a tokens inocuos reprova, mesmo com ANCORAS.length intacto", () => {
   const rebaixadas = ANCORAS.map((a) => ({ ...a, texto: "a" }));
   assert.equal(rebaixadas.length, ANCORAS.length, "o contorno preserva a contagem: e por isso que contagem nao basta");

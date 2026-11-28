@@ -83,7 +83,8 @@ se coincide. Regra em `FLUXO.md` §7 e em `protocolos/oportunidades.md` §5.
 
 O dever de mover a oportunidade de origem ao concluir a tarefa é do `revisor-integrador`, e está
 escrito no papel dele (item 10 da ordem de verificação): transicionar primeiro, mover depois; "ou
-registre por que não" é parte do dever. Não estende `sem_desfecho` a `falhou`/`cancelada`.
+registre por que não" é parte do dever. Não estendeu `sem_desfecho` a `falhou`/`cancelada`; essa
+faixa foi decidida depois (`T-311`, nota de `DEC-006` acima).
 
 ## DEC-008 — piloto de frente científica (2026-09-08)
 
@@ -145,18 +146,27 @@ usando apenas um agente (com subagentes) para realizar o fluxo completo."*
 
 1. **A norma mora em três lugares:** `AGENTS.md`, `research/governanca/FLUXO.md` e
    `research/governanca/papeis/`. Este arquivo registra as decisões. Dos 34 arquivos que havia
-   em `research/governanca/`, saíram 25 — dez `DEC-*`, `DESPERTAR.md`, `PAPEIS.md`,
+   em `research/governanca/`, saem 25 — dez `DEC-*`, `DESPERTAR.md`, `PAPEIS.md`,
    `FONTES-E-ESCRITA.md`, `PROTOCOLO-DE-CONVIVENCIA.md`, os dez protocolos e o arquivo do papel
-   aposentado —, e o texto deles está no commit `348f3182`. `FLUXO.md` foi reescrito para
+   aposentado —, cada um com o seu `.log.md`, e o texto dos dois está no commit `348f3182`
+   (`FLUXO.md` §9). Dois ficam até `T-311` terminar, porque ela os edita: `DEC-006` e
+   `protocolos/oportunidades.md`; depois, o §5 deste vai para `FLUXO.md` §7 e os dois saem. `FLUXO.md` foi reescrito para
    absorvê-los; os sete papéis e `piloto-frente-admitida.md` ficaram.
 2. **Um agente orquestra e subagentes executam e julgam**, cada um com `--ator` próprio. A
    separação de atores continua cobrada pelo código (`FLUXO.md` §2).
-3. **A lista do dono e a barra continuam nível 3**, agora as duas em `AGENTS.md` (§2.5 e §2.12).
-   A catraca foi reapontada: as âncoras de `escalada-ao-dono.md` §1 e de `DEC-009` §5 passaram
-   para `AGENTS.md` §2.12. As quatro condições não mudaram uma palavra.
+3. **A lista do dono, a barra, as três diretrizes e a proteção do legado são nível 3**, todas em
+   `AGENTS.md` (§2.0, §2.5, §2.12, §4). A catraca foi reapontada e guarda 28 âncoras, como antes:
+   as de `escalada-ao-dono.md` §1 e de `DEC-009` foram para `AGENTS.md`. As quatro condições não
+   mudaram uma palavra.
+4. **Subagentes de um orquestrador são uma linhagem só** (`FLUXO.md` §1): assinam
+   `sub-<orquestrador>-<letra>`, nunca nome de papel, e o nível 3 pede três orquestradores.
 
 **Como foi feito, e o limite.** Por ordem do dono, fora do rito de tarefa: um agente escreveu e um
 subagente revisor-crítico atacou a consolidação. Não houve tarefa, integrador separado nem três
 linhagens — o que o nível 3 pediria. É o dono exercendo a norma diretamente, e é reversível por
-ele a qualquer momento. **Como saber se falhou:** uma regra que valia antes não está em nenhum dos
+ele a qualquer momento. A revisão crítica achou dez falhas; as corrigidas aqui foram regras que
+sumiram (corte de migração, lease, raiz alheia, pasta órfã, promoção de claim nativo, filtros
+do bloqueio, autoridade do legado), as diretrizes sem nível 3, ponteiros errados e `FLUXO.md`
+fora do bundle. Ficou aberto: `linhagemDe` ainda conta nome de papel como linhagem própria — a
+regra do nome está escrita, o código não a cobra. **Como saber se falhou:** uma regra que valia antes não está em nenhum dos
 três lugares e faz falta numa rodada; ou volta a nascer arquivo novo de norma.

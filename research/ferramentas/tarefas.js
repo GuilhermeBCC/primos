@@ -103,7 +103,7 @@ NEXT.em_revisao.add("cancelada");
 // revisor-critico nao tinha para onde ir — `em_conformidade` e barrada pela porta 5,
 // `falhou` e decisao do integrador — e a tarefa ficava presa no topo da fila do despertar,
 // servida a cada critico que acordasse sem que nenhum pudesse fechar a rodada.
-// `DESPERTAR.md` §5 ja prescrevia esta saida ("a tarefa vai para 'bloqueada' com
+// a norma de entao (hoje `FLUXO.md` §5) ja prescrevia esta saida ("a tarefa vai para 'bloqueada' com
 // --oportunidade") antes de a maquina a implementar: aqui o codigo alcanca a norma escrita,
 // nao o contrario. `bloqueada` continua exigindo `--oportunidade` (porta 3), entao o achado
 // do critico sai da pasta da tarefa em vez de morrer nela.
@@ -118,7 +118,7 @@ NEXT.em_revisao.add("cancelada");
 // Saida escolhida pelo planejador: (b), esta linha. NAO a (a), `contexto_pendente ->
 // cancelada` direta: `cancelada` nao esta em EXIGEM_ATOR, entao a aresta abriria cancelamento
 // sem ator registrado num estado que ja pode ter tido julgamento, e pularia a decisao que a
-// norma da ao diretor na saida do bloqueio (FLUXO.md §3-ter, DESPERTAR.md). `criada ->
+// norma da ao diretor na saida do bloqueio (FLUXO.md §3 e §5). `criada ->
 // cancelada` se justifica porque `criada` nunca teve julgamento; `contexto_pendente` pode ter.
 // Por aqui o bloqueio continua exigindo --oportunidade (porta 3) e cancelar segue sendo ato
 // do diretor a partir de `bloqueada`.
@@ -130,7 +130,7 @@ NEXT.bloqueada = new Set(["contexto_pendente", "cancelada"]);
 
 // OP-077 (medido em T-037, 2026-08-15): o papel `revisor-integrador` declara tres saidas —
 // aceitar, DEVOLVER POR DEFEITO FORMAL, rejeitar — e `revisor-integrador.md` §7 nomeia
-// `return_for_formal_fix` como decisao valida; `FLUXO.md` §5 tambem a lista. Mas `NEXT` so
+// `return_for_formal_fix` como decisao valida; `FLUXO.md` §6 tambem a lista. Mas `NEXT` so
 // oferecia, de `em_conformidade`, os tres terminais: o defeito formal (a UNICA classe que o
 // proprio papel manda nao consumir tentativa cientifica — §3) nao tinha aresta. Aqui o
 // codigo alcanca a norma ja escrita nos dois documentos acima, nao o contrario.
@@ -180,7 +180,7 @@ function ensureId(id) { if (!TASK_ID.test(id)) throw taskError("INVALID_TASK_ID"
 // UMA convencao de raiz para o arquivo inteiro, e e a de `despertar.js` (que resolve a MESMA
 // `--root research/tarefas` contra PROJECT_ROOT) e a de `propor.js:raizDeTarefas` (OP-261).
 // Aqui a raiz saia de `path.resolve(root)`, ancorada no cwd: com o cwd fora do projeto e o
-// root relativo que o proprio DESPERTAR.md manda passar, uma ferramenta achava as tarefas e a
+// root relativo que a norma (hoje `FLUXO.md` §3) manda passar, uma ferramenta achava as tarefas e a
 // outra nao achava as oportunidades — `estadoDaOportunidade` devolvia `estado: null`,
 // `bloqueiosAbertos` nao contava nenhuma como `aberta`, e o portao BLOQUEIO_AINDA_ABERTO
 // parava de barrar EM SILENCIO (`Z-034`, medido em RC-T-146 caso A3).
@@ -1104,7 +1104,7 @@ function exigirSeparacao(eventos, status, ator, previous) {
   // A regra acima corre numa direcao so — impede que o CRITICO vire integrador. A direcao
   // inversa nao tinha guarda nenhuma, e e a que a fila percorre depois de uma devolucao:
   // fechada a volta, os dois papeis sao escolhidos de novo, e nada lembrava quem tinha
-  // devolvido. `DESPERTAR.md` secao 1 ja dizia "o critico nunca coincide com o integrador";
+  // devolvido. a norma (hoje `FLUXO.md` §2) ja dizia "o critico nunca coincide com o integrador";
   // aqui o codigo alcanca a norma escrita, nao o contrario.
   //
   // Medido tres vezes antes de ser escrito, em tres pares ator/tarefa distintos: agente-3 em

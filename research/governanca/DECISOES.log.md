@@ -18,3 +18,4 @@ Append-only. Protocolo: `research/governanca/FLUXO.md` §9.
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-11-28 | agente-cientifico | T-311 (OP-670) | criacao | T-311 editou DECISOES.md (nota de 2026-11-28 na secao de DEC-006, acrescimo) e o arquivo, criado na consolidacao de DEC-013, nao tinha historico companheiro, o que faz o validador falhar. Cria o X.log.md que AGENTS.md exige para todo arquivo. | 30b822610d45 |
 | 2 | 2026-11-28 | arquiteto | DEC-013 | consolidacao | DEC-013: DECISOES.md reune DEC-001 a DEC-013 num registro so; os arquivos DEC-001, 004, 005 e 007 a 012 foram removidos (texto no commit 348f3182) | 30b822610d45 |
+| 3 | 2026-11-28 | arquiteto | DEC-013 | correcao | DEC-013, revisao critica: a entrada contava 25 arquivos removidos quando 2 ficam ate T-311 terminar, nao dizia o resultado da revisao, e DEC-007 contradizia a decisao de T-311 sobre falhou/cancelada | b367fbeebbb6 |

@@ -20,7 +20,11 @@ estava espalhado em 34 arquivos; o texto antigo está no commit `348f3182` (`DEC
 
 **Um agente orquestra** (`DEC-013`). Ele pega a ordem, entrega cada etapa a um subagente com o
 arquivo do papel, transiciona o que é dele e roda o preflight. Ele **não** executa nem julga por
-interposta pessoa: veredito é do subagente que leu os artefatos (§2).
+interposta pessoa: veredito é do subagente que leu os artefatos (§2). Todo subagente dele
+assina `sub-<orquestrador>-<letra>`, letra nova por etapa (§2.1) — **nunca** nome de papel
+(`integrador-x`, `critico-y`): nome de papel faria um orquestrador contar como várias linhagens.
+Por isso todos os subagentes de um orquestrador são **uma** linhagem, e o nível 3 (§14) pede
+três orquestradores distintos.
 
 **O subagente lê só o arquivo do papel e a pasta.** O arquivo do papel é autossuficiente:
 quem atua num papel não procura norma fora dele e faz **somente** o que ele autoriza.
@@ -72,7 +76,8 @@ Separação barrada significa **falta de ator, não falta de trabalho**. O subag
 e é legítimo porque a separação protege julgamento independente, não uma lista de nomes: ele
 tem contexto próprio e lê os artefatos com os próprios olhos.
 
-- **Nome:** use o que o `despertar` aloca no campo `subator` (`sub-<ator>-<letra>`). Nunca
+- **Nome:** `sub-<ator>-<letra>` — o que o `despertar` aloca no campo `subator` quando o oferece;
+  fora disso, a próxima letra livre para o seu nome. Nunca
   reaproveite nome de subator que já transicionou; dois contextos sob um nome apagam no ledger o
   que a separação mede.
 - **Primeiro despertar do subator** preserva o vínculo:
@@ -141,7 +146,8 @@ primeiro porque é a única fila que termina em zero toda rodada. O degrau 7 só
 **trava** tarefa viva, e o crítico não reabre nada — fechado o parecer, a causa cai e o 8 serve
 o diretor. **Causa caída** exige as três: a oportunidade do último bloqueio está `encerrada` ou
 `recusada`; nenhuma causa anterior segue viva; e nenhum parecer `bloqueante` segue `aberta`
-contra a tarefa. Os degraus 7 e 8 cedem depois de `ATORES_ANTES_DE_ESCALAR` (2) atores distintos
+contra a tarefa. Nas faixas 8 e 13, quem produziu o bloqueio não decide o próprio reescopo, e tarefa congelada por
+`OP-378` não é servida (`bloqueadasElegiveis`). Os degraus 7 e 8 cedem depois de `ATORES_ANTES_DE_ESCALAR` (2) atores distintos
 receberem a pasta sem que ela ande. Quem escreveu o parecer pode fechá-lo; quem executou a
 entrega julgada, não.
 
@@ -199,7 +205,7 @@ antes sem medir de novo.
 
 **Antes de encerrar a rodada:** `npm run research:preflight`. Se falhar por algo que você
 escreveu, conserte. Se falhar por outra coisa, registre oportunidade e diga — não conserte o
-que não é seu. Com o portão vermelho, nada se integra (`DEC-008` item 6).
+que não é seu. Com o portão vermelho, nada se integra (`DEC-008`).
 
 **Uma linha ao final:** papel, tarefa e o que mudou de estado. Se não fez nada, diga por quê.
 
@@ -309,6 +315,8 @@ segunda.
 - **Formato:** `| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |`, com
   `tipo_mudanca` em `criacao | correcao | extensao | reclassificacao | retratacao | consolidacao
   | migracao | remocao` e `digest_depois` = SHA-256 do alvo depois da mudança, 12 hexadecimais.
+- **Remover arquivo** só por decisão registrada em `DECISOES.md`: o par `X.md` + `X.log.md` sai
+  junto, e a decisão nomeia o commit onde os dois continuam legíveis (`DEC-013`: `348f3182`).
 - **Mudança sem entrada é defeito.** O conserto é acrescentar a entrada com o motivo real, nunca
   ajustar o digest para calar o alarme.
 
@@ -340,7 +348,7 @@ CANONICO --derivacao--> PROJECOES
 ```
 
 Não existe `ENTREGA → PROJECAO` nem `PROJECAO → CANONICO`. Integração exige lease sobre a
-entidade e tem `integration_key = bundle_id + task_id + delivery_digest + decision_type`: a mesma
+entidade — lease expirada não autoriza sobrescrita: exige nova verificação do estado canônico — e tem `integration_key = bundle_id + task_id + delivery_digest + decision_type`: a mesma
 chave não gera dois eventos. Projeção divergente: bloqueie o consumo, preserve as duas leituras
 como evidência, regenere do canônico; nunca copie o valor "certo" à mão nos dois lados.
 
@@ -356,7 +364,8 @@ há guarda de código, a cobrança é de rito.
 de bundle, ou texto sem outra cópia viva) → cópia verbatim em `fontes-tNNN/` na raiz (`NNN` = a
 tarefa que cria; só esse padrão é reconhecido), com sidecar `<arquivo>.meta.md` (`alvo`,
 `alvo_sha256`, `alvo_bytes`, tarefa, `fonte_referencia`) e históricos, tudo no mesmo ato; depois,
-imutável — correção é nova raiz. Não (extrato do projeto) → `research/tarefas/T-NNN/fontes-externas/`
+imutável — correção é nova raiz. Cada tarefa cria a sua raiz; tarefa posterior não acrescenta
+arquivo a raiz alheia (cria `fontes-tMMM`). Não (extrato do projeto) → `research/tarefas/T-NNN/fontes-externas/`
 com front matter próprio. Texto que só existe no git é a mesma classe: `fonte_referencia` traz
 `git show <commit-completo>:<caminho>`, e a recuperação usa `execFileSync`/`spawnSync`. Exceções
 históricas que não são modelo: `fontes-t225/` e `research/tarefas/T-080/fontes-externas/`.
@@ -380,7 +389,10 @@ lê pelo mapa `research/migracao/MAPEAMENTO-LEGADO.md`, e o texto original perma
 
 **Shadow read** em `preparada` e `validada`: montar bundle somente leitura, resolver referências,
 detectar conflito, simular projeção. Não escreve transição científica; a diferença vira
-`conflict_record`. Corte é por linhagem ou tarefa fechada, nunca o repositório inteiro.
+`conflict_record`. Corte é por linhagem ou tarefa fechada, nunca o repositório inteiro, e exige as sete: nenhuma
+tarefa em execução; estado legado congelado e identificado; bundle inicial gerado; aliases de IDs
+resolvidos; escritor canônico nomeado; rollback documental definido; projeções marcadas como
+derivadas.
 
 **Bundle e legado:** o `agente-cientifico` lê legado enquanto monta. Congelado o bundle, só o
 bundle; faltou contexto, devolve. Reabrir o legado seria refazer a etapa 0 sabendo o que o
@@ -429,7 +441,8 @@ enunciado **e** classificação e declara *candidato a claim nativo*.
    `status concluida`), três atores distintos e nenhum achado `maior`/`bloqueante` aberto;
 4. rigor: só `R3` e `R4` entram em `research/evidencias/brain/`, em qualquer `estado_documental`;
 5. ID = `max(C-NNN em brain/, C-NNN no REGISTRY) + 1`, e reserve com `mkdir` **sem `-p`** (e sem
-   `-Force` no PowerShell); se falhar, recalcule;
+   `-Force` no PowerShell); se falhar, recalcule. Pasta vazia órfã é removida ou reutilizada no
+   mesmo ato, nunca deixada para o ator seguinte;
 6. exclua dual-write: `grep -c -E '^\| C-<N> ' research/migracao/propriedade.md fontes-legadas/brain/REGISTRY.md`
    dá zero nos dois, e o controle com `C-112` dá 1 em cada;
 7. grave o dossiê a partir dos bytes da `outbox/`, com `rascunho_sha256`, mudando só o mecânico
@@ -445,7 +458,8 @@ Cabeçalho obrigatório: `id: EVD-A-BRAIN-C-<N>`, `alvo`, `tipo_enunciado`, `est
 `ator_criacao`, `rascunho_sha256`, `relacoes.apoia` — contrato em
 [[research/schemas/evidencia.schema.md]]. A guarda `(d) claims nativos` de
 `research/ferramentas/guardas-superficie.js` confere presença e coerência no preflight, não a
-verdade. Número já visto por preflight verde não se reusa; desistir é retratação.
+verdade. Número já visto por preflight verde não se reusa; desistir é retratação. Passar de `em_revisao` a
+`ativo` é **promoção** e paga a barra inteira de novo.
 
 ## 13. Melhoria contínua e pulso da pesquisa
 
@@ -482,7 +496,7 @@ escala com o nível (`DEC-010`):
 
 | nível | o quê | quórum | cobrança |
 |---|---|---|---|
-| 3 | `AGENTS.md` (§2.5 e §2.12) e o próprio mecanismo: `catraca-normativa.js`, `validar.js`, `catraca-normativa.test.js` | 3 linhagens independentes | catraca no preflight + `tarefas.js` recusa `concluida` abaixo de 3 linhagens com papel |
+| 3 | `AGENTS.md` inteiro (as âncoras ficam em §2.0, §2.5, §2.12 e §4) e o próprio mecanismo: `catraca-normativa.js`, `validar.js`, `catraca-normativa.test.js`, mais a chamada do quórum em `tarefas.js` | 3 linhagens independentes (3 orquestradores, §1) | catraca no preflight + `tarefas.js` recusa `concluida` abaixo de 3 linhagens com papel |
 | 2 | o resto de `research/governanca/` | 3 rótulos distintos | rito de `tarefas.js` |
 | 1 | o resto do acervo | 3 rótulos distintos | rito de `tarefas.js` |
 

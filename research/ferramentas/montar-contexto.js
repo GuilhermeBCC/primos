@@ -23,6 +23,7 @@ const DEFAULT_MAX_BYTES = 1_000_000;
 const CORE_ENTITIES = ["SRC-BRAIN-REGISTRY", "SRC-BRAIN-STATE", "SRC-BRAIN-RETRACTIONS"];
 const NORMATIVE_PATHS = [
   "research/MANIFESTO.md",
+  "research/governanca/FLUXO.md",
   "research/taxonomia/documentos.md",
   "research/taxonomia/enunciados.md",
   "research/taxonomia/estados.md",

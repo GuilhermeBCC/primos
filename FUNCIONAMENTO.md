@@ -1,7 +1,7 @@
 # Funcionamento do projeto — fluxos e regras de transição
 
 > Documento de referência consolidado. Escrito em 2026-09-01 a partir de `AGENTS.md`, `research/MANIFESTO.md`,
-> `research/governanca/FLUXO.md`, `research/governanca/PAPEIS.md`, schemas e protocolos citados abaixo.
+> `research/governanca/FLUXO.md`, `research/governanca/papeis/`, `research/governanca/DECISOES.md` e schemas citados abaixo. Desde 2026-11-28 (`DEC-013`) a norma mora só em `AGENTS.md`, `FLUXO.md` e `papeis/`; os arquivos antigos citados abaixo estão no commit `348f3182`.
 > `AGENTS.md` continua sendo o roteador oficial por papel — este documento é o mapa de leitura de cima para baixo.
 
 ## 0. Como ler isto
@@ -15,7 +15,7 @@ Ordem recomendada de leitura na primeira vez:
 1. `AGENTS.md` — roteador: manda cada agente para o arquivo do seu papel
 2. `research/MANIFESTO.md` — a cadeia epistêmica em uma frase
 3. `research/governanca/FLUXO.md` — o fluxo ponta a ponta
-4. `research/governanca/PAPEIS.md` — contrato de cada papel
+4. `research/governanca/FLUXO.md` §1–§2 — contrato e separação de cada papel
 
 ## 1. A cadeia epistêmica (o que o projeto faz, em uma frase)
 
@@ -39,7 +39,7 @@ Tudo mais neste documento é o detalhamento de como cada seta acima vira regra c
 | `research/evidencias/brain/C-NNN/evidencia.md` | claims migrados — fonte viva atual |
 | `research/schemas/` | contratos formais de cada entidade (tarefa, oportunidade, ...) |
 | `research/taxonomia/`, `research/governanca/` | normativa do fluxo e dos papéis |
-| `research/governanca/protocolos/` | protocolos operacionais (oportunidades, revisão crítica, escalada, etc.) |
+| `research/governanca/protocolos/` | só `oportunidades.md`, a absorver em `FLUXO.md` §7; o resto foi para `FLUXO.md` (`DEC-013`) |
 | `research/linhagens/` | documentos legados transcritos **verbatim**, um por origem (`src/`, `stv/`, `ctb/`, `ipr/`, `mer/`, `prp/`) |
 | `research/migracao/propriedade.md` | estado de migração de cada entidade legada |
 | `research/projecoes/` | saída regenerável (ex.: `fila-oportunidades.md`) — nunca é fonte, é sempre derivada |
@@ -86,7 +86,7 @@ Um claim nasce dentro de uma tarefa ou lab e só entra na superfície canônica
 ## 4. Papéis e coordenação
 
 Não há "agentes livres" nem um REGISTRY central de agentes. A coordenação é **por tarefa**, via
-`despertar.js`. `research/governanca/PAPEIS.md` define os papéis, nesta ordem de julgamento (§8):
+`despertar.js`. `research/governanca/FLUXO.md` §1 define os papéis, nesta ordem de julgamento (§8):
 
 | papel | função | não faz |
 |---|---|---|
@@ -99,7 +99,7 @@ Não há "agentes livres" nem um REGISTRY central de agentes. A coordenação é
 | **zelador** | drena a fila de zeladoria (criado em 2026-08-26) | resolve só o que cabe na rodada — o resto vira oportunidade |
 | **dono** | fonte de contexto + veto | **nunca** é gate de aprovação (`DEC-004`) |
 
-Regra de exclusão de ator (`PAPEIS.md:238-246`): crítico ≠ executor, integrador ≠ executor,
+Regra de exclusão de ator (`FLUXO.md` §2): crítico ≠ executor, integrador ≠ executor,
 integrador ≠ crítico, executor ≠ julgador já na própria montagem.
 
 Um nome como `agente-3` (visto no git log) é um `--ator`, não um papel — o papel dele em cada tarefa
@@ -168,7 +168,7 @@ aberta → promovida (→ OP-NNN)   (precisa julgamento de outro papel)
 Regra dura: a fila **termina em zero** por rodada. Um item cujo conserto depende de evento futuro
 nem chega a entrar na fila.
 
-### Lab (`research/labs/<slug>/lab.md`, contrato em `PAPEIS.md:48-58`)
+### Lab (`research/labs/<slug>/lab.md`, contrato em `FLUXO.md` §1)
 
 - Abertura exige: objeto, escopo negativo, herança, critério de encerramento, dados a conferir.
 - `estado_lab: aberta` no front-matter.
@@ -190,11 +190,11 @@ Só perde `origem_legada`/`hash_legado` ao chegar em `migrada`. Situação atual
 - **Barra de evidência** (`AGENTS.md:76-104`) — 4 condições simultâneas para qualquer promoção ou
   retratação de claim: artefato regenerável; nenhum parecer bloqueante aberto; parecer de mérito do
   `revisor-critico` que tentou refutar e falhou; conformidade do `revisor-integrador`.
-- `DEC-004-autonomia-total.md` — tira o dono do gate de aceitação/promoção; ele vira fonte + veto.
-- `DEC-005-quorum-e-um-refutador-mais-um-auditor.md` — corrige a condição 3 da barra de evidência:
+- `DEC-004` (`DECISOES.md`) — tira o dono do gate de aceitação/promoção; ele vira fonte + veto.
+- `DEC-005` (`DECISOES.md`) — corrige a condição 3 da barra de evidência:
   não é mais "quorum de dois refutadores", é um refutador (`revisor-critico`) + um auditor de rito
   (`revisor-integrador`).
-- Exclusões de ator por transição — `PAPEIS.md:238-267`. A exclusão `executor != montador`
+- Exclusões de ator por transição — `FLUXO.md` §2. A exclusão `executor != montador`
   (vigente 2026-08-12 → 2026-08-25) foi **aposentada**, substituída por prova escrita em vez de
   separação de atores.
 - Retratação é sempre **adição append-only** — nunca edição/deleção de linha existente. Regra vale
@@ -220,10 +220,7 @@ Só perde `origem_legada`/`hash_legado` ao chegar em `migrada`. Situação atual
 - [AGENTS.md](AGENTS.md)
 - [research/MANIFESTO.md](research/MANIFESTO.md)
 - [research/governanca/FLUXO.md](research/governanca/FLUXO.md)
-- [research/governanca/PAPEIS.md](research/governanca/PAPEIS.md)
-- [research/governanca/DESPERTAR.md](research/governanca/DESPERTAR.md)
-- [research/governanca/DEC-004-autonomia-total.md](research/governanca/DEC-004-autonomia-total.md)
-- [research/governanca/DEC-005-quorum-e-um-refutador-mais-um-auditor.md](research/governanca/DEC-005-quorum-e-um-refutador-mais-um-auditor.md)
+- [research/governanca/DECISOES.md](research/governanca/DECISOES.md)
 - [research/schemas/tarefa.schema.md](research/schemas/tarefa.schema.md)
 - [research/schemas/oportunidade.schema.md](research/schemas/oportunidade.schema.md)
 - [research/governanca/protocolos/oportunidades.md](research/governanca/protocolos/oportunidades.md)
@@ -236,6 +233,4 @@ Só perde `origem_legada`/`hash_legado` ao chegar em `migrada`. Situação atual
 ## 10. O que este documento não cobre
 
 Não foram lidos em profundidade: o código-fonte de `research/ferramentas/*.js` (só nomes e docstrings
-citados por outras normas), e os protocolos `melhoria-continua.md`, `pulso-da-pesquisa.md`,
-`revisao-critica.md`, `escalada-ao-dono.md` dentro de `research/governanca/protocolos/`. Se precisar
-do texto exato de algum desses, vale uma leitura dedicada.
+citados por outras normas), e os protocolos antigos, hoje consolidados em `FLUXO.md` (texto antigo no commit `348f3182`).

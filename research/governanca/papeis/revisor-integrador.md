@@ -152,7 +152,7 @@ Limites, e nenhum se contorna aqui:
 
 - **tarefa `falhou` ou `cancelada`** — **deixou de ser limite com `T-311`.** Até 2026-11-28 o
   comando recusava a faixa porque `DEC-006` §6b a deixou por decidir, e este papel registrava que
-  editar norma exigia o rito inteiro e o quórum do nível da norma (`DEC-009` §4, `DEC-010`,
+  editar norma exigia o rito inteiro e o quórum do nível da norma (`DEC-009`, `DEC-010`,
   `T-176`). A regra entra por tarefa com critério de morte, parecer de mérito e conformidade — o
   rito —, e vale com a conclusão de `T-311`; os arquivos que ela toca são de nível 1 ou 2 pela
   catraca. O que **permanece**: você não decide por analogia fora do bloco acima — `recusada` e

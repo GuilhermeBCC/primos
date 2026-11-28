@@ -92,6 +92,15 @@ const ANCORAS = [
   { id: "agents-2.12-veto", superficie: "AGENTS.md §2.12", arquivo: "AGENTS.md", texto: "Veto e reversão — por iniciativa dele, a qualquer momento, sem justificar. Nunca são esperados" },
   { id: "agents-2.12-risco", superficie: "AGENTS.md §2.12", arquivo: "AGENTS.md", texto: "o mesmo fluxo que produz entregas pode afrouxar a barra até que as próprias entregas passem" },
   { id: "agents-2.12-reverter-primeiro", superficie: "AGENTS.md §2.12", arquivo: "AGENTS.md", texto: "a alteração é revertida como primeira providência" },
+  { id: "agents-2.12-objetivos", superficie: "AGENTS.md §2.12", arquivo: "AGENTS.md", texto: "O texto dos objetivos de pesquisa — o bloco do dono em research/objetivos/OBJETIVOS.md" },
+  { id: "agents-2.12-lacuna", superficie: "AGENTS.md §2.12", arquivo: "AGENTS.md", texto: "a cláusula que declara a lacuna é removível pelo mesmo ato que a lacuna permite" },
+
+  // --- DEC-013, revisão crítica: as três diretrizes (antes `DEC-009`, nível 3 por arquivo) e a
+  // proteção do legado (antes item 2 da lista do dono), agora em AGENTS.md §2.0 e §4. ---
+  { id: "agents-2.0-titulo", superficie: "AGENTS.md §2.0", arquivo: "AGENTS.md", texto: "### 2.0 As três diretrizes, acima de tudo" },
+  { id: "agents-2.0-cede", superficie: "AGENTS.md §2.0", arquivo: "AGENTS.md", texto: "Onde norma existente conflita com as três, a norma cede" },
+  { id: "agents-4-fontes-legadas", superficie: "AGENTS.md §4", arquivo: "AGENTS.md", texto: "fontes-legadas/ não é área de trabalho. Ninguém escreve lá" },
+  { id: "agents-4-autoritativo", superficie: "AGENTS.md §4", arquivo: "AGENTS.md", texto: "continua autoritativo enquanto a entidade estiver em fase legado, preparada ou validada" },
 
   // --- superfície 4: o próprio mecanismo (DEC-010 §7, pergunta 7) ---
   { id: "mecanismo-validar-require", superficie: "o próprio mecanismo", arquivo: "research/ferramentas/validar.js", texto: "const { conferirCatraca } = require(\"./catraca-normativa\");", linhaInteira: true },
@@ -114,7 +123,7 @@ const ANCORAS = [
 // Invariante de contagem. Apagar entradas da lista sem baixar esta constante reprova; baixar
 // a constante e uma edicao deste arquivo, que e nivel 3 e paga o quorum mais caro. Codigo nao
 // faz mais do que isso, e a entrega diz isso por escrito.
-const ANCORAS_MINIMAS = 22;
+const ANCORAS_MINIMAS = 28;
 
 // Os arquivos que carregam âncora. É superconjunto de `ARQUIVOS_N3` desde T-177, porque o
 // ponto de chamada do quorum mora em `tarefas.js`. `ARQUIVOS_N3` continua sendo a lista dos
@@ -129,6 +138,8 @@ const ARQUIVOS_ANCORADOS = [...new Set(ANCORAS.map((a) => a.arquivo))];
 const JANELAS = {
   "AGENTS.md §2.5": { arquivo: "AGENTS.md", titulo: "### 2.5 A barra de evidência é o gate" },
   "AGENTS.md §2.12": { arquivo: "AGENTS.md", titulo: "### 2.12 O que é só do dono, e a lista é fechada" },
+  "AGENTS.md §2.0": { arquivo: "AGENTS.md", titulo: "### 2.0 As três diretrizes, acima de tudo" },
+  "AGENTS.md §4": { arquivo: "AGENTS.md", titulo: "## 4. Legado: onde ele está, e como o código o acha" },
 };
 
 // T-177, conserto 1. Os marcadores de anulação, DENTRO da janela. Lista fechada, e ela é a
@@ -158,7 +169,7 @@ const EXCECOES_MARCADOR = [];
 // caracteres normalizados) e digest do conteúdo da lista, repetido no arquivo de teste — que
 // também é nível 3. Rebaixar as âncoras passa a exigir dois arquivos, e é esse o preço.
 const TAMANHO_MINIMO_ANCORA = 24;
-const ANCORAS_SHA256 = "ff695981421ae267aa8254369b00ad828c38652cdee98a73c23cb2b734724c7d";
+const ANCORAS_SHA256 = "8011a1da8f2276448086c3c99762bc867929b6e341078bcb97cc7671e9a652df";
 
 // Normalizacao deliberadamente estreita. Colapsa quebra de linha e espaco (a norma quebra
 // linha no meio das frases) e remove crase e asterisco (enfase muda sem mudar o conteudo).

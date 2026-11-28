@@ -172,7 +172,7 @@ const FERRAMENTA_CAMINHO = new RegExp("^(research[/](ferramentas|testes)|lib|tes
 // Norma, processo, texto.
 const NORMA_CAMINHO = new RegExp("^(research[/](governanca|schemas|taxonomia)|docs|[.]claude)([/]|$)");
 const NORMA_NOME = new Set([
-  "AGENTS.md", "CLAUDE.md", "README.md", "DESPERTAR.md", "PAPEIS.md", "MANIFESTO.md",
+  "AGENTS.md", "CLAUDE.md", "README.md", "FLUXO.md", "DECISOES.md", "DESPERTAR.md", "PAPEIS.md", "MANIFESTO.md",
   "estados.md", "melhoria-continua.md", "escalada-ao-dono.md", "pulso-da-pesquisa.md",
   "curador.md", "diretor.md", "planejador.md", "dono.md", "zelador.md",
   "agente-cientifico.md", "revisor-critico.md", "revisor-integrador.md",

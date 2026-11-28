@@ -3440,7 +3440,7 @@ test("historico: a data tem padrao e o escape de barra nao reinicia a numeracao"
 });
 
 // OP-077 (medido em T-037, 2026-08-15): `em_conformidade` so oferecia os tres terminais, e o
-// papel `revisor-integrador` (revisor-integrador.md §3 e §7, e FLUXO.md §5) declara uma
+// papel `revisor-integrador` (revisor-integrador.md §3 e §7, e FLUXO.md §6) declara uma
 // terceira saida — devolver por defeito formal — que nao tinha aresta. Reproduzido ANTES do
 // conserto com `node repro-antes.js` fora do repo: `em_conformidade -> resultado_entregue`
 // dava INVALID_TRANSITION. Este teste cobre a aresta nova e as duas guardas que a tornam

@@ -174,3 +174,63 @@ Ligação com o que se mediu em 2026-11-04 (`quatro-cliques-2026-11-03.md`, seç
    cada aresta ausente. O método AUSENTES faz isso com corte: para cada aresta ausente, ou tira u, ou tira v, e
    para quando não pode ganhar. Foi a única forma que às vezes ganhou de BASE (pior caso 232 contra 256 em n = 12,
    364 contra 544 em n = 16). [juizo: a fita com poda, pedida na leitura 4 acima, é esse método.]
+
+## Dobra + índice + poda (acréscimo de 2026-11-28)
+
+Pedido do Guilherme: juntar a dobra (construir em vez de apagar, `experimentos/peneira-sem-repeticao.js`),
+o índice deste documento e a poda (`experimentos/peneira-com-poda.js`). Script:
+`node dobra-indice-poda.js` (em `experimentos/`, 7 s).
+
+**Precedência.** Dobra com poda já existia, na ordem das **máscaras**, no §16 de
+[[research/labs/clique-maximo-espacos/relatorio-2026-10-29.md]]. O novo é a ordem do índice dentro da dobra, e uma
+poda por clique (vizinhos comuns), não por vértice.
+
+**Como junta:**
+
+1. **Dobra de cima para baixo.** Os vértices chegam de n até 1. O vértice novo k é o **menor** do clique e entra na
+   frente. Cada clique guardado T leva cand(T), os vizinhos comuns de T abaixo de min(T). {k} ∪ T nasce se k está em
+   cand(T). Cada clique nasce uma vez só.
+2. **Índice com uma conta** (dedução, pela soma do taco de hóquei), com m = |T|:
+   posição({k} ∪ T) = posição(T) + [C(n, m+1) − C(n−k+1, m+1)] − [C(n, m) − C(n−k, m)].
+   Conferida: `FORMULA | posição({k} ∪ T) pela conta = combToIndex em 1981/1981 conjuntos (n = 2..10)`.
+   Andando para cima (k como maior) a conta não fica simples na ordem lexicográfica, porque o que cada posição soma
+   depende do tamanho final. Por isso a dobra desce.
+3. **Poda.** T só fica na lista se |T| + cores gulosas de cand(T) > recorde. O recorde começa com um clique guloso, e
+   o bit dele é aceso, então o primeiro "1" do fim continua sendo o clique máximo.
+
+**Exemplo do lab** (5 vértices sem {1,3} e {4,5}, sem poda):
+
+```
+  chega 3: nascem {3} {3,5}→bit 8 {3,4}→bit 7
+  chega 2: nascem {2} {2,5}→bit 6 {2,4}→bit 5 {2,3}→bit 4 {2,3,5}→bit 17 {2,3,4}→bit 16
+  chega 1: nascem {1} {1,5}→bit 3 {1,4}→bit 2 {1,2}→bit 0 {1,2,5}→bit 12 {1,2,4}→bit 11
+  cadeia (índice 0 à esquerda): 10111111100110001100000000 | primeiro "1" do fim: {2,3,5}
+```
+
+A cadeia é a mesma da peneira que apaga (seção "Exemplo do lab", acima).
+
+**Conferência:**
+
+```
+CONFERENCIA | n=5 todos | dobra+índice, sem e com poda, acertam ω e devolvem clique em 2048/2048
+CONFERENCIA | n=6 todos | dobra+índice, sem e com poda, acertam ω e devolvem clique em 65536/65536
+CONFERENCIA | sorteados n=8..24 | acertos 1000/1000
+```
+
+**Passos médio/MÁXIMO** (densidade sorteada, 200 grafos por n). A varredura da cadeia vai à parte, em palavras:
+
+```
+  n=18 | dobra+indice=23692/458695 | dobra+indice+poda=756/2678 | BK pivo+cores=222/676 || varredura (com poda) do fim: 6233/8192 palavras, da camada do recorde: 297/1507 | cliques guardados com poda, max: 23
+  n=26 | dobra+indice=623240/37945295 | dobra+indice+poda=1744/8532 | BK pivo+cores=519/2347 || varredura (com poda) do fim: 1865916/2097152 palavras, da camada do recorde: 40066/324306 | cliques guardados com poda, max: 35
+```
+
+Leitura:
+
+1. **A junção funciona, e a poda corta muito.** Em n = 26 o máximo cai de 37945295 para 8532 passos. Com poda, a
+   lista nunca passou de 35 cliques guardados.
+2. **Ainda perde do BK com pivô e cores**, que ficou em 2347 no máximo em n = 26.
+3. **O gargalo agora é a cadeia de bits, não a dobra.** Ler a cadeia do fim custa até 2097152 palavras em n = 26,
+   mais de 200 vezes o trabalho da dobra com poda. Mesmo começando da camada do recorde, são até 324306.
+4. **Com poda, a cadeia sobra.** O recorde já é ω no fim, e a lista guarda o clique. A cadeia só guarda a resposta
+   num lugar que custa 2ⁿ bits para ler [juizo]. O que se aproveita da junção é a dobra que desce com índice em O(1)
+   e a poda por clique. A cadeia vale como **mapa** de todos os cliques, sem poda, não como caminho rápido para ω.

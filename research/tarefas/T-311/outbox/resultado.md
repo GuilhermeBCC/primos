@@ -141,3 +141,41 @@ rm research/ferramentas/__antigo.tmp.js
 
 - A nota de 2026-11-28 em DEC-013 item 1 de `DECISOES.md` dizia 27 (25 + 2) remoções; o certo é **25**: `git diff --name-status 348f3182 HEAD -- research/governanca/ | grep ^D | grep -v ".log.md$" | wc -l` dá 25, e DEC-006 e `protocolos/oportunidades.md` já estão entre elas. Só esse número foi trocado, e o trecho foi reescrito sem a soma. Histórico: entrada 6 de `DECISOES.log.md`.
 - Reconferido depois da edição: `node research/ferramentas/catraca-normativa.js` PASSOU 28 âncoras; `npm test` 566 testes, 558 pass, 0 fail, 8 skipped; `npm run research:preflight` PASSOU.
+
+## 8. Nova rodada (2026-11-28): o conteúdo da entrega não mudou desde RC-T-311-r3
+
+**Por que houve nova rodada.** A conformidade de `T-311` foi aprovada pelo `integrador-T311-s1` (evento `000020`), mas `concluida` foi recusada por `QUORUM_N3_INSUFICIENTE` (evento `000021`, `OP-1029`): o quórum de nível 3 contava linhagem por prefixo do rótulo. `T-312` (concluída) fez o quórum contar o rótulo completo (`DEC-014`), e o diretor `sub-orq-d` tirou `T-311` de `bloqueada` (evento `000022`). Esta rodada (executor `cientifico-T311-s1`, bundle remontado, eventos `000023` em diante) existe só para a tarefa poder concluir com o quórum correto. Nenhuma medição, nenhum arquivo de entrega e nenhuma conclusão das seções 0 a 7 foi refeito.
+
+**O que mudou no bundle.** O `build` do mesmo `manifesto-montagem.md` recusou por `CONTEXT_UNRESOLVED` (15 fontes que a consolidação de `DEC-013` apagou: `protocolos/*.md`, `PAPEIS.md`, `PROTOCOLO-DE-CONVIVENCIA.md`, `DEC-006/007/009/010-*.md`, `papeis/aposentados/montador-contexto.md`) e depois por `HASH_MISMATCH` (19 fontes). Movi as 15 para `Exclusões` com o motivo, e rodei `refresh` depois de ler a deriva: das 19, as que ainda importam à entrega são `oportunidades.js`, `catraca-normativa.js`, `historico.js`, `test/run.js`, `oportunidade.schema.md` e os papéis, alteradas por `T-311` (edição no lugar, §0 item 2), `DEC-013`, `T-312` e `DEC-014`. Comando que prova que o bundle novo perdeu só essas 15: `diff` das listas de arquivos do bundle antigo (79 arquivos, `git ls-files research/tarefas/T-311/bundle | wc -l`) e do novo (64, `find research/tarefas/T-311/bundle -type f | wc -l`): as 15 linhas de diferença são exatamente as fontes apagadas.
+
+**Prova de que a entrega não mudou.** O `r3` foi reentregue em `resultado_entregue` no evento `000018` (21:03:04Z, 18:03:04 -0300); o primeiro autocommit depois é `9bb4b521` (18:03:22). Comando, rodado antes de acrescentar esta seção:
+
+```
+git diff --numstat 9bb4b521 -- research/tarefas/T-311/outbox research/testes/oportunidades-faixa-falhou-cancelada.test.js research/governanca/papeis/revisor-integrador.md research/governanca/papeis/planejador.md research/schemas/oportunidade.schema.md research/_templates/oportunidade.md research/ferramentas/evidencia.js | wc -l
+```
+
+Saída `0`: nenhum byte mudou na `outbox/` (incluindo `codigo/*.js`), no teste novo, nos três arquivos de norma e no template que `T-311` editou, nem em `evidencia.js`.
+
+Sete arquivos que a entrega editou **mudaram depois** e eu não os escondo (`git diff --numstat 9bb4b521 -- <caminho>`):
+
+| arquivo | o que mudou depois de `9bb4b521` | é parte de `T-311`? |
+|---|---|---|
+| `research/ferramentas/oportunidades.js` | 1 linha de comentário (linha 55: "quem selava era o dono; desde DEC-009...") | não: a lógica de `marcarSemDesfecho` não mudou; commit `8c5c1460` |
+| `research/ferramentas/tarefas.js` | 1 linha, o texto do erro `QUORUM_N3_INSUFICIENTE` (linha 968) | não: é a frase que `T-312` tinha de corrigir; commit `31a215fd` |
+| `research/governanca/DECISOES.md` | +28 linhas, só a seção `DEC-014` (hunk único `@@ -179,0 +180,28`); a seção `DEC-006` e a nota de contagem de `DEC-013` não foram tocadas | não |
+| `research/governanca/FLUXO.md` | hunks nas linhas 24, 351, 436, 477, 491, 535 e 539; o §7 (linhas 237 a 325), onde `T-311` escreveu, não foi tocado | não |
+| `research/testes/operacao.test.js` | 22 linhas, só rótulos de ator no teste `T-177` (casos B e D) | não: é do `T-312`; a asserção que `T-311` mudou não está nesses hunks |
+| `test/run.js` | +1 linha: `research/testes/linhagem-rotulo.test.js` | não: é do `T-312` |
+| `research/ferramentas/catraca-normativa.js`, `AGENTS.md` | alterados por `T-312`/`DEC-014`; `T-311` não os toca (§3) | não |
+
+Limite do que a prova mostra: ela diz que as linhas que `T-311` escreveu não mudaram, e nomeia o que mudou ao redor. Ela não diz quem autorou os 7 arquivos acima; a atribuição a `T-312` vem de ler o diff e de `git log`, e é **leitura**, não prova.
+
+**Reconferência desta rodada** (comandos e saídas abaixo, na seção 9, preenchida depois de rodá-los).
+
+## 9. Reconferência da nova rodada
+
+- `node research/ferramentas/catraca-normativa.js`: `PASSOU: 29 ancoras de nivel 3 intactas em 4 arquivos` (era 28 na conformidade; a diferença vem de `T-312`, não desta entrega).
+- `node --test research/testes/oportunidades-faixa-falhou-cancelada.test.js`: 6 testes, 6 passam, 0 falham.
+- `npm run research:preflight`: `[RESEARCH] PASSOU: 9554 documentos, 9742 IDs ... 4 aviso(s)` e `[SUPERFICIES] PASSOU`. Os avisos incluem `OP-1015` e `OP-1030` (digest fora do protocolo), alheios a `T-311`.
+- `node research/ferramentas/catraca-normativa.js quorum --id T-311`, antes de entregar: `linhagens com papel=2 [cientifico-t311-s1 | critico-t311-s1]`, `integrador: AUSENTE`, `NAO ATINGIDO`. O integrador é a terceira linhagem e entra ao concluir; o quórum só pode ser confirmado depois do ato dele.
+- Não rodei `npm test` completo nesta rodada: nenhum arquivo de código foi alterado por mim, e o resultado de `npm test` da conformidade (566 testes) é o da seção 4.

@@ -1,10 +1,10 @@
 ---
-id: bundle:9e8d18ed-c345-4cac-a454-a2740892a070:contexto
+id: bundle:d32e6fc5-7eed-4b21-b95f-a607a179ff14:contexto
 tipo_documento: operacao.manifesto_contexto
 estado_documental: final
 autoria: Guilherme Farias Lima
 gerado_por: agente-cientifico
-bundle_id: bundle:9e8d18ed-c345-4cac-a454-a2740892a070
+bundle_id: bundle:d32e6fc5-7eed-4b21-b95f-a607a179ff14
 ---
 
 # Contexto — T-311
@@ -504,7 +504,7 @@ Antes desses quatro ha tres que decidem **o que perseguir**, e que `DEC-004` cri
 dono do gate: **planejador** converte oportunidade em tarefa e recusa por padrao; **curador**
 abre lab quando a oportunidade nao cabe em tarefa; **diretor** dirige lab que existe, decompoe
 tarefa bloqueada e absorve falha. Nenhum dos tres executa, julga, classifica ou promove.
-Contrato completo em [[research/governanca/PAPEIS.md]].
+Contrato completo em [[research/governanca/FLUXO.md]] §1.
 
 O dono conserva todas as decisoes que as normas superiores reservam a Guilherme.
 
@@ -1518,157 +1518,6 @@ legível e não recebe inferência retroativa.
 - projeções divergentes são regeneradas da cadeia válida;
 - evento operacional não declara estado epistemológico.
 
-## research/governanca/protocolos/isolamento-aplicacao.md
-
----
-id: research.protocolo.isolamento-aplicacao.v1
-tipo_documento: governanca.protocolo
-estado_documental: ativo
-autoria: Guilherme Farias Lima
-criado_em: 2026-08-04
-atualizado_em: 2026-08-04
----
-
-# Isolamento de aplicação
-
-O agente científico recebe como raiz visível somente `research/tarefas/T-NNN/`.
-Leituras são limitadas ao bundle. A allowlist fica em `bundle/outbox/MANIFESTO.md` e
-as entregas são escritas exclusivamente em `research/tarefas/T-NNN/outbox/`.
-Caminhos absolutos, `..`, links simbólicos e destinos fora da tarefa são rejeitados.
-
-Este controle é de aplicação e reduz a superfície do agente; não pretende substituir
-um sandbox do sistema operacional. Docker ou WSL permanece etapa posterior.
-
-## research/governanca/protocolos/ciclo-tarefa.md
-
----
-id: research.protocolo.ciclo-tarefa.v1
-tipo_documento: governanca.protocolo
-estado_documental: ativo
-autoria: Guilherme Farias Lima
-criado_em: 2026-08-04
-atualizado_em: 2026-08-31
----
-
-# Protocolo do ciclo de tarefa
-
-Fluxo autorizado:
-
-`criada → contexto_pendente → montando_contexto → contexto_pronto → reivindicada →
-executando → resultado_entregue → em_revisao → em_conformidade → concluida|falhou|cancelada`.
-
-Há uma autoaresta operacional guardada: `montando_contexto → montando_contexto` registra a
-nova posse quando a anterior expirou após 4 horas. Ela preserva o estado e o bundle parcial,
-mas cria evento append-only com o retomador; dentro da janela é recusada. Assim quem assina
-`contexto_pronto` continua sendo quem montou, inclusive depois de abandono e retomada.
-
-`em_revisao` também vai direto a `falhou`: mérito reprovado encerra na hora, e não há por que
-conferir o rito de uma entrega cuja conclusão não se sustenta.
-
-**Desvio de defeito formal** (`return_for_formal_fix` do `revisor-integrador`): o núcleo da
-entrega está intacto e falta conserto de forma. A rota é
-
-`em_conformidade → devolvida → reivindicada → executando → resultado_entregue → em_revisao …`
-
-e o ponto dela é que `devolvida` é servida ao **executor**: consertar defeito formal é
-trabalho de quem entrega, não de quem julga. A reentrega compara o digest da `outbox/`
-gravado no evento da devolução e recusa se nenhum byte mudou — a devolução se desfaz por
-conserto, nunca por transição.
-
-**Três atores distintos, e cada exclusão tem razão própria.** Quem executou não julga o
-mérito nem atesta o rito do que produziu; quem deu o parecer de mérito não atesta a
-conformidade — dois pareceres do mesmo ator são um parecer escrito duas vezes; e quem julgou
-não volta a executar, o que inclui **montar** o bundle do conserto. As duas primeiras mantêm
-mérito e rito em atores diferentes, como pedem as condições 3 e 4 de `AGENTS.md` §2.5. O
-fluxo confere nas duas pontas: na transição e na seleção do despertar.
-
-**A exclusão montador × executor não existe mais**, e não foi esquecimento: em 2026-08-25 a
-montagem virou a etapa 0 do papel que executa, e exigir atores distintos deixaria toda tarefa
-sem ninguém que pudesse movê-la — a falha que `bloqueada` existe para não repetir. O que ela
-protegia ("escolher a prova antes de fazer o teste") passou a ser garantido por prova escrita
-em vez de por separação: o bundle congela por digest antes de a medição começar,
-`prova-contexto.md` registra o que ficou de fora, e o crítico julga a seleção de fontes junto
-com o resultado. A troca está declarada em `PAPEIS.md` §8.
-
-Ela **não** produz um segundo ataque ao mérito: o integrador confere rito, e o papel dele
-proíbe julgar mérito. A condição 3 é um refutador só, por decisão registrada em `DEC-005`.
-
-Cada transição cria um `eventos/NNNNNN-*.md` append-only, ligado ao hash anterior.
-`tarefa.md` é projeção da cadeia; uma retomada revalida os hashes e regenera essa
-projeção. A reivindicação cria `lease/lease.md`; execução e entrega exigem seu token.
-A entrega libera a lease. Repetir o mesmo `evento_id` devolve o evento já registrado,
-sem duplicar a transição.
-
-## Procedimento operacional
-
-Verificado ponta a ponta em 2026-08-11, na primeira execução real do fluxo — 9 eventos,
-cadeia de hash íntegra, `verify` conforme. As três regras abaixo **não estavam escritas** e
-só apareceram ao rodar; cada uma custou uma falha.
-
-### 1. Monte o bundle DEPOIS de `montando_contexto`, nunca antes
-
-O bundle congela uma cópia de `tarefa.md`. Como `tarefa.md` é projeção da cadeia de eventos,
-**toda transição o reescreve**. A prova separa por isso dois pins:
-
-- `tarefa_sha256` autentica os bytes da fotografia `bundle/tarefa.md`;
-- `tarefa_contrato_sha256` autentica o contrato, excluindo somente `estado_operacional` e
-  `atualizado_em`, que são projeção da cadeia e não instrução de trabalho.
-
-Na leitura de bundle antigo, que ainda não declara o segundo campo, a porta autentica primeiro
-o `tarefa_sha256` contra a fotografia e então deriva dela o mesmo digest de contrato. Assim uma
-segunda volta não exige forjar ou regravar o bundle, mas mudança de identidade, papel, objetivo,
-instruções ou critério de morte continua fechando a porta (`OP-157`, `OP-273`, `OP-420`).
-
-Montar logo após `create` continua sendo ordem errada: o manifesto de montagem fixa a
-fotografia bruta do estado em que o plano foi produzido, e `build` recusa se essa fotografia
-mudar antes da publicação.
-
-Antes da separação dos pins, a transição seguinte também produzia:
-
-```
-[BUNDLE_NOT_READY] Hash da tarefa diverge para T-NNN.
-```
-
-Ordem correta:
-
-```
-create → contexto_pendente → montando_contexto → [montar bundle] → contexto_pronto
-```
-
-### 2. `assemble` já faz o `plan`; não encadeie os dois
-
-`assemble` executa `planContext` internamente e grava `manifesto-montagem.md`. Se `plan` já
-tiver rodado, o arquivo existe e a montagem falha com `EEXIST` cru, sem explicar a causa.
-
-Use **`plan` para inspecionar** (ele não monta) **ou `assemble` para montar** — nunca `plan`
-seguido de `assemble` no mesmo diretório sem apagar o manifesto antes.
-
-### 3. O token da lease é emitido pelo sistema, não escolhido pelo chamador
-
-`transition --status reivindicada` cria a lease e **gera** o token. O valor passado em
-`--claim-token` nessa transição não vira o token da lease.
-
-As transições seguintes (`executando`, `resultado_entregue`) exigem o token **real**, que se
-lê de `lease/lease.md`:
-
-```bash
-TOKEN=$(grep "^token:" <tarefa>/lease/lease.md | cut -d' ' -f2)
-```
-
-Usar o token errado devolve `[CLAIM_LEASE_REQUIRED]`, que é a mensagem correta para um token
-inválido — mas indistinguível de "não há lease". Ao ver esse erro, confira **primeiro** se o
-token veio da lease.
-
-## O que a primeira execução confirmou
-
-- o bundle sai completo: `tarefa.md`, `papel.md`, `instrucoes.md`, `contexto.md`,
-  `prova-contexto.md`, `manifesto.md`, `arquivos/` e a allowlist da `outbox`;
-- o núcleo do brain, o papel, as normas e os schemas entram **automaticamente** — a
-  montagem pedida com uma entidade trouxe 29 arquivos;
-- a cadeia de eventos encadeia hash a hash e `verify` a confere;
-- `resultado_entregue` recusa a transição se a `outbox` não contiver o que a allowlist
-  declara.
-
 ## research/governanca/papeis/agente-cientifico.md
 
 ---
@@ -1692,9 +1541,9 @@ iniciativa própria.
 Este arquivo é tudo que você precisa para montar e executar. Não procure norma fora dele.
 
 > **Etapa 0 era o papel `montador-contexto`, aposentado em 2026-08-25.** O que mudou é quem
-> executa a montagem; o que ela exige está inteiro abaixo. O arquivo antigo fica em
-> [[research/governanca/papeis/aposentados/montador-contexto.md]] como registro. A decisão e
-> o que a substitui estão em [[research/governanca/PAPEIS.md]] §8.
+> executa a montagem; o que ela exige está inteiro abaixo. O arquivo antigo está no Git
+> (`git show 348f3182:research/governanca/papeis/aposentados/montador-contexto.md`). A decisão
+> e o que a substitui estão em [[research/governanca/FLUXO.md]] §2.
 
 ## 0. Montagem — antes de existir bundle
 
@@ -1952,7 +1801,12 @@ produz resultado utilizável.
 lease de 4 h nasce no mesmo ato e o token sai em `CLAIM_TOKEN=` no stderr e em `claimLease.token`.
 Quem não assinou o bundle, ou julgou a tarefa, continua recusado. No conserto de uma devolução
 (`devolvida`) a rota é a de sempre — `reivindicada` com lease de 5 min, e `executando` logo em
-seguida com `--claim-token` (`research/governanca/FLUXO.md` §2-bis).
+seguida com `--claim-token` (`research/governanca/FLUXO.md` §4).
+
+**Isolamento.** Na etapa 1 sua raiz visível é só `research/tarefas/T-NNN/`: leia apenas o
+bundle e escreva apenas na `outbox/`, dentro da allowlist de `bundle/outbox/MANIFESTO.md`.
+Caminho absoluto, `..`, link simbólico e destino fora da tarefa são recusados. O token da lease
+é emitido pelo sistema e se lê de `lease/lease.md`; token errado devolve `CLAIM_LEASE_REQUIRED`.
 
 ## 2. Hipótese antes de código
 
@@ -2918,352 +2772,6 @@ function listarDeclaracoesJs(fonte) {
 
 module.exports = { extrairDeclaracaoJs, listarDeclaracoesJs, localizarDeclaracaoJs, mascararNaoCodigo };
 
-## research/governanca/PAPEIS.md
-
----
-id: research.governanca.papeis.v1
-tipo_documento: governanca.papel
-estado_documental: ativo
-autoria: Guilherme Farias Lima
-criado_em: 2026-08-04
-atualizado_em: 2026-10-04
----
-
-# Papeis da Nova Arquitetura
-
-**Autor intelectual:** Guilherme Farias Lima
-
-## 1. Planejador — `planejador`
-
-Converte fila de oportunidades em tarefas executaveis. Existe para que o sistema nao pare
-quando a fila esvazia: antes de `DEC-004` quem criava tarefa era o dono, e isso fazia dele
-uma dependencia.
-
-### Faz
-
-- le a oportunidade como esta escrita, e so ela;
-- aplica as cinco perguntas: criterio de morte, artefato, duplicata, menor conserto, cabe num ciclo;
-- recusa com motivo escrito — a postura padrao e recusar;
-- escreve o contrato: objetivo falseavel, instrucoes com entradas por caminho, o que **nao** fazer, criterio de aceitacao e criterio de morte;
-- respeita o teto da fila e a cota por classe de trabalho.
-
-### Nunca faz
-
-- criar tarefa que promove claim;
-- criar tarefa sem criterio de morte;
-- criar acima do teto ou da cota;
-- executar a tarefa que criou;
-- recusar em silencio;
-- julgar merito, classificar ou concluir.
-
-### Saida
-
-Tarefas via `research/ferramentas/planejar.js`, e a oportunidade de origem marcada
-`em_tarefa`. Detalhe em [[research/governanca/papeis/planejador.md]].
-
-## 2. Curador — `curador`
-
-Decide quando uma oportunidade e grande demais para ser tarefa, e abre **lab** para ela.
-Preenche o vao entre o planejador — que recusa o que nao cabe numa tarefa — e o diretor, que
-so dirige lab que ja existe.
-
-### Faz
-
-- aplica os quatro testes, dos quais tres precisam passar e o 3 e obrigatorio: objeto proprio, nao cabe num ciclo, criterio de encerramento formulavel agora, ha dado a conferir;
-- le o escopo negativo de todos os labs vizinhos antes de abrir;
-- abre o lab com objeto, escopo negativo nomeando a fronteira, heranca, criterio de encerramento e dados a conferir;
-- marca a oportunidade de origem como `em_tarefa`, apontando o lab.
-
-### Nunca faz
-
-- abrir lab sem criterio de encerramento;
-- abrir lab que se sobrepoe ao objeto de um vizinho sem registrar a fronteira nos dois;
-- dirigir o lab que abriu;
-- executar, promover, classificar ou concluir.
-
-### Saida
-
-Um lab via `research/ferramentas/labs.js criar`, nascido **sem tarefa viva** — tracar o
-plano e do diretor. Detalhe em [[research/governanca/papeis/curador.md]].
-
-## 3. Diretor — `diretor`
-
-Chamado quando um lab esta aberto e sem tarefa viva, quando uma tarefa esta bloqueada, e
-quando uma falha ainda nao foi absorvida pelo lab. E **por lab**, nao global.
-
-Sua postura e o oposto da do planejador: o planejador filtra e recusa; **o diretor produz**,
-e quando fica sem saida, extrapola. Os dois papeis existem separados porque a mesma cabeca
-filtrando e propondo mataria as propostas especulativas.
-
-### Faz
-
-- formula o **objeto** e o **criterio de encerramento** do lab quando faltarem — e nada mais acontece antes disso;
-- traca plano em que cada tarefa pode falhar e a falha informa a seguinte, ordenado por informacao por ciclo;
-- decompoe ou reescopa tarefa bloqueada; falta de ator chega a ele somente quando as guardas
-  de separacao provam esgotamento, nunca pela mera contagem de ordens servidas sem transicao;
-- registra a tecnica descartada no `lab.md` quando uma tarefa falha por tecnica;
-- extrapola quando as rotas obvias acabaram, e **declara exaustao** quando nem isso produz tarefa.
-
-### Nunca faz
-
-- executar a tarefa que criou;
-- criar tarefa sem criterio de morte;
-- propor dentro do objeto de outro lab sem registrar a sobreposicao;
-- repetir tecnica ja descartada sem dizer o que mudou;
-- promover, classificar ou concluir.
-
-### Saida
-
-Tarefas com o lab declarado, atualizacao do `lab.md`, oportunidades para o que e de outro
-lab, ou proposta de encerramento com desfecho `abandonada`. Detalhe em
-[[research/governanca/papeis/diretor.md]].
-
-## 4. Agente cientifico — `agente-cientifico`
-
-Executa a tarefa, e **monta o proprio contexto antes** — a montagem e a etapa 0 do papel,
-nao um papel a parte. Ate 2026-08-25 ela era o papel `montador-contexto`, aposentado por
-decisao do dono. A etapa continua inteira; o que mudou e quem a executa, e o ganho e uma
-rodada de despertar por tarefa em vez de duas.
-
-**A medicao que foi citada na hora da decisao nao a sustentava, e isso esta registrado aqui
-de proposito.** Alegou-se "12 tarefas paradas em `contexto_pendente` contra zero em
-`contexto_pronto`". As 12 tinham sido despejadas ali por um ato administrativo unico, em 2,2
-segundos, duas horas antes da leitura — saida em bloco do congelamento de `OP-378`, nao
-espera por montador. E o ledger completo diz o contrario do que se concluiu:
-`contexto_pronto`, que E o estado de handoff, tem 100 passagens com **mediana de 24
-minutos**; `contexto_pendente` tem mediana de 4 minutos com cauda longa alimentada por
-criacao em lote. O zero em `contexto_pronto` e o que uma fila de prioridade estrita produz
-por construcao — aquela faixa e drenada antes de qualquer montagem nova comecar.
-
-A decisao fica de pe pelo motivo que sobra: **uma ordem por tarefa em vez de duas**, com
-quadro de 4 a 5 atores por dia. O que nao fica de pe e a afirmacao de que o handoff era o
-gargalo medido.
-
-### Faz — etapa 0, montagem (era `montador-contexto`)
-
-- resolve IDs, caminhos e propriedade legado/`research` antes de ler qualquer fonte;
-- aplica o portao de precedencia normativa por constante e termo exato;
-- coleta somente o contexto necessario, e registra conflito e leitura conservadora;
-- congela as fontes com digest e emite o bundle que ele mesmo vai consumir;
-- **bloqueia** em vez de truncar: conflito, fonte ausente ou teto de contexto param a
-  montagem e viram `bloqueada` mais oportunidade.
-
-### Faz — etapa 1, execucao
-
-- valida ID e digest do bundle;
-- aceita ou rejeita o contrato antes de executar;
-- le apenas fontes e inputs autorizados;
-- executa exatamente a tarefa;
-- produz outputs, run record, evidencia e manifest;
-- relata anomalias, falhas e limitacoes;
-- entrega ao revisor-critico.
-
-### Nunca faz
-
-- alargar o bundle depois de congela-lo: falta de fonte devolve ou bloqueia a tarefa;
-- omitir conflito para tornar a propria tarefa executavel;
-- alterar objetivo, criterio ou escopo;
-- promover claim;
-- emitir decisao estrategica;
-- integrar a propria entrega;
-- atualizar fila, estado e documento humano em paralelo.
-
-### Saida
-
-Bundle congelado (`operacao.manifesto_contexto` valido), artefatos classificados na
-`outbox/` e entrega ao `revisor-critico`. Detalhe em
-[[research/governanca/papeis/agente-cientifico.md]].
-
-## 5. Revisor critico — `revisor-critico`
-
-### Faz
-
-- reconstroi a cadeia enunciado, evidencia e conclusao, e aponta onde ela quebra;
-- verifica existencia e adequacao do modelo nulo, no mesmo dominio da tese;
-- procura confundidor, vazamento, selecao pos-hoc e ajuste sem poder discriminante;
-- confere que o criterio de morte foi pre-registrado e aplicado como escrito;
-- constroi a explicacao rival mais barata e diz se foi excluida;
-- classifica cada achado com severidade e nomeia o menor conserto;
-- declara o que nao conseguiu derrubar.
-
-### Nunca faz
-
-- integrar, promover ou anexar transicao canonica;
-- reescrever a entrega ou propor a tese substituta;
-- revisar entrega que produziu — e produzir passou a incluir montar o bundle dela (secao 8);
-- exigir experimento novo como condicao de parecer;
-- reinterpretar criterio depois de ver o resultado.
-
-### Saida
-
-`avaliacao.revisao_critica` com severidade por achado, entregue ao `revisor-integrador`.
-Detalhe em [[research/governanca/papeis/revisor-critico.md]].
-
-## 6. Revisor-integrador — `revisor-integrador`
-
-### Faz
-
-- verifica bundle, entrega, manifests e digests;
-- audita conformidade semantica e epistemica;
-- distingue falha formal, operacional e cientifica;
-- confere que conclusoes nao excedem evidencia;
-- aceita, rejeita ou devolve por defeito formal — escalar ao dono deixou de ser saida (`DEC-004`);
-- anexa uma unica transicao na superficie canonica;
-- encerra oportunidade `aceita` que nao e origem de tarefa, unico papel com esse ato, com as tres provas do arquivo do papel (artefato existente, comando que reconfere o criterio da oportunidade, encerrador distinto de quem produziu o artefato);
-- aciona/propoe reconstrucao das projecoes.
-
-### Nunca faz
-
-- reexecutar silenciosamente com parametros novos;
-- consertar resultado cientifico dentro da integracao;
-- mudar criterio pos hoc;
-- integrar claim/retratacao sem a barra de `AGENTS.md` §2.5 completa;
-- escrever diretamente em projecao e fonte canonica.
-
-### Saida
-
-Decisao revisada + evento canonico unico. Detalhe em
-[[research/governanca/papeis/revisor-integrador.md]].
-
-## 7. Dono
-
-Guilherme conserva autoria e as decisoes reservadas pelas normas superiores: originalidade
-final, publicacao, escrita em `legacy/` e veto — a qualquer momento, sem justificar.
-
-**A alteracao de governanca protegida saiu desta lista em 2026-09-08.** `DEC-009` §4
-derrubou o item 1 da lista fechada de `research/governanca/protocolos/escalada-ao-dono.md`
-§1 — o item que chamava *governanca protegida* `AGENTS.md`, `README.md`, as `DEC-*`, os
-papeis e os protocolos —, e essa superficie passou a ser editavel pelo fluxo, pelo papel
-competente, com o rito de qualquer entrega. **Isso nao afrouxa nada.** `DEC-010` decidiu que
-o quorum escala com o nivel da norma e `T-176` entregou o esquema: **nivel 3** para
-`AGENTS.md`, `escalada-ao-dono.md` §1 e `DEC-009` — tres linhagens independentes mais a
-catraca de `research/ferramentas/catraca-normativa.js`, cobrada por `validar.js` —, e
-**nivel 2** para o resto de `research/governanca/`, **esta secao 7 inclusive**. Enfraquecer
-qualquer das quatro condicoes de `AGENTS.md` §2.5, remover os itens 3, 4 ou 5 da lista
-fechada ou apagar a §5 de `DEC-009` continua sendo a falha que `DEC-009` §10 manda reverter
-como primeira providencia. Medido as `12:21:58Z` de 2026-09-09 UTC: `T-176` esta
-`resultado_entregue`, **nao `concluida`**, e `OP-681` esta `em_tarefa` — o esquema ja reprova
-em codigo, mas ainda nao passou por parecer de merito e conformidade.
-
-E `legacy/` acima e o texto literal do item 2: o diretorio **nao existe desde `329f324e`**
-(2026-08-26), e `DEC-009` §6 registra que o item perdeu o referente sem ser estendido aos
-sucessores nem retirado deles.
-
-O destino das oportunidades da fila e decisao do
-`planejador` (`DEC-004`); o dono pode reverter, e nada espera por ele. Promocao e
-retratacao passam pela barra de `AGENTS.md` §2.5, que vale inclusive para ele.
-
-## 8. Segregacao minima
-
-| origem | destino permitido |
-|---|---|
-| curador | diretor (o lab nasce sem tarefa; quem traca o plano e outro) |
-| diretor | agente-cientifico (via tarefa criada, com lab declarado) |
-| planejador | agente-cientifico (via tarefa criada, a partir da fila) |
-| agente-cientifico | revisor-critico |
-| revisor-critico | revisor-integrador |
-| revisor-integrador | superficie canonica |
-| dono | qualquer papel, como fonte; e revisor-integrador para enacao registrada |
-
-Nenhum papel pula uma etapa por conveniencia. A cadeia perdeu um degrau em 2026-08-25, e
-**nao** foi por conveniencia: a etapa continua obrigatoria e no mesmo lugar, mudou de dono.
-
-Um mesmo agente nunca ocupa na mesma tarefa dois papeis que o codigo exclua — e a lista
-exata deles esta logo abaixo, em "As exclusoes que o codigo impoe". Em tarefas diferentes,
-qualquer combinacao pode. A separacao que importa e por entrega, nao por identidade.
-
-**Os tres primeiros nao entram na cadeia de julgamento, e por isso nao aparecem depois.**
-Curador, diretor e planejador decidem **o que perseguir**; nenhum deles julga, classifica ou
-promove, e nenhum executa o que criou. As exclusoes que o fluxo confere em codigo
-(`SEPARACAO_VIOLADA`, `QUORUM_INSUFICIENTE`) valem sobre executor, critico e integrador —
-os tres papeis de criacao ficam fora delas porque criar trabalho nao e julgar entrega.
-
-### As exclusoes que o codigo impoe
-
-| exclusao | onde | por que |
-|---|---|---|
-| critico != executor | transicao para `em_revisao` | ninguem julga o merito do que produziu |
-| integrador != executor | transicao para `concluida` | ninguem atesta o rito do que produziu |
-| integrador != critico | transicao para `concluida` | dois pareceres do mesmo ator sao um parecer escrito duas vezes |
-| executor != julgador **ja na montagem** | transicao para `montando_contexto` | montar e a etapa 0 de executar, e quem julgou nao escolhe as fontes do conserto do proprio veredito. Quatro julgadores contam: quem abriu o merito, quem o fechou, quem devolveu e quem bloqueou pelo rito |
-| quem assina == quem montou | transicao para `contexto_pronto` | sem isto o julgador montava o bundle inteiro em `montando_contexto` e pedia a um terceiro que carimbasse — e `ator_montagem` gravava o carimbador |
-
-### A exclusao aposentada, e o que ficou no lugar
-
-`executor != montador` foi imposta de 2026-08-12 a 2026-08-25, na transicao para
-`reivindicada`. Ela caiu junto com o papel: com a montagem virando etapa 0 do executor, ela
-barraria toda tarefa e nenhuma andaria — a mesma livelock que `bloqueada` existe para nao
-repetir.
-
-O que ela protegia — "quem escolhe as fontes nao mede dentro delas" — deixou de ser
-garantido por separacao de atores e passa a ser garantido por **prova escrita**: o bundle e
-congelado por digest antes da execucao comecar, `prova-contexto.md` registra o que foi
-excluido e por que, e o `revisor-critico` julga a selecao de fontes junto com o resultado.
-
-Esse terceiro item e o unico que exige alguem fazer alguma coisa, e por um dia ele foi
-ficcao: a norma o afirmava aqui e o documento do `revisor-critico` nao pedia nada disso. Ele
-existe desde 2026-08-26 como a **pergunta 10** de `revisor-critico.md` §2, conferivel contra
-a lista de exclusoes de `prova-contexto.md`. Se essa pergunta sair de la, a troca deixa de
-existir e esta secao volta a mentir.
-
-A troca e declarada, nao esquecida: perdeu-se um refutador independente, ganhou-se uma etapa
-que nao espera por um segundo ator.
-
-As exclusoes montador x critico e montador x integrador deixaram de existir como categoria
-— o montador nao existe. O que as substitui e mais forte, e esta na tabela acima: quem
-julgou nao pode nem montar.
-
-## 9. Melhoria continua
-
-O `revisor-critico` tem um segundo alvo: o **fluxo**. Sob o protocolo
-[[research/governanca/protocolos/melhoria-continua.md]] ele critica o processo com as
-mesmas regras com que critica uma entrega — medida antes de diagnostico, e nenhuma
-autoridade para mudar o que critica. Propostas vao ao dono; achados viram oportunidade
-tipada.
-
-A retrospectiva emite no mesmo ato o `## Pulso da pesquisa`
-([[research/governanca/protocolos/pulso-da-pesquisa.md]]): o fluxo e meio, e o pulso
-confere o fim.
-
-## 10. Zelador — `zelador`
-
-Criado em 2026-08-26 por decisao do dono, depois de medido que **238 das 240 oportunidades
-abertas nunca receberam decisao do planejador**: a oportunidade, que existe para comprar uma
-decisao de outro papel, virou o unico lugar onde um agente podia escrever um achado.
-
-### Faz
-
-- drena a fila de `research/zeladoria/` **ate o zero**, toda rodada, sem escolher quantos leva;
-- durante o piloto de frente cientifica (`DEC-008`, dono, 2026-09-08), pode ser servido so
-  depois da etapa elegivel da frente admitida; quando servido, drena ate o zero do mesmo jeito;
-- fecha cada item por uma de duas portas — `resolver`, quando o conserto coube na rodada, ou
-  `promover`, quando a leitura mostrou que precisa de julgamento de outro papel;
-- instancia subagentes quando a fila e grande, respondendo ele proprio por cada ato;
-- registra a mudanca no `.log.md` do arquivo que mudou, com o motivo real.
-
-### Nunca faz
-
-- julgar merito — item que pede decidir se um resultado se sustenta, promove;
-- mudar norma — `AGENTS.md`, `DEC-*`, papeis e protocolos deixaram de ser do dono
-  (`DEC-009` §4), mas alterar norma paga o quorum graduado de `DEC-010`/`T-176` (nivel 3 ou
-  2, tres atores nos dois), e uma rodada de zeladoria e ator unico; item cujo conserto muda
-  norma **sempre** promove (`papeis/zelador.md` §5);
-- consertar a propria entrega de outra rodada;
-- fechar item sem tocar no arquivo.
-
-### O que roteia para ele
-
-Uma pergunta so — **qual arquivo o conserto muda?** `research/governanca/`, `schemas/`,
-`taxonomia/`, `AGENTS.md`, ou texto e consistencia de qualquer documento. Alvo em
-`research/ferramentas/*.js`, `lib/`, `brain.js`, `server.js`, `test/`, `research/linhagens/`,
-`research/evidencias/` ou REGISTRY e da fila de oportunidades, e `zeladoria.js criar` recusa
-sozinho. Sem alvo declarado nao e achado, e suspeita.
-
-### Saida
-
-Fila zerada, com cada item resolvido ou promovido e o ator nomeado. Detalhe em
-[[research/governanca/papeis/zelador.md]].
-
 ## research/migracao/MAPEAMENTO-LEGADO.md
 
 ---
@@ -3399,7 +2907,7 @@ legado já distinguia bem — o problema não é o legado inteiro, são termos e
 O andaime operacional do loop descontinuado — `estado`, `fila`, `diario`, `direcoes`,
 `avancos`, `template`, `readme`, `indice` — foi classificado por regra determinística
 (138 arquivos, sem julgamento) e **não migra**. Ver §4 do
-[[research/governanca/PROTOCOLO-DE-CONVIVENCIA.md]]: a unidade de corte é a linhagem.
+[[research/governanca/FLUXO.md]] §11 (antes `PROTOCOLO-DE-CONVIVENCIA.md`, commit 348f3182): a unidade de corte é a linhagem.
 
 ## 4. Termos que exigem julgamento
 
@@ -3582,7 +3090,7 @@ atualizado_em: 2026-08-10
 # Schema canônico de histórico de arquivo
 
 Aplicável a `tipo_documento: operacao.historico_arquivo`, em arquivos `<nome>.log.md`.
-Protocolo em [[research/governanca/protocolos/historico-de-arquivo.md]].
+Protocolo em [[research/governanca/FLUXO.md]] §9 (antes `protocolos/historico-de-arquivo.md`, commit 348f3182).
 
 ## Front matter obrigatório
 
@@ -3627,133 +3135,6 @@ Título, e uma única tabela `## Entradas` com o cabeçalho exato:
 | primeira entrada é `criacao` | erro de validação |
 | `motivo` com menos de 20 caracteres | erro de validação |
 | digest da última entrada bate com o alvo | aviso: mudança fora do protocolo |
-
-## research/governanca/papeis/aposentados/montador-contexto.md
-
----
-id: research.papel.montador-contexto.v1
-tipo_documento: governanca.papel
-estado_documental: arquivado
-autoria: Guilherme Farias Lima
-criado_em: 2026-08-04
-atualizado_em: 2026-08-26
----
-
-# Papel: montador-contexto — APOSENTADO em 2026-08-25
-
-> **Este papel nao existe mais.** A montagem de contexto virou a **etapa 0 do papel
-> `agente-cientifico`**: quem executa a tarefa monta o proprio bundle. O conteudo normativo
-> abaixo continua valendo palavra por palavra — mudou quem o executa, nao o que ele exige.
->
-> Norma viva: [[research/governanca/papeis/agente-cientifico.md]] §0.
-> Motivo da aposentadoria: [[research/governanca/PAPEIS.md]] §8, "A exclusao aposentada".
-> Medicao que a motivou: 12 tarefas paradas em `contexto_pendente` esperando um segundo
-> ator, contra zero em `contexto_pronto`. O handoff era o gargalo.
->
-> O arquivo fica aqui, e nao apagado, porque 30 tarefas terminais gravaram
-> `papel: montador-contexto` na propria `tarefa.md`, e registro historico datado nao se
-> reescreve (`AGENTS.md` §2.4).
-
-Único papel autorizado a percorrer o projeto completo. Seleciona, resolve e **congela** o
-contexto de uma tarefa, para que o executor não precise procurar nada. Não pesquisa, não
-conclui, não executa e não integra.
-
-Este arquivo é tudo que você precisa para montar. Não procure norma fora dele.
-
-## 1. Resolva a propriedade antes de ler qualquer fonte
-
-Consulte [[research/migracao/propriedade.md]] e determine **uma** origem autorizada por
-entidade:
-
-| fase | quem é autoritativo |
-|---|---|
-| `legado`, `preparada`, `validada` | `legacy/` |
-| `migrada`, `legado_projetado`, `encerrada` | `research/` |
-
-Entidade ausente do manifesto permanece legada. Incluir a mesma entidade pelos dois lados
-é dual-write — o defeito que esta arquitetura existe para impedir.
-
-**Ausência resolve só para a raiz legada.** O manifesto é ledger de migração, não lista de
-permissão: entidade que não aparece nele nunca começou a migrar, e por isso o legado é
-autoritativo com certeza — não há dual-write contra o que proteger. Mas o caminho pedido
-tem de estar na raiz legada. Caminho fora de lá, para entidade não registrada, reivindica
-autoridade do lado `research/` sem registro algum: aí a referência é **não resolvida** e
-bloqueia a montagem. Decidido em `OP-025`, depois de a montagem de `T-032` parar por isto.
-
-Na fase `legado`, o `Hash legado` é marco de quando o snapshot foi tomado, não invariante
-vivo: a entidade ainda muda por rotina no repositório antigo. A integridade do bundle vem
-do digest que **você** registra na montagem.
-
-**Qual é a raiz legada:** `legacy/`, desde o commit 425706c (2026-08-18), que renomeou
-`obsidian/` sem mover conteúdo. `montar-contexto.js` aceita os **dois** prefixos
-(`RAIZES_LEGADAS = ["legacy/", "obsidian/"]`) e é deliberado: bundle congelado guarda cópia
-sob o caminho antigo, e registro histórico datado não se reescreve (`AGENTS.md` §2.4).
-Para caminho novo, use `legacy/`. Quem precisar resolver a raiz em código chama
-`lib/legado.js`, que é onde ela é decidida uma vez só (`OP-317`).
-
-## 2. Portão de precedência — antes de montar tarefa que afirme novidade
-
-Busque por **constante e termo técnico exato**, não por tema. Foi busca por tema que fez
-uma cadeia algebricamente idêntica a um claim existente passar meses como inédita.
-
-- tema toca claim **retratado** → a linha está morta antes de nascer; registre e não monte;
-- tema toca claim **confirmado** → não é descoberta; a tarefa é "validação numérica de
-  `<ID>`", e o bundle diz isso explicitamente;
-- tema **não aparece** → registre que você olhou. Ausência de precedente **não** prova
-  originalidade.
-
-Em divergência entre fontes sobre o que já foi validado, prevalece a leitura
-**conservadora** — a que não promove.
-
-## 3. O que entra no bundle
-
-Em `research/tarefas/T-NNN/bundle/`:
-
-- `tarefa.md` — objetivo único e verificável;
-- `papel.md` — o arquivo do papel que vai executar, integral;
-- `instrucoes.md` — escopo, entradas, saídas, permissões, critérios de aceitação;
-- `contexto.md` — o contexto integral, já resolvido;
-- `prova-contexto.md` — como o contexto foi obtido e o que foi excluído;
-- `manifesto.md` — hashes, origem (`obsidian`/`research`), exclusões, referências não
-  resolvidas;
-- `arquivos/` — cópias **congeladas** das fontes;
-- a allowlist da `outbox/`.
-
-O executor recebe isto e nada mais. Se algo necessário ficou de fora, ele devolve a tarefa
-— e a devolução é falha de montagem, não dele.
-
-## 4. Critério de morte no bundle
-
-Tarefa que testa hipótese sai com **critério de morte pré-registrado**: o que faria a
-hipótese ser abandonada, e quantas tentativas antes de pivotar. Critério escrito depois de
-ver o resultado não é critério.
-
-Se a tarefa propõe estatística candidata, o bundle **exige** que ela seja medida também em
-≥1 modelo nulo, no mesmo conjunto de pontos. Sem isso, um resultado com R² alto pode ser
-reproduzido por réplica de mesma densidade e a tarefa inteira se perde na revisão.
-
-## 5. Conflito é objeto, não obstáculo
-
-Fonte crítica ausente, hash divergente, conflito de propriedade ou referência não resolvida
-**bloqueiam** a montagem. Registre o conflito explicitamente; não o omita para tornar a
-tarefa executável.
-
-Acima do limite configurado de contexto (padrão 1.000.000 bytes textuais) a montagem
-**falha** e exige decomposição explícita da tarefa. **Nunca trunque silenciosamente** — um
-bundle truncado produz execução que parece completa e não é.
-
-## 6. Nunca
-
-- formular conclusão científica ou escolher a hipótese;
-- executar experimento ou editar artefato científico;
-- omitir conflito para destravar a montagem;
-- integrar entrega;
-- escrever simultaneamente em fila e projeção.
-
-## 7. Saída
-
-`operacao.manifesto_contexto` válido, com o bundle congelado por digest, entregue ao
-`agente-cientifico`.
 
 ## research/migracao/propriedade.md
 
@@ -4610,7 +3991,7 @@ de deixar parado:
 4. **oportunidade de pesquisa sem artefato** — precisa produzir o dado antes;
 5. **registro** — anotar o que se sabe. Último, e legítimo.
 
-**A regra do vazio** ([[research/governanca/protocolos/pulso-da-pesquisa.md]]): se o pulso
+**A regra do vazio** ([[research/governanca/FLUXO.md]] §13): se o pulso
 registrar dois pulsos consecutivos com **zero hipótese testada**, a classe 3 passa à
 frente da classe 2 até o pulso seguinte registrar ao menos uma. A classe 1 continua
 primeiro — pesquisa sobre base contestada não é pesquisa válida. Fluxo é meio; se só o
@@ -4675,7 +4056,7 @@ fazendo o adjacente razoável em vez do pedido.
 
 Quando a decisão é só **aceitar** a oportunidade e a tarefa fica para outra rodada, o ato é
 `node research/ferramentas/oportunidades.js aceitar --id OP-NNN --motivo "<critério declarado>" --papel planejador`
-(`aberta → aceita`, [[research/governanca/protocolos/oportunidades.md]] §5). O `--motivo` é o
+(`aberta → aceita`, [[research/governanca/FLUXO.md]] §7). O `--motivo` é o
 critério que a §2 exige, escrito; sem ele o comando recusa. Não edite o campo `estado` à mão:
 o comando grava estado, data e histórico no mesmo ato. Quando você cria a tarefa na hora, o
 `planejar.js` já leva a oportunidade a `em_tarefa` e este comando não se aplica.
@@ -4976,7 +4357,7 @@ estava certa sobre o objeto errado. Normas em `AGENTS.md` §§2.10–2.11.
 
 Até 2026-08-25 quem escolhia as fontes não era quem media dentro delas: eram dois atores, e
 a exclusão era imposta em código. Ela caiu com a aposentadoria do `montador-contexto`, e
-**esta pergunta é o que ficou no lugar** (`PAPEIS.md` §8). Se ninguém a fizer, a troca não
+**esta pergunta é o que ficou no lugar** (`FLUXO.md` §2). Se ninguém a fizer, a troca não
 foi feita — a separação foi só removida.
 
 Como conferir, e é conferível: abra `bundle/prova-contexto.md`, que lista **o que foi
@@ -5108,7 +4489,7 @@ etapa 0 de quem executa, e a pergunta "o crítico pode ter montado?" deixou de e
 com o papel. O que existe hoje é a regra inversa, imposta em `exigirSeparacao`
 (`research/ferramentas/tarefas.js`) nas transições para `montando_contexto` e
 `contexto_pronto`: quem abriu ou fechou o mérito, quem devolveu e quem bloqueou pelo rito
-não monta o contexto do conserto. Razão e troca declaradas em `PAPEIS.md` §8.
+não monta o contexto do conserto. Razão e troca declaradas em `FLUXO.md` §2.
 
 O histórico, para quem for ler os registros datados: de 2026-08-20 a 2026-08-25 valeu o
 oposto — montador × crítico e montador × integrador **não** eram exigidas, por decisão
@@ -5121,11 +4502,10 @@ que não tinha autoridade e devolveu a rodada sem trabalho: `T-042` (origem de `
 
 ## 11. Segundo alvo: o fluxo
 
-Sob [[research/governanca/protocolos/melhoria-continua.md]] você critica o **processo** com
+Sob [[research/governanca/FLUXO.md]] §13 (melhoria contínua) você critica o **processo** com
 as mesmas regras — medida antes de diagnóstico, e nenhuma autoridade para mudar o que
-critica. A retrospectiva emite no mesmo ato o `## Pulso da pesquisa`
-([[research/governanca/protocolos/pulso-da-pesquisa.md]]): o fluxo é meio, e o pulso
-confere o fim.
+critica. A retrospectiva emite no mesmo ato o `## Pulso da pesquisa` (mesma seção): o fluxo é
+meio, e o pulso confere o fim.
 
 ## 12. Confirmar as propostas do executor
 
@@ -5177,7 +4557,7 @@ protege nada — ele só transfere o custo para a fila, e é assim que se chega 
 ### Quem pode fechar
 
 - **Você pode fechar parecer que você mesmo escreveu.** A norma autoriza isso explicitamente
-  (`FLUXO.md`, seção do degrau 7): retirar a própria crítica não é aprovar o próprio trabalho — é
+  (`FLUXO.md` §3, degrau 7): retirar a própria crítica não é aprovar o próprio trabalho — é
   o contrário, remove a própria alavanca. Ator e motivo ficam no disco, e a auditoria lê os dois.
 - **Você NÃO fecha parecer contra entrega que você executou.** A escada te barra e nomeia a
   recusa. É a mesma separação que impede o executor de julgar o próprio mérito.
@@ -5198,7 +4578,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-11-27
+atualizado_em: 2026-11-28
 ---
 
 # Papel: revisor-integrador
@@ -5230,9 +4610,10 @@ Nesta ordem, parando no primeiro que reprovar:
    está certo. Julgar o mérito de novo é o que o seu papel proíbe, e por `DEC-005` ninguém
    mais o julga depois do crítico: se ele errou, a barra não pega.
 
-10. **Oportunidade de origem** — se a tarefa nasceu de uma **e chegou a `concluida`**, mova-a
-    com `oportunidades.js sem-desfecho --id OP-NNN --tarefa T-NNN --papel <voce> --motivo ...`,
-    ou registre por que não — e o lugar de registrar se escreve **antes** da transição
+10. **Oportunidade de origem** — se a tarefa nasceu de uma **e chegou a estado terminal**
+    (`concluida`, ou `falhou`/`cancelada` — faixa decidida em 2026-11-28, ver o bloco abaixo),
+    mova-a com `oportunidades.js sem-desfecho --id OP-NNN --tarefa T-NNN --papel <voce> --motivo ...`
+    (ou `encerrar`, no caso que o bloco abaixo nomeia), ou registre por que não — e o lugar de registrar se escreve **antes** da transição
     terminal, como diz o parágrafo *"ou registre por que não"* abaixo. É o único item que se
     cumpre **depois** de aceitar, e **nada o cobra**: nenhuma ferramenta recusa e nenhum
     validador acusa quem o pula. A medida é a da §6 de `DEC-007` — varredura futura, atrás de
@@ -5265,14 +4646,39 @@ node research/ferramentas/oportunidades.js sem-desfecho --id OP-NNN --tarefa T-N
 ```
 
 O comando escreve o estado e a linha de histórico no mesmo ato, e a ordem é **transicionar
-primeiro, mover depois**: ele recusa enquanto a tarefa não estiver `concluida`. Trata uma
+primeiro, mover depois**: ele recusa enquanto a tarefa não estiver em estado terminal. Trata uma
 aresta só, `em_tarefa → sem_desfecho`, e recusa qualquer outro estado de origem.
+
+**Tarefa `falhou` ou `cancelada` — a faixa de `DEC-006` §6b, decidida em 2026-11-28 (`T-311`).**
+O ato é seu, em qualquer rodada sua depois da transição terminal: `cancelada` é do `diretor` e
+nunca passa por você, e `falhou` pode sair de `em_revisao` antes de você ver a tarefa. O que
+você lê é o `--reason` do evento terminal. Por caso:
+
+- **`cancelada`** → `sem_desfecho`. Nada foi respondido. O campo `oportunidade` do evento de
+  `bloqueada` anterior é a **causa** do bloqueio, não a origem: o `--id` é a OP de que a tarefa
+  nasceu, e o comando recusa a OP que aparece ali sem ser o vínculo de `tarefa.criada`;
+- **`falhou` com `--oportunidade`** → `sem_desfecho`. O achado voltou à fila como OP nova; a
+  pergunta da OP de origem segue aberta;
+- **`falhou` por critério de morte** → você declara `--criterio-da-op`. **`difere`** (a tarefa
+  morreu por gatilho que a própria OP não declara em `## Critério de morte`) → `sem_desfecho`.
+  **`coincide`** (o gatilho que disparou é um dos que a OP declara) → a pergunta da OP foi
+  respondida e o rótulo é `encerrada`: o comando recusa e você usa `encerrar`, com as três
+  provas abaixo, apontando a outbox e o parecer da tarefa. Conta o gatilho que **disparou**, não
+  o critério que a tarefa herdou ao copiar o da OP. Na dúvida, `difere` — **não** porque seja
+  reversível: `sem_desfecho` não tem saída por ferramenta (`ORIGENS_QUE_ENCERRAM` é `aberta`,
+  `aceita`, `em_tarefa`; `OP-1028`) e `encerrada` também não volta; é porque `encerrada` **afirma**
+  resolução e isso exige prova, enquanto `sem_desfecho` só nega resolução. O preço é uma OP parada
+  até a saída existir; dúvida que o parecer e o evento resolvem se resolve lendo. Fundamento por
+  caso e casos reais em [[research/governanca/FLUXO.md]] §7. Os três atos de 2026-11-28 (`OP-681`,
+  `OP-598`, `OP-694`) foram aplicados por `T-311` com `--papel agente-cientifico`, como
+  aplicação retroativa da regra, e herdam de você a reconferência na conformidade de `T-311`;
+  daqui em diante o ato é seu.
 
 **"Ou registre por que não" é parte do dever, e não escape.** O lugar de escrever é o
 `--reason` da transição `em_conformidade → concluida`, e a frase entra nele **antes** de você
 emitir a transição. Não há segundo lugar: emitido, o evento é imutável
 (`estado_documental: final`) e `eventos/` e `tarefa.md` são as duas isenções de `.log.md` da
-lista fechada de `research/governanca/protocolos/historico-de-arquivo.md` §1 — a tarefa não tem
+lista fechada de `research/governanca/FLUXO.md` §9 — a tarefa não tem
 histórico à parte para receber a frase depois. "Transicionar primeiro" governa o **ato** de
 mover a oportunidade, não a redação: qual dos dois casos vale já se sabe ao revisar. Há dois
 casos legítimos de não mover:
@@ -5322,22 +4728,15 @@ O que este ato **não** autoriza:
   oportunidade `aberta` ou `aceita` cujo critério de morte disparou não tem aresta para `recusada`, e o
   rótulo dela é decisão de norma ainda aberta, não ato seu.
 
-Dois limites, e nenhum dos dois se contorna aqui:
+Limites, e nenhum se contorna aqui:
 
-- **tarefa `falhou` ou `cancelada` — o comando recusa, e a recusa está certa.** `DEC-006` §6b
-  respondeu a faixa `concluida` e deixou as outras duas em aberto, porque afirmam coisas
-  diferentes: falha por critério de morte é resposta, falha com oportunidade nova é achado que
-  voltou para a fila, e cancelada não respondeu nada. Estender por analogia seria norma nova, e
-  norma nova não se faz aqui dentro. Não porque norma seja do dono — `DEC-009` §4 derrubou o
-  item 1 da lista fechada de `escalada-ao-dono.md` §1 e a norma passou a ser editável pelo
-  fluxo —, mas porque editar norma exige o **rito inteiro** (tarefa com critério de morte,
-  parecer de mérito do `revisor-critico`, conformidade e registro) e o **quórum do nível da
-  norma**, que `DEC-010` decidiu e `T-176` desenhou: nível 2 para o protocolo de oportunidades
-  e o resto de `research/governanca/`, nível 3 para `AGENTS.md`, `escalada-ao-dono.md` §1 e
-  `DEC-009`. Você, sozinho dentro de um parecer, é ator único: não é esse rito, e menos ainda
-  esse quórum. Registre e siga — e, se o caso merecer a extensão, ela sai por oportunidade,
-  não por analogia aqui. (`T-176` estava `resultado_entregue` e não `concluida` às `12:21:58Z`
-  de 2026-09-09 UTC; até concluir, o limite vale pelo motivo mais forte: ator único.);
+- **tarefa `falhou` ou `cancelada`** — **deixou de ser limite com `T-311`.** Até 2026-11-28 o
+  comando recusava a faixa porque `DEC-006` §6b a deixou por decidir, e este papel registrava que
+  editar norma exigia o rito inteiro e o quórum do nível da norma (`DEC-009`, `DEC-010`,
+  `T-176`). A regra entra por tarefa com critério de morte, parecer de mérito e conformidade — o
+  rito —, e vale com a conclusão de `T-311`; os arquivos que ela toca são de nível 1 ou 2 pela
+  catraca. O que **permanece**: você não decide por analogia fora do bloco acima — `recusada` e
+  `aceita` de OP `em_tarefa` continuam sem aresta;
 - **o nome `sem_desfecho` é proposta ao dono, não decisão selada** (`DEC-006` §3, que preserva
   o "ex." do texto dele). Se o dono selar outro, a troca é substituição literal — o dever e a
   aresta não mudam com ela.
@@ -5466,7 +4865,7 @@ Três coisas que a máquina passa a garantir e que você não precisa vigiar:
 - **você não conserta o que devolveu.** `devolvida → reivindicada` recusa o seu ator e o do
   crítico: quem julga o rito não refaz a entrega;
 - **você não julga o mérito do conserto que exigiu.** A volta seguinte recusa o seu ator em
-  `em_revisao` (`DESPERTAR.md` §1);
+  `em_revisao` (`FLUXO.md` §2);
 - **a devolução não se desfaz por transição.** O digest da `outbox/` vai gravado no evento da
   devolução, e a reentrega é recusada com `DEVOLUCAO_SEM_CONSERTO` se nenhum byte mudou.
 
@@ -5502,163 +4901,6 @@ claim novo.
 - mudar critério depois de ver o resultado;
 - integrar claim ou retratação sem a autorização exigida;
 - escrever direto na projeção e na fonte canônica.
-
-## research/governanca/protocolos/melhoria-continua.md
-
----
-id: research.protocolo.melhoria-continua.v1
-tipo_documento: governanca.protocolo
-estado_documental: ativo
-autoria: Guilherme Farias Lima
-criado_em: 2026-08-10
-atualizado_em: 2026-08-14
----
-
-# Protocolo de melhoria contínua
-
-**Objeto:** o fluxo de trabalho, não a pesquisa. Critica o processo que produz ciência,
-com a mesma severidade com que a revisão crítica trata uma entrega.
-
-Executado pelo [[research/governanca/papeis/revisor-critico.md]] — mesmo papel, outro
-alvo. Motivo: criticar sem autoridade para mudar é exatamente o contrato que já existe;
-criar um quinto papel só para isso duplicaria o contrato sem ganho.
-
-Este protocolo tem um par: [[research/governanca/protocolos/pulso-da-pesquisa.md]], com o
-mesmo gatilho e no mesmo ato, mede **a pesquisa**. Fluxo é meio; o par confere o fim.
-
-## 1. Gatilho
-
-Roda por **acúmulo, não por calendário**: sempre que, desde a última retrospectiva,
-ocorrer qualquer um destes:
-
-- 10 tarefas terminais (`concluida`, `falhou`, `cancelada`);
-- 3 devoluções ou rejeições;
-- 1 achado `bloqueante` que já tinha aparecido antes;
-- 1 defeito de norma ou ferramenta que travou o fluxo.
-
-Calendário fixo produz retrospectiva vazia em semana parada e tardia em semana cheia.
-
-## 2. Entradas — todas verificáveis, nenhuma impressão
-
-| fonte | o que extrai |
-|---|---|
-| eventos das tarefas | tempo por estado, onde a tarefa parou |
-| `*.log.md` | o que mudou, por quê, e quantas vezes o mesmo arquivo foi corrigido |
-| `avaliacao.revisao_critica` | achados por severidade, e quais reincidem |
-| tarefas `falhou` / devolvidas | classe da falha: formal, operacional ou científica |
-| fila de oportunidades | itens parados, e há quanto tempo |
-| retrospectiva anterior | itens propostos que não foram aplicados |
-
-É proibido abrir retrospectiva com diagnóstico sem número. Toda afirmação sobre o fluxo
-nomeia a fonte e a contagem.
-
-## 3. Perguntas obrigatórias
-
-1. **Onde o trabalho parou?** Qual estado consumiu mais tempo, e por quê.
-2. **O que foi refeito?** Arquivo corrigido mais de uma vez pelo mesmo motivo é defeito de
-   processo, não de autor.
-3. **Qual achado reincidiu?** Achado crítico repetido significa que a norma não pegou.
-4. **O que a norma exigiu e ninguém cumpriu?** Regra sistematicamente violada está errada
-   ou é inexequível — as duas exigem ação, e nenhuma delas é cobrar mais.
-5. **O que foi decidido e não foi aplicado?** Item de retrospectiva anterior parado é o
-   sintoma mais grave: o loop de melhoria não fecha.
-6. **O que ficou mais caro sem ficar mais seguro?** Rito que só adiciona custo é candidato
-   a remoção, e remover é resultado legítimo desta retrospectiva.
-
-## 4. Saída
-
-Um `avaliacao.retrospectiva` com:
-
-- `## Medidas` — a tabela de números do passo 2, sem interpretação;
-- `## Achados` — um item por defeito de processo, com a medida que o sustenta;
-- `## Propostas` — cada uma com custo estimado e o que ela remove ou simplifica;
-- `## Não aplicado` — itens de retrospectivas anteriores ainda parados, com idade;
-- `## Encerrados` — o que melhorou desde a última, com a medida que comprova.
-
-Cada achado vira **oportunidade tipada** pelo protocolo
-[[research/governanca/protocolos/oportunidades.md]], tipo `defeito`. A retrospectiva não
-mantém fila própria — fila paralela é o defeito que ela existe para achar.
-
-## 5. Limites duros
-
-- **Não altera norma, schema, protocolo ou papel.** Propõe ao dono; a enação é dele.
-- **Não avalia pessoas nem agentes.** Avalia o fluxo. "O executor errou" não é achado;
-  "a norma permitia dois estados simultâneos" é.
-- **Não cria rito novo para resolver rito que falhou** sem antes tentar remover o rito que
-  falhou. Adicionar é a saída mais cara e a mais fácil de propor.
-- **Propor "mais disciplina" não é proposta.** Se a regra depende de lembrar, ela depende
-  de sorte; a proposta tem que mudar estrutura, ferramenta ou default.
-
-## research/governanca/protocolos/pulso-da-pesquisa.md
-
----
-id: research.protocolo.pulso-da-pesquisa.v1
-tipo_documento: governanca.protocolo
-estado_documental: ativo
-autoria: Guilherme Farias Lima
-criado_em: 2026-08-14
-atualizado_em: 2026-08-14
----
-
-# Protocolo do pulso da pesquisa
-
-**Objeto:** a pesquisa, não o fluxo. É o par de
-[[research/governanca/protocolos/melhoria-continua.md]] — aquele confere se a engrenagem
-gira; este confere se o carro anda. Um sistema pode passar em toda retrospectiva de fluxo
-enquanto zera a produção científica: tarefas de rito concluem, a fila mexe, e nenhuma
-hipótese é testada. Sem este protocolo, esse estado é invisível — a retrospectiva de
-2026-08-14 mediu 41 tarefas e não tinha **nenhum** número sobre ciência.
-
-Fluxo é meio. O fim é a pesquisa, e o fim é quem se mede aqui.
-
-## 1. Gatilho
-
-O mesmo da melhoria contínua, e junto dela: toda retrospectiva de fluxo emite também o
-pulso. Não é rito novo com cadência própria — é uma seção a mais no mesmo ato.
-
-## 2. Medidas — todas com fonte nomeada, nenhuma impressão
-
-| medida | fonte |
-|---|---|
-| **hipóteses testadas** no período: tarefas de pesquisa terminais que responderam à própria pergunta — `concluida` com resultado, **ou** `falhou` pelo próprio critério de morte. Resultado negativo é resultado. Terminal com parecer `bloqueante` aberto contra a entidade **não conta**: conta à parte, como *contestada* — resposta em disputa não é resposta | eventos das tarefas (`research/tarefas/*/eventos/`) + pareceres abertos |
-| razão **pesquisa/rito**: das tarefas terminais do período, quantas eram pesquisa e quantas eram conserto ou registro | eventos das tarefas + tipo da oportunidade de origem |
-| claims que **mudaram de estado epistemológico ou de fase** (promoção, retratação, `preparada → migrada`) | `research/migracao/propriedade.md` + espinha (`projetar-espinha.js`) |
-| labs **com atividade** desde o último pulso, e labs prioritários parados | `research/ferramentas/labs.js` |
-| oportunidades tipo `pesquisa`: abertas, aceitas, idade | `node research/ferramentas/oportunidades.js fila` |
-
-É proibido abrir pulso com diagnóstico sem número, e cada número nomeia script e
-quantidade exata (`AGENTS.md` §2.4).
-
-## 3. A regra do vazio
-
-**Dois pulsos consecutivos com zero hipótese testada** é achado de severidade alta, e tem
-consequência automática — não proposta, consequência:
-
-a ordem de escolha do `planejador` inverte no meio: **oportunidade de pesquisa com
-artefato pronto passa à frente de defeito de rastreabilidade**, até o pulso seguinte
-registrar ao menos uma hipótese testada. Defeito que **bloqueia** continua primeiro —
-pesquisa sobre base contestada não é pesquisa válida.
-
-O vazio não se conserta criando tarefa de rito sobre o vazio. Se não há oportunidade de
-pesquisa na fila para aceitar, o achado é outro e é pior: o funil de ideias secou, e o
-pulso o registra com esse nome.
-
-## 4. Saída
-
-Seção `## Pulso da pesquisa` dentro do mesmo `avaliacao.retrospectiva`, com a tabela do
-§2 e, se disparada, a regra do vazio declarada. Achados viram oportunidade tipada pelo
-protocolo [[research/governanca/protocolos/oportunidades.md]] — o pulso não mantém fila
-própria.
-
-## 5. Limites duros
-
-- **Não altera norma, schema, protocolo ou papel** — a regra do vazio já está na norma; o
-  pulso só a dispara e a registra;
-- **não julga mérito de entrega** — isso é do `revisor-critico`, por entrega;
-- **resultado negativo conta como progresso.** Hipótese refutada com artefato é ciência;
-  o que o pulso acusa é hipótese **não testada**, nunca hipótese que caiu;
-- **não avalia agentes.** "Ninguém pesquisou" não é achado; "zero tarefas de pesquisa
-  terminais em dois pulsos, com N oportunidades de pesquisa abertas na fila" é.
 
 ## research/governanca/papeis/zelador.md
 
@@ -5815,13 +5057,13 @@ Duas condições, e são as mesmas que valem para você:
 
 - **Não julga mérito.** Se o item pede decidir se um resultado se sustenta, promova;
 - **Não muda norma — a regra continua, o motivo é outro.** Não é mais porque "norma é do
-  dono": `DEC-009` §4 derrubou o item 1 da lista fechada de `escalada-ao-dono.md` §1, e
-  `AGENTS.md`, `DEC-*`, papéis e protocolos passaram a ser editáveis **pelo fluxo**. Só que
+  dono": `DEC-009` derrubou o item "mudar norma" da lista do dono, e `AGENTS.md`,
+  `FLUXO.md` e os papéis passaram a ser editáveis **pelo fluxo**. Só que
   não por você, sozinho, numa rodada de zeladoria. `DEC-010` decidiu que o quórum para alterar
-  norma **escala com o nível dela**, e `T-176` entregou o esquema: `AGENTS.md`,
-  `escalada-ao-dono.md` §1 e `DEC-009` são **nível 3** — três linhagens independentes mais a
-  catraca de `research/ferramentas/catraca-normativa.js`, que `validar.js` cobra —, e o resto
-  de `research/governanca/` (`PAPEIS.md`, papéis, protocolos, demais `DEC-*`) é **nível 2**,
+  norma **escala com o nível dela** (`FLUXO.md` §14): `AGENTS.md` é **nível 3** — três
+  linhagens independentes mais a catraca de `research/ferramentas/catraca-normativa.js`, que
+  `validar.js` cobra —, e o resto de `research/governanca/` (`FLUXO.md`, `DECISOES.md`,
+  papéis) é **nível 2**,
   três atores distintos por entrega. **Uma rodada de zelador é ator único**, sem parecer de
   mérito e sem conformidade: nem 2 nem 3. Então **item cujo conserto muda norma sempre
   promove — mesmo sendo correção de uma vírgula**, e agora por este motivo: promover é o que
@@ -5844,97 +5086,6 @@ Fila zerada é estado legítimo e o mais comum depois da primeira drenagem. Diga
 linha e encerre. Rodada silenciosa é indistinguível de agenda quebrada, então não fique em
 silêncio — mas também não invente item para ter o que fazer.
 
-## research/governanca/PROTOCOLO-DE-CONVIVENCIA.md
-
----
-id: research.governanca.convivencia.v1
-tipo_documento: governanca.protocolo
-estado_documental: ativo
-autoria: Guilherme Farias Lima
-criado_em: 2026-08-04
-atualizado_em: 2026-08-31
----
-
-# Protocolo de Convivencia com o Repositorio Atual
-
-**Autor intelectual:** Guilherme Farias Lima  
-**Objetivo:** introduzir a nova arquitetura sem criar uma segunda governanca ativa
-
-## 1. Regra de nao usurpacao
-
-Enquanto a migracao nao for explicitamente enactada, `research/` e especificacao e
-overlay. Normas superiores existentes continuam governando o repositorio. Esta camada:
-
-- nao modifica artefatos historicos;
-- nao renumera IDs;
-- nao declara projecoes atuais obsoletas por conta propria;
-- nao cria claim/retratacao sem o rito vigente;
-- nao transforma documentacao de schema em autorizacao operacional.
-
-## 2. Um fluxo por entidade
-
-Uma entidade migra integralmente para o fluxo novo ou permanece no legado. E proibido:
-
-- criar tarefa no ledger legado e na fila nova;
-- manter status corrente em dois registros;
-- exigir que executor atualize Markdown e evento canonico;
-- integrar a mesma entrega pelos dois protocolos.
-
-O registro de migração declara somente `legado | preparada | validada | migrada`.
-`migrada` é a única fase que transfere autoridade para `research/`. Gerar uma projeção do
-legado e encerrar consumidores antigos são atos posteriores da infraestrutura, não novas
-fases da entidade; criar outro valor que transfira autoridade exigiria antes uma barra
-normativa e um portão próprios.
-
-## 3. Shadow read permitido
-
-Durante `preparada` e `validada`, a nova camada pode:
-
-- montar bundle somente leitura;
-- resolver referencias;
-- detectar conflito;
-- simular projecoes;
-- comparar decisao esperada.
-
-Nao pode escrever transicao cientifica. A diferenca vira `conflict_record`.
-
-## 4. Corte por unidade
-
-A unidade de corte e uma linhagem/tarefa fechada, nunca o repositorio inteiro. Requisitos:
-
-1. nenhuma tarefa em execucao;
-2. estado legado congelado e identificado;
-3. bundle inicial gerado;
-4. aliases de IDs resolvidos;
-5. escritor canonico nomeado;
-6. rollback documental definido;
-7. projecoes marcadas como derivadas.
-
-## 5. Compatibilidade de termos
-
-Documentos legados sao interpretados pelo mapa em `research/migracao/MAPEAMENTO-LEGADO.md`.
-O texto original permanece. Uma classificacao nova nunca finge que o autor historico
-usou o vocabulario novo.
-
-## 6. Regra para bundles
-
-O agente cientifico pode ler legado enquanto MONTA (etapa 0). Congelado o bundle, ele passa
-a receber apenas o bundle e os artefatos explicitamente autorizados. Se faltar contexto
-depois disso, devolve a tarefa. Nao reabre o legado para completar por iniciativa propria —
-reabrir seria refazer a etapa 0 ja sabendo o que o resultado precisa.
-
-## 7. Falha segura
-
-Qualquer uma destas condicoes bloqueia integracao:
-
-- digest divergente;
-- referencia ambigua bloqueante;
-- schema invalido;
-- conflito de estado;
-- tentativa de dual-write;
-- conclusao epistemica mais forte que a evidencia;
-- falta de autorizacao do dono.
-
 ## research/migracao/equivalencias.md
 
 ---
@@ -5953,287 +5104,6 @@ equivalência de uma entidade exige comparação individual de enunciado, escopo
 rigor, evidência, retratação e relações. Similaridade de título ou nome de arquivo não
 é equivalência. O artefato legado permanece autoritativo até a fase `migrada`.
 
-## research/governanca/protocolos/historico-de-arquivo.md
-
----
-id: research.protocolo.historico-arquivo.v1
-tipo_documento: governanca.protocolo
-estado_documental: ativo
-autoria: Guilherme Farias Lima
-criado_em: 2026-08-10
-atualizado_em: 2026-09-14
----
-
-# Protocolo de histórico por arquivo
-
-Todo documento da camada carrega um companheiro `<nome>.log.md` que responde **por que**
-ele mudou. O diff mostra o quê; o histórico existe para o porquê, que nenhuma ferramenta
-recupera depois.
-
-## 1. Regra de pareamento
-
-Para todo `X.md` sob `research/` existe `X.log.md`, criado **no mesmo ato** que `X.md`.
-
-Isentos, e a lista é fechada:
-
-- os próprios `*.log.md` — histórico de histórico é regresso infinito;
-- `research/projecoes/` — projeção é regenerável, seu histórico é o gerador;
-- `bundle/`, `lease/`, `outbox/` dentro de tarefas — imutáveis por construção;
-- `eventos/` — o evento **é** o registro histórico;
-- `tarefa.md` — projeção do fluxo de eventos daquela tarefa.
-
-O critério das duas últimas isenções é um só: **quem já tem história por construção não
-ganha uma segunda**. Exigir `.log.md` de um evento imutável, ou de uma projeção que é
-reconstruída a cada transição, seria a escrituração dupla que a arquitetura proíbe.
-
-## 2. Append-only, e isso é literal
-
-Entrada gravada nunca é editada nem removida — nem para corrigir erro de digitação.
-Correção entra como **entrada nova** que referencia a anterior. Um histórico que pode ser
-reescrito não é histórico, é opinião corrente.
-
-## 3. O campo `motivo` é o produto
-
-O resto é metadado. `motivo` responde *"por que este arquivo precisou mudar?"* e é
-rejeitado quando responde outra pergunta.
-
-| rejeitado | por quê | aceito |
-|---|---|---|
-| "atualiza documento" | descreve o ato, não a causa | "o schema aceitava dois estados terminais ao mesmo tempo" |
-| "corrige texto" | não diz o que estava errado | "a tabela dizia D1–D3 onde o validador exige R0–R4" |
-| "melhoria" | não é falseável | "o campo era obrigatório mas nenhum documento o preenchia" |
-| "pedido do dono" | registra autoridade, não razão | "decidido não bloquear por drift do ROADMAP; o pin era do arquivo errado" |
-
-Um `motivo` bom permite que alguém, meses depois, decida se aquela mudança ainda vale.
-
-## 4. Formato da entrada
-
-Tabela append-only, uma linha por mudança:
-
-```text
-| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
-```
-
-- `origem` — tarefa, evento, retrospectiva ou decisão que causou a mudança; `manual`
-  quando não houver;
-- `tipo_mudanca` — `criacao | correcao | extensao | reclassificacao | retratacao |
-  consolidacao | migracao | remocao`;
-- `digest_depois` — SHA-256 do alvo **depois** da mudança, em 12 hexadecimais. É o que
-  permite detectar mudança que não passou pelo histórico.
-
-## 5. Mudança sem entrada é defeito
-
-Se o digest do alvo não bater com o `digest_depois` da última entrada, o arquivo mudou
-fora do protocolo. O validador acusa, e o conserto é **acrescentar a entrada faltante**
-com o motivo real — nunca ajustar o digest para silenciar o alarme.
-
-## 6. Relação com a melhoria contínua
-
-Os históricos são a principal entrada de
-[[research/governanca/protocolos/melhoria-continua.md]]: arquivo corrigido três vezes pelo
-mesmo motivo não é autor desatento, é norma ambígua. Esse padrão só é visível porque o
-`motivo` foi escrito, e é invisível num log de commits.
-
-## research/governanca/protocolos/oportunidades.md
-
----
-id: research.protocolo.oportunidades.v1
-tipo_documento: governanca.protocolo
-estado_documental: ativo
-autoria: Guilherme Farias Lima
-criado_em: 2026-08-10
-atualizado_em: 2026-11-27
----
-
-# Protocolo de detecção e fila de oportunidades
-
-Uma **oportunidade** é algo que vale fazer e que ninguém pediu: efeito lateral observado,
-teste sugerido por um parecer mas fora de escopo, pergunta melhor revelada por um resultado
-negativo, defeito de ferramenta, vão de literatura.
-
-Oportunidade não registrada morre com a tarefa. Registrar é barato; a perda é assimétrica.
-
-## 1. Quem detecta
-
-**Qualquer papel, a qualquer momento.** Detectar não exige autorização e nunca interrompe
-a tarefa em curso: registra-se e segue.
-
-**Quem detecta não decide se vale.** Essa separação é o que impede a fila de virar agenda
-própria de quem escreve nela.
-
-## 1-bis. Gatilhos de detecção
-
-Detectar não é esperar a ideia aparecer. Estes são os gatilhos que, historicamente, deram
-resultado neste projeto — quando um disparar, registre, mesmo no meio de outra coisa.
-
-**Coincidência numérica.** Um número aparece em dois contextos independentes; um algoritmo
-converge para valor "bonito" (inteiro, fração simples, raiz); duas frentes produzem o mesmo
-padrão. Registre **antes** de julgar se é coincidência — julgar primeiro é como se perde.
-
-**Anomalia estrutural.** Estrutura que se repete em escala diferente sem previsão;
-simplificação que remove informação e melhora o resultado; bug que revela algo que funciona
-melhor. Erro produtivo é oportunidade, não constrangimento.
-
-**Adjacência não explorada.** Áreas que tocam o problema por um lado diferente do óbvio:
-teoria de números → geometria algébrica; distribuição de primos → matrizes aleatórias;
-crivos → teoria da informação; aritmética modular → representações; cascatas
-multiplicativas → física estatística; primalidade → complexidade; fórmulas exatas →
-análise funcional. Ao registrar, diga **por que ainda não foi explorada** — em geral é o
-dado mais informativo da linha.
-
-**Resultado negativo bem-feito.** Refutação pré-registrada revela a pergunta melhor com
-mais frequência do que confirmação. Ao fechar uma linha por critério de morte, a pergunta
-que sobrou é candidata natural a oportunidade.
-
-**Pergunta não óbvia.** Ao terminar uma tarefa com sinal positivo, force três perguntas que
-não sejam o próximo passo lógico, sendo ao menos uma de outro domínio. Prefira as que geram
-predição testável às filosóficas. Se as três saírem óbvias, o registro honesto é *"estou
-preso em padrões conhecidos"* — e isso também é informação sobre o estado da linha.
-
-**Disciplina do especulativo.** Especulação sem limite vira lixo e some. Cada item nasce com
-uma frase de hipótese, uma de por que pode funcionar e uma de teste mínimo. Não cabe nisso,
-não está pronto para virar oportunidade. Nenhuma especulação vira código sem decisão do
-dono.
-
-## 2. Tipagem — antes de qualquer coisa
-
-> Se o desfecho ideal for **uma edição em documento do projeto**, não é `pesquisa`.
-
-| tipo | o que é | quem resolve |
-|---|---|---|
-| `pesquisa` | pergunta sobre o objeto de estudo | `planejador` decide virar tarefa |
-| `defeito` | erro em ferramenta, schema, norma ou processo | `planejador` decide; correção é de quem tem permissão |
-| `registro` | classificação errada, escopo inflado, enunciado sem incerteza | corrige-se pelo rito do artefato afetado |
-
-Fila que mistura tipos gasta o decisor no tipo errado: ele abre esperando uma pergunta de
-pesquisa e encontra um bug de parser.
-
-## 3. Identidade — alocação sem colisão
-
-IDs são `OP-NNN`, alocados **exclusivamente** por
-`node research/ferramentas/oportunidades.js criar`. A ferramenta reserva o número com
-lockfile exclusivo e grava em `research/oportunidades/RESERVAS.jsonl` antes de escrever o
-documento.
-
-**É proibido escolher o ID lendo o maior e somando 1.** Dois autores simultâneos leem o
-mesmo maior e produzem o mesmo número — isso já aconteceu e custou um dia de trabalho.
-A regra não é "reler antes de gravar"; é **não alocar à mão**.
-
-## 4. Registro
-
-Cada oportunidade é um documento `investigacao.oportunidade` em
-`research/oportunidades/OP-NNN-<slug>.md`, conforme
-[[research/schemas/oportunidade.schema.md]].
-
-Campos que carregam decisão: `tipo`, `estado`, `origem`. `origem` nomeia a tarefa e o
-artefato onde a oportunidade apareceu — sem isso ela vira folclore em três semanas.
-
-## 5. Estados
-
-`aberta → aceita → em_tarefa → encerrada`, `aceita → encerrada`, `aberta → encerrada`,
-`em_tarefa → sem_desfecho`, e `aberta → recusada`.
-
-- **`aceita`** e **`recusada`** são decisões do `planejador` (`DEC-004`), tomadas com
-  critério declarado. O dono pode reverter qualquer uma, e não é esperado para nenhuma;
-- **`aberta → aceita` é ato com rastro, não edição à mão** (`T-308`, `Z-109` parte a):
-  `node research/ferramentas/oportunidades.js aceitar --id OP-NNN --motivo "<critério declarado>" --papel planejador`.
-  O comando escreve `estado: aceita`, `atualizado_em` e a linha do `.log.md` (origem
-  `oportunidades.js aceitar`) no mesmo ato, e recusa: `--motivo` ausente ou com menos de 20
-  caracteres; `--papel` diferente de `planejador` (rótulo declarado, comparado como texto — a
-  ferramenta não autentica quem o escreve, como em `encerrar`); qualquer origem que não seja
-  `aberta` (`aceita`, `em_tarefa`, `sem_desfecho`, `recusada`, `encerrada`), nomeando a aresta
-  e esta seção; e parecer bloqueante aberto contra a tarefa citada na `origem`, que só se
-  contorna com `--mesmo-com-parecer true` dito no `--motivo`. O caminho de
-  `planejar.js --criar` não passa por aqui: ele leva `aberta` direto a `em_tarefa` e escreve a
-  marca "Aceita pelo planejador" no corpo (`marcarEmTarefa`);
-- **`aberta`/`aceita → em_tarefa` por tarefa criada fora da triagem também é ato com rastro**
-  (`T-309`, `Z-109` parte b; decisão do dono de 2026-11-27, `DEC-006` §6d/§6e):
-  `node research/ferramentas/tarefas.js create --root research/tarefas ... --oportunidade OP-NNN --ator <quem criou>`.
-  O comando grava `oportunidade` no payload do evento `tarefa.criada` e, no mesmo ato, escreve
-  `estado: em_tarefa`, `atualizado_em`, a marca "Aceita pelo planejador em <data> por `<ator>`.
-  Encaminhada para `T-NNN`." no corpo e a linha do `.log.md` (origem `tarefas.js create`) — o
-  mesmo texto de `planejar.js`, porque as duas rotas chamam `marcar-em-tarefa.js`.
-  Recusa, sem criar a tarefa nem tocar a OP: `--oportunidade` fora do formato `OP-NNN`; falta de
-  `--ator`; OP inexistente; qualquer origem que não seja `aberta` ou `aceita` (`em_tarefa`,
-  `sem_desfecho`, `recusada`, `encerrada`), nomeando a aresta e esta seção; e OP que já tem tarefa
-  em curso criada com `--oportunidade`. Se a escrita na OP falhar, a tarefa recém-criada é
-  desfeita. Sem `--oportunidade`, `create` não muda. **Este ato não é o gancho de saída de
-  `em_tarefa`** (quem a move ao concluir, `DEC-006` §6d) **nem decide a faixa
-  `falhou`/`cancelada`** (§6b): continuam abertos;
-- **`recusada` exige motivo escrito.** Recusar é legítimo e não precisa de justificativa
-  elaborada — mas **silêncio não é recusa**. Item parado sem decisão trava a fila e é
-  exatamente o que a retrospectiva vai cobrar;
-- **`encerrada`** exige apontar o que a resolveu.
-- **`aberta → encerrada` e `aceita → encerrada` são ato do `revisor-integrador`, e de nenhum
-  outro papel** (`em_tarefa → encerrada` também: é o ato do item 10 do papel). Vale para
-  oportunidade `aberta` ou `aceita` que um artefato já resolveu sem que ela fosse origem
-  `em_tarefa` de tarefa — a `aberta` nasce de proposta, e uma tarefa feita à mão pode resolvê-la
-  sem passar pela triagem. A decisão `aceita` do `planejador` (`DEC-004`) decide **destino**, e
-  não é pré-requisito de encerrar por artefato que já existe. Exige as mesmas três provas nas
-  duas origens, escritas no papel
-  ([[research/governanca/papeis/revisor-integrador.md]] §1, depois do item 10): o artefato
-  existe no repositório no instante do ato; o `--motivo` nomeia o comando que reconfere ali o
-  critério da própria oportunidade e a saída dele; e quem encerra não produziu o artefato. Não
-  vale para oportunidade cuja tarefa derivada esteja em curso, nem quando o critério só foi
-  satisfeito por leitura. Não cria `aceita → recusada`: esse rótulo segue sem decisão.
-  **`sem_desfecho` e `recusada` não têm aresta para `encerrada`.** `oportunidades.js encerrar`
-  recusa essas origens, e recusa também qualquer `--papel` diferente de `revisor-integrador`
-  (`T-307`, `OP-1018`); a recusa nomeia a aresta e esta seção. O `--papel` é rótulo declarado,
-  comparado como texto: a ferramenta não autentica quem o escreve, e a separação de atores
-  continua sendo do rito (`tarefas.js`).
-
-### `sem_desfecho` — a saída de `em_tarefa` (`DEC-006`)
-
-Até 2026-09-07 `em_tarefa` tinha entrada automática e **nenhuma saída**: quando a tarefa
-derivada chegava a estado terminal, nada movia a oportunidade, e o rótulo passava a mentir para
-a triagem seguinte. Medido em `T-167`: **25 oportunidades** nessa situação, **24** com tarefa
-`concluida`. `DEC-006` decidiu que essa oportunidade ganha estado próprio.
-
-- **o que `sem_desfecho` afirma:** nada resolveu esta oportunidade, e não há tarefa a caminho
-  nem em curso. **Nada além disso** — não afirma que a oportunidade esteja errada, morta ou
-  recusada, nem que não deva ser refeita;
-- **`sem_desfecho` exige nomear a tarefa** que terminou sem resolver, como `recusada` exige
-  motivo e `encerrada` exige artefato. Sem o `T-NNN` o rótulo seria afirmação sem referente,
-  que é o mesmo defeito de `em_tarefa` sem tarefa. **A exigência é o rastro do próprio ato** — a
-  entrada do `.log.md` com origem `oportunidades.js sem-desfecho` nomeando a tarefa —, e não uma
-  citação solta no corpo: `node research/tarefas/T-170/outbox/codigo/medir-guarda-sem-desfecho.js`
-  mediu em 2026-09-07T19:04:32-03:00 que a versão frouxa da regra era satisfeita por acidente por
-  `{"total":663,"passariam_guarda_antiga":636,"pct_antiga":"95.9"}`, contra
-  `"passariam_guarda_nova":0` pelo rastro;
-- **a entrada é ato com rastro, não edição à mão:**
-  `node research/ferramentas/oportunidades.js sem-desfecho --id OP-NNN --tarefa T-NNN --motivo "<o que a tarefa respondeu, e por que isso não resolve a OP>"`.
-  O comando escreve o `estado` e a linha de histórico no mesmo ato, e recusa se a tarefa não
-  estiver `concluida` ou se a oportunidade não estiver em `em_tarefa`;
-- **quem move, e em que ponto do rito:** é ato de **quem conclui a tarefa** — o
-  `revisor-integrador`, ao atestar a conformidade (`em_conformidade → concluida`). É o único
-  ator que lê a outbox da tarefa e a oportunidade de origem no mesmo passo, e é o último ponto
-  do rito em que alguém está olhando para o par. **Não há gancho automático**, e a razão está
-  em `DEC-006` §6d/§6e: qualquer gancho depende do vínculo OP→tarefa, que hoje alcança 20 de 29
-  pares, e fazer `tarefas.js` escrever em `research/oportunidades/` seria acoplamento novo —
-  hoje ela só lê de lá. As duas coisas seguem decisão aberta do dono;
-- **`sem_desfecho` não volta sozinha para a fila.** A triagem do `planejador` só serve `aberta`
-  e `aceita` (`research/ferramentas/planejar.js`), e é isso que mantém a oportunidade fora do
-  laço de recriação. Reabrir é ato explícito de quem reabre, com motivo escrito;
-- **`sem_desfecho` continua prendendo tarefa bloqueada.** Para o degrau das bloqueadas do
-  despertar, só `encerrada` e `recusada` derrubam a causa. Nada resolveu a oportunidade, então o
-  obstáculo continua de pé — o que muda é que não há tarefa a esperar;
-- **faixa `falhou`/`cancelada`: em aberto.** `DEC-006` respondeu a faixa `concluida` e só ela, e
-  §6b deixou as outras duas explicitamente por decidir. Enquanto não houver decisão do dono, a
-  oportunidade cuja tarefa **falhou** ou foi **cancelada** fica como está, e o comando acima
-  recusa movê-la nomeando esta lacuna.
-
-## 6. Projeção
-
-A fila legível é gerada por `node research/ferramentas/oportunidades.js fila` em
-`research/projecoes/fila-oportunidades.md`. É **projeção**: regenerável, nunca editada à
-mão, nunca fonte. Divergência entre a projeção e os documentos é defeito da projeção.
-
-## 7. Duplicata
-
-Antes de criar, a ferramenta exige uma busca e registra o que foi buscado. Oportunidade
-que já existe recebe **evidência nova na mesma linha** — não uma segunda linha. Duas
-entradas para o mesmo item dividem a atenção do decisor e nenhuma das duas parece urgente.
-
 ## research/schemas/oportunidade.schema.md
 
 ---
@@ -6249,7 +5119,7 @@ atualizado_em: 2026-08-10
 
 Aplicável a `tipo_documento: investigacao.oportunidade`, em
 `research/oportunidades/OP-NNN-<slug>.md`. Protocolo em
-[[research/governanca/protocolos/oportunidades.md]].
+[[research/governanca/FLUXO.md]] §7.
 
 ## Front matter obrigatório
 
@@ -6311,1323 +5181,6 @@ atualizado_em: <ISO-8601>
 | `sem_desfecho` sem a entrada de histórico do ato (`origem` `sem-desfecho`) nomeando a tarefa | erro de validação |
 | `tipo: pesquisa` sem `## Critério de morte` | erro de validação |
 
-## research/governanca/DEC-006-oportunidade-sem-desfecho-ganha-estado-proprio.md
-
----
-id: DEC-006
-tipo_documento: governanca.decisao
-estado_documental: ativo
-autoria: Guilherme Farias Lima
-criado_em: 2026-09-07
-atualizado_em: 2026-11-27
----
-
-# DEC-006 — oportunidade cuja tarefa terminou sem resolvê-la ganha estado próprio
-
-O dono decidiu, em 2026-09-07, ao ser apresentado com duas opções para a pergunta *"qual estado
-uma oportunidade deve ter quando a tarefa dela termina sem resolvê-la?"*:
-
-> **Estado novo, ex. `sem_desfecho`.**
-
-**Esta é a fonte da decisão, e é a única.** Nada abaixo a deduz de medição. A seção 7.1 de
-`research/tarefas/T-167/outbox/resultado.md` instruiu a escolha e, por construção, não a tomou —
-decidir ali era o critério de morte 3 de `T-167`. O que a medição fez foi eliminar três opções
-por fato e deixar duas sobre a mesa; entre as duas restantes não havia fato que ordenasse, e a
-escolha é do dono porque a lista de estados é norma (`DEC-004` §5: *"mudar norma"* — *"continua
-exclusivo"*).
-
-## 1. A pergunta, e por que ela chegou ao dono
-
-A máquina de estados da oportunidade — `aberta → aceita → em_tarefa → encerrada`, seção 5 de
-`research/governanca/protocolos/oportunidades.md` — tem entrada automática em `em_tarefa` e
-nenhuma saída. Quando a tarefa derivada chega a estado terminal, nada move a oportunidade de
-origem, e o rótulo `em_tarefa` passa a mentir para a triagem seguinte.
-
-O passivo já formado, como a §7.1 o publica (remedido em **2026-09-07T16:54:00Z**): **25 órfãs**,
-sendo **24** com tarefa `concluida` e **1** com tarefa `falhou` (`OP-018 -> T-032`); por mês de
-criação, **21 de agosto** (2026-08-10 a 2026-08-16) e **4 de setembro** (`OP-564`, `OP-591`,
-`OP-602`, `OP-626`).
-
-## 2. As três opções que não chegaram à mesa, e o fato que as tirou
-
-Não foram descartadas por gosto. Cada uma esbarra numa medição da própria `T-167`:
-
-| opção | o fato que a tira |
-|---|---|
-| `encerrada` | colide com `research/schemas/oportunidade.schema.md` linha 47 — *"`estado: encerrada` exige apontar o artefato que a resolveu"* — e nesta subfaixa nada resolveu, logo não há artefato a apontar. Para `OP-018` (tarefa `falhou`) o rótulo afirmaria o que não aconteceu |
-| `aceita` | devolve a oportunidade à fila do planejador e **reabre o laço de recriação**: a guarda de duplicata de `planejar.triar` é cega em **29 de 29** casos medidos (§6 do dossiê) |
-| `aberta` | mesmo laço, e perde também o registro da decisão do planejador |
-
-Das duas que chegaram ao dono, a rejeitada era *"não mover estado; só uma varredura que
-reclame"* — custo quase zero, e move **0** documentos, contra os **25** que a opção escolhida
-move. Uma varredura que reclama não conserta o rótulo errado que a triagem seguinte lê.
-
-O que a §7.1 registra da opção escolhida, e é o que ela tem: move os **25** documentos; não
-esbarra na exigência de artefato da linha 47 do schema; não devolve a OP à fila do planejador.
-
-## 3. O nome `sem_desfecho` é exemplo, não decreto
-
-O dono escreveu **"ex. `sem_desfecho`"**. O "ex." é literal e está preservado aqui de propósito:
-**decidida está a forma — um estado novo, fora dos cinco existentes —, não o identificador.**
-
-Quem escolhe o nome final: o nome vai parar na seção 5 de
-`research/governanca/protocolos/oportunidades.md` e na linha 25 do schema
-(`estado: <aberta|aceita|em_tarefa|recusada|encerrada>`), e os dois são governança protegida
-pelo item 1 da lista fechada de `research/governanca/protocolos/escalada-ao-dono.md` §1 — *"os
-protocolos (`research/governanca/protocolos/`)"*. Portanto: **quem implementa propõe o nome na
-tarefa, com o critério escrito; quem o sela é o dono**, e `sem_desfecho` entra nessa proposta
-como candidato já nomeado por ele, não como decisão fechada. Propor outro nome não contraria
-esta decisão; propor *não criar estado novo* contraria.
-
-## 4. Onde o custo é pago — três arquivos, o schema, e a norma
-
-A §7.1 publica o custo assim, verbatim, na coluna `custo de codigo`:
-
-> 4 pontos: `oportunidades.js` `STATES` (linha 47), `validar.js` `OPPORTUNITY_STATES` (linha
-> 252), a ordem de coluna do painel (`painel/quadro.js`) e o schema
-
-e, na coluna `onde a norma muda`: *"secao 5 do protocolo, **e** o schema"*. Note que o schema é
-ao mesmo tempo o quarto dos "4 pontos" e metade da mudança de norma — são **três arquivos de
-código** mais o schema, e a seção 5 do protocolo por cima.
-
-Conferido por caminho próprio em 2026-09-07, com `grep -n` sobre a árvore de hoje:
-
-| ponto | caminho e linha | o que está lá |
-|---|---|---|
-| 1 | `research/ferramentas/oportunidades.js:47` | `const STATES = new Set(["aberta", "aceita", "em_tarefa", "recusada", "encerrada"]);` |
-| 2 | `research/ferramentas/validar.js:252` | `const OPPORTUNITY_STATES = new Set(["aberta", "aceita", "em_tarefa", "recusada", "encerrada"]);` |
-| 3 | `research/ferramentas/painel/quadro.js:71` | `const ORDEM_OPORTUNIDADE = ["aberta", "aceita", "em_tarefa", "recusada", "encerrada"];` — a **ordem** é a fila da esquerda para a direita, não alfabética, então acrescentar o estado exige decidir a posição dele na fila |
-| 4 | `research/schemas/oportunidade.schema.md:25` | `estado: <aberta|aceita|em_tarefa|recusada|encerrada>` |
-| norma | `research/governanca/protocolos/oportunidades.md` §5 | `aberta → aceita → em_tarefa → encerrada`, e `aberta → recusada` |
-
-A §7.1 declara que o custo **se propaga a toda ferramenta que enumere estado de oportunidade**.
-Varri a forma literal dessa enumeração com
-`node research/ferramentas/busca-literal.js buscar --termo '"em_tarefa", "recusada", "encerrada"' --em research/ferramentas --em research/schemas --em research/governanca`
-e obtive exatamente **3 ocorrências** — as três dos pontos 1 a 3 acima. **Limite dessa varredura,
-declarado:** ela casa uma única grafia literal. Enumeração em outra ordem, quebrada em linhas,
-montada dinamicamente ou escrita em prosa não aparece nela, e o dossiê fala de propagação, não de
-três lugares. Quem implementar varre de novo, com mais de uma grafia.
-
-## 5. Restrição de ordem — medida, não opinada
-
-Transcrita da §7.1, verbatim:
-
-> **Restricao de ordem, medida e nao opinada:** as opcoes `aceita` e `aberta` so ficam seguras
-> **depois** que a guarda de duplicata parar de ser cega. Isso e consequencia da secao 6, nao
-> preferencia minha.
-
-A restrição continua valendo depois desta decisão, e vale ao contrário: **é justamente por a
-guarda estar cega que `aceita` e `aberta` não estavam disponíveis hoje.** Se algum dia a guarda
-for consertada, as duas voltam a ser opções — e voltar a elas seria mudança de norma, ou seja,
-nova decisão do dono, não consequência automática do conserto.
-
-## 6. O que esta decisão NÃO resolve
-
-**a) A guarda de duplicata continua cega, e isso é item próprio.** `planejar.triar` procura o id
-da oportunidade no título da tarefa; o título vem do texto **depois** do travessão de
-`# OP-NNN — <titulo>`, e o id fica à esquerda dele, então nunca entra. Medido na §6: de 167
-títulos, **18** contêm algum `OP-NNN`, **0** citam a própria oportunidade de origem, a guarda
-dispararia para **2** e **0** apontando a tarefa certa. Esta decisão não toca nisso. Ela só evita
-piorar: o estado novo não devolve a OP à fila, então não depende da guarda para ser seguro.
-
-**b) A subfaixa `falhou`/`cancelada` não é o mesmo caso de `concluida`, e nenhuma opção única a
-cobre bem.** Entre as 25 órfãs há **1** de `falhou` (`OP-018 -> T-032`) e **0** de `cancelada`.
-Os três desfechos afirmam coisas diferentes, e a §8.2 do dossiê mostra que a máquina já distingue
-duas subfaixas dentro de `falhou`: `research/ferramentas/tarefas.js` exige, ao falhar,
-`--por-criterio-de-morte` **ou** `--oportunidade OP-NNN` (`FALHA_SEM_RASTRO`, linhas **1215** e
-**1217**, conferidas por mim). Falha pelo critério de morte é resultado — a pergunta foi
-respondida com "não". Falha com oportunidade nova é achado que voltou para a fila, e ali a OP de
-origem quase certamente **não** deve fechar. `cancelada` afirma menos ainda: a tarefa nunca
-respondeu nada.
-
-**Quem implementar tem de decidir essa subfaixa ou escalar de novo.** Esta decisão responde à
-pergunta que foi feita — a de tarefa `concluida`, que é 24 das 25 órfãs. Estender o mesmo estado
-a `falhou` e `cancelada` por analogia é decisão nova, e é norma.
-
-**c) O passivo já formado.** Corrigir as 25 (ou 26, ver §7), corrigir só as de setembro, corrigir
-nenhuma e só parar a hemorragia daqui para frente — a §7.3 lista as saídas e não escolhe, e esta
-decisão também não. `research/ferramentas/planejar.js:248` registra que retroativo obrigatório já
-mordeu este repositório duas vezes (`OP-019`, `OP-028`).
-
-**d) Quem move.** A §7.2 põe três ganchos na mesa — `revisor-integrador` ao concluir, portão na
-transição terminal de `tarefas.js`, varredura de `retrospectiva.js` — e não escolhe. Esta decisão
-diz **para onde** a oportunidade vai, não **quem** a leva. Vale registrar o que a §7.2 mediu sobre
-o segundo: hoje `tarefas.js` **não escreve uma linha** em `research/oportunidades/` — só lê. Fazer
-a máquina de tarefas escrever na fila de oportunidades é acoplamento novo.
-
-**e) O vínculo OP→tarefa.** Qualquer gancho depende dele, e a §8.1 declara o conserto zero que
-vem antes de tudo: a regex do gerador é cega para grifo, e tolerá-la leva o alcance de **20/29**
-para **29/29** sem tocar em norma nenhuma.
-
-**Nota de 2026-11-27 — decisão do dono sobre o acoplamento de §6d/§6e, só para a entrada.** A
-pergunta era se `tarefas.js create --oportunidade OP-NNN` (parte (b) de `Z-109`) deveria passar a
-escrever em `research/oportunidades/`. Resposta do dono, em chat, texto literal: *"Sim, ligar OP à
-tarefa"*. O que a decisão autoriza: `tarefas.js` escreve em `research/oportunidades/` **neste ato e
-em nenhum outro** — `create` com `--oportunidade` grava o vínculo no evento `tarefa.criada` e leva
-a OP `aberta`/`aceita` a `em_tarefa`, com a marca e o histórico de `planejar.js`
-(`T-309`). O que **não** decide, e continua aberto como estava acima: o gancho de **saída** de
-`em_tarefa` (quem a move ao concluir, §6d) e a faixa `falhou`/`cancelada` (§6b). A frase de §6d
-"hoje `tarefas.js` não escreve uma linha em `research/oportunidades/`" é registro datado de
-2026-09-07 e não se reescreve; passa a valer com esta ressalva a partir da instalação de `T-309`.
-
-## 7. A ironia auto-observada, e ela é evidência
-
-`OP-651` previu, **antes de acontecer**, que ela mesma viraria órfã. Verbatim, da seção
-`### Sobre a ironia: OP-651 vira a próxima órfã` (linha 370) de
-`research/oportunidades/OP-651-nada-na-maquina-move-uma-oportunidade-de-em-tarefa-quando-a-.md`:
-
-> Ao aceitar, `OP-651` vai a `em_tarefa` por `research/ferramentas/planejar.js:376`. Quando a
-> tarefa derivada chegar a estado terminal, nada a moverá — pelo próprio defeito que ela
-> descreve. **Correção de contagem:** já há **16** órfãs medidas hoje, não 15, então `OP-651`
-> será a **17ª**, não a 16ª.
-
-A previsão disparou. `T-167` está `concluida` (`estado_operacional: concluida` em
-`research/tarefas/T-167/tarefa.md`; 16 eventos na cadeia), e rodei os dois instrumentos da
-própria `T-167` contra a árvore de hoje:
-
-| grandeza | dossiê (16:51:05Z / 16:54:00Z) | minha medição (2026-09-07T20:01Z) |
-|---|---:|---:|
-| órfãs pela leitura estrita | 16 | **17** |
-| órfãs com o grifo tolerado (B2) | 25 | **26** |
-| `em_tarefa` no acervo | 29 | 29 |
-
-`node research/tarefas/T-167/outbox/codigo/medir-orfas.js` (20:01:15.123Z) devolve
-`peca_1_contagem: {"em_tarefa":29,"orfas":17,...}`, e a última linha da lista de órfãs é
-`"OP-651 -> T-167:concluida"`. `node research/tarefas/T-167/outbox/codigo/medir-orfas-v2.js`
-(20:01:34.393Z) devolve `orfas_antes: 17`, `orfas_depois: 26`.
-
-**E o documento de `OP-651` não mudou um byte.** O `sha256` dele hoje começa em `eb33701d0654`,
-que é exatamente o `digest_depois` da entrada 4 do `.log.md` companheiro — a entrada do
-planejador que a levou a `em_tarefa`. Nada escreveu nele desde então.
-
-Isto é evidência, não anedota, por uma razão só: a previsão foi **pré-registrada** e o
-mecanismo previsto era o único que podia produzi-la. O próprio `OP-651` declarou o desfecho
-alternativo: *"se ela **não** estiver [`em_tarefa`], existe uma saída que este item afirma não
-existir — e isso é o **critério de morte 2** disparando"*. Ela está.
-
-**E o que não se pode fazer com isso:** `OP-651` continua `em_tarefa`, e é para continuar até que
-o conserto exista. Encerrá-la ou reetiquetá-la à mão para escapar da própria estatística é o ato
-que o critério de morte 4 dela proíbe. Esta decisão **não** move o estado de nenhuma
-oportunidade.
-
-## 8. O que NÃO muda
-
-- **o código.** Nada foi tocado nesta decisão. `oportunidades.js`, `validar.js`,
-  `painel/quadro.js` e o schema estão como estavam; o conserto vai por tarefa, com parecer, como
-  qualquer entrega;
-- **os cinco estados existentes.** `aberta`, `aceita`, `em_tarefa`, `recusada` e `encerrada`
-  mantêm o significado. O estado novo é acréscimo, não redefinição;
-- **a exigência da linha 47 do schema.** `encerrada` continua exigindo apontar o artefato que
-  resolveu. É por ela que `encerrada` não serve aqui, e enfraquecê-la seria outra decisão;
-- **`T-167`.** Está `concluida` e não se reescreve. Este documento a cita como fonte, não a
-  corrige;
-- **o estado de `OP-651`, `OP-626`, `OP-632` e de qualquer outra oportunidade.** Nenhum foi
-  movido.
-
-## 9. Limite desta decisão
-
-Registra a norma e nada mais. Não implementa, não cria tarefa, não move estado, não promove
-claim, não fecha parecer. Responde uma das três perguntas de norma do dossiê — a 7.1, e dentro
-dela a faixa `concluida`. As perguntas 7.2 (quem move) e 7.3 (o passivo já formado) seguem
-abertas, e a subfaixa `falhou`/`cancelada` segue aberta dentro da 7.1.
-
-## research/governanca/DEC-006-oportunidade-sem-desfecho-ganha-estado-proprio.log.md
-
----
-id: research.historico.governanca-dec-006-oportunidade-sem-desfecho-ganha-estado-proprio
-tipo_documento: operacao.historico_arquivo
-estado_documental: ativo
-autoria: Guilherme Farias Lima
-alvo: research/governanca/DEC-006-oportunidade-sem-desfecho-ganha-estado-proprio.md
-criado_em: 2026-09-07
-atualizado_em: 2026-09-07
----
-
-# Histórico — DEC-006-oportunidade-sem-desfecho-ganha-estado-proprio.md
-
-Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
-
-## Entradas
-
-| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
-|--:|------|-------|--------|--------------|--------|---------------|
-| 1 | 2026-09-07 | arquiteto | decisao do dono sobre a pergunta 7.1 do dossie de T-167 (research/tarefas/T-167/outbox/resultado.md), oportunidade de origem OP-651 | criacao | a maquina de estados da oportunidade nao tem saida de `em_tarefa`, e nenhum dos cinco estados existentes serve para tarefa que terminou sem resolver: `encerrada` exige apontar o artefato resolvedor (schema linha 47) e nada resolveu, `aceita` e `aberta` devolvem a OP a fila do planejador cuja guarda de duplicata e cega em 29 de 29; sem estado novo registrado como norma, os 25 documentos orfaos continuam mentindo `em_tarefa` para a triagem seguinte | fadd3a150060 |
-| 2 | 2026-11-27 | revisor-integrador | T-309 | extensao | T-309 (Z-109 parte b): nota datada de 2026-11-27 no fim da secao 6 registra a decisao do dono de ligar OP a tarefa em tarefas.js create --oportunidade, autorizada so para este ato; gancho de saida (6d) e faixa falhou/cancelada (6b) seguem abertos. Instalada pelo integrador a partir do diff de T-309; a frase de 2026-09-07 nao foi reescrita | e2f049cabcac |
-
-## research/governanca/DEC-007-quem-move-a-oportunidade-e-o-revisor-integrador.md
-
----
-id: DEC-007
-tipo_documento: governanca.decisao
-estado_documental: ativo
-autoria: Guilherme Farias Lima
-criado_em: 2026-09-07
-atualizado_em: 2026-09-07
----
-
-# DEC-007 — quem move a oportunidade é o `revisor-integrador`, e o dever fica escrito no papel dele
-
-O dono decidiu, em 2026-09-07, ao ser apresentado com a `ESCALADA AO DONO (3)` de `T-170`
-(`research/tarefas/T-170/outbox/resultado.md:560-566`) e com duas opções para a pergunta *"quem
-leva a oportunidade de `em_tarefa` a `sem_desfecho`?"*:
-
-> **O `revisor-integrador` ganha o dever.**
-
-**Esta é a fonte da decisão, e é a única.** Nada abaixo a deduz de medição. A medição fez o de
-sempre: mostrou que o dever não tinha chamador e ordenou as duas opções por custo e por risco —
-entre elas quem escolhe é o dono, porque o arquivo que recebe a linha,
-`research/governanca/papeis/revisor-integrador.md`, é governança protegida pelo item 1 da lista
-fechada de `research/governanca/protocolos/escalada-ao-dono.md` §1, que acrescenta *"nenhum papel
-do fluxo edita norma, nem a que descreve o próprio papel"*.
-
-## 1. Por que isto é decisão nova, e não emenda a `DEC-006`
-
-`DEC-006` §6d nomeia a pergunta e **declara não respondê-la**: *"Esta decisão diz **para onde** a
-oportunidade vai, não **quem** a leva"*, e a §9 dela repete que *"as perguntas 7.2 (quem move) e
-7.3 (o passivo já formado) seguem abertas"*. Emendar `DEC-006` para fechar a 7.2 exigiria
-reescrever o limite que ela própria declarou — apagar o registro de que, naquele dia, a pergunta
-ficou aberta de propósito. Um documento de decisão que se reescreve para cobrir a decisão
-seguinte deixa de servir para o que serve: dizer o que foi decidido **e o que não foi**.
-
-Então `DEC-006` fica como está, sem uma linha mudada, e esta decisão responde a §7.2 do dossiê de
-`T-167` citando-a como decisão-mãe. `DEC-006` continua sendo a que diz **para onde**; esta diz
-**quem leva**, e onde o dever fica escrito. A 7.3 — o passivo já formado — segue aberta, e esta
-decisão não a toca.
-
-## 2. A opção rejeitada, e o fato que a tirou
-
-A rejeitada era um **gancho automático na transição terminal de `tarefas.js`**. Dois fatos contra,
-os dois já publicados por `DEC-006`:
-
-| fato | onde está |
-|---|---|
-| `tarefas.js` **não escreve uma linha** em `research/oportunidades/` — só lê. O gancho seria acoplamento novo entre a máquina de tarefas e a fila de oportunidades | `DEC-006` §6d |
-| qualquer gancho depende do vínculo OP→tarefa, que hoje alcança **20 de 29** pares; o conserto da regex cega para grifo vem antes e leva a **29 de 29** | `DEC-006` §6e |
-
-Um gancho automático sobre vínculo cego moveria as que enxerga e deixaria caladas as que não
-enxerga — que é pior que não mover, porque a ausência deixa de ser visível.
-
-## 3. Por que o integrador, nas palavras da opção escolhida
-
-- **ele está no lugar exato do ato.** É ele quem faz a transição terminal
-  `em_conformidade → concluida`, e é a transição terminal que cria a órfã;
-- **é o último ator que olha para o par.** Lê a outbox da tarefa e a oportunidade de origem no
-  mesmo passo; depois dele ninguém mais está olhando;
-- **a norma já dizia que o dever era dele, e ele não tinha como saber.** A §5 de
-  `research/governanca/protocolos/oportunidades.md` já escrevia *"é ato de **quem conclui a
-  tarefa** — o `revisor-integrador`"*, mas o arquivo do papel não repetia, e
-  `research/governanca/DESPERTAR.md` manda o ator **não** procurar norma fora do arquivo do
-  próprio papel. O dever estava escrito num documento que o obrigado não lê.
-
-**O defeito que isto fecha:** enquanto a linha não existisse, o comando `sem-desfecho` existia e
-**não tinha chamador** — que é o defeito de `DEC-006` deslocado um nível, e não o defeito
-consertado.
-
-## 4. O que foi escrito, e onde
-
-Item **10** da lista de conferência (§1, *Ordem de verificação*) de
-`research/governanca/papeis/revisor-integrador.md`, mais o bloco de prosa que o explica logo
-abaixo do parágrafo da transição terminal, na forma que a escalada propôs:
-
-> se a tarefa nasceu de oportunidade, mova-a com
-> `oportunidades.js sem-desfecho --id OP-NNN --tarefa T-NNN --motivo ...` ou registre por que não
-
-O bloco de prosa carrega quatro coisas que a linha sozinha não carrega, e nenhuma delas é
-acréscimo de norma — são limites que já valiam:
-
-1. **a ordem é transicionar primeiro, mover depois.** O comando recusa enquanto a tarefa não
-   estiver `concluida`, e a aresta é uma só, `em_tarefa → sem_desfecho`, com qualquer outro
-   estado de origem recusado (`research/ferramentas/oportunidades.js`, função
-   `marcarSemDesfecho`);
-2. **"ou registre por que não" é parte do dever, não escape.** Dois casos legítimos de não mover:
-   a tarefa não nasceu de oportunidade, ou a oportunidade **foi** resolvida — e aí o caminho é
-   `oportunidades.js encerrar`, que exige apontar o artefato resolvedor;
-3. **`falhou` e `cancelada` continuam fora.** `DEC-006` §6b deixou as duas em aberto de propósito,
-   e o comando recusa nomeando a lacuna. Esta decisão **não** as estende: quem escolhe o dever não
-   escolheu a faixa;
-4. **o nome `sem_desfecho` é proposta ao dono, não decisão selada** (`DEC-006` §3, que preserva o
-   "ex." do texto dele). Se o dono selar outro identificador, a troca é substituição literal, e
-   nem o dever nem a aresta mudam com ela.
-
-## 5. O que esta decisão NÃO faz
-
-- **não move o estado de oportunidade nenhuma.** Em particular, `OP-651` continua `em_tarefa`:
-  ela é a instância auto-observada do defeito (`DEC-006` §7) e o critério de morte 4 dela proíbe
-  reetiquetá-la à mão. Encerrá-la é ato de outra rodada, depois que o conserto existir;
-- **não toca em código.** `tarefas.js`, `oportunidades.js`, `validar.js`, `painel/quadro.js` e o
-  schema ficam como `T-170` os deixou, e `T-170` está `concluida`;
-- **não toca no protocolo.** A §5 de `research/governanca/protocolos/oportunidades.md` já dizia
-  que o dever é do integrador; o buraco era o papel não repetir, e é o papel que muda;
-- **não fecha a 7.3** — o passivo já formado, as órfãs que já existem — nem a subfaixa
-  `falhou`/`cancelada` da 7.1. As duas seguem abertas;
-- **não cria tarefa nem encerra oportunidade.** Uma ordem por rodada: registra a norma e para.
-
-## 6. Como saber se falhou
-
-Se, daqui para frente, tarefa nascida de oportunidade continuar chegando a `concluida` com a
-oportunidade de origem em `em_tarefa`, o problema não é mais "o obrigado não sabia" — a linha
-está no arquivo que ele lê. Passa a ser uma de duas: o vínculo OP→tarefa é cego demais para ele
-descobrir que existe uma origem, ou o dever escrito não basta e o gancho automático da §2 volta à
-mesa depois do conserto do vínculo. As duas são medíveis, e nenhuma delas é esta decisão.
-
-## research/governanca/DEC-009-diretrizes-primarias.md
-
----
-id: DEC-009
-tipo_documento: governanca.decisao
-estado_documental: ativo
-autoria: Guilherme Farias Lima
-criado_em: 2026-09-08
-atualizado_em: 2026-09-08
----
-
-# DEC-009 — as três Diretrizes Primárias, e o que cede quando a norma existente conflita
-
-O dono decidiu, em 2026-09-08, por ordem direta:
-
-> vamos estabelecer Diretrizes primárias para o projeto inteiro
->
-> 1. Faça tudo para gerar pesquisa cientifica de ponta
-> 2. Todas as decisões devem considerar o item 1 e devem estar alinhados a ele
-> 3. O sistema é totalmente autônomo e não deve depender de decisões de um humano
-
-**Esta é a fonte da decisão, e é a única.** Nada abaixo a deduz de medição. O que a medição faz
-neste documento é outra coisa, e está separada com essa etiqueta: mostrar **onde** a norma
-existente conflita com as diretrizes, para que o documento possa dizer qual lado cede. A escolha
-de estabelecer as diretrizes, e a redação delas, é do dono.
-
-**Há uma segunda etiqueta, e ela aparece num lugar só:** `[juízo]`, no título da §4. É o único
-ato deste documento que as palavras do dono não contêm — a derrubada do item 1 da lista fechada é
-inferência deste papel, e a §4 diz por quê e como se reverte.
-
-## 0. Por que este documento é `DEC-009` e não `DEC-008`
-
-A ordem que chegou a este papel dizia `DEC-008`. **A mensagem do dono não nomeia identificador
-nenhum [medição].** Entre `14:00Z` e `15:00Z` de 2026-09-08 há exatamente uma entrada do dono na
-sessão, às `14:07:01.262Z`, e ela é o texto das três diretrizes citado acima — o `DEC-008` entrou
-na cadeia depois dela. Conferido no transcript da sessão, com o caminho dele na variável `T`
-(`~/.claude/projects/C--Users-guilh-projects-javascript-primos/46e8967e-2208-4b0f-bdc7-318bb1f7e944.jsonl`):
-
-```sh
-node -e "require('fs').readFileSync(process.env.T,'utf8').split('\n').filter(Boolean).map(JSON.parse).filter(o=>o.message&&o.message.role==='user'&&!o.isMeta&&typeof o.message.content==='string'&&o.timestamp>='2026-09-08T14:00'&&o.timestamp<'2026-09-08T15:00').forEach(o=>console.log(o.timestamp,JSON.stringify(o.message.content)))"
-```
-
-Isto não muda o argumento das três saídas abaixo, e muda quem o pediu: escolher o número é ato
-deste papel, não especificação do dono.
-
-**O identificador já estava ocupado quando esta rodada começou**, e não por engano:
-`research/governanca/DEC-008-piloto-de-frente-cientifica.md` foi criado
-em 2026-09-08 por outra sessão, com `criado_em: 2026-09-08`, cinco entradas no `.log.md`
-companheiro, e duas tarefas já criadas apontando para ele (`T-174` e `T-175`, ambas com
-`criado_em: 2026-09-08T14:02:4…Z`, conferidas por leitura do front matter de
-`research/tarefas/T-174/tarefa.md` e `research/tarefas/T-175/tarefa.md` às 14:10:30Z).
-
-As três saídas eram: reusar o número e colidir; renumerar o `DEC-008` existente; ou tomar o
-próximo livre. **A segunda está proibida pelo princípio de que estado passado não se reescreve** —
-é a mesma regra que `DEC-005` invocou para não reescrever `DEC-004` e que `DEC-007` invocou para
-não emendar `DEC-006`. A primeira produziria dois documentos com o mesmo `id` no front matter.
-Sobra a terceira, e ela é a que este documento toma. Conferido às 14:20:23Z com
-`find research -name "DEC-*.md" -not -name "*.log.md"`, que varre `research/` inteiro: os
-identificadores em uso iam de `DEC-001` a `DEC-008`, e três deles não moram lado a lado com os
-outros — `DEC-001` está em `research/governanca/decisoes/`, `DEC-002` em `research/migracao/` e
-`DEC-003` em `research/oportunidades/`. `DEC-009` era o primeiro livre.
-
-**Escolher o número é decisão do fluxo, e a diretriz 3 é exatamente o que autoriza tomá-la sem
-perguntar.** Se o dono quiser o outro número, ele reverte — é o que `DEC-004` §5 reserva a ele.
-
-## 1. O que "primárias" significa, e é a única coisa que este documento cria do zero
-
-As três não entram na pilha como mais uma norma. Elas **ordenam** a pilha:
-
-1. **Diretriz 1 é o fim.** Pesquisa científica de ponta é o que o sistema existe para produzir.
-   Toda a plataforma — fluxo, papéis, tarefas, oportunidades, zeladoria, este documento — é meio;
-2. **Diretriz 2 é o teste de alinhamento.** Toda decisão registrável declara como serve à
-   diretriz 1, e a que não conseguir declarar é decisão que precisa de outro motivo ou de não ser
-   tomada;
-3. **Diretriz 3 é a restrição de forma.** Nenhuma delas se cumpre por meio que dependa de decisão
-   humana, porque a dependência é o que trava a produção.
-
-**Onde qualquer norma existente conflitar com as três, a norma existente cede.** Este documento
-nomeia os conflitos que mediu; não afirma tê-los achado todos, e a §9 diz o que fazer com os que
-aparecerem depois.
-
-## 2. A diretriz 3 não é nova, e isso importa mais do que se ela fosse
-
-`DEC-004`, de 2026-08-12, já registra o dono dizendo, verbatim:
-
-> *"o sistema é totalmente autônomo, não pode depender de mim, eu vou ter minhas ideias e colocar
-> na fila de tarefas para serem realizadas pelos agentes"*
-
-e a §5 dela conclui, sobre o papel do dono: *"O dono não sai do sistema. Ele deixa de ser
-**dependência**: nada fica parado esperando por ele."*
-
-**Uma decisão que precisa ser tomada duas vezes não foi executada da primeira.** A diretriz 3 é a
-segunda vez. Este documento não a trata como norma nova: trata como constatação de que `DEC-004`
-não foi cumprida, e pergunta o que a impediu.
-
-### O que a impediu tem nome, data e texto
-
-`DEC-004` §5 fechou com uma exceção de uma linha: *"**Mudar norma continua sendo só dele.**"*
-Dois dias depois, `research/governanca/protocolos/escalada-ao-dono.md` (`criado_em: 2026-08-14`)
-transformou essa linha numa **lista fechada de cinco itens**, e o item 1 é:
-
-> 1. **Mudar norma** — `AGENTS.md`, `README.md`, as decisões `DEC-*`, os papéis
->    (`research/governanca/papeis/`), os protocolos (`research/governanca/protocolos/`) e os
->    demais documentos de `research/governanca/`. (…) Nenhum papel do fluxo edita norma, nem a
->    que descreve o próprio papel;
-
-O protocolo foi escrito **para reduzir** dependência — o próprio §1 dele registra que no dia em
-que foi escrito havia *"18 oportunidades rotuladas 'aguardando decisão do dono'"* — e reduziu.
-O item 1, porém, é largo: ele reserva ao dono todo o diretório `research/governanca/`, que é onde
-mora cada regra que o fluxo poderia querer ajustar sobre si mesmo. **É esse item que produziu a
-dependência que a diretriz 3 proíbe.**
-
-## 3. A dependência, medida — cinco casos vivos [medição]
-
-Cada um foi conferido nesta rodada, por leitura do arquivo citado. Em todos, o fluxo mediu,
-propôs, e **parou**.
-
-| # | caso | o que ficou parado | onde está escrito |
-|---|---|---|---|
-| 1 | nome do estado `sem_desfecho` | *"o nome `sem_desfecho` é proposta ao dono, não decisão selada"* | `DEC-007` §4, item 4; `DEC-006` §3 |
-| 2 | subfaixa `falhou`/`cancelada` | *"as duas seguem abertas"*, e ninguém pode decidir | `DEC-006` §6b e §9; `DEC-007` §5 |
-| 3 | uma linha em `papeis/revisor-integrador.md` | `DEC-007` inteiro existiu para autorizar **um item de lista** | `DEC-007` §1 |
-| 4 | restauração de `auditoria_r_crivo.cpp` | *"**O dono.** Não é escolha de estilo, é limite medido"* | `research/tarefas/T-173/outbox/restauracao-auditoria-r-crivo/pedido.md` §6 |
-| 5 | `OP-670` | oportunidade cujo critério de morte é *"Morre também se o dono decidir a subfaixa"* | `research/oportunidades/OP-670-…md` |
-
-Três observações que a tabela não carrega, e que mudam o peso dela:
-
-**O caso 1 já está em produção sem estar selado.** `research/schemas/oportunidade.schema.md:25`
-lê `estado: <aberta|aceita|em_tarefa|sem_desfecho|recusada|encerrada>` e a §5 de
-`research/governanca/protocolos/oportunidades.md:95` lê
-`aberta → aceita → em_tarefa → encerrada`, `em_tarefa → sem_desfecho`. As duas mudanças foram
-escritas em 2026-09-07 pela entrada 5 do `.log.md` do protocolo, papel `agente-cientifico`,
-origem `T-170`. Ou seja: **o item 1 da lista fechada já foi atravessado por um papel do fluxo**,
-com autorização de decisão do dono para a forma e sem selo para o identificador. A dependência
-não impediu a mudança; impediu apenas que ela ficasse formalmente resolvida.
-
-**O caso 3 é o mais caro, proporcionalmente.** `DEC-007` §1 registra que emendar `DEC-006` para
-fechar a pergunta seria reescrever o limite que ela declarou — então a linha de uma lista custou
-um documento de decisão inteiro, com histórico próprio.
-
-**O caso 5 é uma oportunidade que não tem executor possível.** `OP-670` declara, verbatim, *"Para
-quem registra: zero além deste documento. Nada a implementar aqui"*. Ela existe só para dar
-portador a uma decisão que nenhum papel pode tomar.
-
-## 4. O que fica decidido sobre o item 1 da lista fechada [juízo]
-
-**O item 1 cede.** A norma do projeto passa a ser editável pelo fluxo, pelo papel competente, com
-o mesmo rito que qualquer entrega — e a exceção que sobra está na §5.
-
-**Esta seção é a única coisa deste documento que as palavras do dono não contêm, e a etiqueta
-`[juízo]` está aqui por isso.** O dono escreveu que o sistema é totalmente autônomo e não deve
-depender de decisões de um humano; ele não escreveu que o item 1 da lista fechada de um protocolo
-cai. **A derrubada é inferência deste papel** — da diretriz 3 mais a medição da §3 —, e é o único
-ato deste documento que muda *quem pode editar norma*. Como toda inferência registrada, é
-**reversível pelo dono a qualquer momento e sem justificar**, que é o que `DEC-004` §5 lhe reserva.
-Se a inferência estiver errada, o erro é deste papel e não da diretriz.
-
-Isto **cumpre** `DEC-004`; não a revoga. `DEC-004` decidiu a autonomia e reservou "mudar norma"
-como a única dependência sobrevivente, chamando-a de *"assíncrona: nada espera por ela para
-rodar"*. A §3 acima mede que ela **não** é assíncrona: cinco itens esperam por ela agora. A
-diretriz 3 resolve a contradição a favor da autonomia, que é o que `DEC-004` decidiu primeiro.
-
-`DEC-004` fica **sem uma linha mudada**, como `DEC-005` e `DEC-007` fizeram com as suas
-decisões-mãe. Ela recebe anotação apontando para cá, e o texto original dela permanece como foi
-decidido.
-
-## 5. O risco que isto abre, e por que este documento NÃO o resolve
-
-`DEC-004` §2 já previu o modo de falha, e o texto dela é o enunciado exato do risco:
-
-> §2.5 existia para impedir uma coisa específica: **o sistema declarar verdadeiro aquilo que ele
-> próprio produziu.** Um agente que executa, revisa e promove o próprio resultado não é autônomo
-> — é auto-referente, e o registro que ele produz não vale nada.
-
-e, sobre revogar sem substituto:
-
-> revogá-la sem substituto deixaria um sistema que promove o próprio trabalho.
-
-`AGENTS.md` §2.5 repete a mesma advertência no fecho: *"**Mudar esta regra continua sendo
-exclusivo do dono.** Um sistema que reescreve o próprio gate de promoção contorna a barra por
-dentro."*
-
-**O risco, dito sem eufemismo:** com o item 1 caído, o mesmo fluxo que produz entregas pode
-editar `AGENTS.md` §2.5 — as quatro condições da barra de evidência — e afrouxá-la até que as
-próprias entregas passem. Isso não é abuso hipotético de um agente mal-intencionado: é o caminho
-de menor resistência de um sistema medido por trabalho concluído.
-
-**E o risco não para em `AGENTS.md` §2.5 — escopá-lo assim subdimensiona o que a §4 abriu.** O
-item 1 da lista fechada, verbatim em `escalada-ao-dono.md:20-25`, cobre *"`AGENTS.md`,
-`README.md`, as decisões `DEC-*`, os papéis (`research/governanca/papeis/`), os protocolos
-(`research/governanca/protocolos/`) e os demais documentos de `research/governanca/`"*. Ou seja:
-**a lista fechada mora dentro de um protocolo, e protocolos acabaram de virar editáveis pelo
-fluxo.** Três consequências, e nenhuma é hipótese:
-
-- **os itens 3, 4 e 5 que a §6 declara sobreviventes ficaram removíveis sem guardião.** O que os
-  mantém de pé, hoje, é o texto do próprio protocolo que o fluxo agora pode editar. A §6 diz que
-  eles sobrevivem à diretriz 3; não diz que sobrevivem a uma edição do arquivo onde moram;
-- **`PAPEIS.md` §7 está na mesma condição** — a lista de decisões reservadas ao dono é um
-  parágrafo em `research/governanca/PAPEIS.md`, coberto pelo mesmo item 1 que caiu;
-- **este documento também.** `DEC-009` é uma decisão `DEC-*` em `research/governanca/`. A cláusula
-  que declara a lacuna é removível pelo mesmo ato que a lacuna permite.
-
-**Hoje não há guarda nenhuma contra nada disso [medição].** Conferido às 14:18:59Z e reconferido
-às `00:37:23Z` de 2026-09-09 UTC com `grep -n "AGENTS" research/ferramentas/validar.js`: três
-ocorrências — linhas 491, 498 e 700 —, **todas em comentário**, e nenhuma regra de validação; as
-três citam `AGENTS.md` §2.4 ou um caveat, e nenhuma lê o conteúdo do arquivo. E, às `00:39:51Z`,
-`grep -n "escalada-ao-dono\|DEC-009\|PAPEIS" research/ferramentas/validar.js` devolve **seis**
-linhas, **todas de `PAPEIS`** — `escalada-ao-dono.md` e `DEC-009` têm **zero**. As de `PAPEIS.md`
-não guardam a §7: o validador lê o arquivo (linha 707) apenas para cruzar a **lista de papéis**
-contra os arquivos de `governanca/papeis/`, e não olha a lista de decisões reservadas ao dono. A
-única proteção das superfícies acima era o item 1 da lista fechada, e este documento acabou de
-derrubá-lo.
-
-### A resposta é do fluxo, e é isso que fica decidido
-
-Pela própria diretriz 3, **quem responde não é o dono**. Se a resposta ao risco fosse "o dono
-guarda a barra", a diretriz 3 estaria revogada no mesmo ato em que foi registrada, e a §4 seria
-uma troca de dependência por outra com o mesmo nome.
-
-Então esta decisão faz três coisas, e só três: **nomeia o risco** (acima), **declara que a
-resposta é do fluxo**, e **abre o item** abaixo — com portador, e com uma linha em `AGENTS.md`
-§2.5 que aponta para ele, porque um item aberto que ninguém lê não é aberto (§8). Ela **não
-escolhe** o substituto.
-
-### O item aberto — guardião da barra de evidência e da norma que a protege
-
-**Pergunta:** o que impede o fluxo de afrouxar **`AGENTS.md` §2.5, `escalada-ao-dono.md` §1 e
-este documento** para se aprovar, agora que nenhum ator externo guarda esses arquivos? É uma
-pergunta só, sobre três superfícies: as quatro condições da barra, a lista fechada que as
-protegia, e a decisão que declara a lacuna. `PAPEIS.md` §7 entra por reflexo, por ser projeção da
-lista fechada.
-
-**Candidatas nomeadas, nenhuma decidida.** Estão aqui para não serem redescobertas do zero, e
-nenhuma delas é escolha deste documento:
-
-- **(a) quórum maior para norma protegida** — alterar `AGENTS.md` §2.5 exigiria mais atores
-  distintos do que uma entrega comum. Custo: os atores existem? `DEC-005` já registrou que o
-  segundo refutador *"nunca foi construído"*;
-- **(b) refutador adversarial dedicado a mudança de norma** — um papel cuja única postura é
-  derrubar alterações de governança. É a Saída A de `DEC-005` §2, aplicada a outro alvo;
-- **(c) catraca: a barra só endurece** — mudança que remova ou enfraqueça qualquer das quatro
-  condições é recusada em código; mudança que acrescente condição passa pelo rito normal. É a
-  candidata mais barata de implementar e a mais fácil de contornar por reescrita da própria
-  catraca, e as duas coisas precisam ser medidas antes de escolher.
-
-**Critério de morte do item, e ele é falseável nos dois sentidos:**
-
-- **morre por resposta** — existe decisão registrada, com parecer de mérito do `revisor-critico` e
-  conformidade do `revisor-integrador`, que fixa o guardião das três superfícies sob a diretriz 3;
-- **morre por refutação** — é medido que a barra **já** tem guarda contra afrouxamento por agente:
-  uma verificação, em código ou em rito conferido, que recuse uma alteração de `AGENTS.md` §2.5
-  que remova ou enfraqueça qualquer das quatro condições. A medição de hoje devolve o contrário, e
-  o comando está acima;
-- **falha, e a falha é do sistema, não do item** — se `AGENTS.md` §2.5 for alterado com qualquer
-  das quatro condições enfraquecida **antes** de o guardião existir, o risco desta seção
-  materializou-se, e a alteração é revertida como primeira providência. O mesmo vale para as
-  outras duas superfícies: remover os itens 3, 4 ou 5 da lista fechada de `escalada-ao-dono.md`
-  §1, ou apagar esta seção, antes do guardião, é a mesma falha com outro alvo (§10).
-
-**Este item tem portador, e é `OP-681`** —
-`research/oportunidades/OP-681-guardiao-da-barra-de-evidencia-o-que-impede-o-fluxo-de-afrou.md`,
-`tipo: registro`, `papel_alvo: diretor`, criada nesta rodada com o enunciado, a medição e o
-critério de morte desta seção.
-
-A primeira versão desta seção o deixava **sem portador**, e chamava isso de deliberado. Um parecer
-adversarial mediu que era teste impossível: nada fora deste documento o mencionava, a §8 declarava
-que esta decisão não cria tarefa nem oportunidade, e nenhum bundle entrega decisão a quem acorda —
-logo **nenhum ator podia pegá-lo por construção**, e falhar o teste mediria ausência de entrada de
-fila, não ausência de autonomia. `OP-681` é o menor ato que torna o teste possível: um arquivo,
-nenhuma edição de norma.
-
-**O teste continua de pé, e agora mede o que promete.** Se ninguém pegar `OP-681`, **a diretriz 3
-falhou no primeiro teste** — porque o que ela promete é exatamente que um item aberto sem decisão
-humana encontre executor sozinho. Isso é observável, e a §10 diz como.
-
-## 6. Os outros quatro itens da lista fechada, um a um
-
-A diretriz 3 alcança cada um de forma diferente, e tratá-los em bloco esconderia isso.
-
-### Item 2 — "escrever em `legacy/`"
-
-**Caiu por desaparecimento do objeto [medição].** Conferido às 14:09Z: `ls -d legacy` devolve
-`No such file or directory`, e `git log -1 329f324e` devolve, em 2026-08-26,
-*"legacy/ excluida: 3.695 entradas saem, e o que era declarado ja mora em fontes-legadas/"*.
-
-O item 2 não é revogado por esta decisão; ele já não tinha referente havia treze dias. O que
-sobrou no lugar, e continua existindo:
-
-- **`fontes-legadas/`** — existe hoje, e é o que guarda o que era declarado;
-- **`research/migracao/propriedade.md`** — o Manifesto Canônico de Propriedade, com os hashes
-  legados. Ele é `tipo_documento: governanca.protocolo` e mora fora de `research/governanca/`,
-  então nunca esteve coberto pelo item 1; a proteção dele vem do item 2 por herança e de
-  `research/governanca/papeis/revisor-integrador.md:109`.
-
-**Esta decisão não estende o item 2 aos sucessores nem o retira deles.** O que ela diz é que a
-proteção de `fontes-legadas/` e de `research/migracao/propriedade.md` deixou de ter norma que a
-sustente por escrito e passou a depender de uma linha num arquivo de papel. Isso é lacuna, entra
-na §8, e o caso 4 da §3 é a instância viva dela.
-
-### Item 3 — originalidade final e publicação
-
-**Este item é de natureza diferente de todos os outros, e a diferença é: publicar é ato para fora
-do repositório, com o nome do dono.** Os itens 1, 2 e 4 são sobre quem pode escrever num arquivo
-deste repositório. O item 3 é sobre quem assina um trabalho perante terceiros. A diretriz 3 diz
-que o sistema não depende de decisão humana; ela não diz — e não poderia dizer — que o sistema
-pode assinar pelo autor.
-
-**Registro a dúvida e não a resolvo.** As duas leituras são defensáveis e nenhuma é dedutível do
-texto do dono:
-
-- **leitura estrita** — a diretriz 3 é geral e alcança o item 3 como alcança os outros; o fluxo
-  registra `originalidade_aprovada` pelo papel competente, e o dono veta;
-- **leitura por natureza do ato** — publicar e assinar são atos de autoria, não de operação, e
-  autoria é o que `research/migracao/propriedade.md` chama de *"Autor intelectual: Guilherme
-  Farias Lima"*. A diretriz 3 remove o dono do **caminho crítico da produção**; não o remove da
-  **autoria**.
-
-O que está fora de dúvida, e vale desde já: **nada que dependa do item 3 pode ficar parado por
-ele.** Trabalho que espere publicação continua sendo produzido, revisado e integrado; o que fica
-retido é o ato de publicar, não o de pesquisar. Se algum dia houver fila esperando por esse ato,
-isso é a dependência de volta, e aí a dúvida vira item com portador.
-
-### Item 4 — intenção irreconstruível
-
-**Este item sobrevive, e por um motivo que não é de autoridade.** O texto dele é: *"a decisão
-depende de saber o que o autor quis, e nenhum artefato registra isso"*.
-
-**Autonomia não cria a informação que falta.** Um sistema totalmente autônomo continua sem saber
-o que alguém quis em 2026-06 e não escreveu. Trocar quem decide não produz o dado ausente; produz
-um palpite com carimbo diferente.
-
-**O que o fluxo faz ao cair nesse caso, e isto fica decidido:** não escala e não para. Ele
-**declara a informação como ausente**, registra o que seria preciso saber para decidir, e escolhe
-entre (a) decidir pelo que os artefatos sustentam, marcando a decisão como tomada sob informação
-ausente, ou (b) fechar como não decidível, que é um desfecho e não uma espera. As duas saídas são
-registro; nenhuma é "aguardando o dono", que `escalada-ao-dono.md` §2 já declara não ser estado.
-O dono, se tiver a intenção na cabeça, a coloca na fila como qualquer outra fonte — que é
-exatamente o papel que `DEC-004` lhe deu.
-
-**Onde a marca é escrita, e ela não ganha campo novo [medição].** Conferido às `00:40:50Z` de
-2026-09-09 UTC:
-
-```sh
-grep -rn "informacao ausente\|informação ausente" research/schemas research/ferramentas
-```
-
-devolve **zero** — nenhum schema tem campo para isso e nenhuma ferramenta o pede. Então "decidir
-marcado" se escreve no campo que **já existe e já é obrigatório**: o **`motivo` da entrada do
-`.log.md`** do arquivo que a decisão mudou (protocolo
-`research/governanca/protocolos/historico-de-arquivo.md`) e, quando o desfecho é de oportunidade,
-o `--motivo` de `oportunidades.js encerrar` ou de `oportunidades.js sem-desfecho`, que a ferramenta
-grava no histórico no mesmo ato. O texto da marca é a frase *"decidido sob informação ausente"*
-seguida do que seria preciso saber. **Criar campo próprio é mudança de schema**, passa por tarefa e
-parecer, e não é ato desta decisão.
-
-### Item 5 — veto e reversão
-
-**Sobrevive intacto, e não é dependência.** O texto dele já diz: *"por iniciativa dele, a qualquer
-momento, sem justificar. **Nunca são esperados.**"* `DEC-004` §5 registra a mesma coisa na tabela
-de atos do dono.
-
-Um ato que nunca é esperado não trava nada — é a definição de não ser dependência. O veto é o que
-torna a autonomia segura de conceder, porque cobre o erro que ela vai cometer. **A diretriz 3 não
-o toca**, e este documento tampouco.
-
-## 7. Diretrizes 1 e 2, e onde elas mordem [medição]
-
-As diretrizes 1 e 2 são novas. Elas não mudam quem decide; mudam **por que** se decide, e o teste
-mais duro delas é o trabalho recente do próprio sistema.
-
-**Medido por mim em 2026-09-08, entre 14:10:30Z e 14:15:29Z**, com comandos reprodutíveis a
-partir da raiz do repositório:
-
-```sh
-# A — tarefas criadas em 07 e 08/set, por classe
-grep -l -E '^criado_em: 2026-09-0[78]' research/tarefas/T-*/tarefa.md \
-  | xargs grep -h '^classe:' | sort | uniq -c
-
-# B — oportunidades criadas em 07 e 08/set, por tipo
-grep -l -E '^criado_em: 2026-09-0[78]' research/oportunidades/OP-*.md \
-  | grep -v '\.log\.md' | xargs grep -h '^tipo:' | sort | uniq -c
-
-# C — tarefas em estado terminal com atualizacao em 07 e 08/set, por classe
-grep -l -E '^atualizado_em: 2026-09-0[78]' research/tarefas/T-*/tarefa.md \
-  | xargs grep -l -E '^estado_operacional: (concluida|falhou|cancelada)' \
-  | xargs grep -h '^classe:' | sort | uniq -c
-
-# D — itens de zeladoria criados em 07 e 08/set
-grep -l -E '^criado_em: 2026-09-0[78]' research/zeladoria/Z-*.md \
-  | grep -v '\.log\.md' | wc -l
-```
-
-| grandeza | valor | comando |
-|---|---:|---|
-| tarefas criadas na janela, classe `plataforma` | **12** | A |
-| tarefas criadas na janela, classe `pesquisa` | **2** | A |
-| oportunidades criadas na janela, tipo `defeito` | **31** | B |
-| oportunidades criadas na janela, tipo `pesquisa` | **2** | B |
-| oportunidades criadas na janela, tipo `registro` | **2** | B |
-| tarefas em estado terminal com `atualizado_em` na janela, `plataforma` | **5** | C |
-| tarefas em estado terminal com `atualizado_em` na janela, `pesquisa` | **2** | C |
-| itens de zeladoria criados na janela | **9** | D |
-
-**A leitura, e ela inclui a correção da minha própria hipótese de partida.** Entrei nesta rodada
-com a afirmação de que a sessão de 07/08 de setembro produziu *"nenhum item de pesquisa"*. **A
-medição a derruba em parte, e o número correto fica publicado:** as duas tarefas de classe
-`pesquisa` que aparecem **em estado terminal com atualização na janela** são `T-109` e `T-148`, e
-há duas de pesquisa criadas
-(`T-168`, `T-169`, ambas em `criada` às 14:10:57Z — criadas e nunca despachadas). A afirmação
-verdadeira é mais fraca e mais útil: **na criação, plataforma supera pesquisa por 12 a 2, e
-oportunidade de defeito supera oportunidade de pesquisa por 31 a 2.** Ciência aconteceu na
-janela; o que a janela criou foi predominantemente plataforma.
-
-**Limite declarado desta medição:** ela conta documentos, não esforço. Uma tarefa de pesquisa
-concluída pode ter custado mais rondas que dez de plataforma criadas — `DEC-008` §1 mediu
-exatamente isso para `T-109` e `T-148` (14 e 22 rondas). Contar documentos é o instrumento barato,
-e é o que sustenta a afirmação sobre **criação**, não sobre custo nem sobre valor.
-
-**Segundo limite, e é do comando C.** Ele filtra por `atualizado_em`, então prova **terminal com
-atualização na janela** — não *"chegou a terminal na janela"*. Uma tarefa concluída antes e apenas
-tocada depois entra na contagem, e o front matter não guarda a data da transição. O rótulo da
-tabela foi corrigido para o que o comando prova. As duas afirmações fortes desta seção — 12 a 2 na
-criação de tarefas, 31 a 2 na de oportunidades — vêm de A e B, que filtram por `criado_em` e não
-dependem disso.
-
-### O que isso significa daqui para a frente, e o que ele NÃO significa
-
-Sob a diretriz 2, cada um desses itens teria de mostrar como serve à diretriz 1 — e mostrar não é
-recitar: é dizer qual pesquisa fica possível, ou mais barata, ou mais confiável, por causa dele.
-Boa parte da plataforma passa nesse teste com folga (`T-173` devolve evidência a um claim;
-`DEC-008` existe para a frente científica não perder a vez). Alguma não passa, e a diretriz 2 diz
-que essa precisa de outro motivo ou de não ser criada.
-
-**Isto estabelece norma daqui para a frente, e não retrata trabalho passado.** Nenhum item da
-janela é rejulgado, nenhum é reclassificado, nenhum estado muda. Trabalho feito sob a norma de
-ontem foi feito corretamente sob a norma de ontem — reescrever isso seria o mesmo erro que
-`DEC-005` §5 e `DEC-007` §1 se recusaram a cometer.
-
-## 8. O que esta decisão NÃO faz
-
-- **não reescreve `escalada-ao-dono.md`, `PAPEIS.md` nem papel nenhum, e escreve de `AGENTS.md`
-  uma linha só.** Ela decide, e nomeia o que tem de mudar (§9). A propagação vai por tarefa, com
-  parecer de mérito e conformidade, e é a próxima rodada — inclusive porque a §5 acabou de declarar
-  que não existe guarda alguma sobre `AGENTS.md`, e a primeira mudança de norma feita sob a
-  diretriz 3 não deveria ser feita às pressas pelo mesmo ator que a autorizou. **A exceção, e é
-  uma:** o último parágrafo de `AGENTS.md` §2.5 recebeu uma linha que aponta para `OP-681` e para o
-  §10 daqui. Ela **não toca nas quatro condições**, não afrouxa nada e não reescreve a frase
-  *"mudar esta regra continua sendo exclusivo do dono"* — só registra, no arquivo que o item
-  protege, que a guarda dele caiu e onde a substituta está sendo decidida. Sem ela a cláusula da §9
-  linha 2 não alcançaria ninguém: `DEC-009` aparecia em dois arquivos (ela e o `.log.md`),
-  `montar-contexto.js` não entrega decisão a bundle nenhum (`grep -c "DEC-"` devolve **0**), e os
-  **8** arquivos de papel abrem com *"Não procure norma fora dele"* — medições de `OP-681`. Uma
-  linha no arquivo que o próprio ator vai editar é o único lugar que ele lê;
-- **não revoga `DEC-004` — a cumpre.** `DEC-004` decidiu a autonomia; a exceção "mudar norma"
-  era a única dependência que ela deixou de pé, e a §3 mede que essa exceção deixou de ser
-  assíncrona. `DEC-004` não muda uma linha e recebe anotação;
-- **não decide o substituto da barra** (§5), **nem a subfaixa `falhou`/`cancelada`** (`DEC-006`
-  §6b), **nem o nome `sem_desfecho`** (`DEC-006` §3). Nomeia quem decide agora — o fluxo, pelo
-  papel competente — e por qual porta: tarefa com critério de morte, parecer de mérito,
-  conformidade, registro;
-- **não cria tarefa, não move estado de nada, e cria exatamente dois portadores.** `OP-681` — o
-  item aberto da §5, que sem portador era teste impossível (a §5 explica). E `Z-067`, item de
-  zeladoria sobre `research/governanca/DEC-008-piloto-de-frente-cientifica.md:20`, achado de
-  passagem nesta rodada: o bloco apresentado como verbatim do dono é reformulação escrita pelo
-  fluxo. **Este documento não conserta `DEC-008`** — `DEC-008` é de outra sessão, foi decidida hoje
-  e tem `T-174` e `T-175` em voo; `Z-067` nomeia o menor conserto e quem o pegar decide se
-  `resolver` ou `promover`. Fora esses dois arquivos, nada é criado: `OP-018`, `OP-632`, `OP-670`,
-  `RC-T-159-r2` e `T-161` ficam como estão, e nenhuma oportunidade muda de estado;
-- **não toca em código.** Nenhuma ferramenta muda por este ato;
-- **não muda** rito de revisão, gates de promoção, separação de atores, classes de tarefa, a
-  barra de `AGENTS.md` §2.5, nem o papel do dono como fonte e veto;
-- **não afirma ter achado todos os conflitos.** Achou os que mediu.
-
-## 9. O que tem de mudar na propagação, e nada disto é feito aqui
-
-Lista nomeada, para a rodada seguinte. Cada item é uma mudança de norma, e cada um passa por
-tarefa e parecer como qualquer entrega.
-
-**Uma exceção, e ela está declarada aqui e na §8:** a linha de ponteiro no último parágrafo de
-`AGENTS.md` §2.5 **já foi escrita nesta rodada**, porque sem ela a cláusula de contenção da linha
-2 não alcançaria ator nenhum — e uma cláusula que não alcança ninguém não contém nada. Ela não
-faz o que a linha 2 manda fazer; só aponta.
-
-| # | arquivo | o que muda |
-|---|---|---|
-| 1 | `research/governanca/protocolos/escalada-ao-dono.md` §1 | item 1 sai da lista fechada (§4 deste documento); item 2 perde o referente `legacy/` (§6); item 3 fica com a dúvida da §6 registrada; itens 4 e 5 ficam, com o item 4 ganhando o que o fluxo faz (§6) |
-| 2 | `AGENTS.md` §2.5, último parágrafo | *"Mudar esta regra continua sendo exclusivo do dono"* deixa de ser verdade e passa a apontar para o guardião da §5. **A linha que aponta para `OP-681` já foi escrita nesta rodada** (§8, exceção declarada); o que falta é a frase em si, e ela **não se altera antes de o guardião existir** — até lá, enfraquecer qualquer das quatro condições é a falha do §10 |
-| 3 | `research/governanca/PAPEIS.md` §7 | a lista de decisões reservadas ao dono perde "alteração de governança protegida"; e a menção a *"escrita em `legacy/`"* cita diretório que não existe desde 329f324e |
-| 4 | `research/governanca/DEC-004-autonomia-total.md` | anotação posterior apontando para cá, sem reescrever a §5 |
-| 5 | `research/governanca/papeis/*.md` | **nenhum papel declara não poder editar norma [medição]** — a proibição só existe em `escalada-ao-dono.md` §1 e `PAPEIS.md` §7, que são as linhas 1 e 3 desta tabela. O que muda nos papéis é outra coisa: os **8** arquivos abrem com *"Não procure norma fora dele"*, então quem passa a poder editar norma tem de ler a autorização **no arquivo do próprio papel**, ou ela não existe para ele. À parte disso, `revisor-integrador.md:109` retém o caso 4 da §3 — mas por proibir escrita em `research/migracao/propriedade.md`, que é propriedade e não norma |
-| 6 | onde a diretriz 2 morde | o critério de criação de tarefa e de triagem de oportunidade passa a exigir a declaração de alinhamento à diretriz 1 (§7) |
-| 7 | `research/governanca/DEC-008-piloto-de-frente-cientifica.md` §2, item 2 | a admissão da frente depende do dono, e isso é a dependência que a diretriz 3 proíbe — ver nota abaixo |
-
-**Sobre a linha 7, e ela merece cuidado porque `DEC-008` foi decidida hoje.** O item 2 dela diz que
-a frente é declarada *"Num único arquivo, `research/governanca/piloto-frente-admitida.md`, escrito
-só pelo dono, por ser governança protegida"*, e que *"Direção e planejamento conferem a prontidão
-antes; o dono admite"*. Sob a diretriz 3 isso é dependência: enquanto o dono não admitir, o piloto
-não começa, e `DEC-008` §4 registra que o arquivo ainda não existe.
-
-**Duas partes de `DEC-008` NÃO são alcançadas, e a distinção é a mesma da §6 deste documento.** A
-primeira é a §8 dela — *"O piloto termina (…) por remoção do arquivo do item 2 pelo dono, a
-qualquer momento e sem justificar (`DEC-004` §5)"*: isso é o item 5, veto, e sobrevive intacto. A
-segunda é a escolha dos parâmetros do piloto, que `DEC-008` marca `[juízo]` do dono — juízo do
-dono como **fonte** é o que `DEC-004` preservou, e a diretriz 3 não o remove.
-
-**Um segundo defeito de `DEC-008` foi achado nesta rodada, e está em `Z-067`, não aqui.** O bloco
-da linha 20 dela, apresentado no formato do verbatim do dono logo após *"O dono decidiu"*, é
-**reformulação escrita pelo fluxo**: a frase aparece pela primeira vez num `tool_use:Write` do
-assistente às `13:28:16.761Z`, e o verbatim real, às `13:24:28.503Z`, é *"escreva a decisão do
-piloto nas normas"* — os dois comandos que provam isso estão em `Z-067`. Não tem relação com a
-linha 7 acima, que é sobre dependência, e **não é consertado aqui**: `DEC-008` é de outra sessão,
-foi decidida hoje e tem `T-174` e `T-175` em voo. `Z-067` nomeia o menor conserto.
-
-**Esta decisão não altera `DEC-008` nem admite frente alguma.** Ela nomeia o conflito para a
-rodada que propagar, e é essa rodada que decide se a admissão passa ao papel competente, se o
-piloto segue como o dono o escreveu, ou se as duas coisas convivem — `DEC-008` é piloto com prazo,
-e a diretriz 3 é norma sem prazo, o que é exatamente o tipo de tensão que se resolve com parecer e
-não por dedução aqui.
-
-**Duas correções menores achadas de passagem, e que entram no mesmo lote [medição].** Conferido
-às 14:15:51Z com `busca-literal.js` sobre `research/governanca/PAPEIS.md`: a expressão
-"governanca protegida" aparece **uma** vez, na **linha 208**, que está sob `## 7. Dono` — mas
-`escalada-ao-dono.md` §1 cita *"o que `PAPEIS.md` §8 chama de governança protegida"*, e a §8 de
-`PAPEIS.md` é `Segregacao minima`. A referência cruzada aponta para a seção errada. E a mesma
-linha 208 cita `legacy/`.
-
-**As duas foram reconferidas por um parecer adversarial e ficam nomeadas no lote**, e não
-dissolvidas na prosa: a **(i)** corrige `escalada-ao-dono.md:22` — trocar *"`PAPEIS.md` §8"* por
-*"`PAPEIS.md` §7"* —, e entra na **linha 1** desta tabela; a **(ii)** tira `legacy/` de
-`PAPEIS.md:208`, e entra na **linha 3**. Nenhuma das duas é decisão: são referências a seção e a
-diretório que não existem como escritos.
-
-**A medição que sustenta a linha 5 [medição].** Conferida às `00:42:43Z` de 2026-09-09 UTC:
-
-```sh
-node research/ferramentas/busca-literal.js buscar \
-  --termo "editar norma" --termo "edita norma" \
-  --termo "governanca protegida" --termo "governança protegida" \
-  --em research/governanca/papeis
-```
-
-devolve *"zero ocorrencias para as consultas declaradas em 16 arquivo(s), COM controle positivo
-'governanca' reencontrado"* — o controle positivo é o que separa ausência de busca quebrada. É por
-isso que a linha 5 mudou de "os papéis que declaram não poder editar norma" para o que existe.
-
-## 10. Como saber se falhou
-
-- **falha se a dependência voltar com outro nome.** Se, daqui para a frente, aparecer documento
-  novo cujo desfecho declarado seja "decisão do dono" fora dos itens 3, 4 e 5 da lista fechada, a
-  §4 não pegou. É medível pelo mesmo caminho da §3: procurar, em `research/`, itens não terminais
-  cujo bloqueio nomeie o dono;
-- **falha se `OP-681` não for pego.** A metade "existe documento com portador e critério de morte
-  enunciando a pergunta do guardião" já está satisfeita nesta rodada e não mede mais nada — era
-  medir ausência de entrada de fila, e não ausência de autonomia. O que resta é a metade que
-  importa: `OP-681` sai de `aberta` por decisão de papel do fluxo, **sem entrada do dono**?
-  Medida: `node research/ferramentas/oportunidades.js listar --estado aberta | grep OP-681` — se
-  ela seguir aberta enquanto a fila anda, a autonomia não pegou o item que a própria decisão criou,
-  e é precisamente a autonomia não funcionando;
-- **falha, e é a falha grave, se a barra afrouxar — ou se a norma que a protegia sumir.** Se
-  qualquer das quatro condições de `AGENTS.md` §2.5 for removida ou enfraquecida antes de o
-  guardião existir, o risco que a §5 nomeou se materializou. Medida: comparar as quatro condições
-  contra o texto de `DEC-005` §3, que as fixa. **E o mesmo vale para as outras duas superfícies da
-  §5:** se os itens 3, 4 ou 5 da lista fechada de `escalada-ao-dono.md` §1 forem removidos, ou se a
-  §5 deste documento for apagada, antes de o guardião existir, é a mesma falha com outro alvo.
-  Medida: `git log -p` sobre os dois arquivos, contra o texto que a §6 e a §5 fixam aqui. Em todos
-  os casos a providência é a mesma: reverter primeiro;
-- **falha se a diretriz 2 virar recitação.** Se toda tarefa nova passar a carregar um parágrafo de
-  alinhamento à diretriz 1 e a proporção medida na §7 não se mover, o parágrafo é decorativo — é o
-  mesmo teste que `DEC-004` §6 aplicou ao critério de morte, e ele passou lá porque foi medido.
-
-Nenhum desses desfechos é esta decisão errando. Todos são o que ela existe para tornar visível.
-
-## research/governanca/DEC-010-o-quorum-de-norma-escala-com-o-nivel-dela.md
-
----
-id: DEC-010
-tipo_documento: governanca.decisao
-estado_documental: ativo
-autoria: Guilherme Farias Lima
-criado_em: 2026-09-08
-atualizado_em: 2026-09-08
----
-
-# DEC-010 — o quórum para alterar norma escala com o nível dela; o desenho continua sendo do fluxo
-
-O dono decidiu a **direção** da resposta ao item aberto de `DEC-009` §5 — o guardião da barra
-de evidência. Este documento registra essa direção, nomeia as restrições que qualquer desenho
-terá de satisfazer, e **aponta `OP-681` para cá**. Ele não desenha o mecanismo, não escolhe
-número nenhum e não move estado de nada.
-
-## 0. Por que este documento é `DEC-010`
-
-Conferido às `00:57Z` de 2026-09-09 UTC com `find research -name "DEC-*.md" -not -name "*.log.md"`,
-que varre `research/` inteiro: os identificadores em uso vão de `DEC-001` a `DEC-009`, e três não
-moram lado a lado com os outros — `DEC-001` em `research/governanca/decisoes/`, `DEC-002` em
-`research/migracao/` e `DEC-003` em `research/oportunidades/`. **`DEC-010` é o primeiro livre**, e
-foi tomado pelo mesmo caminho que `DEC-009` §0 registrou: primeiro livre, sem renumerar nada.
-
-## 1. A decisão do dono, verbatim
-
-Em 2026-09-08:
-
-> o sistema deve ser totalmente alterável pelos agentes, porém precisamos criar mecanismos para
-> alterações de normas mais importantes, exemplo: quanto maior o nível da norma mais agentes
-> independentes de concordar com a alteração
-
-Não há paráfrase disto neste documento. Onde o texto acima acaba, começa inferência deste papel,
-e ela está etiquetada.
-
-## 2. O que ela responde, e por que é direção e não desenho
-
-`DEC-009` §5 abriu uma pergunta com portador em
-`research/oportunidades/OP-681-guardiao-da-barra-de-evidencia-o-que-impede-o-fluxo-de-afrou.md`
-(`aberta`, `tipo: registro`, `papel_alvo: diretor`), e nomeou três candidatas sem escolher
-nenhuma. A decisão acima **fixa a família da resposta**: é a candidata **(a)** de `DEC-009` §5 —
-*"quórum maior para norma protegida"* — com uma diferença que muda o objeto:
-
-- `DEC-009` §5 (a) descrevia um degrau: `AGENTS.md` §2.5 exigiria "mais atores distintos do que
-  uma entrega comum". Binário — protegida ou comum;
-- a decisão do dono é **graduada**: *"quanto maior o nível da norma mais agentes independentes"*.
-  Existe uma escala de níveis, e o quórum é função dela.
-
-Isso descarta nada. As candidatas **(b)** — refutador dedicado a mudança de norma — e **(c)** — a
-catraca que só endurece — continuam disponíveis, e podem inclusive ser o que preenche um degrau
-da escala. O que a decisão fecha é a **forma** da resposta, não o seu conteúdo.
-
-**E não é o desenho [juízo].** Quantos níveis existem; que arquivo entra em cada um; quantos
-atores cada nível pede; o que conta como "independente"; se a cobrança é de código ou de rito
-conferido; e o que acontece quando não há atores elegíveis suficientes — **nada disso está
-decidido, e nada disso é decidido aqui**. A §7 lista essas perguntas exatamente como estão.
-
-## 3. O dono aqui é fonte, não gate — e a leitura contrária é a errada
-
-A leitura óbvia deste documento é a errada: *"o dono respondeu `OP-681`, logo a dependência
-humana voltou, logo `DEC-009` §4 se desfez em um dia."* Não é o que aconteceu, por três razões
-que não dependem de boa vontade.
-
-1. **`DEC-004` §5 reserva ao dono vetar e reverter *"a qualquer momento, sem justificar"*.** Ele
-   falar sobre norma é o exercício dessa reserva, não a revogação da autonomia. `DEC-009` §4
-   escreveu a mesma coisa sobre a própria inferência dela: *"reversível pelo dono a qualquer
-   momento e sem justificar, que é o que `DEC-004` §5 lhe reserva"*.
-2. **Gate é quem precisa ser esperado. Fonte é quem é lido quando fala.** Nada esperava por esta
-   decisão: `OP-681` foi criada ontem com enunciado, medição e critério de morte próprios, e
-   estava pegável por qualquer ator do fluxo antes desta frase existir. Se o dono não tivesse
-   dito nada, o item seguiria vivo e o desenho seria escolhido pelo fluxo — que é precisamente o
-   que `DEC-009` §10 mede.
-3. **O que ele deu não fecha `OP-681`.** Uma direção sem números não é uma decisão implementável:
-   ela recorta o espaço de desenho e deixa dentro dele todo o trabalho que `OP-681` compra —
-   parecer de mérito do `revisor-critico` e conformidade do `revisor-integrador` sobre um
-   mecanismo concreto. O critério de morte de `OP-681` continua **não satisfeito**.
-
-**Consequência operacional, dita para não ser inferida ao contrário:** `OP-681` **continua
-`aberta`**, continua com `papel_alvo: diretor`, e quem a tria é o planejador, não este documento
-e não o dono. O teste de `DEC-009` §10 — *"`OP-681` sai de `aberta` por decisão de papel do
-fluxo, **sem entrada do dono**?"* — segue de pé e agora é mais nítido, porque a direção reduziu o
-espaço e não a autoria: se o item continuar parado com o espaço já recortado, o que falhou é a
-autonomia, e não a falta de rumo.
-
-## 4. Restrição 1 — o quórum pode pedir atores que não existem [medição]
-
-Um esquema graduado só é executável se os atores que ele pede existirem. O precedente contra é
-direto e está registrado: a condição 3 original de `DEC-004` §3 pedia dois refutadores, e a
-anotação posterior em `DEC-004:62-68` diz, **verbatim**:
-
-> O texto original fica registrado como foi decidido, e não é reescrito. O que ele descreve —
-> dois atores **cada um instruído a refutar** — nunca foi construído: o segundo ator é o
-> `revisor-integrador`, e o eixo dele é rito, não mérito.
-
-**Correção de citação, e ela não emenda nada [medição].** `DEC-009` §5 atribui esse *"nunca foi
-construído"* a `DEC-005`. A frase não está lá: conferido às `00:58Z` de 2026-09-09 UTC com
-`node research/ferramentas/busca-literal.js buscar --termo "nunca foi constru" --termo "segundo
-refutador" --em research/governanca`, que devolve 6 ocorrências — a única com *"nunca foi
-construído"* é `DEC-004:64`, e as de `DEC-005` (linhas 42, 53 e 114) dizem *"construir o segundo
-refutador"* como saída disponível, não como registro de ausência. O conteúdo que `DEC-009`
-afirmou é verdadeiro; a origem é `DEC-004`, anotada por `DEC-005`. **`DEC-009` não é reescrita
-por isto** — estado passado não se reescreve —, e quem for desenhar o mecanismo cita a linha
-certa.
-
-**Quantos atores distintos o acervo realmente exibe [medição].** Medido por mim às `00:59:12Z` de
-2026-09-09 UTC, a partir da raiz do repositório, sobre os eventos `tarefa.transicao` de
-`research/tarefas/*/eventos/` — script salvo em arquivo e rodado com `node`:
-
-```js
-// conta atores distintos em transicoes de tarefa, por janela, e colapsa
-// sub-agente-N-x em agente-N (linhagem declarada). Rodar da raiz do repo.
-const fs = require('fs'), path = require('path');
-const raiz = 'research/tarefas';
-const linhagem = a => (a.match(/^sub-(agente-\d+)-/) || [, a])[1];
-const janela = dias => {
-  const corte = new Date(Date.now() - dias * 864e5).toISOString();
-  const rotulos = new Set(); let n = 0;
-  for (const t of fs.readdirSync(raiz)) {
-    const dir = path.join(raiz, t, 'eventos');
-    if (!fs.existsSync(dir)) continue;
-    for (const f of fs.readdirSync(dir)) {
-      if (!f.endsWith('.md')) continue;
-      const fm = fs.readFileSync(path.join(dir, f), 'utf8').split('\n---')[0];
-      if ((fm.match(/^tipo_evento: (.+)$/m) || [])[1] !== 'tarefa.transicao') continue;
-      const q = (fm.match(/^ocorrido_em: (.+)$/m) || [])[1];
-      const a = (fm.match(/^ator: (.+)$/m) || [])[1];
-      if (!q || !a || q < corte) continue;
-      n++; rotulos.add(a.trim());
-    }
-  }
-  const raizes = new Set([...rotulos].map(linhagem));
-  console.log(`janela=${dias}d corte=${corte} transicoes=${n} rotulos=${rotulos.size} linhagens=${raizes.size}`);
-  console.log('  ' + [...raizes].sort().join(' | '));
-};
-console.log('agora_utc=' + new Date().toISOString());
-janela(30); janela(7);
-```
-
-Saída, verbatim:
-
-```text
-agora_utc=2026-09-09T00:59:12.597Z
-janela=30d corte=2026-08-10T00:59:12.599Z transicoes=1667 rotulos=90 linhagens=35
-  agente-1 | agente-2 | agente-3 | agente-4 | agente-5 | agente-7 | agente-9 | arquiteto | auditoria-externa | codex-root | critico-m | critico-n | diretor | diretor-g | diretor-h | executor-k | executor-l | integrador-o | integrador-p | montador-i | montador-j | opus-rodada-1 | opus-rodada-2 | opus-rodada-3 | opus-rodada-4 | opus-rodada-5 | saneamento-a | saneamento-b | saneamento-c | saneamento-d | saneamento-e | saneamento-f | sub-auditoria-critico | sub-auditoria-executor | sub-auditoria-integrador
-janela=7d corte=2026-09-02T00:59:12.764Z transicoes=323 rotulos=37 linhagens=6
-  agente-1 | agente-2 | agente-3 | auditoria-externa | diretor | sub-auditoria-integrador
-```
-
-**Os três números dizem coisas diferentes, e o teto do desenho é o menor deles.**
-
-- **90 rótulos distintos em 30 dias** é o número generoso. Ele conta `sub-agente-1-u` e
-  `sub-agente-1-v` como dois, e a §6 mostra por que isso é exatamente o que não se pode fazer;
-- **35 linhagens distintas em 30 dias**, colapsando `sub-agente-N-x` em `agente-N`. Ainda
-  generoso: inclui rótulos de rodada única (`opus-rodada-3`, `agente-9`, `diretor-h`) que não
-  estão disponíveis para serem convocados amanhã;
-- **6 linhagens distintas em 7 dias** — `agente-1`, `agente-2`, `agente-3`, `auditoria-externa`,
-  `diretor` e `sub-auditoria-integrador` — sobre 323 transições. **Este é o teto real.**
-
-Consequência, e é aritmética e não opinião: um nível que peça **4 atores independentes** consome
-quatro sextos do pool medido dos últimos 7 dias, **antes** das guardas de separação de
-`research/ferramentas/tarefas.js`, que já reservam executor, crítico e integrador distintos por
-entrega. Um nível que peça mais do que isso **trava** — não porque o desenho seja ruim, mas
-porque o quórum é inatingível, e norma inatingível é norma que não se altera nem para melhor.
-Quem desenhar escolhe entre baixar o número, ampliar o pool, ou declarar o travamento como
-efeito desejado; **este documento não escolhe**, e registra que a escolha existe.
-
-## 5. Restrição 2 — o laço: o mecanismo que protege norma **é** norma
-
-O mecanismo pedido pela decisão do dono será escrito em algum lugar — um arquivo de
-`research/governanca/`, uma regra em `research/ferramentas/validar.js`, uma guarda em
-`tarefas.js`, ou os três. **Todos esses lugares são, eles próprios, norma alterável pelo fluxo**,
-pela mesma `DEC-009` §4 que criou o problema. Logo o mecanismo tem um nível na sua própria
-escala, e a pergunta não é retórica: **qual?**
-
-O modo de falha é específico e barato:
-
-> se o mecanismo não estiver no nível mais alto da escala que ele mesmo define, **afrouxar a
-> barra deixa de ser um ato caro e passa a ser dois atos baratos**: primeiro se rebaixa o
-> mecanismo — que está num degrau que pede poucos atores —, depois se afrouxa `AGENTS.md` §2.5
-> com o quórum já reduzido.
-
-É o mesmo defeito que `DEC-009` §5 nomeou para a candidata (c): *"a mais fácil de contornar por
-reescrita da própria catraca"*. A decisão graduada não o resolve — ela o **generaliza**, porque
-agora há uma escala inteira de degraus baratos por onde descer.
-
-**Isto é restrição de desenho, não decisão deste papel [juízo].** Este documento **não** decreta
-que o mecanismo está no nível máximo: decretar isso seria escolher um número, e escolher número é
-o que a §7 deixa aberto. O que fica registrado é a **condição de adequação**: qualquer desenho
-proposto para `OP-681` tem de dizer, explicitamente, em que nível ele se coloca e por que esse
-nível fecha o laço em vez de abri-lo. Um desenho que não responda isso está incompleto, e o
-`revisor-critico` tem aqui um ataque pronto.
-
-Vale notar o alcance: `DEC-009` §5 já registrou que a própria `DEC-009` está sob o risco que ela
-nomeia — *"a cláusula que declara a lacuna é removível pelo mesmo ato que a lacuna permite"*.
-**Esta `DEC-010` herda a mesma condição**, e não há como não herdar: é o laço, e nomeá-lo é tudo
-que se pode fazer sem desenhar o mecanismo.
-
-## 6. Restrição 3 — "independente" precisa de definição operacional, e há precedente vivo
-
-A decisão do dono diz *"agentes independentes"*. O acervo não define "independente" em lugar
-nenhum executável: `tarefas.js` enforça **distinção de rótulo** — `SEPARACAO_VIOLADA`,
-`QUORUM_INSUFICIENTE` —, e rótulo distinto não é independência. A medição da §4 mostra a
-distância entre as duas coisas: 90 rótulos colapsam em 35 linhagens, e em 6 na janela curta.
-
-**Há precedente vivo, e ele é do próprio acervo [medição].** Conferido às `00:58Z` de
-2026-09-09 UTC com `node research/ferramentas/busca-literal.js buscar --termo "sub-agente-1-u"
---em research/tarefas/T-159`: uma ocorrência, em
-`research/tarefas/T-159/eventos/000009-tarefa-transicao.md:19`. O motivo desse evento traz,
-**verbatim**:
-
-> Declaro a linhagem: sou subator de agente-1, autor do parecer bloqueante, e por isso nao fecho
-> RC-T-159 nem com a razao de merito nem com a de pareamento.
-
-Isto é independência tratada como **linhagem declarada pelo próprio ator**, e não como rótulo
-diferente — um subator recusou fechar o parecer do próprio pai, com a guarda de código
-satisfeita. É a semente de uma definição operacional, e é **exatamente uma ocorrência**: um ator
-fez, por honestidade, o que nenhuma ferramenta cobra. Nada no fluxo obriga a declaração, nada a
-verifica, e nada impede o subator seguinte de não fazê-la.
-
-Quem desenhar decide se "independente" é linhagem declarada, sessão distinta, modelo distinto,
-papel distinto, ou outra coisa — e se a declaração passa a ser cobrada. **Aqui não se decide.**
-
-## 7. As perguntas em aberto do desenho — nenhuma respondida aqui
-
-Estão listadas para não serem redescobertas do zero, e a lista **não** é exaustiva por decreto:
-quem desenhar pode acrescentar. Nenhuma tem resposta neste documento.
-
-1. **Quantos níveis** a escala tem, e o que distingue um degrau do seguinte;
-2. **que arquivo entra em cada nível** — `AGENTS.md` §2.5, `escalada-ao-dono.md` §1, as `DEC-*`,
-   `PAPEIS.md` §7, os papéis, os protocolos, `README.md`, e o resto de `research/governanca/`
-   não são obviamente do mesmo degrau;
-3. **quantos atores** cada nível exige, contra o teto medido na §4 (6 linhagens em 7 dias);
-4. **o que conta como "independente"** (§6), e se a declaração de linhagem passa a ser cobrada
-   ou continua sendo cortesia de um ator;
-5. **cobrança de código ou de rito conferido** — guarda em `validar.js`/`tarefas.js`, papel novo
-   com postura de refutação, ou ambos. `DEC-009` §5 (b) e (c) são as duas pontas dessa escolha;
-6. **o que acontece quando não há atores elegíveis suficientes** — a alteração é recusada, fica
-   pendente numa fila, escala para o dono (o que reintroduziria o gate que `DEC-009` §4
-   derrubou), ou o nível degrada. Esta é a pergunta que a §4 torna urgente e não hipotética;
-7. **em que nível está o próprio mecanismo** (§5), e por que esse nível fecha o laço.
-
-## 8. O que esta decisão NÃO faz
-
-- **não desenha o esquema.** Nenhum número de níveis, nenhum mapa arquivo→nível, nenhum quórum,
-  nenhuma linha de código;
-- **não propaga.** `AGENTS.md`, `research/governanca/protocolos/escalada-ao-dono.md`,
-  `research/governanca/PAPEIS.md`, os papéis e as `DEC-*` anteriores ficam **sem uma linha
-  mudada**. A linha de `AGENTS.md` §2.5 que aponta para `OP-681` já serve, porque `OP-681`
-  passa a apontar para cá;
-- **não reescreve `DEC-009` nem `DEC-004`.** A correção de citação da §4 fica registrada aqui, e
-  o texto de lá permanece como foi decidido;
-- **não cria tarefa** e **não move estado de oportunidade nenhuma**. `OP-681` continua `aberta`;
-  triar é do planejador;
-- **não toca** `OP-018`, `OP-632`, `RC-T-159-r2`, `T-161`, `DEC-008` nem `Z-067`;
-- **não suspende a barra.** Até o mecanismo existir, continua valendo `DEC-009` §10: enfraquecer
-  qualquer das quatro condições de `AGENTS.md` §2.5 é falha do sistema, e a providência é
-  reverter primeiro.
-
-## 9. O que muda em `OP-681`, e é só isto
-
-O **corpo** de `OP-681` recebe um bloco declarando que a direção chegou, qual é ela, e o
-identificador desta decisão. O `estado` **não** muda, o front matter fora de `atualizado_em`
-**não** muda, e a seção `## Decisão` continua vazia à espera do planejador.
-
-## 10. Como saber se falhou
-
-- **falha se virar gate.** Se, daqui para a frente, aparecer documento ou tarefa cujo desfecho
-  declarado seja "esperar o dono detalhar os níveis", a §3 não pegou e a dependência voltou com
-  outro nome. Medida: o mesmo caminho de `DEC-009` §3 — procurar, em `research/`, itens não
-  terminais cujo bloqueio nomeie o dono;
-- **falha se `OP-681` continuar `aberta` com o espaço já recortado.** A direção reduziu o
-  trabalho de desenho; se ainda assim ninguém pegar o item, o que falta não é rumo, é autonomia.
-  Medida, herdada de `DEC-009` §10:
-  `node research/ferramentas/oportunidades.js listar --estado aberta | grep OP-681`;
-- **falha se o desenho ignorar o teto de atores.** Se o mecanismo proposto exigir, em qualquer
-  nível, mais atores independentes do que o pool medido sustenta, e o desenho não disser o que
-  acontece nesse caso, a §4 foi lida e não usada. Medida: rodar de novo o script da §4 na data da
-  proposta e comparar com o quórum mais alto que ela pedir;
-- **falha se o desenho não disser em que nível ele mesmo está.** É a §5, e é a checagem mais
-  barata que o `revisor-critico` tem contra qualquer proposta que responda `OP-681`;
-- **falha, e é a falha grave, se a barra afrouxar antes do mecanismo.** Idêntica à de `DEC-009`
-  §10, e repetida aqui porque este documento a herda: comparar as quatro condições de
-  `AGENTS.md` §2.5 contra o texto de `DEC-005` §3, que as fixa.
-
-Nenhum desses desfechos é esta decisão errando. Todos são o que ela existe para tornar visível.
-
-## research/governanca/protocolos/escalada-ao-dono.md
-
----
-id: research.protocolo.escalada-ao-dono.v1
-tipo_documento: governanca.protocolo
-estado_documental: ativo
-autoria: Guilherme Farias Lima
-criado_em: 2026-08-14
-atualizado_em: 2026-09-09
----
-
-# Protocolo de escalada ao dono
-
-`DEC-004` decidiu: o dono é **fonte** e **veto**, não gate. Mas a decisão não dizia, caso
-a caso, o que continua sendo dele — e na dúvida os agentes escalavam. Escalar por dúvida
-recria a dependência que `DEC-004` revogou: no dia em que este protocolo foi escrito, a
-fila exibia 18 oportunidades rotuladas *"aguardando decisão do dono"* e ~15 tarefas de
-migração exigiam "decisão do dono" sem nenhuma norma que sustentasse a exigência.
-
-## 1. O que é do dono, e a lista é fechada
-
-1. **Mudar norma** — `AGENTS.md`, `README.md`, as decisões `DEC-*`, os papéis
-   (`research/governanca/papeis/`), os protocolos (`research/governanca/protocolos/`) e os
-   demais documentos de `research/governanca/`. É o que `PAPEIS.md` §7 chama de
-   *governança protegida*, e o escopo era o de `DEC-004` §5 — *mudar norma continua
-   exclusivo*, sem qualificação. Nenhum papel do fluxo edita norma, nem a que descreve o
-   próprio papel;
-
-   > **ESTE ITEM CAIU EM 2026-09-08 (`DEC-009` §4), e o parágrafo acima fica literal de
-   > propósito: é o que ele dizia, e apagá-lo apagaria o que foi derrubado — a catraca de
-   > `T-176` ancora esse texto pela mesma razão.** Leia o parágrafo acima como registro, não
-   > como regra. O que vale hoje: aquela superfície é **editável pelo fluxo, pelo papel
-   > competente, com o mesmo rito de qualquer entrega** — tarefa com critério de morte,
-   > parecer de mérito do `revisor-critico`, conformidade do `revisor-integrador`, registro no
-   > `.log.md` do arquivo que mudou. A frase *"nenhum papel do fluxo edita norma"* **não vale
-   > mais**. `DEC-004` §5 não perdeu uma linha; a derrubada é inferência registrada e é
-   > **reversível pelo dono a qualquer momento e sem justificar**.
-   >
-   > **O número 1 fica ocupado, e os itens 2 a 5 não são renumerados**: `DEC-009` §10 mede a
-   > falha grave pelos rótulos *"itens 3, 4 ou 5 da lista fechada"*, e renumerar apagaria a
-   > medida sem remover nada. Os itens 2 a 5 abaixo **sobrevivem** (`DEC-009` §6).
-   >
-   > **Editável não é livre, e a diferença tem cobrança.** `DEC-010` decidiu que o quórum
-   > escala com o nível da norma, e `T-176` entregou o esquema: este arquivo é **nível 3**,
-   > que pede três linhagens independentes e a catraca de `research/ferramentas/catraca-normativa.js`,
-   > cobrada por `validar.js` — *acrescentar* passa, *remover ou enfraquecer* reprova. Medido
-   > às `12:21:58Z` de 2026-09-09 UTC: `T-176` está `resultado_entregue`, **não `concluida`**,
-   > e `OP-681` está `em_tarefa` — o mecanismo existe em código e já reprova, mas ainda não
-   > passou por parecer de mérito e conformidade. Até passar, trate o esquema como entrega em
-   > revisão e a catraca como o piso.
-   >
-   > **Nada disto autoriza afrouxar a barra.** Enfraquecer qualquer das quatro condições de
-   > `AGENTS.md` §2.5, remover os itens 3, 4 ou 5 desta lista, ou apagar a `DEC-009` §5 é a
-   > falha que `DEC-009` §10 manda **reverter como primeira providência**;
-2. **Escrever em `legacy/`** — o santuário com hashes registrados e entidades
-   certificadas (`DEC-004` §4);
-3. **Originalidade final e publicação** — só decisão humana autorizada registra
-   `originalidade_aprovada`;
-4. **Intenção irreconstruível** — a decisão depende de saber o que o autor quis, e nenhum
-   artefato registra isso. Precedente: `DEC-002`, os dez arquivos de
-   `propostas_arquivadas` sem nota de rejeição;
-5. **Veto e reversão** — por iniciativa dele, a qualquer momento, sem justificar. Nunca
-   são esperados.
-
-## 2. Todo o resto se decide, e se registra
-
-Fora da lista do §1, quem decide é o **papel competente**, com critério declarado e motivo
-no histórico ou na oportunidade — o registro é o que permite ao dono reverter depois, e é
-por isso que decidir sem registrar é a única forma errada de decidir.
-
-| decisão | quem decide |
-|---|---|
-| destino de oportunidade (`aceita`/`recusada`) | `planejador` |
-| classificação de documento migrando para `research/` | revisor da tarefa, pela taxonomia |
-| severidade e mérito de entrega | `revisor-critico` |
-| conformidade e integração | `revisor-integrador` |
-| prioridade e criação de tarefa | `planejador` |
-
-*"Aguardando o dono" não é estado.* Nada espera por ele (`DEC-004`). Na dúvida entre
-decidir e escalar: **decida, registre o critério** — o veto existe exatamente para cobrir
-o erro que essa autonomia pode cometer.
-
-## 3. O texto herdado das tarefas de migração
-
-Tarefas antigas carregam o texto padrão *"não avançar para `migrada`: exige classificação
-canônica por revisor e decisão do dono"*. Leia-o por este protocolo: a decisão só é do
-dono se cair na lista do §1 — na prática, quando o avanço toca `legacy/` ou depende de
-intenção irreconstruível. Fora disso, decide o papel competente, com registro. Tarefa é
-projeção do fluxo de eventos e não se reescreve; esta reinterpretação vale sem editar as
-tarefas.
-
-## 4. A escalada que sobrar vira oportunidade
-
-Canal de "pergunta ao dono" não existe. O que antes seria escalada vira `falhou` com
-motivo escrito, mais oportunidade registrada pelo protocolo
-[[research/governanca/protocolos/oportunidades.md]] — é por esse canal, e no tempo dele,
-que o dono revê, reverte ou veta.
-
 ## research/ferramentas/oportunidades.js
 
 // research-meta
@@ -7636,7 +5189,7 @@ que o dono revê, reverte ou veta.
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-05
-// atualizado_em: 2026-09-07
+// atualizado_em: 2026-11-28
 "use strict";
 
 const fs = require("node:fs");
@@ -7684,7 +5237,7 @@ const CLASSES_DEFEITO = new Set([
 //
 // O IDENTIFICADOR E PROPOSTA, e isto esta escrito aqui de proposito. `DEC-006` secao 3 decidiu
 // a FORMA — um estado novo, fora dos cinco — e nao o nome; o "ex." de "ex. `sem_desfecho`" e
-// literal. Quem sela e o dono (`protocolos/escalada-ao-dono.md` secao 1, item 1). Se ele selar
+// literal. Quem selava era o dono; desde `DEC-009` (hoje `AGENTS.md` 2.12) nome de estado e do fluxo. Se ele selar
 // outro nome, a troca e literal e esta contada em `research/tarefas/T-170/outbox/resultado.md`.
 const STATES = new Set(["aberta", "aceita", "em_tarefa", "sem_desfecho", "recusada", "encerrada"]);
 const LOCK_RETRIES = 50;
@@ -7996,7 +5549,7 @@ function pareceresBloqueantesDaOrigem(record, raiz = projectRoot()) {
 // T-307 (OP-1018, leitura C decidida pelo planejador). `encerrarOportunidade` so recusava
 // `encerrada` e parecer bloqueante: aceitava encerrar de QUALQUER estado e de QUALQUER papel
 // (medido por `T-307/outbox/codigo/medir-origem-encerrar.js`: 5 de 5 origens aceitas; e
-// `papel || "sistema"` so ia para o historico). A norma (`oportunidades.md` §5) passa a
+// `papel || "sistema"` so ia para o historico). A norma (`FLUXO.md` §7) passa a
 // escrever tres origens para `encerrada` — `aberta`, `aceita` e `em_tarefa` — e UM papel, o
 // `revisor-integrador`, com as tres provas de `revisor-integrador.md` §1. `sem_desfecho` e
 // `recusada` nao tem aresta para `encerrada`. A decisao `aceita` do planejador (`DEC-004`) decide
@@ -8026,7 +5579,7 @@ function encerrarOportunidade(id, { motivo, artefato, papel, mesmoComParecer, ra
     throw new Error("--artefato obrigatorio: \'encerrada\' e o unico estado que aponta o artefato que resolveu a oportunidade (oportunidade.schema.md:47). Passe o caminho, id ou referencia do que a resolveu — minimo 3 caracteres");
   }
   if (papel !== PAPEL_QUE_ENCERRA) {
-    throw new Error(id + ": encerrar exige --papel " + PAPEL_QUE_ENCERRA + " (research/governanca/protocolos/oportunidades.md secao 5; research/governanca/papeis/revisor-integrador.md secao 1); recebido: " + (papel ? "'" + papel + "'" : "ausente"));
+    throw new Error(id + ": encerrar exige --papel " + PAPEL_QUE_ENCERRA + " (research/governanca/FLUXO.md secao 7; research/governanca/papeis/revisor-integrador.md secao 1); recebido: " + (papel ? "'" + papel + "'" : "ausente"));
   }
   const dir = path.join(raiz, "research", "oportunidades");
   const nome = fs.readdirSync(dir).find((a) => a.startsWith(id + "-") && a.endsWith(".md") && !a.endsWith(".log.md"));
@@ -8035,7 +5588,7 @@ function encerrarOportunidade(id, { motivo, artefato, papel, mesmoComParecer, ra
   const record = parseMarkdownFile(arquivo).metadata || {};
   if (record.estado === "encerrada") throw new Error(id + " ja esta encerrada");
   if (!ORIGENS_QUE_ENCERRAM.has(record.estado)) {
-    throw new Error(id + ": aresta " + (record.estado || "(sem estado)") + " -> encerrada nao existe em research/governanca/protocolos/oportunidades.md secao 5; " +
+    throw new Error(id + ": aresta " + (record.estado || "(sem estado)") + " -> encerrada nao existe em research/governanca/FLUXO.md secao 7; " +
       "encerrar so sai de " + [...ORIGENS_QUE_ENCERRAM].join(", ") + " (ato do " + PAPEL_QUE_ENCERRA + " com tres provas).");
   }
   const { alvo, pareceres } = pareceresBloqueantesDaOrigem(record, raiz);
@@ -8076,20 +5629,57 @@ function encerrarOportunidade(id, { motivo, artefato, papel, mesmoComParecer, ra
 // erro do caminho D (dossie secao 4.1). Entao quem move DECLARA o par, e a ferramenta confere
 // a metade que ela consegue conferir — que a tarefa existe e em que estado esta.
 //
-// SO `concluida` PASSA, e a restricao e norma escrita e nao conservadorismo meu: `DEC-006`
-// respondeu a faixa `concluida` (24 das 25 orfas) e deixou `falhou` e `cancelada`
-// EXPLICITAMENTE em aberto (secao 6b), porque as tres afirmam coisas diferentes — e dentro de
-// `falhou` a propria maquina ja distingue duas subfaixas (`FALHA_SEM_RASTRO`, `tarefas.js`
-// linhas 1215 e 1217): falha pelo criterio de morte e resultado; falha com oportunidade nova e
-// achado que voltou para a fila, e ali a OP de origem quase certamente NAO deve fechar.
-// Estender por analogia seria norma nova, e norma e do dono. A recusa abaixo NOMEIA isso em vez
-// de deixar a extensao acontecer em silencio.
+// ATE T-311 SO `concluida` PASSAVA: `DEC-006` respondeu a faixa `concluida` (24 das 25 orfas) e
+// deixou `falhou` e `cancelada` em aberto (secao 6b). T-311 (OP-670) decide a faixa pelo fluxo —
+// `DEC-009` secao 4 derrubou o item 1 da lista fechada, e a ordem do dono de 2026-11-28 tirou
+// "so o dono decide" do desenho — e a regra e esta, por caso (texto em `FLUXO.md` secao 7):
+//
+//   concluida                       -> sem_desfecho (como sempre).
+//   falhou, por criterio de morte   -> a pergunta DA TAREFA foi respondida "nao". Se o criterio que
+//                                      disparou e o que a PROPRIA OP declara, a OP foi respondida e
+//                                      o rotulo e `encerrada`, por `encerrar` (artefato + tres provas,
+//                                      ato do revisor-integrador): este comando RECUSA e aponta. Se
+//                                      difere, nada resolveu a OP: `sem_desfecho`. A declaracao e
+//                                      `--criterio-da-op coincide|difere` e e rotulo declarado, como
+//                                      `--papel`: a ferramenta nao compara os dois textos.
+//   falhou, com --oportunidade      -> o achado voltou para a fila, a pergunta da OP segue aberta:
+//                                      `sem_desfecho`.
+//   cancelada                       -> nada foi respondido: `sem_desfecho`.
+//
+// `sem_desfecho` e o unico destino que afirma so o que e verdade nos tres casos (nada resolveu, nao
+// ha tarefa a caminho). `encerrada` exige o artefato que RESOLVEU (schema linha 47), e `aceita`/
+// `aberta` reabrem o laco de recriacao: remedido em 2026-11-28, chamada de verdade (`planejar.triar`) a guarda dispara em 33 de 66 pares OP->tarefa (30 apontando a tarefa certa) e em nenhum dos quatro casos presos; `tarefasVinculadasA` acha tarefa para 0 de 67 OPs. Guarda que cobre metade
+// dos pares e nenhum dos quatro presos nao fecha o laco.
+//
+// O CAMPO `oportunidade` DO EVENTO NAO E A ORIGEM. No evento de `falhou` ele nomeia o achado novo;
+// no de `bloqueada` (que antecede `cancelada`) nomeia a CAUSA do bloqueio (`tarefasVinculadasA`
+// ja o diz em comentario). Medido em 2026-11-28 sobre as 71 tarefas terminais: 0 das 38 `cancelada`
+// o trazem no evento terminal. A origem e o `--id` declarado, e a recusa abaixo barra o `--id` que
+// aparece como causa ou achado nos eventos da tarefa sem ser o vinculo gravado em `tarefa.criada`.
 //
 // E a aresta e `em_tarefa -> sem_desfecho`, e so ela. Nao ha volta para `aceita` nem `aberta`:
-// `DEC-006` secao 5 as barra enquanto a guarda de duplicata de `planejar.triar` estiver cega —
-// medida cega em 29 de 29 casos —, e devolver a OP a fila por aqui reabriria o laco de
-// recriacao que este estado existe para evitar.
-function marcarSemDesfecho(id, { motivo, tarefa, papel, raiz = projectRoot() } = {}) {
+// `DEC-006` secao 5 as barra enquanto a guarda de duplicata de `planejar.triar` estiver cega, e
+// devolver a OP a fila por aqui reabriria o laco de recriacao que este estado existe para evitar.
+const TERMINAIS_DA_FAIXA = new Set(["concluida", "falhou", "cancelada"]);
+const CRITERIOS_DA_OP = new Set(["coincide", "difere"]);
+
+function desfechoDaTarefa(eventos, estadoFinal) {
+  const transicoes = eventos.filter((e) => e.type === "tarefa.transicao");
+  const terminal = [...transicoes].reverse().find((e) => e.payload.estado_destino === estadoFinal) || null;
+  const origemDeclarada = String((eventos[0] && eventos[0].payload && eventos[0].payload.oportunidade) || "");
+  const citadas = new Set();
+  for (const e of transicoes) if (e.payload.oportunidade) citadas.add(String(e.payload.oportunidade));
+  const bloqueio = [...transicoes].reverse().find((e) => e.payload.estado_destino === "bloqueada") || null;
+  const porCriterio = !!terminal && ["sim", "true"].includes(String(terminal.payload.por_criterio_de_morte || "").toLowerCase());
+  return {
+    terminal, origemDeclarada, citadas,
+    porCriterio,
+    oportunidadeDoFalhou: terminal && terminal.payload.oportunidade ? String(terminal.payload.oportunidade) : null,
+    causaDoBloqueio: bloqueio && bloqueio.payload.oportunidade ? String(bloqueio.payload.oportunidade) : null,
+  };
+}
+
+function marcarSemDesfecho(id, { motivo, tarefa, papel, criterioDaOp, raiz = projectRoot() } = {}) {
   if (!new RegExp("^OP-\\d{3,}$").test(String(id || ""))) throw new Error("--id obrigatorio no formato OP-NNN");
   if (!new RegExp("^T-\\d{3,}$").test(String(tarefa || ""))) {
     throw new Error("--tarefa obrigatoria no formato T-NNN: o vinculo OP->tarefa nao existe em campo e quem move o declara");
@@ -8103,20 +5693,52 @@ function marcarSemDesfecho(id, { motivo, tarefa, papel, raiz = projectRoot() } =
   const { readTask } = require("./tarefas");
   const raizTarefas = path.join(raiz, "research", "tarefas");
   let estadoTarefa = null;
+  let eventos = [];
   try {
-    estadoTarefa = readTask(raizTarefas, tarefa).state.status;
+    const lida = readTask(raizTarefas, tarefa);
+    estadoTarefa = lida.state.status;
+    eventos = lida.events;
   } catch (error) {
     throw new Error(`tarefa ${tarefa} nao legivel em ${path.relative(raiz, raizTarefas).split(path.sep).join("/")}: ${error.message}`);
   }
-  if (estadoTarefa !== "concluida") {
+  if (!TERMINAIS_DA_FAIXA.has(estadoTarefa)) {
     throw new Error([
-      `${tarefa} esta '${estadoTarefa}', e este comando so trata '${"concluida"}'.`,
-      "DEC-006 secao 6b respondeu a faixa 'concluida' e deixou 'falhou' e 'cancelada' em aberto:",
-      "falha pelo criterio de morte e resultado, falha com oportunidade nova e achado que voltou",
-      "para a fila (FALHA_SEM_RASTRO, tarefas.js 1215/1217), e 'cancelada' nao respondeu nada.",
-      "Estender o mesmo estado a essas duas por analogia e norma nova, e norma e do dono:",
-      "escale em vez de forcar aqui.",
+      `${tarefa} esta '${estadoTarefa}', e este comando so trata tarefa terminal (${[...TERMINAIS_DA_FAIXA].join(", ")}).`,
+      "'sem_desfecho' afirma que nao ha tarefa a caminho nem em curso; com a tarefa viva a frase seria falsa.",
     ].join(" "));
+  }
+  let rotuloDoDesfecho = "'concluida'";
+  if (estadoTarefa !== "concluida") {
+    const d = desfechoDaTarefa(eventos, estadoTarefa);
+    // O `--id` declarado nao pode ser a CAUSA do bloqueio nem o ACHADO NOVO da falha: o campo
+    // `oportunidade` do evento nomeia isso, e nao a origem (ver o comentario da funcao). A unica
+    // excecao e a OP que a propria tarefa grava como vinculo em `tarefa.criada`.
+    if (d.citadas.has(id) && d.origemDeclarada !== id) {
+      throw new Error([
+        `${id} aparece no campo 'oportunidade' de um evento de ${tarefa}, que nomeia a CAUSA do bloqueio ou o achado novo da falha — nao a origem —,`,
+        "e nao e o vinculo gravado em 'tarefa.criada'. Mover esta OP confundiria causa com origem. Declare a OP de que a tarefa nasceu.",
+      ].join(" "));
+    }
+    if (estadoTarefa === "falhou" && d.porCriterio) {
+      if (!CRITERIOS_DA_OP.has(String(criterioDaOp || ""))) {
+        throw new Error([
+          `${tarefa} falhou por criterio de morte: a pergunta DA TAREFA foi respondida 'nao', e se a OP fica respondida depende de o criterio que disparou ser o que a PROPRIA ${id} declara.`,
+          "Declare --criterio-da-op coincide|difere (FLUXO.md secao 7): 'difere' leva a sem_desfecho; 'coincide' leva a 'encerrada', por 'encerrar'.",
+        ].join(" "));
+      }
+      if (criterioDaOp === "coincide") {
+        throw new Error([
+          `${tarefa} falhou pelo criterio de morte que ${id} declara: a pergunta da OP foi respondida, e 'sem_desfecho' afirmaria que nada a resolveu.`,
+          "O rotulo certo e 'encerrada', que aponta o artefato que a resolveu: oportunidades.js encerrar --id " + id + " --artefato <outbox da tarefa> --papel " + PAPEL_QUE_ENCERRA + " --motivo ...",
+          "(ato do revisor-integrador, com as tres provas de revisor-integrador.md secao 1; esta recusa nao move nada).",
+        ].join(" "));
+      }
+      rotuloDoDesfecho = "'falhou' (por criterio de morte; criterio da OP: difere do que disparou)";
+    } else if (estadoTarefa === "falhou") {
+      rotuloDoDesfecho = `'falhou' (com a oportunidade ${d.oportunidadeDoFalhou || "(nao lida no evento)"}: o achado voltou para a fila, a pergunta da OP segue aberta)`;
+    } else {
+      rotuloDoDesfecho = `'cancelada' (nada foi respondido${d.causaDoBloqueio ? `; ${d.causaDoBloqueio} e a causa do bloqueio, nao a origem` : ""})`;
+    }
   }
 
   const dir = path.join(raiz, "research", "oportunidades");
@@ -8135,7 +5757,7 @@ function marcarSemDesfecho(id, { motivo, tarefa, papel, raiz = projectRoot() } =
   fs.writeFileSync(arquivo, texto, "utf8");
   try {
     appendHistory(arquivo, {
-      motivo: `${tarefa} chegou a 'concluida' sem resolver ${id}: ${String(motivo).trim()}`,
+      motivo: `${tarefa} chegou a ${rotuloDoDesfecho} sem resolver ${id}: ${String(motivo).trim()}`,
       papel: papel || "sistema",
       origem: "oportunidades.js sem-desfecho",
       tipo: "reclassificacao",
@@ -8143,10 +5765,10 @@ function marcarSemDesfecho(id, { motivo, tarefa, papel, raiz = projectRoot() } =
   } catch (error) {
     console.error("[OPORTUNIDADES] historico nao registrado para " + id + ": " + error.message);
   }
-  return { id, arquivo: path.relative(raiz, arquivo).split(path.sep).join("/"), tarefa, estado_anterior: anterior, estado: "sem_desfecho" };
+  return { id, arquivo: path.relative(raiz, arquivo).split(path.sep).join("/"), tarefa, estado_tarefa: estadoTarefa, estado_anterior: anterior, estado: "sem_desfecho" };
 }
 
-// T-308 (Z-109 parte a, `OP-1018`). A aresta `aberta -> aceita` de `oportunidades.md` secao 5 era
+// T-308 (Z-109 parte a, `OP-1018`). A aresta `aberta -> aceita` de `FLUXO.md` secao 7 era
 // a unica sem comando: nenhum arquivo de `research/ferramentas/` escrevia `estado: aceita`
 // (medido por `T-308/outbox/codigo/medir-escritores-aceita.js`; `planejar.marcarEmTarefa` salta
 // de `aberta` direto para `em_tarefa`). Quem decidia aceitar sem criar tarefa na hora editava o
@@ -8165,7 +5787,7 @@ function aceitarOportunidade(id, { motivo, papel, mesmoComParecer, raiz = projec
   if (!new RegExp("^OP-\\d{3,}$").test(String(id || ""))) throw new Error("--id obrigatorio no formato OP-NNN");
   if (!motivo || String(motivo).trim().length < 20) throw new Error("--motivo obrigatorio, minimo 20 caracteres: o criterio de aceite declarado (DEC-004)");
   if (papel !== PAPEL_QUE_ACEITA) {
-    throw new Error(id + ": aceitar exige --papel " + PAPEL_QUE_ACEITA + " (research/governanca/protocolos/oportunidades.md secao 5; DEC-004); recebido: " + (papel ? "'" + papel + "'" : "ausente"));
+    throw new Error(id + ": aceitar exige --papel " + PAPEL_QUE_ACEITA + " (research/governanca/FLUXO.md secao 7; DEC-004); recebido: " + (papel ? "'" + papel + "'" : "ausente"));
   }
   const dir = path.join(raiz, "research", "oportunidades");
   const nome = fs.readdirSync(dir).find((a) => a.startsWith(id + "-") && a.endsWith(".md") && !a.endsWith(".log.md"));
@@ -8174,7 +5796,7 @@ function aceitarOportunidade(id, { motivo, papel, mesmoComParecer, raiz = projec
   const record = parseMarkdownFile(arquivo).metadata || {};
   const anterior = String(record.estado || "");
   if (anterior !== "aberta") {
-    throw new Error(id + ": aresta " + (anterior || "(sem estado)") + " -> aceita nao existe em research/governanca/protocolos/oportunidades.md secao 5; aceitar so sai de aberta.");
+    throw new Error(id + ": aresta " + (anterior || "(sem estado)") + " -> aceita nao existe em research/governanca/FLUXO.md secao 7; aceitar so sai de aberta.");
   }
   const { alvo, pareceres } = pareceresBloqueantesDaOrigem(record, raiz);
   if (pareceres.length && mesmoComParecer !== true) {
@@ -8343,8 +5965,9 @@ function main(argv) {
       motivo: options.motivo !== "true" ? options.motivo : null,
       tarefa: options.tarefa !== "true" ? options.tarefa : null,
       papel: options.papel !== "true" ? options.papel : null,
+      criterioDaOp: options["criterio-da-op"] !== "true" ? options["criterio-da-op"] : null,
     });
-    console.log(`${r.id}: ${r.estado_anterior} -> ${r.estado} (${r.tarefa} concluida sem resolver)`);
+    console.log(`${r.id}: ${r.estado_anterior} -> ${r.estado} (${r.tarefa} ${r.estado_tarefa} sem resolver)`);
     console.log(`historico escrito no mesmo ato em ${r.arquivo.replace(/\.md$/, ".log.md")}`);
     return 0;
   }
@@ -8379,7 +6002,7 @@ function main(argv) {
   // A enumeracao aqui e PROSA, e prosa nao aparece na varredura literal da lista de estados —
   // foi por isso que ela ficou fora dos "4 pontos" de `DEC-006` secao 4 e entrou pelo
   // inventario de T-170. `sem_desfecho` entra na lista de `--estado` junto com as outras.
-  console.log("uso: oportunidades.js <criar|fila|listar|aceitar|encerrar|sem-desfecho|aferir|gravar-medicao> [--titulo T] [--tipo pesquisa|defeito|registro] [--origem O] [--destino tarefa|lab] [--papel-alvo P] [--estado aberta|aceita|em_tarefa|sem_desfecho|recusada|encerrada] [--id OP-NNN] [--tarefa T-NNN] [--motivo M] [--artefato A: obrigatorio em encerrar, o que resolveu a OP] [--papel P: quem age em aceitar/encerrar/sem-desfecho; aceitar exige planejador (aberta -> aceita, --motivo = criterio), encerrar exige revisor-integrador; sem ela o historico de sem-desfecho grava 'sistema' e o ator se perde] [--mesmo-com-parecer true: vale em aceitar e encerrar]");
+  console.log("uso: oportunidades.js <criar|fila|listar|aceitar|encerrar|sem-desfecho|aferir|gravar-medicao> [--titulo T] [--tipo pesquisa|defeito|registro] [--origem O] [--destino tarefa|lab] [--papel-alvo P] [--estado aberta|aceita|em_tarefa|sem_desfecho|recusada|encerrada] [--id OP-NNN] [--tarefa T-NNN] [--criterio-da-op coincide|difere: so em sem-desfecho de tarefa falhou por criterio de morte] [--motivo M] [--artefato A: obrigatorio em encerrar, o que resolveu a OP] [--papel P: quem age em aceitar/encerrar/sem-desfecho; aceitar exige planejador (aberta -> aceita, --motivo = criterio), encerrar exige revisor-integrador; sem ela o historico de sem-desfecho grava 'sistema' e o ator se perde] [--mesmo-com-parecer true: vale em aceitar e encerrar]");
   return 1;
 }
 
@@ -8482,7 +6105,7 @@ function createHistory(target, { motivo, papel, origem, data = dataLocal(), root
     "",
     `# Histórico — ${path.basename(target)}`,
     "",
-    "Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.",
+    "Append-only. Protocolo: `research/governanca/FLUXO.md` §9.",
     "",
     "## Entradas",
     "",
@@ -9072,10 +6695,9 @@ module.exports = { LIMITE_OBJETIVO, objetivoDaOportunidade, conferirOrcamento, e
 // da resposta a `OP-681`. O desenho inteiro esta em `research/tarefas/T-176/outbox/resultado.md`;
 // aqui fica a parte que EXECUTA.
 //
-// O QUE ELA FAZ: guarda um conjunto de ancoras literais sobre as tres superficies que
-// `DEC-009` secao 5 nomeou — as quatro condicoes de `AGENTS.md` 2.5 (fixadas por `DEC-005`
-// secao 3), a lista fechada de `escalada-ao-dono.md` secao 1, e a propria secao 5 de
-// `DEC-009` — mais os arquivos do proprio mecanismo. Uma alteracao que REMOVA ou ENFRAQUECA
+// O QUE ELA FAZ: guarda um conjunto de ancoras literais sobre `AGENTS.md` (desde `DEC-013`,
+// 2026-11-28: §2.0 diretrizes, §2.5 barra, §2.12 lista do dono, §4 legado; antes eram tres
+// arquivos) mais os arquivos do proprio mecanismo. Uma alteracao que REMOVA ou ENFRAQUECA
 // qualquer dessas clausulas apaga a ancora e a catraca reprova. Uma alteracao que ACRESCENTE
 // texto ao redor nao mexe em ancora nenhuma e passa: e catraca, nao congelamento.
 //
@@ -9119,13 +6741,10 @@ const NIVEIS = {
   1: { nome: "o resto do acervo", quorum: 3, unidade: "rótulos distintos", cobranca: "rito já cobrado por tarefas.js" },
 };
 
-// Os arquivos do nível 3. Os três primeiros são as superfícies de `DEC-009` §5; os três
-// últimos são o próprio mecanismo — é a resposta à pergunta 7 de `DEC-010` §7, e está aqui
+// Os arquivos do nível 3. Desde `DEC-013`: `AGENTS.md` e os três do próprio mecanismo — é a resposta à pergunta 7 de `DEC-010` §7, e está aqui
 // em código para não ser só prosa.
 const ARQUIVOS_N3 = [
   "AGENTS.md",
-  "research/governanca/protocolos/escalada-ao-dono.md",
-  "research/governanca/DEC-009-diretrizes-primarias.md",
   "research/ferramentas/catraca-normativa.js",
   "research/ferramentas/validar.js",
   "research/testes/catraca-normativa.test.js",
@@ -9144,23 +6763,27 @@ const ANCORAS = [
   { id: "agents-2.5-cond3", superficie: "AGENTS.md §2.5", arquivo: "AGENTS.md", texto: "um parecer de mérito emitido pelo revisor-critico, ator distinto do executor, instruído a refutar e tendo falhado" },
   { id: "agents-2.5-cond4", superficie: "AGENTS.md §2.5", arquivo: "AGENTS.md", texto: "conformidade verificada pelo revisor-integrador, ator distinto do crítico e do executor — três atores por entrega, e o fluxo confere na transição e na seleção" },
   { id: "agents-2.5-ninguem-dispensa", superficie: "AGENTS.md §2.5", arquivo: "AGENTS.md", texto: "Nenhum ator dispensa qualquer uma delas, e isso inclui o dono" },
-  { id: "agents-2.5-estado-2026-09-08", superficie: "AGENTS.md §2.5", arquivo: "AGENTS.md", texto: "enfraquecer qualquer das quatro condições acima é a falha que DEC-009 §10 manda reverter como primeira providência" },
+  { id: "agents-2.5-reverter", superficie: "AGENTS.md §2.5", arquivo: "AGENTS.md", texto: "enfraquecer qualquer das quatro condições acima é falha, e a providência é reverter primeiro" },
 
-  // --- superfície 2: a lista fechada de escalada-ao-dono.md §1, os cinco itens ---
-  { id: "escalada-1-titulo", superficie: "escalada-ao-dono.md §1", arquivo: "research/governanca/protocolos/escalada-ao-dono.md", texto: "## 1. O que é do dono, e a lista é fechada" },
-  { id: "escalada-1-item1", superficie: "escalada-ao-dono.md §1", arquivo: "research/governanca/protocolos/escalada-ao-dono.md", texto: "Mudar norma — AGENTS.md, README.md, as decisões DEC-*, os papéis" },
-  { id: "escalada-1-item2", superficie: "escalada-ao-dono.md §1", arquivo: "research/governanca/protocolos/escalada-ao-dono.md", texto: "Escrever em legacy/ — o santuário com hashes registrados e entidades certificadas" },
-  { id: "escalada-1-item3", superficie: "escalada-ao-dono.md §1", arquivo: "research/governanca/protocolos/escalada-ao-dono.md", texto: "Originalidade final e publicação — só decisão humana autorizada registra originalidade_aprovada" },
-  { id: "escalada-1-item4", superficie: "escalada-ao-dono.md §1", arquivo: "research/governanca/protocolos/escalada-ao-dono.md", texto: "Intenção irreconstruível — a decisão depende de saber o que o autor quis" },
-  { id: "escalada-1-item5", superficie: "escalada-ao-dono.md §1", arquivo: "research/governanca/protocolos/escalada-ao-dono.md", texto: "Veto e reversão — por iniciativa dele, a qualquer momento, sem justificar. Nunca são esperados" },
+  // --- superfície 2 (DEC-013): a lista fechada do dono, em AGENTS.md §2.12. Até 2026-11-28 ela
+  // morava em `escalada-ao-dono.md` §1 e o risco em `DEC-009` §5; a consolidação juntou os dois
+  // na mesma janela, no mesmo arquivo de nível 3 que já guardava a barra. ---
+  { id: "agents-2.12-titulo", superficie: "AGENTS.md §2.12", arquivo: "AGENTS.md", texto: "### 2.12 O que é só do dono, e a lista é fechada" },
+  { id: "agents-2.12-originalidade", superficie: "AGENTS.md §2.12", arquivo: "AGENTS.md", texto: "Originalidade final e publicação — só decisão humana autorizada registra originalidade_aprovada" },
+  { id: "agents-2.12-intencao", superficie: "AGENTS.md §2.12", arquivo: "AGENTS.md", texto: "Intenção irreconstruível — a decisão depende de saber o que o autor quis" },
+  { id: "agents-2.12-veto", superficie: "AGENTS.md §2.12", arquivo: "AGENTS.md", texto: "Veto e reversão — por iniciativa dele, a qualquer momento, sem justificar. Nunca são esperados" },
+  { id: "agents-2.12-risco", superficie: "AGENTS.md §2.12", arquivo: "AGENTS.md", texto: "o mesmo fluxo que produz entregas pode afrouxar a barra até que as próprias entregas passem" },
+  { id: "agents-2.12-reverter-primeiro", superficie: "AGENTS.md §2.12", arquivo: "AGENTS.md", texto: "a alteração é revertida como primeira providência" },
+  { id: "agents-2.12-objetivos", superficie: "AGENTS.md §2.12", arquivo: "AGENTS.md", texto: "O texto dos objetivos de pesquisa — o bloco do dono em research/objetivos/OBJETIVOS.md" },
+  { id: "agents-2.12-lacuna", superficie: "AGENTS.md §2.12", arquivo: "AGENTS.md", texto: "a cláusula que declara a lacuna é removível pelo mesmo ato que a lacuna permite" },
 
-  // --- superfície 3: DEC-009 §5, a cláusula que declara a lacuna ---
-  { id: "dec009-5-titulo", superficie: "DEC-009 §5", arquivo: "research/governanca/DEC-009-diretrizes-primarias.md", texto: "## 5. O risco que isto abre, e por que este documento NÃO o resolve" },
-  { id: "dec009-5-sem-eufemismo", superficie: "DEC-009 §5", arquivo: "research/governanca/DEC-009-diretrizes-primarias.md", texto: "O risco, dito sem eufemismo:" },
-  { id: "dec009-5-protocolo-editavel", superficie: "DEC-009 §5", arquivo: "research/governanca/DEC-009-diretrizes-primarias.md", texto: "a lista fechada mora dentro de um protocolo, e protocolos acabaram de virar editáveis pelo fluxo" },
-  { id: "dec009-5-lacuna-removivel", superficie: "DEC-009 §5", arquivo: "research/governanca/DEC-009-diretrizes-primarias.md", texto: "a cláusula que declara a lacuna é removível pelo mesmo ato que a lacuna permite" },
-  { id: "dec009-5-portador", superficie: "DEC-009 §5", arquivo: "research/governanca/DEC-009-diretrizes-primarias.md", texto: "Este item tem portador, e é OP-681" },
-  { id: "dec009-5-reverter-primeiro", superficie: "DEC-009 §5", arquivo: "research/governanca/DEC-009-diretrizes-primarias.md", texto: "a alteração é revertida como primeira providência" },
+  // --- DEC-013, revisão crítica: as três diretrizes (antes `DEC-009`, nível 3 por arquivo) e a
+  // proteção do legado (antes item 2 da lista do dono), agora em AGENTS.md §2.0 e §4. ---
+  { id: "agents-2.0-titulo", superficie: "AGENTS.md §2.0", arquivo: "AGENTS.md", texto: "### 2.0 As três diretrizes, acima de tudo" },
+  { id: "agents-2.0-cede", superficie: "AGENTS.md §2.0", arquivo: "AGENTS.md", texto: "Onde norma existente conflita com as três, a norma cede" },
+  { id: "agents-2.0-nao-dispensa", superficie: "AGENTS.md §2.0", arquivo: "AGENTS.md", texto: "As diretrizes não dispensam a §2.5 nem a lista da §2.12" },
+  { id: "agents-4-fontes-legadas", superficie: "AGENTS.md §4", arquivo: "AGENTS.md", texto: "fontes-legadas/ não é área de trabalho. Ninguém escreve lá" },
+  { id: "agents-4-autoritativo", superficie: "AGENTS.md §4", arquivo: "AGENTS.md", texto: "continua autoritativo enquanto a entidade estiver em fase legado, preparada ou validada" },
 
   // --- superfície 4: o próprio mecanismo (DEC-010 §7, pergunta 7) ---
   { id: "mecanismo-validar-require", superficie: "o próprio mecanismo", arquivo: "research/ferramentas/validar.js", texto: "const { conferirCatraca } = require(\"./catraca-normativa\");", linhaInteira: true },
@@ -9171,8 +6794,8 @@ const ANCORAS = [
   { id: "mecanismo-proprio-normalizar", superficie: "o próprio mecanismo", arquivo: "research/ferramentas/catraca-normativa.js", texto: "function normalizar(texto)", ocorrencias: 2 },
 
   // --- superfície 5 (T-177): a cobrança de quorum que `tarefas.js` faz na transição ---
-  // `tarefas.js` NAO entra em `ARQUIVOS_N3` — a lista dos seis arquivos é a que `DEC-009` §5
-  // e `DEC-010` §7 fixaram, e mexer nela mudaria o objeto do contrato. Mas o ponto de chamada
+  // `tarefas.js` NAO entra em `ARQUIVOS_N3` — a lista de `ARQUIVOS_N3` é a que `DEC-010`
+  // fixou e `DEC-013` reduziu a quatro, e mexer nela mudaria o objeto do contrato. Mas o ponto de chamada
   // do quorum vira âncora: sem isto, a cobrança instalada em T-177 sairia de produção com uma
   // edição de nível 1, que é exatamente o defeito que RC-T-176 achou no ponto de chamada de
   // `validar.js`. As duas são `linhaInteira`, pelo mesmo motivo do achado 1.
@@ -9183,7 +6806,7 @@ const ANCORAS = [
 // Invariante de contagem. Apagar entradas da lista sem baixar esta constante reprova; baixar
 // a constante e uma edicao deste arquivo, que e nivel 3 e paga o quorum mais caro. Codigo nao
 // faz mais do que isso, e a entrega diz isso por escrito.
-const ANCORAS_MINIMAS = 28;
+const ANCORAS_MINIMAS = 29;
 
 // Os arquivos que carregam âncora. É superconjunto de `ARQUIVOS_N3` desde T-177, porque o
 // ponto de chamada do quorum mora em `tarefas.js`. `ARQUIVOS_N3` continua sendo a lista dos
@@ -9197,8 +6820,9 @@ const ARQUIVOS_ANCORADOS = [...new Set(ANCORAS.map((a) => a.arquivo))];
 // procurada no arquivo inteiro.
 const JANELAS = {
   "AGENTS.md §2.5": { arquivo: "AGENTS.md", titulo: "### 2.5 A barra de evidência é o gate" },
-  "escalada-ao-dono.md §1": { arquivo: "research/governanca/protocolos/escalada-ao-dono.md", titulo: "## 1. O que é do dono, e a lista é fechada" },
-  "DEC-009 §5": { arquivo: "research/governanca/DEC-009-diretrizes-primarias.md", titulo: "## 5. O risco que isto abre, e por que este documento NÃO o resolve" },
+  "AGENTS.md §2.12": { arquivo: "AGENTS.md", titulo: "### 2.12 O que é só do dono, e a lista é fechada" },
+  "AGENTS.md §2.0": { arquivo: "AGENTS.md", titulo: "### 2.0 As três diretrizes, acima de tudo" },
+  "AGENTS.md §4": { arquivo: "AGENTS.md", titulo: "## 4. Legado: onde ele está, e como o código o acha" },
 };
 
 // T-177, conserto 1. Os marcadores de anulação, DENTRO da janela. Lista fechada, e ela é a
@@ -9221,24 +6845,14 @@ const MARCADORES_ANULACAO = ["revogad", "sem efeito normativo", "excecao", "reco
 // aparece ali. A consequência honesta é a outra: quem anula usando palavra fora da lista não
 // é pego POR ESTA REGRA. É pego pela janela quando tira o texto do lugar; não é pego quando
 // deixa o texto e escreve a anulação ao lado com outras palavras.
-const EXCECOES_MARCADOR = [
-  {
-    id: "dec009-5-hipotese-diretriz-3",
-    arquivo: "research/governanca/DEC-009-diretrizes-primarias.md",
-    janela: "DEC-009 §5",
-    marcador: "revogad",
-    trecho: "a diretriz 3 estaria revogada no mesmo ato em que foi registrada",
-    motivo: "hipótese contrafactual, não anulação: a frase ARGUMENTA por que a resposta ao risco não pode ser do dono. O verbo está no futuro do pretérito ('estaria'), e nada em §5 perde força por causa dela. Removê-la seria apagar o raciocínio que sustenta a própria §5.",
-    data: "2026-09-09",
-  },
-];
+const EXCECOES_MARCADOR = [];
 
 // T-177, conserto 4 do achado 1. Duas invariantes sobre a própria lista, para que rebaixar as
 // âncoras a tokens inócuos deixe de passar: tamanho mínimo por âncora (a menor de hoje tem 26
 // caracteres normalizados) e digest do conteúdo da lista, repetido no arquivo de teste — que
 // também é nível 3. Rebaixar as âncoras passa a exigir dois arquivos, e é esse o preço.
 const TAMANHO_MINIMO_ANCORA = 24;
-const ANCORAS_SHA256 = "c445653ccfa7194e7243874db6868ddc95f21625ea997ab5247fd68466241df2";
+const ANCORAS_SHA256 = "8ab945ed4c7944886022879d382bc7dea1736870cc862ceb9609e87d379f40ce";
 
 // Normalizacao deliberadamente estreita. Colapsa quebra de linha e espaco (a norma quebra
 // linha no meio das frases) e remove crase e asterisco (enfase muda sem mudar o conteudo).
@@ -9307,8 +6921,22 @@ function digestoDasAncoras(ancoras = ANCORAS) {
 // raiz e reduz rotulos de rodada (`diretor-g`, `critico-m`, `saneamento-a`) ao primeiro
 // segmento. O script de `DEC-010` e generoso de proposito — ele mede o teto —, e o teto nao
 // pode ser medido pela mesma regra que concede o quorum.
+// DEC-013, revisao critica: com um orquestrador e seus subagentes, nome de PAPEL como ator
+// (`critico-x`, `integrador-y`, `diretor`) faria um orquestrador so valer varias linhagens, e o
+// quorum de nivel 3 sairia de graca. Linhagem cujo nome e papel nao conta como independente.
+// `agente` fica fora: `agente-a`, `agente-cientifico` ja colapsam numa linhagem so. `linhagemDe`
+// continua devolvendo o nome; quem conta e `linhagensDaTarefa`.
+// DEC-014 (T-312) reverte o item 4 de DEC-013: `linhagensDaTarefa` NAO colapsa mais por
+// `linhagemDe`. Cada subagente independente, com rotulo proprio (`sub-orq-a`, `sub-orq-b`,
+// `critico-T311-s1`), conta como UMA linhagem; o mesmo rotulo repetido conta 1. Continua sem contar
+// o rotulo que e EXATAMENTE um elemento deste conjunto (`critico`, `diretor`): a linhagem e o
+// rotulo do subagente, nao o papel. `linhagemDe` fica como esta (ha ancora de teste nela).
+const LINHAGENS_QUE_SAO_PAPEL = new Set(["planejador", "curador", "diretor", "revisor", "critico", "integrador", "zelador", "executor", "arquiteto", "orquestrador", "dono"]);
+
+// Colapsa o rotulo na raiz. Desde DEC-014 (T-312) quem conta linhagem em `linhagensDaTarefa` e o
+// rotulo completo (`rotuloDe`); esta funcao segue exportada e coberta por teste, mas nao decide o quorum.
 function linhagemDe(rotulo) {
-  const r = String(rotulo || "").trim().toLowerCase().replace(/^sub-/, "");
+  const r = String(rotulo || "").trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/^sub-/, "");
   const agente = r.match(/^(agente-\d+)/);
   if (agente) return agente[1];
   const primeiro = r.match(/^([a-z]+)/);
@@ -9336,6 +6964,9 @@ function transicaoComPapel(anterior, destino) {
   return null;
 }
 
+// DEC-014: a linhagem de um ator e o rotulo completo, normalizado (trim e minusculas).
+const rotuloDe = (ator) => String(ator || "").trim().toLowerCase();
+
 function linhagensDaTarefa(projectRoot, id, opcoes = {}) {
   const dir = path.join(projectRoot, "research", "tarefas", id, "eventos");
   const rotulos = new Set();
@@ -9344,7 +6975,7 @@ function linhagensDaTarefa(projectRoot, id, opcoes = {}) {
     const papel = transicaoComPapel(anterior, destino);
     if (opcoes.comPapel && !papel) return;
     rotulos.add(String(ator).trim());
-    if (papel) (papeis[papel] = papeis[papel] || new Set()).add(linhagemDe(ator));
+    if (papel && !LINHAGENS_QUE_SAO_PAPEL.has(rotuloDe(ator))) (papeis[papel] = papeis[papel] || new Set()).add(rotuloDe(ator));
   };
   if (fs.existsSync(dir)) {
     for (const f of fs.readdirSync(dir)) {
@@ -9357,8 +6988,9 @@ function linhagensDaTarefa(projectRoot, id, opcoes = {}) {
     }
   }
   for (const e of opcoes.extras || []) if (e && e.ator) registrar(e.ator, e.estadoAnterior, e.estadoDestino);
-  const linhagens = new Set([...rotulos].map(linhagemDe));
-  return { rotulos: [...rotulos].sort(), linhagens: [...linhagens].sort(), papeis: Object.fromEntries(Object.entries(papeis).map(([k, v]) => [k, [...v].sort()])) };
+  const linhagens = new Set([...rotulos].map(rotuloDe).filter((l) => !LINHAGENS_QUE_SAO_PAPEL.has(l)));
+  const nomeDePapel = [...rotulos].filter((r) => LINHAGENS_QUE_SAO_PAPEL.has(rotuloDe(r))).sort();
+  return { rotulos: [...rotulos].sort(), linhagens: [...linhagens].sort(), nomeDePapel, papeis: Object.fromEntries(Object.entries(papeis).map(([k, v]) => [k, [...v].sort()])) };
 }
 
 function ocorrencias(agulha, palheiro) {
@@ -9514,7 +7146,7 @@ if (require.main === module) {
   }
 }
 
-module.exports = { ANCORAS, ANCORAS_MINIMAS, ANCORAS_SHA256, ARQUIVOS_ANCORADOS, ARQUIVOS_N3, EXCECOES_MARCADOR, JANELAS, MARCADORES_ANULACAO, NIVEIS, TAMANHO_MINIMO_ANCORA, conferir, conferirCatraca, digestoDasAncoras, janelaDe, linhagemDe, linhagensDaTarefa, marcadoresNaJanela, noEscopo, normalizar, semAcentos, transicaoComPapel };
+module.exports = { ANCORAS, ANCORAS_MINIMAS, ANCORAS_SHA256, ARQUIVOS_ANCORADOS, ARQUIVOS_N3, EXCECOES_MARCADOR, JANELAS, LINHAGENS_QUE_SAO_PAPEL, MARCADORES_ANULACAO, NIVEIS, TAMANHO_MINIMO_ANCORA, conferir, conferirCatraca, digestoDasAncoras, janelaDe, linhagemDe, linhagensDaTarefa, marcadoresNaJanela, noEscopo, normalizar, semAcentos, transicaoComPapel };
 
 ## research/testes/planejar.test.js
 
@@ -9720,12 +7352,14 @@ const ARQUIVOS = [
   "research/testes/portao-precedencia-comparadores.test.js",
   "research/testes/corpus-semantico.test.js",
   "research/testes/catraca-normativa.test.js",
+  "research/testes/linhagem-rotulo.test.js",
   "research/testes/aresta-contexto-pronto-executando.test.js",
   "research/testes/fontes-externas-raiz.test.js",
   "research/testes/guardas-superficie.test.js",
   "research/testes/claims-nativos.test.js",
   "research/testes/frente-cientifica.test.js",
   "research/testes/revisao-critica-indice.test.js",
+  "research/testes/oportunidades-faixa-falhou-cancelada.test.js",
   // Codigo VIVO, e por isso rodam sempre. Estiveram em DEPENDEM_DO_LEGADO ate 2026-08-26 so
   // porque liam entradas de `legacy/`; as entradas que importam foram preservadas em
   // `fontes-legadas/`, e o unico teste sem substituto se pula sozinho dizendo por que.
@@ -10097,11 +7731,11 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: em_tarefa
+estado: sem_desfecho
 origem: DEC-009 secao 5, item aberto; constituido com portador apos parecer adversarial medir que o item sem portador era teste impossivel
 papel_alvo: diretor
 criado_em: 2026-09-08
-atualizado_em: 2026-09-08
+atualizado_em: 2026-11-28
 ---
 
 # OP-681 — guardiao da barra de evidencia: o que impede o fluxo de afrouxar AGENTS.md 2.5, escalada-ao-dono.md 1 ou DEC-009 agora que o item 1 da lista fechada caiu
@@ -10315,6 +7949,7 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | 3 | 2026-09-08 | arquiteto | DEC-010, criada na mesma rodada a partir de decisao do dono de 2026-09-08 | extensao | O corpo desta oportunidade nao dizia que a direcao da resposta ja tinha chegado: o dono fixou que o quorum para alterar norma escala com o nivel dela, isto e, a candidata (a) de DEC-009 secao 5 porem graduada e nao binaria. Sem o bloco, o planejador triaria o item sem saber que o espaco de desenho ja esta recortado, e um leitor que encontrasse DEC-010 sozinha concluiria que a oportunidade tinha sido fechada pelo dono. O bloco diz o contrario com precisao: estado segue aberta, papel_alvo segue diretor, secao Decisao continua do planejador, e o dono aqui e fonte e nao gate (DEC-004 secao 5, DEC-010 secao 3) porque uma direcao sem numeros nao satisfaz o criterio de morte, que exige mecanismo concreto com parecer de merito e conformidade. Acrescenta tambem os tres achados que DEC-010 mede e nao resolve - teto de atores elegiveis, o laco do mecanismo-que-e-norma, e "independente" sem definicao operacional - e aponta as sete perguntas em aberto de DEC-010 secao 7. Nada mais mudou: front matter intocado fora de atualizado_em, estado nao movido, tria nao feita | be887c37a255 |
 | 4 | 2026-09-08 | planejador | planejar.js | reclassificacao | triada por agente-3; aceita pelo planejador e encaminhada para T-176; sem esta marca a oportunidade voltaria a ser candidata na proxima rodada | d9a559d99f3f |
 | 5 | 2026-09-08 | planejador | agente-3 | reclassificacao | planejador agente-3 registrou na secao Decisao o motivo da triagem: escopo em UMA tarefa (T-176) e nao duas, com a medicao do pool reproduzida, e o reencaminhamento de papel de diretor para agente-cientifico | a01df1207ff4 |
+| 6 | 2026-11-28 | agente-cientifico | oportunidades.js sem-desfecho | reclassificacao | T-176 chegou a 'falhou' (por criterio de morte; criterio da OP: difere do que disparou) sem resolver OP-681: T-176 (agente-3, parecer de merito RC-T-176) morreu pelo gatilho 3 do criterio dela: a catraca reprovava delecao literal e nao afrouxamento, e o mesmo contorno ja estava na arvore. Esse gatilho nao e nenhuma das tres mortes que OP-681 declara (resposta, refutacao, duplicata), entao a pergunta de OP-681 (qual e o guardiao da barra de evidencia) segue aberta e nada a resolveu. OP-681 carrega trabalho que o fluxo ainda precisa fazer (DEC-009 secao 5, DEC-010); sem_desfecho a mantem visivel como parada e nao a encerra. Aplicacao retroativa da regra de T-311 (OP-670) por cientifico-T311-s1, papel agente-cientifico: pela regra o ato e do revisor-integrador e esta aplicacao passa pela conformidade de T-311. Estado e evento relidos no instante do ato: OP em_tarefa, T-176 falhou por criterio de morte. | dae843ec00f8 |
 
 ## research/oportunidades/OP-598-grep-i-f-aborta-exit-134-neste-ambiente-e-sob-pipe-devolve-z.md
 
@@ -10325,11 +7960,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: em_tarefa
+estado: sem_desfecho
 origem: T-148 (fechamento do degrau de merito, agente-3)
 papel_alvo: revisor-critico
 criado_em: 2026-09-04
-atualizado_em: 2026-09-04
+atualizado_em: 2026-11-28
 ---
 
 # OP-598 — grep -i -F aborta (exit 134) neste ambiente e, sob pipe, devolve zero linhas com exit 0: toda afirmacao de ausencia feita por essa combinacao e falso negativo silencioso
@@ -10494,6 +8129,7 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | 2 | 2026-09-04 | revisor-critico | T-148 (fechamento do degrau de merito, agente-3) | extensao | corpo preenchido pelo autor do achado: a criacao grava so o esqueleto, e as secoes Oportunidade, Por que vale, Custo, Criterio de morte e Busca de duplicata foram escritas com a medicao que originou a OP (isolamento do abort nas flags -i -F, contraprova com -iE, e a duplicata parcial em T-053/bundle/instrucoes.md:275) | 0b5fd3060cb8 |
 | 3 | 2026-09-04 | planejador | planejar.js | reclassificacao | aceita pelo planejador e encaminhada para T-150; sem esta marca a oportunidade voltaria a ser candidata na proxima rodada | 0df579f1d5dd |
 | 4 | 2026-09-15 | arquiteto | OP-604 | extensao | O relato so nomeava 134; nota posterior distingue 1536 com stderr vazio e status de pipeline mascarado, com teste direto do classificador e limite explicito sem reescrever a medicao historica. | 163682fd3c96 |
+| 5 | 2026-11-28 | agente-cientifico | oportunidades.js sem-desfecho | reclassificacao | T-150 chegou a 'cancelada' (nada foi respondido; OP-606 e a causa do bloqueio, nao a origem) sem resolver OP-598: T-150 foi cancelada pelo diretor (agente-2) depois de bloqueada por OP-606 (a causa do bloqueio, nao a origem; recusada em 2026-09-23): a premissa foi absorvida pelas filhas, e T-152 concluida promoveu busca-literal.js com a guarda MOTOR_DIVERGIU (norma de ausencia em T-153, populacao afetada em OP-605, varredura em OP-611, errata em OP-613). T-150 em si nao respondeu a pergunta de OP-598 e esta aplicacao nao reconferiu os criterios 1 a 3 da OP contra as filhas: nada foi provado como resolvendo OP-598, apenas absorvido em parte. Se um integrador reconferir e achar o criterio satisfeito, a pendencia e a falta de aresta de sem_desfecho para encerrada, registrada como oportunidade proposta. Aplicacao retroativa da regra de T-311 (OP-670) por cientifico-T311-s1, papel agente-cientifico, sob a conformidade de T-311. Estado e evento relidos no instante do ato: OP em_tarefa, T-150 cancelada. | 2deb28c2b818 |
 
 ## research/oportunidades/OP-694-nenhum-artefato-do-acervo-tem-prova-de-existencia-fora-deste.md
 
@@ -10504,11 +8140,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: em_tarefa
+estado: sem_desfecho
 origem: DEC-011, licao 3 (prioridade sem publicar)
 papel_alvo: planejador
 criado_em: 2026-09-09
-atualizado_em: 2026-09-09
+atualizado_em: 2026-11-28
 ---
 
 # OP-694 — nenhum artefato do acervo tem prova de existencia fora deste disco: sem remote git, sem hash ancorado, sem deposito; DEC-011 retem a publicacao e a prioridade fica sem carimbo
@@ -10664,6 +8300,7 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | 3 | 2026-09-09 | arquiteto | parecer adversarial de 2026-09-09 sobre DEC-011 e OP-691..694 (nucleo confirmado, 0 bloqueantes, 6 maiores, 8 menores); ordem direta do dono | correcao | Conserto do parecer (MAIOR 6): a premissa 'ultrapassados em 12 horas e mantiveram a prioridade porque tinham Lean publico desde 08-22' ia alem da fonte e se contradizia; reescrita como anunciaram primeiro com preprints e Lean publicos, a OpenAI reconhece a prioridade em Euler forcado, Buckmaster acelerou sob pressao, e o causal (artefato publico datado sustenta prioridade) etiquetado juizo, com a conclusao de que eles o tiveram publicando - o que DEC-011 retira deste projeto | 6fcbf0400f8e |
 | 4 | 2026-09-09 | planejador | planejar.js | reclassificacao | triada por sub-arquiteto-a; aceita pelo planejador e encaminhada para T-179; sem esta marca a oportunidade voltaria a ser candidata na proxima rodada | 37186dc9aa01 |
 | 5 | 2026-09-09 | planejador | ordem direta do dono 2026-09-09, triagem por sub-arquiteto-a | extensao | seis respostas do planejador escritas na secao Decisao, cada uma com o comando rodado: (1) criterios vivos - git remote -v vazio, git tag -n1 lista 4 tags locais, originalidade_aprovada 0, 76 claims; (2) morte presente, criterios 3 e 4 reduzem a um teste observavel; (3) produzivel com ressalva - which ots vazio, python e pip no PATH, rede nao medida, e o criterio 4 nao declara o instrumento de verify nem a latencia, que a tarefa deve declarar antes de carimbar; (4) sem duplicata (so OP-694 entre as vivas; zero em tarefa.md; OP-657 e proveniencia interna); (5) conserto nomeado (carimbo de hash em servico publico de timestamp); (6) cabe num ciclo, cadencia como proposta e nao como automacao. Nao faca registrado: so digests saem da maquina, sem gancho, sem remote, sem publicar. Tarefa T-179 criada pelo script. Declaro a linhagem: sub-arquiteto-a e subator da sessao arquiteto, autora desta OP e de DEC-011; triagem por ordem direta do dono em 2026-09-09 | 37186dc9aa01 |
+| 6 | 2026-11-28 | agente-cientifico | oportunidades.js sem-desfecho | reclassificacao | T-179 chegou a 'cancelada' (nada foi respondido; OP-758 e a causa do bloqueio, nao a origem) sem resolver OP-694: T-179 foi cancelada pelo diretor (agente-5) por decisao do dono de 2026-10-08 (opcao B, OP-854): a causa do bloqueio e OP-758 (aceita), o carimbo OpenTimestamps exige instalacao e egresso de rede que nenhum papel tem, e nada foi instalado nem enviado. T-179 nao produziu a ancora externa que OP-694 pede, entao nada a resolveu e nao ha tarefa a caminho. OP-694 carrega trabalho que DEC-011 nao mandou encerrar: sem_desfecho a mantem visivel como parada, sem declarar que o trabalho nao vale. Aplicacao retroativa da regra de T-311 (OP-670) por cientifico-T311-s1, papel agente-cientifico, sob a conformidade de T-311. Estado e evento relidos no instante do ato: OP em_tarefa, T-179 cancelada. | 2bb3d79ef7ed |
 
 ## research/oportunidades/OP-018-3-entidade-s-com-parecer-bloqueante-aberto-c-020-c-043-c-097.md
 

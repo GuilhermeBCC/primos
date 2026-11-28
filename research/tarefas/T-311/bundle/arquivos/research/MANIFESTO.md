@@ -106,7 +106,7 @@ Antes desses quatro ha tres que decidem **o que perseguir**, e que `DEC-004` cri
 dono do gate: **planejador** converte oportunidade em tarefa e recusa por padrao; **curador**
 abre lab quando a oportunidade nao cabe em tarefa; **diretor** dirige lab que existe, decompoe
 tarefa bloqueada e absorve falha. Nenhum dos tres executa, julga, classifica ou promove.
-Contrato completo em [[research/governanca/PAPEIS.md]].
+Contrato completo em [[research/governanca/FLUXO.md]] §1.
 
 O dono conserva todas as decisoes que as normas superiores reservam a Guilherme.
 

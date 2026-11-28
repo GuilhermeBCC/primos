@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: em_tarefa
+estado: sem_desfecho
 origem: T-148 (fechamento do degrau de merito, agente-3)
 papel_alvo: revisor-critico
 criado_em: 2026-09-04
-atualizado_em: 2026-09-04
+atualizado_em: 2026-11-28
 ---
 
 # OP-598 — grep -i -F aborta (exit 134) neste ambiente e, sob pipe, devolve zero linhas com exit 0: toda afirmacao de ausencia feita por essa combinacao e falso negativo silencioso

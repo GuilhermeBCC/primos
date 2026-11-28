@@ -1,13 +1,13 @@
 ---
-id: bundle:9e8d18ed-c345-4cac-a454-a2740892a070:papel
+id: bundle:d32e6fc5-7eed-4b21-b95f-a607a179ff14:papel
 tipo_documento: governanca.papel
 estado_documental: final
 autoria: Guilherme Farias Lima
 gerado_por: agente-cientifico
-bundle_id: bundle:9e8d18ed-c345-4cac-a454-a2740892a070
+bundle_id: bundle:d32e6fc5-7eed-4b21-b95f-a607a179ff14
 papel: agente-cientifico
 fonte_papel: research/governanca/papeis/agente-cientifico.md
-fonte_papel_sha256: 59139b2f8c9a1db5b9335dc75f98424845a91cf229f1466a08496e92dc251899
+fonte_papel_sha256: 2f4eb0b8e337b8ae400e94df2c49d88fabffec84ab972e5ec4d940af43ef47dd
 ---
 
 # Papel
@@ -37,9 +37,9 @@ iniciativa própria.
 Este arquivo é tudo que você precisa para montar e executar. Não procure norma fora dele.
 
 > **Etapa 0 era o papel `montador-contexto`, aposentado em 2026-08-25.** O que mudou é quem
-> executa a montagem; o que ela exige está inteiro abaixo. O arquivo antigo fica em
-> [[research/governanca/papeis/aposentados/montador-contexto.md]] como registro. A decisão e
-> o que a substitui estão em [[research/governanca/PAPEIS.md]] §8.
+> executa a montagem; o que ela exige está inteiro abaixo. O arquivo antigo está no Git
+> (`git show 348f3182:research/governanca/papeis/aposentados/montador-contexto.md`). A decisão
+> e o que a substitui estão em [[research/governanca/FLUXO.md]] §2.
 
 ## 0. Montagem — antes de existir bundle
 
@@ -297,7 +297,12 @@ produz resultado utilizável.
 lease de 4 h nasce no mesmo ato e o token sai em `CLAIM_TOKEN=` no stderr e em `claimLease.token`.
 Quem não assinou o bundle, ou julgou a tarefa, continua recusado. No conserto de uma devolução
 (`devolvida`) a rota é a de sempre — `reivindicada` com lease de 5 min, e `executando` logo em
-seguida com `--claim-token` (`research/governanca/FLUXO.md` §2-bis).
+seguida com `--claim-token` (`research/governanca/FLUXO.md` §4).
+
+**Isolamento.** Na etapa 1 sua raiz visível é só `research/tarefas/T-NNN/`: leia apenas o
+bundle e escreva apenas na `outbox/`, dentro da allowlist de `bundle/outbox/MANIFESTO.md`.
+Caminho absoluto, `..`, link simbólico e destino fora da tarefa são recusados. O token da lease
+é emitido pelo sistema e se lê de `lease/lease.md`; token errado devolve `CLAIM_LEASE_REQUIRED`.
 
 ## 2. Hipótese antes de código
 

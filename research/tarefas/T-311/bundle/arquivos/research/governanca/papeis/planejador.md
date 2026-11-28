@@ -128,7 +128,7 @@ de deixar parado:
 4. **oportunidade de pesquisa sem artefato** — precisa produzir o dado antes;
 5. **registro** — anotar o que se sabe. Último, e legítimo.
 
-**A regra do vazio** ([[research/governanca/protocolos/pulso-da-pesquisa.md]]): se o pulso
+**A regra do vazio** ([[research/governanca/FLUXO.md]] §13): se o pulso
 registrar dois pulsos consecutivos com **zero hipótese testada**, a classe 3 passa à
 frente da classe 2 até o pulso seguinte registrar ao menos uma. A classe 1 continua
 primeiro — pesquisa sobre base contestada não é pesquisa válida. Fluxo é meio; se só o
@@ -193,7 +193,7 @@ fazendo o adjacente razoável em vez do pedido.
 
 Quando a decisão é só **aceitar** a oportunidade e a tarefa fica para outra rodada, o ato é
 `node research/ferramentas/oportunidades.js aceitar --id OP-NNN --motivo "<critério declarado>" --papel planejador`
-(`aberta → aceita`, [[research/governanca/protocolos/oportunidades.md]] §5). O `--motivo` é o
+(`aberta → aceita`, [[research/governanca/FLUXO.md]] §7). O `--motivo` é o
 critério que a §2 exige, escrito; sem ele o comando recusa. Não edite o campo `estado` à mão:
 o comando grava estado, data e histórico no mesmo ato. Quando você cria a tarefa na hora, o
 `planejar.js` já leva a oportunidade a `em_tarefa` e este comando não se aplica.

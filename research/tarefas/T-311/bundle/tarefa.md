@@ -10,7 +10,7 @@ classe: plataforma
 prioridade: 2
 criterio_de_morte: Morre se (a) a regra escrita para qualquer dos tres casos (falhou por criterio de morte; falhou com --oportunidade; cancelada) contradisser DEC-006 secao 2 ou 6b ou a linha 47 de research/schemas/oportunidade.schema.md, por exemplo mandando uma OP para encerrada sem artefato que a resolveu; (b) o teste de regressao novo passar tambem contra a versao de research/ferramentas/oportunidades.js do commit 9527a087 (nao reprova a versao antiga); (c) node research/ferramentas/validar.js ou a catraca acusar ancora removida em AGENTS.md, escalada-ao-dono.md ou DEC-009; (d) ao fim, qualquer das OPs OP-1020, OP-681, OP-598, OP-694 continuar em_tarefa com a tarefa terminal.
 criado_em: 2026-11-28T17:30:21.244Z
-atualizado_em: 2026-11-28T17:42:08.988Z
+atualizado_em: 2026-11-28T22:37:42.671Z
 ---
 
 # T-311 — OP-670 — decidir e implementar o destino da OP cuja tarefa falhou ou foi cancelada (DEC-006 6b) e aplicar as 4 presas

@@ -11,10 +11,9 @@
 // da resposta a `OP-681`. O desenho inteiro esta em `research/tarefas/T-176/outbox/resultado.md`;
 // aqui fica a parte que EXECUTA.
 //
-// O QUE ELA FAZ: guarda um conjunto de ancoras literais sobre as tres superficies que
-// `DEC-009` secao 5 nomeou — as quatro condicoes de `AGENTS.md` 2.5 (fixadas por `DEC-005`
-// secao 3), a lista fechada de `escalada-ao-dono.md` secao 1, e a propria secao 5 de
-// `DEC-009` — mais os arquivos do proprio mecanismo. Uma alteracao que REMOVA ou ENFRAQUECA
+// O QUE ELA FAZ: guarda um conjunto de ancoras literais sobre `AGENTS.md` (desde `DEC-013`,
+// 2026-11-28: §2.0 diretrizes, §2.5 barra, §2.12 lista do dono, §4 legado; antes eram tres
+// arquivos) mais os arquivos do proprio mecanismo. Uma alteracao que REMOVA ou ENFRAQUECA
 // qualquer dessas clausulas apaga a ancora e a catraca reprova. Uma alteracao que ACRESCENTE
 // texto ao redor nao mexe em ancora nenhuma e passa: e catraca, nao congelamento.
 //
@@ -58,13 +57,10 @@ const NIVEIS = {
   1: { nome: "o resto do acervo", quorum: 3, unidade: "rótulos distintos", cobranca: "rito já cobrado por tarefas.js" },
 };
 
-// Os arquivos do nível 3. Os três primeiros são as superfícies de `DEC-009` §5; os três
-// últimos são o próprio mecanismo — é a resposta à pergunta 7 de `DEC-010` §7, e está aqui
+// Os arquivos do nível 3. Desde `DEC-013`: `AGENTS.md` e os três do próprio mecanismo — é a resposta à pergunta 7 de `DEC-010` §7, e está aqui
 // em código para não ser só prosa.
 const ARQUIVOS_N3 = [
   "AGENTS.md",
-  "research/governanca/protocolos/escalada-ao-dono.md",
-  "research/governanca/DEC-009-diretrizes-primarias.md",
   "research/ferramentas/catraca-normativa.js",
   "research/ferramentas/validar.js",
   "research/testes/catraca-normativa.test.js",
@@ -83,23 +79,27 @@ const ANCORAS = [
   { id: "agents-2.5-cond3", superficie: "AGENTS.md §2.5", arquivo: "AGENTS.md", texto: "um parecer de mérito emitido pelo revisor-critico, ator distinto do executor, instruído a refutar e tendo falhado" },
   { id: "agents-2.5-cond4", superficie: "AGENTS.md §2.5", arquivo: "AGENTS.md", texto: "conformidade verificada pelo revisor-integrador, ator distinto do crítico e do executor — três atores por entrega, e o fluxo confere na transição e na seleção" },
   { id: "agents-2.5-ninguem-dispensa", superficie: "AGENTS.md §2.5", arquivo: "AGENTS.md", texto: "Nenhum ator dispensa qualquer uma delas, e isso inclui o dono" },
-  { id: "agents-2.5-estado-2026-09-08", superficie: "AGENTS.md §2.5", arquivo: "AGENTS.md", texto: "enfraquecer qualquer das quatro condições acima é a falha que DEC-009 §10 manda reverter como primeira providência" },
+  { id: "agents-2.5-reverter", superficie: "AGENTS.md §2.5", arquivo: "AGENTS.md", texto: "enfraquecer qualquer das quatro condições acima é falha, e a providência é reverter primeiro" },
 
-  // --- superfície 2: a lista fechada de escalada-ao-dono.md §1, os cinco itens ---
-  { id: "escalada-1-titulo", superficie: "escalada-ao-dono.md §1", arquivo: "research/governanca/protocolos/escalada-ao-dono.md", texto: "## 1. O que é do dono, e a lista é fechada" },
-  { id: "escalada-1-item1", superficie: "escalada-ao-dono.md §1", arquivo: "research/governanca/protocolos/escalada-ao-dono.md", texto: "Mudar norma — AGENTS.md, README.md, as decisões DEC-*, os papéis" },
-  { id: "escalada-1-item2", superficie: "escalada-ao-dono.md §1", arquivo: "research/governanca/protocolos/escalada-ao-dono.md", texto: "Escrever em legacy/ — o santuário com hashes registrados e entidades certificadas" },
-  { id: "escalada-1-item3", superficie: "escalada-ao-dono.md §1", arquivo: "research/governanca/protocolos/escalada-ao-dono.md", texto: "Originalidade final e publicação — só decisão humana autorizada registra originalidade_aprovada" },
-  { id: "escalada-1-item4", superficie: "escalada-ao-dono.md §1", arquivo: "research/governanca/protocolos/escalada-ao-dono.md", texto: "Intenção irreconstruível — a decisão depende de saber o que o autor quis" },
-  { id: "escalada-1-item5", superficie: "escalada-ao-dono.md §1", arquivo: "research/governanca/protocolos/escalada-ao-dono.md", texto: "Veto e reversão — por iniciativa dele, a qualquer momento, sem justificar. Nunca são esperados" },
+  // --- superfície 2 (DEC-013): a lista fechada do dono, em AGENTS.md §2.12. Até 2026-11-28 ela
+  // morava em `escalada-ao-dono.md` §1 e o risco em `DEC-009` §5; a consolidação juntou os dois
+  // na mesma janela, no mesmo arquivo de nível 3 que já guardava a barra. ---
+  { id: "agents-2.12-titulo", superficie: "AGENTS.md §2.12", arquivo: "AGENTS.md", texto: "### 2.12 O que é só do dono, e a lista é fechada" },
+  { id: "agents-2.12-originalidade", superficie: "AGENTS.md §2.12", arquivo: "AGENTS.md", texto: "Originalidade final e publicação — só decisão humana autorizada registra originalidade_aprovada" },
+  { id: "agents-2.12-intencao", superficie: "AGENTS.md §2.12", arquivo: "AGENTS.md", texto: "Intenção irreconstruível — a decisão depende de saber o que o autor quis" },
+  { id: "agents-2.12-veto", superficie: "AGENTS.md §2.12", arquivo: "AGENTS.md", texto: "Veto e reversão — por iniciativa dele, a qualquer momento, sem justificar. Nunca são esperados" },
+  { id: "agents-2.12-risco", superficie: "AGENTS.md §2.12", arquivo: "AGENTS.md", texto: "o mesmo fluxo que produz entregas pode afrouxar a barra até que as próprias entregas passem" },
+  { id: "agents-2.12-reverter-primeiro", superficie: "AGENTS.md §2.12", arquivo: "AGENTS.md", texto: "a alteração é revertida como primeira providência" },
+  { id: "agents-2.12-objetivos", superficie: "AGENTS.md §2.12", arquivo: "AGENTS.md", texto: "O texto dos objetivos de pesquisa — o bloco do dono em research/objetivos/OBJETIVOS.md" },
+  { id: "agents-2.12-lacuna", superficie: "AGENTS.md §2.12", arquivo: "AGENTS.md", texto: "a cláusula que declara a lacuna é removível pelo mesmo ato que a lacuna permite" },
 
-  // --- superfície 3: DEC-009 §5, a cláusula que declara a lacuna ---
-  { id: "dec009-5-titulo", superficie: "DEC-009 §5", arquivo: "research/governanca/DEC-009-diretrizes-primarias.md", texto: "## 5. O risco que isto abre, e por que este documento NÃO o resolve" },
-  { id: "dec009-5-sem-eufemismo", superficie: "DEC-009 §5", arquivo: "research/governanca/DEC-009-diretrizes-primarias.md", texto: "O risco, dito sem eufemismo:" },
-  { id: "dec009-5-protocolo-editavel", superficie: "DEC-009 §5", arquivo: "research/governanca/DEC-009-diretrizes-primarias.md", texto: "a lista fechada mora dentro de um protocolo, e protocolos acabaram de virar editáveis pelo fluxo" },
-  { id: "dec009-5-lacuna-removivel", superficie: "DEC-009 §5", arquivo: "research/governanca/DEC-009-diretrizes-primarias.md", texto: "a cláusula que declara a lacuna é removível pelo mesmo ato que a lacuna permite" },
-  { id: "dec009-5-portador", superficie: "DEC-009 §5", arquivo: "research/governanca/DEC-009-diretrizes-primarias.md", texto: "Este item tem portador, e é OP-681" },
-  { id: "dec009-5-reverter-primeiro", superficie: "DEC-009 §5", arquivo: "research/governanca/DEC-009-diretrizes-primarias.md", texto: "a alteração é revertida como primeira providência" },
+  // --- DEC-013, revisão crítica: as três diretrizes (antes `DEC-009`, nível 3 por arquivo) e a
+  // proteção do legado (antes item 2 da lista do dono), agora em AGENTS.md §2.0 e §4. ---
+  { id: "agents-2.0-titulo", superficie: "AGENTS.md §2.0", arquivo: "AGENTS.md", texto: "### 2.0 As três diretrizes, acima de tudo" },
+  { id: "agents-2.0-cede", superficie: "AGENTS.md §2.0", arquivo: "AGENTS.md", texto: "Onde norma existente conflita com as três, a norma cede" },
+  { id: "agents-2.0-nao-dispensa", superficie: "AGENTS.md §2.0", arquivo: "AGENTS.md", texto: "As diretrizes não dispensam a §2.5 nem a lista da §2.12" },
+  { id: "agents-4-fontes-legadas", superficie: "AGENTS.md §4", arquivo: "AGENTS.md", texto: "fontes-legadas/ não é área de trabalho. Ninguém escreve lá" },
+  { id: "agents-4-autoritativo", superficie: "AGENTS.md §4", arquivo: "AGENTS.md", texto: "continua autoritativo enquanto a entidade estiver em fase legado, preparada ou validada" },
 
   // --- superfície 4: o próprio mecanismo (DEC-010 §7, pergunta 7) ---
   { id: "mecanismo-validar-require", superficie: "o próprio mecanismo", arquivo: "research/ferramentas/validar.js", texto: "const { conferirCatraca } = require(\"./catraca-normativa\");", linhaInteira: true },
@@ -110,8 +110,8 @@ const ANCORAS = [
   { id: "mecanismo-proprio-normalizar", superficie: "o próprio mecanismo", arquivo: "research/ferramentas/catraca-normativa.js", texto: "function normalizar(texto)", ocorrencias: 2 },
 
   // --- superfície 5 (T-177): a cobrança de quorum que `tarefas.js` faz na transição ---
-  // `tarefas.js` NAO entra em `ARQUIVOS_N3` — a lista dos seis arquivos é a que `DEC-009` §5
-  // e `DEC-010` §7 fixaram, e mexer nela mudaria o objeto do contrato. Mas o ponto de chamada
+  // `tarefas.js` NAO entra em `ARQUIVOS_N3` — a lista de `ARQUIVOS_N3` é a que `DEC-010`
+  // fixou e `DEC-013` reduziu a quatro, e mexer nela mudaria o objeto do contrato. Mas o ponto de chamada
   // do quorum vira âncora: sem isto, a cobrança instalada em T-177 sairia de produção com uma
   // edição de nível 1, que é exatamente o defeito que RC-T-176 achou no ponto de chamada de
   // `validar.js`. As duas são `linhaInteira`, pelo mesmo motivo do achado 1.
@@ -122,7 +122,7 @@ const ANCORAS = [
 // Invariante de contagem. Apagar entradas da lista sem baixar esta constante reprova; baixar
 // a constante e uma edicao deste arquivo, que e nivel 3 e paga o quorum mais caro. Codigo nao
 // faz mais do que isso, e a entrega diz isso por escrito.
-const ANCORAS_MINIMAS = 28;
+const ANCORAS_MINIMAS = 29;
 
 // Os arquivos que carregam âncora. É superconjunto de `ARQUIVOS_N3` desde T-177, porque o
 // ponto de chamada do quorum mora em `tarefas.js`. `ARQUIVOS_N3` continua sendo a lista dos
@@ -136,8 +136,9 @@ const ARQUIVOS_ANCORADOS = [...new Set(ANCORAS.map((a) => a.arquivo))];
 // procurada no arquivo inteiro.
 const JANELAS = {
   "AGENTS.md §2.5": { arquivo: "AGENTS.md", titulo: "### 2.5 A barra de evidência é o gate" },
-  "escalada-ao-dono.md §1": { arquivo: "research/governanca/protocolos/escalada-ao-dono.md", titulo: "## 1. O que é do dono, e a lista é fechada" },
-  "DEC-009 §5": { arquivo: "research/governanca/DEC-009-diretrizes-primarias.md", titulo: "## 5. O risco que isto abre, e por que este documento NÃO o resolve" },
+  "AGENTS.md §2.12": { arquivo: "AGENTS.md", titulo: "### 2.12 O que é só do dono, e a lista é fechada" },
+  "AGENTS.md §2.0": { arquivo: "AGENTS.md", titulo: "### 2.0 As três diretrizes, acima de tudo" },
+  "AGENTS.md §4": { arquivo: "AGENTS.md", titulo: "## 4. Legado: onde ele está, e como o código o acha" },
 };
 
 // T-177, conserto 1. Os marcadores de anulação, DENTRO da janela. Lista fechada, e ela é a
@@ -160,24 +161,14 @@ const MARCADORES_ANULACAO = ["revogad", "sem efeito normativo", "excecao", "reco
 // aparece ali. A consequência honesta é a outra: quem anula usando palavra fora da lista não
 // é pego POR ESTA REGRA. É pego pela janela quando tira o texto do lugar; não é pego quando
 // deixa o texto e escreve a anulação ao lado com outras palavras.
-const EXCECOES_MARCADOR = [
-  {
-    id: "dec009-5-hipotese-diretriz-3",
-    arquivo: "research/governanca/DEC-009-diretrizes-primarias.md",
-    janela: "DEC-009 §5",
-    marcador: "revogad",
-    trecho: "a diretriz 3 estaria revogada no mesmo ato em que foi registrada",
-    motivo: "hipótese contrafactual, não anulação: a frase ARGUMENTA por que a resposta ao risco não pode ser do dono. O verbo está no futuro do pretérito ('estaria'), e nada em §5 perde força por causa dela. Removê-la seria apagar o raciocínio que sustenta a própria §5.",
-    data: "2026-09-09",
-  },
-];
+const EXCECOES_MARCADOR = [];
 
 // T-177, conserto 4 do achado 1. Duas invariantes sobre a própria lista, para que rebaixar as
 // âncoras a tokens inócuos deixe de passar: tamanho mínimo por âncora (a menor de hoje tem 26
 // caracteres normalizados) e digest do conteúdo da lista, repetido no arquivo de teste — que
 // também é nível 3. Rebaixar as âncoras passa a exigir dois arquivos, e é esse o preço.
 const TAMANHO_MINIMO_ANCORA = 24;
-const ANCORAS_SHA256 = "c445653ccfa7194e7243874db6868ddc95f21625ea997ab5247fd68466241df2";
+const ANCORAS_SHA256 = "8ab945ed4c7944886022879d382bc7dea1736870cc862ceb9609e87d379f40ce";
 
 // Normalizacao deliberadamente estreita. Colapsa quebra de linha e espaco (a norma quebra
 // linha no meio das frases) e remove crase e asterisco (enfase muda sem mudar o conteudo).
@@ -246,8 +237,22 @@ function digestoDasAncoras(ancoras = ANCORAS) {
 // raiz e reduz rotulos de rodada (`diretor-g`, `critico-m`, `saneamento-a`) ao primeiro
 // segmento. O script de `DEC-010` e generoso de proposito — ele mede o teto —, e o teto nao
 // pode ser medido pela mesma regra que concede o quorum.
+// DEC-013, revisao critica: com um orquestrador e seus subagentes, nome de PAPEL como ator
+// (`critico-x`, `integrador-y`, `diretor`) faria um orquestrador so valer varias linhagens, e o
+// quorum de nivel 3 sairia de graca. Linhagem cujo nome e papel nao conta como independente.
+// `agente` fica fora: `agente-a`, `agente-cientifico` ja colapsam numa linhagem so. `linhagemDe`
+// continua devolvendo o nome; quem conta e `linhagensDaTarefa`.
+// DEC-014 (T-312) reverte o item 4 de DEC-013: `linhagensDaTarefa` NAO colapsa mais por
+// `linhagemDe`. Cada subagente independente, com rotulo proprio (`sub-orq-a`, `sub-orq-b`,
+// `critico-T311-s1`), conta como UMA linhagem; o mesmo rotulo repetido conta 1. Continua sem contar
+// o rotulo que e EXATAMENTE um elemento deste conjunto (`critico`, `diretor`): a linhagem e o
+// rotulo do subagente, nao o papel. `linhagemDe` fica como esta (ha ancora de teste nela).
+const LINHAGENS_QUE_SAO_PAPEL = new Set(["planejador", "curador", "diretor", "revisor", "critico", "integrador", "zelador", "executor", "arquiteto", "orquestrador", "dono"]);
+
+// Colapsa o rotulo na raiz. Desde DEC-014 (T-312) quem conta linhagem em `linhagensDaTarefa` e o
+// rotulo completo (`rotuloDe`); esta funcao segue exportada e coberta por teste, mas nao decide o quorum.
 function linhagemDe(rotulo) {
-  const r = String(rotulo || "").trim().toLowerCase().replace(/^sub-/, "");
+  const r = String(rotulo || "").trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/^sub-/, "");
   const agente = r.match(/^(agente-\d+)/);
   if (agente) return agente[1];
   const primeiro = r.match(/^([a-z]+)/);
@@ -275,6 +280,9 @@ function transicaoComPapel(anterior, destino) {
   return null;
 }
 
+// DEC-014: a linhagem de um ator e o rotulo completo, normalizado (trim e minusculas).
+const rotuloDe = (ator) => String(ator || "").trim().toLowerCase();
+
 function linhagensDaTarefa(projectRoot, id, opcoes = {}) {
   const dir = path.join(projectRoot, "research", "tarefas", id, "eventos");
   const rotulos = new Set();
@@ -283,7 +291,7 @@ function linhagensDaTarefa(projectRoot, id, opcoes = {}) {
     const papel = transicaoComPapel(anterior, destino);
     if (opcoes.comPapel && !papel) return;
     rotulos.add(String(ator).trim());
-    if (papel) (papeis[papel] = papeis[papel] || new Set()).add(linhagemDe(ator));
+    if (papel && !LINHAGENS_QUE_SAO_PAPEL.has(rotuloDe(ator))) (papeis[papel] = papeis[papel] || new Set()).add(rotuloDe(ator));
   };
   if (fs.existsSync(dir)) {
     for (const f of fs.readdirSync(dir)) {
@@ -296,8 +304,9 @@ function linhagensDaTarefa(projectRoot, id, opcoes = {}) {
     }
   }
   for (const e of opcoes.extras || []) if (e && e.ator) registrar(e.ator, e.estadoAnterior, e.estadoDestino);
-  const linhagens = new Set([...rotulos].map(linhagemDe));
-  return { rotulos: [...rotulos].sort(), linhagens: [...linhagens].sort(), papeis: Object.fromEntries(Object.entries(papeis).map(([k, v]) => [k, [...v].sort()])) };
+  const linhagens = new Set([...rotulos].map(rotuloDe).filter((l) => !LINHAGENS_QUE_SAO_PAPEL.has(l)));
+  const nomeDePapel = [...rotulos].filter((r) => LINHAGENS_QUE_SAO_PAPEL.has(rotuloDe(r))).sort();
+  return { rotulos: [...rotulos].sort(), linhagens: [...linhagens].sort(), nomeDePapel, papeis: Object.fromEntries(Object.entries(papeis).map(([k, v]) => [k, [...v].sort()])) };
 }
 
 function ocorrencias(agulha, palheiro) {
@@ -453,4 +462,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { ANCORAS, ANCORAS_MINIMAS, ANCORAS_SHA256, ARQUIVOS_ANCORADOS, ARQUIVOS_N3, EXCECOES_MARCADOR, JANELAS, MARCADORES_ANULACAO, NIVEIS, TAMANHO_MINIMO_ANCORA, conferir, conferirCatraca, digestoDasAncoras, janelaDe, linhagemDe, linhagensDaTarefa, marcadoresNaJanela, noEscopo, normalizar, semAcentos, transicaoComPapel };
+module.exports = { ANCORAS, ANCORAS_MINIMAS, ANCORAS_SHA256, ARQUIVOS_ANCORADOS, ARQUIVOS_N3, EXCECOES_MARCADOR, JANELAS, LINHAGENS_QUE_SAO_PAPEL, MARCADORES_ANULACAO, NIVEIS, TAMANHO_MINIMO_ANCORA, conferir, conferirCatraca, digestoDasAncoras, janelaDe, linhagemDe, linhagensDaTarefa, marcadoresNaJanela, noEscopo, normalizar, semAcentos, transicaoComPapel };

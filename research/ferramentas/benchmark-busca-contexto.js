@@ -94,7 +94,7 @@ const CASOS = [
     pergunta: "onde esta a regra de que quem encontra uma oportunidade registra mas nao decide se vale?",
     papel: "agente-cientifico",
     grep: "registra, não se decide|registra, nao se decide|Quem detecta não decide|Quem detecta nao decide",
-    esperados: ["AGENTS.md", "research/governanca/protocolos/oportunidades.md"],
+    esperados: ["AGENTS.md", "research/governanca/FLUXO.md"],
   },
   {
     id: "fonte-externa-profundidade",

@@ -364,7 +364,7 @@ function pareceresBloqueantesDaOrigem(record, raiz = projectRoot()) {
 // T-307 (OP-1018, leitura C decidida pelo planejador). `encerrarOportunidade` so recusava
 // `encerrada` e parecer bloqueante: aceitava encerrar de QUALQUER estado e de QUALQUER papel
 // (medido por `T-307/outbox/codigo/medir-origem-encerrar.js`: 5 de 5 origens aceitas; e
-// `papel || "sistema"` so ia para o historico). A norma (`oportunidades.md` §5) passa a
+// `papel || "sistema"` so ia para o historico). A norma (`FLUXO.md` §7) passa a
 // escrever tres origens para `encerrada` — `aberta`, `aceita` e `em_tarefa` — e UM papel, o
 // `revisor-integrador`, com as tres provas de `revisor-integrador.md` §1. `sem_desfecho` e
 // `recusada` nao tem aresta para `encerrada`. A decisao `aceita` do planejador (`DEC-004`) decide
@@ -394,7 +394,7 @@ function encerrarOportunidade(id, { motivo, artefato, papel, mesmoComParecer, ra
     throw new Error("--artefato obrigatorio: \'encerrada\' e o unico estado que aponta o artefato que resolveu a oportunidade (oportunidade.schema.md:47). Passe o caminho, id ou referencia do que a resolveu — minimo 3 caracteres");
   }
   if (papel !== PAPEL_QUE_ENCERRA) {
-    throw new Error(id + ": encerrar exige --papel " + PAPEL_QUE_ENCERRA + " (research/governanca/protocolos/oportunidades.md secao 5; research/governanca/papeis/revisor-integrador.md secao 1); recebido: " + (papel ? "'" + papel + "'" : "ausente"));
+    throw new Error(id + ": encerrar exige --papel " + PAPEL_QUE_ENCERRA + " (research/governanca/FLUXO.md secao 7; research/governanca/papeis/revisor-integrador.md secao 1); recebido: " + (papel ? "'" + papel + "'" : "ausente"));
   }
   const dir = path.join(raiz, "research", "oportunidades");
   const nome = fs.readdirSync(dir).find((a) => a.startsWith(id + "-") && a.endsWith(".md") && !a.endsWith(".log.md"));
@@ -403,7 +403,7 @@ function encerrarOportunidade(id, { motivo, artefato, papel, mesmoComParecer, ra
   const record = parseMarkdownFile(arquivo).metadata || {};
   if (record.estado === "encerrada") throw new Error(id + " ja esta encerrada");
   if (!ORIGENS_QUE_ENCERRAM.has(record.estado)) {
-    throw new Error(id + ": aresta " + (record.estado || "(sem estado)") + " -> encerrada nao existe em research/governanca/protocolos/oportunidades.md secao 5; " +
+    throw new Error(id + ": aresta " + (record.estado || "(sem estado)") + " -> encerrada nao existe em research/governanca/FLUXO.md secao 7; " +
       "encerrar so sai de " + [...ORIGENS_QUE_ENCERRAM].join(", ") + " (ato do " + PAPEL_QUE_ENCERRA + " com tres provas).");
   }
   const { alvo, pareceres } = pareceresBloqueantesDaOrigem(record, raiz);
@@ -447,7 +447,7 @@ function encerrarOportunidade(id, { motivo, artefato, papel, mesmoComParecer, ra
 // ATE T-311 SO `concluida` PASSAVA: `DEC-006` respondeu a faixa `concluida` (24 das 25 orfas) e
 // deixou `falhou` e `cancelada` em aberto (secao 6b). T-311 (OP-670) decide a faixa pelo fluxo —
 // `DEC-009` secao 4 derrubou o item 1 da lista fechada, e a ordem do dono de 2026-11-28 tirou
-// "so o dono decide" do desenho — e a regra e esta, por caso (texto em `oportunidades.md` secao 5):
+// "so o dono decide" do desenho — e a regra e esta, por caso (texto em `FLUXO.md` secao 7):
 //
 //   concluida                       -> sem_desfecho (como sempre).
 //   falhou, por criterio de morte   -> a pergunta DA TAREFA foi respondida "nao". Se o criterio que
@@ -538,7 +538,7 @@ function marcarSemDesfecho(id, { motivo, tarefa, papel, criterioDaOp, raiz = pro
       if (!CRITERIOS_DA_OP.has(String(criterioDaOp || ""))) {
         throw new Error([
           `${tarefa} falhou por criterio de morte: a pergunta DA TAREFA foi respondida 'nao', e se a OP fica respondida depende de o criterio que disparou ser o que a PROPRIA ${id} declara.`,
-          "Declare --criterio-da-op coincide|difere (oportunidades.md secao 5): 'difere' leva a sem_desfecho; 'coincide' leva a 'encerrada', por 'encerrar'.",
+          "Declare --criterio-da-op coincide|difere (FLUXO.md secao 7): 'difere' leva a sem_desfecho; 'coincide' leva a 'encerrada', por 'encerrar'.",
         ].join(" "));
       }
       if (criterioDaOp === "coincide") {
@@ -583,7 +583,7 @@ function marcarSemDesfecho(id, { motivo, tarefa, papel, criterioDaOp, raiz = pro
   return { id, arquivo: path.relative(raiz, arquivo).split(path.sep).join("/"), tarefa, estado_tarefa: estadoTarefa, estado_anterior: anterior, estado: "sem_desfecho" };
 }
 
-// T-308 (Z-109 parte a, `OP-1018`). A aresta `aberta -> aceita` de `oportunidades.md` secao 5 era
+// T-308 (Z-109 parte a, `OP-1018`). A aresta `aberta -> aceita` de `FLUXO.md` secao 7 era
 // a unica sem comando: nenhum arquivo de `research/ferramentas/` escrevia `estado: aceita`
 // (medido por `T-308/outbox/codigo/medir-escritores-aceita.js`; `planejar.marcarEmTarefa` salta
 // de `aberta` direto para `em_tarefa`). Quem decidia aceitar sem criar tarefa na hora editava o
@@ -602,7 +602,7 @@ function aceitarOportunidade(id, { motivo, papel, mesmoComParecer, raiz = projec
   if (!new RegExp("^OP-\\d{3,}$").test(String(id || ""))) throw new Error("--id obrigatorio no formato OP-NNN");
   if (!motivo || String(motivo).trim().length < 20) throw new Error("--motivo obrigatorio, minimo 20 caracteres: o criterio de aceite declarado (DEC-004)");
   if (papel !== PAPEL_QUE_ACEITA) {
-    throw new Error(id + ": aceitar exige --papel " + PAPEL_QUE_ACEITA + " (research/governanca/protocolos/oportunidades.md secao 5; DEC-004); recebido: " + (papel ? "'" + papel + "'" : "ausente"));
+    throw new Error(id + ": aceitar exige --papel " + PAPEL_QUE_ACEITA + " (research/governanca/FLUXO.md secao 7; DEC-004); recebido: " + (papel ? "'" + papel + "'" : "ausente"));
   }
   const dir = path.join(raiz, "research", "oportunidades");
   const nome = fs.readdirSync(dir).find((a) => a.startsWith(id + "-") && a.endsWith(".md") && !a.endsWith(".log.md"));
@@ -611,7 +611,7 @@ function aceitarOportunidade(id, { motivo, papel, mesmoComParecer, raiz = projec
   const record = parseMarkdownFile(arquivo).metadata || {};
   const anterior = String(record.estado || "");
   if (anterior !== "aberta") {
-    throw new Error(id + ": aresta " + (anterior || "(sem estado)") + " -> aceita nao existe em research/governanca/protocolos/oportunidades.md secao 5; aceitar so sai de aberta.");
+    throw new Error(id + ": aresta " + (anterior || "(sem estado)") + " -> aceita nao existe em research/governanca/FLUXO.md secao 7; aceitar so sai de aberta.");
   }
   const { alvo, pareceres } = pareceresBloqueantesDaOrigem(record, raiz);
   if (pareceres.length && mesmoComParecer !== true) {

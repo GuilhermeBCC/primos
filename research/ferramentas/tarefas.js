@@ -523,7 +523,7 @@ function conferirOportunidadeParaTarefa(root, bruto, ator) {
   const op = estadoDaOportunidade(root, id);
   if (!op.arquivo) throw taskError("OPORTUNIDADE_INEXISTENTE", `${id} nao existe em ${path.relative(PROJECT_ROOT, raizDeOportunidades(root)).split(path.sep).join("/")}.`);
   if (!ORIGENS_DE_EM_TAREFA.has(op.estado)) {
-    throw taskError("OPORTUNIDADE_FORA_DA_FILA", `${id} esta '${op.estado || "sem estado"}': a aresta ${op.estado || "(sem estado)"} -> em_tarefa nao existe em research/governanca/protocolos/oportunidades.md secao 5; so ${[...ORIGENS_DE_EM_TAREFA].join(" e ")} viram em_tarefa por create. ${op.estado === "sem_desfecho" ? "sem_desfecho nao volta para a fila (DEC-006 secao 5). " : ""}Nenhuma tarefa foi criada e a OP nao foi tocada.`);
+    throw taskError("OPORTUNIDADE_FORA_DA_FILA", `${id} esta '${op.estado || "sem estado"}': a aresta ${op.estado || "(sem estado)"} -> em_tarefa nao existe em research/governanca/FLUXO.md secao 7; so ${[...ORIGENS_DE_EM_TAREFA].join(" e ")} viram em_tarefa por create. ${op.estado === "sem_desfecho" ? "sem_desfecho nao volta para a fila (DEC-006 secao 5). " : ""}Nenhuma tarefa foi criada e a OP nao foi tocada.`);
   }
   const emCurso = tarefasVinculadasA(root, id).filter((t) => t.emCurso);
   if (emCurso.length) {

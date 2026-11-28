@@ -65,7 +65,7 @@ const TAREFAS = [
     pergunta: "um achado lateral deve ser registrado sem decisao, mas como separar ciencia de defeito da ferramenta do fluxo?",
     papel: "zelador",
     fatos: [
-      { fonte: "research/governanca/protocolos/oportunidades.md", padrao: "Quem detecta não decide se vale", grep: "Quem detecta não decide|Quem detecta nao decide", subconsulta: "onde esta a regra de registrar uma oportunidade sem decidir se ela vale?" },
+      { fonte: "research/governanca/FLUXO.md", padrao: "Quem detecta não decide se vale", grep: "Quem detecta não decide|Quem detecta nao decide", subconsulta: "onde esta a regra de registrar uma oportunidade sem decidir se ela vale?" },
       { fonte: "research/governanca/papeis/zelador.md", padrao: "fila de oportunidades é só ciência", grep: "fila de oportunidades é só ciência|fila de oportunidades e so ciencia", subconsulta: "onde se separa oportunidade cientifica de defeito da ferramenta do proprio fluxo?" },
     ],
   },

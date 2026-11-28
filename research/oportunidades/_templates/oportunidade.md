@@ -14,4 +14,4 @@ que aloca o ID sob lock e grava a reserva em `RESERVAS.jsonl`. **Não copiar est
 nem escolher ID à mão** — foi a alocação manual que produziu dois `OP-046` distintos.
 
 Schema em [[research/schemas/oportunidade.schema.md]]; protocolo em
-[[research/governanca/protocolos/oportunidades.md]].
+[[research/governanca/FLUXO.md]] §7.

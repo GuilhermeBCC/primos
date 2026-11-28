@@ -55,7 +55,7 @@ const CASOS = [
     papel: "zelador",
     pergunta: "um efeito lateral nao pedido apareceu: onde se define que ele deve ser registrado sem virar decisao e onde se separa ciencia de defeito do fluxo?",
     requisitos: [
-      ["AGENTS.md", "research/governanca/protocolos/oportunidades.md"],
+      ["AGENTS.md", "research/governanca/FLUXO.md"],
       ["research/governanca/papeis/zelador.md"],
     ],
   },

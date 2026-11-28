@@ -10,7 +10,7 @@
 
 // Mede quantas oportunidades ficaram em `em_tarefa` depois de a tarefa delas terminar.
 //
-// A maquina de estados da OPORTUNIDADE (`research/governanca/protocolos/oportunidades.md`
+// A maquina de estados da OPORTUNIDADE (`research/governanca/FLUXO.md`
 // secao 5) tem `aberta -> aceita -> em_tarefa -> encerrada`. `planejar.js` escreve a entrada
 // em `em_tarefa`; nenhuma ferramenta deste repositorio escreve a saida quando a tarefa
 // derivada atinge um estado TERMINAL de `tarefas.js` (`concluida`, `falhou`, `cancelada`).

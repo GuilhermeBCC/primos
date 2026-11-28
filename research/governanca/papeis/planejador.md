@@ -193,7 +193,7 @@ fazendo o adjacente razoável em vez do pedido.
 
 Quando a decisão é só **aceitar** a oportunidade e a tarefa fica para outra rodada, o ato é
 `node research/ferramentas/oportunidades.js aceitar --id OP-NNN --motivo "<critério declarado>" --papel planejador`
-(`aberta → aceita`, [[research/governanca/protocolos/oportunidades.md]] §5). O `--motivo` é o
+(`aberta → aceita`, [[research/governanca/FLUXO.md]] §7). O `--motivo` é o
 critério que a §2 exige, escrito; sem ele o comando recusa. Não edite o campo `estado` à mão:
 o comando grava estado, data e histórico no mesmo ato. Quando você cria a tarefa na hora, o
 `planejar.js` já leva a oportunidade a `em_tarefa` e este comando não se aplica.

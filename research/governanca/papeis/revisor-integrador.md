@@ -90,9 +90,15 @@ você lê é o `--reason` do evento terminal. Por caso:
   **`coincide`** (o gatilho que disparou é um dos que a OP declara) → a pergunta da OP foi
   respondida e o rótulo é `encerrada`: o comando recusa e você usa `encerrar`, com as três
   provas abaixo, apontando a outbox e o parecer da tarefa. Conta o gatilho que **disparou**, não
-  o critério que a tarefa herdou ao copiar o da OP. Na dúvida, `difere`: `encerrada` errada fecha
-  pergunta viva. Fundamento e casos reais em
-  [[research/governanca/protocolos/oportunidades.md]] §5.
+  o critério que a tarefa herdou ao copiar o da OP. Na dúvida, `difere` — **não** porque seja
+  reversível: `sem_desfecho` não tem saída por ferramenta (`ORIGENS_QUE_ENCERRAM` é `aberta`,
+  `aceita`, `em_tarefa`; `OP-1028`) e `encerrada` também não volta; é porque `encerrada` **afirma**
+  resolução e isso exige prova, enquanto `sem_desfecho` só nega resolução. O preço é uma OP parada
+  até a saída existir; dúvida que o parecer e o evento resolvem se resolve lendo. Fundamento por
+  caso e casos reais em [[research/governanca/FLUXO.md]] §7. Os três atos de 2026-11-28 (`OP-681`,
+  `OP-598`, `OP-694`) foram aplicados por `T-311` com `--papel agente-cientifico`, como
+  aplicação retroativa da regra, e herdam de você a reconferência na conformidade de `T-311`;
+  daqui em diante o ato é seu.
 
 **"Ou registre por que não" é parte do dever, e não escape.** O lugar de escrever é o
 `--reason` da transição `em_conformidade → concluida`, e a frase entra nele **antes** de você

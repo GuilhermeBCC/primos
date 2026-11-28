@@ -6472,7 +6472,7 @@ test("T-177: entrega que toca arquivo ancorado so fecha com 3 linhagens com pape
 // papel. O teste trava: as tres origens aceitas COM o papel; as tres recusadas SEM papel e com
 // OUTRO papel; `sem_desfecho` e `recusada` recusadas ate com o papel certo, nomeando aresta e
 // secao; e que a OP recusada nao muda de estado nem ganha historico do ato.
-test("T-307: encerrar so aceita aberta, aceita e em_tarefa, e so do revisor-integrador (oportunidades.md §5)", (t) => {
+test("T-307: encerrar so aceita aberta, aceita e em_tarefa, e so do revisor-integrador (FLUXO.md §7)", (t) => {
   const { encerrarOportunidade } = require("../ferramentas/oportunidades.js");
   const motivo = "T-307: o artefato resolveu a oportunidade e o criterio foi reconferido";
   const artefato = "research/ferramentas/oportunidades.js";
@@ -6510,7 +6510,7 @@ test("T-307: encerrar so aceita aberta, aceita e em_tarefa, e so do revisor-inte
     const f = fixture(estado);
     assert.throws(
       () => encerrarOportunidade("OP-950", { motivo, artefato, papel: "revisor-integrador", raiz: f.raiz }),
-      (e) => e.message.includes(`aresta ${estado} -> encerrada`) && /oportunidades\.md secao 5/.test(e.message),
+      (e) => e.message.includes(`aresta ${estado} -> encerrada`) && /FLUXO\.md secao 7/.test(e.message),
       `${estado} -> encerrada tem de ser recusada nomeando aresta e secao, ate com o papel certo`,
     );
     intacta(f, estado, estado);
@@ -6522,13 +6522,13 @@ test("T-307: encerrar so aceita aberta, aceita e em_tarefa, e so do revisor-inte
 });
 
 // T-308 (Z-109 parte a, OP-1018 leitura C). `aberta -> aceita` era a unica aresta da secao 5 de
-// `oportunidades.md` sem comando: nenhum arquivo de `research/ferramentas/` escrevia
+// `FLUXO.md` sem comando: nenhum arquivo de `research/ferramentas/` escrevia
 // `estado: aceita` (medido por `T-308/outbox/codigo/medir-escritores-aceita.js`). O teste trava
 // a aresta nova: `aberta` aceita com `--papel planejador` e grava estado, data e historico no
 // mesmo ato; as cinco outras origens, a falta de motivo, a falta de papel e outro papel sao
 // recusadas sem tocar o arquivo nem o historico; parecer bloqueante aberto contra a origem
 // recusa, e `--mesmo-com-parecer` o supera dizendo isso no historico.
-test("T-308: aceitar so sai de aberta, so do planejador, com motivo, e escreve estado e historico no mesmo ato (oportunidades.md §5)", (t) => {
+test("T-308: aceitar so sai de aberta, so do planejador, com motivo, e escreve estado e historico no mesmo ato (FLUXO.md §7)", (t) => {
   const { aceitarOportunidade } = require("../ferramentas/oportunidades.js");
   const motivo = "T-308: criterio de DEC-004 satisfeito e destino tarefa";
   const fixture = (estado, origem = "fixture sem tarefa") => {
@@ -6565,7 +6565,7 @@ test("T-308: aceitar so sai de aberta, so do planejador, com motivo, e escreve e
     const f = fixture(estado);
     assert.throws(
       () => aceitarOportunidade("OP-951", { motivo, papel: "planejador", raiz: f.raiz }),
-      (e) => e.message.includes(`${estado} -> aceita`) && /oportunidades\.md secao 5/.test(e.message),
+      (e) => e.message.includes(`${estado} -> aceita`) && /FLUXO\.md secao 7/.test(e.message),
       `${estado} -> aceita tem de ser recusada nomeando aresta e secao`,
     );
     intacta(f, estado, estado);
@@ -6682,7 +6682,7 @@ test("T-309: create --oportunidade vincula no evento e move a OP aberta/aceita p
   await recusa(fixture("aberta"), "aberta", { oportunidade: "OP-952" }, "OPORTUNIDADE_INEXISTENTE", "OP inexistente", /OP-952 nao existe/);
   for (const estado of ["em_tarefa", "encerrada", "recusada", "sem_desfecho"]) {
     const f = fixture(estado);
-    await recusa(f, estado, { oportunidade: "OP-951" }, "OPORTUNIDADE_FORA_DA_FILA", estado, new RegExp(`${estado} -> em_tarefa nao existe em research/governanca/protocolos/oportunidades\\.md secao 5`));
+    await recusa(f, estado, { oportunidade: "OP-951" }, "OPORTUNIDADE_FORA_DA_FILA", estado, new RegExp(`${estado} -> em_tarefa nao existe em research/governanca/FLUXO\\.md secao 7`));
   }
 
   // tarefa em curso ja vinculada: marcacao incompleta (OP devolvida a aberta) NAO ganha segunda tarefa

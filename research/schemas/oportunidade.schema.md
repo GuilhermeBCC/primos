@@ -11,7 +11,7 @@ atualizado_em: 2026-08-10
 
 Aplicável a `tipo_documento: investigacao.oportunidade`, em
 `research/oportunidades/OP-NNN-<slug>.md`. Protocolo em
-[[research/governanca/protocolos/oportunidades.md]].
+[[research/governanca/FLUXO.md]] §7.
 
 ## Front matter obrigatório
 

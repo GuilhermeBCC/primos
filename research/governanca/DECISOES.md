@@ -69,15 +69,21 @@ não enxerga atravessa. O texto das condições 3 e 4 é o de `AGENTS.md` §2.5.
 
 Pergunta: que estado tem a oportunidade quando a tarefa dela termina sem resolvê-la? O dono:
 *"Estado novo, ex. `sem_desfecho`."* Aresta única `em_tarefa → sem_desfecho`, só com tarefa
-`concluida`, por ato com rastro (`FLUXO.md` §7). **Segue sem decisão:** a faixa
-`falhou`/`cancelada` (a oportunidade fica como está) e o passivo de órfãs anterior. Nota de
+`concluida`, por ato com rastro (`FLUXO.md` §7). O passivo de órfãs anterior segue sem decisão; a
+faixa `falhou`/`cancelada` foi decidida em 2026-11-28 (nota abaixo). Nota de
 2026-11-27, decisão do dono, texto literal *"Sim, ligar OP à tarefa"*: `tarefas.js create
 --oportunidade OP-NNN` grava o vínculo e leva a OP a `em_tarefa` (`T-309`); a saída automática
 de `em_tarefa` continua sem gancho. **Nota de 2026-11-28:** a faixa `falhou`/`cancelada` foi
 decidida pelo fluxo (`T-311`, `OP-670`; `DEC-009` §4 tirou a decisão do dono e o dono ordenou que
 nada dependa dele): `cancelada` e `falhou` com `--oportunidade` vão a `sem_desfecho`; `falhou` por
 critério de morte vai a `sem_desfecho` se o gatilho difere do da OP e a `encerrada` (por `encerrar`)
-se coincide. Regra em `FLUXO.md` §7 e em `protocolos/oportunidades.md` §5.
+se coincide. `DEC-006` §6b dizia "decidir essa subfaixa ou escalar de novo"; o parágrafo de 2026-09-07 do
+documento original (commit `348f3182`) fica como foi escrito. Dono, em chat, 2026-11-28: *"uma das premissas
+do projeto é ele andar sozinho sem mim, então não existe 'é uma decisão que só você pode tomar', tem que ter
+um fluxo de validação que siga sem mim"*. A regra, o fundamento por caso (`OP-1020 → T-310`, `OP-681 →
+T-176`, `OP-598 → T-150`, `OP-694 → T-179`, `OP-018 → T-032`), a guarda de duplicata remedida e o custo de
+`sem_desfecho` não ter saída (`OP-1028`) estão em `FLUXO.md` §7 e no item 10 de
+`papeis/revisor-integrador.md`. Isto resolve a parte (2) de `Z-111` para este texto.
 
 ## DEC-007 — quem move a oportunidade (2026-09)
 
@@ -149,8 +155,9 @@ usando apenas um agente (com subagentes) para realizar o fluxo completo."*
    em `research/governanca/`, saem 25 — dez `DEC-*`, `DESPERTAR.md`, `PAPEIS.md`,
    `FONTES-E-ESCRITA.md`, `PROTOCOLO-DE-CONVIVENCIA.md`, os dez protocolos e o arquivo do papel
    aposentado —, cada um com o seu `.log.md`, e o texto dos dois está no commit `348f3182`
-   (`FLUXO.md` §9). Dois ficam até `T-311` terminar, porque ela os edita: `DEC-006` e
-   `protocolos/oportunidades.md`; depois, o §5 deste vai para `FLUXO.md` §7 e os dois saem. `FLUXO.md` foi reescrito para
+   (`FLUXO.md` §9). Dois ficaram até `T-311` terminar, porque ela os editava: `DEC-006` e
+   `protocolos/oportunidades.md`. **Nota de 2026-11-28:** `T-311` fundiu o §5 deles em `FLUXO.md` §7 e na
+   seção DEC-006 deste arquivo e os apagou com os `.log.md`; as remoções são, portanto, 27 (25 + 2) e não 25. `FLUXO.md` foi reescrito para
    absorvê-los; os sete papéis e `piloto-frente-admitida.md` ficaram.
 2. **Um agente orquestra e subagentes executam e julgam**, cada um com `--ator` próprio. A
    separação de atores continua cobrada pelo código (`FLUXO.md` §2).

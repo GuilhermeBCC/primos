@@ -11,7 +11,7 @@
 //
 // ANTES de T-311, `oportunidades.js sem-desfecho` recusava qualquer tarefa que nao fosse `concluida`
 // ("so trata 'concluida'"), e quatro OPs ficaram em `em_tarefa` com a tarefa terminal (OP-1020,
-// OP-681, OP-598, OP-694). A regra escrita (`oportunidades.md` secao 5) decide por caso:
+// OP-681, OP-598, OP-694). A regra escrita (`FLUXO.md` secao 7) decide por caso:
 //
 //   cancelada                      -> sem_desfecho
 //   falhou com --oportunidade      -> sem_desfecho
@@ -219,15 +219,25 @@ test("T-311/OP-670: a faixa concluida nao mudou", async (t) => {
   assert.match(historiaDe(op), /T-9106 chegou a 'concluida' sem resolver OP-9106/);
 });
 
-test("T-311/OP-670: a norma e a ferramenta citam a regra, e a lacuna de DEC-006 6b nao e mais descrita como aberta", () => {
-  const protocolo = fs.readFileSync(path.join(RAIZ_DO_PROJETO, "research", "governanca", "protocolos", "oportunidades.md"), "utf8");
-  assert.doesNotMatch(protocolo, /faixa `falhou`\/`cancelada`: em aberto/, "a secao 5 nao pode continuar dizendo que a faixa esta em aberto");
-  assert.match(protocolo, /DEC-009/, "a secao 5 tem de apontar DEC-009 secao 4 como o ato que tirou a decisao do dono");
-  assert.match(protocolo, /--criterio-da-op/);
-  const dec006 = fs.readFileSync(path.join(RAIZ_DO_PROJETO, "research", "governanca", "DEC-006-oportunidade-sem-desfecho-ganha-estado-proprio.md"), "utf8");
-  assert.match(dec006, /Nota de 2026-11-28/, "DEC-006 recebe nota datada, sem reescrever o registro de 2026-09-07");
-  assert.match(dec006, /Quem implementar tem de decidir essa subfaixa ou escalar de novo/, "o paragrafo de 2026-09-07 fica preservado");
-  const papel = fs.readFileSync(path.join(RAIZ_DO_PROJETO, "research", "governanca", "papeis", "revisor-integrador.md"), "utf8");
-  assert.doesNotMatch(papel, /tarefa `falhou` ou `cancelada` — o comando recusa, e a recusa está certa/);
+test("T-311/OP-670: a regra mora nos tres lugares de norma (DEC-013), e os dois arquivos fundidos nao existem mais", () => {
+  const ler = (...partes) => fs.readFileSync(path.join(RAIZ_DO_PROJETO, ...partes), "utf8");
+  const fluxo = ler("research", "governanca", "FLUXO.md");
+  assert.doesNotMatch(fluxo, /faixa `falhou`\/`cancelada`: em aberto|segue sem\s+decisão/, "FLUXO.md nao pode continuar dizendo que a faixa esta sem decisao");
+  assert.match(fluxo, /Faixa `falhou`\/`cancelada` — decidida pelo fluxo em 2026-11-28/);
+  assert.match(fluxo, /DEC-009/, "FLUXO.md 7 aponta DEC-009 secao 4 como o ato que tirou a decisao do dono");
+  assert.match(fluxo, /--criterio-da-op/);
+  assert.match(fluxo, /não tem saída por ferramenta/, "a justificativa de 'na duvida, difere' nao pode voltar a dizer que sem_desfecho e reversivel");
+  assert.doesNotMatch(fluxo, /sem_desfecho` é reversível/);
+  const decisoes = ler("research", "governanca", "DECISOES.md");
+  const secao = decisoes.slice(decisoes.indexOf("## DEC-006"), decisoes.indexOf("## DEC-007"));
+  assert.match(secao, /Nota de 2026-11-28/, "a secao DEC-006 recebe a nota datada");
+  assert.match(secao, /decidir essa subfaixa ou escalar de novo/, "o que o texto de 2026-09-07 dizia fica citado");
+  const papel = ler("research", "governanca", "papeis", "revisor-integrador.md");
   assert.match(papel, /--criterio-da-op/);
+  assert.match(papel, /FLUXO\.md\]\] §7/);
+  assert.doesNotMatch(papel, /tarefa `falhou` ou `cancelada` — o comando recusa, e a recusa está certa/);
+  // DEC-013: norma so em AGENTS.md, FLUXO.md e papeis/. Os dois arquivos que T-311 editava em voo saem.
+  for (const rel of [["research", "governanca", "DEC-006-oportunidade-sem-desfecho-ganha-estado-proprio.md"], ["research", "governanca", "protocolos", "oportunidades.md"]]) {
+    assert.equal(fs.existsSync(path.join(RAIZ_DO_PROJETO, ...rel)), false, `${rel.join("/")} tem de ter sido fundido e apagado`);
+  }
 });

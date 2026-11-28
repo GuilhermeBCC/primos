@@ -1,0 +1,58 @@
+diff --git a/research/ferramentas/planejar.js b/research/ferramentas/planejar.js
+index 93744c4..55913f0 100644
+--- a/research/ferramentas/planejar.js
++++ b/research/ferramentas/planejar.js
+@@ -27,7 +27,6 @@ const path = require("node:path");
+ const { createTask, ESTADOS_VIVOS, listTasks, tituloDeTarefa } = require("./tarefas");
+ const { dataLocal, listMarkdownFiles, parseMarkdownFile } = require("./metadata");
+ const { aferir, resumo } = require("./evidencia");
+-const { appendHistory } = require("./historico");
+ const { resolverPapel } = require("./papeis");
+ 
+ const PROJECT_ROOT = path.resolve(__dirname, "..", "..");
+@@ -412,41 +411,11 @@ async function criar(op, options) {
+   return { tarefa: r.state?.id || r.id, oportunidade: op.id };
+ }
+ 
++// T-309: o corpo (marca no corpo, estado, historico) mora em `marcar-em-tarefa.js`,
++// compartilhado com `tarefas.js create --oportunidade`; os comentarios Z-033/Z-038/Z-060 foram
++// com ele. Aqui ficam so a resolucao do arquivo pela raiz do projeto e a origem do ato.
+ function marcarEmTarefa(op, tarefaId, ator) {
+-  const arquivo = path.join(PROJECT_ROOT, op.caminho);
+-  let texto = fs.readFileSync(arquivo, "utf8");
+-  texto = texto.replace(/^estado: .*$/m, "estado: em_tarefa");
+-  texto = texto.replace(/^atualizado_em: .*$/m, `atualizado_em: ${dataLocal()}`);
+-  const i = texto.search(/^## Decis[aã]o\s*$/m);
+-  // Z-060: o ator entra DEPOIS da data, de proposito. O prefixo "**Aceita pelo planejador em"
+-  // e o rastro "Encaminhada para `T-NNN`" sao lidos por terceiros (evidencias/oportunidade-em-
+-  // tarefa-sem-desfecho.js, planejar.test.js); mexer neles quebraria leitor que nao e deste ato.
+-  const decisao = `\n**Aceita pelo planejador em ${dataLocal()} por \`${ator}\`.** Encaminhada para \`${tarefaId}\`.\n`;
+-  // Z-033: a versao anterior fazia `texto.slice(0, fim) + decisao` e DESCARTAVA tudo abaixo do
+-  // titulo — a decisao que o planejador tinha acabado de redigir sumia (medido em OP-564,
+-  // 2026-09-01). A marca entra logo abaixo do titulo e o resto do documento e preservado.
+-  if (i === -1) {
+-    texto = `${texto.replace(/\s*$/, "")}\n\n## Decisão\n${decisao}`;
+-  } else {
+-    // Z-038: titulo na ultima linha sem quebra final dava indexOf = -1 e fim = 0 — a marca ia
+-    // parar antes do front matter. Sem quebra depois do titulo, a marca abre a propria linha.
+-    const quebra = texto.indexOf("\n", i);
+-    const fim = quebra === -1 ? texto.length : quebra + 1;
+-    texto = texto.slice(0, fim) + (quebra === -1 ? "\n" : "") + decisao + texto.slice(fim);
+-  }
+-  fs.writeFileSync(arquivo, texto, "utf8");
+-  try {
+-    appendHistory(arquivo, {
+-      // O ator vai no motivo, e nao numa coluna nova: a tabela de `historico-de-arquivo.md` e
+-      // norma, e norma nao e do zelador (papeis/zelador.md secao 5).
+-      motivo: `triada por ${ator}; aceita pelo planejador e encaminhada para ${tarefaId}; sem esta marca a oportunidade voltaria a ser candidata na proxima rodada`,
+-      // `tipo` faltava, e `appendHistory` nao tem padrao: gravava `tipo_mudanca: undefined`,
+-      // que o validador recusa. So apareceu quando o planejador criou tarefa pela primeira
+-      // vez de verdade — ate entao este caminho nunca tinha rodado.
+-      tipo: "reclassificacao",
+-      papel: "planejador", origem: "planejar.js", data: dataLocal(), root: PROJECT_ROOT,
+-    });
+-  } catch { /* historico ausente nao deve derrubar a criacao da tarefa */ }
++  require("./marcar-em-tarefa").marcarEmTarefa(path.join(PROJECT_ROOT, op.caminho), tarefaId, { ator, origem: "planejar.js" });
+ }
+ 
+ async function main(argv) {

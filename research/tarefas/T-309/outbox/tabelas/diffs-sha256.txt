@@ -1,0 +1,6 @@
+46f76892146768e904b0faafce7160f65a876696c90db45753f9116617a38c3f *DEC-006.md.diff.txt
+e9374d2fcce53bfa567e1c2fed01f2f56ffc29c219562ff4d34e02653da4aaa4 *marcar-em-tarefa.js.diff.txt
+fc5c2f9675cfb2133e5c49e4186eabb9e9f6dd8f560757c6391765b231b1694a *operacao.test.js.diff.txt
+3ccb8d5a78a25dd3777d4d16e84870addedeca67f6eb7d3ccb7433dbeaa77736 *planejar.js.diff.txt
+10b52a756312a719d31e9b613a4b5b947cd1a01baf73d0244330d7ee7690d680 *protocolo-oportunidades.md.diff.txt
+c26bc67b44795230d29045774be0d0c4caa689a5582c0e771b5078d7a5836305 *tarefas.js.diff.txt

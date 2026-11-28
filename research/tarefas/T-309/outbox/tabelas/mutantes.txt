@@ -1,0 +1,18 @@
+morto      | research/ferramentas/tarefas.js | sem checagem de formato do id | fail=1
+morto      | research/ferramentas/tarefas.js | sem exigir --ator | fail=1
+morto      | research/ferramentas/tarefas.js | sem checagem de existencia | fail=1
+morto      | research/ferramentas/tarefas.js | origem qualquer (sem checagem de estado) | fail=1
+morto      | research/ferramentas/tarefas.js | sem_desfecho vira origem valida | fail=1
+morto      | research/ferramentas/tarefas.js | sem checagem de tarefa em curso | fail=1
+morto      | research/ferramentas/tarefas.js | tarefa terminal tambem trava a OP | fail=1
+morto      | research/ferramentas/tarefas.js | evento sem o vinculo | fail=1
+morto      | research/ferramentas/tarefas.js | OP nao e marcada | fail=1
+morto      | research/ferramentas/tarefas.js | falha na OP nao devolve o arquivo | fail=1
+morto      | research/ferramentas/tarefas.js | falha na OP nao desfaz a tarefa | fail=1
+morto      | research/ferramentas/marcar-em-tarefa.js | marca sem linha de historico | fail=1
+morto      | research/ferramentas/marcar-em-tarefa.js | marca nao avanca atualizado_em | fail=1
+morto      | research/ferramentas/marcar-em-tarefa.js | marca grava estado errado | fail=1
+morto      | research/ferramentas/marcar-em-tarefa.js | marca descarta o resto do documento | fail=1
+morto      | research/ferramentas/planejar.js | planejar volta a ter o texto da marca copiado | fail=1
+morto      | research/ferramentas/planejar.js | planejar nao marca a OP | fail=4
+restaurado: true

@@ -1,0 +1,29 @@
+      "oportunidade": "OP-951",
+    "id": "T-001",
+  "oportunidade": {
+    "id": "OP-951",
+    "estado_anterior": "aceita",
+    "estado": "em_tarefa"
+--- OP depois:
+---
+id: OP-951
+tipo_documento: investigacao.oportunidade
+estado_documental: ativo
+estado: em_tarefa
+origem: fixture
+criado_em: 2026-11-01
+atualizado_em: 2026-11-27
+---
+
+# OP-951 causa
+
+## Decisão
+
+**Aceita pelo planejador em 2026-11-27 por `cli-teste`.** Encaminhada para `T-001`.
+--- log:
+| 1 | 2026-11-27 | planejador | tarefas.js create | reclassificacao | triada por cli-teste; aceita pelo planejador e encaminhada para T-001; sem esta marca a oportunidade voltaria a ser candidata na proxima rodada | 660662f204ce |
+--- evento:
+tipo_evento: tarefa.criada
+oportunidade: OP-951
+--- segunda tentativa:
+[OPORTUNIDADE_FORA_DA_FILA] OP-951 esta 'em_tarefa': a aresta em_tarefa -> em_tarefa nao existe em research/governanca/protocolos/oportunidades.md secao 5; so aberta e aceita viram em_tarefa por create. Nenhuma tarefa foi criada e a OP nao foi tocada.

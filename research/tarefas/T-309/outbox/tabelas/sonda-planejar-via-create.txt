@@ -1,0 +1,19 @@
+✖ Z-033: marcarEmTarefa preserva o que ja existe sob '## Decisão' ao gravar a marca do planejador (31.6652ms)
+✖ Z-038: titulo '## Decisão' na ultima linha sem quebra final recebe a marca depois dele, nao antes do front matter (17.2753ms)
+✖ Z-033: sem titulo '## Decisão', a marca cria a secao no fim sem tocar o resto (22.2266ms)
+✖ Z-060: o ator da triagem chega ao disco — carimbo da OP e entrada de historico — e criar() o exige (20.1083ms)
+ℹ tests 4
+ℹ pass 0
+ℹ fail 4
+✖ failing tests:
+✖ Z-033: marcarEmTarefa preserva o que ja existe sob '## Decisão' ao gravar a marca do planejador (31.6652ms)
+✖ Z-038: titulo '## Decisão' na ultima linha sem quebra final recebe a marca depois dele, nao antes do front matter (17.2753ms)
+✖ Z-033: sem titulo '## Decisão', a marca cria a secao no fim sem tocar o resto (22.2266ms)
+✖ Z-060: o ator da triagem chega ao disco — carimbo da OP e entrada de historico — e criar() o exige (20.1083ms)
+  Error: OP-990 nao existe em ../../../../../research-planejar-z033-aPRwPi/oportunidades.
+      at taskError (C:\Users\guilh\AppData\Local\Temp\claude\0a824a9529cd4241\872ed86d-6b7d-4e5c-88e1-210d20e5c593\scratchpad\t309\research\ferramentas\tarefas.js:158:51)
+    code: 'OPORTUNIDADE_INEXISTENTE'
+  Error: OP-992 nao existe em ../../../../../research-planejar-z038-KMxpCS/oportunidades.
+      at taskError (C:\Users\guilh\AppData\Local\Temp\claude\0a824a9529cd4241\872ed86d-6b7d-4e5c-88e1-210d20e5c593\scratchpad\t309\research\ferramentas\tarefas.js:158:51)
+    code: 'OPORTUNIDADE_INEXISTENTE'
+restaurado: true

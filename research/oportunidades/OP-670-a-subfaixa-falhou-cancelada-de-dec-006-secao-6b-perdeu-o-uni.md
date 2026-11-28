@@ -4,11 +4,11 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aceita
+estado: em_tarefa
 origem: revisao adversarial da migracao do passivo de DEC-006 7.3, achado 2; conferido por zelador em 2026-09-07
 papel_alvo: diretor
 criado_em: 2026-09-07
-atualizado_em: 2026-09-23
+atualizado_em: 2026-11-28
 ---
 
 # OP-670 — a subfaixa falhou/cancelada de DEC-006 secao 6b perdeu o unico caso vivo com o encerramento de OP-018 e ficou sem portador: nenhuma oportunidade forca a decisao e nenhum canal a carrega
@@ -154,6 +154,8 @@ de zeladoria (`Z-001` a `Z-064`, 21:02:20). Nenhum portador.
 
 ## Decisão
 
+**Aceita pelo planejador em 2026-11-28 por `planejador-OP670-s1`.** Encaminhada para `T-311`.
+
 **Aceita pelo planejador em 2026-09-23 por `planejador-g1`**, sem tarefa criada nesta rodada. O dono pode reverter.
 
 Aceita, **sem tarefa**: a pergunta que ela carrega (o que fazer com a oportunidade cuja tarefa terminou `falhou` ou `cancelada`, `DEC-006` §6b) é decisão do dono, e esta OP, `aceita`, passa a ser o portador vivo que a morte dela diz faltar. Ganhou caso nesta rodada: várias OPs ficaram `aceita` com o conserto na reentrega de uma tarefa `bloqueada` (`OP-576`, `OP-648`, `OP-663`, `OP-676`, `OP-734`, `OP-738`, `OP-739`, `OP-741`), e, se o `diretor` cancelar uma dessas tarefas, a OP fica sem destino pela mesma lacuna. Registrei `aceita` e não `em_tarefa` justamente para que voltem à fila nesse caso.
@@ -161,3 +163,31 @@ Aceita, **sem tarefa**: a pergunta que ela carrega (o que fazer com a oportunida
 Seis perguntas: (1) vivo: `DEC-006` §6b a declara aberta; (2) morte observável (portador com dono ou decisão); (3) —; (4) sem duplicata; `OP-018` está `encerrada`; (5) o ato é a decisão do dono; (6) —.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+### Acréscimo de 2026-11-28 por `planejador-OP670-s1` — esta OP sai da leitura "decisão do dono" e vira tarefa
+
+O parágrafo acima, de 2026-09-23, diz que a pergunta de `DEC-006` §6b "é decisão do dono". Ele fica
+como está, por ser registro datado, e **deixa de valer como leitura**, por duas razões:
+
+1. **Ordem do dono, no chat, em 2026-11-28, literal:** *"uma das premissas do projeto é ele andar
+   sozinho sem mim, então não existe 'é uma decisão que só você pode tomar', tem que ter um fluxo
+   de validação que siga sem mim"* — dita sobre esta mesma faixa `falhou`/`cancelada`;
+2. **`DEC-009` §4** derrubou o item 1 da lista fechada de `escalada-ao-dono.md` §1: mudar
+   protocolo, papel e `DEC-*` é ato do fluxo, com o rito normal (tarefa com critério de morte,
+   parecer de `revisor-critico`, conformidade de `revisor-integrador`, histórico), e o quórum
+   escala com o nível do arquivo (`DEC-010`; catraca `research/ferramentas/catraca-normativa.js`).
+   O que continua do dono são os itens 3, 4 e 5 da lista, e a faixa não cai em nenhum deles.
+
+**Medição de 2026-11-28 (script do planejador no scratchpad: lê as OPs `em_tarefa`, extrai
+`T-NNN` da marca "Encaminhada para" e lê o estado reduzido da cadeia de eventos com
+`readTask`):** 5 OPs `em_tarefa`, 4 delas com tarefa em estado terminal que `sem-desfecho`
+recusa: `OP-1020`→`T-310` (`falhou`), `OP-681`→`T-176` (`falhou`), `OP-598`→`T-150`
+(`cancelada`), `OP-694`→`T-179` (`cancelada`). O mesmo comando acusa só essas quatro, o que
+reproduz a medição do arquiteto no mesmo dia. `OP-018`→`T-032` (`falhou`) é o caso histórico,
+resolvido à mão por `encerrar` em 2026-09-07.
+
+Esta OP segue **`aceita` até a tarefa ser criada**; a criação a leva a `em_tarefa` pelo
+`planejar.js` (`criar()`), com a marca e a linha de histórico do próprio ato. A tarefa decide a
+faixa por regra escrita, implementa na ferramenta e na norma e aplica às quatro OPs, e **não**
+toca nas quatro condições de `AGENTS.md` §2.5 nem nos itens 3, 4 e 5 da escalada. O dono pode
+reverter, e nada espera por ele.

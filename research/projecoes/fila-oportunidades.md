@@ -12,7 +12,7 @@ atualizado_em: 2026-11-27
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 1017.
+Total: 1018.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -34,8 +34,8 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-1015 | `registro` | aberta | — | T-303 | 2026-11-27 | [[research/oportunidades/OP-1015-lista-de-citantes-de-fonte-externa-e-a-uniao-de-pelo-menos-d]] |
 | OP-1016 | `defeito` | aberta | — | T-304 | 2026-11-27 | [[research/oportunidades/OP-1016-guarda-d-confere-so-a-presenca-de-rascunho-sha256-e-aceita-c]] |
 | OP-1017 | `defeito` | aberta | — | T-304 | 2026-11-27 | [[research/oportunidades/OP-1017-wikilink-normativo-para-claim-nativo-md-derruba-a-montagem-d]] |
-| OP-1018 | `defeito` | aberta | — | T-305 e T-306 (integrador encerrou OP-1010, OP-1012, OP-1000, OP-982 a partir de aberta; medido por grep estado nos .md e leitura de oportunidades.js:378-410) | 2026-11-27 | [[research/oportunidades/OP-1018-oportunidades-js-encerrar-aceita-qualquer-estado-de-origem-a]] |
 | OP-1019 | `registro` | aberta | — | RC-T-307 (item 7) e OP-982 | 2026-11-27 | [[research/oportunidades/OP-1019-enunciado-de-c-091-no-registry-legado-escreve-1-1048986-onde]] |
+| OP-1020 | `pesquisa` | aberta | — | dono (chat 2026-11-27) + busca do arquiteto | 2026-11-27 | [[research/oportunidades/OP-1020-google-research-cogentic-gemini-4-publicou-fatoracao-incondi]] |
 | OP-826 | `defeito` | aberta | — | T-216 (varredura ampla, tabelas/v0-menos-v2.md) | 2026-10-04 | [[research/oportunidades/OP-826-portao-precedencia-js-normalizar-troca-letra-grega-pelo-nome]] |
 | OP-827 | `defeito` | aberta | — | T-217 (agente-3, zelador, 2026-10-04), passo (3) das Instrucoes; Z-091 item OP-408 | 2026-10-04 | [[research/oportunidades/OP-827-op-408-esta-aceita-com-o-criterio-de-morte-disparado-pela-le]] |
 | OP-828 | `defeito` | aberta | — | Z-092, promovido por agente-3 (zelador) em T-217, 2026-10-04 | 2026-10-04 | [[research/oportunidades/OP-828-o-ato-aceita-encerrada-que-t-217-escreve-para-o-revisor-inte]] |
@@ -621,6 +621,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-1010 | `defeito` | encerrada | — | T-301 | 2026-11-26 | [[research/oportunidades/OP-1010-montar-contexto-js-usa-allowlist-padrao-so-com-resultado-md-]] |
 | OP-1011 | `defeito` | encerrada | — | T-301; integrador-t301 | 2026-11-26 | [[research/oportunidades/OP-1011-test-brain-file-backend-test-js-exige-graph-claims-registry-]] |
 | OP-1012 | `defeito` | encerrada | — | T-302 | 2026-11-26 | [[research/oportunidades/OP-1012-t-174-e3-7-e-e3-8-usam-git-show-e-falham-em-copia-do-reposit]] |
+| OP-1018 | `defeito` | encerrada | — | T-305 e T-306 (integrador encerrou OP-1010, OP-1012, OP-1000, OP-982 a partir de aberta; medido por grep estado nos .md e leitura de oportunidades.js:378-410) | 2026-11-27 | [[research/oportunidades/OP-1018-oportunidades-js-encerrar-aceita-qualquer-estado-de-origem-a]] |
 | OP-102 | `defeito` | encerrada | **movida** | T-040 (agente-2, revisor-critico), achado 1 de RC-T-040 | 2026-08-15 | [[research/oportunidades/OP-102-divisao-sim-talvez-do-lote-sato-s4-nao-segue-a-assinatura-qu]] |
 | OP-103 | `defeito` | encerrada | — | T-040 (agente-2, revisor-critico), achado 2 de RC-T-040 | 2026-08-15 | [[research/oportunidades/OP-103-comentario-do-conserto-de-op-095-afirma-que-propriedade-md-n]] |
 | OP-104 | `defeito` | encerrada | **movida** | T-040 (agente-2, revisor-critico), achados 2 e 4/5 de RC-T-040 | 2026-08-15 | [[research/oportunidades/OP-104-criterio-de-morte-de-bundle-mede-objeto-diferente-do-que-a-f]] |

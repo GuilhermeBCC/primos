@@ -177,3 +177,31 @@ do bloqueio, autoridade do legado), as diretrizes sem nível 3, ponteiros errado
 fora do bundle. O último achado — nome de papel contava como linhagem própria — virou código:
 `linhagensDaTarefa` não conta linhagem cujo nome é papel (`critico-x`, `integrador-y`, `diretor`). **Como saber se falhou:** uma regra que valia antes não está em nenhum dos
 três lugares e faz falta numa rodada; ou volta a nascer arquivo novo de norma.
+
+## DEC-014 — subagente independente conta como linhagem própria (2026-11-28)
+
+O dono, verbatim, ao saber que `T-311` não conclui por `QUORUM_N3_INSUFICIENTE` (uma linhagem de
+três): *"os ajudantes independente contam como 1 separado"*.
+
+**O que fica decidido:** reverte o item 4 de `DEC-013`. No quórum de nível 3, cada subagente
+independente — lançado do zero, com `--ator` próprio e sem herdar o contexto de quem executou ou
+julgou a etapa anterior — conta como **uma** linhagem. O nível 3 continua pedindo três; muda o que
+conta como uma.
+
+**O que não muda:** as quatro condições de `AGENTS.md` §2.5, a separação de atores do `FLUXO.md`
+§2 e a âncora de teste `linhagemDe`. Nome de papel sozinho (`critico`, `diretor`) continua não
+contando: a linhagem é o rótulo do subagente, não o papel.
+
+**Diretriz 2:** serve à diretriz 1 porque destrava o fluxo, que sob `DEC-013` opera com um
+orquestrador e assim nunca alcançaria três orquestradores; sem isso nenhuma mudança que toque
+nível 3 fecha, nem a que conserta o próprio quórum (`OP-1029`). Serve à diretriz 3 porque deixa
+de depender de uma pessoa abrir três sessões.
+
+**O risco, dito:** um orquestrador passa a poder fechar sozinho mudança de nível 3, com três
+subagentes. A independência é de contexto, não de modelo nem de quem escreve o pedido. É o
+caminho que `AGENTS.md` §2.12 descreve; aqui ele vem do dono (veto e reversão), não do fluxo, e é
+reversível por ele. **Como saber se falhou:** uma mudança de nível 3 fecha com três subagentes e
+um quarto ator acha nela um defeito de mérito que os três deviam ter visto.
+
+**Implementação:** pelo rito, numa tarefa a partir de `OP-1029` (código em
+`catraca-normativa.js` e texto em `FLUXO.md` §1 e §14).

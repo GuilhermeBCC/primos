@@ -275,17 +275,49 @@ sozinha para a fila e continua prendendo tarefa bloqueada (só `encerrada` e `re
 causa). `sem_desfecho` e `recusada` não vão para `encerrada`.
 
 **Faixa `falhou`/`cancelada` — decidida pelo fluxo em 2026-11-28 (`T-311`, `OP-670`; `DEC-006` §6b, `DEC-009` §4).**
-A regra se lê do evento terminal da tarefa: `cancelada` → `sem_desfecho` (nada foi respondido);
-`falhou` com `--oportunidade` → `sem_desfecho` (o achado voltou à fila como OP nova, a pergunta da
-OP segue aberta); `falhou` por `--por-criterio-de-morte` → `sem_desfecho` se o gatilho que disparou
-**difere** do que a própria OP declara em `## Critério de morte`, e `encerrada` (por `encerrar`,
-com artefato e as três provas) se **coincide**, porque só então a pergunta **da OP** foi respondida:
-o `sem-desfecho` recusa esse caso e aponta `encerrar`. O campo `oportunidade` do evento é achado
-novo (`falhou`) ou **causa do bloqueio** (`bloqueada`), nunca a origem, que é o `--id` declarado.
-`aceita`/`aberta` seguem fora porque a guarda de duplicata não fecha o laço (`planejar.triar` dispara em 33 de 66
-pares OP→tarefa e em nenhum dos quatro casos presos; `tarefasVinculadasA` acha tarefa para 0 de 67
-OPs; remedido em 2026-11-28). Fundamento por caso e
-casos reais: `research/governanca/protocolos/oportunidades.md` §5.
+`DEC-006` §6b mandou "decidir essa subfaixa ou escalar de novo"; escalar deixou de ser saída (`DEC-009` §4) e o
+dono ordenou em 2026-11-28 que nada dependa dele. A regra se lê do **evento terminal** da tarefa:
+
+1. **`cancelada` → `sem_desfecho`.** Nada foi respondido. Quem cancela é o `diretor` (medido: 32 das 38
+   `cancelada` saem de `bloqueada`, 5 de `criada`, 1 de `em_revisao`) e a tarefa nunca passa pelo integrador;
+2. **`falhou` com `--oportunidade` → `sem_desfecho`.** O achado voltou à fila como OP nova e a pergunta da OP
+   segue aberta (caso `OP-018 → T-032`: o gatilho declarado não disparou, `OP-027` carregou o achado);
+3. **`falhou` por `--por-criterio-de-morte`** depende de o gatilho que disparou ser o da própria OP, declarado
+   em `--criterio-da-op` (rótulo, como `--papel`: a ferramenta não compara os textos):
+   - **`difere` → `sem_desfecho`.** Caso `OP-681 → T-176`: a OP morre por resposta, refutação ou duplicata, e
+     `T-176` morreu pelo gatilho 3 do critério dela (não existir verificação que reprove afrouxamento) —
+     nenhuma das três. A pergunta segue aberta;
+   - **`coincide` → `encerrada`, por `oportunidades.js encerrar`** (artefato + três provas). Caso
+     `OP-1020 → T-310`: o critério da OP é o mesmo texto que `T-310` declarou, e o gatilho que disparou foi esse;
+     a pergunta da OP foi respondida e o artefato que a respondeu existe, que é o que a linha 47 de
+     `research/schemas/oportunidade.schema.md` cobre. O `sem-desfecho` **recusa** esse caso e aponta `encerrar`;
+   - conta o gatilho que **disparou**, não o critério que a tarefa herdou ao copiar o da OP.
+
+**Quem aplica:** o `revisor-integrador` (`DEC-007`), em qualquer rodada sua depois da transição terminal. Não é "na
+rodada que conclui": `falhou` sai de `em_conformidade` (25 de 33) ou de `em_revisao` (8 de 33, antes de o
+integrador ver a tarefa), e `cancelada` nunca passa por ele. `--papel` é rótulo declarado e não autenticado.
+O `--papel agente-cientifico` que aparece nos três atos de 2026-11-28 (`OP-681`, `OP-598`, `OP-694`) é a única
+exceção: aplicação retroativa pela tarefa que instalou a regra, declarada no `.log.md` de cada uma e sujeita à
+conformidade do integrador dessa tarefa. Daqui em diante o ato é do integrador.
+
+**Por que `sem_desfecho` e não outro estado.** `encerrada` exige o artefato que **resolveu** (`DEC-006` §2; schema
+linha 47) e em 1, 2 e 3-`difere` nada resolveu. `recusada` é decisão do planejador sobre OP não trabalhada e não
+tem aresta desde `em_tarefa`. `aceita`/`aberta` reabrem o laço de recriação, e a guarda de duplicata não o fecha:
+chamando `planejar.triar` de verdade, dispara em 33 de 66 pares OP→tarefa (30 apontando a tarefa certa) e em
+**nenhum** dos quatro casos presos; `tarefasVinculadasA` acha tarefa para 0 de 67 OPs (remedido em 2026-11-28).
+
+**O campo `oportunidade` do evento não é a origem.** No de `falhou` nomeia o achado novo; no de `bloqueada`, que
+antecede a `cancelada`, nomeia a **causa do bloqueio** (`T-150 → OP-606`, `T-179 → OP-758`; 0 das 38 `cancelada`
+o trazem no evento terminal). A origem é o `--id` declarado, e o comando recusa o `--id` que aparece nesse campo
+sem ser o vínculo gravado em `tarefa.criada`.
+
+**Na dúvida, `difere` — e o custo é declarado.** `sem_desfecho` **não tem saída por ferramenta**:
+`ORIGENS_QUE_ENCERRAM` em `oportunidades.js` é `aberta`, `aceita`, `em_tarefa`, e `aceitar` só sai de `aberta`
+(`OP-1028` registra a falta do comando). Nem `encerrada` volta. Então nenhum dos dois erros se desfaz; a escolha é
+epistêmica: `encerrada` **afirma** que algo resolveu a pergunta (e derruba a causa de bloqueio de tarefa presa a
+ela), e afirmar resolução sem prova é o que `AGENTS.md` §2.2 proíbe; `sem_desfecho` só nega resolução. O preço de
+`difere` errado é uma OP parada, visível na retrospectiva, até a saída existir. Dúvida que a leitura do parecer e
+do evento resolve se resolve lendo, e não declarando.
 
 **Projeção:** `node research/ferramentas/oportunidades.js fila` gera
 `research/projecoes/fila-oportunidades.md`. Nunca editada à mão, nunca fonte.

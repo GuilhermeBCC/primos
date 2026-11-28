@@ -4,11 +4,11 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: pesquisa
-estado: em_tarefa
+estado: encerrada
 origem: dono (chat 2026-11-27) + busca do arquiteto
 papel_alvo: planejador
 criado_em: 2026-11-27
-atualizado_em: 2026-11-27
+atualizado_em: 2026-11-28
 ---
 
 # OP-1020 — Google Research (Cogentic, Gemini 4) publicou fatoracao incondicional Las Vegas em L_N[1/3,105] e deterministica em L_N[3/4,o(1)] (google-research/cogentic_research_papers); ler frente ao Objetivo 3

@@ -4,7 +4,7 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: em_tarefa
+estado: encerrada
 origem: revisao adversarial da migracao do passivo de DEC-006 7.3, achado 2; conferido por zelador em 2026-09-07
 papel_alvo: diretor
 criado_em: 2026-09-07
@@ -191,3 +191,7 @@ Esta OP segue **`aceita` até a tarefa ser criada**; a criação a leva a `em_ta
 faixa por regra escrita, implementa na ferramenta e na norma e aplica às quatro OPs, e **não**
 toca nas quatro condições de `AGENTS.md` §2.5 nem nos itens 3, 4 e 5 da escalada. O dono pode
 reverter, e nada espera por ele.
+
+### Nota de encerramento de 2026-11-28 por `integrador-T311-s1` (proposta 2 de `T-311`; terceiro texto de Z-111 parte 2)
+
+A leitura de 2026-09-23 acima, "a pergunta é decisão do dono", deixou de valer: a faixa `falhou`/`cancelada` foi decidida pelo fluxo em `T-311` (executor `cientifico-T311-s1`, crítico `critico-T311-s1`, integrador `integrador-T311-s1`), e a regra mora em `research/governanca/FLUXO.md` §7 e no item 10 de `research/governanca/papeis/revisor-integrador.md`. O texto de 2026-09-23 fica como registro datado. A OP está `encerrada` pelo artefato `research/tarefas/T-311/outbox/resultado.md`.

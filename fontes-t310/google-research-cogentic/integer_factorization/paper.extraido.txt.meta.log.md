@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-11-27 | agente-cientifico | T-310 (etapa 0, cientifico-T310-s1) | criacao | criacao do sidecar na etapa 0 de T-310 (OP-1020): a copia nao pode carregar cabecalho proprio sem mudar os bytes que alvo_sha256 fixa; o sidecar registra fonte, commit, licenca e digest | 10cd86d7c9e5 |
+| 2 | 2026-11-27 | agente-cientifico | T-310 (etapa 0, cientifico-T310-s1) | extensao | fonte_referencia trocada do comando pdftotext para a URL do PDF de origem, porque guardas-superficie.js exige URL ou git show; o comando passou para o corpo do sidecar | 595955478c3b |

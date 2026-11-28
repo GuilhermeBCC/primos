@@ -3517,8 +3517,7 @@ Próximo teste, se o dono quiser: um critério de corte que aceite até c vizinh
 
 ## 88. Corte que aceita até c vizinhos comuns, contra o adversário (acréscimo de 2026-11-27)
 
-Ordem do dono em chat, 2026-11-27 ("Sim, testar"). É o "próximo teste" da §87. **Sem revisor ainda:** o limite de uso da
-sessão acabou antes.
+Ordem do dono em chat, 2026-11-27 ("Sim, testar"). É o "próximo teste" da §87. O revisor veio depois, na nota ao fim da seção.
 
 **O que mudou.** `experimentos/aresta-pedacos-exato.js` ganhou `CORTE=c`: corta a ausência com até c vizinhos comuns no
 complemento (c = 0 é o da §84). A exatidão não depende do critério, só os ramos. Ganhou também `ROTULOS=1`: cada pedaço na
@@ -3554,6 +3553,37 @@ enumeração, que não é consulta). Não medido o número de ramos ali.
 
 **M251.** [juizo] Nenhum c serve a todas as famílias: c = 0 perde para o adversário, c ≥ 1 explode nas peças pequenas. O c
 teria de depender do grafo (por exemplo, da densidade das peças). Não testado.
+
+> **Nota (2026-11-27, revisor subagente Sonnet; nada bloqueante. A exatidão e todos os números da tabela se sustentam):**
+> - **Conferido pelo revisor.** O critério c ≤ CORTE só muda os cortes, e a exatidão vale para qualquer conjunto de cortes.
+>   Todas as células conferem com `p88.txt`, e 3 linhas foram repetidas rodando o script. Com `ROTULOS=1`, o pedaço único
+>   custa o direto mais C(n,2) da partição [relato: revisor subagente, `scratchpad/rev88/`].
+> - **Escopo.** De novo, o teste é ω(V), com W = V. O caso por aresta segue pendente (notas da §86 e da §87).
+> - **M249 compara células de grafos diferentes (corrigir).** O 72082778 é o **controle** de 4 plantado(50,0.7,13), que
+>   com c = 0 custava 507269223. O "mais de 2e10" vem dos dois de 6 G(40,0.7) adversários. Entre os adversários, o pior
+>   com c = 2 é 2118341.
+> - **"12 pedaços de no máximo 39" (corrigir).** São 6 pedaços de 39 e 6 vértices soltos [relato: revisor subagente,
+>   `rev88/part.js`]. As peças de cada junção são **cópias idênticas** de um mesmo grafo base (`juncao`, l. 82 de
+>   `corrida-final.js`). Então as famílias de G(30,0.7) vêm de um só grafo base, e isso limita a generalização.
+> - **c ≥ 1 piora controles.** Com c = 2, o controle de 6 G(40,0.7) vai de 149577 para 11354067, 75.9 vezes mais
+>   (`node -e`). O de 6 plantado vai 1.28 vezes para cima. O de 4 plantado cai para 0.1421 do que era.
+> - **Contra o SEL+X direto (acréscimo pedido pelo revisor).** Nos 9 grafos com peças de 40 e 50, o c = 2 ganha em 8 e
+>   perde em 1. Perde no controle de 4 plantado: 72082778 contra 13300349, razão 5.4196. Nos outros, a razão vai de 0.2159
+>   a 0.0031. Nos dois de 6 G(40,0.7) adversários fica abaixo de 0.00005, porque o direto passa de 2e10 (é piso). As razões
+>   são de `node -e`. O direto é uma ordem só, e ele varia mais de 5 vezes entre ordens (nota da §87).
+> - **M250 tem sustentação (corrigir a redação).** No 4 G(30,0.7) de controle, 64.3% das ausências têm até 2 vizinhos
+>   comuns. No 4 plantado são 8.7%. Com c = 2, o grafo de cortes vira um componente só, de 117 a 233 vértices [relato:
+>   revisor subagente, `rev88/part.js` e `rev88/mis.js`]. O número de ramos ali não foi contado, porque a enumeração não
+>   acabou em 40 s. "O tempo vai para a enumeração" segue sem medida.
+> - **M251 (corrigir).**
+>   - "c = 0 perde para o adversário" vale só em parte: perde nos dois de 6 G(40,0.7) e no de 8 G(30,0.7) com triângulos.
+>   - "Depender da densidade" não tem medida. O sinal que a medida apoia, como [hipotese], é a fração de ausências com
+>     até c vizinhos comuns, e o tamanho do grafo de cortes.
+>   - O efeito de c não vai sempre no mesmo sentido. No 6 G(30,0.7) com triângulos, c = 1 dá 72415579, contra 7144494471
+>     com c = 0.
+> - **Redação.**
+>   - A coluna c = 0 usa `ROTULOS`, e por isso difere da coluna "por pedaços" da §87.
+>   - O `r88.js` quebra no fim. As células "tempo" foram montadas à mão a partir das linhas `MORREU` de `p88.txt`.
 
 ## Próximo passo
 

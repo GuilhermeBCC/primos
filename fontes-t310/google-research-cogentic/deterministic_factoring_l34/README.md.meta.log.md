@@ -1,0 +1,19 @@
+---
+id: research.historico.fontes-t310-google-research-cogentic-deterministic-factoring-l34-readme-md-meta-md
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: fontes-t310/google-research-cogentic/deterministic_factoring_l34/README.md.meta.md
+criado_em: 2026-11-27
+atualizado_em: 2026-11-27
+---
+
+# Histórico — README.md.meta.md
+
+Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-11-27 | agente-cientifico | T-310 (etapa 0, cientifico-T310-s1) | criacao | criacao do sidecar na etapa 0 de T-310 (OP-1020): a copia nao pode carregar cabecalho proprio sem mudar os bytes que alvo_sha256 fixa; o sidecar registra fonte, commit, licenca e digest | bf67aac77e40 |

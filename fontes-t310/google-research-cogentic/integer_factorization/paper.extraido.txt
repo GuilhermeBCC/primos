@@ -1,0 +1,18746 @@
+Unconditional Integer Factorization in Time LN [1/3, O(1)]∗
+
+Abstract
+We construct an unconditional, zero-error Las Vegas algorithm on a uniform classical multitape Turing machine that computes the complete prime factorization of every integer N ≥ 2 in worstcase expected time LN [1/3, 105] and worst-case deterministic workspace LN [1/3, 40], where
+Lx(α, c) := exp(︁c(ln x)α(ln ln x)1−α)︁
+and T (x) ≤ Lx[α, c] means lim supx→∞(ln max(1, T (x)))/((ln x)α(ln ln x)1−α) ≤ c. Every prime factor in the output is certified deterministically by the Agrawal–Kayal–Saxena primality test, and the product of prime powers is checked directly against N . Every implied constant and finite threshold in the proof is effectively computable, and the argument relies on no unproven hypotheses.
+This establishes the number-field-sieve exponent 1/3 unconditionally with a single explicit finite constant, improving on the rigorous LN [1/2, 1] bound of Lenstra and Pomerance (1992) and matching the asymptotic exponent of the heuristic General Number Field Sieve. The proof combines four self-contained ingredients: a Siegel-zero-free single-integer hybrid smooth weight that cancels local Euler factors in arithmetic progressions; a truncated discrete Laplace sampler for mod-N polynomials that decouples evaluation fibers; smoothness-cancelling backward telescoping along a bounded-depth geometric descent ladder; and Stark–Chebotarev square certification paired with deterministic 3-adic Newton–Hensel square roots, transcript-symmetric Dixon fruitfulness, and strong-induction self-reduction of cofactors.
+
+1 Introduction
+
+1.1 Main result
+How fast can a classical algorithm provably factor an arbitrary integer N ≥ 2 without unproven number-theoretic hypotheses? Subexponential complexity is measured by the two-parameter scale
+
+Lx(α, c) := exp(︁c(ln x)α(ln ln x)1−α)︁ (x > e, α ∈ [0, 1], c ∈ R),
+
+where ln x denotes the natural logarithm. For a nonnegative function T (x), we write T (x) ≤ Lx[α, c]
+
+as x → ∞ when
+
+lim sup
+x→∞
+
+ln max(1, T (x)) (ln x)α(ln ln x)1−α
+
+≤
+
+c.
+
+For more than three decades, a wide gap separated rigorous factoring bounds from heuristic algorithms. Dixon’s random-squares method [7] gave the first rigorous subexponential bound
+
+∗This paper was entirely obtained by Cogentic [4], an agentic framework for mathematical discovery, using Gemini 4 as the base model. There was no human interaction other than the initial prompt for Cogentic to generate a full proof. The Cogentic harness was built by Yang Cai, Vineet Gupta, Yanchen Jiang, Christopher Liaw, Aranyak Mehta, Grigoris Velegkas, and Di Wang.
+
+1
+
+√ LN [1/2, 2 2]. In 1992, Lenstra and Pomerance [12] proved an unconditional zero-error Las Vegas factoring bound of LN [1/2, 1] using random imaginary quadratic class groups. By contrast, the General Number Field Sieve (GNFS; see Buhler, Lenstra, and Pomerance [3] and Coppersmith [5]) runs in time LN [︁1/3, (64/9)1/3]︁, but only under unproven smoothness, splitting, and full-rank heuristics.
+In this paper, we prove unconditionally that every integer N ≥ 2 can be completely factored in worst-case expected time LN [1/3, 105] and worst-case deterministic workspace LN [1/3, 40]. Our computational model is a single uniform classical probabilistic multitape Turing machine M equipped with a read-once tape of independent fair coin flips ω ∈ {0, 1}N (defined formally in Section 2.1). Let TM(N ; ω) denote the total number of bit operations before halting, and let SM(N ) := supω∈{0,1}N SM(N ; ω) denote the worst-case deterministic workspace across all work, input, and output tapes.
+
+Theorem 1.1 (Unconditional Las Vegas factorization in time LN [1/3, 105]). There exists an unconditional, zero-error Las Vegas uniform probabilistic multitape Turing machine M with the following properties for every integer N ≥ 2 given in standard binary representation:
+
+(1) M(N ) halts with probability 1 over its internal fair coin flips ω ∈ {0, 1}N. Every halting
+
+execution
+
+outputs
+
+the
+
+exact
+
+complete
+
+prime
+
+factorization
+
+N
+
+=
+
+∏︁k
+i=1
+
+pei i
+
+(p1
+
+<
+
+···
+
+<
+
+pk
+
+prime,
+
+ei ∈ N), certified deterministically via Agrawal–Kayal–Saxena primality testing of each pi and
+
+direct
+
+multiplication
+
+∏︁k
+i=1
+
+pei i
+
+=
+
+N.
+
+(2) The worst-case expected number of bit operations satisfies
+
+lim sup
+N →∞
+
+ln Eω[︁TM(N ; ω)]︁ (ln N )1/3(ln ln N )2/3
+
+≤
+
+105,
+
+that is, Eω[TM(N ; ω)] ≤ LN [1/3, 105]. Moreover, the worst-case deterministic workspace satisfies SM(N ) ≤ LN [1/3, 40]. All implied constants and finite thresholds in the proof are effectively computable.
+
+Remark 1.2 (Effectivity, uniformity, and worst-case workspace). Three features of Theorem 1.1 deserve emphasis:
+
+(a) Zero unproven hypotheses and effective constants. The proof uses only classical, peer-reviewed
+
+results of analytic and algebraic number theory, all with effective constants (Proposition 2.6).
+
+In particular, we do not invoke Siegel’s ineffective theorem on real zeros of Dirichlet L-functions.
+
+Every constant and threshold in our analysis is effectively computable.
+
+(b) Uniformity and finite-threshold safety. The machine M is a single uniform Turing machine
+
+with no advice strings and no hardcoded analytic constants. For small inputs, step-for-step
+
+interleaving with deterministic trial division guarantees zero-error termination on every coin
+
+tape ω.
+
+(c) Deterministic workspace. The workspace bound SM(N ) ≤ LN [1/3, 40] holds deterministically for every coin sequence ω ∈ {0, 1}N, not merely in expectation, because failed outer phases
+
+over√write their scratch tapes and every recursive call operates on a strictly smaller integer
+
+≤
+
+1 2
+
+N . We have chosen transparent explicit constants (105 and 40) rather than optimizing
+
+them at the expense of clarity.
+
+1.2 Overview of the proof for a general mathematician
+To factor an odd composite integer N that is not a prime power, congruence-of-squares methods seek two units Z, Y ∈ (Z/N Z)× such that Z2 ≡ Y 2 (mod N ) and Z ≢ ±Y (mod N ). Then gcd(Z − Y, N ) is a nontrivial divisor of N .
+
+2
+
+In the General Number Field Sieve, one chooses an irreducible homogeneous polynomial f (X, Y ) ∈ Z[X, Y ] with leading coefficient cd and degree d ≈ (ln N/ ln ln N )1/3 that vanishes at a point (g0, g1) (mod N ). Letting θ be an algebraic integer root of the associated monic polynomial f˜, the assignment θ ↦→ cdg0g1−1 mod N defines a ring homomorphism φ : Z[θ] → Z/N Z. One then searches for coprime pairs (a, b) ∈ Z2 whose rational linear form ag1 − bg0 and algebraic norm f (a, b) are both B-smooth (have all prime factors ≤ B), uses linear algebra over F2 to combine relations into a simultaneous rational and algebraic square, and projects the two square roots into Z/N Z.
+Four fundamental obstacles kept this paradigm heuristic for over three decades:
+(i) Siegel zeros in smooth-number arithmetic progressions. Proving that values along an arithmetic progression are y-smooth runs directly into possible Siegel zeros of Dirichlet L-functions modulo divisors of the step size.
+(ii) Polynomial-value smoothness across a descent. Current sieve methods cannot prove unconditionally that a fixed high-degree polynomial f (a, b) takes B-smooth values at small points (a, b). Randomizing the polynomial solves one evaluation, but descending large primes across multiple levels introduces adaptive conditioning between parent and child evaluations.
+(iii) Algebraic square certification and square roots. Even prime-ideal valuations above unramified primes do not ensure that an algebraic number is a square, because of units, the 2-torsion of the class group, ramified primes, and the conductor of Z[θ] inside the maximal order OK. Moreover, computing the square root of a product of LN (1/3, c) algebraic numbers without height blowup requires a rigorous p-adic or Archimedean algorithm.
+(iv) Fruitfulness. Even after producing Z2 ≡ Y 2 (mod N ), deterministic or correlated relations might yield the trivial congruence Z ≡ ±Y (mod N ).
+Our proof overcomes all four obstacles simultaneously through four interacting mechanisms. Throughout this overview, write Λ1/3 := (ln N )1/3(ln ln N )2/3, Λ2/3 := (ln N )2/3(ln ln N )1/3, and Υ := (ln N/ ln ln N )1/3.
+
+1. A Siegel-zero-free single-integer hybrid smooth weight (Section 3). Instead of counting
+all y1-smooth integers in a short arithmetic progression z0 + mAPt, we detect smooth integers with a custom four-fold convolution weight w˜︁y1,u0 = (c0 ∗ c1 ∗ c1 ∗ c1)/(4u0)! (Definition 3.4). It counts representations
+
+n = m1p1p2 · · · p4u0−1,
+
+m1
+
+∈
+
+(︂
+
+1 2
+
+y1,
+
+]︂ y1
+
+∩
+
+Z,
+
+pi
+
+∈
+
+P (y1 )
+
+:=
+
+{︂ p
+
+prime
+
+:
+
+1 2
+
+y1
+
+<
+
+p
+
+≤
+
+}︂ y1 .
+
+The single unrestricted integer factor m1 solves two problems at once:
+
+•
+
+Exact
+
+local-factor
+
+cancel lation.
+
+Whenever
+
+gAP
+
+:=
+
+gcd(z0, mAP)
+
+≤
+
+y13/10,
+
+we
+
+have
+
+gAP
+
+<
+
+1 2
+
+y1
+
+,
+
+so gAP is coprime to every prime pi ∈ P(y1) and must divide m1. Putting m′ := mAP/gAP
+
+and m′1 := m1/gAP, the condition gcd(m′1, m′) = 1 contributes a density factor φ(m′)/m′ that
+
+cancels against 1/φ(m′) from Dirichlet character orthogonality:
+
+1 gAP
+
+·
+
+φ(m′) m′
+
+·
+
+1 φ(m′)
+
+=
+
+1 .
+mAP
+
+Thus the main-term density ν(z0; y1, u0) is completely independent of the arithmetic progression
+modulus mAP. • Elimination of Siegel zeros. We split nonprincipal characters χ mod m′ at conductor y13/5.
+Low-conductor characters (r ≤ y13/5) that make the prime polynomial Py1(χ∗, it) large are
+
+3
+
+rare: an explicit hybrid large sieve (Lemma 3.2) limits their count to at most (ln N )83. For
+each such heavy low-conductor character, we bypass L-function zeros completely by applying
+the Pólya–Vinogradov inequality and a truncated Brun sieve (Lemma 3.3) directly to the single integer variable m′1. Every remaining character has small Py1(χ∗, it) or large conductor in (y13/5, QAP], where the hybrid large sieve rules out all but a tiny set Fbad of exceptional conductors.
+For every progression modulus mAP ≤ QAP free of divisors in Fbad, Lemma 3.5 proves an unconditional asymptotic formula for the average of w˜︁y1,u0 with super-polynomial relative error exp(−27(ln ln N )2).
+
+2. Discrete Laplace polynomial sampling and mod-N decoupling (Section 4). To avoid
+
+unproven smoothness heuristics for a fixed polynomial, we randomize two binary forms f1, f2 of odd
+
+degree
+
+d
+
+≈
+
+1 2
+
+Υ.
+
+We
+
+fix
+
+a
+
+base
+
+pair
+
+(g0, g1)
+
+∈
+
+[G, 2G]2
+
+with
+
+G
+
+≈
+
+LN (2/3, 3),
+
+pick
+
+a
+
+monic
+
+irreducible
+
+h0
+
+∈
+
+F3 [X ]
+
+of
+
+degree
+
+d,
+
+and
+
+parameterize
+
+fc˜(X,
+
+Y
+
+)
+
+=
+
+∑︁d
+i=0
+
+(c¯i
+
++
+
+3c˜i)X
+
+iY
+
+d−i
+
+so
+
+that
+
+fc˜(X,
+
+1)
+
+≡
+
+h0 (X )
+
+(mod 3) and fc˜(g0, g1) ≡ 0 (mod N ). Pinning fc˜ mod 3 = h0 automatically guarantees irreducibility
+
+over Q and 3 ∤ fc˜(a, b) for every primitive pair (a, b). Instead of a uniform box or a discrete Gaussian, we draw c˜(1), c˜(2) independently from a truncated
+
+discrete Laplace (Definition 4.1).
+
+distribution Writing the
+
+ℓG1 Leaxpp(c˜o)ne=nteiaxlp(w−eαigLhatp∥ac˜s∥a1)l1ac˜y∈eB˜r︁-rceaskterimctiexdtutroe
+
+the mod-N coset L˜︁N of axis-aligned boxes
+
+[−Ri, Ri] allows exact polynomial-time sampling via (3/4)-LLL lattice reduction (Lemma 4.2(2)).
+
+Crucially, the Laplace weight gives both multiplicative shift invariance (Lemma 4.2(4)) and exact
+
+decoupling of any R ≤ ⌈J/2⌉ + 3 polynomial evaluations from the mod-N constraint (Lemma 4.2(3)),
+
+with tail error LN (1/3, −5) far smaller than the squared smoothness density LN (1/3, −3.88).
+
+3. Smoothness-cancelling path telescoping on a geometric ladder (Section 4). A random
+
+residue w = z2 mod N has size ≈ N , so it is rarely directly B-smooth for B ≈ LN (1/3, 18). Instead,
+
+we first split w ≡√x1y1−1 (mod N ) via two-dimensional Lagrange–Gauss reduction int√o coprime
+
+integers
+
+x1, y1
+
+≤
+
+1 2
+
+N
+
+that
+
+each
+
+factor
+
+into
+
+r0
+
+≈
+
+3 2
+
+Υ
+
+primes
+
+in
+
+(
+
+1 2
+
+Q0,
+
+Q0],
+
+where
+
+Q0
+
+≈
+
+(
+
+1 2
+
+N )1/r0 ≈
+
+LN (2/3, 1/3) (Proposition 2.3).
+
+To
+
+eliminate
+
+each
+
+prime
+
+q0
+
+∈
+
+(
+
+1 2
+
+Q0,
+
+Q0]
+
+down
+
+to
+
+the
+
+factor
+
+base
+
+B,
+
+we
+
+build
+
+a
+
+geometric
+
+ladder
+
+of prime scales:
+
+Y0 := Q0, Yj := ⌊︁exp(︁(3/4)jℓˆ︁Q)︁⌋︁ (1 ≤ j < J ), YJ := B,
+
+with J ≤ 1.2 ln ln N . in a box Bq0 of side
+
+At Eq0
+
+d≈ep√thq00L,Nw(e1/s3ea, 2rc)hsothtehsapte(caiag1l-q−0
+
+lattice bg0)/q0
+
+Λq0,rqra0t = {ag1 ≡ bg0 (mod is B-smooth (Lemma 4.3)
+
+q0)} and
+
+f1(a, b) is Y2-smooth. At each deeper algebraic node q ∈ Ij := (Yj+1, Yj] on side ι ∈ {1, 2}, we
+
+cancel ag1 − bg0 between the two homomorphisms φ1, φ2 via
+
+1 ≡ cι,dc−ι′,1d φι(γι(a))−1φι′ (γι′ (a)) (mod N ) (ι′ := 3 − ι)
+
+and require both fι(a)/q and fι′(a) to be y(j)-smooth, where y(j) := Ymin(j+2,J). Because every child
+
+jumps at least two rungs down the ladder, the recursion depth never exceeds ⌈J/2⌉ ≤ 0.65 ln ln N ,
+
+and the total tree size is at most (log2 N )⌈J/2⌉+1 ≤ exp((ln ln N )2) = LN [1/3, o(1)].
+
+At every node, shifting fc˜ by a homogeneous multiple of the ancestor vanishing polynomial
+
+Panc(X,
+
+Y
+
+)
+
+=
+
+∏︁
+t<r
+
+(b∗t X
+
+−
+
+at∗Y
+
+)
+
+and
+
+using
+
+Proposition
+
+2.4
+
+together
+
+with
+
+Lemma
+
+3.5
+
+proves
+
+second-
+
+moment concentration (Lemma 4.4): a node fails local goodness with conditional probability
+
+at most exp(−25(ln ln N )2). To propagate this across depth r ≤ 0.65 ln ln N without losing the
+
+4
+
+subexponential smoothness density µt at each edge, Definition 4.5 accepts each candidate a with
+
+probability Xa
+
+(the product of w˜︁
+
+weights).
+
+On the locally
+
+good event Z˜︁alg
+
+≥
+
+1 2
+
+µt,
+
+the
+
+selection
+
+probability
+
+of
+
+a
+
+is
+
+bounded
+
+by
+
+2 µt
+
+Xa
+
+.
+
+Taking
+
+the
+
+expectation
+
+in
+
+backward
+
+telescoping
+
+cancels
+
+µt
+
+identically at every edge, multiplying by only 3 log2 N per depth (Lemma 4.6):
+
+(3 log2 N )⌈J/2⌉ · 2e−25(ln ln N)2 ≤ e−23(ln ln N)2 ≪ (ln N )−6.
+
+Thus
+
+a
+
+single
+
+random
+
+pair
+
+(f1,
+
+f2)
+
+successfully
+
+descends
+
+at
+
+least
+
+3/4
+
+of
+
+all
+
+primes
+
+in
+
+(
+
+1 2
+
+Q0,
+
+Q0]
+
+with
+
+probability at least 9/10.
+
+4. Square certification, 3-adic roots, blind Dixon fruitfulness, and strong induction
+
+(Sections 5–6). Collecting Rtot ≈ LN (1/3, 18) descended relations and clearing all factor-base
+parities over F2 places each side’s algebraic product into the enlarged obstruction group VA′ ι ⊆ Kι× of elements with even Jordan–Hölder length at every maximal ideal of Aι = Z[θι] outside cι,d (Proposition 2.5 and Lemma 5.1). We append Lch = O((ln N )2) uniform degree-1 quadratic
+character columns at prime scale xch = 2Kch with Kch ≈ LN (1/3, 8/15). Because d is odd and
+
+(2d)! = LN (1/3, 1/3 + o(1)) ≪ ln xch, Stark’s lemma and Landau–Page repulsion allow at most one
+
+exceptional quadratic subfield per number field Kι, while effective Chebotarev eliminates every other
+nontrivial obstruction class. Hence the surviving kernel inside (VA′ 1/(K1×)2) × (VA′ 2/(K2×)2) has F2-dimension at most 2. Extracting 3 independent kernel vectors guarantees a nonzero combination
+
+that is a genuine square on both sides.
+
+Because fι(X, 1) mod 3 = h0(X) is irreducible of odd degree d, we have 4 | (3d + 1) and
+
+Z[θι]/3Z[θι] ∼= F3d, so an explicit initial root β0 = α0(3d+1)/4 ∈ F3×d lifts deterministically by
+
+quadratic 3-adic Newton–Hensel iteration in Z3[θι] to recover the exact integer polynomial square
+
+root βˆι(X) ∈ Z[X] (Lemma 5.2). Throughout relation collection and linear algebra, each secret
+
+unit zm ∈ (Z/N Z)× is sealed and exposed only through wm = zm2 mod N . Once we construct Y
+
+with
+
+Y2
+
+≡
+
+∏︁
+m∈T
+
+wm
+
+(mod
+
+N ),
+
+unsealing
+
+Z
+
+:=
+
+∏︁
+m∈T
+
+zm
+
+mod N
+
+splits
+
+N
+
+with
+
+exact
+
+conditional
+
+probability 1 − 21−ω(N) ≥ 1/2 (Lemma 5.3).
+
+√
+
+Finally,
+
+how
+
+do
+
+we
+
+factor
+
+the
+
+smooth-ratio
+
+cofactors
+
+x1,
+
+y1
+
+≤
+
+1 2
+
+N and the descent cofactors
+
+≤ N 1/10 unconditionally? We simply call our own algorithm recursively! Because
+
+(︁ln(
+
+1 2
+
+√ N
+
+))︁1/3
+
+<
+
+2−1/3(ln
+
+N )1/3
+
+(2−1/3 < 0.7938),
+
+a strong-induction bound of LN (1/3, 104) contracts to LN (1/3, 82.56) on each cofactor, leaving more than 21.4 units in the exponent to absorb the Mcap ≤ LN (1/3, 21.15) trials per outer phase: 21.15 + 82.56 = 103.71 < 104 < 105. Interleaving step-for-step with deterministic trial division handles all finite thresholds uniformly without non-uniform advice.
+
+1.3 Parameter summary and organization
+Table 1 summarizes the principal scales and their roles in the proof. The paper is organized as follows:
+• Section 2 fixes notation, the Turing-machine model, standard primitives, four self-contained auxiliary propositions (proved in Appendix A), the classical peer-reviewed theorems used, and the non-circular parameter schedule (Definition 2.7 and Lemma 2.8).
+• Section 3 develops the analytic machinery: Gevrey-2 cutoffs (Lemma 3.1), the explicit hybrid large sieve (Lemma 3.2), the truncated Brun sieve (Lemma 3.3), the Siegel-free short-interval AP asymptotic for w˜︁y1,u0 (Lemma 3.5), and special-q lattice-box geometry (Lemma 3.6).
+5
+
+Table 1: Principal algorithmic and analytic scales for N ≥ N0 (Λ1/3 = (ln N )1/3(ln ln N )2/3, Λ2/3 = (ln N )2/3(ln ln N )1/3, Υ = (ln N/ ln ln N )1/3).
+
+Symbol
+
+Asymptotic scale
+
+Role in the algorithm and proof
+
+d, r0
+Q0 B G, M
+W, Wcut, Λ0
+J, Yj
+Eq, Bq Sskew, Mbins
+H0, K0, Egcd
+Kch, xch
+Rtot, Mcap
+
+1 2
+
+Υ
+
+(odd),
+
+3 2
+
+Υ
+
+LN (2/3, 1/3) LN (1/3, 18) LN (2/3, 3), 3LN (2/3, 8)
+
+LN (2/3, 8 − o(1)), LN (2/3, 7 − o(1)), 32Λ1/3
+≤ 1.2 ln ln N , exp((3/4)j ln Q0) √q LN (1/3, 2) LN (1/3, 1/2), LN (1/3, 19/100)
+
+LN (1/3, 21/5), e160(ln ln N)2 , e(ln N)1/4
+
+LN (1/3, 8/15), 2Kch
+
+LN (1/3, 18 + o(1)), LN (1/3, 21.1 + o(1))
+
+Degree of f1, f2 and prime count per root co-
+
+factor Root prime
+
+scale:
+
+Q0r0
+
+≤
+
+√
+
+1 2
+
+N,
+
+Q20r0
+
+≥
+
+1 8
+
+N
+
+Factor-base smoothness bound
+
+Base pair scale (g0, g1) ∈ [G, 2G]2 and leading
+
+scale
+
+Laplace box width, layer-cake floor, and decay
+
+rate
+
+Geometric descent ladder from Y0 = Q0 down
+
+to YJ = B
+
+Special-q
+
+box
+
+[
+
+3 4
+
+Eq
+
+,
+
+Eq
+
+]
+
+×
+
+[
+
+1 8
+
+Eq
+
+,
+
+1 4
+
+Eq
+
+]
+
+Non-skewness threshold and Level-0 slope-bin
+
+count
+
+Composite bad-conductor and ancestor-gcd cutoffs Stark–Chebotarev quadratic-character prime scale Target relation count and trials per outer phase
+
+• Section 4 constructs the discrete Laplace polynomial ensemble and layer-cake sampler (Lemma 4.2), proves Level-0 rational smoothing (Lemma 4.3) and local second-moment concentration (Lemma 4.4), specifies DescentTree (Definition 4.5), and proves global descent readiness by path telescoping (Lemma 4.6).
+• Section 5 proves Stark–Chebotarev square certification (Lemma 5.1), deterministic 3-adic Newton–Hensel square roots (Lemma 5.2), and transcript-symmetric Dixon fruitfulness (Lemma 5.3).
+• Section 6 specifies the complete machine M (Definition 6.1) and proves Theorem 1.1.
+• Appendix A gives self-contained proofs of Propositions 2.2–2.5.
+
+2 Preliminaries, Computational Model, and Parameter Schedule
+This section establishes our notation, computational model, and standard Turing-machine primitives. We then state four self-contained auxiliary propositions (whose proofs appear in Appendix A), record the classical peer-reviewed theorems invoked in our proof, and specify our algorithmic and analytic parameters in strict non-circular order.
+
+2.1 Notation, computational model, and standard primitives
+
+Throughout the paper, N = {1, 2, 3, . . . }; ln x denotes the natural logarithm for x > 0, and
+
+log2 x := (ln x)/(ln 2). For a finite set S, |S| or #S denotes its cardinality. For n ∈ N, we write:
+
+• φ(n) := |(Z/nZ)×| for Euler’s totient function and µ(n) for the Möbius function;
+
+•
+
+ω(n)
+
+:=
+
+∑︁
+p|n
+
+1
+
+for
+
+the
+
+number
+
+of
+
+distinct
+
+prime
+
+divisors
+
+of
+
+n
+
+and
+
+Ω(n)
+
+:=
+
+∑︁
+pe∥n
+
+e
+
+for
+
+the
+
+number of prime divisors counted with multiplicity (with ω(1) := Ω(1) := 0);
+
+• π(x) := #{p prime : p ≤ x} and P +(n) := max({1} ∪ {p prime : p | n}), calling n ∈ Z \ {0}
+
+6
+
+y-smooth if P +(|n|) ≤ y.
+
+Sums and products indexed by p, q, ℓ run over rational primes unless stated otherwise. For a prime
+
+p and m ∈ Z \ {0}, vp(m) ∈ Z≥0 is the p-adic valuation (pvp(m) ∥ m). For (a, b) ∈ Z2 \ {(0, 0)}, we
+
+write gcd(a, b) := gcd(|a|, |b|) ≥ 1 (with gcd(0, m) := |m|) and call (a, b) primitive if gcd(a, b) = 1.
+
+For
+
+x, y
+
+∈
+
+Rm,
+
+set
+
+⟨x, y⟩
+
+:=
+
+∑︁m
+i=1
+
+xi
+
+yi
+
+,
+
+∥x∥1
+
+:=
+
+∑︁m
+i=1
+
+|xi|,
+
+∥x∥2
+
+:=
+
+⟨x, x⟩1/2,
+
+and
+
+∥x∥∞
+
+:=
+
+max1≤i≤m |xi|. For a full-rank lattice Λ ⊂ Rm, det(Λ) denotes its covolume and Λ∗ := {y ∈
+
+Rm : ⟨y, h⟩ ∈ Z ∀h ∈ Λ} denotes its dual lattice. When m = 2, the successive minima are
+
+λ1(Λ) := minv∈Λ\{0} ∥v∥2 and λ2(Λ) := min{max(∥v1∥2, ∥v2∥2) : v1, v2 ∈ Λ linearly independent}.
+
+For probability distributions µ, ν on a countable set X , their total-variation distance is dTV(µ, ν) :=
+
+supE⊆X |µ(E) − nonempty set X .
+
+ν(E)|
+
+=
+
+1 2
+
+A starred
+
+∑︁
+x∈X
+
+|µ(x)
+
+sum ∑︂∗
+
+−
+
+ν
+
+(x)|, and Unif(X ) denotes the uniform runs over primitive Dirichlet characters
+
+law on a finite of conductor r.
+
+χ∗ mod r
+
+For real x ≥ 16, define the subexponential building blocks
+
+Λ1/3(x) := (ln x)1/3(ln ln x)2/3,
+
+Λ2/3(x) := (ln x)2/3(ln ln x)1/3,
+
+Υ(x)
+
+:=
+
+(︃
+
+ln x ln ln x
+
+)︃1/3 .
+
+For c ∈ R, write Lx(1/3, c) := exp(c Λ1/3(x)) and Lx(2/3, c) := exp(c Λ2/3(x)). For all x ≥ 2 and
+
+c > 0, define
+
+Fc(x)
+
+:=
+
+(︂ exp c(ln
+
+x)1/3(︁ln
+
+max(e,
+
+ln
+
+x))︁2/3)︂
+
+≥
+
+1,
+
+which agrees with Lx(1/3, c) for every x ≥ ee.
+
+Definition 2.1 (Uniform zero-error Las Vegas multitape Turing machine). A uniform zero-error
+
+Las Vegas multitape Turing machine M is a single fixed multitape Turing machine equipped with a
+
+read-once random-bit tape supplying independent fair coin flips ω = (ω1, ω2, . . . ) ∈ {0, 1}N at unit
+
+cost per bit read, together with standard input, work, and output tapes. For each integer N ≥ 2
+
+given in standard binary of bit-length b := ⌈log2(N + 1)⌉, let TM(N ; ω) ∈ N ∪ {+∞} be the total number of transitions before halting, and let SM(N ; ω) be the maximum number of tape cells visited
+
+across the input, work, and output tapes (excluding the read-once coin tape, whose head never
+
+moves left and stores no state). We require Prω[TM(N ; ω) < ∞] = 1 for every N ≥ 2, and that every
+
+halting
+
+execution
+
+outputs
+
+the
+
+exact
+
+prime
+
+factorization
+
+N
+
+=
+
+∏︁k
+i=1
+
+piei
+
+with
+
+primes
+
+p1
+
+<
+
+···
+
+<
+
+pk
+
+and
+
+integers ei ≥ 1. The worst-case expected time is Eω[TM(N ; ω)], and the worst-case deterministic
+
+workspace is SM(N ) := supω∈{0,1}N SM(N ; ω).
+
+We use the following standard primitives on a uniform multitape Turing machine:
+
+• Integer arithmetic. Addition, multiplication, division with remainder, and extended Eu-
+
+clidean gcd on n-bit integers run deterministically in O(n2) bit operations and O(n) space
+
+(with multiplication in O(n log n) bit operations by Harvey and van der Hoeven [8, Theo-
+
+rem 1.1]). Modular exponentiation ae mod m runs in O((log2(e + 1))(log2 m)2) bit operations and O(log2 m) space.
+
+• Deterministic (3/4)-LLL lattice reduction. Given a basis (w1, . . . , wn) of a full-rank lattice Λ ⊂ Zn with maxj ∥wj∥2 ≤ B0 (B0 ≥ 2), the LLL algorithm of Lenstra, Lenstra, and
+
+Lovász [11, Proposition 1.26] computes a (3/4)-LLL-reduced basis (b1, . . . , bn)—whose Gram–
+
+Schmidt orthogonalization (b∗1, . . . , bn∗ ) satisfies |µj,m| ≤ 1/2 for 1 ≤ m < j ≤ n and
+
+∥bj∗+1∥22
+
+≥
+
+(
+
+3 4
+
+− µj2+1,j )∥b∗j ∥22
+
+≥
+
+1 2
+
+∥b∗j
+
+∥22—in
+
+deterministic
+
+O(n6(log2 B0)3)
+
+bit
+
+operations
+
+and
+
+O(n3 log2 B0) space.
+
+• Deterministic primality certification. By the Agrawal–Kayal–Saxena theorem [1, Theorem 5.1]
+
+and its errata [2], testing whether an integer n ≥ 2 is prime runs deterministically in
+
+7
+
+O((log2 n)11) bit operations and O((log2 n)7) space with effective constants. Indeed, Lemma 4.3 of [1] bounds the auxiliary modulus by r ≤ max{3, ⌈(log2 n)5⌉}, so polynomial residues and multiplications modulo (Xr − 1, n) occupy at most O(r(log2 n) log log(n + 3)) ⊆ O((log2 n)7) bits of workspace.
+
+• Deterministic perfect-power extraction. For n ≥ 2 and each integer k with 2 ≤ k ≤ ⌊log2 n⌋, binary search on [2, 2⌈(log2 n)/k⌉] checks whether n = mk for some m ∈ N. This takes total time O((log2 n)4) and space O(log2 n). Iterating writes n = nk00 with k0 ∈ N and n0 ≥ 2 not a perfect power.
+
+• Exact uniform and Bernoulli sampling. To sample uniformly on {0, 1, . . . , K − 1} (K ∈ N), return 0 if K = 1; otherwise set m := ⌈log2 K⌉, draw m fair bits as u ∈ {0, . . . , 2m − 1}, and repeat until u < K. Each attempt succeeds with probability K/2m > 1/2, taking
+
+expected time O(log2(K + 1)) and deterministic space O(log2(K + 1)) by overwriting u. Capping at T attempts fails with probability < 2−T while keeping the conditional output law given acceptance equal to Unif({0, . . . , K − 1}). For integers 0 ≤ P ≤ Q (Q ≥ 1), drawing
+
+u ∼ Unif({0, . . . , Q−1}) and returning 1u<P realizes an exact Bernoulli(P/Q) coin in expected
+
+time and deterministic space O(log2(Q + 1)).
+
+• Exact monic irreducible sampling over F3. Given an odd integer d ≥ 3, draw h0(X) =
+
+Xd
+
++
+
+∑︁d−1
+i=0
+
+h¯ i X i
+
+(h¯ i
+
+∈
+
+{0, 1,
+
+2})
+
+uniformly
+
+from
+
+the
+
+3d
+
+monic
+
+degree-d
+
+polynomials
+
+in
+
+F3 [X ].
+
+Test deterministically whether X3d ≡ X (mod h0) and gcd(X3d/ℓ − X, h0) = 1 in F3[X] for
+
+every prime divisor ℓ | d. These two conditions hold if and only if h0 is irreducible over F3.
+
+By
+
+Möbius
+
+inversion,
+
+there
+
+are
+
+1 d
+
+∑︁
+e|d
+
+µ(e)3d/e
+
+≥
+
+1 d
+
+(3d
+
+−
+
+d
+
+·
+
+3d/3)
+
+≥
+
+3d 2d
+
+such
+
+irreducibles
+
+(since
+
+d
+
+·
+
+3−2d/3
+
+≤
+
+1/3
+
+<
+
+1/2
+
+for
+
+d
+
+≥
+
+3),
+
+so
+
+each
+
+proposal
+
+succeeds
+
+with
+
+probability
+
+≥
+
+1 2d
+
+,
+
+taking
+
+expected O(d5) bit operations and deterministic O(d2) space.
+
+2.2 Auxiliary lattice, algebraic, and analytic tools
+
+We begin with four self-contained auxiliary propositions on mod-N polynomial lattices, twodimensional lattice reduction, discrete homogeneous linear forms, and monogenic orders. To keep the main narrative focused, we defer their elementary proofs to Appendix A.
+
+Proposition 2.2 (Mod-N polynomial lattice bound). Let N ≥ 3, d0 ≥ 2, and G ≥ 2 be integers, and let g0, g1 ∈ Z satisfy 1 ≤ g0, g1 ≤ 2G and gcd(g0, g1) = gcd(g1, N ) = 1. Let mN ∈ {0, . . . , N −1} be the unique integer with g1mN ≡ g0 (mod N ). For each integer n ≥ 2, put
+
+{︃
+
+n−1
+
+}︃
+
+Λn := (h0, . . . , hn−1) ∈ Zn : ∑︂ hsmNs ≡ 0 (mod N ) ,
+
+s=0
+
+and for each rN ∈ Z, put
+
+{︃
+
+d0−1
+
+}︃
+
+Ld0,N (rN ) := c = (c0, . . . , cd0−1) ∈ Zd0 : ∑︂ cimiN ≡ rN (mod N ) .
+
+i=0
+
+(1) Dual-lattice and LLL bound. For every integer n ≥ 2 with g1n−1 > N/2, we have [Zn :
+
+Λn]
+
+=
+
+det(Λn)
+
+=
+
+N,
+
+every
+
+y
+
+∈
+
+Λn∗
+
+\
+
+{0}
+
+satisfies
+
+∥y∥∞
+
+≥
+
+1 4G
+
+,
+
+and
+
+every
+
+(3/4)-LLL-reduced
+
+basis (b1, . . . , bn) of Λn satisfies max1≤j≤n ∥bj∥2 ≤ 2(n+3)/2G. Consequently, the funda-
+
+mental parallelepiped Pn := {∑︁jn=1 θjbj : θj ∈ [−1/2, 1/2)} satisfies Voln(Pn) = N and
+
+supz∈Pn ∥z∥∞ ≤ n2(n+1)/2G.
+
+8
+
+(2)
+
+Box count
+
+on arbitrary cosets.
+
+Let
+
+B0
+
+=
+
+∏︁d0−1
+i=0
+
+[Ai
+
+,
+
+Bi]
+
+have
+
+integer
+
+endpoints
+
+Ai < Bi,
+
+and
+
+put
+
+Wmin
+
+:=
+
+min0≤i≤d0−1(Bi − Ai)
+
+and
+
+M0
+
+:=
+
+|Zd0 ∩ B0|
+
+=
+
+∏︁d0−1
+i=0
+
+(Bi
+
+−
+
+Ai
+
++
+
+1).
+
+If
+
+g1d0−1
+
+>
+
+N/2
+
+and Wmin ≥ 16d0η, where η := d02(d0+1)/2G, then for every rN ∈ Z,
+
+M0
+
+(︃ 1
+
+N
+
+−
+
+6d0η )︃ Wmin
+
+≤
+
+|Ld0,N (rN )
+
+∩
+
+B0|
+
+≤
+
+M0
+
+(︃ 1
+
+N
+
++
+
+16d0η 3Wmin
+
+)︃ .
+
+Proposition 2.3 (Lagrange–Gauss reduction and smooth modular ratio splitting).
+
+(1) Let Λ = Zw1 +Zw2 ⊂ Z2 be a rank-2 lattice with max(∥w1∥2, ∥w2∥2) ≤ B0 (B0 ≥ 2). Lagrange–
+
+Gauss
+
+reduction
+
+computes
+
+a
+
+basis
+
+(v1, v2)
+
+of
+
+Λ
+
+satisfying
+
+∥v1∥2
+
+≤
+
+∥v2∥2
+
+and
+
+|⟨v1, v2⟩|
+
+≤
+
+1 2
+
+∥v1∥22
+
+deterministically in O((ln B0)3) bit operations and O(ln B0) space. Every such basis obeys
+
+∥x1v1
+
++ x2v2∥22
+
+≥
+
+1 2
+
+(︁x21∥v1∥22
+
++ x22∥v2∥22)︁
+
+(∀x1, x2 ∈ R),
+
+∥v1∥2
+
+=
+
+λ1(Λ),
+
+∥v2∥2
+
+=
+
+λ2(Λ),
+
+and
+
+det(Λ)
+
+≤
+
+∥v1∥2∥v2∥2
+
+≤
+
+√2 3
+
+det(Λ).
+
+(2) Let N ≥ 15 be an odd integer, put GN := (Z/N Z)×, and put QN := {x2 : x ∈ GN }. Let
+
+Q ⊆ {p and let
+
+prime r0 ≥ 1
+
+:p be
+
+∤ N, p ≤ Q0} be a finite set an integer satisfying 2r0 ≤
+
+of distinct primes MQ/4 and Qr00 ≤
+
+of√cardinality MQ
+
+1 2
+
+N . Fix any s
+
+:= |Q| ∈ QN ,
+
+≥ 16, draw
+
+t ∼ Unif(GN ), set z := st2 mod N ∈ QN , let (x1, y1) be a shortest nonzero vector (computed
+
+by part (1)) of Lz := {(x, y) ∈ Z2 : x ≡ zy (mod N )}, and replace (x1, y1) by (−x1, −y1) if
+
+x1
+
+<
+
+0.
+
+Then
+
+the
+
+probability
+
+that
+
+x1
+
+=
+
+∏︁
+p∈A
+
+p
+
+and
+
+y1
+
+=
+
+∏︁
+q∈B
+
+q
+
+for
+
+some
+
+disjoint
+
+r0-element
+
+subsets A, B ⊆ Q is at least
+
+1 (︄2r0)︄(︄MQ)︄ φ(N ) r0 2r0
+
+−
+
+1 |QN
+
+|
+
+(︄2r0 r0
+
+)︄ MQr0
+
+e3r0+1.
+
+Proposition 2.4 (Equidistribution of discrete homogeneous linear forms). Let n ≥ 1 be an integer,
+
+let a, b ∈ Z \ {0} satisfy gcd(a, b) = 1, set C := max(|a|, |b|) ≥ 1, and let W0 ≥ 4nC be an integer. For w = (w0, . . . , wn) ∼ Unif((Z ∩ [−W0, W0])n+1), set
+
+n
+Sn(w) := ∑︂ wiai(−b)n−i,
+i=0
+
+qn(z) := Pwr[Sn(w) = z],
+
+n
+Rn := W0 ∑︂ |a|i|b|n−i ≤ (n + 1)W0Cn.
+i=0
+
+Let
+
+q˜︁n
+
+:
+
+R
+
+→
+
+[0,
+
+∞)
+
+denote
+
+the
+
+probability
+
+density
+
+of
+
+the
+
+continuous
+
+sum
+
+∑︁n
+i=0
+
+Uiai(−b)n−i,
+
+where
+
+U0, . . . , Un ∼ Unif([−W0, W0]) are independent. Then q˜︁n is continuous, even, nonincreasing on
+
+[0, ∞), supported on [−Rn, Rn], and satisfies ∥q˜︁n∥∞ = q˜︁n(0) ≤ (2W0Cn)−1. Put ∆q˜︁n(R) :=
+
+q˜︁n(R) − q˜︁n(R + 1) ≥ 0 for all integers R ≥ 0 (which vanishes for R > Rn). Then every function
+
+f : Z → [0, 1] satisfies
+
+⃓
+⃓ ⃓⃓Ew[︁f (Sn(w))]︁
+⃓
+
+−
+
+Rn
+∑︂ ∆q˜︁n(R)
+
+R
+∑︂
+
+⃓
+⃓ f (z)⃓
+⃓
+
+R=0
+
+z=−R
+
+⃓
+
+≤
+
+9n(n + 1)C ,
+W0
+
+⃓ ⃓ ⃓
+
+Rn
+∑︂
+
+(2R
+
+⃓
+
+⃓R=0
+
++
+
+1)∆q˜︁n(R)
+
+−
+
+⃓
+⃓ 1⃓
+⃓
+⃓
+
+≤
+
+9n(n + 1)C ,
+W0
+
+and
+
+∑︁R0−1
+R=0
+
+(2R
+
++
+
+1)∆q˜︁n(R)
+
+≤
+
+R0 W0 C n
+
+for
+
+al l
+
+integers
+
+R0 ≥ 1.
+
+Proposition 2.5 (Monogenic length valuations and square-obstruction dimension). Let f (X, Y ) =
+
+∑︁d
+i=0
+
+ai
+
+X
+
+iY
+
+d−i
+
+∈
+
+Z[X, Y ]
+
+be
+
+irreducible
+
+over
+
+Q
+
+of
+
+odd
+
+degree
+
+d
+
+≥
+
+3
+
+with
+
+ad
+
+̸=
+
+0
+
+and
+
+∆f
+
+:=
+
+disc(f (X, 1)) ≠ 0. Let αrt ∈ C satisfy f (αrt, 1) = 0, and put K := Q(αrt) ([K : Q] = d),
+
+θ := adαrt ∈ OK , and A := Z[θ] ⊆ OK . Let f˜(X) := add−1f (X/ad, 1) ∈ Z[X] be the monic minimal
+
+polynomial of θ over Q, with discriminant ∆˜ := disc(f˜) = a(dd−1)(d−2)∆f ̸= 0.
+
+9
+
+(1) For every maximal ideal p ∈ Max(A), the Jordan–Hölder length lp,A(x) := lengthAp(Ap/xAp) ∈ Z≥0 (x ∈ A \ {0}) satisfies lp,A(xy) = lp,A(x) + lp,A(y) and extends uniquely to a group homomorphism lp,A : K× → Z. For every prime p ∤ ∆˜ , we have A ⊗Z Z(p) = OK ⊗Z Z(p), so maximal ideals p ∋ p of A biject with prime ideals P | pOK and satisfy lp,A = ordP.
+(2) Define VA := {x ∈ K× : lp,A(x) ≡ 0 (mod 2) ∀p ∈ Max(A)}. Then (K×)2 ⊆ VA,
+dimF2(︁VA/(K×)2)︁ ≤ 2d log2(|∆˜ | + 4) + d,
+and f˜′(θ)OK ⊆ A.
+
+We also collect the classical peer-reviewed theorems of analytic and algebraic number theory used in the paper. Every implied constant below is effective.
+
+Proposition 2.6 (Classical analytic and algebraic number theory bounds).
+(1) Prime number theorem and Brun–Titchmarsh inequality [6, Chapter 18, p. 113], [13, Theorem 2]. There exist effective absolute constants cPNT > 0 and CPNT ≥ 1 such that for all real x ≥ 2, putting Li(x) := ∫︁2x(ln t)−1 dt, √ |π(x) − Li(x)| ≤ CPNT x exp(︁−cPNT ln x)︁.
+
+Moreover, for all real u ≥ 1 and h > 1,
+
+π(u
+
++
+
+h)
+
+−
+
+π(u)
+
+<
+
+2h ln h .
+
+(2) Pólya–Vinogradov inequality [14, Theorem 9.18] (see also [6, Chapter 23]). For every primitive Dirichlet character χ∗ of conductor r > 1 and all integers M1 ∈ Z and L ≥ 1,
+
+⃓ ⃓ ⃓
+
+M1+L
+∑︂
+
+⃓ χ∗(n)⃓⃓
+
+<
+
+√ r
+
+ln
+
+r.
+
+⃓
+
+⃓
+
+⃓n=M1+1
+
+⃓
+
+(3) Landau–Page repulsion [6, Chapter 14, p. 95]. There exists an effective absolute constant cLP ∈ (0, 1/4) such that for every real Z ≥ 3, among all real primitive Dirichlet characters χ∗ of conductor r ≤ Z, at most one has an L-function L(s, χ∗) with a real zero β ≥ 1 − cLP/ ln Z.
+(4) Multiplicative large sieve inequality [9, Theorem 7.13]. For all integers Q ≥ 1, M1 ∈ Z, L ≥ 1, and all complex numbers aM1+1, . . . , aM1+L,
+
+Q
+∑︂
+r=1
+
+r ∑︂∗ φ(r)χ∗ mod
+
+⃓ ⃓
+
+M1+L
+∑︂
+
+⃓
+
+⃓
+
+r⃓n=M1+1
+
+⃓2 anχ∗(n)⃓⃓⃓
+⃓
+
+≤
+
+(L
+
+−
+
+1
+
++
+
+Q2)
+
+M1+L
+∑︂
+n=M1+1
+
+|an|2.
+
+(5) Stark’s lemma and effective Chebotarev density [15, Lemma 8], [10, Theorem 1.3]. There exist effective absolute constants cSt, cLO > 0 and CLO ≥ 1 with the following properties:
+(i) For any number field E/Q of degree nE = [E : Q] > 1 and absolute discriminant dE = |∆E|, the Dedekind zeta function ζE(s) has at most one zero in {Re(s) ≥ 1 − (4 ln dE)−1, | Im(s)| ≤ (4 ln dE)−1}. If such a zero β0 exists, it is real and simple; moreover, if β0 ≥ 1 − (cSt nE! ln dE)−1, then ζF (β0) = 0 for some quadratic subfield F ⊆ E.
+
+10
+
+(ii) For any finite Galois extension E/K of number fields with G = Gal(E/K), nE = [E : Q] > 1, and dE = |∆E|, every conjugacy class C ⊆ G, and all real x ≥ exp(10nE(ln dE)2),
+the count πC(x, E/K) of prime ideals P ⊂ OK unramified in E with NK/Q(P) ≤ x and Artin symbol ArtE/K (P) = C obeys
+
+⃓
+⃓ ⃓⃓πC (x, E/K) ⃓
+
+−
+
+|C | |G|
+
+⃓
+⃓ Li(x)⃓
+⃓
+⃓
+
+≤
+
+|C | |G|
+
+Li(xβ0 )
+
++
+
+CLO
+
+x exp(︁−cLO nE−1/2√ln x)︁,
+
+where
+
+the
+
+term
+
+|C | |G|
+
+Li(xβ0 )
+
+is
+
+present
+
+only
+
+if
+
+the
+
+real
+
+zero
+
+β0
+
+of
+
+ζE (s)
+
+exists.
+
+2.3 Non-circular parameter schedule
+
+Every algorithmic quantity below is computed deterministically from N in strict dependency order, with no circular references and no hidden analytic constants.
+
+Definition 2.7 (Algorithmic and analytic parameters). Fix the explicit rational constants
+
+δ
+
+:=
+
+1 2,
+
+g := 3,
+
+τ
+
+:=
+
+1 3,
+
+µ := 8,
+
+β := 18,
+
+η0 := 2,
+
+ρ
+
+:=
+
+3 4,
+
+κch
+
+:=
+
+8 15 ,
+
+together
+
+with
+
+κ0
+
+:=
+
+1 2
+
+ln 2
+
+∈
+
+(0.3465, 0.3466)
+
+and
+
+the
+
+explicit
+
+cutoff
+
+Nalg
+
+:=
+
+210000.
+
+For
+
+every
+
+integer
+
+N > Nalg, define the following quantities in order:
+
+(1) Computable logarithmic scales and precision. Compute deterministic dyadic rationals Lˆ︁1, Lˆ︁2, Λˆ︁ 1/3, Λˆ︁ 2/3, Υˆ︁ ∈ 2−30Z satisfying
+
+|Lˆ︁1 − ln N | ≤ 2−25, |Lˆ︁2 − ln ln N | ≤ 2−25,
+
+|Λˆ︁ 1/3 − Λ1/3(N )| ≤ 2−20,
+
+|Λˆ︁ 2/3 − Λ2/3(N )| ≤ 2−20,
+
+|Υˆ︁ − Υ(N )| ≤ 2−20.
+
+Set the fine precision Plog := ⌈60Lˆ︁22 + 40⌉ ∈ N. For any positive rational x ∈ [2, N 2] given as a reduced fraction with numerator and denominator ≤ N 2, let lˆn︁ (x) ∈ 2−PlogZ be the deterministic dyadic rational obtained by approximating ln x to error ≤ 2−Plog−2 and rounding to the nearest multiple of 2−Plog (so |lˆn︁ (x) − ln x| ≤ 2−Plog). Similarly, let κˆ︁0 ∈ 2−PlogZ satisfy |κˆ︁0 − κ0| ≤ 2−Plog .
+(2) Primary integer scales. Define
+
+d
+
+:=
+
+⌊︂ 2
+
+δ 2
+
+⌋︂ Υˆ︁
+
++
+
+1,
+
+r0
+
+:=
+
+⌈︂ 1 2τ
+
+⌉︂ Υˆ︁
+
+=
+
+⌈︂
+
+3 2
+
+⌉︂ Υˆ︁ ,
+
+Q0 := max{︁q ∈ N : 4q2r0 ≤ N }︁,
+
+B := ⌈︁exp(βΛˆ︁ 1/3)⌉︁, G := ⌈︁exp(gΛˆ︁ 2/3)⌉︁, M := 3⌈︁exp(µΛˆ︁ 2/3)⌉︁,
+
+Kξ := ⌈︁exp(30Lˆ︁22)⌉︁,
+
+W
+
+:=
+
+⌊︂ M ⌋︂ 6Kξ ,
+
+Wcut := ⌈︁W exp(−Λˆ︁ 2/3)⌉︁,
+
+Λ0 := ⌈︁32Λˆ︁ 1/3⌉︁.
+
+Throughout, integer ceilings and floors of exp(x) are computed via a deterministic rational approximation to exp(x) of relative error ≤ 2−Plog, followed by integer ceiling or floor; hence each lies in [(1 − 2−Plog )ex − 1, (1 + 2−Plog )ex + 1].
+(3) Geometric descent ladder and tuned smoothness grid. Put ℓˆ︁Q := lˆn︁ (max(2, Q0)) and ℓˆ︁B := lˆn︁ (max(2, B)), and define
+
+J := min{︁j ∈ N : (3/4)jℓˆ︁Q ≤ ℓˆ︁B + 1}︁,
+
+11
+
+Y0 := Q0, Yj := ⌊︁exp(︁(3/4)jℓˆ︁Q)︁⌋︁ (1 ≤ j ≤ J − 1), YJ := B.
+Whenever B = YJ < YJ−1 < · · · < Y1 < Y0 = Q0, partition (B, Q0] into buckets Ij := (Yj+1, Yj] (0 ≤ j ≤ J − 1) and assign to bucket Ij the child smoothness cap y(j) := Ymin(j+2,J). Set ucap := ⌈4Υˆ︁ ⌉ and Lgrid := ⌈6ucapℓˆ︁Q⌉. For each k ∈ {2, . . . , J } and ℓ ∈ {0, 1, . . . , Lgrid}, set yk,ℓ := ⌊Eˆ︁k,ℓ⌋, where Eˆ︁k,ℓ approximates Yk exp(−ℓ/(10ucap)) to relative error ≤ 2−Plog. To each rational scale X∗ ∈ [2, N ] paired with a cap Yk (2 ≤ k ≤ J, Yk ≥ 4), assign deterministically
+
+u0(X∗,
+
+Yk )
+
+:=
+
+⌈︃
+
+lˆn︁ (X∗) 4(lˆn︁ (Yk) − 1/2)
+
+⌉︃ ,
+
+ℓ∗(X∗,
+
+Yk )
+
+:=
+
+⌊︃
+
+(︃
+
+10ucap lˆn︁ (Yk)
+
+−
+
+κˆ︁0
+
+−
+
+lˆn︁ (X∗)
+
+)︃⌋︃ .
+
+4u0(X∗, Yk)
+
+Set y∗(X∗, Yk) := yk,ℓ∗(X∗,Yk) whenever u0(X∗, Yk) ≥ 10 and 0 ≤ ℓ∗(X∗, Yk) ≤ Lgrid; otherwise set u0(X∗, Yk) := 10 and y∗(X∗, Yk) := 0 as an out-of-range sentinel, and extend this same sentinel (u0(X∗, Yk) := 10, y∗(X∗, Yk) := 0) to any positive rational X∗ ∈/ [2, N ] or Yk < 4.
+(4) Lattice-box, truncation, character, and validity parameters. For each integer q ∈ (B, Q0], define
+
+Eq
+
+:=
+
+⌈︂ 8
+
+1 8
+
+√ q
+
+⌉︂ exp(η0Λˆ︁ 1/3) ,
+
+Bq
+
+:=
+
+(︂ Z
+
+∩
+
+[︂ 3 4 Eq,
+
+]︂)︂ Eq
+
+×
+
+(︂ Z
+
+∩
+
+[︂ 1 8 Eq,
+
+1 ]︂)︂ 4 Eq .
+
+Define the computable cutoffs
+
+Sskew
+
+:=
+
+⌈︁exp(︁
+
+1 2
+
+Λˆ︁ 1/3)︁⌉︁,
+
+H0
+
+:=
+
+⌈︁exp(︁
+
+21 5
+
+Λˆ︁ 1/3)︁⌉︁,
+
+Mbins
+
+:=
+
+⌈︁exp(︁
+
+19 100
+
+Λˆ︁ 1/3)︁⌉︁,
+
+K0 := ⌈︁exp(︁160Lˆ︁22)︁⌉︁,
+
+Mwed := ⌈︁exp(︁45Lˆ︁22)︁⌉︁, Egcd := ⌈︁exp(︁Lˆ︁11/4)︁⌉︁,
+
+with Lˆ︁11/4 approximated to additive error ≤ 2−20. For each prime p, put eH0(p) := max{e ∈ Z≥0 : pe ≤ H0}. Set Kch := ⌈exp(κchΛˆ︁ 1/3)⌉ and xch := 2Kch. We say that ParamsValid(N )
+holds if:
+
+d ≥ 9, r0 ≥ 10, J ≥ 4,
+
+d > J + 4,
+
+Gd−J−4 > N,
+
+2100 ≤ B = YJ < 2B − 1 < YJ−1 < · · · < Y1 < Y0 = Q0,
+
+W ≥ 8Wcut,
+
+Wcut ≥ 16(d + 1)⌈︁(d + 1)2(d+3)/2G⌉︁.
+
+Finally, define four analytic-only auxiliary scales (never computed by the algorithm):
+
+θls := LN (1/3, −3/5), TMel := LN (1/3, 1), Mpair := ⌈︁LN (1/3, 3/20)⌉︁, MG := ⌈︁exp(︁30(ln ln N )2)︁⌉︁.
+
+Lemma 2.8 (Computability and asymptotic parameter inequalities). For every integer N > Nalg,
+
+all algorithmic quantities in Definition 2.7 (evaluating Eq, eH0(p), and (y∗(X∗, Yk), u0(X∗, Yk)) on demand, testing ParamsValid(N ), and representing xch = 2Kch by Kch) are deterministically
+computable in (ln N )O(1) bit operations and (ln N )O(1) space. Moreover, there exists an effective
+
+integer threshold N0 > Nalg such that for every N ≥ N0, ParamsValid(N ) holds, xch has bit-length
+
+Kch + 1 ≤ LN (1/3, 3/5), and:
+
+(1)
+
+d
+
+≥
+
+9
+
+is
+
+odd,
+
+d
+
+=
+
+(
+
+1 2
+
++ o(1))Υ(N ),
+
+r0
+
+≥
+
+10,
+
+Q0r0
+
+≤
+
+√
+
+1 2
+
+N,
+
+Q20r0
+
+≥
+
+1 8
+
+N
+
+,
+
+and
+
+ln Q0
+
+=
+
+(
+
+1 3
+
++
+
+o(1))Λ2/3(N ).
+
+(2) Gd−J−4 > N , W ≥ LN (2/3, 7.99), Wcut ≥ LN (2/3, 6.99), and
+
+16(d
+
++
+
+1)⌈︁(d
+
++
+
+1)2(d+3)/2G⌉︁
+
+≤
+
+LN (2/3,
+
+3.01)
+
+≤
+
+LN
+
+Wcut (2/3, 3.9)
+
+.
+
+12
+
+(3) 4 ≤ J ≤ 1.2 ln ln N , B = YJ < 2B − 1 < YJ−1 < · · · < Y1 < Y0 = Q0, and every q ∈ Ij (0 ≤
+
+j
+
+≤
+
+J
+
+− 1)
+
+satisfies
+
+q
+
+>
+
+Yj+1
+
+≥
+
+y(j)
+
+≥
+
+B,
+
+Eq
+
+≤
+
+q/LN (1/3, 6.9),
+
+and
+
+(ln q)/ ln y(j)
+
+≤
+
+16 9
+
++ 10−3.
+
+Every prime p ∈ (B, y(j)] lies in Ij′ with j′ ≥ j + 2. Every sequence p0 ∈ Ij0, . . . , pr−1 ∈ Ijr−1
+
+with jt+1 ≥ jt + 2 satisfies r ≤ ⌈J/2⌉ ≤ 0.65 ln ln N , Ept > 8Ept+1, and
+
+r−1
+∑︂ ln(2Ept )
+t=0
+
+≤
+
+8 7
+
+ln Q0
+
++
+
+0.01 Λ2/3(N )
+
+≤
+
+0.40 Λ2/3(N ).
+
+(4) The grid {yk,ℓ} (2 ≤ k ≤ J, 0 ≤ ℓ ≤ Lgrid) has at most 12(ln N )(ln ln N ) index pairs (k, ℓ). In each of the following cases:
+
+• q ∈ Ij (0 ≤ j ≤ J − 1), (a, b) ∈ Bq, X∗ ∈ {M ad/q, M ad}, and Yk = y(j);
+
+•
+
+q0
+
+∈
+
+(
+
+1 2
+
+Q0,
+
+Q0],
+
+(a, b) ∈ Bq0,
+
+(g0, g1) ∈ [G, 2G]2,
+
+X∗
+
+= (ag1 − bg0)/q0,
+
+and
+
+Yk
+
+= B;
+
+Definition
+
+2.7(3)
+
+produces
+
+u0
+
+∈
+
+[max(10,
+
+1 30
+
+Υ(N
+
+)),
+
+ucap],
+
+ℓ∗
+
+∈
+
+{0, 1, . . . , Lgrid},
+
+and
+
+y∗
+
+∈
+
+[Yk1−10−3, Yk] ⊆ [B0.99, Q0] (so y∗ ≥ 2100) satisfying 4u0 ≤ 0.96 Υ(N ) (with 4u0 ≤ 0.16 Υ(N )
+
+for
+
+X∗
+
+=
+
+(ag1
+
+−
+
+bg0)/q0,
+
+and
+
+4u0
+
+≤
+
+0.46 Υ(N )
+
+when
+
+q
+
+∈
+
+(
+
+1 2
+
+Q0,
+
+Q0],
+
+X∗
+
+=
+
+M ad,
+
+Yk
+
+=
+
+Y2),
+
+⃓⃓4u0(ln
+
+y∗
+
+−
+
+κ0)
+
+−
+
+ln
+
+X∗⃓⃓
+
+≤
+
+1 2,
+
+(8u0 ln y∗)u0 ≤ LN (1/3, 0.25).
+
+Proof. Computability and fixed-point precision. Let b := ⌈log2(N + 1)⌉. Given any target precision
+
+P∗ ∈ N, set Pwork(P∗) := P∗ + ⌈log2 b⌉ + 60. First compute lˆn︃2 ∈ 2−2Pwork(P∗)Z with |lˆn︃2 −
+
+ln 2|
+
+≤
+
+2−2Pwork(P∗)
+
+by
+
+truncating
+
+ln 2
+
+=
+
+2
+
+∑︁Pwork
+i=0
+
+(P∗
+
+)
+
+3−(2i+1)/(2i
+
++
+
+1)
+
+in
+
+fixed-point
+
+precision
+
+2Pwork(P∗) + ⌈log2 Pwork(P∗)⌉ + 10 (the tail is < 3−2Pwork(P∗) < 2−3Pwork(P∗)). For any reduced
+
+rational x = u/v ∈ [2, N 2] (1 ≤ u, v ≤ N 2), find m ∈ Z≥1 (m ≤ 2b) such that s := u/(2mv) ∈ [1, 2).
+
+Set z := (s − 1)/(s + 1) ∈ [0, 1/3) and zˆ := ⌊2Pwork(P∗)z⌋2−Pwork(P∗), which shifts ln s by at most
+
+9 4
+
+2−Pwork
+
+(P∗
+
+)
+
+.
+
+Evaluating
+
+mlˆn︃2
+
++
+
+2
+
+∑︁Pwork
+i=0
+
+(P∗)
+
+zˆ2i+1/(2i
+
++
+
+1)
+
+in
+
+fixed-point
+
+precision
+
+2Pwork(P∗)
+
+incurs
+
+total additive error at most 4 · 2−Pwork(P∗) ≪ 2−P∗−2 (since m · 2−2Pwork(P∗) ≤ 2b · 2−2Pwork(P∗) <
+
+2−Pwork(P∗)) and runs in O((ln N )2 + Pwork(P∗)3) bit operations and O(ln N + Pwork(P∗)) space.
+
+Applying this routine with P0 := 2⌈log2 b⌉ + 80 = O(ln ln N ) yields ln N and ln ln N to additive error ≤ 2−P0. Binary search on cubes and fourth powers followed by rounding to 2−30Z produces Lˆ︁1, Lˆ︁2, Λˆ︁ 1/3, Λˆ︁ 2/3, Υˆ︁ and Lˆ︁11/4 to the stated tolerances (since Λ1/3(N ), Λ2/3(N ), Υ(N ), (ln N )1/4 < b
+
+and b · 2−P0+2 ≪ 2−25). Applying the same routine with P∗ = Plog = O((ln ln N )2) computes lˆn︁ (x)
+
+and
+
+κˆ︁0
+
+=
+
+1 2
+
+lˆn︃2
+
+in
+
+(ln N )O(1)
+
+time
+
+and
+
+O(ln N )
+
+space,
+
+with
+
+2−Plog
+
+≤
+
+2−40
+
+exp(−59.9(ln ln N )2).
+
+Similarly, every exponential argument t in Definition 2.7 obeys |t| ≤ 6 ln N for all N > Nalg.
+
+Put Pw := Pwork(Plog), m := ⌊t/lˆn︃2 + 1/2⌋ ∈ Z (|m| ≤ 10b), and vˆ := t − mlˆn︃2 (|vˆ| < 0.35 and
+
+|vˆ − (t − m ln 2)|
+
+≤
+
+|m| · 2−2Pw
+
+<
+
+2−Pw ).
+
+Truncating
+
+∑︁Pw
+i=0
+
+vˆi
+
+/i!
+
+in
+
+precision
+
+2Pw
+
+and
+
+scaling
+
+by
+
+2m
+
+approximates exp(t) to relative error ≤ 6 · 2−Pw < 2−Plog−2 in (ln N )O(1) time and O(ln N ) space.
+
+In
+
+Eq ,
+
+approximating
+
+√q
+
+by
+
+√︂ 2−Plog−4⌊ 22Plog+8q⌋
+
+gives
+
+relative
+
+error
+
+≤
+
+2−Plog
+
+on
+
+1 8
+
+√q
+
+exp(η0Λˆ︁ 1/3).
+
+Binary search and multiplication compute Q0 and eH0(p) in (ln N )O(1) time and space; checking
+
+Gd−J−4 > N succeeds immediately when (d − J − 4)⌊log2 G⌋ ≥ b, or by direct multiplication when
+
+d − J − 4 ≤ b.
+
+√
+
+Proof of √(1)–(3).
+
+Q0
+
+>
+
+(
+
+1 2
+
+N )1/r0
+
+Since r0 − 1 and
+
+=
+
+(
+
+3 2
+
++ o(1))Υ(N
+
+),
+
+we
+
+have
+
+(
+
+1 2
+
+r0/Q0 → 0, we obtain Q02r0 ≥
+
+N )1/r0
+
+=
+
+exp((
+
+1 3
+
++
+
+o(1))Λ2/3
+
+(N
+
+)).
+
+Because
+
+1 4
+
+N
+
+(1
+
+−
+
+Q−0 1)2r0
+
+≥
+
+1 8
+
+N
+
+,
+
+proving
+
+(1).
+
+Next,
+
+1 3 ln(4/3)
+
+<
+
+1.159
+
+yields
+
+J
+
+=
+
+(
+
+3
+
+1 ln(4/3)
+
++ o(1)) ln ln N
+
+∈
+
+[4, 1.2 ln ln N ],
+
+so
+
+(d − J
+
+− 4) ln G
+
+=
+
+(
+
+3 2
+
++ o(1)) ln N
+
+>
+
+ln N .
+
+By
+
+minimality
+
+of
+
+J,
+
+(3/4)J −1 ℓˆ︁Q
+
+>
+
+ℓˆ︁B
+
++ 1,
+
+giving
+
+YJ −1
+
+>
+
+eB − 2
+
+>
+
+2B − 1
+
+>
+
+B = YJ , while Yj/Yj+1 ≥ B1/5 for all 0 ≤ j ≤ J − 2. For q ∈ Ij, we have q > B ≥ LN (1/3, 17.99),
+
+13
+
+so Eq/q = q−1/2LN (1/3, 2 + o(1)) ≤ LN (1/3, −6.9), and (ln q)/ ln y(j) is at most (4/3)2 + o(1) ≤
+
+16 9
+
++ 10−3
+
+when
+
+j
+
+≤
+
+J
+
+− 2,
+
+or
+
+4 3
+
+(1
+
++
+
+2/
+
+ln
+
+B)
+
+<
+
+16 9
+
+when
+
+j
+
+=
+
+J
+
+− 1.
+
+The
+
+interval
+
+(B, y(j)]
+
+is
+
+empty
+
+for
+
+j
+
+≥
+
+J
+
+−2
+
+and
+
+equals
+
+⨆︁J −1
+j′=j+2
+
+Ij′
+
+for
+
+j
+
+≤
+
+J
+
+− 3.
+
+Any
+
+sequence
+
+pt
+
+∈
+
+Ijt
+
+with
+
+jt+1
+
+≥
+
+jt + 2
+
+satisfies
+
+jt ≥ 2t, r ≤ ⌈J/2⌉ ≤ 0.65 ln ln N , pt/pt+1 > Yjt+1/Yjt+2 ≥ B1/5 (so Ept > 8Ept+1 ), and
+
+r−1
+∑︂ ln(2Ept )
+t=0
+
+≤
+
+1 2
+
+(ln
+
+Q0
+
+)
+
+∞
+∑︂(︂
+t=0
+
+9 16
+
+)︂t
+
++ o(︁Λ2/3(N ))︁
+
+=
+
+8 7
+
+ln Q0
+
++
+
+o(︁Λ2/3(N ))︁
+
+≤
+
+0.40 Λ2/3(N ).
+
+Part (2) and ParamsValid(N ) follow directly from µ = 8, g = 3, and ln Kξ = o(Λ2/3(N )).
+
+Proof of (4). The grid size is bounded by (J −1)(Lgrid+1) ≤ (1.2 ln ln N )(6·4.01 Υ(N )·0.34 Λ2/3(N )+
+
+2) ≤ 12(ln N )(ln ln N ). In the algebraic case X∗ ∈ {M ad/q, M ad} with q ∈ Ij and (a, b) ∈ Bq, we
+
+have
+
+(︂ δ
+
+)︂
+
+ln X∗ = (µ + δη0 + o(1))Λ2/3(N ) + 2 Υ(N ) − 1X∗=Mad/q + O(1) ln q.
+
+Dividing by ln y(j) gives
+
+ln X∗ ln y(j)
+
+≤
+
+(︃ 8 + 1 18
+
++
+
+1 4
+
+·
+
+16 9
+
++
+
+)︃ o(1) Υ(N )
+
+=
+
+(︂ 17 18
+
++
+
+)︂ o(1) Υ(N )
+
+<
+
+0.95 Υ(N )
+
+and
+
+(ln X∗)/ ln y(j)
+
+≥
+
+δ 2
+
+Υ(N
+
+)
+
+−
+
+2
+
+≥
+
+1 5
+
+Υ(N
+
+).
+
+In
+
+the
+
+root
+
+algebraic
+
+subcase
+
+q
+
+∈
+
+(
+
+1 2
+
+Q0
+
+,
+
+Q0],
+
+X∗
+
+=
+
+M ad,
+
+Yk
+
+=
+
+Y2,
+
+using
+
+ln Y2
+
+=
+
+(
+
+3 16
+
++ o(1))Λ2/3(N )
+
+gives
+
+(ln X∗)/ ln Y2
+
+=
+
+(
+
+4 9
+
++ o(1))Υ(N )
+
+<
+
+0.45 Υ(N ).
+
+In
+
+the
+
+rational
+
+case
+
+X∗
+
+=
+
+(ag1
+
+−
+
+bg0)/q0
+
+∈
+
+[
+
+1 4
+
+Eq0
+
+G/q0,
+
+2Eq0 G/q0]
+
+with
+
+Yk
+
+=
+
+B,
+
+we
+
+obtain
+
+(ln X∗)/ ln B
+
+=
+
+(
+
+3−1/6 18
+
++
+
+o(1))Υ(N )
+
+=
+
+(
+
+17 108
+
++
+
+o(1))Υ(N )
+
+∈
+
+[0.15 Υ(N ),
+
+0.159 Υ(N )].
+
+Hence in every case u0 ∈
+
+[max(10,
+
+1 30
+
+Υ(N
+
+)),
+
+ucap]
+
+and
+
+4u0
+
+≤
+
+0.96 Υ(N ),
+
+with
+
+4u0
+
+≤
+
+0.16
+
+Υ(N )
+
+and
+
+4u0
+
+≤
+
+0.46
+
+Υ(N )
+
+in
+
+the
+
+two subcases.
+
+Put
+
+∆∗
+
+:=
+
+lˆn︁ (Yk) − κˆ︁0
+
+−
+
+lˆn︁ (X∗)/(4u0).
+
+By
+
+definition
+
+of
+
+u0,
+
+we
+
+have
+
+lˆn︁ (X∗)/(4u0)
+
+≤
+
+lˆn︁ (Yk) −
+
+1 2
+
+,
+
+so ∆∗
+
+≥
+
+1 2
+
+−
+
+κˆ︁0
+
+> 0.15 > 0, giving ℓ∗ ≥ 0.
+
+Conversely,
+
+lˆn︁ (X∗)/(4u0)
+
+>
+
+(1
+
+−
+
+u−0 1)(lˆn︁ (Yk)
+
+−
+
+1 2
+
+),
+
+which yields ∆∗ < u−0 1lˆn︁ (Yk) + 0.16 ≤ (30/Υ(N ) + o(1)) ln Yk ≤ 5 · 10−4 ln Yk for N ≥ N0. Thus
+
+ℓ∗ ≤ 10ucap∆∗ ≤ 0.01ucap ln Q0 ≤ Lgrid. Since | ln yk,ℓ∗ − (ln Yk − ℓ∗/(10ucap))| ≤ 3 · 2−Plog and
+
+ℓ∗/(10ucap) ∈ (∆∗ − (10ucap)−1, ∆∗] ⊆ (0.14, 5 · 10−4 ln Yk], we deduce y∗ = yk,ℓ∗ ∈ [Yk1−10−3 , Yk] ⊆
+
+[B0.99, Q0] and
+
+⃓⃓4u0(ln y∗
+
+−
+
+κ0)
+
+−
+
+ln X∗⃓⃓
+
+≤
+
+4u0 10ucap
+
++
+
+24ucap
+
+2−Plog
+
+≤
+
+2 5
+
++
+
+o(1)
+
+≤
+
+1 2.
+
+Finally, u0 ≤ 0.24 Υ(N ) and 8u0 ln y∗ ≤ 8 · 0.24 Υ(N ) · 0.20 Λ2/3(N ) < ln N imply (8u0 ln y∗)u0 ≤ exp(0.24 Λ1/3(N )) < LN (1/3, 0.25).
+
+3 Siegel-Free Short-Interval Hybrid Smoothness and Lattice Geometry
+This section builds the analytic and lattice tools that replace heuristic smoothness assumptions. We first construct Gevrey-2 logarithmic cutoffs, an explicit hybrid large sieve, and a truncated Brun sieve on short intervals (Lemmas 3.1–3.3). We then introduce the four-fold hybrid smooth weight w˜︁y1,u0 and prove its unconditional, Siegel-zero-free asymptotic in short arithmetic progressions (Lemma 3.5). Finally, we prove the special-q lattice-box counting, skewness excision, and bad-conductor avoidance estimates needed for every descent level (Lemma 3.6).
+
+14
+
+Lemma 3.1 (Gevrey-2 logarithmic cutoff and Mellin decay). For every real δ1 ∈ (0, 1/2] and
+
+η1
+
+∈
+
+(0, 1/8],
+
+put
+
+σ
+
+:=
+
+1 2
+
+η1
+
+δ1
+
+>
+
+0.
+
+Then
+
+there
+
+exist
+
+smooth
+
+functions
+
+ψ−, ψ+
+
+:
+
+(0, ∞)
+
+→
+
+[0, 1]
+
+with
+
+the following properties:
+
+(1) ψ−(u) ≤ 1[1,1+δ1](u) ≤ ψ+(u) for all u > 0, supp(ψ−) ⊆ [1, 1 + δ1], supp(ψ+) ⊆ [e−η1δ1, (1 +
+
+δ1)eη1δ1 ]
+
+⊆
+
+[
+
+1 2
+
+,
+
+2],
+
+∫︁ ∞
+0
+
+|ψ±′ (u)| du
+
+=
+
+2,
+
+and
+
+0 ≤ ψ+(u) − ψ−(u) ≤ 1[e−η1δ1 , eη1δ1 ](u) + 1[(1+δ1)e−η1δ1 , (1+δ1)eη1δ1 ](u)
+
+(∀u > 0).
+
+(2)
+
+Putting
+
+ψˆ︂±(it)
+
+:=
+
+∫︁ ∞
+0
+
+ψ±(u)uit−1
+
+du
+
+for
+
+t
+
+∈
+
+R,
+
+we
+
+have
+
+|ψˆ︂±(it)|
+
+≤
+
+2δ1
+
+for
+
+al l
+
+t
+
+∈
+
+R,
+
+ψ±(u)
+
+=
+
+1 2π
+
+∫︁ ∞
+−∞
+
+ψˆ︂±
+
+(it)u−it
+
+dt
+
+for
+
+al l
+
+u
+
+>
+
+0,
+
+∫︁ ∞
+−∞
+
+|ψˆ︂±(it)|
+
+dt
+
+≤
+
+120
+
++
+
+4 ln(1/η1),
+
+and
+
+for
+
+every
+
+real
+
+T ≥ 2000/σ,
+
+∫︂
+|t|>T
+
+|ψˆ︂±(it)|
+
+dt
+
+≤
+
+106 δ1 (︁1 σ
+
++
+
+√ σT
+
+)︁
+
+(︃ exp −
+
+√ σT 10
+
+)︃ .
+
+Proof. Define h(s) := e−1/s for s > 0 and h(s) := 0 for s ≤ 0; then h ∈ C∞(R). Fix s > 0 and an
+
+integer k ≥ 0. The function z →↦ e−1/z is holomorphic on the disk |z − s| ≤ s/2. On the boundary
+
+circle
+
+z
+
+=
+
+s(1
+
++
+
+1 2
+
+eiϑ),
+
+we
+
+have
+
+Re(1/z)
+
+=
+
+1+ s(5/4
+
+1 2
+
+cos
+
+ϑ
+
++ cos ϑ)
+
+≥
+
+1/2 (9/4)s
+
+>
+
+1 5s .
+
+By
+
+Cauchy’s
+
+integral
+
+formula
+
+and
+
+the
+
+inequality
+
+xk/k!
+
+≤
+
+ex
+
+at
+
+x
+
+=
+
+1 5s
+
+,
+
+|h(k)(s)| ≤
+
+k! (s/2)k
+
+e−1/(5s)
+
+=
+
+k!
+
+10k
+
+(5s)−k e1/(5s)
+
+≤ 10k(k!)2.
+
+Put ϕ0(x) := h(1 + x)h(1 − x), which is supported on [−1, 1]. For |x| < 1, Leibniz’s rule gives
+
+|ϕ0(k)(x)|
+
+≤
+
+k
+∑︂
+
+(︄ )︄ k 10j(j!)210k−j((k j
+
+−
+
+j)!)2
+
+=
+
+10kk!
+
+k
+∑︂
+
+j!
+
+(k
+
+−
+
+j)!
+
+≤
+
+10k(k
+
++
+
+1)(k!)2
+
+≤
+
+20k(k!)2.
+
+j=0
+
+j=0
+
+Since
+
+I0
+
+:=
+
+∫︁ 1
+−1
+
+ϕ0(x)
+
+dx
+
+≥
+
+∫︁−1/12/2(e−2)2
+
+dx
+
+=
+
+e−4,
+
+the
+
+normalized
+
+bump
+
+ϕ
+
+:=
+
+I0−1ϕ0
+
+∈
+
+Cc∞([−1, 1])
+
+satisfies
+
+ϕ
+
+≥
+
+0,
+
+∫︁ 1
+−1
+
+ϕ(x) dx
+
+=
+
+1,
+
+and
+
+∥ϕ(k)∥∞
+
+≤
+
+e4 20k (k!)2
+
+for
+
+all
+
+k
+
+≥
+
+0.
+
+Set
+
+δ′
+
+:=
+
+ln(1+δ1)
+
+∈
+
+[
+
+2 3
+
+δ1,
+
+δ1]
+
+(since
+
+δ1
+
+≤
+
+1/2).
+
+Because
+
+η1
+
+≤
+
+1/8,
+
+we
+
+have
+
+2σ
+
+=
+
+η1δ1
+
+≤
+
+3 16
+
+δ′
+
+<
+
+1 4
+
+δ′.
+
+Define ρσ(v) := σ−1ϕ(v/σ) (supported on [−σ, σ]), I− := [σ, δ′ − σ], I+ := [−σ, δ′ + σ], G± :=
+
+1I±
+
+∗ ρσ
+
+∈
+
+Cc∞(R),
+
+and
+
+ψ±(u)
+
+:=
+
+G±(ln u)
+
+for
+
+u
+
+>
+
+0.
+
+Since
+
+ρσ
+
+≥
+
+0
+
+and
+
+∫︁ σ
+−σ
+
+ρσ
+
+=
+
+1,
+
+the
+
+function
+
+G−
+
+rises monotonically from 0 to 1 on [0, 2σ], equals 1 on [2σ, δ′ − 2σ], falls monotonically from 1 to 0 on
+
+[δ′ −2σ, δ′], and vanishes elsewhere. Likewise, G+ rises from 0 to 1 on [−2σ, 0], equals 1 on [0, δ′], falls
+
+from 1 to 0 on [δ′, δ′ + 2σ], the remaining assertions of
+
+and (1)
+
+fvoallnoiwshiems melesedwiahteerlye.(sHinencece2σ∫︁0∞≤|ψ116±′ <(u)ln| d2ua=nd∫︁Rδ′|G+±′ 2(σv)≤| d1v96=<2l,na2n)d.
+
+For
+
+(2),
+
+substituting
+
+v
+
+=
+
+ln u
+
+yields
+
+ψˆ︂±(it)
+
+=
+
+∫︁
+R
+
+G±
+
+(v)eitv
+
+dv
+
+=
+
+1ˆI︃±(t) ϕˆ︁(σt),
+
+where
+
+Fˆ︁(t)
+
+:=
+
+∫︁ F (v)eitv dv.
+R
+
+Fourier
+
+inversion
+
+holds
+
+pointwise
+
+because
+
+G±
+
+∈
+
+Cc∞(R).
+
+For
+
+every
+
+t
+
+∈
+
+R,
+
+|1ˆI︃± (t)|
+
+≤
+
+min(|I±|, 2/|t|) with |I±| ≤ δ′ + 2σ ≤ 2δ1, and |ϕˆ︁(σt)| ≤ 1, so |ψˆ︂±(it)| ≤ 2δ1. When σ|t| ≥ 2000 >
+
+80e2,
+
+set
+
+k
+
+:=
+
+⌊√︁σ|t|/(20e2)⌋
+
+≥
+
+2.
+
+Integrating
+
+ϕˆ︁(σt)
+
+=
+
+∫︁ 1
+−1
+
+ϕ(x)eiσtx
+
+dx
+
+by
+
+parts
+
+k
+
+times
+
+gives
+
+|ϕˆ︁(σt)|
+
+≤
+
+2∥ϕ(k)∥∞ (σ|t|)k
+
+≤
+
+(︃ 2e4
+
+20k2
+
+)︃k
+
+σ|t|
+
+≤
+
+2e4e−2k
+
+≤
+
+2e6
+
+(︃ exp −
+
+√︁σ|t| 10
+
+)︃ ,
+
+using
+
+20e2
+
+<
+
+148
+
+<
+
+400
+
+so
+
+√ 2/ 20e2
+
+>
+
+1/10.
+
+Split
+
+∫︁ ∞
+−∞
+
+|ψˆ︂±(it)|
+
+dt
+
+into
+
+three
+
+ranges:
+
+15
+
+• |t| ≤ δ1−1: at most 2δ1−1 · 2δ1 = 4;
+
+• •
+
+δ1−1
+
+< |t| ≤ 2000/σ:
+
+at
+
+most
+
+2
+
+∫︁ 2000/σ δ1−1 √
+
+2 t
+
+dt
+
+= 4 ln(4000/η1); √
+
+|t| > 2000/σ: substituting w = σt/10 ≥ 20 yields at
+
+√
+
+most
+
+2
+
+∫︁ ∞
+2000/σ
+
+4e6 t
+
+√
+e− σt/10
+
+dt
+
+=
+
+16e6
+
+∫︁√∞
+20
+
+w−1e−w
+
+dw
+
+<
+
+16e6e−
+
+20 < 80.
+
+Summing
+
+gives
+
+∫︁ ∞
+−∞
+
+|ψˆ︂±
+
+(it)|
+
+dt
+
+≤
+
+84√+ 4 ln 4000
+
+T ≥ 2000/σ, using |ψˆ︂±(it)| ≤ 4e6δ1e− σ|t|/10 and
+
++4
+∫︁ ∞
+T
+
+ln(1/η1)
+√
+e−a t dt
+
+< 120 +
+
+√
+
+=
+
+2(1+a a2
+
+T
+
+4 ln(1/η1).
+√
+) e−a T with
+
+Finally, for a = √σ/10
+
+yields
+
+∫︂
+|t|>T
+
+|ψˆ︂±(it)|
+
+dt
+
+≤
+
+8e6δ1
+
+·
+
+200
+
+(︃ 1
+
+σ
+
++
+
+√ σT 10
+
+√
+
+)︃ (︃ exp −
+
+σT 10
+
+)︃
+
+≤
+
+106 δ1 (︁1 σ
+
++
+
+√ σT )︁
+
+√
+
+(︃ exp −
+
+σT 10
+
+)︃ .
+
+Lemma 3.2 (Explicit hybrid large sieve inequality). For all integers Q ≥ 1 and X ≥ 2, every real
+
+T
+
+≥ 3,
+
+and
+
+al l
+
+complex
+
+numbers
+
+a1, . . . , aX ,
+
+put
+
+A(χ, it)
+
+:=
+
+∑︁X
+n=1
+
+anχ(n)n−it.
+
+Then
+
+Q
+
+X
+
+∑︂ ∑︂∗ sup |A(χ∗, it)|2 ≤ 120 ln(eX) (︁X + Q2(T + 1))︁ ∑︂ |an|2.
+
+r=1χ∗ mod r |t|≤T
+
+n=1
+
+Proof. Set U := T + 1 ≥ 4. For any F ∈ C1([−U, U ]) and t0 ∈ [−T, T ], the fundamental theorem of calculus on [t0 − 1, t0] ⊆ [−U, U ] gives
+
+|F (t0)|2
+
+=
+
+∫︂ t0
+t0−1
+
+d (︁(t dt
+
+−
+
+t0
+
++
+
+1)|F (t)|2)︁
+
+dt
+
+≤
+
+∫︂ t0 (︁|F (t)|2
+t0−1
+
++
+
+2|F (t)|
+
+|F ′(t)|)︁
+
+dt.
+
+Applying 2|F | |F ′| ≤ λopt|F |2 + λo−p1t|F ′|2 with λopt := ln(eX) ≥ 1 yields the Sobolev inequality
+
+sup
+
+∫︂ |F (t0)|2 ≤ 2 ln(eX)
+
+U
+
+∫︂ |F (t)|2 dt + (︁ln(eX))︁−1
+
+U
+
+|F ′(t)|2 dt.
+
+|t0|≤T
+
+−U
+
+−U
+
+(3.1)
+
+Next, for any complex sequence (cn)Xn=1, set KU (ξ) := U 1[−1/(2U), 1/(2U)](ξ). Its Fourier trans-
+
+form Kˆ︃U (t)
+
+=
+
+sin(t/(2U )) t/(2U )
+
+obeys |Kˆ︃U (t)|
+
+≥
+
+sin(1/2) 1/2
+
+>
+
+9 10
+
+,
+
+so |Kˆ︃U (t)|2
+
+≥
+
+4 5
+
+for
+
+|t|
+
+≤
+
+U.
+
+Since
+
+Kˆ︃U
+
+(t)
+
+∑︁X
+n=1
+
+cne−it ln n
+
+is
+
+the
+
+Fourier
+
+transform
+
+of
+
+ξ
+
+→ ↦
+
+∑︁X
+n=1
+
+cnKU (ξ
+
+−
+
+ln n),
+
+Plancherel’s
+
+identity
+
+and the substitution x = eξ−1/(2U) give
+
+∫︂
+
+U
+
+⃓X ⃓ ∑︂ ⃓
+⃓
+
+⃓2 cnn−it⃓⃓⃓ dt
+
+−U ⃓n=1
+
+⃓
+
+≤
+
+5 4
+
+·
+
+2πU 2
+
+∫︂
+
+∞
+
+⃓ ⃓
+
+∑︂
+
+⃓2 ⃓
+
+⃓ ⃓
+
+cn⃓⃓ dξ
+
+−∞⃓| ln n−ξ|≤1/(2U ) ⃓
+
+=
+
+5π U 2 2
+
+∫︂ X
+
+⃓ ⃓
+
+∑︂
+
+⃓
+
+⃓ e−1/U ⃓x≤n≤xe1/U
+
+⃓2
+
+⃓ dx
+
+cn⃓⃓ ⃓
+
+. x
+
+For each x ∈ [e−1/U , X], the set {n ∈ N : x ≤ n ≤ xe1/U } is an interval of L ≤ x(e1/U − 1) + 1
+
+consecutive
+
+integers.
+
+Because
+
+U
+
+≥ 4,
+
+we
+
+have
+
+e1/U
+
+−1
+
+≤
+
+2/U ,
+
+so
+
+L − 1 + Q2
+
+≤
+
+2x U
+
++ Q2.
+
+Setting
+
+cn
+
+:=
+
+anχ∗(n),
+
+applying
+
+Proposition
+
+2.6(4)
+
+with
+
+r φ(r)
+
+≥
+
+1,
+
+and
+
+interchanging
+
+summation
+
+and
+
+integration yield
+
+Q
+∑︂
+
+∑︂∗
+
+∫︂ U
+
+r=1χ∗ mod r −U
+
+|A(χ∗, it)|2 dt
+
+≤
+
+5π 2
+
+U
+
+2
+
+X
+∑︂
+n=1
+
+|an|2
+
+∫︂ n (︃ 2x U ne−1/U
+
++
+
+)︃ Q2
+
+dx
+
+.
+
+x
+
+Each n ∈ {1, . . . , X}
+
+satisfies
+
+∫︁ n
+ne−1/U
+
+2 U
+
+dx
+
+=
+
+2n U
+
+(1
+
+−
+
+e−1/U )
+
+≤
+
+2X U2
+
+and
+
+∫︁ n
+ne−1/U
+
+Q2
+
+dx x
+
+=
+
+Q2 U
+
+.
+
+Since
+
+5π 2
+
+<
+
+8,
+
+the
+
+L2-integral
+
+sum
+
+is
+
+at
+
+most
+
+16(X
+
++
+
+Q2U
+
+)
+
+∑︁X
+n=1
+
+|an|2.
+
+Applying the same bound to
+
+A′(χ∗, it)
+
+=
+
+∑︁X
+n=1
+
+(−i
+
+ln
+
+n)anχ∗(n)n−it
+
+(using
+
+(ln n)2
+
+≤
+
+(ln(eX ))2 )
+
+and
+
+inserting
+
+both
+
+estimates
+
+into (3.1) gives the constant 2 · 16 + 16 = 48 < 120.
+
+16
+
+Lemma 3.3 (Truncated Brun sieve on short intervals). Let z ≥ 16 be real, let ℓ0 ∈ N satisfy ℓ0 ≥ 8 ln ln z, and let m′ ∈ N. For every real interval J0 = [α, β0] or (α, β0] with 0 ≤ α ≤ β0, put len(J0) := β0 − α. Then:
+(1) Coprime count.
+
+⃓ ⃓#{n ⃓
+
+∈
+
+J0
+
+∩Z
+
+:
+
+gcd(n,
+
+m′)
+
+=
+
+1} −
+
+φ(m′) m′
+
+⃓ len(J0)⃓⃓
+
+≤
+
+(︃ 2ω(m′) z
+
+)︃ + 2e−ℓ0
+
+len(J0) + 2z2ℓ0
+
++ ω(m′).
+
+(2) Character twist. For every primitive Dirichlet character χ∗ of conductor r > 1 dividing m′,
+
+⃓ ⃓ ⃓ ⃓ ⃓
+
+∑︂
+n∈J0∩Z
+
+⃓ χ∗(n)⃓⃓
+⃓ ⃓
+
+≤
+
+(︃ ω(m′) z
+
++
+
+)︃ e−ℓ0 len(J0)
+
++
+
+z
+
+2ℓ0
+
+√ r
+
+ln
+
+r
+
++
+
+z2ℓ0
+
++
+
+ω(m′).
+
+gcd(n,m′)=1
+
+Proof. If m′ = 1, then |#(J0∩Z)−len(J0)| ≤ 1 < 2z2ℓ0 proves (1), and (2) is vacuous. Assume m′ ≥ 2,
+
+and
+
+factor
+
+the
+
+squarefree
+
+kernel
+
+of
+
+m′
+
+as
+
+qz q>z ,
+
+where
+
+qz
+
+:=
+
+∏︁
+p|m′,
+
+p≤z
+
+p
+
+and
+
+q>z
+
+:=
+
+∏︁
+p|m′,
+
+p>z
+
+p.
+
+Deleting
+
+all
+
+n
+
+∈
+
+J0 ∩ Z
+
+with
+
+gcd(n, q>z)
+
+>
+
+1
+
+removes
+
+at
+
+most
+
+∑︁
+p|q>z
+
+(len(J0
+
+)/p
+
++
+
+1)
+
+≤
+
+ω(m′) z
+
+len(J0) +
+
+ω(m′) integers (this removes n = 0 whenever q>z > 1, whereas if qz > 1 then gcd(0, qz) = qz > 1
+
+and χ∗(0) = 0).
+
+For
+
+every
+
+k
+
+≥
+
+1,
+
+the
+
+alternating
+
+binomial
+
+identities
+
+∑︁2j=ℓ00−1(−1)j
+
+(︁k)︁
+j
+
+=
+
+−(︁2kℓ0−−11)︁
+
+≤
+
+0
+
+and
+
+∑︁j2=ℓ00(−1)j
+
+(︁k)︁
+j
+
+=
+
+(︁k−1)︁
+2ℓ0
+
+≥
+
+0
+
+imply
+
+that
+
+for
+
+all
+
+n
+
+∈
+
+Z,
+
+⃓
+
+⃓
+
+⃓ ⃓⃓1gcd(n,qz)=1 −
+
+∑︂
+
+⃓ µ(e)⃓ ≤
+⃓
+
+∑︂ 1.
+
+⃓
+
+e|gcd(n,qz )
+
+⃓ e|gcd(n,qz)
+
+ω(e)≤2ℓ0−1
+
+ω(e)=2ℓ0
+
+Every squarefree e | qz with ω(e) ≤ 2ℓ0 obeys e ≤ z2ℓ0, so there are at most z2ℓ0 such divisors.
+
+Using
+
+∑︁
+p≤z
+
+p−1
+
+≤
+
+2 ln ln z
+
++
+
+1
+
+≤
+
+3 ln ln z
+
+(for
+
+z
+
+≥
+
+16),
+
+m!
+
+≥
+
+(m/e)m,
+
+and
+
+ℓ0
+
+≥
+
+8 ln ln z
+
+(giving
+
+3e 16
+
+<
+
+0.51
+
+<
+
+e−0.67),
+
+every
+
+m
+
+≥
+
+2ℓ0
+
+obeys
+
+∑︂
+
+1
+
+≤
+
+(3 ln ln z)m
+
+(︃ 3e )︃m ≤
+
+< e−0.67m.
+
+e
+
+m!
+
+16
+
+e|qz
+
+ω(e)=m
+
+Thus
+
+the
+
+m = 2ℓ0
+
+sum
+
+is
+
+< e−1.34ℓ0
+
+< e−ℓ0 ,
+
+and
+
+summing
+
+over
+
+all
+
+m ≥ 2ℓ0
+
+gives
+
+<
+
+e−1.34ℓ0 1−0.51
+
+< e−ℓ0 .
+
+For (1), summing over n ∈ J0 ∩ Z with |#{n ∈ J0 ∩ Z : e | n} − len(J0)/e| ≤ 1 approximates
+
+the
+
+count
+
+of
+
+gcd(n,
+
+qz )
+
+=
+
+1
+
+by
+
+len(J0)
+
+∑︁
+e|qz, ω(e)≤2ℓ0−1
+
+µ(e)/e
+
+with
+
+error
+
+at
+
+most
+
+e−ℓ0
+
+len(J0)
+
++
+
+2z2ℓ0 .
+
+Completing the sum to φ(qz)/qz adds < e−ℓ0 len(J0), while |φ(qz)/qz − φ(m′)/m′| = (φ(qz)/qz)(1 −
+
+∏︁
+p|q>z
+
+(1
+
+−
+
+p−1))
+
+≤
+
+ω(m′)/z.
+
+Adding
+
+the
+
+q>z -removal
+
+error
+
+proves
+
+(1).
+
+For (2), put qz′
+
+:=
+
+∏︁
+p|qz, p∤r
+
+p.
+
+Since
+
+χ∗(n) = 0 whenever gcd(n, r) > 1 (including
+
+n = 0),
+
+the
+
+sieve applies with qz′ in place Proposition 2.6(2) bounds the
+twisted sum over gcd(n, qz) =
+
+of qz. For each
+
+sum 1 by
+
+ozf2ℓχ0∗√orvlenr
+
+(ee|−q1z′J0w)i∩thZωb(ye)√≤r
+
+2ℓ0 − ln r.
+
+1, we have |χ∗ Summing over
+
+(e)| = 1, e bounds
+
+and the
+
+r + e−ℓ0 len(J0) + z2ℓ0; adding the q>z-removal term
+
+yields (2).
+
+We now introduce our four-fold hybrid smooth weight. Because it contains one unrestricted dyadic integer m1 alongside 4u0 − 1 dyadic primes, small common factors g0 = gcd(z0, mAP) are forced into m1, cancelling local Euler factors and eliminating all Siegel-zero obstructions.
+
+17
+
+Definition 3.4 (Single-integer hybrid smooth weight). For integers y1 ≥ 2100 and u0 ≥ 10, set
+
+I (y1 )
+
+:=
+
+(
+
+1 2
+
+y1,
+
+y1
+
+]
+
+∩
+
+Z
+
+and
+
+P (y1 )
+
+:=
+
+{p prime
+
+:
+
+1 2
+
+y1
+
+<
+
+p
+
+≤
+
+y1}.
+
+Define arithmetic functions
+
+c0, c1, wy1,u0 : N → Z≥0 by
+
+c0(m) := #{︁(m1, p1, . . . , pu0−1) ∈ I(y1) × P(y1)u0−1 : m1p1 · · · pu0−1 = m}︁, c1(m) := #{︁(p1, . . . , pu0) ∈ P(y1)u0 : p1 · · · pu0 = m}︁, wy1,u0 (n) := (c0 ∗ c1 ∗ c1 ∗ c1)(n)
+= #{︁(m1, p1, . . . , p4u0−1) ∈ I(y1) × P(y1)4u0−1 : m1p1 · · · p4u0−1 = n}︁.
+
+Set w˜︁y1,u0(n) := wy1,u0(n)/(4u0)! for n ∈ N, and extend to Z by w˜︁y1,u0(n) := 0 for n ≤ 0.
+
+Lemma 3.5 (Computability and Siegel-free short-interval AP asymptotic for w˜︁y1,u0). Call a pair
+
+(y1, u0)
+
+∈
+
+N2
+
+admissible
+
+if
+
+y1
+
+∈
+
+[B0.99, Q0],
+
+u0
+
+∈
+
+[max(10,
+
+1 30
+
+Υ(N
+
+)),
+
+ucap],
+
+4u0
+
+≤
+
+0.96 Υ(N ),
+
+and
+
+(8u0 ln y1)u0 ≤ LN (1/3, 0.25). Let N ≥ N0 (enlarging the effective threshold N0 as needed), let
+
+(y1, u0)
+
+be
+
+admissible,
+
+and
+
+put
+
+x1
+
+:=
+
+y1u0 ,
+
+QAP(y1, u0)
+
+:=
+
+⌊x11/2y1−1/16⌋,
+
+ZP (y1)
+
+:=
+
+∑︁
+p∈P (y1 )
+
+p−1,
+
+Py1(χ, it)
+
+:=
+
+∑︁
+p∈P (y1 )
+
+χ(p)p−it,
+
+and
+
+C1(χ, it)
+
+:=
+
+Py1 (χ, it)u0 .
+
+(1) Support, range, and polynomial-time evaluation. Every n ∈ N with w˜︁y1,u0(n) > 0 is y1-smooth,
+
+lies in ((y1/2)4u0, y14u0], and satisfies w˜︁y1,u0(n) ∈ (0, 1] ∩ Q with denominator dividing (4u0)!.
+
+If
+
+moreover
+
+vq (n)
+
+≤
+
+1
+
+for
+
+every
+
+q
+
+∈
+
+P (y1 ),
+
+then
+
+w˜︁y1,u0 (n)
+
+∈
+
+{
+
+1 4u0
+
+,
+
+1}.
+
+Given the complete
+
+prime factorization of n ∈ [1, N ], the exact reduced fraction w˜︁y1,u0(n) is deterministically
+
+computable in (ln N )O(1) bit operations and (ln N )O(1) space (and this holds for all y1 ≥ 2100
+
+and 10 ≤ u0 ≤ ucap).
+
+(2) Exceptional conductor sets. Define
+
+Xheavy(y1)
+
+:=
+
+{︂ primitive
+
+χ∗
+
+of
+
+conductor
+
+r
+
+∈
+
+[2, y13/5]
+
+:
+
+sup
+
+|Py1 (χ∗,
+
+it)|
+
+>
+
+(ln
+
+N
+
+)−20|P
+
+}︂ (y1)| ,
+
+|t|≤TMel
+
+Fbad(y1,
+
+u0)
+
+:=
+
+{︂ r
+
+∈
+
+Z
+
+∩
+
+(︁y13/5,
+
+QAP(y1,
+
+u0)]︁
+
+:
+
+∃
+
+primitive
+
+χ∗
+
+mod r,
+
+∃t ∈ [−TMel, TMel],
+
+|C1(χ∗,
+
+it)|
+
+>
+
+θls
+
+|P
+
+(y1)|u0
+
+}︂ .
+
+Then |Xheavy(y1)| ≤ (ln N )83 and |Fbad(y1, u0)| ≤ LN (1/3, 1.46).
+
+(3) Universal main-term density and comparability. For every real X0 > 0 with |4u0(ln y1 − κ0) −
+
+ln X0|
+
+≤
+
+2
+
+and
+
+every
+
+H
+
+∈
+
+(0,
+
+1 4
+
+X0],
+
+writing
+
+P
+
+:=
+
+p1 · · · p4u0−1,
+
+define
+
+ν(X0; y1, u0)
+
+:=
+
+1 (4u0)!
+
+∑︂
+p∈P (y1 )4u0 −1
+
+1X0/y1≤P ≤2X0/y1 , P
+
+ν¯(X0, H; y1, u0)
+
+:=
+
+1 (4u0)! H
+
+∑︂
+p∈P (y1 )4u0 −1
+
+max(︁0,
+
+min(X0
+
++
+
+H, y1P ) P
+
+−
+
+max(X0,
+
+1 2
+
+y1P
+
+))︁
+
+.
+
+Then
+
+1 10√u0
+
+ZP (y1)4u0−1 (4u0)!
+
+≤
+
+ν(X0; y1, u0)
+
+≤
+
+3 √
+u0
+
+ZP (y1)4u0−1 , (4u0)!
+
+ν(X0; y1, u0)
+
+≥
+
+1 2
+
+(5u0
+
+ln y1)−4u0
+
+≥
+
+LN (1/3, −0.97).
+
+18
+
+For every X0′ > 0 with |X0′ − X0| ≤ e−29(ln ln N)2 X0 and every H′ ∈ (0, X0e−29(ln ln N)2 ],
+
+max(︂⃓⃓ν(X0′ ; y1, u0) − ν(X0; y1, u0)⃓⃓,
+
+⃓⃓ν¯(X0′ ,
+
+H′;
+
+y1,
+
+u0)
+
+−
+
+ν(X0;
+
+y1,
+
+)︂ u0)⃓⃓
+
+≤
+
+e−28(ln ln
+
+N )2
+
+ν(X0;
+
+y1,
+
+u0).
+
+Moreover, for any fixed Yk ∈ [B, Q0] (2 ≤ k ≤ J) and any two scales X∗, X∗′ ∈ [B40, N ] in the range of Lemma 2.8(4) obeying | ln X∗′ − ln X∗| ≤ Υ(N ), their tuned parameters from Definition 2.7(3) satisfy ν(X∗′ ; y∗′ , u′0)/ν(X∗; y∗, u0) ≤ (ln N )5.
+(4) Short-interval AP asymptotic and unconditional upper bound. Let z0, R, mAP ∈ N satisfy ω(mAP) ≤ 2 ln N , gAP := gcd(z0, mAP) ≤ y13/10, and |4u0(ln y1 − κ0) − ln z0| ≤ 2. Put H := 2mAPR and X0 := z0 − mAPR.
+
+(a) If mAP ≤ QAP(y1, u0), mAP has no divisor in Fbad(y1, u0) (with no restriction on divisors ≤ y13/5), and X0LN (1/3, −1/5) ≤ H ≤ X0e−29(ln ln N)2 , then
+
+⃓ ⃓
+
+1
+
+⃓
+
+⃓ ⃓
+
+2R
+
++
+
+1
+
+R
+∑︂
+t=−R
+
+w˜︁y1,u0 (z0
+
++
+
+mAPt)
+
+−
+
+ν(z0;
+
+y1,
+
+⃓
+⃓ u0)⃓⃓
+⃓
+
+≤
+
+e−27(ln
+
+ln N )2
+
+ν(z0;
+
+y1,
+
+u0).
+
+(b) For every mAP ∈ N (even if divisible by an element of Fbad(y1, u0)), every u′ ∈
+
+{1, . . . ,
+
+2u0}
+
+with
+
+(y1/2)u′+1
+
+≥
+
+6mAP (z0 /H ),
+
+and
+
+every
+
+H
+
+∈
+
+(0,
+
+1 2
+
+z0],
+
+1 2R + 1
+
+R
+∑︂
+
+w˜︁y1,u0 (z0 + mAPt) ≤ 20√u0 (u′ + 1)(︁3(u′ + 1) ln y1)︁u′ ν(z0; y1, u0).
+
+t=−R
+
+Proof. Proof of
+
+(1).
+
+If P +(n) > y1, then wy1,u0(n) = 0.
+
+Otherwise
+
+write
+
+n
+
+=
+
+Msm
+
+∏︁
+q∈P (y1 )
+
+qeq
+
+with
+
+P +(Msm) ≤ y1/2,
+
+and
+
+set
+
+E
+
+:=
+
+∑︁
+q∈P (y1 )
+
+eq .
+
+In
+
+any
+
+representation
+
+n = m1p1 · · · p4u0−1
+
+with
+
+m1 ∈ I(y1) and pi ∈ P(y1), we have (y1/2)4u0 < n ≤ y14u0 and Msm | m1. If some q ∈ P(y1) divides
+
+m1, then 1 ≤ m1/q < 2 forces m1 = q and Msm = 1. Therefore:
+
+•
+
+if
+
+Msm
+
+=
+
+1,
+
+then
+
+m1
+
+>
+
+y1/2
+
+>
+
+1
+
+forces
+
+m1
+
+∈
+
+P (y1 ),
+
+so
+
+w˜︁y1,u0 (n)
+
+=
+
+1E=4u0 /
+
+∏︁
+q∈P
+
+(y1
+
+)(eq
+
+!);
+
+•
+
+if Msm > 1, then m1 = Msm
+
+uniquely,
+
+so
+
+w˜︁y1,u0 (n)
+
+=
+
+1Msm ∈I (y1 )
+
+1E=4u0−1/(4u0
+
+∏︁
+q∈P
+
+(y1
+
+)(eq
+
+!)).
+
+In
+
+both
+
+cases,
+
+w˜︁y1,u0 (n) ∈ [0, 1] ∩ Q
+
+has
+
+denominator
+
+dividing
+
+(4u0)!,
+
+equals
+
+1
+
+or
+
+1 4u0
+
+when
+
+positive
+
+with all eq ≤ 1, and is computable from the prime factorization of n in deterministic (ln N )O(1) time
+
+and space.
+
+Proof of (2).
+
+Since
+
+y1
+
+≥
+
+B0.99
+
+≥
+
+LN (1/3, 17.8),
+
+Proposition
+
+2.6(1)
+
+gives
+
+|P (y1 )|
+
+=
+
+(
+
+1 2
+
++
+
+O((ln
+
+y1
+
+)−1
+
+))
+
+y1 ln y1
+
+≥
+
+y1 2.1 ln
+
+y1
+
+.
+
+Write
+
+Py1 (χ∗, it)2
+
+=
+
+∑︁y12
+n=1
+
+bn
+
+χ∗
+
+(n)n−it
+
+with
+
+bn
+
+∈
+
+{0, 1, 2}
+
+and
+
+∑︁y12
+n=1
+
+b2n
+
+≤
+
+2|P (y1 )|2 .
+
+Since
+
+y14/5
+
+≥
+
+LN (1/3, 14.2)
+
+≥
+
+TMel + 1,
+
+we
+
+have
+
+y16/5(TMel + 1)
+
+≤
+
+y12.
+
+Applying
+
+Lemma 3.2 with Q = ⌊y13/5⌋, X = y12, and T = TMel yields
+
+∑︂ ∑︂∗ sup |Py1(χ∗, it)|4 ≤ 120 ln(ey12) (2y12) · 2|P(y1)|2 ≤ 6000(ln y1)3|P(y1)|4.
+r≤y13/5χ∗ mod r |t|≤TMel
+
+Since ln y1 ≤ ln Q0 ≤ 0.35 Λ2/3(N ), we have 6000(ln y1)3 ≤ (ln N )3, so Chebyshev’s inequality gives
+
+|Xheavy(y1)| ≤ (ln N )83.
+
+Likewise,
+
+c1(m)
+
+≤
+
+u0!
+
+gives
+
+∑︁x1
+m=1
+
+c1(m)2
+
+≤
+
+u0! |P(y1)|u0 ,
+
+and
+
+y11/8
+
+≥
+
+LN (1/3, 2.2)
+
+≥
+
+TMel
+
++
+
+1
+
+gives Q2AP(TMel + 1) ≤ x1. Lemma 3.2 yields
+
+∑︂ ∑︂∗ sup |C1(χ∗, it)|2 ≤ 240 ln(ex1) x1 u0! |P(y1)|u0 ≤ 240(ln N )(3u0 ln y1)u0|P(y1)|2u0.
+r≤QAPχ∗ mod r |t|≤TMel
+
+19
+
+Because (3u0 ln y1)u0 ≤ LN (1/3, 0.25) and θl−s 2 = LN (1/3, 1.20), Chebyshev’s inequality gives |Fbad(y1, u0)| ≤ 240(ln N )LN (1/3, 1.45) ≤ LN (1/3, 1.46).
+
+Proof
+
+of
+
+(3):
+
+local
+
+limit
+
+bounds.
+
+Put
+
+m
+
+:=
+
+4u0
+
+−
+
+1
+
+∈
+
+[
+
+2 15
+
+Υ(N
+
+)
+
+−
+
+1,
+
+0.96
+
+Υ(N )].
+
+Draw
+
+p1, . . . , pm
+
+independently from P(y1) under the probability law Q(p) := (ZP (y1)p)−1, so that ν(X0; y1, u0) =
+
+ZP (y1)m (4u0)!
+
+Q[X0/y1
+
+≤P
+
+≤ 2X0/y1].
+
+By the prime number theorem (Proposition 2.6(1)) and Abel
+
+summation,
+
+ZP (y1)
+
+=
+
+ln 2 ln y1
+
+(︂ 1
+
++
+
+O(︁(ln
+
+y1)−1)︁)︂
+
+∈
+
+[︃ 1 2 ln y1 ,
+
+1 ]︃ ln y1 ,
+
+µ1 := EQ[ln p1] = ln y1 −κ0 +O(︁(ln y1)−1)︁,
+
+σ12
+
+:=
+
+VarQ(ln p1)
+
+=
+
+(ln 2)2 12
+
+(︂ 1
+
++
+
+O(︁(ln
+
+y1)−1)︁)︂,
+
+ϕ1(t)
+
+:=
+
+EQ[︁eit(ln p1−µ1)]︁
+
+=
+
+sin(κ0t) κ0t
+
++
+
+(︃ O
+
+1 + |t| ln y1
+
+)︃
+
+for all t ∈ R.
+
+Put
+
+S
+
+:=
+
+∑︁m
+i=1
+
+ln
+
+pi
+
+and
+
+x∗
+
+:=
+
+ln(X0/y1) + κ0;
+
+then
+
+|x∗
+
+− mµ1|
+
+≤
+
+2.5
+
+(since
+
+m/ ln y1 → 0) and {X0/y1 ≤ P ≤ 2X0/y1} = {|S − x∗| ≤ κ0}. The tent function h−(x) :=
+
+max(0, 1 − 3|x|)
+
+≤
+
+1[−κ0,κ0](x)
+
+(since
+
+1 3
+
+<
+
+κ0)
+
+has
+
+Fourier
+
+transform
+
+hˆ−︂ (t)
+
+=
+
+1 3
+
+(
+
+sin(t/6) t/6
+
+)2
+
+≥
+
+0,
+
+yielding
+
+Q[|S
+
+−
+
+x∗|
+
+≤
+
+κ0]
+
+≥
+
+1 2π
+
+∫︂
+R
+
+hˆ−︂ (t) e−it(x∗−mµ1) ϕ1(t)m dt.
+
+Split this integral into four ranges:
+
+•
+
+|t| ≤
+
+m−2/5:
+
+since
+
+| ln p1 − µ1| ≤ ln 2 <
+
+1,
+
+we
+
+have
+
+ϕ1(t) = 1 −
+
+1 2
+
+σ12t2
+
++
+
+O(|t|3),
+
+so
+
+ϕ1(t)m
+
+=
+
+e−
+
+1 2
+
+σ12
+
+mt2
+
+(1
+
++
+
+O(m|t|3
+
+))
+
+and
+
+e−it(x∗−mµ1)
+
+=
+
+1 + O(|t|).
+
+This
+
+range
+
+integrates
+
+to
+
+√1+o(1√)
+
+>
+
+√
+
+3 2π σ1 m
+
+√1 2m
+
+(as
+
+3
+
+2π ln√2 < 1.51 < 2).
+23
+
+•
+
+m−2/5
+
+< |t| ≤ 2:
+
+here κ0|t| ≤ ln 2 < 0.7,
+
+so
+
+sin(κ0t) κ0t
+
+∈
+
+[0,
+
+1
+
+−
+
+1 8
+
+κ20t2
+
+],
+
+while
+
+1+|t| ln y1
+
+≤
+
+3 ln y1
+
+≪
+
+1 16
+
+κ20
+
+m−4/5
+
+(since
+
+m4/5
+
+≪
+
+(ln N )4/15
+
+≪
+
+(ln N )1/3
+
+≪
+
+ln y1).
+
+Hence |ϕ1(t)|m ≤ e−κ20m1/5/16,
+
+contributing o(m−1/2).
+
+•
+
+2
+
+<
+
+|t|
+
+≤ (ln y1)9/10:
+
+here
+
+κ0|t|
+
+>
+
+ln 2
+
+>
+
+0.69,
+
+so
+
+|
+
+sin(κ0t) κ0t
+
+|
+
+≤
+
+sin(0.69) 0.69
+
+<
+
+0.93,
+
+while
+
+O((1 +
+
+|t|)/ ln y1) = O((ln y1)−1/10) ≤ 0.02. Thus |ϕ1(t)| ≤ 0.95, contributing ≤ 0.95m = o(m−1/2).
+
+•
+
+|t|
+
+>
+
+(ln y1)9/10:
+
+since
+
+|hˆ−︂ (t)|
+
+≤
+
+12t−2
+
+and
+
+|ϕ1(t)|
+
+≤
+
+1,
+
+the
+
+tail
+
+is
+
+at
+
+most
+
+12 π
+
+(ln
+
+y1
+
+)−9/10
+
+≪
+
+(ln N )−3/10 = o(m−1/2) (as m−1/2 ≫ (ln N )−1/6).
+
+Therefore
+
+Q[|S
+
+− x∗| ≤ κ0] ≥
+
+√1 4m
+
+>
+
+√1 10 u0
+
+.
+
+Conversely,
+
+h+(x)
+
+:=
+
+max(0, 1 −
+
+|x| 2κ0
+
+)
+
+≥
+
+1 2
+
+1[−κ0
+
+,κ0
+
+]
+
+(x)
+
+has hˆ+︂ (t) = 2κ0 Q[|S − x∗| ≤ κ0
+
+( ]
+
+sin(κ0t)
+
+κ0t
+
+≤
+
+2κ0 π
+
+)2 √︂
+
+≥ 0, and the
+
+2π σ12 m
+
+(1
+
++
+
+o(1))
+
+same four-range argument on
+
+<
+
+√3 u0
+
+.
+
+Using (4u0)! ≤ 6√u0
+
+1 π
+
+∫︁
+R
+
+hˆ+︂ (t)|ϕ1(t)|m
+
+dt
+
+gives
+
+(4u0/e)4u0 and ZP (y1) ≥
+
+0.68/ ln y1
+
+yields
+
+ν(X0; y1, u0)
+
+≥
+
+1 2
+
+(5u0
+
+ln
+
+y1
+
+)−4u0
+
+≥
+
+LN (1/3, −0.97),
+
+since
+
+4u0
+
+≤
+
+0.96 Υ(N )
+
+and
+
+5u0 ln y1 < ln N .
+
+Proof of (3): continuity and comparability. Both 1X0′ /y1≤P ≤2X0′ /y1 and (H′)−1 max(0, min(X0′ +
+
+H
+
+′,
+
+y1
+
+P
+
+)
+
+−
+
+max(X0′ ,
+
+1 2
+
+y1P
+
+))
+
+lie
+
+in
+
+[0, 1]
+
+and
+
+coincide
+
+with
+
+1X0/y1≤P ≤2X0/y1
+
+unless
+
+P
+
+falls
+
+in
+
+one
+
+of
+
+the two closed intervals
+
+Ej
+
+:=
+
+[︃ j min(X0, X0′ ) , y1
+
+j max(X0, X0′ y1
+
++ H′) ]︃
+
+=:
+
+[Aj, Bj]
+
+(j ∈ {1, 2}).
+
+Notice Bj /Aj ≤ (1 + 2e−29(ln ln N)2 )/(1 − e−29(ln ln N)2 ) ≤ 1 + 4e−29(ln ln N)2 . Conditioned on P ′ :=
+
+p2
+
+· · · pm,
+
+if
+
+(Ej
+
+/P
+
+′)
+
+∩
+
+(
+
+1 2
+
+y1,
+
+y1]
+
+is
+
+nonempty,
+
+then
+
+Aj/P ′
+
+≤
+
+y1
+
+and
+
+(Bj − Aj)/P ′
+
+≤
+
+4y1e−29(ln ln N )2
+
+=:
+
+h0
+
+>
+
+y14/5
+
+>
+
+2.
+
+Setting
+
+u
+
+:=
+
+max(
+
+1 2
+
+y1,
+
+Aj/P ′ −1)
+
+≥
+
+1,
+
+every
+
+point
+
+of
+
+the
+
+closed-endpoint
+
+intersection
+
+20
+
+(Ej/P ′)
+
+∩
+
+(
+
+1 2
+
+y1,
+
+y1]
+
+lies
+
+strictly
+
+above
+
+u
+
+and
+
+at
+
+most
+
+u
+
++
+
+h0
+
++
+
+1,
+
+hence
+
+inside
+
+the
+
+half-open
+
+interval
+
+(u, u + h0 + 1]. By the Brun–Titchmarsh inequality (Proposition 2.6(1)),
+
+Q[︁p1
+
+∈
+
+(u, u
+
++
+
+h0
+
++
+
+1]]︁
+
+≤
+
+ZP (y1)−1
+
+·
+
+2 y1
+
+·
+
+2(h0 + 1)
+
+4 5
+
+ln
+
+y1
+
+≤
+
+30e−29(ln ln N)2 .
+
+sSiunmcem6i0n0g√ouv0er≪j
+
+∈ {1, 2} e(ln ln N )2 .
+
+gives
+
+Q[P
+
+∈
+
+E1 ∪ E2]
+
+≤
+
+60e−29(ln ln N )2
+
+≤
+
+e−28(ln ln N)2 Q[|S − x∗|
+
+≤
+
+κ0],
+
+For comparability at a fixed Yk when | ln X∗′ − ln X∗| ≤ Υ(N ), because ln Yk ≥ ln B ≫ Υ(N ),
+
+Definition 2.7(3) yields |u0′ − u0| ≤ 1, | ln ln y∗′ − ln ln y∗| ≤ 1, and |4u0′ ln y∗′ − 4u0 ln y∗| ≤ | ln X∗′ −
+
+ln X∗| + 4κ0 + 1 ≤ 2Υ(N ), while 4u0 ln y∗ ≥ ln X∗ ≥ 40 ln B ≫ Υ(N ). By Stirling’s formula and
+
+ZP (y∗)
+
+=
+
+ln 2 ln y∗
+
+(1
+
++
+
+O(1/ ln y∗))
+
+(with
+
+u0/ ln y∗
+
+=
+
+o(1)),
+
+(︃ ln
+
+ZP
+
+(y∗)4u0 (4u0)!
+
+−1
+
+)︃
+
+=
+
+−4u0
+
+(︃ ln
+
+4u0 ln y∗ e ln 2
+
+)︃
+
++
+
+ln
+
+ln
+
+y∗
+
+−
+
+1 2
+
+ln(8πu0)
+
++
+
+O(1).
+
+Between
+
+(y∗,
+
+u0)
+
+and
+
+(y∗′ ,
+
+u0′ ),
+
+the
+
+Stirling
+
+term
+
+−
+
+1 2
+
+ln(8πu0)
+
+cancels
+
+up
+
+to
+
+|
+
+1 2
+
+ln(u0′ /u0)|
+
+=
+
+O(1/u0)
+
+=
+
+o(1), while | ln ln y∗′ − ln ln y∗| ≤ 1 and
+
+⃓ ⃓⃓4u0 ⃓
+
+(︃ ln
+
+4u′0 4u0
+
+ln
+
+y∗′
+
+)︃⃓ ⃓
+
+ln y∗
+
+⃓ ⃓
+
+≤
+
+4u0 · 2Υ(N ) min(4u0 ln y∗, 4u0′ ln y∗′ )
+
+≤
+
+3Υ(N ) min(ln y∗, ln y∗′ )
+
+=
+
+O(︁(ln ln N )−1)︁
+
+=
+
+o(1).
+
+Writing
+
+−4u′0
+
+ln(
+
+4u′0 ln y∗′ e ln 2
+
+)
+
++
+
+4u0
+
+ln(
+
+4u0 ln y∗ e ln 2
+
+)
+
+=
+
+4(u0
+
+−
+
+u0′ )
+
+ln(
+
+4u0′ ln y∗′ e ln 2
+
+)
+
+−
+
+4u0
+
+ln(
+
+4u0′ 4u0
+
+ln ln
+
+y∗′ y∗
+
+)
+
+shows
+
+that
+
+ln(ZP (y∗)4u0−1/(4u0)!) changes by at most
+
+4
+
+(︃ ln
+
+4
+
+max(u0,
+
+u′0) max(ln e ln 2
+
+y∗,
+
+ln
+
+y∗′ ) )︃
+
++
+
+O(1)
+
+≤
+
+4
+
+ln
+
+ln
+
+N
+
++
+
+O(1)
+
+(since 4 max(u0, u0′ ) max(ln y∗, ln y∗′ ) < ln N ). Combining with the two-sided bound on ν (adding √︂
+ln(30 u0/u′0) = O(1)) yields ν(X∗′ ; y∗′ , u′0)/ν(X∗; y∗, u0) ≤ O((ln N )4) ≤ (ln N )5.
+
+Proof of (4)(a). Set m′ := mAP/gAP ∈ N and z0′ := z0/gAP ∈ N, so gcd(z0′ , m′) = 1. Because gAP ≤
+
+y13/10
+
+<
+
+1 2
+
+y1,
+
+every
+
+representation
+
+n
+
+=
+
+m1p1
+
+· · · p4u0−1
+
+with
+
+gAP
+
+|
+
+n
+
+has
+
+gcd(gAP, p1
+
+· · · p4u0−1)
+
+=
+
+1,
+
+forcing
+
+gAP
+
+| m1.
+
+Put
+
+m′1
+
+:= m1/gAP
+
+∈ I′
+
+:=
+
+(
+
+y1 2gAP
+
+,
+
+y1 gAP
+
+]
+
+∩
+
+Z
+
+and
+
+Pm′(y1) := {p ∈ P(y1) : p ∤ m′}.
+
+Define
+
+c0′ ,m′ (k) := #{︁(m1′ , p1, . . . , pu0−1) ∈ I′ × Pm′ (y1)u0−1 : gcd(m′1, m′) = 1, m′1p1 · · · pu0−1 = k}︁, c1,m′ (k) := #{︁(p1, . . . , pu0 ) ∈ Pm′ (y1)u0 : p1 · · · pu0 = k}︁,
+and w′ := c′0,m′ ∗ c1,m′ ∗ c1,m′ ∗ c1,m′ ≥ 0. Then, putting δ1 := H/X0,
+
+R
+
+Σ := ∑︂ wy1,u0 (z0 + mAPt) =
+
+∑︂
+
+w′(n′) 1[1,1+δ1](gAPn′/X0).
+
+t=−R
+
+n′≡z0′ (mod m′)
+
+Note
+
+also
+
+the
+
+elementary
+
+bound
+
+m′ φ(m′)
+
+=
+
+∏︁
+p|m′
+
+p p−1
+
+≤
+
+∏︁ω(m′)
+i=1
+
+i+1 i
+
+=
+
+ω(m′) + 1
+
+≤
+
+3 ln N .
+
+Since X0
+
+≥
+
+1 2
+
+z0
+
+≥
+
+y13u0
+
+and QAP
+
+≤
+
+y1u0/2,
+
+the radius R
+
+=
+
+H/(2mAP) satisfies R
+
+≥
+
+X0LN (1/3, −1/5)/(2QAP) ≥ y120,
+
+so
+
+2R 2R+1
+
+=
+
+1 − O(y1−20).
+
+Apply
+
+Lemma
+
+3.1
+
+with
+
+δ1
+
+=
+
+H/X0
+
+and
+
+η1
+
+:=
+
+e−30(ln ln N )2 ,
+
+noting
+
+that
+
+LN (1/3, −1/5)
+
+≤
+
+δ1
+
+≤
+
+e−29(ln ln N )2
+
+and
+
+σ
+
+=
+
+1 2
+
+η1δ1
+
+≥
+
+LN (1/3, −0.21).
+
+21
+
+Because
+
+w′
+
+≥
+
+0,
+
+we
+
+have
+
+Σ−
+
+≤
+
+Σ
+
+≤
+
+Σ+,
+
+where
+
+we
+
+set
+
+Σ±
+
+:=
+
+∑︁
+n′ ≡z0′
+
+(mod
+
+m′)
+
+w′(n′)ψ±(gAPn′/X0).
+
+By Dirichlet character orthogonality modulo m′ (with X1 = X2 = ∅ if m′ = 1),
+
+Σ±
+
+=
+
+1 φ(m′)
+
+(︄ Mp±rin
+
++
+
+∑︂
+
+χ(z0′ ) S±(χ) +
+
+∑︂
+
+)︄ χ(z0′ ) S±(χ) ,
+
+χ∈X1
+
+χ∈X2
+
+where
+
+S±(χ)
+
+:=
+
+∑︁∞
+n′=1
+
+w′(n′)χ(n′)ψ±(gAPn′/X0),
+
+Mp±rin
+
+:=
+
+S±(χ0),
+
+X1
+
+consists
+
+of
+
+all
+
+nonprincipal
+
+χ mod m′ induced by some χ∗ ∈ Xheavy(y1) of conductor r | m′ (so |X1| ≤ (ln N )83 by (2)), and X2
+
+consists of all remaining nonprincipal χ mod m′. Set z := ⌈e40(ln ln N)2⌉ and ℓ0 := ⌈35(ln ln N )2⌉;
+
+then
+
+ℓ0
+
+≥
+
+8 ln ln z,
+
+ω(m′) z
+
++ e−ℓ0
+
+≤
+
+3 2
+
+e−35(ln
+
+ln
+
+N
+
+)2
+
+,
+
+and
+
+z2ℓ0
+
+≤
+
+exp(2900(ln ln N )4)
+
+≤
+
+y110−3 .
+
+We
+
+bound
+
+the three pieces in turn:
+
+•
+
+Principal term Mp±rin. (P = p1 · · · p4u0−1), m′1
+
+Put runs
+
+Mprin
+
+:=
+
+∑︁
+X0≤gAPn′≤X0+H
+
+w′(n′).
+
+For fixed
+
+over JP := [X0/(gAPP ), (X0 + H)/(gAPP )] ∩
+
+p ∈ Pm′ (y1)4u0−1
+
+(
+
+y1 2gAP
+
+,
+
+y1 gAP
+
+],
+
+which
+
+has
+
+length L(P )/(gAPP )
+
+with
+
+L(P )
+
+:=
+
+max(0, min(X0
+
++
+
+H,
+
+y1P )
+
+−
+
+max(X0,
+
+1 2
+
+y1P
+
+)).
+
+Note
+
+that
+
+JP
+
+̸= ∅
+
+implies
+
+X0+H gAP P
+
+>
+
+y1 2gAP
+
+and
+
+hence
+
+P
+
+< 3X0/y1,
+
+so
+
+1JP ≠ ∅
+
+≤
+
+3X0 y1P
+
+(covering
+
+also
+
+the
+
+singleton case L(P ) = 0). Apply Lemma 3.3(1) to JP , divide by (2R+1)(4u0)! φ(m′), and cancel
+
+(gAPm′)−1
+
+= mA−P1
+
+= 2R/H.
+
+Using
+
+m′ φ(m′)
+
+ZP (y1)4u0−1 (4u0)!
+
+≤
+
+10√u0 ν(z0; y1, u0)
+
+yields
+
+≤
+
+3 ln N ,
+
+gAP X0 y1H
+
+≤
+
+y1−7/10LN (1/3, 1/5)
+
+≤
+
+y1−0.68,
+
+and
+
+Mprin (2R + 1)(4u0)! φ(m′)
+
+=
+
+(2R
+
+2R + 1)(4u0)! H
+
+∑︂
+p∈Pm′ (y1)4u0−1
+
+L(P ) P
+
++ O(︁e−34(ln ln N)2 ν(z0; y1, u0))︁.
+
+Restoring tuples with some pi
+
+|
+
+m′
+
+adds
+
+at
+
+most
+
+(4u0
+
+−1)
+
+2ω(m′) y1
+
+ZP
+
+(y1 )4u0 −2 (4u0)!
+
+≪
+
+y1−1/2ν(z0; y1, u0),
+
+and
+
+part
+
+(3)
+
+(since
+
+|X0
+
+−
+
+z0|
+
+=
+
+1 2
+
+H
+
+≤
+
+e−29(ln ln N )2 z0)
+
+matches
+
+ν¯(X0, H; y1, u0)
+
+to
+
+ν(z0; y1, u0)
+
+within e−28(ln ln N)2ν(z0; y1, u0). By Lemma 3.1(1), |Mp±rin − Mprin| is bounded by the sum
+
+of w′(n′) over gAPn′ ∈ [X0e−η1δ1 , X0eη1δ1 ] ∪ [(X0 + H)e−η1δ1 , (X0 + H)eη1δ1 ], two intervals
+
+each of length ≤ 6η1H. Applying 1)(4u0)! φ(m′)) by 240√u0 η1 ν(z0;
+
+Lemma 3.3(1) identically y1, u0) + O(y1−0.65ν(z0; y1,
+
+bounds u0)) ≤
+
+|Mp±rin − Mprin|/((2R + e−29(ln ln N)2 ν(z0; y1, u0).
+
+Thus
+
+⃓
+
+⃓
+
+⃓
+
+⃓ ⃓
+
+(2R
+
++
+
+Mp±rin 1)(4u0)! φ(m′)
+
+−
+
+⃓
+⃓ ν(z0; y1, u0)⃓⃓
+⃓
+
+≤
+
+1 e−27(ln ln N )2 4
+
+ν(z0; y1, u0).
+
+• Heavy low-conductor characters χ ∈ X1. Let χ ∈ X1 be induced by χ∗ mod r (2 ≤ r ≤ y13/5, r |
+
+m′).
+
+For
+
+fixed
+
+p ∈ Pm′ (y1)4u0−1,
+
+the
+
+inner
+
+sum
+
+∑︁
+m1′
+
+∈I ′ ,
+
+gcd(m′1,m′)=1
+
+χ∗
+
+(m1′
+
+)ψ±
+
+(gAP
+
+P
+
+m′1
+
+/X0)
+
+is
+
+supported
+
+on
+
+(a∗, b∗]
+
+:=
+
+(
+
+y1 2gAP
+
+,
+
+y1 gAP
+
+]
+
+∩
+
+[
+
+X0 e−η1 δ1 gAP P
+
+,
+
+X0 (1+δ1 )eη1 δ1 gAP P
+
+],
+
+which
+
+has
+
+length
+
+≤
+
+2H gAP P
+
+and
+
+is
+
+nonempty
+
+only
+
+for
+
+P
+
+≤
+
+4X0 y1
+
+.
+
+Put
+
+A(u)
+
+:=
+
+∑︁
+m1′ ∈(a∗,u]∩Z,
+
+gcd(m1′ ,m′)=1
+
+χ∗(m′1)
+
+and
+
+fP (u)
+
+:=
+
+ψ±(gAPP u/X0).
+
+Riemann–Stieltjes
+
+integration
+
+by
+
+parts,
+
+∫︁ b∗
+a∗
+
+|fP′
+
+(u)|
+
+du
+
+≤
+
+∫︁ ∞
+0
+
+|ψ±′ (v)|
+
+dv
+
+=
+
+2
+
+(Lemma 3.1(1)), and Lemma 3.3(2) bound this inner sum by
+
+3 sup |A(u)|
+u∈[a∗,b∗]
+
+≤
+
+9e−35(ln ln N )2 H gAPP
+
++
+
+6z2ℓ0
+
+√ r
+
+(ln
+
+r)
+
+1P
+
+≤4X0
+
+/y1
+
+.
+
+Because
+
+r
+
+≤
+
+y13/5
+
+and
+
+gAP
+
+≤
+
+y13/10
+
+give
+
+z
+
+2ℓ0
+
+√ r
+
+(ln
+
+r)
+
+gAP X0 y1H
+
+≤
+
+y1−0.37
+
+≪
+
+e−35(ln ln N )2 ,
+
+summing
+
+over
+
+p
+
+and
+
+dividing
+
+by
+
+(2R + 1)(4u0)! φ(m′)
+
+(using
+
+m′ φ(m′)
+
+≤
+
+3 ln N )
+
+yields
+
+|S±(χ)|/((2R +
+
+1)(4u0)! φ(m′)) ≤ e−34(ln ln N)2ν(z0; y1, u0). Summing over all |X1| ≤ (ln N )83 characters
+
+contributes
+
+at
+
+most
+
+1 4
+
+e−27(ln
+
+ln
+
+N
+
+)2
+
+ν
+
+(z0
+
+;
+
+y1
+
+,
+
+u0
+
+).
+
+22
+
+• Remaining nonprincipal characters χ ∈ X2. By Lemma 3.1(2),
+
+S±(χ)
+
+=
+
+1 2π
+
+∫︂
+R
+
+ψˆ︂±(it) (X0/gAP)it
+
+C0′ ,m′ (χ, it) C1,m′ (χ, it)3
+
+dt,
+
+where C0′ ,m′ and C1,m′ are th√e Dirichle√t polynomials of c′0,m′ a√nd c1,m′. Using ln X0 ≥ 4u0(ln y1 − κ0) − 2.1, eκ0 = 2, and ( 2 ln 2)−1 < 1.021 (so ( 2 ln 2)−4u0 = eO(Υ(N)) = LN (1/3, o(1))), part (3) gives
+
+y1 |P (y1 )|4u0 −1 X0(4u0)! ν(z0; y1, u0)
+
+≤
+
+20√u0
+
+√ e3( 2 ln 2)−4u0
+
+≤
+
+LN (1/3, 0.005).
+
+√ For |t| > TMel = LN (1/3, 1), we have σTMel ≥ LN (1/3, 0.79) > 2000, so exp(− σTMel/10) ≤
+
+exp(−LN (1/3, 0.39)) ≪ N −100.
+
+Bounding |C0′ ,m′ | ≤
+
+y1 gAP
+
+|P
+
+(y1)|u0−1
+
+and |C1,m′ | ≤ |P(y1)|u0
+
+trivially makes the |t| > TMel tail at most N −50ν(z0; y1, u0).
+
+Now take |t| ≤ TMel and χ ∈ X2 induced by χ∗ mod r (2 ≤ r ≤ QAP, r | m′). If r ≤ y13/5, then χ∗ ∈/ Xheavy(y1) gives |Py1(χ∗, it)| ≤ (ln N )−20|P(y1)|; removing the ≤ 2 ln N primes p | m′
+
+yields |C1,m′(χ, it)| ≤ (2(ln N )−20)u0|P(y1)|u0 ≤ LN (1/3, −0.65)|P(y1)|u0 < θls|P(y1)|u0 (since
+
+u0 ≥
+
+1 30
+
+Υ(N
+
+)).
+
+If r > y13/5, then r ∈/ Fbad(y1, u0) gives |Py1(χ∗, it)| ≤ θl1s/u0|P(y1)| (with
+
+θl−s 1/u0
+
+≤
+
+(ln N )18),
+
+so
+
+removing
+
+p
+
+|
+
+m′
+
+yields
+
+|C1,m′ (χ, it)|
+
+≤
+
+11 10
+
+θls
+
+|P
+
+(y1)|u0
+
+.
+
+To control the remaining two factors of C1,m′ in L2, write
+
+1 φ(m′)
+
+χ
+
+∑︂
+mod m′
+
+|C1,m′ (χ,
+
+it)|2
+
+≤
+
+∑︂
+n1
+
+c1,m′ (n1)
+
+n2≡n1
+
+∑︂
+(mod
+
+m′)
+
+c1,m′ (n2).
+
+Set k := ⌈(ln m′)/ ln(y1/2)⌉ ∈ {1, . . . , u0} (since 2 ≤ m′ ≤ QAP < y1u0/2 and u0 ≥ 10). For
+
+fixed n1 (gcd(n1, m′) = 1) and fixed (pk+1, . . . , pu0) ∈ Pm′(y1)u0−k, the prefix Mk := p1 · · · pk ∈
+
+[1, y1k]
+
+is
+
+restricted
+
+to
+
+one
+
+residue
+
+class
+
+modulo
+
+m′.
+
+This
+
+allows
+
+at
+
+most
+
+y1k m′
+
++1≤
+
+2y1k m′
+
+integers
+
+(as y1k > (y1/2)k ≥ m′), each with at most k! prime-tuple representations. Hence
+
+n2≡n1
+
+∑︂
+(mod
+
+c1,m′ (n2)
+m′)
+
+≤
+
+2k! y1k m′
+
+|P
+
+(y1)|u0
+
+−k
+
+≤
+
+2(3u0 ln m′
+
+y1
+
+)u0
+
+|P
+
+(y1)|u0
+
+.
+
+Combining this L2 estimate with |C0′ ,m′(χ, it)|
+
+≤
+
+y1 gAP
+
+|P
+
+(y1)|u0−1
+
+and
+
+∫︁
+R
+
+|ψˆ︂±(it)|
+
+dt
+
+≤
+
+130(ln ln N )2 (Lemma 3.1(2)),
+
+and dividing by (2R + 1)(4u0)!
+
+≥
+
+δ1 X0 gAP m′
+
+(4u0
+
+)!,
+
+cancels
+
+(gAPm′)−1 and bounds the |t| ≤ TMel contribution by
+
+50(ln
+
+ln
+
+N
+
+)2
+
+δ1−1θls(3u0
+
+ln
+
+y1
+
+)u0
+
+y1
+
+|P (y1 )|4u0 X0(4u0)!
+
+−1
+
+≤
+
+(︂ LN 1/3,
+
+1 5
+
+−
+
+3 5
+
+)︂ + 0.25 + 0.01 ν(z0; y1, u0)
+
+=
+
+LN (1/3, −0.14) ν(z0; y1, u0)
+
+≤
+
+1 4
+
+e−27(ln
+
+ln
+
+N
+
+)2
+
+ν(z0; y1, u0).
+
+Adding the three estimates for both Σ− and Σ+ proves (4)(a).
+
+Proof of (4)(b). Write each representation z0 +mAPt = gAPN1P ′ (|t| ≤ R) with N1 ((y1/2)u′+1/gAP, y1u′+1/gAP] and P ′ := pu′+1 · · · p4u0−1. Fix (pu′+1, . . . , p4u0−1)
+
+:= m1′ p1 · · · pu′ ∈ ∈ P (y1)4u0−1−u′ .
+
+Solutions
+
+exist
+
+only
+
+if
+
+gcd(P ′, m′)
+
+=
+
+1
+
+and
+
+gAPN1P ′
+
+≤
+
+z0 +
+
+1 2
+
+H
+
+≤
+
+5 4
+
+z0
+
+<
+
+3 2
+
+z0,
+
+which
+
+forces
+
+23
+
+P′
+
+<
+
+3 2
+
+z0(y1
+
+/2)−(u′+1).
+
+Then
+
+N1
+
+lies
+
+in
+
+an
+
+interval
+
+of
+
+length
+
+H gAPP ′
+
+and
+
+in
+
+the
+
+single
+
+residue
+
+class
+
+z0′ (P ′)−1
+
+(mod m′),
+
+leaving
+
+at
+
+most
+
+H gAPm′P ′
+
++1
+
+=
+
+H mAPP ′
+
++1
+
+≤
+
+2H mAPP ′
+
+=
+
+4R P′
+
+integers
+
+N1
+
+(since
+
+H mAPP ′
+
+≥
+
+2H (y1 /2)u′ +1 3mAP z0
+
+≥
+
+4).
+
+By
+
+the
+
+proof
+
+of
+
+(1),
+
+each
+
+gAPN1
+
+has
+
+at
+
+most
+
+(u′ + 1)!
+
+representations
+
+as
+
+m1p1 · · · pu′. Summing over (pu′+1, . . . , p4u0−1) and applying part (3) yields
+
+(2R
+
+Σ + 1)(4u0)!
+
+≤
+
+2(u′ + 1)! (4u0)!
+
+ZP (y1)4u0−1−u′
+
+≤
+
+√ 20 u0
+
+(u′
+
++
+
+1)! (2 ln y1)u′
+
+ν(z0; y1, u0)
+
+≤
+
+√ 20 u0
+
+(u′
+
++
+
+1)(︁3(u′
+
++
+
+1)
+
+ln
+
+y1)︁u′
+
+ν(z0;
+
+y1,
+
+u0).
+
+Lemma 3.6 (Lattice-box sampling, skewness excision, and bad-conductor geometry). Let N ≥ N0 have no prime factors ≤ B, and fix g0, g1 ∈ [G, 2G] ∩ Z with gcd(g0, g1) = gcd(g0g1, N ) = 1. Define the global bad-conductor set and exceptional prime set
+
+Sbad :=
+
+⋃︂
+
+Fbad(yk,ℓ, u0),
+
+2≤k≤J, 0≤ℓ≤Lgrid, u0∈N (yk,ℓ,u0) admissible
+
+Qexc := {︁q prime : B < q ≤ Q0, (q | N or ∃f ∈ Sbad, q | f )}︁.
+
+(1) Exceptional set sizes. We have |Sbad| ≤ LN (1/3, 1.48) and |Qexc| ≤ LN (1/3, 1.49). Every
+
+prime q ∈ (B, Q0] \ Qexc satisfies q ∤ 3N and q ∤ f for all f ∈ Sbad.
+
+(2) Non-skewed special-q box count and exact sampler. For any prime q ∈ (B, Q0] and rq ∈
+
+{0, . . . , q − non-skewed
+
+1}, put Λq,rq if λ1(Λq,rq ) ≥
+
+:√=q /{S(ask, ebw).
+
+∈ If
+
+Z2 (q,
+
+:a rq )
+
+≡ is
+
+brq (mod q)} (det non-skewed, then
+
+Λq,rq
+
+=
+
+q).
+
+Call (q, rq)
+
+Eq2 33q
+
+≤
+
+|Λq,rq
+
+∩ Bq|
+
+≤
+
+Eq2 31q
+
+,
+
+#{︁(a, b)
+
+∈
+
+Λq,rq
+
+∩
+
+Bq
+
+:
+
+gcd(a, b)
+
+=
+
+1}︁
+
+=
+
+6 π2
+
+Eq2 32q
+
+(︂ 1
+
++
+
+)︂ O(︁LN (1/3, −1/2))︁ .
+
+A deterministic algorithm tests non-skewness in O((ln N )3) time and O(ln N ) space. When
+
+(q, rq) is non-skewed, an exact rejection sampler draws from Unif(Λq,rq ∩ Bq) with per-proposal
+
+acceptance
+
+probability
+
+≥
+
+1 825
+
+,
+
+taking
+
+O((ln N )2)
+
+time
+
+and
+
+deterministic
+
+O(ln N )
+
+space
+
+per
+
+proposal.
+
+(3)
+
+Bad-child [1, N ]2 be
+
+rarity in primitive
+
+awriitthhmmeatxic(ap, br)og≥res√siyo1n,s.anLdeltet(yY1f,ourb0)∈be[1,aNdmJ2i+ss2iJb]leb,e
+
+let an
+
+a = (a, integer.
+
+b) ∈ Let
+
+Pbad(a, Yforb; y1) be the set of primes p ∈ (B, y1] such that p ∈ Qexc, or p | b, or p | Yforb, or
+
+(p ∤ b and (p, ab−1 mod p) is skewed). Then for all z0, R, mAP ∈ N with gAP := gcd(z0, mAP) ≤
+
+min(B, y13/10),
+
+|4u0(ln y1
+
+− κ0) − ln z0|
+
+≤
+
+2,
+
+and
+
+H
+
+:=
+
+2mAPR
+
+∈
+
+(0,
+
+1 2
+
+z0],
+
+and
+
+every
+
+u′
+
+∈
+
+{1, . . . , 2u0} satisfying (y1/2)u′ ≥ 6mAP(z0/H),
+
+1 2R + 1
+
+R
+∑︂
+
+w˜︁y1,u0 (z0 + mAPt) 1∃p∈Pbad(a,Yforb;y1):p|(z0+mAPt)
+
+t=−R
+
+≤ (︁3(u′ + 1) ln y1)︁u′LN (1/3, −0.93) ν(z0; y1, u0).
+
+(4) Composite bad-conductor avoidance on Λq,rq ∩ Bq. Let q ∈ (B, Q0] \ Qexc be a prime with (q, rq)
+
+non-skewed, let r ∈ {0, . . . , ⌈J/2⌉}, let a0∗, . . . , ar∗−1 ∈ [1, N ]2 be pairwise distinct primitive pairs
+
+with at∗ > 4Eq,
+
+and let y0∗, . . . , yr∗−1 ∈ [1, N 2] be integers.
+
+Put
+
+Ranc
+
+:=
+
+∏︁
+0≤t1<t2<r
+
+|b∗t1 at∗2
+
+−
+
+24
+
+a∗t1b∗t2| ∈ [1, N r2], and for primitive a = (a, b) ∈ Bq put ∆t(a) := |bt∗a − at∗b| ≥ 1 and its prime-to-q part ∆′t(a) := ∆t(a)/qvq(∆t(a)) ∈ N. Define Aalg as the set of primitive
+a = (a, b) ∈ Λq,rq ∩ Bq satisfying gcd(ag1 − bg0, N ) = 1 and, for every 0 ≤ t < r:
+
+(i) Mwed ∆t(a) ≥ at∗Eq;
+
+(ii)
+
+gcd(∆′t(a), yt∗) ≤ Egcd
+
+and
+
+∏︁
+p|gcd(∆t′ (a),Ranc)
+
+p
+
+≤
+
+Egcd;
+
+(iii′)
+
+∏︁
+p|∆t′ (a):p2≤H0, vp(∆t′ (a))≥2
+
+pmin(vp(∆t′ (a)), eH0 (p))
+
+≤
+
+K0.
+
+Let Ac0lean be the subset of a ∈ Aalg such that for every 0 ≤ t < r, no prime power pe > H0 dividing any f ∈ Sbad divides ∆′t(a). Call an ordered pair (a1, a2) ∈ (Ac0lean)2 AP-admissible if a1 ̸= a2, |b2a1 − a2b1| ≥ Eq2/Mpair, and
+
+mAP(a1,
+
+a2)
+
+:=
+
+(︄r−1
+
+)︄
+
+3q ∏︂ ∆t(a1)
+
+t=0
+
+·
+
+|b2a1
+
+− q
+
+a2b1|
+
+has no divisor in Sbad. Then there exists a subset Aclean ⊆ A0clean ⊆ Aalg satisfying
+
+|Aclean| ≥ (︁1 − e−34(ln ln N)2 )︁#{(a, b) ∈ Λq,rq ∩ Bq : gcd(a, b) = 1}, |Aalg \ Aclean| ≤ 5LN (1/3, 1.50),
+
+such that every a1 ∈ Aclean has an AP-admissible partner a2 ∈ Aclean, and for each a2 ∈ Aclean:
+(a) at most LN (1/3, 1.50) elements a1 ∈ Aclean \ {a2} have mAP(a1, a2) divisible by some f ∈ Sbad;
+(b) at most LN (1/3, −0.14)|Aclean| elements a1 ∈ Aclean \ {a2} obey |b2a1 − a2b1| < Eq2/Mpair.
+
+Proof. Proof of (1). By Lemma 2.8(4), there are at most 12(ln N )(ln ln N )ucap ≤ 50(ln N )2
+admissible triples (k, ℓ, u0). Each contributes |Fbad(yk,ℓ, u0)| ≤ LN (1/3, 1.46) (Lemma 3.5(2)), and every f ∈ Fbad(yk,ℓ, u0) satisfies f ≤ Q0u0/2 < N , hence ω(f ) ≤ log2 N . Since ω(N ) ≤ log2 N and B > 3, part (1) follows.
+
+Proof of (2). Apply Proposition 2.3(1) to the basis (q, 0), (rq, 1) of Λq,rq to obtain a reduced basis
+
+(v1, v2) in deterministic O((ln N )3) time and O(ln N )
+
+∥v1∥22Ss2kew
+
+≥
+
+q.
+
+When
+
+(q, rq)
+
+is
+
+non-skewed,
+
+∥v2∥2
+
+≤
+
+√2 3
+
+qs/p∥avc1e∥,2a≤nd√2t3e√stq
+
+non-skewness Sskew ≤ EqLN
+
+by checking (1/3, −1.49).
+
+The fundamental parallelepiped P := {θ1v1 + θ2v2 : θi ∈ [−1/2, 1/2)} has area q and diameter
+
+≤ 2∥v2∥2 ≤ 2EqLN (1/3, −1.49) =: ρ0. Comparing the disjoint tiles x + P (x ∈ Λq,rq ∩ Bq) against
+
+the
+
+outer
+
+and
+
+inner
+
+ρ0-neighborhoods
+
+of
+
+[
+
+3 4
+
+Eq
+
+,
+
+Eq ]
+
+×
+
+[
+
+1 8
+
+Eq ,
+
+1 4
+
+Eq
+
+]
+
+(area
+
+1 32
+
+Eq2
+
+)
+
+gives
+
+|Λq,rq
+
+∩ Bq|
+
+=
+
+Eq2 32q
+
+(1
+
++
+
+O(LN
+
+(1/3,
+
+−1.49)))
+
+∈
+
+[
+
+Eq2 33q
+
+,
+
+Eq2 31q
+
+].
+
+Since Eq < q (Lemma 2.8(3)), every e ∈ [1, Eq] satisfies gcd(e, q) = 1, so Möbius inversion
+
+expresses
+
+the
+
+primitive
+
+count
+
+as
+
+∑︁Eq
+e=1
+
+µ(e)|Λq,rq
+
+∩ (e−1Bq)|.
+
+Put
+
+E1
+
+:=
+
+⌊LN (1/3, 1/2)⌋.
+
+Summing
+
+1 ≤ e ≤ E1
+
+by
+
+area
+
+comparison
+
+yields
+
+Eq2 32q
+
+(
+
+6 π2
+
++
+
+O(E1−1))
+
++
+
+O(
+
+Eqρ0 ln q
+
+E1
+
+).
+
+For
+
+E1
+
+< e ≤ Eq,
+
+every
+
+(a′, b′) = x1v1 + x2v2 ∈ Λq,rq ∩ (e−1Bq) obeys |xi| ≤ 2Eq/(e∥vi∥2) by Proposition 2.3(1), contributing
+
+at
+
+most
+
+∑︁
+e>E1
+
+36Eq2 qe2
+
++
+
+∑︁
+e≤Eq
+
+4Eq e∥v1∥2
+
+≪
+
+Eq2 q
+
+LN
+
+(1/3,
+
+−1/2).
+
+Finally,
+
+putting
+
+Ki
+
+:=
+
+⌊2Eq /∥vi ∥2 ⌋
+
+≥
+
+1,
+
+every point of Λq,rq ∩ Bq
+
+has |xi| ≤ Ki, and ∏︁i2=1(2Ki + 1) ≤
+
+25Eq2 q
+
+≤ 825|Λq,rq ∩ Bq|.
+
+Drawing
+
+(x1, x2) ∼ Unif([−K1, K1] × [−K2, K2]) and accepting iff x1v1 + x2v2 ∈ Bq yields the exact rejection
+
+sampler.
+
+Proof of (3). Abbreviate Pbad := Pbad(a, Yforb; y1). If and (p, ab−1 mod p) skewed, then some (u, v) ∈ Z2 \ {(0,
+
+p
+
+∈
+
+(
+
+1 2
+
+P1,
+
+P1]
+
+(B
+
+0)} with ∥(u, v)∥2
+
+≤ <
+
+√P1 ≤ y1) P1/Sskew
+
+has√p ∤ b < y1 ≤
+
+25
+
+max(a, b) satisfies p | (ub−va). Because gcd(a, b) = 1, we have ub−va ≠ 0, and |ub−va| ≤ 2N 3/2 has
+
+at most 2 log2 N prime divisors. Counting (u, v) up to sign produces at most 8(log2 N )P1Ss−k2ew skewed
+
+primes
+
+in
+
+(
+
+1 2
+
+P1,
+
+P1
+
+].
+
+Adding |Qexc| ≤ LN (1/3, 1.49) (note LN (1/3, 1.49)/B ≤ LN (1/3, −16.5)),
+
+ω(b)
+
+≤
+
+log2 N ,
+
+and
+
+ω(Yforb)
+
+≤
+
+(J 2 + 2J ) log2 N
+
+≤
+
+4(ln N )(ln ln N )2
+
+gives
+
+|Pbad
+
+∩
+
+(
+
+1 2
+
+P1,
+
+P1]|
+
+≤
+
+P1LN (1/3, −0.95) for all P1 ∈ [B, y1].
+
+Dyadic
+
+summation
+
+over
+
+(B, y1]
+
+yields
+
+∑︁
+p∈Pbad
+
+p−1
+
+≤
+
+2(log2 y1 + 1)LN (1/3, −0.95) ≤ LN (1/3, −0.94).
+
+Now set m′ := mAP/gAP and z0′ := z0/gAP (gcd(z0′ , m′) = 1). Suppose |t| ≤ R, n := z0 + mAPt =
+
+m1p1 · · · p4u0−1, and some p ∈ Pbad divides n.
+
+Then
+
+gAP
+
+|
+
+m1
+
+(since
+
+gAP
+
+≤
+
+y13/10
+
+<
+
+1 2
+
+y1;
+
+set
+
+m′1 := m1/gAP), p ∤ gAP (as p > B ≥ gAP), and p ∤ m′ (as p | (n/gAP) and gcd(n/gAP, m′) = 1).
+
+Either (A) p = pi for some 1 ≤ i ≤ 4u0 − 1, or (B) p | m1′ :
+
+• Case (A). Multiplying by 4u0 − 1 to place p = p4u0−1 (note 4u0 − 1 − u′ ≥ 2u0 − 1 ≥
+
+19) and repeating the proof of Lemma 3.5(4)(b) with N1 = m1′ p1 · · · pu′ for each fixed
+
+(pu′+1, . . . , p4u0−2) ∈ P(y1)4u0−2−u′ and p4u0−1 ∈ Pbad ∩ P(y1) contributes at most (4u0 −
+
+1)
+
+2(u′+1)! (4u0)!
+
+ZP (y1)4u0−2−u′
+
+∑︁
+p∈Pbad
+
+p−1
+
+to
+
+1 (2R+1)(4u0)!
+
+∑︁tR=−R.
+
+• Case (B). Put m′1′ := m′1/p, N1′′ := m′1′p1 · · · pu′ , and P ′ := pu′+1 · · · p4u0−1, so n = gAPpN1′′P ′
+
+with gAPpN1′′ = m1p1 · · · pu′ > (y1/2)u′+1. Fix p ∈ Pbad and (pu′+1, . . . , p4u0−1) with
+
+gcd(P ′, m′)
+
+=
+
+1
+
+and
+
+P′
+
+<
+
+3 2
+
+z0
+
+(y1/2)−(u′
+
++1)
+
+.
+
+Since
+
+p
+
+∤
+
+m′
+
+and
+
+H mAPpP ′
+
+≥
+
+H (y1 /2)u′ 3mAP z0
+
+·
+
+y1 p
+
+≥
+
+2,
+
+N1′′
+
+lies in
+
+an
+
+interval
+
+of length
+
+H gAPpP ′
+
+and
+
+in
+
+the
+
+single residue class
+
+z0′ (pP ′)−1
+
+(mod
+
+m′),
+
+leaving
+
+at
+
+most
+
+H mAPpP ′
+
++1
+
+≤
+
+3R pP ′
+
+choices
+
+of
+
+N1′′,
+
+each
+
+giving
+
+at
+
+most
+
+(u′ + 1)!
+
+representations
+
+of
+
+gAPpN1′′
+
+=
+
+m1p1 · · · pu′ .
+
+Summing
+
+contributes
+
+at
+
+most
+
+2(u′+1)! (4u0)!
+
+ZP (y1)4u0−1−u′
+
+∑︁
+p∈Pbad
+
+p−1.
+
+Adding Cases (A) and (B) and applying Lemma 3.5(3), (u′ + 1)! 2u′ ≤ (3(u′ + 1))u′, and
+
+80u30/2(2 ln y1) ≪ LN (1/3, 0.01) proves (3).
+
+Proof of (4): sublattice bound and pruning to A0clean. Because a0∗, . . . , ar∗−1 ∈ [1, N ]2 are pairwise
+
+distinct and primitive, each |bt∗1at∗2 − at∗1bt∗2| lies in [1, 2N 2], giving Ranc ∈ [1, N r2]. Also a ≤ Eq < a∗t
+
+forces
+
+∆t(a)
+
+≥
+
+1.
+
+Put
+
+A0
+
+:=
+
+{(a, b)
+
+∈
+
+Λq,rq
+
+∩ Bq
+
+:
+
+gcd(a, b)
+
+=
+
+1};
+
+by
+
+(2),
+
+|A0|
+
+≥
+
+Eq2 60q
+
+≥
+
+LN (1/3, 3.99).
+
+Take any m ∈ N with gcd(m, q) = 1 and any (u, v) ∈ Z2 satisfying gcd(u, v, p) = 1 for every
+
+p | m, and let (w1, w2) be a reduced basis of Λ′ := {(a, b) ∈ Λq,rq : ua ≡ vb (mod m)} (det Λ′ = qm).
+
+Every (a, b) = z1w1 +z2w2 ∈ Λ′ ∩A0 obeys gcd(z1, z2) = 1 and |zi| ≤ 2Eq/∥wi∥2 (Proposition 2.3(1)).
+
+Since Bq ⊂ (0, ∞)2 contains at most one of ±(z1w1 + z2w2), z2 = 0 leaves at most one of ±w1,
+
+while z2 ̸= 0 restricts to 1 ≤ z2 ≤ ⌊2Eq/∥w2∥2⌋ (requiring ⌊2Eq/∥w1∥2⌋ ≥ ⌊2Eq/∥w2∥2⌋ ≥ 1),
+
+contributing
+
+at
+
+most
+
+(2⌊2Eq /∥w1 ∥2 ⌋ + 1)⌊2Eq /∥w2 ∥2 ⌋
+
+≤
+
+12Eq2 ∥w1∥2∥w2∥2
+
+≤
+
+12Eq2 qm
+
+<
+
+20Eq2 qm
+
+points.
+
+Moreover,
+
+if m > Eq2/q (in particular m > H0), any two points (a, b), (a′, b′) ∈ Λ′ ∩ A0 obey qm | (ab′ − a′b)
+
+with
+
+|ab′
+
+− a′b|
+
+<
+
+1 4
+
+Eq2
+
+<
+
+qm,
+
+forcing
+
+(a, b)
+
+=
+
+(a′, b′).
+
+Thus
+
+|Λ′
+
+∩
+
+A0|
+
+≤
+
+20Eq2 qm
+
++
+
+1
+
+(∀m ≥ 1),
+
+and
+
+|Λ′ ∩ A0| ≤ 1 (∀m > Eq2/q).
+
+(3.2)
+
+We now bound |A0 \ A0clean| using (3.2):
+
+• Coprimality to N : Each prime p | N obeys p > B > H0 and p ̸= q, deleting at most
+
+ω(N ) ≤ log2 N points with gcd(ag1 − bg0, N ) > 1.
+
+•
+
+Condition
+
+(i):
+
+If
+
+at∗/b∗t
+
+≥
+
+9,
+
+then
+
+a∗t b − bt∗a
+
+≥
+
+at∗(
+
+1 8
+
+−
+
+1 9
+
+)Eq
+
+>
+
+at∗ Eq /Mwed
+
+on
+
+all
+
+of
+
+Bq .
+
+If
+
+at∗/bt∗
+
+<
+
+9,
+
+then
+
+Mwed∆t(a)
+
+<
+
+a∗t Eq
+
+confines
+
+(a, b)
+
+∈
+
+Bq
+
+(b
+
+∈
+
+[
+
+1 8
+
+Eq
+
+,
+
+1 4
+
+Eq
+
+])
+
+to
+
+|a − (at∗/b∗t )b|
+
+<
+
+9Eq /Mwed ,
+
+whose
+
+ρ0-neighborhood
+
+has
+
+area
+
+≤
+
+, 3Eq2
+Mwed
+
+deleting
+
+at
+
+most
+
+3rEq2 qMwed
+
+≤
+
+e−44(ln ln N)2 |A0|
+
+points.
+
+26
+
+• Difference Aalg \ A0clean: Each prime p dividing some f ∈ Sbad satisfies p ̸= q (as q ∈/ Qexc) and peH0(p)+1 > H0 > Eq2/q, deleting at most 1 point per (t, p) and giving |Aalg \ Ac0lean| ≤
+r(log2 N )|Sbad| ≤ LN (1/3, 1.50).
+
+• Condition (iii′): If the product for t exceeds K0, its shortest prime-power prefix exceeding
+K0 is a powerful integer s ∈ (K0, K0H0] (since p2 ≤ H0 =⇒ eH0(p) ≥ 2) dividing ∆t′ (a), with all prime factors ≤ H01/2 < B < q (so gcd(s, q) = 1). Every powerful integer has the form u2v3, so #{s ≤ X : s powerful} ≤ ζ(3/2)X1/2 ≤ 3X1/2, and Abel summation gives
+
+∑︁
+s>K0
+
+powerful s−1
+
+≤
+
+6K0−1/2.
+
+By
+
+(3.2),
+
+at
+
+most
+
+r(
+
+120Eq2 qK01/2
+
++
+
+3(K0H0)1/2)
+
+≤
+
+e−78(ln ln N)2 |A0|
+
+points fail (iii′) (as (K0H0)1/2 ≤ LN (1/3, 2.11) ≪ |A0|).
+
+• Condition (ii): Fix 0 ≤ t < r and Y ∈ {yt∗, Ranc} (ω(Y ) ≤ (ln ln N )2 log2 N ≤ (ln N )2).
+
+Removing all a ∈ A0 with some p | Y , p > K0 (p ̸= q) dividing ∆t′ (a) deletes at most
+
+ω(Y
+
+)(
+
+20Eq2 qK0
+
++
+
+1)
+
+≤
+
+e−150(ln ln N)2 |A0|
+
+points;
+
+removing
+
+those
+
+with
+
+peH0 (p)+1
+
+|
+
+∆t′ (a)
+
+for
+
+some
+
+p ≤ K0 deletes at most K0 ≪ e−150(ln ln N)2|A0| points. On all remaining points obeying (iii′),
+
+the powerful
+
+part
+
+of
+
+gcd(∆′t(a), Y ) is
+
+at most K0
+
+≤
+
+exp(
+
+1 4
+
+(ln
+
+N
+
+)1/4
+
+).
+
+Put PY
+
+:=
+
+{p : p
+
+|
+
+Y,
+
+p≤
+
+K0}
+
+(all
+
+<
+
+B
+
+<
+
+q),
+
+S(a)
+
+:=
+
+∑︁
+p∈PY
+
+(ln
+
+p)1p|∆t(a),
+
+and
+
+m
+
+:=
+
+⌈200 ln ln N ⌉
+
+(so
+
+K0m
+
+≪
+
+|A0|).
+
+Grouping tuples (p1, . . . , pm) ∈ PYm by their set Q ⊆ PY of k := |Q| ∈ {1, . . . , m} distinct
+
+primes
+
+(at
+
+most
+
+km
+
+tuples
+
+per
+
+Q,
+
+each
+
+imposing
+
+sQ
+
+:=
+
+∏︁
+p∈Q
+
+p
+
+|
+
+∆t(a)
+
+with
+
+gcd(sQ, q)
+
+=
+
+1,
+
+which holds for at most
+
+1201 sQ
+
+|A0|
+
+points
+
+of
+
+A0
+
+by (3.2)) and noting AY
+
+:=
+
+∑︁
+p∈PY
+
+ln p p
+
+≤
+
+∑︁
+p≤(ln N )3
+
+ln p p
+
++
+
+ω(Y
+
+)
+
+3 ln ln N (ln N )3
+
+≤ 7 ln ln N
+
+< ln K0,
+
+we
+
+obtain
+
+1 |A0|
+
+∑︂
+a∈A0
+
+S(a)m
+
+≤
+
+1201
+
+m
+∑︂(ln
+k=1
+
+K0 )m−k km
+
+AkY k!
+
+≤ 1201(m ln K0)meAY / ln K0 ≤ 3603(m ln K0)m.
+
+Since
+
+m ln K0
+
+≤
+
+4
+
+·
+
+104(ln ln N )3
+
+≤
+
+1 2
+
+(ln
+
+N
+
+)1/4
+
+(ln
+
+N
+
+)−1/5,
+
+Markov’s
+
+inequality
+
+bounds
+
+#{a
+
+∈
+
+A0
+
+:
+
+S(a)
+
+>
+
+1 2
+
+(ln
+
+N
+
+)1/4}
+
+by
+
+3603(ln N )−m/5|A0|
+
+≤
+
+e−39(ln ln N)2 |A0|,
+
+and
+
+S(a)
+
+≤
+
+1 2
+
+(ln
+
+N
+
+)1/4
+
+implies (ii).
+
+Summing these five bounds yields |A0 \ A0clean| ≤ e−35(ln ln N)2 |A0|.
+
+Proof of (4): AP-admissible partners and final pruning. Fix a2 ∈ A0clean and put V := {a0∗, . . . , ar∗−1, a2} (V := r + 1 ≤ ln ln N ). The wedge |b2a1 − a2b1| < Eq2/Mpair restricts
+
+(a1, b1)
+
+∈
+
+Bq
+
+to
+
+|a1 − (a2/b2)b1|
+
+<
+
+8Eq /Mpair ,
+
+hitting
+
+at
+
+most
+
+9Eq2 qMpair
+
+≤
+
+1 2
+
+LN
+
+(1/3,
+
+−0.14)|Ac0lean|
+
+points (and symmetrically when a1 is fixed).
+
+Now suppose some f ∈ Sbad divides mAP(a1, a2) for a1 ∈ A0clean \ {a2}. Since q ∈/ Qexc,
+
+the
+
+integer
+
+f ′′
+
+:=
+
+f / gcd(f, 3)
+
+≥
+
+1 3
+
+(B
+
+0.99
+
+)3/5
+
+≥
+
+LN (1/3, 10.6)
+
+satisfies
+
+gcd(f ′′, q)
+
+=
+
+1
+
+and
+
+divides
+
+(︁∏︁r−1
+t=0
+
+∆t′
+
+(a1))︁
+
+·
+
+(|b2a1
+
+−
+
+a2b1|/q).
+
+Define
+
+f♭
+
+:=
+
+∏︁
+pα∥f ′′
+
+p⌈α/V
+
+⌉.
+
+For each prime power pα ∥ f ′′,
+
+pigeonhole picks some v ∈ V with p⌈α/V ⌉ | |bva1 − avb1|.
+
+• If f ♭ > H0, then either some pβ ∥ f ♭ exceeds H0 > Eq2/q (hitting at most V points a1 ∈ A0 by (3.2)), or a prime-power prefix f0♭ | f ♭ lies in (H0, H02]. In the latter case, ω(f0♭) ≤ 26 Υ(N ), so there are at most V ω(f0♭) = LN (1/3, o(1)) maps {p | f0♭} → V. By the Chinese remainder theorem, each map imposes one congruence modulo f0♭ > H0 > Eq2/q coprime to q, hitting at most 1 point a1 ∈ A0 by (3.2). Summing over |Sbad| ≤ LN (1/3, 1.48) yields at most LN (1/3, 1.50) elements a1.
+• We claim f ♭ ≤ H0 is impossible on A0clean. For each prime p | f ′′ and 0 ≤ t < r, put γt(p) := vp(gcd(f ′′, ∆t′ (a1))), and define the unit-exponent index set S1(p) := {0 ≤ t < r : γt(p) = 1}.
+
+27
+
+By definition of A0clean, we have pγt(p) ≤ H0 for all p and t. Partition the prime-power factors
+
+of
+
+∏︁r−1
+t=0
+
+gcd(f ′′,
+
+∆′t(a1))
+
+into
+
+three
+
+disjoint
+
+classes:
+
+(a) factors with γt(p) ≥ 2: here p2 ≤ H0, so by condition (iii′) they multiply to at most K0 for each t, hence ≤ K0r in total;
+
+(b) factors with γt(p) = 1 and |S1(p)| ≥ 2: choosing two distinct indices t1 < t2 in S1(p) gives p | ∆t′1 (a1) and p | ∆t′2 (a1), which with gcd(a1, b1) = 1 forces p | (b∗t1 at∗2 − a∗t1 b∗t2 ) | Ranc; hence by condition (ii) these primes multiply to at most Egcd for each t, giving ≤ Egrcd in total;
+
+(c) factors with γt(p) = 1 and |S1(p)| = 1: each such prime p | f ′′ occurs at a unique index t and contributes p1 | f ♭, so their product divides f ♭.
+
+Together with |b2a1 − a2b1|/q ≤ LN (1/3, 4.01), this gives
+
+f ′′
+
+≤
+
+(︄r−1 ∏︂ gcd(︁f ′′,
+t=0
+
+)︄ ∆′t(a1))︁
+
+·
+
+|b2a1
+
+− q
+
+a2b1|
+
+≤ f ♭ K0r Egrcd LN (1/3, 4.01) ≤ LN (1/3, 8.25) < LN (1/3, 10.6) ≤ f ′′,
+
+a contradiction.
+
+Finally, summing (a) over all a2 ∈ A0clean shows that at most |Ac0lean|LN (1/3, 1.50) ordered
+
+pairs (a1, a2) with a1 ≠ a2 have mAP(a1, a2) divisible by some f ∈ Sbad. Define Aclean as the
+
+set
+
+of
+
+a1
+
+∈
+
+Ac0lean
+
+for
+
+which
+
+at
+
+most
+
+1 4
+
+|Ac0lean|
+
+choices
+
+of
+
+a2
+
+∈
+
+Ac0lean \ {a1}
+
+fail
+
+this
+
+condition.
+
+Markov’s inequality yields |Ac0lean \ Aclean| ≤ 4LN (1/3, 1.50), so |Aalg \ Aclean| ≤ 5LN (1/3, 1.50) and
+
+|Aclean|
+
+≥
+
+(1 − e−34(ln ln N)2 )|A0|.
+
+Every
+
+a1
+
+∈
+
+Aclean
+
+therefore
+
+has
+
+at
+
+least
+
+|Ac0lean| − 1 −
+
+1 4
+
+|A0clean
+
+|
+
+−
+
+LN (1/3, −0.14)|A0clean|
+
+−
+
+4LN (1/3, 1.50)
+
+>
+
+1 2
+
+|Aclean|
+
+≥
+
+1
+
+AP-admissible
+
+partners
+
+inside
+
+Aclean.
+
+4 Discrete Laplace Polynomial Coupling, Concentration, and Path Telescoping
+
+This section builds the randomized two-field polynomial ensemble and proves that a single random pair (f1, f2) supports full prime-ideal descent across the geometric ladder Y0 > Y1 > · · · > YJ = B. We first define the mod-3-pinned discrete Laplace law and establish its exact layer-cake LLL sampler, mod-N evaluation decoupling, and multiplicative shift invariance (Lemma 4.2). We next prove Level-0 rational smoothing (Lemma 4.3) and local second-moment concentration at every descent depth (Lemma 4.4). Finally, we specify the bounded-budget subroutine DescentTree (Definition 4.5) and propagate local concentration globally by smoothness-cancelling backward path telescoping (Lemma 4.6).
+
+Definition 4.1 (Mod-3-pinned mod-N polynomial lattice and discrete Laplace law). Let N ≥ N0
+
+have no prime factors ≤ B. Fix g0, g1 ∈ [G, 2G] ∩ Z with gcd(g0, g1) = gcd(g0g1, 3N ) = 1, and fix a
+
+monic
+
+irreducible
+
+polynomial
+
+h0 (X )
+
+=
+
+Xd
+
++
+
+∑︁d−1
+i=0
+
+h¯ i X i
+
+∈
+
+F3 [X ]
+
+(h¯ i
+
+∈
+
+{0,
+
+1, 2},
+
+h¯ d
+
+:=
+
+1).
+
+(1) Set c¯ := (h¯0, . . . , h¯d−1, M + 3W + 1) ∈ Zd+1. For c˜ = (c˜0, . . . , c˜d) ∈ Zd+1, set c(c˜) := c¯ + 3c˜
+
+and
+
+define
+
+the
+
+homogeneous
+
+degree-d
+
+binary
+
+form
+
+fc˜(X,
+
+Y
+
+)
+
+:=
+
+∑︁d
+i=0
+
+ci(c˜) XiY
+
+d−i
+
+∈
+
+Z[X, Y
+
+].
+
+(2) Let mN ∈ {0, . . . , N − 1} satisfy g1mN ≡ g0 (mod N ), and let rN ∈ {0, . . . , N − 1} satisfy 3g1drN ≡ −f0(g0, g1) (mod N ) (well-defined since gcd(3g1, N ) = 1). Define
+
+{︃
+
+d
+
+}︃
+
+L˜︁N := c˜ ∈ Zd+1 : ∑︂ c˜imiN ≡ rN (mod N ) ,
+
+i=0
+
+B˜︁ := (Z ∩ [−W, W ])d+1,
+
+28
+
+B˜︁core
+
+:=
+
+{︂ c˜ ∈
+
+B˜︁
+
+:
+
+∥c˜∥1
+
+≤
+
+1 }︂ 4W ,
+
+B˜︁mid
+
+:=
+
+{︂ c˜
+
+∈
+
+B˜︁
+
+:
+
+∥c˜∥1
+
+≤
+
+1 }︂ 2W .
+
+(3) Put αLap := Λ0/W > 0 and GLap(c˜) := exp(−αLap∥c˜∥1) 1c˜∈B˜︁. For any nonempty sub-
+
+set
+
+U
+
+⊆
+
+B˜︁,
+
+set
+
+Z0(U )
+
+:=
+
+∑︁
+c˜∈U
+
+GLap(c˜)
+
+and
+
+let
+
+P0(·
+
+|
+
+U)
+
+denote
+
+the
+
+probability
+
+measure
+
+Z0(U )−1GLap(c˜) 1c˜∈U . Write P0 := P0(· | B˜︁) and PLap := P0(· | L˜︁N ∩ B˜︁).
+
+Lemma 4.2 (Exact layer-cake sampler, mod-N fiber decoupling, and Laplace sub-averaging).
+
+Assume the notation and hypotheses of Definition 4.1 (N ≥ N0).
+
+(1) Algebraic and Archimedean properties. Every c˜ ∈ L˜︁N ∩ B˜︁ satisfies fc˜(g0, g1) ≡ 0 (mod N ),
+
+fc˜(X, Y )
+
+≡
+
+Xd
+
++
+
+∑︁d−1
+i=0
+
+h¯ i X i Y
+
+d−i
+
+(mod
+
+3),
+
+fc˜
+
+is
+
+irreducible
+
+over
+
+Q,
+
+3
+
+∤
+
+fc˜(a, b)
+
+for
+
+every
+
+primitive pair (a, b) ∈ Z2, cd(c˜) ∈ [M + 1, M (1 + 2Kξ−1)] with cd(c˜) ≡ 1 (mod 3), and for
+
+every q ∈ (B, Q0] and (a, b) ∈ Bq,
+
+M ad(︁1 − Kξ−1)︁ ≤ fc˜(a, b) ≤ M ad(︁1 + 2Kξ−1)︁.
+
+(2) Polynomial-time sampler and global tails. There is a uniform zero-error Las Vegas Turing
+machine outputting c˜ ∈ L˜︁N ∩ B˜︁ with law Palg obeying dTV(Palg, PLap) ≤ LN (2/3, −1/2) in expected time and deterministic space (ln N )O(1). Capping its inner LLL-box rejection loop at ⌈10(Lˆ︁1 + 1)2⌉ proposals (and each coordinate uniform draw at ⌈10(Lˆ︁1 + 1)2⌉ attempts) runs in deterministic (ln N )O(1) time and fails with probability ≤ e−5(ln N)2. Moreover,
+
+P0(︁B˜︁ \ B˜︁core)︁ ≤ LN (1/3, −5/2), PLap(︁B˜︁ \ B˜︁core)︁ ≤ LN (1/3, −5/2),
+
+(︂ PLap ∥c˜∥∞
+
+>
+
+5 )︂ 8W
+
+≤
+
+LN (1/3, −5).
+
+(3) Fiber tail, mod-N decoupling, and expectation transfer. Let 0 ≤ R ≤ ⌈J/2⌉ + 3, and let v1, . . . , vR ∈ Z2 be pairwise non-collinear primitive pairs satisfying vs,1 ≥ 3vs,2 ≥ 3, ∏︁Rs=1(2vs,1) ≤ LN (2/3, 0.80), and gcd(vs,1g1 − vs,2g0, N ) = 1 (1 ≤ s ≤ R). Put E(c˜) := (fc˜(v1), . . . , fc˜(vR)) ∈ ZR. For w ∈ ZR, define Fw := {c˜ ∈ B˜︁ : E(c˜) = w} (Fw := B˜︁ when
+R = 0), optionally intersected with {fc˜(rq, 1) ≡ 0 (mod q)} for a prime q ∈ (B, Q0] (q ∤ 3N )
+and rq ∈ {0, . . . , q − 1}.
+
+(a) If Fw ∩ B˜︁core ≠ ∅, then Z0(Fw \ B˜︁mid)/Z0(Fw) ≤ LN (1/3, −5) (and hence Z0({c˜ ∈ Fw :
+
+∥c˜∥∞
+
+>
+
+5 8
+
+W
+
+})/Z0(Fw
+
+)
+
+≤
+
+LN (1/3, −5)).
+
+(b)
+
+If
+
+Fw
+
+∩ B˜︁mid
+
+≠
+
+∅,
+
+then
+
+⃓⃓Z0(Fw
+
+∩ L˜︁N ) −
+
+1 N
+
+Z0(Fw)⃓⃓
+
+≤
+
+LN (1/3, −5)
+
+Z0
+
+(Fw N
+
+)
+
+.
+
+(c) If 0 ≤ r ≤ R and U := {c˜ ∈ B˜︁ : fc˜(vs) = ws (∀s ≤ r)} (optionally intersected with
+
+{fc˜(rq, 1) ≡ 0 (mod q)}) satisfies U ∩ B˜︁core ≠ ∅, then every E-measurable function
+
+Ψ : U → [0, 1] obeys
+
+⃓
+
+⃓
+
+⃓⃓EPLap (·|U ∩L˜︁N
+
+)[Ψ]
+
+−
+
+EP0
+
+(·|U
+
+)
+
+[Ψ]⃓ ⃓
+
+≤
+
+2LN
+
+(1/3,
+
+−5)
+
+EP0 (·|U ) [Ψ]
+
++
+
+5LN
+
+(1/3,
+
+−5).
+
+(4) Multiplicative Laplace sub-averaging. Let U = (c˜∗ + L) ∩ B˜︁ be a slice by a subgroup L ⊆ Zd+1
+
+satisfying
+
+Z0({c˜ ∈
+
+U
+
+:
+
+∥c˜∥∞
+
+>
+
+5 8
+
+W
+
+})
+
+≤
+
+εtail Z0(U ).
+
+Let
+
+δ
+
+be
+
+a
+
+random
+
+vector
+
+supported
+
+on
+
+L ∩ [−∆, ∆]d+1
+
+with 1 ≤ ∆ ≤
+
+1 8
+
+W
+
+and εlip := (d + 1)Λ0∆/W
+
+≤
+
+1 2
+
+.
+
+Then every function
+
+Φ : Zd+1 → [0, 1] obeys
+
+e−εlip Ec˜∼P0(·|U)[Φ(c˜)] − εtail ≤ Ec˜∼P0(·|U), δ[Φ(c˜ + δ)] ≤ eεlip Ec˜∼P0(·|U)[Φ(c˜)] + εtail.
+
+Proof. Proof of (1). Because 3 | M , we have ci(c˜) ≡ h¯i (mod 3), fc˜(g0, g1) = f0(g0, g1) +
+
+3
+
+∑︁d
+i=0
+
+c˜ig0i g1d−i
+
+≡
+
+f0(g0, g1) + 3g1drN
+
+≡
+
+0
+
+(mod
+
+N ),
+
+cd(c˜)
+
+∈
+
+[M
+
++ 1,
+
+M
+
++ 6W
+
++ 1]
+
+⊆
+
+[M
+
++ 1,
+
+M (1 +
+
+29
+
+2Kξ−1)]
+
+(since
+
+6W
+
+≤
+
+M/Kξ
+
+and
+
+1
+
+<
+
+M /Kξ ),
+
+and
+
+|ci(c˜)|
+
+≤
+
+3W
+
++2
+
+≤
+
+3 5
+
+M
+
+Kξ−1
+
+for
+
+0
+
+≤
+
+i
+
+<
+
+d.
+
+Since
+
+cd(c˜) ≡ 1 (mod 3) and fc˜(X, 1) mod 3 = h0(X) is irreducible of degree d ≥ 3 in F3[X], Gauss’s
+
+lemma implies that fc˜(X, 1) is irreducible over Q. Also h¯0 ≠ 0, so h0 has no root in F3, and 3 | b
+
+forces
+
+fc˜(a, b)
+
+≡
+
+ad
+
+≢
+
+0
+
+(mod
+
+3)
+
+for
+
+primitive
+
+(a, b);
+
+hence
+
+3
+
+∤
+
+fc˜(a, b).
+
+On
+
+Bq ,
+
+0
+
+<
+
+b/a
+
+≤
+
+1 3
+
+gives
+
+∑︁d−1
+i=0
+
+aibd−i
+
+<
+
+1 2
+
+ad,
+
+so
+
+|
+
+∑︁d−1
+i=0
+
+ci(c˜)aibd−i|
+
+≤
+
+3 10
+
+M
+
+adKξ−1,
+
+yielding
+
+the
+
+stated
+
+Archimedean
+
+bounds.
+
+Proof of (2). Compute ζˆ ∈ 2−P Z ∩ (0, 1) with P := ⌈8lˆn︁ (M )⌉ and |ζˆ − e−αLap| ≤ 2−P ≤ W −5
+
+(as 8 ln 2 > 5.54 > 5, truncating ∑︁Pi=0(−αLap)i/i! in precision 2P ). Define πˆ(R) := ζˆR − ζˆR+1
+
+(Wcut
+
+≤ R < W ),
+
+πˆ(W ) := ζˆW ,
+
+Zˆ1
+
+:=
+
+∑︁W
+R=Wcut
+
+(2R
+
++
+
+1)πˆ(R),
+
+and
+
+qˆ(R) := Zˆ1−1(2R + 1)πˆ(R).
+
+By
+
+telescoping,
+
+Sˆ(a)
+
+:=
+
+W
+∑︂ (2R
+R=a
+
++
+
+1)πˆ(R)
+
+=
+
+(2a
+
++
+
+1)ζˆa
+
++
+
+2(ζˆa+1 1
+
+− −
+
+ζˆW +1) ζˆ
+
+(Wcut ≤ a ≤ W ).
+
+Define nonincreasing S˜(a) ∈ 2−4P Z by S˜(Wcut) := 1, S˜(W + 1) := 0, and rounding Sˆ(a)/Zˆ1 (evaluated to error 2−5P ) to the nearest multiple of 2−4P for Wcut < a ≤ W . Draw U ∈ 2−4P Z ∩ [0, 1) from 4P fair bits and locate Ri ∈ {Wcut, . . . , W } with S˜(Ri + 1) ≤ U < S˜(Ri) by binary search in ⌈log2 W ⌉ steps (time (ln N )O(1), space O(P )). Since ζˆW = (1 + O(W −4))e−Λ0 ≥ LN (1/3, −32.1) ≫ 2−P , every R ∈ {Wcut, . . . , W } satisfies qˆ(R) ≥ W −2e−2Λ0 ≫ 21−4P W 2, so q˜(R) := S˜(R) − S˜(R + 1) = (1 + O(W −2))qˆ(R) pointwise.
+
+Given independent R0, . . . , Rd ∼ q˜, set BR := ∏︁id=0[−Ri, Ri]. To draw exactly from Unif(L˜︁N ∩ BR), apply deterministic (3/4)-LLL reduction (Section 2.1) to the standard basis (N, 0, . . . , 0) and (−mNi mod N, 0, . . . , 1, . . . , 0) (1 ≤ i ≤ d) of Λd+1 to obtain a (3/4)-LLL-reduced basis matrix Blat = [b1, . . . , bd+1] ∈ Z(d+1)×(d+1) with det Blat = ±N , and compute Aadj := N Bl−at1 ∈ Z(d+1)×(d+1) by exact Gaussian elimination in deterministic (ln N )O(1) time and O(d3 ln N ) space.
+
+By Proposition 2.2(1) (since g1d ≥ Gd > N/2), supz∈Pd+1 ∥z∥∞ ≤ ηd+1 := ⌈(d + 1)2(d+2)/2G⌉. Set c˜0 := (rN , 0, . . . , 0) ∈ L˜︁N and BR+ := ∏︁di=0[−(Ri + ηd+1), Ri + ηd+1]. Draw x ∼ Unif(Zd+1 ∩ BR+ ), compute y := Aadj(x − c˜0), kj := ⌊(2yj + N )/(2N )⌋ (so θj := yj/N − kj ∈ [−1/2, 1/2)), and
+
+c˜ := c˜0 + Blatk ∈ L˜︁N (the unique point of L˜︁N with x ∈ c˜ + Pd+1), accepting iff c˜ ∈ BR. Every c˜ ∈ L˜︁N ∩ BR satisfies c˜ + Pd+1 ⊆ BR+ and |(c˜ + Pd+1) ∩ Zd+1| = [Zd+1 : Λd+1] = N ,
+
+so accepted samples follow Unif(L˜︁N ∩ BR) exactly. By Proposition 2.2(2) and Lemma 2.8(2),
+
+|L˜︁N
+
+∩
+
+BR|
+
+=
+
+1 N
+
+∏︁di=0(2Ri
+
++
+
+1)(1
+
++
+
+O(LN (2/3, −3.8))),
+
+and
+
+each
+
+proposal
+
+accepts
+
+with
+
+probability
+
+1 − O(LN (2/3, −3.8))
+
+>
+
+3 4
+
+(giving
+
+capped
+
+timeout
+
+probability
+
+≤
+
+(1/4)10(ln N)2 + 11(ln N )2(d +
+
+1)2−10(ln N)2 ≤ e−5(ln N)2 ).
+
+For
+
+every
+
+c˜
+
+∈
+
+L˜︁N
+
+∩
+
+B˜︁,
+
+telescoping
+
+∑︁W
+R=m
+
+πˆ(R)
+
+=
+
+ζˆm
+
+and
+
+using
+
+(d
+
++
+
+1)αLapWcut ≤ LN (2/3, −0.98) gives Palg(c˜) = N Zˆ1−(d+1)(1 + O(LN (2/3, −0.98)))GLap(c˜), whence
+
+dTV(Palg, PLap) ≤ LN (2/3, −1/2).
+
+For
+
+the
+
+global
+
+tails,
+
+under
+
+P0
+
+each
+
+coordinate
+
+obeys
+
+E[e
+
+1 2
+
+αLap |c˜i
+
+|]
+
+≤
+
+1+4/αLap 2(1−e−Λ0 )/αLap−1
+
+<
+
+2.1.
+
+Markov’s inequality yields P0(∥c˜∥1 > 0.24W ) ≤ e−0.12Λ0(2.1)d+1 ≤ LN (1/3, −3.5) < LN (1/3, −5/2)
+
+and
+
+P0(∥c˜∥∞
+
+>
+
+1 2
+
+W
+
+)
+
+≤
+
+2(d
+
++
+
+1)e−
+
+1 2
+
+Λ0
+
+≤
+
+LN (1/3, −15).
+
+Comparing each c˜ ∈ L˜︁N ∩ B˜︁ against
+
+the N integer points of c˜ + Pd+1 (on which (d + 1)ηd+1 ≪ 0.01W and GLap varies by 1 + o(1)
+
+when
+
+∥c˜∥∞
+
+≤
+
+W
+
+− ηd+1,
+
+while
+
+{∥c˜∥∞
+
+>
+
+W
+
+− ηd+1}
+
+contributes
+
+at
+
+most
+
+(2W
+
++3ηd+1 N
+
+)d+1
+
+e−Λ0
+
++o(1)
+
+≤
+
+LN
+
+(1/3,
+
+−31)
+
+Z0(B˜︁)
+N
+
+since
+
+Z0(B˜︁)
+
+≥
+
+(W/Λ0)d+1) gives
+
+Z0(L˜︁N ∩ B˜︁)
+
+=
+
+1+o(1) N
+
+Z0(B˜︁),
+
+PLap(∥c˜∥1
+
+>
+
+1 4
+
+W
+
+)
+
+≤
+
+(1
+
++
+
+o(1))P0(∥c˜∥1
+
+>
+
+0.24W )
+
++
+
+LN (1/3, −30)
+
+≤
+
+LN (1/3, −5/2),
+
+and
+
+PLap(∥c˜∥∞
+
+>
+
+5 8
+
+W
+
+)
+
+≤
+
+(1
+
++
+
+o(1))P0(∥c˜∥∞
+
+>
+
+1 2
+
+W
+
+)
+
++
+
+LN (1/3, −30)
+
+≤
+
+LN (1/3,
+
+−5).
+
+Proof of (3). Put n := d + 1 − R ≥ d − J − 3. Because v1, . . . , vR are pairwise non-collinear primitive pairs, PV (X, Y ) := ∏︁Rs=1(vs,2X − vs,1Y ) (PV := 1 if R = 0) factors into pairwise coprime
+
+30
+
+primitive irreducibles in the UFD Z[X, Y ].
+
+Hence
+
+{h
+
+∈
+
+Zd+1
+
+:
+
+∑︁d
+i=0
+
+hi vsi ,1
+
+vsd,−2 i
+
+=
+
+0
+
+∀s
+
+≤
+
+R}
+
+is the image of Zn under the linear isomorphism TV sending u ∈ Zn to the coefficient vector
+
+of
+
+PV
+
+(X,
+
+Y
+
+)
+
+∑︁n−1
+j=0
+
+uj
+
+X
+
+j
+
+Y
+
+n−1−j
+
+.
+
+Since 0 < vs,2 ≤
+
+1 3
+
+vs,1
+
+,
+
+we
+
+have
+
+∥TV (u)∥∞
+
+≤
+
+∥u∥∞
+
+∏︁sR=1(
+
+4 3
+
+vs,1).
+
+Conversely, if A(X, Y ) = (vs,2X−vs,1Y )Q(X, Y ), the recursion Qj = −vs−,11(Aj−vs,2Qj−1) (Q−1 := 0)
+
+gives
+
+|Qj |
+
+≤
+
+3 2vs,1
+
+∥A∥∞
+
+by
+
+induction
+
+on
+
+j;
+
+iterating
+
+gives
+
+∥u∥∞
+
+≤
+
+∥TV (u)∥∞
+
+∏︁R
+s=1
+
+3 2vs,1
+
+.
+
+Set
+
+Uin
+
+:=
+
+⌊W/(16(d
+
++
+
+1)
+
+∏︁R
+s=1
+
+(
+
+4 3
+
+vs,1
+
+))⌋
+
+≥
+
+LN (2/3, 7)
+
+and
+
+Uout
+
+:=
+
+⌊2W
+
+∏︁R
+s=1
+
+3 2vs,1
+
+⌋.
+
+Notice
+
+that
+
+∏︁R
+s=1
+
+vs,1
+
+cancels
+
+in
+
+the
+
+ratio
+
+Uout/Uin
+
+≤
+
+34(d + 1)2R,
+
+giving
+
+n ln(36(d + 1)2R)
+
+≤
+
+0.45 Λ1/3(N ).
+
+Define
+
+Lq
+
+:=
+
+{u
+
+∈
+
+Zn
+
+:
+
+∑︁n−1
+j=0
+
+uj
+
+rqj
+
+≡
+
+0
+
+(mod
+
+q1)},
+
+where
+
+q1
+
+:=
+
+q
+
+if
+
+the
+
+mod-q
+
+condition
+
+is
+
+imposed
+
+and PV (rq, 1) ≢ 0 (mod q), and q1 := 1 otherwise (if PV (rq, 1) ≡ 0 (mod q), the mod-q congruence
+
+holds on all of Fw).
+
+For
+
+(a),
+
+pick
+
+c˜∗
+
+∈
+
+Fw∩B˜︁core.
+
+Every
+
+u
+
+∈
+
+Lq∩[−Uin, Uin]n
+
+obeys
+
+∥c˜∗+TV (u)∥1
+
+≤
+
+1 4
+
+W
+
++
+
+1 16
+
+W
+
+=
+
+5 16
+
+W
+
+.
+
+Fixing
+
+u1, . . . , un−1
+
+and
+
+varying
+
+u0
+
+(since
+
+Uin
+
+≫
+
+q1)
+
+yields
+
+Z0(Fw)
+
+≥
+
+1−o(1) q1
+
+(2Uin
+
++
+
+1)ne−
+
+5 16
+
+Λ0
+
+.
+
+Meanwhile,
+
+|Fw|
+
+≤
+
+|Lq
+
+∩ [−Uout, Uout]n|
+
+≤
+
+1+o(1) q1
+
+(2Uout
+
++
+
+1)n,
+
+and
+
+GLap
+
+≤
+
+e−
+
+1 2
+
+Λ0
+
+outside
+
+B˜︁mid.
+
+Cancelling
+
+q1−1
+
+and
+
+using
+
+3 16
+
+Λ0
+
+≥ 6 Λ1/3(N )
+
+gives
+
+Z0(Fw \ B˜︁mid) Z0(Fw)
+
+≤
+
+(︁36(d
+
++
+
+1)2R
+
+)︁n
+
+e−
+
+3 16
+
+Λ0
+
+≤
+
+LN (1/3, −5.5)
+
+<
+
+LN (1/3, −5).
+
+For (b), choose c˜∗ ∈ Fw ∩ B˜︁mid. Then we have the lower bound
+
+Z0(Fw)
+
+≥
+
+1
+
+− o(1) q1
+
+(2Uin
+
++
+
+1)n
+
+e−
+
+9 16
+
+Λ0
+
+.
+
+Since gcd(3PV (g0, g1), N ) = gcd(q1, N ) = 1, put Λn,q := Λn ∩ Lq, which satisfies [Zn : Λn,q] = q1N and [Lq : Λn,q] = N . Thus c˜∗ + TV (u) lies in Fw ∩ L˜︁N if and only if u ∈ u∗ + Λn,q (for a fixed u∗ ∈ Lq) and c˜∗ + TV (u) ∈ B˜︁. Since q1Λn ⊆ Λn,q and g1n−1 ≥ Gd−J−4 > N/2, Proposition 2.2(1) yields ∥y∥∞ = q1−1∥q1y∥∞ ≥ (4q1G)−1 for every y ∈ Λ∗n,q \ {0}. For a (3/4)-LLL-reduced basis (b1, . . . , bn)
+of Λn,q, the dual vector b∗n/∥bn∗ ∥22 ∈ Λ∗n,q \ {0} gives ∥b∗n∥2 ≤ 4q1G and hence ∥bj∥2 ≤ 2(n+3)/2q1G (by the same induction as in Proposition 2.2(1)). Thus the fundamental parallelepiped Pn,q satisfies
+
+sup
+z∈Pn,q
+
+∥TV (z)∥∞
+
+≤
+
+n2(n+1)/2q1G
+
+R
+∏︂
+
+(︂
+
+4
+
+)︂
+
+s=1 3 vs,1
+
+≤
+
+LN
+
+(2/3,
+
+4.20)
+
+≪
+
+W.
+
+Tiling Lq by v + Pn,q (v ∈ u∗ + Λn,q, each containing exactly N points of Lq), GLap varies by
+
+1 + O(LN (2/3, −3.7))
+
+on
+
+tiles
+
+inside
+
+{∥c˜∥∞
+
+≤
+
+7 8
+
+W
+
+},
+
+while
+
+all
+
+boundary
+
+tiles
+
+lie
+
+in
+
+{∥c˜∥∞
+
+>
+
+3 4
+
+W
+
+}
+
+(where
+
+GLap
+
+≤
+
+e−
+
+3 4
+
+Λ0
+
+and
+
+3 4
+
+−
+
+9 16
+
+=
+
+3 16
+
+),
+
+contributing
+
+at
+
+most
+
+LN (1/3, −5.4)Z0(Fw)/N
+
+and
+
+proving (b).
+
+For
+
+(c),
+
+partition
+
+U
+
+=
+
+⨆︁
+w′
+
+F(w≤r ,w′ ) ,
+
+on
+
+which
+
+Ψ
+
+≡
+
+ψ(w′)
+
+∈
+
+[0, 1],
+
+and
+
+call
+
+w′
+
+good
+
+if
+
+F(w≤r,w′) ∩
+
+B˜︁mid ≠ ∅.
+
+Set ε := LN (1/3, −5).
+
+By
+
+(a)
+
+on
+
+U,
+
+∑︁
+w′
+
+bad Z0(F(w≤r,w′))
+
+≤
+
+Z0(U
+
+\
+
+B˜︁mid)
+
+≤
+
+εZ0(U ).
+
+By (b) on U and on every good F(w≤r,w′), Z0(U ∩ L˜︁N ) = (1 + O(ε))Z0(U )/N , and subtraction gives
+
+∑︂ Z0(︁F(w≤r,w′)
+w′ bad
+
+∩
+
+L˜︁N )︁
+
+≤
+
+(1
+
++
+
+ε) Z0(U ) N
+
+−
+
+(1
+
+−
+
+ε) (1
+
+−
+
+ε)Z0(U ) N
+
+≤
+
+3ε
+
+Z0(U ) . N
+
+Summing ψ(w′) over good and bad w′ and dividing by Z0(U ∩ L˜︁N ) yields (c).
+
+Proof of (4). For any fixed δ0 ∈ L ∩ [−∆, ∆]d+1, whenever c˜, c˜ + δ0 ∈ B˜︁, the triangle inequality
+
+gives e−εlip GLap(c˜) ≤ GLap(c˜ + δ0) ≤ eεlip GLap(c˜).
+
+Put
+
+Uin
+
+:=
+
+{c˜
+
+∈
+
+U
+
+:
+
+∥c˜∥∞
+
+≤
+
+3 4
+
+W
+
+}
+
+and
+
+31
+
+Ui′n
+
+:=
+
+{c˜ ∈
+
+U
+
+:
+
+∥c˜∥∞
+
+≤
+
+5 8
+
+W
+
+}.
+
+Since
+
+∆≤
+
+1 8
+
+W
+
+,
+
+the
+
+map
+
+c˜ ↦→
+
+c˜ + δ0
+
+injects
+
+Uin
+
+into
+
+U
+
+with
+
+image
+
+containing Ui′n. Since 0 ≤ Φ ≤ 1, we obtain
+
+∑︂ GLap(c˜)Φ(c˜ + δ0) ≤ eεlip ∑︂ GLap(y˜)Φ(y˜) + Z0(U \ Ui′n),
+
+c˜∈U
+
+y˜∈U
+
+∑︂ GLap(c˜)Φ(c˜ + δ0) ≥ e−εlip ∑︂ GLap(y˜)Φ(y˜) − e−εlip Z0(U \ Ui′n).
+
+c˜∈U
+
+y˜∈U
+
+Dividing by Z0(U ) and averaging over δ0 ∼ δ proves (4).
+
+Lemma 4.3 (Level-0 rational base-(g0, g1) smoothing). Let N ≥ N0 have no prime factors ≤ B.
+Define Gbox := {︁(g0, g1) ∈ (Z ∩ [G, 2G])2 : gcd(g0, g1) = gcd(g0g1, 3N ) = 1}︁,
+
+and
+
+for
+
+(g0, g1) ∈ Gbox,
+
+define
+
+P0(g0, g1) := {q0
+
+prime :
+
+1 2
+
+Q0
+
+< q0
+
+≤ Q0,
+
+q0
+
+∤ 3N g0g1}.
+
+For
+
+each
+
+q0 ∈ P0(g0, g1), put rqra0t := g0g1−1 mod q0 and za,b := (ag1 − bg0)/q0, and define Rq0(g0, g1) as the set
+
+of primitive pairs (a, b) ∈ Λq0,rqra0t ∩ Bq0 satisfying gcd(ag1 − bg0, N ) = 1, w˜︁y∗(za,b,B), u0(za,b,B)(za,b) >
+
+0, and vp(za,b) ≤ 1 for every p ∈ P(y∗(za,b, B)). Partition [3, 8] into Mbins equal intervals
+
+K1, . . . , KMbins of length 5/Mbins, put Nα := #{(a, b) ∈ Rq0(g0, g1) : a/b ∈ Kα}, and call q0 ∈ P0(g0, g1) rationally good if (q0, rqra0t) is non-skewed, q0 ∈/ Qexc, |Rq0(g0, g1)| ≥ LN (1/3, 3.80), and
+
+∑︂ NαNβ ≤ LN (1/3, −0.18) |Rq0(g0, g1)|2.
+
+1≤α,β≤Mbins |α−β|≤1
+
+Then for (g0, g1) ∼ Unif(Gbox) (sampled by rejection from (Z∩[G, 2G])2 with acceptance probability >
+
+1/4), with probability at least 9/10 the set Q0(g0, g1) of rationally good primes satisfies |Q0(g0, g1)| ≥
+
+4 5
+
+|P0(g0,
+
+g1)|.
+
+Proof. Box density and Markov reduction. Set G0 := (Z ∩ [G, 2G])2. By Möbius inversion over 1 ≤ e ≤ 2G with 3 ∤ e,
+
+#{(g0,
+
+g1)
+
+∈
+
+G0
+
+:
+
+gcd(g0,
+
+g1)
+
+=
+
+gcd(g0g1,
+
+3)
+
+=
+
+1}
+
+=
+
+4 G2 9
+
+∏︂ (1
+
+−
+
+p−2)
+
++
+
+O(G ln
+
+G)
+
+p≠ 3
+
+=
+
+3 π2
+
+G2
+
++
+
+O(G
+
+ln
+
+G).
+
+Deleting pairs with gcd(g0g1, N ) > 1 removes at most 2ω(N )(G + 1)(G/B + 1) ≪ B−1/2G2 pairs,
+
+so
+
+|Gbox|
+
+=
+
+(
+
+3 π2
+
++ o(1))|G0|
+
+>
+
+1 4
+
+|G0|.
+
+Partition
+
+Z ∩ [G, 2G]
+
+into
+
+MG
+
+=
+
+⌈e30(ln ln N )2 ⌉
+
+contiguous
+
+blocks
+
+I(1), . . . , I(MG) of length LG or LG + 1, where LG := ⌊(G + 1)/MG⌋. Since |Qexc| ≤ LN (1/3, 1.49) =
+
+o(Q0/ ln Q0) and PrGbox[E] ≤ 4 PrG0[E], Markov’s inequality reduces the lemma to fixing any prime
+
+q0
+
+∈
+
+(
+
+1 2
+
+Q0
+
+,
+
+Q0]
+
+\
+
+Qexc
+
+(q0
+
+∤
+
+3N )
+
+and
+
+any
+
+sub-block
+
+I
+
+:=
+
+I (s0)
+
+×
+
+I (s1 ) ,
+
+and
+
+proving
+
+Pr [︁(g0, g1)
+(g0 ,g1 )∼Unif (I )
+
+∈
+
+Gbox
+
+and
+
+(q0
+
+|
+
+g0g1
+
+or
+
+q0
+
+∈/
+
+Q0(g0, g1))]︁
+
+<
+
+1 300 .
+
+Skewed residues and smoothing variable. Put Fqn0s := {r ∈ {1, . . . , q0 − 1} : (q0, r) non-skewed}.
+
+E∥(vue,rvy)∥s2ke<w√edq0r/S∈ske{w1,<. .q.0,
+
+q0 − 1} (so q0 ∤
+
+obeys u ≡ vr (mod q0) for some v), leaving at most 4q0Ss−k2ew skewed
+
+(u, v) ∈ residues.
+
+Z2 \ {(0, Because
+
+0)} LG
+
+with ≫ q0,
+
+each
+
+r
+
+occurs
+
+on
+
+I
+
+with
+
+probability
+
+1+o(1) q0
+
+,
+
+so
+
+PrI [q0
+
+|
+
+g0g1
+
+or
+
+rqra0t
+
+∈/
+
+Fqn0s]
+
+≤
+
+3 q0
+
++ 5Ss−k2ew
+
+<
+
+10−5.
+
+By
+
+32
+
+the
+
+sublattice
+
+bound
+
+(3.2),
+
+each
+
+skewed
+
+r
+
+holds
+
+at
+
+most
+
+1
+
++
+
+20Eq20 q0
+
+primitive pairs in Bq0, totaling
+
+≤ 84Ss−k2ewEq20 pairs.
+
+Let (g¯0, g¯1) be the lower-left corner of I. For (a, b) ∈ Bq0, set z¯a,b := (ag¯1 − bg¯0)/q0 ∈
+
+[
+
+1 4
+
+Eq0
+
+G/q0,
+
+2Eq0 G/q0],
+
+(y¯a,b, u¯a,b)
+
+:=
+
+(y∗(z¯a,b, B), u0(z¯a,b, B)),
+
+and
+
+νa,b
+
+:=
+
+ν(z¯a,b; y¯a,b, u¯a,b)
+
+≥
+
+LN (1/3, −0.17) (Lemmas 2.8(4) and 3.5(3)). Across (g0, g1) ∈ I, we have |za,b − z¯a,b| ≤
+
+6MG−1z¯a,b < e−29.5(ln ln N)2 z¯a,b and |lˆn︁ (za,b) − lˆn︁ (z¯a,b)| ≤ 8MG−1 (since 2−Plog ≪ MG−1). Hence u0(za,b, B) takes at most 2 values across I, and for each value ℓ∗(za,b, B) takes at most 2 values,
+
+so Ca,b := {(y∗(za,b, B), u0(za,b, B)) : (g0, g1) ∈ I} contains |Ca,b| ≤ 4 admissible pairs. More-
+
+over,
+
+u0(·, B)
+
+and
+
+ℓ∗(·, B)
+
+have
+
+fewer
+
+than
+
+103
+
+jump
+
+thresholds
+
+across
+
+[
+
+1 4
+
+Eq0
+
+G/q0,
+
+2Eq0 G/q0],
+
+so (y∗(za,b, B), u0(za,b, B)) = (y¯a,b, u¯a,b) identically on I outside a rounding-boundary set of
+
+size O(MG−1Eq20 ) ≤ e−29(ln ln N)2 Eq20 . Define Bbad-a := {(a, b) ∈ Bq0 : gcd(a, b) = 1, ∃f ∈ Sbad, f | a}. Since every f ∈ Sbad exceeds LN (1/3, 10.68) and |Sbad| ≤ LN (1/3, 1.48), we
+
+have |Bbad-a| ≤ LN (1/3, −9.1)Eq20. Let Bq∗0 be the set of non-rounding-boundary primitive
+
+pairs
+
+in
+
+Bq0 \ Bbad-a
+
+with
+
+ab−1 mod q0
+
+∈
+
+Fqn0s,
+
+so
+
+|Bq∗0 |
+
+=
+
+(1
+
+−
+
+O(e−29(ln
+
+ln
+
+N
+
+)2
+
+))
+
+6 π2
+
+Eq20 32
+
+.
+
+Set
+
+Ya,b
+
+:=
+
+1q0∤g0g1, ag1≡bg0
+
+(mod
+
+q0) w˜︁y¯a,b,u¯a,b (za,b)
+
+and
+
+Wrat
+
+:=
+
+∑︁
+(a,b)∈Bq∗0
+
+Ya,b.
+
+First moment on I. Fix (a, b) ∈ Bq∗0 and g0 ∈ I(s0) (q0 ∤ g0). Since a ≤ Eq0 < q0, valid g1 ∈ I(s1)
+
+form a progression g1min + q0s (0 ≤ s < S, S = (1 + o(1))LG/q0), sending za,b = zmin + as with
+
+modulus
+
+a
+
+≤
+
+LN (2/3, 0.17)
+
+≤
+
+QAP(y¯a,b, u¯a,b)
+
+free
+
+of
+
+Sbad,
+
+span
+
+H
+
+∈
+
+[
+
+1 4
+
+MG−1z¯a,b,
+
+5MG−1z¯a,b]
+
+⊆
+
+[X0LN (1/3, −1/5), X0e−29(ln ln N)2], and gcd(z0, a) = gcd(g0, a). Using (1 − p−9/10)−1 = (1 +
+
+p−9/10)(1 − p−9/5)−1 and ζ(9/5) < 1.9, we bound
+
+Pr [︁gcd(g0, a)
+g0 ∈I (s0 )
+
+>
+
+B1/4]︁
+
+≤
+
+B−1/40
+
+∑︂
+d|a
+
+(︃ d1/10
+
+1
+
+d
+
++
+
+1 )︃ LG
+
+≤ 2B−1/40 ∏︂(︁1 + p−9/10)︁ ≤ LN (1/3, −0.44) ≪ νa,b.
+
+p|a
+
+Since B1/4 ≤ y¯a3,/b10, Lemma 3.5(4)(a) and Lemma 3.5(3) yield EI [Ya,b] = (1 + O(e−27(ln ln N)2 ))νa,b/q0 and µrat := EI [Wrat] ≥ LN (1/3, 3.82).
+
+Second
+
+moment
+
+and
+
+Chebyshev
+
+concentration.
+
+In
+
+EI [Wr2at]
+
+=
+
+∑︁
+a1 ,a2 ∈Bq∗0
+
+EI [Ya1 Ya2 ],
+
+the
+
+indicator
+
+1q0∤g0g1 forces Ya1 Ya2 = 0 unless a1b−1 1 ≡ a2b2−1 ≡ r (mod q0) for some r ∈ Fqn0s. The diagonal
+
+a1 = a2 contributes ≤ µrat ≤ LN (1/3, −3.81)µr2at.
+
+For distinct a1, a2 ∈ Λq0,r ∩ Bq∗0, put D := |a1b2 − a2b1|/q0 ∈ [1, LN (1/3, 4.01)]. Since D ≤
+
+y¯a0.123 < y¯a3/110, D has no divisor in Sbad and obeys gcd(z1, D) ≤ D ≤ y¯a3/110 deterministically. Each fiber {a2g1 − b2g0 = q0z2} ∩ I has the form (g0(0) + a2t, g1(0) + b2t) (0 ≤ t < Tz2), along which
+
+za1 = z1(0) ± Dt. Put Tmin := ⌈LN (1/3, −0.19)LG/Eq0⌉. Because a2, b2 ∈ (0, Eq0], every short fiber
+
+with Tz2 < Tmin lies inside the two vertical boundary strips Ibdry = Ib(sd0r)y × I(s1) where g0 is within
+
+Eq0 Tmin of the endpoints of I(s0). Applying Lemma 3.5(4)(a) along g1 ∈ I(s1) gives EI [1Ibdry Ya2 ] ≤
+
+3LN (1/3, −0.19)νa2/q0,
+
+contributing
+
+≤
+
+3LN
+
+(1/3,
+
+−0.19)
+
+Eq20 31q0
+
+µrat
+
+≤
+
+LN (1/3, −0.01)µ2rat.
+
+On
+
+interior
+
+fibers Tz2 ≥ Tmin:
+
+•
+
+if
+
+D
+
+≥ Dmin
+
+:=
+
+Eq20 q0
+
+e−35(ln
+
+ln
+
+N
+
+)2
+
+,
+
+then
+
+H
+
+=
+
+2D⌊(Tz2 − 1)/2⌋
+
+satisfies
+
+X0LN (1/3, −0.195)
+
+≤
+
+H ≤ X0e−29(ln ln N)2, so Lemma 3.5(4)(a) and (3) yield
+
+EI [︁1I\Ibdry Ya1 Ya2 ]︁
+
+≤
+
+(︁1
+
++
+
+O(e−27(ln
+
+ln
+
+N)2 ))︁
+
+νa1 νa2 q0
+
+;
+
+33
+
+• if D < Dmin (at most O(e−35(ln ln N)2 Eq20 /q0) choices of a1 per a2), then 6D(z1/H) ≤ 9z1/Tmin ≤ LN (1/3, 4.21) ≪ (y¯a1/2)3 (cancelling D), so Lemma 3.5(4)(b) with u′ = 2 gives ≤ (ln N )4νa1 νa2 /q0, totaling ≪ e−34(ln ln N)2 µ2rat.
+
+To
+
+compare
+
+∑︁
+a∈Λq0,r ∩Bq∗0
+
+νa
+
+against
+
+µrat
+
+uniformly
+
+over
+
+r
+
+∈
+
+Fqn0s,
+
+partition
+
+Bq0
+
+into
+
+MG2
+
+equal
+
+sub-boxes
+
+S
+
+of
+
+area
+
+AS
+
+=
+
+, Eq20
+32MG2
+
+and
+
+bound
+
+1gcd(a,b)=1
+
+≤
+
+∑︁
+e|gcd(a,b), e≤E1
+
+µ(e)
+
++
+
+∑︁
+e|gcd(a,b),
+
+e>E1
+
+1
+
+with
+
+E1
+
+:= ⌊LN (1/3, 1/2)⌋.
+
+On
+
+each
+
+sub-box
+
+S,
+
+since
+
+Eq0 MG E1
+
+≫
+
+ρ0,
+
+area
+
+comparison
+
+gives
+
+∑︂
+a∈Λq0 ,r ∩S
+
+∑︂ µ(e)
+e|gcd(a,b)
+
+=
+
+6 π2
+
+AS q0
+
+(︂ 1
+
++
+
+)︂ O(︁LN (1/3, −0.49))︁
+
+e≤E1
+
+= 1 + O(LN (1/3, −0.49)) #{a ∈ S : gcd(a, b) = 1}, q0
+
+while νa varies by 1 + O(e−28(ln ln N)2) across each S off the O(MG) jump-threshold sub-boxes
+
+(contributing ≪ (ln N )5MG−1µrat since maxBq0 ν/ minBq0 ν ≤ (ln N )5 by Lemma 3.5(3)). Sum-
+
+ming
+
+the
+
+e
+
+>
+
+E1
+
+tail
+
+globally
+
+across
+
+Bq0
+
+contributes
+
+at
+
+most
+
+(maxBq0
+
+ν)
+
+∑︁Eq0
+e=E1+1
+
+|Λq0,r
+
+∩
+
+(e−1Bq0)| ≪ (ln N )5LN (1/3, −1/2)µrat by the proof of Lemma 3.6(2).
+
+Thus
+
+∑︁
+a∈Λq0,r ∩Bq∗0
+
+νa
+
+≤
+
+(1 + O(e−27(ln ln N)2 ))µrat for every r ∈ Fqn0s. Summing over r yields VarI (Wrat) ≤ 10−5µ2rat, so
+
+Chebyshev’s
+
+inequality
+
+gives
+
+PrI [Wrat
+
+<
+
+3 4
+
+µrat]
+
+<
+
+2
+
+·
+
+10−4.
+
+Squarefree pruning and slope-bin clustering. Pairs (a, b) ∈ Bq∗0 with p2 | za,b for some p ∈ P(y¯a,b) have
+
+expected
+
+count
+
+at
+
+most
+
+∑︁
+(a,b)
+
+∑︁
+p∈P
+
+(y¯a,b)
+
+(
+
+21p|a pq0
+
++
+
+) 21p∤a
+p2 q0
+
+≪
+
+B
+
+−0.9
+
+Eq20 q0
+
+≪ 10−8µrat, exceeding
+
+1 8
+
+µrat
+
+with probability < 10−6. For every (g0, g1) ∈ I ∩ Gbox with q0 ∤ g0g1 and rqra0t ∈ Fqn0s, every prime
+
+ℓ | N satisfies ℓ > B > Eq20/q0 and ℓ ∤ q0g0g1, removing deterministically at most ω(N ) ≤ log2 N
+
+pairs
+
+with
+
+gcd(ag1 − bg0, N ) > 1
+
+(by
+
+(3.2)).
+
+Thus
+
+|Rq0 (g0, g1)| ≥
+
+1 2
+
+µrat
+
+≥
+
+LN (1/3, 3.80)
+
+holds
+
+off
+
+failure probability < 3 · 10−4.
+
+Finally,
+
+∑︁
+|α−β|≤1
+
+NαNβ
+
+≤
+
+3
+
+∑︁Mbins
+α=1
+
+Nα2.
+
+Split
+
+Nα
+
+=
+
+Nα,good + Nα,bad
+
+according
+
+to
+
+(a, b)
+
+∈/
+
+Bbad-a
+
+versus (a, b) ∈ Bbad-a, so Nα2 ≤ 2Nα2,good + 2Nα2,bad. On {q0 ∤ g0g1, rqra0t ∈ Fqn0s},
+
+[︄Mbins
+
+]︄
+
+EI ∑︂ Nα2,bad
+
+α=1
+
+≤
+
+Eq20 31q0
+
+∑︂ Pr[ag1
+I (a,b)∈Bbad-a
+
+≡
+
+bg0
+
+(mod q0)]
+
+≤
+
+LN (1/3,
+
+(︃ −9.0)
+
+Eq20
+
+q0
+
+)︃2
+
+≤
+
+LN (1/3,
+
+−8.5)µ2rat.
+
+Each slope bin Kα
+
+contains
+
+at most
+
+Eq20 q0 Mbins
+
+points
+
+of Λq0,r ∩ Bq0
+
+for every
+
+r ∈ Fqn0s.
+
+For Nα,good,
+
+every
+
+a
+
+∈
+
+Rq0 (g0, g1)
+
+obeys
+
+1
+
+≤
+
+4ucap
+
+∑︁
+(y,u)∈Ca
+
+w˜︁y,u(za)
+
+(Lemma
+
+3.5(1)),
+
+and
+
+all
+
+ν(z¯a; y, u)
+
+agree within (ln N )5 (Lemma 3.5(3)). Expanding EI[∑︁α Nα2,good] over the ≤ 16 candidate pairs
+
+((y1, u1), (y2, u2)) ∈ Ca1 × Ca2 :
+
+• the diagonal a1 = a2 gives ≤ (ln N )8µrat ≪ Mb−in1sµ2rat;
+
+• for distinct a1, a2 ∈ Λq0,r ∩ (Bq0 \ Bbad-a) in the same bin Kα, boundary fibers Tz2 < Tmin (in Ibdry) contribute at most
+
+16(4ucap
+
+)2
+
+Eq20 q0Mbins
+
+·
+
+3LN (1/3, −0.19)(ln N )5µrat
+
+≤
+
+LN (1/3, −0.01)Mb−in1sµ2rat;
+
+34
+
+• on interior fibers Tz2 ≥ Tmin, we have 6D(z1/H) ≤ 9z1/Tmin ≤ LN (1/3, 4.21) ≪ (y1/2)3, so
+
+Lemma 3.5(4)(b) with u′ = 2 gives ≤ (ln N )3ν(z¯a1; y1, u1) · 2ν(z¯a2; y2, u2)/q0, and summing a1
+
+over
+
+the
+
+≤
+
+Eq20 q0 Mbins
+
+bin
+
+points
+
+and
+
+a2
+
+over
+
+Bq0
+
+contributes
+
+≤ (ln N )14Mb−in1sµ2rat.
+
+Therefore
+
+EI [3
+
+∑︁
+α
+
+Nα2]
+
+≤
+
+(ln N )15Mb−in1sµ2rat
+
+≤
+
+LN (1/3, −0.185)µr2at
+
+(since
+
+Mbins
+
+≥
+
+LN (1/3, 0.19
+
+−
+
+o(1))).
+
+By
+
+Markov’s
+
+inequality,
+
+PrI
+
+[3
+
+∑︁
+α
+
+Nα2
+
+>
+
+LN
+
+(1/3,
+
+−0.18)(
+
+1 2
+
+µrat
+
+)2]
+
+≤
+
+4LN (1/3, −0.005)
+
+<
+
+10−4,
+
+making
+
+the
+
+total
+
+failure
+
+probability
+
+<
+
+10−3
+
+<
+
+1 300
+
+.
+
+Lemma 4.4 (Local second-moment concentration across all descent levels). Let N ≥ N0 have no prime factors ≤ B, fix (g0, g1) ∈ Gbox, and fix a monic irreducible h0 ∈ F3[X] of odd degree d.
+
+(1) Algebraic nodes (0 ≤ j ≤ J − 1). Fix ι ∈ {1, 2}, put ι′ := 3 − ι, and fix a prime q ∈ Ij \ Qexc
+
+and rq ∈ {0, . . . , q − 1} with (q, rq) non-skewed. Fix r ∈ {0, . . . , ⌈J/2⌉} and primitive pairs
+
+a0∗, . . . , ar∗−1 ∈ Z2 with at∗ ∈ Bpt (pt ∈ Ijt , jt+1 ≥ jt + 2, and jr−1 + 2 ≤ j when r ≥ 1)
+
+and
+
+gcd(a∗t g1 − b∗t g0, N ) = 1,
+
+such
+
+that
+
+q
+
+∤
+
+Ranc
+
+:=
+
+∏︁
+0≤t1<t2<r
+
+|bt∗1 a∗t2
+
+−
+
+at∗1 b∗t2 |.
+
+Fix
+
+integers
+
+yt∗,1, yt∗,2 ∈ [1, N ] (0 ≤ t < r) with q ∤ yt∗,ι′ for all 0 ≤ t < r, such that both slices
+
+Uι := {︁c˜ ∈ B˜︁ : fc˜(at∗) = yt∗,ι (∀t < r), fc˜(rq, 1) ≡ 0 (mod q)}︁, Uι′ := {︁c˜ ∈ B˜︁ : fc˜(at∗) = yt∗,ι′ (∀t < r)}︁
+
+have nonempty intersection with B˜︁core. For a = (a, b) ∈ Λq,rq ∩Bq, let (y1,a, u1,a) and (y2,a, u2,a) be tuned to (M ad/q, y(j)) and (M ad, y(j)), and define
+
+ν1(a) := ν(M ad/q; y1,a, u1,a),
+
+ν2(a) := ν(M ad; y2,a, u2,a),
+
+Xa(c˜(1), c˜(2)) := w˜︁y1,a,u1,a (︁fc˜(ι) (a)/q)︁ w˜︁y2,a,u2,a (︁fc˜(ι′) (a))︁ ∈ [0, 1],
+
+and
+
+µnode(q)
+
+:=
+
+∑︁
+a∈Λq,rq
+
+∩Bq
+
+,
+
+gcd(a,b)=1
+
+ν1(a)ν2(a).
+
+Let Aclean
+
+be the set from Lemma 3.6(4)
+
+(with
+
+yt∗
+
+:=
+
+yt∗,1yt∗,2),
+
+put
+
+Z˜︁clean
+
+:=
+
+∑︁
+a∈Aclean
+
+Xa,
+
+and
+
+for
+
+a
+
+∈
+
+Aclean
+
+set
+
+Yforb(a)
+
+:=
+
+Ranc ∏︁tr=−01(∆t(a)yt∗,1yt∗,2). Let Esk(a) be the event that fc˜(ι) (a)/q has a prime divisor
+
+in Pbad(a, Yforb(a); y1,a), or fc˜(ι′) (a) has a prime divisor in Pbad(a, Yforb(a); y2,a), or
+
+gcd(fc˜(1)(a), fc˜(2)(a)) has a prime divisor in (B, y(j)]. Then µnode(q) ≥ LN (1/3, 2.04), and under (c˜(ι), c˜(ι′)) ∼ PLap(· | Uι ∩L˜︁N )⊗PLap(· | Uι′ ∩L˜︁N ) (as well as under P0(· | Uι)⊗P0(· | Uι′)):
+
+E[Xa] ≤ (︁1 + e−26(ln ln N)2 )︁ν1(a)ν2(a)
+
+(∀a ∈ Aclean),
+
+[︂ Pr Z˜︁clean
+
+<
+
+1 2
+
+]︂ µnode(q)
+
+≤
+
+e−25(ln ln N )2 ,
+
+[︄
+
+]︄
+
+E ∑︂ Xa 1Esk(a) ≤ LN (1/3, −0.4) µnode(q).
+
+a∈Aclean
+
+(2) Level-0 rational roots. For every q0 ∈ Q0(g0, g1), put Xa(0)(c˜(1)) := w˜︁y2,a,u2,a (fc˜(1) (a)) (tuned to
+
+(M ad,
+
+Y2)),
+
+µroot(q0)
+
+:=
+
+∑︁
+a∈Rq0 (g0,g1)
+
+ν(M ad;
+
+y2,a ,
+
+u2,a ),
+
+and
+
+Es(k0)(a)
+
+:=
+
+{∃p
+
+∈
+
+Pbad(a,
+
+1;
+
+y2,a )
+
+:
+
+p | fc˜(1)(a)}. Then µroot(q0) ≥ LN (1/3, 2.80), and under c˜(1) ∼ PLap (as well as under P0),
+
+E[Xa(0)] ≤ (︁1 + e−26(ln ln N)2 )︁ν(M ad; y2,a, u2,a)
+
+(∀a ∈ Rq0(g0, g1)),
+
+[︄ Pr
+
+∑︂
+
+Xa(0)
+
+<
+
+1 2
+
+µroot
+
+]︄ (q0)
+
+≤
+
+e−25(ln ln N )2 ,
+
+a∈Rq0 (g0,g1)
+
+[︄
+
+]︄
+
+E
+
+∑︂
+a∈Rq0 (g0,g1)
+
+Xa(0)
+
+1Es(k0)(a)
+
+≤ LN (1/3, −0.4) µroot(q0).
+
+35
+
+Proof. Proof of (1): setup and shift parametrization. By Lemma 2.8(3), Ep0 > 8Ep1 > · · · > 8Eq, so a∗0 > a1∗ > · · · > ar∗−1 > 4Eq. Thus a0∗, . . . , ar∗−1 are pairwise distinct and satisfy Lemma 3.6(4). Across a = (a, b) ∈ Bq, d ln(4/3) < Υ(N ), so Lemma 3.5(3) shows ν1(a)ν2(a) ≥ LN (1/3, −1.94) and all values of ν1(a)ν2(a) agree within (ln N )10; Lemma 3.6(2) then gives µnode(q) ≥ LN (1/3, 2.04).
+We work first under P0(· | Uι) ⊗ P0(· | Uι′), putting Ua(c˜) := w˜︁y1,a,u1,a (fc˜(a)/q) and Va(c˜) :=
+w˜︁y2,a,u2,a (fc˜(a)). Fix distinct a1, a2 ∈ Aclean, set n := d − r − 1 ≥ 5 and Panc(X, Y ) := ∏︁tr=−01(bt∗X − at∗Y ), and
+shift fc˜ by
+
+n
+3Panc(X, Y )(b2X − a2Y ) ∑︂ wsXs(−Y )n−s,
+s=0
+
+w ∼ Unif(︁(Z ∩ [−W0, W0])n+1)︁,
+
+where
+
+Ksh
+
+:=
+
+∏︁
+t<r
+
+(2a∗t )
+
+·
+
+(2Eq )
+
+≤
+
+LN (2/3, 0.58)
+
+and
+
+W0
+
+:=
+
+⌊e−32(ln ln N)2 W/((d + 1)Λ0Ksh)⌋
+
+≥
+
+LN (2/3, 7.40). The resulting coefficient shift δ(w) preserves Uι and Uι′, leaves fc˜(a2) fixed, and obeys εlip ≤ e−32(ln ln N)2 . On Uι, fc˜+δ(w)(a1)/q = z0 + ϵm1Sn(w) (ϵ ∈ {±1}), where z0 :=
+
+fc˜(a1)/q
+
+=
+
+(1 + O(Kξ−1))M ad1/q
+
+(Lemma
+
+4.2(1))
+
+and
+
+m1
+
+:=
+
+3
+
+∏︁
+t<r
+
+∆t(a1)
+
+·
+
+(|b2a1
+
+−
+
+a2b1|/q)
+
+satisfies ln m1 ≤ 0.51 Λ2/3(N ) < 1.05 Λ2/3(N ) ≤ ln QAP(y1,a1, u1,a1). On Uι′, m2 := qm1 satisfies
+
+ln m2 ≤ 0.85 Λ2/3(N ) < ln QAP(y2,a1 , u2,a1 ).
+
+Check gAP := gcd(z0, m1). If q | z0 and q | m1, then q | (z0 + ϵm1Sn(w)) for all w, so Ua1(c˜ +
+
+δ(w)) ≡ 0 (as q > y(j) ≥ y1,a1). Otherwise q ∤ gAP and 3 ∤ z0 (Lemma 4.2(1)), so gAP ≤ (|b2a1 −
+
+a2
+
+b1|/q)
+
+∏︁
+t<r
+
+gcd(fc˜(a1),
+
+∆t′ (a1)).
+
+For
+
+any
+
+prime
+
+power
+
+pe
+
+|
+
+gcd(fc˜(a1), ∆′t(a1)),
+
+using
+
+gcd(a∗t , bt∗)
+
+=
+
+gcd(a1, b1) = 1: if p ∤ bt∗, then p ∤ b1 and bd1yt∗,ι ≡ (bt∗)dfc˜(a1) ≡ 0 (mod pe); if p | b∗t , then p ∤ a∗t a1 and
+
+ad1yt∗,ι ≡ (a∗t )dfc˜(a1) ≡ 0 (mod pe). In either case pe | yt∗,ι, so gcd(fc˜(a1), ∆t′ (a1)) ≤ gcd(yt∗, ∆′t(a1)) ≤
+
+Egcd
+
+(Lemma
+
+3.6(4)(ii)),
+
+whence
+
+gAP
+
+≤
+
+Eq2 4q
+
+Egrcd
+
+≤
+
+LN (1/3, 4.02)
+
+≤
+
+min(B, y13,/a110).
+
+The same
+
+argument on Uι′ shows that either q | fc˜(a1) (forcing Va1(c˜ + δ(w)) ≡ 0) or gcd(fc˜(a1), m2) ≤
+
+LN (1/3, 4.02) ≤ min(B, y23,/a110).
+
+Upper and lower moment bounds. Apply Proposition 2.4 with C = a1 (9n(n + 1)a1/W0 ≤ LN (2/3, −7)), splitting at Rmin := ⌊e−32(ln ln N)2W0an1 ⌋. When (a1, a2) is AP-admissible, m1 and m2 have no divisor in Sbad, and for all R ∈ [Rmin, Rn] we have H/X0 ∈ [LN (1/3, −0.16), e−60(ln ln N)2] ⊆ [LN (1/3, −1/5), e−29(ln ln N)2] by Lemma 3.6(4)(i) and |b2a1 − a2b1| ≥ Eq2/Mpair. Hence
+
+Lemma
+
+3.5(4)(a)
+
+and
+
+(3)
+
+give
+
+1 2R+1
+
+∑︁R
+t=−R
+
+w˜︁y1,a1 ,u1,a1 (z0
+
++
+
+m1t)
+
+=
+
+(1 + O(e−27(ln ln N)2 ))ν1(a1)
+
+whenever
+
+q
+
+∤ z0,
+
+while
+
+R < Rmin
+
+contributes
+
+at
+
+most
+
+q˜︁n(0)
+
+∑︁
+|t|≤Rmin
+
+w˜︁
+
+≤
+
+3e−32(ln ln N)2 ν1(a1).
+
+By
+
+Lemma 4.2(3)(a) and (4),
+
+EUι [Ua1 Ua2 ] ≤ (︁1 + 4e−27(ln ln N)2 )︁ν1(a1) EUι [Ua2 ] + 2LN (1/3, −5), EUι [Ua1 ] ≤ (︁1 + 4e−27(ln ln N)2 )︁ν1(a1),
+
+and identically for V on Uι′.
+
+For the matching lower bounds on EUι[Ua1] and EUι′ [Va1] (picking an AP-admissible partner a2 ∈ Aclean via Lemma 3.6(4)), we control P0(q2 | fc˜(a1) | Uι) and P0(q | fc˜(a1) | Uι′). Since
+
+q ∤ Ranc and b1 < q, at most one index t0 < r obeys q | ∆t0(a1) (equivalently bt∗0rq ≡ a∗t0 (mod q)), and q2 | ∆t0(a1) holds for at most 1 primitive point a1 ∈ Bq (since q2 > Eq2). For all
+
+other a1 ∈ Aclean, put s := vq(Panc(a1)) ∈ {0, 1}. Shifting fc˜ by 3q1−sPanc(X, Y )w0Y d−r with
+
+|w0|
+
+≤
+
+W0′
+
+:=
+
+⌊W/(16(d
+
++
+
+1)Λ0q1−s
+
+∏︁
+t<r
+
+(2a∗t
+
+))⌋
+
+≥
+
+LN (2/3, 7)
+
+≫
+
+q
+
+preserves
+
+Uι
+
+with
+
+εlip
+
+≤
+
+1 16
+
+and adds 3(q−sPanc(a1))b1d−rw0 (coefficient coprime to q) to fc˜(a1)/q. Lemma 4.2(3)(a) (εtail =
+
+LN (1/3, −5))
+
+and
+
+(4)
+
+give
+
+P0(q2
+
+| fc˜(a1) |
+
+Uι)
+
+≤
+
+e1/16
+
+(
+
+2 B
+
++ LN (1/3, −5))
+
+≤
+
+3LN (1/3, −5).
+
+On
+
+Uι′ ,
+
+if q | Panc(a1) then q | ∆t0(a1), so (bt∗0)dfc˜(a1) ≡ bd1yt∗0,ι′ ≢ 0 (mod q) identically by hypothesis
+
+36
+
+q ∤ yt∗0,ι′; if q ∤ Panc(a1), shifting by 3Panc(X, Y )w0Y d−r similarly yields P0(q | fc˜(a1) | Uι′) ≤
+
+e1/16
+
+(
+
+2 B
+
++
+
+LN (1/3,
+
+−5))
+
+≤
+
+3LN (1/3,
+
+−5).
+
+Because 3LN (1/3, −5) ≤ LN (1/3, −4)νs(a1) ≪ e−27(ln ln N)2νs(a1), outside a subset Eq ⊆ Aclean
+
+of size |Eq| ≤ 1 we obtain E[Xa1 ] = (1 + O(e−27(ln ln N)2 ))ν1(a1)ν2(a1). Using |A0 \ Aclean| ≤
+
+e−34(ln ln N)2 |A0| and (ln N )10 comparability gives E[Z˜︁clean] ≥ (1 − 12e−27(ln ln N)2 )µnode(q) ≥ (1 −
+
+e−26(ln ln N)2 )µnode(q). Every AP-admissible pair (a1, a2) ∈ (Aclean \ Eq)2 obeys
+
+E[Xa1 Xa2 ] ≤ (︁1 + 25e−27(ln ln N)2 )︁ E[Xa1 ] E[Xa2 ],
+
+while pairs meeting Eq contribute at most 2E[Z˜︁clean] ≤ LN (1/3, −2.02)µnode(q)2.
+Non-admissible pairs, Chebyshev bound, and Esk. By Lemma 3.6(4), the remaining pairs in A2clean fall into three classes:
+
+(i) diagonal a1 = a2: at most E[Z˜︁clean] ≤ LN (1/3, −2.03)µnode(q)2;
+
+(ii)
+
+pairs with mAP(a1, a2) divisible by some f
+
+∈ Sbad:
+
+at
+
+most
+
+∑︁
+a2
+
+E[Xa2
+
+]
+
+LN
+
+(1/3,
+
+1.50)
+
+≤
+
+LN (1/3, −0.53)µnode(q)2;
+
+(iii) pairs with 0 < |b2a1 − a2b1| < Eq2/Mpair: since |b2a1 − a2b1| ≥ q, on R ≥ Rmin we have H/z0 ≥
+
+LN (1/3, −4.05). Put u′ := ⌈0.52 Λ2/3(N )/ ln(ys,a1/2)⌉ + 3, so u′ ≤ 0.031 Υ(N ) < 2us,a1.
+
+Since
+
+ln q
+
+≤
+
+(
+
+16 9
+
++
+
+10−3) ln y(j)
+
+(Lemma
+
+2.8(3)),
+
+we
+
+have
+
+(ys,a1 /2)3
+
+≥
+
+qB,
+
+so
+
+(ys,a1 /2)u′+1
+
+≥
+
+qBLN (2/3, 0.52) ≥ 6ms(z0/H). Lemma 3.5(4)(b) gives
+
+E[Xa1Xa2] ≤ LN (1/3, 0.08) ν1(a1)ν2(a1) E[Xa2].
+
+Using (ln N )10 comparability and Lemma 3.6(4)(b), these pairs contribute at most
+
+LN (1/3, 0.08 − 0.14 + 0.01)µnode(q)2 = LN (1/3, −0.05)µnode(q)2.
+
+Hence Var(Z˜︁clean) ≤ 30e−27(ln ln N)2 µnode(q)2, and Chebyshev’s inequality yields Pr[Z˜︁clean <
+
+1 2
+
+µnode(q)]
+
+≤
+
+e−25(ln ln N )2 .
+
+For Esk(a1), we have a1 ≥
+
+3 4
+
+Eq
+
+>
+
+√︁y(j)
+
+and
+
+Yforb(a1)
+
+≤
+
+N (r+1)2+2r
+
+<
+
+N J2+J .
+
+Conditioned
+
+on c˜(ι), the product Ycross of all primes in (B, y(j)] dividing fc˜(ι)(a1) is ≤ N , so Yforb(a1)Ycross ≤
+
+N J2+2J . Applying Lemma 3.6(3) along the shift of an AP-admissible partner a2 with u′ :=
+
+⌈0.52 Λ2/3(N )/ ln(ys,a1/2)⌉ + 4 ≤ 0.031 Υ(N ) (giving (ys,a1/2)u′ ≥ qBLN (2/3, 0.52) ≥ 6ms(z0/H))
+
+bounds E[Xa1 1Esk(a1)] by LN (1/3, −0.80)ν1(a1)ν2(a1).
+
+Proof of (2) and transfer to PLap. For q0 ∈ Q0(g0, g1), |Rq0(g0, g1)| ≥ LN (1/3, 3.80) and ν2(a) ≥
+
+LN (1/3, −0.47) (Lemmas 2.8(4) and 3.5(3)) give µroot(q0) ≥ LN (1/3, 3.30) > LN (1/3, 2.80), with
+
+(ln N )5
+
+comparability across Bq0.
+
+Shifting c˜(1)
+
+by
+
+3
+
+∑︁d
+s=0
+
+wsX
+
+s(−Y
+
+)d−s
+
+(mAP
+
+=
+
+3) yields EP0 [Xa(0)]
+
+=
+
+(1 + O(e−27(ln ln N)2 ))ν2(a) by Lemma 3.5(4)(a) and EP0 [Xa(0)1Es(k0)(a)] ≤ LN (1/3, −0.90)ν2(a) by Lemma 3.6(3) (u′ = 1). For distinct a1, a2 ∈ Rq0(g0, g1), the modulus m2 = 3q0(|b2a1 − a2b1|/q0)
+
+is free of Sbad (since q0 ∈/ Qexc and |b2a1 − a2b1|/q0 ≤ LN (1/3, 4.01) < y23,/a110). Pairs in non-
+
+adjacent
+
+slope
+
+bins
+
+|α − β|
+
+≥
+
+2
+
+obey
+
+|b2a1 − a2b1|
+
+≥
+
+5 64
+
+Eq20
+
+/Mbins
+
+,
+
+so
+
+on
+
+R
+
+≥
+
+Rmin
+
+we
+
+have
+
+H/X0 ≥ e−96(ln ln N)2 Mb−in1s ≥ LN (1/3, −0.195) > LN (1/3, −1/5), giving EP0 [Xa(01)Xa(02)] ≤ (1 +
+
+8e−27(ln ln N)2 )EP0 [Xa(01)]EP0 [Xa(02)] by Lemma 3.5(4)(a). Distinct pairs in adjacent bins |α − β| ≤ 1
+
+number at most LN (1/3, −0.18)|Rq0|2 (Lemma 4.3), and Lemma 3.5(4)(b) with u′ = 2 (since
+
+(y2,a1 /2)3 ≥ LN (2/3, 0.55) ≫ 6m2(z0/H)) gives EP0 [Xa(01)Xa(02)] ≤ (ln N )4ν2(a1)EP0 [Xa(02)], totaling
+
+≤ LN (1/3, −0.17)µroot(q0)2.
+
+Finally,
+
+in
+
+both
+
+(1)
+
+and
+
+(2),
+
+Lemma
+
+2.8(3)
+
+yields
+
+∏︁
+t<r
+
+(2at∗)
+
+·
+
+(2Eq )2
+
+≤
+
+LN (2/3, 0.75)
+
+<
+
+LN (2/3, 0.80), so Lemma 4.2(3)(c) transfers every single-side first moment, second moment, and
+
+37
+
+Esk expectation to PLap(· | Uι ∩ L˜︁N ) and PLap(· | Uι′ ∩ L˜︁N ) within error ≪ LN (1/3, −3)ν1ν2 ≪ e−30(ln ln N)2ν1ν2, preserving every stated inequality.
+
+Before specifying our descent subroutine, we fix the algebraic evaluation notation for any pair
+of forms f1, f2 obeying Lemma 4.2(1) with gcd(c1,dc2,d, N ) = 1. For ι ∈ {1, 2}, let Kι := Q(αι) (fι(αι, 1) = 0), θι := cι,dαι ∈ OKι , Aι := Z[θι] ⊆ OKι, and f˜ι(X) := cdι,−d 1fι(X/cι,d, 1) ∈ Z[X] be as in Proposition 2.5. Because gcd(g1, N ) = 1 and g1df˜ι(cι,dmN ) ≡ cιd,−d 1fι(g0, g1) ≡ 0 (mod N ), sending θι ↦→ cι,dmN mod N defines a ring homomorphism φι : Aι → Z/N Z. For every primitive pair a = (a, b) ∈ Z2, put
+
+γι(a) := cι,da − bθι ∈ Aι \ {0}, so that φι(︁γι(a))︁ ≡ cι,dg1−1(ag1 − bg0) (mod N ).
+
+For any integer m ≥ 1, write FactorPos(m) for the trivial empty factorization if m = 1, and a recursive call to our main procedure Factor(m) (Definition 6.1) if m ≥ 2.
+
+Definition 4.5 (Bounded-budget randomized descent tree subroutine DescentTree). Given (N, g0, g1, f1, f2) with ParamsValid(N ) holding and gcd(c1,dc2,d, N ) = 1, and a prime q0 ∈ P0(g0, g1) with q0 ∤ c1,dc2,d, define DescentTree(q0) recursively. Every internal coordinate or Bernoulli uniform draw is capped at ⌈10(Lˆ︁1 + 1)2⌉ attempts, returning FAIL on timeout.
+(1) Root step (depth 0). Set rqra0t := g0g1−1 mod q0; if (q0, rqra0t) is skewed (Lemma 3.6(2)), output FAIL. Set Ttry,0 := ⌈8(Lˆ︁1 + 1)3⌈Eq20/(31q0)⌉/ exp(2.75 Λˆ︁ 1/3)⌉. Repeat up to Ttry,0 independent trials:
+
+• Draw a0 = (a0, b0) ∼ Unif(Λq0,rqra0t ∩Bq0) (capped at ⌈104(Lˆ︁1 +1)3⌉ proposals; output FAIL if exceeded). Check gcd(a0, b0) = 1 (else skip), and compute g∗ := gcd(a0g1 − b0g0, N )
+
+(if 1 < g∗ < N , output SPLIT(g∗); if g∗ = N , skip).
+
+•
+
+Set Z∩
+
+nrat [1, ⌊
+
+12:=√N(a⌋0]g(1e−lseb0sgk0i)p/)q.0,Rnuanlg
+
+:= f1(a0), and na′ lg := f2(a0). Check nrat, FactorPos(nrat) and FactorPos(nalg), put
+
+nalg, n′alg ∈ (yr, ur) :=
+
+(y∗(nrat, B), u0(nrat, B)) and (ya, ua) := (y∗(M ad0, Y2), u0(M ad0, Y2)), and check yr, ya ≥
+
+2100 (else skip). Verify w˜︁yr,ur (nrat) > 0 and vp(nrat) ≤ 1 for all p ∈ P(yr) (else skip).
+
+Compute pacc := w˜︁ya,ua(nalg) ∈ [0, 1] ∩ Q and flip an exact Bernoulli(pacc) coin; if 1,
+
+accept a0 and exit the loop.
+
+If no trial accepts, output FAIL. Otherwise run FactorPos(n′alg), record the root relation q0 ≡ c−1,1dg1n−ra1tφ1(γ1(a0)) (mod N ), and for every prime p1 ∈ (B, Y2] dividing nalg with p1 ∤ c1,d and vp1(nalg) odd: check g∗ := gcd(p1, N ) (if 1 < g∗ < N , output SPLIT(g∗); if g∗ = N , output FAIL), check p1 ∤ b0 (else output FAIL), and call AlgNode(1, p1, a0b−0 1 mod p1; [(a0, nalg, n′alg)]).
+(2) Algebraic node step AlgNode(ι, q, rq; H). Here q ∈ Ij (0 ≤ j ≤ J −1) and H = [(at∗, yt∗,1, yt∗,2)]rt=−01 with 1 ≤ r ≤ ⌈J/2⌉. Put ι′ := 3 − ι. Check g∗ := gcd(q, N ) (if 1 < g∗ < N , output SPLIT(g∗); if g∗ = N , output FAIL). Verify that (q, rq) is non-skewed, q ∤ yt∗,ι′ for all 0 ≤ t < r, and q ∤ |bt∗1at∗2 − at∗1b∗t2| for all 0 ≤ t1 < t2 < r; if any check fails, output FAIL. Set Ttry(q) := ⌈8(Lˆ︁1 + 1)3⌈Eq2/(31q)⌉/ exp(2.00 Λˆ︁1/3)⌉. Repeat up to Ttry(q) independent trials:
+
+• Draw a = (a, b) ∼ Unif(Λq,rq ∩ Bq) (capped at ⌈104(Lˆ︁1 + 1)3⌉ proposals; output FAIL
+
+if exceeded). Check gcd(a, b) = 1 (else skip), and compute g∗ := gcd(ag1 − bg0, N ) (if
+
+1 < g∗ < N , output SPLIT(g∗); if g∗ = N , skip).
+
+√
+
+•
+
+For
+
+each
+
+0 ≤ t < r:
+
+put
+
+∆t
+
+:= |bt∗a − at∗b|,
+
+check
+
+1 ≤ ∆t
+
+≤
+
+⌊
+
+1 2
+
+N ⌋ and Mwed∆t ≥ at∗Eq
+
+(else skip), compute ∆t′ := ∆t/qvq(∆t), run FactorPos(∆′t), and check from its prime
+
+38
+
+factorization
+
+that
+
+gcd(∆t′ , yt∗,1yt∗,2)
+
+≤
+
+Egcd,
+
+∏︁
+p|∆′t:∃0≤t1<t2<r, p|(bt∗1 at∗2 −a∗t1 bt∗2 )
+
+p
+
+≤
+
+Egcd,
+
+and
+
+∏︁
+p|∆t′ :p2≤H0
+
+,
+
+vp
+
+(∆t′ )≥2
+
+pmin(vp(∆t′
+
+),
+
+eH0
+
+(p))
+
+≤
+
+K0
+
+(else
+
+skip).
+
+√
+
+•
+
+Put Cι := fι(a)/q and Cι′
+
+:= fι′(a).
+
+Check
+
+Cι, Cι′
+
+∈
+
+Z
+
+∩
+
+[1,
+
+⌊
+
+1 2
+
+N ⌋] and y1,a, y2,a ≥
+
+2100 (with (ys,a, us,a) tuned as in Lemma 4.4(1); else skip). Run FactorPos(Cι) and
+
+FactorPos(Cι′), evaluate
+
+pacc := w˜︁y1,a,u1,a (Cι) w˜︁y2,a,u2,a (Cι′ ) ∈ [0, 1] ∩ Q,
+
+and flip an exact Bernoulli(pacc) coin; if 1, accept a and exit the loop.
+If no trial accepts, output FAIL. Otherwise record (ι, a), representing the congruence 1 ≡ cι,dc−ι′,1dφι(γι(a))−1φι′(γι′(a)) (mod N ). If j ≤ J − 3, then for each s ∈ {ι, ι′} and each prime p′ ∈ (B, y(j)] dividing Cs with p′ ∤ cs,d and vp′(Cs) odd: check g∗ := gcd(p′, N ) (if 1 < g∗ < N , output SPLIT(g∗); if g∗ = N , output FAIL), check p′ ∤ b (else output FAIL), and call AlgNode recursively on (s, p′, ab−1 mod p′; H ∥ [(a, f1(a), f2(a))]). Propagate any FAIL or SPLIT immediately.
+
+Lemma 4.6 (Path-telescoping global descent readiness). Let N ≥ N0 have no prime factors ≤ B, fix
+
+(g0, g1)
+
+∈
+
+Gbox
+
+satisfying
+
+|Q0(g0, g1)|
+
+≥
+
+4 5
+
+|P0(g0,
+
+g1
+
+)|
+
+(Lemma
+
+4.3),
+
+and
+
+draw
+
+c˜(1), c˜(2)
+
+independently
+
+from Palg (Lemma 4.2(2)). Then:
+
+(1) Deterministic tree size and cofactor bound. Every execution of DescentTree(q0) visits at
+
+most (log2 N )⌈J/2⌉+1 ≤ exp((l√n ln N )2) nodes in total, and every integer m passed to Factor
+
+satisfies
+
+2
+
+≤
+
+m
+
+≤
+
+N 1/10
+
+≤
+
+⌊
+
+1 2
+
+N ⌋.
+
+(2) Global descent readiness. With probability at least 9/10 over (c˜(1), c˜(2)) ∼ Palg ⊗ Palg, we have gcd(c1,dc2,d, N ) = 1, gcd(g1d−1f˜ι′(cι,dmN ), N ) = 1 (ι = 1, 2), and the subset
+
+{︂ Qgood := q0 ∈ Q0(g0, g1) : q0 ∤ c1,dc2,d,
+
+Pr
+ωtree
+
+[︁DescentTree(q0
+
+)
+
+≠
+
+FAIL]︁
+
+≥
+
+1
+
+−
+
+(ln
+
+N )−2}︂
+
+satisfies
+
+|Qgood|
+
+≥
+
+3 4
+
+|P0(g0,
+
+g1)|.
+
+Proof. Proof of (1).
+
+By
+
+Lemma
+
+2.8(3),
+
+root
+
+children
+
+lie
+
+in
+
+⨆︁J −1
+j1=2
+
+Ij1
+
+,
+
+and
+
+children
+
+of
+
+q
+
+∈
+
+Ij
+
+lie
+
+in
+
+(B, y(j)]
+
+=
+
+⨆︁J −1
+j′=j+2
+
+Ij′
+
+(empty for j ∈ {J − 2, J − 1}).
+
+Hence recursion depth is at most
+
+rmax := ⌊(J − 1)/2⌋ + 1 ≤ ⌈J/2⌉ ≤ 0.65 ln ln N . Since CιCι′ ≤ N implies ω(Cι) + ω(Cι′) ≤ log2 N ,
+
+the
+
+tree
+
+visits
+
+at
+
+most
+
+∑︁rmax
+r=0
+
+(log2
+
+N
+
+)r
+
+≤
+
+(log2 N )⌈J/2⌉+1
+
+≤
+
+exp((ln ln N )2)
+
+nodes.
+
+Every
+
+evaluated
+
+integer obeys 1 ≤ fι(a) ≤ 2M EQd 0 = N δτ/2+o(1) = N 1/12+o(1) ≤ N 1/10, 1 ≤ nrat ≤ 4EQ0 G/Q0 ≤
+
+LN (2/3, 3) ≤ N 1/10, and 1 ≤ ∆t ≤ EQ2 0 ≤ LN (2/3, 0.35) ≤ N 1/10.
+
+Proof of (2): leading-coefficient and derivative coprimality. Since the total-variation distance
+
+dTV(Pa⊗lg2, PL⊗a2p) is at most 2LN (2/3, −1/2), we work under P⊗La2p. By Lemma 4.2(2), PLap(c˜(ι) ∈/
+
+B˜︁core)
+
+≤
+
+LN (1/3, −5/2)
+
+and
+
+PLap(∥c˜(ι)∥∞
+
+>
+
+5 8
+
+W
+
+)
+
+≤
+
+LN (1/3, −5).
+
+Put
+
+U0
+
+:=
+
+⌊W/(32(d + 1)Λ0 G)⌋
+
+≥
+
+LN (2/3, 4.9) ≫ B. For any prime p > B with p ∤ g0g1 (including all p | N and all q0 ∈ Q0(g0, g1)),
+
+shifting
+
+fc˜
+
+by
+
+3(g1X
+
+− g0Y )uXd−1
+
+with
+
+u ∼ Unif([−U0, U0])
+
+preserves
+
+L˜︁N
+
+with
+
+εlip
+
+≤
+
+1 16
+
+and
+
+adds
+
+3g1u
+
+(p
+
+∤
+
+3g1)
+
+to
+
+cd(c˜),
+
+hitting
+
+0
+
+mod
+
+p
+
+with
+
+probability
+
+≤
+
+1 p
+
++
+
+1 2U0+1
+
+<
+
+2 B
+
+.
+
+Applying
+
+Lemma
+
+4.2(2)
+
+and
+
+(4)
+
+on
+
+U
+
+=
+
+L˜︁N
+
+∩ B˜︁
+
+(εtail
+
+=
+
+LN (1/3, −5))
+
+gives
+
+PLap(p
+
+|
+
+cι,d)
+
+≤
+
+e1/16(
+
+2 B
+
++ LN (1/3, −5))
+
+≤
+
+3LN (1/3, −5). Likewise, modulo N we have the congruence
+
+g1d−1f˜ι′(cι,dmN )
+
+≡
+
+cdι,−d 2
+
+∂fι ∂X
+
+(g0,
+
+g1)
+
+(mod N ).
+
+39
+
+Shifting
+
+fc˜
+
+by
+
+3(g1X
+
+− g0Y )uY d−1
+
+leaves
+
+cι,d
+
+unchanged
+
+and
+
+adds
+
+3g1du
+
+to
+
+∂fι ∂X
+
+(g0
+
+,
+
+g1).
+
+Hence
+
+PLap(︁p ∤ cι,d, p | g1d−1f˜ι′(cι,dmN ))︁ ≤ 3LN (1/3, −5). Summing over all ω(N ) ≤ log2 N primes p | N
+
+and ι ∈ {1, 2} shows
+
+P⊗La2p[︁∃ι : gcd(cι,d, N ) > 1 or gcd(︁g1d−1f˜ι′(cι,dmN ), N )︁ > 1]︁ ≤ LN (1/3, −4.9).
+
+Local goodness and backward path telescoping. Fix q0 ∈ Q0(g0, g1). Call a node valid if it passes all
+
+entry
+
+checks
+
+of
+
+Definition
+
+4.5
+
+and
+
+its
+
+prime
+
+q
+
+lies
+
+outside
+
+Qexc,
+
+and
+
+local ly
+
+good
+
+if
+
+Z˜︁clean
+
+≥
+
+1 2
+
+µnode
+
+(q)
+
+(or
+
+∑︁
+a0 ∈Rq0
+
+(g0,g1)
+
+Xa(00)
+
+≥
+
+1 2
+
+µroot
+
+(q0)
+
+at
+
+depth
+
+0).
+
+Because
+
+|Λq,rq
+
+∩ Bq|
+
+≤
+
+⌈Eq2/(31q)⌉
+
+(Lemma
+
+3.6(2))
+
+and every range guard holds automatically for N ≥ N0, the pairs passing the deterministic filter of
+
+AlgNode coincide identically with Aalg of Lemma 3.6(4).
+
+At
+
+any
+
+locally
+
+good
+
+valid
+
+node,
+
+each
+
+trial
+
+accepts
+
+with
+
+probability
+
+at
+
+least
+
+µnode (q ) 2|Λq,rq ∩Bq |
+
+≥
+
+LN (1/3,2.00) 2⌈Eq2/(31q)⌉
+
+.
+
+Exhausting Ttry(q) trials or hitting any internal proposal/coin cap has probability at most e−4(ln N)2.
+
+Conditioned
+
+on
+
+no
+
+timeout,
+
+each
+
+a
+
+∈
+
+Aalg
+
+is
+
+chosen
+
+with
+
+probability
+
+Xa /Z˜︁alg
+
+≤
+
+2 µnode
+
+(q)
+
+Xa
+
+,
+
+falling
+
+inside
+
+Aalg \ Aclean
+
+with
+
+probability
+
+at
+
+most
+
+5LN (1/3,1.50)
+
+1 2
+
+µnode (q )
+
+≤
+
+LN (1/3, −0.50)
+
+(Lemma
+
+3.6(4)).
+
+Moreover, if node t picks at∗ ∈ Aclean without triggering Esk(at∗)—and at t = 0, no p1 ∈ (B, Y2]
+
+divides gcd(f1(a0∗), f2(a0∗)), which for each p1 ∤ b∗0 has conditional probability ≤ 3LN (1/3, −5) over
+
+c˜(2) by Lemma 4.2(2),(4) using the shift 3(g1X − g0Y )uY d−1 since p1 ∤ q0nrat = a∗0g1 − b∗0g0—then
+
+every candidate child (ιt+1, pt+1, rt+1) (even without filtering on pt+1 ∤ cιt+1,d) is valid and satisfies
+
+every hypothesis of Lemma 4.4(1).
+
+Consequently, on B˜︁c2ore ∩ {q0 ∤ c1,dc2,d}, the event DescentTree(q0) = FAIL implies that for some r ∈ {0, . . . , rmax}, along a valid chain q0 −a→0∗ · · · −a−r∗−−→1 (ιr, pr, rr) with each at∗ ∈ Aclean, node r either fails local goodness, times out, picks ar∗ ∈ Aalg \ Aclean, or picks ar∗ ∈ Aclean and triggers Esk(ar∗) (or cross-divisibility at r = 0). Relaxing the child filter p′ ∤ cs,d makes the set of ≤ log2 N candidate children at each step t a deterministic function of (at∗, f1(at∗), f2(at∗)). Conditioned on (f1(at∗), f2(at∗))rt=−01—which defines a slice Ur,1 × Ur,2 intersecting B˜︁c2ore, noting that pr | yr∗−1,ιr automatically enforces fc˜(rr, 1) ≡ 0 (mod pr)—Lemma 4.4(1),(2) bound the conditional failure probability at node r by e−25(ln ln N)2 + e−4(ln N)2 + LN (1/3, −0.50) + 2LN (1/3, −0.4) ≤ 2e−25(ln ln N)2 .
+
+Telescoping backwards over t = r − 1, . . . , 0 via the tower property—using candidate-child count
+
+≤ log2 N , monotonicity of the core-nonemptiness events {Ut,ι ∩ B˜︁core ̸= ∅}, and the smoothnesscancelling bound
+
+∑︂
+at∗ ∈Aclean
+
+2 µt
+
+E[︁Xat∗
+
+⃓ ⃓
+
+(f1(as∗), f2(as∗))s<t]︁
+
+≤
+
+2(︁1
+
++
+
+e−26(ln ln N )2 )︁
+
+<
+
+3
+
+from Lemma 4.4—yields
+
+[︂
+
+]︂
+
+E ⊗2
+PLap
+
+1B˜︁c2ore (︁1q0|c1,dc2,d + ωPtrree[DescentTree(q0) = FAIL])︁
+
+rmax
+≤ 6LN (1/3, −5) + ∑︂ (3 log2 N )r · 2e−25(ln ln N)2 ≤ e−23(ln ln N)2 .
+
+r=0
+
+Since
+
+e−23(ln ln N )2
+
+≪
+
+(ln N )−6,
+
+summing
+
+over
+
+q0
+
+∈
+
+Q0(g0, g1)
+
+gives
+
+E ⊗2
+PLap
+
+[1B˜︁c2ore
+
+|Q0(g0,
+
+g1
+
+)
+
+\
+
+Qgood
+
+|]
+
+≤
+
+(ln N )−4|Q0(g0, g1)|. Applying Markov’s inequality and adding the ¬B˜︁c2ore, gcd, and dTV probabilities
+
+yields
+
+|Qgood|
+
+≥
+
+(
+
+4 5
+
+−
+
+o(1))|P0(g0, g1)|
+
+≥
+
+3 4
+
+|P0(g0,
+
+g1)|
+
+with
+
+probability
+
+at
+
+least
+
+9/10.
+
+40
+
+5 Algebraic Square Certification, 3-Adic Newton Roots, and Fruitfulness
+
+This section supplies the three algebraic pillars that convert descended relations into a nontrivial
+congruence of squares modulo N . First, Lemma 5.1 bounds the enlarged square-obstruction group VA′ ι/(Kι×)2 and eliminates all but a 2-dimensional kernel using random degree-1 quadratic characters certified by Stark’s lemma, Landau–Page repulsion, and the effective Chebotarev density theorem.
+Second, Lemma 5.2 extracts exact algebraic square roots deterministically via quadratic 3-adic
+Newton–Hensel lifting in the unramified extension Z3[θι]. Third, Lemma 5.3 proves that hiding each secret root zm until after Y is computed yields an exact splitting probability of 1 − 21−ω(N) ≥ 1/2.
+
+Lemma 5.1 (Enlarged obstruction group and Stark–Chebotarev square certification). Let N ≥ N0.
+
+For ι be as
+
+∈ in
+
+{S1e,c2t}io, nlet4,fιw=ithfc˜∆˜(ι)ι
+
+satisfy Lemma 4.2(1) := disc(f˜ι) ≠ 0.
+
+with
+
+gcd(cι,d,
+
+N)
+
+=
+
+1,
+
+and
+
+let
+
+Kι,
+
+θι,
+
+Aι,
+
+f˜ι,
+
+γι(a,
+
+b)
+
+(1) Local length away from cι,d. For every primitive pair (a, b) ∈ Z2 and every prime p ∤ cι,d: we have NKι/Q(γι(a, b)) = cιd,−d 1fι(a, b); if p ∤ fι(a, b), then lp,Aι(γι(a, b)) = 0 for all p ∈ Max(Aι)
+containing p; and if p | fι(a, b), then p ∤ b, lp,Aι(γι(a, b)) = vp(fι(a, b)) at the unique degree-1 maximal ideal p = (p, θι − (cι,dab−1 mod p)) of Aι, and lp′,Aι(γι(a, b)) = 0 at every other maximal ideal p′ ∋ p of Aι.
+
+(2) Enlarged obstruction group VA′ ι. Define
+
+VA′ ι := {︁x ∈ Kι× : lp,Aι(x) ≡ 0 (mod 2) ∀p ∈ Max(Aι) with char(Aι/p) ∤ cι,d}︁, Hι′ := VA′ ι /(Kι×)2.
+
+Then [x] ∈
+
+Dι Hι′
+
+:= dimF2 (Hι′) \ {0} yields a
+
+≤ 2d log2(|∆˜ ι| + 4) + quadratic extension
+
+d + d log2 cι√,d ≤ L[x] := Kι( x)
+
+(ln N )2, and of degree 2d
+
+every nontrivial class over Q with absolute
+
+discriminant |∆L[x] | ≤ 4dcιd,d|∆˜ ι|d+3.
+
+(3) Adleman character columns and 3-vector certification. Define
+
+{︂ Ich(ι) := (ℓ, s) : ℓ
+
+prime,
+
+1 2
+
+xch
+
+< ℓ ≤ xch,
+
+ℓ ∤ 2N ∆˜ ι,
+
+s ∈ {0, . . . , ℓ − 1}, f˜ι(s) ≡ 0
+
+}︂ (mod ℓ) .
+
+For (ℓ, s) ∈ Ich(ι), setting L := (ℓ, θι − s)OKι, the formula
+
+χ¯ℓ,s([x])
+
+:=
+
+(︃ xℓ− ordL(x) ℓ
+
+mod
+
+L )︃
+
+∈
+
+{±1}
+
+defines
+
+a
+
+group
+
+homomorphism
+
+χ¯ℓ,s
+
+: Hι′
+
+→ {±1}.
+
+For
+
+every
+
+product
+
+x
+
+=
+
+∏︁
+ν
+
+γι(aν ,
+
+bν )σν
+
+∈
+
+VA′ ι (σν ∈ {±1}) of primitive pairs whose prime divisors of |fι(aν, bν)| lie in [1, Q0] ∪ {p :
+
+p
+
+|
+
+cι,d},
+
+each
+
+Legendre
+
+symbol
+
+χℓ,s(γι(aν , bν ))
+
+:=
+
+(︁ cι,daν −bν s )︁
+ℓ
+
+lies
+
+in
+
+{±1}
+
+and
+
+χ¯ℓ,s([x])
+
+=
+
+∏︁
+ν
+
+χℓ,s(γι(aν ,
+
+bν )).
+
+Sampling Lch := 4⌈(Lˆ︁1 + 1)2⌉ + 40 i.i.d. uniform elements (ℓι,j, sι,j) ∈ Ich(ι) (ι ∈ {1, 2}) takes
+
+expected bit operations ≤ LN (1/3, 7) and deterministic space ≤ LN (1/3, 4) (capping outer
+
+proposals at ⌈exp(2Λˆ︁1/3)⌉ and Cantor–Zassenhaus splits at ⌈20d(Lˆ︁1 + 1)2⌉ couples identically
+
+to the uncapped sampler off probability ≤ LN (1/3, −1)). With probability at least 99/100, the
+
+joint kernel E1 × E2 ⊆ H1′ × H2′ of all 2Lch homomorphisms satisfies dimF2(E1 × E2) ≤ 2.
+
+41
+
+Proof.
+
+Proof of
+
+(1).
+
+Writing
+
+f˜ι (X )
+
+=
+
+∏︁d
+k=1
+
+(X
+
+−
+
+θι,k )
+
+gives
+
+NKι/Q(γι(a,
+
+b))
+
+=
+
+cdι,−d 1fι(a,
+
+b)
+
+(both
+
+for
+
+b ̸= 0 and for b = 0, a = ±1). Fix a prime p ∤ cι,d and p ∈ Max(Aι) with p ∈ p. If γι(a, b) ∈ p,
+
+then gcd(a, b) = 1 and p ∤ cι,d force p ∤ b, so θι − s0 ∈ p where s0 := cι,dab−1 mod p ∈ {0, . . . , p − 1}.
+
+Hence f˜ι(s0) ≡ 0 (mod p) (so p | fι(a, b)), and p = (p, θι − s0) uniquely with Aι/p =∼ Fp. Comparing
+
+[Aι,(p)
+
+:
+
+γι(a, b)Aι,(p)]
+
+=
+
+pvp (cιd,−d 1 fι (a,b))
+
+=
+
+pvp(fι(a,b))
+
+with
+
+∏︁
+p∋p
+
+(#Aι/p)lp,Aι
+
+(γι
+
+(a,b))
+
+proves
+
+(1).
+
+Proof
+
+of
+
+(2).
+
+The homomorphism VA′ ι
+
+→
+
+∏︁
+p|cι,d
+
+∏︁
+p∋p
+
+F2
+
+sending x → ↦ (lp,Aι(x) mod 2) has kernel
+
+VAι and target dimension at most d ω(cι,d) ≤ d log2 cι,d. Applying Hadamard’s inequality to
+
+the Sylvester matrix of (fι(X, 1), fι′(X, 1)) yields |∆˜ ι| = c(ι,dd−1)(d−2)| disc(fι(X, 1))| ≤ d3d(2M )d2.
+
+Proposition 2.5(2) therefore gives Dι ≪ d3 ln M ≍ (ln N )5/3(ln ln N )−2/3 < (ln N )2. For [x] ∈ Hι′ \ {0}, factor the fractional ideal xOKι = ab2 with a ⊆ OKι a squarefree integral
+ideal and b a nonzero fractional ideal. By Proposition 2.5(1), every prime ideal P | a divides cι,d∆˜ ιOKι, so NKι/Q(a) ≤ cιd,d|∆˜ ι|d. By Minkowski’s theorem, pick a nonzero integral ideal c ⊆ OKι in the ideal class of b with NKι/Q(c) ≤ |∆Kι|1/2 ≤ |∆˜ ι|1/2. Write cb−1 = αOKι (α√∈ Kι×) and set h := √xα2. Then hOKι = (ab2)(c2b−2) = ac2 ⊆ OKι, so h ∈ OKι \ {0} and L[x] = Kι( h). The order OKι[ h] ⊆ OL[x] has relative discriminant dividing 4hOKι = 4ac2, so the relative discriminant ideal DL[x]/Kι divides 4ac2. Thus
+
+|∆L[x] | = |∆Kι |2NKι/Q(DL[x]/Kι ) ≤ |∆Kι |2NKι/Q(4ac2) ≤ 4dcdι,d|∆˜ ι|d+3.
+
+Proof
+
+of
+
+(3).
+
+For
+
+(ℓ, s) ∈ Ich(ι), we have ℓ >
+
+1 2
+
+xch
+
+≫
+
+max(Q0, 2M )
+
+>
+
+cι,d
+
+and ℓ ∤ 2∆˜ ι.
+
+Hence L is
+
+unramified over ℓ (ordL(ℓ) = 1) with OKι/L ∼= Fℓ. For every x ∈ Kι×, xL := xℓ− ordL(x) ∈ OK×ι,L
+
+is multiplicative in x and is a unit square when x ∈ (Kι×)2, so χ¯ℓ,s : Hι′ → {±1} is a well-defined
+
+homomorphism. On any admissible factor γι(aν, bν), ℓ ∤ cιd,−d 1fι(aν, bν) gives ordL(γι(aν, bν)) = 0
+
+and L[x]
+
+=γι(Kaνι(,√bνx)Lm),osdo
+
+L L
+
+= is
+
+cι,daν − bν s ̸≡ unramified in
+
+0 (mod L[x]/Kι
+
+ℓ). and
+
+Moreover, χ¯ℓ,s([x]) =
+
+for −1
+
+[x] ∈ Hι′ \ {0}, 2 | if and only if L is
+
+ordL(x) inert in
+
+implies L[x]/Kι.
+
+To
+
+sample
+
+uniformly
+
+from
+
+Ich(ι),
+
+draw
+
+ℓ
+
+∼
+
+Unif
+
+((
+
+1 2
+
+xch
+
+,
+
+xch]
+
+∩
+
+Z)
+
+and
+
+k
+
+∼
+
+Unif({1, . . . , d}).
+
+Certify ℓ prime deterministically by AKS (Section 2.1) in O((log2 xch)11) ≤ LN (1/3, 6.0) time and
+
+O((log2 xch)7)
+
+≤
+
+LN (1/3, 3.8)
+
+space
+
+(since
+
+κch
+
+=
+
+8 15
+
+gives
+
+7κch
+
+=
+
+56 15
+
+<
+
+3.8),
+
+and
+
+verify
+
+ℓ
+
+∤
+
+2N
+
+and gcd(f˜ι, f˜ι′) = 1 in Fℓ[X] (equivalently ℓ ∤ ∆˜ ι). Compute g(X) := gcd(Xℓ − X, f˜ι(X)) ∈ Fℓ[X]
+
+(rℓ := deg g ≤ d) and factor g(X) = ∏︁rmℓ=1(X − sm) (0 ≤ s1 < · · · < srℓ < ℓ) by Cantor–Zassenhaus
+
+(taking gcd((X + u)(ℓ−1)/2 − 1, g1(X)) for u ∼ Unif(Fℓ), which splits any factor of degree ≥ 2
+
+with
+
+probability
+
+≥
+
+ℓ−3 2ℓ
+
+>
+
+1 3
+
+,
+
+verified
+
+zero-error
+
+by
+
+multiplication).
+
+Output
+
+(ℓ, sk)
+
+if
+
+k
+
+≤
+
+rℓ,
+
+using
+
+deterministic workspace ≤ LN (1/3, 4).
+
+By (2), ln |∆L[x]| ≤ O(d3 ln M ) ≤ (ln N )2, so 10(2d)(ln |∆L[x]|)2 ≤ (ln N )5 ≪ ln xch and
+
+cSt(2d)! ln |∆L[x] |
+
+=
+
+LN (1/3,
+
+1 3
+
++
+
+o(1))
+
+≪
+
+1 20
+
+ln
+
+xch
+
+(since
+
+1 3
+
+<
+
+8 15
+
+).
+
+Because d is odd, Kι has
+
+no quadratic subfield; hence Stark’s lemma and effective Chebotarev (Proposition 2.6(5)) applied
+
+to
+
+Kι/Kι
+
+yield
+
+|Ich(ι)|
+
+=
+
+(
+
+1 2
+
++
+
+o(1)) Li(xch)
+
+(ideals
+
+of
+
+degree
+
+≥
+
+2
+
+or
+
+dividing
+
+2N ∆˜ ι
+
+contribute
+
+O(dxc1h/2)). Each sample therefore needs expected O(d ln xch) ≤ LN (1/3, 0.6) proposals, giving total
+
+expected time ≤ LN (1/3, 7) and capped timeout probability ≤ LN (1/3, −1).
+
+Let Eι∗ ⊆ Hι′ \ {0} Proposition 2.6(5)(i),
+
+consist of all classes [x] for which ζL[x](s) has each [x] ∈ Eι∗ produces a quadratic subfield
+
+a real zero F[x] ⊂ L[x]
+
+β[x]
+
+≥1−
+
+20 ln xch
+
+.
+
+By
+
+with ζF[x] (β[x]) = 0.
+
+Because d is odd, Kι ∩ F[x] = Q and L[x] = KιF[x], so distinct classes [x] ∈ Eι∗ determine distinct
+
+fundamental discriminants D[x] = ∆F[x] obeying |D[x]| ≤ |∆L[x]|1/d ≤ exp((ln N )2) =: ZQ. Since
+
+20 ln xch
+
+< cLP/ ln ZQ,
+
+is a subgroup of F2
+
+Landau–Page -dimension at
+
+repulsion (Proposition 2.6(3)) forces |Eι∗| ≤ most 1. For every [x] ∈ Hι′ \ Eιexc, any real
+
+1, so Eιexc := Eι∗ zero β[x] of ζL[x]
+
+∪ {0} obeys
+
+42
+
+β[x]
+
+<1−
+
+20 ln xch
+
+,
+
+so
+
+Li(xcβh[x] ) ≤ (e−20 + o(1)) Li(xch).
+
+Effective
+
+Chebotarev
+
+(Proposition
+
+2.6(5)(ii))
+
+on L[x]/Kι gives
+
+#{︁(ℓ,
+
+s)
+
+∈
+
+Ich(ι)
+
+:
+
+χ¯ℓ,s([x])
+
+=
+
+−1}︁
+
+≥
+
+(︂ 1 4
+
+−
+
+e−19)︂ Li(xch)
+
+>
+
+1 3
+
+|Ich(ι)|.
+
+By a union bound over ι ∈ {1, 2} and [x] ∈ Hι′ \ Eιexc,
+
+Pr[︁∃ι,
+
+∃[x] ∈ Hι′ \ Eιexc : ∀j
+
+≤ Lch,
+
+χ¯ℓι,j ,sι,j
+
+([x])
+
+=
+
+1]︁
+
+≤
+
+2
+
+·
+
+2Dι (︂
+
+2 3
+
+)︂Lch
+
+≤
+
+(︂ 2
+
+32 81
+
+)︂(ln
+
+N)2 (︂ 2 )︂40 3
+
+<
+
+1 100 .
+
+Off this failure event, E1 × E2 ⊆ E1exc × E2exc has F2-dimension at most 2.
+
+Lemma 5.2 (Deterministic 3-adic Newton–Hensel algebraic square Lemma 4.2(1), with monic minimal polynomial f˜ι(X) ∈ Z[X] of θι
+
+root). Let fι = fc˜(ι) (odd degree d ≥ 3).
+
+satisfy Given
+
+Mfac ≥ 0 primitive pairs (aν, bν) ∈ [1, N ]2 (1 ≤ ν ≤ Mfac), set
+
+Mfac
+Γ˜︁ := f˜ι′(θι)2 ∏︂ (cι,daν − bν θι) ∈ Aι = Z[θι],
+ν=1
+Bbit := ⌈︁4d3 log2(2dM ) + Mfac(︁log2(2N ) + d log2(2M ))︁⌉︁.
+
+There is a deterministic algorithm decides whether Γ˜︁ ∈ (Kι×)2 and, if
+
+rsuon,noinugtpiuntsOβˆ((dX3B) b2=it)∑b︁idjt=−o01pˆbejrXatjio∈nsZ[aXnd]
+
+O(d2Bbit) space with |ˆbj | ≤ 2Bbit
+
+that and
+
+βˆ(θι)2 = Γ˜︁ in Z[θι].
+
+Proof. Integrality and Lagrange coefficient bound. Suppose Γ˜︁ = y2 with y ∈ Kι×. Then (y/f˜ι′(θι))2 ∈
+
+Aι ⊆ OKι, so y/f˜ι′(θι) ∈ OKι by integral closure, and y ∈ f˜ι′(θι)OKι ⊆ Z[θι] by Proposition 2.5(2).
+
+Write
+
+y
+
+=
+
+β(θι)
+
+=
+
+∑︁d−1
+j=0
+
+bj
+
+θιj
+
+(bj
+
+∈
+
+Z).
+
+Every complex root θι,s of f˜ι satisfies |θι,s| ≤ 1 +
+
+max0≤i<d |cdι,−d 1−icι,i| ≤ (2M )d, whence |f˜ι′(θι,s)| ≤ d(2M )d2 , |β(θι,s)| ≤ d(2M )d2 (2N (2M )d)Mfac/2,
+
+and
+
+|f˜ι′(θι,s)|−1
+
+≤
+
+(d(2M )d2 )d−1
+
+(since
+
+|∆˜ ι|
+
+=
+
+∏︁d
+s=1
+
+|f˜ι′(θι,s)|
+
+≥
+
+1).
+
+Lagrange
+
+interpolation
+
+β (X )
+
+=
+
+∑︁d
+s=1
+
+β(θι,s)f˜ι′(θι,s)−1
+
+∏︁t̸=s(X
+
+− θι,t)
+
+therefore
+
+implies
+
+|bj |
+
+≤
+
+2Bbit
+
+for
+
+all
+
+0
+
+≤
+
+j
+
+≤
+
+d
+
+− 1.
+
+Initialization in F×3d and quadratic lifting. Because f˜ι(X) mod 3 = h0(X) is monic irreducible of odd degree d over F3, we have Z[θι]/3Z[θι] ∼= F3d, h0′ (θ¯ι) ≠ 0, and cι,daν −bνθ¯ι ≠ 0 for all ν (Lemma 4.2(1)). Thus α0 := Γ˜︁ mod (3, h0) lies in F3×d. Check α0(3d−1)/2 = 1 in F3×d (else output NOT_SQUARE). Since d is odd, 4 | (3d + 1), so β0 := α0(3d+1)/4 ∈ F3×d obeys β02 = α0, and γ0 := (2β0)3d−2 ∈ F3×d obeys γ0(2β0) ≡ 1 (mod 3, f˜ι).
+Let K ∈ N be minimal with 32K > 2Bbit+2, compute ΓK (X) := Γ˜︁ mod (32K , f˜ι), and iterate for
+
+k = 0, . . . , K − 1:
+
+γk+1 := γk(2 − 2βkγk) mod (32k , f˜ι),
+
+βk+1 := (︁βk + (ΓK − βk2)γk+1)︁ mod (32k+1 , f˜ι).
+
+We verify by induction on k ≥ 0 that βk2 ≡ ΓK (mod 32k , f˜ι) and 2βkγk ≡ 1 (mod 32max(0,k−1) , f˜ι). The base k = 0 holds by construction. Given step k, since 2 · 2max(0,k−1) = 2max(1,k) ≥ 2k, we have 1 − 2βkγk+1 ≡ (1 − 2βkγk)2 ≡ 0 (mod 32k , f˜ι), so 2βkγk+1 ≡ 1 (mod 32k , f˜ι). Consequently,
+
+βk2+1 − ΓK ≡ (βk2 − ΓK )(1 − 2βkγk+1) + (ΓK − βk2)2γk2+1 ≡ 0 (mod 32k+1 , f˜ι),
+
+and 2βk+1γk+1 ≡ 2βkγk+1 ≡ 1 (mod 32k , f˜ι), completing the induction.
+
+43
+
+Uniqueness,
+
+exact
+
+certification,
+
+and
+
+complexity.
+
+Let
+
+βˆ(X )
+
+=
+
+∑︁d−1
+j=0
+
+ˆbj X j
+
+be
+
+the
+
+balanced
+
+represen-
+
+tative of βK with |ˆbj| ≤ (32K − 1)/2. In the unramified local domain Z3[X]/(f˜ι) with maximal
+
+ideal (3), any true root β(θι)2 = Γ˜︁ satisfies (β − βˆ)(β + βˆ) ≡ 0 (mod 32K ); since 3 ∤ 2βˆ, this forces
+
+β
+
+≡ ±βˆ
+
+(mod 32K ),
+
+and
+
+|bj|, |ˆbj|
+
+<
+
+1 2
+
+32K
+
+forces
+
+β(X) = ±βˆ(X)
+
+in
+
+Z[X ].
+
+Finally,
+
+compute
+
+Γ˜︁ (X )
+
+sequentially in Z[X]/(f˜ι) and test |ˆbj| ≤ 2Bbit and βˆ(X)2 ≡ Γ˜︁(X) (mod f˜ι), returning βˆ(X) if true
+
+and NOT_SQUARE otherwise. Each linear-factor update multiplies O(d) coefficients of O(Bbit) bits by
+
+O(ln N + d ln M )-bit integers, taking total time O(d3Bb2it) and space O(d2Bbit).
+
+Lemma 5.3 (Transcript-symmetric Dixon congruence-of-squares fruitfulness). Let N ≥ 15 be an
+
+odd integer with k := ω(N ) ≥ 2 distinct prime divisors, put GN := (Z/N Z)×, and let Mcap ∈ N.
+
+Draw z1, . . . , zMcap independently from Unif(GN ), and set wm := zm2 mod N (1 ≤ m ≤ Mcap). Let
+
+Bblind be any randomized procedure taking (N, w1, . . . , wMcap) and an independent random string ω′, returning either FAIL or a pair (T, Y ) with ∅ ̸= T ⊆ {1, . . . , Mcap} and Y ∈ GN satisfying
+
+Y2
+
+≡
+
+∏︁
+m∈T
+
+wm
+
+(mod
+
+N ).
+
+Putting
+
+Z
+
+:=
+
+∏︁
+m∈T
+
+zm
+
+mod N ,
+
+for
+
+every
+
+(w1, . . . , wMcap , ω′)
+
+on
+
+which
+
+Bblind outputs (T, Y ),
+
+Pr [︁1
+z1,...,zMcap
+
+<
+
+gcd(Z
+
+−
+
+Y, N)
+
+<
+
+N
+
+⃓ ⃓
+
+w1, . . . , wMcap , ω′]︁
+
+=
+
+1 − 21−k
+
+≥
+
+1 2
+
+.
+
+Proof. Condition on any fixed (w1, . . . , wMcap, ω′) for which Bblind outputs (T, Y ); then (T, Y ) is
+
+fixed and T ̸= ∅. Because x →↦ x2 mod N is a group homomorphism GN → QN with kernel
+
+µ2(Z/N Z) := {ε ∈ GN : ε2 ≡ 1 (mod N )}, conditioned on (w1, . . . , wMcap, ω′) the variables
+
+z1, . . . , zMcap remain mutually independent, each uniform on its µ2(Z/N Z)-coset {x ∈ GN : x2 ≡ wm
+
+(mod N )}. Pick m∗ ∈ T and condition further on (zm)m∈T \{m∗}. As zm∗ traverses its coset uniformly,
+
+ε := ZY −1 mod N traverses µ2(Z/N Z) uniformly.
+
+By
+
+the
+
+Chinese
+
+remainder
+
+theorem,
+
+GN
+
+=∼
+
+∏︁k
+i=1
+
+(Z/pei i
+
+Z)×
+
+with
+
+each
+
+pi
+
+odd,
+
+so
+
+µ2(Z/pei i Z)
+
+=
+
+{±1} and |µ2(Z/N Z)| = 2k. Whenever ε ∈ µ2(Z/N Z) \ {1, −1} (probability 1 − 21−k ≥ 1/2),
+
+there exist indices i, j with ε ≡ 1 (mod piei) (giving piei | (Z − Y )) and ε ≡ −1 (mod pjej ) (giving
+
+pjej ∤ (Z − Y ) since pj is odd and pj ∤ Y ). Thus 1 < pei i ≤ gcd(Z − Y, N ) < N .
+
+6 Complete Algorithm and Proof of Theorem 1.1
+We now assemble all components into a single uniform zero-error Las Vegas multitape Turing machine M (Definition 6.1) and prove Theorem 1.1 in four steps: zero-error finite termination on all N ≥ 2, worst-case deterministic workspace LN [1/3, 40], constant outer-phase success probability > 1/3, and strong-induction expected runtime LN [1/3, 105].
+Definition 6.1 (The uniform Las Vegas factoring machine M). Define two mutually recursive zero-error procedures on a uniform probabilistic multitape Turing machine: Factor(N ) (which takes any integer N ≥ 2 and returns its sorted certified prime-power factorization) and SingleSplit(N ) (which takes any odd composite non-prime-power integer N > Nalg free of prime factors ≤ B and returns a certified divisor 1 < d∗ < N ).
+Procedure Factor(N ): (1) If N ≤ Nalg = 210000, factor N completely by deterministic trial division up to N , certify each prime factor by AKS, check that the product equals N , and return. (2) Strip off 2v2(N). Initialize a worklist W := {N/2v2(N)} (if > 1) and a multiset O of certified primes holding v2(N ) copies of 2. While W ≠ ∅, pop an element N1 ∈ W:
+
+44
+
+• Extract N1 = N2k2 deterministically (Section 2.1; k2 ∈ N, N2 ≥ 3 not a perfect power). Test N2 by AKS; if prime, insert k2 copies of N2 into O and continue.
+
+• If N2 ≤ Nalg, set d∗ := min{t ≥ 3 : t | N2}. Otherwise compute B = B(N2)
+
+(Definition 2.7) and trial-divide N2 by all odd 3 ≤ t ≤ min(B, N2 − 2). If a divisor
+
+1 < d∗ < N2 is found, push k2 copies of d∗ and k2 copies of N2/d∗ onto W and continue.
+
+• Otherwise invoke d∗ ← SingleSplit(N2), verify deterministically that 1 < d∗ < N2 and
+
+d∗ | N2, and push k2 copies of d∗ and k2 copies of N2/d∗ onto W.
+
+(3) Sort and group O as p1e1 · · · pekk , verify AKS primality of each pi and exact multiplication
+
+∏︁k
+i=1
+
+piei
+
+=
+
+N,
+
+and
+
+return.
+
+Procedure SingleSplit(N ): Compute the parameters of Definition 2.7 and test ParamsValid(N ). If ParamsValid(N ) is false, find and return min{t ≥ 3 : t | N } by deterministic trial division. Otherwise, run the randomized outer-phase loop below interleaved step-for-step (1 transition for 1 transition) with a deterministic background thread performing trial division of N by odd integers 3, 5, 7, . . . , N − 2. Whichever thread first finds d∗ ∈ (1, N ) with d∗ | N halts both threads and returns d∗. Each iteration of the outer-phase loop overwrites its phase workspace (capping every elementary uniform-integer draw at ⌈10(Lˆ︁1 + 1)2⌉ attempts and restarting on timeout) and executes five steps:
+
+Step 1. Base pair and polynomial setup. Draw (g0, g1) ∼ Unif(Gbox) (Lemma 4.3; capped at
+
+⌈103(Lˆ︁1 +1)2⌉ proposals), draw a monic irreducible h0 ∈ F3[X] of odd degree d (Section 2.1;
+
+capped at ⌈20d(Lˆ︁1 + 1)2⌉ proposals), and draw c˜(1), c˜(2) independently from Palg via
+
+Lemma 4.2(2) (capping each LLL-box rejection loop at ⌈10(Lˆ︁1 + 1)2⌉ proposals), restarting
+
+the phase gcd(cι,d, N
+
+)onanadnyg∗′ ti:m=egocudt(.g1dS−e1tf˜ι′f(ιcι:,d=mfNc˜)(ι,)N(ι);
+
+= if
+
+1, 2). either
+
+For lies
+
+ι ∈ {1, 2}, compute in (1, N ), return it,
+
+g∗ := and if
+
+either equals N , restart the phase.
+
+Step 2. Factor base and quadratic characters. Enumerate all primes p ≤ B by trial division. For each ι ∈ {1, 2} and each prime p ≤ B with p ∤ cι,d, enumerate all roots s ∈ {0, . . . , p − 1} of f˜ι(s) ≡ 0 (mod p) to build the degree-1 factor base Fι(B) (|Fι(B)| ≤ dπ(B)). Sample 2Lch character pairs (ℓι,j, sι,j) ∈ Ich(ι) (ι ∈ {1, 2}, 1 ≤ j ≤ Lch) via Lemma 5.1(3) (capped at ⌈exp(2Λˆ︁1/3)⌉ proposals and ⌈20d(Lˆ︁1 + 1)2⌉ Cantor–Zassenhaus splits; restart on timeout). Set Drow := 3 + π(B) + |F1(B)| + |F2(B)| + 2Lch and Rtot := Drow + 3.
+Step 3. Blinded relation collection and descent. Set Mcap := ⌈8Rtot exp(3.1 Λˆ︁1/3)⌉. For m = 1, . . . , Mcap (stopping early once Rtot relations have been accepted):
+
+(a) Draw zm ∼ Unif({1, . . . , N − 1}). If g∗ := gcd(zm, N ) > 1, return g∗ (note 1 <
+
+g∗ < N ). Store zm ∈ GN in a sealed array not read until Step 5, and compute
+
+wm := zm2 mod N .
+
+(b) Blind smoothing of wm. Run Lagrange–Gauss reduction (Proposition 2.3(1)) on
+
+Lwm = {(x, y) ∈ Z2 : x ≡ wmy (mod N )} to find a shortest nonzero vector (x1, y1)
+
+with x1 > 0. it lies in (1, N
+
+Compute ). Check
+
+2g∗≤:=x1g, cyd1 (≤x1⌊, N12 √)Nan⌋dangd∗′
+
+:= g∗
+
+gcd(y1, = g∗′ =
+
+N 1
+
+), returning either if (else reject m). Call
+
+Factor(x1)
+
+and
+
+Factor(y1),
+
+and
+
+verify
+
+that
+
+x1
+
+=
+
+∏︁
+q0∈Am
+
+q0
+
+and
+
+y1
+
+=
+
+∏︁
+q0∈Bm
+
+q0
+
+for disjoint r0-element sets Am, Bm ⊆ P0(g0, g1) disjoint from {p : p | c1,dc2,d} (else
+
+reject m).
+
+(c) Tree descent and sign assembly. For each q0 ∈ Am ∪ Bm, run DescentTree(q0) (Definition 4.5; if SPLIT(g∗) is returned, verify and return g∗; if FAIL is returned, abort and reject m). If all 2r0 trees succeed, accept m: assign sign σ = +1 to each
+
+45
+
+root q0 ∈ Am (contributing γ1(a0)+1) and σ = −1 to each root q0 ∈ Bm (contributing
+
+γ1(a0)−1). Inductively, at every child AlgNode(ι, q, rq) entered from a parent whose
+
+side-ι factor carried sign σpar ∈ {±1}, apply 1 ≡ cι,dcι−′,1dφι(γι(a))−1φι′(γι′(a))
+
+(mod N ) with exponent σpar: append (a, −σpar) to side ι and (a, +σpar) to side ι′,
+
+passing −σpar to recursive children on side ι and +σpar to recursive children on side ι′.
+
+Let ((am,ι,ν , bm,ι,ν ), σm,ι,ν )νM=m1,ι (σm,ι,ν ∈ {±1}) be the resulting list on side ι, rep-
+
+resenting
+
+Γm,ι
+
+:=
+
+∏︁Mm,ι
+ν=1
+
+γι(am,ι,ν ,
+
+bm,ι,ν )σm,ι,ν
+
+∈
+
+Kι×.
+
+Record
+
+these
+
+lists,
+
+the
+
+integer
+
+exponents em,1, em,2, em,g, (um,p)p≤B ∈ Z satisfying
+
+(︄
+
+)︄
+
+wm ≡ ce1m ,d,1 c2em ,d,2 g1em,g ∏︂ pum,p φ1(Γm,1) φ2(Γm,2)
+
+p≤B
+
+(mod N ),
+
+(6.1)
+
+and the parity vector vm ∈ FD2 row consisting of (em,1, em,2, em,g) mod 2, (um,p mod
+
+2)p≤B, (∑︁M ν=m1,ι lp,Aι (γι(am,ι,ν , bm,ι,ν )) mod 2)p∈Fι(B) (read directly via Lemma 5.1(1)),
+
+and
+
+(1∏︁ ν
+
+) . χℓι,j ,sι,j (γι(am,ι,ν ,bm,ι,ν ))=−1 ι,j
+
+If fewer than Rtot trials are accepted after m = Mcap, restart the outer phase.
+
+Step 4. Linear algebra and 3-adic square roots. Let m1 < · · · < mRtot be the accepted indices. By
+
+deterministic F2 Gaussian elimination on the Drow × Rtot matrix [vm1, . . . , vmRtot ] (Rtot =
+
+Drow + 3), compute 3 linearly independent right-nullspace vectors x(1), x(2), x(3) ∈ F2Rtot.
+
+For
+
+each
+
+nonzero
+
+λ
+
+=
+
+(λ1,
+
+λ2,
+
+λ3)
+
+∈
+
+F32
+
+\
+
+{0}
+
+in
+
+lexicographic
+
+order,
+
+set
+
+x
+
+:=
+
+∑︁3
+s=1
+
+λsx(s),
+
+Tx := {mr : xr = 1} ≠ ∅, and
+
+Mm,ι
+Γ˜︁x,ι := f˜ι′(θι)2 ∏︂ ∏︂ γι(am,ι,ν , bm,ι,ν )
+m∈Tx ν=1
+
+(ι = 1, 2),
+
+and invoke Lemma 5.2 on Γ˜︁x,1 and Γ˜︁x,2. Pick the first λ for which both return
+
+βˆ1(X), βˆ2(X) ∈ Z[X] (restart if none succeeds).
+
+Putting
+
+E˜︁s
+
+:=
+
+∑︁
+m∈Tx
+
+em,s
+
+∈
+
+2Z
+
+(s
+
+∈
+
+{1, 2, g})
+
+and
+
+Up
+
+:=
+
+∑︁
+m∈Tx
+
+um,p
+
+∈
+
+2Z
+
+(p
+
+≤
+
+B),
+
+compute
+
+in
+
+GN
+
+(︄
+
+)︄
+
+Y := cE1˜︁,1d/2c2E˜︁,2d/2g1E˜︁g/2 ∏︂ pUp/2
+
+p≤B
+
+2 (︄
+
+∏︂ ×
+
+βˆι(cι,dmN ) f˜ι′(cι,dmN )−1
+
+∏︂
+
+)︄ ∏︂ (︁cι,d(am,ι,ν − bm,ι,ν mN ))︁−1 mod N,
+
+ι=1
+
+m∈Tx ν:σm,ι,ν =−1
+
+and
+
+check
+
+gcd(Y, N ) = 1
+
+and
+
+Y2
+
+≡
+
+∏︁
+m∈Tx
+
+wm
+
+(mod
+
+N)
+
+(restart
+
+if
+
+either
+
+fails).
+
+Step 5. Unsealing and splitting.
+
+Unseal
+
+(zm)m∈Tx ,
+
+compute
+
+Z
+
+:=
+
+∏︁
+m∈Tx
+
+zm
+
+mod N
+
+and
+
+d∗
+
+:=
+
+gcd(Z − Y, N ). If 1 < d∗ < N , return d∗; otherwise restart the outer phase.
+
+Proof of Theorem 1.1. Let N0 > Nalg be the effective threshold of Lemmas 2.8–5.2, enlarged so that all explicit asymptotic inequalities below hold for every N ≥ N0.
+
+Step 1: Zero-error correctness and finite termination on all N ≥ 2. Every prime factor output by
+
+Factor(N )
+
+is
+
+certified
+
+deterministically
+
+by
+
+AKS,
+
+and
+
+∏︁k
+i=1
+
+pei i
+
+=
+
+N
+
+is
+
+verified
+
+directly,
+
+ensuring
+
+zero
+
+error. Every call to SingleSplit(N2) receives an odd composite integer N2 > Nalg, so either the
+
+ParamsValid(N2) fallback or the interleaved background trial-division thread halts deterministically
+
+within C0N2(log2 N2)2 transitions on every coin tape ω ∈ {0, 1}N. Because every split replaces N2
+
+46
+
+by proper divisors d∗, N2/d∗ ≥ 3, Factor(N ) calls SingleSplit at most log2 N times and halts deterministically within C1N (log2 N )3 transitions for every N ≥ 2.
+
+Step 2: Deterministic workspace N2 ∈ (N0, N ] (noting LN2(1/3, c)
+
+bound SM(N ) ≤ ≤ LN (1/3, c) and
+
+⌊L12N√[1N/23⌋,
+
+40]. ≤⌊
+
+1 2
+
+I√nside N ⌋):
+
+SingleSplit(N2)
+
+for
+
+any
+
+• Step 1 uses (ln N )O(1) space; Step 2 uses O(dB ln N ) + LN (1/3, 4) ≤ LN (1/3, 19) space
+
+(Lemma 5.1(3)).
+
+• Step 3 stores at most Rtot ≤ 4dB ≤ LN (1/3, 18.1) accepted relations (each holding signed factor lists of length Mm,ι ≤ 2r0 exp((ln ln N )2) by Lemma 4.6(1), exponents, and vm ∈ FD2 row) plus the sealed (zm)m≤Mcap array of at most Mcap log2 N ≤ LN (1/3, 21.3) bits, totaling O(Rt2ot ln N ) ≤ LN (1/3, 37) bits. Each DescentTree call uses stack depth ≤ ⌈J/2⌉ with
+O(ln N ) bits per frame, overwritten between calls.
+
+• Step 4 performs Gaussian elimination in O(Rt2ot) ≤ LN (1/3, 37) space and calls Lemma 5.2 with Mfac ≤ Rtot · 2r0 exp((ln ln N )2) ≤ LN (1/3, 18.5) (so Bbit ≤ LN (1/3, 18.6)) in space ≤ LN (1/3, 19).
+
+•
+
+Failed 2≤M
+
+outer
+
+≤
+
+⌊
+
+1 2
+
+√phases overwrite N ⌋ and reuses
+
+the same workspace, and every recursive a single recursive tape segment.
+
+call
+
+Factor(M
+
+)
+
+satisfies
+
+Put Csp := max(1, max2≤M≤N0 SM(M )) (finite and effective by Step 1). In Factor(N ) for N > N0, the worklist W and multiset O occupy O((log2 N )2) bits, and each call to SingleSplit(N2)
+
+overwrites the same tape segment, using at most Csp bits if N2 ≤ N0 and at most LN (1/3, 37.4) +
+
+max2≤M
+
+≤⌊
+
+1 2
+
+√ N
+
+⌋
+
+SM
+
+(M
+
+)
+
+bits
+
+if
+
+N0
+
+<
+
+N2
+
+≤
+
+N.
+
+Consequently,
+
+SM(N )
+
+≤
+
+O(︁(log2
+
+N
+
+)2)︁
+
++
+
+(︂ max Csp,
+
+)︂ LN (1/3, 37.4) + 2≤Mm≤a⌊ 21x√N⌋ SM(M )
+
+√
+
+for all N > N0.
+
+Since
+
+Csp
+
+≥
+
+1,
+
+O((log2 N )2) + LN (1/3, 37.4)
+
+≤
+
+1 2
+
+F38(N
+
+),
+
+and
+
+F38
+
+(
+
+1 2
+
+N) ≤
+
+F38(N )2−1/3
+
+≤
+
+1 2
+
+F38(N
+
+)
+
+for
+
+all
+
+N
+
+>
+
+N0,
+
+strong
+
+induction
+
+on
+
+N
+
+≥
+
+2
+
+gives
+
+SM(N )
+
+≤
+
+CspF38(N ),
+
+proving SM(N ) ≤ LN [1/3, 38] ≤ LN [1/3, 40].
+
+Step 3: Outer-phase success probability for N ≥ N0. Let N ≥ N0 be odd, composite, not a prime power (ω(N ) ≥ 2), and free of prime factors ≤ B; then ParamsValid(N ) holds by Lemma 2.8.
+
+Preemption by the background thread or any gcd ∈ (1, N ) split immediately succeeds, so it suffices
+
+to lower-bound the probability that the randomized thread finds 1 < d∗ < N .
+
+By Lemmas 4.2(2), 4.3, and 4.6(2), Step 1 finishes without timeout and produces (g0, g1, f1, f2)
+
+satisfying
+
+gcd(cι,df˜ι′(cι,dmN ), N )
+
+=
+
+1
+
+and
+
+|Qgood|
+
+≥
+
+3 4
+
+|P0
+
+(g0,
+
+g1)|
+
+with
+
+probability
+
+≥
+
+9 10
+
+·
+
+9 10
+
+− o(1)
+
+≥
+
+3 4
+
+.
+
+Condition on such a tuple.
+
+By Lemma 5.1(3), Step 2 finishes without timeout and yields
+
+dimF2 (E1
+
+×
+
+E2)
+
+≤
+
+2
+
+with
+
+probability
+
+≥
+
+98 100
+
+;
+
+condition
+
+on
+
+this
+
+event
+
+as
+
+well.
+
+View the Mcap independent capped draws z1, . . . , zMcap from {1, . . . , N − 1} as pre-sampled
+
+(inspected only up to the stopping index of Step 3). All Mcap draws succeed without coin timeout
+
+with probability ≥ 1 − Mcap2−10(ln N)2 = 1 − o(1). Condition on this event and on the unit-
+
+indicator vector u := (1gcd(zm,N)=1)mM=ca1p , and set m0 := min({m ≤ Mcap : um = 0} ∪ {Mcap + 1}).
+
+Conditioned on u, the residues z1, . . . , zm0−1 are exact i.i.d. samples from Unif(GN ), independent of all blind-smoothing and descent coins ω′.
+
+By
+
+For each 1 ≤ m ≤ m0 − 1, apply Proposition 2.3(2) Lemma 2.8(1) and Proposition 2.6(1), MQ = |Qgood|
+
+with s = 1
+
+≥
+
+3Q0 10 ln Q0
+
+≥
+
+∈ QN 8r0 ≥
+
+and Q 16, Q0r0
+
+= ≤
+
+Q21 √goNod,.
+
+Q02r0
+
+≥
+
+1 8
+
+N
+
+,
+
+(︁2r0)︁(︁MQ)︁
+r0 2r0
+
+≥
+
+(
+
+Q0 4r0 ln
+
+Q0
+
+)2r0
+
+,
+
+and
+
+1 |QN |
+
+=
+
+2ω(N ) φ(N )
+
+= N −1+o(1). √
+
+Hence (x1, y1) factors
+
+into
+
+disjoint
+
+r0-subsets
+
+Am, Bm
+
+⊆
+
+Qgood
+
+(so
+
+2
+
+≤
+
+x1, y1
+
+≤
+
+⌊
+
+1 2
+
+N ⌋) with probability at least
+
+47
+
+1 8
+
+(4r0
+
+ln
+
+Q0)−2r0
+
+− N −1/2+o(1)
+
+≥
+
+LN (1/3, −3.05).
+
+Because Factor has zero error, its returned
+
+factorizations depend solely on wm. Given Am, Bm ⊆ Qgood, all 2r0 calls to DescentTree succeed
+
+simultaneously with probability at least 1 − 2r0(ln N )−2
+
+≥
+
+3 4
+
+by the union bound.
+
+Thus, when
+
+m0 = Mcap + 1, each trial m succeeds (or splits N directly) independently with probability
+
+≥
+
+3 4
+
+LN
+
+(1/3,
+
+−3.05)
+
+≥
+
+2 exp(−3.1 Λˆ︁1/3),
+
+giving
+
+E[Sacc]
+
+≥
+
+16Rtot
+
+and
+
+Pr[Sacc
+
+<
+
+Rtot
+
+|
+
+u]
+
+≤
+
+16 152 Rtot
+
+<
+
+1 100
+
+by
+
+Chebyshev’s
+
+inequality.
+
+Suppose Rtot relations are accepted within {1, . . . , m0−1} without an earlier direct split. For every
+
+accepted relation m, every ι ∈ {1, 2}, and every prime p > B with p ∤ cι,d, each degree-1 maximal ideal
+
+p = (p, θι − (cι,drp mod p)) receiving an odd valuation σparvp(C) spawned a child AlgNode(ι, p, rp)
+
+whose accepted pair a ∈ Λp,rp ∩ Bp satisfied fι(a) = pCι with P +(Cι) ≤ y(j) < p. By Lemma 5.1(1), this child contributes −σparlp,Aι(γι(a)) = −σpar at p and 0 at every other p′ ∋ p, leaving even total
+
+valuation σpar(vp(C) − 1); degree-> 1 ideals over p ∤ cι,d have lp′,Aι(γι(a)) = 0 identically. Hence
+
+ΓTx,ι
+
+:=
+
+∏︁
+m∈Tx
+
+Γm,ι
+
+∈
+
+VA′ ι
+
+for
+
+every
+
+x
+
+=
+
+∑︁3
+s=1
+
+λsx(s)
+
+,
+
+and
+
+the
+
+map
+
+λ
+
+↦→
+
+([ΓTx,1], [ΓTx,2])
+
+is
+
+an
+
+F2-linear homomorphism F32 → E1 × E2.
+
+Since dimF2(E1 × E2) ≤ 2 < 3, some nonzero λ∗ ∈ F23 \ {0} maps to (0, 0), giving ΓTx,ι ∈ (Kι×)2
+
+and hence
+
+(︄
+
+)︄2
+
+Γ˜︁x,ι = f˜ι′(θι) ∏︂
+
+∏︂ γι(am,ι,ν , bm,ι,ν ) ΓTx,ι ∈ (Kι×)2
+
+m∈Tx ν:σm,ι,ν =−1
+
+(ι = 1, 2).
+
+By Lemma 5.2, Step 4 deterministically returns βˆ1, βˆ2 ∈ Z[X] with βˆι(θι)2 = Γ˜︁x,ι. Every factor
+
+inverted in Y
+
+is coprime to N , so applying φ1, φ2
+
+to (6.1) yields Y
+
+∈ GN
+
+with
+
+Y
+
+2
+
+≡
+
+∏︁
+m∈Tx
+
+wm
+
+(mod N ). Because Steps 3–4 prior to index m0 inspect only (w1, . . . , wm0−1) and ω′, Lemma 5.3
+
+gives
+
+conditional
+
+split
+
+probability
+
+1 − 21−ω(N)
+
+≥
+
+1 2
+
+.
+
+On
+
+the
+
+other
+
+hand,
+
+if
+
+m0
+
+≤
+
+Mcap
+
+and
+
+fewer
+
+than
+
+Rtot relations are accepted before m0, then trial m0 immediately returns gcd(zm0, N ) ∈ (1, N ) with
+
+probability
+
+1.
+
+Thus,
+
+for
+
+every
+
+u,
+
+the
+
+conditional
+
+split
+
+probability
+
+is
+
+at
+
+least
+
+99 100
+
+·
+
+1 2
+
+.
+
+Overall,
+
+each
+
+outer
+
+phase
+
+splits
+
+N
+
+independently
+
+with
+
+probability
+
+at
+
+least
+
+3 4
+
+·
+
+98 100
+
+·
+
+99 100
+
+·
+
+1 2
+
+− o(1)
+
+>
+
+1 3
+
+,
+
+terminating
+
+in at most 3 expected phases.
+
+Step 4: Strong-induction expected runtime bound Eω[TM(N ; ω)] ≤ LN [1/3, 105]. Set Ctime := max(1, max2≤M≤N0 Eω[TM(M ; ω)]) < ∞ (effective by Step 1). We prove
+
+Eω[︁TM(N ; ω)]︁ ≤ Ctime (log2 N ) F104(N ) (∀N ≥ 2)
+
+by strong induction on N . The base range 2 ≤ N ≤ N0 is immediate. Fix N > N0 and assume the
+
+bound for all 2 ≤ M < N .
+
+In Factor(N ), splitting a composite worklist item N1 = N2k2 into k2 copies of d∗ and k2 copies
+
+of
+
+N2/d∗
+
+decreases
+
+the
+
+nonnegative
+
+potential
+
+∑︁
+x∈W
+
+(Ω(x)
+
+−
+
+1)
+
+≤
+
+Ω(N ) − 1
+
+<
+
+log2 N
+
+by
+
+2k2 − 1
+
+≥
+
+1.
+
+Hence SingleSplit is called at most Ω(N ) − 1 < log2 N times, and at most 2Ω(N ) − 1 < 2 log2 N
+
+worklist items are ever popped. For every worklist item N2 ≤ N , since Λ1/3(N2) ≤ Λ1/3(N )
+
+and |Λˆ︁ 1/3 − Λ1/3| ≤ 2−20, we have B(N2) ≤ e18·2−19B(N ) + 2 ≤ 2B(N ). Across all < 2 log2 N
+
+worklist items, preprocessing, perfect-power tests, AKS certifications, and trial divisions up to
+
+B(N2) ≤ 2B(N ) cost at most LN (1/3, 19), and calls to SingleSplit(N2) with N2 ≤ N0 cost at
+
+most
+
+Ctime.
+
+It
+
+therefore
+
+suffices
+
+to
+
+show
+
+E[TSingleSplit(N )]
+
+≤
+
+1 2
+
+CtimeF104(N
+
+)
+
+for
+
+every
+
+valid
+
+input
+
+N > N0.
+
+Uniformly over all tuples (g0, g1, f1, f2), one outer phase of SingleSplit(N ) has expected cost:
+
+• Steps 1 and 2: Step 1 uses (ln N )O(1) bit operations; enumerating Fι(B) uses O(dB2(ln N )2) ≤ LN (1/3, 36.5); character sampling in Step 2 uses ≤ LN (1/3, 8) (Lemma 5.1(3)); total ≤ LN (1/3, 37).
+
+48
+
+• Step 3 (smooth-ratio calls): A√t most Mcap ≤ LN (1/3, 21.15) iterations, each calling Factor on
+
+at most two 82.56, each
+
+integers in call costs
+
+[2, at
+
+⌊
+
+1 2
+
+N ⌋]. By the
+
+most Ctime(log2
+
+induction
+
+N
+
+)F104
+
+(
+
+1 2
+
+√hypothesis and 104·2−1/3 = 82.5448 . . . N ) ≤ CtimeLN (1/3, 82.56), totaling
+
+< at
+
+most 2McapCtimeLN (1/3, 82.56) ≤ CtimeLN (1/3, 103.72).
+
+• Step 3 (descent trees): At most 2r0Mcap calls to DescentTree, each visiting at most exp((ln ln N )2) nodes (Lemma 4.6(1)), running at most Ttry ≤ LN (1/3, 2.05) trials per node, and calling Factor on at most r + 3 ≤ ln ln N integers in [2, N 1/10] per trial. By the induction hypothesis and 104 · 10−1/3 < 48.28, each call costs at most CtimeLN (1/3, 48.30), totaling at
+most CtimeLN (1/3, 21.15 + 2.05 + 48.30 + 0.1) = CtimeLN (1/3, 71.60).
+• Steps 4 and 5: Gaussian elimination takes O(Rt3ot) ≤ LN (1/3, 55), at most 14 invocations of Lemma 5.2 take ≤ LN (1/3, 38), and evaluating Y, Z, gcd(Z − Y, N ) takes ≤ LN (1/3, 19).
+
+Multiplying by 2 for step-for-step interleaving with background trial division and by at most 3
+
+expected outer phases (Wald’s identity) yields
+
+E[︁TSingleSplit(N )]︁
+
+≤
+
+6CtimeLN (1/3, 103.75)
+
+≤
+
+1 2
+
+CtimeF104
+
+(N
+
+),
+
+closing the strong induction and proving Eω[TM(N ; ω)] ≤ Ctime(log2 N )F104(N ) ≤ LN [1/3, 104] ≤ LN [1/3, 105] for all N ≥ 2.
+
+A Proofs of Auxiliary Lattice and Order Propositions
+
+This appendix provides complete, self-contained proofs of Propositions 2.2–2.5.
+
+Proof of Proposition 2.2. Part (1). Consider the homomorphism Zn → Z/N Z sending (h0, . . . , hn−1)
+
+to
+
+∑︁n−1
+s=0
+
+hs
+
+msN
+
+mod
+
+N.
+
+It
+
+is
+
+surjective
+
+(as
+
+(a, 0, . . . , 0)
+
+→ ↦
+
+a
+
+mod
+
+N)
+
+with
+
+kernel
+
+Λn,
+
+so
+
+[Zn
+
+:
+
+Λn]
+
+=
+
+det(Λn) = N .
+
+Put w :=
+
+1 N
+
+(1,
+
+mN
+
+,
+
+.
+
+.
+
+.
+
+,
+
+mnN−1)
+
+∈
+
+Rn.
+
+Since ⟨w, h⟩ ∈ Z for all h ∈ Λn, we have
+
+Zn + Zw ⊆ Λ∗n. Because uw ∈ Zn ⇐⇒ N | u, we obtain
+
+[Zn + Zw : Zn] = N = det(Λn∗ )−1 = [Λ∗n : Zn],
+
+and therefore Λn∗ = Zn + Zw.
+
+Take any y ∈ Λn∗ \ {0}.
+
+If
+
+y
+
+∈
+
+Zn,
+
+then
+
+∥y∥∞
+
+≥
+
+1
+
+>
+
+1 4G
+
+.
+
+Otherwise y = z + uw with
+
+z
+
+∈ Zn
+
+and
+
+u ∈ {1, . . . , N − 1}.
+
+Suppose for
+
+contradiction
+
+that ∥y∥∞
+
+<
+
+1 4G
+
+.
+
+Set
+
+ts
+
+:= N ys ∈ Z
+
+(0 ≤ s ≤ n − 1);
+
+then ts ≡ umNs
+
+(mod N ) and |ts| <
+
+N 4G
+
+<
+
+N 2
+
+.
+
+For each 0 ≤ s ≤ n − 2,
+
+we have
+
+g1ts+1 − g0ts
+
+≡
+
+umNs (g1mN
+
+− g0)
+
+≡
+
+0
+
+(mod
+
+N)
+
+and
+
+|g1ts+1 − g0ts|
+
+<
+
+2G ·
+
+N 4G
+
++ 2G ·
+
+N 4G
+
+=
+
+N,
+
+forcing
+
+g1ts+1 = g0ts in Z. Induction yields g1n−1tn−1 = g0n−1t0. Since gcd(g0n−1, g1n−1) = 1, we get g1n−1 | t0;
+
+combined with |t0| < N/2 < g1n−1, this forces t0 = 0 and u ≡ 0 (mod N ), a contradiction. Hence
+
+∥y∥∞
+
+≥
+
+1 4G
+
+.
+
+Now let (b1, . . . , bn) be any (3/4)-LLL-reduced basis of Λn, and put yn := bn∗ /∥bn∗ ∥22. Since
+
+bn∗ is orthogonal to b1, . . . , bn−1 and ⟨yn, bn⟩ = 1, we have yn ∈ Λ∗n \ {0}, so ∥bn∗ ∥2 = ∥yn∥2−1 ≤
+
+∥yn∥∞ −1 ≤ 4G. Because ∥bm∗ ∥22 ≤ 2∥bm∗ +1∥22, downward induction gives ∥b∗m∥22 ≤ 2n−m(4G)2 for
+
+1 ≤ m ≤ n. Using |µj,m| ≤ 1/2, we obtain for every 1 ≤ j ≤ n,
+
+j−1
+∥bj ∥22 = ∥bj∗∥22 + ∑︂ µ2j,m∥b∗m∥22
+
+m=1
+
+≤
+
+(︃ 2n−j
+
++
+
+1 4
+
+(︁2n
+
+−
+
+)︃ 2n−j+1)︁ (4G)2
+
+=
+
+(︁2n−2
+
++
+
+2n−j−1)︁(4G)2
+
+≤
+
+2n−1(4G)2,
+
+49
+
+so ∥bj ∥2 ≤ 2(n+3)/2G.
+
+Every z ∈ Pn satisfies ∥z∥∞ ≤ ∥z∥2 ≤
+
+1 2
+
+∑︁n
+j=1
+
+∥bj
+
+∥2
+
+≤
+
+n2(n+1)/2G,
+
+and
+
+Voln(Pn) = det(Λn) = N .
+
+Part (2). Apply part (1) with n = d0 (using g1d0−1 > N/2) to obtain Pd0 with Vold0(Pd0) = N
+
+and supz∈Pd0 ∥z∥∞ ≤ η = d02(d0+1)/2G. Since d0 ≥ 2 and G ≥ 2, we have η > 11 > 1. Note that
+
+Ld0,N (rN )
+
+=
+
+c(0)
+
++ Λd0
+
+with
+
+c(0)
+
+:=
+
+(rN , 0, . . . , 0),
+
+and
+
+set
+
+B0(r)
+
+:=
+
+∏︁d0−1
+i=0
+
+[Ai
+
+−
+
+r, Bi
+
++ r].
+
+Tile Rd0 by the disjoint translates c + Pd0 (c ∈ Ld0,N (rN )) and also by the unit cubes z +
+
+[−1/2, 1/2)d0
+
+(z
+
+∈
+
+Zd0 ).
+
+Since
+
+1 2
+
+<
+
+η:
+
+• every c ∈ Ld0,N (rN ) ∩ B0 has c + Pd0 ⊆ B0(+η), and every z ∈ Zd0 with (z + [−1/2, 1/2)d0) ∩ B0(+η) ≠ ∅ lies in B0(+2η), giving N |Ld0,N (rN ) ∩ B0| ≤ Vold0 (B0(+η)) ≤ |Zd0 ∩ B0(+2η)|;
+• conversely, (Zd0 ∩ B0(−2η)) + [−1/2, 1/2)d0 ⊆ B0(−η), and every x ∈ B0(−η) lies in c + Pd0 for a unique c ∈ Ld0,N (rN ) ∩ B0, giving |Zd0 ∩ B0(−2η)| ≤ Vold0 (B0(−η)) ≤ N |Ld0,N (rN ) ∩ B0|.
+
+Write Wi := Bi − Ai ≥ Wmin ≥ 16d0η. For each coordinate i, |[Ai − 2η, Bi + 2η] ∩ Z| ≤ Wi + 1 + 4η ≤
+
+(Wi + 1)e4η/Wmin .
+
+Setting
+
+x
+
+:=
+
+4d0η Wmin
+
+≤
+
+1 4
+
+,
+
+we
+
+have
+
+ex − 1
+
+≤
+
+x
+
+∑︁∞
+m=0
+
+4−m
+
+=
+
+4 3
+
+x
+
+=
+
+16d0η 3Wmin
+
+,
+
+so
+
+|Zd0
+
+∩ B0(+2η)|
+
+≤
+
+M0(1 +
+
+16d0η 3Wmin
+
+).
+
+Similarly, since η > 1 and Wi > 4η, |[Ai + 2η, Bi − 2η] ∩
+
+Z|
+
+≥
+
+Wi
+
+−
+
+4η
+
+−
+
+1
+
+=
+
+(Wi
+
++
+
+1)
+
+−
+
+(4η
+
++
+
+2)
+
+≥
+
+(Wi
+
++
+
+1)(1
+
+−
+
+6η Wmin
+
+),
+
+so
+
+Bernoulli’s
+
+inequality
+
+yields
+
+|Zd0
+
+∩ B0(−2η)|
+
+≥
+
+M0(1 −
+
+6d0η Wmin
+
+).
+
+Dividing
+
+by
+
+N
+
+gives
+
+(2).
+
+Proof of Proposition 2.3. Part (1). Order the input basis so ∥w1∥2 ≤ ∥w2∥2, and repeat: set
+
+k
+
+:=
+
+⌊⟨w1, w2⟩/∥w1∥22 +
+
+1 2
+
+⌋
+
+∈
+
+Z
+
+and
+
+w2′
+
+:=
+
+w2 − kw1,
+
+so
+
+|⟨w1, w2′ ⟩|
+
+≤
+
+1 2
+
+∥w1∥22
+
+.
+
+If
+
+∥w2′ ∥2
+
+≥
+
+∥w1∥2,
+
+halt
+
+and return (w1, w2′ ); otherwise swap (w1, w2) ← (w2′ , w1) and continue.
+
+Suppose
+
+a
+
+non-halting
+
+step
+
+satisfies
+
+∥w2′ ∥22
+
+>
+
+1 3
+
+∥w1
+
+∥22.
+
+In
+
+the
+
+immediately
+
+following
+
+iteration,
+
+|⟨w2′ , w1⟩| ≤
+
+1 2
+
+∥w1∥22
+
+<
+
+3 2
+
+∥w2′ ∥22,
+
+so
+
+the
+
+next
+
+rounding
+
+integer
+
+k′
+
+lies
+
+in
+
+{−1, 0, 1}.
+
+If
+
+k′
+
+= 0,
+
+then
+
+∥w1∥2 > ∥w2′ ∥2 halts immediately; if k′ = ±1, then w1′ := w1 − k′w2′ obeys ∥w1′ ∥22 = ∥w1∥22 −
+
+2|⟨w1, w2′ ⟩| + ∥w2′ ∥22 ≥ ∥w2′ ∥22 (since 2|⟨w1, w2′ ⟩| ≤ ∥w1∥22), which also halts immediately. Hence every
+
+non-final
+
+swap
+
+shrinks
+
+∥w2′ ∥22
+
+≤
+
+1 3
+
+∥w1
+
+∥22,
+
+capping
+
+the
+
+iteration
+
+count
+
+at
+
+2 + log3(B02).
+
+All
+
+vectors
+
+remain bounded in norm by B0, so each step takes O((ln B0)2) bit operations and O(ln B0) space,
+
+giving total time O((ln B0)3) and space O(ln B0).
+
+For any reduced basis (v1, v2), we have |⟨v1, v2⟩| ≤
+
+1 2
+
+∥v1∥22
+
+≤
+
+1 2
+
+∥v1∥2∥v2∥2.
+
+By the AM–GM
+
+inequality,
+
+|x1x2| ∥v1∥2∥v2∥2
+
+≤
+
+1 2
+
+(︁x12∥v1∥22
+
++
+
+x22∥v2∥22)︁,
+
+and
+
+therefore
+
+∥x1v1
+
++
+
+x2v2∥22
+
+≥
+
+x12∥v1∥22
+
++
+
+x22∥v2∥22
+
+−
+
+|x1x2| ∥v1∥2∥v2∥2
+
+≥
+
+1 2
+
+(︁x21∥v1∥22
+
++
+
+x22∥v2∥22)︁.
+
+Now take any integers x1, x2 with x2 ̸= 0:
+
+• if x1 = 0, then ∥x2v2∥2 ≥ ∥v2∥2; • if |x1| ≥ |x2| ≥ 1, then 2|⟨v1, v2⟩| ≤ ∥v1∥22 yields ∥x1v1 + x2v2∥22 ≥ x22∥v2∥22 + |x1|(|x1| −
+|x2|)∥v1∥22 ≥ ∥v2∥22; • if |x2| > |x1| ≥ 1, then |x1x2| − x12 > 0 and ∥v1∥22 ≤ ∥v2∥22 yield ∥x1v1 + x2v2∥22 ≥ x22∥v2∥22 −
+(|x1x2| − x21)∥v1∥22 ≥ (x22 − |x1x2| + x12)∥v2∥22 ≥ ∥v2∥22.
+
+Thus every vector in Λ \ Zv1 has norm ≥ ∥v2∥2, while every nonzero vector in Zv1 has norm
+
+≥ ∥v1∥2. This proves ∥v1∥2 = λ1(Λ) and ∥v2∥2 = λ2(Λ). Finally, det(Λ)2 = ∥v1∥22∥v2∥22 − ⟨v1, v2⟩2 ∈
+
+[
+
+3 4
+
+∥v1∥22∥v2∥22,
+
+∥v1∥22∥v2∥22].
+
+Part (2). Because N is odd, GN /QN is an elementary abelian 2-group of order 2ω(N). For disjoint
+
+r0-element
+
+subsets
+
+A, B
+
+⊆
+
+Q,
+
+(∏︁p∈A p)(∏︁q∈B q)−1
+
+∈
+
+QN
+
+holds
+
+if
+
+and
+
+only
+
+if
+
+∏︁
+p∈A⊔B
+
+p
+
+∈
+
+QN .
+
+Each
+
+2r0-element
+
+subset
+
+U
+
+⊆
+
+Q
+
+splits
+
+into
+
+(︁2r0)︁
+r0
+
+ordered
+
+pairs
+
+(A, B),
+
+so
+
+letting
+
+N (Q, r0)
+
+denote
+
+50
+
+the number of ordered disjoint pairs (A, B) with (∏︁p∈A p)(∏︁q∈B q)−1 mod N ∈ QN , character orthogonality on GN /QN gives
+
+N (Q, r0)
+(︁2r0)︁
+r0
+
+=
+
+1 |GN /QN |
+
+∑︂
+χ∈Gˆ N /︂QN
+
+∑︂ ∏︂
+U ⊆Q p∈U |U |=2r0
+
+χ(p).
+
+The trivial character χ = 1 contributes (︁M2rQ0 )︁. Fix any nontrivial χ ∈ GˆN /︂QN , list (χ(p))p∈Q as w =
+
+(w1, . . . , wMQ) ∈ {+1, −1}MQ,
+
+and
+
+put
+
+e2r0 (w)
+
+:=
+
+∑︁
+|U |=2r0
+
+∏︁
+i∈U
+
+wi.
+
+Let
+
+M+
+
+:= #{i : wi
+
+= +1},
+
+M− := MQ − M+, s1 := M+ − M−, K := min(M+, M−) = (MQ − |s1|)/2, and ϵ := +1 if s1 ≥ 0
+
+else −1. In Z[Z],
+
+MQ
+∑︂ ek(w)Zk = (1 + Z)M+ (1 − Z)M− = (1 − Z2)K (1 + ϵZ)|s1|.
+k=0
+
+Extracting the coefficient of Z2r0 (using ϵ2r0−2j = +1) gives e2r0(w) = ∑︁jr0=0(−1)jaj with aj :=
+
+(︁K)︁(︁ |s1| )︁
+j 2r0−2j
+
+≥
+
+0:
+
+√
+
+• Case 1: |s1| ≥ 2r0 + 2r0 MQ. If aj+1 > 0 (0 ≤ j ≤ r0 − 1), then aj > 0 and
+
+aj+1 aj
+
+=
+
+K −j j+1
+
+·
+
+(2r0 − 2j)(2r0 − 2j − 1) (|s1| − 2r0 + 2j + 2)(|s1| − 2r0 + 2j
+
++ 1)
+
+≤
+
+MQ 2
+
+·
+
+4r02 (|s1| − 2r0)2
+
+≤
+
+1 2
+
+<
+
+1.
+
+Hence aj+1 ≤ aj for all j, and pairing adjacent terms gives e2r0(w) = ∑︁⌊h(=r00−1)/2⌋(a2h −
+
+a2h+1) + 12|r0 ar0 ≥ 0. √
+
+√
+
+√
+
+• Case 2: |s1| < 2r0 + 2r0 MQ. Since MQ ≥ 16, we have MQ ≥ 4, so |s1| < 3r0 MQ. Using
+
+(︁n)︁
+k
+
+≤
+
+nk/k!,
+
+|e2r0 (w)|
+
+≤
+
+r0
+∑︂
+j=0
+
+Kj j!
+
+·
+
+(3r0
+
+√ MQ
+
+)2r0
+
+−2j
+
+(2r0 − 2j)!
+
+≤
+
+(︃ ∞ MQr0 ∑︂
+j=0
+
+1 j!
+
+)︃(︃ ∞ ∑︂
+ν=0
+
+(3r0)ν ν!
+
+)︃
+
+=
+
+MQr0
+
+e3r0+1.
+
+Thus
+
+e2r0 (w)
+
+≥
+
+−MQr0 e3r0+1
+
+for
+
+every
+
+nontrivial
+
+χ,
+
+yielding
+
+N (Q, r0)
+
+≥
+
+(︁2rr00)︁(
+
+|GN
+
+1 /QN
+
+|
+
+(︁MQ
+2r0
+
+)︁
+
+−
+
+MQr0 e3r0+1).
+
+As t varies valid pairs (A,
+
+uniformly over GN ,
+
+B),
+
+put
+
+u
+
+:=
+
+∏︁
+p∈A
+
+p
+
+z= and
+
+st2 mod N is uniform on
+
+v
+
+:=
+
+∏︁
+q∈B
+
+q.
+
+Then
+
+gcd(u,
+
+QN . v) =
+
+For 1, 1
+
+each of the ≤ u, v ≤ Q0r0
+
+N (Q√, r0)
+
+≤
+
+1 2
+
+N,
+
+and zA,B := uv−1 mod N ∈ QN . The map (A, B) ↦→ zA,B is injective: if u1v1−1 ≡ u2v2−1 (mod N ),
+
+then
+
+N
+
+|
+
+(u1v2
+
+− u2v1)
+
+with
+
+|u1v2
+
+− u2v1|
+
+<
+
+1 4
+
+N
+
+,
+
+forcing
+
+u1v2
+
+=
+
+u2v1,
+
+hence
+
+(u1, v1)
+
+=
+
+(u2, v2)
+
+and (A1, B1) = (A2, B2) by coprimality and unique prime factorization. Moreover, whenever
+
+z = zA,B, (u, v) ∈ Lz \ {(0, 0)} has ∥(u, v)∥2 ≤ √︁N/2. Any shortest nonzero vector (x1, y1) of Lz
+
+satisfies ∥(x1, y1)∥2 ≤ √︁N/2 and x1v − y1u ≡ 0 (mod N ). By Cauchy–Schwarz, |x1v − y1u| ≤
+
+∥(x1, y1)∥2∥(v, −u)∥2 ≤ N/2 < N , forcing x1v = y1u. Since gcd(u, v) = 1 and ∥(x1, y1)∥2 ≤
+
+∥(u, v)∥2, normalizing x1 > 0 gives (x1, y1) = (u, v). Dividing N (Q, r0) by |QN | and using |GN /QN |·
+
+|QN | = φ(N ) finishes the proof.
+
+Proof of Proposition 2.4. Reversing i ↔ n − i swaps (a, −b) with (−b, a), so we may assume
+
+|b| = C ≥ |a| ≥ 1.
+
+For
+
+0
+
+≤
+
+k
+
+≤
+
+n,
+
+let
+
+q˜︁k
+
+be
+
+the
+
+density
+
+of
+
+∑︁k
+i=0
+
+Uiai(−b)k−i
+
+and
+
+qk(z)
+
+:=
+
+Pr[∑︁ik=0 wiai(−b)k−i = z].
+
+First,
+
+q˜︁0
+
+=
+
+1 2W0
+
+1[−W0
+
+,W0]
+
+is
+
+even,
+
+nonincreasing
+
+on
+
+[0, ∞),
+
+and
+
+bounded
+
+by
+
+1 2W0
+
+.
+
+For k ≥
+
+1,
+
+q˜︁k(x)
+
+=
+
+1 2W0|b|
+
+∫︁ W0
+−W0
+
+q˜︁k−1((x
+
+−
+
+akt)/(−b))
+
+dt
+
+is
+
+continuous.
+
+Because (1[−s1,s1] ∗ 1[−s2,s2])(x) =
+
+51
+
+max(0, min(x+s1, s2)−max(x−s1, −s2)) is even and nonincreasing on [0, ∞), layer-cake integration
+
+shows that even unimodal densities are closed under convolution. Thus q˜︁k is even, nonincreasing on
+
+[0, ∞),
+
+supported
+
+on
+
+[−Rk, Rk],
+
+and
+
+obeys
+
+∥q˜︁k ∥∞
+
+=
+
+q˜︁k(0)
+
+≤
+
+1 |b|
+
+∥q˜︁k−1∥∞
+
+≤
+
+1 2W0
+
+C
+
+k
+
+.
+
+Second,
+
+we prove
+
+|qk(z) − q˜︁k(z)| ≤
+
+εk W0 C k
+
+for |z| ≤ Rk
+
+by
+
+induction on k,
+
+starting
+
+with
+
+ε0
+
+:=
+
+1 4W0
+
+(as
+
+1 2W0
+
+−
+
+1 2W0+1
+
+≤
+
+1 4W02
+
+).
+
+For
+
+k
+
+≥
+
+1
+
+and
+
+|z| ≤ Rk,
+
+since
+
+gcd(ak, |b|)
+
+=
+
+1,
+
+the
+
+integer
+
+solutions
+
+t
+
+∈
+
+[−W0, W0] to akt ≡ z (mod |b|) form an arithmetic progression t0 < t1 < · · · < tMz−1 of step |b| = C
+
+satisfying
+
+t0
+
++ W0
+
+≤
+
+C,
+
+W0
+
+− tMz−1
+
+≤
+
+C,
+
+and
+
+Mz
+
+≤
+
+2W0+1 C
+
++ 1.
+
+Put
+
+g(t)
+
+:=
+
+q˜︁k−1((z
+
+− akt)/(−b))
+
+and ek−1 := qk−1 − q˜︁k−1; then qk(z) =
+
+1 2W0+1
+
+∑︁Mz −1
+m=0
+
+(g(tm)
+
++
+
+ek−1((z
+
+−
+
+aktm)/(−b))).
+
+Because
+
+g
+
+is
+
+unimodal with ∥g∥∞
+
+≤
+
+1 2W0 C k−1
+
+and
+
+total
+
+variation
+
+≤
+
+2∥g∥∞
+
+on
+
+[−W0, W0],
+
+comparing
+
+∫︁ W0
+−W0
+
+g(t)
+
+dt
+
+with
+
+C
+
+∑︁Mz −1
+m=0
+
+g(tm)
+
+across
+
+[−W0,
+
+t0],
+
+[tm,
+
+tm+1],
+
+and
+
+[tMz −1 ,
+
+W0]
+
+incurs
+
+error
+
+at
+
+most
+
+5C ∥g∥∞ ,
+
+giving
+
+⃓⃓q˜︁k(z)
+
+−
+
+1 2W0
+
+∑︁Mz −1
+m=0
+
+g(tm
+
+)⃓⃓
+
+≤
+
+5∥g∥∞ 2W0
+
+≤
+
+5C/(4W0) W0 C k
+
+.
+
+Using C
+
+≤
+
+W0 4n
+
+≤
+
+W0 4
+
+,
+
+we
+
+also
+
+have
+
+(
+
+1 2W0
+
+−
+
+1 2W0
+
++1
+
+)Mz
+
+∥g
+
+∥∞
+
+≤
+
+3/(8W0) W0 C k
+
+and
+
+Mz
+
+εk−1
+
+2W0+1 W0Ck−1
+
+≤
+
+(1 +
+
+C 2W0
+
+)
+
+εk−1 W0 C k
+
+.
+
+Hence εk ≤
+
+(1 +
+
+C 2W0
+
+)εk−1
+
++
+
+2C W0
+
+.
+
+Since
+
+(1 +
+
+C 2W0
+
+)n
+
+≤
+
+e1/8
+
+<
+
+3 2
+
+,
+
+induction
+
+gives
+
+εn
+
+≤
+
+3 2
+
+(
+
+1 4W0
+
++
+
+2nC W0
+
+)
+
+≤
+
+4nC W0
+
+.
+
+Third,
+
+since
+
+q˜︁n
+
+is
+
+even
+
+and
+
+q˜︁n(Rn
+
++
+
+1)
+
+=
+
+0,
+
+we
+
+have
+
+q˜︁n(|z|)
+
+=
+
+∑︁Rn
+R=|z|
+
+∆q˜︁n(R)
+
+and
+
+therefore
+
+∑︁Rn
+z=−Rn
+
+q˜︁n(z)f
+
+(z)
+
+=
+
+∑︁Rn
+R=0
+
+∆q˜︁n(R)
+
+∑︁R
+z=−R
+
+f
+
+(z).
+
+Replacing
+
+qn(z)
+
+by
+
+q˜︁n(z)
+
+alters
+
+Ew[f (Sn(w))]
+
+by
+
+at
+
+most
+
+(2Rn
+
++
+
+1)
+
+4n W02 C n−1
+
+≤
+
+9n(n+1)C W0
+
+(since
+
+Rn
+
+≤ (n + 1)W0Cn
+
+and
+
+(n + 1)W0Cn
+
+≥ 8).
+
+Taking
+
+f ≡ 1 gives the second displayed bound. Finally, summation by parts gives for every integer R0 ≥ 1
+
+(noting ∆q˜︁n(R) = 0 for R > Rn):
+
+R0−1
+∑︂ (2R + 1)∆q˜︁n(R)
+R=0
+
+=
+
+R0−1
+∑︂ q˜︁n(z) − (2R0
+z=−(R0−1)
+
+− 1)q˜︁n(R0)
+
+≤
+
+(2R0
+
+− 1)∥q˜︁n∥∞
+
+≤
+
+R0 W0C
+
+n
+
+.
+
+Proof of Proposition 2.5. Part (1). Because A = Z[θ] is a 1-dimensional Noetherian domain, for
+
+each p ∈ Max(A) and x, y ∈ A \ {0}, the quotient Ap/xAp has finite length, and multiplication
+by x gives the short exact sequence 0 → Ap/yAp → Ap/xyAp → Ap/xAp → 0. Thus lp,A(xy) = lp,A(x) + lp,A(y), which extends uniquely to K× = Frac(A)× via lp,A(x/y) := lp,A(x) − lp,A(y). Since |∆˜ | = [OK : A]2|∆K |, every prime p ∤ ∆˜ obeys p ∤ [OK : A], so A(p) = OK,(p). Every localization OK,P is a discrete valuation ring whose Jordan–Hölder length equals ordP.
+
+Part (2). Let σ1, . . . , σd : K ↪→ C be the complex embeddings of K with σ1 = id, and write θm :=
+
+σm(θ).
+
+Dividing
+
+monic
+
+f˜(X )
+
+∈
+
+Z[X ]
+
+by
+
+X −θ
+
+in
+
+A[X ]
+
+yields
+
+Q(X )
+
+:=
+
+f˜(X ) X −θ
+
+=
+
+∑︁d−1
+j=0
+
+cj
+
+(θ)X
+
+j
+
+∈
+
+A[X ].
+
+Because Q(θ1) = f˜′(θ) and Q(θm) = 0 for all m ≥ 2, every y ∈ OK satisfies
+
+d−1
+
+d
+
+d−1
+
+d
+
+∑︂ TrK/Q(yθj) cj(θ) = ∑︂ σm(y) ∑︂ θmj cj(θ) = ∑︂ σm(y) Q(θm) = f˜′(θ)y.
+
+j=0
+
+m=1
+
+j=0
+
+m=1
+
+Since yθj ∈ OK , each trace TrK/Q(yθj) lies in Z, and cj(θ) ∈ A; hence f˜′(θ)OK ⊆ A. Now put VOK := {x ∈ K× : ordP(x) ≡ 0 (mod 2) ∀P ⊂ OK } and S∆˜ := {P ⊂ OK prime :
+P | ∆˜ OK }. Then |S∆˜ | ≤ d ω(|∆˜ |) ≤ d log2(|∆˜ | + 4). By part (1), the homomorphism VA → F2S∆˜ sending x →↦ (ordP(x) mod 2)P∈S∆˜ has kernel VA ∩ VOK ⊇ (K×)2, so dimF2(VA/(K×)2) ≤ |S∆˜ | + dimF2(VOK /(K×)2). Sending x ∈ VOK (xOK = a2) to [a] ∈ Cl(OK )[2] yields the exact sequence
+1 −→ OK× /(OK× )2 −→ VOK /(K×)2 −→ Cl(OK )[2] −→ 1. By Dirichlet’s unit theorem, dimF2(OK× /(OK× )2) = r1 + r2 ≤ d. By Minkowski’s bound, every ideal class contains an integral ideal of norm at most MK := √︁|∆K| ≤ √︂|∆˜ |. For each n ∈ N, the
+
+52
+
+number of integral ideals of OK of norm n is at most τd(n) (the number of d-tuples of positive
+
+integers multiplying to n, as at most d primes lie over each rational prime p). Induction on d ≥ 1
+
+using
+
+∑︁
+m≤X
+
+m−1
+
+≤
+
+1 + ln X
+
+gives
+
+∑︁
+1≤n≤MK
+
+τd(n)
+
+≤
+
+MK (1 + ln MK )d−1,
+
+so
+
+the
+
+class
+
+number
+
+hK := | Cl(OK )| obeys
+
+log2
+
+hK
+
+≤
+
+1 2
+
+log2
+
+|∆˜ |
+
++
+
+(d
+
+−
+
+(︂ 1) log2 1
+
++
+
+1 2
+
+ln |∆˜ |)︂
+
+≤
+
+d log2(|∆˜ |
+
++
+
+4)
+
+(since
+
+1+
+
+1 2
+
+ln X
+
+≤
+
+X
+
++4
+
+for
+
+all
+
+X
+
+≥
+
+1).
+
+Combining
+
+these
+
+estimates
+
+yields
+
+dimF2 (VA/(K×)2)
+
+≤
+
+2d log2(|∆˜ | + 4) + d.
+
+References
+[1] M. Agrawal, N. Kayal, and N. Saxena, PRIMES is in P, Ann. of Math. (2) 160 (2004), no. 2, 781–793.
+[2] M. Agrawal, N. Kayal, and N. Saxena, Errata: “PRIMES is in P”, Ann. of Math. (2) 189 (2019), no. 1, 317–318.
+[3] J. P. Buhler, H. W. Lenstra, Jr., and C. Pomerance, Factoring integers with the number field sieve, in The Development of the Number Field Sieve (A. K. Lenstra and H. W. Lenstra, Jr., eds.), Lecture Notes in Math., vol. 1554, Springer-Verlag, Berlin, 1993, pp. 50–94.
+[4] Y. Cai, V. Gupta, Y. Jiang, C. Liaw, A. Mehta, G. Velegkas, and D. Wang, Cogentic: Multiagent orchestration for automated proof discovery, arXiv preprint arXiv:2609.40324 (2026).
+[5] D. Coppersmith, Modifications to the number field sieve, J. Cryptology 6 (1993), no. 3, 169–180.
+[6] H. Davenport, Multiplicative Number Theory, 3rd ed. (revised by H. L. Montgomery), Grad. Texts in Math., vol. 74, Springer-Verlag, New York, 2000.
+[7] J. D. Dixon, Asymptotically fast factorization of integers, Math. Comp. 36 (1981), no. 153, 255–260.
+[8] D. Harvey and J. van der Hoeven, Integer multiplication in time O(n log n), Ann. of Math. (2) 193 (2021), no. 2, 563–617.
+[9] H. Iwaniec and E. Kowalski, Analytic Number Theory, Amer. Math. Soc. Colloq. Publ., vol. 53, Amer. Math. Soc., Providence, RI, 2004.
+[10] J. C. Lagarias and A. M. Odlyzko, Effective versions of the Chebotarev density theorem, in Algebraic Number Fields: L-functions and Galois Properties (Proc. Sympos., Univ. Durham, Durham, 1975; A. Fröhlich, ed.), Academic Press, London, 1977, pp. 409–464.
+[11] A. K. Lenstra, H. W. Lenstra, Jr., and L. Lovász, Factoring polynomials with rational coefficients, Math. Ann. 261 (1982), no. 4, 515–534.
+[12] H. W. Lenstra, Jr., and C. Pomerance, A rigorous time bound for factoring integers, J. Amer. Math. Soc. 5 (1992), no. 3, 483–516.
+[13] H. L. Montgomery and R. C. Vaughan, The large sieve, Mathematika 20 (1973), no. 2, 119–134.
+
+53
+
+[14] H. L. Montgomery and R. C. Vaughan, Multiplicative Number Theory I: Classical Theory, Cambridge Stud. Adv. Math., vol. 97, Cambridge Univ. Press, Cambridge, 2007.
+[15] H. M. Stark, Some effective cases of the Brauer–Siegel theorem, Invent. Math. 23 (1974), no. 2, 135–152.
+54
+
+

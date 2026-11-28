@@ -98,3 +98,14 @@ Pedido do Guilherme em chat: *"finalize o que ficou em aberto"*. Detalhes em
   recebe aresta viva, então não diz nada sobre ela. Parte (b): não se cumpriu (nota anterior).
 - Resultado da OP: das peças novas do artigo, só as structions baixam o pior caso do lab, nos 70 grafos fixos. Limite: o
   truss como certificador sozinho, sem a busca da descida, não foi medido.
+
+## Nota datada (2026-11-27): descida em `Z:12:16:5` parada sem resultado
+
+Pedido do Guilherme em chat: *"vamos parar"*. A descida congelada em `Z:12:16:5` foi lançada em 2026-11-26 20:42:49
+com `LIMITE=172800000` (48 h) por `experimentos/conta-consultas.js`, e parada à mão em 2026-11-27 23:42, antes do limite.
+Último `Get-Process` antes da parada: 60927,5 s de CPU. `z12-16-5-descida.saida.txt` só tem o cabeçalho (127 bytes) e
+`z12-16-5-descida.erro.txt` está vazio: o programa só escreve no fim, então **não há contagem de consultas**.
+
+- O que isto diz: a descida não fechou este grafo em cerca de 27 h de relógio `[relato]`. Não diz quantas consultas ela
+  faria; o congelado continua sendo o máximo dos 69, sem `Z:12:16:5`.
+- A struction fecha o mesmo grafo (literatura-krpan-povh §7), então a conclusão (b) desta OP não muda.

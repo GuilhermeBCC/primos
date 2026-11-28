@@ -1,0 +1,174 @@
+---
+id: research.labs.clique-maximo-espacos.pascal-porcentagem-2026-11-28
+tipo_documento: estudo.relatorio
+estado_documental: rascunho
+autoria: Guilherme Farias Lima
+criado_em: 2026-11-28
+atualizado_em: 2026-11-28
+tipo_enunciado: resultado_computacional
+estado_epistemico: em_teste
+rigor: R1
+fase_estudo: exploratorio
+---
+
+# Não-arestas tirando uma porcentagem da linha de Pascal da aresta
+
+**Autor intelectual:** Guilherme Farias Lima. Pedido dele (2026-11-28): *"usando a linha de pascal do grafo de 7v,
+cada aresta remove uma porcentagem da sua aresta vizinha; crie um grafo aleatório, quando encontrar uma não aresta
+remova essa porcentagem das arestas vizinhas; quanto de informação fica em cada aresta, comparado com o número de
+cliques total"*. Depois: *"precisamos corrigir os erros"*, *"testa com grafo de 10 vértices"* e *"como é feito o
+reconhecimento do clique máximo"*. O agente (arquiteto, em chat) escreveu o script, rodou e registrou.
+
+**Estado:** exploratório, sem parecer de `revisor-critico` nem de `revisor-integrador` (`AGENTS.md` §2.5).
+
+**Fonte de todo número:** `experimentos/pascal-porcentagem.js`, Node `v26.7.0`. Cada tabela cita o arquivo
+`experimentos/pascal-porcentagem-*.saida.txt` de onde saiu.
+
+## 0. Precedência interna (ler antes)
+
+O centro desta nota **não é novo neste lab**:
+
+- O §1 de [[research/labs/clique-maximo-espacos/aresta-pascal-vizinhanca-2026-11-08.md]] já prova que as cliques
+  que contêm a aresta `uv` são `{u,v} ∪ K`, com `K` clique de `G[N(u) ∩ N(v)]`. As Proposições 1 e 2 abaixo são essa
+  mesma identidade, lida no grafo final (sem ordem de retirada).
+- A R4 é a inclusão-exclusão sobre as arestas ausentes dentro de `N(u) ∩ N(v)`, isto é, a expansão do polinômio de
+  independência do complemento. A base `C(G) = I(A; x)` já está em `experimentos/aresta-pascal-ausentes.js`.
+- A contagem dupla `c_k = Σ_e L_e[k-2] / C(k,2)` e a leitura do clique máximo pelas "arestas quentes" (§4) são
+  contas padrão. Literatura: `[NÃO LIDO]`.
+
+O que fica como medida desta nota: o erro da regra de porcentagem do Guilherme (R1) e de cada correção (R2, R3),
+em `G(n,p)` com `n ∈ {7, 10}`.
+
+## 1. Definições
+
+- `L_e[j]` = número de cliques de `G` que contêm a aresta `e = (u,w)` e mais `j` vértices (`j = 0 … n-2`).
+- Em `K_n`, `L_e[j] = C(n-2, j)`. Para `n = 7`: `1 5 10 10 5 1`, soma `2^5 = 32`.
+- **Informação da aresta** = `soma(L_e) / 2^(n-2)`.
+- `N(e)` = vizinhos comuns de `u` e `w`. `m = |N(e)|`.
+- **Não-aresta vizinha** de `e`: `(u,v)` ou `(w,v)` faltando. **Distante**: `(x,y)` faltando, com `x, y ∈ N(e)`.
+- **Das arestas para o grafo:** `c_0 = 1`, `c_1 = n`, e `c_k = Σ_e L_e[k-2] / C(k,2)` para `k ≥ 2`. Um clique de
+  `k` vértices tem `C(k,2)` arestas, e cada uma o conta uma vez no nível `k-2`.
+
+## 2. As quatro regras
+
+| regra | o que faz |
+|---|---|
+| **R1** (do Guilherme) | começa com `C(n-2, j)`; cada não-aresta vizinha multiplica o nível `j` por `1 - j/(n-2)` |
+| **R2** | cada vértice `v ∉ N(e)` sai **uma vez**, com a fração da linha atual `1 - j/m`; depois `m` diminui 1 |
+| **R3** | R2 + cada não-aresta distante multiplica o nível `j` por `1 - j(j-1)/(m(m-1))` |
+| **R4** | R2 + inclusão-exclusão nas não-arestas distantes: `L_e[j] = Σ_T (-1)^{|T|} C(m - |V(T)|, j - |V(T)|)` |
+
+`T` percorre os subconjuntos das não-arestas distantes de `e`, e `V(T)` é o conjunto das pontas delas.
+
+**Os três erros da R1:**
+1. `(u,v)` e `(w,v)` faltando tiram o mesmo vértice `v` duas vezes;
+2. a fração `j/(n-2)` é fixa, mas o certo é `j/m`, com `m` diminuindo;
+3. as não-arestas distantes também matam cliques, e a R1 não as vê.
+
+A R3 ainda conta duas vezes um clique morto por duas não-arestas distantes. A R4 desconta isso.
+
+## 3. Proposições
+
+**Proposição 1.** Depois da R2, `L_e[j] = C(m, j)`.
+
+*Prova.* `C(a, j) · (1 - j/a) = C(a-1, j)`. A linha começa em `C(n-2, j)`, e cada um dos `n-2-m` vértices fora de
+`N(e)` desce um degrau. ∎
+
+**Proposição 2.** A R4 dá o `L_e[j]` exato, e portanto os `c_k` exatos.
+
+*Prova.* As cliques que contêm `e` são `{u,w} ∪ S`, com `S ⊆ N(e)` sem não-aresta distante dentro (identidade do §1
+de `aresta-pascal-vizinhanca-2026-11-08.md`). Seja `A_f` o conjunto dos `S` com `|S| = j` que contêm as duas pontas
+de `f`. Pela inclusão-exclusão, os `S` fora de todo `A_f` são `Σ_T (-1)^{|T|} |∩_{f∈T} A_f|`, e
+`|∩_{f∈T} A_f| = C(m - |V(T)|, j - |V(T)|)`. A passagem para `c_k` é a contagem dupla do §1. ∎
+
+**Proposição 3 (clique máximo).** Seja `ω` o maior `k` com `c_k > 0` (pela R4), e `Q` as arestas com
+`L_e[ω-2] > 0`. Os cliques máximos são exatamente os grupos de `ω` vértices com todos os pares em `Q`.
+
+*Prova.* (⇒) Toda aresta de um clique máximo tem `L_e[ω-2] ≥ 1`. (⇐) Arestas de `Q` são arestas de `G`, então `ω`
+vértices com todos os pares em `Q` formam um clique de tamanho `ω`. ∎
+
+## 4. Resultados
+
+### 4a. Um grafo de exemplo (`n=7`, `p=0.5`, `seed=1`)
+
+Fonte: `experimentos/pascal-porcentagem-n7-p0.5-s1.saida.txt`. Cinco das 13 arestas (todas no arquivo):
+
+| aresta | R1 | R2 | R3 | R4 | exato |
+|---|---|---|---|---|---|
+| 0-2 | 11.0% | 6.3% | 6.3% | 6.3% | 6.3% |
+| 1-6 | 11.0% | 3.1% | 3.1% | 3.1% | 3.1% |
+| 2-3 | 20.0% | 25.0% | 18.8% | 18.8% | 18.8% |
+| 2-6 | 30.0% | 25.0% | 16.7% | 15.6% | 15.6% |
+| 3-5 | 14.4% | 25.0% | 18.8% | 18.8% | 18.8% |
+
+| k | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | total |
+|---|---|---|---|---|---|---|---|---|---|
+| `K_7` | 1 | 7 | 21 | 35 | 35 | 21 | 7 | 1 | 128 |
+| R1 | 1 | 7 | 13 | 9.5 | 3.5 | 0.6 | 0 | 0 | 34.6 |
+| R2 | 1 | 7 | 13 | 8 | 2.8 | 0.4 | 0 | 0 | 32.2 |
+| R3 | 1 | 7 | 13 | 8 | 2.1 | 0 | 0 | 0 | 31.1 |
+| R4 | 1 | 7 | 13 | 8 | 2 | 0 | 0 | 0 | 31.0 |
+| exato | 1 | 7 | 13 | 8 | 2 | 0 | 0 | 0 | 31 |
+
+### 4b. Erro médio do total de cliques, 2000 grafos `G(n,p)` por linha
+
+Erro = `|total da regra − total exato| / total exato`, média nos 2000 grafos. O exato testa os `2^n` subconjuntos.
+
+| n | p | R1 | R2 | R3 | R4 | fonte (`experimentos/`) |
+|---|---|---|---|---|---|---|
+| 7 | 0.3 | 11.4% | 0.3% | 0.0% | 0.0% | `pascal-porcentagem-n7-p0.3-s3.saida.txt` |
+| 7 | 0.5 | 14.4% | 2.4% | 0.2% | 0.0% | `pascal-porcentagem-n7-p0.5-s1.saida.txt` |
+| 7 | 0.8 | 13.8% | 9.5% | 0.6% | 0.0% | `pascal-porcentagem-n7-p0.8-s3.saida.txt` |
+| 10 | 0.3 | 29.9% | 1.1% | 0.1% | 0.0% | `pascal-porcentagem-n10-p0.3-s3.saida.txt` |
+| 10 | 0.5 | 39.9% | 9.1% | 1.0% | 0.0% | `pascal-porcentagem-n10-p0.5-s1.saida.txt` |
+| 10 | 0.8 | 46.7% | 35.9% | 2.2% | 0.0% | `pascal-porcentagem-n10-p0.8-s3.saida.txt` |
+
+Erro máximo e desvio médio estão nos mesmos arquivos.
+
+- O erro da R1 cresce com `n`: 11–14% em `n=7`, 30–47% em `n=10`.
+- A R2 basta em grafo esparso. Em grafo denso, o que mais pesa são as não-arestas distantes (R2 → R3).
+- O 0.0% da R4 nas seis linhas de 2000 grafos confirma a **implementação**. Ele não acrescenta evidência além da Proposição 2,
+  porque a R4 é exata por construção.
+
+### 4c. Clique máximo pela Proposição 3
+
+Fonte: bloco "Clique maximo (lido da R4)" dos mesmos seis arquivos. "Erro" = tamanho, quantidade ou vértices
+diferentes da força bruta.
+
+| n | p | seed | ω | cliques máximos do exemplo | erros em 2000 grafos |
+|---|---|---|---|---|---|
+| 7 | 0.3 | 3 | 2 | 7 arestas (sem triângulo) | 0 |
+| 7 | 0.5 | 1 | 4 | {2,3,4,5} {2,3,5,6} | 0 |
+| 7 | 0.8 | 3 | 6 | {0,1,2,3,5,6} {0,1,2,4,5,6} | 0 |
+| 10 | 0.3 | 3 | 4 | {0,2,4,9} | 0 |
+| 10 | 0.5 | 1 | 4 | 7 cliques (lista no arquivo) | 0 |
+| 10 | 0.8 | 3 | 7 | {0,1,2,4,5,6,9} {0,2,4,5,6,8,9} | 0 |
+
+## 5. Limites
+
+- **Custo.** A R4 percorre os subconjuntos das não-arestas distantes de cada aresta: até `2^{C(m,2)}` termos. É
+  exponencial. Achar ω pela Proposição 3 herda esse custo, e o lab já registra que o problema de decisão do clique é
+  NP-completo (`lab.md`, "O que este lab NÃO é").
+- **R1–R3 não servem para ω.** Deixam valores quebrados (R1 dá 0.6 em `k=5` no §4a, e o exato é 0).
+- **Amostra.** Só `n ∈ {7, 10}`, `p ∈ {0.3, 0.5, 0.8}`, `G(n,p)`. Nenhuma família estruturada.
+
+## 6. Pergunta aberta
+
+A R3 erra 0.0–2.2% com um fator por não-aresta distante. Uma correção de segunda ordem (só pares de não-arestas
+distantes, como em Bonferroni) talvez feche quase todo o erro com custo polinomial. **Não testado.**
+
+## 7. Como reproduzir
+
+Em `experimentos/`:
+
+```
+node pascal-porcentagem.js 7 0.3 3 2000
+node pascal-porcentagem.js 7 0.5 1 2000
+node pascal-porcentagem.js 7 0.8 3 2000
+node pascal-porcentagem.js 10 0.3 3 2000
+node pascal-porcentagem.js 10 0.5 1 2000
+node pascal-porcentagem.js 10 0.8 3 2000
+```
+
+Argumentos: `n`, `p`, `seed`, número de grafos. Gerador `mulberry32`: a mesma seed dá o mesmo grafo. As saídas foram
+geradas de novo nesta pasta em 2026-11-28 e são iguais às da primeira execução, fora da linha do comando.

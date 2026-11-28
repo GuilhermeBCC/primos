@@ -1,0 +1,19 @@
+---
+id: research.historico.labs-clique-maximo-espacos-pascal-porcentagem-2026-11-28
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/labs/clique-maximo-espacos/pascal-porcentagem-2026-11-28.md
+criado_em: 2026-11-28
+atualizado_em: 2026-11-28
+---
+
+# Histórico — pascal-porcentagem-2026-11-28.md
+
+Append-only. Protocolo: `research/governanca/FLUXO.md` §9.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-11-28 | arquiteto | pedido do Guilherme em chat (2026-11-28): nao-arestas tirando porcentagem da linha de Pascal da aresta; guardar no lab existente | criacao | Registra a regra de porcentagem do Guilherme (R1) e as tres correcoes (R2, R3, R4) com o erro medido em G(n,p) para n=7 e n=10, as provas curtas de que R2 e R4 sao exatas e a leitura do clique maximo pelas arestas quentes. Fica neste lab e nao em lab novo porque o centro (linha da aresta = cliques da vizinhanca comum) ja esta provado em aresta-pascal-vizinhanca-2026-11-08.md. | ea0e74849a13 |

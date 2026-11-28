@@ -172,3 +172,42 @@ node pascal-porcentagem.js 10 0.8 3 2000
 
 Argumentos: `n`, `p`, `seed`, número de grafos. Gerador `mulberry32`: a mesma seed dá o mesmo grafo. As saídas foram
 geradas de novo nesta pasta em 2026-11-28 e são iguais às da primeira execução, fora da linha do comando.
+
+## 8. Quantos passos cada regra dá
+
+Pergunta do Guilherme (2026-11-28): *"quantos passos estamos dando para calcular os cliques do grafo?"*
+
+Script: `experimentos/pascal-porcentagem-passos.js`. Saída: `experimentos/pascal-porcentagem-passos.saida.txt`
+(comando na primeira linha dela). **Um passo** = uma consulta de adjacência ou uma conta num nível `j` da linha de
+uma aresta. O script conta as iterações dos laços de `pascal-porcentagem.js` por fórmula fechada, sem executá-los.
+As duas comparações rodam de verdade:
+
+- **força bruta**: testa os `2^n` subconjuntos (só até `n = 16`);
+- **crescer**: gera cada clique uma vez, aumentando por vértices maiores. Ela toca cada clique do grafo, e é o
+  piso natural de quem quer a lista inteira.
+
+Média de 100 grafos `G(n,p)` por linha:
+
+| n | p | cliques | crescer | força bruta | R1 | R2 | R3 | R4 | maior R4 |
+|---|---|---|---|---|---|---|---|---|---|
+| 7 | 0.5 | 23 | 30 | 205 | 485 | 405 | 428 | 457 | 1300 |
+| 10 | 0.5 | 53 | 83 | 1994 | 2304 | 1783 | 2021 | 4698 | 140858 |
+| 15 | 0.5 | 151 | 271 | 65811 | 13053 | 9338 | 11438 | 1.59e+6 | 9.45e+7 |
+| 20 | 0.5 | 347 | 655 | — | 43297 | 29533 | 38860 | 1.45e+11 | 1.43e+13 |
+| 25 | 0.5 | 737 | 1412 | — | 108749 | 72662 | 103827 | 3.70e+16 | 2.31e+18 |
+| 25 | 0.8 | 27653 | 33889 | — | 71478 | 63551 | 209282 | 3.22e+16 | 1.38e+18 |
+
+(`p = 0.3` e `p = 0.8` para todos os `n` estão no arquivo.)
+
+O que a tabela mostra:
+
+- **R1, R2 e R3 crescem devagar.** Cada aresta olha os outros vértices e faz até `n-1` contas por vértice que
+  falta. Isso dá no máximo da ordem de `n^4` passos. Mas elas **erram** (§4b).
+- **A R4 explode.** O número de passos dela é `2^d` por aresta, com `d` = não-arestas distantes. Em `n = 25`,
+  `p = 0.5`, a média já é `3.70e+16` passos, e a média é puxada pelas arestas com `d` grande ("maior R4").
+- **A R4 perde até para a lista simples.** Em todas as 15 linhas do arquivo, "crescer" dá menos passos que a R4. A
+  inclusão-exclusão percorre subconjuntos de **não-arestas**, e em grafo médio há muito mais deles do que cliques.
+- **A força bruta perde para R1–R3 a partir de `n = 15`**, mas R1–R3 não dão o número certo.
+
+Consequência para a §6: o que falta é uma regra **exata** que fique perto de R3 em passos. A R4 é exata, mas custa
+mais que listar os cliques um por um.

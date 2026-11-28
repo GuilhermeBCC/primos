@@ -4,7 +4,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-04
-// atualizado_em: 2026-10-12
+// atualizado_em: 2026-11-28
 "use strict";
 
 const assert = require("node:assert/strict");
@@ -6344,8 +6344,8 @@ test("DEC-006/T-170: sem_desfecho e canonico, fica fora da triagem, prende bloqu
 
   // (e) a entrada no estado e ATO COM RASTRO, no molde de `encerrar`: front matter e historico
   // no mesmo ato. E so a partir de `em_tarefa`, e so com tarefa TERMINAL — a faixa
-  // `falhou`/`cancelada` e decisao aberta (`DEC-006` secao 6b) e o comando a NOMEIA em vez de
-  // estende-la por analogia em silencio.
+  // `falhou`/`cancelada` foi decidida por T-311 (`DEC-006` secao 6b, nota de 2026-11-28) e tem
+  // teste proprio em `oportunidades-faixa-falhou-cancelada.test.js`.
   const raizA = temporaryRoot(t);
   const rootA = path.join(raizA, "research", "tarefas");
   const opsA = path.join(raizA, "research", "oportunidades");
@@ -6733,4 +6733,3 @@ test("T-309: create --oportunidade vincula no evento e move a OP aberta/aceita p
   const planejarFonte = fs.readFileSync(path.join(__dirname, "..", "ferramentas", "planejar.js"), "utf8");
   assert.doesNotMatch(planejarFonte, /Aceita pelo planejador em/, "o texto da marca nao pode ser copiado de volta para planejar.js");
 });
-   

@@ -4,7 +4,7 @@ tipo_documento: governanca.protocolo
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-10
-atualizado_em: 2026-11-27
+atualizado_em: 2026-11-28
 ---
 
 # Protocolo de detecção e fila de oportunidades
@@ -121,7 +121,8 @@ artefato onde a oportunidade apareceu — sem isso ela vira folclore em três se
   em curso criada com `--oportunidade`. Se a escrita na OP falhar, a tarefa recém-criada é
   desfeita. Sem `--oportunidade`, `create` não muda. **Este ato não é o gancho de saída de
   `em_tarefa`** (quem a move ao concluir, `DEC-006` §6d) **nem decide a faixa
-  `falhou`/`cancelada`** (§6b): continuam abertos;
+  `falhou`/`cancelada`** (§6b): continuavam abertos em 2026-11-27, e a faixa foi decidida em
+  2026-11-28 — ver `sem_desfecho` abaixo;
 - **`recusada` exige motivo escrito.** Recusar é legítimo e não precisa de justificativa
   elaborada — mas **silêncio não é recusa**. Item parado sem decisão trava a fila e é
   exatamente o que a retrospectiva vai cobrar;
@@ -164,8 +165,10 @@ a triagem seguinte. Medido em `T-167`: **25 oportunidades** nessa situação, **
   `"passariam_guarda_nova":0` pelo rastro;
 - **a entrada é ato com rastro, não edição à mão:**
   `node research/ferramentas/oportunidades.js sem-desfecho --id OP-NNN --tarefa T-NNN --motivo "<o que a tarefa respondeu, e por que isso não resolve a OP>"`.
-  O comando escreve o `estado` e a linha de histórico no mesmo ato, e recusa se a tarefa não
-  estiver `concluida` ou se a oportunidade não estiver em `em_tarefa`;
+  O comando escreve o `estado` e a linha de histórico no mesmo ato, e recusa se a tarefa **não
+  estiver em estado terminal** (`concluida`, `falhou` ou `cancelada`, `T-311`) ou se a
+  oportunidade não estiver em `em_tarefa`. Para `falhou` por critério de morte exige ainda
+  `--criterio-da-op coincide|difere` (faixa `falhou`/`cancelada`, abaixo);
 - **quem move, e em que ponto do rito:** é ato de **quem conclui a tarefa** — o
   `revisor-integrador`, ao atestar a conformidade (`em_conformidade → concluida`). É o único
   ator que lê a outbox da tarefa e a oportunidade de origem no mesmo passo, e é o último ponto
@@ -179,10 +182,62 @@ a triagem seguinte. Medido em `T-167`: **25 oportunidades** nessa situação, **
 - **`sem_desfecho` continua prendendo tarefa bloqueada.** Para o degrau das bloqueadas do
   despertar, só `encerrada` e `recusada` derrubam a causa. Nada resolveu a oportunidade, então o
   obstáculo continua de pé — o que muda é que não há tarefa a esperar;
-- **faixa `falhou`/`cancelada`: em aberto.** `DEC-006` respondeu a faixa `concluida` e só ela, e
-  §6b deixou as outras duas explicitamente por decidir. Enquanto não houver decisão do dono, a
-  oportunidade cuja tarefa **falhou** ou foi **cancelada** fica como está, e o comando acima
-  recusa movê-la nomeando esta lacuna.
+- **faixa `falhou`/`cancelada` — decidida pelo fluxo em 2026-11-28 (`T-311`, `OP-670`).**
+  `DEC-006` respondeu a faixa `concluida` e deixou as outras duas por decidir (§6b: *"decidir
+  essa subfaixa ou escalar de novo"*). Escalar deixou de ser saída: `DEC-009` §4 derrubou o item
+  1 da lista fechada de [[research/governanca/protocolos/escalada-ao-dono.md]] §1, e a ordem do
+  dono de 2026-11-28 foi que nada dependa dele. A regra, lida do **evento terminal** da tarefa
+  (`tarefas.js readTask`), por caso — todas as três com a aresta única `em_tarefa → …`:
+  1. **`cancelada` → `sem_desfecho`.** Nada foi respondido; o rótulo afirma só isso e que não há
+     tarefa a caminho. Quem cancelou é o `diretor` (medido: 32 das 38 `cancelada` saem de
+     `bloqueada`, 5 de `criada`, 1 de `em_revisao`), a tarefa nunca passa pelo integrador, e por
+     isso o ato é do `revisor-integrador` em **rodada própria**, depois da transição;
+  2. **`falhou` com `--oportunidade` → `sem_desfecho`.** O achado voltou para a fila como OP
+     nova e a pergunta desta segue aberta (caso `OP-018 → T-032`: o gatilho declarado não
+     disparou, a falha mediu outra coisa e `OP-027` carregou o achado). Nada a resolveu;
+  3. **`falhou` com `--por-criterio-de-morte` → depende de o critério que disparou ser o da
+     própria OP.** A tarefa respondeu **a pergunta dela** "não"; se isso responde **a da OP**
+     é outro fato. O comando exige `--criterio-da-op coincide|difere`, rótulo declarado como
+     `--papel` (a ferramenta não compara os dois textos):
+     - **`difere` → `sem_desfecho`.** Caso `OP-681 → T-176`: a OP pergunta qual é o guardião da
+       barra de evidência e morre por *resposta* (decisão registrada com parecer e conformidade), por
+       *refutação* (guarda já existente) ou por *duplicata*; `T-176` morreu pelo gatilho 3 do critério
+       **dela** (não existir verificação executável que reprove afrouxamento: a catraca reprova
+       deleção e não afrouxamento) — nenhuma das três mortes da OP. A pergunta segue aberta;
+     - **`coincide` → `encerrada`, por `oportunidades.js encerrar`.** Caso `OP-1020 → T-310`: o
+       critério de morte da OP (*"nenhum enunciado dos dois papers tocar afirmação do Objetivo 3"*)
+       é o mesmo gatilho que `T-310` declarou e que disparou. A pergunta foi respondida, e o artefato
+       que a respondeu existe (a outbox e o parecer da tarefa), que é o que a linha 47 do schema
+       cobra de `encerrada`. O comando `sem-desfecho` **recusa** esse caso e aponta `encerrar`,
+       porque `sem_desfecho` afirmaria que nada a resolveu e não há aresta de `sem_desfecho` para
+       `encerrada`. O ato segue o parágrafo das três provas acima (artefato existente, comando que
+       reconfere o critério da OP, encerrador distinto do produtor) e é do integrador;
+     - **o que separa as duas** é o **gatilho que disparou**, não o texto que a tarefa herdou: o
+       planejador copia o critério da OP para a tarefa, e copiar não faz coincidir. Compare o
+       gatilho nomeado no `--reason` do evento terminal e no parecer com a seção
+       `## Critério de morte` da OP; na dúvida, `difere` — erra para o lado reversível por ato
+       explícito, e `encerrada` errada fecha uma pergunta viva;
+  - **quem aplica, nos três casos: o `revisor-integrador`** (`DEC-007`), em qualquer rodada
+    sua depois da transição terminal, com `--papel` rótulo declarado e não autenticado. Não é
+    "na rodada que conclui": `falhou` sai de `em_conformidade` (25 de 33, e aí o integrador já
+    está olhando o par, como no caso de `T-310`) ou de `em_revisao` (8 de 33, falha do crítico,
+    antes de o integrador ver a tarefa), e `cancelada` é ato do `diretor` que nunca passa pelo
+    integrador. O que o integrador lê é o `--reason` do evento terminal, que é imutável;
+  - **o campo `oportunidade` do evento não é a origem.** No evento de `falhou` nomeia o achado
+    novo; no de `bloqueada`, que antecede a `cancelada`, nomeia a **causa do bloqueio**
+    (`T-150 → OP-606`, `T-179 → OP-758`; medido: 0 das 38 `cancelada` o trazem no evento
+    terminal). A origem é o `--id` declarado, e o comando recusa o `--id` que aparece nesse campo
+    sem ser o vínculo gravado em `tarefa.criada`;
+  - **por que `sem_desfecho` e não outro estado.** `encerrada` exige o artefato que **resolveu**
+    (`DEC-006` §2; schema linha 47) e em 1 e 2 nada resolveu. `aceita`/`aberta` reabrem o laço de
+    recriação, e a guarda de duplicata segue cega — remedida em 2026-11-28: o título da tarefa cita
+    a OP em 0 de 66 pares OP→tarefa, e `tarefasVinculadasA` acha tarefa para 0 de 67 OPs.
+    `recusada` é decisão do planejador sobre OP não trabalhada e não tem aresta desde `em_tarefa`;
+  - **o que a regra não faz.** `sem_desfecho` não é fim nem decide que o trabalho não vale: OP que
+    carrega trabalho vivo (`OP-681`, `OP-694`) continua visível na retrospectiva como parada. Hoje
+    **nenhum comando tira uma OP de `sem_desfecho`** — `encerrar` a recusa e `aceitar` só sai de
+    `aberta` — e a retrospectiva sugere "encerrar ou recusar" que a ferramenta não faz; isso é
+    oportunidade registrada, não parte desta regra.
 
 ## 6. Projeção
 

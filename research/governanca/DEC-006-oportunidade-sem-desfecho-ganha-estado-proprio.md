@@ -4,7 +4,7 @@ tipo_documento: governanca.decisao
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-09-07
-atualizado_em: 2026-11-27
+atualizado_em: 2026-11-28
 ---
 
 # DEC-006 — oportunidade cuja tarefa terminou sem resolvê-la ganha estado próprio
@@ -154,6 +154,26 @@ a OP `aberta`/`aceita` a `em_tarefa`, com a marca e o histórico de `planejar.js
 `em_tarefa` (quem a move ao concluir, §6d) e a faixa `falhou`/`cancelada` (§6b). A frase de §6d
 "hoje `tarefas.js` não escreve uma linha em `research/oportunidades/`" é registro datado de
 2026-09-07 e não se reescreve; passa a valer com esta ressalva a partir da instalação de `T-309`.
+
+**Nota de 2026-11-28 — a faixa `falhou`/`cancelada` (§6b) foi decidida pelo fluxo, e o parágrafo
+de 2026-09-07 acima fica como foi escrito.** O parágrafo dizia que *"quem implementar tem de decidir
+essa subfaixa ou escalar de novo"*. Escalar deixou de ser saída: `DEC-009` §4 derrubou o item 1 da
+lista fechada de `research/governanca/protocolos/escalada-ao-dono.md` §1 — a norma passou a ser
+editável pelo fluxo, com o rito inteiro e o quórum do nível dela (`DEC-010`) —, e o dono ordenou em
+chat, em 2026-11-28, que *"uma das premissas do projeto é ele andar sozinho sem mim, então não
+existe 'é uma decisão que só você pode tomar', tem que ter um fluxo de validação que siga sem
+mim"*. A decisão foi tomada por `T-311` (`OP-670`), e o texto dela, com a justificativa por caso, a
+medição e o fundamento nos casos reais (`OP-1020 → T-310`, `OP-681 → T-176`, `OP-598 → T-150`,
+`OP-694 → T-179`, `OP-018 → T-032`), mora em `research/governanca/protocolos/oportunidades.md` §5
+(bloco *faixa `falhou`/`cancelada`*), no item 10 de `research/governanca/papeis/revisor-integrador.md`
+e em `oportunidades.js sem-desfecho`. Em resumo: `cancelada` e `falhou` com `--oportunidade` levam a
+`sem_desfecho`; `falhou` por critério de morte leva a `sem_desfecho` se o gatilho que disparou difere
+do que a própria OP declara e a `encerrada` (por `encerrar`, com artefato) se coincide — porque só
+então a pergunta **da OP** foi respondida. **Não muda o que esta decisão diz sobre a §2:** `encerrada`
+continua exigindo o artefato que resolveu, `aceita` e `aberta` continuam fora, e a guarda de
+duplicata continua cega (remedida em 2026-11-28: 0 de 66 pares pelo título, 0 de 67 OPs por
+`tarefasVinculadasA`). Esta nota também registra que `DEC-009` §4 chegou a este texto — o que
+`research/zeladoria/Z-111-*.md` apontava como ausente (parte 2).
 
 ## 7. A ironia auto-observada, e ela é evidência
 

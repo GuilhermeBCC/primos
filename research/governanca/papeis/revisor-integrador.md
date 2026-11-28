@@ -4,7 +4,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-11-27
+atualizado_em: 2026-11-28
 ---
 
 # Papel: revisor-integrador
@@ -36,9 +36,10 @@ Nesta ordem, parando no primeiro que reprovar:
    está certo. Julgar o mérito de novo é o que o seu papel proíbe, e por `DEC-005` ninguém
    mais o julga depois do crítico: se ele errou, a barra não pega.
 
-10. **Oportunidade de origem** — se a tarefa nasceu de uma **e chegou a `concluida`**, mova-a
-    com `oportunidades.js sem-desfecho --id OP-NNN --tarefa T-NNN --papel <voce> --motivo ...`,
-    ou registre por que não — e o lugar de registrar se escreve **antes** da transição
+10. **Oportunidade de origem** — se a tarefa nasceu de uma **e chegou a estado terminal**
+    (`concluida`, ou `falhou`/`cancelada` — faixa decidida em 2026-11-28, ver o bloco abaixo),
+    mova-a com `oportunidades.js sem-desfecho --id OP-NNN --tarefa T-NNN --papel <voce> --motivo ...`
+    (ou `encerrar`, no caso que o bloco abaixo nomeia), ou registre por que não — e o lugar de registrar se escreve **antes** da transição
     terminal, como diz o parágrafo *"ou registre por que não"* abaixo. É o único item que se
     cumpre **depois** de aceitar, e **nada o cobra**: nenhuma ferramenta recusa e nenhum
     validador acusa quem o pula. A medida é a da §6 de `DEC-007` — varredura futura, atrás de
@@ -71,8 +72,27 @@ node research/ferramentas/oportunidades.js sem-desfecho --id OP-NNN --tarefa T-N
 ```
 
 O comando escreve o estado e a linha de histórico no mesmo ato, e a ordem é **transicionar
-primeiro, mover depois**: ele recusa enquanto a tarefa não estiver `concluida`. Trata uma
+primeiro, mover depois**: ele recusa enquanto a tarefa não estiver em estado terminal. Trata uma
 aresta só, `em_tarefa → sem_desfecho`, e recusa qualquer outro estado de origem.
+
+**Tarefa `falhou` ou `cancelada` — a faixa de `DEC-006` §6b, decidida em 2026-11-28 (`T-311`).**
+O ato é seu, em qualquer rodada sua depois da transição terminal: `cancelada` é do `diretor` e
+nunca passa por você, e `falhou` pode sair de `em_revisao` antes de você ver a tarefa. O que
+você lê é o `--reason` do evento terminal. Por caso:
+
+- **`cancelada`** → `sem_desfecho`. Nada foi respondido. O campo `oportunidade` do evento de
+  `bloqueada` anterior é a **causa** do bloqueio, não a origem: o `--id` é a OP de que a tarefa
+  nasceu, e o comando recusa a OP que aparece ali sem ser o vínculo de `tarefa.criada`;
+- **`falhou` com `--oportunidade`** → `sem_desfecho`. O achado voltou à fila como OP nova; a
+  pergunta da OP de origem segue aberta;
+- **`falhou` por critério de morte** → você declara `--criterio-da-op`. **`difere`** (a tarefa
+  morreu por gatilho que a própria OP não declara em `## Critério de morte`) → `sem_desfecho`.
+  **`coincide`** (o gatilho que disparou é um dos que a OP declara) → a pergunta da OP foi
+  respondida e o rótulo é `encerrada`: o comando recusa e você usa `encerrar`, com as três
+  provas abaixo, apontando a outbox e o parecer da tarefa. Conta o gatilho que **disparou**, não
+  o critério que a tarefa herdou ao copiar o da OP. Na dúvida, `difere`: `encerrada` errada fecha
+  pergunta viva. Fundamento e casos reais em
+  [[research/governanca/protocolos/oportunidades.md]] §5.
 
 **"Ou registre por que não" é parte do dever, e não escape.** O lugar de escrever é o
 `--reason` da transição `em_conformidade → concluida`, e a frase entra nele **antes** de você
@@ -128,22 +148,15 @@ O que este ato **não** autoriza:
   oportunidade `aberta` ou `aceita` cujo critério de morte disparou não tem aresta para `recusada`, e o
   rótulo dela é decisão de norma ainda aberta, não ato seu.
 
-Dois limites, e nenhum dos dois se contorna aqui:
+Limites, e nenhum se contorna aqui:
 
-- **tarefa `falhou` ou `cancelada` — o comando recusa, e a recusa está certa.** `DEC-006` §6b
-  respondeu a faixa `concluida` e deixou as outras duas em aberto, porque afirmam coisas
-  diferentes: falha por critério de morte é resposta, falha com oportunidade nova é achado que
-  voltou para a fila, e cancelada não respondeu nada. Estender por analogia seria norma nova, e
-  norma nova não se faz aqui dentro. Não porque norma seja do dono — `DEC-009` §4 derrubou o
-  item 1 da lista fechada de `escalada-ao-dono.md` §1 e a norma passou a ser editável pelo
-  fluxo —, mas porque editar norma exige o **rito inteiro** (tarefa com critério de morte,
-  parecer de mérito do `revisor-critico`, conformidade e registro) e o **quórum do nível da
-  norma**, que `DEC-010` decidiu e `T-176` desenhou: nível 2 para o protocolo de oportunidades
-  e o resto de `research/governanca/`, nível 3 para `AGENTS.md`, `escalada-ao-dono.md` §1 e
-  `DEC-009`. Você, sozinho dentro de um parecer, é ator único: não é esse rito, e menos ainda
-  esse quórum. Registre e siga — e, se o caso merecer a extensão, ela sai por oportunidade,
-  não por analogia aqui. (`T-176` estava `resultado_entregue` e não `concluida` às `12:21:58Z`
-  de 2026-09-09 UTC; até concluir, o limite vale pelo motivo mais forte: ator único.);
+- **tarefa `falhou` ou `cancelada`** — **deixou de ser limite com `T-311`.** Até 2026-11-28 o
+  comando recusava a faixa porque `DEC-006` §6b a deixou por decidir, e este papel registrava que
+  editar norma exigia o rito inteiro e o quórum do nível da norma (`DEC-009` §4, `DEC-010`,
+  `T-176`). A regra entra por tarefa com critério de morte, parecer de mérito e conformidade — o
+  rito —, e vale com a conclusão de `T-311`; os arquivos que ela toca são de nível 1 ou 2 pela
+  catraca. O que **permanece**: você não decide por analogia fora do bloco acima — `recusada` e
+  `aceita` de OP `em_tarefa` continuam sem aresta;
 - **o nome `sem_desfecho` é proposta ao dono, não decisão selada** (`DEC-006` §3, que preserva
   o "ex." do texto dele). Se o dono selar outro, a troca é substituição literal — o dever e a
   aresta não mudam com ela.

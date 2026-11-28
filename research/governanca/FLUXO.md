@@ -4,289 +4,482 @@ tipo_documento: governanca.protocolo
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-10-27
+atualizado_em: 2026-11-28
 ---
 
-# Fluxo Documental de Ponta a Ponta
+# Fluxo de trabalho
 
 **Autor intelectual:** Guilherme Farias Lima
 
-## 0. Origem do trabalho
+Este é o manual de operação inteiro. Junto com `AGENTS.md` (regras de todos) e os arquivos de
+`research/governanca/papeis/` (como fazer cada papel), é toda a norma do projeto. As decisões
+que a originaram estão em [[research/governanca/DECISOES.md]]. Até 2026-11-28 este conteúdo
+estava espalhado em 34 arquivos; o texto antigo está no commit `348f3182` (`DEC-013`).
 
-O passo 1 recebe um objetivo. Esta seção diz de onde ele vem — a ponta que `DEC-004` criou ao
-tirar o dono do gate, e que até 2026-08-12 não estava escrita aqui.
+## 1. Quem faz o quê
 
-Não há papel de *scheduler*. O agente acorda sem papel e pede uma ordem:
+**Um agente orquestra** (`DEC-013`). Ele pega a ordem, entrega cada etapa a um subagente com o
+arquivo do papel, transiciona o que é dele e roda o preflight. Ele **não** executa nem julga por
+interposta pessoa: veredito é do subagente que leu os artefatos (§2).
+
+**O subagente lê só o arquivo do papel e a pasta.** O arquivo do papel é autossuficiente:
+quem atua num papel não procura norma fora dele e faz **somente** o que ele autoriza.
+
+| papel | arquivo | faz | nunca faz |
+|---|---|---|---|
+| `planejador` | [[research/governanca/papeis/planejador.md]] | transforma oportunidade em tarefa: critério de morte, artefato, duplicata, menor conserto, cabe num ciclo; recusa por padrão, com motivo | criar tarefa que promove claim ou sem critério de morte; executar o que criou; julgar mérito |
+| `curador` | [[research/governanca/papeis/curador.md]] | abre **lab** quando a oportunidade é grande demais para uma tarefa (quatro testes, três passam, o 3 é obrigatório) | abrir lab sem critério de encerramento; dirigir o lab que abriu |
+| `diretor` | [[research/governanca/papeis/diretor.md]] | por lab: formula objeto e critério de encerramento, traça plano, destrava tarefa bloqueada, registra técnica descartada, extrapola, declara exaustão | executar o que criou; repetir técnica descartada sem dizer o que mudou |
+| `agente-cientifico` | [[research/governanca/papeis/agente-cientifico.md]] | etapa 0: monta e congela o bundle; etapa 1: aceita o contrato, executa, entrega na `outbox/` | alargar o bundle depois de congelado; mudar objetivo ou critério; promover; integrar a própria entrega |
+| `revisor-critico` | [[research/governanca/papeis/revisor-critico.md]] | julga **mérito**: a evidência sustenta a conclusão? Constrói a explicação rival mais barata; fecha parecer; critica o fluxo (§13) | integrar; reescrever a entrega; revisar o que produziu ou montou |
+| `revisor-integrador` | [[research/governanca/papeis/revisor-integrador.md]] | julga **conformidade** e integra: uma transição canônica, idempotente; move a oportunidade de origem; cria claim nativo (§12) | reexecutar com parâmetros novos; consertar resultado; integrar sem a barra completa |
+| `zelador` | [[research/governanca/papeis/zelador.md]] | drena a fila de `research/zeladoria/` até zero: cada item sai por `resolver` ou `promover` | julgar mérito; mudar norma (item que muda norma sempre promove) |
+
+Curador, diretor e planejador decidem **o que perseguir**; nenhum julga, classifica ou promove.
+A cadeia de entrega é `agente-cientifico → revisor-critico → revisor-integrador → canônico`, e
+ninguém pula etapa. O papel `montador-contexto` foi aposentado em 2026-08-25 e virou a etapa 0
+do `agente-cientifico` (`research/ferramentas/papeis.js` traduz o nome antigo).
+
+**O dono** é fonte e veto (`AGENTS.md` §2.12). O que ele cria entra na fila na frente, sem
+passar pela triagem do planejador.
+
+## 2. Separação de atores
+
+Cada ator assina com o próprio `--ator`, em toda transição. A separação é **por entrega**, não
+por identidade: em tarefas diferentes, qualquer combinação pode. O código impõe:
+
+| exclusão | onde | por que |
+|---|---|---|
+| crítico ≠ executor | transição para `em_revisao` | ninguém julga o mérito do que produziu |
+| integrador ≠ executor | transição para `concluida` | ninguém atesta o rito do que produziu |
+| integrador ≠ crítico | transição para `concluida` | dois pareceres do mesmo ator são um parecer escrito duas vezes |
+| executor ≠ julgador, já na montagem | transição para `montando_contexto` | quem julgou não escolhe as fontes do conserto do próprio veredito. Contam quatro julgadores: quem abriu o mérito, quem o fechou, quem devolveu e quem bloqueou pelo rito |
+| quem assina = quem montou | transição para `contexto_pronto` | sem isto o julgador montava o bundle e pedia a um terceiro que carimbasse |
+
+"Quem deu o parecer de mérito" são os dois degraus: quem abriu `em_revisao` e quem fechou
+`em_revisao → em_conformidade`. As recusas aparecem como `SEPARACAO_VIOLADA` e
+`QUORUM_INSUFICIENTE`.
+
+`executor ≠ montador` caiu com o papel `montador-contexto`. O que ela protegia ("quem escolhe as
+fontes não mede dentro delas") passou a ser garantido por prova escrita: o bundle congela por
+digest antes da execução, `prova-contexto.md` registra o que ficou de fora e por quê, e o crítico
+julga a seleção de fontes (pergunta 10 de `revisor-critico.md` §2). Se essa pergunta sair de lá,
+a troca deixa de existir.
+
+### 2.1 Subagentes
+
+Separação barrada significa **falta de ator, não falta de trabalho**. O subagente resolve isso,
+e é legítimo porque a separação protege julgamento independente, não uma lista de nomes: ele
+tem contexto próprio e lê os artefatos com os próprios olhos.
+
+- **Nome:** use o que o `despertar` aloca no campo `subator` (`sub-<ator>-<letra>`). Nunca
+  reaproveite nome de subator que já transicionou; dois contextos sob um nome apagam no ledger o
+  que a separação mede.
+- **Primeiro despertar do subator** preserva o vínculo:
+  `npm run research:despertar -- --ator <subator> --tarefa <T-NNN> --reservar`. O `--tarefa` é
+  só de subator: não fura a prioridade, não pega zeladoria, não procura substituto. Se uma
+  guarda recusar, a recusa é o resultado.
+- **Entregue a ele** a identidade, a pasta da tarefa e o arquivo do papel. Nada mais. Diga por
+  escrito que recusar é resultado legítimo e que `concluida`, `falhou` e `cancelada` são
+  irreversíveis.
+- **Nunca:** entregar veredito ("a entrega está boa", "o parecer é `menor`"); escolher a prova
+  (aponte a pasta, ele lê); gerar outro subator para conseguir outra resposta — **um subator
+  por etapa, e a recusa dele vale**; transicionar no nome dele, ou ele no seu.
+- **Profundidade 1:** subator não cria subator. Se `subator` vier `null`, você é subator: vá
+  para §5.
+
+Fila vazia não se resolve com subator: isso seria fabricar trabalho. A diferença está em
+`recusadas` — esgotamento nomeia os barrados; fila vazia não nomeia ninguém.
+
+## 3. Pegar trabalho: o despertar
 
 ```
-npm run research:despertar -- --ator <ele> --reservar
+npm run research:despertar -- --ator <ator> --reservar
 ```
 
-`research/ferramentas/despertar.js` percorre as condições **nesta ordem** e despacha a
-primeira atendida. A ordem não é arbitrária: fechar o que já foi pago vem antes de abrir
-frente nova, porque entrega parada é estoque em processo.
+A ordem traz `tarefa` (ou `lab`), `papel`, `arquivo_do_papel`, `pasta`, `proximo_estado`,
+`porque` e `oportunidades` (achados abertos que alcançam a ordem — leia-os; o teto é 12, e o
+excesso vem em `oportunidades_omitidas` com o comando que lista o resto). Em ordem de
+esgotamento vem também `subator`.
 
-As linhas 1 a 6 e 9 a 12 são o array `PRIORIDADE` de `despertar.js`, na ordem exata; a 7 e a 8 são
-avaliadas dentro do mesmo laço, imediatamente antes de `contexto_pronto`, nesta ordem. A 0 e a escalada por
-esgotamento não estão no array: a primeira retorna antes do laço, a segunda de dentro dele.
+- **`ordem: null`** — leia `recusadas`. Fila vazia: pare e diga isso em uma linha. Esgotamento
+  (*"sem ator elegível"*): §2.1.
+- **`proximo_estado: null`** — degrau de veredito. Reservar cria uma **lease de veredito** de 1 h
+  (`lease_veredito_token`); você julga e transiciona você mesmo, com `--verdict-token`.
+- **Uma ordem por ator por rodada.** Encadear faz o mesmo ator ser os três papéis.
 
-> **Conferido por script em 2026-09-01 (`Z-042`), e não por leitura.** A revisão adversarial da
-> faixa 7 mediu que esta tabela publicava `10 criada` e `11 contexto_pendente` com o array
-> dizendo o inverso — herdado, mas reafirmado como conferido pelo commit que renumerou as linhas.
-> Quem mexer aqui compara com `node -p` sobre `PRIORIDADE`. Ela
-estava incompleta até 2026-08-26: faltavam `devolvida` — que é a **primeira** —,
-`executando` e `reivindicada`, e a norma punha `contexto_pronto` em #4 quando no código ele
-é #7. Norma que erra a ordem de atendimento não descreve a fila, descreve outra.
+A escada, na ordem em que `despertar.js` atende (as linhas 1–6 e 9–12 são o array
+`PRIORIDADE`; confira com `node -p "require('./research/ferramentas/despertar.js').PRIORIDADE.map(p=>p.estado)"`
+antes de mexer aqui):
 
 | # | condição | papel |
 |--:|---|---|
-| 0 | há item `aberta` na fila de zeladoria | `zelador` — **acima de todas**, e a exceção é deliberada; ver §4 de [[research/governanca/DESPERTAR.md]] |
-| 1 | `devolvida` | o papel escrito na tarefa: consertar defeito formal é do executor |
+| — | etapa elegível da frente admitida em `piloto-frente-admitida.md` (`DEC-008`) | o que o estado pede — antes de tudo, quando ativa |
+| 0 | item `aberta` na fila de zeladoria | `zelador` |
+| 1 | `devolvida` | o executor: consertar defeito formal é de quem entrega |
 | 2 | `resultado_entregue` | `revisor-critico` |
 | 3 | `em_conformidade` | `revisor-integrador` |
 | 4 | `em_revisao` | `revisor-critico` |
-| 5 | `executando` | o papel escrito na tarefa — execução abandonada, lease expirada; readquira e retome |
-| 6 | `reivindicada` | o papel escrito na tarefa — lease expirada sem transição registrada (pode ser abandono ou execução em curso ainda não escrita na outbox, `OP-376`); confira antes de readquirir |
-| 7 | parecer de mérito `bloqueante` `aberta` **travando tarefa viva em `bloqueada`** | `revisor-critico` — fechar por `resolver` ou `retirar`; ver abaixo |
-| 8 | tarefa `bloqueada` cuja **causa já caiu** | `diretor` — reabrir, cancelar ou decompor; ver abaixo por que ela fica aqui |
-| 9 | `contexto_pronto` | o papel escrito na tarefa (`agente-cientifico`) |
-| 10 | `montando_contexto` | o mesmo papel, e **só o dono vigente**: quem entrou na faixa ou quem registrou a reentrada após 4 h de posse expirada |
-| 11 | `contexto_pendente` | o mesmo papel escrito na tarefa: montar é a etapa 0 dele |
+| 5 | `executando` com lease expirada | o papel da tarefa: readquira e retome |
+| 6 | `reivindicada` com lease expirada | o papel da tarefa: confira antes de readquirir (`OP-376`) |
+| 7 | parecer `bloqueante` `aberta` travando tarefa viva em `bloqueada` | `revisor-critico`: fechar por `resolver` ou `retirar` |
+| 8 | tarefa `bloqueada` cuja causa já caiu | `diretor`: uma transição (reabrir ou cancelar) |
+| 9 | `contexto_pronto` | `agente-cientifico` |
+| 10 | `montando_contexto` | o mesmo, e só o dono vigente da montagem |
+| 11 | `contexto_pendente` | o mesmo: montar é a etapa 0 dele |
 | 12 | `criada` | idem |
-| 13 | tarefa `bloqueada` cuja causa **ainda não caiu** | `diretor` |
-| 14 | falha que o lab ainda não absorveu | `diretor` — registrar técnica descartada |
-| 15 | lab aberto sem tarefa viva | `diretor` — formular objeto e traçar plano |
+| 13 | tarefa `bloqueada` cuja causa não caiu | `diretor`: decompor, reescopar ou `--superar-bloqueio` |
+| 14 | falha que o lab não absorveu | `diretor`: registrar técnica descartada |
+| 15 | lab aberto sem tarefa viva | `diretor`: formular objeto e traçar plano |
 | 16 | oportunidade com `destino: lab` | `curador` |
 | 17 | vaga na fila e oportunidade elegível | `planejador` |
-| — | as guardas de separação provam que não sobrou ator elegível | `diretor` — gerar o subator vinculado. **Não é um degrau**: dispara de dentro do laço, na faixa em que a tarefa está, e por isso pode vir antes de qualquer linha de 5 a 11. Ordens servidas sem transição são telemetria, não prova de bloqueio |
-| — | nada atende | pare: fila vazia é estado legítimo |
+| — | as guardas provam que não sobrou ator elegível | gerar subator (§2.1); dispara de dentro da faixa |
+| — | nada atende | pare |
 
-**Piloto de frente científica (`DEC-008`, decidido pelo dono em 2026-09-08).** Enquanto existir
-`research/governanca/piloto-frente-admitida.md` e a tarefa de plataforma que implementa
-`DEC-008` estiver integrada, a etapa elegível da frente nele declarada, tarefa e lab, é servida **antes da
-linha 0 e de todas as demais**, ao ator que acordou, com as mesmas guardas de separação e lease;
-se não houver etapa elegível para ele, a recusa é registrada no `tentativas.jsonl` da tarefa e a
-escada acima vale sem alteração. A tabela descreve o que `despertar.js` percorre hoje, e hoje ele
-não percorre a frente; por isso ela ainda não ganha linha. Quando a tarefa de plataforma for
-integrada, o dono acrescenta a linha antes da 0, fora do array como a 0 e as linhas "—", e a
-conferência por script continua valendo para as linhas do array. Até lá, a escada acima vale
-sem exceção. Cotas, fim e o que a decisão não faz estão em
-[[research/governanca/DEC-008-piloto-de-frente-cientifica.md]].
+Por que a ordem é esta: fechar o que já foi pago vem antes de abrir frente nova. A zeladoria vem
+primeiro porque é a única fila que termina em zero toda rodada. O degrau 7 só serve parecer que
+**trava** tarefa viva, e o crítico não reabre nada — fechado o parecer, a causa cai e o 8 serve
+o diretor. **Causa caída** exige as três: a oportunidade do último bloqueio está `encerrada` ou
+`recusada`; nenhuma causa anterior segue viva; e nenhum parecer `bloqueante` segue `aberta`
+contra a tarefa. Os degraus 7 e 8 cedem depois de `ATORES_ANTES_DE_ESCALAR` (2) atores distintos
+receberem a pasta sem que ela ande. Quem escreveu o parecer pode fechá-lo; quem executou a
+entrega julgada, não.
 
-### Por que parecer que trava tem degrau próprio, e por que ele fica em 7
+## 4. Ciclo da tarefa
 
-Decidido pelo dono em 2026-09-02, executando `OP-566`. Medido no dia: **18 tarefas em
-`bloqueada`, 14 delas presas por parecer de mérito `bloqueante` ainda `aberta`** — e **nenhum**
-degrau da escada servia um parecer aberto. Os dois degraus de crítico que existiam
-(`resultado_entregue` e `em_revisao`) são sobre **entrega esperando julgamento**; nenhum era sobre
-**julgamento esperando fechamento**. O ato existia em `revisao-critica.js` (`resolver`, `retirar`)
-e não existia para quem o executaria: o arquivo do papel não o mencionava.
+```
+criada → contexto_pendente → montando_contexto → contexto_pronto → reivindicada →
+executando → resultado_entregue → em_revisao → em_conformidade → concluida | falhou | cancelada
+```
 
-**O recorte é o ponto: só parecer que trava tarefa viva.** São 14, não os 103 abertos. Dos outros
-89, **58 apontam para tarefa já terminal** e **24 são varredura do legado de um único dia** — não
-travam nada, e servi-los faria deste degrau um mutirão que come a escada por semanas. Passivo sem
-bloqueio continua no relatório da retrospectiva, que é onde ele mora.
+- `em_revisao` vai direto a `falhou`: mérito reprovado encerra na hora.
+- **Devolução por defeito formal:** `em_conformidade → devolvida → reivindicada → executando →
+  resultado_entregue → em_revisao …`. A reentrega compara o digest da `outbox/` e recusa se nada
+  mudou: a devolução se desfaz por conserto, nunca por transição.
+- **Entrar em `executando`**, duas rotas: direta, `contexto_pronto → executando`, só para quem
+  assinou `contexto_pronto` (lease de 4 h, token em `CLAIM_TOKEN=` no stderr); ou longa,
+  `contexto_pronto → reivindicada → executando` (claim lease de 5 min, renovada por 4 h). A
+  devolução sempre passa pela lease de 5 min.
+- **Montagem:** `create → contexto_pendente → montando_contexto → [montar bundle] →
+  contexto_pronto`. Monte **depois** de `montando_contexto`, nunca antes. `assemble` já faz o
+  `plan`: use `plan` para inspecionar ou `assemble` para montar, nunca os dois no mesmo
+  diretório. Montagem abandonada expira em 4 h; a autoaresta `montando_contexto →
+  montando_contexto` registra a nova posse.
+- **Token:** é emitido pelo sistema em `reivindicada` e lido de `lease/lease.md`. Token errado
+  devolve `CLAIM_LEASE_REQUIRED`; confira primeiro se o token veio da lease. Renove execução
+  longa antes de expirar: `node research/ferramentas/lease.js renew --lease <pasta>/lease --token <token> --ttl-ms 14400000`.
+- **Transição:**
+  `node research/ferramentas/tarefas.js transition --root research/tarefas --id <T-NNN> --status <estado> --reason "<o que aconteceu>" --ator <ator> [--claim-token <token>] [--verdict-token <token>]`.
+- Cada transição grava `eventos/NNNNNN-*.md` append-only, encadeado por hash; `tarefa.md` é
+  projeção da cadeia e `verify` a confere.
+- **Isolamento:** o executor vê só `research/tarefas/T-NNN/`, lê só o bundle e escreve só na
+  `outbox/`, dentro da allowlist de `bundle/outbox/MANIFESTO.md`. Caminho absoluto, `..`, link
+  simbólico e destino fora da tarefa são recusados. É controle de aplicação, não sandbox do
+  sistema operacional.
 
-**A posição.** Depois dos quatro degraus de julgamento e das duas retomadas de lease, porque
-julgamento **novo** tem precedência sobre fechamento de julgamento **velho**. E imediatamente
-antes da faixa de bloqueio caído, porque os dois formam uma cadeia: fechar o parecer faz a causa
-cair, e a faixa seguinte reabre a tarefa. **O crítico não reabre nada** — a ordem diz isso.
+## 5. Quando a tarefa não anda
 
-**A separação, e a autorização explícita.** Quem **executou** a entrega julgada não fecha o parecer
-contra o próprio trabalho: é barrado, com a recusa nomeada. **O autor do parecer PODE fechá-lo, e
-esta norma autoriza isso explicitamente** — retirar a própria crítica não é aprovar o próprio
-trabalho, é o contrário: remove a própria alavanca. `resolver` e `retirar` gravam ator e motivo no
-disco, e a auditoria lê os dois.
+As portas que barram, e todas estão certas:
 
-**O freio.** Servido a `ATORES_ANTES_DE_ESCALAR` atores distintos sem que o parecer feche, ele sai
-do degrau e a escada segue — mesmo mecanismo da faixa de bloqueio caído. Sem ele, 14 itens sem
-dono efetivo entupiriam a fila exatamente como o degrau 13 entupia.
+- `PROPOSTAS_PENDENTES` — o executor propôs algo na outbox; rode `propor.js confirmar` antes de revisar;
+- `PARECER_AUSENTE` — `em_conformidade` exige parecer:
+  `node research/ferramentas/revisao-critica.js criar --alvo <T-NNN> --severidade bloqueante|maior|menor --titulo "<o que mediu>"`;
+- `PARECER_BLOQUEANTE_ABERTO` — o parecer é resolvido (`resolvida`/`retirada`) ou a tarefa vai a
+  `bloqueada` com `--oportunidade`. Levantar bloqueio é fechá-lo, não contorná-lo;
+- `SEPARACAO_VIOLADA` / `QUORUM_INSUFICIENTE` — não force e não desista: outro ator, ou subagente (§2.1);
+- `BLOQUEIO_SEM_ACHADO` — bloquear exige `--oportunidade OP-NNN`;
+- `FALHA_SEM_RASTRO` — falhar exige `--por-criterio-de-morte` (o efeito não estava lá: isso é
+  **resultado**) ou `--oportunidade OP-NNN` (a falha achou algo que volta para a fila).
 
-**O que medir para saber se foi decorativo:** o número de pareceres `aberta` tem de cair em 7 dias.
-É o ramo (e) do critério de morte de `OP-566`.
+**Limite real** — corpus acima do teto de contexto, entrada inexistente, autoridade que o papel
+não tem — não produz artefato parcial. Produz, nesta ordem: oportunidade registrada com a medição,
+e a tarefa em `bloqueada` citando-a. A tarefa vira trabalho do `diretor`: sai como
+`contexto_pendente` (reescopada) ou `cancelada` (decomposta). Não confirme o bloqueio de quem veio
+antes sem medir de novo.
 
-### Por que bloqueio caído tem faixa própria, e por que ela fica em 8
+**Antes de encerrar a rodada:** `npm run research:preflight`. Se falhar por algo que você
+escreveu, conserte. Se falhar por outra coisa, registre oportunidade e diga — não conserte o
+que não é seu. Com o portão vermelho, nada se integra (`DEC-008` item 6).
 
-Decidido pelo dono em 2026-09-01 (`Z-041`). **Causa caída** exige as três, e nenhuma sozinha
-basta:
+**Uma linha ao final:** papel, tarefa e o que mudou de estado. Se não fez nada, diga por quê.
 
-1. a oportunidade do último bloqueio está `encerrada` ou `recusada`;
-2. nenhuma causa anterior daquela tarefa continua viva — a mesma definição que `tarefas.js` usa
-   no portão `BLOQUEIO_AINDA_ABERTO`, para a ordem não prometer o que a transição nega;
-3. **nenhum parecer de mérito `bloqueante` segue `aberta`** contra a tarefa.
+## 6. Revisão crítica e integração
 
-A terceira é uma parede independente da oportunidade, e foi medida: das **5** bloqueadas que
-passavam nas duas primeiras condições em 2026-09-01, **as 5** tinham parecer bloqueante aberto
-(`T-100`, `T-126`, `T-128`, `T-135`, `T-138`) — e das 16 bloqueadas, 14 têm. Nelas o ato que falta não é do diretor — é um `revisor-critico` fechar o
-parecer com `revisao-critica.js resolver` ou `retirar`. Servi-las como "reabrir custa uma
-transição" mandaria a tarefa refazer montagem e execução para reencontrar o mesmo parecer.
+**Revisão crítica é obrigatória** para entrega que afirma resultado, mede quantidade ou sustenta
+enunciado (escopo reduzido quando só reproduz resultado conhecido). É dispensada, com motivo, em
+falha operacional, devolução formal e tarefa puramente documental. Não há dispensa por pressa.
 
-**Atenção ao motivo, porque o óbvio está errado:** a porta seguinte **não** recusa. `NEXT` permite
-`bloqueada → contexto_pendente` e o portão `BLOQUEIO_AINDA_ABERTO` olha só oportunidades. Quem
-recusa é `PARECER_BLOQUEANTE_ABERTO`, **quatro degraus depois**, em `em_conformidade`. A condição
-existe contra desperdício de ciclo, não contra recusa imediata. Que essas 14 não tenham dono na
-escada é achado à parte, medido em `OP-566`.
+O crítico recebe o bundle e a entrega, não a discussão. Sequência: contrato → execução → lacuna
+entre os dois → nulo → controles → linguagem → explicação rival mais barata (se existe e não foi
+excluída, é `bloqueante`) → o que sobreviveu. Saída: `avaliacao.revisao_critica` com
+`## Contrato e execução`, `## Achados` (severidade e menor conserto), `## Explicação rival`,
+`## O que não caiu` e `## Oportunidades`. O parecer decide se a entrega pode ser integrada **como
+escrita**; quem propõe a tese substituta deixa de ser crítico. Achado `bloqueante` impede
+integrar e o integrador não o rebaixa.
 
-Estas duas eram uma condição só, o antigo degrau 12, e a medição de 2026-09-01 mostrou o que
-isso custava: **23 tarefas** nas faixas de estado (10 `contexto_pendente`, 9 `criada`, 2
-`contexto_pronto`, 2 `em_conformidade`) e, atrás delas, **16 em `bloqueada`** com mediana de
-espera de **141 h**. O degrau não foi alcançado nenhuma vez desde 2026-08-31, e das **75**
-saídas de `bloqueada` em toda a história **66** vieram de sessões que escolhem a tarefa direto,
-fora desta escada. Uma condição que só é atendida por fora não descreve a fila.
+**O integrador confere**, nesta ordem: proveniência e hashes; schema; contrato e escopo; ground
+truth; consistência entre output e relatório; controles; linguagem epistêmica; originalidade
+quando pertinente; autorização de integração. Decisões válidas: `accept_delivery`,
+`reject_formal`, `reject_operational`, `record_scientific_failure`, `return_for_formal_fix`.
+Aceite gera exatamente um evento canônico; projeções derivam depois.
 
-A posição não é arbitrária, e é o núcleo da regra:
+**Pós-condição:** sem prosa inferida, dá para responder qual bundle governou a execução, qual
+código e input produziram cada output, qual evidência sustenta ou refuta cada afirmação, quem
+revisou, qual transição foi integrada e quais projeções derivam dela.
 
-- **abaixo de 9 ela não existe.** O estoque de montagem (9 a 12) tem dezenas de tarefas; qualquer
-  posição depois dele reproduz exatamente o defeito que a faixa corrige;
-- **acima de 5 ela custa caro.** Os degraus 1 a 4 fecham trabalho a um passo do fim, com mediana
-  de 1,5 h, e 5 e 6 retomam execução abandonada. Reabrir não é urgente por item — está parado há
-  dias —, é só barato;
-- **entre os dois, é onde a tarefa reaberta cai.** Ela volta para `contexto_pendente`, isto é,
-  para a faixa 11; reabrir antes de montar mantém a fila de montagem completa quando alguém a
-  atende.
+## 7. Oportunidades
 
-**A faixa cede depois de duas tentativas.** A ordem de bloqueio não muda estado nem toma lease, e
-por isso nada nela expira: servida à frente do estoque de montagem, uma pasta que ninguém
-transiciona seria servida a **todos** os atores, em **todas** as rodadas — medido em 8 rodadas
-seguidas, todas na mesma pasta, com 23 tarefas famintas atrás. Então a faixa usa a telemetria que
-`registrarTentativa` já grava: depois de `ATORES_ANTES_DE_ESCALAR` atores distintos receberem a
-pasta sem que ela ande, ela sai desta faixa (com a recusa nomeada) e continua servível no degrau
-13, onde o ato é decidir. A fome fica limitada a duas rodadas por pasta.
+Oportunidade é algo que vale fazer e ninguém pediu. **Qualquer papel detecta, a qualquer momento,
+sem interromper a tarefa. Quem detecta não decide se vale.**
 
-O ato aqui é **uma transição**: `tarefas.js` já não barra a saída quando a causa caiu. Por isso é
-faixa separada do 13, onde a causa continua viva e o ato é decidir — decompor, reescopar, ou
-sair por cima com `--superar-bloqueio`.
+**Gatilhos:** coincidência numérica (registre antes de julgar); anomalia estrutural; adjacência
+não explorada (diga por que ainda não foi explorada); resultado negativo bem-feito; ao fim de
+tarefa com sinal positivo, três perguntas que não sejam o próximo passo óbvio, uma de outro
+domínio. Especulação nasce com uma frase de hipótese, uma de por que pode funcionar e uma de teste
+mínimo, ou não está pronta.
 
-Os dois filtros valem nas duas faixas, e vivem num lugar só (`bloqueadasElegiveis`): quem
-produziu o bloqueio não decide o próprio reescopo, e tarefa congelada por `OP-378` não é servida.
+**Tipo, antes de tudo.** Se o desfecho ideal é uma edição em documento do projeto, não é
+`pesquisa`.
 
-Antes de despachar, o seletor descarta candidatas e registra o motivo em `recusadas`: lease
-viva de outro ator, `SEPARACAO_VIOLADA` e `QUORUM_INSUFICIENTE`.
+| tipo | o que é | quem resolve |
+|---|---|---|
+| `pesquisa` | pergunta sobre o objeto de estudo | `planejador` decide virar tarefa |
+| `defeito` | erro em ferramenta, schema, norma ou processo | `planejador` decide; corrige quem tem permissão |
+| `registro` | classificação errada, escopo inflado, enunciado sem incerteza | o rito do artefato afetado |
 
-**Uma rodada, uma ordem.** Encadear parece eficiente e destrói a separação de atores, porque
-o mesmo agente acaba sendo os três. O contrato completo está em
-[[research/governanca/DESPERTAR.md]].
+**ID:** só `node research/ferramentas/oportunidades.js criar` aloca `OP-NNN` (lockfile e
+`research/oportunidades/RESERVAS.jsonl`). Nunca escolha o ID somando 1 ao maior. Antes de criar,
+a ferramenta exige busca de duplicata; o que já existe recebe evidência na mesma linha.
+`origem` nomeia tarefa e artefato. Para rotear ao papel certo, declare `--papel-alvo <papel>`.
 
-O dono não aparece nesta escada de propósito: por `DEC-004` ele é fonte e veto, não gate. O
-que ele cria entra na frente, sem passar pelas cinco perguntas do planejador.
+**Estados:** `aberta → aceita → em_tarefa → encerrada`; `aceita → encerrada`; `aberta →
+encerrada`; `em_tarefa → sem_desfecho`; `aberta → recusada`. Toda mudança é ato com rastro, pela
+ferramenta, nunca edição à mão:
 
-## 1. Montagem
+| ato | comando | quem |
+|---|---|---|
+| aceitar | `oportunidades.js aceitar --id OP-NNN --motivo "<critério>" --papel planejador` | `planejador` |
+| recusar | motivo escrito; silêncio não é recusa | `planejador` |
+| virar tarefa | `planejar.js --criar`, ou `tarefas.js create ... --oportunidade OP-NNN --ator <quem>` | quem cria a tarefa |
+| encerrar | `oportunidades.js encerrar` com artefato existente, comando que reconfere o critério e encerrador ≠ produtor | só `revisor-integrador` |
+| sem desfecho | `oportunidades.js sem-desfecho --id OP-NNN --tarefa T-NNN --motivo "..."`, depois de a tarefa estar `concluida` | `revisor-integrador`, ao concluir |
 
-Etapa 0 do papel que vai executar, desde 2026-08-25 — era o papel `montador-contexto`, e a
-sequencia nao perdeu passo, so perdeu um handoff (`PAPEIS.md` §8).
+`sem_desfecho` afirma só isto: nada resolveu a oportunidade e não há tarefa a caminho. Não volta
+sozinha para a fila e continua prendendo tarefa bloqueada (só `encerrada` e `recusada` derrubam a
+causa). Oportunidade de tarefa `falhou` ou `cancelada` fica como está: essa faixa segue sem
+decisão (`DEC-006`). `sem_desfecho` e `recusada` não vão para `encerrada`.
 
-1. receber objetivo e identidade da tarefa;
-2. resolver namespace e estado canonico;
-3. selecionar normas e fontes minimas;
-4. registrar conflitos;
-5. definir allowlists e contrato de output;
-6. congelar digests;
-7. emitir bundle e handoff.
+**Projeção:** `node research/ferramentas/oportunidades.js fila` gera
+`research/projecoes/fila-oportunidades.md`. Nunca editada à mão, nunca fonte.
 
-## 2. Aceite cientifico
+## 8. Zeladoria
 
-O agente cientifico verifica:
+Fila de `research/zeladoria/`, para defeito do **próprio fluxo**: alvo em `research/governanca/`,
+`schemas/`, `taxonomia/`, `AGENTS.md`, ou texto e consistência de documento. Alvo em
+`research/ferramentas/*.js`, `lib/`, `brain.js`, `server.js`, `test/`, `research/linhagens/`,
+`research/evidencias/` ou REGISTRY é da fila de oportunidades, e `zeladoria.js criar` recusa
+sozinho. O `zelador` leva **todos** os itens; cada um sai por `zeladoria.js resolver` ou
+`zeladoria.js promover --op`. Com `--reservar`, a lease é da fila inteira; libere-a com o comando
+da ordem. Detalhe em [[research/governanca/papeis/zelador.md]].
 
-- bundle integro;
-- tarefa unica e executavel;
-- criterio de morte presente quando aplicavel;
-- inputs acessiveis;
-- outputs permitidos;
-- ausencia de conflito bloqueante.
+## 9. Histórico por arquivo
 
-Se falhar, rejeita antes de tocar dados ou consumir tentativa cientifica.
+Para todo `X.md` sob `research/` existe `X.log.md`, criado **no mesmo ato**
+(`npm run research:historico -- criar|registrar <alvo> --motivo "..." [--tipo] [--papel] [--origem]`).
+Isentos, lista fechada: os próprios `*.log.md`; `research/projecoes/`; `bundle/`, `lease/` e
+`outbox/` de tarefa; `eventos/`; `tarefa.md`. Quem já tem história por construção não ganha uma
+segunda.
 
-### 2-bis. As duas entradas em `executando` (T-273)
+- **Append-only, literal.** Entrada gravada nunca é editada nem removida; correção é entrada nova.
+- **O `motivo` é o produto.** Responde *"por que este arquivo precisou mudar?"*. Rejeitado:
+  "atualiza documento", "corrige texto", "melhoria", "pedido do dono". Aceito: "o schema aceitava
+  dois estados terminais ao mesmo tempo".
+- **Formato:** `| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |`, com
+  `tipo_mudanca` em `criacao | correcao | extensao | reclassificacao | retratacao | consolidacao
+  | migracao | remocao` e `digest_depois` = SHA-256 do alvo depois da mudança, 12 hexadecimais.
+- **Mudança sem entrada é defeito.** O conserto é acrescentar a entrada com o motivo real, nunca
+  ajustar o digest para calar o alarme.
 
-Quem assinou `contexto_pronto` entra em `executando` de duas formas, e as duas valem:
+## 10. Fontes e escrita
 
-- **rota direta**, `contexto_pronto -> executando` num ato só: `node research/ferramentas/tarefas.js
-  transition --root research/tarefas --id T-NNN --status executando --ator <signatario> --reason "..."`.
-  A lease nasce já com o orçamento de execução (`EXECUCAO_CLAIM_TTL_MS`, 4 h) e o token sai em
-  `claimLease.token` no JSON e, em linha própria, em `CLAIM_TOKEN=<token>` no stderr — guarde-o,
-  `resultado_entregue` o exige. Só o signatário entra por aqui: ator diferente, julgador da tarefa,
-  lease viva de outro dono ou signatário ausente do histórico são recusados, e quem não é o signatário
-  continua usando a rota longa, que recusa o terceiro. Mede: 195 de 214 pares
-  `contexto_pronto -> reivindicada` (depois de 25/ago) eram do mesmo ator
-  (`research/tarefas/T-272/outbox/resultado.md` §4.B);
-- **rota longa**, `contexto_pronto -> reivindicada -> executando`, como sempre: a claim lease dura
-  5 min (`CLAIM_TTL_MS`) e `executando` a renova por 4 h com `--claim-token`.
+**Escritor único.** Cada entidade e transição tem uma superfície canônica e um papel autorizado a
+integrá-la. Proibido: editar fonte canônica e vista como duas operações; usar vista humana como
+fallback de escrita; resolver divergência escolhendo a cópia mais recente; o executor marcar a
+tarefa e também integrar.
 
-`devolvida -> reivindicada -> executando` **não mudou**: o conserto de uma devolução ainda passa pela lease
-de 5 min, e passar dela sem entrar em `executando` cai em `CLAIM_LEASE_REQUIRED` (`OP-935`/`OP-937`
-seguem abertas para esse caminho). Capture o token da saída inteira de `reivindicada` e entre em
-`executando` na hora; pré-registre dentro de `executando`.
+| superfície | natureza | quem escreve |
+|---|---|---|
+| registro canônico | identidade, afirmação, eventos | `revisor-integrador` |
+| bundle | snapshot imutável de contexto | `agente-cientifico`, etapa 0 |
+| workspace de tarefa | outputs e manifests | `agente-cientifico` |
+| decisão de integração | parecer e transição | `revisor-integrador` |
+| projeção | vista regenerável | gerador determinístico, nunca papel |
+| legado (`fontes-legadas/`) | registro histórico | ninguém; só overlay/relação |
+| `artigos/` | texto autoral nascido no repositório | `revisor-integrador`, por nota datada visível |
+| `fontes-tNNN/` (raiz) | cópia verbatim de fonte externa ou só existente no git | `agente-cientifico`, etapa 0, com sidecar; depois imutável |
+| `research/tarefas/T-NNN/fontes-externas/` | extrato de fonte externa | `agente-cientifico` |
+| `research/objetivos/OBJETIVOS.md` | texto dos objetivos | corpo: só o dono; notas datadas: `revisor-integrador` |
 
-## 3. Execucao
+```text
+CANONICO --snapshot--> BUNDLE --execucao--> ENTREGA
+   ^                                      |
+   |------------ integracao revisada -----|
+CANONICO --derivacao--> PROJECOES
+```
 
-1. criar run record;
-2. executar ground truth;
-3. executar protocolo sem respecificar;
-4. persistir checkpoints e raw outputs;
-5. produzir evidencia e relatorio;
-6. classificar anomalias e limitacoes;
-7. fechar manifest;
-8. entregar ao revisor.
+Não existe `ENTREGA → PROJECAO` nem `PROJECAO → CANONICO`. Integração exige lease sobre a
+entidade e tem `integration_key = bundle_id + task_id + delivery_digest + decision_type`: a mesma
+chave não gera dois eventos. Projeção divergente: bloqueie o consumo, preserve as duas leituras
+como evidência, regenere do canônico; nunca copie o valor "certo" à mão nos dois lados.
 
-## 3-ter. Quando a ordem nao pode ser cumprida
+**`artigos/`.** O `agente-cientifico` propõe na `outbox/`; o integrador escreve, depois de
+parecer de mérito, só **nota datada visível** (data, tarefa, oportunidade, ressalva de que não é
+texto do autor), entre marcadores `% --- nota datada T-NNN / OP-NNN (data) ---` e
+`% --- fim da nota datada T-NNN ---` no `.tex` (comentário HTML no `.md`). O texto anotado não
+muda um byte. Mudar enunciado, prova ou conclusão, criar artigo ou publicar é ato do autor ou do
+dono. O `.pdf` fica defasado até o dono recompilar. Histórico em `<arquivo-completo>.log.md`; não
+há guarda de código, a cobrança é de rito.
 
-Limite real — corpus acima do teto de contexto, entrada inexistente, autoridade que o papel
-nao tem — nao produz artefato parcial. Produz, nesta ordem: **oportunidade registrada** com a
-medicao, e **`bloqueada`** citando-a. Sem a oportunidade a medicao morre dentro da pasta, e
-quem for decompor recomeca do zero — foi o que aconteceu com `T-001`, e e por isso que
-`BLOQUEIO_SEM_ACHADO` e porta e nao aviso.
+**Cópia congelada.** Critério: os bytes são a evidência? Sim (citação por linha ou por sha256 fora
+de bundle, ou texto sem outra cópia viva) → cópia verbatim em `fontes-tNNN/` na raiz (`NNN` = a
+tarefa que cria; só esse padrão é reconhecido), com sidecar `<arquivo>.meta.md` (`alvo`,
+`alvo_sha256`, `alvo_bytes`, tarefa, `fonte_referencia`) e históricos, tudo no mesmo ato; depois,
+imutável — correção é nova raiz. Não (extrato do projeto) → `research/tarefas/T-NNN/fontes-externas/`
+com front matter próprio. Texto que só existe no git é a mesma classe: `fonte_referencia` traz
+`git show <commit-completo>:<caminho>`, e a recuperação usa `execFileSync`/`spawnSync`. Exceções
+históricas que não são modelo: `fontes-t225/` e `research/tarefas/T-080/fontes-externas/`.
 
-A tarefa sai da fila de execucao e vira trabalho do `diretor`. Saidas do bloqueio:
-`contexto_pendente` (reescopada) ou `cancelada` (decomposta, as filhas a substituem).
+**Objetivos.** O bloco entre `<!-- inicio-texto-do-dono -->` e `<!-- fim-texto-do-dono -->` de
+`research/objetivos/OBJETIVOS.md` é só do dono. Agentes só acrescentam notas datadas em
+`## Notas datadas`, entre `<!-- inicio-nota ... -->` e `<!-- fim-nota ... -->`, aplicadas pelo
+integrador; nota não muda status nem texto de objetivo.
 
-## 3-bis. Revisao critica
+## 11. Legado e migração de entidade
 
-Antes da revisao de conformidade, a entrega passa pelo `revisor-critico`, que julga
-**merito**: cadeia enunciado-evidencia-conclusao, existencia e adequacao do nulo,
-confundidores, criterio de morte aplicado como escrito, e se a linguagem cabe no rigor
-declarado. Ele constroi a explicacao rival mais barata e relata o que sobreviveu.
+**Um fluxo por entidade.** Ela migra inteira ou fica no legado. Proibido: tarefa nos dois
+ledgers, status corrente em dois registros, executor atualizar Markdown e evento canônico,
+integrar a mesma entrega pelos dois protocolos. O registro de migração declara somente `legado | preparada | validada | migrada`.
+`migrada` é a única fase que transfere autoridade para `research/`. Criar outra fase que transfira
+autoridade exigiria antes barra normativa e portão próprios.
 
-Saida: `avaliacao.revisao_critica` com severidade por achado. Achado `bloqueante` impede
-integracao e nao pode ser rebaixado pelo integrador. Protocolo em
-[[research/governanca/protocolos/revisao-critica.md]].
+**Não usurpação.** A camada não modifica artefato histórico, não renumera IDs, não declara
+projeção obsoleta por conta própria, não cria claim ou retratação sem o rito. Documento legado se
+lê pelo mapa `research/migracao/MAPEAMENTO-LEGADO.md`, e o texto original permanece.
 
-## 4. Revisao
+**Shadow read** em `preparada` e `validada`: montar bundle somente leitura, resolver referências,
+detectar conflito, simular projeção. Não escreve transição científica; a diferença vira
+`conflict_record`. Corte é por linhagem ou tarefa fechada, nunca o repositório inteiro.
 
-O revisor verifica, nesta ordem:
+**Bundle e legado:** o `agente-cientifico` lê legado enquanto monta. Congelado o bundle, só o
+bundle; faltou contexto, devolve. Reabrir o legado seria refazer a etapa 0 sabendo o que o
+resultado precisa.
 
-1. proveniencia e hashes;
-2. schema;
-3. contrato e escopo;
-4. ground truth;
-5. consistencia entre output e relatorio;
-6. controles/red team;
-7. linguagem epistemica;
-8. originalidade quando pertinente;
-9. autorizacao de integracao.
+**Passos:** (1) registrar em [[research/migracao/propriedade.md]]; (2) criar o equivalente
+`preparada`, **transcrevendo** sem **atribuir**; (3) comparar corpo, digest, IDs, relações e
+transcrição; (4) bloquear divergência; (5) `validada` após auditoria; (6) `migrada` numa única
+alteração; (7) legado só como projeção. Nunca há sincronização bidirecional.
 
-## 5. Integracao
+| verbo | o que é | quem | quando |
+|---|---|---|---|
+| transcrever | copiar, como citação literal, o que o legado declara sobre si | quem prepara | passo 2 |
+| atribuir | decidir `tipo_enunciado`, `rigor`, `estado_epistemico`, `originalidade`, `modo_sustentacao` | revisor | antes do passo 6 |
 
-Decisoes validas:
+| fase | exige |
+|---|---|
+| `preparada` | equivalente criado, origem e digest, transcrição em bloco delimitado (sem campo epistemológico no front matter) |
+| `validada` | auditoria de **fidelidade**: corpo idêntico por digest, transcrição conferida, IDs e relações |
+| `migrada` | **classificação canônica atribuída por revisor**, com a evidência de cada atribuição |
 
-- `accept_delivery`;
-- `reject_formal`;
-- `reject_operational`;
-- `record_scientific_failure`;
-- `return_for_formal_fix`.
+Lastro não-Markdown se declara em `lastro_nao_markdown` (`caminho_historico`, `estado`
+`preservado|nao_preservado`, `funcao`); lista ausente é lastro **não aferido**. Para claims do
+`REGISTRY`, `npm run research:migrate -- prepare-claim` exige que o revisor forneça as
+classificações; `compare-claim` compara hashes antes de validar.
 
-`escalate_to_owner` deixou de existir (`DEC-004`): o que antes escalaria vira `falhou` com
-motivo escrito, mais oportunidade registrada.
+**Falha segura** — bloqueia integração: digest divergente, referência ambígua bloqueante, schema
+inválido, conflito de estado, dual-write, conclusão mais forte que a evidência.
 
-Aceite gera exatamente um evento canonico. Projecoes sao atualizadas apenas por
-derivacao posterior.
+## 12. Claim nativo
 
-## 6. Pos-condicao
+Claim que **não** tem linha no `REGISTRY` legado: dossiê `research/evidencias/brain/C-NNN/evidencia.md`
+sem `legado_id`. Lista: `grep -L -E '^legado_id:' research/evidencias/brain/C-*/evidencia.md`
+(com denominador e controle positivo, `AGENTS.md` §2.10). Não ganha linha em `propriedade.md`.
 
-Deve ser possivel responder sem prosa inferida:
+**Quem cria:** o `revisor-integrador`, depois de aceitar a entrega, e `ator_criacao` ≠ executor ≠
+crítico. A tarefa entrega `outbox/evidencia.md` com `<N>` no lugar do ID; o parecer cobre
+enunciado **e** classificação e declara *candidato a claim nativo*.
 
-- qual bundle governou a execucao;
-- qual codigo e input produziram cada output;
-- qual evidencia suporta/refuta cada afirmacao;
-- quem revisou;
-- qual transicao foi integrada;
-- quais projecoes derivam dela.
+**Passos**, na raiz do repositório:
+
+1. reexecute o artefato e compare `sha256` (LF) do código e da saída com os declarados;
+2. `node research/ferramentas/revisao-critica.js bloqueios` no instante da criação, com
+   denominador e controle positivo; parecer bloqueante contra a tarefa ou dependência: pare;
+3. confira parecer e evento de aceite (`tarefas.js verify --root research/tarefas --id <T-X>` dá
+   `status concluida`), três atores distintos e nenhum achado `maior`/`bloqueante` aberto;
+4. rigor: só `R3` e `R4` entram em `research/evidencias/brain/`, em qualquer `estado_documental`;
+5. ID = `max(C-NNN em brain/, C-NNN no REGISTRY) + 1`, e reserve com `mkdir` **sem `-p`** (e sem
+   `-Force` no PowerShell); se falhar, recalcule;
+6. exclua dual-write: `grep -c -E '^\| C-<N> ' research/migracao/propriedade.md fontes-legadas/brain/REGISTRY.md`
+   dá zero nos dois, e o controle com `C-112` dá 1 em cada;
+7. grave o dossiê a partir dos bytes da `outbox/`, com `rascunho_sha256`, mudando só o mecânico
+   (id, alvo, título, bloco `[!afirmacao]`, proveniência) e o `menor` cujo conserto o parecer
+   escreveu; `maior` ou `bloqueante` se devolvem. Enunciado, escopo, números e classificação não
+   mudam;
+8. `historico.js criar` no mesmo ato, com o comando e a saída de cada condição no motivo;
+9. `npm run research:preflight`; se este ato o quebrou e não há conserto, remova só a pasta criada.
+
+Cabeçalho obrigatório: `id: EVD-A-BRAIN-C-<N>`, `alvo`, `tipo_enunciado`, `estado_epistemico`,
+`rigor`, `originalidade: nao_avaliada`, `modo_sustentacao`, `origem_claim: nativa`,
+`tarefa_origem`, `parecer_merito`, `conformidade_evento`, `ator_executor`, `ator_critico`,
+`ator_criacao`, `rascunho_sha256`, `relacoes.apoia` — contrato em
+[[research/schemas/evidencia.schema.md]]. A guarda `(d) claims nativos` de
+`research/ferramentas/guardas-superficie.js` confere presença e coerência no preflight, não a
+verdade. Número já visto por preflight verde não se reusa; desistir é retratação.
+
+## 13. Melhoria contínua e pulso da pesquisa
+
+O `revisor-critico` tem um segundo alvo: o **fluxo**. A retrospectiva
+(`npm run research:retrospectiva`) roda por acúmulo, não por calendário: 10 tarefas terminais, 3
+devoluções ou rejeições, 1 `bloqueante` reincidente, ou 1 defeito de norma ou ferramenta que
+travou o fluxo.
+
+- **Entradas, todas com número:** tempo por estado nos eventos; arquivos corrigidos mais de uma
+  vez nos `*.log.md`; achados reincidentes; falhas por classe; oportunidades paradas; propostas
+  anteriores não aplicadas.
+- **Perguntas:** onde parou; o que foi refeito; o que reincidiu; o que a norma exigiu e ninguém
+  cumpriu; o que foi decidido e não aplicado; o que ficou mais caro sem ficar mais seguro (remover
+  rito é resultado legítimo).
+- **Saída:** `avaliacao.retrospectiva` com `## Medidas`, `## Achados`, `## Propostas`,
+  `## Não aplicado`, `## Encerrados` e `## Pulso da pesquisa`. Achado vira oportunidade `defeito`;
+  não há fila própria.
+- **Limites:** não muda norma (propõe); não avalia agentes; não cria rito novo antes de tentar
+  remover o que falhou; "mais disciplina" não é proposta.
+
+**Pulso da pesquisa**, no mesmo ato: hipóteses testadas (terminal que respondeu à própria
+pergunta, inclusive `falhou` pelo critério de morte; com parecer bloqueante aberto conta como
+*contestada*), razão pesquisa/rito, claims que mudaram de estado ou fase, labs ativos e parados,
+oportunidades de pesquisa. **Regra do vazio:** dois pulsos seguidos com zero hipótese testada
+invertem a ordem do `planejador` — pesquisa com artefato pronto passa à frente de defeito de
+rastreabilidade, até haver hipótese testada; defeito que bloqueia continua primeiro. Resultado
+negativo é progresso.
+
+## 14. Mudar norma
+
+A norma é editável pelo fluxo, pelo papel competente, com o rito de qualquer entrega: tarefa com
+critério de morte, parecer de mérito, conformidade e entrada no `.log.md` (`DEC-009`). O quórum
+escala com o nível (`DEC-010`):
+
+| nível | o quê | quórum | cobrança |
+|---|---|---|---|
+| 3 | `AGENTS.md` (§2.5 e §2.12) e o próprio mecanismo: `catraca-normativa.js`, `validar.js`, `catraca-normativa.test.js` | 3 linhagens independentes | catraca no preflight + `tarefas.js` recusa `concluida` abaixo de 3 linhagens com papel |
+| 2 | o resto de `research/governanca/` | 3 rótulos distintos | rito de `tarefas.js` |
+| 1 | o resto do acervo | 3 rótulos distintos | rito de `tarefas.js` |
+
+"Linhagem" colapsa subator no pai (`sub-agente-1-a` → `agente-1`): subagentes do mesmo agente
+não contam como independentes no nível 3. A catraca guarda âncoras de texto dentro da janela de
+cada seção protegida e reprova marcador de anulação ali dentro; acrescentar texto ao redor passa.
+Ela não impede a própria deleção — torna-a visível, com `validar.js` e `npm test` vermelhos no
+mesmo ato.
+
+Antes de acrescentar regra, procure a que pode sair. Regra nova mora num destes três lugares —
+`AGENTS.md`, este arquivo ou o arquivo do papel —, nunca num arquivo novo de norma; a decisão que
+a originou entra em [[research/governanca/DECISOES.md]].

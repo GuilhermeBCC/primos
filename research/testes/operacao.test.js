@@ -6343,7 +6343,7 @@ test("DEC-006/T-170: sem_desfecho e canonico, fica fora da triagem, prende bloqu
   assert.match(r.ordem.porque, /NADA a resolveu/);
 
   // (e) a entrada no estado e ATO COM RASTRO, no molde de `encerrar`: front matter e historico
-  // no mesmo ato. E so a partir de `em_tarefa`, e so com tarefa `concluida` — a faixa
+  // no mesmo ato. E so a partir de `em_tarefa`, e so com tarefa TERMINAL — a faixa
   // `falhou`/`cancelada` e decisao aberta (`DEC-006` secao 6b) e o comando a NOMEIA em vez de
   // estende-la por analogia em silencio.
   const raizA = temporaryRoot(t);
@@ -6360,13 +6360,15 @@ test("DEC-006/T-170: sem_desfecho e canonico, fica fora da triagem, prende bloqu
   ].join("\n"));
   createHistory(arquivoA, { motivo: "fixture criada pelo proprio caso de teste", papel: "arquiteto", origem: "operacao.test.js", data: "2026-09-07", root: raizA });
 
-  // T-904 e cancelada: a faixa que DEC-006 secao 6b deixou em aberto. O comando recusa e diz por que.
-  await createTask(rootA, { id: "T-904", title: "cancelada", role: "agente-cientifico", objective: "x", instructions: "x", morte: "x" });
-  await transitionTask(rootA, "T-904", "cancelada", { ator: "ator-904", reason: "fixture: faixa cancelada" });
+  // T-904 esta VIVA (`criada`): ate T-311 este caso era `cancelada` e o comando recusava a faixa
+  // `falhou`/`cancelada` por falta de regra (`DEC-006` secao 6b). T-311 (OP-670) decidiu a faixa — a
+  // regressao dela mora em `oportunidades-faixa-falhou-cancelada.test.js` — e o que continua recusado
+  // aqui e tarefa que nao terminou: `sem_desfecho` afirma que nao ha tarefa a caminho.
+  await createTask(rootA, { id: "T-904", title: "viva", role: "agente-cientifico", objective: "x", instructions: "x", morte: "x" });
   assert.throws(
-    () => marcarSemDesfecho("OP-903", { motivo: "a tarefa foi cancelada e nada resolveu isto", tarefa: "T-904", raiz: raizA }),
-    /so trata 'concluida'|em aberto|norma nova/,
-    "estender a 'cancelada' por analogia e norma nova, e a ferramenta tem de recusar dizendo isso",
+    () => marcarSemDesfecho("OP-903", { motivo: "a tarefa ainda esta viva e nada resolveu isto", tarefa: "T-904", raiz: raizA }),
+    /so trata tarefa terminal/,
+    "com a tarefa viva a frase 'nao ha tarefa a caminho' seria falsa, e a ferramenta tem de recusar dizendo isso",
   );
   assert.match(fs.readFileSync(arquivoA, "utf8"), /^estado: em_tarefa$/m, "recusa nao pode escrever no documento");
 
@@ -6731,3 +6733,4 @@ test("T-309: create --oportunidade vincula no evento e move a OP aberta/aceita p
   const planejarFonte = fs.readFileSync(path.join(__dirname, "..", "ferramentas", "planejar.js"), "utf8");
   assert.doesNotMatch(planejarFonte, /Aceita pelo planejador em/, "o texto da marca nao pode ser copiado de volta para planejar.js");
 });
+   

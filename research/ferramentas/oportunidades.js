@@ -4,7 +4,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-05
-// atualizado_em: 2026-09-07
+// atualizado_em: 2026-11-28
 "use strict";
 
 const fs = require("node:fs");
@@ -444,20 +444,57 @@ function encerrarOportunidade(id, { motivo, artefato, papel, mesmoComParecer, ra
 // erro do caminho D (dossie secao 4.1). Entao quem move DECLARA o par, e a ferramenta confere
 // a metade que ela consegue conferir — que a tarefa existe e em que estado esta.
 //
-// SO `concluida` PASSA, e a restricao e norma escrita e nao conservadorismo meu: `DEC-006`
-// respondeu a faixa `concluida` (24 das 25 orfas) e deixou `falhou` e `cancelada`
-// EXPLICITAMENTE em aberto (secao 6b), porque as tres afirmam coisas diferentes — e dentro de
-// `falhou` a propria maquina ja distingue duas subfaixas (`FALHA_SEM_RASTRO`, `tarefas.js`
-// linhas 1215 e 1217): falha pelo criterio de morte e resultado; falha com oportunidade nova e
-// achado que voltou para a fila, e ali a OP de origem quase certamente NAO deve fechar.
-// Estender por analogia seria norma nova, e norma e do dono. A recusa abaixo NOMEIA isso em vez
-// de deixar a extensao acontecer em silencio.
+// ATE T-311 SO `concluida` PASSAVA: `DEC-006` respondeu a faixa `concluida` (24 das 25 orfas) e
+// deixou `falhou` e `cancelada` em aberto (secao 6b). T-311 (OP-670) decide a faixa pelo fluxo —
+// `DEC-009` secao 4 derrubou o item 1 da lista fechada, e a ordem do dono de 2026-11-28 tirou
+// "so o dono decide" do desenho — e a regra e esta, por caso (texto em `oportunidades.md` secao 5):
+//
+//   concluida                       -> sem_desfecho (como sempre).
+//   falhou, por criterio de morte   -> a pergunta DA TAREFA foi respondida "nao". Se o criterio que
+//                                      disparou e o que a PROPRIA OP declara, a OP foi respondida e
+//                                      o rotulo e `encerrada`, por `encerrar` (artefato + tres provas,
+//                                      ato do revisor-integrador): este comando RECUSA e aponta. Se
+//                                      difere, nada resolveu a OP: `sem_desfecho`. A declaracao e
+//                                      `--criterio-da-op coincide|difere` e e rotulo declarado, como
+//                                      `--papel`: a ferramenta nao compara os dois textos.
+//   falhou, com --oportunidade      -> o achado voltou para a fila, a pergunta da OP segue aberta:
+//                                      `sem_desfecho`.
+//   cancelada                       -> nada foi respondido: `sem_desfecho`.
+//
+// `sem_desfecho` e o unico destino que afirma so o que e verdade nos tres casos (nada resolveu, nao
+// ha tarefa a caminho). `encerrada` exige o artefato que RESOLVEU (schema linha 47), e `aceita`/
+// `aberta` reabrem o laco de recriacao: remedido em 2026-11-28, a guarda de `planejar.triar`
+// (titulo cita o id da OP) acha 0 de 66 pares OP->tarefa e `tarefasVinculadasA` acha 0 de 67 OPs.
+//
+// O CAMPO `oportunidade` DO EVENTO NAO E A ORIGEM. No evento de `falhou` ele nomeia o achado novo;
+// no de `bloqueada` (que antecede `cancelada`) nomeia a CAUSA do bloqueio (`tarefasVinculadasA`
+// ja o diz em comentario). Medido em 2026-11-28 sobre as 71 tarefas terminais: 0 das 38 `cancelada`
+// o trazem no evento terminal. A origem e o `--id` declarado, e a recusa abaixo barra o `--id` que
+// aparece como causa ou achado nos eventos da tarefa sem ser o vinculo gravado em `tarefa.criada`.
 //
 // E a aresta e `em_tarefa -> sem_desfecho`, e so ela. Nao ha volta para `aceita` nem `aberta`:
-// `DEC-006` secao 5 as barra enquanto a guarda de duplicata de `planejar.triar` estiver cega —
-// medida cega em 29 de 29 casos —, e devolver a OP a fila por aqui reabriria o laco de
-// recriacao que este estado existe para evitar.
-function marcarSemDesfecho(id, { motivo, tarefa, papel, raiz = projectRoot() } = {}) {
+// `DEC-006` secao 5 as barra enquanto a guarda de duplicata de `planejar.triar` estiver cega, e
+// devolver a OP a fila por aqui reabriria o laco de recriacao que este estado existe para evitar.
+const TERMINAIS_DA_FAIXA = new Set(["concluida", "falhou", "cancelada"]);
+const CRITERIOS_DA_OP = new Set(["coincide", "difere"]);
+
+function desfechoDaTarefa(eventos, estadoFinal) {
+  const transicoes = eventos.filter((e) => e.type === "tarefa.transicao");
+  const terminal = [...transicoes].reverse().find((e) => e.payload.estado_destino === estadoFinal) || null;
+  const origemDeclarada = String((eventos[0] && eventos[0].payload && eventos[0].payload.oportunidade) || "");
+  const citadas = new Set();
+  for (const e of transicoes) if (e.payload.oportunidade) citadas.add(String(e.payload.oportunidade));
+  const bloqueio = [...transicoes].reverse().find((e) => e.payload.estado_destino === "bloqueada") || null;
+  const porCriterio = !!terminal && ["sim", "true"].includes(String(terminal.payload.por_criterio_de_morte || "").toLowerCase());
+  return {
+    terminal, origemDeclarada, citadas,
+    porCriterio,
+    oportunidadeDoFalhou: terminal && terminal.payload.oportunidade ? String(terminal.payload.oportunidade) : null,
+    causaDoBloqueio: bloqueio && bloqueio.payload.oportunidade ? String(bloqueio.payload.oportunidade) : null,
+  };
+}
+
+function marcarSemDesfecho(id, { motivo, tarefa, papel, criterioDaOp, raiz = projectRoot() } = {}) {
   if (!new RegExp("^OP-\\d{3,}$").test(String(id || ""))) throw new Error("--id obrigatorio no formato OP-NNN");
   if (!new RegExp("^T-\\d{3,}$").test(String(tarefa || ""))) {
     throw new Error("--tarefa obrigatoria no formato T-NNN: o vinculo OP->tarefa nao existe em campo e quem move o declara");
@@ -471,20 +508,52 @@ function marcarSemDesfecho(id, { motivo, tarefa, papel, raiz = projectRoot() } =
   const { readTask } = require("./tarefas");
   const raizTarefas = path.join(raiz, "research", "tarefas");
   let estadoTarefa = null;
+  let eventos = [];
   try {
-    estadoTarefa = readTask(raizTarefas, tarefa).state.status;
+    const lida = readTask(raizTarefas, tarefa);
+    estadoTarefa = lida.state.status;
+    eventos = lida.events;
   } catch (error) {
     throw new Error(`tarefa ${tarefa} nao legivel em ${path.relative(raiz, raizTarefas).split(path.sep).join("/")}: ${error.message}`);
   }
-  if (estadoTarefa !== "concluida") {
+  if (!TERMINAIS_DA_FAIXA.has(estadoTarefa)) {
     throw new Error([
-      `${tarefa} esta '${estadoTarefa}', e este comando so trata '${"concluida"}'.`,
-      "DEC-006 secao 6b respondeu a faixa 'concluida' e deixou 'falhou' e 'cancelada' em aberto:",
-      "falha pelo criterio de morte e resultado, falha com oportunidade nova e achado que voltou",
-      "para a fila (FALHA_SEM_RASTRO, tarefas.js 1215/1217), e 'cancelada' nao respondeu nada.",
-      "Estender o mesmo estado a essas duas por analogia e norma nova, e norma e do dono:",
-      "escale em vez de forcar aqui.",
+      `${tarefa} esta '${estadoTarefa}', e este comando so trata tarefa terminal (${[...TERMINAIS_DA_FAIXA].join(", ")}).`,
+      "'sem_desfecho' afirma que nao ha tarefa a caminho nem em curso; com a tarefa viva a frase seria falsa.",
     ].join(" "));
+  }
+  let rotuloDoDesfecho = "'concluida'";
+  if (estadoTarefa !== "concluida") {
+    const d = desfechoDaTarefa(eventos, estadoTarefa);
+    // O `--id` declarado nao pode ser a CAUSA do bloqueio nem o ACHADO NOVO da falha: o campo
+    // `oportunidade` do evento nomeia isso, e nao a origem (ver o comentario da funcao). A unica
+    // excecao e a OP que a propria tarefa grava como vinculo em `tarefa.criada`.
+    if (d.citadas.has(id) && d.origemDeclarada !== id) {
+      throw new Error([
+        `${id} aparece no campo 'oportunidade' de um evento de ${tarefa}, que nomeia a CAUSA do bloqueio ou o achado novo da falha — nao a origem —,`,
+        "e nao e o vinculo gravado em 'tarefa.criada'. Mover esta OP confundiria causa com origem. Declare a OP de que a tarefa nasceu.",
+      ].join(" "));
+    }
+    if (estadoTarefa === "falhou" && d.porCriterio) {
+      if (!CRITERIOS_DA_OP.has(String(criterioDaOp || ""))) {
+        throw new Error([
+          `${tarefa} falhou por criterio de morte: a pergunta DA TAREFA foi respondida 'nao', e se a OP fica respondida depende de o criterio que disparou ser o que a PROPRIA ${id} declara.`,
+          "Declare --criterio-da-op coincide|difere (oportunidades.md secao 5): 'difere' leva a sem_desfecho; 'coincide' leva a 'encerrada', por 'encerrar'.",
+        ].join(" "));
+      }
+      if (criterioDaOp === "coincide") {
+        throw new Error([
+          `${tarefa} falhou pelo criterio de morte que ${id} declara: a pergunta da OP foi respondida, e 'sem_desfecho' afirmaria que nada a resolveu.`,
+          "O rotulo certo e 'encerrada', que aponta o artefato que a resolveu: oportunidades.js encerrar --id " + id + " --artefato <outbox da tarefa> --papel " + PAPEL_QUE_ENCERRA + " --motivo ...",
+          "(ato do revisor-integrador, com as tres provas de revisor-integrador.md secao 1; esta recusa nao move nada).",
+        ].join(" "));
+      }
+      rotuloDoDesfecho = "'falhou' (por criterio de morte; criterio da OP: difere do que disparou)";
+    } else if (estadoTarefa === "falhou") {
+      rotuloDoDesfecho = `'falhou' (com a oportunidade ${d.oportunidadeDoFalhou || "(nao lida no evento)"}: o achado voltou para a fila, a pergunta da OP segue aberta)`;
+    } else {
+      rotuloDoDesfecho = `'cancelada' (nada foi respondido${d.causaDoBloqueio ? `; ${d.causaDoBloqueio} e a causa do bloqueio, nao a origem` : ""})`;
+    }
   }
 
   const dir = path.join(raiz, "research", "oportunidades");
@@ -503,7 +572,7 @@ function marcarSemDesfecho(id, { motivo, tarefa, papel, raiz = projectRoot() } =
   fs.writeFileSync(arquivo, texto, "utf8");
   try {
     appendHistory(arquivo, {
-      motivo: `${tarefa} chegou a 'concluida' sem resolver ${id}: ${String(motivo).trim()}`,
+      motivo: `${tarefa} chegou a ${rotuloDoDesfecho} sem resolver ${id}: ${String(motivo).trim()}`,
       papel: papel || "sistema",
       origem: "oportunidades.js sem-desfecho",
       tipo: "reclassificacao",
@@ -511,7 +580,7 @@ function marcarSemDesfecho(id, { motivo, tarefa, papel, raiz = projectRoot() } =
   } catch (error) {
     console.error("[OPORTUNIDADES] historico nao registrado para " + id + ": " + error.message);
   }
-  return { id, arquivo: path.relative(raiz, arquivo).split(path.sep).join("/"), tarefa, estado_anterior: anterior, estado: "sem_desfecho" };
+  return { id, arquivo: path.relative(raiz, arquivo).split(path.sep).join("/"), tarefa, estado_tarefa: estadoTarefa, estado_anterior: anterior, estado: "sem_desfecho" };
 }
 
 // T-308 (Z-109 parte a, `OP-1018`). A aresta `aberta -> aceita` de `oportunidades.md` secao 5 era
@@ -711,8 +780,9 @@ function main(argv) {
       motivo: options.motivo !== "true" ? options.motivo : null,
       tarefa: options.tarefa !== "true" ? options.tarefa : null,
       papel: options.papel !== "true" ? options.papel : null,
+      criterioDaOp: options["criterio-da-op"] !== "true" ? options["criterio-da-op"] : null,
     });
-    console.log(`${r.id}: ${r.estado_anterior} -> ${r.estado} (${r.tarefa} concluida sem resolver)`);
+    console.log(`${r.id}: ${r.estado_anterior} -> ${r.estado} (${r.tarefa} ${r.estado_tarefa} sem resolver)`);
     console.log(`historico escrito no mesmo ato em ${r.arquivo.replace(/\.md$/, ".log.md")}`);
     return 0;
   }
@@ -747,7 +817,7 @@ function main(argv) {
   // A enumeracao aqui e PROSA, e prosa nao aparece na varredura literal da lista de estados —
   // foi por isso que ela ficou fora dos "4 pontos" de `DEC-006` secao 4 e entrou pelo
   // inventario de T-170. `sem_desfecho` entra na lista de `--estado` junto com as outras.
-  console.log("uso: oportunidades.js <criar|fila|listar|aceitar|encerrar|sem-desfecho|aferir|gravar-medicao> [--titulo T] [--tipo pesquisa|defeito|registro] [--origem O] [--destino tarefa|lab] [--papel-alvo P] [--estado aberta|aceita|em_tarefa|sem_desfecho|recusada|encerrada] [--id OP-NNN] [--tarefa T-NNN] [--motivo M] [--artefato A: obrigatorio em encerrar, o que resolveu a OP] [--papel P: quem age em aceitar/encerrar/sem-desfecho; aceitar exige planejador (aberta -> aceita, --motivo = criterio), encerrar exige revisor-integrador; sem ela o historico de sem-desfecho grava 'sistema' e o ator se perde] [--mesmo-com-parecer true: vale em aceitar e encerrar]");
+  console.log("uso: oportunidades.js <criar|fila|listar|aceitar|encerrar|sem-desfecho|aferir|gravar-medicao> [--titulo T] [--tipo pesquisa|defeito|registro] [--origem O] [--destino tarefa|lab] [--papel-alvo P] [--estado aberta|aceita|em_tarefa|sem_desfecho|recusada|encerrada] [--id OP-NNN] [--tarefa T-NNN] [--criterio-da-op coincide|difere: so em sem-desfecho de tarefa falhou por criterio de morte] [--motivo M] [--artefato A: obrigatorio em encerrar, o que resolveu a OP] [--papel P: quem age em aceitar/encerrar/sem-desfecho; aceitar exige planejador (aberta -> aceita, --motivo = criterio), encerrar exige revisor-integrador; sem ela o historico de sem-desfecho grava 'sistema' e o ator se perde] [--mesmo-com-parecer true: vale em aceitar e encerrar]");
   return 1;
 }
 

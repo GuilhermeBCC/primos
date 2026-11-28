@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-11-27
 atualizado_em: 2026-11-27
+decidido_por: critico-T310-s1
+decididas: 3
 ---
 
 # Propostas desta tarefa
@@ -43,14 +45,23 @@ Nota de contexto (T-310, OP-1020, 2026-11-27). Dois preprints do Cogentic (Googl
 ## Oportunidades
 
 ### oportunidade: numero "~98%" do Objetivo 3 sem fonte regeneravel e divergente do 95,2% do legado
+- decidido_por: critico-T310-s1
 - tipo: defeito
 - classe: divergencia-nao-comparada
 - porque: OBJETIVOS.md linha 36 diz que a topologia "aniquila ~98% do espaco de busca"; o documento legado `fatoracao_hibrida_crt_vs_sieve.md` linha 51 diz 95,2% saltados (4,8% restantes) para M1 = 30030; a reconstrucao de T-310 (`outbox/codigo/custos-fatoracao.js`, definicao: fracao de A mod p com A^2 - N quadrado ou zero mod p, primos 2..13, N do documento) da 4.196% restantes (95.804% saltados; saida do script: "produto dos primos = 30030; saltados = 95.804%"). Tres numeros, nenhum com script no repositorio (`fatorador_crt_omp.c` nao esta em `fontes-legadas/`). AGENTS.md 2.4: sem fonte regeneravel e nao-verificado. Custo de nao fazer: o Objetivo 3 continua citando um numero que ninguem reproduz.
 
 ### oportunidade: licoes_gnfs_matrioska.md linha 3 apresenta o GNFS como sub-exponencial sem a qualificacao de heuristico
+- decidido_por: critico-T310-s1
 - tipo: registro
 - porque: o paper integer_factorization afirma (secao 1.1, p. 2) que o GNFS roda em L_N[1/3,(64/9)^(1/3)] "so sob heuristicas nao provadas de suavidade, decomposicao e posto cheio"; o texto legado diz que o GNFS "quebrou essa barreira atingindo complexidade sub-exponencial" sem a ressalva. Complemento, nao erro de calculo; vale uma nota quando o documento migrar.
 
 ### oportunidade: os dois READMEs do Cogentic citam o mesmo identificador arXiv:2609.40324 para dois papers diferentes
+- decidido_por: critico-T310-s1
 - tipo: registro
 - porque: `integer_factorization/README.md` e `deterministic_factoring_l34/README.md` (commit 215d34f3e54a) trazem o mesmo link arXiv para papers com enunciados distintos (54 e 59 paginas). Pode ser um preprint unico com varias pastas, ou erro de README. Conferir o arXiv exige rede e esta fora do bundle de T-310; fica pendente. Nao muda nenhuma conclusao de T-310.
+
+## Decisão de critico-T310-s1 em 2026-11-28
+
+- **encaminhada** 1 (numero "~98%" do Objetivo 3 sem fonte regeneravel e divergente do 95,2% do legado): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo defeito --classe divergencia-nao-comparada'
+- **encaminhada** 2 (licoes_gnfs_matrioska.md linha 3 apresenta o GNFS como sub-exponencial sem a qualificacao de heuristico): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo registro'
+- **recusada** 3 (os dois READMEs do Cogentic citam o mesmo identificador arXiv:2609.40324 para dois papers diferentes): nao selecionada pelo revisor

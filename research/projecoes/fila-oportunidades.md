@@ -3,8 +3,8 @@ id: research.projecao.fila-oportunidades
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-criado_em: 2026-11-27
-atualizado_em: 2026-11-27
+criado_em: 2026-11-28
+atualizado_em: 2026-11-28
 ---
 
 # Fila de oportunidades — projeção
@@ -12,7 +12,7 @@ atualizado_em: 2026-11-27
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 1021.
+Total: 1023.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -38,6 +38,8 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-1021 | `defeito` | aberta | — | T-309 | 2026-11-27 | [[research/oportunidades/OP-1021-planejar-js-criar-nao-grava-o-vinculo-op-tarefa-no-evento-ta]] |
 | OP-1022 | `defeito` | aberta | — | T-309 | 2026-11-27 | [[research/oportunidades/OP-1022-create-oportunidade-grava-papel-planejador-fixo-e-aceita-pel]] |
 | OP-1023 | `defeito` | aberta | — | T-309 | 2026-11-27 | [[research/oportunidades/OP-1023-tarefa-criada-com-marca-de-op-incompleta-corte-entre-evento-]] |
+| OP-1024 | `defeito` | aberta | — | T-310 (RES-T-310 §5 anomalia 1; confirmada por critico-T310-s1) | 2026-11-28 | [[research/oportunidades/OP-1024-numero-98-do-objetivo-3-sem-fonte-regeneravel-divergente-de-]] |
+| OP-1025 | `registro` | aberta | — | T-310 (RES-T-310 §4; confirmada por critico-T310-s1) | 2026-11-28 | [[research/oportunidades/OP-1025-licoes-gnfs-matrioska-md-linha-3-chama-o-gnfs-de-sub-exponen]] |
 | OP-826 | `defeito` | aberta | — | T-216 (varredura ampla, tabelas/v0-menos-v2.md) | 2026-10-04 | [[research/oportunidades/OP-826-portao-precedencia-js-normalizar-troca-letra-grega-pelo-nome]] |
 | OP-827 | `defeito` | aberta | — | T-217 (agente-3, zelador, 2026-10-04), passo (3) das Instrucoes; Z-091 item OP-408 | 2026-10-04 | [[research/oportunidades/OP-827-op-408-esta-aceita-com-o-criterio-de-morte-disparado-pela-le]] |
 | OP-828 | `defeito` | aberta | — | Z-092, promovido por agente-3 (zelador) em T-217, 2026-10-04 | 2026-10-04 | [[research/oportunidades/OP-828-o-ato-aceita-encerrada-que-t-217-escreve-para-o-revisor-inte]] |

@@ -3,7 +3,7 @@ id: RC-T-311-r3
 tipo_documento: avaliacao.revisao_critica
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-alvo_entidade: T-311-r3
+alvo_entidade: T-311
 ator: critico-T311-s1
 severidade: menor
 estado: aberta

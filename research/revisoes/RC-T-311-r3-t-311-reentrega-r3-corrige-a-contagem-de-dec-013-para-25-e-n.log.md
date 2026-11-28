@@ -18,3 +18,4 @@ Append-only. Protocolo: `research/governanca/FLUXO.md` §9.
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-11-28T18:03:55-03:00 | revisor-critico | revisao critica da segunda reentrega de T-311 | criacao | parecer RC-T-311-r3 criado para T-311-r3 por critico-T311-s1 | 5a84cdda86b6 |
 | 2 | 2026-11-28 | revisor-critico | critico-T311-s1 | extensao | corpo do parecer r3: a contagem de DEC-013 foi corrigida para 25 e conferida por git diff; sem achado novo; severidade menor fixada na criacao | 4e4d9bdd7b15 |
+| 3 | 2026-11-28 | revisor-critico | critico-T311-s1 | correcao | alvo_entidade corrigido de T-311-rN para T-311: o portao PARECER_DESATUALIZADO so enxerga parecer cujo alvo e a tarefa, como RC-T-279-r2; o sufixo foi erro de criacao e a severidade nao mudou | 3bccd193fdc1 |

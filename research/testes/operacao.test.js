@@ -6437,20 +6437,21 @@ test("T-177: entrega que toca arquivo ancorado so fecha com 3 linhagens com pape
   const agents = path.join(proj, "AGENTS.md");
   fs.copyFileSync(path.join(PROJECT_ROOT, "AGENTS.md"), agents);
 
-  // Caso B — a entrega toca `AGENTS.md` e os tres atores sao a MESMA linhagem.
+  // Caso B — a entrega toca `AGENTS.md` e so o executor conta (DEC-014, T-312): `critico` e `integrador`
+  // sao nome de papel puro e nao sao linhagens; antes eram `agente-a|b|c`, que valem 3 desde DEC-014.
   await entregar(root, "T-951", "entrega que toca nivel 3", "agente-a");
-  await transitionTask(root, "T-951", "em_revisao", { reason: "abre merito", ator: "agente-b" });
+  await transitionTask(root, "T-951", "em_revisao", { reason: "abre merito", ator: "critico" });
   escreverParecer(raiz, "T-951");
-  await transitionTask(root, "T-951", "em_conformidade", { reason: "fecha merito", ator: "agente-b" });
+  await transitionTask(root, "T-951", "em_conformidade", { reason: "fecha merito", ator: "critico" });
   const agora = new Date();
   fs.utimesSync(agents, agora, agora);
   await assert.rejects(
-    () => transitionTask(root, "T-951", "concluida", { reason: "conformidade atestada", ator: "agente-c" }),
+    () => transitionTask(root, "T-951", "concluida", { reason: "conformidade atestada", ator: "integrador" }),
     (e) => e.code === "QUORUM_N3_INSUFICIENTE" && /AGENTS\.md/.test(e.message),
   );
   // A mesma porta responde igual em conferencia: `--dry-run` exerce a cobranca.
   await assert.rejects(
-    () => transitionTask(root, "T-951", "concluida", { reason: "so conferindo", ator: "agente-c", dryRun: true }),
+    () => transitionTask(root, "T-951", "concluida", { reason: "so conferindo", ator: "integrador", dryRun: true }),
     (e) => e.code === "QUORUM_N3_INSUFICIENTE",
   );
 
@@ -6463,15 +6464,16 @@ test("T-177: entrega que toca arquivo ancorado so fecha com 3 linhagens com pape
   fs.utimesSync(agents, agora2, agora2);
   await transitionTask(root, "T-952", "concluida", { reason: "conformidade atestada", ator: "opus-3" });
 
-  // Caso D (DEC-013) — tres nomes de papel assinados por um orquestrador so: nao sao linhagens.
-  await entregar(root, "T-953", "entrega de nivel 3 com nomes de papel", "executor-x");
-  await transitionTask(root, "T-953", "em_revisao", { reason: "abre merito", ator: "critico-x" });
+  // Caso D (DEC-013, DEC-014) — tres nomes de papel puros: nao sao linhagens. Com DEC-014 `critico-x` ja
+  // conta (e rotulo de subagente), entao o caso usa o nome de papel exato.
+  await entregar(root, "T-953", "entrega de nivel 3 com nomes de papel", "executor");
+  await transitionTask(root, "T-953", "em_revisao", { reason: "abre merito", ator: "critico" });
   escreverParecer(raiz, "T-953");
-  await transitionTask(root, "T-953", "em_conformidade", { reason: "fecha merito", ator: "critico-x" });
+  await transitionTask(root, "T-953", "em_conformidade", { reason: "fecha merito", ator: "critico" });
   const agora3 = new Date();
   fs.utimesSync(agents, agora3, agora3);
   await assert.rejects(
-    () => transitionTask(root, "T-953", "concluida", { reason: "conformidade atestada", ator: "integrador-x" }),
+    () => transitionTask(root, "T-953", "concluida", { reason: "conformidade atestada", ator: "integrador" }),
     (e) => e.code === "QUORUM_N3_INSUFICIENTE" && /nome de papel/.test(e.message),
   );
   assert.equal(readTask(root, "T-952").state.status, "concluida");

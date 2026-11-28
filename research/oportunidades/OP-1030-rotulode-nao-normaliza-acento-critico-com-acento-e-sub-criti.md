@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: em_tarefa
 origem: sub-orq-c integrador T-312; parecer RC-T-312 achado 1, medido por sub-orq-b com linhagensDaTarefa
 criado_em: 2026-11-28
 atualizado_em: 2026-11-28
@@ -35,4 +35,8 @@ sub-orq-c, 2026-11-28: nao feita alem de `OP-1029`/`T-312`, de que esta nasce; d
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Aceita pelo planejador em 2026-11-28 por `sub-orq-e`.** Encaminhada para `T-313`.
+
+**aceita** em 2026-11-28 pelo planejador `sub-orq-e` (`oportunidades.js aceitar --papel planejador`).
+
+Critério: defeito de rito (classe 2 da ordem do planejador), menor conserto nomeado, cabe num ciclo. A brecha reproduz: `node mede-op1030.js` (scratchpad do planejador) com os rótulos `Crítico`, `sub-critico` e `sub-orq-a` devolve 3 linhagens e `nomeDePapel` vazio. Escopo: `rotuloDe` aplica o mesmo `normalize("NFD")` com remoção de diacríticos de `linhagemDe`; o filtro de nome de papel compara também sem o prefixo `sub-`, só no filtro e não na chave de linhagem, para que `sub-orq-a` e `orq-a` sigam distintos (`DEC-014`). Critério de morte herdado intacto: o escopo da tarefa é o conserto, o mesmo da oportunidade.

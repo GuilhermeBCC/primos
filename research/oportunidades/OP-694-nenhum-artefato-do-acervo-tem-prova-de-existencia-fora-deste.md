@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: em_tarefa
+estado: sem_desfecho
 origem: DEC-011, licao 3 (prioridade sem publicar)
 papel_alvo: planejador
 criado_em: 2026-09-09
-atualizado_em: 2026-09-09
+atualizado_em: 2026-11-28
 ---
 
 # OP-694 — nenhum artefato do acervo tem prova de existencia fora deste disco: sem remote git, sem hash ancorado, sem deposito; DEC-011 retem a publicacao e a prioridade fica sem carimbo

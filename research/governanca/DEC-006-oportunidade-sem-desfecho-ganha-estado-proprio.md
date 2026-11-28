@@ -171,8 +171,8 @@ e em `oportunidades.js sem-desfecho`. Em resumo: `cancelada` e `falhou` com `--o
 do que a própria OP declara e a `encerrada` (por `encerrar`, com artefato) se coincide — porque só
 então a pergunta **da OP** foi respondida. **Não muda o que esta decisão diz sobre a §2:** `encerrada`
 continua exigindo o artefato que resolveu, `aceita` e `aberta` continuam fora, e a guarda de
-duplicata continua cega (remedida em 2026-11-28: 0 de 66 pares pelo título, 0 de 67 OPs por
-`tarefasVinculadasA`). Esta nota também registra que `DEC-009` §4 chegou a este texto — o que
+duplicata continua sem fechar o laço (remedida em 2026-11-28 chamando `planejar.triar`: dispara em 33 de 66
+pares e em nenhum dos quatro casos presos; `tarefasVinculadasA` acha tarefa para 0 de 67 OPs). Esta nota também registra que `DEC-009` §4 chegou a este texto — o que
 `research/zeladoria/Z-111-*.md` apontava como ausente (parte 2).
 
 ## 7. A ironia auto-observada, e ela é evidência

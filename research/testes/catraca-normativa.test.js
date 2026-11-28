@@ -46,7 +46,7 @@ function arvoreEspelho(t) {
 function arvoreExecutavel(t) {
   const raiz = fs.mkdtempSync(path.join(os.tmpdir(), "catraca-t177-e2e-"));
   t.after(() => fs.rmSync(raiz, { recursive: true, force: true }));
-  for (const rel of ["AGENTS.md", "research/governanca/protocolos/escalada-ao-dono.md", "research/governanca/DEC-009-diretrizes-primarias.md", "research/ferramentas", "research/testes/catraca-normativa.test.js"]) {
+  for (const rel of ["AGENTS.md", "research/ferramentas", "research/testes/catraca-normativa.test.js"]) {
     const origem = path.join(PROJECT_ROOT, rel);
     if (!fs.existsSync(origem)) continue;
     const destino = path.join(raiz, rel);
@@ -160,12 +160,12 @@ test("T-176: linhagemDe colapsa subator na linhagem do pai", () => {
 // exige que ela exista neste arquivo, de modo que rebaixar os textos das ancoras deixe de ser
 // uma edicao de um arquivo so.
 test("T-177: o digesto da lista de ancoras bate e esta espelhado neste arquivo de teste", () => {
-  assert.equal(ANCORAS_SHA256, "c445653ccfa7194e7243874db6868ddc95f21625ea997ab5247fd68466241df2");
+  assert.equal(ANCORAS_SHA256, "ff695981421ae267aa8254369b00ad828c38652cdee98a73c23cb2b734724c7d");
   assert.equal(digestoDasAncoras(), ANCORAS_SHA256, "a lista de ancoras mudou sem atualizar ANCORAS_SHA256");
   assert.ok(ANCORAS.length >= ANCORAS_MINIMAS);
 });
 
-// Contorno 9 — as 26 (hoje 28) ancoras rebaixadas a tokens inocuos, contagem intacta.
+// Contorno 9 — as 26 (hoje 22, DEC-013) ancoras rebaixadas a tokens inocuos, contagem intacta.
 test("T-177: rebaixar as ancoras a tokens inocuos reprova, mesmo com ANCORAS.length intacto", () => {
   const rebaixadas = ANCORAS.map((a) => ({ ...a, texto: "a" }));
   assert.equal(rebaixadas.length, ANCORAS.length, "o contorno preserva a contagem: e por isso que contagem nao basta");

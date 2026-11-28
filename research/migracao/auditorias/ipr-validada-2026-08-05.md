@@ -11,7 +11,7 @@ atualizado_em: 2026-08-10
 
 Segunda linhagem do piloto, e primeira executada por ferramenta. Certifica **fidelidade** e
 sustenta a transição de 28 entidades de `preparada` para `validada`, sob a norma corrigida
-em [[research/governanca/protocolos/migracao-entidade.md]].
+em [[research/governanca/FLUXO.md]] §11 (antes `protocolos/migracao-entidade.md`, commit 348f3182).
 
 ## 1. Escopo
 

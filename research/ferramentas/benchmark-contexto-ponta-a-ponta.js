@@ -39,7 +39,7 @@ const TAREFAS = [
     papel: "revisor-integrador",
     fatos: [
       { fonte: "research/MANIFESTO.md", padrao: "projecao divergente e defeito", grep: "projecao divergente e defeito|projeção divergente é defeito", subconsulta: "onde diz que uma projecao divergente e defeito e nao fonte concorrente?" },
-      { fonte: "research/governanca/protocolos/historico-de-arquivo.md", padrao: "por que este arquivo precisou mudar", grep: "por que este arquivo precisou mudar", subconsulta: "qual protocolo exige que o motivo responda por que o arquivo precisou mudar?" },
+      { fonte: "research/governanca/FLUXO.md", padrao: "por que este arquivo precisou mudar", grep: "por que este arquivo precisou mudar", subconsulta: "qual protocolo exige que o motivo responda por que o arquivo precisou mudar?" },
     ],
   },
   {
@@ -56,7 +56,7 @@ const TAREFAS = [
     pergunta: "como a regra de escritor unico se liga ao mecanismo que adquire renova e libera uma lease?",
     papel: "revisor-integrador",
     fatos: [
-      { fonte: "research/governanca/FONTES-E-ESCRITA.md", padrao: "Regra de escritor unico", grep: "Regra de escritor unico", subconsulta: "onde esta a regra abstrata de escritor unico por transicao?" },
+      { fonte: "research/governanca/FLUXO.md", padrao: "Escritor único", grep: "Escritor único|Escritor unico", subconsulta: "onde esta a regra abstrata de escritor unico por transicao?" },
       { fonte: "research/ferramentas/lease.js", padrao: "async function acquireLease", grep: "function acquireLease|function renewLease|function releaseLease", subconsulta: "qual codigo implementa aquisicao renovacao e liberacao da lease operacional?" },
     ],
   },

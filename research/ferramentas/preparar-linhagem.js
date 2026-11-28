@@ -281,7 +281,7 @@ function prepararUm(prefixo, origemRel, tipoDocumento, destDir, data, idResolvid
     "> **Documento migrado — fase `preparada`.** O legado continua autoritativo até a fase",
     "> `migrada`. O corpo abaixo é o original **verbatim**: nada foi reescrito ou",
     "> reclassificado. Nenhum campo epistemológico foi atribuído — a preparação transcreve,",
-    "> não atribui (`research/governanca/protocolos/migracao-entidade.md`).",
+    "> não atribui (`research/governanca/FLUXO.md` §11).",
     ">",
     // `criado_em`/`atualizado_em` no front matter datam ESTE artefato preparado — a data
     // do ato de migracao —, nao a origem legada. Sem isto, uma origem sem front matter

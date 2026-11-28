@@ -463,8 +463,8 @@ function encerrarOportunidade(id, { motivo, artefato, papel, mesmoComParecer, ra
 //
 // `sem_desfecho` e o unico destino que afirma so o que e verdade nos tres casos (nada resolveu, nao
 // ha tarefa a caminho). `encerrada` exige o artefato que RESOLVEU (schema linha 47), e `aceita`/
-// `aberta` reabrem o laco de recriacao: remedido em 2026-11-28, a guarda de `planejar.triar`
-// (titulo cita o id da OP) acha 0 de 66 pares OP->tarefa e `tarefasVinculadasA` acha 0 de 67 OPs.
+// `aberta` reabrem o laco de recriacao: remedido em 2026-11-28, chamada de verdade (`planejar.triar`) a guarda dispara em 33 de 66 pares OP->tarefa (30 apontando a tarefa certa) e em nenhum dos quatro casos presos; `tarefasVinculadasA` acha tarefa para 0 de 67 OPs. Guarda que cobre metade
+// dos pares e nenhum dos quatro presos nao fecha o laco.
 //
 // O CAMPO `oportunidade` DO EVENTO NAO E A ORIGEM. No evento de `falhou` ele nomeia o achado novo;
 // no de `bloqueada` (que antecede `cancelada`) nomeia a CAUSA do bloqueio (`tarefasVinculadasA`

@@ -10,7 +10,7 @@ atualizado_em: 2026-08-10
 # Auditoria da fase `preparada` — linhagem `crivo_tensorial_bridge`
 
 Piloto de migração por linhagem, conforme
-[[research/governanca/protocolos/migracao-entidade.md]] passos 1–3. Cinco entidades
+[[research/governanca/FLUXO.md]] §11 (antes `protocolos/migracao-entidade.md`, commit 348f3182) passos 1–3. Cinco entidades
 preparadas; **nenhuma validada**. O legado continua autoritativo.
 
 ## 1. Escopo

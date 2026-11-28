@@ -38,7 +38,7 @@ const CASOS = [
     pergunta: "se uma visao gerada divergir da fonte e um arquivo mudar sem explicar por que, quais duas regras devem ser consultadas?",
     requisitos: [
       ["research/MANIFESTO.md"],
-      ["research/governanca/protocolos/historico-de-arquivo.md"],
+      ["research/governanca/FLUXO.md"],
     ],
   },
   {
@@ -64,7 +64,7 @@ const CASOS = [
     papel: "revisor-integrador",
     pergunta: "quais fontes ligam a regra abstrata de um unico escritor ao mecanismo concreto de aquisicao renovacao e liberacao temporaria?",
     requisitos: [
-      ["research/governanca/FONTES-E-ESCRITA.md"],
+      ["research/governanca/FLUXO.md"],
       ["research/ferramentas/lease.js"],
     ],
   },
@@ -74,7 +74,7 @@ const CASOS = [
     pergunta: "onde se exige declarar quanto de uma publicacao externa foi lido e onde se instrui o julgador de merito a atacar citacoes e premissas?",
     requisitos: [
       ["AGENTS.md"],
-      ["research/governanca/papeis/revisor-critico.md", "research/governanca/protocolos/revisao-critica.md"],
+      ["research/governanca/papeis/revisor-critico.md", "research/governanca/FLUXO.md"],
     ],
   },
   {
@@ -83,7 +83,7 @@ const CASOS = [
     pergunta: "depois da retirada da arvore antiga, onde consultar a regra de caminho duravel e a norma que impede a camada nova de tomar autoridade antes da migracao?",
     requisitos: [
       ["AGENTS.md"],
-      ["research/governanca/PROTOCOLO-DE-CONVIVENCIA.md"],
+      ["research/governanca/FLUXO.md"],
     ],
   },
 ];

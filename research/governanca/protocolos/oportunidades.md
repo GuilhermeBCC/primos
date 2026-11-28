@@ -185,7 +185,7 @@ a triagem seguinte. Medido em `T-167`: **25 oportunidades** nessa situação, **
 - **faixa `falhou`/`cancelada` — decidida pelo fluxo em 2026-11-28 (`T-311`, `OP-670`).**
   `DEC-006` respondeu a faixa `concluida` e deixou as outras duas por decidir (§6b: *"decidir
   essa subfaixa ou escalar de novo"*). Escalar deixou de ser saída: `DEC-009` §4 derrubou o item
-  1 da lista fechada de [[research/governanca/protocolos/escalada-ao-dono.md]] §1, e a ordem do
+  1 da lista fechada de `protocolos/escalada-ao-dono.md` §1 (hoje `AGENTS.md` §2.12), e a ordem do
   dono de 2026-11-28 foi que nada dependa dele. A regra, lida do **evento terminal** da tarefa
   (`tarefas.js readTask`), por caso — todas as três com a aresta única `em_tarefa → …`:
   1. **`cancelada` → `sem_desfecho`.** Nada foi respondido; o rótulo afirma só isso e que não há
@@ -230,8 +230,10 @@ a triagem seguinte. Medido em `T-167`: **25 oportunidades** nessa situação, **
     sem ser o vínculo gravado em `tarefa.criada`;
   - **por que `sem_desfecho` e não outro estado.** `encerrada` exige o artefato que **resolveu**
     (`DEC-006` §2; schema linha 47) e em 1 e 2 nada resolveu. `aceita`/`aberta` reabrem o laço de
-    recriação, e a guarda de duplicata segue cega — remedida em 2026-11-28: o título da tarefa cita
-    a OP em 0 de 66 pares OP→tarefa, e `tarefasVinculadasA` acha tarefa para 0 de 67 OPs.
+    recriação, e a guarda de duplicata não fecha o laço — remedida em 2026-11-28 chamando
+    `planejar.triar` de verdade: dispara em 33 de 66 pares OP→tarefa (30 apontando a tarefa certa) e
+    em **nenhum** dos quatro casos presos (`OP-1020`, `OP-681`, `OP-598`, `OP-694`), e
+    `tarefasVinculadasA` acha tarefa para 0 de 67 OPs.
     `recusada` é decisão do planejador sobre OP não trabalhada e não tem aresta desde `em_tarefa`;
   - **o que a regra não faz.** `sem_desfecho` não é fim nem decide que o trabalho não vale: OP que
     carrega trabalho vivo (`OP-681`, `OP-694`) continua visível na retrospectiva como parada. Hoje

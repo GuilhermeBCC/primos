@@ -84,7 +84,7 @@ function createHistory(target, { motivo, papel, origem, data = dataLocal(), root
     "",
     `# Histórico — ${path.basename(target)}`,
     "",
-    "Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`.",
+    "Append-only. Protocolo: `research/governanca/FLUXO.md` §9.",
     "",
     "## Entradas",
     "",

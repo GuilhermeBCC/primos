@@ -66,7 +66,7 @@ const CASOS = [
     pergunta: "onde esta a decisao DEC-005?",
     papel: "arquiteto",
     grep: "DEC-005",
-    esperados: ["research/governanca/DEC-005-quorum-e-um-refutador-mais-um-auditor.md"],
+    esperados: ["AGENTS.md", "research/governanca/DECISOES.md"],
   },
   {
     id: "rag-catalogo-papeis",
@@ -80,7 +80,7 @@ const CASOS = [
     pergunta: "onde esta o contrato de historico que exige motivo e digest depois da mudanca?",
     papel: "zelador",
     grep: "digest_depois|campo .*motivo.*produto",
-    esperados: ["research/governanca/protocolos/historico-de-arquivo.md"],
+    esperados: ["research/governanca/FLUXO.md"],
   },
   {
     id: "curador-abre-lab",

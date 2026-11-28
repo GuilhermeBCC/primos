@@ -262,12 +262,24 @@ ferramenta, nunca edição à mão:
 | recusar | motivo escrito; silêncio não é recusa | `planejador` |
 | virar tarefa | `planejar.js --criar`, ou `tarefas.js create ... --oportunidade OP-NNN --ator <quem>` | quem cria a tarefa |
 | encerrar | `oportunidades.js encerrar` com artefato existente, comando que reconfere o critério e encerrador ≠ produtor | só `revisor-integrador` |
-| sem desfecho | `oportunidades.js sem-desfecho --id OP-NNN --tarefa T-NNN --motivo "..."`, depois de a tarefa estar `concluida` | `revisor-integrador`, ao concluir |
+| sem desfecho | `oportunidades.js sem-desfecho --id OP-NNN --tarefa T-NNN --motivo "..."`, depois de a tarefa estar em estado terminal (`concluida`, `falhou` ou `cancelada`); em `falhou` por critério de morte, com `--criterio-da-op coincide ou difere` | `revisor-integrador`, ao concluir ou em rodada própria depois de `falhou`/`cancelada` |
 
 `sem_desfecho` afirma só isto: nada resolveu a oportunidade e não há tarefa a caminho. Não volta
 sozinha para a fila e continua prendendo tarefa bloqueada (só `encerrada` e `recusada` derrubam a
-causa). Oportunidade de tarefa `falhou` ou `cancelada` fica como está: essa faixa segue sem
-decisão (`DEC-006`). `sem_desfecho` e `recusada` não vão para `encerrada`.
+causa). `sem_desfecho` e `recusada` não vão para `encerrada`.
+
+**Faixa `falhou`/`cancelada` — decidida pelo fluxo em 2026-11-28 (`T-311`, `OP-670`; `DEC-006` §6b, `DEC-009` §4).**
+A regra se lê do evento terminal da tarefa: `cancelada` → `sem_desfecho` (nada foi respondido);
+`falhou` com `--oportunidade` → `sem_desfecho` (o achado voltou à fila como OP nova, a pergunta da
+OP segue aberta); `falhou` por `--por-criterio-de-morte` → `sem_desfecho` se o gatilho que disparou
+**difere** do que a própria OP declara em `## Critério de morte`, e `encerrada` (por `encerrar`,
+com artefato e as três provas) se **coincide**, porque só então a pergunta **da OP** foi respondida:
+o `sem-desfecho` recusa esse caso e aponta `encerrar`. O campo `oportunidade` do evento é achado
+novo (`falhou`) ou **causa do bloqueio** (`bloqueada`), nunca a origem, que é o `--id` declarado.
+`aceita`/`aberta` seguem fora porque a guarda de duplicata não fecha o laço (`planejar.triar` dispara em 33 de 66
+pares OP→tarefa e em nenhum dos quatro casos presos; `tarefasVinculadasA` acha tarefa para 0 de 67
+OPs; remedido em 2026-11-28). Fundamento por caso e
+casos reais: `research/governanca/protocolos/oportunidades.md` §5.
 
 **Projeção:** `node research/ferramentas/oportunidades.js fila` gera
 `research/projecoes/fila-oportunidades.md`. Nunca editada à mão, nunca fonte.

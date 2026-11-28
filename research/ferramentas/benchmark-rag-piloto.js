@@ -52,7 +52,7 @@ const CASOS = [
     id: "id-exato-dec-005",
     consulta: "onde esta a decisao DEC-005?",
     papel: "arquiteto",
-    esperados: ["research/governanca/DEC-005-quorum-e-um-refutador-mais-um-auditor.md"],
+    esperados: ["AGENTS.md", "research/governanca/DECISOES.md"],
   },
   {
     id: "catalogo-papeis-opcional",

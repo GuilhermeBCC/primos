@@ -29,7 +29,7 @@ de escolher o conserto.
 ## Por que vale
 
 Enquanto as duas arvores forem autoritativas ao mesmo tempo, o repositorio esta no dual-write
-que [[research/MANIFESTO.md]] e [[research/governanca/PROTOCOLO-DE-CONVIVENCIA.md]] proibem —
+que [[research/MANIFESTO.md]] e [[research/governanca/FLUXO.md]] §11 (antes `PROTOCOLO-DE-CONVIVENCIA.md`, commit 348f3182) proibem —
 e a proibicao nao e teorica: `research/migracao/pendencias.md` fecha dizendo, em texto,
 *"`obsidian/` continua autoritativo"*.
 
@@ -48,7 +48,7 @@ ja tem dono documental. Nao e trabalho de uma sessao.
 **Frente 1 — autoridade.** `research/migracao/propriedade.md` registra **630 entidades**:
 374 `validada`, 252 `preparada`, 4 `legado`, e **0 `migrada`**. `validada` certifica que a
 copia e fiel; so `migrada` transfere autoridade
-([[research/governanca/protocolos/migracao-entidade.md]] §"O que cada fase exige"). A barra por
+([[research/governanca/FLUXO.md]] §11 (antes `protocolos/migracao-entidade.md`, commit 348f3182) §"O que cada fase exige"). A barra por
 entidade e a de `DEC-004` §3 com a condicao 3 substituida por `DEC-005`: artefato regenerivel,
 nenhum parecer bloqueante aberto, um parecer de merito do `revisor-critico`, e conformidade do
 `revisor-integrador`. Hoje ha **9 entidades bloqueadas** — `node research/ferramentas/revisao-critica.js bloqueios`.
@@ -136,7 +136,7 @@ digest"*. Levantadas as normas, ele **nao pode existir nessa forma** — e exist
 vizinha que a norma ja autoriza.
 
 **1. O bloco esta proibido, e por texto explicito.**
-[[research/governanca/PROTOCOLO-DE-CONVIVENCIA.md]] §4: *"A unidade de corte e uma
+[[research/governanca/FLUXO.md]] §11 (antes `PROTOCOLO-DE-CONVIVENCIA.md`, commit 348f3182) §4: *"A unidade de corte e uma
 linhagem/tarefa fechada, **nunca o repositorio inteiro**."* Nao e questao aberta; e norma
 vigente. O criterio 2, como escrito, esta morto.
 
@@ -167,7 +167,7 @@ linhagens concentram **as 374 `validada`**: `ccl` 197, `psq` 90, `shd` 35, `ipr`
 `mer` 7, `ctb` 5. Na pratica, a linhagem **ja e** a unidade de trabalho.
 
 **4. A contradicao que ninguem reconciliou.**
-[[research/governanca/protocolos/migracao-entidade.md]] chama-se "Migracao de uma entidade" e
+[[research/governanca/FLUXO.md]] §11 (antes `protocolos/migracao-entidade.md`, commit 348f3182) chama-se "Migracao de uma entidade" e
 manda no passo 6 *"mudar em uma unica alteracao para `migrada`"*; `DEC-004` §3 fala em parecer
 bloqueante *"contra a entidade"*. Os dois escrevem a barra **por entidade**.
 `PROTOCOLO-DE-CONVIVENCIA` §4 fixa a unidade de corte **por linhagem**. Nenhum documento

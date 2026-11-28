@@ -1065,8 +1065,8 @@ function servirEscalada(root, ator, recusadas, m) {
       // MURO, que e outra coisa e continua sendo problema de escopo.
       porque: m.esgotada
         ? (subator
-          ? `${m.bateram.join(", ")} estao barrados por separacao em '${m.tarefa.status}' e nao sobrou ator elegivel: falta ATOR, nao falta trabalho. Gere um subator (DESPERTAR.md 5.6) e desperte-o com --ator ${subator} --tarefa ${m.tarefa.id} --reservar — este nome e esta tarefa, exatamente, sem escolher substituto: o nome e o proximo livre no ledger, e reusar nome ja gasto funde dois contextos sob uma identidade. Entregue a ele so a identidade, a pasta e o papel — nunca o veredito nem a prova escolhida — e deixe que ele meca e decida. Se ele recusar, a recusa vale e a rodada termina; nao gere outro para conseguir outra resposta`
-          : `${m.bateram.join(", ")} estao barrados por separacao em '${m.tarefa.status}' e nao sobrou ator elegivel, MAS voce e um subator e a profundidade e 1 (DESPERTAR.md 5.6): voce nao cunha juiz novo. Faca o que 5.5 manda — registre a oportunidade e bloqueie a tarefa`)
+          ? `${m.bateram.join(", ")} estao barrados por separacao em '${m.tarefa.status}' e nao sobrou ator elegivel: falta ATOR, nao falta trabalho. Gere um subator (FLUXO.md 2.1) e desperte-o com --ator ${subator} --tarefa ${m.tarefa.id} --reservar — este nome e esta tarefa, exatamente, sem escolher substituto: o nome e o proximo livre no ledger, e reusar nome ja gasto funde dois contextos sob uma identidade. Entregue a ele so a identidade, a pasta e o papel — nunca o veredito nem a prova escolhida — e deixe que ele meca e decida. Se ele recusar, a recusa vale e a rodada termina; nao gere outro para conseguir outra resposta`
+          : `${m.bateram.join(", ")} estao barrados por separacao em '${m.tarefa.status}' e nao sobrou ator elegivel, MAS voce e um subator e a profundidade e 1 (FLUXO.md 2.1): voce nao cunha juiz novo. Faca o que FLUXO.md 5 manda — registre a oportunidade e bloqueie a tarefa`)
         : `${m.bateram.join(", ")} receberam esta ordem em '${m.tarefa.status}' e o estado nao mudou: um terceiro executor produziria a terceira confirmacao do mesmo bloqueio. Saidas: reescopar, decompor em filhas, ou 'bloqueada' com --oportunidade`,
       // O nome ja alocado, fora da prosa, para quem le a ordem como dado e nao como texto.
       // Ausente (null) quando o pai nao pode gerar subator — ver `nomearSubator`.
@@ -1641,7 +1641,7 @@ async function despertar(options = {}) {
               repetida: true,
               servida_em: guardado.servida_em,
               expira_em: viva ? viva.expiresAt : null,
-              porque: "esta rodada ja tem ordem servida; DESPERTAR.md secao 7 da uma ordem por despertar. Esta e a MESMA ordem, nao uma segunda: termine-a, ou encerre a rodada pelo comando abaixo se ela realmente acabou",
+              porque: "esta rodada ja tem ordem servida; FLUXO.md secao 3 da uma ordem por despertar. Esta e a MESMA ordem, nao uma segunda: termine-a, ou encerre a rodada pelo comando abaixo se ela realmente acabou",
               ...(viva ? { como_encerrar: comoEncerrarRodada(rodadaDir, viva.token) } : {}),
             },
           };

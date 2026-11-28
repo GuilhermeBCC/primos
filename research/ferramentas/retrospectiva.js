@@ -1071,7 +1071,7 @@ function renderizar(m, a, g = null) {
     "",
     "## Pulso da pesquisa",
     "",
-    "> Par da retrospectiva (`research/governanca/protocolos/pulso-da-pesquisa.md`): mede a",
+    "> Par da retrospectiva (`research/governanca/FLUXO.md` §13): mede a",
     "> **pesquisa**, não o fluxo. Resultado negativo conta como progresso; o que se acusa aqui",
     "> é hipótese **não testada**, nunca hipótese que caiu.",
     "",

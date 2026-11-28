@@ -61,7 +61,7 @@ assuntos.
 **Aceita pelo dono em 2026-08-10**, em conversa, com instrução de resolver e seguir para
 `validada`.
 
-**Resolvida em** [[research/governanca/protocolos/migracao-entidade.md]], que passou a
+**Resolvida em** [[research/governanca/FLUXO.md]] §11 (antes `protocolos/migracao-entidade.md`, commit 348f3182), que passou a
 distinguir os dois verbos e a declarar o que cada fase exige:
 
 - a preparação **transcreve** o que o legado declara, em bloco delimitado com origem e

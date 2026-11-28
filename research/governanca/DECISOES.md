@@ -73,7 +73,11 @@ Pergunta: que estado tem a oportunidade quando a tarefa dela termina sem resolv�
 `falhou`/`cancelada` (a oportunidade fica como está) e o passivo de órfãs anterior. Nota de
 2026-11-27, decisão do dono, texto literal *"Sim, ligar OP à tarefa"*: `tarefas.js create
 --oportunidade OP-NNN` grava o vínculo e leva a OP a `em_tarefa` (`T-309`); a saída automática
-de `em_tarefa` continua sem gancho.
+de `em_tarefa` continua sem gancho. **Nota de 2026-11-28:** a faixa `falhou`/`cancelada` foi
+decidida pelo fluxo (`T-311`, `OP-670`; `DEC-009` §4 tirou a decisão do dono e o dono ordenou que
+nada dependa dele): `cancelada` e `falhou` com `--oportunidade` vão a `sem_desfecho`; `falhou` por
+critério de morte vai a `sem_desfecho` se o gatilho difere do da OP e a `encerrada` (por `encerrar`)
+se coincide. Regra em `FLUXO.md` §7 e em `protocolos/oportunidades.md` §5.
 
 ## DEC-007 — quem move a oportunidade (2026-09)
 
@@ -140,10 +144,11 @@ usando apenas um agente (com subagentes) para realizar o fluxo completo."*
 **O que fica decidido:**
 
 1. **A norma mora em três lugares:** `AGENTS.md`, `research/governanca/FLUXO.md` e
-   `research/governanca/papeis/`. Este arquivo registra as decisões. Os 34 arquivos anteriores
-   (dez `DEC-*`, `DESPERTAR.md`, `PAPEIS.md`, `FONTES-E-ESCRITA.md`,
-   `PROTOCOLO-DE-CONVIVENCIA.md`, os dez protocolos, o arquivo do papel aposentado) saíram; o texto está no
-   commit `348f3182`.
+   `research/governanca/papeis/`. Este arquivo registra as decisões. Dos 34 arquivos que havia
+   em `research/governanca/`, saíram 25 — dez `DEC-*`, `DESPERTAR.md`, `PAPEIS.md`,
+   `FONTES-E-ESCRITA.md`, `PROTOCOLO-DE-CONVIVENCIA.md`, os dez protocolos e o arquivo do papel
+   aposentado —, e o texto deles está no commit `348f3182`. `FLUXO.md` foi reescrito para
+   absorvê-los; os sete papéis e `piloto-frente-admitida.md` ficaram.
 2. **Um agente orquestra e subagentes executam e julgam**, cada um com `--ator` próprio. A
    separação de atores continua cobrada pelo código (`FLUXO.md` §2).
 3. **A lista do dono e a barra continuam nível 3**, agora as duas em `AGENTS.md` (§2.5 e §2.12).

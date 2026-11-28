@@ -4779,7 +4779,7 @@ test("OP-417: só migrada transfere autoridade; fases órfãs são recusadas", (
     };
     assert.throws(() => validateOwnership(manifesto, root), new RegExp(`fase desconhecida '${fase}'`));
   }
-  const norma = fs.readFileSync(path.join(PROJECT_ROOT, "research", "governanca", "PROTOCOLO-DE-CONVIVENCIA.md"), "utf8");
+  const norma = fs.readFileSync(path.join(PROJECT_ROOT, "research", "governanca", "FLUXO.md"), "utf8");
   assert.match(norma, /somente `legado \| preparada \| validada \| migrada`/);
   assert.match(norma, /`migrada` é a única fase que transfere autoridade/);
   for (const relativo of ["research/ferramentas/projetar.js", "research/ferramentas/validar.js"]) {

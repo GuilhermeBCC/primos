@@ -128,7 +128,7 @@ de deixar parado:
 4. **oportunidade de pesquisa sem artefato** — precisa produzir o dado antes;
 5. **registro** — anotar o que se sabe. Último, e legítimo.
 
-**A regra do vazio** ([[research/governanca/protocolos/pulso-da-pesquisa.md]]): se o pulso
+**A regra do vazio** ([[research/governanca/FLUXO.md]] §13): se o pulso
 registrar dois pulsos consecutivos com **zero hipótese testada**, a classe 3 passa à
 frente da classe 2 até o pulso seguinte registrar ao menos uma. A classe 1 continua
 primeiro — pesquisa sobre base contestada não é pesquisa válida. Fluxo é meio; se só o

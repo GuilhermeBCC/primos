@@ -13,8 +13,8 @@
 // `montador-contexto` foi absorvido pela etapa 0 de `agente-cientifico` em 2026-08-25. A
 // medicao que motivou: 12 tarefas paradas em `contexto_pendente` esperando um segundo ator
 // montar o bundle, contra ZERO em `contexto_pronto` — o handoff era o gargalo, e o papel
-// existia so para atravessa-lo. A norma esta em `research/governanca/PAPEIS.md` §8; o
-// arquivo do papel, integral, em `research/governanca/papeis/aposentados/`.
+// existia so para atravessa-lo. A norma esta em `research/governanca/FLUXO.md` §1; o
+// arquivo do papel, integral, no commit 348f3182 (`papeis/aposentados/`, removido pela DEC-013).
 //
 // Por que um de-para em codigo em vez de uma varredura que reescreve os arquivos: 56
 // oportunidades ABERTAS declaram `papel_alvo: montador-contexto`, e 30 tarefas terminais

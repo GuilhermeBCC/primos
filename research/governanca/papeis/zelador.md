@@ -151,13 +151,13 @@ Duas condições, e são as mesmas que valem para você:
 
 - **Não julga mérito.** Se o item pede decidir se um resultado se sustenta, promova;
 - **Não muda norma — a regra continua, o motivo é outro.** Não é mais porque "norma é do
-  dono": `DEC-009` §4 derrubou o item 1 da lista fechada de `escalada-ao-dono.md` §1, e
-  `AGENTS.md`, `DEC-*`, papéis e protocolos passaram a ser editáveis **pelo fluxo**. Só que
+  dono": `DEC-009` §4 derrubou o item "mudar norma" da lista do dono, e `AGENTS.md`,
+  `FLUXO.md` e os papéis passaram a ser editáveis **pelo fluxo**. Só que
   não por você, sozinho, numa rodada de zeladoria. `DEC-010` decidiu que o quórum para alterar
-  norma **escala com o nível dela**, e `T-176` entregou o esquema: `AGENTS.md`,
-  `escalada-ao-dono.md` §1 e `DEC-009` são **nível 3** — três linhagens independentes mais a
-  catraca de `research/ferramentas/catraca-normativa.js`, que `validar.js` cobra —, e o resto
-  de `research/governanca/` (`PAPEIS.md`, papéis, protocolos, demais `DEC-*`) é **nível 2**,
+  norma **escala com o nível dela** (`FLUXO.md` §14): `AGENTS.md` é **nível 3** — três
+  linhagens independentes mais a catraca de `research/ferramentas/catraca-normativa.js`, que
+  `validar.js` cobra —, e o resto de `research/governanca/` (`FLUXO.md`, `DECISOES.md`,
+  papéis) é **nível 2**,
   três atores distintos por entrega. **Uma rodada de zelador é ator único**, sem parecer de
   mérito e sem conformidade: nem 2 nem 3. Então **item cujo conserto muda norma sempre
   promove — mesmo sendo correção de uma vírgula**, e agora por este motivo: promover é o que

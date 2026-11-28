@@ -33,7 +33,7 @@ O que a **honra em codigo**, tratando-a como equivalente a `migrada`:
 - `research/ferramentas/validar.js:457`
 
 E o que falta: a tabela "O que cada fase exige" de
-[[research/governanca/protocolos/migracao-entidade.md]] tem **tres linhas** — `preparada`,
+[[research/governanca/FLUXO.md]] §11 (antes `protocolos/migracao-entidade.md`, commit 348f3182) tem **tres linhas** — `preparada`,
 `validada`, `migrada`. A enumeracao tem **seis valores**. `legado_projetado` nao esta na
 tabela, e `encerrada` tambem nao.
 

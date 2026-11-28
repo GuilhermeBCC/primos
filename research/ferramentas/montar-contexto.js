@@ -33,8 +33,6 @@ const NORMATIVE_PATHS = [
   "research/schemas/estudo.schema.md",
   "research/schemas/tarefa.schema.md",
   "research/schemas/evento.schema.md",
-  "research/governanca/protocolos/isolamento-aplicacao.md",
-  "research/governanca/protocolos/ciclo-tarefa.md",
 ];
 const decoders = {
   "utf-8": new TextDecoder("utf-8", { fatal: true }),
@@ -413,7 +411,7 @@ function nascidoNoRepositorio(projectRoot, requested, ownership) {
   // a remontagem deles; a norma so exige cabecalho da copia verbatim.
   const raiz = real.split("/")[0];
   if (/^fontes-/i.test(raiz)) {
-    if (!RAIZ_COPIA_EXTERNA.test(raiz)) return { recusa: `raiz '${raiz}' nao e classe de FONTES-E-ESCRITA.md secao 8 (so 'fontes-tNNN', minusculas): ${real}` };
+    if (!RAIZ_COPIA_EXTERNA.test(raiz)) return { recusa: `raiz '${raiz}' nao e classe de copia congelada (FLUXO.md secao 10: so 'fontes-tNNN', minusculas): ${real}` };
     const falha = cabecalhoDeCopiaExterna(projectRoot, file, real);
     if (falha) return { recusa: falha };
   }
@@ -440,7 +438,7 @@ function temBlocoResearchMeta(file) {
 // Devolve null quando a copia tem cabecalho valido, ou o motivo da recusa.
 function cabecalhoDeCopiaExterna(projectRoot, file, relativo) {
   const nome = path.basename(file);
-  const semCabecalho = `${relativo}: copia em fontes-tNNN/ sem cabecalho — nem sidecar '${nome}${SUFIXO_SIDECAR}', nem front matter, nem bloco 'research-meta' (FONTES-E-ESCRITA.md secao 8, itens 2 e 4)`;
+  const semCabecalho = `${relativo}: copia em fontes-tNNN/ sem cabecalho — nem sidecar '${nome}${SUFIXO_SIDECAR}', nem front matter, nem bloco 'research-meta' (FLUXO.md secao 10, Copia congelada)`;
   const conferirSidecar = (sidecar, alvo) => {
     let metadata;
     try { metadata = parseMarkdownFile(sidecar).metadata; } catch (error) { return `${relativo}: sidecar ilegivel (${error.message})`; }

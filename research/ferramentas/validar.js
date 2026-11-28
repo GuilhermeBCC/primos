@@ -791,7 +791,7 @@ function validateNormVsCode(projectRoot, issues) {
     }
   }
 
-  // Papeis: a listagem de arquivos e a fonte. PAPEIS.md e o schema sao projecoes dela.
+  // Papeis: a listagem de arquivos e a fonte. A tabela de FLUXO.md secao 1 e o schema sao projecoes dela.
   const dirPapeis = path.join(projectRoot, "research", "governanca", "papeis");
   const listarPapeis = (dir) => (fs.existsSync(dir)
     ? new Set(fs.readdirSync(dir).filter((f) => f.endsWith(".md") && !f.endsWith(".log.md")).map((f) => f.slice(0, -3)))
@@ -804,16 +804,24 @@ function validateNormVsCode(projectRoot, issues) {
   // Par 5 gritar 30 vezes por historia que esta certa. Papel aposentado nao entra nos pares
   // 2 e 3 -- nao pode ser declarado em PAPEIS.md nem no enum do schema, e nenhuma tarefa
   // NOVA pode nascer com ele --, mas continua reconhecido pelo Par 5.
-  const papeisAposentados = listarPapeis(path.join(dirPapeis, "aposentados"));
+  // DEC-013 (2026-11-28): o arquivo do papel aposentado saiu (texto no commit 348f3182), e a
+  // lista passa a vir tambem de `papeis.js`, que ja era quem traduz o nome antigo.
+  const papeisAposentados = new Set([
+    ...listarPapeis(path.join(dirPapeis, "aposentados")),
+    ...Object.keys(require("./papeis").APOSENTADOS),
+  ]);
 
-  // Par 2 — PAPEIS.md contra os arquivos de papel.
-  const papeisMd = ler("research/governanca/PAPEIS.md");
-  if (papeisMd && papeisReais.size) {
-    const declarados = new Set([...papeisMd.matchAll(/^## \d+\. .*— `([a-z-]+)`$/gm)].map((m) => m[1]));
+  // Par 2 — a tabela de papeis de `FLUXO.md` secao 1 contra os arquivos de papel. Ate DEC-013
+  // a tabela era `PAPEIS.md`. A linha da tabela abre com o papel entre crases e, na coluna
+  // seguinte, o wikilink para `research/governanca/papeis/` — e isso que a separa das outras
+  // tabelas do arquivo.
+  const fluxoMd = ler("research/governanca/FLUXO.md");
+  if (fluxoMd && papeisReais.size) {
+    const declarados = new Set([...fluxoMd.matchAll(/^\| `([a-z-]+)` \| \[\[research\/governanca\/papeis\//gm)].map((m) => m[1]));
     const soNorma = [...declarados].filter((p) => !papeisReais.has(p));
     const soArquivo = [...papeisReais].filter((p) => !declarados.has(p));
-    if (soNorma.length) issues.push(`research/governanca/PAPEIS.md: papel declarado sem arquivo em governanca/papeis/: ${soNorma.join(", ")}`);
-    if (soArquivo.length) issues.push(`research/governanca/PAPEIS.md: papel com arquivo e nao declarado na norma: ${soArquivo.join(", ")}`);
+    if (soNorma.length) issues.push(`research/governanca/FLUXO.md: papel declarado sem arquivo em governanca/papeis/: ${soNorma.join(", ")}`);
+    if (soArquivo.length) issues.push(`research/governanca/FLUXO.md: papel com arquivo e nao declarado na tabela da secao 1: ${soArquivo.join(", ")}`);
   }
 
   // Par 3 — o enum de `papel` do schema de tarefa contra os papeis que existem. Este e o par

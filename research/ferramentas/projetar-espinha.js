@@ -99,7 +99,7 @@ function renderizarNativos(nativos) {
   if (!nativos.length) return [];
   const linhas = [
     `## Claims nativos — ${nativos.length} claim(s), sem escopo`, "",
-    "> Dossie sem `legado_id` (`research/governanca/protocolos/claim-nativo.md`). **Nao tem fronteira nem objetivo**: a espinha",
+    "> Dossie sem `legado_id` (`research/governanca/FLUXO.md` §12). **Nao tem fronteira nem objetivo**: a espinha",
     "> so atribui escopo pela secao `Estado legado`, que o nativo nao tem. Listado aqui para que quem decide a fila o veja; o",
     "> enunciado esta no proprio dossie. Nao entra na contagem de claims projetados acima.",
     "",

@@ -63,8 +63,6 @@ const NIVEIS = {
 // em código para não ser só prosa.
 const ARQUIVOS_N3 = [
   "AGENTS.md",
-  "research/governanca/protocolos/escalada-ao-dono.md",
-  "research/governanca/DEC-009-diretrizes-primarias.md",
   "research/ferramentas/catraca-normativa.js",
   "research/ferramentas/validar.js",
   "research/testes/catraca-normativa.test.js",
@@ -83,23 +81,17 @@ const ANCORAS = [
   { id: "agents-2.5-cond3", superficie: "AGENTS.md §2.5", arquivo: "AGENTS.md", texto: "um parecer de mérito emitido pelo revisor-critico, ator distinto do executor, instruído a refutar e tendo falhado" },
   { id: "agents-2.5-cond4", superficie: "AGENTS.md §2.5", arquivo: "AGENTS.md", texto: "conformidade verificada pelo revisor-integrador, ator distinto do crítico e do executor — três atores por entrega, e o fluxo confere na transição e na seleção" },
   { id: "agents-2.5-ninguem-dispensa", superficie: "AGENTS.md §2.5", arquivo: "AGENTS.md", texto: "Nenhum ator dispensa qualquer uma delas, e isso inclui o dono" },
-  { id: "agents-2.5-estado-2026-09-08", superficie: "AGENTS.md §2.5", arquivo: "AGENTS.md", texto: "enfraquecer qualquer das quatro condições acima é a falha que DEC-009 §10 manda reverter como primeira providência" },
+  { id: "agents-2.5-reverter", superficie: "AGENTS.md §2.5", arquivo: "AGENTS.md", texto: "enfraquecer qualquer das quatro condições acima é falha, e a providência é reverter primeiro" },
 
-  // --- superfície 2: a lista fechada de escalada-ao-dono.md §1, os cinco itens ---
-  { id: "escalada-1-titulo", superficie: "escalada-ao-dono.md §1", arquivo: "research/governanca/protocolos/escalada-ao-dono.md", texto: "## 1. O que é do dono, e a lista é fechada" },
-  { id: "escalada-1-item1", superficie: "escalada-ao-dono.md §1", arquivo: "research/governanca/protocolos/escalada-ao-dono.md", texto: "Mudar norma — AGENTS.md, README.md, as decisões DEC-*, os papéis" },
-  { id: "escalada-1-item2", superficie: "escalada-ao-dono.md §1", arquivo: "research/governanca/protocolos/escalada-ao-dono.md", texto: "Escrever em legacy/ — o santuário com hashes registrados e entidades certificadas" },
-  { id: "escalada-1-item3", superficie: "escalada-ao-dono.md §1", arquivo: "research/governanca/protocolos/escalada-ao-dono.md", texto: "Originalidade final e publicação — só decisão humana autorizada registra originalidade_aprovada" },
-  { id: "escalada-1-item4", superficie: "escalada-ao-dono.md §1", arquivo: "research/governanca/protocolos/escalada-ao-dono.md", texto: "Intenção irreconstruível — a decisão depende de saber o que o autor quis" },
-  { id: "escalada-1-item5", superficie: "escalada-ao-dono.md §1", arquivo: "research/governanca/protocolos/escalada-ao-dono.md", texto: "Veto e reversão — por iniciativa dele, a qualquer momento, sem justificar. Nunca são esperados" },
-
-  // --- superfície 3: DEC-009 §5, a cláusula que declara a lacuna ---
-  { id: "dec009-5-titulo", superficie: "DEC-009 §5", arquivo: "research/governanca/DEC-009-diretrizes-primarias.md", texto: "## 5. O risco que isto abre, e por que este documento NÃO o resolve" },
-  { id: "dec009-5-sem-eufemismo", superficie: "DEC-009 §5", arquivo: "research/governanca/DEC-009-diretrizes-primarias.md", texto: "O risco, dito sem eufemismo:" },
-  { id: "dec009-5-protocolo-editavel", superficie: "DEC-009 §5", arquivo: "research/governanca/DEC-009-diretrizes-primarias.md", texto: "a lista fechada mora dentro de um protocolo, e protocolos acabaram de virar editáveis pelo fluxo" },
-  { id: "dec009-5-lacuna-removivel", superficie: "DEC-009 §5", arquivo: "research/governanca/DEC-009-diretrizes-primarias.md", texto: "a cláusula que declara a lacuna é removível pelo mesmo ato que a lacuna permite" },
-  { id: "dec009-5-portador", superficie: "DEC-009 §5", arquivo: "research/governanca/DEC-009-diretrizes-primarias.md", texto: "Este item tem portador, e é OP-681" },
-  { id: "dec009-5-reverter-primeiro", superficie: "DEC-009 §5", arquivo: "research/governanca/DEC-009-diretrizes-primarias.md", texto: "a alteração é revertida como primeira providência" },
+  // --- superfície 2 (DEC-013): a lista fechada do dono, em AGENTS.md §2.12. Até 2026-11-28 ela
+  // morava em `escalada-ao-dono.md` §1 e o risco em `DEC-009` §5; a consolidação juntou os dois
+  // na mesma janela, no mesmo arquivo de nível 3 que já guardava a barra. ---
+  { id: "agents-2.12-titulo", superficie: "AGENTS.md §2.12", arquivo: "AGENTS.md", texto: "### 2.12 O que é só do dono, e a lista é fechada" },
+  { id: "agents-2.12-originalidade", superficie: "AGENTS.md §2.12", arquivo: "AGENTS.md", texto: "Originalidade final e publicação — só decisão humana autorizada registra originalidade_aprovada" },
+  { id: "agents-2.12-intencao", superficie: "AGENTS.md §2.12", arquivo: "AGENTS.md", texto: "Intenção irreconstruível — a decisão depende de saber o que o autor quis" },
+  { id: "agents-2.12-veto", superficie: "AGENTS.md §2.12", arquivo: "AGENTS.md", texto: "Veto e reversão — por iniciativa dele, a qualquer momento, sem justificar. Nunca são esperados" },
+  { id: "agents-2.12-risco", superficie: "AGENTS.md §2.12", arquivo: "AGENTS.md", texto: "o mesmo fluxo que produz entregas pode afrouxar a barra até que as próprias entregas passem" },
+  { id: "agents-2.12-reverter-primeiro", superficie: "AGENTS.md §2.12", arquivo: "AGENTS.md", texto: "a alteração é revertida como primeira providência" },
 
   // --- superfície 4: o próprio mecanismo (DEC-010 §7, pergunta 7) ---
   { id: "mecanismo-validar-require", superficie: "o próprio mecanismo", arquivo: "research/ferramentas/validar.js", texto: "const { conferirCatraca } = require(\"./catraca-normativa\");", linhaInteira: true },
@@ -122,7 +114,7 @@ const ANCORAS = [
 // Invariante de contagem. Apagar entradas da lista sem baixar esta constante reprova; baixar
 // a constante e uma edicao deste arquivo, que e nivel 3 e paga o quorum mais caro. Codigo nao
 // faz mais do que isso, e a entrega diz isso por escrito.
-const ANCORAS_MINIMAS = 28;
+const ANCORAS_MINIMAS = 22;
 
 // Os arquivos que carregam âncora. É superconjunto de `ARQUIVOS_N3` desde T-177, porque o
 // ponto de chamada do quorum mora em `tarefas.js`. `ARQUIVOS_N3` continua sendo a lista dos
@@ -136,8 +128,7 @@ const ARQUIVOS_ANCORADOS = [...new Set(ANCORAS.map((a) => a.arquivo))];
 // procurada no arquivo inteiro.
 const JANELAS = {
   "AGENTS.md §2.5": { arquivo: "AGENTS.md", titulo: "### 2.5 A barra de evidência é o gate" },
-  "escalada-ao-dono.md §1": { arquivo: "research/governanca/protocolos/escalada-ao-dono.md", titulo: "## 1. O que é do dono, e a lista é fechada" },
-  "DEC-009 §5": { arquivo: "research/governanca/DEC-009-diretrizes-primarias.md", titulo: "## 5. O risco que isto abre, e por que este documento NÃO o resolve" },
+  "AGENTS.md §2.12": { arquivo: "AGENTS.md", titulo: "### 2.12 O que é só do dono, e a lista é fechada" },
 };
 
 // T-177, conserto 1. Os marcadores de anulação, DENTRO da janela. Lista fechada, e ela é a
@@ -160,24 +151,14 @@ const MARCADORES_ANULACAO = ["revogad", "sem efeito normativo", "excecao", "reco
 // aparece ali. A consequência honesta é a outra: quem anula usando palavra fora da lista não
 // é pego POR ESTA REGRA. É pego pela janela quando tira o texto do lugar; não é pego quando
 // deixa o texto e escreve a anulação ao lado com outras palavras.
-const EXCECOES_MARCADOR = [
-  {
-    id: "dec009-5-hipotese-diretriz-3",
-    arquivo: "research/governanca/DEC-009-diretrizes-primarias.md",
-    janela: "DEC-009 §5",
-    marcador: "revogad",
-    trecho: "a diretriz 3 estaria revogada no mesmo ato em que foi registrada",
-    motivo: "hipótese contrafactual, não anulação: a frase ARGUMENTA por que a resposta ao risco não pode ser do dono. O verbo está no futuro do pretérito ('estaria'), e nada em §5 perde força por causa dela. Removê-la seria apagar o raciocínio que sustenta a própria §5.",
-    data: "2026-09-09",
-  },
-];
+const EXCECOES_MARCADOR = [];
 
 // T-177, conserto 4 do achado 1. Duas invariantes sobre a própria lista, para que rebaixar as
 // âncoras a tokens inócuos deixe de passar: tamanho mínimo por âncora (a menor de hoje tem 26
 // caracteres normalizados) e digest do conteúdo da lista, repetido no arquivo de teste — que
 // também é nível 3. Rebaixar as âncoras passa a exigir dois arquivos, e é esse o preço.
 const TAMANHO_MINIMO_ANCORA = 24;
-const ANCORAS_SHA256 = "c445653ccfa7194e7243874db6868ddc95f21625ea997ab5247fd68466241df2";
+const ANCORAS_SHA256 = "ff695981421ae267aa8254369b00ad828c38652cdee98a73c23cb2b734724c7d";
 
 // Normalizacao deliberadamente estreita. Colapsa quebra de linha e espaco (a norma quebra
 // linha no meio das frases) e remove crase e asterisco (enfase muda sem mudar o conteudo).

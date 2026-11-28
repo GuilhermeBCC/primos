@@ -19,7 +19,7 @@ transcrição — `prepare-claim` recusa-se a inventar `tipo_enunciado`, `rigor`
 O dono autorizou o arquiteto a atuar como revisor classificador. A classificação foi então
 submetida a um **revisor-crítico independente**, com instrução de refutar, não de concordar.
 Quem classifica não valida a própria classificação — é a segregação que
-[[research/governanca/PAPEIS.md]] exige, aplicada a esta tarefa.
+[[research/governanca/FLUXO.md]] §1 (antes `PAPEIS.md`, commit 348f3182) exige, aplicada a esta tarefa.
 
 ## 2. A régua de rigor, e por que não herdou o Artigo 42
 

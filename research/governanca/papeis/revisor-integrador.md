@@ -98,7 +98,7 @@ você lê é o `--reason` do evento terminal. Por caso:
 `--reason` da transição `em_conformidade → concluida`, e a frase entra nele **antes** de você
 emitir a transição. Não há segundo lugar: emitido, o evento é imutável
 (`estado_documental: final`) e `eventos/` e `tarefa.md` são as duas isenções de `.log.md` da
-lista fechada de `research/governanca/protocolos/historico-de-arquivo.md` §1 — a tarefa não tem
+lista fechada de `research/governanca/FLUXO.md` §9 — a tarefa não tem
 histórico à parte para receber a frase depois. "Transicionar primeiro" governa o **ato** de
 mover a oportunidade, não a redação: qual dos dois casos vale já se sabe ao revisar. Há dois
 casos legítimos de não mover:
@@ -285,7 +285,7 @@ Três coisas que a máquina passa a garantir e que você não precisa vigiar:
 - **você não conserta o que devolveu.** `devolvida → reivindicada` recusa o seu ator e o do
   crítico: quem julga o rito não refaz a entrega;
 - **você não julga o mérito do conserto que exigiu.** A volta seguinte recusa o seu ator em
-  `em_revisao` (`DESPERTAR.md` §1);
+  `em_revisao` (`FLUXO.md` §2);
 - **a devolução não se desfaz por transição.** O digest da `outbox/` vai gravado no evento da
   devolução, e a reentrega é recusada com `DEVOLUCAO_SEM_CONSERTO` se nenhum byte mudou.
 

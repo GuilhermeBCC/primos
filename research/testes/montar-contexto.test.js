@@ -193,8 +193,8 @@ function registrar() {
     const cab = "---\nid: X\ntipo_documento: evidencia.fonte_externa\nestado_documental: ativo\nautoria: Guilherme Farias Lima\ncriado_em: 2026-10-12\natualizado_em: 2026-10-12\n---\n\n# x\n";
     f.escrever("fontes-T998/x.md", cab);
     f.escrever("fontes-externas-t998/x.md", cab);
-    recusada(f, "fontes-T998/x.md", /nao e classe de FONTES-E-ESCRITA/);
-    recusada(f, "fontes-externas-t998/x.md", /nao e classe de FONTES-E-ESCRITA/);
+    recusada(f, "fontes-T998/x.md", /nao e classe de copia congelada/);
+    recusada(f, "fontes-externas-t998/x.md", /nao e classe de copia congelada/);
   });
 
   test("OP-908 controle: copia com sidecar valido, front matter proprio, research-meta completo ou o proprio sidecar entra", async (t) => {

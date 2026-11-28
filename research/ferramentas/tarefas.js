@@ -1017,7 +1017,7 @@ function exigirSeparacao(eventos, status, ator, previous) {
   // a segunda, o julgador montava e pedia a um terceiro que carimbasse.
   if (status === "montando_contexto" || status === "contexto_pronto") {
     if (julgadoresDaEntrega.includes(ator)) {
-      throw taskError("SEPARACAO_VIOLADA", `${ator} julgou esta tarefa (abriu ou fechou o merito, devolveu ou bloqueou pelo rito) e nao pode montar o contexto do conserto: montar e o passo 0 de executar, e quem julga nao executa dentro do proprio veredito (research/governanca/PAPEIS.md, segregacao minima).`);
+      throw taskError("SEPARACAO_VIOLADA", `${ator} julgou esta tarefa (abriu ou fechou o merito, devolveu ou bloqueou pelo rito) e nao pode montar o contexto do conserto: montar e o passo 0 de executar, e quem julga nao executa dentro do proprio veredito (research/governanca/FLUXO.md secao 2).`);
     }
     if (status === "contexto_pronto") {
       const montou = atorDe(eventos, "montando_contexto");
@@ -1047,7 +1047,7 @@ function exigirSeparacao(eventos, status, ator, previous) {
       }
     }
     if (julgadoresDaEntrega.includes(ator)) {
-      throw taskError("SEPARACAO_VIOLADA", `${ator} julgou esta tarefa (abriu ou fechou o merito, ou devolveu pelo rito) e nao pode reivindicar o conserto. Quem julga nao executa dentro do proprio veredito (research/governanca/PAPEIS.md, segregacao minima).`);
+      throw taskError("SEPARACAO_VIOLADA", `${ator} julgou esta tarefa (abriu ou fechou o merito, ou devolveu pelo rito) e nao pode reivindicar o conserto. Quem julga nao executa dentro do proprio veredito (research/governanca/FLUXO.md secao 2).`);
     }
     return;
   }
@@ -1059,7 +1059,7 @@ function exigirSeparacao(eventos, status, ator, previous) {
     if (previous === "contexto_pronto") {
       const montou = atorDe(eventos, "contexto_pronto");
       if (!montou || montou !== ator) {
-        throw taskError("SEPARACAO_VIOLADA", `${montou || "ninguem registrado"} assinou este bundle; ${ator} nao pode entrar em executando por contexto_pronto -> executando. Quem executa e quem montou (PAPEIS.md secao 8); os demais atores usam contexto_pronto -> reivindicada, que continua recusando o terceiro.`);
+        throw taskError("SEPARACAO_VIOLADA", `${montou || "ninguem registrado"} assinou este bundle; ${ator} nao pode entrar em executando por contexto_pronto -> executando. Quem executa e quem montou (FLUXO.md secao 2); os demais atores usam contexto_pronto -> reivindicada, que continua recusando o terceiro.`);
       }
     }
     if (julgadoresDaEntrega.includes(ator)) {
@@ -1093,7 +1093,7 @@ function exigirSeparacao(eventos, status, ator, previous) {
   const juizesDeMerito = [...atoresDe(eventos, "em_revisao"),
                           ...atoresDe(eventos, "em_conformidade", "em_revisao")];
   if (executores.includes(ator)) {
-    throw taskError("SEPARACAO_VIOLADA", `${ator} entregou esta tarefa e nao pode julga-la. Merito e conformidade exigem ator distinto do executor (research/governanca/protocolos/revisao-critica.md secao 5).`);
+    throw taskError("SEPARACAO_VIOLADA", `${ator} entregou esta tarefa e nao pode julga-la. Merito e conformidade exigem ator distinto do executor (research/governanca/FLUXO.md secao 2).`);
   }
   // So `concluida` exige o terceiro ator. `em_conformidade` e o critico FECHANDO o proprio
   // parecer e passando a bola — proibi-lo ali deixaria a tarefa sem ninguem que pudesse
@@ -1129,7 +1129,7 @@ function exigirSeparacao(eventos, status, ator, previous) {
   // Singular, o integrador da volta 1 podia ser o critico da volta 3.
   const devolveram = atoresDe(eventos, "devolvida");
   if (status === "em_revisao" && devolveram.includes(ator)) {
-    throw taskError("SEPARACAO_VIOLADA", `${ator} devolveu esta tarefa por defeito formal (rito) e nao pode dar o parecer de merito da volta seguinte. O critico nunca coincide com o integrador (research/governanca/DESPERTAR.md secao 1): julgar o merito do conserto que voce mesmo exigiu tornaria decorativos o parecer e a propria devolucao. Aguarda ator distinto do executor e de ${ator}.`);
+    throw taskError("SEPARACAO_VIOLADA", `${ator} devolveu esta tarefa por defeito formal (rito) e nao pode dar o parecer de merito da volta seguinte. O critico nunca coincide com o integrador (research/governanca/FLUXO.md secao 2): julgar o merito do conserto que voce mesmo exigiu tornaria decorativos o parecer e a propria devolucao. Aguarda ator distinto do executor e de ${ator}.`);
   }
 }
 
@@ -1165,7 +1165,7 @@ async function createTask(root, input, options = {}) {
     // 30 tarefas que gravaram `papel: montador-contexto` sao registro datado e ficam como
     // estao, mas tarefa NOVA nasce com papel vivo. Sem esta porta o validador nao pega —
     // ele passou a aceitar papel aposentado justamente por causa daquelas 30.
-    if (papelAposentado(role)) throw taskError("PAPEL_APOSENTADO", `Papel '${role}' foi aposentado e nao recebe tarefa nova. Veja research/ferramentas/papeis.js e research/governanca/PAPEIS.md para o papel que absorveu o trabalho.`);
+    if (papelAposentado(role)) throw taskError("PAPEL_APOSENTADO", `Papel '${role}' foi aposentado e nao recebe tarefa nova. Veja research/ferramentas/papeis.js e research/governanca/FLUXO.md secao 1 para o papel que absorveu o trabalho.`);
 
     // Criterio de morte na PORTA de criacao, e nao so no planejador. Enquanto a exigencia
     // viveu apenas em planejar.js, o caminho direto (`tarefas.js create`) criou 7 tarefas sem

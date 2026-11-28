@@ -17,7 +17,7 @@ transição das 5 entidades de `preparada` para `validada`.
 ## 1. O que mudou na norma antes desta auditoria
 
 `OP-005` foi aceita pelo dono e resolvida em
-[[research/governanca/protocolos/migracao-entidade.md]]. O protocolo passou a separar
+[[research/governanca/FLUXO.md]] §11 (antes `protocolos/migracao-entidade.md`, commit 348f3182). O protocolo passou a separar
 **fidelidade** de **autoridade**:
 
 - `validada` responde *"esta cópia é fiel ao original?"* — mecânica, decidível por digest;

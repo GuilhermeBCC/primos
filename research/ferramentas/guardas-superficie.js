@@ -101,7 +101,7 @@ function conferirBlocoDoDono(root, issues) {
   const origemDono = /\bdono\b/i.test(ultima.origem);
   const baseline = ultima.numero === 1 && ultima.tipo === "criacao";
   if (!baseline && !(papel === "dono" && origemDono)) {
-    issues.push(`${OBJETIVOS_LOG}: o pino mais recente do bloco do dono (entrada ${ultima.numero}) foi gravado por papel '${ultima.papel}' / origem '${ultima.origem}' — so a criacao (entrada 1) ou papel 'dono' com origem 'dono' fixa o bloco (FONTES-E-ESCRITA secao 9 item 2)`);
+    issues.push(`${OBJETIVOS_LOG}: o pino mais recente do bloco do dono (entrada ${ultima.numero}) foi gravado por papel '${ultima.papel}' / origem '${ultima.origem}' — so a criacao (entrada 1) ou papel 'dono' com origem 'dono' fixa o bloco (FLUXO.md secao 10, Objetivos)`);
   }
   if (!digest.startsWith(pino)) {
     issues.push(`${OBJETIVOS}: o bloco do dono mudou — sha256 ${digest.slice(0, 16)}… difere do pino ${pino} da entrada ${ultima.numero} de ${OBJETIVOS_LOG}; so o dono altera o bloco, e a alteracao entra no historico com papel 'dono'`);
@@ -135,7 +135,7 @@ function conferirRaizFonte(root, nome, issues) {
   const tarefa = `T-${nome.match(RAIZ_FONTE)[1]}`;
   const montadores = atoresDeMontagem(root, tarefa);
   if (!fs.existsSync(path.join(root, "research", "tarefas", tarefa))) {
-    issues.push(`${nome}/: sem tarefa ${tarefa} em research/tarefas — NNN e a tarefa que cria a raiz (FONTES-E-ESCRITA secao 8 item 3)`);
+    issues.push(`${nome}/: sem tarefa ${tarefa} em research/tarefas — NNN e a tarefa que cria a raiz (FLUXO.md secao 10, Copia congelada)`);
   } else if (!montadores.size) {
     issues.push(`${nome}/: ${tarefa} nao tem evento de entrada em montando_contexto — nao ha ator de etapa 0 para a raiz`);
   }
@@ -153,7 +153,7 @@ function conferirRaizFonte(root, nome, issues) {
     const r = rotulo(root, f);
     if (ehSidecar(f)) { conferirSidecar(root, f, tarefa, montadores, issues); continue; }
     if (!conjunto.has(path.resolve(`${f}.meta.md`))) {
-      issues.push(`${r}: arquivo sem sidecar em ${nome}/ — so copia verbatim com sidecar entra na raiz; script, saida e extrato do projeto nao entram (FONTES-E-ESCRITA secao 8 itens 3 e 4)`);
+      issues.push(`${r}: arquivo sem sidecar em ${nome}/ — so copia verbatim com sidecar entra na raiz; script, saida e extrato do projeto nao entram (FLUXO.md secao 10, Copia congelada)`);
     }
   }
 }
@@ -221,7 +221,7 @@ function conferirNotasEmArtigos(root, issues) {
     const log = companheiro(f);
     const rl = rotulo(root, log);
     const rows = fs.existsSync(log) ? linhas(root, log) : null;
-    if (!rows) { issues.push(`${r}: tem nota datada e nao tem historico companheiro '${path.basename(log)}' (FONTES-E-ESCRITA secao 7 item 5)`); continue; }
+    if (!rows) { issues.push(`${r}: tem nota datada e nao tem historico companheiro '${path.basename(log)}' (FLUXO.md secao 10, artigos/)`); continue; }
     if (!rows.length) { issues.push(`${rl}: historico sem entradas`); continue; }
     if (rows[0].tipo !== "criacao") issues.push(`${rl}: a primeira entrada deve ser 'criacao' (estado anterior a regra)`);
     if (!rows.some((x) => x.tipo === "extensao")) issues.push(`${rl}: nenhuma entrada 'extensao' registra a nota datada de ${r}`);

@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-312
-estado_operacional: resultado_entregue
+estado_operacional: em_conformidade
 papel: agente-cientifico
 classe: plataforma
 prioridade: 1
 criterio_de_morte: Morre se o conserto exigir alterar ANCORAS ou ANCORAS_SHA256, ou se fizer a catraca reprovar (research/ferramentas/catraca-normativa.js sem PASSOU com 28 ancoras), ou se nao couber sem reescrever exigirQuorumNivel3.
 criado_em: 2026-11-28T22:19:13.771Z
-atualizado_em: 2026-11-28T22:29:17.075Z
+atualizado_em: 2026-11-28T22:33:58.314Z
 ---
 
 # T-312 — Implementar DEC-014: linhagensDaTarefa conta o rotulo completo do subagente

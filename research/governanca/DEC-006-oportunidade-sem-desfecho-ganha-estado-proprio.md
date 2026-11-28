@@ -4,7 +4,7 @@ tipo_documento: governanca.decisao
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-09-07
-atualizado_em: 2026-09-07
+atualizado_em: 2026-11-27
 ---
 
 # DEC-006 — oportunidade cuja tarefa terminou sem resolvê-la ganha estado próprio
@@ -143,6 +143,17 @@ a máquina de tarefas escrever na fila de oportunidades é acoplamento novo.
 **e) O vínculo OP→tarefa.** Qualquer gancho depende dele, e a §8.1 declara o conserto zero que
 vem antes de tudo: a regex do gerador é cega para grifo, e tolerá-la leva o alcance de **20/29**
 para **29/29** sem tocar em norma nenhuma.
+
+**Nota de 2026-11-27 — decisão do dono sobre o acoplamento de §6d/§6e, só para a entrada.** A
+pergunta era se `tarefas.js create --oportunidade OP-NNN` (parte (b) de `Z-109`) deveria passar a
+escrever em `research/oportunidades/`. Resposta do dono, em chat, texto literal: *"Sim, ligar OP à
+tarefa"*. O que a decisão autoriza: `tarefas.js` escreve em `research/oportunidades/` **neste ato e
+em nenhum outro** — `create` com `--oportunidade` grava o vínculo no evento `tarefa.criada` e leva
+a OP `aberta`/`aceita` a `em_tarefa`, com a marca e o histórico de `planejar.js`
+(`T-309`). O que **não** decide, e continua aberto como estava acima: o gancho de **saída** de
+`em_tarefa` (quem a move ao concluir, §6d) e a faixa `falhou`/`cancelada` (§6b). A frase de §6d
+"hoje `tarefas.js` não escreve uma linha em `research/oportunidades/`" é registro datado de
+2026-09-07 e não se reescreve; passa a valer com esta ressalva a partir da instalação de `T-309`.
 
 ## 7. A ironia auto-observada, e ela é evidência
 

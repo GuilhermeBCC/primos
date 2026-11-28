@@ -1,0 +1,43 @@
+# custos-fatoracao.js (T-310) -- log2 do custo; unidades NAO comensuraveis (ver cabecalho)
+## verificacoes (ground truth antes da producao)
+OK   cubo de (64/9)^(1/3) == 64/9 :: valor=1.922999
+OK   (64/9)^(1/3) arredonda a 1,923 :: 1.923
+OK   log2(sqrt(2^1024)) == 512 :: 512
+OK   ln(2^1024) ~= 709.78 :: 709.782712893
+OK   L[1/2,1] a 64 bits: log2 == sqrt(ln N lnln N)/ln2 :: 18.712535
+OK   L[1,1] == N (a=1): log2 == bits :: 1000.000000000
+OK   N do documento legado = p*q exato (BigInt), p e q > 1e19 :: p=10000000000000000051 q=10000999999999999981
+OK   distancia A - ceil(sqrt N) ~ 12.5e9 (doc) e ~ gap^2/(8 sqrt N) :: exato=12499375040 formula=1.2499e+10 gap=999999999999930
+## auditoria do filtro CRT '4.8%' (reconstrucao: A mod p com A^2 - N quadrado ou 0 mod p, N do documento)
+produto dos primos = 30030; saltados = 95.804%
+primos 2,3,5,7,11,13 -> por primo 2:2/2 3:2/3 5:3/5 7:3/7 11:5/11 13:7/13 ; densidade = 4.196% (documento legado: 4.8%; esta e uma RECONSTRUCAO por definicao minha, nao o codigo fatorador_crt_omp.c)
+## constantes e fontes
+gnfs=1.9229994270765445 | fonte: (64/9)^(1/3) lido em integer_factorization/paper.pdf secao 1.1 (citando Buhler-Lenstra-Pomerance e Coppersmith, NAO lidos); heuristico segundo o proprio paper | constante lida do paper, nao de fonte primaria
+lp=1 | fonte: L_N[1/2,1], Lenstra-Pomerance 1992, como citado em integer_factorization/paper.pdf resumo e secao 1.1 (artigo original NAO lido) | citada pelo paper
+dixon=2.8284271247461903 | fonte: L_N[1/2,2 sqrt 2], Dixon, secao 1.1 de integer_factorization (citado) | citada pelo paper
+lv=105 | fonte: Teorema 1.1(2) de integer_factorization (tempo esperado Las Vegas); espaco L_N[1/3,40] | lida no enunciado
+detExp=3 | fonte: Teorema 1.1 de deterministic_factoring_l34 (secao 1.2): T <= C_fac exp(3 (ln N)^(3/4)) | lida no enunciado; C_fac := 1 por escolha
+crt=0.048 | fonte: fontes-legadas/brain/shared/referencias/fatoracao_hibrida_crt_vs_sieve.md linha 51 ('4.8%' de densidade com M1 = 30030); prosa legada | reconstrucao independente abaixo; ver auditoria
+## tabela: log2(custo)
+bits_N,sqrtN_trial_Fermat_pior_caso,sqrtN_x0.048,N^(1/3)_Lehman,N^(1/5)_Harvey,L[1/2,1]_LenstraPomerance,L[1/3,1.923]_GNFS_heur,L[1/3,105]_Google_LV,exp(3(lnN)^(3/4))_Google_det_Cfac=1
+512,256.00,251.62,170.67,102.40,65.86,63.93,3490.68,353.89
+1024,512.00,507.62,341.33,204.80,98.48,86.77,4737.62,595.17
+2048,1024.00,1019.62,682.67,409.60,146.44,116.88,6382.11,1000.95
+4096,2048.00,2043.62,1365.33,819.20,216.76,156.50,8545.08,1683.39
+## cruzamentos (bits de N)
+relacao,bits_do_cruzamento (primeiro sinal; busca 64..1e18 bits, passo 5%; '-' = sem cruzamento)
+L[1/3,105] < sqrt(N),45478
+L[1/3,105] < N^(1/3),88960
+L[1/3,105] < N^(1/5),2.0598e+5
+L[1/3,105] < L[1/2,1],6.0648e+13
+L[1/3,1.923] < L[1/2,1],412.63
+exp(3 lnN^(3/4)) < sqrt(N)  (Cfac=1),1869.7
+exp(3 lnN^(3/4)) < N^(1/3)  (Cfac=1),9465.5
+exp(3 lnN^(3/4)) < N^(1/5)  (Cfac=1),73036
+exp(3 lnN^(3/4)) < L[1/2,1]  (Cfac=1),-
+## chaves fracas via Fermat (delta = (q-p)/sqrt N)
+bits_N,log2_passos_Fermat_se_|q-p|=1e-4*sqrtN,log2_max(|q-p|)_para_2^64_passos,idem_com_filtro_x0.048,fracao_dos_bits_de_sqrtN_compartilhados_(2^64)
+512,226.42,161.50,163.69,0.369
+1024,482.42,289.50,291.69,0.435
+2048,994.42,545.50,547.69,0.467
+4096,2018.42,1057.50,1059.69,0.484

@@ -483,6 +483,55 @@ function oportunidadeDoUltimoBloqueio(root, eventos) {
   return Object.assign(estadoDaOportunidade(root, id), { bloqueio });
 }
 
+// T-309 (Z-109 parte b; decisao do dono em 2026-11-27, que autoriza este acoplamento so para este
+// ato — `DEC-006` §6d/§6e). `create --oportunidade OP-NNN` liga a tarefa nova a uma oportunidade
+// da fila: grava o vinculo no evento `tarefa.criada` e leva a OP a `em_tarefa`. Antes de existir,
+// tarefa criada fora da triagem do planejador nunca movia a OP, e ela seguia candidata.
+//
+// Esta funcao so CONFERE, e confere TUDO antes de createTask escrever qualquer coisa: formato do
+// id, ator, existencia, estado de origem e tarefa em curso. A escrita na OP vem depois, no mesmo
+// ato de createTask (ver la a ordem e o desfazer). Nao e este o gancho de SAIDA de `em_tarefa`
+// (`DEC-006` §6d) nem a faixa `falhou`/`cancelada` (§6b): nada aqui move uma OP para fora.
+const ORIGENS_DE_EM_TAREFA = new Set(["aberta", "aceita"]);
+
+// Tarefas que carregam o vinculo `oportunidade` no PRIMEIRO evento. So esse evento conta: o campo
+// `oportunidade` de `transition` (bloqueada/falhou) diz que a OP e CAUSA do bloqueio, outra coisa.
+function tarefasVinculadasA(root, opId) {
+  const base = raizAbsoluta(root);
+  if (!fs.existsSync(base)) return [];
+  const achadas = [];
+  for (const nome of fs.readdirSync(base).sort()) {
+    if (!TASK_ID.test(nome)) continue;
+    const pasta = path.join(base, nome, "eventos");
+    if (!fs.existsSync(pasta)) continue;
+    const primeiro = fs.readdirSync(pasta).sort()[0];
+    if (!primeiro) continue;
+    const meta = parseMarkdownFile(path.join(pasta, primeiro)).metadata || {};
+    if (meta.tipo_evento !== "tarefa.criada" || String(meta.oportunidade || "") !== opId) continue;
+    // estado REDUZIDO da cadeia (readTask), nao a projecao: a projecao e a copia derivada.
+    const status = readTask(root, nome).state.status;
+    achadas.push({ id: nome, status, emCurso: !TERMINAL.has(status) });
+  }
+  return achadas;
+}
+
+function conferirOportunidadeParaTarefa(root, bruto, ator) {
+  const id = String(bruto === undefined || bruto === null ? "" : bruto).trim();
+  if (!/^OP-\d{3,}$/.test(id)) throw taskError("OPORTUNIDADE_INVALIDA", `--oportunidade invalida: '${id}'; o formato e OP-NNN.`);
+  const quem = String(ator === undefined || ator === null ? "" : ator).trim();
+  if (!quem || quem === "true") throw taskError("OPORTUNIDADE_SEM_ATOR", `${id}: --oportunidade exige --ator: a marca "Aceita pelo planejador em <data> por <ator>" e o rastro da OP precisam nomear quem criou a tarefa.`);
+  const op = estadoDaOportunidade(root, id);
+  if (!op.arquivo) throw taskError("OPORTUNIDADE_INEXISTENTE", `${id} nao existe em ${path.relative(PROJECT_ROOT, raizDeOportunidades(root)).split(path.sep).join("/")}.`);
+  if (!ORIGENS_DE_EM_TAREFA.has(op.estado)) {
+    throw taskError("OPORTUNIDADE_FORA_DA_FILA", `${id} esta '${op.estado || "sem estado"}': a aresta ${op.estado || "(sem estado)"} -> em_tarefa nao existe em research/governanca/protocolos/oportunidades.md secao 5; so ${[...ORIGENS_DE_EM_TAREFA].join(" e ")} viram em_tarefa por create. ${op.estado === "sem_desfecho" ? "sem_desfecho nao volta para a fila (DEC-006 secao 5). " : ""}Nenhuma tarefa foi criada e a OP nao foi tocada.`);
+  }
+  const emCurso = tarefasVinculadasA(root, id).filter((t) => t.emCurso);
+  if (emCurso.length) {
+    throw taskError("OPORTUNIDADE_JA_TEM_TAREFA", `${id} ja tem tarefa em curso criada com --oportunidade: ${emCurso.map((t) => `${t.id} (${t.status})`).join(", ")}. Se a OP segue '${op.estado}', a marcacao dela ficou incompleta: repare a OP, nao crie outra tarefa.`);
+  }
+  return { id, ator: quem, arquivo: op.arquivo, estadoAnterior: op.estado };
+}
+
 function requireClaimLease(directory, token) {
   const lease = readLease(path.join(directory, "lease"));
   if (!lease || isExpired(lease) || !token || lease.token !== token) throw taskError("CLAIM_LEASE_REQUIRED", "Lease ativa e token do agente sao obrigatorios.");
@@ -1141,6 +1190,13 @@ async function createTask(root, input, options = {}) {
       throw taskError("SEM_CRITERIO_DE_MORTE", "Toda tarefa declara a medicao que a faz falhar: passe --morte '<medicao>'. Sem isso a tarefa nunca termina, que e a falha do loop legado. Se este trabalho genuinamente nao tem criterio, use --isencao-morte '<por que nao tem>' — a isencao fica no evento de criacao e aparece na retrospectiva.");
     }
     if (isencaoMorte && isencaoMorte.length < 20) throw taskError("SEM_CRITERIO_DE_MORTE", "--isencao-morte precisa dizer POR QUE esta tarefa nao tem medicao que a faca falhar, com ao menos 20 caracteres.");
+    // T-309: com `--oportunidade`, TUDO se confere aqui, antes de existir diretorio de tarefa e
+    // antes de a OP ser tocada; uma recusa nao deixa rastro em nenhum dos dois lados. Sem a flag
+    // este bloco nao roda e `create` e o de sempre.
+    const oportunidade = input.oportunidade === undefined || input.oportunidade === null
+      ? null
+      : conferirOportunidadeParaTarefa(root, input.oportunidade, input.ator);
+    let opAntes = null;
     fs.mkdirSync(directory);
     for (const subdir of ["bundle", "outbox", "lease", "eventos"]) fs.mkdirSync(path.join(directory, subdir));
     try {
@@ -1154,10 +1210,24 @@ async function createTask(root, input, options = {}) {
       // canonica que responda "de que lab e esta tarefa" quando a projecao falta ou diverge.
       // Gravar aqui e aditivo (so entra quando `--lab` foi passado) e nao migra tarefas ja
       // criadas: o vinculo delas, quando ausente, continua sem nascer em lugar nenhum.
-      const event = { version: 1, taskId: id, seq: 1, eventId: input.eventId || crypto.randomUUID(), at, type: "tarefa.criada", payload: { titulo: title, papel: role, ...(state.lab ? { lab: state.lab } : {}), classe, prioridade: String(prioridade), ...(morte ? { criterio_de_morte: morte } : {}), ...(isencaoMorte ? { isencao_criterio_de_morte: isencaoMorte } : {}), objetivo_sha256: sha256(objective), instrucoes_sha256: sha256(instructions), motivo: "Tarefa criada." }, prevHash: null };
+      const event = { version: 1, taskId: id, seq: 1, eventId: input.eventId || crypto.randomUUID(), at, type: "tarefa.criada", payload: { titulo: title, papel: role, ...(state.lab ? { lab: state.lab } : {}), ...(oportunidade ? { oportunidade: oportunidade.id } : {}), classe, prioridade: String(prioridade), ...(morte ? { criterio_de_morte: morte } : {}), ...(isencaoMorte ? { isencao_criterio_de_morte: isencaoMorte } : {}), objetivo_sha256: sha256(objective), instrucoes_sha256: sha256(instructions), motivo: "Tarefa criada." }, prevHash: null };
       event.hash = eventHash(event); appendEvent(directory, event);
-      return { directory, event, state };
-    } catch (error) { fs.rmSync(directory, { recursive: true, force: true }); throw error; }
+      // T-309: ORDEM DOS DOIS ATOS. Tarefa primeiro, OP depois, os dois dentro da lease de
+      // alocacao (nenhum outro `create` enxerga o meio) e dentro deste `try`: se a escrita na OP
+      // falhar, o `catch` abaixo apaga a pasta da tarefa — que ninguem viu — e devolve o
+      // arquivo da OP ao que era. O contrario (OP primeiro) deixaria `Encaminhada para T-NNN`
+      // apontando para tarefa que pode nunca existir, que e o rotulo sem referente que
+      // `validar.js` ja caca. Resultado: ou os dois, ou nenhum (a linha do `.log.md` e a unica
+      // parte que pode faltar, e `marcarEmTarefa` a avisa em stderr).
+      if (oportunidade) {
+        opAntes = fs.readFileSync(oportunidade.arquivo);
+        require("./marcar-em-tarefa.js").marcarEmTarefa(oportunidade.arquivo, id, { ator: oportunidade.ator, origem: "tarefas.js create" });
+      }
+      return { directory, event, state, ...(oportunidade ? { oportunidade: { id: oportunidade.id, estado_anterior: oportunidade.estadoAnterior, estado: "em_tarefa" } } : {}) };
+    } catch (error) {
+      if (opAntes) { try { fs.writeFileSync(oportunidade.arquivo, opAntes); } catch { /* melhor esforco: o erro original e o que importa */ } }
+      fs.rmSync(directory, { recursive: true, force: true }); throw error;
+    }
   } finally { releaseLease(allocatorDir, lease.token); }
 }
 
@@ -1539,14 +1609,14 @@ function parseFlags(argv) {
 }
 async function main(argv = process.argv.slice(2)) {
   const { command, flags } = parseFlags(argv); if (!flags.root) throw taskError("INVALID_ARGUMENT", "--root e obrigatorio."); let result;
-  if (command === "create") result = await createTask(flags.root, { id: flags.id, title: flags.title, role: flags.role, objective: flags.objective, instructions: flags.instructions, lab: flags.lab, classe: flags.classe, prioridade: flags.prioridade, morte: flags.morte, isencaoMorte: flags["isencao-morte"] });
+  if (command === "create") result = await createTask(flags.root, { id: flags.id, title: flags.title, role: flags.role, objective: flags.objective, instructions: flags.instructions, lab: flags.lab, classe: flags.classe, prioridade: flags.prioridade, morte: flags.morte, isencaoMorte: flags["isencao-morte"], oportunidade: flags.oportunidade, ator: flags.ator });
   else if (command === "transition") result = await transitionTask(flags.root, flags.id, flags.status, { reason: flags.reason, ator: flags.ator, oportunidade: flags.oportunidade, superarBloqueio: flags["superar-bloqueio"], porCriterioDeMorte: flags["por-criterio-de-morte"], eventId: flags["event-id"], owner: flags.owner, claimToken: flags["claim-token"], verdictToken: flags["verdict-token"], claimTtlMs: flags["claim-ttl-ms"] ? Number(flags["claim-ttl-ms"]) : undefined, dryRun: flags["dry-run"] === true || flags["dry-run"] === "true" || flags.conferir === true || flags.conferir === "true" });
   else if (command === "list") result = listTasks(flags.root, { status: flags.status ? flags.status.split(",") : undefined });
   else if (command === "recover") result = await recoverTask(flags.root, flags.id);
   else if (command === "reescopo") result = await reescoparTask(flags.root, flags.id, { ator: flags.ator, reason: flags.reason, fonte: flags.fonte, fonteSha256: flags["fonte-sha256"], objective: flags.objective, morte: flags.morte, classe: flags.classe });
   else if (command === "show") result = readTask(flags.root, flags.id);
   else if (command === "verify") { const task = readTask(flags.root, flags.id); result = { ok: true, id: task.state.id, status: task.state.status, events: task.events.length }; }
-  else throw taskError("INVALID_ARGUMENT", "Uso: tarefas.js create|transition|recover|reescopo|show|verify --root <dir>.");
+  else throw taskError("INVALID_ARGUMENT", "Uso: tarefas.js create|transition|recover|reescopo|show|verify --root <dir>. create aceita --oportunidade OP-NNN --ator <quem> (OP aberta/aceita vira em_tarefa no mesmo ato; DEC-006 6d/6e, T-309).");
   process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
   // T-273: o token da aresta direta sai em linha propria e em stderr, que um filtro `| grep` sobre o
   // stdout nao descarta (OP-935: o token foi perdido por filtrar a saida).
@@ -1559,5 +1629,5 @@ async function main(argv = process.argv.slice(2)) {
 // `planejar.js` e `labs.js` mantendo cada um a sua copia de "estado vivo", ambos esquecendo
 // `devolvida` e discordando sobre `em_conformidade`. Exportar e so leitura -- a maquina de
 // transicao continua sendo a daqui, e nenhum consumidor muta estes objetos.
-module.exports = { CLAIM_TTL_MS, CLASSES, ESTADOS_DE_VEREDITO, ESTADOS_VIVOS, EXECUCAO_CLAIM_TTL_MS, MONTAGEM_TTL_MS, NEXT, PRIORIDADE_MAX, PRIORIDADE_MIN, PRIORIDADE_PADRAO, STATES, TERMINAL, arquivosNivel3Tocados, atorDe, atoresDe, createTask, exigirQuorumNivel3, exigirSeparacao, tituloDeTarefa, leaseAtiva, listTasks, bloqueiosAbertos, diretorioLeaseVeredito, estadoDaOportunidade, eventHash, fotografiaDeReferencia, fotografiaDoCommitDoEvento, oportunidadeDoUltimoBloqueio, parseFlags, readEvents, readTask, recoverTask, reescoparTask, reduceEvents, resolveWithin, taskContractDigest, transitionTask, validateDeliveryReady, verifyEvents };
+module.exports = { CLAIM_TTL_MS, CLASSES, conferirOportunidadeParaTarefa, tarefasVinculadasA, ESTADOS_DE_VEREDITO, ESTADOS_VIVOS, EXECUCAO_CLAIM_TTL_MS, MONTAGEM_TTL_MS, NEXT, PRIORIDADE_MAX, PRIORIDADE_MIN, PRIORIDADE_PADRAO, STATES, TERMINAL, arquivosNivel3Tocados, atorDe, atoresDe, createTask, exigirQuorumNivel3, exigirSeparacao, tituloDeTarefa, leaseAtiva, listTasks, bloqueiosAbertos, diretorioLeaseVeredito, estadoDaOportunidade, eventHash, fotografiaDeReferencia, fotografiaDoCommitDoEvento, oportunidadeDoUltimoBloqueio, parseFlags, readEvents, readTask, recoverTask, reescoparTask, reduceEvents, resolveWithin, taskContractDigest, transitionTask, validateDeliveryReady, verifyEvents };
 if (require.main === module) main().catch((error) => { process.stderr.write(`[${error.code || "ERROR"}] ${error.message}\n`); process.exitCode = 1; });

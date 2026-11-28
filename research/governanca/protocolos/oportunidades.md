@@ -108,6 +108,20 @@ artefato onde a oportunidade apareceu — sem isso ela vira folclore em três se
   contorna com `--mesmo-com-parecer true` dito no `--motivo`. O caminho de
   `planejar.js --criar` não passa por aqui: ele leva `aberta` direto a `em_tarefa` e escreve a
   marca "Aceita pelo planejador" no corpo (`marcarEmTarefa`);
+- **`aberta`/`aceita → em_tarefa` por tarefa criada fora da triagem também é ato com rastro**
+  (`T-309`, `Z-109` parte b; decisão do dono de 2026-11-27, `DEC-006` §6d/§6e):
+  `node research/ferramentas/tarefas.js create --root research/tarefas ... --oportunidade OP-NNN --ator <quem criou>`.
+  O comando grava `oportunidade` no payload do evento `tarefa.criada` e, no mesmo ato, escreve
+  `estado: em_tarefa`, `atualizado_em`, a marca "Aceita pelo planejador em <data> por `<ator>`.
+  Encaminhada para `T-NNN`." no corpo e a linha do `.log.md` (origem `tarefas.js create`) — o
+  mesmo texto de `planejar.js`, porque as duas rotas chamam `marcar-em-tarefa.js`.
+  Recusa, sem criar a tarefa nem tocar a OP: `--oportunidade` fora do formato `OP-NNN`; falta de
+  `--ator`; OP inexistente; qualquer origem que não seja `aberta` ou `aceita` (`em_tarefa`,
+  `sem_desfecho`, `recusada`, `encerrada`), nomeando a aresta e esta seção; e OP que já tem tarefa
+  em curso criada com `--oportunidade`. Se a escrita na OP falhar, a tarefa recém-criada é
+  desfeita. Sem `--oportunidade`, `create` não muda. **Este ato não é o gancho de saída de
+  `em_tarefa`** (quem a move ao concluir, `DEC-006` §6d) **nem decide a faixa
+  `falhou`/`cancelada`** (§6b): continuam abertos;
 - **`recusada` exige motivo escrito.** Recusar é legítimo e não precisa de justificativa
   elaborada — mas **silêncio não é recusa**. Item parado sem decisão trava a fila e é
   exatamente o que a retrospectiva vai cobrar;

@@ -1,0 +1,10 @@
+relacao,bits_do_cruzamento (primeiro sinal; busca 64..1e18 bits, passo 5%; '-' = sem cruzamento)
+L[1/3,105] < sqrt(N),45478
+L[1/3,105] < N^(1/3),88960
+L[1/3,105] < N^(1/5),2.0598e+5
+L[1/3,105] < L[1/2,1],6.0648e+13
+L[1/3,1.923] < L[1/2,1],412.63
+exp(3 lnN^(3/4)) < sqrt(N)  (Cfac=1),1869.7
+exp(3 lnN^(3/4)) < N^(1/3)  (Cfac=1),9465.5
+exp(3 lnN^(3/4)) < N^(1/5)  (Cfac=1),73036
+exp(3 lnN^(3/4)) < L[1/2,1]  (Cfac=1),-

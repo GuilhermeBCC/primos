@@ -1,0 +1,5 @@
+bits_N,log2_passos_Fermat_se_|q-p|=1e-4*sqrtN,log2_max(|q-p|)_para_2^64_passos,idem_com_filtro_x0.048,fracao_dos_bits_de_sqrtN_compartilhados_(2^64)
+512,226.42,161.50,163.69,0.369
+1024,482.42,289.50,291.69,0.435
+2048,994.42,545.50,547.69,0.467
+4096,2018.42,1057.50,1059.69,0.484

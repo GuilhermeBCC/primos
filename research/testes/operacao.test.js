@@ -6607,3 +6607,127 @@ test("T-308: aceitar so sai de aberta, so do planejador, com motivo, e escreve e
   assert.equal(estadoDe(bloqueada.arquivo), "aceita");
   assert.ok(fs.readFileSync(bloqueada.log, "utf8").includes("RC-T-960"), "o parecer superado tem de ficar no historico");
 });
+
+// T-309 (Z-109 parte b; decisao do dono de 2026-11-27, DEC-006 §6d/§6e). `create --oportunidade
+// OP-NNN` grava o vinculo no evento `tarefa.criada` e leva a OP `aberta`/`aceita` a `em_tarefa`,
+// com a mesma marca e a mesma linha de historico de `planejar.marcarEmTarefa`. O teste trava:
+// (1) as duas origens aceitas, o vinculo no evento (cadeia de hashes intacta), a marca no corpo e
+// a linha do `.log.md`; (2) as recusas — formato, ator, inexistente, quatro estados fora da fila,
+// tarefa em curso ja vinculada — sem criar pasta de tarefa nem tocar a OP; (3) tarefa terminal
+// nao trava uma nova; (4) `create` sem a flag inalterado; (5) falha na escrita da OP desfaz a
+// tarefa (ordem dos atos); (6) `planejar.js` e `tarefas.js` escrevem o MESMO texto.
+test("T-309: create --oportunidade vincula no evento e move a OP aberta/aceita para em_tarefa; recusas nao deixam rastro", async (t) => {
+  const { readTask: lerTarefa, verifyEvents: verificar, readEvents: lerEventos } = require("../ferramentas/tarefas.js");
+  const morte = "criterio de teste: a asercao seguinte nao se sustenta";
+  const base = { morte, title: "Resolver a OP", objective: "Resolver.", role: "agente-cientifico", instructions: "Execute." };
+  const fixture = (estado) => {
+    const raiz = temporaryRoot(t);
+    const ops = path.join(raiz, "oportunidades");
+    fs.mkdirSync(ops, { recursive: true });
+    const arquivo = path.join(ops, "OP-951-causa.md");
+    const texto = `---\nid: OP-951\ntipo_documento: investigacao.oportunidade\nestado_documental: ativo\nestado: ${estado}\norigem: fixture sem tarefa\ncriado_em: 2026-11-01\natualizado_em: 2026-11-01\n---\n\n# OP-951 causa\n\n## Decisão\n\nTexto da decisao que nao pode sumir.\n`;
+    fs.writeFileSync(arquivo, texto);
+    const log = arquivo.replace(/\.md$/, ".log.md");
+    fs.writeFileSync(log, "# Historico\n\n## Entradas\n\n| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |\n|--:|------|-------|--------|--------------|--------------|---------------|\n");
+    return { raiz, tasks: path.join(raiz, "tarefas"), arquivo, log, texto };
+  };
+  const estadoDe = (arquivo) => (fs.readFileSync(arquivo, "utf8").match(/^estado: (.+)$/m) || [])[1];
+  const pastas = (tasks) => (fs.existsSync(tasks) ? fs.readdirSync(tasks).filter((n) => /^T-\d+$/.test(n)) : []);
+  const intacta = (f, estado, rotulo) => {
+    assert.equal(fs.readFileSync(f.arquivo, "utf8"), f.texto, `${rotulo}: a OP nao pode mudar um byte`);
+    assert.equal(estadoDe(f.arquivo), estado, `${rotulo}: estado`);
+    assert.doesNotMatch(fs.readFileSync(f.log, "utf8"), /tarefas\.js create/, `${rotulo}: recusa nao grava historico`);
+  };
+
+  // (1) aberta e aceita viram em_tarefa, com vinculo no evento e rastro no corpo e no historico
+  for (const estado of ["aberta", "aceita"]) {
+    const f = fixture(estado);
+    const feito = await createTask(f.tasks, { ...base, oportunidade: "OP-951", ator: "diretor-teste" });
+    assert.equal(feito.state.id, "T-001");
+    assert.deepEqual(feito.oportunidade, { id: "OP-951", estado_anterior: estado, estado: "em_tarefa" });
+    const eventos = lerEventos(path.join(f.tasks, "T-001"));
+    assert.equal(eventos[0].type, "tarefa.criada");
+    assert.equal(eventos[0].payload.oportunidade, "OP-951", `${estado}: o vinculo vai no payload de tarefa.criada`);
+    assert.equal(lerTarefa(f.tasks, "T-001").state.status, "criada", "a cadeia releia sem divergencia de hash");
+    assert.ok(verificar(eventos, "T-001") !== false, "verifyEvents aceita o evento com o campo novo");
+    assert.equal(estadoDe(f.arquivo), "em_tarefa");
+    const corpo = fs.readFileSync(f.arquivo, "utf8");
+    assert.doesNotMatch(corpo, /^atualizado_em: 2026-11-01$/m, "atualizado_em avanca no mesmo ato");
+    assert.match(corpo, /\*\*Aceita pelo planejador em \d{4}-\d{2}-\d{2} por `diretor-teste`\.\*\* Encaminhada para `T-001`\./);
+    assert.ok(corpo.indexOf("Encaminhada para `T-001`") < corpo.indexOf("Texto da decisao que nao pode sumir."), "a marca entra abaixo do titulo e preserva o resto");
+    const historico = fs.readFileSync(f.log, "utf8");
+    assert.match(historico, /planejador \| tarefas\.js create \| reclassificacao \|/);
+    assert.ok(historico.includes("triada por diretor-teste; aceita pelo planejador e encaminhada para T-001; sem esta marca a oportunidade voltaria a ser candidata na proxima rodada"));
+  }
+
+  // (2) recusas: formato, ator, inexistente, quatro estados fora da fila — nenhuma cria pasta nem toca a OP
+  const recusa = async (f, estado, input, codigo, rotulo, msg) => {
+    const antes = pastas(f.tasks);
+    await assert.rejects(() => createTask(f.tasks, { ...base, ator: "diretor-teste", ...input }), (e) => e.code === codigo && (!msg || msg.test(e.message)), rotulo);
+    assert.deepEqual(pastas(f.tasks), antes, `${rotulo}: nenhuma pasta de tarefa pode nascer`);
+    intacta(f, estado, rotulo);
+  };
+  for (const ruim of ["951", "OP-12", "op-951", "OP-951 ", "OP-951x", "true", true, ""]) {
+    const f = fixture("aberta");
+    // "OP-951 " com espaco e aparado de proposito pelo `trim`; so ele e aceito entre os ruins
+    if (ruim === "OP-951 ") { const feito = await createTask(f.tasks, { ...base, oportunidade: ruim, ator: "a-teste" }); assert.equal(feito.oportunidade.id, "OP-951"); continue; }
+    await recusa(f, "aberta", { oportunidade: ruim }, "OPORTUNIDADE_INVALIDA", `formato ${JSON.stringify(ruim)}`);
+  }
+  for (const semAtor of [undefined, "", "true", true]) {
+    const f = fixture("aberta");
+    await recusa(f, "aberta", { oportunidade: "OP-951", ator: semAtor }, "OPORTUNIDADE_SEM_ATOR", `ator ${JSON.stringify(semAtor)}`);
+  }
+  await recusa(fixture("aberta"), "aberta", { oportunidade: "OP-952" }, "OPORTUNIDADE_INEXISTENTE", "OP inexistente", /OP-952 nao existe/);
+  for (const estado of ["em_tarefa", "encerrada", "recusada", "sem_desfecho"]) {
+    const f = fixture(estado);
+    await recusa(f, estado, { oportunidade: "OP-951" }, "OPORTUNIDADE_FORA_DA_FILA", estado, new RegExp(`${estado} -> em_tarefa nao existe em research/governanca/protocolos/oportunidades\\.md secao 5`));
+  }
+
+  // tarefa em curso ja vinculada: marcacao incompleta (OP devolvida a aberta) NAO ganha segunda tarefa
+  const dupla = fixture("aberta");
+  await createTask(dupla.tasks, { ...base, oportunidade: "OP-951", ator: "diretor-teste" });
+  fs.writeFileSync(dupla.arquivo, dupla.texto); // simula a marcacao perdida: OP volta a aberta, a tarefa T-001 segue viva
+  fs.writeFileSync(dupla.log, fs.readFileSync(dupla.log, "utf8").split("\n").filter((l) => !/tarefas\.js create/.test(l)).join("\n"));
+  await recusa(dupla, "aberta", { oportunidade: "OP-951" }, "OPORTUNIDADE_JA_TEM_TAREFA", "OP com tarefa em curso", /T-001 \(criada\)/);
+  assert.deepEqual(pastas(dupla.tasks), ["T-001"]);
+  // (3) a mesma tarefa em estado terminal nao trava: a OP volta a ser candidata, e uma nova e legitima
+  await transitionTask(dupla.tasks, "T-001", "cancelada", { ator: "diretor-teste", reason: "teste" });
+  const segunda = await createTask(dupla.tasks, { ...base, oportunidade: "OP-951", ator: "diretor-teste" });
+  assert.equal(segunda.state.id, "T-002");
+  assert.equal(estadoDe(dupla.arquivo), "em_tarefa");
+
+  // (4) sem --oportunidade create e o de sempre: sem campo no payload, OP intocada, --ator ignorado
+  const sem = fixture("aberta");
+  const plain = await createTask(sem.tasks, { ...base, ator: "ignorado" });
+  assert.equal(plain.oportunidade, undefined);
+  assert.equal(Object.hasOwn(lerEventos(path.join(sem.tasks, "T-001"))[0].payload, "oportunidade"), false);
+  intacta(sem, "aberta", "create sem --oportunidade");
+
+  // (5) ordem dos atos: se a escrita na OP falha, a tarefa NAO fica e a OP volta ao que era
+  const falha = fixture("aberta");
+  const escreverReal = fs.writeFileSync;
+  fs.writeFileSync = function (alvo, ...resto) {
+    const r = escreverReal.call(this, alvo, ...resto);
+    // grava e DEPOIS falha: o arquivo da OP ja mudou, e quem desfaz tem de devolve-lo ao que era
+    if (String(alvo) === falha.arquivo && String(resto[0]).includes("estado: em_tarefa")) throw new Error("disco cheio (simulado)");
+    return r;
+  };
+  try {
+    await assert.rejects(() => createTask(falha.tasks, { ...base, oportunidade: "OP-951", ator: "diretor-teste" }), /disco cheio/);
+  } finally { fs.writeFileSync = escreverReal; }
+  assert.deepEqual(pastas(falha.tasks), [], "a tarefa desaparece junto com a escrita que falhou");
+  intacta(falha, "aberta", "falha na escrita da OP");
+  const refeita = await createTask(falha.tasks, { ...base, oportunidade: "OP-951", ator: "diretor-teste" });
+  assert.equal(refeita.state.id, "T-001", "o id desfeito volta a ser o proximo");
+
+  // (6) UMA funcao: planejar.js e tarefas.js escrevem a mesma marca e o mesmo motivo; so a origem difere
+  const { marcarEmTarefa } = require("../ferramentas/marcar-em-tarefa.js");
+  const a = fixture("aberta"), b = fixture("aberta");
+  marcarEmTarefa(a.arquivo, "T-777", { ator: "x-teste", origem: "planejar.js", data: "2026-11-28" });
+  marcarEmTarefa(b.arquivo, "T-777", { ator: "x-teste", origem: "tarefas.js create", data: "2026-11-28" });
+  assert.equal(fs.readFileSync(a.arquivo, "utf8"), fs.readFileSync(b.arquivo, "utf8"));
+  const linha = (f) => fs.readFileSync(f.log, "utf8").split("\n").find((l) => /reclassificacao/.test(l)).replace(/planejar\.js|tarefas\.js create/, "ORIGEM");
+  assert.equal(linha(a), linha(b));
+  const planejarFonte = fs.readFileSync(path.join(__dirname, "..", "ferramentas", "planejar.js"), "utf8");
+  assert.doesNotMatch(planejarFonte, /Aceita pelo planejador em/, "o texto da marca nao pode ser copiado de volta para planejar.js");
+});

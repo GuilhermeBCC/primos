@@ -12,7 +12,7 @@ atualizado_em: 2026-11-27
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 1018.
+Total: 1021.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -35,7 +35,9 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-1016 | `defeito` | aberta | — | T-304 | 2026-11-27 | [[research/oportunidades/OP-1016-guarda-d-confere-so-a-presenca-de-rascunho-sha256-e-aceita-c]] |
 | OP-1017 | `defeito` | aberta | — | T-304 | 2026-11-27 | [[research/oportunidades/OP-1017-wikilink-normativo-para-claim-nativo-md-derruba-a-montagem-d]] |
 | OP-1019 | `registro` | aberta | — | RC-T-307 (item 7) e OP-982 | 2026-11-27 | [[research/oportunidades/OP-1019-enunciado-de-c-091-no-registry-legado-escreve-1-1048986-onde]] |
-| OP-1020 | `pesquisa` | aberta | — | dono (chat 2026-11-27) + busca do arquiteto | 2026-11-27 | [[research/oportunidades/OP-1020-google-research-cogentic-gemini-4-publicou-fatoracao-incondi]] |
+| OP-1021 | `defeito` | aberta | — | T-309 | 2026-11-27 | [[research/oportunidades/OP-1021-planejar-js-criar-nao-grava-o-vinculo-op-tarefa-no-evento-ta]] |
+| OP-1022 | `defeito` | aberta | — | T-309 | 2026-11-27 | [[research/oportunidades/OP-1022-create-oportunidade-grava-papel-planejador-fixo-e-aceita-pel]] |
+| OP-1023 | `defeito` | aberta | — | T-309 | 2026-11-27 | [[research/oportunidades/OP-1023-tarefa-criada-com-marca-de-op-incompleta-corte-entre-evento-]] |
 | OP-826 | `defeito` | aberta | — | T-216 (varredura ampla, tabelas/v0-menos-v2.md) | 2026-10-04 | [[research/oportunidades/OP-826-portao-precedencia-js-normalizar-troca-letra-grega-pelo-nome]] |
 | OP-827 | `defeito` | aberta | — | T-217 (agente-3, zelador, 2026-10-04), passo (3) das Instrucoes; Z-091 item OP-408 | 2026-10-04 | [[research/oportunidades/OP-827-op-408-esta-aceita-com-o-criterio-de-morte-disparado-pela-le]] |
 | OP-828 | `defeito` | aberta | — | Z-092, promovido por agente-3 (zelador) em T-217, 2026-10-04 | 2026-10-04 | [[research/oportunidades/OP-828-o-ato-aceita-encerrada-que-t-217-escreve-para-o-revisor-inte]] |
@@ -378,6 +380,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-985 | `registro` | aceita | — | T-292 | 2026-11-23 | [[research/oportunidades/OP-985-vao-de-literatura-corpos-de-ma-wu-period-math-hung-83-2021-e]] |
 | OP-992 | `pesquisa` | aceita | — | T-295 | 2026-11-23 | [[research/oportunidades/OP-992-vaughan-com-u-v-d-1-6-so-a-algebra-dos-secundarios-foi-confe]] |
 | OP-993 | `pesquisa` | aceita | — | T-291 | 2026-11-24 | [[research/oportunidades/OP-993-ler-sander-1992-mathematika-39-teorema-1-j-reine-angew-math-]] |
+| OP-1020 | `pesquisa` | em_tarefa | — | dono (chat 2026-11-27) + busca do arquiteto | 2026-11-27 | [[research/oportunidades/OP-1020-google-research-cogentic-gemini-4-publicou-fatoracao-incondi]] |
 | OP-598 | `defeito` | em_tarefa | — | T-148 (fechamento do degrau de merito, agente-3) | 2026-09-04 | [[research/oportunidades/OP-598-grep-i-f-aborta-exit-134-neste-ambiente-e-sob-pipe-devolve-z]] |
 | OP-681 | `registro` | em_tarefa | — | DEC-009 secao 5, item aberto; constituido com portador apos parecer adversarial medir que o item sem portador era teste impossivel | 2026-09-08 | [[research/oportunidades/OP-681-guardiao-da-barra-de-evidencia-o-que-impede-o-fluxo-de-afrou]] |
 | OP-692 | `pesquisa` | em_tarefa | — | DEC-011, licao 4 (programa antes do enxame) | 2026-09-09 | [[research/oportunidades/OP-692-o-acervo-nao-declara-qual-problema-do-milenio-mira-nem-a-rot]] |

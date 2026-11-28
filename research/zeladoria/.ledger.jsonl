@@ -207,3 +207,5 @@
 {"numero":108,"id":"Z-108","evento":"reserva","em":"2026-11-27T19:09:44.664Z"}
 {"numero":null,"id":"Z-107","evento":"resolvida","de":"aberta","ator":"integrador-t305","motivo":"integrador-t305: node test/run.js -> tests 557 pass 549 fail 0 skipped 8, incluindo T-305 Z-107 com o ataque a\\|b; celula() de projetar-espinha.js escapa a barra antes do pipe; artefato produzido por executor-t305 (projetar-espinha.diff.txt e claims-nativos.test.diff.txt). RC-T-305 mediu 16 de 16 valores hostis voltando identicos.","op":null,"em":"2026-11-27T19:16:00.547Z"}
 {"numero":109,"id":"Z-109","evento":"reserva","em":"2026-11-27T21:05:04.023Z"}
+{"numero":110,"id":"Z-110","evento":"reserva","em":"2026-11-28T02:52:06.671Z"}
+{"numero":null,"id":"Z-109","evento":"resolvida","de":"aberta","ator":"integrador-t309","motivo":"partes (a) T-308 e (b) T-309 instaladas: node test/run.js < /dev/null em 2026-11-27 deu 560 testes, 551 pass, 1 fail alheio (fontes-t310); tarefas.js create --oportunidade existe e e coberto por teste; residuos em OP-1021..1023 e Z-110","op":null,"em":"2026-11-28T02:53:10.924Z"}

@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-309
-estado_operacional: em_conformidade
+estado_operacional: concluida
 papel: agente-cientifico
 classe: plataforma
 prioridade: 3
 criterio_de_morte: Morre se tarefas.js create ja aceitar --oportunidade e mover a OP (medir por teste numa copia), caso em que a entrega vira nota. Falha se o diff, aplicado numa copia, quebrar teste existente de node test/run.js.
 criado_em: 2026-11-28T02:11:08.198Z
-atualizado_em: 2026-11-28T02:47:59.638Z
+atualizado_em: 2026-11-28T02:53:33.159Z
 ---
 
 # T-309 — tarefas.js create aceita --oportunidade OP-NNN, grava o vinculo no evento tarefa.criada e move a OP aberta/aceita para em_tarefa com rastro (parte (b) da Z-109, decisao do dono 2026-11-27)

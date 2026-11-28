@@ -963,9 +963,9 @@ function exigirQuorumNivel3(root, id, eventos, previous, status, ator) {
   const tocados = arquivosNivel3Tocados(projectRoot, janela.desde, janela.fotografia);
   if (!tocados || !tocados.length) return { cobrado: false, tocados: tocados || [] };
   const exigido = NIVEIS[3].quorum;
-  const { linhagens, papeis } = linhagensDaTarefa(projectRoot, id, { comPapel: true, extras: [{ ator, estadoAnterior: previous, estadoDestino: status }] });
+  const { linhagens, papeis, nomeDePapel } = linhagensDaTarefa(projectRoot, id, { comPapel: true, extras: [{ ator, estadoAnterior: previous, estadoDestino: status }] });
   if (linhagens.length < exigido) {
-    throw taskError("QUORUM_N3_INSUFICIENTE", `${id} tocou ${tocados.length} arquivo(s) guardado(s) por ancora de nivel 3 (${tocados.join(", ")}) durante a execucao, e o nivel 3 exige ${exigido} linhagens independentes entre executor, critico e integrador. Contadas ${linhagens.length}: [${linhagens.join(" | ")}] (executor: ${papeis.executor?.join(" | ") || "AUSENTE"}; critico: ${papeis.critico?.join(" | ") || "AUSENTE"}; integrador: ${papeis.integrador?.join(" | ") || "AUSENTE"}). Rotulo distinto nao basta: 'sub-agente-1-x' e 'agente-1' sao a MESMA linhagem. Confira com 'node research/ferramentas/catraca-normativa.js quorum --id ${id}'.`);
+    throw taskError("QUORUM_N3_INSUFICIENTE", `${id} tocou ${tocados.length} arquivo(s) guardado(s) por ancora de nivel 3 (${tocados.join(", ")}) durante a execucao, e o nivel 3 exige ${exigido} linhagens independentes entre executor, critico e integrador. Contadas ${linhagens.length}: [${linhagens.join(" | ")}] (executor: ${papeis.executor?.join(" | ") || "AUSENTE"}; critico: ${papeis.critico?.join(" | ") || "AUSENTE"}; integrador: ${papeis.integrador?.join(" | ") || "AUSENTE"}). Rotulo distinto nao basta: 'sub-agente-1-x' e 'agente-1' sao a MESMA linhagem.${nomeDePapel && nomeDePapel.length ? ` Nao contam, por serem nome de papel e nao de linhagem (FLUXO.md §1): ${nomeDePapel.join(", ")}.` : ""} Confira com 'node research/ferramentas/catraca-normativa.js quorum --id ${id}'.`);
   }
   return { cobrado: true, tocados, linhagens };
 }

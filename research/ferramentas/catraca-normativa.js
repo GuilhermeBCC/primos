@@ -238,6 +238,12 @@ function digestoDasAncoras(ancoras = ANCORAS) {
 // raiz e reduz rotulos de rodada (`diretor-g`, `critico-m`, `saneamento-a`) ao primeiro
 // segmento. O script de `DEC-010` e generoso de proposito — ele mede o teto —, e o teto nao
 // pode ser medido pela mesma regra que concede o quorum.
+// DEC-013, revisao critica: com um orquestrador e seus subagentes, nome de PAPEL como ator
+// (`critico-x`, `integrador-y`, `diretor`) faria um orquestrador so valer varias linhagens, e o
+// quorum de nivel 3 sairia de graca. Linhagem cujo nome e papel nao conta como independente.
+// `linhagemDe` continua devolvendo o nome; quem conta e `linhagensDaTarefa`.
+const LINHAGENS_QUE_SAO_PAPEL = new Set(["planejador", "curador", "diretor", "agente", "revisor", "critico", "integrador", "zelador", "executor", "arquiteto", "orquestrador", "dono"]);
+
 function linhagemDe(rotulo) {
   const r = String(rotulo || "").trim().toLowerCase().replace(/^sub-/, "");
   const agente = r.match(/^(agente-\d+)/);
@@ -275,7 +281,7 @@ function linhagensDaTarefa(projectRoot, id, opcoes = {}) {
     const papel = transicaoComPapel(anterior, destino);
     if (opcoes.comPapel && !papel) return;
     rotulos.add(String(ator).trim());
-    if (papel) (papeis[papel] = papeis[papel] || new Set()).add(linhagemDe(ator));
+    if (papel && !LINHAGENS_QUE_SAO_PAPEL.has(linhagemDe(ator))) (papeis[papel] = papeis[papel] || new Set()).add(linhagemDe(ator));
   };
   if (fs.existsSync(dir)) {
     for (const f of fs.readdirSync(dir)) {
@@ -288,8 +294,9 @@ function linhagensDaTarefa(projectRoot, id, opcoes = {}) {
     }
   }
   for (const e of opcoes.extras || []) if (e && e.ator) registrar(e.ator, e.estadoAnterior, e.estadoDestino);
-  const linhagens = new Set([...rotulos].map(linhagemDe));
-  return { rotulos: [...rotulos].sort(), linhagens: [...linhagens].sort(), papeis: Object.fromEntries(Object.entries(papeis).map(([k, v]) => [k, [...v].sort()])) };
+  const linhagens = new Set([...rotulos].map(linhagemDe).filter((l) => !LINHAGENS_QUE_SAO_PAPEL.has(l)));
+  const nomeDePapel = [...rotulos].filter((r) => LINHAGENS_QUE_SAO_PAPEL.has(linhagemDe(r))).sort();
+  return { rotulos: [...rotulos].sort(), linhagens: [...linhagens].sort(), nomeDePapel, papeis: Object.fromEntries(Object.entries(papeis).map(([k, v]) => [k, [...v].sort()])) };
 }
 
 function ocorrencias(agulha, palheiro) {
@@ -445,4 +452,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { ANCORAS, ANCORAS_MINIMAS, ANCORAS_SHA256, ARQUIVOS_ANCORADOS, ARQUIVOS_N3, EXCECOES_MARCADOR, JANELAS, MARCADORES_ANULACAO, NIVEIS, TAMANHO_MINIMO_ANCORA, conferir, conferirCatraca, digestoDasAncoras, janelaDe, linhagemDe, linhagensDaTarefa, marcadoresNaJanela, noEscopo, normalizar, semAcentos, transicaoComPapel };
+module.exports = { ANCORAS, ANCORAS_MINIMAS, ANCORAS_SHA256, ARQUIVOS_ANCORADOS, ARQUIVOS_N3, EXCECOES_MARCADOR, JANELAS, LINHAGENS_QUE_SAO_PAPEL, MARCADORES_ANULACAO, NIVEIS, TAMANHO_MINIMO_ANCORA, conferir, conferirCatraca, digestoDasAncoras, janelaDe, linhagemDe, linhagensDaTarefa, marcadoresNaJanela, noEscopo, normalizar, semAcentos, transicaoComPapel };

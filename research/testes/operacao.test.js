@@ -6461,7 +6461,19 @@ test("T-177: entrega que toca arquivo ancorado so fecha com 3 linhagens com pape
   await transitionTask(root, "T-952", "em_conformidade", { reason: "fecha merito", ator: "auditoria" });
   const agora2 = new Date();
   fs.utimesSync(agents, agora2, agora2);
-  await transitionTask(root, "T-952", "concluida", { reason: "conformidade atestada", ator: "diretor" });
+  await transitionTask(root, "T-952", "concluida", { reason: "conformidade atestada", ator: "opus-3" });
+
+  // Caso D (DEC-013) — tres nomes de papel assinados por um orquestrador so: nao sao linhagens.
+  await entregar(root, "T-953", "entrega de nivel 3 com nomes de papel", "executor-x");
+  await transitionTask(root, "T-953", "em_revisao", { reason: "abre merito", ator: "critico-x" });
+  escreverParecer(raiz, "T-953");
+  await transitionTask(root, "T-953", "em_conformidade", { reason: "fecha merito", ator: "critico-x" });
+  const agora3 = new Date();
+  fs.utimesSync(agents, agora3, agora3);
+  await assert.rejects(
+    () => transitionTask(root, "T-953", "concluida", { reason: "conformidade atestada", ator: "integrador-x" }),
+    (e) => e.code === "QUORUM_N3_INSUFICIENTE" && /nome de papel/.test(e.message),
+  );
   assert.equal(readTask(root, "T-952").state.status, "concluida");
 });
 

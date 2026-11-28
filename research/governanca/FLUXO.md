@@ -21,10 +21,11 @@ estava espalhado em 34 arquivos; o texto antigo está no commit `348f3182` (`DEC
 **Um agente orquestra** (`DEC-013`). Ele pega a ordem, entrega cada etapa a um subagente com o
 arquivo do papel, transiciona o que é dele e roda o preflight. Ele **não** executa nem julga por
 interposta pessoa: veredito é do subagente que leu os artefatos (§2). Todo subagente dele
-assina `sub-<orquestrador>-<letra>`, letra nova por etapa (§2.1) — **nunca** nome de papel
-(`integrador-x`, `critico-y`): nome de papel faria um orquestrador contar como várias linhagens.
-Por isso todos os subagentes de um orquestrador são **uma** linhagem, e o nível 3 (§14) pede
-três orquestradores distintos.
+assina `sub-<orquestrador>-<letra>`, letra nova por etapa (§2.1) — **nunca** só o nome de papel
+(`integrador`, `critico`): a linhagem é o rótulo do subagente, e o nome de papel sozinho não conta.
+Desde `DEC-014` cada subagente independente — lançado do zero, com `--ator` próprio e sem herdar
+o contexto de quem executou ou julgou a etapa anterior — é **uma** linhagem, e o nível 3 (§14)
+pede três delas, que um orquestrador sozinho alcança com três subagentes.
 
 **O subagente lê só o arquivo do papel e a pasta.** O arquivo do papel é autossuficiente:
 quem atua num papel não procura norma fora dele e faz **somente** o que ele autoriza.
@@ -347,8 +348,10 @@ segunda.
 - **Formato:** `| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |`, com
   `tipo_mudanca` em `criacao | correcao | extensao | reclassificacao | retratacao | consolidacao
   | migracao | remocao` e `digest_depois` = SHA-256 do alvo depois da mudança, 12 hexadecimais.
-- **Remover arquivo** só por decisão registrada em `DECISOES.md`: o par `X.md` + `X.log.md` sai
-  junto, e a decisão nomeia o commit onde os dois continuam legíveis (`DEC-013`: `348f3182`).
+- **Remover arquivo** é a única exceção ao append-only, e só por decisão registrada em
+  `DECISOES.md`: o `X.log.md` recebe uma entrada final `remocao` com a decisão e o commit onde os
+  dois continuam legíveis, e o par sai junto. (`DEC-013` removeu sem essa entrada final; o commit
+  `348f3182` guarda os logs inteiros.)
 - **Mudança sem entrada é defeito.** O conserto é acrescentar a entrada com o motivo real, nunca
   ajustar o digest para calar o alarme.
 
@@ -430,7 +433,7 @@ derivadas.
 bundle; faltou contexto, devolve. Reabrir o legado seria refazer a etapa 0 sabendo o que o
 resultado precisa.
 
-**Passos:** (1) registrar em [[research/migracao/propriedade.md]]; (2) criar o equivalente
+**Passos:** (1) registrar em `research/migracao/propriedade.md`; (2) criar o equivalente
 `preparada`, **transcrevendo** sem **atribuir**; (3) comparar corpo, digest, IDs, relações e
 transcrição; (4) bloquear divergência; (5) `validada` após auditoria; (6) `migrada` numa única
 alteração; (7) legado só como projeção. Nunca há sincronização bidirecional.
@@ -471,7 +474,8 @@ enunciado **e** classificação e declara *candidato a claim nativo*.
    denominador e controle positivo; parecer bloqueante contra a tarefa ou dependência: pare;
 3. confira parecer e evento de aceite (`tarefas.js verify --root research/tarefas --id <T-X>` dá
    `status concluida`), três atores distintos e nenhum achado `maior`/`bloqueante` aberto;
-4. rigor: só `R3` e `R4` entram em `research/evidencias/brain/`, em qualquer `estado_documental`;
+4. rigor: R0, R1 e R2 não entram em `research/evidencias/brain/` em nenhum `estado_documental`
+   (`rascunho` não tira da superfície); só `R3` e `R4` nascem, com `estado_documental: ativo`;
 5. ID = `max(C-NNN em brain/, C-NNN no REGISTRY) + 1`, e reserve com `mkdir` **sem `-p`** (e sem
    `-Force` no PowerShell); se falhar, recalcule. Pasta vazia órfã é removida ou reutilizada no
    mesmo ato, nunca deixada para o ator seguinte;
@@ -484,7 +488,7 @@ enunciado **e** classificação e declara *candidato a claim nativo*.
 8. `historico.js criar` no mesmo ato, com o comando e a saída de cada condição no motivo;
 9. `npm run research:preflight`; se este ato o quebrou e não há conserto, remova só a pasta criada.
 
-Cabeçalho obrigatório: `id: EVD-A-BRAIN-C-<N>`, `alvo`, `tipo_enunciado`, `estado_epistemico`,
+Cabeçalho obrigatório: `id: EVD-A-BRAIN-C-<N>`, `estado_documental: ativo`, `alvo`, `tipo_enunciado`, `estado_epistemico`,
 `rigor`, `originalidade: nao_avaliada`, `modo_sustentacao`, `origem_claim: nativa`,
 `tarefa_origem`, `parecer_merito`, `conformidade_evento`, `ator_executor`, `ator_critico`,
 `ator_criacao`, `rascunho_sha256`, `relacoes.apoia` — contrato em
@@ -528,12 +532,15 @@ escala com o nível (`DEC-010`):
 
 | nível | o quê | quórum | cobrança |
 |---|---|---|---|
-| 3 | `AGENTS.md` inteiro (as âncoras ficam em §2.0, §2.5, §2.12 e §4) e o próprio mecanismo: `catraca-normativa.js`, `validar.js`, `catraca-normativa.test.js`, mais a chamada do quórum em `tarefas.js` | 3 linhagens independentes (3 orquestradores, §1) | catraca no preflight + `tarefas.js` recusa `concluida` abaixo de 3 linhagens com papel |
+| 3 | `AGENTS.md` inteiro (as âncoras ficam em §2.0, §2.5, §2.12 e §4) e o próprio mecanismo: `catraca-normativa.js`, `validar.js`, `catraca-normativa.test.js`, mais a chamada do quórum em `tarefas.js` | 3 linhagens independentes (3 subagentes de rótulos distintos, §1, `DEC-014`) | catraca no preflight + `tarefas.js` recusa `concluida` abaixo de 3 linhagens com papel |
 | 2 | o resto de `research/governanca/` | 3 rótulos distintos | rito de `tarefas.js` |
 | 1 | o resto do acervo | 3 rótulos distintos | rito de `tarefas.js` |
 
-"Linhagem" colapsa subator no pai (`sub-agente-1-a` → `agente-1`): subagentes do mesmo agente
-não contam como independentes no nível 3. A catraca guarda âncoras de texto dentro da janela de
+"Linhagem" é o rótulo completo do ator, sem espaço nas pontas e em minúsculas (`DEC-014`, que reverte
+o item 4 de `DEC-013`): `sub-orq-a`, `sub-orq-b` e `critico-T311-s1` são três linhagens, e o
+mesmo rótulo em três transições é uma. Rótulo que é exatamente um nome de papel (`critico`,
+`diretor`) não conta. A independência é de contexto, não de modelo nem de quem escreve o pedido;
+o risco de um orquestrador fechar sozinho mudança de nível 3 está dito em `DEC-014`. A catraca guarda âncoras de texto dentro da janela de
 cada seção protegida e reprova marcador de anulação ali dentro; acrescentar texto ao redor passa.
 Ela não impede a própria deleção — torna-a visível, com `validar.js` e `npm test` vermelhos no
 mesmo ato.

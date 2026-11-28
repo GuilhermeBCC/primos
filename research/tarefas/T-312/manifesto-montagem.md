@@ -71,6 +71,13 @@ Use somente o bundle. Nao leia o repositorio nem escreva fora da outbox. Se falt
 | caminho | motivo |
 |---|---|
 | research/governanca/FLUXO.log.md | historico append-only: so recebe entrada nova por historico.js, o conteudo antigo nao muda a conclusao; entidade nao nascida no manifesto de propriedade |
+| research/ferramentas/metadata.js | dependencia estatica de tarefas.js, declarado em Arquivos so para leitura; o executor nao a le nem a altera (T-312 toca catraca-normativa.js, seu teste e FLUXO.md); existe no repositorio |
+| research/ferramentas/lease.js | dependencia estatica de tarefas.js, declarado em Arquivos so para leitura; o executor nao a le nem a altera (T-312 toca catraca-normativa.js, seu teste e FLUXO.md); existe no repositorio |
+| research/ferramentas/papeis.js | dependencia estatica de tarefas.js, declarado em Arquivos so para leitura; o executor nao a le nem a altera (T-312 toca catraca-normativa.js, seu teste e FLUXO.md); existe no repositorio |
+| research/ferramentas/propor.js | dependencia estatica de tarefas.js, declarado em Arquivos so para leitura; o executor nao a le nem a altera (T-312 toca catraca-normativa.js, seu teste e FLUXO.md); existe no repositorio |
+| research/ferramentas/montar-contexto.js | dependencia estatica de tarefas.js, declarado em Arquivos so para leitura; o executor nao a le nem a altera (T-312 toca catraca-normativa.js, seu teste e FLUXO.md); existe no repositorio |
+| research/ferramentas/marcar-em-tarefa.js | dependencia estatica de tarefas.js, declarado em Arquivos so para leitura; o executor nao a le nem a altera (T-312 toca catraca-normativa.js, seu teste e FLUXO.md); existe no repositorio |
+| research/ferramentas/revisao-critica.js | dependencia estatica de tarefas.js, declarado em Arquivos so para leitura; o executor nao a le nem a altera (T-312 toca catraca-normativa.js, seu teste e FLUXO.md); existe no repositorio |
 
 ## Referencias nao resolvidas
 

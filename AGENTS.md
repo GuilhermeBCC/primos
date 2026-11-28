@@ -216,8 +216,9 @@ antes seria escalada vira `falhou` com motivo, mais oportunidade registrada.
 caminho: o mesmo fluxo que produz entregas pode afrouxar a barra até que as próprias entregas
 passem. Por isso a §2.5 e esta lista são nível 3, guardadas pela catraca. Remover ou
 enfraquecer qualquer item desta lista é a mesma falha da §2.5: a alteração é revertida como
-primeira providência. Isto vale para este parágrafo também: a cláusula que declara a lacuna é
-removível pelo mesmo ato que a lacuna permite, e por isso mora aqui, sob a catraca.
+primeira providência. A lacuna é esta: a proteção também é norma, e a norma é editável pelo
+fluxo. Isto vale para este parágrafo também: a cláusula que declara a lacuna é removível pelo
+mesmo ato que a lacuna permite, e por isso mora aqui, sob a catraca.
 
 ---
 

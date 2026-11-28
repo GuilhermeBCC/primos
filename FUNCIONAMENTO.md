@@ -155,7 +155,7 @@ nunca edição à mão, e a aresta é só essa: não há volta para `aceita` nem
 
 > **O identificador `sem_desfecho` é PROPOSTA ao dono, não decisão de agente** (`DEC-006` §3, que
 > decidiu a forma e não o nome). Enquanto ele não selar, esta linha só reproduz o que o schema e
-> `research/governanca/protocolos/oportunidades.md` §5 já trazem — ela é mapa derivado, e a fonte
+> `research/governanca/FLUXO.md` §7 já trazem — ela é mapa derivado, e a fonte
 > de verdade continua sendo esses dois. Se o nome mudar, mudam os três no mesmo ato.
 
 ### Zeladoria (`research/governanca/papeis/zelador.md:97-131`)
@@ -223,7 +223,6 @@ Só perde `origem_legada`/`hash_legado` ao chegar em `migrada`. Situação atual
 - [research/governanca/DECISOES.md](research/governanca/DECISOES.md)
 - [research/schemas/tarefa.schema.md](research/schemas/tarefa.schema.md)
 - [research/schemas/oportunidade.schema.md](research/schemas/oportunidade.schema.md)
-- [research/governanca/protocolos/oportunidades.md](research/governanca/protocolos/oportunidades.md)
 - [research/governanca/papeis/zelador.md](research/governanca/papeis/zelador.md)
 - [research/migracao/propriedade.md](research/migracao/propriedade.md)
 - [research/labs/sato-tate-vertical-cliques/lab.md](research/labs/sato-tate-vertical-cliques/lab.md)

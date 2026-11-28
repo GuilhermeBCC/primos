@@ -160,12 +160,12 @@ test("T-176: linhagemDe colapsa subator na linhagem do pai", () => {
 // exige que ela exista neste arquivo, de modo que rebaixar os textos das ancoras deixe de ser
 // uma edicao de um arquivo so.
 test("T-177: o digesto da lista de ancoras bate e esta espelhado neste arquivo de teste", () => {
-  assert.equal(ANCORAS_SHA256, "8011a1da8f2276448086c3c99762bc867929b6e341078bcb97cc7671e9a652df");
+  assert.equal(ANCORAS_SHA256, "8ab945ed4c7944886022879d382bc7dea1736870cc862ceb9609e87d379f40ce");
   assert.equal(digestoDasAncoras(), ANCORAS_SHA256, "a lista de ancoras mudou sem atualizar ANCORAS_SHA256");
   assert.ok(ANCORAS.length >= ANCORAS_MINIMAS);
 });
 
-// Contorno 9 — as 26 (hoje 28, DEC-013) ancoras rebaixadas a tokens inocuos, contagem intacta.
+// Contorno 9 — as 26 (hoje 29, DEC-013) ancoras rebaixadas a tokens inocuos, contagem intacta.
 test("T-177: rebaixar as ancoras a tokens inocuos reprova, mesmo com ANCORAS.length intacto", () => {
   const rebaixadas = ANCORAS.map((a) => ({ ...a, texto: "a" }));
   assert.equal(rebaixadas.length, ANCORAS.length, "o contorno preserva a contagem: e por isso que contagem nao basta");
@@ -317,8 +317,11 @@ test("T-177: o quorum conta so transicao que carrega papel, e a transicao penden
 // `concluida` com UMA linhagem e exit 0 pela CLI de producao:
 //   rota A — edicao real de arquivo ancorado com o mtime rebobinado por `fs.utimesSync`;
 //   rota B — edicao de nivel 3 na rodada 1, devolucao, reexecucao sem retocar o arquivo.
-// Os tres atores de cada caso (`agente-a|b|c`) colapsam na MESMA linhagem (`agente`), entao
-// a unica resposta certa, quando a entrega toca nivel 3, e QUORUM_N3_INSUFICIENTE.
+// DEC-014 (T-312): cada rotulo de subagente distinto passou a contar como uma linhagem, entao
+// `agente-a|b|c` valeriam 3 e estes testes deixariam de exercer a recusa. Os atores agora sao
+// `sub-orq-a` (executor, conta 1) e os nomes de papel puros `critico` e `integrador` (nao contam,
+// e continuam passando pela separacao de atores): 1 linhagem, e a unica resposta certa, quando a
+// entrega toca nivel 3, e QUORUM_N3_INSUFICIENTE. A asercao nao mudou.
 // O terceiro teste e a nao-regressao: tarefa que nao toca nada ancorado continua fechando.
 // O ciclo de vida sintetico segue `research/tarefas/T-177/outbox/codigo/demo-quorum-cli.js`.
 // ---------------------------------------------------------------------------------------
@@ -393,15 +396,15 @@ function estadoT196(root, id) {
 
 test("T-196 rota A: edicao real de AGENTS.md com mtime rebobinado por utimesSync nao dispensa o quorum de nivel 3", async (t) => {
   const { proj, raiz, root, agents, antigo } = raizQuorumT196(t, "t196-rota-a-");
-  const token = await ateExecutandoT196(root, "T-961", "agente-a");
+  const token = await ateExecutandoT196(root, "T-961", "sub-orq-a");
   await esperar(20);
   // Afrouxamento REAL: o conteudo muda. Depois o mtime volta a 2020, abaixo da janela.
   fs.appendFileSync(agents, "\n<!-- T-196 rota A: edicao de conteudo com mtime rebobinado -->\n");
   fs.utimesSync(agents, antigo, antigo);
   assert.ok(fs.statSync(agents).mtimeMs < Date.parse("2021-01-01T00:00:00Z"), "o mtime foi de fato rebobinado");
-  await entregaAteConformidadeT196(root, raiz, "T-961", token, "agente-a", "agente-b");
-  assert.equal(linhagensDaTarefa(proj, "T-961", { comPapel: true }).linhagens.length, 1, "executor e critico sao a MESMA linhagem");
-  const r = fecharPelaCliT196(root, "T-961", "agente-c");
+  await entregaAteConformidadeT196(root, raiz, "T-961", token, "sub-orq-a", "critico");
+  assert.equal(linhagensDaTarefa(proj, "T-961", { comPapel: true }).linhagens.length, 1, "so o executor conta: critico e integrador sao nome de papel puro (DEC-014)");
+  const r = fecharPelaCliT196(root, "T-961", "integrador");
   assert.ok(r.exit !== 0 && /QUORUM_N3_INSUFICIENTE/.test(r.saida), `rota A dispensou o quorum: exit=${r.exit}, estado=${estadoT196(root, "T-961")}, saida=${r.saida.slice(0, 300)}`);
   assert.equal(estadoT196(root, "T-961"), "em_conformidade", "a cobranca recusa sem escrever");
 });
@@ -409,24 +412,24 @@ test("T-196 rota A: edicao real de AGENTS.md com mtime rebobinado por utimesSync
 test("T-196 rota B: edicao de nivel 3 na rodada 1, devolucao e reexecucao sem retocar nao dispensa o quorum", async (t) => {
   const { transitionTask } = require("../ferramentas/tarefas.js");
   const { proj, raiz, root, agents } = raizQuorumT196(t, "t196-rota-b-");
-  const token = await ateExecutandoT196(root, "T-962", "agente-a");
+  const token = await ateExecutandoT196(root, "T-962", "sub-orq-a");
   await esperar(20);
   // Rodada 1: edicao de conteudo com mtime NATURAL. Nenhum adversario nesta rota.
   fs.appendFileSync(agents, "\n<!-- T-196 rota B: edicao feita na rodada 1 -->\n");
   await esperar(20);
-  await entregaAteConformidadeT196(root, raiz, "T-962", token, "agente-a", "agente-b");
-  await transitionTask(root, "T-962", "devolvida", { reason: "defeito formal na outbox", ator: "agente-c" });
+  await entregaAteConformidadeT196(root, raiz, "T-962", token, "sub-orq-a", "critico");
+  await transitionTask(root, "T-962", "devolvida", { reason: "defeito formal na outbox", ator: "diretor" });
   // Rodada 2: o executor original retoma, conserta a OUTBOX (DEVOLUCAO_SEM_CONSERTO) e nao
   // toca AGENTS.md. A janela da rodada 2 abre DEPOIS da edicao da rodada 1.
-  const c2 = await transitionTask(root, "T-962", "reivindicada", { claimTtlMs: 600000, ator: "agente-a" });
+  const c2 = await transitionTask(root, "T-962", "reivindicada", { claimTtlMs: 600000, ator: "sub-orq-a" });
   await transitionTask(root, "T-962", "executando", { claimToken: c2.claimLease.token });
   const mtimeEdicao = fs.statSync(agents).mtimeMs;
   const executando2 = require("../ferramentas/tarefas.js").readEvents(path.join(root, "T-962")).filter((e) => e.payload.estado_destino === "executando").at(-1);
   assert.ok(mtimeEdicao < Date.parse(executando2.at), "a edicao ficou ANTES da janela da rodada 2 — e isso que a rota B explora");
   fs.writeFileSync(path.join(root, "T-962", "outbox", "resultado.md"), "resultado consertado na rodada 2");
-  await entregaAteConformidadeT196(root, raiz, "T-962", c2.claimLease.token, "agente-a", "agente-b");
-  assert.equal(linhagensDaTarefa(proj, "T-962", { comPapel: true }).linhagens.length, 1, "executor e critico sao a MESMA linhagem");
-  const r = fecharPelaCliT196(root, "T-962", "agente-c");
+  await entregaAteConformidadeT196(root, raiz, "T-962", c2.claimLease.token, "sub-orq-a", "critico");
+  assert.equal(linhagensDaTarefa(proj, "T-962", { comPapel: true }).linhagens.length, 1, "so o executor conta: critico e integrador sao nome de papel puro (DEC-014)");
+  const r = fecharPelaCliT196(root, "T-962", "integrador");
   assert.ok(r.exit !== 0 && /QUORUM_N3_INSUFICIENTE/.test(r.saida), `rota B dispensou o quorum: exit=${r.exit}, estado=${estadoT196(root, "T-962")}, saida=${r.saida.slice(0, 300)}`);
   assert.equal(estadoT196(root, "T-962"), "em_conformidade", "a cobranca recusa sem escrever");
 });

@@ -52,7 +52,7 @@ const CLASSES_DEFEITO = new Set([
 //
 // O IDENTIFICADOR E PROPOSTA, e isto esta escrito aqui de proposito. `DEC-006` secao 3 decidiu
 // a FORMA — um estado novo, fora dos cinco — e nao o nome; o "ex." de "ex. `sem_desfecho`" e
-// literal. Quem sela e o dono (`protocolos/escalada-ao-dono.md` secao 1, item 1). Se ele selar
+// literal. Quem selava era o dono; desde `DEC-009` (hoje `AGENTS.md` 2.12) nome de estado e do fluxo. Se ele selar
 // outro nome, a troca e literal e esta contada em `research/tarefas/T-170/outbox/resultado.md`.
 const STATES = new Set(["aberta", "aceita", "em_tarefa", "sem_desfecho", "recusada", "encerrada"]);
 const LOCK_RETRIES = 50;

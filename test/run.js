@@ -29,6 +29,7 @@ const ARQUIVOS = [
   "research/testes/portao-precedencia-comparadores.test.js",
   "research/testes/corpus-semantico.test.js",
   "research/testes/catraca-normativa.test.js",
+  "research/testes/linhagem-rotulo.test.js",
   "research/testes/aresta-contexto-pronto-executando.test.js",
   "research/testes/fontes-externas-raiz.test.js",
   "research/testes/guardas-superficie.test.js",

@@ -11,10 +11,9 @@
 // da resposta a `OP-681`. O desenho inteiro esta em `research/tarefas/T-176/outbox/resultado.md`;
 // aqui fica a parte que EXECUTA.
 //
-// O QUE ELA FAZ: guarda um conjunto de ancoras literais sobre as tres superficies que
-// `DEC-009` secao 5 nomeou — as quatro condicoes de `AGENTS.md` 2.5 (fixadas por `DEC-005`
-// secao 3), a lista fechada de `escalada-ao-dono.md` secao 1, e a propria secao 5 de
-// `DEC-009` — mais os arquivos do proprio mecanismo. Uma alteracao que REMOVA ou ENFRAQUECA
+// O QUE ELA FAZ: guarda um conjunto de ancoras literais sobre `AGENTS.md` (desde `DEC-013`,
+// 2026-11-28: §2.0 diretrizes, §2.5 barra, §2.12 lista do dono, §4 legado; antes eram tres
+// arquivos) mais os arquivos do proprio mecanismo. Uma alteracao que REMOVA ou ENFRAQUECA
 // qualquer dessas clausulas apaga a ancora e a catraca reprova. Uma alteracao que ACRESCENTE
 // texto ao redor nao mexe em ancora nenhuma e passa: e catraca, nao congelamento.
 //
@@ -58,8 +57,7 @@ const NIVEIS = {
   1: { nome: "o resto do acervo", quorum: 3, unidade: "rótulos distintos", cobranca: "rito já cobrado por tarefas.js" },
 };
 
-// Os arquivos do nível 3. Os três primeiros são as superfícies de `DEC-009` §5; os três
-// últimos são o próprio mecanismo — é a resposta à pergunta 7 de `DEC-010` §7, e está aqui
+// Os arquivos do nível 3. Desde `DEC-013`: `AGENTS.md` e os três do próprio mecanismo — é a resposta à pergunta 7 de `DEC-010` §7, e está aqui
 // em código para não ser só prosa.
 const ARQUIVOS_N3 = [
   "AGENTS.md",
@@ -99,6 +97,7 @@ const ANCORAS = [
   // proteção do legado (antes item 2 da lista do dono), agora em AGENTS.md §2.0 e §4. ---
   { id: "agents-2.0-titulo", superficie: "AGENTS.md §2.0", arquivo: "AGENTS.md", texto: "### 2.0 As três diretrizes, acima de tudo" },
   { id: "agents-2.0-cede", superficie: "AGENTS.md §2.0", arquivo: "AGENTS.md", texto: "Onde norma existente conflita com as três, a norma cede" },
+  { id: "agents-2.0-nao-dispensa", superficie: "AGENTS.md §2.0", arquivo: "AGENTS.md", texto: "As diretrizes não dispensam a §2.5 nem a lista da §2.12" },
   { id: "agents-4-fontes-legadas", superficie: "AGENTS.md §4", arquivo: "AGENTS.md", texto: "fontes-legadas/ não é área de trabalho. Ninguém escreve lá" },
   { id: "agents-4-autoritativo", superficie: "AGENTS.md §4", arquivo: "AGENTS.md", texto: "continua autoritativo enquanto a entidade estiver em fase legado, preparada ou validada" },
 
@@ -111,8 +110,8 @@ const ANCORAS = [
   { id: "mecanismo-proprio-normalizar", superficie: "o próprio mecanismo", arquivo: "research/ferramentas/catraca-normativa.js", texto: "function normalizar(texto)", ocorrencias: 2 },
 
   // --- superfície 5 (T-177): a cobrança de quorum que `tarefas.js` faz na transição ---
-  // `tarefas.js` NAO entra em `ARQUIVOS_N3` — a lista dos seis arquivos é a que `DEC-009` §5
-  // e `DEC-010` §7 fixaram, e mexer nela mudaria o objeto do contrato. Mas o ponto de chamada
+  // `tarefas.js` NAO entra em `ARQUIVOS_N3` — a lista de `ARQUIVOS_N3` é a que `DEC-010`
+  // fixou e `DEC-013` reduziu a quatro, e mexer nela mudaria o objeto do contrato. Mas o ponto de chamada
   // do quorum vira âncora: sem isto, a cobrança instalada em T-177 sairia de produção com uma
   // edição de nível 1, que é exatamente o defeito que RC-T-176 achou no ponto de chamada de
   // `validar.js`. As duas são `linhaInteira`, pelo mesmo motivo do achado 1.
@@ -123,7 +122,7 @@ const ANCORAS = [
 // Invariante de contagem. Apagar entradas da lista sem baixar esta constante reprova; baixar
 // a constante e uma edicao deste arquivo, que e nivel 3 e paga o quorum mais caro. Codigo nao
 // faz mais do que isso, e a entrega diz isso por escrito.
-const ANCORAS_MINIMAS = 28;
+const ANCORAS_MINIMAS = 29;
 
 // Os arquivos que carregam âncora. É superconjunto de `ARQUIVOS_N3` desde T-177, porque o
 // ponto de chamada do quorum mora em `tarefas.js`. `ARQUIVOS_N3` continua sendo a lista dos
@@ -169,7 +168,7 @@ const EXCECOES_MARCADOR = [];
 // caracteres normalizados) e digest do conteúdo da lista, repetido no arquivo de teste — que
 // também é nível 3. Rebaixar as âncoras passa a exigir dois arquivos, e é esse o preço.
 const TAMANHO_MINIMO_ANCORA = 24;
-const ANCORAS_SHA256 = "8011a1da8f2276448086c3c99762bc867929b6e341078bcb97cc7671e9a652df";
+const ANCORAS_SHA256 = "8ab945ed4c7944886022879d382bc7dea1736870cc862ceb9609e87d379f40ce";
 
 // Normalizacao deliberadamente estreita. Colapsa quebra de linha e espaco (a norma quebra
 // linha no meio das frases) e remove crase e asterisco (enfase muda sem mudar o conteudo).
@@ -243,10 +242,17 @@ function digestoDasAncoras(ancoras = ANCORAS) {
 // quorum de nivel 3 sairia de graca. Linhagem cujo nome e papel nao conta como independente.
 // `agente` fica fora: `agente-a`, `agente-cientifico` ja colapsam numa linhagem so. `linhagemDe`
 // continua devolvendo o nome; quem conta e `linhagensDaTarefa`.
+// DEC-014 (T-312) reverte o item 4 de DEC-013: `linhagensDaTarefa` NAO colapsa mais por
+// `linhagemDe`. Cada subagente independente, com rotulo proprio (`sub-orq-a`, `sub-orq-b`,
+// `critico-T311-s1`), conta como UMA linhagem; o mesmo rotulo repetido conta 1. Continua sem contar
+// o rotulo que e EXATAMENTE um elemento deste conjunto (`critico`, `diretor`): a linhagem e o
+// rotulo do subagente, nao o papel. `linhagemDe` fica como esta (ha ancora de teste nela).
 const LINHAGENS_QUE_SAO_PAPEL = new Set(["planejador", "curador", "diretor", "revisor", "critico", "integrador", "zelador", "executor", "arquiteto", "orquestrador", "dono"]);
 
+// Colapsa o rotulo na raiz. Desde DEC-014 (T-312) quem conta linhagem em `linhagensDaTarefa` e o
+// rotulo completo (`rotuloDe`); esta funcao segue exportada e coberta por teste, mas nao decide o quorum.
 function linhagemDe(rotulo) {
-  const r = String(rotulo || "").trim().toLowerCase().replace(/^sub-/, "");
+  const r = String(rotulo || "").trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/^sub-/, "");
   const agente = r.match(/^(agente-\d+)/);
   if (agente) return agente[1];
   const primeiro = r.match(/^([a-z]+)/);
@@ -274,6 +280,9 @@ function transicaoComPapel(anterior, destino) {
   return null;
 }
 
+// DEC-014: a linhagem de um ator e o rotulo completo, normalizado (trim e minusculas).
+const rotuloDe = (ator) => String(ator || "").trim().toLowerCase();
+
 function linhagensDaTarefa(projectRoot, id, opcoes = {}) {
   const dir = path.join(projectRoot, "research", "tarefas", id, "eventos");
   const rotulos = new Set();
@@ -282,7 +291,7 @@ function linhagensDaTarefa(projectRoot, id, opcoes = {}) {
     const papel = transicaoComPapel(anterior, destino);
     if (opcoes.comPapel && !papel) return;
     rotulos.add(String(ator).trim());
-    if (papel && !LINHAGENS_QUE_SAO_PAPEL.has(linhagemDe(ator))) (papeis[papel] = papeis[papel] || new Set()).add(linhagemDe(ator));
+    if (papel && !LINHAGENS_QUE_SAO_PAPEL.has(rotuloDe(ator))) (papeis[papel] = papeis[papel] || new Set()).add(rotuloDe(ator));
   };
   if (fs.existsSync(dir)) {
     for (const f of fs.readdirSync(dir)) {
@@ -295,8 +304,8 @@ function linhagensDaTarefa(projectRoot, id, opcoes = {}) {
     }
   }
   for (const e of opcoes.extras || []) if (e && e.ator) registrar(e.ator, e.estadoAnterior, e.estadoDestino);
-  const linhagens = new Set([...rotulos].map(linhagemDe).filter((l) => !LINHAGENS_QUE_SAO_PAPEL.has(l)));
-  const nomeDePapel = [...rotulos].filter((r) => LINHAGENS_QUE_SAO_PAPEL.has(linhagemDe(r))).sort();
+  const linhagens = new Set([...rotulos].map(rotuloDe).filter((l) => !LINHAGENS_QUE_SAO_PAPEL.has(l)));
+  const nomeDePapel = [...rotulos].filter((r) => LINHAGENS_QUE_SAO_PAPEL.has(rotuloDe(r))).sort();
   return { rotulos: [...rotulos].sort(), linhagens: [...linhagens].sort(), nomeDePapel, papeis: Object.fromEntries(Object.entries(papeis).map(([k, v]) => [k, [...v].sort()])) };
 }
 

@@ -12,7 +12,7 @@ atualizado_em: 2026-11-28
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 1023.
+Total: 1025.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -40,6 +40,8 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-1023 | `defeito` | aberta | — | T-309 | 2026-11-27 | [[research/oportunidades/OP-1023-tarefa-criada-com-marca-de-op-incompleta-corte-entre-evento-]] |
 | OP-1024 | `defeito` | aberta | — | T-310 (RES-T-310 §5 anomalia 1; confirmada por critico-T310-s1) | 2026-11-28 | [[research/oportunidades/OP-1024-numero-98-do-objetivo-3-sem-fonte-regeneravel-divergente-de-]] |
 | OP-1025 | `registro` | aberta | — | T-310 (RES-T-310 §4; confirmada por critico-T310-s1) | 2026-11-28 | [[research/oportunidades/OP-1025-licoes-gnfs-matrioska-md-linha-3-chama-o-gnfs-de-sub-exponen]] |
+| OP-1026 | `defeito` | aberta | — | T-310 (integrador-T310-s1, conferencia da correcao | 2026-11-28 | [[research/oportunidades/OP-1026-parecer-com-criterio-de-morte-disparado-severidade-bloqueant]] |
+| OP-1027 | `defeito` | aberta | — | arquiteto, aviso de OBJETIVOS.md em 2026-11-28 | 2026-11-28 | [[research/oportunidades/OP-1027-historico-js-grava-motivo-com-barra-vertical-sem-escapar-a-l]] |
 | OP-826 | `defeito` | aberta | — | T-216 (varredura ampla, tabelas/v0-menos-v2.md) | 2026-10-04 | [[research/oportunidades/OP-826-portao-precedencia-js-normalizar-troca-letra-grega-pelo-nome]] |
 | OP-827 | `defeito` | aberta | — | T-217 (agente-3, zelador, 2026-10-04), passo (3) das Instrucoes; Z-091 item OP-408 | 2026-10-04 | [[research/oportunidades/OP-827-op-408-esta-aceita-com-o-criterio-de-morte-disparado-pela-le]] |
 | OP-828 | `defeito` | aberta | — | Z-092, promovido por agente-3 (zelador) em T-217, 2026-10-04 | 2026-10-04 | [[research/oportunidades/OP-828-o-ato-aceita-encerrada-que-t-217-escreve-para-o-revisor-inte]] |

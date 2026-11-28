@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-311-r2
 ator: critico-T311-s1
 severidade: menor
-estado: aberta
+estado: resolvida
 origem: revisao critica da reentrega de T-311
 criado_em: 2026-11-28T17:54:13-03:00
-atualizado_em: 2026-11-28T17:54:13-03:00
+atualizado_em: 2026-11-28T18:03:55-03:00
 ---
 
 # RC-T-311-r2 — T-311 reentrega atende os dois achados maiores; contagem 27 da nota de DEC-013 esta errada

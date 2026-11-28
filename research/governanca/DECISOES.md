@@ -157,7 +157,7 @@ usando apenas um agente (com subagentes) para realizar o fluxo completo."*
    aposentado —, cada um com o seu `.log.md`, e o texto dos dois está no commit `348f3182`
    (`FLUXO.md` §9). Dois ficaram até `T-311` terminar, porque ela os editava: `DEC-006` e
    `protocolos/oportunidades.md`. **Nota de 2026-11-28:** `T-311` fundiu o §5 deles em `FLUXO.md` §7 e na
-   seção DEC-006 deste arquivo e os apagou com os `.log.md`; as remoções são, portanto, 27 (25 + 2) e não 25. `FLUXO.md` foi reescrito para
+   seção DEC-006 deste arquivo e os apagou com os `.log.md`; os dois já estão entre as 25 remoções contadas contra `348f3182` (`git diff --name-status 348f3182 HEAD -- research/governanca/`, só as linhas D, sem `.log.md`: 25), e não somam a elas. `FLUXO.md` foi reescrito para
    absorvê-los; os sete papéis e `piloto-frente-admitida.md` ficaram.
 2. **Um agente orquestra e subagentes executam e julgam**, cada um com `--ator` próprio. A
    separação de atores continua cobrada pelo código (`FLUXO.md` §2).

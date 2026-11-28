@@ -12,7 +12,7 @@ atualizado_em: 2026-11-28
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 1025.
+Total: 1026.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -42,6 +42,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-1025 | `registro` | aberta | — | T-310 (RES-T-310 §4; confirmada por critico-T310-s1) | 2026-11-28 | [[research/oportunidades/OP-1025-licoes-gnfs-matrioska-md-linha-3-chama-o-gnfs-de-sub-exponen]] |
 | OP-1026 | `defeito` | aberta | — | T-310 (integrador-T310-s1, conferencia da correcao | 2026-11-28 | [[research/oportunidades/OP-1026-parecer-com-criterio-de-morte-disparado-severidade-bloqueant]] |
 | OP-1027 | `defeito` | aberta | — | arquiteto, aviso de OBJETIVOS.md em 2026-11-28 | 2026-11-28 | [[research/oportunidades/OP-1027-historico-js-grava-motivo-com-barra-vertical-sem-escapar-a-l]] |
+| OP-1028 | `defeito` | aberta | — | RC-T-311 e T-311/outbox/propostas.md | 2026-11-28 | [[research/oportunidades/OP-1028-sem-desfecho-nao-tem-comando-de-saida-e-a-justificativa-de-t]] |
 | OP-826 | `defeito` | aberta | — | T-216 (varredura ampla, tabelas/v0-menos-v2.md) | 2026-10-04 | [[research/oportunidades/OP-826-portao-precedencia-js-normalizar-troca-letra-grega-pelo-nome]] |
 | OP-827 | `defeito` | aberta | — | T-217 (agente-3, zelador, 2026-10-04), passo (3) das Instrucoes; Z-091 item OP-408 | 2026-10-04 | [[research/oportunidades/OP-827-op-408-esta-aceita-com-o-criterio-de-morte-disparado-pela-le]] |
 | OP-828 | `defeito` | aberta | — | Z-092, promovido por agente-3 (zelador) em T-217, 2026-10-04 | 2026-10-04 | [[research/oportunidades/OP-828-o-ato-aceita-encerrada-que-t-217-escreve-para-o-revisor-inte]] |
@@ -315,7 +316,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-666 | `defeito` | aceita | — | Z-062 (promovido por agente-2 na zeladoria de 2026-09-07) | 2026-09-07 | [[research/oportunidades/OP-666-o-freio-unicoelegivel-nao-cobre-montando-contexto-mas-o-cons]] |
 | OP-667 | `defeito` | aceita | — | Z-061 (promovido por agente-2 na zeladoria de 2026-09-07) | 2026-09-07 | [[research/oportunidades/OP-667-tentativasdavisitacorrente-delimita-a-visita-pela-linha-vizi]] |
 | OP-668 | `defeito` | aceita | — | T-078 | 2026-09-07 | [[research/oportunidades/OP-668-pai-que-detem-a-montagem-de-t-078-cunhou-dois-subatores-para]] |
-| OP-670 | `registro` | aceita | — | revisao adversarial da migracao do passivo de DEC-006 7.3, achado 2; conferido por zelador em 2026-09-07 | 2026-09-07 | [[research/oportunidades/OP-670-a-subfaixa-falhou-cancelada-de-dec-006-secao-6b-perdeu-o-uni]] |
 | OP-671 | `defeito` | aceita | — | Z-065, triado por zelador agente-1 em 2026-09-07 | 2026-09-07 | [[research/oportunidades/OP-671-schema-linha-47-exige-artefato-em-encerrada-e-validar-js-nao]] |
 | OP-676 | `defeito` | aceita | — | RC-T-112-r4 achado 1, medido por agente-2 em 2026-09-08 | 2026-09-08 | [[research/oportunidades/OP-676-autoconferencia-de-errata-mede-as-frases-nomeadas-e-a-entreg]] |
 | OP-677 | `defeito` | aceita | — | RC-T-112-r4 achado 2, medido por agente-2 em 2026-09-08 | 2026-09-08 | [[research/oportunidades/OP-677-nenhuma-guarda-mede-a-faixa-congelada-de-um-pre-registro-em-]] |
@@ -385,17 +385,15 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-992 | `pesquisa` | aceita | — | T-295 | 2026-11-23 | [[research/oportunidades/OP-992-vaughan-com-u-v-d-1-6-so-a-algebra-dos-secundarios-foi-confe]] |
 | OP-993 | `pesquisa` | aceita | — | T-291 | 2026-11-24 | [[research/oportunidades/OP-993-ler-sander-1992-mathematika-39-teorema-1-j-reine-angew-math-]] |
 | OP-1020 | `pesquisa` | em_tarefa | — | dono (chat 2026-11-27) + busca do arquiteto | 2026-11-27 | [[research/oportunidades/OP-1020-google-research-cogentic-gemini-4-publicou-fatoracao-incondi]] |
-| OP-598 | `defeito` | em_tarefa | — | T-148 (fechamento do degrau de merito, agente-3) | 2026-09-04 | [[research/oportunidades/OP-598-grep-i-f-aborta-exit-134-neste-ambiente-e-sob-pipe-devolve-z]] |
-| OP-681 | `registro` | em_tarefa | — | DEC-009 secao 5, item aberto; constituido com portador apos parecer adversarial medir que o item sem portador era teste impossivel | 2026-09-08 | [[research/oportunidades/OP-681-guardiao-da-barra-de-evidencia-o-que-impede-o-fluxo-de-afrou]] |
+| OP-670 | `registro` | em_tarefa | — | revisao adversarial da migracao do passivo de DEC-006 7.3, achado 2; conferido por zelador em 2026-09-07 | 2026-09-07 | [[research/oportunidades/OP-670-a-subfaixa-falhou-cancelada-de-dec-006-secao-6b-perdeu-o-uni]] |
 | OP-692 | `pesquisa` | em_tarefa | — | DEC-011, licao 4 (programa antes do enxame) | 2026-09-09 | [[research/oportunidades/OP-692-o-acervo-nao-declara-qual-problema-do-milenio-mira-nem-a-rot]] |
-| OP-694 | `defeito` | em_tarefa | — | DEC-011, licao 3 (prioridade sem publicar) | 2026-09-09 | [[research/oportunidades/OP-694-nenhum-artefato-do-acervo-tem-prova-de-existencia-fora-deste]] |
 
 ## Sem desfecho (a tarefa terminou e nada as resolveu)
 
 | ID | tipo | estado | evidência | origem | criada | documento |
 |:--:|:----:|:------:|:---------:|--------|:------:|-----------|
 | OP-003 | `registro` | sem_desfecho | — | inventario sato_tate, 05/ago | 2026-08-10 | [[research/oportunidades/OP-003-duas-causas-distintas-para-o-mesmo-sobreajuste-de-w3]] |
-| OP-007 | `registro` | sem_desfecho | ok | auditoria de claims lote 1, 10/ago | 2026-08-10 | [[research/oportunidades/OP-007-c-020-confirmado-no-registro-sem-evidencia-que-sustente-qual]] |
+| OP-007 | `registro` | sem_desfecho | **movida** | auditoria de claims lote 1, 10/ago | 2026-08-10 | [[research/oportunidades/OP-007-c-020-confirmado-no-registro-sem-evidencia-que-sustente-qual]] |
 | OP-008 | `registro` | sem_desfecho | **movida** | revisao adversarial do lote 2 de claims, 11/ago | 2026-08-11 | [[research/oportunidades/OP-008-c-041-cita-script-que-nao-alcanca-a-escala-que-o-claim-afirm]] |
 | OP-011 | `registro` | sem_desfecho | — | fase 1 do plano do brain, 11/ago | 2026-08-11 | [[research/oportunidades/OP-011-10-das-13-retratacoes-nao-tem-claim-que-se-declare-retratado]] |
 | OP-024 | `defeito` | sem_desfecho | — | AUD-ZETA23 errata 3, achado por revisao adversarial em 12/ago | 2026-08-12 | [[research/oportunidades/OP-024-a-rota-crt-do-fronteira3-e-circular-e-quem-a-refuta-e-c-109-]] |
@@ -410,6 +408,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-577 | `defeito` | sem_desfecho | — | T-141 (PROP-T-141 n.4, confirmada por agente-3) | 2026-09-03 | [[research/oportunidades/OP-577-nenhum-portao-executa-o-codigo-que-a-outbox-publica-como-reg]] |
 | OP-581 | `defeito` | sem_desfecho | — | Z-047 | 2026-09-03 | [[research/oportunidades/OP-581-degrau-13-sem-freio-serve-t-080-por-35-rodadas-e-os-degraus-]] |
 | OP-591 | `pesquisa` | sem_desfecho | — | dono | 2026-09-04 | [[research/oportunidades/OP-591-picos-de-fft-do-erro-k-livre-caem-em-gamma-k-nao-so-gamma-2-]] |
+| OP-598 | `defeito` | sem_desfecho | — | T-148 (fechamento do degrau de merito, agente-3) | 2026-09-04 | [[research/oportunidades/OP-598-grep-i-f-aborta-exit-134-neste-ambiente-e-sob-pipe-devolve-z]] |
 | OP-602 | `defeito` | sem_desfecho | — | dono | 2026-09-04 | [[research/oportunidades/OP-602-a-busca-semantica-existe-funciona-e-cobre-0-7-do-repositorio]] |
 | OP-609 | `defeito` | sem_desfecho | — | T-151 (proposta 4, confirmada por agente-2) | 2026-09-05 | [[research/oportunidades/OP-609-montar-contexto-js-recusa-rag-artigos-agents-md-e-package-js]] |
 | OP-624 | `defeito` | sem_desfecho | — | T-148, rodada de agente-3 em 2026-09-06T13:15:49Z | 2026-09-06 | [[research/oportunidades/OP-624-a-lease-de-veredito-nao-previne-a-colisao-que-a-criou-agente]] |
@@ -418,7 +417,9 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-651 | `defeito` | sem_desfecho | **movida** | T-159 (fechamento, por sub-zelador-1 no papel zelador, ordem do dono): OP-626 ficou em_tarefa apontando para T-159 concluida e nao pode ir a encerrada porque nada a resolveu | 2026-09-07 | [[research/oportunidades/OP-651-nada-na-maquina-move-uma-oportunidade-de-em-tarefa-quando-a-]] |
 | OP-661 | `defeito` | sem_desfecho | — | T-124 | 2026-09-07 | [[research/oportunidades/OP-661-research-preflight-esta-vermelho-por-c-020-hipotese-confirma]] |
 | OP-669 | `defeito` | sem_desfecho | — | revisao adversarial da migracao do passivo de DEC-006 7.3, achado 1; conferido por zelador em 2026-09-07 | 2026-09-07 | [[research/oportunidades/OP-669-c-043-esta-com-status-sustentado-em-fontes-legadas-brain-reg]] |
+| OP-681 | `registro` | sem_desfecho | — | DEC-009 secao 5, item aberto; constituido com portador apos parecer adversarial medir que o item sem portador era teste impossivel | 2026-09-08 | [[research/oportunidades/OP-681-guardiao-da-barra-de-evidencia-o-que-impede-o-fluxo-de-afrou]] |
 | OP-693 | `defeito` | sem_desfecho | — | DEC-011, licao 2 (teorema certo) | 2026-09-09 | [[research/oportunidades/OP-693-o-gate-de-tautologia-confere-p-nao-primo-e-nao-confere-se-o-]] |
+| OP-694 | `defeito` | sem_desfecho | — | DEC-011, licao 3 (prioridade sem publicar) | 2026-09-09 | [[research/oportunidades/OP-694-nenhum-artefato-do-acervo-tem-prova-de-existencia-fora-deste]] |
 | OP-701 | `defeito` | sem_desfecho | — | T-177 | 2026-09-09 | [[research/oportunidades/OP-701-o-quorum-de-nivel-3-de-tarefas-js-e-dispensavel-por-duas-rot]] |
 | OP-721 | `defeito` | sem_desfecho | — | T-183 | 2026-09-10 | [[research/oportunidades/OP-721-bloqueada-e-cancelada-ficam-fora-de-exigem-ator-de-qualquer-]] |
 | OP-742 | `defeito` | sem_desfecho | — | T-160 | 2026-09-15 | [[research/oportunidades/OP-742-busca-de-existencia-de-artefato-em-t-160-varre-so-o-working-]] |
@@ -774,7 +775,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-339 | `defeito` | encerrada | ok | T-093 | 2026-08-21 | [[research/oportunidades/OP-339-bundle-de-t-093-manda-ler-a-largura-final-do-bracket-como-ba]] |
 | OP-341 | `registro` | encerrada | — | T-093 | 2026-08-21 | [[research/oportunidades/OP-341-corridas-de-10-9-de-m2-ec-logdetrend-levaram-3322-6s-a-3339-]] |
 | OP-342 | `defeito` | encerrada | **movida** | T-094 (montagem por agente-2) | 2026-08-21 | [[research/oportunidades/OP-342-criterio-de-morte-de-t-094-diz-intervalo-interpolado-e-as-du]] |
-| OP-343 | `defeito` | encerrada | ok | ordem do dono: empurrar o carro-chefe, 2026-08-21; falso positivo produzido pela propria correcao de caminhos desta sessao | 2026-08-21 | [[research/oportunidades/OP-343-pulso-conta-atividade-de-lab-pela-ultima-data-do-lab-log-md-]] |
+| OP-343 | `defeito` | encerrada | **movida** | ordem do dono: empurrar o carro-chefe, 2026-08-21; falso positivo produzido pela propria correcao de caminhos desta sessao | 2026-08-21 | [[research/oportunidades/OP-343-pulso-conta-atividade-de-lab-pela-ultima-data-do-lab-log-md-]] |
 | OP-344 | `defeito` | encerrada | **movida** | T-094 (RC-T-094, revisor-critico: agente-3) | 2026-08-21 | [[research/oportunidades/OP-344-a-allowlist-da-outbox-de-t-094-enumera-saidas-por-escala-e-r]] |
 | OP-345 | `defeito` | encerrada | — | T-094 | 2026-08-21 | [[research/oportunidades/OP-345-entrega-de-t-094-conclui-sobre-a-escala-enquanto-as-mesmas-c]] |
 | OP-346 | `defeito` | encerrada | **movida** | T-095 (montagem, agente-3) | 2026-08-21 | [[research/oportunidades/OP-346-o-detector-de-tautologia-que-t-095-nomeia-mede-polinomialida]] |

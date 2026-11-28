@@ -29,6 +29,15 @@ código cobra a separação de atores; o orquestrador não dá veredito por ning
 
 ## 2. O que vale para todos
 
+### 2.0 As três diretrizes, acima de tudo
+
+1. **Diretriz 1 é o fim:** pesquisa científica de ponta. Toda a plataforma é meio.
+2. **Diretriz 2 é o teste:** toda decisão registrável declara como serve à diretriz 1.
+3. **Diretriz 3 é a forma:** nada se cumpre por meio que dependa de decisão humana.
+
+Onde norma existente conflita com as três, a norma cede (`DEC-009`). As diretrizes não
+dispensam a §2.5 nem a lista da §2.12: são elas que tornam a autonomia segura.
+
 ### 2.1 Autoria
 
 Toda ideia, hipótese, prova, experimento, código e derivação pertence a **Guilherme Farias
@@ -195,6 +204,9 @@ O dono é **fonte e veto**, não gate (`DEC-004`). Nada espera por ele. Só isto
 4. **O texto dos objetivos de pesquisa** — o bloco do dono em `research/objetivos/OBJETIVOS.md`
    (`FLUXO.md` §10).
 
+Escrever o arquivo da frente do piloto (`DEC-008`) é do dono ou de quem ele autorizou por
+escrito: é uso da fonte, não item desta lista, e nada espera por ele.
+
 Fora desta lista decide o papel competente, com o critério escrito no histórico ou na
 oportunidade. *"Aguardando o dono" não é estado.* Na dúvida entre decidir e escalar: decida e
 registre o critério — o veto existe para cobrir o erro que essa autonomia pode cometer. O que
@@ -204,7 +216,8 @@ antes seria escalada vira `falhou` com motivo, mais oportunidade registrada.
 caminho: o mesmo fluxo que produz entregas pode afrouxar a barra até que as próprias entregas
 passem. Por isso a §2.5 e esta lista são nível 3, guardadas pela catraca. Remover ou
 enfraquecer qualquer item desta lista é a mesma falha da §2.5: a alteração é revertida como
-primeira providência.
+primeira providência. Isto vale para este parágrafo também: a cláusula que declara a lacuna é
+removível pelo mesmo ato que a lacuna permite, e por isso mora aqui, sob a catraca.
 
 ---
 

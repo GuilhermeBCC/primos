@@ -101,7 +101,7 @@ O recheque que a reconferência pode usar como roteiro (não é prova): `sed -n 
 
 - (a) **não disparou.** Nenhum caso manda OP a `encerrada` sem artefato; `OP-1020` só vai por `encerrar`, que exige `--artefato`;
 - (b) **não disparou** (§4);
-- (c) `node research/ferramentas/validar.js` **PASSOU** (9555 documentos, 3 avisos, todos de arquivos de outros atores) depois de eu criar `DECISOES.log.md` e registrar a correção de `FLUXO.md`; `node research/ferramentas/catraca-normativa.js` **PASSOU** (22 âncoras em 4 arquivos) na última execução, depois de uma execução anterior que **reprovou** por âncora de `AGENTS.md` §2.5 que o outro ator removeu e depois restaurou. Nenhuma âncora foi removida por esta tarefa; não editei `AGENTS.md`, `escalada-ao-dono.md` nem `DEC-009`;
+- (c) `node research/ferramentas/validar.js` **PASSOU** (9509 documentos na última execução, 3 avisos, todos de arquivos de outros atores) depois de eu criar `DECISOES.log.md` e registrar as correções de histórico; `node research/ferramentas/catraca-normativa.js` **PASSOU** (22 âncoras em 4 arquivos) na última execução, depois de uma execução anterior que **reprovou** por âncora de `AGENTS.md` §2.5 que o outro ator removeu e depois restaurou. Nenhuma âncora foi removida por esta tarefa; não editei `AGENTS.md`, `escalada-ao-dono.md` nem `DEC-009`;
 - (d) **dispara em 1 de 4**: `OP-1020` continua `em_tarefa` com a tarefa terminal até o integrador aplicar o `encerrar` acima. Decisão do arquiteto: aceitar essa ressalva (o ato é do integrador, e é o resultado correto da própria regra), ou ordenar o integrador de `T-311` a fazê-lo na conformidade.
 
 ## 7. Limites do que afirmo

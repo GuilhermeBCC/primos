@@ -231,7 +231,7 @@ test("criterio de encerramento nao declara coincidencia enquanto qualquer camada
 });
 
 // `AGENTS.md` §2.4 e "Todo numero cita sua fonte"; a regra de que o legado segue autoritativo
-// enquanto a fase nao for `migrada` esta em `AGENTS.md`, sob "## 4. Onde esta a norma". A
+// enquanto a fase nao for `migrada` esta em `AGENTS.md`, sob "## 4. Legado" (DEC-013). A
 // projecao citou o endereco errado na superficie mais lida do projeto — o teste ancora o certo.
 test("a projecao cita a norma de autoridade no endereco que existe", () => {
   const agents = fs.readFileSync(path.join(PROJECT_ROOT, "AGENTS.md"), "utf8").split("\n");
@@ -241,7 +241,7 @@ test("a projecao cita a norma de autoridade no endereco que existe", () => {
   // A ancora agora e por TEXTO, como a catraca de `catraca-normativa.js` faz: reprova remocao
   // e tolera adicao. O numero que a projecao publica e conferido contra a linha MEDIDA.
   const linha24 = agents.findIndex((l) => /^### 2\.4 Todo n[uú]mero cita sua fonte/.test(l));
-  const secao4 = agents.findIndex((l) => /^## 4\. Onde est[aá] a norma/.test(l));
+  const secao4 = agents.findIndex((l) => /^## 4\. Legado/.test(l));
   const secao5 = agents.findIndex((l, i) => i > secao4 && /^## /.test(l));
   const norma = agents.findIndex((l) => /continua autoritativo enquanto a entidade estiver em/.test(l));
   assert.ok(linha24 >= 0, "§2.4 (fonte de numero) tem de existir em AGENTS.md");

@@ -243,7 +243,7 @@ function validateRetractionLedger(registryRetractions, content, source = "RETRAC
 //
 // O QUE ISTO NAO FAZ: nao mexe em autoridade. O conteudo de entidade em fase `preparada`
 // continua vindo do legado. A norma NAO e `AGENTS.md` §2.4 (essa e "Todo numero cita sua
-// fonte"): a regra esta em `AGENTS.md`, sob "## 4. Onde esta a norma" — a linha e MEDIDA por
+// fonte"): a regra esta em `AGENTS.md`, sob "## 4. Legado" — a linha e MEDIDA por
 // `linhaNormaAutoridade` a cada projecao, nao escrita a mao (Z-096) —, e a
 // tabela por entidade e `research/migracao/propriedade.md`. `applyResearchOwnership` sobrepoe
 // so em `migrada`. Enumerar e dizer QUEM esta na lista; autoridade e dizer DE ONDE vem o
@@ -491,7 +491,7 @@ function renderIndex(graph) {
     "> declarar parece completa.",
     "",
     "> **Isto nao e autoridade.** Enquanto a fase for `preparada`, o CONTEUDO do claim continua",
-    `> vindo do legado (\`AGENTS.md\`${graph.meta.norma_autoridade_linha ? `:${graph.meta.norma_autoridade_linha}` : ""}, sob "## 4. Onde esta a norma"; a tabela por entidade e`,
+    `> vindo do legado (\`AGENTS.md\`${graph.meta.norma_autoridade_linha ? `:${graph.meta.norma_autoridade_linha}` : ""}, sob "## 4. Legado"; a tabela por entidade e`,
     "> `research/migracao/propriedade.md`). O que esta secao mede e quem esta na lista, nao de onde",
     "> vem o texto de quem esta nela.",
     "",

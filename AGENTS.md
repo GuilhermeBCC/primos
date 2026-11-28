@@ -245,8 +245,10 @@ reescreve.
 
 - **O conteúdo declarado vive em `fontes-legadas/`**, na raiz: as 547 origens que o manifesto
   `research/migracao/propriedade.md` declara, em cópia byte a byte (mesmo `sha256`, conferido
-  pelo portão). Enquanto a entidade estiver em `legado`, `preparada` ou `validada`, é lá que
-  está a fonte autoritativa. Consulte o manifesto antes de ler ou escrever.
+  pelo portão). O conteúdo legado que o manifesto declara
+  continua autoritativo enquanto a entidade estiver em fase `legado`, `preparada` ou `validada`;
+  só `migrada` transfere a autoridade (`FLUXO.md` §11). Consulte o manifesto antes de ler ou
+  escrever.
 - **`fontes-legadas/` não é área de trabalho.** Ninguém escreve lá.
 - **Só o declarado está lá.** Documento ausente de `fontes-legadas/` não significa documento
   inexistente: significa **não declarado**. Varredura que precisava da árvore inteira recusa

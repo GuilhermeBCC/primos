@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-308
-estado_operacional: em_conformidade
+estado_operacional: concluida
 papel: agente-cientifico
 classe: plataforma
 prioridade: 3
 criterio_de_morte: Morre se ja existir comando que escreve estado: aceita (grep por aceita como escrita de estado em research/ferramentas/, com controle positivo), caso em que a entrega vira nota apontando o comando. Falha se o diff, aplicado numa copia, quebrar teste existente de node test/run.js.
 criado_em: 2026-11-27T22:48:37.941Z
-atualizado_em: 2026-11-27T23:21:04.171Z
+atualizado_em: 2026-11-27T23:26:11.053Z
 ---
 
 # T-308 — oportunidades.js ganha subcomando aceitar (aberta->aceita com rastro, so planejador), parte (a) da Z-109

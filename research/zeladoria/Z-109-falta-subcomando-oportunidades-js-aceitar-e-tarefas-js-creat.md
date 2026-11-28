@@ -19,3 +19,7 @@ Dois elos faltam entre a norma e as ferramentas (`RC-T-307` achados 1 e 2). (a) 
 ## O menor conserto
 
 (a) `oportunidades.js aceitar --id OP-NNN --motivo "<criterio>" --papel planejador`, que recusa se a OP nao estiver `aberta`, escreve `estado` e a linha de historico no mesmo ato (molde: `sem-desfecho`, `DEC-006`). (b) `tarefas.js create --oportunidade OP-NNN`, que grava o campo no evento `tarefa-criada` e move `aberta`/`aceita` para `em_tarefa` com rastro. (a) e a que importa para a leitura C da OP-1018 (T-307); (b) pode ser tarefa propria, porque `DEC-006` §6d/§6e marcou o acoplamento `tarefas.js` -> `research/oportunidades/` como decisao aberta.
+
+## Nota de 2026-11-27 (revisor-integrador, T-308)
+
+A parte (a) foi instalada pela T-308: `oportunidades.js aceitar` existe, com teste em `research/testes/operacao.test.js`, e `protocolos/oportunidades.md` §5 e `papeis/planejador.md` o descrevem. A parte (b) (`tarefas.js create --oportunidade`) segue **aberta** e e decisao do dono (`DEC-006` §6d/§6e); esta Z-109 **nao** esta resolvida e continua `estado: aberta`.

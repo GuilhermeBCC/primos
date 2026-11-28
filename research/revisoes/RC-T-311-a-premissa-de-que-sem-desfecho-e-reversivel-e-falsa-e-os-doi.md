@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-311
 ator: critico-T311-s1
 severidade: maior
-estado: aberta
+estado: resolvida
 origem: research/tarefas/T-311/outbox/resultado.md
 criado_em: 2026-11-28T15:07:53-03:00
-atualizado_em: 2026-11-28T15:07:53-03:00
+atualizado_em: 2026-11-28T17:54:37-03:00
 ---
 
 # RC-T-311 — a premissa de que sem_desfecho e reversivel e falsa e os dois arquivos que DEC-013 removeu seguem vivos

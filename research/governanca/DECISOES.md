@@ -174,6 +174,6 @@ linhagens — o que o nível 3 pediria. É o dono exercendo a norma diretamente,
 ele a qualquer momento. A revisão crítica achou dez falhas; as corrigidas aqui foram regras que
 sumiram (corte de migração, lease, raiz alheia, pasta órfã, promoção de claim nativo, filtros
 do bloqueio, autoridade do legado), as diretrizes sem nível 3, ponteiros errados e `FLUXO.md`
-fora do bundle. Ficou aberto: `linhagemDe` ainda conta nome de papel como linhagem própria — a
-regra do nome está escrita, o código não a cobra. **Como saber se falhou:** uma regra que valia antes não está em nenhum dos
+fora do bundle. O último achado — nome de papel contava como linhagem própria — virou código:
+`linhagensDaTarefa` não conta linhagem cujo nome é papel (`critico-x`, `integrador-y`, `diretor`). **Como saber se falhou:** uma regra que valia antes não está em nenhum dos
 três lugares e faz falta numa rodada; ou volta a nascer arquivo novo de norma.

@@ -241,8 +241,9 @@ function digestoDasAncoras(ancoras = ANCORAS) {
 // DEC-013, revisao critica: com um orquestrador e seus subagentes, nome de PAPEL como ator
 // (`critico-x`, `integrador-y`, `diretor`) faria um orquestrador so valer varias linhagens, e o
 // quorum de nivel 3 sairia de graca. Linhagem cujo nome e papel nao conta como independente.
-// `linhagemDe` continua devolvendo o nome; quem conta e `linhagensDaTarefa`.
-const LINHAGENS_QUE_SAO_PAPEL = new Set(["planejador", "curador", "diretor", "agente", "revisor", "critico", "integrador", "zelador", "executor", "arquiteto", "orquestrador", "dono"]);
+// `agente` fica fora: `agente-a`, `agente-cientifico` ja colapsam numa linhagem so. `linhagemDe`
+// continua devolvendo o nome; quem conta e `linhagensDaTarefa`.
+const LINHAGENS_QUE_SAO_PAPEL = new Set(["planejador", "curador", "diretor", "revisor", "critico", "integrador", "zelador", "executor", "arquiteto", "orquestrador", "dono"]);
 
 function linhagemDe(rotulo) {
   const r = String(rotulo || "").trim().toLowerCase().replace(/^sub-/, "");

@@ -53,3 +53,33 @@ test("DEC-014 (c): nome de papel puro nao conta e aparece em nomeDePapel", (t) =
   assert.deepEqual(r.linhagens, ["sub-orq-a"]);
   assert.deepEqual(r.nomeDePapel, ["critico", "diretor"]);
 });
+
+// T-313 (OP-1030): `rotuloDe` normaliza acento como `linhagemDe`, e o filtro de nome de papel
+// tambem recusa `sub-<papel>`. A chave de linhagem continua sendo o rotulo completo.
+test("T-313 (d): `Crítico` com acento vai para nomeDePapel e nao conta", (t) => {
+  const proj = raizComEventos(t, "T-974", TRES("sub-orq-a", "Crítico", "critico-m"));
+  const r = linhagensDaTarefa(proj, "T-974", { comPapel: true });
+  assert.deepEqual(r.linhagens, ["critico-m", "sub-orq-a"], JSON.stringify(r));
+  assert.deepEqual(r.nomeDePapel, ["Crítico"], JSON.stringify(r));
+});
+
+test("T-313 (e): sub-critico vai para nomeDePapel e nao conta", (t) => {
+  const proj = raizComEventos(t, "T-975", TRES("sub-orq-a", "sub-critico", "sub-diretor"));
+  const r = linhagensDaTarefa(proj, "T-975", { comPapel: true });
+  assert.deepEqual(r.linhagens, ["sub-orq-a"], JSON.stringify(r));
+  assert.deepEqual(r.nomeDePapel, ["sub-critico", "sub-diretor"], JSON.stringify(r));
+});
+
+test("T-313 (f): sub-orq-a e orq-a contam 2 linhagens distintas", (t) => {
+  const proj = raizComEventos(t, "T-976", TRES("sub-orq-a", "orq-a", "critico-T311-s1"));
+  const r = linhagensDaTarefa(proj, "T-976", { comPapel: true });
+  assert.deepEqual(r.linhagens, ["critico-t311-s1", "orq-a", "sub-orq-a"], JSON.stringify(r));
+  assert.deepEqual(r.nomeDePapel, []);
+});
+
+test("T-313 (g): o mesmo rotulo com e sem acento conta 1", (t) => {
+  const proj = raizComEventos(t, "T-977", TRES("Orq-á", "orq-a", "ORQ-A"));
+  const r = linhagensDaTarefa(proj, "T-977", { comPapel: true });
+  assert.deepEqual(r.linhagens, ["orq-a"], JSON.stringify(r));
+  assert.deepEqual(r.nomeDePapel, []);
+});

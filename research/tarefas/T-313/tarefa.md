@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-313
-estado_operacional: montando_contexto
+estado_operacional: resultado_entregue
 papel: agente-cientifico
 classe: plataforma
 prioridade: 1
 criterio_de_morte: Morre se o conserto exigir alterar ANCORAS ou ANCORAS_SHA256, ou se o teste novo nao falhar contra HEAD (um teste que passa contra o defeito nao mede o defeito), ou se depois do conserto a catraca (node research/ferramentas/catraca-normativa.js) nao der PASSOU com 29 ancoras, ou se npm test ou npm run research:preflight reprovarem por causa da mudanca, ou se sub-orq-a e orq-a deixarem de contar como duas linhagens distintas.
 criado_em: 2026-11-28T22:54:35.059Z
-atualizado_em: 2026-11-28T22:59:26.497Z
+atualizado_em: 2026-11-29T04:00:36.071Z
 ---
 
 # T-313 — rotuloDe nao normaliza acento: Critico com acento e sub-critico contam como linhagem no quorum de nivel 3

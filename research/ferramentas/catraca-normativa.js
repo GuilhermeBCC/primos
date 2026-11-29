@@ -280,8 +280,12 @@ function transicaoComPapel(anterior, destino) {
   return null;
 }
 
-// DEC-014: a linhagem de um ator e o rotulo completo, normalizado (trim e minusculas).
-const rotuloDe = (ator) => String(ator || "").trim().toLowerCase();
+// DEC-014: a linhagem de um ator e o rotulo completo, normalizado como `linhagemDe`: trim, minusculas e
+// sem diacriticos (T-313, OP-1030: `Crítico` e `critico` sao o mesmo rotulo). O prefixo `sub-` NAO sai
+// daqui: tirar `sub-` da chave colapsaria `sub-orq-a` e `orq-a` em uma linhagem, e DEC-014 quer os dois distintos.
+const rotuloDe = (ator) => String(ator || "").trim().toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
+// So o filtro de nome de papel tira `sub-`: `sub-critico` e `sub-diretor` sao o papel com prefixo, nao um subagente com rotulo proprio.
+const ehNomeDePapel = (ator) => { const r = rotuloDe(ator); return LINHAGENS_QUE_SAO_PAPEL.has(r) || LINHAGENS_QUE_SAO_PAPEL.has(r.replace(/^sub-/, "")); };
 
 function linhagensDaTarefa(projectRoot, id, opcoes = {}) {
   const dir = path.join(projectRoot, "research", "tarefas", id, "eventos");
@@ -291,7 +295,7 @@ function linhagensDaTarefa(projectRoot, id, opcoes = {}) {
     const papel = transicaoComPapel(anterior, destino);
     if (opcoes.comPapel && !papel) return;
     rotulos.add(String(ator).trim());
-    if (papel && !LINHAGENS_QUE_SAO_PAPEL.has(rotuloDe(ator))) (papeis[papel] = papeis[papel] || new Set()).add(rotuloDe(ator));
+    if (papel && !ehNomeDePapel(ator)) (papeis[papel] = papeis[papel] || new Set()).add(rotuloDe(ator));
   };
   if (fs.existsSync(dir)) {
     for (const f of fs.readdirSync(dir)) {
@@ -304,8 +308,8 @@ function linhagensDaTarefa(projectRoot, id, opcoes = {}) {
     }
   }
   for (const e of opcoes.extras || []) if (e && e.ator) registrar(e.ator, e.estadoAnterior, e.estadoDestino);
-  const linhagens = new Set([...rotulos].map(rotuloDe).filter((l) => !LINHAGENS_QUE_SAO_PAPEL.has(l)));
-  const nomeDePapel = [...rotulos].filter((r) => LINHAGENS_QUE_SAO_PAPEL.has(rotuloDe(r))).sort();
+  const linhagens = new Set([...rotulos].map(rotuloDe).filter((l) => !ehNomeDePapel(l)));
+  const nomeDePapel = [...rotulos].filter((r) => ehNomeDePapel(r)).sort();
   return { rotulos: [...rotulos].sort(), linhagens: [...linhagens].sort(), nomeDePapel, papeis: Object.fromEntries(Object.entries(papeis).map(([k, v]) => [k, [...v].sort()])) };
 }
 

@@ -4,10 +4,10 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: pesquisa
-estado: em_tarefa
+estado: encerrada
 origem: OP-681 (sem_desfecho), entrada 7 do log; T-315; DEC-010, DEC-013, DEC-014
 papel_alvo: agente-cientifico
-criado_em: undefined
+criado_em: 2026-11-29
 atualizado_em: 2026-11-29
 ---
 

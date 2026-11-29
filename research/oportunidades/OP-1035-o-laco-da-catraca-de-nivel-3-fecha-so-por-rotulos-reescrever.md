@@ -36,6 +36,8 @@ Morre se os casos LC e QC, reexecutados pelo mesmo script na copia, passarem a s
 
 Nao busquei duplicata fora do corpus de T-316. Relacionadas: OP-681, OP-1034, `DEC-010` secao 5, `DEC-014` ('o risco, dito'), T-196 (rotas A e B do quorum). O que e novo: a medicao do laco por edicao de corpo e a constatacao de que `concluida` nao chama a catraca.
 
+**Nota do integrador sub-orq-t, 2026-11-29 (achado 1 de RC-T-316), precedentes que a busca acima nao nomeou:** `OP-701` (sem_desfecho; o quórum de nível 3 de `exigirQuorumNivel3` é dispensável por duas rotas, pelo `mtime`) e `OP-639` (sem_desfecho; `em_revisao -> falhou` fecha sem quórum) são o precedente do quórum que `T-177` e `T-196` consertaram em parte; `OP-689` (encerrada por `T-177`) é o precedente de afrouxamento aditivo e pertence à `OP-1034`. **O que sobrevive ao conserto de `T-177`:** (a) o corpo de `exigirQuorumNivel3`, `NIVEIS` e `linhagensDaTarefa` não é ancorado (QC, QD, QE, QF: aceitas com 1 rótulo), enquanto `T-177` ancorou só o `require` e a linha da chamada; (b) `concluida` não consulta a catraca (LD e L0: a catraca reprovava e a transição saiu com exit 0); (c) o quórum conta rótulos, e 3 rótulos de um script fecham o laço (LB, LC). Fonte: `research/tarefas/T-316/outbox/tabelas/quorum-e-laco.tsv`. Não é duplicata de `OP-701` nem de `OP-639`: as rotas delas (`mtime`, aresta `falhou`) são outras.
+
 ## Decisão
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

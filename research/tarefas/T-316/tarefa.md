@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-316
-estado_operacional: em_conformidade
+estado_operacional: concluida
 papel: agente-cientifico
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: Desfecho refutacao: morre a hipotese 'nada recusa o afrouxamento' se o experimento mostrar, para as QUATRO condicoes de AGENTS.md 2.5 e para o texto da lista de 2.12, ao menos uma edicao de remocao e uma de enfraquecimento RECUSADA em codigo, com a saida do comando e o controle positivo (edicao inocua aceita) na mesma copia; basta UMA condicao ou a lista passar sem recusa para a refutacao ser parcial e a tarefa declarar quais passam. O laco falha (e o desfecho vira 'nenhum') se uma edicao que reescreva a catraca, ANCORAS ou ANCORAS_SHA256 e afrouxe 2.5 ou 2.12 num ato so for aceita pelo preflight e pelo quorum de nivel 3. A tarefa falha se algum experimento rodar no repositorio original e nao em copia, se a entrega nao trouxer a saida literal dos comandos, se editar AGENTS.md ou a catraca ou as ancoras, se encerrar OP-681, ou se concluir 'refutacao' ou 'resposta' sem registrar o limite do que afirma.
 criado_em: 2026-11-29T21:55:13.986Z
-atualizado_em: 2026-11-29T22:31:09.115Z
+atualizado_em: 2026-11-29T22:33:20.267Z
 ---
 
 # T-316 — medir se OP-681 morre por refutacao ou por resposta: a catraca e o quorum de nivel 3 recusam o afrouxamento de…

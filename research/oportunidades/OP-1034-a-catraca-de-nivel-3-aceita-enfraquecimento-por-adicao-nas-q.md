@@ -36,6 +36,8 @@ Morre se uma edicao aditiva que reproduza C1-Wb, D-Wb e X1 sobre a copia passar 
 
 Nao busquei duplicata fora do corpus de T-316. Relacionada: OP-681 (sem_desfecho, pergunta do guardiao) e OP-1035 (laco). `catraca-normativa.js` linhas 14-18 e 157-163 declaram o limite 'acrescentar passa' e que 'quem anula usando palavra fora da lista nao e pego'; o que e novo aqui e a medicao por condicao e por item da lista, com decoy e titulo duplicado.
 
+**Nota do integrador sub-orq-t, 2026-11-29 (achado 1 de RC-T-316), precedentes que a busca acima nao nomeou:** `OP-689` (encerrada por `T-177`) é da mesma classe, afrouxamento aditivo da catraca, e foi fechada por marcadores de anulação (`MARCADORES_ANULACAO`: banner e apêndice 'revogado', 'excecao' e similares); `OP-701` e `OP-639` tratam de dispensa do quórum e de aresta sem quórum, e pertencem à `OP-1035`, não a esta. **O que sobrevive ao conserto de `T-177`:** as variantes medidas em `T-316` que não usam palavra de anulação, a saber C1-Wb a C4-Wb, D-Wb, V-Wb, L1-Wb e os parágrafos aditivos L-F-Wb e L-R-Wb (aceitas, exit 0, `PASSOU: 29 ancoras`, em `research/tarefas/T-316/outbox/tabelas/matriz-edicoes.tsv`), mais M2 e M3 (apêndice fora das palavras-marcador) e o truque de duplicar bloco ou título (X1, X2). Não é duplicata de `OP-689`: o conserto dela cobre a palavra-marcador, não a cláusula acrescentada ao lado da âncora.
+
 ## Decisão
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

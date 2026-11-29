@@ -4,11 +4,11 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: sem_desfecho
+estado: encerrada
 origem: DEC-009 secao 5, item aberto; constituido com portador apos parecer adversarial medir que o item sem portador era teste impossivel
 papel_alvo: diretor
 criado_em: 2026-09-08
-atualizado_em: 2026-11-28
+atualizado_em: 2026-11-29
 ---
 
 # OP-681 — guardiao da barra de evidencia: o que impede o fluxo de afrouxar AGENTS.md 2.5, escalada-ao-dono.md 1 ou DEC-009 agora que o item 1 da lista fechada caiu

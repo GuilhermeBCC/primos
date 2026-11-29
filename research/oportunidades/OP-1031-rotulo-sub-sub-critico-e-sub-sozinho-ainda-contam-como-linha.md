@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: aceita
 origem: RC-T-313 achado 1 (menor), integrador sub-orq-h
 criado_em: 2026-11-29
 atualizado_em: 2026-11-29

@@ -462,3 +462,76 @@ O que a medida mostra:
 **Por que ω não melhora no denso (leitura, não medida).** ω está nos níveis de cima. O nível 4 exato corrige `j ≤ 4`
 de cada aresta (cliques até 6 vértices), mas o erro de ω mora em `j = ω − 2`. Quando ω passa de 6, o topo ainda vem de
 F7. Para atacar ω, o que conta é ter exato **o nível do topo**, não os de baixo. Não testado.
+
+## 12. Nível do topo exato
+
+Pedido do Guilherme (2026-11-29): *"deixe o nível do topo exato também"*.
+
+**O que é o topo de uma aresta.** É o maior `j` com `L[j] > 0`: o maior clique que contém a aresta tem `j + 2`
+vértices. Com `H` = grafo das não-arestas distantes (como no §11), um `j`-subconjunto sem aresta de `H` dentro é um
+**conjunto independente** de `H`. Então:
+
+- topo `T = α(H)`, o tamanho do maior conjunto independente de `H`;
+- `L[T]` = quantos conjuntos independentes de `H` têm tamanho `α(H)`.
+
+**Como calcular.** Script: `experimentos/pascal-porcentagem-topo.js`. Os vértices sem não-aresta entram sempre. No
+resto, escolhe-se um vértice `v` de maior grau em `H` e ramifica-se: ou `v` fica de fora (tira `v`), ou `v` entra
+(tira `v` e os vizinhos dele em `H`). Os dois ramos não têm conjunto em comum, então, quando dão o mesmo tamanho, as
+contagens somam. Cada ramo tira pelo menos uma não-aresta do jogo, então o tamanho da árvore depende das
+**não-arestas**, e não de `m`. Ramificar no vértice de maior grau para achar o maior conjunto independente é técnica
+clássica de algoritmos exatos `[NÃO LIDO]`.
+
+**Conferência.** `node experimentos/pascal-porcentagem-topo.js` compara `T` e `L[T]` com a contagem direta dos
+cliques dentro dos vizinhos comuns. Saída (`experimentos/pascal-porcentagem-topo.saida.txt`):
+
+- `topo exato, arestas de G(n,p): certo em 34276 de 34276 arestas (300 grafos, n em {14,18,22}, p em {0.5,0.7,0.8,0.9})`;
+- `topo exato, H sorteado direto: certo em 3000 de 3000 casos (m de 1 a 18, densidade de H em [0,1])`.
+
+**As formas novas** (em `experimentos/pascal-porcentagem-formas.js`):
+
+- **F16:** F13 com o topo exato. Acima de `T`, tudo é 0. `L[T]` é exato. Os níveis de 5 a `T − 1` ficam com o valor da
+  F13, mas nunca abaixo de dois pisos que valem sempre:
+  - `L[j] ≥ C(T, j)`, porque os `j`-subconjuntos de um clique do topo são cliques;
+  - `L[j−1] ≥ j·L[j] / (m − j + 1)`, a mesma cadeia do §11 lida de cima para baixo.
+- **F17:** exata quando `d ≤ 12`, senão F16.
+
+**Por que ω fica exato.** Em F16, cada aresta tem o seu topo exato e zero acima dele. Então o maior `k` com `c_k > 0`
+é o maior `T + 2` entre as arestas, que é ω. E `c_ω` sai exato, porque soma só valores `L[T]` exatos. Isto é por
+construção. O teste abaixo confirma a implementação, mas não acrescenta evidência além do argumento.
+
+**Resultado.** Fonte: `experimentos/pascal-porcentagem-formas.saida.txt`, rodado de novo com as mesmas seeds (`seed =
+1`). As linhas de F1 a F15 saíram iguais às da rodada do §11 (`diff` contra a cópia anterior: sem diferença). Passos
+vêm do modelo de custo do script (§11).
+
+Resumo (média das 15 linhas):
+
+| forma | erro médio do total | ω certo |
+|---|---|---|
+| F13 | 0.4% | 84.4% |
+| F15 | 0.3% | 89.1% |
+| **F16** | **0.3%** | **100.0%** |
+| **F17** | **0.2%** | **100.0%** |
+
+A F16 deu `100.0%` de ω certo **em cada uma das 15 linhas** do arquivo, e não só na média.
+
+Linhas de `p = 0.8` (erro médio · ω certo · passos médios):
+
+| n | F13 | F15 | F16 | F17 |
+|---|---|---|---|---|
+| 15 | 0.9% · 43.0% · 25844 | 0.1% · 93.0% · 332638 | 0.3% · 100.0% · 34638 | 0.0% · 100.0% · 341432 |
+| 20 | 1.9% · 23.0% · 106244 | 1.3% · 33.0% · 1.20e+6 | 1.3% · 100.0% · 140121 | 0.9% · 100.0% · 1.23e+6 |
+| 25 | 3.0% · 15.0% · 330445 | 2.9% · 15.0% · 1.07e+6 | 2.6% · 100.0% · 459333 | 2.5% · 100.0% · 1.20e+6 |
+
+O que a medida mostra:
+
+- **ω no grafo denso foi resolvido.** Em `n = 25`, `p = 0.8`, o acerto de ω foi de 15.0% (F13) para 100.0% (F16).
+- **O topo exato custou pouco a mais nestes tamanhos.** Em `n = 25`, `p = 0.8`, F16 gastou `459333` passos e F13
+  gastou `330445`.
+- **O total ainda erra no denso.** F16 erra 2.6% em `n = 25`, `p = 0.8`. O erro que sobra está nos níveis do **meio**
+  (de 5 a `T − 1`), que ainda vêm de estimativa.
+
+**Limite (sem rodeio).** Calcular o topo exato de cada aresta **é** resolver o clique máximo dentro dos vizinhos comuns
+dela. No pior caso, a árvore de ramificação cresce exponencialmente com o número de não-arestas distantes, porque
+decidir o clique é NP-completo (`lab.md`). Nestes grafos (`n ≤ 25`, `G(n,p)`) ela foi pequena. Isso é uma medida sobre
+estes grafos, não uma cota. O lab já tem um algoritmo exato de ω (a escada: `estado-do-lab-2026-11-24.md`, linha 29, achada por `grep`), e
+F16 não foi comparada com ele.

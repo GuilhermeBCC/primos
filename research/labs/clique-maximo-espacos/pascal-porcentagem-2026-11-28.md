@@ -1005,9 +1005,11 @@ O resto do artigo não foi lido. Então esta nota não afirma que ele não traz 
 - **O modelo de custo é o do §14.** Não medi tempo de relógio nem memória. Os contadores por aresta ocupam memória que
   a LISTA não ocupa.
 - **A ordem dos vértices é a natural** nas tabelas. Os grafos são `G(n,p)` com seeds 1 e 2, mais todos os de até 7
-  vértices. O revisor adversarial testou mais 2210 grafos: estruturados (completo, ciclo, roda, multipartido, união de
-  cliques e outros), `G(n,p)` com seed 777 em quatro ordens, e `n` até 30. Ele achou 0 linhas erradas e 0 violações da
-  cota [relato: revisor adversarial, `revisor15.js` no rascunho da sessão, não reexecutado por mim].
+  vértices. O revisor adversarial testou mais grafos, com o script `revisor15.js`, que ficou no rascunho da sessão e
+  não está no repositório. Rodei de novo: `{"n":4420,"bad":0,"viol":0,"consMais":0}`, ou seja, 4420 execuções (cada
+  grafo rodou com as duas árvores), 0 linhas erradas, 0 violações da cota e 0 casos com mais consultas que a LISTA. Os grafos
+  são estruturados (completo, ciclo, roda, multipartido, união de cliques e outros), `G(n,p)` com seed 777 em quatro
+  ordens, e `n` até 30. Fonte não regenerável pelo repositório [relato: `revisor15.js`, rascunho da sessão].
 - **Contra a LISTA, que só dá o total, F20 só ganha no denso** e em grafos bem pequenos e esparsos. A proposição é
   contra a LISTA-linha.
 - **F20 ainda está longe da saída.** Em `n = 40`, `p = 0.9`, a saída tem `12008` coeficientes, e F20 gastou `4003490`.

@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-314
-estado_operacional: em_conformidade
+estado_operacional: concluida
 papel: agente-cientifico
 classe: plataforma
 prioridade: 1
 criterio_de_morte: Morre se o conserto fizer sub-orq-a e orq-a deixarem de contar como duas linhagens (caso f), se exigir alterar ANCORAS ou ANCORAS_SHA256, se tocar rotuloDe, se sub-sub-critico ou sub- sozinho continuarem contando como linhagem depois do conserto, ou se o teste novo passar tambem contra a versao atual do arquivo (nao falha antes, logo nao prova nada).
 criado_em: 2026-11-29T04:41:13.043Z
-atualizado_em: 2026-11-29T04:49:23.605Z
+atualizado_em: 2026-11-29T04:50:55.511Z
 ---
 
 # T-314 — rotulo sub-sub-critico e sub- sozinho ainda contam como linhagem no quorum (regex ^sub- tira uma vez so)

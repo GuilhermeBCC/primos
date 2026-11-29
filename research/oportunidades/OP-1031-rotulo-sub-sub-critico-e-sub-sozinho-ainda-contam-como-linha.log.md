@@ -1,0 +1,19 @@
+---
+id: research.historico.oportunidades-op-1031-rotulo-sub-sub-critico-e-sub-sozinho-ainda-contam-como-linha
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/oportunidades/OP-1031-rotulo-sub-sub-critico-e-sub-sozinho-ainda-contam-como-linha.md
+criado_em: 2026-11-29
+atualizado_em: 2026-11-29
+---
+
+# Histórico — OP-1031-rotulo-sub-sub-critico-e-sub-sozinho-ainda-contam-como-linha.md
+
+Append-only. Protocolo: `research/governanca/FLUXO.md` §9.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-11-29 | sistema | RC-T-313 achado 1 (menor), integrador sub-orq-h | criacao | achado em RC-T-313 achado 1 (menor), integrador sub-orq-h: rotulo sub-sub-critico e sub- sozinho ainda contam como linhagem no quorum (regex ^sub- tira uma vez so) | 12b9fe0c1e76 |

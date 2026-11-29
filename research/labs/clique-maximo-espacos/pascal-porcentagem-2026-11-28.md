@@ -315,7 +315,7 @@ sessão `[NÃO LIDO]`.
 leitura final tem custo limitado por uma constante vezes `m` por aresta. Elas só são exatas nas arestas com
 `d ≤ 12`. Os custos de F8, F9 e F11 são estimados por fórmula no script, não contados laço a laço.
 
-**Conferência do nível `j = 3` de F8.** Comando: `node experimentos/pascal-porcentagem-conferir-j3.js`. Saída: `nivel j=3: formula certa em 10658 de 10658 arestas` (300 grafos com `n = 12`).
+**Conferência do nível `j = 3` de F8.** Comando: `node experimentos/pascal-porcentagem-conferir-j3.js`. Saída (`experimentos/pascal-porcentagem-conferir-j3.saida.txt`): `nivel j=3: formula certa em 10658 de 10658 arestas` (300 grafos com `n = 12`).
 Prova curta: um `S` de 3 vértices tem 0, 1, 2 ou 3 pares distantes dentro. Pela inclusão-exclusão, o número sem
 nenhum é `C(m,3) - d(m-2) + s - tri`. Cada par distante está em `m-2` trios, cada par de distantes com vértice em
 comum está em um trio, e cada triângulo de distantes é um trio. ∎

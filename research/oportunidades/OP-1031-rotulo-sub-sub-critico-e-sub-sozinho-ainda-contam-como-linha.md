@@ -1,0 +1,26 @@
+---
+id: OP-1031
+tipo_documento: investigacao.oportunidade
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+tipo: defeito
+classe_defeito: residuo-de-conserto
+estado: aberta
+origem: RC-T-313 achado 1 (menor), integrador sub-orq-h
+criado_em: 2026-11-29
+atualizado_em: 2026-11-29
+---
+
+# OP-1031 — rotulo sub-sub-critico e sub- sozinho ainda contam como linhagem no quorum (regex ^sub- tira uma vez so)
+
+## Oportunidade
+
+`ehNomeDePapel` em catraca-normativa.js tira `sub-` uma vez so, entao `sub-sub-critico` e `sub-` sozinho contam como linhagem; trocar `/^sub-/` por `/^(?:sub-)+/` fecha isso (RC-T-313 achado 1, menor).
+
+## Por que vale
+
+Fecha a ultima variante de nome de papel que passa o filtro. Menor: o filtro nunca foi barreira de independencia (DEC-014).
+
+## Custo estimado
+
+Uma linha de regex e um caso em research/testes/linhagem-rotulo.test.js; toca nivel 3, exige tres linhagens.

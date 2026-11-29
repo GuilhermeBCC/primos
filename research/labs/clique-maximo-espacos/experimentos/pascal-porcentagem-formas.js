@@ -39,6 +39,8 @@
 //       presos entre a cadeia de baixo (vinda do nivel 4) e a de cima (vinda do topo: L[j-1] >= j L[j] / (m-j+1),
 //       e L[j] >= C(T,j), os subconjuntos de um clique do topo)
 //   F17 exato quando d <= D, senao F16
+//   F18 linha inteira exata (pascal-porcentagem-meio.js): I(H;x) por componentes e ramificacao, todos os niveis
+// LISTA: o exato de referencia (gerar cada clique uma vez), com seus passos contados, para comparar custo.
 // Passo = 1 consulta de adjacencia ou 1 conta. Base = a passada; cada forma soma o custo da sua leitura final.
 // Exato de referencia: gerar cada clique uma vez (crescer).
 
@@ -47,7 +49,8 @@ const ps = (process.argv[3] ?? '0.3,0.5,0.8').split(',').map(Number);
 const G = +(process.argv[4] ?? 100);
 const seed = +(process.argv[5] ?? 1);
 const DMAX = +(process.argv[6] ?? 12);
-const FORMAS = ['F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7', 'F8', 'F9', 'F10', 'F11', 'F12', 'F13', 'F14', 'F15', 'F16', 'F17'];
+const FORMAS = ['F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7', 'F8', 'F9', 'F10', 'F11', 'F12', 'F13', 'F14', 'F15', 'F16', 'F17', 'F18'];
+const { linhaExata } = require('./pascal-porcentagem-meio.js');
 const { topo } = require('./pascal-porcentagem-topo.js');
 const { nivel4 } = require('./pascal-porcentagem-nivel4.js');
 const NOME = {
@@ -56,7 +59,7 @@ const NOME = {
   F10: `exato se d<=${DMAX}, senao F1`, F11: `exato se d<=${DMAX}, senao F8`,
   F12: 'nivel 4 exato + cadeia', F13: 'F12 calibrada no nivel 4',
   F14: `exato se d<=${DMAX}, senao F12`, F15: `exato se d<=${DMAX}, senao F13`,
-  F16: 'F13 + topo exato', F17: `exato se d<=${DMAX}, senao F16`,
+  F16: 'F13 + topo exato', F17: `exato se d<=${DMAX}, senao F16`, F18: 'linha inteira exata',
 };
 
 function rng(a) {
@@ -73,13 +76,14 @@ function randomGraph(n, p, rand) {
   for (let i = 0; i < n; i++) for (let k = i + 1; k < n; k++) if (rand() < p) A[i][k] = A[k][i] = true;
   return A;
 }
+let passosLista = 0;
 function exato(A) {
   const n = A.length, c = Array(n + 1).fill(0); c[0] = 1;
   const rec = (cand, k) => {
     for (let i = 0; i < cand.length; i++) {
       c[k + 1]++;
       const v = cand[i], novo = [];
-      for (let q = i + 1; q < cand.length; q++) if (A[v][cand[q]]) novo.push(cand[q]);
+      for (let q = i + 1; q < cand.length; q++) { passosLista++; if (A[v][cand[q]]) novo.push(cand[q]); }
       rec(novo, k + 1);
     }
   };
@@ -204,6 +208,10 @@ function linhas(e, M) {
   }
   for (let j = 0; j <= M; j++) L.F17[j] = EX ? EX[j] : L.F16[j];
   if (EX) custo.F17 += (2 ** d) * (m + 1);
+  // F18: linha inteira exata
+  const le = linhaExata(m, lista);
+  custo.F18 += le.passos;
+  for (let j = 0; j <= M; j++) L.F18[j] = le.L[j] || 0;
   return { L, custo, exata: d <= DMAX };
 }
 
@@ -218,9 +226,9 @@ const resumo = {}; for (const f of FORMAS) resumo[f] = { err: 0, omega: 0, linha
 for (const n of ns) for (const p of ps) {
   const rand = rng(seed * 1000 + n * 10 + Math.round(p * 10));
   const S = {}; for (const f of FORMAS) S[f] = { err: 0, max: 0, om: 0, passos: 0 };
-  let arestas = 0, exatas = 0;
+  let arestas = 0, exatas = 0, lista = 0;
   for (let g = 0; g < G; g++) {
-    const A = randomGraph(n, p, rand), ex = exato(A), Et = tot(ex), w = omega(ex);
+    const A = randomGraph(n, p, rand); passosLista = 0; const ex = exato(A), Et = tot(ex), w = omega(ex); lista += passosLista;
     const { E, passos, M } = passada(A);
     const c = {}; for (const f of FORMAS) { c[f] = Array(n + 1).fill(0); c[f][0] = 1; c[f][1] = n; S[f].passos += passos; }
     for (const e of E.values()) {
@@ -232,7 +240,7 @@ for (const n of ns) for (const p of ps) {
       S[f].err += er; S[f].max = Math.max(S[f].max, er); if (omega(c[f]) === w) S[f].om++;
     }
   }
-  console.log(`--- n=${n} p=${p}   (arestas com d<=${DMAX}: ${pct(exatas / Math.max(1, arestas))})`);
+  console.log(`--- n=${n} p=${p}   (arestas com d<=${DMAX}: ${pct(exatas / Math.max(1, arestas))};  LISTA, gerar cada clique uma vez: ${fmt(lista / G)} passos medios)`);
   console.log('forma  nome                        erro medio  erro max   omega certo   passos medios');
   for (const f of FORMAS) {
     const s = S[f];

@@ -1,0 +1,5 @@
+comando: node pascal-porcentagem-meio.js (Node v26.7.0)
+
+linha inteira exata, arestas de G(n,p): certa em 34670 de 34670 arestas (300 grafos, n em {14,18,22}, p em {0.5,0.7,0.8,0.9})
+linha inteira exata, H sorteado direto: certa em 3000 de 3000 casos (m de 1 a 18, densidade de H em [0,1])
+H esparso com m=60 e 113 nao-arestas: 12601 nos, topo=29

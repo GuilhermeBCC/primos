@@ -165,7 +165,7 @@ usando apenas um agente (com subagentes) para realizar o fluxo completo."*
    `AGENTS.md` (§2.0, §2.5, §2.12, §4). A catraca foi reapontada e guarda 28 âncoras, como antes:
    as de `escalada-ao-dono.md` §1 e de `DEC-009` foram para `AGENTS.md`. As quatro condições não
    mudaram uma palavra.
-4. **Subagentes de um orquestrador são uma linhagem só** (`FLUXO.md` §1): assinam
+4. *(Revertido por `DEC-014`.)* **Subagentes de um orquestrador são uma linhagem só** (`FLUXO.md` §1): assinam
    `sub-<orquestrador>-<letra>`, nunca nome de papel, e o nível 3 pede três orquestradores.
 
 **Como foi feito, e o limite.** Por ordem do dono, fora do rito de tarefa: um agente escreveu e um

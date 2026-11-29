@@ -32,6 +32,9 @@
 //       L[j] = soma_S exp(-isso), por programacao dinamica em (tamanho, soma de graus)
 //   F10 exato (inclusao-exclusao da R4) quando d <= D, senao F1
 //   F11 exato quando d <= D, senao F8
+//   F12 niveis j<=4 exatos (j=4 por pascal-porcentagem-nivel4.js); j>=5: F7 limitada por j L[j] <= (m-j+1) L[j-1]
+//   F13 como F12, mas F7 de j>=5 multiplicada pela razao exato/F7 medida no nivel 4 da propria aresta
+//   F14 exato quando d <= D, senao F12;  F15 exato quando d <= D, senao F13
 // Passo = 1 consulta de adjacencia ou 1 conta. Base = a passada; cada forma soma o custo da sua leitura final.
 // Exato de referencia: gerar cada clique uma vez (crescer).
 
@@ -40,11 +43,14 @@ const ps = (process.argv[3] ?? '0.3,0.5,0.8').split(',').map(Number);
 const G = +(process.argv[4] ?? 100);
 const seed = +(process.argv[5] ?? 1);
 const DMAX = +(process.argv[6] ?? 12);
-const FORMAS = ['F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7', 'F8', 'F9', 'F10', 'F11'];
+const FORMAS = ['F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7', 'F8', 'F9', 'F10', 'F11', 'F12', 'F13', 'F14', 'F15'];
+const { nivel4 } = require('./pascal-porcentagem-nivel4.js');
 const NOME = {
   F1: 'R3 (independentes)', F2: 'Bonferroni 1a', F3: 'Bonferroni 2a (R5)', F4: 'R5m (menor F1,F3)', F5: 'Poisson',
   F6: 'cumulantes 2a', F7: 'F6 entre cotas', F8: 'baixos exatos + F7', F9: 'modelo de configuracao',
   F10: `exato se d<=${DMAX}, senao F1`, F11: `exato se d<=${DMAX}, senao F8`,
+  F12: 'nivel 4 exato + cadeia', F13: 'F12 calibrada no nivel 4',
+  F14: `exato se d<=${DMAX}, senao F12`, F15: `exato se d<=${DMAX}, senao F13`,
 };
 
 function rng(a) {
@@ -166,6 +172,19 @@ function linhas(e, M) {
     L.F10[j] = EX ? EX[j] : L.F1[j]; L.F11[j] = EX ? EX[j] : L.F8[j];
     for (const f of FORMAS) custo[f] += 6;
   }
+  // F12-F15: nivel 4 exato (pascal-porcentagem-nivel4.js); acima dele, F7 limitada pela cadeia
+  // j L[j] <= (m-j+1) L[j-1] (cada j-clique tem j sub-cliques de tamanho j-1; cada uma cresce no maximo m-j+1 vezes)
+  const n4 = nivel4(m, lista);
+  for (const f of ['F12', 'F13', 'F14', 'F15']) custo[f] += n4.passos + 2 * d * m;
+  for (const f of ['F12', 'F13']) { for (let j = 0; j <= Math.min(3, M); j++) L[f][j] = L.F8[j]; if (M >= 4) L[f][4] = Math.max(0, n4.L4); }
+  const r = L.F7[4] > 0 ? (M >= 4 ? L.F12[4] / L.F7[4] : 1) : 1;
+  for (let j = 5; j <= M; j++) {
+    const teto = j <= m ? (m - j + 1) / j : 0;
+    L.F12[j] = Math.min(L.F7[j], L.F12[j - 1] * teto);
+    L.F13[j] = Math.min(C(m, j), L.F7[j] * r, L.F13[j - 1] * teto);
+  }
+  for (let j = 0; j <= M; j++) { L.F14[j] = EX ? EX[j] : L.F12[j]; L.F15[j] = EX ? EX[j] : L.F13[j]; }
+  if (EX) { custo.F14 += (2 ** d) * (m + 1); custo.F15 += (2 ** d) * (m + 1); }
   return { L, custo, exata: d <= DMAX };
 }
 

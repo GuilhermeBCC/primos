@@ -1,0 +1,3 @@
+comando: node pascal-porcentagem-nivel4.js (Node v26.7.0)
+
+nivel j=4: formula certa em 17333 de 17333 arestas (300 grafos, n em {12,14,16}, p em {0.3,0.5,0.8,0.9})

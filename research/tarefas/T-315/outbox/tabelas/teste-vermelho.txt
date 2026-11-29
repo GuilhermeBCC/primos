@@ -1,0 +1,21 @@
+✖ T-315/OP-1028: sem_desfecho -> encerrada passa com revisor-integrador, artefato e motivo, e deixa rastro com marcador (30.7971ms)
+✔ T-315/OP-1028: a saida de sem_desfecho recusa papel errado, ausencia de papel, artefato e motivo fracos, sem tocar a OP (91.4122ms)
+✖ T-315/OP-1028: nenhuma aresta nova de sem_desfecho para aberta ou aceita, e as saidas de recusada e encerrada seguem fechadas (11.9167ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 1
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 223.5633
+
+✖ failing tests:
+
+test at research\testes\oportunidades-saida-sem-desfecho.test.js:57:1
+✖ T-315/OP-1028: sem_desfecho -> encerrada passa com revisor-integrador, artefato e motivo, e deixa rastro com marcador (30.7971ms)
+  Error: OP-960: aresta sem_desfecho -> encerrada nao existe em research/governanca/FLUXO.md secao 7; encerrar so sai de aberta, aceita, em_tarefa (ato do revisor-integrador com tres provas).
+
+test at research\testes\oportunidades-saida-sem-desfecho.test.js:88:1
+✖ T-315/OP-1028: nenhuma aresta nova de sem_desfecho para aberta ou aceita, e as saidas de recusada e encerrada seguem fechadas (11.9167ms)
+  Error: OP-960: aresta sem_desfecho -> encerrada nao existe em research/governanca/FLUXO.md secao 7; encerrar so sai de aberta, aceita, em_tarefa (ato do revisor-integrador com tres provas).

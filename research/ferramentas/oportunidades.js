@@ -366,10 +366,20 @@ function pareceresBloqueantesDaOrigem(record, raiz = projectRoot()) {
 // (medido por `T-307/outbox/codigo/medir-origem-encerrar.js`: 5 de 5 origens aceitas; e
 // `papel || "sistema"` so ia para o historico). A norma (`FLUXO.md` §7) passa a
 // escrever tres origens para `encerrada` — `aberta`, `aceita` e `em_tarefa` — e UM papel, o
-// `revisor-integrador`, com as tres provas de `revisor-integrador.md` §1. `sem_desfecho` e
-// `recusada` nao tem aresta para `encerrada`. A decisao `aceita` do planejador (`DEC-004`) decide
+// `revisor-integrador`, com as tres provas de `revisor-integrador.md` §1. `recusada` nao tem
+// aresta para `encerrada`. A decisao `aceita` do planejador (`DEC-004`) decide
 // DESTINO e nao e pre-requisito de encerrar por artefato que ja existe.
-const ORIGENS_QUE_ENCERRAM = new Set(["aberta", "aceita", "em_tarefa"]);
+//
+// T-315 (OP-1028) ACRESCENTA `sem_desfecho` como quarta origem. Ate aqui `sem_desfecho` nao tinha
+// comando de saida, e `FLUXO.md` §7 e o item 10 do papel do integrador justificavam o `difere` por
+// custo declarado ("uma OP parada ate a saida existir"). A saida e UMA aresta, `sem_desfecho ->
+// encerrada`, pelo mesmo comando e pelas mesmas guardas de `encerrar` (so `revisor-integrador`,
+// `--artefato` minimo 3, `--motivo` minimo 20): quem a usa AFIRMA que um artefato resolveu a
+// pergunta que a tarefa nao resolveu, e o artefato tem de ser nomeado. Nao ha aresta de
+// `sem_desfecho` para `aberta` nem `aceita` (reabriria o laco de recriacao de `FLUXO.md` §7):
+// `aceitarOportunidade` continua saindo so de `aberta`. O historico marca a saida com
+// `[saida de sem_desfecho]`, para que ela nao se confunda com encerrar a partir de `aberta`.
+const ORIGENS_QUE_ENCERRAM = new Set(["aberta", "aceita", "em_tarefa", "sem_desfecho"]);
 const PAPEL_QUE_ENCERRA = "revisor-integrador";
 
 // Z-065. `--artefato` e obrigatorio, e nao e adorno: `oportunidade.schema.md:47` diz que
@@ -421,9 +431,10 @@ function encerrarOportunidade(id, { motivo, artefato, papel, mesmoComParecer, ra
   texto = texto.replace(new RegExp("^estado:\\s*.+$", "m"), "estado: encerrada")
     .replace(new RegExp("^atualizado_em:\\s*.+$", "m"), "atualizado_em: " + dataLocal());
   fs.writeFileSync(arquivo, texto, "utf8");
+  const marcaSaida = record.estado === "sem_desfecho" ? "[saida de sem_desfecho] " : "";
   const sufixo = pareceres.length ? " [encerrada com " + pareceres.length + " parecer(es) bloqueante(s) aberto(s): " + pareceres.map((p) => p.id).join(", ") + "]" : "";
   try {
-    appendHistory(arquivo, { motivo: "artefato: " + artefatoLimpo + " — " + String(motivo).trim() + sufixo, papel: papel || "sistema", origem: "oportunidades.js encerrar", tipo: "reclassificacao" });
+    appendHistory(arquivo, { motivo: "artefato: " + artefatoLimpo + " — " + marcaSaida + String(motivo).trim() + sufixo, papel: papel || "sistema", origem: "oportunidades.js encerrar", tipo: "reclassificacao" });
   } catch (error) {
     console.error("[OPORTUNIDADES] historico nao registrado para " + id + ": " + error.message);
   }

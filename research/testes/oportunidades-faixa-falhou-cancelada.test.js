@@ -226,7 +226,11 @@ test("T-311/OP-670: a regra mora nos tres lugares de norma (DEC-013), e os dois 
   assert.match(fluxo, /Faixa `falhou`\/`cancelada` — decidida pelo fluxo em 2026-11-28/);
   assert.match(fluxo, /DEC-009/, "FLUXO.md 7 aponta DEC-009 secao 4 como o ato que tirou a decisao do dono");
   assert.match(fluxo, /--criterio-da-op/);
-  assert.match(fluxo, /não tem saída por ferramenta/, "a justificativa de 'na duvida, difere' nao pode voltar a dizer que sem_desfecho e reversivel");
+  // T-315 (OP-1028): ate T-311 a justificativa dizia "nao tem saida por ferramenta"; a saida passou a existir
+  // (`sem_desfecho -> encerrada`, so do integrador, com artefato). O que o teste guarda e que a justificativa
+  // nao volte a chamar `sem_desfecho` de reversivel nem de sem saida.
+  assert.match(fluxo, /tem \*\*uma\*\* saída por ferramenta/, "a justificativa de 'na duvida, difere' tem de dizer que a saida existe e e uma so");
+  assert.doesNotMatch(fluxo, /não tem saída por ferramenta/, "FLUXO.md nao pode voltar a dizer que sem_desfecho nao tem saida");
   assert.doesNotMatch(fluxo, /sem_desfecho` é reversível/);
   const decisoes = ler("research", "governanca", "DECISOES.md");
   const secao = decisoes.slice(decisoes.indexOf("## DEC-006"), decisoes.indexOf("## DEC-007"));

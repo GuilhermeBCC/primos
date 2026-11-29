@@ -1,0 +1,27 @@
+F20 contra LISTA: 100 grafos G(n,p) por linha, seed=1 (mesmos grafos de pascal-porcentagem-formas.js)
+LISTA = so o total c_k;  LISTA-linha = LISTA + 1 por (clique, aresta dele): a lista que entrega as mesmas linhas
+F20 = arvore de F19 (garantia: F20 <= LISTA-linha);  F20-grau = arvore SCT, pivo de maior grau (sem garantia)
+saida = coeficientes nao nulos das linhas (o que tem de ser escrito);  pior = maior F20/LISTA-linha num grafo
+acima = grafos com F20 > LISTA-linha;  <LISTA = grafos com F20 < LISTA (a que so da o total)
+
+n   p        LISTA  LISTA-linha        F20   F20-grau    saida   linha/F20  pior   acima   <LISTA  <LISTA(grau)  exatas
+7   0.30         38           47         33         33        9       1.43  0.738      0      95           94   100/100
+7   0.50         52           77         54         56       20       1.42  0.737      0      46           40   100/100
+7   0.80        110          259        169        182       60       1.53  0.762      0       1            0   100/100
+10  0.30         83          108         80         81       22       1.34  0.761      0      76           72   100/100
+10  0.50        135          230        170        178       56       1.36  0.778      0       3            2   100/100
+10  0.80        457         1506        698        766      175       2.16  0.773      0       0            0   100/100
+15  0.30        207          278        217        222       57       1.28  0.798      0      30           20   100/100
+15  0.50        421          802        606        632      159       1.32  0.805      0       0            0   100/100
+15  0.80       3182        15922       3922       4171      555       4.06  0.543      0      10            7   100/100
+20  0.30        409          574        459        472      116       1.25  0.817      0       0            0   100/100
+20  0.50       1001         2134       1590       1622      327       1.34  0.823      0       0            0   100/100
+20  0.80      12895        78184      13895      13462     1130       5.63  0.493      0      26           28   100/100
+25  0.30        732         1082        879        904      208       1.23  0.832      0       0            0   100/100
+25  0.50       2147         5095       3645       3607      582       1.40  0.814      0       0            0   100/100
+25  0.80      61541       489803      47293      41109     2147      10.36  0.290      0      69           85   100/100
+
+todas as linhas exatas: sim
+  (n <= 25: F20 e F20-grau iguais as linhas montadas pela LISTA, aresta por aresta;
+   n > 25: F20 igual a F20-grau, aresta por aresta, e a soma das linhas no nivel j igual a c_{j+2} C(j+2,2) da LISTA)
+grafos em que F20 gastou mais que LISTA-linha: 0 de 1500;  pior razao F20/LISTA-linha num grafo: 0.832

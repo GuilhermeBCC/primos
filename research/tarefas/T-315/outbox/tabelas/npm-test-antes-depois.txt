@@ -1,0 +1,14 @@
+== npm test ANTES (tail) ==
+ℹ tests 574
+ℹ suites 0
+ℹ pass 566
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 8
+ℹ todo 0
+ℹ duration_ms 61257.4227
+== npm test DEPOIS ==
+ℹ tests 577
+ℹ pass 569
+ℹ fail 0
+ℹ skipped 8

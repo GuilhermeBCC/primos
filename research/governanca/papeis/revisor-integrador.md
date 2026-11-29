@@ -91,10 +91,10 @@ você lê é o `--reason` do evento terminal. Por caso:
   respondida e o rótulo é `encerrada`: o comando recusa e você usa `encerrar`, com as três
   provas abaixo, apontando a outbox e o parecer da tarefa. Conta o gatilho que **disparou**, não
   o critério que a tarefa herdou ao copiar o da OP. Na dúvida, `difere` — **não** porque seja
-  reversível: `sem_desfecho` não tem saída por ferramenta (`ORIGENS_QUE_ENCERRAM` é `aberta`,
-  `aceita`, `em_tarefa`; `OP-1028`) e `encerrada` também não volta; é porque `encerrada` **afirma**
+  reversível: `encerrada` não volta e `sem_desfecho` só sai por `encerrar` com artefato (`ORIGENS_QUE_ENCERRAM`
+  inclui `sem_desfecho` desde `T-315`/`OP-1028`); é porque `encerrada` **afirma**
   resolução e isso exige prova, enquanto `sem_desfecho` só nega resolução. O preço é uma OP parada
-  até a saída existir; dúvida que o parecer e o evento resolvem se resolve lendo. Fundamento por
+  até você a encerrar com artefato (`oportunidades.js encerrar --id OP-NNN --artefato <o que resolveu> --papel revisor-integrador --motivo ...`, que grava `[saida de sem_desfecho]`); dúvida que o parecer e o evento resolvem se resolve lendo. Fundamento por
   caso e casos reais em [[research/governanca/FLUXO.md]] §7. Os três atos de 2026-11-28 (`OP-681`,
   `OP-598`, `OP-694`) foram aplicados por `T-311` com `--papel agente-cientifico`, como
   aplicação retroativa da regra, e herdam de você a reconferência na conformidade de `T-311`;
@@ -122,7 +122,7 @@ Há oportunidade `aberta` ou `aceita` que algo já resolveu sem que ela fosse or
 tarefa nenhuma: o reescopo de outra tarefa respondeu a pergunta, um conserto de zeladoria entrou no
 vivo, o fato que ela pedia chegou por outro caminho. Encerrar essa oportunidade (`aberta →
 encerrada` ou `aceita → encerrada`) é ato do `revisor-integrador`, e de nenhum outro papel — a
-ferramenta recusa outro `--papel` e recusa as origens `sem_desfecho` e `recusada`: é conferir um artefato
+ferramenta recusa outro `--papel` e recusa a origem `recusada`; `sem_desfecho` também sai por este comando, e só por ele (`T-315`): é conferir um artefato
 contra um critério, que é o eixo deste papel. O `planejador` decide `aceita` e `recusada` (destino) e não
 lê resultado, e a decisão dele não é pré-requisito deste ato; o `curador` não conclui. Você faz o ato em qualquer rodada sua, depois de
 transicionar a tarefa da ordem:

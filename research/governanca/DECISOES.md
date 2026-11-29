@@ -82,7 +82,7 @@ documento original (commit `348f3182`) fica como foi escrito. Dono, em chat, 202
 do projeto é ele andar sozinho sem mim, então não existe 'é uma decisão que só você pode tomar', tem que ter
 um fluxo de validação que siga sem mim"*. A regra, o fundamento por caso (`OP-1020 → T-310`, `OP-681 →
 T-176`, `OP-598 → T-150`, `OP-694 → T-179`, `OP-018 → T-032`), a guarda de duplicata remedida e o custo de
-`sem_desfecho` não ter saída (`OP-1028`) estão em `FLUXO.md` §7 e no item 10 de
+`sem_desfecho` não ter saída (`OP-1028`; a saída `sem_desfecho → encerrada`, só do integrador e com artefato, foi instalada por `T-315` em 2026-11-29) estão em `FLUXO.md` §7 e no item 10 de
 `papeis/revisor-integrador.md`. Isto resolve a parte (2) de `Z-111` para este texto.
 
 ## DEC-007 — quem move a oportunidade (2026-09)

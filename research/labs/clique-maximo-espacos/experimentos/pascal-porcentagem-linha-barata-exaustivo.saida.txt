@@ -1,0 +1,6 @@
+exaustivo: todo grafo rotulado com 1 a 7 vertices (2131019 grafos), ordem natural dos vertices
+linhas erradas (F20 e F20-grau juntas): 0
+F20      gastou mais que LISTA-linha em 0 grafos; pior razao F20/LISTA-linha 0.7636; pior grafo {"n":7,"ausentes":[[1,2],[1,3],[1,4],[1,5],[1,6],[2,3],[2,4],[2,5],[2,6],[3,4],[3,5],[3,6],[4,5],[4,6],[5,6]],"LISTA-linha":55,"F":42}
+         gastou menos que LISTA (so o total) em 1020348 de 2131019 grafos
+F20-grau gastou mais que LISTA-linha em 0 grafos; pior razao F20-grau/LISTA-linha 0.8471; pior grafo {"n":7,"ausentes":[[1,2],[1,3],[1,4],[1,6],[2,3],[2,4],[2,6],[3,4],[3,6],[4,6]],"LISTA-linha":85,"F":72}
+         gastou menos que LISTA (so o total) em 877392 de 2131019 grafos

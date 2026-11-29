@@ -260,7 +260,7 @@ a ferramenta exige busca de duplicata; o que já existe recebe evidência na mes
 `origem` nomeia tarefa e artefato. Para rotear ao papel certo, declare `--papel-alvo <papel>`.
 
 **Estados:** `aberta → aceita → em_tarefa → encerrada`; `aceita → encerrada`; `aberta →
-encerrada`; `em_tarefa → sem_desfecho`; `aberta → recusada`. Toda mudança é ato com rastro, pela
+encerrada`; `sem_desfecho → encerrada`; `em_tarefa → sem_desfecho`; `aberta → recusada`. Toda mudança é ato com rastro, pela
 ferramenta, nunca edição à mão:
 
 | ato | comando | quem |
@@ -268,12 +268,12 @@ ferramenta, nunca edição à mão:
 | aceitar | `oportunidades.js aceitar --id OP-NNN --motivo "<critério>" --papel planejador` | `planejador` |
 | recusar | motivo escrito; silêncio não é recusa | `planejador` |
 | virar tarefa | `planejar.js --criar`, ou `tarefas.js create ... --oportunidade OP-NNN --ator <quem>` | quem cria a tarefa |
-| encerrar | `oportunidades.js encerrar` com artefato existente, comando que reconfere o critério e encerrador ≠ produtor | só `revisor-integrador` |
+| encerrar | `oportunidades.js encerrar` com artefato existente, comando que reconfere o critério e encerrador ≠ produtor; origens `aberta`, `aceita`, `em_tarefa` e `sem_desfecho` (`T-315`) | só `revisor-integrador` |
 | sem desfecho | `oportunidades.js sem-desfecho --id OP-NNN --tarefa T-NNN --motivo "..."`, depois de a tarefa estar em estado terminal (`concluida`, `falhou` ou `cancelada`); em `falhou` por critério de morte, com `--criterio-da-op coincide ou difere` | `revisor-integrador`, ao concluir ou em rodada própria depois de `falhou`/`cancelada` |
 
 `sem_desfecho` afirma só isto: nada resolveu a oportunidade e não há tarefa a caminho. Não volta
 sozinha para a fila e continua prendendo tarefa bloqueada (só `encerrada` e `recusada` derrubam a
-causa). `sem_desfecho` e `recusada` não vão para `encerrada`.
+causa). Sai por uma aresta só, `sem_desfecho → encerrada` (`T-315`, `OP-1028`): `encerrar`, só com `--papel revisor-integrador`, `--artefato` (mín. 3 caracteres) e `--motivo` (mín. 20), e o histórico grava `[saida de sem_desfecho]` junto do artefato. Quem a usa **afirma** que um artefato resolveu a pergunta que a tarefa não resolveu; sem artefato nomeado a ferramenta recusa. Não há aresta de `sem_desfecho` para `aberta` nem `aceita`. `recusada` não vai para `encerrada`.
 
 **Faixa `falhou`/`cancelada` — decidida pelo fluxo em 2026-11-28 (`T-311`, `OP-670`; `DEC-006` §6b, `DEC-009` §4).**
 `DEC-006` §6b mandou "decidir essa subfaixa ou escalar de novo"; escalar deixou de ser saída (`DEC-009` §4) e o
@@ -312,12 +312,13 @@ antecede a `cancelada`, nomeia a **causa do bloqueio** (`T-150 → OP-606`, `T-1
 o trazem no evento terminal). A origem é o `--id` declarado, e o comando recusa o `--id` que aparece nesse campo
 sem ser o vínculo gravado em `tarefa.criada`.
 
-**Na dúvida, `difere` — e o custo é declarado.** `sem_desfecho` **não tem saída por ferramenta**:
-`ORIGENS_QUE_ENCERRAM` em `oportunidades.js` é `aberta`, `aceita`, `em_tarefa`, e `aceitar` só sai de `aberta`
-(`OP-1028` registra a falta do comando). Nem `encerrada` volta. Então nenhum dos dois erros se desfaz; a escolha é
-epistêmica: `encerrada` **afirma** que algo resolveu a pergunta (e derruba a causa de bloqueio de tarefa presa a
+**Na dúvida, `difere` — e o custo é declarado.** `sem_desfecho` tem **uma** saída por ferramenta,
+`sem_desfecho → encerrada` (`ORIGENS_QUE_ENCERRAM` em `oportunidades.js` é `aberta`, `aceita`, `em_tarefa`,
+`sem_desfecho`, desde `T-315`/`OP-1028`), e ela exige artefato que **resolveu**; `aceitar` só sai de `aberta`, e
+`sem_desfecho` não volta à fila. `encerrada` não tem saída. Então um `encerrada` dado por engano não se desfaz, e a
+escolha segue epistêmica: `encerrada` **afirma** que algo resolveu a pergunta (e derruba a causa de bloqueio de tarefa presa a
 ela), e afirmar resolução sem prova é o que `AGENTS.md` §2.2 proíbe; `sem_desfecho` só nega resolução. O preço de
-`difere` errado é uma OP parada, visível na retrospectiva, até a saída existir. Dúvida que a leitura do parecer e
+`difere` errado é uma OP parada, visível na retrospectiva, até o integrador a encerrar com artefato. Dúvida que a leitura do parecer e
 do evento resolve se resolve lendo, e não declarando.
 
 **Projeção:** `node research/ferramentas/oportunidades.js fila` gera

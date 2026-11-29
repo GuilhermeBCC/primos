@@ -1,0 +1,18 @@
+F20 contra LISTA: 20 grafos G(n,p) por linha, seed=2 (mesmos grafos de pascal-porcentagem-formas.js)
+LISTA = so o total c_k;  LISTA-linha = LISTA + 1 por (clique, aresta dele): a lista que entrega as mesmas linhas
+F20 = arvore de F19 (garantia: F20 <= LISTA-linha);  F20-grau = arvore SCT, pivo de maior grau (sem garantia)
+saida = coeficientes nao nulos das linhas (o que tem de ser escrito);  pior = maior F20/LISTA-linha num grafo
+acima = grafos com F20 > LISTA-linha;  <LISTA = grafos com F20 < LISTA (a que so da o total)
+
+n   p        LISTA  LISTA-linha        F20   F20-grau    saida   linha/F20  pior   acima   <LISTA  <LISTA(grau)  exatas
+30  0.50       3902         9613       6969       6718      888       1.38  0.805      0       0            0   20/20
+30  0.80     163374      1375562     141251     101968     3278       9.74  0.216      0      13           19   20/20
+30  0.90    3253817     57126692     276006     220414     5589     206.98  0.021      0      20           20   20/20
+40  0.50      11813        34412      22655      20521     1862       1.52  0.768      0       0            0   20/20
+40  0.80    1379734     14987249    1003632     519686     6945      14.93  0.146      0      16           20   20/20
+40  0.90   85467319   2184607054    4003490    2112802    12008     545.68  0.008      0      20           20   20/20
+
+todas as linhas exatas: sim
+  (n <= 25: F20 e F20-grau iguais as linhas montadas pela LISTA, aresta por aresta;
+   n > 25: F20 igual a F20-grau, aresta por aresta, e a soma das linhas no nivel j igual a c_{j+2} C(j+2,2) da LISTA)
+grafos em que F20 gastou mais que LISTA-linha: 0 de 120;  pior razao F20/LISTA-linha num grafo: 0.805

@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-315
-estado_operacional: criada
+estado_operacional: resultado_entregue
 papel: planejador
 classe: plataforma
 prioridade: 1
 criterio_de_morte: Morre se o teste novo passar tambem contra a versao atual de oportunidades.js (nao falha antes, logo nao prova nada); se a saida puder ser executada por papel diferente de revisor-integrador ou sem --artefato e --motivo; se surgir qualquer aresta nova de sem_desfecho para aberta ou aceita (reabre o laco de recriacao de FLUXO secao 7); se o conserto afrouxar AGENTS.md 2.5 ou 2.12 ou exigir alterar as ancoras da catraca; ou se ja existir comando que mova sem_desfecho para encerrada com rastro (grep em oportunidades.js e tarefas.js).
 criado_em: 2026-11-29T21:35:03.682Z
-atualizado_em: 2026-11-29T21:35:03.682Z
+atualizado_em: 2026-11-29T21:47:34.898Z
 ---
 
 # T-315 — sem_desfecho nao tem comando de saida e a justificativa de T-311 o chama de reversivel

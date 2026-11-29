@@ -6484,9 +6484,11 @@ test("T-177: entrega que toca arquivo ancorado so fecha com 3 linhagens com pape
 // nenhuma com papel, por `T-307/outbox/codigo/medir-chamadores-sem-papel.js`). A norma passa a
 // escrever `aberta`, `aceita` e `em_tarefa` como origens e o `revisor-integrador` como unico
 // papel. O teste trava: as tres origens aceitas COM o papel; as tres recusadas SEM papel e com
-// OUTRO papel; `sem_desfecho` e `recusada` recusadas ate com o papel certo, nomeando aresta e
-// secao; e que a OP recusada nao muda de estado nem ganha historico do ato.
-test("T-307: encerrar so aceita aberta, aceita e em_tarefa, e so do revisor-integrador (FLUXO.md §7)", (t) => {
+// OUTRO papel; `recusada` recusada ate com o papel certo, nomeando aresta e secao; e que a OP
+// recusada nao muda de estado nem ganha historico do ato. T-315 (OP-1028) acrescentou
+// `sem_desfecho` as origens aceitas (`research/testes/oportunidades-saida-sem-desfecho.test.js`);
+// antes dele este teste a travava como recusa.
+test("T-307/T-315: encerrar so aceita aberta, aceita, em_tarefa e sem_desfecho, e so do revisor-integrador (FLUXO.md §7)", (t) => {
   const { encerrarOportunidade } = require("../ferramentas/oportunidades.js");
   const motivo = "T-307: o artefato resolveu a oportunidade e o criterio foi reconferido";
   const artefato = "research/ferramentas/oportunidades.js";
@@ -6506,7 +6508,7 @@ test("T-307: encerrar so aceita aberta, aceita e em_tarefa, e so do revisor-inte
     assert.doesNotMatch(fs.readFileSync(f.log, "utf8"), /oportunidades\.js encerrar/, `${rotulo}: recusa nao grava historico`);
   };
 
-  for (const estado of ["aberta", "aceita", "em_tarefa"]) {
+  for (const estado of ["aberta", "aceita", "em_tarefa", "sem_desfecho"]) {
     const f = fixture(estado);
     // sem papel e com outro papel: recusa nomeando o papel exigido
     assert.throws(() => encerrarOportunidade("OP-950", { motivo, artefato, raiz: f.raiz }), (e) => /--papel revisor-integrador/.test(e.message) && /ausente/.test(e.message), `${estado} sem papel`);
@@ -6520,7 +6522,7 @@ test("T-307: encerrar so aceita aberta, aceita e em_tarefa, e so do revisor-inte
     assert.match(fs.readFileSync(f.log, "utf8"), /revisor-integrador \| oportunidades\.js encerrar/, `${estado}: o ato grava historico com o papel`);
   }
 
-  for (const estado of ["sem_desfecho", "recusada"]) {
+  for (const estado of ["recusada"]) {
     const f = fixture(estado);
     assert.throws(
       () => encerrarOportunidade("OP-950", { motivo, artefato, papel: "revisor-integrador", raiz: f.raiz }),

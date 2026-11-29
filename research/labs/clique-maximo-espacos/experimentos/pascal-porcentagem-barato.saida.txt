@@ -1,0 +1,25 @@
+F19 contra LISTA: 100 grafos G(n,p) por linha, seed=1 (mesmos grafos de pascal-porcentagem-formas.js)
+F19-poli = 1a tentativa (polinomio por aresta, com memoria);  F19-piv = folhas de Pascal, sempre pivo;
+F19 = folhas de Pascal, pivo so com ate 1 ausente, senao passo LISTA (a que fica)
+pior = maior razao F19/LISTA num grafo so;  acima = grafos em que F19 gastou MAIS que LISTA
+
+n   p         LISTA   F19-poli    F19-piv        F19   LISTA/F19   pior   acima   F19 exata   omega certo
+7   0.30            38         39         38         38       1.00  1.000      0    100/100     100/100
+7   0.50            52         57         51         51       1.01  1.000      0    100/100     100/100
+7   0.80           110        145         98         98       1.13  1.000      0    100/100     100/100
+10  0.30            83         88         83         83       1.00  1.000      0    100/100     100/100
+10  0.50           135        178        132        132       1.03  1.000      0    100/100     100/100
+10  0.80           457        575        334        330       1.39  0.971      0    100/100     100/100
+15  0.30           207        232        207        207       1.00  1.000      0    100/100     100/100
+15  0.50           421        713        402        399       1.05  0.997      0    100/100     100/100
+15  0.80          3182       2801       1595       1539       2.07  0.764      0    100/100     100/100
+20  0.30           409        481        406        406       1.01  1.000      0    100/100     100/100
+20  0.50          1001       2049        927        920       1.09  0.988      0    100/100     100/100
+20  0.80         12895       9911       5407       5231       2.47  0.708      0    100/100     100/100
+25  0.30           732        992        724        724       1.01  1.000      0    100/100     100/100
+25  0.50          2147       5212       1916       1906       1.13  0.961      0    100/100     100/100
+25  0.80         61541      30404      18587      17574       3.50  0.525      0    100/100     100/100
+
+todas as linhas exatas (F19, F19-piv e F19-poli): sim
+linhas em que a media de F19 nao ficou abaixo da de LISTA: 0 de 15
+grafos em que F19 gastou mais que LISTA: 0 de 1500;  pior razao F19/LISTA num grafo: 1.000

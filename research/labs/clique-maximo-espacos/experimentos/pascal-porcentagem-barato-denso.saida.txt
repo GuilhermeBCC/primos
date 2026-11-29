@@ -1,0 +1,16 @@
+F19 contra LISTA: 20 grafos G(n,p) por linha, seed=2 (mesmos grafos de pascal-porcentagem-formas.js)
+F19-poli = 1a tentativa (polinomio por aresta, com memoria);  F19-piv = folhas de Pascal, sempre pivo;
+F19 = folhas de Pascal, pivo so com ate 1 ausente, senao passo LISTA (a que fica)
+pior = maior razao F19/LISTA num grafo so;  acima = grafos em que F19 gastou MAIS que LISTA
+
+n   p         LISTA   F19-poli    F19-piv        F19   LISTA/F19   pior   acima   F19 exata   omega certo
+30  0.50          3902      11611       3450       3456       1.13  0.946      0     20/20      20/20
+30  0.80        163374      87583      49126      48451       3.37  0.465      0     20/20      20/20
+30  0.90       3253817      67445     143504     114761      28.35  0.129      0     20/20      20/20
+40  0.50         11813      40380       9914       9912       1.19  0.904      0     20/20      20/20
+40  0.80       1379734     483694     298665     314943       4.38  0.384      0     20/20      20/20
+40  0.90      85467319     379420    1546655    1341284      63.72  0.060      0     20/20      20/20
+
+todas as linhas exatas (F19, F19-piv e F19-poli): sim
+linhas em que a media de F19 nao ficou abaixo da de LISTA: 0 de 6
+grafos em que F19 gastou mais que LISTA: 0 de 120;  pior razao F19/LISTA num grafo: 0.946

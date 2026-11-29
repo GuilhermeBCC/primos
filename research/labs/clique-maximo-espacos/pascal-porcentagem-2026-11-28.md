@@ -4,7 +4,7 @@ tipo_documento: estudo.relatorio
 estado_documental: rascunho
 autoria: Guilherme Farias Lima
 criado_em: 2026-11-28
-atualizado_em: 2026-11-28
+atualizado_em: 2026-11-29
 tipo_enunciado: resultado_computacional
 estado_epistemico: em_teste
 rigor: R1
@@ -615,3 +615,202 @@ trabalho que a contagem global (`aresta-pascal-ausentes.js`, um polinômio só p
 - O que a linha da aresta guarda de próprio é a **informação local**: quanto de cada tamanho passa por cada aresta.
   Isso é o que o Guilherme perguntou no início ("quanto de informação fica em cada aresta"), e agora sai exato.
 - Para **achar** ω mais rápido, o lugar da comparação é a escada do lab (pendência do §12), não a lista.
+
+## 14. Mais barato que a lista
+
+Pedido do Guilherme (2026-11-29): *"agora deixe mais barato que a lista"*.
+
+Script: `experimentos/pascal-porcentagem-barato.js`. Saídas:
+
+- `experimentos/pascal-porcentagem-barato.saida.txt` (tabela principal);
+- `experimentos/pascal-porcentagem-barato-exaustivo.saida.txt` (todos os grafos pequenos);
+- `experimentos/pascal-porcentagem-barato-denso.saida.txt` (`n = 30, 40`).
+
+Os grafos são os mesmos de `pascal-porcentagem-formas.js`: mesmo gerador, mesma semente por linha. A LISTA é cópia de
+`exato()` de lá, com o mesmo custo, e os passos dela batem com a tabela do §13.
+
+### 14a. O que estava caro
+
+Pelo §13, havia dois desperdícios.
+
+1. A linha inteira conta cada clique de `k` vértices em `C(k,2)` arestas.
+2. A passada do §9 varre todo par ausente contra todo vértice.
+
+### 14b. F19: a mesma ideia, sem repetir clique
+
+- **Cada clique é contado numa aresta só: a primeira dele**, a dos seus dois menores vértices `u < w`.
+- A linha dessa aresta é `R_e[j]` = cliques `{u, w}` + `j` vértices de `P`. `P` são os vizinhos comuns de `u` e `w`
+  maiores que `w`.
+- Somando, `c_{j+2} = Σ_e R_e[j]`, sem dividir. `ω = 2 + o maior grau de R_e`.
+- Em `K_n`, `R_{(u,w)}[j] = C(n−1−w, j)`: também é uma linha de Pascal, só que mais curta.
+- F19 não monta a linha inteira `L_e` do §13. Monta a fatia `R_e` de cada aresta, e as fatias somam o total.
+
+**A conta dentro de P é feita por folhas de Pascal.** Toma-se `p`, o primeiro vértice de `S`, e leem-se os ausentes de
+`p` em `S`.
+
+- **Passo PIVÔ**, quando `p` tem no máximo 1 ausente em `S`. Todo clique de `S` cai em um caso só.
+  - **(a)** O clique não usa ausente de `p`. Então vive em `{p}` + os vizinhos de `p`. Como `p` entra ou não, isso dá
+    um fator `(1+x)`. `p` vira **pivô**: soma 1 no expoente da linha de Pascal e não abre galho.
+  - **(b)** O clique usa o ausente `v`. Então `v` fica **preso**, e o resto vive nos vizinhos de `v` em `S`, sem `p`.
+- **Passo LISTA**, quando `p` tem 2 ausentes ou mais. É o mesmo passo da lista: ou `p` fica preso (e o resto vive nos
+  vizinhos de `p`), ou `p` sai.
+- **Folha.** Quando `S` esvazia, a folha vale `x^presos · (1+x)^pivôs`: **uma linha de Pascal deslocada**. Ela é somada
+  inteira em `c`, ao custo do seu comprimento. Não há polinômio para multiplicar.
+
+Os dois primeiros níveis (vértice e aresta) são feitos como na LISTA, com as mesmas consultas.
+
+**Custo.** O modelo é o mesmo da LISTA:
+
+- 1 passo por consulta de adjacência;
+- 1 passo por coeficiente escrito numa folha (na LISTA, 1 por clique visitado).
+
+### 14c. Proposição: F19 nunca gasta mais que a LISTA
+
+**Proposição.** Para todo grafo e toda ordem dos vértices, `passos(F19) ≤ passos(LISTA)` no modelo acima.
+
+**Prova.** Notação:
+
+- `S` é um conjunto de candidatos, em ordem, com `s = |S|`.
+- `κ(S)` é o número de cliques de `S`, contando o vazio.
+- Para um clique `K ⊆ S`, `cand_S(K)` são os vértices de `S` depois do maior de `K` e ligados a todo `K`. Vale
+  `cand_S(∅) = S`.
+- O custo da LISTA abaixo de um clique com candidatos `S` é `Λ(S) = Σ_{K clique de S} [1 + C(|cand_S(K)|, 2)]`. É uma
+  visita mais as consultas entre os candidatos.
+- `χ(S) = Λ(S) − κ(S)` é só a parte das consultas.
+
+Dois fatos.
+
+- **(L1)** Sejam `p` o primeiro de `S`, `S' = S − p` e `N` os vizinhos de `p` em `S`. Então
+  `Λ(S) = Λ(S') + Λ(N) + (s − 1)` e `κ(S) = κ(S') + κ(N)`. Os cliques sem `p` têm os mesmos candidatos em `S` e em
+  `S'`, menos o vazio, que ganha `C(s,2) − C(s−1,2) = s − 1`. Os cliques com `p` são `p` + um clique de `N`, com os
+  candidatos que esse clique tem em `N`.
+- **(L2)** Se `T ⊆ T'`, na mesma ordem, então `χ(T) ≤ χ(T')`. Todo clique de `T` é clique de `T'`, e
+  `cand_T(K) ⊆ cand_T'(K)`.
+
+`Φ(S, q)` é o custo de F19 num conjunto `S` com `q` pivôs:
+
+- `Φ = q + 1` se `S` é vazio (a folha);
+- `Φ = (s−1) + Φ(N, q) + Φ(S', q)` no passo LISTA;
+- `Φ = (s−1) + Φ(S', q+1)` no pivô sem ausente, porque aí `N = S'`;
+- `Φ = (s−1) + Φ(N, q+1) + (s−2) + Φ(C, q)` no pivô com um ausente `v`. Aqui `C` são os vizinhos de `v` em `S − p`,
+  e `C ⊆ N`.
+
+A afirmação é `Φ(S, q) ≤ Λ(S) + q·κ(S)`, provada por indução em `s`.
+
+- **Vazio:** `q + 1 = Λ(∅) + q·κ(∅)`.
+- **Passo LISTA:** some as hipóteses de `N` e de `S'` e use (L1).
+- **Pivô sem ausente.** Pela hipótese, `Φ ≤ (s−1) + Λ(S') + (q+1)κ(S')`. Por (L1), com `N = S'`, o alvo é
+  `(s−1) + 2Λ(S') + 2q·κ(S')`. A folga é `χ(S') + q·κ(S') ≥ 0`.
+- **Pivô com um ausente `v`.** Aqui `S' = N + v` e `κ(S') = κ(N) + κ(C)`. Pela hipótese e por (L1), basta mostrar
+  `Λ(S') ≥ (s−2) + κ(N) + Λ(C)`.
+  - Os cliques de `S'` sem `v` são os de `N`, com candidatos que só crescem. O vazio ganha
+    `C(s−1,2) − C(s−2,2) = s−2`.
+  - Os cliques com `v` são `κ(C)`, e cada termo vale pelo menos 1.
+  - Então `Λ(S') ≥ Λ(N) + (s−2) + κ(C) = κ(N) + χ(N) + (s−2) + κ(C)`.
+  - Por (L2), `χ(N) ≥ χ(C)`. Logo `Λ(S') ≥ κ(N) + (s−2) + Λ(C)`.
+
+No topo, os dois primeiros níveis são iguais nos dois métodos. Em cada aresta `e`, a LISTA gasta `Λ(P_e)` e F19 gasta
+`Φ(P_e, 0) ≤ Λ(P_e)`. ∎
+
+**Esta prova precisa do limite de 1 ausente.** Com 2 ausentes ou mais, o pivô refaz consultas, e o último caso não
+fecha. A versão que **sempre** usa o pivô (F19-piv) passou da LISTA em 2 grafos (§14d).
+
+### 14d. Resultado
+
+**Tabela principal** (`pascal-porcentagem-barato.saida.txt`, `seed = 1`, 100 grafos por linha). Passos médios:
+
+| n | p | LISTA | F19-poli | F19-piv | F19 | LISTA/F19 | pior F19/LISTA num grafo |
+|---|---|---|---|---|---|---|---|
+| 7 | 0.3 | 38 | 39 | 38 | 38 | 1.00 | 1.000 |
+| 7 | 0.5 | 52 | 57 | 51 | 51 | 1.01 | 1.000 |
+| 7 | 0.8 | 110 | 145 | 98 | 98 | 1.13 | 1.000 |
+| 10 | 0.3 | 83 | 88 | 83 | 83 | 1.00 | 1.000 |
+| 10 | 0.5 | 135 | 178 | 132 | 132 | 1.03 | 1.000 |
+| 10 | 0.8 | 457 | 575 | 334 | 330 | 1.39 | 0.971 |
+| 15 | 0.3 | 207 | 232 | 207 | 207 | 1.00 | 1.000 |
+| 15 | 0.5 | 421 | 713 | 402 | 399 | 1.05 | 0.997 |
+| 15 | 0.8 | 3182 | 2801 | 1595 | 1539 | 2.07 | 0.764 |
+| 20 | 0.3 | 409 | 481 | 406 | 406 | 1.01 | 1.000 |
+| 20 | 0.5 | 1001 | 2049 | 927 | 920 | 1.09 | 0.988 |
+| 20 | 0.8 | 12895 | 9911 | 5407 | 5231 | 2.47 | 0.708 |
+| 25 | 0.3 | 732 | 992 | 724 | 724 | 1.01 | 1.000 |
+| 25 | 0.5 | 2147 | 5212 | 1916 | 1906 | 1.13 | 0.961 |
+| 25 | 0.8 | 61541 | 30404 | 18587 | 17574 | 3.50 | 0.525 |
+
+As três versões:
+
+- **F19-poli** foi a 1ª tentativa: o polinômio do §13 sobre `P`, com memória comum a todas as arestas. Era exata, mas a
+  média passou da LISTA em 12 das 15 linhas, porque paga para multiplicar polinômios. Na tabela, são as linhas em que
+  F19-poli > LISTA.
+- **F19-piv** usa o pivô sempre.
+- **F19**, a que fica, usa o pivô só com no máximo 1 ausente.
+
+O que a tabela mostra:
+
+- **As três foram exatas nas 1500 contagens**: `c_k` inteiro igual ao da LISTA. F19 acertou ω em 100/100 em cada linha.
+- **F19 gastou mais que a LISTA em 0 de 1500 grafos**, e a média ficou abaixo nas 15 linhas.
+- **Nos grafos esparsos o ganho é quase nada.** Com `p = 0.3`, a razão fica entre 1.00 e 1.01. Ali o custo está quase
+  todo nos dois primeiros níveis, e eles são iguais nos dois métodos. A proposição dá `≤`, não `<`.
+- **Nos grafos densos o ganho cresce com `n`.** Com `p = 0.8`, a razão vai de 1.13 (`n = 7`) a 3.50 (`n = 25`).
+
+**Todos os grafos pequenos** (`pascal-porcentagem-barato-exaustivo.saida.txt`): todo grafo rotulado de 1 a 7 vértices,
+em ordem natural, `2131019` grafos.
+
+- Contagens erradas: `0`.
+- F19 ficou acima da LISTA em `0` grafos, com pior razão `1.0000`. Bate com a proposição.
+- F19-piv ficou acima da LISTA em `2` grafos, com pior razão `1.0101`. O pior grafo tem `n = 7` e ausentes
+  `{2,4},{2,5},{2,6},{3,5},{3,6},{5,6}`: LISTA `99`, F19-piv `100`. Nele o vértice `2` tem 3 ausentes.
+
+**Denso e maior** (`pascal-porcentagem-barato-denso.saida.txt`, `seed = 2`, 20 grafos por linha):
+
+| n | p | LISTA | F19-poli | F19 | LISTA/F19 |
+|---|---|---|---|---|---|
+| 30 | 0.8 | 163374 | 87583 | 48451 | 3.37 |
+| 30 | 0.9 | 3253817 | 67445 | 114761 | 28.35 |
+| 40 | 0.8 | 1379734 | 483694 | 314943 | 4.38 |
+| 40 | 0.9 | 85467319 | 379420 | 1341284 | 63.72 |
+
+- F19 gastou mais que a LISTA em `0` de `120` grafos.
+- **Com `p = 0.9`, F19-poli gastou menos que F19**, por exemplo `379420` contra `1341284` em `n = 40`. Com poucos
+  ausentes, a memória e as componentes do polinômio rendem mais que as folhas. Mas F19-poli não tem a garantia da
+  proposição: ela passou da LISTA nas linhas esparsas da tabela principal.
+- Com `n = 40` e `p = 0.8`, F19-piv (`298665`) gastou menos que F19 (`314943`). O limite de 1 ausente compra a garantia,
+  e às vezes isso custa um pouco.
+
+### 14e. Precedência (ler antes de reivindicar)
+
+**A árvore de folhas de Pascal com pivô já está publicada.** É a SCT (*succinct clique tree*) de Jain e Seshadhri, *"The
+Power of Pivoting for Exact Clique Counting"*, WSDM 2020, arXiv 2001.06784. [LIDO — abstract, §1 a §4 e o começo do §5,
+na versão HTML v1. O resto do §5 e os §6 e §7 não foram lidos.]
+
+- No Algoritmo 1, o pivô é o vértice de **maior grau** em `S`.
+- Há um galho do pivô e um galho por ausente, com `v_1..v_{i−1}` excluídos. É o passo PIVÔ desta seção.
+- Uma folha com `h` presos e `q` pivôs dá `C(q, k−h)` cliques de tamanho `k`.
+- No topo, a SCT usa a orientação por degeneração.
+- O artigo também conta por vértice e por aresta.
+
+**F19-piv é a SCT com pivô = primeiro vértice, em ordem natural.**
+
+Duas coisas que não achei **nas seções lidas**:
+
+- a regra de usar o pivô só com no máximo 1 ausente;
+- uma garantia de nunca gastar mais que listar. O texto lido dá uma cota de tempo pelo tamanho da SCT e diz que ela é
+  menor que as árvores de recursão com degeneração.
+
+Como o resto do artigo não foi lido, esta nota não afirma que ele não traz essas coisas.
+
+**A ligação com a hipótese do Guilherme.** A linha de Pascal da aresta em `K_n` é o caso em que **todo** vértice é pivô.
+Cada ausente tira desse Pascal a parte que quebra. O que sobra são linhas de Pascal menores e deslocadas. É a ideia do
+§1 ("a não-aresta tira uma parte da linha"), agora exata e sem repetir clique.
+
+### 14f. Limites
+
+- **O custo é o do modelo de passos** (consulta, visita, coeficiente), e a garantia vale nesse modelo. Não medi tempo de
+  relógio, memória nem cópia de listas.
+- **A ordem dos vértices é a natural.** Não testei a ordem por degeneração, que a SCT usa no topo.
+- **Só testei G(n,p) com seeds 1 e 2, mais todos os grafos de até 7 vértices.** Não testei grafos estruturados (DIMACS,
+  por exemplo).
+- **Precisão.** Os coeficientes são `Number` e ficam exatos enquanto estão abaixo de `2^53`. Nestes testes as contagens
+  de F19 bateram, inteiras, com as da LISTA.
+- **F19 não dá a linha inteira `L_e` de cada aresta, só a fatia `R_e`.** Para a pergunta do §1 ("quanto passa por cada
+  aresta"), ainda é preciso o F18 do §13, que custa mais que a lista.

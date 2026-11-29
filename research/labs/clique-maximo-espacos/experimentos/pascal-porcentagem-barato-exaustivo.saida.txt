@@ -1,0 +1,4 @@
+exaustivo: todo grafo rotulado com 1 a 7 vertices (2131019 grafos), ordem natural dos vertices
+contagens erradas (F19-piv e F19 juntas): 0
+F19-piv  gastou mais que LISTA em 2 grafos; pior razao 1.0101; pior grafo {"n":7,"ausentes":[[2,4],[2,5],[2,6],[3,5],[3,6],[5,6]],"LISTA":99,"F":100}
+F19      gastou mais que LISTA em 0 grafos; pior razao 1.0000; pior grafo {"n":1,"ausentes":[],"LISTA":1,"F":1}

@@ -376,3 +376,82 @@ O que a medida mostra:
 **O que fica aberto.** Para tirar o erro do grafo denso, a próxima forma é deixar mais níveis exatos: `j = 4` exato
 pede contar, dentro dos vizinhos comuns, os padrões de não-arestas com até 4 vértices. É polinomial para cada nível
 fixo, e é a mesma escada de níveis do objeto deste lab (`lab.md`). Não testado.
+(Testado no §11.)
+
+## 11. Nível 4 exato
+
+Pedido do Guilherme (2026-11-29): *"deixar o nível 4 exato também"*.
+
+**A fórmula.** Seja `H` o grafo das não-arestas distantes de uma aresta (vértices = os `m` vizinhos comuns). `L[4]`
+é o número de 4-subconjuntos sem aresta de `H` dentro. Pela inclusão-exclusão sobre os conjuntos `F` de arestas de
+`H` com `|V(F)| ≤ 4`, agrupados pela forma de `F`:
+
+```
+L[4] = C(m,4) − d·C(m−2,2) + s·(m−3) + t − tri·(m−3) − estrela3 − P4 + C4 + pata − diamante + K4
+```
+
+Cada termo conta **subgrafos** de `H` (não induzidos) daquela forma. Uma forma com 3 vértices entra com `(m−3)`
+escolhas do quarto vértice, e uma com 4 vértices entra com 1. O sinal é `(−1)^{número de arestas}`:
+
+| forma de `F` | arestas | conta |
+|---|---|---|
+| uma aresta | 1 | `d` |
+| duas com vértice comum / disjuntas | 2 | `s = Σ C(g_v,2)` / `t = C(d,2) − s` |
+| triângulo / estrela de 3 / caminho de 3 arestas | 3 | `tri` / `Σ C(g_v,3)` / `Σ_{(b,c)∈H} (g_b−1)(g_c−1) − 3·tri` |
+| ciclo de 4 / pata (triângulo + pendente) | 4 | `Σ_{pares} C(codeg,2) / 2` / `Σ_{tri} Σ_{v∈tri} (g_v − 2)` |
+| diamante (K4 sem uma aresta) | 5 | `Σ_{(a,b)∈H} C(codeg(a,b),2)` |
+| K4 | 6 | contado a partir dos triângulos |
+
+`g_v` = grau de `v` em `H`, e `codeg` = vizinhos comuns em `H`. As contas andam sobre a lista de **não-arestas**, então
+o custo depende de `d`, e não de `C(m,4)`. No grafo denso, `d` é pequeno perto de `C(m,2)`.
+
+**Conferência.** `node experimentos/pascal-porcentagem-nivel4.js` compara a fórmula com a contagem direta dos
+4-cliques dentro dos vizinhos comuns. Saída (`experimentos/pascal-porcentagem-nivel4.saida.txt`): `nivel j=4: formula
+certa em 17333 de 17333 arestas (300 grafos, n em {12,14,16}, p em {0.3,0.5,0.8,0.9})`.
+
+**As formas novas** (em `experimentos/pascal-porcentagem-formas.js`):
+
+- **F12:** níveis `j ≤ 4` exatos. De `j = 5` para cima, usa F7 limitada pela cadeia `j·L[j] ≤ (m−j+1)·L[j−1]`. A
+  cadeia vale sempre: cada `j`-clique tem `j` sub-cliques de tamanho `j−1`, e cada uma delas cresce no máximo
+  `m−j+1` vezes. Se um nível dá 0, todos acima dão 0.
+- **F13:** como F12, mas a F7 de `j ≥ 5` é multiplicada pela razão `exato / F7` medida no nível 4 da própria aresta.
+- **F14 / F15:** exata quando `d ≤ 12`, senão F12 / F13.
+
+**Resultado.** Fonte: `experimentos/pascal-porcentagem-formas.saida.txt`, rodado de novo com as mesmas seeds. As
+linhas de F1 a F11 saíram iguais às da rodada do §10 (`diff` das linhas `F1`–`F11` contra a cópia anterior: sem
+diferença).
+
+Resumo (média das 15 linhas):
+
+| forma | erro médio do total | ω certo |
+|---|---|---|
+| F8 | 0.8% | 77.5% |
+| F11 | 0.5% | 86.7% |
+| F12 | 0.5% | 83.1% |
+| F13 | 0.4% | 84.4% |
+| F14 | 0.4% | 88.3% |
+| **F15** | **0.3%** | **89.1%** |
+
+Linhas de `n = 20` e `n = 25` (erro médio · ω certo · passos médios):
+
+| n | p | F8 | F11 | F13 | F15 |
+|---|---|---|---|---|---|
+| 20 | 0.5 | 0.3% · 59.0% · 19604 | 0.1% · 91.0% · 150952 | 0.0% · 99.0% · 25347 | 0.0% · 100.0% · 156695 |
+| 20 | 0.8 | 3.8% · 23.0% · 71948 | 2.7% · 31.0% · 1.17e+6 | 1.9% · 23.0% · 106244 | 1.3% · 33.0% · 1.20e+6 |
+| 25 | 0.5 | 0.6% · 45.0% · 48204 | 0.3% · 75.0% · 462002 | 0.0% · 89.0% · 67604 | 0.0% · 95.0% · 481402 |
+| 25 | 0.8 | 4.8% · 15.0% · 213628 | 4.6% · 15.0% · 951968 | 3.0% · 15.0% · 330445 | 2.9% · 15.0% · 1.07e+6 |
+
+O que a medida mostra:
+
+- **O nível 4 exato tira erro do total em todas as quatro linhas acima.** Em `n = 25`, `p = 0.8`, o erro cai de 4.8%
+  (F8) para 3.0% (F13).
+- **No grafo médio, F13 ganha da F11 gastando menos.** Em `n = 25`, `p = 0.5`, F13 acerta ω em 89.0% com `67604`
+  passos, e F11 acerta em 75.0% com `462002`.
+- **A calibração pelo nível 4 (F13) ajudou mais que só a cadeia (F12)** no resumo: 0.4% contra 0.5% de erro e 84.4%
+  contra 83.1% de ω.
+- **No grafo denso, ω não melhorou.** Em `n = 25`, `p = 0.8`, todas as formas acertam ω em 15.0%. O erro do total caiu,
+  mas o topo continua errado. O pedido era tirar o erro do grafo denso: o total melhorou, e ω não.
+
+**Por que ω não melhora no denso (leitura, não medida).** ω está nos níveis de cima. O nível 4 exato corrige `j ≤ 4`
+de cada aresta (cliques até 6 vértices), mas o erro de ω mora em `j = ω − 2`. Quando ω passa de 6, o topo ainda vem de
+F7. Para atacar ω, o que conta é ter exato **o nível do topo**, não os de baixo. Não testado.

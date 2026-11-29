@@ -1,0 +1,16 @@
+F22 contra LISTA no MODELO ESTRITO: 20 grafos G(n,p) por linha, seed=2 (mesmos grafos dos outros scripts pascal-porcentagem-*)
+nat = as duas na ordem natural;  grau = as duas na ordem de grau crescente (ordenacao nao cobrada de nenhuma)
+T = triangulos;  K4 = cliques de 4;  comP = arestas (a,b) com P_ab nao vazio (recebem |P_ab| de uma vez)
+
+n   p     LISTA-nat  F22-nat  <LISTA | LISTA-grau F22-grau  <LISTA |      n      T     K4   comP | exatas
+30  0.10        613      593      20 |        591      571      20 |     30      5      0      5 | 20/20
+30  0.20        850      880       3 |        801      834       3 |     30     29      2     23 | 20/20
+30  0.30       1474     1774       0 |       1377     1686       0 |     30    119     23     71 | 20/20
+40  0.10       1102     1080      20 |       1061     1039      19 |     40      9      0      8 | 20/20
+40  0.20       1784     1932       0 |       1648     1805       0 |     40     85      7     60 | 20/20
+40  0.30       3122     3943       0 |       2889     3735       0 |     40    275     73    139 | 20/20
+60  0.10       2585     2590       8 |       2480     2486       7 |     60     33      1     29 | 20/20
+60  0.20       4665     5223       0 |       4331     4907       0 |     60    273     30    168 | 20/20
+60  0.30       9819    13172       0 |       9058    12458       0 |     60    920    346    365 | 20/20
+
+todas as linhas exatas (F22, nas duas ordens, contra as linhas montadas pela LISTA): sim

@@ -1,0 +1,3 @@
+exaustivo, modelo estrito, ordem natural nos dois: todo grafo rotulado com 1 a 7 vertices (2131019 grafos)
+linhas erradas: 0
+F22 abaixo da LISTA em 1022495, igual em 92910, acima em 1015614; pior razao F22/LISTA 2.0381; pior grafo {"n":7,"ausentes":[],"LISTA":367,"F22":748}

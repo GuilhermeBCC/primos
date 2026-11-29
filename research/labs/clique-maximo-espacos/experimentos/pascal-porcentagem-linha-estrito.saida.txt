@@ -1,0 +1,27 @@
+F22 contra LISTA no MODELO ESTRITO: 100 grafos G(n,p) por linha, seed=1 (mesmos grafos dos outros scripts pascal-porcentagem-*)
+nat = as duas na ordem natural;  grau = as duas na ordem de grau crescente (ordenacao nao cobrada de nenhuma)
+T = triangulos;  K4 = cliques de 4;  comP = arestas (a,b) com P_ab nao vazio (recebem |P_ab| de uma vez)
+
+n   p     LISTA-nat  F22-nat  <LISTA | LISTA-grau F22-grau  <LISTA |      n      T     K4   comP | exatas
+7   0.10         33       26     100 |         33       26     100 |      7      0      0      0 | 100/100
+7   0.20         38       31     100 |         37       31     100 |      7      0      0      0 | 100/100
+7   0.30         46       40      95 |         44       39      95 |      7      1      0      1 | 100/100
+7   0.50         67       70      46 |         64       67      46 |      7      4      0      3 | 100/100
+10  0.10         65       55     100 |         64       54     100 |     10      0      0      0 | 100/100
+10  0.20         79       71      99 |         77       68      99 |     10      1      0      1 | 100/100
+10  0.30        100       97      77 |         95       93      74 |     10      3      0      3 | 100/100
+10  0.50        178      217       3 |        167      208       2 |     10     16      4     11 | 100/100
+15  0.10        149      135      99 |        146      132      99 |     15      1      0      1 | 100/100
+15  0.20        187      179      92 |        178      171      92 |     15      3      0      3 | 100/100
+15  0.30        251      261      30 |        236      247      29 |     15     12      1      9 | 100/100
+15  0.50        555      767       0 |        514      732       0 |     15     58     21     30 | 100/100
+20  0.10        265      247     100 |        258      241     100 |     20      1      0      1 | 100/100
+20  0.20        354      352      61 |        335      335      56 |     20      9      0      8 | 100/100
+20  0.30        498      548       0 |        469      521       0 |     20     30      3     22 | 100/100
+20  0.50       1328     2042       0 |       1228     1948       0 |     20    141     74     62 | 100/100
+25  0.10        414      394     100 |        403      383     100 |     25      2      0      2 | 100/100
+25  0.20        565      574      31 |        535      545      31 |     25     16      1     14 | 100/100
+25  0.30        898     1040       0 |        837      984       0 |     25     65     10     42 | 100/100
+25  0.50       2858     4817       0 |       2634     4581       0 |     25    290    204    108 | 100/100
+
+todas as linhas exatas (F22, nas duas ordens, contra as linhas montadas pela LISTA): sim

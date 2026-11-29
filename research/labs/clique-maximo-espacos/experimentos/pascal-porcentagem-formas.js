@@ -81,7 +81,7 @@ function exato(A) {
   const n = A.length, c = Array(n + 1).fill(0); c[0] = 1;
   const rec = (cand, k) => {
     for (let i = 0; i < cand.length; i++) {
-      c[k + 1]++;
+      c[k + 1]++; passosLista++; // visitar o clique tambem conta (pedido do revisor do §13)
       const v = cand[i], novo = [];
       for (let q = i + 1; q < cand.length; q++) { passosLista++; if (A[v][cand[q]]) novo.push(cand[q]); }
       rec(novo, k + 1);

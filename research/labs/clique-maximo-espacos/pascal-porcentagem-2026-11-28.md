@@ -337,6 +337,15 @@ comum está em um trio, e cada triângulo de distantes é um trio. ∎
 | F10 | 2.3% | 82.9% |
 | **F11** | **0.5%** | **86.7%** |
 
+**Como ler um erro acima de 100%.** O erro é `|estimado − exato| / exato`. Contar a menos para em 100% (estimar
+zero), mas contar a mais não tem teto: estimar 2.5 vezes o exato dá 150%. O 153.0% da F3 é a **média das 15 linhas**,
+e a média é puxada pelas linhas densas. No arquivo, a F3 erra 0.0% em `n = 7, p = 0.3`, 75.6% em `n = 15, p = 0.8`,
+405.6% em `n = 20, p = 0.8` e 1644.0% em `n = 25, p = 0.8`. A causa é a direção da cota: a 2ª ordem de Bonferroni é
+cota **de cima**. Nos níveis altos de uma aresta com muitas não-arestas distantes, o termo `+E[X(X-1)]/2` passa o
+`−E[X]`, a estimativa de `P(X=0)` passa de 1, e o corte em `C(m,j)` conta aquele nível como se não houvesse nenhuma
+não-aresta. A média de porcentagens mistura linhas fáceis e difíceis; para comparar formas, a tabela por linha acima
+diz mais que o resumo.
+
 Linhas de `p = 0.5` e `p = 0.8` para F1, F8 e F11 (erro médio · ω certo · passos médios):
 
 | n | p | arestas com `d ≤ 12` | F1 | F8 | F11 |

@@ -55,10 +55,10 @@ function randomGraph(n, p, rand) {
 // LISTA: copia de exato() de pascal-porcentagem-formas.js, mesmo custo. Tambem monta as linhas de referencia
 // (fora do custo) e conta os "novo.push" (para o modelo estrito).
 function lista(A) {
-  const n = A.length; let passos = 0, guarda = 0; const L = new Map();
+  const n = A.length; let passos = 0, guarda = 0, visitas = 0; const L = new Map();
   const rec = (cand, K) => {
     for (let i = 0; i < cand.length; i++) {
-      passos++;
+      passos++; visitas++;
       const v = cand[i], novo = [], K2 = [...K, v], k = K2.length;
       for (let a = 0; a < k; a++) for (let b = a + 1; b < k; b++) {
         const key = Math.min(K2[a], K2[b]) * n + Math.max(K2[a], K2[b]);
@@ -69,7 +69,7 @@ function lista(A) {
     }
   };
   rec([...Array(n).keys()], []);
-  return { L, passos, estrito: passos + guarda };
+  return { L, passos, visitas, estrito: passos + guarda };
 }
 
 const PASCAL = [[1]];
@@ -157,7 +157,7 @@ function f21(A) {
   const B = Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, k) => A[ord[i]][ord[k]]));
   const r = f21nucleo(B), L = new Map();
   for (const [k, row] of r.L) { const x = ord[Math.floor(k / n)], y = ord[k % n]; L.set(Math.min(x, y) * n + Math.max(x, y), row); }
-  return { L, passos: r.passos, estrito: r.estrito, reordenou: true };
+  return { L, passos: r.passos, estrito: r.estrito, reordenou: true, B };
 }
 
 const igualL = (X, Y) => {
@@ -168,13 +168,14 @@ const igualL = (X, Y) => {
 };
 
 if (process.env.EXAUSTIVO) {
-  const N = +process.env.EXAUSTIVO; let tot = 0, errado = 0, abaixo = 0, igual = 0, acima = 0, pior = 0, piorG = null, abaixoN = 0, abaixoE = 0;
+  const N = +process.env.EXAUSTIVO; let tot = 0, errado = 0, abaixo = 0, igual = 0, acima = 0, pior = 0, piorG = null, abaixoN = 0, abaixoE = 0, abaixoM = 0;
   for (let n = 1; n <= N; n++) {
     const pares = []; for (let i = 0; i < n; i++) for (let k = i + 1; k < n; k++) pares.push([i, k]);
     for (let mask = 0; mask < 2 ** pares.length; mask++) {
       const A = Array.from({ length: n }, () => Array(n).fill(false));
       pares.forEach(([i, k], b) => { if (mask >> b & 1) A[i][k] = A[k][i] = true; });
       const Li = lista(A), F = f21(A); tot++;
+      const LiM = F.reordenou ? lista(F.B) : Li; if (F.passos < LiM.passos) abaixoM++;
       if (!igualL(Li.L, F.L)) errado++;
       if (F.passos < Li.passos) abaixo++; else if (F.passos === Li.passos) igual++; else acima++;
       if (F.passos + (F.reordenou ? n : 0) < Li.passos) abaixoN++;
@@ -187,25 +188,31 @@ if (process.env.EXAUSTIVO) {
   console.log(`modelo do §14: F21 abaixo da LISTA em ${abaixo}, igual em ${igual}, acima em ${acima}; pior razao F21/LISTA ${pior.toFixed(4)}; pior grafo ${JSON.stringify(piorG)}`);
   console.log(`cobrando n pela ordenacao quando reordena: abaixo em ${abaixoN}`);
   console.log(`modelo estrito: F21 abaixo da LISTA em ${abaixoE}`);
+  console.log(`LISTA na MESMA ordem que F21 escolheu (modelo do §14): F21 abaixo em ${abaixoM}`);
   process.exit(0);
 }
 
 console.log(`F21 contra LISTA: ${G} grafos G(n,p) por linha, seed=${seed} (mesmos grafos dos outros scripts pascal-porcentagem-*)`);
 console.log('F21 = niveis 0-2 por anotacao, niveis >= 3 por folhas de Pascal, ordem escolhida pela soma de C(d+,2)');
 console.log('F21+n = cobrando n pela ordenacao nos grafos em que reordenou;  estrito = cobrando tambem anotacoes e listas, nos dois');
-console.log('<LISTA = grafos com F21 abaixo da LISTA;  reord = grafos em que F21 trocou a ordem\n');
-console.log('n   p       LISTA      F21    F21+n  LISTA/F21  <LISTA  <LISTA(+n)  reord | LISTA-estr  F21-estr  <LISTA-estr | exatas');
+console.log('<LISTA = grafos com F21 abaixo da LISTA;  reord = grafos em que F21 trocou a ordem');
+console.log('LISTA-mesma = a LISTA rodada na MESMA ordem que F21 escolheu (sem cobrar a ordenacao de nenhum dos dois);');
+console.log('vis = visitas da LISTA (1 por clique);  saida = coeficientes nao nulos das linhas\n');
+console.log('n   p       LISTA      F21    F21+n  LISTA/F21  <LISTA  <LISTA(+n)  reord | LISTA-estr  F21-estr  <LISTA-estr | LISTA-mesma  <LISTA-mesma      vis    saida | exatas');
 let todas = true;
 for (const n of ns) for (const p of ps) {
   const rand = rng(seed * 1000 + n * 10 + Math.round(p * 10));
-  let pl = 0, pf = 0, pfn = 0, pe = 0, pfe = 0, ab = 0, abn = 0, abe = 0, reo = 0, ok = 0;
+  let pl = 0, pf = 0, pfn = 0, pe = 0, pfe = 0, ab = 0, abn = 0, abe = 0, reo = 0, ok = 0, pm = 0, abm = 0, vis = 0, sai = 0;
   for (let g = 0; g < G; g++) {
     const A = randomGraph(n, p, rand), Li = lista(A), F = f21(A), fn = F.passos + (F.reordenou ? n : 0);
+    const LiM = F.reordenou ? lista(F.B) : Li; pm += LiM.passos; if (F.passos < LiM.passos) abm++;
+    let nc = 0; for (const r of Li.L.values()) for (const x of r) if (x) nc++; sai += nc;
+    vis += Li.visitas;
     pl += Li.passos; pf += F.passos; pfn += fn; pe += Li.estrito; pfe += F.estrito;
     if (F.passos < Li.passos) ab++; if (fn < Li.passos) abn++; if (F.estrito < Li.estrito) abe++; if (F.reordenou) reo++;
     if (igualL(Li.L, F.L)) ok++; else todas = false;
   }
   const f = (x, w = 9) => String(Math.round(x / G)).padStart(w);
-  console.log(`${String(n).padEnd(3)} ${p.toFixed(2)} ${f(pl, 9)}${f(pf)}${f(pfn)}  ${(pl / pf).toFixed(3).padStart(8)}  ${String(ab).padStart(6)}  ${String(abn).padStart(10)}  ${String(reo).padStart(5)} | ${f(pe, 10)}${f(pfe, 10)}  ${String(abe).padStart(11)} | ${ok}/${G}`);
+  console.log(`${String(n).padEnd(3)} ${p.toFixed(2)} ${f(pl, 9)}${f(pf)}${f(pfn)}  ${(pl / pf).toFixed(3).padStart(8)}  ${String(ab).padStart(6)}  ${String(abn).padStart(10)}  ${String(reo).padStart(5)} | ${f(pe, 10)}${f(pfe, 10)}  ${String(abe).padStart(11)} | ${f(pm, 11)}  ${String(abm).padStart(11)} ${f(vis, 8)} ${f(sai, 8)} | ${ok}/${G}`);
 }
 console.log(`\ntodas as linhas exatas (F21 contra as linhas montadas pela LISTA, aresta por aresta): ${todas ? 'sim' : 'NAO'}`);

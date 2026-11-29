@@ -2,16 +2,18 @@ F21 contra LISTA: 20 grafos G(n,p) por linha, seed=2 (mesmos grafos dos outros s
 F21 = niveis 0-2 por anotacao, niveis >= 3 por folhas de Pascal, ordem escolhida pela soma de C(d+,2)
 F21+n = cobrando n pela ordenacao nos grafos em que reordenou;  estrito = cobrando tambem anotacoes e listas, nos dois
 <LISTA = grafos com F21 abaixo da LISTA;  reord = grafos em que F21 trocou a ordem
+LISTA-mesma = a LISTA rodada na MESMA ordem que F21 escolheu (sem cobrar a ordenacao de nenhum dos dois);
+vis = visitas da LISTA (1 por clique);  saida = coeficientes nao nulos das linhas
 
-n   p       LISTA      F21    F21+n  LISTA/F21  <LISTA  <LISTA(+n)  reord | LISTA-estr  F21-estr  <LISTA-estr | exatas
-30  0.10       562      519      549     1.084      20          20     20 |        613       584           20 | 20/20
-30  0.20       736      689      719     1.068      20          15     20 |        850       899            1 | 20/20
-30  0.30      1197     1129     1159     1.060      20          19     20 |       1474      1903            0 | 20/20
-40  0.10      1014      947      987     1.071      20          19     20 |       1102      1063           20 | 20/20
-40  0.20      1531     1424     1464     1.075      20          20     20 |       1784      1975            0 | 20/20
-40  0.30      2534     2340     2380     1.083      20          20     20 |       3122      4194            0 | 20/20
-60  0.10      2375     2256     2316     1.053      20          19     20 |       2585      2567           15 | 20/20
-60  0.20      4008     3748     3808     1.069      20          20     20 |       4665      5405            0 | 20/20
-60  0.30      7995     7136     7196     1.120      20          20     20 |       9819     13843            0 | 20/20
+n   p       LISTA      F21    F21+n  LISTA/F21  <LISTA  <LISTA(+n)  reord | LISTA-estr  F21-estr  <LISTA-estr | LISTA-mesma  <LISTA-mesma      vis    saida | exatas
+30  0.10       562      519      549     1.084      20          20     20 |        613       584           20 |         541           20       81       59 | 20/20
+30  0.20       736      689      719     1.068      20          15     20 |        850       899            1 |         687            6      144      146 | 20/20
+30  0.30      1197     1129     1159     1.060      20          19     20 |       1474      1903            0 |        1099            0      308      335 | 20/20
+40  0.10      1014      947      987     1.071      20          19     20 |       1102      1063           20 |         972           20      129      103 | 20/20
+40  0.20      1531     1424     1464     1.075      20          20     20 |       1784      1975            0 |        1396            0      292      320 | 20/20
+40  0.30      2534     2340     2380     1.083      20          20     20 |       3122      4194            0 |        2300            0      628      649 | 20/20
+60  0.10      2375     2256     2316     1.053      20          19     20 |       2585      2567           15 |        2270           18      270      256 | 20/20
+60  0.20      4008     3748     3808     1.069      20          20     20 |       4665      5405            0 |        3674            0      717      792 | 20/20
+60  0.30      7995     7136     7196     1.120      20          20     20 |       9819     13843            0 |        7233           19     1884     1663 | 20/20
 
 todas as linhas exatas (F21 contra as linhas montadas pela LISTA, aresta por aresta): sim

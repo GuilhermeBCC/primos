@@ -24,3 +24,15 @@ Fecha a ultima variante de nome de papel que passa o filtro. Menor: o filtro nun
 ## Custo estimado
 
 Uma linha de regex e um caso em research/testes/linhagem-rotulo.test.js; toca nivel 3, exige tres linhagens.
+
+## Critério de morte
+
+Morre se o conserto fizer `sub-orq-a` e `orq-a` deixarem de contar como duas linhagens, ou se exigir alterar ANCORAS.
+
+## Busca de duplicata
+
+Lido RC-T-313 e T-313/outbox/resultado.md secao 4; nenhuma OP anterior trata `sub-sub-`. Leitura, nao varredura.
+
+## Decisão
+
+<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

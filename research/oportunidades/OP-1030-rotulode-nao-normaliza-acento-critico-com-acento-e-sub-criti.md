@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: em_tarefa
+estado: encerrada
 origem: sub-orq-c integrador T-312; parecer RC-T-312 achado 1, medido por sub-orq-b com linhagensDaTarefa
 criado_em: 2026-11-28
-atualizado_em: 2026-11-28
+atualizado_em: 2026-11-29
 ---
 
 # OP-1030 — rotuloDe nao normaliza acento: Critico com acento e sub-critico contam como linhagem no quorum de nivel 3

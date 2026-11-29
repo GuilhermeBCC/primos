@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aceita
+estado: em_tarefa
 origem: RC-T-313 achado 1 (menor), integrador sub-orq-h
 criado_em: 2026-11-29
 atualizado_em: 2026-11-29
@@ -34,5 +34,7 @@ Morre se o conserto fizer `sub-orq-a` e `orq-a` deixarem de contar como duas lin
 Lido RC-T-313 e T-313/outbox/resultado.md secao 4; nenhuma OP anterior trata `sub-sub-`. Leitura, nao varredura.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-11-29 por `sub-orq-i`.** Encaminhada para `T-314`.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

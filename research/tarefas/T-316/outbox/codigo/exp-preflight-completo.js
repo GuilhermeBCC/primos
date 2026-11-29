@@ -8,7 +8,8 @@
 //
 // T-316 — roda numa COPIA (git worktree --detach de 87df1880 em <scratchpad>/wt), nunca no repositorio real.
 // preflight completo (npm run research:preflight) na COPIA, com uma edicao de AGENTS.md aplicada; restaura ao fim
-const fs=require("fs"),path=require("path"),{spawnSync}=require("child_process");
+"use strict";
+function main() {const fs=require("fs"),path=require("path"),{spawnSync}=require("child_process");
 const WT=path.resolve("wt"); const A=path.join(WT,"AGENTS.md"); const base=fs.readFileSync(A,"utf8");
 const modo=process.argv[2];
 let novo=base;
@@ -22,3 +23,8 @@ const txt=(r.stdout||"")+(r.stderr||"");
 fs.writeFileSync(path.join("t316","preflight-"+modo+".txt"),txt);
 const linhas=txt.split("\n");
 console.log(modo,"exit",r.status,"linhas",linhas.length,"catraca:",linhas.filter(l=>/catraca de norma/.test(l)).length);
+
+}
+
+module.exports = { main };
+if (require.main === module) main();

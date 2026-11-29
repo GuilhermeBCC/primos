@@ -9,6 +9,7 @@
 // T-316 — roda numa COPIA (git worktree --detach de 87df1880 em <scratchpad>/wt), nunca no repositorio real.
 // T-316: o quorum de nivel 3 (exigirQuorumNivel3) medido em FIXTURE: raiz temporaria que e copia do repo (AGENTS.md + research/ferramentas + teste da catraca).
 "use strict";
+function main() {
 const fs = require("node:fs"), os = require("node:os"), path = require("node:path"), crypto = require("node:crypto");
 const { spawnSync } = require("node:child_process");
 const SP = __dirname, WT = path.join(SP, "wt");
@@ -99,3 +100,8 @@ const casos = {
   for (const k of quais) { const [desc, cfg] = casos[k]; try { out.push({ id: k, desc, ...(await cenario(k, cfg)) }); } catch (e) { out.push({ id: k, desc, erro: String(e.stack || e).slice(0, 800) }); } }
   console.log(JSON.stringify(out, null, 1));
 })();
+
+}
+
+module.exports = { main };
+if (require.main === module) main();

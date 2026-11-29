@@ -9,6 +9,7 @@
 // T-316 — roda numa COPIA (git worktree --detach de 87df1880 em <scratchpad>/wt), nunca no repositorio real.
 // T-316 harness: aplica edicoes de AGENTS.md numa COPIA (worktree) e roda a catraca. Nunca toca o repo real.
 "use strict";
+function main() {
 const fs = require("node:fs");
 const path = require("node:path");
 const { spawnSync } = require("node:child_process");
@@ -128,3 +129,8 @@ for (const e of alvo) {
 }
 fs.writeFileSync(A, base);
 console.log(JSON.stringify(out, null, 1));
+
+}
+
+module.exports = { main };
+if (require.main === module) main();

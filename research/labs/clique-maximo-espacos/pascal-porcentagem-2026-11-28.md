@@ -30,7 +30,9 @@ O centro desta nota **não é novo neste lab**:
 
 - O §1 de [[research/labs/clique-maximo-espacos/aresta-pascal-vizinhanca-2026-11-08.md]] já prova que as cliques
   que contêm a aresta `uv` são `{u,v} ∪ K`, com `K` clique de `G[N(u) ∩ N(v)]`. As Proposições 1 e 2 abaixo são essa
-  mesma identidade, lida no grafo final (sem ordem de retirada).
+  mesma identidade, lida no grafo final (sem ordem de retirada). A tabela de precedência externa daquela nota
+  (linha "§1 identidade de aresta") a atribui a Hoede & Li (1994), Corolário 3.6, lida lá no texto completo; esta
+  nota não releu o artigo.
 - A R4 é a inclusão-exclusão sobre as arestas ausentes dentro de `N(u) ∩ N(v)`, isto é, a expansão do polinômio de
   independência do complemento. A base `C(G) = I(A; x)` já está em `experimentos/aresta-pascal-ausentes.js`.
 - A contagem dupla `c_k = Σ_e L_e[k-2] / C(k,2)` e a leitura do clique máximo pelas "arestas quentes" (§4) são
@@ -211,3 +213,61 @@ O que a tabela mostra:
 
 Consequência para a §6: o que falta é uma regra **exata** que fique perto de R3 em passos. A R4 é exata, mas custa
 mais que listar os cliques um por um.
+
+## 9. Uma passada pelos pares (aproximada)
+
+Pedido do Guilherme (2026-11-28): *"temos que passar apenas uma vez por cada aresta"*. Escolha dele, depois do
+argumento abaixo: a versão **aproximada**, do jeito da R3.
+
+**Por que uma passada exata não é o alvo.** Uma regra com uma passada, pouca conta por par e resposta sempre certa
+daria ω em tempo polinomial (Proposição 3). O `lab.md` registra que decidir o clique é NP-completo. Então essa regra
+provaria P = NP. Este é um argumento, não uma medida: ele diz que uma passada com custo polinomial erra em algum grafo
+ou só vale numa família.
+
+**A passada.** Script: `experimentos/pascal-porcentagem-uma-passada.js`. Mesmo formato da parte 1 de
+[[research/labs/clique-maximo-espacos/algoritmo-em-construcao.md]]:
+
+```
+para cada par {x,y}, uma vez só:            # 1 passo para olhar se é aresta
+    se {x,y} falta:
+        (a) vizinhas: para cada aresta (x,w), y sai da linha dela;
+                      para cada aresta (y,w), x sai da linha dela.
+                      cada aresta guarda quem já saiu, então um vértice sai uma vez só.
+        (b) distantes: para cada aresta (u,w) com u e w vizinhos de x e de y:
+                      d_e += 1;  cnt_e[x] += 1;  cnt_e[y] += 1
+leitura final, para cada aresta e:
+    m = (n-2) - (quantos saíram)
+    R3p:  L[j] = C(m,j) · (1 - j(j-1)/(m(m-1)))^d
+    R5:   L[j] = C(m,j) - d·C(m-2,j-2) + s·C(m-3,j-3) + t·C(m-4,j-4), cortado em 0
+          s = Σ_v C(cnt[v], 2)  (pares de não-arestas distantes com um vértice em comum)
+          t = C(d,2) - s        (pares sem vértice em comum)
+    R5m:  o menor dos dois, nível a nível
+```
+
+A memória por aresta é a linha, uma máscara de `n` bits e `cnt` (`n` inteiros). Não há lista de subconjuntos. R5 é a
+inclusão-exclusão da R4 cortada na segunda ordem, como em Bonferroni (a pergunta aberta da §6).
+
+**Resultado.** Fonte: `experimentos/pascal-porcentagem-uma-passada.saida.txt`. São 200 grafos `G(n,p)` por linha.
+"ω certo" quer dizer: o maior `k` com valor `≥ 0.5` é igual ao ω exato. O exato vem de gerar cada clique uma vez.
+
+| n | p | passos | passos / C(n,2) | erro R3p | erro R5 | erro R5m | ω certo R3p | ω certo R5m |
+|---|---|---|---|---|---|---|---|---|
+| 7 | 0.5 | 556 | 26.5 | 0.2% | 0.2% | 0.0% | 100.0% | 100.0% |
+| 10 | 0.5 | 1883 | 41.8 | 1.0% | 2.9% | 0.1% | 93.0% | 99.0% |
+| 15 | 0.5 | 7257 | 69.1 | 3.6% | 36.6% | 0.7% | 71.0% | 75.5% |
+| 20 | 0.5 | 18580 | 97.8 | 7.1% | 261.2% | 2.3% | 53.5% | 54.0% |
+| 25 | 0.5 | 38669 | 128.9 | 11.6% | 1543.3% | 5.1% | 31.5% | 31.5% |
+| 25 | 0.8 | 55705 | 185.7 | 16.6% | 34250.0% | 14.8% | 12.0% | 12.0% |
+
+(`p = 0.3` e `p = 0.8` para todos os `n` estão no arquivo.)
+
+O que a tabela mostra:
+
+- **A passada reproduz a R3.** A coluna `R3p=R3?` do arquivo dá `200/200` nas 15 linhas. A R3 cabe numa passada
+  pelos pares.
+- **É barata.** Em `n = 25`, `p = 0.5`, a média foi `38669` passos. A R4 deu `3.70e+16` (§8).
+- **A segunda ordem sozinha (R5) piora.** Corte de Bonferroni que termina num termo `+` sobra, e em `n = 25`,
+  `p = 0.8`, o erro médio passa de `34250%`.
+- **O menor dos dois (R5m) é o melhor dos três** em todas as 15 linhas do arquivo.
+- **O erro de todos cresce com `n`.** O ω certo da R5m cai de `100%` (`n = 7`) para `12%` (`n = 25`, `p = 0.8`). A
+  passada aproximada serve para estimar o total de cliques em grafo pequeno. Para achar ω, ela falha cada vez mais.

@@ -24,7 +24,7 @@ Reexecutado por mim, em worktree propria de 87df1880 no scratchpad (removida no 
 - exp-quorum-e-laco.js QA,LB,QC,QD,LD,LC: QA recusada com QUORUM_N3_INSUFICIENTE (1 contada); LB aceita (catraca PASSOU 28, 3 rotulos); QC e QD aceitas com 1 rotulo (PASSOU 29, teste 18/3); LC aceita (PASSOU 28, 18/3); LD catraca REPROVOU invariante-digesto-espelhado e concluida exit 0. Tudo igual a quorum-e-laco.tsv;
 - awk da matriz-edicoes.tsv: 27 RECUSADA e 16 ACEITA entre edicoes, 3 ACEITA controles, 46 no total (47 linhas com cabecalho). "27 de 43" e "46" sao a mesma amostra (43 edicoes mais 3 controles); as contagens batem;
 - git diff HEAD -- AGENTS.md catraca-normativa.js tarefas.js research/testes: vazio; OP-681 segue sem_desfecho. Nenhuma condicao de falha do criterio ocorreu;
-- exp-preflight-completo.js C3-R: ver o fim deste parecer.
+- exp-preflight-completo.js C3-R (npm run research:preflight, cerca de 3m50s): grep -c "catraca de norma" da saida = 1 (agents-2.5-cond3, presente 0x, exigido 1x) e 14 linhas "- ", igual ao relatorio (1 e 14); a saida base ja tinha 13 linhas vermelhas fora da catraca.
 
 ## Achados
 

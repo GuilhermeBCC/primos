@@ -572,8 +572,10 @@ saída gravada, porque muda a cada execução):
   um a um.
 
 **A forma nova.** F18 = linha inteira exata, em `experimentos/pascal-porcentagem-formas.js`. A rodada também passou a
-mostrar, no cabeçalho de cada bloco, os passos de **LISTA**: o exato de referência, que gera cada clique uma vez, com as
-consultas de adjacência contadas.
+mostrar, no cabeçalho de cada bloco, os passos de **LISTA**: o exato de referência, que gera cada clique uma vez. Conta
+1 passo por consulta de adjacência e 1 por clique visitado. A primeira versão contava só as consultas, e o revisor
+adversarial pediu as visitas também; a tabela abaixo já é da contagem corrigida. F18 é exata em `Number` (sem BigInt):
+os coeficientes ficam certos enquanto não passam de `2^53`, o que vale com folga para `m ≤ 52`.
 
 **Resultado.** Fonte: `experimentos/pascal-porcentagem-formas.saida.txt`, mesmas seeds (`seed = 1`). As linhas de F1 a
 F17 saíram iguais às da rodada do §12 (`diff` das linhas `F1`–`F17` contra `git show addfb531:<este arquivo>`: sem
@@ -581,22 +583,24 @@ diferença).
 
 - **F18 deu 0.0% de erro médio e 0.0% de erro máximo em cada uma das 15 linhas, e ω certo em 100.0%.** Isso é por
   construção, e o teste confirma a implementação.
-- **F18 gastou menos passos que F16 em todas as 15 linhas, e menos que F13 nas linhas densas.** Em `n = 25`,
-  `p = 0.8`: F18 `227532`, F16 `459333`, F13 `330445`.
+- **F18 gastou menos passos que F16 em todas as 15 linhas, e menos que F13 em 12 das 15.** Nas 3 restantes (`n = 7`,
+  `p = 0.3` e `0.5`; `n = 10`, `p = 0.3`) F18 passa F13 por 1 a 3 passos. Em `n = 25`, `p = 0.8`: F18 `227532`,
+  F16 `459333`, F13 `330445`.
 
-Passos médios, F18 contra LISTA:
+Passos médios, F18 · LISTA:
 
 | n | p = 0.3 | p = 0.5 | p = 0.8 |
 |---|---|---|---|
-| 7 | 417 · 24 | 473 · 30 | 804 · 57 |
-| 10 | 1383 · 56 | 1723 · 83 | 3291 · 249 |
-| 15 | 5141 · 149 | 7153 · 271 | 18039 · 1743 |
-| 20 | 12934 · 299 | 20132 · 655 | 70691 · 7137 |
-| 25 | 26656 · 542 | 47808 · 1412 | 227532 · 33889 |
+| 7 | 417 · 38 | 473 · 52 | 804 · 110 |
+| 10 | 1383 · 83 | 1723 · 135 | 3291 · 457 |
+| 15 | 5141 · 207 | 7153 · 421 | 18039 · 3182 |
+| 20 | 12934 · 409 | 20132 · 1001 | 70691 · 12895 |
+| 25 | 26656 · 732 | 47808 · 2147 | 227532 · 61541 |
 
-**LISTA gastou menos que F18 em todas as 15 linhas.** Os dois modelos de custo não são iguais: LISTA conta só as
-consultas de adjacência, e F18 conta a passada mais a leitura final. Mesmo assim, a distância passa de 6 vezes em todas
-as linhas.
+**LISTA gastou menos que F18 em todas as 15 linhas.** A razão F18/LISTA vai de 3.7 (`n = 25`, `p = 0.8`) a 36.4
+(`n = 25`, `p = 0.3`). Ela **cai** quando o grafo fica denso: em `n = 25`, sai de 36.4 (`p = 0.3`) e 22.3 (`p = 0.5`)
+para 3.7 (`p = 0.8`). Os dois modelos de custo ainda não são iguais: F18 conta a passada mais a leitura final, e LISTA
+conta consultas e visitas.
 
 **Por que a linha exata perde para a lista (dedução).** Cada clique de `k` vértices aparece na linha de **cada uma** das
 suas `C(k,2)` arestas. Então, somando as linhas, cada clique é contado `C(k,2)` vezes, e a lista conta cada um uma vez.

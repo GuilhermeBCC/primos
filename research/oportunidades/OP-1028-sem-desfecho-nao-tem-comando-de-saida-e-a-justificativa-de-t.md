@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: em_tarefa
+estado: encerrada
 origem: RC-T-311 e T-311/outbox/propostas.md
 papel_alvo: planejador
 criado_em: 2026-11-28

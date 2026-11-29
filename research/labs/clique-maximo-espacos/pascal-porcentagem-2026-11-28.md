@@ -271,3 +271,87 @@ O que a tabela mostra:
 - **O menor dos dois (R5m) é o melhor dos três** em todas as 15 linhas do arquivo.
 - **O erro de todos cresce com `n`.** O ω certo da R5m cai de `100%` (`n = 7`) para `12%` (`n = 25`, `p = 0.8`). A
   passada aproximada serve para estimar o total de cliques em grafo pequeno. Para achar ω, ela falha cada vez mais.
+
+## 10. Todas as formas de montar a linha depois da passada
+
+Pedido do Guilherme (2026-11-29): *"levante todas as formas de fazer isso, depois teste uma por uma, para resolver o
+erro"*.
+
+**A pergunta, escrita de um jeito só.** Depois da passada, cada aresta sabe `m`, `d`, `cnt` e, se quiser guardar, a
+lista das suas não-arestas distantes. O `L[j]` certo é o número de `j`-subconjuntos `S` dos vizinhos comuns sem par
+distante dentro. Sorteie `S` entre os `C(m,j)` e seja `X` o número de pares distantes dentro dele. Então
+`L[j] = C(m,j) · P(X = 0)`, e toda forma é um jeito de estimar `P(X = 0)`. A passada dá os dois primeiros momentos
+fatoriais de `X` sem custo extra:
+
+- `E[X] = d·q2`, com `q2 = j(j-1)/(m(m-1))`;
+- `E[X(X-1)] = 2(s·q3 + t·q4)`, com `q3 = q2·(j-2)/(m-2)`, `q4 = q3·(j-3)/(m-3)`, `s` e `t` como no §9.
+
+**As formas levantadas.** Script: `experimentos/pascal-porcentagem-formas.js`. Bonferroni, Poisson, cumulantes e
+modelo de configuração são técnicas da literatura de probabilidade e grafos aleatórios, usadas aqui sem leitura nesta
+sessão `[NÃO LIDO]`.
+
+| forma | `P(X=0)` estimado por | o que a aresta guarda a mais |
+|---|---|---|
+| F1 | `(1 - q2)^d` (a R3: pares independentes) | nada |
+| F2 | `1 - E[X]` (Bonferroni 1ª ordem: cota de baixo) | nada |
+| F3 | `1 - E[X] + E[X(X-1)]/2` (Bonferroni 2ª ordem: cota de cima; é a R5) | `cnt` |
+| F4 | menor entre F1 e F3 (a R5m) | `cnt` |
+| F5 | `exp(-E[X])` (Poisson) | nada |
+| F6 | `exp(-κ1 + κ2/2)`, `κ1 = E[X]`, `κ2 = E[X(X-1)] - E[X]²` (cumulantes fatoriais até a 2ª ordem) | `cnt` |
+| F7 | F6 presa entre F2 e F3 (as duas cotas de Bonferroni valem sempre) | `cnt` |
+| F8 | níveis baixos exatos, F7 acima: `j ≤ 2` por F2 (exata ali); `j = 3` por `C(m,3) - d(m-2) + s - tri` | `cnt` e a lista |
+| F9 | modelo de configuração: `S` com soma de graus `D_S` recebe `exp(-D_S(D_S-1)/(2(2d-1)))`, somado por programação dinâmica | `cnt` |
+| F10 | exata (inclusão-exclusão da R4) se `d ≤ 12`, senão F1 | a lista |
+| F11 | exata se `d ≤ 12`, senão F8 | a lista |
+
+`tri` = triângulos de não-arestas distantes. Em F10 e F11, uma aresta custa no máximo `2^12·(m+1)` termos, então a
+leitura final continua polinomial em `n` para o corte fixo `12`.
+
+**Conferência do nível `j = 3` de F8.** Comando: `node experimentos/pascal-porcentagem-conferir-j3.js`. Saída: `nivel j=3: formula certa em 10658 de 10658 arestas` (300 grafos com `n = 12`).
+Prova curta: um `S` de 3 vértices tem 0, 1, 2 ou 3 pares distantes dentro. Pela inclusão-exclusão, o número sem
+nenhum é `C(m,3) - d(m-2) + s - tri`. Cada par distante está em `m-2` trios, cada par de distantes com vértice em
+comum está em um trio, e cada triângulo de distantes é um trio. ∎
+
+**Resultado.** Fonte: `experimentos/pascal-porcentagem-formas.saida.txt`. São 100 grafos `G(n,p)` por linha,
+`n ∈ {7, 10, 15, 20, 25}` e `p ∈ {0.3, 0.5, 0.8}`. Resumo (média das 15 linhas, último bloco do arquivo):
+
+| forma | erro médio do total | ω certo |
+|---|---|---|
+| F1 (R3) | 4.3% | 70.0% |
+| F2 | 8.9% | 66.3% |
+| F3 (R5) | 153.0% | 38.7% |
+| F4 (R5m) | 2.4% | 72.8% |
+| F5 | 6.6% | 50.7% |
+| F6 | 2.1% | 68.9% |
+| F7 | 1.1% | 74.9% |
+| F8 | 0.8% | 77.5% |
+| F9 | 3.3% | 50.3% |
+| F10 | 2.3% | 82.9% |
+| **F11** | **0.5%** | **86.7%** |
+
+Linhas de `p = 0.5` e `p = 0.8` para F1, F8 e F11 (erro médio · ω certo · passos médios):
+
+| n | p | arestas com `d ≤ 12` | F1 | F8 | F11 |
+|---|---|---|---|---|---|
+| 15 | 0.5 | 99.3% | 3.7% · 72.0% · 5644 | 0.1% · 97.0% · 6709 | 0.0% · 100.0% · 28265 |
+| 15 | 0.8 | 94.6% | 5.7% · 45.0% · 9214 | 1.9% · 40.0% · 18872 | 0.3% · 88.0% · 325666 |
+| 20 | 0.5 | 93.9% | 7.1% · 50.0% · 14538 | 0.3% · 59.0% · 19604 | 0.1% · 91.0% · 150952 |
+| 20 | 0.8 | 53.7% | 12.1% · 24.0% · 25437 | 3.8% · 23.0% · 71948 | 2.7% · 31.0% · 1.17e+6 |
+| 25 | 0.5 | 80.5% | 11.6% · 34.0% · 30813 | 0.6% · 45.0% · 48204 | 0.3% · 75.0% · 462002 |
+| 25 | 0.8 | 14.0% | 16.4% · 12.0% · 57120 | 4.8% · 15.0% · 213628 | 4.6% · 15.0% · 951968 |
+
+O que a medida mostra:
+
+- **Ganha quem usa mais do que a passada já sabe.** As formas sem memória extra (F1, F2, F5) ficam entre 4.3% e
+  8.9%. Com `cnt` (F6, F7), caem para 2.1% e 1.1%. Com a lista e os níveis baixos exatos (F8), caem para 0.8%.
+- **Prender entre as cotas de Bonferroni sempre ajudou.** F7 tem menos erro que F6 no resumo (1.1% contra 2.1%).
+- **O erro que sobra está no grafo denso.** Em `n = 25`, `p = 0.8`, só 14.0% das arestas têm `d ≤ 12`. Ali até F11
+  erra 4.6% e acerta ω em 15.0% dos grafos.
+- **ω é mais difícil que o total.** Em `n = 25`, `p = 0.5`, F8 erra 0.6% no total mas acerta ω em 45.0%. O topo
+  tem poucos cliques, espalhados em frações pelas arestas, e o corte `0.5` erra quando a fração cai perto dele.
+- **Custo.** F11 gasta mais que F8 (`951968` contra `213628` passos em `n = 25`, `p = 0.8`) e quase não ganha onde
+  o grafo é denso.
+
+**O que fica aberto.** Para tirar o erro do grafo denso, a próxima forma é deixar mais níveis exatos: `j = 4` exato
+pede contar, dentro dos vizinhos comuns, os padrões de não-arestas com até 4 vértices. É polinomial para cada nível
+fixo, e é a mesma escada de níveis do objeto deste lab (`lab.md`). Não testado.

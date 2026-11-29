@@ -833,7 +833,8 @@ Script: `experimentos/pascal-porcentagem-linha-barata.js`. Saídas:
 - `experimentos/pascal-porcentagem-linha-barata.saida.txt` (tabela principal, `seed = 1`, 100 grafos por linha);
 - `experimentos/pascal-porcentagem-linha-barata-exaustivo.saida.txt` (todos os grafos de até 7 vértices);
 - `experimentos/pascal-porcentagem-linha-barata-denso.saida.txt` (`n = 30, 40`, `seed = 2`, 20 grafos por linha);
-- `experimentos/pascal-porcentagem-linha-barata-partes.saida.txt` (o custo separado em consultas e escritas).
+- `experimentos/pascal-porcentagem-linha-barata-partes.saida.txt` (o custo separado em consultas e escritas), gerada por
+  `node pascal-porcentagem-linha-barata.js partes 7,10,15,20,25 0.3,0.5,0.8 100 1`.
 
 Os grafos são os mesmos do §13 e do §14: mesmo gerador, mesma semente por linha.
 
@@ -864,7 +865,8 @@ está nas tabelas.
   - Com `b = 0` ou `1`, soma direto na linha, ao custo de `b + 1`.
   - Com `b ≥ 2`, soma 1 num contador `(s, b)` daquela aresta.
   - No fim, cada aresta converte os seus contadores. O custo é o menor entre expandir cada contador (`b + 1` cada) e
-    Horner em `b`.
+    Horner em `b`. O código sempre roda Horner e cobra o menor dos dois. Isso vale como modelo: o algoritmo sabe os
+    contadores antes de escolher.
 
 **F20-grau** é a mesma coisa com a árvore SCT de Jain e Seshadhri. O pivô é o vértice de maior grau em `S`, e cada nó
 lê todos os pares de `S`, como um nó da LISTA lê os pares dos candidatos. Ela não tem garantia.
@@ -872,12 +874,14 @@ lê todos os pares de `S`, como um nó da LISTA lê os pares dos candidatos. Ela
 ### 15c. Proposição: F20 nunca gasta mais que a LISTA-linha
 
 **Proposição.** Para todo grafo e toda ordem dos vértices,
-`passos(F20) ≤ passos(LISTA-linha) − (número de folhas)`, no modelo do §14.
+`passos(F20) ≤ passos(LISTA-linha) − Σ_folhas (q + 1)`, no modelo do §14. Como `q + 1 ≥ 1`, em particular
+`passos(F20) ≤ passos(LISTA-linha) − (número de folhas)`.
 
 **Prova.** Usa `Λ` e a afirmação `Φ(S, 0) ≤ Λ(S)` do §14c.
 
 1. **LISTA = `C(n,2) + Σ_u Λ(N+(u))`.**
-   - A visita a `u` e as consultas de `u` contra os vértices maiores somam `n + C(n,2)`.
+   - Somadas sobre todos os `u`, as visitas aos vértices e as consultas de cada `u` contra os vértices maiores dão
+     `n + C(n,2)`.
    - Abaixo de `u`, a LISTA gasta `Λ(N+(u)) − 1`. O termo do clique vazio de `Λ` é `1 + C(s,2)`: as consultas do nível
      de baixo, mais 1, que é a visita a `u`, já contada.
 2. **As consultas de F20.** Em cada `S = N+(u)`, a árvore de F20 é a de F19. O custo `Φ` do §14c conta as consultas
@@ -933,7 +937,8 @@ vértices, em ordem natural, `2131019` grafos.
 
 **Denso e maior** (`pascal-porcentagem-linha-barata-denso.saida.txt`). Aqui a referência aresta por aresta, que monta
 cada clique, fica lenta demais. A conferência foi esta: F20 igual a F20-grau aresta por aresta, e a soma das linhas no
-nível `j` igual a `c_{j+2}·C(j+2,2)` da LISTA. Passou nos 120 grafos.
+nível `j` igual a `c_{j+2}·C(j+2,2)` da LISTA. Passou nos 120 grafos. Esta conferência é **mais fraca** que a de
+`n ≤ 25`: F20 e F20-grau escrevem pelo mesmo código de folha, e um erro que preserve a soma por nível passaria.
 
 | n | p | LISTA | LISTA-linha | F20 | F20-grau | saída | F20 < LISTA |
 |---|---|---|---|---|---|---|---|
@@ -993,12 +998,16 @@ Duas coisas que não achei nas seções lidas:
 - a cota `F20 ≤ LISTA-linha − (número de folhas)` com a árvore de pivô limitado a 1 ausente;
 - o jeito de escrever por `b` (direto até 1, contador a partir de 2).
 
+O resto do artigo não foi lido. Então esta nota não afirma que ele não traz essas coisas.
+
 ### 15h. Limites
 
 - **O modelo de custo é o do §14.** Não medi tempo de relógio nem memória. Os contadores por aresta ocupam memória que
   a LISTA não ocupa.
-- **A ordem dos vértices é a natural.** Os grafos são `G(n,p)` com seeds 1 e 2, mais todos os de até 7 vértices. Não
-  testei grafos estruturados.
+- **A ordem dos vértices é a natural** nas tabelas. Os grafos são `G(n,p)` com seeds 1 e 2, mais todos os de até 7
+  vértices. O revisor adversarial testou mais 2210 grafos: estruturados (completo, ciclo, roda, multipartido, união de
+  cliques e outros), `G(n,p)` com seed 777 em quatro ordens, e `n` até 30. Ele achou 0 linhas erradas e 0 violações da
+  cota [relato: revisor adversarial, `revisor15.js` no rascunho da sessão, não reexecutado por mim].
 - **Contra a LISTA, que só dá o total, F20 só ganha no denso** e em grafos bem pequenos e esparsos. A proposição é
   contra a LISTA-linha.
 - **F20 ainda está longe da saída.** Em `n = 40`, `p = 0.9`, a saída tem `12008` coeficientes, e F20 gastou `4003490`.

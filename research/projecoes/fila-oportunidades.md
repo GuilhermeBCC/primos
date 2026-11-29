@@ -12,7 +12,7 @@ atualizado_em: 2026-11-29
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 1030.
+Total: 1031.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -42,8 +42,8 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-1025 | `registro` | aberta | — | T-310 (RES-T-310 §4; confirmada por critico-T310-s1) | 2026-11-28 | [[research/oportunidades/OP-1025-licoes-gnfs-matrioska-md-linha-3-chama-o-gnfs-de-sub-exponen]] |
 | OP-1026 | `defeito` | aberta | — | T-310 (integrador-T310-s1, conferencia da correcao | 2026-11-28 | [[research/oportunidades/OP-1026-parecer-com-criterio-de-morte-disparado-severidade-bloqueant]] |
 | OP-1027 | `defeito` | aberta | — | arquiteto, aviso de OBJETIVOS.md em 2026-11-28 | 2026-11-28 | [[research/oportunidades/OP-1027-historico-js-grava-motivo-com-barra-vertical-sem-escapar-a-l]] |
-| OP-1028 | `defeito` | aberta | — | RC-T-311 e T-311/outbox/propostas.md | 2026-11-28 | [[research/oportunidades/OP-1028-sem-desfecho-nao-tem-comando-de-saida-e-a-justificativa-de-t]] |
 | OP-1032 | `pesquisa` | aberta | — | research/labs/clique-maximo-espacos/pascal-porcentagem-2026-11-28.md §14e | 2026-11-29 | [[research/oportunidades/OP-1032-ler-o-resto-de-jain-seshadhri-2020-pivoter-arxiv-2001-06784-]] |
+| OP-1033 | `pesquisa` | aberta | — | OP-681 (sem_desfecho), entrada 7 do log; T-315; DEC-010, DEC-013, DEC-014 | undefined | [[research/oportunidades/OP-1033-medir-se-op-681-morre-por-refutacao-ou-por-resposta-a-catrac]] |
 | OP-826 | `defeito` | aberta | — | T-216 (varredura ampla, tabelas/v0-menos-v2.md) | 2026-10-04 | [[research/oportunidades/OP-826-portao-precedencia-js-normalizar-troca-letra-grega-pelo-nome]] |
 | OP-827 | `defeito` | aberta | — | T-217 (agente-3, zelador, 2026-10-04), passo (3) das Instrucoes; Z-091 item OP-408 | 2026-10-04 | [[research/oportunidades/OP-827-op-408-esta-aceita-com-o-criterio-de-morte-disparado-pela-le]] |
 | OP-828 | `defeito` | aberta | — | Z-092, promovido por agente-3 (zelador) em T-217, 2026-10-04 | 2026-10-04 | [[research/oportunidades/OP-828-o-ato-aceita-encerrada-que-t-217-escreve-para-o-revisor-inte]] |
@@ -631,6 +631,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-1018 | `defeito` | encerrada | — | T-305 e T-306 (integrador encerrou OP-1010, OP-1012, OP-1000, OP-982 a partir de aberta; medido por grep estado nos .md e leitura de oportunidades.js:378-410) | 2026-11-27 | [[research/oportunidades/OP-1018-oportunidades-js-encerrar-aceita-qualquer-estado-de-origem-a]] |
 | OP-102 | `defeito` | encerrada | **movida** | T-040 (agente-2, revisor-critico), achado 1 de RC-T-040 | 2026-08-15 | [[research/oportunidades/OP-102-divisao-sim-talvez-do-lote-sato-s4-nao-segue-a-assinatura-qu]] |
 | OP-1020 | `pesquisa` | encerrada | — | dono (chat 2026-11-27) + busca do arquiteto | 2026-11-27 | [[research/oportunidades/OP-1020-google-research-cogentic-gemini-4-publicou-fatoracao-incondi]] |
+| OP-1028 | `defeito` | encerrada | — | RC-T-311 e T-311/outbox/propostas.md | 2026-11-28 | [[research/oportunidades/OP-1028-sem-desfecho-nao-tem-comando-de-saida-e-a-justificativa-de-t]] |
 | OP-1029 | `defeito` | encerrada | — | integrador-T311-s1: tarefas.js transition concluida T-311 recusou QUORUM_N3_INSUFICIENTE; catraca-normativa.js quorum --id T-311 deu 1 linhagem com papel | 2026-11-28 | [[research/oportunidades/OP-1029-t-311-nao-conclui-quorum-de-nivel-3-conta-arquivos-tocados-p]] |
 | OP-103 | `defeito` | encerrada | — | T-040 (agente-2, revisor-critico), achado 2 de RC-T-040 | 2026-08-15 | [[research/oportunidades/OP-103-comentario-do-conserto-de-op-095-afirma-que-propriedade-md-n]] |
 | OP-1030 | `defeito` | encerrada | — | sub-orq-c integrador T-312; parecer RC-T-312 achado 1, medido por sub-orq-b com linhagensDaTarefa | 2026-11-28 | [[research/oportunidades/OP-1030-rotulode-nao-normaliza-acento-critico-com-acento-e-sub-criti]] |

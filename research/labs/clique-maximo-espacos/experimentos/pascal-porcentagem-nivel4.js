@@ -75,4 +75,19 @@ if (require.main === module) {
   }
   console.log(`nivel j=4: formula certa em ${certas} de ${arestas} arestas (300 grafos, n em {12,14,16}, p em {0.3,0.5,0.8,0.9})`);
   for (const x of ruins) console.log('ERRADA:', JSON.stringify(x));
+  // 2o teste: H sorteado direto (m de 4 a 16, densidade de H uniforme em [0,1], rotulos nao contiguos),
+  // para cobrir H denso e com muitos K4, que G(n,p) com n <= 16 quase nao produz.
+  let certas2 = 0, total2 = 0;
+  for (let g = 0; g < 3000; g++) {
+    const m = 4 + Math.floor(rand() * 13), q = rand(), rot = []; let x = 0;
+    for (let i = 0; i < m; i++) { x += 1 + Math.floor(rand() * 3); rot.push(x); }
+    const B = Array.from({ length: m }, () => Array(m).fill(false)), lista = [];
+    for (let i = 0; i < m; i++) for (let k = i + 1; k < m; k++) if (rand() < q) { B[i][k] = B[k][i] = true; lista.push([rot[i], rot[k]]); }
+    let direto = 0;
+    for (let a = 0; a < m; a++) for (let b = a + 1; b < m; b++) if (!B[a][b])
+      for (let c = b + 1; c < m; c++) if (!B[a][c] && !B[b][c])
+        for (let y = c + 1; y < m; y++) if (!B[a][y] && !B[b][y] && !B[c][y]) direto++;
+    total2++; if (Math.abs(nivel4(m, lista).L4 - direto) < 1e-9) certas2++;
+  }
+  console.log(`nivel j=4, H sorteado direto: formula certa em ${certas2} de ${total2} casos (m de 4 a 16, densidade de H em [0,1])`);
 }

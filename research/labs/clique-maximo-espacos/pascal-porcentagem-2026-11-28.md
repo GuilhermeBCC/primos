@@ -407,7 +407,10 @@ o custo depende de `d`, e não de `C(m,4)`. No grafo denso, `d` é pequeno perto
 
 **Conferência.** `node experimentos/pascal-porcentagem-nivel4.js` compara a fórmula com a contagem direta dos
 4-cliques dentro dos vizinhos comuns. Saída (`experimentos/pascal-porcentagem-nivel4.saida.txt`): `nivel j=4: formula
-certa em 17333 de 17333 arestas (300 grafos, n em {12,14,16}, p em {0.3,0.5,0.8,0.9})`.
+certa em 17333 de 17333 arestas (300 grafos, n em {12,14,16}, p em {0.3,0.5,0.8,0.9})`. Esse primeiro teste quase
+só produz `H` esparso, porque em `G(n,p)` com `n ≤ 16` os vizinhos comuns são poucos. O revisor pediu um teste com `H`
+denso, e o mesmo script tem um segundo teste que sorteia `H` direto. Saída: `nivel j=4, H sorteado direto: formula
+certa em 3000 de 3000 casos (m de 4 a 16, densidade de H em [0,1])`.
 
 **As formas novas** (em `experimentos/pascal-porcentagem-formas.js`):
 
@@ -419,7 +422,9 @@ certa em 17333 de 17333 arestas (300 grafos, n em {12,14,16}, p em {0.3,0.5,0.8,
 
 **Resultado.** Fonte: `experimentos/pascal-porcentagem-formas.saida.txt`, rodado de novo com as mesmas seeds. As
 linhas de F1 a F11 saíram iguais às da rodada do §10 (`diff` das linhas `F1`–`F11` contra a cópia anterior: sem
-diferença).
+diferença). É uma seed só (`seed = 1`). Os **passos** vêm do modelo de custo do script: a passada contada laço a laço,
+mais uma fórmula para a leitura final de cada forma. Não é tempo medido, e para F12–F15 o modelo conta por baixo
+(as chamadas de `C(a,b)` e parte do laço de pares do `C4` não entram).
 
 Resumo (média das 15 linhas):
 
@@ -445,11 +450,13 @@ O que a medida mostra:
 
 - **O nível 4 exato tira erro do total em todas as quatro linhas acima.** Em `n = 25`, `p = 0.8`, o erro cai de 4.8%
   (F8) para 3.0% (F13).
-- **No grafo médio, F13 ganha da F11 gastando menos.** Em `n = 25`, `p = 0.5`, F13 acerta ω em 89.0% com `67604`
-  passos, e F11 acerta em 75.0% com `462002`.
-- **A calibração pelo nível 4 (F13) ajudou mais que só a cadeia (F12)** no resumo: 0.4% contra 0.5% de erro e 84.4%
-  contra 83.1% de ω.
-- **No grafo denso, ω não melhorou.** Em `n = 25`, `p = 0.8`, todas as formas acertam ω em 15.0%. O erro do total caiu,
+- **Em `p = 0.5`, F13 ganha da F11 gastando menos passos (pelo modelo).** Em `n = 25`, `p = 0.5`, F13 acerta ω em
+  89.0% com `67604` passos, e F11 acerta em 75.0% com `462002`. **Em `p = 0.8` não:** em `n = 20`, F11 acerta ω em
+  31.0% e F13 em 23.0%.
+- **Calibrar pelo nível 4 (F13) deu pouco a mais que só a cadeia (F12)** no resumo: 0.4% contra 0.5% de erro, e 84.4%
+  contra 83.1% de ω. A diferença de erro está no arredondamento, com uma seed só. F12 sozinha não supera a F11 em ω
+  (83.1% contra 86.7%).
+- **No grafo denso, ω não melhorou.** Em `n = 25`, `p = 0.8`, as formas F8 a F15 acertam ω em 15.0%. O erro do total caiu,
   mas o topo continua errado. O pedido era tirar o erro do grafo denso: o total melhorou, e ω não.
 
 **Por que ω não melhora no denso (leitura, não medida).** ω está nos níveis de cima. O nível 4 exato corrige `j ≤ 4`

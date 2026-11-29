@@ -1,3 +1,4 @@
 comando: node pascal-porcentagem-nivel4.js (Node v26.7.0)
 
 nivel j=4: formula certa em 17333 de 17333 arestas (300 grafos, n em {12,14,16}, p em {0.3,0.5,0.8,0.9})
+nivel j=4, H sorteado direto: formula certa em 3000 de 3000 casos (m de 4 a 16, densidade de H em [0,1])

@@ -177,6 +177,7 @@ function linhas(e, M) {
   const n4 = nivel4(m, lista);
   for (const f of ['F12', 'F13', 'F14', 'F15']) custo[f] += n4.passos + 2 * d * m;
   for (const f of ['F12', 'F13']) { for (let j = 0; j <= Math.min(3, M); j++) L[f][j] = L.F8[j]; if (M >= 4) L[f][4] = Math.max(0, n4.L4); }
+  // se F7[4] = 0 a razao fica 1 (sem calibracao); quantas arestas caem nisso nao foi contado
   const r = L.F7[4] > 0 ? (M >= 4 ? L.F12[4] / L.F7[4] : 1) : 1;
   for (let j = 5; j <= M; j++) {
     const teto = j <= m ? (m - j + 1) / j : 0;

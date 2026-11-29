@@ -4,7 +4,7 @@
 // estado_documental: rascunho
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-11-28
-// atualizado_em: 2026-11-28
+// atualizado_em: 2026-11-29
 
 // Uma passada pelos pares: cada par {x,y} e lido UMA vez.
 // Pedido do Guilherme (2026-11-28): "temos que passar apenas uma vez por cada aresta" -> versao aproximada (R3).
@@ -26,7 +26,7 @@
 //        s = pares de nao-arestas distantes com um vertice em comum = soma_v C(cnt[v],2)
 //        t = pares sem vertice em comum = C(d,2) - s
 //        (inclusao-exclusao da R4 cortada na 2a ordem, como Bonferroni)
-//   R5m: o menor entre R3p e R5 em cada nivel (R3p tende a sobrar, R5 a faltar; medir, nao supor)
+//   R5m: o menor entre R3p e R5 em cada nivel (R5 e cota de cima de Bonferroni e sobra; medido)
 // Exato: gera cada clique uma vez (crescer), por tamanho.
 // Passo = 1 consulta de adjacencia ou 1 conta num nivel/contador. Contado por formula das iteracoes.
 

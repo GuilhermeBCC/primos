@@ -1,0 +1,3 @@
+comando: node pascal-porcentagem-conferir-j3.js (Node v26.7.0)
+
+nivel j=3: formula certa em 10658 de 10658 arestas

@@ -204,7 +204,9 @@ Média de 100 grafos `G(n,p)` por linha:
 O que a tabela mostra:
 
 - **R1, R2 e R3 crescem devagar.** Cada aresta olha os outros vértices e faz até `n-1` contas por vértice que
-  falta. Isso dá no máximo da ordem de `n^4` passos. Mas elas **erram** (§4b).
+  falta, e a R3 ainda faz até `n-1` contas por não-aresta distante, que podem ser da ordem de `n²`. Isso dá um
+  polinômio em `n`: até a ordem de `n^5` na R3, pela dedução (`n²` arestas × `n³` contas). A tabela não mede o
+  expoente. Mas elas **erram** (§4b).
 - **A R4 explode.** O número de passos dela é `2^d` por aresta, com `d` = não-arestas distantes. Em `n = 25`,
   `p = 0.5`, a média já é `3.70e+16` passos, e a média é puxada pelas arestas com `d` grande ("maior R4").
 - **A R4 perde até para a lista simples.** Em todas as 15 linhas do arquivo, "crescer" dá menos passos que a R4. A
@@ -220,12 +222,15 @@ Pedido do Guilherme (2026-11-28): *"temos que passar apenas uma vez por cada are
 argumento abaixo: a versão **aproximada**, do jeito da R3.
 
 **Por que uma passada exata não é o alvo.** Uma regra com uma passada, pouca conta por par e resposta sempre certa
-daria ω em tempo polinomial (Proposição 3). O `lab.md` registra que decidir o clique é NP-completo. Então essa regra
+daria todos os `c_k` em tempo polinomial, e com eles `ω = max{k : c_k > 0}`. O `lab.md` registra que decidir o clique é NP-completo. Então essa regra
 provaria P = NP. Este é um argumento, não uma medida: ele diz que uma passada com custo polinomial erra em algum grafo
 ou só vale numa família.
 
 **A passada.** Script: `experimentos/pascal-porcentagem-uma-passada.js`. Mesmo formato da parte 1 de
-[[research/labs/clique-maximo-espacos/algoritmo-em-construcao.md]]:
+[[research/labs/clique-maximo-espacos/algoritmo-em-construcao.md]]. **O que "uma vez" quer dizer aqui:** o laço de
+fora visita cada par uma vez só. Mas cada não-aresta, ao ser visitada, **consulta outros pares** (as arestas `(x,w)`
+em (a) e os pares dentro dos vizinhos comuns em (b)). Então um mesmo par é consultado várias vezes no total, e a
+coluna "passos / C(n,2)" da saída mostra isso: de `24.4` a `185.7` consultas por par.
 
 ```
 para cada par {x,y}, uma vez só:            # 1 passo para olhar se é aresta
@@ -265,7 +270,9 @@ O que a tabela mostra:
 
 - **A passada reproduz a R3.** A coluna `R3p=R3?` do arquivo dá `200/200` nas 15 linhas. A R3 cabe numa passada
   pelos pares.
-- **É barata.** Em `n = 25`, `p = 0.5`, a média foi `38669` passos. A R4 deu `3.70e+16` (§8).
+- **É barata.** Em `n = 25`, `p = 0.5`, a média foi `38669` passos. A R4 deu `3.70e+16` (§8). Os dois scripts
+  contam passos com modelos um pouco diferentes (a R3 do §8 deu `103827` na mesma linha), então a comparação vale
+  pela ordem de grandeza, não pelo valor exato.
 - **A segunda ordem sozinha (R5) piora.** Corte de Bonferroni que termina num termo `+` sobra, e em `n = 25`,
   `p = 0.8`, o erro médio passa de `34250%`.
 - **O menor dos dois (R5m) é o melhor dos três** em todas as 15 linhas do arquivo.
@@ -305,7 +312,8 @@ sessão `[NÃO LIDO]`.
 | F11 | exata se `d ≤ 12`, senão F8 | a lista |
 
 `tri` = triângulos de não-arestas distantes. Em F10 e F11, uma aresta custa no máximo `2^12·(m+1)` termos, então a
-leitura final continua polinomial em `n` para o corte fixo `12`.
+leitura final tem custo limitado por uma constante vezes `m` por aresta. Elas só são exatas nas arestas com
+`d ≤ 12`. Os custos de F8, F9 e F11 são estimados por fórmula no script, não contados laço a laço.
 
 **Conferência do nível `j = 3` de F8.** Comando: `node experimentos/pascal-porcentagem-conferir-j3.js`. Saída: `nivel j=3: formula certa em 10658 de 10658 arestas` (300 grafos com `n = 12`).
 Prova curta: um `S` de 3 vértices tem 0, 1, 2 ou 3 pares distantes dentro. Pela inclusão-exclusão, o número sem
@@ -344,7 +352,11 @@ O que a medida mostra:
 
 - **Ganha quem usa mais do que a passada já sabe.** As formas sem memória extra (F1, F2, F5) ficam entre 4.3% e
   8.9%. Com `cnt` (F6, F7), caem para 2.1% e 1.1%. Com a lista e os níveis baixos exatos (F8), caem para 0.8%.
-- **Prender entre as cotas de Bonferroni sempre ajudou.** F7 tem menos erro que F6 no resumo (1.1% contra 2.1%).
+  Isso vale para o **total**. Para ω, a média esconde linhas ruins: F8 acerta ω menos que F1 em `n = 15, p = 0.8`
+  (40.0% contra 45.0%) e em `n = 20, p = 0.8` (23.0% contra 24.0%). A média de "ω certo" também mistura as linhas de
+  `n = 7` e `n = 10`, em que quase todas as formas ficam perto de 100%.
+- **Prender entre as cotas de Bonferroni ajudou nas 15 linhas medidas.** F7 tem menos erro que F6 no resumo
+  (1.1% contra 2.1%).
 - **O erro que sobra está no grafo denso.** Em `n = 25`, `p = 0.8`, só 14.0% das arestas têm `d ≤ 12`. Ali até F11
   erra 4.6% e acerta ω em 15.0% dos grafos.
 - **ω é mais difícil que o total.** Em `n = 25`, `p = 0.5`, F8 erra 0.6% no total mas acerta ω em 45.0%. O topo

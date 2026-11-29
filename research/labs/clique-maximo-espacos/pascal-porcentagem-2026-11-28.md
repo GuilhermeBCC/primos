@@ -1015,3 +1015,142 @@ O resto do artigo não foi lido. Então esta nota não afirma que ele não traz 
 - **F20 ainda está longe da saída.** Em `n = 40`, `p = 0.9`, a saída tem `12008` coeficientes, e F20 gastou `4003490`.
   Ninguém mostrou quanto mais barato dá para ir.
 - **Precisão.** `Number`, exato abaixo de `2^53`. Até `n = 25` as linhas bateram com a referência, inteiras.
+
+## 16. A linha inteira mais barata que a lista também no esparso
+
+Pedido do Guilherme (2026-11-29): *"agora deixe mais barata que a lista também no esparso"*.
+
+Script: `experimentos/pascal-porcentagem-linha-esparso.js`. Saídas:
+
+- `experimentos/pascal-porcentagem-linha-esparso.saida.txt` (tabela principal, `seed = 1`, 100 grafos por linha);
+- `experimentos/pascal-porcentagem-linha-esparso-exaustivo.saida.txt` (todos os grafos de até 7 vértices);
+- `experimentos/pascal-porcentagem-linha-esparso-maior.saida.txt`, gerada por
+  `node pascal-porcentagem-linha-esparso.js 30,40,60 0.1,0.2,0.3 20 2`.
+
+A comparação aqui é contra a **LISTA** que só dá o total, a mesma do §14. É a comparação que F20 perdia no esparso.
+
+### 16a. Onde F20 perdia
+
+Pelo §15e, no esparso F20 faz quase as mesmas consultas da LISTA, mas escreve mais. A LISTA escreve 1 número por
+clique. A linha inteira tem de pôr cada triângulo nas suas 3 arestas. Com 25 vértices e `p = 0.3`, a própria resposta
+já tem mais números do que a LISTA visita: `saída` 208 no §15d, contra 191 visitas da LISTA no §15e.
+
+### 16b. F21: duas mudanças
+
+1. **Os níveis 0, 1 e 2 não passam por folha.**
+   - Cada consulta do 2º nível que acha um triângulo **anota** a descoberta nas 3 arestas dele.
+   - Cada consulta do 3º nível que acha um K4 anota nas 6 arestas.
+   - No fim, cada aresta escreve `L[0] = 1`, `L[1]` e `L[2]`, uma vez cada. As escritas desses níveis ficam iguais ao
+     tamanho da resposta.
+   - Os cliques de 5 ou mais vértices continuam pela árvore de F19 e pelas folhas de Pascal do §15, só com os termos
+     desse tamanho.
+2. **A ordem dos vértices.**
+   - Depois de ler o grafo no 1º nível, F21 compara duas ordens: a natural e a de grau crescente.
+   - Fica com a que tem menos pares a consultar no 2º nível, `Σ_u C(d+(u), 2)`.
+   - Na ordem escolhida, as consultas dos três primeiros níveis são exatamente as da LISTA naquela ordem.
+
+**O que o modelo do §14 não cobra, e F21 usa.** Isto tem de ficar à vista, porque o ganho depende disso.
+
+- **Anotar** não é consulta nem escrita de coeficiente. É o mesmo tipo de passo da LISTA ao guardar o vértice achado
+  na lista do filho, que o modelo nunca cobrou. A diferença é a quantidade: a LISTA guarda 1 por sucesso, e F21 anota
+  até 3 (triângulo) ou 6 (K4).
+- **Ordenar e escolher a ordem** usam as listas de vizinhos já lidas no 1º nível. No código, a escolha lê a matriz,
+  mas só repete informação que o 1º nível já leu. Não conta em nenhum dos modelos.
+
+Por isso a tabela mostra três custos:
+
+- o modelo do §14;
+- o mesmo, cobrando `n` pela ordenação quando F21 troca a ordem (`F21+n`);
+- o **modelo estrito**: 1 também por anotação e por vértice guardado em lista, nos dois métodos. Na LISTA, isso é 1 por
+  `novo.push`.
+
+### 16c. Resultado
+
+**Tabela principal** (`pascal-porcentagem-linha-esparso.saida.txt`), linhas esparsas. Passos médios:
+
+| n | p | LISTA | F21 | F21+n | LISTA/F21 | F21 < LISTA | F21+n < LISTA | LISTA estrito | F21 estrito |
+|---|---|---|---|---|---|---|---|---|---|
+| 7 | 0.1 | 30 | 23 | 25 | 1.304 | 100/100 | 99/100 | 33 | 26 |
+| 7 | 0.2 | 34 | 26 | 30 | 1.276 | 100/100 | 91/100 | 38 | 31 |
+| 7 | 0.3 | 38 | 31 | 35 | 1.233 | 98/100 | 76/100 | 46 | 41 |
+| 10 | 0.1 | 61 | 50 | 55 | 1.215 | 100/100 | 96/100 | 65 | 55 |
+| 10 | 0.2 | 70 | 58 | 66 | 1.202 | 100/100 | 86/100 | 79 | 70 |
+| 10 | 0.3 | 83 | 73 | 82 | 1.137 | 100/100 | 53/100 | 100 | 101 |
+| 15 | 0.1 | 137 | 120 | 133 | 1.140 | 100/100 | 89/100 | 149 | 134 |
+| 15 | 0.2 | 163 | 144 | 159 | 1.127 | 100/100 | 73/100 | 187 | 179 |
+| 15 | 0.3 | 207 | 190 | 205 | 1.091 | 97/100 | 59/100 | 251 | 273 |
+| 20 | 0.1 | 244 | 219 | 239 | 1.111 | 100/100 | 90/100 | 265 | 244 |
+| 20 | 0.2 | 306 | 280 | 300 | 1.093 | 100/100 | 71/100 | 354 | 357 |
+| 20 | 0.3 | 409 | 386 | 406 | 1.060 | 95/100 | 53/100 | 498 | 583 |
+| 25 | 0.1 | 381 | 349 | 374 | 1.091 | 100/100 | 88/100 | 414 | 389 |
+| 25 | 0.2 | 490 | 454 | 479 | 1.078 | 100/100 | 84/100 | 565 | 583 |
+| 25 | 0.3 | 732 | 688 | 713 | 1.065 | 96/100 | 74/100 | 898 | 1110 |
+
+- **As linhas de F21 saíram iguais às montadas pela LISTA**, aresta por aresta, em todos os 2500 grafos da tabela, que
+  inclui também `p = 0.5` e `p = 0.8`.
+- **No modelo do §14, a média de F21 ficou abaixo da LISTA nas 15 linhas esparsas.** Cobrando `n` pela ordenação,
+  também nas 15, mas por pouco: em `n = 10`, `p = 0.3`, ficou `82` contra `83`.
+- **O ganho é pequeno.** A razão LISTA/F21 vai de 1.060 a 1.304. Nesta tabela ela cai quando `n` ou `p`
+  sobem, mas na tabela maior não é assim: com `n = 60` e `p = 0.3`, ela volta a `1.120`.
+- **No modelo estrito, F21 perde com `p = 0.3`** em toda linha com `n ≥ 10`. Com 25 vértices, F21 fica em `1110` e a
+  LISTA em `898`. Com `p = 0.1`, F21 fica abaixo em todas as linhas. Com `p = 0.2`, ganha com `n ≤ 15` e perde com
+  `n = 20` e `25`. **O ganho no esparso vem de não cobrar as anotações.**
+- **Fora do esparso, F21 não serve.**
+  - Com `p = 0.8`, perde da LISTA em toda linha, por exemplo `119252` contra `61541` em `n = 25`.
+  - Com `p = 0.5`, ganha com `n ≤ 20` e perde com `n = 25`.
+  - No denso, o método é F20 (§15).
+
+**Maior** (`pascal-porcentagem-linha-esparso-maior.saida.txt`, 20 grafos por linha):
+
+| n | p | LISTA | F21 | F21+n | F21 < LISTA | F21+n < LISTA |
+|---|---|---|---|---|---|---|
+| 30 | 0.1 | 562 | 519 | 549 | 20/20 | 20/20 |
+| 30 | 0.2 | 736 | 689 | 719 | 20/20 | 15/20 |
+| 30 | 0.3 | 1197 | 1129 | 1159 | 20/20 | 19/20 |
+| 40 | 0.1 | 1014 | 947 | 987 | 20/20 | 19/20 |
+| 40 | 0.2 | 1531 | 1424 | 1464 | 20/20 | 20/20 |
+| 40 | 0.3 | 2534 | 2340 | 2380 | 20/20 | 20/20 |
+| 60 | 0.1 | 2375 | 2256 | 2316 | 20/20 | 19/20 |
+| 60 | 0.2 | 4008 | 3748 | 3808 | 20/20 | 20/20 |
+| 60 | 0.3 | 7995 | 7136 | 7196 | 20/20 | 20/20 |
+
+- Linhas exatas nos 180 grafos.
+- F21 ficou abaixo da LISTA em `180` de `180` grafos. Cobrando `n`, em `172` de `180`.
+
+**Todos os grafos pequenos** (`pascal-porcentagem-linha-esparso-exaustivo.saida.txt`): `2131019` grafos de 1 a 7
+vértices, todas as densidades juntas.
+
+- Linhas erradas: `0`.
+- Modelo do §14: F21 abaixo da LISTA em `1855346`, igual em `74694`, acima em `200979`.
+- O pior caso é o `K_7`, o mais denso: LISTA `247`, F21 `388`.
+- Cobrando `n`: abaixo em `746850`. Modelo estrito: abaixo em `524925`.
+
+### 16d. O que isto mostra
+
+- **No modelo de custo que o lab vinha usando, a linha inteira ficou mais barata que a lista também no esparso.** Ela
+  ganha na média de toda linha esparsa testada, de 7 a 60 vértices.
+- **O ganho, pela razão LISTA/F21, vai de 1.053 a 1.304.** Ele vem de duas coisas baratas: escrever os níveis baixos
+  uma vez só e escolher uma ordem melhor. Não vem de uma ideia nova de contagem.
+- **Ele não sobrevive ao modelo estrito com `p = 0.3`**, nem com `p = 0.2` e `n ≥ 20`. A dedução: cada triângulo
+  custa à LISTA 1 vértice guardado, e à F21 3 anotações. Se a anotação for cobrada, a linha inteira volta a perder no
+  esparso.
+- **Nenhuma proposição aqui.** O resultado é medido. Não há garantia grafo a grafo: no exaustivo, F21 ficou acima da
+  LISTA em `200979` grafos. O pior é o `K_7` [hipótese: a maioria dos que ficaram acima é densa; não separei o
+  exaustivo por densidade].
+
+### 16e. Precedência
+
+Ordenar os vértices por grau para listar triângulos com menos consultas é clássico: Chiba e Nishizeki, 1985.
+[NÃO LIDO nesta sessão — citado de memória; conferir a referência antes de usar.] Anotar cada triângulo nas suas
+arestas é o jeito comum de contar triângulos por aresta. Nenhuma das duas mudanças é nova. O que esta seção traz é só
+a medida no modelo do lab.
+
+### 16f. Limites
+
+- **O ganho depende do modelo.** Este é o ponto principal, e está em §16b e §16d.
+- **Duas ordens só.** F21 escolhe entre a natural e a de grau crescente. Não guardei medida da ordem por degeneração
+  [relato: rascunho desta sessão, não guardado: ela reduz mais as consultas, mas custa mais para calcular se o
+  cálculo for cobrado].
+- **Só `G(n,p)`**, com seeds 1 e 2, e todos os grafos de até 7 vértices. Não testei grafos estruturados nem grafos
+  esparsos de verdade, com grau médio fixo e `n` grande.
+- **F21 e F20 são métodos para regimes diferentes.** Não juntei os dois numa regra que escolha pela densidade.

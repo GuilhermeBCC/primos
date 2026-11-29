@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/FLUXO.md` §9.
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-11-29 | sistema | T-316 outbox/resultado.md e outbox/tabelas/matriz-edicoes.tsv | criacao | achado em T-316 outbox/resultado.md e outbox/tabelas/matriz-edicoes.tsv: a catraca de nivel 3 aceita enfraquecimento por adicao nas quatro condicoes da barra e na lista do dono: 14 edicoes aditivas passaram em copia (T-316) | e1a25548cb68 |
+| 2 | 2026-11-29 | agente-cientifico | T-316 | extensao | Corpo preenchido por sub-orq-r a partir das medicoes de T-316 (matriz-edicoes.tsv e quorum-e-laco.tsv); sem alterar tipo, estado nem papel_alvo. | 8a4cf3c7ec6e |

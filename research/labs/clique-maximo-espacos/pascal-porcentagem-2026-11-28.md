@@ -541,3 +541,73 @@ não-arestas. Ali a ramificação abriu 4.420.631 nós `[relato: revisor adversa
 separar em componentes resolveria esse caso. O lab já tem um algoritmo exato de ω (a escada:
 `grep -n "algoritmo exato" estado-do-lab-2026-11-24.md` acha a linha 29). **Pendência:** comparar F16 com a escada.
 
+
+## 13. Níveis do meio exatos: a linha inteira exata
+
+Pedido do Guilherme (2026-11-29): *"deixe os níveis do meio exatos também"*.
+
+**O que muda.** Com todos os níveis exatos, a linha da aresta é o polinômio de independência de `H`:
+`L(x) = I(H; x) = Σ_j L[j]·x^j`. No lab, `C(G) = I(complemento de G; x)` já é a base de
+`experimentos/aresta-pascal-ausentes.js` (linha 10 do cabeçalho). Aqui é o mesmo polinômio, só que dentro dos vizinhos
+comuns de cada aresta.
+
+**Como calcular.** Script: `experimentos/pascal-porcentagem-meio.js`.
+
+- Os vértices sem não-aresta entram como `(1+x)^isolados`, uma linha de Pascal.
+- Se `H` se parte em componentes, multiplicam-se os polinômios das partes. Isso conserta o caso ruim do §12.
+- Numa parte sem aresta, o polinômio é `(1+x)^tamanho`. Senão, ramifica-se no vértice `v` de maior grau:
+  `I(H) = I(H − v) + x·I(H − v − vizinhos de v)`.
+- Guarda-se na memória o resultado de cada conjunto de vértices já visto, dentro da mesma aresta.
+
+O topo do §12 vem junto: é o grau do polinômio, e `L[topo]` é o coeficiente de cima.
+
+**Conferência.** `node experimentos/pascal-porcentagem-meio.js` compara a linha inteira com a contagem direta dos
+cliques dentro dos vizinhos comuns. Saída (`experimentos/pascal-porcentagem-meio.saida.txt`; o tempo em ms foi tirado da
+saída gravada, porque muda a cada execução):
+
+- `linha inteira exata, arestas de G(n,p): certa em 34670 de 34670 arestas (300 grafos, n em {14,18,22}, p em {0.5,0.7,0.8,0.9})`;
+- `linha inteira exata, H sorteado direto: certa em 3000 de 3000 casos (m de 1 a 18, densidade de H em [0,1])`;
+- `H esparso com m=60 e 113 nao-arestas: 12601 nos, topo=29`. É um caso do mesmo tipo que o revisor montou no §12 (lá,
+  sem componentes, 4.420.631 nós `[relato: revisor]`). Não é o mesmo grafo, então os dois números não são comparáveis
+  um a um.
+
+**A forma nova.** F18 = linha inteira exata, em `experimentos/pascal-porcentagem-formas.js`. A rodada também passou a
+mostrar, no cabeçalho de cada bloco, os passos de **LISTA**: o exato de referência, que gera cada clique uma vez, com as
+consultas de adjacência contadas.
+
+**Resultado.** Fonte: `experimentos/pascal-porcentagem-formas.saida.txt`, mesmas seeds (`seed = 1`). As linhas de F1 a
+F17 saíram iguais às da rodada do §12 (`diff` das linhas `F1`–`F17` contra `git show addfb531:<este arquivo>`: sem
+diferença).
+
+- **F18 deu 0.0% de erro médio e 0.0% de erro máximo em cada uma das 15 linhas, e ω certo em 100.0%.** Isso é por
+  construção, e o teste confirma a implementação.
+- **F18 gastou menos passos que F16 em todas as 15 linhas, e menos que F13 nas linhas densas.** Em `n = 25`,
+  `p = 0.8`: F18 `227532`, F16 `459333`, F13 `330445`.
+
+Passos médios, F18 contra LISTA:
+
+| n | p = 0.3 | p = 0.5 | p = 0.8 |
+|---|---|---|---|
+| 7 | 417 · 24 | 473 · 30 | 804 · 57 |
+| 10 | 1383 · 56 | 1723 · 83 | 3291 · 249 |
+| 15 | 5141 · 149 | 7153 · 271 | 18039 · 1743 |
+| 20 | 12934 · 299 | 20132 · 655 | 70691 · 7137 |
+| 25 | 26656 · 542 | 47808 · 1412 | 227532 · 33889 |
+
+**LISTA gastou menos que F18 em todas as 15 linhas.** Os dois modelos de custo não são iguais: LISTA conta só as
+consultas de adjacência, e F18 conta a passada mais a leitura final. Mesmo assim, a distância passa de 6 vezes em todas
+as linhas.
+
+**Por que a linha exata perde para a lista (dedução).** Cada clique de `k` vértices aparece na linha de **cada uma** das
+suas `C(k,2)` arestas. Então, somando as linhas, cada clique é contado `C(k,2)` vezes, e a lista conta cada um uma vez.
+Além disso, a passada pelos pares custa da ordem de `n³` mesmo num grafo com poucos cliques. Contar pela aresta repete
+trabalho que a contagem global (`aresta-pascal-ausentes.js`, um polinômio só para o grafo inteiro) não repete.
+
+**Onde isto deixa a linha do §1 ao §13.**
+
+- Exata em todos os níveis, a regra de porcentagem do Guilherme vira um contador exato de cliques. Ela dá o número por
+  tamanho, ω e quantos cliques máximos existem.
+- Ela fica mais cara que listar os cliques, porque cada clique é contado uma vez por aresta.
+- O que a linha da aresta guarda de próprio é a **informação local**: quanto de cada tamanho passa por cada aresta.
+  Isso é o que o Guilherme perguntou no início ("quanto de informação fica em cada aresta"), e agora sai exato.
+- Para **achar** ω mais rápido, o lugar da comparação é a escada do lab (pendência do §12), não a lista.

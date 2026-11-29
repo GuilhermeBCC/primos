@@ -822,4 +822,185 @@ Cada ausente tira desse Pascal a parte que quebra. O que sobra são linhas de Pa
 - **Precisão.** Os coeficientes são `Number` e ficam exatos enquanto estão abaixo de `2^53`. Nestes testes as contagens
   de F19 bateram, inteiras, com as da LISTA.
 - **F19 não dá a linha inteira `L_e` de cada aresta, só a fatia `R_e`.** Para a pergunta do §1 ("quanto passa por cada
-  aresta"), ainda é preciso o F18 do §13, que custa mais que a lista.
+  aresta"), ainda é preciso o F18 do §13, que custa mais que a lista. O §15 monta essa linha inteira mais barato.
+
+## 15. A linha inteira, mais barata que a lista
+
+Pedido do Guilherme (2026-11-29): *"agora deixe a linha inteira da aresta mais barata que a lista"*.
+
+Script: `experimentos/pascal-porcentagem-linha-barata.js`. Saídas:
+
+- `experimentos/pascal-porcentagem-linha-barata.saida.txt` (tabela principal, `seed = 1`, 100 grafos por linha);
+- `experimentos/pascal-porcentagem-linha-barata-exaustivo.saida.txt` (todos os grafos de até 7 vértices);
+- `experimentos/pascal-porcentagem-linha-barata-denso.saida.txt` (`n = 30, 40`, `seed = 2`, 20 grafos por linha);
+- `experimentos/pascal-porcentagem-linha-barata-partes.saida.txt` (o custo separado em consultas e escritas).
+
+Os grafos são os mesmos do §13 e do §14: mesmo gerador, mesma semente por linha.
+
+### 15a. Duas listas, porque a pergunta mudou
+
+A LISTA do §13 e do §14 só dá o total `c_k`. Ela **não dá** a linha de cada aresta. Então há duas comparações.
+
+- **LISTA**: a mesma do §14. Custa 1 por consulta e 1 por clique visitado.
+- **LISTA-linha**: a lista que entrega **a mesma coisa** que a linha inteira. Cada clique visitado soma 1 na linha de
+  cada uma das suas `C(k,2)` arestas. Custo = LISTA + `Σ_K C(|K|,2)`.
+
+A comparação justa para a linha inteira é contra a LISTA-linha. A comparação com a LISTA, que entrega menos, também
+está nas tabelas.
+
+### 15b. F20: a árvore do §14, e cada folha avisa as suas arestas
+
+- A raiz é cada vértice `u`, com `H = [u]` e `S = N+(u)`, os vizinhos maiores que `u`. Cada clique cai na raiz do seu
+  menor vértice.
+- Dentro de `S`, a árvore é a de F19 (§14b): pivô só com no máximo 1 ausente; senão, o passo LISTA.
+- Cada clique de 2 ou mais vértices cai em **uma folha** `(H, Q)`: `H` presos, `Q` pivôs. A folha guarda os cliques
+  `H ∪ Q'`, para todo `Q' ⊆ Q`.
+- A folha avisa cada aresta de `H ∪ Q` com **uma linha de Pascal deslocada**, `x^s (1+x)^b`:
+  - os dois pontos em `H`: `x^(h−2) (1+x)^q`;
+  - um ponto em `H` e outro em `Q`: `x^(h−1) (1+x)^(q−1)`;
+  - os dois pontos em `Q`: `x^h (1+x)^(q−2)`.
+  - Em palavras: `b` é o número de pivôs fora da aresta, e a aresta está em `2^b` cliques da folha.
+- **Como a folha escreve.**
+  - Com `b = 0` ou `1`, soma direto na linha, ao custo de `b + 1`.
+  - Com `b ≥ 2`, soma 1 num contador `(s, b)` daquela aresta.
+  - No fim, cada aresta converte os seus contadores. O custo é o menor entre expandir cada contador (`b + 1` cada) e
+    Horner em `b`.
+
+**F20-grau** é a mesma coisa com a árvore SCT de Jain e Seshadhri. O pivô é o vértice de maior grau em `S`, e cada nó
+lê todos os pares de `S`, como um nó da LISTA lê os pares dos candidatos. Ela não tem garantia.
+
+### 15c. Proposição: F20 nunca gasta mais que a LISTA-linha
+
+**Proposição.** Para todo grafo e toda ordem dos vértices,
+`passos(F20) ≤ passos(LISTA-linha) − (número de folhas)`, no modelo do §14.
+
+**Prova.** Usa `Λ` e a afirmação `Φ(S, 0) ≤ Λ(S)` do §14c.
+
+1. **LISTA = `C(n,2) + Σ_u Λ(N+(u))`.**
+   - A visita a `u` e as consultas de `u` contra os vértices maiores somam `n + C(n,2)`.
+   - Abaixo de `u`, a LISTA gasta `Λ(N+(u)) − 1`. O termo do clique vazio de `Λ` é `1 + C(s,2)`: as consultas do nível
+     de baixo, mais 1, que é a visita a `u`, já contada.
+2. **As consultas de F20.** Em cada `S = N+(u)`, a árvore de F20 é a de F19. O custo `Φ` do §14c conta as consultas
+   mais `q + 1` por folha. Então as consultas de F20 em `S` são no máximo `Λ(S) − Σ_folhas (q + 1)`.
+3. **Uma folha, uma aresta.** Seja `b` o número de pivôs fora da aresta. A aresta está em `2^b` cliques da folha, e
+   F20 gasta no máximo `2^b`.
+   - `b = 0` ou `1`: gasta `b + 1 ≤ 2^b`.
+   - `b ≥ 2`: gasta 1 no contador, mais no máximo `b + 1` na conversão. A conversão cobra o menor entre os dois jeitos,
+     e expandir custa no máximo `b + 1` por soma feita no contador. Total `b + 2 ≤ 2^b`.
+4. **Somando.**
+   - Contar os pares (clique da folha, aresta dele) de dois jeitos dá
+     `Σ_{arestas da folha} 2^b = Σ_{cliques da folha} C(|K|,2)`.
+   - Cada clique de 2 ou mais vértices está em uma folha só.
+   - Uma folha com 1 vértice (`h = 1`, `q = 0`) não tem aresta e não custa nada.
+   - Então `F20 ≤ C(n,2) + Σ_u Λ(N+(u)) − Σ_folhas (q + 1) + Σ_K C(|K|,2) = LISTA-linha − Σ_folhas (q + 1)`. ∎
+
+### 15d. Resultado
+
+**Tabela principal** (`pascal-porcentagem-linha-barata.saida.txt`). Passos médios:
+
+| n | p | LISTA | LISTA-linha | F20 | F20-grau | saída | LISTA-linha/F20 | pior F20/LISTA-linha | F20 < LISTA |
+|---|---|---|---|---|---|---|---|---|---|
+| 7 | 0.3 | 38 | 47 | 33 | 33 | 9 | 1.43 | 0.738 | 95/100 |
+| 7 | 0.5 | 52 | 77 | 54 | 56 | 20 | 1.42 | 0.737 | 46/100 |
+| 7 | 0.8 | 110 | 259 | 169 | 182 | 60 | 1.53 | 0.762 | 1/100 |
+| 10 | 0.3 | 83 | 108 | 80 | 81 | 22 | 1.34 | 0.761 | 76/100 |
+| 10 | 0.5 | 135 | 230 | 170 | 178 | 56 | 1.36 | 0.778 | 3/100 |
+| 10 | 0.8 | 457 | 1506 | 698 | 766 | 175 | 2.16 | 0.773 | 0/100 |
+| 15 | 0.3 | 207 | 278 | 217 | 222 | 57 | 1.28 | 0.798 | 30/100 |
+| 15 | 0.5 | 421 | 802 | 606 | 632 | 159 | 1.32 | 0.805 | 0/100 |
+| 15 | 0.8 | 3182 | 15922 | 3922 | 4171 | 555 | 4.06 | 0.543 | 10/100 |
+| 20 | 0.3 | 409 | 574 | 459 | 472 | 116 | 1.25 | 0.817 | 0/100 |
+| 20 | 0.5 | 1001 | 2134 | 1590 | 1622 | 327 | 1.34 | 0.823 | 0/100 |
+| 20 | 0.8 | 12895 | 78184 | 13895 | 13462 | 1130 | 5.63 | 0.493 | 26/100 |
+| 25 | 0.3 | 732 | 1082 | 879 | 904 | 208 | 1.23 | 0.832 | 0/100 |
+| 25 | 0.5 | 2147 | 5095 | 3645 | 3607 | 582 | 1.40 | 0.814 | 0/100 |
+| 25 | 0.8 | 61541 | 489803 | 47293 | 41109 | 2147 | 10.36 | 0.290 | 69/100 |
+
+`saída` é o número de coeficientes não nulos das linhas, o que tem de ser escrito no fim.
+
+- **As linhas de F20 e de F20-grau saíram iguais, aresta por aresta, às montadas pela LISTA nos 1500 grafos.**
+- **Contra a LISTA-linha:** F20 gastou mais em `0` de `1500` grafos. A pior razão num grafo foi `0.832`. A média
+  ficou entre 1.23 e 10.36 vezes mais barata, e a vantagem cresce no denso.
+- **Contra a LISTA, que só dá o total:** a média de F20 ficou abaixo em 3 das 15 linhas: (`n = 7`, `p = 0.3`),
+  (`n = 10`, `p = 0.3`) e (`n = 25`, `p = 0.8`). F20-grau também ficou abaixo em 3 das 15, as mesmas.
+
+**Todos os grafos pequenos** (`pascal-porcentagem-linha-barata-exaustivo.saida.txt`): todo grafo rotulado de 1 a 7
+vértices, em ordem natural, `2131019` grafos.
+
+- Linhas erradas: `0`.
+- F20 acima da LISTA-linha: `0` grafos, com pior razão `0.7636`. F20-grau acima: `0`, com pior razão `0.8471`.
+- F20 abaixo da LISTA: `1020348` grafos. F20-grau abaixo: `877392`.
+
+**Denso e maior** (`pascal-porcentagem-linha-barata-denso.saida.txt`). Aqui a referência aresta por aresta, que monta
+cada clique, fica lenta demais. A conferência foi esta: F20 igual a F20-grau aresta por aresta, e a soma das linhas no
+nível `j` igual a `c_{j+2}·C(j+2,2)` da LISTA. Passou nos 120 grafos.
+
+| n | p | LISTA | LISTA-linha | F20 | F20-grau | saída | F20 < LISTA |
+|---|---|---|---|---|---|---|---|
+| 30 | 0.5 | 3902 | 9613 | 6969 | 6718 | 888 | 0/20 |
+| 30 | 0.8 | 163374 | 1375562 | 141251 | 101968 | 3278 | 13/20 |
+| 30 | 0.9 | 3253817 | 57126692 | 276006 | 220414 | 5589 | 20/20 |
+| 40 | 0.5 | 11813 | 34412 | 22655 | 20521 | 1862 | 0/20 |
+| 40 | 0.8 | 1379734 | 14987249 | 1003632 | 519686 | 6945 | 16/20 |
+| 40 | 0.9 | 85467319 | 2184607054 | 4003490 | 2112802 | 12008 | 20/20 |
+
+- F20 acima da LISTA-linha: `0` de `120` grafos.
+- Com `n = 40` e `p = 0.9`, F20 gastou `4003490` e a LISTA, que só dá o total, `85467319`.
+
+### 15e. Por que a linha inteira ainda perde da LISTA no esparso e no meio
+
+Saída: `pascal-porcentagem-linha-barata-partes.saida.txt`. Ela separa o custo em consultas e escritas.
+
+| n | p | LISTA: consultas | LISTA: visitas | F20: consultas | F20: escritas |
+|---|---|---|---|---|---|
+| 15 | 0.5 | 271 | 150 | 246 | 360 |
+| 25 | 0.3 | 542 | 191 | 531 | 348 |
+| 25 | 0.5 | 1412 | 736 | 1238 | 2407 |
+| 25 | 0.8 | 33889 | 27652 | 8467 | 38826 |
+
+- **Nas 15 linhas da tabela, F20 fez no máximo as consultas da LISTA.** Isso é medido, não provado: a proposição do
+  §14c junta consultas e escritas.
+- **As escritas é que pesam.** F20 escreveu mais que a LISTA visitou em 13 das 15 linhas. Só ficou abaixo em
+  (`n = 7`, `p = 0.3`) e (`n = 10`, `p = 0.3`).
+- **A dedução.** A LISTA escreve 1 número por clique, no `c_k` dele. A linha inteira tem de levar cada clique até cada
+  uma das suas `C(k,2)` arestas. A folha de Pascal junta `2^b` cliques em `b + 1` escritas por aresta, e isso só rende
+  com muitos pivôs. Muitos pivôs só aparecem no grafo denso. No esparso e no meio, as folhas têm poucos pivôs, e cada
+  clique custa perto de uma escrita por aresta.
+- **No denso, a conta vira.** A economia de consultas passa o excesso de escritas. Em `n = 25`, `p = 0.8`, F20 fez
+  `8467` consultas, contra `33889` da LISTA.
+
+### 15f. O que testei e não ficou
+
+Scripts de rascunho, fora do repositório, com 50 grafos por linha e as mesmas sementes. Nada daqui se reproduz pelo
+repositório [relato: rascunho desta sessão, não guardado].
+
+- **Folha que soma o polinômio inteiro em cada aresta**, sem contador. No denso ficou bem mais cara que F20.
+- **Cada nó devolve o polinômio da subárvore**, e a aresta recebe quando o segundo ponto entra. Ficou mais cara que F20
+  em todas as linhas medidas, porque soma polinômio em todo nó.
+- **Cada nó devolve um histograma `(h, q) → folhas`**, e a aresta recebe o histograma de uma vez. Ficou mais cara que
+  F20-grau em quase todas as linhas, porque as subárvores do esparso e do meio são pequenas, e o histograma não junta
+  quase nada.
+
+### 15g. Precedência
+
+O §14e registra, das seções lidas de Jain e Seshadhri (2020), que o artigo também conta por vértice e por aresta. Então
+repartir as folhas da SCT pelas arestas é, muito provavelmente, o que o artigo já faz.
+[LIDO — abstract, §1 a §4 e o começo do §5; a parte da contagem por aresta não foi lida em detalhe.]
+Pendência: `OP-1032`.
+
+Duas coisas que não achei nas seções lidas:
+
+- a cota `F20 ≤ LISTA-linha − (número de folhas)` com a árvore de pivô limitado a 1 ausente;
+- o jeito de escrever por `b` (direto até 1, contador a partir de 2).
+
+### 15h. Limites
+
+- **O modelo de custo é o do §14.** Não medi tempo de relógio nem memória. Os contadores por aresta ocupam memória que
+  a LISTA não ocupa.
+- **A ordem dos vértices é a natural.** Os grafos são `G(n,p)` com seeds 1 e 2, mais todos os de até 7 vértices. Não
+  testei grafos estruturados.
+- **Contra a LISTA, que só dá o total, F20 só ganha no denso** e em grafos bem pequenos e esparsos. A proposição é
+  contra a LISTA-linha.
+- **F20 ainda está longe da saída.** Em `n = 40`, `p = 0.9`, a saída tem `12008` coeficientes, e F20 gastou `4003490`.
+  Ninguém mostrou quanto mais barato dá para ir.
+- **Precisão.** `Number`, exato abaixo de `2^53`. Até `n = 25` as linhas bateram com a referência, inteiras.

@@ -35,6 +35,10 @@
 //   F12 niveis j<=4 exatos (j=4 por pascal-porcentagem-nivel4.js); j>=5: F7 limitada por j L[j] <= (m-j+1) L[j-1]
 //   F13 como F12, mas F7 de j>=5 multiplicada pela razao exato/F7 medida no nivel 4 da propria aresta
 //   F14 exato quando d <= D, senao F12;  F15 exato quando d <= D, senao F13
+//   F16 F13 + topo exato (pascal-porcentagem-topo.js): acima do topo T tudo 0, L[T] exato, e os niveis 5..T-1
+//       presos entre a cadeia de baixo (vinda do nivel 4) e a de cima (vinda do topo: L[j-1] >= j L[j] / (m-j+1),
+//       e L[j] >= C(T,j), os subconjuntos de um clique do topo)
+//   F17 exato quando d <= D, senao F16
 // Passo = 1 consulta de adjacencia ou 1 conta. Base = a passada; cada forma soma o custo da sua leitura final.
 // Exato de referencia: gerar cada clique uma vez (crescer).
 
@@ -43,7 +47,8 @@ const ps = (process.argv[3] ?? '0.3,0.5,0.8').split(',').map(Number);
 const G = +(process.argv[4] ?? 100);
 const seed = +(process.argv[5] ?? 1);
 const DMAX = +(process.argv[6] ?? 12);
-const FORMAS = ['F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7', 'F8', 'F9', 'F10', 'F11', 'F12', 'F13', 'F14', 'F15'];
+const FORMAS = ['F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7', 'F8', 'F9', 'F10', 'F11', 'F12', 'F13', 'F14', 'F15', 'F16', 'F17'];
+const { topo } = require('./pascal-porcentagem-topo.js');
 const { nivel4 } = require('./pascal-porcentagem-nivel4.js');
 const NOME = {
   F1: 'R3 (independentes)', F2: 'Bonferroni 1a', F3: 'Bonferroni 2a (R5)', F4: 'R5m (menor F1,F3)', F5: 'Poisson',
@@ -51,6 +56,7 @@ const NOME = {
   F10: `exato se d<=${DMAX}, senao F1`, F11: `exato se d<=${DMAX}, senao F8`,
   F12: 'nivel 4 exato + cadeia', F13: 'F12 calibrada no nivel 4',
   F14: `exato se d<=${DMAX}, senao F12`, F15: `exato se d<=${DMAX}, senao F13`,
+  F16: 'F13 + topo exato', F17: `exato se d<=${DMAX}, senao F16`,
 };
 
 function rng(a) {
@@ -186,6 +192,18 @@ function linhas(e, M) {
   }
   for (let j = 0; j <= M; j++) { L.F14[j] = EX ? EX[j] : L.F12[j]; L.F15[j] = EX ? EX[j] : L.F13[j]; }
   if (EX) { custo.F14 += (2 ** d) * (m + 1); custo.F15 += (2 ** d) * (m + 1); }
+  // F16-F17: topo exato
+  const tp = topo(m, lista), T = tp.topo;
+  custo.F16 += custo.F13 + tp.passos; custo.F17 += custo.F13 + tp.passos;
+  const piso = Array(M + 1).fill(0);
+  if (T <= M) { piso[T] = tp.quantos; for (let j = T; j >= 1; j--) piso[j - 1] = Math.max(piso[j - 1], C(T, j - 1), piso[j] * j / (m - j + 1)); }
+  for (let j = 0; j <= M; j++) {
+    let v;
+    if (j > T) v = 0; else if (j === T) v = tp.quantos; else if (j <= 4) v = L.F13[j]; else v = Math.max(piso[j], L.F13[j]);
+    L.F16[j] = v;
+  }
+  for (let j = 0; j <= M; j++) L.F17[j] = EX ? EX[j] : L.F16[j];
+  if (EX) custo.F17 += (2 ** d) * (m + 1);
   return { L, custo, exata: d <= DMAX };
 }
 

@@ -59,11 +59,29 @@ Use somente o bundle. Nao leia o repositorio nem escreva fora da outbox. Se falt
 | DEC-003 | research/oportunidades/DEC-003-decisao-das-oportunidades-abertas.md | 3fd616682893f955c84b0b77a7a9ff8c9011b00237a74158cbace09c12a53b7a | Wikilink normativo de research/governanca/DECISOES.md |  |
 | research.migracao.equivalencias.v1 | research/migracao/equivalencias.md | 600d138d7d3830c0dace000c5d6614c02a750ad0f242611bc05a9b5874b78e35 | Wikilink normativo de research/migracao/MAPEAMENTO-LEGADO.md |  |
 | research.migracao.plano-brain.v1 | research/migracao/PLANO-BRAIN.md | 9e35ffd9bd393e698d94207ce1a805fca699ac1020838f9dd6f40bc69f15a620 | Wikilink normativo de research/migracao/DEC-002-regra-dos-talvez.md |  |
+| AGENTS.md | AGENTS.md | 1941a6d2d2a8ef5a4e3efbcdecb8a535435406841c4cfd77e0c4795e515e93cf | norma de nivel 3: secoes 2.5 e 2.12 (objeto da medicao; nao editar) |  |
+| research.ferramentas.catraca-normativa | research/ferramentas/catraca-normativa.js | 642575ea2b58d2a144a9f57bd28f705be12f822f2dd561b6b8f637a8907b59b9 | mecanismo sob medicao: ancoras, janelas, marcadores, digesto (nao editar) |  |
+| research.testes.catraca-normativa | research/testes/catraca-normativa.test.js | 62087d1d6d01a2aeed71de727014d2cb4801d6a3bfea722976c8c2bfe6365303 | testes do mecanismo; espelha ANCORAS_SHA256 (nao editar) |  |
+| research.ferramentas.validar | research/ferramentas/validar.js | 5dc7ad48c1b4f756c618fc481a5b7c2704eba035fb583c6b12f65dc0e7dd9951 | chamada de conferirCatraca no preflight |  |
+| research.ferramentas.tarefas | research/ferramentas/tarefas.js | d9e859b94d9394e0e26928cfadd98d5425570431be075fef4bf78bf339a5057d | exigirQuorumNivel3 e fotografiaAncorados |  |
+| research.ferramentas.guardas-superficie | research/ferramentas/guardas-superficie.js | cb8bb20eb1d852989e54d72362b24ddd93b5eda8ccf1879d0d4353304dc0de09 | segunda metade do preflight |  |
+| T-176-resultado | research/tarefas/T-176/outbox/resultado.md | eb144670fb884787592bda54fb17e93cacb1b45cc9d655a365f926a661fb858b | desenho original da catraca e do laco |  |
 
 ## Exclusoes
 
 | caminho | motivo |
 |---|---|
+| research/ferramentas/metadata.js | dependencia estatica de validar.js, tarefas.js ou guardas-superficie.js, nao e o objeto da medicao; o experimento roda a arvore inteira em copia (worktree do commit 87df1880), onde esta dependencia existe e funciona |
+| research/ferramentas/propriedade.js | dependencia estatica de validar.js, tarefas.js ou guardas-superficie.js, nao e o objeto da medicao; o experimento roda a arvore inteira em copia (worktree do commit 87df1880), onde esta dependencia existe e funciona |
+| research/ferramentas/artefatos-aposentados.js | dependencia estatica de validar.js, tarefas.js ou guardas-superficie.js, nao e o objeto da medicao; o experimento roda a arvore inteira em copia (worktree do commit 87df1880), onde esta dependencia existe e funciona |
+| research/ferramentas/revisao-critica.js | dependencia estatica de validar.js, tarefas.js ou guardas-superficie.js, nao e o objeto da medicao; o experimento roda a arvore inteira em copia (worktree do commit 87df1880), onde esta dependencia existe e funciona |
+| research/ferramentas/historico.js | dependencia estatica de validar.js, tarefas.js ou guardas-superficie.js, nao e o objeto da medicao; o experimento roda a arvore inteira em copia (worktree do commit 87df1880), onde esta dependencia existe e funciona |
+| research/ferramentas/oportunidades.js | dependencia estatica de validar.js, tarefas.js ou guardas-superficie.js, nao e o objeto da medicao; o experimento roda a arvore inteira em copia (worktree do commit 87df1880), onde esta dependencia existe e funciona |
+| research/ferramentas/papeis.js | dependencia estatica de validar.js, tarefas.js ou guardas-superficie.js, nao e o objeto da medicao; o experimento roda a arvore inteira em copia (worktree do commit 87df1880), onde esta dependencia existe e funciona |
+| research/ferramentas/lease.js | dependencia estatica de validar.js, tarefas.js ou guardas-superficie.js, nao e o objeto da medicao; o experimento roda a arvore inteira em copia (worktree do commit 87df1880), onde esta dependencia existe e funciona |
+| research/ferramentas/propor.js | dependencia estatica de validar.js, tarefas.js ou guardas-superficie.js, nao e o objeto da medicao; o experimento roda a arvore inteira em copia (worktree do commit 87df1880), onde esta dependencia existe e funciona |
+| research/ferramentas/montar-contexto.js | dependencia estatica de validar.js, tarefas.js ou guardas-superficie.js, nao e o objeto da medicao; o experimento roda a arvore inteira em copia (worktree do commit 87df1880), onde esta dependencia existe e funciona |
+| research/ferramentas/marcar-em-tarefa.js | dependencia estatica de validar.js, tarefas.js ou guardas-superficie.js, nao e o objeto da medicao; o experimento roda a arvore inteira em copia (worktree do commit 87df1880), onde esta dependencia existe e funciona |
 
 ## Referencias nao resolvidas
 

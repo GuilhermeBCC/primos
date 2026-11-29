@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: em_tarefa
 origem: RC-T-311 e T-311/outbox/propostas.md
 papel_alvo: planejador
 criado_em: 2026-11-28
-atualizado_em: 2026-11-28
+atualizado_em: 2026-11-29
 ---
 
 # OP-1028 — sem_desfecho nao tem comando de saida e a justificativa de T-311 o chama de reversivel
@@ -35,5 +35,7 @@ Morre se ja existir comando que mova sem_desfecho para encerrada ou aberta com r
 Nao buscada com motor/denominador/controle por este ator; a proposta original esta em T-311/outbox/propostas.md (oportunidade 1) e RC-T-311 achado 1. Duplicata nao descartada, o planejador confere.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-11-29 por `sub-orq-m`.** Encaminhada para `T-315`.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

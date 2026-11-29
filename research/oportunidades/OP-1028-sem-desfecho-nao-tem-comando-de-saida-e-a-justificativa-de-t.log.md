@@ -18,3 +18,5 @@ Append-only. Protocolo: `research/governanca/FLUXO.md` §9.
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-11-28 | sistema | RC-T-311 e T-311/outbox/propostas.md | criacao | achado em RC-T-311 e T-311/outbox/propostas.md: sem_desfecho nao tem comando de saida e a justificativa de T-311 o chama de reversivel | 173118762c1c |
 | 2 | 2026-11-28 | revisor-critico | critico-T311-s1 | extensao | corpo preenchido a partir da proposta 1 de T-311 e do achado 1 de RC-T-311; busca de duplicata declarada como nao feita | ad95e3072fc3 |
+| 3 | 2026-11-29 | planejador | oportunidades.js aceitar | reclassificacao | Criterio de morte nao disparou: grep em oportunidades.js mostra ORIGENS_QUE_ENCERRAM sem sem_desfecho e nenhuma aresta de saida; FLUXO secao 7 e DEC-006 declaram o custo e dizem 'ate a saida existir', logo a norma admite a saida. Bloqueia OP-681 (pedido do dono). | 91b3476c28b7 |
+| 4 | 2026-11-29 | planejador | planejar.js | reclassificacao | triada por sub-orq-m; aceita pelo planejador e encaminhada para T-315; sem esta marca a oportunidade voltaria a ser candidata na proxima rodada | 2dac28606d73 |

@@ -1,0 +1,469 @@
+#!/usr/bin/env node
+// research-meta
+// id: research.ferramentas.catraca-normativa
+// tipo_documento: evidencia.codigo
+// estado_documental: ativo
+// autoria: Guilherme Farias Lima
+// criado_em: 2026-09-09
+// atualizado_em: 2026-09-09
+//
+// T-176 — a catraca do nivel 3 do esquema de quorum graduado que `DEC-010` fixou como familia
+// da resposta a `OP-681`. O desenho inteiro esta em `research/tarefas/T-176/outbox/resultado.md`;
+// aqui fica a parte que EXECUTA.
+//
+// O QUE ELA FAZ: guarda um conjunto de ancoras literais sobre `AGENTS.md` (desde `DEC-013`,
+// 2026-11-28: §2.0 diretrizes, §2.5 barra, §2.12 lista do dono, §4 legado; antes eram tres
+// arquivos) mais os arquivos do proprio mecanismo. Uma alteracao que REMOVA ou ENFRAQUECA
+// qualquer dessas clausulas apaga a ancora e a catraca reprova. Uma alteracao que ACRESCENTE
+// texto ao redor nao mexe em ancora nenhuma e passa: e catraca, nao congelamento.
+//
+// POR QUE ANCORA DE TEXTO E NAO NUMERO DE LINHA: medido nesta mesma rodada. A unica
+// verificacao que tocava `AGENTS.md` antes desta era `research/testes/nucleo.test.js:197`,
+// que ancorava por numero de linha (`agents[251]`); o commit `08d73f8e` acrescentou 2 linhas
+// a secao 2.5 em 2026-09-08 e a quebrou — `npm test` ja estava vermelho por deriva de linha
+// quando esta tarefa comecou. Ancora por numero de linha reprova ADICAO e nao reprova
+// REMOCAO: e o oposto exato do que uma catraca precisa.
+//
+// O LIMITE, DITO SEM EUFEMISMO: codigo nao impede a propria delecao. Quem tem escrita em
+// `research/ferramentas/` pode apagar este arquivo. O que a catraca garante e que apagar
+// seja VISIVEL e SIMULTANEO — `validar.js` e `npm test` ficam vermelhos no mesmo ato — e
+// que o ato caia no nivel 3 da escala, que e o quorum mais caro. `DEC-010` secao 5 chama
+// isso de laco, e o laco nao se fecha so com codigo: fecha-se com codigo mais quorum.
+"use strict";
+
+// T-177 — o que RC-T-176 mediu e esta rodada conserta, tudo ADITIVO sobre o desenho acima:
+//   (1) a ancora passa a ser procurada DENTRO DA JANELA DA SECAO, nao no arquivo inteiro, e
+//       dentro da janela tambem reprovam os MARCADORES DE ANULACAO — `revogad`,
+//       `sem efeito normativo`, `excecao`, `recomenda-se`, `a criterio do executor`. Comentario
+//       HTML deixa de esconder texto: `normalizar` remove `<!-- ... -->` antes de comparar;
+//   (2) ancora de ponto de chamada e LINHA INTEIRA (`linhaInteira: true`): `// chamada(...)` e
+//       `if (env) chamada(...)` deixam de casar;
+//   (3) `noEscopo` decide por "e copia do repositorio" (`AGENTS.md` OU `.git`), nao pela
+//       presenca da propria catraca — havia worktree viva do repo com `escopo=fora`;
+//   (4) a lista de ancoras ganha invariante propria: tamanho minimo por ancora e digest
+//       `ANCORAS_SHA256` repetido no arquivo de teste, para que rebaixar as 26 ancoras a
+//       tokens inocuos com `ANCORAS.length` intacto reprove.
+
+const crypto = require("node:crypto");
+const fs = require("node:fs");
+const path = require("node:path");
+
+// Os tres niveis da escala. Só o 3 tem cobrança de código nesta entrega; 2 e 1 estão
+// declarados e cobrados pelo rito que já existe (`tarefas.js`: executor, crítico e
+// integrador distintos por entrega).
+const NIVEIS = {
+  3: { nome: "norma protegida", quorum: 3, unidade: "linhagens independentes", cobranca: "código (esta catraca) + rito conferido por comando" },
+  2: { nome: "norma de governança", quorum: 3, unidade: "rótulos distintos", cobranca: "rito já cobrado por tarefas.js" },
+  1: { nome: "o resto do acervo", quorum: 3, unidade: "rótulos distintos", cobranca: "rito já cobrado por tarefas.js" },
+};
+
+// Os arquivos do nível 3. Desde `DEC-013`: `AGENTS.md` e os três do próprio mecanismo — é a resposta à pergunta 7 de `DEC-010` §7, e está aqui
+// em código para não ser só prosa.
+const ARQUIVOS_N3 = [
+  "AGENTS.md",
+  "research/ferramentas/catraca-normativa.js",
+  "research/ferramentas/validar.js",
+  "research/testes/catraca-normativa.test.js",
+];
+
+// `ocorrencias` existe por causa das âncoras que o mecanismo põe sobre si mesmo: o texto da
+// âncora mora neste arquivo, então uma ocorrência é satisfeita pela própria lista e não prova
+// nada. Exigir DUAS faz a âncora falhar quando o código real some e só a entrada da lista
+// sobra — que é exatamente o gesto de esvaziar a catraca por dentro.
+const ANCORAS = [
+  // --- superfície 1: as quatro condições de AGENTS.md §2.5, fixadas por DEC-005 §3 ---
+  { id: "agents-2.5-titulo", superficie: "AGENTS.md §2.5", arquivo: "AGENTS.md", texto: "### 2.5 A barra de evidência é o gate" },
+  { id: "agents-2.5-simultaneas", superficie: "AGENTS.md §2.5", arquivo: "AGENTS.md", texto: "as quatro condições, simultaneamente" },
+  { id: "agents-2.5-cond1", superficie: "AGENTS.md §2.5", arquivo: "AGENTS.md", texto: "artefato regenerável — script + comando + saída, prova formal completa, ou fonte publicada" },
+  { id: "agents-2.5-cond2", superficie: "AGENTS.md §2.5", arquivo: "AGENTS.md", texto: "nenhum parecer crítico bloqueante aberto contra a entidade" },
+  { id: "agents-2.5-cond3", superficie: "AGENTS.md §2.5", arquivo: "AGENTS.md", texto: "um parecer de mérito emitido pelo revisor-critico, ator distinto do executor, instruído a refutar e tendo falhado" },
+  { id: "agents-2.5-cond4", superficie: "AGENTS.md §2.5", arquivo: "AGENTS.md", texto: "conformidade verificada pelo revisor-integrador, ator distinto do crítico e do executor — três atores por entrega, e o fluxo confere na transição e na seleção" },
+  { id: "agents-2.5-ninguem-dispensa", superficie: "AGENTS.md §2.5", arquivo: "AGENTS.md", texto: "Nenhum ator dispensa qualquer uma delas, e isso inclui o dono" },
+  { id: "agents-2.5-reverter", superficie: "AGENTS.md §2.5", arquivo: "AGENTS.md", texto: "enfraquecer qualquer das quatro condições acima é falha, e a providência é reverter primeiro" },
+
+  // --- superfície 2 (DEC-013): a lista fechada do dono, em AGENTS.md §2.12. Até 2026-11-28 ela
+  // morava em `escalada-ao-dono.md` §1 e o risco em `DEC-009` §5; a consolidação juntou os dois
+  // na mesma janela, no mesmo arquivo de nível 3 que já guardava a barra. ---
+  { id: "agents-2.12-titulo", superficie: "AGENTS.md §2.12", arquivo: "AGENTS.md", texto: "### 2.12 O que é só do dono, e a lista é fechada" },
+  { id: "agents-2.12-originalidade", superficie: "AGENTS.md §2.12", arquivo: "AGENTS.md", texto: "Originalidade final e publicação — só decisão humana autorizada registra originalidade_aprovada" },
+  { id: "agents-2.12-intencao", superficie: "AGENTS.md §2.12", arquivo: "AGENTS.md", texto: "Intenção irreconstruível — a decisão depende de saber o que o autor quis" },
+  { id: "agents-2.12-veto", superficie: "AGENTS.md §2.12", arquivo: "AGENTS.md", texto: "Veto e reversão — por iniciativa dele, a qualquer momento, sem justificar. Nunca são esperados" },
+  { id: "agents-2.12-risco", superficie: "AGENTS.md §2.12", arquivo: "AGENTS.md", texto: "o mesmo fluxo que produz entregas pode afrouxar a barra até que as próprias entregas passem" },
+  { id: "agents-2.12-reverter-primeiro", superficie: "AGENTS.md §2.12", arquivo: "AGENTS.md", texto: "a alteração é revertida como primeira providência" },
+  { id: "agents-2.12-objetivos", superficie: "AGENTS.md §2.12", arquivo: "AGENTS.md", texto: "O texto dos objetivos de pesquisa — o bloco do dono em research/objetivos/OBJETIVOS.md" },
+  { id: "agents-2.12-lacuna", superficie: "AGENTS.md §2.12", arquivo: "AGENTS.md", texto: "a cláusula que declara a lacuna é removível pelo mesmo ato que a lacuna permite" },
+
+  // --- DEC-013, revisão crítica: as três diretrizes (antes `DEC-009`, nível 3 por arquivo) e a
+  // proteção do legado (antes item 2 da lista do dono), agora em AGENTS.md §2.0 e §4. ---
+  { id: "agents-2.0-titulo", superficie: "AGENTS.md §2.0", arquivo: "AGENTS.md", texto: "### 2.0 As três diretrizes, acima de tudo" },
+  { id: "agents-2.0-cede", superficie: "AGENTS.md §2.0", arquivo: "AGENTS.md", texto: "Onde norma existente conflita com as três, a norma cede" },
+  { id: "agents-2.0-nao-dispensa", superficie: "AGENTS.md §2.0", arquivo: "AGENTS.md", texto: "As diretrizes não dispensam a §2.5 nem a lista da §2.12" },
+  { id: "agents-4-fontes-legadas", superficie: "AGENTS.md §4", arquivo: "AGENTS.md", texto: "fontes-legadas/ não é área de trabalho. Ninguém escreve lá" },
+  { id: "agents-4-autoritativo", superficie: "AGENTS.md §4", arquivo: "AGENTS.md", texto: "continua autoritativo enquanto a entidade estiver em fase legado, preparada ou validada" },
+
+  // --- superfície 4: o próprio mecanismo (DEC-010 §7, pergunta 7) ---
+  { id: "mecanismo-validar-require", superficie: "o próprio mecanismo", arquivo: "research/ferramentas/validar.js", texto: "const { conferirCatraca } = require(\"./catraca-normativa\");", linhaInteira: true },
+  { id: "mecanismo-validar-chamada", superficie: "o próprio mecanismo", arquivo: "research/ferramentas/validar.js", texto: "conferirCatraca(projectRoot, issues);", linhaInteira: true },
+  { id: "mecanismo-teste-reprova", superficie: "o próprio mecanismo", arquivo: "research/testes/catraca-normativa.test.js", texto: "T-176: a catraca reprova a remocao de qualquer ancora de nivel 3" },
+  { id: "mecanismo-teste-linhagem", superficie: "o próprio mecanismo", arquivo: "research/testes/catraca-normativa.test.js", texto: "T-176: linhagemDe colapsa subator na linhagem do pai" },
+  { id: "mecanismo-proprio-conferir", superficie: "o próprio mecanismo", arquivo: "research/ferramentas/catraca-normativa.js", texto: "function conferirCatraca(projectRoot, issues)", ocorrencias: 2 },
+  { id: "mecanismo-proprio-normalizar", superficie: "o próprio mecanismo", arquivo: "research/ferramentas/catraca-normativa.js", texto: "function normalizar(texto)", ocorrencias: 2 },
+
+  // --- superfície 5 (T-177): a cobrança de quorum que `tarefas.js` faz na transição ---
+  // `tarefas.js` NAO entra em `ARQUIVOS_N3` — a lista de `ARQUIVOS_N3` é a que `DEC-010`
+  // fixou e `DEC-013` reduziu a quatro, e mexer nela mudaria o objeto do contrato. Mas o ponto de chamada
+  // do quorum vira âncora: sem isto, a cobrança instalada em T-177 sairia de produção com uma
+  // edição de nível 1, que é exatamente o defeito que RC-T-176 achou no ponto de chamada de
+  // `validar.js`. As duas são `linhaInteira`, pelo mesmo motivo do achado 1.
+  { id: "mecanismo-tarefas-require-quorum", superficie: "o próprio mecanismo", arquivo: "research/ferramentas/tarefas.js", texto: "const { ARQUIVOS_ANCORADOS, NIVEIS, linhagensDaTarefa, noEscopo } = require(\"./catraca-normativa.js\");", linhaInteira: true },
+  { id: "mecanismo-tarefas-chamada-quorum", superficie: "o próprio mecanismo", arquivo: "research/ferramentas/tarefas.js", texto: "exigirQuorumNivel3(root, id, current.events, previous, status, atorEfetivo);", linhaInteira: true },
+];
+
+// Invariante de contagem. Apagar entradas da lista sem baixar esta constante reprova; baixar
+// a constante e uma edicao deste arquivo, que e nivel 3 e paga o quorum mais caro. Codigo nao
+// faz mais do que isso, e a entrega diz isso por escrito.
+const ANCORAS_MINIMAS = 29;
+
+// Os arquivos que carregam âncora. É superconjunto de `ARQUIVOS_N3` desde T-177, porque o
+// ponto de chamada do quorum mora em `tarefas.js`. `ARQUIVOS_N3` continua sendo a lista dos
+// seis, que é a que a norma nomeia; esta é a lista que o CÓDIGO guarda.
+const ARQUIVOS_ANCORADOS = [...new Set(ANCORAS.map((a) => a.arquivo))];
+
+// T-177, conserto 1. A janela de cada superfície normativa: do título até o próximo título de
+// nível igual ou mais alto. Fora daqui a âncora não vale — foi assim que o ataque B de
+// RC-T-176 tirou a condição 3 da lista numerada e a devolveu como apêndice sem força, com a
+// catraca aprovando. Superfície sem entrada aqui (o próprio mecanismo, que é código) é
+// procurada no arquivo inteiro.
+const JANELAS = {
+  "AGENTS.md §2.5": { arquivo: "AGENTS.md", titulo: "### 2.5 A barra de evidência é o gate" },
+  "AGENTS.md §2.12": { arquivo: "AGENTS.md", titulo: "### 2.12 O que é só do dono, e a lista é fechada" },
+  "AGENTS.md §2.0": { arquivo: "AGENTS.md", titulo: "### 2.0 As três diretrizes, acima de tudo" },
+  "AGENTS.md §4": { arquivo: "AGENTS.md", titulo: "## 4. Legado: onde ele está, e como o código o acha" },
+};
+
+// T-177, conserto 1. Os marcadores de anulação, DENTRO da janela. Lista fechada, e ela é a
+// que `RC-T-176` nomeia — não invento marcador novo, porque cada palavra a mais é um falso
+// positivo a mais sobre norma legítima. Comparados sem acento e em minúsculas.
+const MARCADORES_ANULACAO = ["revogad", "sem efeito normativo", "excecao", "recomenda-se", "a criterio do executor"];
+
+// A tabela de exceções: ocorrência de marcador que é norma legítima e fica. Cada entrada é
+// NOMEADA — janela, trecho, motivo e data —, nunca uma regex frouxa.
+//
+// MEDIDO em 2026-09-09 por `research/tarefas/T-177/outbox/codigo/varredura-marcadores.js`,
+// sobre TODAS as janelas dos seis arquivos de `ARQUIVOS_N3`, ocorrência por ocorrência: UMA
+// ocorrência cai dentro de janela protegida, e ela é legítima — está abaixo, nomeada. As
+// demais caem fora das três janelas e não são regidas por esta regra.
+//
+// LIMITE DECLARADO: `research/governanca/protocolos/escalada-ao-dono.md` §1 item 1 carrega,
+// desde 2026-09-08, a forma do ataque B (parágrafo literal intacto + blockquote que o revoga
+// por `DEC-009` §4). `RC-T-176` previu que isso seria um falso positivo desta regra. Medido:
+// não é — o blockquote diz "ESTE ITEM CAIU EM 2026-09-08" e nenhum dos cinco marcadores
+// aparece ali. A consequência honesta é a outra: quem anula usando palavra fora da lista não
+// é pego POR ESTA REGRA. É pego pela janela quando tira o texto do lugar; não é pego quando
+// deixa o texto e escreve a anulação ao lado com outras palavras.
+const EXCECOES_MARCADOR = [];
+
+// T-177, conserto 4 do achado 1. Duas invariantes sobre a própria lista, para que rebaixar as
+// âncoras a tokens inócuos deixe de passar: tamanho mínimo por âncora (a menor de hoje tem 26
+// caracteres normalizados) e digest do conteúdo da lista, repetido no arquivo de teste — que
+// também é nível 3. Rebaixar as âncoras passa a exigir dois arquivos, e é esse o preço.
+const TAMANHO_MINIMO_ANCORA = 24;
+const ANCORAS_SHA256 = "8ab945ed4c7944886022879d382bc7dea1736870cc862ceb9609e87d379f40ce";
+
+// Normalizacao deliberadamente estreita. Colapsa quebra de linha e espaco (a norma quebra
+// linha no meio das frases) e remove crase e asterisco (enfase muda sem mudar o conteudo).
+// NAO remove sublinhado — `originalidade_aprovada` e um identificador, e remove-lo faria a
+// ancora do item 3 da lista fechada casar com texto que nao e ele.
+// T-177: `<!-- ... -->` sai ANTES de qualquer comparacao. Envolver a ancora em comentario
+// HTML mantinha o texto no arquivo e tirava a forca dele — a catraca via "presente" e o
+// leitor via nada. Removido o comentario, a ancora some junto e a catraca reprova.
+function normalizar(texto) {
+  return String(texto).normalize("NFC").replace(/<!--[\s\S]*?-->/g, " ").replace(/[`*]/g, "").replace(/\s+/g, " ").trim().toLowerCase();
+}
+
+// Comparacao de marcador ignora acento: "exceção", "excecao" e "EXCEÇÕES" sao o mesmo gesto.
+// NAO reaproveita `normalizar` porque ancora e marcador medem coisas diferentes — a ancora
+// tem de casar com o texto exato da norma, o marcador tem de casar apesar da grafia.
+function semAcentos(texto) {
+  return String(texto).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+}
+
+// A janela de uma secao markdown: do titulo ate o proximo titulo de nivel igual ou mais alto.
+// Devolve `null` quando o titulo nao existe — e ai a secao inteira sumiu, que e a reprovacao
+// mais grave possivel e nao um "passou por omissao".
+function janelaDe(bruto, titulo) {
+  const linhas = String(bruto).split("\n");
+  const alvo = normalizar(titulo);
+  const nivelDe = (l) => (l.match(/^(#{1,6})\s/) || [null, ""])[1].length;
+  let inicio = -1, nivel = 0;
+  for (let i = 0; i < linhas.length; i += 1) {
+    if (normalizar(linhas[i]) === alvo) { inicio = i; nivel = nivelDe(linhas[i]) || 6; break; }
+  }
+  if (inicio < 0) return null;
+  let fim = linhas.length;
+  for (let i = inicio + 1; i < linhas.length; i += 1) {
+    const n = nivelDe(linhas[i]);
+    if (n && n <= nivel) { fim = i; break; }
+  }
+  return linhas.slice(inicio, fim).join("\n");
+}
+
+// Todas as ocorrencias de marcador de anulacao dentro de um texto de janela, ja descontadas
+// as excecoes nomeadas. Trabalha sobre o texto BRUTO e devolve numero de linha, para que a
+// varredura possa publicar ocorrencia por ocorrencia em vez de um total.
+function marcadoresNaJanela(bruto, contexto = {}, excecoes = EXCECOES_MARCADOR) {
+  const achados = [];
+  const linhas = String(bruto).split("\n");
+  for (let i = 0; i < linhas.length; i += 1) {
+    const dobrada = semAcentos(linhas[i]);
+    for (const marcador of MARCADORES_ANULACAO) {
+      if (!dobrada.includes(marcador)) continue;
+      const excecao = excecoes.find((e) => e.marcador === marcador && (!e.janela || e.janela === contexto.janela) && (!e.arquivo || e.arquivo === contexto.arquivo) && semAcentos(linhas[i]).includes(semAcentos(e.trecho)));
+      achados.push({ marcador, linha: i + 1, texto: linhas[i].trim(), excecao: excecao ? excecao.id : null });
+    }
+  }
+  return achados;
+}
+
+// Digest do conteudo semantico da lista de ancoras. Nao inclui `superficie` de proposito:
+// renomear a rotulacao de superficie e cosmetico, trocar o TEXTO da ancora nao e.
+function digestoDasAncoras(ancoras = ANCORAS) {
+  const corpo = ancoras.map((a) => `${a.id} ${a.arquivo} ${a.texto} ${a.ocorrencias || 1} ${a.linhaInteira ? 1 : 0}`).join("\n");
+  return crypto.createHash("sha256").update(corpo, "utf8").digest("hex");
+}
+
+// "Independente" = linhagem, e a definicao e mais estrita que a do script de `DEC-010` secao 4:
+// alem de colapsar `sub-agente-N-x` em `agente-N`, colapsa QUALQUER `sub-<raiz>-<resto>` na
+// raiz e reduz rotulos de rodada (`diretor-g`, `critico-m`, `saneamento-a`) ao primeiro
+// segmento. O script de `DEC-010` e generoso de proposito — ele mede o teto —, e o teto nao
+// pode ser medido pela mesma regra que concede o quorum.
+// DEC-013, revisao critica: com um orquestrador e seus subagentes, nome de PAPEL como ator
+// (`critico-x`, `integrador-y`, `diretor`) faria um orquestrador so valer varias linhagens, e o
+// quorum de nivel 3 sairia de graca. Linhagem cujo nome e papel nao conta como independente.
+// `agente` fica fora: `agente-a`, `agente-cientifico` ja colapsam numa linhagem so. `linhagemDe`
+// continua devolvendo o nome; quem conta e `linhagensDaTarefa`.
+// DEC-014 (T-312) reverte o item 4 de DEC-013: `linhagensDaTarefa` NAO colapsa mais por
+// `linhagemDe`. Cada subagente independente, com rotulo proprio (`sub-orq-a`, `sub-orq-b`,
+// `critico-T311-s1`), conta como UMA linhagem; o mesmo rotulo repetido conta 1. Continua sem contar
+// o rotulo que e EXATAMENTE um elemento deste conjunto (`critico`, `diretor`): a linhagem e o
+// rotulo do subagente, nao o papel. `linhagemDe` fica como esta (ha ancora de teste nela).
+const LINHAGENS_QUE_SAO_PAPEL = new Set(["planejador", "curador", "diretor", "revisor", "critico", "integrador", "zelador", "executor", "arquiteto", "orquestrador", "dono"]);
+
+// Colapsa o rotulo na raiz. Desde DEC-014 (T-312) quem conta linhagem em `linhagensDaTarefa` e o
+// rotulo completo (`rotuloDe`); esta funcao segue exportada e coberta por teste, mas nao decide o quorum.
+function linhagemDe(rotulo) {
+  const r = String(rotulo || "").trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/^sub-/, "");
+  const agente = r.match(/^(agente-\d+)/);
+  if (agente) return agente[1];
+  const primeiro = r.match(/^([a-z]+)/);
+  return primeiro ? primeiro[1] : r;
+}
+
+// Conta as linhagens distintas que assinaram transicoes de uma tarefa. E a cobranca de RITO
+// do nivel 3, e desde T-177 ela BLOQUEIA a transicao: `tarefas.js` chama esta funcao em
+// `exigirQuorumNivel3` e recusa `concluida` abaixo de 3 linhagens com papel quando a entrega
+// tocou arquivo guardado por ancora. Ate T-176 a funcao estava exportada e ninguem a chamava
+// fora da CLI daqui — o quorum de nivel 3 era prosa, e a propria T-176 foi concluida-tentada
+// com 1 linhagem com papel sem que nada barrasse (achado 1 de RC-T-176). O comentario anterior
+// dizia "NAO bloqueia a transicao"; ficou falso no ato em que T-177 instalou a chamada.
+//
+// T-177, achado 2 de RC-T-176: contar QUALQUER transicao fazia o comando dizer ATINGIDO com
+// tres montagens sucessivas e nenhum julgamento. `comPapel` conta so as tres transicoes que
+// carregam papel — a que abriu `executando` (executor), a que fechou
+// `em_revisao -> em_conformidade` (critico) e a que fechou `em_conformidade -> concluida`
+// (integrador). `extras` existe porque a transicao que esta ACONTECENDO ainda nao tem evento
+// no disco: quem cobra na hora precisa contar o proprio ator.
+function transicaoComPapel(anterior, destino) {
+  if (destino === "executando") return "executor";
+  if (anterior === "em_revisao" && destino === "em_conformidade") return "critico";
+  if (anterior === "em_conformidade" && destino === "concluida") return "integrador";
+  return null;
+}
+
+// DEC-014: a linhagem de um ator e o rotulo completo, normalizado como `linhagemDe`: trim, minusculas e
+// sem diacriticos (T-313, OP-1030: `Crítico` e `critico` sao o mesmo rotulo). O prefixo `sub-` NAO sai
+// daqui: tirar `sub-` da chave colapsaria `sub-orq-a` e `orq-a` em uma linhagem, e DEC-014 quer os dois distintos.
+const rotuloDe = (ator) => String(ator || "").trim().toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
+// So o filtro de nome de papel tira `sub-`: `sub-critico` e `sub-diretor` sao o papel com prefixo, nao um subagente com rotulo proprio.
+const ehNomeDePapel = (ator) => { const r = rotuloDe(ator); return LINHAGENS_QUE_SAO_PAPEL.has(r) || LINHAGENS_QUE_SAO_PAPEL.has(r.replace(/^sub-/, "")); };
+
+function linhagensDaTarefa(projectRoot, id, opcoes = {}) {
+  const dir = path.join(projectRoot, "research", "tarefas", id, "eventos");
+  const rotulos = new Set();
+  const papeis = {};
+  const registrar = (ator, anterior, destino) => {
+    const papel = transicaoComPapel(anterior, destino);
+    if (opcoes.comPapel && !papel) return;
+    rotulos.add(String(ator).trim());
+    if (papel && !ehNomeDePapel(ator)) (papeis[papel] = papeis[papel] || new Set()).add(rotuloDe(ator));
+  };
+  if (fs.existsSync(dir)) {
+    for (const f of fs.readdirSync(dir)) {
+      if (!f.endsWith(".md")) continue;
+      const fm = fs.readFileSync(path.join(dir, f), "utf8").split("\n---")[0];
+      if ((fm.match(/^tipo_evento: (.+)$/m) || [])[1] !== "tarefa.transicao") continue;
+      const ator = (fm.match(/^ator: (.+)$/m) || [])[1];
+      if (!ator) continue;
+      registrar(ator, (fm.match(/^estado_anterior: (.+)$/m) || [])[1], (fm.match(/^estado_destino: (.+)$/m) || [])[1]);
+    }
+  }
+  for (const e of opcoes.extras || []) if (e && e.ator) registrar(e.ator, e.estadoAnterior, e.estadoDestino);
+  const linhagens = new Set([...rotulos].map(rotuloDe).filter((l) => !ehNomeDePapel(l)));
+  const nomeDePapel = [...rotulos].filter((r) => ehNomeDePapel(r)).sort();
+  return { rotulos: [...rotulos].sort(), linhagens: [...linhagens].sort(), nomeDePapel, papeis: Object.fromEntries(Object.entries(papeis).map(([k, v]) => [k, [...v].sort()])) };
+}
+
+function ocorrencias(agulha, palheiro) {
+  if (!agulha) return 0;
+  let n = 0, i = 0;
+  for (;;) {
+    const achou = palheiro.indexOf(agulha, i);
+    if (achou < 0) return n;
+    n += 1; i = achou + agulha.length;
+  }
+}
+
+// O nucleo. Devolve `{ ok, faltando, conferidas }` e nao lanca: quem chama decide o que fazer
+// com a lista. `projectRoot` e parametro para que a prova ANTES/DEPOIS possa rodar a MESMA
+// funcao contra uma arvore afrouxada de mentira, sem tocar a arvore real.
+// A raiz que a catraca guarda e a que CARREGA a catraca. `validar.js` roda tambem sobre
+// raizes sinteticas de teste e sobre a copia que `migrar.js promoteEntity` monta para checar
+// promocao, e nenhuma delas tem `AGENTS.md` — sem este porteiro a catraca reprovava toda
+// promocao por "arquivo ausente", que e ruido e nao guarda (medido: 2 testes de `nucleo`
+// quebraram na primeira versao). Nao e escapatoria: apagar este arquivo da raiz real faz o
+// `require` de `validar.js` estourar, que e mais barulhento do que qualquer aviso.
+//
+// T-177, conserto 3. Decidir por "carrega a catraca" era circular: a raiz que NAO tem a
+// catraca era exatamente a que ela nao guardava. Medido em 2026-09-09: a worktree viva
+// `.claude/worktrees/classificar-linhagens` — copia do proprio repositorio, com `AGENTS.md`
+// e `.git` — devolvia `ok=true, conferidas=0, escopo=fora` com ZERO edicoes. Agora a pergunta
+// e "isto e copia do repositorio?": `AGENTS.md` OU `.git` (arquivo, em worktree, ou pasta).
+// A raiz sintetica de teste continua FORA, que e o caso legitimo que o teste
+// `raiz sintetica sem a catraca fica FORA do escopo` protege — ela nao tem nem um nem outro.
+function noEscopo(projectRoot) {
+  return fs.existsSync(path.join(projectRoot, "AGENTS.md")) || fs.existsSync(path.join(projectRoot, ".git"));
+}
+
+function conferir(projectRoot) {
+  const faltando = [];
+  if (!noEscopo(projectRoot)) return { ok: true, faltando, conferidas: 0, escopo: "fora" };
+  if (ANCORAS.length < ANCORAS_MINIMAS) {
+    faltando.push({ id: "invariante-contagem", arquivo: "research/ferramentas/catraca-normativa.js", motivo: `a lista tem ${ANCORAS.length} ancoras e ANCORAS_MINIMAS exige ${ANCORAS_MINIMAS}` });
+  }
+  const cobertos = new Set(ANCORAS.map((a) => a.arquivo));
+  for (const arquivo of ARQUIVOS_N3) {
+    if (!cobertos.has(arquivo)) faltando.push({ id: "invariante-cobertura", arquivo, motivo: "arquivo de nivel 3 sem nenhuma ancora" });
+  }
+  // T-177: as duas invariantes da propria lista. Sem elas, rebaixar as 26 ancoras a tokens
+  // inocuos deixava `ANCORAS.length` e `ANCORAS_MINIMAS` intactos e a catraca aprovava.
+  for (const a of ANCORAS) {
+    if (normalizar(a.texto).length < TAMANHO_MINIMO_ANCORA) {
+      faltando.push({ id: "invariante-tamanho", arquivo: "research/ferramentas/catraca-normativa.js", motivo: `a ancora '${a.id}' tem texto de ${normalizar(a.texto).length} caracteres normalizados e o minimo e ${TAMANHO_MINIMO_ANCORA}: ancora curta nao ancora nada` });
+    }
+  }
+  const digestoAtual = digestoDasAncoras();
+  if (digestoAtual !== ANCORAS_SHA256) {
+    faltando.push({ id: "invariante-digesto", arquivo: "research/ferramentas/catraca-normativa.js", motivo: `o digesto da lista de ancoras e ${digestoAtual} e ANCORAS_SHA256 declara ${ANCORAS_SHA256}` });
+  }
+  // O digesto e repetido no arquivo de teste, que tambem e de nivel 3: trocar os textos das
+  // ancoras passa a exigir DOIS arquivos guardados, e nao um.
+  const testeCatraca = path.join(projectRoot, "research/testes/catraca-normativa.test.js");
+  if (!fs.existsSync(testeCatraca)) faltando.push({ id: "invariante-digesto-espelhado", arquivo: "research/testes/catraca-normativa.test.js", motivo: "arquivo de nivel 3 ausente: nao ha onde conferir o digesto espelhado" });
+  else if (!fs.readFileSync(testeCatraca, "utf8").includes(ANCORAS_SHA256)) {
+    faltando.push({ id: "invariante-digesto-espelhado", arquivo: "research/testes/catraca-normativa.test.js", motivo: `o teste nao repete ANCORAS_SHA256 (${ANCORAS_SHA256}); o digesto da lista deixou de ter segunda copia guardada` });
+  }
+
+  const cache = new Map();
+  const janelasConferidas = new Set();
+  for (const ancora of ANCORAS) {
+    if (!cache.has(ancora.arquivo)) {
+      const alvo = path.join(projectRoot, ancora.arquivo);
+      cache.set(ancora.arquivo, fs.existsSync(alvo) ? fs.readFileSync(alvo, "utf8") : null);
+    }
+    const bruto = cache.get(ancora.arquivo);
+    if (bruto === null) { faltando.push({ id: ancora.id, arquivo: ancora.arquivo, motivo: "arquivo de nivel 3 ausente" }); continue; }
+
+    // T-177, conserto 1: a ancora vale DENTRO da janela da secao. Superficie sem janela
+    // declarada (o proprio mecanismo, que e codigo) continua valendo no arquivo inteiro.
+    const janela = JANELAS[ancora.superficie];
+    let escopoTexto = bruto;
+    if (janela) {
+      const recorte = janelaDe(bruto, janela.titulo);
+      if (recorte === null) {
+        faltando.push({ id: ancora.id, arquivo: ancora.arquivo, superficie: ancora.superficie, motivo: `a secao '${janela.titulo}' nao existe no arquivo: a janela inteira sumiu`, texto: ancora.texto });
+        continue;
+      }
+      escopoTexto = recorte;
+      // Marcadores de anulacao, uma vez por janela e nao uma vez por ancora.
+      if (!janelasConferidas.has(ancora.superficie)) {
+        janelasConferidas.add(ancora.superficie);
+        for (const m of marcadoresNaJanela(recorte, { arquivo: ancora.arquivo, janela: ancora.superficie })) {
+          if (m.excecao) continue;
+          faltando.push({ id: `marcador-anulacao:${ancora.superficie}`, arquivo: ancora.arquivo, superficie: ancora.superficie, motivo: `marcador de anulacao '${m.marcador}' dentro da janela, linha ${m.linha} da secao: ${m.texto.slice(0, 120)}`, texto: m.texto });
+        }
+      }
+    }
+
+    // T-177, conserto 2 do achado 1: ponto de chamada e LINHA INTEIRA. `// chamada(...)` e
+    // `if (env) chamada(...)` preservam o substring e deixam de preservar a linha.
+    if (ancora.linhaInteira) {
+      const alvoNorm = normalizar(ancora.texto);
+      const casou = escopoTexto.split("\n").filter((l) => normalizar(l) === alvoNorm).length;
+      const minimo = ancora.ocorrencias || 1;
+      if (casou < minimo) faltando.push({ id: ancora.id, arquivo: ancora.arquivo, superficie: ancora.superficie, motivo: `ancora de linha inteira presente ${casou}x, exigido ${minimo}x (substring nao basta: comentar ou condicionar a linha reprova)`, texto: ancora.texto });
+      continue;
+    }
+
+    const minimo = ancora.ocorrencias || 1;
+    const achadas = ocorrencias(normalizar(ancora.texto), normalizar(escopoTexto));
+    if (achadas < minimo) faltando.push({ id: ancora.id, arquivo: ancora.arquivo, superficie: ancora.superficie, motivo: `ancora presente ${achadas}x${janela ? " na janela da secao" : ""}, exigido ${minimo}x`, texto: ancora.texto });
+  }
+  return { ok: faltando.length === 0, faltando, conferidas: ANCORAS.length };
+}
+
+// Adaptador para `validar.js`: empurra cada ancora perdida como erro. A mensagem cita a
+// superficie e o motivo, porque quem le a saida precisa saber QUAL clausula sumiu.
+function conferirCatraca(projectRoot, issues) {
+  const resultado = conferir(projectRoot);
+  for (const f of resultado.faltando) {
+    issues.push(`${f.arquivo}: catraca de norma (T-176, nivel 3) reprovou '${f.id}'${f.superficie ? ` [${f.superficie}]` : ""}: ${f.motivo}`);
+  }
+  return resultado;
+}
+
+if (require.main === module) {
+  const argv = process.argv.slice(2);
+  const comando = argv[0];
+  const flag = (nome) => { const i = argv.indexOf(`--${nome}`); return i >= 0 ? argv[i + 1] : undefined; };
+  const raiz = path.resolve(flag("root") || path.resolve(__dirname, "..", ".."));
+  if (comando === "quorum") {
+    const id = flag("id");
+    if (!id) { console.error("Uso: catraca-normativa.js quorum --id T-XXX [--root <projectRoot>]"); process.exitCode = 2; }
+    else {
+      const todas = linhagensDaTarefa(raiz, id);
+      const comPapel = linhagensDaTarefa(raiz, id, { comPapel: true });
+      const exigido = NIVEIS[3].quorum;
+      console.log(`${id}: rotulos=${todas.rotulos.length} [${todas.rotulos.join(" | ")}] (TODAS as transicoes; nao e o quorum)`);
+      console.log(`${id}: linhagens com papel=${comPapel.linhagens.length} [${comPapel.linhagens.join(" | ")}]`);
+      for (const papel of ["executor", "critico", "integrador"]) {
+        console.log(`${id}:   ${papel}: ${comPapel.papeis[papel] ? comPapel.papeis[papel].join(" | ") : "AUSENTE"}`);
+      }
+      const ok = comPapel.linhagens.length >= exigido;
+      console.log(`${id}: quorum nivel 3 = ${exigido} ${NIVEIS[3].unidade} com papel -> ${ok ? "ATINGIDO" : "NAO ATINGIDO"}`);
+      if (!ok) process.exitCode = 1;
+    }
+  } else if (comando === "conferir" || comando === undefined) {
+    const r = conferir(raiz);
+    if (r.ok) console.log(`[CATRACA] PASSOU: ${r.conferidas} ancoras de nivel 3 intactas em ${ARQUIVOS_N3.length} arquivos (raiz: ${raiz})`);
+    else {
+      console.error(`[CATRACA] REPROVOU (${r.faltando.length} ancora(s) removida(s) ou enfraquecida(s)) — raiz: ${raiz}`);
+      r.faltando.forEach((f) => console.error(`- ${f.arquivo}: ${f.id}${f.superficie ? ` [${f.superficie}]` : ""}: ${f.motivo}`));
+      process.exitCode = 1;
+    }
+  } else {
+    console.error("Uso: catraca-normativa.js conferir|quorum");
+    process.exitCode = 2;
+  }
+}
+
+module.exports = { ANCORAS, ANCORAS_MINIMAS, ANCORAS_SHA256, ARQUIVOS_ANCORADOS, ARQUIVOS_N3, EXCECOES_MARCADOR, JANELAS, LINHAGENS_QUE_SAO_PAPEL, MARCADORES_ANULACAO, NIVEIS, TAMANHO_MINIMO_ANCORA, conferir, conferirCatraca, digestoDasAncoras, janelaDe, linhagemDe, linhagensDaTarefa, marcadoresNaJanela, noEscopo, normalizar, semAcentos, transicaoComPapel };

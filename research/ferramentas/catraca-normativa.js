@@ -285,7 +285,8 @@ function transicaoComPapel(anterior, destino) {
 // daqui: tirar `sub-` da chave colapsaria `sub-orq-a` e `orq-a` em uma linhagem, e DEC-014 quer os dois distintos.
 const rotuloDe = (ator) => String(ator || "").trim().toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
 // So o filtro de nome de papel tira `sub-`: `sub-critico` e `sub-diretor` sao o papel com prefixo, nao um subagente com rotulo proprio.
-const ehNomeDePapel = (ator) => { const r = rotuloDe(ator); return LINHAGENS_QUE_SAO_PAPEL.has(r) || LINHAGENS_QUE_SAO_PAPEL.has(r.replace(/^sub-/, "")); };
+// T-314 (OP-1031): tira TODAS as repeticoes de `sub-` iniciais; `sub-sub-critico` e papel, e o resto vazio (`sub-`) nao e subagente com rotulo proprio.
+const ehNomeDePapel = (ator) => { const r = rotuloDe(ator), semSub = r.replace(/^(?:sub-)+/, ""); return LINHAGENS_QUE_SAO_PAPEL.has(r) || semSub === "" || LINHAGENS_QUE_SAO_PAPEL.has(semSub); };
 
 function linhagensDaTarefa(projectRoot, id, opcoes = {}) {
   const dir = path.join(projectRoot, "research", "tarefas", id, "eventos");

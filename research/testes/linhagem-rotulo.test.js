@@ -83,3 +83,16 @@ test("T-313 (g): o mesmo rotulo com e sem acento conta 1", (t) => {
   assert.deepEqual(r.linhagens, ["orq-a"], JSON.stringify(r));
   assert.deepEqual(r.nomeDePapel, []);
 });
+
+// T-314 (OP-1031): o filtro de nome de papel tira TODAS as repeticoes de `sub-` iniciais, e o resto vazio
+// (`sub-`, `sub-sub-`) nao e subagente com rotulo proprio. A chave de linhagem segue o rotulo completo.
+test("T-314 (h): sub-sub-critico e sub- vao para nomeDePapel e nao contam; sub-sub-orq-a conta como linhagem propria", (t) => {
+  const proj = raizComEventos(t, "T-978", TRES("sub-orq-a", "sub-sub-critico", "sub-"));
+  const r = linhagensDaTarefa(proj, "T-978", { comPapel: true });
+  assert.deepEqual(r.linhagens, ["sub-orq-a"], JSON.stringify(r));
+  assert.deepEqual(r.nomeDePapel, ["sub-", "sub-sub-critico"], JSON.stringify(r));
+  const proj2 = raizComEventos(t, "T-979", TRES("sub-orq-a", "sub-sub-orq-a", "orq-a"));
+  const r2 = linhagensDaTarefa(proj2, "T-979", { comPapel: true });
+  assert.deepEqual(r2.linhagens, ["orq-a", "sub-orq-a", "sub-sub-orq-a"], JSON.stringify(r2));
+  assert.deepEqual(r2.nomeDePapel, [], JSON.stringify(r2));
+});

@@ -478,7 +478,8 @@ vértices. Com `H` = grafo das não-arestas distantes (como no §11), um `j`-sub
 resto, escolhe-se um vértice `v` de maior grau em `H` e ramifica-se: ou `v` fica de fora (tira `v`), ou `v` entra
 (tira `v` e os vizinhos dele em `H`). Os dois ramos não têm conjunto em comum, então, quando dão o mesmo tamanho, as
 contagens somam. Cada ramo tira pelo menos uma não-aresta do jogo, então o tamanho da árvore depende das
-**não-arestas**, e não de `m`. Ramificar no vértice de maior grau para achar o maior conjunto independente é técnica
+**não-arestas**, e não de `m`. O script **não** separa `H` em componentes: um `H` com muitas partes soltas é
+ramificado inteiro, quando poderia ser resolvido parte por parte. Ramificar no vértice de maior grau para achar o maior conjunto independente é técnica
 clássica de algoritmos exatos `[NÃO LIDO]`.
 
 **Conferência.** `node experimentos/pascal-porcentagem-topo.js` compara `T` e `L[T]` com a contagem direta dos
@@ -500,7 +501,8 @@ cliques dentro dos vizinhos comuns. Saída (`experimentos/pascal-porcentagem-top
 construção. O teste abaixo confirma a implementação, mas não acrescenta evidência além do argumento.
 
 **Resultado.** Fonte: `experimentos/pascal-porcentagem-formas.saida.txt`, rodado de novo com as mesmas seeds (`seed =
-1`). As linhas de F1 a F15 saíram iguais às da rodada do §11 (`diff` contra a cópia anterior: sem diferença). Passos
+1`). As linhas de F1 a F15 saíram iguais às da rodada do §11 (`diff` das linhas `F1`–`F15` contra
+`git show eb26e188:<este arquivo>`: sem diferença). Passos
 vêm do modelo de custo do script (§11).
 
 Resumo (média das 15 linhas):
@@ -524,14 +526,18 @@ Linhas de `p = 0.8` (erro médio · ω certo · passos médios):
 
 O que a medida mostra:
 
-- **ω no grafo denso foi resolvido.** Em `n = 25`, `p = 0.8`, o acerto de ω foi de 15.0% (F13) para 100.0% (F16).
-- **O topo exato custou pouco a mais nestes tamanhos.** Em `n = 25`, `p = 0.8`, F16 gastou `459333` passos e F13
-  gastou `330445`.
-- **O total ainda erra no denso.** F16 erra 2.6% em `n = 25`, `p = 0.8`. O erro que sobra está nos níveis do **meio**
-  (de 5 a `T − 1`), que ainda vêm de estimativa.
+- **ω saiu certo nas 15 linhas (`n ≤ 25`, `G(n,p)`), como a construção prevê.** Em `n = 25`, `p = 0.8`, o acerto de
+  ω foi de 15.0% (F13) para 100.0% (F16).
+- **Custo do topo exato nestes tamanhos.** Em `n = 25`, `p = 0.8`, F16 gastou `459333` passos e F13 gastou `330445`,
+  pelo modelo de custo do script.
+- **O total ainda erra no denso.** F16 erra 2.6% em `n = 25`, `p = 0.8`. Hipótese: o erro que sobra está nos níveis
+  do **meio** (de 5 a `T − 1`), os únicos que ainda vêm de estimativa. O erro não foi medido nível a nível.
 
 **Limite (sem rodeio).** Calcular o topo exato de cada aresta **é** resolver o clique máximo dentro dos vizinhos comuns
 dela. No pior caso, a árvore de ramificação cresce exponencialmente com o número de não-arestas distantes, porque
 decidir o clique é NP-completo (`lab.md`). Nestes grafos (`n ≤ 25`, `G(n,p)`) ela foi pequena. Isso é uma medida sobre
-estes grafos, não uma cota. O lab já tem um algoritmo exato de ω (a escada: `estado-do-lab-2026-11-24.md`, linha 29, achada por `grep`), e
-F16 não foi comparada com ele.
+estes grafos, não uma cota. O revisor adversarial montou, fora do repositório, um `H` esparso com `m = 60` e 113
+não-arestas. Ali a ramificação abriu 4.420.631 nós `[relato: revisor adversarial, teste no scratchpad da sessão]`, e
+separar em componentes resolveria esse caso. O lab já tem um algoritmo exato de ω (a escada:
+`grep -n "algoritmo exato" estado-do-lab-2026-11-24.md` acha a linha 29). **Pendência:** comparar F16 com a escada.
+

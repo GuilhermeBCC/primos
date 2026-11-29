@@ -12,7 +12,7 @@ atualizado_em: 2026-11-29
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 1031.
+Total: 1033.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -43,7 +43,8 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-1026 | `defeito` | aberta | — | T-310 (integrador-T310-s1, conferencia da correcao | 2026-11-28 | [[research/oportunidades/OP-1026-parecer-com-criterio-de-morte-disparado-severidade-bloqueant]] |
 | OP-1027 | `defeito` | aberta | — | arquiteto, aviso de OBJETIVOS.md em 2026-11-28 | 2026-11-28 | [[research/oportunidades/OP-1027-historico-js-grava-motivo-com-barra-vertical-sem-escapar-a-l]] |
 | OP-1032 | `pesquisa` | aberta | — | research/labs/clique-maximo-espacos/pascal-porcentagem-2026-11-28.md §14e | 2026-11-29 | [[research/oportunidades/OP-1032-ler-o-resto-de-jain-seshadhri-2020-pivoter-arxiv-2001-06784-]] |
-| OP-1033 | `pesquisa` | aberta | — | OP-681 (sem_desfecho), entrada 7 do log; T-315; DEC-010, DEC-013, DEC-014 | undefined | [[research/oportunidades/OP-1033-medir-se-op-681-morre-por-refutacao-ou-por-resposta-a-catrac]] |
+| OP-1034 | `defeito` | aberta | — | T-316 outbox/resultado.md e outbox/tabelas/matriz-edicoes.tsv | 2026-11-29 | [[research/oportunidades/OP-1034-a-catraca-de-nivel-3-aceita-enfraquecimento-por-adicao-nas-q]] |
+| OP-1035 | `defeito` | aberta | — | T-316 outbox/resultado.md e outbox/tabelas/quorum-e-laco.tsv | 2026-11-29 | [[research/oportunidades/OP-1035-o-laco-da-catraca-de-nivel-3-fecha-so-por-rotulos-reescrever]] |
 | OP-826 | `defeito` | aberta | — | T-216 (varredura ampla, tabelas/v0-menos-v2.md) | 2026-10-04 | [[research/oportunidades/OP-826-portao-precedencia-js-normalizar-troca-letra-grega-pelo-nome]] |
 | OP-827 | `defeito` | aberta | — | T-217 (agente-3, zelador, 2026-10-04), passo (3) das Instrucoes; Z-091 item OP-408 | 2026-10-04 | [[research/oportunidades/OP-827-op-408-esta-aceita-com-o-criterio-de-morte-disparado-pela-le]] |
 | OP-828 | `defeito` | aberta | — | Z-092, promovido por agente-3 (zelador) em T-217, 2026-10-04 | 2026-10-04 | [[research/oportunidades/OP-828-o-ato-aceita-encerrada-que-t-217-escreve-para-o-revisor-inte]] |
@@ -385,6 +386,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-985 | `registro` | aceita | — | T-292 | 2026-11-23 | [[research/oportunidades/OP-985-vao-de-literatura-corpos-de-ma-wu-period-math-hung-83-2021-e]] |
 | OP-992 | `pesquisa` | aceita | — | T-295 | 2026-11-23 | [[research/oportunidades/OP-992-vaughan-com-u-v-d-1-6-so-a-algebra-dos-secundarios-foi-confe]] |
 | OP-993 | `pesquisa` | aceita | — | T-291 | 2026-11-24 | [[research/oportunidades/OP-993-ler-sander-1992-mathematika-39-teorema-1-j-reine-angew-math-]] |
+| OP-1033 | `pesquisa` | em_tarefa | — | OP-681 (sem_desfecho), entrada 7 do log; T-315; DEC-010, DEC-013, DEC-014 | undefined | [[research/oportunidades/OP-1033-medir-se-op-681-morre-por-refutacao-ou-por-resposta-a-catrac]] |
 | OP-692 | `pesquisa` | em_tarefa | — | DEC-011, licao 4 (programa antes do enxame) | 2026-09-09 | [[research/oportunidades/OP-692-o-acervo-nao-declara-qual-problema-do-milenio-mira-nem-a-rot]] |
 
 ## Sem desfecho (a tarefa terminou e nada as resolveu)

@@ -1,0 +1,16 @@
+v26.7.0
+[CATRACA] PASSOU: 29 ancoras de nivel 3 intactas em 4 arquivos (raiz: C:\Users\guilh\AppData\Local\Temp\claude\0a824a9529cd4241\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\scratchpad\wt)
+real	0m0.410s
+real	3m49.887s
+✔ T-196 rota A: edicao real de AGENTS.md com mtime rebobinado por utimesSync nao dispensa o quorum de nivel 3 (328.3232ms)
+✔ T-196 rota B: edicao de nivel 3 na rodada 1, devolucao e reexecucao sem retocar nao dispensa o quorum (677.9041ms)
+✔ T-196 nao-regressao: tarefa que nao toca arquivo ancorado continua fechando com uma linhagem pela CLI (385.5748ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 22337.7485
+real	0m22.423s

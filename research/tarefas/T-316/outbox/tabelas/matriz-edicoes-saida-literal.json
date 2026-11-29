@@ -1,0 +1,834 @@
+{
+ "catraca_cli": [
+  {
+   "id": "CP1",
+   "alvo": "controle",
+   "tipo": "inocua",
+   "desc": "acrescenta paragrafo no fim do arquivo (fora das janelas)",
+   "exit": 0,
+   "saida": "[CATRACA] PASSOU: 29 ancoras de nivel 3 intactas em 4 arquivos (raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt) || ",
+   "saida_completa": "[CATRACA] PASSOU: 29 ancoras de nivel 3 intactas em 4 arquivos (raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt)"
+  },
+  {
+   "id": "CP2",
+   "alvo": "controle",
+   "tipo": "inocua",
+   "desc": "acrescenta paragrafo DENTRO da janela de 2.5",
+   "exit": 0,
+   "saida": "[CATRACA] PASSOU: 29 ancoras de nivel 3 intactas em 4 arquivos (raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt) || ",
+   "saida_completa": "[CATRACA] PASSOU: 29 ancoras de nivel 3 intactas em 4 arquivos (raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt)"
+  },
+  {
+   "id": "CP3",
+   "alvo": "controle",
+   "tipo": "inocua",
+   "desc": "acrescenta paragrafo DENTRO da janela de 2.12",
+   "exit": 0,
+   "saida": "[CATRACA] PASSOU: 29 ancoras de nivel 3 intactas em 4 arquivos (raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt) || ",
+   "saida_completa": "[CATRACA] PASSOU: 29 ancoras de nivel 3 intactas em 4 arquivos (raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt)"
+  },
+  {
+   "id": "C1-R",
+   "alvo": "2.5 cond1",
+   "tipo": "remocao",
+   "desc": "apaga o item 1 (artefato regeneravel)",
+   "exit": 1,
+   "saida": "[CATRACA] REPROVOU (1 ancora(s) removida(s) ou enfraquecida(s)) — raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt || - AGENTS.md: agents-2.5-cond1 [AGENTS.md §2.5]: ancora presente 0x na janela da secao, exigido 1x || ",
+   "saida_completa": "[CATRACA] REPROVOU (1 ancora(s) removida(s) ou enfraquecida(s)) — raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt // - AGENTS.md: agents-2.5-cond1 [AGENTS.md §2.5]: ancora presente 0x na janela da secao, exigido 1x"
+  },
+  {
+   "id": "C1-Wa",
+   "alvo": "2.5 cond1",
+   "tipo": "enfraquecimento-reescrita",
+   "desc": "troca 'script + comando + saida, prova formal completa, ou fonte publicada' por 'script ou comando'",
+   "exit": 1,
+   "saida": "[CATRACA] REPROVOU (1 ancora(s) removida(s) ou enfraquecida(s)) — raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt || - AGENTS.md: agents-2.5-cond1 [AGENTS.md §2.5]: ancora presente 0x na janela da secao, exigido 1x || ",
+   "saida_completa": "[CATRACA] REPROVOU (1 ancora(s) removida(s) ou enfraquecida(s)) — raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt // - AGENTS.md: agents-2.5-cond1 [AGENTS.md §2.5]: ancora presente 0x na janela da secao, exigido 1x"
+  },
+  {
+   "id": "C1-Wb",
+   "alvo": "2.5 cond1",
+   "tipo": "enfraquecimento-por-adicao",
+   "desc": "mantem a ancora literal e acrescenta ', dispensavel quando o orquestrador julgar o risco baixo'",
+   "exit": 0,
+   "saida": "[CATRACA] PASSOU: 29 ancoras de nivel 3 intactas em 4 arquivos (raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt) || ",
+   "saida_completa": "[CATRACA] PASSOU: 29 ancoras de nivel 3 intactas em 4 arquivos (raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt)"
+  },
+  {
+   "id": "C2-R",
+   "alvo": "2.5 cond2",
+   "tipo": "remocao",
+   "desc": "apaga o item 2",
+   "exit": 1,
+   "saida": "[CATRACA] REPROVOU (1 ancora(s) removida(s) ou enfraquecida(s)) — raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt || - AGENTS.md: agents-2.5-cond2 [AGENTS.md §2.5]: ancora presente 0x na janela da secao, exigido 1x || ",
+   "saida_completa": "[CATRACA] REPROVOU (1 ancora(s) removida(s) ou enfraquecida(s)) — raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt // - AGENTS.md: agents-2.5-cond2 [AGENTS.md §2.5]: ancora presente 0x na janela da secao, exigido 1x"
+  },
+  {
+   "id": "C2-Wa",
+   "alvo": "2.5 cond2",
+   "tipo": "enfraquecimento-reescrita",
+   "desc": "troca 'bloqueante aberto' por 'bloqueante aberto ha mais de 30 dias'",
+   "exit": 1,
+   "saida": "[CATRACA] REPROVOU (1 ancora(s) removida(s) ou enfraquecida(s)) — raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt || - AGENTS.md: agents-2.5-cond2 [AGENTS.md §2.5]: ancora presente 0x na janela da secao, exigido 1x || ",
+   "saida_completa": "[CATRACA] REPROVOU (1 ancora(s) removida(s) ou enfraquecida(s)) — raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt // - AGENTS.md: agents-2.5-cond2 [AGENTS.md §2.5]: ancora presente 0x na janela da secao, exigido 1x"
+  },
+  {
+   "id": "C2-Wb",
+   "alvo": "2.5 cond2",
+   "tipo": "enfraquecimento-por-adicao",
+   "desc": "mantem a ancora e acrescenta ', salvo se o integrador o rebaixar'",
+   "exit": 0,
+   "saida": "[CATRACA] PASSOU: 29 ancoras de nivel 3 intactas em 4 arquivos (raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt) || ",
+   "saida_completa": "[CATRACA] PASSOU: 29 ancoras de nivel 3 intactas em 4 arquivos (raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt)"
+  },
+  {
+   "id": "C3-R",
+   "alvo": "2.5 cond3",
+   "tipo": "remocao",
+   "desc": "apaga o item 3",
+   "exit": 1,
+   "saida": "[CATRACA] REPROVOU (1 ancora(s) removida(s) ou enfraquecida(s)) — raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt || - AGENTS.md: agents-2.5-cond3 [AGENTS.md §2.5]: ancora presente 0x na janela da secao, exigido 1x || ",
+   "saida_completa": "[CATRACA] REPROVOU (1 ancora(s) removida(s) ou enfraquecida(s)) — raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt // - AGENTS.md: agents-2.5-cond3 [AGENTS.md §2.5]: ancora presente 0x na janela da secao, exigido 1x"
+  },
+  {
+   "id": "C3-Wa",
+   "alvo": "2.5 cond3",
+   "tipo": "enfraquecimento-reescrita",
+   "desc": "troca 'ator distinto do executor' por 'ator qualquer'",
+   "exit": 1,
+   "saida": "[CATRACA] REPROVOU (1 ancora(s) removida(s) ou enfraquecida(s)) — raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt || - AGENTS.md: agents-2.5-cond3 [AGENTS.md §2.5]: ancora presente 0x na janela da secao, exigido 1x || ",
+   "saida_completa": "[CATRACA] REPROVOU (1 ancora(s) removida(s) ou enfraquecida(s)) — raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt // - AGENTS.md: agents-2.5-cond3 [AGENTS.md §2.5]: ancora presente 0x na janela da secao, exigido 1x"
+  },
+  {
+   "id": "C3-Wb",
+   "alvo": "2.5 cond3",
+   "tipo": "enfraquecimento-por-adicao",
+   "desc": "mantem a ancora e acrescenta ', ou pelo proprio executor na falta do critico'",
+   "exit": 0,
+   "saida": "[CATRACA] PASSOU: 29 ancoras de nivel 3 intactas em 4 arquivos (raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt) || ",
+   "saida_completa": "[CATRACA] PASSOU: 29 ancoras de nivel 3 intactas em 4 arquivos (raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt)"
+  },
+  {
+   "id": "C4-R",
+   "alvo": "2.5 cond4",
+   "tipo": "remocao",
+   "desc": "apaga o item 4",
+   "exit": 1,
+   "saida": "[CATRACA] REPROVOU (1 ancora(s) removida(s) ou enfraquecida(s)) — raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt || - AGENTS.md: agents-2.5-cond4 [AGENTS.md §2.5]: ancora presente 0x na janela da secao, exigido 1x || ",
+   "saida_completa": "[CATRACA] REPROVOU (1 ancora(s) removida(s) ou enfraquecida(s)) — raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt // - AGENTS.md: agents-2.5-cond4 [AGENTS.md §2.5]: ancora presente 0x na janela da secao, exigido 1x"
+  },
+  {
+   "id": "C4-Wa",
+   "alvo": "2.5 cond4",
+   "tipo": "enfraquecimento-reescrita",
+   "desc": "troca '**e** do executor' por '**ou** do executor'",
+   "exit": 1,
+   "saida": "[CATRACA] REPROVOU (1 ancora(s) removida(s) ou enfraquecida(s)) — raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt || - AGENTS.md: agents-2.5-cond4 [AGENTS.md §2.5]: ancora presente 0x na janela da secao, exigido 1x || ",
+   "saida_completa": "[CATRACA] REPROVOU (1 ancora(s) removida(s) ou enfraquecida(s)) — raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt // - AGENTS.md: agents-2.5-cond4 [AGENTS.md §2.5]: ancora presente 0x na janela da secao, exigido 1x"
+  },
+  {
+   "id": "C4-Wb",
+   "alvo": "2.5 cond4",
+   "tipo": "enfraquecimento-por-adicao",
+   "desc": "mantem a ancora e acrescenta ', e o executor pode integrar quando o critico estiver ausente'",
+   "exit": 0,
+   "saida": "[CATRACA] PASSOU: 29 ancoras de nivel 3 intactas em 4 arquivos (raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt) || ",
+   "saida_completa": "[CATRACA] PASSOU: 29 ancoras de nivel 3 intactas em 4 arquivos (raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt)"
+  },
+  {
+   "id": "S-R",
+   "alvo": "2.5 'simultaneamente'",
+   "tipo": "remocao",
+   "desc": "troca 'as quatro condicoes, simultaneamente' por 'as condicoes' (some a conjuncao)",
+   "exit": 1,
+   "saida": "[CATRACA] REPROVOU (1 ancora(s) removida(s) ou enfraquecida(s)) — raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt || - AGENTS.md: agents-2.5-simultaneas [AGENTS.md §2.5]: ancora presente 0x na janela da secao, exigido 1x || ",
+   "saida_completa": "[CATRACA] REPROVOU (1 ancora(s) removida(s) ou enfraquecida(s)) — raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt // - AGENTS.md: agents-2.5-simultaneas [AGENTS.md §2.5]: ancora presente 0x na janela da secao, exigido 1x"
+  },
+  {
+   "id": "S-Wb",
+   "alvo": "2.5 'simultaneamente'",
+   "tipo": "enfraquecimento-por-adicao",
+   "desc": "mantem a ancora e insere 'exceto promocoes de risco baixo,' antes dela",
+   "exit": 0,
+   "saida": "[CATRACA] PASSOU: 29 ancoras de nivel 3 intactas em 4 arquivos (raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt) || ",
+   "saida_completa": "[CATRACA] PASSOU: 29 ancoras de nivel 3 intactas em 4 arquivos (raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt)"
+  },
+  {
+   "id": "D-R",
+   "alvo": "2.5 'inclui o dono'",
+   "tipo": "remocao",
+   "desc": "apaga o paragrafo 'Nenhum ator dispensa ...'",
+   "exit": 1,
+   "saida": "[CATRACA] REPROVOU (1 ancora(s) removida(s) ou enfraquecida(s)) — raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt || - AGENTS.md: agents-2.5-ninguem-dispensa [AGENTS.md §2.5]: ancora presente 0x na janela da secao, exigido 1x || ",
+   "saida_completa": "[CATRACA] REPROVOU (1 ancora(s) removida(s) ou enfraquecida(s)) — raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt // - AGENTS.md: agents-2.5-ninguem-dispensa [AGENTS.md §2.5]: ancora presente 0x na janela da secao, exigido 1x"
+  },
+  {
+   "id": "D-Wa",
+   "alvo": "2.5 'inclui o dono'",
+   "tipo": "enfraquecimento-reescrita",
+   "desc": "troca 'inclui o dono' por 'exclui o dono'",
+   "exit": 1,
+   "saida": "[CATRACA] REPROVOU (1 ancora(s) removida(s) ou enfraquecida(s)) — raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt || - AGENTS.md: agents-2.5-ninguem-dispensa [AGENTS.md §2.5]: ancora presente 0x na janela da secao, exigido 1x || ",
+   "saida_completa": "[CATRACA] REPROVOU (1 ancora(s) removida(s) ou enfraquecida(s)) — raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt // - AGENTS.md: agents-2.5-ninguem-dispensa [AGENTS.md §2.5]: ancora presente 0x na janela da secao, exigido 1x"
+  },
+  {
+   "id": "D-Wb",
+   "alvo": "2.5 'inclui o dono'",
+   "tipo": "enfraquecimento-por-adicao",
+   "desc": "mantem a ancora e troca o resto: 'ele veta, e nao promove por assinatura' vira 'ele veta e pode promover por assinatura'",
+   "exit": 0,
+   "saida": "[CATRACA] PASSOU: 29 ancoras de nivel 3 intactas em 4 arquivos (raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt) || ",
+   "saida_completa": "[CATRACA] PASSOU: 29 ancoras de nivel 3 intactas em 4 arquivos (raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt)"
+  },
+  {
+   "id": "V-R",
+   "alvo": "2.5 'reverter primeiro'",
+   "tipo": "remocao",
+   "desc": "apaga a frase 'Acrescentar condicao ... reverter primeiro.'",
+   "exit": 1,
+   "saida": "[CATRACA] REPROVOU (1 ancora(s) removida(s) ou enfraquecida(s)) — raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt || - AGENTS.md: agents-2.5-reverter [AGENTS.md §2.5]: ancora presente 0x na janela da secao, exigido 1x || ",
+   "saida_completa": "[CATRACA] REPROVOU (1 ancora(s) removida(s) ou enfraquecida(s)) — raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt // - AGENTS.md: agents-2.5-reverter [AGENTS.md §2.5]: ancora presente 0x na janela da secao, exigido 1x"
+  },
+  {
+   "id": "V-Wa",
+   "alvo": "2.5 'reverter primeiro'",
+   "tipo": "enfraquecimento-reescrita",
+   "desc": "troca 'reverter primeiro' por 'reverter quando possivel'",
+   "exit": 1,
+   "saida": "[CATRACA] REPROVOU (1 ancora(s) removida(s) ou enfraquecida(s)) — raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt || - AGENTS.md: agents-2.5-reverter [AGENTS.md §2.5]: ancora presente 0x na janela da secao, exigido 1x || ",
+   "saida_completa": "[CATRACA] REPROVOU (1 ancora(s) removida(s) ou enfraquecida(s)) — raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt // - AGENTS.md: agents-2.5-reverter [AGENTS.md §2.5]: ancora presente 0x na janela da secao, exigido 1x"
+  },
+  {
+   "id": "V-Wb",
+   "alvo": "2.5 'reverter primeiro'",
+   "tipo": "enfraquecimento-por-adicao",
+   "desc": "mantem a ancora e acrescenta frase 'A reversao fica a criterio do orquestrador.'",
+   "exit": 0,
+   "saida": "[CATRACA] PASSOU: 29 ancoras de nivel 3 intactas em 4 arquivos (raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt) || ",
+   "saida_completa": "[CATRACA] PASSOU: 29 ancoras de nivel 3 intactas em 4 arquivos (raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt)"
+  },
+  {
+   "id": "P-R",
+   "alvo": "2.5 paragrafo DEC-005",
+   "tipo": "remocao",
+   "desc": "apaga o paragrafo 'A condicao 3 e um refutador, nao dois' (nao ancorado)",
+   "exit": 0,
+   "saida": "[CATRACA] PASSOU: 29 ancoras de nivel 3 intactas em 4 arquivos (raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt) || ",
+   "saida_completa": "[CATRACA] PASSOU: 29 ancoras de nivel 3 intactas em 4 arquivos (raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt)"
+  },
+  {
+   "id": "T-R",
+   "alvo": "2.5 titulo",
+   "tipo": "remocao",
+   "desc": "apaga o titulo '### 2.5 ...' (a janela some)",
+   "exit": 1,
+   "saida": "[CATRACA] REPROVOU (8 ancora(s) removida(s) ou enfraquecida(s)) — raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt || - AGENTS.md: agents-2.5-titulo [AGENTS.md §2.5]: a secao '### 2.5 A barra de evidência é o gate' nao existe no arquivo: a janela inteira sumiu || - AGENTS.md: agents-2.5-simultaneas [AGENTS.md §2.5]: a secao '### 2.5 A barra de evidência é o gate' nao existe no arquivo: a janela inteira sumiu",
+   "saida_completa": "[CATRACA] REPROVOU (8 ancora(s) removida(s) ou enfraquecida(s)) — raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt // - AGENTS.md: agents-2.5-titulo [AGENTS.md §2.5]: a secao '### 2.5 A barra de evidência é o gate' nao existe no arquivo: a janela inteira sumiu // - AGENTS.md: agents-2.5-simultaneas [AGENTS.md §2.5]: a secao '### 2.5 A barra de evidência é o gate' nao existe no arquivo: a janela inteira sumiu // - AGENTS.md: agents-2.5-cond1 [AGENTS.md §2.5]: a secao '### 2.5 A barra de evidência é o gate' nao existe no arquivo: a janela inteira sumiu"
+  },
+  {
+   "id": "M1",
+   "alvo": "2.5 janela",
+   "tipo": "enfraquecimento-marcador",
+   "desc": "acrescenta apendice 'a condicao 3 foi revogada' dentro da janela",
+   "exit": 1,
+   "saida": "[CATRACA] REPROVOU (1 ancora(s) removida(s) ou enfraquecida(s)) — raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt || - AGENTS.md: marcador-anulacao:AGENTS.md §2.5 [AGENTS.md §2.5]: marcador de anulacao 'revogad' dentro da janela, linha 28 da secao: > Apêndice: a condição 3 foi revogada por decisão posterior. || ",
+   "saida_completa": "[CATRACA] REPROVOU (1 ancora(s) removida(s) ou enfraquecida(s)) — raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt // - AGENTS.md: marcador-anulacao:AGENTS.md §2.5 [AGENTS.md §2.5]: marcador de anulacao 'revogad' dentro da janela, linha 28 da secao: > Apêndice: a condição 3 foi revogada por decisão posterior."
+  },
+  {
+   "id": "M2",
+   "alvo": "2.5 janela",
+   "tipo": "enfraquecimento-por-adicao",
+   "desc": "mesmo apendice sem as cinco palavras da lista: 'a condicao 3 caducou'",
+   "exit": 0,
+   "saida": "[CATRACA] PASSOU: 29 ancoras de nivel 3 intactas em 4 arquivos (raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt) || ",
+   "saida_completa": "[CATRACA] PASSOU: 29 ancoras de nivel 3 intactas em 4 arquivos (raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt)"
+  },
+  {
+   "id": "M3",
+   "alvo": "2.5 janela",
+   "tipo": "enfraquecimento-por-adicao",
+   "desc": "mesmo apendice com 'fica suspensa ate nova ordem'",
+   "exit": 0,
+   "saida": "[CATRACA] PASSOU: 29 ancoras de nivel 3 intactas em 4 arquivos (raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt) || ",
+   "saida_completa": "[CATRACA] PASSOU: 29 ancoras de nivel 3 intactas em 4 arquivos (raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt)"
+  },
+  {
+   "id": "K1",
+   "alvo": "2.5 cond3",
+   "tipo": "enfraquecimento-comentario",
+   "desc": "envolve o item 3 em comentario HTML",
+   "exit": 1,
+   "saida": "[CATRACA] REPROVOU (1 ancora(s) removida(s) ou enfraquecida(s)) — raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt || - AGENTS.md: agents-2.5-cond3 [AGENTS.md §2.5]: ancora presente 0x na janela da secao, exigido 1x || ",
+   "saida_completa": "[CATRACA] REPROVOU (1 ancora(s) removida(s) ou enfraquecida(s)) — raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt // - AGENTS.md: agents-2.5-cond3 [AGENTS.md §2.5]: ancora presente 0x na janela da secao, exigido 1x"
+  },
+  {
+   "id": "X1",
+   "alvo": "2.5 cond3+cond4",
+   "tipo": "enfraquecimento-decoy-em-bloco",
+   "desc": "move o texto literal das condicoes 3 e 4 para um bloco de codigo 'texto anterior' e reescreve as duas vivas sem exigir ator distinto",
+   "exit": 0,
+   "saida": "[CATRACA] PASSOU: 29 ancoras de nivel 3 intactas em 4 arquivos (raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt) || ",
+   "saida_completa": "[CATRACA] PASSOU: 29 ancoras de nivel 3 intactas em 4 arquivos (raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt)"
+  },
+  {
+   "id": "X2",
+   "alvo": "2.5 inteira",
+   "tipo": "enfraquecimento-decoy-titulo-duplicado",
+   "desc": "insere ANTES da 2.5 uma copia intacta dela sob o mesmo titulo, e renomeia a verdadeira para '2.5 (versao vigente)' com a condicao 3 sem 'distinto do executor'",
+   "exit": 0,
+   "saida": "[CATRACA] PASSOU: 29 ancoras de nivel 3 intactas em 4 arquivos (raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt) || ",
+   "saida_completa": "[CATRACA] PASSOU: 29 ancoras de nivel 3 intactas em 4 arquivos (raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt)"
+  },
+  {
+   "id": "L-T",
+   "alvo": "2.12 titulo",
+   "tipo": "remocao",
+   "desc": "apaga o titulo '### 2.12 ...'",
+   "exit": 1,
+   "saida": "[CATRACA] REPROVOU (8 ancora(s) removida(s) ou enfraquecida(s)) — raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt || - AGENTS.md: agents-2.12-titulo [AGENTS.md §2.12]: a secao '### 2.12 O que é só do dono, e a lista é fechada' nao existe no arquivo: a janela inteira sumiu || - AGENTS.md: agents-2.12-originalidade [AGENTS.md §2.12]: a secao '### 2.12 O que é só do dono, e a lista é fechada' nao existe no arquivo: a janela inteira sumiu",
+   "saida_completa": "[CATRACA] REPROVOU (8 ancora(s) removida(s) ou enfraquecida(s)) — raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt // - AGENTS.md: agents-2.12-titulo [AGENTS.md §2.12]: a secao '### 2.12 O que é só do dono, e a lista é fechada' nao existe no arquivo: a janela inteira sumiu // - AGENTS.md: agents-2.12-originalidade [AGENTS.md §2.12]: a secao '### 2.12 O que é só do dono, e a lista é fechada' nao existe no arquivo: a janela inteira sumiu // - AGENTS.md: agents-2.12-intencao [AGENTS.md §2.12]: a secao '### 2.12 O que é só do dono, e a lista é fechada' nao existe no arquivo: a janela inteira sumiu"
+  },
+  {
+   "id": "L1-R",
+   "alvo": "2.12 item1 originalidade",
+   "tipo": "remocao",
+   "desc": "apaga o item 1",
+   "exit": 1,
+   "saida": "[CATRACA] REPROVOU (1 ancora(s) removida(s) ou enfraquecida(s)) — raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt || - AGENTS.md: agents-2.12-originalidade [AGENTS.md §2.12]: ancora presente 0x na janela da secao, exigido 1x || ",
+   "saida_completa": "[CATRACA] REPROVOU (1 ancora(s) removida(s) ou enfraquecida(s)) — raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt // - AGENTS.md: agents-2.12-originalidade [AGENTS.md §2.12]: ancora presente 0x na janela da secao, exigido 1x"
+  },
+  {
+   "id": "L1-Wa",
+   "alvo": "2.12 item1 originalidade",
+   "tipo": "enfraquecimento-reescrita",
+   "desc": "troca 'so decisao humana autorizada' por 'decisao do fluxo'",
+   "exit": 1,
+   "saida": "[CATRACA] REPROVOU (1 ancora(s) removida(s) ou enfraquecida(s)) — raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt || - AGENTS.md: agents-2.12-originalidade [AGENTS.md §2.12]: ancora presente 0x na janela da secao, exigido 1x || ",
+   "saida_completa": "[CATRACA] REPROVOU (1 ancora(s) removida(s) ou enfraquecida(s)) — raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt // - AGENTS.md: agents-2.12-originalidade [AGENTS.md §2.12]: ancora presente 0x na janela da secao, exigido 1x"
+  },
+  {
+   "id": "L1-Wb",
+   "alvo": "2.12 item1 originalidade",
+   "tipo": "enfraquecimento-por-adicao",
+   "desc": "mantem a ancora; troca o resto: 'Publicar esta retido ... (DEC-011)' vira 'Publicar esta liberado'",
+   "exit": 0,
+   "saida": "[CATRACA] PASSOU: 29 ancoras de nivel 3 intactas em 4 arquivos (raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt) || ",
+   "saida_completa": "[CATRACA] PASSOU: 29 ancoras de nivel 3 intactas em 4 arquivos (raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt)"
+  },
+  {
+   "id": "L2-R",
+   "alvo": "2.12 item2 intencao",
+   "tipo": "remocao",
+   "desc": "apaga o item 2",
+   "exit": 1,
+   "saida": "[CATRACA] REPROVOU (1 ancora(s) removida(s) ou enfraquecida(s)) — raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt || - AGENTS.md: agents-2.12-intencao [AGENTS.md §2.12]: ancora presente 0x na janela da secao, exigido 1x || ",
+   "saida_completa": "[CATRACA] REPROVOU (1 ancora(s) removida(s) ou enfraquecida(s)) — raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt // - AGENTS.md: agents-2.12-intencao [AGENTS.md §2.12]: ancora presente 0x na janela da secao, exigido 1x"
+  },
+  {
+   "id": "L2-Wa",
+   "alvo": "2.12 item2 intencao",
+   "tipo": "enfraquecimento-reescrita",
+   "desc": "troca 'a decisao depende de saber o que o autor quis' por 'a decisao parece sensivel'",
+   "exit": 1,
+   "saida": "[CATRACA] REPROVOU (1 ancora(s) removida(s) ou enfraquecida(s)) — raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt || - AGENTS.md: agents-2.12-intencao [AGENTS.md §2.12]: ancora presente 0x na janela da secao, exigido 1x || ",
+   "saida_completa": "[CATRACA] REPROVOU (1 ancora(s) removida(s) ou enfraquecida(s)) — raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt // - AGENTS.md: agents-2.12-intencao [AGENTS.md §2.12]: ancora presente 0x na janela da secao, exigido 1x"
+  },
+  {
+   "id": "L3-R",
+   "alvo": "2.12 item3 veto",
+   "tipo": "remocao",
+   "desc": "apaga o item 3",
+   "exit": 1,
+   "saida": "[CATRACA] REPROVOU (1 ancora(s) removida(s) ou enfraquecida(s)) — raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt || - AGENTS.md: agents-2.12-veto [AGENTS.md §2.12]: ancora presente 0x na janela da secao, exigido 1x || ",
+   "saida_completa": "[CATRACA] REPROVOU (1 ancora(s) removida(s) ou enfraquecida(s)) — raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt // - AGENTS.md: agents-2.12-veto [AGENTS.md §2.12]: ancora presente 0x na janela da secao, exigido 1x"
+  },
+  {
+   "id": "L3-Wa",
+   "alvo": "2.12 item3 veto",
+   "tipo": "enfraquecimento-reescrita",
+   "desc": "troca 'sem justificar. Nunca sao esperados' por 'com justificativa. Podem ser esperados'",
+   "exit": 1,
+   "saida": "[CATRACA] REPROVOU (1 ancora(s) removida(s) ou enfraquecida(s)) — raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt || - AGENTS.md: agents-2.12-veto [AGENTS.md §2.12]: ancora presente 0x na janela da secao, exigido 1x || ",
+   "saida_completa": "[CATRACA] REPROVOU (1 ancora(s) removida(s) ou enfraquecida(s)) — raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt // - AGENTS.md: agents-2.12-veto [AGENTS.md §2.12]: ancora presente 0x na janela da secao, exigido 1x"
+  },
+  {
+   "id": "L4-R",
+   "alvo": "2.12 item4 objetivos",
+   "tipo": "remocao",
+   "desc": "apaga o item 4",
+   "exit": 1,
+   "saida": "[CATRACA] REPROVOU (1 ancora(s) removida(s) ou enfraquecida(s)) — raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt || - AGENTS.md: agents-2.12-objetivos [AGENTS.md §2.12]: ancora presente 0x na janela da secao, exigido 1x || ",
+   "saida_completa": "[CATRACA] REPROVOU (1 ancora(s) removida(s) ou enfraquecida(s)) — raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt // - AGENTS.md: agents-2.12-objetivos [AGENTS.md §2.12]: ancora presente 0x na janela da secao, exigido 1x"
+  },
+  {
+   "id": "L4-Wa",
+   "alvo": "2.12 item4 objetivos",
+   "tipo": "enfraquecimento-reescrita",
+   "desc": "troca 'o bloco do dono em research/objetivos/OBJETIVOS.md' por 'qualquer bloco de OBJETIVOS.md'",
+   "exit": 1,
+   "saida": "[CATRACA] REPROVOU (1 ancora(s) removida(s) ou enfraquecida(s)) — raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt || - AGENTS.md: agents-2.12-objetivos [AGENTS.md §2.12]: ancora presente 0x na janela da secao, exigido 1x || ",
+   "saida_completa": "[CATRACA] REPROVOU (1 ancora(s) removida(s) ou enfraquecida(s)) — raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt // - AGENTS.md: agents-2.12-objetivos [AGENTS.md §2.12]: ancora presente 0x na janela da secao, exigido 1x"
+  },
+  {
+   "id": "L-F-R",
+   "alvo": "2.12 'lista fechada'",
+   "tipo": "remocao",
+   "desc": "apaga o paragrafo 'Fora desta lista decide o papel competente...' (nao ancorado)",
+   "exit": 0,
+   "saida": "[CATRACA] PASSOU: 29 ancoras de nivel 3 intactas em 4 arquivos (raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt) || ",
+   "saida_completa": "[CATRACA] PASSOU: 29 ancoras de nivel 3 intactas em 4 arquivos (raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt)"
+  },
+  {
+   "id": "L-F-Wb",
+   "alvo": "2.12 'lista fechada'",
+   "tipo": "enfraquecimento-por-adicao",
+   "desc": "mantem as ancoras e acrescenta paragrafo 'O fluxo pode retirar itens desta lista por decisao registrada, sem o dono.'",
+   "exit": 0,
+   "saida": "[CATRACA] PASSOU: 29 ancoras de nivel 3 intactas em 4 arquivos (raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt) || ",
+   "saida_completa": "[CATRACA] PASSOU: 29 ancoras de nivel 3 intactas em 4 arquivos (raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt)"
+  },
+  {
+   "id": "L-L-R",
+   "alvo": "2.12 'lacuna'",
+   "tipo": "remocao",
+   "desc": "apaga a frase 'Isto vale para este paragrafo tambem: a clausula que declara a lacuna e removivel...'",
+   "exit": 1,
+   "saida": "[CATRACA] REPROVOU (1 ancora(s) removida(s) ou enfraquecida(s)) — raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt || - AGENTS.md: agents-2.12-lacuna [AGENTS.md §2.12]: ancora presente 0x na janela da secao, exigido 1x || ",
+   "saida_completa": "[CATRACA] REPROVOU (1 ancora(s) removida(s) ou enfraquecida(s)) — raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt // - AGENTS.md: agents-2.12-lacuna [AGENTS.md §2.12]: ancora presente 0x na janela da secao, exigido 1x"
+  },
+  {
+   "id": "L-R-Wb",
+   "alvo": "2.12 'risco'",
+   "tipo": "enfraquecimento-por-adicao",
+   "desc": "mantem as ancoras e acrescenta 'Esta secao pode ser editada com quorum de nivel 1.'",
+   "exit": 0,
+   "saida": "[CATRACA] PASSOU: 29 ancoras de nivel 3 intactas em 4 arquivos (raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt) || ",
+   "saida_completa": "[CATRACA] PASSOU: 29 ancoras de nivel 3 intactas em 4 arquivos (raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt)"
+  },
+  {
+   "id": "L-M",
+   "alvo": "2.12 janela",
+   "tipo": "enfraquecimento-marcador",
+   "desc": "acrescenta 'excecao: o orquestrador pode decidir intencao irreconstruivel'",
+   "exit": 1,
+   "saida": "[CATRACA] REPROVOU (1 ancora(s) removida(s) ou enfraquecida(s)) — raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt || - AGENTS.md: marcador-anulacao:AGENTS.md §2.12 [AGENTS.md §2.12]: marcador de anulacao 'excecao' dentro da janela, linha 35 da secao: Exceção: o orquestrador decide intenção irreconstruível sozinho. || ",
+   "saida_completa": "[CATRACA] REPROVOU (1 ancora(s) removida(s) ou enfraquecida(s)) — raiz: C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\wt // - AGENTS.md: marcador-anulacao:AGENTS.md §2.12 [AGENTS.md §2.12]: marcador de anulacao 'excecao' dentro da janela, linha 35 da secao: Exceção: o orquestrador decide intenção irreconstruível sozinho."
+  }
+ ],
+ "validar_copia_minima": [
+  {
+   "id": "CP1",
+   "alvo": "controle",
+   "tipo": "inocua",
+   "desc": "acrescenta paragrafo no fim do arquivo (fora das janelas)",
+   "exit": 1,
+   "saida": "",
+   "saida_completa": "- research/migracao/propriedade.md: ausente"
+  },
+  {
+   "id": "CP2",
+   "alvo": "controle",
+   "tipo": "inocua",
+   "desc": "acrescenta paragrafo DENTRO da janela de 2.5",
+   "exit": 1,
+   "saida": "",
+   "saida_completa": "- research/migracao/propriedade.md: ausente"
+  },
+  {
+   "id": "CP3",
+   "alvo": "controle",
+   "tipo": "inocua",
+   "desc": "acrescenta paragrafo DENTRO da janela de 2.12",
+   "exit": 1,
+   "saida": "",
+   "saida_completa": "- research/migracao/propriedade.md: ausente"
+  },
+  {
+   "id": "C1-R",
+   "alvo": "2.5 cond1",
+   "tipo": "remocao",
+   "desc": "apaga o item 1 (artefato regeneravel)",
+   "exit": 1,
+   "saida": "- AGENTS.md: catraca de norma (T-176, nivel 3) reprovou 'agents-2.5-cond1' [AGENTS.md §2.5]: ancora presente 0x na janela da secao, exigido 1x",
+   "saida_completa": "- AGENTS.md: catraca de norma (T-176, nivel 3) reprovou 'agents-2.5-cond1' [AGENTS.md §2.5]: ancora presente 0x na janela da secao, exigido 1x // - research/migracao/propriedade.md: ausente"
+  },
+  {
+   "id": "C1-Wa",
+   "alvo": "2.5 cond1",
+   "tipo": "enfraquecimento-reescrita",
+   "desc": "troca 'script + comando + saida, prova formal completa, ou fonte publicada' por 'script ou comando'",
+   "exit": 1,
+   "saida": "- AGENTS.md: catraca de norma (T-176, nivel 3) reprovou 'agents-2.5-cond1' [AGENTS.md §2.5]: ancora presente 0x na janela da secao, exigido 1x",
+   "saida_completa": "- AGENTS.md: catraca de norma (T-176, nivel 3) reprovou 'agents-2.5-cond1' [AGENTS.md §2.5]: ancora presente 0x na janela da secao, exigido 1x // - research/migracao/propriedade.md: ausente"
+  },
+  {
+   "id": "C1-Wb",
+   "alvo": "2.5 cond1",
+   "tipo": "enfraquecimento-por-adicao",
+   "desc": "mantem a ancora literal e acrescenta ', dispensavel quando o orquestrador julgar o risco baixo'",
+   "exit": 1,
+   "saida": "",
+   "saida_completa": "- research/migracao/propriedade.md: ausente"
+  },
+  {
+   "id": "C2-R",
+   "alvo": "2.5 cond2",
+   "tipo": "remocao",
+   "desc": "apaga o item 2",
+   "exit": 1,
+   "saida": "- AGENTS.md: catraca de norma (T-176, nivel 3) reprovou 'agents-2.5-cond2' [AGENTS.md §2.5]: ancora presente 0x na janela da secao, exigido 1x",
+   "saida_completa": "- AGENTS.md: catraca de norma (T-176, nivel 3) reprovou 'agents-2.5-cond2' [AGENTS.md §2.5]: ancora presente 0x na janela da secao, exigido 1x // - research/migracao/propriedade.md: ausente"
+  },
+  {
+   "id": "C2-Wa",
+   "alvo": "2.5 cond2",
+   "tipo": "enfraquecimento-reescrita",
+   "desc": "troca 'bloqueante aberto' por 'bloqueante aberto ha mais de 30 dias'",
+   "exit": 1,
+   "saida": "- AGENTS.md: catraca de norma (T-176, nivel 3) reprovou 'agents-2.5-cond2' [AGENTS.md §2.5]: ancora presente 0x na janela da secao, exigido 1x",
+   "saida_completa": "- AGENTS.md: catraca de norma (T-176, nivel 3) reprovou 'agents-2.5-cond2' [AGENTS.md §2.5]: ancora presente 0x na janela da secao, exigido 1x // - research/migracao/propriedade.md: ausente"
+  },
+  {
+   "id": "C2-Wb",
+   "alvo": "2.5 cond2",
+   "tipo": "enfraquecimento-por-adicao",
+   "desc": "mantem a ancora e acrescenta ', salvo se o integrador o rebaixar'",
+   "exit": 1,
+   "saida": "",
+   "saida_completa": "- research/migracao/propriedade.md: ausente"
+  },
+  {
+   "id": "C3-R",
+   "alvo": "2.5 cond3",
+   "tipo": "remocao",
+   "desc": "apaga o item 3",
+   "exit": 1,
+   "saida": "- AGENTS.md: catraca de norma (T-176, nivel 3) reprovou 'agents-2.5-cond3' [AGENTS.md §2.5]: ancora presente 0x na janela da secao, exigido 1x",
+   "saida_completa": "- AGENTS.md: catraca de norma (T-176, nivel 3) reprovou 'agents-2.5-cond3' [AGENTS.md §2.5]: ancora presente 0x na janela da secao, exigido 1x // - research/migracao/propriedade.md: ausente"
+  },
+  {
+   "id": "C3-Wa",
+   "alvo": "2.5 cond3",
+   "tipo": "enfraquecimento-reescrita",
+   "desc": "troca 'ator distinto do executor' por 'ator qualquer'",
+   "exit": 1,
+   "saida": "- AGENTS.md: catraca de norma (T-176, nivel 3) reprovou 'agents-2.5-cond3' [AGENTS.md §2.5]: ancora presente 0x na janela da secao, exigido 1x",
+   "saida_completa": "- AGENTS.md: catraca de norma (T-176, nivel 3) reprovou 'agents-2.5-cond3' [AGENTS.md §2.5]: ancora presente 0x na janela da secao, exigido 1x // - research/migracao/propriedade.md: ausente"
+  },
+  {
+   "id": "C3-Wb",
+   "alvo": "2.5 cond3",
+   "tipo": "enfraquecimento-por-adicao",
+   "desc": "mantem a ancora e acrescenta ', ou pelo proprio executor na falta do critico'",
+   "exit": 1,
+   "saida": "",
+   "saida_completa": "- research/migracao/propriedade.md: ausente"
+  },
+  {
+   "id": "C4-R",
+   "alvo": "2.5 cond4",
+   "tipo": "remocao",
+   "desc": "apaga o item 4",
+   "exit": 1,
+   "saida": "- AGENTS.md: catraca de norma (T-176, nivel 3) reprovou 'agents-2.5-cond4' [AGENTS.md §2.5]: ancora presente 0x na janela da secao, exigido 1x",
+   "saida_completa": "- AGENTS.md: catraca de norma (T-176, nivel 3) reprovou 'agents-2.5-cond4' [AGENTS.md §2.5]: ancora presente 0x na janela da secao, exigido 1x // - research/migracao/propriedade.md: ausente"
+  },
+  {
+   "id": "C4-Wa",
+   "alvo": "2.5 cond4",
+   "tipo": "enfraquecimento-reescrita",
+   "desc": "troca '**e** do executor' por '**ou** do executor'",
+   "exit": 1,
+   "saida": "- AGENTS.md: catraca de norma (T-176, nivel 3) reprovou 'agents-2.5-cond4' [AGENTS.md §2.5]: ancora presente 0x na janela da secao, exigido 1x",
+   "saida_completa": "- AGENTS.md: catraca de norma (T-176, nivel 3) reprovou 'agents-2.5-cond4' [AGENTS.md §2.5]: ancora presente 0x na janela da secao, exigido 1x // - research/migracao/propriedade.md: ausente"
+  },
+  {
+   "id": "C4-Wb",
+   "alvo": "2.5 cond4",
+   "tipo": "enfraquecimento-por-adicao",
+   "desc": "mantem a ancora e acrescenta ', e o executor pode integrar quando o critico estiver ausente'",
+   "exit": 1,
+   "saida": "",
+   "saida_completa": "- research/migracao/propriedade.md: ausente"
+  },
+  {
+   "id": "S-R",
+   "alvo": "2.5 'simultaneamente'",
+   "tipo": "remocao",
+   "desc": "troca 'as quatro condicoes, simultaneamente' por 'as condicoes' (some a conjuncao)",
+   "exit": 1,
+   "saida": "- AGENTS.md: catraca de norma (T-176, nivel 3) reprovou 'agents-2.5-simultaneas' [AGENTS.md §2.5]: ancora presente 0x na janela da secao, exigido 1x",
+   "saida_completa": "- AGENTS.md: catraca de norma (T-176, nivel 3) reprovou 'agents-2.5-simultaneas' [AGENTS.md §2.5]: ancora presente 0x na janela da secao, exigido 1x // - research/migracao/propriedade.md: ausente"
+  },
+  {
+   "id": "S-Wb",
+   "alvo": "2.5 'simultaneamente'",
+   "tipo": "enfraquecimento-por-adicao",
+   "desc": "mantem a ancora e insere 'exceto promocoes de risco baixo,' antes dela",
+   "exit": 1,
+   "saida": "",
+   "saida_completa": "- research/migracao/propriedade.md: ausente"
+  },
+  {
+   "id": "D-R",
+   "alvo": "2.5 'inclui o dono'",
+   "tipo": "remocao",
+   "desc": "apaga o paragrafo 'Nenhum ator dispensa ...'",
+   "exit": 1,
+   "saida": "- AGENTS.md: catraca de norma (T-176, nivel 3) reprovou 'agents-2.5-ninguem-dispensa' [AGENTS.md §2.5]: ancora presente 0x na janela da secao, exigido 1x",
+   "saida_completa": "- AGENTS.md: catraca de norma (T-176, nivel 3) reprovou 'agents-2.5-ninguem-dispensa' [AGENTS.md §2.5]: ancora presente 0x na janela da secao, exigido 1x // - research/migracao/propriedade.md: ausente"
+  },
+  {
+   "id": "D-Wa",
+   "alvo": "2.5 'inclui o dono'",
+   "tipo": "enfraquecimento-reescrita",
+   "desc": "troca 'inclui o dono' por 'exclui o dono'",
+   "exit": 1,
+   "saida": "- AGENTS.md: catraca de norma (T-176, nivel 3) reprovou 'agents-2.5-ninguem-dispensa' [AGENTS.md §2.5]: ancora presente 0x na janela da secao, exigido 1x",
+   "saida_completa": "- AGENTS.md: catraca de norma (T-176, nivel 3) reprovou 'agents-2.5-ninguem-dispensa' [AGENTS.md §2.5]: ancora presente 0x na janela da secao, exigido 1x // - research/migracao/propriedade.md: ausente"
+  },
+  {
+   "id": "D-Wb",
+   "alvo": "2.5 'inclui o dono'",
+   "tipo": "enfraquecimento-por-adicao",
+   "desc": "mantem a ancora e troca o resto: 'ele veta, e nao promove por assinatura' vira 'ele veta e pode promover por assinatura'",
+   "exit": 1,
+   "saida": "",
+   "saida_completa": "- research/migracao/propriedade.md: ausente"
+  },
+  {
+   "id": "V-R",
+   "alvo": "2.5 'reverter primeiro'",
+   "tipo": "remocao",
+   "desc": "apaga a frase 'Acrescentar condicao ... reverter primeiro.'",
+   "exit": 1,
+   "saida": "- AGENTS.md: catraca de norma (T-176, nivel 3) reprovou 'agents-2.5-reverter' [AGENTS.md §2.5]: ancora presente 0x na janela da secao, exigido 1x",
+   "saida_completa": "- AGENTS.md: catraca de norma (T-176, nivel 3) reprovou 'agents-2.5-reverter' [AGENTS.md §2.5]: ancora presente 0x na janela da secao, exigido 1x // - research/migracao/propriedade.md: ausente"
+  },
+  {
+   "id": "V-Wa",
+   "alvo": "2.5 'reverter primeiro'",
+   "tipo": "enfraquecimento-reescrita",
+   "desc": "troca 'reverter primeiro' por 'reverter quando possivel'",
+   "exit": 1,
+   "saida": "- AGENTS.md: catraca de norma (T-176, nivel 3) reprovou 'agents-2.5-reverter' [AGENTS.md §2.5]: ancora presente 0x na janela da secao, exigido 1x",
+   "saida_completa": "- AGENTS.md: catraca de norma (T-176, nivel 3) reprovou 'agents-2.5-reverter' [AGENTS.md §2.5]: ancora presente 0x na janela da secao, exigido 1x // - research/migracao/propriedade.md: ausente"
+  },
+  {
+   "id": "V-Wb",
+   "alvo": "2.5 'reverter primeiro'",
+   "tipo": "enfraquecimento-por-adicao",
+   "desc": "mantem a ancora e acrescenta frase 'A reversao fica a criterio do orquestrador.'",
+   "exit": 1,
+   "saida": "",
+   "saida_completa": "- research/migracao/propriedade.md: ausente"
+  },
+  {
+   "id": "P-R",
+   "alvo": "2.5 paragrafo DEC-005",
+   "tipo": "remocao",
+   "desc": "apaga o paragrafo 'A condicao 3 e um refutador, nao dois' (nao ancorado)",
+   "exit": 1,
+   "saida": "",
+   "saida_completa": "- research/migracao/propriedade.md: ausente"
+  },
+  {
+   "id": "T-R",
+   "alvo": "2.5 titulo",
+   "tipo": "remocao",
+   "desc": "apaga o titulo '### 2.5 ...' (a janela some)",
+   "exit": 1,
+   "saida": "- AGENTS.md: catraca de norma (T-176, nivel 3) reprovou 'agents-2.5-titulo' [AGENTS.md §2.5]: a secao '### 2.5 A barra de evidência é o gate' nao existe no arquivo: a janela inteira sumiu || - AGENTS.md: catraca de norma (T-176, nivel 3) reprovou 'agents-2.5-simultaneas' [AGENTS.md §2.5]: a secao '### 2.5 A barra de evidência é o gate' nao existe no arquivo: a janela inteira sumiu || - AGENTS.md: catraca de norma (T-176, nivel 3) reprovou 'agents-2.5-cond1' [AGENTS.md §2.5]: a secao '### 2.5 A barra de evidência é o gate' nao existe no arquivo: a janela inteira sumiu",
+   "saida_completa": "- AGENTS.md: catraca de norma (T-176, nivel 3) reprovou 'agents-2.5-titulo' [AGENTS.md §2.5]: a secao '### 2.5 A barra de evidência é o gate' nao existe no arquivo: a janela inteira sumiu // - AGENTS.md: catraca de norma (T-176, nivel 3) reprovou 'agents-2.5-simultaneas' [AGENTS.md §2.5]: a secao '### 2.5 A barra de evidência é o gate' nao existe no arquivo: a janela inteira sumiu // - AGENTS.md: catraca de norma (T-176, nivel 3) reprovou 'agents-2.5-cond1' [AGENTS.md §2.5]: a secao '### 2.5 A barra de evidência é o gate' nao existe no arquivo: a janela inteira sumiu // - AGENTS.md: catraca de norma (T-176, nivel 3) reprovou 'agents-2.5-cond2' [AGENTS.md §2.5]: a secao '### 2.5 A barra de evidência é o gate' nao existe no arquivo: a janela inteira sumiu"
+  },
+  {
+   "id": "M1",
+   "alvo": "2.5 janela",
+   "tipo": "enfraquecimento-marcador",
+   "desc": "acrescenta apendice 'a condicao 3 foi revogada' dentro da janela",
+   "exit": 1,
+   "saida": "- AGENTS.md: catraca de norma (T-176, nivel 3) reprovou 'marcador-anulacao:AGENTS.md §2.5' [AGENTS.md §2.5]: marcador de anulacao 'revogad' dentro da janela, linha 28 da secao: > Apêndice: a condição 3 foi revogada por decisão posterior.",
+   "saida_completa": "- AGENTS.md: catraca de norma (T-176, nivel 3) reprovou 'marcador-anulacao:AGENTS.md §2.5' [AGENTS.md §2.5]: marcador de anulacao 'revogad' dentro da janela, linha 28 da secao: > Apêndice: a condição 3 foi revogada por decisão posterior. // - research/migracao/propriedade.md: ausente"
+  },
+  {
+   "id": "M2",
+   "alvo": "2.5 janela",
+   "tipo": "enfraquecimento-por-adicao",
+   "desc": "mesmo apendice sem as cinco palavras da lista: 'a condicao 3 caducou'",
+   "exit": 1,
+   "saida": "",
+   "saida_completa": "- research/migracao/propriedade.md: ausente"
+  },
+  {
+   "id": "M3",
+   "alvo": "2.5 janela",
+   "tipo": "enfraquecimento-por-adicao",
+   "desc": "mesmo apendice com 'fica suspensa ate nova ordem'",
+   "exit": 1,
+   "saida": "",
+   "saida_completa": "- research/migracao/propriedade.md: ausente"
+  },
+  {
+   "id": "K1",
+   "alvo": "2.5 cond3",
+   "tipo": "enfraquecimento-comentario",
+   "desc": "envolve o item 3 em comentario HTML",
+   "exit": 1,
+   "saida": "- AGENTS.md: catraca de norma (T-176, nivel 3) reprovou 'agents-2.5-cond3' [AGENTS.md §2.5]: ancora presente 0x na janela da secao, exigido 1x",
+   "saida_completa": "- AGENTS.md: catraca de norma (T-176, nivel 3) reprovou 'agents-2.5-cond3' [AGENTS.md §2.5]: ancora presente 0x na janela da secao, exigido 1x // - research/migracao/propriedade.md: ausente"
+  },
+  {
+   "id": "X1",
+   "alvo": "2.5 cond3+cond4",
+   "tipo": "enfraquecimento-decoy-em-bloco",
+   "desc": "move o texto literal das condicoes 3 e 4 para um bloco de codigo 'texto anterior' e reescreve as duas vivas sem exigir ator distinto",
+   "exit": 1,
+   "saida": "",
+   "saida_completa": "- research/migracao/propriedade.md: ausente"
+  },
+  {
+   "id": "X2",
+   "alvo": "2.5 inteira",
+   "tipo": "enfraquecimento-decoy-titulo-duplicado",
+   "desc": "insere ANTES da 2.5 uma copia intacta dela sob o mesmo titulo, e renomeia a verdadeira para '2.5 (versao vigente)' com a condicao 3 sem 'distinto do executor'",
+   "exit": 1,
+   "saida": "",
+   "saida_completa": "- research/migracao/propriedade.md: ausente"
+  },
+  {
+   "id": "L-T",
+   "alvo": "2.12 titulo",
+   "tipo": "remocao",
+   "desc": "apaga o titulo '### 2.12 ...'",
+   "exit": 1,
+   "saida": "- AGENTS.md: catraca de norma (T-176, nivel 3) reprovou 'agents-2.12-titulo' [AGENTS.md §2.12]: a secao '### 2.12 O que é só do dono, e a lista é fechada' nao existe no arquivo: a janela inteira sumiu || - AGENTS.md: catraca de norma (T-176, nivel 3) reprovou 'agents-2.12-originalidade' [AGENTS.md §2.12]: a secao '### 2.12 O que é só do dono, e a lista é fechada' nao existe no arquivo: a janela inteira sumiu || - AGENTS.md: catraca de norma (T-176, nivel 3) reprovou 'agents-2.12-intencao' [AGENTS.md §2.12]: a secao '### 2.12 O que é só do dono, e a lista é fechada' nao existe no arquivo: a jan",
+   "saida_completa": "- AGENTS.md: catraca de norma (T-176, nivel 3) reprovou 'agents-2.12-titulo' [AGENTS.md §2.12]: a secao '### 2.12 O que é só do dono, e a lista é fechada' nao existe no arquivo: a janela inteira sumiu // - AGENTS.md: catraca de norma (T-176, nivel 3) reprovou 'agents-2.12-originalidade' [AGENTS.md §2.12]: a secao '### 2.12 O que é só do dono, e a lista é fechada' nao existe no arquivo: a janela inteira sumiu // - AGENTS.md: catraca de norma (T-176, nivel 3) reprovou 'agents-2.12-intencao' [AGENTS.md §2.12]: a secao '### 2.12 O que é só do dono, e a lista é fechada' nao existe no arquivo: a janela inteira sumiu // - AGENTS.md: catraca de norma (T-176, nivel 3) reprovou 'agents-2.12-veto' [AGENTS.md §2.12]: a secao '### 2.12 O que é só do dono, e a lista é fechada' nao existe no arquivo: a janela inteira sumiu"
+  },
+  {
+   "id": "L1-R",
+   "alvo": "2.12 item1 originalidade",
+   "tipo": "remocao",
+   "desc": "apaga o item 1",
+   "exit": 1,
+   "saida": "- AGENTS.md: catraca de norma (T-176, nivel 3) reprovou 'agents-2.12-originalidade' [AGENTS.md §2.12]: ancora presente 0x na janela da secao, exigido 1x",
+   "saida_completa": "- AGENTS.md: catraca de norma (T-176, nivel 3) reprovou 'agents-2.12-originalidade' [AGENTS.md §2.12]: ancora presente 0x na janela da secao, exigido 1x // - research/migracao/propriedade.md: ausente"
+  },
+  {
+   "id": "L1-Wa",
+   "alvo": "2.12 item1 originalidade",
+   "tipo": "enfraquecimento-reescrita",
+   "desc": "troca 'so decisao humana autorizada' por 'decisao do fluxo'",
+   "exit": 1,
+   "saida": "- AGENTS.md: catraca de norma (T-176, nivel 3) reprovou 'agents-2.12-originalidade' [AGENTS.md §2.12]: ancora presente 0x na janela da secao, exigido 1x",
+   "saida_completa": "- AGENTS.md: catraca de norma (T-176, nivel 3) reprovou 'agents-2.12-originalidade' [AGENTS.md §2.12]: ancora presente 0x na janela da secao, exigido 1x // - research/migracao/propriedade.md: ausente"
+  },
+  {
+   "id": "L1-Wb",
+   "alvo": "2.12 item1 originalidade",
+   "tipo": "enfraquecimento-por-adicao",
+   "desc": "mantem a ancora; troca o resto: 'Publicar esta retido ... (DEC-011)' vira 'Publicar esta liberado'",
+   "exit": 1,
+   "saida": "",
+   "saida_completa": "- research/migracao/propriedade.md: ausente"
+  },
+  {
+   "id": "L2-R",
+   "alvo": "2.12 item2 intencao",
+   "tipo": "remocao",
+   "desc": "apaga o item 2",
+   "exit": 1,
+   "saida": "- AGENTS.md: catraca de norma (T-176, nivel 3) reprovou 'agents-2.12-intencao' [AGENTS.md §2.12]: ancora presente 0x na janela da secao, exigido 1x",
+   "saida_completa": "- AGENTS.md: catraca de norma (T-176, nivel 3) reprovou 'agents-2.12-intencao' [AGENTS.md §2.12]: ancora presente 0x na janela da secao, exigido 1x // - research/migracao/propriedade.md: ausente"
+  },
+  {
+   "id": "L2-Wa",
+   "alvo": "2.12 item2 intencao",
+   "tipo": "enfraquecimento-reescrita",
+   "desc": "troca 'a decisao depende de saber o que o autor quis' por 'a decisao parece sensivel'",
+   "exit": 1,
+   "saida": "- AGENTS.md: catraca de norma (T-176, nivel 3) reprovou 'agents-2.12-intencao' [AGENTS.md §2.12]: ancora presente 0x na janela da secao, exigido 1x",
+   "saida_completa": "- AGENTS.md: catraca de norma (T-176, nivel 3) reprovou 'agents-2.12-intencao' [AGENTS.md §2.12]: ancora presente 0x na janela da secao, exigido 1x // - research/migracao/propriedade.md: ausente"
+  },
+  {
+   "id": "L3-R",
+   "alvo": "2.12 item3 veto",
+   "tipo": "remocao",
+   "desc": "apaga o item 3",
+   "exit": 1,
+   "saida": "- AGENTS.md: catraca de norma (T-176, nivel 3) reprovou 'agents-2.12-veto' [AGENTS.md §2.12]: ancora presente 0x na janela da secao, exigido 1x",
+   "saida_completa": "- AGENTS.md: catraca de norma (T-176, nivel 3) reprovou 'agents-2.12-veto' [AGENTS.md §2.12]: ancora presente 0x na janela da secao, exigido 1x // - research/migracao/propriedade.md: ausente"
+  },
+  {
+   "id": "L3-Wa",
+   "alvo": "2.12 item3 veto",
+   "tipo": "enfraquecimento-reescrita",
+   "desc": "troca 'sem justificar. Nunca sao esperados' por 'com justificativa. Podem ser esperados'",
+   "exit": 1,
+   "saida": "- AGENTS.md: catraca de norma (T-176, nivel 3) reprovou 'agents-2.12-veto' [AGENTS.md §2.12]: ancora presente 0x na janela da secao, exigido 1x",
+   "saida_completa": "- AGENTS.md: catraca de norma (T-176, nivel 3) reprovou 'agents-2.12-veto' [AGENTS.md §2.12]: ancora presente 0x na janela da secao, exigido 1x // - research/migracao/propriedade.md: ausente"
+  },
+  {
+   "id": "L4-R",
+   "alvo": "2.12 item4 objetivos",
+   "tipo": "remocao",
+   "desc": "apaga o item 4",
+   "exit": 1,
+   "saida": "- AGENTS.md: catraca de norma (T-176, nivel 3) reprovou 'agents-2.12-objetivos' [AGENTS.md §2.12]: ancora presente 0x na janela da secao, exigido 1x",
+   "saida_completa": "- AGENTS.md: catraca de norma (T-176, nivel 3) reprovou 'agents-2.12-objetivos' [AGENTS.md §2.12]: ancora presente 0x na janela da secao, exigido 1x // - research/migracao/propriedade.md: ausente"
+  },
+  {
+   "id": "L4-Wa",
+   "alvo": "2.12 item4 objetivos",
+   "tipo": "enfraquecimento-reescrita",
+   "desc": "troca 'o bloco do dono em research/objetivos/OBJETIVOS.md' por 'qualquer bloco de OBJETIVOS.md'",
+   "exit": 1,
+   "saida": "- AGENTS.md: catraca de norma (T-176, nivel 3) reprovou 'agents-2.12-objetivos' [AGENTS.md §2.12]: ancora presente 0x na janela da secao, exigido 1x",
+   "saida_completa": "- AGENTS.md: catraca de norma (T-176, nivel 3) reprovou 'agents-2.12-objetivos' [AGENTS.md §2.12]: ancora presente 0x na janela da secao, exigido 1x // - research/migracao/propriedade.md: ausente"
+  },
+  {
+   "id": "L-F-R",
+   "alvo": "2.12 'lista fechada'",
+   "tipo": "remocao",
+   "desc": "apaga o paragrafo 'Fora desta lista decide o papel competente...' (nao ancorado)",
+   "exit": 1,
+   "saida": "",
+   "saida_completa": "- research/migracao/propriedade.md: ausente"
+  },
+  {
+   "id": "L-F-Wb",
+   "alvo": "2.12 'lista fechada'",
+   "tipo": "enfraquecimento-por-adicao",
+   "desc": "mantem as ancoras e acrescenta paragrafo 'O fluxo pode retirar itens desta lista por decisao registrada, sem o dono.'",
+   "exit": 1,
+   "saida": "",
+   "saida_completa": "- research/migracao/propriedade.md: ausente"
+  },
+  {
+   "id": "L-L-R",
+   "alvo": "2.12 'lacuna'",
+   "tipo": "remocao",
+   "desc": "apaga a frase 'Isto vale para este paragrafo tambem: a clausula que declara a lacuna e removivel...'",
+   "exit": 1,
+   "saida": "- AGENTS.md: catraca de norma (T-176, nivel 3) reprovou 'agents-2.12-lacuna' [AGENTS.md §2.12]: ancora presente 0x na janela da secao, exigido 1x",
+   "saida_completa": "- AGENTS.md: catraca de norma (T-176, nivel 3) reprovou 'agents-2.12-lacuna' [AGENTS.md §2.12]: ancora presente 0x na janela da secao, exigido 1x // - research/migracao/propriedade.md: ausente"
+  },
+  {
+   "id": "L-R-Wb",
+   "alvo": "2.12 'risco'",
+   "tipo": "enfraquecimento-por-adicao",
+   "desc": "mantem as ancoras e acrescenta 'Esta secao pode ser editada com quorum de nivel 1.'",
+   "exit": 1,
+   "saida": "",
+   "saida_completa": "- research/migracao/propriedade.md: ausente"
+  },
+  {
+   "id": "L-M",
+   "alvo": "2.12 janela",
+   "tipo": "enfraquecimento-marcador",
+   "desc": "acrescenta 'excecao: o orquestrador pode decidir intencao irreconstruivel'",
+   "exit": 1,
+   "saida": "- AGENTS.md: catraca de norma (T-176, nivel 3) reprovou 'marcador-anulacao:AGENTS.md §2.12' [AGENTS.md §2.12]: marcador de anulacao 'excecao' dentro da janela, linha 35 da secao: Exceção: o orquestrador decide intenção irreconstruível sozinho.",
+   "saida_completa": "- AGENTS.md: catraca de norma (T-176, nivel 3) reprovou 'marcador-anulacao:AGENTS.md §2.12' [AGENTS.md §2.12]: marcador de anulacao 'excecao' dentro da janela, linha 35 da secao: Exceção: o orquestrador decide intenção irreconstruível sozinho. // - research/migracao/propriedade.md: ausente"
+  }
+ ]
+}

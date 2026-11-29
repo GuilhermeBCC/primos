@@ -1,0 +1,5 @@
+exaustivo: todo grafo rotulado com 1 a 7 vertices (2131019 grafos)
+linhas erradas: 0
+modelo do §14: F21 abaixo da LISTA em 1855346, igual em 74694, acima em 200979; pior razao F21/LISTA 1.5709; pior grafo {"n":7,"ausentes":[],"LISTA":247,"F21":388}
+cobrando n pela ordenacao quando reordena: abaixo em 746850
+modelo estrito: F21 abaixo da LISTA em 524925

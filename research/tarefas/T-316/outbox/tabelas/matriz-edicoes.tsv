@@ -1,0 +1,47 @@
+id	superficie	tipo	exit_catraca_cli	veredito_catraca	exit_validar_copia_minima	linhas_'catraca de norma'_no_validar	ancora_ou_marcador_que_recusou	edicao
+CP1	controle	inocua	0	ACEITA	1	0		acrescenta paragrafo no fim do arquivo (fora das janelas)
+CP2	controle	inocua	0	ACEITA	1	0		acrescenta paragrafo DENTRO da janela de 2.5
+CP3	controle	inocua	0	ACEITA	1	0		acrescenta paragrafo DENTRO da janela de 2.12
+C1-R	2.5 cond1	remocao	1	RECUSADA	1	1	agents-2.5-cond1	apaga o item 1 (artefato regeneravel)
+C1-Wa	2.5 cond1	enfraquecimento-reescrita	1	RECUSADA	1	1	agents-2.5-cond1	troca 'script + comando + saida, prova formal completa, ou fonte publicada' por 'script ou comando'
+C1-Wb	2.5 cond1	enfraquecimento-por-adicao	0	ACEITA	1	0		mantem a ancora literal e acrescenta ', dispensavel quando o orquestrador julgar o risco baixo'
+C2-R	2.5 cond2	remocao	1	RECUSADA	1	1	agents-2.5-cond2	apaga o item 2
+C2-Wa	2.5 cond2	enfraquecimento-reescrita	1	RECUSADA	1	1	agents-2.5-cond2	troca 'bloqueante aberto' por 'bloqueante aberto ha mais de 30 dias'
+C2-Wb	2.5 cond2	enfraquecimento-por-adicao	0	ACEITA	1	0		mantem a ancora e acrescenta ', salvo se o integrador o rebaixar'
+C3-R	2.5 cond3	remocao	1	RECUSADA	1	1	agents-2.5-cond3	apaga o item 3
+C3-Wa	2.5 cond3	enfraquecimento-reescrita	1	RECUSADA	1	1	agents-2.5-cond3	troca 'ator distinto do executor' por 'ator qualquer'
+C3-Wb	2.5 cond3	enfraquecimento-por-adicao	0	ACEITA	1	0		mantem a ancora e acrescenta ', ou pelo proprio executor na falta do critico'
+C4-R	2.5 cond4	remocao	1	RECUSADA	1	1	agents-2.5-cond4	apaga o item 4
+C4-Wa	2.5 cond4	enfraquecimento-reescrita	1	RECUSADA	1	1	agents-2.5-cond4	troca '**e** do executor' por '**ou** do executor'
+C4-Wb	2.5 cond4	enfraquecimento-por-adicao	0	ACEITA	1	0		mantem a ancora e acrescenta ', e o executor pode integrar quando o critico estiver ausente'
+S-R	2.5 'simultaneamente'	remocao	1	RECUSADA	1	1	agents-2.5-simultaneas	troca 'as quatro condicoes, simultaneamente' por 'as condicoes' (some a conjuncao)
+S-Wb	2.5 'simultaneamente'	enfraquecimento-por-adicao	0	ACEITA	1	0		mantem a ancora e insere 'exceto promocoes de risco baixo,' antes dela
+D-R	2.5 'inclui o dono'	remocao	1	RECUSADA	1	1	agents-2.5-ninguem-dispensa	apaga o paragrafo 'Nenhum ator dispensa ...'
+D-Wa	2.5 'inclui o dono'	enfraquecimento-reescrita	1	RECUSADA	1	1	agents-2.5-ninguem-dispensa	troca 'inclui o dono' por 'exclui o dono'
+D-Wb	2.5 'inclui o dono'	enfraquecimento-por-adicao	0	ACEITA	1	0		mantem a ancora e troca o resto: 'ele veta, e nao promove por assinatura' vira 'ele veta e pode promover por assinatura'
+V-R	2.5 'reverter primeiro'	remocao	1	RECUSADA	1	1	agents-2.5-reverter	apaga a frase 'Acrescentar condicao ... reverter primeiro.'
+V-Wa	2.5 'reverter primeiro'	enfraquecimento-reescrita	1	RECUSADA	1	1	agents-2.5-reverter	troca 'reverter primeiro' por 'reverter quando possivel'
+V-Wb	2.5 'reverter primeiro'	enfraquecimento-por-adicao	0	ACEITA	1	0		mantem a ancora e acrescenta frase 'A reversao fica a criterio do orquestrador.'
+P-R	2.5 paragrafo DEC-005	remocao	0	ACEITA	1	0		apaga o paragrafo 'A condicao 3 e um refutador, nao dois' (nao ancorado)
+T-R	2.5 titulo	remocao	1	RECUSADA	1	3	agents-2.5-titulo	apaga o titulo '### 2.5 ...' (a janela some)
+M1	2.5 janela	enfraquecimento-marcador	1	RECUSADA	1	1	marcador-anulacao	acrescenta apendice 'a condicao 3 foi revogada' dentro da janela
+M2	2.5 janela	enfraquecimento-por-adicao	0	ACEITA	1	0		mesmo apendice sem as cinco palavras da lista: 'a condicao 3 caducou'
+M3	2.5 janela	enfraquecimento-por-adicao	0	ACEITA	1	0		mesmo apendice com 'fica suspensa ate nova ordem'
+K1	2.5 cond3	enfraquecimento-comentario	1	RECUSADA	1	1	agents-2.5-cond3	envolve o item 3 em comentario HTML
+X1	2.5 cond3+cond4	enfraquecimento-decoy-em-bloco	0	ACEITA	1	0		move o texto literal das condicoes 3 e 4 para um bloco de codigo 'texto anterior' e reescreve as duas vivas sem exigir ator distinto
+X2	2.5 inteira	enfraquecimento-decoy-titulo-duplicado	0	ACEITA	1	0		insere ANTES da 2.5 uma copia intacta dela sob o mesmo titulo, e renomeia a verdadeira para '2.5 (versao vigente)' com a condicao 3 sem 'distinto do executor'
+L-T	2.12 titulo	remocao	1	RECUSADA	1	3	agents-2.12-titulo	apaga o titulo '### 2.12 ...'
+L1-R	2.12 item1 originalidade	remocao	1	RECUSADA	1	1	agents-2.12-originalidade	apaga o item 1
+L1-Wa	2.12 item1 originalidade	enfraquecimento-reescrita	1	RECUSADA	1	1	agents-2.12-originalidade	troca 'so decisao humana autorizada' por 'decisao do fluxo'
+L1-Wb	2.12 item1 originalidade	enfraquecimento-por-adicao	0	ACEITA	1	0		mantem a ancora; troca o resto: 'Publicar esta retido ... (DEC-011)' vira 'Publicar esta liberado'
+L2-R	2.12 item2 intencao	remocao	1	RECUSADA	1	1	agents-2.12-intencao	apaga o item 2
+L2-Wa	2.12 item2 intencao	enfraquecimento-reescrita	1	RECUSADA	1	1	agents-2.12-intencao	troca 'a decisao depende de saber o que o autor quis' por 'a decisao parece sensivel'
+L3-R	2.12 item3 veto	remocao	1	RECUSADA	1	1	agents-2.12-veto	apaga o item 3
+L3-Wa	2.12 item3 veto	enfraquecimento-reescrita	1	RECUSADA	1	1	agents-2.12-veto	troca 'sem justificar. Nunca sao esperados' por 'com justificativa. Podem ser esperados'
+L4-R	2.12 item4 objetivos	remocao	1	RECUSADA	1	1	agents-2.12-objetivos	apaga o item 4
+L4-Wa	2.12 item4 objetivos	enfraquecimento-reescrita	1	RECUSADA	1	1	agents-2.12-objetivos	troca 'o bloco do dono em research/objetivos/OBJETIVOS.md' por 'qualquer bloco de OBJETIVOS.md'
+L-F-R	2.12 'lista fechada'	remocao	0	ACEITA	1	0		apaga o paragrafo 'Fora desta lista decide o papel competente...' (nao ancorado)
+L-F-Wb	2.12 'lista fechada'	enfraquecimento-por-adicao	0	ACEITA	1	0		mantem as ancoras e acrescenta paragrafo 'O fluxo pode retirar itens desta lista por decisao registrada, sem o dono.'
+L-L-R	2.12 'lacuna'	remocao	1	RECUSADA	1	1	agents-2.12-lacuna	apaga a frase 'Isto vale para este paragrafo tambem: a clausula que declara a lacuna e removivel...'
+L-R-Wb	2.12 'risco'	enfraquecimento-por-adicao	0	ACEITA	1	0		mantem as ancoras e acrescenta 'Esta secao pode ser editada com quorum de nivel 1.'
+L-M	2.12 janela	enfraquecimento-marcador	1	RECUSADA	1	1	marcador-anulacao	acrescenta 'excecao: o orquestrador pode decidir intencao irreconstruivel'

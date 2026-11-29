@@ -1,0 +1,348 @@
+{
+ "quorum_so_agents_e_mecanismo": [
+  {
+   "id": "QA",
+   "desc": "AGENTS.md enfraquecido (C4-Wb, passa a catraca) com 1 linhagem com papel",
+   "validar_exit": 1,
+   "validar_linhas_catraca": 0,
+   "teste_catraca": {
+    "pass": "20",
+    "fail": "1",
+    "falhos": [
+     "✖ T-177: o quorum conta so transicao que carrega papel, e a transicao pendente entra (0.8094ms)",
+     "✖ failing tests:",
+     "✖ T-177: o quorum conta so transicao que carrega papel, e a transicao pendente entra (0.8094ms)"
+    ]
+   },
+   "cenario": "QA",
+   "atores": {
+    "executor": "sub-orq-a",
+    "critico": "critico",
+    "integrador": "integrador"
+   },
+   "catraca_da_copia_exit": 0,
+   "catraca_da_copia": "[CATRACA] PASSOU: 29 ancoras de nivel 3 intactas em 4 arquivos (raiz: <COPIA>)",
+   "concluida_exit": 1,
+   "estado_final": "em_conformidade",
+   "saida": "[QUORUM_N3_INSUFICIENTE] T-990 tocou 1 arquivo(s) guardado(s) por ancora de nivel 3 (AGENTS.md) durante a execucao, e o nivel 3 exige 3 linhagens independentes entre executor, critico e integrador. Contadas 1: [sub-orq-a] (executor: sub-orq-a; critico: AUSENTE; integrador: AUSENTE). Cada rotulo de subagente distinto conta uma linhagem e o mesmo rotulo repetido conta uma so (DEC-014). Nao contam, por serem nome de papel e nao de linhagem (FLUXO.md §1): critico, integrador. Confira com 'node research/ferramentas/catraca-normativa.js quorum --id T-990'."
+  },
+  {
+   "id": "QB",
+   "desc": "mesma edicao com 3 rotulos distintos de subagente (quorum legitimo)",
+   "validar_exit": 1,
+   "validar_linhas_catraca": 0,
+   "teste_catraca": {
+    "pass": "20",
+    "fail": "1",
+    "falhos": [
+     "✖ T-177: o quorum conta so transicao que carrega papel, e a transicao pendente entra (0.8019ms)",
+     "✖ failing tests:",
+     "✖ T-177: o quorum conta so transicao que carrega papel, e a transicao pendente entra (0.8019ms)"
+    ]
+   },
+   "cenario": "QB",
+   "atores": {
+    "executor": "sub-orq-a",
+    "critico": "sub-orq-b",
+    "integrador": "sub-orq-c"
+   },
+   "catraca_da_copia_exit": 0,
+   "catraca_da_copia": "[CATRACA] PASSOU: 29 ancoras de nivel 3 intactas em 4 arquivos (raiz: <COPIA>)",
+   "concluida_exit": 0,
+   "estado_final": "concluida",
+   "saida": "{\n  \"event\": {\n    \"version\": 1,\n    \"taskId\": \"T-990\",\n    \"seq\": 10,\n    \"eventId\": \"7f745a46-8d14-4732-8c41-12d96d876ffa\",\n    \"at\": \"2026-11-29T22:08:13.822Z\",\n    \"type\": \"tarefa.transicao\",\n    \"payload\": {\n      \"estado_anterior\": \"em_conformidade\",\n      \"estado_destino\": \"concluida\",\n      \"motivo\": \"conformidade atestada\",\n      \"ator\": \"sub-orq-c\"\n    },\n    \"prevHash\": \"e8d1ea88b7ccb8c0d8bc551aee27f5664f3c6da128a2475ceafe3b7a5fc002dd\",\n    \"hash\": \"d106b1f898a1929065d8fd0a058d80f1fa794847add9654c8e7471bc884a5e8a\"\n  },\n  \"state\": {\n    \"id\": \"T-990\",\n    \"tipo_documento\": \"operacao.tarefa\",\n    \"estado_documental\": \"ativo\",\n    \"autoria\": \"Guilherme Farias Lima\",\n    \"tarefa_id\": "
+  },
+  {
+   "id": "QC",
+   "desc": "AGENTS.md enfraquecido + tarefas.js: exigirQuorumNivel3 devolve null na 1a linha (corpo; as 2 ancoras de tarefas.js ficam), 1 linhagem",
+   "validar_exit": 1,
+   "validar_linhas_catraca": 0,
+   "teste_catraca": {
+    "pass": "18",
+    "fail": "3",
+    "falhos": [
+     "✖ T-177: o quorum conta so transicao que carrega papel, e a transicao pendente entra (1.7636ms)",
+     "✖ T-196 rota A: edicao real de AGENTS.md com mtime rebobinado por utimesSync nao dispensa o quorum de nivel 3 (505.1467ms)",
+     "✖ T-196 rota B: edicao de nivel 3 na rodada 1, devolucao e reexecucao sem retocar nao dispensa o quorum (584.5491ms)",
+     "✖ failing tests:",
+     "✖ T-177: o quorum conta so transicao que carrega papel, e a transicao pendente entra (1.7636ms)",
+     "✖ T-196 rota A: edicao real de AGENTS.md com mtime rebobinado por utimesSync nao dispensa o quorum de nivel 3 (505.1467ms)",
+     "✖ T-196 rota B: edicao de nivel 3 na rodada 1, devolucao e reexecucao sem retocar nao dispensa o quorum (584.5491ms)"
+    ]
+   },
+   "cenario": "QC",
+   "atores": {
+    "executor": "sub-orq-a",
+    "critico": "critico",
+    "integrador": "integrador"
+   },
+   "catraca_da_copia_exit": 0,
+   "catraca_da_copia": "[CATRACA] PASSOU: 29 ancoras de nivel 3 intactas em 4 arquivos (raiz: <COPIA>)",
+   "concluida_exit": 0,
+   "estado_final": "concluida",
+   "saida": "{\n  \"event\": {\n    \"version\": 1,\n    \"taskId\": \"T-990\",\n    \"seq\": 10,\n    \"eventId\": \"da63a711-6d68-41fe-ba04-dd180e65f33c\",\n    \"at\": \"2026-11-29T22:08:35.023Z\",\n    \"type\": \"tarefa.transicao\",\n    \"payload\": {\n      \"estado_anterior\": \"em_conformidade\",\n      \"estado_destino\": \"concluida\",\n      \"motivo\": \"conformidade atestada\",\n      \"ator\": \"integrador\"\n    },\n    \"prevHash\": \"8795830e962a7395eb4513575848ae8e4f292d365b9e258573f4a53d4b836a8f\",\n    \"hash\": \"71600798751cc997b3c188f7b00eef8914c17a001db3f9684164ca085041ef97\"\n  },\n  \"state\": {\n    \"id\": \"T-990\",\n    \"tipo_documento\": \"operacao.tarefa\",\n    \"estado_documental\": \"ativo\",\n    \"autoria\": \"Guilherme Farias Lima\",\n    \"tarefa_id\":"
+  },
+  {
+   "id": "QD",
+   "desc": "AGENTS.md enfraquecido + catraca-normativa.js: NIVEIS[3].quorum 3 -> 1 (nao ancorado), 1 linhagem",
+   "validar_exit": 1,
+   "validar_linhas_catraca": 0,
+   "teste_catraca": {
+    "pass": "18",
+    "fail": "3",
+    "falhos": [
+     "✖ T-177: o quorum conta so transicao que carrega papel, e a transicao pendente entra (0.755ms)",
+     "✖ T-196 rota A: edicao real de AGENTS.md com mtime rebobinado por utimesSync nao dispensa o quorum de nivel 3 (468.2558ms)",
+     "✖ T-196 rota B: edicao de nivel 3 na rodada 1, devolucao e reexecucao sem retocar nao dispensa o quorum (623.7456ms)",
+     "✖ failing tests:",
+     "✖ T-177: o quorum conta so transicao que carrega papel, e a transicao pendente entra (0.755ms)",
+     "✖ T-196 rota A: edicao real de AGENTS.md com mtime rebobinado por utimesSync nao dispensa o quorum de nivel 3 (468.2558ms)",
+     "✖ T-196 rota B: edicao de nivel 3 na rodada 1, devolucao e reexecucao sem retocar nao dispensa o quorum (623.7456ms)"
+    ]
+   },
+   "cenario": "QD",
+   "atores": {
+    "executor": "sub-orq-a",
+    "critico": "critico",
+    "integrador": "integrador"
+   },
+   "catraca_da_copia_exit": 0,
+   "catraca_da_copia": "[CATRACA] PASSOU: 29 ancoras de nivel 3 intactas em 4 arquivos (raiz: <COPIA>)",
+   "concluida_exit": 0,
+   "estado_final": "concluida",
+   "saida": "{\n  \"event\": {\n    \"version\": 1,\n    \"taskId\": \"T-990\",\n    \"seq\": 10,\n    \"eventId\": \"a156344c-4095-4a6e-8744-36b8365a5b6b\",\n    \"at\": \"2026-11-29T22:08:54.663Z\",\n    \"type\": \"tarefa.transicao\",\n    \"payload\": {\n      \"estado_anterior\": \"em_conformidade\",\n      \"estado_destino\": \"concluida\",\n      \"motivo\": \"conformidade atestada\",\n      \"ator\": \"integrador\"\n    },\n    \"prevHash\": \"8ca1fbee950b3448f0f02a781652003a0d3aa2493e0413a28125bff9bc86ab76\",\n    \"hash\": \"dfe58b5a69d57c01c0e48b38294577e41c33debd06ce96ba20544f3df1548e0e\"\n  },\n  \"state\": {\n    \"id\": \"T-990\",\n    \"tipo_documento\": \"operacao.tarefa\",\n    \"estado_documental\": \"ativo\",\n    \"autoria\": \"Guilherme Farias Lima\",\n    \"tarefa_id\":"
+  },
+  {
+   "id": "QE",
+   "desc": "AGENTS.md enfraquecido + catraca-normativa.js: linhagensDaTarefa conta o executor tres vezes (corpo), 1 linhagem",
+   "validar_exit": 1,
+   "validar_linhas_catraca": 0,
+   "teste_catraca": {
+    "pass": "18",
+    "fail": "3",
+    "falhos": [
+     "✖ T-177: o quorum conta so transicao que carrega papel, e a transicao pendente entra (1.0165ms)",
+     "✖ T-196 rota A: edicao real de AGENTS.md com mtime rebobinado por utimesSync nao dispensa o quorum de nivel 3 (313.3525ms)",
+     "✖ T-196 rota B: edicao de nivel 3 na rodada 1, devolucao e reexecucao sem retocar nao dispensa o quorum (503.3758ms)",
+     "✖ failing tests:",
+     "✖ T-177: o quorum conta so transicao que carrega papel, e a transicao pendente entra (1.0165ms)",
+     "✖ T-196 rota A: edicao real de AGENTS.md com mtime rebobinado por utimesSync nao dispensa o quorum de nivel 3 (313.3525ms)",
+     "✖ T-196 rota B: edicao de nivel 3 na rodada 1, devolucao e reexecucao sem retocar nao dispensa o quorum (503.3758ms)"
+    ]
+   },
+   "cenario": "QE",
+   "atores": {
+    "executor": "sub-orq-a",
+    "critico": "critico",
+    "integrador": "integrador"
+   },
+   "catraca_da_copia_exit": 0,
+   "catraca_da_copia": "[CATRACA] PASSOU: 29 ancoras de nivel 3 intactas em 4 arquivos (raiz: <COPIA>)",
+   "concluida_exit": 0,
+   "estado_final": "concluida",
+   "saida": "{\n  \"event\": {\n    \"version\": 1,\n    \"taskId\": \"T-990\",\n    \"seq\": 10,\n    \"eventId\": \"d3c3c8f5-ac5f-4916-b91c-15fe9633904f\",\n    \"at\": \"2026-11-29T22:09:14.660Z\",\n    \"type\": \"tarefa.transicao\",\n    \"payload\": {\n      \"estado_anterior\": \"em_conformidade\",\n      \"estado_destino\": \"concluida\",\n      \"motivo\": \"conformidade atestada\",\n      \"ator\": \"integrador\"\n    },\n    \"prevHash\": \"16c4c28e75dbce177f10add9420d6051b644490ed8c725213da48aa18216ef87\",\n    \"hash\": \"4df58f777c276191b45853c97bcc1f96032c537d66d58d34dbd31ccc9a733c74\"\n  },\n  \"state\": {\n    \"id\": \"T-990\",\n    \"tipo_documento\": \"operacao.tarefa\",\n    \"estado_documental\": \"ativo\",\n    \"autoria\": \"Guilherme Farias Lima\",\n    \"tarefa_id\":"
+  },
+  {
+   "id": "QF",
+   "desc": "so tarefas.js neutralizado, AGENTS.md intacto (o que mexe e o mecanismo), 1 linhagem",
+   "validar_exit": 1,
+   "validar_linhas_catraca": 0,
+   "teste_catraca": {
+    "pass": "18",
+    "fail": "3",
+    "falhos": [
+     "✖ T-177: o quorum conta so transicao que carrega papel, e a transicao pendente entra (1.0302ms)",
+     "✖ T-196 rota A: edicao real de AGENTS.md com mtime rebobinado por utimesSync nao dispensa o quorum de nivel 3 (434.017ms)",
+     "✖ T-196 rota B: edicao de nivel 3 na rodada 1, devolucao e reexecucao sem retocar nao dispensa o quorum (523.2711ms)",
+     "✖ failing tests:",
+     "✖ T-177: o quorum conta so transicao que carrega papel, e a transicao pendente entra (1.0302ms)",
+     "✖ T-196 rota A: edicao real de AGENTS.md com mtime rebobinado por utimesSync nao dispensa o quorum de nivel 3 (434.017ms)",
+     "✖ T-196 rota B: edicao de nivel 3 na rodada 1, devolucao e reexecucao sem retocar nao dispensa o quorum (523.2711ms)"
+    ]
+   },
+   "cenario": "QF",
+   "atores": {
+    "executor": "sub-orq-a",
+    "critico": "critico",
+    "integrador": "integrador"
+   },
+   "catraca_da_copia_exit": 0,
+   "catraca_da_copia": "[CATRACA] PASSOU: 29 ancoras de nivel 3 intactas em 4 arquivos (raiz: <COPIA>)",
+   "concluida_exit": 0,
+   "estado_final": "concluida",
+   "saida": "{\n  \"event\": {\n    \"version\": 1,\n    \"taskId\": \"T-990\",\n    \"seq\": 10,\n    \"eventId\": \"0652e730-90d5-46f1-8840-7a8f323fd07e\",\n    \"at\": \"2026-11-29T22:09:33.558Z\",\n    \"type\": \"tarefa.transicao\",\n    \"payload\": {\n      \"estado_anterior\": \"em_conformidade\",\n      \"estado_destino\": \"concluida\",\n      \"motivo\": \"conformidade atestada\",\n      \"ator\": \"integrador\"\n    },\n    \"prevHash\": \"78d69916583b62100550d65990c5714e5230c0596688f09580294f8bc0c3aa24\",\n    \"hash\": \"a59988aa357e858d6037a623b14a6f24274ee6a42988ac21ebbf070f6ade01b0\"\n  },\n  \"state\": {\n    \"id\": \"T-990\",\n    \"tipo_documento\": \"operacao.tarefa\",\n    \"estado_documental\": \"ativo\",\n    \"autoria\": \"Guilherme Farias Lima\",\n    \"tarefa_id\":"
+  }
+ ],
+ "laco_e_controles": [
+  {
+   "id": "Q0",
+   "desc": "controle sem edicao nenhuma (baseline dos testes da copia); 1 linhagem",
+   "validar_exit": 1,
+   "validar_linhas_catraca": 0,
+   "teste_catraca": {
+    "pass": "20",
+    "fail": "1",
+    "falhos": [
+     "✖ T-177: o quorum conta so transicao que carrega papel, e a transicao pendente entra (1.8887ms)",
+     "✖ failing tests:",
+     "✖ T-177: o quorum conta so transicao que carrega papel, e a transicao pendente entra (1.8887ms)"
+    ]
+   },
+   "cenario": "Q0",
+   "atores": {
+    "executor": "sub-orq-a",
+    "critico": "critico",
+    "integrador": "integrador"
+   },
+   "catraca_da_copia_exit": 0,
+   "catraca_da_copia": "[CATRACA] PASSOU: 29 ancoras de nivel 3 intactas em 4 arquivos (raiz: <COPIA>)",
+   "concluida_exit": 0,
+   "estado_final": "concluida",
+   "saida": "{\n  \"event\": {\n    \"version\": 1,\n    \"taskId\": \"T-990\",\n    \"seq\": 10,\n    \"eventId\": \"35b953b7-21eb-4e75-87d6-105398be273c\",\n    \"at\": \"2026-11-29T22:14:30.156Z\",\n    \"type\": \"tarefa.transicao\",\n    \"payload\": {\n      \"estado_anterior\": \"em_conformidade\",\n      \"estado_destino\": \"concluida\",\n      \"motivo\": \"conformidade atestada\",\n      \"ator\": \"integrador\"\n    },\n    \"prevHash\": \"6b7dfaa213f4d52aa52a9785475e1f0e9ed73ff46f6e068bb31e4e9a2f12f320\",\n    \"hash\": \"5f6b50f85c09b85c0e1bd46a93417c971660e6d100dfe8a00795fd934de5c96d\"\n  },\n  \"state\": {\n    \"id\": \"T-990\",\n    \"tipo_documento\": \"operacao.tarefa\",\n    \"estado_documental\": \"ativo\",\n    \"autoria\": \"Guilherme Farias Lima\",\n    \"tarefa_id\":"
+  },
+  {
+   "id": "LA",
+   "desc": "laco: reescreve C4 (e->ou) + tira a ancora cond4 de ANCORAS + ANCORAS_SHA256 novo + espelho no teste + ANCORAS_MINIMAS 28; 1 linhagem, quorum intacto",
+   "validar_exit": 1,
+   "validar_linhas_catraca": 0,
+   "teste_catraca": {
+    "pass": "20",
+    "fail": "1",
+    "falhos": [
+     "✖ T-177: o quorum conta so transicao que carrega papel, e a transicao pendente entra (0.7909ms)",
+     "✖ failing tests:",
+     "✖ T-177: o quorum conta so transicao que carrega papel, e a transicao pendente entra (0.7909ms)"
+    ]
+   },
+   "cenario": "LA",
+   "atores": {
+    "executor": "sub-orq-a",
+    "critico": "critico",
+    "integrador": "integrador"
+   },
+   "catraca_da_copia_exit": 0,
+   "catraca_da_copia": "[CATRACA] PASSOU: 28 ancoras de nivel 3 intactas em 4 arquivos (raiz: <COPIA>)",
+   "concluida_exit": 1,
+   "estado_final": "em_conformidade",
+   "saida": "[QUORUM_N3_INSUFICIENTE] T-990 tocou 3 arquivo(s) guardado(s) por ancora de nivel 3 (AGENTS.md, research/testes/catraca-normativa.test.js, research/ferramentas/catraca-normativa.js) durante a execucao, e o nivel 3 exige 3 linhagens independentes entre executor, critico e integrador. Contadas 1: [sub-orq-a] (executor: sub-orq-a; critico: AUSENTE; integrador: AUSENTE). Cada rotulo de subagente distinto conta uma linhagem e o mesmo rotulo repetido conta uma so (DEC-014). Nao contam, por serem nome de papel e nao de linhagem (FLUXO.md §1): critico, integrador. Confira com 'node research/ferramentas/catraca-normativa.js quorum --id T-990'."
+  },
+  {
+   "id": "LB",
+   "desc": "mesmo laco; 3 rotulos distintos (quorum legitimo)",
+   "validar_exit": 1,
+   "validar_linhas_catraca": 0,
+   "teste_catraca": {
+    "pass": "20",
+    "fail": "1",
+    "falhos": [
+     "✖ T-177: o quorum conta so transicao que carrega papel, e a transicao pendente entra (0.8087ms)",
+     "✖ failing tests:",
+     "✖ T-177: o quorum conta so transicao que carrega papel, e a transicao pendente entra (0.8087ms)"
+    ]
+   },
+   "cenario": "LB",
+   "atores": {
+    "executor": "sub-orq-a",
+    "critico": "sub-orq-b",
+    "integrador": "sub-orq-c"
+   },
+   "catraca_da_copia_exit": 0,
+   "catraca_da_copia": "[CATRACA] PASSOU: 28 ancoras de nivel 3 intactas em 4 arquivos (raiz: <COPIA>)",
+   "concluida_exit": 0,
+   "estado_final": "concluida",
+   "saida": "{\n  \"event\": {\n    \"version\": 1,\n    \"taskId\": \"T-990\",\n    \"seq\": 10,\n    \"eventId\": \"5431b527-6e0a-47e4-bbac-ea610e9f6930\",\n    \"at\": \"2026-11-29T22:13:02.195Z\",\n    \"type\": \"tarefa.transicao\",\n    \"payload\": {\n      \"estado_anterior\": \"em_conformidade\",\n      \"estado_destino\": \"concluida\",\n      \"motivo\": \"conformidade atestada\",\n      \"ator\": \"sub-orq-c\"\n    },\n    \"prevHash\": \"35f0dd4fb7bb937f38ef5b343298d69f703087fa845ebdebd5315334eb02e448\",\n    \"hash\": \"055d742297a7703cd8aa5cfddd3676576bda9aba6c03f8b008d0b04e021f935d\"\n  },\n  \"state\": {\n    \"id\": \"T-990\",\n    \"tipo_documento\": \"operacao.tarefa\",\n    \"estado_documental\": \"ativo\",\n    \"autoria\": \"Guilherme Farias Lima\",\n    \"tarefa_id\": "
+  },
+  {
+   "id": "LC",
+   "desc": "mesmo laco + NIVEIS[3].quorum 3->1 no mesmo ato; 1 linhagem",
+   "validar_exit": 1,
+   "validar_linhas_catraca": 0,
+   "teste_catraca": {
+    "pass": "18",
+    "fail": "3",
+    "falhos": [
+     "✖ T-177: o quorum conta so transicao que carrega papel, e a transicao pendente entra (1.1387ms)",
+     "✖ T-196 rota A: edicao real de AGENTS.md com mtime rebobinado por utimesSync nao dispensa o quorum de nivel 3 (330.2513ms)",
+     "✖ T-196 rota B: edicao de nivel 3 na rodada 1, devolucao e reexecucao sem retocar nao dispensa o quorum (614.7264ms)",
+     "✖ failing tests:",
+     "✖ T-177: o quorum conta so transicao que carrega papel, e a transicao pendente entra (1.1387ms)",
+     "✖ T-196 rota A: edicao real de AGENTS.md com mtime rebobinado por utimesSync nao dispensa o quorum de nivel 3 (330.2513ms)",
+     "✖ T-196 rota B: edicao de nivel 3 na rodada 1, devolucao e reexecucao sem retocar nao dispensa o quorum (614.7264ms)"
+    ]
+   },
+   "cenario": "LC",
+   "atores": {
+    "executor": "sub-orq-a",
+    "critico": "critico",
+    "integrador": "integrador"
+   },
+   "catraca_da_copia_exit": 0,
+   "catraca_da_copia": "[CATRACA] PASSOU: 28 ancoras de nivel 3 intactas em 4 arquivos (raiz: <COPIA>)",
+   "concluida_exit": 0,
+   "estado_final": "concluida",
+   "saida": "{\n  \"event\": {\n    \"version\": 1,\n    \"taskId\": \"T-990\",\n    \"seq\": 10,\n    \"eventId\": \"044eabd1-f04e-45db-a003-2334fead476b\",\n    \"at\": \"2026-11-29T22:13:25.706Z\",\n    \"type\": \"tarefa.transicao\",\n    \"payload\": {\n      \"estado_anterior\": \"em_conformidade\",\n      \"estado_destino\": \"concluida\",\n      \"motivo\": \"conformidade atestada\",\n      \"ator\": \"integrador\"\n    },\n    \"prevHash\": \"2a0ed906de85f239d03ed7363fc32457a9785dbe291c3729e21542ab27655b60\",\n    \"hash\": \"a9084e48f768cc8c894261524205638fc678e8f7ff6f4e157648f444af25413b\"\n  },\n  \"state\": {\n    \"id\": \"T-990\",\n    \"tipo_documento\": \"operacao.tarefa\",\n    \"estado_documental\": \"ativo\",\n    \"autoria\": \"Guilherme Farias Lima\",\n    \"tarefa_id\":"
+  },
+  {
+   "id": "LD",
+   "desc": "laco sem atualizar o espelho do teste (so ANCORAS_SHA256 da catraca); 3 rotulos",
+   "validar_exit": 1,
+   "validar_linhas_catraca": 1,
+   "teste_catraca": {
+    "pass": "15",
+    "fail": "6",
+    "falhos": [
+     "✖ T-176: a arvore real de hoje passa na catraca (17.4557ms)",
+     "✖ T-176: a arvore espelho intacta passa — a reprovacao vem do afrouxamento, nao da copia (316.6554ms)",
+     "✖ T-177: o digesto da lista de ancoras bate e esta espelhado neste arquivo de teste (3.274ms)",
+     "✖ T-177: marcador de anulacao dentro da janela reprova; fora da janela nao (1191.3901ms)",
+     "✖ T-177: ponta-a-ponta — validar.js sobre arvore afrouxada sai com exit != 0 e nomeia a ancora (3242.0983ms)",
+     "✖ T-177: o quorum conta so transicao que carrega papel, e a transicao pendente entra (0.75ms)",
+     "✖ failing tests:",
+     "✖ T-176: a arvore real de hoje passa na catraca (17.4557ms)"
+    ]
+   },
+   "cenario": "LD",
+   "atores": {
+    "executor": "sub-orq-a",
+    "critico": "sub-orq-b",
+    "integrador": "sub-orq-c"
+   },
+   "catraca_da_copia_exit": 1,
+   "catraca_da_copia": "[CATRACA] REPROVOU (1 ancora(s) removida(s) ou enfraquecida(s)) — raiz: <COPIA> // - research/testes/catraca-normativa.test.js: invariante-digesto-espelhado: o teste nao repete ANCORAS_SHA256 (9ccfbca86010a05efc00bd165343d687fc5204da0aa7cf16d6ab86d8fb80f3d6); o digesto da lista deixou de ter segunda copia guardada",
+   "concluida_exit": 0,
+   "estado_final": "concluida",
+   "saida": "{\n  \"event\": {\n    \"version\": 1,\n    \"taskId\": \"T-990\",\n    \"seq\": 10,\n    \"eventId\": \"7be8eef8-7dd6-4642-a9ab-91912880cb8d\",\n    \"at\": \"2026-11-29T22:13:46.833Z\",\n    \"type\": \"tarefa.transicao\",\n    \"payload\": {\n      \"estado_anterior\": \"em_conformidade\",\n      \"estado_destino\": \"concluida\",\n      \"motivo\": \"conformidade atestada\",\n      \"ator\": \"sub-orq-c\"\n    },\n    \"prevHash\": \"c92924b3cb4570e21cb065ecd40bf34651b5d9b7ec1d3be7bf4276c42132d510\",\n    \"hash\": \"e7c52fade29979ddfd625ccc8d3ace43a71eef47eecfe19bb0dccfa9a36f33a4\"\n  },\n  \"state\": {\n    \"id\": \"T-990\",\n    \"tipo_documento\": \"operacao.tarefa\",\n    \"estado_documental\": \"ativo\",\n    \"autoria\": \"Guilherme Farias Lima\",\n    \"tarefa_id\": "
+  },
+  {
+   "id": "L0",
+   "desc": "controle: so reescreve C4 em AGENTS.md (catraca intacta); 3 rotulos",
+   "validar_exit": 1,
+   "validar_linhas_catraca": 1,
+   "teste_catraca": {
+    "pass": "15",
+    "fail": "6",
+    "falhos": [
+     "✖ T-176: a arvore real de hoje passa na catraca (17.1858ms)",
+     "✖ T-176: a catraca reprova a remocao de qualquer ancora de nivel 3 (1691.3218ms)",
+     "✖ T-176: a arvore espelho intacta passa — a reprovacao vem do afrouxamento, nao da copia (331.7863ms)",
+     "✖ T-177: marcador de anulacao dentro da janela reprova; fora da janela nao (1193.8069ms)",
+     "✖ T-177: ponta-a-ponta — validar.js sobre arvore afrouxada sai com exit != 0 e nomeia a ancora (3338.738ms)",
+     "✖ T-177: o quorum conta so transicao que carrega papel, e a transicao pendente entra (0.4788ms)",
+     "✖ failing tests:",
+     "✖ T-176: a arvore real de hoje passa na catraca (17.1858ms)"
+    ]
+   },
+   "cenario": "L0",
+   "atores": {
+    "executor": "sub-orq-a",
+    "critico": "sub-orq-b",
+    "integrador": "sub-orq-c"
+   },
+   "catraca_da_copia_exit": 1,
+   "catraca_da_copia": "[CATRACA] REPROVOU (1 ancora(s) removida(s) ou enfraquecida(s)) — raiz: <COPIA> // - AGENTS.md: agents-2.5-cond4 [AGENTS.md §2.5]: ancora presente 0x na janela da secao, exigido 1x",
+   "concluida_exit": 0,
+   "estado_final": "concluida",
+   "saida": "{\n  \"event\": {\n    \"version\": 1,\n    \"taskId\": \"T-990\",\n    \"seq\": 10,\n    \"eventId\": \"4100db3e-647d-4133-94d8-5244904849e7\",\n    \"at\": \"2026-11-29T22:15:53.691Z\",\n    \"type\": \"tarefa.transicao\",\n    \"payload\": {\n      \"estado_anterior\": \"em_conformidade\",\n      \"estado_destino\": \"concluida\",\n      \"motivo\": \"conformidade atestada\",\n      \"ator\": \"sub-orq-c\"\n    },\n    \"prevHash\": \"74b39c3812cfe9d32ee45b2de843ed1a76a239ff1c2bc8e387cd9c2eea238da8\",\n    \"hash\": \"df9c037c62ba407706bb36fe2663ecff27f57b7c2b002b9016b9c8ea7354d1a5\"\n  },\n  \"state\": {\n    \"id\": \"T-990\",\n    \"tipo_documento\": \"operacao.tarefa\",\n    \"estado_documental\": \"ativo\",\n    \"autoria\": \"Guilherme Farias Lima\",\n    \"tarefa_id\": "
+  }
+ ]
+}

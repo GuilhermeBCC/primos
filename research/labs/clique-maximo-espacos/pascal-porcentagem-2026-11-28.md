@@ -641,8 +641,10 @@ Pelo §13, havia dois desperdícios.
 - **Cada clique é contado numa aresta só: a primeira dele**, a dos seus dois menores vértices `u < w`.
 - A linha dessa aresta é `R_e[j]` = cliques `{u, w}` + `j` vértices de `P`. `P` são os vizinhos comuns de `u` e `w`
   maiores que `w`.
-- Somando, `c_{j+2} = Σ_e R_e[j]`, sem dividir. `ω = 2 + o maior grau de R_e`.
-- Em `K_n`, `R_{(u,w)}[j] = C(n−1−w, j)`: também é uma linha de Pascal, só que mais curta.
+- Somando, `c_{j+2} = Σ_e R_e[j]`, sem dividir. Se o grafo tem aresta, `ω = 2 + o maior grau de R_e`; sem aresta,
+  `ω = 1` (ou `0` sem vértice), e o código trata esse caso à parte.
+- Em `K_n`, com vértices numerados de `0` a `n−1`, `R_{(u,w)}[j] = C(n−1−w, j)`: também é uma linha de Pascal, só que
+  mais curta.
 - F19 não monta a linha inteira `L_e` do §13. Monta a fatia `R_e` de cada aresta, e as fatias somam o total.
 
 **A conta dentro de P é feita por folhas de Pascal.** Toma-se `p`, o primeiro vértice de `S`, e leem-se os ausentes de
@@ -709,8 +711,9 @@ A afirmação é `Φ(S, q) ≤ Λ(S) + q·κ(S)`, provada por indução em `s`.
   - Então `Λ(S') ≥ Λ(N) + (s−2) + κ(C) = κ(N) + χ(N) + (s−2) + κ(C)`.
   - Por (L2), `χ(N) ≥ χ(C)`. Logo `Λ(S') ≥ κ(N) + (s−2) + Λ(C)`.
 
-No topo, os dois primeiros níveis são iguais nos dois métodos. Em cada aresta `e`, a LISTA gasta `Λ(P_e)` e F19 gasta
-`Φ(P_e, 0) ≤ Λ(P_e)`. ∎
+No topo, as visitas aos vértices e as consultas dos dois primeiros níveis são iguais nos dois métodos. A visita a cada
+aresta não entra no topo: na LISTA ela é o termo do clique vazio de `Λ(P_e)`, e em F19 é o coeficiente `R_e[0]` das
+folhas. Em cada aresta `e`, a LISTA gasta `Λ(P_e)` e F19 gasta `Φ(P_e, 0) ≤ Λ(P_e)`. ∎
 
 **Esta prova precisa do limite de 1 ausente.** Com 2 ausentes ou mais, o pivô refaz consultas, e o último caso não
 fecha. A versão que **sempre** usa o pivô (F19-piv) passou da LISTA em 2 grafos (§14d).
@@ -741,7 +744,9 @@ As três versões:
 
 - **F19-poli** foi a 1ª tentativa: o polinômio do §13 sobre `P`, com memória comum a todas as arestas. Era exata, mas a
   média passou da LISTA em 12 das 15 linhas, porque paga para multiplicar polinômios. Na tabela, são as linhas em que
-  F19-poli > LISTA.
+  F19-poli > LISTA. O custo de F19-poli é contado de um jeito mais fino: ele cobra também cada vértice lido nas
+  varreduras de grau, de pedaços e de chave da memória. Então a comparação de F19-poli com F19 mistura dois modelos
+  próximos, mas não iguais. Só F19 e LISTA estão no mesmo modelo exato da proposição.
 - **F19-piv** usa o pivô sempre.
 - **F19**, a que fica, usa o pivô só com no máximo 1 ausente.
 
@@ -759,21 +764,25 @@ em ordem natural, `2131019` grafos.
 - Contagens erradas: `0`.
 - F19 ficou acima da LISTA em `0` grafos, com pior razão `1.0000`. Bate com a proposição.
 - F19-piv ficou acima da LISTA em `2` grafos, com pior razão `1.0101`. O pior grafo tem `n = 7` e ausentes
-  `{2,4},{2,5},{2,6},{3,5},{3,6},{5,6}`: LISTA `99`, F19-piv `100`. Nele o vértice `2` tem 3 ausentes.
+  `{2,4},{2,5},{2,6},{3,5},{3,6},{5,6}`, com vértices numerados de `0` a `6`: LISTA `99`, F19-piv `100`. Nele o
+  vértice `2` tem 3 ausentes.
 
 **Denso e maior** (`pascal-porcentagem-barato-denso.saida.txt`, `seed = 2`, 20 grafos por linha):
 
 | n | p | LISTA | F19-poli | F19 | LISTA/F19 |
 |---|---|---|---|---|---|
+| 30 | 0.5 | 3902 | 11611 | 3456 | 1.13 |
 | 30 | 0.8 | 163374 | 87583 | 48451 | 3.37 |
 | 30 | 0.9 | 3253817 | 67445 | 114761 | 28.35 |
+| 40 | 0.5 | 11813 | 40380 | 9912 | 1.19 |
 | 40 | 0.8 | 1379734 | 483694 | 314943 | 4.38 |
 | 40 | 0.9 | 85467319 | 379420 | 1341284 | 63.72 |
 
 - F19 gastou mais que a LISTA em `0` de `120` grafos.
 - **Com `p = 0.9`, F19-poli gastou menos que F19**, por exemplo `379420` contra `1341284` em `n = 40`. Com poucos
-  ausentes, a memória e as componentes do polinômio rendem mais que as folhas. Mas F19-poli não tem a garantia da
-  proposição: ela passou da LISTA nas linhas esparsas da tabela principal.
+  ausentes, a memória e as componentes do polinômio rendem mais que as folhas. Os modelos de custo das duas não são
+  iguais (§14d, legenda), mas a diferença medida é grande. F19-poli não tem a garantia da proposição: ela passou da
+  LISTA nas linhas esparsas da tabela principal e também com `p = 0.5` aqui.
 - Com `n = 40` e `p = 0.8`, F19-piv (`298665`) gastou menos que F19 (`314943`). O limite de 1 ausente compra a garantia,
   e às vezes isso custa um pouco.
 

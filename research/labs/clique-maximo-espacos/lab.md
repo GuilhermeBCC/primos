@@ -11,8 +11,10 @@ atualizado_em: 2026-11-01
 
 # LAB-CLIQUE-MAXIMO-ESPACOS — clique-maximo-espacos
 
-> **Estado consolidado em 2026-11-10 (ler primeiro):**
-> [[research/labs/clique-maximo-espacos/estado-do-lab-2026-11-10.md]].
+> **Estado consolidado em 2026-11-30, com todas as conversas e as lições (ler primeiro):**
+> [[research/labs/clique-maximo-espacos/estado-do-lab-2026-11-30.md]]. Antes dele:
+> [[research/labs/clique-maximo-espacos/estado-do-lab-2026-11-10.md]] e
+> [[research/labs/clique-maximo-espacos/estado-do-lab-2026-11-24.md]].
 >
 > **Algoritmo em construção do Guilherme (continuar daqui):**
 > [[research/labs/clique-maximo-espacos/algoritmo-em-construcao.md]]. A parte 1 (passada pelas

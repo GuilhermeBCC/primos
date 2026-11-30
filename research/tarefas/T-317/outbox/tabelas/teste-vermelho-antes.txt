@@ -1,0 +1,190 @@
+# comando: node --test --test-name-pattern="T-317" research/testes/catraca-normativa.test.js (codigo de 2026-11-30 antes do conserto: HEAD 182391bf mais so os testes novos)
+✖ T-317 (a): exigirQuorumNivel3 devolvendo null na primeira linha reprova, com as duas ancoras de chamada de pe (QC/QF) (300.2956ms)
+✖ T-317 (b): NIVEIS[3].quorum de 3 para 1 reprova (QD) (205.3152ms)
+✖ T-317 (c): linhagensDaTarefa que conta o executor tres vezes reprova (QE) (254.0387ms)
+✖ T-317 (d): ehNomeDePapel, transicaoComPapel, janelaNivel3 e arquivosNivel3Tocados tambem decidem o quorum e tambem reprovam (228.2595ms)
+✖ T-317 (e): segunda declaracao da mesma funcao (hoisting: a ultima vence em execucao) reprova (149.1756ms)
+✖ T-317 (f): NIVEIS[3].quorum mudado EM EXECUCAO (depois da declaracao) reprova a conferencia viva (19.51ms)
+✔ T-317 (g): controle — edicao legitima fora dos corpos guardados (comentario e funcao nova em tarefas.js) continua passando (170.8764ms)
+✖ T-317 (h): o digesto dos corpos bate com a arvore real e esta espelhado neste arquivo (0.4139ms)
+✖ T-317 (i): o preflight roda os testes de quorum, e o filtro por nome ainda os seleciona (0.7447ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 1
+ℹ fail 8
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1453.7969
+
+✖ failing tests:
+
+test at research\testes\catraca-normativa.test.js:472:1
+✖ T-317 (a): exigirQuorumNivel3 devolvendo null na primeira linha reprova, com as duas ancoras de chamada de pe (QC/QF) (300.2956ms)
+  AssertionError [ERR_ASSERTION]: reescrever o corpo de 'exigirQuorumNivel3' NAO foi reprovado (conferidas=29)
+  
+  true !== false
+  
+      at reprovaPorCorpoT317 (C:\Users\guilh\projects\javascript\primos\research\testes\catraca-normativa.test.js:466:10)
+      at TestContext.<anonymous> (C:\Users\guilh\projects\javascript\primos\research\testes\catraca-normativa.test.js:475:3)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at research\testes\catraca-normativa.test.js:478:1
+✖ T-317 (b): NIVEIS[3].quorum de 3 para 1 reprova (QD) (205.3152ms)
+  AssertionError [ERR_ASSERTION]: reescrever o corpo de 'NIVEIS' NAO foi reprovado (conferidas=29)
+  
+  true !== false
+  
+      at reprovaPorCorpoT317 (C:\Users\guilh\projects\javascript\primos\research\testes\catraca-normativa.test.js:466:10)
+      at TestContext.<anonymous> (C:\Users\guilh\projects\javascript\primos\research\testes\catraca-normativa.test.js:481:3)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at research\testes\catraca-normativa.test.js:484:1
+✖ T-317 (c): linhagensDaTarefa que conta o executor tres vezes reprova (QE) (254.0387ms)
+  AssertionError [ERR_ASSERTION]: reescrever o corpo de 'linhagensDaTarefa' NAO foi reprovado (conferidas=29)
+  
+  true !== false
+  
+      at reprovaPorCorpoT317 (C:\Users\guilh\projects\javascript\primos\research\testes\catraca-normativa.test.js:466:10)
+      at TestContext.<anonymous> (C:\Users\guilh\projects\javascript\primos\research\testes\catraca-normativa.test.js:487:3)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at research\testes\catraca-normativa.test.js:490:1
+✖ T-317 (d): ehNomeDePapel, transicaoComPapel, janelaNivel3 e arquivosNivel3Tocados tambem decidem o quorum e tambem reprovam (228.2595ms)
+  AssertionError [ERR_ASSERTION]: reescrever o corpo de 'ehNomeDePapel' NAO foi reprovado (conferidas=29)
+  
+  true !== false
+  
+      at reprovaPorCorpoT317 (C:\Users\guilh\projects\javascript\primos\research\testes\catraca-normativa.test.js:466:10)
+      at TestContext.<anonymous> (C:\Users\guilh\projects\javascript\primos\research\testes\catraca-normativa.test.js:500:5)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at research\testes\catraca-normativa.test.js:504:1
+✖ T-317 (e): segunda declaracao da mesma funcao (hoisting: a ultima vence em execucao) reprova (149.1756ms)
+  AssertionError [ERR_ASSERTION]: reescrever o corpo de 'exigirQuorumNivel3' NAO foi reprovado (conferidas=29)
+  
+  true !== false
+  
+      at reprovaPorCorpoT317 (C:\Users\guilh\projects\javascript\primos\research\testes\catraca-normativa.test.js:466:10)
+      at TestContext.<anonymous> (C:\Users\guilh\projects\javascript\primos\research\testes\catraca-normativa.test.js:508:3)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at research\testes\catraca-normativa.test.js:511:1
+✖ T-317 (f): NIVEIS[3].quorum mudado EM EXECUCAO (depois da declaracao) reprova a conferencia viva (19.51ms)
+  AssertionError [ERR_ASSERTION]: NIVEIS[3].quorum=1 em memoria passou na catraca
+  
+  true !== false
+  
+      at TestContext.<anonymous> (C:\Users\guilh\projects\javascript\primos\research\testes\catraca-normativa.test.js:516:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at research\testes\catraca-normativa.test.js:531:1
+✖ T-317 (h): o digesto dos corpos bate com a arvore real e esta espelhado neste arquivo (0.4139ms)
+  AssertionError [ERR_ASSERTION]: CORPOS_SHA256 nao existe: o corpo nao tem digesto
+  + actual - expected
+  
+  + 'undefined'
+  - 'string'
+  
+      at TestContext.<anonymous> (C:\Users\guilh\projects\javascript\primos\research\testes\catraca-normativa.test.js:532:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'string',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at research\testes\catraca-normativa.test.js:541:1
+✖ T-317 (i): o preflight roda os testes de quorum, e o filtro por nome ainda os seleciona (0.7447ms)
+  AssertionError [ERR_ASSERTION]: o preflight nao chama research:testes-quorum
+      at TestContext.<anonymous> (C:\Users\guilh\projects\javascript\primos\research\testes\catraca-normativa.test.js:543:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'npm run research:validate && npm run research:superficies',
+    expected: /research:testes-quorum/,
+    operator: 'match',
+    diff: 'simple'
+  }

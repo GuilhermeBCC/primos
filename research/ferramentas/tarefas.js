@@ -967,6 +967,15 @@ function exigirQuorumNivel3(root, id, eventos, previous, status, ator) {
   if (linhagens.length < exigido) {
     throw taskError("QUORUM_N3_INSUFICIENTE", `${id} tocou ${tocados.length} arquivo(s) guardado(s) por ancora de nivel 3 (${tocados.join(", ")}) durante a execucao, e o nivel 3 exige ${exigido} linhagens independentes entre executor, critico e integrador. Contadas ${linhagens.length}: [${linhagens.join(" | ")}] (executor: ${papeis.executor?.join(" | ") || "AUSENTE"}; critico: ${papeis.critico?.join(" | ") || "AUSENTE"}; integrador: ${papeis.integrador?.join(" | ") || "AUSENTE"}). Cada rotulo de subagente distinto conta uma linhagem e o mesmo rotulo repetido conta uma so (DEC-014).${nomeDePapel && nomeDePapel.length ? ` Nao contam, por serem nome de papel e nao de linhagem (FLUXO.md §1): ${nomeDePapel.join(", ")}.` : ""} Confira com 'node research/ferramentas/catraca-normativa.js quorum --id ${id}'.`);
   }
+  // T-317 (OP-1035, decisao b): com o quorum atingido, a catraca tambem tem de estar verde NA HORA de
+  // fechar. Medido em T-316 (L0, LD): com 3 rotulos, `concluida` fechava com `catraca-normativa.js
+  // conferir` REPROVANDO, porque so o preflight a chamava. Cobra so quando a entrega tocou nivel 3
+  // (este ramo): tarefa que nao toca arquivo ancorado nao paga nem os ~18 ms da conferencia. `require`
+  // tardio para nao mexer na linha de import, que e ancora.
+  const catraca = require("./catraca-normativa.js").conferir(projectRoot);
+  if (!catraca.ok) {
+    throw taskError("CATRACA_N3_REPROVADA", `${id} tocou arquivo(s) guardado(s) por ancora de nivel 3 (${tocados.join(", ")}) e a catraca de nivel 3 reprova a arvore na hora de fechar: ${catraca.faltando.slice(0, 5).map((f) => `${f.id}: ${String(f.motivo).slice(0, 160)}`).join(" // ")}${catraca.faltando.length > 5 ? ` // (+${catraca.faltando.length - 5})` : ""}. Corrija ou reverta primeiro (AGENTS.md secao 2.5); confira com 'node research/ferramentas/catraca-normativa.js conferir'.`);
+  }
   return { cobrado: true, tocados, linhagens };
 }
 

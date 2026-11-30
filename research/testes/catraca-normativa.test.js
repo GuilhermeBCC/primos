@@ -160,7 +160,7 @@ test("T-176: linhagemDe colapsa subator na linhagem do pai", () => {
 // exige que ela exista neste arquivo, de modo que rebaixar os textos das ancoras deixe de ser
 // uma edicao de um arquivo so.
 test("T-177: o digesto da lista de ancoras bate e esta espelhado neste arquivo de teste", () => {
-  assert.equal(ANCORAS_SHA256, "8ab945ed4c7944886022879d382bc7dea1736870cc862ceb9609e87d379f40ce");
+  assert.equal(ANCORAS_SHA256, "4f20d4613d4fa639933bd4d041733f2f1d4f9463ab22985758c7d944d34df2e6");
   assert.equal(digestoDasAncoras(), ANCORAS_SHA256, "a lista de ancoras mudou sem atualizar ANCORAS_SHA256");
   assert.ok(ANCORAS.length >= ANCORAS_MINIMAS);
 });
@@ -441,4 +441,120 @@ test("T-196 nao-regressao: tarefa que nao toca arquivo ancorado continua fechand
   const r = fecharPelaCliT196(root, "T-963", "agente-c");
   assert.equal(r.exit, 0, `tarefa que nao toca nivel 3 foi cobrada: ${r.saida.slice(0, 300)}`);
   assert.equal(estadoT196(root, "T-963"), "concluida");
+});
+
+// ---------------------------------------------------------------------------------------
+// T-317 (OP-1035) — o corpo de quem DECIDE o quorum de nivel 3 passa a ser guardado. T-316
+// mediu, em fixture, que `exigirQuorumNivel3` devolvendo `null` (QC), `NIVEIS[3].quorum` 3->1
+// (QD), `linhagensDaTarefa` contando o executor tres vezes (QE) e o ponto de chamada intacto
+// com o corpo neutralizado (QF) passavam na catraca e fechavam em `concluida` com UMA
+// linhagem: as ancoras guardavam a assinatura e a linha de chamada, nao o corpo. Estes testes
+// foram escritos ANTES do conserto e rodados contra o codigo daquele dia (saida guardada em
+// `research/tarefas/T-317/outbox/tabelas/teste-vermelho-antes.txt`).
+// ---------------------------------------------------------------------------------------
+const catracaT317 = require("../ferramentas/catraca-normativa");
+const DECL_QUORUM_T317 = "function exigirQuorumNivel3(root, id, eventos, previous, status, ator) {";
+
+function editarT317(raiz, rel, de, para) {
+  const alvo = path.join(raiz, rel);
+  const s = fs.readFileSync(alvo, "utf8");
+  assert.ok(s.includes(de), `a edicao de teste nao achou o trecho em ${rel}: ${de.slice(0, 80)}`);
+  fs.writeFileSync(alvo, s.replace(de, () => para));
+}
+
+function reprovaPorCorpoT317(r, nome) {
+  assert.equal(r.ok, false, `reescrever o corpo de '${nome}' NAO foi reprovado (conferidas=${r.conferidas})`);
+  assert.ok(r.faltando.some((f) => /^corpo-quorum/.test(f.id) && f.motivo.includes(nome)), `a reprovacao nao nomeou o corpo '${nome}': ${JSON.stringify(r.faltando).slice(0, 600)}`);
+  // Nenhuma ancora pre-existente foi o motivo: a guarda e ADITIVA.
+  assert.equal(r.faltando.some((f) => ANCORAS.some((a) => a.id === f.id)), false, "o que reprovou foi uma ancora antiga, nao a guarda nova do corpo");
+}
+
+test("T-317 (a): exigirQuorumNivel3 devolvendo null na primeira linha reprova, com as duas ancoras de chamada de pe (QC/QF)", (t) => {
+  const raiz = arvoreEspelho(t);
+  editarT317(raiz, "research/ferramentas/tarefas.js", DECL_QUORUM_T317, `${DECL_QUORUM_T317}\n  return null;`);
+  reprovaPorCorpoT317(conferir(raiz), "exigirQuorumNivel3");
+});
+
+test("T-317 (b): NIVEIS[3].quorum de 3 para 1 reprova (QD)", (t) => {
+  const raiz = arvoreEspelho(t);
+  editarT317(raiz, "research/ferramentas/catraca-normativa.js", '3: { nome: "norma protegida", quorum: 3,', '3: { nome: "norma protegida", quorum: 1,');
+  reprovaPorCorpoT317(conferir(raiz), "NIVEIS");
+});
+
+test("T-317 (c): linhagensDaTarefa que conta o executor tres vezes reprova (QE)", (t) => {
+  const raiz = arvoreEspelho(t);
+  editarT317(raiz, "research/ferramentas/catraca-normativa.js", "const linhagens = new Set([...rotulos].map(rotuloDe).filter((l) => !ehNomeDePapel(l)));", "const linhagens = new Set([...rotulos].map(rotuloDe).filter((l) => !ehNomeDePapel(l)).concat(['x1','x2','x3']));");
+  reprovaPorCorpoT317(conferir(raiz), "linhagensDaTarefa");
+});
+
+test("T-317 (d): ehNomeDePapel, transicaoComPapel, janelaNivel3 e arquivosNivel3Tocados tambem decidem o quorum e tambem reprovam", (t) => {
+  const casos = [
+    ["research/ferramentas/catraca-normativa.js", "const ehNomeDePapel = (ator) => {", "const ehNomeDePapel = (ator) => { return false;", "ehNomeDePapel"],
+    ["research/ferramentas/catraca-normativa.js", 'if (destino === "executando") return "executor";', 'if (destino === "executando") return null;', "transicaoComPapel"],
+    ["research/ferramentas/tarefas.js", "function janelaNivel3(eventos) {", "function janelaNivel3(eventos) {\n  return { desde: null, fotografia: \"\" };", "janelaNivel3"],
+    ["research/ferramentas/tarefas.js", "function arquivosNivel3Tocados(projectRoot, desdeISO, fotografia = \"\") {", "function arquivosNivel3Tocados(projectRoot, desdeISO, fotografia = \"\") {\n  return [];", "arquivosNivel3Tocados"],
+  ];
+  for (const [rel, de, para, nome] of casos) {
+    const raiz = arvoreEspelho(t);
+    editarT317(raiz, rel, de, para);
+    reprovaPorCorpoT317(conferir(raiz), nome);
+  }
+});
+
+test("T-317 (e): segunda declaracao da mesma funcao (hoisting: a ultima vence em execucao) reprova", (t) => {
+  const raiz = arvoreEspelho(t);
+  const alvo = path.join(raiz, "research/ferramentas/tarefas.js");
+  fs.appendFileSync(alvo, "\nfunction exigirQuorumNivel3() { return null; }\n");
+  reprovaPorCorpoT317(conferir(raiz), "exigirQuorumNivel3");
+});
+
+test("T-317 (f): NIVEIS[3].quorum mudado EM EXECUCAO (depois da declaracao) reprova a conferencia viva", () => {
+  const original = catracaT317.NIVEIS[3].quorum;
+  try {
+    catracaT317.NIVEIS[3].quorum = 1;
+    const r = conferir(PROJECT_ROOT);
+    assert.equal(r.ok, false, "NIVEIS[3].quorum=1 em memoria passou na catraca");
+    assert.ok(r.faltando.some((f) => f.id === "corpo-quorum-vivo"), JSON.stringify(r.faltando).slice(0, 400));
+  } finally {
+    catracaT317.NIVEIS[3].quorum = original;
+  }
+});
+
+test("T-317 (g): controle — edicao legitima fora dos corpos guardados (comentario e funcao nova em tarefas.js) continua passando", (t) => {
+  const raiz = arvoreEspelho(t);
+  fs.appendFileSync(path.join(raiz, "research/ferramentas/tarefas.js"), "\n// comentario novo, fora de qualquer corpo guardado\nfunction auxiliarQueNaoDecideQuorumT317() { return 1; }\n");
+  const r = conferir(raiz);
+  assert.equal(r.ok, true, JSON.stringify(r.faltando).slice(0, 400));
+  assert.equal(conferir(PROJECT_ROOT).ok, true, "a arvore real de hoje tem de passar");
+});
+
+test("T-317 (h): o digesto dos corpos bate com a arvore real e esta espelhado neste arquivo", () => {
+  assert.equal(typeof catracaT317.CORPOS_SHA256, "string", "CORPOS_SHA256 nao existe: o corpo nao tem digesto");
+  // O espelho: esta e a SEGUNDA copia guardada de CORPOS_SHA256 (conferir exige que ela exista aqui).
+  assert.equal(catracaT317.CORPOS_SHA256, "f275bb9e98aa5cd3cfe7694f6333852c102497a0ffa36758d415fec17da85886");
+  assert.equal(catracaT317.digestoDosCorpos(PROJECT_ROOT).digesto, catracaT317.CORPOS_SHA256, "um corpo guardado mudou sem atualizar CORPOS_SHA256");
+  assert.ok(fs.readFileSync(__filename, "utf8").includes(catracaT317.CORPOS_SHA256), "o espelho do digesto dos corpos nao esta neste arquivo");
+});
+
+// (c) do planejador: os testes de quorum tem de rodar num gate do fluxo. O gate e o preflight:
+// `research:preflight` chama `research:testes-quorum`, que roda ESTES testes por nome. O teste
+// confere que o filtro por nome ainda pega as rotas A/B de T-196 e os de linhagem, porque
+// renomear um teste para fora do filtro o tiraria do gate sem nenhum aviso.
+test("T-317 (i): o preflight roda os testes de quorum, e o filtro por nome ainda os seleciona", () => {
+  const pkg = JSON.parse(fs.readFileSync(path.join(PROJECT_ROOT, "package.json"), "utf8"));
+  assert.match(pkg.scripts["research:preflight"], /research:testes-quorum/, "o preflight nao chama research:testes-quorum");
+  const cmd = pkg.scripts["research:testes-quorum"];
+  assert.ok(cmd, "falta o script research:testes-quorum");
+  assert.match(cmd, /catraca-normativa\.test\.js/);
+  assert.match(cmd, /linhagem-rotulo\.test\.js/);
+  const padrao = (cmd.match(/--test-name-pattern="([^"]+)"/) || [])[1];
+  assert.ok(padrao, "o script nao usa --test-name-pattern");
+  const re = new RegExp(padrao);
+  const nomes = [];
+  for (const rel of ["research/testes/catraca-normativa.test.js", "research/testes/linhagem-rotulo.test.js"]) {
+    for (const m of fs.readFileSync(path.join(PROJECT_ROOT, rel), "utf8").matchAll(/^test\("([^"]+)"/gm)) nomes.push(m[1]);
+  }
+  for (const obrigatorio of ["T-196 rota A", "T-196 rota B", "T-196 nao-regressao", "DEC-014 (a)", "T-317 (a)", "T-317 (i)"]) {
+    assert.ok(nomes.some((n) => n.startsWith(obrigatorio) && re.test(n)), `o filtro do gate nao seleciona '${obrigatorio}'`);
+  }
 });

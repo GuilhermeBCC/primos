@@ -1198,7 +1198,7 @@ mudanças é nova. O que esta seção traz é a medida no modelo do lab, mais a 
 Pedido do Guilherme (2026-11-29): *"agora deixe mais barata também no modelo estrito"*.
 
 **Resumo.** F22 entrega a linha inteira de toda aresta e é mais barata que a LISTA no modelo estrito sempre que o
-grafo tem poucos triângulos: com `p = 0.1` em todo `n` de 7 a 40, e com grau médio fixo até `n = 200`. Ela
+grafo tem poucos triângulos: com `p = 0.1` em todo `n` de 7 a 40, e em `n = 200` com `p` até `0.04`. Ela
 perde quando há muitos triângulos. Sem K4, a diferença é uma conta fechada, conferida em todo grafo de até 7
 vértices: `F22 − LISTA = T + comP − n`. Aqui `T` é o número de triângulos e `comP` é o número de arestas `(a,b)` que
 são o par menor de algum triângulo. Então F22 ganha exatamente quando `T + comP < n`. Com muitos triângulos isso
@@ -1214,7 +1214,9 @@ não se conserta dentro deste tipo de método (§17d).
   local.
 
 As duas rodam na mesma ordem: a natural, e de novo as duas na de grau crescente. A ordenação não é cobrada de
-nenhuma, porque é a mesma nas duas. A LISTA não escreve linha nenhuma, só visita; F22 escreve as linhas e paga
+nenhuma, porque é a mesma nas duas. As cópias do contexto (`[...K,v]` na LISTA; `[...H,p]`, `[...Q,p]` e o `Set`
+na árvore de F22) não são cobradas em nenhuma das duas. A única cópia cobrada é `S.slice(1)` de F22. Isso só toca
+cliques de 5 ou mais, fora da proposição do §17d. A LISTA não escreve linha nenhuma, só visita; F22 escreve as linhas e paga
 cada coeficiente.
 
 ### 17b. O que F22 muda em relação a F21
@@ -1341,6 +1343,11 @@ da consulta:
 - as outras duas caem em coeficientes de arestas diferentes, e somar o tamanho de uma lista só serve a uma
   aresta.
 
+A terceira unidade é o vértice guardado, que não é coeficiente. Então o argumento vale para o método que guarda
+`c` para achar os K4, não para qualquer enumerativo. Contar só os coeficientes não basta: num grafo livro (aresta
+`ab` e `t` vizinhos comuns) há `2t + 1` coeficientes `L[1]` não nulos, cerca de 2 por triângulo [relato: revisor
+adversarial de 2026-11-30].
+
 A LISTA paga 2 por triângulo. Pela mesma conta, um clique de `k` vértices pede `C(k,2)` unidades na linha e 2
 na LISTA. Só sai disso o método que escreve muitos cliques de uma vez, como a folha de Pascal de F19 e F20, em
 que um coeficiente binomial conta vários cliques numa escrita. Isso só rende quando `S` é quase clique, que é o
@@ -1353,25 +1360,16 @@ de raciocínio, não guardado como script].
 ### 17e. Resposta ao pedido
 
 - **Sim, no modelo estrito:** com poucos triângulos (`T + comP < n`, exato sem K4), o que inclui `p = 0.1` em
-  todo `n` medido até 40 e grau médio fixo até `n = 200`.
+  todo `n` medido até 40 e `n = 200` com `p` até `0.04`.
 - **Não:** com `p = 0.3` e `n ≥ 15`, com `p = 0.2` e `n ≥ 25`, e no denso. Ali a linha tem que pagar cada
   triângulo em três arestas, e a LISTA paga em dois passos. Ficar abaixo exigiria um método que escreva vários
   triângulos por passo no esparso, e eu não tenho um.
-- **Contra F21 no estrito, comparando na mesma ordem.** F21 escolhe a ordem e, a partir de `n = 20`, trocou para a
-  de grau crescente em todos os grafos (coluna `reord` de `experimentos/pascal-porcentagem-linha-esparso.saida.txt` e
-  `-maior.saida.txt`). Nessas linhas, F22 na ordem de grau gasta menos que `F21-estr`:
+- **Contra F21 no estrito, comparando quase na mesma ordem.** F21 escolhe a ordem. Nas linhas abaixo ela trocou
+  para a de grau crescente em todos os grafos, menos em `n = 20, p = 0.1`, onde trocou em 97 de 100 (coluna `reord` de
+  `experimentos/pascal-porcentagem-linha-esparso.saida.txt` e `-maior.saida.txt`). Nessas linhas, F22 na ordem de
+  grau gasta menos que `F21-estr`:
   - `n = 20`: `241`, `335` e `521` contra `244`, `357` e `583`, com `p = 0.1`, `0.2` e `0.3`;
   - `n = 60, p = 0.1`: `2486` contra `2567`.
 
   Na ordem natural, F22 **não** bate `F21-estr` com `p = 0.1`: por exemplo, `394` contra `389` em `n = 25`. A
-  coluna `F21-estr` está na ordem que F21 escolheu, e a natural é pior que ela.
-
-### 17f. Limites
-
-- **A proposição só vale sem K4.** Com K4, só há medida.
-- **O argumento do §17d é um juízo sobre métodos enumerativos.** Ele não exclui um método que conte triângulos por
-  aresta sem tocar cada um, como em multiplicação de matrizes. Num modelo que cobra consulta, esse método não foi
-  tentado.
-- **Só `G(n,p)` nas tabelas,** com seeds 1, 2 e 3, e todos os grafos de até 7 vértices.
-- **A LISTA não escreve a linha.** Comparar com a LISTA-linha do §15 daria vantagem a F22. A comparação daqui é a
-  mais dura das que o lab tem.
+  coluna `F21-estr` est

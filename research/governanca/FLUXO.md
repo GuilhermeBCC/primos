@@ -546,6 +546,14 @@ cada seção protegida e reprova marcador de anulação ali dentro; acrescentar 
 Ela não impede a própria deleção — torna-a visível, com `validar.js` e `npm test` vermelhos no
 mesmo ato.
 
+Desde `T-317` (`OP-1035`) a catraca guarda também o **corpo** de quem decide o quórum
+(`exigirQuorumNivel3`, `janelaNivel3`, `arquivosNivel3Tocados`, `NIVEIS`, `linhagensDaTarefa` e o
+resto de `CORPOS_GUARDADOS`): um digesto por declaração, repetido no teste. Reescrever um corpo
+reprova no preflight e nomeia a função. Reescrever corpo, tabela e espelho num ato só continua
+passando: o que o segura é o quórum de 3 linhagens, cobrado pelo próprio código reescrito (limite
+medido em `T-317`, casos QG e LE). `concluida` roda a catraca quando a entrega tocou nível 3
+(`CATRACA_N3_REPROVADA`), e os testes de quórum rodam no preflight (`npm run research:testes-quorum`).
+
 Antes de acrescentar regra, procure a que pode sair. Regra nova mora num destes três lugares —
 `AGENTS.md`, este arquivo ou o arquivo do papel —, nunca num arquivo novo de norma; a decisão que
 a originou entra em [[research/governanca/DECISOES.md]].

@@ -34,7 +34,7 @@ function nossoBBMC(n, adj) { const N = preparar(n, adj, false); let best = 0; co
     while (U) { k++; let Q = U; while (Q) { const v = baixo(Q); Q = En(Q, v) & ~bit(v); U &= ~bit(v); vs.push(v); cor.push(k); } }
     let R = P; for (let i = vs.length - 1; i >= 0; i--) { if (tam + cor[i] <= best) return; const v = vs[i]; desce(E(R, v), tam + 1); R &= ~bit(v); } };
   desce((B1 << BigInt(n)) - B1, 0); return best; }
-function padrao(n, adj, recol) { const N = preparar(n, adj, true); let best = 0; const E = (x, v) => (conta(x), x & N[v]), En = (x, v) => (conta(x), x & ~N[v]);
+function padrao(n, adj, recol, lb = 0) { const N = preparar(n, adj, true); let best = lb; const E = (x, v) => (conta(x), x & N[v]), En = (x, v) => (conta(x), x & ~N[v]);
   const um = x => x !== Z && (x & (x - B1)) === Z;
   const doRecol = (v, C, kmin) => {
     for (let k1 = 1; k1 <= kmin - 2; k1++) { const x = E(C[k1], v);
@@ -59,7 +59,7 @@ function padrao(n, adj, recol) { const N = preparar(n, adj, true); let best = 0;
   const Delta = Math.max(...N.map(pop));
   const L0 = [...Array(n).keys()], c0 = L0.map(i => Math.min(i + 1, Delta + 1));
   refclq((B1 << BigInt(n)) - B1, 0, L0, c0); return best; }
-function seletiva(n, adj, filtro) { const N = preparar(n, adj, true); let best = 0; const E = (x, v) => (conta(x), x & N[v]), En = (x, v) => (conta(x), x & ~N[v]);
+function seletiva(n, adj, filtro, lb = 0) { const N = preparar(n, adj, true); let best = lb; const E = (x, v) => (conta(x), x & N[v]), En = (x, v) => (conta(x), x & ~N[v]);
   const um = x => x !== Z && (x & (x - B1)) === Z;
   const fX = (v, C, kmin, F) => {
     for (let k1 = 1; k1 <= kmin - 1; k1++) { if (F.has(k1)) continue; const x = E(C[k1], v);
@@ -88,8 +88,9 @@ function seletiva(n, adj, filtro) { const N = preparar(n, adj, true); let best =
       if (Uv) { const kmin = Math.max(best - (S + 1) + 1, 1), Lv = upperS(Uv, kmin); if (Lv) refclqS(Uv, S + 1, Lv); }
       else if (S + 1 > best) best = S + 1; } };
   const T = (B1 << BigInt(n)) - B1; refclqS(T, 0, T); return best; }
-const metodos = { "nosso BBMC": nossoBBMC, STD: (n, a) => padrao(n, a, false), "STD+R": (n, a) => padrao(n, a, true),
-  SEL: (n, a) => seletiva(n, a, null), "SEL+X": (n, a) => seletiva(n, a, "X"), "SEL+XR": (n, a) => seletiva(n, a, "XR") };
+// §89: lb opcional (padrão 0 = como antes). O B&B começa com best = lb e devolve max(ω, lb).
+const metodos = { "nosso BBMC": nossoBBMC, STD: (n, a, lb) => padrao(n, a, false, lb), "STD+R": (n, a, lb) => padrao(n, a, true, lb),
+  SEL: (n, a, lb) => seletiva(n, a, null, lb), "SEL+X": (n, a, lb) => seletiva(n, a, "X", lb), "SEL+XR": (n, a, lb) => seletiva(n, a, "XR", lb) };
 // §86: exporta os métodos e o contador para aresta-pedacos-exato.js; roda como antes quando chamado direto
 module.exports = { metodos, consultas: () => CQ, zera: () => { CQ = 0; } };
 if (require.main === module) {

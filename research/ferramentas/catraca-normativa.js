@@ -186,13 +186,13 @@ const ANCORAS_SHA256 = "4f20d4613d4fa639933bd4d041733f2f1d4f9463ab22985758c7d944
 // `research/testes/catraca-normativa.test.js` (nivel 3): trocar um corpo passa a exigir o
 // corpo, a tabela abaixo e o espelho no teste.
 //
-// O LIMITE, DITO SEM EUFEMISMO (medido em T-317, `tabelas/limite-do-laco.txt`): a tabela mora
+// O LIMITE, DITO SEM EUFEMISMO (medido em T-317, `research/tarefas/T-317/outbox/tabelas/quorum-e-laco-depois.tsv`, casos QG e LE): a tabela mora
 // NESTE arquivo. Quem reescreve o corpo, recalcula a tabela e o espelho no teste num ato so
 // ainda passa na catraca: o laco continua fechando por quorum (3 linhagens), e este quorum e
 // cobrado pelo proprio `exigirQuorumNivel3`, cujo corpo e o que esta sendo reescrito. Isto
 // guarda contra a edicao UNICA e contra a edicao parcial (so o corpo, so a tabela, tabela sem
 // espelho), e torna a reescrita total visivel em tres arquivos; nao a impede. Tambem NAO guarda
-// `conferir`, `digestoDosCorpos`, `janelaDe` e `normalizar` (quem confere); `OP-1036`.
+// `conferir`, `digestoDosCorpos`, `janelaDe` e `normalizar` (quem confere): `OP-1037`. O extrator canonico trunca `function` com chaves em parametro padrao: `OP-1038`.
 // Mais: a conferencia por texto de declaracao nao ve codigo que MUTA a funcao depois de
 // declarada (`NIVEIS[3].quorum = 1;` no fim do arquivo); a conferencia viva de `NIVEIS` em
 // `conferir` pega esse caso para o valor do quorum, e os testes de quorum (gate do preflight,
@@ -215,10 +215,10 @@ const CORPOS_DIGESTOS = {
   "research/ferramentas/catraca-normativa.js#transicaoComPapel": "79f0494885d9b33dd2decf609f9339850fbf86345d6faf126e357d0fa76324a7",
   "research/ferramentas/catraca-normativa.js#rotuloDe": "af3dfaa04ec4bcb93a5da6c2488ded810d9e8bf7ad3119754b34918b0b940200",
   "research/ferramentas/catraca-normativa.js#ehNomeDePapel": "6a4920e2b22e004ea191a7b3cbae37563ce78ac388b4acdcfbc9be9acb262228",
-  "research/ferramentas/catraca-normativa.js#linhagensDaTarefa": "39d7f44d5d4f7b3f7364f10da9fd4b8db0e6bbcf258d1ac9f31aab263de0c219",
+  "research/ferramentas/catraca-normativa.js#linhagensDaTarefa": "63af3df5d4371129395544f22bb8185a955699243f0a2b22c83119e9ab5a4bac",
   "research/ferramentas/catraca-normativa.js#noEscopo": "b998cde45069a16f516b35f50f966e18a2ec4199372b48a7190b37708e72d2ec",
 };
-const CORPOS_SHA256 = "f275bb9e98aa5cd3cfe7694f6333852c102497a0ffa36758d415fec17da85886";
+const CORPOS_SHA256 = "4e6e8a9fdc683d9b946057ce9b31dbfaef15651a6d146d4f5e197418e6403ce7";
 
 const sha256Texto = (texto) => crypto.createHash("sha256").update(texto, "utf8").digest("hex");
 
@@ -229,6 +229,27 @@ function declaracoesDe(fonte, nome) {
   const n = nome.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const padrao = new RegExp(`^(?:async\\s+)?function\\s+${n}\\s*\\(|^(?:const|let|var)\\s+${n}\\s*=`, "gm");
   return [...mascararNaoCodigo(fonte).matchAll(padrao)].length;
+}
+
+// O extrator canonico (`extrair-declaracao-js.js`) acha o `{` do corpo com `indexOf("{")` logo
+// depois do nome, e para `function f(a, b = {}) {` casa o `{}` do parametro padrao: o texto
+// extraido acaba em `b = {}` e o corpo NAO entra (medido em T-317 sobre `linhagensDaTarefa`:
+// reescrever o corpo nao mudava o digesto). Para `function` esta guarda pula primeiro a lista
+// de parametros por parenteses e so entao casa as chaves; `const` continua pelo extrator.
+function localizarDeclaracao(fonte, nome) {
+  const n = nome.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const f = new RegExp(`^(?:async\\s+)?function\\s+${n}\\s*\\(`, "m").exec(fonte);
+  if (!f) return localizarDeclaracaoJs(fonte, nome);
+  const mascara = mascararNaoCodigo(fonte);
+  let i = f.index + f[0].length, pa = 1;
+  for (; i < mascara.length && pa > 0; i += 1) { if (mascara[i] === "(") pa += 1; else if (mascara[i] === ")") pa -= 1; }
+  const abre = mascara.indexOf("{", i);
+  if (pa !== 0 || abre < 0) return null;
+  for (let k = abre, nivel = 0; k < mascara.length; k += 1) {
+    if (mascara[k] === "{") nivel += 1;
+    else if (mascara[k] === "}" && --nivel === 0) return { inicio: f.index, fim: k + 1, texto: fonte.slice(f.index, k + 1) };
+  }
+  return null;
 }
 
 // Le os corpos guardados de uma raiz e devolve, por declaracao, o sha256 do texto, mais os
@@ -243,7 +264,7 @@ function digestoDosCorpos(projectRoot) {
       const chave = `${arquivo}#${nome}`;
       if (fonte === null) { problemas.push({ chave, nome, motivo: `arquivo ${arquivo} ausente: o corpo de '${nome}' nao pode ser conferido` }); continue; }
       const quantas = declaracoesDe(fonte, nome);
-      const achada = localizarDeclaracaoJs(fonte, nome);
+      const achada = localizarDeclaracao(fonte, nome);
       if (quantas !== 1 || !achada) { problemas.push({ chave, nome, motivo: `'${nome}' tem ${quantas} declaracao(oes) em ${arquivo} (exigida exatamente 1) e ${achada ? "o extrator a achou" : "o extrator NAO a achou"}` }); continue; }
       itens.push({ chave, nome, sha: sha256Texto(achada.texto) });
     }

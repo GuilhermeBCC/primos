@@ -487,10 +487,11 @@ test("T-317 (c): linhagensDaTarefa que conta o executor tres vezes reprova (QE)"
   reprovaPorCorpoT317(conferir(raiz), "linhagensDaTarefa");
 });
 
-test("T-317 (d): ehNomeDePapel, transicaoComPapel, janelaNivel3 e arquivosNivel3Tocados tambem decidem o quorum e tambem reprovam", (t) => {
+test("T-317 (d): ehNomeDePapel, transicaoComPapel, janelaNivel3 e arquivosNivel3Tocados tambem decidem o quorum, e noEscopo (que faria conferir sair vazio) tambem reprovam", (t) => {
   const casos = [
     ["research/ferramentas/catraca-normativa.js", "const ehNomeDePapel = (ator) => {", "const ehNomeDePapel = (ator) => { return false;", "ehNomeDePapel"],
     ["research/ferramentas/catraca-normativa.js", 'if (destino === "executando") return "executor";', 'if (destino === "executando") return null;', "transicaoComPapel"],
+    ["research/ferramentas/catraca-normativa.js", "function noEscopo(projectRoot) {", "function noEscopo(projectRoot) {\n  return false;", "noEscopo"],
     ["research/ferramentas/tarefas.js", "function janelaNivel3(eventos) {", "function janelaNivel3(eventos) {\n  return { desde: null, fotografia: \"\" };", "janelaNivel3"],
     ["research/ferramentas/tarefas.js", "function arquivosNivel3Tocados(projectRoot, desdeISO, fotografia = \"\") {", "function arquivosNivel3Tocados(projectRoot, desdeISO, fotografia = \"\") {\n  return [];", "arquivosNivel3Tocados"],
   ];
@@ -531,7 +532,7 @@ test("T-317 (g): controle — edicao legitima fora dos corpos guardados (comenta
 test("T-317 (h): o digesto dos corpos bate com a arvore real e esta espelhado neste arquivo", () => {
   assert.equal(typeof catracaT317.CORPOS_SHA256, "string", "CORPOS_SHA256 nao existe: o corpo nao tem digesto");
   // O espelho: esta e a SEGUNDA copia guardada de CORPOS_SHA256 (conferir exige que ela exista aqui).
-  assert.equal(catracaT317.CORPOS_SHA256, "f275bb9e98aa5cd3cfe7694f6333852c102497a0ffa36758d415fec17da85886");
+  assert.equal(catracaT317.CORPOS_SHA256, "4e6e8a9fdc683d9b946057ce9b31dbfaef15651a6d146d4f5e197418e6403ce7");
   assert.equal(catracaT317.digestoDosCorpos(PROJECT_ROOT).digesto, catracaT317.CORPOS_SHA256, "um corpo guardado mudou sem atualizar CORPOS_SHA256");
   assert.ok(fs.readFileSync(__filename, "utf8").includes(catracaT317.CORPOS_SHA256), "o espelho do digesto dos corpos nao esta neste arquivo");
 });
@@ -557,4 +558,20 @@ test("T-317 (i): o preflight roda os testes de quorum, e o filtro por nome ainda
   for (const obrigatorio of ["T-196 rota A", "T-196 rota B", "T-196 nao-regressao", "DEC-014 (a)", "T-317 (a)", "T-317 (i)"]) {
     assert.ok(nomes.some((n) => n.startsWith(obrigatorio) && re.test(n)), `o filtro do gate nao seleciona '${obrigatorio}'`);
   }
+});
+
+// Decisao (b) de T-317: com o quorum ATINGIDO, `concluida` ainda recusa se a catraca reprova a
+// arvore. Medido em T-316 (L0, LD): com 3 rotulos, `concluida` fechava com a catraca vermelha.
+// A raiz desta fixture tem so `AGENTS.md` (edicao de nivel 3 de verdade) e nenhum dos outros
+// arquivos ancorados, entao `conferir` reprova por arquivo ausente: e a catraca vermelha mais barata.
+test("T-317 (j): quorum atingido (3 rotulos) mas catraca reprovando a arvore: concluida recusa com CATRACA_N3_REPROVADA", async (t) => {
+  const { raiz, root, agents } = raizQuorumT196(t, "t317-catraca-");
+  const token = await ateExecutandoT196(root, "T-964", "sub-orq-a");
+  await esperar(20);
+  fs.appendFileSync(agents, "\n<!-- T-317: edicao de nivel 3 com quorum de tres rotulos -->\n");
+  await esperar(20);
+  await entregaAteConformidadeT196(root, raiz, "T-964", token, "sub-orq-a", "sub-orq-b");
+  const r = fecharPelaCliT196(root, "T-964", "sub-orq-c");
+  assert.ok(r.exit !== 0 && /CATRACA_N3_REPROVADA/.test(r.saida), `fechou com a catraca vermelha: exit=${r.exit}, saida=${r.saida.slice(0, 300)}`);
+  assert.equal(estadoT196(root, "T-964"), "em_conformidade", "a cobranca recusa sem escrever");
 });

@@ -29,7 +29,7 @@ let CQ = 0; // consultas da partição; as do B&B ficam em lit.consultas()
 function rng(s) { s = s >>> 0 || 1; return () => ((s = (s ^ (s << 13)) >>> 0, s = (s ^ (s >>> 17)) >>> 0, s = (s ^ (s << 5)) >>> 0) / 4294967296); }
 const sub = (A, V) => V.map(x => V.map(y => x !== y && A[x][y]));
 function direto(A, W) { lit.zera(); const w = bb(W.length, sub(A, W)); return { w, q: lit.consultas() }; }
-function porPedacos(A, W) {
+function porPedacos(A, W, lb = -1) { // §89: lb opcional; com lb ≥ 0 devolve max(ω(W), lb)
   CQ = 0; lit.zera(); const m = W.length, aus = [...Array(m)].map(() => new Array(m).fill(false));
   for (let i = 0; i < m; i++) for (let j = i + 1; j < m; j++) { CQ++; if (!A[W[i]][W[j]]) aus[i][j] = aus[j][i] = true; }
   const corta = new Set();
@@ -60,7 +60,7 @@ function porPedacos(A, W) {
     if (v === undefined) { const V = comps[k].filter(i => !tirar.has(i)).map(i => W[i]); v = V.length ? bb(V.length, sub(A, V)) : 0; memo[k].set(chave, v); }
     return v; };
   const inteiro = comps.map((_, k) => omegaPedaco(k, new Set()));
-  let melhor = -1, ramos = 0;
+  let melhor = lb, ramos = 0;
   const desce = (t, tirar) => {
     if (t === compF.length) { ramos++; let s = 0; for (let k = 0; k < comps.length; k++) s += omegaPedaco(k, tirar); if (s > melhor) melhor = s; return; }
     const teto = inteiro.reduce((a, b) => a + b, 0); if (teto <= melhor) return; // sem tirar ninguém é o teto de qualquer ramo
@@ -70,6 +70,7 @@ function porPedacos(A, W) {
   const ramosPossiveis = compF.reduce((a, f) => a * f.maxi.length, 1);
   return { w: melhor, q: CQ + lit.consultas(), qPart: CQ, qBB: lit.consultas(), pedacos: comps.length, maior: Math.max(...comps.map(c => c.length)), Fx: nFx, ramos, ramosPossiveis, memo: memo.reduce((a, x) => a + x.size, 0) }; }
 function omegaFB(A, V) { let b = 0; const n = V.length; for (let S = 1; S < 1 << n; S++) { const v = []; for (let i = 0; i < n; i++) if (S >> i & 1) v.push(V[i]); if (v.length > b && v.every((x, a) => v.slice(a + 1).every(y => A[x][y]))) b = v.length; } return b; }
+module.exports = { porPedacos, direto }; // §89: usado por aresta-por-aresta.js
 if (require.main === module) {
 if (process.env.CONFERE) { const r = rng(5); let ok = 0, tot = 0, comFx = 0;
   for (let t = 0; t < 500; t++) { const n = 4 + (t % 11), A = [...Array(n)].map(() => Array(n).fill(false)), peca = [...Array(n)].map(() => Math.floor(r() * (1 + t % 4)));

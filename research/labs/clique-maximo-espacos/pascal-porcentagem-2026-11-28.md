@@ -1386,3 +1386,164 @@ de raciocínio, não guardado como script].
 - **Só `G(n,p)` nas tabelas,** com seeds 1, 2 e 3, e todos os grafos de até 7 vértices.
 - **A LISTA não escreve a linha.** Comparar com a LISTA-linha do §15 daria vantagem a F22. A comparação daqui é a
   mais dura das que o lab tem.
+
+## 18. A linha inteira com muitos triângulos, no modelo estrito
+
+Pedido do Guilherme (2026-11-30): *"agora deixe mais barata também com muitos triângulos"*.
+
+**Resumo.** A resposta depende de como os triângulos estão arrumados.
+
+- **Triângulos amontoados em cliques grandes** (vizinhanças densas): F23 fica abaixo da LISTA estrita na média,
+  com folga crescente. São os casos de `G(n, 0.9)` e dos grafos geométricos `n = 50, r = 0.3` e `n = 70`.
+- **Triângulos espalhados** (cada aresta em poucos triângulos, densidade local até 0.7): nem F22, nem F23, nem o
+  melhor dos dois escolhido por vértice ficaram abaixo da LISTA em nenhuma linha medida.
+
+O §18d diz por quê: na média, a LISTA paga 2 por clique, e a linha só economiza quando consegue contar vários
+cliques numa escrita, o que pede vizinhança quase completa.
+
+### 18a. F23: árvore de F19 com soma por junção
+
+Script: `experimentos/pascal-porcentagem-linha-triangulos.js`. F23 usa a árvore de F19 (§14) para os cliques de
+menor vértice `a`. O pivô é o primeiro vértice de `S`, usado só com até 1 ausente. Cada nó devolve um polinômio:
+
+- `G = Σ_{folhas abaixo} x^{h_folha − h_nó} (1+x)^{q_folha}`.
+
+Cada aresta recebe a soma de uma vez, no nó em que o seu vértice mais tardio entra:
+
+| entra | com | aresta | recebe |
+|---|---|---|---|
+| `v` em `H` | `u ∈ H` | `(v,u)` | `x^{|H|−1} G_c` |
+| `v` em `H` | `u ∈ Q` | `(v,u)` | `x^{|H|} G_c/(1+x)` |
+| `p` em `Q` | `u ∈ H` | `(p,u)` | `x^{|H|−1} G_c/(1+x)` |
+| `p` em `Q` | `u ∈ Q` | `(p,u)` | `x^{|H|} G_c/(1+x)²` |
+
+A diferença para F20 (§15) é esta: em F20 cada folha avisa cada uma das suas arestas, e aqui as folhas de uma
+subárvore se somam antes. Uma versão que avisava por folha foi medida no rascunho desta sessão. Ela perdia pelas
+escritas: em `n = 20, p = 0.7`, `5115` escritas de folha num custo total de `7369` [relato: `scratchpad/dec24.js`,
+não guardado no lab].
+
+**O que é cobrado** (modelo estrito do §17a, nas duas):
+
+- 1 por consulta e 1 por vértice guardado;
+- 1 por coeficiente escrito numa linha;
+- 1 por coeficiente somado entre polinômios de nós, 1 por coeficiente de divisão por `(1+x)`, e a cópia de uma
+  linha da tabela de Pascal antes de alterá-la.
+
+A tabela de Pascal (64 linhas) é uma constante que não depende do grafo, e não é cobrada.
+
+**ORAC** é o menor custo entre F22 e F23 em cada vértice, medido rodando os dois. Não é método: é o teto de
+qualquer regra que escolha entre os dois por vértice.
+
+### 18b. Medida
+
+Todas as linhas saíram exatas em todos os grafos de todas as tabelas, para F22 e F23 nas duas ordens
+(`todas as linhas exatas ...: sim`). Nas tabelas, `vis` são os cliques que a LISTA visita e `saída` os coeficientes
+não nulos das linhas. `<L` é quantos grafos ficaram abaixo da LISTA, na mesma ordem.
+
+**Tabela principal, 30 grafos por linha, seed 1, ordem de grau crescente nas três** (`node
+experimentos/pascal-porcentagem-linha-triangulos.js`, saída `experimentos/pascal-porcentagem-linha-triangulos.saida.txt`;
+a saída tem também a ordem natural):
+
+| caso | T | vis | saída | LISTA | F22 | F23 | ORAC | <L (F23) |
+|---|---|---|---|---|---|---|---|---|
+| `G(15, 0.3)` | 12 | 59 | 58 | 237 | 249 | 342 | 249 | 0 |
+| `G(20, 0.5)` | 142 | 350 | 330 | 1230 | 1963 | 2311 | 1930 | 0 |
+| `G(25, 0.5)` | 273 | 676 | 557 | 2439 | 4129 | 4717 | 4024 | 0 |
+| `G(20, 0.7)` | 387 | 1712 | 740 | 5464 | 12262 | 9487 | 9381 | 0 |
+| `G(25, 0.7)` | 766 | 4567 | 1308 | 14751 | 34343 | 26215 | 26094 | 0 |
+| `G(15, 0.9)` | 322 | 3832 | 771 | 11542 | 20068 | 8928 | 8912 | 17 |
+| `G(20, 0.9)` | 857 | 51781 | 1921 | 155705 | 134380 | 49752 | 49737 | 27 |
+| `G(25, 0.9)` | 1666 | 239408 | 3331 | 721607 | 494921 | 204388 | 204371 | 30 |
+| geom. `n=30, r=0.3` | 142 | 499 | 438 | 1802 | 3151 | 2495 | 2343 | 0 |
+| geom. `n=50, r=0.2` | 148 | 515 | 494 | 2569 | 3714 | 3342 | 3093 | 0 |
+| geom. `n=50, r=0.3` | 624 | 4531 | 1681 | 14649 | 24831 | 12108 | 11902 | 14 |
+| geom. `n=70, r=0.2` | 390 | 2313 | 1186 | 9074 | 12563 | 8373 | 7966 | 5 |
+| geom. `n=70, r=0.3` | 1704 | 37244 | 4231 | 114096 | 113408 | 42387 | 42229 | 27 |
+
+O grafo geométrico tem `n` pontos sorteados no quadrado unitário, com aresta quando a distância é menor que `r`. Ele
+foi escolhido porque tem muitos triângulos com poucas arestas.
+
+**Geométricos maiores, 10 grafos, seed 2, ordem de grau** (`node experimentos/pascal-porcentagem-linha-triangulos.js
+geom 100 0.1,0.15,0.2 10 2`, saída `experimentos/pascal-porcentagem-linha-triangulos-geom.saida.txt`):
+
+| caso | T | vis | saída | LISTA | F22 | F23 | ORAC | <L (F23) |
+|---|---|---|---|---|---|---|---|---|
+| geom. `n=100, r=0.1` | 81 | 362 | 356 | 5706 | 5973 | 6175 | 5890 | 0 |
+| geom. `n=100, r=0.15` | 402 | 1362 | 1265 | 8655 | 12027 | 10880 | 10289 | 0 |
+| geom. `n=100, r=0.2` | 1199 | 6991 | 3195 | 25845 | 46085 | 27524 | 27012 | 2 |
+
+**Todo grafo de 1 a 7 vértices, ordem natural** (`node experimentos/pascal-porcentagem-linha-triangulos.js exaustivo 7`,
+saída `experimentos/pascal-porcentagem-linha-triangulos-exaustivo.saida.txt`): `2131019` grafos. Linhas erradas:
+F22 `0`, F23 `0`. F23 fica abaixo da LISTA em `6493`, igual em `3152` e acima em `2121374`. Grafos pequenos quase
+nunca têm cliques grandes, que é onde F23 ganha.
+
+### 18c. O que as tabelas dizem
+
+1. **Onde F23 ganha.** Nas linhas em que F23 fica abaixo na média, `vis` é várias vezes `saída`:
+   `3832/771`, `51781/1921`, `239408/3331`, `4531/1681`, `2313/1186` e `37244/4231`. A LISTA paga por clique,
+   e F23 escreve perto do tamanho da resposta e soma subárvores. Em `G(25, 0.9)` F23 gasta `204388` contra
+   `721607`, e em geom. `n=70, r=0.3`, `42387` contra `114096`.
+2. **Não há um limiar simples em `vis/saída`.** Em `G(25, 0.7)` a razão é `4567/1308` e F23 perde
+   (`26215` contra `14751`). Em geom. `n=100, r=0.2` é `6991/3195` e F23 perde na média (`27524` contra `25845`),
+   ficando abaixo em 2 de 10. O que decide é a densidade dentro das vizinhanças: o pivô só é usado com até 1
+   ausente, e em `G(n, 0.7)` a maior parte dos nós da árvore é passo da LISTA, não pivô [juízo, a partir da regra do
+   pivô; não medi a fração de nós pivô].
+3. **Onde ninguém ganha.** Em `G(n, p)` com `p` de 0.3 a 0.7 e nos geométricos de grau baixo, o ORAC fica acima da
+   LISTA em toda linha (por exemplo `4024` contra `2439` em `G(25, 0.5)`). Nenhuma regra por vértice entre F22 e F23
+   chega lá.
+4. **F23 contra F22, na ordem de grau.** F23 é melhor em todo `G(n,p)` com `p ≥ 0.7` e em todos os geométricos,
+   menos `n=30, r=0.2` (`868` contra `775`) e `n=100, r=0.1` (`6175` contra `5973`). F22 continua melhor no
+   esparso (§17).
+5. **Geométrico com `n` crescendo e `r` fixo.** Com `r = 0.2`, F23 ganha na média em `n = 70` (`8373` contra
+   `9074`) e perde em `n = 100` (`27524` contra `25845`). As duas são médias de 30 e de 10 grafos, com seeds
+   diferentes, e em `n = 70` só 5 de 30 ficam abaixo. Não tirei tendência delas.
+
+### 18d. Por que o meio-denso não cede
+
+A conta do §17d, que fala de triângulos, vale para cliques de todo tamanho:
+
+- Um clique de `k` vértices tem `C(k,2)` arestas e entra em `C(k,2)` coeficientes. A LISTA paga 2 por ele (guardar
+  e visitar).
+- Um método que credita clique por clique paga pelo menos uma unidade por aresta do clique, menos o que agregar por
+  tamanho de lista. O `|P_ab|` de F22 é um exemplo.
+- A única saída é creditar vários cliques numa escrita só. É o que a folha de Pascal e a soma por junção de F23
+  fazem.
+- Uma folha com `q` pivôs conta `2^q` cliques por `q+1` coeficientes. Isso pede `q` grande, ou seja, vizinhança
+  em que quase todo par é aresta.
+
+Em `G(n, p)` com `p ≤ 0.7` o pivô (até 1 ausente) é raro [juízo]. Sem pivô, F23 vira um passo da LISTA com
+escrita por junção, e paga a mais por clique.
+
+Isso é juízo sobre esta família de métodos, não teorema. Um método que ache estrutura de bloco em vizinhança de
+densidade média (por exemplo pivô com 2 ou mais ausentes e inclusão–exclusão sobre eles) não foi tentado. Fica
+registrado como `OP-1039`.
+
+**Outras duas ideias foram tentadas e descartadas** [relato: rascunho desta sessão, `scratchpad/f23.js` e
+`scratchpad/f26.js`, não guardados no lab]:
+
+- **Escolher, em cada aresta, a lista menor para varrer** no 2º e no 3º nível. Em `G(n, p)` as listas têm o mesmo
+  tamanho esperado, e a comparação de tamanhos custou mais do que economizou.
+- **Regra legítima por vértice** (testar o primeiro pivô e escolher o modo). O rascunho saiu com linhas erradas e
+  não foi consertado, porque nem o ORAC, que é o teto de qualquer regra assim, fica abaixo da LISTA no meio-denso.
+
+### 18e. Resposta ao pedido
+
+- **Sim,** quando os muitos triângulos vêm em cliques grandes:
+  - `G(n, 0.9)` em `n = 15, 20, 25`: abaixo em 17, 27 e 30 de 30;
+  - geométricos `n = 50, r = 0.3` e `n = 70, r = 0.3`: abaixo em 14 e 27 de 30;
+  - geométrico `n = 70, r = 0.2`, só na média.
+
+  A folga cresce com o tamanho dos cliques.
+- **Não,** quando os triângulos vêm espalhados, como em `G(n, p)` com `p` de 0.3 a 0.7 e nos geométricos de grau
+  baixo. Ali nem o melhor dos dois métodos por vértice fica abaixo, e falta uma ideia para contar cliques em bloco
+  em vizinhança de densidade média.
+
+### 18f. Limites
+
+- **Seeds 1 e 2, médias de 30 e 10 grafos.** Os tipos são `G(n,p)` e geométrico no quadrado. Não medi grafos de
+  mundo pequeno nem de comunidades.
+- **A tabela de Pascal não é cobrada.** Ela tem 64 linhas fixas e não depende do grafo. Toda leitura dela que
+  entra numa soma é cobrada.
+- **Não há prova de custo para F23.** As linhas exatas são conferidas por igualdade com as da LISTA, não por
+  demonstração. O argumento de que cada (folha, aresta) entra uma vez é leitura do código.
+- **A ordem de grau não é cobrada** de nenhum dos três, como no §17.

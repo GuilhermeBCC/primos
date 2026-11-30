@@ -1,0 +1,9 @@
+F22 e F23 contra LISTA no MODELO ESTRITO: 10 grafos por linha, seed=2; T = triangulos, vis = cliques que a LISTA visita, saida = coeficientes nao nulos das linhas (medias)
+nat = as tres na ordem natural; grau = as tres na de grau crescente; ORAC = teto de escolher F22/F23 por vertice (nao e metodo)
+
+caso                  |      T      vis    saida | LISTA-nat  F22-nat  F23-nat  <L |  LISTA-grau F22-grau F23-grau ORAC-grau  <L | exatas
+geom.   n=100 r=0.1   |     81      362      356 |      5759     6022     6318   0 |        5706     5973     6175      5890   0 | 10/10
+geom.   n=100 r=0.15  |    402     1362     1265 |      8889    12267    11965   0 |        8655    12027    10880     10289   0 | 10/10
+geom.   n=100 r=0.2   |   1199     6991     3195 |     26897    48160    36047   0 |       25845    46085    27524     27012   2 | 10/10
+
+todas as linhas exatas (F22 e F23, nas duas ordens, contra as linhas montadas pela LISTA): sim

@@ -1318,8 +1318,9 @@ O resto, contado pelo código:
 A diferença é `T + comP − n`. ∎
 
 O exaustivo confere a conta em todos os `1515255` grafos sem K4 de até 7 vértices, com 0 violações (§17c). O revisor também a conferiu, sem violação, em grafos maiores sem K4: árvore,
-ciclo, bipartido completo, `K_{5,5,5}` e 1629 grafos aleatórios com `n` de 8 a 32 [relato: revisor adversarial
-de 2026-11-30, script dele no scratchpad, não guardado no lab]. Como
+ciclo, bipartido completo, `K_{5,5,5}` e `1629` grafos aleatórios com `n` de 8 a 32. O script é `scratchpad/t.js`
+do revisor, rerodado pelo arquiteto em 2026-11-30 com a saída `random sem K4 1629 viol 0`. Ele não foi guardado no
+lab. Como
 `comP ≤ T`, F22 ganha quando `2T < n`, e pode ganhar até `T + comP = n − 1`.
 
 **Leitura.** F22 economiza `n` porque não visita vértices: a linha de uma aresta não precisa do clique de um vértice

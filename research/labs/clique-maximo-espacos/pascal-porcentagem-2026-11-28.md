@@ -1415,8 +1415,9 @@ O que é cobrado (modelo estrito do §17a, nas duas):
 - 1 por vértice guardado: os sucessos e só o primeiro ausente;
 - 1 por coeficiente escrito.
 
-O passo da LISTA lê `S` a partir do índice seguinte, sem cópia. A tabela de Pascal (64 linhas) é uma constante que
-não depende do grafo, e não é cobrada. Cada coeficiente dela somado numa linha é cobrado.
+O passo da LISTA lê `S` a partir do índice seguinte, sem cópia. A tabela de Pascal (linhas 0 a 64) é uma constante que
+não depende do grafo, e não é cobrada. Cada coeficiente dela somado numa linha é cobrado. A LISTA monta as linhas de
+referência sem pagar os `C(k,2)` incrementos por clique (§17a), o que joga a favor dela.
 
 **JUN** é uma variante de F23: cada nó soma o polinômio das folhas abaixo, e cada aresta recebe essa soma de uma vez,
 no nó em que entra o seu vértice mais tardio. As somas entre nós, as divisões por `(1+x)` e a cópia de uma linha da
@@ -1474,6 +1475,7 @@ geom 100 0.1,0.15,0.2 10 2`, saída `experimentos/pascal-porcentagem-linha-trian
 
 | grafo | LISTA | F22 | F23 | JUN |
 |---|---|---|---|---|
+| `K12` | 12261 | 15698 | 2783 | 3674 |
 | `K16` | 196573 | 83422 | 8620 | 10875 |
 | `K20` | 3145685 | 307782 | 20805 | 25384 |
 | `K10 + K10` | 6198 | 11118 | 2830 | 3808 |
@@ -1481,6 +1483,7 @@ geom 100 0.1,0.15,0.2 10 2`, saída `experimentos/pascal-porcentagem-linha-trian
 | quatro `K5` disjuntos | 482 | 670 | 530 | 706 |
 | `K16` menos emparelhamento | 22928 | 71152 | 42624 | 31134 |
 | `K20` menos emparelhamento | 206628 | 655920 | 345554 | 192812 |
+| multipartido `4x4` | 2190 | 3908 | 4034 | 4714 |
 | multipartido `3x6` | 13040 | 37320 | 32001 | 29246 |
 
 **Todo grafo de 1 a 7 vértices, ordem natural** (`node experimentos/pascal-porcentagem-linha-triangulos.js exaustivo 7`,
@@ -1498,8 +1501,9 @@ erradas em F22, F23 e JUN. F23 fica abaixo da LISTA em `546946`, igual em `14878
    leitura da regra da árvore [juízo]. Não medi a fração de nós pivô nem ω, então a divisão entre "triângulos em
    cliques grandes" e "triângulos espalhados" é feita pelo resultado, não por uma medida independente.
 
-   Os grafos montados mostram que vizinhança densa não basta. `K_n` menos um emparelhamento tem densidade alta, cada
-   pivô tem exatamente 1 ausente, e F23 perde: `42624` contra `22928` em `K16` menos emparelhamento. Ali JUN ganha da
+   Os grafos montados mostram que vizinhança densa não basta. `K_n` menos um emparelhamento tem densidade alta e,
+   por construção, cada vértice tem um único não vizinho (então cada pivô tem no máximo 1 ausente). Mesmo assim F23
+   perde: `42624` contra `22928` em `K16` menos emparelhamento. Ali JUN ganha da
    LISTA só em `K20` menos emparelhamento (`192812` contra `206628`).
 3. **A ordem importa.** Na ordem natural, F23 ainda fica abaixo na média em `G(n, 0.9)` (por exemplo `289420` contra
    `742124` em `n = 25`) e nos geométricos `n=50, r=0.3`, `n=70, r=0.2` e `n=70, r=0.3`. Ela perde em
@@ -1517,8 +1521,8 @@ erradas em F22, F23 e JUN. F23 fica abaixo da LISTA em `546946`, igual em `14878
 ### 18d. Por que o meio-denso não cede
 
 Por clique visitado, a LISTA paga pelo menos 2 (guardar e visitar) mais as consultas. Nas tabelas, a LISTA estrita
-dividida por `vis` vai de `3.0` (`721607/239408`) a `4.5` (`796/178`) nas linhas de `G(n,p)`, e chega a `15.8` no geométrico `n=100, r=0.1` (`5706/362`), onde pesam as
-`C(n,2)` consultas do topo. A linha inteira põe cada clique de `k` vértices
+dividida por `vis` vai de `3.0` (`721607/239408`) a `4.5` (`796/178`) nas linhas de `G(n,p)`, e chega a `15.8` no geométrico `n=100, r=0.1` (`5706/362`), onde as
+`C(n,2) = 4950` consultas do topo são 87% do custo da LISTA (`4950/5706`, conta). A linha inteira põe cada clique de `k` vértices
 em `C(k,2)` coeficientes.
 
 - Um método que credita clique por clique paga pelo menos uma unidade por aresta do clique, menos o que agregar por
@@ -1542,7 +1546,8 @@ registrado como `OP-1039`.
 
 ### 18e. Resposta ao pedido
 
-- **Sim, na ordem de grau,** em grafos com muitos triângulos arrumados em cliques grandes:
+- **Sim, na ordem de grau,** em grafos com muitos triângulos arrumados em cliques grandes [a
+  caracterização é juízo: ω e a fração de nós pivô não foram medidos, §18c.2]:
   - `G(n, 0.9)`: abaixo em 24, 29 e 30 de 30 com `n = 15, 20, 25`;
   - geométricos `n = 50, r = 0.3` e `n = 70, r = 0.3`: 24 e 30 de 30;
   - `n = 100, r = 0.2`: 9 de 10;
@@ -1555,7 +1560,7 @@ registrado como `OP-1039`.
 
 ### 18f. Limites
 
-- **Seeds 1 e 2, médias de 30 e 10 grafos.** Os tipos são `G(n,p)`, geométrico no quadrado e oito grafos montados.
+- **Seeds 1 e 2, médias de 30 e 10 grafos.** Os tipos são `G(n,p)`, geométrico no quadrado e dez grafos montados.
   Não medi grafos de mundo pequeno nem de comunidades.
 - **Não há prova de custo para F23.** As linhas exatas são conferidas por igualdade com as da LISTA, não por
   demonstração.

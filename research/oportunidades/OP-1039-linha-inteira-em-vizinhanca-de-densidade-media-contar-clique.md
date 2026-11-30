@@ -47,6 +47,10 @@ ficarem acima da LISTA estrita na média de 30 grafos de `G(n, 0.5)` com `n = 20
 Morre também se ficar provado que, nesse modelo, a linha inteira custa pelo menos o que a LISTA custa em `G(n,p)` com
 `p ≤ 0.7`.
 
+A morte pela primeira via é por esgotamento destas duas variantes. Ela não responde à pergunta geral, que fica como
+vão registrado no relatório. Se uma das variantes ficar abaixo, a tarefa derivada entrega esse método com a medida, e
+a oportunidade se encerra pelo artefato.
+
 ## Busca de duplicata
 
 Foi lida a OP-1036, de 2026-11-29, que é vizinha. Ela pede consultar menos que a LISTA no esparso, no modelo do

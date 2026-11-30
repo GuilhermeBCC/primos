@@ -147,7 +147,7 @@ const renumera = (A, ord) => Array.from({ length: A.length }, (_, i) => Array.fr
 const desfaz = (L, ord, n) => { const R = new Map(); for (const [k, r] of L) { const x = ord[Math.floor(k / n)], y = ord[k % n]; R.set(Math.min(x, y) * n + Math.max(x, y), r); } return R; };
 
 if (process.env.EXAUSTIVO) {
-  const N = +process.env.EXAUSTIVO; let tot = 0, errado = 0, abaixo = 0, igual = 0, acima = 0, pior = 0, piorG = null;
+  const N = +process.env.EXAUSTIVO; let semK4 = 0, violaId = 0, tot = 0, errado = 0, abaixo = 0, igual = 0, acima = 0, pior = 0, piorG = null;
   for (let n = 1; n <= N; n++) {
     const pares = []; for (let i = 0; i < n; i++) for (let k = i + 1; k < n; k++) pares.push([i, k]);
     for (let mask = 0; mask < 2 ** pares.length; mask++) {
@@ -155,12 +155,14 @@ if (process.env.EXAUSTIVO) {
       pares.forEach(([i, k], b) => { if (mask >> b & 1) A[i][k] = A[k][i] = true; });
       const Li = lista(A), F = f22(A); tot++;
       if (!igualL(Li.L, F.L)) errado++;
+      if (Li.k4 === 0) { semK4++; if (F.custo - Li.estrito !== Li.tri + F.comP - n) violaId++; }
       if (F.custo < Li.estrito) abaixo++; else if (F.custo === Li.estrito) igual++; else acima++;
       const r = F.custo / Li.estrito; if (r > pior) { pior = r; piorG = { n, ausentes: pares.filter((_, b) => !(mask >> b & 1)), LISTA: Li.estrito, F22: F.custo }; }
     }
   }
   console.log(`exaustivo, modelo estrito, ordem natural nos dois: todo grafo rotulado com 1 a ${N} vertices (${tot} grafos)`);
   console.log(`linhas erradas: ${errado}`);
+  console.log(`identidade sem K4 (F22 - LISTA = T + comP - n): ${semK4} grafos sem K4, ${violaId} violacoes`);
   console.log(`F22 abaixo da LISTA em ${abaixo}, igual em ${igual}, acima em ${acima}; pior razao F22/LISTA ${pior.toFixed(4)}; pior grafo ${JSON.stringify(piorG)}`);
   process.exit(0);
 }

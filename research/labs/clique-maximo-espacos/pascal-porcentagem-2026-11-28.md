@@ -1317,7 +1317,9 @@ O resto, contado pelo código:
 
 A diferença é `T + comP − n`. ∎
 
-O exaustivo confere a conta em todos os `1515255` grafos sem K4 de até 7 vértices, com 0 violações (§17c). Como
+O exaustivo confere a conta em todos os `1515255` grafos sem K4 de até 7 vértices, com 0 violações (§17c). O revisor também a conferiu, sem violação, em grafos maiores sem K4: árvore,
+ciclo, bipartido completo, `K_{5,5,5}` e 1629 grafos aleatórios com `n` de 8 a 32 [relato: revisor adversarial
+de 2026-11-30, script dele no scratchpad, não guardado no lab]. Como
 `comP ≤ T`, F22 ganha quando `2T < n`, e pode ganhar até `T + comP = n − 1`.
 
 **Leitura.** F22 economiza `n` porque não visita vértices: a linha de uma aresta não precisa do clique de um vértice
@@ -1372,4 +1374,14 @@ de raciocínio, não guardado como script].
   - `n = 60, p = 0.1`: `2486` contra `2567`.
 
   Na ordem natural, F22 **não** bate `F21-estr` com `p = 0.1`: por exemplo, `394` contra `389` em `n = 25`. A
-  coluna `F21-estr` est
+  coluna `F21-estr` está na ordem que F21 escolheu, e a natural é pior que ela.
+
+### 17f. Limites
+
+- **A proposição só vale sem K4.** Com K4, só há medida.
+- **O argumento do §17d é um juízo sobre métodos enumerativos.** Ele não exclui um método que conte triângulos por
+  aresta sem tocar cada um, como em multiplicação de matrizes. Num modelo que cobra consulta, esse método não foi
+  tentado.
+- **Só `G(n,p)` nas tabelas,** com seeds 1, 2 e 3, e todos os grafos de até 7 vértices.
+- **A LISTA não escreve a linha.** Comparar com a LISTA-linha do §15 daria vantagem a F22. A comparação daqui é a
+  mais dura das que o lab tem.

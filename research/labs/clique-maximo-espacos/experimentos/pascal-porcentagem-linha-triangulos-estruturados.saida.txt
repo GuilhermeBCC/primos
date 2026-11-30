@@ -1,0 +1,12 @@
+grafos montados, ordem natural: custo estrito
+grafo | LISTA F22 F23 JUN | exatas
+K12 | 12261 15698 2783 3674 | sim
+K16 | 196573 83422 8620 10875 | sim
+K20 | 3145685 307782 20805 25384 | sim
+K16 menos emparelhamento (= multipartido 2x8) | 22928 71152 42624 31134 | sim
+K20 menos emparelhamento | 206628 655920 345554 192812 | sim
+multipartido 4x4 | 2190 3908 4034 4714 | sim
+multipartido 3x6 | 13040 37320 32001 29246 | sim
+K10 + K10 (disjuntos) | 6198 11118 2830 3808 | sim
+K8 + K8 + K8 | 2439 4878 1914 2607 | sim
+K5 x 4 (quatro K5 disjuntos) | 482 670 530 706 | sim

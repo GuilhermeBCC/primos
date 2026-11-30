@@ -118,6 +118,7 @@ const ANCORAS = [
   // `validar.js`. As duas são `linhaInteira`, pelo mesmo motivo do achado 1.
   { id: "mecanismo-tarefas-require-quorum", superficie: "o próprio mecanismo", arquivo: "research/ferramentas/tarefas.js", texto: "const { ARQUIVOS_ANCORADOS, NIVEIS, linhagensDaTarefa, noEscopo } = require(\"./catraca-normativa.js\");", linhaInteira: true },
   { id: "mecanismo-tarefas-chamada-quorum", superficie: "o próprio mecanismo", arquivo: "research/ferramentas/tarefas.js", texto: "exigirQuorumNivel3(root, id, current.events, previous, status, atorEfetivo);", linhaInteira: true },
+  { id: "mecanismo-tarefas-chamada-catraca", superficie: "o próprio mecanismo", arquivo: "research/ferramentas/tarefas.js", texto: "exigirCatracaNivel3(root, id, current.events, status);", linhaInteira: true },
 
   // --- superficie 6 (T-317, OP-1035): o gate que roda os testes de quorum no preflight. Sem estas
   // duas linhas o preflight deixaria de rodar `research:testes-quorum` sem que nada reprovasse. ---
@@ -128,7 +129,7 @@ const ANCORAS = [
 // Invariante de contagem. Apagar entradas da lista sem baixar esta constante reprova; baixar
 // a constante e uma edicao deste arquivo, que e nivel 3 e paga o quorum mais caro. Codigo nao
 // faz mais do que isso, e a entrega diz isso por escrito.
-const ANCORAS_MINIMAS = 31;
+const ANCORAS_MINIMAS = 32;
 
 // Os arquivos que carregam âncora. É superconjunto de `ARQUIVOS_N3` desde T-177, porque o
 // ponto de chamada do quorum mora em `tarefas.js`. `ARQUIVOS_N3` continua sendo a lista dos
@@ -174,7 +175,7 @@ const EXCECOES_MARCADOR = [];
 // caracteres normalizados) e digest do conteúdo da lista, repetido no arquivo de teste — que
 // também é nível 3. Rebaixar as âncoras passa a exigir dois arquivos, e é esse o preço.
 const TAMANHO_MINIMO_ANCORA = 24;
-const ANCORAS_SHA256 = "4f20d4613d4fa639933bd4d041733f2f1d4f9463ab22985758c7d944d34df2e6";
+const ANCORAS_SHA256 = "069fcae65ea9954d932364e06ac36db1745c2826d973dfcf05f928c8723da3ea";
 
 // T-317 (OP-1035) — o CORPO de quem decide o quorum de nivel 3. As ancoras acima guardam a
 // assinatura (`function exigirQuorumNivel3(...)`) e a linha de chamada; T-316 mediu que `return
@@ -198,11 +199,12 @@ const ANCORAS_SHA256 = "4f20d4613d4fa639933bd4d041733f2f1d4f9463ab22985758c7d944
 // `conferir` pega esse caso para o valor do quorum, e os testes de quorum (gate do preflight,
 // `research:testes-quorum`) pegam o comportamento.
 const CORPOS_GUARDADOS = [
-  { arquivo: "research/ferramentas/tarefas.js", nomes: ["exigirQuorumNivel3", "janelaNivel3", "arquivosNivel3Tocados", "fotografiaAncorados", "parsePares", "sha256", "raizAbsoluta"] },
+  { arquivo: "research/ferramentas/tarefas.js", nomes: ["exigirQuorumNivel3", "exigirCatracaNivel3", "janelaNivel3", "arquivosNivel3Tocados", "fotografiaAncorados", "parsePares", "sha256", "raizAbsoluta"] },
   { arquivo: "research/ferramentas/catraca-normativa.js", nomes: ["NIVEIS", "ARQUIVOS_ANCORADOS", "LINHAGENS_QUE_SAO_PAPEL", "transicaoComPapel", "rotuloDe", "ehNomeDePapel", "linhagensDaTarefa", "noEscopo"] },
 ];
 const CORPOS_DIGESTOS = {
-  "research/ferramentas/tarefas.js#exigirQuorumNivel3": "7ccd1d28d9fa4b48fbdb93ce0f4eda696455a4ae2471aefbc1d671ff910ac1e7",
+  "research/ferramentas/tarefas.js#exigirQuorumNivel3": "62e9439acbda0b12a450f3250b085b3d77621a0c14e4df8b7f9b89c0c7f8ffa2",
+  "research/ferramentas/tarefas.js#exigirCatracaNivel3": "2f93b03ce49fd1440a003c1fa5cd715990e7f5532f34c93ffda115030e7dbca7",
   "research/ferramentas/tarefas.js#janelaNivel3": "a8fec2c55c260d568e4ad627393cc0ffcc3295bd5ae82b6ffd63a582e8cc7237",
   "research/ferramentas/tarefas.js#arquivosNivel3Tocados": "4c2f587c63a57eaab47604c52201aae1e0ae2b1a49799358fecdde3eed17e13a",
   "research/ferramentas/tarefas.js#fotografiaAncorados": "102041cc046aa8204bea16095c109f1947955681426d2f508365760718122571",
@@ -218,7 +220,7 @@ const CORPOS_DIGESTOS = {
   "research/ferramentas/catraca-normativa.js#linhagensDaTarefa": "63af3df5d4371129395544f22bb8185a955699243f0a2b22c83119e9ab5a4bac",
   "research/ferramentas/catraca-normativa.js#noEscopo": "b998cde45069a16f516b35f50f966e18a2ec4199372b48a7190b37708e72d2ec",
 };
-const CORPOS_SHA256 = "4e6e8a9fdc683d9b946057ce9b31dbfaef15651a6d146d4f5e197418e6403ce7";
+const CORPOS_SHA256 = "e45a70c519b6bf6c7127b2f60b6d24c47f9a73f2f322f4322f49a6eb9cef6352";
 
 const sha256Texto = (texto) => crypto.createHash("sha256").update(texto, "utf8").digest("hex");
 

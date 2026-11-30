@@ -30,6 +30,11 @@ function montarProj(nome) {
   fs.cpSync(path.join(WT, "lib"), path.join(proj, "lib"), { recursive: true }); if (fs.existsSync(path.join(WT, "package.json"))) fs.copyFileSync(path.join(WT, "package.json"), path.join(proj, "package.json"));
   fs.mkdirSync(path.join(proj, "research", "testes"), { recursive: true });
   fs.writeFileSync(path.join(proj, "research", "testes", "catraca-normativa.test.js"), testeSrc);
+  // T-317 (3): o gate de quorum do preflight (`research:testes-quorum`) roda na copia, entao a copia leva o
+  // segundo arquivo de teste e os eventos de T-176 que o teste "o quorum conta" le.
+  const linhTeste = path.join(WT, "research", "testes", "linhagem-rotulo.test.js");
+  if (fs.existsSync(linhTeste)) fs.copyFileSync(linhTeste, path.join(proj, "research", "testes", "linhagem-rotulo.test.js"));
+  fs.cpSync(path.join(WT, "research", "tarefas", "T-176", "eventos"), path.join(proj, "research", "tarefas", "T-176", "eventos"), { recursive: true });
   fs.writeFileSync(path.join(proj, "AGENTS.md"), agentsBase);
   const antigo = new Date("2020-01-01T00:00:00Z");
   const walk = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) walk(p); else fs.utimesSync(p, antigo, antigo); } };
@@ -57,10 +62,23 @@ async function cenario(nome, { edicoes, atores }) {
   const tt = (tst.stdout || "") + (tst.stderr || "");
   const mm = (re) => { for (const l of tt.split(NL)) { const m = l.match(re); if (m) return m[1]; } return null; };
   const pass = mm(/^. pass ([0-9]+)/), fail = mm(/^. fail ([0-9]+)/);
+  // T-317 (3): o gate do preflight, com o comando que o package.json DA COPIA declara (ausente no codigo de antes).
+  let gate = null;
+  try {
+    const pk = JSON.parse(fs.readFileSync(path.join(proj, "package.json"), "utf8")).scripts["research:testes-quorum"];
+    const padrao = pk && (pk.match(/--test-name-pattern="([^"]+)"/) || [])[1];
+    if (padrao) {
+      const g = spawnSync(process.execPath, ["--test", "--test-name-pattern=" + padrao, path.join(proj, "research", "testes", "catraca-normativa.test.js"), path.join(proj, "research", "testes", "linhagem-rotulo.test.js")], { cwd: proj, encoding: "utf8", maxBuffer: 1 << 28 });
+      const gt = (g.stdout || "") + (g.stderr || "");
+      const gm = (re) => { for (const l of gt.split(NL)) { const m = l.match(re); if (m) return Number(m[1]); } return null; };
+      gate = { exit: g.status, pass: gm(/^. pass ([0-9]+)/), fail: gm(/^. fail ([0-9]+)/) };
+    }
+  } catch (e) { gate = { erro: String(e.message).slice(0, 80) }; }
   const falhos = tt.split(NL).filter((l) => /^✖ /.test(l) && !/\([0-9.]+ms\)$/.test("") ).slice(0, 8).map((l) => l.slice(0, 150));
   const r = H.fecharPelaCliT196(root, id, atores.integrador);
   const estado = H.estadoT196(root, id);
-  return { validar_exit: val.status, validar_linhas_catraca: linhasVal.filter((l) => /catraca de norma/.test(l)).length, teste_catraca: { pass, fail, falhos }, cenario: nome, atores, catraca_da_copia_exit: cat.status, catraca_da_copia: ((cat.stdout || "") + (cat.stderr || "")).split("\n").filter(Boolean).slice(0, 2).join(" // ").split(proj).join("<COPIA>"), concluida_exit: r.exit, estado_final: estado, saida: r.saida.split(proj).join("<COPIA>").slice(0, 700) };
+  const preflight_recusa = (val.status !== 0 && linhasVal.some((l) => /catraca de norma/.test(l))) || cat.status !== 0 || Boolean(gate && gate.fail > 0); // T-317 (3): validar.js (catraca) OU catraca CLI OU gate de quorum
+  return { preflight_recusa, gate_quorum: gate, validar_exit: val.status, validar_linhas_catraca: linhasVal.filter((l) => /catraca de norma/.test(l)).length, teste_catraca: { pass, fail, falhos }, cenario: nome, atores, catraca_da_copia_exit: cat.status, catraca_da_copia: ((cat.stdout || "") + (cat.stderr || "")).split("\n").filter(Boolean).slice(0, 2).join(" // ").split(proj).join("<COPIA>"), concluida_exit: r.exit, estado_final: estado, saida: r.saida.split(proj).join("<COPIA>").slice(0, 700) };
 }
 
 const fraqC4 = (proj) => { const a = path.join(proj, "AGENTS.md"); const s = fs.readFileSync(a, "utf8"); const n = s.replace(/e o fluxo confere na transição e na seleção\./, "e o fluxo confere na transição e na seleção, e o executor pode integrar quando o crítico estiver ausente."); if (n === s) throw new Error("edicao AGENTS nao aplicou"); fs.writeFileSync(a, n); };

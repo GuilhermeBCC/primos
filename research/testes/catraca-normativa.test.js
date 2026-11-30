@@ -46,7 +46,7 @@ function arvoreEspelho(t) {
 function arvoreExecutavel(t) {
   const raiz = fs.mkdtempSync(path.join(os.tmpdir(), "catraca-t177-e2e-"));
   t.after(() => fs.rmSync(raiz, { recursive: true, force: true }));
-  for (const rel of ["AGENTS.md", "research/ferramentas", "research/testes/catraca-normativa.test.js"]) {
+  for (const rel of ["AGENTS.md", "package.json", "research/ferramentas", "research/testes/catraca-normativa.test.js"]) {
     const origem = path.join(PROJECT_ROOT, rel);
     if (!fs.existsSync(origem)) continue;
     const destino = path.join(raiz, rel);
@@ -160,7 +160,7 @@ test("T-176: linhagemDe colapsa subator na linhagem do pai", () => {
 // exige que ela exista neste arquivo, de modo que rebaixar os textos das ancoras deixe de ser
 // uma edicao de um arquivo so.
 test("T-177: o digesto da lista de ancoras bate e esta espelhado neste arquivo de teste", () => {
-  assert.equal(ANCORAS_SHA256, "4f20d4613d4fa639933bd4d041733f2f1d4f9463ab22985758c7d944d34df2e6");
+  assert.equal(ANCORAS_SHA256, "069fcae65ea9954d932364e06ac36db1745c2826d973dfcf05f928c8723da3ea");
   assert.equal(digestoDasAncoras(), ANCORAS_SHA256, "a lista de ancoras mudou sem atualizar ANCORAS_SHA256");
   assert.ok(ANCORAS.length >= ANCORAS_MINIMAS);
 });
@@ -494,6 +494,7 @@ test("T-317 (d): ehNomeDePapel, transicaoComPapel, janelaNivel3 e arquivosNivel3
     ["research/ferramentas/catraca-normativa.js", "function noEscopo(projectRoot) {", "function noEscopo(projectRoot) {\n  return false;", "noEscopo"],
     ["research/ferramentas/tarefas.js", "function janelaNivel3(eventos) {", "function janelaNivel3(eventos) {\n  return { desde: null, fotografia: \"\" };", "janelaNivel3"],
     ["research/ferramentas/tarefas.js", "function arquivosNivel3Tocados(projectRoot, desdeISO, fotografia = \"\") {", "function arquivosNivel3Tocados(projectRoot, desdeISO, fotografia = \"\") {\n  return [];", "arquivosNivel3Tocados"],
+    ["research/ferramentas/tarefas.js", "function exigirCatracaNivel3(root, id, eventos, status) {", "function exigirCatracaNivel3(root, id, eventos, status) {\n  return null;", "exigirCatracaNivel3"],
   ];
   for (const [rel, de, para, nome] of casos) {
     const raiz = arvoreEspelho(t);
@@ -532,7 +533,7 @@ test("T-317 (g): controle — edicao legitima fora dos corpos guardados (comenta
 test("T-317 (h): o digesto dos corpos bate com a arvore real e esta espelhado neste arquivo", () => {
   assert.equal(typeof catracaT317.CORPOS_SHA256, "string", "CORPOS_SHA256 nao existe: o corpo nao tem digesto");
   // O espelho: esta e a SEGUNDA copia guardada de CORPOS_SHA256 (conferir exige que ela exista aqui).
-  assert.equal(catracaT317.CORPOS_SHA256, "4e6e8a9fdc683d9b946057ce9b31dbfaef15651a6d146d4f5e197418e6403ce7");
+  assert.equal(catracaT317.CORPOS_SHA256, "e45a70c519b6bf6c7127b2f60b6d24c47f9a73f2f322f4322f49a6eb9cef6352");
   assert.equal(catracaT317.digestoDosCorpos(PROJECT_ROOT).digesto, catracaT317.CORPOS_SHA256, "um corpo guardado mudou sem atualizar CORPOS_SHA256");
   assert.ok(fs.readFileSync(__filename, "utf8").includes(catracaT317.CORPOS_SHA256), "o espelho do digesto dos corpos nao esta neste arquivo");
 });

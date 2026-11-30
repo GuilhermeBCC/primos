@@ -967,16 +967,28 @@ function exigirQuorumNivel3(root, id, eventos, previous, status, ator) {
   if (linhagens.length < exigido) {
     throw taskError("QUORUM_N3_INSUFICIENTE", `${id} tocou ${tocados.length} arquivo(s) guardado(s) por ancora de nivel 3 (${tocados.join(", ")}) durante a execucao, e o nivel 3 exige ${exigido} linhagens independentes entre executor, critico e integrador. Contadas ${linhagens.length}: [${linhagens.join(" | ")}] (executor: ${papeis.executor?.join(" | ") || "AUSENTE"}; critico: ${papeis.critico?.join(" | ") || "AUSENTE"}; integrador: ${papeis.integrador?.join(" | ") || "AUSENTE"}). Cada rotulo de subagente distinto conta uma linhagem e o mesmo rotulo repetido conta uma so (DEC-014).${nomeDePapel && nomeDePapel.length ? ` Nao contam, por serem nome de papel e nao de linhagem (FLUXO.md §1): ${nomeDePapel.join(", ")}.` : ""} Confira com 'node research/ferramentas/catraca-normativa.js quorum --id ${id}'.`);
   }
-  // T-317 (OP-1035, decisao b): com o quorum atingido, a catraca tambem tem de estar verde NA HORA de
-  // fechar. Medido em T-316 (L0, LD): com 3 rotulos, `concluida` fechava com `catraca-normativa.js
-  // conferir` REPROVANDO, porque so o preflight a chamava. Cobra so quando a entrega tocou nivel 3
-  // (este ramo): tarefa que nao toca arquivo ancorado nao paga nem os ~18 ms da conferencia. `require`
-  // tardio para nao mexer na linha de import, que e ancora.
+  return { cobrado: true, tocados, linhagens };
+}
+
+// T-317 (OP-1035, decisao b): `concluida` tambem confere a catraca, quando a entrega tocou nivel 3.
+// Medido em T-316 (L0, LD): com 3 rotulos, `concluida` fechava com `catraca-normativa.js conferir`
+// REPROVANDO, porque so o preflight a chamava. E medido em T-317: com a chamada DENTRO de
+// `exigirQuorumNivel3`, o caso QC (corpo neutralizado com `return null;`) pulava a catraca junto com o
+// quorum — por isso esta e outra funcao, com a propria linha de chamada guardada por ancora. Cobra so
+// quando a entrega tocou arquivo ancorado: tarefa que nao toca nivel 3 nao paga a conferencia (~18 ms) e
+// nao fica refem de arvore suja por outro agente. `require` tardio para nao mexer na linha de import.
+function exigirCatracaNivel3(root, id, eventos, status) {
+  if (status !== "concluida") return null;
+  const projectRoot = path.resolve(raizAbsoluta(root), "..", "..");
+  if (!noEscopo(projectRoot)) return null;
+  const janela = janelaNivel3(eventos);
+  const tocados = arquivosNivel3Tocados(projectRoot, janela.desde, janela.fotografia);
+  if (!tocados || !tocados.length) return null;
   const catraca = require("./catraca-normativa.js").conferir(projectRoot);
   if (!catraca.ok) {
     throw taskError("CATRACA_N3_REPROVADA", `${id} tocou arquivo(s) guardado(s) por ancora de nivel 3 (${tocados.join(", ")}) e a catraca de nivel 3 reprova a arvore na hora de fechar: ${catraca.faltando.slice(0, 5).map((f) => `${f.id}: ${String(f.motivo).slice(0, 160)}`).join(" // ")}${catraca.faltando.length > 5 ? ` // (+${catraca.faltando.length - 5})` : ""}. Corrija ou reverta primeiro (AGENTS.md secao 2.5); confira com 'node research/ferramentas/catraca-normativa.js conferir'.`);
   }
-  return { cobrado: true, tocados, linhagens };
+  return { tocados };
 }
 
 const EXIGEM_ATOR = new Set(["montando_contexto", "contexto_pronto", "reivindicada", "executando", "resultado_entregue", "em_revisao", "em_conformidade", "devolvida", "concluida", "falhou"]);
@@ -1567,6 +1579,7 @@ async function transitionTask(root, id, status, options = {}) {
     // do retorno de `--dry-run` de proposito: perguntar se a porta passa tem de exercer a
     // cobranca, senao a conferencia mente sobre o portao que ela diz conferir.
     exigirQuorumNivel3(root, id, current.events, previous, status, atorEfetivo);
+    exigirCatracaNivel3(root, id, current.events, status);
     if (options.dryRun) return { ok: true, modo: "SEM ESCREVER", id, estado_anterior: previous, estado_destino: status, ator: atorEfetivo || null };
     // OP-426/OP-446: cinco minutos protegem a reivindicacao que ainda nao comecou, mas nao
     // sao o orcamento da execucao. A entrada efetiva renova o MESMO token por quatro horas;
@@ -1638,5 +1651,5 @@ async function main(argv = process.argv.slice(2)) {
 // `planejar.js` e `labs.js` mantendo cada um a sua copia de "estado vivo", ambos esquecendo
 // `devolvida` e discordando sobre `em_conformidade`. Exportar e so leitura -- a maquina de
 // transicao continua sendo a daqui, e nenhum consumidor muta estes objetos.
-module.exports = { CLAIM_TTL_MS, CLASSES, conferirOportunidadeParaTarefa, tarefasVinculadasA, ESTADOS_DE_VEREDITO, ESTADOS_VIVOS, EXECUCAO_CLAIM_TTL_MS, MONTAGEM_TTL_MS, NEXT, PRIORIDADE_MAX, PRIORIDADE_MIN, PRIORIDADE_PADRAO, STATES, TERMINAL, arquivosNivel3Tocados, atorDe, atoresDe, createTask, exigirQuorumNivel3, exigirSeparacao, tituloDeTarefa, leaseAtiva, listTasks, bloqueiosAbertos, diretorioLeaseVeredito, estadoDaOportunidade, eventHash, fotografiaDeReferencia, fotografiaDoCommitDoEvento, oportunidadeDoUltimoBloqueio, parseFlags, readEvents, readTask, recoverTask, reescoparTask, reduceEvents, resolveWithin, taskContractDigest, transitionTask, validateDeliveryReady, verifyEvents };
+module.exports = { CLAIM_TTL_MS, CLASSES, conferirOportunidadeParaTarefa, tarefasVinculadasA, ESTADOS_DE_VEREDITO, ESTADOS_VIVOS, EXECUCAO_CLAIM_TTL_MS, MONTAGEM_TTL_MS, NEXT, PRIORIDADE_MAX, PRIORIDADE_MIN, PRIORIDADE_PADRAO, STATES, TERMINAL, arquivosNivel3Tocados, atorDe, atoresDe, createTask, exigirCatracaNivel3, exigirQuorumNivel3, exigirSeparacao, tituloDeTarefa, leaseAtiva, listTasks, bloqueiosAbertos, diretorioLeaseVeredito, estadoDaOportunidade, eventHash, fotografiaDeReferencia, fotografiaDoCommitDoEvento, oportunidadeDoUltimoBloqueio, parseFlags, readEvents, readTask, recoverTask, reescoparTask, reduceEvents, resolveWithin, taskContractDigest, transitionTask, validateDeliveryReady, verifyEvents };
 if (require.main === module) main().catch((error) => { process.stderr.write(`[${error.code || "ERROR"}] ${error.message}\n`); process.exitCode = 1; });

@@ -23,21 +23,29 @@ mesmo em vizinhança de densidade média. Um exemplo é o pivô com 2 ou mais au
 
 No §18 do relatório pascal-porcentagem-2026-11-28, F23 fica abaixo da LISTA estrita só quando os triângulos vêm em
 cliques grandes. Com triângulos espalhados, nem o oráculo que escolhe entre F22 e F23 por vértice fica abaixo: em
-`G(25, 0.5)`, `4024` contra `2439` (saída `experimentos/pascal-porcentagem-linha-triangulos.saida.txt`). É o regime
+`G(25, 0.5)` e na ordem de grau, `3520` contra `2439` (saída
+`experimentos/pascal-porcentagem-linha-triangulos.saida.txt`). O mesmo vale para `K_n` menos um emparelhamento, que é
+denso: em `K16` menos emparelhamento, F23 gasta `42624` contra `22928` (saída `-estruturados.saida.txt`). É o regime
 em que o pedido do Guilherme, *"mais barata também com muitos triângulos"*, ficou sem resposta.
 
 ## Custo estimado
 
-Horas a dias de experimento no lab. O que encarece é a escrita, não a consulta: na árvore de F19 as consultas e os
-vértices guardados já ficam abaixo dos da LISTA, e o custo está nas escritas. O §18d diz por que um pivô com
-até 1 ausente quase não aparece com `p ≤ 0.7`. Inclusão–exclusão com `t` ausentes pode custar `2^t` termos por nó.
+Horas a dias de experimento no lab. O §18d dá o motivo [juízo, não medido]: o pivô com até 1 ausente quase não
+aparece com `p ≤ 0.7`, e sem pivô a folha não conta em bloco. Inclusão–exclusão com `t` ausentes pode custar `2^t`
+termos por nó.
 
 ## Critério de morte
 
-A oportunidade morre se nenhum método exato ficar abaixo da LISTA estrita na mesma ordem, na média de 30 grafos de
-`G(n, 0.5)` com `n = 20` e `25` (seed 1 do script `pascal-porcentagem-linha-triangulos.js`), cobrando tudo como no
-§17a. Também morre se ficar provado que, nesse modelo, a linha inteira custa pelo menos o que a LISTA custa em
-`G(n,p)` com `p ≤ 0.7`.
+O critério é operacional. A oportunidade morre se as variantes de F23 com pivô de até `t = 2` e até `t = 3` ausentes
+ficarem acima da LISTA estrita na média de 30 grafos de `G(n, 0.5)` com `n = 20` e `25`. As condições são:
+
+- tratamento por inclusão–exclusão sobre os ausentes;
+- seed 1 do script `pascal-porcentagem-linha-triangulos.js`;
+- ordem de grau crescente nas duas, sem cobrança;
+- cobrança de tudo como no §17a.
+
+Morre também se ficar provado que, nesse modelo, a linha inteira custa pelo menos o que a LISTA custa em `G(n,p)` com
+`p ≤ 0.7`.
 
 ## Busca de duplicata
 

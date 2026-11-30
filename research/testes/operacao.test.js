@@ -6456,6 +6456,14 @@ test("T-177: entrega que toca arquivo ancorado so fecha com 3 linhagens com pape
   );
 
   // Caso C — mesma entrega de nivel 3, tres linhagens de verdade: passa.
+  // T-317: com o quorum atingido, `concluida` tambem confere a catraca (CATRACA_N3_REPROVADA), e a
+  // raiz desta fixture so tinha `AGENTS.md`: `conferir` reprovava por arquivo ausente. Os arquivos
+  // ancorados entram na raiz, copiados byte a byte, para a catraca ficar verde pelo motivo certo.
+  const { ARQUIVOS_ANCORADOS } = require("../ferramentas/catraca-normativa.js");
+  for (const rel of ARQUIVOS_ANCORADOS.filter((r) => r !== "AGENTS.md")) {
+    fs.mkdirSync(path.dirname(path.join(proj, rel)), { recursive: true });
+    fs.copyFileSync(path.join(PROJECT_ROOT, rel), path.join(proj, rel));
+  }
   await entregar(root, "T-952", "entrega de nivel 3 com quorum", "agente-1");
   await transitionTask(root, "T-952", "em_revisao", { reason: "abre merito", ator: "auditoria" });
   escreverParecer(raiz, "T-952");

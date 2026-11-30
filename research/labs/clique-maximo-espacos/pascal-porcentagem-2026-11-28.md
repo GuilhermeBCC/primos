@@ -4,7 +4,7 @@ tipo_documento: estudo.relatorio
 estado_documental: rascunho
 autoria: Guilherme Farias Lima
 criado_em: 2026-11-28
-atualizado_em: 2026-11-29
+atualizado_em: 2026-11-30
 tipo_enunciado: resultado_computacional
 estado_epistemico: em_teste
 rigor: R1
@@ -1192,3 +1192,186 @@ mudanças é nova. O que esta seção traz é a medida no modelo do lab, mais a 
   revisor (§16c).
 - **F21 e F20 são para regimes diferentes.** F21 perde no denso: com `p = 0.8` e `n = 25`, gasta `119252`, e a LISTA
   `61541`. Não juntei os dois numa regra que escolha pela densidade.
+
+## 17. A linha inteira contra a lista no modelo estrito
+
+Pedido do Guilherme (2026-11-29): *"agora deixe mais barata também no modelo estrito"*.
+
+**Resumo.** F22 entrega a linha inteira de toda aresta e é mais barata que a LISTA no modelo estrito sempre que o
+grafo tem poucos triângulos: com `p = 0.1` em todo `n` de 7 a 40, e com grau médio fixo até `n = 200`. Ela
+perde quando há muitos triângulos. Sem K4, a diferença é uma conta fechada, conferida em todo grafo de até 7
+vértices: `F22 − LISTA = T + comP − n`. Aqui `T` é o número de triângulos e `comP` é o número de arestas `(a,b)` que
+são o par menor de algum triângulo. Então F22 ganha exatamente quando `T + comP < n`. Com muitos triângulos isso
+não se conserta dentro deste tipo de método (§17d).
+
+### 17a. O modelo estrito
+
+É o do §16b, cobrando tudo nos dois métodos:
+
+- **LISTA:** 1 por consulta de adjacência, 1 por clique visitado (vértices incluídos) e 1 por vértice guardado em
+  lista.
+- **F22:** 1 por consulta, 1 por vértice guardado, 1 por coeficiente escrito ou somado e 1 por soma num contador
+  local.
+
+As duas rodam na mesma ordem: a natural, e de novo as duas na de grau crescente. A ordenação não é cobrada de
+nenhuma, porque é a mesma nas duas. A LISTA não escreve linha nenhuma, só visita; F22 escreve as linhas e paga
+cada coeficiente.
+
+### 17b. O que F22 muda em relação a F21
+
+Lendo o custo de F21 no estrito, ela pagava por triângulo um vértice guardado mais três anotações, e por K4 um
+guardado mais seis anotações. F22 corta o que dá (`experimentos/pascal-porcentagem-linha-estrito.js`):
+
+1. **Primeiro nível.** Consulta, guarda o vizinho e escreve `L_e[0] = 1`. São 2 por aresta, como a LISTA, que
+   guarda o vizinho e visita a aresta.
+2. **Triângulo `{a<b<c}`.** Guarda `c` em `P_ab`, que é preciso para achar os K4, e soma 1 em `L_ac[1]` e em
+   `L_bc[1]`. A aresta `(a,b)` recebe `|P_ab|` uma vez só, no fim do laço. Isso dá 3 por triângulo, mais 1 por
+   aresta com `P_ab` não vazio.
+3. **K4 `{a,b,y,d}`.** Guarda `d` em `P_aby` e soma 1 no `L[2]` das 5 arestas que não são `(a,b)`. Essa recebe a
+   soma uma vez só, e a soma no contador local também é cobrada.
+4. **Cinco ou mais.** É a árvore de F19 com folhas de Pascal, só com os termos de grau ≥ 3, como em F21. Tudo é
+   cobrado: consulta, vértice guardado em `Nq` ou em `aus`, a cópia de `S` sem o pivô e cada coeficiente.
+
+### 17c. Medida
+
+As linhas saíram exatas em todos os grafos de todas as tabelas, nas duas ordens, contra as linhas que a LISTA
+monta (`todas as linhas exatas ...: sim` nas três saídas abaixo).
+
+**Todo grafo rotulado de 1 a 7 vértices** (`node experimentos/pascal-porcentagem-linha-estrito.js exaustivo 7`,
+saída `experimentos/pascal-porcentagem-linha-estrito-exaustivo.saida.txt`), em `2131019` grafos:
+
+| conferência | resultado |
+|---|---|
+| linhas erradas | 0 |
+| identidade `F22 − LISTA = T + comP − n`, nos `1515255` grafos sem K4 | 0 violações |
+| F22 abaixo / igual / acima da LISTA | `1022495` / `92910` / `1015614` |
+| pior razão F22/LISTA | `2.0381`, no `K_7` (`748` contra `367`) |
+
+**`G(n,p)`, média de 100 grafos, seed 1** (`node experimentos/pascal-porcentagem-linha-estrito.js`, saída
+`experimentos/pascal-porcentagem-linha-estrito.saida.txt`). `<L` é quantos dos 100 grafos ficaram abaixo da LISTA.
+
+| n | p | LISTA nat | F22 nat | <L | LISTA grau | F22 grau | <L | T | K4 | comP |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 7 | 0.1 | 33 | 26 | 100 | 33 | 26 | 100 | 0 | 0 | 0 |
+| 7 | 0.3 | 46 | 40 | 95 | 44 | 39 | 95 | 1 | 0 | 1 |
+| 10 | 0.2 | 79 | 71 | 99 | 77 | 68 | 99 | 1 | 0 | 1 |
+| 10 | 0.3 | 100 | 97 | 77 | 95 | 93 | 74 | 3 | 0 | 3 |
+| 15 | 0.1 | 149 | 135 | 99 | 146 | 132 | 99 | 1 | 0 | 1 |
+| 15 | 0.2 | 187 | 179 | 92 | 178 | 171 | 92 | 3 | 0 | 3 |
+| 15 | 0.3 | 251 | 261 | 30 | 236 | 247 | 29 | 12 | 1 | 9 |
+| 20 | 0.1 | 265 | 247 | 100 | 258 | 241 | 100 | 1 | 0 | 1 |
+| 20 | 0.2 | 354 | 352 | 61 | 335 | 335 | 56 | 9 | 0 | 8 |
+| 20 | 0.3 | 498 | 548 | 0 | 469 | 521 | 0 | 30 | 3 | 22 |
+| 25 | 0.1 | 414 | 394 | 100 | 403 | 383 | 100 | 2 | 0 | 2 |
+| 25 | 0.2 | 565 | 574 | 31 | 535 | 545 | 31 | 16 | 1 | 14 |
+| 25 | 0.3 | 898 | 1040 | 0 | 837 | 984 | 0 | 65 | 10 | 42 |
+| 25 | 0.5 | 2858 | 4817 | 0 | 2634 | 4581 | 0 | 290 | 204 | 108 |
+
+A saída tem também `p = 0.5` para `n = 7` a `20`, onde F22 perde em todo `n ≥ 10`, e as linhas que esta tabela omite.
+
+**Maiores, média de 20 grafos, seed 2** (`node experimentos/pascal-porcentagem-linha-estrito.js 30,40,60
+0.1,0.2,0.3 20 2`, saída `experimentos/pascal-porcentagem-linha-estrito-maior.saida.txt`):
+
+| n | p | LISTA nat | F22 nat | <L | T | comP |
+|---|---|---|---|---|---|---|
+| 30 | 0.1 | 613 | 593 | 20 | 5 | 5 |
+| 40 | 0.1 | 1102 | 1080 | 20 | 9 | 8 |
+| 60 | 0.1 | 2585 | 2590 | 8 | 33 | 29 |
+| 40 | 0.2 | 1784 | 1932 | 0 | 85 | 60 |
+| 60 | 0.3 | 9819 | 13172 | 0 | 920 | 365 |
+
+**Grau médio fixo, média de 20 grafos, seed 3** (`node experimentos/pascal-porcentagem-linha-estrito.js 50,100,200
+0.02,0.04,0.06 20 3`, saída `experimentos/pascal-porcentagem-linha-estrito-grau-fixo.saida.txt`):
+
+| n | p | LISTA nat | F22 nat | <L | T | comP |
+|---|---|---|---|---|---|---|
+| 50 | 0.06 | 1508 | 1466 | 20 | 4 | 4 |
+| 100 | 0.04 | 5722 | 5640 | 20 | 9 | 9 |
+| 100 | 0.06 | 6260 | 6224 | 20 | 33 | 30 |
+| 200 | 0.02 | 21419 | 21241 | 20 | 11 | 10 |
+| 200 | 0.04 | 23904 | 23862 | 19 | 82 | 76 |
+| 200 | 0.06 | 27789 | 28128 | 0 | 281 | 238 |
+
+Na ordem de grau crescente os números das duas caem juntos. O lado que ganha na média só muda numa linha: em
+`n = 20, p = 0.2`, F22 fica abaixo na ordem natural (`352` contra `354`) e empata na de grau (`335` contra `335`).
+
+### 17d. Por que a conta é `T + comP − n`, e por que não dá para fazer muito melhor assim
+
+**Proposição (grafo sem K4, mesma ordem nas duas).** `F22 − LISTA = T + comP − n`.
+
+*Prova.* As consultas são as mesmas nas duas.
+
+- No topo, as duas consultam todo par: `C(n,2)`.
+- Na aresta `(a,b)`, a LISTA consulta `b` contra os candidatos depois dele em `N+(a)`, e F22 faz o mesmo laço.
+- No triângulo `{a,b,c}`, a LISTA consulta `c` contra os elementos de `P_ab` depois dele, e F22 faz o mesmo laço
+  no 3º nível.
+- Sem K4, todo `P_aby` sai vazio. Então a LISTA não visita K4 nem consulta dentro dele, e F22 não entra na árvore.
+
+O resto, contado pelo código:
+
+- **LISTA:** visita `n + m + T` cliques e guarda `m + T` vértices, um por sucesso. Total: `C(n,2) + n + 2m + 2T`.
+- **F22:** guarda `m` vizinhos e escreve `m` vezes `L[0]`. Por triângulo, guarda 1 e soma 2. Por aresta com
+  `P_ab` não vazio, soma 1. Total: `C(n,2) + 2m + 3T + comP`.
+
+A diferença é `T + comP − n`. ∎
+
+O exaustivo confere a conta em todos os `1515255` grafos sem K4 de até 7 vértices, com 0 violações (§17c). Como
+`comP ≤ T`, F22 ganha quando `2T < n`, e pode ganhar até `T + comP = n − 1`.
+
+**Leitura.** F22 economiza `n` porque não visita vértices: a linha de uma aresta não precisa do clique de um vértice
+só. Por outro lado, paga 1 a mais por triângulo e 1 por aresta que é o par menor de um triângulo.
+
+- **Com grau médio fixo** (`p = d/n`), `T` fica limitado quando `n` cresce [hipótese: a média de triângulos em
+  `G(n,d/n)` tende a `d³/6`, de memória, não deduzida aqui]. Então F22 ganha para `n` grande. A tabela de grau
+  fixo vai nessa direção: em `n = 200`, ganha com `p = 0.02` e `0.04`, e perde com `p = 0.06`, onde
+  `T + comP = 281 + 238 > 200`.
+- **Com `p` fixo**, `T` cresce como `n³` e F22 perde para `n` grande.
+
+**Com K4 é pior.** Por K4, a LISTA paga 2 (guardar e visitar). F22 paga 6 (guardar e somar em 5 arestas), mais 1 no
+contador local e 1 por `(a,b)` com K4. Não deduzi a conta fechada com K4, só a medi. O pior caso é o `K_7`, com razão
+`2.0381`.
+
+**Por que não dá para fazer muito melhor assim [juízo, com o argumento abaixo; não é teorema].** Um triângulo
+entra em três coeficientes `L_e[1]`, um por aresta. Num método que acha cada triângulo por uma consulta e paga 1
+por unidade escrita (num coeficiente ou num vértice guardado), cada triângulo custa pelo menos 3 unidades além
+da consulta:
+
+- uma delas pode ser o vértice guardado na lista do par menor, cujo tamanho vira o coeficiente daquela aresta de
+  uma vez só;
+- as outras duas caem em coeficientes de arestas diferentes, e somar o tamanho de uma lista só serve a uma
+  aresta.
+
+A LISTA paga 2 por triângulo. Pela mesma conta, um clique de `k` vértices pede `C(k,2)` unidades na linha e 2
+na LISTA. Só sai disso o método que escreve muitos cliques de uma vez, como a folha de Pascal de F19 e F20, em
+que um coeficiente binomial conta vários cliques numa escrita. Isso só rende quando `S` é quase clique, que é o
+denso (§15), não o esparso.
+
+Testei, em rascunho desta sessão, guardar `a` na lista de `(b,c)` em vez de `c` na de `(a,b)`, e inverter a ordem
+dos laços. Os dois só trocam qual papel do triângulo fica agregado: continuam 3 por triângulo [relato: rascunho
+de raciocínio, não guardado como script].
+
+### 17e. Resposta ao pedido
+
+- **Sim, no modelo estrito:** com poucos triângulos (`T + comP < n`, exato sem K4), o que inclui `p = 0.1` em
+  todo `n` medido até 40 e grau médio fixo até `n = 200`.
+- **Não:** com `p = 0.3` e `n ≥ 15`, com `p = 0.2` e `n ≥ 25`, e no denso. Ali a linha tem que pagar cada
+  triângulo em três arestas, e a LISTA paga em dois passos. Ficar abaixo exigiria um método que escreva vários
+  triângulos por passo no esparso, e eu não tenho um.
+- **Contra F21 no estrito, comparando na mesma ordem.** F21 escolhe a ordem e, a partir de `n = 20`, trocou para a
+  de grau crescente em todos os grafos (coluna `reord` de `experimentos/pascal-porcentagem-linha-esparso.saida.txt` e
+  `-maior.saida.txt`). Nessas linhas, F22 na ordem de grau gasta menos que `F21-estr`:
+  - `n = 20`: `241`, `335` e `521` contra `244`, `357` e `583`, com `p = 0.1`, `0.2` e `0.3`;
+  - `n = 60, p = 0.1`: `2486` contra `2567`.
+
+  Na ordem natural, F22 **não** bate `F21-estr` com `p = 0.1`: por exemplo, `394` contra `389` em `n = 25`. A
+  coluna `F21-estr` está na ordem que F21 escolheu, e a natural é pior que ela.
+
+### 17f. Limites
+
+- **A proposição só vale sem K4.** Com K4, só há medida.
+- **O argumento do §17d é um juízo sobre métodos enumerativos.** Ele não exclui um método que conte triângulos por
+  aresta sem tocar cada um, como em multiplicação de matrizes. Num modelo que cobra consulta, esse método não foi
+  tentado.
+- **Só `G(n,p)` nas tabelas,** com seeds 1, 2 e 3, e todos os grafos de até 7 vértices.
+- **A LISTA não escreve a linha.** Comparar com a LISTA-linha do §15 daria vantagem a F22. A comparação daqui é a
+  mais dura das que o lab tem.

@@ -4,7 +4,7 @@
 // estado_documental: rascunho
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-11-29
-// atualizado_em: 2026-11-29
+// atualizado_em: 2026-11-30
 
 // F22: a linha inteira L_e de toda aresta, no MODELO ESTRITO.
 // Pedido do Guilherme (2026-11-29): "agora deixe mais barata tambem no modelo estrito".

@@ -1,0 +1,50 @@
+v3 | juncao_de_8_G(30,0.7)_sem_20_arestas | FORMA | c 0 | m 240, pedacos 15, maior 58, cortes 55, log2 ramos 20.3, bits 161.7, cotas 0, piso log2 ramos 20.3
+v3 | juncao_de_8_G(30,0.7)_sem_20_arestas | FORMA | c 1 | m 240, pedacos 32, maior 27, cortes 132, log2 ramos 30.4, bits 182.6, cotas 0, piso log2 ramos 30.4
+v3 | juncao_de_8_G(30,0.7)_sem_20_arestas | FORMA | c 2 | m 240, pedacos 72, maior 17, cortes 468, log2 ramos 123.1, bits 99.9, cotas 1, piso log2 ramos 20.0
+v3 | juncao_de_8_G(30,0.7)_sem_20_arestas | ESCOLHA | 0
+v3 | juncao_de_8_G(30,0.7)_sem_20_arestas | TEMPO | 34369 ms
+v3 | juncao_de_5_G(30,0.75)_sem_20_arestas_(adversario_cereja) | FORMA | c 0 | m 150, pedacos 18, maior 133, cortes 52, log2 ramos 15.3, bits 1.7, cotas 0, piso log2 ramos 15.3
+v3 | juncao_de_5_G(30,0.75)_sem_20_arestas_(adversario_cereja) | FORMA | c 1 | m 150, pedacos 43, maior 45, cortes 171, log2 ramos 70.3, bits 34.7, cotas 1, piso log2 ramos 20.0
+v3 | juncao_de_5_G(30,0.75)_sem_20_arestas_(adversario_cereja) | FORMA | c 2 | m 150, pedacos 94, maior 13, cortes 373, log2 ramos 79.2, bits 57.8, cotas 1, piso log2 ramos 20.0
+v3 | juncao_de_5_G(30,0.75)_sem_20_arestas_(adversario_cereja) | ESCOLHA | 0
+v3 | juncao_de_5_G(30,0.75)_sem_20_arestas_(adversario_cereja) | TEMPO | 37322 ms
+v3 | juncao_de_5_G(30,0.75)_sem_20_arestas_(adversario_triangulo) | FORMA | c 0 | m 150, pedacos 20, maior 131, cortes 58, log2 ramos 17.3, bits 1.7, cotas 0, piso log2 ramos 17.3
+v3 | juncao_de_5_G(30,0.75)_sem_20_arestas_(adversario_triangulo) | FORMA | c 1 | m 150, pedacos 45, maior 22, cortes 180, log2 ramos 70.3, bits 57.7, cotas 1, piso log2 ramos 20.0
+v3 | juncao_de_5_G(30,0.75)_sem_20_arestas_(adversario_triangulo) | FORMA | c 2 | m 150, pedacos 94, maior 13, cortes 373, log2 ramos 79.2, bits 57.8, cotas 1, piso log2 ramos 20.0
+v3 | juncao_de_5_G(30,0.75)_sem_20_arestas_(adversario_triangulo) | ESCOLHA | 0
+v3 | juncao_de_5_G(30,0.75)_sem_20_arestas_(adversario_triangulo) | TEMPO | 56184 ms
+v3 | juncao_de_6_G(30,0.7)_sem_20_arestas | FORMA | c 0 | m 180, pedacos 9, maior 88, cortes 35, log2 ramos 11.8, bits 80.2, cotas 0, piso log2 ramos 11.8
+v3 | juncao_de_6_G(30,0.7)_sem_20_arestas | FORMA | c 1 | m 180, pedacos 24, maior 27, cortes 104, log2 ramos 51.5, bits 101.5, cotas 1, piso log2 ramos 25.0
+v3 | juncao_de_6_G(30,0.7)_sem_20_arestas | FORMA | c 2 | m 180, pedacos 54, maior 17, cortes 356, log2 ramos 91.9, bits 71.1, cotas 1, piso log2 ramos 20.0
+v3 | juncao_de_6_G(30,0.7)_sem_20_arestas | ESCOLHA | 0
+v3 | juncao_de_6_G(30,0.7)_sem_20_arestas | TEMPO | 59834 ms
+v3 | juncao_de_8_G(30,0.7)_sem_20_arestas_(adversario_triangulo) | FORMA | c 0 | m 240, pedacos 9, maior 232, cortes 40, log2 ramos 8.0, bits 0.0, cotas 0, piso log2 ramos 8.0
+v3 | juncao_de_8_G(30,0.7)_sem_20_arestas_(adversario_triangulo) | FORMA | c 1 | m 240, pedacos 32, maior 27, cortes 132, log2 ramos 54.8, bits 158.2, cotas 1, piso log2 ramos 26.8
+v3 | juncao_de_8_G(30,0.7)_sem_20_arestas_(adversario_triangulo) | FORMA | c 2 | m 240, pedacos 72, maior 17, cortes 468, log2 ramos 122.6, bits 100.4, cotas 1, piso log2 ramos 20.0
+v3 | juncao_de_8_G(30,0.7)_sem_20_arestas_(adversario_triangulo) | ESCOLHA | 0
+v3 | juncao_de_8_G(30,0.7)_sem_20_arestas_(adversario_triangulo) | TEMPO | 65455 ms
+v4 | juncao_de_8_G(30,0.7)_sem_20_arestas | FORMA | c 0 | m 240, pedacos 15, maior 58, cortes 55, log2 ramos 20.3, bits 161.7, cotas 0, piso log2 ramos 20.3
+v4 | juncao_de_8_G(30,0.7)_sem_20_arestas | FORMA | c 1 | m 240, pedacos 32, maior 27, cortes 132, log2 ramos 30.4, bits 182.6, cotas 0, piso log2 ramos 30.4
+v4 | juncao_de_8_G(30,0.7)_sem_20_arestas | FORMA | c 2 | m 240, pedacos 72, maior 17, cortes 468, log2 ramos 123.1, bits 99.9, cotas 1, piso log2 ramos 22.0
+v4 | juncao_de_8_G(30,0.7)_sem_20_arestas | ESCOLHA | 0
+v4 | juncao_de_8_G(30,0.7)_sem_20_arestas | TEMPO | 158513 ms
+v4 | juncao_de_6_G(30,0.7)_sem_20_arestas | FORMA | c 0 | m 180, pedacos 9, maior 88, cortes 35, log2 ramos 11.8, bits 80.2, cotas 0, piso log2 ramos 11.8
+v4 | juncao_de_6_G(30,0.7)_sem_20_arestas | FORMA | c 1 | m 180, pedacos 24, maior 27, cortes 104, log2 ramos 25.2, bits 127.8, cotas 0, piso log2 ramos 25.2
+v4 | juncao_de_6_G(30,0.7)_sem_20_arestas | FORMA | c 2 | m 180, pedacos 54, maior 17, cortes 356, log2 ramos 91.9, bits 71.1, cotas 1, piso log2 ramos 22.0
+v4 | juncao_de_6_G(30,0.7)_sem_20_arestas | ESCOLHA | 1
+v4 | juncao_de_6_G(30,0.7)_sem_20_arestas | TEMPO | 194632 ms
+v4 | juncao_de_5_G(30,0.75)_sem_20_arestas_(adversario_cereja) | FORMA | c 0 | m 150, pedacos 18, maior 133, cortes 52, log2 ramos 15.3, bits 1.7, cotas 0, piso log2 ramos 15.3
+v4 | juncao_de_5_G(30,0.75)_sem_20_arestas_(adversario_cereja) | FORMA | c 1 | m 150, pedacos 43, maior 45, cortes 171, log2 ramos 70.3, bits 34.7, cotas 1, piso log2 ramos 22.0
+v4 | juncao_de_5_G(30,0.75)_sem_20_arestas_(adversario_cereja) | FORMA | c 2 | m 150, pedacos 94, maior 13, cortes 373, log2 ramos 79.2, bits 57.8, cotas 1, piso log2 ramos 22.0
+v4 | juncao_de_5_G(30,0.75)_sem_20_arestas_(adversario_cereja) | ESCOLHA | 0
+v4 | juncao_de_5_G(30,0.75)_sem_20_arestas_(adversario_cereja) | TEMPO | 199517 ms
+v4 | juncao_de_8_G(30,0.7)_sem_20_arestas_(adversario_triangulo) | FORMA | c 0 | m 240, pedacos 9, maior 232, cortes 40, log2 ramos 8.0, bits 0.0, cotas 0, piso log2 ramos 8.0
+v4 | juncao_de_8_G(30,0.7)_sem_20_arestas_(adversario_triangulo) | FORMA | c 1 | m 240, pedacos 32, maior 27, cortes 132, log2 ramos 27.3, bits 185.7, cotas 0, piso log2 ramos 27.3
+v4 | juncao_de_8_G(30,0.7)_sem_20_arestas_(adversario_triangulo) | FORMA | c 2 | m 240, pedacos 72, maior 17, cortes 468, log2 ramos 122.6, bits 100.4, cotas 1, piso log2 ramos 22.0
+v4 | juncao_de_8_G(30,0.7)_sem_20_arestas_(adversario_triangulo) | ESCOLHA | 1
+v4 | juncao_de_8_G(30,0.7)_sem_20_arestas_(adversario_triangulo) | TEMPO | 235430 ms
+v4 | juncao_de_5_G(30,0.75)_sem_20_arestas_(adversario_triangulo) | FORMA | c 0 | m 150, pedacos 20, maior 131, cortes 58, log2 ramos 17.3, bits 1.7, cotas 0, piso log2 ramos 17.3
+v4 | juncao_de_5_G(30,0.75)_sem_20_arestas_(adversario_triangulo) | FORMA | c 1 | m 150, pedacos 45, maior 22, cortes 180, log2 ramos 70.3, bits 57.7, cotas 1, piso log2 ramos 22.0
+v4 | juncao_de_5_G(30,0.75)_sem_20_arestas_(adversario_triangulo) | FORMA | c 2 | m 150, pedacos 94, maior 13, cortes 373, log2 ramos 79.2, bits 57.8, cotas 1, piso log2 ramos 22.0
+v4 | juncao_de_5_G(30,0.75)_sem_20_arestas_(adversario_triangulo) | ESCOLHA | 0
+v4 | juncao_de_5_G(30,0.75)_sem_20_arestas_(adversario_triangulo) | TEMPO | 247855 ms

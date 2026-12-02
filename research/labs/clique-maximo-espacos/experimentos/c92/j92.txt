@@ -1,0 +1,77 @@
+grafo | w | c=0 | c=1 | c=2 | melhor fixo | c v2 | v2/melhor | c v3 | v3/melhor | v2 bits/ramos (cota) | v3 bits/ramos (exato) | v3 medida | v3 ms
+juncao de 4 G(32,0.7) sem 20 arestas | 36 | 67702 | 8309859 | 4661430 | c=0 | 0 | 1.0000 | 0 | 1.0000 | 0:81.0/r15.0 1:80.2/r16.8 2:43.9/r58.1 | 0:81.0/r15.0 1:80.2/r16.8 2:43.9/r58.1 | 67702 | 14913
+juncao de 4 G(32,0.7) sem 20 arestas (adversario cereja) | 36 | 214076987 | 5576183 | 1511953 | c=2 | 1 | 3.6881 | 2 | 1.0000 | 0:0.0/r0.0 1:59.1/r6.9 2:51.7/r50.3 | 0:0.0/r0.0 1:59.1/r6.9 2:78.3/r23.7 | 1511953 | 89619
+juncao de 4 G(32,0.7) sem 20 arestas (adversario triangulo) | 36 | 150707975 | 964711 | 1590151 | c=1 | 1 | 1.0000 | 1 | 1.0000 | 0:0.0/r0.0 1:83.9/r13.1 2:45.5/r56.5 | 0:0.0/r0.0 1:83.9/r13.1 2:45.5/r56.5 | 964711 | 8761
+juncao de 4 G(36,0.7) sem 20 arestas | 44 | 4094373 | 4094373 | 4094373 | c=0 | 0 | 1.0000 | 0 | 1.0000 | 0:91.2/r17.8 1:91.2/r17.8 2:91.2/r17.8 | 0:91.2/r17.8 1:91.2/r17.8 2:91.2/r17.8 | 4094373 | 472
+juncao de 4 G(36,0.7) sem 20 arestas (adversario cereja) | 43 | 67216614 | 1690717 | 1690717 | c=1 | 1 | 1.0000 | 1 | 1.0000 | 0:0.0/r4.0 1:97.4/r11.6 2:97.4/r11.6 | 0:0.0/r4.0 1:97.4/r11.6 2:97.4/r11.6 | 1690717 | 180
+juncao de 4 G(36,0.7) sem 20 arestas (adversario triangulo) | 42 | 81001008 | 1317186 | 1317186 | c=1 | 1 | 1.0000 | 1 | 1.0000 | 0:0.0/r4.0 1:95.7/r13.3 2:95.7/r13.3 | 0:0.0/r4.0 1:95.7/r13.3 2:95.7/r13.3 | 1317186 | 190
+juncao de 5 G(28,0.7) sem 20 arestas | 45 | 61547 | 2160627 | tempo | c=0 | 0 | 1.0000 | 0 | 1.0000 | 0:97.7/r14.3 1:96.7/r16.3 2:52.4/r67.6 | 0:97.7/r14.3 1:96.7/r16.3 2:52.4/r67.6 | 61547 | 14649
+juncao de 5 G(28,0.7) sem 20 arestas (adversario cereja) | 45 | 55234545 | 531872 | tempo | c=1 | 1 | 1.0000 | 1 | 1.0000 | 0:0.0/r0.0 1:99.6/r13.4 2:54.1/r63.9 | 0:0.0/r0.0 1:99.6/r13.4 2:54.1/r63.9 | 531872 | 17842
+juncao de 5 G(28,0.7) sem 20 arestas (adversario triangulo) | 45 | 10811607 | 3909723 | tempo | c=1 | 1 | 1.0000 | 1 | 1.0000 | 0:0.0/r0.0 1:74.9/r11.1 2:55.1/r63.9 | 0:0.0/r0.0 1:74.9/r11.1 2:55.1/r63.9 | 3909723 | 19236
+juncao de 5 G(30,0.75) sem 20 arestas | 53 | 12725261 | tempo | tempo | c=0 | 0 | 1.0000 | 0 | 1.0000 | 0:81.7/r42.3 1:57.2/r70.8 2:58.8/r79.2 | 0:95.3/r28.7 1:57.2/r70.8 2:58.8/r79.2 | tempo | -
+juncao de 5 G(30,0.75) sem 20 arestas (adversario cereja) | - | tempo | tempo | tempo | - | 0 | - | 0 | - | 0:1.7/r15.3 1:34.7/r70.3 2:57.8/r79.2 | 0:1.7/r15.3 1:34.7/r70.3 2:57.8/r79.2 | >2e10 | 887719
+juncao de 5 G(30,0.75) sem 20 arestas (adversario triangulo) | - | tempo | tempo | tempo | - | 0 | - | 0 | - | 0:1.7/r17.3 1:57.7/r70.3 2:57.8/r79.2 | 0:1.7/r17.3 1:57.7/r70.3 2:57.8/r79.2 | >2e10 | 985316
+juncao de 5 G(32,0.7) sem 20 arestas | 45 | 690236 | 20727958 | tempo | c=0 | 1 | 30.0302 | 1 | 30.0302 | 0:82.0/r14.0 1:107.4/r21.6 2:59.6/r74.4 | 0:82.0/r14.0 1:107.4/r21.6 2:59.6/r74.4 | 20727958 | 36453
+juncao de 5 G(32,0.7) sem 20 arestas (adversario cereja) | 45 | 10272867286 | 1191740 | tempo | c=1 | 1 | 1.0000 | 1 | 1.0000 | 0:0.0/r0.0 1:116.8/r12.2 2:61.1/r72.9 | 0:0.0/r0.0 1:116.8/r12.2 2:61.1/r72.9 | 1191740 | 25418
+juncao de 5 G(32,0.7) sem 20 arestas (adversario triangulo) | 45 | >2e10 | 11761048 | tempo | c=1 | 1 | 1.0000 | 1 | 1.0000 | 0:0.0/r0.0 1:87.1/r10.9 2:63.7/r70.3 | 0:0.0/r0.0 1:87.1/r10.9 2:63.7/r70.3 | 11761048 | 21818
+juncao de 5 G(34,0.7) sem 20 arestas | 49 | 42833104 | 4862600 | 5138660 | c=1 | 1 | 1.0000 | 1 | 1.0000 | 0:89.4/r12.6 1:120.8/r15.2 2:119.7/r17.3 | 0:89.4/r12.6 1:120.8/r15.2 2:119.7/r17.3 | 4862600 | 507
+juncao de 5 G(34,0.7) sem 20 arestas (adversario cereja) | 50 | 24224407 | 247501 | 436494 | c=1 | 1 | 1.0000 | 1 | 1.0000 | 0:0.0/r0.0 1:126.4/r9.6 2:123.0/r14.0 | 0:0.0/r0.0 1:126.4/r9.6 2:123.0/r14.0 | 247501 | 38
+juncao de 5 G(34,0.7) sem 20 arestas (adversario triangulo) | 50 | 32564255 | 1420409 | 915523 | c=2 | 2 | 1.0000 | 2 | 1.0000 | 0:0.0/r0.0 1:96.4/r5.6 2:124.4/r12.6 | 0:0.0/r0.0 1:96.4/r5.6 2:124.4/r12.6 | 915523 | 125
+juncao de 5 G(36,0.65) sem 20 arestas | 48 | 229219241 | 21790137 | 21790137 | c=1 | 1 | 1.0000 | 1 | 1.0000 | 0:63.0/r9.0 1:126.0/r18.0 2:126.0/r18.0 | 0:63.0/r9.0 1:126.0/r18.0 2:126.0/r18.0 | 21790137 | 2188
+juncao de 5 G(36,0.65) sem 20 arestas (adversario cereja) | 48 | 57019423 | 5272072 | 5272072 | c=1 | 1 | 1.0000 | 1 | 1.0000 | 0:0.0/r0.0 1:101.0/r7.0 2:101.0/r7.0 | 0:0.0/r0.0 1:101.0/r7.0 2:101.0/r7.0 | 5272072 | 320
+juncao de 5 G(36,0.65) sem 20 arestas (adversario triangulo) | 47 | 52393515 | 6426188 | 867641 | c=2 | 2 | 1.0000 | 2 | 1.0000 | 0:0.0/r0.0 1:99.2/r8.8 2:134.3/r9.7 | 0:0.0/r0.0 1:99.2/r8.8 2:134.3/r9.7 | 867641 | 84
+juncao de 5 G(40,0.7) sem 20 arestas | 50 | 136176 | 17124831 | 17124831 | c=0 | 0 | 1.0000 | 0 | 1.0000 | 0:142.4/r17.6 1:140.6/r20.4 2:140.6/r20.4 | 0:142.4/r17.6 1:140.6/r20.4 2:140.6/r20.4 | 136176 | 33
+juncao de 5 G(40,0.7) sem 20 arestas (adversario cereja) | 50 | 8629170124 | 1796301 | 1796301 | c=1 | 1 | 1.0000 | 1 | 1.0000 | 0:0.0/r0.0 1:147.8/r13.2 2:147.8/r13.2 | 0:0.0/r0.0 1:147.8/r13.2 2:147.8/r13.2 | 1796301 | 211
+juncao de 5 G(40,0.7) sem 20 arestas (adversario triangulo) | 50 | 4636142714 | 1130633 | 1130633 | c=1 | 1 | 1.0000 | 1 | 1.0000 | 0:0.0/r0.0 1:148.9/r12.1 2:148.9/r12.1 | 0:0.0/r0.0 1:148.9/r12.1 2:148.9/r12.1 | 1130633 | 126
+juncao de 5 plantado(30,0.7,9) sem 20 arestas | 44 | 7717167 | 7717167 | 7717167 | c=0 | 0 | 1.0000 | 0 | 1.0000 | 0:104.0/r16.0 1:104.0/r16.0 2:104.0/r16.0 | 0:104.0/r16.0 1:104.0/r16.0 2:104.0/r16.0 | 7717167 | 758
+juncao de 5 plantado(30,0.7,9) sem 20 arestas (adversario cereja) | 44 | 29220548 | 1124178 | 420008 | c=2 | 2 | 1.0000 | 2 | 1.0000 | 0:0.0/r0.0 1:83.0/r7.0 2:110.7/r9.3 | 0:0.0/r0.0 1:83.0/r7.0 2:110.7/r9.3 | 420008 | 57
+juncao de 5 plantado(30,0.7,9) sem 20 arestas (adversario triangulo) | 44 | 16163114 | 471978 | 471978 | c=1 | 1 | 1.0000 | 1 | 1.0000 | 0:0.0/r0.0 1:111.2/r8.8 2:111.2/r8.8 | 0:0.0/r0.0 1:111.2/r8.8 2:111.2/r8.8 | 471978 | 55
+juncao de 6 G(28,0.7) sem 20 arestas | 54 | 170043 | 2262195 | tempo | c=0 | 0 | 1.0000 | 0 | 1.0000 | 0:122.4/r17.6 1:122.0/r19.0 2:69.3/r78.7 | 0:122.4/r17.6 1:122.0/r19.0 2:69.3/r78.7 | 170043 | 24385
+juncao de 6 G(28,0.7) sem 20 arestas (adversario cereja) | 54 | 24095430 | 335692 | tempo | c=1 | 1 | 1.0000 | 1 | 1.0000 | 0:28.0/r0.0 1:128.2/r12.8 2:77.2/r70.8 | 0:28.0/r0.0 1:128.2/r12.8 2:77.2/r70.8 | 335692 | 14723
+juncao de 6 G(28,0.7) sem 20 arestas (adversario triangulo) | 54 | 612934916 | 302887 | tempo | c=1 | 1 | 1.0000 | 1 | 1.0000 | 0:0.0/r0.0 1:127.6/r13.4 2:70.9/r77.1 | 0:0.0/r0.0 1:127.6/r13.4 2:70.9/r77.1 | 302887 | 20763
+juncao de 6 G(30,0.65) sem 20 arestas | 48 | 4582927 | 69670 | 4624591 | c=1 | 1 | 1.0000 | 1 | 1.0000 | 0:82.0/r8.0 1:135.0/r15.0 2:91.9/r61.1 | 0:82.0/r8.0 1:135.0/r15.0 2:91.9/r61.1 | 69670 | 16830
+juncao de 6 G(30,0.65) sem 20 arestas (adversario cereja) | 48 | 915071333 | 70610 | 804307 | c=1 | 1 | 1.0000 | 1 | 1.0000 | 0:30.0/r0.0 1:140.8/r9.2 2:98.8/r54.2 | 0:30.0/r0.0 1:140.8/r9.2 2:98.8/r54.2 | 70610 | 21034
+juncao de 6 G(30,0.65) sem 20 arestas (adversario triangulo) | 48 | 9267099648 | 4856946 | 560200 | c=2 | 1 | 8.6700 | 2 | 1.0000 | 0:0.0/r0.0 1:83.4/r6.6 2:104.7/r48.3 | 0:0.0/r0.0 1:83.4/r6.6 2:128.4/r24.6 | 560200 | 170040
+juncao de 6 G(32,0.7) sem 20 arestas | 54 | 104225 | 5820963 | tempo | c=0 | 0 | 1.0000 | 0 | 1.0000 | 0:145.4/r14.6 1:144.1/r16.9 2:82.0/r84.0 | 0:145.4/r14.6 1:144.1/r16.9 2:82.0/r84.0 | 104225 | 49791
+juncao de 6 G(32,0.7) sem 20 arestas (adversario cereja) | 54 | >2e10 | 590573 | tempo | c=1 | 1 | 1.0000 | 1 | 1.0000 | 0:0.0/r0.0 1:145.4/r14.6 2:78.3/r87.7 | 0:0.0/r0.0 1:145.4/r14.6 2:78.3/r87.7 | 590573 | 53236
+juncao de 6 G(32,0.7) sem 20 arestas (adversario triangulo) | 54 | >2e10 | 526781 | tempo | c=1 | 1 | 1.0000 | 1 | 1.0000 | 0:0.0/r0.0 1:147.1/r13.9 2:80.9/r85.1 | 0:0.0/r0.0 1:147.1/r13.9 2:80.9/r85.1 | 526781 | 19832
+juncao de 6 plantado(32,0.7,10) sem 20 arestas | 58 | 6416951 | 6416951 | 6416951 | c=0 | 0 | 1.0000 | 0 | 1.0000 | 0:145.4/r14.6 1:145.4/r14.6 2:145.4/r14.6 | 0:145.4/r14.6 1:145.4/r14.6 2:145.4/r14.6 | 6416951 | 649
+juncao de 6 plantado(32,0.7,10) sem 20 arestas (adversario cereja) | 58 | 51067635 | 567384 | 567384 | c=1 | 1 | 1.0000 | 1 | 1.0000 | 0:0.0/r0.0 1:150.0/r10.0 2:150.0/r10.0 | 0:0.0/r0.0 1:150.0/r10.0 2:150.0/r10.0 | 567384 | 84
+juncao de 6 plantado(32,0.7,10) sem 20 arestas (adversario triangulo) | 59 | 15905816 | 427323 | 427323 | c=1 | 1 | 1.0000 | 1 | 1.0000 | 0:0.0/r0.0 1:150.5/r9.5 2:150.5/r9.5 | 0:0.0/r0.0 1:150.5/r9.5 2:150.5/r9.5 | 427323 | 57
+juncao de 7 G(20,0.7) sem 20 arestas | 56 | 314268 | 231252 | tempo | c=1 | 0 | 1.3590 | 0 | 1.3590 | 0:105.0/r16.0 1:81.7/r42.3 2:62.7/r63.3 | 0:105.0/r16.0 1:95.8/r28.2 2:62.7/r63.3 | 314268 | 20040
+juncao de 7 G(20,0.7) sem 20 arestas (adversario cereja) | 56 | 10871395 | 3065648 | tempo | c=1 | 1 | 1.0000 | 1 | 1.0000 | 0:7.0/r0.0 1:84.2/r23.8 2:64.2/r60.8 | 0:7.0/r0.0 1:84.2/r23.8 2:64.2/r60.8 | 3065648 | 105747
+juncao de 7 G(20,0.7) sem 20 arestas (adversario triangulo) | 55 | 6207199 | 93593 | tempo | c=1 | 0 | 66.3212 | 1 | 1.0000 | 0:5.0/r0.0 1:83.3/r40.7 2:67.6/r58.4 | 0:5.0/r0.0 1:98.1/r25.9 2:67.6/r58.4 | 93593 | 302417
+juncao de 7 G(26,0.7) sem 20 arestas | 56 | 81853 | 1398090 | tempo | c=0 | 0 | 1.0000 | 0 | 1.0000 | 0:141.0/r15.0 1:115.6/r42.4 2:75.4/r86.6 | 0:141.0/r15.0 1:137.1/r20.9 2:75.4/r86.6 | 81853 | 29919
+juncao de 7 G(26,0.7) sem 20 arestas (adversario cereja) | 56 | 2476475438 | 282749 | tempo | c=1 | 1 | 1.0000 | 1 | 1.0000 | 0:0.0/r0.0 1:140.0/r17.0 2:82.1/r78.9 | 0:0.0/r0.0 1:140.0/r17.0 2:82.1/r78.9 | 282749 | 31725
+juncao de 7 G(26,0.7) sem 20 arestas (adversario triangulo) | 56 | 2249163407 | 240394 | tempo | c=1 | 0 | 9356.1545 | 1 | 1.0000 | 0:0.0/r0.0 1:123.1/r34.9 2:82.0/r79.0 | 0:0.0/r0.0 1:140.5/r17.5 2:82.0/r79.0 | 240394 | 31590
+juncao de 8 G(24,0.65) sem 20 arestas | 64 | 405439 | 260731 | 717887 | c=1 | 1 | 1.0000 | 1 | 1.0000 | 0:110.0/r10.0 1:152.4/r15.6 2:131.2/r38.8 | 0:110.0/r10.0 1:152.4/r15.6 2:143.1/r26.9 | 260731 | 116
+juncao de 8 G(24,0.65) sem 20 arestas (adversario cereja) | 64 | 124310036 | 138448 | 211142 | c=1 | 1 | 1.0000 | 1 | 1.0000 | 0:0.0/r0.0 1:158.2/r9.8 2:134.9/r35.1 | 0:0.0/r0.0 1:158.2/r9.8 2:148.4/r21.6 | 138448 | 50
+juncao de 8 G(24,0.65) sem 20 arestas (adversario triangulo) | 63 | 31151317 | 1836744 | 166084 | c=2 | 1 | 11.0591 | 2 | 1.0000 | 0:0.0/r0.0 1:134.7/r9.3 2:135.1/r34.9 | 0:0.0/r0.0 1:134.7/r9.3 2:148.7/r21.3 | 166084 | 20638
+RESUMO | grafos 48 (sem as tres rodadas fixas: 0) | omega diverge em 0 | algum c fixo acaba em 46 | melhor c fixo: c=0 em 11, c=1 em 29, c=2 em 6
+RESUMO | v2: acaba 46 | custo igual ao do melhor fixo 39 de 46 | max sobre o melhor fixo 9356.1545 (juncao de 7 G(26,0.7) sem 20 arestas (adversario triangulo)) | max finito 9356.1545 (juncao de 7 G(26,0.7) sem 20 arestas (adversario triangulo)) | pior caso nao acaba
+RESUMO | v2 contra (custa menos/igual/custa mais; tempo conta como infinito, dois infinitos empatam): c0 32/15/1, c1 10/35/3, c2 28/17/3
+RESUMO | v3: acaba 46 | custo igual ao do melhor fixo 44 de 46 | max sobre o melhor fixo 30.0302 (juncao de 5 G(32,0.7) sem 20 arestas) | max finito 30.0302 (juncao de 5 G(32,0.7) sem 20 arestas) | pior caso nao acaba
+RESUMO | v3 contra (custa menos/igual/custa mais; tempo conta como infinito, dois infinitos empatam): c0 34/13/1, c1 13/34/1, c2 28/20/0
+RESUMO | pior caso dos fixos: c=0 nao acaba, c=1 nao acaba, c=2 nao acaba, melhor fixo por grafo nao acaba
+RESUMO | v3 contra v2 (custa menos/igual/custa mais): 5/43/0 | escolhas divergem em 5
+RESUMO | diverge: juncao de 4 G(32,0.7) sem 20 arestas (adversario cereja): v2 c=1 custa 5576183, v3 c=2 custa 1511953
+RESUMO | diverge: juncao de 6 G(30,0.65) sem 20 arestas (adversario triangulo): v2 c=1 custa 4856946, v3 c=2 custa 560200
+RESUMO | diverge: juncao de 7 G(20,0.7) sem 20 arestas (adversario triangulo): v2 c=0 custa 6207199, v3 c=1 custa 93593
+RESUMO | diverge: juncao de 7 G(26,0.7) sem 20 arestas (adversario triangulo): v2 c=0 custa 2249163407, v3 c=1 custa 240394
+RESUMO | diverge: juncao de 8 G(24,0.65) sem 20 arestas (adversario triangulo): v2 c=1 custa 1836744, v3 c=2 custa 166084
+RESUMO | repetida: c=0 juncao de 5 G(32,0.7) sem 20 arestas (adversario triangulo): primeira leva tempo, repeticao >2e10
+RESUMO | repetida: c=0 juncao de 6 G(32,0.7) sem 20 arestas (adversario cereja): primeira leva tempo, repeticao >2e10
+RESUMO | repetida: c=0 juncao de 5 G(30,0.75) sem 20 arestas: primeira leva tempo, repeticao 12725261
+RESUMO | repetida: c=1 juncao de 7 G(20,0.7) sem 20 arestas: primeira leva tempo, repeticao 231252
+RESUMO | repetida: c=1 juncao de 5 G(30,0.75) sem 20 arestas (adversario triangulo): primeira leva tempo, repeticao tempo
+RESUMO | repetida: c=1 juncao de 5 G(30,0.75) sem 20 arestas (adversario cereja): primeira leva tempo, repeticao tempo
+RESUMO | repetida: c=1 juncao de 5 G(30,0.75) sem 20 arestas: primeira leva tempo, repeticao tempo
+RESUMO | repetida: c=2 juncao de 5 G(30,0.75) sem 20 arestas (adversario triangulo): primeira leva tempo, repeticao tempo
+RESUMO | repetida: c=2 juncao de 5 G(30,0.75) sem 20 arestas (adversario cereja): primeira leva tempo, repeticao tempo
+RESUMO | repetida: c=2 juncao de 5 G(30,0.75) sem 20 arestas: primeira leva tempo, repeticao tempo
+RESUMO | v3 rodada direto em 48 grafos; custo igual ao do c fixo que ela escolhe em 47
+RESUMO | pior caso nos grafos em que algum c fixo acaba: v2 2249163407, v3 21790137, melhor fixo por grafo 21790137 | maior tempo da v3 rodada direto, entre as que acabaram: 302417 ms (juncao de 7 G(20,0.7) sem 20 arestas (adversario triangulo))
+RESUMO | sem teto (bits da v3): acaba 46 | igual ao melhor fixo 44 | max sobre o melhor fixo 30.0302 (juncao de 5 G(32,0.7) sem 20 arestas) | pior caso nos grafos em que algum c fixo acaba 21790137
+RESUMO | sem teto muda: juncao de 5 G(30,0.75) sem 20 arestas (adversario cereja): v3 c=0 custa nao acaba, sem teto c=2 custa nao acaba
+RESUMO | sem teto muda: juncao de 5 G(30,0.75) sem 20 arestas (adversario triangulo): v3 c=0 custa nao acaba, sem teto c=2 custa nao acaba
+RESUMO | contagem exata: 115 rodadas de c fixo com ramos contados; log2 da v3 igual ao real (ate 0.06) em 111, acima (cota por 2^20) em 4, abaixo em 0

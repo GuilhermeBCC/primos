@@ -1,0 +1,105 @@
+PEDACOS | juncao de 4 G(32,0.7) sem 20 arestas (adversario triangulo) | inteiro | |W| 128 | SEL+X | omega direto - pedacos 36 DIFERENTE | consultas direto nao medido pedacos 964711 (particao 8128, B&B 956583) | razao NaN | pedacos 8, maior 31, cortes 40, ramos 9000 de 9000, memo 240 | ms 0 / 216
+PEDACOS | juncao de 4 G(36,0.7) sem 20 arestas (adversario cereja) | inteiro | |W| 144 | SEL+X | omega direto - pedacos 43 DIFERENTE | consultas direto nao medido pedacos 1690717 (particao 10296, B&B 1680421) | razao NaN | pedacos 8, maior 35, cortes 36, ramos 3072 de 3072, memo 350 | ms 0 / 231
+PEDACOS | juncao de 4 G(36,0.7) sem 20 arestas (adversario triangulo) | inteiro | |W| 144 | SEL+X | omega direto - pedacos 42 DIFERENTE | consultas direto nao medido pedacos 1317186 (particao 10296, B&B 1306890) | razao NaN | pedacos 8, maior 35, cortes 36, ramos 10368 de 10368, memo 248 | ms 0 / 284
+PEDACOS | juncao de 5 G(28,0.7) sem 20 arestas (adversario cereja) | inteiro | |W| 140 | SEL+X | omega direto - pedacos 45 DIFERENTE | consultas direto nao medido pedacos 531872 (particao 9730, B&B 522142) | razao NaN | pedacos 10, maior 27, cortes 45, ramos 10752 de 10752, memo 206 | ms 0 / 220
+PEDACOS | juncao de 4 G(32,0.7) sem 20 arestas (adversario cereja) | inteiro | |W| 128 | SEL+X | omega direto - pedacos 36 DIFERENTE | consultas direto nao medido pedacos 5576183 (particao 8128, B&B 5568055) | razao NaN | pedacos 6, maior 62, cortes 25, ramos 120 de 120, memo 82 | ms 0 / 488
+PEDACOS | juncao de 4 G(36,0.7) sem 20 arestas | inteiro | |W| 144 | SEL+X | omega direto - pedacos 44 DIFERENTE | consultas direto nao medido pedacos 4094373 (particao 10296, B&B 4084077) | razao NaN | pedacos 8, maior 35, cortes 36, ramos 38856 de 230400, memo 782 | ms 0 / 798
+PEDACOS | juncao de 5 G(28,0.7) sem 20 arestas (adversario triangulo) | inteiro | |W| 140 | SEL+X | omega direto - pedacos 45 DIFERENTE | consultas direto nao medido pedacos 3909723 (particao 9730, B&B 3899993) | razao NaN | pedacos 9, maior 54, cortes 43, ramos 2160 de 2160, memo 190 | ms 0 / 426
+PEDACOS | juncao de 5 G(28,0.7) sem 20 arestas | inteiro | |W| 140 | SEL+X | omega direto - pedacos 45 DIFERENTE | consultas direto nao medido pedacos 2160627 (particao 9730, B&B 2150897) | razao NaN | pedacos 10, maior 27, cortes 45, ramos 80640 de 80640, memo 778 | ms 0 / 867
+PEDACOS | juncao de 5 G(32,0.7) sem 20 arestas (adversario cereja) | inteiro | |W| 160 | SEL+X | omega direto - pedacos 45 DIFERENTE | consultas direto nao medido pedacos 1191740 (particao 12720, B&B 1179020) | razao NaN | pedacos 10, maior 31, cortes 45, ramos 4608 de 4608, memo 344 | ms 0 / 212
+PEDACOS | juncao de 4 G(32,0.7) sem 20 arestas | inteiro | |W| 128 | SEL+X | omega direto - pedacos 36 DIFERENTE | consultas direto nao medido pedacos 8309859 (particao 8128, B&B 8301731) | razao NaN | pedacos 8, maior 31, cortes 40, ramos 114688 de 114688, memo 2136 | ms 0 / 1556
+PEDACOS | juncao de 5 G(34,0.7) sem 20 arestas (adversario cereja) | inteiro | |W| 170 | SEL+X | omega direto - pedacos 50 DIFERENTE | consultas direto nao medido pedacos 247501 (particao 14365, B&B 233136) | razao NaN | pedacos 5, maior 34, cortes 20, ramos 63 de 768, memo 40 | ms 0 / 47
+PEDACOS | juncao de 5 G(34,0.7) sem 20 arestas (adversario triangulo) | inteiro | |W| 170 | SEL+X | omega direto - pedacos 50 DIFERENTE | consultas direto nao medido pedacos 1420409 (particao 14365, B&B 1406044) | razao NaN | pedacos 4, maior 68, cortes 13, ramos 26 de 48, memo 30 | ms 0 / 156
+PEDACOS | juncao de 5 G(34,0.7) sem 20 arestas | inteiro | |W| 170 | SEL+X | omega direto - pedacos 49 DIFERENTE | consultas direto nao medido pedacos 4862600 (particao 14365, B&B 4848235) | razao NaN | pedacos 5, maior 34, cortes 20, ramos 36864 de 36864, memo 984 | ms 0 / 785
+PEDACOS | juncao de 5 G(32,0.7) sem 20 arestas (adversario triangulo) | inteiro | |W| 160 | SEL+X | omega direto - pedacos 45 DIFERENTE | consultas direto nao medido pedacos 11761048 (particao 12720, B&B 11748328) | razao NaN | pedacos 9, maior 62, cortes 42, ramos 1920 de 1920, memo 170 | ms 0 / 944
+PEDACOS | juncao de 5 G(36,0.65) sem 20 arestas (adversario cereja) | inteiro | |W| 180 | SEL+X | omega direto - pedacos 48 DIFERENTE | consultas direto nao medido pedacos 5272072 (particao 16110, B&B 5255962) | razao NaN | pedacos 4, maior 72, cortes 14, ramos 128 de 128, memo 84 | ms 0 / 479
+PEDACOS | juncao de 5 G(36,0.65) sem 20 arestas (adversario triangulo) | inteiro | |W| 180 | SEL+X | omega direto - pedacos 47 DIFERENTE | consultas direto nao medido pedacos 6426188 (particao 16110, B&B 6410078) | razao NaN | pedacos 4, maior 72, cortes 17, ramos 432 de 432, memo 140 | ms 0 / 563
+PEDACOS | juncao de 5 G(40,0.7) sem 20 arestas (adversario cereja) | inteiro | |W| 200 | SEL+X | omega direto - pedacos 50 DIFERENTE | consultas direto nao medido pedacos 1796301 (particao 19900, B&B 1776401) | razao NaN | pedacos 10, maior 39, cortes 45, ramos 9504 de 9504, memo 268 | ms 0 / 313
+PEDACOS | juncao de 5 G(40,0.7) sem 20 arestas (adversario triangulo) | inteiro | |W| 200 | SEL+X | omega direto - pedacos 50 DIFERENTE | consultas direto nao medido pedacos 1130633 (particao 19900, B&B 1110733) | razao NaN | pedacos 10, maior 39, cortes 45, ramos 4290 de 4290, memo 160 | ms 0 / 174
+PEDACOS | juncao de 5 plantado(30,0.7,9) sem 20 arestas (adversario cereja) | inteiro | |W| 150 | SEL+X | omega direto - pedacos 44 DIFERENTE | consultas direto nao medido pedacos 1124178 (particao 11175, B&B 1113003) | razao NaN | pedacos 4, maior 60, cortes 14, ramos 128 de 128, memo 48 | ms 0 / 117
+PEDACOS | juncao de 5 plantado(30,0.7,9) sem 20 arestas (adversario triangulo) | inteiro | |W| 150 | SEL+X | omega direto - pedacos 44 DIFERENTE | consultas direto nao medido pedacos 471978 (particao 11175, B&B 460803) | razao NaN | pedacos 5, maior 30, cortes 20, ramos 450 de 450, memo 112 | ms 0 / 79
+PEDACOS | juncao de 5 plantado(30,0.7,9) sem 20 arestas | inteiro | |W| 150 | SEL+X | omega direto - pedacos 44 DIFERENTE | consultas direto nao medido pedacos 7717167 (particao 11175, B&B 7705992) | razao NaN | pedacos 5, maior 30, cortes 20, ramos 65536 de 65536, memo 2500 | ms 0 / 1157
+PEDACOS | juncao de 6 G(28,0.7) sem 20 arestas (adversario cereja) | inteiro | |W| 168 | SEL+X | omega direto - pedacos 54 DIFERENTE | consultas direto nao medido pedacos 335692 (particao 14028, B&B 321664) | razao NaN | pedacos 12, maior 27, cortes 50, ramos 6912 de 6912, memo 124 | ms 0 / 122
+PEDACOS | juncao de 5 G(36,0.65) sem 20 arestas | inteiro | |W| 180 | SEL+X | omega direto - pedacos 48 DIFERENTE | consultas direto nao medido pedacos 21790137 (particao 16110, B&B 21774027) | razao NaN | pedacos 5, maior 36, cortes 20, ramos 262144 de 262144, memo 4496 | ms 0 / 3236
+PEDACOS | juncao de 6 G(30,0.65) sem 20 arestas | inteiro | |W| 180 | SEL+X | omega direto - pedacos 48 DIFERENTE | consultas direto nao medido pedacos 69670 (particao 16110, B&B 53560) | razao NaN | pedacos 6, maior 30, cortes 20, ramos 2 de 32768, memo 13 | ms 0 / 22
+PEDACOS | juncao de 6 G(28,0.7) sem 20 arestas (adversario triangulo) | inteiro | |W| 168 | SEL+X | omega direto - pedacos 54 DIFERENTE | consultas direto nao medido pedacos 302887 (particao 14028, B&B 288859) | razao NaN | pedacos 12, maior 27, cortes 50, ramos 10800 de 10800, memo 104 | ms 0 / 163
+PEDACOS | juncao de 6 G(30,0.65) sem 20 arestas (adversario cereja) | inteiro | |W| 180 | SEL+X | omega direto - pedacos 48 DIFERENTE | consultas direto nao medido pedacos 70610 (particao 16110, B&B 54500) | razao NaN | pedacos 6, maior 30, cortes 20, ramos 2 de 576, memo 13 | ms 0 / 22
+PEDACOS | juncao de 6 G(30,0.65) sem 20 arestas (adversario triangulo) | inteiro | |W| 180 | SEL+X | omega direto - pedacos 48 DIFERENTE | consultas direto nao medido pedacos 4856946 (particao 16110, B&B 4840836) | razao NaN | pedacos 4, maior 90, cortes 13, ramos 2 de 96, memo 9 | ms 0 / 424
+PEDACOS | juncao de 6 G(32,0.7) sem 20 arestas (adversario cereja) | inteiro | |W| 192 | SEL+X | omega direto - pedacos 54 DIFERENTE | consultas direto nao medido pedacos 590573 (particao 18336, B&B 572237) | razao NaN | pedacos 11, maior 32, cortes 45, ramos 24576 de 24576, memo 146 | ms 0 / 285
+PEDACOS | juncao de 6 G(32,0.7) sem 20 arestas (adversario triangulo) | inteiro | |W| 192 | SEL+X | omega direto - pedacos 54 DIFERENTE | consultas direto nao medido pedacos 526781 (particao 18336, B&B 508445) | razao NaN | pedacos 12, maior 31, cortes 50, ramos 15552 de 15552, memo 123 | ms 0 / 235
+PEDACOS | juncao de 6 G(32,0.7) sem 20 arestas | inteiro | |W| 192 | SEL+X | omega direto - pedacos 54 DIFERENTE | consultas direto nao medido pedacos 5820963 (particao 18336, B&B 5802627) | razao NaN | pedacos 12, maior 31, cortes 50, ramos 124416 de 124416, memo 1624 | ms 1 / 1379
+PEDACOS | juncao de 6 plantado(32,0.7,10) sem 20 arestas (adversario cereja) | inteiro | |W| 192 | SEL+X | omega direto - pedacos 58 DIFERENTE | consultas direto nao medido pedacos 567384 (particao 18336, B&B 549048) | razao NaN | pedacos 6, maior 32, cortes 20, ramos 1024 de 1024, memo 124 | ms 0 / 96
+PEDACOS | juncao de 6 G(28,0.7) sem 20 arestas | inteiro | |W| 168 | SEL+X | omega direto - pedacos 54 DIFERENTE | consultas direto nao medido pedacos 2262195 (particao 14028, B&B 2248167) | razao NaN | pedacos 12, maior 27, cortes 50, ramos 529920 de 529920, memo 806 | ms 0 / 3431
+PEDACOS | juncao de 6 plantado(32,0.7,10) sem 20 arestas (adversario triangulo) | inteiro | |W| 192 | SEL+X | omega direto - pedacos 59 DIFERENTE | consultas direto nao medido pedacos 427323 (particao 18336, B&B 408987) | razao NaN | pedacos 6, maior 32, cortes 20, ramos 729 de 729, memo 76 | ms 0 / 80
+PEDACOS | juncao de 6 plantado(32,0.7,10) sem 20 arestas | inteiro | |W| 192 | SEL+X | omega direto - pedacos 58 DIFERENTE | consultas direto nao medido pedacos 6416951 (particao 18336, B&B 6398615) | razao NaN | pedacos 6, maior 32, cortes 20, ramos 24576 de 24576, memo 1594 | ms 0 / 827
+PEDACOS | juncao de 5 G(40,0.7) sem 20 arestas | inteiro | |W| 200 | SEL+X | omega direto - pedacos 50 DIFERENTE | consultas direto nao medido pedacos 17124831 (particao 19900, B&B 17104931) | razao NaN | pedacos 10, maior 39, cortes 45, ramos 1376256 de 1376256, memo 2474 | ms 0 / 10692
+PEDACOS | juncao de 5 G(32,0.7) sem 20 arestas | inteiro | |W| 160 | SEL+X | omega direto - pedacos 45 DIFERENTE | consultas direto nao medido pedacos 20727958 (particao 12720, B&B 20715238) | razao NaN | pedacos 10, maior 31, cortes 45, ramos 3276800 de 3276800, memo 5918 | ms 0 / 20025
+PEDACOS | juncao de 7 G(26,0.7) sem 20 arestas (adversario cereja) | inteiro | |W| 182 | SEL+X | omega direto - pedacos 56 DIFERENTE | consultas direto nao medido pedacos 282749 (particao 16471, B&B 266278) | razao NaN | pedacos 19, maior 25, cortes 75, ramos 126720 de 126720, memo 155 | ms 0 / 1211
+PEDACOS | juncao de 7 G(26,0.7) sem 20 arestas (adversario triangulo) | inteiro | |W| 182 | SEL+X | omega direto - pedacos 56 DIFERENTE | consultas direto nao medido pedacos 240394 (particao 16471, B&B 223923) | razao NaN | pedacos 21, maior 24, cortes 83, ramos 182196 de 182196, memo 134 | ms 1 / 1889
+PEDACOS | juncao de 8 G(24,0.65) sem 20 arestas | inteiro | |W| 192 | SEL+X | omega direto - pedacos 64 DIFERENTE | consultas direto nao medido pedacos 260731 (particao 18336, B&B 242395) | razao NaN | pedacos 8, maior 24, cortes 20, ramos 4098 de 49152, memo 107 | ms 0 / 102
+PEDACOS | juncao de 8 G(24,0.65) sem 20 arestas (adversario cereja) | inteiro | |W| 192 | SEL+X | omega direto - pedacos 64 DIFERENTE | consultas direto nao medido pedacos 138448 (particao 18336, B&B 120112) | razao NaN | pedacos 8, maior 24, cortes 20, ramos 302 de 896, memo 51 | ms 0 / 41
+PEDACOS | juncao de 8 G(24,0.65) sem 20 arestas (adversario triangulo) | inteiro | |W| 192 | SEL+X | omega direto - pedacos 63 DIFERENTE | consultas direto nao medido pedacos 1836744 (particao 18336, B&B 1818408) | razao NaN | pedacos 7, maior 48, cortes 18, ramos 648 de 648, memo 96 | ms 0 / 209
+PEDACOS | juncao de 7 G(26,0.7) sem 20 arestas | inteiro | |W| 182 | SEL+X | omega direto - pedacos 56 DIFERENTE | consultas direto nao medido pedacos 1398090 (particao 16471, B&B 1381619) | razao NaN | pedacos 21, maior 24, cortes 83, ramos 1958880 de 1958880, memo 738 | ms 0 / 18159
+PEDACOS | juncao de 7 G(20,0.7) sem 20 arestas (adversario cereja) | inteiro | |W| 140 | SEL+X | omega direto - pedacos 56 DIFERENTE | consultas direto nao medido pedacos 3065648 (particao 9730, B&B 3055918) | razao NaN | pedacos 33, maior 32, cortes 97, ramos 14155776 de 14155776, memo 1295 | ms 0 / 95742
+PEDACOS | juncao de 7 G(20,0.7) sem 20 arestas (adversario triangulo) | inteiro | |W| 140 | SEL+X | omega direto - pedacos 55 DIFERENTE | consultas direto nao medido pedacos 93593 (particao 9730, B&B 83863) | razao NaN | pedacos 35, maior 16, cortes 104, ramos 61378560 de 61378560, memo 231 | ms 0 / 361540
+
+<--- Last few GCs --->
+
+[19420:000001D3F2357000]   874755 ms: Scavenge (during sweeping) 4093.8 (4098.1) -> 4091.8 (4098.3) MB, pooled: 0.2 MB, 2.48 / 0.00 ms (average mu = 0.104, current mu = 0.016) allocation failure; 
+[19420:000001D3F2357000]   875680 ms: Mark-Compact 4093.8 (4098.3) -> 4091.8 (4098.1) MB, pooled: 0.5 MB, 924.02 / 0.00 ms (average mu = 0.060, current mu = 0.012) allocation failure; scavenge might not succeed
+
+FATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory
+----- Native stack trace -----
+
+ 1: 00007FF707619891 node::OnFatalError+1409
+ 2: 00007FF7083E8B01 v8::Function::NewInstance+577
+ 3: 00007FF7081CCE57 EVP_PKEY_asn1_set_public_check+504087
+ 4: 00007FF7081CAA1D EVP_PKEY_asn1_set_public_check+494813
+ 5: 00007FF7081E744A v8::internal::StrongRootAllocatorBase::deallocate_impl+45626
+ 6: 00007FF7081E88E3 v8::internal::StrongRootAllocatorBase::deallocate_impl+50899
+ 7: 00007FF7081E84F3 v8::internal::StrongRootAllocatorBase::deallocate_impl+49891
+ 8: 00007FF7081F9E30 v8::internal::StrongRootAllocatorBase::deallocate_impl+121888
+ 9: 00007FF707D7FB62 v8::String::Value::~Value+166290
+10: 000001D39FE7F43A 
+MORREU | /c/Users/guilh/AppData/Local/Temp/claude/0a824a9529cd4241/24746dd9-eb9a-4963-8d24-568976708863/scratchpad/g5/juncao_de_5_G(30,0.75)_sem_20_arestas_(adversario_triangulo).json | CORTE 1 | codigo 134
+
+<--- Last few GCs --->
+
+[25040:000001608CEE8000]   904432 ms: Scavenge (during sweeping) 4093.7 (4098.1) -> 4091.7 (4098.3) MB, pooled: 0.2 MB, 2.76 / 0.00 ms (average mu = 0.337, current mu = 0.256) allocation failure; 
+[25040:000001608CEE8000]   905291 ms: Mark-Compact 4093.7 (4098.3) -> 4091.7 (4098.1) MB, pooled: 0.5 MB, 857.98 / 0.00 ms (average mu = 0.215, current mu = 0.047) allocation failure; scavenge might not succeed
+
+FATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory
+----- Native stack trace -----
+
+ 1: 00007FF707619891 node::OnFatalError+1409
+ 2: 00007FF7083E8B01 v8::Function::NewInstance+577
+ 3: 00007FF7081CCE57 EVP_PKEY_asn1_set_public_check+504087
+ 4: 00007FF7081CAA1D EVP_PKEY_asn1_set_public_check+494813
+ 5: 00007FF7081E744A v8::internal::StrongRootAllocatorBase::deallocate_impl+45626
+ 6: 00007FF7081E88E3 v8::internal::StrongRootAllocatorBase::deallocate_impl+50899
+ 7: 00007FF7081E84F3 v8::internal::StrongRootAllocatorBase::deallocate_impl+49891
+ 8: 00007FF7081F9E30 v8::internal::StrongRootAllocatorBase::deallocate_impl+121888
+ 9: 00007FF707D7FB62 v8::String::Value::~Value+166290
+10: 00000160B553F43A 
+MORREU | /c/Users/guilh/AppData/Local/Temp/claude/0a824a9529cd4241/24746dd9-eb9a-4963-8d24-568976708863/scratchpad/g5/juncao_de_5_G(30,0.75)_sem_20_arestas_(adversario_cereja).json | CORTE 1 | codigo 134
+
+<--- Last few GCs --->
+
+[5368:0000026B3B2A0000]   968186 ms: Scavenge (during sweeping) 4093.3 (4098.1) -> 4091.3 (4098.3) MB, pooled: 0.2 MB, 2.33 / 0.00 ms (average mu = 0.107, current mu = 0.007) allocation failure; 
+[5368:0000026B3B2A0000]   968987 ms: Mark-Compact 4093.3 (4098.3) -> 4091.3 (4098.1) MB, pooled: 0.5 MB, 799.94 / 0.00 ms (average mu = 0.059, current mu = 0.008) allocation failure; scavenge might not succeed
+
+FATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory
+----- Native stack trace -----
+
+ 1: 00007FF707619891 node::OnFatalError+1409
+ 2: 00007FF7083E8B01 v8::Function::NewInstance+577
+ 3: 00007FF7081CCE57 EVP_PKEY_asn1_set_public_check+504087
+ 4: 00007FF7081CAA1D EVP_PKEY_asn1_set_public_check+494813
+ 5: 00007FF7081E744A v8::internal::StrongRootAllocatorBase::deallocate_impl+45626
+ 6: 00007FF7081E88E3 v8::internal::StrongRootAllocatorBase::deallocate_impl+50899
+ 7: 00007FF7081E84F3 v8::internal::StrongRootAllocatorBase::deallocate_impl+49891
+ 8: 00007FF7081F9E30 v8::internal::StrongRootAllocatorBase::deallocate_impl+121888
+ 9: 00007FF707D7FB62 v8::String::Value::~Value+166290
+10: 0000026B6507F43A 
+MORREU | /c/Users/guilh/AppData/Local/Temp/claude/0a824a9529cd4241/24746dd9-eb9a-4963-8d24-568976708863/scratchpad/g5/juncao_de_5_G(30,0.75)_sem_20_arestas.json | CORTE 1 | codigo 134
+MORREU | /c/Users/guilh/AppData/Local/Temp/claude/0a824a9529cd4241/24746dd9-eb9a-4963-8d24-568976708863/scratchpad/g5/juncao_de_7_G(20,0.7)_sem_20_arestas.json | CORTE 1 | codigo 124

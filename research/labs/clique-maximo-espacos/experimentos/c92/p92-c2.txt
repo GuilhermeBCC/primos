@@ -1,0 +1,83 @@
+PEDACOS | juncao de 4 G(36,0.7) sem 20 arestas (adversario cereja) | inteiro | |W| 144 | SEL+X | omega direto - pedacos 43 DIFERENTE | consultas direto nao medido pedacos 1690717 (particao 10296, B&B 1680421) | razao NaN | pedacos 8, maior 35, cortes 36, ramos 3072 de 3072, memo 350 | ms 0 / 176
+PEDACOS | juncao de 4 G(36,0.7) sem 20 arestas (adversario triangulo) | inteiro | |W| 144 | SEL+X | omega direto - pedacos 42 DIFERENTE | consultas direto nao medido pedacos 1317186 (particao 10296, B&B 1306890) | razao NaN | pedacos 8, maior 35, cortes 36, ramos 10368 de 10368, memo 248 | ms 0 / 194
+PEDACOS | juncao de 4 G(36,0.7) sem 20 arestas | inteiro | |W| 144 | SEL+X | omega direto - pedacos 44 DIFERENTE | consultas direto nao medido pedacos 4094373 (particao 10296, B&B 4084077) | razao NaN | pedacos 8, maior 35, cortes 36, ramos 38856 de 230400, memo 782 | ms 0 / 504
+PEDACOS | juncao de 4 G(32,0.7) sem 20 arestas (adversario cereja) | inteiro | |W| 128 | SEL+X | omega direto - pedacos 36 DIFERENTE | consultas direto nao medido pedacos 1511953 (particao 8128, B&B 1503825) | razao NaN | pedacos 28, maior 26, cortes 156, ramos 13411200 de 13411200, memo 1574 | ms 0 / 95061
+PEDACOS | juncao de 4 G(32,0.7) sem 20 arestas (adversario triangulo) | inteiro | |W| 128 | SEL+X | omega direto - pedacos 36 DIFERENTE | consultas direto nao medido pedacos 1590151 (particao 8128, B&B 1582023) | razao NaN | pedacos 28, maior 26, cortes 156, ramos 25059720 de 25059720, memo 1334 | ms 0 / 554257
+PEDACOS | juncao de 4 G(32,0.7) sem 20 arestas | inteiro | |W| 128 | SEL+X | omega direto - pedacos 36 DIFERENTE | consultas direto nao medido pedacos 4661430 (particao 8128, B&B 4653302) | razao NaN | pedacos 28, maior 26, cortes 156, ramos 26428920 de 26428920, memo 4040 | ms 0 / 853760
+MORREU | /c/Users/guilh/AppData/Local/Temp/claude/0a824a9529cd4241/24746dd9-eb9a-4963-8d24-568976708863/scratchpad/g5/juncao_de_5_G(28,0.7)_sem_20_arestas_(adversario_cereja).json | CORTE 2 | codigo 124
+MORREU | /c/Users/guilh/AppData/Local/Temp/claude/0a824a9529cd4241/24746dd9-eb9a-4963-8d24-568976708863/scratchpad/g5/juncao_de_5_G(28,0.7)_sem_20_arestas.json | CORTE 2 | codigo 124
+MORREU | /c/Users/guilh/AppData/Local/Temp/claude/0a824a9529cd4241/24746dd9-eb9a-4963-8d24-568976708863/scratchpad/g5/juncao_de_5_G(28,0.7)_sem_20_arestas_(adversario_triangulo).json | CORTE 2 | codigo 124
+PEDACOS | juncao de 5 G(34,0.7) sem 20 arestas (adversario cereja) | inteiro | |W| 170 | SEL+X | omega direto - pedacos 50 DIFERENTE | consultas direto nao medido pedacos 436494 (particao 14365, B&B 422129) | razao NaN | pedacos 10, maior 33, cortes 40, ramos 1860 de 16384, memo 103 | ms 0 / 99
+MORREU | /c/Users/guilh/AppData/Local/Temp/claude/0a824a9529cd4241/24746dd9-eb9a-4963-8d24-568976708863/scratchpad/g5/juncao_de_5_G(30,0.75)_sem_20_arestas.json | CORTE 2 | codigo 124
+MORREU | /c/Users/guilh/AppData/Local/Temp/claude/0a824a9529cd4241/24746dd9-eb9a-4963-8d24-568976708863/scratchpad/g5/juncao_de_5_G(30,0.75)_sem_20_arestas_(adversario_cereja).json | CORTE 2 | codigo 124
+PEDACOS | juncao de 5 G(34,0.7) sem 20 arestas (adversario triangulo) | inteiro | |W| 170 | SEL+X | omega direto - pedacos 50 DIFERENTE | consultas direto nao medido pedacos 915523 (particao 14365, B&B 901158) | razao NaN | pedacos 10, maior 33, cortes 40, ramos 4592 de 6300, memo 198 | ms 0 / 194
+PEDACOS | juncao de 5 G(36,0.65) sem 20 arestas (adversario triangulo) | inteiro | |W| 180 | SEL+X | omega direto - pedacos 47 DIFERENTE | consultas direto nao medido pedacos 867641 (particao 16110, B&B 851531) | razao NaN | pedacos 5, maior 36, cortes 20, ramos 810 de 810, memo 144 | ms 0 / 124
+PEDACOS | juncao de 5 G(36,0.65) sem 20 arestas (adversario cereja) | inteiro | |W| 180 | SEL+X | omega direto - pedacos 48 DIFERENTE | consultas direto nao medido pedacos 5272072 (particao 16110, B&B 5255962) | razao NaN | pedacos 4, maior 72, cortes 14, ramos 128 de 128, memo 84 | ms 0 / 516
+PEDACOS | juncao de 5 G(34,0.7) sem 20 arestas | inteiro | |W| 170 | SEL+X | omega direto - pedacos 49 DIFERENTE | consultas direto nao medido pedacos 5138660 (particao 14365, B&B 5124295) | razao NaN | pedacos 10, maior 33, cortes 40, ramos 165888 de 165888, memo 1170 | ms 0 / 1717
+PEDACOS | juncao de 5 G(40,0.7) sem 20 arestas (adversario cereja) | inteiro | |W| 200 | SEL+X | omega direto - pedacos 50 DIFERENTE | consultas direto nao medido pedacos 1796301 (particao 19900, B&B 1776401) | razao NaN | pedacos 10, maior 39, cortes 45, ramos 9504 de 9504, memo 268 | ms 0 / 353
+PEDACOS | juncao de 5 G(40,0.7) sem 20 arestas (adversario triangulo) | inteiro | |W| 200 | SEL+X | omega direto - pedacos 50 DIFERENTE | consultas direto nao medido pedacos 1130633 (particao 19900, B&B 1110733) | razao NaN | pedacos 10, maior 39, cortes 45, ramos 4290 de 4290, memo 160 | ms 0 / 198
+PEDACOS | juncao de 5 plantado(30,0.7,9) sem 20 arestas (adversario cereja) | inteiro | |W| 150 | SEL+X | omega direto - pedacos 44 DIFERENTE | consultas direto nao medido pedacos 420008 (particao 11175, B&B 408833) | razao NaN | pedacos 5, maior 30, cortes 20, ramos 640 de 640, memo 118 | ms 0 / 79
+PEDACOS | juncao de 5 plantado(30,0.7,9) sem 20 arestas (adversario triangulo) | inteiro | |W| 150 | SEL+X | omega direto - pedacos 44 DIFERENTE | consultas direto nao medido pedacos 471978 (particao 11175, B&B 460803) | razao NaN | pedacos 5, maior 30, cortes 20, ramos 450 de 450, memo 112 | ms 0 / 87
+PEDACOS | juncao de 5 plantado(30,0.7,9) sem 20 arestas | inteiro | |W| 150 | SEL+X | omega direto - pedacos 44 DIFERENTE | consultas direto nao medido pedacos 7717167 (particao 11175, B&B 7705992) | razao NaN | pedacos 5, maior 30, cortes 20, ramos 65536 de 65536, memo 2500 | ms 1 / 1186
+PEDACOS | juncao de 5 G(36,0.65) sem 20 arestas | inteiro | |W| 180 | SEL+X | omega direto - pedacos 48 DIFERENTE | consultas direto nao medido pedacos 21790137 (particao 16110, B&B 21774027) | razao NaN | pedacos 5, maior 36, cortes 20, ramos 262144 de 262144, memo 4496 | ms 0 / 3518
+PEDACOS | juncao de 5 G(40,0.7) sem 20 arestas | inteiro | |W| 200 | SEL+X | omega direto - pedacos 50 DIFERENTE | consultas direto nao medido pedacos 17124831 (particao 19900, B&B 17104931) | razao NaN | pedacos 10, maior 39, cortes 45, ramos 1376256 de 1376256, memo 2474 | ms 0 / 11007
+MORREU | /c/Users/guilh/AppData/Local/Temp/claude/0a824a9529cd4241/24746dd9-eb9a-4963-8d24-568976708863/scratchpad/g5/juncao_de_5_G(30,0.75)_sem_20_arestas_(adversario_triangulo).json | CORTE 2 | codigo 124
+PEDACOS | juncao de 6 G(30,0.65) sem 20 arestas (adversario cereja) | inteiro | |W| 180 | SEL+X | omega direto - pedacos 48 DIFERENTE | consultas direto nao medido pedacos 804307 (particao 16110, B&B 788197) | razao NaN | pedacos 24, maior 27, cortes 116, ramos 23298048 de 23298048, memo 580 | ms 0 / 306609
+MORREU | /c/Users/guilh/AppData/Local/Temp/claude/0a824a9529cd4241/24746dd9-eb9a-4963-8d24-568976708863/scratchpad/g5/juncao_de_5_G(32,0.7)_sem_20_arestas.json | CORTE 2 | codigo 124
+PEDACOS | juncao de 6 G(30,0.65) sem 20 arestas (adversario triangulo) | inteiro | |W| 180 | SEL+X | omega direto - pedacos 48 DIFERENTE | consultas direto nao medido pedacos 560200 (particao 16110, B&B 544090) | razao NaN | pedacos 24, maior 27, cortes 116, ramos 25694208 de 25694208, memo 372 | ms 0 / 234385
+PEDACOS | juncao de 6 G(30,0.65) sem 20 arestas | inteiro | |W| 180 | SEL+X | omega direto - pedacos 48 DIFERENTE | consultas direto nao medido pedacos 4624591 (particao 16110, B&B 4608481) | razao NaN | pedacos 24, maior 27, cortes 116, ramos 52082688 de 52082688, memo 2670 | ms 0 / 627769
+MORREU | /c/Users/guilh/AppData/Local/Temp/claude/0a824a9529cd4241/24746dd9-eb9a-4963-8d24-568976708863/scratchpad/g5/juncao_de_5_G(32,0.7)_sem_20_arestas_(adversario_cereja).json | CORTE 2 | codigo 124
+PEDACOS | juncao de 6 plantado(32,0.7,10) sem 20 arestas | inteiro | |W| 192 | SEL+X | omega direto - pedacos 58 DIFERENTE | consultas direto nao medido pedacos 6416951 (particao 18336, B&B 6398615) | razao NaN | pedacos 6, maior 32, cortes 20, ramos 24576 de 24576, memo 1594 | ms 0 / 907
+PEDACOS | juncao de 6 plantado(32,0.7,10) sem 20 arestas (adversario cereja) | inteiro | |W| 192 | SEL+X | omega direto - pedacos 58 DIFERENTE | consultas direto nao medido pedacos 567384 (particao 18336, B&B 549048) | razao NaN | pedacos 6, maior 32, cortes 20, ramos 1024 de 1024, memo 124 | ms 0 / 108
+PEDACOS | juncao de 6 plantado(32,0.7,10) sem 20 arestas (adversario triangulo) | inteiro | |W| 192 | SEL+X | omega direto - pedacos 59 DIFERENTE | consultas direto nao medido pedacos 427323 (particao 18336, B&B 408987) | razao NaN | pedacos 6, maior 32, cortes 20, ramos 729 de 729, memo 76 | ms 0 / 89
+MORREU | /c/Users/guilh/AppData/Local/Temp/claude/0a824a9529cd4241/24746dd9-eb9a-4963-8d24-568976708863/scratchpad/g5/juncao_de_5_G(32,0.7)_sem_20_arestas_(adversario_triangulo).json | CORTE 2 | codigo 124
+MORREU | /c/Users/guilh/AppData/Local/Temp/claude/0a824a9529cd4241/24746dd9-eb9a-4963-8d24-568976708863/scratchpad/g5/juncao_de_6_G(28,0.7)_sem_20_arestas.json | CORTE 2 | codigo 124
+MORREU | /c/Users/guilh/AppData/Local/Temp/claude/0a824a9529cd4241/24746dd9-eb9a-4963-8d24-568976708863/scratchpad/g5/juncao_de_6_G(28,0.7)_sem_20_arestas_(adversario_cereja).json | CORTE 2 | codigo 124
+MORREU | /c/Users/guilh/AppData/Local/Temp/claude/0a824a9529cd4241/24746dd9-eb9a-4963-8d24-568976708863/scratchpad/g5/juncao_de_6_G(28,0.7)_sem_20_arestas_(adversario_triangulo).json | CORTE 2 | codigo 124
+MORREU | /c/Users/guilh/AppData/Local/Temp/claude/0a824a9529cd4241/24746dd9-eb9a-4963-8d24-568976708863/scratchpad/g5/juncao_de_6_G(32,0.7)_sem_20_arestas.json | CORTE 2 | codigo 124
+MORREU | /c/Users/guilh/AppData/Local/Temp/claude/0a824a9529cd4241/24746dd9-eb9a-4963-8d24-568976708863/scratchpad/g5/juncao_de_6_G(32,0.7)_sem_20_arestas_(adversario_cereja).json | CORTE 2 | codigo 124
+MORREU | /c/Users/guilh/AppData/Local/Temp/claude/0a824a9529cd4241/24746dd9-eb9a-4963-8d24-568976708863/scratchpad/g5/juncao_de_6_G(32,0.7)_sem_20_arestas_(adversario_triangulo).json | CORTE 2 | codigo 124
+PEDACOS | juncao de 8 G(24,0.65) sem 20 arestas (adversario cereja) | inteiro | |W| 192 | SEL+X | omega direto - pedacos 64 DIFERENTE | consultas direto nao medido pedacos 211142 (particao 18336, B&B 192806) | razao NaN | pedacos 24, maior 22, cortes 108, ramos 3133440 de 3133440, memo 203 | ms 0 / 30056
+PEDACOS | juncao de 8 G(24,0.65) sem 20 arestas (adversario triangulo) | inteiro | |W| 192 | SEL+X | omega direto - pedacos 63 DIFERENTE | consultas direto nao medido pedacos 166084 (particao 18336, B&B 147748) | razao NaN | pedacos 24, maior 22, cortes 108, ramos 2560000 de 2560000, memo 153 | ms 0 / 22158
+MORREU | /c/Users/guilh/AppData/Local/Temp/claude/0a824a9529cd4241/24746dd9-eb9a-4963-8d24-568976708863/scratchpad/g5/juncao_de_7_G(20,0.7)_sem_20_arestas.json | CORTE 2 | codigo 124
+
+<--- Last few GCs --->
+
+[23968:00000235D8A46000]   956690 ms: Scavenge (during sweeping) 4093.3 (4096.6) -> 4092.3 (4096.6) MB, pooled: 0.0 MB, 2.75 / 0.00 ms (average mu = 0.329, current mu = 0.305) allocation failure; 
+[23968:00000235D8A46000]   957740 ms: Incremental Mark-Compact (reduce) 4092.4 (4096.6) -> 4092.2 (4095.6) MB, pooled: 0.0 MB, 997.92 / 0.00 ms (+ 0.9 ms in 1 steps since start of marking, biggest step 0.9 ms, walltime since start of marking 1008 ms) (ave
+FATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory
+----- Native stack trace -----
+
+ 1: 00007FF707619891 node::OnFatalError+1409
+ 2: 00007FF7083E8B01 v8::Function::NewInstance+577
+ 3: 00007FF7081CCE57 EVP_PKEY_asn1_set_public_check+504087
+ 4: 00007FF7081CAA1D EVP_PKEY_asn1_set_public_check+494813
+ 5: 00007FF7081CA167 EVP_PKEY_asn1_set_public_check+492583
+ 6: 00007FF708267F42 v8::Unlocker::~Unlocker+10290
+ 7: 00007FF707D7F658 v8::String::Value::~Value+165000
+ 8: 000002359FE7F43A 
+MORREU | /c/Users/guilh/AppData/Local/Temp/claude/0a824a9529cd4241/24746dd9-eb9a-4963-8d24-568976708863/scratchpad/g5/juncao_de_7_G(20,0.7)_sem_20_arestas_(adversario_triangulo).json | CORTE 2 | codigo 134
+MORREU | /c/Users/guilh/AppData/Local/Temp/claude/0a824a9529cd4241/24746dd9-eb9a-4963-8d24-568976708863/scratchpad/g5/juncao_de_7_G(20,0.7)_sem_20_arestas_(adversario_cereja).json | CORTE 2 | codigo 124
+MORREU | /c/Users/guilh/AppData/Local/Temp/claude/0a824a9529cd4241/24746dd9-eb9a-4963-8d24-568976708863/scratchpad/g5/juncao_de_7_G(26,0.7)_sem_20_arestas.json | CORTE 2 | codigo 124
+MORREU | /c/Users/guilh/AppData/Local/Temp/claude/0a824a9529cd4241/24746dd9-eb9a-4963-8d24-568976708863/scratchpad/g5/juncao_de_7_G(26,0.7)_sem_20_arestas_(adversario_cereja).json | CORTE 2 | codigo 124
+PEDACOS | juncao de 8 G(24,0.65) sem 20 arestas | inteiro | |W| 192 | SEL+X | omega direto - pedacos 64 DIFERENTE | consultas direto nao medido pedacos 717887 (particao 18336, B&B 699551) | razao NaN | pedacos 24, maior 22, cortes 108, ramos 128894976 de 128894976, memo 614 | ms 1 / 731306
+
+<--- Last few GCs --->
+
+[20200:000002118FAA9000]  1076170 ms: Scavenge (during sweeping) 4093.6 (4098.1) -> 4091.7 (4098.3) MB, pooled: 0.2 MB, 1.88 / 0.00 ms (average mu = 0.099, current mu = 0.021) allocation failure; 
+[20200:000002118FAA9000]  1076729 ms: Mark-Compact 4093.6 (4098.3) -> 4091.6 (4098.1) MB, pooled: 0.5 MB, 558.36 / 0.00 ms (average mu = 0.057, current mu = 0.013) allocation failure; scavenge might not succeed
+
+FATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory
+----- Native stack trace -----
+
+ 1: 00007FF707619891 node::OnFatalError+1409
+ 2: 00007FF7083E8B01 v8::Function::NewInstance+577
+ 3: 00007FF7081CCE57 EVP_PKEY_asn1_set_public_check+504087
+ 4: 00007FF7081CAA1D EVP_PKEY_asn1_set_public_check+494813
+ 5: 00007FF7081E744A v8::internal::StrongRootAllocatorBase::deallocate_impl+45626
+ 6: 00007FF7081E88E3 v8::internal::StrongRootAllocatorBase::deallocate_impl+50899
+ 7: 00007FF7081E84F3 v8::internal::StrongRootAllocatorBase::deallocate_impl+49891
+ 8: 00007FF7081F9E30 v8::internal::StrongRootAllocatorBase::deallocate_impl+121888
+ 9: 00007FF707D7FB62 v8::String::Value::~Value+166290
+10: 00000211B80FF43A 
+MORREU | /c/Users/guilh/AppData/Local/Temp/claude/0a824a9529cd4241/24746dd9-eb9a-4963-8d24-568976708863/scratchpad/g5/juncao_de_7_G(26,0.7)_sem_20_arestas_(adversario_triangulo).json | CORTE 2 | codigo 134

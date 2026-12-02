@@ -159,9 +159,25 @@ eliminar com largura pequena). Para DIMACS e grafos gerais: os resolvedores publ
 
 ## 8. O que está aberto
 
-1. **Etapa 4 com o número de uma aresta** (W = N(u) ∩ N(v)), e não W = V. As notas das §86–§88 pedem isso.
-2. **Um critério de corte que dependa do grafo**, por exemplo pela fração de ausências com até c vizinhos comuns
-   (M251, nota do revisor).
+1. ~~**Etapa 4 com o número de uma aresta** (W = N(u) ∩ N(v)), e não W = V.~~ Feito no mesmo dia, na §89 de
+   `claims-certas`: a aresta vê a junção quase como W = V, e achar ω pelas arestas custa mais que por W = V em 65 de 65
+   comparáveis. O ganho mora no critério de corte (item 2), não na escala.
+2. ~~**Um critério de corte que dependa do grafo**, por exemplo pela fração de ausências com até c vizinhos comuns
+   (M251, nota do revisor).~~ Feito no mesmo dia, na §90 de `claims-certas`: escolher c pelos bits da §84 erra nas
+   peças G(30,0.7); com um teto de ramos, acaba nos 70 e em 17 dos 18, igual ao melhor c fixo em 68 de 70 e 16 de 17.
+   O teto foi ajustado nos mesmos grafos. Fora da amostra (§91, 2026-12-01, 48 grafos novos em que o melhor c é 1 ou 2
+   em 42), a v2 acaba nos 48. O erro vem da cota de Moon–Moser na estimativa de ramos, não da poda. Corrigido pela §92
+   (`c92/r91.txt`): a morte de c = 1 nos triângulos de 5 G(30,0.7) era do pivô do Bron–Kerbosch de maximais (OP-1046),
+   e com ela a v2 fica no melhor c fixo em 44, com maior perda 1239.3356 e pior caso acima do oráculo. Na §92 a
+   premissa do freio novo (OP-1045) caiu. A v3, que mantém o teto 30 e só conta exato, acaba em todos os 46 (dos 48
+   grafos novos) em que algum c fixo acaba, fica no melhor c fixo em 44 e nunca custa mais que a v2; o critério de
+   morte da OP-1045 é ambíguo num grafo (M277). O que sobra: os bits erram (perda máxima 30.0302), e o teto 30 é frouxo em
+   tempo (na M275, 2^28.21 ramos levaram 1825717 ms com 231252 consultas).
+   Na §93 (2026-12-02, 24 grafos novos escolhidos onde o teto morde), o teto se mostrou necessário neste conjunto: sem ele a regra (maior bits)
+   escolhe outro c em 11 e, em 4, um c com 2^30.6 a 2^35.7 ramos contados que não acaba nem com 2700 s, onde a v3
+   acaba (M281). A v4 (recontar até 2^22 o componente que parou em 2^20) conserta dois grafos da §90, mas não mudou
+   nenhuma escolha nos 24, e a estimativa dela levou de 158513 a 247855 ms na amostra; fica a v3 ([juizo], discutível:
+   a v4 não perdeu em nenhum). Os dados põem o teto necessário entre 27.28 e 30.6, só quanto a acabar.
 3. **Struction + descida contra o adversário** da §87: não foi medido.
 4. O número do `Z:12:16:5` na descida (M215).
 5. **Mudar a rede, não só juntar estados** (estado de 11-10 §8.1): a única porta que o posto do corte fixo deixou.

@@ -1,0 +1,60 @@
+
+<--- Last few GCs --->
+
+[13112:00000161048CA000]   916701 ms: Scavenge (during sweeping) 4093.6 (4098.1) -> 4091.6 (4098.3) MB, pooled: 0.2 MB, 2.92 / 0.00 ms (average mu = 0.096, current mu = 0.012) allocation failure; 
+[13112:00000161048CA000]   917888 ms: Mark-Compact 4093.6 (4098.3) -> 4091.6 (4098.1) MB, pooled: 0.5 MB, 1185.71 / 0.00 ms (average mu = 0.053, current mu = 0.012) allocation failure; scavenge might not succeed
+
+FATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory
+----- Native stack trace -----
+
+ 1: 00007FF707619891 node::OnFatalError+1409
+ 2: 00007FF7083E8B01 v8::Function::NewInstance+577
+ 3: 00007FF7081CCE57 EVP_PKEY_asn1_set_public_check+504087
+ 4: 00007FF7081CAA1D EVP_PKEY_asn1_set_public_check+494813
+ 5: 00007FF7081E744A v8::internal::StrongRootAllocatorBase::deallocate_impl+45626
+ 6: 00007FF7081E88E3 v8::internal::StrongRootAllocatorBase::deallocate_impl+50899
+ 7: 00007FF7081E84F3 v8::internal::StrongRootAllocatorBase::deallocate_impl+49891
+ 8: 00007FF7081F9E30 v8::internal::StrongRootAllocatorBase::deallocate_impl+121888
+ 9: 00007FF707D7FB62 v8::String::Value::~Value+166290
+10: 000001612CF3F43A 
+MORREU | /c/Users/guilh/AppData/Local/Temp/claude/0a824a9529cd4241/24746dd9-eb9a-4963-8d24-568976708863/scratchpad/rC/juncao_de_5_G(30,0.75)_sem_20_arestas_(adversario_triangulo).json | CORTE 2 | codigo 134
+
+<--- Last few GCs --->
+
+[26068:00000200034BC000]   919425 ms: Scavenge (during sweeping) 4093.7 (4098.1) -> 4091.7 (4098.3) MB, pooled: 0.2 MB, 3.01 / 0.00 ms (average mu = 0.133, current mu = 0.009) allocation failure; 
+[26068:00000200034BC000]   920439 ms: Mark-Compact 4093.7 (4098.3) -> 4091.7 (4098.1) MB, pooled: 0.5 MB, 1012.53 / 0.00 ms (average mu = 0.078, current mu = 0.010) allocation failure; scavenge might not succeed
+
+FATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory
+----- Native stack trace -----
+
+ 1: 00007FF707619891 node::OnFatalError+1409
+ 2: 00007FF7083E8B01 v8::Function::NewInstance+577
+ 3: 00007FF7081CCE57 EVP_PKEY_asn1_set_public_check+504087
+ 4: 00007FF7081CAA1D EVP_PKEY_asn1_set_public_check+494813
+ 5: 00007FF7081E744A v8::internal::StrongRootAllocatorBase::deallocate_impl+45626
+ 6: 00007FF7081E88E3 v8::internal::StrongRootAllocatorBase::deallocate_impl+50899
+ 7: 00007FF7081E84F3 v8::internal::StrongRootAllocatorBase::deallocate_impl+49891
+ 8: 00007FF7081F9E30 v8::internal::StrongRootAllocatorBase::deallocate_impl+121888
+ 9: 00007FF707D7FB62 v8::String::Value::~Value+166290
+10: 000002002BBBF43A 
+MORREU | /c/Users/guilh/AppData/Local/Temp/claude/0a824a9529cd4241/24746dd9-eb9a-4963-8d24-568976708863/scratchpad/rC/juncao_de_5_G(30,0.75)_sem_20_arestas_(adversario_cereja).json | CORTE 2 | codigo 134
+
+<--- Last few GCs --->
+
+[5556:0000025E9F1BB000]   938584 ms: Mark-Compact 4093.7 (4098.3) -> 4091.7 (4098.3) MB, pooled: 0.0 MB, 819.12 / 0.00 ms (average mu = 0.188, current mu = 0.028) allocation failure; scavenge might not succeed
+[5556:0000025E9F1BB000]   939395 ms: Mark-Compact 4093.7 (4098.3) -> 4091.7 (4098.3) MB, pooled: 0.0 MB, 809.87 / 0.00 ms (average mu = 0.102, current mu = 0.001) allocation failure; scavenge might not succeed
+
+FATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory
+----- Native stack trace -----
+
+ 1: 00007FF707619891 node::OnFatalError+1409
+ 2: 00007FF7083E8B01 v8::Function::NewInstance+577
+ 3: 00007FF7081CCE57 EVP_PKEY_asn1_set_public_check+504087
+ 4: 00007FF7081CAA1D EVP_PKEY_asn1_set_public_check+494813
+ 5: 00007FF7081E744A v8::internal::StrongRootAllocatorBase::deallocate_impl+45626
+ 6: 00007FF7081E88E3 v8::internal::StrongRootAllocatorBase::deallocate_impl+50899
+ 7: 00007FF7081E84F3 v8::internal::StrongRootAllocatorBase::deallocate_impl+49891
+ 8: 00007FF7081F9E30 v8::internal::StrongRootAllocatorBase::deallocate_impl+121888
+ 9: 00007FF707D7FB62 v8::String::Value::~Value+166290
+10: 0000025EC77FF43A 
+MORREU | /c/Users/guilh/AppData/Local/Temp/claude/0a824a9529cd4241/24746dd9-eb9a-4963-8d24-568976708863/scratchpad/rC/juncao_de_5_G(30,0.75)_sem_20_arestas.json | CORTE 2 | codigo 134

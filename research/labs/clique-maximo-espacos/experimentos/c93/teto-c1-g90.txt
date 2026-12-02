@@ -1,0 +1,3 @@
+PEDACOS | juncao de 6 G(30,0.7) sem 20 arestas | inteiro | |W| 180 | SEL+X | omega direto - pedacos 54 DIFERENTE | consultas direto nao medido pedacos 5246232 (particao 16110, B&B 5230122) | razao NaN | pedacos 24, maior 27, cortes 104, ramos 38213120 de 38213120, memo 2562 | ms 0 / 250135
+PEDACOS | juncao de 8 G(30,0.7) sem 20 arestas (adversario triangulo) | inteiro | |W| 240 | SEL+X | omega direto - pedacos 72 DIFERENTE | consultas direto nao medido pedacos 555747 (particao 28680, B&B 527067) | razao NaN | pedacos 32, maior 27, cortes 132, ramos 163005696 de 163005696, memo 283 | ms 0 / 920043
+MORREU | /c/Users/guilh/AppData/Local/Temp/claude/d3222fb37841e3f4/24746dd9-eb9a-4963-8d24-568976708863/scratchpad/e89/g2/juncao_de_8_G(30,0.7)_sem_20_arestas.json | codigo 1

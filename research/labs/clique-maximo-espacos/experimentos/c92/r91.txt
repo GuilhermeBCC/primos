@@ -1,0 +1,8 @@
+TROCA | juncao de 5 G(30,0.7) sem 20 arestas (adversario triangulo) | c=1: j91 tempo -> 741199
+REVER91 | v3 (dentro da amostra) | escolhas 48 | igual ao melhor fixo em 46 | maior razao 2.7363 (juncao de 4 G(45,0.6) sem 20 arestas (adversario cereja)) | pior caso 144046621 (juncao de 5 G(45,0.65) sem 20 arestas)
+REVER91 | v3 muda: juncao de 5 G(30,0.7) sem 20 arestas (adversario cereja): v2 c=0 custa 332715061, v3 c=1 custa 22875548
+REVER91 | v3 muda: juncao de 5 G(30,0.7) sem 20 arestas (adversario triangulo): v2 c=0 custa 918594341, v3 c=1 custa 741199
+REVER91 | v1 | acaba 48 | igual ao melhor fixo 46 | maior razao 2.7363 (juncao de 4 G(45,0.6) sem 20 arestas (adversario cereja)) | pior caso 144046621
+REVER91 | melhor c fixo: c=0 em 5, c=1 em 31, c=2 em 12 | grafos sem acabar: c=0 2, c=1 0, c=2 9
+REVER91 | v2 contra (custa menos/igual/custa mais): c0 40/8/0, c1 13/31/4, c2 13/35/0, v1 0/46/2
+REVER91 | grafos 48 | v2 igual ao melhor fixo em 44 | maior razao da v2 1239.3356 (juncao de 5 G(30,0.7) sem 20 arestas (adversario triangulo)) | pior caso: v2 918594341 (juncao de 5 G(30,0.7) sem 20 arestas (adversario triangulo)), melhor fixo por grafo 144046621 (juncao de 5 G(45,0.65) sem 20 arestas)

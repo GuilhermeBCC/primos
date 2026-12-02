@@ -1,0 +1,55 @@
+PEDACOS | juncao de 7 G(20,0.7) sem 20 arestas | inteiro | |W| 140 | SEL+X | omega direto - pedacos 56 DIFERENTE | consultas direto nao medido pedacos 231252 (particao 9730, B&B 221522) | razao NaN | pedacos 35, maior 16, cortes 104, ramos 311040000 de 311040000, memo 581 | ms 0 / 1825717
+C:\Users\guilh\projects\javascript\primos\research\labs\clique-maximo-espacos\experimentos\aresta-pedacos-exato.js:122
+const teto = f => { try { return f(); } catch (e) { if (e.constructor.name !== "Teto") throw e; return { w: "-", q: ">" + (process.env.CAP || 1.3e11), qPart: "-", qBB: "-", pedacos: "-", maior: "-", Fx: "-", ramos: "-", ramosPossiveis: "-", memo: "-" }; } }; // CAP de literatura-consultas.js
+                                                                                       ^
+
+RangeError: Invalid array length
+    at Array.push (<anonymous>)
+    at rec (C:\Users\guilh\projects\javascript\primos\research\labs\clique-maximo-espacos\experimentos\aresta-pedacos-exato.js:91:64)
+    at rec (C:\Users\guilh\projects\javascript\primos\research\labs\clique-maximo-espacos\experimentos\aresta-pedacos-exato.js:95:9)
+    at rec (C:\Users\guilh\projects\javascript\primos\research\labs\clique-maximo-espacos\experimentos\aresta-pedacos-exato.js:95:9)
+    at rec (C:\Users\guilh\projects\javascript\primos\research\labs\clique-maximo-espacos\experimentos\aresta-pedacos-exato.js:95:9)
+    at rec (C:\Users\guilh\projects\javascript\primos\research\labs\clique-maximo-espacos\experimentos\aresta-pedacos-exato.js:95:9)
+    at rec (C:\Users\guilh\projects\javascript\primos\research\labs\clique-maximo-espacos\experimentos\aresta-pedacos-exato.js:95:9)
+    at rec (C:\Users\guilh\projects\javascript\primos\research\labs\clique-maximo-espacos\experimentos\aresta-pedacos-exato.js:95:9)
+    at rec (C:\Users\guilh\projects\javascript\primos\research\labs\clique-maximo-espacos\experimentos\aresta-pedacos-exato.js:95:9)
+    at rec (C:\Users\guilh\projects\javascript\primos\research\labs\clique-maximo-espacos\experimentos\aresta-pedacos-exato.js:95:9)
+
+Node.js v26.7.0
+MORREU | /c/Users/guilh/AppData/Local/Temp/claude/0a824a9529cd4241/24746dd9-eb9a-4963-8d24-568976708863/scratchpad/rB/juncao_de_5_G(30,0.75)_sem_20_arestas_(adversario_triangulo).json | CORTE 1 | codigo 1
+C:\Users\guilh\projects\javascript\primos\research\labs\clique-maximo-espacos\experimentos\aresta-pedacos-exato.js:122
+const teto = f => { try { return f(); } catch (e) { if (e.constructor.name !== "Teto") throw e; return { w: "-", q: ">" + (process.env.CAP || 1.3e11), qPart: "-", qBB: "-", pedacos: "-", maior: "-", Fx: "-", ramos: "-", ramosPossiveis: "-", memo: "-" }; } }; // CAP de literatura-consultas.js
+                                                                                       ^
+
+RangeError: Invalid array length
+    at Array.push (<anonymous>)
+    at rec (C:\Users\guilh\projects\javascript\primos\research\labs\clique-maximo-espacos\experimentos\aresta-pedacos-exato.js:91:64)
+    at rec (C:\Users\guilh\projects\javascript\primos\research\labs\clique-maximo-espacos\experimentos\aresta-pedacos-exato.js:95:9)
+    at rec (C:\Users\guilh\projects\javascript\primos\research\labs\clique-maximo-espacos\experimentos\aresta-pedacos-exato.js:95:9)
+    at rec (C:\Users\guilh\projects\javascript\primos\research\labs\clique-maximo-espacos\experimentos\aresta-pedacos-exato.js:95:9)
+    at rec (C:\Users\guilh\projects\javascript\primos\research\labs\clique-maximo-espacos\experimentos\aresta-pedacos-exato.js:95:9)
+    at rec (C:\Users\guilh\projects\javascript\primos\research\labs\clique-maximo-espacos\experimentos\aresta-pedacos-exato.js:95:9)
+    at rec (C:\Users\guilh\projects\javascript\primos\research\labs\clique-maximo-espacos\experimentos\aresta-pedacos-exato.js:95:9)
+    at rec (C:\Users\guilh\projects\javascript\primos\research\labs\clique-maximo-espacos\experimentos\aresta-pedacos-exato.js:95:9)
+    at rec (C:\Users\guilh\projects\javascript\primos\research\labs\clique-maximo-espacos\experimentos\aresta-pedacos-exato.js:95:9)
+
+Node.js v26.7.0
+MORREU | /c/Users/guilh/AppData/Local/Temp/claude/0a824a9529cd4241/24746dd9-eb9a-4963-8d24-568976708863/scratchpad/rB/juncao_de_5_G(30,0.75)_sem_20_arestas_(adversario_cereja).json | CORTE 1 | codigo 1
+C:\Users\guilh\projects\javascript\primos\research\labs\clique-maximo-espacos\experimentos\aresta-pedacos-exato.js:122
+const teto = f => { try { return f(); } catch (e) { if (e.constructor.name !== "Teto") throw e; return { w: "-", q: ">" + (process.env.CAP || 1.3e11), qPart: "-", qBB: "-", pedacos: "-", maior: "-", Fx: "-", ramos: "-", ramosPossiveis: "-", memo: "-" }; } }; // CAP de literatura-consultas.js
+                                                                                       ^
+
+RangeError: Invalid array length
+    at Array.push (<anonymous>)
+    at rec (C:\Users\guilh\projects\javascript\primos\research\labs\clique-maximo-espacos\experimentos\aresta-pedacos-exato.js:91:64)
+    at rec (C:\Users\guilh\projects\javascript\primos\research\labs\clique-maximo-espacos\experimentos\aresta-pedacos-exato.js:95:9)
+    at rec (C:\Users\guilh\projects\javascript\primos\research\labs\clique-maximo-espacos\experimentos\aresta-pedacos-exato.js:95:9)
+    at rec (C:\Users\guilh\projects\javascript\primos\research\labs\clique-maximo-espacos\experimentos\aresta-pedacos-exato.js:95:9)
+    at rec (C:\Users\guilh\projects\javascript\primos\research\labs\clique-maximo-espacos\experimentos\aresta-pedacos-exato.js:95:9)
+    at rec (C:\Users\guilh\projects\javascript\primos\research\labs\clique-maximo-espacos\experimentos\aresta-pedacos-exato.js:95:9)
+    at rec (C:\Users\guilh\projects\javascript\primos\research\labs\clique-maximo-espacos\experimentos\aresta-pedacos-exato.js:95:9)
+    at rec (C:\Users\guilh\projects\javascript\primos\research\labs\clique-maximo-espacos\experimentos\aresta-pedacos-exato.js:95:9)
+    at rec (C:\Users\guilh\projects\javascript\primos\research\labs\clique-maximo-espacos\experimentos\aresta-pedacos-exato.js:95:9)
+
+Node.js v26.7.0
+MORREU | /c/Users/guilh/AppData/Local/Temp/claude/0a824a9529cd4241/24746dd9-eb9a-4963-8d24-568976708863/scratchpad/rB/juncao_de_5_G(30,0.75)_sem_20_arestas.json | CORTE 1 | codigo 1

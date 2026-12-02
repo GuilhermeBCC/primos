@@ -4,7 +4,7 @@ tipo_documento: estudo.relatorio
 estado_documental: rascunho
 autoria: Guilherme Farias Lima
 criado_em: 2026-11-03
-atualizado_em: 2026-11-27
+atualizado_em: 2026-11-30
 tipo_enunciado: resultado_computacional
 estado_epistemico: em_teste
 rigor: R1
@@ -3585,8 +3585,843 @@ teria de depender do grafo (por exemplo, da densidade das peças). Não testado.
 >   - A coluna c = 0 usa `ROTULOS`, e por isso difere da coluna "por pedaços" da §87.
 >   - O `r88.js` quebra no fim. As células "tempo" foram montadas à mão a partir das linhas `MORREU` de `p88.txt`.
 
+## 89. Etapa 4 por aresta: ω pelo número de cada aresta (acréscimo de 2026-11-30)
+
+Pedido do dono em chat, 2026-11-30 ("Etapa 4 por aresta"). As notas dos revisores das §86, §87 e §88 dizem que aqueles
+testes eram de ω(V), com W = V, e que o caso por aresta ficou pendente. Esta seção faz esse caso.
+
+**O método.** Pela identidade da aresta (`aresta-pascal-vizinhanca` §1), os cliques que contêm uv são {u, v} ∪ K, com K
+clique de G[W], W = N(u) ∩ N(v). Então ω(G) = 2 + max sobre as arestas de ω(G[W]). O script novo é
+`experimentos/aresta-por-aresta.js`.
+- **Escopo `ordem`:** ordem de degenerescência; na aresta ab com a antes de b, W = vizinhos comuns depois de b. Cada clique
+  aparece uma vez só, na aresta dos seus dois primeiros vértices.
+- **Escopo `todas`:** W = N(u) ∩ N(v) inteiro, o número da aresta ao pé da letra.
+- **ω(W) por `pedacos`** (`porPedacos` da §86, com o corte da §84, c = 0) ou **`direto`** (o mesmo SEL+X em G[W]).
+- As arestas vão em ordem de |W| decrescente. Quando |W| + 2 ≤ melhor, as seguintes não ganham, e o laço para. Cada ω(W)
+  recebe lb = melhor − 2.
+- **Régua da §74.** A leitura do grafo inteiro conta uma vez, C(n, 2). Cada ω(W) conta as suas leituras, como na §86: a
+  partição relê os pares de W, e o B&B relê adj na preparação. Isso conta a mais, contra o método.
+
+**Mudanças em scripts antigos.** `literatura-consultas.js` ganhou lb opcional em STD e SEL+X, com padrão 0, e
+`aresta-pedacos-exato.js` ganhou lb opcional e `module.exports`. Sem lb, nada muda:
+- `CONFERE=1 node literatura-consultas.js` dá "117 de 117";
+- `CONFERE=1 node aresta-pedacos-exato.js` dá "500 de 500 (com cortes entre pedacos em 449)";
+- `G(100,0.75)` inteiro por pedaços dá 799807, o mesmo de `p85-70.txt`.
+
+**Conferência.** `CONFERE=1 node aresta-por-aresta.js` dá "pedacos/todas 600 de 600, pedacos/ordem 600 de 600,
+direto/todas 600 de 600, direto/ordem 600 de 600" contra força bruta (n de 1 a 14). Dá o mesmo com `CORTE=2` e com `MET=STD`.
+O controle quebrado `MUTANTE=1` (o escopo `ordem` pula um vizinho) cai para "pedacos/ordem 300 de 600" e "direto/ordem 300
+de 600".
+
+**Como se mediu.** Os 70 da §79 (`c81/g2`) e os 12 adversários da §87 (`c81/g3`). O comando foi `sh c89/rodar.sh <modo>
+ordem <saída>`, com `CAP=CAPT=2e10`, `timeout 2700` (segundos) e 10 processos. **A medida principal é do escopo `ordem`**, cujo
+W é menor, o que favorece o método. O escopo `todas` (o número da aresta ao pé da letra) ficou de fora da rodada:
+- no pior grafo da §86 ele não acabou em 600 s (`c89/teste-todas-600s.txt`, vazio, o que não separa lentidão de falha);
+- em dois grafos baratos (`c89/todas-2grafos.txt`), por pedaços custa 14024905 em G(70,0.7) e 28147296 na junção de
+  9 Grötzsch (sementes 1 e 5), contra 1499264 e 5692960 no escopo `ordem` (9.4 e 4.9 vezes, pelo revisor).
+
+As saídas estão em `experimentos/c89/`:
+- `p89-ped.txt` e `p89-dir.txt`;
+- a junção com W = V por pedaços (§86, §87) e com SEL+X direto (§82, §87), em `j89.txt` (`node juntar.js`);
+- as contagens em `r89.txt` (`node resumo89.js`);
+- as linhas de referência copiadas de `c81`: `p85-70.txt`, `p85-6.txt`, `p87-ped.txt`, `p87-dir.txt` e `lit.txt`.
+
+### 89a. O corte, no W de cada aresta, vê o que não vê em W = V?
+
+`node aresta-por-aresta.js local <json>` usa 100 arestas sorteadas (`rng(17)`), cada uma com W inteiro. Ele compara a
+partição da §84 em W com a de W = V, sem B&B. As saídas são `c89/local-g2.txt`, `c89/local-g3.txt` e `c89/rl-g2.txt`. A
+medida é a fração fora do maior pedaço: na aresta, a razão das médias (fora médio ÷ |W| médio, e não a média das razões);
+no grafo, (n − maior) / n. O W do diagnóstico é o inteiro (escopo `todas`), e não o W do escopo `ordem` medido na 89b.
+
+| grafo (c = 0) | W = V | média nas arestas | arestas que partem |
+|---|---|---|---|
+| 6 plantado(40,0.7,11), controle | 0.833 | 0.813 | 100 |
+| 6 plantado, cereja | 0.000 | 0.105 | 84 |
+| 6 plantado, triângulo | 0.000 | 0.046 | 76 |
+| 6 G(40,0.7), cereja | 0.000 | 0.078 | 81 |
+| 4 plantado(50,0.7,13), cereja | 0.000 | 0.040 | 28 |
+| 8 G(30,0.7), cereja | 0.271 | 0.356 | 100 |
+| junção de 3 H_4 (dos 70) | 0.000 | 0.272 | 87 |
+
+**M252.** Pela fração fora do maior pedaço, que é o que o diagnóstico mede, nos 70 a aresta vê quase o mesmo que o grafo
+inteiro. Fora a junção de 3 H_4, a diferença entre as duas frações é no máximo 0.091, e a da aresta é maior em 31 dos 70
+(`node -e` sobre `rl-g2.txt`). A junção de 3 H_4 é a única exceção: 0 no grafo e 0.272 nas arestas. Ali a visão extra não
+paga: por aresta com pedaços custa 13204218, contra 4491207 de W = V, 2.9400 vezes (`j89.txt`).
+
+**M253.** Com o adversário e c = 0, a aresta vê um pouco mais que o grafo: de 0.036 a 0.356, contra 0 a 0.271. Mas fica
+longe dos controles, que vão de 0.563 a 0.814. Com c = 2, as duas visões dão quase o mesmo em todos os 18 grafos, com ou sem
+adversário (`local-g3.txt`).
+
+### 89b. Quanto custa achar ω pelas arestas
+
+Escopo `ordem`, SEL+X, consultas (`j89.txt`). "tempo" = passou de 2700 s; "> 2e10" = passou do `CAPT`. As células da coluna
+SEL+X que vêm de `lit.txt` (§82) usaram `CAP=1.3e11`, e o `j89.txt` as escreve como "> 2e10".
+
+| grafo | ω | por aresta + pedaços | por aresta + direto | W = V por pedaços | SEL+X direto |
+|---|---|---|---|---|---|
+| junção pura de 10 Grötzsch (sem arestas tiradas) | 20 | 6051660 | 1191919230 | 9595 | 582168421 |
+| 12 Grötzsch (esta e as seguintes: sem 20 arestas) | 24 | 15350990 | 17294224408 | 18964 | 14286191450 |
+| 15 Grötzsch | 30 | tempo | > 2e10 | 21680 | > 1.3e11 |
+| 6 plantado(40,0.7,11) | 69 | 308388922 | 4130139115 | 9362938 | 82283385 |
+| 4 plantado(50,0.7,13) | 50 | 534671999 | 860796758 | 504637350 | 13300349 |
+| 6 G(40,0.7) | 60 | 775993483 | > 2e10 | 151094 | > 1.3e11 |
+| 6 G(30,0.7) | 54 | 3592055306 | 3815699278 | 204011114 | 4665526211 |
+| 8 G(30,0.7) | 72 | tempo | > 2e10 | 36232219 | 127835305353 |
+| G(100,0.85) | 24 | 486521024 | 22261683 | 1295175 | 1353039 |
+| 6 plantado, cereja | 71 | > 2e10 | 3137279524 | 446952229 | 137068379 |
+| 6 G(40,0.7), cereja | – | > 2e10 | > 2e10 | > 2e10 | > 2e10 |
+
+ω igual ao de referência em todo grafo e método que terminou (`j89.txt`: "omega diverge em 0").
+
+**M254.** Nos 65 dos 70 em que os dois terminaram, por aresta com pedaços fica acima do ω por pedaços em W = V em todos:
+a razão vai de 1.060 (junção de 4 plantado(50,0.7,13)) a 5136, com mediana 630.7 (`r89.txt`). É medida sobre estes grafos
+fixos, não regra. Em 5 dos 70 ele não acaba em 2700 s (15 e 16
+Grötzsch, 4, 7 e 8 G(30,0.7)), e W = V acaba em todos. O maior valor medido é 3592055306, contra 504637350 de W = V.
+
+**M255.** Contra o SEL+X direto, por aresta com pedaços fica abaixo em 43 dos 64 em que os dois terminaram, com razão
+mediana 0.07166. Ele acaba na junção de 6 G(40,0.7), em que o SEL+X passa de 1.3e11. Esse ganho vem da partição, que W = V
+também tem (M254), e não da aresta: por aresta com direto fica **acima** do SEL+X em 56 dos 60, com mediana 4.210, e não
+acaba em 10 dos 70. Fica abaixo em 4 (razão mínima 0.7654). O "56 dos 60" depende da régua: ver a nota do revisor.
+
+**M256.** Com o adversário fica pior. Por aresta com pedaços passa de 2e10 em 10 dos 12. Nos 2 que acabam, custa de 63.00
+a 84.16 vezes W = V. Por aresta com direto acaba em 8 dos 12, sempre acima do SEL+X (de 3.755 a 80.42 vezes).
+
+**M257.** [juizo, com a medida ao lado] Onde vai o custo: a poda |W| + 2 ≤ melhor deixa passar muitas arestas. A fração
+de arestas avaliadas vai de 0.288 a 0.727, com mediana 0.649, nos 67 que terminaram: 65 dos 70 e 2 dos 12 adversários
+(`node -e` sobre `p89-ped.txt`). Cada uma
+refaz a partição e a preparação do B&B em W. Olhar pela aresta repete, milhares de vezes, a decomposição que W = V faz uma
+vez só. Nos 5 que estouram o tempo, o relógio vai para a partição e a enumeração dos ramos, que não são consultas. Não
+medido: nos de 15 e 16 Grötzsch, W = V custa só 21680 e 25517 consultas.
+
+**M258.** [juizo] Resposta da etapa 4, no caso por aresta:
+- **Ver.** O número da aresta, lido pelo mesmo corte, vê a junção na mesma medida que o grafo inteiro (M252). Com o adversário
+  ele vê um pouco mais, mas não o bastante para separar as peças (M253). A pergunta "o número da aresta vê a junção?" tem a
+  mesma resposta para a aresta e para W = V: depende do corte, e não da escala.
+- **Custar.** Contra W = V por pedaços, achar ω pelas arestas custa mais em 65 de 65 comparáveis (M254). Contra o SEL+X
+  direto há ganho, mas ele vem da partição (M255). Nestes 82 grafos não há caso em que a **escala** da aresta pague, nem
+  a exceção da junção de 3 H_4.
+
+Limites:
+- só o escopo `ordem` foi medido nos 82; `todas` só em 2 grafos baratos, e 1 em 600 s sem saída;
+- uma ordem só, a de degenerescência (o revisor testou outras duas em 2 grafos: muda no máximo 1.5 vez; nota abaixo);
+- o lb não entra dentro dos pedaços, só no corte dos ramos e no B&B direto;
+- os mesmos 82 grafos fixos, com peças idênticas em cada junção (nota da §88);
+- "tempo" e "> 2e10" são pisos, não valores;
+- a exceção da junção de 3 H_4 (M252) foi medida só em custo, e não explicada.
+
+Próximo passo [juizo]: a linha "número por aresta" fica sem pergunta aberta nesta forma. O que a §84–§89 mostra é que o
+ganho mora no **critério de corte** (c = 0 ou c = 2, §88), em qualquer escala. A pergunta que sobra é a da M251: um corte
+que dependa do grafo.
+
+> **Nota (2026-11-30, revisor subagente Sonnet; APROVA COM CORREÇÕES, já aplicadas acima. A exatidão e os números se
+> sustentam):**
+> - **Conferido pelo revisor.** Os CONFERE originais e um teste próprio, com Bron–Kerbosch independente: 400 grafos de
+>   n = 12 a 29, metade junções com cerejas [relato: revisor]. Deram 0 erros em 1600 conferências dos 4 jeitos e em 2400 do lb (porPedacos,
+>   SEL+X e STD com lb em {0, ω−3, ω−1, ω, ω+1, ω+3} devolvem max(ω, lb)). Os controles negativos `lb = melhor − 1` e
+>   |W| crescente dão 1598 e 996 erros [relato: revisor]. `juntar.js` e `resumo89.js` reproduzem `j89.txt` e `r89.txt`; duas linhas de `p89`,
+>   nos dois modos, e a `local` de G(70,0.7) se repetem [relato: revisor subagente, `scratchpad/rev89/t1.js`]. O coordenador
+>   repetiu a medida de `todas` em 2 grafos (`c89/todas-2grafos.txt`).
+> - **A régua conta a mais contra o método por aresta, e isso pesa nos sorteados.** Cada W relê adj na preparação do B&B. Só a
+>   preparação, no modo por aresta com direto [relato: revisor], é 1252318 de 1261462 em G(70,0.7), 20760439 de 22261683 em G(100,0.85),
+>   35047430 de 224550827 na junção de 9 Grötzsch e 778697000 de 860796758 na de 4 plantado(50,0.7,13) [relato: revisor]. Sem ela, o
+>   direto por aresta em G(70,0.7) fica em 0.17 vezes a busca do SEL+X direto [relato: revisor]; nos outros três segue acima (3.8, 1.2 e
+>   6.5 vezes) [relato: revisor subagente, `rev89/prep.js`]. Então o "56 dos 60" da M255 depende da recontagem, sobretudo
+>   nos sorteados. Nas junções de Grötzsch a busca domina, e a conclusão fica. Do outro lado, ficam fora da conta e
+>   favorecem o método: o O(m³) do teste de vizinho comum e a enumeração dos ramos (937907 ramos na junção de 9 Grötzsch, sementes 1 e 5: `c89/p89-ped.txt`).
+> - **Ordem.** Ordem inversa e uma sorteada, em G(70,0.7) e na junção de 9 Grötzsch (sementes 1 e 5): por pedaços, de 1.50M
+>   a 1.66M e de 3.79M a 6.14M; direto, de 1.12M a 1.29M e de 172.5M a 229.3M [relato: revisor]. Muda no máximo 1.5 vez, e o quadro fica [relato:
+>   revisor subagente, `rev89/cp`, 2 grafos].
+> - **Redação corrigida:** o ponto de comparação de M254 e M258 (W = V, não SEL+X); "nunca" virou medida em 65 grafos;
+>   o escopo `todas`; a M252 diz que mede só a fração fora do maior pedaço, com W inteiro e razão das médias; a junção pura
+>   na tabela; os 67 da M257.
+> - **Precedência provável** [de memória, NÃO LIDO]: decompor pela vizinhança em ordem de degenerescência,
+>   ω = 1 + max ω(G[N⁺(v)]) (Chiba–Nishizeki 1985; Eppstein–Löffler–Strash 2010; Pattabiraman e outros 2013;
+>   Walteros–Buchanan 2020); a versão por aresta e a listagem de k-cliques por aresta em DAG (Danisch–Balalau–Sozio 2018);
+>   poda por truss (Cohen) e por core (PMC, Rossi e outros 2015). O laço por aresta da §89 não é peça nova.
+
+## 90. Corte que depende do grafo (acréscimo de 2026-11-30)
+
+Pedido do dono em chat, 2026-11-30 ("Sim, testar corte"). É a pergunta da M251: um c que dependa do grafo. O revisor
+veio depois, na nota ao fim da seção.
+
+**O que mudou.** `experimentos/aresta-pedacos-exato.js` ganhou `CORTE=auto`. Para cada c candidato (padrão 0, 1, 2) ele
+faz a partição e calcula o modelo de bits líquidos da §84: vértices fora do maior pedaço, menos Σ log2(ramos) das
+componentes do grafo de cortes. Os ramos (conjuntos independentes maximais) são contados até 2^20 em componentes de até
+40 vértices; acima disso entra a cota de Moon–Moser, 3^(k/3). A estimativa usa só a matriz de ausências já lida e não
+gasta consulta. Duas regras:
+- **v1:** o c de mais bits; no empate, o menor c.
+- **v2** (`RAMOS_MAX=30`): descarta o c cujo log2(ramos) estimado passa de 30. Entre os que sobram, fica o de mais bits.
+  Se nenhum sobra, fica o de menos ramos.
+
+A exatidão não depende da escolha: a §88 já mostrou que ela vale para qualquer conjunto de cortes. Conferência:
+`CONFERE=1` dá 500 de 500 com c = 0, 1, 2 e 4, com a v1 e com a v2. `SO_ESTIMA=1` imprime a forma da partição de cada c
+(linhas `FORMA`) e sai sem B&B, nem o direto (antes da nota do revisor, o direto rodava se faltasse `SO_PEDACOS=1`).
+
+**Como se mediu.**
+- **Grafos:** os 70 de `c81/g2` e os 18 de `c81/g3`.
+- **Opções e comando:** `ROTULOS=1 SO_PEDACOS=1 CAP=2e10`, `timeout 2700` (segundos), por `c90/rodar.sh`.
+- **O que se rodou agora:** nos 70, c = 0, 1, 2, a v1 e a v2. Nos 18, a v1 e a v2; os c = 0, 1, 2 vêm de `p88.txt` (§88,
+  mesmas opções).
+- **Junção:** `c90/juntar.js` → `c90/j90.txt`. As contagens contra cada c fixo saem de `c90/comparar.js`.
+- **Forma da partição:** `SO_ESTIMA=1` → `c90/forma90.txt`. A simulação da regra para vários tetos sai de `c90/regra.js`.
+- **Ponto de comparação:** o melhor c fixo de cada grafo, escolhido depois de ver o custo, isto é, um oráculo.
+- **Exatidão:** a prova é o `CONFERE` (força bruta) e o teste do revisor (nota abaixo). Nos 88, o que se mediu é
+  concordância: ω igual entre todos os jeitos que acabaram (`juntar.js`: "omega diverge em 0"). Não é ω contra o direto, que
+  não foi rodado (`SO_PEDACOS=1`).
+
+| | v1 (só bits) | v2 (teto de ramos) |
+|---|---|---|
+| acaba, nos 70 | 67 | 70 |
+| acaba, nos 18 | 10 | 17 (a que falta não acaba com nenhum c) |
+| custo igual ao do melhor c fixo, nos 70 | 65 | 68 |
+| custo igual ao do melhor c fixo, nos 17 em que algum c acaba | 10 | 16 |
+| maior razão sobre o melhor c fixo | não acaba (4 G(30,0.7)) | 98.6596 (6 G(30,0.7) com triângulos) |
+
+**M259.** A v1 acerta onde as peças são de 40 e 50 vértices e erra nas de G(30,0.7). Nas 9 famílias de peças de 40 e 50
+dos 18, o custo dela é igual ao do melhor c fixo em todas. Ela escolhe c = 0 nos controles de 6 peças, c = 1 no de 4
+plantado(50,0.7,13) e c = 1 ou 2 nos adversários. Um exemplo: na de 6 G(40,0.7) com cerejas, ela custa 944120, contra mais de 2e10 com c = 0. Nas de G(30,0.7), ela escolhe
+c = 1 e morre por tempo em 3 dos 70 e em 8 dos 18. Com c = 0, acabavam as 3 dos 70 e 7 das 8 dos 18.
+
+**M260.** Em consultas, a estimativa é de graça. Em tempo, ela é pequena: as 88 estimativas, em série e cada uma com uma
+partida do node, levaram 16 s (node v26.7.0, 12 núcleos, `SO_ESTIMA=1 SO_PEDACOS=1`, laço repetido depois da nota do
+revisor). A de 8 G(30,0.7), por exemplo, levou 127 ms.
+O erro é do modelo: na de 4 G(30,0.7), c = 1 tem 55.7 bits contra 45.1 de c = 0, mas com 2^37.3 ramos estimados
+(`forma90.txt`). O modelo da §84 cobra os ramos em escala log, com o mesmo peso de um vértice a menos no maior pedaço.
+Os ramos custam enumeração, e isso o modelo não vê.
+
+**M261.** Com o teto, a v2 acaba nos 70 e em 17 dos 18. Ela fica no custo do melhor c fixo em 68 de 70 e em 16 de 17.
+Ela perde em três grafos:
+- **6 G(30,0.7) com triângulos:** 98.6596 vezes. O melhor era c = 1, com log2(ramos) estimado de 37.0, que o teto
+  descartou.
+- **4 G(40,0.7):** 2.1802 vezes, a mesma perda da v1.
+- **Junção pura de 10 Grötzsch:** 1.0116 vez.
+
+O pior caso nos 70 é 370589325, igual ao do oráculo e abaixo do pior de c = 0, que é 507269223. Nos 18, a de 8
+G(30,0.7) com triângulos não acaba com nenhum c. A v2 escolhe c = 0 e passa de 2e10; na §88, c = 0 morreu por tempo.
+
+**M262.** Contra cada c fixo, grafo a grafo, nos 88 (`comparar.js`). "tempo" e "> 2e10" contam como infinito, e dois
+infinitos contam como empate. Os dois são pisos de régua diferente (2700 s e consultas). O único empate entre infinitos que
+mistura os dois é a de 8 G(30,0.7) com triângulos: nela a v2 não ficou nem melhor nem pior.
+
+| v2 contra | custa menos | igual | custa mais |
+|---|---|---|---|
+| c = 0 | 30 | 57 | 1 |
+| c = 1 | 24 | 63 | 1 |
+| c = 2 | 62 | 25 | 1 |
+| v1 | 10 | 77 | 1 |
+
+**M263.** [juizo] O teto 30 foi escolhido depois de ver estes mesmos dados. A simulação, a mesma conta que hoje está em
+`regra.js`, veio antes da rodada da v2 e acertou o resultado medido. Então a M261 é medida **dentro da amostra**, e não
+previsão. A janela que se viu (`regra.js`; L = 31, 33 e 34 não foram simulados):
+- **L = 30 e L = 32** dão o mesmo resultado.
+- **L = 35** deixa 3 dos 18 sem acabar.
+- **L = 25** perde 8.9462 vezes na de 8 G(15,0.6).
+
+O log2(ramos) estimado não separa as rodadas que acabam das que morrem; é só um indício. Das 228 rodadas de c fixo que
+acabaram, 17 tinham mais de 30, até 37. Das 34 que morreram por tempo, só 1 tinha até 30: a de 8 G(30,0.7) com
+triângulos, que não acaba com nenhum c. [hipotese] A sobreposição vem da poda (`teto ≤ melhor`), que corta ramos que a estimativa
+conta.
+
+> **Nota (2026-12-01):** nas 17 rodadas de que esta M263 fala, a [hipotese] e a da M264 não se sustentam. Os ramos foram
+> todos visitados, o valor exato fica abaixo de 30 em todas, e o que passou dele foi a cota de Moon–Moser da estimativa
+> (§91, M268).
+
+**M264.** [juizo] Resposta à M251, nestes 88: um c escolhido pelo grafo funciona, desde que a regra cobre os ramos. A v2
+fica com o pior caso do melhor c fixo nos 70 e não morre onde algum c acaba. Sobre as três perdas da M261:
+- **6 G(30,0.7) com triângulos.** [hipotese] O melhor c tem muitos ramos estimados e a poda os mata. Uma estimativa de
+  ramos que conte a poda fecharia essa perda. Também fecharia uma corrida entre o c da v2 e o candidato descartado de mais
+  bits; ali, c = 0 contra c = 1. A corrida custaria no máximo 2 vezes o mais barato dos dois, e não do melhor dos três
+  (conta, não medida).
+- **4 G(40,0.7) e junção pura de 10 Grötzsch.** Têm poucos ramos estimados (log2 até 18.7 e até 10.0, `j90.txt`). A causa
+  não foi investigada; ali o erro é dos bits, não dos ramos.
+
+Limites:
+- o teto foi ajustado nos mesmos 88 grafos (M263); fora deles não foi testado;
+- os mesmos grafos fixos, com peças idênticas em cada junção (nota da §88);
+- o teste é ω(V), com W = V, e não por aresta (a §89 mostrou que a escala não muda a conclusão do corte);
+- "tempo" e "> 2e10" são pisos, não valores. As rodadas desta seção correram com até 10 processos ao mesmo tempo, e as da
+  §88 com 3, então o tempo de parede não é comparável entre elas;
+- a régua conta consultas e não conta a enumeração dos ramos nem a estimativa (M260).
+
+> **Nota (2026-11-30, revisor subagente Sonnet; APROVA COM CORREÇÕES, já aplicadas acima. A exatidão e os números se
+> sustentam):**
+> - **Conferido pelo revisor.** `CONFERE=1` com a v2 dá 500 de 500. O teste próprio dele, com força bruta independente,
+>   deu 400 de 400 com c = 0, 1, 2, 4, v1, v2 e v2 com teto 3 [relato: revisor subagente, `scratchpad/rev90/ex.js`].
+>   `juntar.js`, `comparar.js` e `regra.js` reproduzem todos os números da seção. Duas linhas de Grötzsch foram repetidas
+>   com os cinco jeitos. O código faz o que a v2 diz, e as linhas de `p90-auto-*` são v1, porque não têm "/r". O "c = 0
+>   morreu por tempo na §88" confere com a linha `CORTE 0 | MORREU` de `p88.txt`.
+> - **Estimativa (corrigido).** O revisor não reproduziu o tempo da M260: passou de 100 s na de 8 G(30,0.7) [relato:
+>   revisor]. O coordenador refez a conta. Com `SO_PEDACOS=1`, a mesma estimativa leva 146 ms, e sem a opção morre aos
+>   30 s de `timeout`, porque o B&B direto roda antes. O revisor rodou sem a opção. `SO_ESTIMA=1` agora pula o direto
+>   sozinho, e a M260 cita o laço refeito.
+> - **M264 (corrigido).** Na perda de 98.6596, o c da v2 já é 0. Então "corrida entre c = 0 e o c da v2" era c = 0
+>   contra c = 0 e não consertava nada. A corrida certa é contra o candidato descartado. A explicação pelos ramos vale só
+>   para 1 das 3 perdas; as outras duas têm poucos ramos.
+> - **Redação corrigida.** "Janela estreita" virou "janela que se viu", com os L não simulados. Na M262, o empate entre
+>   "tempo" e "> 2e10". Na exatidão, o que é prova (`CONFERE`) e o que é concordância entre os jeitos.
+> - **Fora da amostra.** O revisor gerou 24 junções novas, sem peças G(30,0.7), metade com peças iguais e metade com
+>   peças distintas [relato: revisor subagente, `rev90/gen.js`, `rev90/novos.txt`, `CAP=2e9`, `timeout 100`]. A v2
+>   escolheu c = 0 nas 24, e c = 0 foi o melhor nas 24 [relato: revisor]. Isso mostra só que a v2 não atrapalha onde
+>   c = 0 basta. Nenhum desses grafos tinha melhor c = 1 ou 2, então o teste não discrimina, e a M263 segue **sem teste
+>   fora da amostra**.
+> - **Precedência** [de memória, NÃO LIDO]:
+>   - Escolher o parâmetro de uma decomposição pela estimativa do tamanho da árvore é ideia conhecida (estimador de
+>     Knuth, 1975, usado em B&B e SAT).
+>   - A cota 3^(k/3) é de Moon–Moser (1965).
+>   - O revisor não sabe de trabalho que escolha c por bits menos log2(ramos), e não pesquisou. Não se afirma ausência.
+
+## 91. O corte automático fora da amostra (acréscimo de 2026-12-01)
+
+Pedido do dono em chat, 2026-12-01 ("Sim, testar"). A §90 deixou a v2 (`RAMOS_MAX=30`) sem teste fora da amostra; o teste
+do revisor daquela seção não discriminava, porque nos 24 grafos dele o melhor c era 0. Aqui o teto fica congelado em 30
+e nada se reajusta.
+
+**Como se mediu.**
+- **Grafos:** 48 novos, nenhum dos 88 da §90. São 16 configurações de junção, cada uma em controle, cereja e triângulo
+  (adversário da §87), geradas por `corrida-final.js` com `DUMP`. A lista e o critério estão no cabeçalho de
+  `c91/rodar.sh`: 12 configurações das famílias em que o melhor c fixo da §90 foi 1 ou 2 (peças de 40 a 60 vértices,
+  G(n,0.5..0.7) e plantadas, com parâmetros novos) e 4 de peças pequenas e densas (G(15,0.6), G(25,0.65), G(25,0.7),
+  G(30,0.7)), onde c ≥ 1 explodiu na §90.
+- **Antes das rodadas:** a lista ficou no cabeçalho e a escolha da v2 em cada grafo ficou em `c91/forma91.txt`
+  (`SO_ESTIMA=1`): c = 0 em 8, c = 1 em 27, c = 2 em 13. O autocommit grava tudo no fim do turno, então a ordem não tem
+  prova no Git; tem só a hora dos arquivos (`stat`): `rodar.sh` criado às 00:09:23, `forma91.txt` escrito de 00:09:23
+  a 00:09:35, e os `p91-c*.txt` da primeira leva criados às 00:09:42.
+- **Opções:** as da §90 (`ROTULOS=1 SO_PEDACOS=1 CAP=2e10`), com `timeout 1200` em vez de 2700.
+- **O que se rodou:** c = 0, 1, 2 fixos nos 48 e a v2 direto nos 48. A primeira leva rodou com 12 processos ao mesmo
+  tempo e caiu no meio de c = 2. Os 23 grafos que faltavam em c = 2 rodaram depois (`p91-c2-resto.txt`, 8 processos), e
+  a v2 direto também com 8 (`p91-v2.txt`).
+  Cinco rodadas que morreram por tempo na primeira leva foram repetidas com `timeout 2700`, 5 processos
+  (`p91-repete-c0.txt`, `p91-repete-c1.txt`). A M266 diz por quê.
+- **Junção:** `c91/juntar.js` → `c91/j91.txt`. O custo de uma regra é o do c fixo que ela escolhe. A v1 é simulada a
+  partir das linhas `FORMA`. A v2 rodada direto custou o mesmo que o c fixo escolhido em 48 de 48. ω é igual entre todos
+  os jeitos que acabaram ("omega diverge em 0").
+
+O teste discrimina: o melhor c fixo é 0 em 6 grafos, 1 em 30 e 2 em 12 (`j91.txt`).
+
+| | v1 (só bits) | v2 (teto 30) |
+|---|---|---|
+| acaba, nos 48 | 47 | 48 |
+| custo igual ao do melhor c fixo | 45 | 45 |
+| maior razão sobre o melhor c fixo | não acaba (5 G(30,0.7) com triângulos) | 14.5446 (5 G(30,0.7) com cerejas) |
+| pior caso nos 48 | não acaba | 918594341, igual ao do melhor c fixo por grafo |
+
+Cada c fixo deixa algum grafo sem acabar: c = 0 passa de 2e10 nas duas de 4 G(55,0.7) com adversário, c = 1 morre por
+tempo na de 5 G(30,0.7) com triângulos, também na repetição com 5 processos e 2700 s, e c = 2 morre nas peças
+pequenas.
+
+**M265.** Fora da amostra, a v2 acaba nos 48 e fica no custo do melhor c fixo em 45. O pior caso dela é o do oráculo.
+Contra cada c fixo, grafo a grafo (custa menos / igual / custa mais; "tempo" e "> 2e10" contam como infinito):
+
+| v2 contra | custa menos | igual | custa mais |
+|---|---|---|---|
+| c = 0 | 40 | 8 | 0 |
+| c = 1 | 14 | 31 | 3 |
+| c = 2 | 13 | 35 | 0 |
+| v1 | 1 | 46 | 1 |
+
+As três perdas:
+- **5 G(30,0.7) com cerejas:** 14.5446 vezes. A v2 descartou c = 1 (log2 ramos estimado 33.2) e ficou com c = 0,
+  332715061 consultas; c = 1 custa 22875548.
+- **4 G(45,0.6) com cerejas:** 2.7363 vezes. A v2 e a v1 escolhem c = 2 (125.8 bits) contra c = 1 (84.0 bits), e c = 1
+  custa menos. Poucos ramos dos dois lados (log2 até 9.2): o erro é dos bits, como em duas das perdas da §90.
+- **5 G(30,0.7), controle:** 1.2101 vez. O teto descartou c = 1 (log2 ramos estimado 38.0), mas sem teto os bits também
+  escolhem c = 0 (102.5 contra 85.0), e a v1 perde o mesmo.
+
+A v1 perde nos mesmos grafos de 4 G(45,0.6) e de 5 G(30,0.7) controle (ali ela escolhe c = 0 pelos bits). Ela morre
+na de 5 G(30,0.7) com triângulos, onde escolhe c = 1. Ali o teto salvou a v2, que fica com c = 0 e 918594341 (mas veja a
+M269).
+
+**M266.** Na primeira leva, c = 1 morreu por tempo na junção pura de 10 G(15,0.6). A v2 escolhe c = 1 ali (log2 ramos
+27.7, abaixo do teto). Rodada direto, com 8 processos, acabou: 84783 consultas em 732465 ms, contra 212401 de c = 0. A
+repetição de c = 1, com 5 processos e 2700 s, deu as mesmas 84783 em 1025735 ms. Os dois tempos ficam abaixo dos 1200 s
+em que a primeira leva, com 12 processos, a matou. Isso é consistente com o "tempo" ter vindo da carga da máquina, mas não
+há rodada isolada que o separe. Sem a repetição, a v2 teria contado como "não acaba" ali.
+
+Repetiram-se todas as rodadas de c = 0 e c = 1 que morreram por tempo na primeira leva, cinco ao todo. Duas mudaram:
+essa e c = 1 na de 5 G(30,0.7) com cerejas, que acabou em 22875548 e virou a maior perda da v2. As outras três ficaram
+sem valor: c = 0 passou de 2e10 nas duas de G(55,0.7), e c = 1 morreu de novo na de G(30,0.7) com triângulos. As rodadas
+de c = 2 que morreram não se repetiram. Todas têm log2 ramos estimado de 45 ou mais (`forma91.txt`), mas essa estimativa
+usa a cota que a M268 mostra inflada. No c = 2 da de cerejas, um componente de 141 vértices tem mais de 2^20 maximais
+[relato: revisor subagente, `scratchpad/rev91/med.js`]. Isso é compatível com a morte, e não a prova.
+
+**M267.** A régua de consultas e o relógio discordam justamente onde a v2 erra ou acerta por pouco:
+- **10 G(15,0.6):** c = 1 custa 84783 consultas e levou 732465 ms (rodada da v2, 8 processos); c = 0 custa 212401 e
+  levou 12070 ms (primeira leva, 12 processos). Em consultas a v2 acerta. Em tempo, c = 0 é mais rápido, e c = 1 ainda
+  rodava com menos carga.
+- **5 G(30,0.7) com cerejas:** c = 1 custa 22875548 consultas e levou 865360 ms (repetição, 5 processos); c = 0 custa
+  332715061 e levou 41736 ms (primeira leva). Em consultas a v2 perde 14.5446 vezes. Em tempo, ela ganha.
+
+Nos dois casos, c = 1 enumera muitos ramos: 223354880 (2^27.7) no primeiro e 28800 no segundo. A régua não conta a
+enumeração (limite da §90). As cargas são diferentes, então os tempos dão a direção, não a razão.
+
+**M268.** A estimativa de ramos erra por cima, e não é a poda. O código conta os ramos visitados e os possíveis
+(`ramos X de Y`). Os possíveis são o produto dos maximais de cada componente do grafo de cortes, contados de fato. Os
+visitados só contam o ramo que chega ao fim, porque a poda `teto ≤ melhor` volta antes. Então X = Y quer dizer que a poda
+não matou ramo nenhum.
+- **5 G(30,0.7) com cerejas (esta seção):** estimativa 2^33.2; possíveis 28800 = 2^14.8, todos visitados.
+- **5 G(30,0.7), controle (esta seção):** estimativa 2^38.0; possíveis 15984000 = 2^23.9, todos visitados.
+- **As 17 rodadas da M263** que acabaram com estimativa acima de 30 (`c91/ramos-visitados.js`, sobre `forma90.txt`,
+  `p90-c*-g2.txt` e `p88.txt`): todos os ramos visitados nas 17, com log2 dos possíveis de 15.6 a 24.0. Entre elas está
+  a perda de 98.6596 da §90 (6 G(30,0.7) com triângulos, c = 1), com estimativa 2^37.0 e possíveis 5660928 = 2^22.4.
+
+A estimativa só passa do valor exato quando usa a cota de Moon–Moser, 3^(k/3). A cota entra se o componente tem mais de
+40 vértices ou se a contagem chega a 2^20 (`log2Maximais`). Na de cerejas nenhum componente chega a 2^20 maximais (o
+produto é 28800), então foi o tamanho. O revisor mediu um componente de 58 vértices, com 4800 maximais contra 2^30.6 da
+cota [relato: revisor subagente, `rev91/med.js`]. Nas 17 rodadas da M263, o valor exato fica abaixo de 30 em todas.
+Então a sobreposição que a M263 viu (rodadas com mais de 30 que acabam) é, nelas, inteira da cota. A [hipotese] da M263 e
+a da M264 (a poda mata ramos que a estimativa conta) não se sustentam nessas rodadas. A poda de ramos existe em outras,
+por exemplo `ramos 543 de 810` em `p88.txt`.
+
+**M269.** [juizo] Resposta ao teste: fora da amostra, a v2 se sustenta no que a §90 mostrou dentro dela. Acaba em todos,
+tem o pior caso do oráculo e acerta 45 de 48. A maior perda aqui é de 14.5446 vezes. São famílias diferentes das da
+perda de 98.6596 da §90, então as duas não se comparam como melhora.
+
+A maior perda vem do teto descartar um c cujos ramos a cota de Moon–Moser superestimou (M268). Uma v3 contaria os
+maximais de fato também acima de 40 vértices, com o mesmo limite de 2^20, e deixaria a cota só para o que passa do
+limite. Nos 48, pelas contas (só lr muda, porque os bits são m − maior − lr):
+- **5 G(30,0.7) com cerejas:** c = 1 teria log2 ramos 14.8 e 80.2 bits (61.8 + 18.4). c = 2 tem um componente de 141
+  vértices com mais de 2^20 maximais e voltaria à cota [relato: revisor]. A v3 escolheria c = 1 e fecharia a perda.
+- **5 G(30,0.7), controle:** c = 1 teria log2 ramos 23.9 e 99.1 bits (85.0 + 14.1), abaixo dos 102.5 de c = 0. A perda
+  de 1.2101 continua; é dos bits, como a de 4 G(45,0.6).
+- **5 G(30,0.7) com triângulos:** o produto exato de c = 1 é 1133568 = 2^20.1 [relato: revisor, `rev91/med.js`], abaixo
+  de 30. Então c = 1 teria cerca de 102.9 bits (84.5 + 18.4, conta) contra 0.0 de c = 0, e a v3 o escolheria. Mas c = 1
+  morreu ali na primeira leva e de novo na repetição com 2700 s. Neste grafo, o teto só protegia a v2 porque a cota errava.
+
+Então contar exato troca uma perda de 14.5446 por um grafo em que a regra pode não acabar. A v3 precisaria também de um
+freio que não venha da contagem de ramos. A v3 não foi feita, e o teste dela fora da amostra teria de ser outro, porque
+estes 48 já foram vistos.
+
+Limites:
+- 48 grafos de junção com peças idênticas, gerados por um só gerador (nota da §88); "fora da amostra" quer dizer
+  parâmetros novos nas mesmas famílias, não famílias novas;
+- ω(V), com W = V, e não por aresta;
+- "tempo" e "> 2e10" são pisos. As levas tiveram cargas diferentes (primeira leva 12 processos; resto de c = 2 e v2,
+  8; repetições, 5) e timeouts de 1200 s e 2700 s. A M266 mostra que um piso de tempo pode esconder custo pequeno em
+  consultas. Repetiram-se as rodadas de c = 0 e c = 1 que morreram, não as de c = 2;
+- a régua não conta a enumeração dos ramos nem a estimativa (M267);
+- `CONFERE=1` usa grafos de até 14 vértices, então não exercita a cota nem componentes com mais de 40 vértices. Isso
+  não afeta a exatidão, que vale para qualquer conjunto de cortes (§88); afeta só a escolha de c.
+
+> **Nota (2026-12-01, revisor subagente Sonnet; APROVA COM CORREÇÕES, já aplicadas acima. Os números reproduzem e a
+> M268 se sustenta):**
+> - **Conferido pelo revisor.** `node juntar.js` dá saída idêntica a `j91.txt`. As escolhas de `forma91.txt` (8, 27 e
+>   13) conferem. As cinco repetidas são todas as rodadas de c = 0 e c = 1 que morreram na primeira leva. Os tempos
+>   citados saem dos arquivos que a seção nomeia. A ordem dos arquivos por `stat` está no parágrafo "Antes das rodadas".
+>   `CONFERE=1` com a v2 dá 500 de 500. A busca por vocabulário proibido não achou nada.
+> - **Medição independente** [relato: revisor subagente, `scratchpad/rev91/med.js`, Bron–Kerbosch próprio sobre os
+>   json]. Na de cerejas com c = 1, os componentes do grafo de cortes têm 16 e 58 vértices, com 6 e 4800 maximais
+>   (produto 28800). No controle, o produto é 15984000. Nos triângulos, 1133568. No c = 2 das cerejas, um componente de
+>   141 vértices passa de 2^20 maximais. As contas da M269 conferem.
+> - **Corrigido.**
+>   - "Sozinho" virou "repetição com 5 processos".
+>   - A M266 diz "consistente com a carga", e não que o tempo era piso da carga, e cita os 8 processos da v2.
+>   - A M267 tirou o "60 vezes", porque os tempos vêm de cargas diferentes.
+>   - A justificativa de não repetir c = 2 já não usa "não acabariam": a estimativa de 45 ou mais é a cota inflada.
+>   - A M269 confere c = 2 e mostra que a v3 morreria nos triângulos. A comparação 14.5446 contra 98.6596 foi tirada,
+>     porque as famílias são diferentes.
+> - **Escopo da M268 (corrigido e ampliado).** O revisor apontou que três grafos não refutam a hipótese da M263 em
+>   geral, e que a poda de ramos existe (`ramos 543 de 810`). O coordenador conferiu então as 17 rodadas da M263
+>   (`c91/ramos-visitados.js`): todas visitaram todos os ramos, e o valor exato fica abaixo de 30 em todas.
+> - **Defeito de ferramenta.** O pivô do Bron–Kerbosch de maximais maximiza |P ∩ N[u]|, e o padrão minimiza. A escolha
+>   segue correta, mas é lenta. Não muda nenhum número desta seção. Registrado como OP-1046; a v3 da M269 é a OP-1045.
+
+> **Nota (2026-12-01, depois da §92):** a morte de c = 1 na de 5 G(30,0.7) com triângulos veio do pivô do
+> Bron–Kerbosch de maximais (OP-1046), e não dos ramos. Com o pivô mínimo, c = 1 acaba ali com 741199 consultas (§92,
+> M270; `c92/rever91.js` → `c92/r91.txt`). Ali todos os ramos são visitados, e então as consultas não dependem do pivô;
+> onde a poda de ramos age, elas podem depender (M270), e nas outras rodadas desta seção a conta não foi refeita.
+> Ficam superadas, e não se reescrevem (os números novos são de `r91.txt`):
+> - "o melhor c fixo é 0 em 6 grafos, 1 em 30 e 2 em 12": passa a 5, 31 e 12;
+> - "c = 1 morre por tempo na de 5 G(30,0.7) com triângulos", antes da M265: c = 1 passa a acabar nos 48;
+> - na tabela, a coluna da v1: ela escolhe c = 1 nos triângulos e passa a acabar nos 48, a ficar no custo do melhor c
+>   fixo em 46, com maior perda 2.7363 (4 G(45,0.6) com cerejas) e pior caso 144046621;
+> - na tabela e na M265, a v2 fica no custo do melhor c fixo em 44, não 45. A maior perda dela é 1239.3356, nesse grafo,
+>   e não 14.5446. O pior caso dela (918594341) já não é o do oráculo, que cai para 144046621;
+> - na M265, a tabela de contrastes: v2 contra c = 1 passa de 14/31/3 a 13/31/4, e contra a v1 de 1/46/1 a 0/46/2;
+> - na M265, "as três perdas" (agora são quatro, e a maior é a de triângulos), "ela morre na de 5 G(30,0.7) com
+>   triângulos" (a v1) e "ali o teto salvou a v2";
+> - na M266, "c = 1 morreu de novo na de G(30,0.7) com triângulos";
+> - na M267, o tempo de c = 1 na de cerejas é do pivô lento: 865360 ms ali, 1395 ms com o pivô mínimo, em outra carga.
+>   O de 10 G(15,0.6) (M266 e M267) não foi refeito, e ali boa parte do tempo pode ser a enumeração de 2^27.7 ramos;
+> - na M269, "acerta 45 de 48", "tem o pior caso do oráculo", "a maior perda aqui é de 14.5446 vezes", o parágrafo
+>   final ("a v3 precisaria também de um freio [...]. A v3 não foi feita"), "c = 1 morreu ali [...]. Neste grafo, o teto só protegia a v2 porque a cota errava" e "contar exato troca
+>   uma perda de 14.5446 por um grafo em que a regra pode não acabar". A v3 escolhe c = 1 ali e acaba (`c92/r91.txt`);
+> - na nota do revisor, "não muda nenhum número desta seção" sobre o pivô.
+>
+> As rodadas de c = 2 que morreram nesta seção não foram refeitas com o pivô novo.
+
+## 92. A v3 do corte automático fora da amostra (acréscimo de 2026-12-01)
+
+Pedido do dono em chat, 2026-12-01 ("Sim, tentar a v3"). A M269 deixou a v3 desenhada e não feita: contar os maximais de
+fato também acima de 40 vértices (OP-1045). Ela também deixou uma objeção: na de 5 G(30,0.7) com triângulos, contar exato
+leva a c = 1, que morreu duas vezes por tempo. A M270 mostra que essa morte veio do pivô, não dos ramos. A v3 testada aqui
+é só a contagem exata, sem freio novo. O teto 30 da §90 fica congelado.
+
+**M270. O pivô.** O Bron–Kerbosch que conta e enumera os maximais do grafo de cortes escolhia o pivô de maior
+|P ∩ N[u]|. Para conjuntos independentes maximais, o pivô que poda é o de menor (OP-1046). Com `PIVO=min`, o conjunto de
+maximais é o mesmo e ω não muda; muda a ordem em que os ramos são visitados, e com ela o tempo:
+- `CONFERE=1` dá 500 de 500 com o padrão e com `PIVO=min RAMOS_EXATOS=1 RAMOS_MAX=30 CORTE=auto`.
+- Nas três de 5 G(30,0.7) da §91, c = 1 com `PIVO=min` (`c92/p92-rever91-c1.txt`): controle 6676634 consultas, ramos
+  15984000 de 15984000, 92159 ms; cerejas 22875548, ramos 28800 de 28800, 1395 ms; triângulos 741199, ramos 1133568 de
+  1133568, 6343 ms. Os dois primeiros custos são os de `c91/j91.txt`, e os ramos são os que a M268 e o revisor da §91
+  contaram. Na §91 a de cerejas levou 865360 ms (repetição, 5 processos), e a de triângulos morreu com 1200 s e com
+  2700 s. As cargas são diferentes (esta rodada dividiu a máquina com as repetições da M276), então os tempos dão a
+  direção, não a razão.
+- Onde a poda de ramos age (X < Y em `ramos X de Y`), a ordem pode mudar as consultas e os ramos visitados [relato:
+  revisor subagente, `scratchpad/rev92/pivo.sh`, conferido pelo coordenador em `rev92/pivo.out`]. Em 6 G(30,0.65) com
+  cerejas, c = 1, as consultas vão de 67379 (pivô antigo) a 70610 (mínimo), com ramos 2 de 576 nos dois; em 8 G(24,0.65)
+  com cerejas, c = 1, as consultas são 138448 nos dois e os ramos visitados vão de 282 a 302 de 896. Nas três de
+  5 G(30,0.7), X = Y, e as consultas não dependem do pivô.
+
+Isso muda a §91 (`c92/rever91.js` → `c92/r91.txt`). Na de triângulos o melhor c fixo passa a ser c = 1, com 741199, e a
+v2 fica com c = 0, 918594341: perde 1239.3356 vezes. A v2 passa a acertar 44 de 48, e não 45. A maior perda dela passa
+de 14.5446 para 1239.3356. O pior caso dela (918594341) deixa de ser o do oráculo, que cai para 144046621 (5 G(45,0.65)).
+As rodadas de c = 2 que morreram na §91 não foram refeitas com o pivô novo; se alguma acabar, estes números mudam de novo.
+A nota no fim da §91 diz quais frases ela atinge.
+
+**M271. A v3.** `CORTE=auto RAMOS_MAX=30 PIVO=min RAMOS_EXATOS=1`. A única mudança de regra em relação à v2 é que
+`log2Maximais` conta os maximais também em componentes com mais de 40 vértices, parando em 2^20 por componente; acima
+disso volta à cota de Moon–Moser. Os bits e o teto são os da v2. [juizo] Não se pôs freio novo. A razão que a OP-1045
+dava para ele era a morte da M269, e a M270 mostra que era o pivô. Um freio desenhado agora seria desenhado sem um caso
+que o pedisse.
+
+**Como se mediu.**
+- **Grafos:** 48 novos, nenhum dos 88 da §90 nem dos 48 da §91. São 16 configurações de junção, cada uma em controle,
+  cereja e triângulo, geradas por `corrida-final.js` com `DUMP`. A lista e o critério estão no cabeçalho de
+  `c92/rodar.sh`. Peças de 20 a 40 vértices, densidade 0.65 a 0.75, onde o grafo de cortes tem componentes com mais de
+  40 vértices e a cota pesa. É onde v2 e v3 podem divergir, então a lista puxa para o lado em que se esperava a v3
+  ganhar. Ela inclui também peças pequenas com muitos ramos (7 G(20,0.7), 8 G(24,0.65)), onde contar exato pode deixar
+  passar um c caro em tempo.
+- **Antes das rodadas:** as escolhas da v2 e da v3 em cada grafo ficaram em `c92/forma92.txt` (`SO_ESTIMA=1`, 288
+  linhas `FORMA`). A v2 escolhe c = 0 em 15, c = 1 em 30 e c = 2 em 3; a v3, c = 0 em 13, c = 1 em 29 e c = 2 em 6. As
+  duas divergem em 5. Hora dos arquivos (`stat`): `rodar.sh` criado às 19:00:16, `forma92.txt` escrito de 19:00:39 a
+  19:06:20, e `p92-c0.txt` criado às 19:06:28.
+- **Opções:** `PIVO=min ROTULOS=1 SO_PEDACOS=1 CAP=2e10`, `timeout 1200`, 8 processos. Todas as rodadas usam o pivô
+  mínimo, então as comparações entre elas são consistentes. A v2 de fato usa o pivô antigo; o custo dela aqui é o do c
+  que ela escolhe, medido com o mínimo (M270).
+- **O que se rodou:** c = 0, 1, 2 fixos nos 48, uma rodada de c por vez, e depois a v3 direto.
+  Dez rodadas que morreram e podiam mudar o veredito foram repetidas com `timeout 2700` (`p92-repete-c0.txt`,
+  `p92-repete-c1.txt`, `p92-repete-c2.txt`): as quatro de c = 1; três de c = 0 (a controle de 5 G(30,0.75), onde a
+  v3 escolhe c = 0, e as duas em que c = 0 podia ser o melhor); e as três de c = 2 em 5 G(30,0.75), onde nenhum c tinha
+  acabado. Rodaram em três levas de 4, 3 e 3 processos; as de c = 1 em 5 G(30,0.75) com 7 GB de heap
+  (`--max-old-space-size=7168`), porque na primeira leva tinham parado por falta de memória (código 134).
+- **Junção:** `c92/juntar.js` → `c92/j92.txt`. O custo de uma regra é o do c fixo que ela escolhe. A v3 rodada direto
+  custou o mesmo que o c fixo escolhido em 47 de 48; a outra é a controle de 5 G(30,0.75), em que a v3
+  direto morreu com 1200 s e o c = 0 que ela escolhe acabou na repetição com 2700 s (M276). ω é igual entre todos os jeitos que acabaram ("omega diverge em
+  0").
+
+O teste discrimina: o melhor c fixo é 0 em 11 grafos, 1 em 29 e 2 em 6. Em 2 nenhum c fixo acaba: cerejas e
+triângulos de 5 G(30,0.75) (M276).
+
+| | v2 (cota acima de 40) | v3 (contagem exata) |
+|---|---|---|
+| acaba, nos 48 | 46 | 46 |
+| custo igual ao do melhor c fixo, nos 46 em que algum acaba | 39 | 44 |
+| maior razão sobre o melhor c fixo | 9356.1545 (7 G(26,0.7) com triângulos) | 30.0302 (5 G(32,0.7), controle) |
+| pior caso nos 46 | 2249163407 | 21790137, igual ao do melhor c fixo por grafo |
+
+"Acaba" conta o c que a regra escolhe. A v3 rodada direto acabou em 45: na controle de 5 G(30,0.75) ela morreu com
+1200 s (M276). O 44 de 46 pode cair, porque 18 rodadas de c = 2 que morreram não se repetiram (M276).
+
+**M272.** A v3 acaba em todo grafo em que algum c fixo acaba, e nunca custa mais que a v2: contra ela, custa menos em
+5, igual em 43, mais em 0. Contra cada c fixo ("tempo" e "> 2e10" contam como infinito, e dois infinitos
+empatam):
+
+| | custa menos | igual | custa mais |
+|---|---|---|---|
+| v3 contra c = 0 | 34 | 13 | 1 |
+| v3 contra c = 1 | 13 | 34 | 1 |
+| v3 contra c = 2 | 28 | 20 | 0 |
+| v2 contra c = 0 | 32 | 15 | 1 |
+| v2 contra c = 1 | 10 | 35 | 3 |
+| v2 contra c = 2 | 28 | 17 | 3 |
+
+**M273.** As cinco divergências, todas a favor da v3. Em todas, a v2 descartou ou rebaixou um c porque a cota inflou
+os ramos dele, e a contagem exata os pôs no lugar (log2 ramos: v2 → v3):
+- **7 G(26,0.7) com triângulos:** c = 1, 34.9 → 17.5. A v2 passou do teto e ficou com c = 0, 2249163407; a v3 fica
+  com c = 1, 240394. Perda da v2: 9356.1545 vezes.
+- **7 G(20,0.7) com triângulos:** c = 1, 40.7 → 25.9. A v2 ficou com c = 0, 6207199; a v3 com c = 1, 93593 (66.3212
+  vezes).
+- **6 G(30,0.65) com triângulos:** c = 2, 48.3 → 24.6. A v2 ficou com c = 1, 4856946; a v3 com c = 2, 560200.
+- **4 G(32,0.7) com cerejas:** c = 2, 50.3 → 23.7. c = 1 custa 5576183, c = 2 custa 1511953.
+- **8 G(24,0.65) com triângulos:** c = 2, 34.9 → 21.3. c = 1 custa 1836744, c = 2 custa 166084.
+
+As duas perdas da v3, e a v2 perde o mesmo nas duas, são dos bits. A maior é a de 5 G(32,0.7), controle: as duas escolhem c = 1 (107.4 bits, log2 ramos
+21.6) contra c = 0 (82.0 bits, 14.0), e c = 0 custa 690236 contra 20727958. A contagem é a mesma nas duas regras. A
+outra é a controle de 7 G(20,0.7), 1.3590 vez (M276). Os bits erram como nas perdas de 4 G(45,0.6) e de 5 G(30,0.7)
+controle na §91.
+
+**M274.** A contagem exata confere com a enumeração. Em 115 rodadas de c fixo que acabaram (com as repetições), o
+log2 ramos da v3 em `forma92.txt` fica a até 0.06 do log2 de `ramos X de Y` em 111. Nas outras 4 ele fica acima, porque algum componente
+chegou a 2^20 maximais e a v3 voltou à cota. Abaixo do real, nenhuma.
+
+**M275.** O tempo. A régua não conta a enumeração dos ramos (§90). A v3 rodada direto, com 8 processos, levou no máximo
+302417 ms entre as que acabaram, na de 7 G(20,0.7) com triângulos, que tem 2^25.9 ramos estimados em c = 1. O tempo da v3 direto inclui a estimativa, que conta os maximais de c = 0, 1 e 2: na controle de
+7 G(20,0.7) ela levou 20040 ms, e c = 0 fixo, que é a escolha dela, 314 ms. Duas rodadas de c fixo mostram o custo que a
+régua não vê, porque enumeram centenas de milhões de ramos com poucas consultas:
+- **5 G(30,0.75), controle, c = 0:** 12725261 consultas em 2090819 ms, ramos 422707200 de 422707200;
+- **7 G(20,0.7), controle, c = 1:** 231252 consultas em 1825717 ms, ramos 311040000 de 311040000 (2^28.21).
+
+Os dois ficam abaixo do teto 30. [juizo] O teto 30 mede ramos em log2, e a 2^28 já custa meia hora de enumeração. Ele
+foi escolhido em consultas na §90, e em tempo é frouxo.
+
+**M276. As mortes.** Primeira leva: c = 0 morreu em 5, c = 1 em 4, c = 2 em 21 e a v3 direto em 1. Depois das
+repetições:
+- **5 G(30,0.75), cerejas e triângulos:** nenhum c acaba. c = 0 passa de 2e10 (v3 direto, 887719 e 985316 ms). c = 1
+  parou, com 7 GB, num `RangeError: Invalid array length` ao guardar os maximais de um componente do grafo de cortes.
+  Neste Node, `push` lança esse erro ao chegar a 134217728 = 2^27 elementos (`node -e`, medido pelo revisor e pelo
+  coordenador). Então algum componente tem mais de 134217728 maximais. c = 2 ficou sem
+  memória (código 134) nas duas levas.
+- **5 G(30,0.75), controle:** c = 0 acabou na repetição (acima). c = 1 e c = 2 morreram como nas outras duas. A v3 e a v2
+  escolhem c = 0, o único que acaba; a v3 direto morreu com 1200 s e 8 processos.
+- **7 G(20,0.7), controle:** c = 1 acabou na repetição, com 231252 consultas contra 314268 de c = 0, e passou a ser o
+  melhor c fixo. A v3 e a v2 escolhem c = 0 (105.0 bits contra 95.8) e perdem 1.3590 vez em consultas; em tempo, c = 0
+  é o certo (314 ms contra 1825717 ms).
+- **c = 0 em 5 G(32,0.7) com triângulos e em 6 G(32,0.7) com cerejas:** passou de 2e10 na repetição.
+- **As outras 18 de c = 2** não se repetiram. Em todas a v3 estima log2 ramos de 58.4 ou mais, e nunca escolhe c = 2
+  ali; elas só mudariam a contagem de "igual ao melhor".
+
+**M277.** [juizo] Resposta ao pedido. Nestes 48, a v3 faz o que a M269 esperava, e sem o freio: fecha as perdas que
+vinham da cota, acaba em todo grafo em que algum c fixo acaba e tem o pior caso do oráculo. O critério de morte da
+OP-1045 (morrer por tempo onde algum c fixo acaba, ou pior caso acima do da v2) não se cumpriu. A morte da v3 direto
+na controle de 5 G(30,0.75) não o cumpre: o c = 0 que ela escolhe é o único que acaba, e precisou de 2090819 ms, mais
+que os 1200 s que a v3 direto teve; com o mesmo piso, ele também morreria. A v3 direto não rodou com 2700 s. Lido ao pé
+da letra ("morre por tempo num grafo em que algum c fixo acaba"), o critério é ambíguo ali.
+
+O teto 30 não mudou o custo de nenhum grafo. Só os bits da v3, sem teto, escolhem o mesmo c em 46 dos 48 e dão acaba
+46, igual ao melhor fixo 44, maior razão 30.0302 (`j92.txt`, linhas "sem teto"). Nos outros 2, cerejas e triângulos de
+5 G(30,0.75), sem teto se escolheria c = 2 (log2 ramos 79.2, a cota, e 57.8 bits contra 1.7 de c = 0); nenhum c fixo
+acaba ali, e c = 2 ficou sem memória. Na §91 corrigida, a v1 (só bits, com a cota) também fica
+em 46 de 48 (`r91.txt`). [hipotese] Com a contagem exata, o lr já entra nos bits (m − maior − lr) e o teto pode ser
+dispensável; nestes 48 ele não foi posto à prova em custo. Nos 2 grafos em que muda a escolha ele barra um c de muitos
+ramos que os bits preferem, mas ali nenhum c acaba. A perda que sobra é dos
+bits (M273). [hipotese] O próximo erro da regra está nos bits, que contam o tamanho de m − maior − lr e não o custo das
+peças.
+
+Dentro da amostra, nos 48 da §91 (`c92/forma91-v3.txt`, `rever91.js` → `r91.txt`), a v3 muda duas escolhas da v2,
+as duas de c = 0 para c = 1 nas de 5 G(30,0.7): cerejas (332715061 → 22875548) e triângulos (918594341 → 741199). Ela
+fica no custo do melhor c fixo em 46 de 48, a maior perda é a de 4 G(45,0.6) com cerejas (2.7363, dos bits), e o pior
+caso é o do oráculo, 144046621. Isso não é teste: a v3 foi desenhada depois de ver estes grafos.
+
+Limites:
+- 48 grafos de junção com peças idênticas, de um só gerador; "fora da amostra" quer dizer parâmetros novos nas mesmas
+  famílias. A lista puxa para onde a v3 deveria ganhar;
+- o teto 30 foi escolhido na §90, nos dados dela; aqui só se congelou;
+- ω(V), com W = V, e não por aresta;
+- "tempo" e "> 2e10" são pisos, e o código 134 (memória do Node acabou) conta como "tempo", e o
+  `RangeError` de c = 1 também. As repetições correram com menos processos que a primeira leva, então os tempos das
+  duas não se comparam;
+- 18 rodadas de c = 2 que morreram não se repetiram (M276). A M274 só confere rodadas que acabaram;
+- a v2 foi medida com o pivô mínimo, e o pivô pode mudar as consultas onde a poda age (M270);
+- a régua não conta a enumeração nem a estimativa (M275);
+- `CONFERE=1` usa grafos de até 14 vértices, então não exercita componentes com mais de 40 vértices nem o limite de
+  2^20. A exatidão de ω vale para qualquer conjunto de cortes (§88); a contagem exata afeta só a escolha de c, e a M274 a
+  confere contra a enumeração.
+
+> **Nota (2026-12-01, revisor subagente Sonnet; APROVA COM CORREÇÕES, já aplicadas acima):**
+> - **Conferido pelo revisor.** `node juntar.js` e `node rever91.js` dão saída idêntica a `j92.txt` e `r91.txt`. A
+>   ordem dos arquivos por `stat` e as escolhas de `forma92.txt` (15/30/3 e 13/29/6) conferem. As mortes por arquivo
+>   somam as dez repetições citadas. `CONFERE=1` dá 500 de 500 com o padrão e com a v3. A M274, refeita por script
+>   próprio (`rev92/m274.js`), dá 115, 111, 4 e 0. Os números da M270, M273, M275 e M276 batem com os arquivos que a
+>   seção nomeia. A busca por vocabulário proibido (`grep -i -E`) não achou nada; não teve controle positivo.
+> - **Corrigido: o pivô muda a ordem, não só o tempo.** A M270 dizia que o pivô só muda o tempo. Medido pelo revisor
+>   (`rev92/pivo.sh`): onde a poda de ramos age, ele muda consultas ou ramos visitados (6 G(30,0.65) e 8 G(24,0.65) com
+>   cerejas). A M270, as opções, a nota da §91 e os limites dizem isso agora. Os números trocados na §91 são só os de
+>   rodadas em que X = Y.
+> - **Corrigido: a nota da §91.** Faltavam na lista a coluna da v1, a distribuição do melhor c, "cada c fixo deixa algum
+>   grafo sem acabar" (via "c = 1 passa a acabar"), os contrastes da M265 e o primeiro parágrafo da M269. O coordenador
+>   pôs essas contas em `rever91.js`, em vez de usar as do revisor feitas à mão. O tempo de 10 G(15,0.6) não foi
+>   refeito, e a nota já não o atribui ao pivô.
+> - **Corrigido: a leitura do `RangeError`.** Não é o limite de 2^32 − 1 da especificação: neste Node, `push` lança o
+>   erro em 134217728 elementos. O revisor e o coordenador mediram isso com `node -e`.
+> - **Corrigido: M277 e a tabela.** Agora dizem que a v3 direto morreu com 1200 s onde c = 0 precisou de 2090819 ms. Por
+>   isso o critério da OP-1045 é ambíguo ali. "Acaba 46" conta a escolha; a v3 direto acabou em 45.
+> - **Só nota.** O cabeçalho de `c92/rodar.sh` diz que "a §91 mostrou a v3 ganhando em duas junções". A §91 calculou
+>   isso sem rodar (M269). O arquivo não foi editado depois das rodadas.
+> - **Depois da revisão.** O coordenador acrescentou a linha "sem teto" do `juntar.js` e o parágrafo da M277 sobre o
+>   teto.
+
+> **Nota (2026-12-01, segundo revisor subagente Sonnet, sobre o que o primeiro não viu; APROVA COM CORREÇÕES, já
+> aplicadas):**
+> - **Corrigido: o teto muda escolhas.** A M277 dizia que o teto não mudou nenhuma escolha. O revisor rodou a regra sem
+>   teto nos 48 (`rev92b/semteto.txt`): ela escolhe outro c em 2, as de 5 G(30,0.75) com adversário. O bloco "sem
+>   teto" do `juntar.js` pulava os grafos em que nenhum c acaba antes de listar a mudança; foi corrigido, e `j92.txt`
+>   regenerado lista os dois.
+> - **Corrigido fora da seção.** O estado do lab e o roteiro citavam números da §91 que a nota dela supera, e o estado
+>   dizia que o freio "se mostrou desnecessário" (a v3 mantém o teto). As notas das OP-1045 e OP-1046 ganharam as
+>   ressalvas da M270 e da M277. Os comentários de `aresta-pedacos-exato.js` que diziam que o pivô muda só o tempo
+>   foram corrigidos; o de `c92/rodar.sh` fica como está, porque o arquivo é o pré-registro.
+> - **Conferido.** `node juntar.js` e `node rever91.js` reproduzem; a regra sem teto do código é a que o `juntar.js`
+>   simula; o pivô mínimo é o de Tomita, e `u = -1` não ocorre; a busca por vocabulário proibido, com controle
+>   positivo, não achou nada.
+
+## 93. O teto 30 morde? A v4 do corte automático fora da amostra (acréscimo de 2026-12-02)
+
+Pedido do dono em chat, 2026-12-01 ("faça uma revisão depois siga para o proximo passo"). O próximo passo deixado pela
+§92 tinha duas partes. Esta seção faz a segunda: testar, num conjunto em que o teto 30 morda, se ele é dispensável com
+a contagem exata (M277). A primeira, um critério que estime o custo das peças, fica para depois.
+
+**M278. Onde o teto mordia, na amostra.** Nos grafos da §90, a contagem da v3 para em 2^20 maximais por componente e
+volta à cota de Moon–Moser. A cota pode passar de 30, e o teto descarta o c. Três grafos da §90 em que isso acontecia
+com c = 1, rodados com c = 1 e `PIVO=min` (`c93/teto-c1-g90.txt`, `timeout 1200`). A §90 rodou sem `PIVO=min` e com
+`timeout 2700` (`c90/rodar.sh`); a morte de c = 1 ali pode ser do pivô (M270). "Controle" aqui é o tipo de grafo
+(sem adversário):
+- **6 G(30,0.7), controle:** 5246232 consultas, ramos 38213120 de 38213120 (2^25.19), 250135 ms. c = 0, o escolhido,
+  custou 207667026 na §90 (`c90/j90.txt`): 39.58 vezes mais. Com `PIVO=min`, c = 0 dá as mesmas 207667026 consultas e
+  os mesmos ramos, 3456 de 3456 [relato: revisor subagente da §93, rodada própria, sem arquivo no repositório].
+- **8 G(30,0.7) com triângulos:** 555747 consultas, ramos 163005696 de 163005696 (2^27.28), 920043 ms. Na §90 nenhum
+  c fixo acabou ali (`c90/j90.txt`); c = 1 "custa menos" só porque c = 0 não acabou.
+- **8 G(30,0.7), controle:** morreu sem deixar linha `PEDACOS`, `RangeError` nem mensagem de heap, o que indica tempo
+  (1200 s); o "codigo 1" do arquivo é o do `grep` que filtrava a saída, e o código do Node não foi guardado. c = 0, o
+  escolhido, custou 31867461 (`c90/j90.txt`).
+
+As três correram juntas, com 3 processos.
+
+Nos dois primeiros, o teto descartou um c que acaba e custa menos, porque a cota pôs os ramos acima de 30, e os de
+fato são 2^25.19 e 2^27.28.
+
+**M279. A v4.** `RAMOS_ADAPTA=1` sobre a v3. Um componente que bateu 2^20 é recontado até
+min(2^(30 − piso dos outros), 2^22), em que "piso dos outros" é a soma do que se sabe dos demais componentes do mesmo c
+(o log2 exato, ou 20 onde se parou na cota). Se a recontagem acaba antes do limite, o componente sai exato. Se bate
+2^(30 − piso dos outros), o c chega a 30 ou mais. Se bate só 2^22, fica a cota, com piso 22: a v4 só resolve
+componentes com até 2^22 maximais (e até 2^(30 − piso dos outros)). Teto 30 e limite 2^22
+congelados antes das rodadas. [juizo] O limite 2^22 veio de uma primeira versão sem limite que passou de 600 s num
+grafo da amostra, recontando um componente de c = 2 com 174 vértices [relato: rodada de diagnóstico desta sessão, sem
+arquivo]. `CONFERE=1` dá 500 de 500 com a v4; ele só garante ω, porque os grafos dele têm até 14 vértices e não
+acionam a recontagem.
+
+Na amostra (`c93/amostra.sh` → `c93/amostra-v4.txt`), a v4 muda duas escolhas da v3, as duas de c = 0 para c = 1:
+a controle de 6 G(30,0.7) (log2 ramos de c = 1: 51.5 na cota → 25.2 contado) e a de 8 G(30,0.7) com triângulos
+(54.8 → 27.3). Na controle de 8 G(30,0.7), c = 1 já sai contado na v3, com 30.4 (sem cota; não é efeito da v4), passa
+do teto, e as duas ficam com c = 0; c = 1 morreu ali (acima). Nas de 5 G(30,0.75) com cerejas e com triângulos, as duas escolhem c = 0. A estimativa da v4
+levou de 158513 a 247855 ms por grafo, contra 34369 a 65455 ms da v3, com 14 processos numa máquina de 12 núcleos (as
+10 estimativas e as 4 repetições abaixo). Isso é a amostra em que a v4 foi desenhada, não teste.
+
+**Como se mediu.**
+- **Grafos:** 24 novos, nenhuma (t, m, p) dos 88 da §90, dos 48 da §91 nem dos 48 da §92. São 8 configurações de
+  junção (6 a 9 peças G(28..31, 0.68..0.72)), cada uma em controle, cereja e triângulo, geradas por
+  `corrida-final.js` com `DUMP`. A lista e o critério estão no cabeçalho de `c93/rodar.sh`: as famílias em que a cota
+  mudou a decisão do teto na §90. É onde v3 e v4 podem divergir, então a lista puxa para o lado em que se esperava a v4
+  ganhar; a v4 foi desenhada olhando três grafos da §90.
+- **Antes das rodadas:** as escolhas da v3 e da v4 em cada grafo ficaram em `c93/forma93.txt` (`SO_ESTIMA=1`, 144
+  linhas `FORMA`, 8 processos), escrito de 00:18:33 a 00:28:06 de 2026-12-02 (saída do job). Hora dos arquivos
+  (`stat`): `rodar.sh` criado às 00:18:21, `juntar.js` às 00:19:05, `forma93.txt` fechado às 00:28:06.437 e
+  `p93-c0.txt` criado às 00:28:06.849. A janela de 00:18:33 a 00:28:06 está só na saída do job, não em arquivo.
+  `juntar.js` foi modificado às 02:22:36, depois das rodadas, para acrescentar as duas últimas linhas `RESUMO` (v4
+  contra v3 na estimativa; log2 ramos contado acima de 30). O resto é o das 00:19:05, mas a versão anterior não foi
+  guardada (o diretório ainda não estava no Git), então isso não se prova por arquivo. A v3 e a v4 escolhem c = 0 em 13, c = 1 em 11 e c = 2 em 0. A regra sem teto
+  (maior bits da v3, empate no menor c) é calculada depois, pelo `juntar.js`, sobre as mesmas linhas.
+- **Opções:** `PIVO=min ROTULOS=1 SO_PEDACOS=1 CAP=2e10`, 8 processos, `timeout 1200` para c = 0 e c = 1 e
+  `timeout 600` para c = 2, fixados no cabeçalho antes. Uma rodada de c por vez.
+- **Repetições:** as quatro rodadas que decidem a M281 (c = 1 nas controles de 7 G(31,0.7), 8 G(30,0.72) e
+  9 G(30,0.7); c = 2 em 7 G(31,0.7) com triângulos) foram repetidas com `timeout 2700`, em 4 processos, junto com as
+  estimativas da amostra (`p93-repete-c1.txt`, `p93-repete-c2.txt`). Quais repetir foi decidido depois das rodadas.
+- **Junção:** `c93/juntar.js` → `c93/j93.txt`. O custo de uma regra é o do c fixo que ela escolhe. ω é igual entre todos
+  os jeitos que acabaram ("omega diverge em 0").
+
+O melhor c fixo é c = 0 em 6 grafos e c = 1 em 10. c = 2 morreu nos 24, e em 8 nenhum c fixo acaba (M285).
+
+| | v3 | v4 | sem teto |
+|---|---|---|---|
+| acaba, nos 24 | 16 | 16 | 12 |
+| custo igual ao do melhor c fixo, nos 16 em que algum acaba | 16 | 16 | 12 |
+| maior razão sobre o melhor c fixo | 1.0000 | 1.0000 | infinita (4 grafos, M281) |
+| pior caso nos 16 | 212865944, igual ao do melhor c fixo por grafo | 212865944 | não acaba |
+
+"Acaba" conta o c que a regra escolhe; v3 e v4 não foram rodadas direto. O 16 de 16 discrimina menos do que parece: em
+9 dos 16 só um c fixo acaba, e a regra só precisa não escolher um que morre; em 7 acabam dois, e ali a v3 fica com o
+melhor nos 7 [relato: revisor subagente, `awk` sobre `j93.txt`].
+
+**M280. A v4 é a v3 aqui.** As duas escolhem o mesmo c nos 24 (v4 contra v3: custa menos 0, igual 24, mais 0). Nas 72
+estimativas, a recontagem subiu o piso em 21 e não terminou antes do limite em nenhuma: o log2 ramos e o número de
+cotas são os mesmos da v3 nas 72 (`j93.txt`, "v4 contra v3 na estimativa"). O caso da M278, um componente com 2^20 a
+2^22 maximais que decide o teto, não apareceu nestes 24.
+
+**M281. O teto morde, e salva.** A regra sem teto escolhe outro c em 11 dos 24. Em 7 deles nenhum c fixo acaba. Nos
+outros 4, a v3 acaba e a escolha sem teto morre:
+- **7 G(31,0.7), controle:** v3 c = 0, 9050446; sem teto c = 1 (158.4 bits contra 136.8, log2 ramos 30.6).
+- **7 G(31,0.7) com triângulos:** v3 c = 1, 44545293; sem teto c = 2 (154.5 bits contra 134.2, log2 ramos 35.5).
+- **8 G(30,0.72), controle:** v3 c = 0, 79365061; sem teto c = 1 (178.3 bits contra 158.2, log2 ramos 35.7).
+- **9 G(30,0.7), controle:** v3 c = 0, 35756117; sem teto c = 1 (209.3 bits contra 191.5, log2 ramos 33.7).
+
+Nos quatro, o log2 ramos do c descartado é contado, não cota (`j93.txt`, "log2 ramos exato (sem cota) acima de 30").
+Então a [hipotese] da M277 não vale neste conjunto: com a contagem exata, o lr entra nos bits, mas os bits ainda
+preferem um c de 2^30.6 a 2^35.7 ramos. Nos quatro, esse c deixa a maior peça com cerca de metade do tamanho
+(60 → 28, 56 → 27, 56 → 26, 58 → 27, em `forma93.txt`), e o ganho em m − maior passa da perda em lr; esse c não acaba. Com 2700 s as quatro escolhas sem teto morreram de novo (M285); o c da v3 acabou ali em no máximo 844457 ms. Um dos quatro é marginal: em 7 G(31,0.7), controle, o c descartado tem
+log2 ramos 30.6, 0.6 acima do teto; os outros três ficam de 33.7 a 35.7. [juizo] Só quanto a acabar, os dados põem o
+teto necessário entre 27.28 (c = 1 acabou em 920043 ms, M278) e 30.6 (morreu com 2700 s), e não exatamente em 30.
+
+**M282.** Contra cada c fixo ("tempo" e "> 2e10" contam como infinito, e dois infinitos empatam):
+
+| | custa menos | igual | custa mais |
+|---|---|---|---|
+| v3 (e v4) contra c = 0 | 10 | 14 | 0 |
+| v3 (e v4) contra c = 1 | 6 | 18 | 0 |
+| v3 (e v4) contra c = 2 | 16 | 8 | 0 |
+| sem teto contra c = 0 | 9 | 12 | 3 |
+| sem teto contra c = 1 | 3 | 20 | 1 |
+| sem teto contra c = 2 | 12 | 12 | 0 |
+
+**M283. A estimativa confere.** Em 23 rodadas de c fixo que acabaram e contaram ramos, o log2 ramos da v4 em
+`forma93.txt` fica a até 0.06 do log2 de `ramos X de Y` nas 23 (`j93.txt`). Nenhuma delas tinha componente na cota, e
+o maior log2 ramos entre elas é 26.8: a conferência não cobre a faixa de 27 a 30 nem a cota, onde o teto decide.
+
+**M284. O tempo.** A régua não conta a enumeração dos ramos (§90, M275). Entre as escolhas que acabam, a mais lenta é
+c = 1 em 7 G(31,0.7) com triângulos: 844457 ms, log2 ramos 26.8. Na controle de 6 G(31,0.7), c = 1 é o melhor em
+consultas (2848788 contra 3128827 de c = 0) e leva 672190 ms, contra 331 ms de c = 0: 2031 vezes mais tempo, com
+log2 ramos 26.7. Os tempos são de rodadas com 8 processos. [juizo] Como na M275, o teto 30 é frouxo em tempo: perto de
+2^27 a enumeração já custa de 10 a 15 minutos. Isso vem de três pontos (672190, 844457 e 920043 ms, com 8 ou 3
+processos), não de uma medida controlada.
+
+**M285. As mortes.** Primeira leva: c = 0 morreu em 12, c = 1 em 13 e c = 2 nos 24, todas por tempo (código 124).
+As quatro repetidas com 2700 s (M281) morreram de novo por tempo. As outras não se repetiram. Em 8 grafos nenhum c fixo
+acaba, e ali as três regras empatam em "não acaba". c = 2 morreu nos 24; a v3 dá a ele log2 ramos de 35.5 ou mais em
+todos, na cota em 23 (`forma93.txt`), e nem a v3 nem a v4 o escolheram.
+
+**M286.** [juizo] Resposta ao pedido. Neste conjunto, o teto 30 não é dispensável: ele mudou 11 escolhas, e em 4 delas
+salvou a regra de escolher um c que não acaba, sem nunca custar mais que a regra sem teto (v4 contra sem teto: custa
+menos 4, igual 20, mais 0). A contagem exata não substitui o teto, porque os bits ainda preferem cortes com muitos
+ramos. A v4 não mudou nada fora da amostra; o ganho dela é o da M279, em dois grafos da amostra em que foi desenhada.
+[juizo] Fica a v3 como regra, e a escolha é discutível. Contra a v4: a estimativa custa mais (na amostra, de 158513 a
+247855 ms por grafo, contra 34369 a 65455 ms da v3, com a máquina sobrecarregada) e não mostrou ganho fora da amostra.
+A favor dela: não perdeu em nenhum dos 24, na amostra troca c = 0 por c = 1 com ganho de 39.58 vezes e de "não acaba"
+para "acaba", e a estimativa a mais é pequena ao lado de enumerações de 4 a 15 minutos. A decisão não foi
+pré-registrada. A v4 fica no código, desligada (`RAMOS_ADAPTA=1`), para um conjunto em que componentes de 2^20 a
+2^22 decidam o teto.
+
+Limites:
+- 24 grafos de junção com peças idênticas, de um só gerador; "fora da amostra" quer dizer parâmetros novos nas mesmas
+  famílias. A lista puxa para onde a v4 deveria ganhar, e não achou onde;
+- em 8 dos 24 nenhum c fixo acaba, e ali nenhuma regra se distingue de outra;
+- c = 2 teve 600 s, e morreu nos 24; se algum acabasse com mais tempo, a contagem de "igual ao melhor" poderia cair;
+- teto 30 e limite 2^22 foram escolhidos com dados da §90; aqui só se congelaram;
+- ω(V), com W = V, e não por aresta;
+- "tempo" e "> 2e10" são pisos;
+- a régua não conta a enumeração nem a estimativa (M284);
+- "sem teto" é só a regra de maior bits; não se testaram outros tetos nem uma regra que pese lr de outro jeito;
+- a v4 não foi posta à prova: nenhum dos 24 acionou uma recontagem que decidisse o teto (M280);
+- quais rodadas repetir e as duas linhas `RESUMO` acrescentadas ao `juntar.js` vieram depois dos resultados.
+
+> **Nota (2026-12-02, revisor subagente Sonnet; APROVA COM CORREÇÕES, já aplicadas acima):**
+> - **Conferido pelo revisor.** `node juntar.js` reproduz `j93.txt` byte a byte (`cmp`). A regra sem teto do
+>   `juntar.js` é a do código sem `RAMOS_MAX`; `SO_ESTIMA=1` sem teto em dois grafos escolheu o mesmo c, e o
+>   arredondamento dos bits a uma casa não troca nenhuma escolha (`scratchpad/rev93/emp.js`). Todos os números da
+>   seção batem com os arquivos que ela cita, inclusive as horas de `stat`. Nenhuma das 8 configurações aparece em
+>   `c90` a `c92`, com controle positivo. `CONFERE=1` com a v4 dá 500 de 500. O `RAMOS_ADAPTA` faz o que a M279
+>   descreve. A busca por vocabulário proibido, com controle positivo, não achou nada.
+> - **Corrigido.** A M278 não dizia que a §90 rodou com outro pivô e outro timeout; o revisor rodou de novo c = 0 com
+>   `PIVO=min` e deu o mesmo custo. Na M279, "passa de 30 de fato" virou "chega a 30 ou mais", com o alcance da v4 e o
+>   que o `CONFERE` não exercita; o 30.4 da controle de 8 G(30,0.7) já era contado na v3. Na tabela, o 16 de 16 foi
+>   separado em 9 forçados e 7 de escolha. Na M281, "metade dos vértices" virou "metade do tamanho", com o caso marginal
+>   (30.6) e a faixa do teto que os dados sustentam. A M283 ganhou a faixa que não cobre, e a M284 a base de três
+>   pontos. Na M285, "nenhuma regra com teto" virou "nem a v3 nem a v4". A M286 agora pesa os dois lados da escolha
+>   entre v3 e v4, e os limites ganharam o que veio depois das rodadas (repetições, linhas do `juntar.js`).
+> - **Só nota.** "A v4 é a v3 aqui" também quer dizer que o teste não discrimina a v4: nenhum dos 24 acionou a
+>   recontagem decisiva.
+
 ## Próximo passo
 
+- Corte automático (§92, §93): a perda que sobra é dos bits (M273), e o teto 30 não é dispensável (M281). Medir um
+  critério que estime o custo das peças, em consultas e em tempo de enumeração (M284), contra a v3.
 - Nos sorteados densos, o custo está no descascar de nível 2 (milhares de escadas). Medir se um teto mais barato
   por aresta (degrau só até r pequeno) basta ali, já que a busca comum gasta só 6486 a 49219 nós.
 - Fechar o número do `Z:12:16:5` nas duas ordens (M215); rodando em 2026-11-24.

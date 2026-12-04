@@ -47,12 +47,13 @@ Meta-complexity, ele aparece como "the hard link" da linha de ataque `[LIDO — 
 
 ## 2. A relação lógica: os dois são opostos
 
-`[juízo, com dois resultados citados de memória]`
+`[juízo, sobre o resultado lido em [[research/labs/clique-maximo-espacos/literatura-monotono-fatias-2026-12-03.md]] §2]`
 
 1. **Se a parte 2 for exata e polinomial no pior caso**, ω sai em tempo polinomial, e então cada fatia do clique tem
-   circuito (com NOT) de tamanho polinomial. Pelo resultado de Berkowitz sobre funções-fatia
-   `[NÃO LIDO — de memória: Berkowitz, 1982]`, numa fatia o circuito com NOT vira circuito só de AND e OR com custo
-   polinomial a mais. Então **o K-FLOOR seria falso**.
+   circuito (com NOT) de tamanho polinomial. Pelo resultado sobre funções-fatia (pseudocomplemento de Berkowitz)
+   `[LIDO — Wegener 1987, §6.13, Corolário 13.1 e Teorema 13.3; o original de Berkowitz 1982 NÃO LIDO]`, numa
+   k-fatia vale C_m(f^k) = O(C(f^k) + N log² N), com N o número de variáveis. O circuito com NOT vira circuito só de
+   AND e OR com custo aditivo O(N log² N). Então **o K-FLOOR seria falso**.
 2. **Se o K-FLOOR for provado**, nenhuma parte 2 exata e polinomial existe. Pelo mesmo resultado de Berkowitz, ele daria
    circuito superpolinomial para clique, isto é, P ≠ NP.
 
@@ -73,9 +74,13 @@ que não seja "este conjunto não é clique".
 `[dedução]`. A subida (l. 90–96) e a árvore de subida sem corte (l. 384–418) só montam "S é clique" a partir de
 "pedaços de S são cliques", com AND, e juntam candidatos com OR. Isso é um circuito monótono para "há um k-clique".
 
-Para esse tipo de circuito há cota exponencial provada no clique geral (sem fatia): Razborov `[NÃO LIDO — de memória:
-Razborov, 1985, cota n^Ω(log n)]` e Alon–Boppana `[NÃO LIDO — de memória: Alon e Boppana, 1987, cota da ordem de
-exp(Ω((n/log n)^(1/3))) para k na faixa certa]`.
+Para esse tipo de circuito há cota provada no clique geral (sem fatia):
+- Razborov, m^Ω(log m) para s = ⌊(1/4) ln m⌋ `[NÃO LIDO o original de 1985; LIDO como Alon e Boppana o resumem, p. 2]`;
+- Alon–Boppana, Teorema 3.9: para 3 ≤ s ≤ (1/4)(m/log m)^(2/3), cota que dá exp(Ω((m/log m)^(1/3))) em
+  s = ⌊(1/4)(m/log m)^(2/3)⌋ `[LIDO — Alon e Boppana 1987, p. 2 e 12]`.
+
+Detalhe em [[research/labs/clique-maximo-espacos/literatura-monotono-fatias-2026-12-03.md]] §1. A cota está provada
+para s até (1/4)(m/log m)^(2/3), não para s perto de m/2. Basta, porque a subida passa por todo s até ω.
 
 **Leitura.** A barriga C(n, n/2) e o expoente local subindo em K_n − emparelhamento (12.8, 11.4, 12.1, 13.6 na subida,
 l. 146–148; 8.9, 9.7, 11.4 na árvore, l. 413–414, todos de `experimentos/parte2-exploratorio.js` e
@@ -97,10 +102,19 @@ A cota monótona não diz nada sobre eles.
 
 ### 3.4 O K-FLOOR fecha essa saída de propósito
 
-`[juízo, sobre o resultado de Berkowitz citado de memória]`. Numa fatia com exatamente l arestas, "a aresta e falta"
-equivale a "as outras arestas somam pelo menos l", e contar é barato com AND e OR. Por isso o K-FLOOR troca o clique
-geral pela fatia: lá, monótono e geral custam quase o mesmo. O que sobra é o território em que a parte 2 teria de
-morar: **métodos que usam não-arestas, em grafos com número fixo de arestas**. Esse território é o próprio P vs NP.
+`[juízo, sobre o resultado lido em [[research/labs/clique-maximo-espacos/literatura-monotono-fatias-2026-12-03.md]] §2–§3]`.
+Numa fatia com exatamente l arestas, "a aresta e falta" equivale a "as outras arestas somam pelo menos l", e contar é
+barato com AND e OR. Por isso o K-FLOOR troca o clique geral pela fatia: lá, monótono e geral custam quase o mesmo.
+O que sobra é o território em que a parte 2 teria de morar: **métodos que usam não-arestas, em grafos com número fixo
+de arestas**. Esse território é o próprio P vs NP.
+
+**A escolha da fatia importa** `[LIDO — Wegener 1987, §6.14, Teoremas 14.1 e 14.2]`:
+- a fatia canônica (exatamente C(m, 2) arestas) é **fácil**: há m-clique se, e só se, pelo menos m vértices têm grau
+  ≥ m − 1, e isso se conta com circuito O(N);
+- fatias com menos de C(m, 2) arestas são triviais (nunca há m-clique);
+- a fatia central de cl_{n,n/2} tem circuito polinomial se, e só se, cl_{n,n/2} tem (Dunne 84), e é NP-completa.
+
+Por isso o K-FLOOR diz "para alguma l(v)": ele precisa de uma fatia do tipo central, não de qualquer uma.
 
 ## 4. Os dois lados batem no mesmo muro, de direções opostas
 
@@ -114,13 +128,17 @@ morar: **métodos que usam não-arestas, em grafos com número fixo de arestas**
     [[research/labs/clique-maximo-espacos/barreira-recorrente-2026-12-02.md]] §4).
 
 **Leitura `[juízo]`:** contar é barato, mas não basta para achar ω, e também não basta para provar que nada barato
-acha ω. É a barreira recorrente do lab vista de fora: a forma 2 da `barreira-recorrente` ("o tamanho da camada ou da
+acha ω.
+
+**Ressalva (depois da leitura da OP-1056).** "Contar não basta" vale para as famílias medidas (G(n,p), o par Shrikhande
+e torre 4×4), não para toda fatia: na fatia canônica, contar graus acha ω exatamente (§3.4). A dificuldade mora em
+fatias como a central. É a barreira recorrente do lab vista de fora: a forma 2 da `barreira-recorrente` ("o tamanho da camada ou da
 lista") é, para os métodos só-monótonos, a cota de Razborov.
 
 ## 5. O que muda na prática
 
 1. **Régua de triagem para a parte 2.** Antes de medir uma ideia nova, perguntar se ela é monótona, isto é, se só
-   combina "este conjunto é clique" com AND e OR. Se for, a cota de Razborov e Alon–Boppana (citadas de memória, §3.2)
+   combina "este conjunto é clique" com AND e OR. Se for, a cota de Razborov e Alon–Boppana (lidas, §3.2)
    já diz que ela não desce da barriga no pior caso.
 2. **Próximos passos 1 e 2 do algoritmo** (l. 427–430: grau na fita de ligações, resumo por contagem). Pela §4, devem
    cair no muro da contagem. Teste barato antes de medir em escala: rodar o resumo em pares de grafos com as mesmas
@@ -133,12 +151,16 @@ lista") é, para os métodos só-monótonos, a cota de Razborov.
 [[research/avaliacoes/pequalnp-lemas-2026-11-23/impacto.md]] (§3.1, fim) registrou que o retrato de 2026-11-23 do site
 **não** trazia a cota monótona de Razborov para CLIQUE. O K-FLOOR foi proposto em 2026-12-01, depois daquele retrato, e
 também não é essa cota: é a versão na fatia, ainda conjectura. Então a lacuna registrada lá continua: a cota que a §3.2
-usa não está formalizada no site nem lida aqui.
+usa não está formalizada no site. Ela foi lida aqui depois, em
+[[research/labs/clique-maximo-espacos/literatura-monotono-fatias-2026-12-03.md]].
 
 ## 7. O que não foi feito
 
-- Razborov 1985, Alon–Boppana 1987 e Berkowitz 1982 não foram lidos. Toda conclusão das §2, §3.2 e §3.4 depende do
-  enunciado lembrado deles. Registrado como vão de literatura (§2.11).
+- Na primeira versão (2026-12-03), Razborov 1985, Alon–Boppana 1987 e Berkowitz 1982 estavam citados de memória
+  (OP-1056). Na mesma data, Alon–Boppana 1987 e o cap. 6 de Wegener 1987 foram lidos
+  ([[research/labs/clique-maximo-espacos/literatura-monotono-fatias-2026-12-03.md]]). Os originais de Razborov 1985 e
+  Berkowitz 1982 continuam não lidos; os enunciados usados aqui vêm das duas fontes secundárias.
+- A literatura posterior a 1987 sobre cotas monótonas em fatias não foi buscada.
 - Nenhum experimento novo foi rodado. Os números são os já registrados no algoritmo, nas linhas citadas.
 - A classificação "monótono ou não" de cada método da §3 foi feita lendo a descrição deles no algoritmo, não o código.
 

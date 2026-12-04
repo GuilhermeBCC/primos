@@ -108,8 +108,9 @@ parte 2 só será polinomial no pior caso com uma **prova**. Medição em `n` pe
 **Comparação com o K-FLOOR do pequalnp.com (2026-12-03):**
 [[research/labs/clique-maximo-espacos/kfloor-parte2-2026-12-03.md]]. Parte 2 exata e polinomial refutaria aquela
 conjectura. A parte 1, a subida e a árvore sem corte são circuitos monótonos, e para esses há cota exponencial
-[NÃO LIDO — de memória: Razborov 1985, Alon–Boppana 1987]. Triar cada ideia nova da parte 2 por monotonia antes de
-medir.
+[LIDO — Alon–Boppana 1987, Teorema 3.9; leitura em
+[[research/labs/clique-maximo-espacos/literatura-monotono-fatias-2026-12-03.md]]]. Triar cada ideia nova da parte 2
+por monotonia antes de medir.
 
 ## Parte 2 — exploratório: o que o lab já testou, aplicado às ligações vivas (2026-11-04)
 

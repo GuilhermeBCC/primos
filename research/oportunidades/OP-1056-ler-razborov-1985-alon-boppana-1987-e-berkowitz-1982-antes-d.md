@@ -51,6 +51,16 @@ do K-FLOOR não cumpre. Nesse caso a regra de triagem da §5 da nota cai e a not
 - [[research/avaliacoes/pequalnp-lemas-2026-11-23/impacto.md]] §3.1 já registrava que a cota monótona de Razborov para
   CLIQUE não estava no site; não abriu oportunidade para lê-la.
 
+## Andamento
+
+- 2026-12-03, arquiteto em chat, a pedido do Guilherme: leitura em
+  [[research/labs/clique-maximo-espacos/literatura-monotono-fatias-2026-12-03.md]].
+  - (a) e (b) estão nas fontes lidas (Alon–Boppana 1987, Teorema 3.9; Wegener 1987, §6.13). O critério de morte
+    **não** se cumpriu. A regra de triagem da nota kfloor-parte2 fica de pé.
+  - Achado novo: nem toda fatia do clique é difícil (Wegener §6.14). A §4 da nota kfloor-parte2 recebeu ressalva.
+  - Falta: os originais de Razborov 1985 e Berkowitz 1982 não foram lidos, só as duas fontes secundárias.
+- A oportunidade segue `aberta`: encerrar é ato do `revisor-integrador`.
+
 ## Decisão
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

@@ -230,7 +230,8 @@ O passo de `j=1` para `j=2` previsto pelo corolário é `(21/2) · 0.5³ = 1.312
   se entrasse, criaria 2 cliques `K_5`.
 - Em todo par e em todo nível, o lado real é menor ou igual ao potencial: aresta com `A ≤ B` e não-aresta com
   `B ≤ A`. Pela Prop. 1, então, **nenhuma troca de um só par baixa os monocromáticos `K_3`, `K_4` ou `K_5` do
-  Paley(29)**. Isso foi lido das duas linhas acima, que são as mesmas para todos os pares (S2/S3).
+  Paley(29)**. Isso foi lido das duas linhas acima. A saída dá médias, mas o pico e o alcance médios são inteiros (S2/S3), o que é
+  coerente com todos os pares do mesmo tipo terem a mesma linha; não foi impresso par a par.
 
 **Clique plantado** (`G(30, 0.5)` com os vértices 0 a 9 formando um clique, 5 grafos):
 

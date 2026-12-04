@@ -116,6 +116,10 @@ de arestas**. Esse território é o próprio P vs NP.
 
 Por isso o K-FLOOR diz "para alguma l(v)": ele precisa de uma fatia do tipo central, não de qualquer uma.
 
+**Teste no lab:** [[research/labs/clique-maximo-espacos/fatia-central-2026-12-03.md]]. A regra do grau acertou todos os
+grafos da fatia canônica medidos. Na fatia central, pela redução de Dunne, os decisores baratos erraram todos os "não"
+da família com dois C5, e o grafo uniforme da fatia central saiu fácil.
+
 ## 4. Os dois lados batem no mesmo muro, de direções opostas
 
 - **O site** diz, no resumo da meta: *"Every way we tried to count on one layer is matched by plain counting of the

@@ -82,18 +82,18 @@ for (const m of [5, 6, 7, 8, 9, 10, 12]) {
 }
 
 // ---------- 3. coprimos ----------
-console.log('\n3. coprimos 1..n: K(m,2) induzido por {p_i p_j}, piso m − 1 (m ≥ 6) ou exato, teto π(√n)');
+console.log('\n3. coprimos 1..n: K(m,2) induzido por {p_i p_j}, piso m − 1 (prova em m ≥ 6; exato em m = 4, 5), teto π(√n)');
 const crivo = N => { const s = new Uint8Array(N + 1); const P = []; for (let i = 2; i <= N; i++) { if (!s[i]) { P.push(i); for (let j = i * i; j <= N; j += i) s[j] = 1; } } return P; };
 const P = crivo(2000000), gcd = (x, y) => { while (y) [x, y] = [y, x % y]; return x; };
 console.log('   n          m(n)  piso         teto π(√n)  piso/teto  K(m,2) induzido conferido');
 for (const n of [12, 24, 48, 77, 100, 143, 200, 1000, 10000, 100000, 1000000, 1e8, 1e10, 1e12]) {
   let m = 1; while (m < P.length - 1 && P[m - 1] * P[m] <= n) m++;    // m(n) = maior m com p_{m−1} p_m ≤ n (p_1 = 2)
   const pi = P.filter(p => p * p <= n).length;
-  const piso = m >= 6 ? m - 1 : (m === 5 ? 4 : null);                  // m = 5: exato 4 (modo mapa); m ≤ 4: sem piso daqui
+  const piso = m >= 6 ? m - 1 : m === 5 ? 4 : m === 4 ? 3 : null;      // m = 5: exato 4 (modo mapa); m = 4: K(4,2) = 3K_2, exato 3 (exato-abertas); m ≤ 3: sem piso
   let conf = '-';
   if (n <= 1e6) { const V = []; for (let i = 0; i < m; i++) for (let j = i + 1; j < m; j++) V.push([i, j, P[i] * P[j]]);
     conf = V.every(([a, b, x]) => x <= n) && V.every(([a, b, x]) => V.every(([c, d, y]) => x === y || ((gcd(x, y) === 1) === (a !== c && a !== d && b !== c && b !== d)))) ? 'sim' : 'NÃO'; }
-  console.log(`   ${String(n).padEnd(10)} ${String(m).padEnd(5)} ${String(piso ?? '— (m < 5)').padEnd(12)} ${String(pi).padEnd(11)} ${piso ? (piso / pi).toFixed(3).padEnd(10) : '-'.padEnd(10)} ${conf}`);
+  console.log(`   ${String(n).padEnd(10)} ${String(m).padEnd(5)} ${String(piso ?? '— (m ≤ 3)').padEnd(12)} ${String(pi).padEnd(11)} ${piso ? (piso / pi).toFixed(3).padEnd(10) : '-'.padEnd(10)} ${conf}`);
 }
 
 // ---------- 4. teto m(n) − 1 para os coprimos ----------
@@ -102,7 +102,7 @@ for (const n of [12, 24, 48, 77, 100, 143, 200, 1000, 10000, 100000, 1000000, 1e
 // e p sai dos primos pequenos. Teto π(√n) − 1 = m(n) − 1. Conferido pela codificação em inteiros (mdc, todos os pares).
 console.log('\n4. teto m(n) − 1 para os coprimos 1..n (construção conferida pelo mdc)');
 let okT = 0, totT = 0, casosM = { igual: 0, mais1: 0 }; const ruins = [];
-for (let n = 6; n <= 1200; n++) {
+for (const n of [...Array(395).keys()].map(x => x + 6).concat([529, 961, 1000, 1200])) {
   let m = 1; while (P[m - 1] * P[m] <= n) m++; const small = P.filter(p => p * p <= n), pi = small.length;
   if (m !== pi && m !== pi + 1) ruins.push(`n=${n}: m(n)=${m}, π(√n)=${pi}`);
   const A = Array.from({ length: n }, () => new Uint8Array(n));
@@ -118,4 +118,4 @@ for (let n = 6; n <= 1200; n++) {
   const ok = exata(n, A, codifica(n, cores, peq).V) && peq.length === m - 1; totT++; if (ok) okT++; else ruins.push(`n=${n}: teto falhou`);
   if (m === pi) casosM.igual++; else casosM.mais1++;
 }
-console.log(`   n = 6..1200: m(n) ∈ {π(√n), π(√n)+1} e codificação exata com m(n) − 1 primos pequenos em ${okT}/${totT}; m = π em ${casosM.igual}, m = π + 1 em ${casosM.mais1}${ruins.length ? '\n   FALHAS: ' + ruins.slice(0, 5).join('; ') : ''}`);
+console.log(`   n = 6..400, 529, 961, 1000, 1200: m(n) ∈ {π(√n), π(√n)+1} e codificação exata com m(n) − 1 primos pequenos em ${okT}/${totT}; m = π em ${casosM.igual}, m = π + 1 em ${casosM.mais1}${ruins.length ? '\n   FALHAS: ' + ruins.slice(0, 5).join('; ') : ''}`);

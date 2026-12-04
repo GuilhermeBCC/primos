@@ -4,7 +4,7 @@
 // estado_documental: rascunho
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-12-03
-// atualizado_em: 2026-12-03
+// atualizado_em: 2026-12-04
 // Pedido do Guilherme (2026-12-03): "teste a fatia central do clique no lab".
 // Fonte do que se testa: Wegener 1987, §6.14 (Teoremas 14.1 e 14.2), lido em literatura-monotono-fatias-2026-12-03.md §3.
 //

@@ -4,7 +4,7 @@ tipo_documento: estudo.relatorio
 estado_documental: rascunho
 autoria: Guilherme Farias Lima
 criado_em: 2026-12-03
-atualizado_em: 2026-12-03
+atualizado_em: 2026-12-04
 tipo_enunciado: tese_argumentativa
 estado_epistemico: em_teste
 rigor: R1
@@ -23,7 +23,7 @@ Ela serve para decidir onde **não** gastar sessões na parte 2.
 
 ## 1. Os dois enunciados
 
-**A parte 2** ([[research/labs/clique-maximo-espacos/algoritmo-em-construcao.md]], l. 83–106, lendo o arquivo). Depois da
+**A parte 2** ([[research/labs/clique-maximo-espacos/algoritmo-em-construcao.md]], l. 83–113, lendo o arquivo). Depois da
 parte 1, as ligações vivas são exatamente os 5-cliques. A pergunta aberta é relacionar essas ligações e chegar a ω
 **sem passar pela barriga**, isto é, sem listar todos os cliques do meio.
 
@@ -71,7 +71,7 @@ que não seja "este conjunto não é clique".
 
 ### 3.2 A subida e a árvore sem corte também são monótonas
 
-`[dedução]`. A subida (l. 90–96) e a árvore de subida sem corte (l. 384–418) só montam "S é clique" a partir de
+`[dedução]`. A subida (l. 90–96) e a árvore de subida sem corte (l. 391–425) só montam "S é clique" a partir de
 "pedaços de S são cliques", com AND, e juntam candidatos com OR. Isso é um circuito monótono para "há um k-clique".
 
 Para esse tipo de circuito há cota provada no clique geral (sem fatia):
@@ -83,7 +83,7 @@ Detalhe em [[research/labs/clique-maximo-espacos/literatura-monotono-fatias-2026
 para s até (1/4)(m/log m)^(2/3), não para s perto de m/2. Basta, porque a subida passa por todo s até ω.
 
 **Leitura.** A barriga C(n, n/2) e o expoente local subindo em K_n − emparelhamento (12.8, 11.4, 12.1, 13.6 na subida,
-l. 146–148; 8.9, 9.7, 11.4 na árvore, l. 413–414, todos de `experimentos/parte2-exploratorio.js` e
+l. 153–155; 8.9, 9.7, 11.4 na árvore, l. 420–421, todos de `experimentos/parte2-exploratorio.js` e
 `experimentos/arvore-subida.js` como o algoritmo registra) são **coerentes** com essas cotas. A medição não é prova de
 que elas valem aqui. O que a cota diz é que nenhuma versão só-monótona da subida vai descer da barriga no pior caso.
 
@@ -95,7 +95,7 @@ com pivô, que usa não-arestas.
 
 `[juízo]`. Os métodos do lab que **não** são monótonos usam a falta de arestas ou aritmética real:
 - BK com pivô e corte por cores;
-- tetos por cores, TRECHO e PECAS (l. 293–380);
+- tetos por cores, TRECHO e PECAS (l. 300–387);
 - theta de Lovász (alvo da `fronteira.md`, §3).
 
 A cota monótona não diz nada sobre eles.
@@ -126,8 +126,8 @@ da família com dois C5, e o grafo uniforme da fatia central saiu fácil.
   inputs"* `[LIDO — pequalnp.com/program#meta_complexity, 2026-12-03]`. As técnicas de prova deles não separam clique de
   contagem, e contagem tem circuito pequeno. Então não conseguem provar a cota.
 - **O lab** mediu que resumos por contagem não determinam ω:
-  - RAZAO acertou 0/41 em G(n,0.9) a partir de n = 20 (algoritmo, l. 154, `parte2-exploratorio.js`);
-  - NUCLEO5 e ARESTA5 erram até 4 e 3 em G(28,0.9) (l. 150–152);
+  - RAZAO acertou 0/41 em G(n,0.9) a partir de n = 20 (algoritmo, l. 161, `parte2-exploratorio.js`);
+  - NUCLEO5 e ARESTA5 erram até 4 e 3 em G(28,0.9) (l. 157–159);
   - Shrikhande e a torre 4×4 têm os mesmos traços tr(A^k) com ω = 3 contra 4 (C-112, listado em
     [[research/labs/clique-maximo-espacos/barreira-recorrente-2026-12-02.md]] §4).
 
@@ -144,7 +144,7 @@ lista") é, para os métodos só-monótonos, a cota de Razborov.
 1. **Régua de triagem para a parte 2.** Antes de medir uma ideia nova, perguntar se ela é monótona, isto é, se só
    combina "este conjunto é clique" com AND e OR. Se for, a cota de Razborov e Alon–Boppana (lidas, §3.2)
    já diz que ela não desce da barriga no pior caso.
-2. **Próximos passos 1 e 2 do algoritmo** (l. 427–430: grau na fita de ligações, resumo por contagem). Pela §4, devem
+2. **Próximos passos 1 e 2 do algoritmo** (l. 434–437: grau na fita de ligações, resumo por contagem). Pela §4, devem
    cair no muro da contagem. Teste barato antes de medir em escala: rodar o resumo em pares de grafos com as mesmas
    contagens e ω diferentes, como Shrikhande e a torre 4×4.
 3. **O alvo da `fronteira.md` não é afetado.** O K-FLOOR é sobre o pior caso assintótico. Certificar ω(C1000.9) ≤ 114

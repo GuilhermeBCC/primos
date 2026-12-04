@@ -4,7 +4,7 @@ tipo_documento: estudo.relatorio
 estado_documental: rascunho
 autoria: Guilherme Farias Lima
 criado_em: 2026-12-03
-atualizado_em: 2026-12-03
+atualizado_em: 2026-12-04
 tipo_enunciado: resultado_computacional
 estado_epistemico: em_teste
 rigor: R1
@@ -60,10 +60,10 @@ n.
 
 **Famílias de H:**
 - **KM**: K_n menos emparelhamento perfeito. ω = n/2, resposta **sim**. É a família da barriga do lab (3^(n/2)
-  cliques, `algoritmo-em-construcao.md` l. 146–148).
+  cliques, `algoritmo-em-construcao.md` l. 153–155).
 - **C5C5M**: complemento de (C5 + C5 + emparelhamento). É a junção de dois C5 com pares sem aresta. ω = n/2 − 1,
   resposta **não**. É a obstrução de ciclo ímpar que já derruba CORES no lab (`algoritmo-em-construcao.md`,
-  junções de C5, l. 316–335).
+  junções de C5, l. 321–342).
 - **PLANT**: G(n,1/2) com n/2-clique plantado. Resposta **sim**.
 - **GNP75**: G(n, 0.75). A resposta varia.
 
@@ -99,22 +99,76 @@ para todo N.
    está em instâncias com estrutura, não no grafo típico da fatia. As medições do lab em G(n,1/2), que ficam perto da
    fatia central, estavam no lado fácil dela `[juízo]`.
 4. **A dificuldade de H passa para G'.** Em G', os decisores baratos erram na mesma obstrução de ciclo ímpar (C5C5M)
-   que já derruba CORES nas junções de C5 do lab. Os decisores não foram rodados no próprio H, então "erram nos mesmos
-   H" é `[juízo]`, não medida. O custo do BK em G' cresce junto com o de H. Em C5C5M, de n = 10 a 20, BK(H) cresceu
-   36.6 vezes e BK(G') 11.9 vezes (`node -e` sobre as colunas da saída: 6003/164 e 34586/2895).
+   que já derruba CORES nas junções de C5 do lab. Na primeira versão os decisores não tinham rodado no próprio H; a
+   §6 mediu isso depois, e as contagens de acerto em H e em G' são iguais em todas as linhas. O custo do BK em G'
+   cresce junto com o de H. Em C5C5M, de n = 10 a 20, BK(H) cresceu 36.6 vezes e BK(G') 11.9 vezes (`node -e` sobre
+   as colunas da saída: 6003/164 e 34586/2895).
 5. **Para a parte 2 e o K-FLOOR** `[juízo]`: dentro da fatia central vivem as mesmas famílias difíceis que o lab já
    conhece. Restringir a grafos com número fixo de arestas não tira do caminho nenhuma das obstruções medidas. É o que
    o Teorema 14.2 prevê, agora visto nas famílias do próprio lab.
 
 ## 5. O que não foi feito
 
-- TRECHO e PECAS, que consertam a junção de C5 em H (`algoritmo-em-construcao.md` l. 337–380), não rodaram em G':
-  o código deles usa máscara de 32 bits. Saber se eles consertam C5C5M também na fatia central é o próximo teste
-  natural.
-- n só até 20 (G' até 100 vértices). O BK ficou pequeno em todas as linhas, e nada aqui diz qual é o crescimento
-  assintótico.
+- n só até 20 na §3 e até 30 na §6 (G' até 150 vértices). O BK ficou pequeno em todas as linhas, e nada aqui diz qual
+  é o crescimento assintótico.
+- C7x4 tem uma só medida de n (30), com 5 sorteios.
 - Nada disto mede complexidade de circuito. O teste mede decisores e o BK, não o tamanho mínimo de circuito monótono,
   que é o objeto do K-FLOOR.
+
+## 6. TRECHO e PECAS na fatia central (acréscimo, pedido "Sim, adaptar e testar")
+
+**O porte.** TRECHO, com teto interno CORES (TRC) ou PECAS (TRP), saiu de `trechos-teto-interno.js` para BigInt em
+`fatia-central.js`, com a mesma ordem de vértices e o mesmo limite de 60 C5. Para decidir "há k-clique?", o laço de
+TRECHO roda só em m = k.
+
+**Conferência do porte.** `node experimentos/fatia-central.js conferir-trecho` contra
+`node experimentos/trechos-teto-interno.js juncao` (2026-12-03): as 8 linhas (junções de 2 a 6 C5, com e sem arestas
+tiradas) deram os mesmos valores de ω, cores, TRECHO-CORES e TRECHO-PECAS.
+
+**Famílias novas, de ciclo ímpar com ω = n/2 − 1.** H é o complemento de t cópias de C_L, t − 2 vértices isolados e
+emparelhamento no resto. Então α do complemento = n/2 − 1 `[dedução no comentário de famCiclo; o BK deu ω < n/2 em
+todas as instâncias, coluna "sim" = 0]`. A escolha de t mira o erro já medido no lab:
+- **C5x3**: TRECHO com cores é exato na junção de 3 C5 (erro 0, `trechos-teto-interno.js juncao`);
+- **C5x4**: TRECHO com cores erra por 1 na junção de 4 C5, igual ao déficit; PECAS conserta (mesma fonte);
+- **C7x4**: PECAS só conhece C5 e erra na junção de 4 C7 (`trechos-teto-interno.js outros`, l. 376–378 do algoritmo).
+
+**Fonte:** duas execuções (2026-12-03 a 2026-12-04), 5 sorteios por linha, com as mesmas sementes do modo `central`:
+- `node experimentos/fatia-central.js trecho 10,12,14 5` (4 min 39 s);
+- `node experimentos/fatia-central.js trecho 16,22,24,30 5 C5x3,C5x4,C7x4` (874 min, dos quais 51346 s, ou 14.3 h,
+  só na linha C7x4).
+
+Contagens = acertos em 5. "H" = decisor rodado em H com k = n/2; "G'" = em G' com k = 5n/2.
+
+| família | n | sim | COR H / G' | TRC H / G' | TRP H / G' | redução certa | passos TRP em G' (pior) |
+|---|--:|--:|---|---|---|--:|--:|
+| KM | 14 | 5 | 5 / 5 | 5 / 5 | 5 / 5 | 5 | 8629512 |
+| C5C5M | 14 | 0 | 0 / 0 | 5 / 5 | 5 / 5 | 5 | 1295368 |
+| PLANT | 14 | 5 | 5 / 5 | 5 / 5 | 5 / 5 | 5 | 3627227 |
+| GNP75 | 14 | 3 | 3 / 3 | 5 / 5 | 5 / 5 | 5 | 8584375 |
+| C5x3 | 30 | 0 | 0 / 0 | 5 / 5 | 5 / 5 | 5 | 31360397 |
+| C5x4 | 22 | 0 | 0 / 0 | **0 / 0** | 5 / 5 | 5 | 8605925 |
+| C5x4 | 30 | 0 | 0 / 0 | **0 / 0** | 5 / 5 | 5 | 31259433 |
+| C7x4 | 30 | 0 | 0 / 0 | **0 / 0** | **0 / 0** | 5 | 558091122 |
+
+As linhas omitidas (n = 10 e 12 das quatro primeiras famílias; C5x3 em 16, 22 e 24; C5x4 em 24) seguem o mesmo padrão
+na mesma saída.
+
+**Conferência sobre a saída inteira** (`awk` nas 20 linhas de família, 2026-12-04):
+- em todas as 20 linhas, as contagens de acerto de COR, TRC e TRP em H são iguais às de G';
+- a redução deu certo em 100/100.
+
+**Leitura.**
+1. **TRECHO e PECAS fazem na fatia central exatamente o que fazem em H.** Cada decisor acerta e erra em G' nas mesmas
+   contagens em que acerta e erra em H, em todas as linhas. Nas linhas 0/5 e 5/5 isso quer dizer as mesmas
+   instâncias. Nas linhas de GNP75 com 4/5 e 3/5 (só CORES), a medida é só a contagem.
+2. **A corrida "peça nova, família nova que escapa" do lab reaparece dentro da fatia central sem mudar.** CORES cai no
+   C5; TRECHO com cores conserta duas cópias de C5 e cai em quatro; PECAS conserta o C5 e cai no C7.
+3. **Custo** `[juízo]`: TRP em G' na família C7x4 gastou 558091122 passos (pior caso), contra 31259433 em C5x4 do
+   mesmo n. Quando PECAS não acha a peça certa, ela gasta as 60 tentativas em cada trecho. Esse custo não comprou
+   acerto.
+4. **Para a parte 2** `[juízo]`: pela redução de Dunne, a fatia central herda de H não só a resposta, mas o
+   comportamento de cada teto do lab, acerto por acerto. Um método novo para a parte 2 pode ser testado direto em H;
+   passar para a fatia central não muda o veredito.
 
 ## Histórico
 

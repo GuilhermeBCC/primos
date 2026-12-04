@@ -4,7 +4,7 @@ tipo_documento: estudo.relatorio
 estado_documental: rascunho
 autoria: Guilherme Farias Lima
 criado_em: 2026-12-01
-atualizado_em: 2026-12-02
+atualizado_em: 2026-12-03
 tipo_enunciado: resultado_computacional
 estado_epistemico: em_teste
 rigor: R1
@@ -18,6 +18,8 @@ maiores"*, sobre [[research/labs/clique-maximo-espacos/contador-aglomerados-2026
 em chat) escreveu o script, rodou e registrou.
 
 **Estado:** exploratório, sem parecer de `revisor-critico` nem de `revisor-integrador` (`AGENTS.md` §2.5).
+
+**Posição na fronteira (2026-12-03):** instrumento (`AGENTS.md` §2.13). Não move o delta de [[research/labs/clique-maximo-espacos/fronteira.md]] §3; registrado na §5 dela. A linha rodou sem fronteira própria e sem comparação com contadores publicados: OP-1060.
 
 ## 1. Fonte
 

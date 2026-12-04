@@ -1,0 +1,232 @@
+# S0 exemplo: G(10, 0.5), seed 7. Uma linha por id de par.
+c_k(G) k=0..: 1 10 24 18 4 | i_k(G): 1 10 21 11
+id u-v tipo  a b s | A[j] (cliques por uv, j=0..) | B[j] (independentes por uv)
+ 0 0-1 ARES 2 1 5 | 1 2 1 | 1 1
+ 1 0-2 ARES 2 2 4 | 1 2 1 | 1 2
+ 2 0-3 nao  2 1 5 | 1 2 1 | 1 1
+ 3 0-4 nao  2 2 4 | 1 2 | 1 2
+ 4 0-5 nao  1 1 6 | 1 1 | 1 1
+ 5 0-6 ARES 3 3 2 | 1 3 2 | 1 3 1
+ 6 0-7 ARES 3 4 1 | 1 3 2 | 1 4 3
+ 7 0-8 ARES 4 1 3 | 1 4 3 | 1 1
+ 8 0-9 nao  4 2 2 | 1 4 4 1 | 1 2
+ 9 1-2 nao  4 1 3 | 1 4 2 | 1 1
+10 1-3 ARES 2 2 4 | 1 2 | 1 2
+11 1-4 ARES 1 2 5 | 1 1 | 1 2 1
+12 1-5 nao  3 2 3 | 1 3 2 | 1 2
+13 1-6 nao  4 1 3 | 1 4 4 1 | 1 1
+14 1-7 ARES 2 2 4 | 1 2 1 | 1 2 1
+15 1-8 ARES 4 0 4 | 1 4 1 | 1
+16 1-9 ARES 1 0 7 | 1 1 | 1
+17 2-3 nao  2 1 5 | 1 2 | 1 1
+18 2-4 ARES 0 2 6 | 1 | 1 2 1
+19 2-5 nao  2 2 4 | 1 2 1 | 1 2
+20 2-6 ARES 3 3 2 | 1 3 2 | 1 3 1
+21 2-7 nao  3 2 3 | 1 3 3 1 | 1 2
+22 2-8 ARES 3 0 5 | 1 3 2 | 1
+23 2-9 ARES 2 2 4 | 1 2 1 | 1 2 1
+24 3-4 ARES 1 4 3 | 1 1 | 1 4 2
+25 3-5 ARES 1 4 3 | 1 1 | 1 4 1
+26 3-6 nao  1 0 7 | 1 1 | 1
+27 3-7 nao  2 2 4 | 1 2 1 | 1 2
+28 3-8 ARES 2 0 6 | 1 2 | 1
+29 3-9 nao  3 2 3 | 1 3 2 | 1 2
+30 4-5 nao  1 3 4 | 1 1 | 1 3
+31 4-6 nao  1 1 6 | 1 1 | 1 1
+32 4-7 nao  1 2 5 | 1 1 | 1 2
+33 4-8 nao  3 0 5 | 1 3 1 | 1
+34 4-9 nao  2 2 4 | 1 2 | 1 2
+35 5-6 nao  2 2 4 | 1 2 1 | 1 2
+36 5-7 nao  1 2 5 | 1 1 | 1 2
+37 5-8 ARES 2 1 5 | 1 2 | 1 1
+38 5-9 ARES 1 3 4 | 1 1 | 1 3 2
+39 6-7 ARES 2 3 3 | 1 2 1 | 1 3 1
+40 6-8 ARES 4 1 3 | 1 4 3 | 1 1
+41 6-9 ARES 2 2 4 | 1 2 1 | 1 2
+42 7-8 ARES 3 1 4 | 1 3 2 | 1 1
+43 7-9 nao  3 2 3 | 1 3 2 | 1 2
+44 8-9 ARES 4 1 3 | 1 4 1 | 1 1
+
+# S1 conferencias exatas
+pares=4115 erros: contagem_dupla=0 troca_recontada=0 quase_cliques=0 a+b+s=0 A<=C(a,j),B<=C(b,j)=0
+
+# S2/S3 linhas medias por tipo de par, indo para a direita (j = vertices alem de u e v; k = j+2)
+
+## K_n (controle) (n=12, 1 grafo(s))
+cov(a,b) medida = 0.000
+ARESTAS: pares=66 media a=10.00 b=0.00 s=0.00 | pico medio A=5.00 alcance medio A=10.00 | pico medio B=0.00 alcance medio B=0.00
+  j      :         0        1        2        3        4        5        6        7        8        9       10
+  A medio:         1       10       45      120      210      252      210      120       45       10        1
+  B medio:         1        0        0        0        0        0        0        0        0        0        0
+  Pascal :         1       10       45      120      210      252      210      120       45       10        1
+  A/Pasc :         1        1        1        1        1        1        1        1        1        1        1
+  A[j+1]/A[j]:        10    4.500    2.667    1.750    1.200    0.833    0.571    0.375    0.222    0.100
+nao-arestas: nenhuma
+
+## G(n,p) (n=24, p=0.3, 10 grafo(s))
+cov(a,b) medida = -0.880 | multinomial -(n-2)p^2q^2 = -0.970
+ARESTAS: pares=861 media a=2.12 b=10.49 s=9.39 | pico medio A=0.65 alcance medio A=1.35 | pico medio B=2.75 alcance medio B=5.02
+  j      :         0        1        2        3        4        5        6        7        8
+  A medio:         1     2.12     0.72     0.07        0        0        0        0        0
+  E[A]   :         1     1.98     0.56     0.03     0.00     0.00     0.00     0.00     0.00
+  B medio:         1    10.49    35.89    52.50    36.41    12.45     2.00     0.13     0.00
+  E[B]   :         1    10.78    38.82    62.14    49.61    21.01     4.90     0.65     0.05
+  Pascal :         1       22      231     1540     7315    26334    74613   170544   319770
+  A/Pasc :         1   0.0963   0.0031   0.0000        0        0        0        0        0
+  A[j+1]/A[j]:     2.118    0.339    0.097        0        -        -        -        -
+NAO-ARESTAS: pares=1899 media a=2.13 b=10.36 s=9.51 | pico medio A=0.66 alcance medio A=1.33 | pico medio B=2.73 alcance medio B=4.96
+  j      :         0        1        2        3        4        5        6        7
+  A medio:         1     2.13     0.64     0.05     0.00        0        0        0
+  E[A]   :         1     1.98     0.56     0.03     0.00     0.00     0.00     0.00
+  B medio:         1    10.36    34.70    49.47    33.02    10.38     1.40     0.06
+  E[B]   :         1    10.78    38.82    62.14    49.61    21.01     4.90     0.65
+  Pascal :         1       22      231     1540     7315    26334    74613   170544
+  A/Pasc :         1   0.0967   0.0028   0.0000   0.0000        0        0        0
+  A[j+1]/A[j]:     2.128    0.300    0.075    0.044        0        -        -
+
+## G(n,p) (n=24, p=0.5, 10 grafo(s))
+cov(a,b) medida = -1.258 | multinomial -(n-2)p^2q^2 = -1.375
+ARESTAS: pares=1391 media a=5.56 b=5.43 s=11.01 | pico medio A=1.52 alcance medio A=2.79 | pico medio B=1.48 alcance medio B=2.69
+  j      :         0        1        2        3        4        5
+  A medio:         1     5.56     7.26     2.94     0.33        0
+  E[A]   :         1     5.50     7.22     3.01     0.45     0.03
+  B medio:         1     5.43     6.89     2.55     0.31     0.01
+  E[B]   :         1     5.50     7.22     3.01     0.45     0.03
+  Pascal :         1       22      231     1540     7315    26334
+  A/Pasc :         1   0.2528   0.0314   0.0019   0.0000        0
+  A[j+1]/A[j]:     5.562    1.306    0.405    0.114        0
+NAO-ARESTAS: pares=1369 media a=5.59 b=5.37 s=11.04 | pico medio A=1.53 alcance medio A=2.82 | pico medio B=1.44 alcance medio B=2.69
+  j      :         0        1        2        3        4        5
+  A medio:         1     5.59     7.50     3.10     0.44     0.02
+  E[A]   :         1     5.50     7.22     3.01     0.45     0.03
+  B medio:         1     5.37     6.56     2.34     0.26        0
+  E[B]   :         1     5.50     7.22     3.01     0.45     0.03
+  Pascal :         1       22      231     1540     7315    26334
+  A/Pasc :         1   0.2541   0.0325   0.0020   0.0001   0.0000
+  A[j+1]/A[j]:     5.591    1.342    0.413    0.142    0.048
+
+## G(n,p) (n=24, p=0.7, 10 grafo(s))
+cov(a,b) medida = -0.662 | multinomial -(n-2)p^2q^2 = -0.970
+ARESTAS: pares=1964 media a=11.09 b=1.83 s=9.08 | pico medio A=2.97 alcance medio A=5.56 | pico medio B=0.57 alcance medio B=1.14
+  j      :         0        1        2        3        4        5        6        7        8
+  A medio:         1    11.09    41.43    69.68    59.47    27.23     6.74     0.92     0.07
+  E[A]   :         1    10.78    38.82    62.14    49.61    21.01     4.90     0.65     0.05
+  B medio:         1     1.83     0.40     0.01        0        0        0        0        0
+  E[B]   :         1     1.98     0.56     0.03     0.00     0.00     0.00     0.00     0.00
+  Pascal :         1       22      231     1540     7315    26334    74613   170544   319770
+  A/Pasc :         1   0.5039   0.1793   0.0452   0.0081   0.0010   0.0001   0.0000   0.0000
+  A[j+1]/A[j]:    11.085    3.737    1.682    0.853    0.458    0.248    0.136    0.075
+NAO-ARESTAS: pares=796 media a=11.21 b=1.76 s=9.04 | pico medio A=3.01 alcance medio A=5.55 | pico medio B=0.54 alcance medio B=1.15
+  j      :         0        1        2        3        4        5        6        7        8        9
+  A medio:         1    11.21    42.12    70.60    59.85    27.49     6.98     0.93     0.06     0.00
+  E[A]   :         1    10.78    38.82    62.14    49.61    21.01     4.90     0.65     0.05     0.00
+  B medio:         1     1.76     0.41     0.01        0        0        0        0        0        0
+  E[B]   :         1     1.98     0.56     0.03     0.00     0.00     0.00     0.00     0.00     0.00
+  Pascal :         1       22      231     1540     7315    26334    74613   170544   319770   497420
+  A/Pasc :         1   0.5094   0.1824   0.0458   0.0082   0.0010   0.0001   0.0000   0.0000   0.0000
+  A[j+1]/A[j]:    11.206    3.759    1.676    0.848    0.459    0.254    0.134    0.061    0.022
+
+## G(n,p) (n=24, p=0.9, 10 grafo(s))
+cov(a,b) medida = -0.140 | multinomial -(n-2)p^2q^2 = -0.178
+ARESTAS: pares=2493 media a=17.96 b=0.21 s=3.83 | pico medio A=6.17 alcance medio A=11.42 | pico medio B=0.02 alcance medio B=0.19
+  j      :         0        1        2        3        4        5        6        7        8        9       10       11       12       13
+  A medio:         1    17.96   139.20   619.10  1770.01  3448.38  4725.26  4620.85  3225.90  1584.59   529.69   113.23    13.76     0.72
+  E[A]   :         1    17.82   136.40   596.63  1673.44  3201.60  4338.73  4268.98  3101.05  1681.97   686.17   211.41    49.26     8.67
+  B medio:         1     0.21     0.00        0        0        0        0        0        0        0        0        0        0        0
+  E[B]   :         1     0.22     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00
+  Pascal :         1       22      231     1540     7315    26334    74613   170544   319770   497420   646646   705432   646646   497420
+  A/Pasc :         1   0.8164   0.6026   0.4020   0.2420   0.1309   0.0633   0.0271   0.0101   0.0032   0.0008   0.0002   0.0000   0.0000
+  A[j+1]/A[j]:    17.960    7.751    4.447    2.859    1.948    1.370    0.978    0.698    0.491    0.334    0.214    0.122    0.052
+NAO-ARESTAS: pares=267 media a=17.90 b=0.26 s=3.84 | pico medio A=6.14 alcance medio A=11.42 | pico medio B=0.02 alcance medio B=0.24
+  j      :         0        1        2        3        4        5        6        7        8        9       10       11       12       13       14
+  A medio:         1    17.90   138.31   615.03  1765.75  3475.76  4854.87  4902.07  3599.02  1907.28   712.60   179.12    27.82     2.28     0.07
+  E[A]   :         1    17.82   136.40   596.63  1673.44  3201.60  4338.73  4268.98  3101.05  1681.97   686.17   211.41    49.26     8.67     1.15
+  B medio:         1     0.26        0        0        0        0        0        0        0        0        0        0        0        0        0
+  E[B]   :         1     0.22     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00
+  Pascal :         1       22      231     1540     7315    26334    74613   170544   319770   497420   646646   705432   646646   497420   319770
+  A/Pasc :         1   0.8136   0.5987   0.3994   0.2414   0.1320   0.0651   0.0287   0.0113   0.0038   0.0011   0.0003   0.0000   0.0000   0.0000
+  A[j+1]/A[j]:    17.899    7.727    4.447    2.871    1.968    1.397    1.010    0.734    0.530    0.374    0.251    0.155    0.082    0.031
+
+## Paley(29) (n=29, 1 grafo(s))
+cov(a,b) medida = -0.250
+ARESTAS: pares=203 media a=6.00 b=7.00 s=14.00 | pico medio A=1.00 alcance medio A=2.00 | pico medio B=2.00 alcance medio B=3.00
+  j      :         0        1        2        3
+  A medio:         1        6        6        0
+  B medio:         1        7        9        2
+  Pascal :         1       27      351     2925
+  A/Pasc :         1   0.2222   0.0171        0
+  A[j+1]/A[j]:         6        1        0
+NAO-ARESTAS: pares=203 media a=7.00 b=6.00 s=14.00 | pico medio A=2.00 alcance medio A=3.00 | pico medio B=1.00 alcance medio B=2.00
+  j      :         0        1        2        3
+  A medio:         1        7        9        2
+  B medio:         1        6        6        0
+  Pascal :         1       27      351     2925
+  A/Pasc :         1   0.2593   0.0256   0.0007
+  A[j+1]/A[j]:         7    1.286    0.222
+
+## plantado: G(30,0.5) + clique em 0..9 (n=30, 5 grafo(s))
+cov(a,b) medida = -3.241
+ARESTAS: pares=1226 media a=9.46 b=5.34 s=13.20 | pico medio A=2.53 alcance medio A=5.10 | pico medio B=1.43 alcance medio B=2.64
+  j      :         0        1        2        3        4        5        6        7        8
+  A medio:         1     9.46    28.34    40.07    34.11    20.18     8.13     2.00     0.22
+  B medio:         1     5.34     6.68     2.54     0.30     0.01        0        0        0
+  Pascal :         1       28      378     3276    20475    98280   376740  1184040  3108105
+  A/Pasc :         1   0.3379   0.0750   0.0122   0.0017   0.0002   0.0000   0.0000   0.0000
+  A[j+1]/A[j]:     9.460    2.996    1.414    0.851    0.592    0.403    0.246    0.110
+NAO-ARESTAS: pares=949 media a=8.53 b=5.68 s=13.79 | pico medio A=2.26 alcance medio A=4.43 | pico medio B=1.47 alcance medio B=2.76
+  j      :         0        1        2        3        4        5        6        7        8        9
+  A medio:         1     8.53    21.66    23.92    14.18     5.34     1.44     0.27     0.03     0.00
+  B medio:         1     5.68     7.33     2.80     0.36     0.02        0        0        0        0
+  Pascal :         1       28      378     3276    20475    98280   376740  1184040  3108105  6906900
+  A/Pasc :         1   0.3046   0.0573   0.0073   0.0007   0.0001   0.0000   0.0000   0.0000   0.0000
+  A[j+1]/A[j]:     8.528    2.540    1.104    0.593    0.376    0.271    0.186    0.110    0.036
+
+# S4 Ramsey: descida que troca o par de maior queda em K_4 monocromaticos (c_4 + i_4), ate nenhum par baixar
+
+## n=18, alvo K_3, 5 grafos G(n,1/2), passos medios=10.6
+k              :         0        1        2        3        4        5        6        7
+mono antes     :         2       36      153    197.8     84.8     12.4      0.4        0
+mono depois    :         2       36      153      168     40.8      1.2        0        0
+aleatorio 2C(n,k)2^-C(k,2):       NaN      NaN      153      204     95.6     16.7      1.1      0.0
+pares estaveis no nivel k (troca nao baixa mono_k):
+  k=3: arestas 381/381 (100.0%)  nao-arestas 384/384 (100.0%)
+  k=4: arestas 316/381 (82.9%)  nao-arestas 331/384 (86.2%)
+  k=5: arestas 356/381 (93.4%)  nao-arestas 359/384 (93.5%)
+  k=6: arestas 381/381 (100.0%)  nao-arestas 384/384 (100.0%)
+  k=7: arestas 381/381 (100.0%)  nao-arestas 384/384 (100.0%)
+
+## n=18, alvo K_4, 5 grafos G(n,1/2), passos medios=18.4
+k              :         0        1        2        3        4        5        6        7
+mono antes     :         2       36      153    197.8     84.8     12.4      0.4        0
+mono depois    :         2       36      153    168.6     21.2        0        0        0
+aleatorio 2C(n,k)2^-C(k,2):       NaN      NaN      153      204     95.6     16.7      1.1      0.0
+pares estaveis no nivel k (troca nao baixa mono_k):
+  k=3: arestas 370/384 (96.4%)  nao-arestas 381/381 (100.0%)
+  k=4: arestas 384/384 (100.0%)  nao-arestas 381/381 (100.0%)
+  k=5: arestas 384/384 (100.0%)  nao-arestas 381/381 (100.0%)
+  k=6: arestas 384/384 (100.0%)  nao-arestas 381/381 (100.0%)
+  k=7: arestas 384/384 (100.0%)  nao-arestas 381/381 (100.0%)
+
+## n=24, alvo K_4, 5 grafos G(n,1/2), passos medios=33.6
+k              :         0        1        2        3        4        5        6        7
+mono antes     :         2       48      276    513.4    345.2     83.2      5.2        0
+mono depois    :         2       48      276    440.2    134.6      1.4        0        0
+aleatorio 2C(n,k)2^-C(k,2):       NaN      NaN      276      506    332.1     83.0      8.2      0.3
+pares estaveis no nivel k (troca nao baixa mono_k):
+  k=3: arestas 682/687 (99.3%)  nao-arestas 693/693 (100.0%)
+  k=4: arestas 687/687 (100.0%)  nao-arestas 693/693 (100.0%)
+  k=5: arestas 658/687 (95.8%)  nao-arestas 693/693 (100.0%)
+  k=6: arestas 687/687 (100.0%)  nao-arestas 693/693 (100.0%)
+  k=7: arestas 687/687 (100.0%)  nao-arestas 693/693 (100.0%)
+
+## n=24, alvo K_5, 5 grafos G(n,1/2), passos medios=15.2
+k              :         0        1        2        3        4        5        6        7
+mono antes     :         2       48      276    513.4    345.2     83.2      5.2        0
+mono depois    :         2       48      276      464    200.4      0.4        0        0
+aleatorio 2C(n,k)2^-C(k,2):       NaN      NaN      276      506    332.1     83.0      8.2      0.3
+pares estaveis no nivel k (troca nao baixa mono_k):
+  k=3: arestas 486/687 (70.7%)  nao-arestas 473/693 (68.3%)
+  k=4: arestas 500/687 (72.8%)  nao-arestas 484/693 (69.8%)
+  k=5: arestas 687/687 (100.0%)  nao-arestas 693/693 (100.0%)
+  k=6: arestas 687/687 (100.0%)  nao-arestas 693/693 (100.0%)
+  k=7: arestas 687/687 (100.0%)  nao-arestas 693/693 (100.0%)

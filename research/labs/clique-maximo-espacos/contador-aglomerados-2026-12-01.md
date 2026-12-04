@@ -4,7 +4,7 @@ tipo_documento: estudo.relatorio
 estado_documental: rascunho
 autoria: Guilherme Farias Lima
 criado_em: 2026-12-01
-atualizado_em: 2026-12-01
+atualizado_em: 2026-12-03
 tipo_enunciado: resultado_computacional
 estado_epistemico: em_teste
 rigor: R1
@@ -21,6 +21,8 @@ escreveu o script, rodou e registrou.
 **Estado:** exploratório, sem parecer de `revisor-critico` nem de `revisor-integrador` (`AGENTS.md` §2.5). Contar
 conjuntos independentes de tamanho fixo em grafos de grau limitado por somas sobre pedaços conexos é técnica
 conhecida `[relato: de memória, NÃO LIDO]`. A nota mede a implementação do lab contra duas referências do próprio lab.
+
+**Posição na fronteira (2026-12-03):** instrumento (`AGENTS.md` §2.13). Não move o delta de [[research/labs/clique-maximo-espacos/fronteira.md]] §3; registrado na §5 dela. A linha rodou sem fronteira própria e sem comparação com contadores publicados: OP-1060.
 
 ## 1. O método
 

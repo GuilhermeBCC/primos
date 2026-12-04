@@ -4,7 +4,7 @@ tipo_documento: estudo.relatorio
 estado_documental: rascunho
 autoria: Guilherme Farias Lima
 criado_em: 2026-12-02
-atualizado_em: 2026-12-02
+atualizado_em: 2026-12-03
 tipo_enunciado: resultado_computacional
 estado_epistemico: em_teste
 rigor: R1
@@ -20,6 +20,8 @@ aglomerados chega ao clique máximo? O agente (arquiteto, em chat) escreveu o sc
 **Estado:** exploratório, sem parecer de `revisor-critico` nem de `revisor-integrador` (`AGENTS.md` §2.5). Que
 ω(G) = α(H) (H = complemento de G) é a definição lida dos dois lados. Que existem solvers de conjunto independente
 máximo muito melhores que o daqui `[relato: de memória, NÃO LIDO]`. O solver desta nota é deliberadamente simples.
+
+**Posição na fronteira (2026-12-03):** instrumento (`AGENTS.md` §2.13). Não move o delta de [[research/labs/clique-maximo-espacos/fronteira.md]] §3; registrado na §5 dela. A linha rodou sem fronteira própria e sem comparação com contadores publicados: OP-1060.
 
 ## 1. Fonte e métodos
 

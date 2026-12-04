@@ -24,8 +24,9 @@
 // trechos-teto-interno.js para BigInt, na mesma ordem de vértices (menor primeiro) e com o mesmo limite de 60 C5.
 //   conferir-trecho    teto TRECHO (descendo m, como o original) nas junções de C5 de trechos-teto-interno.js juncao;
 //                      a saída deve repetir a do original.
-//   trecho NLIST SEM   decisores "há k-clique?" em H (k = n/2) e em G' (k = 5n/2): CORES, TRECHO-CORES (TRC) e
-//                      TRECHO-PECAS (TRP), cada um rodando só em m = k.
+//   trecho NLIST SEM [FAMS]  decisores "há k-clique?" em H (k = n/2) e em G' (k = 5n/2): CORES, TRECHO-CORES (TRC)
+//                      e TRECHO-PECAS (TRP), cada um rodando só em m = k. FAMS: lista de famílias (padrão
+//                      KM,C5C5M,PLANT,GNP75; também C5x3, C5x4, C7x4: ciclos ímpares com omega = n/2 - 1).
 'use strict';
 const MODO = process.argv[2] || 'conferir';
 
@@ -96,6 +97,14 @@ function permuta(G, r) { const p = embaralha([...Array(G.n).keys()], r), H = vaz
 function famKM(n, r) { const B = vazio(n); for (let i = 0; i < n; i += 2) liga(B, i, i + 1); return permuta(complemento(B), r); }
 // C5C5M: complemento de (C5 + C5 + emparelhamento no resto). omega = 2 + 2 + (n-10)/2 = n/2 - 1 (não). n >= 10.
 function famC5C5M(n, r) { const B = vazio(n); for (const o of [0, 5]) for (let i = 0; i < 5; i++) liga(B, o + i, o + (i + 1) % 5); for (let i = 10; i < n; i += 2) liga(B, i, i + 1); return permuta(complemento(B), r); }
+// C5xT: complemento de (t C5 + (t-2) vértices isolados + emparelhamento no resto). alfa do complemento =
+// 2t + (t-2) + (n - 5t - (t-2))/2 = n/2 - 1, então omega = n/2 - 1 (não). Exige n >= 6t - 2 e n - (6t - 2) par.
+// Em H é a junção de t C5, t-2 vértices universais e pares sem aresta: a obstrução em que TRECHO com cores erra
+// a partir de t = 4 (trechos-teto-interno.js juncao).
+// Generalização para ciclo ímpar de tamanho L (C7: a peça que PECAS não conhece): t C_L + (t-2) isolados +
+// emparelhamento; alfa = t(L-1)/2 + (t-2) + (n - Lt - t + 2)/2 = n/2 - 1. Exige n >= (L+1)t - 2, diferença par.
+function famCiclo(L, t) { return (n, r) => { const B = vazio(n); for (let c = 0; c < t; c++) for (let i = 0; i < L; i++) liga(B, L * c + i, L * c + (i + 1) % L); for (let i = (L + 1) * t - 2; i < n; i += 2) liga(B, i, i + 1); return permuta(complemento(B), r); }; }
+const famC5x = t => famCiclo(5, t);
 // PLANT: G(n,1/2) com n/2-clique plantado (sim).
 function famPLANT(n, r) { const G = gnp(n, 0.5, r); const S = embaralha([...Array(n).keys()], r).slice(0, n / 2); for (let i = 0; i < S.length; i++) for (let j = i + 1; j < S.length; j++) liga(G, S[i], S[j]); return G; }
 // GNP75: G(n, 0.75), resposta varia com n.
@@ -243,13 +252,17 @@ if (MODO === 'conferir') {
   }
 } else if (MODO === 'trecho') {
   const NL = (process.argv[3] || '10,12').split(',').map(Number), SEM = +process.argv[4] || 10;
-  const fams = { KM: famKM, C5C5M: famC5C5M, PLANT: famPLANT, GNP75: famGNP75 };
+  const todasF = { KM: famKM, C5C5M: famC5C5M, PLANT: famPLANT, GNP75: famGNP75, C5x3: famC5x(3), C5x4: famC5x(4), C7x4: famCiclo(7, 4) };
+  const pedidas = (process.argv[5] || 'KM,C5C5M,PLANT,GNP75').split(','); // 5º argumento: famílias
+  const fams = Object.fromEntries(pedidas.map(k => [k, todasF[k]]));
+  const minN = { C5x3: 16, C5x4: 22, C7x4: 30 };
   const W = [6, 3, 6, 6, 7, 7, 7, 7, 7, 7, 10, 10, 6];
   console.log(linha(['fam', 'n', 'sim', 'COR:H', 'TRC:H', 'TRP:H', "COR:G'", "TRC:G'", "TRP:G'", 'red', "pTRC:G'", "pTRP:G'", 'seg'], W));
   console.log('# X:H = acertos do decisor X em H (k = n/2); X:G\' = acertos em G\' (k = 5n/2); "certo" = igual ao BK.');
   console.log('# COR = cores gulosas >= k; TRC = TRECHO com cores dentro; TRP = TRECHO com PECAS dentro; p = passos, pior caso.');
   for (const n of NL) for (const [nome, f] of Object.entries(fams)) {
     if (nome === 'C5C5M' && n < 10) continue;
+    if (minN[nome] && (n < minN[nome] || (n - minN[nome]) % 2)) continue;
     const t0 = Date.now(); let cont = 0, sim = 0, red = 0, pTC = 0, pTP = 0; const ac = { CH: 0, TCH: 0, TPH: 0, CG: 0, TCG: 0, TPG: 0 };
     for (let s = 1; s <= SEM; s++) {
       const r = rng(104729 * n + 7 * s + nome.length * 1009); // mesmas sementes do modo central

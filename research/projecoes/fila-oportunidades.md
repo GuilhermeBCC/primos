@@ -12,7 +12,7 @@ atualizado_em: 2026-12-03
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 1054.
+Total: 1055.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -63,6 +63,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-1054 | `defeito` | aberta | — | RC-T-319 | 2026-12-02 | [[research/oportunidades/OP-1054-regra-2-13-estado-da-arte-brechas-de-definicao-area-sem-lite]] |
 | OP-1055 | `pesquisa` | aberta | — | research/labs/curvas-elipticas-schoof/ponte-isogenias-2026-12-03.md, tabela B: d=-8 q=2 rho 2; d=-7 q=7 rho 1,1; d=-11 q=11 rho 1,275. Conferir se o texto legado da Lei restringe q∤d e a precedencia da trinca q(2q-3)/(q-1)^2, q/(q^2-1), q/(q-1) | 2026-12-03 | [[research/oportunidades/OP-1055-lei-do-ressonador-com-q-dividindo-d-a-medida-da-rho-acima-de]] |
 | OP-1056 | `pesquisa` | aberta | — | research/labs/clique-maximo-espacos/kfloor-parte2-2026-12-03.md §7 | 2026-12-03 | [[research/oportunidades/OP-1056-ler-razborov-1985-alon-boppana-1987-e-berkowitz-1982-antes-d]] |
+| OP-1057 | `defeito` | aberta | — | sessão do lab de clique, 2026-12-03: git log mostra último commit 58783c34 (2026-11-30); 'git add --dry-run nul' dá 'short read while indexing nul' | 2026-12-03 | [[research/oportunidades/OP-1057-arquivo-nul-na-raiz-quebrou-o-autocommit-por-3-dias-sem-avis]] |
 | OP-826 | `defeito` | aberta | — | T-216 (varredura ampla, tabelas/v0-menos-v2.md) | 2026-10-04 | [[research/oportunidades/OP-826-portao-precedencia-js-normalizar-troca-letra-grega-pelo-nome]] |
 | OP-827 | `defeito` | aberta | — | T-217 (agente-3, zelador, 2026-10-04), passo (3) das Instrucoes; Z-091 item OP-408 | 2026-10-04 | [[research/oportunidades/OP-827-op-408-esta-aceita-com-o-criterio-de-morte-disparado-pela-le]] |
 | OP-828 | `defeito` | aberta | — | Z-092, promovido por agente-3 (zelador) em T-217, 2026-10-04 | 2026-10-04 | [[research/oportunidades/OP-828-o-ato-aceita-encerrada-que-t-217-escreve-para-o-revisor-inte]] |

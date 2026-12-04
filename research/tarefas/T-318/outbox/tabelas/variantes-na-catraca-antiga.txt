@@ -1,0 +1,13 @@
+base (sem variante): reprovacoes ["corpo-quorum-espelho","invariante-digesto-espelhado"]
+test.skip                      catraca antiga: ok=false reprovacoes=["corpo-quorum-espelho","invariante-digesto-espelhado"] IGUAL a base (CEGA)
+test.todo                      catraca antiga: ok=false reprovacoes=["corpo-quorum-espelho","invariante-digesto-espelhado"] IGUAL a base (CEGA)
+test.only                      catraca antiga: ok=false reprovacoes=["corpo-quorum-espelho","invariante-digesto-espelhado"] IGUAL a base (CEGA)
+opcao skip                     catraca antiga: ok=false reprovacoes=["corpo-quorum-espelho","invariante-digesto-espelhado"] IGUAL a base (CEGA)
+opcao todo                     catraca antiga: ok=false reprovacoes=["corpo-quorum-espelho","invariante-digesto-espelhado"] IGUAL a base (CEGA)
+t.skip() no corpo              catraca antiga: ok=false reprovacoes=["corpo-quorum-espelho","invariante-digesto-espelhado"] IGUAL a base (CEGA)
+skip em teste de linhagem      catraca antiga: ok=false reprovacoes=["corpo-quorum-espelho","invariante-digesto-espelhado"] IGUAL a base (CEGA)
+removido T-317 (e)             catraca antiga: ok=false reprovacoes=["corpo-quorum-espelho","invariante-digesto-espelhado"] IGUAL a base (CEGA)
+renomeado T-317 (c)            catraca antiga: ok=false reprovacoes=["corpo-quorum-espelho","invariante-digesto-espelhado"] IGUAL a base (CEGA)
+arquivo de linhagem ausente    catraca antiga: ok=false reprovacoes=["corpo-quorum-espelho","invariante-digesto-espelhado"] IGUAL a base (CEGA)
+teste novo fora da lista       catraca antiga: ok=false reprovacoes=["corpo-quorum-espelho","invariante-digesto-espelhado"] IGUAL a base (CEGA)
+variantes cegas na catraca antiga: 11 de 11

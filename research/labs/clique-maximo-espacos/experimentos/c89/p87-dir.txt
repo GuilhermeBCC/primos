@@ -1,0 +1,12 @@
+LIT | juncao de 4 G(30,0.7) sem 20 arestas (adversario triangulo) | 120 | SEL+X | 36 | 15460242 | 1065 ms
+LIT | juncao de 4 G(30,0.7) sem 20 arestas (adversario cereja) | 120 | SEL+X | 36 | 20910063 | 1423 ms
+LIT | juncao de 4 plantado(50,0.7,13) sem 20 arestas (adversario triangulo) | 200 | SEL+X | 52 | 9809676 | 605 ms
+LIT | juncao de 4 plantado(50,0.7,13) sem 20 arestas (adversario cereja) | 200 | SEL+X | 48 | 65097793 | 4860 ms
+LIT | juncao de 6 G(30,0.7) sem 20 arestas (adversario triangulo) | 180 | SEL+X | 54 | 982498679 | 83480 ms
+LIT | juncao de 6 G(30,0.7) sem 20 arestas (adversario cereja) | 180 | SEL+X | 54 | 1109294585 | 92919 ms
+LIT | juncao de 6 plantado(40,0.7,11) sem 20 arestas (adversario cereja) | 240 | SEL+X | 71 | 137068379 | 13109 ms
+LIT | juncao de 6 plantado(40,0.7,11) sem 20 arestas (adversario triangulo) | 240 | SEL+X | 71 | 281909960 | 28025 ms
+LIT | juncao de 6 G(40,0.7) sem 20 arestas (adversario cereja) | 240 | SEL+X | - | >20000000000 | 2028922 ms
+LIT | juncao de 6 G(40,0.7) sem 20 arestas (adversario triangulo) | 240 | SEL+X | - | >20000000000 | 1986713 ms
+LIT | juncao de 8 G(30,0.7) sem 20 arestas (adversario cereja) | 240 | SEL+X | - | >20000000000 | 2063010 ms
+LIT | juncao de 8 G(30,0.7) sem 20 arestas (adversario triangulo) | 240 | SEL+X | - | >20000000000 | 1860301 ms

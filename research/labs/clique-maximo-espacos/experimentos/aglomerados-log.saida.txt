@@ -1,0 +1,32 @@
+U n=1: b_k(log) = soma de Ursell em 5/5 pares (grafo, k), k <= 5
+U n=2: b_k(log) = soma de Ursell em 10/10 pares (grafo, k), k <= 5
+U n=3: b_k(log) = soma de Ursell em 40/40 pares (grafo, k), k <= 5
+U n=4: b_k(log) = soma de Ursell em 320/320 pares (grafo, k), k <= 5
+U n=5: b_k(log) = soma de Ursell em 4096/4096 pares (grafo, k), k <= 4
+n=1 grafos=1
+  A (-1)^(k+1) c_k >= 0: 14/14 pares (grafo, k), k <= 14
+  L beta_k(S) = 0 fora de {H[S] conexo, |S| <= k}: 1/1 pares (grafo, k), k <= 1; termos locais nao nulos: 1
+n=2 grafos=2
+  A (-1)^(k+1) c_k >= 0: 28/28 pares (grafo, k), k <= 14
+  L beta_k(S) = 0 fora de {H[S] conexo, |S| <= k}: 4/4 pares (grafo, k), k <= 2; termos locais nao nulos: 9
+n=3 grafos=8
+  A (-1)^(k+1) c_k >= 0: 112/112 pares (grafo, k), k <= 14
+  L beta_k(S) = 0 fora de {H[S] conexo, |S| <= k}: 24/24 pares (grafo, k), k <= 3; termos locais nao nulos: 100
+n=4 grafos=64
+  A (-1)^(k+1) c_k >= 0: 896/896 pares (grafo, k), k <= 14
+  L beta_k(S) = 0 fora de {H[S] conexo, |S| <= k}: 256/256 pares (grafo, k), k <= 4; termos locais nao nulos: 1894
+n=5 grafos=1024
+  A (-1)^(k+1) c_k >= 0: 14336/14336 pares (grafo, k), k <= 14
+  L beta_k(S) = 0 fora de {H[S] conexo, |S| <= k}: 5120/5120 pares (grafo, k), k <= 5; termos locais nao nulos: 68248
+n=6 grafos=32768
+  A (-1)^(k+1) c_k >= 0: 458752/458752 pares (grafo, k), k <= 14
+  L beta_k(S) = 0 fora de {H[S] conexo, |S| <= k}: 196608/196608 pares (grafo, k), k <= 6; termos locais nao nulos: 4900944
+n=7 grafos=2097152
+  A (-1)^(k+1) c_k >= 0: 20971520/20971520 pares (grafo, k), k <= 10
+R ciclo C5 (G): C = 1 5 5; r = -0.276393, 1/|r| = 3.618034; -c_k+1/c_k em k=10,20,39: 3.617886 3.618034 3.618034
+R caminho P5 (G): C = 1 5 4; r = -0.250000, 1/|r| = 4.000000; -c_k+1/c_k em k=10,20,39: 3.999997 4.000000 4.000000
+R K3,3 (G): C = 1 6 9; r = -1011.686148, 1/|r| = 0.000988; -c_k+1/c_k em k=10,20,39: 3.000000 3.000000 3.000000
+K G(40,0.5) grau medio de H 19.3: k=1: 40 conexos / C(n,k)=40; k=2: 385 conexos / C(n,k)=780; k=3: 4827 conexos / C(n,k)=9880; k=4: 52545 conexos / C(n,k)=91390; k=5: 451735 conexos / C(n,k)=658008; k=6: 3030613 conexos / C(n,k)=3838380
+K G(40,0.9) grau medio de H 3.9: k=1: 40 conexos / C(n,k)=40; k=2: 77 conexos / C(n,k)=780; k=3: 265 conexos / C(n,k)=9880; k=4: 1106 conexos / C(n,k)=91390; k=5: 4855 conexos / C(n,k)=658008; k=6: 21082 conexos / C(n,k)=3838380
+K G(80,0.9) grau medio de H 7.4: k=1: 80 conexos / C(n,k)=80; k=2: 297 conexos / C(n,k)=3160; k=3: 2015 conexos / C(n,k)=82160; k=4: 16763 conexos / C(n,k)=1581580; k=5: 150295 conexos / C(n,k)=24040016; k=6: 1367552 conexos / C(n,k)=300500200
+K G(160,0.95) grau medio de H 8.3: k=1: 160 conexos / C(n,k)=160; k=2: 660 conexos / C(n,k)=12720; k=3: 5180 conexos / C(n,k)=669920; k=4: 51908 conexos / C(n,k)=26294360; k=5: 581928 conexos / C(n,k)=820384032; k=6: 6875387 conexos / C(n,k)=21193254160

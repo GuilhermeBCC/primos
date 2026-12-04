@@ -1,0 +1,68 @@
+G(40,0.7) semente=2026 nao-arestas=242 (esperado 234) K=5: aglomerados 113 ms (202701 conexos), a_k = 40 538 3220 9553 14732; bitset 2 ms igual; incl-excl 352 ms igual
+G(40,0.7) semente=2027 nao-arestas=219 (esperado 234) K=5: aglomerados 70 ms (160151 conexos), a_k = 40 561 3675 12653 24508; bitset 2 ms igual; incl-excl 273 ms igual
+G(40,0.7) semente=2028 nao-arestas=237 (esperado 234) K=5: aglomerados 76 ms (197971 conexos), a_k = 40 543 3378 10938 19745; bitset 1 ms igual; incl-excl 459 ms igual
+G(40,0.7) semente=2029 nao-arestas=235 (esperado 234) K=5: aglomerados 92 ms (197531 conexos), a_k = 40 545 3352 10350 16891; bitset 1 ms igual; incl-excl 327 ms igual
+G(40,0.7) semente=2030 nao-arestas=243 (esperado 234) K=5: aglomerados 79 ms (206480 conexos), a_k = 40 537 3196 9384 14283; bitset 0 ms igual; incl-excl 395 ms igual
+G(80,0.95) semente=2026 nao-arestas=174 (esperado 158) K=6: aglomerados 167 ms (166692 conexos), a_k = 80 2986 69331 1126471 13659577 128743580; bitset 209 ms igual; incl-excl 387 ms igual
+G(80,0.95) semente=2027 nao-arestas=157 (esperado 158) K=6: aglomerados 101 ms (106230 conexos), a_k = 80 3003 70515 1165011 14441098 139846566; bitset 203 ms igual; incl-excl 160 ms igual
+G(80,0.95) semente=2028 nao-arestas=158 (esperado 158) K=6: aglomerados 100 ms (103563 conexos), a_k = 80 3002 70445 1162709 14393721 139160697; bitset 180 ms igual; incl-excl 170 ms igual
+G(80,0.95) semente=2029 nao-arestas=153 (esperado 158) K=6: aglomerados 102 ms (88671 conexos), a_k = 80 3007 70805 1174954 14655728 143123091; bitset 194 ms igual; incl-excl 149 ms igual
+G(80,0.95) semente=2030 nao-arestas=140 (esperado 158) K=6: aglomerados 76 ms (53112 conexos), a_k = 80 3020 71700 1203869 15240129 151433811; bitset 203 ms igual; incl-excl 82 ms igual
+G(160,0.95) semente=2026 nao-arestas=669 (esperado 636) K=5: aglomerados 241 ms (667424 conexos), a_k = 160 12051 569626 19006726 477453584; bitset 301 ms igual; incl-excl 797 ms igual
+G(160,0.95) semente=2027 nao-arestas=648 (esperado 636) K=5: aglomerados 239 ms (610008 conexos), a_k = 160 12072 572660 19213146 486271512; bitset 301 ms igual; incl-excl 699 ms igual
+G(160,0.95) semente=2028 nao-arestas=640 (esperado 636) K=5: aglomerados 186 ms (549826 conexos), a_k = 160 12080 573716 19278694 488820916; bitset 295 ms igual; incl-excl 624 ms igual
+G(160,0.95) semente=2029 nao-arestas=604 (esperado 636) K=5: aglomerados 146 ms (435284 conexos), a_k = 160 12116 578857 19625329 503530735; bitset 302 ms igual; incl-excl 498 ms igual
+G(160,0.95) semente=2030 nao-arestas=633 (esperado 636) K=5: aglomerados 180 ms (557031 conexos), a_k = 160 12087 574797 19356804 492346901; bitset 293 ms igual; incl-excl 646 ms igual
+G(320,0.98) semente=2026 nao-arestas=1012 (esperado 1021) K=5: aglomerados 177 ms (542094 conexos), a_k = 320 50028 5094757 380213855 22179354200; bitset 8851 ms igual; incl-excl 598 ms igual
+G(320,0.98) semente=2027 nao-arestas=1021 (esperado 1021) K=5: aglomerados 208 ms (587087 conexos), a_k = 320 50019 5092073 379822783 22142233923; bitset 8876 ms igual; incl-excl 717 ms igual
+G(320,0.98) semente=2028 nao-arestas=1052 (esperado 1021) K=5: aglomerados 217 ms (649034 conexos), a_k = 320 49988 5082670 378430671 22008102843; bitset 8783 ms igual; incl-excl 720 ms igual
+G(320,0.98) semente=2029 nao-arestas=938 (esperado 1021) K=5: aglomerados 122 ms (383869 conexos), a_k = 320 50102 5117334 383581918 22506923586; bitset 9134 ms igual; incl-excl 450 ms igual
+G(320,0.98) semente=2030 nao-arestas=983 (esperado 1021) K=5: aglomerados 158 ms (495033 conexos), a_k = 320 50057 5103687 381558008 22311215841; bitset 8918 ms igual; incl-excl 531 ms igual
+G(640,0.99) semente=2026 nao-arestas=2094 (esperado 2045) K=5: aglomerados 400 ms (1295117 conexos), a_k = 640 202386 42163720 6510382018 794713103536; incl-excl 1532 ms igual
+G(640,0.99) semente=2027 nao-arestas=2061 (esperado 2045) K=5: aglomerados 357 ms (1171601 conexos), a_k = 640 202419 42184238 6516686072 795989264454; incl-excl 1344 ms igual
+G(640,0.99) semente=2028 nao-arestas=2019 (esperado 2045) K=5: aglomerados 364 ms (1115739 conexos), a_k = 640 202461 42210598 6524862511 797660518905; incl-excl 1276 ms igual
+G(640,0.99) semente=2029 nao-arestas=2002 (esperado 2045) K=5: aglomerados 349 ms (1134814 conexos), a_k = 640 202478 42221432 6528274272 798368403427; incl-excl 1292 ms igual
+G(640,0.99) semente=2030 nao-arestas=2091 (esperado 2045) K=5: aglomerados 408 ms (1297253 conexos), a_k = 640 202389 42165633 6510984365 794837977907; incl-excl 1411 ms igual
+G(1280,0.995) semente=2026 nao-arestas=4131 (esperado 4093) K=5: aglomerados 766 ms (2490122 conexos), a_k = 1280 814429 343453662 107995804703 27008332617990; incl-excl 2830 ms igual
+G(1280,0.995) semente=2027 nao-arestas=4141 (esperado 4093) K=5: aglomerados 771 ms (2483208 conexos), a_k = 1280 814419 343440959 107987783814 27004976112320; incl-excl 2856 ms igual
+G(1280,0.995) semente=2028 nao-arestas=4062 (esperado 4093) K=5: aglomerados 846 ms (2377397 conexos), a_k = 1280 814498 343541116 108050905551 27031342974176; incl-excl 2605 ms igual
+G(1280,0.995) semente=2029 nao-arestas=4173 (esperado 4093) K=5: aglomerados 862 ms (2598964 conexos), a_k = 1280 814387 343400545 107962412522 26994419597067; incl-excl 2900 ms igual
+G(1280,0.995) semente=2030 nao-arestas=4070 (esperado 4093) K=5: aglomerados 732 ms (2363263 conexos), a_k = 1280 814490 343530866 108044377736 27028587721557; incl-excl 2740 ms igual
+G(2560,0.9975) semente=2026 nao-arestas=8082 (esperado 8189) K=5: aglomerados 1739 ms (4653309 conexos), a_k = 2560 3267438 2772303863 1759109334970 890414060447349; incl-excl 5312 ms igual
+G(2560,0.9975) semente=2027 nao-arestas=8202 (esperado 8189) K=5: aglomerados 1565 ms (4788235 conexos), a_k = 2560 3267318 2771998106 1758720926423 890086073168999; incl-excl 5562 ms igual
+G(2560,0.9975) semente=2028 nao-arestas=8247 (esperado 8189) K=5: aglomerados 1644 ms (5015215 conexos), a_k = 2560 3267273 2771883777 1758576111467 889964139908499; incl-excl 6070 ms igual
+G(2560,0.9975) semente=2029 nao-arestas=8401 (esperado 8189) K=5: aglomerados 1853 ms (5417321 conexos), a_k = 2560 3267119 2771491916 1758079017086 889544979936999; incl-excl 6295 ms igual
+G(2560,0.9975) semente=2030 nao-arestas=8235 (esperado 8189) K=5: aglomerados 1696 ms (5068365 conexos), a_k = 2560 3267285 2771914572 1758615507553 889997639467805; incl-excl 5895 ms igual
+G(40,0.7) semente=2026 nao-arestas=242 (esperado 234) K=6: aglomerados 1078 ms (1500736 conexos), a_k = 40 538 3220 9553 14732 11937; bitset 2 ms igual; incl-excl 4645 ms igual
+G(40,0.7) semente=2027 nao-arestas=219 (esperado 234) K=6: aglomerados 880 ms (1168490 conexos), a_k = 40 561 3675 12653 24508 28027; bitset 4 ms igual; incl-excl 3278 ms igual
+G(40,0.7) semente=2028 nao-arestas=237 (esperado 234) K=6: aglomerados 1015 ms (1433170 conexos), a_k = 40 543 3378 10938 19745 20558; bitset 2 ms igual; incl-excl 4625 ms igual
+G(40,0.7) semente=2029 nao-arestas=235 (esperado 234) K=6: aglomerados 1007 ms (1467931 conexos), a_k = 40 545 3352 10350 16891 15051; bitset 2 ms igual; incl-excl 4431 ms igual
+G(40,0.7) semente=2030 nao-arestas=243 (esperado 234) K=6: aglomerados 1071 ms (1536781 conexos), a_k = 40 537 3196 9384 14283 11405; bitset 3 ms igual; incl-excl 4744 ms igual
+G(160,0.95) semente=2026 nao-arestas=669 (esperado 636) K=6: aglomerados 3136 ms (7909252 conexos), a_k = 160 12051 569626 19006726 477453584 9403907479; bitset 7811 ms igual; incl-excl 15403 ms igual
+G(160,0.95) semente=2027 nao-arestas=648 (esperado 636) K=6: aglomerados 3203 ms (7094746 conexos), a_k = 160 12072 572660 19213146 486271512 9669983888; bitset 7841 ms igual; incl-excl 12695 ms igual
+G(160,0.95) semente=2028 nao-arestas=640 (esperado 636) K=6: aglomerados 2579 ms (6190777 conexos), a_k = 160 12080 573716 19278694 488820916 9739821817; bitset 7814 ms igual; incl-excl 11197 ms igual
+G(160,0.95) semente=2029 nao-arestas=604 (esperado 636) K=6: aglomerados 1940 ms (4630980 conexos), a_k = 160 12116 578857 19625329 503530735 10181690648; bitset 8203 ms igual; incl-excl 8401 ms igual
+G(160,0.95) semente=2030 nao-arestas=633 (esperado 636) K=6: aglomerados 2838 ms (6336827 conexos), a_k = 160 12087 574797 19356804 492346901 9851803082; bitset 8626 ms igual; incl-excl 12557 ms igual
+G(320,0.98) semente=2026 nao-arestas=1012 (esperado 1021) K=6: aglomerados 2048 ms (5477054 conexos), a_k = 320 50028 5094757 380213855 22179354200 1053435558096; incl-excl 8982 ms igual
+G(320,0.98) semente=2027 nao-arestas=1021 (esperado 1021) K=6: aglomerados 2293 ms (6090494 conexos), a_k = 320 50019 5092073 379822783 22142233923 1050853262670; incl-excl 10002 ms igual
+G(320,0.98) semente=2028 nao-arestas=1052 (esperado 1021) K=6: aglomerados 2587 ms (6823210 conexos), a_k = 320 49988 5082670 378430671 22008102843 1041391124140; incl-excl 11899 ms igual
+G(320,0.98) semente=2029 nao-arestas=938 (esperado 1021) K=6: aglomerados 1332 ms (3505612 conexos), a_k = 320 50102 5117334 383581918 22506923586 1076801249984; incl-excl 5407 ms igual
+G(320,0.98) semente=2030 nao-arestas=983 (esperado 1021) K=6: aglomerados 1881 ms (4869150 conexos), a_k = 320 50057 5103687 381558008 22311215841 1062919804627; incl-excl 7604 ms igual
+G(640,0.99) semente=2026 nao-arestas=2094 (esperado 2045) K=6: aglomerados 5148 ms (13980503 conexos), a_k = 640 202386 42163720 6510382018 794713103536 79887315390035; incl-excl 26500 ms igual
+G(640,0.99) semente=2027 nao-arestas=2061 (esperado 2045) K=6: aglomerados 4674 ms (12234795 conexos), a_k = 640 202419 42184238 6516686072 795989264454 80078803619769; incl-excl 21605 ms igual
+G(640,0.99) semente=2028 nao-arestas=2019 (esperado 2045) K=6: aglomerados 4158 ms (11569139 conexos), a_k = 640 202461 42210598 6524862511 797660518905 80332042948770; incl-excl 18205 ms igual
+G(640,0.99) semente=2029 nao-arestas=2002 (esperado 2045) K=6: aglomerados 4334 ms (11899921 conexos), a_k = 640 202478 42221432 6528274272 798368403427 80440910345312; incl-excl 18143 ms igual
+G(640,0.99) semente=2030 nao-arestas=2091 (esperado 2045) K=6: aglomerados 4946 ms (14049331 conexos), a_k = 640 202389 42165633 6510984365 794837977907 79906491635866; incl-excl 21397 ms igual
+
+RESUMO (mediana de 5 sementes)
+G(40,0.7) K=5: 5/5 sementes com todas as referencias iguais; mediana aglomerados 79 ms (min 70, max 113); bitset 1 ms (min 0, max 2); incl-excl 352 ms (min 273, max 459); conexos mediana 197971
+G(80,0.95) K=6: 5/5 sementes com todas as referencias iguais; mediana aglomerados 101 ms (min 76, max 167); bitset 203 ms (min 180, max 209); incl-excl 160 ms (min 82, max 387); conexos mediana 103563
+G(160,0.95) K=5: 5/5 sementes com todas as referencias iguais; mediana aglomerados 186 ms (min 146, max 241); bitset 301 ms (min 293, max 302); incl-excl 646 ms (min 498, max 797); conexos mediana 557031
+G(320,0.98) K=5: 5/5 sementes com todas as referencias iguais; mediana aglomerados 177 ms (min 122, max 217); bitset 8876 ms (min 8783, max 9134); incl-excl 598 ms (min 450, max 720); conexos mediana 542094
+G(640,0.99) K=5: 5/5 sementes com todas as referencias iguais; mediana aglomerados 364 ms (min 349, max 408); bitset -; incl-excl 1344 ms (min 1276, max 1532); conexos mediana 1171601
+G(1280,0.995) K=5: 5/5 sementes com todas as referencias iguais; mediana aglomerados 771 ms (min 732, max 862); bitset -; incl-excl 2830 ms (min 2605, max 2900); conexos mediana 2483208
+G(2560,0.9975) K=5: 5/5 sementes com todas as referencias iguais; mediana aglomerados 1696 ms (min 1565, max 1853); bitset -; incl-excl 5895 ms (min 5312, max 6295); conexos mediana 5015215
+G(40,0.7) K=6: 5/5 sementes com todas as referencias iguais; mediana aglomerados 1015 ms (min 880, max 1078); bitset 2 ms (min 2, max 4); incl-excl 4625 ms (min 3278, max 4744); conexos mediana 1467931
+G(160,0.95) K=6: 5/5 sementes com todas as referencias iguais; mediana aglomerados 2838 ms (min 1940, max 3203); bitset 7841 ms (min 7811, max 8626); incl-excl 12557 ms (min 8401, max 15403); conexos mediana 6336827
+G(320,0.98) K=6: 5/5 sementes com todas as referencias iguais; mediana aglomerados 2048 ms (min 1332, max 2587); bitset -; incl-excl 8982 ms (min 5407, max 11899); conexos mediana 5477054
+G(640,0.99) K=6: 5/5 sementes com todas as referencias iguais; mediana aglomerados 4674 ms (min 4158, max 5148); bitset -; incl-excl 21397 ms (min 18143, max 26500); conexos mediana 12234795

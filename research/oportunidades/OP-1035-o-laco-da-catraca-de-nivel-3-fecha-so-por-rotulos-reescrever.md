@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: em_tarefa
+estado: encerrada
 origem: T-316 outbox/resultado.md e outbox/tabelas/quorum-e-laco.tsv
 papel_alvo: planejador
 criado_em: 2026-11-29

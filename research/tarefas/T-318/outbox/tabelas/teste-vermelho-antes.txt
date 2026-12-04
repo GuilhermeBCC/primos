@@ -1,0 +1,146 @@
+✖ T-318 (a): test.skip, test.todo, test.only, {skip}, {todo} e t.skip() em teste de quorum reprovam na catraca (QI) (411.451ms)
+✖ T-318 (b): teste de quorum removido, renomeado ou com o arquivo ausente reprova e nomeia o teste (366.4807ms)
+✖ T-318 (c): a lista de testes de quorum e a guardada, e a conferencia le a lista inteira numa arvore intacta (controle) (0.6765ms)
+✖ T-318 (d): teste novo que o filtro do gate seleciona e a lista nao nomeia reprova (a lista nao envelhece calada) (278.8581ms)
+✖ T-318 (e): conferirSaidaTap exige cada nome esperado executado, sem skip, todo, fail, cancelled e com a contagem (1.7886ms)
+✖ T-318 (f): rodarGate executa node --test de verdade: pulado, ausente e verde (arquivos de teste de mentira) (1.2735ms)
+✖ T-318 (g): o preflight chama o gate TAP (via research:superficies) e a catraca guarda a chamada, o corpo do gate e a lista (0.9362ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 0
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1291.6279
+
+✖ failing tests:
+
+test at research\testes\catraca-normativa.test.js:603:1
+✖ T-318 (a): test.skip, test.todo, test.only, {skip}, {todo} e t.skip() em teste de quorum reprovam na catraca (QI) (411.451ms)
+  AssertionError [ERR_ASSERTION]: test.skip: nenhuma reprovacao 'testes-quorum': [{"id":"corpo-quorum-espelho","arquivo":"research/testes/catraca-normativa.test.js","motivo":"o teste nao repete CORPOS_SHA256 (e45a70c519b6bf6c7127b2f60b6d24c47f9a73f2f322f4322f49a6eb9cef6352): o digesto dos corpos deixou de ter segunda copia guardada"},{"id":"invariante-digesto-espelhado","arquivo":"research/testes/catraca-normativa.test.js","motivo":"o teste nao repete ANCORAS_SHA256 (069fcae65ea9954d932364e06ac36db1745c2826d973dfcf05f928c8723da3ea); o digesto da lista deixou de ter segunda c
+      at reprovaPorTesteDeQuorumT318 (C:\Users\guilh\AppData\Local\Temp\claude\0a824a9529cd4241\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\scratchpad\t318-antes\wt\research\testes\catraca-normativa.test.js:599:10)
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\claude\0a824a9529cd4241\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\scratchpad\t318-antes\wt\research\testes\catraca-normativa.test.js:620:5)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at research\testes\catraca-normativa.test.js:624:1
+✖ T-318 (b): teste de quorum removido, renomeado ou com o arquivo ausente reprova e nomeia o teste (366.4807ms)
+  AssertionError [ERR_ASSERTION]: removido: nenhuma reprovacao 'testes-quorum': [{"id":"corpo-quorum-espelho","arquivo":"research/testes/catraca-normativa.test.js","motivo":"o teste nao repete CORPOS_SHA256 (e45a70c519b6bf6c7127b2f60b6d24c47f9a73f2f322f4322f49a6eb9cef6352): o digesto dos corpos deixou de ter segunda copia guardada"},{"id":"invariante-digesto-espelhado","arquivo":"research/testes/catraca-normativa.test.js","motivo":"o teste nao repete ANCORAS_SHA256 (069fcae65ea9954d932364e06ac36db1745c2826d973dfcf05f928c8723da3ea); o digesto da lista deixou de ter segunda c
+      at reprovaPorTesteDeQuorumT318 (C:\Users\guilh\AppData\Local\Temp\claude\0a824a9529cd4241\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\scratchpad\t318-antes\wt\research\testes\catraca-normativa.test.js:599:10)
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\claude\0a824a9529cd4241\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\scratchpad\t318-antes\wt\research\testes\catraca-normativa.test.js:632:3)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at research\testes\catraca-normativa.test.js:644:1
+✖ T-318 (c): a lista de testes de quorum e a guardada, e a conferencia le a lista inteira numa arvore intacta (controle) (0.6765ms)
+  AssertionError [ERR_ASSERTION]: TESTES_QUORUM nao existe: o gate nao tem lista esperada guardada
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\claude\0a824a9529cd4241\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\scratchpad\t318-antes\wt\research\testes\catraca-normativa.test.js:646:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at research\testes\catraca-normativa.test.js:659:1
+✖ T-318 (d): teste novo que o filtro do gate seleciona e a lista nao nomeia reprova (a lista nao envelhece calada) (278.8581ms)
+  AssertionError [ERR_ASSERTION]: teste fora da lista: nenhuma reprovacao 'testes-quorum': [{"id":"corpo-quorum-espelho","arquivo":"research/testes/catraca-normativa.test.js","motivo":"o teste nao repete CORPOS_SHA256 (e45a70c519b6bf6c7127b2f60b6d24c47f9a73f2f322f4322f49a6eb9cef6352): o digesto dos corpos deixou de ter segunda copia guardada"},{"id":"invariante-digesto-espelhado","arquivo":"research/testes/catraca-normativa.test.js","motivo":"o teste nao repete ANCORAS_SHA256 (069fcae65ea9954d932364e06ac36db1745c2826d973dfcf05f928c8723da3ea); o digesto da lista deixou de ter segunda c
+      at reprovaPorTesteDeQuorumT318 (C:\Users\guilh\AppData\Local\Temp\claude\0a824a9529cd4241\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\scratchpad\t318-antes\wt\research\testes\catraca-normativa.test.js:599:10)
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\claude\0a824a9529cd4241\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\scratchpad\t318-antes\wt\research\testes\catraca-normativa.test.js:663:3)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at research\testes\catraca-normativa.test.js:667:1
+✖ T-318 (e): conferirSaidaTap exige cada nome esperado executado, sem skip, todo, fail, cancelled e com a contagem (1.7886ms)
+  Error: Cannot find module '../ferramentas/gate-testes-quorum.js'
+  Require stack:
+  - C:\Users\guilh\AppData\Local\Temp\claude\0a824a9529cd4241\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\scratchpad\t318-antes\wt\research\testes\catraca-normativa.test.js
+      at Module._resolveFilename (node:internal/modules/cjs/loader:1569:15)
+      at wrapResolveFilename (node:internal/modules/cjs/loader:1123:27)
+      at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1147:10)
+      at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1174:12)
+      at Module._load (node:internal/modules/cjs/loader:1346:5)
+      at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+      at Module.require (node:internal/modules/cjs/loader:1679:12)
+      at require (node:internal/modules/helpers:196:16)
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\claude\0a824a9529cd4241\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\scratchpad\t318-antes\wt\research\testes\catraca-normativa.test.js:668:32)
+      at Test.runInAsyncScope (node:async_hooks:226:14) {
+    code: 'MODULE_NOT_FOUND',
+    requireStack: [ 'C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\t318-antes\\wt\\research\\testes\\catraca-normativa.test.js' ]
+  }
+
+test at research\testes\catraca-normativa.test.js:694:1
+✖ T-318 (f): rodarGate executa node --test de verdade: pulado, ausente e verde (arquivos de teste de mentira) (1.2735ms)
+  Error: Cannot find module '../ferramentas/gate-testes-quorum.js'
+  Require stack:
+  - C:\Users\guilh\AppData\Local\Temp\claude\0a824a9529cd4241\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\scratchpad\t318-antes\wt\research\testes\catraca-normativa.test.js
+      at Module._resolveFilename (node:internal/modules/cjs/loader:1569:15)
+      at wrapResolveFilename (node:internal/modules/cjs/loader:1123:27)
+      at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1147:10)
+      at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1174:12)
+      at Module._load (node:internal/modules/cjs/loader:1346:5)
+      at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+      at Module.require (node:internal/modules/cjs/loader:1679:12)
+      at require (node:internal/modules/helpers:196:16)
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\claude\0a824a9529cd4241\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\scratchpad\t318-antes\wt\research\testes\catraca-normativa.test.js:695:25)
+      at Test.runInAsyncScope (node:async_hooks:226:14) {
+    code: 'MODULE_NOT_FOUND',
+    requireStack: [ 'C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\0a824a9529cd4241\\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\\scratchpad\\t318-antes\\wt\\research\\testes\\catraca-normativa.test.js' ]
+  }
+
+test at research\testes\catraca-normativa.test.js:710:1
+✖ T-318 (g): o preflight chama o gate TAP (via research:superficies) e a catraca guarda a chamada, o corpo do gate e a lista (0.9362ms)
+  AssertionError [ERR_ASSERTION]: falta a ancora mecanismo-conferir-testes-quorum
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\claude\0a824a9529cd4241\03455fda-cf03-4d8f-8aba-9c4e4c0112a6\scratchpad\t318-antes\wt\research\testes\catraca-normativa.test.js:713:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

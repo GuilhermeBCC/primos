@@ -1,0 +1,19 @@
+---
+id: research.historico.labs-clique-maximo-espacos-kfloor-parte2-2026-12-03
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/labs/clique-maximo-espacos/kfloor-parte2-2026-12-03.md
+criado_em: 2026-12-03
+atualizado_em: 2026-12-03
+---
+
+# Histórico — kfloor-parte2-2026-12-03.md
+
+Append-only. Protocolo: `research/governanca/FLUXO.md` §9.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-12-03 | arquiteto | pedido do Guilherme em chat, 2026-12-03; páginas L-meta-115538 e program#meta_complexity de pequalnp.com lidas em 2026-12-03 | criacao | Guilherme pediu comparar a parte 2 do algoritmo com o K-FLOOR (L-meta-115538) do pequalnp.com e registrar. A nota mostra que os dois são opostos (parte 2 exata e polinomial refutaria o K-FLOOR), que a parte 1, a subida e a árvore sem corte são circuitos monótonos e por isso esbarram na cota de Razborov/Alon-Boppana (de memória, não lida), e propõe triar ideias da parte 2 por monotonia antes de medir. | f33ddfb84e93 |

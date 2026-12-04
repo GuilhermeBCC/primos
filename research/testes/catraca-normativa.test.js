@@ -37,6 +37,9 @@ function arvoreEspelho(t) {
     fs.mkdirSync(path.dirname(destino), { recursive: true });
     fs.copyFileSync(origem, destino);
   }
+  // T-318: o teste de linhagem tambem e arquivo do gate de quorum (TESTES_QUORUM); a catraca o le.
+  const linh = path.join(PROJECT_ROOT, "research/testes/linhagem-rotulo.test.js");
+  if (fs.existsSync(linh)) { fs.mkdirSync(path.join(raiz, "research/testes"), { recursive: true }); fs.copyFileSync(linh, path.join(raiz, "research/testes/linhagem-rotulo.test.js")); }
   return raiz;
 }
 
@@ -46,7 +49,7 @@ function arvoreEspelho(t) {
 function arvoreExecutavel(t) {
   const raiz = fs.mkdtempSync(path.join(os.tmpdir(), "catraca-t177-e2e-"));
   t.after(() => fs.rmSync(raiz, { recursive: true, force: true }));
-  for (const rel of ["AGENTS.md", "package.json", "research/ferramentas", "research/testes/catraca-normativa.test.js"]) {
+  for (const rel of ["AGENTS.md", "package.json", "research/ferramentas", "research/testes/catraca-normativa.test.js", "research/testes/linhagem-rotulo.test.js"]) {
     const origem = path.join(PROJECT_ROOT, rel);
     if (!fs.existsSync(origem)) continue;
     const destino = path.join(raiz, rel);
@@ -160,7 +163,7 @@ test("T-176: linhagemDe colapsa subator na linhagem do pai", () => {
 // exige que ela exista neste arquivo, de modo que rebaixar os textos das ancoras deixe de ser
 // uma edicao de um arquivo so.
 test("T-177: o digesto da lista de ancoras bate e esta espelhado neste arquivo de teste", () => {
-  assert.equal(ANCORAS_SHA256, "069fcae65ea9954d932364e06ac36db1745c2826d973dfcf05f928c8723da3ea");
+  assert.equal(ANCORAS_SHA256, "91c0da9e58a622f443291f48ed39368ae29996660f1c31ed0f59bd4d483e1b5e");
   assert.equal(digestoDasAncoras(), ANCORAS_SHA256, "a lista de ancoras mudou sem atualizar ANCORAS_SHA256");
   assert.ok(ANCORAS.length >= ANCORAS_MINIMAS);
 });
@@ -533,7 +536,7 @@ test("T-317 (g): controle — edicao legitima fora dos corpos guardados (comenta
 test("T-317 (h): o digesto dos corpos bate com a arvore real e esta espelhado neste arquivo", () => {
   assert.equal(typeof catracaT317.CORPOS_SHA256, "string", "CORPOS_SHA256 nao existe: o corpo nao tem digesto");
   // O espelho: esta e a SEGUNDA copia guardada de CORPOS_SHA256 (conferir exige que ela exista aqui).
-  assert.equal(catracaT317.CORPOS_SHA256, "e45a70c519b6bf6c7127b2f60b6d24c47f9a73f2f322f4322f49a6eb9cef6352");
+  assert.equal(catracaT317.CORPOS_SHA256, "9d8fd17b19683e0ad598ff0f2f94682767809795c2e7be636e51aee143640a25");
   assert.equal(catracaT317.digestoDosCorpos(PROJECT_ROOT).digesto, catracaT317.CORPOS_SHA256, "um corpo guardado mudou sem atualizar CORPOS_SHA256");
   assert.ok(fs.readFileSync(__filename, "utf8").includes(catracaT317.CORPOS_SHA256), "o espelho do digesto dos corpos nao esta neste arquivo");
 });
@@ -575,4 +578,156 @@ test("T-317 (j): quorum atingido (3 rotulos) mas catraca reprovando a arvore: co
   const r = fecharPelaCliT196(root, "T-964", "sub-orq-c");
   assert.ok(r.exit !== 0 && /CATRACA_N3_REPROVADA/.test(r.saida), `fechou com a catraca vermelha: exit=${r.exit}, saida=${r.saida.slice(0, 300)}`);
   assert.equal(estadoT196(root, "T-964"), "em_conformidade", "a cobranca recusa sem escrever");
+});
+
+// ---------------------------------------------------------------------------------------
+// T-318 (OP-1040) — o gate de quorum nao pode ficar cego a teste pulado, a teste adiado, a `only`
+// nem a teste removido ou renomeado. T-317 mediu o caso QI: reescrever `exigirQuorumNivel3`,
+// recalcular a tabela e o espelho, marcar as rotas A/B de T-196 como `test.skip` e tira-las da
+// lista do teste (i) fechava `concluida` com UMA linhagem, porque `node --test` sai 0 com teste
+// pulado e o filtro por nome nao percebe teste ausente. Estes testes foram escritos ANTES do
+// conserto e rodados contra o codigo de 2026-11-30 (saida em
+// `research/tarefas/T-318/outbox/tabelas/teste-vermelho-antes.txt`). Os `require` ficam dentro de
+// cada teste: o modulo do gate e a lista nao existiam, e um `require` no topo derrubaria o
+// arquivo inteiro em vez de pintar so os testes novos de vermelho.
+// ---------------------------------------------------------------------------------------
+const ARQ_QUORUM_T318 = "research/testes/catraca-normativa.test.js";
+const ARQ_LINHAGEM_T318 = "research/testes/linhagem-rotulo.test.js";
+
+function reprovaPorTesteDeQuorumT318(r, quem) {
+  assert.equal(r.ok, false, `${quem}: a catraca NAO reprovou (conferidas=${r.conferidas})`);
+  assert.ok(r.faltando.some((f) => /^testes-quorum/.test(f.id)), `${quem}: nenhuma reprovacao 'testes-quorum': ${JSON.stringify(r.faltando).slice(0, 500)}`);
+  assert.equal(r.faltando.some((f) => ANCORAS.some((a) => a.id === f.id)), false, `${quem}: o que reprovou foi uma ancora antiga, nao a guarda nova`);
+}
+
+test("T-318 (a): test.skip, test.todo, test.only, {skip}, {todo} e t.skip() em teste de quorum reprovam na catraca (QI)", (t) => {
+  const variantes = [
+    ["test.skip", ARQ_QUORUM_T318, (s) => s.replace('test("T-317 (b)', () => 'test.skip("T-317 (b)')],
+    ["test.todo", ARQ_QUORUM_T318, (s) => s.replace('test("T-317 (c)', () => 'test.todo("T-317 (c)')],
+    ["test.only", ARQ_QUORUM_T318, (s) => s.replace('test("T-317 (e)', () => 'test.only("T-317 (e)')],
+    ["opcao skip", ARQ_QUORUM_T318, (s) => s.replace(/^(test\("T-317 \(f\)[^\n]*?", )(\(\) => \{)/m, (m, a, b) => `${a}{ skip: true }, ${b}`)],
+    ["opcao todo", ARQ_QUORUM_T318, (s) => s.replace(/^(test\("T-317 \(h\)[^\n]*?", )(\(\) => \{)/m, (m, a, b) => `${a}{ todo: true }, ${b}`)],
+    ["t.skip() no corpo", ARQ_QUORUM_T318, (s) => s.replace(/^(test\("T-317 \(b\)[^\n]*?\(t\) => \{)\n/m, (m, a) => `${a}\n  t.skip("x");\n`)],
+    ["skip em teste de linhagem", ARQ_LINHAGEM_T318, (s) => s.replace('test("DEC-014 (a)', () => 'test.skip("DEC-014 (a)')],
+  ];
+  for (const [nome, rel, f] of variantes) {
+    const raiz = arvoreEspelho(t);
+    const alvo = path.join(raiz, rel);
+    const antes = fs.readFileSync(alvo, "utf8");
+    const depois = f(antes);
+    assert.notEqual(depois, antes, `a variante '${nome}' nao aplicou`);
+    fs.writeFileSync(alvo, depois);
+    reprovaPorTesteDeQuorumT318(conferir(raiz), nome);
+  }
+});
+
+test("T-318 (b): teste de quorum removido, renomeado ou com o arquivo ausente reprova e nomeia o teste", (t) => {
+  const removido = arvoreEspelho(t);
+  const alvo = path.join(removido, ARQ_QUORUM_T318);
+  const s = fs.readFileSync(alvo, "utf8");
+  const i = s.indexOf('test("T-317 (e)'), j = s.indexOf('test("T-317 (f)');
+  assert.ok(i > 0 && j > i, "nao achei o bloco do teste T-317 (e)");
+  fs.writeFileSync(alvo, s.slice(0, i) + s.slice(j));
+  const r1 = conferir(removido);
+  reprovaPorTesteDeQuorumT318(r1, "removido");
+  assert.ok(r1.faltando.some((f) => /^testes-quorum/.test(f.id) && f.motivo.includes("T-317 (e)")), "a reprovacao nao nomeou 'T-317 (e)'");
+
+  const renomeado = arvoreEspelho(t);
+  editarT317(renomeado, ARQ_QUORUM_T318, 'test("T-317 (c):', 'test("T-317 (c) (renomeada):');
+  reprovaPorTesteDeQuorumT318(conferir(renomeado), "renomeado");
+
+  const ausente = arvoreEspelho(t);
+  fs.rmSync(path.join(ausente, ARQ_LINHAGEM_T318));
+  reprovaPorTesteDeQuorumT318(conferir(ausente), "arquivo ausente");
+});
+
+test("T-318 (c): a lista de testes de quorum e a guardada, e a conferencia le a lista inteira numa arvore intacta (controle)", (t) => {
+  const c = require("../ferramentas/catraca-normativa");
+  assert.ok(Array.isArray(c.TESTES_QUORUM), "TESTES_QUORUM nao existe: o gate nao tem lista esperada guardada");
+  const nomes = c.TESTES_QUORUM.flatMap((x) => x.nomes);
+  assert.ok(nomes.length >= 22 + 1, `a lista tem ${nomes.length} nomes: tem de cobrir os 22 que o filtro de package.json seleciona hoje mais os testes de T-318`);
+  assert.equal(new Set(nomes).size, nomes.length, "nome repetido na lista");
+  assert.ok(c.CORPOS_GUARDADOS.some((g) => g.nomes.includes("TESTES_QUORUM")), "a lista nao tem digesto: TESTES_QUORUM fora de CORPOS_GUARDADOS");
+  const raiz = arvoreEspelho(t);
+  fs.appendFileSync(path.join(raiz, ARQ_QUORUM_T318), "\n// comentario novo, fora de qualquer teste\n");
+  const r = conferir(raiz);
+  assert.equal(r.ok, true, JSON.stringify(r.faltando).slice(0, 400));
+  assert.equal(r.testesQuorumConferidos, nomes.length, "a conferencia nao leu todos os nomes da lista");
+  assert.equal(conferir(PROJECT_ROOT).ok, true, "a arvore real de hoje tem de passar");
+});
+
+test("T-318 (d): teste novo que o filtro do gate seleciona e a lista nao nomeia reprova (a lista nao envelhece calada)", (t) => {
+  const raiz = arvoreEspelho(t);
+  fs.appendFileSync(path.join(raiz, ARQ_QUORUM_T318), '\ntest("T-317 (z): teste novo que o filtro seleciona e a lista nao conhece", () => {});\n');
+  const r = conferir(raiz);
+  reprovaPorTesteDeQuorumT318(r, "teste fora da lista");
+  assert.ok(r.faltando.some((f) => /^testes-quorum/.test(f.id) && f.motivo.includes("T-317 (z)")), "a reprovacao nao nomeou o teste novo");
+});
+
+test("T-318 (e): conferirSaidaTap exige cada nome esperado executado, sem skip, todo, fail, cancelled e com a contagem", () => {
+  const { conferirSaidaTap } = require("../ferramentas/gate-testes-quorum.js");
+  const esperados = ["alfa", "beta"];
+  const tap = (linhas, resumo = {}) => [
+    "TAP version 13", ...linhas, `1..${linhas.length}`,
+    `# tests ${resumo.tests ?? linhas.length}`, "# suites 0", `# pass ${resumo.pass ?? linhas.length}`, `# fail ${resumo.fail ?? 0}`,
+    `# cancelled ${resumo.cancelled ?? 0}`, `# skipped ${resumo.puladosN ?? 0}`, `# todo ${resumo.adiadosN ?? 0}`, "# duration_ms 1",
+  ].join("\n");
+  assert.equal(conferirSaidaTap(tap(["ok 1 - alfa", "ok 2 - beta"]), esperados).ok, true, "controle: tudo executado passa");
+  const casos = [
+    ["skip", tap(["ok 1 - alfa", "ok 2 - beta # SKIP"], { pass: 1, puladosN: 1 }), "beta"],
+    ["todo", tap(["ok 1 - alfa # TODO", "ok 2 - beta"], { adiadosN: 1 }), "alfa"],
+    ["resumo com skipped e todas as linhas ok", tap(["ok 1 - alfa", "ok 2 - beta"], { puladosN: 1 }), "skipped"],
+    ["resumo com todo", tap(["ok 1 - alfa", "ok 2 - beta"], { adiadosN: 1 }), "todo"],
+    ["fail", tap(["ok 1 - alfa", "not ok 2 - beta"], { pass: 1, fail: 1 }), "beta"],
+    ["cancelled", tap(["ok 1 - alfa", "ok 2 - beta"], { cancelled: 1 }), "cancelled"],
+    ["nome ausente (teste removido)", tap(["ok 1 - alfa"]), "beta"],
+    ["menos testes que o esperado", tap(["ok 1 - alfa", "ok 2 - beta"], { tests: 1 }), "tests"],
+    ["sem resumo (saida truncada)", "TAP version 13\nok 1 - alfa\nok 2 - beta\n", "resumo"],
+  ];
+  for (const [nome, saida, quem] of casos) {
+    const r = conferirSaidaTap(saida, esperados);
+    assert.equal(r.ok, false, `'${nome}' passou no gate`);
+    assert.ok(r.problemas.some((p) => p.includes(quem)), `'${nome}': nenhum problema cita '${quem}': ${JSON.stringify(r.problemas)}`);
+  }
+});
+
+test("T-318 (f): rodarGate executa node --test de verdade: pulado, ausente e verde (arquivos de teste de mentira)", (t) => {
+  const { rodarGate } = require("../ferramentas/gate-testes-quorum.js");
+  const raiz = fs.mkdtempSync(path.join(os.tmpdir(), "gate-t318-"));
+  t.after(() => fs.rmSync(raiz, { recursive: true, force: true }));
+  fs.writeFileSync(path.join(raiz, "a.test.js"), 'const test = require("node:test");\ntest("alfa", () => {});\ntest("beta", () => {});\n');
+  fs.writeFileSync(path.join(raiz, "b.test.js"), 'const test = require("node:test");\ntest.skip("gama", () => {});\n');
+  const verde = rodarGate({ raiz, testes: [{ arquivo: "a.test.js", nomes: ["alfa", "beta"] }] });
+  assert.equal(verde.ok, true, JSON.stringify(verde.problemas));
+  const pulado = rodarGate({ raiz, testes: [{ arquivo: "a.test.js", nomes: ["alfa", "beta"] }, { arquivo: "b.test.js", nomes: ["gama"] }] });
+  assert.equal(pulado.ok, false, "teste pulado passou: node --test sai 0 e o gate nao viu");
+  assert.ok(pulado.problemas.some((p) => p.includes("gama")), JSON.stringify(pulado.problemas));
+  const ausente = rodarGate({ raiz, testes: [{ arquivo: "a.test.js", nomes: ["alfa", "beta", "delta"] }] });
+  assert.equal(ausente.ok, false, "teste ausente passou");
+  assert.ok(ausente.problemas.some((p) => p.includes("delta")), JSON.stringify(ausente.problemas));
+});
+
+test("T-318 (g): o preflight chama o gate TAP (via research:superficies) e a catraca guarda a chamada, o corpo do gate e a lista", (t) => {
+  const c = require("../ferramentas/catraca-normativa");
+  for (const id of ["mecanismo-conferir-testes-quorum", "mecanismo-superficies-gate-quorum", "mecanismo-gate-quorum-corpo"]) {
+    assert.ok(c.ANCORAS.some((a) => a.id === id), `falta a ancora ${id}`);
+  }
+  assert.ok(c.ANCORAS_MINIMAS >= 35, `ANCORAS_MINIMAS=${c.ANCORAS_MINIMAS}: o contador so sobe (era 32)`);
+  const pkg = JSON.parse(fs.readFileSync(path.join(PROJECT_ROOT, "package.json"), "utf8"));
+  assert.match(pkg.scripts["research:preflight"], /research:superficies/, "o preflight nao chama research:superficies");
+  // (1) a linha que liga o gate ao preflight some: a ancora reprova.
+  const semGate = arvoreEspelho(t);
+  editarT317(semGate, "research/ferramentas/guardas-superficie.js", 'return require("./gate-testes-quorum.js").rodarEImprimir(root);', "return 0;");
+  assert.ok(conferir(semGate).faltando.some((f) => f.id === "mecanismo-superficies-gate-quorum"), "tirar a chamada do gate nao reprovou");
+  // (2) a chamada da conferencia estatica some de `conferir`: a ancora reprova.
+  const semConf = arvoreEspelho(t);
+  editarT317(semConf, "research/ferramentas/catraca-normativa.js", "\n  const testesQuorumConferidos = copiaDoRepositorio ? conferirTestesQuorum(projectRoot, faltando) : 0;", "\n  const testesQuorumConferidos = 0; // conferirTestesQuorum desligado");
+  assert.ok(conferir(semConf).faltando.some((f) => f.id === "mecanismo-conferir-testes-quorum"), "tirar a chamada de conferirTestesQuorum nao reprovou");
+  // (3) corpo do gate neutralizado, e a lista esvaziada: o digesto dos corpos reprova e nomeia a declaracao.
+  const gateMudo = arvoreEspelho(t);
+  editarT317(gateMudo, "research/ferramentas/gate-testes-quorum.js", "function conferirSaidaTap(saida, esperados) {", "function conferirSaidaTap(saida, esperados) {\n  return { ok: true, problemas: [] };");
+  assert.ok(conferir(gateMudo).faltando.some((f) => /^corpo-quorum/.test(f.id) && f.motivo.includes("conferirSaidaTap")), "neutralizar conferirSaidaTap nao reprovou o corpo");
+  const listaVazia = arvoreEspelho(t);
+  editarT317(listaVazia, "research/ferramentas/catraca-normativa.js", '"T-317 (c): linhagensDaTarefa que conta o executor tres vezes reprova (QE)",', "");
+  assert.ok(conferir(listaVazia).faltando.some((f) => /^corpo-quorum/.test(f.id) && f.motivo.includes("TESTES_QUORUM")), "tirar um nome da lista nao reprovou o corpo");
 });

@@ -7,7 +7,7 @@ estado_lab: aberta
 origem_legada: legacy/labs/curvas_elipticas_schoof/
 origem: migracao do conceito de lab, a partir de obsidian/labs
 criado_em: 2026-08-12
-atualizado_em: 2026-08-14
+atualizado_em: 2026-12-03
 ---
 
 # LAB-CURVAS-ELIPTICAS-SCHOOF — curvas_elipticas_schoof
@@ -20,6 +20,10 @@ Formulado pelo diretor (agente-1) em 2026-08-14, a partir de `obsidian/labs/curv
 O **excesso de ressonância `rho(q,d)`** — a razão entre a frequência observada de `q | N_p` (com `N_p = p+1-a_p`) e a frequência esperada `1/q`, para um fator primorial `q` e uma curva elíptica de discriminante CM `d`. A Lei do Ressonador afirma `rho(q,d) > 1 <=> (d/q) = +1`, e que `rho` depende **só de `d`**, não da curva. Vale fora dos 16 discriminantes já ajustados, e tem prova (via fatoração de Hecke `L(E,s) = L(psi,s).L(psi̅,s)`), ou é regularidade de amostra?
 
 O algoritmo de Schoof em `O(log^5 p)` é **instrumento** deste objeto, não o objeto: é o que permite medir `a_p` em escala criptográfica. Bloqueador registrado: para `l >= 3` em curvas genéricas o código ainda cai em fallback `O(p)`.
+
+## Linha ativa: ponte para grafos de isogenias (2026-12-03)
+
+Fronteira em [[research/labs/curvas-elipticas-schoof/fronteira.md]]; resultados, ainda sem parecer, em [[research/labs/curvas-elipticas-schoof/ponte-isogenias-2026-12-03.md]]. Instrumento até a precedência ser conferida.
 
 ## O que este lab NÃO é
 

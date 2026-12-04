@@ -38,6 +38,9 @@
 const EXA = process.argv[2] === 'exaustivo' ? +(process.argv[3] ?? 7) : 0;
 const GEOM = process.argv[2] === 'geom';
 const ESTR = process.argv[2] === 'estruturados';
+// F23_COMO_F22=1 (variavel de ambiente): recF cobra como a arvore de F22 (todo ausente guardado e a copia de S sem o pivo),
+// para comparar F23 e F22 sob a MESMA cobranca da arvore (revisao de 2026-12-01).
+const COMO22 = process.env.F23_COMO_F22 === '1';
 //      node pascal-porcentagem-linha-triangulos.js estruturados   (grafos montados: completos, completos menos emparelhamento, unioes de cliques, multipartidos)
 const G = EXA ? 0 : GEOM ? +(process.argv[5] ?? 10) : +(process.argv[2] ?? 30);
 const seed = EXA ? 0 : GEOM ? +(process.argv[6] ?? 2) : +(process.argv[3] ?? 1);
@@ -174,8 +177,8 @@ function motor(A) {
     if (H.length + Q.length + resto < 3) return; // sem triangulo possivel: o grau 0 ja esta escrito
     if (resto === 0) { folhaF(H, Q); return; }
     const p = S[i0], Nq = []; let aus = 0, v1 = -1;
-    for (let i = i0 + 1; i < S.length; i++) { st.c++; if (A[p][S[i]]) { Nq.push(S[i]); st.c++; } else { aus++; if (aus === 1) { v1 = S[i]; st.c++; } } }
-    if (aus > 1) { recF(Nq, 0, [...H, p], Q); recF(S, i0 + 1, H, Q); return; }
+    for (let i = i0 + 1; i < S.length; i++) { st.c++; if (A[p][S[i]]) { Nq.push(S[i]); st.c++; } else { aus++; if (aus === 1 || COMO22) { if (aus === 1) v1 = S[i]; st.c++; } } }
+    if (aus > 1) { if (COMO22) st.c += resto - 1; recF(Nq, 0, [...H, p], Q); recF(S, i0 + 1, H, Q); return; }
     recF(Nq, 0, H, [...Q, p]);
     if (aus === 1) {
       const C = [];
@@ -252,6 +255,7 @@ if (GEOM) {
   for (const n of [15, 20, 25]) for (const p of [0.3, 0.5, 0.7, 0.9]) casos.push([`G(n,p)  n=${n} p=${p}`, n, r => randomGraph(n, p, r)]);
   for (const n of [30, 50, 70]) for (const rr of [0.2, 0.3]) casos.push([`geom.   n=${n} r=${rr}`, n, r => rgg(n, rr, r)]);
 }
+if (COMO22) console.log('F23_COMO_F22=1: recF cobra todo ausente guardado e a copia de S sem o pivo, como a arvore de F22');
 console.log(`F22 e F23 contra LISTA no MODELO ESTRITO: ${G} grafos por linha, seed=${seed}; T = triangulos, vis = cliques que a LISTA visita, saida = coeficientes nao nulos das linhas (medias)`);
 console.log('nat = as tres na ordem natural; grau = as tres na de grau crescente; ORAC = teto de escolher F22/F23 por vertice (nao e metodo); JUN = variante de F23 com soma por juncao\n');
 console.log('caso                  |      T      vis    saida | LISTA-nat  F22-nat  F23-nat  <L |  LISTA-grau F22-grau F23-grau ORAC-grau JUN-grau  <L | exatas');

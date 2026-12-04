@@ -1,0 +1,2 @@
+ARESTA | G(70,0.7) | n 70 | pedacos | todas | SEL+X | omega 13 | consultas 14024905 | arestas 1713, avaliadas 1713, com corte 166, ramos 1581 | ms 787
+ARESTA | juncao de 9 Grotzsch sem 20 arestas, sementes 1 e 5 | n 99 | pedacos | todas | SEL+X | omega 18 | consultas 28147296 | arestas 4516, avaliadas 4516, com corte 4516, ramos 131458 | ms 1189

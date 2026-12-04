@@ -106,6 +106,14 @@ Uma lista escolhida a mão nunca sustenta afirmação de ausência. Antes de rod
    Só identificador canônico exaustivo ou ferramenta com cobertura testada autoriza negativo
    sobre a população declarada.
 
+**Busca externa, antes do experimento** (`AGENTS.md` §2.13). A busca acima é interna ao
+repositório. Antes do primeiro experimento de uma linha, busque também a literatura publicada:
+levante o melhor resultado publicado e o problema aberto como a fonte o enuncia, e grave cada
+referência com o marcador de leitura da §2.11 (`[LIDO — abstract]` não sustenta afirmação de
+ausência). Confira que o delta alvo da `fronteira.md` não está já publicado. Precedente publicado
+achado depois do experimento é defeito de processo: registre oportunidade `defeito`
+(`oportunidades.js criar --tipo defeito`). Fonte que não abriu é vão de literatura, não licença.
+
 Termo do objeto e grafia do termo são eixos diferentes: normalizar `O₂₅₆`/`O_{256}`/`O256`
 não acrescenta `estabilizador` a uma lista que só continha constantes. Confira os dois.
 

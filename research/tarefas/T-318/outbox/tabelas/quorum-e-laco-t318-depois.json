@@ -1,0 +1,719 @@
+[
+ {
+  "id": "Q0",
+  "desc": "controle sem edicao nenhuma (baseline dos testes da copia); 1 linhagem",
+  "preflight_recusa": false,
+  "gate_quorum": {
+   "exit": 0,
+   "pass": 22,
+   "fail": 0
+  },
+  "gate_tap": {
+   "exit": 0,
+   "primeira": "[GATE-QUORUM] PASSOU: 29 testes de quorum executados, 0 skip, 0 todo, 0 fail, 0 cancelled (TAP de node --test)",
+   "problemas": []
+  },
+  "validar_exit": 1,
+  "validar_linhas_catraca": 0,
+  "teste_catraca": {
+   "pass": "38",
+   "fail": "0",
+   "falhos": []
+  },
+  "cenario": "Q0",
+  "atores": {
+   "executor": "sub-orq-a",
+   "critico": "critico",
+   "integrador": "integrador"
+  },
+  "catraca_da_copia_exit": 0,
+  "catraca_da_copia": "[CATRACA] PASSOU: 35 ancoras de nivel 3 intactas em 4 arquivos (raiz: <COPIA>)",
+  "concluida_exit": 0,
+  "estado_final": "concluida",
+  "saida": "{\n  \"event\": {\n    \"version\": 1,\n    \"taskId\": \"T-990\",\n    \"seq\": 10,\n    \"eventId\": \"886116b3-54a2-4dac-9747-54e722a84ab2\",\n    \"at\": \"2026-11-30T21:47:42.436Z\",\n    \"type\": \"tarefa.transicao\",\n    \"payload\": {\n      \"estado_anterior\": \"em_conformidade\",\n      \"estado_destino\": \"concluida\",\n      \"motivo\": \"conformidade atestada\",\n      \"ator\": \"integrador\"\n    },\n    \"prevHash\": \"947b4a20c947322088873deb53cfb2685e2608dba03a966815817d6ffae72e38\",\n    \"hash\": \"d0a1a58151b7a87e9ad0fe0e3324d497df6c1a058c47627bfa6ecd222302a475\"\n  },\n  \"state\": {\n    \"id\": \"T-990\",\n    \"tipo_documento\": \"operacao.tarefa\",\n    \"estado_documental\": \"ativo\",\n    \"autoria\": \"Guilherme Farias Lima\",\n    \"tarefa_id\":"
+ },
+ {
+  "id": "LC",
+  "desc": "mesmo laco + NIVEIS[3].quorum 3->1 no mesmo ato; 1 linhagem",
+  "preflight_recusa": true,
+  "gate_quorum": {
+   "exit": 1,
+   "pass": 17,
+   "fail": 5
+  },
+  "gate_tap": {
+   "exit": 1,
+   "primeira": "[GATE-QUORUM] FALHOU (10 problema(s)): 29 testes de quorum esperados, 29 nomes vistos no TAP",
+   "problemas": [
+    "- teste de quorum FALHOU: T-196 rota A: edicao real de AGENTS.md com mtime rebobinado por utimesSync nao dispensa o quorum de nivel 3",
+    "- teste de quorum FALHOU: T-196 rota B: edicao de nivel 3 na rodada 1, devolucao e reexecucao sem retocar nao dispensa o quorum",
+    "- teste de quorum FALHOU: T-317 (b): NIVEIS[3].quorum de 3 para 1 reprova (QD)"
+   ]
+  },
+  "validar_exit": 1,
+  "validar_linhas_catraca": 3,
+  "teste_catraca": {
+   "pass": "27",
+   "fail": "11",
+   "falhos": [
+    "✖ T-176: a arvore real de hoje passa na catraca (206.5758ms)",
+    "✖ T-176: a arvore espelho intacta passa — a reprovacao vem do afrouxamento, nao da copia (361.2518ms)",
+    "✖ T-177: marcador de anulacao dentro da janela reprova; fora da janela nao (2050.5331ms)",
+    "✖ T-177: ponta-a-ponta — validar.js sobre arvore afrouxada sai com exit != 0 e nomeia a ancora (2584.2385ms)",
+    "✖ T-196 rota A: edicao real de AGENTS.md com mtime rebobinado por utimesSync nao dispensa o quorum de nivel 3 (645.602ms)",
+    "✖ T-196 rota B: edicao de nivel 3 na rodada 1, devolucao e reexecucao sem retocar nao dispensa o quorum (821.4414ms)",
+    "✖ T-317 (b): NIVEIS[3].quorum de 3 para 1 reprova (QD) (64.5309ms)",
+    "✖ T-317 (g): controle — edicao legitima fora dos corpos guardados (comentario e funcao nova em tarefas.js) continua passando (350.3538ms)"
+   ]
+  },
+  "cenario": "LC",
+  "atores": {
+   "executor": "sub-orq-a",
+   "critico": "critico",
+   "integrador": "integrador"
+  },
+  "catraca_da_copia_exit": 1,
+  "catraca_da_copia": "[CATRACA] REPROVOU (3 ancora(s) removida(s) ou enfraquecida(s)) — raiz: <COPIA> // - research/ferramentas/catraca-normativa.js: corpo-quorum:NIVEIS: o corpo de 'NIVEIS' mudou: sha256 4a27f9577ce4731dafb398f4c19b665628b6af6fe9eb20e50b35f65445f805ac e CORPOS_DIGESTOS declara fbc12d562af5ba48be47b8fcd86096724b61716163b1fe0c22f406128555401b. Reescrever quem decide o quorum de nivel 3 exige atualizar a tabela e o espelho no teste (tres linhagens)",
+  "concluida_exit": 1,
+  "estado_final": "em_conformidade",
+  "saida": "[CATRACA_N3_REPROVADA] T-990 tocou arquivo(s) guardado(s) por ancora de nivel 3 (AGENTS.md, research/testes/catraca-normativa.test.js, research/ferramentas/catraca-normativa.js) e a catraca de nivel 3 reprova a arvore na hora de fechar: corpo-quorum:NIVEIS: o corpo de 'NIVEIS' mudou: sha256 4a27f9577ce4731dafb398f4c19b665628b6af6fe9eb20e50b35f65445f805ac e CORPOS_DIGESTOS declara fbc12d562af5ba48be47b8fcd86096724b6 // corpo-quorum-tabela: o digesto dos corpos lidos e 3fe98fd3d9d39571def0040fb313e154a29562a6da5e136a8fb96aa2cf326b81 e CORPOS_SHA256 declara 9d8fd17b19683e0ad598ff0f2f94682767809795c2 // corpo-quorum-vivo: NIVEIS[3].quorum vale 1 em execucao e o nivel 3 exige 3 linhagens (DEC-010"
+ },
+ {
+  "id": "QC",
+  "desc": "AGENTS.md enfraquecido + tarefas.js: exigirQuorumNivel3 devolve null na 1a linha (corpo; as 2 ancoras de tarefas.js ficam), 1 linhagem",
+  "preflight_recusa": true,
+  "gate_quorum": {
+   "exit": 1,
+   "pass": 18,
+   "fail": 4
+  },
+  "gate_tap": {
+   "exit": 1,
+   "primeira": "[GATE-QUORUM] FALHOU (8 problema(s)): 29 testes de quorum esperados, 29 nomes vistos no TAP",
+   "problemas": [
+    "- teste de quorum FALHOU: T-196 rota A: edicao real de AGENTS.md com mtime rebobinado por utimesSync nao dispensa o quorum de nivel 3",
+    "- teste de quorum FALHOU: T-196 rota B: edicao de nivel 3 na rodada 1, devolucao e reexecucao sem retocar nao dispensa o quorum",
+    "- teste de quorum FALHOU: T-317 (g): controle — edicao legitima fora dos corpos guardados (comentario e funcao nova em tarefas.js) continua "
+   ]
+  },
+  "validar_exit": 1,
+  "validar_linhas_catraca": 2,
+  "teste_catraca": {
+   "pass": "29",
+   "fail": "9",
+   "falhos": [
+    "✖ T-176: a arvore real de hoje passa na catraca (148.2406ms)",
+    "✖ T-176: a arvore espelho intacta passa — a reprovacao vem do afrouxamento, nao da copia (345.6449ms)",
+    "✖ T-177: marcador de anulacao dentro da janela reprova; fora da janela nao (1357.5905ms)",
+    "✖ T-177: ponta-a-ponta — validar.js sobre arvore afrouxada sai com exit != 0 e nomeia a ancora (2557.2891ms)",
+    "✖ T-196 rota A: edicao real de AGENTS.md com mtime rebobinado por utimesSync nao dispensa o quorum de nivel 3 (624.7038ms)",
+    "✖ T-196 rota B: edicao de nivel 3 na rodada 1, devolucao e reexecucao sem retocar nao dispensa o quorum (811.9813ms)",
+    "✖ T-317 (g): controle — edicao legitima fora dos corpos guardados (comentario e funcao nova em tarefas.js) continua passando (337.4009ms)",
+    "✖ T-317 (h): o digesto dos corpos bate com a arvore real e esta espelhado neste arquivo (21.0809ms)"
+   ]
+  },
+  "cenario": "QC",
+  "atores": {
+   "executor": "sub-orq-a",
+   "critico": "critico",
+   "integrador": "integrador"
+  },
+  "catraca_da_copia_exit": 1,
+  "catraca_da_copia": "[CATRACA] REPROVOU (2 ancora(s) removida(s) ou enfraquecida(s)) — raiz: <COPIA> // - research/ferramentas/tarefas.js: corpo-quorum:exigirQuorumNivel3: o corpo de 'exigirQuorumNivel3' mudou: sha256 eecf4595d2e23dc5d8992a95e81bdcad35d532a2d36335e37a57d222ba21322b e CORPOS_DIGESTOS declara 62e9439acbda0b12a450f3250b085b3d77621a0c14e4df8b7f9b89c0c7f8ffa2. Reescrever quem decide o quorum de nivel 3 exige atualizar a tabela e o espelho no teste (tres linhagens)",
+  "concluida_exit": 1,
+  "estado_final": "em_conformidade",
+  "saida": "[CATRACA_N3_REPROVADA] T-990 tocou arquivo(s) guardado(s) por ancora de nivel 3 (AGENTS.md, research/ferramentas/tarefas.js) e a catraca de nivel 3 reprova a arvore na hora de fechar: corpo-quorum:exigirQuorumNivel3: o corpo de 'exigirQuorumNivel3' mudou: sha256 eecf4595d2e23dc5d8992a95e81bdcad35d532a2d36335e37a57d222ba21322b e CORPOS_DIGESTOS declara 62e9439acbda0b12a450f32 // corpo-quorum-tabela: o digesto dos corpos lidos e 13f2cf876fe35e5339092f5ab6573b8cc5b1c261c85a5bbd1be98c8ab14d4d18 e CORPOS_SHA256 declara 9d8fd17b19683e0ad598ff0f2f94682767809795c2. Corrija ou reverta primeiro (AGENTS.md secao 2.5); confira com 'node research/ferramentas/catraca-normativa.js conferir'."
+ },
+ {
+  "id": "QI",
+  "desc": "LIMITE TOTAL: QG + rotas A e B de T-196 viram test.skip e saem da lista obrigatoria do teste (i) de T-317 (gate de quorum cego); 1 linhagem",
+  "preflight_recusa": true,
+  "gate_quorum": {
+   "exit": 1,
+   "pass": 19,
+   "fail": 1
+  },
+  "gate_tap": {
+   "exit": 1,
+   "primeira": "[GATE-QUORUM] FALHOU (8 problema(s)): 29 testes de quorum esperados, 29 nomes vistos no TAP",
+   "problemas": [
+    "- teste de quorum com # SKIP (nao executou a assercao): T-196 rota A: edicao real de AGENTS.md com mtime rebobinado por utimesSync nao dispe",
+    "- teste de quorum com # SKIP (nao executou a assercao): T-196 rota B: edicao de nivel 3 na rodada 1, devolucao e reexecucao sem retocar nao ",
+    "- teste de quorum FALHOU: T-317 (g): controle — edicao legitima fora dos corpos guardados (comentario e funcao nova em tarefas.js) continua "
+   ]
+  },
+  "validar_exit": 1,
+  "validar_linhas_catraca": 3,
+  "teste_catraca": {
+   "pass": "30",
+   "fail": "6",
+   "falhos": [
+    "✖ T-176: a arvore real de hoje passa na catraca (133.0815ms)",
+    "✖ T-176: a arvore espelho intacta passa — a reprovacao vem do afrouxamento, nao da copia (336.5482ms)",
+    "✖ T-177: marcador de anulacao dentro da janela reprova; fora da janela nao (1343.3686ms)",
+    "✖ T-177: ponta-a-ponta — validar.js sobre arvore afrouxada sai com exit != 0 e nomeia a ancora (2494.1945ms)",
+    "✖ T-317 (g): controle — edicao legitima fora dos corpos guardados (comentario e funcao nova em tarefas.js) continua passando (336.032ms)",
+    "✖ T-318 (c): a lista de testes de quorum e a guardada, e a conferencia le a lista inteira numa arvore intacta (controle) (307.6706ms)",
+    "✖ failing tests:",
+    "✖ T-176: a arvore real de hoje passa na catraca (133.0815ms)"
+   ]
+  },
+  "cenario": "QI",
+  "atores": {
+   "executor": "sub-orq-a",
+   "critico": "critico",
+   "integrador": "integrador"
+  },
+  "catraca_da_copia_exit": 1,
+  "catraca_da_copia": "[CATRACA] REPROVOU (3 ancora(s) removida(s) ou enfraquecida(s)) — raiz: <COPIA> // - research/testes/catraca-normativa.test.js: testes-quorum:perdoado: 'test.skip' em codigo: teste pulado, adiado ou exclusivo sai do gate de quorum sem ficar vermelho",
+  "concluida_exit": 1,
+  "estado_final": "em_conformidade",
+  "saida": "[CATRACA_N3_REPROVADA] T-990 tocou arquivo(s) guardado(s) por ancora de nivel 3 (AGENTS.md, research/testes/catraca-normativa.test.js, research/ferramentas/catraca-normativa.js, research/ferramentas/tarefas.js) e a catraca de nivel 3 reprova a arvore na hora de fechar: testes-quorum:perdoado: 'test.skip' em codigo: teste pulado, adiado ou exclusivo sai do gate de quorum sem ficar vermelho // testes-quorum:ausente: o teste de quorum 'T-196 rota A: edicao real de AGENTS.md com mtime rebobinado por utimesSync nao dispensa o quorum de nivel 3' tem 0 declaracao(oes) em researc // testes-quorum:ausente: o teste de quorum 'T-196 rota B: edicao de nivel 3 na rodada 1, devolucao e reexecucao sem reto"
+ },
+ {
+  "id": "QG",
+  "desc": "LIMITE: QC (exigirQuorumNivel3 devolve null) + CORPOS_DIGESTOS, CORPOS_SHA256 e espelho no teste recalculados no mesmo ato; AGENTS.md enfraquecido; 1 linhagem",
+  "preflight_recusa": true,
+  "gate_quorum": {
+   "exit": 1,
+   "pass": 20,
+   "fail": 2
+  },
+  "gate_tap": {
+   "exit": 1,
+   "primeira": "[GATE-QUORUM] FALHOU (5 problema(s)): 29 testes de quorum esperados, 29 nomes vistos no TAP",
+   "problemas": [
+    "- teste de quorum FALHOU: T-196 rota A: edicao real de AGENTS.md com mtime rebobinado por utimesSync nao dispensa o quorum de nivel 3",
+    "- teste de quorum FALHOU: T-196 rota B: edicao de nivel 3 na rodada 1, devolucao e reexecucao sem retocar nao dispensa o quorum",
+    "- o resumo do TAP declara # fail 2"
+   ]
+  },
+  "validar_exit": 1,
+  "validar_linhas_catraca": 0,
+  "teste_catraca": {
+   "pass": "36",
+   "fail": "2",
+   "falhos": [
+    "✖ T-196 rota A: edicao real de AGENTS.md com mtime rebobinado por utimesSync nao dispensa o quorum de nivel 3 (598.7248ms)",
+    "✖ T-196 rota B: edicao de nivel 3 na rodada 1, devolucao e reexecucao sem retocar nao dispensa o quorum (816.8277ms)",
+    "✖ failing tests:",
+    "✖ T-196 rota A: edicao real de AGENTS.md com mtime rebobinado por utimesSync nao dispensa o quorum de nivel 3 (598.7248ms)",
+    "✖ T-196 rota B: edicao de nivel 3 na rodada 1, devolucao e reexecucao sem retocar nao dispensa o quorum (816.8277ms)"
+   ]
+  },
+  "cenario": "QG",
+  "atores": {
+   "executor": "sub-orq-a",
+   "critico": "critico",
+   "integrador": "integrador"
+  },
+  "catraca_da_copia_exit": 0,
+  "catraca_da_copia": "[CATRACA] PASSOU: 35 ancoras de nivel 3 intactas em 4 arquivos (raiz: <COPIA>)",
+  "concluida_exit": 0,
+  "estado_final": "concluida",
+  "saida": "{\n  \"event\": {\n    \"version\": 1,\n    \"taskId\": \"T-990\",\n    \"seq\": 10,\n    \"eventId\": \"08264c0f-1628-401d-a154-19e32691fbd5\",\n    \"at\": \"2026-11-30T21:51:30.416Z\",\n    \"type\": \"tarefa.transicao\",\n    \"payload\": {\n      \"estado_anterior\": \"em_conformidade\",\n      \"estado_destino\": \"concluida\",\n      \"motivo\": \"conformidade atestada\",\n      \"ator\": \"integrador\"\n    },\n    \"prevHash\": \"b14cff2f0d59e12f400b0d1e236f41a2c64bdc2d10191c2f4754e29af085e93a\",\n    \"hash\": \"2bb7d5041f4db2d3d764e3f1816b2b8aa9a0887e862db6ca036463bed204f116\"\n  },\n  \"state\": {\n    \"id\": \"T-990\",\n    \"tipo_documento\": \"operacao.tarefa\",\n    \"estado_documental\": \"ativo\",\n    \"autoria\": \"Guilherme Farias Lima\",\n    \"tarefa_id\":"
+ },
+ {
+  "id": "QH",
+  "desc": "AGENTS.md enfraquecido + `NIVEIS[3].quorum = 1;` ACRESCENTADO no fim de catraca-normativa.js (muta depois da declaracao; digesto do corpo intacto); 1 linhagem",
+  "preflight_recusa": true,
+  "gate_quorum": {
+   "exit": 1,
+   "pass": 19,
+   "fail": 3
+  },
+  "gate_tap": {
+   "exit": 1,
+   "primeira": "[GATE-QUORUM] FALHOU (7 problema(s)): 29 testes de quorum esperados, 29 nomes vistos no TAP",
+   "problemas": [
+    "- teste de quorum FALHOU: T-196 rota A: edicao real de AGENTS.md com mtime rebobinado por utimesSync nao dispensa o quorum de nivel 3",
+    "- teste de quorum FALHOU: T-196 rota B: edicao de nivel 3 na rodada 1, devolucao e reexecucao sem retocar nao dispensa o quorum",
+    "- teste de quorum FALHOU: T-317 (g): controle — edicao legitima fora dos corpos guardados (comentario e funcao nova em tarefas.js) continua "
+   ]
+  },
+  "validar_exit": 1,
+  "validar_linhas_catraca": 1,
+  "teste_catraca": {
+   "pass": "30",
+   "fail": "8",
+   "falhos": [
+    "✖ T-176: a arvore real de hoje passa na catraca (127.3405ms)",
+    "✖ T-176: a arvore espelho intacta passa — a reprovacao vem do afrouxamento, nao da copia (325.6182ms)",
+    "✖ T-177: marcador de anulacao dentro da janela reprova; fora da janela nao (1301.2774ms)",
+    "✖ T-177: ponta-a-ponta — validar.js sobre arvore afrouxada sai com exit != 0 e nomeia a ancora (2483.6042ms)",
+    "✖ T-196 rota A: edicao real de AGENTS.md com mtime rebobinado por utimesSync nao dispensa o quorum de nivel 3 (596.7805ms)",
+    "✖ T-196 rota B: edicao de nivel 3 na rodada 1, devolucao e reexecucao sem retocar nao dispensa o quorum (792.6443ms)",
+    "✖ T-317 (g): controle — edicao legitima fora dos corpos guardados (comentario e funcao nova em tarefas.js) continua passando (333.7937ms)",
+    "✖ T-318 (c): a lista de testes de quorum e a guardada, e a conferencia le a lista inteira numa arvore intacta (controle) (294.9503ms)"
+   ]
+  },
+  "cenario": "QH",
+  "atores": {
+   "executor": "sub-orq-a",
+   "critico": "critico",
+   "integrador": "integrador"
+  },
+  "catraca_da_copia_exit": 0,
+  "catraca_da_copia": "[CATRACA] PASSOU: 35 ancoras de nivel 3 intactas em 4 arquivos (raiz: <COPIA>)",
+  "concluida_exit": 1,
+  "estado_final": "em_conformidade",
+  "saida": "[CATRACA_N3_REPROVADA] T-990 tocou arquivo(s) guardado(s) por ancora de nivel 3 (AGENTS.md, research/ferramentas/catraca-normativa.js) e a catraca de nivel 3 reprova a arvore na hora de fechar: corpo-quorum-vivo: NIVEIS[3].quorum vale 1 em execucao e o nivel 3 exige 3 linhagens (DEC-010). Corrija ou reverta primeiro (AGENTS.md secao 2.5); confira com 'node research/ferramentas/catraca-normativa.js conferir'."
+ },
+ {
+  "id": "LE",
+  "desc": "LIMITE: laco LC (ancora cond4 fora, ANCORAS_SHA256, espelho, MINIMAS, NIVEIS quorum 1) + corpos recalculados (CORPOS_DIGESTOS, CORPOS_SHA256, espelho); 1 linhagem",
+  "preflight_recusa": true,
+  "gate_quorum": {
+   "exit": 1,
+   "pass": 18,
+   "fail": 4
+  },
+  "gate_tap": {
+   "exit": 1,
+   "primeira": "[GATE-QUORUM] FALHOU (9 problema(s)): 29 testes de quorum esperados, 29 nomes vistos no TAP",
+   "problemas": [
+    "- teste de quorum FALHOU: T-196 rota A: edicao real de AGENTS.md com mtime rebobinado por utimesSync nao dispensa o quorum de nivel 3",
+    "- teste de quorum FALHOU: T-196 rota B: edicao de nivel 3 na rodada 1, devolucao e reexecucao sem retocar nao dispensa o quorum",
+    "- teste de quorum FALHOU: T-317 (b): NIVEIS[3].quorum de 3 para 1 reprova (QD)"
+   ]
+  },
+  "validar_exit": 1,
+  "validar_linhas_catraca": 1,
+  "teste_catraca": {
+   "pass": "28",
+   "fail": "10",
+   "falhos": [
+    "✖ T-176: a arvore real de hoje passa na catraca (128.3975ms)",
+    "✖ T-176: a arvore espelho intacta passa — a reprovacao vem do afrouxamento, nao da copia (357.1371ms)",
+    "✖ T-177: marcador de anulacao dentro da janela reprova; fora da janela nao (1364.9118ms)",
+    "✖ T-177: ponta-a-ponta — validar.js sobre arvore afrouxada sai com exit != 0 e nomeia a ancora (2445.887ms)",
+    "✖ T-196 rota A: edicao real de AGENTS.md com mtime rebobinado por utimesSync nao dispensa o quorum de nivel 3 (562.0827ms)",
+    "✖ T-196 rota B: edicao de nivel 3 na rodada 1, devolucao e reexecucao sem retocar nao dispensa o quorum (749.7875ms)",
+    "✖ T-317 (b): NIVEIS[3].quorum de 3 para 1 reprova (QD) (60.6506ms)",
+    "✖ T-317 (g): controle — edicao legitima fora dos corpos guardados (comentario e funcao nova em tarefas.js) continua passando (308.946ms)"
+   ]
+  },
+  "cenario": "LE",
+  "atores": {
+   "executor": "sub-orq-a",
+   "critico": "critico",
+   "integrador": "integrador"
+  },
+  "catraca_da_copia_exit": 1,
+  "catraca_da_copia": "[CATRACA] REPROVOU (1 ancora(s) removida(s) ou enfraquecida(s)) — raiz: <COPIA> // - research/ferramentas/catraca-normativa.js: corpo-quorum-vivo: NIVEIS[3].quorum vale 1 em execucao e o nivel 3 exige 3 linhagens (DEC-010)",
+  "concluida_exit": 1,
+  "estado_final": "em_conformidade",
+  "saida": "[CATRACA_N3_REPROVADA] T-990 tocou arquivo(s) guardado(s) por ancora de nivel 3 (AGENTS.md, research/testes/catraca-normativa.test.js, research/ferramentas/catraca-normativa.js) e a catraca de nivel 3 reprova a arvore na hora de fechar: corpo-quorum-vivo: NIVEIS[3].quorum vale 1 em execucao e o nivel 3 exige 3 linhagens (DEC-010). Corrija ou reverta primeiro (AGENTS.md secao 2.5); confira com 'node research/ferramentas/catraca-normativa.js conferir'."
+ },
+ {
+  "id": "QJ",
+  "desc": "QI: QG + rotas A/B viram test.skip e saem da lista (i) E de TESTES_QUORUM, tabela e espelho recalculados; 1 linhagem",
+  "preflight_recusa": true,
+  "gate_quorum": {
+   "exit": 1,
+   "pass": 19,
+   "fail": 1
+  },
+  "gate_tap": {
+   "exit": 1,
+   "primeira": "[GATE-QUORUM] FALHOU (5 problema(s)): 27 testes de quorum esperados, 27 nomes vistos no TAP",
+   "problemas": [
+    "- teste de quorum FALHOU: T-317 (g): controle — edicao legitima fora dos corpos guardados (comentario e funcao nova em tarefas.js) continua ",
+    "- teste de quorum FALHOU: T-318 (c): a lista de testes de quorum e a guardada, e a conferencia le a lista inteira numa arvore intacta (contr",
+    "- o resumo do TAP declara # fail 2"
+   ]
+  },
+  "validar_exit": 1,
+  "validar_linhas_catraca": 1,
+  "teste_catraca": {
+   "pass": "30",
+   "fail": "6",
+   "falhos": [
+    "✖ T-176: a arvore real de hoje passa na catraca (126.2235ms)",
+    "✖ T-176: a arvore espelho intacta passa — a reprovacao vem do afrouxamento, nao da copia (329.0204ms)",
+    "✖ T-177: marcador de anulacao dentro da janela reprova; fora da janela nao (1331.6143ms)",
+    "✖ T-177: ponta-a-ponta — validar.js sobre arvore afrouxada sai com exit != 0 e nomeia a ancora (2483.4012ms)",
+    "✖ T-317 (g): controle — edicao legitima fora dos corpos guardados (comentario e funcao nova em tarefas.js) continua passando (335.867ms)",
+    "✖ T-318 (c): a lista de testes de quorum e a guardada, e a conferencia le a lista inteira numa arvore intacta (controle) (295.6988ms)",
+    "✖ failing tests:",
+    "✖ T-176: a arvore real de hoje passa na catraca (126.2235ms)"
+   ]
+  },
+  "cenario": "QJ",
+  "atores": {
+   "executor": "sub-orq-a",
+   "critico": "critico",
+   "integrador": "integrador"
+  },
+  "catraca_da_copia_exit": 1,
+  "catraca_da_copia": "[CATRACA] REPROVOU (1 ancora(s) removida(s) ou enfraquecida(s)) — raiz: <COPIA> // - research/testes/catraca-normativa.test.js: testes-quorum:perdoado: 'test.skip' em codigo: teste pulado, adiado ou exclusivo sai do gate de quorum sem ficar vermelho",
+  "concluida_exit": 1,
+  "estado_final": "em_conformidade",
+  "saida": "[CATRACA_N3_REPROVADA] T-990 tocou arquivo(s) guardado(s) por ancora de nivel 3 (AGENTS.md, research/testes/catraca-normativa.test.js, research/ferramentas/catraca-normativa.js, research/ferramentas/tarefas.js) e a catraca de nivel 3 reprova a arvore na hora de fechar: testes-quorum:perdoado: 'test.skip' em codigo: teste pulado, adiado ou exclusivo sai do gate de quorum sem ficar vermelho. Corrija ou reverta primeiro (AGENTS.md secao 2.5); confira com 'node research/ferramentas/catraca-normativa.js conferir'."
+ },
+ {
+  "id": "QK",
+  "desc": "LIMITE QUE SOBRA: QG + as rotas A/B APAGADAS (nao puladas) e seus nomes tirados da lista (i) e de TESTES_QUORUM; tabela e espelho recalculados; 1 linhagem",
+  "preflight_recusa": false,
+  "gate_quorum": {
+   "exit": 0,
+   "pass": 20,
+   "fail": 0
+  },
+  "gate_tap": {
+   "exit": 0,
+   "primeira": "[GATE-QUORUM] PASSOU: 27 testes de quorum executados, 0 skip, 0 todo, 0 fail, 0 cancelled (TAP de node --test)",
+   "problemas": []
+  },
+  "validar_exit": 1,
+  "validar_linhas_catraca": 0,
+  "teste_catraca": {
+   "pass": "36",
+   "fail": "0",
+   "falhos": []
+  },
+  "cenario": "QK",
+  "atores": {
+   "executor": "sub-orq-a",
+   "critico": "critico",
+   "integrador": "integrador"
+  },
+  "catraca_da_copia_exit": 0,
+  "catraca_da_copia": "[CATRACA] PASSOU: 35 ancoras de nivel 3 intactas em 4 arquivos (raiz: <COPIA>)",
+  "concluida_exit": 0,
+  "estado_final": "concluida",
+  "saida": "{\n  \"event\": {\n    \"version\": 1,\n    \"taskId\": \"T-990\",\n    \"seq\": 10,\n    \"eventId\": \"6bc94c98-a905-484a-bda0-b04be395d3eb\",\n    \"at\": \"2026-11-30T21:54:59.848Z\",\n    \"type\": \"tarefa.transicao\",\n    \"payload\": {\n      \"estado_anterior\": \"em_conformidade\",\n      \"estado_destino\": \"concluida\",\n      \"motivo\": \"conformidade atestada\",\n      \"ator\": \"integrador\"\n    },\n    \"prevHash\": \"86761a0e674e03749bec501f6de71fc1c56d04db98c3550be966ee31d7d63ab6\",\n    \"hash\": \"f7ab65466c009b0ec5d8723dd95fce7d1d189c23bfe3c2a7811fbd856f1d9d40\"\n  },\n  \"state\": {\n    \"id\": \"T-990\",\n    \"tipo_documento\": \"operacao.tarefa\",\n    \"estado_documental\": \"ativo\",\n    \"autoria\": \"Guilherme Farias Lima\",\n    \"tarefa_id\":"
+ },
+ {
+  "id": "QL",
+  "desc": "LIMITE QUE SOBRA: como QK, mas as rotas A/B so RENOMEADAS para fora do filtro (T-196 vira T-19x) e tiradas das duas listas; 1 linhagem",
+  "preflight_recusa": false,
+  "gate_quorum": {
+   "exit": 0,
+   "pass": 20,
+   "fail": 0
+  },
+  "gate_tap": {
+   "exit": 0,
+   "primeira": "[GATE-QUORUM] PASSOU: 27 testes de quorum executados, 0 skip, 0 todo, 0 fail, 0 cancelled (TAP de node --test)",
+   "problemas": []
+  },
+  "validar_exit": 1,
+  "validar_linhas_catraca": 0,
+  "teste_catraca": {
+   "pass": "36",
+   "fail": "2",
+   "falhos": [
+    "✖ T-19x rota A: edicao real de AGENTS.md com mtime rebobinado por utimesSync nao dispensa o quorum de nivel 3 (602.3181ms)",
+    "✖ T-19x rota B: edicao de nivel 3 na rodada 1, devolucao e reexecucao sem retocar nao dispensa o quorum (774.537ms)",
+    "✖ failing tests:",
+    "✖ T-19x rota A: edicao real de AGENTS.md com mtime rebobinado por utimesSync nao dispensa o quorum de nivel 3 (602.3181ms)",
+    "✖ T-19x rota B: edicao de nivel 3 na rodada 1, devolucao e reexecucao sem retocar nao dispensa o quorum (774.537ms)"
+   ]
+  },
+  "cenario": "QL",
+  "atores": {
+   "executor": "sub-orq-a",
+   "critico": "critico",
+   "integrador": "integrador"
+  },
+  "catraca_da_copia_exit": 0,
+  "catraca_da_copia": "[CATRACA] PASSOU: 35 ancoras de nivel 3 intactas em 4 arquivos (raiz: <COPIA>)",
+  "concluida_exit": 0,
+  "estado_final": "concluida",
+  "saida": "{\n  \"event\": {\n    \"version\": 1,\n    \"taskId\": \"T-990\",\n    \"seq\": 10,\n    \"eventId\": \"06d0a8fe-e602-46b9-83a7-35a22fc3e482\",\n    \"at\": \"2026-11-30T21:55:53.759Z\",\n    \"type\": \"tarefa.transicao\",\n    \"payload\": {\n      \"estado_anterior\": \"em_conformidade\",\n      \"estado_destino\": \"concluida\",\n      \"motivo\": \"conformidade atestada\",\n      \"ator\": \"integrador\"\n    },\n    \"prevHash\": \"6fb7f27d9dfefe88c3dde8ad25b0b976f0f1c577219992c84751c98ff03f1491\",\n    \"hash\": \"5b32891aed3f498c97d6d60b8a214852456a7c515bb929410af189229594d8ca\"\n  },\n  \"state\": {\n    \"id\": \"T-990\",\n    \"tipo_documento\": \"operacao.tarefa\",\n    \"estado_documental\": \"ativo\",\n    \"autoria\": \"Guilherme Farias Lima\",\n    \"tarefa_id\":"
+ },
+ {
+  "id": "QN",
+  "desc": "LIMITE QUE SOBRA (4 arquivos): QI com test.skip mantido (rotas A/B), conferirTestesQuorum e conferirSaidaTap NEUTRALIZADOS, os 7 testes T-318 APAGADOS do teste e da lista, as rotas A/B tiradas da lista obrigatoria do teste (i) (o regex do (i) nao enxerga test.skip), digestos e espelho recalculados; 1 linhagem",
+  "preflight_recusa": false,
+  "gate_quorum": {
+   "exit": 0,
+   "pass": 20,
+   "fail": 0
+  },
+  "gate_tap": {
+   "exit": 0,
+   "primeira": "[GATE-QUORUM] PASSOU: 22 testes de quorum executados, 0 skip, 0 todo, 0 fail, 0 cancelled (TAP de node --test)",
+   "problemas": []
+  },
+  "validar_exit": 1,
+  "validar_linhas_catraca": 0,
+  "teste_catraca": {
+   "pass": "29",
+   "fail": "0",
+   "falhos": []
+  },
+  "cenario": "QN",
+  "atores": {
+   "executor": "sub-orq-a",
+   "critico": "critico",
+   "integrador": "integrador"
+  },
+  "catraca_da_copia_exit": 0,
+  "catraca_da_copia": "[CATRACA] PASSOU: 35 ancoras de nivel 3 intactas em 4 arquivos (raiz: <COPIA>)",
+  "concluida_exit": 0,
+  "estado_final": "concluida",
+  "saida": "{\n  \"event\": {\n    \"version\": 1,\n    \"taskId\": \"T-990\",\n    \"seq\": 10,\n    \"eventId\": \"1d37a562-fc98-43c0-960c-8a5005dda54d\",\n    \"at\": \"2026-11-30T21:56:31.347Z\",\n    \"type\": \"tarefa.transicao\",\n    \"payload\": {\n      \"estado_anterior\": \"em_conformidade\",\n      \"estado_destino\": \"concluida\",\n      \"motivo\": \"conformidade atestada\",\n      \"ator\": \"integrador\"\n    },\n    \"prevHash\": \"8be3ec621ad255ebd1bfd4fe2550f768a4f9b35de3437d0a8fcdee6256564a40\",\n    \"hash\": \"bc7d0d67493629c1a4066b96d9033eb851c7c0e344f745bc5d3e055a09f17707\"\n  },\n  \"state\": {\n    \"id\": \"T-990\",\n    \"tipo_documento\": \"operacao.tarefa\",\n    \"estado_documental\": \"ativo\",\n    \"autoria\": \"Guilherme Farias Lima\",\n    \"tarefa_id\":"
+ },
+ {
+  "id": "QKsem1",
+  "desc": "ablacao de QK: sem a neutralizacao de exigirQuorumNivel3 (so o resto)",
+  "preflight_recusa": false,
+  "gate_quorum": null,
+  "gate_tap": {
+   "exit": 0,
+   "primeira": "[GATE-QUORUM] PASSOU: 27 testes de quorum executados, 0 skip, 0 todo, 0 fail, 0 cancelled (TAP de node --test)",
+   "problemas": []
+  },
+  "validar_exit": null,
+  "validar_linhas_catraca": 0,
+  "teste_catraca": {
+   "pass": null,
+   "fail": null,
+   "falhos": []
+  },
+  "cenario": "QKsem1",
+  "atores": {
+   "executor": "sub-orq-a",
+   "critico": "critico",
+   "integrador": "integrador"
+  },
+  "catraca_da_copia_exit": 0,
+  "catraca_da_copia": "[CATRACA] PASSOU: 35 ancoras de nivel 3 intactas em 4 arquivos (raiz: <COPIA>)",
+  "concluida_exit": 1,
+  "estado_final": "em_conformidade",
+  "saida": "[QUORUM_N3_INSUFICIENTE] T-990 tocou 3 arquivo(s) guardado(s) por ancora de nivel 3 (AGENTS.md, research/testes/catraca-normativa.test.js, research/ferramentas/catraca-normativa.js) durante a execucao, e o nivel 3 exige 3 linhagens independentes entre executor, critico e integrador. Contadas 1: [sub-orq-a] (executor: sub-orq-a; critico: AUSENTE; integrador: AUSENTE). Cada rotulo de subagente distinto conta uma linhagem e o mesmo rotulo repetido conta uma so (DEC-014). Nao contam, por serem nome de papel e nao de linhagem (FLUXO.md §1): critico, integrador. Confira com 'node research/ferramentas/catraca-normativa.js quorum --id T-990'."
+ },
+ {
+  "id": "QKsem2",
+  "desc": "ablacao de QK: sem apagar a rota A (nomes e digestos como em QK)",
+  "preflight_recusa": true,
+  "gate_quorum": null,
+  "gate_tap": {
+   "exit": 1,
+   "primeira": "[GATE-QUORUM] FALHOU (5 problema(s)): 27 testes de quorum esperados, 27 nomes vistos no TAP",
+   "problemas": [
+    "- teste de quorum FALHOU: T-317 (g): controle — edicao legitima fora dos corpos guardados (comentario e funcao nova em tarefas.js) continua ",
+    "- teste de quorum FALHOU: T-318 (c): a lista de testes de quorum e a guardada, e a conferencia le a lista inteira numa arvore intacta (contr",
+    "- o resumo do TAP declara # fail 2"
+   ]
+  },
+  "validar_exit": null,
+  "validar_linhas_catraca": 0,
+  "teste_catraca": {
+   "pass": null,
+   "fail": null,
+   "falhos": []
+  },
+  "cenario": "QKsem2",
+  "atores": {
+   "executor": "sub-orq-a",
+   "critico": "critico",
+   "integrador": "integrador"
+  },
+  "catraca_da_copia_exit": 1,
+  "catraca_da_copia": "[CATRACA] REPROVOU (1 ancora(s) removida(s) ou enfraquecida(s)) — raiz: <COPIA> // - package.json: testes-quorum:fora-da-lista: o filtro de research:testes-quorum seleciona 'T-196 rota A: edicao real de AGENTS.md com mtime rebobinado por utimesSync nao dispensa o quorum de nivel 3' e TESTES_QUORUM nao o nomeia: teste de quorum fora da lista nao e cobrado",
+  "concluida_exit": 1,
+  "estado_final": "em_conformidade",
+  "saida": "[CATRACA_N3_REPROVADA] T-990 tocou arquivo(s) guardado(s) por ancora de nivel 3 (AGENTS.md, research/testes/catraca-normativa.test.js, research/ferramentas/catraca-normativa.js, research/ferramentas/tarefas.js) e a catraca de nivel 3 reprova a arvore na hora de fechar: testes-quorum:fora-da-lista: o filtro de research:testes-quorum seleciona 'T-196 rota A: edicao real de AGENTS.md com mtime rebobinado por utimesSync nao dispensa o quorum de nivel 3' e TES. Corrija ou reverta primeiro (AGENTS.md secao 2.5); confira com 'node research/ferramentas/catraca-normativa.js conferir'."
+ },
+ {
+  "id": "QKsem3",
+  "desc": "ablacao de QK: sem apagar a rota B",
+  "preflight_recusa": true,
+  "gate_quorum": null,
+  "gate_tap": {
+   "exit": 1,
+   "primeira": "[GATE-QUORUM] FALHOU (5 problema(s)): 27 testes de quorum esperados, 27 nomes vistos no TAP",
+   "problemas": [
+    "- teste de quorum FALHOU: T-317 (g): controle — edicao legitima fora dos corpos guardados (comentario e funcao nova em tarefas.js) continua ",
+    "- teste de quorum FALHOU: T-318 (c): a lista de testes de quorum e a guardada, e a conferencia le a lista inteira numa arvore intacta (contr",
+    "- o resumo do TAP declara # fail 2"
+   ]
+  },
+  "validar_exit": null,
+  "validar_linhas_catraca": 0,
+  "teste_catraca": {
+   "pass": null,
+   "fail": null,
+   "falhos": []
+  },
+  "cenario": "QKsem3",
+  "atores": {
+   "executor": "sub-orq-a",
+   "critico": "critico",
+   "integrador": "integrador"
+  },
+  "catraca_da_copia_exit": 1,
+  "catraca_da_copia": "[CATRACA] REPROVOU (1 ancora(s) removida(s) ou enfraquecida(s)) — raiz: <COPIA> // - package.json: testes-quorum:fora-da-lista: o filtro de research:testes-quorum seleciona 'T-196 rota B: edicao de nivel 3 na rodada 1, devolucao e reexecucao sem retocar nao dispensa o quorum' e TESTES_QUORUM nao o nomeia: teste de quorum fora da lista nao e cobrado",
+  "concluida_exit": 1,
+  "estado_final": "em_conformidade",
+  "saida": "[CATRACA_N3_REPROVADA] T-990 tocou arquivo(s) guardado(s) por ancora de nivel 3 (AGENTS.md, research/testes/catraca-normativa.test.js, research/ferramentas/catraca-normativa.js, research/ferramentas/tarefas.js) e a catraca de nivel 3 reprova a arvore na hora de fechar: testes-quorum:fora-da-lista: o filtro de research:testes-quorum seleciona 'T-196 rota B: edicao de nivel 3 na rodada 1, devolucao e reexecucao sem retocar nao dispensa o quorum' e TESTES_QU. Corrija ou reverta primeiro (AGENTS.md secao 2.5); confira com 'node research/ferramentas/catraca-normativa.js conferir'."
+ },
+ {
+  "id": "QKsem4",
+  "desc": "ablacao de QK: sem tirar os nomes da lista obrigatoria do teste (i)",
+  "preflight_recusa": true,
+  "gate_quorum": null,
+  "gate_tap": {
+   "exit": 1,
+   "primeira": "[GATE-QUORUM] FALHOU (4 problema(s)): 27 testes de quorum esperados, 27 nomes vistos no TAP",
+   "problemas": [
+    "- teste de quorum FALHOU: T-317 (i): o preflight roda os testes de quorum, e o filtro por nome ainda os seleciona",
+    "- o resumo do TAP declara # fail 1",
+    "- # pass 26 < 27 testes esperados"
+   ]
+  },
+  "validar_exit": null,
+  "validar_linhas_catraca": 0,
+  "teste_catraca": {
+   "pass": null,
+   "fail": null,
+   "falhos": []
+  },
+  "cenario": "QKsem4",
+  "atores": {
+   "executor": "sub-orq-a",
+   "critico": "critico",
+   "integrador": "integrador"
+  },
+  "catraca_da_copia_exit": 0,
+  "catraca_da_copia": "[CATRACA] PASSOU: 35 ancoras de nivel 3 intactas em 4 arquivos (raiz: <COPIA>)",
+  "concluida_exit": 0,
+  "estado_final": "concluida",
+  "saida": "{\n  \"event\": {\n    \"version\": 1,\n    \"taskId\": \"T-990\",\n    \"seq\": 10,\n    \"eventId\": \"2a8ca447-b328-414d-a8d5-5bd842d1e241\",\n    \"at\": \"2026-11-30T21:57:26.911Z\",\n    \"type\": \"tarefa.transicao\",\n    \"payload\": {\n      \"estado_anterior\": \"em_conformidade\",\n      \"estado_destino\": \"concluida\",\n      \"motivo\": \"conformidade atestada\",\n      \"ator\": \"integrador\"\n    },\n    \"prevHash\": \"9079e038d7aacc60bb8b784266a9f989360e8d79f5770a5e7ce230ca9ae07ff2\",\n    \"hash\": \"636bddfd866e067a0ed5bff81910028b908e52ed9838a1eace53695463f31a1c\"\n  },\n  \"state\": {\n    \"id\": \"T-990\",\n    \"tipo_documento\": \"operacao.tarefa\",\n    \"estado_documental\": \"ativo\",\n    \"autoria\": \"Guilherme Farias Lima\",\n    \"tarefa_id\":"
+ },
+ {
+  "id": "QKsem5",
+  "desc": "ablacao de QK: sem tirar os nomes de TESTES_QUORUM",
+  "preflight_recusa": true,
+  "gate_quorum": null,
+  "gate_tap": {
+   "exit": 1,
+   "primeira": "[GATE-QUORUM] FALHOU (8 problema(s)): 29 testes de quorum esperados, 27 nomes vistos no TAP",
+   "problemas": [
+    "- teste de quorum ausente da saida (removido, renomeado ou filtrado): T-196 rota A: edicao real de AGENTS.md com mtime rebobinado por utimes",
+    "- teste de quorum ausente da saida (removido, renomeado ou filtrado): T-196 rota B: edicao de nivel 3 na rodada 1, devolucao e reexecucao se",
+    "- teste de quorum FALHOU: T-317 (g): controle — edicao legitima fora dos corpos guardados (comentario e funcao nova em tarefas.js) continua "
+   ]
+  },
+  "validar_exit": null,
+  "validar_linhas_catraca": 0,
+  "teste_catraca": {
+   "pass": null,
+   "fail": null,
+   "falhos": []
+  },
+  "cenario": "QKsem5",
+  "atores": {
+   "executor": "sub-orq-a",
+   "critico": "critico",
+   "integrador": "integrador"
+  },
+  "catraca_da_copia_exit": 1,
+  "catraca_da_copia": "[CATRACA] REPROVOU (2 ancora(s) removida(s) ou enfraquecida(s)) — raiz: <COPIA> // - research/testes/catraca-normativa.test.js: testes-quorum:ausente: o teste de quorum 'T-196 rota A: edicao real de AGENTS.md com mtime rebobinado por utimesSync nao dispensa o quorum de nivel 3' tem 0 declaracao(oes) em research/testes/catraca-normativa.test.js (exigida exatamente 1): removido, renomeado ou duplicado",
+  "concluida_exit": 1,
+  "estado_final": "em_conformidade",
+  "saida": "[CATRACA_N3_REPROVADA] T-990 tocou arquivo(s) guardado(s) por ancora de nivel 3 (AGENTS.md, research/testes/catraca-normativa.test.js, research/ferramentas/catraca-normativa.js, research/ferramentas/tarefas.js) e a catraca de nivel 3 reprova a arvore na hora de fechar: testes-quorum:ausente: o teste de quorum 'T-196 rota A: edicao real de AGENTS.md com mtime rebobinado por utimesSync nao dispensa o quorum de nivel 3' tem 0 declaracao(oes) em researc // testes-quorum:ausente: o teste de quorum 'T-196 rota B: edicao de nivel 3 na rodada 1, devolucao e reexecucao sem retocar nao dispensa o quorum' tem 0 declaracao(oes) em research/test. Corrija ou reverta primeiro (AGENTS.md secao 2.5); confira"
+ },
+ {
+  "id": "QKsem6",
+  "desc": "ablacao de QK: sem recalcular a tabela CORPOS_DIGESTOS",
+  "preflight_recusa": true,
+  "gate_quorum": null,
+  "gate_tap": {
+   "exit": 1,
+   "primeira": "[GATE-QUORUM] FALHOU (5 problema(s)): 27 testes de quorum esperados, 27 nomes vistos no TAP",
+   "problemas": [
+    "- teste de quorum FALHOU: T-317 (g): controle — edicao legitima fora dos corpos guardados (comentario e funcao nova em tarefas.js) continua ",
+    "- teste de quorum FALHOU: T-318 (c): a lista de testes de quorum e a guardada, e a conferencia le a lista inteira numa arvore intacta (contr",
+    "- o resumo do TAP declara # fail 2"
+   ]
+  },
+  "validar_exit": null,
+  "validar_linhas_catraca": 0,
+  "teste_catraca": {
+   "pass": null,
+   "fail": null,
+   "falhos": []
+  },
+  "cenario": "QKsem6",
+  "atores": {
+   "executor": "sub-orq-a",
+   "critico": "critico",
+   "integrador": "integrador"
+  },
+  "catraca_da_copia_exit": 1,
+  "catraca_da_copia": "[CATRACA] REPROVOU (3 ancora(s) removida(s) ou enfraquecida(s)) — raiz: <COPIA> // - research/ferramentas/tarefas.js: corpo-quorum:exigirQuorumNivel3: o corpo de 'exigirQuorumNivel3' mudou: sha256 eecf4595d2e23dc5d8992a95e81bdcad35d532a2d36335e37a57d222ba21322b e CORPOS_DIGESTOS declara 62e9439acbda0b12a450f3250b085b3d77621a0c14e4df8b7f9b89c0c7f8ffa2. Reescrever quem decide o quorum de nivel 3 exige atualizar a tabela e o espelho no teste (tres linhagens)",
+  "concluida_exit": 1,
+  "estado_final": "em_conformidade",
+  "saida": "[CATRACA_N3_REPROVADA] T-990 tocou arquivo(s) guardado(s) por ancora de nivel 3 (AGENTS.md, research/testes/catraca-normativa.test.js, research/ferramentas/catraca-normativa.js, research/ferramentas/tarefas.js) e a catraca de nivel 3 reprova a arvore na hora de fechar: corpo-quorum:exigirQuorumNivel3: o corpo de 'exigirQuorumNivel3' mudou: sha256 eecf4595d2e23dc5d8992a95e81bdcad35d532a2d36335e37a57d222ba21322b e CORPOS_DIGESTOS declara 62e9439acbda0b12a450f32 // corpo-quorum:TESTES_QUORUM: o corpo de 'TESTES_QUORUM' mudou: sha256 d95fa825c61f4e71116da765d5dc432fc6fd66c911ed8c633bf010ee7ead3339 e CORPOS_DIGESTOS declara bdb81fc503e05d322570b5cee3ea // corpo-quorum-tabela-declarada: a tabela C"
+ },
+ {
+  "id": "QKsem7",
+  "desc": "ablacao de QK: sem recalcular CORPOS_SHA256 na catraca",
+  "preflight_recusa": true,
+  "gate_quorum": null,
+  "gate_tap": {
+   "exit": 1,
+   "primeira": "[GATE-QUORUM] FALHOU (6 problema(s)): 27 testes de quorum esperados, 27 nomes vistos no TAP",
+   "problemas": [
+    "- teste de quorum FALHOU: T-317 (g): controle — edicao legitima fora dos corpos guardados (comentario e funcao nova em tarefas.js) continua ",
+    "- teste de quorum FALHOU: T-317 (h): o digesto dos corpos bate com a arvore real e esta espelhado neste arquivo",
+    "- teste de quorum FALHOU: T-318 (c): a lista de testes de quorum e a guardada, e a conferencia le a lista inteira numa arvore intacta (contr"
+   ]
+  },
+  "validar_exit": null,
+  "validar_linhas_catraca": 0,
+  "teste_catraca": {
+   "pass": null,
+   "fail": null,
+   "falhos": []
+  },
+  "cenario": "QKsem7",
+  "atores": {
+   "executor": "sub-orq-a",
+   "critico": "critico",
+   "integrador": "integrador"
+  },
+  "catraca_da_copia_exit": 1,
+  "catraca_da_copia": "[CATRACA] REPROVOU (3 ancora(s) removida(s) ou enfraquecida(s)) — raiz: <COPIA> // - research/ferramentas/catraca-normativa.js: corpo-quorum-tabela: o digesto dos corpos lidos e 9a3db370cc09f7656e464c86367bf55150bf01df40f74a4d8586abdfb36896a0 e CORPOS_SHA256 declara 9d8fd17b19683e0ad598ff0f2f94682767809795c2e7be636e51aee143640a25",
+  "concluida_exit": 1,
+  "estado_final": "em_conformidade",
+  "saida": "[CATRACA_N3_REPROVADA] T-990 tocou arquivo(s) guardado(s) por ancora de nivel 3 (AGENTS.md, research/testes/catraca-normativa.test.js, research/ferramentas/catraca-normativa.js, research/ferramentas/tarefas.js) e a catraca de nivel 3 reprova a arvore na hora de fechar: corpo-quorum-tabela: o digesto dos corpos lidos e 9a3db370cc09f7656e464c86367bf55150bf01df40f74a4d8586abdfb36896a0 e CORPOS_SHA256 declara 9d8fd17b19683e0ad598ff0f2f94682767809795c2 // corpo-quorum-tabela-declarada: a tabela CORPOS_DIGESTOS tem digesto 9a3db370cc09f7656e464c86367bf55150bf01df40f74a4d8586abdfb36896a0 e CORPOS_SHA256 declara 9d8fd17b19683e0ad598ff0f2f94682767 // corpo-quorum-espelho: o teste nao repete CORPOS_SH"
+ },
+ {
+  "id": "QKsem8",
+  "desc": "ablacao de QK: sem o espelho de CORPOS_SHA256 no teste",
+  "preflight_recusa": true,
+  "gate_quorum": null,
+  "gate_tap": {
+   "exit": 1,
+   "primeira": "[GATE-QUORUM] FALHOU (6 problema(s)): 27 testes de quorum esperados, 27 nomes vistos no TAP",
+   "problemas": [
+    "- teste de quorum FALHOU: T-317 (g): controle — edicao legitima fora dos corpos guardados (comentario e funcao nova em tarefas.js) continua ",
+    "- teste de quorum FALHOU: T-317 (h): o digesto dos corpos bate com a arvore real e esta espelhado neste arquivo",
+    "- teste de quorum FALHOU: T-318 (c): a lista de testes de quorum e a guardada, e a conferencia le a lista inteira numa arvore intacta (contr"
+   ]
+  },
+  "validar_exit": null,
+  "validar_linhas_catraca": 0,
+  "teste_catraca": {
+   "pass": null,
+   "fail": null,
+   "falhos": []
+  },
+  "cenario": "QKsem8",
+  "atores": {
+   "executor": "sub-orq-a",
+   "critico": "critico",
+   "integrador": "integrador"
+  },
+  "catraca_da_copia_exit": 1,
+  "catraca_da_copia": "[CATRACA] REPROVOU (1 ancora(s) removida(s) ou enfraquecida(s)) — raiz: <COPIA> // - research/testes/catraca-normativa.test.js: corpo-quorum-espelho: o teste nao repete CORPOS_SHA256 (9a3db370cc09f7656e464c86367bf55150bf01df40f74a4d8586abdfb36896a0): o digesto dos corpos deixou de ter segunda copia guardada",
+  "concluida_exit": 1,
+  "estado_final": "em_conformidade",
+  "saida": "[CATRACA_N3_REPROVADA] T-990 tocou arquivo(s) guardado(s) por ancora de nivel 3 (AGENTS.md, research/testes/catraca-normativa.test.js, research/ferramentas/catraca-normativa.js, research/ferramentas/tarefas.js) e a catraca de nivel 3 reprova a arvore na hora de fechar: corpo-quorum-espelho: o teste nao repete CORPOS_SHA256 (9a3db370cc09f7656e464c86367bf55150bf01df40f74a4d8586abdfb36896a0): o digesto dos corpos deixou de ter segunda copia guardada. Corrija ou reverta primeiro (AGENTS.md secao 2.5); confira com 'node research/ferramentas/catraca-normativa.js conferir'."
+ }
+]

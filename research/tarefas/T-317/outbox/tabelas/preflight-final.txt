@@ -1,0 +1,54 @@
+
+> primos@1.0.0 research:preflight
+> npm run research:validate && npm run research:superficies && npm run research:testes-quorum
+
+
+> primos@1.0.0 research:validate
+> node research/ferramentas/validar.js
+
+[AVISO] research/labs/clique-maximo-espacos/indice-por-arestas-2026-11-28.md: mudou fora do protocolo — digest nao bate com a ultima entrada do historico
+[AVISO] research/labs/crivagem-kummer-altas-dimensoes/razao-chances-squarefree-2026-11-27.md: mudou fora do protocolo — digest nao bate com a ultima entrada do historico
+[AVISO] research/oportunidades/OP-1014-obter-por-rota-humana-kolesnik-2001-erdos-kolesnik-1999-e-ac.md: mudou fora do protocolo — digest nao bate com a ultima entrada do historico
+[AVISO] research/oportunidades/OP-1015-lista-de-citantes-de-fonte-externa-e-a-uniao-de-pelo-menos-d.md: mudou fora do protocolo — digest nao bate com a ultima entrada do historico
+[AVISO] research/revisoes/RC-T-315-parecer-de-merito-de-t-315-saida-de-sem-desfecho.md: mudou fora do protocolo — digest nao bate com a ultima entrada do historico
+[AVISO] research/revisoes/RC-T-316-parecer-de-merito-de-t-316-catraca-recusa-remocao-e-reescrit.md: mudou fora do protocolo — digest nao bate com a ultima entrada do historico
+[RESEARCH] PASSOU: 9639 documentos, 9827 IDs, 208 em fontes-tNNN/, 6 aviso(s)
+
+> primos@1.0.0 research:superficies
+> node research/ferramentas/guardas-superficie.js
+
+[SUPERFICIES] PASSOU: bloco do dono conferido, 5 raiz(es) fontes-tNNN (excecao historica: fontes-t225), artigos/ 51 arquivo(s) texto varridos, 0 ignorado(s), 4 com nota datada, 1 claim(s) nativo(s) conferido(s)
+
+> primos@1.0.0 research:testes-quorum
+> node --test --test-name-pattern="T-196|DEC-014|T-313|T-314|T-317|o quorum conta" research/testes/catraca-normativa.test.js research/testes/linhagem-rotulo.test.js
+
+✔ T-177: o quorum conta so transicao que carrega papel, e a transicao pendente entra (4.9015ms)
+✔ T-196 rota A: edicao real de AGENTS.md com mtime rebobinado por utimesSync nao dispensa o quorum de nivel 3 (493.4933ms)
+✔ T-196 rota B: edicao de nivel 3 na rodada 1, devolucao e reexecucao sem retocar nao dispensa o quorum (646.5505ms)
+✔ T-196 nao-regressao: tarefa que nao toca arquivo ancorado continua fechando com uma linhagem pela CLI (350.5041ms)
+✔ T-317 (a): exigirQuorumNivel3 devolvendo null na primeira linha reprova, com as duas ancoras de chamada de pe (QC/QF) (417.8115ms)
+✔ T-317 (b): NIVEIS[3].quorum de 3 para 1 reprova (QD) (327.7498ms)
+✔ T-317 (c): linhagensDaTarefa que conta o executor tres vezes reprova (QE) (325.7367ms)
+✔ T-317 (d): ehNomeDePapel, transicaoComPapel, janelaNivel3 e arquivosNivel3Tocados tambem decidem o quorum, e noEscopo (que faria conferir sair vazio) tambem reprovam (2616.8318ms)
+✔ T-317 (e): segunda declaracao da mesma funcao (hoisting: a ultima vence em execucao) reprova (293.4818ms)
+✔ T-317 (f): NIVEIS[3].quorum mudado EM EXECUCAO (depois da declaracao) reprova a conferencia viva (22.6748ms)
+✔ T-317 (g): controle — edicao legitima fora dos corpos guardados (comentario e funcao nova em tarefas.js) continua passando (379.0112ms)
+✔ T-317 (h): o digesto dos corpos bate com a arvore real e esta espelhado neste arquivo (7.3582ms)
+✔ T-317 (i): o preflight roda os testes de quorum, e o filtro por nome ainda os seleciona (0.839ms)
+✔ T-317 (j): quorum atingido (3 rotulos) mas catraca reprovando a arvore: concluida recusa com CATRACA_N3_REPROVADA (474.5699ms)
+✔ DEC-014 (a): tres rotulos de subagente distintos nas tres transicoes com papel dao 3 linhagens (28.8391ms)
+✔ DEC-014 (b): o mesmo rotulo em tres transicoes conta 1 (34.5215ms)
+✔ DEC-014 (c): nome de papel puro nao conta e aparece em nomeDePapel (40.8461ms)
+✔ T-313 (d): `Crítico` com acento vai para nomeDePapel e nao conta (26.5392ms)
+✔ T-313 (e): sub-critico vai para nomeDePapel e nao conta (20.9673ms)
+✔ T-313 (f): sub-orq-a e orq-a contam 2 linhagens distintas (10.6766ms)
+✔ T-313 (g): o mesmo rotulo com e sem acento conta 1 (23.7735ms)
+✔ T-314 (h): sub-sub-critico e sub- vao para nomeDePapel e nao contam; sub-sub-orq-a conta como linhagem propria (28.1248ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6468.1092

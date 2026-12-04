@@ -1,0 +1,5 @@
+node --test (filtro por nome, como research:testes-quorum) com test.skip: exit=0
+ℹ tests 2
+ℹ pass 1
+ℹ fail 0
+ℹ skipped 1

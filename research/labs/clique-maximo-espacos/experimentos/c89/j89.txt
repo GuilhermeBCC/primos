@@ -1,0 +1,84 @@
+grafo | w | aresta+pedacos | aresta+direto | W=V pedacos | SEL+X direto | ped/WV | ped/SEL | dir/SEL
+G(100,0.75) | 17 | 13830441 | 8992772 | 799807 | 683095 | 17.2922 | 20.2467 | 13.1647
+G(100,0.85) | 24 | 486521024 | 22261683 | 1295175 | 1353039 | 375.6411 | 359.5765 | 16.4531
+G(120,0.8) | 21 | 75266682 | 33223395 | 6591329 | 5694586 | 11.4190 | 13.2172 | 5.8342
+G(70,0.7) | 13 | 1499264 | 1261462 | 93580 | 81492 | 16.0212 | 18.3977 | 15.4796
+G(80,0.75) | 16 | 4535537 | 3328743 | 181280 | 189379 | 25.0195 | 23.9495 | 17.5771
+juncao de 10 Grotzsch sem 20 arestas | 20 | 9255981 | 1336301715 | 12697 | 323225088 | 728.9896 | 0.0286 | 4.1343
+juncao de 10 plantado(30,0.7,10) sem 20 arestas | 99 | 434270213 | 17248056430 | 1215436 | 307675905 | 357.2958 | 1.4115 | 56.0592
+juncao de 11 Grotzsch sem 20 arestas, sementes 10 e 5 | 22 | 11753665 | 4156153462 | 14003 | 810800655 | 839.3676 | 0.0145 | 5.1260
+juncao de 11 Grotzsch sem 20 arestas, sementes 13 e 5 | 22 | 21483046 | 3857165215 | 17258 | 2531508316 | 1244.8167 | 0.0085 | 1.5237
+juncao de 11 Grotzsch sem 20 arestas, sementes 18 e 5 | 22 | 11896876 | 5407924097 | 13717 | 1209752709 | 867.3089 | 0.0098 | 4.4703
+juncao de 11 Grotzsch sem 20 arestas, sementes 19 e 5 | 22 | 12275566 | 8020110420 | 13625 | 1061894000 | 900.9590 | 0.0116 | 7.5526
+juncao de 11 Grotzsch sem 20 arestas, sementes 20 e 5 | 22 | 13074843 | 7984349995 | 17002 | 2291104394 | 769.0179 | 0.0057 | 3.4849
+juncao de 11 Grotzsch sem 20 arestas, sementes 22 e 5 | 22 | 11250387 | 2666813870 | 13902 | 1502223461 | 809.2639 | 0.0075 | 1.7752
+juncao de 11 Grotzsch sem 20 arestas, sementes 24 e 5 | 22 | 10791575 | 3455012842 | 13986 | 2649342621 | 771.5984 | 0.0041 | 1.3041
+juncao de 11 Grotzsch sem 20 arestas, sementes 25 e 5 | 22 | 12852012 | 3865515529 | 14322 | 1547233971 | 897.3615 | 0.0083 | 2.4983
+juncao de 11 Grotzsch sem 20 arestas, sementes 28 e 5 | 22 | 13287368 | 4175482613 | 13695 | 939130334 | 970.2350 | 0.0141 | 4.4461
+juncao de 11 Grotzsch sem 20 arestas, sementes 6 e 5 | 22 | 22367677 | 3301117583 | 15688 | 1047790390 | 1425.7826 | 0.0213 | 3.1506
+juncao de 12 Grotzsch sem 20 arestas | 24 | 15350990 | 17294224408 | 18964 | 14286191450 | 809.4806 | 0.0011 | 1.2106
+juncao de 12 Grotzsch sem 20 arestas, sementes 1 e 5 | 24 | 15548257 | 12222222172 | 16006 | 7727848266 | 971.4018 | 0.0020 | 1.5816
+juncao de 12 Grotzsch sem 20 arestas, sementes 12 e 5 | 24 | 17048006 | 8256734508 | 16194 | 6598664247 | 1052.7360 | 0.0026 | 1.2513
+juncao de 12 Grotzsch sem 20 arestas, sementes 13 e 5 | 24 | 16511480 | 13676050969 | 15728 | 4518013611 | 1049.8143 | 0.0037 | 3.0270
+juncao de 12 Grotzsch sem 20 arestas, sementes 14 e 5 | 24 | 24383716 | 13356552733 | 21757 | 6750186260 | 1120.7297 | 0.0036 | 1.9787
+juncao de 12 Grotzsch sem 20 arestas, sementes 16 e 5 | 24 | 17372178 | 10092307737 | 16178 | 3018708480 | 1073.8149 | 0.0058 | 3.3433
+juncao de 12 Grotzsch sem 20 arestas, sementes 18 e 5 | 24 | 17102368 | 9702826389 | 15979 | 3934534389 | 1070.3028 | 0.0043 | 2.4661
+juncao de 12 Grotzsch sem 20 arestas, sementes 24 e 5 | 24 | 17911887 | 15796042251 | 16090 | 3593432408 | 1113.2310 | 0.0050 | 4.3958
+juncao de 12 Grotzsch sem 20 arestas, sementes 25 e 5 | 24 | 16212748 | 7269796486 | 15917 | 5024786141 | 1018.5806 | 0.0032 | 1.4468
+juncao de 12 Grotzsch sem 20 arestas, sementes 27 e 5 | 24 | 17433039 | >2e10 | 15438 | 8138396888 | 1129.2291 | 0.0021 | inf
+juncao de 12 Grotzsch sem 20 arestas, sementes 4 e 5 | 24 | 17967708 | 12193148638 | 16027 | 13530623070 | 1121.0899 | 0.0013 | 0.9012
+juncao de 12 Grotzsch sem 20 arestas, sementes 5 e 5 | 24 | 17926734 | 14196845692 | 15491 | 11433309456 | 1157.2354 | 0.0016 | 1.2417
+juncao de 12 Grotzsch sem 20 arestas, sementes 6 e 5 | 24 | 15480525 | 10323076618 | 15686 | 6186997733 | 986.9007 | 0.0025 | 1.6685
+juncao de 12 Grotzsch sem 20 arestas, sementes 7 e 5 | 24 | 16707569 | 9414062736 | 15832 | 9587124829 | 1055.3038 | 0.0017 | 0.9819
+juncao de 12 Grotzsch sem 20 arestas, sementes 9 e 5 | 24 | 18229527 | 10062462536 | 19382 | 9109866249 | 940.5390 | 0.0020 | 1.1046
+juncao de 13 Grotzsch sem 20 arestas | 26 | 21631045 | >2e10 | 21030 | 13178850222 | 1028.5804 | 0.0016 | inf
+juncao de 14 Grotzsch sem 20 arestas | 28 | 28611395 | >2e10 | 20629 | 39645570217 | 1386.9502 | 0.0007 | inf
+juncao de 15 Grotzsch sem 20 arestas | 30 | tempo | >2e10 | 21680 | >2e10 | - | - | -
+juncao de 16 Grotzsch sem 20 arestas | 32 | tempo | >2e10 | 25517 | >2e10 | - | - | -
+juncao de 3 H_4 sem 20 arestas | 12 | 13204218 | 29033747 | 4491207 | 3554990 | 2.9400 | 3.7143 | 8.1670
+juncao de 4 G(20,0.7) sem 20 arestas | 32 | 15191437 | 12255037 | 193025 | 524501 | 78.7019 | 28.9636 | 23.3651
+juncao de 4 G(30,0.7) sem 20 arestas | 36 | tempo | 114746532 | 370605240 | 10028478 | - | - | 11.4421
+juncao de 4 G(30,0.7) sem 20 arestas (adversario cereja) | 36 | 4176149220 | 112652727 | 49621820 | 20910063 | 84.1595 | 199.7196 | 5.3875
+juncao de 4 G(30,0.7) sem 20 arestas (adversario triangulo) | 36 | 7182886464 | 113192871 | 114012828 | 15460242 | 63.0007 | 464.6038 | 7.3215
+juncao de 4 G(40,0.5) sem 20 arestas | 26 | 131627327 | 419656208 | 65932012 | 249968227 | 1.9964 | 0.5266 | 1.6788
+juncao de 4 G(40,0.7) sem 20 arestas | 40 | 1660814886 | 1415255361 | 10088375 | 324497941 | 164.6266 | 5.1181 | 4.3614
+juncao de 4 G(50,0.7) sem 20 arestas | 44 | 2569445921 | 13025807523 | 5894214 | 17018611798 | 435.9268 | 0.1510 | 0.7654
+juncao de 4 G(60,0.6) sem 20 arestas | 36 | 1068890550 | >2e10 | 6988257 | 95434345768 | 152.9552 | 0.0112 | inf
+juncao de 4 H_3 sem 20 arestas | 12 | 19404787 | 68350269 | 112786 | 15950732 | 172.0496 | 1.2165 | 4.2851
+juncao de 4 plantado(30,0.7,11) sem 20 arestas | 44 | 14566654 | 65341712 | 10071147 | 1020180 | 1.4464 | 14.2785 | 64.0492
+juncao de 4 plantado(40,0.7,11) sem 20 arestas | 45 | 216881140 | 318266209 | 91921491 | 17325057 | 2.3594 | 12.5184 | 18.3703
+juncao de 4 plantado(50,0.7,13) sem 20 arestas | 50 | 534671999 | 860796758 | 504637350 | 13300349 | 1.0595 | 40.1998 | 64.7199
+juncao de 4 plantado(50,0.7,13) sem 20 arestas (adversario cereja) | 48 | >2e10 | 1021667075 | 73412594 | 65097793 | inf | inf | 15.6943
+juncao de 4 plantado(50,0.7,13) sem 20 arestas (adversario triangulo) | 52 | >2e10 | 788887338 | 10926155 | 9809676 | inf | inf | 80.4193
+juncao de 4 plantado(60,0.6,11) sem 20 arestas | 44 | 1120692968 | 1734527751 | 137444900 | 363914655 | 8.1538 | 3.0795 | 4.7663
+juncao de 6 G(20,0.7) sem 20 arestas | 48 | 157403331 | 106828211 | 2897198 | 2663315 | 54.3295 | 59.1005 | 40.1110
+juncao de 6 G(30,0.7) sem 20 arestas | 54 | 3592055306 | 3815699278 | 204011114 | 4665526211 | 17.6072 | 0.7699 | 0.8178
+juncao de 6 G(30,0.7) sem 20 arestas (adversario cereja) | 54 | >2e10 | 4165930087 | 613589826 | 1109294585 | inf | inf | 3.7555
+juncao de 6 G(30,0.7) sem 20 arestas (adversario triangulo) | 54 | >2e10 | 3752380755 | >2e10 | 982498679 | - | inf | 3.8192
+juncao de 6 G(40,0.5) sem 20 arestas | 41 | 221860175 | >2e10 | 158220907 | 3842093967 | 1.4022 | 0.0577 | inf
+juncao de 6 G(40,0.7) sem 20 arestas | 60 | 775993483 | >2e10 | 151094 | >2e10 | 5135.8325 | - | -
+juncao de 6 G(40,0.7) sem 20 arestas (adversario cereja) | - | >2e10 | >2e10 | >2e10 | >2e10 | - | - | -
+juncao de 6 G(40,0.7) sem 20 arestas (adversario triangulo) | - | >2e10 | >2e10 | >2e10 | >2e10 | - | - | -
+juncao de 6 plantado(40,0.7,11) sem 20 arestas | 69 | 308388922 | 4130139115 | 9362938 | 82283385 | 32.9372 | 3.7479 | 50.1941
+juncao de 6 plantado(40,0.7,11) sem 20 arestas (adversario cereja) | 71 | >2e10 | 3137279524 | 446952229 | 137068379 | inf | inf | 22.8884
+juncao de 6 plantado(40,0.7,11) sem 20 arestas (adversario triangulo) | 71 | >2e10 | 2869220380 | 973849193 | 281909960 | inf | inf | 10.1778
+juncao de 7 G(30,0.7) sem 20 arestas | 63 | tempo | >2e10 | 26179482 | 14357936423 | - | - | inf
+juncao de 8 G(15,0.6) sem 20 arestas | 40 | 33988080 | 103178486 | 847199 | 2526598 | 40.1182 | 13.4521 | 40.8369
+juncao de 8 G(30,0.7) sem 20 arestas | 72 | tempo | >2e10 | 36232219 | 127835305353 | - | - | inf
+juncao de 8 G(30,0.7) sem 20 arestas (adversario cereja) | 72 | >2e10 | >2e10 | 5358574214 | >2e10 | inf | - | -
+juncao de 8 G(30,0.7) sem 20 arestas (adversario triangulo) | - | >2e10 | >2e10 | >2e10 | >2e10 | - | - | -
+juncao de 8 Grotzsch sem 20 arestas | 16 | 3555540 | 50085251 | 12514 | 13105398 | 284.1250 | 0.2713 | 3.8217
+juncao de 8 plantado(30,0.7,10) sem 20 arestas | 79 | 307816760 | 3167804678 | 14250380 | 124763794 | 21.6006 | 2.4672 | 25.3904
+juncao de 8 plantado(30,0.7,11) sem 20 arestas | 87 | 210653028 | 2554741871 | 15969122 | 16221170 | 13.1913 | 12.9863 | 157.4943
+juncao de 8 plantado(40,0.7,12) sem 20 arestas | 101 | 678478613 | 11018488270 | 3198147 | 265517047 | 212.1474 | 2.5553 | 41.4982
+juncao de 9 Grotzsch sem 20 arestas, sementes 1 e 5 | 18 | 5692960 | 224550827 | 10076 | 50384408 | 565.0020 | 0.1130 | 4.4568
+juncao de 9 Grotzsch sem 20 arestas, sementes 10 e 5 | 18 | 6351194 | 220020535 | 10285 | 92298354 | 617.5201 | 0.0688 | 2.3838
+juncao de 9 Grotzsch sem 20 arestas, sementes 18 e 5 | 18 | 8854567 | 192671307 | 15745 | 118697326 | 562.3733 | 0.0746 | 1.6232
+juncao de 9 Grotzsch sem 20 arestas, sementes 22 e 5 | 18 | 6149934 | 200715209 | 10529 | 46435336 | 584.0948 | 0.1324 | 4.3225
+juncao de 9 Grotzsch sem 20 arestas, sementes 23 e 5 | 18 | 6973199 | 180051183 | 10723 | 64853461 | 650.3030 | 0.1075 | 2.7763
+juncao de 9 Grotzsch sem 20 arestas, sementes 30 e 5 | 18 | 6047442 | 179345122 | 10593 | 81161129 | 570.8904 | 0.0745 | 2.2097
+juncao de 9 Grotzsch sem 20 arestas, sementes 4 e 5 | 18 | 6460061 | 192886695 | 10162 | 60238680 | 635.7076 | 0.1072 | 3.2020
+juncao de 9 Grotzsch sem 20 arestas, sementes 9 e 5 | 18 | 6911761 | 232448489 | 9919 | 48714150 | 696.8203 | 0.1419 | 4.7717
+juncao pura de 10 Grotzsch | 20 | 6051660 | 1191919230 | 9595 | 582168421 | 630.7097 | 0.0104 | 2.0474
+plantado n=120 p=0.8 s=26 | 26 | 65122227 | 27901901 | 3102769 | 2858571 | 20.9884 | 22.7814 | 9.7608
+grafos 82 | omega diverge em 0 | pior caso: aresta+pedacos >2e10, aresta+direto >2e10, W=V pedacos >2e10, SEL+X direto >2e10

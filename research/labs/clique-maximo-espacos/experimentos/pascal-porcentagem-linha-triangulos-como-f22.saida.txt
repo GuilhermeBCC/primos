@@ -1,0 +1,25 @@
+F23_COMO_F22=1: recF cobra todo ausente guardado e a copia de S sem o pivo, como a arvore de F22
+F22 e F23 contra LISTA no MODELO ESTRITO: 30 grafos por linha, seed=1; T = triangulos, vis = cliques que a LISTA visita, saida = coeficientes nao nulos das linhas (medias)
+nat = as tres na ordem natural; grau = as tres na de grau crescente; ORAC = teto de escolher F22/F23 por vertice (nao e metodo); JUN = variante de F23 com soma por juncao
+
+caso                  |      T      vis    saida | LISTA-nat  F22-nat  F23-nat  <L |  LISTA-grau F22-grau F23-grau ORAC-grau JUN-grau  <L | exatas
+G(n,p)  n=15 p=0.3    |     12       59       58 |       253      264      315   0 |         237      249      265       247      342   0 | 30/30
+G(n,p)  n=15 p=0.5    |     59      155      161 |       575      813      879   0 |         533      773      723       688      953   0 | 30/30
+G(n,p)  n=15 p=0.7    |    154      488      345 |      1651     3287     2566   0 |        1549     3127     2123      2117     2778   0 | 30/30
+G(n,p)  n=15 p=0.9    |    322     3832      771 |     11986    23953     9238  17 |       11542    20068     7036      7036     8928  24 | 30/30
+G(n,p)  n=20 p=0.3    |     30      110      118 |       501      552      685   0 |         471      525      582       517      711   0 | 30/30
+G(n,p)  n=20 p=0.5    |    142      350      330 |      1323     2049     2229   0 |        1230     1963     1844      1747     2311   0 | 30/30
+G(n,p)  n=20 p=0.7    |    387     1712      740 |      5821    13094     9856   0 |        5464    12262     7731      7729     9487   0 | 30/30
+G(n,p)  n=20 p=0.9    |    857    51781     1921 |    160367   191643    60589  27 |      155705   134380    42785     42785    49752  29 | 30/30
+G(n,p)  n=25 p=0.3    |     57      178      194 |       849      966     1235   0 |         796      917     1052       906     1230   0 | 30/30
+G(n,p)  n=25 p=0.5    |    273      676      557 |      2628     4337     4816   0 |        2439     4129     3977      3731     4717   0 | 30/30
+G(n,p)  n=25 p=0.7    |    766     4567     1308 |     15726    37419    29564   0 |       14751    34343    22720     22709    26215   0 | 30/30
+G(n,p)  n=25 p=0.9    |   1666   239408     3331 |    742124   798145   291139  27 |      721607   494921   190075    190075   204388  30 | 30/30
+geom.   n=30 r=0.2    |     29      117      121 |       703      791      765   2 |         687      775      718       714      868   3 | 30/30
+geom.   n=30 r=0.3    |    142      499      438 |      1907     3287     2363   0 |        1802     3151     1863      1855     2495   7 | 30/30
+geom.   n=50 r=0.2    |    148      515      494 |      2672     3847     3063   0 |        2569     3714     2664      2652     3342   5 | 30/30
+geom.   n=50 r=0.3    |    624     4531     1681 |     15412    27685    15712   8 |       14649    24831     9303      9287    12108  24 | 30/30
+geom.   n=70 r=0.2    |    390     2313     1186 |      9380    13290     8436   6 |        9074    12563     6646      6613     8373  10 | 30/30
+geom.   n=70 r=0.3    |   1704    37244     4231 |    119869   139463    69599  16 |      114096   113408    33268     33254    42387  30 | 30/30
+
+todas as linhas exatas (F22 e F23 nas duas ordens, JUN na de grau, contra as linhas montadas pela LISTA): sim

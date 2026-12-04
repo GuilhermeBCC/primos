@@ -1,0 +1,39 @@
+[AVISO] research/labs/crivagem-kummer-altas-dimensoes/razao-chances-squarefree-2026-11-27.md: mudou fora do protocolo — digest nao bate com a ultima entrada do historico
+[AVISO] research/oportunidades/OP-1014-obter-por-rota-humana-kolesnik-2001-erdos-kolesnik-1999-e-ac.md: mudou fora do protocolo — digest nao bate com a ultima entrada do historico
+[AVISO] research/oportunidades/OP-1015-lista-de-citantes-de-fonte-externa-e-a-uniao-de-pelo-menos-d.md: mudou fora do protocolo — digest nao bate com a ultima entrada do historico
+[AVISO] research/revisoes/RC-T-315-parecer-de-merito-de-t-315-saida-de-sem-desfecho.md: mudou fora do protocolo — digest nao bate com a ultima entrada do historico
+[AVISO] research/revisoes/RC-T-316-parecer-de-merito-de-t-316-catraca-recusa-remocao-e-reescrit.md: mudou fora do protocolo — digest nao bate com a ultima entrada do historico
+[AVISO] research/revisoes/RC-T-317-t-317-sustenta-o-fechamento-de-lc-e-qc-a-qf-limites-menores-.md: mudou fora do protocolo — digest nao bate com a ultima entrada do historico
+[RESEARCH] PASSOU: 9660 documentos, 9848 IDs, 208 em fontes-tNNN/, 6 aviso(s)
+[SUPERFICIES] PASSOU: bloco do dono conferido, 5 raiz(es) fontes-tNNN (excecao historica: fontes-t225), artigos/ 51 arquivo(s) texto varridos, 0 ignorado(s), 4 com nota datada, 1 claim(s) nativo(s) conferido(s)
+[GATE-QUORUM] PASSOU: 29 testes de quorum executados, 0 skip, 0 todo, 0 fail, 0 cancelled (TAP de node --test)
+✔ T-177: o quorum conta so transicao que carrega papel, e a transicao pendente entra (10.0616ms)
+✔ T-196 rota A: edicao real de AGENTS.md com mtime rebobinado por utimesSync nao dispensa o quorum de nivel 3 (650.1584ms)
+✔ T-196 rota B: edicao de nivel 3 na rodada 1, devolucao e reexecucao sem retocar nao dispensa o quorum (828.4578ms)
+✔ T-196 nao-regressao: tarefa que nao toca arquivo ancorado continua fechando com uma linhagem pela CLI (516.6089ms)
+✔ T-317 (a): exigirQuorumNivel3 devolvendo null na primeira linha reprova, com as duas ancoras de chamada de pe (QC/QF) (447.9596ms)
+✔ T-317 (b): NIVEIS[3].quorum de 3 para 1 reprova (QD) (355.5424ms)
+✔ T-317 (c): linhagensDaTarefa que conta o executor tres vezes reprova (QE) (344.6937ms)
+✔ T-317 (d): ehNomeDePapel, transicaoComPapel, janelaNivel3 e arquivosNivel3Tocados tambem decidem o quorum, e noEscopo (que faria conferir sair vazio) tambem reprovam (2200.6295ms)
+✔ T-317 (e): segunda declaracao da mesma funcao (hoisting: a ultima vence em execucao) reprova (335.2898ms)
+✔ T-317 (f): NIVEIS[3].quorum mudado EM EXECUCAO (depois da declaracao) reprova a conferencia viva (78.3502ms)
+✔ T-317 (g): controle — edicao legitima fora dos corpos guardados (comentario e funcao nova em tarefas.js) continua passando (406.7289ms)
+✔ T-317 (h): o digesto dos corpos bate com a arvore real e esta espelhado neste arquivo (20.6505ms)
+✔ T-317 (i): o preflight roda os testes de quorum, e o filtro por nome ainda os seleciona (1.6315ms)
+✔ T-317 (j): quorum atingido (3 rotulos) mas catraca reprovando a arvore: concluida recusa com CATRACA_N3_REPROVADA (606.728ms)
+✔ DEC-014 (a): tres rotulos de subagente distintos nas tres transicoes com papel dao 3 linhagens (27.5925ms)
+✔ DEC-014 (b): o mesmo rotulo em tres transicoes conta 1 (32.6275ms)
+✔ DEC-014 (c): nome de papel puro nao conta e aparece em nomeDePapel (28.6151ms)
+✔ T-313 (d): `Crítico` com acento vai para nomeDePapel e nao conta (23.9563ms)
+✔ T-313 (e): sub-critico vai para nomeDePapel e nao conta (16.9361ms)
+✔ T-313 (f): sub-orq-a e orq-a contam 2 linhagens distintas (18.9207ms)
+✔ T-313 (g): o mesmo rotulo com e sem acento conta 1 (26.4659ms)
+✔ T-314 (h): sub-sub-critico e sub- vao para nomeDePapel e nao contam; sub-sub-orq-a conta como linhagem propria (35.9439ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7009.7148

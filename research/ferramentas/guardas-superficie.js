@@ -350,7 +350,9 @@ function main() {
     return 1;
   }
   console.log(`[SUPERFICIES] PASSOU: bloco do dono ${r.bloco ? "conferido" : "nao conferido"}, ${r.raizes} raiz(es) fontes-tNNN (excecao historica: ${[...EXCECOES_FONTES_T].join(", ")}), artigos/ ${r.artigos.varridos} arquivo(s) texto varridos, ${r.artigos.ignorados} ignorado(s), ${r.artigos.comNota} com nota datada, ${r.nativos} claim(s) nativo(s) conferido(s)`);
-  return 0;
+  // T-318 (OP-1040): o gate TAP dos testes de quorum roda aqui, na segunda perna do preflight, porque as duas
+  // linhas de package.json que ligam `research:testes-quorum` sao ancora de nivel 3 e nao mudam. A linha abaixo tambem.
+  return require("./gate-testes-quorum.js").rodarEImprimir(root);
 }
 
 if (require.main === module) process.exitCode = main();

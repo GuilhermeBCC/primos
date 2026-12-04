@@ -1,0 +1,30 @@
+n=2  grafos=2
+  A media de a_k = C(n,k)*2^-C(k,2): exata em k=0..2  [soma a_k: 2 4 1]
+  B produto por nao-aresta exato (grafos com >=2 nao-arestas e a_k > 0), por k: k=2: 0/0
+  C C(G,x) = produto sobre componentes de H: 2/2; H emparelhamento: 2 grafos, (1+2x)^m(1+x)^(n-2m) certo em 2/2
+  D H conexo (um componente): 1/2 = 0.5000; maior componente de H por tamanho 1..n: 1 1
+n=3  grafos=8
+  A media de a_k = C(n,k)*2^-C(k,2): exata em k=0..3  [soma a_k: 8 24 12 1]
+  B produto por nao-aresta exato (grafos com >=2 nao-arestas e a_k > 0), por k: k=2: 0/3  k=3: 0/0
+  C C(G,x) = produto sobre componentes de H: 8/8; H emparelhamento: 4 grafos, (1+2x)^m(1+x)^(n-2m) certo em 4/4
+  D H conexo (um componente): 4/8 = 0.5000; maior componente de H por tamanho 1..n: 1 3 4
+n=4  grafos=64
+  A media de a_k = C(n,k)*2^-C(k,2): exata em k=0..4  [soma a_k: 64 256 192 32 1]
+  B produto por nao-aresta exato (grafos com >=2 nao-arestas e a_k > 0), por k: k=2: 0/56  k=3: 12/16  k=4: 0/0
+  C C(G,x) = produto sobre componentes de H: 64/64; H emparelhamento: 10 grafos, (1+2x)^m(1+x)^(n-2m) certo em 10/10
+  D H conexo (um componente): 38/64 = 0.5938; maior componente de H por tamanho 1..n: 1 9 16 38
+n=5  grafos=1024
+  A media de a_k = C(n,k)*2^-C(k,2): exata em k=0..5  [soma a_k: 1024 5120 5120 1280 80 1]
+  B produto por nao-aresta exato (grafos com >=2 nao-arestas e a_k > 0), por k: k=2: 0/1012  k=3: 0/625  k=4: 0/55  k=5: 0/0
+  C C(G,x) = produto sobre componentes de H: 1024/1024; H emparelhamento: 26 grafos, (1+2x)^m(1+x)^(n-2m) certo em 26/26
+  D H conexo (um componente): 728/1024 = 0.7109; maior componente de H por tamanho 1..n: 1 25 80 190 728
+n=6  grafos=32768
+  A media de a_k = C(n,k)*2^-C(k,2): exata em k=0..6  [soma a_k: 32768 196608 245760 81920 7680 192 1]
+  B produto por nao-aresta exato (grafos com >=2 nao-arestas e a_k > 0), por k: k=2: 0/32751  k=3: 0/26963  k=4: 0/5126  k=5: 0/156  k=6: 0/0
+  C C(G,x) = produto sobre componentes de H: 32768/32768; H emparelhamento: 76 grafos, (1+2x)^m(1+x)^(n-2m) certo em 76/76
+  D H conexo (um componente): 26704/32768 = 0.8149; maior componente de H por tamanho 1..n: 1 75 480 1140 4368 26704
+n=7  grafos=2097152
+  A media de a_k = C(n,k)*2^-C(k,2): exata em k=0..7  [soma a_k: 2097152 14680064 22020096 9175040 1146880 43008 448 1]
+  B produto por nao-aresta exato (grafos com >=2 nao-arestas e a_k > 0), por k: k=2: 0/2097129  k=3: 0/1963629  k=4: 0/610533  k=5: 0/34286  k=6: 0/399  k=7: 0/0
+  C C(G,x) = produto sobre componentes de H: 2097152/2097152; H emparelhamento: 232 grafos, (1+2x)^m(1+x)^(n-2m) certo em 232/232
+  D H conexo (um componente): 1866256/2097152 = 0.8899; maior componente de H por tamanho 1..n: 1 231 2520 10640 30576 186928 1866256

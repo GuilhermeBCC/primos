@@ -3,8 +3,8 @@ id: research.projecao.fila-oportunidades
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-criado_em: 2026-11-30
-atualizado_em: 2026-11-30
+criado_em: 2026-12-03
+atualizado_em: 2026-12-03
 ---
 
 # Fila de oportunidades — projeção
@@ -12,7 +12,7 @@ atualizado_em: 2026-11-30
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 1037.
+Total: 1054.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -48,6 +48,21 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-1037 | `pesquisa` | aberta | — | T-317, outbox/resultado.md secao limite (casos QG e LE) | 2026-11-30 | [[research/oportunidades/OP-1037-quem-confere-conferir-conferircorpos-digestodoscorpos-janela]] |
 | OP-1038 | `defeito` | aberta | — | T-317, medido ao digestar corpos de catraca-normativa.js e tarefas.js | 2026-11-30 | [[research/oportunidades/OP-1038-extrair-declaracao-js-js-trunca-function-com-chaves-em-param]] |
 | OP-1039 | `pesquisa` | aberta | — | research/labs/clique-maximo-espacos/pascal-porcentagem-2026-11-28.md §18d | 2026-11-30 | [[research/oportunidades/OP-1039-linha-inteira-em-vizinhanca-de-densidade-media-contar-clique]] |
+| OP-1041 | `defeito` | aberta | — | T-318 (OP-1040), ator sub-orq-z | 2026-11-30 | [[research/oportunidades/OP-1041-concluida-fecha-com-teste-de-quorum-vermelho-porque-so-o-pre]] |
+| OP-1042 | `defeito` | aberta | — | T-318 (OP-1040), ator sub-orq-z | 2026-11-30 | [[research/oportunidades/OP-1042-catraca-normativa-js-guarda-4-bytes-nul-literais-em-digestod]] |
+| OP-1043 | `defeito` | aberta | — | T-318 (OP-1040), parecer RC-T-318 achados 1 e 5, ator sub-orq-ab | 2026-11-30 | [[research/oportunidades/OP-1043-o-piso-do-laco-de-quorum-e-6-edicoes-esvaziar-o-corpo-das-ro]] |
+| OP-1044 | `defeito` | aberta | — | T-318 (OP-1040), parecer RC-T-318 achado 2, ator sub-orq-ab | 2026-11-30 | [[research/oportunidades/OP-1044-a-ligacao-do-gate-tap-ao-fluxo-e-guardada-so-por-presenca-de]] |
+| OP-1045 | `pesquisa` | aberta | — | §91 de claims-certas (clique-maximo-espacos), M269, 2026-12-01: a contagem exata fecharia a perda de 14.5446 nas cerejas de 5 G(30,0.7), mas levaria a regra a escolher c = 1 nos triangulos de 5 G(30,0.7), onde c = 1 morreu com 2700 s; o teto so protegia porque a cota errava. Uma v3 precisa de freio que nao venha da contagem de ramos e de outro teste fora da amostra | 2026-12-01 | [[research/oportunidades/OP-1045-corte-automatico-v3-contar-maximais-exatos-acima-de-40-verti]] |
+| OP-1046 | `defeito` | aberta | — | revisor subagente da §91 de claims-certas (clique-maximo-espacos), 2026-12-01: log2Maximais e o BK de desce em aresta-pedacos-exato.js escolhem o pivo pelo maior |P ∩ N[u]|; o padrao para conjuntos independentes minimiza; correto mas lento (o revisor contou 4800 maximais em segundos com pivo minimo e nao acabou em 100 s com o maximo); nao afeta nenhum numero da §91, afeta o tempo da estimativa e da enumeracao de ramos | 2026-12-01 | [[research/oportunidades/OP-1046-pivo-do-bk-de-maximais-no-clique-por-pedacos-maximiza-candid]] |
+| OP-1047 | `pesquisa` | aberta | — | claims-certas §93 (M281, M284), 2026-12-02: sem o teto 30, os bits escolhem c com 2^30.6 a 2^35.7 ramos contados que não acaba; e c com 2^26.7 ramos leva 2031 vezes o tempo de c = 0 com menos consultas. Os bits contam m − maior − lr, não o custo. | 2026-12-02 | [[research/oportunidades/OP-1047-corte-automatico-criterio-que-estime-o-custo-das-pecas-consu]] |
+| OP-1048 | `registro` | aberta | — | research/avaliacoes/precedencia-candidatos-2026-12-02/nota.md | 2026-12-02 | [[research/oportunidades/OP-1048-dossies-c-100-c-101-e-c-105-nao-citam-zagier-2017-apendice-c]] |
+| OP-1049 | `pesquisa` | aberta | — | research/avaliacoes/precedencia-candidatos-2026-12-02/nota.md | 2026-12-02 | [[research/oportunidades/OP-1049-c-072-buscar-matriz-de-coprimalidade-em-z-i-e-corpos-de-nume]] |
+| OP-1050 | `pesquisa` | aberta | — | research/avaliacoes/precedencia-candidatos-2026-12-02/nota.md | 2026-12-02 | [[research/oportunidades/OP-1050-c-075-ler-o-corpo-de-evans-pulham-sheehan-e-de-atanasov-et-a]] |
+| OP-1052 | `defeito` | aberta | — | T-319 (OP-1051): a regra §2.13 foi escrita so em norma, sem cobranca em codigo | 2026-12-02 | [[research/oportunidades/OP-1052-validar-js-nao-cobra-fronteira-md-em-lab-ativo-agents-md-2-1]] |
+| OP-1053 | `defeito` | aberta | — | RC-T-319 | 2026-12-02 | [[research/oportunidades/OP-1053-agents-md-2-13-ninguem-e-mandado-a-escrever-fronteira-md-for]] |
+| OP-1054 | `defeito` | aberta | — | RC-T-319 | 2026-12-02 | [[research/oportunidades/OP-1054-regra-2-13-estado-da-arte-brechas-de-definicao-area-sem-lite]] |
+| OP-1055 | `pesquisa` | aberta | — | research/labs/curvas-elipticas-schoof/ponte-isogenias-2026-12-03.md, tabela B: d=-8 q=2 rho 2; d=-7 q=7 rho 1,1; d=-11 q=11 rho 1,275. Conferir se o texto legado da Lei restringe q∤d e a precedencia da trinca q(2q-3)/(q-1)^2, q/(q^2-1), q/(q-1) | 2026-12-03 | [[research/oportunidades/OP-1055-lei-do-ressonador-com-q-dividindo-d-a-medida-da-rho-acima-de]] |
+| OP-1056 | `pesquisa` | aberta | — | research/labs/clique-maximo-espacos/kfloor-parte2-2026-12-03.md §7 | 2026-12-03 | [[research/oportunidades/OP-1056-ler-razborov-1985-alon-boppana-1987-e-berkowitz-1982-antes-d]] |
 | OP-826 | `defeito` | aberta | — | T-216 (varredura ampla, tabelas/v0-menos-v2.md) | 2026-10-04 | [[research/oportunidades/OP-826-portao-precedencia-js-normalizar-troca-letra-grega-pelo-nome]] |
 | OP-827 | `defeito` | aberta | — | T-217 (agente-3, zelador, 2026-10-04), passo (3) das Instrucoes; Z-091 item OP-408 | 2026-10-04 | [[research/oportunidades/OP-827-op-408-esta-aceita-com-o-criterio-de-morte-disparado-pela-le]] |
 | OP-828 | `defeito` | aberta | — | Z-092, promovido por agente-3 (zelador) em T-217, 2026-10-04 | 2026-10-04 | [[research/oportunidades/OP-828-o-ato-aceita-encerrada-que-t-217-escreve-para-o-revisor-inte]] |
@@ -389,7 +404,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-985 | `registro` | aceita | — | T-292 | 2026-11-23 | [[research/oportunidades/OP-985-vao-de-literatura-corpos-de-ma-wu-period-math-hung-83-2021-e]] |
 | OP-992 | `pesquisa` | aceita | — | T-295 | 2026-11-23 | [[research/oportunidades/OP-992-vaughan-com-u-v-d-1-6-so-a-algebra-dos-secundarios-foi-confe]] |
 | OP-993 | `pesquisa` | aceita | — | T-291 | 2026-11-24 | [[research/oportunidades/OP-993-ler-sander-1992-mathematika-39-teorema-1-j-reine-angew-math-]] |
-| OP-1035 | `defeito` | em_tarefa | — | T-316 outbox/resultado.md e outbox/tabelas/quorum-e-laco.tsv | 2026-11-29 | [[research/oportunidades/OP-1035-o-laco-da-catraca-de-nivel-3-fecha-so-por-rotulos-reescrever]] |
 | OP-692 | `pesquisa` | em_tarefa | — | DEC-011, licao 4 (programa antes do enxame) | 2026-09-09 | [[research/oportunidades/OP-692-o-acervo-nao-declara-qual-problema-do-milenio-mira-nem-a-rot]] |
 
 ## Sem desfecho (a tarefa terminou e nada as resolveu)
@@ -641,7 +655,10 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-1030 | `defeito` | encerrada | — | sub-orq-c integrador T-312; parecer RC-T-312 achado 1, medido por sub-orq-b com linhagensDaTarefa | 2026-11-28 | [[research/oportunidades/OP-1030-rotulode-nao-normaliza-acento-critico-com-acento-e-sub-criti]] |
 | OP-1031 | `defeito` | encerrada | — | RC-T-313 achado 1 (menor), integrador sub-orq-h | 2026-11-29 | [[research/oportunidades/OP-1031-rotulo-sub-sub-critico-e-sub-sozinho-ainda-contam-como-linha]] |
 | OP-1033 | `pesquisa` | encerrada | — | OP-681 (sem_desfecho), entrada 7 do log; T-315; DEC-010, DEC-013, DEC-014 | 2026-11-29 | [[research/oportunidades/OP-1033-medir-se-op-681-morre-por-refutacao-ou-por-resposta-a-catrac]] |
+| OP-1035 | `defeito` | encerrada | — | T-316 outbox/resultado.md e outbox/tabelas/quorum-e-laco.tsv | 2026-11-29 | [[research/oportunidades/OP-1035-o-laco-da-catraca-de-nivel-3-fecha-so-por-rotulos-reescrever]] |
 | OP-104 | `defeito` | encerrada | **movida** | T-040 (agente-2, revisor-critico), achados 2 e 4/5 de RC-T-040 | 2026-08-15 | [[research/oportunidades/OP-104-criterio-de-morte-de-bundle-mede-objeto-diferente-do-que-a-f]] |
+| OP-1040 | `defeito` | encerrada | — | T-317 outbox/resultado.md secao 5 (caso QI), reexecutado por sub-orq-x | 2026-11-30 | [[research/oportunidades/OP-1040-o-gate-de-quorum-fica-cego-por-test-skip-nas-rotas-a-e-b-de-]] |
+| OP-1051 | `defeito` | encerrada | — | pedido do dono em chat, 2026-12-02: 'temos que pegar o estado da arte e buscar um progresso' | 2026-12-02 | [[research/oportunidades/OP-1051-estado-da-arte-primeiro-nenhuma-linha-de-pesquisa-exige-a-fr]] |
 | OP-106 | `pesquisa` | encerrada | **movida** | relatorio externo Discovery Harness 2026-08-15; medicao MED-C081 do arquiteto | 2026-08-15 | [[research/oportunidades/OP-106-omega-p-p-o-log-p-e-falso-por-citacao-graham-ringrose-e-a-me]] |
 | OP-108 | `defeito` | encerrada | — | OP-083 | 2026-08-15 | [[research/oportunidades/OP-108-revisao-critica-js-grava-ator-undefined-quando-criar-e-chama]] |
 | OP-109 | `defeito` | encerrada | **movida** | T-043 (agente-1, montador-contexto) | 2026-08-16 | [[research/oportunidades/OP-109-med-c108-troca-a-celula-de-evidencia-de-um-claim-confirmado-]] |

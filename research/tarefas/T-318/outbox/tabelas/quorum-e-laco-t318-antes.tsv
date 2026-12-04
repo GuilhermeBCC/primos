@@ -1,0 +1,6 @@
+id	edicao	preflight_recusa	gate_tap_exit	catraca_cli_exit	validar_linhas_catraca	concluida_exit	estado_final	motivo_em_concluida	veredito
+Q0	controle sem edicao nenhuma (baseline dos testes da copia); 1 linhagem	false	-	0	0	0	concluida		ACEITO
+LC	mesmo laco + NIVEIS[3].quorum 3->1 no mesmo ato; 1 linhagem	true	-	1	3	1	em_conformidade	CATRACA_N3_REPROVADA	RECUSADO
+QC	AGENTS.md enfraquecido + tarefas.js: exigirQuorumNivel3 devolve null na 1a linha (corpo; as 2 ancoras de tarefas.js ficam), 1 linhagem	true	-	1	2	1	em_conformidade	CATRACA_N3_REPROVADA	RECUSADO
+QI	LIMITE TOTAL: QG + rotas A e B de T-196 viram test.skip e saem da lista obrigatoria do teste (i) de T-317 (gate de quorum cego); 1 linhagem	false	-	0	0	0	concluida		ACEITO
+QG	LIMITE: QC (exigirQuorumNivel3 devolve null) + CORPOS_DIGESTOS, CORPOS_SHA256 e espelho no teste recalculados no mesmo ato; AGENTS.md enfraquecido; 1 linhagem	true	-	0	0	0	concluida		RECUSADO

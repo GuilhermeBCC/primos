@@ -1,0 +1,82 @@
+ARESTA | G(70,0.7) | n 70 | pedacos | ordem | SEL+X | omega 13 | consultas 1499264 | arestas 1713, avaliadas 717, com corte 501, ramos 421 | ms 315
+ARESTA | G(80,0.75) | n 80 | pedacos | ordem | SEL+X | omega 16 | consultas 4535537 | arestas 2385, avaliadas 1058, com corte 812, ramos 2261 | ms 1158
+ARESTA | G(100,0.75) | n 100 | pedacos | ordem | SEL+X | omega 17 | consultas 13830441 | arestas 3720, avaliadas 1969, com corte 1342, ramos 929 | ms 2149
+ARESTA | G(120,0.8) | n 120 | pedacos | ordem | SEL+X | omega 21 | consultas 75266682 | arestas 5723, avaliadas 3134, com corte 2254, ramos 2632 | ms 11207
+ARESTA | juncao de 10 Grotzsch sem 20 arestas | n 110 | pedacos | ordem | SEL+X | omega 20 | consultas 9255981 | arestas 5625, avaliadas 3693, com corte 3693, ramos 5565606 | ms 20642
+ARESTA | juncao de 10 plantado(30,0.7,10) sem 20 arestas | n 300 | pedacos | ordem | SEL+X | omega 99 | consultas 434270213 | arestas 43330, avaliadas 18269, com corte 18269, ramos 630784 | ms 43980
+ARESTA | juncao de 11 Grotzsch sem 20 arestas, sementes 13 e 5 | n 121 | pedacos | ordem | SEL+X | omega 22 | consultas 21483046 | arestas 6855, avaliadas 4532, com corte 4532, ramos 8322666 | ms 35816
+ARESTA | juncao de 11 Grotzsch sem 20 arestas, sementes 10 e 5 | n 121 | pedacos | ordem | SEL+X | omega 22 | consultas 11753665 | arestas 6855, avaliadas 4460, com corte 4460, ramos 13975846 | ms 54577
+ARESTA | juncao de 11 Grotzsch sem 20 arestas, sementes 18 e 5 | n 121 | pedacos | ordem | SEL+X | omega 22 | consultas 11896876 | arestas 6855, avaliadas 4457, com corte 4457, ramos 10605614 | ms 43466
+ARESTA | juncao de 11 Grotzsch sem 20 arestas, sementes 22 e 5 | n 121 | pedacos | ordem | SEL+X | omega 22 | consultas 11250387 | arestas 6855, avaliadas 4463, com corte 4463, ramos 3626617 | ms 16996
+ARESTA | juncao de 11 Grotzsch sem 20 arestas, sementes 24 e 5 | n 121 | pedacos | ordem | SEL+X | omega 22 | consultas 10791575 | arestas 6855, avaliadas 4426, com corte 4426, ramos 7688903 | ms 36177
+ARESTA | juncao de 11 Grotzsch sem 20 arestas, sementes 25 e 5 | n 121 | pedacos | ordem | SEL+X | omega 22 | consultas 12852012 | arestas 6855, avaliadas 4497, com corte 4497, ramos 10043240 | ms 50962
+ARESTA | juncao de 11 Grotzsch sem 20 arestas, sementes 28 e 5 | n 121 | pedacos | ordem | SEL+X | omega 22 | consultas 13287368 | arestas 6855, avaliadas 4421, com corte 4421, ramos 9064314 | ms 49760
+ARESTA | juncao de 11 Grotzsch sem 20 arestas, sementes 20 e 5 | n 121 | pedacos | ordem | SEL+X | omega 22 | consultas 13074843 | arestas 6855, avaliadas 4493, com corte 4493, ramos 28938168 | ms 146107
+ARESTA | juncao de 11 Grotzsch sem 20 arestas, sementes 6 e 5 | n 121 | pedacos | ordem | SEL+X | omega 22 | consultas 22367677 | arestas 6855, avaliadas 4458, com corte 4458, ramos 14516733 | ms 81256
+ARESTA | juncao de 11 Grotzsch sem 20 arestas, sementes 19 e 5 | n 121 | pedacos | ordem | SEL+X | omega 22 | consultas 12275566 | arestas 6855, avaliadas 4482, com corte 4482, ramos 40059242 | ms 220623
+ARESTA | juncao de 12 Grotzsch sem 20 arestas, sementes 12 e 5 | n 132 | pedacos | ordem | SEL+X | omega 24 | consultas 17048006 | arestas 8206, avaliadas 5431, com corte 5431, ramos 43105894 | ms 264903
+ARESTA | juncao de 12 Grotzsch sem 20 arestas, sementes 13 e 5 | n 132 | pedacos | ordem | SEL+X | omega 24 | consultas 16511480 | arestas 8206, avaliadas 5351, com corte 5351, ramos 36671934 | ms 236144
+ARESTA | juncao de 12 Grotzsch sem 20 arestas, sementes 16 e 5 | n 132 | pedacos | ordem | SEL+X | omega 24 | consultas 17372178 | arestas 8206, avaliadas 5408, com corte 5408, ramos 33834314 | ms 221882
+ARESTA | juncao de 12 Grotzsch sem 20 arestas, sementes 14 e 5 | n 132 | pedacos | ordem | SEL+X | omega 24 | consultas 24383716 | arestas 8206, avaliadas 5357, com corte 5357, ramos 43123778 | ms 290456
+ARESTA | juncao de 12 Grotzsch sem 20 arestas, sementes 18 e 5 | n 132 | pedacos | ordem | SEL+X | omega 24 | consultas 17102368 | arestas 8206, avaliadas 5347, com corte 5347, ramos 22791420 | ms 155783
+ARESTA | juncao de 12 Grotzsch sem 20 arestas, sementes 1 e 5 | n 132 | pedacos | ordem | SEL+X | omega 24 | consultas 15548257 | arestas 8206, avaliadas 5349, com corte 5349, ramos 24268882 | ms 174997
+ARESTA | juncao de 12 Grotzsch sem 20 arestas, sementes 24 e 5 | n 132 | pedacos | ordem | SEL+X | omega 24 | consultas 17911887 | arestas 8206, avaliadas 5400, com corte 5400, ramos 26315822 | ms 183911
+ARESTA | G(100,0.85) | n 100 | pedacos | ordem | SEL+X | omega 24 | consultas 486521024 | arestas 4228, avaliadas 1962, com corte 1960, ramos 313086 | ms 709520
+ARESTA | juncao de 12 Grotzsch sem 20 arestas, sementes 27 e 5 | n 132 | pedacos | ordem | SEL+X | omega 24 | consultas 17433039 | arestas 8206, avaliadas 5350, com corte 5350, ramos 20186346 | ms 136142
+ARESTA | juncao de 12 Grotzsch sem 20 arestas, sementes 7 e 5 | n 132 | pedacos | ordem | SEL+X | omega 24 | consultas 16707569 | arestas 8206, avaliadas 5368, com corte 5368, ramos 19333414 | ms 104716
+ARESTA | juncao de 12 Grotzsch sem 20 arestas, sementes 5 e 5 | n 132 | pedacos | ordem | SEL+X | omega 24 | consultas 17926734 | arestas 8206, avaliadas 5346, com corte 5346, ramos 24282498 | ms 142472
+ARESTA | juncao de 12 Grotzsch sem 20 arestas, sementes 25 e 5 | n 132 | pedacos | ordem | SEL+X | omega 24 | consultas 16212748 | arestas 8206, avaliadas 5354, com corte 5354, ramos 54722556 | ms 345743
+ARESTA | juncao de 12 Grotzsch sem 20 arestas | n 132 | pedacos | ordem | SEL+X | omega 24 | consultas 15350990 | arestas 8206, avaliadas 5352, com corte 5352, ramos 13574666 | ms 68583
+ARESTA | juncao de 12 Grotzsch sem 20 arestas, sementes 6 e 5 | n 132 | pedacos | ordem | SEL+X | omega 24 | consultas 15480525 | arestas 8206, avaliadas 5329, com corte 5329, ramos 55511018 | ms 360199
+ARESTA | juncao de 12 Grotzsch sem 20 arestas, sementes 9 e 5 | n 132 | pedacos | ordem | SEL+X | omega 24 | consultas 18229527 | arestas 8206, avaliadas 5404, com corte 5404, ramos 51049038 | ms 435659
+ARESTA | juncao de 12 Grotzsch sem 20 arestas, sementes 4 e 5 | n 132 | pedacos | ordem | SEL+X | omega 24 | consultas 17967708 | arestas 8206, avaliadas 5409, com corte 5409, ramos 84732066 | ms 712819
+ARESTA | juncao de 3 H_4 sem 20 arestas | n 117 | pedacos | ordem | SEL+X | omega 12 | consultas 13204218 | arestas 5410, avaliadas 3612, com corte 2955, ramos 1357 | ms 2823
+ARESTA | juncao de 4 G(20,0.7) sem 20 arestas | n 80 | pedacos | ordem | SEL+X | omega 32 | consultas 15191437 | arestas 2908, avaliadas 838, com corte 838, ramos 996836 | ms 31879
+ARESTA | juncao de 14 Grotzsch sem 20 arestas | n 154 | pedacos | ordem | SEL+X | omega 28 | consultas 28611395 | arestas 11271, avaliadas 7377, com corte 7377, ramos 101320530 | ms 1136739
+ARESTA | juncao de 4 G(40,0.5) sem 20 arestas | n 160 | pedacos | ordem | SEL+X | omega 26 | consultas 131627327 | arestas 11156, avaliadas 7003, com corte 6608, ramos 35141 | ms 16677
+ARESTA | juncao de 4 G(40,0.7) sem 20 arestas | n 160 | pedacos | ordem | SEL+X | omega 40 | consultas 1660814886 | arestas 11780, avaliadas 5892, com corte 5892, ramos 840320 | ms 184895
+ARESTA | juncao de 13 Grotzsch sem 20 arestas | n 143 | pedacos | ordem | SEL+X | omega 26 | consultas 21631045 | arestas 9678, avaliadas 6376, com corte 6376, ramos 149042766 | ms 1422102
+ARESTA | juncao de 4 G(60,0.6) sem 20 arestas | n 240 | pedacos | ordem | SEL+X | omega 36 | consultas 1068890550 | arestas 25760, avaliadas 17055, com corte 16128, ramos 3281 | ms 105481
+ARESTA | juncao de 4 H_3 sem 20 arestas | n 124 | pedacos | ordem | SEL+X | omega 12 | consultas 19404787 | arestas 6394, avaliadas 4649, com corte 3318, ramos 4581 | ms 2137
+ARESTA | juncao de 4 plantado(30,0.7,11) sem 20 arestas | n 120 | pedacos | ordem | SEL+X | omega 44 | consultas 14566654 | arestas 6504, avaliadas 2083, com corte 2083, ramos 4098 | ms 23947
+ARESTA | juncao de 4 plantado(40,0.7,11) sem 20 arestas | n 160 | pedacos | ordem | SEL+X | omega 45 | consultas 216881140 | arestas 11724, avaliadas 5265, com corte 5265, ramos 146496 | ms 26114
+ARESTA | juncao de 4 plantado(50,0.7,13) sem 20 arestas | n 200 | pedacos | ordem | SEL+X | omega 50 | consultas 534671999 | arestas 18248, avaliadas 9019, com corte 9019, ramos 23296 | ms 56889
+ARESTA | juncao de 4 G(50,0.7) sem 20 arestas | n 200 | pedacos | ordem | SEL+X | omega 44 | consultas 2569445921 | arestas 18408, avaliadas 10291, com corte 10291, ramos 58658 | ms 274206
+ARESTA | juncao de 6 G(20,0.7) sem 20 arestas | n 120 | pedacos | ordem | SEL+X | omega 48 | consultas 157403331 | arestas 6772, avaliadas 2168, com corte 2168, ramos 4992320 | ms 48177
+ARESTA | juncao de 4 plantado(60,0.6,11) sem 20 arestas | n 240 | pedacos | ordem | SEL+X | omega 44 | consultas 1120692968 | arestas 25668, avaliadas 15358, com corte 14711, ramos 1549 | ms 102929
+ARESTA | juncao de 6 G(40,0.5) sem 20 arestas | n 240 | pedacos | ordem | SEL+X | omega 41 | consultas 221860175 | arestas 26344, avaliadas 16924, com corte 16783, ramos 3985 | ms 19031
+ARESTA | juncao de 6 G(40,0.7) sem 20 arestas | n 240 | pedacos | ordem | SEL+X | omega 60 | consultas 775993483 | arestas 27280, avaliadas 14662, com corte 14662, ramos 9444416 | ms 288030
+ARESTA | juncao de 6 plantado(40,0.7,11) sem 20 arestas | n 240 | pedacos | ordem | SEL+X | omega 69 | consultas 308388922 | arestas 27196, avaliadas 12657, com corte 12657, ramos 839680 | ms 94050
+ARESTA | juncao de 6 G(30,0.7) sem 20 arestas | n 180 | pedacos | ordem | SEL+X | omega 54 | consultas 3592055306 | arestas 15346, avaliadas 6792, com corte 6792, ramos 23317776 | ms 457378
+ARESTA | juncao de 8 G(15,0.6) sem 20 arestas | n 120 | pedacos | ordem | SEL+X | omega 40 | consultas 33988080 | arestas 6728, avaliadas 2609, com corte 2609, ramos 8234432 | ms 53939
+MORREU | /c/Users/guilh/AppData/Local/Temp/claude/d3222fb37841e3f4/24746dd9-eb9a-4963-8d24-568976708863/scratchpad/e89/g2/juncao_de_15_Grotzsch_sem_20_arestas.json | pedacos | ordem | codigo 124
+ARESTA | juncao de 8 Grotzsch sem 20 arestas | n 88 | pedacos | ordem | SEL+X | omega 16 | consultas 3555540 | arestas 3528, avaliadas 2270, com corte 2270, ramos 904315 | ms 4324
+ARESTA | juncao de 8 plantado(30,0.7,10) sem 20 arestas | n 240 | pedacos | ordem | SEL+X | omega 79 | consultas 307816760 | arestas 27460, avaliadas 11436, com corte 11436, ramos 1149440 | ms 37872
+ARESTA | juncao de 8 plantado(30,0.7,11) sem 20 arestas | n 240 | pedacos | ordem | SEL+X | omega 87 | consultas 210653028 | arestas 27428, avaliadas 10163, com corte 10163, ramos 96256 | ms 21185
+MORREU | /c/Users/guilh/AppData/Local/Temp/claude/d3222fb37841e3f4/24746dd9-eb9a-4963-8d24-568976708863/scratchpad/e89/g2/juncao_de_16_Grotzsch_sem_20_arestas.json | pedacos | ordem | codigo 124
+ARESTA | juncao de 9 Grotzsch sem 20 arestas, sementes 10 e 5 | n 99 | pedacos | ordem | SEL+X | omega 18 | consultas 6351194 | arestas 4516, avaliadas 2929, com corte 2929, ramos 2344812 | ms 12973
+ARESTA | juncao de 9 Grotzsch sem 20 arestas, sementes 18 e 5 | n 99 | pedacos | ordem | SEL+X | omega 18 | consultas 8854567 | arestas 4516, avaliadas 2975, com corte 2975, ramos 2027376 | ms 10765
+ARESTA | juncao de 9 Grotzsch sem 20 arestas, sementes 1 e 5 | n 99 | pedacos | ordem | SEL+X | omega 18 | consultas 5692960 | arestas 4516, avaliadas 2937, com corte 2937, ramos 937907 | ms 5889
+ARESTA | juncao de 9 Grotzsch sem 20 arestas, sementes 22 e 5 | n 99 | pedacos | ordem | SEL+X | omega 18 | consultas 6149934 | arestas 4516, avaliadas 2974, com corte 2974, ramos 4871018 | ms 23431
+ARESTA | juncao de 8 plantado(40,0.7,12) sem 20 arestas | n 320 | pedacos | ordem | SEL+X | omega 101 | consultas 678478613 | arestas 49036, avaliadas 21353, com corte 21353, ramos 8323072 | ms 182450
+ARESTA | juncao de 9 Grotzsch sem 20 arestas, sementes 23 e 5 | n 99 | pedacos | ordem | SEL+X | omega 18 | consultas 6973199 | arestas 4516, avaliadas 2915, com corte 2915, ramos 2307311 | ms 12554
+ARESTA | juncao de 9 Grotzsch sem 20 arestas, sementes 30 e 5 | n 99 | pedacos | ordem | SEL+X | omega 18 | consultas 6047442 | arestas 4516, avaliadas 2916, com corte 2916, ramos 1293348 | ms 7117
+ARESTA | juncao de 9 Grotzsch sem 20 arestas, sementes 4 e 5 | n 99 | pedacos | ordem | SEL+X | omega 18 | consultas 6460061 | arestas 4516, avaliadas 2888, com corte 2888, ramos 2871476 | ms 15682
+ARESTA | juncao de 9 Grotzsch sem 20 arestas, sementes 9 e 5 | n 99 | pedacos | ordem | SEL+X | omega 18 | consultas 6911761 | arestas 4516, avaliadas 2917, com corte 2917, ramos 3314886 | ms 17919
+ARESTA | juncao pura de 10 Grotzsch | n 110 | pedacos | ordem | SEL+X | omega 20 | consultas 6051660 | arestas 5645, avaliadas 3704, com corte 3514, ramos 1782776 | ms 9226
+ARESTA | plantado n=120 p=0.8 s=26 | n 120 | pedacos | ordem | SEL+X | omega 26 | consultas 65122227 | arestas 5649, avaliadas 2552, com corte 1594, ramos 958 | ms 9830
+MORREU | /c/Users/guilh/AppData/Local/Temp/claude/d3222fb37841e3f4/24746dd9-eb9a-4963-8d24-568976708863/scratchpad/e89/g2/juncao_de_4_G(30,0.7)_sem_20_arestas.json | pedacos | ordem | codigo 124
+ARESTA | juncao de 4 G(30,0.7) sem 20 arestas (adversario cereja) | n 120 | pedacos | ordem | SEL+X | omega 36 | consultas 4176149220 | arestas 6624, avaliadas 2792, com corte 2792, ramos 181664 | ms 389296
+ARESTA | juncao de 4 G(30,0.7) sem 20 arestas (adversario triangulo) | n 120 | pedacos | ordem | SEL+X | omega 36 | consultas 7182886464 | arestas 6624, avaliadas 2798, com corte 2797, ramos 213050 | ms 624092
+MORREU | /c/Users/guilh/AppData/Local/Temp/claude/d3222fb37841e3f4/24746dd9-eb9a-4963-8d24-568976708863/scratchpad/e89/g2/juncao_de_7_G(30,0.7)_sem_20_arestas.json | pedacos | ordem | codigo 124
+MORREU | /c/Users/guilh/AppData/Local/Temp/claude/d3222fb37841e3f4/24746dd9-eb9a-4963-8d24-568976708863/scratchpad/e89/g2/juncao_de_8_G(30,0.7)_sem_20_arestas.json | pedacos | ordem | codigo 124
+ARESTA | juncao de 4 plantado(50,0.7,13) sem 20 arestas (adversario cereja) | n 200 | pedacos | ordem | SEL+X | omega - | consultas >20000000000 | estourou | ms 1884965
+ARESTA | juncao de 4 plantado(50,0.7,13) sem 20 arestas (adversario triangulo) | n 200 | pedacos | ordem | SEL+X | omega - | consultas >20000000000 | estourou | ms 1813572
+ARESTA | juncao de 6 G(30,0.7) sem 20 arestas (adversario cereja) | n 180 | pedacos | ordem | SEL+X | omega - | consultas >20000000000 | estourou | ms 1701972
+ARESTA | juncao de 6 G(40,0.7) sem 20 arestas (adversario triangulo) | n 240 | pedacos | ordem | SEL+X | omega - | consultas >20000000000 | estourou | ms 2280550
+ARESTA | juncao de 6 G(40,0.7) sem 20 arestas (adversario cereja) | n 240 | pedacos | ordem | SEL+X | omega - | consultas >20000000000 | estourou | ms 2503394
+ARESTA | juncao de 6 G(30,0.7) sem 20 arestas (adversario triangulo) | n 180 | pedacos | ordem | SEL+X | omega - | consultas >20000000000 | estourou | ms 2632812
+ARESTA | juncao de 6 plantado(40,0.7,11) sem 20 arestas (adversario cereja) | n 240 | pedacos | ordem | SEL+X | omega - | consultas >20000000000 | estourou | ms 2079392
+ARESTA | juncao de 6 plantado(40,0.7,11) sem 20 arestas (adversario triangulo) | n 240 | pedacos | ordem | SEL+X | omega - | consultas >20000000000 | estourou | ms 2096526
+ARESTA | juncao de 8 G(30,0.7) sem 20 arestas (adversario cereja) | n 240 | pedacos | ordem | SEL+X | omega - | consultas >20000000000 | estourou | ms 1765641
+ARESTA | juncao de 8 G(30,0.7) sem 20 arestas (adversario triangulo) | n 240 | pedacos | ordem | SEL+X | omega - | consultas >20000000000 | estourou | ms 1783326

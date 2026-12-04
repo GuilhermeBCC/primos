@@ -1,0 +1,2 @@
+RESTRICAO N(1): m 893 | λ Ritz 118.2860 | teto certificado 118 | 335172 ms
+RESTRICAO arestas de 1: 893 | λ Ritz restrita: min 117.8816 p10 118.0212 p50 118.0684 p90 118.1088 max 118.1603 | abaixo de 113 pelo Ritz: 0 | Cholesky feitas 0, certificadas 0 (0 ms) | varredura 58506 ms

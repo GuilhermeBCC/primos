@@ -1,0 +1,34 @@
+I n=2 (K_n, x=3): #mono = x^c(F) em 2/2 F; produto Π1/x certo em 2/2 florestas e em 0/0 F com ciclo
+I n=3 (K_n, x=3): #mono = x^c(F) em 8/8 F; produto Π1/x certo em 7/7 florestas e em 0/1 F com ciclo
+I n=4 (K_n, x=3): #mono = x^c(F) em 64/64 F; produto Π1/x certo em 38/38 florestas e em 0/26 F com ciclo
+I n=5 (K_n, x=3): #mono = x^c(F) em 1024/1024 F; produto Π1/x certo em 291/291 florestas e em 0/733 F com ciclo
+n=2 grafos=2
+  W Whitney = particoes: 2/2; N cancelamento medio: cromatico Σ|w_j|/2^m = 1.0000, cliques Σ|c_t|/2^m̄ = —; Σ|w_j| = |P(G,−1)|: 2/2
+  E P = x^(n-m)(x-1)^m: 2 grafos, todos florestas: sim; florestas: 2
+  B P = x^c · Π_blocos P(B)/x: 2/2
+  D conexos (n>=3) que sao 2-conexos: 0/0
+n=3 grafos=8
+  W Whitney = particoes: 8/8; N cancelamento medio: cromatico Σ|w_j|/2^m = 0.9643, cliques Σ|c_t|/2^m̄ = 1.0000; Σ|w_j| = |P(G,−1)|: 8/8
+  E P = x^(n-m)(x-1)^m: 7 grafos, todos florestas: sim; florestas: 7
+  B P = x^c · Π_blocos P(B)/x: 8/8
+  D conexos (n>=3) que sao 2-conexos: 1/4 = 0.2500
+n=4 grafos=64
+  W Whitney = particoes: 64/64; N cancelamento medio: cromatico Σ|w_j|/2^m = 0.8790, cliques Σ|c_t|/2^m̄ = 0.7903; Σ|w_j| = |P(G,−1)|: 64/64
+  E P = x^(n-m)(x-1)^m: 38 grafos, todos florestas: sim; florestas: 38
+  B P = x^c · Π_blocos P(B)/x: 64/64
+  D conexos (n>=3) que sao 2-conexos: 10/38 = 0.2632
+n=5 grafos=1024
+  W Whitney = particoes: 1024/1024; N cancelamento medio: cromatico Σ|w_j|/2^m = 0.7299, cliques Σ|c_t|/2^m̄ = 0.4856; Σ|w_j| = |P(G,−1)|: 1024/1024
+  E P = x^(n-m)(x-1)^m: 291 grafos, todos florestas: sim; florestas: 291
+  B P = x^c · Π_blocos P(B)/x: 1024/1024
+  D conexos (n>=3) que sao 2-conexos: 238/728 = 0.3269
+n=6 grafos=32768
+  W Whitney = particoes: 32768/32768; N cancelamento medio: cromatico Σ|w_j|/2^m = 0.5380, cliques Σ|c_t|/2^m̄ = 0.2187; Σ|w_j| = |P(G,−1)|: 32768/32768
+  E P = x^(n-m)(x-1)^m: 2932 grafos, todos florestas: sim; florestas: 2932
+  B P = x^c · Π_blocos P(B)/x: 32768/32768
+  D conexos (n>=3) que sao 2-conexos: 11368/26704 = 0.4257
+n=7 grafos=2097152
+  W/N: pulado (n > N1)
+  E P = x^(n-m)(x-1)^m: 36961 grafos, todos florestas: sim; florestas: 36961
+  B P = x^c · Π_blocos P(B)/x: 2097152/2097152
+  D conexos (n>=3) que sao 2-conexos: 1014888/1866256 = 0.5438

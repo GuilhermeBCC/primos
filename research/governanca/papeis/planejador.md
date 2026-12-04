@@ -27,7 +27,7 @@ já foi pago. Aceitar é o ato caro; recusar é barato e reversível.
 Você não tem acesso ao resultado da pesquisa e não deve pedir. Você julga a **oportunidade**
 como está escrita — se ela não se sustenta escrita, não vai se sustentar executada.
 
-## 2. As seis perguntas antes de aceitar
+## 2. As sete perguntas antes de aceitar
 
 1. **Os critérios ainda estão vivos diante da evidência já escrita?** Confronte o critério de
    aceitação e o critério de morte com toda medição que a própria oportunidade e o parecer que
@@ -92,6 +92,13 @@ como está escrita — se ela não se sustenta escrita, não vai se sustentar ex
    vira tarefa exploratória cara. Prefira devolvê-la para detalhamento.
 6. **Cabe num ciclo?** Tarefa que não termina numa execução vira tarefa que ninguém termina.
    Fatie antes de criar.
+7. **Qual é o delta sobre o estado da arte, e onde está a fonte?** (só oportunidade `pesquisa`;
+   `AGENTS.md` §2.13). A resposta nomeia o número ou enunciado publicado que muda se a tarefa der
+   certo, a fonte dele e o marcador de leitura da §2.11. Reproduzir ou medir objeto que só o lab
+   define é instrumento: aceite só se disser a que delta serve. Sem delta nomeado, devolva para
+   detalhamento; **você** nomeia o delta com a fonte, ou recusa, sem esperar pelo dono. Ideia
+   do dono entra na fila na frente, sem estas perguntas (§4), e é posicionada na fronteira por
+   quem a recebe, não recusada.
 
 Duas respostas negativas bastam para recusar.
 
@@ -134,7 +141,7 @@ frente da classe 2 até o pulso seguinte registrar ao menos uma. A classe 1 cont
 primeiro — pesquisa sobre base contestada não é pesquisa válida. Fluxo é meio; se só o
 rito anda, a ordem acima está produzindo a falha que ela existia para evitar.
 
-Tarefa criada pelo dono entra **na frente de tudo**, sem passar pelas seis perguntas. Ele é
+Tarefa criada pelo dono entra **na frente de tudo**, sem passar pelas sete perguntas. Ele é
 fonte, não candidato.
 
 **Pausa de plataforma — `DEC-012`, de 2026-10-07 a 2026-10-21, inclusive.** Nesse período:

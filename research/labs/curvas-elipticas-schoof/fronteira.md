@@ -1,0 +1,81 @@
+---
+id: research.labs.curvas-elipticas-schoof.fronteira
+tipo_documento: sintese.nota_tecnica
+estado_documental: rascunho
+autoria: Guilherme Farias Lima
+criado_em: 2026-12-03
+atualizado_em: 2026-12-03
+---
+
+# Fronteira do lab de curvas elípticas: ponte curva → primo → grafo de isogenias
+
+Arquivo exigido por `AGENTS.md` §2.13 (`DEC-015`). Linha nova aberta a pedido do Guilherme em chat, 2026-12-03:
+"uma relação ponte curvas elípticas → primos → grafos", com o grafo de isogenias escolhido por ele. **Leia isto
+antes de ler os resultados.** O que não move um número desta página é **instrumento**, não avanço (§2.13).
+
+## 1. O melhor resultado publicado
+
+Todas as leituras abaixo são `[LIDO — resultado de busca web, só o trecho devolvido; nenhum artigo foi aberto]`.
+Em nenhuma delas se pode afirmar o que o corpo do artigo contém ou deixa de conter (§2.11).
+
+- **Estrutura de vulcão.** Kohel (tese) provou, e Fouquet–Morain usaram no algoritmo SEA, que uma componente ordinária
+  do grafo de ℓ-isogenias sobre F_q, fora de j = 0 e 1728, é um ℓ-vulcão, de profundidade `v_ℓ(f)` com
+  `t² − 4q = f²·d_K`. Fontes: [arXiv:1208.5370](https://arxiv.org/abs/1208.5370) (Isogeny volcanoes) e
+  [Morain, Isogeny volcanoes and the SEA algorithm](https://www.lix.polytechnique.fr/~morain/Articles/Volcano.short.pdf).
+- **Caso supersingular.** O grafo é ℓ+1 regular e Ramanujan (Pizer, 1990, via Deligne); a matriz de adjacência é a
+  matriz de Brandt `B(ℓ)`. Fonte: artigo de enciclopédia
+  [Supersingular isogeny graph](https://en.wikipedia.org/wiki/Supersingular_isogeny_graph) e as teses de Leiden que
+  a busca devolveu. Fonte secundária; o artigo de Pizer não foi encontrado nem aberto.
+- **Fronteira recente achada, não lida:** [arXiv:2512.14469](https://arxiv.org/abs/2512.14469) (Distribution questions
+  for isogeny graphs over finite fields), [arXiv:2210.01086](https://arxiv.org/abs/2210.01086) (inverse volcano
+  problem), [arXiv:2604.11330](https://arxiv.org/abs/2604.11330). Só os títulos foram vistos.
+
+## 2. O problema aberto
+
+Nenhuma fonte desta busca enuncia um problema aberto **sobre a ressonância** `rho(q,d)`. O que a busca não devolveu:
+a análise espectral do vulcão ordinário. A frase de uma fonte, "não devolveu fonte que analise o vão espectral de
+vulcões ordinários", é um resultado da **minha busca**, não uma afirmação sobre a literatura (§2.11).
+
+## 3. Delta alvo
+
+A ponte **como construída reproduz** o teorema de Kohel (instrumento). O enunciado do lab que ela põe em teste é
+outro: **"`rho(q,d) > 1 ⇔ (d/q) = +1`"** (`lab.md`, Objeto). Sob a hipótese de que o Frobenius equidistribui em
+`(O_K/q)^*`, a contagem dá `rho = q(2q−3)/(q−1)²` (q decomposto), `q/(q²−1)` (inerte) e `q/(q−1)` (**ramificado**).
+O ramificado fica **acima de 1** com `(d/q) = 0`. O delta alvo é, portanto:
+
+> Enunciado do lab muda de "⇔ `(d/q)=+1`" para a trinca acima, **com prova**, ou o enunciado do lab sobrevive a
+> `q | d` por razão que esta contagem não vê.
+
+Isto move um **enunciado do lab**, não um número do estado da arte publicado. É provável que a trinca seja
+conhecida na literatura da conjectura de Koblitz (imagem de Galois mod q de curvas CM). Isto é **lembrança, não
+leitura**: nenhuma fonte foi aberta. Até a precedência ser conferida, o resultado é **instrumento**.
+
+## 4. Prazo de delta
+
+2026-12-17. Se até lá a precedência estiver achada e a trinca for resultado conhecido, a linha fecha como
+instrumento, com registro no histórico. A busca de precedência é a primeira tarefa e vem antes de qualquer extensão do
+experimento (§2.13: precedente achado depois é defeito de processo).
+
+## 5. Precedência conferida (2026-12-03, subagente `explorador`, 3 consultas de busca)
+
+**Conclusão: forma próxima conhecida.** Para `q` decomposto e `q` inerte, a trinca já está implícita em Zywina,
+[arXiv:0909.5280](https://arxiv.org/abs/0909.5280) (cabeçalho e Prop. 2.8 conferidos por `grep` no texto extraído do PDF), fator local da Prop. 2.8 (caso CM, contagem em `(O_F/ℓ)^×`).
+`[LIDO — §2.3 (Prop. 2.7 e 2.8), §7 e §9.2; o resto do corpo não foi lido]`. A extração do PDF saiu parcialmente
+ilegível: o subagente refez a conta dos dois casos e ela coincide com a trinca (`(2ℓ−3)/(ℓ−1)²` e `1/(ℓ²−1)`, antes de
+multiplicar por `q`). Isso é conferência do subagente, não leitura da fórmula impressa.
+
+- **Diferença nomeada.** Zywina dá a proporção do evento complementar (`N(1−a)` unidade), sem multiplicar por `q`, e
+  vale sob a hipótese de imagem de Galois cheia. Para `ℓ` que divide o discriminante ou o condutor ele exclui o primo da
+  Prop. 2.8 e calcula curva a curva (faz `ℓ=2` em `y²=x³−x`).
+- **Ramificado.** `q/(q−1)` não foi achado impresso nas seções lidas. É a conta do subagente em `F_ℓ[ε]/ε²`, igual à
+  minha. Afirmação de ausência: **não sustentada** (corpo de Zywina fora das seções citadas, Cojocaru 2003 e Koblitz 1988
+  não lidos).
+- **Aviso para o meu resultado.** Para `q | d` a equidistribuição pode falhar, e `rho` passa a depender da curva
+  `Q`-racional (a medida usa uma gêmea por `j`). O acordo de até 1,20 desvio com `p ≤ 3000` não cobre a imagem exata.
+- **Vãos de literatura (§2.11):** Cojocaru, Trans. AMS 2003 (o AMS não abriu [relato: subagente explorador]; só trecho de busca), Gupta–Murty,
+  Lang–Trotter CM, Koblitz 1988, Kohel (vulcão e `v_2(f)`). Nenhum aberto.
+
+**Efeito no delta (§3).** O enunciado do lab só muda de forma nova para o caso **ramificado**, e ali o resultado depende
+da imagem de Galois exata de cada curva. As frações decomposto e inerte ficam como **instrumento** (reprodução de
+literatura). A OP-1055 continua aberta, com a pergunta reduzida: o lab restringe `q ∤ d`, e o que a imagem exata dá
+em `q | d`, curva a curva.

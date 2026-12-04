@@ -4,7 +4,7 @@ tipo_documento: governanca.decisao
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-11-28
-atualizado_em: 2026-11-28
+atualizado_em: 2026-12-02
 ---
 
 # Decisões do dono
@@ -205,3 +205,47 @@ um quarto ator acha nela um defeito de mérito que os três deviam ter visto.
 
 **Implementação:** pelo rito, numa tarefa a partir de `OP-1029` (código em
 `catraca-normativa.js` e texto em `FLUXO.md` §1 e §14).
+
+## DEC-015 — estado da arte primeiro: progresso se mede contra a fronteira publicada (2026-12-02)
+
+O dono, verbatim, em chat (2026-12-02, registrado em `OP-1051`): *"Não tem motivos para esse
+projeto, depois de tanto tempo, não ter uma progresso sequer.. o progresso é só pegar algo que
+nunca foi feito e tentar (temos um resultado novo)... o que estamos fazendo nesse projeto está
+errado temos que ter diretrizes melhores, alinhamentos que não deixe redescobrir a roda, temos
+que pegar o estado da arte e buscar um progresso"*.
+
+**O que fica decidido:** vale `AGENTS.md` §2.13.
+
+- Progresso é só o que muda o estado da arte publicado: resolver ou refutar enunciado que fonte
+  publicada declara aberto; melhorar número publicado contra o melhor valor publicado; prova nova
+  ou contraexemplo para afirmação publicada. Reproduzir, reformular ou medir objeto que só o lab
+  define é instrumento.
+- Nenhuma linha de pesquisa começa sem `fronteira.md` (melhor resultado publicado com marcador da
+  §2.11, problema aberto como a fonte o enuncia, delta alvo, prazo de delta). Ideia do dono é
+  posicionada na fronteira, não recusada.
+- A busca externa vem antes do experimento; precedente achado depois é defeito de processo
+  (oportunidade `defeito`). Prazo vencido sem mover número da fronteira: a linha fecha ou troca
+  de alvo, com registro.
+- Linha nova escreve a fronteira antes do primeiro experimento; linha viva, na próxima sessão que
+  tocar nela. Nenhum lab para por isso.
+
+**O que não muda:** as quatro condições de `AGENTS.md` §2.5 e a lista da §2.12. Nada passa a
+esperar pelo dono: o delta é nomeado pelo papel competente (planejador, diretor,
+`agente-cientifico`).
+
+**Diretriz 2:** serve à diretriz 1 porque pesquisa de ponta é mover o estado da arte, e o fluxo
+media rito e correção, não distância até a fronteira: medido em `OP-1051`, Hoede-Li entrou no lab de
+clique 11 dias depois da abertura, Krpan-Povh 26 dias depois, e C-100, C-101 e C-105 eram o
+Teorema 1 de Zagier 2017, achado só em 2026-12-02. Serve à diretriz 3 porque o delta é nomeado por
+papel, sem decisão humana para abrir linha.
+
+**O risco, dito:** a fronteira vira mais um rito preenchido sem leitura (delta genérico, marcador
+de leitura copiado). Linha nova que só faz sentido por medida interna pode ser barrada por falta
+de delta publicado, e o custo disso é pesquisa exploratória que a regra empurra para "instrumento".
+**Como saber se falhou:** uma linha nova abre sem `fronteira.md`; um precedente publicado aparece
+depois do primeiro experimento sem oportunidade `defeito`; ou, passados os prazos, nenhuma
+fronteira teve número movido e nenhuma linha fechou ou trocou de alvo.
+
+**Implementação:** `T-319`, a partir de `OP-1051` (texto em `AGENTS.md` §2.13, `FLUXO.md` §1,
+`diretor.md` §2, `planejador.md` §2 e `agente-cientifico.md` §0.2). Cobrança em código fica em
+oportunidade própria.

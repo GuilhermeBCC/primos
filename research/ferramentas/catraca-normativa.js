@@ -47,7 +47,7 @@
 const crypto = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
-const { localizarDeclaracaoJs, mascararNaoCodigo } = require("./extrair-declaracao-js.js");
+const { mascararNaoCodigo } = require("./extrair-declaracao-js.js");
 
 // Os tres niveis da escala. Só o 3 tem cobrança de código nesta entrega; 2 e 1 estão
 // declarados e cobrados pelo rito que já existe (`tarefas.js`: executor, crítico e
@@ -124,12 +124,20 @@ const ANCORAS = [
   // duas linhas o preflight deixaria de rodar `research:testes-quorum` sem que nada reprovasse. ---
   { id: "mecanismo-preflight-testes-quorum", superficie: "o próprio mecanismo", arquivo: "package.json", texto: '"research:preflight": "npm run research:validate && npm run research:superficies && npm run research:testes-quorum",', linhaInteira: true },
   { id: "mecanismo-script-testes-quorum", superficie: "o próprio mecanismo", arquivo: "package.json", texto: '"research:testes-quorum": "node --test --test-name-pattern=\\"T-196|DEC-014|T-313|T-314|T-317|o quorum conta\\" research/testes/catraca-normativa.test.js research/testes/linhagem-rotulo.test.js",', linhaInteira: true },
+
+  // --- superficie 7 (T-318, OP-1040): o gate TAP dos testes de quorum. A lista de testes esperados
+  // (TESTES_QUORUM) e o corpo do gate ganham digesto em CORPOS_GUARDADOS; estas tres ancoras guardam
+  // o que o digesto nao ve: a CHAMADA da conferencia estatica, a CHAMADA do gate no preflight e a
+  // pertenca do arquivo do gate ao nivel 3 (arquivo sem ancora nao conta como nivel 3 em tarefas.js). ---
+  { id: "mecanismo-conferir-testes-quorum", superficie: "o próprio mecanismo", arquivo: "research/ferramentas/catraca-normativa.js", texto: "const testesQuorumConferidos = copiaDoRepositorio ? conferirTestesQuorum(projectRoot, faltando) : 0;", linhaInteira: true },
+  { id: "mecanismo-superficies-gate-quorum", superficie: "o próprio mecanismo", arquivo: "research/ferramentas/guardas-superficie.js", texto: "return require(\"./gate-testes-quorum.js\").rodarEImprimir(root);", linhaInteira: true },
+  { id: "mecanismo-gate-quorum-corpo", superficie: "o próprio mecanismo", arquivo: "research/ferramentas/gate-testes-quorum.js", texto: "function conferirSaidaTap(saida, esperados)" },
 ];
 
 // Invariante de contagem. Apagar entradas da lista sem baixar esta constante reprova; baixar
 // a constante e uma edicao deste arquivo, que e nivel 3 e paga o quorum mais caro. Codigo nao
 // faz mais do que isso, e a entrega diz isso por escrito.
-const ANCORAS_MINIMAS = 32;
+const ANCORAS_MINIMAS = 35;
 
 // Os arquivos que carregam âncora. É superconjunto de `ARQUIVOS_N3` desde T-177, porque o
 // ponto de chamada do quorum mora em `tarefas.js`. `ARQUIVOS_N3` continua sendo a lista dos
@@ -175,7 +183,7 @@ const EXCECOES_MARCADOR = [];
 // caracteres normalizados) e digest do conteúdo da lista, repetido no arquivo de teste — que
 // também é nível 3. Rebaixar as âncoras passa a exigir dois arquivos, e é esse o preço.
 const TAMANHO_MINIMO_ANCORA = 24;
-const ANCORAS_SHA256 = "069fcae65ea9954d932364e06ac36db1745c2826d973dfcf05f928c8723da3ea";
+const ANCORAS_SHA256 = "91c0da9e58a622f443291f48ed39368ae29996660f1c31ed0f59bd4d483e1b5e";
 
 // T-317 (OP-1035) — o CORPO de quem decide o quorum de nivel 3. As ancoras acima guardam a
 // assinatura (`function exigirQuorumNivel3(...)`) e a linha de chamada; T-316 mediu que `return
@@ -200,7 +208,8 @@ const ANCORAS_SHA256 = "069fcae65ea9954d932364e06ac36db1745c2826d973dfcf05f928c8
 // `research:testes-quorum`) pegam o comportamento.
 const CORPOS_GUARDADOS = [
   { arquivo: "research/ferramentas/tarefas.js", nomes: ["exigirQuorumNivel3", "exigirCatracaNivel3", "janelaNivel3", "arquivosNivel3Tocados", "fotografiaAncorados", "parsePares", "sha256", "raizAbsoluta"] },
-  { arquivo: "research/ferramentas/catraca-normativa.js", nomes: ["NIVEIS", "ARQUIVOS_ANCORADOS", "LINHAGENS_QUE_SAO_PAPEL", "transicaoComPapel", "rotuloDe", "ehNomeDePapel", "linhagensDaTarefa", "noEscopo"] },
+  { arquivo: "research/ferramentas/catraca-normativa.js", nomes: ["NIVEIS", "ARQUIVOS_ANCORADOS", "LINHAGENS_QUE_SAO_PAPEL", "transicaoComPapel", "rotuloDe", "ehNomeDePapel", "linhagensDaTarefa", "noEscopo", "TESTES_QUORUM", "PADRAO_TESTE_PERDOADO", "conferirTestesQuorum"] },
+  { arquivo: "research/ferramentas/gate-testes-quorum.js", nomes: ["conferirSaidaTap", "rodarGate", "rodarEImprimir"] },
 ];
 const CORPOS_DIGESTOS = {
   "research/ferramentas/tarefas.js#exigirQuorumNivel3": "62e9439acbda0b12a450f3250b085b3d77621a0c14e4df8b7f9b89c0c7f8ffa2",
@@ -219,30 +228,101 @@ const CORPOS_DIGESTOS = {
   "research/ferramentas/catraca-normativa.js#ehNomeDePapel": "6a4920e2b22e004ea191a7b3cbae37563ce78ac388b4acdcfbc9be9acb262228",
   "research/ferramentas/catraca-normativa.js#linhagensDaTarefa": "63af3df5d4371129395544f22bb8185a955699243f0a2b22c83119e9ab5a4bac",
   "research/ferramentas/catraca-normativa.js#noEscopo": "b998cde45069a16f516b35f50f966e18a2ec4199372b48a7190b37708e72d2ec",
+  "research/ferramentas/catraca-normativa.js#TESTES_QUORUM": "bdb81fc503e05d322570b5cee3eafb503a5077a5e21a3322b43efa2c76bdda0e",
+  "research/ferramentas/catraca-normativa.js#PADRAO_TESTE_PERDOADO": "edeb50df496781419298c2f4c7db99e0aec7a560b08ee9a9fa62508d924913c0",
+  "research/ferramentas/catraca-normativa.js#conferirTestesQuorum": "b5717e1571dbe5e617c4a6810ff1f6e1016145e38d3ae793837eda3d32f45012",
+  "research/ferramentas/gate-testes-quorum.js#conferirSaidaTap": "ec308273d161df9dbacb660e2ccbec155a1b21f489b33d36ba28ab1b3965cedd",
+  "research/ferramentas/gate-testes-quorum.js#rodarGate": "281ce618be2bb89a55c0582220cf5bbe34816ce8b821d0d45dfd2ec2e9ded7cf",
+  "research/ferramentas/gate-testes-quorum.js#rodarEImprimir": "523f8f635fc33b8343cfadda6a2b5c923efcf943840e0ff018fee4289066bad9",
 };
-const CORPOS_SHA256 = "e45a70c519b6bf6c7127b2f60b6d24c47f9a73f2f322f4322f49a6eb9cef6352";
+const CORPOS_SHA256 = "9d8fd17b19683e0ad598ff0f2f94682767809795c2e7be636e51aee143640a25";
+
+// T-318 (OP-1040) — os testes de quorum que o gate de preflight TEM de ver executados, por nome
+// completo e por arquivo. O gate velho (`research:testes-quorum`, filtro por nome) sai 0 com
+// teste pulado e com teste que sumiu; o gate novo (`gate-testes-quorum.js`, TAP) exige cada
+// nome desta lista executado e `ok`, e `conferirTestesQuorum` (aqui, sem rodar nada) exige que
+// cada nome ainda esteja declarado UMA vez como `test("...")` e que o arquivo nao tenha
+// skip/todo/only. A lista esta em CORPOS_GUARDADOS: tirar um nome muda o digesto, a tabela e o
+// espelho no teste. Teste de quorum novo entra aqui, e entrar aqui e edicao de nivel 3.
+// O LIMITE, DITO SEM EUFEMISMO (`research/tarefas/T-318/outbox/resultado.md`, secao 5): a lista
+// mora neste arquivo. Quem reescreve o corpo, APAGA os testes que o seguram, tira os nomes desta
+// lista e recalcula tabela e espelho num ato so passa; o quorum de 3 linhagens e o que o segura.
+const TESTES_QUORUM = [
+  { arquivo: "research/testes/catraca-normativa.test.js", nomes: [
+    "T-177: o quorum conta so transicao que carrega papel, e a transicao pendente entra",
+    "T-196 rota A: edicao real de AGENTS.md com mtime rebobinado por utimesSync nao dispensa o quorum de nivel 3",
+    "T-196 rota B: edicao de nivel 3 na rodada 1, devolucao e reexecucao sem retocar nao dispensa o quorum",
+    "T-196 nao-regressao: tarefa que nao toca arquivo ancorado continua fechando com uma linhagem pela CLI",
+    "T-317 (a): exigirQuorumNivel3 devolvendo null na primeira linha reprova, com as duas ancoras de chamada de pe (QC/QF)",
+    "T-317 (b): NIVEIS[3].quorum de 3 para 1 reprova (QD)",
+    "T-317 (c): linhagensDaTarefa que conta o executor tres vezes reprova (QE)",
+    "T-317 (d): ehNomeDePapel, transicaoComPapel, janelaNivel3 e arquivosNivel3Tocados tambem decidem o quorum, e noEscopo (que faria conferir sair vazio) tambem reprovam",
+    "T-317 (e): segunda declaracao da mesma funcao (hoisting: a ultima vence em execucao) reprova",
+    "T-317 (f): NIVEIS[3].quorum mudado EM EXECUCAO (depois da declaracao) reprova a conferencia viva",
+    "T-317 (g): controle — edicao legitima fora dos corpos guardados (comentario e funcao nova em tarefas.js) continua passando",
+    "T-317 (h): o digesto dos corpos bate com a arvore real e esta espelhado neste arquivo",
+    "T-317 (i): o preflight roda os testes de quorum, e o filtro por nome ainda os seleciona",
+    "T-317 (j): quorum atingido (3 rotulos) mas catraca reprovando a arvore: concluida recusa com CATRACA_N3_REPROVADA",
+    "T-318 (a): test.skip, test.todo, test.only, {skip}, {todo} e t.skip() em teste de quorum reprovam na catraca (QI)",
+    "T-318 (b): teste de quorum removido, renomeado ou com o arquivo ausente reprova e nomeia o teste",
+    "T-318 (c): a lista de testes de quorum e a guardada, e a conferencia le a lista inteira numa arvore intacta (controle)",
+    "T-318 (d): teste novo que o filtro do gate seleciona e a lista nao nomeia reprova (a lista nao envelhece calada)",
+    "T-318 (e): conferirSaidaTap exige cada nome esperado executado, sem skip, todo, fail, cancelled e com a contagem",
+    "T-318 (f): rodarGate executa node --test de verdade: pulado, ausente e verde (arquivos de teste de mentira)",
+    "T-318 (g): o preflight chama o gate TAP (via research:superficies) e a catraca guarda a chamada, o corpo do gate e a lista",
+  ] },
+  { arquivo: "research/testes/linhagem-rotulo.test.js", nomes: [
+    "DEC-014 (a): tres rotulos de subagente distintos nas tres transicoes com papel dao 3 linhagens",
+    "DEC-014 (b): o mesmo rotulo em tres transicoes conta 1",
+    "DEC-014 (c): nome de papel puro nao conta e aparece em nomeDePapel",
+    "T-313 (d): `Crítico` com acento vai para nomeDePapel e nao conta",
+    "T-313 (e): sub-critico vai para nomeDePapel e nao conta",
+    "T-313 (f): sub-orq-a e orq-a contam 2 linhagens distintas",
+    "T-313 (g): o mesmo rotulo com e sem acento conta 1",
+    "T-314 (h): sub-sub-critico e sub- vao para nomeDePapel e nao contam; sub-sub-orq-a conta como linhagem propria",
+  ] },
+];
+
+// `.skip`, `.todo` e `.only` em codigo (strings e comentarios mascarados), opcao `skip:`/`todo:`/`only:`
+// e acesso por colchete ao `test`. E um filtro de texto, e o gate TAP e a segunda perna: um teste
+// pulado por forma que este padrao nao ve (alias, condicao em tempo de execucao) aparece como
+// `# SKIP` no TAP.
+const PADRAO_TESTE_PERDOADO = /\b(?:test|it|describe|suite)\s*\.\s*(?:skip|todo|only)\b|\.\s*(?:skip|todo)\s*\(|\b(?:skip|todo|only)\s*:|\b(?:test|it|describe|suite)\s*\[/;
 
 const sha256Texto = (texto) => crypto.createHash("sha256").update(texto, "utf8").digest("hex");
 
 // Declaracao por nome, em codigo (comentario/string mascarados), contada: duas declaracoes do
 // mesmo nome sao o contorno do hoisting — a ultima vence em execucao e o extrator acharia a
-// primeira.
-function declaracoesDe(fonte, nome) {
+// primeira. A mascara de cada arquivo e calculada UMA vez por conferencia: mascarar um arquivo de
+// 117 KB por nome e por passo custou ~592 ms por `conferir` (medido: `conferir(".")` 20 vezes).
+function declaracoesDe(mascara, nome) {
   const n = nome.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const padrao = new RegExp(`^(?:async\\s+)?function\\s+${n}\\s*\\(|^(?:const|let|var)\\s+${n}\\s*=`, "gm");
-  return [...mascararNaoCodigo(fonte).matchAll(padrao)].length;
+  return [...mascara.matchAll(padrao)].length;
 }
 
 // O extrator canonico (`extrair-declaracao-js.js`) acha o `{` do corpo com `indexOf("{")` logo
 // depois do nome, e para `function f(a, b = {}) {` casa o `{}` do parametro padrao: o texto
 // extraido acaba em `b = {}` e o corpo NAO entra (medido em T-317 sobre `linhagensDaTarefa`:
-// reescrever o corpo nao mudava o digesto). Para `function` esta guarda pula primeiro a lista
-// de parametros por parenteses e so entao casa as chaves; `const` continua pelo extrator.
-function localizarDeclaracao(fonte, nome) {
+// reescrever o corpo nao mudava o digesto; `OP-1038`). Para `function` esta busca pula primeiro a
+// lista de parametros por parenteses e so entao casa as chaves; para `const|let|var` faz o mesmo
+// que o extrator (ate o `;` de profundidade zero), sobre a mesma mascara.
+function localizarDeclaracao(fonte, mascara, nome) {
   const n = nome.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const f = new RegExp(`^(?:async\\s+)?function\\s+${n}\\s*\\(`, "m").exec(fonte);
-  if (!f) return localizarDeclaracaoJs(fonte, nome);
-  const mascara = mascararNaoCodigo(fonte);
+  const f = new RegExp(`^(?:async\\s+)?function\\s+${n}\\s*\\(`, "m").exec(mascara);
+  if (!f) {
+    const c = new RegExp(`^(?:const|let|var)\\s+${n}\\s*=`, "m").exec(mascara);
+    if (!c) return null;
+    let ch = 0, pa = 0, co = 0;
+    for (let i = c.index + c[0].length; i < mascara.length; i += 1) {
+      const x = mascara[i];
+      if (x === "{") ch += 1; else if (x === "}") ch -= 1;
+      else if (x === "(") pa += 1; else if (x === ")") pa -= 1;
+      else if (x === "[") co += 1; else if (x === "]") co -= 1;
+      if (x === ";" && ch === 0 && pa === 0 && co === 0) return { inicio: c.index, fim: i + 1, texto: fonte.slice(c.index, i + 1) };
+    }
+    return null;
+  }
   let i = f.index + f[0].length, pa = 1;
   for (; i < mascara.length && pa > 0; i += 1) { if (mascara[i] === "(") pa += 1; else if (mascara[i] === ")") pa -= 1; }
   const abre = mascara.indexOf("{", i);
@@ -262,11 +342,12 @@ function digestoDosCorpos(projectRoot) {
   for (const { arquivo, nomes } of CORPOS_GUARDADOS) {
     const alvo = path.join(projectRoot, arquivo);
     const fonte = fs.existsSync(alvo) ? fs.readFileSync(alvo, "utf8").replace(/\r\n/g, "\n") : null;
+    const mascara = fonte === null ? "" : mascararNaoCodigo(fonte);
     for (const nome of nomes) {
       const chave = `${arquivo}#${nome}`;
       if (fonte === null) { problemas.push({ chave, nome, motivo: `arquivo ${arquivo} ausente: o corpo de '${nome}' nao pode ser conferido` }); continue; }
-      const quantas = declaracoesDe(fonte, nome);
-      const achada = localizarDeclaracao(fonte, nome);
+      const quantas = declaracoesDe(mascara, nome);
+      const achada = localizarDeclaracao(fonte, mascara, nome);
       if (quantas !== 1 || !achada) { problemas.push({ chave, nome, motivo: `'${nome}' tem ${quantas} declaracao(oes) em ${arquivo} (exigida exatamente 1) e ${achada ? "o extrator a achou" : "o extrator NAO a achou"}` }); continue; }
       itens.push({ chave, nome, sha: sha256Texto(achada.texto) });
     }
@@ -474,6 +555,42 @@ function conferirCorpos(projectRoot, faltando) {
   }
 }
 
+// T-318: a conferencia ESTATICA dos testes de quorum, sem rodar nada (roda em `conferir`, ou seja
+// no preflight e em `concluida` quando a entrega tocou nivel 3). Cada nome de TESTES_QUORUM tem de
+// estar declarado UMA vez como `test("nome"` no arquivo; o arquivo nao pode ter skip/todo/only em
+// codigo; e todo teste que o filtro de package.json seleciona tem de estar na lista (a lista nao
+// envelhece calada). Devolve quantos nomes conferiu.
+function conferirTestesQuorum(projectRoot, faltando) {
+  let conferidos = 0;
+  const declarados = new Set();
+  const naLista = new Set(TESTES_QUORUM.flatMap((x) => x.nomes));
+  for (const { arquivo, nomes } of TESTES_QUORUM) {
+    const alvo = path.join(projectRoot, arquivo);
+    if (!fs.existsSync(alvo)) { faltando.push({ id: "testes-quorum:arquivo", arquivo, motivo: `arquivo de teste de quorum ausente: os ${nomes.length} testes da lista (${nomes[0]} ...) nao existem` }); continue; }
+    const fonte = fs.readFileSync(alvo, "utf8").replace(/\r\n/g, "\n");
+    const perdoado = PADRAO_TESTE_PERDOADO.exec(mascararNaoCodigo(fonte));
+    if (perdoado) faltando.push({ id: "testes-quorum:perdoado", arquivo, motivo: `'${perdoado[0]}' em codigo: teste pulado, adiado ou exclusivo sai do gate de quorum sem ficar vermelho` });
+    for (const m of fonte.matchAll(/^test\("([^"]+)"/gm)) declarados.add(m[1]);
+    for (const nome of nomes) {
+      const literal = JSON.stringify(nome).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const quantas = [...fonte.matchAll(new RegExp(`^test\\(${literal}`, "gm"))].length;
+      if (quantas !== 1) faltando.push({ id: "testes-quorum:ausente", arquivo, motivo: `o teste de quorum '${nome}' tem ${quantas} declaracao(oes) em ${arquivo} (exigida exatamente 1): removido, renomeado ou duplicado` });
+      else conferidos += 1;
+    }
+  }
+  const pkgPath = path.join(projectRoot, "package.json");
+  if (fs.existsSync(pkgPath)) {
+    let cmd = "";
+    try { cmd = (JSON.parse(fs.readFileSync(pkgPath, "utf8")).scripts || {})["research:testes-quorum"] || ""; } catch { cmd = ""; }
+    const padrao = (cmd.match(/--test-name-pattern="([^"]+)"/) || [])[1];
+    if (padrao) {
+      const re = new RegExp(padrao);
+      for (const nome of declarados) if (re.test(nome) && !naLista.has(nome)) faltando.push({ id: "testes-quorum:fora-da-lista", arquivo: "package.json", motivo: `o filtro de research:testes-quorum seleciona '${nome}' e TESTES_QUORUM nao o nomeia: teste de quorum fora da lista nao e cobrado` });
+    }
+  }
+  return conferidos;
+}
+
 function conferir(projectRoot) {
   const faltando = [];
   // T-317: a conferencia dos corpos vem ANTES de `noEscopo` e nao depende dele. Reescrever
@@ -482,7 +599,8 @@ function conferir(projectRoot) {
   // e refeita aqui sem chamar a funcao guardada.
   const copiaDoRepositorio = fs.existsSync(path.join(projectRoot, "AGENTS.md")) || fs.existsSync(path.join(projectRoot, ".git"));
   if (copiaDoRepositorio) conferirCorpos(projectRoot, faltando);
-  if (!noEscopo(projectRoot)) return { ok: faltando.length === 0, faltando, conferidas: 0, escopo: "fora" };
+  const testesQuorumConferidos = copiaDoRepositorio ? conferirTestesQuorum(projectRoot, faltando) : 0;
+  if (!noEscopo(projectRoot)) return { ok: faltando.length === 0, faltando, conferidas: 0, escopo: "fora", testesQuorumConferidos };
   if (ANCORAS.length < ANCORAS_MINIMAS) {
     faltando.push({ id: "invariante-contagem", arquivo: "research/ferramentas/catraca-normativa.js", motivo: `a lista tem ${ANCORAS.length} ancoras e ANCORAS_MINIMAS exige ${ANCORAS_MINIMAS}` });
   }
@@ -554,7 +672,7 @@ function conferir(projectRoot) {
     const achadas = ocorrencias(normalizar(ancora.texto), normalizar(escopoTexto));
     if (achadas < minimo) faltando.push({ id: ancora.id, arquivo: ancora.arquivo, superficie: ancora.superficie, motivo: `ancora presente ${achadas}x${janela ? " na janela da secao" : ""}, exigido ${minimo}x`, texto: ancora.texto });
   }
-  return { ok: faltando.length === 0, faltando, conferidas: ANCORAS.length };
+  return { ok: faltando.length === 0, faltando, conferidas: ANCORAS.length, testesQuorumConferidos };
 }
 
 // Adaptador para `validar.js`: empurra cada ancora perdida como erro. A mensagem cita a
@@ -602,4 +720,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { ANCORAS, ANCORAS_MINIMAS, ANCORAS_SHA256, ARQUIVOS_ANCORADOS, ARQUIVOS_N3, CORPOS_DIGESTOS, CORPOS_GUARDADOS, CORPOS_SHA256, EXCECOES_MARCADOR, JANELAS, LINHAGENS_QUE_SAO_PAPEL, MARCADORES_ANULACAO, NIVEIS, TAMANHO_MINIMO_ANCORA, conferir, conferirCatraca, digestoDasAncoras, digestoDosCorpos, janelaDe, linhagemDe, linhagensDaTarefa, marcadoresNaJanela, noEscopo, normalizar, semAcentos, transicaoComPapel };
+module.exports = { ANCORAS, ANCORAS_MINIMAS, ANCORAS_SHA256, ARQUIVOS_ANCORADOS, ARQUIVOS_N3, CORPOS_DIGESTOS, CORPOS_GUARDADOS, CORPOS_SHA256, EXCECOES_MARCADOR, JANELAS, LINHAGENS_QUE_SAO_PAPEL, MARCADORES_ANULACAO, NIVEIS, TAMANHO_MINIMO_ANCORA, TESTES_QUORUM, conferir, conferirTestesQuorum, conferirCatraca, digestoDasAncoras, digestoDosCorpos, janelaDe, linhagemDe, linhagensDaTarefa, marcadoresNaJanela, noEscopo, normalizar, semAcentos, transicaoComPapel };

@@ -11,7 +11,7 @@ Guilherme Farias Lima.**
 | `research/governanca/FLUXO.md` | como o trabalho anda: papéis, separação de atores, ciclo da tarefa, oportunidades, histórico, escrita, legado, mudança de norma | todo agente que orquestra |
 | `research/governanca/papeis/<papel>.md` | como fazer o trabalho de um papel | o subagente que atua naquele papel |
 
-`research/governanca/DECISOES.md` é o registro das decisões do dono (`DEC-001` a `DEC-013`):
+`research/governanca/DECISOES.md` é o registro das decisões do dono (`DEC-001` a `DEC-015`):
 o que cada uma decidiu e o que ainda vale. A regra viva já está nos três arquivos acima; o
 registro diz de onde ela veio. `research/governanca/piloto-frente-admitida.md` não é norma: é
 estado lido por `despertar.js` (`DEC-008`).
@@ -219,6 +219,54 @@ enfraquecer qualquer item desta lista é a mesma falha da §2.5: a alteração �
 primeira providência. A lacuna é esta: a proteção também é norma, e a norma é editável pelo
 fluxo. Isto vale para este parágrafo também: a cláusula que declara a lacuna é removível pelo
 mesmo ato que a lacuna permite, e por isso mora aqui, sob a catraca.
+
+### 2.13 Estado da arte primeiro: progresso se mede contra a fronteira publicada
+
+**O que conta como progresso.** Só o que muda o estado da arte publicado:
+
+- resolver ou refutar enunciado que fonte publicada declara aberto;
+- melhorar número publicado — cota, constante, valor exato, recorde, tempo em benchmark
+  reconhecido — contra o melhor valor publicado;
+- prova nova ou contraexemplo para afirmação publicada.
+
+Reproduzir, reformular ou medir objeto que só o lab define é **instrumento**. Registra-se como
+instrumento, nunca como avanço.
+
+**Fronteira antes do experimento.** Nenhuma linha de pesquisa começa sem arquivo de fronteira:
+lab, tarefa ou exploração em chat, ideia do dono incluída. O arquivo (`fronteira.md`, na pasta do
+lab ou da tarefa; exploração em chat grava no lab a que pertence) traz:
+
+1. o melhor resultado publicado, com o marcador de leitura da §2.11;
+2. o problema aberto, como a fonte o enuncia;
+3. o **delta alvo**: que número ou enunciado do estado da arte muda se a linha der certo;
+4. o **prazo de delta**: até quando a linha tenta mover esse número.
+
+Sem delta nomeado, a linha não abre. A ideia do dono **não é recusada**: é posicionada na
+fronteira antes de ser testada, por quem a recebe, sem esperar por ele. O papel competente
+nomeia o delta e registra o critério (§2.12).
+
+**Busca externa antes.** A busca na literatura publicada vem antes do primeiro experimento, e
+não depois. Precedente achado depois do trabalho feito é defeito de processo: registra-se como
+oportunidade `defeito` (§2.9).
+
+**Prazo.** Linha que vence o prazo sem mover nenhum número da fronteira fecha ou troca de alvo,
+com registro no histórico. Resultado negativo bem-feito continua sendo resultado: o que fecha é a
+linha, não a honestidade do que ela mediu.
+
+**Linha nova e linha viva.** Linha nova escreve a fronteira antes do primeiro experimento. Linha
+viva escreve a fronteira na próxima sessão de trabalho que tocar nela, e nenhum lab para até
+lá.
+
+**Por que existe.** O dono, em 2026-12-02: *"temos que pegar o estado da arte e buscar um
+progresso"* (`DEC-015`). O defeito foi medido (`OP-1051`): o lab de clique abriu em 2026-10-29
+e conferiu precedência depois dos experimentos; Hoede-Li 1994 entrou 11 dias depois e
+Krpan-Povh (arXiv:2607.11726), que já tem o método do lab, 26 dias depois (`git log
+--diff-filter=A` e `git log -S Hoede` sobre `research/labs/clique-maximo-espacos`). C-100,
+C-101 e C-105 são o Teorema 1 de Zagier 2017, achado só em 2026-12-02. Nos dossiês de
+`research/evidencias/brain/`, 69 de 77 têm `originalidade: nao_avaliada` (`grep -h -E
+"^originalidade:" research/evidencias/brain/*/evidencia.md | sort | uniq -c`). **Como saber se
+falhou:** uma linha nova abre sem `fronteira.md`, ou um precedente publicado aparece depois do
+primeiro experimento sem oportunidade `defeito` registrada.
 
 ---
 

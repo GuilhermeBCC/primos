@@ -1,0 +1,15 @@
+✔ T-318 (a): test.skip, test.todo, test.only, {skip}, {todo} e t.skip() em teste de quorum reprovam na catraca (QI) (3125.8117ms)
+✔ T-318 (b): teste de quorum removido, renomeado ou com o arquivo ausente reprova e nomeia o teste (1344.2553ms)
+✔ T-318 (c): a lista de testes de quorum e a guardada, e a conferencia le a lista inteira numa arvore intacta (controle) (485.5121ms)
+✔ T-318 (d): teste novo que o filtro do gate seleciona e a lista nao nomeia reprova (a lista nao envelhece calada) (366.7102ms)
+✔ T-318 (e): conferirSaidaTap exige cada nome esperado executado, sem skip, todo, fail, cancelled e com a contagem (3.7303ms)
+✔ T-318 (f): rodarGate executa node --test de verdade: pulado, ausente e verde (arquivos de teste de mentira) (1223.9566ms)
+✔ T-318 (g): o preflight chama o gate TAP (via research:superficies) e a catraca guarda a chamada, o corpo do gate e a lista (1696.5522ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8474.6083

@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-317
-estado_operacional: executando
+estado_operacional: concluida
 papel: planejador
 classe: plataforma
 prioridade: 1
 criterio_de_morte: Morre se, reexecutado exp-quorum-e-laco.js na copia com o conserto, qualquer um de LC, QC, QD, QE ou QF ainda for aceito, ou se Q0 deixar de ser aceito, ou se alguma ancora existente de ANCORAS sair ou for afrouxada, ou se o teste novo (escrito antes) passar tambem contra o codigo atual de tarefas.js e catraca-normativa.js (nao falha antes, logo nao prova nada), ou se o gate que pega a regressao dos testes de quorum nao rodar no fluxo (preflight ou transicao). Morre tambem se (b) ficar sem criterio escrito e sem a medicao de tempo ou a declaracao do preflight como gate.
 criado_em: 2026-11-30T13:36:04.318Z
-atualizado_em: 2026-11-30T13:39:46.808Z
+atualizado_em: 2026-11-30T20:38:02.194Z
 ---
 
 # T-317 — o laco da catraca de nivel 3 fecha so por rotulos: reescrever ancoras, digesto, espelho e quorum num ato passa com 1…

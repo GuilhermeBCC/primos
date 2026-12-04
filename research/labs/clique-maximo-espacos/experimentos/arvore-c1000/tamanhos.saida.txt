@@ -1,0 +1,4 @@
+ordem de degenerescência; limiares: vértice |N+| <= 843 | aresta <= 829 | dsatur até 350
+nós de vértice por destino: {"ramifica":46,"theta":835,"<=112":119}
+vértices que ramificam: 46 | nós de aresta: 39573 | por tamanho: {"601-750":8206,"113-350":12222,"351-600":13120,"<=112":5512,"751-829":513}
+|N+| dos 5 primeiros da ordem: 868 870 874 874 873

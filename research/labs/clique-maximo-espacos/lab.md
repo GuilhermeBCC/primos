@@ -6,11 +6,14 @@ autoria: Guilherme Farias Lima
 estado_lab: aberta
 origem: ordem do dono em chat, 2026-10-29: salvar documentacao do experimento e do que foi descoberto
 criado_em: 2026-10-29
-atualizado_em: 2026-11-01
+atualizado_em: 2026-12-02
 ---
 
 # LAB-CLIQUE-MAXIMO-ESPACOS — clique-maximo-espacos
 
+> **Fronteira (AGENTS.md §2.13, ler antes de tudo):** [[research/labs/clique-maximo-espacos/fronteira.md]]. O delta
+> alvo é certificar ω(C1000.9) ≤ 114, um abaixo do teto publicado; o que não move um número de lá é instrumento.
+>
 > **Estado consolidado em 2026-11-30, com todas as conversas e as lições (ler primeiro):**
 > [[research/labs/clique-maximo-espacos/estado-do-lab-2026-11-30.md]]. Antes dele:
 > [[research/labs/clique-maximo-espacos/estado-do-lab-2026-11-10.md]] e

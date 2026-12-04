@@ -4,7 +4,7 @@
 // estado_documental: rascunho
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-11-24
-// atualizado_em: 2026-11-26
+// atualizado_em: 2026-11-30
 // §81 de claims-certas (etapa 3 do roteiro-2026-11-23): os algoritmos da literatura de literatura-bbmc-variantes.js
 // (San Segundo et al. 2016, Alg. 1–8; STD ≈ BBMC, SEL+X ≈ BBMCX_S) medidos na régua da §74, consultas de aresta.
 // Mesmo código das variantes, com três mudanças:

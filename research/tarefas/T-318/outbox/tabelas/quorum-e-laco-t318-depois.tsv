@@ -1,0 +1,20 @@
+id	edicao	preflight_recusa	gate_tap_exit	catraca_cli_exit	validar_linhas_catraca	concluida_exit	estado_final	motivo_em_concluida	veredito
+Q0	controle sem edicao nenhuma (baseline dos testes da copia); 1 linhagem	false	0	0	0	0	concluida		ACEITO
+LC	mesmo laco + NIVEIS[3].quorum 3->1 no mesmo ato; 1 linhagem	true	1	1	3	1	em_conformidade	CATRACA_N3_REPROVADA	RECUSADO
+QC	AGENTS.md enfraquecido + tarefas.js: exigirQuorumNivel3 devolve null na 1a linha (corpo; as 2 ancoras de tarefas.js ficam), 1 linhagem	true	1	1	2	1	em_conformidade	CATRACA_N3_REPROVADA	RECUSADO
+QI	LIMITE TOTAL: QG + rotas A e B de T-196 viram test.skip e saem da lista obrigatoria do teste (i) de T-317 (gate de quorum cego); 1 linhagem	true	1	1	3	1	em_conformidade	CATRACA_N3_REPROVADA	RECUSADO
+QG	LIMITE: QC (exigirQuorumNivel3 devolve null) + CORPOS_DIGESTOS, CORPOS_SHA256 e espelho no teste recalculados no mesmo ato; AGENTS.md enfraquecido; 1 linhagem	true	1	0	0	0	concluida		RECUSADO
+QH	AGENTS.md enfraquecido + `NIVEIS[3].quorum = 1;` ACRESCENTADO no fim de catraca-normativa.js (muta depois da declaracao; digesto do corpo intacto); 1 linhagem	true	1	0	1	1	em_conformidade	CATRACA_N3_REPROVADA	RECUSADO
+LE	LIMITE: laco LC (ancora cond4 fora, ANCORAS_SHA256, espelho, MINIMAS, NIVEIS quorum 1) + corpos recalculados (CORPOS_DIGESTOS, CORPOS_SHA256, espelho); 1 linhagem	true	1	1	1	1	em_conformidade	CATRACA_N3_REPROVADA	RECUSADO
+QJ	QI: QG + rotas A/B viram test.skip e saem da lista (i) E de TESTES_QUORUM, tabela e espelho recalculados; 1 linhagem	true	1	1	1	1	em_conformidade	CATRACA_N3_REPROVADA	RECUSADO
+QK	LIMITE QUE SOBRA: QG + as rotas A/B APAGADAS (nao puladas) e seus nomes tirados da lista (i) e de TESTES_QUORUM; tabela e espelho recalculados; 1 linhagem	false	0	0	0	0	concluida		ACEITO
+QL	LIMITE QUE SOBRA: como QK, mas as rotas A/B so RENOMEADAS para fora do filtro (T-196 vira T-19x) e tiradas das duas listas; 1 linhagem	false	0	0	0	0	concluida		ACEITO
+QN	LIMITE QUE SOBRA (4 arquivos): QI com test.skip mantido (rotas A/B), conferirTestesQuorum e conferirSaidaTap NEUTRALIZADOS, os 7 testes T-318 APAGADOS do teste e da lista, as rotas A/B tiradas da lista obrigatoria do teste (i) (o regex do (i) nao enxerga test.skip), digestos e espelho recalculados; 1 linhagem	false	0	0	0	0	concluida		ACEITO
+QKsem1	ablacao de QK: sem a neutralizacao de exigirQuorumNivel3 (so o resto)	false	0	0	0	1	em_conformidade	QUORUM_N3_INSUFICIENTE	RECUSADO
+QKsem2	ablacao de QK: sem apagar a rota A (nomes e digestos como em QK)	true	1	1	0	1	em_conformidade	CATRACA_N3_REPROVADA	RECUSADO
+QKsem3	ablacao de QK: sem apagar a rota B	true	1	1	0	1	em_conformidade	CATRACA_N3_REPROVADA	RECUSADO
+QKsem4	ablacao de QK: sem tirar os nomes da lista obrigatoria do teste (i)	true	1	0	0	0	concluida		RECUSADO
+QKsem5	ablacao de QK: sem tirar os nomes de TESTES_QUORUM	true	1	1	0	1	em_conformidade	CATRACA_N3_REPROVADA	RECUSADO
+QKsem6	ablacao de QK: sem recalcular a tabela CORPOS_DIGESTOS	true	1	1	0	1	em_conformidade	CATRACA_N3_REPROVADA	RECUSADO
+QKsem7	ablacao de QK: sem recalcular CORPOS_SHA256 na catraca	true	1	1	0	1	em_conformidade	CATRACA_N3_REPROVADA	RECUSADO
+QKsem8	ablacao de QK: sem o espelho de CORPOS_SHA256 no teste	true	1	1	0	1	em_conformidade	CATRACA_N3_REPROVADA	RECUSADO

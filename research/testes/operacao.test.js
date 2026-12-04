@@ -6459,8 +6459,9 @@ test("T-177: entrega que toca arquivo ancorado so fecha com 3 linhagens com pape
   // T-317: com o quorum atingido, `concluida` tambem confere a catraca (CATRACA_N3_REPROVADA), e a
   // raiz desta fixture so tinha `AGENTS.md`: `conferir` reprovava por arquivo ausente. Os arquivos
   // ancorados entram na raiz, copiados byte a byte, para a catraca ficar verde pelo motivo certo.
-  const { ARQUIVOS_ANCORADOS } = require("../ferramentas/catraca-normativa.js");
-  for (const rel of ARQUIVOS_ANCORADOS.filter((r) => r !== "AGENTS.md")) {
+  // T-318: os arquivos de teste de TESTES_QUORUM tambem entram (a catraca confere que cada teste de quorum existe).
+  const { ARQUIVOS_ANCORADOS, TESTES_QUORUM } = require("../ferramentas/catraca-normativa.js");
+  for (const rel of [...ARQUIVOS_ANCORADOS, ...TESTES_QUORUM.map((t) => t.arquivo)].filter((r) => r !== "AGENTS.md")) {
     fs.mkdirSync(path.dirname(path.join(proj, rel)), { recursive: true });
     fs.copyFileSync(path.join(PROJECT_ROOT, rel), path.join(proj, rel));
   }

@@ -1,0 +1,536 @@
+<title>Livres de Quadrados × Cliques</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: duas peneiras lado a lado (inteiros à esquerda, cliques à direita), cada uma com sua cor; o âmbar marca só os pontos onde a analogia quebra. */
+:root {
+  --bg: #F4F5F8; --surface: #FFFFFF; --ink: #161A24; --muted: #596172; --line: #D9DCE4;
+  --int: #0B7480; --int-soft: #D5ECEE;
+  --clq: #9A2C68; --clq-soft: #F3DCE8;
+  --warn: #9C5300; --warn-soft: #FAE9D0;
+  --ok: #2C7637; --ok-soft: #DCEEDD;
+  --dead: #E7E9EE;
+  --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0F121A; --surface: #171B25; --ink: #E5E8EF; --muted: #9AA2B4; --line: #2A3040;
+  --int: #52C3CD; --int-soft: #12363B;
+  --clq: #E77DB8; --clq-soft: #3F1F35;
+  --warn: #F0A545; --warn-soft: #3A2710;
+  --ok: #72C97E; --ok-soft: #19331E;
+  --dead: #222734;
+  color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --bg: #0F121A; --surface: #171B25; --ink: #E5E8EF; --muted: #9AA2B4; --line: #2A3040;
+  --int: #52C3CD; --int-soft: #12363B;
+  --clq: #E77DB8; --clq-soft: #3F1F35;
+  --warn: #F0A545; --warn-soft: #3A2710;
+  --ok: #72C97E; --ok-soft: #19331E;
+  --dead: #222734;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--f-body); font-size: 15px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 4rem;
+}
+.wrap { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 3.5rem; }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; line-height: 1.15; }
+h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 700; letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); font-weight: 700; letter-spacing: -0.01em; }
+h3 { font-size: 1.1rem; font-weight: 500; }
+p { margin: 0; max-width: 68ch; }
+code, .mono { font-family: var(--f-mono); font-size: 0.92em; }
+.eyebrow { font-family: var(--f-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.int-c { color: var(--int); } .clq-c { color: var(--clq); } .warn-c { color: var(--warn); }
+
+header { padding-top: 3rem; display: flex; flex-direction: column; gap: 1rem; }
+header h1 .x { color: var(--muted); font-weight: 500; }
+.lede { font-size: 1.08rem; color: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: 0.88rem; }
+.legend span { display: inline-flex; align-items: center; gap: 0.4rem; }
+.sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+.sec-head { display: flex; flex-direction: column; gap: 0.5rem; }
+
+/* Duas peneiras */
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+@media (max-width: 860px) { .duo { grid-template-columns: 1fr; } }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1.25rem; display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
+.panel.int { border-top: 4px solid var(--int); }
+.panel.clq { border-top: 4px solid var(--clq); }
+.panel-head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; flex-wrap: wrap; }
+.controls { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+.controls label { font-size: 0.82rem; color: var(--muted); margin-right: 0.25rem; }
+button.tog, button.preset {
+  font-family: var(--f-mono); font-size: 0.82rem; cursor: pointer;
+  border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+  border-radius: 6px; padding: 0.3rem 0.6rem;
+}
+button.tog[aria-pressed="true"] { background: var(--int); border-color: var(--int); color: var(--surface); }
+.clq button.tog[aria-pressed="true"] { background: var(--clq); border-color: var(--clq); }
+button:focus-visible, select:focus-visible { outline: 2px solid var(--warn); outline-offset: 2px; }
+select { font-family: var(--f-mono); font-size: 0.82rem; padding: 0.25rem 0.4rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+
+.numgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(36px, 1fr)); gap: 3px; }
+.cell { border-radius: 4px; padding: 3px 2px; text-align: center; font-family: var(--f-mono); font-size: 0.78rem; line-height: 1.2; min-height: 34px; display: flex; flex-direction: column; justify-content: center; }
+.cell small { font-size: 0.6rem; opacity: 0.85; }
+.cell.alive-i { background: var(--int-soft); color: var(--ink); }
+.cell.alive-c { background: var(--clq-soft); color: var(--ink); }
+.cell.dead { background: var(--dead); color: var(--muted); text-decoration: line-through; }
+.cell.dead small { text-decoration: none; display: block; }
+.cell.multi { background: var(--warn-soft); color: var(--warn); text-decoration: line-through; }
+
+.subgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 4px; }
+.subgrid .cell { min-height: 46px; }
+
+.graph-row { display: grid; grid-template-columns: 220px 1fr; gap: 1rem; align-items: start; }
+@media (max-width: 480px) { .graph-row { grid-template-columns: 1fr; } }
+svg.g { width: 100%; max-width: 220px; height: auto; display: block; }
+svg.g .e { stroke: var(--ink); stroke-width: 2; }
+svg.g .ne { stroke: var(--clq); stroke-width: 1.6; stroke-dasharray: 4 4; opacity: 0.75; }
+svg.g .hit { stroke: transparent; stroke-width: 12; cursor: pointer; }
+svg.g .hit:hover + .dummy { }
+svg.g circle { fill: var(--surface); stroke: var(--ink); stroke-width: 2; }
+svg.g text { fill: var(--ink); font-family: var(--f-mono); font-size: 13px; text-anchor: middle; dominant-baseline: central; }
+.pairs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+.pairs button { font-family: var(--f-mono); font-size: 0.75rem; padding: 0.25rem 0; border-radius: 5px; cursor: pointer; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+.pairs button.non { background: var(--clq-soft); border-color: var(--clq); color: var(--clq); text-decoration: line-through; }
+.hint { font-size: 0.8rem; color: var(--muted); }
+
+.stats { display: flex; flex-direction: column; gap: 0.5rem; }
+.stat { display: grid; grid-template-columns: 1fr auto; gap: 0.25rem 1rem; align-items: baseline; padding: 0.55rem 0.7rem; border-radius: 7px; background: var(--bg); }
+.stat .k { font-size: 0.86rem; }
+.stat .k small { display: block; color: var(--muted); font-size: 0.76rem; }
+.stat .v { font-family: var(--f-mono); font-variant-numeric: tabular-nums; font-weight: 500; text-align: right; white-space: nowrap; }
+.tag { font-family: var(--f-mono); font-size: 0.68rem; padding: 0.1rem 0.4rem; border-radius: 4px; margin-left: 0.4rem; vertical-align: 1px; }
+.tag.ok { background: var(--ok-soft); color: var(--ok); }
+.tag.bad { background: var(--warn-soft); color: var(--warn); }
+.tag.exp { background: var(--dead); color: var(--muted); }
+
+.terms { max-height: 230px; overflow: auto; border: 1px solid var(--line); border-radius: 7px; }
+table { border-collapse: collapse; width: 100%; font-size: 0.85rem; }
+th, td { padding: 0.35rem 0.6rem; text-align: right; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+th { font-family: var(--f-mono); font-size: 0.72rem; font-weight: 500; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; position: sticky; top: 0; background: var(--surface); }
+td { font-family: var(--f-mono); }
+td:first-child, th:first-child { text-align: left; }
+tr.zero td { color: var(--muted); }
+details summary { cursor: pointer; font-size: 0.88rem; font-weight: 500; }
+details[open] summary { margin-bottom: 0.5rem; }
+
+/* Tabela de correspondência */
+.corr-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.corr { min-width: 720px; }
+.corr th, .corr td { text-align: left; padding: 0.7rem 0.9rem; vertical-align: top; font-family: var(--f-body); font-size: 0.9rem; }
+.corr th { position: static; }
+.corr td.m { font-family: var(--f-mono); font-size: 0.84rem; }
+.corr tr.breaks td { background: var(--warn-soft); }
+.corr tr.breaks td:first-child { box-shadow: inset 4px 0 0 var(--warn); }
+.st { font-family: var(--f-mono); font-size: 0.72rem; padding: 0.15rem 0.45rem; border-radius: 4px; white-space: nowrap; }
+.st.ok { background: var(--ok-soft); color: var(--ok); }
+.st.part { background: var(--dead); color: var(--muted); }
+.st.brk { background: var(--warn); color: var(--surface); }
+
+/* Pontos de dificuldade */
+.difs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+@media (max-width: 760px) { .difs { grid-template-columns: 1fr; } }
+.dif { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--warn); border-radius: 8px; padding: 1.1rem 1.2rem; display: flex; flex-direction: column; gap: 0.7rem; min-width: 0; }
+.dif .eyebrow { color: var(--warn); }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+@media (max-width: 420px) { .split { grid-template-columns: 1fr; } }
+.side { border-radius: 6px; padding: 0.6rem 0.7rem; font-size: 0.86rem; display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; }
+.side.i { background: var(--int-soft); }
+.side.c { background: var(--clq-soft); }
+.side b { font-family: var(--f-mono); font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 500; }
+.side.i b { color: var(--int); } .side.c b { color: var(--clq); }
+.formula { font-family: var(--f-mono); font-size: 0.84rem; overflow-x: auto; white-space: nowrap; }
+
+.bars { display: flex; flex-direction: column; gap: 0.45rem; }
+.bar { display: grid; grid-template-columns: minmax(0, 11rem) 1fr 4.2rem; gap: 0.6rem; align-items: center; font-size: 0.82rem; }
+.bar .track { height: 12px; background: var(--dead); border-radius: 3px; position: relative; overflow: hidden; }
+.bar .fill { position: absolute; inset: 0 auto 0 0; border-radius: 3px; }
+.bar .val { font-family: var(--f-mono); text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 420px) { .bar { grid-template-columns: 1fr 4rem; } .bar .track { grid-column: 1 / -1; grid-row: 2; } }
+
+.callout { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1.4rem; display: flex; flex-direction: column; gap: 0.8rem; }
+.callout.final { border-color: var(--warn); }
+footer { color: var(--muted); font-size: 0.82rem; }
+@media (prefers-reduced-motion: no-preference) { .cell { transition: background-color .18s, color .18s; } }
+</style>
+
+<div class="wrap">
+
+<header>
+  <span class="eyebrow">Inclusão–exclusão em dois mundos</span>
+  <h1><span class="int-c">Livres de quadrados</span> <span class="x">×</span> <span class="clq-c">k-cliques</span></h1>
+  <p class="lede">As duas contagens são a mesma peneira: comece com tudo e risque o que contém uma "proibição". Nos inteiros a soma colapsa num produto e dá 6/π². Nos cliques ela não colapsa. Esta página mostra lado a lado onde as duas coincidem e onde a analogia quebra.</p>
+  <div class="legend">
+    <span><i class="sw" style="background:var(--int)"></i>inteiros (p² | n)</span>
+    <span><i class="sw" style="background:var(--clq)"></i>cliques (não-aresta ⊆ S)</span>
+    <span><i class="sw" style="background:var(--warn)"></i>ponto onde a analogia quebra</span>
+  </div>
+</header>
+
+<section>
+  <div class="sec-head">
+    <span class="eyebrow">Experimente</span>
+    <h2>As duas peneiras funcionando</h2>
+    <p>À esquerda, cada primo ligado risca os múltiplos de p². À direita, clique nos pares do grafo para transformar arestas em não-arestas; cada não-aresta risca os k-subconjuntos que a contêm. Células em âmbar foram riscadas mais de uma vez, que é exatamente o que a inclusão–exclusão precisa corrigir.</p>
+  </div>
+
+  <div class="duo">
+    <!-- INTEIROS -->
+    <div class="panel int">
+      <div class="panel-head">
+        <h3 class="int-c">Inteiros 1 … 120</h3>
+        <div class="controls" id="primeBtns"><label>primos:</label></div>
+      </div>
+      <div class="numgrid" id="numgrid" aria-label="Grade de inteiros de 1 a 120"></div>
+      <div class="controls">
+        <label for="Nsel">contar até N =</label>
+        <select id="Nsel">
+          <option value="120">120</option>
+          <option value="1000" selected>1 000</option>
+          <option value="10000">10 000</option>
+          <option value="100000">100 000</option>
+          <option value="1000000">1 000 000</option>
+        </select>
+      </div>
+      <div class="stats" id="intStats"></div>
+      <details>
+        <summary>Termos da inclusão–exclusão (agrupados por d)</summary>
+        <div class="terms"><table id="intTerms"></table></div>
+      </details>
+    </div>
+
+    <!-- CLIQUES -->
+    <div class="panel clq">
+      <div class="panel-head">
+        <h3 class="clq-c">Grafo com n = 6</h3>
+        <div class="controls">
+          <label for="ksel">k =</label>
+          <select id="ksel"><option value="3" selected>3</option><option value="4">4</option></select>
+        </div>
+      </div>
+      <div class="graph-row">
+        <svg class="g" id="graph" viewBox="0 0 240 240" role="img" aria-label="Grafo de 6 vértices"></svg>
+        <div style="display:flex;flex-direction:column;gap:.6rem;min-width:0">
+          <div class="pairs" id="pairs" aria-label="Alternar pares entre aresta e não-aresta"></div>
+          <div class="controls">
+            <button class="preset" data-p="ex">Exemplo</button>
+            <button class="preset" data-p="match">Emparelhamento</button>
+            <button class="preset" data-p="star">Estrela</button>
+            <button class="preset" data-p="full">Completo</button>
+          </div>
+          <span class="hint">Tracejado = não-aresta. Clique numa linha ou num par para alternar.</span>
+        </div>
+      </div>
+      <div class="subgrid" id="subgrid" aria-label="k-subconjuntos ordenados pelo combToIndex"></div>
+      <div class="stats" id="clqStats"></div>
+      <details>
+        <summary>Termos da inclusão–exclusão (agrupados por t = vértices tocados)</summary>
+        <div class="terms"><table id="clqTerms"></table></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <span class="eyebrow">Dicionário</span>
+    <h2>O que corresponde a quê</h2>
+    <p>As linhas de cima traduzem bem. As linhas em âmbar são onde a tradução falha, e é nelas que mora a diferença entre "fórmula fechada" e "NP-completo".</p>
+  </div>
+  <div class="corr-wrap">
+    <table class="corr">
+      <thead><tr><th>Conceito</th><th class="int-c">Livres de quadrados</th><th class="clq-c">k-cliques</th><th>Analogia</th></tr></thead>
+      <tbody>
+        <tr><td>Universo</td><td class="m">inteiros 1..N, com N → ∞</td><td class="m">C(n,k) subconjuntos (IDs do combToIndex)</td><td><span class="st part">parcial</span></td></tr>
+        <tr><td>Proibição</td><td class="m">p² divide n</td><td class="m">{u,v} ⊆ S, com {u,v} ∉ E</td><td><span class="st ok">ok</span></td></tr>
+        <tr><td>Sobreviventes</td><td class="m">livres de quadrados</td><td class="m">cliques</td><td><span class="st ok">ok</span></td></tr>
+        <tr><td>Peso de uma proibição</td><td class="m">1/p²</td><td class="m">C(n−2,k−2)/C(n,k) = k(k−1)/(n(n−1))</td><td><span class="st ok">ok</span></td></tr>
+        <tr class="breaks"><td><strong>Interseção</strong></td><td class="m">1/(p₁p₂…)² = produto dos pesos</td><td class="m">C(n−t,k−t)/C(n,k), t = vértices tocados</td><td><span class="st brk">quebra</span></td></tr>
+        <tr class="breaks"><td><strong>Coeficiente</strong></td><td class="m">μ(d): só depende de d</td><td class="m">c_t: depende da forma do grafo</td><td><span class="st brk">quebra</span></td></tr>
+        <tr class="breaks"><td><strong>Forma fechada</strong></td><td class="m">∏(1 − 1/p²) = 6/π²</td><td class="m">nenhuma conhecida</td><td><span class="st brk">quebra</span></td></tr>
+        <tr class="breaks"><td><strong>Custo</strong></td><td class="m">#primos fatores</td><td class="m">2^m̄ termos (m̄ = não-arestas)</td><td><span class="st brk">quebra</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <span class="eyebrow">Pontos de dificuldade</span>
+    <h2>Por que a analogia não passa adiante</h2>
+  </div>
+  <div class="difs">
+
+    <article class="dif">
+      <span class="eyebrow">Independência</span>
+      <h3>Nos inteiros as proibições não se enxergam. Nos cliques, sim.</h3>
+      <p>Pelo Teorema Chinês do Resto, "4 divide n" e "9 divide n" são eventos independentes: a fração dos dois juntos é o produto das frações. Nos cliques, duas não-arestas que compartilham um vértice se ajudam, e duas que não compartilham se atrapalham.</p>
+      <div class="bars" aria-label="Comparação de interseções, n = 6 e k = 3">
+        <div class="bar"><span class="int-c">¼ · ⅑ (produto)</span><span class="track"><span class="fill" style="width:55.6%;background:var(--int)"></span></span><span class="val">0,0278</span></div>
+        <div class="bar"><span class="int-c">real: 4|n e 9|n</span><span class="track"><span class="fill" style="width:55.6%;background:var(--int)"></span></span><span class="val">0,0278</span></div>
+        <div class="bar"><span class="clq-c">0,2 · 0,2 (produto)</span><span class="track"><span class="fill" style="width:80%;background:var(--clq)"></span></span><span class="val">0,0400</span></div>
+        <div class="bar"><span class="clq-c">real: {1,2} e {1,3}</span><span class="track"><span class="fill" style="width:100%;background:var(--warn)"></span></span><span class="val">0,0500</span></div>
+        <div class="bar"><span class="clq-c">real: {1,2} e {3,4}</span><span class="track"><span class="fill" style="width:0%;background:var(--warn)"></span></span><span class="val">0,0000</span></div>
+      </div>
+      <span class="hint">Escala comum, máximo 0,05. Grafo com n = 6, k = 3: cada não-aresta risca 4 dos 20 subconjuntos (0,2).</span>
+    </article>
+
+    <article class="dif">
+      <span class="eyebrow">Tamanho fixo</span>
+      <h3>Um clique tem exatamente k vértices. Um inteiro não tem limite de fatores.</h3>
+      <p>Mesmo não-arestas disjuntas ficam dependentes, porque disputam as mesmas k vagas. É como sortear sem reposição. Com k = 3, nenhum subconjunto contém {1,2} e {3,4} ao mesmo tempo, então a interseção é zero, não 0,04.</p>
+      <div class="split">
+        <div class="side i"><b>inteiros</b><span>n pode ser múltiplo de 4, 9, 25, 49… todos ao mesmo tempo.</span></div>
+        <div class="side c"><b>cliques</b><span>S só "comporta" proibições que caibam em k vértices.</span></div>
+      </div>
+    </article>
+
+    <article class="dif">
+      <span class="eyebrow">Coeficientes</span>
+      <h3>μ(d) é universal. c_t precisa do próprio grafo.</h3>
+      <p>Agrupando os termos da inclusão–exclusão, os dois lados ficam com a mesma cara: um coeficiente vezes um tamanho de interseção. A diferença está em quem calcula o coeficiente.</p>
+      <div class="split">
+        <div class="side i"><b>inteiros</b><span class="formula">#livres = Σ μ(d)·⌊N/d²⌋</span><span>μ(d) sai da fatoração de d. Não depende de N nem de quais números existem.</span></div>
+        <div class="side c"><b>cliques</b><span class="formula">#cliques = Σ c_t·C(n−t,k−t)</span><span>c_t = Σ (−1)^|F| sobre conjuntos de não-arestas que tocam t vértices. Calcular c_t exige contar cliques do grafo: é circular.</span></div>
+      </div>
+    </article>
+
+    <article class="dif">
+      <span class="eyebrow">Tamanho da soma</span>
+      <h3>Infinita e barata contra finita e exponencial.</h3>
+      <p>Parece paradoxal: a soma dos inteiros é infinita, a dos cliques é finita. Mas a infinita converge absolutamente e vira produto. A finita tem 2^m̄ termos sem atalho.</p>
+      <div class="split">
+        <div class="side i"><b>inteiros</b><span class="formula">2^(#primos) termos → #primos fatores</span><span>A soma sobre todos os d livres de quadrados fatora primo a primo.</span></div>
+        <div class="side c"><b>cliques</b><span class="formula">2^m̄ termos → ?</span><span>Com 10 não-arestas já são 1 024 termos. Para k variável, um atalho polinomial provaria P = NP.</span></div>
+      </div>
+    </article>
+
+    <article class="dif">
+      <span class="eyebrow">Probabilidade</span>
+      <h3>6/π² é uma densidade, não uma probabilidade literal.</h3>
+      <p>Não existe sorteio uniforme sobre todos os inteiros. "Probabilidade" quer dizer o limite da fração entre 1 e N. Nos cliques o universo é finito, então a contagem é exata e não há limite a tomar. Por isso o produto dos inteiros é exato só no limite (veja os ⌊N/d²⌋ no painel).</p>
+    </article>
+
+    <article class="dif">
+      <span class="eyebrow">O caso que colapsa</span>
+      <h3>Emparelhamento: quando só a quantidade importa.</h3>
+      <p>Se nenhuma não-aresta toca outra, t = 2·|F| sempre, e a soma agrupa por |F| em poucos termos:</p>
+      <span class="formula">#cliques = Σⱼ (−1)ʲ · C(m̄, j) · C(n−2j, k−2j)</span>
+      <p>Isso é polinomial. Não é um produto como o de Euler, mas é outro tipo de colapso. Ele some assim que duas não-arestas compartilham um vértice. Teste com o botão "Emparelhamento" e depois com "Estrela".</p>
+    </article>
+
+  </div>
+</section>
+
+<section>
+  <div class="callout final">
+    <span class="eyebrow warn-c">Resumo</span>
+    <h2>O 6/π² sai de graça porque os primos são independentes</h2>
+    <p>A inclusão–exclusão dos inteiros colapsa num produto porque a interseção de proibições é o produto dos pesos, e o coeficiente μ(d) não depende de nada além de d. Nos cliques, as proibições dependem umas das outras pelos vértices compartilhados e pelas k vagas. Por isso o coeficiente c_t carrega a estrutura do grafo. Um "produto de Euler dos cliques" que funcionasse para todo grafo seria um algoritmo polinomial para k-CLIQUE.</p>
+  </div>
+  <footer>IDs dos subconjuntos na ordem colex: id(S) = Σ C(cᵢ, i+1), com vértices numerados a partir de 0. Na tela os vértices aparecem como 1–6.</footer>
+</section>
+
+</div>
+
+<script>
+(function () {
+  const fmt = (x, d) => x.toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const fmtI = x => x.toLocaleString('pt-BR');
+  function binom(a, b) {
+    if (b < 0 || a < 0 || b > a) return 0;
+    let r = 1;
+    for (let i = 1; i <= b; i++) r = r * (a - b + i) / i;
+    return Math.round(r);
+  }
+  const popcount = x => { let c = 0; while (x) { c += x & 1; x >>>= 1; } return c; };
+
+  /* ---------- INTEIROS ---------- */
+  const PRIMES = [2, 3, 5, 7, 11];
+  const onP = new Set([2, 3, 5, 7]);
+  const primeBox = document.getElementById('primeBtns');
+  PRIMES.forEach(p => {
+    const b = document.createElement('button');
+    b.className = 'tog'; b.type = 'button'; b.id = 'p' + p;
+    b.textContent = p + '² = ' + p * p;
+    b.setAttribute('aria-pressed', onP.has(p));
+    b.addEventListener('click', () => {
+      onP.has(p) ? onP.delete(p) : onP.add(p);
+      b.setAttribute('aria-pressed', onP.has(p));
+      renderInt();
+    });
+    primeBox.appendChild(b);
+  });
+  document.getElementById('Nsel').addEventListener('change', renderInt);
+
+  function renderInt() {
+    const ps = PRIMES.filter(p => onP.has(p));
+    const grid = document.getElementById('numgrid');
+    let h = '';
+    for (let n = 1; n <= 120; n++) {
+      const hits = ps.filter(p => n % (p * p) === 0).map(p => p * p);
+      const cls = hits.length === 0 ? 'alive-i' : hits.length > 1 ? 'multi' : 'dead';
+      h += `<div class="cell ${cls}" title="${n}${hits.length ? ' — múltiplo de ' + hits.join(', ') : ' — livre de quadrados (para estes primos)'}">${n}${hits.length ? '<small>' + hits.join('·') + '</small>' : ''}</div>`;
+    }
+    grid.innerHTML = h;
+
+    const N = +document.getElementById('Nsel').value;
+    let alive = 0;
+    const sq = ps.map(p => p * p);
+    for (let n = 1; n <= N; n++) {
+      let ok = true;
+      for (let i = 0; i < sq.length; i++) if (n % sq[i] === 0) { ok = false; break; }
+      if (ok) alive++;
+    }
+    const prod = ps.reduce((a, p) => a * (1 - 1 / (p * p)), 1);
+    const real = alive / N;
+
+    // termos por d
+    let rows = '', sum = 0;
+    const m = ps.length;
+    const terms = [];
+    for (let mask = 0; mask < (1 << m); mask++) {
+      let d = 1, bits = 0;
+      for (let i = 0; i < m; i++) if (mask & (1 << i)) { d *= ps[i]; bits++; }
+      const mu = bits % 2 ? -1 : 1;
+      const fl = Math.floor(N / (d * d));
+      terms.push({ d, mu, fl, t: mu * fl });
+      sum += mu * fl;
+    }
+    terms.sort((a, b) => a.d - b.d);
+    rows = '<thead><tr><th>d</th><th>μ(d)</th><th>⌊N/d²⌋</th><th>termo</th></tr></thead><tbody>' +
+      terms.map(t => `<tr class="${t.fl === 0 ? 'zero' : ''}"><td>${t.d}</td><td>${t.mu > 0 ? '+1' : '−1'}</td><td>${fmtI(t.fl)}</td><td>${t.t >= 0 ? '+' : '−'}${fmtI(Math.abs(t.t))}</td></tr>`).join('') +
+      `<tr><td><strong>soma</strong></td><td></td><td></td><td><strong>${fmtI(sum)}</strong></td></tr></tbody>`;
+    document.getElementById('intTerms').innerHTML = rows;
+
+    const diff = Math.abs(real - prod);
+    document.getElementById('intStats').innerHTML = `
+      <div class="stat"><span class="k">Livres de quadrados até ${fmtI(N)}<small>contagem direta, com os primos ligados</small></span><span class="v">${fmtI(alive)} · ${fmt(real, 4)}</span></div>
+      <div class="stat"><span class="k">Produto ∏(1 − 1/p²)<small>supõe proibições independentes</small></span><span class="v">${fmt(prod, 4)}<span class="tag ${diff < 0.01 ? 'ok' : 'bad'}">${diff < 0.01 ? 'bate' : 'Δ ' + fmt(diff, 3)}</span></span></div>
+      <div class="stat"><span class="k">Inclusão–exclusão<small>${1 << m} termos, coeficiente μ(d) fixo</small></span><span class="v">${fmtI(sum)}<span class="tag ok">exato</span></span></div>
+      <div class="stat"><span class="k">Com todos os primos (limite)<small>1/ζ(2) = 6/π²</small></span><span class="v">${fmt(6 / (Math.PI * Math.PI), 4)}</span></div>`;
+  }
+
+  /* ---------- CLIQUES ---------- */
+  const n = 6;
+  let K = 3;
+  const key = (u, v) => u < v ? u + '-' + v : v + '-' + u;
+  const PRESETS = {
+    ex: ['0-1', '0-2', '2-4', '3-5'],
+    match: ['0-1', '2-3', '4-5'],
+    star: ['0-1', '0-2', '0-3', '0-4', '0-5'],
+    full: []
+  };
+  let non = new Set(PRESETS.ex);
+  const pairs = [];
+  for (let u = 0; u < n; u++) for (let v = u + 1; v < n; v++) pairs.push([u, v]);
+  const pos = i => {
+    const a = (-90 + 60 * i) * Math.PI / 180;
+    return [120 + 92 * Math.cos(a), 120 + 92 * Math.sin(a)];
+  };
+  const toggle = k => { non.has(k) ? non.delete(k) : non.add(k); renderClq(); };
+
+  document.getElementById('ksel').addEventListener('change', e => { K = +e.target.value; renderClq(); });
+  document.querySelectorAll('button.preset').forEach(b => b.addEventListener('click', () => { non = new Set(PRESETS[b.dataset.p]); renderClq(); }));
+
+  function combos(k) {
+    const out = [];
+    const rec = (start, cur) => {
+      if (cur.length === k) { out.push(cur.slice()); return; }
+      for (let i = start; i < n; i++) { cur.push(i); rec(i + 1, cur); cur.pop(); }
+    };
+    rec(0, []);
+    return out;
+  }
+  const combToIndex = c => c.reduce((s, ci, i) => s + binom(ci, i + 1), 0);
+
+  function renderClq() {
+    // grafo
+    const svg = document.getElementById('graph');
+    let s = '';
+    pairs.forEach(([u, v]) => {
+      const [x1, y1] = pos(u), [x2, y2] = pos(v);
+      const k = key(u, v);
+      s += `<line class="${non.has(k) ? 'ne' : 'e'}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+    });
+    pairs.forEach(([u, v]) => {
+      const [x1, y1] = pos(u), [x2, y2] = pos(v);
+      s += `<line class="hit" data-k="${key(u, v)}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"><title>par {${u + 1},${v + 1}}</title></line>`;
+    });
+    for (let i = 0; i < n; i++) { const [x, y] = pos(i); s += `<circle cx="${x}" cy="${y}" r="14"/><text x="${x}" y="${y}">${i + 1}</text>`; }
+    svg.innerHTML = s;
+    svg.querySelectorAll('.hit').forEach(l => l.addEventListener('click', () => toggle(l.dataset.k)));
+
+    // botões de pares
+    const pb = document.getElementById('pairs');
+    pb.innerHTML = pairs.map(([u, v]) => `<button type="button" id="pr${u}${v}" class="${non.has(key(u, v)) ? 'non' : ''}" data-k="${key(u, v)}" aria-pressed="${non.has(key(u, v))}">${u + 1}${v + 1}</button>`).join('');
+    pb.querySelectorAll('button').forEach(b => b.addEventListener('click', () => toggle(b.dataset.k)));
+
+    // subconjuntos
+    const nonArr = [...non].map(k => k.split('-').map(Number));
+    const subs = combos(K).map(c => {
+      const hits = nonArr.filter(([u, v]) => c.includes(u) && c.includes(v));
+      return { c, id: combToIndex(c), hits };
+    }).sort((a, b) => a.id - b.id);
+    document.getElementById('subgrid').innerHTML = subs.map(o => {
+      const cls = o.hits.length === 0 ? 'alive-c' : o.hits.length > 1 ? 'multi' : 'dead';
+      const lab = '{' + o.c.map(x => x + 1).join(',') + '}';
+      const why = o.hits.map(([u, v]) => '' + (u + 1) + (v + 1)).join('·');
+      return `<div class="cell ${cls}" title="id ${o.id} ${lab}${why ? ' — contém ' + why : ' — clique'}"><small>#${o.id}</small>${lab}${why ? '<small>' + why + '</small>' : ''}</div>`;
+    }).join('');
+
+    // estatísticas
+    const N = binom(n, K), R = binom(n - 2, K - 2), m = nonArr.length;
+    const real = subs.filter(o => o.hits.length === 0).length;
+    const prod = N * Math.pow(1 - R / N, m);
+
+    // inclusão–exclusão completa
+    const vm = nonArr.map(([u, v]) => (1 << u) | (1 << v));
+    const ct = new Array(n + 1).fill(0);
+    for (let mask = 0; mask < (1 << m); mask++) {
+      let un = 0, bits = 0;
+      for (let i = 0; i < m; i++) if (mask & (1 << i)) { un |= vm[i]; bits++; }
+      ct[popcount(un)] += bits % 2 ? -1 : 1;
+    }
+    let ie = 0;
+    const trows = [];
+    for (let t = 0; t <= n; t++) {
+      const b = binom(n - t, K - t);
+      ie += ct[t] * b;
+      if (ct[t] !== 0) trows.push({ t, c: ct[t], b });
+    }
+    document.getElementById('clqTerms').innerHTML = '<thead><tr><th>t</th><th>c_t</th><th>C(n−t,k−t)</th><th>termo</th></tr></thead><tbody>' +
+      trows.map(r => `<tr class="${r.b === 0 ? 'zero' : ''}"><td>${r.t}</td><td>${r.c > 0 ? '+' : ''}${r.c}</td><td>${r.b}${r.t > K ? ' (t > k)' : ''}</td><td>${r.c * r.b}</td></tr>`).join('') +
+      `<tr><td><strong>soma</strong></td><td></td><td></td><td><strong>${ie}</strong></td></tr></tbody>`;
+
+    // fórmula por |F| (só vale para emparelhamento)
+    let byCount = 0;
+    for (let j = 0; j <= m; j++) byCount += (j % 2 ? -1 : 1) * binom(m, j) * binom(n - 2 * j, K - 2 * j);
+    const deg = new Array(n).fill(0);
+    nonArr.forEach(([u, v]) => { deg[u]++; deg[v]++; });
+    const isMatching = deg.every(d => d <= 1);
+
+    const prodOk = Math.abs(prod - real) < 1e-9;
+    document.getElementById('clqStats').innerHTML = `
+      <div class="stat"><span class="k">k-cliques sobreviventes<small>${N} subconjuntos, ${m} não-arestas, cada uma risca ${R}</small></span><span class="v">${real}</span></div>
+      <div class="stat"><span class="k">"Produto de Euler" N·∏(1 − R/N)<small>supõe proibições independentes</small></span><span class="v">${fmt(prod, 2)}<span class="tag ${prodOk ? 'ok' : 'bad'}">${prodOk ? 'bate' : 'erra'}</span></span></div>
+      <div class="stat"><span class="k">Fórmula por |F|<small>supõe que só a quantidade de não-arestas importa</small></span><span class="v">${byCount}<span class="tag ${byCount === real ? 'ok' : 'bad'}">${byCount === real ? (isMatching ? 'bate: emparelhamento' : 'bate por acaso') : 'erra'}</span></span></div>
+      <div class="stat"><span class="k">Inclusão–exclusão completa<small>${fmtI(1 << m)} termos (2^${m}); c_t depende do grafo</small></span><span class="v">${ie}<span class="tag ok">exato</span></span></div>`;
+  }
+
+  renderInt();
+  renderClq();
+})();
+</script>

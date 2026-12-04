@@ -41,6 +41,14 @@ quem atua num papel não procura norma fora dele e faz **somente** o que ele aut
 | `zelador` | [[research/governanca/papeis/zelador.md]] | drena a fila de `research/zeladoria/` até zero: cada item sai por `resolver` ou `promover` | julgar mérito; mudar norma (item que muda norma sempre promove) |
 
 Curador, diretor e planejador decidem **o que perseguir**; nenhum julga, classifica ou promove.
+
+**Onde a tarefa e o lab nascem, a fronteira vem antes** (`AGENTS.md` §2.13, `DEC-015`). Linha de
+pesquisa — tarefa, lab ou exploração em chat — só abre com `fronteira.md`: melhor resultado
+publicado, problema aberto, delta alvo e prazo. O planejador pergunta o delta antes de aceitar
+oportunidade `pesquisa`; o diretor lê a fronteira antes da `lab.md` e, se não houver, formulá-la é a
+primeira entrega; o `agente-cientifico` faz a busca externa antes do experimento. Nada disso espera
+pelo dono. Lab e tarefa já vivos escrevem a fronteira na próxima sessão que tocar neles.
+
 A cadeia de entrega é `agente-cientifico → revisor-critico → revisor-integrador → canônico`, e
 ninguém pula etapa. O papel `montador-contexto` foi aposentado em 2026-08-25 e virou a etapa 0
 do `agente-cientifico` (`research/ferramentas/papeis.js` traduz o nome antigo).
@@ -553,6 +561,20 @@ reprova no preflight e nomeia a função. Reescrever corpo, tabela e espelho num
 passando: o que o segura é o quórum de 3 linhagens, cobrado pelo próprio código reescrito (limite
 medido em `T-317`, casos QG e LE). `concluida` roda a catraca quando a entrega tocou nível 3
 (`CATRACA_N3_REPROVADA`), e os testes de quórum rodam no preflight (`npm run research:testes-quorum`).
+
+Desde `T-318` (`OP-1040`) esse gate também não é cego ao que o `node --test` perdoa. `node --test`
+sai 0 com teste pulado (`test.skip`, `todo`, `{ skip: true }`, `t.skip()`) e com teste que
+sumiu; por isso `TESTES_QUORUM` (em `catraca-normativa.js`, com digesto e espelho no teste) lista
+por nome completo os testes que têm de rodar. `conferir` reprova skip/todo/only em código, nome
+removido, renomeado ou duplicado e teste que o filtro de `package.json` seleciona sem estar na
+lista; e `research:superficies`, perna do preflight, roda `gate-testes-quorum.js`, que lê o TAP e
+exige cada nome executado e `ok`, sem `# SKIP`, `# TODO`, fail nem cancelled. `concluida` roda só
+a conferência estática; o TAP roda no preflight. Limite medido (`T-318`, `outbox/resultado.md`
+§5): quem apaga os testes, tira os nomes da lista e recalcula tabela e espelho num ato só ainda
+passa, e o que o segura é o quórum de 3 linhagens. O piso medido desse laço é de 6 edições em 3
+arquivos, no caso QZ do parecer `RC-T-318` (esvaziar o corpo das rotas A e B com `return;`, mantendo
+nomes e listas): a camada nova pega skip e remoção, e não pega teste de nome intacto com corpo
+esvaziado. O piso do laço antes de `T-318` era 7, então ele não subiu.
 
 Antes de acrescentar regra, procure a que pode sair. Regra nova mora num destes três lugares —
 `AGENTS.md`, este arquivo ou o arquivo do papel —, nunca num arquivo novo de norma; a decisão que

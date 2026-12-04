@@ -252,7 +252,7 @@ function registrar() {
 
   test("T-242: CLI sai com 1 e lista o issue quando uma guarda dispara (processo real)", com((f) => {
     // a CLI resolve a raiz por __dirname; copia o modulo e suas duas dependencias para a raiz temporaria
-    for (const n of ["guardas-superficie", "metadata", "historico"]) {
+    for (const n of ["guardas-superficie", "metadata", "historico", "gate-testes-quorum"]) { // T-318: main() chama o gate de quorum (sem catraca na raiz, ele nao se aplica)
       fs.mkdirSync(path.join(f.root, "research/ferramentas"), { recursive: true });
       fs.copyFileSync(path.join(__dirname, "..", "ferramentas", `${n}.js`), path.join(f.root, "research/ferramentas", `${n}.js`));
     }

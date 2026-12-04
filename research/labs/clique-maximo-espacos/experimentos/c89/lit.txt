@@ -1,0 +1,210 @@
+LIT | G(70,0.7) | 70 | nosso BBMC | 13 | 61410 | 11 ms
+LIT | G(100,0.75) | 100 | nosso BBMC | 17 | 909854 | 148 ms
+LIT | G(80,0.75) | 80 | nosso BBMC | 16 | 200422 | 27 ms
+LIT | G(100,0.85) | 100 | nosso BBMC | 24 | 2644399 | 294 ms
+LIT | G(120,0.8) | 120 | nosso BBMC | 21 | 8546645 | 971 ms
+LIT | juncao de 11 Grotzsch sem 20 arestas, sementes 18 e 5 | 121 | nosso BBMC | 22 | 33056458797 | 2797766 ms
+LIT | juncao de 10 plantado(30,0.7,10) sem 20 arestas | 300 | nosso BBMC | - | >130000000000 | 5006401 ms
+LIT | juncao de 11 Grotzsch sem 20 arestas, sementes 10 e 5 | 121 | nosso BBMC | 22 | 93453273554 | 7809019 ms
+LIT | juncao de 11 Grotzsch sem 20 arestas, sementes 22 e 5 | 121 | nosso BBMC | 22 | 120639392153 | 10368119 ms
+LIT | juncao de 10 Grotzsch sem 20 arestas | 110 | nosso BBMC | 20 | 109206461139 | 10434031 ms
+LIT | juncao de 11 Grotzsch sem 20 arestas, sementes 24 e 5 | 121 | nosso BBMC | - | >130000000000 | 12020877 ms
+LIT | juncao de 11 Grotzsch sem 20 arestas, sementes 20 e 5 | 121 | nosso BBMC | - | >130000000000 | 12254995 ms
+LIT | juncao de 11 Grotzsch sem 20 arestas, sementes 19 e 5 | 121 | nosso BBMC | - | >130000000000 | 12787358 ms
+LIT | juncao de 11 Grotzsch sem 20 arestas, sementes 13 e 5 | 121 | nosso BBMC | - | >130000000000 | 13292506 ms
+LIT | juncao de 11 Grotzsch sem 20 arestas, sementes 25 e 5 | 121 | nosso BBMC | - | >130000000000 | 12890273 ms
+LIT | juncao de 11 Grotzsch sem 20 arestas, sementes 28 e 5 | 121 | nosso BBMC | - | >130000000000 | 11892850 ms
+LIT | juncao de 11 Grotzsch sem 20 arestas, sementes 6 e 5 | 121 | nosso BBMC | - | >130000000000 | 12459672 ms
+LIT | juncao de 12 Grotzsch sem 20 arestas, sementes 13 e 5 | 132 | nosso BBMC | - | >130000000000 | 11541859 ms
+LIT | juncao de 12 Grotzsch sem 20 arestas, sementes 12 e 5 | 132 | nosso BBMC | - | >130000000000 | 11977420 ms
+LIT | juncao de 12 Grotzsch sem 20 arestas, sementes 16 e 5 | 132 | nosso BBMC | - | >130000000000 | 11218338 ms
+LIT | juncao de 12 Grotzsch sem 20 arestas, sementes 14 e 5 | 132 | nosso BBMC | - | >130000000000 | 12125221 ms
+LIT | juncao de 12 Grotzsch sem 20 arestas, sementes 18 e 5 | 132 | nosso BBMC | - | >130000000000 | 11787963 ms
+LIT | juncao de 12 Grotzsch sem 20 arestas, sementes 1 e 5 | 132 | nosso BBMC | - | >130000000000 | 12342365 ms
+LIT | juncao de 12 Grotzsch sem 20 arestas, sementes 24 e 5 | 132 | nosso BBMC | - | >130000000000 | 11262199 ms
+LIT | juncao de 12 Grotzsch sem 20 arestas, sementes 25 e 5 | 132 | nosso BBMC | - | >130000000000 | 11603738 ms
+LIT | juncao de 12 Grotzsch sem 20 arestas, sementes 27 e 5 | 132 | nosso BBMC | - | >130000000000 | 12795125 ms
+LIT | juncao de 12 Grotzsch sem 20 arestas, sementes 4 e 5 | 132 | nosso BBMC | - | >130000000000 | 11699473 ms
+LIT | juncao de 12 Grotzsch sem 20 arestas, sementes 5 e 5 | 132 | nosso BBMC | - | >130000000000 | 12586040 ms
+LIT | juncao de 3 H_4 sem 20 arestas | 117 | nosso BBMC | 12 | 9624180 | 1181 ms
+LIT | juncao de 4 G(20,0.7) sem 20 arestas | 80 | nosso BBMC | 32 | 56228 | 9 ms
+LIT | juncao de 4 G(30,0.7) sem 20 arestas | 120 | nosso BBMC | 36 | 64868868 | 3551 ms
+LIT | juncao de 4 G(40,0.5) sem 20 arestas | 160 | nosso BBMC | 26 | 126184641 | 9244 ms
+LIT | juncao de 4 G(40,0.7) sem 20 arestas | 160 | nosso BBMC | 40 | 588464252 | 32273 ms
+LIT | juncao de 4 G(50,0.7) sem 20 arestas | 200 | nosso BBMC | 44 | 10811079673 | 694501 ms
+LIT | juncao de 12 Grotzsch sem 20 arestas, sementes 6 e 5 | 132 | nosso BBMC | - | >130000000000 | 12401127 ms
+LIT | juncao de 4 H_3 sem 20 arestas | 124 | nosso BBMC | 12 | 89024859 | 13487 ms
+LIT | juncao de 4 plantado(30,0.7,11) sem 20 arestas | 120 | nosso BBMC | 44 | 117594 | 16 ms
+LIT | juncao de 4 plantado(40,0.7,11) sem 20 arestas | 160 | nosso BBMC | 45 | 42006897 | 2641 ms
+LIT | juncao de 4 plantado(50,0.7,13) sem 20 arestas | 200 | nosso BBMC | 50 | 225277522 | 15654 ms
+LIT | juncao de 4 plantado(60,0.6,11) sem 20 arestas | 240 | nosso BBMC | 44 | 168318357 | 12083 ms
+LIT | juncao de 6 G(20,0.7) sem 20 arestas | 120 | nosso BBMC | 48 | 274434 | 26 ms
+LIT | juncao de 6 G(30,0.7) sem 20 arestas | 180 | nosso BBMC | 54 | 7598686138 | 426572 ms
+LIT | juncao de 12 Grotzsch sem 20 arestas, sementes 7 e 5 | 132 | nosso BBMC | - | >130000000000 | 12890936 ms
+LIT | juncao de 12 Grotzsch sem 20 arestas, sementes 9 e 5 | 132 | nosso BBMC | - | >130000000000 | 13385147 ms
+LIT | juncao de 12 Grotzsch sem 20 arestas | 132 | nosso BBMC | - | >130000000000 | 12353285 ms
+LIT | juncao de 6 plantado(40,0.7,11) sem 20 arestas | 240 | nosso BBMC | 69 | 9606935328 | 966996 ms
+LIT | juncao de 8 G(15,0.6) sem 20 arestas | 120 | nosso BBMC | 40 | 3739321 | 450 ms
+LIT | juncao de 13 Grotzsch sem 20 arestas | 143 | nosso BBMC | - | >130000000000 | 14472345 ms
+LIT | juncao de 8 Grotzsch sem 20 arestas | 88 | nosso BBMC | 16 | 323927523 | 38302 ms
+LIT | juncao de 6 G(40,0.5) sem 20 arestas | 240 | nosso BBMC | 41 | 45504688711 | 5297472 ms
+LIT | juncao de 8 plantado(30,0.7,11) sem 20 arestas | 240 | nosso BBMC | 87 | 796823040 | 36392 ms
+LIT | juncao de 8 plantado(40,0.7,12) sem 20 arestas | 320 | nosso BBMC | 101 | 7799361034 | 403052 ms
+LIT | juncao de 9 Grotzsch sem 20 arestas, sementes 10 e 5 | 99 | nosso BBMC | 18 | 995018767 | 105199 ms
+LIT | juncao de 9 Grotzsch sem 20 arestas, sementes 18 e 5 | 99 | nosso BBMC | 18 | 3950356464 | 375589 ms
+LIT | juncao de 14 Grotzsch sem 20 arestas | 154 | nosso BBMC | - | >130000000000 | 14388261 ms
+LIT | juncao de 9 Grotzsch sem 20 arestas, sementes 22 e 5 | 99 | nosso BBMC | 18 | 2332220339 | 212450 ms
+LIT | juncao de 9 Grotzsch sem 20 arestas, sementes 1 e 5 | 99 | nosso BBMC | 18 | 6044241803 | 571022 ms
+LIT | juncao de 9 Grotzsch sem 20 arestas, sementes 23 e 5 | 99 | nosso BBMC | 18 | 819164106 | 73972 ms
+LIT | juncao de 9 Grotzsch sem 20 arestas, sementes 4 e 5 | 99 | nosso BBMC | 18 | 300872613 | 25932 ms
+LIT | juncao de 9 Grotzsch sem 20 arestas, sementes 9 e 5 | 99 | nosso BBMC | 18 | 1757571471 | 155950 ms
+LIT | juncao de 7 G(30,0.7) sem 20 arestas | 210 | nosso BBMC | 63 | 90233792313 | 5641185 ms
+LIT | plantado n=120 p=0.8 s=26 | 120 | nosso BBMC | 26 | 3038621 | 223 ms
+LIT | G(100,0.75) | 100 | STD | 17 | 729675 | 81 ms
+LIT | G(100,0.85) | 100 | STD | 24 | 1773570 | 132 ms
+LIT | G(120,0.8) | 120 | STD | 21 | 6729153 | 408 ms
+LIT | G(70,0.7) | 70 | STD | 13 | 75941 | 13 ms
+LIT | G(80,0.75) | 80 | STD | 16 | 183437 | 30 ms
+LIT | juncao de 10 Grotzsch sem 20 arestas | 110 | STD | 20 | 1270806694 | 309038 ms
+LIT | juncao de 10 plantado(30,0.7,10) sem 20 arestas | 300 | STD | 99 | 17167592 | 428 ms
+LIT | juncao de 9 Grotzsch sem 20 arestas, sementes 30 e 5 | 99 | nosso BBMC | 18 | 5314754445 | 901833 ms
+LIT | juncao de 11 Grotzsch sem 20 arestas, sementes 10 e 5 | 121 | STD | 22 | 9308585804 | 1480338 ms
+LIT | juncao pura de 10 Grotzsch | 110 | nosso BBMC | 20 | 14156872390 | 2194598 ms
+LIT | G(100,0.75) | 100 | SEL+X | 17 | 683095 | 132 ms
+LIT | G(100,0.85) | 100 | SEL+X | 24 | 1353039 | 110 ms
+LIT | G(70,0.7) | 70 | SEL+X | 13 | 81492 | 28 ms
+LIT | G(80,0.75) | 80 | SEL+X | 16 | 189379 | 20 ms
+LIT | G(120,0.8) | 120 | SEL+X | 21 | 5694586 | 505 ms
+LIT | juncao de 10 Grotzsch sem 20 arestas | 110 | SEL+X | 20 | 323225088 | 22348 ms
+LIT | juncao de 10 plantado(30,0.7,10) sem 20 arestas | 300 | SEL+X | 99 | 307675905 | 41427 ms
+LIT | juncao de 11 Grotzsch sem 20 arestas, sementes 10 e 5 | 121 | SEL+X | 22 | 810800655 | 59383 ms
+LIT | juncao de 11 Grotzsch sem 20 arestas, sementes 18 e 5 | 121 | SEL+X | 22 | 1209752709 | 97435 ms
+LIT | juncao de 11 Grotzsch sem 20 arestas, sementes 19 e 5 | 121 | SEL+X | 22 | 1061894000 | 88326 ms
+LIT | juncao de 11 Grotzsch sem 20 arestas, sementes 22 e 5 | 121 | SEL+X | 22 | 1502223461 | 152473 ms
+LIT | juncao de 11 Grotzsch sem 20 arestas, sementes 13 e 5 | 121 | SEL+X | 22 | 2531508316 | 230697 ms
+LIT | juncao de 11 Grotzsch sem 20 arestas, sementes 20 e 5 | 121 | SEL+X | 22 | 2291104394 | 226242 ms
+LIT | juncao de 11 Grotzsch sem 20 arestas, sementes 25 e 5 | 121 | SEL+X | 22 | 1547233971 | 161943 ms
+LIT | juncao de 11 Grotzsch sem 20 arestas, sementes 28 e 5 | 121 | SEL+X | 22 | 939130334 | 96874 ms
+LIT | juncao de 11 Grotzsch sem 20 arestas, sementes 6 e 5 | 121 | SEL+X | 22 | 1047790390 | 108151 ms
+LIT | juncao de 11 Grotzsch sem 20 arestas, sementes 24 e 5 | 121 | SEL+X | 22 | 2649342621 | 272526 ms
+LIT | juncao de 12 Grotzsch sem 20 arestas, sementes 16 e 5 | 132 | SEL+X | 24 | 3018708480 | 317824 ms
+LIT | juncao de 12 Grotzsch sem 20 arestas, sementes 13 e 5 | 132 | SEL+X | 24 | 4518013611 | 476851 ms
+LIT | juncao de 12 Grotzsch sem 20 arestas, sementes 18 e 5 | 132 | SEL+X | 24 | 3934534389 | 431114 ms
+LIT | juncao de 12 Grotzsch sem 20 arestas, sementes 12 e 5 | 132 | SEL+X | 24 | 6598664247 | 694937 ms
+LIT | juncao de 12 Grotzsch sem 20 arestas, sementes 14 e 5 | 132 | SEL+X | 24 | 6750186260 | 688445 ms
+LIT | juncao de 12 Grotzsch sem 20 arestas, sementes 24 e 5 | 132 | SEL+X | 24 | 3593432408 | 361128 ms
+LIT | juncao de 12 Grotzsch sem 20 arestas, sementes 25 e 5 | 132 | SEL+X | 24 | 5024786141 | 461215 ms
+LIT | juncao de 12 Grotzsch sem 20 arestas, sementes 1 e 5 | 132 | SEL+X | 24 | 7727848266 | 749245 ms
+LIT | juncao de 12 Grotzsch sem 20 arestas, sementes 27 e 5 | 132 | SEL+X | 24 | 8138396888 | 730515 ms
+LIT | juncao de 12 Grotzsch sem 20 arestas, sementes 6 e 5 | 132 | SEL+X | 24 | 6186997733 | 579074 ms
+LIT | juncao de 12 Grotzsch sem 20 arestas, sementes 5 e 5 | 132 | SEL+X | 24 | 11433309456 | 1104168 ms
+LIT | juncao de 12 Grotzsch sem 20 arestas, sementes 4 e 5 | 132 | SEL+X | 24 | 13530623070 | 1270517 ms
+LIT | juncao de 12 Grotzsch sem 20 arestas, sementes 7 e 5 | 132 | SEL+X | 24 | 9587124829 | 896256 ms
+LIT | juncao de 12 Grotzsch sem 20 arestas, sementes 9 e 5 | 132 | SEL+X | 24 | 9109866249 | 838243 ms
+LIT | juncao de 12 Grotzsch sem 20 arestas | 132 | SEL+X | 24 | 14286191450 | 1351187 ms
+LIT | juncao de 3 H_4 sem 20 arestas | 117 | SEL+X | 12 | 3554990 | 402 ms
+LIT | juncao de 4 G(20,0.7) sem 20 arestas | 80 | SEL+X | 32 | 524501 | 68 ms
+LIT | juncao de 4 G(30,0.7) sem 20 arestas | 120 | SEL+X | 36 | 10028478 | 1011 ms
+LIT | juncao de 4 G(40,0.5) sem 20 arestas | 160 | SEL+X | 26 | 249968227 | 23926 ms
+LIT | juncao de 4 G(40,0.7) sem 20 arestas | 160 | SEL+X | 40 | 324497941 | 31270 ms
+LIT | juncao de 13 Grotzsch sem 20 arestas | 143 | SEL+X | 26 | 13178850222 | 1212839 ms
+LIT | juncao de 8 plantado(30,0.7,10) sem 20 arestas | 240 | nosso BBMC | 79 | 86161246879 | 3808001 ms
+LIT | juncao de 4 H_3 sem 20 arestas | 124 | SEL+X | 12 | 15950732 | 1663 ms
+LIT | juncao de 4 plantado(30,0.7,11) sem 20 arestas | 120 | SEL+X | 44 | 1020180 | 131 ms
+LIT | juncao de 4 plantado(40,0.7,11) sem 20 arestas | 160 | SEL+X | 45 | 17325057 | 1848 ms
+LIT | juncao de 4 plantado(50,0.7,13) sem 20 arestas | 200 | SEL+X | 50 | 13300349 | 1332 ms
+LIT | juncao de 4 plantado(60,0.6,11) sem 20 arestas | 240 | SEL+X | 44 | 363914655 | 39804 ms
+LIT | juncao de 6 G(20,0.7) sem 20 arestas | 120 | SEL+X | 48 | 2663315 | 312 ms
+LIT | juncao de 6 G(30,0.7) sem 20 arestas | 180 | SEL+X | 54 | 4665526211 | 570081 ms
+LIT | juncao de 6 G(40,0.5) sem 20 arestas | 240 | SEL+X | 41 | 3842093967 | 409550 ms
+LIT | juncao de 4 G(50,0.7) sem 20 arestas | 200 | SEL+X | 44 | 17018611798 | 1928450 ms
+LIT | juncao de 6 plantado(40,0.7,11) sem 20 arestas | 240 | SEL+X | 69 | 82283385 | 9841 ms
+LIT | juncao de 14 Grotzsch sem 20 arestas | 154 | SEL+X | 28 | 39645570217 | 3551468 ms
+LIT | juncao de 8 G(15,0.6) sem 20 arestas | 120 | SEL+X | 40 | 2526598 | 253 ms
+LIT | juncao de 8 G(30,0.7) sem 20 arestas | 240 | nosso BBMC | - | >130000000000 | 6265042 ms
+LIT | juncao de 8 Grotzsch sem 20 arestas | 88 | SEL+X | 16 | 13105398 | 1275 ms
+LIT | juncao de 8 plantado(30,0.7,10) sem 20 arestas | 240 | SEL+X | 79 | 124763794 | 16915 ms
+LIT | juncao de 8 plantado(30,0.7,11) sem 20 arestas | 240 | SEL+X | 87 | 16221170 | 1863 ms
+LIT | juncao de 8 plantado(40,0.7,12) sem 20 arestas | 320 | SEL+X | 101 | 265517047 | 41246 ms
+LIT | juncao de 9 Grotzsch sem 20 arestas, sementes 10 e 5 | 99 | SEL+X | 18 | 92298354 | 8671 ms
+LIT | juncao de 9 Grotzsch sem 20 arestas, sementes 18 e 5 | 99 | SEL+X | 18 | 118697326 | 10345 ms
+LIT | juncao de 9 Grotzsch sem 20 arestas, sementes 1 e 5 | 99 | SEL+X | 18 | 50384408 | 4590 ms
+LIT | juncao de 9 Grotzsch sem 20 arestas, sementes 22 e 5 | 99 | SEL+X | 18 | 46435336 | 4165 ms
+LIT | juncao de 9 Grotzsch sem 20 arestas, sementes 23 e 5 | 99 | SEL+X | 18 | 64853461 | 5698 ms
+LIT | juncao de 9 Grotzsch sem 20 arestas, sementes 30 e 5 | 99 | SEL+X | 18 | 81161129 | 8465 ms
+LIT | juncao de 9 Grotzsch sem 20 arestas, sementes 4 e 5 | 99 | SEL+X | 18 | 60238680 | 5575 ms
+LIT | juncao de 9 Grotzsch sem 20 arestas, sementes 9 e 5 | 99 | SEL+X | 18 | 48714150 | 4376 ms
+LIT | juncao pura de 10 Grotzsch | 110 | SEL+X | 20 | 582168421 | 52806 ms
+LIT | plantado n=120 p=0.8 s=26 | 120 | SEL+X | 26 | 2858571 | 317 ms
+LIT | juncao de 6 G(40,0.7) sem 20 arestas | 240 | nosso BBMC | - | >130000000000 | 6604956 ms
+LIT | juncao de 7 G(30,0.7) sem 20 arestas | 210 | SEL+X | 63 | 14357936423 | 1865789 ms
+LIT | juncao de 11 Grotzsch sem 20 arestas, sementes 18 e 5 | 121 | STD | 22 | 6704266578 | 620185 ms
+LIT | juncao de 4 G(60,0.6) sem 20 arestas | 240 | nosso BBMC | 36 | 98404338753 | 7618570 ms
+LIT | juncao de 11 Grotzsch sem 20 arestas, sementes 19 e 5 | 121 | STD | 22 | 8644904148 | 797375 ms
+LIT | juncao de 11 Grotzsch sem 20 arestas, sementes 13 e 5 | 121 | STD | 22 | 17839670737 | 1763931 ms
+LIT | juncao de 11 Grotzsch sem 20 arestas, sementes 20 e 5 | 121 | STD | 22 | 13114034466 | 1284639 ms
+LIT | juncao de 11 Grotzsch sem 20 arestas, sementes 22 e 5 | 121 | STD | 22 | 11830027914 | 1143231 ms
+LIT | juncao de 11 Grotzsch sem 20 arestas, sementes 24 e 5 | 121 | STD | 22 | 14562433784 | 1395744 ms
+LIT | juncao de 11 Grotzsch sem 20 arestas, sementes 28 e 5 | 121 | STD | 22 | 8595079992 | 794979 ms
+LIT | juncao de 11 Grotzsch sem 20 arestas, sementes 25 e 5 | 121 | STD | 22 | 13138325117 | 1254224 ms
+LIT | juncao de 11 Grotzsch sem 20 arestas, sementes 6 e 5 | 121 | STD | 22 | 7233786266 | 698016 ms
+LIT | juncao de 15 Grotzsch sem 20 arestas | 165 | nosso BBMC | - | >130000000000 | 10417119 ms
+LIT | juncao de 16 Grotzsch sem 20 arestas | 176 | nosso BBMC | - | >130000000000 | 11015185 ms
+LIT | juncao de 12 Grotzsch sem 20 arestas, sementes 14 e 5 | 132 | STD | 24 | 33722886443 | 2968736 ms
+LIT | juncao de 12 Grotzsch sem 20 arestas, sementes 12 e 5 | 132 | STD | 24 | 42856861438 | 3813320 ms
+LIT | juncao de 12 Grotzsch sem 20 arestas, sementes 16 e 5 | 132 | STD | 24 | 48399543865 | 4353186 ms
+LIT | juncao de 15 Grotzsch sem 20 arestas | 165 | SEL+X | - | >130000000000 | 11994645 ms
+LIT | juncao de 12 Grotzsch sem 20 arestas, sementes 18 e 5 | 132 | STD | 24 | 47976658948 | 4269826 ms
+LIT | juncao de 4 G(60,0.6) sem 20 arestas | 240 | SEL+X | 36 | 95434345768 | 11258225 ms
+LIT | juncao de 16 Grotzsch sem 20 arestas | 176 | SEL+X | - | >130000000000 | 12177923 ms
+LIT | juncao de 12 Grotzsch sem 20 arestas, sementes 13 e 5 | 132 | STD | 24 | 75996913873 | 6912093 ms
+LIT | juncao de 12 Grotzsch sem 20 arestas, sementes 25 e 5 | 132 | STD | 24 | 40526986571 | 3541586 ms
+LIT | juncao de 12 Grotzsch sem 20 arestas, sementes 24 e 5 | 132 | STD | 24 | 53641256353 | 4817210 ms
+LIT | juncao de 12 Grotzsch sem 20 arestas, sementes 1 e 5 | 132 | STD | 24 | 81901952635 | 7777630 ms
+LIT | juncao de 12 Grotzsch sem 20 arestas, sementes 7 e 5 | 132 | STD | 24 | 48914185345 | 4339191 ms
+LIT | juncao de 12 Grotzsch sem 20 arestas, sementes 6 e 5 | 132 | STD | 24 | 57055269457 | 5062238 ms
+LIT | juncao de 12 Grotzsch sem 20 arestas, sementes 27 e 5 | 132 | STD | 24 | 73569702717 | 6342247 ms
+LIT | juncao de 3 H_4 sem 20 arestas | 117 | STD | 12 | 2850765 | 403 ms
+LIT | juncao de 4 G(20,0.7) sem 20 arestas | 80 | STD | 32 | 182365 | 25 ms
+LIT | juncao de 4 G(30,0.7) sem 20 arestas | 120 | STD | 36 | 11403603 | 731 ms
+LIT | juncao de 4 G(40,0.5) sem 20 arestas | 160 | STD | 26 | 321589836 | 27047 ms
+LIT | juncao de 4 G(40,0.7) sem 20 arestas | 160 | STD | 40 | 447944495 | 23869 ms
+LIT | juncao de 4 G(50,0.7) sem 20 arestas | 200 | STD | 44 | 25528869882 | 1529411 ms
+LIT | juncao de 6 G(40,0.7) sem 20 arestas | 240 | SEL+X | - | >130000000000 | 17185414 ms
+LIT | juncao de 4 H_3 sem 20 arestas | 124 | STD | 12 | 11635207 | 1531 ms
+LIT | juncao de 4 plantado(30,0.7,11) sem 20 arestas | 120 | STD | 44 | 297536 | 29 ms
+LIT | juncao de 4 plantado(40,0.7,11) sem 20 arestas | 160 | STD | 45 | 31301995 | 1634 ms
+LIT | juncao de 4 plantado(50,0.7,13) sem 20 arestas | 200 | STD | 50 | 23907818 | 1382 ms
+LIT | juncao de 4 plantado(60,0.6,11) sem 20 arestas | 240 | STD | 44 | 574487827 | 37854 ms
+LIT | juncao de 6 G(20,0.7) sem 20 arestas | 120 | STD | 48 | 2093578 | 133 ms
+LIT | juncao de 6 G(30,0.7) sem 20 arestas | 180 | STD | 54 | 9191372135 | 396803 ms
+LIT | juncao de 6 G(40,0.5) sem 20 arestas | 240 | STD | 41 | 10899520335 | 714874 ms
+LIT | juncao de 12 Grotzsch sem 20 arestas, sementes 4 e 5 | 132 | STD | 24 | 97709344613 | 8980435 ms
+LIT | juncao de 6 plantado(40,0.7,11) sem 20 arestas | 240 | STD | 69 | 499933044 | 19224 ms
+LIT | juncao de 8 G(30,0.7) sem 20 arestas | 240 | SEL+X | 72 | 127835305353 | 17881468 ms
+LIT | juncao de 8 G(15,0.6) sem 20 arestas | 120 | STD | 40 | 1774643 | 121 ms
+LIT | juncao de 7 G(30,0.7) sem 20 arestas | 210 | STD | 63 | 41165891494 | 1749351 ms
+LIT | juncao de 8 Grotzsch sem 20 arestas | 88 | STD | 16 | 43776368 | 4772 ms
+LIT | juncao de 8 plantado(30,0.7,10) sem 20 arestas | 240 | STD | 79 | 25434198 | 1152 ms
+LIT | juncao de 8 plantado(30,0.7,11) sem 20 arestas | 240 | STD | 87 | 2121457 | 95 ms
+LIT | juncao de 8 plantado(40,0.7,12) sem 20 arestas | 320 | STD | 101 | 229928234 | 8198 ms
+LIT | juncao de 9 Grotzsch sem 20 arestas, sementes 10 e 5 | 99 | STD | 18 | 424786302 | 40931 ms
+LIT | juncao de 9 Grotzsch sem 20 arestas, sementes 18 e 5 | 99 | STD | 18 | 468252681 | 44923 ms
+LIT | juncao de 9 Grotzsch sem 20 arestas, sementes 1 e 5 | 99 | STD | 18 | 284252467 | 27586 ms
+LIT | juncao de 9 Grotzsch sem 20 arestas, sementes 22 e 5 | 99 | STD | 18 | 324614777 | 31508 ms
+LIT | juncao de 9 Grotzsch sem 20 arestas, sementes 23 e 5 | 99 | STD | 18 | 311752800 | 30202 ms
+LIT | juncao de 9 Grotzsch sem 20 arestas, sementes 30 e 5 | 99 | STD | 18 | 273715605 | 26648 ms
+LIT | juncao de 9 Grotzsch sem 20 arestas, sementes 4 e 5 | 99 | STD | 18 | 274585336 | 26323 ms
+LIT | juncao de 9 Grotzsch sem 20 arestas, sementes 9 e 5 | 99 | STD | 18 | 211252476 | 20515 ms
+LIT | juncao de 12 Grotzsch sem 20 arestas, sementes 5 e 5 | 132 | STD | 24 | 116008982040 | 10797806 ms
+LIT | plantado n=120 p=0.8 s=26 | 120 | STD | 26 | 3298880 | 327 ms
+LIT | juncao pura de 10 Grotzsch | 110 | STD | 20 | 2347804805 | 209685 ms
+LIT | juncao de 12 Grotzsch sem 20 arestas, sementes 9 e 5 | 132 | STD | 24 | 106311452418 | 9585666 ms
+LIT | juncao de 12 Grotzsch sem 20 arestas | 132 | STD | 24 | 116354265210 | 10574495 ms
+LIT | juncao de 13 Grotzsch sem 20 arestas | 143 | STD | - | >130000000000 | 10642008 ms
+LIT | juncao de 8 G(30,0.7) sem 20 arestas | 240 | STD | - | >130000000000 | 4418444 ms
+LIT | juncao de 6 G(40,0.7) sem 20 arestas | 240 | STD | - | >130000000000 | 5147999 ms
+LIT | juncao de 14 Grotzsch sem 20 arestas | 154 | STD | - | >130000000000 | 9644864 ms
+LIT | juncao de 16 Grotzsch sem 20 arestas | 176 | STD | - | >130000000000 | 9429640 ms
+LIT | juncao de 15 Grotzsch sem 20 arestas | 165 | STD | - | >130000000000 | 10199473 ms
+LIT | juncao de 4 G(60,0.6) sem 20 arestas | 240 | STD | - | >130000000000 | 7600321 ms

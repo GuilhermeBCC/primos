@@ -1,0 +1,21 @@
+---
+id: research.historico.labs-clique-maximo-espacos-fronteira
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/labs/clique-maximo-espacos/fronteira.md
+criado_em: 2026-12-02
+atualizado_em: 2026-12-02
+---
+
+# Histórico — fronteira.md
+
+Append-only. Protocolo: `research/governanca/FLUXO.md` §9.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-12-02 | arquiteto | pedido do Guilherme em chat, 2026-12-02 | criacao | Primeira fronteira do lab pela AGENTS.md §2.13 (DEC-015), pedida pelo Guilherme: três instâncias DIMACS abertas (revisão arXiv:2403.09742, Tabela 1) com tetos de Krpan-Povh 2026; delta alvo ω(C1000.9) ≤ 114, porque ali o teto publicado não usou o nível da aresta, que é a linha do lab; prazos 2026-12-16 e 2027-01-31 | 73e7f23f7d5a |
+| 2 | 2026-12-02 | arquiteto | research/labs/clique-maximo-espacos/dados/C1000.9.clq.meta.md | extensao | Marco 1: o arquivo C1000.9 está agora em dados/, conferido contra a fonte | 85df76fd686c |
+| 3 | 2026-12-03 | arquiteto | research/labs/clique-maximo-espacos/theta-escala-2026-12-03.md | extensao | Marco 1 cumprido em 2026-12-03 (theta-escala-2026-12-03): a aresta mediana certifica clique ≤ 113, abaixo do alvo; a maior vizinhança comum não cruza numa passada; o custo por aresta é o obstáculo do marco 2 | 76744c1f81b9 |

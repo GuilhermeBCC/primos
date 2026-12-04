@@ -4,7 +4,7 @@ tipo_documento: estudo.relatorio
 estado_documental: rascunho
 autoria: Guilherme Farias Lima
 criado_em: 2026-11-07
-atualizado_em: 2026-11-10
+atualizado_em: 2026-12-03
 tipo_enunciado: resultado_computacional
 estado_epistemico: em_teste
 rigor: R1
@@ -444,3 +444,87 @@ passar de ω; não parou. Cada célula: grafos em que o piso acerta ω / pior fo
   **onde** as ausentes estão. A parte do polinômio que guarda o lugar é a regra por aresta do §1 do consolidado
   (P(G) − P(G − uv) = x²·P(G[N(u)∩N(v)])), que é a linha do número por aresta do lab.
 - Não mede custo no pior caso. Estado: exploratório, sem parecer de `revisor-critico`.
+
+## 11. A zona cinzenta sai em tempo polinomial? E dá o clique máximo? (acréscimo de 2026-12-03)
+
+**Pedido do Guilherme.** "A zona cinzenta pode ser encontrada em tempo polinomial? Verifique se pela zona cinzenta
+temos como encontrar o clique máximo nos grafos."
+
+**Posição na fronteira** (`AGENTS.md` §2.13): instrumento. Não move nenhum número da §1 de
+[[research/labs/clique-maximo-espacos/fronteira.md]]. A identidade de aresta usada na §11c é de Hoede & Li (1994),
+já registrada como conhecida na §5 de `fronteira.md`.
+
+Script: `experimentos/zona-cinzenta-clique.js` (Node `v26.7.0`).
+
+### 11a. A lista inteira não cabe em tempo polinomial
+
+A zona cinzenta é uma lista de grupos, e a lista é exponencialmente grande. Saída de `familia 20` e
+`amostra n 100`:
+
+| grafo | grupos da zona cinzenta (k ≥ 3) | grupos ao todo (2^n) |
+|---|--:|--:|
+| K_20 − emparelhamento perfeito | 989517 | 1048576 |
+| G(20, 1/2), o maior de 100 | 1047993 | 1048576 |
+
+Escrever a lista já leva esse número de passos. Em K_n − emparelhamento, a lista cresce cerca de 4 vezes a cada
+2 vértices (776, 3361, 14190, 58967, 242452, 989517 de n = 10 a 20).
+
+### 11b. Nem um único número da zona cinzenta sai em tempo polinomial (se P ≠ NP)
+
+**Proposição.** Calcular g_K(G) = número de grupos de tamanho K na zona cinzenta, com K dado na entrada, é pelo
+menos tão difícil quanto decidir se G tem clique de tamanho k.
+
+*Prova.* Dado G com n vértices e k, monte G' = G ligado a K_t, com t = n − k + 1: t vértices novos, ligados entre si
+e a todos os vértices de G. Um grupo sem aresta em G' tem no máximo n vértices (os novos veem todo mundo), e
+n < k + t. Então, na camada K = k + t, nenhum grupo é todo ausente, e
+g_K(G') = C(n + t, K) − (cliques de tamanho K em G'). Um clique de tamanho K em G' é um clique de G com pelo menos
+k vértices junto com vértices novos. Logo g_K(G') = C(n + t, K) **se e só se** G não tem clique de tamanho k. G' tem
+2n − k + 1 vértices, então a montagem é polinomial. ∎
+
+- Conferido em todos os grafos e todo k (`node experimentos/zona-cinzenta-clique.js reducao 4|5|6`): 192, 4096 e
+  163840 testes, 0 falhas.
+- Clique de tamanho k é NP-completo [relato: Karp 1972, de memória, NÃO LIDO]. Então um algoritmo polinomial para
+  g_K daria P = NP.
+- **Com K fixo, é polinomial:** basta olhar os C(n, K) grupos, cerca de n^K passos. É o que as §6 e §7 usaram.
+
+### 11c. A zona cinzenta dá o clique máximo, mas não de graça
+
+A regra da §9 diz o que sai de G ao tirar a aresta uv: os grupos uv + (clique dentro de C = N(u) ∩ N(v)). Isso dá
+uma recursão para ω:
+
+ω(G) = max( ω(G − uv), 2 + ω(G[C]) ).
+
+Todo clique ou não tem u e v juntos (está em G − uv), ou é uv mais um clique de C. Esta é a identidade de aresta de
+Hoede & Li (1994) usada como algoritmo. A aresta escolhida é a de menor C (a ideia da §9: deixar C pequeno).
+
+O script confere o ω da recursão contra o Bron–Kerbosch com pivô em cada grafo e para com erro se discordarem; não
+parou. Nós da árvore de busca (MÁXIMO, e média entre parênteses):
+
+| conjunto | zona cinzenta | zona cinzenta + poda | Bron–Kerbosch |
+|---|---|---|---|
+| todos, n = 6 (32768) | 29 (16.0) | 29 (16.0) | 15 (9.0) |
+| todos, n = 7 (2097152) | 41 (22.0) | 41 (22.0) | 19 (11.5) |
+| G(12, 1/2), 100 grafos | 91 (66.9) | 87 (66.8) | 45 (31.2) |
+| G(16, 1/2), 100 grafos | 157 (122.8) | 151 (121.8) | 86 (62.5) |
+| G(20, 1/2), 100 grafos | 325 (206.3) | 275 (195.1) | 159 (109.5) |
+
+
+K_n − emparelhamento perfeito (`familia 20`), nós da árvore:
+
+| n | ω | zona cinzenta | Bron–Kerbosch |
+|--:|--:|--:|--:|
+| 10 | 5 | 167 | 63 |
+| 14 | 7 | 1007 | 255 |
+| 20 | 10 | 13055 | 2047 |
+
+**Leitura.**
+
+- **Sim, a zona cinzenta acha o clique máximo:** a recursão acertou ω em todo grafo rodado.
+- **Não, não em tempo polinomial:** em K_n − emparelhamento, os nós crescem cerca de 2,3 vezes a cada 2 vértices
+  (5631 → 13055 de n = 18 a 20). O BK cresce 2 vezes (1023 → 2047). Os dois são exponenciais, e a recursão da zona
+  cinzenta é a mais cara nos dois critérios: pior caso e média.
+- A poda simples (|base| + |V| ≤ melhor) quase não muda nada: K_n − emparelhamento ficou igual.
+- [juízo] O motivo é o mesmo das §4 e §6: o ramo ω(G − uv) mantém todos os vértices e tira uma aresta só, então a
+  árvore desce devagar. O BK ramifica por vértice e encolhe o grafo mais rápido. A §11b diz que nenhuma
+  reorganização da zona cinzenta escapa disso no pior caso, a menos que P = NP.
+- Estado: exploratório, sem parecer de `revisor-critico`.

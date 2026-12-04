@@ -1,0 +1,24 @@
+70 (70 grafos)
+  nao acabam (tempo ou CAP): aresta+pedacos 5, aresta+direto 10, W=V pedacos 0, SEL+X 3
+  maior valor medido: aresta+pedacos 3592055306, aresta+direto 17294224408, W=V pedacos 504637350, SEL+X 127835305353
+  aresta+pedacos / W=V pedacos: ambos medidos 65, abaixo de 1 em 0, razao min 1.060 mediana 630.7 max 5136
+  aresta+pedacos / SEL+X: ambos medidos 64, abaixo de 1 em 43, razao min 0.0007217 mediana 0.07166 max 359.6
+  aresta+direto / SEL+X: ambos medidos 60, abaixo de 1 em 4, razao min 0.7654 mediana 4.210 max 157.5
+  aresta+pedacos / aresta+direto: ambos medidos 59, abaixo de 1 em 50, razao min 0.0008876 mediana 0.02973 max 21.85
+  acaba aresta+pedacos e nao W=V: nenhum
+  acaba W=V e nao aresta+pedacos: J 15 Grotzsch; J 16 Grotzsch; J 4 G(30,0.7); J 7 G(30,0.7); J 8 G(30,0.7)
+  acaba aresta+pedacos e nao SEL+X: J 6 G(40,0.7)
+  acaba aresta+direto e nao SEL+X: nenhum
+  acaba SEL+X e nao aresta+direto: J 12 Grotzsch, sementes 27 e 5; J 13 Grotzsch; J 14 Grotzsch; J 4 G(60,0.6); J 6 G(40,0.5); J 7 G(30,0.7); J 8 G(30,0.7)
+adv12 (12 grafos)
+  nao acabam (tempo ou CAP): aresta+pedacos 10, aresta+direto 4, W=V pedacos 4, SEL+X 4
+  maior valor medido: aresta+pedacos 7182886464, aresta+direto 4165930087, W=V pedacos 5358574214, SEL+X 1109294585
+  aresta+pedacos / W=V pedacos: ambos medidos 2, abaixo de 1 em 0, razao min 63.00 mediana 73.58 max 84.16
+  aresta+pedacos / SEL+X: ambos medidos 2, abaixo de 1 em 0, razao min 199.7 mediana 332.2 max 464.6
+  aresta+direto / SEL+X: ambos medidos 8, abaixo de 1 em 0, razao min 3.755 mediana 8.750 max 80.42
+  aresta+pedacos / aresta+direto: ambos medidos 2, abaixo de 1 em 0, razao min 37.07 mediana 50.26 max 63.46
+  acaba aresta+pedacos e nao W=V: nenhum
+  acaba W=V e nao aresta+pedacos: J 4 plantado(50,0.7,13) (adversario cereja); J 4 plantado(50,0.7,13) (adversario triangulo); J 6 G(30,0.7) (adversario cereja); J 6 plantado(40,0.7,11) (adversario cereja); J 6 plantado(40,0.7,11) (adversario triangulo); J 8 G(30,0.7) (adversario cereja)
+  acaba aresta+pedacos e nao SEL+X: nenhum
+  acaba aresta+direto e nao SEL+X: nenhum
+  acaba SEL+X e nao aresta+direto: nenhum

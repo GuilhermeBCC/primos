@@ -1,0 +1,4 @@
+# node arvore-c1000-velocidade.js 700, com a máquina livre (árvore parada), 2026-12-03 por volta de 20:33
+DENSO=1 REORT=2: DENSO | m 700 | λ após 60 it 123.013008 | 16074 ms
+REORT=2: ESPARSO | m 700 | λ após 60 it 122.083135 | 2719 ms
+REORT=1: ESPARSO | m 700 | λ após 60 it 122.533256 | 2112 ms

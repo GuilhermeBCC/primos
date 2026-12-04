@@ -1011,9 +1011,11 @@ O resto do artigo não foi lido. Então esta nota não afirma que ele não traz 
   são estruturados (completo, ciclo, roda, multipartido, união de cliques e outros), `G(n,p)` com seed 777 em quatro
   ordens, e `n` até 30. Fonte não regenerável pelo repositório [relato: `revisor15.js`, rascunho da sessão].
 - **Contra a LISTA, que só dá o total, F20 só ganha no denso** e em grafos bem pequenos e esparsos. A proposição é
-  contra a LISTA-linha.
+  contra a LISTA-linha. O esparso contra a LISTA de sempre foi atacado depois, no §16 (F21), no §17 (modelo estrito,
+  F22) e no §18 (muitos triângulos, F23).
 - **F20 ainda está longe da saída.** Em `n = 40`, `p = 0.9`, a saída tem `12008` coeficientes, e F20 gastou `4003490`.
-  Ninguém mostrou quanto mais barato dá para ir.
+  Ninguém mostrou quanto mais barato dá para ir. O §18 tem a medida mais próxima, no modelo estrito e na ordem de grau:
+  F23 gasta `189086` em `G(25, 0.9)`, com saída de `3331`.
 - **Precisão.** `Number`, exato abaixo de `2^53`. Até `n = 25` as linhas bateram com a referência, inteiras.
 
 ## 16. A linha inteira contra a lista no esparso
@@ -1050,7 +1052,8 @@ as consultas empatam, e a diferença está toda nas escritas.
    - No fim, cada aresta escreve `L[0] = 1`, `L[1]` e `L[2]`, uma vez cada. As escritas desses níveis ficam iguais ao
      tamanho da resposta nesses níveis.
    - Os cliques de 5 ou mais vértices continuam pela árvore de F19 e pelas folhas de Pascal do §15, só com os termos
-     desse tamanho.
+     desse tamanho. As folhas escrevem os coeficientes direto, sem o contador `(s,b)` e o Horner de F20, então a
+     cota do §15c não vale para F21.
 2. **A ordem dos vértices.**
    - Depois do 1º nível, F21 compara duas ordens: a natural e a de grau crescente.
    - Fica com a que tem menos pares a consultar no 2º nível, `Σ_u C(d+(u), 2)`.
@@ -1202,7 +1205,8 @@ grafo tem poucos triângulos: com `p = 0.1` em todo `n` de 7 a 40, e em `n = 200
 perde quando há muitos triângulos. Sem K4, a diferença é uma conta fechada, conferida em todo grafo de até 7
 vértices: `F22 − LISTA = T + comP − n`. Aqui `T` é o número de triângulos e `comP` é o número de arestas `(a,b)` que
 são o par menor de algum triângulo. Então F22 ganha exatamente quando `T + comP < n`. Com muitos triângulos isso
-não se conserta dentro deste tipo de método (§17d).
+não se conserta dentro deste tipo de método [juízo, §17d]. O §18 mostra que se conserta em parte quando os triângulos
+vêm em cliques grandes, com a árvore de Pascal (F23).
 
 ### 17a. O modelo estrito
 
@@ -1231,7 +1235,8 @@ guardado mais seis anotações. F22 corta o que dá (`experimentos/pascal-porcen
    aresta com `P_ab` não vazio.
 3. **K4 `{a,b,y,d}`.** Guarda `d` em `P_aby` e soma 1 no `L[2]` das 5 arestas que não são `(a,b)`. Essa recebe a
    soma uma vez só, e a soma no contador local também é cobrada.
-4. **Cinco ou mais.** É a árvore de F19 com folhas de Pascal, só com os termos de grau ≥ 3, como em F21. Tudo é
+4. **Cinco ou mais.** É a árvore de F19 com folhas de Pascal, só com os termos de grau ≥ 3, como em F21 (escrita direta,
+   sem o contador e o Horner de F20). Tudo é
    cobrado: consulta, vértice guardado em `Nq` ou em `aus`, a cópia de `S` sem o pivô e cada coeficiente.
 
 ### 17c. Medida
@@ -1330,7 +1335,10 @@ só. Por outro lado, paga 1 a mais por triângulo e 1 por aresta que é o par me
   `G(n,d/n)` tende a `d³/6`, de memória, não deduzida aqui]. Então F22 ganha para `n` grande. A tabela de grau
   fixo vai nessa direção: em `n = 200`, ganha com `p = 0.02` e `0.04`, e perde com `p = 0.06`, onde
   `T + comP = 281 + 238 > 200`.
-- **Com `p` fixo**, `T` cresce como `n³` e F22 perde para `n` grande.
+- **Com `p` fixo e moderado** (medido de 0.2 a 0.5), `T` cresce como `n³` e F22 perde para `n` grande. No denso a
+  conta do §17d não vale, porque aparecem K5 e maiores, que vão para a árvore de Pascal. Em `G(n, 0.9)` na ordem de
+  grau, F22 fica abaixo da LISTA: `134380` contra `155705` em `n = 20`, mas não em `n = 15` (`20068` contra `11542`)
+  (`experimentos/pascal-porcentagem-linha-triangulos.saida.txt`).
 
 **Com K4 é pior.** Por K4, a LISTA paga 2 (guardar e visitar). F22 paga 6 (guardar e somar em 5 arestas), mais 1 no
 contador local e 1 por `(a,b)` com K4. Não deduzi a conta fechada com K4, só a medi. O pior caso é o `K_7`, com razão
@@ -1364,7 +1372,8 @@ de raciocínio, não guardado como script].
 
 - **Sim, no modelo estrito:** com poucos triângulos (`T + comP < n`, exato sem K4), o que inclui `p = 0.1` em
   todo `n` medido até 40 e `n = 200` com `p` até `0.04`.
-- **Não:** com `p = 0.3` e `n ≥ 15`, com `p = 0.2` e `n ≥ 25`, e no denso. Ali a linha tem que pagar cada
+- **Não:** com `p = 0.3` e `n ≥ 15`, com `p = 0.2` e `n ≥ 25`, e com `p = 0.5` (na média, em todo `n` medido). O
+  denso de verdade (`p = 0.9`) fica para o §18, onde F23 fica abaixo, e F22 também em `n = 20` e `25` na ordem de grau. Ali a linha tem que pagar cada
   triângulo em três arestas, e a LISTA paga em dois passos. Ficar abaixo exigiria um método que escreva vários
   triângulos por passo no esparso, e eu não tenho um.
 - **Contra F21 no estrito, comparando quase na mesma ordem.** F21 escolhe a ordem. Nas linhas abaixo ela trocou
@@ -1386,6 +1395,7 @@ de raciocínio, não guardado como script].
 - **Só `G(n,p)` nas tabelas,** com seeds 1, 2 e 3, e todos os grafos de até 7 vértices.
 - **A LISTA não escreve a linha.** Comparar com a LISTA-linha do §15 daria vantagem a F22. A comparação daqui é a
   mais dura das que o lab tem.
+- **O §18 continua daqui:** muitos triângulos, com F23.
 
 ## 18. A linha inteira com muitos triângulos, no modelo estrito
 
@@ -1407,7 +1417,8 @@ em nenhuma linha medida. Na ordem natural o ganho encolhe (§18c.3).
 
 Script: `experimentos/pascal-porcentagem-linha-triangulos.js`. F23 usa a árvore de F19 (§14) para os cliques de
 menor vértice `a`. O pivô é o primeiro vértice de `S`, usado só com até 1 ausente. As folhas de Pascal
-`x^h (1+x)^q` avisam cada aresta delas, como em F20 (§15). O grau 0 já vem do 1º nível.
+`x^h (1+x)^q` avisam cada aresta delas, como em F20 (§15), mas com escrita direta dos `b+1` coeficientes, sem o
+contador `(s,b)` e o Horner de F20. Por isso a cota do §15c não vale para F23. O grau 0 já vem do 1º nível.
 
 O que é cobrado (modelo estrito do §17a, nas duas):
 
@@ -1415,7 +1426,15 @@ O que é cobrado (modelo estrito do §17a, nas duas):
 - 1 por vértice guardado: os sucessos e só o primeiro ausente;
 - 1 por coeficiente escrito.
 
-O passo da LISTA lê `S` a partir do índice seguinte, sem cópia. A tabela de Pascal (linhas 0 a 64) é uma constante que
+O passo da LISTA lê `S` a partir do índice seguinte, sem cópia.
+
+**A árvore de F23 cobra menos que a de F22.** A árvore de F22 (para cinco ou mais, §17b.4) guarda todo ausente e
+paga a cópia de `S` sem o pivô; a de F23 guarda só o primeiro ausente e não copia. Para a comparação F23 × F22 sob a
+mesma cobrança, a variável `F23_COMO_F22=1` faz F23 cobrar como F22 (saída
+`experimentos/pascal-porcentagem-linha-triangulos-como-f22.saida.txt`, comando `F23_COMO_F22=1 node
+experimentos/pascal-porcentagem-linha-triangulos.js`). Os mesmos ganhos de F23 sobre a LISTA na ordem de grau se
+mantêm nela, por exemplo `190075` contra `721607` em `G(25, 0.9)`.
+ A tabela de Pascal (linhas 0 a 64) é uma constante que
 não depende do grafo, e não é cobrada. Cada coeficiente dela somado numa linha é cobrado. A LISTA monta as linhas de
 referência sem pagar os `C(k,2)` incrementos por clique (§17a), o que joga a favor dela.
 
@@ -1431,7 +1450,9 @@ qualquer regra que escolha entre os dois por vértice.
 ### 18b. Medida
 
 As linhas saíram exatas em todos os grafos de todas as tabelas: F22 e F23 nas duas ordens, e JUN na ordem de grau
-(`todas as linhas exatas ...: sim`). Nas tabelas abaixo:
+nas tabelas e na natural nos grafos montados e no exaustivo (`todas as linhas exatas ...: sim`). Os grafos daqui não
+são os do §17: o script sorteia com outra semente por linha (`seed·1000 + n`) e 30 grafos. Então uma mesma célula,
+como `G(25, 0.3)`, tem números diferentes nas duas seções. Nas tabelas abaixo:
 
 - `vis` são os cliques que a LISTA visita;
 - `saída` são os coeficientes não nulos das linhas;
@@ -1507,13 +1528,16 @@ erradas em F22, F23 e JUN. F23 fica abaixo da LISTA em `546946`, igual em `14878
    LISTA só em `K20` menos emparelhamento (`192812` contra `206628`).
 3. **A ordem importa.** Na ordem natural, F23 ainda fica abaixo na média em `G(n, 0.9)` (por exemplo `289420` contra
    `742124` em `n = 25`) e nos geométricos `n=50, r=0.3`, `n=70, r=0.2` e `n=70, r=0.3`. Ela perde em
-   `n=100, r=0.2` (`29064` contra `26897`). A ordenação não é cobrada de nenhum dos três (§17a).
+   `n=100, r=0.2` (`29064` contra `26897`). Com a cobrança da árvore de F22, F23 também perde na média na ordem natural
+   em `n=50, r=0.3` (`15712` contra `15412`, saída `-como-f22`). A ordenação não é cobrada de nenhum dos três (§17a).
 4. **Onde ninguém ganha.** Em `G(n, p)` com `p` de 0.3 a 0.7, o ORAC fica acima da LISTA em toda linha, por exemplo
    `3520` contra `2439` em `G(25, 0.5)` e `21755` contra `14751` em `G(25, 0.7)`. Nenhuma regra por vértice entre
    F22 e F23 chega lá. Nos geométricos de grau baixo (`n=30`; `n=50, r=0.2`; `n=100, r=0.1` e `0.15`), F23 fica perto da
    LISTA, mas acima na média.
 5. **F23 contra F22.** Na ordem de grau, F23 gasta menos que F22 em toda linha de `G(n, p)` com `p ≥ 0.5` e em todo
-   geométrico. Com `p = 0.3`, F22 ganha (`917` contra `937` em `n = 25`).
+   geométrico. Com `p = 0.3`, F22 ganha (`917` contra `937` em `n = 25`). Isso vale também com a mesma cobrança da
+   árvore (`-como-f22`): em `G(25, 0.5)`, `3977` contra `4129`. Na ordem natural, com `p = 0.5`, F22 ganha de F23 sob a
+   mesma cobrança: `813` contra `879` em `n = 15`.
 6. **Grafos pequenos.** No exaustivo de até 7 vértices, F23 fica abaixo ou igual à LISTA em `695735` de `2131019`
   . Os grafos pequenos raramente têm cliques grandes, mas a folha de Pascal já conta em bloco os cliques de 3 e 4
    vértices que neles aparecem [juízo].
@@ -1536,8 +1560,8 @@ Isso é juízo sobre esta família de métodos, não teorema. Um método que ach
 densidade média (por exemplo pivô com 2 ou mais ausentes e inclusão–exclusão sobre eles) não foi tentado. Fica
 registrado como `OP-1039`.
 
-**Outras duas ideias foram tentadas e descartadas** [relato: rascunho desta sessão, `scratchpad/f23.js` e
-`scratchpad/f26.js`, não guardados no lab]:
+**Outras duas ideias foram tentadas e descartadas** [relato: rascunho desta sessão, arquivos de rascunho
+`f23.js` e `f26.js`, não guardados no lab; o nome `f23.js` é do rascunho e não tem relação com F23]:
 
 - **Escolher, em cada aresta, a lista menor para varrer** no 2º e no 3º nível. Em `G(n, p)` as listas têm o mesmo
   tamanho esperado, e a comparação de tamanhos custou mais do que economizou.

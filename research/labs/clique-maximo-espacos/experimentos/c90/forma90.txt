@@ -1,0 +1,352 @@
+g2 | G(100,0.75) | FORMA | c 0 | m 100, pedacos 1, maior 100, cortes 0, log2 ramos 0.0, bits 0.0
+g2 | G(100,0.75) | FORMA | c 1 | m 100, pedacos 1, maior 100, cortes 0, log2 ramos 0.0, bits 0.0
+g2 | G(100,0.75) | FORMA | c 2 | m 100, pedacos 1, maior 100, cortes 0, log2 ramos 0.0, bits 0.0
+g2 | G(100,0.75) | ESCOLHA | 0
+g2 | G(100,0.85) | FORMA | c 0 | m 100, pedacos 1, maior 100, cortes 0, log2 ramos 0.0, bits 0.0
+g2 | G(100,0.85) | FORMA | c 1 | m 100, pedacos 2, maior 99, cortes 7, log2 ramos 1.0, bits 0.0
+g2 | G(100,0.85) | FORMA | c 2 | m 100, pedacos 13, maior 88, cortes 131, log2 ramos 42.8, bits -30.8
+g2 | G(100,0.85) | ESCOLHA | 0
+g2 | G(120,0.8) | FORMA | c 0 | m 120, pedacos 1, maior 120, cortes 0, log2 ramos 0.0, bits 0.0
+g2 | G(120,0.8) | FORMA | c 1 | m 120, pedacos 1, maior 120, cortes 0, log2 ramos 0.0, bits 0.0
+g2 | G(120,0.8) | FORMA | c 2 | m 120, pedacos 1, maior 120, cortes 0, log2 ramos 0.0, bits 0.0
+g2 | G(120,0.8) | ESCOLHA | 0
+g2 | G(70,0.7) | FORMA | c 0 | m 70, pedacos 1, maior 70, cortes 0, log2 ramos 0.0, bits 0.0
+g2 | G(70,0.7) | FORMA | c 1 | m 70, pedacos 1, maior 70, cortes 0, log2 ramos 0.0, bits 0.0
+g2 | G(70,0.7) | FORMA | c 2 | m 70, pedacos 1, maior 70, cortes 0, log2 ramos 0.0, bits 0.0
+g2 | G(70,0.7) | ESCOLHA | 0
+g2 | G(80,0.75) | FORMA | c 0 | m 80, pedacos 1, maior 80, cortes 0, log2 ramos 0.0, bits 0.0
+g2 | G(80,0.75) | FORMA | c 1 | m 80, pedacos 1, maior 80, cortes 0, log2 ramos 0.0, bits 0.0
+g2 | G(80,0.75) | FORMA | c 2 | m 80, pedacos 1, maior 80, cortes 0, log2 ramos 0.0, bits 0.0
+g2 | G(80,0.75) | ESCOLHA | 0
+g2 | juncao_de_10_Grotzsch_sem_20_arestas | FORMA | c 0 | m 110, pedacos 10, maior 11, cortes 20, log2 ramos 14.6, bits 84.4
+g2 | juncao_de_10_Grotzsch_sem_20_arestas | FORMA | c 1 | m 110, pedacos 10, maior 11, cortes 20, log2 ramos 14.6, bits 84.4
+g2 | juncao_de_10_Grotzsch_sem_20_arestas | FORMA | c 2 | m 110, pedacos 20, maior 10, cortes 70, log2 ramos 31.0, bits 69.0
+g2 | juncao_de_10_Grotzsch_sem_20_arestas | ESCOLHA | 0
+g2 | juncao_de_10_plantado(30,0.7,10)_sem_20_arestas | FORMA | c 0 | m 300, pedacos 10, maior 30, cortes 20, log2 ramos 16.0, bits 254.0
+g2 | juncao_de_10_plantado(30,0.7,10)_sem_20_arestas | FORMA | c 1 | m 300, pedacos 10, maior 30, cortes 20, log2 ramos 16.0, bits 254.0
+g2 | juncao_de_10_plantado(30,0.7,10)_sem_20_arestas | FORMA | c 2 | m 300, pedacos 20, maior 29, cortes 90, log2 ramos 23.3, bits 247.7
+g2 | juncao_de_10_plantado(30,0.7,10)_sem_20_arestas | ESCOLHA | 0
+g2 | juncao_de_11_Grotzsch_sem_20_arestas,_sementes_10_e_5 | FORMA | c 0 | m 121, pedacos 11, maior 11, cortes 20, log2 ramos 15.2, bits 94.8
+g2 | juncao_de_11_Grotzsch_sem_20_arestas,_sementes_10_e_5 | FORMA | c 1 | m 121, pedacos 11, maior 11, cortes 20, log2 ramos 15.2, bits 94.8
+g2 | juncao_de_11_Grotzsch_sem_20_arestas,_sementes_10_e_5 | FORMA | c 2 | m 121, pedacos 22, maior 10, cortes 75, log2 ramos 22.4, bits 88.6
+g2 | juncao_de_11_Grotzsch_sem_20_arestas,_sementes_10_e_5 | ESCOLHA | 0
+g2 | juncao_de_11_Grotzsch_sem_20_arestas,_sementes_13_e_5 | FORMA | c 0 | m 121, pedacos 10, maior 22, cortes 18, log2 ramos 15.0, bits 84.0
+g2 | juncao_de_11_Grotzsch_sem_20_arestas,_sementes_13_e_5 | FORMA | c 1 | m 121, pedacos 11, maior 11, cortes 20, log2 ramos 15.0, bits 95.0
+g2 | juncao_de_11_Grotzsch_sem_20_arestas,_sementes_13_e_5 | FORMA | c 2 | m 121, pedacos 22, maior 10, cortes 75, log2 ramos 32.6, bits 78.4
+g2 | juncao_de_11_Grotzsch_sem_20_arestas,_sementes_13_e_5 | ESCOLHA | 1
+g2 | juncao_de_11_Grotzsch_sem_20_arestas,_sementes_18_e_5 | FORMA | c 0 | m 121, pedacos 11, maior 11, cortes 20, log2 ramos 14.3, bits 95.7
+g2 | juncao_de_11_Grotzsch_sem_20_arestas,_sementes_18_e_5 | FORMA | c 1 | m 121, pedacos 11, maior 11, cortes 20, log2 ramos 14.3, bits 95.7
+g2 | juncao_de_11_Grotzsch_sem_20_arestas,_sementes_18_e_5 | FORMA | c 2 | m 121, pedacos 22, maior 10, cortes 75, log2 ramos 32.9, bits 78.1
+g2 | juncao_de_11_Grotzsch_sem_20_arestas,_sementes_18_e_5 | ESCOLHA | 0
+g2 | juncao_de_11_Grotzsch_sem_20_arestas,_sementes_19_e_5 | FORMA | c 0 | m 121, pedacos 11, maior 11, cortes 20, log2 ramos 13.2, bits 96.8
+g2 | juncao_de_11_Grotzsch_sem_20_arestas,_sementes_19_e_5 | FORMA | c 1 | m 121, pedacos 11, maior 11, cortes 20, log2 ramos 13.2, bits 96.8
+g2 | juncao_de_11_Grotzsch_sem_20_arestas,_sementes_19_e_5 | FORMA | c 2 | m 121, pedacos 22, maior 10, cortes 75, log2 ramos 33.8, bits 77.2
+g2 | juncao_de_11_Grotzsch_sem_20_arestas,_sementes_19_e_5 | ESCOLHA | 0
+g2 | juncao_de_11_Grotzsch_sem_20_arestas,_sementes_20_e_5 | FORMA | c 0 | m 121, pedacos 10, maior 22, cortes 18, log2 ramos 15.0, bits 84.0
+g2 | juncao_de_11_Grotzsch_sem_20_arestas,_sementes_20_e_5 | FORMA | c 1 | m 121, pedacos 11, maior 11, cortes 20, log2 ramos 16.0, bits 94.0
+g2 | juncao_de_11_Grotzsch_sem_20_arestas,_sementes_20_e_5 | FORMA | c 2 | m 121, pedacos 22, maior 10, cortes 75, log2 ramos 21.8, bits 89.2
+g2 | juncao_de_11_Grotzsch_sem_20_arestas,_sementes_20_e_5 | ESCOLHA | 1
+g2 | juncao_de_11_Grotzsch_sem_20_arestas,_sementes_22_e_5 | FORMA | c 0 | m 121, pedacos 11, maior 11, cortes 20, log2 ramos 14.6, bits 95.4
+g2 | juncao_de_11_Grotzsch_sem_20_arestas,_sementes_22_e_5 | FORMA | c 1 | m 121, pedacos 11, maior 11, cortes 20, log2 ramos 14.6, bits 95.4
+g2 | juncao_de_11_Grotzsch_sem_20_arestas,_sementes_22_e_5 | FORMA | c 2 | m 121, pedacos 22, maior 10, cortes 75, log2 ramos 34.2, bits 76.8
+g2 | juncao_de_11_Grotzsch_sem_20_arestas,_sementes_22_e_5 | ESCOLHA | 0
+g2 | juncao_de_11_Grotzsch_sem_20_arestas,_sementes_24_e_5 | FORMA | c 0 | m 121, pedacos 11, maior 11, cortes 20, log2 ramos 13.8, bits 96.2
+g2 | juncao_de_11_Grotzsch_sem_20_arestas,_sementes_24_e_5 | FORMA | c 1 | m 121, pedacos 11, maior 11, cortes 20, log2 ramos 13.8, bits 96.2
+g2 | juncao_de_11_Grotzsch_sem_20_arestas,_sementes_24_e_5 | FORMA | c 2 | m 121, pedacos 22, maior 10, cortes 75, log2 ramos 20.8, bits 90.2
+g2 | juncao_de_11_Grotzsch_sem_20_arestas,_sementes_24_e_5 | ESCOLHA | 0
+g2 | juncao_de_11_Grotzsch_sem_20_arestas,_sementes_25_e_5 | FORMA | c 0 | m 121, pedacos 11, maior 11, cortes 20, log2 ramos 14.0, bits 96.0
+g2 | juncao_de_11_Grotzsch_sem_20_arestas,_sementes_25_e_5 | FORMA | c 1 | m 121, pedacos 11, maior 11, cortes 20, log2 ramos 14.0, bits 96.0
+g2 | juncao_de_11_Grotzsch_sem_20_arestas,_sementes_25_e_5 | FORMA | c 2 | m 121, pedacos 22, maior 10, cortes 75, log2 ramos 20.4, bits 90.6
+g2 | juncao_de_11_Grotzsch_sem_20_arestas,_sementes_25_e_5 | ESCOLHA | 0
+g2 | juncao_de_11_Grotzsch_sem_20_arestas,_sementes_28_e_5 | FORMA | c 0 | m 121, pedacos 11, maior 11, cortes 20, log2 ramos 14.3, bits 95.7
+g2 | juncao_de_11_Grotzsch_sem_20_arestas,_sementes_28_e_5 | FORMA | c 1 | m 121, pedacos 11, maior 11, cortes 20, log2 ramos 14.3, bits 95.7
+g2 | juncao_de_11_Grotzsch_sem_20_arestas,_sementes_28_e_5 | FORMA | c 2 | m 121, pedacos 22, maior 10, cortes 75, log2 ramos 30.9, bits 80.1
+g2 | juncao_de_11_Grotzsch_sem_20_arestas,_sementes_28_e_5 | ESCOLHA | 0
+g2 | juncao_de_11_Grotzsch_sem_20_arestas,_sementes_6_e_5 | FORMA | c 0 | m 121, pedacos 10, maior 22, cortes 18, log2 ramos 14.0, bits 85.0
+g2 | juncao_de_11_Grotzsch_sem_20_arestas,_sementes_6_e_5 | FORMA | c 1 | m 121, pedacos 11, maior 11, cortes 20, log2 ramos 14.0, bits 96.0
+g2 | juncao_de_11_Grotzsch_sem_20_arestas,_sementes_6_e_5 | FORMA | c 2 | m 121, pedacos 22, maior 10, cortes 75, log2 ramos 35.8, bits 75.2
+g2 | juncao_de_11_Grotzsch_sem_20_arestas,_sementes_6_e_5 | ESCOLHA | 1
+g2 | juncao_de_12_Grotzsch_sem_20_arestas,_sementes_12_e_5 | FORMA | c 0 | m 132, pedacos 12, maior 11, cortes 20, log2 ramos 18.0, bits 103.0
+g2 | juncao_de_12_Grotzsch_sem_20_arestas,_sementes_12_e_5 | FORMA | c 1 | m 132, pedacos 12, maior 11, cortes 20, log2 ramos 18.0, bits 103.0
+g2 | juncao_de_12_Grotzsch_sem_20_arestas,_sementes_12_e_5 | FORMA | c 2 | m 132, pedacos 24, maior 10, cortes 80, log2 ramos 21.6, bits 100.4
+g2 | juncao_de_12_Grotzsch_sem_20_arestas,_sementes_12_e_5 | ESCOLHA | 0
+g2 | juncao_de_12_Grotzsch_sem_20_arestas,_sementes_13_e_5 | FORMA | c 0 | m 132, pedacos 12, maior 11, cortes 20, log2 ramos 17.0, bits 104.0
+g2 | juncao_de_12_Grotzsch_sem_20_arestas,_sementes_13_e_5 | FORMA | c 1 | m 132, pedacos 12, maior 11, cortes 20, log2 ramos 17.0, bits 104.0
+g2 | juncao_de_12_Grotzsch_sem_20_arestas,_sementes_13_e_5 | FORMA | c 2 | m 132, pedacos 24, maior 10, cortes 80, log2 ramos 40.9, bits 81.1
+g2 | juncao_de_12_Grotzsch_sem_20_arestas,_sementes_13_e_5 | ESCOLHA | 0
+g2 | juncao_de_12_Grotzsch_sem_20_arestas,_sementes_14_e_5 | FORMA | c 0 | m 132, pedacos 10, maior 22, cortes 15, log2 ramos 11.6, bits 98.4
+g2 | juncao_de_12_Grotzsch_sem_20_arestas,_sementes_14_e_5 | FORMA | c 1 | m 132, pedacos 12, maior 11, cortes 20, log2 ramos 14.6, bits 106.4
+g2 | juncao_de_12_Grotzsch_sem_20_arestas,_sementes_14_e_5 | FORMA | c 2 | m 132, pedacos 23, maior 11, cortes 75, log2 ramos 18.6, bits 102.4
+g2 | juncao_de_12_Grotzsch_sem_20_arestas,_sementes_14_e_5 | ESCOLHA | 1
+g2 | juncao_de_12_Grotzsch_sem_20_arestas,_sementes_16_e_5 | FORMA | c 0 | m 132, pedacos 12, maior 11, cortes 20, log2 ramos 17.0, bits 104.0
+g2 | juncao_de_12_Grotzsch_sem_20_arestas,_sementes_16_e_5 | FORMA | c 1 | m 132, pedacos 12, maior 11, cortes 20, log2 ramos 17.0, bits 104.0
+g2 | juncao_de_12_Grotzsch_sem_20_arestas,_sementes_16_e_5 | FORMA | c 2 | m 132, pedacos 24, maior 10, cortes 80, log2 ramos 33.5, bits 88.5
+g2 | juncao_de_12_Grotzsch_sem_20_arestas,_sementes_16_e_5 | ESCOLHA | 0
+g2 | juncao_de_12_Grotzsch_sem_20_arestas,_sementes_18_e_5 | FORMA | c 0 | m 132, pedacos 12, maior 11, cortes 20, log2 ramos 15.0, bits 106.0
+g2 | juncao_de_12_Grotzsch_sem_20_arestas,_sementes_18_e_5 | FORMA | c 1 | m 132, pedacos 12, maior 11, cortes 20, log2 ramos 15.0, bits 106.0
+g2 | juncao_de_12_Grotzsch_sem_20_arestas,_sementes_18_e_5 | FORMA | c 2 | m 132, pedacos 24, maior 10, cortes 80, log2 ramos 33.6, bits 88.4
+g2 | juncao_de_12_Grotzsch_sem_20_arestas,_sementes_18_e_5 | ESCOLHA | 0
+g2 | juncao_de_12_Grotzsch_sem_20_arestas,_sementes_1_e_5 | FORMA | c 0 | m 132, pedacos 12, maior 11, cortes 20, log2 ramos 15.6, bits 105.4
+g2 | juncao_de_12_Grotzsch_sem_20_arestas,_sementes_1_e_5 | FORMA | c 1 | m 132, pedacos 12, maior 11, cortes 20, log2 ramos 15.6, bits 105.4
+g2 | juncao_de_12_Grotzsch_sem_20_arestas,_sementes_1_e_5 | FORMA | c 2 | m 132, pedacos 24, maior 10, cortes 80, log2 ramos 33.5, bits 88.5
+g2 | juncao_de_12_Grotzsch_sem_20_arestas,_sementes_1_e_5 | ESCOLHA | 0
+g2 | juncao_de_12_Grotzsch_sem_20_arestas,_sementes_24_e_5 | FORMA | c 0 | m 132, pedacos 12, maior 11, cortes 20, log2 ramos 16.6, bits 104.4
+g2 | juncao_de_12_Grotzsch_sem_20_arestas,_sementes_24_e_5 | FORMA | c 1 | m 132, pedacos 12, maior 11, cortes 20, log2 ramos 16.6, bits 104.4
+g2 | juncao_de_12_Grotzsch_sem_20_arestas,_sementes_24_e_5 | FORMA | c 2 | m 132, pedacos 24, maior 10, cortes 80, log2 ramos 23.3, bits 98.7
+g2 | juncao_de_12_Grotzsch_sem_20_arestas,_sementes_24_e_5 | ESCOLHA | 0
+g2 | juncao_de_12_Grotzsch_sem_20_arestas,_sementes_25_e_5 | FORMA | c 0 | m 132, pedacos 12, maior 11, cortes 20, log2 ramos 18.0, bits 103.0
+g2 | juncao_de_12_Grotzsch_sem_20_arestas,_sementes_25_e_5 | FORMA | c 1 | m 132, pedacos 12, maior 11, cortes 20, log2 ramos 18.0, bits 103.0
+g2 | juncao_de_12_Grotzsch_sem_20_arestas,_sementes_25_e_5 | FORMA | c 2 | m 132, pedacos 24, maior 10, cortes 80, log2 ramos 23.1, bits 98.9
+g2 | juncao_de_12_Grotzsch_sem_20_arestas,_sementes_25_e_5 | ESCOLHA | 0
+g2 | juncao_de_12_Grotzsch_sem_20_arestas,_sementes_27_e_5 | FORMA | c 0 | m 132, pedacos 12, maior 11, cortes 20, log2 ramos 15.0, bits 106.0
+g2 | juncao_de_12_Grotzsch_sem_20_arestas,_sementes_27_e_5 | FORMA | c 1 | m 132, pedacos 12, maior 11, cortes 20, log2 ramos 15.0, bits 106.0
+g2 | juncao_de_12_Grotzsch_sem_20_arestas,_sementes_27_e_5 | FORMA | c 2 | m 132, pedacos 24, maior 10, cortes 80, log2 ramos 23.1, bits 98.9
+g2 | juncao_de_12_Grotzsch_sem_20_arestas,_sementes_27_e_5 | ESCOLHA | 0
+g2 | juncao_de_12_Grotzsch_sem_20_arestas,_sementes_4_e_5 | FORMA | c 0 | m 132, pedacos 12, maior 11, cortes 20, log2 ramos 15.2, bits 105.8
+g2 | juncao_de_12_Grotzsch_sem_20_arestas,_sementes_4_e_5 | FORMA | c 1 | m 132, pedacos 12, maior 11, cortes 20, log2 ramos 15.2, bits 105.8
+g2 | juncao_de_12_Grotzsch_sem_20_arestas,_sementes_4_e_5 | FORMA | c 2 | m 132, pedacos 24, maior 10, cortes 80, log2 ramos 21.5, bits 100.5
+g2 | juncao_de_12_Grotzsch_sem_20_arestas,_sementes_4_e_5 | ESCOLHA | 0
+g2 | juncao_de_12_Grotzsch_sem_20_arestas,_sementes_5_e_5 | FORMA | c 0 | m 132, pedacos 12, maior 11, cortes 20, log2 ramos 15.6, bits 105.4
+g2 | juncao_de_12_Grotzsch_sem_20_arestas,_sementes_5_e_5 | FORMA | c 1 | m 132, pedacos 12, maior 11, cortes 20, log2 ramos 15.6, bits 105.4
+g2 | juncao_de_12_Grotzsch_sem_20_arestas,_sementes_5_e_5 | FORMA | c 2 | m 132, pedacos 24, maior 10, cortes 80, log2 ramos 21.4, bits 100.6
+g2 | juncao_de_12_Grotzsch_sem_20_arestas,_sementes_5_e_5 | ESCOLHA | 0
+g2 | juncao_de_12_Grotzsch_sem_20_arestas,_sementes_6_e_5 | FORMA | c 0 | m 132, pedacos 12, maior 11, cortes 20, log2 ramos 14.2, bits 106.8
+g2 | juncao_de_12_Grotzsch_sem_20_arestas,_sementes_6_e_5 | FORMA | c 1 | m 132, pedacos 12, maior 11, cortes 20, log2 ramos 14.2, bits 106.8
+g2 | juncao_de_12_Grotzsch_sem_20_arestas,_sementes_6_e_5 | FORMA | c 2 | m 132, pedacos 24, maior 10, cortes 80, log2 ramos 32.7, bits 89.3
+g2 | juncao_de_12_Grotzsch_sem_20_arestas,_sementes_6_e_5 | ESCOLHA | 0
+g2 | juncao_de_12_Grotzsch_sem_20_arestas,_sementes_7_e_5 | FORMA | c 0 | m 132, pedacos 12, maior 11, cortes 20, log2 ramos 14.6, bits 106.4
+g2 | juncao_de_12_Grotzsch_sem_20_arestas,_sementes_7_e_5 | FORMA | c 1 | m 132, pedacos 12, maior 11, cortes 20, log2 ramos 14.6, bits 106.4
+g2 | juncao_de_12_Grotzsch_sem_20_arestas,_sementes_7_e_5 | FORMA | c 2 | m 132, pedacos 24, maior 10, cortes 80, log2 ramos 20.9, bits 101.1
+g2 | juncao_de_12_Grotzsch_sem_20_arestas,_sementes_7_e_5 | ESCOLHA | 0
+g2 | juncao_de_12_Grotzsch_sem_20_arestas,_sementes_9_e_5 | FORMA | c 0 | m 132, pedacos 11, maior 22, cortes 18, log2 ramos 16.0, bits 94.0
+g2 | juncao_de_12_Grotzsch_sem_20_arestas,_sementes_9_e_5 | FORMA | c 1 | m 132, pedacos 12, maior 11, cortes 20, log2 ramos 17.0, bits 104.0
+g2 | juncao_de_12_Grotzsch_sem_20_arestas,_sementes_9_e_5 | FORMA | c 2 | m 132, pedacos 24, maior 10, cortes 80, log2 ramos 22.1, bits 99.9
+g2 | juncao_de_12_Grotzsch_sem_20_arestas,_sementes_9_e_5 | ESCOLHA | 1
+g2 | juncao_de_12_Grotzsch_sem_20_arestas | FORMA | c 0 | m 132, pedacos 11, maior 22, cortes 18, log2 ramos 14.6, bits 95.4
+g2 | juncao_de_12_Grotzsch_sem_20_arestas | FORMA | c 1 | m 132, pedacos 12, maior 11, cortes 20, log2 ramos 15.2, bits 105.8
+g2 | juncao_de_12_Grotzsch_sem_20_arestas | FORMA | c 2 | m 132, pedacos 24, maior 10, cortes 80, log2 ramos 32.6, bits 89.4
+g2 | juncao_de_12_Grotzsch_sem_20_arestas | ESCOLHA | 1
+g2 | juncao_de_13_Grotzsch_sem_20_arestas | FORMA | c 0 | m 143, pedacos 12, maior 22, cortes 18, log2 ramos 14.0, bits 107.0
+g2 | juncao_de_13_Grotzsch_sem_20_arestas | FORMA | c 1 | m 143, pedacos 13, maior 11, cortes 20, log2 ramos 15.0, bits 117.0
+g2 | juncao_de_13_Grotzsch_sem_20_arestas | FORMA | c 2 | m 143, pedacos 26, maior 10, cortes 85, log2 ramos 20.5, bits 112.5
+g2 | juncao_de_13_Grotzsch_sem_20_arestas | ESCOLHA | 1
+g2 | juncao_de_14_Grotzsch_sem_20_arestas | FORMA | c 0 | m 154, pedacos 14, maior 11, cortes 20, log2 ramos 14.6, bits 128.4
+g2 | juncao_de_14_Grotzsch_sem_20_arestas | FORMA | c 1 | m 154, pedacos 14, maior 11, cortes 20, log2 ramos 14.6, bits 128.4
+g2 | juncao_de_14_Grotzsch_sem_20_arestas | FORMA | c 2 | m 154, pedacos 28, maior 10, cortes 90, log2 ramos 35.2, bits 108.8
+g2 | juncao_de_14_Grotzsch_sem_20_arestas | ESCOLHA | 0
+g2 | juncao_de_15_Grotzsch_sem_20_arestas | FORMA | c 0 | m 165, pedacos 15, maior 11, cortes 20, log2 ramos 15.6, bits 138.4
+g2 | juncao_de_15_Grotzsch_sem_20_arestas | FORMA | c 1 | m 165, pedacos 15, maior 11, cortes 20, log2 ramos 15.6, bits 138.4
+g2 | juncao_de_15_Grotzsch_sem_20_arestas | FORMA | c 2 | m 165, pedacos 30, maior 10, cortes 95, log2 ramos 24.8, bits 130.2
+g2 | juncao_de_15_Grotzsch_sem_20_arestas | ESCOLHA | 0
+g2 | juncao_de_16_Grotzsch_sem_20_arestas | FORMA | c 0 | m 176, pedacos 15, maior 22, cortes 18, log2 ramos 15.0, bits 139.0
+g2 | juncao_de_16_Grotzsch_sem_20_arestas | FORMA | c 1 | m 176, pedacos 16, maior 11, cortes 20, log2 ramos 16.0, bits 149.0
+g2 | juncao_de_16_Grotzsch_sem_20_arestas | FORMA | c 2 | m 176, pedacos 32, maior 10, cortes 100, log2 ramos 26.7, bits 139.3
+g2 | juncao_de_16_Grotzsch_sem_20_arestas | ESCOLHA | 1
+g2 | juncao_de_3_H_4_sem_20_arestas | FORMA | c 0 | m 117, pedacos 1, maior 117, cortes 0, log2 ramos 0.0, bits 0.0
+g2 | juncao_de_3_H_4_sem_20_arestas | FORMA | c 1 | m 117, pedacos 2, maior 78, cortes 10, log2 ramos 9.0, bits 30.0
+g2 | juncao_de_3_H_4_sem_20_arestas | FORMA | c 2 | m 117, pedacos 2, maior 78, cortes 10, log2 ramos 9.0, bits 30.0
+g2 | juncao_de_3_H_4_sem_20_arestas | ESCOLHA | 1
+g2 | juncao_de_4_G(20,0.7)_sem_20_arestas | FORMA | c 0 | m 80, pedacos 8, maior 19, cortes 20, log2 ramos 13.9, bits 47.1
+g2 | juncao_de_4_G(20,0.7)_sem_20_arestas | FORMA | c 1 | m 80, pedacos 20, maior 16, cortes 68, log2 ramos 30.5, bits 33.5
+g2 | juncao_de_4_G(20,0.7)_sem_20_arestas | FORMA | c 2 | m 80, pedacos 28, maior 14, cortes 92, log2 ramos 36.9, bits 29.1
+g2 | juncao_de_4_G(20,0.7)_sem_20_arestas | ESCOLHA | 0
+g2 | juncao_de_4_G(30,0.7)_sem_20_arestas | FORMA | c 0 | m 120, pedacos 6, maior 59, cortes 31, log2 ramos 15.9, bits 45.1
+g2 | juncao_de_4_G(30,0.7)_sem_20_arestas | FORMA | c 1 | m 120, pedacos 16, maior 27, cortes 76, log2 ramos 37.3, bits 55.7
+g2 | juncao_de_4_G(30,0.7)_sem_20_arestas | FORMA | c 2 | m 120, pedacos 36, maior 17, cortes 244, log2 ramos 61.8, bits 41.2
+g2 | juncao_de_4_G(30,0.7)_sem_20_arestas | ESCOLHA | 0
+g2 | juncao_de_4_G(40,0.5)_sem_20_arestas | FORMA | c 0 | m 160, pedacos 3, maior 80, cortes 13, log2 ramos 13.0, bits 67.0
+g2 | juncao_de_4_G(40,0.5)_sem_20_arestas | FORMA | c 1 | m 160, pedacos 4, maior 40, cortes 20, log2 ramos 17.0, bits 103.0
+g2 | juncao_de_4_G(40,0.5)_sem_20_arestas | FORMA | c 2 | m 160, pedacos 4, maior 40, cortes 20, log2 ramos 17.0, bits 103.0
+g2 | juncao_de_4_G(40,0.5)_sem_20_arestas | ESCOLHA | 1
+g2 | juncao_de_4_G(40,0.7)_sem_20_arestas | FORMA | c 0 | m 160, pedacos 3, maior 80, cortes 13, log2 ramos 13.0, bits 67.0
+g2 | juncao_de_4_G(40,0.7)_sem_20_arestas | FORMA | c 1 | m 160, pedacos 8, maior 39, cortes 40, log2 ramos 18.7, bits 102.3
+g2 | juncao_de_4_G(40,0.7)_sem_20_arestas | FORMA | c 2 | m 160, pedacos 8, maior 39, cortes 40, log2 ramos 18.7, bits 102.3
+g2 | juncao_de_4_G(40,0.7)_sem_20_arestas | ESCOLHA | 1
+g2 | juncao_de_4_G(50,0.7)_sem_20_arestas | FORMA | c 0 | m 200, pedacos 3, maior 100, cortes 16, log2 ramos 15.0, bits 85.0
+g2 | juncao_de_4_G(50,0.7)_sem_20_arestas | FORMA | c 1 | m 200, pedacos 4, maior 50, cortes 20, log2 ramos 17.0, bits 133.0
+g2 | juncao_de_4_G(50,0.7)_sem_20_arestas | FORMA | c 2 | m 200, pedacos 4, maior 50, cortes 20, log2 ramos 17.0, bits 133.0
+g2 | juncao_de_4_G(50,0.7)_sem_20_arestas | ESCOLHA | 1
+g2 | juncao_de_4_G(60,0.6)_sem_20_arestas | FORMA | c 0 | m 240, pedacos 3, maior 120, cortes 14, log2 ramos 13.0, bits 107.0
+g2 | juncao_de_4_G(60,0.6)_sem_20_arestas | FORMA | c 1 | m 240, pedacos 4, maior 60, cortes 20, log2 ramos 16.6, bits 163.4
+g2 | juncao_de_4_G(60,0.6)_sem_20_arestas | FORMA | c 2 | m 240, pedacos 4, maior 60, cortes 20, log2 ramos 16.6, bits 163.4
+g2 | juncao_de_4_G(60,0.6)_sem_20_arestas | ESCOLHA | 1
+g2 | juncao_de_4_H_3_sem_20_arestas | FORMA | c 0 | m 124, pedacos 3, maior 62, cortes 15, log2 ramos 12.6, bits 49.4
+g2 | juncao_de_4_H_3_sem_20_arestas | FORMA | c 1 | m 124, pedacos 4, maior 31, cortes 20, log2 ramos 15.2, bits 77.8
+g2 | juncao_de_4_H_3_sem_20_arestas | FORMA | c 2 | m 124, pedacos 4, maior 31, cortes 20, log2 ramos 15.2, bits 77.8
+g2 | juncao_de_4_H_3_sem_20_arestas | ESCOLHA | 1
+g2 | juncao_de_4_plantado(30,0.7,11)_sem_20_arestas | FORMA | c 0 | m 120, pedacos 3, maior 60, cortes 16, log2 ramos 14.0, bits 46.0
+g2 | juncao_de_4_plantado(30,0.7,11)_sem_20_arestas | FORMA | c 1 | m 120, pedacos 8, maior 29, cortes 48, log2 ramos 17.1, bits 73.9
+g2 | juncao_de_4_plantado(30,0.7,11)_sem_20_arestas | FORMA | c 2 | m 120, pedacos 8, maior 29, cortes 48, log2 ramos 17.1, bits 73.9
+g2 | juncao_de_4_plantado(30,0.7,11)_sem_20_arestas | ESCOLHA | 1
+g2 | juncao_de_4_plantado(40,0.7,11)_sem_20_arestas | FORMA | c 0 | m 160, pedacos 3, maior 80, cortes 13, log2 ramos 13.0, bits 67.0
+g2 | juncao_de_4_plantado(40,0.7,11)_sem_20_arestas | FORMA | c 1 | m 160, pedacos 8, maior 39, cortes 40, log2 ramos 18.7, bits 102.3
+g2 | juncao_de_4_plantado(40,0.7,11)_sem_20_arestas | FORMA | c 2 | m 160, pedacos 8, maior 39, cortes 40, log2 ramos 18.7, bits 102.3
+g2 | juncao_de_4_plantado(40,0.7,11)_sem_20_arestas | ESCOLHA | 1
+g2 | juncao_de_4_plantado(50,0.7,13)_sem_20_arestas | FORMA | c 0 | m 200, pedacos 3, maior 100, cortes 16, log2 ramos 15.0, bits 85.0
+g2 | juncao_de_4_plantado(50,0.7,13)_sem_20_arestas | FORMA | c 1 | m 200, pedacos 4, maior 50, cortes 20, log2 ramos 17.0, bits 133.0
+g2 | juncao_de_4_plantado(50,0.7,13)_sem_20_arestas | FORMA | c 2 | m 200, pedacos 4, maior 50, cortes 20, log2 ramos 17.0, bits 133.0
+g2 | juncao_de_4_plantado(50,0.7,13)_sem_20_arestas | ESCOLHA | 1
+g2 | juncao_de_4_plantado(60,0.6,11)_sem_20_arestas | FORMA | c 0 | m 240, pedacos 3, maior 120, cortes 14, log2 ramos 13.0, bits 107.0
+g2 | juncao_de_4_plantado(60,0.6,11)_sem_20_arestas | FORMA | c 1 | m 240, pedacos 4, maior 60, cortes 20, log2 ramos 16.6, bits 163.4
+g2 | juncao_de_4_plantado(60,0.6,11)_sem_20_arestas | FORMA | c 2 | m 240, pedacos 4, maior 60, cortes 20, log2 ramos 16.6, bits 163.4
+g2 | juncao_de_4_plantado(60,0.6,11)_sem_20_arestas | ESCOLHA | 1
+g2 | juncao_de_6_G(20,0.7)_sem_20_arestas | FORMA | c 0 | m 120, pedacos 11, maior 38, cortes 17, log2 ramos 15.0, bits 67.0
+g2 | juncao_de_6_G(20,0.7)_sem_20_arestas | FORMA | c 1 | m 120, pedacos 30, maior 16, cortes 92, log2 ramos 42.0, bits 62.0
+g2 | juncao_de_6_G(20,0.7)_sem_20_arestas | FORMA | c 2 | m 120, pedacos 42, maior 14, cortes 128, log2 ramos 55.4, bits 50.6
+g2 | juncao_de_6_G(20,0.7)_sem_20_arestas | ESCOLHA | 0
+g2 | juncao_de_6_G(30,0.7)_sem_20_arestas | FORMA | c 0 | m 180, pedacos 9, maior 88, cortes 35, log2 ramos 11.8, bits 80.2
+g2 | juncao_de_6_G(30,0.7)_sem_20_arestas | FORMA | c 1 | m 180, pedacos 24, maior 27, cortes 104, log2 ramos 51.5, bits 101.5
+g2 | juncao_de_6_G(30,0.7)_sem_20_arestas | FORMA | c 2 | m 180, pedacos 54, maior 17, cortes 356, log2 ramos 91.9, bits 71.1
+g2 | juncao_de_6_G(30,0.7)_sem_20_arestas | ESCOLHA | 0
+g2 | juncao_de_6_G(40,0.5)_sem_20_arestas | FORMA | c 0 | m 240, pedacos 5, maior 80, cortes 18, log2 ramos 15.6, bits 144.4
+g2 | juncao_de_6_G(40,0.5)_sem_20_arestas | FORMA | c 1 | m 240, pedacos 6, maior 40, cortes 20, log2 ramos 16.6, bits 183.4
+g2 | juncao_de_6_G(40,0.5)_sem_20_arestas | FORMA | c 2 | m 240, pedacos 6, maior 40, cortes 20, log2 ramos 16.6, bits 183.4
+g2 | juncao_de_6_G(40,0.5)_sem_20_arestas | ESCOLHA | 1
+g2 | juncao_de_6_G(40,0.7)_sem_20_arestas | FORMA | c 0 | m 240, pedacos 6, maior 40, cortes 20, log2 ramos 16.6, bits 183.4
+g2 | juncao_de_6_G(40,0.7)_sem_20_arestas | FORMA | c 1 | m 240, pedacos 12, maior 39, cortes 50, log2 ramos 19.8, bits 181.2
+g2 | juncao_de_6_G(40,0.7)_sem_20_arestas | FORMA | c 2 | m 240, pedacos 12, maior 39, cortes 50, log2 ramos 19.8, bits 181.2
+g2 | juncao_de_6_G(40,0.7)_sem_20_arestas | ESCOLHA | 0
+g2 | juncao_de_6_plantado(40,0.7,11)_sem_20_arestas | FORMA | c 0 | m 240, pedacos 6, maior 40, cortes 20, log2 ramos 16.6, bits 183.4
+g2 | juncao_de_6_plantado(40,0.7,11)_sem_20_arestas | FORMA | c 1 | m 240, pedacos 12, maior 39, cortes 50, log2 ramos 19.8, bits 181.2
+g2 | juncao_de_6_plantado(40,0.7,11)_sem_20_arestas | FORMA | c 2 | m 240, pedacos 12, maior 39, cortes 50, log2 ramos 19.8, bits 181.2
+g2 | juncao_de_6_plantado(40,0.7,11)_sem_20_arestas | ESCOLHA | 0
+g2 | juncao_de_7_G(30,0.7)_sem_20_arestas | FORMA | c 0 | m 210, pedacos 13, maior 58, cortes 51, log2 ramos 20.3, bits 131.7
+g2 | juncao_de_7_G(30,0.7)_sem_20_arestas | FORMA | c 1 | m 210, pedacos 28, maior 27, cortes 118, log2 ramos 58.6, bits 124.4
+g2 | juncao_de_7_G(30,0.7)_sem_20_arestas | FORMA | c 2 | m 210, pedacos 62, maior 23, cortes 393, log2 ramos 107.8, bits 79.2
+g2 | juncao_de_7_G(30,0.7)_sem_20_arestas | ESCOLHA | 0
+g2 | juncao_de_8_G(15,0.6)_sem_20_arestas | FORMA | c 0 | m 120, pedacos 15, maior 28, cortes 41, log2 ramos 19.5, bits 72.5
+g2 | juncao_de_8_G(15,0.6)_sem_20_arestas | FORMA | c 1 | m 120, pedacos 24, maior 13, cortes 76, log2 ramos 25.3, bits 81.7
+g2 | juncao_de_8_G(15,0.6)_sem_20_arestas | FORMA | c 2 | m 120, pedacos 40, maior 11, cortes 124, log2 ramos 49.3, bits 59.7
+g2 | juncao_de_8_G(15,0.6)_sem_20_arestas | ESCOLHA | 1
+g2 | juncao_de_8_G(30,0.7)_sem_20_arestas | FORMA | c 0 | m 240, pedacos 15, maior 58, cortes 55, log2 ramos 20.3, bits 161.7
+g2 | juncao_de_8_G(30,0.7)_sem_20_arestas | FORMA | c 1 | m 240, pedacos 32, maior 27, cortes 132, log2 ramos 44.0, bits 169.0
+g2 | juncao_de_8_G(30,0.7)_sem_20_arestas | FORMA | c 2 | m 240, pedacos 72, maior 17, cortes 468, log2 ramos 123.1, bits 99.9
+g2 | juncao_de_8_G(30,0.7)_sem_20_arestas | ESCOLHA | 0
+g2 | juncao_de_8_Grotzsch_sem_20_arestas | FORMA | c 0 | m 88, pedacos 7, maior 22, cortes 16, log2 ramos 10.6, bits 55.4
+g2 | juncao_de_8_Grotzsch_sem_20_arestas | FORMA | c 1 | m 88, pedacos 8, maior 11, cortes 20, log2 ramos 12.6, bits 64.4
+g2 | juncao_de_8_Grotzsch_sem_20_arestas | FORMA | c 2 | m 88, pedacos 16, maior 10, cortes 60, log2 ramos 28.7, bits 49.3
+g2 | juncao_de_8_Grotzsch_sem_20_arestas | ESCOLHA | 1
+g2 | juncao_de_8_plantado(30,0.7,10)_sem_20_arestas | FORMA | c 0 | m 240, pedacos 7, maior 60, cortes 15, log2 ramos 14.0, bits 166.0
+g2 | juncao_de_8_plantado(30,0.7,10)_sem_20_arestas | FORMA | c 1 | m 240, pedacos 8, maior 30, cortes 20, log2 ramos 16.6, bits 193.4
+g2 | juncao_de_8_plantado(30,0.7,10)_sem_20_arestas | FORMA | c 2 | m 240, pedacos 16, maior 29, cortes 76, log2 ramos 21.6, bits 189.4
+g2 | juncao_de_8_plantado(30,0.7,10)_sem_20_arestas | ESCOLHA | 1
+g2 | juncao_de_8_plantado(30,0.7,11)_sem_20_arestas | FORMA | c 0 | m 240, pedacos 7, maior 60, cortes 15, log2 ramos 14.0, bits 166.0
+g2 | juncao_de_8_plantado(30,0.7,11)_sem_20_arestas | FORMA | c 1 | m 240, pedacos 16, maior 29, cortes 76, log2 ramos 22.0, bits 189.0
+g2 | juncao_de_8_plantado(30,0.7,11)_sem_20_arestas | FORMA | c 2 | m 240, pedacos 16, maior 29, cortes 76, log2 ramos 22.0, bits 189.0
+g2 | juncao_de_8_plantado(30,0.7,11)_sem_20_arestas | ESCOLHA | 1
+g2 | juncao_de_8_plantado(40,0.7,12)_sem_20_arestas | FORMA | c 0 | m 320, pedacos 8, maior 40, cortes 20, log2 ramos 18.0, bits 262.0
+g2 | juncao_de_8_plantado(40,0.7,12)_sem_20_arestas | FORMA | c 1 | m 320, pedacos 16, maior 39, cortes 60, log2 ramos 24.3, bits 256.7
+g2 | juncao_de_8_plantado(40,0.7,12)_sem_20_arestas | FORMA | c 2 | m 320, pedacos 16, maior 39, cortes 60, log2 ramos 24.3, bits 256.7
+g2 | juncao_de_8_plantado(40,0.7,12)_sem_20_arestas | ESCOLHA | 0
+g2 | juncao_de_9_Grotzsch_sem_20_arestas,_sementes_10_e_5 | FORMA | c 0 | m 99, pedacos 9, maior 11, cortes 20, log2 ramos 14.8, bits 73.2
+g2 | juncao_de_9_Grotzsch_sem_20_arestas,_sementes_10_e_5 | FORMA | c 1 | m 99, pedacos 9, maior 11, cortes 20, log2 ramos 14.8, bits 73.2
+g2 | juncao_de_9_Grotzsch_sem_20_arestas,_sementes_10_e_5 | FORMA | c 2 | m 99, pedacos 18, maior 10, cortes 65, log2 ramos 17.5, bits 71.5
+g2 | juncao_de_9_Grotzsch_sem_20_arestas,_sementes_10_e_5 | ESCOLHA | 0
+g2 | juncao_de_9_Grotzsch_sem_20_arestas,_sementes_18_e_5 | FORMA | c 0 | m 99, pedacos 8, maior 22, cortes 18, log2 ramos 11.6, bits 65.4
+g2 | juncao_de_9_Grotzsch_sem_20_arestas,_sementes_18_e_5 | FORMA | c 1 | m 99, pedacos 9, maior 11, cortes 20, log2 ramos 12.3, bits 75.7
+g2 | juncao_de_9_Grotzsch_sem_20_arestas,_sementes_18_e_5 | FORMA | c 2 | m 99, pedacos 18, maior 10, cortes 65, log2 ramos 16.2, bits 72.8
+g2 | juncao_de_9_Grotzsch_sem_20_arestas,_sementes_18_e_5 | ESCOLHA | 1
+g2 | juncao_de_9_Grotzsch_sem_20_arestas,_sementes_1_e_5 | FORMA | c 0 | m 99, pedacos 9, maior 11, cortes 20, log2 ramos 14.0, bits 74.0
+g2 | juncao_de_9_Grotzsch_sem_20_arestas,_sementes_1_e_5 | FORMA | c 1 | m 99, pedacos 9, maior 11, cortes 20, log2 ramos 14.0, bits 74.0
+g2 | juncao_de_9_Grotzsch_sem_20_arestas,_sementes_1_e_5 | FORMA | c 2 | m 99, pedacos 18, maior 10, cortes 65, log2 ramos 32.2, bits 56.8
+g2 | juncao_de_9_Grotzsch_sem_20_arestas,_sementes_1_e_5 | ESCOLHA | 0
+g2 | juncao_de_9_Grotzsch_sem_20_arestas,_sementes_22_e_5 | FORMA | c 0 | m 99, pedacos 9, maior 11, cortes 20, log2 ramos 16.0, bits 72.0
+g2 | juncao_de_9_Grotzsch_sem_20_arestas,_sementes_22_e_5 | FORMA | c 1 | m 99, pedacos 9, maior 11, cortes 20, log2 ramos 16.0, bits 72.0
+g2 | juncao_de_9_Grotzsch_sem_20_arestas,_sementes_22_e_5 | FORMA | c 2 | m 99, pedacos 18, maior 10, cortes 65, log2 ramos 20.2, bits 68.8
+g2 | juncao_de_9_Grotzsch_sem_20_arestas,_sementes_22_e_5 | ESCOLHA | 0
+g2 | juncao_de_9_Grotzsch_sem_20_arestas,_sementes_23_e_5 | FORMA | c 0 | m 99, pedacos 9, maior 11, cortes 20, log2 ramos 14.0, bits 74.0
+g2 | juncao_de_9_Grotzsch_sem_20_arestas,_sementes_23_e_5 | FORMA | c 1 | m 99, pedacos 9, maior 11, cortes 20, log2 ramos 14.0, bits 74.0
+g2 | juncao_de_9_Grotzsch_sem_20_arestas,_sementes_23_e_5 | FORMA | c 2 | m 99, pedacos 18, maior 10, cortes 65, log2 ramos 34.8, bits 54.2
+g2 | juncao_de_9_Grotzsch_sem_20_arestas,_sementes_23_e_5 | ESCOLHA | 0
+g2 | juncao_de_9_Grotzsch_sem_20_arestas,_sementes_30_e_5 | FORMA | c 0 | m 99, pedacos 9, maior 11, cortes 20, log2 ramos 13.6, bits 74.4
+g2 | juncao_de_9_Grotzsch_sem_20_arestas,_sementes_30_e_5 | FORMA | c 1 | m 99, pedacos 9, maior 11, cortes 20, log2 ramos 13.6, bits 74.4
+g2 | juncao_de_9_Grotzsch_sem_20_arestas,_sementes_30_e_5 | FORMA | c 2 | m 99, pedacos 18, maior 10, cortes 65, log2 ramos 27.8, bits 61.2
+g2 | juncao_de_9_Grotzsch_sem_20_arestas,_sementes_30_e_5 | ESCOLHA | 0
+g2 | juncao_de_9_Grotzsch_sem_20_arestas,_sementes_4_e_5 | FORMA | c 0 | m 99, pedacos 9, maior 11, cortes 20, log2 ramos 15.6, bits 72.4
+g2 | juncao_de_9_Grotzsch_sem_20_arestas,_sementes_4_e_5 | FORMA | c 1 | m 99, pedacos 9, maior 11, cortes 20, log2 ramos 15.6, bits 72.4
+g2 | juncao_de_9_Grotzsch_sem_20_arestas,_sementes_4_e_5 | FORMA | c 2 | m 99, pedacos 18, maior 10, cortes 65, log2 ramos 32.1, bits 56.9
+g2 | juncao_de_9_Grotzsch_sem_20_arestas,_sementes_4_e_5 | ESCOLHA | 0
+g2 | juncao_de_9_Grotzsch_sem_20_arestas,_sementes_9_e_5 | FORMA | c 0 | m 99, pedacos 9, maior 11, cortes 20, log2 ramos 14.6, bits 73.4
+g2 | juncao_de_9_Grotzsch_sem_20_arestas,_sementes_9_e_5 | FORMA | c 1 | m 99, pedacos 9, maior 11, cortes 20, log2 ramos 14.6, bits 73.4
+g2 | juncao_de_9_Grotzsch_sem_20_arestas,_sementes_9_e_5 | FORMA | c 2 | m 99, pedacos 18, maior 10, cortes 65, log2 ramos 31.9, bits 57.1
+g2 | juncao_de_9_Grotzsch_sem_20_arestas,_sementes_9_e_5 | ESCOLHA | 0
+g2 | juncao_pura_de_10_Grotzsch | FORMA | c 0 | m 110, pedacos 10, maior 11, cortes 0, log2 ramos 0.0, bits 99.0
+g2 | juncao_pura_de_10_Grotzsch | FORMA | c 1 | m 110, pedacos 10, maior 11, cortes 0, log2 ramos 0.0, bits 99.0
+g2 | juncao_pura_de_10_Grotzsch | FORMA | c 2 | m 110, pedacos 20, maior 10, cortes 50, log2 ramos 10.0, bits 90.0
+g2 | juncao_pura_de_10_Grotzsch | ESCOLHA | 0
+g2 | plantado_n=120_p=0.8_s=26 | FORMA | c 0 | m 120, pedacos 1, maior 120, cortes 0, log2 ramos 0.0, bits 0.0
+g2 | plantado_n=120_p=0.8_s=26 | FORMA | c 1 | m 120, pedacos 1, maior 120, cortes 0, log2 ramos 0.0, bits 0.0
+g2 | plantado_n=120_p=0.8_s=26 | FORMA | c 2 | m 120, pedacos 1, maior 120, cortes 0, log2 ramos 0.0, bits 0.0
+g2 | plantado_n=120_p=0.8_s=26 | ESCOLHA | 0
+g3 | juncao_de_4_G(30,0.7)_sem_20_arestas | FORMA | c 0 | m 120, pedacos 6, maior 59, cortes 31, log2 ramos 15.9, bits 45.1
+g3 | juncao_de_4_G(30,0.7)_sem_20_arestas | FORMA | c 1 | m 120, pedacos 16, maior 27, cortes 76, log2 ramos 37.3, bits 55.7
+g3 | juncao_de_4_G(30,0.7)_sem_20_arestas | FORMA | c 2 | m 120, pedacos 36, maior 17, cortes 244, log2 ramos 61.8, bits 41.2
+g3 | juncao_de_4_G(30,0.7)_sem_20_arestas | ESCOLHA | 0
+g3 | juncao_de_4_G(30,0.7)_sem_20_arestas_(adversario_cereja) | FORMA | c 0 | m 120, pedacos 4, maior 117, cortes 15, log2 ramos 3.0, bits 0.0
+g3 | juncao_de_4_G(30,0.7)_sem_20_arestas_(adversario_cereja) | FORMA | c 1 | m 120, pedacos 15, maior 54, cortes 67, log2 ramos 32.7, bits 33.3
+g3 | juncao_de_4_G(30,0.7)_sem_20_arestas_(adversario_cereja) | FORMA | c 2 | m 120, pedacos 35, maior 23, cortes 225, log2 ramos 61.3, bits 35.7
+g3 | juncao_de_4_G(30,0.7)_sem_20_arestas_(adversario_cereja) | ESCOLHA | 0
+g3 | juncao_de_4_G(30,0.7)_sem_20_arestas_(adversario_triangulo) | FORMA | c 0 | m 120, pedacos 5, maior 116, cortes 20, log2 ramos 4.0, bits 0.0
+g3 | juncao_de_4_G(30,0.7)_sem_20_arestas_(adversario_triangulo) | FORMA | c 1 | m 120, pedacos 16, maior 27, cortes 76, log2 ramos 34.9, bits 58.1
+g3 | juncao_de_4_G(30,0.7)_sem_20_arestas_(adversario_triangulo) | FORMA | c 2 | m 120, pedacos 36, maior 17, cortes 244, log2 ramos 61.3, bits 41.7
+g3 | juncao_de_4_G(30,0.7)_sem_20_arestas_(adversario_triangulo) | ESCOLHA | 0
+g3 | juncao_de_4_plantado(50,0.7,13)_sem_20_arestas | FORMA | c 0 | m 200, pedacos 3, maior 100, cortes 16, log2 ramos 15.0, bits 85.0
+g3 | juncao_de_4_plantado(50,0.7,13)_sem_20_arestas | FORMA | c 1 | m 200, pedacos 4, maior 50, cortes 20, log2 ramos 17.0, bits 133.0
+g3 | juncao_de_4_plantado(50,0.7,13)_sem_20_arestas | FORMA | c 2 | m 200, pedacos 4, maior 50, cortes 20, log2 ramos 17.0, bits 133.0
+g3 | juncao_de_4_plantado(50,0.7,13)_sem_20_arestas | ESCOLHA | 1
+g3 | juncao_de_4_plantado(50,0.7,13)_sem_20_arestas_(adversario_cereja) | FORMA | c 0 | m 200, pedacos 1, maior 200, cortes 0, log2 ramos 0.0, bits 0.0
+g3 | juncao_de_4_plantado(50,0.7,13)_sem_20_arestas_(adversario_cereja) | FORMA | c 1 | m 200, pedacos 3, maior 100, cortes 12, log2 ramos 6.0, bits 94.0
+g3 | juncao_de_4_plantado(50,0.7,13)_sem_20_arestas_(adversario_cereja) | FORMA | c 2 | m 200, pedacos 4, maior 50, cortes 20, log2 ramos 8.6, bits 141.4
+g3 | juncao_de_4_plantado(50,0.7,13)_sem_20_arestas_(adversario_cereja) | ESCOLHA | 2
+g3 | juncao_de_4_plantado(50,0.7,13)_sem_20_arestas_(adversario_triangulo) | FORMA | c 0 | m 200, pedacos 1, maior 200, cortes 0, log2 ramos 0.0, bits 0.0
+g3 | juncao_de_4_plantado(50,0.7,13)_sem_20_arestas_(adversario_triangulo) | FORMA | c 1 | m 200, pedacos 4, maior 50, cortes 20, log2 ramos 9.7, bits 140.3
+g3 | juncao_de_4_plantado(50,0.7,13)_sem_20_arestas_(adversario_triangulo) | FORMA | c 2 | m 200, pedacos 4, maior 50, cortes 20, log2 ramos 9.7, bits 140.3
+g3 | juncao_de_4_plantado(50,0.7,13)_sem_20_arestas_(adversario_triangulo) | ESCOLHA | 1
+g3 | juncao_de_6_G(30,0.7)_sem_20_arestas | FORMA | c 0 | m 180, pedacos 9, maior 88, cortes 35, log2 ramos 11.8, bits 80.2
+g3 | juncao_de_6_G(30,0.7)_sem_20_arestas | FORMA | c 1 | m 180, pedacos 24, maior 27, cortes 104, log2 ramos 51.5, bits 101.5
+g3 | juncao_de_6_G(30,0.7)_sem_20_arestas | FORMA | c 2 | m 180, pedacos 54, maior 17, cortes 356, log2 ramos 91.9, bits 71.1
+g3 | juncao_de_6_G(30,0.7)_sem_20_arestas | ESCOLHA | 0
+g3 | juncao_de_6_G(30,0.7)_sem_20_arestas_(adversario_cereja) | FORMA | c 0 | m 180, pedacos 7, maior 146, cortes 25, log2 ramos 5.0, bits 29.0
+g3 | juncao_de_6_G(30,0.7)_sem_20_arestas_(adversario_cereja) | FORMA | c 1 | m 180, pedacos 24, maior 27, cortes 104, log2 ramos 41.6, bits 111.4
+g3 | juncao_de_6_G(30,0.7)_sem_20_arestas_(adversario_cereja) | FORMA | c 2 | m 180, pedacos 53, maior 23, cortes 337, log2 ramos 78.2, bits 78.8
+g3 | juncao_de_6_G(30,0.7)_sem_20_arestas_(adversario_cereja) | ESCOLHA | 0
+g3 | juncao_de_6_G(30,0.7)_sem_20_arestas_(adversario_triangulo) | FORMA | c 0 | m 180, pedacos 7, maior 174, cortes 30, log2 ramos 6.0, bits 0.0
+g3 | juncao_de_6_G(30,0.7)_sem_20_arestas_(adversario_triangulo) | FORMA | c 1 | m 180, pedacos 23, maior 54, cortes 101, log2 ramos 37.0, bits 89.0
+g3 | juncao_de_6_G(30,0.7)_sem_20_arestas_(adversario_triangulo) | FORMA | c 2 | m 180, pedacos 54, maior 17, cortes 356, log2 ramos 92.5, bits 70.5
+g3 | juncao_de_6_G(30,0.7)_sem_20_arestas_(adversario_triangulo) | ESCOLHA | 0
+g3 | juncao_de_6_G(40,0.7)_sem_20_arestas | FORMA | c 0 | m 240, pedacos 6, maior 40, cortes 20, log2 ramos 16.6, bits 183.4
+g3 | juncao_de_6_G(40,0.7)_sem_20_arestas | FORMA | c 1 | m 240, pedacos 12, maior 39, cortes 50, log2 ramos 19.8, bits 181.2
+g3 | juncao_de_6_G(40,0.7)_sem_20_arestas | FORMA | c 2 | m 240, pedacos 12, maior 39, cortes 50, log2 ramos 19.8, bits 181.2
+g3 | juncao_de_6_G(40,0.7)_sem_20_arestas | ESCOLHA | 0
+g3 | juncao_de_6_G(40,0.7)_sem_20_arestas_(adversario_cereja) | FORMA | c 0 | m 240, pedacos 1, maior 240, cortes 0, log2 ramos 0.0, bits 0.0
+g3 | juncao_de_6_G(40,0.7)_sem_20_arestas_(adversario_cereja) | FORMA | c 1 | m 240, pedacos 11, maior 78, cortes 44, log2 ramos 13.0, bits 149.0
+g3 | juncao_de_6_G(40,0.7)_sem_20_arestas_(adversario_cereja) | FORMA | c 2 | m 240, pedacos 12, maior 39, cortes 50, log2 ramos 15.3, bits 185.7
+g3 | juncao_de_6_G(40,0.7)_sem_20_arestas_(adversario_cereja) | ESCOLHA | 2
+g3 | juncao_de_6_G(40,0.7)_sem_20_arestas_(adversario_triangulo) | FORMA | c 0 | m 240, pedacos 1, maior 240, cortes 0, log2 ramos 0.0, bits 0.0
+g3 | juncao_de_6_G(40,0.7)_sem_20_arestas_(adversario_triangulo) | FORMA | c 1 | m 240, pedacos 11, maior 78, cortes 47, log2 ramos 13.5, bits 148.5
+g3 | juncao_de_6_G(40,0.7)_sem_20_arestas_(adversario_triangulo) | FORMA | c 2 | m 240, pedacos 12, maior 39, cortes 50, log2 ramos 14.2, bits 186.8
+g3 | juncao_de_6_G(40,0.7)_sem_20_arestas_(adversario_triangulo) | ESCOLHA | 2
+g3 | juncao_de_6_plantado(40,0.7,11)_sem_20_arestas | FORMA | c 0 | m 240, pedacos 6, maior 40, cortes 20, log2 ramos 16.6, bits 183.4
+g3 | juncao_de_6_plantado(40,0.7,11)_sem_20_arestas | FORMA | c 1 | m 240, pedacos 12, maior 39, cortes 50, log2 ramos 19.8, bits 181.2
+g3 | juncao_de_6_plantado(40,0.7,11)_sem_20_arestas | FORMA | c 2 | m 240, pedacos 12, maior 39, cortes 50, log2 ramos 19.8, bits 181.2
+g3 | juncao_de_6_plantado(40,0.7,11)_sem_20_arestas | ESCOLHA | 0
+g3 | juncao_de_6_plantado(40,0.7,11)_sem_20_arestas_(adversario_cereja) | FORMA | c 0 | m 240, pedacos 1, maior 240, cortes 0, log2 ramos 0.0, bits 0.0
+g3 | juncao_de_6_plantado(40,0.7,11)_sem_20_arestas_(adversario_cereja) | FORMA | c 1 | m 240, pedacos 10, maior 78, cortes 40, log2 ramos 11.0, bits 151.0
+g3 | juncao_de_6_plantado(40,0.7,11)_sem_20_arestas_(adversario_cereja) | FORMA | c 2 | m 240, pedacos 12, maior 39, cortes 50, log2 ramos 14.3, bits 186.7
+g3 | juncao_de_6_plantado(40,0.7,11)_sem_20_arestas_(adversario_cereja) | ESCOLHA | 2
+g3 | juncao_de_6_plantado(40,0.7,11)_sem_20_arestas_(adversario_triangulo) | FORMA | c 0 | m 240, pedacos 1, maior 240, cortes 0, log2 ramos 0.0, bits 0.0
+g3 | juncao_de_6_plantado(40,0.7,11)_sem_20_arestas_(adversario_triangulo) | FORMA | c 1 | m 240, pedacos 11, maior 78, cortes 47, log2 ramos 13.5, bits 148.5
+g3 | juncao_de_6_plantado(40,0.7,11)_sem_20_arestas_(adversario_triangulo) | FORMA | c 2 | m 240, pedacos 12, maior 39, cortes 50, log2 ramos 14.2, bits 186.8
+g3 | juncao_de_6_plantado(40,0.7,11)_sem_20_arestas_(adversario_triangulo) | ESCOLHA | 2
+g3 | juncao_de_8_G(30,0.7)_sem_20_arestas | FORMA | c 0 | m 240, pedacos 15, maior 58, cortes 55, log2 ramos 20.3, bits 161.7
+g3 | juncao_de_8_G(30,0.7)_sem_20_arestas | FORMA | c 1 | m 240, pedacos 32, maior 27, cortes 132, log2 ramos 44.0, bits 169.0
+g3 | juncao_de_8_G(30,0.7)_sem_20_arestas | FORMA | c 2 | m 240, pedacos 72, maior 17, cortes 468, log2 ramos 123.1, bits 99.9
+g3 | juncao_de_8_G(30,0.7)_sem_20_arestas | ESCOLHA | 0
+g3 | juncao_de_8_G(30,0.7)_sem_20_arestas_(adversario_cereja) | FORMA | c 0 | m 240, pedacos 10, maior 175, cortes 35, log2 ramos 7.0, bits 58.0
+g3 | juncao_de_8_G(30,0.7)_sem_20_arestas_(adversario_cereja) | FORMA | c 1 | m 240, pedacos 32, maior 27, cortes 132, log2 ramos 47.4, bits 165.6
+g3 | juncao_de_8_G(30,0.7)_sem_20_arestas_(adversario_cereja) | FORMA | c 2 | m 240, pedacos 71, maior 23, cortes 449, log2 ramos 107.8, bits 109.2
+g3 | juncao_de_8_G(30,0.7)_sem_20_arestas_(adversario_cereja) | ESCOLHA | 0
+g3 | juncao_de_8_G(30,0.7)_sem_20_arestas_(adversario_triangulo) | FORMA | c 0 | m 240, pedacos 9, maior 232, cortes 40, log2 ramos 8.0, bits 0.0
+g3 | juncao_de_8_G(30,0.7)_sem_20_arestas_(adversario_triangulo) | FORMA | c 1 | m 240, pedacos 32, maior 27, cortes 132, log2 ramos 54.8, bits 158.2
+g3 | juncao_de_8_G(30,0.7)_sem_20_arestas_(adversario_triangulo) | FORMA | c 2 | m 240, pedacos 72, maior 17, cortes 468, log2 ramos 122.6, bits 100.4
+g3 | juncao_de_8_G(30,0.7)_sem_20_arestas_(adversario_triangulo) | ESCOLHA | 0

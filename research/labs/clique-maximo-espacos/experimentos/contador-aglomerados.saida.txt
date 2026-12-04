@@ -1,0 +1,24 @@
+G(40,0.7) nao-arestas=252 K=5
+  aglomerados: 336 ms, 236424 conjuntos conexos, 771 tipos no memo; a_k = 40 528 3041 8542 12422
+  listagem:    11 ms; igual aos aglomerados: sim
+  peneira k=5: 250 ms, 658008 IDs; vivos = a_K: sim (12422)
+G(40,0.9) nao-arestas=75 K=6
+  aglomerados: 165 ms, 20661 conjuntos conexos, 2704 tipos no memo; a_k = 40 705 7276 49303 233194 799327
+  listagem:    34 ms; igual aos aglomerados: sim
+  peneira k=6: 625 ms, 3838380 IDs; vivos = a_K: sim (799327)
+G(80,0.9) nao-arestas=307 K=5
+  aglomerados: 219 ms, 191304 conjuntos conexos, 708 tipos no memo; a_k = 80 2853 60468 856690 8651270
+  listagem:    242 ms; igual aos aglomerados: sim
+  peneira k=5: 2486 ms, 24040016 IDs; vivos = a_K: sim (8651270)
+G(80,0.95) nao-arestas=166 K=6
+  aglomerados: 397 ms, 117496 conjuntos conexos, 5304 tipos no memo; a_k = 80 2994 69867 1143184 13982742 133099862
+  listagem:    3465 ms; igual aos aglomerados: sim
+  peneira k=6: 33720 ms, 300500200 IDs; vivos = a_K: sim (133099862)
+G(160,0.95) nao-arestas=641 K=5
+  aglomerados: 653 ms, 578721 conjuntos conexos, 639 tipos no memo; a_k = 160 12079 573660 19280683 489145335
+  listagem ate k=4 (n > 80): 484 ms; a_1..a_4 iguais aos aglomerados: sim; a_5 nao conferido
+  peneira:     pulada (n > 80: bitset de C(n,K) bits)
+G(320,0.98) nao-arestas=1003 K=5
+  aglomerados: 580 ms, 527866 conjuntos conexos, 513 tipos no memo; a_k = 320 50037 5097549 380637241 22221196852
+  listagem ate k=4 (n > 80): 8266 ms; a_1..a_4 iguais aos aglomerados: sim; a_5 nao conferido
+  peneira:     pulada (n > 80: bitset de C(n,K) bits)

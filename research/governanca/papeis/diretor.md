@@ -32,6 +32,12 @@ siga.
 
 ## 2. Leia isto antes de propor qualquer coisa
 
+**Antes da `lab.md`, a fronteira** (`AGENTS.md` §2.13): leia `fronteira.md` do lab — melhor resultado
+publicado, problema aberto, delta alvo e prazo de delta. Se o lab não tem, **formulá-la é a
+primeira entrega**, antes de qualquer tarefa; sem delta nomeado, nenhuma tarefa de pesquisa nasce
+dele. Prazo vencido sem número da fronteira movido: feche o lab ou troque o alvo, com registro.
+Lab já vivo escreve a fronteira na próxima sessão que o tocar; não precisa parar antes.
+
 Do `lab.md` do seu lab, nesta ordem:
 
 1. **Objeto** — a uma quantidade ou pergunta que o lab persegue. Se não estiver formulado,

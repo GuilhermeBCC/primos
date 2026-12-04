@@ -1,0 +1,30 @@
+n=2 grafos=2
+  T det(L0) = contagem direta: 2/2
+  B τ = Π_blocos τ(B), conexos: 1/1
+  S expansao de 1 = 1! termos, conexos: nao nulos em media 1.00; Σ|termo|/τ media 1.000, max 1.000; permanente = τ em 1/1
+n=3 grafos=8
+  T det(L0) = contagem direta: 8/8
+  B τ = Π_blocos τ(B), conexos: 4/4
+  S expansao de 2 = 2! termos, conexos: nao nulos em media 1.75; Σ|termo|/τ media 2.167, max 3.000; permanente = τ em 1/4
+n=4 grafos=64
+  T det(L0) = contagem direta: 64/64
+  B τ = Π_blocos τ(B), conexos: 38/38
+  S expansao de 6 = 3! termos, conexos: nao nulos em media 3.26; Σ|termo|/τ media 3.891, max 7.000; permanente = τ em 1/38
+n=5 grafos=1024
+  T det(L0) = contagem direta: 1024/1024
+  B τ = Π_blocos τ(B), conexos: 728/728
+  S expansao de 24 = 4! termos, conexos: nao nulos em media 7.10; Σ|termo|/τ media 6.407, max 17.000; permanente = τ em 1/728
+n=6 grafos=32768
+  T det(L0) = contagem direta: 32768/32768
+  B τ = Π_blocos τ(B), conexos: 26704/26704
+  S expansao de 120 = 5! termos, conexos: nao nulos em media 17.93; Σ|termo|/τ media 9.430, max 41.000; permanente = τ em 1/26704
+C K_3: 1 ciclos (IE direta sobre ciclos: 2^1 termos); τ(K_3) = 3 = n^(n-2) = 3
+C K_4: 7 ciclos (IE direta sobre ciclos: 2^7 termos); τ(K_4) = 16 = n^(n-2) = 16
+C K_5: 37 ciclos (IE direta sobre ciclos: 2^37 termos); τ(K_5) = 125 = n^(n-2) = 125
+C K_6: 197 ciclos (IE direta sobre ciclos: 2^197 termos); τ(K_6) = 1296 = n^(n-2) = 1296
+C K_7: 1172 ciclos (IE direta sobre ciclos: 2^1172 termos); τ(K_7) = 16807 = n^(n-2) = 16807
+P G(20,1/2) m=93: det em 0.1 ms; τ tem 18 digitos; contagem direta olharia C(m,n-1) com 20 digitos
+P G(40,1/2) m=391: det em 2.4 ms; τ tem 49 digitos; contagem direta olharia C(m,n-1) com 54 digitos
+P G(80,1/2) m=1558: det em 29.1 ms; τ tem 124 digitos; contagem direta olharia C(m,n-1) com 135 digitos
+P G(160,1/2) m=6499: det em 470.1 ms; τ tem 302 digitos; contagem direta olharia C(m,n-1) com 323 digitos
+P G(320,1/2) m=26129: det em 9052.1 ms; τ tem 704 digitos; contagem direta olharia C(m,n-1) com 747 digitos

@@ -1,0 +1,2 @@
+PEDACOS | juncao de 4 G(55,0.7) sem 20 arestas (adversario triangulo) | inteiro | |W| 220 | SEL+X | omega direto - pedacos - igual | consultas direto nao medido pedacos >2e10 (particao -, B&B -) | razao NaN | pedacos -, maior -, cortes -, ramos - de -, memo - | ms 0 / 1265659
+PEDACOS | juncao de 4 G(55,0.7) sem 20 arestas (adversario cereja) | inteiro | |W| 220 | SEL+X | omega direto - pedacos - igual | consultas direto nao medido pedacos >2e10 (particao -, B&B -) | razao NaN | pedacos -, maior -, cortes -, ramos - de -, memo - | ms 1 / 1332238

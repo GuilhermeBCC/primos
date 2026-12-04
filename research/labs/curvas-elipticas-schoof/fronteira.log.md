@@ -1,0 +1,21 @@
+---
+id: research.historico.labs-curvas-elipticas-schoof-fronteira
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/labs/curvas-elipticas-schoof/fronteira.md
+criado_em: 2026-12-03
+atualizado_em: 2026-12-03
+---
+
+# Histórico — fronteira.md
+
+Append-only. Protocolo: `research/governanca/FLUXO.md` §9.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-12-03 | agente-cientifico | chat 2026-12-03 | criacao | linha nova da ponte curva-primo-grafo de isogenias aberta a pedido do Guilherme em chat 2026-12-03; fronteira escrita antes de qualquer extensao, por AGENTS.md 2.13 | 6d31aae674fa |
+| 2 | 2026-12-03 | agente-cientifico | chat 2026-12-03, subagente explorador | extensao | precedencia conferida por subagente: trinca decomposto e inerte esta implicita em Zywina 0909.5280 Prop 2.8, entao deixa de ser candidata a avanco; o delta fica restrito ao caso ramificado, onde a leitura nao achou enunciado impresso | c4a5f29f1bb3 |
+| 3 | 2026-12-03 | agente-cientifico | chat 2026-12-03 | correcao | id arXiv e Prop 2.8 conferidos por grep no texto extraido do PDF; a falha de acesso ao AMS marcada como relato do subagente, por nao ter sido reproduzida aqui | 170df9840702 |

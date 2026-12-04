@@ -1,0 +1,1 @@
+{"antes":32,"depois":35,"sairam":0,"prefixoIdentico":true,"MINIMAS":[32,35],"TAMANHO_MINIMO":[24,24],"JANELAS":true,"MARCADORES":true,"NIVEIS":true,"ARQ_N3":true,"corposAntes":16,"corposDepois":22,"corposAntigosTodosPresentes":true}

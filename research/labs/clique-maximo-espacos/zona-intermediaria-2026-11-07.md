@@ -528,3 +528,68 @@ K_n − emparelhamento perfeito (`familia 20`), nós da árvore:
   árvore desce devagar. O BK ramifica por vértice e encolhe o grafo mais rápido. A §11b diz que nenhuma
   reorganização da zona cinzenta escapa disso no pior caso, a menos que P = NP.
 - Estado: exploratório, sem parecer de `revisor-critico`.
+
+## 12. Hipóteses para achar a zona cinzenta em tempo polinomial (acréscimo de 2026-12-03)
+
+**Pedido do Guilherme.** "Busque maneira de encontrar a zona cinzenta em tempo polinomial, levante hipóteses."
+
+**Posição na fronteira** (`AGENTS.md` §2.13): instrumento. Não move número da §1 de
+[[research/labs/clique-maximo-espacos/fronteira.md]].
+
+**Limite que vale para todas.** Pela §11b, um algoritmo polinomial para todo grafo daria P = NP. Então cada hipótese
+abaixo troca a pergunta: ou restringe a classe de grafos, ou troca "contar exato" por outra coisa.
+
+**Precedente achado depois da §11b.** Jerrum & Meeks, arXiv:1310.6524, Teorema 3.5: contar subgrafos induzidos de k
+vértices cujo número de arestas cai em o(k²) intervalos é #W[1]-completo. A zona cinzenta é um intervalo só (de 1 a
+C(k,2) − 1 arestas). `[NÃO LIDO — só resultado de busca]`. Registrado como `OP-1058` (defeito: a busca externa veio
+depois do primeiro experimento).
+
+**A conta que organiza tudo.** Para k ≥ 3, g_k = C(n,k) − c_k(G) − c_k(Ḡ), onde c_k(G) conta os cliques de G e
+c_k(Ḡ) conta os grupos todos ausentes. Toda hipótese abaixo é um jeito de calcular c_k(G) e c_k(Ḡ) depressa.
+
+Script: `experimentos/zona-cinzenta-hipoteses.js` (Node `v26.7.0`).
+
+| | hipótese | como testei | resultado | estado |
+|---|---|---|---|---|
+| H1 | **Simetria.** O conjunto cinzento de G é o mesmo de Ḡ; o número de ausentes troca a por C(k,2) − a. | `simetria 5`, `simetria 6`: todo grupo de todo grafo | 16384 e 1376256 grupos, 0 falhas | **provada** (abaixo) |
+| H2 | **Amostragem.** Sortear grupos estima g_k com erro relativo pequeno, em tempo polinomial. | `amostragem 40 100000`, G(40, 1/2) | erro relativo 1.50e-6 na camada k = ω = 7 | **vale, mas não serve para ω** |
+| H3 | **Largura de árvore pequena.** Se G (ou Ḡ, por H1) é árvore, g_k sai por programação dinâmica. | `arvore 10…2000`; força bruta em G e Ḡ até n = 18 | 0 falhas; n = 2000 em 321 ms | **vale para árvore**; largura p geral pela literatura |
+| H4 | **Poucas ausentes no lugar certo.** Se as ausentes têm cobertura τ pequena, g_k sai em 4^τ · poli. | `cobertura` com τ plantado; força bruta até n = 20 | 0 falhas; n = 1600, cobertura 8, em 27961 ms | **vale** (prova abaixo) |
+| H5 | **Grafo esparso basta.** Grau máximo pequeno em G deixaria g_k fácil. | literatura | contar independentes de tamanho dado segue #P-completo com grau máximo 3 `[NÃO LIDO — só resultado de busca]` | **cai** |
+| H6 | **Cordais.** Se G é cordal, c_k(G) sai pela ordem de eliminação, e independentes por tamanho também. | não testada | c_k: Hoede–Li e RTL, já no lab; independentes em cordais `[relato: de memória, NÃO LIDO]` | **aberta** |
+| H7 | **A soma pode ser fácil sem as partes.** g_k só pede c_k(G) + c_k(Ḡ). Existe classe em que a soma é fácil e cada parte é difícil? | não testada | — | **aberta**; se existir, é a única em que a zona cinzenta sai fácil e o clique não |
+
+**Provas curtas.**
+
+- *H1.* Em Ḡ, cada par ausente de G vira aresta e vice-versa, então a_Ḡ(S) = C(k,2) − a_G(S). A condição
+  0 < a < C(k,2) não muda. ∎ Consequência: **o conjunto cinzento sozinho não separa G de Ḡ**, e ω(G) e ω(Ḡ) costumam
+  ser diferentes. Para tirar ω, é preciso também o número de ausentes de cada grupo, como na §5. É por isso que a
+  §5 achou K_n e o vazio com a mesma zona cinzenta: os dois são complementos.
+- *H4.* Seja C uma cobertura das ausentes H (no script, as pontas de um emparelhamento maximal: no máximo 2τ
+  vértices) e R = o resto. R não tem ausente dentro. Um clique de G é S ∪ T, com S ⊆ C sem ausente dentro e T ⊆ R
+  sem ausente para S; então c_k(G) = Σ_S C(|R livre de S|, k − |S|). Um grupo todo ausente tem no máximo um vértice
+  em R; então c_k(Ḡ) se conta pelos subconjuntos de C. Os dois somam 2^|C| ≤ 4^τ termos de custo polinomial. ∎
+
+**Amostragem (H2), a saída inteira de `amostragem 40 100000`** (G(40, 1/2), ω = 7):
+
+| k | C(40,k) | cliques | grupos todo ausentes | g_k exato | g_k estimado | erro relativo | cliques vistos na amostra |
+|--:|--:|--:|--:|--:|--:|--:|--:|
+| 3 | 9880 | 1162 | 1336 | 7382 | 7.392315e3 | 1.40e-3 | 11705 |
+| 6 | 3838380 | 102 | 226 | 3838052 | 3.838073e6 | 5.45e-6 | 2 |
+| 7 | 18643560 | 8 | 20 | 18643532 | 1.864356e7 | 1.50e-6 | 0 |
+| 8 | 76904685 | 0 | 0 | 76904685 | 7.690469e7 | 0 | 0 |
+
+A amostra acerta g_7 com erro de 1.5 em um milhão e não vê nenhum dos 8 cliques de tamanho 7. O que decide ω mora no
+que **não** é cinzento, e é uma fração de cerca de 4 em 10 milhões da camada.
+
+**Leitura.**
+
+- **Onde a zona cinzenta sai em tempo polinomial**, medido ou provado aqui: camada de tamanho fixo (§6), árvores e
+  seus complementos (H3), ausentes com cobertura τ = O(log n) (H4, que dá 4^τ = poli). Pela literatura: largura de
+  árvore p, em O(2^p · p · n³) para independentes por tamanho (Wan, Tu, Zhang e Li, *Appl. Math. Comput.* 332, 2018)
+  `[NÃO LIDO — só resultado de busca]`.
+- **Em todas essas classes o clique máximo já é fácil.** Em H4, ω = n − τ e τ sai em 2^τ · poli. Em H3, ω ≤ 2.
+- [juízo] O padrão: achar a zona cinzenta depressa exige saber c_k(G) depressa, e isso já resolve o clique. A
+  única saída que sobra é H7, uma classe em que a soma c_k(G) + c_k(Ḡ) é fácil e cada parcela não. Não foi achada
+  nem descartada.
+- Estado: exploratório, sem parecer de `revisor-critico`.

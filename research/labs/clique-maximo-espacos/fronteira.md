@@ -107,7 +107,22 @@ por `C1000.9*`, `C500.9*`, `C2000.9*` e `*.clq` na raiz, fora de `node_modules`,
   - o número por aresta (posicional, fatorado, com exceções);
   - a escada e o descascar;
   - a barreira recorrente de [[research/labs/clique-maximo-espacos/barreira-recorrente-2026-12-02.md]];
-  - o mapa de onde cada método ganha.
+  - o mapa de onde cada método ganha;
+  - a linha de contagem de k-cliques por inclusão-exclusão (2026-11-30 a 2026-12-02, registrada aqui em 2026-12-03 a
+    pedido do Guilherme, "Sim, registre"). As notas são:
+    - [[research/labs/clique-maximo-espacos/quadrados-vs-grafos-2026-11-30.md]],
+      [[research/labs/clique-maximo-espacos/cromatico-whitney-2026-11-30.md]],
+      [[research/labs/clique-maximo-espacos/matriz-arvore-2026-11-30.md]] e
+      [[research/labs/clique-maximo-espacos/aglomerados-log-2026-11-30.md]];
+    - [[research/labs/clique-maximo-espacos/contador-aglomerados-2026-12-01.md]] e
+      [[research/labs/clique-maximo-espacos/contador-aglomerados-escala-2026-12-01.md]];
+    - [[research/labs/clique-maximo-espacos/omega-contagem-vs-mis-2026-12-02.md]].
+
+    Os resultados: o contador de a_K por aglomerados ficou certo em 55/55 grafos, até n = 2560 e K = 6; a peneira
+    por fórmula também, de 3 a 5 vezes mais lenta. "Contar até zerar" não chega ao ω: parou em K ≤ 7 nos 25 grafos
+    de `omega-contagem-vs-mis`. Nada disso toca o delta da §3. A linha rodou sem fronteira própria e não foi
+    comparada com contadores de k-cliques publicados `[relato: de memória, NÃO LIDO]`. Se voltar, abre com
+    fronteira própria e busca externa antes do primeiro experimento (oportunidade registrada em 2026-12-03).
 
   Tudo isso é conhecimento útil e não se apaga, mas não move nenhum número da §1.
 - **Já conhecido**, pela lição 6 do `estado-do-lab-2026-11-30.md`:

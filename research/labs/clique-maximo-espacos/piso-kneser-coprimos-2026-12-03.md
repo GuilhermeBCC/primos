@@ -40,7 +40,9 @@ comum, eles são ij, ik, jk, e nenhum quarto par intersecta os três.
   e ik: uma estrela em i ou o triângulo {ij, ik, jk}.
 - Para cada centro i, seja H_i o grafo completo nos m − 1 elementos ≠ i. O par (ij, ik) corresponde à aresta jk de H_i.
   Cobrir tudo é cobrir as arestas de todos os H_i.
-- Primo pequeno que é estrela em c (com ≥ 2 pares) cobre arestas só de H_c. Primo pequeno triângulo {ij, ik, jk} cobre
+- Classifico os conjuntos com ≥ 2 pares. **Estrela em c:** todos os pares contêm c; isso inclui todo conjunto de 2 pares
+  {cj, ck}, cujo centro é único. **Triângulo:** exatamente os 3 pares {ij, ik, jk}. Conjunto de 1 par não cobre nada.
+- Primo pequeno que é estrela em c cobre arestas só de H_c. Primo pequeno triângulo {ij, ik, jk} cobre
   uma aresta em cada um de H_i, H_j, H_k.
 - Seja A o conjunto dos centros com pelo menos um primo pequeno estrela, a = |A|, e B o resto, b = m − a. Cada primo
   pequeno estrela tem um só centro, então há pelo menos a primos pequenos estrela.
@@ -58,7 +60,11 @@ comum, eles são ij, ik, jk, e nenhum quarto par intersecta os três.
 - Total: k ≥ (m − b) + ⌈(m − 3)·C(b, 2)/6⌉. O mínimo disso sobre b = 0..m é m − 1 para todo m ≥ 6.
   - Em b = 0 vale m, e em b = 1 vale m − 1.
   - Para b ≥ 2, a diferença para m − 1 é ⌈(m − 3)·C(b, 2)/6⌉ − (b − 1). Com m ≥ 9 ela é ≥ (b − 1)·((m − 3)·b/12 − 1) ≥ 0.
-  - Em m = 6, 7, 8 a conta com o teto inteiro fecha caso a caso. O script verifica isso (§1 dele: "cota = m − 1 em todo
+  - Em m = 6, 7, 8 a conta fecha com o teto inteiro, f(b) = m − b + ⌈(m − 3)·C(b, 2)/6⌉:
+    - m = 6: b = 2..5 dá 5, 5, 5, 6 (empate com m − 1 em b = 1..4; sem o ⌈ ⌉ não fecharia);
+    - m = 7: b = 2, 3, 4 dá 6, 6, 7;
+    - m = 8: b = 2, 3 dá 7, 8.
+    - Para b maior, f cresce. O script verifica isso (§1 dele: "cota = m − 1 em todo
     6 ≤ m ≤ 400: sim").
 
 **m = 4 e 5.** A conta dá só 1 e 3. Os valores vêm do exato:
@@ -66,6 +72,10 @@ comum, eles são ij, ik, jk, e nenhum quarto par intersecta os três.
 - k*(K(5,2)) = 4 (modo `mapa`, `mapa-classes-2026-12-02.md`).
 
 Com o teto, k*(K(m,2)) = m − 1 para todo m ≥ 4. O exato também deu 5 e 6 em m = 6 e 7, de acordo com a proposição.
+- **Conferência independente do exato:** a revisão reescreveu a busca exata sem o código do lab e achou 3, 4, 5, 6 em
+  m = 4..7 [relato: script `bf.js` do revisor, fora do repositório; para cada escolha de primos pequenos entre estrelas e
+  triângulos, testa se as componentes dos pares descobertos são independentes].
+- m = 8 é o primeiro caso sem exato: ali o piso 7 vem só da prova.
 
 **Conferência dos passos (§2 do script).**
 - O script pega codificações A1 reais de K(m,2), para m = 5..10 e 12, todas conferidas pelo mdc:
@@ -80,6 +90,10 @@ Com o teto, k*(K(m,2)) = m − 1 para todo m ≥ 4. O exato também deu 5 e 6 em
 - Resultado: 61/61 em cada m. Os b vistos vão de 0 a m. A cobertura gulosa sozinha só produzia b ≤ 1, por isso os casos
   forçados.
 - Isso testa a prova em instâncias, não a substitui.
+  - Os casos com b ≥ 2 forçado são construídos para ter triângulos nos centros de B. Ali a checagem da cobertura é quase
+    automática.
+  - Nada no §2 procura uma codificação com k < m − 1. Um erro de mérito na prova passaria nos 61/61.
+  - A evidência do piso é a prova, mais o exato em m ≤ 7.
 
 ## 2. Coprimos: k*(coprimos 1..n) = m(n) − 1 para n ≥ 35
 
@@ -117,7 +131,8 @@ Seja p_1 = 2 < p_2 < … a lista dos primos, e m(n) o maior m com p_{m−1}·p_m
    - Kneser: k* = m − 1 ≈ √(2n).
    - Coprimos: k* = π(√n) ou π(√n) − 1, isto é, Θ(√n/log n) (teorema dos números primos `[NÃO LIDO — de memória;
      resultado padrão]`).
-   - Nenhuma das duas é O(log n), nem Θ(n). A programação dinâmica custa 2^Θ(√n) e 2^Θ(√n/log n): subexponencial e
+   - Nenhuma das duas é O(log n), nem Θ(n). Com o custo |S|·2^k* da programação dinâmica (§Critério de `mapa-classes`,
+     vindo de `modelo2-omega-inteiros-2026-12-01.md`, não revalidado aqui), ela custa 2^Θ(√n) e 2^Θ(√n/log n): subexponencial e
      superpolinomial. O mapa precisa de uma faixa "intermediária".
 2. **Para os próprios inteiros, a programação dinâmica ARIT é ótima dentro da codificação A1, a menos de um primo.** Ela
    usa os primos ≤ √n como primos pequenos, e nenhuma coloração nem escolha de primos faz melhor que π(√n) − 1. A pergunta
@@ -130,18 +145,24 @@ Seja p_1 = 2 < p_2 < … a lista dos primos, e m(n) o maior m com p_{m−1}·p_m
 
 ## Precedência
 
-- Busca feita em 2026-12-03, antes de escrever, com duas consultas na web: cobertura de arestas por cliques no grafo
-  triangular, e representação de grafos por coprimalidade com número mínimo de primos.
-- Orlin: o número de cobertura por cliques do grafo de linhas de H ≠ K_3 é o número de vértices de grau ≥ 2 menos o
-  número de "asas" `[LIDO — só o resumo do resultado de busca]`. Para o grafo triangular T(m) = L(K_m), que é o
-  complemento de K(m,2), isso dá m. É o análogo para o **total** de primos, com cores contadas. Aqui as cores são
-  gratuitas e só se contam os primos pequenos, e a resposta é m − 1. Não achei esse enunciado.
-- Dimensão de produto de primos (pdim, atribuída a West, e Nešetřil–Pultr) `[LIDO — só o resumo do resultado de busca]`:
-  outro parâmetro, o de representação módulo um produto de primos. Não é o mesmo objeto.
-- Não achei, nessa busca curta, k* nem "primos pequenos com cores gratuitas". Uma busca mais funda fica registrável como
-  vão de literatura; o resultado é instrumento, então não há reivindicação a proteger.
+- **A busca.** Duas consultas na web (WebSearch, modo padrão), em 2026-12-03, na mesma sessão. A prova já estava esboçada,
+  mas o relatório e o script ainda não tinham sido escritos. As consultas foram:
+  - "edge clique cover number line graph of complete graph triangular graph stars and triangles";
+  - "representing graphs by coprimality gcd integers minimum number of primes graph representation".
+- Nenhuma página foi aberta. Tudo abaixo vem do resumo devolvido pela busca `[NÃO LIDO — só o resumo da busca]`.
+- **Orlin.** Segundo o resumo, o número de cobertura por cliques do grafo de linhas de H ≠ K_3 é o número de vértices de
+  grau ≥ 2 menos o número de "asas".
+  - Aplicada ao grafo triangular T(m) = L(K_m), que é o complemento de K(m,2), essa fórmula daria m. Isso não foi
+    verificado.
+  - Se valer, é o análogo para o **total** de primos, com as cores contadas. Aqui as cores são gratuitas, só se contam os
+    primos pequenos, e a resposta é m − 1.
+- **pdim.** O resumo cita a dimensão de produto de primos (pdim, atribuída a West; Nešetřil–Pultr): é a representação
+  módulo um produto de primos. É outro parâmetro.
+- **O que não apareceu.** O resumo não trouxe k* nem "primos pequenos com cores gratuitas". Isso não é afirmação de
+  ausência na literatura: não houve motor de busca local nem controle positivo. Fica como vão de literatura. Como o
+  resultado é instrumento, não há reivindicação a proteger.
 
-Fontes da busca:
-- https://en.wikipedia.com/wiki/Clique_edge_cover (número de interseção)
-- https://arxiv.org/pdf/1608.07686 (coberturas por cliques e grafos sem garra)
-- https://www.lehigh.edu/~gi02/modd.pdf (representação módulo n, pdim)
+Endereços que o resumo da busca devolveu, nenhum aberto:
+- en.wikipedia.com/wiki/Clique_edge_cover (assim no resultado; o domínio usual é .org);
+- arxiv.org/pdf/1608.07686 (coberturas por cliques e grafos sem garra);
+- www.lehigh.edu/~gi02/modd.pdf (representação módulo n, pdim).

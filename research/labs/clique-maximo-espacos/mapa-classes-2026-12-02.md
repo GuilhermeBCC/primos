@@ -30,6 +30,9 @@ inteiros custa |S|·2^k* (custo de [[research/labs/clique-maximo-espacos/modelo2
 - **Cara:** k* = Θ(n) ou mais. A programação dinâmica é exponencial.
 - **Entre as duas (não decidida):** há teto o(n) provado, mas nenhum piso que separe de O(log n). A programação dinâmica é
   subexponencial, e não se sabe se é polinomial.
+- **Intermediária (decidida, acrescentada em 2026-12-03):** k* = Θ(n^c) com 0 < c < 1, ou parecido, com piso e teto
+  provados. A programação dinâmica é subexponencial e superpolinomial. Veio de
+  [[research/labs/clique-maximo-espacos/piso-kneser-coprimos-2026-12-03.md]].
 
 Substitui o critério "cara = piso ≥ n" de `cobertura-melhor-2026-12-01.md`. Aquele critério dizia se a programação
 dinâmica perde da força bruta numa instância, e deixava o bipartido aleatório (k* ≤ n/2, exponencial) sem lugar.
@@ -49,8 +52,8 @@ O grau da evidência é anotado em cada linha:
 | grade, ciclo | Θ(log n) | barata | provado, dado Bollobás | piso por emparelhamento induzido + teto O(Δ² log n) (`exato-abertas`) |
 | todo grafo de grau máximo Δ fixo com e = Θ(n) arestas | Θ(log n) | barata | provado, dado Bollobás | mesmo par de cotas (`exato-abertas` §2–§3) |
 | união de cliques de tamanho fixo | Θ(log n) | barata | provado, dado Bollobás | piso de Bollobás + teto por sorteio (`uniao-cliques-log`; revisão na entrada 2 do histórico) |
-| coprimos 1..n | ≤ π(√n) | entre as duas | teto provado; piso só medido | cores = primos > √n, pequenos = primos ≤ √n; exato 1, 2, 2, 2 em n = 12..24 (`mapa`) |
-| Kneser K(k,2), n = C(k,2) | ≤ k − 1 ≈ √(2n) | entre as duas | teto provado; exato só k ≤ 7 | estrelas como primos pequenos; exato = k − 1 em k = 5, 6, 7 (`mapa`) |
+| coprimos 1..n | m(n) − 1 ∈ {π(√n) − 1, π(√n)}, isto é, Θ(√n/log n) | intermediária | provado para n ≥ 35 (dado o piso de Kneser) | piso: K(m(n),2) induzido por {p_i p_j}; teto: cor dos múltiplos do maior primo ≤ √n (`piso-kneser-coprimos`) |
+| Kneser K(k,2), n = C(k,2) | k − 1 ≈ √(2n) | intermediária | provado para k ≥ 6; exato em k = 4..7 | piso por estrelas e triângulos (`piso-kneser-coprimos` §1); teto por estrelas (`mapa`) |
 | esparso, grau médio fixo | entre Ω(log n) e polilog | entre as duas | piso provado, dado Bollobás; teto polilog só se o grau máximo for O(log n / log log n) `[NÃO LIDO — de memória]` | `exato-abertas` Leitura 2 |
 | bipartido aleatório p = ½ | (1 − o(1))·n/2 | cara | teto n/2 provado; piso por esboço | `bipartido-contagem` |
 | aleatório G(n, p), p fixo (0,5 e 0,1) | Ω(n²/log² n) | cara | esboço | piso por contagem com α = O(log n), §"Aleatório" abaixo |
@@ -108,18 +111,22 @@ O grau da evidência é anotado em cada linha:
 1. `[juízo]` **O que decide a faixa parece ser a desordem densa do complemento.**
    - As classes baratas são estruturadas (um vértice por clique, grau limitado, partes).
    - As caras são as aleatórias densas e Paley.
-   - As que ficam entre as duas são aritméticas (coprimos, Kneser) ou esparsas aleatórias.
+   - As que ficam entre as duas são aritméticas (coprimos, Kneser; intermediárias decididas desde 2026-12-03) ou esparsas
+     aleatórias.
    - Tensão com isso: cografo e intervalo são estruturados e tiveram piso ≥ n numa instância. Sem modelo assintótico para os
      geradores deles, o mapa não os classifica, e o juízo pode não sobreviver a eles.
 2. **Os próprios inteiros ficam entre as duas.** Os coprimos 1..n têm teto π(√n), o expoente da programação dinâmica ARIT,
    e o exato em n ≤ 24 está nele ou abaixo. Se k*(coprimos) for Θ(√n/log n), a programação dinâmica dos inteiros é a
    melhor que esta codificação dá. Fica como pergunta.
+   - **Nota (2026-12-03, de `piso-kneser-coprimos-2026-12-03.md`):** respondida. k*(coprimos 1..n) = m(n) − 1 para
+     n ≥ 35, que é π(√n) ou π(√n) − 1. A ARIT é ótima dentro da codificação A1, a menos de um primo. Coprimos e Kneser
+     passam para a faixa intermediária.
 3. **Codificação barata não coincide com ω fácil.**
    - Grade e ciclo são baratas, mas ω já é polinomial nelas por força bruta.
    - Co-bipartido e bipartido têm ω fácil `[NÃO LIDO — de memória: König e complementos de bipartidos]` e são caros.
    - Kneser tem ω fácil (cliques de pares disjuntos: ω = ⌊k/2⌋) e fica entre as duas.
 4. **O que falta para decidir as "entre as duas":** um piso que cresça mais que log n em coprimos e em Kneser, e um teto que
-   não dependa do grau máximo no esparso.
+   não dependa do grau máximo no esparso. Coprimos e Kneser foram decididos em 2026-12-03; resta o esparso.
 
 ## Precedência
 

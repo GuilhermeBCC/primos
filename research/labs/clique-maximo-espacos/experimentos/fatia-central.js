@@ -20,6 +20,12 @@
 //                      omega(G') >= 5n/2 <=> omega(H) >= n/2. Mede, em G', os decisores por contagem do lab (grau,
 //                      núcleo, cores, guloso) e o custo do BK em G' contra o custo em H.
 //   NLIST: lista de n pares separada por vírgula (ex.: 10,12,14). SEM: sorteios por família e n.
+// Acréscimo (2026-12-03, pedido "Sim, adaptar e testar"): TRECHO com teto interno CORES ou PECAS, portados de
+// trechos-teto-interno.js para BigInt, na mesma ordem de vértices (menor primeiro) e com o mesmo limite de 60 C5.
+//   conferir-trecho    teto TRECHO (descendo m, como o original) nas junções de C5 de trechos-teto-interno.js juncao;
+//                      a saída deve repetir a do original.
+//   trecho NLIST SEM   decisores "há k-clique?" em H (k = n/2) e em G' (k = 5n/2): CORES, TRECHO-CORES (TRC) e
+//                      TRECHO-PECAS (TRP), cada um rodando só em m = k.
 'use strict';
 const MODO = process.argv[2] || 'conferir';
 
@@ -117,6 +123,57 @@ function dunne(H, r) {
   return { G, l, r: rr, alvo };
 }
 
+// ---- TRECHO e PECAS (porte de trechos-teto-interno.js) ----
+function* c5s(adj, S) {
+  for (const v1 of bits(S)) { const acima = S & ~((2n << BigInt(v1)) - B1), N1 = adj[v1];
+    for (const v2 of bits(N1 & acima)) for (const v3 of bits(adj[v2] & acima & ~N1 & ~bit(v1))) {
+      passos++;
+      for (const v4 of bits(adj[v3] & acima & ~N1 & ~adj[v2] & ~bit(v2))) for (const v5 of bits(adj[v4] & N1 & acima & ~adj[v2] & ~adj[v3] & ~bit(v2) & ~bit(v3))) { passos++; yield bit(v1) | bit(v2) | bit(v3) | bit(v4) | bit(v5); }
+    } }
+}
+function tetoPecas(adj, S) {
+  let soma = 0, R = S, cR = cores(adj, R), tent = 0;
+  for (;;) {
+    let achou = false;
+    for (const P of c5s(adj, R)) { if (++tent > 60) break; const c = cores(adj, R & ~P); if (2 + c < cR) { soma += 2; R &= ~P; cR = c; achou = true; break; } }
+    if (!achou || tent > 60) break;
+  }
+  return soma + cR;
+}
+function triangulos(adj, S) { const T = []; for (const a of bits(S)) for (const b of bits(adj[a] & S & ~((2n << BigInt(a)) - B1))) for (const c of bits(adj[a] & adj[b] & S & ~((2n << BigInt(b)) - B1))) T.push([a, b, c]); return T; }
+const chave = (a, b, c) => { const t = [a, b, c].sort((x, y) => x - y); return (t[0] * 128 + t[1]) * 128 + t[2]; };
+// Sobrevive algum triângulo forte para m? (m >= 4). É o laço interno de trecho() do original, para um m só.
+function trechoVive(adj, S, m, tInt, T) {
+  T = T || triangulos(adj, S); const id = new Map(); T.forEach(([a, b, c], i) => id.set(chave(a, b, c), i));
+  const forte = new Uint8Array(T.length).fill(1); let mudou = true, vivos = T.length;
+  while (mudou && vivos) {
+    mudou = false;
+    for (let i = 0; i < T.length; i++) {
+      if (!forte[i]) continue;
+      const [a, b, c] = T[i]; let Xb = 0n;
+      for (const x of bits(adj[a] & adj[b] & adj[c] & S)) { passos += 3; if (forte[id.get(chave(a, b, x))] && forte[id.get(chave(a, c, x))] && forte[id.get(chave(b, c, x))]) Xb |= bit(x); }
+      if (pc(Xb) < m - 3 || tInt(adj, Xb, m - 3) < m - 3) { forte[i] = 0; vivos--; mudou = true; }
+    }
+  }
+  return vivos > 0;
+}
+function trecho(adj, S, tMax, tInt) { // teto, como o original
+  if (pc(S) <= 3) return pc(S) === 3 && triangulos(adj, S).length ? 3 : Math.min(pc(S), cores(adj, S));
+  const T = triangulos(adj, S); if (!T.length) return Math.min(2, cores(adj, S));
+  for (let m = tMax; m >= 4; m--) if (trechoVive(adj, S, m, tInt, T)) return m;
+  return 3;
+}
+const INT = { CORES: (adj, X) => cores(adj, X), PECAS: (adj, X) => tetoPecas(adj, X) };
+// "há k-clique?" por TRECHO: falso só se nenhum triângulo forte sobrevive em m = k (teto < k).
+function trechoDiz(G, k, tInt) { if (k <= 3) return true; return trechoVive(G.adj, todos(G.n), k, tInt); }
+// junção de t C5 como em trechos-teto-interno.js (mesma ordem de sorteio para tirar arestas)
+function juncaoC5(t, tirar, r) {
+  const n = 5 * t, G = vazio(n);
+  for (let u = 0; u < n; u++) for (let v = u + 1; v < n; v++) if (Math.floor(u / 5) !== Math.floor(v / 5) || (u - v + 5) % 5 === 1 || (v - u + 5) % 5 === 1) liga(G, u, v);
+  for (let k = 0; k < tirar;) { const u = Math.floor(r() * n), v = Math.floor(r() * n); if (u !== v && Math.floor(u / 5) !== Math.floor(v / 5) && tem(G, u, v)) { G.adj[u] &= ~bit(v); G.adj[v] &= ~bit(u); k++; } }
+  return G;
+}
+
 function linha(cols, w) { return cols.map((c, i) => String(c).padStart(w[i])).join(' '); }
 
 if (MODO === 'conferir') {
@@ -173,5 +230,38 @@ if (MODO === 'conferir') {
     const N = 5 * n, k = N / 2, alvo = Math.ceil(Cb(N, 2) / 2); let sim = 0, cC = 0, fecha = 0, bG = 0;
     for (let s = 1; s <= SEM; s++) { const G = comArestas(N, alvo, rng(99991 * n + s)); passos = 0; const w = bk(G); bG = Math.max(bG, passos); if (w >= k) sim++; const co = coresDiz(G, k); if (co === (w >= k)) cC++; if (!co || !grauDiz(G, k) || !nucleoDiz(G, k)) fecha++; }
     console.log(`base: uniforme na fatia central, n' = ${N}, ${SEM} sorteios: com ${k}-clique ${sim}, CORES certo ${cC}/${SEM}, fecha sem busca ${fecha}/${SEM}, BK pior ${bG}`);
+  }
+} else if (MODO === 'conferir-trecho') {
+  // mesma tabela de "node trechos-teto-interno.js juncao" (sem NIVEL2): grafo | n | ω | cores em G | TRECHO com CORES / PECAS
+  console.log('grafo | n | ω | cores em G | TRECHO com CORES / PECAS');
+  const r = rng(5150);
+  for (const [t, tirar] of [[2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [4, 4], [5, 5], [6, 6]]) {
+    const G = juncaoC5(t, tirar, r), V = todos(G.n), om = bk(G), c = cores(G.adj, V);
+    const tc = trecho(G.adj, V, c, INT.CORES), tp = trecho(G.adj, V, c, INT.PECAS);
+    if (tc < om || tp < om) throw new Error('teto abaixo de ω');
+    console.log(`junção de ${t} C5${tirar ? ` sem ${tirar} arestas entre cópias` : ''} | ${5 * t} | ${om} | ${c} | ${tc} / ${tp}`);
+  }
+} else if (MODO === 'trecho') {
+  const NL = (process.argv[3] || '10,12').split(',').map(Number), SEM = +process.argv[4] || 10;
+  const fams = { KM: famKM, C5C5M: famC5C5M, PLANT: famPLANT, GNP75: famGNP75 };
+  const W = [6, 3, 6, 6, 7, 7, 7, 7, 7, 7, 10, 10, 6];
+  console.log(linha(['fam', 'n', 'sim', 'COR:H', 'TRC:H', 'TRP:H', "COR:G'", "TRC:G'", "TRP:G'", 'red', "pTRC:G'", "pTRP:G'", 'seg'], W));
+  console.log('# X:H = acertos do decisor X em H (k = n/2); X:G\' = acertos em G\' (k = 5n/2); "certo" = igual ao BK.');
+  console.log('# COR = cores gulosas >= k; TRC = TRECHO com cores dentro; TRP = TRECHO com PECAS dentro; p = passos, pior caso.');
+  for (const n of NL) for (const [nome, f] of Object.entries(fams)) {
+    if (nome === 'C5C5M' && n < 10) continue;
+    const t0 = Date.now(); let cont = 0, sim = 0, red = 0, pTC = 0, pTP = 0; const ac = { CH: 0, TCH: 0, TPH: 0, CG: 0, TCG: 0, TPG: 0 };
+    for (let s = 1; s <= SEM; s++) {
+      const r = rng(104729 * n + 7 * s + nome.length * 1009); // mesmas sementes do modo central
+      const H = f(n, r), D = dunne(H, r); if (!D) continue; cont++;
+      const kH = n / 2, kG = 5 * n / 2, vH = bk(H) >= kH, vG = bk(D.G) >= kG; if (vG) sim++; if (vG === vH) red++;
+      if (coresDiz(H, kH) === vH) ac.CH++; if (trechoDiz(H, kH, INT.CORES) === vH) ac.TCH++; if (trechoDiz(H, kH, INT.PECAS) === vH) ac.TPH++;
+      if (coresDiz(D.G, kG) === vG) ac.CG++;
+      passos = 0; const tcg = trechoDiz(D.G, kG, INT.CORES); pTC = Math.max(pTC, passos); if (tcg === vG) ac.TCG++;
+      passos = 0; const tpg = trechoDiz(D.G, kG, INT.PECAS); pTP = Math.max(pTP, passos); if (tpg === vG) ac.TPG++;
+      if ((!tcg && vG) || (!tpg && vG)) throw new Error('TRECHO disse não num sim: teto abaixo de ω');
+    }
+    const q = x => `${x}/${cont}`;
+    console.log(linha([nome, n, q(sim), q(ac.CH), q(ac.TCH), q(ac.TPH), q(ac.CG), q(ac.TCG), q(ac.TPG), q(red), pTC, pTP, ((Date.now() - t0) / 1000).toFixed(0)], W));
   }
 } else { console.error('modo desconhecido: ' + MODO); process.exit(2); }

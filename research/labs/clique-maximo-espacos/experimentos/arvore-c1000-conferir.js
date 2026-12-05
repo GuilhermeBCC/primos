@@ -11,8 +11,10 @@
 //      tem uma linha no TSV, com o mesmo tamanho |S| e o mesmo a;
 //   2. a linha diz como o nó saiu, e a saída é coerente:
 //      - livre: |S| ≤ a;
-//      - dsatur: o número de cores (coluna dsatur) é ≤ a; a coloração é REFEITA aqui por uma gulosa independente,
-//        e a conferência exige que essa gulosa também dê ≤ a, ou então aceita o dsatur refeito por T.dsatur;
+//      - dsatur: o número de cores (coluna dsatur) é ≤ a, e a coloração é REFEITA aqui sem usar theta-escala.js:
+//        - primeiro por uma gulosa por grau, própria por construção;
+//        - se ela passar de a, pelo DSATUR deste arquivo, cuja coloração é conferida aresta por aresta;
+//        - a conferência exige ≤ a cores numa das duas;
 //      - theta: λ (Ritz) < a + 1. O certificado em si é a Cholesky feita na rodada, e ela não fica guardada;
 //        a conferência dela é por reexecução (arvore-c1000-reexecutar.js);
 //      - grande ou falhou: o nó ramifica, e todos os filhos entram na conferência;
@@ -46,6 +48,21 @@ function gulosa(S) {
   return k;
 }
 
+// DSATUR próprio deste arquivo (não usa theta-escala.js): devolve a coloração, e quem chama confere que ela é própria
+function dsaturProprio(S) {
+  const m = S.length, cor = new Int32Array(m).fill(-1), grau = new Int32Array(m), satur = Array.from({ length: m }, () => new Set());
+  for (let i = 0; i < m; i++) for (let j = 0; j < m; j++) if (i !== j && A[S[i] * n + S[j]]) grau[i]++;
+  for (let passo = 0; passo < m; passo++) {
+    let b = -1; for (let i = 0; i < m; i++) if (cor[i] < 0 && (b < 0 || satur[i].size > satur[b].size || (satur[i].size === satur[b].size && grau[i] > grau[b]))) b = i;
+    let c = 0; while (satur[b].has(c)) c++; cor[b] = c;
+    for (let j = 0; j < m; j++) if (j !== b && cor[j] < 0 && A[S[b] * n + S[j]]) satur[j].add(c);
+  }
+  return cor;
+}
+function coresSeProrpia(S, cor) { // número de cores se a coloração é própria; -1 se alguma aresta tem as duas pontas da mesma cor
+  const m = S.length; for (let i = 0; i < m; i++) for (let j = i + 1; j < m; j++) if (A[S[i] * n + S[j]] && cor[i] === cor[j]) return -1;
+  return Math.max(...cor) + 1;
+}
 const conta = {}, erros = [], visitados = new Set(); let nos = 0, dsaturRefeito = 0, gulosaFalhou = 0, maxLamFolga = { folga: Infinity };
 const pilha = [];
 for (const v of ordem) { const S = []; for (let u = 0; u < n; u++) if (A[v * n + u] && pos[u] > pos[v]) S.push(u); S.sort((x, y) => pos[x] - pos[y]); pilha.push({ chave: `${v + 1}`, S, a: ALVO - 2 }); }
@@ -60,7 +77,7 @@ while (pilha.length) {
   else if (L.st === 'dsatur') {
     if (!(L.d <= a)) { erros.push(`${chave}: dsatur ${L.d} > a ${a}`); continue; }
     const g = gulosa(S);
-    if (g > a) { gulosaFalhou++; const B = T.induzido(A, n, S), dd = T.dsatur(B, S.length); dsaturRefeito++; if (dd > a) erros.push(`${chave}: dsatur refeito ${dd} > a ${a}`); }
+    if (g > a) { gulosaFalhou++; const k = coresSeProrpia(S, dsaturProprio(S)); dsaturRefeito++; if (k < 0 || k > a) erros.push(`${chave}: DSATUR próprio deu ${k < 0 ? 'coloração imprópria' : k + ' cores'} > a ${a}`); }
   } else if (L.st === 'theta') {
     if (!(L.lam < a + 1)) erros.push(`${chave}: theta com λ ${L.lam} ≥ ${a + 1}`);
     const folga = a + 1 - L.lam; if (folga < maxLamFolga.folga) maxLamFolga = { folga, chave, lam: L.lam, a, m: S.length };
@@ -71,7 +88,7 @@ while (pilha.length) {
 const sobra = [...linhas.keys()].filter(k => !visitados.has(k));
 console.log(`TSV ${path.basename(tsv)}: ${linhas.size} linhas (${dup} chaves repetidas) | nós exigidos pela árvore: ${nos}`);
 console.log(`saídas: ${JSON.stringify(conta)}`);
-console.log(`dsatur: ${gulosaFalhou} nós em que a gulosa independente não bastou; dsatur refeito em ${dsaturRefeito}`);
+console.log(`dsatur: ${gulosaFalhou} nós em que a gulosa por grau não bastou; DSATUR próprio, com a coloração conferida aresta por aresta, em ${dsaturRefeito}`);
 console.log(`menor folga do theta: ${maxLamFolga.folga.toFixed(4)} (nó ${maxLamFolga.chave}, |S| ${maxLamFolga.m}, a ${maxLamFolga.a}, λ ${maxLamFolga.lam})`);
 console.log(`linhas do TSV fora da árvore: ${sobra.length}${sobra.length ? ' — ' + sobra.slice(0, 5).join(', ') : ''}`);
 console.log(`erros: ${erros.length}`); erros.slice(0, 20).forEach(e => console.log('  ' + e));

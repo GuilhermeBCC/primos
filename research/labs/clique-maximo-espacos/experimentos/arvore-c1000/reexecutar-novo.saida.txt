@@ -22,3 +22,12 @@ REEXEC 154/858 | |S| 444 a 112 | certificado true | Cholesky refeita true | λ 1
 REEXEC 519/984 | |S| 688 a 112 | certificado true | Cholesky refeita true | λ 112.9331 (TSV 112.9331) | it 235 (TSV 235) | 15316 ms
 REEXEC 564/896 | |S| 348 a 112 | certificado true | Cholesky refeita true | λ 100.3314 (TSV 100.3314) | it 1 (TSV 1) | 295 ms
 REEXEC 334/752 | |S| 504 a 112 | certificado true | Cholesky refeita true | λ 112.8252 (TSV 112.8252) | it 20 (TSV 20) | 1385 ms
+REEXEC 835/828 | |S| 624 a 112 | certificado true | Cholesky refeita true | λ 112.3046 (TSV 112.3046) | it 60 (TSV 60) | 4209 ms
+REEXEC 964/112 | |S| 699 a 112 | certificado true | Cholesky refeita true | λ 112.9469 (TSV 112.9469) | it 265 (TSV 265) | 17863 ms
+REEXEC 340/535 | |S| 724 a 112 | certificado true | Cholesky refeita true | λ 112.9999 (TSV 112.9999) | it 394 (TSV 394) | 26733 ms
+REEXEC 910/329 | |S| 682 a 112 | certificado true | Cholesky refeita true | λ 112.8052 (TSV 112.8052) | it 255 (TSV 255) | 16343 ms
+REEXEC 898/281 | |S| 649 a 112 | certificado true | Cholesky refeita true | λ 112.5899 (TSV 112.5899) | it 199 (TSV 199) | 11503 ms
+REEXEC 782/898 | |S| 713 a 112 | certificado true | Cholesky refeita true | λ 112.9792 (TSV 112.9792) | it 317 (TSV 317) | 19856 ms
+REEXEC 846/54 | |S| 705 a 112 | certificado true | Cholesky refeita true | λ 112.8325 (TSV 112.8325) | it 338 (TSV 338) | 19467 ms
+REEXEC 563/62 | |S| 743 a 112 | certificado true | Cholesky refeita true | λ 112.8802 (TSV 112.8802) | it 429 (TSV 429) | 26966 ms
+REEXEC 421 | |S| 796 a 113 | certificado true | Cholesky refeita true | λ 113.9884 (TSV 113.9884) | it 1056 (TSV 1056) | 52887 ms

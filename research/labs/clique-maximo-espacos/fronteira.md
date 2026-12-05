@@ -4,7 +4,7 @@ tipo_documento: sintese.nota_tecnica
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-12-02
-atualizado_em: 2026-12-03
+atualizado_em: 2026-12-05
 ---
 
 # Fronteira do lab de clique: o que o estado da arte tem, e que número este lab tenta mover
@@ -94,6 +94,21 @@ nessa escala.
   aresta tem no máximo 113, abaixo do 114 que o alvo exige. No vértice, o teto foi 118.
 - A maior vizinhança comum (859) dá 117 numa passada só, e precisa de descascar iterado.
 - O obstáculo do marco 2 é o custo: de 150 a 411 s por aresta, ou de 781 a 2141 dias por passada num processo.
+
+**Estado em 2026-12-05: o marco 2 tem um resultado computacional em teste**, segundo
+[[research/labs/clique-maximo-espacos/arvore-c1000-2026-12-03.md]] §4.
+- **O resultado.** ω(C1000.9) ≤ 114 saiu certificado, nó a nó, por uma árvore "primeiro vértice" de 75314 nós:
+  - 48438 nós por theta com Cholesky;
+  - 16137 por dsatur;
+  - 10651 de graça, por tamanho;
+  - 88 ramificaram.
+- **O custo.** 33.9 h de relógio em 11 workers, contra os 781 a 2141 dias por passada do descascar por aresta.
+- **As conferências.**
+  - A estrutural, independente do driver, deu 0 erros.
+  - A reexecução de 41 certificados theta regenerou os 41.
+- **O que ainda falta.** Isto **ainda não é avanço** pela §2.13: falta a barra da `AGENTS.md` §2.5, com o parecer do
+  crítico e a conformidade do integrador. A margem de arredondamento da Cholesky segue `[hipótese]`.
+- **Se passar,** o teto de C1000.9 desce de 115 para 114, e o marco 2 fica cumprido antes do prazo de 2027-01-31.
 
 O marco 1 precisa do arquivo C1000.9 do acervo DIMACS. Ele foi baixado em 2026-12-02 com autorização do Guilherme,
 para `dados/C1000.9.clq`, e conferido contra os 1000 vértices e as 450079 arestas publicados:

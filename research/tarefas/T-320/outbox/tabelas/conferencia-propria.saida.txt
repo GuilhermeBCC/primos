@@ -1,0 +1,19 @@
+GRAFO n 1000 | m declarado 450079 | linhas e 450079 | arestas unicas 450079 | lacos 0
+GRAFO assimetrias da matriz 0 | diagonal nao nula 0
+ORDEM degenerescencia 874 | permutacao valida true
+TSV cabecalho "chave	m	a	status	dsatur	lambda	iteracoes	ms" | linhas de dados 75314 | chaves repetidas 0 | malformadas 0
+ARVORE nos exigidos 75314 | linhas do TSV 75314 | sem linha 0 | outras falhas 0 | linhas do TSV fora da arvore 0
+ARVORE saidas {"livre":10651,"dsatur":16137,"theta":48438,"grande":77,"falhou":11} | por profundidade {"0":1000,"1":74314}
+ARVORE dsatur: coloracao propria validada aresta por aresta em 16137 nos, por metodo {"guloso-grau":14937,"dsatur":1200} | nao reproduzidos 0
+ARVORE menor folga do theta (a+1-lambda do TSV, 4 casas) 0.0001 no 340/535 | |S| 724 a 112
+CONFERIDO: todo no exigido pelo argumento tem saida coerente no TSV (6488 ms)
+CONTROLE-NEGATIVO M1 apaga uma linha theta exigida: REPROVADO (detectado) | sem linha 1 outras 0 fora 0
+CONTROLE-NEGATIVO M2 lambda de um theta passa de a+1: REPROVADO (detectado) | sem linha 0 outras 1 fora 0
+CONTROLE-NEGATIVO M3 |S| de um no alterado em 1: REPROVADO (detectado) | sem linha 0 outras 1 fora 0
+CONTROLE-NEGATIVO M4 theta trocado por livre com |S| > a: REPROVADO (detectado) | sem linha 0 outras 1 fora 0
+CONTROLE-NEGATIVO M5 linha extra fora da arvore: REPROVADO (detectado) | sem linha 0 outras 0 fora 1
+CONTROLE-NEGATIVO M6 no ramificado vira saida (filhos viram nao exigidos): REPROVADO (detectado) | sem linha 0 outras 0 fora 873
+CONTROLE-NEGATIVO M7 dsatur declarado acima de a: REPROVADO (detectado) | sem linha 0 outras 1 fora 0
+CONTROLE-NEGATIVO detectados 7 de 7
+CONTROLE colorir K_{3,3}: 2 cores, valida true (esperado 2, true)
+CONTROLE cobertura (oraculo exato, 30 grafos pequenos): arvore cobre com alvo ω+1 e NAO cobre com alvo ω em 30 de 30

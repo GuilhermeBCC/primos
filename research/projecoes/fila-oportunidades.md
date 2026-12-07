@@ -3,8 +3,8 @@ id: research.projecao.fila-oportunidades
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-criado_em: 2026-12-03
-atualizado_em: 2026-12-03
+criado_em: 2026-12-07
+atualizado_em: 2026-12-07
 ---
 
 # Fila de oportunidades — projeção
@@ -12,7 +12,7 @@ atualizado_em: 2026-12-03
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 1059.
+Total: 1060.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -68,6 +68,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-1059 | `pesquisa` | aberta | — | piso-kneser-coprimos-2026-12-03.md, Precedência | 2026-12-03 | [[research/oportunidades/OP-1059-buscar-precedencia-de-k-primos-pequenos-com-cores-gratuitas-]] |
 | OP-1060 | `defeito` | aberta | — | arquiteto em chat, 2026-12-03; notas contador-aglomerados-escala-2026-12-01 e omega-contagem-vs-mis-2026-12-02 | 2026-12-03 | [[research/oportunidades/OP-1060-linha-de-contagem-de-k-cliques-no-lab-de-clique-rodou-sem-fr]] |
 | OP-1061 | `pesquisa` | aberta | — | research/labs/clique-maximo-espacos/aresta-dois-lados-pascal-2026-12-03.md §3d, §3e, §5 | 2026-12-03 | [[research/oportunidades/OP-1061-linhas-a-b-de-cada-par-como-gradiente-exato-de-troca-para-a-]] |
+| OP-1062 | `pesquisa` | aberta | — | pedido do dono em chat, 2026-12-05: 'Sim, levar a barra' | 2026-12-07 | [[research/oportunidades/OP-1062-levar-omega-c1000-9-114-pela-barra-da-secao-2-5-teto-certifi]] |
 | OP-826 | `defeito` | aberta | — | T-216 (varredura ampla, tabelas/v0-menos-v2.md) | 2026-10-04 | [[research/oportunidades/OP-826-portao-precedencia-js-normalizar-troca-letra-grega-pelo-nome]] |
 | OP-827 | `defeito` | aberta | — | T-217 (agente-3, zelador, 2026-10-04), passo (3) das Instrucoes; Z-091 item OP-408 | 2026-10-04 | [[research/oportunidades/OP-827-op-408-esta-aceita-com-o-criterio-de-morte-disparado-pela-le]] |
 | OP-828 | `defeito` | aberta | — | Z-092, promovido por agente-3 (zelador) em T-217, 2026-10-04 | 2026-10-04 | [[research/oportunidades/OP-828-o-ato-aceita-encerrada-que-t-217-escreve-para-o-revisor-inte]] |

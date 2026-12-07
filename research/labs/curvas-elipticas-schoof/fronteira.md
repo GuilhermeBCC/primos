@@ -103,3 +103,40 @@ prova (via fórmula de traço de Eichler–Selberg para matrizes de Brandt) ou c
 achado publicado; se Codogni–Lido ou Arpin et al. o tiverem, a sublinha vira instrumento.
 
 **Prazo.** 2026-12-21. A primeira pendência é ler Arpin et al. e Codogni–Lido no corpo.
+
+## 7. Precedência da sublinha §6 conferida (2026-12-07)
+
+Subagente de leitura (`model: sonnet`). Os PDFs foram baixados e extraídos com `pdftotext`. As contagens abaixo saem de
+`grep -c -i -E` (GNU grep 3.0) sobre os textos extraídos, cada um com controle positivo.
+
+**Correção de autoria.** O §6 atribuiu [arXiv:2101.08761](https://arxiv.org/abs/2101.08761) a "Arpin et al.". O autor é
+**Wissam Ghantous** (cabeçalho do PDF, conferido por `head`). Arpin et al. é *Adventures in Supersingularland*,
+[arXiv:1909.07779](https://arxiv.org/abs/1909.07779).
+
+**O que está publicado:**
+- **Fórmula de traço.** Ghantous, Teorema 2.4, cita Gross Prop. 1.9. `[LIDO — Ghantous §2.3, Teorema 2.4]`.
+- **Laços.** Número de laços de `X_p(ℓ)` = `tr B(ℓ)`; Teorema 3.1 ("No-Loop"). Exemplo 3: `X_p(2)` sem laços sse
+  `p ≡ 1, 9, 25 (mod 56)`. Isso é o caso `t_1 = 0` da fórmula de `t_1`. `[LIDO — Ghantous §3.1, eq. (3), Teorema 3.1,
+  Exemplo 3; conferido nesta sessão por grep nas linhas 426, 581, 592–603]`.
+- **Número de vértices.** Ghantous §2.3, como `Tr B(1)`. `[LIDO — por subagente; relato]`.
+- **Laços na equação.** Arpin et al. §2.2.1 localiza os laços de `G_2` por `Φ_2(X,X)` em `j = −3375, 1728, 8000`.
+  `[LIDO — §2.2.1, por subagente; relato]`.
+
+**O que não foi achado nas partes lidas:** o decodificador `(n, t_1, t_2) → p` e o enunciado de que o espectro de `X_p`
+determina `p`.
+- Ghantous (1346 linhas, controle `Brandt` = 14): `isospectral|cospectral` = 0; `determine(s) p|recover p` = 0;
+  `characteristic polynomial` = 0.
+- Arpin et al. (2556 linhas, controle `supersingular` = 99): os mesmos três termos = 0.
+- Codogni–Lido (2990 linhas, controle `Brandt` = 2): `cospectral` = 1, na introdução, sobre "cospectral mates" em geral;
+  `determine p|recover p` = 0; `characteristic polynomial` = 3, sobre autovalores de Frobenius e um lema interno.
+
+**Ressalvas (§2.11).**
+- Nenhum dos três foi lido de ponta a ponta: grep dirigido mais as seções citadas.
+- Zero no grep não é ausência no texto (outra redação escaparia).
+- Não lidos: Gross 1987, a tese de Leiden, arXiv:2410.06123, arXiv:1905.04297, arXiv:1912.06911 e os ~28 mil caracteres
+  finais de [arXiv:2502.00638](https://arxiv.org/abs/2502.00638).
+
+**Efeito no delta (§6).**
+- As fórmulas de `n` e `t_1`, e o uso de `t_2` via `B(2)² = B(4) + 2`, são **instrumento** (publicado).
+- O decodificador e o corolário de injetividade continuam candidatos a delta: não achados, sem prova de ausência.
+- Originalidade é decisão do dono (`AGENTS.md` §2.12).

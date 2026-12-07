@@ -105,5 +105,8 @@ marcadores de leitura de F1–F3, ponteiro do 667 e a justificativa de `n ≥ 2`
 
 - Ler Gross 1987 §1 no original. Hoje F1–F3 têm só fonte secundária lida.
 - Parecer do `revisor-integrador` (§2.5, condição 4): falta.
-- Precedência: Arpin et al. (arXiv:2101.08761) e Codogni–Lido (arXiv:2308.13913) não lidos. A originalidade é decisão do
-  dono (§2.12), e este texto não a afirma.
+- Precedência conferida em 2026-12-07: [[research/labs/curvas-elipticas-schoof/fronteira.md]] §7.
+  - Publicado: a fórmula de traço (Gross, via Ghantous Teorema 2.4) e o critério de laços (Ghantous Teorema 3.1 e
+    Exemplo 3, que é o caso `t_1 = 0`).
+  - Não achado nas partes lidas de Ghantous, Arpin et al. e Codogni–Lido: o decodificador e o corolário de injetividade.
+  - A originalidade é decisão do dono (§2.12), e este texto não a afirma.

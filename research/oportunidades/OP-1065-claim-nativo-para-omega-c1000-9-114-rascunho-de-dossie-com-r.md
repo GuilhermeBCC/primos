@@ -4,7 +4,7 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: pesquisa
-estado: aberta
+estado: em_tarefa
 origem: pedido do dono em chat, 2026-12-07: 'Sim, levar a barra'; continua OP-1062 depois de T-320 e T-321 concluidas
 papel_alvo: agente-cientifico
 criado_em: 2026-12-07
@@ -73,5 +73,7 @@ achou a OP-1062 e esta OP, nenhum dossiê de claim. A OP-1062 está `sem_desfech
 canônico. Controle positivo: `-E "Sander"` reencontra o C-113.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-12-07 por `sub-plan-l`.** Encaminhada para `T-322`.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

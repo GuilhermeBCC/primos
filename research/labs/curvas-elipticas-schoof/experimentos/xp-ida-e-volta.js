@@ -13,7 +13,7 @@
 //   VOLTA B (polinômio característico): n = grau; traços t_k = tr(M^k). Mede se (n, t_1..t_K) separa os primos.
 //   CONFERE: n(p) = floor(p/12) + {0,1,1,2}; t_1 = (1-(-8/p))/2 + (1-(-7/p)) + (1-(-4/p))/2  [fórmula derivada no chat,
 //            hipótese a conferir]; linhas de M somam 3.
-// Uso: node xp-ida-e-volta.js [pMax=2000] [K=4]
+// Uso: node xp-ida-e-volta.js [pMax=2000] [K=4]   (também é módulo: exporta construirXp, tracos, ...)
 'use strict';
 const PMAX = Number(process.argv[2] || 2000), K = Number(process.argv[3] || 4);
 
@@ -125,24 +125,27 @@ function tracos(X, K) { // t_k = tr(M^k), k=1..K, por M^k e_i
 const nFormula = p => Math.floor(p / 12) + ({ 1: 0, 5: 1, 7: 1, 11: 2 })[p % 12];
 const t1Formula = p => (1 - legendre(-8, p)) / 2 + (1 - legendre(-7, p)) + (1 - legendre(-4, p)) / 2;
 
-const linhas = []; let falhaN = 0, falhaT1 = 0, falhaMassa = 0, inconsist = 0; const ambiguos = [], exMassa = []; const exT1 = [];
-const t0 = Date.now();
-for (let p = 5; p <= PMAX; p++) {
-  if (!ehPrimo(p)) continue;
-  const X = construirXp(p), m = voltaPelaMassa(X), t = tracos(X, K);
-  if (X.n !== nFormula(p)) falhaN++;
-  if (t[0] !== t1Formula(p)) { falhaT1++; if (exT1.length < 5) exT1.push({ p, t1: t[0], formula: t1Formula(p) }); }
-  if (!m.consistente) inconsist++;
-  if (m.candidatos.length > 1) ambiguos.push([p, m.candidatos]); else if (m.pDecod !== p) { falhaMassa++; exMassa.push([p, m.candidatos]); }
-  linhas.push({ p, n: X.n, t });
-}
-console.log(`primos 5..${PMAX}: ${linhas.length} grafos X_p construídos em ${((Date.now() - t0) / 1000).toFixed(1)} s`);
-console.log(`n(p) = floor(p/12)+{0,1,1,2}: falhas ${falhaN}`);
-console.log(`t_1 = tr M contra fórmula de laços: falhas ${falhaT1}`, exT1);
-console.log(`VOLTA A (massa no grafo): reversibilidade inconsistente em ${inconsist} grafos; p decodificado errado em ${falhaMassa}`, exMassa.slice(0, 5), '; grafos onde a massa não decide (escalas válidas > 1):', ambiguos);
-for (let k = 0; k <= K; k++) {
-  const g = new Map(); for (const L of linhas) { const c = [L.n, ...L.t.slice(0, k)].join(','); if (!g.has(c)) g.set(c, []); g.get(c).push(L.p); }
-  const col = [...g.values()].filter(v => v.length > 1);
-  const colGrandes = col.filter(v => v.some(p => p >= 17));
-  console.log(`VOLTA B com (n, t_1..t_${k}): ${col.length} classes com >1 primo; envolvendo p>=17: ${colGrandes.length}`, colGrandes.slice(0, 6), col.filter(v => v.every(p => p < 17)));
+module.exports = { construirXp, tracos, voltaPelaMassa, legendre, ehPrimo, nFormula, t1Formula };
+if (require.main === module) {
+  const linhas = []; let falhaN = 0, falhaT1 = 0, falhaMassa = 0, inconsist = 0; const ambiguos = [], exMassa = []; const exT1 = [];
+  const t0 = Date.now();
+  for (let p = 5; p <= PMAX; p++) {
+    if (!ehPrimo(p)) continue;
+    const X = construirXp(p), m = voltaPelaMassa(X), t = tracos(X, K);
+    if (X.n !== nFormula(p)) falhaN++;
+    if (t[0] !== t1Formula(p)) { falhaT1++; if (exT1.length < 5) exT1.push({ p, t1: t[0], formula: t1Formula(p) }); }
+    if (!m.consistente) inconsist++;
+    if (m.candidatos.length > 1) ambiguos.push([p, m.candidatos]); else if (m.pDecod !== p) { falhaMassa++; exMassa.push([p, m.candidatos]); }
+    linhas.push({ p, n: X.n, t });
+  }
+  console.log(`primos 5..${PMAX}: ${linhas.length} grafos X_p construídos em ${((Date.now() - t0) / 1000).toFixed(1)} s`);
+  console.log(`n(p) = floor(p/12)+{0,1,1,2}: falhas ${falhaN}`);
+  console.log(`t_1 = tr M contra fórmula de laços: falhas ${falhaT1}`, exT1);
+  console.log(`VOLTA A (massa no grafo): reversibilidade inconsistente em ${inconsist} grafos; p decodificado errado em ${falhaMassa}`, exMassa.slice(0, 5), '; grafos onde a massa não decide (escalas válidas > 1):', ambiguos);
+  for (let k = 0; k <= K; k++) {
+    const g = new Map(); for (const L of linhas) { const c = [L.n, ...L.t.slice(0, k)].join(','); if (!g.has(c)) g.set(c, []); g.get(c).push(L.p); }
+    const col = [...g.values()].filter(v => v.length > 1);
+    const colGrandes = col.filter(v => v.some(p => p >= 17));
+    console.log(`VOLTA B com (n, t_1..t_${k}): ${col.length} classes com >1 primo; envolvendo p>=17: ${colGrandes.length}`, colGrandes.slice(0, 6), col.filter(v => v.every(p => p < 17)));
+  }
 }

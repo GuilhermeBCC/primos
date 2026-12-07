@@ -32,6 +32,10 @@ Fonte: `node experimentos/exato-abertas.js 1 uniao` (Node v26.7.0, cerca de 3 s)
 - O termo B(t) só passa de 12 quando t > C(26, 13) = 10400600 (calculado com `node -e` pela fórmula do binomial,
   produto de razões arredondado; o script lista B(t) até t = 1024, onde vale 6). Em todo t alcançável, o piso é o 12. A forma logarítmica do piso é só assintótica.
 
+**Nota (2026-12-07, de [[research/labs/clique-maximo-espacos/teto-degeneracao-2026-12-07.md]] §3).** Com o Teorema 1.1
+de Alon 1986 `[LIDO — texto completo]`, o termo B(t) do piso melhora para ⌈log₂ t⌉ − 1, sem Bollobás: o piso passa de 12
+quando t > 2^13 = 8192, e não só depois de C(26,13).
+
 ## 2. Teto
 
 **Proposição.** k*(G_t) ≤ ⌊s²·ln(C(t,2)·s(s−1))⌋ + 1, com s = 4.

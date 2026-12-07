@@ -112,6 +112,11 @@ A redução coincide com a busca geral em m = 3..6, que é onde as duas foram ro
 - `[hipótese, testada em m ≤ 12]` k*(mK_2) = S(m), mesmo sobre todas as colorações. Se valer, o piso da proposição melhora de
   ½·log₂ m para log₂ m + O(log log m).
 
+**Nota (2026-12-07, de [[research/labs/clique-maximo-espacos/teto-degeneracao-2026-12-07.md]] §3).** O piso desta seção
+tem versão melhor e lida: pelo Teorema 1.1 de Alon 1986 `[LIDO — texto completo]`, k* ≥ ⌈log₂ m⌉ − 1 para todo
+emparelhamento induzido de tamanho m, porque a codificação A1 é uma cobertura do complemento por k* + 1 grafos de
+equivalência. Isso dispensa Bollobás e dobra a constante. O teto da §3 é o Lema 3.2 do mesmo artigo.
+
 ## 3. Teto para grau limitado (método probabilístico)
 
 **Proposição (argumento abaixo; conferido pela revisão adversarial).** Se G tem grau máximo Δ ≥ 1, então

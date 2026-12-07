@@ -40,7 +40,9 @@ dinâmica perde da força bruta numa instância, e deixava o bipartido aleatóri
 O grau da evidência é anotado em cada linha:
 - **provado:** argumento escrito e revisado (revisão adversarial registrada no histórico da fonte). Os pisos por
   emparelhamento induzido dependem do teorema dos dois conjuntos de Bollobás `[NÃO LIDO — de memória]`: "provado" nessas
-  linhas quer dizer "provado, dado Bollobás";
+  linhas quer dizer "provado, dado Bollobás". **Nota (2026-12-07):** desde
+  [[research/labs/clique-maximo-espacos/teto-degeneracao-2026-12-07.md]] §3 esses pisos vêm do Teorema 1.1 de Alon 1986
+  `[LIDO — texto completo]`, que dá k* ≥ ⌈log₂ m⌉ − 1 para emparelhamento induzido de tamanho m, sem Bollobás;
 - **esboço:** argumento escrito, passos conferidos, sem prova formal;
 - **medido:** só instâncias.
 
@@ -49,12 +51,13 @@ O grau da evidência é anotado em cada linha:
 | classe | k* | faixa | grau | de onde vem |
 |---|---|---|---|---|
 | multipartido (partes de 3) | 0 | barata | provado | cores = as partes; exato 0 em n = 24 (`mapa`) |
-| grade, ciclo | Θ(log n) | barata | provado, dado Bollobás | piso por emparelhamento induzido + teto O(Δ² log n) (`exato-abertas`) |
-| todo grafo de grau máximo Δ fixo com e = Θ(n) arestas | Θ(log n) | barata | provado, dado Bollobás | mesmo par de cotas (`exato-abertas` §2–§3) |
-| união de cliques de tamanho fixo | Θ(log n) | barata | provado, dado Bollobás | piso de Bollobás + teto por sorteio (`uniao-cliques-log`; revisão na entrada 2 do histórico) |
+| grade, ciclo | Θ(log n); ciclo: log₂ n + O(log log n) | barata | provado (piso: Alon 1986, lido) | piso por emparelhamento induzido + teto O(Δ² log n) (`exato-abertas`); ciclo pelos Corolário 1.3 de Alon e Ning 2026 (`teto-degeneracao` Leitura 4) |
+| todo grafo de grau máximo Δ fixo com e = Θ(n) arestas | Θ(log n) | barata | provado (piso: Alon 1986, lido) | mesmo par de cotas (`exato-abertas` §2–§3; o teto é o Lema 3.2 de Alon) |
+| união de cliques de tamanho fixo | Θ(log n) | barata | provado (piso: Alon 1986, lido) | piso de Bollobás + teto por sorteio (`uniao-cliques-log`; revisão na entrada 2 do histórico) |
 | coprimos 1..n | m(n) − 1 ∈ {π(√n) − 1, π(√n)}, isto é, Θ(√n/log n) | intermediária | provado para n ≥ 35 (dado o piso de Kneser) | piso: K(m(n),2) induzido por {p_i p_j}; teto: cor dos múltiplos do maior primo ≤ √n (`piso-kneser-coprimos`) |
 | Kneser K(k,2), n = C(k,2) | k − 1 ≈ √(2n) | intermediária | provado para k ≥ 6; exato em k = 4..7 | piso por estrelas e triângulos (`piso-kneser-coprimos` §1); teto por estrelas (`mapa`) |
-| esparso, grau médio fixo | entre Ω(log n) e polilog | entre as duas | piso provado, dado Bollobás; teto polilog só se o grau máximo for O(log n / log log n) `[NÃO LIDO — de memória]` | `exato-abertas` Leitura 2 |
+| esparso G(n, c/n) | Θ(log n), com alta probabilidade | barata | provado (teto por degeneração; piso por Alon, dada a concentração das arestas isoladas) | `teto-degeneracao` §1–§3 |
+| todo grafo de degeneração d fixa | O(log n) (só teto) | barata por cima | provado | teto ⌊e²(d+1)² ln X⌋ + 1 (`teto-degeneracao` §1): árvores, planares, grau limitado |
 | bipartido aleatório p = ½ | (1 − o(1))·n/2 | cara | teto n/2 provado; piso por esboço | `bipartido-contagem` |
 | aleatório G(n, p), p fixo (0,5 e 0,1) | Ω(n²/log² n) | cara | esboço | piso por contagem com α = O(log n), §"Aleatório" abaixo |
 | Paley(q) | Ω(n) | cara | esboço | piso por contagem com α ≤ √q, §"Paley" abaixo; piso medido 59 em q = 53 |
@@ -126,11 +129,13 @@ O grau da evidência é anotado em cada linha:
    - Co-bipartido e bipartido têm ω fácil `[NÃO LIDO — de memória: König e complementos de bipartidos]` e são caros.
    - Kneser tem ω fácil (cliques de pares disjuntos: ω = ⌊k/2⌋) e fica entre as duas.
 4. **O que falta para decidir as "entre as duas":** um piso que cresça mais que log n em coprimos e em Kneser, e um teto que
-   não dependa do grau máximo no esparso. Coprimos e Kneser foram decididos em 2026-12-03; resta o esparso.
+   não dependa do grau máximo no esparso. Coprimos e Kneser foram decididos em 2026-12-03. O esparso foi decidido em
+   2026-12-07 (Θ(log n), `teto-degeneracao`). Não resta classe "entre as duas"; só as sem classe assintótica.
 
 ## Precedência
 
 - Toda cota de literatura usada aqui (α de G(n,p), α de Paley, Bollobás, arranjos de cobertura, grau máximo de G(n, c/n))
-  está `[NÃO LIDO — de memória]`, como nos relatórios de origem.
+  está `[NÃO LIDO — de memória]`, como nos relatórios de origem. Exceção desde 2026-12-07: Alon 1986, `[LIDO — texto
+  completo]` (Teoremas 1.1 e 1.4, Corolários 1.2 e 1.3, Lema 3.2), em `teto-degeneracao-2026-12-07.md`.
 - O mapa só acrescenta as construções de Kneser (k − 1) e coprimos (π(√n)), curtas e escritas acima. Não busquei se elas
   já aparecem na literatura.

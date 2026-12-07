@@ -19,8 +19,10 @@
 const { exata } = require('./a1-coloracao-primos-grandes.js');
 const { codifica } = require('./cobertura-melhor.js');
 
-let seed = Number(process.argv[2] || 1);
-const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+// gerador mulberry32 (inteiros de 32 bits com Math.imul). O congruencial (seed*1103515245+12345) % 2^31 em ponto
+// flutuante, usado em outros scripts do lab, perde os bits baixos e cai num ciclo de período 10466 (revisão de 2026-12-07).
+let seed = (Number(process.argv[2] || 1) * 2654435761) >>> 0;
+const rnd = () => { seed = (seed + 0x6D2B79F5) >>> 0; let z = seed; z = Math.imul(z ^ (z >>> 15), z | 1); z ^= z + Math.imul(z ^ (z >>> 7), z | 61); return ((z ^ (z >>> 14)) >>> 0) / 4294967296; };
 
 // G(n, c/n) em listas de adjacência; sorteio por saltos geométricos sobre os C(n,2) pares
 function gnp(n, p) {

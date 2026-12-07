@@ -1,0 +1,10 @@
+IGUAL   nos exigidos: propria 75314 | lab 75314
+IGUAL   linhas do TSV: propria 75314 | lab 75314
+IGUAL   chaves repetidas: propria 0 | lab 0
+IGUAL   saidas por tipo: propria {"livre":10651,"dsatur":16137,"theta":48438,"grande":77,"falhou":11} | lab {"livre":10651,"dsatur":16137,"theta":48438,"grande":77,"falhou":11}
+IGUAL   dsatur com gulosa insuficiente: propria 1200 | lab 1200
+IGUAL   menor folga: propria 0.0001 | lab 0.0001
+IGUAL   no da menor folga: propria 340/535 | lab 340/535
+IGUAL   linhas fora da arvore: propria 0 | lab 0
+IGUAL   erros: propria (sem linha + outras) 0 | lab 0
+campos divergentes: 0

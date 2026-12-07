@@ -79,3 +79,27 @@ multiplicar por `q`). Isso é conferência do subagente, não leitura da fórmul
 da imagem de Galois exata de cada curva. As frações decomposto e inerte ficam como **instrumento** (reprodução de
 literatura). A OP-1055 continua aberta, com a pergunta reduzida: o lab restringe `q ∤ d`, e o que a imagem exata dá
 em `q | d`, curva a curva.
+
+## 6. Sublinha (2026-12-07): `p → X_p` e `X_p → p`, grafo supersingular de 2-isogenias
+
+Foco pedido pelo Guilherme em chat, 2026-12-07. Escrito **antes** do experimento desta sublinha.
+
+**Melhor resultado publicado.**
+- Número de vértices `n(p) = ⌊p/12⌋ + {0,1,1,2}` para `p ≡ 1,5,7,11 (mod 12)` e fórmula de massa de Eichler
+  `Σ_j 1/|Aut(E_j)| = (p−1)/24`. `[LIDO — trechos de busca: Wikipedia "Supersingular isogeny graph" e
+  arXiv:2608.14145; nenhum artigo aberto]`. Com a massa, o **grafo com pesos** devolve `p`: o inverso exato já é
+  publicado, e o que esta sublinha fizer nessa forma é **instrumento**.
+- Laços e arestas múltiplas de `X_p(ℓ)`: Arpin et al., [arXiv:2101.08761](https://arxiv.org/abs/2101.08761)
+  `[NÃO LIDO — só título]`. Provável precedente para a contagem de laços (traço da matriz).
+- Espectro de grafos de isogenias: Codogni–Lido, [arXiv:2308.13913](https://arxiv.org/abs/2308.13913)
+  `[NÃO LIDO — só trecho de busca]`.
+
+**Problema aberto.** Nenhuma fonte da busca enuncia se o **polinômio característico** (só o espectro, sem pesos nem
+rótulos) de `X_p(2)` determina `p`. Isso é o que a busca não devolveu (duas consultas, uma `extended`), não ausência na
+literatura (§2.11).
+
+**Delta alvo.** Enunciado: *"para todo primo `p ≥ 17`, o polinômio característico de `X_p(2)` determina `p`"*, com
+prova (via fórmula de traço de Eichler–Selberg para matrizes de Brandt) ou contraexemplo. Muda um enunciado não
+achado publicado; se Codogni–Lido ou Arpin et al. o tiverem, a sublinha vira instrumento.
+
+**Prazo.** 2026-12-21. A primeira pendência é ler Arpin et al. e Codogni–Lido no corpo.

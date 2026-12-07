@@ -1,0 +1,12 @@
+theta-escala.js sha256 44d70087d4dada1c6758dbaa28cdcf26e2399800b14fddba0f3c62625e781cac (confere com o manifesto)
+ground truth: pi(10^6) = 78498 (esperado 78498) true; pi(10^7) = 664579 (esperado 664579) true
+(A) varredura m 1..809, a em {112,113}: cota maxima 8.2209e-9 em m 809, a 113; margem efetiva 1.140000e-4; razao margem/cota 1.387e+4; (m+1)u maximo 8.993e-14 (hipotese da fonte: (n+1)u < 1 -> true)
+    (m 809, a 113): cota 8.2209e-9 margem 1.140000e-4 razao 1.387e+4 (m+1)u 8.993e-14
+    (m 809, a 112): cota 8.1482e-9 margem 1.130000e-4 razao 1.387e+4 (m+1)u 8.993e-14
+    (m 1000, a 113): cota 1.2558e-8 margem 1.140000e-4 razao 9.078e+3 (m+1)u 1.111e-13
+    config m 20, densidade 0.9, 20 sementes: matrizes com Cholesky completa 60; max |F|/(gama_{m+1}|L||L|^T) 3.119e-1
+    config m 40, densidade 0.9, 20 sementes: matrizes com Cholesky completa 60; max |F|/(gama_{m+1}|L||L|^T) 2.350e-1
+    config m 60, densidade 0.95, 20 sementes: matrizes com Cholesky completa 60; max |F|/(gama_{m+1}|L||L|^T) 1.429e-1
+(B) forma produto-escalar x atualizacao sucessiva x choleskyOk: 240 pares (A, t); passa/falha divergente 0; L diferente em algum bit 0; nao completaram 60
+(C) enunciado componente a componente em aritmetica exata: 180 fatoracoes completas; razao maxima |F_ij|/(gama_{m+1}(|L||L|^T)_ij) = 3.119e-1 (m 20, semente 20); violacoes (razao > 1): nenhuma
+(C) e consistencia do enunciado nestas instancias; nao e prova do teorema e nao cobre os nos da arvore.

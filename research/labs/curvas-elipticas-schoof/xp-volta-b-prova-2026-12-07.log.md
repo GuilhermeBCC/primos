@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/FLUXO.md` §9.
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-12-07 | agente-cientifico | chat 2026-12-07 | criacao | prova condicional da Volta B (polinomio caracteristico de X_p devolve p, p>=11) pedida pelo Guilherme em 2026-12-07; t_2 derivado pela formula de traco de Brandt, nao ajustado | 154e5d858aec |
+| 2 | 2026-12-07 | agente-cientifico | chat 2026-12-07, parecer do revisor-critico | correcao | parecer critico nao bloqueante: F1-F3 deixam de ser lembranca e ganham fonte secundaria lida (Goren-Love 3.2.2 conferido nesta sessao; Hatcher por relato do revisor), entram a justificativa de n>=2 e o ponteiro do 667 que o revisor apontou faltar | 013fe730e2ab |

@@ -12,19 +12,29 @@ atualizado_em: 2026-12-07
 Rascunho, sem parecer (`AGENTS.md` §2.5). Continua [[research/labs/curvas-elipticas-schoof/xp-ida-e-volta-2026-12-07.md]]
 §3. Ideia e pedido do Guilherme (chat, 2026-12-07: *"Sim, provar"*).
 
-**Estado epistêmico:** a álgebra abaixo é completa. Ela depende de três fatos publicados que foram **lembrados, não
-lidos** nesta sessão (§1). As três consequências que a prova usa desses fatos foram **conferidas numericamente** contra
-os grafos (§3). Isto é **proposição condicional**, não teorema, até a leitura da fonte.
+**Estado epistêmico:** a prova depende de três fatos publicados (§1). Eles agora têm fonte secundária lida; a fonte
+primária, Gross 1987, continua **não lida**. As consequências que a prova usa foram **conferidas numericamente** contra
+os grafos (§3). Até a leitura de Gross, isto é proposição com fonte secundária, sem parecer integrador.
 
-## 1. Fatos usados (lembrados; fonte a ler: Gross 1987, *Heights and special values of L-series*, §1–2)
+## 1. Fatos usados
 
-`[NÃO LIDO — lembrança]` para os três:
+Fonte primária: Gross 1987, *Heights and special values of L-series*, §1. `[NÃO LIDO]`. Fontes secundárias que a
+reproduzem: Goren–Love, *Supersingular elliptic curves, quaternion algebras and applications to cryptography*, §3.2.2
+(math.mcgill.ca/goren/PAPERSpublic/RISAT.pdf), e Hatcher, *Heights and L-series*, Can. J. Math. 42 (1990), §§1–2.
 - **F1.** `M` (multiplicidades das raízes de `Φ_2`) é a matriz de Brandt `B(2)`: `B(m)_ik` conta os subgrupos `C` de
-  ordem `m` de `E_i` com `E_i/C ≅ E_k`.
-- **F2.** Relação de Hecke: `B(2)² = B(4) + 2·B(1)`, com `B(1) = I` (pois `p ∤ 2`).
+  ordem `m` de `E_i` com `E_i/C ≅ E_k`. `[LIDO — Goren–Love §3.2.2, eq. (3.2) e a frase "B(ℓ) is the adjacency matrix
+  of the directed graph", conferido nesta sessão por sed no texto extraído]`. A linha é a saída: `M = B(2)`, não a
+  transposta.
+- **F2.** Relação de Hecke: `B(2)² = B(4) + 2·B(1)`, com `B(1) = I` (pois `p ∤ 2`). `[LIDO — Goren–Love §3.2.2,
+  B(ℓ^{a+1}) = B(ℓ)B(ℓ^a) − ℓ·B(ℓ^{a−1}); relato: revisor crítico, que leu a imagem da p. 16 porque a extração de texto
+  perde o ℓ]`.
 - **F3.** Fórmula de traço: `tr B(m) = Σ_{s ∈ Z, s² ≤ 4m} H_p(4m − s²)`, onde `H_p(0) = (p−1)/24` e, para `N > 0`,
   `H_p(N) = Σ_O (h(O)/w(O))·c_p(O)`. A soma corre sobre as ordens imaginárias quadráticas `O` cujo discriminante divide
   `−N` com quociente quadrado, `w(O) = |O^×|/2`, e `c_p(O) = (1 − (d_O/p))/2` quando `p ∤ d_O`.
+  - A forma `Tr B(n) = Σ_{s²≤4n} H_p(4n−s²)` está em `[LIDO — Goren–Love (3.3), que cita Gross Prop. 1.9; conferido
+    nesta sessão]`.
+  - A normalização de `H_p` (`u(−4)=2`, `u(−3)=3`, `H_p(0)=(p−1)/24`; 0 se `p` decompõe, peso cheio se inerte) está em
+    `[LIDO — Hatcher 1990 §§1–2, Prop. 2.2; relato: revisor crítico; a extração tem ruído, o caso usado é legível]`.
 
 ## 2. Proposição e prova
 
@@ -47,7 +57,8 @@ Esses três têm `n = 1` e o mesmo `X_p` (um vértice, três laços).
 1. **`n`** (F3 com `m = 1`, `s ∈ {0, ±1, ±2}`): `n = tr B(1) = H_p(4) + 2H_p(3) + 2H_p(0)`.
    - `H_p(4) = c_4·h(−4)/w(−4) = c_4/2`.
    - `H_p(3) = c_3·h(−3)/w(−3) = c_3/3`.
-   - Logo `n = (p−1)/12 + (2/3)c_3 + (1/2)c_4`. Isto é a fórmula conhecida de `n(p)`, o que serve de controle de F3.
+   - Logo `n = (p−1)/12 + (2/3)c_3 + (1/2)c_4`. Isto coincide com `n = ⌊p/12⌋ + {0,1,1,2}`, conferida nos 667 grafos de
+     `experimentos/saidas/xp-ida-e-volta-p5000.txt` (linhas 1–2), o que serve de controle de F3.
 2. **`t_1`** (F1, F3 com `m = 2`, `s ∈ {0, ±1, ±2}`): `t_1 = H_p(8) + 2H_p(7) + 2H_p(4) = c_8 + 2c_7 + c_4`.
    As ordens são as de discriminante −8, −7 e −4, todas com `h = 1`.
 3. **`t_2`** (F1, F2: `t_2 = tr B(4) + 2n`; F3 com `m = 4`, `s ∈ {0, ±1, ±2, ±3, ±4}`):
@@ -67,7 +78,8 @@ Esses três têm `n = 1` e o mesmo `X_p` (um vértice, três laços).
    `p ≥ 11`.
    - Para `p ∈ {5, 7}`: pela fórmula de `n` (conferida em 667 grafos), `n = 1`, e os únicos primos com `n = 1` são 5, 7
      e 13.
-   - Todo primo `p ≥ 11` diferente de 13 tem `n ≥ 2`, e para `n = 1` o polinômio é `x − 3`, o mesmo para os três.
+   - Todo primo `p ≥ 11` diferente de 13 tem `n ≥ 2`. Para `p ≥ 17`, `n ≥ (p−1)/12 ≥ 4/3`, e `n` é inteiro; para
+     `p = 11`, `n = 2`. Para `n = 1` o polinômio é `x − 3`, o mesmo para os três.
 
 ## 3. Conferência numérica das consequências de F1–F3
 
@@ -78,12 +90,20 @@ Esses três têm `n = 1` e o mesmo `X_p` (um vértice, três laços).
 - aplicado aos valores das fórmulas, em 78 494 primos `11 ≤ p ≤ 10⁶`, **0 falhas** (confere o código, não a matemática);
 - `p = 5` e `p = 7` têm `n = 1, t_1 = 3, t_2 = 9` e decodificam como 13, como o corolário prevê.
 
-A conferência numérica sustenta que a forma lembrada de F1–F3 está certa **nos casos `m = 1, 2, 4` usados**. Ela não
-substitui a leitura da fonte.
+A conferência numérica sustenta F1–F3 **nos casos `m = 1, 2, 4` usados**. [relato: revisor crítico] Os 426 primos
+medidos realizam os 32 padrões possíveis de `(c_3, c_4, c_7, c_8, c_15)`, então todos os ramos do decodificador foram
+exercitados. Ele também testou os 32 vetores e achou 0 colisões em `(u, t_1)`. Os scripts dele estão no scratchpad, não
+no repositório.
+
+## 3b. Parecer crítico (2026-12-07, subagente revisor, `model: sonnet`)
+
+[relato: revisor crítico] Veredito **não bloqueante**: falhou em refutar a proposição. Refez à mão as somas de `m = 1, 2,
+4`, as ordens por discriminante e os números de classe, sem achar erro. Os achados de rito foram aplicados nesta versão:
+marcadores de leitura de F1–F3, ponteiro do 667 e a justificativa de `n ≥ 2`.
 
 ## 4. Pendências
 
-- Ler Gross 1987 §1–2, ou o texto de Eichler, e trocar `[NÃO LIDO — lembrança]` pelo marcador de leitura. Isso
-  transforma a proposição condicional em prova com fonte.
+- Ler Gross 1987 §1 no original. Hoje F1–F3 têm só fonte secundária lida.
+- Parecer do `revisor-integrador` (§2.5, condição 4): falta.
 - Precedência: Arpin et al. (arXiv:2101.08761) e Codogni–Lido (arXiv:2308.13913) não lidos. A originalidade é decisão do
   dono (§2.12), e este texto não a afirma.

@@ -43,7 +43,7 @@ O polinômio característico dá `n` (grau) e os traços `t_k = tr(M^k)`.
   `node research/labs/curvas-elipticas-schoof/experimentos/xp-colisoes-n-t1.js 5000` (saída
   `experimentos/saidas/xp-colisoes-n-t1-p5000.txt`), a partir das fórmulas de `n` e `t_1` que o experimento confirmou. Até 4 candidatos.
 - **`t_1` (laços):** hipótese derivada no chat, contando endomorfismos de norma 2 (discriminantes −4, −7, −8):
-  `t_1 = (1−(−8/p))/2 + (1−(−7/p)) + (1−(−4/p))/2`. Bateu em 667 de 667 grafos. Provável precedente: Arpin et al.,
+  `t_1 = (1−(−8/p))/2 + (1−(−7/p)) + (1−(−4/p))/2`. Bateu em 667 de 667 grafos. Provável precedente: Ghantous,
   arXiv:2101.08761 `[NÃO LIDO — só título]`.
 - **`(n, t_1)`:** 46 classes ainda colidem com `p ≥ 17`, e **todas** são pares `{p, p+8}` (a mesma saída lista as 46). Isso é o que a fórmula
   prevê: `p` e `p+8` têm o mesmo `p mod 8`, então `(−4/p)` e `(−8/p)` coincidem e só `(−7/p)` pode separar.

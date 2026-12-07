@@ -133,8 +133,8 @@ determina `p`.
 **Ressalvas (§2.11).**
 - Nenhum dos três foi lido de ponta a ponta: grep dirigido mais as seções citadas.
 - Zero no grep não é ausência no texto (outra redação escaparia).
-- Não lidos: Gross 1987, a tese de Leiden, arXiv:2410.06123, arXiv:1905.04297, arXiv:1912.06911 e os ~28 mil caracteres
-  finais de [arXiv:2502.00638](https://arxiv.org/abs/2502.00638).
+- Não lidos: Gross 1987, a tese de Leiden, arXiv:2410.06123, arXiv:1905.04297, arXiv:1912.06911 e os ~28 mil caracteres [relato: subagente de leitura]
+  finais de [arXiv:2502.00638](https://arxiv.org/abs/2502.00638). [relato: subagente de leitura]
 
 **Efeito no delta (§6).**
 - As fórmulas de `n` e `t_1`, e o uso de `t_2` via `B(2)² = B(4) + 2`, são **instrumento** (publicado).

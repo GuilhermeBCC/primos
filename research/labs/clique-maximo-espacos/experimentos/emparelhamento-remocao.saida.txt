@@ -1,0 +1,38 @@
+P0 idx = posição lexicográfica: 1012/1012 conjuntos (N=2..9); e(a,b) = idx com k=2: 120/120
+
+P1 n=7: pares de arestas de K_n; quantos k-cliques / emparelhamentos de tamanho k contêm AS DUAS
+  disjuntas  pares=105 fórmula ok=105/105  cliques por k=0,0,0,0,1,3,3,1  emparelhamentos por k=0,0,1,3
+  incidentes pares=105 fórmula ok=105/105  cliques por k=0,0,0,1,4,6,4,1  emparelhamentos por k=0,0,0,0
+  fórmulas: cliques C(n−|V|, k−|V|), |V| = 4 (disjuntas) ou 3 (incidentes); emparelhamentos M(n−4, k−2) (disjuntas) ou 0 (incidentes)
+
+P2 n=6, k=3: remover a aresta de número e(a,b) mata os k-cliques que contêm {a,b}; idx dos mortos e blocos contíguos
+  e(1,2)= 0  mortos=4 [0,1,2,3]  blocos=1
+  e(1,3)= 1  mortos=4 [0,4,5,6]  blocos=2
+  e(1,4)= 2  mortos=4 [1,4,7,8]  blocos=3
+  e(1,5)= 3  mortos=4 [2,5,7,9]  blocos=4
+  e(1,6)= 4  mortos=4 [3,6,8,9]  blocos=3
+  e(2,3)= 5  mortos=4 [0,10,11,12]  blocos=2
+  e(2,4)= 6  mortos=4 [1,10,13,14]  blocos=3
+  e(2,5)= 7  mortos=4 [2,11,13,15]  blocos=4
+  e(2,6)= 8  mortos=4 [3,12,14,15]  blocos=3
+  e(3,4)= 9  mortos=4 [4,10,16,17]  blocos=3
+  e(3,5)=10  mortos=4 [5,11,16,18]  blocos=4
+  e(3,6)=11  mortos=4 [6,12,17,18]  blocos=3
+  e(4,5)=12  mortos=4 [7,13,16,19]  blocos=4
+  e(4,6)=13  mortos=4 [8,14,17,19]  blocos=4
+  e(5,6)=14  mortos=4 [9,15,18,19]  blocos=3
+  total de blocos=46 em 15 arestas; cada aresta mata C(n−2,k−2)=4 de C(n,k)=20
+
+P3 n=6: G = K_n − F; a_k = k-cliques (k=0..n), m_k = emparelhamentos com k arestas, ω, ν
+  nenhuma              F={}  a=1,6,15,20,15,6,1  ω=6  m=1,15,45,15  ν=3  total emp.=76
+  1 aresta             F={0}  a=1,6,14,16,9,2,0  ω=5  m=1,14,39,12  ν=3  total emp.=66
+  emparelhamento j=2   F={0,9}  a=1,6,13,12,4,0,0  ω=4  m=1,13,34,10  ν=3  total emp.=58
+  estrela j=2          F={0,1}  a=1,6,13,13,6,1,0  ω=5  m=1,13,33,9  ν=3  total emp.=56
+  emparelhamento j=3   F={0,9,14}  a=1,6,12,8,0,0,0  ω=3  m=1,12,30,8  ν=3  total emp.=51
+  estrela j=3          F={0,1,2}  a=1,6,12,11,5,1,0  ω=5  m=1,12,27,6  ν=3  total emp.=46
+  caminho j=3          F={0,5,9}  a=1,6,12,10,3,0,0  ω=4  m=1,12,28,7  ν=3  total emp.=48
+  triângulo j=3        F={0,1,5}  a=1,6,12,10,3,0,0  ω=4  m=1,12,27,6  ν=3  total emp.=46
+
+P4 n=7, todos os 2097152 conjuntos F ⊆ E(K_n) (6.9 s):
+  ω(K_n − F) = n − τ(F): 2097152/2097152
+  inclusão-exclusão dos cliques (|F| ≤ 7): 198440/198440;  dos emparelhamentos (só S emparelhamento): 198440/198440

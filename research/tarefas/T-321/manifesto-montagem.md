@@ -59,4 +59,19 @@ Use somente o bundle. Nao leia o repositorio nem escreva fora da outbox. Se falt
 | DEC-003 | research/oportunidades/DEC-003-decisao-das-oportunidades-abertas.md | 3fd616682893f955c84b0b77a7a9ff8c9011b00237a74158cbace09c12a53b7a | Wikilink normativo de research/governanca/DECISOES.md |  |
 | research.migracao.equivalencias.v1 | research/migracao/equivalencias.md | 600d138d7d3830c0dace000c5d6614c02a750ad0f242611bc05a9b5874b78e35 | Wikilink normativo de research/migracao/MAPEAMENTO-LEGADO.md |  |
 | research.migracao.plano-brain.v1 | research/migracao/PLANO-BRAIN.md | 9e35ffd9bd393e698d94207ce1a805fca699ac1020838f9dd6f40bc69f15a620 | Wikilink normativo de research/migracao/DEC-002-regra-dos-talvez.md |  |
-| research.labs.clique-maximo-espacos.fronteira | research/labs/clique-maximo-espacos/fronteira.md | 400e17dccd0
+| research.labs.clique-maximo-espacos.fronteira | research/labs/clique-maximo-espacos/fronteira.md | 400e17dccd085fd70fb24e7000f28b8a5ea331111b28bfdd850e00e95b7d6000 | melhor resultado publicado, delta alvo e a ultima busca registrada (2026-12-02) |  |
+| research.labs.clique-maximo-espacos.literatura-krpan-povh-2026-11-24 | research/labs/clique-maximo-espacos/literatura-krpan-povh-2026-11-24.md | ee8734e0c077225324d48a6b85cadde11ffe22c77fb4901725447db9f2164cbb | nota de leitura do controle positivo (Krpan-Povh, teto 115) |  |
+| research.labs.clique-maximo-espacos.arvore-c1000-2026-12-03 | research/labs/clique-maximo-espacos/arvore-c1000-2026-12-03.md | d490d6ca85655f92d2ef34b61d8fe4493b2f9591cb12ec4a867512ac5dd8c404 | relatorio: o que a busca anterior cobriu e o criterio 5 |  |
+
+## Exclusoes
+
+| caminho | motivo |
+|---|---|
+| demais arquivos de research/labs/clique-maximo-espacos/ (dados C1000.9.clq, TSV da arvore, scripts, outras notas) | a tarefa e busca externa de literatura; nenhum dado do lab e necessario para decidir se existe teto publicado <= 114 |
+| demais fontes legadas e normativas fora das ja listadas pelo plano | nao exigidas pela busca |
+
+## Referencias nao resolvidas
+
+| referencia | motivo |
+|---|---|
+| acesso a rede na etapa 1 | a tarefa exige WebSearch/WebFetch por natureza (fato do ambiente declarado pelo orquestrador); o bundle nao congela a literatura externa, que e o objeto da busca; cada fonte lida declara profundidade (par. 2.11) e a ausencia so vale com motor, denominador e controle positivo |

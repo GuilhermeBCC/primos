@@ -1,0 +1,20 @@
+# C0 exemplo: G(10, 0.5), seed 7 (o mesmo do S0 de aresta-dois-lados-pascal). Uma linha por vertice.
+v=0 grau=5 omega_v=4 M_v=3 | valores h(w)=A_vw[omega_v-2]: 1:1 2:1 6:2 7:2 8:3 | linhas: 1:[1 2 1] 2:[1 2 1] 6:[1 3 2] 7:[1 3 2] 8:[1 4 3] | clique lido: {0,2,6,8} (descida, 3 passos) | nucleo: {8}
+v=1 grau=6 omega_v=4 M_v=1 | valores h(w)=A_vw[omega_v-2]: 0:1 3:0 4:0 7:1 8:1 9:0 | linhas: 0:[1 2 1] 3:[1 2] 4:[1 1] 7:[1 2 1] 8:[1 4 1] 9:[1 1] | clique lido: {0,1,7,8} (direto, M_v=1) | nucleo: {0,7,8}
+v=2 grau=5 omega_v=4 M_v=2 | valores h(w)=A_vw[omega_v-2]: 0:1 4:0 6:2 8:2 9:1 | linhas: 0:[1 2 1] 4:[1] 6:[1 3 2] 8:[1 3 2] 9:[1 2 1] | clique lido: {0,2,6,8} (descida, 3 passos) | nucleo: {6,8}
+v=3 grau=4 omega_v=3 M_v=3 | valores h(w)=A_vw[omega_v-2]: 1:2 4:1 5:1 8:2 | linhas: 1:[1 2] 4:[1 1] 5:[1 1] 8:[1 2] | clique lido: {1,3,4} (descida, 2 passos) | nucleo: {}
+v=4 grau=3 omega_v=3 M_v=1 | valores h(w)=A_vw[omega_v-2]: 1:1 2:0 3:1 | linhas: 1:[1 1] 2:[1] 3:[1 1] | clique lido: {1,3,4} (direto, M_v=1) | nucleo: {1,3}
+v=5 grau=3 omega_v=3 M_v=2 | valores h(w)=A_vw[omega_v-2]: 3:1 8:2 9:1 | linhas: 3:[1 1] 8:[1 2] 9:[1 1] | clique lido: {3,5,8} (descida, 2 passos) | nucleo: {8}
+v=6 grau=5 omega_v=4 M_v=3 | valores h(w)=A_vw[omega_v-2]: 0:2 2:2 7:1 8:3 9:1 | linhas: 0:[1 3 2] 2:[1 3 2] 7:[1 2 1] 8:[1 4 3] 9:[1 2 1] | clique lido: {0,2,6,8} (descida, 3 passos) | nucleo: {8}
+v=7 grau=4 omega_v=4 M_v=2 | valores h(w)=A_vw[omega_v-2]: 0:2 1:1 6:1 8:2 | linhas: 0:[1 3 2] 1:[1 2 1] 6:[1 2 1] 8:[1 3 2] | clique lido: {0,1,7,8} (descida, 3 passos) | nucleo: {0,8}
+v=8 grau=8 omega_v=4 M_v=4 | valores h(w)=A_vw[omega_v-2]: 0:3 1:1 2:2 3:0 5:0 6:3 7:2 9:1 | linhas: 0:[1 4 3] 1:[1 4 1] 2:[1 3 2] 3:[1 2] 5:[1 2] 6:[1 4 3] 7:[1 3 2] 9:[1 4 1] | clique lido: {0,2,6,8} (descida, 3 passos) | nucleo: {}
+v=9 grau=5 omega_v=4 M_v=1 | valores h(w)=A_vw[omega_v-2]: 1:0 2:1 5:0 6:1 8:1 | linhas: 1:[1 1] 2:[1 2 1] 5:[1 1] 6:[1 2 1] 8:[1 4 1] | clique lido: {2,6,8,9} (direto, M_v=1) | nucleo: {2,6,8}
+
+# C1 leitura contra forca bruta, por familia
+G(24,0.3): vertices=240 erros: omega_v=0 clique_lido=0 M_v=0 | leitura direta (M_v=1): 80 (33.3%) | media grau=6.83 |H_v|=4.58 omega_v=3.41 M_v=3.19 max M_v=12 | descidas=160 passos medios=2.14 | nos: linhas das arestas=22.09 descida=2.60 uma enumeracao de G[N(v)]=15.01 por vertice
+G(24,0.5): vertices=240 erros: omega_v=0 clique_lido=0 M_v=0 | leitura direta (M_v=1): 60 (25.0%) | media grau=11.60 |H_v|=7.24 omega_v=5.12 M_v=4.45 max M_v=28 | descidas=180 passos medios=3.92 | nos: linhas das arestas=201.80 descida=40.99 uma enumeracao de G[N(v)]=83.25 por vertice
+G(24,0.7): vertices=240 erros: omega_v=0 clique_lido=0 M_v=0 | leitura direta (M_v=1): 36 (15.0%) | media grau=15.97 |H_v|=10.60 omega_v=7.55 M_v=6.26 max M_v=35 | descidas=204 passos medios=6.53 | nos: linhas das arestas=2605.99 descida=820.27 uma enumeracao de G[N(v)]=697.68 por vertice
+G(24,0.9): vertices=240 erros: omega_v=0 clique_lido=0 M_v=0 | leitura direta (M_v=1): 7 (2.9%) | media grau=20.82 |H_v|=17.17 omega_v=13.36 M_v=20.98 max M_v=158 | descidas=233 passos medios=12.35 | nos: linhas das arestas=421024.87 descida=218934.55 uma enumeracao de G[N(v)]=60476.06 por vertice
+G(30,0.5): vertices=300 erros: omega_v=0 clique_lido=0 M_v=0 | leitura direta (M_v=1): 67 (22.3%) | media grau=14.42 |H_v|=8.64 omega_v=5.62 M_v=4.95 max M_v=20 | descidas=233 passos medios=4.52 | nos: linhas das arestas=390.22 descida=86.31 uma enumeracao de G[N(v)]=147.71 por vertice
+plantado G(30,0.5)+K10: vertices=600 erros: omega_v=0 clique_lido=0 M_v=0 | leitura direta (M_v=1): 288 (48.0%) | media grau=15.67 |H_v|=8.30 omega_v=7.67 M_v=2.79 max M_v=27 | descidas=312 passos medios=5.85 | nos: linhas das arestas=2046.11 descida=384.94 uma enumeracao de G[N(v)]=516.69 por vertice
+Paley(29): vertices=29 erros: omega_v=0 clique_lido=0 M_v=0 | leitura direta (M_v=1): 0 (0.0%) | media grau=14 |H_v|=14 omega_v=4 M_v=28 max M_v=28 | descidas=29 passos medios=3 | nos: linhas das arestas=182 descida=20 uma enumeracao de G[N(v)]=85 por vertice

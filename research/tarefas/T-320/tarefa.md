@@ -4,14 +4,14 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-320
-estado_operacional: em_conformidade
+estado_operacional: concluida
 papel: agente-cientifico
 lab: clique-maximo-espacos
 classe: pesquisa
 prioridade: 2
 criterio_de_morte: A tarefa falha se qualquer uma destas medicoes ocorrer. (1) Uma conferencia estrutural escrita pelo executor, sem usar arvore-c1000-conferir.js, achar um no exigido pelo argumento do par. 2 do relatorio sem saida coerente no TSV. (2) Um no theta de uma amostra nova, sorteada pelo executor com semente declarada antes de rodar, nao regenerar o certificado, seja com o mesmo lambda e as mesmas iteracoes do TSV, seja com a Cholesky refeita. (3) A cota explicita do erro de arredondamento da Cholesky nao ficar abaixo da margem delta = 1e-6*(a+1) em algum no reexecutado. (4) O revisor-critico mostrar um furo logico no argumento da arvore (par. 2 do relatorio), ou um clique de 115 vertices em C1000.9. (5) Aparecer teto publicado menor ou igual a 114 para C1000.9 anterior a 2026-12-05; nesse caso nao ha delta e a reivindicacao de progresso cai, mesmo com o certificado correto.
 criado_em: 2026-12-07T15:31:54.277Z
-atualizado_em: 2026-12-07T16:12:45.299Z
+atualizado_em: 2026-12-07T16:15:42.603Z
 ---
 
 # T-320 — Verificar independentemente omega(C1000.9) <= 114: conferencia estrutural propria, amostra nova de nos theta e cota de arredondamento da Cholesky

@@ -19,6 +19,7 @@
 //   DENSO=1 REORT=2 JACOBI=1 ITMAX=1500 LAB=... node reexecutar-cota.js chave ...    (nos da epoca do codigo denso)
 //   LAB=... node reexecutar-cota.js --controles                                      (controles do instrumento)
 'use strict';
+function main() {
 const fs = require('fs'), path = require('path');
 const LAB = process.env.LAB || path.join(__dirname, '..', '..', '..', '..', 'labs', 'clique-maximo-espacos');
 const T = require(path.join(LAB, 'experimentos', 'theta-escala.js'));
@@ -132,3 +133,6 @@ else {
   if (args[0] === '--cabecalho') { console.log(CAB.join('\t')); args.shift(); }
   if (args.length) { const G = lerGrafo(path.join(LAB, 'dados', 'C1000.9.clq')); const ord = ordemDegen(G.n, G.adj); const tsv = lerTsv(); for (const k of args) console.log(umNo(k, G, ord, tsv).join('\t')); }
 }
+}
+module.exports = { main };
+if (require.main === module) main();

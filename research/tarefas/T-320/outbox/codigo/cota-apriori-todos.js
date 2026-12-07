@@ -11,6 +11,7 @@
 // Cholesky citado em resultado.md (Higham, Thm 10.3/10.7, de memoria, NAO LIDO) vale e se a Cholesky de cada no completou.
 // Uso: LAB=<pasta do lab> node cota-apriori-todos.js
 'use strict';
+function main() {
 const fs = require('fs'), path = require('path');
 const LAB = process.env.LAB || path.join(__dirname, '..', '..', '..', '..', 'labs', 'clique-maximo-espacos');
 const U = Math.pow(2, -53), gama = k => k * U / (1 - k * U);
@@ -27,3 +28,6 @@ for (const l of L) {
 console.log(`linhas theta ${n} | m maximo ${maxM} | por a ${JSON.stringify(porA)} | hipotese (m+1)u < 0,1 falha em ${hipFalha}`);
 console.log(`cota a priori maxima ${maxCota.toExponential(4)} | menor razao margem/cota ${minRazao.toExponential(3)} no ${pior.chave} (m ${pior.m}, a ${pior.a}, cota ${pior.cota.toExponential(4)}, margem ${pior.margem.toExponential(6)})`);
 console.log(`cota < margem em todas: ${maxCota < Math.min(1e-6 * 114, 1e-6 * 113) * 0.99}`);
+}
+module.exports = { main };
+if (require.main === module) main();

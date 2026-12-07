@@ -8,6 +8,7 @@
 // T-320. Resume tabelas/cota-*.tsv (saida de reexecutar-cota.js): contagens, maximos das cotas, menores razoes margem/cota.
 // Uso: node resumir-cota.js arquivo.tsv
 'use strict';
+function main() {
 const fs = require('fs'); const NL = String.fromCharCode(10), TB = String.fromCharCode(9);
 const L = fs.readFileSync(process.argv[2], 'utf8').trim().split(NL); const h = L[0].split(TB);
 const R = L.slice(1).map(l => { const c = l.split(TB), o = {}; h.forEach((k, i) => o[k] = c[i]); return o; });
@@ -19,3 +20,6 @@ console.log(`cota a priori: maxima ${mx(num('cota_apriori')).toExponential(4)} (
 console.log(`margem efetiva (a+1) - t: minima ${mn(num('margem_delta_efetiva')).toExponential(6)} | maxima ${mx(num('margem_delta_efetiva')).toExponential(6)}`);
 console.log(`menor razao margem/cota a priori ${mn(num('razao_margem_apriori')).toExponential(3)} (no ${quem('razao_margem_apriori', mn)}) | menor razao margem/cota a posteriori ${mn(num('razao_margem_aposteriori')).toExponential(3)} (no ${quem('razao_margem_aposteriori', mn)})`);
 console.log(`nos com lambdamax_menor_que (cota < margem nas duas, estrutura ok, Cholesky igual a de theta-escala) true: ${R.filter(r => r.lambdamax_menor_que === 'true').length} de ${R.length}`);
+}
+module.exports = { main };
+if (require.main === module) main();

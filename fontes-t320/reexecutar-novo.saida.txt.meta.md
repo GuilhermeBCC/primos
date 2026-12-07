@@ -12,7 +12,7 @@ origem: T-320 (etapa 0, sub-cient-f, 2026-12-07)
 gerado_por: agente-cientifico
 ator: sub-cient-f
 tarefa_id: T-320
-fonte_referencia: "copia verbatim de research/labs/clique-maximo-espacos/experimentos/arvore-c1000/reexecutar-novo.saida.txt (cp, sem normalizar bytes); sha256 da origem conferido igual ao da copia no momento da copia"
+fonte_referencia: "git show 272565885c0e4b6fbf476cbc8a2e1ed4a2cd5b49:research/labs/clique-maximo-espacos/experimentos/arvore-c1000/reexecutar-novo.saida.txt"
 ---
 
 # Sidecar — `fontes-t320/reexecutar-novo.saida.txt`

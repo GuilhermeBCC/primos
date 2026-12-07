@@ -10,6 +10,7 @@
 // rodar). Le o TSV e as duas saidas de reexecucao do lab; nao executa theta.
 // Uso: LAB=<pasta do lab> node amostrar.js > amostra.tsv      (LAB padrao: research/labs/clique-maximo-espacos)
 'use strict';
+function main() {
 const fs = require('fs'), path = require('path');
 const LAB = process.env.LAB || path.join(__dirname, '..', '..', '..', '..', 'labs', 'clique-maximo-espacos');
 const DIR = path.join(LAB, 'experimentos', 'arvore-c1000');
@@ -41,3 +42,6 @@ toma(sorteia(livres(r => r.idx <= 96), 3), 'D:denso-96');
 console.log('chave\tm\ta\tlambda_tsv\tit_tsv\tfolga\tlinha_tsv\tregra\tambiente');
 for (const r of sel) console.log([r.chave, r.m, r.a, r.lam.toFixed(4), r.it, r.folga.toFixed(4), r.idx, r.regra, r.idx <= 96 ? 'DENSO' : 'ESPARSO'].join('\t'));
 console.error(`# amostra: ${sel.length} nos | com m > 700: ${sel.filter(r => r.m > 700).length} | denso: ${sel.filter(r => r.idx <= 96).length}`);
+}
+module.exports = { main };
+if (require.main === module) main();

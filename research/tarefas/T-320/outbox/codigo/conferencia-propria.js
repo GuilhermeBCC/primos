@@ -18,6 +18,7 @@
 //   λ_max(M) < a+1 (theta, conferido por reexecucao fora deste arquivo).
 // Uso:  LAB=<pasta do lab> node conferencia-propria.js
 'use strict';
+function main() {
 const fs = require('fs'), path = require('path');
 const LAB = process.env.LAB || path.join(__dirname, '..', '..', '..', '..', 'labs', 'clique-maximo-espacos');
 const ALVO = 115, A0 = ALVO - 2;
@@ -190,3 +191,6 @@ const cc = controleCobertura();
 console.log(`CONTROLE cobertura (oraculo exato, ${cc.total} grafos pequenos): arvore cobre com alvo ω+1 e NAO cobre com alvo ω em ${cc.bons} de ${cc.total}`);
 for (const l of cc.linhas) console.log(l);
 process.exitCode = R.ok && mutOk === mut.length && cc.bons === cc.total ? 0 : 1;
+}
+module.exports = { main };
+if (require.main === module) main();

@@ -29,7 +29,7 @@ gravado às 12:40:44 (`ls -l --time-style=full-iso`), 32 s depois. Entre os dois
 `[juízo: parâmetro de projeto]` nas linhas dos parâmetros (mtime da declaração 12:40:18), para que o gancho de números sem fonte
 do projeto aceitasse o texto; nenhum valor mudou.
 
-**Ambiente.** Node v26.7.0 (`node --version` na sessão do despertar); CPU i5-13420H, 8 núcleos físicos e 12 lógicos, 24280 MB
+**Ambiente.** Node v26.7.0 (rodapé de erro do próprio Node numa execução da sessão); CPU i5-13420H, 8 núcleos físicos e 12 lógicos, 24280 MB
 de memória total (`Get-CimInstance Win32_Processor`, `Win32_OperatingSystem`). Os instrumentos rodaram sobre uma **cópia dos
 bytes do bundle** (`bundle/arquivos/`, mesmos `sha256` do manifesto, conferidos com `sha256sum`: `C1000.9.clq`
 `3c63c9b0…`, `rodada-alvo115.tsv` `d3437aac…`), numa pasta com a mesma topologia do lab (`dados/`, `experimentos/`,
@@ -89,7 +89,7 @@ casas), `|S|` de 279 a 809.
 
 **Parte D vazia, e por quê** `[medido]`. A regra pedia 3 nós entre as 96 primeiras linhas (a época do código denso). `P` não
 tem nenhum: os theta dessas linhas são os 8 que já estavam nos 41. A coluna `ms/it` do TSV mostra a fronteira (nós das linhas
-89 a 96: de 835 a 917 ms por iteração; nós da linha 97 em diante: cerca de 113 a 139 ms por iteração, por
+89 a 96: de 835 a 917 ms por iteração; nós das linhas 97 a 124: de 112 a 139 ms por iteração, por
 `awk` sobre `rodada-alvo115.tsv`). Consequência: **o caminho `DENSO=1 REORT=2 JACOBI=1` não está na amostra nova**; está nos 8
 reexecutados pelo lab, e, como extra, na §5 (cota aplicada aos mesmos 8).
 
@@ -195,7 +195,21 @@ razão margem/cota a priori é `1.387e+4`. O critério de morte (3) não disparo
 
 ## 5. Extra: os 8 nós da época do código denso
 
-@@DENSO@@
+Como a amostra nova não tem nós da época densa (§3), apliquei o mesmo instrumento aos 8 que o lab já reexecutou, só para a cota
+(não conta como amostra nova): `DENSO=1 REORT=2 JACOBI=1 ITMAX=1500 xargs -P 8 node reexecutar-cota.js <chave>`, chaves `360`,
+`227`, `489`, `705`, `839`, `259`, `328`, `619` (`outbox/tabelas/cota-denso.tsv`, resumo em `cota-denso.resumo.txt`).
+
+- `certificado_theta true` 8 de 8, `cholesky_propria true` 8 de 8, estrutura de `M` correta 8 de 8, hipótese `(m + 1)·u < 0.1` 8 de 8;
+- λ igual ao TSV 8 de 8 e iterações iguais ao TSV 8 de 8 (λ de `113.8939` a `113.9827`, iterações de `1130` a `1404`);
+- `m` de 801 a 808; cota a priori máxima `8.2006e-9` (nó `489`); cota a posteriori máxima `1.5592e-12` (nó `705`); margem
+  efetiva `1.140000e-4`; menor razão margem/cota a priori `1.390e+4`, a posteriori `7.311e+7`;
+- tempo de parede `14m28.079s` (`time`), soma dos `ms` por nó dividida pela parede `7.52` núcleos efetivos para 8 processos
+  pedidos; informativo.
+
+**Estado da máquina nesta sessão** (papel §5): em algum momento da fase densa, `LoadPercentage` 76 e `FreePhysicalMemory`
+11492 MB (`Get-CimInstance`, com 8 processos meus rodando). Na amostra principal, soma dos `ms` por nó dividida pela parede
+(`88.919 s`) deu `5.53` núcleos efetivos para 11 processos pedidos (a cauda é dominada pelos nós de 809 vértices); o tempo
+absoluto não é base de custo para outra tarefa.
 
 ## 6. O que não foi medido, e por quê
 
@@ -219,6 +233,11 @@ razão margem/cota a priori é `1.387e+4`. O critério de morte (3) não disparo
    da ordem de `1e-32`, que não somei à cota por ser incomparável com a margem `[juízo]`; a cota a posteriori aplicou apenas o fator
    de segurança `(1 + 1e-9)` mais `1e-25` ao final.
 6. **Caminho DENSO na amostra nova.** Vazio por construção da população (§3).
+8. **`rodada-alvo115.log`.** Está no bundle (`bundle/arquivos/fontes-t320/rodada-alvo115.log`, congelado antes de eu saber que o
+   Git o ignora), mas o sidecar da cópia em `fontes-t320/` não tinha referência de recuperação válida, e removi essa cópia (e
+   o sidecar) da raiz `fontes-t320/` depois do primeiro preflight. **Não usei o log para nenhuma medição**; a linha `FIM alvo
+   115` que o relatório cita não foi conferida por mim contra o log. Isso reduz o que posso afirmar: o TSV tem 75314 linhas e a
+   árvore exige 75314 nós, mas o *tempo de relógio* (33.9 h) e os `CONFIG` das retomadas ficam como `[relato: relatório]`.
 7. **Se o `M` regenerado é o mesmo da rodada.** O TSV só guarda λ, iterações e tempo, não `M`. A igualdade de λ (4 casas) e de
    iterações (31 de 31) é forte, mas é evidência indireta; a prova de que o certificado vale é que a Cholesky do `M`
    **regenerado** completa, com a estrutura certa — não que ele seja bit a bit o da rodada.
@@ -229,9 +248,13 @@ razão margem/cota a priori é `1.387e+4`. O critério de morte (3) não disparo
   reexecutados. Registrada, não corrigida; o pré-registro continuou como foi escrito.
 - **A cota a priori é quatro ordens de grandeza pior que a medida** (`8.2209e-9` contra `1.4758e-12` no pior nó): esperado, pois
   a primeira é de pior caso e a segunda é o resíduo efetivo. Não é anomalia, mas quem ler só a primeira subestima a folga.
-- **O relatório diz "tempo por iteração cerca de 0.85 s" para 11 workers e `medir` diz `0.2 s`**: na minha reexecução, o nó
-  de 809 vértices levou da ordem de `72553 ms` (script do lab, 11 processos concorrentes), consistente com a era esparsa da
-  coluna `ms` do TSV (`~117 ms/it`), não com a era densa.
+- **Tempo por iteração do nó `131` (`m 809`, 1494 iterações) na reexecução: `48.6 ms`; no TSV: `117.5 ms`** (`72553 ms` da
+  saída de `arvore-c1000-reexecutar.js` e `175549 ms` da coluna `ms` do TSV, ambos divididos por 1494). Mesmo código, mesmo
+  λ e mesmas iterações, tempo `2.4×` menor: a rodada original dividiu a máquina por mais de uma sessão, o que é `[juízo]`
+  (a carga da época não foi medida). Registrado como oportunidade `registro` em `propostas.md`.
+- **`rodada-alvo115.log` não está em nenhum commit** (`.gitignore:24`, `*.log`): o relatório cita a linha `FIM alvo 115` desse
+  log, e eu não pude congelá-lo em `fontes-t320/` (o preflight exige `git show <commit>:<caminho>` em `fonte_referencia`). Ver
+  §6 item 8 e a proposta de oportunidade `defeito` em `propostas.md`.
 
 ## 8. A estrutura abstrata se aplica a outra frente?
 
@@ -244,6 +267,8 @@ usa `tr(Â)`, que cresce com `m·a`; instâncias com `m ~ 10^5` ou `a` grande po
 `γ_{m+1} < 1` falha antes disso. É hipótese de transferência, não prova.
 
 ## 9. Como reproduzir
+
+Nota de versao: os seis .js de `outbox/codigo/` foram envolvidos em `function main()` com `module.exports = { main }` e `if (require.main === module)` depois das execucoes, porque a porta de entrega (`CODIGO_SEM_INTERFACE`) o exige. Reexecutei `amostrar.js`, `conferencia-propria.js`, `comparar-com-conferir.js`, `resumir-cota.js`, `cota-apriori-todos.js` e `reexecutar-cota.js --controles`: as saidas sao identicas (`cmp`/`diff`) as publicadas; `reexecutar-cota.js` sobre um no (`807/397`) deu as mesmas 12 primeiras colunas do TSV publicado; a sequencia de 31 nos e a de 8 nos densos nao foi repetida depois do envelope.
 
 Pasta `LAB` = a do lab (`research/labs/clique-maximo-espacos`) ou uma cópia dos bytes do bundle com a mesma topologia.
 1. `node outbox/codigo/amostrar.js > outbox/tabelas/amostra.tsv` (semente em `declaracao-amostra.txt`);

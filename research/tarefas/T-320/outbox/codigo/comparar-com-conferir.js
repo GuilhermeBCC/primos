@@ -8,6 +8,7 @@
 // T-320, etapa (2). Compara, campo a campo, a saida de conferencia-propria.js com conferir.saida.txt do lab (so le texto).
 // Uso: node comparar-com-conferir.js conferencia-propria.saida.txt conferir.saida.txt
 'use strict';
+function main() {
 const fs = require('fs');
 const a = fs.readFileSync(process.argv[2], 'utf8'), b = fs.readFileSync(process.argv[3], 'utf8');
 const campos = [
@@ -26,3 +27,6 @@ for (const [nome, ra, rb] of campos) { const x = a.match(ra), y = b.match(rb); c
 const sl = a.match(/sem linha (\d+) \| outras falhas (\d+)/); const er = b.match(/erros: (\d+)/);
 console.log(`${sl && er && +sl[1] + +sl[2] === +er[1] ? 'IGUAL  ' : 'DIVERGE'} erros: propria (sem linha + outras) ${sl && (+sl[1] + +sl[2])} | lab ${er && er[1]}`);
 console.log(`campos divergentes: ${diverge}`);
+}
+module.exports = { main };
+if (require.main === module) main();

@@ -12,7 +12,7 @@ origem: T-320 (etapa 0, sub-cient-f, 2026-12-07)
 gerado_por: agente-cientifico
 ator: sub-cient-f
 tarefa_id: T-320
-fonte_referencia: "copia verbatim de research/labs/clique-maximo-espacos/experimentos/arvore-c1000/rodada-alvo115.tsv (cp, sem normalizar bytes); sha256 da origem conferido igual ao da copia no momento da copia"
+fonte_referencia: "git show 31ac9638f03f2311b142c4aacc25c02e35e25f1a:research/labs/clique-maximo-espacos/experimentos/arvore-c1000/rodada-alvo115.tsv"
 ---
 
 # Sidecar — `fontes-t320/rodada-alvo115.tsv`

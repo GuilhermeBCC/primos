@@ -1,0 +1,7 @@
+TSV rodada-alvo115.tsv: 75314 linhas (0 chaves repetidas) | nós exigidos pela árvore: 75314
+saídas: {"livre":10651,"dsatur":16137,"theta":48438,"grande":77,"falhou":11}
+dsatur: 1200 nós em que a gulosa por grau não bastou; DSATUR próprio, com a coloração conferida aresta por aresta, em 1200
+menor folga do theta: 0.0001 (nó 340/535, |S| 724, a 112, λ 112.9999)
+linhas do TSV fora da árvore: 0
+erros: 0
+CONFERIDO: todo nó exigido para ω(C1000.9) ≤ 114 tem saída coerente no TSV

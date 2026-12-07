@@ -62,12 +62,12 @@ Use somente o bundle. Nao leia o repositorio nem escreva fora da outbox. Se falt
 | research.labs.clique-maximo-espacos.arvore-c1000-2026-12-03 | research/labs/clique-maximo-espacos/arvore-c1000-2026-12-03.md | cce8e5bade045ef4f95f4b91761d9652a75f46972c77f731ed92eef7d15541b0 | relatorio da arvore, par. 2 a 4: argumento e resultado |  |
 | research.labs.clique-maximo-espacos.fronteira | research/labs/clique-maximo-espacos/fronteira.md | 400e17dccd085fd70fb24e7000f28b8a5ea331111b28bfdd850e00e95b7d6000 | delta alvo e melhor resultado publicado |  |
 | research.labs.clique-maximo-espacos.literatura-krpan-povh-2026-11-24 | research/labs/clique-maximo-espacos/literatura-krpan-povh-2026-11-24.md | ee8734e0c077225324d48a6b85cadde11ffe22c77fb4901725447db9f2164cbb | literatura Krpan-Povh |  |
-| research.labs.clique-maximo-espacos.dados.c1000-9-clq | research/labs/clique-maximo-espacos/dados/C1000.9.clq | 3c63c9b0f172788a96f0940cf165a6b4ff9464e9cd261ea24c1c5724d0402129 | instancia C1000.9 (DIMACS) |  |
-| research.labs.clique-maximo-espacos.experimentos.arvore-c1000.rodada-alvo115-tsv | research/labs/clique-maximo-espacos/experimentos/arvore-c1000/rodada-alvo115.tsv | d3437aac5d34eb03d3f394c9634fe94efd3a54f37fc3bedef7f2c8ae7141fc29 | TSV da arvore (75314 nos) |  |
-| research.labs.clique-maximo-espacos.experimentos.arvore-c1000.rodada-alvo115-log | research/labs/clique-maximo-espacos/experimentos/arvore-c1000/rodada-alvo115.log | 2f4a596cd17843f33dcf57ad9b2118ffe459ea40ef3e1bcb1f375decd59766eb | log da rodada |  |
-| research.labs.clique-maximo-espacos.experimentos.arvore-c1000.conferir-saida | research/labs/clique-maximo-espacos/experimentos/arvore-c1000/conferir.saida.txt | c698445d6e982e07bfacbcb4539e0e4d91104fc14254d6bca321c661a9e608af | saida da conferencia do lab |  |
-| research.labs.clique-maximo-espacos.experimentos.arvore-c1000.reexecutar-denso-saida | research/labs/clique-maximo-espacos/experimentos/arvore-c1000/reexecutar-denso.saida.txt | cb9eb2b4a7d6f85324df177b99bbf341af74f96bca878ee63ad68685f400c901 | nos ja reexecutados (denso) |  |
-| research.labs.clique-maximo-espacos.experimentos.arvore-c1000.reexecutar-novo-saida | research/labs/clique-maximo-espacos/experimentos/arvore-c1000/reexecutar-novo.saida.txt | cc28cd274ad4f69b505d140ff25f57c882762f1c9289ec9a7870760121e0488e | nos ja reexecutados (novo) |  |
+| fonte-externa.fontes-t320-c1000-9-clq | fontes-t320/C1000.9.clq | 3c63c9b0f172788a96f0940cf165a6b4ff9464e9cd261ea24c1c5724d0402129 | instancia C1000.9 (DIMACS) |  |
+| fonte-externa.fontes-t320-rodada-alvo115-tsv | fontes-t320/rodada-alvo115.tsv | d3437aac5d34eb03d3f394c9634fe94efd3a54f37fc3bedef7f2c8ae7141fc29 | TSV da arvore (75314 nos) |  |
+| fonte-externa.fontes-t320-rodada-alvo115-log | fontes-t320/rodada-alvo115.log | 2f4a596cd17843f33dcf57ad9b2118ffe459ea40ef3e1bcb1f375decd59766eb | log da rodada |  |
+| fonte-externa.fontes-t320-conferir-saida-txt | fontes-t320/conferir.saida.txt | c698445d6e982e07bfacbcb4539e0e4d91104fc14254d6bca321c661a9e608af | saida da conferencia do lab |  |
+| fonte-externa.fontes-t320-reexecutar-denso-saida-txt | fontes-t320/reexecutar-denso.saida.txt | cb9eb2b4a7d6f85324df177b99bbf341af74f96bca878ee63ad68685f400c901 | nos ja reexecutados (denso) |  |
+| fonte-externa.fontes-t320-reexecutar-novo-saida-txt | fontes-t320/reexecutar-novo.saida.txt | cc28cd274ad4f69b505d140ff25f57c882762f1c9289ec9a7870760121e0488e | nos ja reexecutados (novo) |  |
 | research.labs.clique-maximo-espacos.experimentos.theta-escala | research/labs/clique-maximo-espacos/experimentos/theta-escala.js | 44d70087d4dada1c6758dbaa28cdcf26e2399800b14fddba0f3c62625e781cac | theta com Cholesky |  |
 | research.labs.clique-maximo-espacos.experimentos.arvore-c1000 | research/labs/clique-maximo-espacos/experimentos/arvore-c1000.js | 2e0af4163593ce26aa098fcf905b9c0a9178c1ccecbcb65fc8d52945d116f61a | arvore |  |
 | research.labs.clique-maximo-espacos.experimentos.arvore-c1000-reexecutar | research/labs/clique-maximo-espacos/experimentos/arvore-c1000-reexecutar.js | a0386979c652aff9d0d66e20ef331c5dfbace67b97c9b6f35386247563b66de7 | reexecutador de nos |  |
@@ -78,8 +78,14 @@ Use somente o bundle. Nao leia o repositorio nem escreva fora da outbox. Se falt
 
 | caminho | motivo |
 |---|---|
+| research/labs/clique-maximo-espacos/experimentos/arvore-c1000/medir.saida.txt | saida de medicao anterior (2026-12-03 19:49) nao exigida pelas etapas 1 a 5; fora para nao inflar o contexto; nenhuma conclusao do executor depende dela |
+| research/labs/clique-maximo-espacos/experimentos/arvore-c1000/tamanhos.saida.txt | saida de tamanhos nao exigida; fora do bundle por nao constar da lista de ENTRADAS |
+| research/labs/clique-maximo-espacos/experimentos/arvore-c1000/velocidade.saida.txt | saida de velocidade nao exigida; fora do bundle por nao constar da lista de ENTRADAS |
+| sidecars .meta.md e .meta.log.md originais em research/labs/clique-maximo-espacos/ (dados e experimentos/arvore-c1000) | cabecalhos dos arquivos de dados; os bytes dos dados entram por fontes-t320/ com sidecar proprio |
+| demais arquivos de research/labs/clique-maximo-espacos/ (lab.md, estado-do-lab, outros experimentos) | nao listados em ENTRADAS; a conferencia (2) e a cota (4) devem sair so do relatorio, do grafo, do TSV e dos scripts |
 
 ## Referencias nao resolvidas
 
 | referencia | motivo |
 |---|---|
+| criterio de morte 5: teto publicado <= 114 para C1000.9 anterior a 2026-12-05 | nao medido nesta tarefa: exige busca externa, e na etapa 1 o bundle e o mundo (sem rede); o bundle traz apenas fronteira.md e literatura-krpan-povh-2026-11-24.md; ausencia de teto publicado NAO fica estabelecida |

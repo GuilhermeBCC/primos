@@ -1,0 +1,8 @@
+# ja reexecutados: 41 | linhas de dados: 75314 | theta: 48438 | populacao P: 48397
+# faixa 1-200: elegiveis 0
+# faixa 201-300: elegiveis 2516
+# faixa 301-400: elegiveis 10014
+# faixa 401-500: elegiveis 10141
+# faixa 501-600: elegiveis 10213
+# faixa 601-700: elegiveis 10438
+# amostra: 31 nos | com m > 700: 9 | denso: 0

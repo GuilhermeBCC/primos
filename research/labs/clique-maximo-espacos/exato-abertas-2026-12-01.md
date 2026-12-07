@@ -113,7 +113,7 @@ A redução coincide com a busca geral em m = 3..6, que é onde as duas foram ro
   ½·log₂ m para log₂ m + O(log log m).
 
 **Nota (2026-12-07, de [[research/labs/clique-maximo-espacos/teto-degeneracao-2026-12-07.md]] §3).** O piso desta seção
-tem versão melhor e lida: pelo Teorema 1.1 de Alon 1986 `[LIDO — texto completo]`, k* ≥ ⌈log₂ m⌉ − 1 para todo
+tem versão melhor e lida: pelo Teorema 1.1 de Alon 1986 `[LIDO — texto completo]`, k* ≥ ⌈log₂ m⌉ − 1 (e ⌈log₂ m⌉ pelo Corolário 1.2, via mK_2 induzido) para todo
 emparelhamento induzido de tamanho m, porque a codificação A1 é uma cobertura do complemento por k* + 1 grafos de
 equivalência. Isso dispensa Bollobás e dobra a constante. O teto da §3 é o Lema 3.2 do mesmo artigo.
 

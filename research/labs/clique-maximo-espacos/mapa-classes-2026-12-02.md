@@ -42,7 +42,7 @@ O grau da evidência é anotado em cada linha:
   emparelhamento induzido dependem do teorema dos dois conjuntos de Bollobás `[NÃO LIDO — de memória]`: "provado" nessas
   linhas quer dizer "provado, dado Bollobás". **Nota (2026-12-07):** desde
   [[research/labs/clique-maximo-espacos/teto-degeneracao-2026-12-07.md]] §3 esses pisos vêm do Teorema 1.1 de Alon 1986
-  `[LIDO — texto completo]`, que dá k* ≥ ⌈log₂ m⌉ − 1 para emparelhamento induzido de tamanho m, sem Bollobás;
+  `[LIDO — texto completo]`, e do Corolário 1.2 de Alon 1986, que dão k* ≥ ⌈log₂ m⌉ para emparelhamento induzido de tamanho m, sem Bollobás;
 - **esboço:** argumento escrito, passos conferidos, sem prova formal;
 - **medido:** só instâncias.
 

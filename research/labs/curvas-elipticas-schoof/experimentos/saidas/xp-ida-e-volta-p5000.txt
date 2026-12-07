@@ -1,0 +1,23 @@
+primos 5..5000: 667 grafos X_p construídos em 235.8 s
+n(p) = floor(p/12)+{0,1,1,2}: falhas 0
+t_1 = tr M contra fórmula de laços: falhas 0 []
+VOLTA A (massa no grafo): reversibilidade inconsistente em 0 grafos; p decodificado errado em 0 [] ; grafos onde a massa não decide (escalas válidas > 1): [ [ 5, [ 13, 7, 5 ] ], [ 7, [ 13, 7, 5 ] ], [ 13, [ 13, 7, 5 ] ] ]
+VOLTA B com (n, t_1..t_0): 224 classes com >1 primo; envolvendo p>=17: 223 [
+  [ 11, 17, 19 ],
+  [ 23, 29, 31, 37 ],
+  [ 41, 43 ],
+  [ 47, 53, 61 ],
+  [ 59, 67, 73 ],
+  [ 71, 79 ]
+] [ [ 5, 7, 13 ] ]
+VOLTA B com (n, t_1..t_1): 47 classes com >1 primo; envolvendo p>=17: 46 [
+  [ 29, 37 ],
+  [ 71, 79 ],
+  [ 89, 97 ],
+  [ 131, 139 ],
+  [ 173, 181 ],
+  [ 449, 457 ]
+] [ [ 5, 7, 13 ] ]
+VOLTA B com (n, t_1..t_2): 1 classes com >1 primo; envolvendo p>=17: 0 [] [ [ 5, 7, 13 ] ]
+VOLTA B com (n, t_1..t_3): 1 classes com >1 primo; envolvendo p>=17: 0 [] [ [ 5, 7, 13 ] ]
+VOLTA B com (n, t_1..t_4): 1 classes com >1 primo; envolvendo p>=17: 0 [] [ [ 5, 7, 13 ] ]

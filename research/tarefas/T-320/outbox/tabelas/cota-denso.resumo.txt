@@ -1,0 +1,6 @@
+nos 3 | m de 801 a 808 | certificado_theta true 3 | cholesky_propria true 3 | M_estrutura_ok true 3 | hipotese (m+1)u<0,1 true 3
+lambda e iteracoes iguais ao TSV: lambda 3 de 3 | iteracoes 3 de 3
+cota a priori: maxima 8.2006e-9 (no 489) | cota a posteriori (normaInf F + erro de formacao): maxima 1.5474e-12 (no 489)
+margem efetiva (a+1) - t: minima 1.140000e-4 | maxima 1.140000e-4
+menor razao margem/cota a priori 1.390e+4 (no 489) | menor razao margem/cota a posteriori 7.367e+7 (no 489)
+nos com lambdamax_menor_que (cota < margem nas duas, estrutura ok, Cholesky igual a de theta-escala) true: 3 de 3

@@ -108,7 +108,10 @@ de L̄ e, para i < j, u_i = w_j ou u_i w_j é aresta de L̄. Então eq(L̄) ≥ 
 - Se a_i b_i (i = 1..m) é um emparelhamento induzido de L, tome U = (a_i) e W = (b_i):
   - a_i b_i é aresta de L, logo não é aresta de L̄;
   - a_i e b_j (i ≠ j) não são adjacentes em L, logo a_i b_j é aresta de L̄.
-- Então **k*(L) ≥ ⌈log₂ m⌉ − 1** para todo emparelhamento induzido de tamanho m.
+- Então k*(L) ≥ ⌈log₂ m⌉ − 1 para todo emparelhamento induzido de tamanho m.
+- **Uma unidade melhor (Corolário 1.2 de Alon).** O emparelhamento induzido é um mK_2 induzido, e k* não cresce ao passar
+  para subgrafo induzido (`cobertura-melhor-2026-12-01.md`). O complemento de mK_2 é o complemento de um emparelhamento
+  perfeito em n = 2m vértices, com eq = ⌈log₂ 2m⌉ = 1 + ⌈log₂ m⌉. Logo **k*(L) ≥ ⌈log₂ m⌉**.
 - Isso é melhor que o piso de `exato-abertas` §2, que vem de Bollobás e dá cerca de ½·log₂ m. Bollobás não foi lido;
   Alon foi.
 
@@ -118,7 +121,7 @@ de L̄ e, para i < j, u_i = w_j ou u_i w_j é aresta de L̄. Então eq(L̄) ≥ 
 - A concentração em torno da média vem do segundo momento `[padrão, não escrito aqui]`.
 - O script mede a razão "isoladas/n" perto de (c/2)e^(−2c) em n = 10^6 (§1): 0,0673 a 0,0675 contra 0,0677 em c = 1, e
   0,0037 a 0,0039 contra 0,0037 em c = 3.
-- Daí k* ≥ log₂ n − O(1) com alta probabilidade.
+- Daí k* ≥ log₂ n − O_c(1) com alta probabilidade; a constante é cerca de −log₂((c/2)e^(−2c)) e depende de c.
 - Em c = 6 a constante é minúscula: 16 a 24 arestas isoladas em n = 10^6, nas três sementes.
 
 **Conclusão.** k*(G(n, c/n)) = Θ(log n) com probabilidade que tende a 1. O teto está provado aqui. O piso está provado
@@ -143,13 +146,13 @@ em n ≤ 300, nas três sementes.
 - "Sorteios/ln n", em n ≥ 200, ficou entre 67,8 e 102,0. Isso é compatível com log n, mas não discrimina log n de
   crescimentos parecidos. O logarítmico vem da prova, não da tabela. E os sorteios são cota de cima de k*, não k*.
 - O teto por Δ é de 4 a 16 vezes o teto por d nas três sementes (conta por `awk` sobre as três saídas).
-- **Só assintótico.** Os sorteios passam de n até n = 500 e ficam abaixo de n a partir de n = 1000. Em grau limitado,
+- **Só assintótico.** Os sorteios passam de n até n = 300 nas três sementes e em 2 de 3 em n = 500 (a semente 3 deu 492); ficam abaixo de n a partir de n = 1000. Em grau limitado,
   ω ≤ Δ + 1, e a força bruta sobre vizinhanças já é polinomial: na prática esta codificação não compete.
 
 **Gerador.** A primeira versão do script usava o congruencial `(seed·1103515245 + 12345) % 2^31` em ponto flutuante,
 igual ao de outros scripts do lab. O produto passa de 2^53 e perde bits, e a sequência cai num ciclo de período 10466 nas
 sementes 1, 2, 7 e 12345 (medido com um script de detecção de ciclo no scratchpad da sessão; a revisão achou o mesmo).
-O script agora usa mulberry32. Com o gerador antigo, as tabelas eram artefatos do ciclo, e os números acima substituem
+O script agora usa mulberry32. Com o gerador antigo, as tabelas não eram reprodutíveis com outro gerador (a revisão refez as contas com outro e obteve a mesma ordem de grandeza, mas outros valores pontuais), e os números acima substituem
 os daquela rodada. 71 dos 299 scripts de `experimentos/` contêm a constante 1103515245 (`grep -l -E "1103515245"
 experimentos/*.js | wc -l`). Isso fica registrado como oportunidade de defeito.
 
@@ -162,11 +165,12 @@ experimentos/*.js | wc -l`). Isso fica registrado como oportunidade de defeito.
    - Kneser K(m,2) é regular de grau C(m − 2, 2), e grafo r-regular tem degeneração r. Então d = Θ(n), e o valor certo,
      m − 1, veio de outra construção;
    - bipartido aleatório e G(n, p) com p fixo têm grau mínimo Θ(n) com alta probabilidade `[padrão, não provado aqui]`.
-3. **O piso por emparelhamento induzido sobe para ⌈log₂ m⌉ − 1, por Alon (lido).** Isso substitui a dependência de
+3. **O piso por emparelhamento induzido sobe para ⌈log₂ m⌉, por Alon (lido).** Isso substitui a dependência de
    Bollobás nas linhas do mapa (grade, ciclo, grau limitado, união de cliques, esparso).
 4. **Ciclo, com fonte publicada:**
    - por cima, k*(C_n) ≤ cc(C̄_n) = log₂ n + Θ(log₂ log₂ n) (Ning 2026, ver Precedência);
-   - por baixo, k*(C_n) ≥ eq(C̄_n) − 1 ≥ log₂ n − 2 (Corolário 1.3 de Alon).
+   - por baixo, k*(C_n) ≥ eq(C̄_n) − 1 ≥ log₂ n − 2 (Corolário 1.3 de Alon), ou ⌈log₂⌊n/3⌋⌉ pelo emparelhamento induzido de
+     ⌊n/3⌋ arestas do ciclo, que é um pouco melhor.
    - Então k*(C_n) = log₂ n + O(log log n).
 5. `[juízo]` Isto não decide cografo nem intervalo. Um intervalo pode ter cliques grandes e, portanto, degeneração grande.
    Lá o piso ≥ n numa instância continua sem explicação assintótica.
@@ -178,7 +182,8 @@ experimentos/*.js | wc -l`). Isso fica registrado como oportunidade de defeito.
   - **Teorema 1.4.** Se H tem grau máximo ≤ d e grau mínimo ≥ 1, então
     log₂ n − log₂ d ≤ eq(H̄) ≤ cc(H̄) ≤ 2e²(d + 1)²·ln n.
   - **Teorema 1.1:** é o piso usado na §3.
-  - **Corolário 1.2:** eq do complemento de um emparelhamento perfeito é ⌈log₂ n⌉. Daí k*(mK_2) ≥ ⌈log₂ m⌉, abaixo do
+  - **Corolário 1.2:** eq do complemento de um emparelhamento perfeito em n vértices é ⌈log₂ n⌉. Com n = 2m, daí
+    k*(mK_2) ≥ ⌈log₂ 2m⌉ − 1 = ⌈log₂ m⌉, abaixo do
     número de Sperner medido em `exato-abertas`.
   - **Corolário 1.3:** log₂ n − 1 ≤ eq(C̄_n) ≤ log₂ n + 3.
   - **Lema 3.2:** é a construção aleatória da §1, com grau máximo em vez de degeneração. A seção 3 do artigo não fala de

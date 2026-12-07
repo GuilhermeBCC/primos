@@ -4,7 +4,7 @@ tipo_documento: estudo.relatorio
 estado_documental: rascunho
 autoria: Guilherme Farias Lima
 criado_em: 2026-12-03
-atualizado_em: 2026-12-03
+atualizado_em: 2026-12-07
 tipo_enunciado: resultado_computacional
 estado_epistemico: em_teste
 rigor: R1
@@ -344,3 +344,172 @@ node aresta-dois-lados-pascal.js > aresta-dois-lados-pascal.saida.txt
 ```
 
 Roda em menos de 1 s, pelo `time` desta sessão (`real 0m0.825s`).
+
+## 8. Cruzar, num vértice, as arestas contra as não-arestas (2026-12-07)
+
+**Pergunta do Guilherme em chat (2026-12-07):** *"qual a conclusão do efeito da aresta? qual o resultado de cruzar os
+resultados das arestas de um vértice contra as não arestas?"*
+
+**Fonte de todo número desta seção:** `experimentos/aresta-dois-lados-vertice.js`, Node `v26.7.0`, saída em
+`experimentos/aresta-dois-lados-vertice.saida.txt` (comando `node aresta-dois-lados-vertice.js`, sementes fixas).
+As seções da saída são V1 a V4.
+
+### 8a. Definições
+
+Para cada vértice `v`, some as linhas dos `n-1` pares que tocam `v`:
+
+- `RA(v)[j]` = soma de `A_vw[j]` nas **arestas** `vw`: os cliques **reais** que passam por `v`;
+- `PA(v)[j]` = soma de `A_vw[j]` nas **não-arestas** `vw`: os cliques **em potencial** por `v`;
+- `RB`, `PB`: o mesmo para os conjuntos independentes;
+- o cruzamento é a **média por par**: `RA/d` (por aresta de `v`) contra `PA/(n-1-d)` (por não-aresta de `v`), com
+  `d` o grau de `v`.
+
+### 8b. Proposições
+
+**Proposição 5.** `RA(v)[j] = (j+1)·c_{j+1}(G[N(v)])`. Somadas, as arestas de `v` dão a linha de cliques da
+vizinhança de `v`: é a linha de Pascal do vértice, de tamanho `V-1`.
+
+*Prova.* Um clique com `v` e mais `j+1` vértices aparece em `A_vw[j]` uma vez para cada um dos seus `j+1` vértices
+`w ≠ v`. ∎
+
+**Proposição 6.** `PA(v)[j]` é o número de conjuntos de `j+2` vértices que contêm `v` e aos quais falta exatamente um
+par, sendo que esse par toca `v`.
+
+*Prova.* É a Prop. 3 restrita aos pares que tocam `v`. ∎
+
+**Proposição 7 (o viés de uma vaga).** Em `G(n,p)`, dado o grau `d` de `v`:
+- `E[A_vw[j]] = C(d-1, j)·p^(j + C(j,2))` quando `vw` é aresta;
+- `E[A_vw[j]] = C(d, j)·p^(j + C(j,2))` quando `vw` é não-aresta;
+- a razão entre as duas é `(d-j)/d`.
+
+*Prova.* Os vizinhos comuns de `v` e `w` estão em `N(v) \ {w}`. Na aresta, `w` ocupa uma das `d` vagas de `N(v)`, e
+sobram `d-1` candidatos; na não-aresta sobram os `d`. Cada `j`-conjunto de candidatos entra quando os seus `j` pares
+até `w` estão presentes (probabilidade `p^j`) e ele é clique (probabilidade `p^C(j,2)`). ∎
+
+Isto **não** contradiz a Prop. 4. Lá o par está sozinho e o seu vizinho comum é procurado entre os `n-2`; aqui o grau
+de `v` está fixo.
+
+**Proposição 8 (uma aresta nova sobe no máximo um degrau).** Seja `rA + 2` o maior clique com `v`, e `pA + 2` o maior
+clique com `v` que nasce de uma aresta nova em `v`. Então `pA ≤ rA + 1`.
+
+*Prova.* Um clique que contém a aresta nova `vw`, sem o vértice `w`, é um clique com `v` que já existia. ∎
+
+### 8c. Conferências exatas (V1)
+
+Foram 440 vértices de 40 grafos (sementes 1 a 40 no laço do V1, linha 61 do script), com `n` de 8 a 14. Deram **0 erros** em cada teste:
+- a Prop. 5;
+- a mesma conta no complemento;
+- a Prop. 6 por força bruta.
+
+### 8d. O cruzamento no grafo aleatório (V2)
+
+`G(24, p)`, 10 grafos. "Razão" é a média por aresta dividida pela média por não-aresta, e "prevista" é
+`Σ_v C(d-1, j) / Σ_v C(d, j)` (Prop. 7).
+
+| p | j (k) | média por aresta | média por não-aresta | razão medida | razão prevista | corr(RA/d, PA/(n-1-d)) |
+|---|---|---|---|---|---|---|
+| 0.5 | 1 (3) | 5.15 | 5.72 | 0.900 | 0.913 | 0.823 |
+| 0.5 | 2 (4) | 6.22 | 7.68 | 0.811 | 0.833 | 0.849 |
+| 0.5 | 3 (5) | 2.43 | 3.23 | 0.753 | 0.759 | 0.844 |
+| 0.9 | 4 (6) | 1661.75 | 2084.04 | 0.797 | 0.808 | 0.610 |
+| 0.9 | 8 (10) | 2483.46 | 4169.65 | 0.596 | 0.622 | 0.567 |
+
+**O que a tabela mostra:**
+
+1. **No aleatório, a não-aresta de um vértice sempre parece mais rica que a aresta.** Isso não é informação: é a vaga
+   que o próprio `w` ocupa. A Prop. 7 prevê a razão com erro entre 0.006 e 0.026 nas cinco linhas (diferenças por `node -e` sobre a tabela: 0.013, 0.022, 0.006, 0.011, 0.026).
+   - A medida ficou **abaixo** da prevista nas cinco. O resto não foi explicado `[hipótese: a Prop. 7 fixa só o grau, e
+     a densidade de dentro de N(v) varia entre os vértices]`.
+2. **As duas médias andam juntas** (correlação de 0.567 a 0.849). Os dois lados medem a mesma coisa: quão denso é
+   `N(v)` por dentro.
+3. **A diferença quase não depende do grau:** a correlação com o grau vai de -0.239 a 0.024. A Prop. 7 já tira o grau
+   do cruzamento.
+
+### 8e. O cruzamento com estrutura (V3)
+
+**Paley(29).** Todos os vértices têm as mesmas linhas, como o script conferiu (`true`).
+
+| j | 0 | 1 | 2 | 3 |
+|---|---|---|---|---|
+| média por aresta | 1 | 6 | 6 | 0 |
+| média por não-aresta | 1 | 7 | 9 | 2 |
+
+Em todos os níveis, a não-aresta passa a aresta. O cruzamento não separa nenhum vértice de outro.
+
+**Clique plantado** de 10 vértices **sorteados** em `G(30, 0.5)`, 20 grafos. Sortear os vértices impede que o id
+entregue a resposta. Cada placar ordena os vértices, e a tabela diz o quanto ele acha os vértices do clique:
+- `AUC` é a probabilidade de um vértice do clique ficar acima de um de fora (0.5 é o acaso);
+- `top10` é a fração do clique entre os 10 primeiros.
+
+| j (k) | grau | RA[j] (só arestas) | PA[j] (só não-arestas) | RA/d − PA/(n−1−d) (cruzado) | RA[j] − PA[j] |
+|---|---|---|---|---|---|
+| 2 (4) | 0.892 / 0.750 | 0.978 / 0.920 | 0.482 / 0.240 | **0.988** / 0.915 | 0.981 / **0.935** |
+| 3 (5) | 0.892 / 0.750 | 0.991 / 0.950 | 0.683 / 0.420 | **0.995** / **0.970** | 0.991 / 0.955 |
+| 4 (6) | 0.892 / 0.750 | 0.995 / 0.970 | 0.734 / 0.500 | **0.997** / **0.975** | 0.996 / 0.970 |
+| 5 (7) | 0.892 / 0.750 | 0.997 / 0.980 | 0.750 / 0.520 | **0.998** / **0.980** | 0.997 / **0.980** |
+| 6 (8) | 0.892 / 0.750 | 0.997 / 0.980 | 0.750 / 0.555 | **0.999** / 0.975 | 0.997 / **0.980** |
+
+Em cada célula, o primeiro número é a AUC e o segundo, o top10.
+
+1. **A informação está no lado real.** `RA` sozinho já passa o grau: 0.978 contra 0.892 de AUC em `j = 2`, e sobe
+   para a direita.
+2. **O lado potencial sozinho quase não acha o clique:** AUC de 0.482 a 0.750.
+3. **Cruzar ajuda pouco.** O cruzado tem a maior AUC em todos os níveis, mas o ganho sobre `RA` sozinho vai de 0.001 a
+   0.010. No top10, o cruzado e `RA − PA` se alternam.
+   - Serve como **régua**: a não-aresta mede o fundo (a densidade de `N(v)`), e a aresta mede o que passa do fundo.
+   - Com 20 grafos, diferenças dessa ordem não estão separadas da flutuação `[juízo]`.
+
+### 8f. Uma aresta nova num vértice (V4)
+
+Contagens de vértices pela Prop. 8 (`pA − rA` vai de −15 a 1):
+
+| grafo | vértices | num clique máximo | uma aresta nova sobe o maior clique de v | uma aresta nova em v sobe ω |
+|---|---|---|---|---|
+| G(24, 0.5), 10 grafos | 240 | 151 | 168 | 83 |
+| G(24, 0.9), 10 grafos | 240 | 181 | 140 | 81 |
+| plantado G(30, 0.5) + K10, 20 grafos | 600 | 208 | 370 | 14 |
+| Paley(29) | 29 | 29 | 29 | 29 |
+
+- O histograma de `pA − rA` nunca passa de 1, como a Prop. 8 garante.
+- No aleatório, em 83 dos 240 vértices uma única aresta nova aumenta `ω`. O máximo do aleatório é frágil: muitos
+  vértices estão a uma aresta de um clique maior.
+- No plantado isso cai para 14 de 600. O clique plantado está longe do resto, e uma aresta só não o alcança.
+- No Paley(29), **toda** não-aresta, em todo vértice, cria um `K_5`.
+
+### 8g. Conclusão
+
+**Sobre o efeito da aresta** (§2 a §4 e §8):
+
+1. Em cada nível `k`, o efeito de uma aresta é exatamente o número de cliques de `k-2` vértices nos vizinhos comuns
+   (Prop. 1).
+2. Esse efeito some depressa para a direita: cada passo custa `p^(j+2)`, e quase todo ele fica nos 2 ou 3 níveis
+   seguintes (§3c).
+3. O lado da aresta e o lado da não-aresta disputam os mesmos `V-2` vértices (Prop. 2).
+
+**Sobre o cruzamento no vértice:**
+
+1. Somadas, as arestas de `v` dão a linha de Pascal de `v` (Prop. 5).
+2. Somadas, as não-arestas de `v` dão os quase-cliques de `v` (Prop. 6).
+3. No aleatório, o cruzamento só mostra a vaga que `w` ocupa (Prop. 7) e a densidade de `N(v)`, que os dois lados
+   compartilham.
+4. Com estrutura, quem acha o clique é o lado real. A não-aresta serve de régua, e cruzar ganha de 0.001 a 0.010 de AUC.
+
+**Para o alvo do lab** `[juízo]`: o cruzamento por vértice é instrumento.
+- Ele não substitui o teto de theta por aresta da fronteira.
+- O alcance da linha `A` de cada aresta continua sendo `ω` da vizinhança comum, que é a conta cara.
+
+### 8h. Limites
+
+- `n ≤ 30`, e médias de 10 ou 20 grafos.
+- O plantado tem um único clique de 10 vértices em densidade 0.5, que é um caso fácil. A AUC não foi medida em
+  instâncias DIMACS.
+- A diferença entre a razão medida e a prevista na §8d não foi explicada.
+
+### 8i. Como reproduzir
+
+```bash
+cd research/labs/clique-maximo-espacos/experimentos
+node aresta-dois-lados-vertice.js > aresta-dois-lados-vertice.saida.txt
+```
+
+Roda em cerca de 1,5 s, pelo `time` desta sessão (`real 0m1.506s`).

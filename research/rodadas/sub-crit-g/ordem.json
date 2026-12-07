@@ -1,18 +1,14 @@
 {
   "ator": "sub-crit-g",
-  "servida_em": "2026-12-07T16:04:54.985Z",
-  "reserva_pendente": {
-    "tarefa": "T-320",
-    "codigo": "PROPOSTAS_PENDENTES",
-    "expira_em": "2026-12-07T16:34:54.985Z"
-  },
+  "servida_em": "2026-12-07T16:05:26.046Z",
+  "token": "6880682c-a6b3-4396-880d-6d3c9e45c185",
   "ordem": {
     "tarefa": "T-320",
     "titulo": "Verificar independentemente omega(C1000.9) <= 114: conferencia estrutural propria, amostra nova de nos theta e cota de arredondamento da Cholesky",
     "papel": "revisor-critico",
     "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
     "pasta": "research/tarefas/T-320",
-    "estado_atual": "resultado_entregue",
+    "estado_atual": "em_revisao",
     "proximo_estado": "em_revisao",
     "porque": "entrega aguardando parecer de merito; fechar o que ja foi feito vem antes de comecar o proximo",
     "ator": "sub-crit-g",
@@ -96,16 +92,8 @@
       "criterio": "as que nomeiam a tarefa no titulo primeiro, depois as declaradas em 'papel_alvo' e por fim as por mencao; ID crescente dentro de cada grupo. Teto de 12",
       "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo revisor-critico --estado aberta"
     },
-    "reserva_recusada": {
-      "codigo": "PROPOSTAS_PENDENTES",
-      "estado_alvo": "em_revisao",
-      "motivo": "3 proposta(s) sem decisao em research/tarefas/T-320/outbox/propostas.md. Rode 'node research/ferramentas/propor.js confirmar --task-dir C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-320 --ator <voce>' antes de revisar."
-    }
+    "lease_veredito_token": "109bd835-d3a2-4143-8ab1-f89245a57e78",
+    "lease_veredito_expira_em": "2026-12-07T17:05:26.044Z"
   },
-  "recusadas": [
-    {
-      "id": "T-320",
-      "motivo": "reserva de 'em_revisao' recusada (PROPOSTAS_PENDENTES): 3 proposta(s) sem decisao em research/tarefas/T-320/outbox/propostas.md. Rode 'node research/ferramentas/propor.js confirmar --task-dir C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-320 --ator <voce>' antes de revisar."
-    }
-  ]
+  "recusadas": []
 }

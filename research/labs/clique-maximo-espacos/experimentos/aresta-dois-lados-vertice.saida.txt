@@ -1,0 +1,28 @@
+# V1 conferencias exatas por vertice
+vertices=440 erros: RA=(j+1)c_{j+1}(G[N(v)]) 0 | RB no complemento 0 | PA=quase-cliques por v 0
+
+# V2 cruzamento em G(n,p): media da linha por aresta de v contra media por nao-aresta de v
+G(24,0.5) j=1 (nivel k=3), 10 grafos, 240 vertices: media por aresta=5.15 media por nao-aresta=5.72 razao medida=0.900 razao prevista soma C(d-1,j)/soma C(d,j)=0.913 | corr(diferenca, grau)=0.024 corr(RA, grau)=0.942 corr(PA, grau)=0.072 corr(RA/d, PA/(n-1-d))=0.823
+G(24,0.5) j=2 (nivel k=4), 10 grafos, 240 vertices: media por aresta=6.22 media por nao-aresta=7.68 razao medida=0.811 razao prevista soma C(d-1,j)/soma C(d,j)=0.833 | corr(diferenca, grau)=-0.125 corr(RA, grau)=0.806 corr(PA, grau)=0.651 corr(RA/d, PA/(n-1-d))=0.849
+G(24,0.5) j=3 (nivel k=5), 10 grafos, 240 vertices: media por aresta=2.43 media por nao-aresta=3.23 razao medida=0.753 razao prevista soma C(d-1,j)/soma C(d,j)=0.759 | corr(diferenca, grau)=-0.217 corr(RA, grau)=0.638 corr(PA, grau)=0.599 corr(RA/d, PA/(n-1-d))=0.844
+G(24,0.9) j=4 (nivel k=6), 10 grafos, 220 vertices: media por aresta=1661.75 media por nao-aresta=2084.04 razao medida=0.797 razao prevista soma C(d-1,j)/soma C(d,j)=0.808 | corr(diferenca, grau)=-0.194 corr(RA, grau)=0.869 corr(PA, grau)=-0.720 corr(RA/d, PA/(n-1-d))=0.610
+G(24,0.9) j=8 (nivel k=10), 10 grafos, 220 vertices: media por aresta=2483.46 media por nao-aresta=4169.65 razao medida=0.596 razao prevista soma C(d-1,j)/soma C(d,j)=0.622 | corr(diferenca, grau)=-0.239 corr(RA, grau)=0.526 corr(PA, grau)=-0.027 corr(RA/d, PA/(n-1-d))=0.567
+
+# V3 cruzamento com estrutura
+Paley(29), vertice 0 (todos iguais por transitividade? conferido: true)
+  j            :       0      1      2      3
+  media/aresta :       1      6      6      0
+  media/nao-ar.:       1      7      9      2
+
+clique plantado de 10 vertices sorteados em G(30, 0.5), 20 grafos: AUC de cada placar para achar os vertices do clique (1 = separa tudo, 0.5 = acaso)
+  j=2 (k=4): grau: AUC 0.892 top10 0.750 | RA[j]: AUC 0.978 top10 0.920 | PA[j]: AUC 0.482 top10 0.240 | RA/d - PA/(n-1-d): AUC 0.988 top10 0.915 | RA/d / (PA/(n-1-d)): AUC 0.982 top10 0.905 | RA[j] - PA[j]: AUC 0.981 top10 0.935
+  j=3 (k=5): grau: AUC 0.892 top10 0.750 | RA[j]: AUC 0.991 top10 0.950 | PA[j]: AUC 0.683 top10 0.420 | RA/d - PA/(n-1-d): AUC 0.995 top10 0.970 | RA/d / (PA/(n-1-d)): AUC 0.993 top10 0.940 | RA[j] - PA[j]: AUC 0.991 top10 0.955
+  j=4 (k=6): grau: AUC 0.892 top10 0.750 | RA[j]: AUC 0.995 top10 0.970 | PA[j]: AUC 0.734 top10 0.500 | RA/d - PA/(n-1-d): AUC 0.997 top10 0.975 | RA/d / (PA/(n-1-d)): AUC 0.995 top10 0.965 | RA[j] - PA[j]: AUC 0.996 top10 0.970
+  j=5 (k=7): grau: AUC 0.892 top10 0.750 | RA[j]: AUC 0.997 top10 0.980 | PA[j]: AUC 0.750 top10 0.520 | RA/d - PA/(n-1-d): AUC 0.998 top10 0.980 | RA/d / (PA/(n-1-d)): AUC 0.996 top10 0.975 | RA[j] - PA[j]: AUC 0.997 top10 0.980
+  j=6 (k=8): grau: AUC 0.892 top10 0.750 | RA[j]: AUC 0.997 top10 0.980 | PA[j]: AUC 0.750 top10 0.555 | RA/d - PA/(n-1-d): AUC 0.999 top10 0.975 | RA/d / (PA/(n-1-d)): AUC 0.997 top10 0.975 | RA[j] - PA[j]: AUC 0.997 top10 0.980
+
+# V4 alcance por vertice: rA+2 = maior clique real com v; pA+2 = maior clique com v que nasce de UMA aresta nova em v
+G(24,0.5): vertices=240 | v num clique maximo: 151 | pA>rA (uma aresta nova aumenta o maior clique de v): 168 | pA>omega (uma aresta nova em v aumenta omega): 83 | histograma pA-rA: -1:2 0:70 1:168
+G(24,0.9): vertices=240 | v num clique maximo: 181 | pA>rA (uma aresta nova aumenta o maior clique de v): 140 | pA>omega (uma aresta nova em v aumenta omega): 81 | histograma pA-rA: -15:4 -13:16 -2:4 -1:11 0:65 1:140
+plantado G(30,0.5)+K10: vertices=600 | v num clique maximo: 208 | pA>rA (uma aresta nova aumenta o maior clique de v): 370 | pA>omega (uma aresta nova em v aumenta omega): 14 | histograma pA-rA: -3:16 -2:69 -1:76 0:69 1:370
+Paley(29): vertices=29 | v num clique maximo: 29 | pA>rA (uma aresta nova aumenta o maior clique de v): 29 | pA>omega (uma aresta nova em v aumenta omega): 29 | histograma pA-rA: 1:29

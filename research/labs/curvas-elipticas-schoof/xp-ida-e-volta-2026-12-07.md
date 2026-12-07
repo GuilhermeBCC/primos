@@ -69,7 +69,13 @@ fora do repositório. Foi consertado com `xp-colisoes-n-t1.js`.
 - Limites: `ε` é ajuste e não derivação de Eichler–Selberg; a forma não foi validada de 1500 a 5000; os scripts dele [relato: revisor crítico]
   estão no scratchpad e **não** no repositório. **Isto não é prova** e não é evidência regenerável aqui.
 
-## 5. O que fica em aberto
+## 5. Prova da Volta B
+
+Proposição condicional e decodificador explícito em
+[[research/labs/curvas-elipticas-schoof/xp-volta-b-prova-2026-12-07.md]], com `t_2` derivado pela fórmula de traço de
+Brandt, sem ajuste, e conferido contra os grafos.
+
+## 6. O que fica em aberto
 
 - Derivar `t_2` por Eichler–Selberg (sem ajuste) e versionar a verificação mod 840 do §4: isso fecharia a Volta B. [relato: revisor crítico]
 - A prova da Volta B (§3) e a leitura de Arpin et al. e Codogni–Lido no corpo, que podem já ter isto.

@@ -1,0 +1,5 @@
+CONTROLE-C1 residuo dupla-dupla contra BigInt exato (m 14): maior |exato − dd| / 1e-16 = 2.788e-16 (esperado << 1; a escala do residuo e ~1e-16)
+CONTROLE-C2 ‖F‖_inf medido 6.441e-16 contra cota a priori γ/(1−γ)·tr 4.663e-14 (esperado: medido < cota)
+CONTROLE-C3 M = J (λ_max = 40): Cholesky de t·I − M com t = λ_max − 1e-3: false (esperado false); com t = λ_max + 1e-3: true (esperado true)
+CONTROLE-C4 twoProd (p + e = x·y exato, 2000 pares, BigInt): falhas 0 (esperado 0)
+CONTROLE-C5 checagem de estrutura: valida true (esperado true); assimetrica false (esperado false); aresta != 1 false (esperado false)

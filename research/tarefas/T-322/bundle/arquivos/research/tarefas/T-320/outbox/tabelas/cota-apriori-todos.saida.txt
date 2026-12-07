@@ -1,0 +1,3 @@
+linhas theta 48438 | m maximo 809 | por a {"112":47819,"113":619} | hipotese (m+1)u < 0,1 falha em 0
+cota a priori maxima 8.2209e-9 | menor razao margem/cota 1.387e+4 no 131 (m 809, a 113, cota 8.2209e-9, margem 1.140000e-4)
+cota < margem em todas: true

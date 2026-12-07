@@ -63,10 +63,10 @@ fora do repositório. Foi consertado com `xp-colisoes-n-t1.js`.
 
 **Rota proposta pelo revisor, não reproduzida aqui:**
 - Ele ajustou uma forma fechada de `t_2` (soma de Hurwitz ponderada + `3n` + correção `ε` por `p mod 12`), sem
-  divergência contra `t_2` medido até `p ≤ 1500`.
+  divergência contra `t_2` medido até `p ≤ 1500`. [relato: revisor crítico]
 - Com ela, `(n, t_1, t_2)` dependeria só de `p mod 840` e do tamanho, e a hipótese da Volta B cairia numa verificação [relato: revisor crítico]
   finita sobre as classes mod 840. Na varredura dele, nenhum par de classes colide. [relato: revisor crítico]
-- Limites: `ε` é ajuste e não derivação de Eichler–Selberg; a forma não foi validada de 1500 a 5000; os scripts dele
+- Limites: `ε` é ajuste e não derivação de Eichler–Selberg; a forma não foi validada de 1500 a 5000; os scripts dele [relato: revisor crítico]
   estão no scratchpad e **não** no repositório. **Isto não é prova** e não é evidência regenerável aqui.
 
 ## 5. O que fica em aberto

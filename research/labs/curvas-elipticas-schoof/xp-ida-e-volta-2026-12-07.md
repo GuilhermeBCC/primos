@@ -78,5 +78,5 @@ Brandt, sem ajuste, e conferido contra os grafos.
 ## 6. O que fica em aberto
 
 - Derivar `t_2` por Eichler–Selberg (sem ajuste) e versionar a verificação mod 840 do §4: isso fecharia a Volta B. [relato: revisor crítico]
-- A prova da Volta B (§3) e a leitura de Arpin et al. e Codogni–Lido no corpo, que podem já ter isto.
+- Prova da Volta B: §5. Precedência conferida em [[research/labs/curvas-elipticas-schoof/fronteira.md]] §7.
 - `p ∈ {5, 7, 13}`: sem inverso, por construção.

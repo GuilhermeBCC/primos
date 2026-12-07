@@ -1,18 +1,14 @@
 {
   "ator": "sub-crit-n",
-  "servida_em": "2026-12-07T23:50:54.957Z",
-  "reserva_pendente": {
-    "tarefa": "T-322",
-    "codigo": "PROPOSTAS_PENDENTES",
-    "expira_em": "2026-12-08T00:20:54.957Z"
-  },
+  "servida_em": "2026-12-07T23:52:23.517Z",
+  "token": "09eb5b24-6826-48cf-b47b-f0cf2af08079",
   "ordem": {
     "tarefa": "T-322",
     "titulo": "Rascunho de dossie de claim nativo para omega(C1000.9) <= 114, com a ressalva do teorema de Higham/Demmel fechada por leitura",
     "papel": "revisor-critico",
     "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
     "pasta": "research/tarefas/T-322",
-    "estado_atual": "resultado_entregue",
+    "estado_atual": "em_revisao",
     "proximo_estado": "em_revisao",
     "porque": "entrega aguardando parecer de merito; fechar o que ja foi feito vem antes de comecar o proximo",
     "ator": "sub-crit-n",
@@ -96,16 +92,8 @@
       "criterio": "as que nomeiam a tarefa no titulo primeiro, depois as declaradas em 'papel_alvo' e por fim as por mencao; ID crescente dentro de cada grupo. Teto de 12",
       "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo revisor-critico --estado aberta"
     },
-    "reserva_recusada": {
-      "codigo": "PROPOSTAS_PENDENTES",
-      "estado_alvo": "em_revisao",
-      "motivo": "3 proposta(s) sem decisao em research/tarefas/T-322/outbox/propostas.md. Rode 'node research/ferramentas/propor.js confirmar --task-dir C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-322 --ator <voce>' antes de revisar."
-    }
+    "lease_veredito_token": "39eadc41-9f87-4adf-987f-9b8d76839ced",
+    "lease_veredito_expira_em": "2026-12-08T00:52:23.513Z"
   },
-  "recusadas": [
-    {
-      "id": "T-322",
-      "motivo": "reserva de 'em_revisao' recusada (PROPOSTAS_PENDENTES): 3 proposta(s) sem decisao em research/tarefas/T-322/outbox/propostas.md. Rode 'node research/ferramentas/propor.js confirmar --task-dir C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-322 --ator <voce>' antes de revisar."
-    }
-  ]
+  "recusadas": []
 }

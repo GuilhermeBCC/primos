@@ -4,14 +4,14 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-321
-estado_operacional: em_revisao
+estado_operacional: em_conformidade
 papel: agente-cientifico
 lab: clique-maximo-espacos
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: aparecer fonte publicada, lida alem do abstract, com teto menor ou igual a 114 para C1000.9 anterior a 2026-12-05 (nesse caso nao ha delta); ou a busca nao reencontrar o controle positivo (Krpan-Povh, arXiv:2607.11726, teto 115), caso em que o zero nao vale
 criado_em: 2026-12-07T16:05:23.961Z
-atualizado_em: 2026-12-07T16:23:31.546Z
+atualizado_em: 2026-12-07T16:26:27.134Z
 ---
 
 # T-321 — Busca externa com denominador por teto publicado de omega(C1000.9) menor ou igual a 114, anterior a 2026-12-05

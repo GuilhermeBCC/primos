@@ -4,7 +4,7 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: pesquisa
-estado: aberta
+estado: em_tarefa
 origem: pedido do dono em chat, 2026-12-07: 'Sim, levar a barra'
 papel_alvo: agente-cientifico
 criado_em: 2026-12-07
@@ -79,5 +79,7 @@ sobre `research/tarefas/*/tarefa.md`: achou só esta OP.
 - Controle positivo: `-E "Estado da arte primeir"` reencontrou a OP-1051.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-12-07 por `sub-plan-e`.** Encaminhada para `T-320`.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

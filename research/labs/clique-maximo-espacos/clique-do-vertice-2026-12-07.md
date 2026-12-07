@@ -154,3 +154,80 @@ node clique-do-vertice.js > clique-do-vertice.saida.txt
 ```
 
 Roda em cerca de 1,4 s, pelo `time` desta sessão (`real 0m1.445s`).
+
+## 8. Encurtar, parte 1: uma enumeração só (2026-12-07)
+
+**Pedido do Guilherme em chat (2026-12-07):** *"Sim, começar"*, para começar pelo atalho 1 da §5.
+
+**Fonte de todo número desta seção:** `experimentos/clique-do-vertice-curto.js`, Node `v26.7.0`, saída em
+`experimentos/clique-do-vertice-curto.saida.txt` (comando `node clique-do-vertice-curto.js`, sementes fixas). As
+razões de tempo saíram de `awk` sobre a saída, nesta sessão.
+
+### 8a. As três versões
+
+Todas devolvem os mesmos valores da leitura da §1: `ω_v`, `h(w)` de todo vizinho, `M_v` e um clique máximo.
+
+| versão | o que faz |
+|---|---|
+| BASE | a leitura da §1: uma linha `A_vw` por aresta de `v` (`d` contagens), e a descida quando `M_v > 1` |
+| E1 | conta os cliques de `G[N(v)]` **uma vez**. Cada clique do maior tamanho visto até ali soma 1 em cada um dos seus membros (e zera tudo se aparece um maior). Saem `h(w)` de todos os vizinhos e um clique máximo, **sem descida** |
+| E2 | E1 só no topo: corta o ramo quando `|S| + cores(P) < melhor`, com `cores` uma coloração gulosa. O corte usa `<` e não `≤`, para ainda contar os empates do topo, e por isso `h` e `M_v` continuam exatos |
+| E3 | E2 com os vizinhos de maior grau dentro de `N(v)` primeiro |
+
+**Por que E1 dá os mesmos valores.** A enumeração visita cada clique de `G[N(v)]` uma vez. Os de tamanho `ω_v − 1`
+são os cliques máximos de `v` sem o `v`, então contar em quantos deles cada `w` aparece dá `h(w)` (Prop. 1), e o
+total dá `M_v`. Os de tamanho menor que aparecem antes são zerados quando surge um maior.
+
+**Por que E2 dá os mesmos valores.** A coloração gulosa de `P` em `c` classes independentes é um teto para o clique
+dentro de `P` (cada classe dá no máximo um vértice). Quando `|S| + c < melhor`, nenhum clique daquele ramo chega ao
+topo, e cortar não perde nenhum clique contado.
+
+### 8b. Resultado
+
+Custo médio por vértice. "Nós" são as chamadas da recursão, e "cor" são os vértices coloridos pela cota, que é o
+trabalho extra de E2 e E3 por nó. O tempo é a média em microssegundos.
+
+| família | erros E1 / E2 / E3 | nós BASE | nós E1 | nós E2 | cor E2 | (nós + cor) E2 ÷ BASE | tempo BASE ÷ E1 | tempo BASE ÷ E2 |
+|---|---|---|---|---|---|---|---|---|
+| G(24, 0.3), 10 grafos | 0 / 0 / 0 | 24.69 | 15.01 | 12.75 | 13.91 | 1.0798 | 2.9 | 1.9 |
+| G(24, 0.5), 10 grafos | 0 / 0 / 0 | 242.79 | 83.25 | 37.81 | 66.85 | 0.4310 | 3.5 | 2.5 |
+| G(24, 0.7), 10 grafos | 0 / 0 / 0 | 3426.26 | 697.68 | 99.75 | 295.41 | 0.1153 | 3.7 | 6.5 |
+| G(24, 0.9), 10 grafos | 0 / 0 / 0 | 639959.42 | 60476.06 | 499.51 | 2447.08 | 0.0046 | 8.9 | 175.8 |
+| G(30, 0.5), 10 grafos | 0 / 0 / 0 | 476.53 | 147.71 | 56.52 | 112.91 | 0.3555 | 2.8 | 3.0 |
+| G(30, 0.7), 5 grafos | 0 / 0 / 0 | 13829.94 | 2532.34 | 189.04 | 707.70 | 0.0648 | 4.9 | 12.5 |
+| plantado G(30, 0.5) + K10, 20 grafos | 0 / 0 / 0 | 2431.05 | 516.69 | 51.55 | 159.93 | 0.0870 | 3.6 | 7.0 |
+| Paley(29) | 0 / 0 / 0 | 202 | 85 | 79.79 | 84 | 0.8109 | 1.7 | 1.4 |
+
+O "nós BASE" desta tabela é a soma das colunas "linhas" e "descida" da §5; em `G(24, 0.5)`, 201.80 + 40.99 = 242.79.
+
+**O que a tabela mostra:**
+
+1. **E1 sempre ganha da BASE e dá os mesmos valores.** Usa de 0.0945 a 0.6078 dos nós da BASE (linha `nos/BASE` da
+   saída) e roda de 1.7 a 8.9 vezes mais rápido. O ganho cresce com a densidade, porque a BASE conta cada clique uma vez
+   por membro.
+2. **E2 é o atalho grande no denso.**
+   - Em `G(24, 0.9)` usa 0.0046 do trabalho da BASE, contando a coloração, e roda 175.8 vezes mais rápido.
+   - Em `G(30, 0.7)` e no plantado, de 7.0 a 12.5 vezes.
+   - Até a densidade 0.5 a cota não paga a coloração. Em `G(24, 0.3)` o trabalho de E2 fica 1.0798 da BASE, e E1 é
+     mais rápido que E2 em `G(24, 0.3)`, `G(24, 0.5)` e no Paley(29) (2.9 contra 1.9, 3.5 contra 2.5 e 1.7 contra
+     1.4). Em `G(30, 0.5)` os dois empatam (2.8 contra 3.0).
+3. **A ordem por grau (E3) não ajudou.** Ela é mais lenta que E2 nas oito famílias (coluna `tempo_us` da saída), e
+   gasta mais coloração em sete delas; no Paley(29) as duas colorem igual (84).
+4. **Os valores das arestas continuam todos lá.** E1 e E2 não precisam da linha inteira de cada aresta: só do topo.
+   A descida da §1 deixa de existir, porque o clique sai da própria enumeração.
+
+**Regra prática** `[juízo]`: E1 até a densidade 0.5, e E2 da densidade 0.7 para cima, pelas linhas medidas.
+
+### 8c. Limites
+
+- Os tempos estão em microssegundos e são médias de poucos grafos. Servem para ordenar, não como medida fina.
+- `n ≤ 30`, e a coloração é a gulosa mais simples, na ordem dos ids.
+- E2 é o desenho padrão de busca de clique com cota de coloração (a família de Tomita e de San Segundo). O que é
+  próprio aqui é só usá-la para obter os valores `h(w)` da leitura. Literatura desta seção: `[NÃO LIDO]`.
+
+### 8d. Próximos atalhos (da §5, ainda não medidos)
+
+- **Atalho 3:** uma enumeração serve a vários vértices de uma vez. Ao ler todos os vértices do grafo, cada clique
+  máximo pode ser contado uma vez em vez de uma vez por membro.
+- **Atalho 4:** pular os vértices cujo grau mais 1 não alcança o melhor `ω` já visto. Isso só vale quando se quer o
+  clique máximo do grafo, não o de cada vértice.

@@ -1,0 +1,49 @@
+# custo medio por vertice (nos da recursao; cor = vertices coloridos pela cota) e conferencia contra a BASE
+
+## G(24,0.3): 10 grafo(s), 240 vertices | erros E1=0 E2=0 E3=0
+  BASE nos=     24.69 cor=        0 nos/BASE=1.0000 (nos+cor)/BASE=1.0000 tempo_us=6.86
+  E1   nos=     15.01 cor=        0 nos/BASE=0.6078 (nos+cor)/BASE=0.6078 tempo_us=2.35
+  E2   nos=     12.75 cor=    13.91 nos/BASE=0.5165 (nos+cor)/BASE=1.0798 tempo_us=3.63
+  E3   nos=     12.57 cor=    13.94 nos/BASE=0.5093 (nos+cor)/BASE=1.0737 tempo_us=4.29
+
+## G(24,0.5): 10 grafo(s), 240 vertices | erros E1=0 E2=0 E3=0
+  BASE nos=    242.79 cor=        0 nos/BASE=1.0000 (nos+cor)/BASE=1.0000 tempo_us=11.00
+  E1   nos=     83.25 cor=        0 nos/BASE=0.3429 (nos+cor)/BASE=0.3429 tempo_us=3.10
+  E2   nos=     37.81 cor=    66.85 nos/BASE=0.1557 (nos+cor)/BASE=0.4310 tempo_us=4.40
+  E3   nos=     36.19 cor=    69.16 nos/BASE=0.1491 (nos+cor)/BASE=0.4339 tempo_us=5.43
+
+## G(24,0.7): 10 grafo(s), 240 vertices | erros E1=0 E2=0 E3=0
+  BASE nos=   3426.26 cor=        0 nos/BASE=1.0000 (nos+cor)/BASE=1.0000 tempo_us=36.44
+  E1   nos=    697.68 cor=        0 nos/BASE=0.2036 (nos+cor)/BASE=0.2036 tempo_us=9.93
+  E2   nos=     99.75 cor=   295.41 nos/BASE=0.0291 (nos+cor)/BASE=0.1153 tempo_us=5.62
+  E3   nos=     98.33 cor=   322.03 nos/BASE=0.0287 (nos+cor)/BASE=0.1227 tempo_us=7.97
+
+## G(24,0.9): 10 grafo(s), 240 vertices | erros E1=0 E2=0 E3=0
+  BASE nos= 639959.42 cor=        0 nos/BASE=1.0000 (nos+cor)/BASE=1.0000 tempo_us=4707.93
+  E1   nos=  60476.06 cor=        0 nos/BASE=0.0945 (nos+cor)/BASE=0.0945 tempo_us=526.39
+  E2   nos=    499.51 cor=  2447.08 nos/BASE=0.0008 (nos+cor)/BASE=0.0046 tempo_us=26.78
+  E3   nos=    647.28 cor=  3762.85 nos/BASE=0.0010 (nos+cor)/BASE=0.0069 tempo_us=40.30
+
+## G(30,0.5): 10 grafo(s), 300 vertices | erros E1=0 E2=0 E3=0
+  BASE nos=    476.53 cor=        0 nos/BASE=1.0000 (nos+cor)/BASE=1.0000 tempo_us=9.09
+  E1   nos=    147.71 cor=        0 nos/BASE=0.3100 (nos+cor)/BASE=0.3100 tempo_us=3.27
+  E2   nos=     56.52 cor=   112.91 nos/BASE=0.1186 (nos+cor)/BASE=0.3555 tempo_us=3.08
+  E3   nos=     52.92 cor=   116.86 nos/BASE=0.1111 (nos+cor)/BASE=0.3563 tempo_us=5.48
+
+## G(30,0.7): 5 grafo(s), 150 vertices | erros E1=0 E2=0 E3=0
+  BASE nos=  13829.94 cor=        0 nos/BASE=1.0000 (nos+cor)/BASE=1.0000 tempo_us=135.73
+  E1   nos=   2532.34 cor=        0 nos/BASE=0.1831 (nos+cor)/BASE=0.1831 tempo_us=27.78
+  E2   nos=    189.04 cor=   707.70 nos/BASE=0.0137 (nos+cor)/BASE=0.0648 tempo_us=10.86
+  E3   nos=    180.41 cor=   773.23 nos/BASE=0.0130 (nos+cor)/BASE=0.0690 tempo_us=13.32
+
+## plantado G(30,0.5)+K10: 20 grafo(s), 600 vertices | erros E1=0 E2=0 E3=0
+  BASE nos=   2431.05 cor=        0 nos/BASE=1.0000 (nos+cor)/BASE=1.0000 tempo_us=24.49
+  E1   nos=    516.69 cor=        0 nos/BASE=0.2125 (nos+cor)/BASE=0.2125 tempo_us=6.86
+  E2   nos=     51.55 cor=   159.93 nos/BASE=0.0212 (nos+cor)/BASE=0.0870 tempo_us=3.51
+  E3   nos=     48.44 cor=   176.76 nos/BASE=0.0199 (nos+cor)/BASE=0.0926 tempo_us=5.10
+
+## Paley(29): 1 grafo(s), 29 vertices | erros E1=0 E2=0 E3=0
+  BASE nos=       202 cor=        0 nos/BASE=1.0000 (nos+cor)/BASE=1.0000 tempo_us=5.08
+  E1   nos=        85 cor=        0 nos/BASE=0.4208 (nos+cor)/BASE=0.4208 tempo_us=3.02
+  E2   nos=     79.79 cor=       84 nos/BASE=0.3950 (nos+cor)/BASE=0.8109 tempo_us=3.51
+  E3   nos=     79.79 cor=       84 nos/BASE=0.3950 (nos+cor)/BASE=0.8109 tempo_us=5.00

@@ -4,7 +4,7 @@ tipo_documento: sintese.nota_tecnica
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-12-02
-atualizado_em: 2026-12-05
+atualizado_em: 2026-12-07
 ---
 
 # Fronteira do lab de clique: o que o estado da arte tem, e que número este lab tenta mover
@@ -109,6 +109,23 @@ nessa escala.
 - **O que ainda falta.** Isto **ainda não é avanço** pela §2.13: falta a barra da `AGENTS.md` §2.5, com o parecer do
   crítico e a conformidade do integrador. A margem de arredondamento da Cholesky segue `[hipótese]`.
 - **Se passar,** o teto de C1000.9 desce de 115 para 114, e o marco 2 fica cumprido antes do prazo de 2027-01-31.
+
+**Estado em 2026-12-07: o marco 2 passou pela barra como claim condicional.**
+- **O claim.** [[research/evidencias/brain/C-114/evidencia.md]] (C-114) é nativo, R3 e `apoiado`, e afirma
+  ω(C1000.9) ≤ 114 **condicional a H1–H3**:
+  - H1: o teorema de erro retroativo da Cholesky, com fonte primária não lida (OP-1066);
+  - H2: o rótulo `theta` implica Cholesky completa;
+  - H3: o arquivo é o grafo DIMACS.
+- **O rito.** Ele passou por três tarefas com atores distintos, todas `concluida`:
+  - T-320: verificação independente, RC-T-320 `menor`;
+  - T-321: busca de teto publicado ≤ 114, zero de lista, RC-T-321 `menor`;
+  - T-322: rascunho do claim, RC-T-322 `menor`.
+  Detalhes no relatório, §5.
+- **Leitura pela §2.13.** O teto publicado de C1000.9 é 115, e este lab tem ω ≤ 114 na superfície canônica, condicional
+  ao teorema. O marco 2 está cumprido nessa forma, antes do prazo de 2027-01-31.
+  - Para a forma incondicional falta ler a fonte primária do teorema, sem a hipótese de matriz definida positiva
+    (OP-1066).
+  - Originalidade e publicação são do Guilherme (`AGENTS.md` §2.12).
 
 O marco 1 precisa do arquivo C1000.9 do acervo DIMACS. Ele foi baixado em 2026-12-02 com autorização do Guilherme,
 para `dados/C1000.9.clq`, e conferido contra os 1000 vértices e as 450079 arestas publicados:

@@ -15,23 +15,23 @@ atualizado_em: 2026-12-07
 
 ## Oportunidade
 
-<!-- uma frase falseável -->
+Ler, na fonte primária, o teorema de erro retroativo da Cholesky (Higham, *Accuracy and Stability*, Teoremas 10.3 e 10.7; Higham 1990; Demmel LAWN 14; Rump e Jeannerod, SIMAX 2014; Rump 2006) e decidir se o enunciado vale sem `Â` definida positiva a priori.
 
 ## Por que vale
 
-<!-- ganho concreto, e o que se perde ao não fazer -->
+H1 do dossiê C-114 só é apoiada por nota de aula `[LIDO — resumo do WebFetch]`. Lida a fonte, H1 deixa de ser condição e C-114 pode perder uma hipótese. Sem isso o claim fica condicional a teorema não lido.
 
 ## Custo estimado
 
-<!-- ordem de grandeza, e o que a torna cara -->
+Rota humana (biblioteca ou SIAM) ou texto extraível; uma sessão de leitura dos Teoremas 10.3/10.7 e da prova (cap. 10).
 
 ## Critério de morte
 
-<!-- obrigatório: a medição que faria a tarefa derivada falhar -->
+A fonte lida enuncia o teorema só para SPD e a derivação usa a positividade a priori: então H1 não cobre `Â = tI − M` e a cota a priori de C-114 cai (a cota a posteriori cobre 39 nós). Fonte inacessível por rota humana também fecha a linha como vão não resolvido.
 
 ## Busca de duplicata
 
-<!-- o que foi buscado, e o que foi encontrado -->
+`grep -l -E Higham research/oportunidades/OP-106*.md` só reencontrou OP-1065 e esta; origem: propostas.md de T-322 (proposta 1) e RC-T-322 achado 5 (Rump 2006). Escopo: um grep, sem denominador de ausência.
 
 ## Decisão
 

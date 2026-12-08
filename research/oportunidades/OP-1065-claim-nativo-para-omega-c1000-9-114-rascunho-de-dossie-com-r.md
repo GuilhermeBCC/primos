@@ -4,7 +4,7 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: pesquisa
-estado: em_tarefa
+estado: encerrada
 origem: pedido do dono em chat, 2026-12-07: 'Sim, levar a barra'; continua OP-1062 depois de T-320 e T-321 concluidas
 papel_alvo: agente-cientifico
 criado_em: 2026-12-07

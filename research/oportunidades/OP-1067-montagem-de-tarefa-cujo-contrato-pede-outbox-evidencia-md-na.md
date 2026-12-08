@@ -16,23 +16,23 @@ atualizado_em: 2026-12-07
 
 ## Oportunidade
 
-<!-- uma frase falseável -->
+A montagem de tarefa de claim nativo declara `outbox: evidencia.md` no plano, de modo que a allowlist congelada permita a entrega que o `FLUXO.md` §12 exige.
 
 ## Por que vale
 
-<!-- ganho concreto, e o que se perde ao não fazer -->
+T-322 entregou o rascunho em `outbox/tabelas/evidencia-rascunho.txt` por falta de `evidencia.md` na allowlist; o integrador teve de copiar bytes e conferir `rascunho_sha256` fora do caminho previsto.
 
 ## Custo estimado
 
-<!-- ordem de grandeza, e o que a torna cara -->
+Pequeno: ajuste no plano de `montar-contexto.js` ou instrução ao montador.
 
 ## Critério de morte
 
-<!-- obrigatório: a medição que faria a tarefa derivada falhar -->
+Se montar uma tarefa de claim nativo de teste com `evidencia.md` declarado ainda recusar a entrega, o defeito não está no plano e a oportunidade fecha com o achado.
 
 ## Busca de duplicata
 
-<!-- o que foi buscado, e o que foi encontrado -->
+Origem: propostas.md de T-322 (proposta 2); duplicata não buscada além da fila corrente (`oportunidades.js listar` não foi varrido por este ator).
 
 ## Decisão
 

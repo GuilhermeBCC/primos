@@ -1,0 +1,36 @@
+sementes 816; ciclos distintos 4; maior pré-período 9317
+  ciclo rep:período 20736:10466 ← 801 sementes
+  ciclo rep:período 1967872:378 ← 1 sementes
+  ciclo rep:período 839168:220 ← 13 sementes
+  ciclo rep:período 2957824:247 ← 1 sementes
+  ciclo 20736:10466: fração < p para p = 0.3, 0.5, 0.7, 0.9: 0.3059, 0.5122, 0.7050, 0.8990
+  ciclo 1967872:378: fração < p para p = 0.3, 0.5, 0.7, 0.9: 0.2778, 0.4735, 0.6693, 0.9101
+  ciclo 839168:220: fração < p para p = 0.3, 0.5, 0.7, 0.9: 0.1955, 0.4364, 0.6818, 0.8636
+  ciclo 2957824:247: fração < p para p = 0.3, 0.5, 0.7, 0.9: 0.2551, 0.4291, 0.6559, 0.9028
+  semente 71371: período 378, pré-período 62
+  semente 126744: período 220, pré-período 401
+  semente 142642: período 220, pré-período 168
+  semente 261427: período 220, pré-período 410
+  semente 277365: período 220, pré-período 440
+  semente 586206: período 220, pré-período 212
+  semente 681334: período 220, pré-período 122
+  semente 800019: período 220, pré-período 579
+  semente 887128: período 220, pré-período 486
+  semente 981996: período 220, pré-período 657
+  semente 1132457: período 220, pré-período 373
+  semente 1235664: período 220, pré-período 503
+  semente 1370087: período 220, pré-período 377
+  semente 1378006: período 220, pré-período 421
+  semente 1473234: período 247, pré-período 315
+  semente 1: período 10466, pré-período 689
+  semente 2: período 10466, pré-período 6805
+  semente 7: período 10466, pré-período 4004
+  semente 99: período 10466, pré-período 4448
+  semente 777: período 10466, pré-período 4093
+  semente 2026: período 10466, pré-período 452
+  semente 4242: período 10466, pré-período 7192
+  semente 12345: período 10466, pré-período 5938
+  semente 12545: período 10466, pré-período 3996
+  semente 999: período 10466, pré-período 7823
+  semente 2126: período 10466, pré-período 1000
+  semente 77: período 10466, pré-período 5553

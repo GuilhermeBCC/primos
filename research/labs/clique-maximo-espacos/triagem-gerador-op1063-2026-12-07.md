@@ -72,7 +72,11 @@ cobre.
 - **B:** sorteia sem repetir estado dentro de um fluxo;
 - **0:** não sorteia na execução padrão.
 
-[[CLASSIFICA]]
+**Pendente:** `classifica.js` ainda não foi rodado na versão guardada no lab.
+
+A classificação usada aqui veio de uma rodada equivalente no scratchpad da sessão, em 2026-12-07. Ela deu 23 scripts
+na classe A, 37 na B e 10 na 0, num total de 70. **Esses números não são verificados (§2.4)** até `classifica.js`
+reproduzi-los.
 
 A regeneração abaixo cobre os 22 scripts da classe A que têm relatório. O 23º, `posicoes-3d.js`, não é citado por
 nenhum `.md` do lab. Os scripts da classe B não foram regenerados: neles cada grafo sai de um fluxo que não dá a volta
@@ -97,7 +101,13 @@ entram** em nenhuma comparação abaixo.
 
 ### 3.1. Conferências contra força bruta
 
-[[CONFERENCIAS]]
+A parte 3 de `postos.saida.txt` lista as conferências de cada rodada. Nenhuma rodada `novo` tem FALHOU, exceto as
+três do `teto-limiar.js` (`novo0`, `novo1` e `novo2`). A causa é o script, não o algoritmo: os casos sorteados de
+`teto-limiar.js` trazem fixo no código o ω calculado para os grafos do gerador antigo, e os grafos novos têm outro ω.
+
+Para conferir, rodei de novo com `LCG_SEMOMEGA=1` (rodadas `calc0`, `calc1` e `calc2`), em que o script calcula ω
+nos grafos novos. As três deram PASSOU: os quatro tetos dizem "sim" em ω e "não" em ω+1 em todos os casos. As
+partes exatas (enumeração de todos os grafos até n = 7, Moon–Moser) saem idênticas nas cinco rodadas.
 
 ### 3.2. Teste de posto: o gerador antigo é uma semente como outra?
 
@@ -113,7 +123,15 @@ desvio-padrão da média √(1,25/k).
 
 Os números se agrupam pela linha em que aparecem, pelo primeiro "G(n" dela.
 
-[[POSTOS]]
+Saída (`experimentos/op1063/postos.saida.txt`, partes 1 e 2):
+
+| grupo | números | posto médio | z |
+|---|---|---|---|
+| sem G(n, p) na linha | 405 | 2,417 | −1,5 |
+| G(n, p), n < 100 | 268 | 2,427 | −1,1 |
+| G(n, p), 100 ≤ n < 146 | 136 | 2,982 | 5,0 |
+| G(n, p), n ≥ 146 | 161 | 3,168 | 7,6 |
+| agregado | 970 | 2,624 | qui² (3 gl) = 44,05; o limiar de 5% é 7,81 |
 
 **Leitura.** Abaixo de 100 vértices, e nas linhas sem G(n, p) (pior caso exato, Moon–Moser, contagens), o gerador
 antigo se comporta como uma semente qualquer. De 100 vértices em diante, os números dele saem **sistematicamente

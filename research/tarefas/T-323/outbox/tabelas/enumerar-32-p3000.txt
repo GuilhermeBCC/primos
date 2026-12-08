@@ -1,0 +1,43 @@
+ground truth: pi(10^6)=78498 (esperado 78498) OK; pi(3000)=430 (esperado 430) OK
+vetores: 32; pares (u,t1) distintos: 32; colisoes: 0
+decodificar(u,t1) devolve o vetor original nos 32: falhas 0
+faixa de u: 0..9; faixa de t1: 0..4
+primos 11<=p<=3000: 426; padroes (c3 c4 c7 c8 c15) distintos ocorridos: 32 de 32
+padroes ausentes: 0 []
+  00000: 6 primos, menor p = 1009
+  00001: 13 primos, menor p = 193
+  00010: 12 primos, menor p = 109
+  00011: 17 primos, menor p = 37
+  00100: 11 primos, menor p = 241
+  00101: 16 primos, menor p = 73
+  00110: 14 primos, menor p = 61
+  00111: 10 primos, menor p = 13
+  01000: 14 primos, menor p = 211
+  01001: 11 primos, menor p = 43
+  01010: 12 primos, menor p = 79
+  01011: 14 primos, menor p = 127
+  01100: 15 primos, menor p = 19
+  01101: 14 primos, menor p = 283
+  01110: 14 primos, menor p = 31
+  01111: 13 primos, menor p = 103
+  10000: 13 primos, menor p = 113
+  10001: 13 primos, menor p = 281
+  10010: 14 primos, menor p = 53
+  10011: 14 primos, menor p = 29
+  10100: 15 primos, menor p = 17
+  10101: 14 primos, menor p = 41
+  10110: 14 primos, menor p = 173
+  10111: 14 primos, menor p = 101
+  11000: 16 primos, menor p = 107
+  11001: 12 primos, menor p = 11
+  11010: 14 primos, menor p = 23
+  11011: 15 primos, menor p = 71
+  11100: 10 primos, menor p = 83
+  11101: 16 primos, menor p = 59
+  11110: 15 primos, menor p = 47
+  11111: 11 primos, menor p = 311
+controle: soma das contagens 426 == 426
+
+real	0m0.117s
+user	0m0.015s
+sys	0m0.046s

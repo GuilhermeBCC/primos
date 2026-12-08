@@ -22,6 +22,60 @@ ORIGEM: exploracao em chat pedida pelo Guilherme (2026-12-03 e 2026-12-07); o in
 
 Use somente o bundle. Nao leia o repositorio nem escreva fora da outbox. Se faltar contexto, registre a lacuna sem pesquisar por conta propria.
 
+
+### Dados transcritos 1 — `xp-volta-b-p3000.txt`, integral
+
+Fonte: `research/labs/curvas-elipticas-schoof/experimentos/saidas/xp-volta-b-p3000.txt`, `sha256 9f194d79ab612713cbca63fcaa9cb4431763c1585f78c83ff4c3eafc43cc7e93` (bytes do disco), 383 B, lido nesta montagem; confere com o `alvo_sha256` do sidecar `.meta.md` congelado. Transcricao verbatim abaixo (a ferramenta nao congela `.txt` sem id sob research/).
+
+```
+p=5 (fora do domínio p>=11): n=1 t1=3 t2=9 -> decodifica 13
+p=7 (fora do domínio p>=11): n=1 t1=3 t2=9 -> decodifica 13
+grafos medidos, 11<=p<=3000: 426 (52.8 s)
+  fórmula de n: falhas 0; fórmula de t_1: falhas 0; fórmula de t_2: falhas 0
+  decodificador nos valores MEDIDOS devolve p: falhas 0 []
+decodificador nos valores das FÓRMULAS, 11<=p<=1000000: 78494 primos, falhas 0
+```
+
+### Dados transcritos 2 — `xp-ida-e-volta-p5000.txt`, integral
+
+Fonte: `research/labs/curvas-elipticas-schoof/experimentos/saidas/xp-ida-e-volta-p5000.txt`, `sha256 136262d3fc638473a0787a938b7ca135920877a1a6728c0a29ef01ec0d574580` (bytes do disco), 1023 B, lido nesta montagem; confere com o `alvo_sha256` do sidecar `.meta.md` congelado. Transcricao verbatim abaixo (a ferramenta nao congela `.txt` sem id sob research/).
+
+```
+primos 5..5000: 667 grafos X_p construídos em 235.8 s
+n(p) = floor(p/12)+{0,1,1,2}: falhas 0
+t_1 = tr M contra fórmula de laços: falhas 0 []
+VOLTA A (massa no grafo): reversibilidade inconsistente em 0 grafos; p decodificado errado em 0 [] ; grafos onde a massa não decide (escalas válidas > 1): [ [ 5, [ 13, 7, 5 ] ], [ 7, [ 13, 7, 5 ] ], [ 13, [ 13, 7, 5 ] ] ]
+VOLTA B com (n, t_1..t_0): 224 classes com >1 primo; envolvendo p>=17: 223 [
+  [ 11, 17, 19 ],
+  [ 23, 29, 31, 37 ],
+  [ 41, 43 ],
+  [ 47, 53, 61 ],
+  [ 59, 67, 73 ],
+  [ 71, 79 ]
+] [ [ 5, 7, 13 ] ]
+VOLTA B com (n, t_1..t_1): 47 classes com >1 primo; envolvendo p>=17: 46 [
+  [ 29, 37 ],
+  [ 71, 79 ],
+  [ 89, 97 ],
+  [ 131, 139 ],
+  [ 173, 181 ],
+  [ 449, 457 ]
+] [ [ 5, 7, 13 ] ]
+VOLTA B com (n, t_1..t_2): 1 classes com >1 primo; envolvendo p>=17: 0 [] [ [ 5, 7, 13 ] ]
+VOLTA B com (n, t_1..t_3): 1 classes com >1 primo; envolvendo p>=17: 0 [] [ [ 5, 7, 13 ] ]
+VOLTA B com (n, t_1..t_4): 1 classes com >1 primo; envolvendo p>=17: 0 [] [ [ 5, 7, 13 ] ]
+```
+
+### Dados transcritos 3 — `xp-colisoes-n-t1-p5000.txt`, integral
+
+Fonte: `research/labs/curvas-elipticas-schoof/experimentos/saidas/xp-colisoes-n-t1-p5000.txt`, `sha256 756e585e752b75f3a705175b3e9450e230545079a4886987b0edf0434acd0a66` (bytes do disco), 707 B, lido nesta montagem; confere com o `alvo_sha256` do sidecar `.meta.md` congelado. Transcricao verbatim abaixo (a ferramenta nao congela `.txt` sem id sob research/).
+
+```
+classes com colisão (n,t1), 17<=p<=5000, pelas fórmulas: 46 ; todas são pares com diferença 8: true
+candidatos de n: p em {12n-13,12n-7,12n-5,12n+1}: confere true
+todas as colisões: [[29,37],[71,79],[89,97],[131,139],[173,181],[449,457],[491,499],[593,601],[701,709],[719,727],[743,751],[761,769],[911,919],[929,937],[1013,1021],[1163,1171],[1223,1231],[1289,1297],[1373,1381],[1559,1567],[1601,1609],[1979,1987],[2003,2011],[2129,2137],[2213,2221],[2273,2281],[2339,2347],[2381,2389],[2549,2557],[2609,2617],[2843,2851],[3011,3019],[3221,3229],[3323,3331],[3449,3457],[3491,3499],[3533,3541],[3701,3709],[3911,3919],[4019,4027],[4289,4297],[4583,4591],[4649,4657],[4751,4759],[4793,4801],[4943,4951]]
+```
+
 ## Arquivos
 
 | entidade | caminho | sha256 | finalidade | origem_estado |
@@ -59,28 +113,26 @@ Use somente o bundle. Nao leia o repositorio nem escreva fora da outbox. Se falt
 | DEC-003 | research/oportunidades/DEC-003-decisao-das-oportunidades-abertas.md | 3fd616682893f955c84b0b77a7a9ff8c9011b00237a74158cbace09c12a53b7a | Wikilink normativo de research/governanca/DECISOES.md |  |
 | research.migracao.equivalencias.v1 | research/migracao/equivalencias.md | 600d138d7d3830c0dace000c5d6614c02a750ad0f242611bc05a9b5874b78e35 | Wikilink normativo de research/migracao/MAPEAMENTO-LEGADO.md |  |
 | research.migracao.plano-brain.v1 | research/migracao/PLANO-BRAIN.md | 9e35ffd9bd393e698d94207ce1a805fca699ac1020838f9dd6f40bc69f15a620 | Wikilink normativo de research/migracao/DEC-002-regra-dos-talvez.md |  |
-| research.labs.curvas-elipticas-schoof.xp-volta-b-prova-2026-12-07-md | research/labs/curvas-elipticas-schoof/xp-volta-b-prova-2026-12-07.md | 843ce4cfcf49a2feb51277f4daae86f8fb2e0490155b6e025ae70f753c2842a5 | nota da proposicao e da prova condicional (par. 1 a 4), a ser refeita e conferida |  |
-| research.labs.curvas-elipticas-schoof.xp-ida-e-volta-2026-12-07-md | research/labs/curvas-elipticas-schoof/xp-ida-e-volta-2026-12-07.md | 38f68ee87f2b5b982b06eccee2bfab2818aba83597587ad9b2dd6b6197197ba8 | nota da ida e volta (par. 3 e contexto da volta B) |  |
-| research.labs.curvas-elipticas-schoof.fronteira-md | research/labs/curvas-elipticas-schoof/fronteira.md | a2f6c5afc3da9eb3026bbecb8ead2beb32ea14988d1d34e0bf906881ab9e98e2 | fronteira do lab (par. 6 e 7): delta alvo e precedencia de 2026-12-07 |  |
-| research.labs.curvas-elipticas-schoof.experimentos-xp-ida-e-volta-js | research/labs/curvas-elipticas-schoof/experimentos/xp-ida-e-volta.js | 0bb1ac4c6a5a19864e6a8fa655cc87027a354becd728dfb69cda5e844f1b40e1 | construirXp, tracos, legendre, ehPrimo: dependencia de require do decodificador |  |
-| research.labs.curvas-elipticas-schoof.experimentos-xp-volta-b-decodificador-js | research/labs/curvas-elipticas-schoof/experimentos/xp-volta-b-decodificador.js | 5e0ebed959099bac5a579e44ebee341851492df6bdd526ccfc7c9f525e0467f5 | decodificador e conferencia das formulas de n, t1, t2 (passo 1 da tarefa) |  |
-| research.labs.curvas-elipticas-schoof.experimentos-xp-colisoes-n-t1-js | research/labs/curvas-elipticas-schoof/experimentos/xp-colisoes-n-t1.js | fef57cddc190658796bc833103abe3b9b927e4bbae53f13ca645380ac8799fe8 | colisoes (n,t1) nos grafos medidos |  |
-| research.labs.curvas-elipticas-schoof.experimentos-saidas-xp-ida-e-volta-p5000-txt | research/labs/curvas-elipticas-schoof/experimentos/saidas/xp-ida-e-volta-p5000.txt | 136262d3fc638473a0787a938b7ca135920877a1a6728c0a29ef01ec0d574580 | saida arquivada: n por primo ate 5000 |  |
-| research.labs.curvas-elipticas-schoof.experimentos-saidas-xp-volta-b-p3000-txt | research/labs/curvas-elipticas-schoof/experimentos/saidas/xp-volta-b-p3000.txt | 9f194d79ab612713cbca63fcaa9cb4431763c1585f78c83ff4c3eafc43cc7e93 | saida arquivada do decodificador ate 3000 |  |
-| research.labs.curvas-elipticas-schoof.experimentos-saidas-xp-colisoes-n-t1-p5000-txt | research/labs/curvas-elipticas-schoof/experimentos/saidas/xp-colisoes-n-t1-p5000.txt | 756e585e752b75f3a705175b3e9450e230545079a4886987b0edf0434acd0a66 | saida arquivada das colisoes (n,t1) ate 5000 |  |
-| research.labs.curvas-elipticas-schoof.experimentos-saidas-xp-ida-e-volta-p5000-txt-meta-md | research/labs/curvas-elipticas-schoof/experimentos/saidas/xp-ida-e-volta-p5000.txt.meta.md | 111ff7fa98be436e1b9b1cc0f30f6a3bad9eeaba56f58c4e9434357d602afc77 | sidecar com sha256 declarado da saida |  |
-| research.labs.curvas-elipticas-schoof.experimentos-saidas-xp-volta-b-p3000-txt-meta-md | research/labs/curvas-elipticas-schoof/experimentos/saidas/xp-volta-b-p3000.txt.meta.md | 7c0c8da02819b200d63345d298c1cfd43a9ef888be456e7c85fe31a6f5d3b6a0 | sidecar com sha256 declarado da saida |  |
-| research.labs.curvas-elipticas-schoof.experimentos-saidas-xp-colisoes-n-t1-p5000-txt-meta-md | research/labs/curvas-elipticas-schoof/experimentos/saidas/xp-colisoes-n-t1-p5000.txt.meta.md | 43055b63f4da454e9535f553701cd4668a869c3e8c5e2735e58f4a4cb14789aa | sidecar com sha256 declarado da saida |  |
+| research.labs.curvas-elipticas-schoof.xp-volta-b-prova-2026-12-07 | research/labs/curvas-elipticas-schoof/xp-volta-b-prova-2026-12-07.md | 843ce4cfcf49a2feb51277f4daae86f8fb2e0490155b6e025ae70f753c2842a5 | nota da proposicao e da prova condicional (par. 1 a 4), a ser refeita e conferida |  |
+| research.labs.curvas-elipticas-schoof.xp-ida-e-volta-2026-12-07 | research/labs/curvas-elipticas-schoof/xp-ida-e-volta-2026-12-07.md | 38f68ee87f2b5b982b06eccee2bfab2818aba83597587ad9b2dd6b6197197ba8 | nota da ida e volta (par. 3 e contexto da volta B) |  |
+| research.labs.curvas-elipticas-schoof.fronteira | research/labs/curvas-elipticas-schoof/fronteira.md | a2f6c5afc3da9eb3026bbecb8ead2beb32ea14988d1d34e0bf906881ab9e98e2 | fronteira do lab (par. 6 e 7): delta alvo e precedencia de 2026-12-07 |  |
+| research.labs.curvas-elipticas-schoof.experimentos.xp-ida-e-volta | research/labs/curvas-elipticas-schoof/experimentos/xp-ida-e-volta.js | 0bb1ac4c6a5a19864e6a8fa655cc87027a354becd728dfb69cda5e844f1b40e1 | construirXp, tracos, legendre, ehPrimo: dependencia de require do decodificador |  |
+| research.labs.curvas-elipticas-schoof.experimentos.xp-volta-b-decodificador | research/labs/curvas-elipticas-schoof/experimentos/xp-volta-b-decodificador.js | 5e0ebed959099bac5a579e44ebee341851492df6bdd526ccfc7c9f525e0467f5 | decodificador e conferencia das formulas de n, t1, t2 (passo 1 da tarefa) |  |
+| research.labs.curvas-elipticas-schoof.experimentos.xp-colisoes-n-t1 | research/labs/curvas-elipticas-schoof/experimentos/xp-colisoes-n-t1.js | fef57cddc190658796bc833103abe3b9b927e4bbae53f13ca645380ac8799fe8 | colisoes (n,t1) nos grafos medidos |  |
+| research.labs.curvas-elipticas-schoof.experimentos.saidas.xp-ida-e-volta-p5000 | research/labs/curvas-elipticas-schoof/experimentos/saidas/xp-ida-e-volta-p5000.txt.meta.md | 111ff7fa98be436e1b9b1cc0f30f6a3bad9eeaba56f58c4e9434357d602afc77 | sidecar com sha256 declarado da saida |  |
+| research.labs.curvas-elipticas-schoof.experimentos.saidas.xp-volta-b-p3000 | research/labs/curvas-elipticas-schoof/experimentos/saidas/xp-volta-b-p3000.txt.meta.md | 7c0c8da02819b200d63345d298c1cfd43a9ef888be456e7c85fe31a6f5d3b6a0 | sidecar com sha256 declarado da saida |  |
+| research.labs.curvas-elipticas-schoof.experimentos.saidas.xp-colisoes-n-t1-p5000 | research/labs/curvas-elipticas-schoof/experimentos/saidas/xp-colisoes-n-t1-p5000.txt.meta.md | 43055b63f4da454e9535f553701cd4668a869c3e8c5e2735e58f4a4cb14789aa | sidecar com sha256 declarado da saida |  |
 
 ## Exclusoes
 
 | caminho | motivo |
 |---|---|
+| research/labs/curvas-elipticas-schoof/experimentos/saidas/xp-volta-b-p3000.txt, xp-ida-e-volta-p5000.txt, xp-colisoes-n-t1-p5000.txt | congelados por transcricao integral em Dados transcritos 1 a 3 de Instrucoes (sem id sob research/, a porta de fonte nao os aceita); os sidecars .meta.md com alvo_sha256 entram em Arquivos |
 | research/labs/curvas-elipticas-schoof/lab.md, fronteira.log.md, lab.log.md, xp-*.log.md | lab.md e historicos nao listados em ENTRADAS; os .log.md so guardam o porque das edicoes e nao entram no argumento |
 | research/labs/curvas-elipticas-schoof/ponte-inversivel-2026-12-03.md e ponte-isogenias-2026-12-03.md (+ .log.md) | notas de ponte anteriores; nao listadas em ENTRADAS |
 | research/labs/curvas-elipticas-schoof/experimentos/grafo-supersingular-inverso.js, ponte-isogenias.js, ressonancia-prevista-por-anel.js e saidas/ (grafo-supersingular-p200, ponte-isogenias-p600, ressonancia-prevista-p3000, e os .meta.log.md) | experimentos de outras linhas do lab, nao listados em ENTRADAS |
 | research/oportunidades/OP-1072* | citada em ORIGEM, nao em ENTRADAS; o fato relevante (falta de tarefa e de RC formal) esta na nota par. 3c |
-| research/revisoes/ (RC sobre esta linha) | nao existe RC formal anterior (a nota par. 3b/3c so relata); nao ha o que congelar |
+| research/revisoes/ (RC sobre esta linha) | leitura: `ls research/revisoes | grep -i -E "schoof|isogen"` deu zero RC sobre esta linha (811 arquivos listados; sem controle positivo, so lista); a nota par. 3b/3c so relata os pareceres |
 | fontes externas: Goren-Love (math.mcgill.ca/goren/PAPERSpublic/RISAT.pdf), Ghantous arXiv:2101.08761, Gross 1987 | nao congeladas: a leitura e o passo 3 da tarefa |
 
 ## Referencias nao resolvidas

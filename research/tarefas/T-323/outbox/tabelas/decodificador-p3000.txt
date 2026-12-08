@@ -1,0 +1,6 @@
+p=5 (fora do domínio p>=11): n=1 t1=3 t2=9 -> decodifica 13
+p=7 (fora do domínio p>=11): n=1 t1=3 t2=9 -> decodifica 13
+grafos medidos, 11<=p<=3000: 426 (29.3 s)
+  fórmula de n: falhas 0; fórmula de t_1: falhas 0; fórmula de t_2: falhas 0
+  decodificador nos valores MEDIDOS devolve p: falhas 0 []
+decodificador nos valores das FÓRMULAS, 11<=p<=1000000: 78494 primos, falhas 0

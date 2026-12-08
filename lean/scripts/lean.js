@@ -148,7 +148,8 @@ function verificar() {
     for (const r of resultados) {
       for (const m of msgs) {
         const d = String(m.data);
-        if (d.startsWith(`${r.teorema} :`)) r.enunciado = d.trim();
+        // `#check @T` imprime `T.{u_1} : tipo` quando T tem universos, e `T : tipo` quando nao tem.
+        if (d.startsWith(`${r.teorema} :`) || d.startsWith(`${r.teorema}.{`)) r.enunciado = d.trim();
         const eixos = new RegExp(`^'${r.teorema.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}' (depends on axioms: \\[(.*?)\\]|does not depend on any axioms)`).exec(d);
         if (eixos) r.axiomas = eixos[2] === undefined ? [] : eixos[2].split(",").map((s) => s.trim()).filter(Boolean);
       }

@@ -4,14 +4,14 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-323
-estado_operacional: criada
+estado_operacional: montando_contexto
 papel: agente-cientifico
 lab: curvas-elipticas-schoof
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: A tarefa falha se ocorrer qualquer uma destas: (1) o decodificador, reexecutado, nao devolver p em algum grafo medido com 11<=p<=3000; (2) a formula de t1 ou de t2 derivada de F3 divergir de tr M ou tr M^2 medidos em algum primo 11<=p<=3000; (3) a leitura de F1, F2 ou F3 numa fonte mostrar normalizacao diferente da usada (por exemplo outro peso para h(-3), h(-4) ou para H_p(0)) de modo que a algebra do decodificador nao feche; (4) a enumeracao dos 32 vetores achar dois vetores distintos com o mesmo (u,t1).
 criado_em: 2026-12-08T15:22:01.726Z
-atualizado_em: 2026-12-08T15:22:01.726Z
+atualizado_em: 2026-12-08T15:23:09.603Z
 ---
 
 # T-323 — Volta B: o polinomio caracteristico do grafo supersingular de 2-isogenias X_p determina p (proposicao condicional e decodificador explicito)

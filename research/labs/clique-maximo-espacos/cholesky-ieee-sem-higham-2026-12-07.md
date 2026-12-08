@@ -4,7 +4,7 @@ tipo_documento: estudo.relatorio
 estado_documental: rascunho
 autoria: Guilherme Farias Lima
 criado_em: 2026-12-07
-atualizado_em: 2026-12-07
+atualizado_em: 2026-12-08
 tipo_enunciado: tese_argumentativa
 estado_epistemico: em_teste
 rigor: R1
@@ -35,8 +35,13 @@ número novo; tira uma condição do teto 114 de C1000.9 ([[research/labs/clique
   - §21.3.2.33 Math.sqrt `[LIDO — completa]`: "Return 𝔽(the square root of ℝ(n))"; sqrt **não** está na lista de
     funções *implementation-approximated* da nota de §21.3.2 `[LIDO — completa]`.
   - §25.1.3.14/.17 `[LIDO — completas]`: Float64Array guarda e devolve o binary64 sem alteração (fora NaN).
-  - FMA/contração: **não** lido o texto dos operadores aditivo e multiplicativo; o que foi lido define cada operação
-    separada. Fica como hipótese **(E)** abaixo, junto com "o motor (Node) cumpre a norma".
+  - FMA/contração (lido por subagente em 2026-12-08, página `ecmascript-language-expressions.html`):
+    §13.7.1, §13.8.2.1, §13.15.2, §13.15.3 e §13.15.4 `[LIDO — completas]`. `s -= a * b` avalia o lado direito
+    até um valor ("Let rightValue be ? GetValue(rightRef)", §13.15.4) e só depois aplica Number::subtract
+    ("Return operation(leftNumber, rightNumber)", §13.15.3). Nenhum texto lido permite fundir, contrair ou usar
+    precisão estendida; a busca por essas palavras não cobriu a página inteira (o subagente não leu §13.1 a §13.2.6).
+  - Então a norma pede exatamente o modelo da §1. O que sobra é **(E)**: o motor (Node v26.7.0) cumpre a norma.
+    Isso é hipótese de ambiente, como em toda prova computacional; os controles da §4 a conferem por amostra.
 
 ## 1. Modelo
 
@@ -85,13 +90,33 @@ A parte de μ tem norma ≤ n·X·μ·(n + max l̂_jj). Somando, ‖E‖₂ ≤ 
 λ_max(M̃) = d̂ + 1 − λ_min(Ã). E para um clique K de G[S] com k vértices, x = 1_K/√k dá
 xᵀM̃x = (1/k)·k² = k, porque todo par de K é aresta ou diagonal; logo ω ≤ λ_max(M̃). ∎
 
-## 4. O que falta (não feito; o limite de uso da sessão chegou aqui)
+## 4. A conta nos nós reais (2026-12-08)
 
-1. **Script** `experimentos/cholesky-ieee-cota.js`: para cada limiar a + 1 que aparece em `rodada-alvo115.tsv` nos
-   nós `theta`, calcular t̂ e d̂ como o código calcula, o maior m do nível, B com s = u, e a folga a + 1 − (d̂ + 1 + B)
-   em racional exato (BigInt). Também: o maior s para o qual a folga continua positiva, e um teste de que `Math.sqrt`
-   deste Node arredonda certo numa amostra, conferido em BigInt. `[hipótese]` a folga é da ordem de 1e-4 e B da ordem
-   de 1e-8, pela conta de T-320; não recalculado aqui.
-2. **Ler** os operadores aditivo e multiplicativo da ECMA-262 para fechar (E) quanto à contração.
-3. **Barra:** tarefa a partir de OP-1066, `agente-cientifico` confere a prova e o script, `revisor-critico` tenta
-   refutar, `revisor-integrador` confere e emenda C-114 (de H1–H3 para H2, H3 e (E)) pelo rito da `FLUXO.md` §12.
+**Fonte de todo número desta seção:** `node experimentos/cholesky-ieee-cota.js` (Node v26.7.0), saída em
+`experimentos/arvore-c1000/cholesky-ieee-cota.saida.txt`, conferida em racional exato (BigInt).
+
+- **Níveis.** Os nós theta de `rodada-alvo115.tsv` estão em dois níveis: a = 113, com 619 nós e maior |S| = 809;
+  a = 112, com 47819 nós e maior |S| = 771. A cota B cresce com n, então o maior |S| do nível cobre todo o nível.
+- **Folga contra cota**, com s = u:
+
+| nível | L = a + 1 | d̂ = fl(−1 + t̂) | folga L − (d̂ + 1) | B | folga / B |
+|---|---|---|---|---|---|
+| a = 112 | 113 | 111.999887 | 1.130000e-4 | 7.410742e-9 | 1.5248e+4 |
+| a = 113 | 114 | 112.999886 | 1.140000e-4 | 8.231095e-9 | 1.3850e+4 |
+
+- **Folga para a raiz.** A conta continua valendo se `Math.sqrt` errar até s = 2^-31 relativo (k = 31 nos dois
+  níveis), muito acima do 2^-53 que a norma exige.
+- **Controles de (E).**
+  - `Math.sqrt` arredondou certo em 200008 valores (expoente de −70 a 19, mais 8 bordas, semente 20261208): 0 fora.
+  - `a·b − c` com a·b = 1 − 2^-54 deu 0 (separado) nas 5e6 chamadas, depois de o laço esquentar no compilador
+    otimizador: 0 contrações.
+- **Conferência cruzada.** A razão 1.3850e+4 do nível 113 fica perto do "≥ 1.387e+4" da T-320 (cota a priori
+  do Higham). A diferença vem dos fatores a mais da prova própria (raiz e subnormal).
+
+**Leitura.** Se a prova da §3 sobreviver à crítica, H1 sai de C-114. No lugar fica (E), a conformidade do Node à
+ECMA-262, conferida por amostra. H2 e H3 seguem como estão.
+
+## 5. O que falta
+
+1. **Barra:** tarefa a partir de OP-1066. `agente-cientifico` confere a prova e o script, `revisor-critico` tenta
+   refutar, `revisor-integrador` confere e emenda C-114 (de H1–H3 para (E), H2, H3) pelo rito da `FLUXO.md` §12.

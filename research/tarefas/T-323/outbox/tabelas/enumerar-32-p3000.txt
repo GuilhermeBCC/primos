@@ -38,6 +38,6 @@ padroes ausentes: 0 []
   11111: 11 primos, menor p = 311
 controle: soma das contagens 426 == 426
 
-real	0m0.117s
-user	0m0.015s
-sys	0m0.046s
+real	0m0.089s
+user	0m0.000s
+sys	0m0.015s

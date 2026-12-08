@@ -49,6 +49,11 @@
     "legado:mertens-oraculo": "node lib/legado-cmd.js legacy/labs/mertens_oscilacao_segunda_ordem/codigo/pesquisa-oraculo-exato.js",
     "legado:mertens-nulos": "node lib/legado-cmd.js legacy/labs/mertens_oscilacao_segunda_ordem/codigo/pesquisa-gerar-nulos.js",
     "legado:mertens-confirmar": "node lib/legado-cmd.js legacy/labs/mertens_oscilacao_segunda_ordem/codigo/pesquisa-confirmar-preditor.js",
+    "lean:preparar": "node lean/scripts/lean.js preparar",
+    "lean:build": "node lean/scripts/lean.js build",
+    "lean:verificar": "node lean/scripts/lean.js verificar",
+    "lean:controle": "node lean/scripts/lean.js controle",
+    "lean:inventario": "node lean/scripts/lean.js inventario",
     "start": "node server.js",
     "table": "node gerar-tabela.js"
   }

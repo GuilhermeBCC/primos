@@ -34,6 +34,8 @@ function decodificar(n, t1, t2) {
   return { p: 12 * n + 1 - 8 * c3 - 6 * c4, valido };
 }
 
+// [T-323] unica mudanca em relacao ao original do lab: o corpo abaixo foi movido para principal() e roda sob require.main===module (portao CODIGO_SEM_INTERFACE); a logica e identica.
+function principal() {
 // (1) e (2): grafos medidos
 let nG = 0, fN = 0, fT1 = 0, fT2 = 0, fDec = 0; const ex = [];
 const t0 = Date.now();
@@ -53,3 +55,6 @@ console.log(`  decodificador nos valores MEDIDOS devolve p: falhas ${fDec}`, ex)
 let nF = 0, fF = 0;
 for (let p = 11; p <= PF; p += 2) { if (!ehPrimo(p)) continue; nF++; const F = formulas(p), d = decodificar(Math.round(F.n), Math.round(F.t1), Math.round(F.t2)); if (d.p !== p || !d.valido) fF++; }
 console.log(`decodificador nos valores das FÓRMULAS, 11<=p<=${PF}: ${nF} primos, falhas ${fF}`);
+}
+module.exports = { formulas, decodificar };
+if (require.main === module) principal();

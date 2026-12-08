@@ -1,0 +1,11 @@
+TSV tsv-sintetico.tsv: 75314 linhas; nós theta por nível a: a=112: 47819 nós, maior |S| 771; a=113: 619 nós, maior |S| 809
+NIVEL a=112 L=113 n=771: t̂=112.999887 d̂=111.999887 folga L−(d̂+1)=1.130000e-4 B(s=2^-53)=7.410742e-9 razão folga/B=1.5248e+4 OK | maior s=2^-k que ainda cobre: k=31
+NIVEL a=113 L=114 n=809: t̂=113.999886 d̂=112.999886 folga L−(d̂+1)=1.140000e-4 B(s=2^-53)=8.231095e-9 razão folga/B=1.3850e+4 OK | maior s=2^-k que ainda cobre: k=31
+SQRT 200008 valores (expoente de -70 a 19, mais 8 bordas; semente 20261208): 0 fora do arredondamento correto
+FMA 5e6 chamadas quentes de a·b − c: 0 resultados fundidos (esperado 0); primeira chamada 0
+Node v26.7.0
+RESULTADO OK: a folga cobre B em todo nível, e os controles passaram
+
+real	0m0.662s
+user	0m0.000s
+sys	0m0.015s

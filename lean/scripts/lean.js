@@ -7,6 +7,7 @@
  *   node lean/scripts/lean.js build                 lake build do projeto
  *   node lean/scripts/lean.js verificar             build + varredura de fonte + #print axioms; grava lean/verificacao.json
  *   node lean/scripts/lean.js inventario            triagem dos claims C-NNN para formalizacao; grava lean/INVENTARIO.md
+ *   node lean/scripts/lean.js controle              controle negativo: um teorema com `sorry` TEM de reprovar em `verificar`
  *
  * Contrato do `verificar` (e o que ele NAO garante): ver lean/README.md, secao "O que a verificacao prova".
  * Esta ferramenta nao e ferramenta do fluxo de pesquisa (`research/ferramentas/`) e nao integra nada na
@@ -119,7 +120,8 @@ function varrerFonte(arquivo) {
   const src = removerComentarios(fs.readFileSync(arquivo, "utf8"));
   return PROIBIDOS.filter(([re]) => re.test(src)).map(([, nome]) => nome);
 }
-function lerRegistro() { return JSON.parse(fs.readFileSync(path.join(LEAN_DIR, "registro.json"), "utf8")); }
+// PRIMOS_LEAN_REGISTRO existe para o controle negativo (um teorema com `sorry` tem de falhar), nao para uso corrente.
+function lerRegistro() { return JSON.parse(fs.readFileSync(process.env.PRIMOS_LEAN_REGISTRO || path.join(LEAN_DIR, "registro.json"), "utf8")); }
 const arquivoDoModulo = (m) => path.join(LEAN_DIR, ...m.split(".")) + ".lean";
 
 function verificar() {
@@ -148,8 +150,8 @@ function verificar() {
     for (const r of resultados) {
       for (const m of msgs) {
         const d = String(m.data);
-        // `#check @T` imprime `T.{u_1} : tipo` quando T tem universos, e `T : tipo` quando nao tem.
-        if (d.startsWith(`${r.teorema} :`) || d.startsWith(`${r.teorema}.{`)) r.enunciado = d.trim();
+        // `#check @T` imprime `T : tipo`, ou `@T : tipo` quando T tem argumentos implicitos.
+        if (d.startsWith(`${r.teorema} :`) || d.startsWith(`@${r.teorema} :`)) r.enunciado = d.trim();
         const eixos = new RegExp(`^'${r.teorema.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}' (depends on axioms: \\[(.*?)\\]|does not depend on any axioms)`).exec(d);
         if (eixos) r.axiomas = eixos[2] === undefined ? [] : eixos[2].split(",").map((s) => s.trim()).filter(Boolean);
       }
@@ -219,7 +221,10 @@ function inventario() {
     const texto = fs.readFileSync(arq, "utf8");
     const f = frontMatter(texto);
     const h1 = /^#\s+(.+)$/m.exec(texto.replace(/^---[\s\S]*?\r?\n---/, ""));
-    const titulo = (h1 ? h1[1] : "").replace(new RegExp(`^${id}\\s*[—-]\\s*`), "").replace(/\|/g, "/").slice(0, 110);
+    // O enunciado curto e a linha que segue `> [!afirmacao]`; o H1 dos dossies legados e so "Dossie preparado".
+    const aff = /^> \[!afirmacao\][^\n]*\n> ([^\n]+)/m.exec(texto);
+    const bruto = aff && !/^Evid[eê]ncia:/.test(aff[1]) ? aff[1] : (h1 ? h1[1] : "");
+    const titulo = bruto.replace(/\*\*/g, "").replace(new RegExp(`^${id}\\s*[—-]\\s*`), "").replace(/\|/g, "/").slice(0, 130);
     let classe = POR_TIPO[f.tipo_enunciado] || "?";
     if (f.estado_epistemico === "retratado") classe = "X";
     linhas.push({ id, titulo, tipo: f.tipo_enunciado || "?", estado: f.estado_epistemico || "?", rigor: f.rigor || "?", classe, lean: emLean.get(id) });
@@ -244,6 +249,28 @@ function inventario() {
   console.log(`lean/INVENTARIO.md gravado: ${linhas.length} claims; por classe ${JSON.stringify(cont)}; com Lean ${comLean}`);
 }
 
+// ---------------------------------------------------------------- controle negativo
+// Sem este controle, "verificacao ok" nao distingue "nao ha sorry" de "o instrumento nao esta olhando" (AGENTS.md §2.10).
+function controle() {
+  const dir = path.join(LEAN_DIR, "Primos", "Controle");
+  const reg = path.join(LEAN_DIR, ".lake", "registro-controle.json");
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, "ComSorry.lean"), "import Mathlib\ntheorem controle_com_sorry : (1 : ℕ) = 2 := by sorry\n");
+  fs.writeFileSync(reg, JSON.stringify({ teoremas: [{ teorema: "controle_com_sorry", modulo: "Primos.Controle.ComSorry", claim: null, origem: "controle" }] }));
+  const guarda = path.join(LEAN_DIR, "verificacao.json");
+  const antes = fs.existsSync(guarda) ? fs.readFileSync(guarda) : null;
+  let r;
+  try { r = rodar(process.execPath, [__filename, "verificar"], { env: { ...process.env, PRIMOS_LEAN_REGISTRO: reg } }); }
+  finally {
+    fs.rmSync(dir, { recursive: true, force: true }); fs.rmSync(reg, { force: true });
+    if (antes) fs.writeFileSync(guarda, antes); else fs.rmSync(guarda, { force: true });
+  }
+  const pegou = r.rc === 1 && /sorryAx/.test(r.out) && /fonte contem sorry/.test(r.out);
+  console.log(r.out.trim().split("\n").slice(-3).join("\n"));
+  console.log(pegou ? "CONTROLE OK: o teorema com sorry foi reprovado (rc=1, sorryAx e varredura de fonte)." : "CONTROLE FALHOU: o teorema com sorry NAO foi reprovado; a verificacao nao vale.");
+  process.exit(pegou ? 0 : 1);
+}
+
 // ---------------------------------------------------------------- main
 const [cmd, ...resto] = process.argv.slice(2);
 switch (cmd) {
@@ -251,7 +278,8 @@ switch (cmd) {
   case "build": process.exit(build(true).rc); break;
   case "verificar": verificar(); break;
   case "inventario": inventario(); break;
+  case "controle": controle(); break;
   default:
-    console.error("uso: lean.js <preparar [--baixar]|build|verificar|inventario>");
+    console.error("uso: lean.js <preparar [--baixar]|build|verificar|inventario|controle>");
     process.exit(2);
 }

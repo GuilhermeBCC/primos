@@ -4,6 +4,7 @@
 // u = c4 + 2 c3 + 2 c7 + 4 c15 ; t1 = c8 + 2 c7 + c4   (passos 2 e 4 da prova; formulas de F3)
 'use strict';
 const PMAX = Number(process.argv[2] || 3000);
+function principal() {
 // Ground truth: pi(10^6) = 78498 (AGENTS-papel sec. 3), pi(3000) = 430
 function crivo(N) { const s = new Uint8Array(N + 1); s[0] = s[1] = 1; for (let i = 2; i * i <= N; i++) if (!s[i]) for (let j = i * i; j <= N; j += i) s[j] = 1; return s; }
 const S = crivo(1000000); let pi6 = 0; for (let i = 2; i <= 1000000; i++) if (!S[i]) pi6++;
@@ -37,3 +38,6 @@ console.log(`padroes ausentes: ${ausentes.length} ${JSON.stringify(ausentes)}`);
 for (const k of [...cont.keys()].sort()) console.log(`  ${k}: ${cont.get(k)} primos, menor p = ${menor.get(k)}`);
 // controle: soma das contagens = np
 console.log(`controle: soma das contagens ${[...cont.values()].reduce((a, b) => a + b, 0)} == ${np}`);
+}
+module.exports = { principal };
+if (require.main === module) principal();

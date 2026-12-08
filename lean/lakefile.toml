@@ -16,5 +16,7 @@ name = "mathlib"
 scope = "leanprover-community"
 rev = "v4.34.0-rc2"
 
+# `Primos.+` compila todo submodulo: modulo novo entra no build sem editar Primos.lean.
 [[lean_lib]]
 name = "Primos"
+globs = ["Primos", "Primos.+"]

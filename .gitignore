@@ -54,3 +54,13 @@ dp_pool/
 Thumbs.db
 *.swp
 *~
+
+# === Saida de ferramentas de navegador e residuos de criacao de tarefa na raiz ===
+# `.playwright-mcp/` e log de console/pagina do MCP do Playwright (2026-08-02); nao e conhecimento.
+# `/T-NNN/` na raiz e a lease de `tarefas.js create` quando falta `--root research/tarefas`: vazia e transiente.
+/.playwright-mcp/
+/T-[0-9][0-9][0-9]/
+
+# === Projeto Lean: o codigo-fonte versiona, o build e o Mathlib baixado nao ===
+/lean/.lake/
+/lean/build/

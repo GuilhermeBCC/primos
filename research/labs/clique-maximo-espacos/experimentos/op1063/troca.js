@@ -19,14 +19,11 @@
 const Module = require('module'), fs = require('fs'), path = require('path');
 const DIR = path.resolve(process.env.LCG_DIR), SAL = (Math.imul(Number(process.env.LCG_SALT || 0), 0x9E3779B9)) >>> 0;
 globalThis.__mb = a => { let z = (a + SAL) >>> 0; z = Math.imul(z ^ (z >>> 15), z | 1); z ^= z + Math.imul(z ^ (z >>> 7), z | 61); return ((z ^ (z >>> 14)) >>> 0) / 4294967296; };
-const RA = /\(\s*([A-Za-z_$][\w$]*)\s*=\s*\(\s*\1\s*\*\s*1103515245\s*\+\s*12345\s*\)\s*%\s*2147483648\s*\)\s*\/\s*2147483648/g;
-const RB = /([A-Za-z_$][\w$]*)\s*=\s*\(\s*\1\s*\*\s*1103515245\s*\+\s*12345\s*\)\s*%\s*2147483648\s*;\s*return\s+\1\s*\/\s*2147483648\s*;/g;
+const { troca } = require('./regex-troca.js');
 const orig = Module.prototype._compile;
 Module.prototype._compile = function (src, file) {
   if (path.resolve(path.dirname(file)) === DIR) {
-    let a = 0, b = 0;
-    src = src.replace(RA, (m, v) => { a++; return `__mb(${v} = (${v} + 0x6D2B79F5) >>> 0)`; });
-    src = src.replace(RB, (m, v) => { b++; return `${v} = (${v} + 0x6D2B79F5) >>> 0; return __mb(${v});`; });
+    const r = troca(src), a = r.a, b = r.b; src = r.src;
     if (process.env.LCG_SEMOMEGA) { let q = 0; src = src.replace(/(aleatorio\(\d+, [\d.]+, [^)]+\)), \d+\]/g, (m, x) => { q++; return x + ', null]'; }); process.stderr.write(`[troca] omega fixo trocado por null em ${q} casos\n`); }
     const resto = (src.match(/1103515245/g) || []).length;
     process.stderr.write(`[troca] ${path.basename(file)} formaA=${a} formaB=${b} resto=${resto}\n`);

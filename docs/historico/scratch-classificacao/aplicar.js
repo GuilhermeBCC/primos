@@ -4,8 +4,8 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
-const { parseOwnershipFile } = require('../research/ferramentas/propriedade.js');
-const { parseMarkdownFile } = require('../research/ferramentas/metadata');
+const { parseOwnershipFile } = require('../../../research/ferramentas/propriedade.js');
+const { parseMarkdownFile } = require('../../../research/ferramentas/metadata');
 const { classificar, RAIZ } = require('./classificar.js');
 
 const DATA = '2026-08-31';
@@ -29,7 +29,7 @@ function montarBloco(c) {
 }
 
 function main() {
-  const man = parseOwnershipFile('../research/migracao/propriedade.md');
+  const man = parseOwnershipFile('../../../research/migracao/propriedade.md');
   const linhagens = man.records.filter((r) => (r.fase === 'preparada' || r.fase === 'validada') && r.destino
     && !/^C-\d+$/.test(r.entidade) && !/^R-\d+$/.test(r.entidade));
 

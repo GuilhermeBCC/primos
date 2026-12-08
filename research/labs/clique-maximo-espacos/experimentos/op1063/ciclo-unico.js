@@ -20,4 +20,4 @@ for (const k of ciclos.keys()) { const [rep, lam] = k.split(':').map(Number); le
   for (let i = 0; i < lam; i++) { x = f(x); [0.3, 0.5, 0.7, 0.9].forEach((p, j) => { if (x / 2147483648 < p) fr[j]++; }); }
   console.log(`  ciclo ${k}: fração < p para p = 0.3, 0.5, 0.7, 0.9: ${fr.map(c => (c / lam).toFixed(4)).join(', ')}`); }
 // sementes que caem nos ciclos curtos, e as sementes nomeadas nos scripts
-for (const s of sementes) { const r = brent(s); if (r.lam !== 10466 || [1, 2, 7, 99, 777, 2026, 4242, 12345, 12545, 999, 2126, 77].includes(s)) console.log(`  semente ${s}: período ${r.lam}, pré-período ${r.mu}`); }
+for (const s of sementes) { const r = brent(s); if (r.lam !== 10466 || [1, 2, 7, 99, 777, 2026, 2027, 2028, 2029, 2030, 4242, 12345, 12545, 999, 2126, 77].includes(s)) console.log(`  semente ${s}: período ${r.lam}, pré-período ${r.mu}`); }

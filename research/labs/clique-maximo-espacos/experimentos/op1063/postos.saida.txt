@@ -1,123 +1,137 @@
-# Parte 1. Teste de posto por script
-aglomerados-log              variáveis=  24 posto médio=2.40 hist=0/14/10/0 linhas desalinhadas=0
-aresta-cliques-maximais      variáveis=  95 posto médio=2.19 hist=24/36/19/16 linhas desalinhadas=0
-arestas-ordenadas            variáveis=  60 posto médio=3.33 hist=5/6/12/37 linhas desalinhadas=1
-busca-padroes-conferencia    variáveis=  89 posto médio=2.67 hist=20/19/17/33 linhas desalinhadas=0
-busca-por-metades            variáveis=  48 posto médio=2.51 hist=6/18/8/16 linhas desalinhadas=2
-conferir-a5-bitset           variáveis=  10 posto médio=2.20 hist=0/8/2/0 linhas desalinhadas=0
-contador-aglomerados         variáveis=  48 posto médio=2.48 hist=12/14/9/13 linhas desalinhadas=0
-cores-herdadas               variáveis=  63 posto médio=2.38 hist=14/22/13/14 linhas desalinhadas=0
-cores-herdadas-grande        variáveis=  98 posto médio=2.40 hist=25/29/21/23 linhas desalinhadas=0
-descida-tempo                variáveis=  31 posto médio=2.81 hist=4/9/5/13 linhas desalinhadas=5
-dobra-cores                  variáveis=  33 posto médio=2.88 hist=5/6/9/13 linhas desalinhadas=1
-dobra-local                  variáveis=  71 posto médio=2.73 hist=9/19/21/22 linhas desalinhadas=0
-dobra-local-bits             variáveis=  54 posto médio=2.86 hist=3/17/13/21 linhas desalinhadas=0
-formula-arestas-indep        variáveis=   0 posto médio=- hist=0/0/0/0 linhas desalinhadas=0
-limite-vizinhos-comuns       variáveis=  16 posto médio=3.09 hist=0/5/2/9 linhas desalinhadas=0
-matriz-arvore                variáveis=  15 posto médio=3.00 hist=0/3/7/5 linhas desalinhadas=0
-matrizes-passos              variáveis=  10 posto médio=2.15 hist=3/3/3/1 linhas desalinhadas=0
-motzkin-straus-ordem         variáveis=  73 posto médio=2.43 hist=13/19/27/14 linhas desalinhadas=0
-pior-caso                    variáveis=  38 posto médio=2.59 hist=5/9/15/9 linhas desalinhadas=0
-pior-caso-passos             variáveis=  38 posto médio=2.28 hist=12/11/6/9 linhas desalinhadas=0
-teto-limiar                  variáveis=  49 posto médio=3.32 hist=4/5/10/30 linhas desalinhadas=1
-vertice-livre-de-quadrado    variáveis=   7 posto médio=3.57 hist=0/0/3/4 linhas desalinhadas=0
-AGREGADO variáveis=970 posto médio=2.624 (esperado 2,5; dp da média 0.036) hist=164/272/232/302 qui²(3 gl)=44.05 (5%: 7,81)
+# Parte 1. Teste de posto por script (todos os números do script)
+aglomerados-log              variáveis=  24 posto médio=2.40 linhas desalinhadas=0
+aresta-cliques-maximais      variáveis=  95 posto médio=2.19 linhas desalinhadas=0
+arestas-ordenadas            variáveis=  60 posto médio=3.33 linhas desalinhadas=1
+busca-padroes-conferencia    variáveis=  89 posto médio=2.67 linhas desalinhadas=0
+busca-por-metades            variáveis=  48 posto médio=2.51 linhas desalinhadas=2
+conferir-a5-bitset           variáveis=  10 posto médio=2.20 linhas desalinhadas=0
+contador-aglomerados         variáveis=  48 posto médio=2.48 linhas desalinhadas=0
+cores-herdadas               variáveis=  63 posto médio=2.38 linhas desalinhadas=0
+cores-herdadas-grande        variáveis=  98 posto médio=2.40 linhas desalinhadas=0
+descida-tempo                variáveis=  31 posto médio=2.81 linhas desalinhadas=5
+dobra-cores                  variáveis=  33 posto médio=2.88 linhas desalinhadas=1
+dobra-local                  variáveis=  71 posto médio=2.73 linhas desalinhadas=0
+dobra-local-bits             variáveis=  54 posto médio=2.86 linhas desalinhadas=0
+formula-arestas-indep        variáveis=   0 posto médio=- linhas desalinhadas=0
+limite-vizinhos-comuns       variáveis=  16 posto médio=3.09 linhas desalinhadas=0
+matriz-arvore                variáveis=  15 posto médio=3.00 linhas desalinhadas=0
+matrizes-passos              variáveis=  10 posto médio=2.15 linhas desalinhadas=0
+motzkin-straus-ordem         variáveis=  73 posto médio=2.43 linhas desalinhadas=0
+pior-caso                    variáveis=  38 posto médio=2.59 linhas desalinhadas=0
+pior-caso-passos             variáveis=  38 posto médio=2.28 linhas desalinhadas=0
+teto-limiar                  variáveis=  49 posto médio=3.32 linhas desalinhadas=1  (fora dos agregados)
+vertice-livre-de-quadrado    variáveis=   7 posto médio=3.57 linhas desalinhadas=0
 
-# Parte 2. Teste de posto por grupo (z = (média − 2,5)/sqrt(1,25/k))
-sem G(n,p) na linha      variáveis= 405 posto médio=2.417 z=-1.5
-G(n,p), n < 100          variáveis= 268 posto médio=2.427 z=-1.1
-G(n,p), 100 <= n < 146   variáveis= 136 posto médio=2.982 z=5.0
-G(n,p), n >= 146         variáveis= 161 posto médio=3.168 z=7.6
+# Parte 2. Por grupo, sem teto-limiar (z por número; t por linha; t por script)
+sem G(n,p) na linha        números= 403 média=2.414 z= -1.5 | linhas= 61 t= -0.1 | scripts=11 média=2.54 t=  0.3 acima de 2,5: 5
+G(n,p), n < 100            números= 268 média=2.427 z= -1.1 | linhas= 45 t= -0.9 | scripts=10 média=2.38 t= -2.0 acima de 2,5: 2
+G(n,p), 100 <= n < 146     números= 120 média=2.913 z=  4.0 | linhas= 26 t=  2.6 | scripts= 8 média=2.76 t=  1.3 acima de 2,5: 7
+G(n,p), n >= 146           números= 130 média=3.150 z=  6.6 | linhas= 30 t=  5.5 | scripts=10 média=3.09 t=  4.0 acima de 2,5: 9
+n >= 100 (juntos)          números= 250 média=3.036 z=  7.6 | linhas= 56 t=  5.5 | scripts=12 média=2.86 t=  2.1 acima de 2,5: 10
 
-# Parte 3. Conferências por rodada (linhas com PASSOU, FALHOU, RESPOSTA ERRADA ou "→ NÃO")
-aglomerados-log              orig   PASSOU=0 FALHOU=0 ERRADA=0 NÃO=0
-aglomerados-log              novo0  PASSOU=0 FALHOU=0 ERRADA=0 NÃO=0
-aglomerados-log              novo1  PASSOU=0 FALHOU=0 ERRADA=0 NÃO=0
-aglomerados-log              novo2  PASSOU=0 FALHOU=0 ERRADA=0 NÃO=0
-aresta-cliques-maximais      orig   PASSOU=0 FALHOU=0 ERRADA=0 NÃO=0
-aresta-cliques-maximais      novo0  PASSOU=0 FALHOU=0 ERRADA=0 NÃO=0
-aresta-cliques-maximais      novo1  PASSOU=0 FALHOU=0 ERRADA=0 NÃO=0
-aresta-cliques-maximais      novo2  PASSOU=0 FALHOU=0 ERRADA=0 NÃO=0
-arestas-ordenadas            orig   PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0
-arestas-ordenadas            novo0  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0
-arestas-ordenadas            novo1  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0
-arestas-ordenadas            novo2  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0
-busca-padroes-conferencia    orig   PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0
-busca-padroes-conferencia    novo0  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0
-busca-padroes-conferencia    novo1  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0
-busca-padroes-conferencia    novo2  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0
-busca-por-metades            orig   PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0
-busca-por-metades            novo0  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0
-busca-por-metades            novo1  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0
-busca-por-metades            novo2  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0
-conferir-a5-bitset           orig   PASSOU=0 FALHOU=0 ERRADA=0 NÃO=0
-conferir-a5-bitset           novo0  PASSOU=0 FALHOU=0 ERRADA=0 NÃO=0
-conferir-a5-bitset           novo1  PASSOU=0 FALHOU=0 ERRADA=0 NÃO=0
-conferir-a5-bitset           novo2  PASSOU=0 FALHOU=0 ERRADA=0 NÃO=0
-contador-aglomerados         orig   PASSOU=0 FALHOU=0 ERRADA=0 NÃO=0
-contador-aglomerados         novo0  PASSOU=0 FALHOU=0 ERRADA=0 NÃO=0
-contador-aglomerados         novo1  PASSOU=0 FALHOU=0 ERRADA=0 NÃO=0
-contador-aglomerados         novo2  PASSOU=0 FALHOU=0 ERRADA=0 NÃO=0
-cores-herdadas               orig   PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0
-cores-herdadas               novo0  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0
-cores-herdadas               novo1  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0
-cores-herdadas               novo2  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0
-cores-herdadas-grande        orig   PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0
-cores-herdadas-grande        novo0  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0
-cores-herdadas-grande        novo1  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0
-cores-herdadas-grande        novo2  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0
-descida-tempo                orig   PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0
-descida-tempo                novo0  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0
-descida-tempo                novo1  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0
-descida-tempo                novo2  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0
-dobra-cores                  orig   PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0
-dobra-cores                  novo0  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0
-dobra-cores                  novo1  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0
-dobra-cores                  novo2  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0
-dobra-local                  orig   PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0
-dobra-local                  novo0  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0
-dobra-local                  novo1  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0
-dobra-local                  novo2  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0
-dobra-local-bits             orig   PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0
-dobra-local-bits             novo0  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0
-dobra-local-bits             novo1  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0
-dobra-local-bits             novo2  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0
-formula-arestas-indep        orig   PASSOU=0 FALHOU=0 ERRADA=0 NÃO=0
-formula-arestas-indep        novo0  PASSOU=0 FALHOU=0 ERRADA=0 NÃO=0
-formula-arestas-indep        novo1  PASSOU=0 FALHOU=0 ERRADA=0 NÃO=0
-formula-arestas-indep        novo2  PASSOU=0 FALHOU=0 ERRADA=0 NÃO=0
-limite-vizinhos-comuns       orig   PASSOU=0 FALHOU=0 ERRADA=0 NÃO=0
-limite-vizinhos-comuns       novo0  PASSOU=0 FALHOU=0 ERRADA=0 NÃO=0
-limite-vizinhos-comuns       novo1  PASSOU=0 FALHOU=0 ERRADA=0 NÃO=0
-limite-vizinhos-comuns       novo2  PASSOU=0 FALHOU=0 ERRADA=0 NÃO=0
-matriz-arvore                orig   PASSOU=0 FALHOU=0 ERRADA=0 NÃO=0
-matriz-arvore                novo0  PASSOU=0 FALHOU=0 ERRADA=0 NÃO=0
-matriz-arvore                novo1  PASSOU=0 FALHOU=0 ERRADA=0 NÃO=0
-matriz-arvore                novo2  PASSOU=0 FALHOU=0 ERRADA=0 NÃO=0
-matrizes-passos              orig   PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0
-matrizes-passos              novo0  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0
-matrizes-passos              novo1  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0
-matrizes-passos              novo2  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0
-motzkin-straus-ordem         orig   PASSOU=0 FALHOU=0 ERRADA=0 NÃO=0
-motzkin-straus-ordem         novo0  PASSOU=0 FALHOU=0 ERRADA=0 NÃO=0
-motzkin-straus-ordem         novo1  PASSOU=0 FALHOU=0 ERRADA=0 NÃO=0
-motzkin-straus-ordem         novo2  PASSOU=0 FALHOU=0 ERRADA=0 NÃO=0
-pior-caso                    orig   PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0
-pior-caso                    novo0  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0
-pior-caso                    novo1  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0
-pior-caso                    novo2  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0
-pior-caso-passos             orig   PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0
-pior-caso-passos             novo0  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0
-pior-caso-passos             novo1  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0
-pior-caso-passos             novo2  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0
-teto-limiar                  orig   PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0
-teto-limiar                  novo0  PASSOU=0 FALHOU=1 ERRADA=1 NÃO=0
-teto-limiar                  novo1  PASSOU=0 FALHOU=1 ERRADA=3 NÃO=0
-teto-limiar                  novo2  PASSOU=0 FALHOU=1 ERRADA=3 NÃO=0
-teto-limiar                  calc0  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0
-teto-limiar                  calc1  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0
-teto-limiar                  calc2  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0
-vertice-livre-de-quadrado    orig   PASSOU=0 FALHOU=0 ERRADA=0 NÃO=0
-vertice-livre-de-quadrado    novo0  PASSOU=0 FALHOU=0 ERRADA=0 NÃO=0
-vertice-livre-de-quadrado    novo1  PASSOU=0 FALHOU=0 ERRADA=0 NÃO=0
-vertice-livre-de-quadrado    novo2  PASSOU=0 FALHOU=0 ERRADA=0 NÃO=0
+# Parte 2b. n >= 100, por p, sem teto-limiar
+p = 0.1                    números=  19 média=3.316 z=  3.2 | linhas=  4 t=  6.5 | scripts= 2 média=3.31 t=  4.1 acima de 2,5: 2
+p = 0.3                    números=  15 média=3.300 z=  2.8 | linhas=  4 t= 12.5 | scripts= 2 média=3.32 t=  8.4 acima de 2,5: 2
+p = 0.5                    números=  87 média=3.333 z=  7.0 | linhas= 17 t=  6.3 | scripts= 7 média=3.17 t=  5.3 acima de 2,5: 7
+p = 0.7                    números=  68 média=2.926 z=  3.1 | linhas= 14 t=  1.7 | scripts= 8 média=2.75 t=  0.8 acima de 2,5: 6
+p = 0.9                    números=  37 média=2.486 z= -0.1 | linhas= 10 t=  0.3 | scripts= 7 média=2.48 t= -0.1 acima de 2,5: 3
+p = 0.95                   números=  12 média=2.458 z= -0.1 | linhas=  3 t=  0.4 | scripts= 3 média=2.59 t=  0.4 acima de 2,5: 2
+p = 0.98                   números=   6 média=2.333 z= -0.4 | linhas=  2 t=  0.3 | scripts= 2 média=2.60 t=  0.3 acima de 2,5: 1
+p = 1/2                    números=   6 média=3.667 z=  2.6 | linhas=  2 t=  3.5 | scripts= 1 média=3.67 t=  NaN acima de 2,5: 1
+
+# Parte 2c. Controle: os mesmos grupos COM teto-limiar
+G(n,p), 100 <= n < 146     números= 136 média=2.982 z=  5.0 | linhas= 30 t=  3.4 | scripts= 9 média=2.85 t=  1.8 acima de 2,5: 8
+G(n,p), n >= 146           números= 161 média=3.168 z=  7.6 | linhas= 37 t=  5.5 | scripts=11 média=3.10 t=  4.5 acima de 2,5: 10
+
+# Parte 3. Conferências por rodada (linhas com PASSOU, FALHOU, RESPOSTA ERRADA, "→ NÃO" ou FALHA)
+aglomerados-log              orig   PASSOU=0 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+aglomerados-log              novo0  PASSOU=0 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+aglomerados-log              novo1  PASSOU=0 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+aglomerados-log              novo2  PASSOU=0 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+aresta-cliques-maximais      orig   PASSOU=0 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+aresta-cliques-maximais      novo0  PASSOU=0 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+aresta-cliques-maximais      novo1  PASSOU=0 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+aresta-cliques-maximais      novo2  PASSOU=0 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+arestas-ordenadas            orig   PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+arestas-ordenadas            novo0  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+arestas-ordenadas            novo1  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+arestas-ordenadas            novo2  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+busca-padroes-conferencia    orig   PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+busca-padroes-conferencia    novo0  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+busca-padroes-conferencia    novo1  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+busca-padroes-conferencia    novo2  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+busca-por-metades            orig   PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+busca-por-metades            novo0  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+busca-por-metades            novo1  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+busca-por-metades            novo2  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+conferir-a5-bitset           orig   PASSOU=0 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+conferir-a5-bitset           novo0  PASSOU=0 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+conferir-a5-bitset           novo1  PASSOU=0 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+conferir-a5-bitset           novo2  PASSOU=0 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+contador-aglomerados         orig   PASSOU=0 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+contador-aglomerados         novo0  PASSOU=0 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+contador-aglomerados         novo1  PASSOU=0 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+contador-aglomerados         novo2  PASSOU=0 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+cores-herdadas               orig   PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+cores-herdadas               novo0  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+cores-herdadas               novo1  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+cores-herdadas               novo2  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+cores-herdadas-grande        orig   PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+cores-herdadas-grande        novo0  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+cores-herdadas-grande        novo1  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+cores-herdadas-grande        novo2  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+descida-tempo                orig   PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+descida-tempo                novo0  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+descida-tempo                novo1  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+descida-tempo                novo2  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+dobra-cores                  orig   PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+dobra-cores                  novo0  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+dobra-cores                  novo1  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+dobra-cores                  novo2  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+dobra-local                  orig   PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+dobra-local                  novo0  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+dobra-local                  novo1  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+dobra-local                  novo2  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+dobra-local-bits             orig   PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+dobra-local-bits             novo0  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+dobra-local-bits             novo1  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+dobra-local-bits             novo2  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+formula-arestas-indep        orig   PASSOU=0 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+formula-arestas-indep        novo0  PASSOU=0 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+formula-arestas-indep        novo1  PASSOU=0 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+formula-arestas-indep        novo2  PASSOU=0 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+limite-vizinhos-comuns       orig   PASSOU=0 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+limite-vizinhos-comuns       novo0  PASSOU=0 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+limite-vizinhos-comuns       novo1  PASSOU=0 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+limite-vizinhos-comuns       novo2  PASSOU=0 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+matriz-arvore                orig   PASSOU=0 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+matriz-arvore                novo0  PASSOU=0 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+matriz-arvore                novo1  PASSOU=0 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+matriz-arvore                novo2  PASSOU=0 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+matrizes-passos              orig   PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+matrizes-passos              novo0  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+matrizes-passos              novo1  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+matrizes-passos              novo2  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+motzkin-straus-ordem         orig   PASSOU=0 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+motzkin-straus-ordem         novo0  PASSOU=0 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+motzkin-straus-ordem         novo1  PASSOU=0 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+motzkin-straus-ordem         novo2  PASSOU=0 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+pior-caso                    orig   PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+pior-caso                    novo0  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+pior-caso                    novo1  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+pior-caso                    novo2  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+pior-caso-passos             orig   PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+pior-caso-passos             novo0  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+pior-caso-passos             novo1  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+pior-caso-passos             novo2  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+teto-limiar                  orig   PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+teto-limiar                  novo0  PASSOU=0 FALHOU=1 ERRADA=1 NÃO=0 FALHA=0
+teto-limiar                  novo1  PASSOU=0 FALHOU=1 ERRADA=3 NÃO=0 FALHA=0
+teto-limiar                  novo2  PASSOU=0 FALHOU=1 ERRADA=3 NÃO=0 FALHA=0
+teto-limiar                  calc0  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+teto-limiar                  calc1  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+teto-limiar                  calc2  PASSOU=1 FALHOU=0 ERRADA=0 NÃO=0 FALHA=0
+vertice-livre-de-quadrado    orig   PASSOU=0 FALHOU=0 ERRADA=0 NÃO=0 FALHA=2
+vertice-livre-de-quadrado    novo0  PASSOU=0 FALHOU=0 ERRADA=0 NÃO=0 FALHA=2
+vertice-livre-de-quadrado    novo1  PASSOU=0 FALHOU=0 ERRADA=0 NÃO=0 FALHA=2
+vertice-livre-de-quadrado    novo2  PASSOU=0 FALHOU=0 ERRADA=0 NÃO=0 FALHA=2

@@ -1,9 +1,9 @@
 const fs = require('fs');
 const path = require('path');
-const { parseOwnershipFile } = require('../research/ferramentas/propriedade.js');
-const { parseMarkdownFile } = require('../research/ferramentas/metadata');
+const { parseOwnershipFile } = require('../../../research/ferramentas/propriedade.js');
+const { parseMarkdownFile } = require('../../../research/ferramentas/metadata');
 
-const man = parseOwnershipFile('../research/migracao/propriedade.md');
+const man = parseOwnershipFile('../../../research/migracao/propriedade.md');
 const linhagens = man.records.filter((r) => (r.fase === 'preparada' || r.fase === 'validada') && r.destino && !/^C-\d+$/.test(r.entidade) && !/^R-\d+$/.test(r.entidade));
 console.log('total linhagens (preparada+validada, exclui C- e R-):', linhagens.length);
 const porFase = {};

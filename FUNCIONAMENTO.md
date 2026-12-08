@@ -227,7 +227,7 @@ Só perde `origem_legada`/`hash_legado` ao chegar em `migrada`. Situação atual
 - [research/migracao/propriedade.md](research/migracao/propriedade.md)
 - [research/labs/sato-tate-vertical-cliques/lab.md](research/labs/sato-tate-vertical-cliques/lab.md)
 - [artigos/INDEX.md](artigos/INDEX.md) (desatualizado — ver §8.1)
-- [LEIA-ME-WORKTREE.md](LEIA-ME-WORKTREE.md)
+- [LEIA-ME-WORKTREE.md](docs/historico/LEIA-ME-WORKTREE.md)
 
 ## 10. O que este documento não cobre
 

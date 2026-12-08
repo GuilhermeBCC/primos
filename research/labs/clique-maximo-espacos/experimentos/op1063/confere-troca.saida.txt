@@ -1,0 +1,31 @@
+# os 22 da regeneração
+motzkin-straus-ordem         formaA=1 formaB=0 resto=0
+pior-caso                    formaA=1 formaB=0 resto=0
+formula-arestas-indep        formaA=0 formaB=1 resto=0
+cores-herdadas-grande        formaA=1 formaB=0 resto=0
+pior-caso-passos             formaA=1 formaB=0 resto=0
+cores-herdadas               formaA=1 formaB=0 resto=0
+arestas-ordenadas            formaA=2 formaB=0 resto=0
+conferir-a5-bitset           formaA=1 formaB=0 resto=0
+contador-aglomerados         formaA=1 formaB=0 resto=0
+matriz-arvore                formaA=1 formaB=0 resto=0
+limite-vizinhos-comuns       formaA=1 formaB=0 resto=0
+matrizes-passos              formaA=1 formaB=0 resto=0
+dobra-local-bits             formaA=1 formaB=0 resto=0
+dobra-local                  formaA=1 formaB=0 resto=0
+descida-tempo                formaA=1 formaB=0 resto=0
+dobra-cores                  formaA=1 formaB=0 resto=0
+teto-limiar                  formaA=1 formaB=0 resto=0
+vertice-livre-de-quadrado    formaA=1 formaB=0 resto=0
+aresta-cliques-maximais      formaA=1 formaB=0 resto=0
+aglomerados-log              formaA=1 formaB=0 resto=0
+busca-por-metades            formaA=1 formaB=0 resto=0
+busca-padroes-conferencia    formaA=1 formaB=0 resto=0
+resto total nos 22: 0
+
+# scripts com a forma ">>> 0" (não coberta pela troca)
+aresta-fatora.js
+i8-controle.js
+i8-grafos-duros.js
+literatura-consultas.js
+polinomio-isomorfismo.js

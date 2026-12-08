@@ -16,23 +16,23 @@ atualizado_em: 2026-12-07
 
 ## Oportunidade
 
-<!-- uma frase falseável -->
+Uma exploração em chat (`research/labs/curvas-elipticas-schoof/xp-volta-b-prova-2026-12-07.md`, 2026-12-07) chegou a prova e números com dois pareceres críticos e um integrador. Os pareceres ficaram só como relato dentro da nota, sem `avaliacao.revisao_critica` em `research/revisoes/` nem tarefa `T-NNN`, e nenhuma ferramenta acusou isso: o preflight não reclamou dos arquivos da entrega (§3c da nota).
 
 ## Por que vale
 
-<!-- ganho concreto, e o que se perde ao não fazer -->
+O revisor-integrador só decide sobre tarefa; sem ela a entrega fica parada como rascunho R1/R2, e um leitor pode tratar a nota revisada como avanço. Perde-se a condição 3 da barra (`AGENTS.md` §2.5) sem que nada avise.
 
 ## Custo estimado
 
-<!-- ordem de grandeza, e o que a torna cara -->
+Baixo para o caso: abrir a tarefa com a outbox já pronta. Médio para a regra: um validador que acuse nota com seção de parecer em relato e sem RC correspondente.
 
 ## Critério de morte
 
-<!-- obrigatório: a medição que faria a tarefa derivada falhar -->
+Se `research/governanca/FLUXO.md` ou `revisao-critica.js` já tiver caminho que converta parecer de chat em RC formal, ou se o preflight já acusar nota com parecer em relato sem RC, a oportunidade morre como duplicata.
 
 ## Busca de duplicata
 
-<!-- o que foi buscado, e o que foi encontrado -->
+`grep -l -i -E "explora(c|ç)(a|ã)o em chat"` em `research/oportunidades/OP-*.md` achou OP-1051 e OP-1053. Pelos títulos, ambas tratam da `fronteira.md` (§2.13), não de parecer crítico sem documento. Em `FLUXO.md`, a mesma busca acha só a linha 46, também sobre fronteira. Nenhuma duplicata achada; das duas OPs só o título foi lido.
 
 ## Decisão
 

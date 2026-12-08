@@ -28,6 +28,10 @@ sementes 816; ciclos distintos 4; maior pré-período 9317
   semente 99: período 10466, pré-período 4448
   semente 777: período 10466, pré-período 4093
   semente 2026: período 10466, pré-período 452
+  semente 2027: período 10466, pré-período 1616
+  semente 2028: período 10466, pré-período 3979
+  semente 2029: período 10466, pré-período 5580
+  semente 2030: período 10466, pré-período 8018
   semente 4242: período 10466, pré-período 7192
   semente 12345: período 10466, pré-período 5938
   semente 12545: período 10466, pré-período 3996

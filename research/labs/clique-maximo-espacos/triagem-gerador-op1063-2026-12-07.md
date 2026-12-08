@@ -94,7 +94,13 @@ padrão:
 - `novo0`, `novo1` e `novo2`: com `op1063/troca.js`, que troca o passo pelo mulberry32 ao compilar, sem tocar no
   arquivo. A semente é a do script, e `LCG_SALT` = 0, 1, 2 dá três sementes efetivas.
 
-A troca cobriu todas as ocorrências: nas 22, o stderr da pré-carga dá `resto=0`. Em seguida,
+A troca cobriu todas as ocorrências. `node experimentos/op1063/confere-troca.js` (saída em
+`experimentos/op1063/confere-troca.saida.txt`) aplica as mesmas expressões (`op1063/regex-troca.js`) ao fonte dos 22 e
+dá `resto total nos 22: 0`.
+
+A forma `(s*1103515245+12345) >>> 0` fica **fora** da troca. Ela aparece em 5 scripts (mesma saída), que estão na
+classe 0 (aresta-fatora, i8-controle, literatura-consultas, polinomio-isomorfismo) ou na B (i8-grafos-duros, 54
+chamadas), segundo `classifica.saida.txt`. Em seguida,
 `node experimentos/op1063/postos.js <pasta>` compara as rodadas. A saída do `postos.js` está em
 `experimentos/op1063/postos.saida.txt`.
 
@@ -114,8 +120,15 @@ partes exatas (enumeração de todos os grafos até n = 7, Moon–Moser) saem id
 ### 3.2. Teste de posto: o gerador antigo é uma semente como outra?
 
 **Como se mede.** Em cada número que varia entre `orig`, `novo0`, `novo1` e `novo2`, o posto do original entre os
-quatro vai de 1 a 4. Se o gerador antigo fosse uma semente qualquer, o posto seria uniforme, com média 2,5 e
-desvio-padrão da média √(1,25/k).
+quatro vai de 1 a 4. Se o gerador antigo fosse uma semente qualquer, o posto seria uniforme, com média 2,5.
+
+Números da mesma linha vêm do mesmo grafo e não são independentes. Por isso cada grupo sai em três unidades:
+
+- **por número:** z = (média − 2,5)/√(1,25/k). Trata os k números como independentes e superestima a significância;
+- **por linha:** t sobre as médias de cada linha;
+- **por script:** t sobre as médias de cada script, e quantos scripts ficam acima de 2,5.
+
+O `teto-limiar.js` fica fora dos agregados. Nas rodadas `novo` dele, o ω fixo é o do grafo antigo (§3.1).
 
 **O que se descarta:**
 
@@ -125,23 +138,39 @@ desvio-padrão da média √(1,25/k).
 
 Os números se agrupam pela linha em que aparecem, pelo primeiro "G(n" dela.
 
-Saída (`experimentos/op1063/postos.saida.txt`, partes 1 e 2):
+Saída (`experimentos/op1063/postos.saida.txt`, parte 2, sem teto-limiar):
 
-| grupo | números | posto médio | z |
-|---|---|---|---|
-| sem G(n, p) na linha | 405 | 2,417 | −1,5 |
-| G(n, p), n < 100 | 268 | 2,427 | −1,1 |
-| G(n, p), 100 ≤ n < 146 | 136 | 2,982 | 5,0 |
-| G(n, p), n ≥ 146 | 161 | 3,168 | 7,6 |
-| agregado | 970 | 2,624 | qui² (3 gl) = 44,05; o limiar de 5% é 7,81 |
+| grupo | números | média | z por número | linhas | t por linha | scripts | t por script | scripts acima de 2,5 |
+|---|---|---|---|---|---|---|---|---|
+| sem G(n, p) na linha | 403 | 2,414 | −1,5 | 61 | −0,1 | 11 | 0,3 | 5 |
+| G(n, p), n < 100 | 268 | 2,427 | −1,1 | 45 | −0,9 | 10 | −2,0 | 2 |
+| G(n, p), 100 ≤ n < 146 | 120 | 2,913 | 4,0 | 26 | 2,6 | 8 | 1,3 | 7 |
+| G(n, p), n ≥ 146 | 130 | 3,150 | 6,6 | 30 | 5,5 | 10 | 4,0 | 9 |
 
-**Leitura.** Abaixo de 100 vértices, e nas linhas sem G(n, p) (pior caso exato, Moon–Moser, contagens), o gerador
-antigo se comporta como uma semente qualquer. De 100 vértices em diante, os números dele saem **sistematicamente
-maiores** que os das três sementes do mulberry32.
+Para n ≥ 100, por p (parte 2b):
 
-O mecanismo está medido só em parte. O viés de densidade (§1) vai na direção certa em p ≤ 0,7, onde mais arestas
-dão mais trabalho. Em p = 0,9 a densidade cai, e o posto continua alto; a repetição do padrão de arestas dentro do
-grafo pode ser a outra parte `[hipotese]`.
+| p | números | média | linhas | t por linha | scripts acima de 2,5 |
+|---|---|---|---|---|---|
+| 0,1 | 19 | 3,316 | 4 | 6,5 | 2 de 2 |
+| 0,3 | 15 | 3,300 | 4 | 12,5 | 2 de 2 |
+| 0,5 | 87 | 3,333 | 17 | 6,3 | 7 de 7 |
+| 0,7 | 68 | 2,926 | 14 | 1,7 | 6 de 8 |
+| 0,9 | 37 | 2,486 | 10 | 0,3 | 3 de 7 |
+
+Com o teto-limiar incluído (parte 2c), n ≥ 146 dá t por linha 5,5 e por script 4,5.
+
+**Leitura.**
+
+- Abaixo de 100 vértices, e nas linhas sem G(n, p) (pior caso exato, Moon–Moser, contagens), o gerador antigo se
+  comporta como uma semente qualquer.
+- Em n ≥ 146 os números dele saem **maiores** que os do mulberry32, em qualquer unidade: 9 dos 10 scripts ficam
+  acima de 2,5.
+- Na faixa 100 ≤ n < 146 a tendência é a mesma, mas fraca por script (t = 1,3).
+- Por p, o efeito está em p ≤ 0,5, é fraco em 0,7 e some em 0,9.
+
+Isso acompanha o viés de densidade da §1: em p ≤ 0,7 o grafo antigo tem mais arestas que o nominal, o que dá mais
+trabalho, e em p = 0,9 tem um pouco menos. Então o viés de densidade basta para explicar o efeito. A repetição do
+padrão de arestas não foi separada dele.
 
 ### 3.3. As conclusões citadas, uma a uma
 
@@ -165,7 +194,8 @@ uma semente só, e continuam reproduzíveis com o script como está.
 | relatório §26, item 2 | R4 ganha nos plantados | ganhou em G(100, 0,5) + K20 nas três; em G(200, 0,5) + K30 só em novo0 | parcial (diferenças abaixo de 2 ms) |
 | motzkin-straus-ordem, 3000 trocas | em n = 22 e 26, "nucleo" é a melhor ordem barata | n = 26: nucleo 7406, vizinhos 13263, grau 17283. n = 22: **vizinhos 3838 contra nucleo 4325** | vale em n = 26; **não em n = 22** |
 | matriz-arvore | det em G(320, 1/2) é barato perto da contagem direta | idem; m = 26129 no antigo contra 25404..25540 no novo (esperado 320·319/2·½ = 25520) | mantém; o grafo antigo tinha 26129/25520 − 1 = 2,4% de arestas a mais |
-| aglomerados-log, contador-aglomerados | contagens por grafo; o método confere | as conferências (vivos = a_K, listagem = aglomerados) passam nas três | mantém |
+| contador-aglomerados | contagens por grafo; o método confere | conferências (vivos = a_K, listagem = aglomerados) 10 de 10 em cada uma das três | mantém |
+| aglomerados-log | conexos de G(160, 0.95), k = 2, 3, 4: 660, 5180, 51908 | 598 a 708, 4221 a 5969, 37975 a 63937 | mantém (dentro das faixas) |
 | vertice-livre-de-quadrado | T4a 985/3157, T4b 2321/3157 | 866/3050, 917/3008, 966/3062; 2232/3050, 2121/3008, 2213/3062 | mantém (n = 5..8) |
 | pior-caso, pior-caso-passos, cores-herdadas, matrizes-passos | pior caso exato até n = 7 (enumera todos os grafos) | idêntico | não sorteia |
 | formula-arestas-indep | falhas 0 | saída idêntica | mantém |
@@ -182,7 +212,7 @@ na seção seguinte. Esse registro datado já foi corrigido no texto, e nada aqu
 ## 4. Decisão sobre a OP-1063
 
 **O critério de morte não se cumpre.** O gerador antigo muda números além da variação entre sementes, e de forma
-sistemática, em G(n, p) com n ≥ 100 (§3.2).
+sistemática, em G(n, p) com n ≥ 146 e p ≤ 0,7, e de forma mais fraca entre 100 e 145 vértices (§3.2).
 
 **Nenhuma conclusão citada se inverte por causa do gerador.** Das conclusões conferidas (§3.3), duas não se
 reproduzem com mulberry32:
@@ -197,7 +227,7 @@ leituras da §26 dependem de relógio em diferenças abaixo de 2 ms e não se su
 
 **Providências (decididas aqui, critério no histórico):**
 
-1. **Os 71 scripts antigos ficam como estão.** Os números registrados continuam reproduzíveis com eles, como na §3a de
+1. **Os 70 scripts com o passo em código ficam como estão** (71 arquivos citam a constante; §2). Os números registrados continuam reproduzíveis com eles, como na §3a de
    contador-aglomerados-escala. Script novo usa mulberry32, como os mais recentes do lab já fazem.
 2. **Nota datada** nos relatórios cujas conclusões citadas usam G(n, p) com n ≥ 100 ou mudaram na §3.3:
    - relatorio-2026-10-29;
@@ -218,5 +248,6 @@ leituras da §26 dependem de relógio em diferenças abaixo de 2 ms e não se su
 - Três sementes do mulberry32. Elas bastam para o teste de posto agregado, mas não para dizer, número a número, que
   um valor isolado está fora da faixa.
 - A classe B foi extrapolada, não regenerada (§2).
-- O mecanismo do posto alto em p = 0,9 é hipótese (§3.2).
+- O viés de densidade explica o efeito; o papel da repetição do padrão de arestas não foi separado (§3.2).
+- O filtro de ruído é por igualdade entre `orig` e `orig2`, não por significado: tempo sem rótulo "ms" que coincidiu nas duas rodadas entra no teste. O efeito disso não foi medido.
 - Rodadas em paralelo, com a máquina carregada: tempo e estouro de teto ficaram fora de toda comparação.

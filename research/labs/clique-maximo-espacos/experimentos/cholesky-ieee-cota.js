@@ -21,8 +21,8 @@ const fs = require('fs');
 const path = require('path');
 
 // ---------- racionais exatos ----------
-const gcd = (a, b) => { a = a < 0n ? -a : a; b = b < 0n ? -b : b; while (b) [a, b] = [b, a % b]; return a; };
-const R = (n, d = 1n) => { if (d < 0n) { n = -n; d = -d; } const g = gcd(n, d) || 1n; return { n: n / g, d: d / g }; };
+// sem reduzir por mdc: com milhares de bits o mdc domina o tempo, e as comparações não precisam de forma reduzida
+const R = (n, d = 1n) => (d < 0n ? { n: -n, d: -d } : { n, d });
 const add = (x, y) => R(x.n * y.d + y.n * x.d, x.d * y.d);
 const sub = (x, y) => R(x.n * y.d - y.n * x.d, x.d * y.d);
 const mul = (x, y) => R(x.n * y.n, x.d * y.d);

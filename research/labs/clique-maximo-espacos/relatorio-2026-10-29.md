@@ -52,7 +52,8 @@ node teste-otimizar.js cliques-duas-cores.html
 > Por isso os "G(n, p)" de n ≥ 146 daqui repetem o próprio padrão de arestas e têm densidade fora do nominal: em
 > G(200, 0.5), a média é 0.5083. Regenerados com mulberry32 em três sementes:
 > - todas as conferências contra força bruta passam;
-> - os números de n ≥ 100 saem sistematicamente menores que os registrados aqui;
+> - em G(n, p) com n ≥ 146 e p ≤ 0.7, os números registrados aqui tendem a ser maiores que com o gerador corrigido,
+>   porque o grafo antigo tem mais arestas que o nominal; em p ≥ 0.9 não há diferença sistemática;
 > - nenhuma conclusão das seções citadas em regras-de-exclusao se inverte, exceto o adversarial de n = 40 da §33;
 > - as leituras 1 e 2 da §26 dependem de relógio em diferenças abaixo de 2 ms e não se reproduziram nesta máquina,
 >   com nenhum gerador.

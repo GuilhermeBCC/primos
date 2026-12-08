@@ -1,7 +1,7 @@
 'use strict';
 const path = require('path');
-const { parseOwnershipFile } = require('../research/ferramentas/propriedade.js');
-const { appendHistory } = require('../research/ferramentas/historico.js');
+const { parseOwnershipFile } = require('../../../research/ferramentas/propriedade.js');
+const { appendHistory } = require('../../../research/ferramentas/historico.js');
 const { RAIZ } = require('./classificar.js');
 
 const DATA = '2026-08-31';

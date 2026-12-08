@@ -4,7 +4,7 @@
 // estado_documental: rascunho
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-12-07
-// atualizado_em: 2026-12-07
+// atualizado_em: 2026-12-08
 // Triagem da OP-1063: roda os 22 scripts da classe A (gerador congruencial com estado repetido dentro do mesmo fluxo,
 // medido em 2026-12-07) na execução padrão, cinco vezes cada:
 //   orig, orig2   — o script como está, duas vezes (o que muda entre as duas é relógio ou estouro de tempo);
@@ -12,7 +12,7 @@
 // Mais teto-limiar.js com LCG_SEMOMEGA=1 e sal 0..2 (calc0..calc2). As rodadas "orig" também passam por uma pré-carga
 // que só bloqueia escrita em disco (troca.js com LCG_DIR apontando para pasta nenhuma).
 // Uso: node op1063/regenera.js <pasta de saída fora do repositório> [processos em paralelo = 6]
-// Saída: <pasta>/<script>.<modo>.txt e <pasta>/feitos.txt (script, modo, status, segundos). Leva cerca de 40 min
+// Saída: <pasta>/<script>.<modo>.txt (stdout), <script>.<modo>.err (stderr, com as linhas [troca] da pré-carga) e <pasta>/feitos.txt (script, modo, status, segundos). Leva cerca de 40 min
 // com 6 processos (Node v26.7.0). Depois: node op1063/postos.js <pasta>.
 'use strict';
 const { spawn } = require('child_process'), fs = require('fs'), path = require('path');
@@ -32,9 +32,9 @@ const proximo = () => {
     const [f, m] = fila.shift(), env = { ...process.env, LCG_DIR: m.startsWith('orig') ? __dirname + '/nenhuma' : EXP };
     if (m.startsWith('novo')) env.LCG_SALT = m.slice(4);
     if (m.startsWith('calc')) { env.LCG_SALT = m.slice(4); env.LCG_SEMOMEGA = '1'; }
-    const o = fs.openSync(path.join(OUT, `${f}.${m}.txt`), 'w'), t0 = Date.now(); ativos++;
-    const c = spawn(process.execPath, ['--stack-size=4000', '-r', TROCA, f + '.js'], { cwd: EXP, env, stdio: ['ignore', o, 'ignore'], timeout: 1200000 });
-    c.on('close', st => { fs.closeSync(o); fs.appendFileSync(path.join(OUT, 'feitos.txt'), `${f} ${m} status=${st} s=${Math.round((Date.now() - t0) / 1000)}\n`); ativos--; proximo(); });
+    const o = fs.openSync(path.join(OUT, `${f}.${m}.txt`), 'w'), e = fs.openSync(path.join(OUT, `${f}.${m}.err`), 'w'), t0 = Date.now(); ativos++;
+    const c = spawn(process.execPath, ['--stack-size=4000', '-r', TROCA, f + '.js'], { cwd: EXP, env, stdio: ['ignore', o, e], timeout: 1200000 });
+    c.on('close', st => { fs.closeSync(o); fs.closeSync(e); fs.appendFileSync(path.join(OUT, 'feitos.txt'), `${f} ${m} status=${st} s=${Math.round((Date.now() - t0) / 1000)}\n`); ativos--; proximo(); });
   }
 };
 proximo();

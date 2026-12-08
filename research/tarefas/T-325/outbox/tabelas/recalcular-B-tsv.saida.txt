@@ -1,0 +1,4 @@
+# nos theta lidos do TSV real: 48438 | por a: {"112":47819,"113":619} | pares (a,m) distintos: 1055
+a=112 L=113 t=112.999887 d_hat=111.999887 folga=L-(d_hat+1)=1.130000e-4 | pares 515 (m de 253 a 771) | B(m=771)=7.410742e-9 | min sobre pares de folga/B=1.5248e+4 em m=771 | pares com folga/B<1: 0 (nos: 0)
+a=113 L=114 t=113.999886 d_hat=112.999886 folga=L-(d_hat+1)=1.140000e-4 | pares 540 (m de 269 a 809) | B(m=809)=8.231095e-9 | min sobre pares de folga/B=1.3850e+4 em m=809 | pares com folga/B<1: 0 (nos: 0)
+Node v26.7.0

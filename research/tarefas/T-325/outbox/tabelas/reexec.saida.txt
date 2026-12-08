@@ -1,0 +1,48 @@
+# T-325 reexecucao; node v26.7.0; 13th Gen Intel(R) Core(TM) i5-13420H x12; win32 10.0.26300
+# sha256 (bytes do disco): arvore-c1000-reexecutar.js a0386979c652aff9d0d66e20ef331c5dfbace67b97c9b6f35386247563b66de7
+# theta-escala.js 44d70087d4dada1c6758dbaa28cdcf26e2399800b14fddba0f3c62625e781cac | rodada-alvo115.tsv d3437aac5d34eb03d3f394c9634fe94efd3a54f37fc3bedef7f2c8ae7141fc29 | C1000.9.clq 3c63c9b0f172788a96f0940cf165a6b4ff9464e9cd261ea24c1c5724d0402129
+# ambiente DENSO: DENSO=1 REORT=2 JACOBI=1 ITMAX=1500; ESPARSO: REORT=1 ITMAX=3000; paralelo 10; teto 14400000 ms; inicio 2026-12-08T18:19:37.639Z
+NO 438/103 | CONCLUIDO | amb ESPARSO | exit 0 | parede 75418 ms | |S| 770 a 112 | certificado true | Cholesky refeita true | λ 112.9276 (TSV 112.9276) | it 530 (TSV 530) | 74181 ms
+NO 827/595 | CONCLUIDO | amb ESPARSO | exit 0 | parede 82431 ms | |S| 755 a 112 | certificado true | Cholesky refeita true | λ 112.9359 (TSV 112.9359) | it 537 (TSV 537) | 74187 ms
+NO 734/294 | CONCLUIDO | amb ESPARSO | exit 0 | parede 86391 ms | |S| 771 a 112 | certificado true | Cholesky refeita true | λ 112.8471 (TSV 112.8471) | it 612 (TSV 612) | 85411 ms
+NO 103/711 | CONCLUIDO | amb ESPARSO | exit 0 | parede 47732 ms | |S| 724 a 112 | certificado true | Cholesky refeita true | λ 112.7798 (TSV 112.7798) | it 367 (TSV 367) | 47051 ms
+NO 322/521 | CONCLUIDO | amb ESPARSO | exit 0 | parede 66034 ms | |S| 737 a 112 | certificado true | Cholesky refeita true | λ 112.9227 (TSV 112.9227) | it 504 (TSV 504) | 64947 ms
+NO 573 | CONCLUIDO | amb ESPARSO | exit 0 | parede 84952 ms | |S| 753 a 113 | certificado true | Cholesky refeita true | λ 113.9799 (TSV 113.9799) | it 656 (TSV 656) | 83882 ms
+NO 2/747 | CONCLUIDO | amb ESPARSO | exit 0 | parede 46082 ms | |S| 716 a 112 | certificado true | Cholesky refeita true | λ 112.9671 (TSV 112.9671) | it 395 (TSV 395) | 45399 ms
+NO 153/898 | CONCLUIDO | amb ESPARSO | exit 0 | parede 40005 ms | |S| 713 a 112 | certificado true | Cholesky refeita true | λ 112.8956 (TSV 112.8956) | it 349 (TSV 349) | 39418 ms
+NO 850 | CONCLUIDO | amb ESPARSO | exit 0 | parede 34884 ms | |S| 699 a 113 | certificado true | Cholesky refeita true | λ 113.4175 (TSV 113.4175) | it 310 (TSV 310) | 34308 ms
+NO 131 | CONCLUIDO | amb ESPARSO | exit 0 | parede 209226 ms | |S| 809 a 113 | certificado true | Cholesky refeita true | λ 113.9643 (TSV 113.9643) | it 1494 (TSV 1494) | 208288 ms
+NO 910/311 | CONCLUIDO | amb ESPARSO | exit 0 | parede 25434 ms | |S| 675 a 112 | certificado true | Cholesky refeita true | λ 112.9164 (TSV 112.9164) | it 230 (TSV 230) | 24865 ms
+NO 86/922 | CONCLUIDO | amb ESPARSO | exit 0 | parede 34126 ms | |S| 699 a 112 | certificado true | Cholesky refeita true | λ 112.5440 (TSV 112.5440) | it 295 (TSV 295) | 33567 ms
+NO 916 | CONCLUIDO | amb ESPARSO | exit 0 | parede 219622 ms | |S| 809 a 113 | certificado true | Cholesky refeita true | λ 113.9863 (TSV 113.9863) | it 1562 (TSV 1562) | 218539 ms
+NO 819/72 | CONCLUIDO | amb ESPARSO | exit 0 | parede 8271 ms | |S| 611 a 112 | certificado true | Cholesky refeita true | λ 112.9105 (TSV 112.9105) | it 74 (TSV 74) | 7621 ms
+NO 648 | CONCLUIDO | amb ESPARSO | exit 0 | parede 4337 ms | |S| 561 a 113 | certificado true | Cholesky refeita true | λ 112.9067 (TSV 112.9067) | it 36 (TSV 36) | 3774 ms
+NO 313 | CONCLUIDO | amb ESPARSO | exit 0 | parede 23762 ms | |S| 668 a 113 | certificado true | Cholesky refeita true | λ 113.7762 (TSV 113.7762) | it 218 (TSV 218) | 23175 ms
+NO 334/979 | CONCLUIDO | amb ESPARSO | exit 0 | parede 3534 ms | |S| 545 a 112 | certificado true | Cholesky refeita true | λ 112.5993 (TSV 112.5993) | it 29 (TSV 29) | 2943 ms
+NO 823/524 | CONCLUIDO | amb ESPARSO | exit 0 | parede 17803 ms | |S| 654 a 112 | certificado true | Cholesky refeita true | λ 112.9643 (TSV 112.9643) | it 156 (TSV 156) | 17195 ms
+NO 202 | CONCLUIDO | amb ESPARSO | exit 0 | parede 3736 ms | |S| 542 a 113 | certificado true | Cholesky refeita true | λ 113.2320 (TSV 113.2320) | it 30 (TSV 30) | 3142 ms
+NO 366/157 | CONCLUIDO | amb ESPARSO | exit 0 | parede 13814 ms | |S| 647 a 112 | certificado true | Cholesky refeita true | λ 112.8480 (TSV 112.8480) | it 118 (TSV 118) | 13104 ms
+NO 137/500 | CONCLUIDO | amb ESPARSO | exit 0 | parede 1748 ms | |S| 447 a 112 | certificado true | Cholesky refeita true | λ 112.8555 (TSV 112.8555) | it 6 (TSV 6) | 1083 ms
+NO 519/474 | CONCLUIDO | amb ESPARSO | exit 0 | parede 1332 ms | |S| 437 a 112 | certificado true | Cholesky refeita true | λ 112.8644 (TSV 112.8644) | it 1 (TSV 1) | 670 ms
+NO 51 | CONCLUIDO | amb ESPARSO | exit 0 | parede 2036 ms | |S| 439 a 113 | certificado true | Cholesky refeita true | λ 113.6245 (TSV 113.6245) | it 11 (TSV 11) | 1412 ms
+NO 473 | CONCLUIDO | amb ESPARSO | exit 0 | parede 1360 ms | |S| 436 a 113 | certificado true | Cholesky refeita true | λ 113.1527 (TSV 113.1527) | it 1 (TSV 1) | 652 ms
+NO 833/786 | CONCLUIDO | amb ESPARSO | exit 0 | parede 1358 ms | |S| 435 a 112 | certificado true | Cholesky refeita true | λ 112.0405 (TSV 112.0405) | it 1 (TSV 1) | 653 ms
+NO 907 | CONCLUIDO | amb ESPARSO | exit 0 | parede 3810 ms | |S| 527 a 113 | certificado true | Cholesky refeita true | λ 113.4073 (TSV 113.4073) | it 28 (TSV 28) | 3161 ms
+NO 747/786 | CONCLUIDO | amb ESPARSO | exit 0 | parede 1380 ms | |S| 430 a 112 | certificado true | Cholesky refeita true | λ 112.7139 (TSV 112.7139) | it 1 (TSV 1) | 704 ms
+NO 206 | CONCLUIDO | amb ESPARSO | exit 0 | parede 1348 ms | |S| 425 a 113 | certificado true | Cholesky refeita true | λ 113.8552 (TSV 113.8552) | it 1 (TSV 1) | 667 ms
+NO 963 | CONCLUIDO | amb ESPARSO | exit 0 | parede 1485 ms | |S| 426 a 113 | certificado true | Cholesky refeita true | λ 113.9129 (TSV 113.9129) | it 3 (TSV 3) | 812 ms
+NO 189/848 | CONCLUIDO | amb ESPARSO | exit 0 | parede 1352 ms | |S| 400 a 112 | certificado true | Cholesky refeita true | λ 108.0675 (TSV 108.0675) | it 1 (TSV 1) | 625 ms
+NO 547 | CONCLUIDO | amb ESPARSO | exit 0 | parede 1312 ms | |S| 397 a 113 | certificado true | Cholesky refeita true | λ 110.8453 (TSV 110.8453) | it 1 (TSV 1) | 607 ms
+NO 92 | CONCLUIDO | amb ESPARSO | exit 0 | parede 1334 ms | |S| 369 a 113 | certificado true | Cholesky refeita true | λ 105.7179 (TSV 105.7179) | it 1 (TSV 1) | 649 ms
+NO 18/602 | CONCLUIDO | amb ESPARSO | exit 0 | parede 1335 ms | |S| 368 a 112 | certificado true | Cholesky refeita true | λ 106.2593 (TSV 106.2593) | it 1 (TSV 1) | 608 ms
+NO 321/275 | CONCLUIDO | amb ESPARSO | exit 0 | parede 1301 ms | |S| 365 a 112 | certificado true | Cholesky refeita true | λ 106.5766 (TSV 106.5766) | it 1 (TSV 1) | 588 ms
+NO 727 | CONCLUIDO | amb ESPARSO | exit 0 | parede 1277 ms | |S| 358 a 113 | certificado true | Cholesky refeita true | λ 104.6241 (TSV 104.6241) | it 1 (TSV 1) | 559 ms
+NO 299 | CONCLUIDO | amb ESPARSO | exit 0 | parede 1169 ms | |S| 330 a 113 | certificado true | Cholesky refeita true | λ 100.7798 (TSV 100.7798) | it 1 (TSV 1) | 445 ms
+NO 734/792 | CONCLUIDO | amb ESPARSO | exit 0 | parede 1029 ms | |S| 312 a 112 | certificado true | Cholesky refeita true | λ 94.1164 (TSV 94.1164) | it 1 (TSV 1) | 357 ms
+NO 153/957 | CONCLUIDO | amb ESPARSO | exit 0 | parede 1000 ms | |S| 300 a 112 | certificado true | Cholesky refeita true | λ 92.7472 (TSV 92.7472) | it 1 (TSV 1) | 364 ms
+NO 99 | CONCLUIDO | amb ESPARSO | exit 0 | parede 1060 ms | |S| 308 a 113 | certificado true | Cholesky refeita true | λ 97.2379 (TSV 97.2379) | it 1 (TSV 1) | 378 ms
+NO 360 | CONCLUIDO | amb DENSO | exit 0 | parede 7485530 ms | |S| 801 a 113 | certificado true | Cholesky refeita true | λ 113.9729 (TSV 113.9729) | it 1130 (TSV 1130) | 7484717 ms
+NO 489 | CONCLUIDO | amb DENSO | exit 0 | parede 7504646 ms | |S| 808 a 113 | certificado true | Cholesky refeita true | λ 113.9680 (TSV 113.9680) | it 1189 (TSV 1189) | 7503875 ms
+NO 705 | CONCLUIDO | amb DENSO | exit 0 | parede 7508421 ms | |S| 806 a 113 | certificado true | Cholesky refeita true | λ 113.9214 (TSV 113.9214) | it 1207 (TSV 1207) | 7507697 ms
+NO 839 | CONCLUIDO | amb DENSO | exit 0 | parede 7510619 ms | |S| 805 a 113 | certificado true | Cholesky refeita true | λ 113.9812 (TSV 113.9812) | it 1218 (TSV 1218) | 7509795 ms
+NO 328 | CONCLUIDO | amb DENSO | exit 0 | parede 7537676 ms | |S| 802 a 113 | certificado true | Cholesky refeita true | λ 113.9778 (TSV 113.9778) | it 1350 (TSV 1350) | 7536864 ms

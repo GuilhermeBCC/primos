@@ -1,0 +1,33 @@
+# T-325 - declaracao da amostra de nos theta reais (passo 1 da instrucao)
+# Declarada ANTES de qualquer execucao do sorteio e de qualquer reexecucao.
+# Horario da declaracao (comando: date -Iseconds no momento da escrita): 2026-12-08T15:18:46-03:00
+# Estado do que foi lido antes desta declaracao: o bundle (instrucoes, C-114, rascunho do lab, resultado de T-324, RC-T-324,
+# cabecalho de arvore-c1000-reexecutar.js) e, na montagem, a distribuicao do TSV por (a, status), a contagem de theta entre as
+# 96 primeiras linhas (8, todas a=113) e as faixas de m dos theta a=112. Nenhum resultado de reexecucao foi visto.
+
+SEMENTE = 325 [juizo: parametro de projeto escolhido pelo executor, nao medido]
+PRNG = mulberry32: s = s + 0x6D2B79F5 | 0; t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+  retorno ((t ^ t >>> 14) >>> 0) / 4294967296. Um unico fluxo, consumido na ordem das regras abaixo.
+Embaralhamento: Fisher-Yates, i de n-1 ate 1, j = floor(rand()*(i+1)), troca(i,j); toma-se os k primeiros da lista elegivel.
+Script que sorteia: outbox/codigo/amostrar.js (declarado aqui antes de existir ser executado; o horario do arquivo e o desta linha).
+
+POPULACAO P = linhas de dados do TSV (ordem do arquivo, idx = posicao 1-based entre as 75314 linhas de dados) com status == theta
+  (48438: 619 com a=113, 47819 com a=112). NAO se exclui nenhuma das 72 chaves ja reexecutadas em C-114 (nao se exige
+  disjuncao); o script declara quantas das escolhidas coincidem com as 72 (lista em Dados transcritos 1 do bundle).
+
+REGRA, em ordem (sem reposicao; o que ja foi tomado sai das listas seguintes):
+  A. Os 2 nos de maior m de cada nivel (a=112 e a=113); desempate: menor idx. Nao consome PRNG.                         (4 nos)
+  B. 5 sorteados entre os theta das 96 primeiras linhas de dados (idx <= 96; epoca do codigo denso).                     (5 nos)
+  C. 15 sorteados entre os theta de a=113 com idx > 96 ainda livres.                                                      (15 nos)
+  D. Entre os theta de a=112 ainda livres, 5 sorteados em cada faixa de m: [1,400], [401,600], [601,700], [701,2000].    (20 nos) [juizo: faixas de projeto, escolhidas pelo executor]
+Total 44 nos; a=113: 2 (A) + 5 (B, todos a=113) + 15 (C) = 22 (minimo exigido: 15); idx<=96: 5 (minimo: 5); 2 de maior m por nivel (A).
+Parametros 5, 15, 5 por faixa e as faixas sao [juizo: parametro de projeto escolhido pelo executor, nao medido].
+
+AMBIENTE por no (de arvore-c1000-reexecutar.js, cabecalho): idx <= 96: DENSO=1 REORT=2 JACOBI=1 ITMAX=1500; demais: REORT=1 ITMAX=3000.
+  Comando por no: node arvore-c1000-reexecutar.js <chave>, cwd = pasta experimentos/ do lab (script nao e copiado: roda como esta).
+  Ate 10 processos em paralelo, um no por processo (12 processadores logicos). Teto de parede por no: 4 h (14400000 ms); no que
+  estoure o teto e morto e registrado como INTERROMPIDO, nunca como false; a lista de interrompidos vai para o resultado.
+Criterio de falha por no (criterio de morte 1 da tarefa, so gatilho observavel): certificado false ou Cholesky refeita false.
+  Tambem se registra, sem ser gatilho: lambda (4 casas) e iteracoes diferentes do TSV.
+Proveniencia por no: linha completa de saida, ambiente, tempo de parede; no cabecalho da saida: versao do Node, CPU, sha256 (LF=bytes do disco)
+  do script, de theta-escala.js, do TSV e do .clq. Nos de idx <= 96 e as demais linhas com epoca de codigo fora do git: ver resultado.md.

@@ -1,0 +1,6 @@
+# linhas de dados: 75314 | theta: 48438 | a=113: 619 | a=112: 47819 | theta com idx<=96: 8
+# a=112 faixa 1-400: elegiveis 12385
+# a=112 faixa 401-600: elegiveis 20142
+# a=112 faixa 601-700: elegiveis 10335
+# a=112 faixa 701-2000: elegiveis 4955
+# amostra: 44 nos | a=113: 22 | a=112: 22 | idx<=96: 5 | coincidem com as 72 de C-114: 7

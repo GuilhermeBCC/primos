@@ -81,7 +81,12 @@ Use somente o bundle. Nao leia o repositorio nem escreva fora da outbox. Se falt
 
 | caminho | motivo |
 |---|---|
-| research/ferramentas/propriedade.js, artefatos-aposentados.js, revisao-critica.js, historico.js | dependencias estaticas de validar.js; nao sao objeto da medicao; o ensaio roda a arvore de ferramentas inteira em copia onde existem |
+| research/ferramentas/propriedade.js | dependencia estatica de validar.js; nao e objeto da medicao e a tarefa nao a edita; o ensaio roda a arvore de ferramentas inteira em copia onde ela existe |
+| research/ferramentas/artefatos-aposentados.js | dependencia estatica de validar.js; nao e objeto da medicao e a tarefa nao a edita; o ensaio roda a arvore de ferramentas inteira em copia onde ela existe |
+| research/ferramentas/revisao-critica.js | dependencia estatica de validar.js; nao e objeto da medicao e a tarefa nao a edita; o ensaio roda a arvore de ferramentas inteira em copia onde ela existe |
+| research/ferramentas/historico.js | dependencia estatica de validar.js; nao e objeto da medicao e a tarefa nao a edita; o ensaio roda a arvore de ferramentas inteira em copia onde ela existe |
+| research/ferramentas/oportunidades.js | dependencia estatica de validar.js; nao e objeto da medicao e a tarefa nao a edita; o ensaio roda a arvore de ferramentas inteira em copia onde ela existe |
+| research/ferramentas/papeis.js | dependencia estatica de validar.js; nao e objeto da medicao e a tarefa nao a edita; o ensaio roda a arvore de ferramentas inteira em copia onde ela existe |
 | research/ferramentas/tarefas.js, gate-testes-quorum.js, guardas-superficie.js | fora do escopo (a tarefa nao os edita); o contrato da tarefa descreve o que importa deles (quorum de nivel 3, gate de TAP) |
 | research/testes/catraca-normativa.test.js e linhagem-rotulo.test.js | espelho de digestos e testes de quorum; nao editados; so a lista TESTES_QUORUM (lida na catraca) importa e a tarefa nao a toca |
 | lean/lakefile.toml, lean/lean-toolchain, lean/lake-manifest.json, lean/Primos.lean, lean/modelos/, lean/INVENTARIO.md | configuracao de build e inventario; irrelevantes para o digesto e para a conferencia; o ensaio de lean.js copia lean/ inteiro sem .lake em copia descartavel |

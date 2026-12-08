@@ -1,0 +1,27 @@
+# Integridade por digest: este repositorio registra sha256 de arquivo em `.log.md`,
+# em `propriedade.md` (hash_legado) e nos bundles (tarefa_sha256, contexto_sha256).
+# Conversao de fim de linha no checkout quebra todos eles de uma vez — aconteceu no
+# merge para main em 2026-08-12, e a medicao mostrou que os dois niveis foram
+# gravados contra finais DIFERENTES:
+#
+#   research/   digests em LF   — arquivos escritos pelas ferramentas Node, com 
+
+#   obsidian/   hashes em CRLF  — arquivos vindos do checkout com autocrlf=true
+#
+# Conferido: research/entregas/T-008-c-043.md bate em LF (eb5527803b8e); e
+# obsidian/brain/concluidas/relacao_quadrado_primo/resultados/prova_p3_p7_2026-05-09.md
+# bate em CRLF (116f86e2...), como propriedade.md linha 399 registra.
+#
+# O diretorio `obsidian/` citado acima virou `legacy/` no commit 425706c, em 2026-08-18.
+# Os caminhos ficam como estao: descrevem uma medicao datada de 12/ago e reescreve-los
+# faria o registro afirmar que a medicao ocorreu num caminho que ainda nao existia.
+#
+# Nao ha politica que reproduza os 45: eles certificam um estado transitorio da arvore
+# de trabalho, anterior ao versionamento. LF e o que o git de fato guarda, entao LF e o
+# maximo de reprodutibilidade alcancavel. Os 45 estao registrados em OP-026.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.pdf binary
+*.exe binary

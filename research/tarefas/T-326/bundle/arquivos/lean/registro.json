@@ -1,0 +1,26 @@
+{
+  "descricao": "Teoremas Lean que o projeto declara. `node lean/scripts/lean.js verificar` compila cada modulo, varre a fonte e imprime os axiomas de cada `teorema`. Entrada sem `claim` e prova de ambiente ou de resultado conhecido que ainda nao e dossie C-NNN.",
+  "teoremas": [
+    {
+      "teorema": "piloto",
+      "modulo": "Primos.Piloto",
+      "claim": null,
+      "origem": "research/tarefas/T-180/outbox/piloto.lean",
+      "nota": "teorema trivial (2 + 2 = 4) que so prova que o ambiente Lean 4 + Mathlib compila e confere axiomas (T-180, OP-696)"
+    },
+    {
+      "teorema": "PrimosPaley.paley_c3",
+      "modulo": "Primos.Paley.C3",
+      "claim": null,
+      "origem": "research/tarefas/T-198/outbox/codigo/paley-c3.lean",
+      "nota": "48 * #(3-cliques) = q(q-1)(q-5) no grafo de Paley sobre corpo finito com |F| % 4 = 1; formula conhecida (Dawsey-McCarthy 2020, Cor. 2.10), objeto da entrega e a verificacao por maquina (T-198, OP-697)"
+    },
+    {
+      "teorema": "PrimosPaley.paley_c3_div",
+      "modulo": "Primos.Paley.C3",
+      "claim": null,
+      "origem": "research/tarefas/T-198/outbox/codigo/paley-c3.lean",
+      "nota": "a mesma formula na forma da fonte, #(3-cliques) = q(q-1)(q-5)/48 com divisao natural"
+    }
+  ]
+}

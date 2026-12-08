@@ -1,0 +1,64 @@
+# custo medio por GRAFO para ler os valores de todos os vertices; conferencia contra POR-E1
+
+## G(24,0.3): 10 grafo(s) | erros POR-E1=0 POR-E2=0 T1=0 T2=0 T3=0
+  POR-E1 nos=     360.20 atualizacoes=     251.10 cor=         0 (nos+atual.+cor)/(POR-E1 nos+atual.)=1.0000 tempo_us=17.35
+  POR-E2 nos=     306.10 atualizacoes=     251.10 cor=    333.80 (nos+atual.+cor)/(POR-E1 nos+atual.)=1.4575 tempo_us=19.83
+  T1     nos=     162.60 atualizacoes=     336.20 cor=         0 (nos+atual.+cor)/(POR-E1 nos+atual.)=0.8160 tempo_us=14.07
+  T2     nos=      94.30 atualizacoes=     139.70 cor=         0 (nos+atual.+cor)/(POR-E1 nos+atual.)=0.3828 tempo_us=19.39
+  T3     nos=         91 atualizacoes=     133.80 cor=    139.40 (nos+atual.+cor)/(POR-E1 nos+atual.)=0.5958 tempo_us=36.57
+
+## G(24,0.5): 10 grafo(s) | erros POR-E1=0 POR-E2=0 T1=0 T2=0 T3=0
+  POR-E1 nos=       1998 atualizacoes=     731.50 cor=         0 (nos+atual.+cor)/(POR-E1 nos+atual.)=1.0000 tempo_us=51.57
+  POR-E2 nos=     907.40 atualizacoes=     731.50 cor=   1604.30 (nos+atual.+cor)/(POR-E1 nos+atual.)=1.1882 tempo_us=53.73
+  T1     nos=     640.50 atualizacoes=       1974 cor=         0 (nos+atual.+cor)/(POR-E1 nos+atual.)=0.9579 tempo_us=33.41
+  T2     nos=     192.40 atualizacoes=     379.50 cor=         0 (nos+atual.+cor)/(POR-E1 nos+atual.)=0.2095 tempo_us=38.06
+  T3     nos=     159.70 atualizacoes=     282.90 cor=    348.50 (nos+atual.+cor)/(POR-E1 nos+atual.)=0.2898 tempo_us=60.47
+
+## G(24,0.7): 10 grafo(s) | erros POR-E1=0 POR-E2=0 T1=0 T2=0 T3=0
+  POR-E1 nos=   16744.30 atualizacoes=    1788.80 cor=         0 (nos+atual.+cor)/(POR-E1 nos+atual.)=1.0000 tempo_us=214.24
+  POR-E2 nos=    2393.90 atualizacoes=    1788.80 cor=   7089.90 (nos+atual.+cor)/(POR-E1 nos+atual.)=0.6082 tempo_us=107.18
+  T1     nos=    3817.40 atualizacoes=   16720.30 cor=         0 (nos+atual.+cor)/(POR-E1 nos+atual.)=1.1082 tempo_us=113.39
+  T2     nos=     371.30 atualizacoes=        996 cor=         0 (nos+atual.+cor)/(POR-E1 nos+atual.)=0.0738 tempo_us=56.32
+  T3     nos=     242.80 atualizacoes=     515.20 cor=    734.60 (nos+atual.+cor)/(POR-E1 nos+atual.)=0.0805 tempo_us=56.51
+
+## G(24,0.9): 10 grafo(s) | erros POR-E1=0 POR-E2=0 T1=0 T2=0 T3=0
+  POR-E1 nos= 1451425.50 atualizacoes=   10481.50 cor=         0 (nos+atual.+cor)/(POR-E1 nos+atual.)=1.0000 tempo_us=15948.84
+  POR-E2 nos=   11988.30 atualizacoes=   10481.50 cor=  58729.90 (nos+atual.+cor)/(POR-E1 nos+atual.)=0.0555 tempo_us=745.74
+  T1     nos=  192188.60 atualizacoes= 1451401.50 cor=         0 (nos+atual.+cor)/(POR-E1 nos+atual.)=1.1243 tempo_us=7351.01
+  T2     nos=        582 atualizacoes=    2665.60 cor=         0 (nos+atual.+cor)/(POR-E1 nos+atual.)=0.0022 tempo_us=199.96
+  T3     nos=     397.20 atualizacoes=       1488 cor=   1381.50 (nos+atual.+cor)/(POR-E1 nos+atual.)=0.0022 tempo_us=165.28
+
+## G(30,0.5): 10 grafo(s) | erros POR-E1=0 POR-E2=0 T1=0 T2=0 T3=0
+  POR-E1 nos=    4431.20 atualizacoes=    1235.50 cor=         0 (nos+atual.+cor)/(POR-E1 nos+atual.)=1.0000 tempo_us=118.82
+  POR-E2 nos=    1695.60 atualizacoes=    1235.50 cor=   3387.20 (nos+atual.+cor)/(POR-E1 nos+atual.)=1.1150 tempo_us=106.46
+  T1     nos=    1322.80 atualizacoes=    4401.20 cor=         0 (nos+atual.+cor)/(POR-E1 nos+atual.)=1.0101 tempo_us=100.06
+  T2     nos=     353.40 atualizacoes=     720.80 cor=         0 (nos+atual.+cor)/(POR-E1 nos+atual.)=0.1896 tempo_us=83.42
+  T3     nos=     260.40 atualizacoes=     434.30 cor=    636.80 (nos+atual.+cor)/(POR-E1 nos+atual.)=0.2350 tempo_us=74.20
+
+## G(30,0.7): 5 grafo(s) | erros POR-E1=0 POR-E2=0 T1=0 T2=0 T3=0
+  POR-E1 nos=   75970.20 atualizacoes=    3513.80 cor=         0 (nos+atual.+cor)/(POR-E1 nos+atual.)=1.0000 tempo_us=1316.78
+  POR-E2 nos=    5671.20 atualizacoes=    3513.80 cor=     21231 (nos+atual.+cor)/(POR-E1 nos+atual.)=0.3827 tempo_us=402.32
+  T1     nos=      15120 atualizacoes=   75940.20 cor=         0 (nos+atual.+cor)/(POR-E1 nos+atual.)=1.1456 tempo_us=661
+  T2     nos=     976.80 atualizacoes=    2871.60 cor=         0 (nos+atual.+cor)/(POR-E1 nos+atual.)=0.0484 tempo_us=213.82
+  T3     nos=     540.20 atualizacoes=       1056 cor=      1924 (nos+atual.+cor)/(POR-E1 nos+atual.)=0.0443 tempo_us=174.96
+
+## G(30,0.9): 3 grafo(s) | erros POR-E1=0 POR-E2=0 T1=0 T2=0 T3=0
+  POR-E1 nos=   11815080 atualizacoes=   20629.67 cor=         0 (nos+atual.+cor)/(POR-E1 nos+atual.)=1.0000 tempo_us=138886.80
+  POR-E2 nos=   32153.67 atualizacoes=   20629.67 cor= 193008.67 (nos+atual.+cor)/(POR-E1 nos+atual.)=0.0208 tempo_us=1757.30
+  T1     nos=    1379732 atualizacoes=   11815050 cor=         0 (nos+atual.+cor)/(POR-E1 nos+atual.)=1.1148 tempo_us=48572.10
+  T2     nos=    2761.33 atualizacoes=      13858 cor=         0 (nos+atual.+cor)/(POR-E1 nos+atual.)=0.0014 tempo_us=544.73
+  T3     nos=       1715 atualizacoes=    6115.33 cor=   6264.33 (nos+atual.+cor)/(POR-E1 nos+atual.)=0.0012 tempo_us=504.30
+
+## plantado G(30,0.5)+K10: 20 grafo(s) | erros POR-E1=0 POR-E2=0 T1=0 T2=0 T3=0
+  POR-E1 nos=   15500.80 atualizacoes=    1408.40 cor=         0 (nos+atual.+cor)/(POR-E1 nos+atual.)=1.0000 tempo_us=196.72
+  POR-E2 nos=    1546.50 atualizacoes=    1408.40 cor=   4797.90 (nos+atual.+cor)/(POR-E1 nos+atual.)=0.4585 tempo_us=90.47
+  T1     nos=       3473 atualizacoes=   15470.80 cor=         0 (nos+atual.+cor)/(POR-E1 nos+atual.)=1.1203 tempo_us=120.01
+  T2     nos=     341.65 atualizacoes=     747.50 cor=         0 (nos+atual.+cor)/(POR-E1 nos+atual.)=0.0644 tempo_us=51.69
+  T3     nos=     252.50 atualizacoes=     457.10 cor=    694.65 (nos+atual.+cor)/(POR-E1 nos+atual.)=0.0830 tempo_us=47.20
+
+## Paley(29): 1 grafo(s) | erros POR-E1=0 POR-E2=0 T1=0 T2=0 T3=0
+  POR-E1 nos=       2465 atualizacoes=       2523 cor=         0 (nos+atual.+cor)/(POR-E1 nos+atual.)=1.0000 tempo_us=80.30
+  POR-E2 nos=       2314 atualizacoes=       2523 cor=      2436 (nos+atual.+cor)/(POR-E1 nos+atual.)=1.4581 tempo_us=85.10
+  T1     nos=        842 atualizacoes=       2436 cor=         0 (nos+atual.+cor)/(POR-E1 nos+atual.)=0.6572 tempo_us=59.10
+  T2     nos=        451 atualizacoes=        812 cor=         0 (nos+atual.+cor)/(POR-E1 nos+atual.)=0.2532 tempo_us=89.50
+  T3     nos=        451 atualizacoes=        812 cor=       694 (nos+atual.+cor)/(POR-E1 nos+atual.)=0.3923 tempo_us=81.90

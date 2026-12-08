@@ -231,3 +231,91 @@ O "nós BASE" desta tabela é a soma das colunas "linhas" e "descida" da §5; em
   máximo pode ser contado uma vez em vez de uma vez por membro.
 - **Atalho 4:** pular os vértices cujo grau mais 1 não alcança o melhor `ω` já visto. Isso só vale quando se quer o
   clique máximo do grafo, não o de cada vértice.
+
+## 9. Encurtar, parte 2: todos os vértices de uma vez (2026-12-08)
+
+**Pedido do Guilherme em chat (2026-12-08):** *"Sim, atalho 3"*.
+
+**Fonte de todo número desta seção:** `experimentos/clique-todos-vertices.js`, Node `v26.7.0`, saída em
+`experimentos/clique-todos-vertices.saida.txt` (comando `node clique-todos-vertices.js`, sementes fixas). O tempo de
+cada método é o menor de 5 rodadas, depois de um aquecimento. As razões de tempo saíram de `awk` sobre a saída,
+nesta sessão.
+
+### 9a. As versões
+
+A pergunta agora é ler os valores (`ω_v`, `M_v`, `h_v(w)` e um clique máximo) de **todos** os vértices do grafo.
+
+| versão | o que faz |
+|---|---|
+| POR-E1 | a E1 da §8 em cada vértice: `n` enumerações, uma por vizinhança. Um clique `C` de `G` é visitado `|C|` vezes, uma na vizinhança de cada membro |
+| POR-E2 | a E2 da §8 (com cota de coloração) em cada vértice |
+| T1 | uma enumeração de **todos** os cliques de `G`; em cada clique, atualiza os valores de cada membro |
+| T2 | só os cliques **maximais** por inclusão, com Bron–Kerbosch e pivô de Tomita; atualiza os membros só nos maximais |
+| T3 | T2 com corte: o ramo `(R, P)` morre quando `|R| + cores(P)` fica abaixo do menor `best[u]` entre os vértices `u` de `R ∪ P`. `best[]` começa de um clique guloso por vértice |
+
+**Proposição 4 (basta olhar os maximais).** Todo clique de tamanho `ω_v` que contém `v` é maximal por inclusão. Então
+`ω_v`, `M_v` e `h_v(w)` saem só dos cliques maximais de `G`.
+
+*Prova.* Se um clique de tamanho `ω_v` com `v` crescesse, o maior continuaria contendo `v` e teria mais que `ω_v`
+vértices, o que contradiz a definição de `ω_v`. ∎
+
+**Por que T3 não perde nada.** Todo clique do ramo tem no máximo `|R| + cores(P)` vértices. Se isso é menor que
+`best[u]` para todo membro possível `u`, nenhum desses cliques chega ao topo de nenhum membro; e `best` só cresce. O
+`best` inicial é o tamanho de um clique real, que é maximal (o guloso só para quando não dá mais para crescer). Esse
+clique nunca é cortado e é contado de novo. O corte usa "abaixo" e não "abaixo ou igual", e por isso os empates do topo
+continuam contados.
+
+### 9b. Resultado
+
+Custo médio por **grafo**. O trabalho é a soma de nós da recursão, atualizações (um membro num clique) e vértices
+coloridos pela cota, dividida pelo trabalho de POR-E1. As 9 famílias deram **zero erros** nas cinco versões, contra
+POR-E1, em todo vértice.
+
+| família | trabalho POR-E2 | trabalho T1 | trabalho T2 | trabalho T3 | tempo POR-E2 (µs) | tempo T2 (µs) | tempo T3 (µs) | POR-E2 ÷ melhor de T2/T3 |
+|---|---|---|---|---|---|---|---|---|
+| G(24, 0.3), 10 grafos | 1.4575 | 0.8160 | 0.3828 | 0.5958 | 19.83 | 19.39 | 36.57 | 1.0 (T2) |
+| G(24, 0.5), 10 grafos | 1.1882 | 0.9579 | 0.2095 | 0.2898 | 53.73 | 38.06 | 60.47 | 1.4 (T2) |
+| G(24, 0.7), 10 grafos | 0.6082 | 1.1082 | 0.0738 | 0.0805 | 107.18 | 56.32 | 56.51 | 1.9 (T2) |
+| G(24, 0.9), 10 grafos | 0.0555 | 1.1243 | 0.0022 | 0.0022 | 745.74 | 199.96 | 165.28 | 4.5 (T3) |
+| G(30, 0.5), 10 grafos | 1.1150 | 1.0101 | 0.1896 | 0.2350 | 106.46 | 83.42 | 74.20 | 1.4 (T3) |
+| G(30, 0.7), 5 grafos | 0.3827 | 1.1456 | 0.0484 | 0.0443 | 402.32 | 213.82 | 174.96 | 2.3 (T3) |
+| G(30, 0.9), 3 grafos | 0.0208 | 1.1148 | 0.0014 | 0.0012 | 1757.30 | 544.73 | 504.30 | 3.5 (T3) |
+| plantado G(30, 0.5) + K10, 20 grafos | 0.4585 | 1.1203 | 0.0644 | 0.0830 | 90.47 | 51.69 | 47.20 | 1.9 (T3) |
+| Paley(29) | 1.4581 | 0.6572 | 0.2532 | 0.3923 | 85.10 | 89.50 | 81.90 | 1.0 (T3) |
+
+**O que a tabela mostra:**
+
+1. **Enumerar todos os cliques uma vez (T1) não encurta nada.** O trabalho fica entre 0.6572 e 1.1456 do POR-E1. A
+   repetição só muda de lugar: em vez de visitar o clique uma vez por membro, visita uma vez e atualiza todos os
+   membros. Em `G(30, 0.9)` foram 1379732 nós e 11815050 atualizações, contra 11815080 nós do POR-E1.
+2. **O atalho de verdade é olhar só os maximais (T2), pela Prop. 4.**
+   - O trabalho cai para 0.0014 do POR-E1 em `G(30, 0.9)` e para 0.0022 em `G(24, 0.9)`.
+   - Contra a melhor leitura vértice a vértice (POR-E2), T2 usa menos trabalho em todas as famílias (0.0022 contra
+     0.0555 em `G(24, 0.9)`).
+   - No tempo, T2 ou T3 ganha de POR-E2 por 1.4 a 4.5 vezes do meio para cima, e empata no esparso e no Paley(29).
+3. **A cota (T3) só paga no denso.** É a mais rápida das cinco versões nas famílias de densidade 0.7 e 0.9 com
+   `n = 30`, em `G(24, 0.9)` e no plantado. Em `G(24, 0.3)` e `G(24, 0.5)` é mais lenta que T2 (36.57 contra 19.39 µs,
+   e 60.47 contra 38.06 µs).
+4. **No Paley(29) nada ajuda:** todas as versões ficam entre 59.10 e 89.50 µs. Cada vértice está em 28 cliques
+   máximos (§4). `[hipótese: os maximais do Paley(29) são quase todos do tamanho do topo, e então o corte não tem o que
+   cortar; não medido]`
+
+**Regra prática** `[juízo]`: para ler todos os vértices, T2 até a densidade 0.5 e T3 da densidade 0.7 para cima.
+Ler vértice por vértice só compensa quando se quer um vértice só.
+
+### 9c. Precedência e limites
+
+- Bron–Kerbosch com o pivô de Tomita é o método padrão para listar cliques maximais (Tomita, Tanaka e Takahashi,
+  2006) `[NÃO LIDO — citado de memória]`. O corte de T3 é a cota de coloração padrão (§8c). O que é próprio desta
+  seção é a Prop. 4, que liga os valores `h_v(w)` das arestas aos cliques maximais, e a medida de quanto isso
+  economiza.
+- `n ≤ 30` e poucos grafos por família (3 em `G(30, 0.9)`). Os tempos estão em microssegundos: servem para ordenar.
+- Os valores (`h_v(w)` e `M_v`) exigem contar **todos** os cliques máximos de cada vértice. Por isso nenhuma versão
+  pode cortar empates, e no Paley isso tira todo o ganho.
+- Nada aqui move um número da fronteira do lab: é instrumento.
+
+### 9d. O que falta
+
+- **Atalho 4** (§5): pular os vértices cujo grau mais 1 não alcança o melhor `ω` já visto. Isso só serve quando se
+  quer o clique máximo do grafo e não o de cada vértice.
+- **Testar em instâncias DIMACS** de `n` maior, o que exige trocar a máscara de 32 bits por um conjunto de bits longo.

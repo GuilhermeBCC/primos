@@ -29,6 +29,11 @@ acha 10 arquivos.
 `node experimentos/matriz-arvore.js 6 320`, saída em `experimentos/matriz-arvore.saida.txt` (12 s). τ(G) é o número
 de árvores geradoras; L0 é o Laplaciano sem a linha e a coluna do vértice 0; det por Bareiss com BigInt (exato).
 
+> **Nota (2026-12-08, OP-1063).** O gerador do script tem ciclo de período 10466. Por isso P G(160, 1/2) e
+> P G(320, 1/2) repetem o próprio padrão de arestas: G(320, 1/2) saiu com m = 26129, contra 25520 esperadas.
+> Com mulberry32 em três sementes, m fica entre 25404 e 25540. A conclusão (o determinante é barato perto da
+> contagem direta) não muda. Detalhe em [[research/labs/clique-maximo-espacos/triagem-gerador-op1063-2026-12-07.md]].
+
 ## 2. O que foi medido
 
 | teste | resultado |

@@ -43,6 +43,12 @@ Referências:
 linha, semente fixa 2026. Os tempos abaixo são dessa rodada; uma rodada anterior com o mesmo código deu tempos da
 mesma ordem.
 
+> **Nota (2026-12-08, OP-1063).** O gerador deste script tem ciclo de período 10466. As linhas G(160, ·) e G(320, ·)
+> repetem o próprio padrão de arestas, e não são amostras de G(n, p). Com mulberry32 em três sementes, as conferências
+> passam em todas as linhas (aglomerados = listagem, vivos = a_K). Detalhe em
+> [[research/labs/clique-maximo-espacos/triagem-gerador-op1063-2026-12-07.md]] e, para n ≥ 640, em
+> contador-aglomerados-escala §3a.
+
 ## 3. Resultado
 
 | grafo | K | aglomerados | listagem | peneira | conferência |

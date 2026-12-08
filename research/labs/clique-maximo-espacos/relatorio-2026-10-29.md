@@ -47,6 +47,19 @@ node estrutura-triangulos.js 1 4
 node teste-otimizar.js cliques-duas-cores.html
 ```
 
+> **Nota (2026-12-08, OP-1063).** Os scripts das §§10, 17–19, 24, 26 e 28–35 sorteiam grafos com
+> `(s*1103515245+12345) % 2147483648` em Number. Esse gerador tem ciclo de período 10466, e quase toda semente cai nele.
+> Por isso os "G(n, p)" de n ≥ 146 daqui repetem o próprio padrão de arestas e têm densidade fora do nominal: em
+> G(200, 0.5), a média é 0.5083. Regenerados com mulberry32 em três sementes:
+> - todas as conferências contra força bruta passam;
+> - os números de n ≥ 100 saem sistematicamente menores que os registrados aqui;
+> - nenhuma conclusão das seções citadas em regras-de-exclusao se inverte, exceto o adversarial de n = 40 da §33;
+> - as leituras 1 e 2 da §26 dependem de relógio em diferenças abaixo de 2 ms e não se reproduziram nesta máquina,
+>   com nenhum gerador.
+>
+> Detalhe em [[research/labs/clique-maximo-espacos/triagem-gerador-op1063-2026-12-07.md]]. O texto abaixo fica como
+> registro datado.
+
 ## 0. Ferramenta: página de cliques em duas cores
 
 `experimentos/cliques-duas-cores.html` (publicada como artifact privado em

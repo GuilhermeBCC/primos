@@ -72,11 +72,13 @@ cobre.
 - **B:** sorteia sem repetir estado dentro de um fluxo;
 - **0:** não sorteia na execução padrão.
 
-**Pendente:** `classifica.js` ainda não foi rodado na versão guardada no lab.
+Saída em `experimentos/op1063/classifica.saida.txt`, rodada em 2026-12-08 com a máquina livre: 70 scripts com o passo em
+código, dos quais 23 na classe A, 37 na B e 10 na 0.
 
-A classificação usada aqui veio de uma rodada equivalente no scratchpad da sessão, em 2026-12-07. Ela deu 23 scripts
-na classe A, 37 na B e 10 na 0, num total de 70. **Esses números não são verificados (§2.4)** até `classifica.js`
-reproduzi-los.
+A OP-1063 contava 71 arquivos com a constante. A diferença é `teto-degeneracao.js`, que só a cita em comentário. Na
+classe A, a maior parte dos scripts roda num fluxo só e repete estado em quase todo sorteio: em `pior-caso.js`, por
+exemplo, são 205278 repetições em 222936 chamadas. Os de "parcial" e "parado" foram cortados no tempo; a
+classificação deles vale até o corte.
 
 A regeneração abaixo cobre os 22 scripts da classe A que têm relatório. O 23º, `posicoes-3d.js`, não é citado por
 nenhum `.md` do lab. Os scripts da classe B não foram regenerados: neles cada grafo sai de um fluxo que não dá a volta
@@ -151,13 +153,13 @@ uma semente só, e continuam reproduzíveis com o script como está.
 | regras-de-exclusao X6 (relatório §10) | em 30000 grafos, as regras sem prova falham 736, 173 e 7342 vezes | 682 / 700 / 680, 168 / 187 / 169, 7270 / 7436 / 7602 | mantém |
 | X11 (§10) | P1 + P3 piora em G(30, 0,3), de 761 para 6981 conferências | 749 → 7108, 722 → 8496, 805 → 7089 | mantém |
 | X11 (§10) | no Moon–Moser, de 332235 para 1176 | idêntico (não sorteia) | mantém |
-| X10 (§19) | a crescente fez mais nós que a decrescente em todos os grafos medidos | vale em toda linha que terminou nas três sementes (G(300, 0,7): 8998036 contra 6603893 em novo1) | mantém |
+| X10 (§19) | a crescente fez mais nós que a decrescente em todos os grafos medidos | vale nas 6 linhas que terminaram, nas quatro rodadas; em G(300, 0,7) novo1, a decrescente terminou com 6603893 nós e a crescente estourou o teto com 7794688 | mantém |
 | X10 (§19) | 11662385 contra 9664433 em G(300, 0,7) | nesta rodada, sob carga, `orig` estourou o teto de 30 s; o par citado não foi refeito | não conferido |
 | X17 (§24) | 0 de 31560 arestas com 2 + comuns ≤ ω em G(300, 0,7) | 0 de 31377, 0 de 31387, 0 de 31523 | mantém |
 | X21 (§29) | o núcleo quase não corta; DSATUR corta muito (K32 em G(100, 0,9): 56257 → 56211, DSATUR 423) | T0 = T1 nos três (27716, 22799, 12337); DSATUR 991, 489, 510 (rodada com ω calculado, §3.1) | mantém |
 | X24 (§33) | herda/MCQ 3,34 em G(80, 0,9) | 2,73, 4,29, 4,62 | mantém |
-| X24 (§33) | herda estourou nos 5 grafos de G(100, 0,9) | estourou em 4 de 5 (novo0); em novo1 e novo2 a linha não chegou a ser impressa | parcial |
-| X24 (§33) | adversarial n = 40: 1299976 contra 267890 | 387772 contra 163814 (novo0) | mantém (herda pior) |
+| X24 (§33) | herda estourou nos 5 grafos de G(100, 0,9) | estourou em 4, 5 e 4 de 5 | mantém (herda estoura em quase todos) |
+| X24 (§33) | adversarial n = 40: herda 1299976 contra MCQ 267890 | novo0: 387772 contra 163814; novo1: **284964 contra 933624**; novo2: **257270 contra 966049** | **não se mantém em 2 de 3**: no adversarial curto de n = 40, herda fica pior ou melhor conforme a semente |
 | relatório §17 | a dobra local perdeu no relógio em todo grafo de 50 vértices ou mais | perdeu em todas as linhas que terminaram, nas três sementes | mantém |
 | relatório §26, item 1 | R3 perde no relógio em G(100, 0,9) | nesta rodada, R3 ganhou em G(100, 0,9) nas quatro rodadas, `orig` inclusive | relógio, não gerador |
 | relatório §26, item 2 | R4 ganha nos plantados | ganhou em G(100, 0,5) + K20 nas três; em G(200, 0,5) + K30 só em novo0 | parcial (diferenças abaixo de 2 ms) |
@@ -182,9 +184,15 @@ na seção seguinte. Esse registro datado já foi corrigido no texto, e nada aqu
 **O critério de morte não se cumpre.** O gerador antigo muda números além da variação entre sementes, e de forma
 sistemática, em G(n, p) com n ≥ 100 (§3.2).
 
-**Nenhuma conclusão citada se inverte por causa do gerador.** Das conclusões conferidas (§3.3), uma não se reproduz
-com mulberry32: "nucleo é a melhor ordem barata em n = 22". Ela está em grafos de 22 vértices, onde o teste de posto
-não vê efeito do gerador. É ruído de limite de baixo, que o relatório já ressalvava ("vizinhos é instável"). Duas
+**Nenhuma conclusão citada se inverte por causa do gerador.** Das conclusões conferidas (§3.3), duas não se
+reproduzem com mulberry32:
+
+- "nucleo é a melhor ordem barata em n = 22" (motzkin-straus-ordem);
+- "herda faz mais passos que a MCQ no adversarial de n = 40" (X24), que se inverte em 2 de 3 sementes.
+
+As duas são buscas adversariais curtas em grafos de 22 e 40 vértices, faixa em que o teste de posto não vê efeito do
+gerador. Então o que elas mostram é a variação entre sementes de um limite de baixo, e não um defeito do gerador. Uma
+semente só não sustentava nenhuma das duas. Duas
 leituras da §26 dependem de relógio em diferenças abaixo de 2 ms e não se sustentam nesta máquina, com nenhum gerador.
 
 **Providências (decididas aqui, critério no histórico):**

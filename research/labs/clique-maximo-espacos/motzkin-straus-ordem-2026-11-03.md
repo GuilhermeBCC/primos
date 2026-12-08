@@ -214,6 +214,15 @@ certa, e a conclusão não se sustentou. O texto anterior fica como está, por s
 1. **Em n = 22 e 26, "nucleo" é a melhor ordem barata, com folga.** Em n = 26 foram 8387 passos, contra 27543 do
    grau. Por semente (`nucleo` 8360, 8387, 7224; `grau` 7304, 22042, 27543). A semente
    4242 é exceção: nela o grau ficou abaixo (7304 contra 8360). Vale o pior das três, que é o critério do lab.
+
+   > **Nota (2026-12-08, OP-1063).** O script usa um gerador com ciclo de período 10466
+   > ([[research/labs/clique-maximo-espacos/triagem-gerador-op1063-2026-12-07.md]]). Com mulberry32 e as mesmas
+   > sementes (4242, 7, 99), o pior das três dá:
+   > - n = 26: nucleo 7406, vizinhos 13263, grau 17283 — o item vale;
+   > - n = 22: **vizinhos 3838 contra nucleo 4325** — o item não vale.
+   >
+   > Em grafos deste tamanho o gerador não muda os números sistematicamente (triagem, §3.2). O que isto mostra é a
+   > variação do limite de baixo entre sementes.
 2. **"nucleo" cresce como o oráculo.** Razões 1.74 e 2.36, contra 2.04 e 2.27 do MS-sem-custo. O grau acelera:
    3.40 e depois 4.87.
 3. **"vizinhos" é instável.** Ganha do grau em n = 26 e perde em n = 22.

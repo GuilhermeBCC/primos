@@ -219,6 +219,16 @@ Definido pelo Guilherme em 2026-11-02 e 2026-11-04:
   `node experimentos/cores-herdadas.js`, relatório §32). Acima disso perde: 3.34 vezes os passos da MCQ em G(80, 0.9),
   estourou 3000000 nós nos 5 grafos de G(100, 0.9), e no adversarial de n = 40 fez 1299976 passos contra 267890
   (`node experimentos/cores-herdadas-grande.js`, relatório §33).
+- **Nota (2026-12-08, OP-1063).** O gerador desses scripts tem ciclo de período 10466
+  ([[research/labs/clique-maximo-espacos/triagem-gerador-op1063-2026-12-07.md]]). Com mulberry32 em três sementes:
+  - herda/MCQ em G(80, 0.9) deu 2.73, 4.29 e 4.62;
+  - a herda estourou em 4, 5 e 4 dos 5 grafos de G(100, 0.9);
+  - no adversarial de n = 40, a herda fez **menos** passos que a MCQ em 2 das 3 sementes (284964 contra 933624 e
+    257270 contra 966049).
+
+  A regra vale pelos dois primeiros itens. O número do adversarial é de uma semente e não a sustenta. Nas demais
+  regras desta seção que citam scripts com esse gerador (X6, X10, X11, X17, X21), a conclusão se manteve nas três
+  sementes (triagem, §3.3).
 - **Consequência:** em grafo denso o teto herdado fica preso perto do teto da raiz, porque classe pequena quase nunca
   esvazia. Economizar a coloração precisa de um teto que ainda caia nos nós fundos.
 

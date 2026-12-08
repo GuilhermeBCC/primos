@@ -28,6 +28,12 @@ novo; a nota confere as propriedades e mede quanto custa.
 ## 1. Fonte
 
 `node experimentos/aglomerados-log.js`, saída em `experimentos/aglomerados-log.saida.txt` (23 s).
+
+> **Nota (2026-12-08, OP-1063).** O gerador do script tem ciclo de período 10466. O grafo G(160, 0.95) daqui repete o
+> próprio padrão de arestas. Com mulberry32 em três sementes, os conexos de G(160, 0.95) com k = 2, 3 e 4 ficam
+> entre 598 e 708, entre 4221 e 5969 e entre 37975 e 63937. Os desta rodada (660, 5180, 51908) caem dentro das três
+> faixas. Detalhe em
+> [[research/labs/clique-maximo-espacos/triagem-gerador-op1063-2026-12-07.md]].
 C(G,x) = I(H,x), H = complemento de G. log C(G,x) = Σ_k b_k x^k, e o script trabalha com c_k = k·b_k, que é
 inteiro (c_k = k·a_k − Σ_{j<k} c_j·a_{k−j}). Todas as contas de U, L e A são exatas (BigInt).
 

@@ -1,0 +1,1 @@
+TSV rodada-alvo115.tsv: 75314 linhas; nós theta por nível a: a=113: 619 nós, maior |S| 809; a=112: 47819 nós, maior |S| 771

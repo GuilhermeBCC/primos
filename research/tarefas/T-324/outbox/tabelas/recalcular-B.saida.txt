@@ -1,0 +1,13 @@
+a=112 n=771 L=113 t=112.999887 d_hat=111.999887 folga=L-(d_hat+1)=1.130000e-4
+  s=u, mu=2^-1075 (norma): B=7.410742e-9 folga/B=1.5248e+4 cobre
+  mu=0: B=7.410742e-9 folga/B=1.5248e+4 cobre
+  mu=2^-1022 (se subnormais fossem zerados, FTZ): B=7.410742e-9 folga/B=1.5248e+4 cobre
+  s=2^-40: B=1.644648e-7 folga/B=6.8708e+2 cobre
+  B(n) estritamente crescente em n=2..1000 (d_hat fixo): true; B(1000)=1.2459e-8 cobre folga: true
+a=113 n=809 L=114 t=113.999886 d_hat=112.999886 folga=L-(d_hat+1)=1.140000e-4
+  s=u, mu=2^-1075 (norma): B=8.231095e-9 folga/B=1.3850e+4 cobre
+  mu=0: B=8.231095e-9 folga/B=1.3850e+4 cobre
+  mu=2^-1022 (se subnormais fossem zerados, FTZ): B=8.231095e-9 folga/B=1.3850e+4 cobre
+  s=2^-40: B=1.744972e-7 folga/B=6.5331e+2 cobre
+  B(n) estritamente crescente em n=2..1000 (d_hat fixo): true; B(1000)=1.2571e-8 cobre folga: true
+Node v26.7.0

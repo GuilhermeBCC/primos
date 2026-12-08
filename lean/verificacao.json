@@ -1,5 +1,5 @@
 {
-  "gerado_em": "2026-12-08T15:27:12.057Z",
+  "gerado_em": "2026-12-08T15:39:35.394Z",
   "comando": "node lean/scripts/lean.js verificar",
   "toolchain": "leanprover/lean4:v4.34.0-rc2",
   "lean": "Lean (version 4.34.0-rc2, x86_64-w64-windows-gnu, commit 6a10ac8c22beadecabdbb0919c2b50214762f91d, Release)",
@@ -37,7 +37,7 @@
       ],
       "ok": true,
       "motivos": [],
-      "enunciado_como_o_lean_o_imprime": null
+      "enunciado_como_o_lean_o_imprime": "@PrimosPaley.paley_c3 : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F]\n  (hq : Fintype.card F % 4 = 1),\n  ↑((PrimosPaley.paleyGraph F hq).cliqueFinset 3).card * 48 =\n    ↑(Fintype.card F) * (↑(Fintype.card F) - 1) * (↑(Fintype.card F) - 5)"
     },
     {
       "claim": null,
@@ -51,7 +51,7 @@
       ],
       "ok": true,
       "motivos": [],
-      "enunciado_como_o_lean_o_imprime": null
+      "enunciado_como_o_lean_o_imprime": "@PrimosPaley.paley_c3_div : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F]\n  (hq : Fintype.card F % 4 = 1),\n  ((PrimosPaley.paleyGraph F hq).cliqueFinset 3).card =\n    Fintype.card F * (Fintype.card F - 1) * (Fintype.card F - 5) / 48"
     }
   ]
 }

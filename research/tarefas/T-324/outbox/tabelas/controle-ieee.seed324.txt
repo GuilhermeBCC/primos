@@ -1,0 +1,5 @@
+semente 324
+{"casos":30000,"completa":29765,"falha_pivo":235,"fora_faixa":0,"igual_separada":29765,"diferente_separada":0,"fundida_daria_outro_L":25759,"pivo_discorda":0}
+Node v26.7.0
+CONTROLE OK: L do Node = emulacao separada (norma) em todos os casos
+PODER OK: a emulacao fundida difere da separada em 25759 casos

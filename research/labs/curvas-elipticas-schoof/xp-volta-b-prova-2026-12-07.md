@@ -118,6 +118,15 @@ parecer crítico formal. A classificação é **exploração, R1/R2**: não vai 
 **Caminho para `accept_delivery`:** tarefa com bundle, cientista → crítico com RC formal por `revisao-critica.js` →
 integrador; os scripts do crítico versionados ou os dois achados rebaixados a não verificados; o preflight verde.
 
+## 3d. Rito formal fechado: T-323 (2026-12-08)
+
+A entrega foi refeita como tarefa: [[research/tarefas/T-323/outbox/resultado.md]]. Cientista `sub-cient-ac`, crítico
+`sub-crit-ad` (parecer [[research/revisoes/RC-T-323-resultado-sustenta-a-proposicao-condicional-defeitos-so-de-r.md]],
+severidade `menor`) e integrador `sub-integ-ae`, três atores distintos. Estado `concluida`, conferido nesta sessão por
+`grep estado_operacional` e `tarefas.js verify` (9 eventos). A proposição continua **condicional a F1–F3** e em R2;
+Gross 1987 segue não lido (OP-1073). Os dois achados que só existiam no scratchpad agora são regeneráveis em
+`research/tarefas/T-323/outbox/codigo/enumerar-32-vetores.js`. Esta nota continua rascunho de lab: a entrega com rito é a da T-323.
+
 ## 4. Pendências
 
 - Ler Gross 1987 §1 no original. Hoje F1–F3 têm só fonte secundária lida.

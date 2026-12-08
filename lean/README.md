@@ -102,7 +102,7 @@ fora de `propext`, `Classical.choice`, `Quot.sound`. Rode `lean:controle` quando
 A barra (`AGENTS.md` §2.5, condição 1) já admite *prova formal completa*, mas o fluxo **não lê** `verificacao.json`:
 nenhum campo do dossiê aponta para o `.lean`, e `validar.js` não confere que o teorema registrado ainda compila. Isso
 mexe em ferramenta do fluxo (`validar.js` é nível 3, quórum de 3 linhagens) e por isso não foi feito junto com esta
-preparação. Está nas oportunidades abertas na sessão de 2026-12-08 (ver `research/oportunidades/`, busca por "Lean").
+preparação. Está registrado como `OP-1074` (`research/oportunidades/OP-1074-o-fluxo-nao-le-prova-formal-a-condicao-1-da-barra-admite-pro.md`).
 
 ## 7. Layout
 

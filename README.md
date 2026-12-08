@@ -216,9 +216,9 @@ controle positivo (`AGENTS.md` §2.10). Em `node -e` pelo Bash, barras invertida
 ## 8. Pendências conhecidas da organização
 
 - **Integrar o Lean ao rito**: campo no dossiê que aponte o `.lean` e conferência no validador de que o teorema ainda compila. Mexe em
-  `validar.js` (nível 3, quórum de 3 linhagens): oportunidade registrada em `research/oportunidades/` (busca por "Lean").
+  `validar.js` (nível 3, quórum de 3 linhagens): registrado como [`OP-1074`](research/oportunidades/OP-1074-o-fluxo-nao-le-prova-formal-a-condicao-1-da-barra-admite-pro.md).
 - **Mover o app da raiz** (`brain.js`, `server.js`, `lib/`, `test/`, `public/`) para uma pasta própria: exige editar ferramentas do fluxo e
-  testes; oportunidade registrada. As raízes `fontes-tNNN/` não se movem sem mudar a norma e o código que as reconhece (`FLUXO.md` §10, `guardas-superficie.js`, `montar-contexto.js`).
+  testes; registrado como [`Z-115`](research/zeladoria/Z-115-o-app-da-raiz-brain-js-server-js-lib-public-test-fica-na-rai.md) (fila de zeladoria, porque é ferramenta do fluxo). As raízes `fontes-tNNN/` não se movem sem mudar a norma e o código que as reconhece (`FLUXO.md` §10, `guardas-superficie.js`, `montar-contexto.js`).
 - **Proteção fora da máquina**: Git local é o mecanismo de recuperação; o repositório está em `github.com/GuilhermeBCC/primos` (público,
   por decisão do dono), e o autocommit **não** dá push.
 

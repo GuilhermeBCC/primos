@@ -3,15 +3,15 @@ id: research.projecao.fila-zeladoria
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-criado_em: 2026-12-02
-atualizado_em: 2026-12-02
+criado_em: 2026-12-08
+atualizado_em: 2026-12-08
 ---
 
 # Fila de zeladoria
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 11.** Esta fila termina toda rodada em zero — ver
+**Abertas: 12.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
@@ -27,6 +27,7 @@ atualizado_em: 2026-12-02
 | Z-111 | `AGENTS.md` | DEC-009 secao 4 nao chegou aos textos que mudou: DEC-006, protocolo de oportunidades e OP-670 dizem que norma e do dono e citam DEC-009 zero vezes; AGENTS.md nao diz de forma direta que toda regra muda pelo fluxo |
 | Z-112 | `AGENTS.md` | DEC-009 secao 4 nao chegou aos textos que mudou: DEC-006, protocolo de oportunidades e OP-670 dizem que norma e do dono e citam DEC-009 zero vezes; AGENTS.md nao diz de forma direta que toda regra muda pelo fluxo |
 | Z-113 | `AGENTS.md` | AGENTS.md 2.13: brechas de definicao (area sem literatura x ideia do dono, prazo sem teto, instrumento sem ligacao com 2.5) |
+| Z-115 | `brain.js` | O app da raiz (brain.js, server.js, lib/, public/, test/) fica na raiz porque cinco ferramentas do fluxo e dois testes o requerem por caminho relativo; mover para app/ exige tarefa de ferramenta, com parecer |
 
 ## Fechadas: 102
 

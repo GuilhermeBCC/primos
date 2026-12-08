@@ -1,0 +1,6 @@
+semente 324001 casos 6000 fator_B 1
+{"casos":6000,"true":2669,"false":3331,"porFam":{"0":{"true":124,"false":852},"1":{"true":127,"false":874},"2":{"true":76,"false":924},"3":{"true":432,"false":614},"4":{"true":920,"false":67},"5":{"true":990,"false":0}},"violacoes":0,"violBnd":0,"maxFstar":0.0555572509765625,"maxFstarCaso":{"c":595,"n":4,"fam":3},"subnormais":8,"quadradosSubnormais":378,"grandes":338,"bool_discord":0,"lixo_discord":0,"nMax":7}
+histograma de f*=max(0,-lambda_min)/B entre os casos choleskyOk=true (limite superior da bissecao de 16 bits): f*=0: 2583 | (0,1e-3]: 50 | (1e-3,1e-2]: 20 | (1e-2,.1]: 16 | (.1,.25]: 0 | (.25,.5]: 0 | (.5,1]: 0 | >1: 0
+SEM VIOLACAO da cota B (lambda_min >= -B) em 2669 casos com choleskyOk=true
+Node v26.7.0
+done

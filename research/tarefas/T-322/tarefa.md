@@ -4,14 +4,14 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-322
-estado_operacional: em_revisao
+estado_operacional: em_conformidade
 papel: agente-cientifico
 lab: clique-maximo-espacos
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: A tarefa falha se ocorrer qualquer uma destas: (1) o teorema, lido na fonte alem do abstract, nao cobre a forma de Cholesky do choleskyOk e a cota da T-320 nao puder ser refeita com o que a fonte prova, de modo que nem a forma condicional se sustenta como escrita; (2) o parecer critico mostrar que o enunciado excede o que T-320 e T-321 sustentam, por exemplo ao afirmar ausencia de precedente alem do zero de lista da T-321, ou ao afirmar R3 sem reproducao conforme a norma; (3) aparecer, ate a criacao do claim, parecer bloqueante aberto contra T-320, T-321 ou OP-1062 (node research/ferramentas/revisao-critica.js bloqueios); (4) o enunciado precisar mudar numero, escopo ou classificacao depois do parecer, caso em que volta para a tarefa e nao se conserta na criacao.
 criado_em: 2026-12-07T16:32:23.962Z
-atualizado_em: 2026-12-07T23:52:23.490Z
+atualizado_em: 2026-12-07T23:57:53.997Z
 ---
 
 # T-322 — Rascunho de dossie de claim nativo para omega(C1000.9) <= 114, com a ressalva do teorema de Higham/Demmel fechada por leitura

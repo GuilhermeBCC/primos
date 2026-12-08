@@ -23,6 +23,8 @@
 'use strict';
 const n = +(process.argv[2] || 7), nT = +(process.argv[3] || 6), kT = +(process.argv[4] || 3);
 const LIM_IE = 7;
+// teto: máscara de arestas em int de 32 bits (n ≥ 9 estoura em silêncio) e P4 com 2^C(n,2) conjuntos (n = 8 inviável)
+if (n > 7 || nT > 7) { console.error('n e nTabela vão até 7 (máscaras de 32 bits; P4 percorre 2^C(n,2) conjuntos)'); process.exit(2); }
 const C = (a, b) => { if (b < 0 || a < 0 || b > a) return 0; let r = 1; for (let i = 0; i < b; i++) r = r * (a - i) / (i + 1); return Math.round(r); };
 const fat = m => { let r = 1; for (let i = 2; i <= m; i++) r *= i; return r; };
 const M = (m, k) => (k < 0 || 2 * k > m) ? 0 : fat(m) / (fat(k) * fat(m - 2 * k) * 2 ** k);
@@ -119,4 +121,22 @@ const perfil = (N, K, F) => { // a_k, m_k, ω, ν de K_N − F
   console.log(`\nP4 n=${n}, todos os ${tot} conjuntos F ⊆ E(K_n) (${((Date.now() - t0) / 1000).toFixed(1)} s):`);
   console.log(`  ω(K_n − F) = n − τ(F): ${okW}/${tot}`);
   console.log(`  inclusão-exclusão dos cliques (|F| ≤ ${LIM_IE}): ${okA}/${nIE};  dos emparelhamentos (só S emparelhamento): ${okM}/${nIE}`);
+}
+
+// ---------- P5: o par (a_k, m_k) separa as formas de F? (n = nTabela, classes de isomorfismo de F) ----------
+// Pergunta aberta na §6 da nota, levantada pelo revisor em chat (2026-12-07). Forma canônica de F = menor máscara sob as
+// N! permutações dos vértices.
+{ const N = nT, K = build(N);
+  const perms = []; const pr = (a, u) => { if (a.length === N) { perms.push(a.slice()); return; } for (let v = 0; v < N; v++) if (!(u >> v & 1)) { a.push(v); pr(a, u | 1 << v); a.pop(); } }; pr([], 0);
+  const eMap = perms.map(p => K.E.map(([a, b]) => { const x = p[a - 1] + 1, y = p[b - 1] + 1; return K.bit[Math.min(x, y) + ',' + Math.max(x, y)]; }));
+  const canon = F => { let best = F; for (const mp of eMap) { let g = 0; for (let i = 0; i < K.ne; i++) if (F >> i & 1) g |= 1 << mp[i]; if (g < best) best = g; } return best; };
+  const classes = new Map(); for (let F = 0; F < (1 << K.ne); F++) { const c = canon(F); if (!classes.has(c)) classes.set(c, perfil(N, K, c)); }
+  const grupo = chave => { const g = new Map(); for (const [c, p] of classes) { const s = chave(p); if (!g.has(s)) g.set(s, []); g.get(s).push(c); } return g; };
+  const gAM = grupo(p => p.a + '|' + p.m), gA = grupo(p => '' + p.a), gM = grupo(p => '' + p.m);
+  const col = [...gAM.values()].filter(v => v.length > 1);
+  const ids = F => { const o = []; for (let i = 0; i < K.ne; i++) if (F >> i & 1) o.push(i); return '{' + o.join(',') + '}'; };
+  const menor = col.map(v => [Math.min(...v.map(pc)), v]).sort((x, y) => x[0] - y[0]);
+  console.log(`\nP5 n=${N}: ${classes.size} classes de isomorfismo de F ⊆ E(K_n); perfis distintos: (a,m)=${gAM.size}, só a=${gA.size}, só m=${gM.size}`);
+  console.log(`  perfis (a,m) com mais de uma classe: ${col.length}, juntando ${col.reduce((x, v) => x + v.length, 0)} classes; menor |F| numa colisão = ${menor[0] ? menor[0][0] : '-'}`);
+  if (menor[0]) { const v = menor[0][1], p = classes.get(v[0]); console.log(`  exemplo: F = ${v.map(ids).join(' e ')} (números e), ambos a=${p.a.join(',')} m=${p.m.join(',')}`); }
 }

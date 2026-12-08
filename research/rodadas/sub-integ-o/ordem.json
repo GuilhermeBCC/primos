@@ -1,0 +1,99 @@
+{
+  "ator": "sub-integ-o",
+  "servida_em": "2026-12-08T00:02:33.340Z",
+  "token": "e33b30f6-772b-4998-b334-3bb07dda312a",
+  "ordem": {
+    "tarefa": "T-322",
+    "titulo": "Rascunho de dossie de claim nativo para omega(C1000.9) <= 114, com a ressalva do teorema de Higham/Demmel fechada por leitura",
+    "papel": "revisor-integrador",
+    "arquivo_do_papel": "research/governanca/papeis/revisor-integrador.md",
+    "pasta": "research/tarefas/T-322",
+    "estado_atual": "em_conformidade",
+    "proximo_estado": null,
+    "porque": "merito ja julgado; falta o atestado de rito, e ele e de um terceiro ator (condicao 4 de AGENTS.md 2.5). Reservar nao encerra nem escolhe o veredito: confira a entrega, o parecer e o criterio de morte, depois use 'tarefas.js transition' com a saida sustentada — concluida; falhou --por-criterio-de-morte; devolvida --reason <defeito formal>; bloqueada --oportunidade OP-NNN; ou cancelada quando houver decisao operacional de abandonar",
+    "ator": "sub-integ-o",
+    "oportunidades": [
+      {
+        "id": "OP-102",
+        "arquivo": "research/oportunidades/OP-1026-parecer-com-criterio-de-morte-disparado-severidade-bloqueant.md",
+        "titulo": "Parecer com criterio de morte disparado: severidade bloqueante ou maior nao esta decidida em norma, e o autor rebaixou o proprio parecer de T-310 antes do portao sem regra que o autorize ou proiba",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-843",
+        "arquivo": "research/oportunidades/OP-843-o-evento-000060-de-t-077-declara-errado-tambem-o-digest-depo.md",
+        "titulo": "o evento 000060 de T-077 declara errado tambem o digest 'depois' de propostas.md (d22f80c0, contra 2a2e8f0d medido em 6c6e575e), e OP-734 atribui essa divergencia so a reescrita posterior por propor.js confirmar",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-861",
+        "arquivo": "research/oportunidades/OP-861-antes-de-instalar-a-copia-de-t-200-conferir-os-chamadores-de.md",
+        "titulo": "antes de instalar a copia de T-200, conferir os chamadores de transitionTask que levam a bloqueada ou cancelada sem ator fora da suite",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-100",
+        "arquivo": "research/oportunidades/OP-1007-a-guarda-de-claim-nativo-nao-detecta-falsificacao-coerente-d.md",
+        "titulo": "A guarda de claim nativo nao detecta falsificacao coerente de evento e parecer",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-101",
+        "arquivo": "research/oportunidades/OP-1019-enunciado-de-c-091-no-registry-legado-escreve-1-1048986-onde.md",
+        "titulo": "Enunciado de C-091 no REGISTRY legado escreve 1,1048986 onde o produto (1-sqrt2)zeta(1/2) vale 0,6048986",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-102",
+        "arquivo": "research/oportunidades/OP-1021-planejar-js-criar-nao-grava-o-vinculo-op-tarefa-no-evento-ta.md",
+        "titulo": "planejar.js --criar nao grava o vinculo OP->tarefa no evento tarefa.criada, entao a guarda de tarefa em curso de create --oportunidade nao ve a rota do planejador",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-102",
+        "arquivo": "research/oportunidades/OP-1022-create-oportunidade-grava-papel-planejador-fixo-e-aceita-pel.md",
+        "titulo": "create --oportunidade grava papel planejador fixo e 'Aceita pelo planejador' mesmo quando quem cria e outro, sem --papel nem portao de parecer",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-102",
+        "arquivo": "research/oportunidades/OP-1023-tarefa-criada-com-marca-de-op-incompleta-corte-entre-evento-.md",
+        "titulo": "tarefa criada com marca de OP incompleta (corte entre evento e escrita da OP) nao tem comando de reparo",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-103",
+        "arquivo": "research/oportunidades/OP-1034-a-catraca-de-nivel-3-aceita-enfraquecimento-por-adicao-nas-q.md",
+        "titulo": "a catraca de nivel 3 aceita enfraquecimento por adicao nas quatro condicoes da barra e na lista do dono: 14 edicoes aditivas passaram em copia (T-316)",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-103",
+        "arquivo": "research/oportunidades/OP-1038-extrair-declaracao-js-js-trunca-function-com-chaves-em-param.md",
+        "titulo": "extrair-declaracao-js.js trunca function com chaves em parametro padrao: linhagensDaTarefa sai com 55 caracteres (T-317)",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-827",
+        "arquivo": "research/oportunidades/OP-827-op-408-esta-aceita-com-o-criterio-de-morte-disparado-pela-le.md",
+        "titulo": "OP-408 esta aceita com o criterio de morte disparado pela letra (nota de planejador-g1 de 2026-10-02) e nao tem rotulo verdadeiro: o protocolo de oportunidades secao 5 nao tem aresta aceita -> recusada, e encerrada afirma que algo a resolveu; o texto de T-217 (aceita -> encerrada pelo revisor-integrador) nao resolve este caso e o veda",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-829",
+        "arquivo": "research/oportunidades/OP-829-transcrever-de-preparar-linhagem-js-toma-status-de-subsecao-.md",
+        "titulo": "transcrever de preparar-linhagem.js toma status de subsecao por status do documento (SHD-CONTRIBUICOES-ORIGINAIS-V1), corta no separador | (PSQ-PRIMOS-CURVA-ELIPTICA-RESUMO, PSQ-PONTE-MAT-CS-RESUMO) e leva cerca de codigo (CCL-ORGANIZACAO-DOMINIOS-2026-05-09); conserto decide escopo de declaracao do documento e condiciona a regeneracao de OP-819",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      }
+    ],
+    "oportunidades_omitidas": {
+      "quantas": 23,
+      "de": 35,
+      "criterio": "as que nomeiam a tarefa no titulo primeiro, depois as declaradas em 'papel_alvo' e por fim as por mencao; ID crescente dentro de cada grupo. Teto de 12",
+      "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo revisor-integrador --estado aberta"
+    },
+    "lease_veredito_token": "e94ce36d-e7e3-4cb2-8bd6-496d8e2980b1",
+    "lease_veredito_expira_em": "2026-12-08T01:02:33.334Z"
+  },
+  "recusadas": []
+}

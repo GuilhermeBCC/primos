@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/FLUXO.md` §9.
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-12-07 | sistema | chat-sintese-cruzamentos-2026-12-07 | criacao | achado em chat-sintese-cruzamentos-2026-12-07: C-074 liga a constante e/tau a coprimalidade: mesma razao ou coincidencia de termo? | 3c75153abd64 |
+| 2 | 2026-12-07 | sistema | chat-sintese-cruzamentos-2026-12-07 | extensao | preenche corpo da OP (frase falseavel, por-que-vale, custo, criterio de morte, busca de duplicata) apos criacao com placeholders | 25805af1cad3 |

@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/FLUXO.md` §9.
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-12-07 | sistema | chat-sintese-cruzamentos-2026-12-07 | criacao | achado em chat-sintese-cruzamentos-2026-12-07: Polinomio de clique (clique-maximo-espacos) e o mesmo objeto que o invariante de isomorfismo (ramsey-isomorfismo-5v)? | fa9e96b340db |
+| 2 | 2026-12-07 | sistema | chat-sintese-cruzamentos-2026-12-07 | extensao | preenche corpo da OP (frase falseavel, por-que-vale, custo, criterio de morte, busca de duplicata) apos criacao com placeholders | 72628c145caf |

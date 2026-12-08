@@ -14,23 +14,32 @@ atualizado_em: 2026-12-07
 
 ## Oportunidade
 
-<!-- uma frase falseável -->
+O grafo de isogenias que a `fronteira.md` de `curvas-elipticas-schoof` declara admite um
+polinômio de clique/independência comparável ao das Faces 1–2 (cliques, isomorfismo,
+coprimalidade); ou seja, é da mesma classe de objeto grafo-que-carrega-polinômio.
 
 ## Por que vale
 
-<!-- ganho concreto, e o que se perde ao não fazer -->
+Liga o lab de curvas elípticas — hoje uma ponte isolada curva → primo → grafo de isogenias —
+à máquina de clique/isomorfismo dos outros labs. Se compartilham o invariante, as ferramentas
+de um lab migram para o outro. Se não, fica demarcado que isogenia é classe distinta, e isso
+poupa tentativas de reusar o que não serve.
 
 ## Custo estimado
 
-<!-- ordem de grandeza, e o que a torna cara -->
+Médio. Exige construir pequenos grafos de isogenias e rodar neles a enumeração de clique já
+existente nos outros labs.
 
 ## Critério de morte
 
-<!-- obrigatório: a medição que faria a tarefa derivada falhar -->
+Se o grafo de isogenias for de classe estruturalmente distinta (p.ex. regular/Ramanujan sem
+conteúdo de clique relevante), a ponte morre rotulada como "classe distinta".
 
 ## Busca de duplicata
 
-<!-- o que foi buscado, e o que foi encontrado -->
+A própria `fronteira.md` do lab se declara "ponte curva → primo → grafo de isogenias" (grep de
+fronteiras desta sessão: `grep -m1 -iE "^titulo:|^# " research/labs/*/fronteira.md`). Nenhum
+claim do brain une hoje grafo de isogenias a polinômio de clique.
 
 ## Decisão
 

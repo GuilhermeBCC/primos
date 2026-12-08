@@ -14,23 +14,33 @@ atualizado_em: 2026-12-07
 
 ## Oportunidade
 
-<!-- uma frase falseável -->
+A contagem por inclusão-exclusão sobre o grafo de coprimalidade (conversas "Grafos e
+Coprimalidade" e "Crivo e Inclusão-Exclusão em Números e Grafos") é idêntica, termo a termo, à
+contagem produzida pelo crivo de `crivo-tensorial-bridge`/`informacao-crivo-gaps`.
 
 ## Por que vale
 
-<!-- ganho concreto, e o que se perde ao não fazer -->
+Se forem a mesma contagem, a densidade do grafo (conversa "densidade em grafos") vira leitura
+direta da taxa do crivo e os dois labs passam a dividir o mesmo benchmark. Se divergirem, há
+estrutura no grafo de coprimalidade que o crivo tensorial não captura — e isso aponta um alvo.
+Sem cruzar, crivo e grafo seguem medindo o mesmo combinatório com réguas diferentes.
 
 ## Custo estimado
 
-<!-- ordem de grandeza, e o que a torna cara -->
+Baixo. Comparar as duas contagens num intervalo pequeno já computável pelos dois labs.
 
 ## Critério de morte
 
-<!-- obrigatório: a medição que faria a tarefa derivada falhar -->
+Se as contagens divergirem em algum n testável, a identidade morre (resta, no máximo,
+correspondência parcial a investigar como linha própria).
 
 ## Busca de duplicata
 
-<!-- o que foi buscado, e o que foi encontrado -->
+A memória do projeto já registra "primos em grafos = conjuntos" (N-008) [relato: origem:
+memória deficit-cliques-tcg.md]. Varredura desta sessão: `grep -lriE
+"coprimalidade|coprime|primo.*grafo|grafo.*primo"` em `research/evidencias/brain/` devolveu
+C-074, C-100, C-101 — nenhum deles do crivo tensorial. Não há claim unindo
+`crivo-tensorial-bridge` ao grafo de coprimalidade.
 
 ## Decisão
 

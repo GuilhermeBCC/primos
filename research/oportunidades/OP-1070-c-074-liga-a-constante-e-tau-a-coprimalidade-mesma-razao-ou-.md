@@ -14,23 +14,32 @@ atualizado_em: 2026-12-07
 
 ## Oportunidade
 
-<!-- uma frase falseável -->
+A grandeza registrada em C-074 é a mesma que as conversas "e ou e-1", "raiz quadrada de e" e
+"TAU e E" perseguem; sua aparição tanto na busca por e/τ quanto na busca por coprimalidade é
+vínculo matemático real, não colisão do caractere "e"/"tau".
 
 ## Por que vale
 
-<!-- ganho concreto, e o que se perde ao não fazer -->
+C-074 seria a dobradiça já existente entre o cluster analítico (e, τ) e o cluster combinatório
+(coprimalidade) — um elo que hoje é apenas coincidência de grep. Confirmá-lo liga de imediato
+quatro conversas a um claim que já passou pela barra; desfazê-lo fecha uma rota antes de ela
+custar trabalho.
 
 ## Custo estimado
 
-<!-- ordem de grandeza, e o que a torna cara -->
+Muito baixo. Ler C-074, extrair a grandeza exata (§2.4 — absoluto × relativo, razão ×
+diferença) e comparar com o que as conversas de e/τ definem.
 
 ## Critério de morte
 
-<!-- obrigatório: a medição que faria a tarefa derivada falhar -->
+Se a grandeza de C-074 nada tiver a ver com e/τ (a aparição dupla for só o termo em contextos
+não relacionados), o elo morre.
 
 ## Busca de duplicata
 
-<!-- o que foi buscado, e o que foi encontrado -->
+Varredura desta sessão: C-074 apareceu nas DUAS buscas — `grep -lriE "...coprimalidade..."` e
+`grep -lriE "...\btau\b..."` sobre `research/evidencias/brain/` — o único C- a aparecer nos dois
+conjuntos. É esse duplo acerto que esta OP põe à prova; não há claim que já o explique.
 
 ## Decisão
 

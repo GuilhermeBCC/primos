@@ -4,7 +4,7 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: pesquisa
-estado: aberta
+estado: em_tarefa
 origem: T-324 (concluida, RC-T-324 maior nao bloqueante) e pedido do Guilherme em chat 2026-12-07 'Sim, fechar H1'
 papel_alvo: agente-cientifico
 criado_em: 2026-12-08
@@ -34,5 +34,7 @@ A reexecução de `choleskyOk` com o código atual, em amostra de nós `theta` r
 `git grep -l -E "C-114" -- research/oportunidades` lista OP-1065 (só no histórico; encerrada pela criação de C-114) e OP-1066 (sem_desfecho, leitura de Higham); nenhuma pede a emenda pela rota IEEE. Escopo: um grep, sem denominador de ausência.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-12-08 por `sub-plan-t`.** Encaminhada para `T-325`.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

@@ -101,6 +101,23 @@ no repositório.
 4`, as ordens por discriminante e os números de classe, sem achar erro. Os achados de rito foram aplicados nesta versão:
 marcadores de leitura de F1–F3, ponteiro do 667 e a justificativa de `n ≥ 2`.
 
+## 3c. Revisor-integrador (2026-12-07, subagente `model: sonnet`, ator `revisor-integrador-2026-12-07`)
+
+[relato: revisor-integrador] **Não está em ponto de decisão.** Nenhuma das cinco decisões foi emitida e nada foi escrito
+no repositório. A ferramenta do papel (`tarefas.js transition`) exige tarefa, e esta linha não tem tarefa, bundle nem
+parecer crítico formal. A classificação é **exploração, R1/R2**: não vai à superfície canônica (papel §4–§5).
+
+- **Conferido por ele com comando:** os `sha256` das três saídas batem com os sidecars; o decodificador reproduz a
+  saída arquivada (`… 600 100000`); os números da nota aparecem literalmente nas saídas citadas.
+- **Falhas formais apontadas:** não há tarefa `T-NNN` nem bundle; os pareceres críticos existem só como relato (§3b),
+  sem `avaliacao.revisao_critica` em `research/revisoes/`; os scripts dos 32 padrões e das 0 colisões estão só no
+  scratchpad.
+- **Portão vermelho, alheio a esta entrega:** `research/labs/clique-maximo-espacos/triagem-gerador-op1063-2026-12-07.md`
+  (3 wikilinks e falta de `.log.md`), conferido nesta sessão por `npm run research:preflight`.
+
+**Caminho para `accept_delivery`:** tarefa com bundle, cientista → crítico com RC formal por `revisao-critica.js` →
+integrador; os scripts do crítico versionados ou os dois achados rebaixados a não verificados; o preflight verde.
+
 ## 4. Pendências
 
 - Ler Gross 1987 §1 no original. Hoje F1–F3 têm só fonte secundária lida.

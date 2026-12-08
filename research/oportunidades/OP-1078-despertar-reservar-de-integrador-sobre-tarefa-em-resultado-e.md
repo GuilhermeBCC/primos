@@ -16,23 +16,23 @@ atualizado_em: 2026-12-08
 
 ## Oportunidade
 
-<!-- uma frase falseável -->
+Se `despertar --reservar` oferece a integrador a tarefa em `resultado_entregue` com parecer ja escrito, o evento `resultado_entregue -> em_revisao` fica gravado com o ator do integrador e a separacao (`QUORUM_INSUFICIENTE`) o impede de devolver ou concluir.
 
 ## Por que vale
 
-<!-- ganho concreto, e o que se perde ao não fazer -->
+Em T-325 (eventos 000007 e 000008, ator sub-integ-w), `tarefas.js transition --status devolvida --ator sub-integ-w` foi recusado. Sem corrigir, a tarefa em `em_conformidade` precisa de segundo integrador e cada integrador reservado gasta o ator.
 
 ## Custo estimado
 
-<!-- ordem de grandeza, e o que a torna cara -->
+Baixo: ajuste de ordem em despertar.js (nao reservar integrador sobre tarefa sem em_revisao aberto por outro ator, ou deixar a abertura ao critico).
 
 ## Critério de morte
 
-<!-- obrigatório: a medição que faria a tarefa derivada falhar -->
+Morre se despertar passar a abrir em_revisao so em nome de ator que nao e o integrador, ou se a leitura de despertar.js mostrar que o evento 000007 foi causado por outra rota.
 
 ## Busca de duplicata
 
-<!-- o que foi buscado, e o que foi encontrado -->
+Nao feita por grep neste ato (leitura do estado de T-325 apenas); verificar OP de despertar/em_revisao antes de aceitar.
 
 ## Decisão
 

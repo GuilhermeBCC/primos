@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aberta
+estado: em_tarefa
 origem: pedido do dono em chat, 2026-12-08 (preparar o repositorio para validar claims com Lean); lean/README.md secao 6
 papel_alvo: planejador
 criado_em: 2026-12-08
@@ -62,5 +62,7 @@ Vizinhas: `OP-691` (recusada, mãe do piloto), `OP-696` e `OP-697` (encerradas: 
 esta é a conferência no rito, que nenhuma delas pede.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-12-08 por `sub-arq-p`.** Encaminhada para `T-326`.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

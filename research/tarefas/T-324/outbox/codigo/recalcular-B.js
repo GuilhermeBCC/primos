@@ -2,6 +2,8 @@
 // Passo 2 de T-324: recalculo independente (codigo novo, nao copiado de cholesky-ieee-cota.js) da folga e da cota B
 // da Proposicao para os dois niveis, e sensibilidade a mu e a s. Racionais exatos em BigInt.
 // Uso: node recalcular-B.js
+// corpo embrulhado em main() por exigencia do portao CODIGO_SEM_INTERFACE (tarefas.js); a logica abaixo e a original
+function main() {
 const frac = (n, d = 1n) => ({ n, d }), plus = (a, b) => frac(a.n * b.d + b.n * a.d, a.d * b.d), minus = (a, b) => frac(a.n * b.d - b.n * a.d, a.d * b.d), times = (a, b) => frac(a.n * b.n, a.d * b.d);
 const potr = (a, k) => frac(a.n ** BigInt(k), a.d ** BigInt(k)), cmpf = (a, b) => { const v = a.n * b.d - b.n * a.d; return v < 0n ? -1 : v > 0n ? 1 : 0; };
 const aprox = a => { const sh = 80n; const q = (a.n << sh) / a.d; return Number(q) / 2 ** Number(sh); }; // so para imprimir (a>=2^-80)
@@ -30,3 +32,6 @@ for (const [a, n] of [[112, 771], [113, 809]]) {
   console.log(linha.join('\n'));
 }
 console.log('Node ' + process.version);
+}
+module.exports = { main };
+if (require.main === module) main();

@@ -1,0 +1,18 @@
+n=50 k=2 (D=(n-1)+k ulp): choleskyOk=true; lambda_min exato=D+1-n=1.4211e-14; B=1.4144e-11; -lambda_min/B=-1.005e-3; lambda_min >= -B  [menor D com Cholesky completa]
+n=50 k=3 (D=(n-1)+k ulp): choleskyOk=true; lambda_min exato=D+1-n=2.1316e-14; B=1.4144e-11; -lambda_min/B=-1.507e-3; lambda_min >= -B
+n=50 k=22 (D=(n-1)+k ulp): choleskyOk=true; lambda_min exato=D+1-n=1.5632e-13; B=1.4144e-11; -lambda_min/B=-1.105e-2; lambda_min >= -B
+  n=50: k=1 (um ulp abaixo): choleskyOk=false
+n=200 k=-3 (D=(n-1)+k ulp): choleskyOk=true; lambda_min exato=D+1-n=-8.5265e-14; B=8.9257e-10; -lambda_min/B=9.553e-5; lambda_min >= -B  [menor D com Cholesky completa]
+n=200 k=-2 (D=(n-1)+k ulp): choleskyOk=true; lambda_min exato=D+1-n=-5.6843e-14; B=8.9257e-10; -lambda_min/B=6.368e-5; lambda_min >= -B
+n=200 k=17 (D=(n-1)+k ulp): choleskyOk=true; lambda_min exato=D+1-n=4.8317e-13; B=8.9257e-10; -lambda_min/B=-5.413e-4; lambda_min >= -B
+  n=200: k=-4 (um ulp abaixo): choleskyOk=false
+n=771 k=9 (D=(n-1)+k ulp): choleskyOk=true; lambda_min exato=D+1-n=1.0232e-12; B=5.0949e-8; -lambda_min/B=-2.008e-5; lambda_min >= -B  [menor D com Cholesky completa]
+n=771 k=10 (D=(n-1)+k ulp): choleskyOk=true; lambda_min exato=D+1-n=1.1369e-12; B=5.0949e-8; -lambda_min/B=-2.231e-5; lambda_min >= -B
+n=771 k=29 (D=(n-1)+k ulp): choleskyOk=true; lambda_min exato=D+1-n=3.2969e-12; B=5.0949e-8; -lambda_min/B=-6.471e-5; lambda_min >= -B
+  n=771: k=8 (um ulp abaixo): choleskyOk=false
+n=809 k=10 (D=(n-1)+k ulp): choleskyOk=true; lambda_min exato=D+1-n=1.1369e-12; B=5.8856e-8; -lambda_min/B=-1.932e-5; lambda_min >= -B  [menor D com Cholesky completa]
+n=809 k=11 (D=(n-1)+k ulp): choleskyOk=true; lambda_min exato=D+1-n=1.2506e-12; B=5.8856e-8; -lambda_min/B=-2.125e-5; lambda_min >= -B
+n=809 k=30 (D=(n-1)+k ulp): choleskyOk=true; lambda_min exato=D+1-n=3.4106e-12; B=5.8856e-8; -lambda_min/B=-5.795e-5; lambda_min >= -B
+  n=809: k=9 (um ulp abaixo): choleskyOk=false
+Node v26.7.0
+SEM VIOLACAO

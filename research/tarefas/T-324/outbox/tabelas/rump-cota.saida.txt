@@ -1,0 +1,3 @@
+a=112 n=771: cota de Rump (caso denso) = 7.401155e-9  (B da Proposicao: 7.410742e-9; razao Rump/B = 0.999)
+a=113 n=809: cota de Rump (caso denso) = 8.220946e-9  (B da Proposicao: 8.231095e-9; razao Rump/B = 0.999)
+Node v26.7.0

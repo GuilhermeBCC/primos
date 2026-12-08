@@ -1,0 +1,6 @@
+n=1  A~=[+Inf]                       -> true
+n=2  A~=[[+Inf,.],[0,1]]             -> true
+n=2  A~=[[1,.],[+Inf,1]]             -> false
+n=2  A~=[[1,.],[NaN,1]]              -> false
+n=1  A~=[NaN]                        -> false
+Node v26.7.0

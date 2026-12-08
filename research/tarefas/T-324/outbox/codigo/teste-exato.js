@@ -4,6 +4,8 @@
 // confere em aritmetica exata (BigInt) que  A~ + f*B*I  e semidefinida positiva com f = 1 (isto e, lambda_min(A~) >= -B),
 // e acha por bissecao exata o menor f* tal que A~ + f*B*I >= 0 (f* = max(0, -lambda_min)/B), para medir a folga da cota.
 // Uso: node teste-exato.js <theta-escala.js> <extrair-declaracao-js.js> [semente=324001] [casos=40000] [fator_B=1]
+// corpo embrulhado em main() por exigencia do portao CODIGO_SEM_INTERFACE (tarefas.js); a logica abaixo e a original
+function main() {
 const fs = require('fs'), path = require('path');
 const { extrairDeclaracaoJs } = require(path.resolve(process.argv[3]));
 const fonte = fs.readFileSync(process.argv[2], 'utf8');
@@ -142,3 +144,6 @@ console.log('histograma de f*=max(0,-lambda_min)/B entre os casos choleskyOk=tru
 console.log(stats.violacoes === 0 ? 'SEM VIOLACAO da cota B (lambda_min >= -B) em ' + stats.true + ' casos com choleskyOk=true' : 'VIOLACOES: ' + stats.violacoes);
 console.log('Node ' + process.version);
 process.exitCode = stats.violacoes === 0 ? 0 : 1;
+}
+module.exports = { main };
+if (require.main === module) main();

@@ -6,6 +6,8 @@
 // Confere que o L do Node coincide bit a bit com a SEPARADA em todo caso, e conta em quantos casos a FUNDIDA daria outro L (poder do teste).
 // So faixa normal (entradas em [2^-20, 2^20]); resultado fora da faixa normal aborta o caso e e contado.
 // Uso: node controle-ieee.js <theta-escala.js> <extrair-declaracao-js.js> [semente=324] [casos=30000]
+// corpo embrulhado em main() por exigencia do portao CODIGO_SEM_INTERFACE (tarefas.js); a logica abaixo e a original
+function main() {
 const fs = require('fs'), path = require('path');
 const { extrairDeclaracaoJs } = require(path.resolve(process.argv[3]));
 const txt = extrairDeclaracaoJs(fs.readFileSync(process.argv[2], 'utf8'), 'choleskyOk');
@@ -69,3 +71,6 @@ const ok = st.diferente_separada === 0 && st.pivo_discorda === 0 && st.igual_sep
 // controle de poder: a emulacao fundida tem de se distinguir da separada em algum caso, senao o teste nao distingue FMA
 console.log(st.fundida_daria_outro_L > 0 ? 'PODER OK: a emulacao fundida difere da separada em ' + st.fundida_daria_outro_L + ' casos' : 'SEM PODER: nenhuma diferenca fundida/separada nesta amostra');
 process.exitCode = ok && st.fundida_daria_outro_L > 0 ? 0 : 1;
+}
+module.exports = { main };
+if (require.main === module) main();

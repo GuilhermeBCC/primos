@@ -4,14 +4,14 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-324
-estado_operacional: executando
+estado_operacional: resultado_entregue
 papel: agente-cientifico
 lab: clique-maximo-espacos
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: A tarefa falha se ocorrer qualquer uma destas: (1) a reexecucao de cholesky-ieee-cota.js nao reproduzir folga/B >= 1 em algum dos niveis a=112 e a=113, ou algum controle de (E) acusar resultado fora do esperado; (2) em algum caso do teste exato do passo 3, choleskyOk devolver true e lambda_min(A~) < -B; (3) um passo da secao 3 do rascunho nao se deixar refazer, isto e, o executor exibir um passo cuja desigualdade escrita e falsa. Fonte primaria inacessivel nao e gatilho de morte desta tarefa: registra-se como vao de literatura. Escopo: este criterio mede a verificacao da rota IEEE; nao e o criterio de morte de OP-1066, que mede a leitura de Higham, e nao foi herdado verbatim.
 criado_em: 2026-12-08T15:25:28.054Z
-atualizado_em: 2026-12-08T15:32:36.506Z
+atualizado_em: 2026-12-08T15:49:57.764Z
 ---
 
 # T-324 — OP-1066: conferir a prova propria de que a Cholesky IEEE do lab certifica sem H1 (rota IEEE) e ler as fontes abertas do teorema de erro retroativo

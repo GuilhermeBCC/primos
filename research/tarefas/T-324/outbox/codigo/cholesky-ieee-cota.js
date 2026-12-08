@@ -17,6 +17,8 @@
 //   - a·b − c não é contraído em FMA, nem depois de o laço esquentar no compilador otimizador.
 // Uso, da pasta experimentos/:  node cholesky-ieee-cota.js [tsv] [amostrasSqrt=200000]
 'use strict';
+// corpo embrulhado em main() por exigencia do portao CODIGO_SEM_INTERFACE (tarefas.js); a logica abaixo e a original
+function main() {
 const fs = require('fs');
 const path = require('path');
 
@@ -101,3 +103,6 @@ console.log(`FMA 5e6 chamadas quentes de a·b − c: ${fundidos} resultados fund
 console.log(`Node ${process.version}`);
 console.log(tudoOk && ruins === 0 && fundidos === 0 ? 'RESULTADO OK: a folga cobre B em todo nível, e os controles passaram' : 'RESULTADO FALHA');
 process.exitCode = tudoOk && ruins === 0 && fundidos === 0 ? 0 : 1;
+}
+module.exports = { main };
+if (require.main === module) main();

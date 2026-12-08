@@ -1,0 +1,11 @@
+grupo	nos	cert_true	cert_false	chol_true	chol_false	lambda_igual_TSV	it_igual_TSV	nao_concluidos	sem_linha	ja_em_C114
+TOTAL	44	44	0	44	0	44	44	0	0	7
+ambiente DENSO	5	5	0	5	0	5	5	0	0	5
+ambiente ESPARSO	39	39	0	39	0	39	39	0	0	2
+nivel a=112	22	22	0	22	0	22	22	0	0	0
+nivel a=113	22	22	0	22	0	22	22	0	0	7
+regra A	4	4	0	4	0	4	4	0	0	2
+regra B	5	5	0	5	0	5	5	0	0	5
+regra C	15	15	0	15	0	15	15	0	0	0
+regra D	20	20	0	20	0	20	20	0	0	0
+parede por no (ms): min 1000 max 7537676 | soma 38702512

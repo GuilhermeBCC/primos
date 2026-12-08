@@ -52,19 +52,20 @@ fl(√x) = √x·(1 + σ), |σ| ≤ s, com s = u pela §21.3.2.33; a prova carre
 
 ## 2. Proposição
 
-Seja Ã a matriz simétrica dada pelo triângulo inferior de A (o que a rotina lê), de ordem n. Se `choleskyOk`
-devolve `true`, então, com X = (1−u)^{-n}(1−s)^{-2} e ε = X − 1,
+Seja Ã a matriz simétrica dada pelo triângulo inferior de A (o que a rotina lê), de ordem n, **com diagonal
+finita**. Se `choleskyOk` devolve `true`, então, com X = (1−u)^{-n}(1−s)^{-2} e ε = X − 1,
 
   λ_min(Ã) ≥ −B, B = ε·X·(tr Ã + n²μX) + n·X·μ·(n + max_j l̂_jj).
 
 **Corolário (o certificado).** Com d̂ = fl(t − 1) (todas as diagonais de Ã, pois M_ii = 1) e M̃ = (d̂+1)I − Ã
-(simétrica, diagonal 1, 1 nas arestas), vale ω(G[S]) ≤ λ_max(M̃) ≤ d̂ + 1 + B. Se d̂ + 1 + B < a + 1, o nó
+(simétrica, diagonal 1, 1 nas arestas; a diagonal de Ã é d̂, finita), vale ω(G[S]) ≤ λ_max(M̃) ≤ d̂ + 1 + B. Se d̂ + 1 + B < a + 1, o nó
 certifica ω(G[S]) ≤ a, sem hipótese de definida positiva e sem Higham.
 
 ## 3. Prova
 
-**(a) Completar ⇒ tudo finito.** Os pivôs d são ≤ a_jj (só se subtraem quadrados ≥ 0) e > 0, logo finitos e
-positivos; as divisões são por l̂_jj finito > 0. Um ±∞ ou NaN em qualquer l̂_ik (k < i) entra em d_i como
+**(a) Completar ⇒ tudo finito.** Os pivôs d são ≤ a_jj (só se subtraem quadrados ≥ 0) e > 0, logo, com a_jj
+finito, finitos e positivos (sem a diagonal finita a Proposição é falsa: `choleskyOk([+∞])` devolve `true`, achado
+da T-324 em `hipotese-finito.js`; fora da diagonal ±∞ e NaN caem no argumento abaixo); as divisões são por l̂_jj finito > 0. Um ±∞ ou NaN em qualquer l̂_ik (k < i) entra em d_i como
 quadrado (∞ ou NaN) e deixa d_i = −∞ ou NaN, e então `!(d > 0)` devolve `false`. Overflow intermediário num produto
 ou numa diferença gera ±∞, que chega a algum l̂_ik e cai no caso anterior; ∞ só voltaria a finito por x/∞, e nenhuma
 divisão é por ∞. Então, se a rotina devolve `true`, nenhum resultado saiu do intervalo finito e o modelo da §1 vale

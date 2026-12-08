@@ -4,7 +4,7 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: pesquisa
-estado: em_tarefa
+estado: sem_desfecho
 origem: T-322 propostas.md proposta 1, encaminhada por RC-T-322 (sub-crit-n); criada por sub-integ-o
 papel_alvo: agente-cientifico
 criado_em: 2026-12-07

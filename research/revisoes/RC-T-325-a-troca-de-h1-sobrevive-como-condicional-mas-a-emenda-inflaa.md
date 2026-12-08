@@ -83,3 +83,5 @@ Classificação proposta:
 
 - Contar, pelo log rastreado, as linhas theta anteriores a 20:34:40 e gravar o resultado no `.meta.md` do TSV (fecha a ressalva do achado 2).
 - Gravar versão do Node e CPU no `.meta.md` das rodadas que alimentam certificado: já proposta pelo executor; não duplico.
+
+Propostas do executor (`outbox/propostas.md`), todas as três recusadas com `propor.js confirmar --aceitar nenhuma`. Motivo: nenhuma tem critério de morte (a ferramenta as lista "SEM criterio de morte"), e eu não escrevo um por conta própria. A 1 é coberta pelo achado 2 e vira conserto da própria tarefa, não tarefa nova; a 2 já está registrada por `RC-T-324`; a 3 é registro sem decisão que dependa dela.

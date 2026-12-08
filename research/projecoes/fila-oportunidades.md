@@ -12,7 +12,7 @@ atualizado_em: 2026-12-07
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 1063.
+Total: 1065.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -70,7 +70,8 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-1061 | `pesquisa` | aberta | — | research/labs/clique-maximo-espacos/aresta-dois-lados-pascal-2026-12-03.md §3d, §3e, §5 | 2026-12-03 | [[research/oportunidades/OP-1061-linhas-a-b-de-cada-par-como-gradiente-exato-de-troca-para-a-]] |
 | OP-1063 | `defeito` | aberta | — | revisão adversarial de teto-degeneracao-2026-12-07.md; período medido com detecção de ciclo (sementes 1, 2, 7, 12345) | 2026-12-07 | [[research/oportunidades/OP-1063-gerador-congruencial-em-ponto-flutuante-tem-periodo-10466-em]] |
 | OP-1064 | `defeito` | aberta | — | T-320 | 2026-12-07 | [[research/oportunidades/OP-1064-fontes-tnnn-nao-aceita-arquivo-ignorado-pelo-git-log-e-a-mon]] |
-| OP-1065 | `pesquisa` | aberta | — | pedido do dono em chat, 2026-12-07: 'Sim, levar a barra'; continua OP-1062 depois de T-320 e T-321 concluidas | 2026-12-07 | [[research/oportunidades/OP-1065-claim-nativo-para-omega-c1000-9-114-rascunho-de-dossie-com-r]] |
+| OP-1066 | `pesquisa` | aberta | — | T-322 propostas.md proposta 1, encaminhada por RC-T-322 (sub-crit-n); criada por sub-integ-o | 2026-12-07 | [[research/oportunidades/OP-1066-vao-de-literatura-fonte-primaria-do-teorema-de-erro-retroati]] |
+| OP-1067 | `defeito` | aberta | — | T-322 propostas.md proposta 2, encaminhada por RC-T-322 (sub-crit-n); criada por sub-integ-o | 2026-12-07 | [[research/oportunidades/OP-1067-montagem-de-tarefa-cujo-contrato-pede-outbox-evidencia-md-na]] |
 | OP-826 | `defeito` | aberta | — | T-216 (varredura ampla, tabelas/v0-menos-v2.md) | 2026-10-04 | [[research/oportunidades/OP-826-portao-precedencia-js-normalizar-troca-letra-grega-pelo-nome]] |
 | OP-827 | `defeito` | aberta | — | T-217 (agente-3, zelador, 2026-10-04), passo (3) das Instrucoes; Z-091 item OP-408 | 2026-10-04 | [[research/oportunidades/OP-827-op-408-esta-aceita-com-o-criterio-de-morte-disparado-pela-le]] |
 | OP-828 | `defeito` | aberta | — | Z-092, promovido por agente-3 (zelador) em T-217, 2026-10-04 | 2026-10-04 | [[research/oportunidades/OP-828-o-ato-aceita-encerrada-que-t-217-escreve-para-o-revisor-inte]] |
@@ -412,6 +413,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-985 | `registro` | aceita | — | T-292 | 2026-11-23 | [[research/oportunidades/OP-985-vao-de-literatura-corpos-de-ma-wu-period-math-hung-83-2021-e]] |
 | OP-992 | `pesquisa` | aceita | — | T-295 | 2026-11-23 | [[research/oportunidades/OP-992-vaughan-com-u-v-d-1-6-so-a-algebra-dos-secundarios-foi-confe]] |
 | OP-993 | `pesquisa` | aceita | — | T-291 | 2026-11-24 | [[research/oportunidades/OP-993-ler-sander-1992-mathematika-39-teorema-1-j-reine-angew-math-]] |
+| OP-1065 | `pesquisa` | em_tarefa | — | pedido do dono em chat, 2026-12-07: 'Sim, levar a barra'; continua OP-1062 depois de T-320 e T-321 concluidas | 2026-12-07 | [[research/oportunidades/OP-1065-claim-nativo-para-omega-c1000-9-114-rascunho-de-dossie-com-r]] |
 | OP-692 | `pesquisa` | em_tarefa | — | DEC-011, licao 4 (programa antes do enxame) | 2026-09-09 | [[research/oportunidades/OP-692-o-acervo-nao-declara-qual-problema-do-milenio-mira-nem-a-rot]] |
 
 ## Sem desfecho (a tarefa terminou e nada as resolveu)
@@ -1105,6 +1107,4 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-981 | `pesquisa` | encerrada | — | research/labs/p007-lei-parabolica-r3/forma-fechada-ruido-2026-11-23.md | 2026-11-23 | [[research/oportunidades/OP-981-levar-pela-barra-a-forma-fechada-candidata-do-ruido-de-kumme]] |
 | OP-982 | `defeito` | encerrada | — | T-288 | 2026-11-23 | [[research/oportunidades/OP-982-enunciado-de-c-091-escreve-1-sqrt2-zeta-1-2-1-1048986-o-prod]] |
 | OP-988 | `pesquisa` | encerrada | — | pequalnp.com 2026-11-23, research/avaliacoes/pequalnp-lemas-2026-11-23/impacto.md §3.1(a) | 2026-11-23 | [[research/oportunidades/OP-988-gabarito-externo-para-a-cadeia-do-lab-de-clique-l-pcx-107-da]] |
-| OP-989 | `registro` | encerrada | — | pequalnp.com 2026-11-23, research/avaliacoes/pequalnp-lemas-2026-11-23/impacto.md §3.1(b) | 2026-11-23 | [[research/oportunidades/OP-989-claim-l1-de-claims-certas-cita-karp-de-memoria-o-pequalnp-co]] |
-| OP-990 | `registro` | encerrada | — | pequalnp.com 2026-11-23, research/avaliacoes/pequalnp-lemas-2026-11-23/impacto.md §3.2 | 2026-11-23 | [[research/oportunidades/OP-990-barreiras-checadas-em-lean-no-pequalnp-com-baker-gill-solova]] |
-
+| OP-989 | `registro` | encerrada | — | pequalnp.com 2026-11-23, research/avaliacoes/pequalnp-lemas-2026-11-23/impacto.md §3.1(b) | 2026-11-23 | [[research/oportunidades/OP-989-claim-l1-de-claims-certas-cita-karp-de-memoria-o-pequalnp-co]] 

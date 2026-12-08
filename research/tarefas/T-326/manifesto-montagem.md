@@ -11,7 +11,7 @@ papel: agente-cientifico
 tarefa_sha256: 83ffa5c7d61dd480d4bcf0f386462a1de5ad550ced75334e30e0f573b266c7c3
 tarefa_contrato_sha256: 3ac4b0af68863fd6b7d25ed6effd28b248b70c99c5ddf9cb4ff2ea5da3ce71f8
 outbox: [resultado.md]
-outbox_opcional: [codigo/*.cpp, codigo/*.js, codigo/*.py, codigo/*.sh, propostas.md, tabelas/*.csv, tabelas/*.json, tabelas/*.tsv, tabelas/*.txt]
+outbox_opcional: [schema/evidencia.schema.md, codigo/*.cpp, codigo/*.js, codigo/*.py, codigo/*.sh, propostas.md, tabelas/*.csv, tabelas/*.json, tabelas/*.tsv, tabelas/*.txt]
 ---
 
 # Plano automático de contexto — T-326
@@ -71,7 +71,7 @@ Use somente o bundle. Nao leia o repositorio nem escreva fora da outbox. Se falt
 | research.testes.fontes-externas-raiz | research/testes/fontes-externas-raiz.test.js | 6cd91f1574353079e6056753b58e0428f9dfdb9a574f67d1d0124c43c441a4c9 | molde de fixture: raiz temporaria + validateResearch + filtro de issues |  |
 | research.tarefas.T-318.resultado | research/tarefas/T-318/outbox/resultado.md | 069a8a5776ff8afc616b6c650f9550b6231ac1aa40420fa7ee3763cba86fc9e4 | precedente de entrega de ferramenta de nivel 3 (formato de resultado e limite) |  |
 | research.tarefas.T-318.nota-integrador | research/tarefas/T-318/outbox/nota-integrador.md | 552978c55636d2b5f1ded05b946b1928de86de20084d5efd3f9344def762040f | precedente: o que o integrador instala e como |  |
-| research.evidencias.brain.C-100 | research/evidencias/brain/C-100/evidencia.md | 5c84557da836fb7ec6ccc337c99c8cfa3643762a75fa00f13845470ef0dcc6e4 | exemplo de cabecalho de dossie real (forma de alvo, modo_sustentacao); nenhum dossie usa verificacao_formal |  |
+| EVD-A-BRAIN-C-100 | research/evidencias/brain/C-100/evidencia.md | 5c84557da836fb7ec6ccc337c99c8cfa3643762a75fa00f13845470ef0dcc6e4 | exemplo de cabecalho de dossie real (forma de alvo, modo_sustentacao); nenhum dossie usa verificacao_formal |  |
 | test.run | test/run.js | 6b2a1e024df8c8673dafbf89d3fa8aa543294e07d6c1a23c5d1be6416c23833a | runner de npm test: o teste novo precisa entrar em ARQUIVOS (instalacao do integrador) |  |
 | package.json | package.json | 6df21ae96493d40f221a489e7ff8c0f6fe4d73e4863c11155fd3cc4303f68c97 | scripts lean:* e research:testes-quorum; nao editado |  |
 | gitattributes | .gitattributes | dea3e9b3ce5a82ad8fcaeb24e6fcf9905e785e112ee04db8cf744e1597d82c79 | politica text=auto eol=lf: base da normalizacao CRLF->LF do digesto |  |
@@ -85,7 +85,7 @@ Use somente o bundle. Nao leia o repositorio nem escreva fora da outbox. Se falt
 | research/ferramentas/tarefas.js, gate-testes-quorum.js, guardas-superficie.js | fora do escopo (a tarefa nao os edita); o contrato da tarefa descreve o que importa deles (quorum de nivel 3, gate de TAP) |
 | research/testes/catraca-normativa.test.js e linhagem-rotulo.test.js | espelho de digestos e testes de quorum; nao editados; so a lista TESTES_QUORUM (lida na catraca) importa e a tarefa nao a toca |
 | lean/lakefile.toml, lean/lean-toolchain, lean/lake-manifest.json, lean/Primos.lean, lean/modelos/, lean/INVENTARIO.md | configuracao de build e inventario; irrelevantes para o digesto e para a conferencia; o ensaio de lean.js copia lean/ inteiro sem .lake em copia descartavel |
-| research/evidencias/brain/C-* (exceto C-100), research/evidencias/_templates/ | 77 dossies legados sem o campo novo (medido em etapa 0: git grep verificacao_formal fora de tarefas e oportunidades devolve 0 linhas); um exemplo de cabecalho basta |
+| research/evidencias/brain/C-* (exceto C-100), research/evidencias/_templates/ | 78 diretorios C-* em research/evidencias/brain/ (ls -d research/evidencias/brain/C-*/ | wc -l); nenhum usa o campo novo (git grep -c -E verificacao_formal -- research/evidencias devolveu 0 linhas, rc=1, motor git grep -E GNU); 7 dos dossies listam demonstracao_formal em modo_sustentacao (git grep -n demonstracao_formal -- research/evidencias): a relacao entre os dois e decidida no schema, e um exemplo de cabecalho basta |
 | research/testes/*.test.js (exceto fontes-externas-raiz) | molde unico de fixture ja incluido; os demais testam outras superficies |
 
 ## Referencias nao resolvidas

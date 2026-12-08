@@ -4,10 +4,10 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: recusada
 origem: T-179 (diretor, agente-2, 2026-10-06)
 criado_em: 2026-10-06
-atualizado_em: 2026-10-06
+atualizado_em: 2026-12-08
 ---
 
 # OP-854 — T-179 mantida em bloqueada pelo diretor em 2026-10-06: nenhum papel do fluxo tem autoridade de egresso de rede, reescopo nao a confere e cancelar deixaria OP-694 em_tarefa sem portador (DEC-006 6b, OP-670); o unico desbloqueio e o ato (a) de OP-758, do dono
@@ -78,7 +78,7 @@ registra a decisão de manter `T-179`. Busca por nome de arquivo, não por corpo
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Recusada pelo planejador em 2026-12-08 por `planejador-rev-1208-L2`.** O critério de morte 2 da própria OP ("morre se o dono decidir a subfaixa `cancelada` de `DEC-006` §6b, e aí cancelar `T-179` deixa de orfanar `OP-694`") está satisfeito, e o enunciado ("`T-179` não tem saída de `bloqueada`") deixou de ser verdade: o dono decidiu a opção B em 2026-10-08 (seção abaixo), a subfaixa foi decidida pelo fluxo em 2026-11-28 (`FLUXO.md` §7, `OP-670` e `T-311`), `T-179` foi cancelada pelo diretor e `OP-694` está em `sem_desfecho`. Comandos que provam: `grep -m1 "^estado_operacional" research/tarefas/T-179/tarefa.md` devolve `estado_operacional: cancelada`; `grep -m1 "^estado:"` nos arquivos de `OP-670`, `OP-694` e `OP-758` devolve `encerrada`, `sem_desfecho` e `aceita`; `grep -l "tipo_evento: tarefa.transicao" research/tarefas/T-179/eventos/000007*` mostra o evento terminal. A decisão de manter bloqueada era registro de rodada, e a rodada acabou. O defeito de fundo (egresso de rede para o carimbo) segue em `OP-758` (aceita) e `OP-694`. Recusa reversível: se um diretor voltar a precisar da justificativa, reabra com o caso.
 
 ## Decisão do dono (2026-10-08), registrada pelo arquiteto
 

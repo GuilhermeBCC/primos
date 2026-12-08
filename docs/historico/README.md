@@ -1,0 +1,28 @@
+# `docs/historico/` — documentos datados que saíram da raiz
+
+Registro **histórico**: nada aqui é norma nem fonte viva. Foram movidos da raiz do repositório em 2026-12-08
+(`git mv`, então o histórico de cada arquivo continua em `git log --follow`). O conteúdo não mudou, com duas exceções declaradas abaixo.
+
+| arquivo ou pasta | o que é | caminho antigo |
+|---|---|---|
+| `CLASSIFICACAO-2026-08-31.md` | classificação proposta das 547 linhagens, ordem do dono de 2026-08-31 | `CLASSIFICACAO-2026-08-31.md` |
+| `LEIA-ME-WORKTREE.md` | por que existiu a worktree `classificar-linhagens` (branch `migracao/classificar-linhagens`) | `LEIA-ME-WORKTREE.md` |
+| `scratch-classificacao/` | os 7 scripts e logs que produziram o bloco *Classificação proposta* | `.scratch-classificacao/` |
+| `scratchpad-t234-zelador/` | restos de uma revisão crítica de `T-234` (`critico-t234/`) e de um script do zelador | `scratchpad/` |
+
+**As duas exceções ao "não mudou":**
+
+- os scripts de `scratch-classificacao/` tinham `require('../research/...')` e `parseOwnershipFile('../research/...')`; a pasta desceu dois
+  níveis, e os 12 caminhos viraram `../../../research/...` para o script continuar resolvendo a partir da própria pasta (`grep -c -E "'\.\./\.\./\.\./research/" docs/historico/scratch-classificacao/*.js` soma 12). Não foram reexecutados;
+- `FUNCIONAMENTO.md` (na raiz) apontava para `LEIA-ME-WORKTREE.md`; o link agora aponta para cá.
+
+Os documentos de `research/` (tarefas, pareceres, oportunidades) que citam esses arquivos pelo nome antigo são **registro datado** e não foram
+reescritos (`AGENTS.md` §2.4); este quadro é a tabela de tradução.
+
+Também saíram da raiz, em 2026-12-08:
+
+| o quê | para onde | por quê |
+|---|---|---|
+| `info_clique.txt` | `research/labs/clique-maximo-espacos/dados/info_clique.txt`, com sidecar `.meta.md` | era saída de execução do lab de clique, sem cabeçalho; o sidecar diz o que se sabe e o que não se sabe dela |
+| `.playwright-mcp/` | saiu do índice do Git e entrou no `.gitignore` | log de console e página do MCP do Playwright (2026-08-02); não é conhecimento |
+| `T-066/`, `T-076/`, `T-181/`, `T-188/`, `T-202/` | removidas (eram diretórios vazios com `lease/mutacao` vazio) | lease transiente de `tarefas.js create` sem `--root research/tarefas`; entrou `/T-[0-9][0-9][0-9]/` no `.gitignore` |

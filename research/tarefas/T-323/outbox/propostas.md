@@ -5,6 +5,8 @@ estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-12-08
 atualizado_em: 2026-12-08
+decidido_por: sub-crit-ad
+decididas: 1
 ---
 
 # Propostas desta tarefa
@@ -29,5 +31,10 @@ atualizado_em: 2026-12-08
 -->
 
 ### oportunidade: vao de literatura, Gross 1987 Prop. 1.9 nao aberta (fonte primaria de F3)
+- decidido_por: sub-crit-ad
 - tipo: registro
 - porque: F3 foi lida em duas fontes secundarias (Goren-Love eq. 3.3, Ghantous Teorema 2.4), ambas citando Gross, "Heights and the special values of L-series", Number Theory (Montreal 1985), 115-187. O texto primario nao foi aberto (nenhuma copia aberta achada nesta execucao). Enquanto isso a proposicao fica condicional e nao se chama teorema; uma copia por rota humana fecharia a ressalva.
+
+## Decisão de sub-crit-ad em 2026-12-08
+
+- **encaminhada** 1 (vao de literatura, Gross 1987 Prop. 1.9 nao aberta (fonte primaria de F3)): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo registro'

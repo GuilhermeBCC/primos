@@ -1,0 +1,438 @@
+✔ T-326 (5) positiva: ok:true, sem sorryAx, digesto igual ao do arquivo em disco, teorema registrado: nenhuma issue no dossie (17.4289ms)
+✖ T-326 (5) positiva, funcao: conferirVerificacaoFormal devolve ok:true e motivos vazios (e prova que a conferencia existe) (6.7721ms)
+✔ T-326 positiva: .lean com CRLF em disco e digesto em LF passa (convencao LF de AGENTS.md 6) (7.3503ms)
+✔ T-326 controle: dossie SEM o campo nao e conferido nem sem a pasta lean/ (no-op) (8.3629ms)
+✔ T-326 (1a') o digesto capturado e o do CONTROLE_FONTE (a fixture e a saida real, nao uma reconstrucao) (0.3072ms)
+✖ T-326 (1a) ok:false capturado de lean:controle: com o .lean do controle no lugar e o digesto certo, so ok:false e sorryAx recusam (nada mais) (8.003ms)
+✖ T-326 (1b) ok:true mas sorryAx na lista de axiomas (arquivo editado a mao) e recusado com mensagem de sorryAx (16.1675ms)
+✖ T-326 (1c) axioma fora da lista permitida (ex.: axioma proprio) e recusado (9.0167ms)
+✖ T-326 (1d) ok:true com motivos nao vazios, e build_rc diferente de 0, sao recusados (9.3986ms)
+✖ T-326 (2) um byte a mais no .lean depois do digesto: recusado, e a mensagem diz que o .lean mudou e como regenerar (8.6654ms)
+✖ T-326 (2') trocar um caractere (mesmo tamanho) tambem e recusado (10.1009ms)
+✖ T-326 (2'') digesto gravado errado (nao e hex de 64) ou ausente: recusado como formato anterior a T-326 (6.5134ms)
+✖ T-326 (2''') arquivo_lean que nao e o do modulo, e .lean inexistente em disco, sao recusados (5.9779ms)
+✖ T-326 (3a) teorema ausente de lean/registro.json: recusado com mensagem propria (10.0212ms)
+✖ T-326 (3b) teorema ausente de lean/verificacao.json: recusado, e manda rodar lean:verificar (7.335ms)
+✖ T-326 (3c) modulo trocado: o mesmo teorema em outro modulo nao conta (casa teorema E modulo) (7.0251ms)
+✖ T-326 (3d) lean/registro.json e lean/verificacao.json inexistentes ou ilegiveis: recusado, sem lancar (8.2918ms)
+✖ T-326 (3e) o registro liga o teorema a outro claim (ou a nenhum): recusado (6.4886ms)
+✖ T-326 (3f) verificacao.json desatualizado em relacao ao registro (claim diferente): recusado (7.3212ms)
+✖ T-326 forma: campo desconhecido, teorema ou modulo ausente, nome invalido, escalar e lista sao recusados (7.9381ms)
+✖ T-326 forma: a mensagem nomeia o dossie e o campo; verificacao_formal fora de evidencia.dossie e recusado (8.6763ms)
+✖ T-326 (4) validateResearch sobre a positiva e sobre uma negativa: zero chamadas a child_process e PATH vazio nao muda o resultado (146.7617ms)
+✔ T-326 (4') validar.js nao importa child_process (leitura da fonte, nao da execucao) (0.5447ms)
+✔ T-326 (6) arvore real: nenhum dossie usa verificacao_formal, entao nenhuma issue de verificacao_formal (no-op declarado) (5937.3102ms)
+✖ T-326 escritor e leitor: digestoLean de lean/scripts/lean.js e o de validar.js, inclusive com CRLF (1.5548ms)
+✖ T-326 escritor e leitor: a lista de axiomas permitidos de validar.js e a de lean/scripts/lean.js (119.6094ms)
+✖ T-326 escritor e leitor: arquivoDoModulo de lean.js e o caminho que validar.js le (Primos.Paley.C3 -> lean/Primos/Paley/C3.lean) (64.4194ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 6
+ℹ fail 21
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6749.9988
+
+✖ failing tests:
+
+test at research\testes\verificacao-formal.test.js:125:1
+✖ T-326 (5) positiva, funcao: conferirVerificacaoFormal devolve ok:true e motivos vazios (e prova que a conferencia existe) (6.7721ms)
+  TypeError: conferirVerificacaoFormal is not a function
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t326-antes\research\testes\verificacao-formal.test.js:127:13)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+
+test at research\testes\verificacao-formal.test.js:149:1
+✖ T-326 (1a) ok:false capturado de lean:controle: com o .lean do controle no lugar e o digesto certo, so ok:false e sorryAx recusam (nada mais) (8.003ms)
+  AssertionError [ERR_ASSERTION]
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t326-antes\research\testes\verificacao-formal.test.js:158:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at research\testes\verificacao-formal.test.js:162:1
+✖ T-326 (1b) ok:true mas sorryAx na lista de axiomas (arquivo editado a mao) e recusado com mensagem de sorryAx (16.1675ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t326-antes\research\testes\verificacao-formal.test.js:165:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at research\testes\verificacao-formal.test.js:169:1
+✖ T-326 (1c) axioma fora da lista permitida (ex.: axioma proprio) e recusado (9.0167ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t326-antes\research\testes\verificacao-formal.test.js:172:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at research\testes\verificacao-formal.test.js:176:1
+✖ T-326 (1d) ok:true com motivos nao vazios, e build_rc diferente de 0, sao recusados (9.3986ms)
+  AssertionError [ERR_ASSERTION]
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t326-antes\research\testes\verificacao-formal.test.js:178:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at research\testes\verificacao-formal.test.js:184:1
+✖ T-326 (2) um byte a mais no .lean depois do digesto: recusado, e a mensagem diz que o .lean mudou e como regenerar (8.6654ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t326-antes\research\testes\verificacao-formal.test.js:187:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at research\testes\verificacao-formal.test.js:192:1
+✖ T-326 (2') trocar um caractere (mesmo tamanho) tambem e recusado (10.1009ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(vf().some((m) => /o \.lean mudou depois da verificacao/.test(m)))
+  
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t326-antes\research\testes\verificacao-formal.test.js:195:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at research\testes\verificacao-formal.test.js:198:1
+✖ T-326 (2'') digesto gravado errado (nao e hex de 64) ou ausente: recusado como formato anterior a T-326 (6.5134ms)
+  AssertionError [ERR_ASSERTION]
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t326-antes\research\testes\verificacao-formal.test.js:200:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at research\testes\verificacao-formal.test.js:205:1
+✖ T-326 (2''') arquivo_lean que nao e o do modulo, e .lean inexistente em disco, sao recusados (5.9779ms)
+  AssertionError [ERR_ASSERTION]
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t326-antes\research\testes\verificacao-formal.test.js:207:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at research\testes\verificacao-formal.test.js:214:1
+✖ T-326 (3a) teorema ausente de lean/registro.json: recusado com mensagem propria (10.0212ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t326-antes\research\testes\verificacao-formal.test.js:217:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at research\testes\verificacao-formal.test.js:221:1
+✖ T-326 (3b) teorema ausente de lean/verificacao.json: recusado, e manda rodar lean:verificar (7.335ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t326-antes\research\testes\verificacao-formal.test.js:224:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at research\testes\verificacao-formal.test.js:228:1
+✖ T-326 (3c) modulo trocado: o mesmo teorema em outro modulo nao conta (casa teorema E modulo) (7.0251ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(vf().some((m) => /ausente de lean\/registro\.json/.test(m)))
+  
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t326-antes\research\testes\verificacao-formal.test.js:230:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at research\testes\verificacao-formal.test.js:233:1
+✖ T-326 (3d) lean/registro.json e lean/verificacao.json inexistentes ou ilegiveis: recusado, sem lancar (8.2918ms)
+  AssertionError [ERR_ASSERTION]
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t326-antes\research\testes\verificacao-formal.test.js:235:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at research\testes\verificacao-formal.test.js:243:1
+✖ T-326 (3e) o registro liga o teorema a outro claim (ou a nenhum): recusado (6.4886ms)
+  AssertionError [ERR_ASSERTION]
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t326-antes\research\testes\verificacao-formal.test.js:245:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at research\testes\verificacao-formal.test.js:250:1
+✖ T-326 (3f) verificacao.json desatualizado em relacao ao registro (claim diferente): recusado (7.3212ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(vf().some((m) => /desatualizado em relacao a lean\/registro\.json/.test(m)))
+  
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t326-antes\research\testes\verificacao-formal.test.js:252:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at research\testes\verificacao-formal.test.js:256:1
+✖ T-326 forma: campo desconhecido, teorema ou modulo ausente, nome invalido, escalar e lista sao recusados (7.9381ms)
+  AssertionError [ERR_ASSERTION]: verificacao_formal: /   teorema: Fx.fx /   modulo: Primos.Fx /   extra: 1 -> 
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t326-antes\research\testes\verificacao-formal.test.js:268:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at research\testes\verificacao-formal.test.js:272:1
+✖ T-326 forma: a mensagem nomeia o dossie e o campo; verificacao_formal fora de evidencia.dossie e recusado (8.6763ms)
+  AssertionError [ERR_ASSERTION]: The "string" argument must be of type string. Received type undefined (undefined)
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t326-antes\research\testes\verificacao-formal.test.js:274:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /^research\/evidencias\/brain\/C-900\/evidencia\.md: verificacao_formal: /,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at research\testes\verificacao-formal.test.js:288:1
+✖ T-326 (4) validateResearch sobre a positiva e sobre uma negativa: zero chamadas a child_process e PATH vazio nao muda o resultado (146.7617ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(r.saida[negativa].some((m) => /o \.lean mudou depois da verificacao/.test(m)))
+  
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t326-antes\research\testes\verificacao-formal.test.js:317:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at research\testes\verificacao-formal.test.js:341:1
+✖ T-326 escritor e leitor: digestoLean de lean/scripts/lean.js e o de validar.js, inclusive com CRLF (1.5548ms)
+  TypeError: digestoLean is not a function
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t326-antes\research\testes\verificacao-formal.test.js:347:18)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+
+test at research\testes\verificacao-formal.test.js:352:1
+✖ T-326 escritor e leitor: a lista de axiomas permitidos de validar.js e a de lean/scripts/lean.js (119.6094ms)
+  AssertionError [ERR_ASSERTION]: lean.js nao carrega como modulo: uso: lean.js <preparar [--baixar]|build|verificar|inventario|controle>
+  
+  
+  2 !== 0
+  
+      at leanJs (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t326-antes\research\testes\verificacao-formal.test.js:337:10)
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t326-antes\research\testes\verificacao-formal.test.js:353:18)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at research\testes\verificacao-formal.test.js:358:1
+✖ T-326 escritor e leitor: arquivoDoModulo de lean.js e o caminho que validar.js le (Primos.Paley.C3 -> lean/Primos/Paley/C3.lean) (64.4194ms)
+  AssertionError [ERR_ASSERTION]: lean.js nao carrega como modulo: uso: lean.js <preparar [--baixar]|build|verificar|inventario|controle>
+  
+  
+  2 !== 0
+  
+      at leanJs (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t326-antes\research\testes\verificacao-formal.test.js:337:10)
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t326-antes\research\testes\verificacao-formal.test.js:359:19)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

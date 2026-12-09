@@ -1,0 +1,35 @@
+✔ T-326 (5) positiva: ok:true, sem sorryAx, digesto igual ao do arquivo em disco, teorema registrado: nenhuma issue no dossie (17.8915ms)
+✔ T-326 (5) positiva, funcao: conferirVerificacaoFormal devolve ok:true e motivos vazios (e prova que a conferencia existe) (11.6048ms)
+✔ T-326 positiva: .lean com CRLF em disco e digesto em LF passa (convencao LF de AGENTS.md 6) (10.3879ms)
+✔ T-326 controle: dossie SEM o campo nao e conferido nem sem a pasta lean/ (no-op) (11.5843ms)
+✔ T-326 (1a') o digesto capturado e o do CONTROLE_FONTE (a fixture e a saida real, nao uma reconstrucao) (0.2263ms)
+✔ T-326 (1a) ok:false capturado de lean:controle: com o .lean do controle no lugar e o digesto certo, so ok:false e sorryAx recusam (nada mais) (8.3757ms)
+✔ T-326 (1b) ok:true mas sorryAx na lista de axiomas (arquivo editado a mao) e recusado com mensagem de sorryAx (9.1395ms)
+✔ T-326 (1c) axioma fora da lista permitida (ex.: axioma proprio) e recusado (7.3733ms)
+✔ T-326 (1d) ok:true com motivos nao vazios, e build_rc diferente de 0, sao recusados (19.4685ms)
+✔ T-326 (2) um byte a mais no .lean depois do digesto: recusado, e a mensagem diz que o .lean mudou e como regenerar (30.6505ms)
+✔ T-326 (2') trocar um caractere (mesmo tamanho) tambem e recusado (7.5965ms)
+✔ T-326 (2'') digesto gravado errado (nao e hex de 64) ou ausente: recusado como formato anterior a T-326 (23.7189ms)
+✔ T-326 (2''') arquivo_lean que nao e o do modulo, e .lean inexistente em disco, sao recusados (26.0808ms)
+✔ T-326 (3a) teorema ausente de lean/registro.json: recusado com mensagem propria (7.0709ms)
+✔ T-326 (3b) teorema ausente de lean/verificacao.json: recusado, e manda rodar lean:verificar (7.2909ms)
+✔ T-326 (3c) modulo trocado: o mesmo teorema em outro modulo nao conta (casa teorema E modulo) (5.9578ms)
+✔ T-326 (3d) lean/registro.json e lean/verificacao.json inexistentes ou ilegiveis: recusado, sem lancar (28.962ms)
+✔ T-326 (3e) o registro liga o teorema a outro claim (ou a nenhum): recusado (14.9927ms)
+✔ T-326 (3f) verificacao.json desatualizado em relacao ao registro (claim diferente): recusado (10.3349ms)
+✔ T-326 forma: campo desconhecido, teorema ou modulo ausente, nome invalido, escalar e lista sao recusados (64.1571ms)
+✔ T-326 forma: a mensagem nomeia o dossie e o campo; verificacao_formal fora de evidencia.dossie e recusado (10.4196ms)
+✔ T-326 (4) validateResearch sobre a positiva e sobre uma negativa: zero chamadas a child_process e PATH vazio nao muda o resultado (189.2705ms)
+✔ T-326 (4') validar.js nao importa child_process (leitura da fonte, nao da execucao) (0.5122ms)
+✔ T-326 (6) arvore real: nenhum dossie usa verificacao_formal, entao nenhuma issue de verificacao_formal (no-op declarado) (181.6538ms)
+✔ T-326 escritor e leitor: digestoLean de lean/scripts/lean.js e o de validar.js, inclusive com CRLF (2805.6673ms)
+✔ T-326 escritor e leitor: a lista de axiomas permitidos de validar.js e a de lean/scripts/lean.js (95.0827ms)
+✔ T-326 escritor e leitor: arquivoDoModulo de lean.js e o caminho que validar.js le (Primos.Paley.C3 -> lean/Primos/Paley/C3.lean) (92.1791ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3799.3893

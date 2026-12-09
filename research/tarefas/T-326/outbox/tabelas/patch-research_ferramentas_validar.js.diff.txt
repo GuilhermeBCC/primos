@@ -1,0 +1,140 @@
+diff --git a/research/ferramentas/validar.js b/research/ferramentas/validar.js
+index f7da1d3..a6daefe 100644
+--- a/research/ferramentas/validar.js
++++ b/research/ferramentas/validar.js
+@@ -4,7 +4,7 @@
+ // estado_documental: ativo
+ // autoria: Guilherme Farias Lima
+ // criado_em: 2026-08-04
+-// atualizado_em: 2026-10-11
++// atualizado_em: 2026-12-08
+ "use strict";
+ 
+ const crypto = require("node:crypto");
+@@ -249,6 +249,112 @@ function validateMetadata(metadata, file, issues, isentos) {
+   }
+ }
+ 
++// T-326 (OP-1074) — a ligacao entre a condicao 1 da barra (AGENTS.md 2.5, "prova formal completa") e o
++// projeto Lean. O dossie declara `verificacao_formal: {teorema, modulo}`; esta conferencia le DOIS JSON
++// (`lean/registro.json`, `lean/verificacao.json`) e o `.lean` em disco, e nada mais. NUNCA roda lake, lean
++// nem processo filho: `lake build` leva minutos, exige Mathlib compilado, e o preflight nao pode depender
++// de uma maquina que o tenha. Quem regenera o artefato e `npm run lean:verificar`.
++//
++// O QUE ELA PROVA: que o artefato gravado (verificacao.json) e coerente com a fonte em disco: o teorema esta
++// registrado, consta como ok, sem sorryAx nem axioma fora da lista, e o .lean que o build viu tem o digesto
++// de hoje. O QUE ELA NAO PROVA: que o .lean compile hoje (so o `lean:verificar` prova), que o enunciado Lean
++// seja o claim (lean/README.md, secao 5: o critico le `enunciado_como_o_lean_o_imprime` contra o dossie), nem
++// que verificacao.json tenha sido gerado por `lean:verificar`: um arquivo editado a mao com `ok: true` e o
++// digesto recalculado passa (medido em T-326, resultado.md). Tambem nao cobre os modulos `Primos.*` que o
++// .lean importe: o digesto e do arquivo do modulo.
++//
++// RELACAO COM `demonstracao_formal` (schema do dossie): o campo COMPLEMENTA e nao substitui. Dossie que
++// lista `demonstracao_formal` em `modo_sustentacao` continua exigindo a relacao `demonstra` para uma
++// `formal.prova` completa; `verificacao_formal` sozinho nao autoriza nenhum dos dois.
++const AXIOMAS_LEAN_PERMITIDOS = new Set(["propext", "Classical.choice", "Quot.sound"]); // = AXIOMAS_PERMITIDOS de lean/scripts/lean.js (o teste confere)
++const CAMPOS_VERIFICACAO_FORMAL = new Set(["teorema", "modulo"]);
++const NOME_LEAN = /^[A-Za-z_][A-Za-z0-9_']*(?:\.[A-Za-z_][A-Za-z0-9_']*)*$/;
++
++// Mesmo valor que `digestoLean` de lean/scripts/lean.js: sha256 hex do conteudo com CRLF -> LF (AGENTS.md 6).
++function digestoLean(arquivo) {
++  const bytes = fs.readFileSync(arquivo).toString("latin1").replace(/\r\n/g, "\n");
++  return crypto.createHash("sha256").update(Buffer.from(bytes, "latin1")).digest("hex");
++}
++
++function lerJsonLean(projectRoot, nome) {
++  const arquivo = path.join(projectRoot, "lean", nome);
++  if (!fs.existsSync(arquivo)) return { erro: `lean/${nome} ausente` };
++  try { return { dado: JSON.parse(fs.readFileSync(arquivo, "utf8")) }; } catch (error) { return { erro: `lean/${nome} ilegivel (${error.message})` }; }
++}
++
++// Devolve { ok, motivos } e nunca lanca: quem chama decide. `claimDoDossie` e o C-NNN do dossie (ou null).
++function conferirVerificacaoFormal(verificacaoFormal, claimDoDossie, projectRoot) {
++  const motivos = [];
++  if (!verificacaoFormal || typeof verificacaoFormal !== "object" || Array.isArray(verificacaoFormal)) {
++    return { ok: false, motivos: ["verificacao_formal deve ser um mapa com 'teorema' e 'modulo'"] };
++  }
++  for (const chave of Object.keys(verificacaoFormal)) {
++    if (!CAMPOS_VERIFICACAO_FORMAL.has(chave)) motivos.push(`campo desconhecido '${chave}' (so teorema e modulo)`);
++  }
++  const { teorema, modulo } = verificacaoFormal;
++  for (const [nome, valor] of [["teorema", teorema], ["modulo", modulo]]) {
++    if (typeof valor !== "string" || !NOME_LEAN.test(valor)) motivos.push(`'${nome}' ausente ou nao e um nome Lean (${nome === "modulo" ? "ex.: Primos.Paley.C3" : "ex.: PrimosPaley.paley_c3"})`);
++  }
++  if (motivos.length) return { ok: false, motivos };
++
++  const registro = lerJsonLean(projectRoot, "registro.json");
++  if (registro.erro) return { ok: false, motivos: [`${registro.erro}; o teorema '${teorema}' nao pode ser conferido`] };
++  const noRegistro = (Array.isArray(registro.dado.teoremas) ? registro.dado.teoremas : []).filter((t) => t && t.teorema === teorema && t.modulo === modulo);
++  if (!noRegistro.length) return { ok: false, motivos: [`teorema '${teorema}' (modulo '${modulo}') ausente de lean/registro.json`] };
++  for (const entrada of noRegistro) {
++    if (claimDoDossie === null) motivos.push("nao foi possivel determinar o C-NNN do dossie (diretorio research/evidencias/brain/C-NNN/) para conferir o claim do registro");
++    else if (entrada.claim !== claimDoDossie) motivos.push(`lean/registro.json liga '${teorema}' ao claim ${JSON.stringify(entrada.claim)}, nao a ${claimDoDossie}`);
++  }
++
++  const verificacao = lerJsonLean(projectRoot, "verificacao.json");
++  if (verificacao.erro) return { ok: false, motivos: [...motivos, `${verificacao.erro}; rode npm run lean:verificar`] };
++  const v = verificacao.dado;
++  if (v.build_rc !== 0) motivos.push(`lean/verificacao.json tem build_rc ${JSON.stringify(v.build_rc)} (esperado 0)`);
++  const entradas = (Array.isArray(v.teoremas) ? v.teoremas : []).filter((t) => t && t.teorema === teorema && t.modulo === modulo);
++  if (!entradas.length) return { ok: false, motivos: [...motivos, `teorema '${teorema}' (modulo '${modulo}') ausente de lean/verificacao.json; rode npm run lean:verificar`] };
++
++  const arquivo = path.join(projectRoot, "lean", ...modulo.split("."));
++  const relativo = `lean/${modulo.split(".").join("/")}.lean`;
++  for (const e of entradas) {
++    if (e.ok !== true) motivos.push(`consta em lean/verificacao.json com ok:${JSON.stringify(e.ok)}${Array.isArray(e.motivos) && e.motivos.length ? ` (${e.motivos.join("; ")})` : ""}`);
++    else if (!Array.isArray(e.motivos) || e.motivos.length) motivos.push(`consta com ok:true mas motivos nao vazios (${JSON.stringify(e.motivos)})`);
++    if (!Array.isArray(e.axiomas)) motivos.push("lean/verificacao.json sem a lista de axiomas deste teorema");
++    else {
++      if (e.axiomas.includes("sorryAx")) motivos.push("a lista de axiomas inclui sorryAx: a prova usa sorry");
++      for (const a of e.axiomas) if (a !== "sorryAx" && !AXIOMAS_LEAN_PERMITIDOS.has(a)) motivos.push(`axioma fora da lista permitida: ${a}`);
++    }
++    if (e.claim !== noRegistro[0].claim) motivos.push(`lean/verificacao.json desatualizado em relacao a lean/registro.json: claim ${JSON.stringify(e.claim)} contra ${JSON.stringify(noRegistro[0].claim)}; rode npm run lean:verificar`);
++    if (typeof e.sha256_lean !== "string" || !/^[0-9a-f]{64}$/.test(e.sha256_lean)) {
++      motivos.push("lean/verificacao.json sem sha256_lean deste teorema (formato anterior a T-326); rode npm run lean:verificar");
++      continue;
++    }
++    if (e.arquivo_lean !== relativo) motivos.push(`lean/verificacao.json aponta o arquivo ${JSON.stringify(e.arquivo_lean)}, e o modulo '${modulo}' esta em ${relativo}`);
++    const lean = `${arquivo}.lean`;
++    if (!fs.existsSync(lean)) { motivos.push(`${relativo} nao existe em disco`); continue; }
++    const atual = digestoLean(lean);
++    if (atual !== e.sha256_lean) motivos.push(`o .lean mudou depois da verificacao: sha256 em disco ${atual} difere do gravado ${e.sha256_lean}; rode npm run lean:verificar`);
++  }
++  return { ok: motivos.length === 0, motivos };
++}
++
++// O C-NNN do dossie: o diretorio `research/evidencias/brain/C-NNN/` onde ele mora.
++function claimDoDossie(file) {
++  const m = /(?:^|\/)evidencias\/brain\/(C-\d+)\/[^/]+$/.exec(path.resolve(file).replace(/\\/g, "/"));
++  return m ? m[1] : null;
++}
++
++function validateVerificacaoFormal(metadata, file, projectRoot, issues) {
++  if (metadata.verificacao_formal === undefined) return;
++  const label = path.relative(projectRoot, file).replace(/\\/g, "/");
++  if (metadata.tipo_documento !== "evidencia.dossie") {
++    issues.push(`${label}: verificacao_formal so vale em evidencia.dossie (tipo_documento '${metadata.tipo_documento}')`);
++    return;
++  }
++  for (const motivo of conferirVerificacaoFormal(metadata.verificacao_formal, claimDoDossie(file), projectRoot).motivos) {
++    issues.push(`${label}: verificacao_formal: ${motivo}`);
++  }
++}
++
+ const HISTORY_SUFFIX = ".log.md";
+ const HISTORY_CHANGE_TYPES = new Set([
+   "criacao", "correcao", "extensao", "reclassificacao", "retratacao", "consolidacao", "migracao", "remocao",
+@@ -911,6 +1017,7 @@ function validateResearch(projectRoot) {
+       continue;
+     }
+     validateMetadata(parsed.metadata, file, issues, isentos);
++    validateVerificacaoFormal(parsed.metadata, file, projectRoot, issues);
+     validateAssertionBlocks(parsed.body, file, issues);
+     if (parsed.metadata.tipo_documento === "investigacao.oportunidade") {
+       validateOpportunity(parsed.metadata, parsed.body, file, projectRoot, issues);
+@@ -968,4 +1075,4 @@ if (require.main === module) {
+ // que `lib/legado.js:13-15` documenta — raiz do legado escrita a mao em dois lugares, o rename
+ // de 425706c mudou um so, e `brain.js` leu o grafo de diretorio inexistente por tres dias
+ // (OP-317). Wikilink que resolve no portao e nao resolve no painel seria a mesma divergencia.
+-module.exports = { ALLOWED, validateNormVsCode, validateOpportunityReservations, DOCUMENT_TYPES, RELATIONS, STATEMENT_TYPES, SUPPORT_MODES, historyExistsAfterBriefRetry, normalizeWikiTarget, validateResearch };
++module.exports = { ALLOWED, AXIOMAS_LEAN_PERMITIDOS, conferirVerificacaoFormal, digestoLean, validateNormVsCode, validateOpportunityReservations, DOCUMENT_TYPES, RELATIONS, STATEMENT_TYPES, SUPPORT_MODES, historyExistsAfterBriefRetry, normalizeWikiTarget, validateResearch };

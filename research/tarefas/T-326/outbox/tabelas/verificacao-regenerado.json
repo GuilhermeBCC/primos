@@ -1,0 +1,64 @@
+{
+  "gerado_em": "2026-12-08T21:15:24.615Z",
+  "comando": "node lean/scripts/lean.js verificar",
+  "toolchain": "leanprover/lean4:v4.34.0-rc2",
+  "lean": "Lean (version 4.34.0-rc2, x86_64-w64-windows-gnu, commit 6a10ac8c22beadecabdbb0919c2b50214762f91d, Release)",
+  "mathlib_rev": "85e3a25e006c35636f0e53b0e9296caca2685bc0",
+  "axiomas_permitidos": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "sha256_lean_convencao": "sha256 hex do conteudo do .lean com CRLF -> LF antes do hash (AGENTS.md 6)",
+  "build_rc": 0,
+  "pinos_conferem": true,
+  "ok": true,
+  "teoremas": [
+    {
+      "claim": null,
+      "teorema": "piloto",
+      "modulo": "Primos.Piloto",
+      "origem": "research/tarefas/T-180/outbox/piloto.lean",
+      "arquivo_lean": "lean/Primos/Piloto.lean",
+      "sha256_lean": "7c441dd4d2a180f5f7fb8ae5caab6ccb8615efdba2f2135c77d8356ead96e206",
+      "axiomas": [
+        "propext"
+      ],
+      "ok": true,
+      "motivos": [],
+      "enunciado_como_o_lean_o_imprime": "piloto : 2 + 2 = 4"
+    },
+    {
+      "claim": null,
+      "teorema": "PrimosPaley.paley_c3",
+      "modulo": "Primos.Paley.C3",
+      "origem": "research/tarefas/T-198/outbox/codigo/paley-c3.lean",
+      "arquivo_lean": "lean/Primos/Paley/C3.lean",
+      "sha256_lean": "f81c6d62b3ddf87edd68186cd21d53a789af4d51c95cd2f8e54a7437dca8fd3f",
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ok": true,
+      "motivos": [],
+      "enunciado_como_o_lean_o_imprime": "@PrimosPaley.paley_c3 : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F]\n  (hq : Fintype.card F % 4 = 1),\n  ↑((PrimosPaley.paleyGraph F hq).cliqueFinset 3).card * 48 =\n    ↑(Fintype.card F) * (↑(Fintype.card F) - 1) * (↑(Fintype.card F) - 5)"
+    },
+    {
+      "claim": null,
+      "teorema": "PrimosPaley.paley_c3_div",
+      "modulo": "Primos.Paley.C3",
+      "origem": "research/tarefas/T-198/outbox/codigo/paley-c3.lean",
+      "arquivo_lean": "lean/Primos/Paley/C3.lean",
+      "sha256_lean": "f81c6d62b3ddf87edd68186cd21d53a789af4d51c95cd2f8e54a7437dca8fd3f",
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ok": true,
+      "motivos": [],
+      "enunciado_como_o_lean_o_imprime": "@PrimosPaley.paley_c3_div : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F]\n  (hq : Fintype.card F % 4 = 1),\n  ((PrimosPaley.paleyGraph F hq).cliqueFinset 3).card =\n    Fintype.card F * (Fintype.card F - 1) * (Fintype.card F - 5) / 48"
+    }
+  ]
+}

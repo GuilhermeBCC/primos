@@ -4,11 +4,11 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: pesquisa
-estado: em_tarefa
+estado: encerrada
 origem: T-324 (concluida, RC-T-324 maior nao bloqueante) e pedido do Guilherme em chat 2026-12-07 'Sim, fechar H1'
 papel_alvo: agente-cientifico
 criado_em: 2026-12-08
-atualizado_em: 2026-12-08
+atualizado_em: 2026-12-09
 ---
 
 # OP-1076 — Emendar C-114: trocar H1 (teorema de Higham nao lido) pela prova propria da rota IEEE verificada em T-324, com rascunho R3 de evidencia.md, e fechar a ponte entre o true do TSV real e choleskyOk neste ambiente (RC-T-324 achado 1)

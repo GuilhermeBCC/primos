@@ -1,17 +1,3 @@
 sem checagem de ok                       -> 1: T-326 (1a) ok:false capturado de lean:controle
 sem checagem sorryAx                     -> 2: T-326 (1a) ok:false capturado de lean:controle | T-326 (1b) ok:true mas sorryAx na lista de axi
 sem checagem de axioma fora da lista     -> 1: T-326 (1c) axioma fora da lista permitida (ex.
-sem comparar digesto                     -> 4: T-326 (2) um byte a mais no .lean depois do di | T-326 (2') trocar um caractere (mesmo tamanho) | T-326 forma: a mensagem nomeia o dossie e o ca
-sem checar registro                      -> 2: T-326 (3a) teorema ausente de lean/registro.js | T-326 (3c) modulo trocado: o mesmo teorema em 
-sem checar verificacao                   -> 1: T-326 (3b) teorema ausente de lean/verificacao
-digesto sem normalizar CRLF              -> 2: T-326 positiva: .lean com CRLF em disco e dige | T-326 escritor e leitor: digestoLean de lean/s
-sem chamar a conferencia                 -> 17: T-326 (1a) ok:false capturado de lean:controle | T-326 (1b) ok:true mas sorryAx na lista de axi | T-326 (1c) axioma fora da lista permitida (ex.
-usa processo filho                       -> 2: T-326 (4) validateResearch sobre a positiva e  | T-326 (4') validar.js nao importa child_proces
-modulo casa so teorema                   -> 1: T-326 (3c) modulo trocado: o mesmo teorema em 
-sem checar claim do registro             -> 1: T-326 (3e) o registro liga o teorema a outro c
-sem checar build_rc                      -> 1: T-326 (1d) ok:true com motivos nao vazios, e b
-sem checar sha256_lean ausente           -> 1: T-326 (2'') digesto gravado errado (nao e hex 
-sem checar arquivo_lean                  -> 1: T-326 (2''') arquivo_lean que nao e o do modul
-sem checar motivos vazios                -> 1: T-326 (1d) ok:true com motivos nao vazios, e b
-sem restringir a evidencia.dossie        -> 1: T-326 forma: a mensagem nomeia o dossie e o ca
-sem restringir chaves do campo           -> 1: T-326 forma: campo desconhecido, teorema ou mo

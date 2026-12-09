@@ -3,29 +3,29 @@
   "original_1": {
     "ok": true,
     "issues": 0,
-    "avisos": 19,
-    "files": 10013,
-    "ids": 10211,
+    "avisos": 18,
+    "files": 10016,
+    "ids": 10214,
     "externos": 218,
-    "ms": 6791
+    "ms": 4166
   },
   "patch": {
     "ok": true,
     "issues": 0,
-    "avisos": 19,
-    "files": 10013,
-    "ids": 10211,
+    "avisos": 18,
+    "files": 10016,
+    "ids": 10214,
     "externos": 218,
-    "ms": 4615
+    "ms": 6165
   },
   "original_2": {
     "ok": true,
     "issues": 0,
     "avisos": 19,
-    "files": 10013,
-    "ids": 10211,
+    "files": 10016,
+    "ids": 10214,
     "externos": 218,
-    "ms": 3711
+    "ms": 4557
   },
   "issues_so_no_original": [],
   "issues_so_no_patch": [],

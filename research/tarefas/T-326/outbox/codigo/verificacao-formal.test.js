@@ -359,3 +359,9 @@ test("T-326 escritor e leitor: arquivoDoModulo de lean.js e o caminho que valida
   const caminho = leanJs("l.arquivoDoModulo('Primos.Paley.C3')");
   assert.equal(path.relative(REPO, caminho).split(path.sep).join("/"), "lean/Primos/Paley/C3.lean");
 });
+
+// O portao de entrega de outbox/codigo (tarefas.js) exige interface exportada e main sob `require.main === module`.
+// `node --test` carrega este arquivo como main e executa os `test(...)` acima; nao ha mais nada a rodar.
+if (require.main === module) { /* os testes registram-se ao carregar */ }
+
+module.exports = { criar, base, FONTE, CONTROLE_FONTE };

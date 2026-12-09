@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-325
 ator: sub-crit-v
 severidade: maior
-estado: aberta
+estado: resolvida
 origem: revisao critica de T-325 (resultado_entregue)
 criado_em: 2026-12-08T17:37:15-03:00
-atualizado_em: 2026-12-08T17:37:15-03:00
+atualizado_em: 2026-12-08T17:59:31-03:00
 ---
 
 # RC-T-325 — A troca de H1 sobrevive como condicional, mas a emenda infla a independencia e o rigor da conta de B, deixa sem fechar a epoca do codigo (determinavel) e duplica H2 em H1-c e H1-d

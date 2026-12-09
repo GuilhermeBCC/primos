@@ -4,14 +4,14 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-325
-estado_operacional: resultado_entregue
+estado_operacional: em_conformidade
 papel: agente-cientifico
 lab: clique-maximo-espacos
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: A tarefa falha se ocorrer qualquer uma destas: (1) em algum no da amostra declarada, a reexecucao no ambiente da epoca devolver certificado false ou Cholesky refeita false (gatilho observavel apenas; a interpretacao causal fica na leitura da entrega); (2) a cota B recalculada sobre o m e o a reais do TSV nao der folga/B >= 1 em algum nivel (a=112 ou a=113); (3) o revisor-critico refutar um passo da Proposicao ou da substituicao de H1 por (E) mais proveniencia. Escopo: mede a emenda de C-114, nao a leitura de Higham (OP-1066, sem_desfecho) nem a prova de T-324; nao herda verbatim o criterio da OP. Tempo, se medido, e tempo de parede com maquina quiescente declarada.
 criado_em: 2026-12-08T16:05:06.726Z
-atualizado_em: 2026-12-08T20:50:40.395Z
+atualizado_em: 2026-12-09T03:06:59.543Z
 ---
 
 # T-325 — OP-1076: rascunho da emenda de C-114 trocando H1 por (E) e proveniencia do true, com reexecucao de choleskyOk em nos reais

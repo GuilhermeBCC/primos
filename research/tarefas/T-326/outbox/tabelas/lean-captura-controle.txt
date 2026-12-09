@@ -1,0 +1,7 @@
+FALHA controle_com_sorry axiomas=[sorryAx]  fonte contem sorry; axioma fora da lista permitida: sorryAx
+verificacao FALHOU; ver lean/verificacao.json
+
+real	5m11.154s
+user	0m0.031s
+sys	0m0.062s
+rc=1

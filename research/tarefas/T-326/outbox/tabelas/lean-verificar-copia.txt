@@ -1,0 +1,8 @@
+OK   piloto axiomas=[propext]
+OK   PrimosPaley.paley_c3 axiomas=[propext, Classical.choice, Quot.sound]
+OK   PrimosPaley.paley_c3_div axiomas=[propext, Classical.choice, Quot.sound]
+verificacao ok (3 teorema(s)); lean/verificacao.json gravado
+
+real	35m5.656s
+user	0m0.015s
+sys	0m0.030s

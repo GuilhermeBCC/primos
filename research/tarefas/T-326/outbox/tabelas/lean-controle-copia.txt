@@ -1,0 +1,8 @@
+FALHA controle_com_sorry axiomas=[sorryAx]  fonte contem sorry; axioma fora da lista permitida: sorryAx
+verificacao FALHOU; ver lean/verificacao.json
+CONTROLE OK: o teorema com sorry foi reprovado (rc=1, sorryAx e varredura de fonte).
+
+real	0m30.839s
+user	0m0.015s
+sys	0m0.000s
+rc=0

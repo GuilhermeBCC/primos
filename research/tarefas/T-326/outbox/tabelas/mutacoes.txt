@@ -1,3 +1,8 @@
 sem checagem de ok                       -> 1: T-326 (1a) ok:false capturado de lean:controle
 sem checagem sorryAx                     -> 2: T-326 (1a) ok:false capturado de lean:controle | T-326 (1b) ok:true mas sorryAx na lista de axi
 sem checagem de axioma fora da lista     -> 1: T-326 (1c) axioma fora da lista permitida (ex.
+sem comparar digesto                     -> 4: T-326 (2) um byte a mais no .lean depois do di | T-326 (2') trocar um caractere (mesmo tamanho) | T-326 forma: a mensagem nomeia o dossie e o ca
+sem checar registro                      -> 2: T-326 (3a) teorema ausente de lean/registro.js | T-326 (3c) modulo trocado: o mesmo teorema em 
+sem checar verificacao                   -> 1: T-326 (3b) teorema ausente de lean/verificacao
+digesto sem normalizar CRLF              -> 2: T-326 positiva: .lean com CRLF em disco e dige | T-326 escritor e leitor: digestoLean de lean/s
+sem chamar a conferencia                 -> 17: T-326 (1a) ok:false capturado de lean:controle | T-326 (1b) ok:true mas sorryAx na lista de axi | T-326 (1c) axioma fora da lista permitida (ex.

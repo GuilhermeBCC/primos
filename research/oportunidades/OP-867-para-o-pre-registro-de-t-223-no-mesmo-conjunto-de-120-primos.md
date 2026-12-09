@@ -4,11 +4,11 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: encerrada
 origem: RC-T-222
 papel_alvo: agente-cientifico
 criado_em: 2026-10-08
-atualizado_em: 2026-10-08
+atualizado_em: 2026-12-09
 ---
 
 # OP-867 — para o pre-registro de T-223: no mesmo conjunto de 120 primos de RES-T-222, c4(Gamma_p) continua NAO FECHA ao acrescentar u^3, u*T5, T5^2 (d=0..5), ao multiplicar a base por {1, (2/p)} (d=0..5) e ao separar p=1 e p=5 mod 8 (d=0..4); o gerador unico de T-223 nao deve ser gasto nesses candidatos (medido por agente-2 em RC-T-222)

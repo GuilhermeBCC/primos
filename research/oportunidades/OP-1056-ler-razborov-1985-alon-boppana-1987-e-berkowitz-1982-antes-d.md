@@ -4,11 +4,11 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: pesquisa
-estado: aberta
+estado: encerrada
 origem: research/labs/clique-maximo-espacos/kfloor-parte2-2026-12-03.md §7
 destino: lab
 criado_em: 2026-12-03
-atualizado_em: 2026-12-03
+atualizado_em: 2026-12-09
 ---
 
 # OP-1056 — Ler Razborov 1985, Alon-Boppana 1987 e Berkowitz 1982 antes de usar a triagem por monotonia na parte 2

@@ -4,11 +4,11 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: encerrada
 origem: T-273
 papel_alvo: diretor
 criado_em: 2026-10-27
-atualizado_em: 2026-10-27
+atualizado_em: 2026-12-09
 ---
 
 # OP-948 — Vigia do criterio de morte empirico de T-273: reexecutar medir_aresta_t273.js ate 20 tarefas pela rota direta

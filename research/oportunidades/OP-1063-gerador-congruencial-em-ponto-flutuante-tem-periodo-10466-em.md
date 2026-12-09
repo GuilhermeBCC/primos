@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aberta
+estado: encerrada
 origem: revisão adversarial de teto-degeneracao-2026-12-07.md; período medido com detecção de ciclo (sementes 1, 2, 7, 12345)
 destino: lab
 criado_em: 2026-12-07
-atualizado_em: 2026-12-07
+atualizado_em: 2026-12-09
 ---
 
 # OP-1063 — Gerador congruencial em ponto flutuante tem período 10466 em 71 scripts do lab de clique

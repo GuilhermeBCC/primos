@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-326
-estado_operacional: executando
+estado_operacional: resultado_entregue
 papel: agente-cientifico
 classe: plataforma
 prioridade: 2
 criterio_de_morte: A tarefa falha se ocorrer qualquer uma destas, medida por fixtures reproduziveis por comando (node --test no arquivo de teste novo; gatilho observavel apenas, a interpretacao causal fica na leitura da entrega): (1) a conferencia nova de validar.js aceitar, sem erro novo, dossie cujo teorema conste em verificacao.json com ok:false ou com sorryAx na lista de axiomas; (2) aceitar dossie cujo .lean foi alterado depois de gravado o digesto em verificacao.json (um byte basta); (3) aceitar dossie cujo teorema esteja ausente de lean/registro.json ou de lean/verificacao.json; (4) validar.js passar a invocar lake, lean ou qualquer processo filho, ou falhar quando o PATH nao tem lake; (5) a fixture positiva (ok:true, digesto igual ao do arquivo em disco) for recusada, ou algum teste de braco negativo nao for visto vermelho antes do conserto (teste que nao falha antes nao prova nada); (6) a arvore real ganhar erro novo em node research/ferramentas/validar.js depois do patch, ou conferirCatraca reprovar alguma ancora ou corpo guardado.
 criado_em: 2026-12-08T20:28:12.422Z
-atualizado_em: 2026-12-08T20:34:51.186Z
+atualizado_em: 2026-12-09T03:12:15.665Z
 ---
 
 # T-326 — ligar a prova formal em Lean a condicao 1 da barra: campo verificacao_formal no dossie e conferencia em validar.js que le lean/verificacao.json (ok:true, sem sorryAx, digesto do .lean)

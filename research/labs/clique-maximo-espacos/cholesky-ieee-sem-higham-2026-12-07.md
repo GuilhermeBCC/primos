@@ -4,7 +4,7 @@ tipo_documento: estudo.relatorio
 estado_documental: rascunho
 autoria: Guilherme Farias Lima
 criado_em: 2026-12-07
-atualizado_em: 2026-12-08
+atualizado_em: 2026-12-09
 tipo_enunciado: tese_argumentativa
 estado_epistemico: em_teste
 rigor: R1
@@ -13,8 +13,8 @@ fase_estudo: exploratorio
 
 # Tirar H1 de C-114: prova própria de que a Cholesky do lab certifica, só com o modelo IEEE
 
-Pedido do Guilherme em chat (2026-12-07): *"Sim, fechar H1"*. **Estado:** rascunho de prova, sem parecer
-(`AGENTS.md` §2.5). Ainda não altera C-114. Fronteira: é o vão de [[research/oportunidades/OP-1066-vao-de-literatura-fonte-primaria-do-teorema-de-erro-retroati.md]] e não move
+Pedido do Guilherme em chat (2026-12-07): *"Sim, fechar H1"*. **Estado:** rascunho de prova. Conferida por T-324 (RC-T-324, nenhuma desigualdade falsa) e usada por T-325
+(RC-T-325-r2) na emenda de C-114 aplicada em 2026-12-09: H1 de C-114 passou a ser esta Proposição mais (E). Fronteira: é o vão de [[research/oportunidades/OP-1066-vao-de-literatura-fonte-primaria-do-teorema-de-erro-retroati.md]] e não move
 número novo; tira uma condição do teto 114 de C1000.9 ([[research/labs/clique-maximo-espacos/fronteira.md]] §4).
 
 ## 0. O que a prova usa, e de onde

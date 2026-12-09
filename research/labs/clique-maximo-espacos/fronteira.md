@@ -4,7 +4,7 @@ tipo_documento: sintese.nota_tecnica
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-12-02
-atualizado_em: 2026-12-07
+atualizado_em: 2026-12-09
 ---
 
 # Fronteira do lab de clique: o que o estado da arte tem, e que número este lab tenta mover
@@ -126,6 +126,18 @@ nessa escala.
   - Para a forma incondicional falta ler a fonte primária do teorema, sem a hipótese de matriz definida positiva
     (OP-1066).
   - Originalidade e publicação são do Guilherme (`AGENTS.md` §2.12).
+
+**Estado em 2026-12-09: H1 saiu de C-114.**
+- **O que mudou.** A condição H1 (teorema de erro retroativo da Cholesky, fonte primária não lida) foi trocada por
+  uma prova própria a partir do modelo IEEE e da ECMA-262,
+  [[research/labs/clique-maximo-espacos/cholesky-ieee-sem-higham-2026-12-07.md]], mais a hipótese de ambiente (E):
+  o Node cumpre a norma. C-114 continua R3, `apoiado` e condicional, agora a H1-a (a Proposição), H1-b (E), H2 e H3.
+- **O rito.** T-324 conferiu a prova (RC-T-324 `maior`, não bloqueante; OP-1066 `sem_desfecho`, porque Higham segue
+  não lido). T-325 reexecutou 44 nós reais sorteados com semente 325 (44 de 44 `true`) e redigiu a emenda; foi
+  devolvida uma vez (RC-T-325, três `maior`, resolvido) e aceita depois de RC-T-325-r2 `menor`. O integrador
+  aplicou a emenda e encerrou OP-1076.
+- **O que segue condicional.** (E) foi conferida só no ambiente de hoje, porque a rodada não registrou Node nem CPU;
+  a época do código das primeiras linhas do TSV segue não medida; 109 de 48438 nós theta foram reexecutados.
 
 O marco 1 precisa do arquivo C1000.9 do acervo DIMACS. Ele foi baixado em 2026-12-02 com autorização do Guilherme,
 para `dados/C1000.9.clq`, e conferido contra os 1000 vértices e as 450079 arestas publicados:

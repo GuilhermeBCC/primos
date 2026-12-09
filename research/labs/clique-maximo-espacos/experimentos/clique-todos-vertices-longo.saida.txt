@@ -1,0 +1,48 @@
+# leitura de todos os vertices em DIMACS e afins; orcamento 60s por metodo; Node v26.7.0
+
+## G(40,0.5) semente 1: n=40 arestas=399 densidade=0.5115
+  POR-E1 ok      nos=      15107 atualizacoes=       2868 cor=           0 tempo_ms=5.7
+  POR-E2 ok      nos=       4440 atualizacoes=       2868 cor=       10273 tempo_ms=3.2
+  T2     ok      nos=       1006 atualizacoes=       2133 cor=           0 tempo_ms=1.9
+  T3     ok      nos=        592 atualizacoes=        967 cor=        1697 tempo_ms=1.6
+  conferencia entre POR-E1, POR-E2, T2, T3: vertices com valores diferentes do POR-E1=0 cliques invalidos=0 | omega=7 vertices em clique maximo=11/40 M_v min/med/max=1/8.18/27 omega_v min=5
+
+## G(40,0.7) semente 2: n=40 arestas=535 densidade=0.6859
+  POR-E1 ok      nos=     242067 atualizacoes=       9038 cor=           0 tempo_ms=22.8
+  POR-E2 ok      nos=      18219 atualizacoes=       9038 cor=       70790 tempo_ms=7.5
+  T2     ok      nos=       3784 atualizacoes=      12434 cor=           0 tempo_ms=2.7
+  T3     ok      nos=       1632 atualizacoes=       2961 cor=        6370 tempo_ms=2.3
+  conferencia entre POR-E1, POR-E2, T2, T3: vertices com valores diferentes do POR-E1=0 cliques invalidos=0 | omega=10 vertices em clique maximo=15/40 M_v min/med/max=1/10.82/77 omega_v min=7
+
+## G(50,0.5) semente 3: n=50 arestas=615 densidade=0.5020
+  POR-E1 ok      nos=      42195 atualizacoes=       4682 cor=           0 tempo_ms=3.4
+  POR-E2 ok      nos=       8387 atualizacoes=       4682 cor=       24146 tempo_ms=2.3
+  T2     ok      nos=       2194 atualizacoes=       5203 cor=           0 tempo_ms=0.7
+  T3     ok      nos=       1263 atualizacoes=       2210 cor=        3790 tempo_ms=1.0
+  conferencia entre POR-E1, POR-E2, T2, T3: vertices com valores diferentes do POR-E1=0 cliques invalidos=0 | omega=8 vertices em clique maximo=9/50 M_v min/med/max=1/9.46/42 omega_v min=5
+
+## G(50,0.7) semente 4: n=50 arestas=819 densidade=0.6686
+  POR-E1 ok      nos=     698987 atualizacoes=      12609 cor=           0 tempo_ms=52.7
+  POR-E2 ok      nos=      35047 atualizacoes=      12609 cor=      168896 tempo_ms=11.4
+  T2     ok      nos=       9579 atualizacoes=      30624 cor=           0 tempo_ms=3.1
+  T3     ok      nos=       3497 atualizacoes=       5948 cor=       15188 tempo_ms=3.5
+  conferencia entre POR-E1, POR-E2, T2, T3: vertices com valores diferentes do POR-E1=0 cliques invalidos=0 | omega=10 vertices em clique maximo=34/50 M_v min/med/max=1/17.44/67 omega_v min=8
+
+## G(64,0.5) semente 5: n=64 arestas=1018 densidade=0.5050
+  POR-E1 ok      nos=     123053 atualizacoes=       9307 cor=           0 tempo_ms=8.4
+  POR-E2 ok      nos=      19358 atualizacoes=       9307 cor=       62546 tempo_ms=5.3
+  T2     ok      nos=       5925 atualizacoes=      14128 cor=           0 tempo_ms=1.2
+  T3     ok      nos=       2448 atualizacoes=       3058 cor=        9541 tempo_ms=1.4
+  conferencia entre POR-E1, POR-E2, T2, T3: vertices com valores diferentes do POR-E1=0 cliques invalidos=0 | omega=8 vertices em clique maximo=33/64 M_v min/med/max=1/10.81/57 omega_v min=6
+
+## johnson8-2-4: n=28 arestas=210 (tabela DIMACS citada de memoria: 210; bate) densidade=0.5556
+  POR-E2 ok      nos=       1764 atualizacoes=       1344 cor=        2100 tempo_ms=0.2
+  T2     ok      nos=        485 atualizacoes=        420 cor=           0 tempo_ms=0.3
+  T3     ok      nos=        425 atualizacoes=        420 cor=         664 tempo_ms=0.2
+  conferencia entre POR-E2, T2, T3: vertices com valores diferentes do POR-E2=0 cliques invalidos=0 | omega=4 vertices em clique maximo=28/28 M_v min/med/max=15/15.00/15 omega_v min=4
+
+## johnson8-4-4: n=70 arestas=1855 (tabela DIMACS citada de memoria: 1855; bate) densidade=0.7681
+  POR-E2 ok      nos=      70648 atualizacoes=      14800 cor=      769464 tempo_ms=42.8
+  T2     ok      nos=     272095 atualizacoes=     937020 cor=           0 tempo_ms=45.7
+  T3     ok      nos=       1308 atualizacoes=        750 cor=       21969 tempo_ms=2.0
+  conferencia entre POR-E2, T2, T3: vertices com valores diferentes do POR-E2=0 cliques invalidos=0 | omega=14 vertices em clique maximo=70/70 M_v min/med/max=6/6.00/6 omega_v min=14

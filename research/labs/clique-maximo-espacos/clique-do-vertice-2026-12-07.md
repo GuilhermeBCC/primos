@@ -331,8 +331,8 @@ s por método). As razões de tempo saíram de `awk` sobre a saída, nesta sess�
 ### 10a. As instâncias
 
 - **No repositório só há uma instância DIMACS**, o C1000.9 (`dados/C1000.9.clq`). Isso foi verificado com `find`
-  por `*.clq` e `*.dimacs` em `primos/` e nas pastas vizinhas, sem `node_modules`: 4 arquivos, dos quais 3 cópias do
-  C1000.9 e um grafo do próprio lab. As instâncias que o lab usou em novembro (brock, san) ficavam em pastas
+  por `*.clq` e `*.dimacs`, sem `node_modules`. Em `primos/` são 4 arquivos: 3 cópias do C1000.9 e um grafo do
+  próprio lab. Nas pastas vizinhas há só mais uma cópia do C1000.9, em `primos-teste-arq`. As instâncias que o lab usou em novembro (brock, san) ficavam em pastas
   temporárias de sessões passadas, que já não existem.
 - **As famílias hamming e johnson do DIMACS são definidas por fórmula** e foram geradas no script:
   - `hamming{b}-{d}`: palavras de `b` bits, com aresta quando a distância de Hamming é pelo menos `d`;
@@ -376,7 +376,8 @@ Tempo em ms. "—" quer dizer que passou de 60 s.
 **O que a tabela mostra:**
 
 1. **No DIMACS, T3 (maximais com corte de cores) é o método que escala.**
-   - Ganha de POR-E2 por 16.2 a 102.5 vezes nas instâncias densas.
+   - Ganha de POR-E2 por 16.2 a 102.5 vezes nas instâncias de densidade acima de 0.6, exceto o johnson16-2-4 (3.3 vezes,
+     item 3).
    - É o único que fecha o C1000.9 nos vértices 1 a 100 (4553.5 ms) e o hamming8-2 em 107.7 ms.
 2. **T2 (maximais sem corte) desaba nos grafos densos com estrutura.**
    - No hamming6-2 é 0.1 vez a velocidade de POR-E2; no hamming8-4, 0.6 vez; no hamming8-2, passa de 60 s.

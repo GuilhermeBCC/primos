@@ -1,0 +1,39 @@
+{
+  "raiz": "C:\\Users\\guilh\\projects\\javascript\\primos",
+  "original_1": {
+    "ok": true,
+    "issues": 0,
+    "avisos": 19,
+    "files": 10013,
+    "ids": 10211,
+    "externos": 218,
+    "ms": 6791
+  },
+  "patch": {
+    "ok": true,
+    "issues": 0,
+    "avisos": 19,
+    "files": 10013,
+    "ids": 10211,
+    "externos": 218,
+    "ms": 4615
+  },
+  "original_2": {
+    "ok": true,
+    "issues": 0,
+    "avisos": 19,
+    "files": 10013,
+    "ids": 10211,
+    "externos": 218,
+    "ms": 3711
+  },
+  "issues_so_no_original": [],
+  "issues_so_no_patch": [],
+  "avisos_so_no_original": [],
+  "avisos_so_no_patch": [],
+  "deriva_entre_as_duas_corridas_do_original": {
+    "issues": 0,
+    "files": 0
+  },
+  "diferenca_nula": true
+}

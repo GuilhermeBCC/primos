@@ -1,0 +1,14 @@
+{
+  "F1 forja completa (ok:true, digesto recalculado)": [],
+  "F2 forja sem recalcular o digesto": [
+    "research/evidencias/brain/C-900/evidencia.md: verificacao_formal: o .lean mudou depois da verificacao: sha256 em disco ded192475badd2186cca491977e7f86ce6022703ba365c046ad6a91c5d06fc30 difere do gravado d3083c995331ff3706ace964c6ca13e55cc18bd1b33f564a8320fe6336574026; rode npm run lean:verificar"
+  ],
+  "F3 forja com sorryAx na lista": [
+    "research/evidencias/brain/C-900/evidencia.md: verificacao_formal: a lista de axiomas inclui sorryAx: a prova usa sorry"
+  ],
+  "F4 verificacao.json honesto capturado de lean:controle": [
+    "research/evidencias/brain/C-900/evidencia.md: verificacao_formal: consta em lean/verificacao.json com ok:false (fonte contem sorry; axioma fora da lista permitida: sorryAx)",
+    "research/evidencias/brain/C-900/evidencia.md: verificacao_formal: a lista de axiomas inclui sorryAx: a prova usa sorry"
+  ]
+}
+F1 passa sem issue: true  (limite: a conferencia le o artefato gravado, nao compila)

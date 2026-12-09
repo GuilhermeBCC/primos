@@ -1,0 +1,1 @@
+{"root":"C:/Users/guilh/AppData/Local/Temp/claude/s/093737719957/scratchpad/t326-ensaio","issues":[],"ok":true,"conferidas":35,"faltando":0}

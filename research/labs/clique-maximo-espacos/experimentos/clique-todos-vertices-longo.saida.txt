@@ -46,3 +46,56 @@
   T2     ok      nos=     272095 atualizacoes=     937020 cor=           0 tempo_ms=45.7
   T3     ok      nos=       1308 atualizacoes=        750 cor=       21969 tempo_ms=2.0
   conferencia entre POR-E2, T2, T3: vertices com valores diferentes do POR-E2=0 cliques invalidos=0 | omega=14 vertices em clique maximo=70/70 M_v min/med/max=6/6.00/6 omega_v min=14
+
+## johnson16-2-4: n=120 arestas=5460 (tabela DIMACS citada de memoria: 5460; bate) densidade=0.7647
+  POR-E2 ok      nos=   88925280 atualizacoes=  113515920 cor=   159106080 tempo_ms=17510.6
+  T2     ok      nos=   14158473 atualizacoes=   16216200 cor=           0 tempo_ms=3896.4
+  T3     ok      nos=   10654413 atualizacoes=   16216200 cor=    22416912 tempo_ms=5363.1
+  conferencia entre POR-E2, T2, T3: vertices com valores diferentes do POR-E2=0 cliques invalidos=0 | omega=8 vertices em clique maximo=120/120 M_v min/med/max=135135/135135.00/135135 omega_v min=8
+
+## hamming6-2: n=64 arestas=1824 (tabela DIMACS citada de memoria: 1824; bate) densidade=0.9048
+  POR-E2 ok      nos=      22735 atualizacoes=      33096 cor=      555202 tempo_ms=33.7
+  T2     ok      nos=    3083829 atualizacoes=   21215744 cor=           0 tempo_ms=466.5
+  T3     ok      nos=        122 atualizacoes=        118 cor=        3328 tempo_ms=1.2
+  conferencia entre POR-E2, T2, T3: vertices com valores diferentes do POR-E2=0 cliques invalidos=0 | omega=32 vertices em clique maximo=64/64 M_v min/med/max=1/1.00/1 omega_v min=32
+
+## hamming6-4: n=64 arestas=704 (tabela DIMACS citada de memoria: 704; bate) densidade=0.3492
+  POR-E2 ok      nos=       4432 atualizacoes=       3082 cor=        5248 tempo_ms=0.6
+  T2     ok      nos=       1360 atualizacoes=       1408 cor=           0 tempo_ms=0.3
+  T3     ok      nos=       1039 atualizacoes=       1304 cor=        1755 tempo_ms=1.7
+  conferencia entre POR-E2, T2, T3: vertices com valores diferentes do POR-E2=0 cliques invalidos=0 | omega=4 vertices em clique maximo=64/64 M_v min/med/max=15/15.00/15 omega_v min=4
+
+## hamming8-4: n=256 arestas=20864 (tabela DIMACS citada de memoria: 20864; bate) densidade=0.6392
+  POR-E2 ok      nos=   12632949 atualizacoes=     364800 cor=   199609027 tempo_ms=11490.4
+  T2     ok      nos=   94633962 atualizacoes=  395463680 cor=           0 tempo_ms=20754.8
+  T3     ok      nos=     248090 atualizacoes=      18240 cor=     6781700 tempo_ms=426.5
+  conferencia entre POR-E2, T2, T3: vertices com valores diferentes do POR-E2=0 cliques invalidos=0 | omega=16 vertices em clique maximo=256/256 M_v min/med/max=30/30.00/30 omega_v min=16
+
+## hamming8-2: n=256 arestas=31616 (tabela DIMACS citada de memoria: 31616; bate) densidade=0.9686
+  POR-E2 ok      nos=    1410569 atualizacoes=    2109568 cor=   179867196 tempo_ms=11038.3
+  T2     excedeu 60s (nos ate ali=117996544)
+  T3     ok      nos=        504 atualizacoes=        498 cor=       61293 tempo_ms=107.7
+  conferencia entre POR-E2, T3: vertices com valores diferentes do POR-E2=0 cliques invalidos=0 | omega=128 vertices em clique maximo=256/256 M_v min/med/max=1/1.00/1 omega_v min=128
+
+## C1000.9 induzido em 1..50: n=50 arestas=1109 densidade=0.9053
+  POR-E2 ok      nos=     361400 atualizacoes=     170637 cor=     3983576 tempo_ms=304.3
+  T2     ok      nos=     195168 atualizacoes=    1325953 cor=           0 tempo_ms=56.8
+  T3     ok      nos=      14320 atualizacoes=      26194 cor=      119682 tempo_ms=18.8
+  conferencia entre POR-E2, T2, T3: vertices com valores diferentes do POR-E2=0 cliques invalidos=0 | omega=21 vertices em clique maximo=30/50 M_v min/med/max=1/67.42/364 omega_v min=20
+
+## C1000.9 induzido em 1..75: n=75 arestas=2484 densidade=0.8951
+  POR-E2 ok      nos=    9544899 atualizacoes=     729696 cor=   160302888 tempo_ms=22035.3
+  T2     ok      nos=   12104337 atualizacoes=   94104411 cor=           0 tempo_ms=4768.9
+  T3     ok      nos=     241633 atualizacoes=      82742 cor=     3374565 tempo_ms=443.0
+  conferencia entre POR-E2, T2, T3: vertices com valores diferentes do POR-E2=0 cliques invalidos=0 | omega=25 vertices em clique maximo=57/75 M_v min/med/max=1/47.27/425 omega_v min=23
+
+## C1000.9 induzido em 1..100: n=100 arestas=4428 densidade=0.8945
+  POR-E2 excedeu 60s (nos ate ali=23792640)
+  T2     excedeu 60s (nos ate ali=159700992)
+  T3     ok      nos=    1928795 atualizacoes=     308259 cor=    38451054 tempo_ms=4553.5
+  conferencia entre T3: vertices com valores diferentes do T3=0 cliques invalidos=0 | omega=30 vertices em clique maximo=50/100 M_v min/med/max=1/48.93/629 omega_v min=27
+
+## C1000.9 induzido em 1..150: n=150 arestas=10018 densidade=0.8965
+  POR-E2 excedeu 60s (nos ate ali=17857536)
+  T2     excedeu 60s (nos ate ali=140698624)
+  T3     excedeu 60s (nos ate ali=16131072)

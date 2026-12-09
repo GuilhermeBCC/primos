@@ -319,3 +319,96 @@ Ler vértice por vértice só compensa quando se quer um vértice só.
 - **Atalho 4** (§5): pular os vértices cujo grau mais 1 não alcança o melhor `ω` já visto. Isso só serve quando se
   quer o clique máximo do grafo e não o de cada vértice.
 - **Testar em instâncias DIMACS** de `n` maior, o que exige trocar a máscara de 32 bits por um conjunto de bits longo.
+
+## 10. Em instâncias DIMACS, com conjunto de bits longo (2026-12-09)
+
+**Pedido do Guilherme em chat (2026-12-09):** *"Sim, DIMACS"*.
+
+**Fonte de todo número desta seção:** `experimentos/clique-todos-vertices-longo.js`, Node `v26.7.0`, saída em
+`experimentos/clique-todos-vertices-longo.saida.txt` (comando `node clique-todos-vertices-longo.js 60`: orçamento de 60
+s por método). As razões de tempo saíram de `awk` sobre a saída, nesta sessão.
+
+### 10a. As instâncias
+
+- **No repositório só há uma instância DIMACS**, o C1000.9 (`dados/C1000.9.clq`). Isso foi verificado com `find`
+  por `*.clq` e `*.dimacs` em `primos/` e nas pastas vizinhas, sem `node_modules`: 4 arquivos, dos quais 3 cópias do
+  C1000.9 e um grafo do próprio lab. As instâncias que o lab usou em novembro (brock, san) ficavam em pastas
+  temporárias de sessões passadas, que já não existem.
+- **As famílias hamming e johnson do DIMACS são definidas por fórmula** e foram geradas no script:
+  - `hamming{b}-{d}`: palavras de `b` bits, com aresta quando a distância de Hamming é pelo menos `d`;
+  - `johnson{n}-{w}-{d}`: subconjuntos de `w` elementos de `{1..n}`, com a mesma regra sobre os indicadores.
+
+  O número de arestas das 7 geradas bate com a tabela do DIMACS `[relato: tabela citada de memória]`: 210, 1855, 5460,
+  1824, 704, 20864 e 31616. O `ω` medido também bate com o publicado: 4, 14, 8, 32, 4, 16 e 128 `[relato: citado de
+  memória]`.
+- **Pedaços do C1000.9:** os subgrafos induzidos nos vértices 1 a `m`, com `m ∈ {50, 75, 100, 150}`. **Não** são
+  instâncias DIMACS.
+- **Controle da versão longa:** `G(n, p)` com `n` de 40 a 64 (mais de uma palavra de 32 bits), contra POR-E1 sem cota.
+
+### 10b. Conferência
+
+- Em 15 das 16 instâncias, todos os métodos que terminaram deram os mesmos valores em todo vértice: `ω_v`, `M_v` e
+  `h_v(w)`. Todo clique devolvido é válido. A 16ª, o C1000.9 nos vértices 1 a 150, não teve método que terminasse.
+- **Controle exato no johnson.**
+  - Em `johnson16-2-4` a aresta é "pares disjuntos", então um clique máximo é um emparelhamento perfeito de `K_16`.
+  - Os que contêm um par fixo são `13!! = 135135`, conta de `node -e` nesta sessão, e o `M_v` medido em todo vértice
+    é 135135.
+  - Em `johnson8-2-4`, `5!! = 15` e `M_v = 15`.
+
+### 10c. Resultado
+
+Tempo em ms. "—" quer dizer que passou de 60 s.
+
+| instância | n | densidade | ω | M_v médio | POR-E2 | T2 | T3 | POR-E2 ÷ T3 |
+|---|---|---|---|---|---|---|---|---|
+| johnson8-2-4 | 28 | 0.5556 | 4 | 15 | 0.2 | 0.3 | 0.2 | 1.0 |
+| johnson8-4-4 | 70 | 0.7681 | 14 | 6 | 42.8 | 45.7 | 2.0 | 21.4 |
+| johnson16-2-4 | 120 | 0.7647 | 8 | 135135 | 17510.6 | 3896.4 | 5363.1 | 3.3 |
+| hamming6-2 | 64 | 0.9048 | 32 | 1 | 33.7 | 466.5 | 1.2 | 28.1 |
+| hamming6-4 | 64 | 0.3492 | 4 | 15 | 0.6 | 0.3 | 1.7 | 0.4 |
+| hamming8-4 | 256 | 0.6392 | 16 | 30 | 11490.4 | 20754.8 | 426.5 | 26.9 |
+| hamming8-2 | 256 | 0.9686 | 128 | 1 | 11038.3 | — | 107.7 | 102.5 |
+| C1000.9 em 1..50 | 50 | 0.9053 | 21 | 67.42 | 304.3 | 56.8 | 18.8 | 16.2 |
+| C1000.9 em 1..75 | 75 | 0.8951 | 25 | 47.27 | 22035.3 | 4768.9 | 443.0 | 49.7 |
+| C1000.9 em 1..100 | 100 | 0.8945 | 30 | 48.93 | — | — | 4553.5 | — |
+| C1000.9 em 1..150 | 150 | 0.8965 | — | — | — | — | — | — |
+
+**O que a tabela mostra:**
+
+1. **No DIMACS, T3 (maximais com corte de cores) é o método que escala.**
+   - Ganha de POR-E2 por 16.2 a 102.5 vezes nas instâncias densas.
+   - É o único que fecha o C1000.9 nos vértices 1 a 100 (4553.5 ms) e o hamming8-2 em 107.7 ms.
+2. **T2 (maximais sem corte) desaba nos grafos densos com estrutura.**
+   - No hamming6-2 é 0.1 vez a velocidade de POR-E2; no hamming8-4, 0.6 vez; no hamming8-2, passa de 60 s.
+   - Esses grafos têm muito mais cliques maximais do que máximos. No hamming6-2, T2 fez 21215744 atualizações para
+     achar 1 clique máximo por vértice.
+   - Isso corrige a regra prática da §9 `[juízo]`: lá, nos aleatórios de `n ≤ 30`, T2 ganhava até a densidade 0.5.
+3. **Quando todo maximal é máximo, o corte não tem o que cortar.**
+   - É o caso do johnson16-2-4: todo emparelhamento maximal de `K_16` é perfeito, porque se dois vértices sobrassem o
+     par deles entraria.
+   - Ali T2 ganha de T3 (3896.4 contra 5363.1 ms), e a contagem dos 135135 empates por vértice é o custo inevitável.
+4. **No esparso nada disso paga.** No hamming6-4 (densidade 0.3492), T3 é o mais lento (1.7 ms contra 0.3 de T2).
+5. **O limite é contar os empates.**
+   - No C1000.9 nos vértices 1 a 150, nenhum método terminou em 60 s.
+   - Os valores `h_v(w)` e `M_v` exigem contar **todos** os cliques máximos de cada vértice, e o `M_v` médio já é
+     48.93 nos vértices 1 a 100.
+   - Ler o C1000.9 inteiro (n = 1000) assim está fora de alcance `[juízo]`.
+
+**Regra prática revista** `[juízo]`: T3 por padrão; T2 só quando quase todo maximal é máximo (como no johnson) ou em
+grafo esparso.
+
+### 10d. O que isto diz para o alvo do lab
+
+- O alvo da fronteira é um **teto** para `ω(C1000.9)`, e teto não precisa de `M_v` nem de `h_v(w)`: precisa só provar
+  que nenhum clique passa de um tamanho.
+- A parte cara medida aqui, contar os empates, é justamente a que o teto dispensa. A leitura por valores serve para
+  descrever **onde** estão os cliques máximos, não para certificar `ω` `[juízo]`.
+- Nada aqui move um número da fronteira: é instrumento.
+
+### 10e. Limites
+
+- As outras famílias DIMACS (brock, san, p_hat, keller, MANN, C125.9 e outras) não estão no repositório. Testá-las exige
+  baixar os arquivos, o que pede autorização.
+- Os números de arestas e os `ω` publicados foram citados de memória. A coincidência nas 7 instâncias geradas é
+  evidência de que a fórmula está certa, mas a tabela não foi lida nesta sessão.
+- Uma rodada por instância. O tempo inclui as alocações do conjunto de bits feito em JS.

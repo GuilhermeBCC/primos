@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aberta
+estado: encerrada
 origem: RC-T-281 achado 1; T-281 propostas.md #1
 criado_em: 2026-10-31
-atualizado_em: 2026-10-31
+atualizado_em: 2026-12-09
 ---
 
 # OP-966 — Teste do indice de pareceres nao prende a janela racy: variante sem janela devolve parecer velho em 131 de 2000 reescritas

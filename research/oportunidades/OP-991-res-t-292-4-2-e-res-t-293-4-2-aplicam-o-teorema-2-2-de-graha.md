@@ -5,12 +5,12 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aberta
+estado: encerrada
 origem: T-294
 destino: lab
 papel_alvo: agente-cientifico
 criado_em: 2026-11-23
-atualizado_em: 2026-11-23
+atualizado_em: 2026-12-09
 ---
 
 # OP-991 — RES-T-292 4.2 e RES-T-293 4.2 aplicam o Teorema 2.2 de Graham-Kolesnik a (A/m,B/m] com extremos nao inteiros, e G-K 2.1 supoe a e b inteiros; conserto (floor,floor] e identidade, sem efeito em expoente

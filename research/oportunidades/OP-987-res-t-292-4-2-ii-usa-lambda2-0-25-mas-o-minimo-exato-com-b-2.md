@@ -5,12 +5,12 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: encerrada
 origem: T-293
 destino: lab
 papel_alvo: agente-cientifico
 criado_em: 2026-11-23
-atualizado_em: 2026-11-23
+atualizado_em: 2026-12-09
 ---
 
 # OP-987 — RES-T-292 4.2(ii) usa lambda2=0,25 mas o minimo exato com B=2,001D e 0,24963; RES-T-293 Lema C tem passo Soma 1/a <= 1,1A falso em A=1,5 (1,111A): constantes, sem efeito em expoente

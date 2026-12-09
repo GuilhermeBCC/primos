@@ -4,12 +4,12 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: pesquisa
-estado: aberta
+estado: encerrada
 origem: research/avaliacoes/arxiv-labs-2026-11-24/varredura.md secao 2; lido so pelo abstract
 destino: lab
 papel_alvo: agente-cientifico
 criado_em: 2026-11-24
-atualizado_em: 2026-11-24
+atualizado_em: 2026-12-09
 ---
 
 # OP-996 — Lab clique: comparar a escada de filtros com o (k,omega^u)-core/truss de Krpan-Povh (arXiv:2607.11726)

@@ -12,7 +12,7 @@ atualizado_em: 2026-12-09
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 1077.
+Total: 1078.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -74,6 +74,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-1078 | `defeito` | aberta | — | T-325, sub-integ-w, 2026-12-08 | 2026-12-08 | [[research/oportunidades/OP-1078-despertar-reservar-de-integrador-sobre-tarefa-em-resultado-e]] |
 | OP-1079 | `defeito` | aberta | — | OP-920; revisor-integrador-enc-1209-A, 2026-12-09; research/governanca/FLUXO.md §10 | 2026-12-09 | [[research/oportunidades/OP-1079-fluxo-md-10-nao-diz-o-papel-da-tarefa-aplicar-nota-em-artigo]] |
 | OP-1080 | `pesquisa` | aberta | — | OP-977; revisor-integrador-enc-1209-B, 2026-12-09; research/labs/crivagem-kummer-altas-dimensoes/expoente-squarefree-2026-11-22.md | 2026-12-09 | [[research/oportunidades/OP-1080-avaliar-o-criterio-a-de-encerramento-do-lab-crivagem-kummer-]] |
+| OP-1081 | `defeito` | aberta | — | T-326 proposta 1 confirmada por sub-arq-c (RC-T-326) | 2026-12-09 | [[research/oportunidades/OP-1081-o-digesto-sha256-lean-cobre-so-o-lean-do-modulo-nao-os-modul]] |
 | OP-826 | `defeito` | aberta | — | T-216 (varredura ampla, tabelas/v0-menos-v2.md) | 2026-10-04 | [[research/oportunidades/OP-826-portao-precedencia-js-normalizar-troca-letra-grega-pelo-nome]] |
 | OP-827 | `defeito` | aberta | — | T-217 (agente-3, zelador, 2026-10-04), passo (3) das Instrucoes; Z-091 item OP-408 | 2026-10-04 | [[research/oportunidades/OP-827-op-408-esta-aceita-com-o-criterio-de-morte-disparado-pela-le]] |
 | OP-828 | `defeito` | aberta | — | Z-092, promovido por agente-3 (zelador) em T-217, 2026-10-04 | 2026-10-04 | [[research/oportunidades/OP-828-o-ato-aceita-encerrada-que-t-217-escreve-para-o-revisor-inte]] |

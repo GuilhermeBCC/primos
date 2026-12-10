@@ -21,10 +21,13 @@
 // Cada metodo tem orcamento de tempo (ORC segundos); se passa, a linha diz "excedeu" e o metodo nao entra na conferencia.
 // Conferencia: entre os metodos que terminaram, omega_v, M_v e h_v iguais em todo vertice, e cada clique devolvido e
 // clique, contem v e tem omega_v vertices.
-// Uso: node clique-todos-vertices-longo.js [ORC=60]
+//  - (2026-12-09) instancias DIMACS baixadas da COLOR04 para dados/ (C125.9, brock200_2, brock200_4, keller4,
+//    p_hat300-1), cada uma com sidecar .meta.md e sha256.
+// Uso: node clique-todos-vertices-longo.js [ORC=60] [secoes=todas|baixadas]
+//      "baixadas" roda so as instancias baixadas (saida em clique-todos-vertices-longo-baixadas.saida.txt).
 
 const fs = require('fs'), path = require('path');
-const ORC = +(process.argv[2] ?? 60);
+const ORC = +(process.argv[2] ?? 60), SECOES = process.argv[3] ?? 'todas';
 const pop32 = x => { x = x - ((x >>> 1) & 0x55555555); x = (x & 0x33333333) + ((x >>> 2) & 0x33333333); return (((x + (x >>> 4)) & 0x0F0F0F0F) * 0x01010101) >>> 24; };
 function rng(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 
@@ -48,6 +51,7 @@ function grafo(n, arestas) { W = Math.ceil(n / 32); const adj = Array.from({ len
 function hamming(b, d) { const n = 1 << b, A = []; for (let x = 0; x < n; x++) for (let y = x + 1; y < n; y++) if (pop32(x ^ y) >= d) A.push([x, y]); return { n, A }; }
 function johnson(nn, w, d) { const V = []; for (let m = 0; m < (1 << nn); m++) if (pop32(m) === w) V.push(m); const A = []; for (let i = 0; i < V.length; i++) for (let k = i + 1; k < V.length; k++) if (pop32(V[i] ^ V[k]) >= d) A.push([i, k]); return { n: V.length, A }; }
 function gnp(n, p, seed) { const r = rng(seed), A = []; for (let u = 0; u < n; u++) for (let v = u + 1; v < n; v++) if (r() < p) A.push([u, v]); return { n, A }; }
+function clq(nome) { const txt = fs.readFileSync(path.join(__dirname, '..', 'dados', nome + '.clq'), 'utf8'), A = []; let n = 0; for (const l of txt.split(/\r?\n/)) { const t = l.trim().split(/\s+/); if (t[0] === 'p') n = +t[2]; else if (t[0] === 'e') A.push([+t[1] - 1, +t[2] - 1]); } return { n, A }; }
 function c1000(m) { const txt = fs.readFileSync(path.join(__dirname, '..', 'dados', 'C1000.9.clq'), 'utf8'), A = []; for (const l of txt.split('\n')) if (l[0] === 'e') { const [, a, b] = l.trim().split(/\s+/); const u = +a - 1, v = +b - 1; if (u < m && v < m) A.push([u, v]); } return { n: m, A }; }
 
 // ---------- contadores e orcamento
@@ -129,6 +133,10 @@ function roda(nome, G, publicado, metodos) {
 
 console.log(`# leitura de todos os vertices em DIMACS e afins; orcamento ${ORC}s por metodo; Node ${process.version}`);
 const todos = [['POR-E2', a => porVertice(a, true)], ['T2', a => T(a, false)], ['T3', a => T(a, true)]];
+if (SECOES === 'baixadas') {
+  for (const nome of ['p_hat300-1', 'brock200_2', 'keller4', 'brock200_4', 'C125.9']) roda(nome + ' (dados/)', clq(nome), null, todos);
+  process.exit(0);
+}
 // 1) conferencia da versao longa contra POR-E1 (sem cota) em G(n,p) com mais de uma palavra
 for (const [n, p, s] of [[40, 0.5, 1], [40, 0.7, 2], [50, 0.5, 3], [50, 0.7, 4], [64, 0.5, 5]]) roda(`G(${n},${p}) semente ${s}`, gnp(n, p, s), null, [['POR-E1', a => porVertice(a, false)], ...todos]);
 // 2) DIMACS por formula

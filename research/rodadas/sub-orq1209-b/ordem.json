@@ -1,0 +1,111 @@
+{
+  "ator": "sub-orq1209-b",
+  "servida_em": "2026-12-10T00:46:40.702Z",
+  "reserva_pendente": {
+    "tarefa": "T-327",
+    "codigo": "PROPOSTAS_PENDENTES",
+    "expira_em": "2026-12-10T01:16:40.702Z"
+  },
+  "ordem": {
+    "tarefa": "T-327",
+    "titulo": "estado arquivada para oportunidade aceita obsoleta (aceita -> arquivada)",
+    "papel": "revisor-critico",
+    "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
+    "pasta": "research/tarefas/T-327",
+    "estado_atual": "resultado_entregue",
+    "proximo_estado": "em_revisao",
+    "porque": "entrega aguardando parecer de merito; fechar o que ja foi feito vem antes de comecar o proximo",
+    "ator": "sub-orq1209-b",
+    "oportunidades": [
+      {
+        "id": "OP-838",
+        "arquivo": "research/oportunidades/OP-838-o-residuo-afim-sugerido-por-rc-t-124-como-alternativa-mais-f.md",
+        "titulo": "o residuo afim sugerido por RC-T-124 como alternativa mais forte a Q1 detecta curvatura: curva monotona concava tem extremo interior no residuo por construcao, e o nulo N1 reproduz o extremo nas oito curvas informativas de P25; a forma que remove a curvatura e medida menos <N1>, nao medida menos reta",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-840",
+        "arquivo": "research/oportunidades/OP-840-o-piso-de-deteccao-21-55-de-res-t-124-sec-9-bis-1-e-13-e-o-d.md",
+        "titulo": "o piso de deteccao 21,55 % de RES-T-124 sec. 9-bis.1 e 13 e o da leitura de minimo LOCAL, mas a regra dos dois conjuntos implementada (extremos(), argmin global) tem piso 35,75 % na primaria e so detecta mergulho em k = 3 a partir de 85,75 %",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-100",
+        "arquivo": "research/oportunidades/OP-1004-validar-js-nao-confere-se-o-alvo-wikilink-do-front-matter-de.md",
+        "titulo": "validar.js nao confere se o alvo (wikilink) do front matter de um dossie resolve",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-100",
+        "arquivo": "research/oportunidades/OP-1007-a-guarda-de-claim-nativo-nao-detecta-falsificacao-coerente-d.md",
+        "titulo": "A guarda de claim nativo nao detecta falsificacao coerente de evento e parecer",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-101",
+        "arquivo": "research/oportunidades/OP-1016-guarda-d-confere-so-a-presenca-de-rascunho-sha256-e-aceita-c.md",
+        "titulo": "guarda (d) confere so a presenca de rascunho_sha256 e aceita campo de proveniencia com valor vazio (chave sem valor vira {} truthy)",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-102",
+        "arquivo": "research/oportunidades/OP-1021-planejar-js-criar-nao-grava-o-vinculo-op-tarefa-no-evento-ta.md",
+        "titulo": "planejar.js --criar nao grava o vinculo OP->tarefa no evento tarefa.criada, entao a guarda de tarefa em curso de create --oportunidade nao ve a rota do planejador",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-102",
+        "arquivo": "research/oportunidades/OP-1022-create-oportunidade-grava-papel-planejador-fixo-e-aceita-pel.md",
+        "titulo": "create --oportunidade grava papel planejador fixo e 'Aceita pelo planejador' mesmo quando quem cria e outro, sem --papel nem portao de parecer",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-102",
+        "arquivo": "research/oportunidades/OP-1023-tarefa-criada-com-marca-de-op-incompleta-corte-entre-evento-.md",
+        "titulo": "tarefa criada com marca de OP incompleta (corte entre evento e escrita da OP) nao tem comando de reparo",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-102",
+        "arquivo": "research/oportunidades/OP-1026-parecer-com-criterio-de-morte-disparado-severidade-bloqueant.md",
+        "titulo": "Parecer com criterio de morte disparado: severidade bloqueante ou maior nao esta decidida em norma, e o autor rebaixou o proprio parecer de T-310 antes do portao sem regra que o autorize ou proiba",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-103",
+        "arquivo": "research/oportunidades/OP-1034-a-catraca-de-nivel-3-aceita-enfraquecimento-por-adicao-nas-q.md",
+        "titulo": "a catraca de nivel 3 aceita enfraquecimento por adicao nas quatro condicoes da barra e na lista do dono: 14 edicoes aditivas passaram em copia (T-316)",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-103",
+        "arquivo": "research/oportunidades/OP-1037-quem-confere-conferir-conferircorpos-digestodoscorpos-janela.md",
+        "titulo": "quem confere (conferir, conferirCorpos, digestoDosCorpos, janelaDe, normalizar) nao tem digesto de corpo: o laco de reescrever o conferidor continua so por quorum (T-317)",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-103",
+        "arquivo": "research/oportunidades/OP-1038-extrair-declaracao-js-js-trunca-function-com-chaves-em-param.md",
+        "titulo": "extrair-declaracao-js.js trunca function com chaves em parametro padrao: linhagensDaTarefa sai com 55 caracteres (T-317)",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      }
+    ],
+    "oportunidades_omitidas": {
+      "quantas": 52,
+      "de": 64,
+      "criterio": "as que nomeiam a tarefa no titulo primeiro, depois as declaradas em 'papel_alvo' e por fim as por mencao; ID crescente dentro de cada grupo. Teto de 12",
+      "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo revisor-critico --estado aberta"
+    },
+    "reserva_recusada": {
+      "codigo": "PROPOSTAS_PENDENTES",
+      "estado_alvo": "em_revisao",
+      "motivo": "5 proposta(s) sem decisao em research/tarefas/T-327/outbox/propostas.md. Rode 'node research/ferramentas/propor.js confirmar --task-dir C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-327 --ator <voce>' antes de revisar."
+    }
+  },
+  "recusadas": [
+    {
+      "id": "T-327",
+      "motivo": "reserva de 'em_revisao' recusada (PROPOSTAS_PENDENTES): 5 proposta(s) sem decisao em research/tarefas/T-327/outbox/propostas.md. Rode 'node research/ferramentas/propor.js confirmar --task-dir C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-327 --ator <voce>' antes de revisar."
+    }
+  ]
+}

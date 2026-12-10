@@ -1,0 +1,27 @@
+---
+id: bundle:2987c074-161a-4458-b30b-88a9c52159d8:instrucoes
+tipo_documento: operacao.briefing
+estado_documental: final
+autoria: Guilherme Farias Lima
+gerado_por: planejador
+bundle_id: bundle:2987c074-161a-4458-b30b-88a9c52159d8
+---
+
+# Instrucoes
+
+Das OPs em estado `aceita`, arquivar com `node research/ferramentas/oportunidades.js arquivar --id OP-NNN --motivo "<...>" --papel planejador` SO as cujo alvo ou premissa deixou de existir ou foi superada, e deixar `aceita` as demais. Candidatas (RELATO de research/avaliacoes/revisao-op-aceitas-2026-12-09/nota.md, nao prova): OP-145 OP-160 OP-161 OP-162 OP-163 OP-171 OP-182 OP-246 OP-260 OP-293 OP-296 OP-297 OP-299 OP-300 OP-329 OP-340 OP-438 OP-450 OP-488 OP-491 OP-493 OP-499 OP-500 OP-503 OP-504 OP-505 OP-512 OP-516 OP-517 OP-520 OP-565 OP-617 OP-776 (33). Para CADA uma: refazer a verificacao com comando (ler a OP e o .log.md; conferir que o arquivo, script, documento ou norma que ela nomeia nao existe mais ou foi superado; grep com -i -E, NUNCA -i -F; afirmacao de ausencia cita comando, motor, denominador e controle positivo, AGENTS.md 2.10); so entao arquivar, com --motivo que NOMEIA o que mudou e o comando que ator distinto reexecuta (min 20 caracteres, escreva o motivo de verdade). EXCLUIR e deixar aceita: (a) toda OP citada em tarefa.md ou eventos/ de tarefa que nao esteja em estado terminal (concluida, falhou, cancelada) — conte eventos/, nao so tarefa.md (T-104 esta bloqueada por OP-576 e isso so aparece em eventos/000016); (b) toda OP que seja a causa de bloqueio (campo oportunidade: do evento de bloqueada) de tarefa viva. Se a verificacao nao provar a obsolescencia, NAO arquive e escreva a duvida. Zero arquivadas e resultado, nao erro. Nao arquive OP fora das 33. Nao edite .md de OP a mao. NAO FACA: tocar em research/tarefas/T-325, T-328 ou tarefa de outra sessao; git add/commit/stash/checkout; editar AGENTS.md, catraca-normativa.js, validar.js ou oportunidades.js; transicionar em nome de outro ator; promover claim; escrever em fontes-legadas/ (nem em legacy/, raiz chamada obsidian/ ate 2026-08-18). ENTREGA: outbox/resultado.md com (1) tabela de 33 linhas (arquivada | mantida aceita), motivo em uma frase, comando que prova e saida resumida; (2) censo de tarefas vivas (comando e saida); (3) lista das excluidas por tarefa viva; (4) leitura honesta das duvidas. Numero cita o comando que o produziu; o que veio so de leitura se escreve como leitura (2.10). DESVIO DECLARADO DO ISOLAMENTO: o criterio de aceitacao exige comando reexecutavel por ator distinto sobre o repositorio vivo (git ls-files, git grep, find, censo de tarefas), logo o executor le o repositorio vivo alem do bundle para MEDIR e registra no resultado cada comando; o bundle congela so o que se julga (as 33 OPs e seus historicos, a nota de triagem, a norma e o papel). Se o papel ou a ferramenta nao permitir arquivar a partir da execucao, nao contornar: entregar na outbox a lista de arquivacoes propostas com motivo e comando, dizer a porta que recusou e parar.
+
+## Equivalencias de caminhos legados
+
+- `legacy/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_fast.cpp` -> `fontes-legadas/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_fast.cpp` (sha256 `4a367ad3ab25bb4bfd5e8ddf55ed68ff60121aa396b65d912eac54a692d48e7e`)
+- `legacy/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md` -> `fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md` (sha256 `1cb0139d06fa6aad65565262851fd03428db5a42f83925e00e4cd4b072a69bb6`)
+- `legacy/brain/pesquisas/primos_curva_eliptica/R3_ZEROS_LE_12528a1.md` -> `fontes-legadas/brain/pesquisas/primos_curva_eliptica/R3_ZEROS_LE_12528a1.md` (sha256 `fe29a7802258657a77ac93662557b84a3096d041e646c4bb4e9fa0b917e62d35`)
+- `legacy/brain/pesquisas/primos_curva_eliptica/resultados/resultados_m2_ec_2026-05-14.md` -> `fontes-legadas/brain/pesquisas/primos_curva_eliptica/resultados/resultados_m2_ec_2026-05-14.md` (sha256 `3bcd27e773f61a61513d76a78b0ad639e151c5a6ae16daa219c0739edc8fd9c8`)
+- `legacy/brain/pesquisas/primos_curva_eliptica/resultados/resultados_m2_ec_2026-05-16.md` -> `fontes-legadas/brain/pesquisas/primos_curva_eliptica/resultados/resultados_m2_ec_2026-05-16.md` (sha256 `26ed0e49ac92aa1729288bbd3170e08abdc93c188f5ec87a511ca18715a4d2ae`)
+- `legacy/brain/REGISTRY.md` -> `fontes-legadas/brain/REGISTRY.md` (sha256 `c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26`)
+
+Afirmacao sobre o estado do repositorio nomeia o comando que a produziu (AGENTS.md 2.10): o script que rodou, o grep, o teste que passou. Se veio de LER e nao de RODAR, escreva como leitura ('lendo X, parece que...'). Isso vale para o que voce apresenta como fato — o que um arquivo contem, o que uma ferramenta faz, se algo existe, se um defeito reproduz —, nao para juizo nem para hipotese declarada. Afirmacao sem comando e nao-verificada e nao sustenta conclusao.
+
+Se o criterio de morte disparar durante a execucao, o executor NAO tenta levar a tarefa diretamente a falhou: entregue o resultado em resultado_entregue, declare que a medicao disparou e deixe o revisor-critico praticar a transicao terminal com --por-criterio-de-morte. Resultado negativo tambem passa por revisao.
+
+Na entrega, responda por escrito: a estrutura abstrata deste resultado se aplica a outra frente? Responda sim ou nao. Se sim, registre a estrutura abstrata, as frentes candidatas, o custo real de testar e o risco de falsa analogia; transferencia gera hipotese, nao prova.

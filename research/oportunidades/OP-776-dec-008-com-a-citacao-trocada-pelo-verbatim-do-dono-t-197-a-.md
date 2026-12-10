@@ -4,11 +4,11 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aceita
+estado: arquivada
 origem: RC-T-197 (revisor-critico agente-3, 2026-09-25); conferido por sed -n 20,32p research/governanca/DEC-008-piloto-de-frente-cientifica.md e por r1.js/r3.js sobre o transcript c262a384 (3 entradas role user de texto nao-meta entre 12:30 e 13:40 de 2026-09-08; a de 12:42:30 fala do piloto e nao foi lida inteira)
 papel_alvo: planejador
 criado_em: 2026-09-24
-atualizado_em: 2026-09-25
+atualizado_em: 2026-12-10
 ---
 
 # OP-776 — DEC-008: com a citacao trocada pelo verbatim do dono (T-197), a frase 'Os parametros do piloto sao escolha do dono' e 'Esta e a fonte da decisao, e e a unica' ficam sem fala do dono exibida que as sustente; o unico verbatim e 'escreva a decisao do piloto nas normas'
@@ -66,3 +66,5 @@ Aceita, **sem tarefa nesta rodada**, classe 5 (`registro`). A medição é barat
 Seis perguntas: (1) vivo — a própria OP corrigiu a afirmação da origem para o que foi medido; (2) morte observável; (3) transcript existe (`r3.js` do scratchpad de `agente-3-T-197` o leu); (4) `OP-682` cobre outra linha; (5) medição nomeada, edição depende de rito; (6) cabe.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+**Arquivada pelo planejador em 2026-12-10.** Premissa superada: o texto que a OP critica (DEC-008-piloto-de-frente-cientifica.md, com 'Os parametros do piloto sao escolha do dono' e 'Esta e a fonte da decisao, e e a unica') foi apagado na consolidacao de DEC-013 (commit f1b7d64c, 2026-11-28); DEC-008 vive hoje como paragrafo em research/governanca/DECISOES.md sem essas frases nem fala atribuida ao dono. Reexecutar: git ls-files | grep -v -E '^research/(tarefas|oportunidades|revisoes|avaliacoes)/' | grep -c -i -E 'DEC-008-piloto-de-frente' devolve 0; git grep -i -E 'escolha do dono|par[aâ]metros do piloto|fonte da decis[aã]o, e [eé] a [uú]nica' -- research/governanca AGENTS.md ':!*.log.md' devolve 0 linhas (controle: sem a exclusao do .log.md, 'escolha do dono' devolve 1 linha em piloto-frente-admitida.log.md). Prova completa: bash research/tarefas/T-329/outbox/codigo/verificar.sh (secao OP-776).

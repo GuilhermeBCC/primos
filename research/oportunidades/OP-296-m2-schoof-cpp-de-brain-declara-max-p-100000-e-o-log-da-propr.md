@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aceita
+estado: arquivada
 origem: T-084 (parecer RC de agente-3; proposta 1 do executor agente-2)
 criado_em: 2026-08-20
 medido_em:
@@ -13,7 +13,7 @@ medido_em:
   - research/tarefas/T-084/bundle/arquivos/legacy/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md@1cb0139d06fa
   - research/tarefas/T-084/bundle/arquivos/research/migracao/propriedade.md@32448c02b7c2
   - research/tarefas/T-084/bundle/instrucoes.md@fb67eb894593
-atualizado_em: 2026-08-31
+atualizado_em: 2026-12-10
 ---
 
 # OP-296 — m2_schoof.cpp de brain declara MAX_P=100000 e o log da propria corrida conta 664579 primos, e nenhuma das duas copias tem propriedade arbitrada
@@ -79,3 +79,5 @@ programa." Arbitrar propriedade em `propriedade.md` cria uma entidade de linhage
 sobre qual árvore é a fonte canônica, e `propriedade.md` já declara de si mesma que "linhas
 devem ser adicionadas apenas depois do inventário e da validação de proveniência." Isso é
 mérito de curador, não um número a corrigir. Nada foi tocado.
+
+**Arquivada pelo planejador em 2026-12-10.** Alvo deixou de existir: as duas copias de m2_schoof.cpp (a de brain/ com MAX_P=100000 e a de labs/curvas_elipticas_schoof/codigo) e m2_schoof_results.txt sairam com legacy/ (commit 329f324e, 2026-08-26); fontes-legadas/labs/curvas_elipticas_schoof/codigo nao existe e propriedade.md nao cita m2_schoof, entao nao ha propriedade a arbitrar. Corrige a premissa do .log de 2026-08-31, que dizia que as duas copias existiam em fontes-legadas. Reexecutar: git ls-files | grep -v -E '^research/(tarefas|oportunidades|revisoes|avaliacoes)/' | grep -c -i -E 'm2_schoof' devolve 0 (controle: o mesmo comando com m2_ec_fast\.cpp devolve 1, arquivo do mesmo diretorio); git log --diff-filter=D --format=%h -1 -- '*m2_schoof.cpp' devolve 329f324e. Prova completa: bash research/tarefas/T-329/outbox/codigo/verificar.sh (secao OP-296).

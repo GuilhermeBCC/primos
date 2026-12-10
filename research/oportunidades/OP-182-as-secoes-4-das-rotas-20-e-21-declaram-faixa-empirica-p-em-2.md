@@ -4,14 +4,14 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aceita
+estado: arquivada
 origem: T-065
 papel_alvo: diretor
 criado_em: 2026-08-18
 medido_em:
   - research/tarefas/T-065/bundle/arquivos/legacy/labs_archive/relacao_primo_quadrado_avancado/20_Rota_Teorema_Valoracao_Acumulada_Kummer.md@d5fa7cc47d12
   - research/tarefas/T-065/bundle/arquivos/legacy/labs_archive/relacao_primo_quadrado_avancado/21_Rota_Teorema_Escala_Asintotica_Valoracao_Kummer.md@a47dc92d2317
-atualizado_em: 2026-08-31
+atualizado_em: 2026-12-10
 ---
 
 # OP-182 — as secoes 4 das Rotas 20 e 21 declaram faixa empirica p em {2,3,5} enquanto o enunciado da linha 25 nao restringe primo; apos T-065 a faixa medida e {2,3,5,7,11,13} e os dois documentos de legacy ficaram desatualizados
@@ -66,3 +66,5 @@ linha 79 ainda declara "Primos: $p \in \{2, 3, 5\}$" e
 e escrita em `legacy/` e reservada ao dono por `PAPEIS.md` §7 ("Guilherme conserva ... escrita
 em `legacy/`"). Nao e conserto de um papel do fluxo. Estado: aceita — bloqueio real, nao falta
 de tempo.
+
+**Arquivada pelo planejador em 2026-12-10.** Alvo deixou de existir: as Rotas 20 e 21 (20_Rota_Teorema_Valoracao_Acumulada_Kummer.md e 21_Rota_Teorema_Escala_Asintotica_Valoracao_Kummer.md), que declaravam a faixa p em {2,3,5}, sairam com legacy/ (commit 329f324e, 2026-08-26); o preprint vivo 24 nao repete essa faixa (grep -c -E devolve 0). Reexecutar: git ls-files | grep -v -E '^research/(tarefas|oportunidades|revisoes|avaliacoes)/' | grep -c -i -E '20_Rota_Teorema_Valoracao_Acumulada|21_Rota_Teorema_Escala' devolve 0 (controle: o mesmo comando com 24_Rota_Fatoracao_Central_Kummer_Preprint devolve 1). Prova completa: bash research/tarefas/T-329/outbox/codigo/verificar.sh (secao OP-182).

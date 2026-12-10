@@ -1,0 +1,178 @@
+motor: git version 2.47.1.windows.2 | grep (GNU grep) 3.0 | find (GNU findutils) 4.10.0
+denominador: git ls-files = 30806 arquivos rastreados; fora de research/tarefas, research/oportunidades, research/revisoes, research/avaliacoes = 4012; arquivos no disco (fora de .git e node_modules) = 31504
+HEAD = 5d098710; commit que apagou legacy/: 329f324e 2026-08-26 legacy/ excluida: 3.695 entradas saem, e o que era declarado ja mora em fontes-legadas/
+
+=== OP-145 (Rota 22 secao 4 / 18_kummer_central_valuation_sum.py)
+  alvo 22_Rota_Teorema_Soma_Valoracoes_Central_Kummer.md: vivos_rastreados=0 | no_disco_fora_de_tarefas=0 | copias_congeladas_em_research/tarefas=3 | ultimo_commit_que_apagou=329f324e 2026-08-26
+  alvo 18_kummer_central_valuation_sum.py: vivos_rastreados=0 | no_disco_fora_de_tarefas=0 | copias_congeladas_em_research/tarefas=2 | ultimo_commit_que_apagou=329f324e 2026-08-26
+  controle positivo (mesma funcao sobre arquivo que existe):
+    alvo 24_Rota_Fatoracao_Central_Kummer_Preprint.md: vivos_rastreados=1 | no_disco_fora_de_tarefas=1 | copias_congeladas_em_research/tarefas=2 | ultimo_commit_que_apagou=329f324e 2026-08-26
+        VIVO: artigos/_outros-do-legado/labs_archive/relacao_primo_quadrado_avancado/24_Rota_Fatoracao_Central_Kummer_Preprint.md
+  a afirmacao 'converge ... 1.5' foi herdada por texto vivo?
+  linhas no Preprint 24 (grep -i -E): 0
+  controle do grep: linhas com 'kummer' no mesmo arquivo = 28
+
+=== OP-160 (Rota 21 / 17_kummer_asymptotic_valuation.py)
+  alvo 21_Rota_Teorema_Escala_Asintotica_Valoracao_Kummer.md: vivos_rastreados=0 | no_disco_fora_de_tarefas=0 | copias_congeladas_em_research/tarefas=5 | ultimo_commit_que_apagou=329f324e 2026-08-26
+  alvo 17_kummer_asymptotic_valuation.py: vivos_rastreados=0 | no_disco_fora_de_tarefas=0 | copias_congeladas_em_research/tarefas=5 | ultimo_commit_que_apagou=329f324e 2026-08-26
+  controle positivo (mesma funcao sobre arquivo que existe):
+    alvo 24_Rota_Fatoracao_Central_Kummer_Preprint.md: vivos_rastreados=1 | no_disco_fora_de_tarefas=1 | copias_congeladas_em_research/tarefas=2 | ultimo_commit_que_apagou=329f324e 2026-08-26
+        VIVO: artigos/_outros-do-legado/labs_archive/relacao_primo_quadrado_avancado/24_Rota_Fatoracao_Central_Kummer_Preprint.md
+
+=== OP-161 (scripts 12..17 e Rotas 18, 19, 20)
+  alvo 12_kummer_single_carry.py: vivos_rastreados=0 | no_disco_fora_de_tarefas=0 | copias_congeladas_em_research/tarefas=4 | ultimo_commit_que_apagou=329f324e 2026-08-26
+  alvo 13_kummer_general_carry.py: vivos_rastreados=0 | no_disco_fora_de_tarefas=0 | copias_congeladas_em_research/tarefas=3 | ultimo_commit_que_apagou=329f324e 2026-08-26
+  alvo 14_kummer_row_carry.py: vivos_rastreados=0 | no_disco_fora_de_tarefas=0 | copias_congeladas_em_research/tarefas=3 | ultimo_commit_que_apagou=329f324e 2026-08-26
+  alvo 15_kummer_valuation_sum.py: vivos_rastreados=0 | no_disco_fora_de_tarefas=0 | copias_congeladas_em_research/tarefas=3 | ultimo_commit_que_apagou=329f324e 2026-08-26
+  alvo 16_kummer_cumulative_valuation.py: vivos_rastreados=0 | no_disco_fora_de_tarefas=0 | copias_congeladas_em_research/tarefas=6 | ultimo_commit_que_apagou=329f324e 2026-08-26
+  alvo 17_kummer_asymptotic_valuation.py: vivos_rastreados=0 | no_disco_fora_de_tarefas=0 | copias_congeladas_em_research/tarefas=5 | ultimo_commit_que_apagou=329f324e 2026-08-26
+  alvo 18_Rota_Teorema_Carry_Linha_Kummer.md: vivos_rastreados=0 | no_disco_fora_de_tarefas=0 | copias_congeladas_em_research/tarefas=2 | ultimo_commit_que_apagou=329f324e 2026-08-26
+  alvo 19_Rota_Teorema_Soma_Valoracoes_Kummer.md: vivos_rastreados=0 | no_disco_fora_de_tarefas=0 | copias_congeladas_em_research/tarefas=2 | ultimo_commit_que_apagou=329f324e 2026-08-26
+  alvo 20_Rota_Teorema_Valoracao_Acumulada_Kummer.md: vivos_rastreados=0 | no_disco_fora_de_tarefas=0 | copias_congeladas_em_research/tarefas=5 | ultimo_commit_que_apagou=329f324e 2026-08-26
+  controle positivo (mesma funcao sobre arquivo que existe):
+    alvo paper_kummercarries.tex: vivos_rastreados=1 | no_disco_fora_de_tarefas=1 | copias_congeladas_em_research/tarefas=3 | ultimo_commit_que_apagou=329f324e 2026-08-26
+        VIVO: artigos/_outros-do-legado/labs_archive/relacao_primo_quadrado_avancado/paper_kummercarries.tex
+  (19_Rota: nome exato nao confirmado por mim; ver padrao amplo abaixo)
+  padrao amplo ^(1[2-9]|2[0-3])_(Rota|kummer) rastreado fora de tarefas/OPs: 0 (a unica esperada e 24_Rota, que NAO casa 1[2-9]|2[0-3]); controle: padrao ^24_Rota casa 1
+  o preprint vivo 24 repete a descricao 'forca bruta = divisibilidade de cada coeficiente'? 0 linhas (grep -c -i -E)
+
+=== OP-162 (Rota 17 / kummer_general_carry.csv)
+  alvo 17_Rota_Teorema_Geral_Carries_Kummer.md: vivos_rastreados=0 | no_disco_fora_de_tarefas=0 | copias_congeladas_em_research/tarefas=2 | ultimo_commit_que_apagou=329f324e 2026-08-26
+  alvo kummer_general_carry.csv: vivos_rastreados=0 | no_disco_fora_de_tarefas=0 | copias_congeladas_em_research/tarefas=1 | ultimo_commit_que_apagou=329f324e 2026-08-26
+  controle positivo (mesma funcao sobre arquivo que existe):
+    alvo 24_Rota_Fatoracao_Central_Kummer_Preprint.md: vivos_rastreados=1 | no_disco_fora_de_tarefas=1 | copias_congeladas_em_research/tarefas=2 | ultimo_commit_que_apagou=329f324e 2026-08-26
+        VIVO: artigos/_outros-do-legado/labs_archive/relacao_primo_quadrado_avancado/24_Rota_Fatoracao_Central_Kummer_Preprint.md
+  o preprint vivo 24 repete 'exatamente zero'? artigos/_outros-do-legado/labs_archive/relacao_primo_quadrado_avancado/24_Rota_Fatoracao_Central_Kummer_Preprint.md:0 artigos/_outros-do-legado/labs_archive/relacao_primo_quadrado_avancado/paper_kummercarries.tex:0  (grep -c -i -E, por arquivo)
+
+=== OP-163 (Rota 18 / kummer_row_carry.csv)
+  alvo 18_Rota_Teorema_Carry_Linha_Kummer.md: vivos_rastreados=0 | no_disco_fora_de_tarefas=0 | copias_congeladas_em_research/tarefas=2 | ultimo_commit_que_apagou=329f324e 2026-08-26
+  alvo kummer_row_carry.csv: vivos_rastreados=0 | no_disco_fora_de_tarefas=0 | copias_congeladas_em_research/tarefas=1 | ultimo_commit_que_apagou=329f324e 2026-08-26
+  controle positivo (mesma funcao sobre arquivo que existe):
+    alvo 24_Rota_Fatoracao_Central_Kummer_Preprint.md: vivos_rastreados=1 | no_disco_fora_de_tarefas=1 | copias_congeladas_em_research/tarefas=2 | ultimo_commit_que_apagou=329f324e 2026-08-26
+        VIVO: artigos/_outros-do-legado/labs_archive/relacao_primo_quadrado_avancado/24_Rota_Fatoracao_Central_Kummer_Preprint.md
+
+=== OP-171 (Rota 21 / kummer_asymptotic_valuation.csv)
+  alvo 21_Rota_Teorema_Escala_Asintotica_Valoracao_Kummer.md: vivos_rastreados=0 | no_disco_fora_de_tarefas=0 | copias_congeladas_em_research/tarefas=5 | ultimo_commit_que_apagou=329f324e 2026-08-26
+  alvo kummer_asymptotic_valuation.csv: vivos_rastreados=0 | no_disco_fora_de_tarefas=0 | copias_congeladas_em_research/tarefas=2 | ultimo_commit_que_apagou=329f324e 2026-08-26
+  controle positivo (mesma funcao sobre arquivo que existe):
+    alvo 24_Rota_Fatoracao_Central_Kummer_Preprint.md: vivos_rastreados=1 | no_disco_fora_de_tarefas=1 | copias_congeladas_em_research/tarefas=2 | ultimo_commit_que_apagou=329f324e 2026-08-26
+        VIVO: artigos/_outros-do-legado/labs_archive/relacao_primo_quadrado_avancado/24_Rota_Fatoracao_Central_Kummer_Preprint.md
+
+=== OP-182 (Rotas 20 e 21)
+  alvo 20_Rota_Teorema_Valoracao_Acumulada_Kummer.md: vivos_rastreados=0 | no_disco_fora_de_tarefas=0 | copias_congeladas_em_research/tarefas=5 | ultimo_commit_que_apagou=329f324e 2026-08-26
+  alvo 21_Rota_Teorema_Escala_Asintotica_Valoracao_Kummer.md: vivos_rastreados=0 | no_disco_fora_de_tarefas=0 | copias_congeladas_em_research/tarefas=5 | ultimo_commit_que_apagou=329f324e 2026-08-26
+  controle positivo (mesma funcao sobre arquivo que existe):
+    alvo 24_Rota_Fatoracao_Central_Kummer_Preprint.md: vivos_rastreados=1 | no_disco_fora_de_tarefas=1 | copias_congeladas_em_research/tarefas=2 | ultimo_commit_que_apagou=329f324e 2026-08-26
+        VIVO: artigos/_outros-do-legado/labs_archive/relacao_primo_quadrado_avancado/24_Rota_Fatoracao_Central_Kummer_Preprint.md
+  o preprint vivo 24 repete a faixa p em {2,3,5}? 0 linhas
+
+=== OP-246 (FORMULA_C5_FROBENIUS.md:169)
+  alvo FORMULA_C5_FROBENIUS.md: vivos_rastreados=0 | no_disco_fora_de_tarefas=0 | copias_congeladas_em_research/tarefas=2 | ultimo_commit_que_apagou=329f324e 2026-08-26
+  (controle abaixo: arquivo vizinho do mesmo lab que a OP cita e que existe no repo?)
+  alvo preprint_paley_clique_ramsey.tex: vivos_rastreados=1 | no_disco_fora_de_tarefas=1 | copias_congeladas_em_research/tarefas=7 | ultimo_commit_que_apagou=329f324e 2026-08-26
+      VIVO: artigos/09_paley_clique_ramsey/preprint_paley_clique_ramsey.tex
+  a grafia errada c4=p(p-1)/384*... vive em texto?
+  git grep -E 'p\(p ?- ?1\)/384' fora de tarefas/OPs/pareceres: 0 ocorrencias; controle: mesma regex sobre a propria OP-246 e o bundle de T-075 = 5 arquivos
+  a grafia correta que a OP cita existe? research/evidencias/brain/C-074/evidencia.md: research/evidencias/brain/C-074/evidencia.md:2 linhas com 1536
+
+=== OP-296 (m2_schoof.cpp em brain/ e em labs/curvas_elipticas_schoof; m2_schoof_results.txt)
+  alvo m2_schoof.cpp: vivos_rastreados=0 | no_disco_fora_de_tarefas=0 | copias_congeladas_em_research/tarefas=1 | ultimo_commit_que_apagou=329f324e 2026-08-26
+  alvo m2_schoof_results.txt: vivos_rastreados=0 | no_disco_fora_de_tarefas=0 | copias_congeladas_em_research/tarefas=1 | ultimo_commit_que_apagou=329f324e 2026-08-26
+  controle positivo (mesma funcao sobre arquivo que existe):
+    alvo m2_ec_fast.cpp: vivos_rastreados=1 | no_disco_fora_de_tarefas=1 | copias_congeladas_em_research/tarefas=22 | ultimo_commit_que_apagou=fac925e9 2026-09-09
+        VIVO: fontes-legadas/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_fast.cpp
+  fontes-legadas/labs/curvas_elipticas_schoof/codigo existe? ls: cannot access 'fontes-legadas/labs/curvas_elipticas_schoof/codigo': No such file or directory
+  propriedade.md cita m2_schoof? 0 linhas (grep -c -i -E); controle: cita primos_curva_eliptica 15 linhas
+
+=== OP-776 (DEC-008: 'Os parametros do piloto sao escolha do dono' / 'Esta e a fonte da decisao, e e a unica')
+  arquivo DEC-008-piloto-de-frente-cientifica.md rastreado vivo: 0; ultimo commit que apagou: f1b7d64c 2026-11-28 autocommit: 2026-11-28 15:00:34
+  frases em texto normativo vivo (git grep -i -E, sem .log.md): 0 ocorrencias
+  controle: mesma regex SEM excluir .log.md: 1 ocorrencia(s) (piloto-frente-admitida.log.md); e 'piloto' em DECISOES.md: research/governanca/DECISOES.md:5
+  DEC-008 hoje (DECISOES.md): 96:## DEC-008 — piloto de frente científica (2026-09-08); atribuicao 'O dono, verbatim' dentro da secao? 1
+
+################ MANTIDAS: o que prova que o alvo ainda existe (ou que a obsolescencia nao esta provada)
+
+=== OP-293 (criterio de morte de T-084 e documentos resultados_m2_ec_2026-05-14/16.md)
+  T-084: estado_operacional: concluida; criterio cita 664579: 2 linhas
+  alvo resultados_m2_ec_2026-05-16.md: vivos_rastreados=1 | no_disco_fora_de_tarefas=1 | copias_congeladas_em_research/tarefas=10 | ultimo_commit_que_apagou=329f324e 2026-08-26
+      VIVO: fontes-legadas/brain/pesquisas/primos_curva_eliptica/resultados/resultados_m2_ec_2026-05-16.md
+  alvo resultados_m2_ec_2026-05-14.md: vivos_rastreados=1 | no_disco_fora_de_tarefas=1 | copias_congeladas_em_research/tarefas=7 | ultimo_commit_que_apagou=329f324e 2026-08-26
+      VIVO: fontes-legadas/brain/pesquisas/primos_curva_eliptica/resultados/resultados_m2_ec_2026-05-14.md
+
+=== OP-297 (linhas 30 e 61 do documento base de C-012)
+  alvo resultados_m2_ec_2026-05-16.md: vivos_rastreados=1 | no_disco_fora_de_tarefas=1 | copias_congeladas_em_research/tarefas=10 | ultimo_commit_que_apagou=329f324e 2026-08-26
+      VIVO: fontes-legadas/brain/pesquisas/primos_curva_eliptica/resultados/resultados_m2_ec_2026-05-16.md
+  linhas 30 e 61 hoje:
+- Observado: θ ≈ 0.918 (raw), 0.894 (detrended)
+- θ_raw = 0.918, θ_linear = 0.894 → θ_log previsto ≈ 0.5-0.6
+
+=== OP-299 (pasta_legado dos documentos de fronteira; secao 1 do REGISTRY)
+  alvo F-01_uniformidade_tensorial.md: vivos_rastreados=0 | no_disco_fora_de_tarefas=0 | copias_congeladas_em_research/tarefas=0 | ultimo_commit_que_apagou=329f324e 2026-08-26
+  alvo F-02_curvas_elipticas.md: vivos_rastreados=0 | no_disco_fora_de_tarefas=0 | copias_congeladas_em_research/tarefas=10 | ultimo_commit_que_apagou=329f324e 2026-08-26
+  alvo F-03_np_bacias_crt.md: vivos_rastreados=0 | no_disco_fora_de_tarefas=0 | copias_congeladas_em_research/tarefas=0 | ultimo_commit_que_apagou=329f324e 2026-08-26
+  alvo F-09_algebra_aritmetica_cliques.md: vivos_rastreados=0 | no_disco_fora_de_tarefas=0 | copias_congeladas_em_research/tarefas=1 | ultimo_commit_que_apagou=329f324e 2026-08-26
+  REGISTRY.md (viva, em fontes-legadas) ainda repete caminho inexistente: 31:- **Artefatos**: `pesquisas/complexidade_np_bacias_crt/`, `labs/ramsey_paley_clique/`; 'labs/ramsey_paley_clique' existe? ls: cannot access 'fontes-legadas/labs/ramsey_paley_clique': No such file or directory
+  gate de pasta_legado em research/ferramentas: 0 arquivos (git grep -c -E); controle: 'ESTADOS_DE_BLOQUEIO_CAIDO' em despertar.js = research/ferramentas/despertar.js:5
+
+=== OP-300 (custo.py de T-083)
+  alvo custo.py: vivos_rastreados=0 | no_disco_fora_de_tarefas=0 | copias_congeladas_em_research/tarefas=0 | ultimo_commit_que_apagou=139eb3a3 2026-08-25
+  a regra geral que ela enuncia ('modelo de custo de enumeracao de mutantes nao usa o original') foi absorvida por norma? git grep -i -E 'mutante' em research/governanca, research/ferramentas, AGENTS.md (sem .log.md): 0 ocorrencias; controle: 'subagente' em FLUXO.md = research/governanca/FLUXO.md:10
+
+=== OP-329 (m2_ec_fast.cpp:159 corn_ok/corn_fail)
+fontes-legadas/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_fast.cpp:159:    int corn_ok=0, corn_fail=0;
+research/evidencias/m2_ec_fast_v2.cpp:295:    int corn_ok=0, corn_fail=0;
+
+=== OP-340 (find_theta_refinado.patch em T-093, zeros_LE_v2.cpp)
+research/tarefas/T-093/outbox/codigo/find_theta_refinado.patch
+  T-093: estado_operacional: concluida; laco de 60 iteracoes no patch: 1 linhas
+  alvo zeros_LE_v2.cpp: vivos_rastreados=0 | no_disco_fora_de_tarefas=0 | copias_congeladas_em_research/tarefas=1 | ultimo_commit_que_apagou=329f324e 2026-08-26
+
+=== OP-438, 450, 488, 491, 493, 499, 500, 503, 504, 505, 512, 516, 517, 520 (linhagem de janela W, T-106..T-124; premissa do relato: 'linhagem encerrada em 2026-09-23')
+  existe  research/tarefas/T-092/outbox/tabelas/saida_10e7.txt
+  existe  research/tarefas/T-106/outbox/resultado.md
+  existe  research/tarefas/T-106/outbox/tabelas/varredura_w.txt
+  existe  research/tarefas/T-115/outbox/resultado.md
+  existe  research/tarefas/T-116/outbox/resultado.md
+  existe  research/tarefas/T-117/outbox/resultado.md
+  existe  research/tarefas/T-118/outbox/resultado.md
+  existe  research/tarefas/T-120/outbox/resultado.md
+  existe  research/tarefas/T-122/outbox/tabelas/medicao.txt
+  RC-T-120*.md em research/revisoes: 7 pareceres; estado do principal: research/revisoes/RC-T-120-o-veredito-de-t-120-reproduz-byte-a-byte-e-a-exclusao-mais-c.md:estado: aberta
+  T-106: estado_operacional: falhou
+  T-107: estado_operacional: concluida
+  T-114: estado_operacional: concluida
+  T-115: estado_operacional: concluida
+  T-116: estado_operacional: concluida
+  T-117: estado_operacional: concluida
+  T-118: estado_operacional: falhou
+  T-119: estado_operacional: concluida
+  T-120: estado_operacional: falhou
+  T-121: estado_operacional: falhou
+  T-122: estado_operacional: falhou
+  T-123: estado_operacional: concluida
+  T-124: estado_operacional: concluida
+  T-125: estado_operacional: concluida
+  janelaRecenteDias vivo em retrospectiva.js: research/ferramentas/retrospectiva.js:5 linhas (git grep -c -E)
+  registro de 'linhagem encerrada em 2026-09-23' em norma/DEC/lab (git grep -i -E 'vaz[aã]o.{0,60}encerrad|encerrad.{0,60}vaz[aã]o|linhagem.{0,30}janela.{0,40}(encerr|fech)' em research/governanca research/labs research/avaliacoes AGENTS.md, sem o diretorio da nota de triagem): 0 ocorrencias; controle: 'janelaRecenteDias' em research/ = 1 arquivo(s)
+
+=== OP-565 (14 bloqueadas da linha de base de T-146)
+  T-066: estado_operacional: devolvida
+  T-076: estado_operacional: falhou
+  T-077: estado_operacional: concluida
+  T-078: estado_operacional: contexto_pronto
+  T-082: estado_operacional: concluida
+  T-092: estado_operacional: concluida
+  T-100: estado_operacional: falhou
+  T-104: estado_operacional: bloqueada
+  T-112: estado_operacional: concluida
+  T-124: estado_operacional: concluida
+  T-126: estado_operacional: cancelada
+  T-128: estado_operacional: concluida
+  T-135: estado_operacional: cancelada
+  T-138: estado_operacional: cancelada
+
+=== OP-617 (nomearSubator / exigirSeparacao / DESPERTAR.md 5.6)
+research/ferramentas/despertar.js:570:function nomearSubator(root, pai) {
+research/ferramentas/tarefas.js:1013:function exigirSeparacao(eventos, status, ator, previous) {
+  DESPERTAR.md existe? ls: cannot access 'research/governanca/DESPERTAR.md': No such file or directory
+  FLUXO.md 2.1 diz sobre linhagem do subator? 1 linhas (grep -c -i -E)

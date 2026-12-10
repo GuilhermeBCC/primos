@@ -5,14 +5,14 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aceita
+estado: arquivada
 origem: T-054
 criado_em: 2026-08-17
 medido_em:
   - research/tarefas/T-054/bundle/arquivos/obsidian/labs_archive/relacao_primo_quadrado_avancado/experiments/18_kummer_central_valuation_sum.py@4341d046db95
   - research/tarefas/T-054/outbox/propostas.md@ba6c1c4c9862
   - research/tarefas/T-054/outbox/resultado.md@76c217b93140
-atualizado_em: 2026-08-31
+atualizado_em: 2026-12-10
 ---
 
 # OP-145 — Rota 22 secao 4 declara validacao computacional para 1.5 citando 18_kummer_central_valuation_sum.py, cujo unico modelo e 2ln2 (linha 55 c1 = 2 - 2*math.log(2)) e cujas unicas ocorrencias de 1.5 sao linewidth=1.5
@@ -55,3 +55,5 @@ ao vivo em `artigos/` e o bloqueio é outro (originalidade não decidida); aqui 
 escrever a nota de superação — o documento em si não foi declarado como origem viva. `aceita`
 registra isso como achado correto e conserto pronto (o texto do §10.2), bloqueado por ausência
 do alvo, não por falta de vaga nem por prerrogativa de papel.
+
+**Arquivada pelo planejador em 2026-12-10.** Alvo deixou de existir: 22_Rota_Teorema_Soma_Valoracoes_Central_Kummer.md (Rota 22) e 18_kummer_central_valuation_sum.py sairam do repositorio com legacy/ (commit 329f324e, 2026-08-26) e nao estao em fontes-legadas/; o preprint vivo 24 nao repete a afirmacao de convergencia a 1.5. Reexecutar: git ls-files | grep -v -E '^research/(tarefas|oportunidades|revisoes|avaliacoes)/' | grep -c -i -E '22_Rota_Teorema_Soma|18_kummer_central_valuation_sum' devolve 0 (controle: o mesmo comando com 24_Rota_Fatoracao_Central_Kummer_Preprint devolve 1); git log --diff-filter=D --format=%h -1 -- '*22_Rota_Teorema_Soma_Valoracoes_Central_Kummer.md' devolve 329f324e. Prova completa: bash research/tarefas/T-329/outbox/codigo/verificar.sh (secao OP-145).

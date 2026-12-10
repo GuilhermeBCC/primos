@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aceita
+estado: arquivada
 origem: T-060
 papel_alvo: revisor-critico
 criado_em: 2026-08-18
-atualizado_em: 2026-08-31
+atualizado_em: 2026-12-10
 ---
 
 # OP-161 — nenhum dos seis scripts de Kummer calcula um coeficiente binomial no lado medido, mas tres Rotas descrevem a forca bruta como verificacao de divisibilidade de cada coeficiente
@@ -93,3 +93,5 @@ agente; a medição que sustenta o achado já foi feita por `T-062` (concluída)
 
 **Reclassificada para `aceita` em 2026-08-31**: `PAPEIS.md` §7 confirma que escrita em
 `fontes-legadas/` é reservada ao dono — governança real, não falta de vaga.
+
+**Arquivada pelo planejador em 2026-12-10.** Alvo deixou de existir: os scripts 12_kummer_single_carry.py a 17_kummer_asymptotic_valuation.py e as Rotas 18, 19 e 20 que descrevem a forca bruta como verificacao de divisibilidade sairam com legacy/ (commit 329f324e, 2026-08-26); o preprint vivo 24 nao repete a descricao (grep -c -i -E devolve 0). Reexecutar: git ls-files | grep -v -E '^research/(tarefas|oportunidades|revisoes|avaliacoes)/' | grep -c -i -E '(12_kummer_single_carry|13_kummer_general_carry|14_kummer_row_carry|15_kummer_valuation_sum|16_kummer_cumulative_valuation|17_kummer_asymptotic_valuation|18_Rota_Teorema_Carry_Linha|19_Rota_Teorema_Soma_Valoracoes_Kummer|20_Rota_Teorema_Valoracao_Acumulada)' devolve 0 (controle: o mesmo comando com 24_Rota_Fatoracao_Central_Kummer_Preprint devolve 1). Prova completa: bash research/tarefas/T-329/outbox/codigo/verificar.sh (secao OP-161).

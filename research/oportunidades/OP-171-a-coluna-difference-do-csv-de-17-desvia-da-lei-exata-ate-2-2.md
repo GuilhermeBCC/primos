@@ -5,13 +5,13 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aceita
+estado: arquivada
 origem: T-063
 papel_alvo: revisor-critico
 criado_em: 2026-08-18
 medido_em:
   - research/tarefas/T-063/bundle/arquivos/legacy/labs_archive/relacao_primo_quadrado_avancado/experiments/17_kummer_asymptotic_valuation.py@3ffa442a03b9
-atualizado_em: 2026-08-31
+atualizado_em: 2026-12-10
 ---
 
 # OP-171 — a coluna Difference do CSV de 17 desvia da lei exata ate 2,2e-16 absoluto e 5,6e-11 relativo, e o "exatamente zero" da Rota 21 linha 66 e falso em 27 das 33 linhas do proprio CSV
@@ -100,3 +100,5 @@ declarada em `OP-160`/`OP-162`: é ato do dono, não de agente.
 
 **Reclassificada para `aceita` em 2026-08-31**: `PAPEIS.md` §7 confirma que escrita em
 `fontes-legadas/` é reservada ao dono — governança real, não falta de vaga.
+
+**Arquivada pelo planejador em 2026-12-10.** Alvo deixou de existir: a Rota 21 (21_Rota_Teorema_Escala_Asintotica_Valoracao_Kummer.md, linha 66 com 'exatamente zero') e o CSV kummer_asymptotic_valuation.csv sairam com legacy/ (commit 329f324e, 2026-08-26) e nao estao em fontes-legadas/. Reexecutar: git ls-files | grep -v -E '^research/(tarefas|oportunidades|revisoes|avaliacoes)/' | grep -c -i -E '21_Rota_Teorema_Escala|kummer_asymptotic_valuation\.csv' devolve 0 (controle: o mesmo comando com 24_Rota_Fatoracao_Central_Kummer_Preprint devolve 1); git log --diff-filter=D --format=%h -1 -- '*kummer_asymptotic_valuation.csv' devolve 329f324e. Prova completa: bash research/tarefas/T-329/outbox/codigo/verificar.sh (secao OP-171).

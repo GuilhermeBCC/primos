@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aceita
+estado: arquivada
 origem: T-060
 papel_alvo: revisor-critico
 criado_em: 2026-08-18
@@ -13,7 +13,7 @@ medido_em:
   - research/tarefas/T-060/bundle/arquivos/obsidian/labs_archive/relacao_primo_quadrado_avancado/21_Rota_Teorema_Escala_Asintotica_Valoracao_Kummer.md@a47dc92d2317
   - research/tarefas/T-060/bundle/arquivos/obsidian/labs_archive/relacao_primo_quadrado_avancado/experiments/16_kummer_cumulative_valuation.py@655742550626
   - research/tarefas/T-060/bundle/arquivos/obsidian/labs_archive/relacao_primo_quadrado_avancado/experiments/17_kummer_asymptotic_valuation.py@3ffa442a03b9
-atualizado_em: 2026-08-31
+atualizado_em: 2026-12-10
 ---
 
 # OP-160 — Rota 21 declara validacao empirica num script que nao mede nada e nao contem a lei de erro que diz ter conferido: 17_kummer_asymptotic_valuation.py tem uma unica rotina alem de main e ela e a forma fechada da Rota 20
@@ -92,3 +92,5 @@ escopada em `T-063` (concluída).
 
 **Reclassificada para `aceita` em 2026-08-31**: `PAPEIS.md` §7 confirma que escrita em
 `fontes-legadas/` é reservada ao dono — governança real, não falta de vaga.
+
+**Arquivada pelo planejador em 2026-12-10.** Alvo deixou de existir: 21_Rota_Teorema_Escala_Asintotica_Valoracao_Kummer.md (Rota 21) e 17_kummer_asymptotic_valuation.py sairam com legacy/ (commit 329f324e, 2026-08-26) e nao estao em fontes-legadas/; a premissa de bloqueio (escrita em fontes-legadas e do dono, PAPEIS.md) tambem caiu (DEC-009), mas o que decide e a ausencia do documento a corrigir. Reexecutar: git ls-files | grep -v -E '^research/(tarefas|oportunidades|revisoes|avaliacoes)/' | grep -c -i -E '21_Rota_Teorema_Escala|17_kummer_asymptotic_valuation' devolve 0 (controle: o mesmo comando com 24_Rota_Fatoracao_Central_Kummer_Preprint devolve 1); git log --diff-filter=D --format=%h -1 -- '*21_Rota_Teorema_Escala_Asintotica_Valoracao_Kummer.md' devolve 329f324e. Prova completa: bash research/tarefas/T-329/outbox/codigo/verificar.sh (secao OP-160).

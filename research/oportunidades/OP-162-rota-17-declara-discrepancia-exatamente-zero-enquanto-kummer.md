@@ -5,14 +5,14 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aceita
+estado: arquivada
 origem: T-060
 papel_alvo: revisor-critico
 criado_em: 2026-08-18
 medido_em:
   - research/tarefas/T-060/bundle/arquivos/obsidian/labs_archive/relacao_primo_quadrado_avancado/17_Rota_Teorema_Geral_Carries_Kummer.md@f4f63f5651fe
   - research/tarefas/T-060/bundle/arquivos/obsidian/labs_archive/relacao_primo_quadrado_avancado/experiments/13_kummer_general_carry.py@ec3afd1923df
-atualizado_em: 2026-08-31
+atualizado_em: 2026-12-10
 ---
 
 # OP-162 — Rota 17 declara discrepancia exatamente zero enquanto kummer_general_carry.csv traz 18 linhas de 85 com residuo nao nulo entre -4.44e-16 e 4.44e-16
@@ -79,3 +79,5 @@ julgamento de merito, nao de rito.
 
 **Reclassificada para `aceita` em 2026-08-31**: `PAPEIS.md` §7 confirma que escrita em
 `fontes-legadas/` é reservada ao dono — governança real, não falta de vaga.
+
+**Arquivada pelo planejador em 2026-12-10.** Alvo deixou de existir: 17_Rota_Teorema_Geral_Carries_Kummer.md (Rota 17) e o CSV kummer_general_carry.csv sairam com legacy/ (commit 329f324e, 2026-08-26); o preprint vivo 24 e paper_kummercarries.tex nao repetem 'exatamente zero' (grep -c -i -E devolve 0 nos dois). Reexecutar: git ls-files | grep -v -E '^research/(tarefas|oportunidades|revisoes|avaliacoes)/' | grep -c -i -E '17_Rota_Teorema_Geral_Carries|kummer_general_carry\.csv' devolve 0 (controle: o mesmo comando com 24_Rota_Fatoracao_Central_Kummer_Preprint devolve 1); git log --diff-filter=D --format=%h -1 -- '*17_Rota_Teorema_Geral_Carries_Kummer.md' devolve 329f324e. Prova completa: bash research/tarefas/T-329/outbox/codigo/verificar.sh (secao OP-162).

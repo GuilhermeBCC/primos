@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aceita
+estado: arquivada
 origem: T-075 (aceita pelo revisor-critico agente-2; propor.js confirmar a registrou como 'recusada', OP-150)
 criado_em: 2026-08-20
 medido_em:
@@ -14,7 +14,7 @@ medido_em:
   - research/tarefas/T-075/bundle/arquivos/legacy/labs_archive/ramsey_paley_clique/src/c4_corrected.js@082cf42670f9
   - research/tarefas/T-075/outbox/codigo/verifica.js@4ab27420417c
   - research/tarefas/T-095/outbox/resultado.md@ausente
-atualizado_em: 2026-08-31
+atualizado_em: 2026-12-10
 ---
 
 # OP-246 — FORMULA_C5_FROBENIUS.md:169 publica uma grafia de c4(P_p) que reproduz 0 de 11 contagens por forca bruta e devolve nao-inteiro em 10 delas
@@ -74,3 +74,5 @@ revisão do revisor-integrador" — promover essa equivalência é decisão de m
 cruza `AGENTS.md` §2.5, não conserto textual meu. Estado: aceita — bloqueio real duplo (fonte
 errada só existe em bundle congelado, e a fonte certa aguarda revisão de promoção), não falta
 de tempo.
+
+**Arquivada pelo planejador em 2026-12-10.** Alvo deixou de existir: FORMULA_C5_FROBENIUS.md (linha 169, a grafia errada de c4(P_p)) saiu com legacy/ (commit 329f324e, 2026-08-26) e nao esta em fontes-legadas/; a grafia errada p(p-1)/384 nao vive em nenhum texto vivo, e a grafia correta ja esta em research/evidencias/brain/C-074/evidencia.md. Reexecutar: git ls-files | grep -v -E '^research/(tarefas|oportunidades|revisoes|avaliacoes)/' | grep -c -i -E 'FORMULA_C5_FROBENIUS' devolve 0 (controle: o mesmo comando com preprint_paley_clique_ramsey\.tex devolve 2); git grep -E 'p\(p ?- ?1\)/384' -- . ':!research/tarefas' ':!research/oportunidades' ':!research/revisoes' ':!research/avaliacoes' ':!research/projecoes' devolve 0 linhas (controle: a mesma regex sobre research/oportunidades/OP-246-* devolve 1 arquivo). Prova completa: bash research/tarefas/T-329/outbox/codigo/verificar.sh (secao OP-246).

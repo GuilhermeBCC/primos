@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aceita
+estado: arquivada
 origem: T-060
 papel_alvo: revisor-critico
 criado_em: 2026-08-18
@@ -14,7 +14,7 @@ medido_em:
   - research/tarefas/T-060/bundle/arquivos/obsidian/labs_archive/relacao_primo_quadrado_avancado/experiments/14_kummer_row_carry.py@d758f6cd591a
   - research/tarefas/T-060/bundle/arquivos/obsidian/labs_archive/relacao_primo_quadrado_avancado/experiments/15_kummer_valuation_sum.py@b0fc5509b301
   - research/tarefas/T-060/bundle/arquivos/obsidian/labs_archive/relacao_primo_quadrado_avancado/experiments/16_kummer_cumulative_valuation.py@655742550626
-atualizado_em: 2026-08-31
+atualizado_em: 2026-12-10
 ---
 
 # OP-163 — o CSV congelado da Rota 18 nao tem coluna de discrepancia e ainda filtra as linhas de contagem zero, entao o erro zero que ela publica nao e reproduzivel a partir do artefato
@@ -89,3 +89,5 @@ tarefa padrão de agente.
 
 **Reclassificada para `aceita` em 2026-08-31**: `PAPEIS.md` §7 confirma que escrita em
 `fontes-legadas/` é reservada ao dono — governança real, não falta de vaga.
+
+**Arquivada pelo planejador em 2026-12-10.** Alvo deixou de existir: 18_Rota_Teorema_Carry_Linha_Kummer.md (Rota 18) e o CSV kummer_row_carry.csv sairam com legacy/ (commit 329f324e, 2026-08-26) e nao estao em fontes-legadas/; nao ha CSV a regravar nem Rota a corrigir. Reexecutar: git ls-files | grep -v -E '^research/(tarefas|oportunidades|revisoes|avaliacoes)/' | grep -c -i -E '18_Rota_Teorema_Carry_Linha|kummer_row_carry\.csv' devolve 0 (controle: o mesmo comando com 24_Rota_Fatoracao_Central_Kummer_Preprint devolve 1); git log --diff-filter=D --format=%h -1 -- '*18_Rota_Teorema_Carry_Linha_Kummer.md' devolve 329f324e. Prova completa: bash research/tarefas/T-329/outbox/codigo/verificar.sh (secao OP-163).

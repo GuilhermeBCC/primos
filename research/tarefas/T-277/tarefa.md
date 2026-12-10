@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-277
-estado_operacional: em_conformidade
+estado_operacional: concluida
 papel: agente-cientifico
 classe: plataforma
 prioridade: 3
 criterio_de_morte: morre se, num teste automatizado, ator diferente do dono da lease vencida readquirir a claim, ou lease viva ser readquirida, ou se `devolvida -> reivindicada -> executando` com intervalo de 6 min (aresta T-273 fixa a falha em CLAIM_LEASE_REQUIRED) nao chegar a `executando`, ou se a suite existente (198 testes de operacao.test.js) perder qualquer teste
 criado_em: 2026-10-27T22:14:43.271Z
-atualizado_em: 2026-12-10T20:29:03.403Z
+atualizado_em: 2026-12-10T20:33:31.184Z
 ---
 
 # T-277 — Cobrir devolvida -> reivindicada -> executando: readquirir a claim vencida pelo mesmo ator, sem tocar o TTL de 5 min

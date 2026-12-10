@@ -4,14 +4,14 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-289
-estado_operacional: criada
+estado_operacional: contexto_pendente
 papel: agente-cientifico
 lab: LAB-P007-LEI-PARABOLICA-R3
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: abandona se, após duas tentativas de prova por pares `(p, q)` com `n` em janela `X < pq`, o termo cruzado `Σ_{p≠q} ln p ln q · Cov(G({n/p}), G({n/q}))` não for limitado por `o(X)`, e se a variância empírica em `X` de `1e8` a `1e14` não decrescer em escala log-log.
 criado_em: 2026-11-23T19:46:14.550Z
-atualizado_em: 2026-11-23T19:46:14.550Z
+atualizado_em: 2026-12-10T20:34:06.540Z
 ---
 
 # T-289 — H1 em média quadrática (quase todo N), passo 1 de OP-981

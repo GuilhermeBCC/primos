@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: aberta
+estado: encerrada
 origem: T-262
 papel_alvo: diretor
 criado_em: 2026-10-14
-atualizado_em: 2026-10-14
+atualizado_em: 2026-12-10
 ---
 
 # OP-935 — Tarefa em reivindicada com lease de 5 min expirada nao tem aresta de readquirir; executor sem token e travado

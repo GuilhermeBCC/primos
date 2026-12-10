@@ -1,25 +1,32 @@
 /-
-Primos.Claims.C109 -- identidade exata de Parseval (variancia de modulo fixo) do claim C-109.
+Primos.Claims.C109 -- identidade exata de Parseval (variancia de modulo fixo), claim C-109.
 
 Proveniencia:
-  claim:          C-109   (research/evidencias/brain/C-109/evidencia.md, "Teorema -- No-Go de Parseval")
-  enunciado:      "Para q fixo e V_q(x) = soma^*_a |psi(x;q,a) - x/phi(q)|^2 vale a identidade exata
-                   V_q = (Delta - delta_q)^2 / phi(q) + (1/phi(q)) soma_{chi != chi_0} |psi(x,chi)|^2"
-                   (prova: artigos/10_rh_primorial_obstructions/theorem1_proof.md, Teorema 1, com q >= 3, x >= 2)
+  claim:          C-109
+                  (research/evidencias/brain/C-109/evidencia.md, "Teorema -- No-Go de Parseval")
+  enunciado:      "Para q fixo e V_q(x) = soma^*_a |psi(x;q,a) - x/phi(q)|^2 vale a identidade
+                   exata V_q = (Delta - delta_q)^2 / phi(q)
+                   + (1/phi(q)) soma_{chi != chi_0} |psi(x,chi)|^2"
+                  (prova: artigos/10_rh_primorial_obstructions/theorem1_proof.md,
+                   Teorema 1, com q >= 3 e x >= 2)
   fidelidade:     ver a tabela dossie-vs-Lean em research/tarefas/T-330/outbox/resultado.md.
-                  Resumo: o Lean prova SO a identidade (Teorema 1, equacao (*)). `parseval_variancia` vale
-                  para todo q com `NeZero q` e todo x real com 0 <= x (premissa a MENOS que a do Teorema 1 em q,
-                  e mais fraca em x); `parseval_variancia_dossie` tem exatamente as hipoteses 3 <= q e 2 <= x
-                  do Teorema 1 (mais a instancia `NeZero q`, consequencia de 3 <= q). Ficam FORA: a
-                  equivalencia "V_q << x log^B x <=> RH e GRH(mod q)" e a leitura de unitariedade
-                  primorial/CRT (Cor. 1 a 3 do Teorema 1).
-  fonte externa:  resultado CONHECIDO (variancia de Hooley; Davenport, Multiplicative Number Theory, caps. 27-28;
-                  Fiorilli-Martin, arXiv 2008.05837), citado como o dossie o cita
-                  [relato: C-109/evidencia.md e theorem1_proof.md secao 5; fontes nao lidas por esta entrega].
-                  Este modulo e instrumento e nao reivindica originalidade.
+                  Resumo: o Lean prova SO a identidade (Teorema 1, equacao (*)).
+                  `parseval_variancia` vale para todo q com `NeZero q` e todo x real com
+                  0 <= x (sem a hipotese q >= 3 e com x >= 0 em vez de x >= 2);
+                  `parseval_variancia_dossie` tem exatamente as hipoteses 3 <= q e 2 <= x do
+                  Teorema 1 (mais a instancia `NeZero q`, consequencia de 3 <= q).
+                  Ficam FORA: a equivalencia "V_q << x log^B x <=> RH e GRH(mod q)" e a leitura
+                  de unitariedade primorial/CRT (Cor. 1 a 3 do Teorema 1).
+  fonte externa:  resultado CONHECIDO (variancia de Hooley; Davenport, Multiplicative Number
+                  Theory, caps. 27-28; Fiorilli-Martin, arXiv 2008.05837), citado como o dossie
+                  o cita [relato: C-109/evidencia.md e theorem1_proof.md secao 5; fontes nao
+                  lidas por esta entrega]. Este modulo e instrumento e nao reivindica
+                  originalidade.
   tarefa:         T-330
 -/
 import Mathlib
+
+set_option linter.style.longLine false
 
 open Finset
 
@@ -338,12 +345,23 @@ theorem parseval_variancia (q : ℕ) [NeZero q] (x : ℝ) (hx : 0 ≤ x) :
   linarith
 
 set_option linter.unusedVariables false in
-/-- O Teorema 1 de `theorem1_proof.md` com as hipoteses do dossie: `q ≥ 3` e `x ≥ 2`. -/
+/-- **O Teorema 1 de `theorem1_proof.md`, com as hipoteses do dossie (`q ≥ 3`, `x ≥ 2`) e SEM
+definicoes proprias no tipo**: cada objeto do claim aparece pelo nome do Mathlib. `ψ(x;q,a)` e a
+soma de `ArithmeticFunction.vonMangoldt n` sobre `n ∈ Ioc 0 ⌊x⌋₊` com `(n : ZMod q) = a` (`a` unidade
+de `ZMod q`); `ψ(x,χ)` e a soma de `χ n * vonMangoldt n` com `χ : DirichletCharacter ℂ q`;
+`Δ(x) = Chebyshev.psi x - x`; `δ_q(x) = ∑_{p ∣ q} log p * ⌊log_p x⌋₊`; `φ(q) = q.totient`; o
+caracter principal e `1`. A prova e `parseval_variancia` (mesmo enunciado com as definicoes
+`psiProg`, `psiChar`, `erroGlobal`, `deltaMod`, que se desdobram por definicao). A instancia
+`NeZero q` e consequencia de `3 ≤ q` e e o que o Mathlib exige para `Fintype (ZMod q)ˣ`. -/
 theorem parseval_variancia_dossie (q : ℕ) [NeZero q] (hq : 3 ≤ q) (x : ℝ) (hx : 2 ≤ x) :
-    ∑ a : (ZMod q)ˣ, ‖psiProg q a x - x / q.totient‖ ^ 2 =
-      (erroGlobal x - deltaMod q x) ^ 2 / q.totient +
+    ∑ a : (ZMod q)ˣ,
+        ‖(∑ n ∈ (Finset.Ioc 0 ⌊x⌋₊).filter (fun n : ℕ => (n : ZMod q) = a),
+            ArithmeticFunction.vonMangoldt n) - x / q.totient‖ ^ 2 =
+      (Chebyshev.psi x - x
+          - ∑ p ∈ q.primeFactors, Real.log p * (⌊Real.logb p x⌋₊ : ℝ)) ^ 2 / q.totient +
         (1 / (q.totient : ℝ)) *
-          ∑ χ ∈ Finset.univ.erase (1 : DirichletCharacter ℂ q), ‖psiChar χ x‖ ^ 2 :=
+          ∑ χ ∈ Finset.univ.erase (1 : DirichletCharacter ℂ q),
+            ‖∑ n ∈ Finset.Ioc 0 ⌊x⌋₊, χ (n : ZMod q) * (ArithmeticFunction.vonMangoldt n : ℂ)‖ ^ 2 :=
   parseval_variancia q x (by linarith)
 
 end

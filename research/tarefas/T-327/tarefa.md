@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-327
-estado_operacional: criada
+estado_operacional: montando_contexto
 papel: agente-cientifico
 classe: plataforma
 prioridade: 1
 criterio_de_morte: Morre se, reexecutado na copia sem a mudanca (git stash NAO: use copia em diretorio temporario), o teste novo de arquivada passar igual (teste que nao reprova sem o conserto); ou se, com a mudanca, `oportunidades.js arquivar` aceitar OP em estado diferente de `aceita`, aceitar sem --papel planejador, ou aceitar motivo com menos de 20 caracteres; ou se OP `arquivada` ainda valer como causa viva de bloqueio no despertar; ou se `node research/ferramentas/validar.js` ou `npm test` ficarem vermelhos por causa da mudanca.
 criado_em: 2026-12-10T00:06:02.441Z
-atualizado_em: 2026-12-10T00:06:02.441Z
+atualizado_em: 2026-12-10T00:06:44.170Z
 ---
 
 # T-327 — estado arquivada para oportunidade aceita obsoleta (aceita -> arquivada)

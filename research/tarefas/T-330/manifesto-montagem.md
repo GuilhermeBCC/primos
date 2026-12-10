@@ -84,6 +84,15 @@ Use somente o bundle. Nao leia o repositorio nem escreva fora da outbox. Se falt
 
 | caminho | motivo |
 |---|---|
+| research/ferramentas/metadata.js | dependencia estatica de validar.js (fechamento exigido por montar-contexto.js); nao e objeto da medicao e a tarefa nao a edita; o ensaio roda a arvore de ferramentas inteira em copia onde ela existe |
+| research/ferramentas/propriedade.js | dependencia estatica de validar.js (fechamento exigido por montar-contexto.js); nao e objeto da medicao e a tarefa nao a edita; o ensaio roda a arvore de ferramentas inteira em copia onde ela existe |
+| research/ferramentas/artefatos-aposentados.js | dependencia estatica de validar.js (fechamento exigido por montar-contexto.js); nao e objeto da medicao e a tarefa nao a edita; o ensaio roda a arvore de ferramentas inteira em copia onde ela existe |
+| research/ferramentas/revisao-critica.js | dependencia estatica de validar.js (fechamento exigido por montar-contexto.js); nao e objeto da medicao e a tarefa nao a edita; o ensaio roda a arvore de ferramentas inteira em copia onde ela existe |
+| research/ferramentas/historico.js | dependencia estatica de validar.js (fechamento exigido por montar-contexto.js); nao e objeto da medicao e a tarefa nao a edita; o ensaio roda a arvore de ferramentas inteira em copia onde ela existe |
+| lib/legado.js | dependencia estatica de validar.js (fechamento exigido por montar-contexto.js); nao e objeto da medicao e a tarefa nao a edita; o ensaio roda a arvore de ferramentas inteira em copia onde ela existe |
+| research/ferramentas/catraca-normativa.js | dependencia estatica de validar.js (fechamento exigido por montar-contexto.js); nao e objeto da medicao e a tarefa nao a edita; o ensaio roda a arvore de ferramentas inteira em copia onde ela existe |
+| research/ferramentas/oportunidades.js | dependencia estatica de validar.js (fechamento exigido por montar-contexto.js); nao e objeto da medicao e a tarefa nao a edita; o ensaio roda a arvore de ferramentas inteira em copia onde ela existe |
+| research/ferramentas/papeis.js | dependencia estatica de validar.js (fechamento exigido por montar-contexto.js); nao e objeto da medicao e a tarefa nao a edita; o ensaio roda a arvore de ferramentas inteira em copia onde ela existe |
 | research/evidencias/brain/C-* (exceto C-109) | 77 dos 78 dossies de research/evidencias/brain/C-*/ (ls -d research/evidencias/brain/C-*/ | wc -l devolveu 78); a tarefa formaliza um unico claim e nenhum outro e objeto da medicao |
 | lean/Primos/Piloto.lean, lean/lakefile.toml, lean/lean-toolchain, lean/Primos.lean, lean/INVENTARIO.md | configuracao de build e prova de ambiente; a copia de trabalho copia lean/ inteiro sem .lake; irrelevantes ao enunciado |
 | research/ferramentas/ (exceto validar.js, busca-literal.js, extrair-declaracao-js.js) | a copia descartavel do ensaio executa a arvore de ferramentas inteira, mas a tarefa so le validar.js; nenhuma outra e objeto |

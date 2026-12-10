@@ -3,3 +3,4 @@
 {"ator":"agente-5","estado":"em_conformidade","papel":"revisor-integrador","hora":"2026-10-09T13:24:47.638Z"}
 {"ator":"sub-orq1210-a","estado":"devolvida","papel":"agente-cientifico","hora":"2026-12-10T20:02:20.396Z"}
 {"ator":"sub-orq1210-b","estado":"resultado_entregue","papel":"revisor-critico","hora":"2026-12-10T20:04:44.234Z"}
+{"ator":"sub-orq1210-c","estado":"em_conformidade","papel":"revisor-integrador","hora":"2026-12-10T20:06:45.342Z"}

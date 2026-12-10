@@ -1,0 +1,97 @@
+{
+  "ator": "sub-orq1210-d",
+  "servida_em": "2026-12-10T20:07:58.628Z",
+  "token": "cbdd094d-c1b1-451d-9824-91b09f1af4bf",
+  "ordem": {
+    "tarefa": null,
+    "titulo": "drenar a fila de zeladoria: 14 item(ns) aberto(s)",
+    "papel": "zelador",
+    "arquivo_do_papel": "research/governanca/papeis/zelador.md",
+    "pasta": "research/zeladoria",
+    "estado_atual": null,
+    "proximo_estado": null,
+    "porque": "a fila de zeladoria termina toda rodada em zero; leve TODOS os itens, nao escolha quantos. Cada um sai por 'zeladoria.js resolver' ou 'zeladoria.js promover' — nao ha terceira porta",
+    "itens": [
+      {
+        "id": "Z-099",
+        "alvo": "validar.js",
+        "arquivo": "research/zeladoria/Z-099-guardas-de-superficie-t-242-ligar-a-validar-js-ou-transicao-.md"
+      },
+      {
+        "id": "Z-100",
+        "alvo": "tarefas.js",
+        "arquivo": "research/zeladoria/Z-100-tarefa-criada-por-tarefas-js-create-a-partir-de-op-aberta-se.md"
+      },
+      {
+        "id": "Z-101",
+        "alvo": "tarefas.js",
+        "arquivo": "research/zeladoria/Z-101-frequencia-do-descompasso-entre-op-aceita-e-tarefa-criada-po.md"
+      },
+      {
+        "id": "Z-102",
+        "alvo": "tarefas.js",
+        "arquivo": "research/zeladoria/Z-102-tarefas-js-grava-titulo-com-no-evento-de-criacao-e-a-leitura.md"
+      },
+      {
+        "id": "Z-103",
+        "alvo": "tarefas.js",
+        "arquivo": "research/zeladoria/Z-103-quanto-da-latencia-de-tarefas-js-transition-e-pareceresem-e-.md"
+      },
+      {
+        "id": "Z-104",
+        "alvo": "validar.js",
+        "arquivo": "research/zeladoria/Z-104-validar-js-nao-confere-se-o-alvo-wikilink-do-front-matter-de.md"
+      },
+      {
+        "id": "Z-108",
+        "alvo": "MANIFESTO.md",
+        "arquivo": "research/zeladoria/Z-108-saidasdocontrato-compara-manifesto-md-com-caixa-e-pode-liber.md"
+      },
+      {
+        "id": "Z-110",
+        "alvo": "validar.js",
+        "arquivo": "research/zeladoria/Z-110-copia-por-git-archive-converte-eol-das-copias-de-fonte-exter.md"
+      },
+      {
+        "id": "Z-111",
+        "alvo": "AGENTS.md",
+        "arquivo": "research/zeladoria/Z-111-dec-009-secao-4-nao-chegou-aos-textos-que-mudou-dec-006-prot.md"
+      },
+      {
+        "id": "Z-112",
+        "alvo": "AGENTS.md",
+        "arquivo": "research/zeladoria/Z-112-dec-009-secao-4-nao-chegou-aos-textos-que-mudou-dec-006-prot.md"
+      },
+      {
+        "id": "Z-113",
+        "alvo": "AGENTS.md",
+        "arquivo": "research/zeladoria/Z-113-agents-md-2-13-brechas-de-definicao-area-sem-literatura-x-id.md"
+      },
+      {
+        "id": "Z-115",
+        "alvo": "brain.js",
+        "arquivo": "research/zeladoria/Z-115-o-app-da-raiz-brain-js-server-js-lib-public-test-fica-na-rai.md"
+      },
+      {
+        "id": "Z-116",
+        "alvo": "validar.js",
+        "arquivo": "research/zeladoria/Z-116-validar-js-nao-cobra-o-rastro-do-ato-para-arquivada-document.md"
+      },
+      {
+        "id": "Z-117",
+        "alvo": "validar.js",
+        "arquivo": "research/zeladoria/Z-117-o-guarda-de-recusada-em-validar-js-mede-a-secao-decisao-com-.md"
+      }
+    ],
+    "ator": "sub-orq1210-d",
+    "lease_zeladoria_token": "a5cf901e-1028-4092-b2e6-7fc60daf4d91",
+    "lease_zeladoria_expira_em": "2026-12-10T21:07:58.476Z",
+    "como_liberar_lease": "node research/ferramentas/lease.js release --lease research/zeladoria/lease --token a5cf901e-1028-4092-b2e6-7fc60daf4d91"
+  },
+  "recusadas": [
+    {
+      "id": "T-066",
+      "motivo": "frente terminal em 'concluida' sem lab declarado em piloto-frente-admitida.md; sem etapa elegivel"
+    }
+  ]
+}

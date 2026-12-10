@@ -1,0 +1,27 @@
+/-
+MODELO de formalizacao de um claim. NAO e compilado (a extensao e .txt de proposito).
+
+Como usar:
+  1. copie para lean/Primos/Claims/C<NNN>.lean (um arquivo por claim; modulo Primos.Claims.C<NNN>);
+  2. troque os campos entre <...>; apague este bloco e deixe so o cabecalho de proveniencia;
+  3. escreva PRIMEIRO o enunciado, com `sorry` apenas na sua copia de trabalho (fora do git, ou nao commitada);
+  4. so entra em lean/registro.json a versao SEM `sorry`, SEM `axiom`, SEM `native_decide`.
+
+Proveniencia (obrigatoria):
+  claim:          C-<NNN>   (research/evidencias/brain/C-<NNN>/evidencia.md, secao "Enunciado-alvo")
+  enunciado:      <o texto do dossie, copiado, entre aspas>
+  fidelidade:     <o que o Lean diz e o dossie nao diz, e vice-versa; premissas acrescentadas; o que ficou de fora>
+  fonte externa:  <artigo e teorema, com marcador de leitura de AGENTS.md §2.11, se o resultado for conhecido>
+  tarefa:         T-<NNN>
+-/
+import Mathlib
+
+namespace Primos.Claims.C<NNN>
+
+/-- <enunciado em linguagem natural, o mesmo do dossie>.
+O TIPO deve nomear o objeto (o corpo finito, o grafo, a sequencia): identidade em `ℤ[p]` fecha vazia
+e nao prova o claim (licao de OP-691). -/
+theorem enunciado_principal : True := by
+  sorry  -- proibido na versao registrada
+
+end Primos.Claims.C<NNN>

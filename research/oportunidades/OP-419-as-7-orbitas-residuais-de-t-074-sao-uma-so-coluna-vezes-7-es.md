@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aceita
+estado: encerrada
 origem: T-074 (persistencia de T_O, ordem do dono)
 papel_alvo: diretor
 criado_em: 2026-08-25
-atualizado_em: 2026-09-01
+atualizado_em: 2026-12-10
 ---
 
 # OP-419 — as 7 orbitas residuais de T-074 sao uma so coluna vezes 7 escalares (T_O = |O| . f(p), exato em 140 de 140 celulas), entao 'toda uma das 7' e 'nenhuma das 7' sao os dois unicos desfechos e o criterio de morte e exaustivo: a tarefa tem 1 caso de teste, nao 7

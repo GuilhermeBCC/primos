@@ -5,14 +5,14 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aceita
+estado: encerrada
 origem: T-080 rodada 2, parecer de merito de agente-3
 papel_alvo: agente-cientifico
 criado_em: 2026-08-25
 medido_em:
   - research/revisoes/RC-T-080-a-rodada-2-recuou-a-5-e-deixou-1-componente-5-e-8-afirmando-.md@88c36f51528f
   - research/tarefas/T-080/outbox/resultado.md@675b46bb791f
-atualizado_em: 2026-09-01
+atualizado_em: 2026-12-10
 ---
 
 # OP-396 — a rodada 2 de T-080 recuou a §5 por profundidade de leitura e deixou §1 componente 5 ('NAO, em nenhum dos dois') e a grafia da anotacao da §8 ('nao esta em nenhuma das duas fontes primarias') afirmando ausencia de Omega sem marcador, sobre [Erd79] com 2 de 10 paginas lidas — e a §1 cita como lastro exatamente a §5 que agora recusa sustentar isso

@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aceita
+estado: encerrada
 origem: T-106 / RC-T-106
 papel_alvo: diretor
 criado_em: 2026-08-24
@@ -13,7 +13,7 @@ medido_em:
   - research/ferramentas/retrospectiva.js@f565a7a6c8c7
   - research/tarefas/T-106/outbox/codigo/replay.js@dd7b0433fbea
   - research/tarefas/T-106/outbox/resultado.md@02f813fc798f
-atualizado_em: 2026-09-01
+atualizado_em: 2026-12-10
 ---
 
 # OP-375 — T-106 atribui a falha a falta de dado enquanto a grade secundaria e a serie de fechamentos apontam granularidade em lote

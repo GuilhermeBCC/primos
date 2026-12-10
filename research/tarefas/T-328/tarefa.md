@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-328
-estado_operacional: executando
+estado_operacional: resultado_entregue
 papel: agente-cientifico
 classe: plataforma
 prioridade: 2
 criterio_de_morte: A tarefa falha se ocorrer qualquer uma destas, medida por comando reproduzivel em copia descartavel (gatilho observavel apenas): (1) algum arquivo de fontes-tNNN/ ou fontes-legadas/ muda de sha256 ou some depois do movimento (`sha256sum` de todos os arquivos antes e depois, comparados por caminho relativo; denominador declarado); (2) `node research/ferramentas/validar.js`, `npm run research:superficies`, `npm run research:testes-quorum` ou `npm test` passam a ter erro que nao tinham antes do patch; (3) wikilink, `origem_legada` do ledger ou caminho citado em acervo vivo ou historico pelo nome antigo (fontes-legadas/..., fontes-tNNN/...) deixa de resolver e a validacao nao o reconhece por compatibilidade; (4) a catraca normativa reprova AGENTS.md, ou passa com ancora de §4 que exige menos que a anterior, ou algum texto das quatro condicoes da §2.5 ou da lista da §2.12 muda; (5) `montar-contexto.js` recusa fonte valida em fontes/fontes-tNNN/ com sidecar, ou aceita raiz fora do padrao (fontes/lixo/, fontes/t999/) — fixtures positiva e negativa, a negativa vista vermelha antes do patch; (6) a excecao historica fontes-t225 deixa de ser nomeada ou passa a valer por analogia para outra raiz; (7) a entrega depende de reescrever registro historico datado (research/tarefas/**/bundle, eventos/, pareceres) ou de editar conteudo dentro de fontes-*.
 criado_em: 2026-12-10T00:16:29.612Z
-atualizado_em: 2026-12-10T00:34:10.693Z
+atualizado_em: 2026-12-10T14:02:26.999Z
 ---
 
 # T-328 — Mover as raizes fontes-tNNN/ e fontes-legadas/ para fontes/ sem quebrar a resolucao de caminho (pedido do dono, 2026-12-09)

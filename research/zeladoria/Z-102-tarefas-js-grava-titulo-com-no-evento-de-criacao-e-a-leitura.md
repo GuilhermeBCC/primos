@@ -3,11 +3,13 @@ id: Z-102
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-estado: aberta
+estado: promovida
 alvo: tarefas.js
 origem: planejador-OP962-964-s1, criacao da tarefa de OP-962 em 2026-10-31
+ator_fechamento: sub-orq1210-d
+op: OP-1087
 criado_em: 2026-10-31
-atualizado_em: 2026-10-31
+atualizado_em: 2026-12-10
 ---
 
 # Z-102 — tarefas.js grava titulo com ' #' no evento de criacao e a leitura o trunca como comentario: a cadeia de eventos reprova com Hash invalido no evento 1 (T-282, 1a tentativa)

@@ -3,9 +3,11 @@ id: Z-116
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-estado: aberta
+estado: promovida
 alvo: validar.js
 origem: T-327 (PROP-T-327 proposta 3, confirmada por sub-orq1209-b); research/ferramentas/validar.js
+ator_fechamento: sub-orq1210-d
+op: OP-1088
 criado_em: 2026-12-10
 atualizado_em: 2026-12-10
 ---

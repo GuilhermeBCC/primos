@@ -3,11 +3,12 @@ id: Z-100
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-estado: aberta
+estado: resolvida
 alvo: tarefas.js
 origem: planejador-OP941-s1; OP-941 e T-268
+ator_fechamento: sub-orq1210-d
 criado_em: 2026-10-26
-atualizado_em: 2026-10-26
+atualizado_em: 2026-12-10
 ---
 
 # Z-100 — Tarefa criada por tarefas.js create a partir de OP aberta, sem decisao do planejador nem vinculo em_tarefa (caso OP-941/T-268)

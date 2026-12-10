@@ -3,11 +3,12 @@ id: Z-101
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-estado: aberta
+estado: resolvida
 alvo: tarefas.js
 origem: T-272 (revisao critica, critico-T272-s1)
+ator_fechamento: sub-orq1210-d
 criado_em: 2026-10-26
-atualizado_em: 2026-10-26
+atualizado_em: 2026-12-10
 ---
 
 # Z-101 — Frequencia do descompasso entre OP aceita e tarefa criada por tarefas.js create (completa Z-100)

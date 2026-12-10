@@ -3,9 +3,11 @@ id: Z-115
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-estado: aberta
+estado: promovida
 alvo: brain.js
 origem: manual
+ator_fechamento: sub-orq1210-d
+op: OP-1092
 criado_em: 2026-12-08
 atualizado_em: 2026-12-10
 ---

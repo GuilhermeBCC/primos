@@ -3,11 +3,13 @@ id: Z-110
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-estado: aberta
+estado: promovida
 alvo: validar.js
 origem: T-309
+ator_fechamento: sub-orq1210-d
+op: OP-1090
 criado_em: 2026-11-27
-atualizado_em: 2026-11-27
+atualizado_em: 2026-12-10
 ---
 
 # Z-110 — copia por git archive converte EOL das copias de fonte externa e faz validar.js falhar na copia (fontes-t225)

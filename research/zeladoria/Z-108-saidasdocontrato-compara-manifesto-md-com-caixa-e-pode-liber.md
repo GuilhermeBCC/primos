@@ -3,11 +3,13 @@ id: Z-108
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-estado: aberta
+estado: promovida
 alvo: MANIFESTO.md
 origem: T-305 RC-T-305 achados 1 e 2; integrador-t305
+ator_fechamento: sub-orq1210-d
+op: OP-1089
 criado_em: 2026-11-27
-atualizado_em: 2026-11-27
+atualizado_em: 2026-12-10
 ---
 
 # Z-108 — saidasDoContrato compara MANIFESTO.md com caixa e pode liberar nome que o contrato manda nao entregar ou nome reservado do Windows

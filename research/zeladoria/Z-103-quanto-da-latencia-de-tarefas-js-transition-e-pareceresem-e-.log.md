@@ -17,3 +17,4 @@ Append-only. Protocolo: `research/governanca/protocolos/historico-de-arquivo.md`
 | # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
 |--:|------|-------|--------|--------------|--------|---------------|
 | 1 | 2026-10-31 | sistema | T-281 propostas.md #2, confirmada em RC-T-281 | criacao | achado em T-281 propostas.md #2, confirmada em RC-T-281: Quanto da latencia de tarefas.js transition e pareceresEm, e se vale restringir a varredura a research/revisoes | 9e3ffb688ff7 |
+| 2 | 2026-12-10 | zelador | zeladoria.js promover | reclassificacao | promovido por sub-orq1210-d: item sem corpo; exige medicao de latencia antes de decidir o conserto, julgamento de planejador | 4b673d40ddaa |

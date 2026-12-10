@@ -11,27 +11,14 @@ atualizado_em: 2026-12-10
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 14.** Esta fila termina toda rodada em zero — ver
+**Abertas: 0.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
 |---|---|---|
-| Z-099 | `validar.js` | Guardas de superficie T-242: ligar a validar.js ou transicao; norma FONTES-E-ESCRITA e AGENTS.md secao 3 ainda dizem sem guarda |
-| Z-100 | `tarefas.js` | Tarefa criada por tarefas.js create a partir de OP aberta, sem decisao do planejador nem vinculo em_tarefa (caso OP-941/T-268) |
-| Z-101 | `tarefas.js` | Frequencia do descompasso entre OP aceita e tarefa criada por tarefas.js create (completa Z-100) |
-| Z-102 | `tarefas.js` | tarefas.js grava titulo com ' #' no evento de criacao e a leitura o trunca como comentario: a cadeia de eventos reprova com Hash invalido no evento 1 (T-282, 1a tentativa) |
-| Z-103 | `tarefas.js` | Quanto da latencia de tarefas.js transition e pareceresEm, e se vale restringir a varredura a research/revisoes |
-| Z-104 | `validar.js` | validar.js nao confere se o alvo (wikilink) do front matter de um dossie resolve |
-| Z-108 | `MANIFESTO.md` | saidasDoContrato compara MANIFESTO.md com caixa e pode liberar nome que o contrato manda nao entregar ou nome reservado do Windows |
-| Z-110 | `validar.js` | copia por git archive converte EOL das copias de fonte externa e faz validar.js falhar na copia (fontes-t225) |
-| Z-111 | `AGENTS.md` | DEC-009 secao 4 nao chegou aos textos que mudou: DEC-006, protocolo de oportunidades e OP-670 dizem que norma e do dono e citam DEC-009 zero vezes; AGENTS.md nao diz de forma direta que toda regra muda pelo fluxo |
-| Z-112 | `AGENTS.md` | DEC-009 secao 4 nao chegou aos textos que mudou: DEC-006, protocolo de oportunidades e OP-670 dizem que norma e do dono e citam DEC-009 zero vezes; AGENTS.md nao diz de forma direta que toda regra muda pelo fluxo |
-| Z-113 | `AGENTS.md` | AGENTS.md 2.13: brechas de definicao (area sem literatura x ideia do dono, prazo sem teto, instrumento sem ligacao com 2.5) |
-| Z-115 | `brain.js` | O app da raiz (brain.js, server.js, lib/, public/, test/) fica na raiz porque cinco ferramentas do fluxo e dois testes o requerem por caminho relativo; mover para app/ exige tarefa de ferramenta, com parecer |
-| Z-116 | `validar.js` | validar.js nao cobra o rastro do ato para arquivada: documento posto em arquivada a mao, com a secao ## Decisao preenchida, passa |
-| Z-117 | `validar.js` | o guarda de recusada em validar.js mede a secao ## Decisao com o comentario do template e passa com a secao intocada |
+| — | — | *fila zerada* |
 
-## Fechadas: 103
+## Fechadas: 117
 
 Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 
@@ -135,8 +122,22 @@ Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 | Z-096 | resolvida | — |
 | Z-097 | resolvida | — |
 | Z-098 | promovida | `OP-908` |
+| Z-099 | promovida | `OP-1088` |
+| Z-100 | resolvida | — |
+| Z-101 | resolvida | — |
+| Z-102 | promovida | `OP-1087` |
+| Z-103 | promovida | `OP-1087` |
+| Z-104 | promovida | `OP-1088` |
 | Z-105 | resolvida | `OP-1005` |
 | Z-106 | resolvida | — |
 | Z-107 | resolvida | — |
+| Z-108 | promovida | `OP-1089` |
 | Z-109 | resolvida | — |
+| Z-110 | promovida | `OP-1090` |
+| Z-111 | promovida | `OP-1091` |
+| Z-112 | resolvida | — |
+| Z-113 | promovida | `OP-1091` |
+| Z-115 | promovida | `OP-1092` |
+| Z-116 | promovida | `OP-1088` |
+| Z-117 | promovida | `OP-1088` |
 | Z-118 | resolvida | — |

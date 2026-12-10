@@ -12,7 +12,7 @@ atualizado_em: 2026-12-10
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 1083.
+Total: 1089.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -80,6 +80,12 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-1084 | `defeito` | aberta | — | T-327 (PROP-T-327 proposta 2, confirmada por sub-orq1209-b); research/ferramentas/painel/quadro.js | 2026-12-10 | [[research/oportunidades/OP-1084-o-painel-nao-conhece-o-estado-arquivada-coluna-no-fim-da-lis]] |
 | OP-1085 | `registro` | aberta | — | T-327 (PROP-T-327 proposta 5, confirmada por sub-orq1209-b); AGENTS.md §1, evidencia.js l.30, DECISOES.md | 2026-12-10 | [[research/oportunidades/OP-1085-texto-de-norma-e-comentario-que-contam-estados-e-decisoes-fi]] |
 | OP-1086 | `registro` | aberta | — | RC-T-329 achado 3 (sub-orq1209-e); OP-160 arquivada; 24_Rota_Fatoracao_Central_Kummer_Preprint.md l.237 | 2026-12-10 | [[research/oportunidades/OP-1086-o-preprint-24-cita-17-kummer-asymptotic-valuation-py-como-va]] |
+| OP-1087 | `defeito` | aberta | — | zeladoria Z-102 e Z-103 (rodada sub-orq1210-d) | 2026-12-10 | [[research/oportunidades/OP-1087-tarefas-js-titulo-com-corrompe-a-cadeia-de-eventos-na-criaca]] |
+| OP-1088 | `defeito` | aberta | — | zeladoria Z-099, Z-104, Z-116, Z-117 (rodada sub-orq1210-d) | 2026-12-10 | [[research/oportunidades/OP-1088-validar-js-quatro-guardas-ausentes-ou-frouxas-z-099-superfic]] |
+| OP-1089 | `defeito` | aberta | — | zeladoria Z-108 (rodada sub-orq1210-d) | 2026-12-10 | [[research/oportunidades/OP-1089-montar-contexto-js-saidasdocontrato-compara-manifesto-sem-ca]] |
+| OP-1090 | `defeito` | aberta | — | zeladoria Z-110 (rodada sub-orq1210-d) | 2026-12-10 | [[research/oportunidades/OP-1090-copia-de-teste-por-git-archive-converte-eol-de-fontes-extern]] |
+| OP-1091 | `defeito` | aberta | — | zeladoria Z-111 e Z-113 (rodada sub-orq1210-d) | 2026-12-10 | [[research/oportunidades/OP-1091-agents-md-frase-direta-de-que-toda-regra-muda-pelo-fluxo-dec]] |
+| OP-1092 | `defeito` | aberta | — | zeladoria Z-115 (rodada sub-orq1210-d) | 2026-12-10 | [[research/oportunidades/OP-1092-mover-o-app-da-raiz-brain-js-server-js-lib-public-test-para-]] |
 | OP-826 | `defeito` | aberta | — | T-216 (varredura ampla, tabelas/v0-menos-v2.md) | 2026-10-04 | [[research/oportunidades/OP-826-portao-precedencia-js-normalizar-troca-letra-grega-pelo-nome]] |
 | OP-828 | `defeito` | aberta | — | Z-092, promovido por agente-3 (zelador) em T-217, 2026-10-04 | 2026-10-04 | [[research/oportunidades/OP-828-o-ato-aceita-encerrada-que-t-217-escreve-para-o-revisor-inte]] |
 | OP-829 | `defeito` | aberta | — | Z-093 (promovido pelo zelador agente-2); achado em T-218 outbox/propostas.md proposta 2, leitura-56.tsv | 2026-10-05 | [[research/oportunidades/OP-829-transcrever-de-preparar-linhagem-js-toma-status-de-subsecao-]] |

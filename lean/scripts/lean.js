@@ -6,6 +6,7 @@
  *   node lean/scripts/lean.js preparar [--baixar]   liga .lake/packages a um Mathlib ja baixado (ou baixa com --baixar)
  *   node lean/scripts/lean.js build                 lake build do projeto
  *   node lean/scripts/lean.js verificar             build + varredura de fonte + #print axioms; grava lean/verificacao.json
+ *                                                   (com o sha256_lean do .lean compilado de cada teorema: T-326, OP-1074)
  *   node lean/scripts/lean.js inventario            triagem dos claims C-NNN para formalizacao; grava lean/INVENTARIO.md
  *   node lean/scripts/lean.js controle              controle negativo: um teorema com `sorry` TEM de reprovar em `verificar`
  *
@@ -15,6 +16,7 @@
  * §2.5) aceita como "prova formal completa".
  */
 
+const crypto = require("node:crypto");
 const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
@@ -124,6 +126,17 @@ function varrerFonte(arquivo) {
 function lerRegistro() { return JSON.parse(fs.readFileSync(process.env.PRIMOS_LEAN_REGISTRO || path.join(LEAN_DIR, "registro.json"), "utf8")); }
 const arquivoDoModulo = (m) => path.join(LEAN_DIR, ...m.split(".")) + ".lean";
 
+// T-326 (OP-1074). Digesto do .lean que `lake build` compila: o arquivo que arquivoDoModulo(modulo) devolve,
+// e NAO a copia de origem em research/tarefas/*/outbox (outra copia, que pode divergir). sha256 em hex do
+// conteudo com CRLF -> LF antes do hash: o repositorio e `text=auto eol=lf` (.gitattributes) e AGENTS.md 6
+// manda o digesto de artefato textual valer para o que um checkout limpo entrega. `validar.js`
+// (digestoLean) calcula o MESMO valor, sem rodar nada; o teste research/testes/verificacao-formal.test.js
+// confere que as duas funcoes concordam.
+function digestoLean(arquivo) {
+  const bytes = fs.readFileSync(arquivo).toString("latin1").replace(/\r\n/g, "\n");
+  return crypto.createHash("sha256").update(Buffer.from(bytes, "latin1")).digest("hex");
+}
+
 function verificar() {
   const lake = exigirLake();
   const pinos = conferirPinos();
@@ -135,7 +148,10 @@ function verificar() {
 
   for (const r of resultados) {
     const arq = arquivoDoModulo(r.modulo);
-    if (!fs.existsSync(arq)) { r.motivos.push(`arquivo ${path.relative(REPO, arq)} nao existe`); continue; }
+    r.arquivo_lean = path.relative(REPO, arq).split(path.sep).join("/");
+    r.sha256_lean = null;
+    if (!fs.existsSync(arq)) { r.motivos.push(`arquivo ${r.arquivo_lean} nao existe`); continue; }
+    r.sha256_lean = digestoLean(arq);
     for (const nome of varrerFonte(arq)) r.motivos.push(`fonte contem ${nome}`);
   }
 
@@ -162,6 +178,14 @@ function verificar() {
     for (const r of resultados) r.motivos.push("lake build falhou");
   }
 
+  // O digesto tem de ser o do arquivo que o build e o #print axioms viram: se o .lean mudou durante a
+  // verificacao, o resultado nao vale para nenhum dos dois conteudos.
+  for (const r of resultados) {
+    if (r.sha256_lean === null) continue;
+    const arq = arquivoDoModulo(r.modulo);
+    if (!fs.existsSync(arq) || digestoLean(arq) !== r.sha256_lean) r.motivos.push("o .lean mudou durante a verificacao");
+  }
+
   const toolchain = fs.readFileSync(path.join(LEAN_DIR, "lean-toolchain"), "utf8").trim();
   const versao = rodar(lake, ["env", "lean", "--version"]).out.split("\n")[0].trim();
   const mathlib = lerManifesto().packages.find((p) => p.name === "mathlib");
@@ -170,10 +194,12 @@ function verificar() {
     comando: "node lean/scripts/lean.js verificar",
     toolchain, lean: versao, mathlib_rev: mathlib && mathlib.rev,
     axiomas_permitidos: [...AXIOMAS_PERMITIDOS],
+    sha256_lean_convencao: "sha256 hex do conteudo do .lean com CRLF -> LF antes do hash (AGENTS.md 6)",
     build_rc: b.rc, pinos_conferem: pinos.ok,
     ok: b.rc === 0 && resultados.every((r) => r.motivos.length === 0),
     teoremas: resultados.map((r) => ({
-      claim: r.claim, teorema: r.teorema, modulo: r.modulo, origem: r.origem, axiomas: r.axiomas,
+      claim: r.claim, teorema: r.teorema, modulo: r.modulo, origem: r.origem,
+      arquivo_lean: r.arquivo_lean, sha256_lean: r.sha256_lean, axiomas: r.axiomas,
       ok: r.motivos.length === 0, motivos: r.motivos, enunciado_como_o_lean_o_imprime: r.enunciado,
     })),
   };
@@ -272,14 +298,21 @@ function controle() {
 }
 
 // ---------------------------------------------------------------- main
-const [cmd, ...resto] = process.argv.slice(2);
-switch (cmd) {
-  case "preparar": preparar(resto); break;
-  case "build": process.exit(build(true).rc); break;
-  case "verificar": verificar(); break;
-  case "inventario": inventario(); break;
-  case "controle": controle(); break;
-  default:
-    console.error("uso: lean.js <preparar [--baixar]|build|verificar|inventario|controle>");
-    process.exit(2);
+// T-326: o despacho so roda como script. Um teste (research/testes/verificacao-formal.test.js) carrega este
+// arquivo para conferir que digestoLean e AXIOMAS_PERMITIDOS concordam com validar.js; sem a guarda, o
+// require executaria o despacho e sairia com 2.
+function main() {
+  const [cmd, ...resto] = process.argv.slice(2);
+  switch (cmd) {
+    case "preparar": preparar(resto); break;
+    case "build": process.exit(build(true).rc); break;
+    case "verificar": verificar(); break;
+    case "inventario": inventario(); break;
+    case "controle": controle(); break;
+    default:
+      console.error("uso: lean.js <preparar [--baixar]|build|verificar|inventario|controle>");
+      process.exit(2);
+  }
 }
+if (require.main === module) main();
+module.exports = { AXIOMAS_PERMITIDOS, arquivoDoModulo, digestoLean, removerComentarios, varrerFonte };

@@ -4,7 +4,7 @@ tipo_documento: estudo.relatorio
 estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-20
-atualizado_em: 2026-08-25
+atualizado_em: 2026-12-10
 tarefa_id: T-066
 papel: agente-cientifico
 ator: agente-1

@@ -150,7 +150,7 @@ primos/
 │   └── fontes-tNNN/       cópias verbatim de fonte externa, uma raiz por tarefa; depois, imutáveis
 │
 ├── brain.js server.js lib/ public/ test/    o app "Segundo Cérebro" e a tabela de primos (npm start, npm test)
-├── primesieve_src/        clone do primesieve usado como referência de desempenho
+├── vendor/primesieve/     clone do primesieve (repositório Git próprio, gitlink) usado como referência de desempenho
 └── bin/                   executáveis compilados (ignorados pelo Git)
 ```
 

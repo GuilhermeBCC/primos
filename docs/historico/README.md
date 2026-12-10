@@ -38,3 +38,10 @@ O nome antigo é sufixo do novo, então a citação antiga em registro datado (b
 resolve por `lib/legado.js` (`resolverCompat`: o caminho como está e, se não existe, com o prefixo `fontes/`). O que a resolução não cobre
 (script de outbox que monta o caminho à mão, comando de shell em documento, link relativo, URL `/raw/...`) está em
 `research/tarefas/T-328/outbox/resultado.md` §6 e na `OP-1082`.
+
+Saíram da raiz em 2026-12-10, a pedido do dono (sem tarefa: só `git mv` de gitlink e arquivo de apoio):
+
+| o quê | para onde | por quê |
+|---|---|---|
+| `primesieve_src/` (clone do `kimwalisch/primesieve`, repositório Git próprio registrado como gitlink, commit `7889fad`) | `vendor/primesieve/` | código de terceiros usado só como referência de desempenho; `fontes/` não serve, porque as guardas só reconhecem `fontes/fontes-tNNN/` e `fontes/fontes-legadas/`. O `CMakeCache.txt` interno guarda caminho absoluto: para recompilar, apague o cache e rode `cmake` de novo; `libprimesieve.a` e `primesieve.exe` já compilados continuam utilizáveis. As menções antigas em oportunidades e pareceres são registro datado e não foram reescritas |
+| `../t328-inventario/antes.tsv` (fora do repositório) | `docs/historico/t328-inventario-sha256/antes.tsv` | o `mover-fontes.js` de `T-328` grava por padrão o inventário em `<raiz>/../t328-inventario`, que cria uma pasta irmã de `primos/`. O arquivo tem 991 linhas (`caminho`, `bytes`, `sha256` de cada fonte antes do movimento) e é o único `antes` que sobrou; `depois.tsv` não foi gravado. O script está na outbox da tarefa, que é imutável: use `--inventario <dir>` para não repetir isso |

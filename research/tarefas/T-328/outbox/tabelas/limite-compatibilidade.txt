@@ -1,0 +1,95 @@
+# comandos e saidas (arvore real, HEAD 03acb30a, 2026-12-10T13:59:01Z); git grep so le arquivos RASTREADOS
+
+$ git grep -l -E "fontes-(legadas|t[0-9]+)" -- ":(glob)research/tarefas/*/outbox/codigo/**" | wc -l
+95
+$ ... | head -30
+research/tarefas/T-089/outbox/codigo/alargar.js
+research/tarefas/T-129/outbox/codigo/classificar.js
+research/tarefas/T-136/outbox/codigo/fixture-portao.js
+research/tarefas/T-139/outbox/codigo/dado.js
+research/tarefas/T-141/outbox/codigo/medir-artefatos-citados.js
+research/tarefas/T-145/outbox/codigo/auditar-forma.js
+research/tarefas/T-145/outbox/codigo/classificar-forma.js
+research/tarefas/T-151/outbox/codigo/censo-de-duplicacao.js
+research/tarefas/T-151/outbox/codigo/indexar-corpus.js
+research/tarefas/T-153/outbox/codigo/criterio-de-morte.js
+research/tarefas/T-155/outbox/codigo/indexar-corpus.js
+research/tarefas/T-155/outbox/codigo/instrumentar-sobrevivente-t155.js
+research/tarefas/T-155/outbox/codigo/medir-dedup-t155.js
+research/tarefas/T-186/outbox/codigo/gerar-nucleo-corrigido.js
+research/tarefas/T-186/outbox/codigo/medir-t186.js
+research/tarefas/T-198/outbox/codigo/paley-c3.lean
+research/tarefas/T-200/outbox/codigo/montar-contexto.js
+research/tarefas/T-200/outbox/codigo/operacao.test.js
+research/tarefas/T-203/outbox/codigo/montar-contexto-t203-ataque.test.js
+research/tarefas/T-203/outbox/codigo/montar-contexto-t203.test.js
+research/tarefas/T-203/outbox/codigo/montar-contexto.js
+research/tarefas/T-205/outbox/codigo/medir-t205.js
+research/tarefas/T-207/outbox/codigo/aplicar-ressalva.js
+research/tarefas/T-216/outbox/codigo/comparar.js
+research/tarefas/T-216/outbox/codigo/controle-oraculo.js
+research/tarefas/T-216/outbox/codigo/criterio1.sh
+research/tarefas/T-216/outbox/codigo/t092.sh
+research/tarefas/T-216/outbox/codigo/varredura.js
+research/tarefas/T-218/outbox/codigo/censo-declara.js
+research/tarefas/T-225/outbox/codigo/tabela.js
+
+$ git grep -l -E "(node|python|npm|grep|git|sha256sum|cat|ls|Get-Content) [^|]*fontes-(legadas|t[0-9]+)/" -- ":(glob)research/tarefas/*/outbox/**/*.md" | wc -l
+23
+
+$ git grep -n -E "path\.(join|resolve)\([^)]*[\"']fontes-(legadas|t[0-9]+)" -- "*.js" ":!fontes-*" ":!research/tarefas/*/bundle/**" | wc -l
+research/ferramentas/guardas-superficie.js:254:  const registryPath = path.join(root, "fontes-legadas", "brain", "REGISTRY.md");
+research/tarefas/T-089/outbox/codigo/alargar.js:22:    arquivo: path.join(BUNDLE, "fontes-legadas/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_fast.cpp"),
+research/tarefas/T-136/outbox/codigo/fixture-portao.js:34:  fs.mkdirSync(path.join(raiz, "fontes-legadas"), { recursive: true });
+research/tarefas/T-136/outbox/codigo/fixture-portao.js:36:  fs.writeFileSync(path.join(raiz, "fontes-legadas", "origem.md"), "origem\n");
+research/tarefas/T-141/outbox/codigo/medir-artefatos-citados.js:15:const REGISTRY = path.join(BUNDLE, "fontes-legadas", "brain", "REGISTRY.md");
+research/tarefas/T-145/outbox/codigo/auditar-forma.js:353:  const registryPath = path.join(bundleArquivos, "fontes-legadas", "brain", "REGISTRY.md");
+research/tarefas/T-186/outbox/codigo/medir-t186.js:84:  fs.mkdirSync(path.join(raiz, "fontes-legadas"), { recursive: true });
+research/tarefas/T-186/outbox/codigo/medir-t186.js:86:  fs.writeFileSync(path.join(raiz, "fontes-legadas", "origem.md"), "origem\n");
+research/tarefas/T-200/outbox/codigo/operacao.test.js:604:  const f = await fixture(t), dir = path.join(f.root, "fontes-legadas", "lab"); fs.mkdirSync(dir, { recursive: t
+research/tarefas/T-200/outbox/codigo/operacao.test.js:624:  assert.ok(fs.existsSync(path.join(f.taskDir, "bundle", "arquivos", "fontes-legadas", "lab", "auditoria_classif
+research/tarefas/T-205/outbox/codigo/medir-t205.js:70:  const FX_DIR = path.join(copia, "fontes-legadas", "fixture-t205");
+research/tarefas/T-205/outbox/codigo/medir-t205.js:146:  const ORIG = path.join(copia, "fontes-legadas", "brain", "ROADMAP.md");
+research/tarefas/T-207/outbox/codigo/aplicar-ressalva.js:25:const REGISTRY = path.join(B, "fontes-legadas/brain/REGISTRY.md");
+research/tarefas/T-228/outbox/codigo/conferir-oam.js:25:const T225 = path.join(RAIZ, "fontes-t225", "openai-math", "SHA256SUMS-downloads.txt");
+research/tarefas/T-229/outbox/codigo/verifica-trechos.js:74:  const ctrl = fs.readFileSync(path.join(B, "fontes-legadas/brain/REGISTRY.md"), "utf8").split("\n")[129];
+research/tarefas/T-231/outbox/codigo/fontes-externas-raiz.test.js:43:  const dir = path.join(root, "fontes-t999");
+research/tarefas/T-237/outbox/codigo/aplicar-norma-t237.js:77:  const fonte = fs.readFileSync(path.join(raiz, "fontes-t225/git/brain-README.md"), "utf8");
+research/tarefas/T-237/outbox/codigo/simular-t237.js:66:  const alvo = path.join(copia, "fontes-t225", "git", "brain-README.md");
+research/tarefas/T-242/outbox/codigo/controles-plantados.js:64:    plantarFonte(root, "fontes-t998", "copia de controle\n", { tarefa_id: "T-998" }); return () => fs.rmSyn
+research/tarefas/T-242/outbox/codigo/controles-plantados.js:66:    plantarFonte(root, "fontes-t242", "copia de controle\n", { ator: "cientifico-T231-s1" }); return () => 
+research/tarefas/T-242/outbox/codigo/controles-plantados.js:68:    const f = path.join(root, "fontes-t242/scripts/excerto.js"); fs.mkdirSync(path.dirname(f), { recursive:
+research/tarefas/T-242/outbox/codigo/controles-plantados.js:70:    return () => fs.rmSync(path.join(root, "fontes-t242"), { recursive: true, force: true }); } },
+research/tarefas/T-242/outbox/codigo/controles-plantados.js:74:    fs.writeFileSync(path.join(root, "fontes-t242/c.txt"), novo, "utf8");
+research/tarefas/T-242/outbox/codigo/controles-plantados.js:76:    fs.writeFileSync(path.join(root, "fontes-t242/c.txt.meta.md"), sc, "utf8");
+research/tarefas/T-242/outbox/codigo/controles-plantados.js:77:    return () => fs.rmSync(path.join(root, "fontes-t242"), { recursive: true, force: true }); } },
+research/tarefas/T-243/outbox/codigo/montar-contexto.test.js:222:    const raiz = path.join(RAIZ_VIVA, "fontes-t225");
+research/tarefas/T-245/outbox/codigo/gera-copias.js:24:  const fastSrc = path.join(bund, "fontes-legadas/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_fast.cp
+research/tarefas/T-248/outbox/codigo/gera-copias-psie.js:25:  const psi = ler(path.join(bund, "fontes-legadas/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_ps
+research/tarefas/T-249/outbox/codigo/gera-copias.js:28:  const f0 = ler(path.join(bund, "fontes-legadas/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_fast.cpp
+research/tarefas/T-256/outbox/codigo/gera-copias-t256.js:23:  const psi = ler(path.join(bund, "fontes-legadas/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_ps
+research/tarefas/T-258/outbox/codigo/gera-copias-t258.js:23:  const psi = ler(path.join(bund, "fontes-legadas/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_ps
+research/tarefas/T-259/outbox/codigo/gera-copias-t259.js:23:  const psi = ler(path.join(bund, "fontes-legadas/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_ps
+research/tarefas/T-263/outbox/codigo/gera-copias-t263.js:23:  const psi = ler(path.join(bund, "fontes-legadas/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_ps
+research/tarefas/T-264/outbox/codigo/gera-copias-t264.js:23:  const psi = ler(path.join(bund, "fontes-legadas/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_ps
+research/tarefas/T-265/outbox/codigo/gera-copias-t265.js:23:  const psi = ler(path.join(bund, "fontes-legadas/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_ps
+research/tarefas/T-267/outbox/codigo/gera-copias-t267.js:23:  const psi = ler(path.join(bund, "fontes-legadas/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_ps
+research/tarefas/T-269/outbox/codigo/gera-copias-t269.js:24:    [path.join(bund, "fontes-legadas/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_psiE.cpp"), "in
+research/tarefas/T-300/outbox/codigo/ensaio-portao.js:210:  const regHash = sha(fs.readFileSync(path.join(casos.D, "fontes-legadas/brain/REGISTRY.md")));
+research/testes/fontes-externas-raiz.test.js:43:  const dir = path.join(root, "fontes-t999");
+research/testes/montar-contexto.test.js:222:    const raiz = path.join(RAIZ_VIVA, "fontes-t225");
+research/testes/nucleo.test.js:461:  fs.mkdirSync(path.join(root, "fontes-legadas"), { recursive: true });
+research/testes/nucleo.test.js:462:  fs.writeFileSync(path.join(root, "fontes-legadas", "x.md"), "conteudo legado de teste\n", "utf8");
+research/testes/nucleo.test.js:463:  const hashLegado = crypto.createHash("sha256").update(fs.readFileSync(path.join(root, "fontes-legadas", "x.md"))).digest("hex");
+research/testes/nucleo.test.js:699:    fs.mkdirSync(path.join(root, "fontes-legadas", "brain"), { recursive: true });
+research/testes/nucleo.test.js:701:    fs.writeFileSync(path.join(root, "fontes-legadas", "brain", "REGISTRY.md"), "origem preservada");
+research/testes/nucleo.test.js:800:    fs.mkdirSync(path.join(root, "fontes-legadas", "brain"), { recursive: true });
+research/testes/nucleo.test.js:802:    fs.writeFileSync(path.join(root, "fontes-legadas", "brain", "REGISTRY.md"), "conteudo");
+research/testes/operacao.test.js:603:  const f = await fixture(t), dir = path.join(f.root, "fontes-legadas", "lab"); fs.mkdirSync(dir, { recursive: true });
+research/testes/operacao.test.js:623:  assert.ok(fs.existsSync(path.join(f.taskDir, "bundle", "arquivos", "fontes-legadas", "lab", "auditoria_classificacao_quadratica_c4_
+
+$ git grep -l -E "fontes-(legadas|t[0-9]+)\\\\" -- . ":!fontes-*" | wc -l   (citacao com barra invertida)
+28
+
+$ git grep -l -E "[Ff]ontes-[Ll]egadas|FONTES-LEGADAS" -- . ":!fontes-*" | xargs git grep -l -E "(Fontes-Legadas|FONTES-LEGADAS|Fontes-T[0-9])" | wc -l   (caixa diferente)
+37

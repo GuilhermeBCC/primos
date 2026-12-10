@@ -1,0 +1,3 @@
+0a1,2
+> [AVISO] research/governanca/FLUXO.md: mudou fora do protocolo — digest nao bate com a ultima entrada do historico
+> [AVISO] research/governanca/papeis/agente-cientifico.md: mudou fora do protocolo — digest nao bate com a ultima entrada do historico

@@ -1,0 +1,15 @@
+{
+  "antes_ancoradas": 285967,
+  "depois_ancoradas": 286108,
+  "ancoradas_que_resolviam_antes_literal": 283279,
+  "chaves_distintas_que_resolviam_antes": 218453,
+  "comparadas_citacoes_em_arquivos_nao_editados": 283173,
+  "dessas_resolvem_depois_por_compat": 283173,
+  "citacoes_em_arquivos_editados_pelo_patch": 106,
+  "arquivos_editados_com_citacao": 22,
+  "violacoes": 0,
+  "nao_resolviam_antes": 2688,
+  "nao_resolviam_antes_e_continuam_depois": 2678,
+  "depois_ancoradas_literal": 67,
+  "depois_ancoradas_so_por_compat": 283273
+}

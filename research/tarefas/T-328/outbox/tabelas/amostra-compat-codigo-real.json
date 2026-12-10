@@ -1,0 +1,54 @@
+{
+  "citacoes_antigas_que_resolviam_antes": 283279,
+  "caminhos_distintos": 1050,
+  "resolvem_depois_pelo_codigo_real": 1050,
+  "dos_quais_so_por_compat": 1050,
+  "violacoes": 0,
+  "por_superficie": {
+    "fora-de-research": {
+      "caminhos_distintos": 5,
+      "resolvem": 5
+    },
+    "codigo": {
+      "caminhos_distintos": 7,
+      "resolvem": 7
+    },
+    "dentro-de-fontes": {
+      "caminhos_distintos": 127,
+      "resolvem": 127
+    },
+    "research-outros": {
+      "caminhos_distintos": 19,
+      "resolvem": 19
+    },
+    "historico-log": {
+      "caminhos_distintos": 157,
+      "resolvem": 157
+    },
+    "linhagem": {
+      "caminhos_distintos": 1,
+      "resolvem": 1
+    },
+    "ledger-propriedade": {
+      "caminhos_distintos": 548,
+      "resolvem": 548
+    },
+    "oportunidade": {
+      "caminhos_distintos": 38,
+      "resolvem": 38
+    },
+    "parecer-revisao": {
+      "caminhos_distintos": 35,
+      "resolvem": 35
+    },
+    "historico-tarefa-bundle-ou-evento": {
+      "caminhos_distintos": 858,
+      "resolvem": 858
+    },
+    "tarefa-outras": {
+      "caminhos_distintos": 1016,
+      "resolvem": 1016
+    }
+  },
+  "primeiras_violacoes": []
+}

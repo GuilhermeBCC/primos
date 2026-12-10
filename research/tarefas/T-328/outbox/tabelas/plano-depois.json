@@ -1,0 +1,203 @@
+{
+  "arquivos": [
+    {
+      "entidade": "SRC-BRAIN-REGISTRY",
+      "caminho": "fontes-legadas/brain/REGISTRY.md",
+      "sha256": "c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26",
+      "finalidade": "fonte cientifica autoritativa"
+    },
+    {
+      "entidade": "SRC-BRAIN-STATE",
+      "caminho": "fontes-legadas/brain/.research/STATE.md",
+      "sha256": "1abcb23d25b020939d75ddcf6ea497a8451f168bea10069d5873b6b5168127ab",
+      "finalidade": "fonte cientifica autoritativa"
+    },
+    {
+      "entidade": "SRC-BRAIN-RETRACTIONS",
+      "caminho": "fontes-legadas/brain/.research/RETRACTIONS.md",
+      "sha256": "662e222bdca8dd60c6e7493c003e7a18c0b2a4b24e7710212c0568f8ecda902d",
+      "finalidade": "fonte cientifica autoritativa"
+    },
+    {
+      "entidade": "research.manifesto",
+      "caminho": "research/MANIFESTO.md",
+      "sha256": "bb1c8ad7fd7e8113ca5ac3acd455d5bb1935b18fb97647185274e76574077ea4",
+      "finalidade": "perfil normativo e papel"
+    },
+    {
+      "entidade": "research.governanca.fluxo.v1",
+      "caminho": "research/governanca/FLUXO.md",
+      "sha256": "d24f3994c1c7efbfcb9dd171ae70e78ae1a32178e1ce6b630c7c63c751cb4225",
+      "finalidade": "perfil normativo e papel"
+    },
+    {
+      "entidade": "research.taxonomia.documentos.v1",
+      "caminho": "research/taxonomia/documentos.md",
+      "sha256": "159494c95a1e0de09d5c7c468a56f044f43bead4f0f3f6bff76cde63f8c451ee",
+      "finalidade": "perfil normativo e papel"
+    },
+    {
+      "entidade": "research.taxonomia.enunciados.v1",
+      "caminho": "research/taxonomia/enunciados.md",
+      "sha256": "eb92e1a59d4ee065a4e08f24e63271ca8ce96f67a45a2b1a7d3d295a8cd3210c",
+      "finalidade": "perfil normativo e papel"
+    },
+    {
+      "entidade": "research.taxonomia.estados.v1",
+      "caminho": "research/taxonomia/estados.md",
+      "sha256": "af9cbfbd5f4f155f7db1a2098c2529d8ea3c1a74e13080ac0d62ae01b15c66ac",
+      "finalidade": "perfil normativo e papel"
+    },
+    {
+      "entidade": "research.taxonomia.relacoes.v1",
+      "caminho": "research/taxonomia/relacoes.md",
+      "sha256": "e97e3c7038b3bac52e6f7b52d653bcfa08c91837ff4c35f91cb02d192a76eed0",
+      "finalidade": "perfil normativo e papel"
+    },
+    {
+      "entidade": "research.taxonomia.aliases-legado.v1",
+      "caminho": "research/taxonomia/aliases-legado.md",
+      "sha256": "fa2e0cb893cc49b3bd1b2c8c2f1202a60eb7698bd6fa26a39e4f9e0fa0b95114",
+      "finalidade": "perfil normativo e papel"
+    },
+    {
+      "entidade": "research.schemas.documento.v1",
+      "caminho": "research/schemas/documento.schema.md",
+      "sha256": "6a351f2c87d4677e57329ac098f52cbcfba8f50e31fb9e6243ac3643566ec5db",
+      "finalidade": "perfil normativo e papel"
+    },
+    {
+      "entidade": "research.schemas.evidencia.v1",
+      "caminho": "research/schemas/evidencia.schema.md",
+      "sha256": "b74a90fa9f383bc1a723cf47833bc2024f975b5f2d4ed6644b5bfc88991a080a",
+      "finalidade": "perfil normativo e papel"
+    },
+    {
+      "entidade": "research.schemas.estudo.v1",
+      "caminho": "research/schemas/estudo.schema.md",
+      "sha256": "6a48d2ff5f1cf73eb07ba4deffa6176d664dc450f84aee7c0ad2821b49546269",
+      "finalidade": "perfil normativo e papel"
+    },
+    {
+      "entidade": "research.schemas.tarefa.v1",
+      "caminho": "research/schemas/tarefa.schema.md",
+      "sha256": "4ebcee17dc83f3446babc44bb23a8d2cf368997779e077b897c8eda85250b437",
+      "finalidade": "perfil normativo e papel"
+    },
+    {
+      "entidade": "research.schemas.evento.v1",
+      "caminho": "research/schemas/evento.schema.md",
+      "sha256": "8ba5231b6fd861ea7424c57090a602b02635fc97d68a241a0a985d12ecb2b93e",
+      "finalidade": "perfil normativo e papel"
+    },
+    {
+      "entidade": "research.papel.agente-cientifico.v1",
+      "caminho": "research/governanca/papeis/agente-cientifico.md",
+      "sha256": "23b7ad9b2f0a51bd2bead13256b98775738a6c041acbd987aae9707f2c285f28",
+      "finalidade": "perfil normativo e papel"
+    },
+    {
+      "entidade": "research.ferramentas.busca-literal",
+      "caminho": "research/ferramentas/busca-literal.js",
+      "sha256": "d494c4811ea192bea48b2b3464f0db4f02c0b1347388da6881c28cea86cb1ca1",
+      "finalidade": "perfil normativo e papel"
+    },
+    {
+      "entidade": "research.ferramenta.extrair-declaracao-js",
+      "caminho": "research/ferramentas/extrair-declaracao-js.js",
+      "sha256": "27e435d6635d5f4032562c69d9a041bfb0a195bfe56e284fba1550b06c88414f",
+      "finalidade": "perfil normativo e papel"
+    },
+    {
+      "entidade": "research.governanca.decisoes",
+      "caminho": "research/governanca/DECISOES.md",
+      "sha256": "b1714fc58f5ffed94b143d5bee383b65b755bc6204b9cf28f1a7441c1403bd9c",
+      "finalidade": "Wikilink normativo de research/governanca/FLUXO.md"
+    },
+    {
+      "entidade": "research.papel.planejador.v1",
+      "caminho": "research/governanca/papeis/planejador.md",
+      "sha256": "78452f061e20e9311a269c522171e895e4a3d9f448068195c414d4da23f0cbad",
+      "finalidade": "Wikilink normativo de research/governanca/FLUXO.md"
+    },
+    {
+      "entidade": "research.papel.curador.v1",
+      "caminho": "research/governanca/papeis/curador.md",
+      "sha256": "827d9bb2cf592a38cdf112dcd6cd6db8c253a1ed02a20b6004b0cc8bfbb33041",
+      "finalidade": "Wikilink normativo de research/governanca/FLUXO.md"
+    },
+    {
+      "entidade": "research.papel.diretor.v1",
+      "caminho": "research/governanca/papeis/diretor.md",
+      "sha256": "3c3454204eea58fbac397f2b85fedba8a7a8e22de8b6bd284fdb1ec41159e20a",
+      "finalidade": "Wikilink normativo de research/governanca/FLUXO.md"
+    },
+    {
+      "entidade": "research.papel.revisor-critico.v1",
+      "caminho": "research/governanca/papeis/revisor-critico.md",
+      "sha256": "b243fa6f0d53744fd050779adbcc36ae1d2a60a16da6a71c613b42abd820f783",
+      "finalidade": "Wikilink normativo de research/governanca/FLUXO.md"
+    },
+    {
+      "entidade": "research.papel.revisor-integrador.v1",
+      "caminho": "research/governanca/papeis/revisor-integrador.md",
+      "sha256": "40ca4e852113b67a8904db074c6048afd38e0f489e3abf1938c0044015324e50",
+      "finalidade": "Wikilink normativo de research/governanca/FLUXO.md"
+    },
+    {
+      "entidade": "research.papel.zelador.v1",
+      "caminho": "research/governanca/papeis/zelador.md",
+      "sha256": "f8707622afcddb60350bd54864d43553bbb6654fc0529e923cbf6f3aa1651a32",
+      "finalidade": "Wikilink normativo de research/governanca/FLUXO.md"
+    },
+    {
+      "entidade": "research.migracao.mapeamento-legado.v1",
+      "caminho": "research/migracao/MAPEAMENTO-LEGADO.md",
+      "sha256": "a372087ec2deca8651aa6640d0850cec6ec89a8c59cf44ac3340ddbb1112df93",
+      "finalidade": "Wikilink normativo de research/taxonomia/aliases-legado.md"
+    },
+    {
+      "entidade": "research.schemas.cabecalho.v1",
+      "caminho": "research/schemas/cabecalho.schema.md",
+      "sha256": "f4e630890d712030ce7eb4b884cd37664283f1fd76d288ccb8b13fddfffca08f",
+      "finalidade": "Wikilink normativo de research/schemas/documento.schema.md"
+    },
+    {
+      "entidade": "research.schemas.historico.v1",
+      "caminho": "research/schemas/historico.schema.md",
+      "sha256": "617579f28c8b440ce14eeebefe7e1882a0248e0872a139814f3dbce96a42b39c",
+      "finalidade": "Wikilink normativo de research/schemas/documento.schema.md"
+    },
+    {
+      "entidade": "research.migracao.propriedade.v1",
+      "caminho": "research/migracao/propriedade.md",
+      "sha256": "c7a5753f43a4c39a2a0402675d4d5cc3c7fb102eaf9ceef276cda405cd8add3e",
+      "finalidade": "Wikilink normativo de research/governanca/papeis/agente-cientifico.md"
+    },
+    {
+      "entidade": "DEC-002",
+      "caminho": "research/migracao/DEC-002-regra-dos-talvez.md",
+      "sha256": "0c1a11f42a2d058d866b78549d3b5071e748a9cf22994c0bc6b56168d28c8215",
+      "finalidade": "Wikilink normativo de research/governanca/DECISOES.md"
+    },
+    {
+      "entidade": "DEC-003",
+      "caminho": "research/oportunidades/DEC-003-decisao-das-oportunidades-abertas.md",
+      "sha256": "3fd616682893f955c84b0b77a7a9ff8c9011b00237a74158cbace09c12a53b7a",
+      "finalidade": "Wikilink normativo de research/governanca/DECISOES.md"
+    },
+    {
+      "entidade": "research.migracao.equivalencias.v1",
+      "caminho": "research/migracao/equivalencias.md",
+      "sha256": "600d138d7d3830c0dace000c5d6614c02a750ad0f242611bc05a9b5874b78e35",
+      "finalidade": "Wikilink normativo de research/migracao/MAPEAMENTO-LEGADO.md"
+    },
+    {
+      "entidade": "research.migracao.plano-brain.v1",
+      "caminho": "research/migracao/PLANO-BRAIN.md",
+      "sha256": "9e35ffd9bd393e698d94207ce1a805fca699ac1020838f9dd6f40bc69f15a620",
+      "finalidade": "Wikilink normativo de research/migracao/DEC-002-regra-dos-talvez.md"
+    }
+  ],
+  "exclusoes": 0
+}

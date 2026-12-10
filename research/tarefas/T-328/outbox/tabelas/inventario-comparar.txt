@@ -1,0 +1,8 @@
+{
+  "antes": 991,
+  "depois": 991,
+  "sumiram": 0,
+  "novos": 0,
+  "mudaram": 0,
+  "iguais": 991
+}

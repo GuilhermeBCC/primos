@@ -1,0 +1,39 @@
+
+> primos@1.0.0 research:testes-quorum
+> node --test --test-name-pattern="T-196|DEC-014|T-313|T-314|T-317|o quorum conta" research/testes/catraca-normativa.test.js research/testes/linhagem-rotulo.test.js
+
+✔ T-177: o quorum conta so transicao que carrega papel, e a transicao pendente entra (6.6539ms)
+✔ T-196 rota A: edicao real de AGENTS.md com mtime rebobinado por utimesSync nao dispensa o quorum de nivel 3 (467.5446ms)
+✔ T-196 rota B: edicao de nivel 3 na rodada 1, devolucao e reexecucao sem retocar nao dispensa o quorum (631.5584ms)
+✔ T-196 nao-regressao: tarefa que nao toca arquivo ancorado continua fechando com uma linhagem pela CLI (310.384ms)
+✔ T-317 (a): exigirQuorumNivel3 devolvendo null na primeira linha reprova, com as duas ancoras de chamada de pe (QC/QF) (368.3864ms)
+✔ T-317 (b): NIVEIS[3].quorum de 3 para 1 reprova (QD) (312.1001ms)
+✔ T-317 (c): linhagensDaTarefa que conta o executor tres vezes reprova (QE) (382.1497ms)
+✔ T-317 (d): ehNomeDePapel, transicaoComPapel, janelaNivel3 e arquivosNivel3Tocados tambem decidem o quorum, e noEscopo (que faria conferir sair vazio) tambem reprovam (2761.3792ms)
+✔ T-317 (e): segunda declaracao da mesma funcao (hoisting: a ultima vence em execucao) reprova (413.2104ms)
+✔ T-317 (f): NIVEIS[3].quorum mudado EM EXECUCAO (depois da declaracao) reprova a conferencia viva (51.0317ms)
+✔ T-317 (g): controle — edicao legitima fora dos corpos guardados (comentario e funcao nova em tarefas.js) continua passando (636.1873ms)
+✔ T-317 (h): o digesto dos corpos bate com a arvore real e esta espelhado neste arquivo (13.3898ms)
+✔ T-317 (i): o preflight roda os testes de quorum, e o filtro por nome ainda os seleciona (1.841ms)
+✔ T-317 (j): quorum atingido (3 rotulos) mas catraca reprovando a arvore: concluida recusa com CATRACA_N3_REPROVADA (445.7428ms)
+✔ DEC-014 (a): tres rotulos de subagente distintos nas tres transicoes com papel dao 3 linhagens (9.1717ms)
+✔ DEC-014 (b): o mesmo rotulo em tres transicoes conta 1 (6.9354ms)
+✔ DEC-014 (c): nome de papel puro nao conta e aparece em nomeDePapel (12.6587ms)
+✔ T-313 (d): `Crítico` com acento vai para nomeDePapel e nao conta (10.349ms)
+✔ T-313 (e): sub-critico vai para nomeDePapel e nao conta (9.7447ms)
+✔ T-313 (f): sub-orq-a e orq-a contam 2 linhagens distintas (8.3395ms)
+✔ T-313 (g): o mesmo rotulo com e sem acento conta 1 (15.043ms)
+✔ T-314 (h): sub-sub-critico e sub- vao para nomeDePapel e nao contam; sub-sub-orq-a conta como linhagem propria (16.5638ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6935.0764
+
+real	0m7.858s
+user	0m0.075s
+sys	0m0.138s
+rc=0

@@ -1,0 +1,97 @@
+{
+  "ator": "sub-orq1209-d",
+  "servida_em": "2026-12-10T13:58:30.099Z",
+  "token": "ae35c33a-71e0-4a9d-a59f-13e276f9cd3c",
+  "ordem": {
+    "tarefa": "T-329",
+    "titulo": "planejador arquiva as oportunidades aceitas obsoletas, uma a uma, cada uma com o comando que prova a obsolescencia",
+    "papel": "planejador",
+    "arquivo_do_papel": "research/governanca/papeis/planejador.md",
+    "pasta": "research/tarefas/T-329",
+    "estado_atual": "contexto_pendente",
+    "proximo_estado": "contexto_pendente",
+    "porque": "tarefa nova, sem contexto: monte o proprio bundle antes de executar",
+    "ator": "sub-orq1209-d",
+    "oportunidades": [
+      {
+        "id": "OP-103",
+        "arquivo": "research/oportunidades/OP-1034-a-catraca-de-nivel-3-aceita-enfraquecimento-por-adicao-nas-q.md",
+        "titulo": "a catraca de nivel 3 aceita enfraquecimento por adicao nas quatro condicoes da barra e na lista do dono: 14 edicoes aditivas passaram em copia (T-316)",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-103",
+        "arquivo": "research/oportunidades/OP-1037-quem-confere-conferir-conferircorpos-digestodoscorpos-janela.md",
+        "titulo": "quem confere (conferir, conferirCorpos, digestoDosCorpos, janelaDe, normalizar) nao tem digesto de corpo: o laco de reescrever o conferidor continua so por quorum (T-317)",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-105",
+        "arquivo": "research/oportunidades/OP-1052-validar-js-nao-cobra-fronteira-md-em-lab-ativo-agents-md-2-1.md",
+        "titulo": "validar.js nao cobra fronteira.md em lab ativo (AGENTS.md 2.13 sem cobranca em codigo)",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-106",
+        "arquivo": "research/oportunidades/OP-1061-linhas-a-b-de-cada-par-como-gradiente-exato-de-troca-para-a-.md",
+        "titulo": "Linhas A/B de cada par como gradiente exato de troca para a multiplicidade de Ramsey de K_4 (aberta entre 0.0287 e ~0.0303, NAO LIDO); Paley(29) estavel por troca em K_3..K_5",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-106",
+        "arquivo": "research/oportunidades/OP-1067-montagem-de-tarefa-cujo-contrato-pede-outbox-evidencia-md-na.md",
+        "titulo": "Montagem de tarefa cujo contrato pede outbox/evidencia.md nao declara outbox: evidencia.md no plano, e a allowlist congelada nao a permite (T-322 entregou o rascunho em tabelas/evidencia-rascunho.txt)",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-107",
+        "arquivo": "research/oportunidades/OP-1072-exploracao-em-chat-produz-prova-e-numeros-sem-tarefa-nem-rc-.md",
+        "titulo": "Exploracao em chat produz prova e numeros sem tarefa nem RC formal e nada cobra",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-107",
+        "arquivo": "research/oportunidades/OP-1079-fluxo-md-10-nao-diz-o-papel-da-tarefa-aplicar-nota-em-artigo.md",
+        "titulo": "FLUXO.md §10 nao diz o papel da tarefa 'aplicar nota' em artigos/ nem trata nota-datada.md na allowlist da outbox",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-828",
+        "arquivo": "research/oportunidades/OP-828-o-ato-aceita-encerrada-que-t-217-escreve-para-o-revisor-inte.md",
+        "titulo": "o ato aceita -> encerrada que T-217 escreve para o revisor-integrador nao tem gatilho: despertar.js linha 84 so roteia oportunidade aberta, e OP-276, OP-281, OP-313, OP-371, OP-810 e OP-817 nao chegam a nenhuma ordem de integrador; decidir o gatilho depois que a norma de T-217 for julgada (Z-092)",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-831",
+        "arquivo": "research/oportunidades/OP-831-o-ato-aceita-encerrada-de-t-217-exige-so-que-o-artefato-reso.md",
+        "titulo": "o ato aceita -> encerrada de T-217 exige so que o artefato resolvedor exista, nao que tenha atravessado o proprio rito: a entrega da rodada 2 de T-066 (bloqueada, sem em_conformidade) serviria para encerrar OP-313; quarta vedacao proposta por RC-T-217 (resolvedor de tarefa concluida, zeladoria fechada ou commit integrado) e norma nivel 2 a decidir",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-847",
+        "arquivo": "research/oportunidades/OP-847-agents-md-2-10-clausula-de-ausencia-integrada-por-t-153-item.md",
+        "titulo": "AGENTS.md 2.10 (clausula de ausencia integrada por T-153) item 3 exige controle positivo 'pelo mesmo caminho', mas a frase final recomenda busca-literal.js, cujo reteste de controle roda fixo:true ignorarCaso:false (linhas 524-529) e nao pelas flags da consulta; achado 3 menor de RC-T-153 nao aplicado na integracao",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-849",
+        "arquivo": "research/oportunidades/OP-849-t-220-exige-o-enunciado-oficial-da-hipotese-de-riemann-clay-.md",
+        "titulo": "T-220 exige o enunciado oficial da Hipotese de Riemann (Clay) verbatim com fonte para aplicar o gate de enunciado ao artigo 10, e o acervo so tem a URL (referencias.md l.18): a montagem nao pode congelar a fonte e a rede esta fora do papel",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-860",
+        "arquivo": "research/oportunidades/OP-860-resto-estrutural-de-op-742-sem-portador-apos-t-193-concluida.md",
+        "titulo": "resto estrutural de OP-742 sem portador apos T-193 concluida: nenhuma ferramenta ou protocolo de resolucao de referencia consulta git log --all --diff-filter=ADR antes de declarar artefato ausente, e o destino citavel vigente de C-083 absorvido de OP-743 segue sem decisao; grep -l -E 'git log --all|diff-filter=ADR' em research/oportunidades/OP-*.md devolve so OP-624 (sem_desfecho), OP-742, OP-743 (encerrada) e OP-830, nenhuma com esse escopo",
+        "porque": "papel_alvo declarado"
+      }
+    ],
+    "oportunidades_omitidas": {
+      "quantas": 18,
+      "de": 30,
+      "criterio": "as que nomeiam a tarefa no titulo primeiro, depois as declaradas em 'papel_alvo' e por fim as por mencao; ID crescente dentro de cada grupo. Teto de 12",
+      "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo planejador --estado aberta"
+    }
+  },
+  "recusadas": []
+}

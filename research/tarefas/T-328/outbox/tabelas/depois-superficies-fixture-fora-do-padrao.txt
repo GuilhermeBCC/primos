@@ -1,0 +1,4 @@
+[SUPERFICIES] FALHOU (2 erro(s))
+- fontes/lixo/: fora do padrao: so fontes/fontes-legadas/ e fontes/fontes-tNNN/ existem sob fontes/ (FLUXO.md secao 10, Copia congelada)
+- fontes-t999/: raiz de copia congelada no lugar antigo; o caminho vigente e fontes/fontes-t999/ (FLUXO.md secao 10, Copia congelada)
+rc=1

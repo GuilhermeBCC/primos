@@ -1,3 +1,4 @@
 {"ator":"agente-6","estado":"contexto_pendente","papel":"agente-cientifico","hora":"2026-10-09T13:14:32.778Z"}
 {"ator":"agente-7","estado":"resultado_entregue","papel":"revisor-critico","hora":"2026-10-09T13:18:53.945Z"}
 {"ator":"agente-5","estado":"em_conformidade","papel":"revisor-integrador","hora":"2026-10-09T13:24:47.638Z"}
+{"ator":"sub-orq1210-a","estado":"devolvida","papel":"agente-cientifico","hora":"2026-12-10T20:02:20.396Z"}

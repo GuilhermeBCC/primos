@@ -10,6 +10,9 @@
 const crypto = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
+// T-328: as origens legadas moram em `fontes/fontes-legadas/`; linha de ledger que ainda diz `fontes-legadas/...`
+// resolve por compatibilidade (lib/legado.js), sem reescrever a linha.
+const { resolverCompat } = require("../../lib/legado.js");
 
 const PHASES = new Set([
   "legado",
@@ -142,7 +145,9 @@ function validateOwnership(manifest, projectRoot, options = {}) {
     }
     if (record.origem_legada && record.hash_legado) {
       try {
-        const legacy = resolveInside(projectRoot, record.origem_legada.replace(/`/g, ""));
+        const origem = record.origem_legada.replace(/`/g, "");
+        let legacy = resolveInside(projectRoot, origem);
+        if (!fs.existsSync(legacy)) legacy = resolveInside(projectRoot, resolverCompat(projectRoot, origem).relativo);
         if (!fs.existsSync(legacy)) issues.push(`${prefix}: origem legada nao existe`);
         else if (sha256File(legacy) !== record.hash_legado) {
           const message = `${prefix}: origem legada mudou depois do hash registrado`;

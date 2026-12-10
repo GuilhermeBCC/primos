@@ -42,6 +42,9 @@ const crypto = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
 const { parseOwnershipFile } = require("./propriedade.js");
+// T-328: a origem legada mora em `fontes/fontes-legadas/`; o ledger tem linhas com o nome antigo e (a partir de T-328)
+// linhas com o novo, e `alvo` da CLI pode vir em qualquer das duas formas.
+const { nomeCanonico, resolverCompat } = require("../../lib/legado.js");
 const { appendHistory } = require("./historico.js");
 
 const PROJECT_ROOT = path.resolve(__dirname, "..", "..");
@@ -70,11 +73,11 @@ function separarPorFase(linhas) {
 // Quais entidades declaram esta origem, e o que o digest delas diz hoje.
 function afetadas(origemRel) {
   const alvo = String(origemRel).split(path.sep).join("/");
-  const abs = path.join(PROJECT_ROOT, alvo);
+  const abs = resolverCompat(PROJECT_ROOT, alvo).absoluto;
   if (!fs.existsSync(abs)) throw new Error(`origem nao existe: ${alvo}`);
   const agora = sha256(abs);
   const { records } = parseOwnershipFile(OWNERSHIP);
-  const linhas = records.filter((r) => String(r.origem_legada || "").split(path.sep).join("/") === alvo);
+  const linhas = records.filter((r) => nomeCanonico(String(r.origem_legada || "").split(path.sep).join("/")) === nomeCanonico(alvo));
   const { recertificaveis, puladas } = separarPorFase(linhas);
   return {
     digestAgora: agora,

@@ -7,7 +7,7 @@ estado: aberta
 alvo: brain.js
 origem: manual
 criado_em: 2026-12-08
-atualizado_em: 2026-12-08
+atualizado_em: 2026-12-10
 ---
 
 # Z-115 — O app da raiz (brain.js, server.js, lib/, public/, test/) fica na raiz porque cinco ferramentas do fluxo e dois testes o requerem por caminho relativo; mover para app/ exige tarefa de ferramenta, com parecer
@@ -18,4 +18,4 @@ A raiz mistura o app (`brain.js`, `server.js`, `lib/`, `public/`, `test/`) com a
 
 ## O menor conserto
 
-Nao cabe num ato: promover. Mover `brain.js`, `server.js`, `lib/`, `public/` e `test/` para `app/` troca os `require` de sete arquivos do fluxo, o `start` e o `test` do `package.json`, os literais `test/run.js` e `brain.js` de `research/testes/zeladoria.test.js:203` e `montar-contexto.test.js:216-218`, e `lib/legado.js` como ponto unico da raiz do legado (`AGENTS.md` §4). A tarefa tem de provar que `npm test` e `npm run research:preflight` continuam verdes e que nenhum wikilink de `research/` quebra (`npm run research:validate`). Bundles congelados de tarefa carregam copias dos arquivos com o caminho antigo e nao se reescrevem (§2.4). As raizes `fontes-tNNN/` ficam de fora: o padrao `fontes-td+` e norma de `FLUXO.md` §10 e o que `guardas-superficie.js` e `montar-contexto.js` reconhecem.
+Nao cabe num ato: promover. Mover `brain.js`, `server.js`, `lib/`, `public/` e `test/` para `app/` troca os `require` de sete arquivos do fluxo, o `start` e o `test` do `package.json`, os literais `test/run.js` e `brain.js` de `research/testes/zeladoria.test.js:203` e `montar-contexto.test.js:216-218`, e `lib/legado.js` como ponto unico da raiz do legado (`AGENTS.md` §4). A tarefa tem de provar que `npm test` e `npm run research:preflight` continuam verdes e que nenhum wikilink de `research/` quebra (`npm run research:validate`). Bundles congelados de tarefa carregam copias dos arquivos com o caminho antigo e nao se reescrevem (§2.4). As raizes `fontes-tNNN/` e `fontes-legadas/` ficavam de fora (o padrao `fontes-td+` e norma de `FLUXO.md` §10 e o que `guardas-superficie.js` e `montar-contexto.js` reconhecem); **essa parte foi superada em 2026-12-10 por `T-328`**, por pedido do dono: as oito raizes foram para `fontes/` (`fontes/fontes-tNNN/`, `fontes/fontes-legadas/`), as ferramentas passaram a reconhecer so o padrao novo e o nome antigo resolve por `lib/legado.js`. O resto do item (mover o app da raiz) segue aberto, e o ponto unico `lib/legado.js` ja conhece `fontes/`.

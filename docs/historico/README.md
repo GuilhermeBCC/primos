@@ -26,3 +26,15 @@ Também saíram da raiz, em 2026-12-08:
 | `info_clique.txt` | `research/labs/clique-maximo-espacos/dados/info_clique.txt`, com sidecar `.meta.md` | era saída de execução do lab de clique, sem cabeçalho; o sidecar diz o que se sabe e o que não se sabe dela |
 | `.playwright-mcp/` | saiu do índice do Git e entrou no `.gitignore` | log de console e página do MCP do Playwright (2026-08-02); não é conhecimento |
 | `T-066/`, `T-076/`, `T-181/`, `T-188/`, `T-202/` | removidas (eram diretórios vazios com `lease/mutacao` vazio) | lease transiente de `tarefas.js create` sem `--root research/tarefas`; entrou `/T-[0-9][0-9][0-9]/` no `.gitignore` |
+
+Saíram da raiz em 2026-12-10, por `T-328` (pedido do dono; renome puro com `git mv`, 991 arquivos, mesmo sha256 antes e depois, nome interno preservado):
+
+| caminho antigo | caminho novo |
+|---|---|
+| `fontes-legadas/` | `fontes/fontes-legadas/` |
+| `fontes-t225/`, `fontes-t270/`, `fontes-t271/`, `fontes-t275/`, `fontes-t282/`, `fontes-t310/`, `fontes-t320/` | `fontes/fontes-t225/`, `fontes/fontes-t270/`, `fontes/fontes-t271/`, `fontes/fontes-t275/`, `fontes/fontes-t282/`, `fontes/fontes-t310/`, `fontes/fontes-t320/` |
+
+O nome antigo é sufixo do novo, então a citação antiga em registro datado (bundle, evento, parecer, oportunidade, ledger, linhagem) não se reescreveu e
+resolve por `lib/legado.js` (`resolverCompat`: o caminho como está e, se não existe, com o prefixo `fontes/`). O que a resolução não cobre
+(script de outbox que monta o caminho à mão, comando de shell em documento, link relativo, URL `/raw/...`) está em
+`research/tarefas/T-328/outbox/resultado.md` §6 e na `OP-1082`.

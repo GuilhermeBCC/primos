@@ -237,7 +237,7 @@ function registrarReavaliacao(taskDir, options = {}) {
 // lado. Medido em `T-104`: o `porque` citava `m2_ec_logdetrend.cpp:228-248` para `mu_linear`
 // ser "calculado sobre todas as amostras", e a linha 229 e `mu = S2/total_p`, que nao le
 // `samples` nenhuma.
-const RAIZES_BUSCA_CITACAO = ["research/ferramentas", "research/labs", "research/tarefas", "fontes-legadas"];
+const RAIZES_BUSCA_CITACAO = ["research/ferramentas", "research/labs", "research/tarefas", "fontes/fontes-legadas", "fontes-legadas"];
 
 function citacoesDeArquivo(texto) {
   const regex = /`([^`\s]+\.[a-zA-Z0-9]+):(\d+)(?:-(\d+))?`/g;
@@ -253,7 +253,10 @@ function citacoesDeArquivo(texto) {
 // estar defasada da fonte que a citacao de fato quer dizer. Ambiguidade (0 ou >1 candidato)
 // devolve `null` em vez de adivinhar — enriquecer errado seria pior que nao enriquecer.
 function localizarArquivo(projectRoot, caminhoCitado) {
-  const direto = path.join(projectRoot, caminhoCitado);
+  // T-328: a copia preservada do legado mora em `fontes/fontes-legadas/`; citacao pelo nome antigo resolve por compatibilidade.
+  // require preguicoso: `despertar.js` carrega este modulo em copias isoladas de research/ferramentas (frente-cientifica.test.js) sem lib/.
+  const { resolverCompat } = require("../../lib/legado.js");
+  const direto = resolverCompat(projectRoot, caminhoCitado).absoluto;
   if (fs.existsSync(direto) && fs.statSync(direto).isFile()) return direto;
   const base = path.basename(caminhoCitado);
   const candidatos = [];

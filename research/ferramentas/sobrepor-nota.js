@@ -143,7 +143,9 @@ function sobrepor(opts) {
   const alvoRel = relativo(alvoAbs, root);
   if (!alvoRel.endsWith(".md") || alvoRel.endsWith(".log.md")) throw falhar("ALVO_INVALIDO", "o alvo deve ser um .md que nao seja .log.md");
   // Windows ignora caixa no sistema de arquivos: compara em minusculas (RC-T-238 achado 2).
-  if (alvoRel.toLowerCase().startsWith("fontes-legadas/") || alvoRel.startsWith("..") || path.isAbsolute(alvoRel)) throw falhar("FORA_DA_SUPERFICIE", `recusado: ${alvoRel} esta fora da superficie de overlay (fontes-legadas/ nao se edita)`);
+  // T-328: as raizes de fonte moram sob `fontes/` (`fontes/fontes-legadas/`, `fontes/fontes-tNNN/`); nenhuma se edita, e o nome
+  // antigo (`fontes-legadas/`, `fontes-tNNN/`) continua recusado.
+  if (/^fontes(?:\/|-legadas\/|-t\d+\/)/.test(alvoRel.toLowerCase()) || alvoRel.startsWith("..") || path.isAbsolute(alvoRel)) throw falhar("FORA_DA_SUPERFICIE", `recusado: ${alvoRel} esta fora da superficie de overlay (fontes/ e fontes-legadas/ nao se editam)`);
   const regra = ALLOWLIST.find((r) => r.rx.test(alvoRel));
   if (!regra) throw falhar("FORA_DA_ALLOWLIST", `recusado: ${alvoRel} nao esta na allowlist (research/linhagens/**.md em fase preparada/validada; research/evidencias/brain/*/evidencia.md). Norma, schemas, tarefas e o resto nao recebem overlay por esta rota`);
   if (!fs.existsSync(alvoAbs)) throw falhar("ALVO_AUSENTE", `alvo inexistente: ${alvoRel}`);

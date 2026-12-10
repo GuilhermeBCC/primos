@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aceita
+estado: encerrada
 origem: T-123
 papel_alvo: revisor-integrador
 criado_em: 2026-08-31
-atualizado_em: 2026-09-01
+atualizado_em: 2026-12-10
 ---
 
 # OP-521 — a prosa de RES-T-120 secao 4.1 diz que o empate de G3 se desfaz a 3 casas e a tabela da mesma secao publica A(2d)=A(3d)=608,8795

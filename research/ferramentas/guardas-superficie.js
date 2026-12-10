@@ -10,7 +10,7 @@
 
 // Guardas de codigo para a norma de superficies de `FONTES-E-ESCRITA.md` (T-242; OP-907, OP-909).
 // Ate aqui as secoes 7.6, 8.4 e 9.5 da norma diziam, cada uma, "nao ha guarda de codigo": o
-// bloco do dono em OBJETIVOS.md, a raiz `fontes-tNNN/` e as notas datadas em `artigos/` so
+// bloco do dono em OBJETIVOS.md, a raiz `fontes/fontes-tNNN/` e as notas datadas em `artigos/` so
 // existiam no rito. Este modulo e a guarda. Destino instalado: research/ferramentas/.
 //
 // NAO e parte de `validar.js` (nivel 3, `ARQUIVOS_N3` de `catraca-normativa.js`): quem o liga ao
@@ -21,7 +21,7 @@
 //      a ultima entrada que traz pino for da criacao ou de papel `dono` com origem `dono`. NAO
 //      impede um agente de forjar a linha "dono": a guarda fecha a edicao silenciosa, nao a
 //      falsificacao do historico (esta continua sendo rito e revisao).
-//  (b) fontes-tNNN: NNN tem de ter tarefa; o ator do sidecar tem de ser quem entrou em
+//  (b) fontes/fontes-tNNN (T-328: antes na raiz do projeto): NNN tem de ter tarefa; o ator do sidecar tem de ser quem entrou em
 //      `montando_contexto` em T-NNN; o sidecar tem de ser conforme; so ha copia verbatim.
 //      NAO prova que a copia e verbatim da FONTE (isso exigiria refazer o download/`git show`):
 //      prova que ela e verbatim do SIDECAR (bytes, sha256) e que o sidecar nao mudou depois do
@@ -35,11 +35,15 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { parseMarkdownFile } = require("./metadata");
 const { readEntries } = require("./historico");
+// T-328: raizes de fonte moram sob `fontes/`; lib/legado.js e o ponto unico do padrao e da compatibilidade.
+const { NOME_COPIA_CONGELADA, foraDoPadraoDeFontes, raizesDeCopiaCongelada, resolverCompat } = require("../../lib/legado.js");
 
 // Excecao historica nomeada, FONTES-E-ESCRITA.md secao 8 item 1: conteudo misto e sidecars
-// gravados por T-231 (nao por T-225). Nao e modelo, nao se move, e nao se estende por analogia.
+// gravados por T-231 (nao por T-225). Nao e modelo, e nao se estende por analogia: a lista tem UM nome, comparado
+// por igualdade exata, e vale so para o filho `fontes/fontes-t225` (T-328 moveu a pasta, nao a excecao).
 const EXCECOES_FONTES_T = new Set(["fontes-t225"]);
-const RAIZ_FONTE = /^fontes-t(\d+)$/;
+// Nome da pasta sob `fontes/` (regex ancorada de lib/legado.js); o padrao do CAMINHO e `fontes/fontes-tNNN`.
+const RAIZ_FONTE = NOME_COPIA_CONGELADA;
 const OBJETIVOS = "research/objetivos/OBJETIVOS.md";
 const OBJETIVOS_LOG = "research/objetivos/OBJETIVOS.log.md";
 const MARC_INICIO = "<!-- inicio-texto-do-dono -->";
@@ -131,13 +135,13 @@ const REFERENCIA_VALIDA = [
 ];
 
 function conferirRaizFonte(root, nome, issues) {
-  const base = path.join(root, nome);
-  const tarefa = `T-${nome.match(RAIZ_FONTE)[1]}`;
+  const base = path.join(root, "fontes", nome);
+  const tarefa = `T-${nome.replace(/^fontes-t/, "")}`;
   const montadores = atoresDeMontagem(root, tarefa);
   if (!fs.existsSync(path.join(root, "research", "tarefas", tarefa))) {
-    issues.push(`${nome}/: sem tarefa ${tarefa} em research/tarefas — NNN e a tarefa que cria a raiz (FLUXO.md secao 10, Copia congelada)`);
+    issues.push(`fontes/${nome}/: sem tarefa ${tarefa} em research/tarefas — NNN e a tarefa que cria a raiz (FLUXO.md secao 10, Copia congelada)`);
   } else if (!montadores.size) {
-    issues.push(`${nome}/: ${tarefa} nao tem evento de entrada em montando_contexto — nao ha ator de etapa 0 para a raiz`);
+    issues.push(`fontes/${nome}/: ${tarefa} nao tem evento de entrada em montando_contexto — nao ha ator de etapa 0 para a raiz`);
   }
   const todos = listarArquivos(base);
   const conjunto = new Set(todos.map((f) => path.resolve(f)));
@@ -153,7 +157,7 @@ function conferirRaizFonte(root, nome, issues) {
     const r = rotulo(root, f);
     if (ehSidecar(f)) { conferirSidecar(root, f, tarefa, montadores, issues); continue; }
     if (!conjunto.has(path.resolve(`${f}.meta.md`))) {
-      issues.push(`${r}: arquivo sem sidecar em ${nome}/ — so copia verbatim com sidecar entra na raiz; script, saida e extrato do projeto nao entram (FLUXO.md secao 10, Copia congelada)`);
+      issues.push(`${r}: arquivo sem sidecar em fontes/${nome}/ — so copia verbatim com sidecar entra na raiz; script, saida e extrato do projeto nao entram (FLUXO.md secao 10, Copia congelada)`);
     }
   }
 }
@@ -188,11 +192,15 @@ function conferirSidecar(root, sidecar, tarefa, montadores, issues) {
 
 function conferirFontesExternas(root, issues) {
   if (!fs.existsSync(root)) return 0;
+  // T-328: so o padrao `fontes/fontes-tNNN` e reconhecido. `fontes/<outra-coisa>/` e `fontes-tNNN/` na raiz do projeto
+  // (lugar antigo) reprovam aqui, e nao passam em silencio por nao casar o padrao.
+  for (const achado of foraDoPadraoDeFontes(root)) issues.push(`${achado.caminho}/: ${achado.motivo} (FLUXO.md secao 10, Copia congelada)`);
   let raizes = 0;
-  for (const e of fs.readdirSync(root, { withFileTypes: true })) {
-    if (!e.isDirectory() || !RAIZ_FONTE.test(e.name) || EXCECOES_FONTES_T.has(e.name)) continue;
+  for (const dir of raizesDeCopiaCongelada(root)) {
+    const nome = path.basename(dir);
+    if (!RAIZ_FONTE.test(nome) || EXCECOES_FONTES_T.has(nome)) continue;
     raizes += 1;
-    conferirRaizFonte(root, e.name, issues);
+    conferirRaizFonte(root, nome, issues);
   }
   return raizes;
 }
@@ -251,7 +259,8 @@ const CAMPOS_NATIVOS = ["origem_claim", "tarefa_origem", "parecer_merito", "conf
 function conferirClaimsNativos(root, issues) {
   const dir = path.join(root, "research", "evidencias", "brain");
   if (!fs.existsSync(dir)) return 0;
-  const registryPath = path.join(root, "fontes-legadas", "brain", "REGISTRY.md");
+  // T-328: o REGISTRY legado mora em `fontes/fontes-legadas/brain/`; arvore ainda nao movida resolve pelo nome antigo.
+  const registryPath = resolverCompat(root, "fontes-legadas/brain/REGISTRY.md").absoluto;
   const registry = fs.existsSync(registryPath) ? fs.readFileSync(registryPath, "utf8") : "";
   // leitura por linha de tabela, sem `propriedade.js`: o teste CLI de T-242 copia so tres modulos para a raiz temporaria
   const propriedadePath = path.join(root, "research", "migracao", "propriedade.md");
@@ -349,7 +358,7 @@ function main() {
     r.issues.forEach((i) => console.error(`- ${i}`));
     return 1;
   }
-  console.log(`[SUPERFICIES] PASSOU: bloco do dono ${r.bloco ? "conferido" : "nao conferido"}, ${r.raizes} raiz(es) fontes-tNNN (excecao historica: ${[...EXCECOES_FONTES_T].join(", ")}), artigos/ ${r.artigos.varridos} arquivo(s) texto varridos, ${r.artigos.ignorados} ignorado(s), ${r.artigos.comNota} com nota datada, ${r.nativos} claim(s) nativo(s) conferido(s)`);
+  console.log(`[SUPERFICIES] PASSOU: bloco do dono ${r.bloco ? "conferido" : "nao conferido"}, ${r.raizes} raiz(es) fontes/fontes-tNNN (excecao historica: ${[...EXCECOES_FONTES_T].join(", ")}), artigos/ ${r.artigos.varridos} arquivo(s) texto varridos, ${r.artigos.ignorados} ignorado(s), ${r.artigos.comNota} com nota datada, ${r.nativos} claim(s) nativo(s) conferido(s)`);
   // T-318 (OP-1040): o gate TAP dos testes de quorum roda aqui, na segunda perna do preflight, porque as duas
   // linhas de package.json que ligam `research:testes-quorum` sao ancora de nivel 3 e nao mudam. A linha abaixo tambem.
   return require("./gate-testes-quorum.js").rodarEImprimir(root);

@@ -26,7 +26,7 @@ Você é o agente de reconhecimento do projeto primos. Seu trabalho é **encontr
 > que trazem o digest da origem no cabeçalho e conferem byte a byte com o legado
 > (`RETRACTIONS` = `662e222b…`, `STATE` = `1abcb23d…`, `REGISTRY` = `c11f467a…`).
 >
-> `legacy/README.md` **não tem cópia preservada** — o `README.md` de `fontes-legadas/` é
+> `legacy/README.md` **não tem cópia preservada** — o `README.md` de `fontes/fontes-legadas/` é
 > outro documento, não substituto. O mapa do fluxo vivo é `AGENTS.md`, e é para lá que o
 > item 1 passa a apontar.
 

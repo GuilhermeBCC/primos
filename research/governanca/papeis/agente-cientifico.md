@@ -51,7 +51,7 @@ entidade:
 
 | fase | quem é autoritativo |
 |---|---|
-| `legado`, `preparada`, `validada` | `fontes-legadas/` |
+| `legado`, `preparada`, `validada` | `fontes/fontes-legadas/` |
 | `migrada` | `research/` |
 
 Entidade ausente do manifesto permanece legada. Incluir a mesma entidade pelos dois lados
@@ -75,13 +75,13 @@ Se uma fonte mudar depois do `plan`, primeiro examine o conjunto informado por
 somente a coluna `sha256`; instruções, exclusões, referências e linhas manuais permanecem.
 Nunca atualize o hash sem examinar a mudança que ele passa a autenticar.
 
-**Qual é a raiz legada hoje:** `fontes-legadas/`. `legacy/` e `obsidian/` não existem mais
+**Qual é a raiz legada hoje:** `fontes/fontes-legadas/` (até `T-328`, `fontes-legadas/` na raiz do repositório; o nome antigo resolve por `lib/legado.js`). `legacy/` e `obsidian/` não existem mais
 no disco; continuam citáveis apenas em bundle congelado e registro histórico datado, que não
 se reescrevem (`AGENTS.md` §2.4). A nova raiz contém somente as origens declaradas no
 manifesto de propriedade, não uma cópia do acervo inteiro: ausência ali significa fonte não
 declarada, e nunca prova que o documento histórico não existiu.
 
-Para caminho novo, use `fontes-legadas/`. Em código, nunca escreva a raiz à mão: leia por
+Para caminho novo, use `fontes/fontes-legadas/`. Em código, nunca escreva a raiz à mão: leia por
 `caminhoLegado` e grave caminho durável por `relativoLegado`, ambos de `lib/legado.js`
 (`OP-317`, `OP-414`).
 

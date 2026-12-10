@@ -17,7 +17,9 @@ const { dataLocal, parseMarkdownFile } = require("./metadata.js");
 const { resolverPapel } = require("./papeis.js");
 const { ownershipByEntity, parseOwnershipFile, validateOwnership } = require("./propriedade.js");
 const { resolveWithin, taskContractDigest } = require("./tarefas.js");
-const { RAIZES: RAIZES_LEGADAS } = require("../../lib/legado.js");
+// T-328: as raizes de fonte moram sob `fontes/`; o padrao, os nomes legados e a compatibilidade com o nome antigo
+// (`fontes-legadas/...`) sao de lib/legado.js, para esta ferramenta e a `validar.js` nao divergirem.
+const { NOMES_LEGADOS, RAIZ_COPIA_CONGELADA, candidatosLegados, partesLegadas: partesLegadasDeCaminho, resolverCompat } = require("../../lib/legado.js");
 
 const DEFAULT_MAX_BYTES = 1_000_000;
 const CORE_ENTITIES = ["SRC-BRAIN-REGISTRY", "SRC-BRAIN-STATE", "SRC-BRAIN-RETRACTIONS"];
@@ -237,10 +239,10 @@ function artefatoOutboxConcluida(projectRoot, requested) {
 // nao a arvore inteira: um manifesto que peca caminho legado nao declarado nao o encontra la,
 // e a irresolucao esta certa. A raiz existe para que `legacy/` possa ser apagada sem que a
 // regra de `propriedade.js` perca o objeto que ela confere.
+// T-328: aceita as duas formas de `fontes-legadas` (`fontes-legadas/x`, a do ledger, e `fontes/fontes-legadas/x`,
+// a morada vigente); `root` e o nome LOGICO, igual nas duas, e por isso `caminhosLegadosEquivalentes` compara so a cauda.
 function partesLegadas(relative) {
-  const normalized = validRelative(relative, "caminho legado");
-  const [root, ...tail] = normalized.split("/");
-  return RAIZES_LEGADAS.includes(root) && tail.length ? { root, tail: tail.join("/") } : null;
+  return partesLegadasDeCaminho(validRelative(relative, "caminho legado"));
 }
 
 function caminhosLegadosEquivalentes(left, right) {
@@ -252,10 +254,10 @@ function caminhosLegadosEquivalentes(left, right) {
 // congelado dentro do bundle; `actualPath` registra de onde os bytes vieram hoje. O sha256 da
 // linha do manifesto continua sendo a âncora e rejeita qualquer raiz com conteúdo divergente.
 function resolverAliasLegado(projectRoot, requested) {
-  const parts = partesLegadas(requested);
-  if (!parts) return null;
-  for (const root of [parts.root, ...RAIZES_LEGADAS.filter((item) => item !== parts.root)]) {
-    const actualPath = `${root}/${parts.tail}`;
+  if (!partesLegadas(requested)) return null;
+  // Ordem: o pedido como escrito, a outra morada do mesmo nome (`fontes-legadas/x` <-> `fontes/fontes-legadas/x`)
+  // e as demais raizes legadas.
+  for (const actualPath of candidatosLegados(requested)) {
     const file = resolveWithin(projectRoot, actualPath, "fonte legada");
     if (fs.existsSync(file)) return { file, actualPath };
   }
@@ -263,7 +265,7 @@ function resolverAliasLegado(projectRoot, requested) {
 }
 
 function caminhosLegadosCitados(text) {
-  return String(text || "").match(/\b(?:legacy|obsidian|fontes-legadas)\/(?:[A-Za-z0-9_.-]+\/)*[A-Za-z0-9_.-]+\.[A-Za-z0-9]+\b/g) || [];
+  return String(text || "").match(/\b(?:fontes\/)?(?:legacy|obsidian|fontes-legadas)\/(?:[A-Za-z0-9_.-]+\/)*[A-Za-z0-9_.-]+\.[A-Za-z0-9]+\b/g) || [];
 }
 
 // OP-534/OP-538/OP-542: `tarefa.md` nomeia fontes em prosa sob o rotulo `ENTRADAS POR
@@ -384,8 +386,12 @@ function entidadeLegada(projectRoot, requested) {
 // passa a ser recusado e derruba o build; a montagem escreve a grafia do disco.
 const RAIZES_NAO_CONGELAVEIS = [".git", "node_modules"];
 const minusculo = (valor) => String(valor).toLowerCase();
-const RAIZES_FORA_DA_PORTA = new Set(["research", ...RAIZES_LEGADAS, ...RAIZES_NAO_CONGELAVEIS].map(minusculo));
-function raizProibida(relativo) { return RAIZES_FORA_DA_PORTA.has(minusculo(relativo.split("/")[0])); }
+const RAIZES_FORA_DA_PORTA = new Set(["research", ...NOMES_LEGADOS, ...RAIZES_NAO_CONGELAVEIS].map(minusculo));
+// T-328: `fontes/fontes-legadas/` (morada vigente do legado) e raiz legada, e por isso fora desta porta, como o nome antigo.
+function raizProibida(relativo) {
+  const [primeira, segunda = ""] = relativo.split("/");
+  return RAIZES_FORA_DA_PORTA.has(minusculo(primeira)) || (minusculo(primeira) === "fontes" && minusculo(segunda) === "fontes-legadas");
+}
 function nascidoNoRepositorio(projectRoot, requested, ownership) {
   if (path.posix.normalize(requested) !== requested) return null;
   if (raizProibida(requested)) return null;
@@ -402,7 +408,7 @@ function nascidoNoRepositorio(projectRoot, requested, ownership) {
   // OP-908 (T-243): a porta aceitava QUALQUER arquivo do repositorio fora das raizes proibidas, e
   // foi por ela que `fontes-t225/` entrou na montagem de T-225 com 50 arquivos sem cabecalho
   // (OP-881). FONTES-E-ESCRITA.md secao 8 fixa o que entra por aqui como copia de fonte externa:
-  // so a raiz `fontes-tNNN/`, e cada arquivo com cabecalho (sidecar `.meta.md` cujo `alvo_sha256`
+  // so a raiz `fontes/fontes-tNNN/` (T-328: antes `fontes-tNNN/` na raiz do projeto), e cada arquivo com cabecalho (sidecar `.meta.md` cujo `alvo_sha256`
   // confere com os bytes, front matter proprio, ou bloco `research-meta` em codigo).
   //
   // A guarda NAO e "todo arquivo sem cabecalho": `AGENTS.md`, `package.json`, `test/run.js` e
@@ -411,14 +417,18 @@ function nascidoNoRepositorio(projectRoot, requested, ownership) {
   // caminhos dessa classe, sem cabecalho, ja estao em bundles congelados). Recusar tudo quebraria
   // a remontagem deles; a norma so exige cabecalho da copia verbatim.
   const raiz = real.split("/")[0];
-  if (/^fontes-/i.test(raiz)) {
-    if (!RAIZ_COPIA_EXTERNA.test(raiz)) return { recusa: `raiz '${raiz}' nao e classe de copia congelada (FLUXO.md secao 10: so 'fontes-tNNN', minusculas): ${real}` };
+  // T-328: `fontes-*` na RAIZ do projeto nao e mais reconhecida (nem `fontes-tNNN/`: a morada vigente e
+  // `fontes/fontes-tNNN/`); e sob `fontes/` so o padrao ancorado `fontes/fontes-tNNN` passa (`fontes/lixo/`, `fontes/t999/` e
+  // `fontes/x.txt` sao recusados). `fontes/fontes-legadas/` nem chega aqui: `raizProibida` a devolve a porta legada.
+  if (/^fontes-/i.test(raiz)) return { recusa: `raiz '${raiz}' fora do padrao: so 'fontes/fontes-tNNN/' (minusculas) e classe de copia congelada (FLUXO.md secao 10): ${real}` };
+  if (minusculo(raiz) === "fontes") {
+    const copia = real.split("/").slice(0, 2).join("/");
+    if (!RAIZ_COPIA_CONGELADA.test(copia)) return { recusa: `raiz '${copia}' nao e classe de copia congelada (FLUXO.md secao 10: so 'fontes/fontes-tNNN', minusculas): ${real}` };
     const falha = cabecalhoDeCopiaExterna(projectRoot, file, real);
     if (falha) return { recusa: falha };
   }
   return { origin: "repositorio", file };
 }
-const RAIZ_COPIA_EXTERNA = /^fontes-t\d+$/;
 const SUFIXO_SIDECAR = ".meta.md";
 const EXTENSOES_COM_RESEARCH_META = new Set([".js", ".py", ".c", ".cpp", ".cu", ".wgsl"]);
 const CAMPOS_RESEARCH_META = ["id", "tipo_documento", "estado_documental", "autoria", "criado_em", "atualizado_em"];
@@ -439,12 +449,13 @@ function temBlocoResearchMeta(file) {
 // Devolve null quando a copia tem cabecalho valido, ou o motivo da recusa.
 function cabecalhoDeCopiaExterna(projectRoot, file, relativo) {
   const nome = path.basename(file);
-  const semCabecalho = `${relativo}: copia em fontes-tNNN/ sem cabecalho — nem sidecar '${nome}${SUFIXO_SIDECAR}', nem front matter, nem bloco 'research-meta' (FLUXO.md secao 10, Copia congelada)`;
+  const semCabecalho = `${relativo}: copia em fontes/fontes-tNNN/ sem cabecalho — nem sidecar '${nome}${SUFIXO_SIDECAR}', nem front matter, nem bloco 'research-meta' (FLUXO.md secao 10, Copia congelada)`;
   const conferirSidecar = (sidecar, alvo) => {
     let metadata;
     try { metadata = parseMarkdownFile(sidecar).metadata; } catch (error) { return `${relativo}: sidecar ilegivel (${error.message})`; }
     if (!metadata) return `${relativo}: sidecar sem front matter`;
-    if (!metadata.alvo || path.resolve(projectRoot, String(metadata.alvo)) !== path.resolve(alvo)) return `${relativo}: 'alvo' do sidecar ausente ou nao casa com o arquivo copiado`;
+    // `alvo` de sidecar anterior a T-328 diz `fontes-tNNN/...` e nao muda de byte: resolve por compatibilidade.
+    if (!metadata.alvo || path.resolve(projectRoot, resolverCompat(projectRoot, String(metadata.alvo)).relativo) !== path.resolve(alvo)) return `${relativo}: 'alvo' do sidecar ausente ou nao casa com o arquivo copiado`;
     if (!/^[0-9a-f]{64}$/.test(String(metadata.alvo_sha256 || ""))) return `${relativo}: sidecar sem 'alvo_sha256' (64 hex)`;
     const atual = sha256(fs.readFileSync(alvo));
     if (atual !== String(metadata.alvo_sha256)) return `${relativo}: copia mudou de bytes — sha256 ${atual} difere do 'alvo_sha256' do sidecar`;
@@ -971,7 +982,11 @@ function planContext(options) {
     const item = queue.shift();
     if (seen.has(item.path)) continue;
     seen.add(item.path);
-    const absolute = resolveWithin(projectRoot, item.path, "fonte de contexto");
+    // T-328: caminho de ledger sob raiz legada (`fontes-legadas/x`) resolve para a morada atual do arquivo. A linha do manifesto
+    // continua dizendo o caminho DO LEDGER (OP-363: o manifesto repete a origem declarada; linha antiga do ledger nao se reescreve);
+    // `build` resolve o mesmo caminho pelo mesmo alias, e a morada real fica em `resolved_path` da prova de contexto.
+    const alias = resolverAliasLegado(projectRoot, item.path);
+    const absolute = alias ? alias.file : resolveWithin(projectRoot, item.path, "fonte de contexto");
     if (!fs.existsSync(absolute)) { exclusions.push({ caminho: item.path, motivo: "arquivo ausente" }); continue; }
     const source = textFile(absolute, item.path);
     files.push({ entidade: item.entity, caminho: item.path, sha256: source.sha256, finalidade: item.purpose, origem_estado: item.originState || "" });

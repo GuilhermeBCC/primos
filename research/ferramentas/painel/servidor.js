@@ -62,11 +62,13 @@ const PUBLICO = path.join(__dirname, "publico");
 const PORTA_PADRAO = Number(process.env.PORTA_PAINEL) || 3100;
 const AVISO = "GERADO AUTOMATICAMENTE. Nao editar; nao e fonte cientifica.";
 
-// Lista FECHADA. `research/` e o acervo; `fontes-legadas/` entra porque a queda de wikilink
+// Lista FECHADA. `research/` e o acervo; `fontes/fontes-legadas/` entra porque a queda de wikilink
 // legado resolve para la (ver `resolverLinkDe`), e servir o alvo de um link que o proprio
 // painel declarou resolvido e o minimo. Qualquer outra raiz do projeto — `node_modules/`,
 // `.git/`, `primesieve_src/` — fica fora por omissao, que e o default certo.
-const RAIZES_SERVIVEIS = ["research", "fontes-legadas"];
+// T-328: `fontes-legadas` (morada anterior, so numa arvore ainda nao movida) continua na lista; as raizes
+// `fontes/fontes-tNNN/` NAO entram (nunca foram servidas, e a lista e fechada).
+const RAIZES_SERVIVEIS = ["research", "fontes/fontes-legadas", "fontes-legadas"];
 
 const LIMITE_PADRAO = 50;
 const LIMITE_MAX = 500;
@@ -184,8 +186,12 @@ function resolverLinkDe(raiz, arquivoAbsoluto) {
     let rel = dentro.rel;
     let existe = arquivoExiste(dentro.absoluto);
     if (!existe && rel.startsWith("legacy/")) {
-      const alternativo = rel.replace(/^legacy\//, "fontes-legadas/");
-      if (arquivoExiste(path.join(raiz, alternativo))) {
+      // T-328: a copia preservada mora em `fontes/fontes-legadas/` (morada vigente) ou, numa arvore ainda nao
+      // movida, em `fontes-legadas/`.
+      const alternativo = ["fontes/fontes-legadas/", "fontes-legadas/"]
+        .map((prefixo) => rel.replace(/^legacy\//, prefixo))
+        .find((candidato) => arquivoExiste(path.join(raiz, candidato)));
+      if (alternativo) {
         rel = alternativo;
         existe = true;
       } else {

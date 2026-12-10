@@ -169,23 +169,23 @@ function registrar() {
 
   test("OP-908 plantado: copia em fontes-tNNN/ sem cabecalho e recusada (md, txt e js)", async (t) => {
     const f = await fixture(t);
-    f.escrever("fontes-t999/nu.md", "# sem front matter\n");
-    f.escrever("fontes-t999/nu.txt", "dado cru\n");
-    f.escrever("fontes-t999/nu.js", "module.exports = 1;\n");
-    f.escrever("fontes-t999/meia.js", "// research-meta\n// id: x\nmodule.exports = 1;\n");
-    for (const relativo of ["fontes-t999/nu.md", "fontes-t999/nu.txt", "fontes-t999/nu.js", "fontes-t999/meia.js"]) recusada(f, relativo, /sem cabecalho/);
+    f.escrever("fontes/fontes-t999/nu.md", "# sem front matter\n");
+    f.escrever("fontes/fontes-t999/nu.txt", "dado cru\n");
+    f.escrever("fontes/fontes-t999/nu.js", "module.exports = 1;\n");
+    f.escrever("fontes/fontes-t999/meia.js", "// research-meta\n// id: x\nmodule.exports = 1;\n");
+    for (const relativo of ["fontes/fontes-t999/nu.md", "fontes/fontes-t999/nu.txt", "fontes/fontes-t999/nu.js", "fontes/fontes-t999/meia.js"]) recusada(f, relativo, /sem cabecalho/);
   });
 
   test("OP-908 plantado: sidecar com alvo_sha256 errado, sem alvo ou orfao e recusado", async (t) => {
     const f = await fixture(t);
-    const a = f.escrever("fontes-t999/a.txt", "bytes originais\n");
-    f.escrever("fontes-t999/a.txt.meta.md", sidecar("fontes-t999/a.txt", a, { sha: "a".repeat(64) }));
-    recusada(f, "fontes-t999/a.txt", /mudou de bytes/);
-    const b = f.escrever("fontes-t999/b.txt", "outro\n");
-    f.escrever("fontes-t999/b.txt.meta.md", sidecar("fontes-t999/outro-nome.txt", b));
-    recusada(f, "fontes-t999/b.txt", /'alvo' do sidecar/);
-    f.escrever("fontes-t999/orfao.txt.meta.md", sidecar("fontes-t999/orfao.txt", a));
-    recusada(f, "fontes-t999/orfao.txt.meta.md", /sidecar orfao/);
+    const a = f.escrever("fontes/fontes-t999/a.txt", "bytes originais\n");
+    f.escrever("fontes/fontes-t999/a.txt.meta.md", sidecar("fontes/fontes-t999/a.txt", a, { sha: "a".repeat(64) }));
+    recusada(f, "fontes/fontes-t999/a.txt", /mudou de bytes/);
+    const b = f.escrever("fontes/fontes-t999/b.txt", "outro\n");
+    f.escrever("fontes/fontes-t999/b.txt.meta.md", sidecar("fontes/fontes-t999/outro-nome.txt", b));
+    recusada(f, "fontes/fontes-t999/b.txt", /'alvo' do sidecar/);
+    f.escrever("fontes/fontes-t999/orfao.txt.meta.md", sidecar("fontes/fontes-t999/orfao.txt", a));
+    recusada(f, "fontes/fontes-t999/orfao.txt.meta.md", /sidecar orfao/);
   });
 
   test("OP-908 plantado: raiz fontes-* fora do padrao da norma (maiuscula, outro nome) e recusada mesmo com cabecalho", async (t) => {
@@ -193,20 +193,27 @@ function registrar() {
     const cab = "---\nid: X\ntipo_documento: evidencia.fonte_externa\nestado_documental: ativo\nautoria: Guilherme Farias Lima\ncriado_em: 2026-10-12\natualizado_em: 2026-10-12\n---\n\n# x\n";
     f.escrever("fontes-T998/x.md", cab);
     f.escrever("fontes-externas-t998/x.md", cab);
-    recusada(f, "fontes-T998/x.md", /nao e classe de copia congelada/);
-    recusada(f, "fontes-externas-t998/x.md", /nao e classe de copia congelada/);
+    // T-328: `fontes-*` na RAIZ do projeto (qualquer nome, `fontes-t999` inclusive) esta fora do padrao; sob `fontes/` so `fontes-tNNN` passa.
+    recusada(f, "fontes-T998/x.md", /fora do padrao/);
+    recusada(f, "fontes-externas-t998/x.md", /fora do padrao/);
+    f.escrever("fontes/fontes-T998/x.md", cab);
+    f.escrever("fontes/lixo/x.md", cab);
+    f.escrever("fontes/t999/x.md", cab);
+    recusada(f, "fontes/fontes-T998/x.md", /nao e classe de copia congelada/);
+    recusada(f, "fontes/lixo/x.md", /nao e classe de copia congelada/);
+    recusada(f, "fontes/t999/x.md", /nao e classe de copia congelada/);
   });
 
   test("OP-908 controle: copia com sidecar valido, front matter proprio, research-meta completo ou o proprio sidecar entra", async (t) => {
     const f = await fixture(t);
-    const a = f.escrever("fontes-t999/a.txt", "bytes originais\n");
-    f.escrever("fontes-t999/a.txt.meta.md", sidecar("fontes-t999/a.txt", a));
-    aceita(f, "fontes-t999/a.txt");
-    aceita(f, "fontes-t999/a.txt.meta.md");
-    f.escrever("fontes-t999/fm.md", "---\nid: FM-1\ntipo_documento: evidencia.fonte_externa\nestado_documental: ativo\nautoria: Guilherme Farias Lima\ncriado_em: 2026-10-12\natualizado_em: 2026-10-12\n---\n\n# com cabecalho proprio\n");
-    aceita(f, "fontes-t999/fm.md");
-    f.escrever("fontes-t999/rm.js", "// research-meta\n// id: rm\n// tipo_documento: evidencia.codigo\n// estado_documental: ativo\n// autoria: Guilherme Farias Lima\n// criado_em: 2026-10-12\n// atualizado_em: 2026-10-12\nmodule.exports = 1;\n");
-    aceita(f, "fontes-t999/rm.js");
+    const a = f.escrever("fontes/fontes-t999/a.txt", "bytes originais\n");
+    f.escrever("fontes/fontes-t999/a.txt.meta.md", sidecar("fontes/fontes-t999/a.txt", a));
+    aceita(f, "fontes/fontes-t999/a.txt");
+    aceita(f, "fontes/fontes-t999/a.txt.meta.md");
+    f.escrever("fontes/fontes-t999/fm.md", "---\nid: FM-1\ntipo_documento: evidencia.fonte_externa\nestado_documental: ativo\nautoria: Guilherme Farias Lima\ncriado_em: 2026-10-12\natualizado_em: 2026-10-12\n---\n\n# com cabecalho proprio\n");
+    aceita(f, "fontes/fontes-t999/fm.md");
+    f.escrever("fontes/fontes-t999/rm.js", "// research-meta\n// id: rm\n// tipo_documento: evidencia.codigo\n// estado_documental: ativo\n// autoria: Guilherme Farias Lima\n// criado_em: 2026-10-12\n// atualizado_em: 2026-10-12\nmodule.exports = 1;\n");
+    aceita(f, "fontes/fontes-t999/rm.js");
   });
 
   test("OP-908 controle: nascido no repositorio sem cabecalho (AGENTS.md, package.json, test/run.js, artigos/) continua entrando", async (t) => {
@@ -219,8 +226,8 @@ function registrar() {
   });
 
   test("OP-908 caso real: todo arquivo de fontes-t225/ (as copias que entraram sem cabecalho em T-225) continua aceito", async (t) => {
-    const raiz = path.join(RAIZ_VIVA, "fontes-t225");
-    if (!fs.existsSync(raiz)) return t.skip("fontes-t225/ ausente");
+    const raiz = path.join(RAIZ_VIVA, "fontes", "fontes-t225");
+    if (!fs.existsSync(raiz)) return t.skip("fontes/fontes-t225/ ausente");
     const existentes = fs.readdirSync(raiz, { recursive: true, withFileTypes: true }).filter((e) => e.isFile()).map((e) => path.relative(RAIZ_VIVA, path.join(e.parentPath ?? e.path, e.name)).split(path.sep).join("/"));
     // Copia cujo `alvo_sha256` nao bate com os bytes do CHECKOUT (medido em T-243: os `integral/*.layout.txt`
     // tem o digest gravado em CRLF e um checkout com `eol=lf` entrega LF) e recusada por design: o mesmo
@@ -233,7 +240,7 @@ function registrar() {
       return declarado !== undefined && declarado !== shaArquivo(path.join(RAIZ_VIVA, alvo));
     };
     const todos = existentes.filter((relativo) => !divergente(relativo));
-    t.diagnostic(`fontes-t225/: ${existentes.length} arquivos, ${todos.length} conferidos, ${existentes.length - todos.length} fora por digest de sidecar divergente do checkout`);
+    t.diagnostic(`fontes/fontes-t225/: ${existentes.length} arquivos, ${todos.length} conferidos, ${existentes.length - todos.length} fora por digest de sidecar divergente do checkout`);
     assert.ok(todos.length > 0, "denominador: ha arquivos para conferir");
     const f = await fixture(t);
     const manifesto = f.manifesto({ fontes: [] });

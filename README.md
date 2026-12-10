@@ -145,17 +145,20 @@ primos/
 ├── artigos/               preprints e textos autorais nascidos aqui (INDEX.md)
 ├── docs/historico/        documentos datados que saíram da raiz (README.md traduz os caminhos antigos)
 │
-├── fontes-legadas/        547 origens do legado, cópia byte a byte; ninguém escreve aqui
-├── fontes-tNNN/           cópias verbatim de fonte externa, uma raiz por tarefa; depois, imutáveis
+├── fontes/                (movidas da raiz por T-328, 2026-12-10; nomes internos preservados)
+│   ├── fontes-legadas/    547 origens do legado, cópia byte a byte; ninguém escreve aqui
+│   └── fontes-tNNN/       cópias verbatim de fonte externa, uma raiz por tarefa; depois, imutáveis
 │
 ├── brain.js server.js lib/ public/ test/    o app "Segundo Cérebro" e a tabela de primos (npm start, npm test)
 ├── primesieve_src/        clone do primesieve usado como referência de desempenho
 └── bin/                   executáveis compilados (ignorados pelo Git)
 ```
 
-**Por que `fontes-tNNN/`, `fontes-legadas/`, `lib/`, `brain.js`, `server.js` e `test/` ficam na raiz.** Não é descuido: o nome
-`fontes-tNNN` é o único padrão que `montar-contexto.js` e `guardas-superficie.js` reconhecem (`FLUXO.md` §10), `fontes-legadas/` é o que
-`AGENTS.md` §4 e o ledger declaram, e `lib/`, `brain.js` e `test/` são requeridos por caminho relativo por
+**`fontes/` e por que `lib/`, `brain.js`, `server.js` e `test/` ficam na raiz.** As sete raízes `fontes-tNNN/` e a `fontes-legadas/` saíram da raiz
+para `fontes/` em 2026-12-10, por pedido do dono (`T-328`, que reverte a decisão de 2026-12-08), com renome puro e nome interno preservado (991 arquivos, mesmo sha256). O único
+padrão que `montar-contexto.js` e `guardas-superficie.js` reconhecem agora é `fontes/fontes-tNNN/` (`FLUXO.md` §10; `fontes/<outra-coisa>/` é recusado, e a exceção histórica
+`fontes-t225` segue nomeada), e `AGENTS.md` §4 e o ledger declaram `fontes/fontes-legadas/`. Citação antiga (`fontes-legadas/...`, `fontes-tNNN/...`) em registro datado não se reescreve e
+resolve por `lib/legado.js`. Já `lib/`, `brain.js` e `test/` são requeridos por caminho relativo por
 `research/ferramentas/{projetar,migrar,auditar-escala,montar-contexto,comparar-ledger-retracoes}.js` e por testes. Mexer nisso é mudar
 ferramenta do fluxo, e ferramenta passa por tarefa e parecer (registrado como oportunidade; ver seção 8).
 
@@ -217,7 +220,7 @@ controle positivo (`AGENTS.md` §2.10). Em `node -e` pelo Bash, barras invertida
 
 - ~~**Integrar o Lean ao rito**~~ **feito em `T-326`** (`OP-1074`): o dossiê declara `verificacao_formal` e `validar.js` o confere contra `lean/verificacao.json` e o digesto do `.lean`, sem rodar o Lean (limite em [`lean/README.md`](lean/README.md) §6). Resta que nenhum claim `C-NNN` foi formalizado ainda, e o digesto não cobre módulos `Primos.*` importados (`OP-1081`).
 - **Mover o app da raiz** (`brain.js`, `server.js`, `lib/`, `test/`, `public/`) para uma pasta própria: exige editar ferramentas do fluxo e
-  testes; registrado como [`Z-115`](research/zeladoria/Z-115-o-app-da-raiz-brain-js-server-js-lib-public-test-fica-na-rai.md) (fila de zeladoria, porque é ferramenta do fluxo). As raízes `fontes-tNNN/` não se movem sem mudar a norma e o código que as reconhece (`FLUXO.md` §10, `guardas-superficie.js`, `montar-contexto.js`).
+  testes; registrado como [`Z-115`](research/zeladoria/Z-115-o-app-da-raiz-brain-js-server-js-lib-public-test-fica-na-rai.md) (fila de zeladoria, porque é ferramenta do fluxo). (A parte de `Z-115` sobre as raízes `fontes-tNNN/` foi superada por `T-328`: elas já estão em `fontes/`.)
 - **Proteção fora da máquina**: Git local é o mecanismo de recuperação; o repositório está em `github.com/GuilhermeBCC/primos` (público,
   por decisão do dono), e o autocommit **não** dá push.
 

@@ -381,9 +381,9 @@ tarefa e também integrar.
 | workspace de tarefa | outputs e manifests | `agente-cientifico` |
 | decisão de integração | parecer e transição | `revisor-integrador` |
 | projeção | vista regenerável | gerador determinístico, nunca papel |
-| legado (`fontes-legadas/`) | registro histórico | ninguém; só overlay/relação |
+| legado (`fontes/fontes-legadas/`) | registro histórico | ninguém; só overlay/relação |
 | `artigos/` | texto autoral nascido no repositório | `revisor-integrador`, por nota datada visível |
-| `fontes-tNNN/` (raiz) | cópia verbatim de fonte externa ou só existente no git | `agente-cientifico`, etapa 0, com sidecar; depois imutável |
+| `fontes/fontes-tNNN/` | cópia verbatim de fonte externa ou só existente no git | `agente-cientifico`, etapa 0, com sidecar; depois imutável |
 | `research/tarefas/T-NNN/fontes-externas/` | extrato de fonte externa | `agente-cientifico` |
 | `research/objetivos/OBJETIVOS.md` | texto dos objetivos | corpo: só o dono; notas datadas: `revisor-integrador` |
 
@@ -408,14 +408,18 @@ dono. O `.pdf` fica defasado até o dono recompilar. Histórico em `<arquivo-com
 há guarda de código, a cobrança é de rito.
 
 **Cópia congelada.** Critério: os bytes são a evidência? Sim (citação por linha ou por sha256 fora
-de bundle, ou texto sem outra cópia viva) → cópia verbatim em `fontes-tNNN/` na raiz (`NNN` = a
-tarefa que cria; só esse padrão é reconhecido), com sidecar `<arquivo>.meta.md` (`alvo`,
+de bundle, ou texto sem outra cópia viva) → cópia verbatim em `fontes/fontes-tNNN/` (`NNN` = a
+tarefa que cria; só esse padrão é reconhecido — `fontes/<outra-coisa>/` é recusado, e `fontes-tNNN/` na raiz
+do repositório não é mais reconhecido), com sidecar `<arquivo>.meta.md` (`alvo`,
 `alvo_sha256`, `alvo_bytes`, tarefa, `fonte_referencia`) e históricos, tudo no mesmo ato; depois,
 imutável — correção é nova raiz. Cada tarefa cria a sua raiz; tarefa posterior não acrescenta
-arquivo a raiz alheia (cria `fontes-tMMM`). Não (extrato do projeto) → `research/tarefas/T-NNN/fontes-externas/`
+arquivo a raiz alheia (cria `fontes/fontes-tMMM`). Não (extrato do projeto) → `research/tarefas/T-NNN/fontes-externas/`
 com front matter próprio. Texto que só existe no git é a mesma classe: `fonte_referencia` traz
 `git show <commit-completo>:<caminho>`, e a recuperação usa `execFileSync`/`spawnSync`. Exceções
-históricas que não são modelo: `fontes-t225/` e `research/tarefas/T-080/fontes-externas/`.
+históricas que não são modelo: `fontes/fontes-t225/` (nomeada, e não se estende a outra raiz) e
+`research/tarefas/T-080/fontes-externas/`. `T-328` moveu as raízes `fontes-tNNN/` e `fontes-legadas/` da raiz do
+repositório para `fontes/`, com o nome interno preservado; sidecar e histórico dessas cópias não mudaram de byte, e o
+`alvo` do sidecar (`fontes-tNNN/...`) resolve por `lib/legado.js`.
 
 **Objetivos.** O bloco entre `<!-- inicio-texto-do-dono -->` e `<!-- fim-texto-do-dono -->` de
 `research/objetivos/OBJETIVOS.md` é só do dono. Agentes só acrescentam notas datadas em
@@ -440,6 +444,10 @@ detectar conflito, simular projeção. Não escreve transição científica; a d
 tarefa em execução; estado legado congelado e identificado; bundle inicial gerado; aliases de IDs
 resolvidos; escritor canônico nomeado; rollback documental definido; projeções marcadas como
 derivadas.
+
+**Onde está o legado.** `fontes/fontes-legadas/` (`AGENTS.md` §4). A linha do ledger que diz `fontes-legadas/...` não se reescreve e
+resolve por `lib/legado.js` (o caminho como está e, se não existe, com o prefixo `fontes/`); linha nova grava o caminho novo
+(`relativoLegado`).
 
 **Bundle e legado:** o `agente-cientifico` lê legado enquanto monta. Congelado o bundle, só o
 bundle; faltou contexto, devolve. Reabrir o legado seria refazer a etapa 0 sabendo o que o
@@ -491,7 +499,7 @@ enunciado **e** classificação e declara *candidato a claim nativo*.
 5. ID = `max(C-NNN em brain/, C-NNN no REGISTRY) + 1`, e reserve com `mkdir` **sem `-p`** (e sem
    `-Force` no PowerShell); se falhar, recalcule. Pasta vazia órfã é removida ou reutilizada no
    mesmo ato, nunca deixada para o ator seguinte;
-6. exclua dual-write: `grep -c -E '^\| C-<N> ' research/migracao/propriedade.md fontes-legadas/brain/REGISTRY.md`
+6. exclua dual-write: `grep -c -E '^\| C-<N> ' research/migracao/propriedade.md fontes/fontes-legadas/brain/REGISTRY.md`
    dá zero nos dois, e o controle com `C-112` dá 1 em cada;
 7. grave o dossiê a partir dos bytes da `outbox/`, com `rascunho_sha256`, mudando só o mecânico
    (id, alvo, título, bloco `[!afirmacao]`, proveniência) e o `menor` cujo conserto o parecer

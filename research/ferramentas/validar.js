@@ -15,6 +15,9 @@ const { parseOwnershipFile, validateOwnership } = require("./propriedade");
 const { findRetiredDatabaseArtifacts } = require("./artefatos-aposentados");
 const { bloqueios, bloqueiosDoAlvo } = require("./revisao-critica");
 const { readEntries: readHistoryEntries } = require("./historico");
+// T-328: as raizes de fonte moram sob `fontes/`; o ponto unico de resolucao (e da compatibilidade com o
+// nome antigo `fontes-legadas/` e `fontes-tNNN/`) e lib/legado.js, o mesmo que o resto das ferramentas usa.
+const { foraDoPadraoDeFontes, raizesDeCopiaCongelada, resolverCompat } = require("../../lib/legado.js");
 // T-176 — a catraca do nivel 3 do esquema de quorum graduado de `DEC-010`. Ate esta linha
 // existir, `grep -n "AGENTS" research/ferramentas/validar.js` devolvia 3 ocorrencias, TODAS
 // em comentario, e `grep -c "escalada-ao-dono\|DEC-009"` devolvia 0: nao havia guarda nenhuma
@@ -520,7 +523,8 @@ function validateHistories(files, projectRoot, issues, warnings) {
     const metadata = parsed.metadata || {};
     if (!metadata.alvo) {
       issues.push(`${label(file)}: campo obrigatorio ausente: alvo`);
-    } else if (path.resolve(projectRoot, String(metadata.alvo)) !== path.resolve(target)) {
+    // T-328: historico de copia em fontes/ guarda `alvo: fontes-tNNN/...` (anterior ao movimento, imutavel): resolve por compatibilidade.
+    } else if (path.resolve(projectRoot, resolverCompat(projectRoot, String(metadata.alvo)).relativo) !== path.resolve(target)) {
       issues.push(`${label(file)}: 'alvo' declarado nao casa com o arquivo documentado`);
     }
     const rows = parseHistoryEntries(file);
@@ -613,6 +617,9 @@ function validateCodeHeaders(projectRoot, issues) {
 // T-231 (OP-881) — raizes de fonte externa na raiz do projeto. `fontes-t225/` nasceu na etapa 0
 // de T-225 pela porta "nascido no repositorio" de `montar-contexto.js`, com 50 arquivos sem
 // cabecalho nem historico, e este portao dizia PASSOU sobre ela porque so varria `research/`.
+// (T-328, 2026-12-09: a copia FOI movida para `fontes/fontes-t225/` a pedido do dono; o paragrafo abaixo e o
+// registro de por que ela nao se movia antes. O sidecar nao muda de byte: seu `alvo` continua dizendo
+// `fontes-tNNN/...` e e resolvido por compatibilidade, nao reescrito.)
 // A copia NAO e movida: o caminho `fontes-t225/` e lido na arvore viva por
 // `T-228/outbox/codigo/conferir-oam.js` (l.25, sem argumento), pelos `verifica-*.js` de T-225,
 // T-227 e T-228 quando recebem a raiz viva em `argv[2]` (por padrao leem o bundle), e pelos
@@ -626,7 +633,8 @@ function validateCodeHeaders(projectRoot, issues) {
 // Vale para todo diretorio de primeiro nivel com nome `fontes-tNNN`, e nao so para `fontes-t225`:
 // a porta continua aberta, e o proximo `fontes-tNNN/` sem cabecalho reprova em vez de passar
 // calado (OP-881, terceiro item de "Por que vale").
-const RAIZ_FONTE_EXTERNA = /^fontes-t\d+$/;
+// T-328: o padrao reconhecido e SO `fontes/fontes-tNNN` (regex ancorada em lib/legado.js, `RAIZ_COPIA_CONGELADA`);
+// `fontes/<outra-coisa>/` e `fontes-tNNN/` na raiz do projeto sao acusadas por `validateExternalSourceRoots`.
 const SIDECAR_SUFFIX = ".meta.md";
 
 function listAllFiles(root) {
@@ -640,15 +648,15 @@ function listAllFiles(root) {
 }
 
 function externalSourceRoots(projectRoot) {
-  if (!fs.existsSync(projectRoot)) return [];
-  return fs.readdirSync(projectRoot, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory() && RAIZ_FONTE_EXTERNA.test(entry.name))
-    .map((entry) => path.join(projectRoot, entry.name));
+  return raizesDeCopiaCongelada(projectRoot);
 }
 
 function validateExternalSourceRoots(projectRoot, issues, warnings, ids, isentos) {
   const label = (file) => path.relative(projectRoot, file).replace(/\\/g, "/");
   const markdown = [];
+  for (const achado of foraDoPadraoDeFontes(projectRoot)) {
+    issues.push(`${achado.caminho}/: ${achado.motivo} (FLUXO.md secao 10, Copia congelada)`);
+  }
   for (const root of externalSourceRoots(projectRoot)) {
     for (const file of listAllFiles(root)) {
       const name = path.basename(file);
@@ -668,7 +676,7 @@ function validateExternalSourceRoots(projectRoot, issues, warnings, ids, isentos
           const target = file.slice(0, -SIDECAR_SUFFIX.length);
           if (!fs.existsSync(target)) {
             issues.push(`${label(file)}: sidecar orfao, alvo inexistente`);
-          } else if (!metadata.alvo || path.resolve(projectRoot, String(metadata.alvo)) !== path.resolve(target)) {
+          } else if (!metadata.alvo || path.resolve(projectRoot, resolverCompat(projectRoot, String(metadata.alvo)).relativo) !== path.resolve(target)) {
             issues.push(`${label(file)}: 'alvo' do sidecar ausente ou nao casa com '${label(target)}'`);
           } else if (!/^[0-9a-f]{64}$/.test(String(metadata.alvo_sha256 || ""))) {
             issues.push(`${label(file)}: sidecar de fonte externa sem 'alvo_sha256' (64 hex)`);
@@ -708,11 +716,19 @@ function normalizeWikiTarget(file, rawTarget, projectRoot) {
   // fechava — o caveat que `AGENTS.md` declarava como limitacao conhecida.
   //
   // Os quatro prefixos sao raizes de projeto; qualquer outro resolve relativo ao arquivo.
-  const base = /^(?:research|obsidian|legacy|fontes-legadas)\//.test(target) ? projectRoot : path.dirname(file);
+  //
+  // `fontes/` entrou em 2026-12-09 (T-328): as raizes de fonte moram sob `fontes/`. O nome ANTIGO
+  // (`fontes-legadas/...`) continua sendo raiz de projeto e, se o arquivo nao existe ali, resolve para
+  // `fontes/fontes-legadas/...` por `resolverCompat` — wikilink de registro historico nao se reescreve.
+  const base = /^(?:research|obsidian|legacy|fontes-legadas|fontes)\//.test(target) ? projectRoot : path.dirname(file);
   let resolved = path.resolve(base, target);
   if (!path.extname(resolved)) resolved += ".md";
   const relative = path.relative(projectRoot, resolved);
   if (relative.startsWith("..") || path.isAbsolute(relative)) return null;
+  if (base === projectRoot) {
+    const compat = resolverCompat(projectRoot, relative.split(path.sep).join("/"));
+    if (compat.compat) return compat.absoluto;
+  }
   return resolved;
 }
 
@@ -1073,7 +1089,7 @@ if (require.main === module) {
     process.exitCode = 1;
   } else {
     const suffix = result.warnings.length ? `, ${result.warnings.length} aviso(s)` : "";
-    const externos = result.externos ? `, ${result.externos} em fontes-tNNN/` : "";
+    const externos = result.externos ? `, ${result.externos} em fontes/fontes-tNNN/` : "";
     console.log(`[RESEARCH] PASSOU: ${result.files} documentos, ${result.ids} IDs${externos}${suffix}`);
   }
 }

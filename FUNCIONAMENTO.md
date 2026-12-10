@@ -44,7 +44,7 @@ Tudo mais neste documento é o detalhamento de como cada seta acima vira regra c
 | `research/migracao/propriedade.md` | estado de migração de cada entidade legada |
 | `research/projecoes/` | saída regenerável (ex.: `fila-oportunidades.md`) — nunca é fonte, é sempre derivada |
 | `artigos/` | preprints; `artigos/INDEX.md` — **atenção:** ver §8, está desatualizado em relação ao vocabulário atual |
-| `fontes-legadas/` | cópia byte-a-byte das 547 origens legadas declaradas em `propriedade.md` — não é o acervo inteiro |
+| `fontes/fontes-legadas/` | cópia byte-a-byte das 547 origens legadas declaradas em `propriedade.md` — não é o acervo inteiro |
 | `legacy/` | **não existe mais** — removida em 2026-08-26 por `OP-414` |
 
 ## 3. Pipeline principal — de "acordar sem papel" a claim/artigo
@@ -117,7 +117,7 @@ vem do que `despertar.js` devolver naquele momento.
 | `F-NN` | fronteira de pesquisa | vocabulário do REGISTRY antigo | não — só citado em `artigos/INDEX.md`, desatualizado |
 | `DEC-NNN` | decisão de governança do dono | `research/governanca/DEC-NNN-*.md` | sim — permanente, só anotável por decisão posterior |
 | `RC-T-NNN` / `RC-C-NNN` | parecer de revisão crítica | `research/revisoes/` | sim |
-| `P-NNN` | proposta de pesquisa | legado | não — só em `fontes-legadas/propostas*/` |
+| `P-NNN` | proposta de pesquisa | legado | não — só em `fontes/fontes-legadas/propostas*/` |
 
 ## 6. Máquinas de estado
 

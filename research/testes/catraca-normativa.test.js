@@ -49,7 +49,8 @@ function arvoreEspelho(t) {
 function arvoreExecutavel(t) {
   const raiz = fs.mkdtempSync(path.join(os.tmpdir(), "catraca-t177-e2e-"));
   t.after(() => fs.rmSync(raiz, { recursive: true, force: true }));
-  for (const rel of ["AGENTS.md", "package.json", "research/ferramentas", "research/testes/catraca-normativa.test.js", "research/testes/linhagem-rotulo.test.js"]) {
+  // T-328: validar.js e propriedade.js resolvem as raizes de fonte por lib/legado.js, que acompanha a copia.
+  for (const rel of ["AGENTS.md", "package.json", "lib/legado.js", "research/ferramentas", "research/testes/catraca-normativa.test.js", "research/testes/linhagem-rotulo.test.js"]) {
     const origem = path.join(PROJECT_ROOT, rel);
     if (!fs.existsSync(origem)) continue;
     const destino = path.join(raiz, rel);
@@ -163,7 +164,7 @@ test("T-176: linhagemDe colapsa subator na linhagem do pai", () => {
 // exige que ela exista neste arquivo, de modo que rebaixar os textos das ancoras deixe de ser
 // uma edicao de um arquivo so.
 test("T-177: o digesto da lista de ancoras bate e esta espelhado neste arquivo de teste", () => {
-  assert.equal(ANCORAS_SHA256, "91c0da9e58a622f443291f48ed39368ae29996660f1c31ed0f59bd4d483e1b5e");
+  assert.equal(ANCORAS_SHA256, "8126e4c6a4d09e82df5871b197956f7993ceb301c7a5d8bb87c8ec5947fd80dc");
   assert.equal(digestoDasAncoras(), ANCORAS_SHA256, "a lista de ancoras mudou sem atualizar ANCORAS_SHA256");
   assert.ok(ANCORAS.length >= ANCORAS_MINIMAS);
 });

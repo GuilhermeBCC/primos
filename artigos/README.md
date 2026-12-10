@@ -76,3 +76,12 @@ Está em [`INDEX.md`](INDEX.md), na coluna *Status* — inclusive os dois já re
 (07 Selberg Duplication, descartado por `R-11`; 08 Piso Dispersão, retratado por `R-08`) e o
 10, marcado **NÃO SUBMETER**. A tabela foi copiada como estava; esta preservação não altera
 julgamento de nenhum deles.
+
+<!-- --- nota datada T-328 (2026-12-10); acrescimo, nada acima foi alterado --- -->
+> **Nota datada (2026-12-10; T-328; não é texto do autor).** As linhas 16, 66 e 67 acima citam `fontes-legadas/` pelo
+> caminho que valia em 2026-08-26. Em 2026-12-10, por pedido do dono, `T-328` moveu a pasta `fontes-legadas/`, que ficava na raiz do repositório, para
+> **`fontes/fontes-legadas/`** (renome puro, nome interno preservado). O link relativo da linha 67,
+> `../fontes-legadas/README.md`, deixou de resolver; o destino atual é
+> [`../fontes/fontes-legadas/README.md`](../fontes/fontes-legadas/README.md) (§5 do mesmo documento), e a biblioteca de referências citada
+> na linha 66 está em `fontes/fontes-legadas/labs/sato_tate_vertical_cliques/referencias/`. O texto acima não foi alterado.
+<!-- --- fim da nota datada T-328 --- -->

@@ -174,7 +174,11 @@ executando → resultado_entregue → em_revisao → em_conformidade → conclui
 - **Entrar em `executando`**, duas rotas: direta, `contexto_pronto → executando`, só para quem
   assinou `contexto_pronto` (lease de 4 h, token em `CLAIM_TOKEN=` no stderr); ou longa,
   `contexto_pronto → reivindicada → executando` (claim lease de 5 min, renovada por 4 h). A
-  devolução sempre passa pela lease de 5 min.
+  devolução sempre passa pela lease de 5 min. Se ela vencer antes de `executando`, o **dono**
+  (o ator do último `reivindicada` e o `owner` gravado na lease) a readquire por
+  `reivindicada → reivindicada` (`T-277`, `OP-935`): só com a lease vencida, só ele, julgador
+  continua barrado, nova janela de 5 min e token novo. Lease viva recusa com `LEASE_BUSY`, e isso
+  inclui o dono — não é renovação.
 - **Montagem:** `create → contexto_pendente → montando_contexto → [montar bundle] →
   contexto_pronto`. Monte **depois** de `montando_contexto`, nunca antes. `assemble` já faz o
   `plan`: use `plan` para inspecionar ou `assemble` para montar, nunca os dois no mesmo

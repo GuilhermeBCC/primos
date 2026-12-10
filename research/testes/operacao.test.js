@@ -6759,3 +6759,80 @@ test("T-309: create --oportunidade vincula no evento e move a OP aberta/aceita p
   const planejarFonte = fs.readFileSync(path.join(__dirname, "..", "ferramentas", "planejar.js"), "utf8");
   assert.doesNotMatch(planejarFonte, /Aceita pelo planejador em/, "o texto da marca nao pode ser copiado de volta para planejar.js");
 });
+
+// T-277 (OP-935): `reivindicada -> reivindicada` e a readquirida da claim de 5 min VENCIDA pelo seu
+// proprio dono. Fecha o caminho P2 que T-273 deixou aberto (`devolvida -> reivindicada -> executando`,
+// medido 1/5 em RES-T-273 secao 3) SEM elevar CLAIM_TTL_MS, que reprovaria o teste de OP-426/OP-446
+// (execucao ganha janela propria) por apagar a deteccao de reivindicacao nao iniciada em 5 min.
+// O relogio e falseado por Date.now (mesma tecnica do harness de T-273/T-277), restaurado no finally.
+async function ateDevolvidaT277(raiz, root, id, executor) {
+  await entregar(root, id, "T-277 devolvida", executor);
+  await transitionTask(root, id, "em_revisao", { reason: "abre merito", ator: "critico-277" });
+  escreverParecer(raiz, id, { ator: "critico-277" });
+  await transitionTask(root, id, "em_conformidade", { reason: "fecha merito", ator: "critico-277" });
+  await transitionTask(root, id, "devolvida", { reason: "defeito formal", ator: "integrador-277" });
+  fs.writeFileSync(path.join(root, id, "outbox", "resultado.md"), "resultado consertado");
+}
+async function comRelogioFalso(corpo) {
+  const real = Date.now.bind(Date); let deslocamento = 0;
+  Date.now = () => real() + deslocamento;
+  try { return await corpo((min) => { deslocamento += min * 60_000; }); } finally { Date.now = real; }
+}
+const codigoDe = async (fn) => { try { await fn(); return "ACEITA"; } catch (e) { return e.code || "ERRO"; } };
+
+test("T-277: o dono readquire a claim vencida (devolvida -> reivindicada -> 6 min -> reivindicada -> executando) e a janela segue de 5 min", async (t) => {
+  const { CLAIM_TTL_MS } = require("../ferramentas/tarefas.js");
+  assert.equal(CLAIM_TTL_MS, 5 * 60 * 1000, "T-277 nao toca o TTL: o teste de OP-426/OP-446 depende dele");
+  const raiz = temporaryRoot(t), root = path.join(raiz, "tarefas");
+  await ateDevolvidaT277(raiz, root, "T-277", "exec-277");
+  await comRelogioFalso(async (avancar) => {
+    const c1 = await transitionTask(root, "T-277", "reivindicada", { ator: "exec-277" });
+    avancar(6);
+    // controle: a falha que T-273 fixou continua sendo a de quem tenta executar com a claim vencida
+    await assert.rejects(() => transitionTask(root, "T-277", "executando", { claimToken: c1.claimLease.token }), (e) => e.code === "CLAIM_LEASE_REQUIRED");
+    const c2 = await transitionTask(root, "T-277", "reivindicada", { ator: "exec-277" });
+    assert.equal(c2.state.status, "reivindicada");
+    assert.notEqual(c2.claimLease.token, c1.claimLease.token, "readquirir emite token novo");
+    const lease = readLease(path.join(root, "T-277", "lease"));
+    assert.equal(Date.parse(lease.expiresAt) - Date.parse(lease.createdAt), CLAIM_TTL_MS, "a readquirida tem a janela de 5 min, nao a de execucao");
+    await assert.rejects(() => transitionTask(root, "T-277", "executando", { claimToken: c1.claimLease.token }), (e) => e.code === "CLAIM_LEASE_REQUIRED", "o token antigo nao volta");
+    const r = await transitionTask(root, "T-277", "executando", { claimToken: c2.claimLease.token });
+    assert.equal(r.state.status, "executando");
+  });
+});
+
+test("T-277: a readquirida recusa quem nao e o dono, o julgador, lease viva, sem ator, lease ausente e a corrida", async (t) => {
+  const raiz = temporaryRoot(t), root = path.join(raiz, "tarefas");
+  await ateDevolvidaT277(raiz, root, "T-278", "exec-277");
+  await comRelogioFalso(async (avancar) => {
+    const c = await transitionTask(root, "T-278", "reivindicada", { ator: "exec-277" });
+    // lease VIVA: nem o dono readquire, nem a renovacao com token vivo vira readquirida
+    assert.equal(await codigoDe(() => transitionTask(root, "T-278", "reivindicada", { ator: "exec-277" })), "LEASE_BUSY");
+    assert.equal(await codigoDe(() => transitionTask(root, "T-278", "reivindicada", { ator: "exec-outro" })), "LEASE_BUSY");
+    assert.equal(await codigoDe(() => transitionTask(root, "T-278", "reivindicada", { ator: "exec-277", claimToken: c.claimLease.token })), "LEASE_BUSY");
+    avancar(6);
+    // lease vencida: so o dono
+    assert.equal(await codigoDe(() => transitionTask(root, "T-278", "reivindicada", { ator: "exec-outro" })), "SEPARACAO_VIOLADA");
+    assert.equal(await codigoDe(() => transitionTask(root, "T-278", "reivindicada", { ator: "integrador-277" })), "SEPARACAO_VIOLADA");
+    assert.equal(await codigoDe(() => transitionTask(root, "T-278", "reivindicada", { ator: "critico-277" })), "SEPARACAO_VIOLADA");
+    assert.equal(await codigoDe(() => transitionTask(root, "T-278", "reivindicada", {})), "ATOR_OBRIGATORIO");
+    // duas chamadas do dono ao mesmo tempo: exatamente uma ganha
+    const corrida = await Promise.all([codigoDe(() => transitionTask(root, "T-278", "reivindicada", { ator: "exec-277" })), codigoDe(() => transitionTask(root, "T-278", "reivindicada", { ator: "exec-277" }))]);
+    assert.equal(corrida.filter((x) => x === "ACEITA").length, 1, corrida.join("/"));
+    // lease ausente (liberada): nao ha claim a readquirir
+    const viva = readLease(path.join(root, "T-278", "lease"));
+    releaseLease(path.join(root, "T-278", "lease"), viva.token);
+    avancar(6);
+    assert.notEqual(await codigoDe(() => transitionTask(root, "T-278", "reivindicada", { ator: "exec-277" })), "ACEITA");
+  });
+});
+
+test("T-277: a aresta nao vaza para fora de reivindicada", async (t) => {
+  const raiz = temporaryRoot(t), root = path.join(raiz, "tarefas");
+  await entregar(root, "T-279", "T-277 fora de reivindicada", "exec-277", { somenteContexto: true });
+  // contexto_pronto -> reivindicada continua valendo; a autoaresta so existe depois dela
+  assert.equal(await codigoDe(() => transitionTask(root, "T-279", "contexto_pronto", { ator: "exec-277" })), "INVALID_TRANSITION");
+  const c = await transitionTask(root, "T-279", "reivindicada", { ator: "exec-277" });
+  await transitionTask(root, "T-279", "executando", { claimToken: c.claimLease.token });
+  assert.equal(await codigoDe(() => transitionTask(root, "T-279", "reivindicada", { ator: "exec-277" })), "INVALID_TRANSITION", "executando -> reivindicada segue proibida");
+});

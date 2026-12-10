@@ -20,7 +20,7 @@ Se `validar.js` ganhar as quatro guardas (superficie de T-242, alvo wikilink de 
 
 ## Por que vale
 
-Z-104: caso C do ensaio de T-300 passou com alvo [[A-A-DEFINIR-PELO-REVISOR-INTEGRADOR]]. Z-116 e Z-117: lidos de T-327 (PROP-T-327), no acervo real o efeito de Z-117 e zero (100 de 100 recusadas com texto real, segundo o item). Z-099 sem corpo preenchido.
+Z-104: caso C do ensaio de T-300 passou com alvo `A-A-DEFINIR-PELO-REVISOR-INTEGRADOR` (alvo placeholder, citado sem Wikilink). Z-116 e Z-117: lidos de T-327 (PROP-T-327), no acervo real o efeito de Z-117 e zero (100 de 100 recusadas com texto real, segundo o item). Z-099 sem corpo preenchido.
 
 ## Custo estimado
 

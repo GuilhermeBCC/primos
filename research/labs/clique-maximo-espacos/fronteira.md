@@ -181,3 +181,22 @@ por `C1000.9*`, `C500.9*`, `C2000.9*` e `*.clq` na raiz, fora de `node_modules`,
 - Chega 2026-12-16 sem o marco 1 medido e sem troca de alvo registrada.
 - Aparece um teto publicado abaixo de 115 para C1000.9 que esta página não cita.
 - O lab abre experimento novo que não diz qual número da §1 ele tenta mover.
+
+## 7. Linha nova (2026-12-10): chute + avaliação, pelo lado do chão
+
+Pedido do Guilherme em chat, 2026-12-10: um algoritmo que, num grafo aleatório, dá um bom chute e avalia o chute.
+Busca externa feita antes do primeiro experimento em
+[[research/labs/clique-maximo-espacos/literatura-chute-inicial-2026-12-10.md]].
+
+1. **Melhor resultado publicado.** Teoria: em G(n,1/2) o melhor chute polinomial conhecido é o guloso, que acha cerca
+   de log₂ n, metade do ótimo; achar (1+ε)log₂ n é o problema aberto de Karp (1976) `[LIDO — introdução de
+   arXiv:2611.28307]`. Prática: os chãos de C500.9, C1000.9 e C2000.9 são 57, 68 e 80 (§1 acima).
+2. **Problema aberto.** O mesmo da §2: ω das três instâncias é desconhecido; um clique maior que o chão muda o estado
+   da arte.
+3. **Delta alvo:** clique de 58 em C500.9 ou de 69 em C1000.9. `[hipótese]` pelo primeiro momento
+   (`node research/labs/clique-maximo-espacos/experimentos/primeiro-momento-chao.js`): log₁₀ E = 1.44 e 1.62 nesses
+   tamanhos, isto é, dezenas de cliques esperados se a instância se comporta como G(n,p). Em C2000.9 o 81 dá
+   log₁₀ E = −2.03 e não é alvo [relato: saída de primeiro-momento-chao.js, 2026-12-10].
+4. **Prazo de delta: 2027-01-31**, o mesmo do marco 2. Sem clique novo até lá, a linha fecha com o que mediu.
+5. **Pendente antes do primeiro experimento:** conferir se algum trabalho depois da revisão arXiv:2403.09742 já subiu
+   esses chãos.

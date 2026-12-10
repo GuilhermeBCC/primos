@@ -1,0 +1,31 @@
+PRE-REGISTRO T-277 - opcao B (reivindicada -> reivindicada pelo dono da claim vencida)
+escrito por sub-orq1210-e em 2026-12-10, ANTES de qualquer variante B ser construida ou medida.
+
+DEFEITO: a claim lease de 5 min (CLAIM_TTL_MS) vence entre `reivindicada` e `executando` (OP-935/OP-937). T-273 fechou o caminho P1 (contexto_pronto -> executando direto) e deixou P2 (devolvida -> reivindicada -> executando) com M1 = 1/5 (RES-T-273 secao 3).
+
+OPCAO NOVA
+  B  nova aresta reivindicada -> reivindicada em transitionTask: aceita SOMENTE se (i) ha lease de claim e ela esta VENCIDA, (ii) o ator e o dono (ator do ultimo evento `reivindicada` da tarefa E owner gravado na lease), (iii) exigirSeparacao passa (julgador continua barrado). Readquire por acquireLease(CLAIM_TTL_MS = 5 min, waitMs 0) e devolve o token novo. CLAIM_TTL_MS nao muda. Lease viva => LEASE_BUSY (nem o dono readquire). Ator diferente do dono => SEPARACAO_VIOLADA. Sem --ator => ATOR_OBRIGATORIO.
+COMPARADAS (mesmo harness comparar_opcoes_t273.js, mesmos 10 pares = caminho {P1,P2} x gap {4,6,31,61,200} min): BASE, A (aresta de T-273 ja instalada no repositorio), R2 e B. R1a/R1b ficam como referencia ja medida em T-273 (nao remedir).
+AGENTE: "passivo" = nao chama nada no intervalo, chamada unica a `executando` com o token da claim (regime de T-273). "retomador" = o agente que, ao receber CLAIM_LEASE_REQUIRED em `executando`, readquire a claim (B) UMA vez, imediatamente, e chama `executando` com o token novo. M1p (passivo) e M1r (retomador) sao reportadas separadas. Em P1 sob a aresta A nao ha claim: M1p = M1r.
+
+MEDIDAS
+  M1p/M1r cobertura nos 10 pares.
+  M2 exclusao de OUTROS atores: (a) apos o vencimento, outro ator consegue assumir a tarefa em reivindicada? (BASE e B: lido por tentativa); (b) em B, quanto o dono pode encadear readquirir sem chegar a executando (60 encadeamentos de 6 min => se todos passam, "sem teto"). Reportado, NAO decide sozinho: o sistema ja nao tem teto em BASE (claim vencida nao e retomavel por ninguem).
+  M3 bateria de recusa de B (todas devem recusar com o codigo indicado): 
+     3.1 outro ator (nao julgador) com lease vencida => SEPARACAO_VIOLADA
+     3.2 julgador (integrador que devolveu) com lease vencida => SEPARACAO_VIOLADA
+     3.3 dono com lease VIVA => LEASE_BUSY
+     3.4 outro ator com lease viva => LEASE_BUSY
+     3.5 duas chamadas concorrentes do dono com lease vencida => exatamente uma aceita
+     3.6 sem --ator => ATOR_OBRIGATORIO
+     3.7 lease ausente (liberada) => recusa (qualquer codigo diferente de ACEITA)
+     3.8 token antigo em `executando` depois da readquisicao => CLAIM_LEASE_REQUIRED; token novo => aceita
+     3.9 `reivindicada -> reivindicada` com --claim-token vivo (renovacao, a R2) => LEASE_BUSY (B nao e renovacao)
+     3.10 aresta nao vaza: executando -> reivindicada, resultado_entregue -> reivindicada continuam INVALID_TRANSITION
+  M4 diff de tarefas.js contra BASE (git diff --no-index --numstat) e linhas removidas/alteradas dentro de exigirSeparacao e da chamada acquireLease (devem ser 0).
+  M5 suite: operacao.test.js na versao com B: todos os 198 testes existentes passam, mais os novos.
+
+REGRA DE DECISAO
+  Implementar B se e somente se: M3 = 100%; M4 sem linha removida/alterada em exigirSeparacao nem na chamada acquireLease; M1r = 10/10; M1p de B nao menor que o de BASE.
+  B morre (T-277 falha por criterio) se: qualquer caso 3.1-3.4 aceitar, ou M1r < 10/10 em P2 com gap 6, ou M5 perder qualquer um dos 198 testes existentes.
+  Nota de leitura declarada: B nao torna o agente passivo bem sucedido (isso so R1b faz, e R1b reprova o teste da linha 230); B torna a falha RECUPERAVEL pelo dono. M1p de B e igual ao de BASE por construcao e nao entra na decisao.

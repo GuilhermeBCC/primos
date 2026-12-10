@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-329
-estado_operacional: em_revisao
+estado_operacional: em_conformidade
 papel: planejador
 classe: plataforma
 prioridade: 3
 criterio_de_morte: a tarefa falha se, reexecutado por ator distinto o comando que o `--motivo` de uma OP arquivada cita, ele nao confirmar a obsolescencia; ou se arquivar OP citada por tarefa viva (candidatas a excluir: `OP-566`, citada em `T-189`, hoje `bloqueada`, em `tabelas/medir-oportunidades.txt`); ou se nenhuma das candidatas tiver comando que a prove (zero arquivadas e resultado, nao erro)
 criado_em: 2026-12-10T13:47:53.389Z
-atualizado_em: 2026-12-10T14:17:07.888Z
+atualizado_em: 2026-12-10T14:25:17.823Z
 ---
 
 # T-329 — planejador arquiva as oportunidades aceitas obsoletas, uma a uma, cada uma com o comando que prova a obsolescencia

@@ -12,7 +12,7 @@ atualizado_em: 2026-12-10
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 1089.
+Total: 1090.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -86,6 +86,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-1090 | `defeito` | aberta | — | zeladoria Z-110 (rodada sub-orq1210-d) | 2026-12-10 | [[research/oportunidades/OP-1090-copia-de-teste-por-git-archive-converte-eol-de-fontes-extern]] |
 | OP-1091 | `defeito` | aberta | — | zeladoria Z-111 e Z-113 (rodada sub-orq1210-d) | 2026-12-10 | [[research/oportunidades/OP-1091-agents-md-frase-direta-de-que-toda-regra-muda-pelo-fluxo-dec]] |
 | OP-1092 | `defeito` | aberta | — | zeladoria Z-115 (rodada sub-orq1210-d) | 2026-12-10 | [[research/oportunidades/OP-1092-mover-o-app-da-raiz-brain-js-server-js-lib-public-test-para-]] |
+| OP-1093 | `registro` | aberta | — | T-289 | 2026-12-10 | [[research/oportunidades/OP-1093-t-289-h1-em-media-quadratica-esta-implicada-pelo-h1-pontual-]] |
 | OP-826 | `defeito` | aberta | — | T-216 (varredura ampla, tabelas/v0-menos-v2.md) | 2026-10-04 | [[research/oportunidades/OP-826-portao-precedencia-js-normalizar-troca-letra-grega-pelo-nome]] |
 | OP-828 | `defeito` | aberta | — | Z-092, promovido por agente-3 (zelador) em T-217, 2026-10-04 | 2026-10-04 | [[research/oportunidades/OP-828-o-ato-aceita-encerrada-que-t-217-escreve-para-o-revisor-inte]] |
 | OP-829 | `defeito` | aberta | — | Z-093 (promovido pelo zelador agente-2); achado em T-218 outbox/propostas.md proposta 2, leitura-56.tsv | 2026-10-05 | [[research/oportunidades/OP-829-transcrever-de-preparar-linhagem-js-toma-status-de-subsecao-]] |
@@ -148,7 +149,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-930 | `defeito` | aberta | — | RC-T-250 | 2026-10-13 | [[research/oportunidades/OP-930-propostas-md-de-t-250-fora-do-formato-de-propor-js-sem-taref]] |
 | OP-933 | `pesquisa` | aberta | — | T-255 outbox/tabelas/out_nulo_7.txt (RC-T-255) | 2026-10-14 | [[research/oportunidades/OP-933-theta-lin-satura-na-borda-superior-da-grade-de-alpha-no-nulo]] |
 | OP-934 | `registro` | aberta | — | T-259 proposta 2 (decidida por critico-T259-s1); encaminhada por integrador-T259-s1 | 2026-10-14 | [[research/oportunidades/OP-934-theta-de-regressao-e-instrumento-fraco-contra-a-soma-bruta-p]] |
-| OP-935 | `defeito` | aberta | — | T-262 | 2026-10-14 | [[research/oportunidades/OP-935-tarefa-em-reivindicada-com-lease-de-5-min-expirada-nao-tem-a]] |
 | OP-936 | `registro` | aberta | — | T-261 via RC-T-261 | 2026-10-14 | [[research/oportunidades/OP-936-montar-contexto-build-hasheia-saida-txt-em-lf-e-o-sha256sum-]] |
 | OP-937 | `defeito` | aberta | — | T-258 | 2026-10-14 | [[research/oportunidades/OP-937-lease-de-5-min-da-reivindicacao-vence-durante-o-pre-registro]] |
 | OP-938 | `registro` | aberta | — | T-258 via RC-T-258 | 2026-10-14 | [[research/oportunidades/OP-938-t-258-concluida-com-tres-ressalvas-de-registro-exclui-em-res]] |
@@ -1120,6 +1120,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-929 | `pesquisa` | encerrada | — | RC-T-250 | 2026-10-13 | [[research/oportunidades/OP-929-nulo-de-sinais-aleatorios-de-t-250-a-10-9-tem-media-3-9-ep-e]] |
 | OP-931 | `defeito` | encerrada | — | T-252 | 2026-10-13 | [[research/oportunidades/OP-931-nulo-main-inc-de-t-245-t-249-t-250-semeia-fluxos-deslocados-]] |
 | OP-932 | `pesquisa` | encerrada | — | T-253 | 2026-10-14 | [[research/oportunidades/OP-932-sd-de-theta-no-nulo-de-t-245-foi-medido-com-replicas-correla]] |
+| OP-935 | `defeito` | encerrada | — | T-262 | 2026-10-14 | [[research/oportunidades/OP-935-tarefa-em-reivindicada-com-lease-de-5-min-expirada-nao-tem-a]] |
 | OP-941 | `pesquisa` | encerrada | — | RC-T-266 juizo sobre x=0.5 | 2026-10-14 | [[research/oportunidades/OP-941-comparar-f-x-do-psie-original-com-v2-previsao-1-2-em-x-1-2-e]] |
 | OP-943 | `registro` | encerrada | — | T-270 | 2026-10-26 | [[research/oportunidades/OP-943-sidecars-de-fontes-t225-dizem-que-o-license-nao-foi-baixado-]] |
 | OP-947 | `defeito` | encerrada | — | T-272 (revisor-integrador, integrador-T272-s1) | 2026-10-26 | [[research/oportunidades/OP-947-t-273-e-t-274-criadas-sem-apontar-rc-t-272-nem-as-correcoes-]] |

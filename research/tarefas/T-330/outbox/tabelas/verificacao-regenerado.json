@@ -1,0 +1,96 @@
+{
+  "gerado_em": "2026-12-10T20:35:30.712Z",
+  "comando": "node lean/scripts/lean.js verificar",
+  "toolchain": "leanprover/lean4:v4.34.0-rc2",
+  "lean": "Lean (version 4.34.0-rc2, x86_64-w64-windows-gnu, commit 6a10ac8c22beadecabdbb0919c2b50214762f91d, Release)",
+  "mathlib_rev": "85e3a25e006c35636f0e53b0e9296caca2685bc0",
+  "axiomas_permitidos": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "sha256_lean_convencao": "sha256 hex do conteudo do .lean com CRLF -> LF antes do hash (AGENTS.md 6)",
+  "build_rc": 0,
+  "pinos_conferem": true,
+  "ok": true,
+  "teoremas": [
+    {
+      "claim": null,
+      "teorema": "piloto",
+      "modulo": "Primos.Piloto",
+      "origem": "research/tarefas/T-180/outbox/piloto.lean",
+      "arquivo_lean": "t330-lean/Primos/Piloto.lean",
+      "sha256_lean": "7c441dd4d2a180f5f7fb8ae5caab6ccb8615efdba2f2135c77d8356ead96e206",
+      "axiomas": [
+        "propext"
+      ],
+      "ok": true,
+      "motivos": [],
+      "enunciado_como_o_lean_o_imprime": "piloto : 2 + 2 = 4"
+    },
+    {
+      "claim": null,
+      "teorema": "PrimosPaley.paley_c3",
+      "modulo": "Primos.Paley.C3",
+      "origem": "research/tarefas/T-198/outbox/codigo/paley-c3.lean",
+      "arquivo_lean": "t330-lean/Primos/Paley/C3.lean",
+      "sha256_lean": "f81c6d62b3ddf87edd68186cd21d53a789af4d51c95cd2f8e54a7437dca8fd3f",
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ok": true,
+      "motivos": [],
+      "enunciado_como_o_lean_o_imprime": "@PrimosPaley.paley_c3 : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F]\n  (hq : Fintype.card F % 4 = 1),\n  ↑((PrimosPaley.paleyGraph F hq).cliqueFinset 3).card * 48 =\n    ↑(Fintype.card F) * (↑(Fintype.card F) - 1) * (↑(Fintype.card F) - 5)"
+    },
+    {
+      "claim": null,
+      "teorema": "PrimosPaley.paley_c3_div",
+      "modulo": "Primos.Paley.C3",
+      "origem": "research/tarefas/T-198/outbox/codigo/paley-c3.lean",
+      "arquivo_lean": "t330-lean/Primos/Paley/C3.lean",
+      "sha256_lean": "f81c6d62b3ddf87edd68186cd21d53a789af4d51c95cd2f8e54a7437dca8fd3f",
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ok": true,
+      "motivos": [],
+      "enunciado_como_o_lean_o_imprime": "@PrimosPaley.paley_c3_div : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F]\n  (hq : Fintype.card F % 4 = 1),\n  ((PrimosPaley.paleyGraph F hq).cliqueFinset 3).card =\n    Fintype.card F * (Fintype.card F - 1) * (Fintype.card F - 5) / 48"
+    },
+    {
+      "claim": "C-109",
+      "teorema": "Primos.Claims.C109.parseval_variancia_dossie",
+      "modulo": "Primos.Claims.C109",
+      "origem": "research/tarefas/T-330/outbox/codigo/C109.lean",
+      "arquivo_lean": "t330-lean/Primos/Claims/C109.lean",
+      "sha256_lean": "857117b3132b321f3cd885ef0c904bb8c2f82d85ef89289b0d6a8c3ff333ed61",
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ok": true,
+      "motivos": [],
+      "enunciado_como_o_lean_o_imprime": "Primos.Claims.C109.parseval_variancia_dossie : ∀ (q : ℕ) [inst : NeZero q],\n  3 ≤ q →\n    ∀ (x : ℝ),\n      2 ≤ x →\n        ∑ a, ‖∑ n ∈ Finset.Ioc 0 ⌊x⌋₊ with ↑n = ↑a, ArithmeticFunction.vonMangoldt n - x / ↑q.totient‖ ^ 2 =\n          (Chebyshev.psi x - x - ∑ p ∈ q.primeFactors, Real.log ↑p * ↑⌊Real.logb (↑p) x⌋₊) ^ 2 / ↑q.totient +\n            1 / ↑q.totient *\n              ∑ χ ∈ Finset.univ.erase 1, ‖∑ n ∈ Finset.Ioc 0 ⌊x⌋₊, χ ↑n * ↑(ArithmeticFunction.vonMangoldt n)‖ ^ 2"
+    },
+    {
+      "claim": "C-109",
+      "teorema": "Primos.Claims.C109.parseval_variancia",
+      "modulo": "Primos.Claims.C109",
+      "origem": "research/tarefas/T-330/outbox/codigo/C109.lean",
+      "arquivo_lean": "t330-lean/Primos/Claims/C109.lean",
+      "sha256_lean": "857117b3132b321f3cd885ef0c904bb8c2f82d85ef89289b0d6a8c3ff333ed61",
+      "axiomas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ok": true,
+      "motivos": [],
+      "enunciado_como_o_lean_o_imprime": "Primos.Claims.C109.parseval_variancia : ∀ (q : ℕ) [inst : NeZero q] (x : ℝ),\n  0 ≤ x →\n    ∑ a, ‖Primos.Claims.C109.psiProg q (↑a) x - x / ↑q.totient‖ ^ 2 =\n      (Primos.Claims.C109.erroGlobal x - Primos.Claims.C109.deltaMod q x) ^ 2 / ↑q.totient +\n        1 / ↑q.totient * ∑ χ ∈ Finset.univ.erase 1, ‖Primos.Claims.C109.psiChar χ x‖ ^ 2"
+    }
+  ]
+}

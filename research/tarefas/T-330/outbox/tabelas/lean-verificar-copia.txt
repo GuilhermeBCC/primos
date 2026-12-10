@@ -1,0 +1,10 @@
+OK   piloto axiomas=[propext]
+OK   PrimosPaley.paley_c3 axiomas=[propext, Classical.choice, Quot.sound]
+OK   PrimosPaley.paley_c3_div axiomas=[propext, Classical.choice, Quot.sound]
+OK   Primos.Claims.C109.parseval_variancia_dossie axiomas=[propext, Classical.choice, Quot.sound]
+OK   Primos.Claims.C109.parseval_variancia axiomas=[propext, Classical.choice, Quot.sound]
+verificacao ok (5 teorema(s)); lean/verificacao.json gravado
+
+real	3m19.872s
+user	0m0.046s
+sys	0m0.015s

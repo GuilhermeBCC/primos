@@ -31,7 +31,7 @@ A tarefa derivada falha se: (1) um dossiê cujo teorema importa um módulo `Prim
 
 ## Busca de duplicata
 
-Não encontrada nesta data: o limite foi declarado em `research/tarefas/T-326/outbox/resultado.md` §6(d) e é o objeto desta OP; `OP-1074` (ligação da prova formal ao dossiê) é a tarefa que o expôs, não a cobre. Comando de reconferência na criação do corpo: `git grep -n -E "OP-1081|fecho de imports" -- research/oportunidades research/tarefas` (corpo preenchido por `sub-arq-i`, `revisor-integrador`, porque a entrada 2 do histórico declara o corpo preenchido e o arquivo estava com o molde vazio).
+Nenhuma outra OP nem tarefa trata do tema nesta data (o único trecho fora desta OP e de T-326 que contém "fecho de imports" é `research/tarefas/T-053/`, bundle de outro assunto): o limite foi declarado em `research/tarefas/T-326/outbox/resultado.md` §6(d) e é o objeto desta OP; `OP-1074` (ligação da prova formal ao dossiê) é a tarefa que o expôs, não a cobre. Comando de reconferência na criação do corpo: `git grep -n -E "OP-1081|fecho de imports" -- research/oportunidades research/tarefas` (corpo preenchido por `sub-arq-i`, `revisor-integrador`, porque a entrada 2 do histórico declara o corpo preenchido e o arquivo estava com o molde vazio).
 
 ## Decisão
 

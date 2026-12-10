@@ -215,8 +215,7 @@ controle positivo (`AGENTS.md` §2.10). Em `node -e` pelo Bash, barras invertida
 
 ## 8. Pendências conhecidas da organização
 
-- **Integrar o Lean ao rito**: campo no dossiê que aponte o `.lean` e conferência no validador de que o teorema ainda compila. Mexe em
-  `validar.js` (nível 3, quórum de 3 linhagens): registrado como [`OP-1074`](research/oportunidades/OP-1074-o-fluxo-nao-le-prova-formal-a-condicao-1-da-barra-admite-pro.md).
+- ~~**Integrar o Lean ao rito**~~ **feito em `T-326`** (`OP-1074`): o dossiê declara `verificacao_formal` e `validar.js` o confere contra `lean/verificacao.json` e o digesto do `.lean`, sem rodar o Lean (limite em [`lean/README.md`](lean/README.md) §6). Resta que nenhum claim `C-NNN` foi formalizado ainda, e o digesto não cobre módulos `Primos.*` importados (`OP-1081`).
 - **Mover o app da raiz** (`brain.js`, `server.js`, `lib/`, `test/`, `public/`) para uma pasta própria: exige editar ferramentas do fluxo e
   testes; registrado como [`Z-115`](research/zeladoria/Z-115-o-app-da-raiz-brain-js-server-js-lib-public-test-fica-na-rai.md) (fila de zeladoria, porque é ferramenta do fluxo). As raízes `fontes-tNNN/` não se movem sem mudar a norma e o código que as reconhece (`FLUXO.md` §10, `guardas-superficie.js`, `montar-contexto.js`).
 - **Proteção fora da máquina**: Git local é o mecanismo de recuperação; o repositório está em `github.com/GuilhermeBCC/primos` (público,

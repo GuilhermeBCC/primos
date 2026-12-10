@@ -15,8 +15,8 @@ modalidade *"prova formal completa"* da condição 1 da barra de evidência (`AG
 ator repete do zero.
 
 Este diretório é **superfície nova e não é norma**. Ele não torna Lean obrigatório, não promove claim e não
-altera a barra: a integração com o rito (campo no dossiê, conferência no validador) está registrada como
-oportunidade, na seção 6.
+altera a barra: a ligação ao rito (campo `verificacao_formal` no dossiê, conferência em `validar.js`) existe desde
+`T-326` (`OP-1074`), e o que ela cobre e não cobre está na seção 6.
 
 ## 1. Estado de hoje
 
@@ -35,8 +35,8 @@ Os três teoremas vêm de entregas anteriores, e os `.lean` foram copiados **byt
 | `Primos.Piloto` | `piloto` | `research/tarefas/T-180/outbox/piloto.lean` | `2 + 2 = 4`: prova só que o ambiente compila e confere axiomas (`OP-696`) |
 | `Primos.Paley.C3` | `PrimosPaley.paley_c3`, `paley_c3_div` | `research/tarefas/T-198/outbox/codigo/paley-c3.lean` | `48·#(3-cliques) = q(q−1)(q−5)` no grafo de Paley sobre corpo finito com `|F| ≡ 1 (mod 4)`; fórmula **conhecida** (Dawsey–McCarthy 2020, Cor. 2.10), o objeto da entrega é a verificação (`OP-697`) |
 
-`paley_c3` ainda **não é** um claim `C-NNN`: é prova de resultado conhecido. Ligá-la a um dossiê é a primeira
-tarefa de integração (seção 6).
+`paley_c3` ainda **não é** um claim `C-NNN`: é prova de resultado conhecido. O fluxo já sabe ligar um dossiê a um teorema
+(seção 6); falta o primeiro claim formalizado, que preenche `claim` em `registro.json` (seção 4, passo 5).
 
 ## 2. Preparar o ambiente (uma vez por máquina)
 
@@ -97,12 +97,21 @@ fora de `propext`, `Classical.choice`, `Quot.sound`. Rode `lean:controle` quando
 - `#print axioms` conta `Classical.choice`: prova clássica é prova. A lista de permitidos é a do Mathlib; ampliá-la é decisão
   escrita, não ajuste do script.
 
-## 6. O que ainda falta (registrado como oportunidade, §2.9)
+## 6. A ligação ao rito (feita em T-326, OP-1074) e o que ainda falta
 
-A barra (`AGENTS.md` §2.5, condição 1) já admite *prova formal completa*, mas o fluxo **não lê** `verificacao.json`:
-nenhum campo do dossiê aponta para o `.lean`, e `validar.js` não confere que o teorema registrado ainda compila. Isso
-mexe em ferramenta do fluxo (`validar.js` é nível 3, quórum de 3 linhagens) e por isso não foi feito junto com esta
-preparação. Está registrado como `OP-1074` (`research/oportunidades/OP-1074-o-fluxo-nao-le-prova-formal-a-condicao-1-da-barra-admite-pro.md`).
+A barra (`AGENTS.md` §2.5, condição 1) admite *prova formal completa*, e desde `T-326` o fluxo **lê** `verificacao.json`: o dossiê
+`C-NNN` declara o campo opcional `verificacao_formal: {teorema, modulo}` (`research/schemas/evidencia.schema.md`) e
+`research/ferramentas/validar.js` confere, só lendo JSON e o `.lean` em disco (sem `lake`, sem processo filho), que o teorema
+está em `registro.json` ligado àquele claim, consta em `verificacao.json` com `ok: true` e sem `sorryAx`, e que o `sha256_lean`
+gravado é o do `.lean` que `lake build` compila. O `lean.js verificar` grava `arquivo_lean` e `sha256_lean` por teorema. O campo
+**complementa** `demonstracao_formal`; não o substitui. Nenhum dossiê real usa o campo ainda, e a conferência é no-op na árvore real: só as
+fixtures de `research/testes/verificacao-formal.test.js` provam que ela decide algo.
+
+**Limite declarado** (`research/tarefas/T-326/outbox/resultado.md` §6): a conferência prova que o artefato gravado é coerente com o
+`.lean` em disco, e só isso. Um `verificacao.json` forjado à mão com `ok: true` e digesto recalculado passa; o que o refaz é
+`npm run lean:verificar`. Não prova que o `.lean` compila hoje, nem que o enunciado Lean é o claim (seção 5). O digesto cobre só o
+`.lean` do módulo do teorema, não módulos `Primos.*` que ele importe (hoje só há `import Mathlib`): registrado como `OP-1081`.
+`lean:verificar` fora de cache leva dezenas de minutos (T-326 mediu 35 min numa cópia fria); o "~30 s" vale com o build quente.
 
 ## 7. Layout
 

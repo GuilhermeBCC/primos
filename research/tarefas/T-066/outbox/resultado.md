@@ -18,12 +18,16 @@ desenho_estudo: leitura_de_corpus_congelado
 
 ## 0. Veredito, na primeira linha
 
-**Sob a regra de nível de aplicação declarada na §0.1, o critério de morte pré-registrado NÃO
-dispara: 2 das 8 linhas têm consumidor REALIZADO achado trivialmente, e 3 das 8 se o consumo
-PLANEJADO contar.** Os dois números caem dentro do intervalo de sucesso `[1, 5]` da §2. A
-leitura que esta entrega sustenta é a inversa da que ela sustentava até `RC-T-066`: o passivo
-de `T-055` **não** é majoritariamente defeito de redação, e a prática (a) de `T-055` **não**
-está mirando o alvo errado.
+**Sob as duas escolhas de regra declaradas na §0.1 (nível da passagem e consumo raso não
+conta), o critério de morte pré-registrado NÃO dispara: 2 das 8 linhas têm consumidor
+REALIZADO achado trivialmente, e 3 das 8 se o consumo PLANEJADO contar.** Os dois números caem
+dentro do intervalo de sucesso `[1, 5]` da §2. Sem a segunda escolha (consumo raso contado), o
+realizado é **4** e, com o planejado, **5** — ainda dentro de `[1, 5]`. O que sobrevive sem
+condição é só isto: **o critério de morte não dispara na leitura realizada sob nenhuma das
+combinações de regra examinadas** (máximo 5 de 8, §0.1). Se o defeito predominante das oito é
+ou não de redação **depende da regra escolhida** e esta entrega não o afirma como conclusão do
+corpus: sob a regra escolhida (2 de 8) a maioria não tem consumidor realizado achado; sem
+consumo raso (4 de 8) fica em metade.
 
 `estado_execucao: passou` no sentido do papel §8 — a execução satisfez o critério de
 **sucesso** pré-registrado (≤5). Isso não é hipótese apoiada nem claim: a predição da §2 era
@@ -52,6 +56,28 @@ Duas razões, e as duas são de coerência interna e não de preferência:
    passagem"*). Aplicar as exclusões no nível do documento misturaria dois níveis dentro de um
    único critério — que é exatamente o defeito que `RC-T-066` mediu.
 
+**Segunda escolha de regra, declarada aqui porque decide linhas — consumo RASO não conta.**
+Passagem cujo único consumo é ser parcela de um agregado que ele próprio não tem consumidor
+(`C-045`, §5.6) é tratada como não-consumidor. **Esta escolha NÃO está no pré-registro da §1**
+(`awk -v a=105 -v b=162 'NR>=a && NR<b && /raso/' outbox/resultado.md | wc -l` → `0`, com `a`
+e `b` as linhas dos títulos `## 1.` e `## 2.` desta versão; controle positivo
+`/exclusão declarada/` na mesma faixa → `1`; o parecer `RC-T-066-r2` e o integrador, no evento
+de devolução, mediram o mesmo `0` sobre a versão anterior): ela entrou na recontagem depois de os resultados serem conhecidos. Foi aplicada
+simetricamente às oito, mas aplicar simetricamente não a torna pré-registrada. Ela decide
+`C-043` (única razão que sobra, §5.5) e a rota 4 de `C-040` (§5.4).
+
+**Realizado com e sem a segunda escolha** (só passos já nomeados na entrega e em `RC-T-066`;
+nenhuma passagem nova aberta):
+
+| (a)/(c) no nível de | consumo raso | realizado | + planejado (`C-050`) |
+|---|---|:-:|:-:|
+| passagem (§0.1) | não conta (escolhido) | **2** (`C-013`, `C-021`) | 3 |
+| passagem | conta | 4 (+`C-040` e `C-043`, via `analise_claims_fronteiras.md:93`) | 5 |
+| documento | conta | 5 (+`C-078`: `REGISTRY.md` não é documento de errata) | 6 |
+
+Com o achado 4 de `RC-T-066` (`C-013`), cada célula cai 1. A última linha chega a 6 sem mistura
+de níveis, e por isso a §0.2 não diz mais que o 6 exige mistura.
+
 **A regra vale para as oito linhas, sem exceção.** A §5 nomeia, para cada uma, o passo em que
 ela decide.
 
@@ -69,10 +95,12 @@ linhas são contestáveis, e o passo de cada uma é nomeável:
 | `C-050` | `ROADMAP.md:28` (`OP-028`) é plano com critério de sucesso no futuro e sem nota de status datada | contar consumo planejado | **+1**, e já reportado à parte na §5 |
 | `C-013` | `resultados_m2_ec_2026-05-16.md:61` prediz a partir do `0.894`; o achado 4 de `RC-T-066` (`menor`) observa que a linha 45 do **mesmo** arquivo produz o número | aceitar o achado 4 | **−1** |
 
-A faixa defensável vai de **1** a **6**. O `6` só é alcançável pela combinação exata que a
-versão de 2026-08-20 usou — as quatro primeiras contadas a favor e o achado 4 desconsiderado —,
-e é essa mistura de níveis que `RC-T-066` derrubou. O achado 4 é `menor`, o reescopo do evento
-000010 o deixa **fora** desta rodada, e por isso `C-013` segue contado.
+A faixa defensável vai de **1** a **6**. O `6` é alcançável de duas formas: pela combinação que
+a versão de 2026-08-20 usou — as quatro primeiras contadas a favor e o achado 4 desconsiderado,
+mistura de níveis que `RC-T-066` derrubou — **e** pela combinação coerente, sem mistura, "nível
+do documento + consumo raso conta + planejado conta" (tabela da §0.1; `RC-T-066-r2`, achado 1).
+O achado 4 é `menor`, o reescopo do evento 000010 o deixa **fora** desta rodada, e por isso
+`C-013` segue contado.
 
 ## 1. O teste operacional, e quando foi fixado
 
@@ -326,7 +354,11 @@ Nada em `17_fatos.md` ou `revisao_completa.md` deriva algo do `-0.034`: o item 7
 `17_fatos.md:329`, é **pergunta em aberto** (*"A constante -0.034 tem interpretação analítica?"*),
 não consumo.
 
-**O que mudou nesta rodada não é o veredito de `C-043` — é a simetria.** A razão 3 é a exclusão
+**O que mudou nesta rodada: `C-043` passa de contada-com-ressalva a não contada.** Na versão de
+2026-08-20 ela estava dentro do `6`, marcada com ressalva (`git show 206b62b5:research/tarefas/T-066/outbox/resultado.md`,
+linhas 28-29: a rejeição faz a contagem cair para 5); aqui cai pela razão 2, consumo raso, que
+é a segunda escolha de regra da §0.1 e não está no pré-registro. A regra vale nos dois sentidos:
+a razão 3 é a exclusão
 (c) na passagem, e é a mesma que derruba `C-078` (§5.8); a razão 2 é o consumo raso, e é a mesma
 que derruba a quarta rota de `C-040` (§5.4). A regra vale nos dois sentidos, como `RC-T-066`
 exigiu, e nenhuma das três linhas foi tratada com rigor diferente das outras duas.
@@ -384,14 +416,19 @@ que o rótulo é *"falso por citação"*, e que a fonte é `MED-C081-omega-exato
 citação da versão anterior parava exatamente antes do contexto que a qualifica; aqui ela vai com
 o marcador de errata visível, como `RC-T-066` pediu.
 
+**O uso existiu.** A frase mostra que `C-081` **usou** a tabela P7 de `C-078` para produzir o
+`1.17`; a errata desfaz o resultado, não o fato do uso, e dado consumido, mesmo mal, não é
+inerte (`RC-T-066-r2`, achado 3). A linha cai por **regra** — a exclusão (c) na passagem —, e
+não por ausência de uso: no nível do documento ela contaria como realizada (tabela da §0.1).
+
 Duas razões, e sob a §0.1 basta a primeira:
 
 1. **exclusão (c), na passagem** — *"documentos cujo objeto é o registro em si — errata,
    auditoria, `OP-NNN`, parecer"*. A passagem é errata e cita `OP-105` no próprio texto. É
    exatamente a leitura que rejeitou `17_fatos.md:377` para `C-043` (§5.5, razão 3);
-2. o suposto consumo é um claim em **retratação pendente cujo número não regenera**. A única
-   utilização documentada de `C-078` é a que a errata está desfazendo — o que não sustenta *"o
-   dado é usado a jusante, logo o defeito é de redação"*; se sustenta alguma coisa, é o contrário.
+2. o consumo é de um claim em **retratação pendente cujo número não regenera**. A única
+   utilização documentada de `C-078` é a que a errata está desfazendo: o uso existiu e foi
+   errado, o que não sustenta *"dado usado a jusante, logo defeito de redação"*.
 
 Esta é a correção do achado 2 de `RC-T-066`.
 
@@ -512,9 +549,13 @@ trivialmente localizável no corpus congelado** (`C-013`, `C-021`), e **3 das 8*
 planejado de `C-050` contar. **O critério de morte pré-registrado não dispara**, sob nenhuma das
 duas leituras.
 
-Isto **inverte** a conclusão da versão de 2026-08-20. O defeito predominante das oito **não** é
-de redação, e a prática (a) de `T-055` **não** está mirando o alvo errado: pelo que esta tarefa
-mede, ela segue de pé.
+Sob a regra escolhida (§0.1, duas escolhas), a conclusão de 2026-08-20 (`6/8`, dispara) **não
+se reproduz**. Isso vale **só** para essa regra: com consumo raso contado o realizado é 4 e, no
+nível do documento, 5 (6 com o planejado), de modo que metade ou mais das oito têm consumidor
+realizado em leituras defensáveis. **Esta entrega não afirma** que o defeito predominante das
+oito não seja de redação, nem que a prática (a) de `T-055` esteja ou não mirando o alvo certo; o
+que fica de pé sem condição é que o critério de morte não dispara na leitura realizada sob
+nenhuma combinação examinada (máximo 5 de 8).
 
 A leitura que o dono precisa não é o número, é a partição das seis que não contam — porque as
 três formas pedem coisas diferentes e a versão anterior as colapsava num único `6`:
@@ -532,8 +573,8 @@ dentro do próprio registro. Consertar `C-078` copiando `REGISTRY.md:130` sem o 
 REGENERA"* seria piorar a linha, não consertá-la.
 
 **Limitação, e ela não é pequena:** a faixa defensável da contagem vai de **1 a 6** (§0.2), e o
-`2` (ou `3`) desta entrega é o que a regra da §0.1 produz — não um número que o corpus produza
-sozinho. Escolher outra regra de nível é defensável e daria outro total; o que `RC-T-066` proibiu,
+`2` (ou `3`) desta entrega é o que as **duas** escolhas da §0.1 produzem — a segunda, consumo
+raso, fora do pré-registro — e não um número que o corpus produza sozinho. Escolher outra regra de nível é defensável e daria outro total; o que `RC-T-066` proibiu,
 e esta versão não faz, é **misturar** os dois níveis dentro da mesma contagem. Segue valendo o
 limite da §9: K2 e T2 dependem de leitura, e leitura é do ator.
 

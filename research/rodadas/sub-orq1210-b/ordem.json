@@ -1,0 +1,108 @@
+{
+  "ator": "sub-orq1210-b",
+  "servida_em": "2026-12-10T20:04:44.235Z",
+  "token": "377da0e3-a765-42aa-a472-6cca1e1fb7e5",
+  "ordem": {
+    "tarefa": "T-066",
+    "titulo": "verificar se as 8 linhas do passivo de T-055 tem consumidor existente porem nao escrito",
+    "papel": "revisor-critico",
+    "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
+    "pasta": "research/tarefas/T-066",
+    "estado_atual": "em_revisao",
+    "proximo_estado": "em_revisao",
+    "parecer_ja_escrito": [
+      {
+        "arquivo": "research/revisoes/RC-T-066-r2-o-2-8-da-rodada-2-depende-de-duas-escolhas-de-regra-nao-de-u.md",
+        "severidade": "maior",
+        "ator": "agente-7",
+        "anterior_a_esta_entrega": true
+      }
+    ],
+    "porque": "parecer existente e ANTERIOR a esta entrega (research/revisoes/RC-T-066-r2-o-2-8-da-rodada-2-depende-de-duas-escolhas-de-regra-nao-de-u.md): revise — a entrega em 'resultado_entregue' e posterior ao parecer, entao o merito dela ainda nao foi julgado",
+    "ator": "sub-orq1210-b",
+    "oportunidades": [
+      {
+        "id": "OP-831",
+        "arquivo": "research/oportunidades/OP-831-o-ato-aceita-encerrada-de-t-217-exige-so-que-o-artefato-reso.md",
+        "titulo": "o ato aceita -> encerrada de T-217 exige so que o artefato resolvedor exista, nao que tenha atravessado o proprio rito: a entrega da rodada 2 de T-066 (bloqueada, sem em_conformidade) serviria para encerrar OP-313; quarta vedacao proposta por RC-T-217 (resolvedor de tarefa concluida, zeladoria fechada ou commit integrado) e norma nivel 2 a decidir",
+        "porque": "titulo nomeia explicitamente esta tarefa"
+      },
+      {
+        "id": "OP-838",
+        "arquivo": "research/oportunidades/OP-838-o-residuo-afim-sugerido-por-rc-t-124-como-alternativa-mais-f.md",
+        "titulo": "o residuo afim sugerido por RC-T-124 como alternativa mais forte a Q1 detecta curvatura: curva monotona concava tem extremo interior no residuo por construcao, e o nulo N1 reproduz o extremo nas oito curvas informativas de P25; a forma que remove a curvatura e medida menos <N1>, nao medida menos reta",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-840",
+        "arquivo": "research/oportunidades/OP-840-o-piso-de-deteccao-21-55-de-res-t-124-sec-9-bis-1-e-13-e-o-d.md",
+        "titulo": "o piso de deteccao 21,55 % de RES-T-124 sec. 9-bis.1 e 13 e o da leitura de minimo LOCAL, mas a regra dos dois conjuntos implementada (extremos(), argmin global) tem piso 35,75 % na primaria e so detecta mergulho em k = 3 a partir de 85,75 %",
+        "porque": "papel_alvo declarado"
+      },
+      {
+        "id": "OP-100",
+        "arquivo": "research/oportunidades/OP-1007-a-guarda-de-claim-nativo-nao-detecta-falsificacao-coerente-d.md",
+        "titulo": "A guarda de claim nativo nao detecta falsificacao coerente de evento e parecer",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-101",
+        "arquivo": "research/oportunidades/OP-1016-guarda-d-confere-so-a-presenca-de-rascunho-sha256-e-aceita-c.md",
+        "titulo": "guarda (d) confere so a presenca de rascunho_sha256 e aceita campo de proveniencia com valor vazio (chave sem valor vira {} truthy)",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-102",
+        "arquivo": "research/oportunidades/OP-1021-planejar-js-criar-nao-grava-o-vinculo-op-tarefa-no-evento-ta.md",
+        "titulo": "planejar.js --criar nao grava o vinculo OP->tarefa no evento tarefa.criada, entao a guarda de tarefa em curso de create --oportunidade nao ve a rota do planejador",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-102",
+        "arquivo": "research/oportunidades/OP-1022-create-oportunidade-grava-papel-planejador-fixo-e-aceita-pel.md",
+        "titulo": "create --oportunidade grava papel planejador fixo e 'Aceita pelo planejador' mesmo quando quem cria e outro, sem --papel nem portao de parecer",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-102",
+        "arquivo": "research/oportunidades/OP-1023-tarefa-criada-com-marca-de-op-incompleta-corte-entre-evento-.md",
+        "titulo": "tarefa criada com marca de OP incompleta (corte entre evento e escrita da OP) nao tem comando de reparo",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-102",
+        "arquivo": "research/oportunidades/OP-1026-parecer-com-criterio-de-morte-disparado-severidade-bloqueant.md",
+        "titulo": "Parecer com criterio de morte disparado: severidade bloqueante ou maior nao esta decidida em norma, e o autor rebaixou o proprio parecer de T-310 antes do portao sem regra que o autorize ou proiba",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-103",
+        "arquivo": "research/oportunidades/OP-1034-a-catraca-de-nivel-3-aceita-enfraquecimento-por-adicao-nas-q.md",
+        "titulo": "a catraca de nivel 3 aceita enfraquecimento por adicao nas quatro condicoes da barra e na lista do dono: 14 edicoes aditivas passaram em copia (T-316)",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-103",
+        "arquivo": "research/oportunidades/OP-1038-extrair-declaracao-js-js-trunca-function-com-chaves-em-param.md",
+        "titulo": "extrair-declaracao-js.js trunca function com chaves em parametro padrao: linhagensDaTarefa sai com 55 caracteres (T-317)",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      },
+      {
+        "id": "OP-106",
+        "arquivo": "research/oportunidades/OP-1067-montagem-de-tarefa-cujo-contrato-pede-outbox-evidencia-md-na.md",
+        "titulo": "Montagem de tarefa cujo contrato pede outbox/evidencia.md nao declara outbox: evidencia.md no plano, e a allowlist congelada nao a permite (T-322 entregou o rascunho em tabelas/evidencia-rascunho.txt)",
+        "porque": "cita ferramenta ou artefato desta ordem"
+      }
+    ],
+    "oportunidades_omitidas": {
+      "quantas": 39,
+      "de": 51,
+      "criterio": "as que nomeiam a tarefa no titulo primeiro, depois as declaradas em 'papel_alvo' e por fim as por mencao; ID crescente dentro de cada grupo. Teto de 12",
+      "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo revisor-critico --estado aberta"
+    },
+    "frente": true,
+    "lease_veredito_token": "b8b0133e-000a-4b8f-a2d8-170e36492962",
+    "lease_veredito_expira_em": "2026-12-10T21:04:44.230Z"
+  },
+  "recusadas": []
+}

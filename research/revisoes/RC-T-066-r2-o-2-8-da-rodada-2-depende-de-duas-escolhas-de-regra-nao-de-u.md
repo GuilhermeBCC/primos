@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-066
 ator: agente-7
 severidade: maior
-estado: aberta
+estado: resolvida
 origem: revisao critica da rodada 2 de T-066 (eventos 000015, 000029)
 criado_em: 2026-10-09T10:21:26-03:00
-atualizado_em: 2026-10-09T10:21:26-03:00
+atualizado_em: 2026-12-10T17:06:11-03:00
 ---
 
 # RC-T-066-r2 — o 2/8 da rodada 2 depende de duas escolhas de regra, nao de uma: consumo raso nao esta no pre-registro e decide C-040 e C-043; o nao-disparo sobrevive na leitura realizada (maximo 5), a inversao interpretativa nao

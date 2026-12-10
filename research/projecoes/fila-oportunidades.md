@@ -245,7 +245,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-382 | `defeito` | aceita | ok | T-086 / RC-T-086 achado 2 | 2026-08-25 | [[research/oportunidades/OP-382-o-comparador-de-verificacao-kummer-estendida-py-e-igualdade-]] |
 | OP-389 | `defeito` | aceita | **movida** | T-086 | 2026-08-25 | [[research/oportunidades/OP-389-tempo-de-parede-da-mesma-execucao-deterministica-de-verifica]] |
 | OP-407 | `registro` | aceita | — | auditoria da familia espectral por harness externo (descobrir-algo-novo, claim_cspec_familia.py), 2026-08-22 | 2026-08-25 | [[research/oportunidades/OP-407-as-identidades-por-primo-do-c-101-sao-viete-disfarcado-decla]] |
-| OP-408 | `defeito` | aceita | **movida** | T-072 | 2026-08-25 | [[research/oportunidades/OP-408-a-guarda-de-sha256-do-bundle-congela-o-fonte-compartilhado-i]] |
 | OP-428 | `defeito` | aceita | — | T-040 (agente-2, revisor-critico), achado 1 do parecer do reescopo | 2026-08-26 | [[research/oportunidades/OP-428-entrega-cita-oportunidade-pelo-estado-e-nada-revalida-o-esta]] |
 | OP-438 | `pesquisa` | aceita | — | T-092 via RC-T-092 | 2026-08-26 | [[research/oportunidades/OP-438-o-contador-de-mais-de-um-candidato-anulando-o-ponto-vai-de-6]] |
 | OP-449 | `defeito` | aceita | — | T-113 | 2026-08-26 | [[research/oportunidades/OP-449-criterio-de-morte-enunciado-sobre-objeto-invariante-por-cons]] |
@@ -540,6 +539,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-182 | `registro` | arquivada | ok | T-065 | 2026-08-18 | [[research/oportunidades/OP-182-as-secoes-4-das-rotas-20-e-21-declaram-faixa-empirica-p-em-2]] |
 | OP-246 | `defeito` | arquivada | **movida** | T-075 (aceita pelo revisor-critico agente-2; propor.js confirmar a registrou como 'recusada', OP-150) | 2026-08-20 | [[research/oportunidades/OP-246-formula-c5-frobenius-md-169-publica-uma-grafia-de-c4-p-p-que]] |
 | OP-296 | `defeito` | arquivada | **movida** | T-084 (parecer RC de agente-3; proposta 1 do executor agente-2) | 2026-08-20 | [[research/oportunidades/OP-296-m2-schoof-cpp-de-brain-declara-max-p-100000-e-o-log-da-propr]] |
+| OP-408 | `defeito` | arquivada | **movida** | T-072 | 2026-08-25 | [[research/oportunidades/OP-408-a-guarda-de-sha256-do-bundle-congela-o-fonte-compartilhado-i]] |
 | OP-776 | `registro` | arquivada | — | RC-T-197 (revisor-critico agente-3, 2026-09-25); conferido por sed -n 20,32p research/governanca/DEC-008-piloto-de-frente-cientifica.md e por r1.js/r3.js sobre o transcript c262a384 (3 entradas role user de texto nao-meta entre 12:30 e 13:40 de 2026-09-08; a de 12:42:30 fala do piloto e nao foi lida inteira) | 2026-09-24 | [[research/oportunidades/OP-776-dec-008-com-a-citacao-trocada-pelo-verbatim-do-dono-t-197-a-]] |
 
 ## Encerradas

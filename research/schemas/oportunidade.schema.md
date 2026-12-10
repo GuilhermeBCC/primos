@@ -4,7 +4,7 @@ tipo_documento: governanca.norma
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-10
-atualizado_em: 2026-08-10
+atualizado_em: 2026-12-09
 ---
 
 # Schema canônico de oportunidade
@@ -22,7 +22,7 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: <pesquisa|defeito|registro>
-estado: <aberta|aceita|em_tarefa|sem_desfecho|recusada|encerrada>
+estado: <aberta|aceita|em_tarefa|sem_desfecho|recusada|arquivada|encerrada>
 origem: <tarefa, artefato ou processo onde apareceu>
 criado_em: <ISO-8601>
 atualizado_em: <ISO-8601>
@@ -36,7 +36,7 @@ atualizado_em: <ISO-8601>
 - `## Custo estimado` — ordem de grandeza, e o que a torna cara;
 - `## Critério de morte` — o que a descarta. Obrigatório em `tipo: pesquisa`;
 - `## Busca de duplicata` — o que foi buscado e o que foi encontrado;
-- `## Decisão` — preenchido pelo dono: `aceita` ou `recusada`, com motivo e data.
+- `## Decisão` — preenchido pelo dono: `aceita` ou `recusada`, com motivo e data; e pelo `planejador`, no ato `arquivar`, o motivo de `arquivada`.
 
 ## Regras
 
@@ -45,6 +45,7 @@ atualizado_em: <ISO-8601>
 - `estado: recusada` exige motivo na seção `## Decisão`. Recusa sem motivo é indistinguível
   de esquecimento, e é o esquecimento que trava a fila;
 - `estado: encerrada` exige apontar o artefato que a resolveu;
+- `estado: arquivada` (`DEC-016`) exige motivo na seção `## Decisão`, e o comentário HTML do template **não conta**: a seção intocada reprova. O rótulo afirma isto: o **alvo ou a premissa** da oportunidade deixou de existir ou foi superado, e **nada a resolveu e ninguém a recusou**. Difere de `recusada` (decisão do planejador sobre oportunidade `aberta`, nunca trabalhada), de `encerrada` (há artefato que resolveu) e de `sem_desfecho` (a tarefa a caminho terminou sem resolver). É **terminal**: a única aresta de entrada é `aceita -> arquivada`, pelo comando `oportunidades.js arquivar` (`--papel planejador`, `--motivo` com o que mudou e o comando que prova, mínimo 20 caracteres), que grava estado, `atualizado_em`, a seção `## Decisão` e a entrada do `.log.md` com origem `oportunidades.js arquivar` no mesmo ato; não há aresta `arquivada -> *`. O validador cobra o **motivo escrito**, e **não** cobra o rastro do ato no `.log.md` (diferente de `sem_desfecho`): documento posto em `arquivada` à mão com a seção preenchida passa, e essa lacuna está declarada em `T-327`;
 - `estado: sem_desfecho` (`DEC-006`) exige nomear a **tarefa** (`T-NNN`) que terminou sem
   resolver a oportunidade **no rastro do próprio ato**: a entrada do `.log.md` companheiro com
   origem `oportunidades.js sem-desfecho`, que o comando escreve no mesmo passo em que grava o
@@ -70,5 +71,6 @@ atualizado_em: <ISO-8601>
 | `id` casa com o nome do arquivo e com a reserva em `RESERVAS.jsonl` | erro de validação |
 | `tipo` e `estado` em valores canônicos | erro de validação |
 | `recusada` sem motivo em `## Decisão` | erro de validação |
+| `arquivada` sem motivo em `## Decisão` (comentário HTML do template não conta) | erro de validação |
 | `sem_desfecho` sem a entrada de histórico do ato (`origem` `sem-desfecho`) nomeando a tarefa | erro de validação |
 | `tipo: pesquisa` sem `## Critério de morte` | erro de validação |

@@ -4,7 +4,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-05
-// atualizado_em: 2026-11-28
+// atualizado_em: 2026-12-09
 "use strict";
 
 const fs = require("node:fs");
@@ -54,7 +54,13 @@ const CLASSES_DEFEITO = new Set([
 // a FORMA — um estado novo, fora dos cinco — e nao o nome; o "ex." de "ex. `sem_desfecho`" e
 // literal. Quem selava era o dono; desde `DEC-009` (hoje `AGENTS.md` 2.12) nome de estado e do fluxo. Se ele selar
 // outro nome, a troca e literal e esta contada em `research/tarefas/T-170/outbox/resultado.md`.
-const STATES = new Set(["aberta", "aceita", "em_tarefa", "sem_desfecho", "recusada", "encerrada"]);
+//
+// `arquivada` e o setimo estado (`DEC-016`, T-327; ordem do dono de 2026-12-09, OP-827): a OP
+// `aceita` cujo ALVO ou cuja PREMISSA deixou de existir ou foi superada — nada a resolveu e
+// ninguem a recusou. Nao e `recusada` (decisao do planejador sobre OP aberta, nao trabalhada), nao e
+// `encerrada` (exige o artefato que resolveu) e nao e `sem_desfecho` (a tarefa a caminho morreu).
+// E TERMINAL: nao ha aresta `arquivada -> *`, e a unica aresta de entrada e `aceita -> arquivada`.
+const STATES = new Set(["aberta", "aceita", "em_tarefa", "sem_desfecho", "recusada", "arquivada", "encerrada"]);
 const LOCK_RETRIES = 50;
 const LOCK_WAIT_MS = 40;
 
@@ -274,6 +280,9 @@ function renderQueue() {
     // que este estado existe para acabar.
     ...section("Sem desfecho (a tarefa terminou e nada as resolveu)", byState("sem_desfecho")),
     ...section("Recusadas", byState("recusada")),
+    // T-327 / `DEC-016`: sem esta secao a projecao ENGOLIRIA o estado novo, pelo mesmo motivo de
+    // `sem_desfecho` acima: `section` so imprime o que recebe.
+    ...section("Arquivadas (o alvo ou a premissa deixou de existir; nada as resolveu)", byState("arquivada")),
     ...section("Encerradas", byState("encerrada")),
   ].join("\n");
 }
@@ -295,8 +304,8 @@ function aferirFila({ estados, somenteMovidas } = {}) {
   // T-170: `sem_desfecho` entra no conjunto padrao. A afericao pergunta "o que esta OP mediu
   // continua no disco de hoje?", e para uma OP que nada resolveu a resposta importa MAIS, nao
   // menos: e dela que sai a decisao de refazer, encerrar ou recusar. Deixa-la fora repetiria a
-  // invisibilidade que `DEC-006` mede. `recusada` e `encerrada` seguem fora — nelas a decisao
-  // ja foi tomada e reler nao muda nada.
+  // invisibilidade que `DEC-006` mede. `recusada`, `arquivada` (T-327, `DEC-016`) e `encerrada`
+  // seguem fora — nelas a decisao ja foi tomada e reler nao muda nada.
   const alvos = new Set(estados || ["aberta", "aceita", "em_tarefa", "sem_desfecho"]);
   const linhas = [];
   for (const item of listOpportunities()) {
@@ -647,6 +656,70 @@ function aceitarOportunidade(id, { motivo, papel, mesmoComParecer, raiz = projec
   return { id, arquivo: path.relative(raiz, arquivo).split(path.sep).join("/"), estado_anterior: anterior, estado: "aceita", alvo, pareceres: pareceres.map((p) => p.id) };
 }
 
+// T-327 (`DEC-016`; OP-827; ordem do dono de 2026-12-09: "crie um estado arquivado e passe as
+// obsoletas para la"). O VAO: uma OP `aceita` cujo alvo ou premissa deixou de existir nao tinha
+// aresta. `encerrar` exige o artefato que a RESOLVEU e aqui nada resolveu; `sem-desfecho` sai so de
+// `em_tarefa`; `recusada` e decisao sobre OP `aberta` e nao tem aresta desde `aceita` (a linha de
+// `aceitarOportunidade` acima: "`aceita -> recusada` segue sem decisao"). Sobrava editar o campo a
+// mao — estado sem rastro, o defeito que os outros atos ja fecharam.
+//
+// ARESTA UNICA: `aceita -> arquivada`, ato do `planejador` (rotulo `--papel`, comparado como texto,
+// como `aceitar` e `encerrar` fazem: a ferramenta nao autentica quem o escreve). `--motivo` (min.
+// 20) diz o que mudou e o comando que prova, e vai para DOIS lugares no mesmo ato: a secao
+// `## Decisao` do documento e a linha do `.log.md`. `aceitar` grava so o historico; aqui a secao
+// tambem, porque `validar.js` cobra o motivo escrito na secao (como cobra de `recusada`) e o ato
+// que grava o estado tem de gravar o que o validador exige. O texto que ja estiver na secao (marca
+// de `marcar-em-tarefa.js`, nota do planejador) e PRESERVADO: o paragrafo novo entra depois dele.
+//
+// TERMINAL: nao ha aresta `arquivada -> *`. O parecer bloqueante aberto da origem NAO barra o
+// ato (diferente de `aceitar` e `encerrar`): arquivar nao afirma resolucao nem aceitacao, e o
+// motivo carrega a razao. O que o ato NAO confere: se ha tarefa viva citando a OP.
+const PAPEL_QUE_ARQUIVA = "planejador";
+const COMENTARIO_HTML = /<!--[\s\S]*?-->/g;
+
+function registrarDecisaoDeArquivo(texto, paragrafo) {
+  const eol = texto.includes("\r\n") ? "\r\n" : "\n";
+  const cabecalho = /^##[ \t]+Decis[aã]o[ \t]*$/m.exec(texto);
+  if (!cabecalho) return texto.replace(/\s*$/, "") + eol + eol + "## Decisão" + eol + eol + paragrafo + eol;
+  const inicioCorpo = cabecalho.index + cabecalho[0].length;
+  const proximo = /^##[ \t]/m.exec(texto.slice(inicioCorpo));
+  const fimCorpo = proximo ? inicioCorpo + proximo.index : texto.length;
+  const corpo = texto.slice(inicioCorpo, fimCorpo);
+  // So o comentario-placeholder do template sai; texto real da secao fica onde esta.
+  const util = corpo.replace(COMENTARIO_HTML, "").trim();
+  const depois = texto.slice(fimCorpo);
+  return texto.slice(0, inicioCorpo) + eol + eol + (util ? corpo.trim() + eol + eol : "") + paragrafo + eol + (depois ? eol + depois : "");
+}
+
+function arquivarOportunidade(id, { motivo, papel, raiz = projectRoot() } = {}) {
+  if (!new RegExp("^OP-\\d{3,}$").test(String(id || ""))) throw new Error("--id obrigatorio no formato OP-NNN");
+  if (!motivo || String(motivo).trim().length < 20) throw new Error("--motivo obrigatorio, minimo 20 caracteres: o que mudou, com o comando que prova (DEC-016)");
+  if (papel !== PAPEL_QUE_ARQUIVA) {
+    throw new Error(id + ": arquivar exige --papel " + PAPEL_QUE_ARQUIVA + " (research/governanca/FLUXO.md secao 7; DEC-016); recebido: " + (papel ? "'" + papel + "'" : "ausente"));
+  }
+  const dir = path.join(raiz, "research", "oportunidades");
+  const nome = fs.readdirSync(dir).find((a) => a.startsWith(id + "-") && a.endsWith(".md") && !a.endsWith(".log.md"));
+  if (!nome) throw new Error("oportunidade nao encontrada: " + id);
+  const arquivo = path.join(dir, nome);
+  const record = parseMarkdownFile(arquivo).metadata || {};
+  const anterior = String(record.estado || "");
+  if (anterior !== "aceita") {
+    throw new Error(id + ": aresta " + (anterior || "(sem estado)") + " -> arquivada nao existe em research/governanca/FLUXO.md secao 7; arquivar so sai de aceita.");
+  }
+  const motivoLimpo = String(motivo).trim().replace(/\s*\r?\n\s*/g, " ");
+  let texto = fs.readFileSync(arquivo, "utf8");
+  texto = texto.replace(new RegExp("^estado:\\s*.+$", "m"), "estado: arquivada")
+    .replace(new RegExp("^atualizado_em:\\s*.+$", "m"), "atualizado_em: " + dataLocal());
+  texto = registrarDecisaoDeArquivo(texto, "**Arquivada pelo planejador em " + dataLocal() + ".** " + motivoLimpo);
+  fs.writeFileSync(arquivo, texto, "utf8");
+  try {
+    appendHistory(arquivo, { motivo: motivoLimpo, papel, origem: "oportunidades.js arquivar", tipo: "reclassificacao" });
+  } catch (error) {
+    console.error("[OPORTUNIDADES] historico nao registrado para " + id + ": " + error.message);
+  }
+  return { id, arquivo: path.relative(raiz, arquivo).split(path.sep).join("/"), estado_anterior: anterior, estado: "arquivada" };
+}
+
 // A fila de oportunidades e SO CIENCIA (regra do dono, 2026-08-26). Ferramenta do proprio
 // fluxo, norma, processo e texto sao da zeladoria. A regra existia so dentro de
 // `zeladoria.js criar` — que recusa o que nao e dela — e nada nesta ponta. Resultado medido no
@@ -807,6 +880,15 @@ function main(argv) {
     console.log(`historico escrito no mesmo ato em ${r.arquivo.replace(/\.md$/, ".log.md")}`);
     return 0;
   }
+  if (command === "arquivar") {
+    const r = arquivarOportunidade(options.id !== "true" ? options.id : null, {
+      motivo: options.motivo !== "true" ? options.motivo : null,
+      papel: options.papel !== "true" ? options.papel : null,
+    });
+    console.log(`${r.id}: ${r.estado_anterior} -> ${r.estado}`);
+    console.log(`secao '## Decisao' e historico escritos no mesmo ato em ${r.arquivo} e ${r.arquivo.replace(/\.md$/, ".log.md")}`);
+    return 0;
+  }
   if (command === "listar") {
     // Os dois filtros existem porque a ordem do despertar passou a citar este comando: ela
     // cabe 12 oportunidades e diz quantas ficaram de fora, e "veja o resto" so vale se o
@@ -828,7 +910,7 @@ function main(argv) {
   // A enumeracao aqui e PROSA, e prosa nao aparece na varredura literal da lista de estados —
   // foi por isso que ela ficou fora dos "4 pontos" de `DEC-006` secao 4 e entrou pelo
   // inventario de T-170. `sem_desfecho` entra na lista de `--estado` junto com as outras.
-  console.log("uso: oportunidades.js <criar|fila|listar|aceitar|encerrar|sem-desfecho|aferir|gravar-medicao> [--titulo T] [--tipo pesquisa|defeito|registro] [--origem O] [--destino tarefa|lab] [--papel-alvo P] [--estado aberta|aceita|em_tarefa|sem_desfecho|recusada|encerrada] [--id OP-NNN] [--tarefa T-NNN] [--criterio-da-op coincide|difere: so em sem-desfecho de tarefa falhou por criterio de morte] [--motivo M] [--artefato A: obrigatorio em encerrar, o que resolveu a OP] [--papel P: quem age em aceitar/encerrar/sem-desfecho; aceitar exige planejador (aberta -> aceita, --motivo = criterio), encerrar exige revisor-integrador; sem ela o historico de sem-desfecho grava 'sistema' e o ator se perde] [--mesmo-com-parecer true: vale em aceitar e encerrar]");
+  console.log("uso: oportunidades.js <criar|fila|listar|aceitar|arquivar|encerrar|sem-desfecho|aferir|gravar-medicao> [--titulo T] [--tipo pesquisa|defeito|registro] [--origem O] [--destino tarefa|lab] [--papel-alvo P] [--estado aberta|aceita|em_tarefa|sem_desfecho|recusada|arquivada|encerrada] [--id OP-NNN] [--tarefa T-NNN] [--criterio-da-op coincide|difere: so em sem-desfecho de tarefa falhou por criterio de morte] [--motivo M] [--artefato A: obrigatorio em encerrar, o que resolveu a OP] [--papel P: quem age em aceitar/encerrar/sem-desfecho; aceitar exige planejador (aberta -> aceita, --motivo = criterio), arquivar exige planejador (aceita -> arquivada, --motivo = o que mudou e o comando que prova, min. 20 caracteres), encerrar exige revisor-integrador; sem ela o historico de sem-desfecho grava 'sistema' e o ator se perde] [--mesmo-com-parecer true: vale em aceitar e encerrar]");
   return 1;
 }
 
@@ -841,4 +923,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { rotaDoTitulo, aceitarOportunidade, encerrarOportunidade, marcarSemDesfecho, pareceresBloqueantesDaOrigem, CLASSES_DEFEITO, STATES, TYPES, aferirFila, createOpportunity, gravarMedicao, listOpportunities, main, renderQueue, reserveId, writeQueue };
+module.exports = { rotaDoTitulo, aceitarOportunidade, arquivarOportunidade, PAPEL_QUE_ARQUIVA, encerrarOportunidade, marcarSemDesfecho, pareceresBloqueantesDaOrigem, CLASSES_DEFEITO, STATES, TYPES, aferirFila, createOpportunity, gravarMedicao, listOpportunities, main, renderQueue, reserveId, writeQueue };

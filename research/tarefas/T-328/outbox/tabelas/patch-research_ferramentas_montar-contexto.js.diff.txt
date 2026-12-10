@@ -1,5 +1,5 @@
 diff --git a/research/ferramentas/montar-contexto.js b/research/ferramentas/montar-contexto.js
-index b7b54e21..431c0ad2 100644
+index b7b54e21..b3affd23 100644
 --- a/research/ferramentas/montar-contexto.js
 +++ b/research/ferramentas/montar-contexto.js
 @@ -17,7 +17,9 @@ const { dataLocal, parseMarkdownFile } = require("./metadata.js");
@@ -113,23 +113,16 @@ index b7b54e21..431c0ad2 100644
      if (!/^[0-9a-f]{64}$/.test(String(metadata.alvo_sha256 || ""))) return `${relativo}: sidecar sem 'alvo_sha256' (64 hex)`;
      const atual = sha256(fs.readFileSync(alvo));
      if (atual !== String(metadata.alvo_sha256)) return `${relativo}: copia mudou de bytes — sha256 ${atual} difere do 'alvo_sha256' do sidecar`;
-@@ -971,11 +982,15 @@ function planContext(options) {
+@@ -971,7 +982,11 @@ function planContext(options) {
      const item = queue.shift();
      if (seen.has(item.path)) continue;
      seen.add(item.path);
 -    const absolute = resolveWithin(projectRoot, item.path, "fonte de contexto");
-+    // T-328: caminho de ledger sob raiz legada (`fontes-legadas/x`) resolve para a morada atual; a linha do
-+    // manifesto grava o caminho ONDE O ARQUIVO ESTA (`fontes/fontes-legadas/x`), o caminho novo daqui em diante.
++    // T-328: caminho de ledger sob raiz legada (`fontes-legadas/x`) resolve para a morada atual do arquivo. A linha do manifesto
++    // continua dizendo o caminho DO LEDGER (OP-363: o manifesto repete a origem declarada; linha antiga do ledger nao se reescreve);
++    // `build` resolve o mesmo caminho pelo mesmo alias, e a morada real fica em `resolved_path` da prova de contexto.
 +    const alias = resolverAliasLegado(projectRoot, item.path);
 +    const absolute = alias ? alias.file : resolveWithin(projectRoot, item.path, "fonte de contexto");
      if (!fs.existsSync(absolute)) { exclusions.push({ caminho: item.path, motivo: "arquivo ausente" }); continue; }
--    const source = textFile(absolute, item.path);
--    files.push({ entidade: item.entity, caminho: item.path, sha256: source.sha256, finalidade: item.purpose, origem_estado: item.originState || "" });
--    bytesPorCaminho.set(item.path, source.bytes);
-+    const caminhoDaLinha = alias ? alias.actualPath : item.path;
-+    const source = textFile(absolute, caminhoDaLinha);
-+    files.push({ entidade: item.entity, caminho: caminhoDaLinha, sha256: source.sha256, finalidade: item.purpose, origem_estado: item.originState || "" });
-+    bytesPorCaminho.set(caminhoDaLinha, source.bytes);
-     for (const dependency of requireRelativos(projectRoot, item.path, source.text)) {
-       if (seen.has(dependency)) continue;
-       const dependencyAbsolute = resolveWithin(projectRoot, dependency, "dependencia de codigo");
+     const source = textFile(absolute, item.path);
+     files.push({ entidade: item.entity, caminho: item.path, sha256: source.sha256, finalidade: item.purpose, origem_estado: item.originState || "" });

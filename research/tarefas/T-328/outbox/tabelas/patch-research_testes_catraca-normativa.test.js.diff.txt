@@ -1,8 +1,18 @@
 diff --git a/research/testes/catraca-normativa.test.js b/research/testes/catraca-normativa.test.js
-index 53d37a81..979aa767 100644
+index 53d37a81..acc45f67 100644
 --- a/research/testes/catraca-normativa.test.js
 +++ b/research/testes/catraca-normativa.test.js
-@@ -163,7 +163,7 @@ test("T-176: linhagemDe colapsa subator na linhagem do pai", () => {
+@@ -49,7 +49,8 @@ function arvoreEspelho(t) {
+ function arvoreExecutavel(t) {
+   const raiz = fs.mkdtempSync(path.join(os.tmpdir(), "catraca-t177-e2e-"));
+   t.after(() => fs.rmSync(raiz, { recursive: true, force: true }));
+-  for (const rel of ["AGENTS.md", "package.json", "research/ferramentas", "research/testes/catraca-normativa.test.js", "research/testes/linhagem-rotulo.test.js"]) {
++  // T-328: validar.js e propriedade.js resolvem as raizes de fonte por lib/legado.js, que acompanha a copia.
++  for (const rel of ["AGENTS.md", "package.json", "lib/legado.js", "research/ferramentas", "research/testes/catraca-normativa.test.js", "research/testes/linhagem-rotulo.test.js"]) {
+     const origem = path.join(PROJECT_ROOT, rel);
+     if (!fs.existsSync(origem)) continue;
+     const destino = path.join(raiz, rel);
+@@ -163,7 +164,7 @@ test("T-176: linhagemDe colapsa subator na linhagem do pai", () => {
  // exige que ela exista neste arquivo, de modo que rebaixar os textos das ancoras deixe de ser
  // uma edicao de um arquivo so.
  test("T-177: o digesto da lista de ancoras bate e esta espelhado neste arquivo de teste", () => {

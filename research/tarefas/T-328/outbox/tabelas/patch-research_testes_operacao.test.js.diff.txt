@@ -1,0 +1,14 @@
+diff --git a/research/testes/operacao.test.js b/research/testes/operacao.test.js
+index bd439739..283e92ad 100644
+--- a/research/testes/operacao.test.js
++++ b/research/testes/operacao.test.js
+@@ -650,7 +650,8 @@ test("planejador monta automaticamente nucleo, papel, normas e fonte pedida", as
+   const escapar = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+   for (const entidade of ["SRC-BRAIN-REGISTRY", "SRC-BRAIN-ROADMAP"]) {
+     const origem = origemDeclarada(entidade);
+-    assert.equal(fs.existsSync(path.join(PROJECT_ROOT, origem)), true, `origem declarada nao existe: ${origem}`);
++    // T-328: a linha do ledger diz `fontes-legadas/...` (nao se reescreve) e o arquivo mora em `fontes/fontes-legadas/...`: existe por compatibilidade.
++    assert.equal(fs.existsSync(require("../../lib/legado.js").resolverCompat(PROJECT_ROOT, origem).absoluto), true, `origem declarada nao existe: ${origem}`);
+     assert.match(manifest, new RegExp(`${entidade} \\| ${escapar(origem)}`));
+   }
+   assert.match(manifest, /research\.papel\.agente-cientifico\.v1/);

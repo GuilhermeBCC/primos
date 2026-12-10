@@ -11,7 +11,7 @@
 // T-328: mede quem cita as raizes antigas `fontes-legadas/` e `fontes-tNNN/` e se cada citacao
 // RESOLVE numa arvore. Uso:
 //   node medir-referencias.js medir <raiz-da-arvore> <saida.json>
-//   node medir-referencias.js comparar <antes.json> <depois.json>
+//   node medir-referencias.js comparar <antes.json> <depois.json> [lista-de-arquivos-editados.txt]
 // "Resolve" tem duas leituras, ambas gravadas por citacao:
 //   literal: o caminho, como esta escrito, existe a partir da raiz da arvore;
 //   compat : literal OU (se a citacao e do padrao antigo) `fontes/<caminho>` existe — a regra de T-328 (a).
@@ -139,44 +139,52 @@ function medir(raiz, saida) {
   return dados;
 }
 
-function comparar(a, b) {
+// Comparacao por (arquivo canonico, citado): o arquivo que MOVEU (`fontes-legadas/x` -> `fontes/fontes-legadas/x`) tem o mesmo nome
+// canonico nas duas arvores, e linha nao entra na chave porque o patch deliberadamente edita arquivos. `editados` e a lista (um
+// caminho por linha) dos arquivos que o patch altera: citacoes desses arquivos sao contadas a parte, nao como violacao.
+function comparar(a, b, editadosArq) {
   const A = JSON.parse(fs.readFileSync(a, "utf8")), B = JSON.parse(fs.readFileSync(b, "utf8"));
-  const chave = (c) => `${c.arquivo}\t${c.linha}\t${c.citado}\t${c.forma}`;
-  const mb = new Map(B.citacoes.map((c) => [`${c.arquivo}\t${c.linha}\t${c.citado}`, c]));
-  const violacoes = [];
-  let comparadas = 0, sumiram = 0;
-  for (const c of A.citacoes) {
-    if (!c.ancorada) continue;
-    // citacao ancorada que existia/resolvia no antes (literal) tem de resolver (compat) no depois
-    if (!c.existe_literal) continue;
-    comparadas += 1;
-    const k = `${c.arquivo}\t${c.linha}\t${c.citado}`;
+  const editados = new Set(editadosArq ? fs.readFileSync(editadosArq, "utf8").split(/\r?\n/).filter(Boolean) : []);
+  const canon = (p) => p.replace(/^fontes\/(?=fontes-(?:legadas|t\d+)\/)/, "");
+  const chave = (c) => `${canon(c.arquivo)}\t${c.citado}`;
+  const mb = new Map();
+  for (const c of B.citacoes) { if (!c.ancorada) continue; const k = chave(c); const v = mb.get(k) || { n: 0, resolve: 0 }; v.n += 1; if (c.resolve_compat) v.resolve += 1; mb.set(k, v); }
+  const antesPorChave = new Map();
+  for (const c of A.citacoes) { if (!c.ancorada || !c.existe_literal) continue; const k = chave(c); antesPorChave.set(k, (antesPorChave.get(k) || 0) + 1); }
+  const violacoes = [], emEditados = { citacoes: 0, arquivos: new Set() };
+  let comparadas = 0, resolvemDepois = 0;
+  for (const [k, n] of antesPorChave) {
+    const arquivo = k.split("\t")[0];
+    if (editados.has(arquivo)) { emEditados.citacoes += n; emEditados.arquivos.add(arquivo); continue; }
+    comparadas += n;
     const d = mb.get(k);
-    if (!d) { sumiram += 1; violacoes.push({ ...c, motivo: "citacao nao encontrada no depois (arquivo mudou?)" }); continue; }
-    if (!d.resolve_compat) violacoes.push({ ...c, motivo: "resolvia antes, nao resolve depois" });
+    if (!d) { violacoes.push({ chave: k, motivo: "citacao nao encontrada no depois" }); continue; }
+    if (d.resolve < Math.min(n, d.n)) { violacoes.push({ chave: k, motivo: "resolvia antes, nao resolve depois" }); continue; }
+    resolvemDepois += Math.min(n, d.n);
+    if (d.n < n) violacoes.push({ chave: k, motivo: `menos citacoes no depois (${d.n} < ${n})` });
   }
   const naoResolviamAntes = A.citacoes.filter((c) => c.ancorada && !c.existe_literal);
-  const mesmoNaoResolvia = naoResolviamAntes.filter((c) => { const d = mb.get(`${c.arquivo}\t${c.linha}\t${c.citado}`); return d && !d.resolve_compat; }).length;
-  const resolveDepoisNovaMente = naoResolviamAntes.filter((c) => { const d = mb.get(`${c.arquivo}\t${c.linha}\t${c.citado}`); return d && d.resolve_compat; }).length;
   const r = {
     antes_ancoradas: A.stats.citacoes_ancoradas, depois_ancoradas: B.stats.citacoes_ancoradas,
-    ancoradas_que_resolviam_antes_literal: comparadas,
-    dessas_ainda_resolvem_depois_compat: comparadas - violacoes.length,
-    violacoes: violacoes.length, sumiram_no_depois: sumiram,
-    nao_resolviam_antes: naoResolviamAntes.length, continuam_sem_resolver_depois: mesmoNaoResolvia, passaram_a_resolver_depois: resolveDepoisNovaMente,
-    depois_ancoradas_literal_no_depois: B.stats.ancoradas_existe_literal, depois_ancoradas_so_por_compat: B.stats.ancoradas_resolve_compat - B.stats.ancoradas_existe_literal,
-    por_superficie_depois_so_por_compat: (() => { const o = {}; for (const c of B.citacoes) if (c.ancorada && c.resolve_compat && !c.existe_literal) o[c.superficie] = (o[c.superficie] || 0) + 1; return o; })(),
+    ancoradas_que_resolviam_antes_literal: A.citacoes.filter((c) => c.ancorada && c.existe_literal).length,
+    chaves_distintas_que_resolviam_antes: antesPorChave.size,
+    comparadas_citacoes_em_arquivos_nao_editados: comparadas,
+    dessas_resolvem_depois_por_compat: resolvemDepois,
+    citacoes_em_arquivos_editados_pelo_patch: emEditados.citacoes, arquivos_editados_com_citacao: emEditados.arquivos.size,
+    violacoes: violacoes.length,
+    nao_resolviam_antes: naoResolviamAntes.length, nao_resolviam_antes_e_continuam_depois: naoResolviamAntes.filter((c) => { const d = mb.get(chave(c)); return !d || d.resolve < 1; }).length,
+    depois_ancoradas_literal: B.stats.ancoradas_existe_literal, depois_ancoradas_so_por_compat: B.stats.ancoradas_resolve_compat - B.stats.ancoradas_existe_literal,
   };
   console.log(JSON.stringify(r, null, 2));
-  if (violacoes.length) { console.log("PRIMEIRAS VIOLACOES:"); violacoes.slice(0, 20).forEach((v) => console.log(`${v.arquivo}:${v.linha} ${v.citado} (${v.motivo})`)); }
+  if (violacoes.length) { console.log("PRIMEIRAS VIOLACOES:"); violacoes.slice(0, 30).forEach((v) => console.log(`${v.chave.replace("\t", " | ")} (${v.motivo})`)); }
   return { r, violacoes };
 }
 
 function main(argv) {
-  const [cmd, a, b] = argv;
+  const [cmd, a, b, c] = argv;
   if (cmd === "medir" && a && b) { medir(a, b); return 0; }
-  if (cmd === "comparar" && a && b) { const { violacoes } = comparar(a, b); return violacoes.length ? 1 : 0; }
-  console.error("uso: medir-referencias.js medir <raiz> <saida.json> | comparar <antes.json> <depois.json>");
+  if (cmd === "comparar" && a && b) { const { violacoes } = comparar(a, b, c); return violacoes.length ? 1 : 0; }
+  console.error("uso: medir-referencias.js medir <raiz> <saida.json> | comparar <antes.json> <depois.json> [editados.txt]");
   return 2;
 }
 

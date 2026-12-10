@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: nao-classificada
-estado: em_tarefa
+estado: encerrada
 origem: pedido do dono em chat, 2026-12-08 (preparar o repositorio para validar claims com Lean); lean/README.md secao 6
 papel_alvo: planejador
 criado_em: 2026-12-08
-atualizado_em: 2026-12-08
+atualizado_em: 2026-12-09
 ---
 
 # OP-1074 — O fluxo nao le prova formal: a condicao 1 da barra admite prova formal completa, mas o dossie nao aponta o .lean e o validador nao confere que o teorema registrado em lean/registro.json ainda compila

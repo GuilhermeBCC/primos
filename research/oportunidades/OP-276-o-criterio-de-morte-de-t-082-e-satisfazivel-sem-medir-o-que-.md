@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aceita
+estado: encerrada
 origem: T-080 (medido ao emitir RC-T-080)
 papel_alvo: diretor
 criado_em: 2026-08-20
-atualizado_em: 2026-08-31
+atualizado_em: 2026-12-10
 ---
 
 # OP-276 — o criterio de morte de T-082 e satisfazivel sem medir o que a tarefa quer: o sinal da anomalia B de T-080 ja e determinado por log n/log k

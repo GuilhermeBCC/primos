@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aceita
+estado: encerrada
 origem: T-080 (medido ao emitir RC-T-080)
 criado_em: 2026-08-20
-atualizado_em: 2026-08-31
+atualizado_em: 2026-12-10
 ---
 
 # OP-277 — o portao de ground truth de T-080 para em pi(10^7) e a medicao usa primos ate 10^8: 88 por cento dos primos percorridos ficam fora de toda tabela conferida

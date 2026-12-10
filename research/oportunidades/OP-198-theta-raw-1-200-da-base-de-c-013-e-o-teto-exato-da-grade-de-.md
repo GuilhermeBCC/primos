@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aceita
+estado: encerrada
 origem: T-049 (proposta 1 do executor agente-1, confirmada por agente-2)
 criado_em: 2026-08-19
-atualizado_em: 2026-08-31
+atualizado_em: 2026-12-10
 ---
 
 # OP-198 — theta_RAW=1.200 da base de C-013 e o teto exato da grade de find_theta em m2_ec_logdetrend.cpp:261-279, logo nao e medicao e a manchete 1.200 -> 0.547 parte de valor censurado

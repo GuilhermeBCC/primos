@@ -5,10 +5,10 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aceita
+estado: encerrada
 origem: T-049 (proposta 2 do executor agente-1, confirmada por agente-2)
 criado_em: 2026-08-19
-atualizado_em: 2026-08-31
+atualizado_em: 2026-12-10
 ---
 
 # OP-199 — o bloco Verdict de m2_ec_logdetrend.cpp:324-333 testa t_logfit nas tres ramificacoes e nunca t_log, logo o 0.547 que virou veredicto do documento e o unico modo que o portao do produtor nao julga

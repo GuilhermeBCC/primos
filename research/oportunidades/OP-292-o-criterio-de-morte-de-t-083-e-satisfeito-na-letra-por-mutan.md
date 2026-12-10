@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aceita
+estado: encerrada
 origem: T-083 (montagem)
 papel_alvo: planejador
 criado_em: 2026-08-20
-atualizado_em: 2026-08-31
+atualizado_em: 2026-12-10
 ---
 
 # OP-292 — o criterio de morte de T-083 e satisfeito na letra por mutante equivalente: dos 49 mutantes de uma edicao medidos na montagem, 10 tem taxa exatamente 0 nos cinco primos e portanto abaixo de 1%, e nenhum com taxa > 0 fica abaixo de 1% nos cinco (piso medido: max 0,404 em p=2 por if val == p)

@@ -5,13 +5,13 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aceita
+estado: encerrada
 origem: T-082 (medido ao montar, ordem de montador-contexto de 2026-08-20)
 papel_alvo: diretor
 criado_em: 2026-08-20
 medido_em:
   - research/tarefas/T-079/fontes-externas/XYL-0709-4676-extrato.md@3bf5f8b8587a
-atualizado_em: 2026-08-31
+atualizado_em: 2026-12-10
 ---
 
 # OP-281 — a particao (a(i), b(i)] que T-082 manda usar nao esta definida em nenhuma fonte congelada: ela aparece uma unica vez no repositorio, no resumo de XYL-0709-4676-extrato linha 16, e o corpo do artigo esta fora por licenca assumed-1991-2003

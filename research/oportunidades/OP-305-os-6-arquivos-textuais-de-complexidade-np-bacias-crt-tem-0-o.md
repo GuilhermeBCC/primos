@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aceita
+estado: encerrada
 origem: T-066
 papel_alvo: revisor-critico
 criado_em: 2026-08-20
-atualizado_em: 2026-08-31
+atualizado_em: 2026-12-10
 ---
 
 # OP-305 — os 6 arquivos textuais de complexidade_np_bacias_crt tem 0 ocorrencias de Ressonador e 0 de C-020: a linha de pesquisa que C-020 declara unificar nunca invoca a lei

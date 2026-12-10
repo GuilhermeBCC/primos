@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aceita
+estado: encerrada
 origem: T-085, achado 1 bloqueante de RC-T-085
 papel_alvo: agente-cientifico
 criado_em: 2026-08-20
-atualizado_em: 2026-08-31
+atualizado_em: 2026-12-10
 ---
 
 # OP-314 — a regua escala x quantidade de T-085 particiona os quatro itens de :64-68 exatamente como 'tem linha na tabela de :47-48', e a secao 4 le essa particao como proveniencia: em :66 o par que faz o item passar esta na tabela e nao no item

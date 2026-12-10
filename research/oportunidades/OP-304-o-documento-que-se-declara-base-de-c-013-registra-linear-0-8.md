@@ -5,13 +5,13 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aceita
+estado: encerrada
 origem: T-066
 papel_alvo: revisor-critico
 criado_em: 2026-08-20
 medido_em:
   - research/tarefas/T-066/outbox/codigo/varredura.js@c5fd49babeb5
-atualizado_em: 2026-08-31
+atualizado_em: 2026-12-10
 ---
 
 # OP-304 — o documento que se declara base de C-013 registra LINEAR 0.893 e LOG 0.547 e nao contem 0.894 em nenhuma linha

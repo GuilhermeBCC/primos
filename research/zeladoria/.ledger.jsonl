@@ -214,3 +214,7 @@
 {"numero":113,"id":"Z-113","evento":"reserva","em":"2026-12-02T22:53:36.148Z"}
 {"numero":114,"id":"Z-114","evento":"reserva","em":"2026-12-08T15:38:07.433Z"}
 {"numero":115,"id":"Z-115","evento":"reserva","em":"2026-12-08T15:38:29.554Z"}
+{"numero":116,"id":"Z-116","evento":"reserva","em":"2026-12-10T19:42:15.889Z"}
+{"numero":117,"id":"Z-117","evento":"reserva","em":"2026-12-10T19:42:16.042Z"}
+{"numero":118,"id":"Z-118","evento":"reserva","em":"2026-12-10T19:42:22.627Z"}
+{"numero":null,"id":"Z-118","evento":"resolvida","de":"aberta","ator":"orq1209","motivo":"duplicata de Z-116, criada por reexecucao minha do mesmo comando de criacao; Z-116 carrega o achado","op":null,"em":"2026-12-10T19:42:51.103Z"}

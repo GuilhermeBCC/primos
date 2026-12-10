@@ -1,0 +1,20 @@
+{
+  "descricao": "Entradas a ACRESCENTAR ao array `teoremas` de lean/registro.json (T-330). Nada nas tres entradas existentes muda. O integrador instala depois do parecer; esta entrega nao edita lean/registro.json na arvore real.",
+  "acrescentar_em": "teoremas",
+  "entradas": [
+    {
+      "teorema": "Primos.Claims.C109.parseval_variancia_dossie",
+      "modulo": "Primos.Claims.C109",
+      "claim": "C-109",
+      "origem": "research/tarefas/T-330/outbox/codigo/C109.lean",
+      "nota": "identidade exata de Parseval (variancia de modulo fixo) de C-109 com as hipoteses do Teorema 1 do dossie, 3 <= q e 2 <= x: soma sobre as unidades de ZMod q de ||psiProg - x/phi||^2 = (Delta - delta_q)^2/phi + (1/phi) soma sobre os DirichletCharacter C q diferentes do principal de ||psiChar||^2. Resultado CONHECIDO (variancia de Hooley); instrumento, sem originalidade. NAO formaliza a equivalencia V_q << x log^B x <=> RH e GRH(mod q) nem a unitariedade primorial (T-330)"
+    },
+    {
+      "teorema": "Primos.Claims.C109.parseval_variancia",
+      "modulo": "Primos.Claims.C109",
+      "claim": "C-109",
+      "origem": "research/tarefas/T-330/outbox/codigo/C109.lean",
+      "nota": "a mesma identidade para todo q com NeZero q e todo real x >= 0 (mais geral que o dossie: sem q >= 3 e sem x >= 2); parseval_variancia_dossie e o caso particular com as hipoteses do dossie (T-330)"
+    }
+  ]
+}

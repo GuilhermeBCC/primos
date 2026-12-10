@@ -1,0 +1,112 @@
+✔ T-231: fonte externa conforme em fontes-tNNN/ nao gera issue (20.427ms)
+✖ T-231: arquivo sem cabecalho plantado em fontes-tNNN/ reprova, nas tres classes (9.8107ms)
+✖ T-231: copia que muda de byte reprova pelo alvo_sha256 do sidecar (19.6556ms)
+✖ T-231: sidecar orfao e sidecar sem alvo_sha256 reprovam (9.7049ms)
+✖ T-231: so diretorio de primeiro nivel com nome fontes-tNNN e varrido (13.2726ms)
+✖ T-231: research-meta em fontes-tNNN/ exige os mesmos campos que em research/ (8.7243ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 1
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 209.2331
+
+✖ failing tests:
+
+test at research\testes\fontes-externas-raiz.test.js:74:3
+✖ T-231: arquivo sem cabecalho plantado em fontes-tNNN/ reprova, nas tres classes (9.8107ms)
+  AssertionError [ERR_ASSERTION]: plantado.txt nao foi acusado: []
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t328-ensaio\antes\research\testes\fontes-externas-raiz.test.js:82:9)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at research\testes\fontes-externas-raiz.test.js:88:3
+✖ T-231: copia que muda de byte reprova pelo alvo_sha256 do sidecar (19.6556ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert(issues().some((i) => i.includes("fontes/fontes-t999/a.txt: copia de fonte externa mudou de bytes")))
+  
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t328-ensaio\antes\research\testes\fontes-externas-raiz.test.js:92:7)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at research\testes\fontes-externas-raiz.test.js:96:3
+✖ T-231: sidecar orfao e sidecar sem alvo_sha256 reprovam (9.7049ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert(achados.some((i) => i.includes("sumiu.txt.meta.md: sidecar orfao")))
+  
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t328-ensaio\antes\research\testes\fontes-externas-raiz.test.js:103:7)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at research\testes\fontes-externas-raiz.test.js:108:3
+✖ T-231: so diretorio de primeiro nivel com nome fontes-tNNN e varrido (13.2726ms)
+  AssertionError [ERR_ASSERTION]: ["research/migracao/propriedade.md: ausente"]
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t328-ensaio\antes\research\testes\fontes-externas-raiz.test.js:117:7)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at research\testes\fontes-externas-raiz.test.js:125:3
+✖ T-231: research-meta em fontes-tNNN/ exige os mesmos campos que em research/ (8.7243ms)
+  AssertionError [ERR_ASSERTION]: []
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t328-ensaio\antes\research\testes\fontes-externas-raiz.test.js:134:7)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

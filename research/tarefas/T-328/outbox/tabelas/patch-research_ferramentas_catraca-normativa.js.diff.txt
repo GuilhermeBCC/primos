@@ -1,0 +1,22 @@
+diff --git a/research/ferramentas/catraca-normativa.js b/research/ferramentas/catraca-normativa.js
+index 4fc1aa96..380ac103 100644
+--- a/research/ferramentas/catraca-normativa.js
++++ b/research/ferramentas/catraca-normativa.js
+@@ -99,7 +99,7 @@ const ANCORAS = [
+   { id: "agents-2.0-titulo", superficie: "AGENTS.md §2.0", arquivo: "AGENTS.md", texto: "### 2.0 As três diretrizes, acima de tudo" },
+   { id: "agents-2.0-cede", superficie: "AGENTS.md §2.0", arquivo: "AGENTS.md", texto: "Onde norma existente conflita com as três, a norma cede" },
+   { id: "agents-2.0-nao-dispensa", superficie: "AGENTS.md §2.0", arquivo: "AGENTS.md", texto: "As diretrizes não dispensam a §2.5 nem a lista da §2.12" },
+-  { id: "agents-4-fontes-legadas", superficie: "AGENTS.md §4", arquivo: "AGENTS.md", texto: "fontes-legadas/ não é área de trabalho. Ninguém escreve lá" },
++  { id: "agents-4-fontes-legadas", superficie: "AGENTS.md §4", arquivo: "AGENTS.md", texto: "fontes/fontes-legadas/ não é área de trabalho. Ninguém escreve lá" },
+   { id: "agents-4-autoritativo", superficie: "AGENTS.md §4", arquivo: "AGENTS.md", texto: "continua autoritativo enquanto a entidade estiver em fase legado, preparada ou validada" },
+ 
+   // --- superfície 4: o próprio mecanismo (DEC-010 §7, pergunta 7) ---
+@@ -183,7 +183,7 @@ const EXCECOES_MARCADOR = [];
+ // caracteres normalizados) e digest do conteúdo da lista, repetido no arquivo de teste — que
+ // também é nível 3. Rebaixar as âncoras passa a exigir dois arquivos, e é esse o preço.
+ const TAMANHO_MINIMO_ANCORA = 24;
+-const ANCORAS_SHA256 = "91c0da9e58a622f443291f48ed39368ae29996660f1c31ed0f59bd4d483e1b5e";
++const ANCORAS_SHA256 = "8126e4c6a4d09e82df5871b197956f7993ceb301c7a5d8bb87c8ec5947fd80dc";
+ 
+ // T-317 (OP-1035) — o CORPO de quem decide o quorum de nivel 3. As ancoras acima guardam a
+ // assinatura (`function exigirQuorumNivel3(...)`) e a linha de chamada; T-316 mediu que `return

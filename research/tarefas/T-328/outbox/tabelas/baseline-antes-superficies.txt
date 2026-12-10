@@ -1,0 +1,7 @@
+[SUPERFICIES] PASSOU: bloco do dono conferido, 6 raiz(es) fontes-tNNN (excecao historica: fontes-t225), artigos/ 51 arquivo(s) texto varridos, 0 ignorado(s), 4 com nota datada, 2 claim(s) nativo(s) conferido(s)
+[GATE-QUORUM] PASSOU: 29 testes de quorum executados, 0 skip, 0 todo, 0 fail, 0 cancelled (TAP de node --test)
+
+real	0m13.202s
+user	0m0.000s
+sys	0m0.000s
+rc=0

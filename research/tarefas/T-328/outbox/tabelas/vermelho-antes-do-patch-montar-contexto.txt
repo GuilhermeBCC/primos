@@ -1,0 +1,78 @@
+✔ OP-901 controle: instrucoes com cifrao, crase, barras, pipe, Unicode e '---' chegam byte a byte ao bundle (100.2139ms)
+✔ OP-901 controle: plan -> build com instrucao da TAREFA contendo cifrao preserva o texto (7530.9247ms)
+✔ OP-901 plantado: manifesto corrompido por String.replace com '$`' falha fechado e nada e montado (117.9096ms)
+✔ OP-901 plantado: o apostrofo '$' + aspa simples duplica o resto do arquivo e tambem e recusado (63.1765ms)
+✔ OP-901 caso real: o manifesto de T-234 (segunda secao Instrucoes) nao monta mais instrucoes cortadas (69.9253ms)
+✖ OP-908 plantado: copia em fontes-tNNN/ sem cabecalho e recusada (md, txt e js) (113.4286ms)
+✖ OP-908 plantado: sidecar com alvo_sha256 errado, sem alvo ou orfao e recusado (84.7857ms)
+✖ OP-908 plantado: raiz fontes-* fora do padrao da norma (maiuscula, outro nome) e recusada mesmo com cabecalho (55.7882ms)
+✔ OP-908 controle: copia com sidecar valido, front matter proprio, research-meta completo ou o proprio sidecar entra (295.4317ms)
+✔ OP-908 controle: nascido no repositorio sem cabecalho (AGENTS.md, package.json, test/run.js, artigos/) continua entrando (277.7092ms)
+﹣ OP-908 caso real: todo arquivo de fontes-t225/ (as copias que entraram sem cabecalho em T-225) continua aceito (0.6261ms) # fontes/fontes-t225/ ausente
+✔ OP-1010 saidasDoContrato: tarefa de claim nomeia prova.md e evidencia.md; pesquisa simples nao nomeia nada (1.2306ms)
+✔ OP-1010 saidasDoContrato: nenhum caminho arbitrario entra (ataques) (1.144ms)
+✔ OP-1010 planContext e bundle: contrato de claim recebe prova.md e evidencia.md como opcionais; pesquisa simples segue so com o do papel (3439.1595ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 10
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 12303.1042
+
+✖ failing tests:
+
+test at research\testes\montar-contexto.test.js:170:3
+✖ OP-908 plantado: copia em fontes-tNNN/ sem cabecalho e recusada (md, txt e js) (113.4286ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception: fontes/fontes-t999/nu.md
+      at recusada (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t328-ensaio\antes\research\testes\montar-contexto.test.js:160:12)
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t328-ensaio\antes\research\testes\montar-contexto.test.js:176:145)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at research\testes\montar-contexto.test.js:179:3
+✖ OP-908 plantado: sidecar com alvo_sha256 errado, sem alvo ou orfao e recusado (84.7857ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception: fontes/fontes-t999/a.txt
+      at recusada (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t328-ensaio\antes\research\testes\montar-contexto.test.js:160:12)
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t328-ensaio\antes\research\testes\montar-contexto.test.js:183:5)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at research\testes\montar-contexto.test.js:191:3
+✖ OP-908 plantado: raiz fontes-* fora do padrao da norma (maiuscula, outro nome) e recusada mesmo com cabecalho (55.7882ms)
+  AssertionError [ERR_ASSERTION]: fontes-T998/x.md
+      at recusada (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t328-ensaio\antes\research\testes\montar-contexto.test.js:160:12)
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t328-ensaio\antes\research\testes\montar-contexto.test.js:197:5)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: Error: 1 linha(s) de Arquivos nao resolvida(s); o bundle nao foi publicado:
+    - fontes-T998/x.md [fonte:0] raiz 'fontes-T998' nao e classe de copia congelada (FLUXO.md secao 10: so 'fontes-tNNN', minusculas): fontes-T998/x.md
+    Corrija a linha, ou mova o caminho para Exclusoes com motivo escrito: fonte declarada em Arquivos tem de ser congelada.
+        at bundleError (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t328-ensaio\antes\research\ferramentas\montar-contexto.js:43:53)
+        at resolveSources (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t328-ensaio\antes\research\ferramentas\montar-contexto.js:532:19)
+        at mountContext (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t328-ensaio\antes\research\ferramentas\montar-contexto.js:1056:19)
+        at Object.montar (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t328-ensaio\antes\research\testes\montar-contexto.test.js:90:37)
+        at C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t328-ensaio\antes\research\testes\montar-contexto.test.js:160:27
+        at getActual (node:assert:580:5)
+        at strict.throws (node:assert:728:24)
+        at recusada (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t328-ensaio\antes\research\testes\montar-contexto.test.js:160:12)
+        at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t328-ensaio\antes\research\testes\montar-contexto.test.js:197:5)
+        at async Test.run (node:internal/test_runner/test:1404:7),
+    operator: 'throws',
+    diff: 'simple'
+  }

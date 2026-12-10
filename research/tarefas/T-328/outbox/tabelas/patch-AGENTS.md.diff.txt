@@ -1,0 +1,45 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index 05e276f5..591de335 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -305,14 +305,16 @@ raiz chamava-se `obsidian/` até o commit 425706c (2026-08-18). Documento datado
+ congelado que citam os nomes antigos estão certos por §2.4 — registro histórico não se
+ reescreve.
+ 
+-- **O conteúdo declarado vive em `fontes-legadas/`**, na raiz: as 547 origens que o manifesto
++- **O conteúdo declarado vive em `fontes/fontes-legadas/`**: as 547 origens que o manifesto
+   `research/migracao/propriedade.md` declara, em cópia byte a byte (mesmo `sha256`, conferido
+-  pelo portão). O conteúdo legado que o manifesto declara
++  pelo portão). A pasta `fontes/` reúne as raízes de fonte — `fontes/fontes-legadas/` e as cópias
++  congeladas `fontes/fontes-tNNN/` (`FLUXO.md` §10) —, que até `T-328` ficavam soltas na raiz do
++  repositório. O conteúdo legado que o manifesto declara
+   continua autoritativo enquanto a entidade estiver em fase `legado`, `preparada` ou `validada`;
+   só `migrada` transfere a autoridade (`FLUXO.md` §11). Consulte o manifesto antes de ler ou
+   escrever.
+-- **`fontes-legadas/` não é área de trabalho.** Ninguém escreve lá.
+-- **Só o declarado está lá.** Documento ausente de `fontes-legadas/` não significa documento
++- **`fontes/fontes-legadas/` não é área de trabalho.** Ninguém escreve lá.
++- **Só o declarado está lá.** Documento ausente de `fontes/fontes-legadas/` não significa documento
+   inexistente: significa **não declarado**. Varredura que precisava da árvore inteira recusa
+   (`auditar-escala.js` sai com `2`), e `brain.js` avisa que `/api/brain/*` responde lista
+   incompleta.
+@@ -321,9 +323,16 @@ reescreve.
+   bundle `--all` do repositório estão em `../primos-backups/`.
+ - **Em código, nunca escreva a raiz à mão** (`OP-317`): resolva por `lib/legado.js`. Para
+   **ler** agora, `caminhoLegado`; para **gravar** caminho que fica no disco (manifesto,
+-  dossiê, ledger), `relativoLegado`, que devolve a raiz durável `fontes-legadas/`.
+-- **Em documento**, caminho novo usa `fontes-legadas/`, e wikilink para lá resolve — por
+-  exemplo [[fontes-legadas/brain/REGISTRY.md]].
++  dossiê, ledger), `relativoLegado`, que devolve a raiz durável `fontes/fontes-legadas/`.
++- **Em documento**, caminho novo usa `fontes/fontes-legadas/`, e wikilink para lá resolve — por
++  exemplo [[fontes/fontes-legadas/brain/REGISTRY.md]].
++- **O nome antigo continua resolvendo, e não se reescreve.** Citação a `fontes-legadas/x` ou a
++  `fontes-tNNN/x` — wikilink, `origem_legada` do ledger, `alvo` de sidecar, caminho em manifesto —
++  é lida por `lib/legado.js` (`resolverCompat`): o caminho como está escrito e, se não existe, o mesmo com
++  o prefixo `fontes/`. Registro histórico datado (`research/tarefas/*/bundle`, eventos, pareceres)
++  não é editado (§2.4). A compatibilidade vale para quem passa por `lib/legado.js`; comando de shell ou
++  script que monta o caminho antigo à mão não é coberto. O que `T-328` não cobre está em
++  `research/tarefas/T-328/outbox/resultado.md`.
+ 
+ ---
+ 

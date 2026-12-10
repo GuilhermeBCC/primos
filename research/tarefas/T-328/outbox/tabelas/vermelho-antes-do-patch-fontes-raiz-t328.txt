@@ -1,0 +1,295 @@
+✖ T-328 lib: resolverCompat tenta o caminho como esta, depois o prefixo fontes/, e so para o nome antigo (6.5692ms)
+✖ T-328 lib: relativoLegado grava o caminho NOVO quando o arquivo esta la; o antigo so em arvore nao movida (3.4076ms)
+✖ T-328 lib: partesLegadas, candidatosLegados e nomeCanonico aceitam as duas formas (0.1464ms)
+✖ T-328 lib: foraDoPadraoDeFontes acusa fontes/<outra-coisa>, arquivo solto e fontes-tNNN na raiz; arvore limpa nao (6.0946ms)
+✔ T-328 validar (positivo): fontes/fontes-tNNN conforme passa, com `alvo` novo E com `alvo` antigo no sidecar (18.2123ms)
+✖ T-328 validar (negativo): `alvo` de sidecar que aponta para OUTRO arquivo continua reprovando (5.3757ms)
+✖ T-328 validar (negativo): fontes/<outra-coisa>/ e fontes-tNNN/ na raiz reprovam (10.9324ms)
+✖ T-328 validar: wikilink pelo nome antigo e pelo novo resolve; wikilink para arquivo que nao existe continua reprovando (169.9036ms)
+✖ T-328 propriedade: origem_legada com o nome antigo ou o novo resolve em fontes/fontes-legadas; hash errado e arquivo ausente reprovam (7.2045ms)
+✖ T-328 guardas: so fontes/fontes-tNNN e reconhecido; fontes-t225 e excecao SO por nome e SO sob fontes/ (7.0238ms)
+✔ T-328 montar (positivo): copia sob fontes/fontes-tNNN com sidecar entra; sidecar com `alvo` antigo tambem (202.4515ms)
+✖ T-328 montar (negativo): fontes/lixo, fontes/t999, fontes/solto, fontes-tNNN na raiz e copia sem sidecar sao recusados (119.1901ms)
+✖ T-328 montar: caminho de ledger antigo e morada nova do legado sao equivalentes; fontes/fontes-legadas nao entra pela porta 'repositorio' (23.0029ms)
+✖ T-328 sobrepor-nota: alvo sob fontes/ (e sob o nome antigo) e recusado como FORA_DA_SUPERFICIE (0.8073ms)
+✖ T-328 painel: wikilink pelo nome antigo e queda de legacy/ resolvem para fontes/fontes-legadas; arquivo ausente nao (5.1336ms)
+✖ T-328 catraca: a ancora de §4 exige o caminho novo, contem a antiga (so exige mais) e reprova o texto antigo (1.0064ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 2
+ℹ fail 14
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1316.804
+
+✖ failing tests:
+
+test at research\testes\fontes-raiz-t328.test.js:67:3
+✖ T-328 lib: resolverCompat tenta o caminho como esta, depois o prefixo fontes/, e so para o nome antigo (6.5692ms)
+  TypeError: legado.resolverCompat is not a function
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t328-ensaio\antes\research\testes\fontes-raiz-t328.test.js:70:22)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+
+test at research\testes\fontes-raiz-t328.test.js:85:3
+✖ T-328 lib: relativoLegado grava o caminho NOVO quando o arquivo esta la; o antigo so em arvore nao movida (3.4076ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'legacy/brain/R.md'
+  - 'fontes/fontes-legadas/brain/R.md'
+  
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t328-ensaio\antes\research\testes\fontes-raiz-t328.test.js:87:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'legacy/brain/R.md',
+    expected: 'fontes/fontes-legadas/brain/R.md',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at research\testes\fontes-raiz-t328.test.js:94:3
+✖ T-328 lib: partesLegadas, candidatosLegados e nomeCanonico aceitam as duas formas (0.1464ms)
+  TypeError: legado.partesLegadas is not a function
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t328-ensaio\antes\research\testes\fontes-raiz-t328.test.js:95:29)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+
+test at research\testes\fontes-raiz-t328.test.js:104:3
+✖ T-328 lib: foraDoPadraoDeFontes acusa fontes/<outra-coisa>, arquivo solto e fontes-tNNN na raiz; arvore limpa nao (6.0946ms)
+  TypeError: legado.foraDoPadraoDeFontes is not a function
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t328-ensaio\antes\research\testes\fontes-raiz-t328.test.js:106:29)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+
+test at research\testes\fontes-raiz-t328.test.js:120:3
+✖ T-328 validar (negativo): `alvo` de sidecar que aponta para OUTRO arquivo continua reprovando (5.3757ms)
+  AssertionError [ERR_ASSERTION]: []
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t328-ensaio\antes\research\testes\fontes-raiz-t328.test.js:122:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at research\testes\fontes-raiz-t328.test.js:125:3
+✖ T-328 validar (negativo): fontes/<outra-coisa>/ e fontes-tNNN/ na raiz reprovam (10.9324ms)
+  AssertionError [ERR_ASSERTION]: fontes/lixo/: fora do padrao nao acusado: ["fontes-t998/a.txt: sem cabecalho — nem front matter, nem bloco 'research-meta', nem sidecar 'a.txt.meta.md' (AGENTS.md 2.6)"]
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t328-ensaio\antes\research\testes\fontes-raiz-t328.test.js:130:14)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at research\testes\fontes-raiz-t328.test.js:134:3
+✖ T-328 validar: wikilink pelo nome antigo e pelo novo resolve; wikilink para arquivo que nao existe continua reprovando (169.9036ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   "research/doc.md: Wikilink nao resolvido '[[fontes-legadas/brain/R.md]]'",
+  +   "research/doc.md: Wikilink nao resolvido '[[fontes/fontes-legadas/brain/R.md]]'",
+  +   "research/doc.md: Wikilink nao resolvido '[[fontes-legadas/brain/R]]'"
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t328-ensaio\antes\research\testes\fontes-raiz-t328.test.js:140:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ "research/doc.md: Wikilink nao resolvido '[[fontes-legadas/brain/R.md]]'", "research/doc.md: Wikilink nao resolvido '[[fontes/fontes-legadas/brain/R.md]]'", "research/doc.md: Wikilink nao resolvido '[[fontes-legadas/brain/R]]'" ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at research\testes\fontes-raiz-t328.test.js:150:3
+✖ T-328 propriedade: origem_legada com o nome antigo ou o novo resolve em fontes/fontes-legadas; hash errado e arquivo ausente reprovam (7.2045ms)
+  AssertionError [ERR_ASSERTION]: Got unwanted exception: fontes-legadas/brain/R.md
+  Actual message: "Manifesto de propriedade invalido (1 erro(s)):
+  research/migracao/propriedade.md:3: origem legada nao existe"
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t328-ensaio\antes\research\testes\fontes-raiz-t328.test.js:157:100)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: OwnershipError: Manifesto de propriedade invalido (1 erro(s)):
+    research/migracao/propriedade.md:3: origem legada nao existe
+        at validateOwnership (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t328-ensaio\antes\research\ferramentas\propriedade.js:157:28)
+        at C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t328-ensaio\antes\research\testes\fontes-raiz-t328.test.js:157:119
+        at getActual (node:assert:580:5)
+        at strict.doesNotThrow (node:assert:748:32)
+        at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t328-ensaio\antes\research\testes\fontes-raiz-t328.test.js:157:100)
+        at Test.runInAsyncScope (node:async_hooks:226:14)
+        at Test.run (node:internal/test_runner/test:1397:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+        at Test.postRun (node:internal/test_runner/test:1537:19)
+        at Test.run (node:internal/test_runner/test:1462:12),
+    expected: undefined,
+    operator: 'doesNotThrow',
+    diff: 'simple'
+  }
+
+test at research\testes\fontes-raiz-t328.test.js:165:3
+✖ T-328 guardas: so fontes/fontes-tNNN e reconhecido; fontes-t225 e excecao SO por nome e SO sob fontes/ (7.0238ms)
+  AssertionError [ERR_ASSERTION]: []
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t328-ensaio\antes\research\testes\fontes-raiz-t328.test.js:172:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at research\testes\fontes-raiz-t328.test.js:209:3
+✖ T-328 montar (negativo): fontes/lixo, fontes/t999, fontes/solto, fontes-tNNN na raiz e copia sem sidecar sao recusados (119.1901ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception: fontes/lixo/x.md
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t328-ensaio\antes\research\testes\fontes-raiz-t328.test.js:214:14)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at research\testes\fontes-raiz-t328.test.js:219:3
+✖ T-328 montar: caminho de ledger antigo e morada nova do legado sao equivalentes; fontes/fontes-legadas nao entra pela porta 'repositorio' (23.0029ms)
+  Error [OwnershipError]: Manifesto de propriedade invalido (1 erro(s)):
+  C:\Users\guilh\AppData\Local\Temp\t328-montar-1cgKB3\propriedade.md:5: origem legada nao existe
+      at validateOwnership (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t328-ensaio\antes\research\ferramentas\propriedade.js:157:28)
+      at mountContext (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t328-ensaio\antes\research\ferramentas\montar-contexto.js:1055:21)
+      at Object.montar (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t328-ensaio\antes\research\testes\fontes-raiz-t328.test.js:193:70)
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t328-ensaio\antes\research\testes\fontes-raiz-t328.test.js:227:19)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    issues: [ 'C:\\Users\\guilh\\AppData\\Local\\Temp\\t328-montar-1cgKB3\\propriedade.md:5: origem legada nao existe' ]
+  }
+
+test at research\testes\fontes-raiz-t328.test.js:240:3
+✖ T-328 sobrepor-nota: alvo sob fontes/ (e sob o nome antigo) e recusado como FORA_DA_SUPERFICIE (0.8073ms)
+  AssertionError [ERR_ASSERTION]: fontes/fontes-legadas/brain/x.md
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t328-ensaio\antes\research\testes\fontes-raiz-t328.test.js:242:14)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: Error: [FORA_DA_ALLOWLIST] recusado: fontes/fontes-legadas/brain/x.md nao esta na allowlist (research/linhagens/**.md em fase preparada/validada; research/evidencias/brain/*/evidencia.md). Norma, schemas, tarefas e o resto nao recebem overlay por esta rota
+        at falhar (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t328-ensaio\antes\research\ferramentas\sobrepor-nota.js:67:16)
+        at sobrepor (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t328-ensaio\antes\research\ferramentas\sobrepor-nota.js:148:21)
+        at C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t328-ensaio\antes\research\testes\fontes-raiz-t328.test.js:242:27
+        at getActual (node:assert:580:5)
+        at strict.throws (node:assert:728:24)
+        at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t328-ensaio\antes\research\testes\fontes-raiz-t328.test.js:242:14)
+        at Test.runInAsyncScope (node:async_hooks:226:14)
+        at Test.run (node:internal/test_runner/test:1397:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+        at Test.postRun (node:internal/test_runner/test:1537:19),
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at research\testes\fontes-raiz-t328.test.js:248:3
+✖ T-328 painel: wikilink pelo nome antigo e queda de legacy/ resolvem para fontes/fontes-legadas; arquivo ausente nao (5.1336ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   motivo: 'ARQUIVO_INEXISTENTE',
+  +   resolvido: false
+  -   href: '/raw/fontes/fontes-legadas/labs/y/README.md',
+  -   resolvido: true
+    }
+  
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t328-ensaio\antes\research\testes\fontes-raiz-t328.test.js:254:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { resolvido: false, motivo: 'ARQUIVO_INEXISTENTE' },
+    expected: { resolvido: true, href: '/raw/fontes/fontes-legadas/labs/y/README.md' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at research\testes\fontes-raiz-t328.test.js:262:3
+✖ T-328 catraca: a ancora de §4 exige o caminho novo, contem a antiga (so exige mais) e reprova o texto antigo (1.0064ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'fontes-legadas/ não é área de trabalho. Ninguém escreve lá'
+  - 'fontes/fontes-legadas/ não é área de trabalho. Ninguém escreve lá'
+  
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t328-ensaio\antes\research\testes\fontes-raiz-t328.test.js:266:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'fontes-legadas/ não é área de trabalho. Ninguém escreve lá',
+    expected: 'fontes/fontes-legadas/ não é área de trabalho. Ninguém escreve lá',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

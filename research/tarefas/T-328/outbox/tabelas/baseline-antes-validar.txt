@@ -1,0 +1,24 @@
+[AVISO] research/labs/clique-maximo-espacos/bipartido-contagem-2026-12-01.md: mudou fora do protocolo — digest nao bate com a ultima entrada do historico
+[AVISO] research/labs/clique-maximo-espacos/exato-abertas-2026-12-01.md: mudou fora do protocolo — digest nao bate com a ultima entrada do historico
+[AVISO] research/labs/clique-maximo-espacos/lab.md: mudou fora do protocolo — digest nao bate com a ultima entrada do historico
+[AVISO] research/labs/clique-maximo-espacos/mapa-classes-2026-12-02.md: mudou fora do protocolo — digest nao bate com a ultima entrada do historico
+[AVISO] research/labs/crivagem-kummer-altas-dimensoes/razao-chances-squarefree-2026-11-27.md: mudou fora do protocolo — digest nao bate com a ultima entrada do historico
+[AVISO] research/oportunidades/OP-1014-obter-por-rota-humana-kolesnik-2001-erdos-kolesnik-1999-e-ac.md: mudou fora do protocolo — digest nao bate com a ultima entrada do historico
+[AVISO] research/oportunidades/OP-1015-lista-de-citantes-de-fonte-externa-e-a-uniao-de-pelo-menos-d.md: mudou fora do protocolo — digest nao bate com a ultima entrada do historico
+[AVISO] research/oportunidades/OP-1058-precedente-achado-depois-jerrum-meeks-arxiv-1310-6524-cobre-.md: mudou fora do protocolo — digest nao bate com a ultima entrada do historico
+[AVISO] research/oportunidades/OP-1059-buscar-precedencia-de-k-primos-pequenos-com-cores-gratuitas-.md: mudou fora do protocolo — digest nao bate com a ultima entrada do historico
+[AVISO] research/oportunidades/OP-1060-linha-de-contagem-de-k-cliques-no-lab-de-clique-rodou-sem-fr.md: mudou fora do protocolo — digest nao bate com a ultima entrada do historico
+[AVISO] research/oportunidades/OP-1078-despertar-reservar-de-integrador-sobre-tarefa-em-resultado-e.md: mudou fora do protocolo — digest nao bate com a ultima entrada do historico
+[AVISO] research/revisoes/RC-T-315-parecer-de-merito-de-t-315-saida-de-sem-desfecho.md: mudou fora do protocolo — digest nao bate com a ultima entrada do historico
+[AVISO] research/revisoes/RC-T-316-parecer-de-merito-de-t-316-catraca-recusa-remocao-e-reescrit.md: mudou fora do protocolo — digest nao bate com a ultima entrada do historico
+[AVISO] research/revisoes/RC-T-317-t-317-sustenta-o-fechamento-de-lc-e-qc-a-qf-limites-menores-.md: mudou fora do protocolo — digest nao bate com a ultima entrada do historico
+[AVISO] research/revisoes/RC-T-320-t-320-verificacao-independente-de-omega-c1000-9-114-sustenta.md: mudou fora do protocolo — digest nao bate com a ultima entrada do historico
+[AVISO] research/revisoes/RC-T-321-t-321-zero-de-busca-sustentado-so-como-zero-de-lista-control.md: mudou fora do protocolo — digest nao bate com a ultima entrada do historico
+[AVISO] research/revisoes/RC-T-322-t-322-rascunho-condicional-sustenta-114-candidato-a-claim-na.md: mudou fora do protocolo — digest nao bate com a ultima entrada do historico
+[AVISO] research/revisoes/RC-T-325-r2-reentrega-achados-1-3-4-e-6-caem-a-epoca-do-codigo-segue-sem.md: mudou fora do protocolo — digest nao bate com a ultima entrada do historico
+[RESEARCH] PASSOU: 10056 documentos, 10254 IDs, 218 em fontes-tNNN/, 18 aviso(s)
+
+real	2m18.591s
+user	0m0.000s
+sys	0m0.015s
+rc=0

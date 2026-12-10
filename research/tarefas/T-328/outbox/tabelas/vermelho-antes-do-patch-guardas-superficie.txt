@@ -1,0 +1,237 @@
+✔ T-242: fixture conforme nao gera issue (53.6914ms)
+✔ T-242 (a): bloco do dono editado sem entrada de historico reprova (38.7857ms)
+✔ T-242 (a): agente edita o bloco E grava novo pino com seu papel: reprova (40.4747ms)
+✔ T-242 (a): papel dono com origem que nao e dono reprova (28.2116ms)
+✔ T-242 (a): o dono edita o bloco e registra o pino com papel dono e origem dono: passa (29.6411ms)
+✔ T-242 (a): nota datada fora do bloco nao dispara a guarda (31.1733ms)
+✔ T-242 (a): marcador duplicado, ausente ou invertido reprova (36.447ms)
+✔ T-242 (a): historico ausente, sem pino, e arquivo ausente reprovam (27.5856ms)
+✔ T-242 (a): CRLF no arquivo nao muda o digest do bloco (24.0268ms)
+✖ T-242 (b): raiz fontes-tNNN sem tarefa NNN reprova (25.7612ms)
+✖ T-242 (b): tarefa NNN sem evento de entrada em montando_contexto reprova (18.9812ms)
+✖ T-242 (b): sidecar de ator que nao montou a tarefa da raiz reprova (17.0861ms)
+✖ T-242 (b): tarefa_id do sidecar diferente da raiz reprova (tarefa posterior em raiz alheia) (19.144ms)
+✖ T-242 (b): copia que nao e verbatim do sidecar reprova (bytes e tamanho) (15.1853ms)
+✖ T-242 (b): script, saida e extrato sem sidecar na raiz reprovam (16.3357ms)
+✖ T-242 (b): fonte_referencia ausente ou que nao e URL nem git show de 40 hex reprova (14.2696ms)
+✖ T-242 (b): sidecar editado depois do historico (troca de alvo_sha256) reprova; correcao e proibida (19.2897ms)
+✖ T-242 (b): fontes-t225 e excecao historica nomeada; outra raiz de mesmo padrao nao e (23.7059ms)
+✖ T-242/T-328 (b): diretorio que nao e fontes-tNNN nao e varrido, mas e acusado sob fontes/ (13.9864ms)
+✔ T-242 (c): nota datada em artigos/ sem historico reprova (.tex e .md) (24.6833ms)
+✔ T-242 (c): historico de .md usa X.log.md e conforme passa (33.1171ms)
+✔ T-242 (c): historico sem extensao, sem criacao inicial ou com digest velho reprova (75.6072ms)
+✔ T-242 (c): artigo sem nota datada nao exige historico; binario e fora do padrao sao ignorados (44.4406ms)
+✔ T-242: CLI sai com 1 e lista o issue quando uma guarda dispara (processo real) (411.6518ms)
+✔ T-242: a arvore real do repositorio passa nas tres guardas (3408.7864ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 15
+ℹ fail 10
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4604.8743
+
+✖ failing tests:
+
+test at research\testes\guardas-superficie.test.js:136:3
+✖ T-242 (b): raiz fontes-tNNN sem tarefa NNN reprova (25.7612ms)
+  AssertionError [ERR_ASSERTION]: esperava 'fontes/fontes-t888/: sem tarefa T-888' em []
+      at acusa (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t328-ensaio\antes\research\testes\guardas-superficie.test.js:72:36)
+      at C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t328-ensaio\antes\research\testes\guardas-superficie.test.js:141:5
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t328-ensaio\antes\research\testes\guardas-superficie.test.js:71:55)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at research\testes\guardas-superficie.test.js:144:3
+✖ T-242 (b): tarefa NNN sem evento de entrada em montando_contexto reprova (18.9812ms)
+  AssertionError [ERR_ASSERTION]: esperava 'nao tem evento de entrada em montando_contexto' em []
+      at acusa (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t328-ensaio\antes\research\testes\guardas-superficie.test.js:72:36)
+      at C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t328-ensaio\antes\research\testes\guardas-superficie.test.js:146:5
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t328-ensaio\antes\research\testes\guardas-superficie.test.js:71:55)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at research\testes\guardas-superficie.test.js:149:3
+✖ T-242 (b): sidecar de ator que nao montou a tarefa da raiz reprova (17.0861ms)
+  AssertionError [ERR_ASSERTION]: esperava 'criada por ator diferente da tarefa da raiz' em []
+      at acusa (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t328-ensaio\antes\research\testes\guardas-superficie.test.js:72:36)
+      at C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t328-ensaio\antes\research\testes\guardas-superficie.test.js:154:5
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t328-ensaio\antes\research\testes\guardas-superficie.test.js:71:55)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at research\testes\guardas-superficie.test.js:157:3
+✖ T-242 (b): tarefa_id do sidecar diferente da raiz reprova (tarefa posterior em raiz alheia) (19.144ms)
+  AssertionError [ERR_ASSERTION]: esperava 'difere da tarefa dona da raiz' em []
+      at acusa (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t328-ensaio\antes\research\testes\guardas-superficie.test.js:72:36)
+      at C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t328-ensaio\antes\research\testes\guardas-superficie.test.js:162:5
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t328-ensaio\antes\research\testes\guardas-superficie.test.js:71:55)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at research\testes\guardas-superficie.test.js:165:3
+✖ T-242 (b): copia que nao e verbatim do sidecar reprova (bytes e tamanho) (15.1853ms)
+  AssertionError [ERR_ASSERTION]: esperava 'a copia nao e verbatim do sidecar' em []
+      at acusa (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t328-ensaio\antes\research\testes\guardas-superficie.test.js:72:36)
+      at C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t328-ensaio\antes\research\testes\guardas-superficie.test.js:168:5
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t328-ensaio\antes\research\testes\guardas-superficie.test.js:71:55)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at research\testes\guardas-superficie.test.js:172:3
+✖ T-242 (b): script, saida e extrato sem sidecar na raiz reprovam (16.3357ms)
+  AssertionError [ERR_ASSERTION]: esperava 'fontes/fontes-t777/scripts/excerto.js: arquivo sem sidecar' em []
+      at acusa (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t328-ensaio\antes\research\testes\guardas-superficie.test.js:72:36)
+      at C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t328-ensaio\antes\research\testes\guardas-superficie.test.js:176:5
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t328-ensaio\antes\research\testes\guardas-superficie.test.js:71:55)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at research\testes\guardas-superficie.test.js:180:3
+✖ T-242 (b): fonte_referencia ausente ou que nao e URL nem git show de 40 hex reprova (14.2696ms)
+  AssertionError [ERR_ASSERTION]: esperava 'sem 'fonte_referencia'' em []
+      at acusa (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t328-ensaio\antes\research\testes\guardas-superficie.test.js:72:36)
+      at C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t328-ensaio\antes\research\testes\guardas-superficie.test.js:186:7
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t328-ensaio\antes\research\testes\guardas-superficie.test.js:71:55)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at research\testes\guardas-superficie.test.js:194:3
+✖ T-242 (b): sidecar editado depois do historico (troca de alvo_sha256) reprova; correcao e proibida (19.2897ms)
+  AssertionError [ERR_ASSERTION]: esperava 'o sidecar mudou depois da ultima entrada do historico' em []
+      at acusa (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t328-ensaio\antes\research\testes\guardas-superficie.test.js:72:36)
+      at C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t328-ensaio\antes\research\testes\guardas-superficie.test.js:198:5
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t328-ensaio\antes\research\testes\guardas-superficie.test.js:71:55)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at research\testes\guardas-superficie.test.js:204:3
+✖ T-242 (b): fontes-t225 e excecao historica nomeada; outra raiz de mesmo padrao nao e (23.7059ms)
+  AssertionError [ERR_ASSERTION]: esperava 'fontes/fontes-t226/' em []
+      at acusa (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t328-ensaio\antes\research\testes\guardas-superficie.test.js:72:36)
+      at C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t328-ensaio\antes\research\testes\guardas-superficie.test.js:208:5
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t328-ensaio\antes\research\testes\guardas-superficie.test.js:71:55)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at research\testes\guardas-superficie.test.js:214:3
+✖ T-242/T-328 (b): diretorio que nao e fontes-tNNN nao e varrido, mas e acusado sob fontes/ (13.9864ms)
+  AssertionError [ERR_ASSERTION]: []
+  
+  0 !== 1
+  
+      at C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t328-ensaio\antes\research\testes\guardas-superficie.test.js:217:12
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\claude\s\093737719957\scratchpad\t328-ensaio\antes\research\testes\guardas-superficie.test.js:71:55)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

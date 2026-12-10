@@ -1,0 +1,31 @@
+diff --git a/brain.js b/brain.js
+index eb6c0dd8..029ffd13 100644
+--- a/brain.js
++++ b/brain.js
+@@ -10,7 +10,7 @@ const fs = require("fs");
+ const path = require("path");
+ const { buildGraph } = require("./research/ferramentas/projetar");
+ const { assertNoRetiredDatabaseArtifacts } = require("./research/ferramentas/artefatos-aposentados");
+-const { caminhoLegado, raizLegada } = require("./lib/legado");
++const { RAIZES_PRESERVADAS, caminhoLegado, raizLegada } = require("./lib/legado");
+ 
+ // A raiz do legado e resolvida, nao escrita: o commit 425706c renomeou `obsidian/` para
+ // `legacy/` em 2026-08-18 e este arquivo nao foi atualizado junto, entao `BRAIN_DIR` apontou
+@@ -39,7 +39,7 @@ const { caminhoLegado, raizLegada } = require("./lib/legado");
+ // qual raiz respondeu e quantos documentos ela tem. Quando `legacy/` for excluida, esta
+ // constante e as rotas `/api/brain/*` sao a ultima coisa a sair daqui.
+ const BRAIN_DIR = caminhoLegado(__dirname, "brain");
+-const ACERVO_PARCIAL = raizLegada(__dirname) === "fontes-legadas";
++const ACERVO_PARCIAL = RAIZES_PRESERVADAS.includes(raizLegada(__dirname)); // T-328: `fontes/fontes-legadas` (ou `fontes-legadas`, antes do movimento)
+ let avisouAcervoParcial = false;
+ 
+ // Uma vez por processo, e em `stderr`: o objetivo e que quem rodar o servidor veja, nao que
+@@ -49,7 +49,7 @@ function avisarAcervoParcial() {
+   avisouAcervoParcial = true;
+   console.error(
+     "[BRAIN] ACERVO PARCIAL: `legacy/brain/` nao existe e as rotas /api/brain/* estao lendo\n"
+-    + "        `fontes-legadas/brain/`, que guarda so as origens DECLARADAS no manifesto de\n"
++    + "        `fontes/fontes-legadas/brain/`, que guarda so as origens DECLARADAS no manifesto de\n"
+     + "        propriedade. As respostas sao 200 com lista INCOMPLETA, nao lista vazia.\n"
+     + "        Documento ausente aqui nao significa documento inexistente — significa nao\n"
+     + "        declarado. Ver OP-414."

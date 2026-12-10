@@ -1,18 +1,14 @@
 {
   "ator": "sub-orq1209-b",
-  "servida_em": "2026-12-10T00:46:40.702Z",
-  "reserva_pendente": {
-    "tarefa": "T-327",
-    "codigo": "PROPOSTAS_PENDENTES",
-    "expira_em": "2026-12-10T01:16:40.702Z"
-  },
+  "servida_em": "2026-12-10T13:50:14.553Z",
+  "token": "02e3581a-6b0a-4b9b-844a-2e3d5f3eb10a",
   "ordem": {
     "tarefa": "T-327",
     "titulo": "estado arquivada para oportunidade aceita obsoleta (aceita -> arquivada)",
     "papel": "revisor-critico",
     "arquivo_do_papel": "research/governanca/papeis/revisor-critico.md",
     "pasta": "research/tarefas/T-327",
-    "estado_atual": "resultado_entregue",
+    "estado_atual": "em_revisao",
     "proximo_estado": "em_revisao",
     "porque": "entrega aguardando parecer de merito; fechar o que ja foi feito vem antes de comecar o proximo",
     "ator": "sub-orq1209-b",
@@ -96,16 +92,8 @@
       "criterio": "as que nomeiam a tarefa no titulo primeiro, depois as declaradas em 'papel_alvo' e por fim as por mencao; ID crescente dentro de cada grupo. Teto de 12",
       "como_ver_todas": "node research/ferramentas/oportunidades.js listar --papel-alvo revisor-critico --estado aberta"
     },
-    "reserva_recusada": {
-      "codigo": "PROPOSTAS_PENDENTES",
-      "estado_alvo": "em_revisao",
-      "motivo": "5 proposta(s) sem decisao em research/tarefas/T-327/outbox/propostas.md. Rode 'node research/ferramentas/propor.js confirmar --task-dir C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-327 --ator <voce>' antes de revisar."
-    }
+    "lease_veredito_token": "b86af07c-61e7-46d0-9253-ca6d21de1bf5",
+    "lease_veredito_expira_em": "2026-12-10T14:50:14.550Z"
   },
-  "recusadas": [
-    {
-      "id": "T-327",
-      "motivo": "reserva de 'em_revisao' recusada (PROPOSTAS_PENDENTES): 5 proposta(s) sem decisao em research/tarefas/T-327/outbox/propostas.md. Rode 'node research/ferramentas/propor.js confirmar --task-dir C:\\Users\\guilh\\projects\\javascript\\primos\\research\\tarefas\\T-327 --ator <voce>' antes de revisar."
-    }
-  ]
+  "recusadas": []
 }

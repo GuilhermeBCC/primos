@@ -1,0 +1,150 @@
+diff --git a/research/testes/guardas-superficie.test.js b/research/testes/guardas-superficie.test.js
+index e93f5da5..6e9b6e9e 100644
+--- a/research/testes/guardas-superficie.test.js
++++ b/research/testes/guardas-superficie.test.js
+@@ -54,10 +54,10 @@ function montar() {
+   w("research/tarefas/T-777/eventos/000003-tarefa-transicao.md",
+     "---\ntarefa_id: T-777\ntipo_evento: tarefa.transicao\nestado_anterior: contexto_pendente\nestado_destino: montando_contexto\nator: cientifico-T777-s1\n---\n\n# e\n");
+   const txt = "texto integral externo\n";
+-  w("fontes-t777/a.txt", txt);
+-  const sc = sidecar("fontes-t777/a.txt", txt);
+-  w("fontes-t777/a.txt.meta.md", sc);
+-  w("fontes-t777/a.txt.meta.log.md", log("fontes-t777/a.txt.meta.md", [linhaLog(1, "agente-cientifico", "T-777", "criacao", "sidecar criado com a copia na etapa 0", sha(sc).slice(0, 12))]));
++  w("fontes/fontes-t777/a.txt", txt);
++  const sc = sidecar("fontes/fontes-t777/a.txt", txt);
++  w("fontes/fontes-t777/a.txt.meta.md", sc);
++  w("fontes/fontes-t777/a.txt.meta.log.md", log("fontes/fontes-t777/a.txt.meta.md", [linhaLog(1, "agente-cientifico", "T-777", "criacao", "sidecar criado com a copia na etapa 0", sha(sc).slice(0, 12))]));
+   // (c) artigo com nota e historico em ordem
+   const antes = "\\section{A}\ntexto\n";
+   const nota = "% --- nota datada T-900 / OP-900 (2026-10-12) ---\n\\paragraph{Nota} interna\n% --- fim da nota datada T-900 ---\n";
+@@ -134,11 +134,11 @@ function registrar() {
+ 
+   // ---- (b) fontes-tNNN ---------------------------------------------------------------
+   test("T-242 (b): raiz fontes-tNNN sem tarefa NNN reprova", com((f) => {
+-    const txt = "x\n"; f.w("fontes-t888/b.txt", txt);
+-    const sc = sidecar("fontes-t888/b.txt", txt, { tarefa_id: "T-888" });
+-    f.w("fontes-t888/b.txt.meta.md", sc);
+-    f.w("fontes-t888/b.txt.meta.log.md", log("fontes-t888/b.txt.meta.md", [linhaLog(1, "agente-cientifico", "T-888", "criacao", "sidecar criado com a copia", sha(sc).slice(0, 12))]));
+-    acusa(f.issues(), "fontes-t888/: sem tarefa T-888");
++    const txt = "x\n"; f.w("fontes/fontes-t888/b.txt", txt);
++    const sc = sidecar("fontes/fontes-t888/b.txt", txt, { tarefa_id: "T-888" });
++    f.w("fontes/fontes-t888/b.txt.meta.md", sc);
++    f.w("fontes/fontes-t888/b.txt.meta.log.md", log("fontes/fontes-t888/b.txt.meta.md", [linhaLog(1, "agente-cientifico", "T-888", "criacao", "sidecar criado com a copia", sha(sc).slice(0, 12))]));
++    acusa(f.issues(), "fontes/fontes-t888/: sem tarefa T-888");
+   }));
+ 
+   test("T-242 (b): tarefa NNN sem evento de entrada em montando_contexto reprova", com((f) => {
+@@ -148,70 +148,75 @@ function registrar() {
+ 
+   test("T-242 (b): sidecar de ator que nao montou a tarefa da raiz reprova", com((f) => {
+     const txt = "texto integral externo\n";
+-    const sc = sidecar("fontes-t777/a.txt", txt, { ator: "cientifico-T231-s1" });
+-    f.w("fontes-t777/a.txt.meta.md", sc);
+-    f.w("fontes-t777/a.txt.meta.log.md", log("fontes-t777/a.txt.meta.md", [linhaLog(1, "agente-cientifico", "T-231", "criacao", "sidecar criado com a copia", sha(sc).slice(0, 12))]));
++    const sc = sidecar("fontes/fontes-t777/a.txt", txt, { ator: "cientifico-T231-s1" });
++    f.w("fontes/fontes-t777/a.txt.meta.md", sc);
++    f.w("fontes/fontes-t777/a.txt.meta.log.md", log("fontes/fontes-t777/a.txt.meta.md", [linhaLog(1, "agente-cientifico", "T-231", "criacao", "sidecar criado com a copia", sha(sc).slice(0, 12))]));
+     acusa(f.issues(), "criada por ator diferente da tarefa da raiz");
+   }));
+ 
+   test("T-242 (b): tarefa_id do sidecar diferente da raiz reprova (tarefa posterior em raiz alheia)", com((f) => {
+     const txt = "texto integral externo\n";
+-    const sc = sidecar("fontes-t777/a.txt", txt, { tarefa_id: "T-778" });
+-    f.w("fontes-t777/a.txt.meta.md", sc);
+-    f.w("fontes-t777/a.txt.meta.log.md", log("fontes-t777/a.txt.meta.md", [linhaLog(1, "agente-cientifico", "T-778", "criacao", "sidecar criado com a copia", sha(sc).slice(0, 12))]));
++    const sc = sidecar("fontes/fontes-t777/a.txt", txt, { tarefa_id: "T-778" });
++    f.w("fontes/fontes-t777/a.txt.meta.md", sc);
++    f.w("fontes/fontes-t777/a.txt.meta.log.md", log("fontes/fontes-t777/a.txt.meta.md", [linhaLog(1, "agente-cientifico", "T-778", "criacao", "sidecar criado com a copia", sha(sc).slice(0, 12))]));
+     acusa(f.issues(), "difere da tarefa dona da raiz");
+   }));
+ 
+   test("T-242 (b): copia que nao e verbatim do sidecar reprova (bytes e tamanho)", com((f) => {
+-    f.w("fontes-t777/a.txt", "texto integral externo, EDITADO\n");
++    f.w("fontes/fontes-t777/a.txt", "texto integral externo, EDITADO\n");
+     const achados = f.issues();
+     acusa(achados, "a copia nao e verbatim do sidecar");
+     acusa(achados, "'alvo_bytes'");
+   }));
+ 
+   test("T-242 (b): script, saida e extrato sem sidecar na raiz reprovam", com((f) => {
+-    f.w("fontes-t777/scripts/excerto.js", "// script do projeto\n");
+-    f.w("fontes-t777/portao/saida.json", "{}\n");
++    f.w("fontes/fontes-t777/scripts/excerto.js", "// script do projeto\n");
++    f.w("fontes/fontes-t777/portao/saida.json", "{}\n");
+     const achados = f.issues();
+-    acusa(achados, "fontes-t777/scripts/excerto.js: arquivo sem sidecar");
+-    acusa(achados, "fontes-t777/portao/saida.json: arquivo sem sidecar");
++    acusa(achados, "fontes/fontes-t777/scripts/excerto.js: arquivo sem sidecar");
++    acusa(achados, "fontes/fontes-t777/portao/saida.json: arquivo sem sidecar");
+   }));
+ 
+   test("T-242 (b): fonte_referencia ausente ou que nao e URL nem git show de 40 hex reprova", com((f) => {
+     const txt = "texto integral externo\n";
+     for (const [extra, trecho] of [[{ fonte_referencia: undefined }, "sem 'fonte_referencia'"], [{ fonte_referencia: '"git show HEAD:legacy/x"' }, "nao e URL nem 'git show"], [{ fonte_referencia: '"visto num site"' }, "nao e URL nem 'git show"]]) {
+-      const sc = sidecar("fontes-t777/a.txt", txt, extra);
+-      f.w("fontes-t777/a.txt.meta.md", sc);
+-      f.w("fontes-t777/a.txt.meta.log.md", log("fontes-t777/a.txt.meta.md", [linhaLog(1, "agente-cientifico", "T-777", "criacao", "sidecar criado com a copia", sha(sc).slice(0, 12))]));
++      const sc = sidecar("fontes/fontes-t777/a.txt", txt, extra);
++      f.w("fontes/fontes-t777/a.txt.meta.md", sc);
++      f.w("fontes/fontes-t777/a.txt.meta.log.md", log("fontes/fontes-t777/a.txt.meta.md", [linhaLog(1, "agente-cientifico", "T-777", "criacao", "sidecar criado com a copia", sha(sc).slice(0, 12))]));
+       acusa(f.issues(), trecho);
+     }
+-    const ok = sidecar("fontes-t777/a.txt", txt, { fonte_referencia: `"git show ${"a".repeat(40)}:legacy/brain/README.md (commit ${"a".repeat(40)})"` });
+-    f.w("fontes-t777/a.txt.meta.md", ok);
+-    f.w("fontes-t777/a.txt.meta.log.md", log("fontes-t777/a.txt.meta.md", [linhaLog(1, "agente-cientifico", "T-777", "criacao", "sidecar criado com a copia", sha(ok).slice(0, 12))]));
++    const ok = sidecar("fontes/fontes-t777/a.txt", txt, { fonte_referencia: `"git show ${"a".repeat(40)}:legacy/brain/README.md (commit ${"a".repeat(40)})"` });
++    f.w("fontes/fontes-t777/a.txt.meta.md", ok);
++    f.w("fontes/fontes-t777/a.txt.meta.log.md", log("fontes/fontes-t777/a.txt.meta.md", [linhaLog(1, "agente-cientifico", "T-777", "criacao", "sidecar criado com a copia", sha(ok).slice(0, 12))]));
+     assert.deepEqual(f.issues(), []);
+   }));
+ 
+   test("T-242 (b): sidecar editado depois do historico (troca de alvo_sha256) reprova; correcao e proibida", com((f) => {
+-    f.w("fontes-t777/a.txt", "texto trocado\n");
+-    const sc = f.r("fontes-t777/a.txt.meta.md").replace(/alvo_sha256: .*/, `alvo_sha256: ${sha("texto trocado\n")}`).replace(/alvo_bytes: .*/, `alvo_bytes: ${Buffer.byteLength("texto trocado\n")}`);
+-    f.w("fontes-t777/a.txt.meta.md", sc);
++    f.w("fontes/fontes-t777/a.txt", "texto trocado\n");
++    const sc = f.r("fontes/fontes-t777/a.txt.meta.md").replace(/alvo_sha256: .*/, `alvo_sha256: ${sha("texto trocado\n")}`).replace(/alvo_bytes: .*/, `alvo_bytes: ${Buffer.byteLength("texto trocado\n")}`);
++    f.w("fontes/fontes-t777/a.txt.meta.md", sc);
+     acusa(f.issues(), "o sidecar mudou depois da ultima entrada do historico");
+-    const antigo = f.r("fontes-t777/a.txt.meta.log.md").trimEnd();
+-    f.w("fontes-t777/a.txt.meta.log.md", `${antigo}\n${linhaLog(2, "agente-cientifico", "T-777", "correcao", "troca a copia por outra versao", sha(sc).slice(0, 12))}\n`);
++    const antigo = f.r("fontes/fontes-t777/a.txt.meta.log.md").trimEnd();
++    f.w("fontes/fontes-t777/a.txt.meta.log.md", `${antigo}\n${linhaLog(2, "agente-cientifico", "T-777", "correcao", "troca a copia por outra versao", sha(sc).slice(0, 12))}\n`);
+     acusa(f.issues(), "entrada 'correcao' num sidecar");
+   }));
+ 
+   test("T-242 (b): fontes-t225 e excecao historica nomeada; outra raiz de mesmo padrao nao e", com((f) => {
+-    f.w("fontes-t225/scripts/excerto.js", "// misto, como o precedente\n");
++    f.w("fontes/fontes-t225/scripts/excerto.js", "// misto, como o precedente\n");
+     assert.deepEqual(f.issues(), []);
+-    f.w("fontes-t226/scripts/excerto.js", "// nao e excecao\n");
+-    acusa(f.issues(), "fontes-t226/");
++    f.w("fontes/fontes-t226/scripts/excerto.js", "// nao e excecao\n");
++    acusa(f.issues(), "fontes/fontes-t226/");
+     assert(g.EXCECOES_FONTES_T.has("fontes-t225") && g.EXCECOES_FONTES_T.size === 1);
+   }));
+ 
+-  test("T-242 (b): diretorio que nao e fontes-tNNN nao e varrido", com((f) => {
+-    f.w("fontes-txyz/solto.txt", "x\n"); f.w("outra/solto.txt", "x\n");
+-    assert.deepEqual(f.issues(), []);
++  // T-328: antes o diretorio fora do padrao era IGNORADO; agora `fontes/<outra-coisa>/` e `fontes-tNNN/` na raiz reprovam (a guarda nao
++  // varre os arquivos dele, mas acusa a pasta). Fora de `fontes/`, pasta qualquer continua sem guarda.
++  test("T-242/T-328 (b): diretorio que nao e fontes-tNNN nao e varrido, mas e acusado sob fontes/", com((f) => {
++    f.w("fontes/fontes-txyz/solto.txt", "x\n"); f.w("outra/solto.txt", "x\n");
++    const achados = f.issues();
++    assert.equal(achados.length, 1, JSON.stringify(achados));
++    acusa(achados, "fontes/fontes-txyz/: fora do padrao");
++    assert(!achados.some((i) => i.includes("solto.txt")));
+   }));
+ 
+   // ---- (c) artigos/ ------------------------------------------------------------------
+@@ -256,6 +261,9 @@ function registrar() {
+       fs.mkdirSync(path.join(f.root, "research/ferramentas"), { recursive: true });
+       fs.copyFileSync(path.join(__dirname, "..", "ferramentas", `${n}.js`), path.join(f.root, "research/ferramentas", `${n}.js`));
+     }
++    // T-328: `guardas-superficie.js` resolve o padrao das raizes de fonte por lib/legado.js.
++    fs.mkdirSync(path.join(f.root, "lib"), { recursive: true });
++    fs.copyFileSync(path.join(__dirname, "..", "..", "lib", "legado.js"), path.join(f.root, "lib", "legado.js"));
+     const { spawnSync } = require("node:child_process");
+     const exec = () => spawnSync(process.execPath, [path.join(f.root, "research/ferramentas/guardas-superficie.js")], { encoding: "utf8" });
+     const ok = exec(); assert.equal(ok.status, 0, ok.stderr); assert.match(ok.stdout, /\[SUPERFICIES\] PASSOU/);

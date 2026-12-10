@@ -1,0 +1,12 @@
+diff --git a/test/run.js b/test/run.js
+index 02a749b6..ccb96a78 100644
+--- a/test/run.js
++++ b/test/run.js
+@@ -32,6 +32,7 @@ const ARQUIVOS = [
+   "research/testes/linhagem-rotulo.test.js",
+   "research/testes/aresta-contexto-pronto-executando.test.js",
+   "research/testes/fontes-externas-raiz.test.js",
++  "research/testes/fontes-raiz-t328.test.js",
+   "research/testes/guardas-superficie.test.js",
+   "research/testes/claims-nativos.test.js",
+   "research/testes/frente-cientifica.test.js",

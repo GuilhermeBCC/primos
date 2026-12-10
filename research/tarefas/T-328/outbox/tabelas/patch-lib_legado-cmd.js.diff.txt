@@ -1,0 +1,13 @@
+diff --git a/lib/legado-cmd.js b/lib/legado-cmd.js
+index 3fa72d82..34af1146 100644
+--- a/lib/legado-cmd.js
++++ b/lib/legado-cmd.js
+@@ -38,7 +38,7 @@ if (!fs.existsSync(alvoAbs)) {
+     console.error("sairam junto com ela. Isso e esperado, nao e regressao — ver `OP-414`.");
+     console.error("");
+     console.error("O que sobreviveu, e onde:");
+-    console.error("  - as 547 origens declaradas no manifesto: `fontes-legadas/`, byte a byte");
++    console.error("  - as 547 origens declaradas no manifesto: `fontes/fontes-legadas/`, byte a byte");
+     console.error("  - REGISTRY, ROADMAP, STATE e RETRACTIONS: `research/linhagens/src/`");
+     console.error("  - o conteudo rastreado: recuperavel por `git show <commit>:<caminho>`");
+   } else {

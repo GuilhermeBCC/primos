@@ -1,0 +1,24 @@
+diff --git a/research/ferramentas/indexar-corpus.js b/research/ferramentas/indexar-corpus.js
+index d2f97697..b445445a 100644
+--- a/research/ferramentas/indexar-corpus.js
++++ b/research/ferramentas/indexar-corpus.js
+@@ -44,6 +44,10 @@ const crypto = require("node:crypto");
+ 
+ const RAIZ = path.resolve(__dirname, "..", "..");
+ const piloto = require(path.join(RAIZ, "research/ferramentas/rag-piloto.js"));
++// T-328: a copia preservada do legado mora em `fontes/fontes-legadas` (morada anterior: `fontes-legadas`, numa arvore ainda nao
++// movida). A lista abaixo usa a que EXISTE: `visitar` ignora diretorio ausente em silencio, e a raiz errada tiraria o legado do indice.
++const { RAIZES_PRESERVADAS } = require(path.join(RAIZ, "lib/legado.js"));
++const RAIZ_PRESERVADA = RAIZES_PRESERVADAS.find((r) => fs.existsSync(path.join(RAIZ, ...r.split("/")))) || RAIZES_PRESERVADAS[0];
+ 
+ const DIRETORIO_INDICE = path.join(RAIZ, ".rag");
+ const MODELO = process.env.RAG_EMBED_MODEL || "qwen3-embedding:0.6b";
+@@ -64,7 +68,7 @@ const DIRETORIOS = [
+   // o corpus de precedencia, que e o objeto de OP-602
+   "research/evidencias", "research/oportunidades", "research/revisoes",
+   "research/labs", "research/entregas", "research/zeladoria", "research/projecoes",
+-  "research/migracao", "research/contexto", "artigos", "fontes-legadas",
++  "research/migracao", "research/contexto", "artigos", RAIZ_PRESERVADA,
+ ];
+ // `research/linhagens` FICA DE FORA, e ISTO RESPONDE A PERGUNTA QUE OP-602 DECLAROU NAO
+ // PODER RESPONDER ("incluir ou nao research/linhagens (1.096) e decisao com dado que eu nao

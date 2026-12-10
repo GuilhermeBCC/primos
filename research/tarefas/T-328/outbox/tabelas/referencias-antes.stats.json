@@ -1,0 +1,52 @@
+{
+  "raiz": "C:\\Users\\guilh\\AppData\\Local\\Temp\\claude\\s\\093737719957\\scratchpad\\t328-ensaio\\antes",
+  "arquivos_varridos": 30611,
+  "arquivos_ignorados_binario_ext": 114,
+  "arquivos_ignorados_nao_utf8": 4,
+  "arquivos_ignorados_grandes": 0,
+  "citacoes_total": 286473,
+  "citacoes_ancoradas": 285967,
+  "citacoes_aninhadas": 506,
+  "arquivos_com_citacao": 4188,
+  "citacoes_ancoradas_forma_antiga": 285957,
+  "citacoes_ancoradas_forma_nova": 10,
+  "ancoradas_existe_literal": 283279,
+  "ancoradas_resolve_compat": 283279,
+  "ancoradas_nao_resolve_compat": 2688,
+  "ancoradas_wikilink": 130,
+  "ancoradas_wikilink_resolve_compat": 115,
+  "por_superficie_ancoradas": {
+    "fora-de-research": 22,
+    "codigo": 204,
+    "dentro-de-fontes": 493,
+    "historico-log": 182,
+    "research-outros": 168,
+    "linhagem": 549,
+    "ledger-propriedade": 637,
+    "oportunidade": 424,
+    "parecer-revisao": 233,
+    "historico-tarefa-bundle-ou-evento": 250975,
+    "tarefa-outras": 32080
+  },
+  "por_superficie_ancoradas_nao_resolve_literal": {
+    "fora-de-research": 1,
+    "codigo": 115,
+    "research-outros": 10,
+    "ledger-propriedade": 1,
+    "oportunidade": 20,
+    "parecer-revisao": 16,
+    "historico-tarefa-bundle-ou-evento": 1679,
+    "tarefa-outras": 846
+  },
+  "por_superficie_ancoradas_nao_resolve_compat": {
+    "fora-de-research": 1,
+    "codigo": 115,
+    "research-outros": 10,
+    "ledger-propriedade": 1,
+    "oportunidade": 20,
+    "parecer-revisao": 16,
+    "historico-tarefa-bundle-ou-evento": 1679,
+    "tarefa-outras": 846
+  },
+  "aninhadas_existe_literal": 267
+}

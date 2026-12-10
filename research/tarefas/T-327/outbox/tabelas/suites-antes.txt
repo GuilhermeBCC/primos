@@ -1,0 +1,6 @@
+oportunidades-saida-sem-desfecho exit=0 1s ℹ tests 3 ℹ pass 3 ℹ fail 0 ℹ cancelled 0 ℹ skipped 0 
+oportunidades-faixa-falhou-cancelada exit=0 2s ℹ tests 6 ℹ pass 6 ℹ fail 0 ℹ cancelled 0 ℹ skipped 0 
+planejar exit=0 0s ℹ tests 4 ℹ pass 4 ℹ fail 0 ℹ cancelled 0 ℹ skipped 0 
+painel exit=0 2s ℹ tests 36 ℹ pass 36 ℹ fail 0 ℹ cancelled 0 ℹ skipped 0 
+operacao exit=0 57s ℹ tests 201 ℹ pass 201 ℹ fail 0 ℹ cancelled 0 ℹ skipped 0 
+FIM

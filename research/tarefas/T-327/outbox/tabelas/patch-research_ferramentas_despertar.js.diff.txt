@@ -1,0 +1,42 @@
+diff --git a/research/ferramentas/despertar.js b/research/ferramentas/despertar.js
+index ff3a93d..5c72bf0 100644
+--- a/research/ferramentas/despertar.js
++++ b/research/ferramentas/despertar.js
+@@ -5,7 +5,7 @@
+ // estado_documental: ativo
+ // autoria: Guilherme Farias Lima
+ // criado_em: 2026-08-11
+-// atualizado_em: 2026-09-24
++// atualizado_em: 2026-12-09
+ "use strict";
+ 
+ // Ponto de entrada do fluxo. Responde a UMA pergunta: "acordei — o que eu faco agora?"
+@@ -688,8 +688,8 @@ function congelamentoPesquisaAtivo(tarefasRoot) {
+ // oportunidade que JA estava `encerrada`, e o degrau das bloqueadas servia `bloqueadas[0]`
+ // — a primeira por ordem de diretorio, sempre a mesma — com um `porque` generico que nao
+ // dizia se a causa ainda existia. O bloqueio caiu quando a OP que o justificou fechou
+-// (`encerrada`) ou foi rejeitada (`recusada`); `aberta`, `aceita`, `em_tarefa` e `sem_desfecho`
+-// ainda prendem, mesmo que so a primeira seja barrada pelo portao BLOQUEIO_AINDA_ABERTO de
++// (`encerrada`), foi rejeitada (`recusada`) ou foi arquivada por obsolescencia (`arquivada`,
++// T-327); `aberta`, `aceita`, `em_tarefa` e `sem_desfecho` ainda prendem, mesmo que so a primeira seja barrada pelo portao BLOQUEIO_AINDA_ABERTO de
+ // `tarefas.js` (OP-418). A leitura do estado e a de `oportunidadeDoUltimoBloqueio`, que
+ // `tarefas.js` ja exporta; a raiz e resolvida contra PROJECT_ROOT, a MESMA convencao de
+ // `congelamentoPesquisaAtivo` logo acima, para que o degrau nao tenha duas ideias de onde
+@@ -703,7 +703,16 @@ function congelamentoPesquisaAtivo(tarefasRoot) {
+ // consertou para `aceita` e `em_tarefa`. O que MUDA em relacao a `em_tarefa` nao e a dureza do
+ // bloqueio: e a frase que o explica, em `porqueDaBloqueada` — la "tem tarefa a caminho ou em
+ // curso" seria falsa, e este estado ganha ramo proprio.
+-const ESTADOS_DE_BLOQUEIO_CAIDO = new Set(["encerrada", "recusada"]);
++//
++// T-327 / `DEC-016`: `arquivada` ENTRA neste conjunto, no mesmo lado de `recusada`, e a razao e a
++// inversa da de `sem_desfecho`. `arquivada` afirma que o alvo ou a premissa da OP deixou de
++// existir ou foi superada (`aceita -> arquivada`, ato do planejador com motivo escrito), e e
++// terminal: nao ha aresta de volta. Uma tarefa que esperava a OP nao tem mais o que esperar, e a
++// frase de `porqueDaBloqueada` para a causa caida ("reabrir ... ou cancelar/decompor se a premissa
++// mudou") e exatamente o que o diretor decide. `arquivada` fora deste conjunto prenderia a tarefa
++// em `bloqueada` por uma OP que ninguem vai resolver: o portao BLOQUEIO_AINDA_ABERTO nao a barra
++// (so barra `aberta`), mas o degrau a serviria como bloqueio vivo para sempre.
++const ESTADOS_DE_BLOQUEIO_CAIDO = new Set(["encerrada", "recusada", "arquivada"]);
+ // Z-035 (achado maior de RC-T-146): `caiu` olhava so a ULTIMA oportunidade, e o portao
+ // BLOQUEIO_AINDA_ABERTO de tarefas.js olha TODAS as causas de bloqueio da tarefa. Uma tarefa
+ // bloqueada por OP-A (aberta), superada, e depois por OP-B (encerrada) era servida como "o

@@ -1,0 +1,37 @@
+---
+id: T-328
+tipo_documento: operacao.tarefa
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+tarefa_id: T-328
+estado_operacional: montando_contexto
+papel: agente-cientifico
+classe: plataforma
+prioridade: 2
+criterio_de_morte: A tarefa falha se ocorrer qualquer uma destas, medida por comando reproduzivel em copia descartavel (gatilho observavel apenas): (1) algum arquivo de fontes-tNNN/ ou fontes-legadas/ muda de sha256 ou some depois do movimento (`sha256sum` de todos os arquivos antes e depois, comparados por caminho relativo; denominador declarado); (2) `node research/ferramentas/validar.js`, `npm run research:superficies`, `npm run research:testes-quorum` ou `npm test` passam a ter erro que nao tinham antes do patch; (3) wikilink, `origem_legada` do ledger ou caminho citado em acervo vivo ou historico pelo nome antigo (fontes-legadas/..., fontes-tNNN/...) deixa de resolver e a validacao nao o reconhece por compatibilidade; (4) a catraca normativa reprova AGENTS.md, ou passa com ancora de §4 que exige menos que a anterior, ou algum texto das quatro condicoes da §2.5 ou da lista da §2.12 muda; (5) `montar-contexto.js` recusa fonte valida em fontes/fontes-tNNN/ com sidecar, ou aceita raiz fora do padrao (fontes/lixo/, fontes/t999/) — fixtures positiva e negativa, a negativa vista vermelha antes do patch; (6) a excecao historica fontes-t225 deixa de ser nomeada ou passa a valer por analogia para outra raiz; (7) a entrega depende de reescrever registro historico datado (research/tarefas/**/bundle, eventos/, pareceres) ou de editar conteudo dentro de fontes-*.
+criado_em: 2026-12-10T00:16:29.612Z
+atualizado_em: 2026-12-10T00:26:59.393Z
+---
+
+# T-328 — Mover as raizes fontes-tNNN/ e fontes-legadas/ para fontes/ sem quebrar a resolucao de caminho (pedido do dono, 2026-12-09)
+
+## Objetivo
+
+Tirar da raiz do repositorio as sete pastas fontes-tNNN/ (fontes-t225, t270, t271, t275, t282, t310, t320) e a fontes-legadas/, movendo-as para uma pasta unica fontes/, com os nomes internos preservados: fontes/fontes-t225/, ..., fontes/fontes-t320/ e fontes/fontes-legadas/. Nomes preservados de proposito: toda mencao historica a fontes-tNNN/x ou fontes-legadas/x passa a ser sufixo do caminho novo, o que permite resolver caminho antigo por compatibilidade sem reescrever registro datado (AGENTS.md §2.4). Pedido direto do dono em chat, 2026-12-09 ("precisa colocar essas pastas em uma pasta de fontes"), que reverte a decisao do arquiteto de 2026-12-08 de deixa-las na raiz (README.md §5, Z-115). Tarefa de PLATAFORMA: mexe em ferramentas do fluxo e em texto de norma de nivel 3.
+
+## Instrucoes
+
+DEPENDENCIA DE ORDEM: so comece (montagem do bundle) depois que T-326 estiver `concluida`: as duas mexem em research/ferramentas/validar.js e a base do patch tem de ser a de T-326. Confira com `node research/ferramentas/tarefas.js` antes de montar.
+
+MEDIR ANTES DE DESENHAR (todo numero com o comando que o produziu, AGENTS.md §2.10). Referencias de partida, medidas pelo arquiteto em 2026-12-09 com `git grep -n -E "fontes-legadas|fontes-t(\d|NNN|\[)|RAIZ_FONTE|RAIZ_COPIA" -- "*.js" ":!research/tarefas" ":!fontes-*"`: codigo vivo que cita as raizes em research/ferramentas/{guardas-superficie,montar-contexto,validar,catraca-normativa,propor,indexar-corpus,sobrepor-nota,auditar-escala,painel/servidor}.js, lib/legado.js, lib/legado-cmd.js e brain.js; e `git grep -l` mostra que 2980 arquivos de research/tarefas, 549 de research/linhagens, 209 de research/oportunidades e 101 de research/revisoes citam as raizes pelo nome antigo. Refaca essas medicoes (podem ter mudado) e declare o denominador.
+
+DESENHO (o executor decide e justifica; o critico pode reverter):
+(a) Resolucao por compatibilidade. Registro historico datado (research/tarefas/**, bundles congelados, eventos encadeados por hash, pareceres, oportunidades) NAO se reescreve. Caminho antigo fontes-tNNN/... ou fontes-legadas/... citado por wikilink, por ledger (research/migracao/propriedade.md, linhagens) ou por manifesto tem de continuar resolvendo: um ponto unico de resolucao (por exemplo estender lib/legado.js, que ja e o ponto unico da raiz legada, e reaproveitar no validar.js e nas demais ferramentas) tenta o caminho como esta e, se nao existe, tenta com o prefixo fontes/.
+(b) Caminho NOVO: toda ferramenta que CRIA ou RECONHECE raiz de copia congelada passa a exigir o padrao fontes/fontes-tNNN/ (regex ancorada: so esse padrao e reconhecido, FLUXO.md §10, e fontes/<outra-coisa>/ continua recusado; a excecao historica fontes-t225 continua nomeada e nao se estende). relativoLegado, que GRAVA caminho no ledger e em dossie, grava o caminho novo daqui em diante; meca se o ledger existente precisa mudar (digests e logs) e prefira NAO reescrever linha existente: resolva em tempo de execucao.
+(c) Texto de norma: AGENTS.md §4 e FLUXO.md §10 e §11 passam a dizer fontes/fontes-legadas/ e fontes/fontes-tNNN/. AGENTS.md e nivel 3 (a ancora `agents-4-fontes-legadas` de research/ferramentas/catraca-normativa.js guarda o texto de §4): a ancora e o teste catraca-normativa.test.js (tambem nivel 3) acompanham o novo texto EXATO, sem afrouxar nenhuma das quatro condicoes da §2.5 nem a lista da §2.12, e a mudanca segue o rito (3 linhagens: executor, critico, integrador de rotulos distintos; a catraca roda em `concluida` e no preflight). Se o texto novo de uma ancora ficar menos exigente que o antigo, e falha: revertir.
+(d) Movimento. O executor so escreve na outbox: produz o plano e um script deterministico de movimento (git mv por raiz, sem tocar conteudo) mais os patches das ferramentas, e ENSAIA tudo em copia descartavel do repositorio no scratchpad (sem node_modules/.git/.lake). Quem instala e move na arvore real e o integrador, depois do parecer. Preservacao de bytes: sha256 de todo arquivo de fontes-* antes e depois (fontes-legadas deve manter os 547 declarados e o conteudo identico; cada fontes-tNNN o mesmo conjunto), e `git diff -M --stat` do movimento so com renomes.
+(e) Documentacao viva: README.md §5 e §8, docs/historico/README.md (tabela de caminhos antigos), research/zeladoria/Z-115 (a parte que diz que as fontes nao se movem) e a memoria do projeto fora do repositorio NAO sao do executor; o integrador atualiza README.md e docs/historico/README.md e registra o historico de cada arquivo sob research/ que mudar.
+
+LIMITES: nao toque em T-323, T-324, T-325 nem em tarefas em curso; nao reescreva research/tarefas/*/bundle, eventos/, nem manifestos congelados; nao mude o conteudo de nenhum arquivo dentro de fontes-*; fontes-t225 e a excecao historica e continua. Se algum teste de preflight exigir a raiz antiga (guardas-superficie.js le diretorios de primeiro nivel da raiz), o conserto e a nova raiz fontes/, nao relaxar a guarda.
+
+ACEITACAO: na arvore ensaiada depois do movimento, `node research/ferramentas/validar.js` tem o mesmo numero de erros que antes (0) e nenhum aviso novo de link quebrado; `npm run research:superficies` passa e ainda reprova uma raiz fora do padrao (fixture); `node research/ferramentas/montar-contexto.js` aceita uma fonte em fontes/fontes-tNNN/ com sidecar e recusa fontes/lixo/; os testes de quorum passam; `npm test` passa; e a resolucao do caminho antigo funciona para pelo menos uma amostra de cada superficie (wikilink em linhagem, `origem_legada` do ledger, caminho citado em oportunidade). O resultado declara o limite: o que a resolucao por compatibilidade NAO cobre.

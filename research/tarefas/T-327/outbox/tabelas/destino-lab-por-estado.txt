@@ -1,0 +1,8 @@
+$ grep -l -E "^destino: lab" research/oportunidades/OP-*.md | grep -v "\.log\.md" | while read f; do grep -m1 -E "^estado:" "$f"; done | sort | uniq -c
+(motor: grep (GNU grep) 3.0; arquivos OP-*.md sem .log.md varridos: 1078; controle positivo: a mesma varredura com ^estado: aceita devolve 224 arquivos)
+     23 estado: aberta
+      3 estado: aceita
+      1 estado: em_tarefa
+     11 estado: encerrada
+      1 estado: recusada
+      1 estado: sem_desfecho

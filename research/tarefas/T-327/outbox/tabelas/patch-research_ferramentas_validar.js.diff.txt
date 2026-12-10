@@ -1,0 +1,38 @@
+diff --git a/research/ferramentas/validar.js b/research/ferramentas/validar.js
+index a6daefe..4786fb4 100644
+--- a/research/ferramentas/validar.js
++++ b/research/ferramentas/validar.js
+@@ -4,7 +4,7 @@
+ // estado_documental: ativo
+ // autoria: Guilherme Farias Lima
+ // criado_em: 2026-08-04
+-// atualizado_em: 2026-12-08
++// atualizado_em: 2026-12-09
+ "use strict";
+ 
+ const crypto = require("node:crypto");
+@@ -362,7 +362,8 @@ const HISTORY_CHANGE_TYPES = new Set([
+ const OPPORTUNITY_TYPES = new Set(["pesquisa", "defeito", "registro"]);
+ // `sem_desfecho` (DEC-006, instalado por T-170): a tarefa derivada terminou e nada resolveu a
+ // oportunidade. Fica na ordem entre `em_tarefa`, de onde vem, e as duas que fecham o item.
+-const OPPORTUNITY_STATES = new Set(["aberta", "aceita", "em_tarefa", "sem_desfecho", "recusada", "encerrada"]);
++// `arquivada` (DEC-016, T-327): a OP `aceita` cujo alvo ou premissa deixou de existir; terminal.
++const OPPORTUNITY_STATES = new Set(["aberta", "aceita", "em_tarefa", "sem_desfecho", "recusada", "arquivada", "encerrada"]);
+ 
+ function shortDigest(filePath) {
+   return crypto.createHash("sha256").update(fs.readFileSync(filePath)).digest("hex").slice(0, 12);
+@@ -412,6 +413,14 @@ function validateOpportunity(metadata, body, file, projectRoot, issues) {
+   if (metadata.estado === "recusada" && (sectionBody(body, "Decis[aã]o") || "").length < 20) {
+     issues.push(`${label}: estado 'recusada' exige motivo escrito em '## Decisao'`);
+   }
++  // `arquivada` (DEC-016, T-327) cobra o mesmo motivo escrito, com UMA diferenca medida: o guarda de
++  // `recusada` acima mede o corpo da secao com o comentario-placeholder do template
++  // (`<!-- preenchido pelo planejador ... -->`, mais de 20 caracteres), entao a secao NAO preenchida
++  // ja o satisfaz. Aqui os comentarios HTML saem antes de medir, e o template intocado reprova.
++  // O guarda de `recusada` fica como esta: consertar o que ja existe nao e escopo de T-327.
++  if (metadata.estado === "arquivada" && (sectionBody(body, "Decis[aã]o") || "").replace(/<!--[\s\S]*?-->/g, "").trim().length < 20) {
++    issues.push(`${label}: estado 'arquivada' exige motivo escrito em '## Decisao' (comentario HTML do template nao conta)`);
++  }
+   // Simetrico ao par que ja existia: `recusada` aponta o motivo, `encerrada` aponta o artefato
+   // que a resolveu (schema linha 47), e `sem_desfecho` aponta a TAREFA que terminou sem
+   // resolver. Sem essa exigencia o rotulo seria uma afirmacao sem referente — que e o mesmo

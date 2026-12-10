@@ -1,0 +1,6 @@
+ℹ tests 633
+ℹ pass 623
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 10
+exit=0

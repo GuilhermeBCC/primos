@@ -1,0 +1,15 @@
+ℹ 5 comandos sanos aceitos, 5 perigosos recusados
+ℹ mutante recusado por: a implementacao nao acha o proprio termo atestado 'cabecalho'
+ℹ corpus veio de: ANEXO A do bundle de T-150
+ℹ Ollama nao alcancavel em http://127.0.0.1:11434; TODA a suite deste arquivo sera pulada — sem embedding real nao ha indexacao a medir, e stub e proibido pelo papel (§0.6, §3).
+ℹ fontes-t225/: 159 arquivos, 159 conferidos, 0 fora por digest de sidecar divergente do checkout
+ℹ OP-698 2026-12-10T00:32:14.620Z: CODIGO_SEM_INTERFACE preservou lease byte a byte e 6 eventos
+ℹ tests 621
+ℹ suites 0
+ℹ pass 611
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 10
+ℹ todo 0
+ℹ duration_ms 58920.1585
+exit=0

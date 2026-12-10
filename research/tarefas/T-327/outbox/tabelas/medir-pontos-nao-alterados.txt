@@ -1,0 +1,2 @@
+create --oportunidade OP arquivada: recusa OPORTUNIDADE_FORA_DA_FILA: OP-951 esta 'arquivada': a aresta arquivada -> em_tarefa nao existe em research/governanca/FLUXO.md secao 7; so aberta e aceita viram em_tar
+bloqueiosAbertos com causa arquivada: 0; com causa aberta (controle): 1

@@ -1,0 +1,289 @@
+✖ T-327: arquivada e estado canonico de oportunidade (1.173ms)
+✖ T-327: aceita -> arquivada grava estado, atualizado_em, ## Decisao e historico no mesmo ato (0.5217ms)
+✖ T-327: arquivar preserva o texto que ja estava em ## Decisao e as secoes seguintes, e cria a secao se faltar (0.2054ms)
+✖ T-327: arquivar em documento com fim de linha CRLF nao mistura LF e CRLF (0.1772ms)
+✖ T-327: so aceita vira arquivada; as outras seis origens recusam nomeando a aresta e a secao, sem tocar a OP (0.1853ms)
+✖ T-327: arquivar exige --papel planejador e --motivo de pelo menos 20 caracteres (0.1924ms)
+✖ T-327: arquivada e terminal: nenhum ato existente tira a OP dela (0.1431ms)
+✖ T-327: pela CLI, arquivar grava o ato, a fila ganha a secao Arquivadas e listar --estado arquivada acha a OP (296.6576ms)
+✖ T-327: validar.js aceita arquivada com motivo escrito em ## Decisao e reprova sem ele (18.0468ms)
+✖ T-327: o enum do schema, OPPORTUNITY_STATES e STATES andam juntos com arquivada (Par 6 de validar.js) (0.532ms)
+✖ T-327: OP arquivada nao e causa viva de bloqueio no despertar; OP aceita continua sendo (134.2411ms)
+✖ T-327: retrospectiva trata arquivada como terminal: nao aplicado, defeito vivo por classe e deduplicacao de emitir (1.3592ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 0
+ℹ fail 12
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 562.5479
+
+✖ failing tests:
+
+test at research\testes\oportunidades-arquivada.test.js:102:1
+✖ T-327: arquivada e estado canonico de oportunidade (1.173ms)
+  AssertionError [ERR_ASSERTION]: STATES de oportunidades.js tem de ter 'arquivada'
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\t327-mut\research\testes\oportunidades-arquivada.test.js:103:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at research\testes\oportunidades-arquivada.test.js:109:1
+✖ T-327: aceita -> arquivada grava estado, atualizado_em, ## Decisao e historico no mesmo ato (0.5217ms)
+  AssertionError [ERR_ASSERTION]: oportunidades.js tem de exportar arquivarOportunidade (aresta aceita -> arquivada, DEC-016)
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at exigirFuncao (C:\Users\guilh\AppData\Local\Temp\t327-mut\research\testes\oportunidades-arquivada.test.js:99:10)
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\t327-mut\research\testes\oportunidades-arquivada.test.js:110:3)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at research\testes\oportunidades-arquivada.test.js:135:1
+✖ T-327: arquivar preserva o texto que ja estava em ## Decisao e as secoes seguintes, e cria a secao se faltar (0.2054ms)
+  AssertionError [ERR_ASSERTION]: oportunidades.js tem de exportar arquivarOportunidade (aresta aceita -> arquivada, DEC-016)
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at exigirFuncao (C:\Users\guilh\AppData\Local\Temp\t327-mut\research\testes\oportunidades-arquivada.test.js:99:10)
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\t327-mut\research\testes\oportunidades-arquivada.test.js:136:3)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at research\testes\oportunidades-arquivada.test.js:156:1
+✖ T-327: arquivar em documento com fim de linha CRLF nao mistura LF e CRLF (0.1772ms)
+  AssertionError [ERR_ASSERTION]: oportunidades.js tem de exportar arquivarOportunidade (aresta aceita -> arquivada, DEC-016)
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at exigirFuncao (C:\Users\guilh\AppData\Local\Temp\t327-mut\research\testes\oportunidades-arquivada.test.js:99:10)
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\t327-mut\research\testes\oportunidades-arquivada.test.js:157:3)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at research\testes\oportunidades-arquivada.test.js:168:1
+✖ T-327: so aceita vira arquivada; as outras seis origens recusam nomeando a aresta e a secao, sem tocar a OP (0.1853ms)
+  AssertionError [ERR_ASSERTION]: oportunidades.js tem de exportar arquivarOportunidade (aresta aceita -> arquivada, DEC-016)
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at exigirFuncao (C:\Users\guilh\AppData\Local\Temp\t327-mut\research\testes\oportunidades-arquivada.test.js:99:10)
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\t327-mut\research\testes\oportunidades-arquivada.test.js:169:3)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at research\testes\oportunidades-arquivada.test.js:185:1
+✖ T-327: arquivar exige --papel planejador e --motivo de pelo menos 20 caracteres (0.1924ms)
+  AssertionError [ERR_ASSERTION]: oportunidades.js tem de exportar arquivarOportunidade (aresta aceita -> arquivada, DEC-016)
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at exigirFuncao (C:\Users\guilh\AppData\Local\Temp\t327-mut\research\testes\oportunidades-arquivada.test.js:99:10)
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\t327-mut\research\testes\oportunidades-arquivada.test.js:186:3)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at research\testes\oportunidades-arquivada.test.js:207:1
+✖ T-327: arquivada e terminal: nenhum ato existente tira a OP dela (0.1431ms)
+  AssertionError [ERR_ASSERTION]: oportunidades.js tem de exportar arquivarOportunidade (aresta aceita -> arquivada, DEC-016)
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at exigirFuncao (C:\Users\guilh\AppData\Local\Temp\t327-mut\research\testes\oportunidades-arquivada.test.js:99:10)
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\t327-mut\research\testes\oportunidades-arquivada.test.js:208:3)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at research\testes\oportunidades-arquivada.test.js:232:1
+✖ T-327: pela CLI, arquivar grava o ato, a fila ganha a secao Arquivadas e listar --estado arquivada acha a OP (296.6576ms)
+  AssertionError [ERR_ASSERTION]: arquivar saiu 1: uso: oportunidades.js <criar|fila|listar|aceitar|encerrar|sem-desfecho|aferir|gravar-medicao> [--titulo T] [--tipo pesquisa|defeito|registro] [--origem O] [--destino tarefa|lab] [--papel-alvo P] [--estado aberta|aceita|em_tarefa|sem_desfecho|recusada|encerrada] [--id OP-NNN] [--tarefa T-NNN] [--criterio-da-op coincide|difere: so em sem-desfecho de tarefa falhou por criterio de morte] [--motivo M] [--artefato A: obrigatorio em encerrar, o que resolveu a OP] [--papel P: quem age em aceitar/encerrar/sem-desfecho; aceitar exige planejador (aberta -> aceita, --motivo = criterio), encerrar exige revisor-integrador; sem ela o historico de sem-desfecho grava 'sistema' e o ator se perde] [--mesmo-com-parecer true: vale em aceitar e encerrar]
+  
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\t327-mut\research\testes\oportunidades-arquivada.test.js:238:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at research\testes\oportunidades-arquivada.test.js:280:1
+✖ T-327: validar.js aceita arquivada com motivo escrito em ## Decisao e reprova sem ele (18.0468ms)
+  AssertionError [ERR_ASSERTION]: arquivada com motivo escrito tem de passar no validador
+  + actual - expected
+  
+  + [
+  +   "research/oportunidades/OP-960-fixture.md: estado de oportunidade invalido 'arquivada'"
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\t327-mut\research\testes\oportunidades-arquivada.test.js:286:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ "research/oportunidades/OP-960-fixture.md: estado de oportunidade invalido 'arquivada'" ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at research\testes\oportunidades-arquivada.test.js:307:1
+✖ T-327: o enum do schema, OPPORTUNITY_STATES e STATES andam juntos com arquivada (Par 6 de validar.js) (0.532ms)
+  AssertionError [ERR_ASSERTION]: o enum de estado do schema tem de listar arquivada: aberta|aceita|em_tarefa|sem_desfecho|recusada|encerrada
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\t327-mut\research\testes\oportunidades-arquivada.test.js:310:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at research\testes\oportunidades-arquivada.test.js:333:1
+✖ T-327: OP arquivada nao e causa viva de bloqueio no despertar; OP aceita continua sendo (134.2411ms)
+  AssertionError [ERR_ASSERTION]: a causa caida vem antes da viva, mesmo sendo a mais nova
+  
+  'T-961' !== 'T-962'
+  
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\t327-mut\research\testes\oportunidades-arquivada.test.js:344:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'T-961',
+    expected: 'T-962',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at research\testes\oportunidades-arquivada.test.js:358:1
+✖ T-327: retrospectiva trata arquivada como terminal: nao aplicado, defeito vivo por classe e deduplicacao de emitir (1.3592ms)
+  AssertionError [ERR_ASSERTION]: arquivada sai de 'nao aplicado' como recusada: a decisao ja foi tomada
+  + actual - expected
+  
+    [
+  +   'OP-001',
+      'OP-003'
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\guilh\AppData\Local\Temp\t327-mut\research\testes\oportunidades-arquivada.test.js:367:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'OP-001', 'OP-003' ],
+    expected: [ 'OP-003' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

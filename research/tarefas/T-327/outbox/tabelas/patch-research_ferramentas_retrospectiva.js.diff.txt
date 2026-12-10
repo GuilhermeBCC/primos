@@ -1,0 +1,56 @@
+diff --git a/research/ferramentas/retrospectiva.js b/research/ferramentas/retrospectiva.js
+index 02a5872..e1c6f28 100644
+--- a/research/ferramentas/retrospectiva.js
++++ b/research/ferramentas/retrospectiva.js
+@@ -5,7 +5,7 @@
+ // estado_documental: ativo
+ // autoria: Guilherme Farias Lima
+ // criado_em: 2026-08-12
+-// atualizado_em: 2026-10-02
++// atualizado_em: 2026-12-09
+ "use strict";
+ 
+ // Mede o proprio fluxo. E a peca que separa um sistema que RODA de um que MELHORA: sem ela,
+@@ -570,7 +570,7 @@ function medir(options = {}) {
+       // cobertura total sobre defeito encerrado antes do campo existir seria atribuir causa que
+       // ninguem observou.
+       por_classe: (() => {
+-        const vivos = oportunidades.filter((o) => o.tipo === "defeito" && !["encerrada", "recusada"].includes(o.estado));
++        const vivos = oportunidades.filter((o) => o.tipo === "defeito" && !["encerrada", "recusada", "arquivada"].includes(o.estado));
+         const m = {};
+         // O balde de fallback chamava-se `nao_classificada`, com underscore, e o vocabulario
+         // de `oportunidades.js` tem `nao-classificada`, com hifen. As duas coisas apareciam
+@@ -806,7 +806,7 @@ const EMITEM = new Set(["alta", "media"]);
+ function emitir(achadosLista, data, deps = {}) {
+   const criar = deps.criar || createOpportunity;
+   const listar = deps.listar || listOpportunities;
+-  const vivas = listar().filter(({ metadata }) => metadata.estado !== "encerrada" && metadata.estado !== "recusada");
++  const vivas = listar().filter(({ metadata }) => metadata.estado !== "encerrada" && metadata.estado !== "recusada" && metadata.estado !== "arquivada");
+   const jaAberta = new Set(vivas.map(({ metadata }) => {
+     const m = String(metadata.origem || "").match(/retrospectiva:([a-z-]+)/);
+     return m ? m[1] : null;
+@@ -985,8 +985,13 @@ function medirNaoAplicado(oportunidades, root, tarefas, agora) {
+   // faixa que `DEC-006` criou para tornar visivel. O mesmo raciocinio vale para os dois outros
+   // pares `["encerrada", "recusada"]` deste arquivo (defeitos vivos por classe, e a deduplicacao
+   // de `emitir`): nos tres o par significa "decisao ja tomada", e sobre `sem_desfecho` nao ha
+-  // decisao tomada. Nenhum dos tres muda.
+-  const TERMINAIS_OP = new Set(["encerrada", "recusada"]);
++  // decisao tomada. Nenhum dos tres muda por causa de `sem_desfecho`.
++  //
++  // T-327 / `DEC-016`: `arquivada` ENTRA nos tres, e e o outro lado da mesma regra: ela e decisao
++  // tomada (`aceita -> arquivada`, ato do planejador com motivo escrito em `## Decisao`), terminal e
++  // sem aresta de volta, entao a OP nao e achado "ainda nao aplicado", nao e defeito vivo por classe
++  // e nao deve bloquear a emissao de achado novo com a mesma chave.
++  const TERMINAIS_OP = new Set(["encerrada", "recusada", "arquivada"]);
+   const TERMINAIS_T = new Set(["concluida", "cancelada", "falhou"]);
+   const nascidas = oportunidades.filter((o) => String(o.origem || "").startsWith(MARCA));
+   const paradas = nascidas.filter((o) => !TERMINAIS_OP.has(o.estado));
+@@ -1150,7 +1155,7 @@ function renderizar(m, a, g = null) {
+     "> a falha principal dela era invisível para ela mesma.",
+     "",
+     "> Mede: oportunidade nascida de retrospectiva anterior (`origem: retrospectiva:<chave>`)",
+-    "> que ainda não chegou a `encerrada` nem `recusada`. **Limite declarado:** só alcança o que",
++    "> que ainda não chegou a `encerrada`, `recusada` nem `arquivada`. **Limite declarado:** só alcança o que",
+     "> carrega essa marca. Seção vazia significa *nada marcado está parado*, nunca *tudo foi",
+     "> aplicado*.",
+     "",

@@ -1,0 +1,2 @@
+recusada com a secao ## Decisao so com o comentario do template: PASSA (nenhuma queixa de motivo)
+arquivada com a secao ## Decisao so com o comentario do template: REPROVA -> research/oportunidades/OP-960-fixture.md: estado 'arquivada' exige motivo escrito em '## Decisao' (comentario HTML do template nao conta)

@@ -1,0 +1,4 @@
+denominador: OPs lidas = 1078 | por estado = {"encerrada":558,"sem_desfecho":40,"aceita":224,"recusada":100,"aberta":153,"em_tarefa":3}
+recusada: n=100 | secao >=20 contando comentario (guarda de recusada)=100 | >=20 sem comentario=100 | sem a secao=0 | passam so pelo comentario=0
+aceita: n=224 | secao >=20 contando comentario (guarda de recusada)=224 | >=20 sem comentario=224 | sem a secao=0 | passam so pelo comentario=0
+tarefas lidas=327; aceita n=224; citada em tarefa.md de qualquer estado=41; citada em tarefa VIVA=1; exemplos: OP-566<-T-189(bloqueada)

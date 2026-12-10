@@ -1,0 +1,2467 @@
+{
+  "motor": "rg-harness",
+  "motor_versao": "ripgrep 14.1.1 (rev 1ed812db0c)",
+  "motor_porque": "nao ha binario `rg` no PATH; o ripgrep que responde aqui e o embutido no executavel do Claude Code, despachado por ARGV0=rg. Rota FRAGIL: o caminho e versionado e some quando o harness atualizar",
+  "semantica_matcher": "ripgrep com reconferencia JavaScript apenas das linhas devolvidas; divergencia inversa nao aferida",
+  "paridade_bidirecional_aferida": false,
+  "consultas": [
+    "sem_desfecho",
+    "recusada"
+  ],
+  "modo": "literal",
+  "ignorar_caso": false,
+  "raizes": [
+    "research/ferramentas",
+    "research/testes",
+    "lib",
+    "test",
+    "server.js",
+    "brain.js"
+  ],
+  "arquivos_declarados": [],
+  "arquivos_varridos": 89,
+  "arquivos_ilegiveis": [],
+  "linhas_divergentes": 0,
+  "lotes_do_motor": 1,
+  "hits": [
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 144,
+      "trecho": "function servirReavaliacaoCondicional(root, ator, recusadas = []) {"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 150,
+      "trecho": "titulo: `reavaliar ${condicionais.length} proposta(s) recusada(s) por gate encerrado`,"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 161,
+      "trecho": "recusadas,"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 232,
+      "trecho": "// A lease viva ja e filtrada acima (vai para `recusadas`), entao chegar aqui significa que"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 438,
+      "trecho": "// recusada na SELECAO -- porque o ator e o executor, ou ja julgou o merito -- nunca grava"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 660,
+      "trecho": "// final e a mesma ordem da frente e nao traz `reserva_recusada`."
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 668,
+      "trecho": "const pendente = ordem && !ordem.reserva_recusada ? pilotoPendente.get(ordem) : null;"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 691,
+      "trecho": "// (`encerrada`) ou foi rejeitada (`recusada`); `aberta`, `aceita`, `em_tarefa` e `sem_desfecho`"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 691,
+      "trecho": "// (`encerrada`) ou foi rejeitada (`recusada`); `aberta`, `aceita`, `em_tarefa` e `sem_desfecho`"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 698,
+      "trecho": "// T-170 / `DEC-006`: `sem_desfecho` fica FORA deste conjunto, e a omissao aqui e decisao"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 700,
+      "trecho": "// `sem_desfecho` e, por definicao do rotulo, uma OP que NADA resolveu — a tarefa dela terminou"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 706,
+      "trecho": "const ESTADOS_DE_BLOQUEIO_CAIDO = new Set([\"encerrada\", \"recusada\"]);"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 786,
+      "trecho": "// T-170: ramo proprio, e a razao e uma frase falsa. Sem ele, `sem_desfecho` caia no `return`"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 792,
+      "trecho": "if (causa.estado === \"sem_desfecho\") return `${op} esta sem_desfecho: a tarefa derivada dela ja terminou e NADA a resolveu, entao a causa deste bloqueio continua de pe e nao ha tarefa a caminho para esperar. O portao BLOQUEIO_AINDA_ABERTO so barra OP 'aberta', entao a saida para contexto_pendente nao exige --superar-bloqueio — mas reabrir sem tratar ${op} reencontra o mesmo obstaculo. O ato que falta e sobre ${op}: refazer (triar de novo com estado 'aberta'), encerrar apontando o que a resolveu, ou recusar com motivo`;"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 839,
+      "trecho": "function bloqueadasElegiveis(root, ator, candidatas, recusadas, mapaPareceres = null) {"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 844,
+      "trecho": "recusadas.push({ id: t.id, motivo: `${ator} produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto` });"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 848,
+      "trecho": "recusadas.push({ id: t.id, motivo: \"pesquisa nova congelada por OP-378; nao reconsiderar enquanto o passivo operacional estiver priorizado\" });"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 856,
+      "trecho": "function servirBloqueada(root, ator, recusadas, { tarefa: b, causa, freio = null }) {"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 883,
+      "trecho": "recusadas,"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 901,
+      "trecho": "function servirEtapaDaFrente(root, ator, frente, tarefaFrente, recusadas, options) {"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 907,
+      "trecho": "recusadas.push({ id: tarefaFrente.id, motivo: `frente terminal em '${tarefaFrente.status}' sem lab declarado em piloto-frente-admitida.md; sem etapa elegivel` });"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 913,
+      "trecho": "recusadas.push({ id: frente.lab, motivo: `lab '${frente.lab}' da frente nao encontrado; sem etapa elegivel` });"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 933,
+      "trecho": "return { ordem, recusadas };"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 941,
+      "trecho": "const elegiveis = bloqueadasElegiveis(root, ator, [tarefaFrente], recusadas);"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 943,
+      "trecho": "// `bloqueadasElegiveis` ja registrou o motivo em `recusadas` (ator produziu o proprio"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 948,
+      "trecho": "const resultado = servirBloqueada(root, ator, recusadas, elegiveis[0]);"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 956,
+      "trecho": "for (const r of resultado.recusadas) if (!recusadas.includes(r)) recusadas.push(r);"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 962,
+      "trecho": "for (const r of resultado.recusadas) if (!recusadas.includes(r)) recusadas.push(r);"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 963,
+      "trecho": "return { ordem: resultado.ordem, recusadas };"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 983,
+      "trecho": "function pareceresQueTravam(root, ator, recusadas, candidatas, mapaPareceres, raizPareceres) {"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 994,
+      "trecho": "catch (erro) { recusadas.push({ id: parecer.id, motivo: `parecer ilegivel (${erro.code || erro.message}); servido sem o nome do autor` }); }"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1001,
+      "trecho": "recusadas.push({ id: parecer.id, motivo: `${ator} executou ${tarefa.id} e nao fecha parecer contra a propria entrega; aguarda ator distinto` });"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1007,
+      "trecho": "recusadas.push({ id: parecer.id, motivo: `${[...bateram].join(\", \")} receberam ${tarefa.id} sem que o parecer fechasse; sai do degrau para nao esfomear a fila` });"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1017,
+      "trecho": "function servirParecerQueTrava(root, ator, recusadas, { tarefa, parecer, autor }) {"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1034,
+      "trecho": "recusadas,"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1040,
+      "trecho": "function servirEscalada(root, ator, recusadas, m) {"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1088,
+      "trecho": "recusadas,"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1105,
+      "trecho": "const recusadas = [];"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1111,
+      "trecho": "return { ordem: null, recusadas: [{ id: tarefaAlvo, motivo: \"tarefa vinculada ao subator nao existe nesta raiz\" }] };"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1125,
+      "trecho": "const servida = servirEtapaDaFrente(root, ator, frente, tarefaFrente, recusadas, options);"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1171,
+      "trecho": "recusadas,"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1209,
+      "trecho": "const travando = pareceresQueTravam(root, ator, recusadas, todas, pareceresDaRodada(), path.resolve(PROJECT_ROOT, root, \"..\", \"..\"));"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1210,
+      "trecho": "if (travando.length) return servirParecerQueTrava(root, ator, recusadas, travando[0]);"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1218,
+      "trecho": "const caidas = bloqueadasElegiveis(root, ator, todas, recusadas, pareceresDaRodada()).filter((b) => b.causa.caiu);"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1222,
+      "trecho": "recusadas.push({ id: tarefa.id, motivo: `${[...bateram].join(\", \")} receberam a faixa de bloqueio caido e a tarefa nao andou; sai da faixa para nao esfomear a fila e continua servivel no degrau de bloqueio` });"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1225,
+      "trecho": "if (servivel) return servirBloqueada(root, ator, recusadas, servivel);"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1237,
+      "trecho": "recusadas.push({ id: tarefa.id, motivo: \"tarefa de pesquisa congelada por OP-378; despacho preservado para plataforma, migracao e consertos operacionais\" });"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1277,
+      "trecho": "recusadas.push({ id: tarefa.id, motivo: `${[...barrados].join(\", \")} foram barrados por separacao em '${tarefa.status}': sem ator elegivel (esgotamento)` });"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1281,
+      "trecho": "return servirEscalada(root, ator, recusadas, { tarefa, bateram: [...barrados], esgotada: true });"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1284,
+      "trecho": "recusadas.push({ id: tarefa.id, motivo: `lease viva ate ${tarefa.lease.expira_em} (owner ${tarefa.lease.owner})` });"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1292,
+      "trecho": "recusadas.push({ id: tarefa.id, motivo: `veredito em curso por ${leaseVeredito.owner} ate ${leaseVeredito.expiresAt}; reservar nao julga, apenas impede trabalho duplicado` });"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1301,
+      "trecho": "recusadas.push({ id: tarefa.id, motivo: `montagem em curso por ${tarefa.ator_montagem_em_curso} desde ${tarefa.inicio_montagem_em_curso || \"data desconhecida\"}; ${ator} nao pode montar concorrentemente a mesma tarefa. A posse expira em ${MONTAGEM_TTL_MS / 3600000}h e a pasta volta a ser oferecida` });"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1314,
+      "trecho": "recusadas.push({ id: tarefa.id, motivo: `${ator} entregou esta tarefa e nao pode julga-la; aguarda ator distinto` });"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1330,
+      "trecho": "recusadas.push({ id: tarefa.id, motivo: `${ator} julgou esta tarefa e nao pode executar o proprio veredito; colisao em ${colisoes.join(\", \")}; aguarda executor ou outro ator` });"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1339,
+      "trecho": "recusadas.push({ id: tarefa.id, motivo: `bundle montado e assinado por ${tarefa.ator_montagem}; a etapa 0 pertence ao mesmo ator que executa, e ${ator} nao pode reivindicar contexto escolhido por outro` });"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1350,
+      "trecho": "recusadas.push({ id: tarefa.id, motivo: `${ator} julgou o merito desta tarefa (abriu ou fechou o degrau em_revisao) e nao pode atestar a conformidade; aguarda terceiro ator` });"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1367,
+      "trecho": "recusadas.push({ id: tarefa.id, motivo: `${ator} devolveu esta tarefa por defeito formal e nao pode dar o parecer de merito da volta seguinte; aguarda ator distinto` });"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1452,
+      "trecho": "recusadas,"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1457,
+      "trecho": "// nomeada foi recusada por uma guarda real (lease, separacao, congelamento), essa recusa e"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1460,
+      "trecho": "if (!recusadas.some((r) => r.id === tarefaAlvo)) {"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1461,
+      "trecho": "recusadas.push({"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1466,
+      "trecho": "return { ordem: null, recusadas };"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1482,
+      "trecho": "// a tarefa congelada fica nomeada em `recusadas` e a fila segue para bloqueios operacionais."
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1487,
+      "trecho": "// caiu (OP `encerrada`/`recusada`) primeiro e, dentro do grupo, pela parada ha mais tempo;"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1490,
+      "trecho": "// de verdade — causa ainda viva, ou sem oportunidade registrada. `recusadas` ja pode conter"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1493,
+      "trecho": "const bloqueadas = bloqueadasElegiveis(root, ator, todas, recusadas, pareceresDaRodada()).filter((b) => !b.causa.caiu);"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1495,
+      "trecho": "return servirBloqueada(root, ator, recusadas, bloqueadas[0]);"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1515,
+      "trecho": "recusadas,"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1536,
+      "trecho": "recusadas,"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1540,
+      "trecho": "recusadas.push({ id: \"labs-parados\", motivo: `${orfaos.length} lab(s) sem tarefa viva nao geram pesquisa nova enquanto OP-378 estiver aberta` });"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1561,
+      "trecho": "recusadas,"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1565,
+      "trecho": "recusadas.push({ id: \"curadoria-lab\", motivo: `${paraLab.length} oportunidade(s) para novo lab congelada(s) por OP-378` });"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1586,
+      "trecho": "recusadas,"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1589,
+      "trecho": "recusadas.push({ id: \"planejamento\", motivo: plano.vagas <= 0"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1591,
+      "trecho": ": `sem oportunidade elegivel: ${plano.recusadas.length} recusada(s) na triagem` });"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1593,
+      "trecho": "recusadas.push({ id: \"planejamento\", motivo: e.message });"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1598,
+      "trecho": "const reavaliacao = servirReavaliacaoCondicional(root, ator, recusadas);"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1600,
+      "trecho": "return { ordem: null, recusadas };"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1639,
+      "trecho": "recusadas: guardado.recusadas || [],"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1656,
+      "trecho": "recusadas: [{ id: \"rodada\", motivo: `outra chamada de ${ator} esta servindo uma ordem agora${viva ? ` (ate ${viva.expiresAt})` : \"\"}; uma rodada, uma ordem` }],"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1662,
+      "trecho": "// sem ela — e a ausencia fica escrita em `recusadas`, nunca silenciosa."
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1670,
+      "trecho": "// Z-071: a chamada que segue uma porta batida (`reserva_recusada`) re-serve a MESMA tarefa, e"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1693,
+      "trecho": "let { ordem, recusadas } = selecionar(root, ator, opcoesSelecao);"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1696,
+      "trecho": "recusadas.push({ id: \"rodada\", motivo: `a chamada anterior de ${ator} bateu em ${vinculo.codigo} ao reservar ${vinculo.tarefa}; ate ${vinculo.expira_em} esta rodada re-serve somente essa tarefa, e ela nao produz mais ordem para este ator. Uma rodada, uma ordem: a rodada termina aqui (Z-071)` });"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1701,
+      "trecho": "return { data: dataLocal(), ator, ordem: null, recusadas: [...recusadas, ...avisosDaRodada], mensagem: recusadas.length ? \"nada atendivel agora: ha trabalho, mas bloqueado\" : \"fila vazia\" };"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1714,
+      "trecho": "// nem `ordem: null` com `recusadas`, que e a forma que DESPERTAR.md secao 2 manda o agente"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1736,
+      "trecho": "recusadas.push({ id: \"zeladoria\", motivo: `faixa ocupada (${codigo}): ${e.message}; seguindo para a proxima faixa` });"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1738,
+      "trecho": "ordem.reserva_recusada = { codigo, motivo: e.message };"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1742,
+      "trecho": "recusadas.push(...proxima.recusadas);"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1767,
+      "trecho": "recusadas.push({ id: ordem.tarefa, motivo: `marca de veredito recusada (${codigo}): ${e.message}` });"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1775,
+      "trecho": "recusadas.push(...proxima.recusadas);"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1779,
+      "trecho": "ordem.reserva_recusada = { codigo, estado_alvo: ordem.estado_atual, motivo: e.message };"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1819,
+      "trecho": "recusadas.push({ id: ordem.tarefa, motivo: `marca de veredito da visita aberta recusada (${e.code || \"ERRO_NA_LEASE_DE_VEREDITO\"}): ${e.message}` });"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1825,
+      "trecho": "recusadas.push({ id: ordem.tarefa, motivo: `reserva de '${ordem.proximo_estado}' recusada (${codigo}): ${e.message}` });"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1832,
+      "trecho": "ordem.reserva_recusada = { codigo, estado_alvo: ordem.proximo_estado, motivo: e.message };"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1837,
+      "trecho": "recusadas.push(...proxima.recusadas);"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1841,
+      "trecho": "recusadas.push(...avisosDaRodada);"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1843,
+      "trecho": "// laco, e so se a reserva nao foi recusada. A ordem que perdeu a corrida foi trocada por"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1851,
+      "trecho": "// Congelar a ordem com `reserva_recusada` dentro deixaria o agente preso: ele consertaria a"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1854,
+      "trecho": "if (ordem && ordem.reserva_recusada) {"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1862,
+      "trecho": "reserva_pendente: { tarefa: ordem.tarefa, codigo: ordem.reserva_recusada.codigo, expira_em: expiraEm },"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1864,
+      "trecho": "recusadas,"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1867,
+      "trecho": "ordem.reserva_recusada.proxima_chamada = `resolva o que a porta pede e chame --reservar de novo: ate ${expiraEm} a chamada de ${ator} re-serve somente ${ordem.tarefa}, nunca outra ordem (Z-071)`;"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1869,
+      "trecho": "recusadas.push({ id: \"rodada\", motivo: `porta batida em ${ordem.tarefa} mas o vinculo nao foi gravado em rodadas/; a proxima chamada reavalia a escada e pode trazer outra ordem — se trouxer, nao a tome: esta rodada ja agiu em ${ordem.tarefa}` });"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1873,
+      "trecho": "return { data: dataLocal(), ator, ordem, recusadas };"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1880,
+      "trecho": "const gravou = gravarOrdemDaRodada(rodadaDir, { ator, servida_em: new Date().toISOString(), token: rodadaLease.token, ordem, recusadas });"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1881,
+      "trecho": "if (!gravou) recusadas.push({ id: \"rodada\", motivo: \"ordem servida mas nao gravada em rodadas/; a lease ainda impede uma segunda, mas a repeticao idempotente nao tem o que devolver\" });"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1886,
+      "trecho": "recusadas,"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/despertar.js",
+      "linha": 1897,
+      "trecho": "return { data: dataLocal(), ator, ordem, recusadas };"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/evidencia.js",
+      "linha": 30,
+      "trecho": "// - não inventa `estado` de aferição. `aberta|aceita|em_tarefa|sem_desfecho|recusada|encerrada`"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/ferramentas/evidencia.js",
+      "linha": 30,
+      "trecho": "// - não inventa `estado` de aferição. `aberta|aceita|em_tarefa|sem_desfecho|recusada|encerrada`"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/montar-contexto.js",
+      "linha": 498,
+      "trecho": "if (nascido?.recusa) { recusar(entity, requested, nascido.recusa, \"fonte sem cabecalho recusada pela porta nascido-no-repositorio (OP-908)\"); continue; }"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/ferramentas/oportunidades.js",
+      "linha": 47,
+      "trecho": "// `sem_desfecho` e o sexto estado, instalado por `DEC-006` (T-170): a oportunidade cuja tarefa"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/oportunidades.js",
+      "linha": 50,
+      "trecho": "// oportunidade esta errada, morta ou recusada: por isso nao e `encerrada` (que exige apontar o"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/oportunidades.js",
+      "linha": 51,
+      "trecho": "// artefato que a resolveu, schema linha 47) nem `recusada` (que e decisao do planejador)."
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/ferramentas/oportunidades.js",
+      "linha": 54,
+      "trecho": "// a FORMA — um estado novo, fora dos cinco — e nao o nome; o \"ex.\" de \"ex. `sem_desfecho`\" e"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/oportunidades.js",
+      "linha": 57,
+      "trecho": "const STATES = new Set([\"aberta\", \"aceita\", \"em_tarefa\", \"sem_desfecho\", \"recusada\", \"encerrada\"]);"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/ferramentas/oportunidades.js",
+      "linha": 57,
+      "trecho": "const STATES = new Set([\"aberta\", \"aceita\", \"em_tarefa\", \"sem_desfecho\", \"recusada\", \"encerrada\"]);"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/oportunidades.js",
+      "linha": 201,
+      "trecho": "\"## Decisão\", \"\", \"<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->\", \"\","
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/ferramentas/oportunidades.js",
+      "linha": 275,
+      "trecho": "...section(\"Sem desfecho (a tarefa terminou e nada as resolveu)\", byState(\"sem_desfecho\")),"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/oportunidades.js",
+      "linha": 276,
+      "trecho": "...section(\"Recusadas\", byState(\"recusada\")),"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/ferramentas/oportunidades.js",
+      "linha": 295,
+      "trecho": "// T-170: `sem_desfecho` entra no conjunto padrao. A afericao pergunta \"o que esta OP mediu"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/oportunidades.js",
+      "linha": 298,
+      "trecho": "// invisibilidade que `DEC-006` mede. `recusada` e `encerrada` seguem fora — nelas a decisao"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/ferramentas/oportunidades.js",
+      "linha": 300,
+      "trecho": "const alvos = new Set(estados || [\"aberta\", \"aceita\", \"em_tarefa\", \"sem_desfecho\"]);"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/oportunidades.js",
+      "linha": 369,
+      "trecho": "// `revisor-integrador`, com as tres provas de `revisor-integrador.md` §1. `recusada` nao tem"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/ferramentas/oportunidades.js",
+      "linha": 373,
+      "trecho": "// T-315 (OP-1028) ACRESCENTA `sem_desfecho` como quarta origem. Ate aqui `sem_desfecho` nao tinha"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/ferramentas/oportunidades.js",
+      "linha": 375,
+      "trecho": "// custo declarado (\"uma OP parada ate a saida existir\"). A saida e UMA aresta, `sem_desfecho ->"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/ferramentas/oportunidades.js",
+      "linha": 379,
+      "trecho": "// `sem_desfecho` para `aberta` nem `aceita` (reabriria o laco de recriacao de `FLUXO.md` §7):"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/ferramentas/oportunidades.js",
+      "linha": 381,
+      "trecho": "// `[saida de sem_desfecho]`, para que ela nao se confunda com encerrar a partir de `aberta`."
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/ferramentas/oportunidades.js",
+      "linha": 382,
+      "trecho": "const ORIGENS_QUE_ENCERRAM = new Set([\"aberta\", \"aceita\", \"em_tarefa\", \"sem_desfecho\"]);"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/ferramentas/oportunidades.js",
+      "linha": 434,
+      "trecho": "const marcaSaida = record.estado === \"sem_desfecho\" ? \"[saida de sem_desfecho] \" : \"\";"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/ferramentas/oportunidades.js",
+      "linha": 463,
+      "trecho": "//   concluida                       -> sem_desfecho (como sempre)."
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/ferramentas/oportunidades.js",
+      "linha": 468,
+      "trecho": "//                                      difere, nada resolveu a OP: `sem_desfecho`. A declaracao e"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/ferramentas/oportunidades.js",
+      "linha": 472,
+      "trecho": "//                                      `sem_desfecho`."
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/ferramentas/oportunidades.js",
+      "linha": 473,
+      "trecho": "//   cancelada                       -> nada foi respondido: `sem_desfecho`."
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/ferramentas/oportunidades.js",
+      "linha": 475,
+      "trecho": "// `sem_desfecho` e o unico destino que afirma so o que e verdade nos tres casos (nada resolveu, nao"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/ferramentas/oportunidades.js",
+      "linha": 486,
+      "trecho": "// E a aresta e `em_tarefa -> sem_desfecho`, e so ela. Nao ha volta para `aceita` nem `aberta`:"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/ferramentas/oportunidades.js",
+      "linha": 533,
+      "trecho": "\"'sem_desfecho' afirma que nao ha tarefa a caminho nem em curso; com a tarefa viva a frase seria falsa.\","
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/ferramentas/oportunidades.js",
+      "linha": 552,
+      "trecho": "\"Declare --criterio-da-op coincide|difere (FLUXO.md secao 7): 'difere' leva a sem_desfecho; 'coincide' leva a 'encerrada', por 'encerrar'.\","
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/ferramentas/oportunidades.js",
+      "linha": 557,
+      "trecho": "`${tarefa} falhou pelo criterio de morte que ${id} declara: a pergunta da OP foi respondida, e 'sem_desfecho' afirmaria que nada a resolveu.`,"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/ferramentas/oportunidades.js",
+      "linha": 577,
+      "trecho": "throw new Error(`${id} esta '${anterior || \"sem estado\"}': a unica aresta para 'sem_desfecho' sai de 'em_tarefa'`);"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/ferramentas/oportunidades.js",
+      "linha": 581,
+      "trecho": "texto = texto.replace(new RegExp(\"^estado:\\\\s*.+$\", \"m\"), \"estado: sem_desfecho\")"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/ferramentas/oportunidades.js",
+      "linha": 594,
+      "trecho": "return { id, arquivo: path.relative(raiz, arquivo).split(path.sep).join(\"/\"), tarefa, estado_tarefa: estadoTarefa, estado_anterior: anterior, estado: \"sem_desfecho\" };"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/ferramentas/oportunidades.js",
+      "linha": 607,
+      "trecho": "// outras cinco recusam nomeando aresta e secao — `aceita` repetida, `em_tarefa`, `sem_desfecho`,"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/oportunidades.js",
+      "linha": 608,
+      "trecho": "// `recusada` e `encerrada` ja passaram por uma decisao, e voltar a `aceita` seria criar arestas"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/oportunidades.js",
+      "linha": 609,
+      "trecho": "// que a norma nao escreve (`sem_desfecho` nao volta sozinha; `aceita -> recusada` segue sem decisao)."
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/ferramentas/oportunidades.js",
+      "linha": 609,
+      "trecho": "// que a norma nao escreve (`sem_desfecho` nao volta sozinha; `aceita -> recusada` segue sem decisao)."
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/ferramentas/oportunidades.js",
+      "linha": 830,
+      "trecho": "// inventario de T-170. `sem_desfecho` entra na lista de `--estado` junto com as outras."
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/oportunidades.js",
+      "linha": 831,
+      "trecho": "console.log(\"uso: oportunidades.js <criar|fila|listar|aceitar|encerrar|sem-desfecho|aferir|gravar-medicao> [--titulo T] [--tipo pesquisa|defeito|registro] [--origem O] [--destino tarefa|lab] [--papel-alvo P] [--estado aberta|aceita|em_tarefa|sem_desfecho|recusada|encerrada] [--id OP-NNN] [--tarefa T-NNN] [--criterio-da-op coincide|difere: so em sem-desfecho de tarefa falhou por criterio de morte] [--motivo M] [--artefato A: obrigatorio em encerrar, o que resolveu a OP] [--papel P: quem age em aceitar/encerrar/sem-desfecho; aceitar exige planejador (aberta -> aceita, --motivo = criterio), encerrar exige revisor-integrador; sem ela o historico de sem-desfecho grava 'sistema' e o ator se perde] [--mesmo-com-parecer true: vale em aceitar e encerrar]\");"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/ferramentas/oportunidades.js",
+      "linha": 831,
+      "trecho": "console.log(\"uso: oportunidades.js <criar|fila|listar|aceitar|encerrar|sem-desfecho|aferir|gravar-medicao> [--titulo T] [--tipo pesquisa|defeito|registro] [--origem O] [--destino tarefa|lab] [--papel-alvo P] [--estado aberta|aceita|em_tarefa|sem_desfecho|recusada|encerrada] [--id OP-NNN] [--tarefa T-NNN] [--criterio-da-op coincide|difere: so em sem-desfecho de tarefa falhou por criterio de morte] [--motivo M] [--artefato A: obrigatorio em encerrar, o que resolveu a OP] [--papel P: quem age em aceitar/encerrar/sem-desfecho; aceitar exige planejador (aberta -> aceita, --motivo = criterio), encerrar exige revisor-integrador; sem ela o historico de sem-desfecho grava 'sistema' e o ator se perde] [--mesmo-com-parecer true: vale em aceitar e encerrar]\");"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/ferramentas/painel/publico/formato.js",
+      "linha": 102,
+      "trecho": "// `sem_desfecho` (DEC-006, T-170) e lateral e nao \"fila\": o item saiu da fila — a triagem"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/painel/publico/formato.js",
+      "linha": 107,
+      "trecho": "bloqueada: \"lateral\", devolvida: \"lateral\", suspensa: \"lateral\", recusada: \"lateral\","
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/ferramentas/painel/publico/formato.js",
+      "linha": 108,
+      "trecho": "sem_desfecho: \"lateral\", cancelada: \"lateral\", maior: \"lateral\","
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/painel/publico/painel.css",
+      "linha": 16,
+      "trecho": "suspensa, recusada, cancelada,"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/ferramentas/painel/publico/painel.css",
+      "linha": 17,
+      "trecho": "sem_desfecho"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/ferramentas/painel/quadro.js",
+      "linha": 72,
+      "trecho": "// POSICAO DE `sem_desfecho`, DECIDIDA E NAO HERDADA (T-170, `DEC-006`): quarta, logo depois de"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/painel/quadro.js",
+      "linha": 73,
+      "trecho": "// `em_tarefa` e antes de `recusada`/`encerrada`. Duas razoes, e as duas saem da regra que a"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/ferramentas/painel/quadro.js",
+      "linha": 75,
+      "trecho": "//   1. a ordem e a FILA, e a fila segue a aresta — `sem_desfecho` so e alcancavel a partir de"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/ferramentas/painel/quadro.js",
+      "linha": 78,
+      "trecho": "//      tomada\". Uma OP `sem_desfecho` NAO teve decisao nenhuma tomada sobre ela — nada a"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/painel/quadro.js",
+      "linha": 81,
+      "trecho": "const ORDEM_OPORTUNIDADE = [\"aberta\", \"aceita\", \"em_tarefa\", \"sem_desfecho\", \"recusada\", \"encerrada\"];"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/ferramentas/painel/quadro.js",
+      "linha": 81,
+      "trecho": "const ORDEM_OPORTUNIDADE = [\"aberta\", \"aceita\", \"em_tarefa\", \"sem_desfecho\", \"recusada\", \"encerrada\"];"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/ferramentas/planejar.js",
+      "linha": 223,
+      "trecho": "// T-170 / `DEC-006`: esta linha NAO muda, e nao mudar e a decisao. `sem_desfecho` cai aqui"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/ferramentas/planejar.js",
+      "linha": 227,
+      "trecho": "// (`T-167` secao 6). Deixar `sem_desfecho` entrar aqui reabriria o laco e e o que o criterio"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/planejar.js",
+      "linha": 237,
+      "trecho": "// `pesquisa`, uma oportunidade de defeito passava aqui e era recusada logo depois por"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/planejar.js",
+      "linha": 281,
+      "trecho": "const recusadas = [];"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/planejar.js",
+      "linha": 284,
+      "trecho": "if (recusas.length) { recusadas.push({ id: op.id, motivos: recusas }); continue; }"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/planejar.js",
+      "linha": 298,
+      "trecho": "return { vagas, teto, vivas: vivas.length, cota_migracao: cota, migracao_viva: migracaoViva.length, excedente_migracao: excedenteMigracao, regra_do_vazio: vazio, candidatas, recusadas };"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/planejar.js",
+      "linha": 440,
+      "trecho": "catch (e) { console.log(`[recusada] ${e.message}`); }"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/planejar.js",
+      "linha": 443,
+      "trecho": "console.log(`${plano.vivas} vivas antes, ${plano.vagas} vaga(s), ${plano.recusadas.length} oportunidade(s) recusada(s) na triagem`);"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/propor.js",
+      "linha": 197,
+      "trecho": "for (const m of texto.matchAll(/^- \\*\\*recusada\\*\\* (\\d+) \\(([^\\r\\n]+)\\): ([^\\r\\n]*?\\bpor (OP-\\d{3})\\b[^\\r\\n]*)$/gm)) {"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/ferramentas/propor.js",
+      "linha": 203,
+      "trecho": "// T-170: `sem_desfecho` entra na lista dos que NAO liberam. O gate era uma oportunidade,"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/ferramentas/propor.js",
+      "linha": 204,
+      "trecho": "// e uma OP `sem_desfecho` e uma OP que nada resolveu — o gate nao foi superado, so a"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/ferramentas/propor.js",
+      "linha": 207,
+      "trecho": "if (!estado || estado === \"aberta\" || estado === \"aceita\" || estado === \"em_tarefa\" || estado === \"sem_desfecho\") continue;"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/propor.js",
+      "linha": 350,
+      "trecho": "const resultado = { criadas: [], encaminhadas: [], recusadas: [], avisos: [] };"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/propor.js",
+      "linha": 360,
+      "trecho": "resultado.recusadas.push({ n: marca, titulo: p.titulo, motivo: recusaTodas ? \"recusada por '--aceitar nenhuma'\" : \"nao selecionada pelo revisor\" });"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/propor.js",
+      "linha": 364,
+      "trecho": "resultado.recusadas.push({"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/propor.js",
+      "linha": 375,
+      "trecho": "if (aceitas.size && !aceitas.has(marca)) { resultado.recusadas.push({ n: marca, titulo: p.titulo, motivo: recusaTodas ? \"recusada por '--aceitar nenhuma'\" : \"nao selecionada pelo revisor\" }); continue; }"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/propor.js",
+      "linha": 377,
+      "trecho": "if (!p.morte) { resultado.recusadas.push({ n: marca, titulo: p.titulo, motivo: \"sem criterio de morte\" }); continue; }"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/propor.js",
+      "linha": 381,
+      "trecho": "resultado.recusadas.push({ n: marca, titulo: p.titulo, motivo: \"pesquisa nova congelada por OP-378; proposta nao admitida na fila\" });"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/propor.js",
+      "linha": 443,
+      "trecho": "// uma proposta recusada."
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/propor.js",
+      "linha": 469,
+      "trecho": "...resultado.recusadas.map((c) => `- **recusada** ${c.n} (${c.titulo}): ${c.motivo}`),"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/propor.js",
+      "linha": 506,
+      "trecho": "r.recusadas.forEach((c) => console.log(`recusada ${c.n} (${c.titulo}): ${c.motivo}`));"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/ferramentas/retrospectiva.js",
+      "linha": 483,
+      "trecho": "// aceitou E alguem esta trabalhando\"; para uma OP `sem_desfecho` a segunda metade e falsa"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/ferramentas/retrospectiva.js",
+      "linha": 486,
+      "trecho": "sem_desfecho: pesquisaOPs.filter((o) => o.estado === \"sem_desfecho\").length,"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/retrospectiva.js",
+      "linha": 573,
+      "trecho": "const vivos = oportunidades.filter((o) => o.tipo === \"defeito\" && ![\"encerrada\", \"recusada\"].includes(o.estado));"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/retrospectiva.js",
+      "linha": 809,
+      "trecho": "const vivas = listar().filter(({ metadata }) => metadata.estado !== \"encerrada\" && metadata.estado !== \"recusada\");"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/retrospectiva.js",
+      "linha": 848,
+      "trecho": "// `createOpportunity` real: as duas OPs emitidas nasciam e as duas eram recusadas por"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/ferramentas/retrospectiva.js",
+      "linha": 981,
+      "trecho": "// T-170 / `DEC-006`: `sem_desfecho` fica FORA de TERMINAIS_OP, e a omissao e declarada. Esta"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/ferramentas/retrospectiva.js",
+      "linha": 982,
+      "trecho": "// secao mede \"achado marcado que ainda nao foi aplicado\"; uma OP `sem_desfecho` e literalmente"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/retrospectiva.js",
+      "linha": 986,
+      "trecho": "// pares `[\"encerrada\", \"recusada\"]` deste arquivo (defeitos vivos por classe, e a deduplicacao"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/ferramentas/retrospectiva.js",
+      "linha": 987,
+      "trecho": "// de `emitir`): nos tres o par significa \"decisao ja tomada\", e sobre `sem_desfecho` nao ha"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/retrospectiva.js",
+      "linha": 989,
+      "trecho": "const TERMINAIS_OP = new Set([\"encerrada\", \"recusada\"]);"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/ferramentas/retrospectiva.js",
+      "linha": 999,
+      "trecho": "// T-170: `sem_desfecho` entra na condicao pelo mesmo motivo que `em_tarefa` — e a faixa em que"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/ferramentas/retrospectiva.js",
+      "linha": 1001,
+      "trecho": "if (paradas.some((o) => o.estado === \"em_tarefa\" || o.estado === \"sem_desfecho\")) {"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/ferramentas/retrospectiva.js",
+      "linha": 1025,
+      "trecho": "} else if (o.estado === \"sem_desfecho\") {"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/ferramentas/retrospectiva.js",
+      "linha": 1030,
+      "trecho": "? `\\`sem_desfecho\\`: ${t.tarefa} terminou em \\`${t.status}\\` e nada a resolveu — refazer, encerrar apontando o que resolveu, ou recusar com motivo`"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/ferramentas/retrospectiva.js",
+      "linha": 1031,
+      "trecho": ": \"`sem_desfecho`: a tarefa derivada terminou e nada a resolveu — refazer, encerrar apontando o que resolveu, ou recusar com motivo\";"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/ferramentas/retrospectiva.js",
+      "linha": 1086,
+      "trecho": "`- oportunidades de pesquisa: abertas **${m.pulso.oportunidades_pesquisa.abertas}**${m.pulso.oportunidades_pesquisa.idade_mediana_dias != null ? ` (idade mediana ${m.pulso.oportunidades_pesquisa.idade_mediana_dias} dia(s))` : \"\"}, aceitas/em tarefa ${m.pulso.oportunidades_pesquisa.aceitas}${m.pulso.oportunidades_pesquisa.sem_desfecho ? `, **sem desfecho ${m.pulso.oportunidades_pesquisa.sem_desfecho}** (a tarefa terminou e nada as resolveu)` : \"\"} — fonte: front matter em \\`research/oportunidades/\\``,"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/retrospectiva.js",
+      "linha": 1153,
+      "trecho": "\"> que ainda não chegou a `encerrada` nem `recusada`. **Limite declarado:** só alcança o que\","
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/tarefas.js",
+      "linha": 83,
+      "trecho": "// posse expirou. A aresta e guardada em transitionTask: dentro do TTL ela e recusada, logo"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/ferramentas/tarefas.js",
+      "linha": 526,
+      "trecho": "throw taskError(\"OPORTUNIDADE_FORA_DA_FILA\", `${id} esta '${op.estado || \"sem estado\"}': a aresta ${op.estado || \"(sem estado)\"} -> em_tarefa nao existe em research/governanca/FLUXO.md secao 7; so ${[...ORIGENS_DE_EM_TAREFA].join(\" e \")} viram em_tarefa por create. ${op.estado === \"sem_desfecho\" ? \"sem_desfecho nao volta para a fila (DEC-006 secao 5). \" : \"\"}Nenhuma tarefa foi criada e a OP nao foi tocada.`);"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/ferramentas/validar.js",
+      "linha": 363,
+      "trecho": "// `sem_desfecho` (DEC-006, instalado por T-170): a tarefa derivada terminou e nada resolveu a"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/validar.js",
+      "linha": 365,
+      "trecho": "const OPPORTUNITY_STATES = new Set([\"aberta\", \"aceita\", \"em_tarefa\", \"sem_desfecho\", \"recusada\", \"encerrada\"]);"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/ferramentas/validar.js",
+      "linha": 365,
+      "trecho": "const OPPORTUNITY_STATES = new Set([\"aberta\", \"aceita\", \"em_tarefa\", \"sem_desfecho\", \"recusada\", \"encerrada\"]);"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/validar.js",
+      "linha": 412,
+      "trecho": "if (metadata.estado === \"recusada\" && (sectionBody(body, \"Decis[aã]o\") || \"\").length < 20) {"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/validar.js",
+      "linha": 413,
+      "trecho": "issues.push(`${label}: estado 'recusada' exige motivo escrito em '## Decisao'`);"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/validar.js",
+      "linha": 415,
+      "trecho": "// Simetrico ao par que ja existia: `recusada` aponta o motivo, `encerrada` aponta o artefato"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/ferramentas/validar.js",
+      "linha": 416,
+      "trecho": "// que a resolveu (schema linha 47), e `sem_desfecho` aponta a TAREFA que terminou sem"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/ferramentas/validar.js",
+      "linha": 435,
+      "trecho": "// reprova o documento posto em `sem_desfecho` a mao, que e o ato que a norma proibe."
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/ferramentas/validar.js",
+      "linha": 436,
+      "trecho": "if (metadata.estado === \"sem_desfecho\") {"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/ferramentas/validar.js",
+      "linha": 441,
+      "trecho": "issues.push(`${label}: estado 'sem_desfecho' exige o rastro do ato que o escreveu — entrada no '${HISTORY_SUFFIX}' companheiro com origem 'oportunidades.js sem-desfecho' e a tarefa (T-NNN) que terminou sem resolver no motivo`);"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/validar.js",
+      "linha": 444,
+      "trecho": "// Z-065. A METADE QUE FALTAVA do comentario acima: `recusada` virou codigo em `:297` e"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/ferramentas/validar.js",
+      "linha": 445,
+      "trecho": "// `sem_desfecho` logo acima, mas para `encerrada` nao havia verificacao nenhuma, e do outro"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/ferramentas/validar.js",
+      "linha": 450,
+      "trecho": "// POR QUE ESTA GUARDA E DATADA, e a de `sem_desfecho` nao e. Aquela pode cobrar sem data"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/ferramentas/zeladoria.js",
+      "linha": 59,
+      "trecho": "//     recusada."
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/aresta-contexto-pronto-executando.test.js",
+      "linha": 123,
+      "trecho": "// E o signatario ainda entra depois da tentativa recusada."
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/frente-cientifica.test.js",
+      "linha": 132,
+      "trecho": "assert.ok(comoExecutor.recusadas.some((x) => x.id === \"T-9021\" && /entregou esta tarefa e nao pode julga-la/.test(x.motivo)));"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/frente-cientifica.test.js",
+      "linha": 157,
+      "trecho": "assert.ok(r.recusadas.some((x) => x.id === \"T-9031\" && /lease viva/.test(x.motivo)), \"a frente foi avaliada primeiro e recusada por lease viva\");"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/frente-cientifica.test.js",
+      "linha": 176,
+      "trecho": "assert.ok(r.recusadas.some((x) => x.id === \"T-9041\" && /montagem em curso por montador-9041/.test(x.motivo)));"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/frente-cientifica.test.js",
+      "linha": 193,
+      "trecho": "assert.ok(comoBloqueador.recusadas.some((x) => x.id === \"T-9051\" && /produziu o bloqueio vigente/.test(x.motivo)));"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/frente-cientifica.test.js",
+      "linha": 323,
+      "trecho": "assert.deepEqual(depois.recusadas, antes.recusadas);"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/frente-cientifica.test.js",
+      "linha": 393,
+      "trecho": "assert.ok(r.recusadas.some((x) => x.id === \"T-9131\" && /INVALID_TRANSITION/.test(x.motivo)), \"a reserva da frente perdeu por compare-and-swap\");"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/montar-contexto.test.js",
+      "linha": 19,
+      "trecho": "//   OP-908: fonte de `fontes-tNNN/` sem cabecalho tem de ser recusada, e raiz `fontes-*` fora do"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/montar-contexto.test.js",
+      "linha": 159,
+      "trecho": "const recusada = (f, relativo, padrao) => {"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/montar-contexto.test.js",
+      "linha": 170,
+      "trecho": "test(\"OP-908 plantado: copia em fontes-tNNN/ sem cabecalho e recusada (md, txt e js)\", async (t) => {"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/montar-contexto.test.js",
+      "linha": 176,
+      "trecho": "for (const relativo of [\"fontes-t999/nu.md\", \"fontes-t999/nu.txt\", \"fontes-t999/nu.js\", \"fontes-t999/meia.js\"]) recusada(f, relativo, /sem cabecalho/);"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/montar-contexto.test.js",
+      "linha": 183,
+      "trecho": "recusada(f, \"fontes-t999/a.txt\", /mudou de bytes/);"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/montar-contexto.test.js",
+      "linha": 186,
+      "trecho": "recusada(f, \"fontes-t999/b.txt\", /'alvo' do sidecar/);"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/montar-contexto.test.js",
+      "linha": 188,
+      "trecho": "recusada(f, \"fontes-t999/orfao.txt.meta.md\", /sidecar orfao/);"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/montar-contexto.test.js",
+      "linha": 191,
+      "trecho": "test(\"OP-908 plantado: raiz fontes-* fora do padrao da norma (maiuscula, outro nome) e recusada mesmo com cabecalho\", async (t) => {"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/montar-contexto.test.js",
+      "linha": 196,
+      "trecho": "recusada(f, \"fontes-T998/x.md\", /nao e classe de copia congelada/);"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/montar-contexto.test.js",
+      "linha": 197,
+      "trecho": "recusada(f, \"fontes-externas-t998/x.md\", /nao e classe de copia congelada/);"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/montar-contexto.test.js",
+      "linha": 226,
+      "trecho": "// tem o digest gravado em CRLF e um checkout com `eol=lf` entrega LF) e recusada por design: o mesmo"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 571,
+      "trecho": "assert.deepEqual(fs.readdirSync(eventos).sort(), beforeEvents, \"guarda recusada tambem nao escreve\");"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 689,
+      "trecho": "assert.equal(fs.existsSync(path.join(tasks, \"T-022\")), false, \"tarefa recusada nao deixa diretorio para tras\");"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 731,
+      "trecho": "assert.match(outro.recusadas.find((x) => x.id === \"T-460\").motivo, /montado e assinado por montador-460/);"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 736,
+      "trecho": "assert.equal(leaseAtiva(path.join(root, \"T-460\")), null, \"a reivindicacao recusada nao deixa claim lease\");"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 840,
+      "trecho": "test(\"transicao terminal sem ator e recusada: identidade nao conferivel e o mesmo que sem separacao\", async () => {"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 873,
+      "trecho": "assert(r.recusadas.some((x) => x.id === \"T-911\" && /nao pode julga-la/.test(x.motivo)));"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 886,
+      "trecho": "assert(r.recusadas.some((x) => x.id === \"T-911\" && /nao pode atestar a conformidade/.test(x.motivo)));"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 929,
+      "trecho": "else assert(r.recusadas.some((x) => x.id === \"planejamento\"), \"sem ordem, o despertar declara por que nao planejou\");"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 1065,
+      "trecho": "assert.match(r.recusadas.find((x) => x.n === \"2\").motivo, /sem criterio de morte/);"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 1141,
+      "trecho": "assert.deepEqual(r.recusadas.map((x) => x.n), [\"1\", \"2\", \"3\"]);"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 1142,
+      "trecho": "assert.ok(r.recusadas.every((x) => /--aceitar nenhuma/.test(x.motivo)));"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 1210,
+      "trecho": "assert.match(segundo.recusadas.find((r) => r.id === \"T-222\").motivo, /montagem em curso por montador-a/);"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 1229,
+      "trecho": "assert.match(r.recusadas.find((x) => x.n === \"2\").motivo, /acrescente.*'- classe: nao-classificada'/);"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 1258,
+      "trecho": "\"## Decisão\", \"\", \"- **recusada** 1 (medir depois do gate): pesquisa nova congelada por OP-378; proposta nao admitida na fila\", \"\","
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 1295,
+      "trecho": "test(\"OP-215 e OP-558: oportunidade selecionada e encaminhada; nao selecionada e recusada\", async (t) => {"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 1307,
+      "trecho": "assert.equal(r.recusadas.some((x) => x.n === \"3\"), false);"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 1310,
+      "trecho": "assert.doesNotMatch(rodape, /\\*\\*recusada\\*\\* 3/);"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 1311,
+      "trecho": "assert.match(rodape, /\\*\\*recusada\\*\\* 2 .*nao selecionada pelo revisor/);"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 1328,
+      "trecho": "assert.deepEqual(r.recusadas.map((item) => item.n), [\"1\"]);"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 1329,
+      "trecho": "assert.match(fs.readFileSync(path.join(td, \"outbox\", \"propostas.md\"), \"utf8\"), /\\*\\*recusada\\*\\* 1 .*--aceitar nenhuma/);"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 1490,
+      "trecho": "escreverOportunidade(oportunidades, \"OP-5643\", \"recusada\");"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 1509,
+      "trecho": "// recebe a proxima do MESMO grupo (OP recusada tambem e causa caida), nao a de OP aberta."
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 1512,
+      "trecho": "assert.equal(r.ordem.estado_da_oportunidade, \"recusada\");"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 1514,
+      "trecho": "assert.ok(r.recusadas.some((x) => x.id === \"T-569\" && /produziu o bloqueio vigente/.test(x.motivo)));"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 1520,
+      "trecho": "await transitionTask(root, \"T-565\", \"cancelada\", { ator: \"diretor-564\", reason: \"OP-5643 recusada: decomposta\" });"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 1543,
+      "trecho": "// objeto deste teste — so importa que T-378 nao seja a ordem e fique nomeada em recusadas."
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 1546,
+      "trecho": "assert.ok(r.recusadas.some((x) => x.id === \"T-378\" && /congelada por OP-378/.test(x.motivo)));"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 1710,
+      "trecho": "assert.ok(r.recusadas.some((x) => x.id === \"T-972\" && /produziu o bloqueio vigente/.test(x.motivo)));"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 1817,
+      "trecho": "assert.ok(r.recusadas.some((x) => x.id === \"T-941\" && /nao andou/.test(x.motivo)),"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 1818,
+      "trecho": "`a recusa nomeia a pasta e o motivo: ${JSON.stringify(r.recusadas)}`);"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 1890,
+      "trecho": "assert.ok(r.recusadas.some((x) => x.id === \"T-951\"), `a recusa explica: ${JSON.stringify(r.recusadas)}`);"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 1920,
+      "trecho": "assert.equal(r.recusadas.length, 2);"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 1921,
+      "trecho": "assert.ok(r.recusadas.every((x) => /congelada por OP-378/.test(x.motivo)));"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 2150,
+      "trecho": "// Medido antes do conserto: as duas OPs emitidas nasciam e as duas eram recusadas na entrada."
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 2166,
+      "trecho": "assert.deepEqual(triar(op, []), [], `a OP emitida (${c.tipo}) foi recusada na triagem`);"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 2303,
+      "trecho": "// do repositorio real: sem ela, a rodada em que T-800 e recusada cairia nos degraus"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 2323,
+      "trecho": "assert.ok(r.recusadas.some((x) => x.id === \"T-800\" && /montagem em curso por agente-1/.test(x.motivo)));"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 2329,
+      "trecho": "// fica nomeado em `recusadas` — nao desaparece, so deixa de travar a rodada."
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 2334,
+      "trecho": "r.recusadas.some((x) => x.id === \"T-800\"),"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 2335,
+      "trecho": "\"o muro em T-800 continua nomeado em recusadas, so nao vira mais a ordem servida\","
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 2344,
+      "trecho": "assert.ok(r.recusadas.some((x) => x.id === \"T-800\" && /sem ator elegivel \\(esgotamento\\)/.test(x.motivo)));"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 3061,
+      "trecho": "assert.ok([a, b].some((r) => r.recusadas.some((x) => x.id === \"zeladoria\" && /LOCK_BUSY/.test(x.motivo))));"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 3567,
+      "trecho": "const recusa = paraIntegrador.recusadas.find((r) => r.id === \"T-971\");"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 3568,
+      "trecho": "assert.ok(recusa, \"T-971 tem de aparecer em recusadas: recusar em silencio esconde a fila\");"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 3647,
+      "trecho": "const recusa = paraFechador.recusadas.find((r) => r.id === \"T-972\");"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 3648,
+      "trecho": "assert.ok(recusa, \"T-972 tem de aparecer em recusadas\");"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 3804,
+      "trecho": "assert.ok(r.recusadas.some((x) => x.id === \"T-983\" && /OP-378/.test(x.motivo)));"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 3843,
+      "trecho": "assert.equal(semColisao.recusadas.some((x) => x.id === \"T-986\"), false, \"nenhuma recusa sobrou contra quem montou e executou\");"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 3884,
+      "trecho": "assert.ok(ordem.recusadas.some((r) => r.id === \"T-742\" && /ator_bloqueio_merito/.test(r.motivo)));"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 3944,
+      "trecho": "assert.match(cedo.recusadas.find((x) => x.id === \"T-310\").motivo, /montagem em curso por dono-morto/);"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 3963,
+      "trecho": "assert.match(terceiro.recusadas.find((x) => x.id === \"T-310\").motivo, /montagem em curso por novo-dono/);"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 4086,
+      "trecho": "`grafia recusada: ${JSON.stringify(grafia)}`,"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 4127,
+      "trecho": "const recusadaNaDevolucao = selecionar(root, \"critico-fecha-973\");"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 4128,
+      "trecho": "assert.match(recusadaNaDevolucao.recusadas.find((x) => x.id === \"T-973\").motivo, /ator_merito/);"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 4137,
+      "trecho": "const recusadaAposHop = selecionar(root, \"critico-fecha-973\", { ignorarLease: true });"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 4138,
+      "trecho": "assert.match(recusadaAposHop.recusadas.find((x) => x.id === \"T-973\").motivo, /ator_merito/);"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 4165,
+      "trecho": "assert.equal(montagemAoExecutor.recusadas.some((x) => x.id === \"T-974\" && /ator_entrega/.test(x.motivo)), false);"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 4169,
+      "trecho": "assert.match(montagemAoCritico.recusadas.find((x) => x.id === \"T-974\").motivo, /ator_revisao/);"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 4181,
+      "trecho": "assert.match(contextoAoCritico.recusadas.find((x) => x.id === \"T-974\").motivo, /ator_revisao/);"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 4212,
+      "trecho": "assert.ok(r.recusadas.some((x) => x.id === \"T-987\" && /proprio reescopo/.test(x.motivo)));"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 4238,
+      "trecho": "assert.match(congelada.recusadas.find((x) => x.id === \"T-434\").motivo, /pesquisa congelada por OP-378/);"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 4273,
+      "trecho": "assert.ok(!r3.recusadas.some((r) => r.id === \"T-996\"), \"tarefa elegivel nao e recusada por telemetria\");"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 4446,
+      "trecho": "assert.ok(!filho.recusadas.some((x) => x.id === \"T-820\" && /veredito em curso/.test(x.motivo)), \"nao pode ser recusado pela lease que o proprio pai nao deveria ter cunhado\");"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 4466,
+      "trecho": "segundo.recusadas.some((x) => x.id === \"T-821\" && /veredito em curso/.test(x.motivo)) || (segundo.ordem && segundo.ordem.tarefa !== \"T-821\"),"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 4496,
+      "trecho": "assert.ok(terceiro.recusadas.some((x) => x.id === \"T-800\"), \"o muro precisa aparecer nomeado em recusadas\");"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 4769,
+      "trecho": "test(\"OP-417: só migrada transfere autoridade; fases órfãs são recusadas\", (t) => {"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 5240,
+      "trecho": "assert.ok(servida.recusadas.some((r) => r.id === \"T-220\"),"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 5241,
+      "trecho": "`T-220 tem de aparecer em recusadas para ${juiz}: recusar em silencio esconde a fila`);"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 5331,
+      "trecho": "assert.ok(naRevisao.recusadas.some((x) => x.id === \"T-435\" && /nao pode julga-la/.test(x.motivo)),"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 5338,
+      "trecho": "assert.ok(noTerminal.recusadas.some((x) => x.id === \"T-435\" && /nao pode julga-la/.test(x.motivo)),"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 5399,
+      "trecho": "assert(r.recusadas.some((x) => x.id === \"T-405\" && /nao pode julga-la/.test(x.motivo)));"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 5401,
+      "trecho": "assert(r.recusadas.some((x) => x.id === \"T-405\" && /julgou o merito/.test(x.motivo)));"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 5469,
+      "trecho": "// A triagem: a mesma OP passa ou e recusada so pelo veredito da evidencia."
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 5713,
+      "trecho": "// mas so `recusada` e `sem_desfecho` viraram codigo: para `encerrada` nao havia verificacao"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 5713,
+      "trecho": "// mas so `recusada` e `sem_desfecho` viraram codigo: para `encerrada` nao havia verificacao"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 5717,
+      "trecho": "// da de `sem_desfecho` reprovaria os 218, que e o oposto do servico dela."
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 5863,
+      "trecho": "// `recusadas`, que e a forma que DESPERTAR.md secao 2 manda o agente interpretar. O agente"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 5882,
+      "trecho": "assert.equal(r.ordem.reserva_recusada.codigo, \"PROPOSTAS_PENDENTES\");"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 5883,
+      "trecho": "assert.equal(r.ordem.reserva_recusada.estado_alvo, \"em_revisao\");"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 5884,
+      "trecho": "assert.match(r.ordem.reserva_recusada.motivo, /propor\\.js confirmar/);"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 5885,
+      "trecho": "assert.ok(r.recusadas.some((x) => x.id === \"T-710\" && /PROPOSTAS_PENDENTES/.test(x.motivo)));"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 5893,
+      "trecho": "assert.equal(depois.ordem.reserva_recusada, undefined);"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 5899,
+      "trecho": "// ao seletor, nomear a colisao em `recusadas` e reservar T-721 — nao morrer, nem devolver a"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 5918,
+      "trecho": "assert.ok(perdedor.recusadas.some((r) => r.id === \"T-720\" && /INVALID_TRANSITION/.test(r.motivo)));"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 5964,
+      "trecho": "assert.equal(batida.ordem.reserva_recusada.codigo, \"PROPOSTAS_PENDENTES\");"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 5969,
+      "trecho": "assert.equal(depois.ordem.reserva_recusada, undefined);"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 5990,
+      "trecho": "assert.equal(batida.ordem.reserva_recusada.codigo, \"PROPOSTAS_PENDENTES\");"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 5991,
+      "trecho": "assert.match(batida.ordem.reserva_recusada.proxima_chamada, /somente T-771/);"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 5999,
+      "trecho": "assert.equal(depois.ordem.reserva_recusada, undefined);"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 6028,
+      "trecho": "assert.equal(batida.ordem.reserva_recusada.codigo, \"PROPOSTAS_PENDENTES\");"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 6037,
+      "trecho": "assert.ok(depois.recusadas.some((r) => r.id === \"rodada\" && /Z-071/.test(r.motivo)));"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 6059,
+      "trecho": "assert.ok(resultados.some((r) => r.recusadas.some((x) => x.id === \"T-730\""
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 6193,
+      "trecho": "assert.ok(obsoleta.recusadas.some((x) => x.id === \"T-802\" && /mudou para 'cancelada'.*papel e derivado do estado atual/.test(x.motivo)));"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 6228,
+      "trecho": "assert.ok(!r.recusadas.some((x) => x.id === \"T-810\"));"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 6244,
+      "trecho": "// T-170, implementando `DEC-006`: `sem_desfecho` — a saida que a maquina de oportunidades nao"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 6251,
+      "trecho": "//   (b) `validar.js` recusa `estado: sem_desfecho` com \"estado de oportunidade invalido\" — o"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 6260,
+      "trecho": "test(\"DEC-006/T-170: sem_desfecho e canonico, fica fora da triagem, prende bloqueio e nao e descrito como tarefa a caminho\", async (t) => {"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 6261,
+      "trecho": "const ESTADO = \"sem_desfecho\";"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 6269,
+      "trecho": "assert.deepEqual(ORDEM_OPORTUNIDADE, [\"aberta\", \"aceita\", \"em_tarefa\", ESTADO, \"recusada\", \"encerrada\"]);"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 6326,
+      "trecho": "assert.ok(triar(candidata, []).some((m) => /nao e candidato/.test(m)), \"sem_desfecho nao pode voltar a fila do planejador\");"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 6366,
+      "trecho": "// aqui e tarefa que nao terminou: `sem_desfecho` afirma que nao ha tarefa a caminho."
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 6399,
+      "trecho": "/unica aresta para 'sem_desfecho' sai de 'em_tarefa'/,"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 6495,
+      "trecho": "// papel. O teste trava: as tres origens aceitas COM o papel; as tres recusadas SEM papel e com"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 6496,
+      "trecho": "// OUTRO papel; `recusada` recusada ate com o papel certo, nomeando aresta e secao; e que a OP"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 6497,
+      "trecho": "// recusada nao muda de estado nem ganha historico do ato. T-315 (OP-1028) acrescentou"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 6498,
+      "trecho": "// `sem_desfecho` as origens aceitas (`research/testes/oportunidades-saida-sem-desfecho.test.js`);"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 6500,
+      "trecho": "test(\"T-307/T-315: encerrar so aceita aberta, aceita, em_tarefa e sem_desfecho, e so do revisor-integrador (FLUXO.md §7)\", (t) => {"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 6520,
+      "trecho": "for (const estado of [\"aberta\", \"aceita\", \"em_tarefa\", \"sem_desfecho\"]) {"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 6534,
+      "trecho": "for (const estado of [\"recusada\"]) {"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 6539,
+      "trecho": "`${estado} -> encerrada tem de ser recusada nomeando aresta e secao, ate com o papel certo`,"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 6554,
+      "trecho": "// recusadas sem tocar o arquivo nem o historico; parecer bloqueante aberto contra a origem"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 6589,
+      "trecho": "for (const estado of [\"aceita\", \"em_tarefa\", \"sem_desfecho\", \"recusada\", \"encerrada\"]) {"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 6589,
+      "trecho": "for (const estado of [\"aceita\", \"em_tarefa\", \"sem_desfecho\", \"recusada\", \"encerrada\"]) {"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 6594,
+      "trecho": "`${estado} -> aceita tem de ser recusada nomeando aresta e secao`,"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 6708,
+      "trecho": "for (const estado of [\"em_tarefa\", \"encerrada\", \"recusada\", \"sem_desfecho\"]) {"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/testes/operacao.test.js",
+      "linha": 6708,
+      "trecho": "for (const estado of [\"em_tarefa\", \"encerrada\", \"recusada\", \"sem_desfecho\"]) {"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/testes/oportunidades-faixa-falhou-cancelada.test.js",
+      "linha": 16,
+      "trecho": "//   cancelada                      -> sem_desfecho"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/testes/oportunidades-faixa-falhou-cancelada.test.js",
+      "linha": 17,
+      "trecho": "//   falhou com --oportunidade      -> sem_desfecho"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/testes/oportunidades-faixa-falhou-cancelada.test.js",
+      "linha": 18,
+      "trecho": "//   falhou por criterio de morte   -> sem_desfecho SE o criterio que disparou difere do da OP;"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/testes/oportunidades-faixa-falhou-cancelada.test.js",
+      "linha": 95,
+      "trecho": "test(\"T-311/OP-670: cancelada leva a OP a sem_desfecho, e o campo `oportunidade` do bloqueio e causa, nao origem\", async (t) => {"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/testes/oportunidades-faixa-falhou-cancelada.test.js",
+      "linha": 118,
+      "trecho": "assert.equal(r.estado, \"sem_desfecho\");"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/testes/oportunidades-faixa-falhou-cancelada.test.js",
+      "linha": 120,
+      "trecho": "assert.equal(estadoDe(origem), \"sem_desfecho\");"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/testes/oportunidades-faixa-falhou-cancelada.test.js",
+      "linha": 127,
+      "trecho": "// O ato escreve o rastro que o validador cobra: nenhuma queixa de `sem_desfecho` sem rastro."
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/oportunidades-faixa-falhou-cancelada.test.js",
+      "linha": 132,
+      "trecho": "test(\"T-311/OP-670: cancelada direto de criada e tarefa viva — viva e recusada, terminal passa\", async (t) => {"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/testes/oportunidades-faixa-falhou-cancelada.test.js",
+      "linha": 140,
+      "trecho": "\"sem_desfecho afirma que nao ha tarefa a caminho: com a tarefa viva a frase seria falsa\","
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/testes/oportunidades-faixa-falhou-cancelada.test.js",
+      "linha": 145,
+      "trecho": "assert.equal(r.estado, \"sem_desfecho\");"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/testes/oportunidades-faixa-falhou-cancelada.test.js",
+      "linha": 149,
+      "trecho": "test(\"T-311/OP-670: falhou com --oportunidade leva a OP a sem_desfecho e nomeia o achado que voltou para a fila\", async (t) => {"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/testes/oportunidades-faixa-falhou-cancelada.test.js",
+      "linha": 167,
+      "trecho": "assert.equal(r.estado, \"sem_desfecho\");"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/testes/oportunidades-faixa-falhou-cancelada.test.js",
+      "linha": 169,
+      "trecho": "assert.equal(estadoDe(origem), \"sem_desfecho\");"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/testes/oportunidades-faixa-falhou-cancelada.test.js",
+      "linha": 173,
+      "trecho": "test(\"T-311/OP-670: falhou por criterio de morte exige declarar se o criterio e o da OP; coincide manda para encerrar, difere vai a sem_desfecho\", async (t) => {"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/testes/oportunidades-faixa-falhou-cancelada.test.js",
+      "linha": 195,
+      "trecho": "// Coincide: a OP foi respondida; `sem_desfecho` afirmaria que nada a resolveu. Recusa e aponta `encerrar`."
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/testes/oportunidades-faixa-falhou-cancelada.test.js",
+      "linha": 205,
+      "trecho": "assert.equal(r.estado, \"sem_desfecho\");"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/testes/oportunidades-faixa-falhou-cancelada.test.js",
+      "linha": 218,
+      "trecho": "assert.equal(r.estado, \"sem_desfecho\");"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/testes/oportunidades-faixa-falhou-cancelada.test.js",
+      "linha": 230,
+      "trecho": "// (`sem_desfecho -> encerrada`, so do integrador, com artefato). O que o teste guarda e que a justificativa"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/testes/oportunidades-faixa-falhou-cancelada.test.js",
+      "linha": 231,
+      "trecho": "// nao volte a chamar `sem_desfecho` de reversivel nem de sem saida."
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/testes/oportunidades-faixa-falhou-cancelada.test.js",
+      "linha": 233,
+      "trecho": "assert.doesNotMatch(fluxo, /não tem saída por ferramenta/, \"FLUXO.md nao pode voltar a dizer que sem_desfecho nao tem saida\");"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/testes/oportunidades-faixa-falhou-cancelada.test.js",
+      "linha": 234,
+      "trecho": "assert.doesNotMatch(fluxo, /sem_desfecho` é reversível/);"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/testes/oportunidades-saida-sem-desfecho.test.js",
+      "linha": 10,
+      "trecho": "// T-315 (OP-1028). `sem_desfecho` nao tinha comando de saida: `ORIGENS_QUE_ENCERRAM` era `aberta`,"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/testes/oportunidades-saida-sem-desfecho.test.js",
+      "linha": 11,
+      "trecho": "// `aceita`, `em_tarefa`, e `encerrar` recusava `sem_desfecho` mesmo com o papel certo (o caso"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/testes/oportunidades-saida-sem-desfecho.test.js",
+      "linha": 13,
+      "trecho": "// (`FLUXO.md` secao 7) e UMA aresta nova, `sem_desfecho -> encerrada`, ato exclusivo do"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/testes/oportunidades-saida-sem-desfecho.test.js",
+      "linha": 19,
+      "trecho": "//   (3) NENHUMA aresta de sem_desfecho para aberta ou aceita (reabriria o laco de recriacao da"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/oportunidades-saida-sem-desfecho.test.js",
+      "linha": 21,
+      "trecho": "//   (4) `recusada` continua sem aresta para `encerrada`, e `encerrada` nao tem saida."
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/testes/oportunidades-saida-sem-desfecho.test.js",
+      "linha": 57,
+      "trecho": "test(\"T-315/OP-1028: sem_desfecho -> encerrada passa com revisor-integrador, artefato e motivo, e deixa rastro com marcador\", (t) => {"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/testes/oportunidades-saida-sem-desfecho.test.js",
+      "linha": 58,
+      "trecho": "const f = fixture(t, \"sem_desfecho\");"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/testes/oportunidades-saida-sem-desfecho.test.js",
+      "linha": 61,
+      "trecho": "assert.equal(estadoDe(f.arquivo), \"encerrada\", \"sem_desfecho -> encerrada tem de passar com o papel certo\");"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/testes/oportunidades-saida-sem-desfecho.test.js",
+      "linha": 65,
+      "trecho": "assert.match(historia, /saida de sem_desfecho/, \"o historico diz de onde a OP saiu: sem o marcador a saida e indistinguivel de encerrar a partir de aberta\");"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/testes/oportunidades-saida-sem-desfecho.test.js",
+      "linha": 66,
+      "trecho": "const queixas = validateResearch(f.raiz).issues.filter((i) => /OP-960/.test(i) && /encerrada|sem_desfecho/.test(i));"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/testes/oportunidades-saida-sem-desfecho.test.js",
+      "linha": 70,
+      "trecho": "test(\"T-315/OP-1028: a saida de sem_desfecho recusa papel errado, ausencia de papel, artefato e motivo fracos, sem tocar a OP\", (t) => {"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/testes/oportunidades-saida-sem-desfecho.test.js",
+      "linha": 72,
+      "trecho": "const f = fixture(t, \"sem_desfecho\");"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/testes/oportunidades-saida-sem-desfecho.test.js",
+      "linha": 74,
+      "trecho": "intacta(f, \"sem_desfecho\", `papel ${JSON.stringify(papel)}`);"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/testes/oportunidades-saida-sem-desfecho.test.js",
+      "linha": 77,
+      "trecho": "const f = fixture(t, \"sem_desfecho\");"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/testes/oportunidades-saida-sem-desfecho.test.js",
+      "linha": 79,
+      "trecho": "intacta(f, \"sem_desfecho\", `artefato ${JSON.stringify(artefato)}`);"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/testes/oportunidades-saida-sem-desfecho.test.js",
+      "linha": 82,
+      "trecho": "const f = fixture(t, \"sem_desfecho\");"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/testes/oportunidades-saida-sem-desfecho.test.js",
+      "linha": 84,
+      "trecho": "intacta(f, \"sem_desfecho\", `motivo ${JSON.stringify(motivo)}`);"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/oportunidades-saida-sem-desfecho.test.js",
+      "linha": 88,
+      "trecho": "test(\"T-315/OP-1028: nenhuma aresta nova de sem_desfecho para aberta ou aceita, e as saidas de recusada e encerrada seguem fechadas\", (t) => {"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/testes/oportunidades-saida-sem-desfecho.test.js",
+      "linha": 88,
+      "trecho": "test(\"T-315/OP-1028: nenhuma aresta nova de sem_desfecho para aberta ou aceita, e as saidas de recusada e encerrada seguem fechadas\", (t) => {"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/testes/oportunidades-saida-sem-desfecho.test.js",
+      "linha": 89,
+      "trecho": "// (a) `aceitar` so sai de `aberta`: sem_desfecho -> aceita nao existe, nem com o papel certo."
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/testes/oportunidades-saida-sem-desfecho.test.js",
+      "linha": 90,
+      "trecho": "const a = fixture(t, \"sem_desfecho\");"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/testes/oportunidades-saida-sem-desfecho.test.js",
+      "linha": 91,
+      "trecho": "assert.throws(() => aceitarOportunidade(\"OP-960\", { motivo: \"tentativa de reabrir uma OP sem desfecho pelo caminho de aceitar\", papel: \"planejador\", raiz: a.raiz }), /aresta sem_desfecho -> aceita nao existe/);"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/testes/oportunidades-saida-sem-desfecho.test.js",
+      "linha": 92,
+      "trecho": "intacta(a, \"sem_desfecho\", \"aceitar\");"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/testes/oportunidades-saida-sem-desfecho.test.js",
+      "linha": 93,
+      "trecho": "// (b) `marcarSemDesfecho` so sai de em_tarefa: nao ha volta nem repeticao a partir de sem_desfecho."
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/testes/oportunidades-saida-sem-desfecho.test.js",
+      "linha": 94,
+      "trecho": "const b = fixture(t, \"sem_desfecho\");"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/testes/oportunidades-saida-sem-desfecho.test.js",
+      "linha": 95,
+      "trecho": "assert.throws(() => marcarSemDesfecho(\"OP-960\", { motivo: \"tentativa de repetir o ato sobre OP que ja esta sem desfecho\", tarefa: \"T-9999\", papel: \"revisor-integrador\", raiz: b.raiz }), /unica aresta para 'sem_desfecho' sai de 'em_tarefa'|tarefa/);"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/testes/oportunidades-saida-sem-desfecho.test.js",
+      "linha": 96,
+      "trecho": "assert.equal(estadoDe(b.arquivo), \"sem_desfecho\");"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/testes/oportunidades-saida-sem-desfecho.test.js",
+      "linha": 98,
+      "trecho": "const c = fixture(t, \"sem_desfecho\");"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/oportunidades-saida-sem-desfecho.test.js",
+      "linha": 103,
+      "trecho": "// (d) recusada continua sem aresta para encerrada."
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/oportunidades-saida-sem-desfecho.test.js",
+      "linha": 104,
+      "trecho": "const d = fixture(t, \"recusada\");"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/oportunidades-saida-sem-desfecho.test.js",
+      "linha": 105,
+      "trecho": "assert.throws(() => encerrarOportunidade(\"OP-960\", { motivo: MOTIVO, artefato: ARTEFATO, papel: \"revisor-integrador\", raiz: d.raiz }), (e) => e.message.includes(\"aresta recusada -> encerrada\") && /FLUXO\\.md secao 7/.test(e.message));"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/oportunidades-saida-sem-desfecho.test.js",
+      "linha": 106,
+      "trecho": "intacta(d, \"recusada\", \"recusada\");"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/testes/painel.test.js",
+      "linha": 535,
+      "trecho": "// T-170 / `DEC-006`: `sem_desfecho` entra na quarta posicao — logo depois de `em_tarefa`, de"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/painel.test.js",
+      "linha": 539,
+      "trecho": "assert.deepEqual(todas.ordem, [\"aberta\", \"aceita\", \"em_tarefa\", \"sem_desfecho\", \"recusada\", \"encerrada\"]);"
+    },
+    {
+      "termo": "sem_desfecho",
+      "arquivo": "research/testes/painel.test.js",
+      "linha": 539,
+      "trecho": "assert.deepEqual(todas.ordem, [\"aberta\", \"aceita\", \"em_tarefa\", \"sem_desfecho\", \"recusada\", \"encerrada\"]);"
+    },
+    {
+      "termo": "recusada",
+      "arquivo": "research/testes/sobrepor-nota.test.js",
+      "linha": 115,
+      "trecho": "test(\"idempotencia: segunda aplicacao do mesmo bloco e recusada e nada muda\", () => {"
+    }
+  ],
+  "total_hits": 406,
+  "controle_positivo": null,
+  "conclusao": "406 ocorrencia(s) para as consultas declaradas em 89 arquivo(s)"
+}

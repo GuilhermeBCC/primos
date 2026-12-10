@@ -1,0 +1,51 @@
+diff --git a/research/governanca/FLUXO.md b/research/governanca/FLUXO.md
+index c9dd43a..a323a0e 100644
+--- a/research/governanca/FLUXO.md
++++ b/research/governanca/FLUXO.md
+@@ -4,7 +4,7 @@ tipo_documento: governanca.protocolo
+ estado_documental: ativo
+ autoria: Guilherme Farias Lima
+ criado_em: 2026-08-04
+-atualizado_em: 2026-11-28
++atualizado_em: 2026-12-09
+ ---
+ 
+ # Fluxo de trabalho
+@@ -153,8 +153,8 @@ antes de mexer aqui):
+ Por que a ordem é esta: fechar o que já foi pago vem antes de abrir frente nova. A zeladoria vem
+ primeiro porque é a única fila que termina em zero toda rodada. O degrau 7 só serve parecer que
+ **trava** tarefa viva, e o crítico não reabre nada — fechado o parecer, a causa cai e o 8 serve
+-o diretor. **Causa caída** exige as três: a oportunidade do último bloqueio está `encerrada` ou
+-`recusada`; nenhuma causa anterior segue viva; e nenhum parecer `bloqueante` segue `aberta`
++o diretor. **Causa caída** exige as três: a oportunidade do último bloqueio está `encerrada`,
++`recusada` ou `arquivada`; nenhuma causa anterior segue viva; e nenhum parecer `bloqueante` segue `aberta`
+ contra a tarefa. Nas faixas 8 e 13, quem produziu o bloqueio não decide o próprio reescopo, e tarefa congelada por
+ `OP-378` não é servida (`bloqueadasElegiveis`). Os degraus 7 e 8 cedem depois de `ATORES_ANTES_DE_ESCALAR` (2) atores distintos
+ receberem a pasta sem que ela ande. Quem escreveu o parecer pode fechá-lo; quem executou a
+@@ -268,7 +268,7 @@ a ferramenta exige busca de duplicata; o que já existe recebe evidência na mes
+ `origem` nomeia tarefa e artefato. Para rotear ao papel certo, declare `--papel-alvo <papel>`.
+ 
+ **Estados:** `aberta → aceita → em_tarefa → encerrada`; `aceita → encerrada`; `aberta →
+-encerrada`; `sem_desfecho → encerrada`; `em_tarefa → sem_desfecho`; `aberta → recusada`. Toda mudança é ato com rastro, pela
++encerrada`; `sem_desfecho → encerrada`; `em_tarefa → sem_desfecho`; `aberta → recusada`; `aceita → arquivada` (`DEC-016`; `arquivada` é terminal, sem aresta de saída). Toda mudança é ato com rastro, pela
+ ferramenta, nunca edição à mão:
+ 
+ | ato | comando | quem |
+@@ -276,13 +276,16 @@ ferramenta, nunca edição à mão:
+ | aceitar | `oportunidades.js aceitar --id OP-NNN --motivo "<critério>" --papel planejador` | `planejador` |
+ | recusar | motivo escrito; silêncio não é recusa | `planejador` |
+ | virar tarefa | `planejar.js --criar`, ou `tarefas.js create ... --oportunidade OP-NNN --ator <quem>` | quem cria a tarefa |
++| arquivar | `oportunidades.js arquivar --id OP-NNN --motivo "<o que mudou, com o comando que prova>" --papel planejador`; só de `aceita`; `--motivo` mín. 20 caracteres, gravado na seção `## Decisão` e no `.log.md` no mesmo ato (`DEC-016`, `T-327`) | `planejador` |
+ | encerrar | `oportunidades.js encerrar` com artefato existente, comando que reconfere o critério e encerrador ≠ produtor; origens `aberta`, `aceita`, `em_tarefa` e `sem_desfecho` (`T-315`) | só `revisor-integrador` |
+ | sem desfecho | `oportunidades.js sem-desfecho --id OP-NNN --tarefa T-NNN --motivo "..."`, depois de a tarefa estar em estado terminal (`concluida`, `falhou` ou `cancelada`); em `falhou` por critério de morte, com `--criterio-da-op coincide ou difere` | `revisor-integrador`, ao concluir ou em rodada própria depois de `falhou`/`cancelada` |
+ 
+ `sem_desfecho` afirma só isto: nada resolveu a oportunidade e não há tarefa a caminho. Não volta
+-sozinha para a fila e continua prendendo tarefa bloqueada (só `encerrada` e `recusada` derrubam a
++sozinha para a fila e continua prendendo tarefa bloqueada (só `encerrada`, `recusada` e `arquivada` derrubam a
+ causa). Sai por uma aresta só, `sem_desfecho → encerrada` (`T-315`, `OP-1028`): `encerrar`, só com `--papel revisor-integrador`, `--artefato` (mín. 3 caracteres) e `--motivo` (mín. 20), e o histórico grava `[saida de sem_desfecho]` junto do artefato. Quem a usa **afirma** que um artefato resolveu a pergunta que a tarefa não resolveu; sem artefato nomeado a ferramenta recusa. Não há aresta de `sem_desfecho` para `aberta` nem `aceita`. `recusada` não vai para `encerrada`.
+ 
++**`arquivada` (`DEC-016`, `T-327`).** Afirma isto e nada a mais: o **alvo ou a premissa** da oportunidade `aceita` deixou de existir ou foi superado, nada a resolveu e ninguém a recusou. Difere de `recusada` (decisão do planejador sobre oportunidade `aberta`, nunca trabalhada), de `encerrada` (há artefato que a resolveu) e de `sem_desfecho` (a tarefa a caminho terminou sem resolver). O ato é do `planejador` e a aresta é uma só, `aceita → arquivada`: o comando recusa qualquer outra origem (`aberta`, `em_tarefa`, `sem_desfecho`, `recusada`, `encerrada` e a própria `arquivada`), recusa `--papel` diferente de `planejador` e `--motivo` com menos de 20 caracteres. O motivo diz o que mudou e traz o comando que prova, e vai para a seção `## Decisão` e para o `.log.md` no mesmo ato. É terminal: nenhuma aresta sai dela, e por isso ela derruba a causa de bloqueio de tarefa presa a ela (§3), como `recusada`. Limites declarados: o ato não confere se há tarefa viva citando a oportunidade nem parecer bloqueante aberto na origem, e o validador cobra o motivo escrito, não o rastro do ato — documento posto em `arquivada` à mão, com a seção preenchida, passa (`research/tarefas/T-327/outbox/resultado.md`).
++
+ **Faixa `falhou`/`cancelada` — decidida pelo fluxo em 2026-11-28 (`T-311`, `OP-670`; `DEC-006` §6b, `DEC-009` §4).**
+ `DEC-006` §6b mandou "decidir essa subfaixa ou escalar de novo"; escalar deixou de ser saída (`DEC-009` §4) e o
+ dono ordenou em 2026-11-28 que nada dependa dele. A regra se lê do **evento terminal** da tarefa:

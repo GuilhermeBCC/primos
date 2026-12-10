@@ -1,0 +1,15 @@
+✔ T-327: arquivada e estado canonico de oportunidade (0.9438ms)
+✔ T-327: aceita -> arquivada grava estado, atualizado_em, ## Decisao e historico no mesmo ato (87.1162ms)
+✔ T-327: arquivar preserva o texto que ja estava em ## Decisao e as secoes seguintes, e cria a secao se faltar (64.0845ms)
+✔ T-327: arquivar em documento com fim de linha CRLF nao mistura LF e CRLF (12.2168ms)
+✔ T-327: so aceita vira arquivada; as outras seis origens recusam nomeando a aresta e a secao, sem tocar a OP (95.6466ms)
+✔ T-327: arquivar exige --papel planejador e --motivo de pelo menos 20 caracteres (113.2585ms)
+✔ T-327: arquivada e terminal: nenhum ato existente tira a OP dela (10.5709ms)
+✔ T-327: pela CLI, arquivar grava o ato, a fila ganha a secao Arquivadas e listar --estado arquivada acha a OP (22196.0345ms)
+✔ T-327: validar.js aceita arquivada com motivo escrito em ## Decisao e reprova sem ele (195.3607ms)
+✔ T-327: o enum do schema, OPPORTUNITY_STATES e STATES andam juntos com arquivada (Par 6 de validar.js) (328.488ms)
+✔ T-327: OP arquivada nao e causa viva de bloqueio no despertar; OP aceita continua sendo (427.4759ms)
+✔ T-327: retrospectiva trata arquivada como terminal: nao aplicado, defeito vivo por classe e deduplicacao de emitir (639.0586ms)
+ℹ tests 12
+ℹ pass 12
+ℹ fail 0

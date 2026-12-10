@@ -1,0 +1,43 @@
+diff --git a/research/governanca/DECISOES.md b/research/governanca/DECISOES.md
+index 4089f15..e58b5ba 100644
+--- a/research/governanca/DECISOES.md
++++ b/research/governanca/DECISOES.md
+@@ -4,7 +4,7 @@ tipo_documento: governanca.decisao
+ estado_documental: ativo
+ autoria: Guilherme Farias Lima
+ criado_em: 2026-11-28
+-atualizado_em: 2026-12-02
++atualizado_em: 2026-12-09
+ ---
+ 
+ # Decisões do dono
+@@ -32,6 +32,7 @@ cria vai para um dos três lugares de norma. Não se cria arquivo novo por decis
+ | `DEC-011` | 2026-09-09 | publicação retida até um problema do milênio resolvido | sim |
+ | `DEC-012` | 2026-10-07 | duas semanas só de pesquisa | **expirou** em 2026-10-21 |
+ | `DEC-013` | 2026-11-28 | a norma é consolidada em três lugares; um agente com subagentes opera o fluxo | sim |
++| `DEC-016` | 2026-12-09 | estado `arquivada`: oportunidade `aceita` cujo alvo ou premissa deixou de existir sai por uma aresta própria, terminal | sim |
+ 
+ ## DEC-001 — convivência controlada (2026-08-04)
+ 
+@@ -249,3 +250,21 @@ fronteira teve número movido e nenhuma linha fechou ou trocou de alvo.
+ **Implementação:** `T-319`, a partir de `OP-1051` (texto em `AGENTS.md` §2.13, `FLUXO.md` §1,
+ `diretor.md` §2, `planejador.md` §2 e `agente-cientifico.md` §0.2). Cobrança em código fica em
+ oportunidade própria.
++
++## DEC-016 — estado `arquivada` para oportunidade aceita obsoleta (2026-12-09)
++
++O dono, verbatim, em chat (2026-12-09, registrado no contrato de `T-327`, aberta a partir de `OP-827`): *"crie um estado arquivado e passe as obsoletas para la"*.
++
++**O que fica decidido:** vale `FLUXO.md` §7 e `research/schemas/oportunidade.schema.md`.
++
++- Existe o estado `arquivada`: a oportunidade `aceita` cujo **alvo ou premissa** deixou de existir ou foi superado, sem que nada a resolvesse e sem que ninguém a recusasse. Não é `recusada` (decisão sobre oportunidade `aberta`, nunca trabalhada), nem `encerrada` (há artefato que resolveu), nem `sem_desfecho` (a tarefa a caminho terminou sem resolver).
++- A aresta é uma só, `aceita → arquivada`, ato do `planejador`: `oportunidades.js arquivar --id OP-NNN --motivo "<o que mudou, com o comando que prova>" --papel planejador`, motivo com no mínimo 20 caracteres, gravado na seção `## Decisão` e no `.log.md` no mesmo ato. `arquivada` é terminal: não há aresta `arquivada → *`, e ela derruba a causa de bloqueio de tarefa presa a ela, como `recusada`.
++- "Passe as obsoletas para lá" é uma **etapa posterior**: quem decide quais oportunidades `aceita` estão obsoletas é o `planejador`, em tarefa própria, uma por uma e com o comando que prova a obsolescência. `T-327` instala o estado e a aresta e não arquiva nenhuma oportunidade real.
++
++**O que não muda:** as quatro condições de `AGENTS.md` §2.5, a lista da §2.12 e as demais arestas de oportunidade (`aberta → aceita`, `→ encerrada`, `em_tarefa → sem_desfecho`, `aberta → recusada`).
++
++**Diretriz 2:** serve à diretriz 1 porque oportunidade `aceita` que ninguém vai executar disputa a atenção do planejador com a pesquisa viva, e hoje não tinha saída que dissesse a verdade: `encerrada` exige artefato que resolveu, `recusada` não tem aresta desde `aceita`, e sobrava editar o campo à mão. Em 2026-12-09, numa cópia do repositório, `node research/ferramentas/oportunidades.js listar --estado aceita` devolve 224 oportunidades (medido em `research/tarefas/T-327/outbox/resultado.md`). Serve à diretriz 3 porque quem arquiva é o papel competente, com o critério escrito no motivo, sem decisão humana.
++
++**O risco, dito:** `arquivada` vira cesto de oportunidade incômoda, arquivada sem prova de obsolescência; e o validador cobra o motivo escrito, não o rastro do ato, então documento posto em `arquivada` à mão com a seção preenchida passa. **Como saber se falhou:** uma oportunidade `arquivada` cujo comando do motivo, reexecutado, não confirma a obsolescência; ou uma `arquivada` sem entrada no `.log.md` com origem `oportunidades.js arquivar`.
++
++**Implementação:** `T-327`, a partir de `OP-827` (`oportunidades.js`, `validar.js`, `despertar.js`, `retrospectiva.js`, `oportunidade.schema.md`, `FLUXO.md` §3 e §7, teste `oportunidades-arquivada.test.js`).

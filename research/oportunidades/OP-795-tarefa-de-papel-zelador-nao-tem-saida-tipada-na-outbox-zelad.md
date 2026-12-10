@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aceita
+estado: encerrada
 origem: Z-088 (zeladoria, agente-2, 2026-09-25); T-209
 papel_alvo: diretor
 criado_em: 2026-09-25
-atualizado_em: 2026-10-01
+atualizado_em: 2026-12-10
 ---
 
 # OP-795 — tarefa de papel zelador nao tem saida tipada na outbox: zelador.md nao declara outbox/... (grep -n outbox zelador.md so acha a linha 171, sobre T-176) e agente-cientifico.md 9.6 declara codigo/tabelas; montar-contexto.js plan deriva outbox_opcional do papel e grava [] em T-209, que pedia tabelas/instalacao-diff.txt; decidir se a norma do zelador ganha 9.6 ou se plan le as saidas da tarefa

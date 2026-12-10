@@ -4,11 +4,11 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: pesquisa
-estado: aceita
+estado: encerrada
 origem: RC-T-125 (revisor-critico agente-1)
 papel_alvo: agente-cientifico
 criado_em: 2026-09-10
-atualizado_em: 2026-09-23
+atualizado_em: 2026-12-10
 ---
 
 # OP-726 — T-185 precisa contar o aninhamento de janelas: um evento que entra em n(0,5d, t) entra em todo n(W', t) com W' >= 0,5d, e em G3 o instante 25 que vira S22 (W=0,5d) e tambem um dos tres 9 centrais de G3:1

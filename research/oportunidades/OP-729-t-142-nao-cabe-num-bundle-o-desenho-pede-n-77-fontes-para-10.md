@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aceita
+estado: encerrada
 origem: T-142
 papel_alvo: diretor
 criado_em: 2026-09-11
-atualizado_em: 2026-09-23
+atualizado_em: 2026-12-10
 ---
 
 # OP-729 — T-142 nao cabe num bundle: o desenho pede n=77 fontes para +-10 pontos a 95% e o teto de 1.000.000 bytes comporta 68; e o split 52/44 que ela quer estreitar tem denominador errado (RC-T-133 achado 4)

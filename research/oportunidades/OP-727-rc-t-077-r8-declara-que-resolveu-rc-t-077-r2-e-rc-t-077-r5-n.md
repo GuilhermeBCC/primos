@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aceita
+estado: encerrada
 origem: T-077, rodada de sub-agente-1-am (revisor-critico, em_revisao), 2026-09-11
 papel_alvo: revisor-integrador
 criado_em: 2026-09-11
-atualizado_em: 2026-09-23
+atualizado_em: 2026-12-10
 ---
 
 # OP-727 — RC-T-077-r8 declara que resolveu RC-T-077-r2 e RC-T-077-r5 na propria rodada, e os dois seguem estado aberta no disco, sem entrada de resolucao no historico .log.md: o revisao-critica.js resolver nao foi executado, e quem ler a lista de pareceres abertos de T-077 pelo corpo de r8 contara dois a menos

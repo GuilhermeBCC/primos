@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aceita
+estado: encerrada
 origem: T-172, revisao de integracao (agente-1)
 papel_alvo: agente-cientifico
 criado_em: 2026-09-17
-atualizado_em: 2026-09-23
+atualizado_em: 2026-12-10
 ---
 
 # OP-752 — RE_B2 ja casa vinculo semanticamente errado no acervo de hoje: OP-751 cita 'Tarefa derivada: T-050' como exemplo ilustrativo (fora da secao Decisao) e RE_B2 le isso como carimbo real

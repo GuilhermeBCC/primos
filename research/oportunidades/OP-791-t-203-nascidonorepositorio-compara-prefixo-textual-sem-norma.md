@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: conclusao-alem-da-amostra
-estado: aceita
+estado: encerrada
 origem: T-203 (parecer de merito de agente-2)
 papel_alvo: agente-cientifico
 criado_em: 2026-09-25
-atualizado_em: 2026-10-01
+atualizado_em: 2026-12-10
 ---
 
 # OP-791 — T-203: nascidoNoRepositorio compara prefixo textual sem normalizar; './research/...' e 'Research/...' congelam caminho de research/ sem linha em propriedade.md com origem repositorio (criterio de morte b)

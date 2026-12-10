@@ -4,11 +4,11 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: pesquisa
-estado: aceita
+estado: encerrada
 origem: T-291
 papel_alvo: agente-cientifico
 criado_em: 2026-11-24
-atualizado_em: 2026-11-27
+atualizado_em: 2026-12-10
 ---
 
 # OP-993 — Ler Sander 1992 (Mathematika 39 Teorema 1; J. reine angew. Math. 430 Teorema 3) como fonte do caso theta=1/2 de C_inf e de H1; copia aberta no repositorio de Hannover

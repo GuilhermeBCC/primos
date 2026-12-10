@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aceita
+estado: encerrada
 origem: T-140
 papel_alvo: diretor
 criado_em: 2026-09-11
-atualizado_em: 2026-09-23
+atualizado_em: 2026-12-10
 ---
 
 # OP-728 — T-140 ficou viva depois de T-181: o objeto dela e a camada 2 da conferencia de citacao do harness removido, e o inventario de destino de T-181 (criterio 6: T-134, T-135, T-138, T-166) nao a nomeia

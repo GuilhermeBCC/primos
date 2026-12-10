@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: em_tarefa
 origem: T-217 (agente-3, zelador, 2026-10-04), passo (3) das Instrucoes; Z-091 item OP-408
 papel_alvo: planejador
 criado_em: 2026-10-04
-atualizado_em: 2026-10-04
+atualizado_em: 2026-12-09
 ---
 
 # OP-827 — OP-408 esta aceita com o criterio de morte disparado pela letra (nota de planejador-g1 de 2026-10-02) e nao tem rotulo verdadeiro: o protocolo de oportunidades secao 5 nao tem aresta aceita -> recusada, e encerrada afirma que algo a resolveu; o texto de T-217 (aceita -> encerrada pelo revisor-integrador) nao resolve este caso e o veda
@@ -35,5 +35,7 @@ Morre se `grep -n -i "aceita.*recusad|recusada.*aceita" research/governanca/prot
 `grep -l -E "aceita -> recusada|aceita → recusada" research/oportunidades/OP-*.md research/zeladoria/Z-*.md` (2026-10-04, sem `.log.md`) acha so `OP-408` e `Z-091`, que registram o vao sem pedir a decisao. Sem duplicata.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-12-09 por `planejador-orq1209`.** Encaminhada para `T-327`.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

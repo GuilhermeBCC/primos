@@ -413,3 +413,74 @@ grafo esparso.
 - Os números de arestas e os `ω` publicados foram citados de memória. A coincidência nas 7 instâncias geradas é
   evidência de que a fórmula está certa, mas a tabela não foi lida nesta sessão.
 - Uma rodada por instância. O tempo inclui as alocações do conjunto de bits feito em JS.
+
+## 11. Nas instâncias DIMACS baixadas (2026-12-09)
+
+**Pedido do Guilherme em chat (2026-12-09):** *"Sim, baixar"*.
+
+**Fonte de todo número desta seção:**
+- `experimentos/clique-todos-vertices-longo.js`, comando `node clique-todos-vertices-longo.js 60 baixadas`, saída em
+  `experimentos/clique-todos-vertices-longo-baixadas.saida.txt`;
+- `experimentos/clique-brock-escondido.js`, saída em `experimentos/clique-brock-escondido.saida.txt`.
+
+Node `v26.7.0`, orçamento de 60 s por método. As razões de tempo saíram de `awk` sobre a saída, nesta sessão.
+
+### 11a. As instâncias
+
+- Baixadas da COLOR04 (CMU), a mesma fonte do C1000.9, primeiro para uma pasta isolada do scratchpad. Foram
+  conferidas antes de vir para `dados/`, cada uma com sidecar `.meta.md`, sha256 e histórico:
+  - [[research/labs/clique-maximo-espacos/dados/C125.9.clq.meta.md]]
+  - [[research/labs/clique-maximo-espacos/dados/brock200_2.clq.meta.md]]
+  - [[research/labs/clique-maximo-espacos/dados/brock200_4.clq.meta.md]]
+  - [[research/labs/clique-maximo-espacos/dados/keller4.clq.meta.md]]
+  - [[research/labs/clique-maximo-espacos/dados/p_hat300-1.clq.meta.md]]
+- Nos cinco arquivos, as arestas únicas batem com o número declarado no cabeçalho, sem duplicadas, sem laços e sem
+  vértice fora de faixa.
+- **O san200_0.7_1 não veio:** o endereço deu 404, e a página `clq.html` da COLOR04 não tem link para nenhum `san`
+  (`grep` na página). Outra fonte não foi tentada, porque a autorização foi para a COLOR04.
+
+### 11b. Conferência
+
+- Os três métodos deram os mesmos valores em todo vértice, nas quatro instâncias em que mais de um terminou. Todo
+  clique devolvido é válido.
+- **O ω medido bate com o declarado:**
+  - brock200_2: 12; brock200_4: 17; keller4: 11, pelo próprio cabeçalho do arquivo;
+  - C125.9: 34; p_hat300-1: 8, pela tabela do DIMACS `[relato: citado de memória]`.
+- **Controle do clique escondido** (`clique-brock-escondido.js`). Nos dois brock, os vértices com `ω_v = ω` são
+  **exatamente** o clique que o gerador escondeu e listou no cabeçalho: 12 vértices no brock200_2 e 17 no brock200_4.
+  - Os ids do cabeçalho começam em 0; o arquivo começa em 1.
+  - Esses vértices têm `M_v = 1`, então a leitura direta da §1 (L5) já dá o clique, sem busca.
+
+### 11c. Resultado
+
+Tempo em ms; "—" quer dizer que passou de 60 s.
+
+| instância | n | densidade | ω | vértices no topo | M_v médio (máx) | POR-E2 | T2 | T3 | POR-E2 ÷ T3 | T2 ÷ T3 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| p_hat300-1 | 300 | 0.2438 | 8 | 55 | 12.82 (88) | 122.4 | 68.6 | 37.6 | 3.3 | 1.8 |
+| brock200_2 | 200 | 0.4963 | 12 | 12 | 22.09 (246) | 698.8 | 274.8 | 149.1 | 4.7 | 1.8 |
+| keller4 | 171 | 0.6491 | 11 | 140 | 186.39 (1920) | 4954.3 | 2326.5 | 858.7 | 5.8 | 2.7 |
+| brock200_4 | 200 | 0.6577 | 17 | 17 | 22.98 (410) | 27678.6 | 13320.2 | 2444.4 | 11.3 | 5.4 |
+| C125.9 | 125 | 0.8985 | 34 | 63 | 459.14 (4581) | — | — | 39680.4 | — | — |
+
+"Vértices no topo" são os que têm `ω_v = ω`.
+
+**O que a tabela mostra:**
+
+1. **T3 é o mais rápido nas cinco**, inclusive no p_hat300-1, de densidade 0.2438. Ganha de POR-E2 por 3.3 a 11.3
+   vezes, e é o único que fecha o C125.9 em 60 s.
+   - Isso refina a regra da §10, que mandava usar T2 no esparso `[juízo]`. A §10 tirou essa regra do hamming6-4,
+     com `n = 64`; aqui, com `n` de 171 a 300, T3 ganha também no esparso.
+2. **T2 fica entre T3 e POR-E2** nas quatro em que terminou, de 1.8 a 5.4 vezes mais lento que T3.
+3. **Nos brock o topo é um clique só** (`M_v = 1` nos vértices do topo), e a leitura direta acha o clique escondido.
+   No keller4 e no C125.9, ao contrário, o topo é largo: 140 de 171 e 63 de 125 vértices estão em algum clique máximo,
+   com até 1920 e 4581 cliques máximos por vértice.
+4. **O C125.9 é o limite desta régua.** T3 levou 39680.4 ms, com o `M_v` médio em 459.14. É a densidade 0.9 da
+   família do C1000.9, com `n` oito vezes menor `[juízo: n = 1000 fica fora de alcance para contar os empates]`.
+
+### 11d. Limites
+
+- Uma rodada por instância, com orçamento de 60 s.
+- Faltam as famílias `san` (fora da COLOR04), MANN e as demais do DIMACS.
+- Tudo isto é instrumento: descreve onde estão os cliques máximos de cada vértice e não move nenhum número de
+  `fronteira.md`.

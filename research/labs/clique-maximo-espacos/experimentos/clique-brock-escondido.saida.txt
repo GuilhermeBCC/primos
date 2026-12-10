@@ -1,0 +1,2 @@
+brock200_2 omega=12 escondido(12)=26,47,54,69,104,119,120,134,144,148,157,182 topo(12)=26,47,54,69,104,119,120,134,144,148,157,182 igual com ids 0-based do cabecalho: true igual com ids 1-based: false M_v no topo: 1
+brock200_4 omega=17 escondido(17)=11,18,27,28,37,53,64,70,78,92,116,126,138,160,164,185,191 topo(17)=11,18,27,28,37,53,64,70,78,92,116,126,138,160,164,185,191 igual com ids 0-based do cabecalho: true igual com ids 1-based: false M_v no topo: 1

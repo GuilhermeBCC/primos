@@ -23,3 +23,9 @@
   T2     ok      nos=   52110937 atualizacoes=  200188232 cor=           0 tempo_ms=13320.2
   T3     ok      nos=    1997211 atualizacoes=     156490 cor=    27885249 tempo_ms=2444.4
   conferencia entre POR-E2, T2, T3: vertices com valores diferentes do POR-E2=0 cliques invalidos=0 | omega=17 vertices em clique maximo=17/200 M_v min/med/max=1/22.98/410 omega_v min=14
+
+## C125.9 (dados/): n=125 arestas=6963 densidade=0.8985
+  POR-E2 excedeu 60s (nos ate ali=33061888)
+  T2     excedeu 60s (nos ate ali=255647744)
+  T3     ok      nos=   20447582 atualizacoes=    1562273 cor=   516760108 tempo_ms=39680.4
+  conferencia entre T3: vertices com valores diferentes do T3=0 cliques invalidos=0 | omega=34 vertices em clique maximo=63/125 M_v min/med/max=1/459.14/4581 omega_v min=32

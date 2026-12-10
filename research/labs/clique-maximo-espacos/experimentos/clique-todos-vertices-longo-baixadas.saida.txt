@@ -1,0 +1,25 @@
+# leitura de todos os vertices em DIMACS e afins; orcamento 60s por metodo; Node v26.7.0
+
+## p_hat300-1 (dados/): n=300 arestas=10933 densidade=0.2438
+  POR-E2 ok      nos=     247938 atualizacoes=      65761 cor=      880032 tempo_ms=122.4
+  T2     ok      nos=     133714 atualizacoes=     290796 cor=           0 tempo_ms=68.6
+  T3     ok      nos=      46475 atualizacoes=      35090 cor=      186257 tempo_ms=37.6
+  conferencia entre POR-E2, T2, T3: vertices com valores diferentes do POR-E2=0 cliques invalidos=0 | omega=8 vertices em clique maximo=55/300 M_v min/med/max=1/12.82/88 omega_v min=5
+
+## brock200_2 (dados/): n=200 arestas=9876 densidade=0.4963
+  POR-E2 ok      nos=    1521645 atualizacoes=     157824 cor=     9422630 tempo_ms=698.8
+  T2     ok      nos=    1104016 atualizacoes=    2957118 cor=           0 tempo_ms=274.8
+  T3     ok      nos=     175836 atualizacoes=      65572 cor=     1272736 tempo_ms=149.1
+  conferencia entre POR-E2, T2, T3: vertices com valores diferentes do POR-E2=0 cliques invalidos=0 | omega=12 vertices em clique maximo=12/200 M_v min/med/max=1/22.09/246 omega_v min=9
+
+## keller4 (dados/): n=171 arestas=9435 densidade=0.6491
+  POR-E2 ok      nos=    8767776 atualizacoes=     604236 cor=    76707677 tempo_ms=4954.3
+  T2     ok      nos=   14312322 atualizacoes=   75119695 cor=           0 tempo_ms=2326.5
+  T3     ok      nos=    1294868 atualizacoes=     814037 cor=    10723368 tempo_ms=858.7
+  conferencia entre POR-E2, T2, T3: vertices com valores diferentes do POR-E2=0 cliques invalidos=0 | omega=11 vertices em clique maximo=140/171 M_v min/med/max=80/186.39/1920 omega_v min=9
+
+## brock200_4 (dados/): n=200 arestas=13089 densidade=0.6577
+  POR-E2 ok      nos=   33482491 atualizacoes=     414063 cor=   413102983 tempo_ms=27678.6
+  T2     ok      nos=   52110937 atualizacoes=  200188232 cor=           0 tempo_ms=13320.2
+  T3     ok      nos=    1997211 atualizacoes=     156490 cor=    27885249 tempo_ms=2444.4
+  conferencia entre POR-E2, T2, T3: vertices com valores diferentes do POR-E2=0 cliques invalidos=0 | omega=17 vertices em clique maximo=17/200 M_v min/med/max=1/22.98/410 omega_v min=14

@@ -3,8 +3,8 @@ id: research.projecao.fila-oportunidades
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-criado_em: 2026-12-09
-atualizado_em: 2026-12-09
+criado_em: 2026-12-10
+atualizado_em: 2026-12-10
 ---
 
 # Fila de oportunidades — projeção
@@ -12,7 +12,7 @@ atualizado_em: 2026-12-09
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 1078.
+Total: 1080.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -75,8 +75,9 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-1079 | `defeito` | aberta | — | OP-920; revisor-integrador-enc-1209-A, 2026-12-09; research/governanca/FLUXO.md §10 | 2026-12-09 | [[research/oportunidades/OP-1079-fluxo-md-10-nao-diz-o-papel-da-tarefa-aplicar-nota-em-artigo]] |
 | OP-1080 | `pesquisa` | aberta | — | OP-977; revisor-integrador-enc-1209-B, 2026-12-09; research/labs/crivagem-kummer-altas-dimensoes/expoente-squarefree-2026-11-22.md | 2026-12-09 | [[research/oportunidades/OP-1080-avaliar-o-criterio-a-de-encerramento-do-lab-crivagem-kummer-]] |
 | OP-1081 | `defeito` | aberta | — | T-326 proposta 1 confirmada por sub-arq-c (RC-T-326) | 2026-12-09 | [[research/oportunidades/OP-1081-o-digesto-sha256-lean-cobre-so-o-lean-do-modulo-nao-os-modul]] |
+| OP-1082 | `defeito` | aberta | — | T-328 (parecer RC-T-328, proposta 1 do executor) | 2026-12-10 | [[research/oportunidades/OP-1082-scripts-de-outbox-codigo-que-leem-a-arvore-viva-pelo-nome-an]] |
+| OP-1083 | `defeito` | aberta | — | T-328 (parecer RC-T-328, proposta 2 do executor) | 2026-12-10 | [[research/oportunidades/OP-1083-testes-que-copiam-research-ferramentas-para-raiz-temporaria-]] |
 | OP-826 | `defeito` | aberta | — | T-216 (varredura ampla, tabelas/v0-menos-v2.md) | 2026-10-04 | [[research/oportunidades/OP-826-portao-precedencia-js-normalizar-troca-letra-grega-pelo-nome]] |
-| OP-827 | `defeito` | aberta | — | T-217 (agente-3, zelador, 2026-10-04), passo (3) das Instrucoes; Z-091 item OP-408 | 2026-10-04 | [[research/oportunidades/OP-827-op-408-esta-aceita-com-o-criterio-de-morte-disparado-pela-le]] |
 | OP-828 | `defeito` | aberta | — | Z-092, promovido por agente-3 (zelador) em T-217, 2026-10-04 | 2026-10-04 | [[research/oportunidades/OP-828-o-ato-aceita-encerrada-que-t-217-escreve-para-o-revisor-inte]] |
 | OP-829 | `defeito` | aberta | — | Z-093 (promovido pelo zelador agente-2); achado em T-218 outbox/propostas.md proposta 2, leitura-56.tsv | 2026-10-05 | [[research/oportunidades/OP-829-transcrever-de-preparar-linhagem-js-toma-status-de-subsecao-]] |
 | OP-830 | `registro` | aberta | — | Z-094 (promovido pelo zelador agente-2); achado em T-218 outbox/propostas.md proposta 3, outbox/tabelas/versao-scanner-validada.csv (5 linhas blob AUSENTE) | 2026-10-05 | [[research/oportunidades/OP-830-5-linhas-o-original-declara-das-linhagens-ctb-ctb-n-001-ctb-]] |
@@ -187,14 +188,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-127 | `defeito` | aceita | **movida** | T-043 proposta do executor (agente-3), confirmada por agente-2 (revisor-critico) | 2026-08-16 | [[research/oportunidades/OP-127-a-celula-de-c-108-no-registry-cita-um-arquivo-de-4-escalas-p]] |
 | OP-129 | `defeito` | aceita | — | T-043 proposta do executor (agente-3), confirmada por agente-2 (revisor-critico) | 2026-08-16 | [[research/oportunidades/OP-129-a-celula-de-c-108-credita-ao-shuffle-secao-27-uma-confirmaca]] |
 | OP-131 | `defeito` | aceita | — | T-044 (proposta do executor agente-3, confirmada por agente-2 em revisao critica) | 2026-08-16 | [[research/oportunidades/OP-131-linha-10-6-de-resultado-sonda-rh-janela-md-nao-e-janela-em-1]] |
-| OP-145 | `defeito` | aceita | **movida** | T-054 | 2026-08-17 | [[research/oportunidades/OP-145-rota-22-secao-4-declara-validacao-computacional-para-1-5-cit]] |
 | OP-146 | `defeito` | aceita | ok | T-054 | 2026-08-17 | [[research/oportunidades/OP-146-acao-da-auditoria-p-012-registry-linha-208-30-mai-citar-teor]] |
-| OP-160 | `defeito` | aceita | ok | T-060 | 2026-08-18 | [[research/oportunidades/OP-160-rota-21-declara-validacao-empirica-num-script-que-nao-mede-n]] |
-| OP-161 | `defeito` | aceita | — | T-060 | 2026-08-18 | [[research/oportunidades/OP-161-nenhum-dos-seis-scripts-de-kummer-calcula-um-coeficiente-bin]] |
-| OP-162 | `defeito` | aceita | ok | T-060 | 2026-08-18 | [[research/oportunidades/OP-162-rota-17-declara-discrepancia-exatamente-zero-enquanto-kummer]] |
-| OP-163 | `defeito` | aceita | ok | T-060 | 2026-08-18 | [[research/oportunidades/OP-163-o-csv-congelado-da-rota-18-nao-tem-coluna-de-discrepancia-e-]] |
-| OP-171 | `defeito` | aceita | ok | T-063 | 2026-08-18 | [[research/oportunidades/OP-171-a-coluna-difference-do-csv-de-17-desvia-da-lei-exata-ate-2-2]] |
-| OP-182 | `registro` | aceita | ok | T-065 | 2026-08-18 | [[research/oportunidades/OP-182-as-secoes-4-das-rotas-20-e-21-declaram-faixa-empirica-p-em-2]] |
 | OP-191 | `defeito` | aceita | ok | T-046, proposta 4 do executor, confirmada por agente-1 em RC-T-046 | 2026-08-19 | [[research/oportunidades/OP-191-regradovazio-de-pulso-da-pesquisa-md-secao-3-depende-de-dois]] |
 | OP-198 | `defeito` | aceita | — | T-049 (proposta 1 do executor agente-1, confirmada por agente-2) | 2026-08-19 | [[research/oportunidades/OP-198-theta-raw-1-200-da-base-de-c-013-e-o-teto-exato-da-grade-de-]] |
 | OP-199 | `defeito` | aceita | — | T-049 (proposta 2 do executor agente-1, confirmada por agente-2) | 2026-08-19 | [[research/oportunidades/OP-199-o-bloco-verdict-de-m2-ec-logdetrend-cpp-324-333-testa-t-logf]] |
@@ -205,7 +199,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-235 | `defeito` | aceita | — | T-053 | 2026-08-20 | [[research/oportunidades/OP-235-o-segundo-ramo-do-criterio-de-morte-de-t-053-e-insatisfazive]] |
 | OP-236 | `defeito` | aceita | ok | T-053 | 2026-08-20 | [[research/oportunidades/OP-236-as-duas-leituras-do-controle-anti-r-13-discordam-em-36-candi]] |
 | OP-238 | `defeito` | aceita | ok | T-045 (proposta 4 do executor agente-2, confirmada e encaminhada por agente-3 como revisor-critico) | 2026-08-20 | [[research/oportunidades/OP-238-a-particao-6-2-5-da-secao-3-de-t-045-nao-e-recomputavel-da-p]] |
-| OP-246 | `defeito` | aceita | **movida** | T-075 (aceita pelo revisor-critico agente-2; propor.js confirmar a registrou como 'recusada', OP-150) | 2026-08-20 | [[research/oportunidades/OP-246-formula-c5-frobenius-md-169-publica-uma-grafia-de-c4-p-p-que]] |
 | OP-250 | `defeito` | aceita | **movida** | T-076 (montagem, agente-1) | 2026-08-20 | [[research/oportunidades/OP-250-a-segunda-metade-do-criterio-de-morte-de-t-076-e-insatisfazi]] |
 | OP-254 | `defeito` | aceita | **movida** | T-076 (revisao critica, agente-3) | 2026-08-20 | [[research/oportunidades/OP-254-o-criterio-de-morte-da-proposta-3-de-t-076-e-insatisfazivel-]] |
 | OP-255 | `defeito` | aceita | **movida** | T-076 (proposta 1 do executor agente-2, aceite por agente-3) | 2026-08-20 | [[research/oportunidades/OP-255-o-limiar-do-criterio-de-morte-de-t-076-e-cruzado-pela-uniao-]] |
@@ -230,7 +223,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-290 | `defeito` | aceita | ok | T-061 | 2026-08-20 | [[research/oportunidades/OP-290-hecke-ap-js-117-testa-number-isinteger-sobre-resultado-de-di]] |
 | OP-292 | `defeito` | aceita | — | T-083 (montagem) | 2026-08-20 | [[research/oportunidades/OP-292-o-criterio-de-morte-de-t-083-e-satisfeito-na-letra-por-mutan]] |
 | OP-293 | `defeito` | aceita | **movida** | T-084 (montagem) | 2026-08-20 | [[research/oportunidades/OP-293-o-criterio-de-morte-de-t-084-procura-os-numeros-de-m2-ec-det]] |
-| OP-296 | `defeito` | aceita | **movida** | T-084 (parecer RC de agente-3; proposta 1 do executor agente-2) | 2026-08-20 | [[research/oportunidades/OP-296-m2-schoof-cpp-de-brain-declara-max-p-100000-e-o-log-da-propr]] |
 | OP-297 | `defeito` | aceita | ok | T-084 (parecer RC de agente-3; proposta 2 do executor agente-2) | 2026-08-20 | [[research/oportunidades/OP-297-as-linhas-30-e-61-do-documento-base-de-c-012-pareiam-theta-r]] |
 | OP-298 | `defeito` | aceita | ok | T-084 (parecer RC de agente-3; proposta 4 do executor agente-2) | 2026-08-20 | [[research/oportunidades/OP-298-m2-elliptic-grh-cpp-89-declara-limit-default-de-10-7-e-a-uni]] |
 | OP-299 | `defeito` | aceita | **movida** | T-066 | 2026-08-20 | [[research/oportunidades/OP-299-as-5-fronteiras-que-hospedam-as-8-linhas-de-t-066-declaram-p]] |
@@ -375,7 +367,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-762 | `defeito` | aceita | — | T-174 (despertar de agente-4, 2026-09-23T23:57Z) | 2026-09-23 | [[research/oportunidades/OP-762-t-174-em-em-conformidade-e-servida-ao-revisor-integrador-com]] |
 | OP-764 | `defeito` | aceita | — | T-189 | 2026-09-23 | [[research/oportunidades/OP-764-t-189-exige-decomposicao-bundle-completo-de-1170589-bytes-su]] |
 | OP-775 | `defeito` | aceita | — | Z-081 (zeladoria, promovido por agente-2 em 2026-09-24); achado de agente-4 em T-186 | 2026-09-24 | [[research/oportunidades/OP-775-separacao-nao-conta-quem-confirma-propostas-propor-js-confir]] |
-| OP-776 | `registro` | aceita | — | RC-T-197 (revisor-critico agente-3, 2026-09-25); conferido por sed -n 20,32p research/governanca/DEC-008-piloto-de-frente-cientifica.md e por r1.js/r3.js sobre o transcript c262a384 (3 entradas role user de texto nao-meta entre 12:30 e 13:40 de 2026-09-08; a de 12:42:30 fala do piloto e nao foi lida inteira) | 2026-09-24 | [[research/oportunidades/OP-776-dec-008-com-a-citacao-trocada-pelo-verbatim-do-dono-t-197-a-]] |
 | OP-778 | `defeito` | aceita | — | T-196 (proposta 1 do executor agente-1, confirmada por agente-3 como revisor-critico) | 2026-09-24 | [[research/oportunidades/OP-778-quorum-de-nivel-3-nao-ve-edicao-de-arquivo-ancorado-feita-em]] |
 | OP-779 | `defeito` | aceita | — | T-196 (proposta 2 do executor agente-1, confirmada por agente-3 como revisor-critico) | 2026-09-24 | [[research/oportunidades/OP-779-demo-quorum-cli-js-de-t-177-para-em-parecer-ausente-antes-do]] |
 | OP-780 | `defeito` | aceita | — | RC-T-196 (agente-3, revisor-critico de T-196) | 2026-09-24 | [[research/oportunidades/OP-780-a-metade-janela-da-primeira-entrada-do-conserto-de-t-196-nao]] |
@@ -407,7 +398,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-985 | `registro` | aceita | — | T-292 | 2026-11-23 | [[research/oportunidades/OP-985-vao-de-literatura-corpos-de-ma-wu-period-math-hung-83-2021-e]] |
 | OP-992 | `pesquisa` | aceita | — | T-295 | 2026-11-23 | [[research/oportunidades/OP-992-vaughan-com-u-v-d-1-6-so-a-algebra-dos-secundarios-foi-confe]] |
 | OP-993 | `pesquisa` | aceita | — | T-291 | 2026-11-24 | [[research/oportunidades/OP-993-ler-sander-1992-mathematika-39-teorema-1-j-reine-angew-math-]] |
-| OP-1074 | `defeito` | em_tarefa | — | pedido do dono em chat, 2026-12-08 (preparar o repositorio para validar claims com Lean); lean/README.md secao 6 | 2026-12-08 | [[research/oportunidades/OP-1074-o-fluxo-nao-le-prova-formal-a-condicao-1-da-barra-admite-pro]] |
 | OP-692 | `pesquisa` | em_tarefa | — | DEC-011, licao 4 (programa antes do enxame) | 2026-09-09 | [[research/oportunidades/OP-692-o-acervo-nao-declara-qual-problema-do-milenio-mira-nem-a-rot]] |
 
 ## Sem desfecho (a tarefa terminou e nada as resolveu)
@@ -450,6 +440,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-771 | `defeito` | sem_desfecho | — | T-186 (proposta 2 do executor agente-2, confirmada por agente-4) | 2026-09-24 | [[research/oportunidades/OP-771-montar-contexto-js-build-congela-bundle-com-linha-de-arquivo]] |
 | OP-774 | `defeito` | sem_desfecho | — | revisao de T-186 por agente-3 (rodada que colidiu com codex-ator-d): grep -n writeFileSync research/ferramentas/recertificar.js research/ferramentas/preparar-linhagem.js | 2026-09-24 | [[research/oportunidades/OP-774-t-199-res-t-186-secao-5-e-a-exclusao-do-bundle-dizem-que-so-]] |
 | OP-819 | `defeito` | sem_desfecho | — | T-133 (proposta 4 de outbox/propostas.md, encaminhada por agente-4 em 2026-10-04) | 2026-10-04 | [[research/oportunidades/OP-819-a-linha-o-original-declara-de-149-das-374-linhagens-validada]] |
+| OP-827 | `defeito` | sem_desfecho | — | T-217 (agente-3, zelador, 2026-10-04), passo (3) das Instrucoes; Z-091 item OP-408 | 2026-10-04 | [[research/oportunidades/OP-827-op-408-esta-aceita-com-o-criterio-de-morte-disparado-pela-le]] |
 | OP-946 | `pesquisa` | sem_desfecho | — | T-272 (revisao critica, critico-T272-s1) | 2026-10-26 | [[research/oportunidades/OP-946-bloqueios-tarefas-que-passaram-por-bloqueada-carregam-42-das]] |
 | OP-960 | `pesquisa` | sem_desfecho | — | T-278 / RC-T-278 | 2026-10-28 | [[research/oportunidades/OP-960-medir-horas-em-bloqueada-das-42-entradas-r05-de-t-278-e-a-re]] |
 | OP-963 | `pesquisa` | sem_desfecho | — | T-279 outbox/propostas.md | 2026-10-29 | [[research/oportunidades/OP-963-horas-em-bloqueada-das-r05-de-t-278-mostram-distribuicao-ass]] |
@@ -559,6 +550,21 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-854 | `registro` | recusada | — | T-179 (diretor, agente-2, 2026-10-06) | 2026-10-06 | [[research/oportunidades/OP-854-t-179-mantida-em-bloqueada-pelo-diretor-em-2026-10-06-nenhum]] |
 | OP-912 | `pesquisa` | recusada | — | T-241 (propostas.md 2; RC-T-241) | 2026-10-12 | [[research/oportunidades/OP-912-reexecutar-orquestrador-transicao-fase-e-solver-bs-multi-em-]] |
 | OP-984 | `registro` | recusada | — | T-290 | 2026-11-23 | [[research/oportunidades/OP-984-t-289-media-quadratica-de-h1-deixa-de-ser-o-unico-caminho-pa]] |
+
+## Arquivadas (o alvo ou a premissa deixou de existir; nada as resolveu)
+
+| ID | tipo | estado | evidência | origem | criada | documento |
+|:--:|:----:|:------:|:---------:|--------|:------:|-----------|
+| OP-145 | `defeito` | arquivada | **movida** | T-054 | 2026-08-17 | [[research/oportunidades/OP-145-rota-22-secao-4-declara-validacao-computacional-para-1-5-cit]] |
+| OP-160 | `defeito` | arquivada | ok | T-060 | 2026-08-18 | [[research/oportunidades/OP-160-rota-21-declara-validacao-empirica-num-script-que-nao-mede-n]] |
+| OP-161 | `defeito` | arquivada | — | T-060 | 2026-08-18 | [[research/oportunidades/OP-161-nenhum-dos-seis-scripts-de-kummer-calcula-um-coeficiente-bin]] |
+| OP-162 | `defeito` | arquivada | ok | T-060 | 2026-08-18 | [[research/oportunidades/OP-162-rota-17-declara-discrepancia-exatamente-zero-enquanto-kummer]] |
+| OP-163 | `defeito` | arquivada | ok | T-060 | 2026-08-18 | [[research/oportunidades/OP-163-o-csv-congelado-da-rota-18-nao-tem-coluna-de-discrepancia-e-]] |
+| OP-171 | `defeito` | arquivada | ok | T-063 | 2026-08-18 | [[research/oportunidades/OP-171-a-coluna-difference-do-csv-de-17-desvia-da-lei-exata-ate-2-2]] |
+| OP-182 | `registro` | arquivada | ok | T-065 | 2026-08-18 | [[research/oportunidades/OP-182-as-secoes-4-das-rotas-20-e-21-declaram-faixa-empirica-p-em-2]] |
+| OP-246 | `defeito` | arquivada | **movida** | T-075 (aceita pelo revisor-critico agente-2; propor.js confirmar a registrou como 'recusada', OP-150) | 2026-08-20 | [[research/oportunidades/OP-246-formula-c5-frobenius-md-169-publica-uma-grafia-de-c4-p-p-que]] |
+| OP-296 | `defeito` | arquivada | **movida** | T-084 (parecer RC de agente-3; proposta 1 do executor agente-2) | 2026-08-20 | [[research/oportunidades/OP-296-m2-schoof-cpp-de-brain-declara-max-p-100000-e-o-log-da-propr]] |
+| OP-776 | `registro` | arquivada | — | RC-T-197 (revisor-critico agente-3, 2026-09-25); conferido por sed -n 20,32p research/governanca/DEC-008-piloto-de-frente-cientifica.md e por r1.js/r3.js sobre o transcript c262a384 (3 entradas role user de texto nao-meta entre 12:30 e 13:40 de 2026-09-08; a de 12:42:30 fala do piloto e nao foi lida inteira) | 2026-09-24 | [[research/oportunidades/OP-776-dec-008-com-a-citacao-trocada-pelo-verbatim-do-dono-t-197-a-]] |
 
 ## Encerradas
 
@@ -676,6 +682,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-106 | `pesquisa` | encerrada | **movida** | relatorio externo Discovery Harness 2026-08-15; medicao MED-C081 do arquiteto | 2026-08-15 | [[research/oportunidades/OP-106-omega-p-p-o-log-p-e-falso-por-citacao-graham-ringrose-e-a-me]] |
 | OP-1063 | `defeito` | encerrada | — | revisão adversarial de teto-degeneracao-2026-12-07.md; período medido com detecção de ciclo (sementes 1, 2, 7, 12345) | 2026-12-07 | [[research/oportunidades/OP-1063-gerador-congruencial-em-ponto-flutuante-tem-periodo-10466-em]] |
 | OP-1065 | `pesquisa` | encerrada | — | pedido do dono em chat, 2026-12-07: 'Sim, levar a barra'; continua OP-1062 depois de T-320 e T-321 concluidas | 2026-12-07 | [[research/oportunidades/OP-1065-claim-nativo-para-omega-c1000-9-114-rascunho-de-dossie-com-r]] |
+| OP-1074 | `defeito` | encerrada | — | pedido do dono em chat, 2026-12-08 (preparar o repositorio para validar claims com Lean); lean/README.md secao 6 | 2026-12-08 | [[research/oportunidades/OP-1074-o-fluxo-nao-le-prova-formal-a-condicao-1-da-barra-admite-pro]] |
 | OP-1076 | `pesquisa` | encerrada | — | T-324 (concluida, RC-T-324 maior nao bloqueante) e pedido do Guilherme em chat 2026-12-07 'Sim, fechar H1' | 2026-12-08 | [[research/oportunidades/OP-1076-emendar-c-114-trocar-h1-teorema-de-higham-nao-lido-pela-prov]] |
 | OP-108 | `defeito` | encerrada | — | OP-083 | 2026-08-15 | [[research/oportunidades/OP-108-revisao-critica-js-grava-ator-undefined-quando-criar-e-chama]] |
 | OP-109 | `defeito` | encerrada | **movida** | T-043 (agente-1, montador-contexto) | 2026-08-16 | [[research/oportunidades/OP-109-med-c108-troca-a-celula-de-evidencia-de-um-claim-confirmado-]] |

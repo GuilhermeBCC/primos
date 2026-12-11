@@ -56,7 +56,7 @@ Os objetivos completos, com status e ressalvas, estão em [`research/objetivos/O
 | 10 | espectro de coprimalidade, oscilações de Mertens, informação do crivo | núcleo conhecido (Zagier 2017); nenhuma estatística separa primos de pseudo-primos |
 | 11 | ressonância de curvas elípticas com fatores primoriais | instrumento até a precedência ser conferida |
 | 12 | rota até o enunciado oficial de um problema do milênio | pergunta aberta, sem alvo escolhido (`DEC-011`) |
-| 13 | **verificação formal em Lean** | infraestrutura pronta; 3 teoremas verificados; **0** claims `C-NNN` ligados |
+| 13 | **verificação formal em Lean** | infraestrutura pronta; 6 teoremas verificados; **1** claim `C-NNN` ligado (`C-109`, só a identidade de Parseval, resultado conhecido) |
 
 **Como o progresso se mede** (`AGENTS.md` §2.13, `DEC-015`): só conta o que muda o **estado da arte publicado** (resolver ou refutar
 enunciado que a literatura declara aberto, melhorar número publicado, prova nova ou contraexemplo). Reproduzir ou medir objeto que só
@@ -167,8 +167,9 @@ ferramenta do fluxo, e ferramenta passa por tarefa e parecer (registrado como op
 ## 6. Verificação formal em Lean
 
 [`lean/`](lean/README.md) é um projeto Lake (Lean 4 `v4.34.0-rc2`, Mathlib de mesma versão) que torna **regenerável** a modalidade
-*prova formal completa* da condição 1. Estado: 3 teoremas verificados (`piloto`, e `c₃` do grafo de Paley em duas formas), zero `sorry`,
-axiomas só os padrão, e **nenhum dossiê `C-NNN` ligado ainda**.
+*prova formal completa* da condição 1. Estado: 6 teoremas verificados (`piloto`, `c₃` do grafo de Paley em duas formas, e três de `C-109`), zero `sorry`,
+axiomas só os padrão, e **um dossiê `C-NNN` ligado**: `C-109`, cujo campo `verificacao_formal` cobre **só a identidade exata de Parseval** (a primeira frase da afirmação),
+não a equivalência com RH/GRH, nem a unitariedade primorial, nem a originalidade (resultado conhecido; `T-330`).
 
 ```powershell
 $env:PRIMOS_LEAN_PACKAGES = "<.../.lake/packages de um Mathlib já compilado>"   # ou: npm run lean:preparar -- --baixar
@@ -218,7 +219,7 @@ controle positivo (`AGENTS.md` §2.10). Em `node -e` pelo Bash, barras invertida
 
 ## 8. Pendências conhecidas da organização
 
-- ~~**Integrar o Lean ao rito**~~ **feito em `T-326`** (`OP-1074`): o dossiê declara `verificacao_formal` e `validar.js` o confere contra `lean/verificacao.json` e o digesto do `.lean`, sem rodar o Lean (limite em [`lean/README.md`](lean/README.md) §6). Resta que nenhum claim `C-NNN` foi formalizado ainda, e o digesto não cobre módulos `Primos.*` importados (`OP-1081`).
+- ~~**Integrar o Lean ao rito**~~ **feito em `T-326`** (`OP-1074`): o dossiê declara `verificacao_formal` e `validar.js` o confere contra `lean/verificacao.json` e o digesto do `.lean`, sem rodar o Lean (limite em [`lean/README.md`](lean/README.md) §6). O primeiro claim `C-NNN` formalizado é `C-109` (`T-330`, só a identidade de Parseval); o digesto não cobre módulos `Primos.*` importados (`OP-1081`).
 - **Mover o app da raiz** (`brain.js`, `server.js`, `lib/`, `test/`, `public/`) para uma pasta própria: exige editar ferramentas do fluxo e
   testes; registrado como [`Z-115`](research/zeladoria/Z-115-o-app-da-raiz-brain-js-server-js-lib-public-test-fica-na-rai.md) (fila de zeladoria, porque é ferramenta do fluxo). (A parte de `Z-115` sobre as raízes `fontes-tNNN/` foi superada por `T-328`: elas já estão em `fontes/`.)
 - **Proteção fora da máquina**: Git local é o mecanismo de recuperação; o repositório está em `github.com/GuilhermeBCC/primos` (público,

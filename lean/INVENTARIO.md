@@ -4,14 +4,14 @@ tipo_documento: sintese.nota_tecnica
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-12-08
-atualizado_em: 2026-12-08
+atualizado_em: 2026-12-11
 ---
 
 # Inventário de claims para formalização em Lean
 
 > **Arquivo gerado**, não editar à mão: `node lean/scripts/lean.js inventario` (ou `npm run lean:inventario`). Lê o cabeçalho de `research/evidencias/brain/C-*/evidencia.md` e o `lean/registro.json`.
 
-Dossiês lidos: **78** (os diretórios `C-NNN` de `research/evidencias/brain/` com `evidencia.md`). Com teorema Lean registrado em `lean/registro.json`: **0**.
+Dossiês lidos: **78** (os diretórios `C-NNN` de `research/evidencias/brain/` com `evidencia.md`). Com teorema Lean registrado em `lean/registro.json`: **1**.
 
 **A coluna "classe" é triagem por `tipo_enunciado`, juízo e não fato.** Ela diz *por onde começar a ler*, não que o claim seja formalizável. Quem for formalizar lê o `## Enunciado-alvo` do dossiê, decide a classe de verdade e escreve o enunciado Lean antes de qualquer prova (a lição de `OP-691`: o tipo do teorema tem de nomear o objeto, ou a identidade fecha vazia).
 
@@ -99,9 +99,9 @@ Dossiês lidos: **78** (os diretórios `C-NNN` de `research/evidencias/brain/` c
 | [C-106](../research/evidencias/brain/C-106/evidencia.md) | reproducao_resultado_conhecido | confirmado_no_escopo | R3 | A | — | Assinatura CM de Hecke/Eisenstein para y²=x³+7 (secp256k1, d=−3, Z[ω]): p≡2 mod 3 ⟹ a_p=0; p≡1 mod 3 (split) ⟹ 4p−a_p²=3b², com a_ |
 | [C-107](../research/evidencias/brain/C-107/evidencia.md) | metodo | confirmado_no_escopo | R2 | D | — | Engine algébrica do resíduo sêxtuplo: computa a_p via Z[ω] sem contagem de pontos |
 | [C-108](../research/evidencias/brain/C-108/evidencia.md) | resultado_negativo | confirmado_no_escopo | R3 | C | — | Muro R-09 (obstrução, resultado negativo): o estimador $S(X)=\sum_{p\le X}a_p/\sqrt p$ para M₂ de $L(E,s)$ mede a variância trivia |
-| [C-109](../research/evidencias/brain/C-109/evidencia.md) | teorema | confirmado_no_escopo | R4 | A | — | Teorema — No-Go de Parseval (R4; ⚠️ resultado CONHECIDO — ver evidência). Para $q$ fixo e $V_q(x)=\sum^*_a\/\psi(x;q,a)-x/\varphi( |
+| [C-109](../research/evidencias/brain/C-109/evidencia.md) | teorema | confirmado_no_escopo | R4 | A | `Primos.Claims.C109.parseval_variancia_dossie`, `Primos.Claims.C109.parseval_variancia`, `Primos.Claims.C109.deltaMod_le_card_mul_log` | Teorema — No-Go de Parseval (R4; ⚠️ resultado CONHECIDO — ver evidência). Para $q$ fixo e $V_q(x)=\sum^*_a\/\psi(x;q,a)-x/\varphi( |
 | [C-110](../research/evidencias/brain/C-110/evidencia.md) | resultado_negativo | confirmado_no_escopo | R3 | C | — | CUN Forte é FALSA (resultado negativo): a hipótese $\hat V(k,x)\le(k\ln k)^2/\varphi(q)$ — necessária para o expoente $1/2$ exato  |
 | [C-111](../research/evidencias/brain/C-111/evidencia.md) | afirmacao_condicional | confirmado_no_escopo | R3 | A | — | Redução condicional BTT (R3, condicional). Sob CUN ($\hat V\le k\ln k$) e C-003 ($C_k\le k\ln k$), para $q=P_k\#$ e $x\ge q^2$: $\ |
 | [C-112](../research/evidencias/brain/C-112/evidencia.md) | no_go | confirmado_no_escopo | R2 | C | — | Barreira espectral (no_go): grafos fortemente regulares cospectrais com os mesmos parâmetros (n, r, λ, μ) não são distinguidos por |
 | [C-113](../research/evidencias/brain/C-113/evidencia.md) | afirmacao_condicional | apoiado | R3 | A | — | Forma fechada do ruído de Kummer (condicional a Sander, Crelle 430, Teorema 3): para `θ_1, …, θ_k` racionais em `(0,1)` de soma 1, |
-| [C-114](../research/evidencias/brain/C-114/evidencia.md) | afirmacao_condicional | apoiado | R3 | A | — | Teto certificado, condicional a H1–H3 abaixo: o grafo `C1000.9` do arquivo `dados/C1000.9.clq` (1000 vértices, 450079 arestas) tem |
+| [C-114](../research/evidencias/brain/C-114/evidencia.md) | afirmacao_condicional | apoiado | R3 | A | — | Teto certificado, condicional a H1–H3 abaixo (H1 emendada): o grafo `C1000.9` do arquivo `dados/C1000.9.clq` (1000 vértices, 45007 |

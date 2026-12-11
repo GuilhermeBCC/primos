@@ -4,7 +4,7 @@ tipo_documento: sintese.nota_tecnica
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-12-08
-atualizado_em: 2026-12-08
+atualizado_em: 2026-12-10
 ---
 
 # `lean/` — verificação formal dos claims, em Lean 4 sobre Mathlib
@@ -24,19 +24,27 @@ altera a barra: a ligação ao rito (campo `verificacao_formal` no dossiê, conf
 |---|---|---|
 | toolchain | `leanprover/lean4:v4.34.0-rc2` | `cat lean/lean-toolchain` |
 | Mathlib | `v4.34.0-rc2`, revisão exata em `lake-manifest.json` | `grep -A3 mathlib lean/lake-manifest.json` |
-| teoremas registrados | 3, zero `sorry`, axiomas só `propext`, `Classical.choice`, `Quot.sound` | `npm run lean:verificar` → `lean/verificacao.json` |
-| claims `C-NNN` com prova em Lean | **0** | `npm run lean:inventario` → `lean/INVENTARIO.md` |
+| teoremas registrados | 6, zero `sorry`, axiomas só `propext`, `Classical.choice`, `Quot.sound` | `npm run lean:verificar` → `lean/verificacao.json` |
+| claims `C-NNN` com prova em Lean | **1** (`C-109`, só a identidade de Parseval; escopo abaixo) | `npm run lean:inventario` → `lean/INVENTARIO.md` |
 | claims no inventário | 78, por classe de formalização A 35, B 28, C 5, D 7, X 3 | idem |
 
-Os três teoremas vêm de entregas anteriores, e os `.lean` foram copiados **byte a byte** (`sha256sum` confere):
+Os seis teoremas vêm de entregas, e os `.lean` foram copiados **byte a byte** (`sha256sum` confere):
 
 | módulo | teorema | origem | o que é |
 |---|---|---|---|
 | `Primos.Piloto` | `piloto` | `research/tarefas/T-180/outbox/piloto.lean` | `2 + 2 = 4`: prova só que o ambiente compila e confere axiomas (`OP-696`) |
 | `Primos.Paley.C3` | `PrimosPaley.paley_c3`, `paley_c3_div` | `research/tarefas/T-198/outbox/codigo/paley-c3.lean` | `48·#(3-cliques) = q(q−1)(q−5)` no grafo de Paley sobre corpo finito com `|F| ≡ 1 (mod 4)`; fórmula **conhecida** (Dawsey–McCarthy 2020, Cor. 2.10), o objeto da entrega é a verificação (`OP-697`) |
+| `Primos.Claims.C109` | `Primos.Claims.C109.parseval_variancia_dossie`, `parseval_variancia`, `deltaMod_le_card_mul_log` | `research/tarefas/T-330/outbox/codigo/C109.lean` | o primeiro claim `C-NNN` com prova em Lean: a **identidade exata de Parseval** de `C-109` (variância de módulo fixo), para todo `q ≥ 3` e todo real `x ≥ 2`, sobre `(ZMod q)ˣ`, `DirichletCharacter ℂ q`, `ArithmeticFunction.vonMangoldt` e `Chebyshev.psi`; resultado **conhecido** (variância de Hooley), instrumento e não avanço (`T-330`) |
 
-`paley_c3` ainda **não é** um claim `C-NNN`: é prova de resultado conhecido. O fluxo já sabe ligar um dossiê a um teorema
-(seção 6); falta o primeiro claim formalizado, que preenche `claim` em `registro.json` (seção 4, passo 5).
+`paley_c3` **não é** um claim `C-NNN`: é prova de resultado conhecido. O dossiê `C-109` é o primeiro ligado a um teorema (seção 6): o campo
+`verificacao_formal` aponta `parseval_variancia_dossie`, e `registro.json` liga os três teoremas do módulo ao claim `C-109`.
+
+**Escopo exato do que `C-109` tem em Lean** (`T-330`, parecer `RC-T-330`; a ressalva também está no dossiê): somente a **primeira frase** da afirmação,
+a identidade exata de Parseval. **Não** cobre "`V_q ≪ x log^B x ⇔ RH ∧ GRH(mod q)`" (análise, fora do alcance do Mathlib usado; nada aqui afirma RH nem GRH),
+nem a unitariedade primorial/CRT (leitura, sem enunciado formal), nem a validação numérica, nem a originalidade (resultado conhecido). O teorema geral
+`parseval_variancia` vale para `q ≠ 0` e `x ≥ 0`; a identidade com este `δ_q` falha para algum `x < 0` (sondagem em JavaScript do crítico, não Lean).
+O `#check` gravado em `verificacao.json` não imprime o tipo de `χ` (`DirichletCharacter ℂ q`) nem os parênteses da soma de `ψ(x;q,a) − x/φ(q)`: a
+conferência de fidelidade lê o fonte ou usa `set_option pp.explicit true`.
 
 ## 2. Preparar o ambiente (uma vez por máquina)
 
@@ -51,6 +59,8 @@ npm run lean:preparar        # cria uma junction (sem rede) e confere as 9 revis
 # máquina sem nada: usa a rede, vários GB
 npm run lean:preparar -- --baixar
 ```
+
+Para ensaiar `verificacao_formal` em cópia, o diretório copiado **tem de se chamar `lean`**, dentro de uma raiz própria: `lean.js` grava `arquivo_lean` relativo ao pai do diretório `lean/` e `validar.js` exige `lean/<módulo>.lean` (`OP-1094`).
 
 O `elan` precisa existir (`~/.elan/bin`, ou `LAKE=<caminho do lake>`). Desfazer a junction: `rmdir lean\.lake\packages`,
 **nunca** `rm -r`, que apagaria o Mathlib do projeto de destino.
@@ -104,8 +114,9 @@ A barra (`AGENTS.md` §2.5, condição 1) admite *prova formal completa*, e desd
 `research/ferramentas/validar.js` confere, só lendo JSON e o `.lean` em disco (sem `lake`, sem processo filho), que o teorema
 está em `registro.json` ligado àquele claim, consta em `verificacao.json` com `ok: true` e sem `sorryAx`, e que o `sha256_lean`
 gravado é o do `.lean` que `lake build` compila. O `lean.js verificar` grava `arquivo_lean` e `sha256_lean` por teorema. O campo
-**complementa** `demonstracao_formal`; não o substitui. Nenhum dossiê real usa o campo ainda, e a conferência é no-op na árvore real: só as
-fixtures de `research/testes/verificacao-formal.test.js` provam que ela decide algo.
+**complementa** `demonstracao_formal`; não o substitui. Um dossiê real usa o campo desde `T-330`: `C-109` (a conferência decide algo na árvore real, além das
+fixtures de `research/testes/verificacao-formal.test.js`). A conferência **não distingue qual dos teoremas registrados do claim é o alvo**: que o campo
+aponte a identidade, e não o lema `deltaMod_le_card_mul_log`, é leitura do crítico (`RC-T-330`, achado 2).
 
 **Limite declarado** (`research/tarefas/T-326/outbox/resultado.md` §6): a conferência prova que o artefato gravado é coerente com o
 `.lean` em disco, e só isso. Um `verificacao.json` forjado à mão com `ok: true` e digesto recalculado passa; o que o refaz é
@@ -125,7 +136,7 @@ lean/
   lean-toolchain         leanprover/lean4:v4.34.0-rc2
   lake-manifest.json     fixa a revisão de cada pacote (é o que faz "repetir do zero" repetir a mesma coisa)
   Primos.lean            agrega os módulos
-  Primos/                os módulos .lean (Piloto, Paley/C3, e Claims/ daqui em diante)
+  Primos/                os módulos .lean (Piloto, Paley/C3, Claims/C109)
   modelos/Claim.lean.txt modelo de formalização (não compilado)
   scripts/lean.js        preparar | build | verificar | controle | inventario
   .lake/                 NÃO versionado: pacotes (Mathlib) e build

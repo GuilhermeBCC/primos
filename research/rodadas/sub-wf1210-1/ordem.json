@@ -1,0 +1,32 @@
+{
+  "ator": "sub-wf1210-1",
+  "servida_em": "2026-12-11T00:58:36.789Z",
+  "token": "247e961f-4da2-4635-ad5d-b38f85495185",
+  "ordem": {
+    "tarefa": null,
+    "titulo": "drenar a fila de zeladoria: 1 item(ns) aberto(s)",
+    "papel": "zelador",
+    "arquivo_do_papel": "research/governanca/papeis/zelador.md",
+    "pasta": "research/zeladoria",
+    "estado_atual": null,
+    "proximo_estado": null,
+    "porque": "a fila de zeladoria termina toda rodada em zero; leve TODOS os itens, nao escolha quantos. Cada um sai por 'zeladoria.js resolver' ou 'zeladoria.js promover' — nao ha terceira porta",
+    "itens": [
+      {
+        "id": "Z-119",
+        "alvo": "montar-contexto.js",
+        "arquivo": "research/zeladoria/Z-119-montar-contexto-js-plan-emite-fontes-legadas-centrais-com-pr.md"
+      }
+    ],
+    "ator": "sub-wf1210-1",
+    "lease_zeladoria_token": "a2a7bdde-db47-47a7-a71b-64fa068cfb04",
+    "lease_zeladoria_expira_em": "2026-12-11T01:58:36.779Z",
+    "como_liberar_lease": "node research/ferramentas/lease.js release --lease research/zeladoria/lease --token a2a7bdde-db47-47a7-a71b-64fa068cfb04"
+  },
+  "recusadas": [
+    {
+      "id": "T-066",
+      "motivo": "frente terminal em 'concluida' sem lab declarado em piloto-frente-admitida.md; sem etapa elegivel"
+    }
+  ]
+}

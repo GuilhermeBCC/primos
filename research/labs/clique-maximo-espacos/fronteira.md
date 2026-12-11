@@ -200,3 +200,7 @@ Busca externa feita antes do primeiro experimento em
 4. **Prazo de delta: 2027-01-31**, o mesmo do marco 2. Sem clique novo até lá, a linha fecha com o que mediu.
 5. **Pendente antes do primeiro experimento:** conferir se algum trabalho depois da revisão arXiv:2403.09742 já subiu
    esses chãos.
+
+**Estado em 2026-12-10.** Precedência conferida: nenhum chão acima de 57 e 68 achado em busca estendida. Primeira
+medição em [[research/labs/clique-maximo-espacos/chute-avaliacao-2026-12-10.md]]: a busca local de platô chega a 68 em
+C1000.9 nas 8 sementes e não passa. Nenhum número desta página se moveu.

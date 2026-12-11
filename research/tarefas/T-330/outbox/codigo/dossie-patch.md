@@ -1,3 +1,12 @@
+---
+id: research.tarefas.T-330.outbox.dossie-patch
+tipo_documento: evidencia.resultado_processado
+estado_documental: em_revisao
+autoria: Guilherme Farias Lima
+criado_em: 2026-12-10
+atualizado_em: 2026-12-10
+---
+
 # Patch do dossie C-109 (T-330)
 
 Texto a instalar em `research/evidencias/brain/C-109/evidencia.md` pelo integrador, DEPOIS do parecer e DEPOIS de

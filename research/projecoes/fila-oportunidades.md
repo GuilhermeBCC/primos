@@ -12,7 +12,7 @@ atualizado_em: 2026-12-10
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 1090.
+Total: 1091.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -87,6 +87,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-1091 | `defeito` | aberta | — | zeladoria Z-111 e Z-113 (rodada sub-orq1210-d) | 2026-12-10 | [[research/oportunidades/OP-1091-agents-md-frase-direta-de-que-toda-regra-muda-pelo-fluxo-dec]] |
 | OP-1092 | `defeito` | aberta | — | zeladoria Z-115 (rodada sub-orq1210-d) | 2026-12-10 | [[research/oportunidades/OP-1092-mover-o-app-da-raiz-brain-js-server-js-lib-public-test-para-]] |
 | OP-1093 | `registro` | aberta | — | T-289 | 2026-12-10 | [[research/oportunidades/OP-1093-t-289-h1-em-media-quadratica-esta-implicada-pelo-h1-pontual-]] |
+| OP-1094 | `registro` | aberta | — | T-330 proposta 2 (confirmada por sub-arq-k) | 2026-12-10 | [[research/oportunidades/OP-1094-lean-js-grava-arquivo-lean-relativo-ao-pai-do-diretorio-lean]] |
 | OP-826 | `defeito` | aberta | — | T-216 (varredura ampla, tabelas/v0-menos-v2.md) | 2026-10-04 | [[research/oportunidades/OP-826-portao-precedencia-js-normalizar-troca-letra-grega-pelo-nome]] |
 | OP-828 | `defeito` | aberta | — | Z-092, promovido por agente-3 (zelador) em T-217, 2026-10-04 | 2026-10-04 | [[research/oportunidades/OP-828-o-ato-aceita-encerrada-que-t-217-escreve-para-o-revisor-inte]] |
 | OP-829 | `defeito` | aberta | — | Z-093 (promovido pelo zelador agente-2); achado em T-218 outbox/propostas.md proposta 2, leitura-56.tsv | 2026-10-05 | [[research/oportunidades/OP-829-transcrever-de-preparar-linhagem-js-toma-status-de-subsecao-]] |

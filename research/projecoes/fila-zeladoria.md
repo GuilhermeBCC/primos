@@ -11,14 +11,14 @@ atualizado_em: 2026-12-10
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 1.** Esta fila termina toda rodada em zero — ver
+**Abertas: 0.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
 |---|---|---|
-| Z-119 | `montar-contexto.js` | montar-contexto.js plan emite fontes legadas centrais com prefixo antigo e refresh falha com ENOENT depois de T-328 (relato do executor de T-330, nao reproduzido pelo critico) |
+| — | — | *fila zerada* |
 
-## Fechadas: 117
+## Fechadas: 118
 
 Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 
@@ -141,3 +141,4 @@ Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 | Z-116 | promovida | `OP-1088` |
 | Z-117 | promovida | `OP-1088` |
 | Z-118 | resolvida | — |
+| Z-119 | resolvida | — |

@@ -5,7 +5,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-04
-// atualizado_em: 2026-10-12
+// atualizado_em: 2026-12-10
 "use strict";
 
 const crypto = require("node:crypto");
@@ -571,7 +571,9 @@ function refreshManifest(options) {
   const changes = [];
   for (const item of spec.files) {
     const requested = validRelative(item.caminho, "arquivo de contexto");
-    const source = textFile(resolveWithin(projectRoot, requested, "fonte para refresh"), requested);
+    // Z-119: o manifesto grava `fontes-legadas/x` (endereco historico); a morada vigente e `fontes/fontes-legadas/x` (T-328).
+    const alias = resolverAliasLegado(projectRoot, requested);
+    const source = textFile(alias ? alias.file : resolveWithin(projectRoot, requested, "fonte para refresh"), requested);
     if (source.sha256 === item.sha256) continue;
     const row = new RegExp(`^(\\|\\s*[^|]+\\|\\s*${escapeRegex(requested)}\\s*\\|\\s*)${item.sha256}(\\s*\\|.*\\|\\s*)$`, "m");
     if (!row.test(content)) throw bundleError("INVALID_MANIFEST", `Linha de ${requested} nao pode ser atualizada sem reformatar o manifesto.`);

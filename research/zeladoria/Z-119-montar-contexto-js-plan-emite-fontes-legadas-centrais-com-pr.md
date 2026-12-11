@@ -3,9 +3,10 @@ id: Z-119
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-estado: aberta
+estado: resolvida
 alvo: montar-contexto.js
 origem: T-330 proposta 1 (confirmada por sub-arq-k)
+ator_fechamento: sub-wf1210-1
 criado_em: 2026-12-10
 atualizado_em: 2026-12-10
 ---

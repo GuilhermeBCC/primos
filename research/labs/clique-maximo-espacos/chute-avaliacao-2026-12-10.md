@@ -102,3 +102,36 @@ com p = 0.90106 medido:
   2. reiniciar a busca a partir dos 68 de falta 1 mais alta, trocando dois vértices (a falta 2 tem de 17 a 23
      candidatos por clique);
   3. C500.9 (alvo 58, log₁₀ E = 1.44), que pede baixar o arquivo.
+
+## 6. C500.9 (baixado em 2026-12-10, "Sim, baixar")
+
+Arquivo conferido em [[research/labs/clique-maximo-espacos/dados/C500.9.clq.meta.md]].
+
+**Chute sozinho** (`node experimentos/chute-avaliacao.js guloso dados/C500.9.clq 500 1`): aleatória, média 38.23 e
+máximo 44; maior grau, 42.27 e 43; melhor vizinhança, 50.06 e 54. A ordem das regras é a mesma do C1000.9.
+
+**Busca local**, 8 sementes, 2·10⁷ passos, TT 7 e 15; saída em `experimentos/chute-avaliacao-C500.9.saida.txt`:
+
+- **todas as 8 chegam a 57 e nenhuma passa**; o 57 aparece entre o passo 1081 e o 147166; de 127.8 a 138.4 s por semente;
+- **só 3 cliques de 57 distintos, e 6 das 8 sementes acham o mesmo** (`node -e` desta sessão: `sementes_por_clique 6,1,1`);
+- interseções: 56 entre os dois raros (diferem por uma troca) e 9 de cada um com o comum.
+
+**Avaliação** (`node experimentos/avaliar-cliques.js dados/C500.9.clq experimentos/chute-avaliacao-C500.9.saida.txt`, p = 0.90046):
+
+| | observado (3 cliques) | esperado num 57 típico de G(n,p) |
+|---|---|---|
+| falta 0 | 0, 0, 0 | 1.124 |
+| falta 1 | 0, 1, 1 | 7.08 |
+| falta 2 | 19, 14, 14 | — |
+
+- O 57 que 6 sementes acham tem **falta 1 = 0**: nenhuma troca 1-por-1 sai dele sem perder tamanho. É um ótimo local
+  isolado, e mesmo assim a busca cai nele de partidas diferentes.
+- `[hipótese]` Junto com o C1000.9 (falta 1 média 3.43 contra 5.83), o desvio vai no mesmo sentido nas duas
+  instâncias: os cliques máximos que a busca acha têm muito menos vizinhos "quase dentro" que um clique típico do
+  mesmo tamanho. Isso é compatível com "os maiores cliques destes grafos são raros e isolados", e o primeiro momento
+  (que prevê dezenas de 58) não enxerga essa estrutura.
+
+**Consequência para o algoritmo** `[juízo]`: a avaliação por falta 1 diz que trocas 1-por-1 não bastam aqui. O passo
+seguinte natural é avaliar pela **falta 2** (14 a 23 candidatos por clique): tirar dois vértices de K e procurar três
+que entrem. Isso é a busca (2,3)/(1,k)-swap, com precedente em arXiv:1704.00908 `[NÃO LIDO — só título no resultado de busca]`;
+ler antes de implementar.

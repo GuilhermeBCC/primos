@@ -204,3 +204,6 @@ Busca externa feita antes do primeiro experimento em
 **Estado em 2026-12-10.** Precedência conferida: nenhum chão acima de 57 e 68 achado em busca estendida. Primeira
 medição em [[research/labs/clique-maximo-espacos/chute-avaliacao-2026-12-10.md]]: a busca local de platô chega a 68 em
 C1000.9 nas 8 sementes e não passa. Nenhum número desta página se moveu.
+
+**Estado em 2026-12-10 (2).** C500.9 baixado e medido: a mesma busca para em 57 (o chão) nas 8 sementes, e 6 delas
+acham o mesmo clique, que não admite troca 1-por-1. Nenhum número desta página se moveu.

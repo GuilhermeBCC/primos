@@ -1,0 +1,14 @@
+ground truth: pi(10^6) = 78498 (esperado 78498); psi(10^6)/10^6 = 0.9996 (esperado ~ 0.9996)
+quantidades: V_q = soma sobre a em (Z/q)^* de (psi(x;q,a) - x/phi)^2 (absoluto); termo_chi0 = (Delta - delta_q)^2/phi (absoluto); termo_chars = (1/phi) soma_{chi != chi_0} |psi(x,chi)|^2 (absoluto); pct_chi0 = 100 * termo_chi0 / V_q (relativo, %); erro_rel = |V_q - (termo_chi0 + termo_chars)| / V_q (relativo)
+x=1000000 q=30 phi=8 V_q=3.6673e+5 termo_chi0=2.5609e+4 termo_chars=3.4112e+5 pct_chi0=6.983 erro_rel=2.50e-13 delta_fechada=39.228647 delta_literal=39.228647
+x=1000000 q=210 phi=48 V_q=1.3925e+6 termo_chi0=4.5290e+3 termo_chars=1.3880e+6 pct_chi0=0.325 erro_rel=2.84e-14 delta_fechada=52.850018 delta_literal=52.850018
+x=1000000 q=2310 phi=480 V_q=3.0626e+6 termo_chi0=4.7649e+2 termo_chars=3.0622e+6 pct_chi0=0.016 erro_rel=6.69e-15 delta_fechada=64.839495 delta_literal=64.839495
+x=12345.678 q=30 phi=8 V_q=2.5243e+3 termo_chi0=3.5422e+2 termo_chars=2.1700e+3 pct_chi0=14.033 erro_rel=7.24e-14 delta_fechada=25.847001 delta_literal=25.847001
+x=12345.678 q=210 phi=48 V_q=1.2158e+4 termo_chi0=7.7563e+1 termo_chars=1.2080e+4 pct_chi0=0.638 erro_rel=1.05e-15 delta_fechada=33.630642 delta_literal=33.630642
+x=2 q=30 phi=8 V_q=5.0000e-1 termo_chi0=5.0000e-1 termo_chars=0.0000e+0 pct_chi0=100.000 erro_rel=0.00e+0 delta_fechada=0.693147 delta_literal=0.693147
+x=2 q=7 phi=6 V_q=6.8502e-1 termo_chi0=2.8464e-1 termo_chars=4.0038e-1 pct_chi0=41.553 erro_rel=1.62e-16 delta_fechada=0.000000 delta_literal=0.000000
+tempo 14.6 s
+
+real	0m14.744s
+user	0m0.000s
+sys	0m0.047s

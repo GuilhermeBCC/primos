@@ -4,14 +4,14 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-297
-estado_operacional: criada
+estado_operacional: executando
 papel: agente-cientifico
 lab: LAB-P007-LEI-PARABOLICA-R3
 classe: pesquisa
 prioridade: 3
 criterio_de_morte: abandona se, em `N ≥ 1e13`, `S_sq/√N` ficar a mais de 3 % de `−ζ(1/2)(Σ√θ_j − 1)` em algum caso com o erro não decrescente em log-log, ou se `S_sf/√N` não convergir.
 criado_em: 2026-11-24T13:18:05.476Z
-atualizado_em: 2026-11-24T13:18:05.476Z
+atualizado_em: 2026-12-10T20:39:10.269Z
 ---
 
 # T-297 — decomposição S_sq e S_sf em C(n,k) e multinomial com k fixo

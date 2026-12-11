@@ -292,6 +292,22 @@ lemma plancherel {q : ℕ} [NeZero q] (E : (ZMod q)ˣ → ℝ) :
   push_cast
   rw [Finset.mul_sum]
 
+/-- A observacao do Teorema 1 (\`theorem1_proof.md\` §1 e §3): \`δ_q(x) ≤ ω(q) log x\` para \`x ≥ 1\`,
+isto e \`δ_q(x) = O_q(log x)\` com constante explicita \`ω(q)\` (numero de primos que dividem \`q\`). -/
+theorem deltaMod_le_card_mul_log (q : ℕ) {x : ℝ} (hx : 1 ≤ x) :
+    deltaMod q x ≤ q.primeFactors.card * Real.log x := by
+  unfold deltaMod
+  calc ∑ p ∈ q.primeFactors, Real.log p * (⌊Real.logb p x⌋₊ : ℝ)
+      ≤ ∑ _p ∈ q.primeFactors, Real.log x := by
+        refine Finset.sum_le_sum fun p hp => ?_
+        have hp1 : (1 : ℝ) < p := by exact_mod_cast (Nat.prime_of_mem_primeFactors hp).one_lt
+        have hlogp : 0 < Real.log p := Real.log_pos hp1
+        have h0 : 0 ≤ Real.logb p x := Real.logb_nonneg hp1 hx
+        calc Real.log p * (⌊Real.logb p x⌋₊ : ℝ) ≤ Real.log p * Real.logb p x :=
+              mul_le_mul_of_nonneg_left (Nat.floor_le h0) hlogp.le
+          _ = Real.log x := by rw [Real.logb]; field_simp
+    _ = q.primeFactors.card * Real.log x := by simp
+
 /-! ### O enunciado -/
 
 /-- **Identidade exata de Parseval (variancia de modulo fixo), C-109, Teorema 1 (`(⋆)`).**

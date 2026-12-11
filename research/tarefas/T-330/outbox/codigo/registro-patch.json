@@ -15,6 +15,13 @@
       "claim": "C-109",
       "origem": "research/tarefas/T-330/outbox/codigo/C109.lean",
       "nota": "a mesma identidade para todo q com NeZero q e todo real x >= 0 (mais geral que o dossie: sem q >= 3 e sem x >= 2); parseval_variancia_dossie e o caso particular com as hipoteses do dossie (T-330)"
+    },
+    {
+      "teorema": "Primos.Claims.C109.deltaMod_le_card_mul_log",
+      "modulo": "Primos.Claims.C109",
+      "claim": "C-109",
+      "origem": "research/tarefas/T-330/outbox/codigo/C109.lean",
+      "nota": "observacao do Teorema 1 de theorem1_proof.md (secao 3): delta_q(x) <= omega(q) log x para x >= 1, isto e delta_q = O_q(log x) com constante explicita; lema de apoio do claim, nao e a identidade (T-330)"
     }
   ]
 }

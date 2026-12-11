@@ -1,0 +1,115 @@
+{
+  "casos": [
+    {
+      "caso": "controle: digestoLean de validar.js == sha256 LF independente == sha256_lean gravado",
+      "esperado": "igual",
+      "ok": true,
+      "motivos": [],
+      "issues_validateResearch": [],
+      "veredito": "CONFERE"
+    },
+    {
+      "caso": "A positiva: dossie C-109 com o campo, registro, verificacao.json e .lean coerentes",
+      "esperado": "aceita",
+      "ok": true,
+      "motivos": [],
+      "issues_validateResearch": [],
+      "veredito": "CONFERE"
+    },
+    {
+      "caso": "B .lean alterado (um comentario acrescentado) depois de verificacao.json",
+      "esperado": "recusa",
+      "ok": false,
+      "motivos": [
+        "o .lean mudou depois da verificacao: sha256 em disco 7e0b4e4a89ff56fae92c12dc182efbb398cb5a03b94e5f990dafe4d3b172ae4a difere do gravado 3db2b64b5b37582af2feea79e383a61c323d0235bae97de4e261c5aac16f8ed0; rode npm run lean:verificar"
+      ],
+      "issues_validateResearch": [
+        "research/evidencias/brain/C-109/evidencia.md: verificacao_formal: o .lean mudou depois da verificacao: sha256 em disco 7e0b4e4a89ff56fae92c12dc182efbb398cb5a03b94e5f990dafe4d3b172ae4a difere do gravado 3db2b64b5b37582af2feea79e383a61c323d0235bae97de4e261c5aac16f8ed0; rode npm run lean:verificar"
+      ],
+      "veredito": "CONFERE"
+    },
+    {
+      "caso": "C verificacao.json com ok:false para o teorema",
+      "esperado": "recusa",
+      "ok": false,
+      "motivos": [
+        "consta em lean/verificacao.json com ok:false"
+      ],
+      "issues_validateResearch": [
+        "research/evidencias/brain/C-109/evidencia.md: verificacao_formal: consta em lean/verificacao.json com ok:false"
+      ],
+      "veredito": "CONFERE"
+    },
+    {
+      "caso": "D sorryAx na lista de axiomas",
+      "esperado": "recusa",
+      "ok": false,
+      "motivos": [
+        "a lista de axiomas inclui sorryAx: a prova usa sorry"
+      ],
+      "issues_validateResearch": [
+        "research/evidencias/brain/C-109/evidencia.md: verificacao_formal: a lista de axiomas inclui sorryAx: a prova usa sorry"
+      ],
+      "veredito": "CONFERE"
+    },
+    {
+      "caso": "E registro liga o teorema a outro claim (C-110)",
+      "esperado": "recusa",
+      "ok": false,
+      "motivos": [
+        "lean/registro.json liga 'Primos.Claims.C109.parseval_variancia_dossie' ao claim \"C-110\", nao a C-109",
+        "lean/verificacao.json desatualizado em relacao a lean/registro.json: claim \"C-109\" contra \"C-110\"; rode npm run lean:verificar"
+      ],
+      "issues_validateResearch": [
+        "research/evidencias/brain/C-109/evidencia.md: verificacao_formal: lean/registro.json liga 'Primos.Claims.C109.parseval_variancia_dossie' ao claim \"C-110\", nao a C-109",
+        "research/evidencias/brain/C-109/evidencia.md: verificacao_formal: lean/verificacao.json desatualizado em relacao a lean/registro.json: claim \"C-109\" contra \"C-110\"; rode npm run lean:verificar"
+      ],
+      "veredito": "CONFERE"
+    },
+    {
+      "caso": "F teorema ausente de lean/registro.json",
+      "esperado": "recusa",
+      "ok": false,
+      "motivos": [
+        "teorema 'Primos.Claims.C109.parseval_variancia_dossie' (modulo 'Primos.Claims.C109') ausente de lean/registro.json"
+      ],
+      "issues_validateResearch": [
+        "research/evidencias/brain/C-109/evidencia.md: verificacao_formal: teorema 'Primos.Claims.C109.parseval_variancia_dossie' (modulo 'Primos.Claims.C109') ausente de lean/registro.json"
+      ],
+      "veredito": "CONFERE"
+    },
+    {
+      "caso": "G campo aponta o teorema geral (parseval_variancia), tambem registrado: aceita",
+      "esperado": "aceita",
+      "ok": true,
+      "motivos": [],
+      "issues_validateResearch": [],
+      "veredito": "CONFERE"
+    },
+    {
+      "caso": "H campo aponta teorema inexistente",
+      "esperado": "recusa",
+      "ok": false,
+      "motivos": [
+        "teorema 'Primos.Claims.C109.nao_existe' (modulo 'Primos.Claims.C109') ausente de lean/registro.json"
+      ],
+      "issues_validateResearch": [
+        "research/evidencias/brain/C-109/evidencia.md: verificacao_formal: teorema 'Primos.Claims.C109.nao_existe' (modulo 'Primos.Claims.C109') ausente de lean/registro.json"
+      ],
+      "veredito": "CONFERE"
+    },
+    {
+      "caso": "I controle: dossie original (sem o campo) nao gera issue de verificacao_formal",
+      "esperado": "aceita",
+      "ok": true,
+      "motivos": [],
+      "issues_validateResearch": [],
+      "veredito": "CONFERE"
+    }
+  ],
+  "issues_do_dossie_na_raiz_temporaria": [
+    "research/evidencias/brain/C-109/evidencia.md: Wikilink nao resolvido '[[research/linhagens/src/SRC-BRAIN-REGISTRY-036C032F.md]]'",
+    "research/evidencias/brain/C-109/evidencia.md: sem historico companheiro 'evidencia.log.md'"
+  ],
+  "todas_conferem": true
+}

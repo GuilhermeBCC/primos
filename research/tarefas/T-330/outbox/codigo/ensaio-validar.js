@@ -110,8 +110,12 @@ function ensaio({ repo, lean, patch }) {
   registrar("D sorryAx na lista de axiomas", "recusa", montar((s) => { const v = lerJson(s.root, "verificacao.json"); v.teoremas.find((t) => t.teorema === campo.teorema).axiomas.push("sorryAx"); gravarJson(s.root, "verificacao.json", v); }));
   registrar("E registro liga o teorema a outro claim (C-110)", "recusa", montar((s) => { const r = lerJson(s.root, "registro.json"); r.teoremas.find((t) => t.teorema === campo.teorema).claim = "C-110"; gravarJson(s.root, "registro.json", r); }));
   registrar("F teorema ausente de lean/registro.json", "recusa", montar((s) => { const r = lerJson(s.root, "registro.json"); r.teoremas = r.teoremas.filter((t) => t.teorema !== campo.teorema); gravarJson(s.root, "registro.json", r); }));
-  registrar("G campo aponta o teorema geral (parseval_variancia) registrado: aceita", "aceita", base, { teorema: "Primos.Claims.C109.parseval_variancia", modulo: "Primos.Claims.C109" });
-  registrar("H campo aponta teorema inexistente", "recusa", base, { teorema: "Primos.Claims.C109.nao_existe", modulo: "Primos.Claims.C109" });
+  // G e H trocam o NOME do teorema no proprio dossie, para as duas rotas (funcao e validateResearch) verem o mesmo campo
+  const trocar = (nome) => (s) => { s.dossie = s.dossie.replace(campo.teorema, nome); };
+  const g = { teorema: "Primos.Claims.C109.parseval_variancia", modulo: campo.modulo };
+  registrar("G campo aponta o teorema geral (parseval_variancia), tambem registrado: aceita", "aceita", montar(trocar(g.teorema)), g);
+  const h = { teorema: "Primos.Claims.C109.nao_existe", modulo: campo.modulo };
+  registrar("H campo aponta teorema inexistente", "recusa", montar(trocar(h.teorema)), h);
   // controle de no-op: dossie sem o campo nao e conferido
   const semCampo = montar((s) => { s.dossie = dossieReal; });
   const issuesSemCampo = validateResearch(semCampo.root).issues.filter((i) => i.includes("C-109/evidencia") && i.includes("verificacao_formal"));

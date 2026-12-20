@@ -1,21 +1,37 @@
 ---
-id: montagem:T-104:7e4965d5-8d81-4c31-b183-8e2d26abd500
+id: montagem:T-104:63b026d9-1678-409e-9d65-cf872913b5c5
 tipo_documento: operacao.manifesto_contexto
 estado_documental: em_revisao
-criado_em: 2026-08-24
-atualizado_em: 2026-08-24
+criado_em: 2026-12-10
+atualizado_em: 2026-12-10
 autoria: Guilherme Farias Lima
-gerado_por: montador-contexto
+gerado_por: agente-cientifico
 tarefa_id: T-104
 papel: agente-cientifico
-tarefa_sha256: 1a953f5ae67f5afa2126e34631deff57cd61845488dd7644516ee5eb346d4932
-outbox: [resultado.md, tabelas/saida_dd_baseline_1e6.txt, tabelas/saida_dd_ambas_1e6.txt, tabelas/saida_dd_baseline_1e7.txt, tabelas/saida_dd_ambas_1e7.txt, tabelas/saida_dd_baseline_1e8.txt, tabelas/saida_dd_ambas_1e8.txt, tabelas/saida_dd_baseline_1e9.txt, tabelas/saida_dd_ambas_1e9.txt, tabelas/saida_dd_baseline_1e6_repro.txt, tabelas/saida_dd_ambas_1e6_repro.txt, tabelas/tabela_coeficientes.txt, tabelas/tabela_comparacao_t096.txt]
-outbox_opcional: [propostas.md, tabelas/saida_dd_baseline_1e7_repro.txt, tabelas/saida_dd_ambas_1e7_repro.txt, tabelas/saida_dd_baseline_1e8_repro.txt, tabelas/saida_dd_ambas_1e8_repro.txt, tabelas/saida_dd_baseline_1e9_repro.txt, tabelas/saida_dd_ambas_1e9_repro.txt, tabelas/tabela_por_modo.txt, tabelas/tabela_censo_janelas.txt, tabelas/saida_curvatura.txt, tabelas/saida_diffs.txt, codigo/medir-duplamente-restrito.sh, codigo/restringir-detrending.sed, codigo/restringir-janelas.sed, codigo/find_theta_refinado.patch, codigo/curvatura.js]
+tarefa_sha256: 925e1add531986d339261e6e3f6efc62efcd690a6d8c2bbfcf332674689f5a27
+tarefa_contrato_sha256: 3edfd31178dbafb0997bc539d63cfada66fac6f112b758c5933ff79804f5119e
+outbox: [resultado.md]
+outbox_opcional: [codigo/*.cpp, codigo/*.js, codigo/*.py, codigo/*.sh, propostas.md, tabelas/*.csv, tabelas/*.json, tabelas/*.tsv, tabelas/*.txt]
 ---
 
 # Plano automático de contexto — T-104
 
 ## Instrucoes
+
+### REMONTAGEM de 2026-12-10 (sub-wf1210-6) — o que mudou desde a montagem de 2026-08-24
+
+O bundle de 2026-08-24 nunca foi usado (tres bloqueios, ultimo em `OP-576`). Esta remontagem preserva o texto cientifico da montagem original (os dois defeitos, as tres leituras de `mu`, a cadeia de tres patches, as corridas, os 12 criterios) e corrige so o que o repositorio mudou. **Nao ha decisao cientifica nova aqui.**
+
+1. **Programa a editar.** `m2_ec_logdetrend.cpp` nao existe em `fontes-legadas/` (`find fontes/fontes-legadas -name 'm2_ec_logdetrend*'` nao o acha; `OP-576`, encerrada em 2026-12-10). Entra a copia recuperada por `T-211` (`concluida`): `sha256sum research/tarefas/T-211/outbox/codigo-recuperado/m2_ec_logdetrend.cpp` = `bcedb551c99ae61b8448f09fb43429ae470752417c10aae88ae26ecb9ea5547a`, o digest que o criterio exige. Onde o texto abaixo diz `arquivos/legacy/...`, leia o caminho de `T-211` acima; o doador `m2_ec_fast.cpp` esta em `arquivos/fontes-legadas/brain/codigo/pesquisas/primos_curva_eliptica/codigo/` (sha `4a367ad3...`).
+2. **Nomes de pasta.** Os comandos e caminhos datados da montagem original (`legacy/brain/...`) sao registro historico de 2026-08-24 e nao se reescrevem (`AGENTS.md` §2.4); a raiz legada de hoje e `fontes-legadas/`. `F-02_curvas_elipticas.md` **nao existe** em `fontes/fontes-legadas/brain/fronteiras/` (`ls` devolve ausente): as duas linhas sobre ele ficam como leitura datada de agosto, nao reconferida.
+3. **Portao de precedencia refeito sobre a raiz de hoje.** `node research/ferramentas/portao-precedencia.js buscar` com 8 termos (`mu_linear`, `C_log`, `logdetrend`, `detrend`, `janelas comuns`, `common window`, `C-013`, `R-09`) em `REGISTRY.md`, `.research/RETRACTIONS.md` e `.research/STATE.md` de `fontes/fontes-legadas/brain/`, controles `C-013::REGISTRY.md` e `R-09::RETRACTIONS.md` (os dois passaram): 3 arquivos varridos, `total_hits` 12 (R-09 6, detrend 3, C-013 3); **zero hits para `mu_linear`, `C_log`, `logdetrend`, `janelas comuns` e `common window` nestas tres fontes** — isso nao estabelece ausencia de precedente. Os hits de `detrend` sao `STATE.md:57` e `REGISTRY.md:101`, o que a montagem de agosto ja registrava.
+4. **Fronteira (`AGENTS.md` §2.13).** Esta tarefa mede o deslocamento de um minimizador entre duas definicoes de funcao objetivo de um programa do proprio lab (`m2_ec_logdetrend.cpp`). Nenhum numero publicado muda se ela der certo: **e instrumento, nao avanco**, e nao abre linha nova (a tarefa existe desde 2026-08-24). `research/labs/curvas-elipticas-schoof/fronteira.md` trata outra linha (ponte curva-primo-grafo de isogenias) e fica fora (Exclusoes). A busca externa do §2.13 nao se aplica a quem nao afirma novidade; nao foi feita, e isso nao e ausencia de precedente.
+5. **Estado das oportunidades congeladas** (`grep -m1 '^estado:'` em cada arquivo, 2026-12-10): `OP-364`, `OP-345`, `OP-339`, `OP-341`, `OP-344`, `OP-369`, `OP-342` estao `encerrada`; `OP-365`, `OP-332`, `OP-340` estao `aceita`. Onde o texto diz "ABERTA", leia o estado de hoje. A regra de nao abrir oportunidade nova sobre os mesmos temas continua: o material vai em `outbox/propostas.md`.
+6. **As tres leituras de `mu`** (`OP-369`, congelada) continuam obrigatorias nas oito corridas.
+7. **Escala de custo.** `OP-341` mede 10^9 entre 3322,6 s e 3339 s de parede. Rode as duas de 10^9 em segundo plano com log em arquivo, declare o estado da maquina e `segundos_cpu/segundos_parede` (papel §5, `OP-440`).
+
+---
+
 
 Proposta pelo executor de T-096, confirmada por agente-2. Motivo declarado: `T-096` fixou a funcao objetivo numa direcao (a contagem de janelas) e o criterio de morte nao disparou — logo a contagem explica alguma coisa. Mas `T-096:resultado` §10 mede tres residuos que a restricao **nao** iguala, e o residuo 3 e o unico dos tres que e consertavel sem mudar o dominio: `mu` e o `Log fit` sao calculados sobre **todas** as amostras ate `MAX_P` (`m2_ec_logdetrend.cpp:228-248`), inclusive as das janelas altas que `CV` ja ignora. Medido em `T-096:resultado` §10: `mu_linear` vale `0.12853071` a 10^6 e `0.12569862` a 10^7, e `C_log` vai de `884.0233` a `26301.5938` de 10^6 a 10^8 — os tres coeficientes continuam funcoes da escala depois da restricao. Sem esta tarefa, a diferenca entre serie restrita e livre fica com duas causas candidatas e nenhuma separada, que e exatamente a situacao que `T-096` foi criada para desfazer um nivel acima. Custo: as mesmas 8 corridas de bloco B, `~1h45m` a `~2h`, dominado pelas duas de 10^9. CRITERIO DE MORTE: morre se a serie duplamente restrita reproduzir a serie de `T-096:resultado` §6 (`CV` restrito, detrending livre) com cada um dos quatro pontos dentro de `1e-5` do valor correspondente, porque entao o ajuste do detrending sobre a faixa inteira nao contribui e o residuo 3 fica excluido como causa NAO promover claim e nao escrever em legacy/ (a raiz legada, chamada obsidian/ ate 2026-08-18).
 
@@ -46,7 +62,7 @@ o que voce anexa.
 O objetivo pede `mu_linear`, `A` e `B` *"ajustados somente sobre as amostras dessas 4 janelas"*.
 Para `A` e `B` isso e literal e direto. Para `mu` **nao e**, porque `mu` nao le a lista de
 amostras. Medido por `sed -n '228,238p'` e `sed -n '165,205p'` sobre o fonte congelado
-(`m2_ec_logdetrend.cpp`, sha `bcedb551...`, congelado em `arquivos/`):
+(`m2_ec_logdetrend.cpp`, sha `bcedb551...`, congelado em `arquivos/research/tarefas/T-211/outbox/codigo-recuperado/`):
 
 | linha do fonte congelado | o que faz |
 |---|---|
@@ -140,23 +156,9 @@ esperado e nao e defeito: as duas trocas que separam `baseline` de `ambas` mexem
 R2 essa igualdade pode deixar de valer**, porque `mu` passa a depender das amostras, e a troca B
 muda a contagem de alvos: **isso e previsao do bundle, nao medicao — confira e reporte.**
 
-### A fonte congelada de tudo isso NAO e entrega concluida — leia antes de citar
+### A fonte da serie: `T-096:resultado`, estado lido na REMONTAGEM de 2026-12-10
 
-`research/tarefas/T-096/outbox/resultado.md` esta congelado neste bundle e e a sua fonte dos oito
-`alpha_refinado` acima. Medido por leitura do frontmatter e da fila, no instante da montagem:
-
-| medicao | valor |
-|---|---|
-| `estado_operacional` de `research/tarefas/T-096/tarefa.md` | **`em_revisao`** — nao concluida |
-| parecer contra a entrega | `RC-T-096`, severidade **`maior`**, estado **`aberta`** (congelado aqui) |
-| o que `RC-T-096` manda consertar, **sem corrida nova** | §6 ganha a tabela nivel-livre x nivel-restrito; §0 renomeia o objeto do verbo *"explica"*; §4 ganha qualificacao de escala |
-| os quatro `alpha_refinado` mudam com esses consertos? | **nao** — os tres consertos sao de texto e de tabela derivada das saidas ja anexadas |
-
-**Voce cita numero de `T-096:resultado`, e nao tese.** A copia congelada aqui e uma versao que
-`RC-T-096` ja mandou reescrever em §0, §4 e §6; os numeros da tabela de §6 sobrevivem aos tres
-consertos, e sao esses que o criterio compara. Isto e registro do montador sob `OP-336` (congelar
-`.md` de outbox de tarefa nao concluida sem conferir `estado_operacional`) — **a checagem foi
-feita a mao nesta montagem e o resultado esta acima; a ferramenta continua nao a fazendo.**
+A montagem de 2026-08-24 registrou `T-096` em `em_revisao`. **Hoje (2026-12-10)**: `grep -m1 estado_operacional research/tarefas/T-096/tarefa.md` devolve `concluida` (artefato imutavel, `origem_estado` dispensado), e `sha256sum research/tarefas/T-096/outbox/resultado.md` devolve `b9a038e8...`, **o mesmo digest da montagem de agosto** — os quatro `alpha_refinado` da tabela de §6 abaixo continuam sendo os da copia congelada. `RC-T-096` segue `estado: aberta`, severidade `maior` (`grep -m1 '^estado:'`), congelado aqui. **Voce cita numero de `T-096:resultado`, e nao tese.**
 
 ### O que `RC-T-096` mede e que alcanca a sua tarefa
 
@@ -176,7 +178,7 @@ nao a exclui.** Todo material seu sobre isso vai para `outbox/propostas.md` como
 ### A edicao — a cadeia de tres patches, nesta ordem
 
 O fonte de partida e
-`arquivos/legacy/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_logdetrend.cpp`, sha
+`arquivos/research/tarefas/T-211/outbox/codigo-recuperado/m2_ec_logdetrend.cpp` (a copia recuperada por `T-211`; nao ha copia em `fontes-legadas/`), sha
 `bcedb551c99ae61b8448f09fb43429ae470752417c10aae88ae26ecb9ea5547a`. **Confira o digest antes de
 tocar em qualquer coisa e aborte se nao bater.**
 
@@ -316,7 +318,7 @@ registro que a ausencia nao prova originalidade.**
 **O metodo tem precedente e ele desconta a novidade metodologica.** Restringir a intersecao das
 janelas para comparar configuracoes de tamanhos diferentes e tecnica do proprio acervo, em outra
 linha:
-`legacy/brain/concluidas/coordenadas_primoriais/resultados/c40_horizonte_memoria_temporal_200m_2026-05-13.md`,
+`fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c40_horizonte_memoria_temporal_200m_2026-05-13.md`,
 secao *Comparacao Justa em Janelas Comuns* (janelas `15..19`), congelado neste bundle. Esta tarefa
 estende a tecnica do **estimador** (`CV`) para o **detrending**; a contribuicao e a medicao, e nao
 a tecnica.
@@ -348,7 +350,7 @@ a tecnica.
    aciona o gate de tautologia, que nesta tarefa nao tem objeto e deve continuar sem ter;
 7. **Nao promova claim.** A barra e `AGENTS.md` §2.5 e quem a atravessa e o `revisor-integrador`,
    e nao voce;
-8. **Nao escreva em `legacy/`.** O `obsidian/` que a instrucao herdada de `planejar.js` cita **nao
+8. **Nao escreva em `fontes-legadas/` (antes `legacy/`).** O `obsidian/` que a instrucao herdada de `planejar.js` cita **nao
    existe mais**: o commit `425706c` (2026-08-18) o renomeou para `legacy/` sem mover conteudo
    (`OP-170`, `OP-233`, as duas ja abertas — **nao registre de novo**). A proibicao vale para o
    caminho novo. Escreva **so** na `outbox/`.
@@ -590,109 +592,79 @@ console.log({n:pts.length, c, delta:eps*cvmin, resolucao:Math.sqrt(eps*cvmin/c)}
 
 ## Arquivos
 
-| entidade | caminho | sha256 | finalidade |
-|---|---|---|---|
-| SRC-BRAIN-REGISTRY | legacy/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | fonte cientifica autoritativa |
-| SRC-BRAIN-STATE | legacy/brain/.research/STATE.md | 1abcb23d25b020939d75ddcf6ea497a8451f168bea10069d5873b6b5168127ab | fonte cientifica autoritativa |
-| SRC-BRAIN-RETRACTIONS | legacy/brain/.research/RETRACTIONS.md | 662e222bdca8dd60c6e7493c003e7a18c0b2a4b24e7710212c0568f8ecda902d | fonte cientifica autoritativa |
-| CCL-C40-HORIZONTE-MEMORIA-TEMPORAL-200M-2026-05-13 | legacy/brain/concluidas/coordenadas_primoriais/resultados/c40_horizonte_memoria_temporal_200m_2026-05-13.md | b7eefb8f45c594959ef1659c90b31e54db782cd38b4ba908f925869f66872df3 | fonte cientifica autoritativa |
-| research.manifesto | research/MANIFESTO.md | bd653976788a6836a9930af55b3a951609d752e89f1e9ecb7dca0391d1c6b653 | perfil normativo e papel |
-| research.taxonomia.documentos.v1 | research/taxonomia/documentos.md | 159494c95a1e0de09d5c7c468a56f044f43bead4f0f3f6bff76cde63f8c451ee | perfil normativo e papel |
-| research.taxonomia.enunciados.v1 | research/taxonomia/enunciados.md | eb92e1a59d4ee065a4e08f24e63271ca8ce96f67a45a2b1a7d3d295a8cd3210c | perfil normativo e papel |
-| research.taxonomia.estados.v1 | research/taxonomia/estados.md | c0eae04d9ac7282f204d5297631b5d9852fe181d8d4326cd82420301aa053ae1 | perfil normativo e papel |
-| research.taxonomia.relacoes.v1 | research/taxonomia/relacoes.md | e97e3c7038b3bac52e6f7b52d653bcfa08c91837ff4c35f91cb02d192a76eed0 | perfil normativo e papel |
-| research.taxonomia.aliases-legado.v1 | research/taxonomia/aliases-legado.md | fa2e0cb893cc49b3bd1b2c8c2f1202a60eb7698bd6fa26a39e4f9e0fa0b95114 | perfil normativo e papel |
-| research.schemas.documento.v1 | research/schemas/documento.schema.md | 6a351f2c87d4677e57329ac098f52cbcfba8f50e31fb9e6243ac3643566ec5db | perfil normativo e papel |
-| research.schemas.evidencia.v1 | research/schemas/evidencia.schema.md | dca455f26d0c59936bca9f323a85f9a82078dc536f747cd3150ee95cc4d7b2df | perfil normativo e papel |
-| research.schemas.estudo.v1 | research/schemas/estudo.schema.md | 6a48d2ff5f1cf73eb07ba4deffa6176d664dc450f84aee7c0ad2821b49546269 | perfil normativo e papel |
-| research.schemas.tarefa.v1 | research/schemas/tarefa.schema.md | 66a2fc0d49eca0ff1044cb763f7f240fbc4e929ec5138ff223935dcad9562864 | perfil normativo e papel |
-| research.schemas.evento.v1 | research/schemas/evento.schema.md | e25943cc318d37432232b54c1267618fba901361c8872294c8dded4ce8d95732 | perfil normativo e papel |
-| research.protocolo.isolamento-aplicacao.v1 | research/governanca/protocolos/isolamento-aplicacao.md | a268d3d96c19c9f2d8c8f7bf14ccc591f69f98e2ffab45ac672be7cf4f470512 | perfil normativo e papel |
-| research.protocolo.ciclo-tarefa.v1 | research/governanca/protocolos/ciclo-tarefa.md | 7d48ba5dcc613a7e44342ae89e4d8f56b92d2254e5de90b935cf7866b6f3d4ff | perfil normativo e papel |
-| research.papel.agente-cientifico.v1 | research/governanca/papeis/agente-cientifico.md | 9307acc851c8af6a953d9ee21d039e852db83277c9794731b9420b713bbc3566 | perfil normativo e papel |
-| research.governanca.papeis.v1 | research/governanca/PAPEIS.md | 46d1d07e25884b403c8c3e936591cafd7c88a70686b76a48b84fad3856d3bae3 | Wikilink normativo de research/MANIFESTO.md |
-| research.migracao.mapeamento-legado.v1 | research/migracao/MAPEAMENTO-LEGADO.md | 4e13b60ae68558cfb33ed00454b57d32c3043a1b0bdebc4009afebc5e756d752 | Wikilink normativo de research/taxonomia/aliases-legado.md |
-| research.schemas.cabecalho.v1 | research/schemas/cabecalho.schema.md | f4e630890d712030ce7eb4b884cd37664283f1fd76d288ccb8b13fddfffca08f | Wikilink normativo de research/schemas/documento.schema.md |
-| research.schemas.historico.v1 | research/schemas/historico.schema.md | 4dc09a98a34fcaca9bd6d306fa14da0057b45887eb3e7ba76873282daeeda17e | Wikilink normativo de research/schemas/documento.schema.md |
-| research.papel.planejador.v1 | research/governanca/papeis/planejador.md | e6b7c219f8fe63518706e3c2a08d814f11d41e3f36edf808346758da50e260c0 | Wikilink normativo de research/governanca/PAPEIS.md |
-| research.papel.curador.v1 | research/governanca/papeis/curador.md | 827d9bb2cf592a38cdf112dcd6cd6db8c253a1ed02a20b6004b0cc8bfbb33041 | Wikilink normativo de research/governanca/PAPEIS.md |
-| research.papel.diretor.v1 | research/governanca/papeis/diretor.md | 7fcd35698fcbd69100190abe21508e97d8cab19254d9bd5f69c38a0c9ab13e80 | Wikilink normativo de research/governanca/PAPEIS.md |
-| research.papel.revisor-critico.v1 | research/governanca/papeis/revisor-critico.md | c05e2537a0bc681649bd3388eb36df2d206ab246576975c03e093f7b8ff93e38 | Wikilink normativo de research/governanca/PAPEIS.md |
-| research.protocolo.melhoria-continua.v1 | research/governanca/protocolos/melhoria-continua.md | 2d7584ef7c6326e928dc0ef783c33dd8b89ed29597c8b4f4965a4a187a639754 | Wikilink normativo de research/governanca/PAPEIS.md |
-| research.protocolo.pulso-da-pesquisa.v1 | research/governanca/protocolos/pulso-da-pesquisa.md | 032aace14e8c19780a13b265accfb86f6ff6f6dc2d5d640040b458ae3a69c456 | Wikilink normativo de research/governanca/PAPEIS.md |
-| research.governanca.convivencia.v1 | research/governanca/PROTOCOLO-DE-CONVIVENCIA.md | 8a8ef817dc9a4a82af63a6b80cda92f944c39e5eba02f8236f4673393e5f2043 | Wikilink normativo de research/migracao/MAPEAMENTO-LEGADO.md |
-| research.migracao.propriedade.v1 | research/migracao/propriedade.md | 130ccb3ac16d3025155666d66e90ea13584025ae2aa6de26c5328db6f8c730ce | Wikilink normativo de research/migracao/MAPEAMENTO-LEGADO.md |
-| research.migracao.equivalencias.v1 | research/migracao/equivalencias.md | 600d138d7d3830c0dace000c5d6614c02a750ad0f242611bc05a9b5874b78e35 | Wikilink normativo de research/migracao/MAPEAMENTO-LEGADO.md |
-| research.protocolo.historico-arquivo.v1 | research/governanca/protocolos/historico-de-arquivo.md | 2b74778742f47b73031fd2ca5a3b8669ba4fa77a61ba21bbb3a82fa409c8c3fd | Wikilink normativo de research/schemas/historico.schema.md |
-| research.protocolo.oportunidades.v1 | research/governanca/protocolos/oportunidades.md | 9135522ec8d956e52b2f947d0500f6d2f598752de7ecad85ba17ae57aa4011cd | Wikilink normativo de research/governanca/protocolos/melhoria-continua.md |
-| research.schemas.oportunidade.v1 | research/schemas/oportunidade.schema.md | c412fbae2aa2b488a563782fb6af705e2d6c0737a97d6a3b9c6f9a804bd3bd79 | Wikilink normativo de research/governanca/protocolos/oportunidades.md |
-| PSQ-CODIGO-M2-EC-LOGDETREND | legacy/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_logdetrend.cpp | bcedb551c99ae61b8448f09fb43429ae470752417c10aae88ae26ecb9ea5547a | o programa a rodar: detrending em :228-248 (mu em :229, Log fit em :236-238 — os dois alvos do passo 3), alvos de amostragem log-espacados em :156-158, wins[] em :251-254, int NW=7 em :255, cv_at/find_theta em :257-279, tabela M2 de censo em :299-308 (a que NAO muda), MAX_P em :138 |
-| PSQ-CODIGO-M2-EC-FAST | legacy/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_fast.cpp | 4a367ad3ab25bb4bfd5e8ddf55ed68ff60121aa396b65d912eac54a692d48e7e | doador das duas trocas que definem baseline x ambas: amostragem em :149-150 (troca B) e grade em :273-274 (troca A) |
-| SRC-BRAIN-FRONTEIRA-F-02 | legacy/brain/fronteiras/F-02_curvas_elipticas.md | 9dc44baf573f0e3f93f9629ced987ba9234aee10eedcf5d12e99744df9d67ae7 | portao de precedencia: retracted: [C-012, C-013] em :7, e a retratacao da INTERPRETACAO de C-013 em :30, fora do ledger de RETRACTIONS |
-| T-096:resultado | research/tarefas/T-096/outbox/resultado.md | b9a038e821cd7d563cafbdd25c3b924dfc0e4ea645aaf42bd7112dfef9645cc5 | a entrega imediatamente anterior e a fonte da serie que o criterio compara: secao 6 e 6.1 (a serie restrita, os quatro alpha_refinado, o veredito), secao 9 (o censo de janelas, vv=4 nas 13 corridas), secao 10 (os tres residuos e a tabela de coeficientes que esta tarefa desloca), secao 11 (a barra de erro pela curvatura), secao 3 (ambiente, linha de compilacao e as 13 corridas), secao 13 (tempos de parede). FONTE DE NUMERO, NAO DE TESE: tarefa em em_revisao, com RC-T-096 maior e ABERTA mandando reescrever secoes 0, 4 e 6 |
-| PROP-T-096 | research/tarefas/T-096/outbox/propostas.md | 385c591f64c61b3f052bd380efccd7243ba6df7565c3f780893c617ea465de73 | a proposta que criou esta tarefa, verbatim: objetivo e criterio de morte integrais; e a secao Decisao de agente-2 em 2026-08-24, que a confirmou e recusou a proposta 1 encaminhando-a como OP-364 |
-| RC-T-096 | research/revisoes/RC-T-096-a-entrega-mede-o-contraste-e-nao-o-nivel-restringir-as-janel.md | 850de4369a07dd070fa3e5f75a6ece4f1a4a68120f7cb2ecefb363b251d9dd7b | parecer de merito de T-096, severidade maior e ABERTA: Achado 1 (o nivel nao e medido, e restringir as janelas o desloca de 35x a 112x o que desloca o contraste — a razao do criterio de aceitacao 6), Achados 2 e 3, a Explicacao rival que virou OP-365, e os tres consertos sem corrida nova |
-| T-094:resultado | research/tarefas/T-094/outbox/resultado.md | 08ff571dabb670982bb4853774a93ca169154e750dd7cb52334ec2bbc04d2f4a | a serie de JANELAS LIVRES, terceira coluna do criterio de aceitacao 6: secao 11 (os quatro pontos e os alpha_refinado livres), secao 10 (vv e as sete contagens por janela), secao 6 (os dois nulos e os tres diff de bit-identidade) |
-| OP-364 | research/oportunidades/OP-364-o-ponto-de-10-6-do-criterio-de-morte-de-t-096-e-t-098-nao-po.md | 4523d1a24425df8769f93a0aa7d1a91f52415d66cc70e5e310243b449b0f6703 | o no-op de 10^6 medido para T-096, ABERTA: o defeito 2 desta montagem e o mesmo defeito um nivel adiante. Destino de todo material seu sobre o ponto de 10^6. NAO abrir oportunidade nova |
-| OP-365 | research/oportunidades/OP-365-o-contraste-ambas-baseline-e-comparado-entre-configuracoes-c.md | b04d226498ca4eb003c7739bd76c3d6bc4e872d9be3eaf120c774027ec0327fa | a explicacao rival viva que esta tarefa NAO exclui — o contraste pode ser consequencia da relocacao do minimo. ABERTA, por RC-T-096. Fronteira 5, e destino de todo material sobre nivel x contraste |
-| OP-332 | research/oportunidades/OP-332-a-separacao-entre-m2-ec-fast-e-m2-ec-logdetrend-e-8e-4-a-10-.md | 0d99f3c86b0422887e6208ff7703d8426934696057d4fba5a0d5284ebedbecc3 | a pergunta que esta tarefa serve: a dependencia de escala, ABERTA, papel_alvo curador. Fronteira 5, e o destino de todo material sobre comparacao entre escalas |
-| OP-345 | research/oportunidades/OP-345-entrega-de-t-094-conclui-sobre-a-escala-enquanto-as-mesmas-c.md | 1f9e3ac7c96338d0b8da787ea68ad4a36a1df9d0b516f60455be1de922597921 | o confundidor do modo de detrending, ABERTA: destino de todo material seu sobre modo x escala. Fronteira 5 |
-| OP-339 | research/oportunidades/OP-339-bundle-de-t-093-manda-ler-a-largura-final-do-bracket-como-ba.md | 9538f16e2bd46c3ecc28e73b41c3b0a3684b225b159828ceda113f200bf0fefb | papel_alvo montador-contexto: a instrucao de barra de erro que T-093 recebeu errada e que este bundle NAO repete. Criterio de aceitacao 9 |
-| OP-340 | research/oportunidades/OP-340-secao-aurea-de-find-theta-e-de-zeros-le-v2-cpp-roda-60-itera.md | 6525e6954314e7e42b9e3ff2c7b4f709d9c3124e11ac2dd9c35282bd77f1b56e | 60 iteracoes sem criterio de parada: herdada sem conserto, de proposito, para manter comparabilidade com T-093, T-094 e T-096 |
-| OP-341 | research/oportunidades/OP-341-corridas-de-10-9-de-m2-ec-logdetrend-levaram-3322-6s-a-3339-.md | 2759b8063ea62f61a58d9d26d67a7373939247da27df96f29729f603a342c0d0 | o custo de 10^9 sem causa atribuida: as suas duas corridas de 10^9 sao ponto novo dessa comparacao. Criterio de aceitacao 10 |
-| OP-344 | research/oportunidades/OP-344-a-allowlist-da-outbox-de-t-094-enumera-saidas-por-escala-e-r.md | 39f0f972cd723a2c1bbf81d9ab7a46c562868782c7c9966452de1a842ca93384 | a allowlist por escala que recusou o controle de reproducao de T-094: o defeito que a outbox desta montagem existe para nao repetir. Criterio de aceitacao 2 |
+| entidade | caminho | sha256 | finalidade | origem_estado |
+|---|---|---|---|---|
+| SRC-BRAIN-REGISTRY | fontes-legadas/brain/REGISTRY.md | c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26 | fonte cientifica autoritativa |  |
+| SRC-BRAIN-STATE | fontes-legadas/brain/.research/STATE.md | 1abcb23d25b020939d75ddcf6ea497a8451f168bea10069d5873b6b5168127ab | fonte cientifica autoritativa |  |
+| SRC-BRAIN-RETRACTIONS | fontes-legadas/brain/.research/RETRACTIONS.md | 662e222bdca8dd60c6e7493c003e7a18c0b2a4b24e7710212c0568f8ecda902d | fonte cientifica autoritativa |  |
+| research.manifesto | research/MANIFESTO.md | bb1c8ad7fd7e8113ca5ac3acd455d5bb1935b18fb97647185274e76574077ea4 | perfil normativo e papel |  |
+| research.governanca.fluxo.v1 | research/governanca/FLUXO.md | 7290e881f7a806ca1ecc91e4aa48b8399717d302bf69666666df982be83b6542 | perfil normativo e papel |  |
+| research.taxonomia.documentos.v1 | research/taxonomia/documentos.md | 159494c95a1e0de09d5c7c468a56f044f43bead4f0f3f6bff76cde63f8c451ee | perfil normativo e papel |  |
+| research.taxonomia.enunciados.v1 | research/taxonomia/enunciados.md | eb92e1a59d4ee065a4e08f24e63271ca8ce96f67a45a2b1a7d3d295a8cd3210c | perfil normativo e papel |  |
+| research.taxonomia.estados.v1 | research/taxonomia/estados.md | af9cbfbd5f4f155f7db1a2098c2529d8ea3c1a74e13080ac0d62ae01b15c66ac | perfil normativo e papel |  |
+| research.taxonomia.relacoes.v1 | research/taxonomia/relacoes.md | e97e3c7038b3bac52e6f7b52d653bcfa08c91837ff4c35f91cb02d192a76eed0 | perfil normativo e papel |  |
+| research.taxonomia.aliases-legado.v1 | research/taxonomia/aliases-legado.md | fa2e0cb893cc49b3bd1b2c8c2f1202a60eb7698bd6fa26a39e4f9e0fa0b95114 | perfil normativo e papel |  |
+| research.schemas.documento.v1 | research/schemas/documento.schema.md | 6a351f2c87d4677e57329ac098f52cbcfba8f50e31fb9e6243ac3643566ec5db | perfil normativo e papel |  |
+| research.schemas.evidencia.v1 | research/schemas/evidencia.schema.md | b74a90fa9f383bc1a723cf47833bc2024f975b5f2d4ed6644b5bfc88991a080a | perfil normativo e papel |  |
+| research.schemas.estudo.v1 | research/schemas/estudo.schema.md | 6a48d2ff5f1cf73eb07ba4deffa6176d664dc450f84aee7c0ad2821b49546269 | perfil normativo e papel |  |
+| research.schemas.tarefa.v1 | research/schemas/tarefa.schema.md | 4ebcee17dc83f3446babc44bb23a8d2cf368997779e077b897c8eda85250b437 | perfil normativo e papel |  |
+| research.schemas.evento.v1 | research/schemas/evento.schema.md | 8ba5231b6fd861ea7424c57090a602b02635fc97d68a241a0a985d12ecb2b93e | perfil normativo e papel |  |
+| research.papel.agente-cientifico.v1 | research/governanca/papeis/agente-cientifico.md | 23b7ad9b2f0a51bd2bead13256b98775738a6c041acbd987aae9707f2c285f28 | perfil normativo e papel |  |
+| research.ferramentas.busca-literal | research/ferramentas/busca-literal.js | d494c4811ea192bea48b2b3464f0db4f02c0b1347388da6881c28cea86cb1ca1 | perfil normativo e papel |  |
+| research.ferramenta.extrair-declaracao-js | research/ferramentas/extrair-declaracao-js.js | 27e435d6635d5f4032562c69d9a041bfb0a195bfe56e284fba1550b06c88414f | perfil normativo e papel |  |
+| research.governanca.decisoes | research/governanca/DECISOES.md | cdc1d3fe9cfbcf87486f53e8ac2c9c2e63f02b3b638b710f22574f9cbadae71b | Wikilink normativo de research/governanca/FLUXO.md |  |
+| research.papel.planejador.v1 | research/governanca/papeis/planejador.md | 78452f061e20e9311a269c522171e895e4a3d9f448068195c414d4da23f0cbad | Wikilink normativo de research/governanca/FLUXO.md |  |
+| research.papel.curador.v1 | research/governanca/papeis/curador.md | 827d9bb2cf592a38cdf112dcd6cd6db8c253a1ed02a20b6004b0cc8bfbb33041 | Wikilink normativo de research/governanca/FLUXO.md |  |
+| research.papel.diretor.v1 | research/governanca/papeis/diretor.md | 3c3454204eea58fbac397f2b85fedba8a7a8e22de8b6bd284fdb1ec41159e20a | Wikilink normativo de research/governanca/FLUXO.md |  |
+| research.papel.revisor-critico.v1 | research/governanca/papeis/revisor-critico.md | b243fa6f0d53744fd050779adbcc36ae1d2a60a16da6a71c613b42abd820f783 | Wikilink normativo de research/governanca/FLUXO.md |  |
+| research.papel.revisor-integrador.v1 | research/governanca/papeis/revisor-integrador.md | 40ca4e852113b67a8904db074c6048afd38e0f489e3abf1938c0044015324e50 | Wikilink normativo de research/governanca/FLUXO.md |  |
+| research.papel.zelador.v1 | research/governanca/papeis/zelador.md | f8707622afcddb60350bd54864d43553bbb6654fc0529e923cbf6f3aa1651a32 | Wikilink normativo de research/governanca/FLUXO.md |  |
+| research.migracao.mapeamento-legado.v1 | research/migracao/MAPEAMENTO-LEGADO.md | a372087ec2deca8651aa6640d0850cec6ec89a8c59cf44ac3340ddbb1112df93 | Wikilink normativo de research/taxonomia/aliases-legado.md |  |
+| research.schemas.cabecalho.v1 | research/schemas/cabecalho.schema.md | f4e630890d712030ce7eb4b884cd37664283f1fd76d288ccb8b13fddfffca08f | Wikilink normativo de research/schemas/documento.schema.md |  |
+| research.schemas.historico.v1 | research/schemas/historico.schema.md | 617579f28c8b440ce14eeebefe7e1882a0248e0872a139814f3dbce96a42b39c | Wikilink normativo de research/schemas/documento.schema.md |  |
+| research.migracao.propriedade.v1 | research/migracao/propriedade.md | c7a5753f43a4c39a2a0402675d4d5cc3c7fb102eaf9ceef276cda405cd8add3e | Wikilink normativo de research/governanca/papeis/agente-cientifico.md |  |
+| DEC-002 | research/migracao/DEC-002-regra-dos-talvez.md | 0c1a11f42a2d058d866b78549d3b5071e748a9cf22994c0bc6b56168d28c8215 | Wikilink normativo de research/governanca/DECISOES.md |  |
+| DEC-003 | research/oportunidades/DEC-003-decisao-das-oportunidades-abertas.md | 3fd616682893f955c84b0b77a7a9ff8c9011b00237a74158cbace09c12a53b7a | Wikilink normativo de research/governanca/DECISOES.md |  |
+| research.migracao.equivalencias.v1 | research/migracao/equivalencias.md | 600d138d7d3830c0dace000c5d6614c02a750ad0f242611bc05a9b5874b78e35 | Wikilink normativo de research/migracao/MAPEAMENTO-LEGADO.md |  |
+| research.migracao.plano-brain.v1 | research/migracao/PLANO-BRAIN.md | 9e35ffd9bd393e698d94207ce1a805fca699ac1020838f9dd6f40bc69f15a620 | Wikilink normativo de research/migracao/DEC-002-regra-dos-talvez.md |  |
+| COD-M2-EC-FAST | fontes-legadas/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_fast.cpp | 4a367ad3ab25bb4bfd5e8ddf55ed68ff60121aa396b65d912eac54a692d48e7e | doador das duas trocas que definem baseline x ambas (amostragem :149-150, grade :274); entidade ausente de propriedade.md, caminho na raiz legada |  |
+| COD-M2-EC-LOGDETREND | research/tarefas/T-211/outbox/codigo-recuperado/m2_ec_logdetrend.cpp | bcedb551c99ae61b8448f09fb43429ae470752417c10aae88ae26ecb9ea5547a | o programa a editar e rodar: detrending em :228-248 (mu :229, Log fit :236-238). Recuperado do blob git por T-211 (concluida: artefato imutavel) |  |
+| RES-T-211 | research/tarefas/T-211/outbox/resultado.md | fbc6daf3b286aae7520689d69e9f21170241b9a791b24ade12f3ea36e4bc4d21 | procedencia da recuperacao de m2_ec_logdetrend.cpp. T-211 concluida |  |
+| CCL-C40-HORIZONTE-MEMORIA-TEMPORAL-200M-2026-05-13 | fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c40_horizonte_memoria_temporal_200m_2026-05-13.md | b7eefb8f45c594959ef1659c90b31e54db782cd38b4ba908f925869f66872df3 | precedente de metodo: comparacao justa em janelas comuns (janelas 15..19), outra linha de pesquisa |  |
+| T-096:resultado | research/tarefas/T-096/outbox/resultado.md | b9a038e821cd7d563cafbdd25c3b924dfc0e4ea645aaf42bd7112dfef9645cc5 | fonte da serie restrita que o criterio compara: secoes 6 e 6.1 (quatro alpha_refinado), 10 (coeficientes de detrending com faixa inteira), 11 (curvatura). T-096 concluida |  |
+| PROP-T-096 | research/tarefas/T-096/outbox/propostas.md | 385c591f64c61b3f052bd380efccd7243ba6df7565c3f780893c617ea465de73 | a proposta que criou esta tarefa, verbatim (objetivo e criterio de morte) e a decisao de agente-2 em 2026-08-24 |  |
+| RC-T-096 | research/revisoes/RC-T-096-a-entrega-mede-o-contraste-e-nao-o-nivel-restringir-as-janel.md | 850de4369a07dd070fa3e5f75a6ece4f1a4a68120f7cb2ecefb363b251d9dd7b | parecer de merito de T-096, severidade maior, aberta: Achado 1 (o nivel nao e medido, so o contraste) |  |
+| T-094:resultado | research/tarefas/T-094/outbox/resultado.md | 4740d9e4f60bb6732794cb6e93576235b8353b2149bd4a0ad5cd848c3f5ee720 | a serie de JANELAS LIVRES, terceira coluna do criterio de aceitacao 6 (secao 11). T-094 concluida |  |
+| OP-332 | research/oportunidades/OP-332-a-separacao-entre-m2-ec-fast-e-m2-ec-logdetrend-e-8e-4-a-10-.md | edc86385d11b6018f78c071f12ad10d8fe22e55cdbe93442ccde7fd3b5d3b7c6 | a dependencia de escala, material por propostas.md (aceita) |  |
+| OP-339 | research/oportunidades/OP-339-bundle-de-t-093-manda-ler-a-largura-final-do-bracket-como-ba.md | 3fd839a93130979cf2d264b1dbcdb7e51f25b4c3a48b0d4249d325af8719e0eb | barra de erro por curvatura, nao por largura do bracket (encerrada) |  |
+| OP-340 | research/oportunidades/OP-340-secao-aurea-de-find-theta-e-de-zeros-le-v2-cpp-roda-60-itera.md | 188c1d3c27325d0a9e0dbfcfc9cac0e504878a8782bc34698d9bec6543d1e3b3 | 60 iteracoes de secao aurea sem criterio de parada, herdada sem conserto de proposito (aceita) |  |
+| OP-341 | research/oportunidades/OP-341-corridas-de-10-9-de-m2-ec-logdetrend-levaram-3322-6s-a-3339-.md | e20fc18df2d18d7a54601d7766d7029939cac29582c5875e80a6803fdf6ba1d9 | custo de 10^9 sem causa atribuida; os dois tempos desta tarefa sao ponto novo (encerrada) |  |
+| OP-342 | research/oportunidades/OP-342-criterio-de-morte-de-t-094-diz-intervalo-interpolado-e-as-du.md | b79db3610e3ded0e8f994411b199b72ee511f3752613760e21322793de9e022c | letra de um criterio de morte desta linhagem (encerrada) |  |
+| OP-344 | research/oportunidades/OP-344-a-allowlist-da-outbox-de-t-094-enumera-saidas-por-escala-e-r.md | 28130754ee5fa922a00e1f03da7130a6153dbf82b6ddd18941f57eaa6690eb17 | allowlist por escala que recusou o controle de reproducao de T-094 (encerrada) |  |
+| OP-345 | research/oportunidades/OP-345-entrega-de-t-094-conclui-sobre-a-escala-enquanto-as-mesmas-c.md | 7714a924f1462270bf4b94f6d8b2c38772779689a7fc846f6074bf3c2e4d8209 | o confundidor do modo de detrending (encerrada) |  |
+| OP-364 | research/oportunidades/OP-364-o-ponto-de-10-6-do-criterio-de-morte-de-t-096-e-t-098-nao-po.md | e1791fb30b22484e4c45522933009b66dce56487d5097c1af8eb48ab73f8198b | o no-op de 10^6 do criterio de T-096 (encerrada) |  |
+| OP-365 | research/oportunidades/OP-365-o-contraste-ambas-baseline-e-comparado-entre-configuracoes-c.md | cc4c0851584d4f3b0655ce94022186379ab2f566612026555d12dd68f014edd7 | explicacao rival viva: o contraste pode ser relocacao do minimo (aceita) |  |
+| OP-369 | research/oportunidades/OP-369-objetivo-de-t-104-manda-ajustar-mu-linear-sobre-as-amostras-.md | 0f763988cea2d3b170a5d6f2af2d968c0fc3393b18acc9f7e497897ccd43653e | as tres leituras de mu_linear (R1, R2, R3) que o objetivo deixa ambiguas (encerrada) |  |
 
 ## Exclusoes
 
 | caminho | motivo |
 |---|---|
-| research/tarefas/T-096/outbox/tabelas/ (18 arquivos, 1.044.667 bytes por `du -sb`) | `.txt` sem front matter, e `montar-contexto.js` so resolve fonte com front matter (`OP-174`, ja aberta). Sozinha a pasta estoura o teto de 1.000.000 bytes. Os numeros de que esta tarefa precisa — os oito `alpha_refinado` de §6, os coeficientes de §10, as resolucoes de §11 — estao **transcritos integrais** na secao Instrucoes, a partir de `T-096:resultado`, que esta congelado |
-| research/tarefas/T-096/outbox/codigo/find_theta_refinado.patch | idem `OP-174` (`.patch` sem front matter). **Transcrito integral** na secao Instrucoes, inserido por script e nao a mao |
-| research/tarefas/T-096/outbox/codigo/restringir-janelas.sed | idem `OP-174` (`.sed`). **Transcrito integral** na secao Instrucoes |
-| research/tarefas/T-096/outbox/codigo/curvatura.js | idem `OP-174`. **Transcrito integral** na secao Instrucoes, com o uso e a janela fixa de `5.0e-4` |
-| research/tarefas/T-096/outbox/codigo/medir-janelas-comuns.sh | idem `OP-174` (`.sh`). A ordem dos nove passos e as verificacoes nos dois sentidos estao descritas nas secoes *A edicao* e *As corridas*; o passo 3 e novo e so existe aqui |
-| research/tarefas/T-090/outbox/resultado.md | o ambiente e o custo: `T-096:resultado` §3 (maquina, linha de compilacao, as 13 corridas) e §13 (tempos de parede) cobrem o mesmo, e sao da corrida imediatamente anterior a esta |
-| research/tarefas/T-093/outbox/resultado.md | os pontos livres das pontas ja chegam por `T-094:resultado` §11, que e a serie livre completa dos quatro pontos |
-| research/tarefas/T-087/outbox/resultado.md | a linha de base antiga; `T-090` §4.3.1 a rerodou e reproduziu os quatro numeros exatamente, e `T-094:resultado` ja carrega o que sobrou |
-| research/revisoes/RC-T-094-*.md, RC-T-093-*.md, RC-T-090-*.md | pareceres das entregas anteriores. O parecer vivo contra a fonte desta tarefa e `RC-T-096`, congelado. `RC-T-093` Achado 1 (janela fixa em `alpha`) e `RC-T-094` Achado 1 (a tabela por modo) chegam **citados com a medicao** dentro de `T-096:resultado` §11 e §7, congelados |
-| research/tarefas/T-098/ | tarefa duplicada de `T-096`, byte a byte no objetivo e no criterio de morte (medido em `OP-364`); congela-la convidaria a executar a mesma medicao duas vezes |
-| research/tarefas/T-089/tarefa.md | a tarefa do eixo RAW, declarada fora do escopo pela fronteira 3; congela-la convidaria a executa-la |
-| legacy/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_logdetrend_v3.cpp | ancora da atribuicao de 0.8934, pergunta ja respondida por T-087 e reconfirmada por T-090 |
-| legacy/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_psiE.cpp | ancora do 0.894 antigo; mesma pergunta de atribuicao, ja respondida |
-| legacy/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_detrended.cpp e m2_ec_logdetrend_v2.cpp | variantes que nenhuma das tres edicoes do passo 3 toca e que nenhuma medicao desta linha usa |
-| legacy/labs/curvas_elipticas_schoof/codigo/m2_ec_logdetrend_scale10.cpp | idem; e `REGISTRY.md:250` marca a combinacao *detrend logaritmico + escala 10^10* como abandonada, e 10^10 nao e escala desta tarefa |
-| legacy/labs/curvas_elipticas_schoof/codigo/m2_ec_logdetrend.cpp | segunda copia do MESMO arquivo pedido (mesmo nome, outra pasta). A entidade nao esta em `propriedade.md`, logo resolve para a raiz legada, e o caminho autoritativo desta linha e o de `brain/codigo/pesquisas/`, que e o que T-093, T-094 e T-096 usaram. Incluir os dois seria congelar duas origens para a mesma coisa |
-| legacy/labs/curvas_elipticas_schoof/codigo/zeros_LE_v2.cpp | precedente de metodo da secao aurea, ja citado por `:176-190` dentro do proprio patch transcrito aqui |
-| research/linhagens/ccl/CCL-c40-horizonte-memoria-temporal-200m-2026-05-13.md | projecao em `research/` do precedente de metodo que entra pelo lado legado: `propriedade.md` registra a entidade em fase `validada`, logo `legacy/` e autoritativo. Incluir os dois lados seria dual-write |
-| research/oportunidades/OP-174, OP-198, OP-233, OP-170, OP-304, OP-318, OP-336 | citadas por ID nas Instrucoes como razao de decisao de montagem (formato sem front matter, eixo RAW, o rename de `obsidian/`, o modo de detrending, o teto da grade, o congelamento de outbox nao concluida). Nenhuma delas e insumo de medicao desta tarefa: o executor precisa saber que existem e que **nao deve registra-las de novo**, e isso esta escrito. Congela-las somaria ~25 KB sem mudar nenhuma corrida |
-| research/projecoes/retrospectiva-2026-08-12.md a retrospectiva-2026-08-21.md (10 arquivos existentes no disco no instante desta montagem) | **excluidas por decisao, e nao por esquecimento** — `OP-367` mediu bundle que omitiu projecoes existentes sem nenhuma linha de exclusao. Sao projecoes de processo (o pulso da pesquisa), e esta tarefa e de medicao numerica: nenhuma delas entra em nenhum dos 12 criterios de aceitacao |
-| research/tarefas/T-097/ (concluida) e research/tarefas/T-099/ (bloqueada, duplicata de T-097) | **existem, foram lidas, e ficam fora por escopo.** As duas medem `ambas - baseline` em 3 escalas intermediarias (`2e6`, `3.16e6`, `6e6`) com o detrending **livre** — outro eixo. O criterio de morte desta tarefa compara **so** os quatro pontos de `T-096:resultado` §6, e nenhum deles vem de T-097. Registrado aqui, e nao em silencio, para que a ausencia nao seja lida como esquecimento |
+| research/tarefas/T-096/outbox/tabelas/ (18 arquivos) | `.txt` sem front matter, e `montar-contexto.js` so resolve fonte com front matter (`OP-174`). Os numeros de que a tarefa precisa estao na tabela de §6 e §10 de `T-096:resultado`, transcritos nas Instrucoes |
+| research/tarefas/T-096/outbox/codigo/ (find_theta_refinado.patch, restringir-janelas.sed, curvatura.js, medir-janelas-comuns.sh) | sem front matter utilizavel (`OP-174`). Patch, sed e curvatura.js estao **transcritos integrais** nas Instrucoes; o roteiro do .sh esta descrito em *A edicao* e *As corridas* |
+| research/tarefas/T-098/, T-099/ | duplicatas de T-096 e T-097 (T-098 `cancelada`); congela-las convidaria a medir duas vezes |
+| research/tarefas/T-097/ | tres escalas intermediarias com detrending livre: outro eixo, fora dos 12 criterios |
+| research/tarefas/T-087/, T-089/, T-090/, T-093/ | tarefas irmas e anteriores; `T-094:resultado` e `T-096:resultado` ja carregam o que a serie precisa; T-089 e o eixo RAW (fronteira 3) |
+| research/tarefas/T-104/outbox/ (resultado.md, propostas.md, codigo/, tabelas/) | outbox nao admitida de uma tentativa anterior (agente-3, evento 000013): nao herdada, por decisao do diretor (evento 000017) |
+| research/tarefas/T-104/bundle/ de 2026-08-24 | bundle antigo, substituido por esta remontagem |
+| research/labs/curvas-elipticas-schoof/fronteira.md | trata outra linha (ponte curva-primo-grafo de isogenias); esta tarefa e instrumento (Instrucoes, item 4) |
+| fontes-legadas/brain/codigo/pesquisas/primos_curva_eliptica/codigo/m2_ec_detrended.cpp, m2_ec_psiE.cpp | existem no disco: variantes que nenhuma das edicoes toca |
+| research/revisoes/RC-T-094-*.md, RC-T-093-*.md, RC-T-090-*.md, RC-T-211-*.md | pareceres de entregas anteriores; o parecer vivo contra a fonte desta tarefa e RC-T-096 |
+| research/projecoes/retrospectiva-*.md (serie inteira) | excluida em bloco por decisao: nenhuma mede detrending restrito |
+| research/oportunidades/ (as roteadas pelo despertar: OP-100, OP-101, OP-105, OP-108, OP-786, OP-829, OP-833, OP-834, OP-837, OP-839, OP-845, e as 64 omitidas) | exclusao EM BLOCO: tratam de processo, citacao externa e outras linhas, nao desta medicao |
+| research/tarefas/T-104/eventos/, lease/, tentativas.jsonl | rastro operacional; o motivo relevante (OP-576 caida, escopo inalterado) esta nas Instrucoes |
 
 ## Referencias nao resolvidas
 
 | referencia | motivo |
 |---|---|
-
-## Registro que ja mediu estas entidades
-
-> Cruzamento do registro consigo mesmo. O executor de T-032 concluiu que um artefato nao existia
-> enquanto a entrega que o localizava estava no repositorio ha dois dias (`OP-027`).
-
-`cruzarRegistro` nao devolveu linha: nenhuma entidade desta ordem e claim com ID de registro, e o
-cruzamento casa por titulo e por chave extraivel. Registro a varredura manual que fiz no lugar,
-para que a tabela vazia nao seja lida como *"ninguem olhou"*. Comando das quatro primeiras linhas:
-`grep -rl "6.638792e-4|3.118020e-3|1.592786e-3|1.326425e-3" --include=*.md research/ legacy/`,
-com `/bundle/` filtrado fora — 18 arquivos, todos triados.
-
-| caminho | o que ja mediu | como foi achado |
-|---|---|---|
-| research/tarefas/T-096/outbox/resultado.md | os quatro pontos da serie **restrita** que o criterio desta tarefa compara, os tres residuos de §10, as resolucoes de §11 | grep pelas quatro constantes da serie restrita |
-| research/revisoes/RC-T-096-a-entrega-mede-o-contraste-e-nao-o-nivel-restringir-as-janel.md | o **nivel**: deslocamento de `theta` de ate `0.1193` a 10^8, de 35x a 112x o deslocamento do contraste. E o parecer `maior` e ABERTO contra a fonte desta tarefa | idem |
-| research/oportunidades/OP-364-o-ponto-de-10-6-do-criterio-de-morte-de-t-096-e-t-098-nao-po.md | que o ponto de 10^6 do criterio de `T-096` nao pode falhar por construcao. ABERTA: **NAO abrir oportunidade nova** sobre o no-op de 10^6 | idem |
-| research/oportunidades/OP-365-o-contraste-ambas-baseline-e-comparado-entre-configuracoes-c.md | a explicacao rival do minimo relocado, viva e nao excluida por esta tarefa. ABERTA | idem |
-| research/tarefas/T-094/outbox/resultado.md | os quatro pontos da serie **livre**, terceira coluna do criterio de aceitacao 6 | idem |
-| research/tarefas/T-097/outbox/resultado.md | 3 escalas intermediarias (`2e6`, `3.16e6`, `6e6`) com detrending **livre**. Concluida. Outro eixo: nao entra em nenhum dos 12 criterios de aceitacao, e esta na tabela de Exclusoes | idem |
-| research/oportunidades/OP-342-criterio-de-morte-de-t-094-diz-intervalo-interpolado-e-as-du.md | o achado irmao sobre a **letra** de um criterio de morte desta linhagem: e a razao pela qual esta montagem mede os dois defeitos do enunciado **antes** de mandar rodar, em vez de reescrever o criterio | idem |
-| research/tarefas/T-098/tarefa.md e research/tarefas/T-099/tarefa.md | duplicatas byte a byte de `T-096` e de `T-097`. Nenhuma das duas mede o detrending restrito | idem |
-| legacy/brain/.research/RETRACTIONS.md | `R-09` (a soma) e `R-10` (o `theta_S1`). **Nenhuma linha alcanca detrending restrito, `mu_linear`, `C_log` ou janelas comuns** — ver o portao de precedencia nas Instrucoes | `cat` integral, 21 linhas |
-| legacy/brain/concluidas/coordenadas_primoriais/resultados/c40_horizonte_memoria_temporal_200m_2026-05-13.md | precedente de **metodo**: restringir a comparacao as janelas comuns (15..19) para comparar configuracoes de tamanhos diferentes. Outra linha de pesquisa, outro objeto, nenhuma colisao de claim | congelado nesta ordem, pela entidade `CCL-C40-...` |

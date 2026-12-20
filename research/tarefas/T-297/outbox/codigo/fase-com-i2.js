@@ -30,5 +30,9 @@ function F(r) {
   return { m, P1, A1, F: P1 + A1 * (1 - 2 * P1) };
 }
 const casos = [["binom 1:1", [1, 1]], ["binom 2:3", [2, 3]], ["binom 3:4", [3, 4]], ["binom 1:2", [1, 2]], ["binom 1:9", [1, 9]], ["central k=3", [1, 1, 1]], ["central k=4", [1, 1, 1, 1]], ["central k=6", [1, 1, 1, 1, 1, 1]], ["multinomial 1:2:4", [1, 2, 4]]];
-console.log("caso;P1;A1;F = S_sf/sqrtN previsto com i=2");
-for (const [n, r] of casos) { const x = F(r); console.log([n, x.P1.toFixed(5), x.A1.toFixed(5), x.F.toFixed(5)].join(";")); }
+function principal() {
+  console.log("caso;P1;A1;F = S_sf/sqrtN previsto com i=2");
+  for (const [n, r] of casos) { const x = F(r); console.log([n, x.P1.toFixed(5), x.A1.toFixed(5), x.F.toFixed(5)].join(";")); }
+}
+if (require.main === module) principal();
+module.exports = { F, g, casos, principal };

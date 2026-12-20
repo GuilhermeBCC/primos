@@ -1,0 +1,12 @@
+patching file ref.cpp
+OK 0 0 double mu = S2 / total_p;  // linear drift per prime
+OK 1 1 double mu = mu_R2;
+OK 1 1 MU_R2_incremento
+OK 1 1 if(s.X<5e2||s.X>5e6)continue;
+OK 0 0 w<NW;w++
+OK 3 3 w<NW_CV;w++
+OK 1 1 wi<NW;wi++
+OK 1 1 int NW=7;
+sha_fonte_congelado=bcedb551c99ae61b8448f09fb43429ae470752417c10aae88ae26ecb9ea5547a
+sha_apos_patch_refino=f35f49b14b25c9c9be2bdcc5bce055fdf92dd2d73a3fe2ec6f84be9238a0ac6a
+sha_dd_cpp=1f79b07729f8a31b21ee24fcacdf07a99fb33a6a64f3cd9fa56a456cf6516bf9

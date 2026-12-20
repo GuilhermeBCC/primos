@@ -60,7 +60,7 @@ Bloco NULO da mesma saída. `S_sf/√N` e `S_sq/√N` do nulo diferem dos valore
 
 ## 6. Fronteira (`AGENTS.md` §2.13, §2.11)
 
-O arquivo de fronteira do lab não existe no disco (`ls` da pasta do lab na etapa 0). Estado publicado conhecido: (a) Sárközy 1985, `ln(maior quadrado) ~ η(1/2)√N` para `C(2n,n)`, enunciado lido no Teorema 1 de Sander (Mathematika 39) `[LIDO pelo crítico — RC-T-291]`, original não lido; (b) Sander, Crelle 430, Teorema 3 `[LIDO — T-298]`; (c) WebSearch de 2026-12-10 na etapa 0 `[LIDO — só títulos e resumos do buscador]`: nenhum resultado traz S_sq ou S_sf para θ ≠ 1/2 ou k ≥ 3; um título de Sander ("Prime power divisors of multinomial coefficients and Artin's conjecture") aparece só como referência de Broughan, **não aberto**: vão de literatura. Isso não estabelece ausência. **Delta alvo honesto: esta tarefa é instrumento** (mede o objeto do lab). O que ela produz de possivelmente publicável é o fato `S_sf/√N → 1/2` nos nove casos com a constante `F` para k = 3, que só seria progresso se o caso multinomial não estiver em Sander. Prazo de delta proposto: uma tarefa de leitura de Sander multinomial (proposta abaixo) antes de qualquer outro experimento nesta linha.
+O arquivo de fronteira do lab não existe no disco (`ls` da pasta do lab na etapa 0). Estado publicado conhecido: (a) Sárközy 1985, `ln(maior quadrado) ~ η(1/2)√N` para `C(2n,n)`, enunciado lido no Teorema 1 de Sander (Mathematika 39) `[LIDO pelo crítico — RC-T-291]`, original não lido; (b) Sander, Crelle 430, Teorema 3 `[LIDO — T-298]`; (c) WebSearch de 2026-12-10 na etapa 0 `[LIDO — só títulos e resumos do buscador]`: nenhum resultado traz S_sq ou S_sf para θ ≠ 1/2 ou k ≥ 3; um título de Sander ("Prime power divisors of multinomial coefficients and Artin's conjecture") aparece só como referência de Broughan, **não aberto**: vão de literatura. Isso não estabelece ausência. **Delta alvo honesto: esta tarefa é instrumento** (mede o objeto do lab). O que ela produz de possivelmente publicável é o fato `S_sf/√N → 1/2` nos nove casos com a constante `F` para k = 3, que só seria progresso se o caso multinomial não estiver em Sander. Prazo de delta proposto: uma tarefa de leitura de Sander multinomial (proposta abaixo) antes de qualquer outro experimento nesta linha. Esta leitura já tem portador na fila: OP-1080 (precedência do caso multinomial) e OP-1009 (ler citantes de Sander); não proponho item novo.
 
 ## 7. Limites
 
@@ -72,8 +72,14 @@ Cinco escalas, 20 amostras, N até 1,5e14 (crivo até 1,5e7); erro de ponto flut
 
 ## 9. Arquivos
 
-`outbox/codigo/decomposicao-sq-sf.js`, `outbox/codigo/fase-com-i2.js`, `outbox/tabelas/decomposicao-sq-sf.saida.txt`, `outbox/tabelas/fase-com-i2.saida.txt`, `outbox/tabelas/decomposicao-sq-sf.tempo.txt` (tempo do shell, sem valor), `outbox/propostas.md`.
+`outbox/codigo/decomposicao-sq-sf.js`, `outbox/codigo/fase-com-i2.js`, `outbox/tabelas/decomposicao-sq-sf.saida.txt`, `outbox/tabelas/fase-com-i2.saida.txt`, `outbox/tabelas/decomposicao-sq-sf.tempo.txt` (tempo do shell, sem valor). Não há `outbox/propostas.md`: a proposta de leitura de Sander multinomial citada na §6 foi substituída pelas OP-1080 e OP-1009, já abertas.
 
 ## 10. Origem dos números (`AGENTS.md` §2.4)
 
 Todo número das §1 a §5 vem de `decomposicao-sq-sf.js` (saída em `tabelas/decomposicao-sq-sf.saida.txt`) ou de `fase-com-i2.js` (`tabelas/fase-com-i2.saida.txt`); a quantidade é `média de 20 amostras de S/√N` (razão) e o erro é razão relativa `média/previsão − 1`. Os números A1 = 0,48087 e F = 0,49362 (k = 3) vêm das colunas A1 e F da saída de `fase-com-i2.js`. Leituras da §6 vêm do bundle (`manifesto.md`, `RES-T-291`, `RC-T-291`) e da busca web da etapa 0.
+
+## 11. Nota de continuidade (2026-12-11)
+
+A execução (código, saídas e §1 a §8) foi feita por sub-orq1210-i, cuja lease expirou em 2026-12-11T00:39Z. O ator sub-wf1210-2 readquiriu a lease, conferiu por leitura que as linhas N₀ = 1e14 de `tabelas/decomposicao-sq-sf.saida.txt` casam com a tabela da §3 (conferência por leitura, sem reexecutar a varredura), removeu a referência a `propostas.md` inexistente e entregou. Nenhum número foi recalculado por mim.
+
+Errata de forma: `codigo/fase-com-i2.js` foi reembalado por sub-wf1210-2 (main sob `require.main === module` e `module.exports`, exigência de `CODIGO_SEM_INTERFACE`); a lógica não mudou, e `node fase-com-i2.js` reproduziu `tabelas/fase-com-i2.saida.txt` byte a byte (comando `diff` após remover CR, saiu IDENTICA).

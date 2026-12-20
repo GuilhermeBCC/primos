@@ -1,0 +1,44 @@
+{
+  "ator": "sub-wf1210-5",
+  "servida_em": "2026-12-11T01:13:07.159Z",
+  "token": "5e18a804-3ba9-4819-a8f8-8fa2219e0010",
+  "ordem": {
+    "tarefa": "T-104",
+    "lab": null,
+    "titulo": "decompor ou reescopar T-104, bloqueada por OP-576 (encerrada) com OP-376 ainda aceita",
+    "papel": "diretor",
+    "arquivo_do_papel": "research/governanca/papeis/diretor.md",
+    "pasta": "research/tarefas/T-104",
+    "estado_atual": "bloqueada",
+    "proximo_estado": null,
+    "oportunidade": "OP-576",
+    "estado_da_oportunidade": "encerrada",
+    "bloqueio_caiu": false,
+    "causas_anteriores_abertas": [],
+    "causas_anteriores_vivas": [
+      {
+        "id": "OP-376",
+        "estado": "aceita"
+      }
+    ],
+    "pareceres_bloqueantes": [],
+    "pareceres_sem_critico_elegivel": [],
+    "atores_que_esgotaram_a_faixa_do_parecer": [],
+    "porque": "OP-576 esta encerrada, mas OP-376 (aceita), causa anterior de bloqueio desta tarefa, ainda nao caiu: o portao BLOQUEIO_AINDA_ABERTO nao barra (so barra 'aberta'), mas reabrir agora reencontra o mesmo obstaculo. Decompor ou reescopar, ou esperar a tarefa dessa oportunidade fechar",
+    "ator": "sub-wf1210-5"
+  },
+  "recusadas": [
+    {
+      "id": "T-066",
+      "motivo": "frente terminal em 'concluida' sem lab declarado em piloto-frente-admitida.md; sem etapa elegivel"
+    },
+    {
+      "id": "RC-T-155-r2",
+      "motivo": "agente-3, agente-1 receberam T-155 sem que o parecer fechasse; sai do degrau para nao esfomear a fila"
+    },
+    {
+      "id": "T-078",
+      "motivo": "bundle montado e assinado por sub-agente-1-ad; a etapa 0 pertence ao mesmo ator que executa, e sub-wf1210-5 nao pode reivindicar contexto escolhido por outro"
+    }
+  ]
+}

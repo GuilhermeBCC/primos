@@ -1,13 +1,12 @@
-# T-104 — corrida duplamente restrita (CV em 4 janelas + detrending em [5e2,5e6], leitura R2 de mu)
-# fonte_congelado_sha256   = bcedb551c99ae61b8448f09fb43429ae470752417c10aae88ae26ecb9ea5547a  (m2_ec_logdetrend.cpp)
-# apos_find_theta_refinado = f35f49b14b25c9c9be2bdcc5bce055fdf92dd2d73a3fe2ec6f84be9238a0ac6a
-# copia_editada            = src_a6r.cpp
-# copia_editada_sha256     = c318aa710f2fe2363d1d7546aff31dc5b40ecbe5fcb0513fa6eeaaa4ac3cc687
-# binario_sha256           = e4c587fe8e65ad54707981ffc4789be4f4d7e401c5e9859075cb40502f8955e3
-# linha_de_compilacao      = g++ -O3 -march=native -std=c++17 -o m2log_a6r src_a6r.cpp -lm
-# gcc                      = 15.2.0
-# host_nproc               = 12
-#
+# T-104 saida_dd_ambas_1e6
+sha256_fonte_congelado_m2_ec_logdetrend=bcedb551c99ae61b8448f09fb43429ae470752417c10aae88ae26ecb9ea5547a
+sha256_dd_cpp_antes_das_trocas=1f79b07729f8a31b21ee24fcacdf07a99fb33a6a64f3cd9fa56a456cf6516bf9
+sha256_copia_editada=c318aa710f2fe2363d1d7546aff31dc5b40ecbe5fcb0513fa6eeaaa4ac3cc687
+sha256_binario=9e0d53200daa729956329e4ef0c95f49fb27209c97b8954cf88cae086a06641f
+compilacao=g++ -O3 -march=native -std=c++17 -o m2log_ambas_1e6_305 m2log_ambas_1e6_305.cpp -lm
+g++=g++.exe (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r7) 15.2.0
+variante=ambas MAX_P=1000000 inicio=2026-12-11T01:22:35Z
+---- SAIDA DO PROGRAMA ----
 ============================================================
   OP-011: M2 EC DETRENDING LOGARITMICO
   y^2 = x^3 + 7 (secp256k1) | Escala: 1e+06
@@ -18,7 +17,7 @@
   Small primes done: 168, S2=33.86 (0.0s)
 
   Total: 78498 primos, S2=10089.40
-  Tempo: 1.3s
+  Tempo: 1.7s
 
   956 amostras em [503, 992429]
 
@@ -1416,6 +1415,7 @@
   Delta vs 0.5: 0.171 (escalar para 10^10 pode fechar)
 ============================================================
 
-Tempo total: 1.4s
-
-tempo_de_parede_s = 2.1
+Tempo total: 1.9s
+---- FIM ----
+tempo_de_parede_s=2.403 cpu_user_s=0.015 cpu_sys_s=0.000
+fim=2026-12-11T01:22:37Z

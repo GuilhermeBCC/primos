@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: divergencia-nao-comparada
-estado: aberta
+estado: encerrada
 origem: T-096
 papel_alvo: revisor-critico
 criado_em: 2026-08-24
-atualizado_em: 2026-08-24
+atualizado_em: 2026-09-01
 ---
 
 # OP-364 — o ponto de 10^6 do criterio de morte de T-096 e T-098 nao pode falhar: a 10^6 so ha 4 janelas povoadas, a restricao a 4 janelas comuns e no-op e |restrito - livre| = 4.0e-11 por construcao
@@ -79,4 +79,13 @@ duplicata.
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+**Consertado.** O achado já estava totalmente medido e confirmado de forma independente pelo
+crítico em `RC-T-096` ("Reconferi e sustento o achado do executor"); faltava só o conserto de
+enunciado que a própria oportunidade pede. Adicionada norma em
+`research/governanca/papeis/planejador.md`, pergunta 2: ao aceitar oportunidade que vira tarefa
+com critério de morte multi-ponto, o planejador confere contra o censo já existente se alguma
+restrição declarada vira no-op em algum ponto (ex.: `T-096` a 10^6, onde a restrição a 4 janelas
+comuns não filtra nada porque só há 4 janelas povoadas) — e devolve para reformulação, ou exige
+declarar quantos pontos têm poder de falseamento de fato. `T-096` e `T-098` já estão concluída/
+cancelada; nada a mudar nos vereditos delas, que não dependiam do ponto sem poder de
+falseamento.

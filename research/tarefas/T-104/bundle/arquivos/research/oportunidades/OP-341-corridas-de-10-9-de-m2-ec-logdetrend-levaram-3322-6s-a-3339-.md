@@ -4,11 +4,11 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: registro
-estado: aberta
+estado: encerrada
 origem: T-093
 papel_alvo: agente-cientifico
 criado_em: 2026-08-21
-atualizado_em: 2026-08-21
+atualizado_em: 2026-08-31
 ---
 
 # OP-341 — corridas de 10^9 de m2_ec_logdetrend levaram 3322.6s a 3339.0s em T-093 contra 2754.2s a 2758.0s em T-090 na mesma maquina e compilacao, com menos concorrencia, e o refinamento esta medido em no maximo 0.1s
@@ -67,4 +67,17 @@ dois acertos, `OP-332` (separacao entre escalas, cita `T-090` mas nao o tempo) e
 
 ## Decisão
 
-<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+Encerrada em 2026-08-31. `tipo: registro` — o produto que a oportunidade promete é "anotar o
+que se sabe" (`research/governanca/papeis/planejador.md` §4, classe 5), e isso já está feito e
+já circulou: conferi por busca que a faixa `~2755s`–`~3339s` já é citada como custo condicional
+(não mais um número único) em `OP-332` ("cada corrida a 10⁹ custou `~2755 s`"), `OP-345`
+("`~2755 s` a `~3339 s` por corrida"), `OP-348` ("as duas corridas de 10⁹ sozinhas levam de
+`2754s` a `3339s` cada") e `OP-376`, que nomeia esta oportunidade explicitamente como quem
+primeiro não conseguiu explicar o confundidor entre `T-090` e `T-093`. O registro cumpriu a
+função que o tipo promete: a próxima estimativa de custo já não herda `~2755s` como constante
+sem condição.
+
+O que a "Critério de morte" descreve — rodar de novo com a máquina declaradamente ociosa para
+decidir se a diferença é contenção ou é o custo real — é execução nova (~1,6h de relógio ou uma
+corrida a 10⁷), fora do escopo deste lote e não é o que `tipo: registro` compromete a entregar.
+Não criei tarefa para isso.

@@ -1,0 +1,16 @@
+
+
+Name                      : 13th Gen Intel(R) Core(TM) i5-13420H
+NumberOfLogicalProcessors : 12
+LoadPercentage            : 34
+
+
+
+
+
+FreePhysicalMemory     : 9818844
+TotalVisibleMemorySize : 24862584
+
+
+
+2026-12-11T01:22:22Z

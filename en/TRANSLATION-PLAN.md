@@ -1,0 +1,42 @@
+# Translation plan (pt-BR → en)
+
+Scope: every non-code file (Markdown, TXT, TeX, HTML text, YAML prose). Code (`.js`, `.cpp`, `.py`, `.sh`, `.lean`, …), data (`.csv`, `.json`, `.jsonl`) and binaries are **not** translated.
+Mirror rule: `en/<same relative path>` as the original. Original paths are never renamed.
+
+## Measured size (`git ls-files`, text types only; script: scratchpad `sz.js`)
+
+| area | files | size |
+|---|---|---|
+| `research/tarefas` | 21,434 | 403.52 MB (frozen bundles, duplicated copies) |
+| `fontes` | 885 | 8.76 MB (legacy sources + frozen copies) |
+| `research/oportunidades` | 2,196 | 7.35 MB |
+| `research/linhagens` | 1,096 | 5.86 MB |
+| `research/revisoes` | 832 | 5.20 MB |
+| `research/labs` | 559 | 3.88 MB |
+
+Translating all of it by hand is not realistic: the bulk is frozen history. So the work goes in tiers, most valuable first.
+
+## Tiers
+
+| tier | content | ~size | status |
+|---|---|---|---|
+| 1 | Root docs: `README.md`, `AGENTS.md`, `FUNCIONAMENTO.md` | [estimate] | **done** (README, AGENTS, FUNCIONAMENTO) |
+| 2 | Governance: `research/MANIFESTO.md`, `research/governanca/**`, `research/objetivos/**`, `research/schemas/**`, `research/taxonomia/**` | [estimate] | pending |
+| 3 | Articles and docs: `artigos/**`, `docs/**`, `research/avaliacoes/**`, `research/evidencias/**` (non-data) | [estimate] | pending |
+| 4 | Labs: `research/labs/**` (README, status, frontier, logs) | 3.88 MB | pending |
+| 5 | Queues and reviews: `research/oportunidades`, `revisoes`, `linhagens`, `zeladoria`, `entregas`, `migracao` | [estimate] | pending |
+| 6 | Frozen history: `research/tarefas/**`, `fontes/**` | [estimate] | **proposed to skip**: they are byte-exact frozen copies (AGENTS.md §2.4) and mostly duplicate files already in tiers 1–5 |
+
+## Translation conventions
+
+1. Keep front matter keys, IDs (`T-xxx`, `OP-xxx`, `C-xxx`, `DEC-xxx`), wikilinks, paths, commands and code blocks **unchanged**. Only prose is translated.
+2. Front matter values that are controlled vocabularies (`tipo_documento`, `estado`, etc.) stay in Portuguese, because the validator and schemas depend on them.
+3. Glossary (fixed so the whole tree is consistent):
+   - barra de evidência → evidence bar · parecer → opinion/review verdict · revisor-critico → critical reviewer (role id stays `revisor-critico`) · revisor-integrador → integrating reviewer · dono → owner · despertar → "wake-up" (command `despertar` stays) · oportunidade → opportunity · lab → lab · fronteira → frontier · delta alvo → target delta · linhagem → lineage · tarefa → task · entrega → deliverable · catraca → ratchet (`catraca-normativa.js` stays) · zeladoria → housekeeping
+4. Authorship rule (AGENTS.md §2.1) is preserved: all ideas are Guilherme Farias Lima's.
+5. The `en/` tree is a read-only translation: nothing in `en/` is read by the validator or tools. Add `en/` to the validator exclusion list if `npm run research:preflight` scans it (to be checked).
+6. Each translated file ends up as a faithful translation, with no summaries. Where a file is skipped, `en/` has no file (no stubs).
+
+## Progress log
+
+- 2026-12-20: plan written; tier 1 translated (`en/README.md`, `en/AGENTS.md`, `en/FUNCIONAMENTO.md`). Next: tier 2.

@@ -4,7 +4,7 @@ tipo_documento: governanca.constituicao
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-08-10
+atualizado_em: 2026-08-29
 ---
 
 # Manifesto da Arquitetura Documental de Pesquisa
@@ -91,8 +91,9 @@ parcial deve atingir uma clausula, nunca derrubar por conveniencia o documento i
 
 ## 6. Contrato dos papeis
 
-- **montador-contexto:** seleciona e congela contexto; nao pesquisa nem decide merito;
-- **agente-cientifico:** executa apenas a tarefa do bundle; nao integra nem promove;
+- **agente-cientifico:** na etapa 0 seleciona e congela o contexto; da etapa 1 em diante
+  executa apenas a tarefa do bundle que congelou; nao integra nem promove. O papel
+  `montador-contexto`, que fazia a etapa 0 ate 2026-08-25, foi aposentado nele;
 - **revisor-critico:** ataca o merito da entrega e mede a distancia entre o medido e o
   concluido; nao integra, nao promove e nao propoe a tese substituta;
 - **revisor-integrador:** valida proveniencia, semantica e conformidade; e o unico que
@@ -105,7 +106,7 @@ Antes desses quatro ha tres que decidem **o que perseguir**, e que `DEC-004` cri
 dono do gate: **planejador** converte oportunidade em tarefa e recusa por padrao; **curador**
 abre lab quando a oportunidade nao cabe em tarefa; **diretor** dirige lab que existe, decompoe
 tarefa bloqueada e absorve falha. Nenhum dos tres executa, julga, classifica ou promove.
-Contrato completo em [[research/governanca/PAPEIS.md]].
+Contrato completo em [[research/governanca/FLUXO.md]] §1.
 
 O dono conserva todas as decisoes que as normas superiores reservam a Guilherme.
 

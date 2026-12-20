@@ -1,0 +1,9 @@
+clique#1 k=57 j=1 |F_j|=0 falta=[0,0] omega_sub=57 nos=1 ms=1
+clique#1 k=57 j=2 |F_j|=19 falta=[0,0,19] omega_sub=57 nos=2 ms=0
+clique#1 k=57 j=3 |F_j|=69 falta=[0,0,19,50] omega_sub=57 nos=254 ms=6
+clique#1 k=57 j=4 |F_j|=137 falta=[0,0,19,50,68] omega_sub=57 nos=519029 ms=8557
+clique#1 k=57 j=5 |F_j|=216 falta=[0,0,19,50,68,79] omega_sub=57 corte nos=13769728 ms=240006
+clique#2 k=57 j=1 |F_j|=1 falta=[0,1] omega_sub=57 nos=1 ms=0
+clique#2 k=57 j=2 |F_j|=15 falta=[0,1,14] omega_sub=57 nos=1 ms=0
+clique#2 k=57 j=3 |F_j|=54 falta=[0,1,14,39] omega_sub=57 nos=25 ms=0
+clique#2 k=57 j=4 |F_j|=118 falta=[0,1,14,39,64] omega_sub=57 nos=156290 ms=2109

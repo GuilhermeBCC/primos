@@ -21,7 +21,7 @@ Translating all of it by hand is not realistic: the bulk is frozen history. So t
 | tier | content | ~size | status |
 |---|---|---|---|
 | 1 | Root docs: `README.md`, `AGENTS.md`, `FUNCIONAMENTO.md` | [estimate] | **done** (README, AGENTS, FUNCIONAMENTO) |
-| 2 | Governance: `research/MANIFESTO.md`, `research/governanca/**`, `research/objetivos/**`, `research/schemas/**`, `research/taxonomia/**` | [estimate] | pending |
+| 2 | Governance: `research/MANIFESTO.md`, `research/governanca/**`, `research/objetivos/**`, `research/schemas/**`, `research/taxonomia/**` | [estimate] | **done**, except `.log.md` histories (see note) |
 | 3 | Articles and docs: `artigos/**`, `docs/**`, `research/avaliacoes/**`, `research/evidencias/**` (non-data) | [estimate] | pending |
 | 4 | Labs: `research/labs/**` (README, status, frontier, logs) | 3.88 MB | pending |
 | 5 | Queues and reviews: `research/oportunidades`, `revisoes`, `linhagens`, `zeladoria`, `entregas`, `migracao` | [estimate] | pending |
@@ -34,9 +34,11 @@ Translating all of it by hand is not realistic: the bulk is frozen history. So t
 3. Glossary (fixed so the whole tree is consistent):
    - barra de evidência → evidence bar · parecer → opinion/review verdict · revisor-critico → critical reviewer (role id stays `revisor-critico`) · revisor-integrador → integrating reviewer · dono → owner · despertar → "wake-up" (command `despertar` stays) · oportunidade → opportunity · lab → lab · fronteira → frontier · delta alvo → target delta · linhagem → lineage · tarefa → task · entrega → deliverable · catraca → ratchet (`catraca-normativa.js` stays) · zeladoria → housekeeping
 4. Authorship rule (AGENTS.md §2.1) is preserved: all ideas are Guilherme Farias Lima's.
-5. The `en/` tree is a read-only translation: nothing in `en/` is read by the validator or tools. Add `en/` to the validator exclusion list if `npm run research:preflight` scans it (to be checked).
+5. The `en/` tree is a read-only translation: nothing in `en/` is read by the validator or tools. Checked on 2026-12-20: `npm run research:validate` scans only `research/` (`validar.js`) and reported PASSOU with no error mentioning `en/`; no exclusion needed. `npm run research:preflight` was not run in full.
+5b. `X.log.md` histories (append-only records of why each file changed) are **not translated** in tiers 1-3: they are dated history, every entry has a digest, and the Portuguese `.log.md` remains the record. Revisit after tier 5 if wanted.
 6. Each translated file ends up as a faithful translation, with no summaries. Where a file is skipped, `en/` has no file (no stubs).
 
 ## Progress log
 
-- 2026-12-20: plan written; tier 1 translated (`en/README.md`, `en/AGENTS.md`, `en/FUNCIONAMENTO.md`). Next: tier 2.
+- 2026-12-20: plan written; tier 1 translated (`en/README.md`, `en/AGENTS.md`, `en/FUNCIONAMENTO.md`).
+- 2026-12-20: tier 2 translated: MANIFESTO, governanca (FLUXO, DECISOES, piloto, 7 papeis), objetivos/OBJETIVOS, 9 schemas, 5 taxonomia files. Next: tier 3 (artigos, docs, avaliacoes, evidencias).

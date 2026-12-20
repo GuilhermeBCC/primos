@@ -63,7 +63,7 @@ estava certa sobre o objeto errado. Normas em `AGENTS.md` §§2.10–2.11.
 
 Até 2026-08-25 quem escolhia as fontes não era quem media dentro delas: eram dois atores, e
 a exclusão era imposta em código. Ela caiu com a aposentadoria do `montador-contexto`, e
-**esta pergunta é o que ficou no lugar** (`PAPEIS.md` §8). Se ninguém a fizer, a troca não
+**esta pergunta é o que ficou no lugar** (`FLUXO.md` §2). Se ninguém a fizer, a troca não
 foi feita — a separação foi só removida.
 
 Como conferir, e é conferível: abra `bundle/prova-contexto.md`, que lista **o que foi
@@ -195,7 +195,7 @@ etapa 0 de quem executa, e a pergunta "o crítico pode ter montado?" deixou de e
 com o papel. O que existe hoje é a regra inversa, imposta em `exigirSeparacao`
 (`research/ferramentas/tarefas.js`) nas transições para `montando_contexto` e
 `contexto_pronto`: quem abriu ou fechou o mérito, quem devolveu e quem bloqueou pelo rito
-não monta o contexto do conserto. Razão e troca declaradas em `PAPEIS.md` §8.
+não monta o contexto do conserto. Razão e troca declaradas em `FLUXO.md` §2.
 
 O histórico, para quem for ler os registros datados: de 2026-08-20 a 2026-08-25 valeu o
 oposto — montador × crítico e montador × integrador **não** eram exigidas, por decisão
@@ -208,11 +208,10 @@ que não tinha autoridade e devolveu a rodada sem trabalho: `T-042` (origem de `
 
 ## 11. Segundo alvo: o fluxo
 
-Sob [[research/governanca/protocolos/melhoria-continua.md]] você critica o **processo** com
+Sob [[research/governanca/FLUXO.md]] §13 (melhoria contínua) você critica o **processo** com
 as mesmas regras — medida antes de diagnóstico, e nenhuma autoridade para mudar o que
-critica. A retrospectiva emite no mesmo ato o `## Pulso da pesquisa`
-([[research/governanca/protocolos/pulso-da-pesquisa.md]]): o fluxo é meio, e o pulso
-confere o fim.
+critica. A retrospectiva emite no mesmo ato o `## Pulso da pesquisa` (mesma seção): o fluxo é
+meio, e o pulso confere o fim.
 
 ## 12. Confirmar as propostas do executor
 
@@ -264,7 +263,7 @@ protege nada — ele só transfere o custo para a fila, e é assim que se chega 
 ### Quem pode fechar
 
 - **Você pode fechar parecer que você mesmo escreveu.** A norma autoriza isso explicitamente
-  (`FLUXO.md`, seção do degrau 7): retirar a própria crítica não é aprovar o próprio trabalho — é
+  (`FLUXO.md` §3, degrau 7): retirar a própria crítica não é aprovar o próprio trabalho — é
   o contrário, remove a própria alavanca. Ator e motivo ficam no disco, e a auditoria lê os dois.
 - **Você NÃO fecha parecer contra entrega que você executou.** A escada te barra e nomeia a
   recusa. É a mesma separação que impede o executor de julgar o próprio mérito.

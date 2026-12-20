@@ -131,7 +131,7 @@ legado já distinguia bem — o problema não é o legado inteiro, são termos e
 O andaime operacional do loop descontinuado — `estado`, `fila`, `diario`, `direcoes`,
 `avancos`, `template`, `readme`, `indice` — foi classificado por regra determinística
 (138 arquivos, sem julgamento) e **não migra**. Ver §4 do
-[[research/governanca/PROTOCOLO-DE-CONVIVENCIA.md]]: a unidade de corte é a linhagem.
+[[research/governanca/FLUXO.md]] §11 (antes `PROTOCOLO-DE-CONVIVENCIA.md`, commit 348f3182): a unidade de corte é a linhagem.
 
 ## 4. Termos que exigem julgamento
 

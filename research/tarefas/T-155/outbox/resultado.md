@@ -6,7 +6,226 @@ autoria: Guilherme Farias Lima
 gerado_por: agente-cientifico
 tarefa_id: T-155
 criado_em: 2026-09-15
-atualizado_em: 2026-10-06
+atualizado_em: 2026-12-20
+---
+
+# T-155 — reentrega 2 de 2026-12-20 (conserto de RC-T-155-r2 / OP-845)
+
+Esta seção é a segunda reentrega, pedida pelo reescopo do diretor (eventos 000018 e 000019,
+`sub-wf1210-17`) depois do parecer bloqueante `RC-T-155-r2`. Quem executou: `sub-wf1210-18`, que
+montou o bundle `bundle:59441f5a-ff6e-4cc8-b93a-644387a4cc68` (959.233 bytes contra o teto de
+1.000.000). O texto da reentrega 1 (2026-10-06) e o da entrega de 2026-09-15 ficam **preservados
+sem edição** abaixo. Os números da reentrega 1 valem para o corpus de `a0234de6`/`f9451893`; os
+desta valem para o `git_head` `66d70a7d3686c0d2855aeda5c6f6f507c0347f27`.
+
+## S.0 Classificação
+
+**Estado de execução: `falhou` por critério de morte 1.** Rigor alcançado: **R1**, medição
+determinística sobre o corpus vivo, sem rede, com geradores publicados.
+
+Três resultados, separados:
+
+1. **Critério de morte 2 (por digest): PASSOU.** Impressos pelos dois instrumentos que não
+   compartilham código de medição: `instrumentar-sobrevivente-t155.js` (`por_digest`) e o
+   `snippet-rc-t-155-r2.js` (transcrição do script do parecer). No contrafactual "tudo migrado",
+   **32 → 0** pares entidade×digest com sobrevivente em `fontes-legadas/`. O controle positivo
+   reencontra o 32 do parecer com a declaração antiga (S.3).
+2. **Critério de morte 1: DISPAROU.** A redução de chunks é **26,7 %** bruta e **24,1 %**
+   atribuível só a `research/linhagens`, contra o limiar de 30 %. Na reentrega 1 eram 30,5 % e
+   28,7 %. A causa é o denominador (S.4), não o conserto: o número de chunks removidos é
+   9.944 hoje contra 9.557 em `f9451893`.
+3. **Critério literal de OP-738: continua incompatível** com deduplicação por digest
+   (253 grupos, 555 decisões com `mantido ≠ sobrevivente`, idêntico à reentrega 1). Divergência
+   do pedido declarada (papel §9.1); não é nova.
+
+O executor **não** leva a tarefa a `falhou` por conta própria: entrega em `resultado_entregue`,
+declara que o critério 1 disparou e deixa a transição terminal ao `revisor-critico`
+(`--por-criterio-de-morte`), como o bundle manda.
+
+## S.1 Hipótese, predição e critérios (escritos antes de rodar o conserto)
+
+- **Hipótese.** Se `indicesPropriedade` guardar uma lista de registros por `origem_legada` e
+  `deduplicarChunks` percorrer a lista, então nenhum digest de entidade em fase `migrada`
+  sobrevive em `fontes-legadas/`, porque a decisão de fase passa a acontecer para as 89
+  entidades que dividem `fontes-legadas/brain/REGISTRY.md` e não só para `C-112`.
+- **Predição.** O script de `RC-T-155-r2` passa de 32 para 0; o `por_digest` do instrumento passa
+  de 32 para 0; os autotestes novos 4 e 5 falham na versão antiga e passam na nova.
+- **Critério de sucesso.** Os dois zeros acima, nas duas cópias de `deduplicarChunks`, com
+  declaração byte-idêntica.
+- **Critério de morte** (o da `tarefa.md`, reescopado): critério 1 (redução ≥ 30 % ao reincluir
+  `research/linhagens`) ou algum digest de entidade `migrada` sobreviver em `fontes-legadas`,
+  medido por digest sobre todas as entidades com par.
+- **Rigor pretendido:** R1.
+
+## S.2 Ground truth: autotestes sintéticos, antes do corpus real
+
+Cinco casos com resposta conhecida (`autoteste` em `instrumentar-sobrevivente-t155.js`),
+rodados contra a declaração antiga (`--indices=unico`) e a nova. Casos 1 a 3 são os da
+reentrega 1; **4 e 5 são novos**:
+
+- caso 4 (`RC-T-155-r2`): duas entidades dividem a mesma `origem_legada`; a primeira está
+  migrada e tem o par no grupo, a segunda tem destino fora do grupo. Esperado: sobrevive o lado
+  `research/`.
+- caso 5 (`T-328`): o chunk legado vem rotulado `fontes/fontes-legadas/y.md` e o ledger diz
+  `fontes-legadas/y.md`. Esperado: a decisão de fase acontece.
+
+| declaração | caso 1 | caso 2 | caso 3 | caso 4 | caso 5 |
+|---|:-:|:-:|:-:|:-:|:-:|
+| antiga (reentrega 1), as duas cópias | passa | passa | passa | **falha** | **falha** |
+| nova (esta), as duas cópias | passa | passa | passa | passa | passa |
+
+(Fonte: `tabelas/instrumentacao-r2-antes.json` e `tabelas/instrumentacao-r2-depois.json`, campo
+`por_copia.*.autoteste_sintetico`.) A variante B, regenerada com a nova assinatura, falha o
+caso 3 como na reentrega 1 (guarda mais de um sobrevivente por digest, de propósito).
+
+## S.3 Medição
+
+Todos os números vêm de `git_head` `66d70a7d3686…`, `propriedade.md` vivo (261 `preparada`, 374
+`validada`, 0 `migrada`), 37.310 chunks brutos (`3.126` arquivos sem linhagens + `548` de
+linhagens).
+
+Comandos (a partir de `research/tarefas/T-155/outbox/codigo/`):
+
+```
+node instrumentar-sobrevivente-t155.js --indices=unico --rotulo=canonico r2-antes <as duas cópias antigas do bundle>   > ../tabelas/instrumentacao-r2-antes.json
+node instrumentar-sobrevivente-t155.js --indices=lista --rotulo=real     r2-depois                                    > ../tabelas/instrumentacao-r2-depois.json
+node instrumentar-sobrevivente-t155.js --indices=lista --rotulo=canonico r2-depois-rotulo-canonico                    > ../tabelas/instrumentacao-r2-depois-rotulo-canonico.json
+node instrumentar-sobrevivente-t155.js --indices=lista --rotulo=real     r2-variante-b variante-b-todos-autoritativos.js > ../tabelas/instrumentacao-r2-variante-b.json
+node medir-dedup-t155.js > ../tabelas/medir-dedup-t155-r2.json
+node snippet-rc-t-155-r2.js                      # imprime 0
+node snippet-rc-t-155-r2.js <cópia antiga>       # controle positivo, imprime 32
+```
+
+| grandeza (fonte) | antes (índice de 1 registro, rótulo canônico) | depois (lista, rótulo real) |
+|---|--:|--:|
+| `registros_com_par` (`por_digest`) | 635 | 635 |
+| digests distintos com par (`por_digest.digests_distintos_com_par`) | 7.441 | 7.441 |
+| decisões de fase no ledger real (`decisoes_de_fase`) | 7.964 | 7.996 |
+| **contrafactual tudo-migrado, por digest** (`por_digest.pares_entidade_digest_em_fase_migrada_com_sobrevivente_em_fontes_legadas`) | **32** | **0** |
+| mesmo contrafactual, contado por decisão (`decisoes_com_algum_sobrevivente_do_grupo_em_fontes_legadas`) | 0 | 0 |
+| `entidades_violando` | 1 (`SRC-BRAIN-REGISTRY`) | 0 |
+| digests com par e sobrevivente fora dos autoritativos, ledger real | 0 | 0 |
+| `snippet-rc-t-155-r2.js` | 32 | 0 |
+| chunks depois do dedup (`chunks_depois`) | 27.366 | 27.366 |
+
+Leitura das linhas:
+
+- **A linha "contado por decisão" é o instrumento cego de `RC-T-155-r2`.** Na versão antiga ele
+  imprime 0 enquanto o por-digest imprime 32. As 32 decisões que faltavam são exatamente as das
+  entidade `SRC-BRAIN-REGISTRY`: 7.996 − 7.964 = 32 (aritmética das duas linhas de decisões).
+- **A diferença de 32 não muda o número de chunks** (27.366 nos dois lados): nessas 32 ocorrências
+  o desempate genérico já removia o mesmo número de cópias; o que muda é *qual* arquivo sobrevive
+  no contrafactual (`fontes-legadas/brain/REGISTRY.md` → `research/linhagens/src/SRC-BRAIN-REGISTRY.md`).
+- O digest `9fc07a587d58…` citado em `RC-T-155-r2` reaparece entre os exemplos de
+  `instrumentacao-r2-antes.json` com sobrevivente `fontes-legadas/brain/REGISTRY.md`.
+- **Declarações byte-idênticas.** `copias_com_declaracao_byte_identica: true` nas duas saídas
+  (`indexar-corpus.js` e `medir-dedup-t155.js`; declaração `bc78c057…`); a de `indicesPropriedade`
+  também é igual (`c22de78a…`, extrator `extrair-declaracao-js.js`).
+- **Autotestes e controle:** `snippet-rc-t-155-r2.js` com a cópia antiga imprime **32**, o valor
+  de `RC-T-155-r2`; com a função nova imprime **0**. Sem o controle o 0 não se distinguiria de
+  um instrumento que não lê o corpus.
+
+### O que o zero não mostra (tentativa de refutação, papel §2/§7)
+
+- O zero vale para o contrafactual em memória. **Nenhuma entidade está migrada no ledger vivo**
+  (`entidades_em_fase_migrada_hoje: 0` em `medir-dedup-t155-r2.json`); o ramo `research` só
+  roda no contrafactual.
+- **Conflito entre entidades continua e é declarado**, não resolvido: `grupos_com_decisoes_de_mantidos_distintos`
+  = 253, máximo de 153 mantidos distintos num grupo, `soma(n−1)` = 555 (em
+  `instrumentacao-r2-depois.json`), igual à reentrega 1. Com um sobrevivente por digest, o campo
+  `mantido` das demais decisões não é o sobrevivente; o campo `sobrevivente` diz a verdade
+  (`decisoes_cujo_campo_sobrevivente_nao_sobreviveu: 0`).
+- A variante B (todos os autoritativos) zera a divergência de OP-738 (`div 0`), reduz **25,16 %**
+  (27.921 chunks) e falha o caso 3: não é opção para o critério 1.
+
+## S.4 Critério de morte 1 e a deriva do corpus (anomalia a não silenciar)
+
+Fonte: `tabelas/medir-dedup-t155-r2.json`. Os números com ponto de milhar são a saída crua do JSON citado (37310 aparece como 37.310); diferenças e razões foram recomputadas por `node -e` (37310−31308 = 6002; 37310−27366 = 9944; 31308−21751 = 9557; 9944−9557 = 387; 7996−7964 = 32).
+
+| grandeza | reentrega 1 (`f9451893`) [relato: evento 000015 e `RC-T-155-r2`, não regenerado aqui] | esta (`66d70a7d`) |
+|---|--:|--:|
+| chunks brutos (`chunks_ingenuo_a_mais_linhagens_sem_dedup`) | 31.308 | 37.310 |
+| chunks após dedup | 21.751 | 27.366 |
+| chunks removidos (diferença das duas linhas acima) | 9.557 | 9.944 |
+| redução bruta (`reducao_pct`) | 30,5 % | 26,7 % |
+| removidos em grupos que tocam linhagens | n/d aqui | 9.000 |
+| redução atribuível só a linhagens | 28,7 % | 24,1 % |
+
+O limiar de 30 % **não é atingido**, nas duas leituras (bruta e atribuível). A redução cai porque
+o **denominador** cresceu 6.002 chunks (37.310 − 31.308) enquanto os removidos subiram 387
+(9.944 − 9.557): a tarefa compara uma razão com um corpus que cresce por causa de outros labs.
+Isso é uma propriedade do critério e não do conserto: com o código da reentrega 1 (declaração
+antiga, rótulo canônico) o resultado é o mesmo, 27.366 chunks, 26,65 %
+(`instrumentacao-r2-antes.json`). A escolha entre a leitura bruta e a atribuível, e entre manter
+o limiar ou reescopá-lo, é do `diretor` (`RC-T-155-r2` achado 2); o executor não escolhe.
+
+### Anomalia 2: o instrumento antigo mede outro corpus desde T-328
+
+Antes de qualquer edição desta entrega, `node outbox/codigo/medir-dedup-t155.js` (versão da
+reentrega 1) no `git_head` `66d70a7d` imprimiu **6,2 %** de redução, **0** decisões de fase,
+28.457 chunks brutos e 2.511 arquivos sem linhagens (saída salva em
+`tabelas/deriva-t328-medir-antigo.json`). Esperado: o 30,5 % de 2026-10-06. Causa, lida por
+`ls -d fontes-legadas` (não existe na raiz) e por `lib/legado.js` (`RAIZES_PRESERVADAS`): desde
+T-328 a cópia legada mora em `fontes/fontes-legadas`, e `listarArquivosDe` ignora diretório
+ausente em silêncio. Teste que distingue bug de fenômeno: a mesma medição com a raiz
+`fontes/fontes-legadas` e rótulo canônico (`--rotulo=canonico`) reproduz os 32 e os 7.441 digests
+de `RC-T-155-r2`; sem isso o resultado seria um zero por instrumento que não lê o legado.
+Conserto nas duas cópias: raiz que existe (`RAIZ_PRESERVADA`) e busca da origem legada por
+`nomeCanonico` (autoteste 5). Esse resíduo é da família de `OP-1082`; vai em `propostas.md` como
+evidência na mesma linha. A saída antiga não é regenerável por comando desta outbox porque a
+função antiga foi substituída; a cópia congelada está no bundle e precisa ser copiada para
+`outbox/codigo/` para rodar (a raiz é derivada de `__dirname`).
+
+## S.5 O que foi feito no código
+
+Duas cópias, byte-idênticas na declaração, de `outbox/codigo/indexar-corpus.js` e
+`outbox/codigo/medir-dedup-t155.js`:
+
+1. `indicesPropriedade` guarda **lista** de registros por chave (`porLegado` e `porDestino`),
+   com `porLegado` indexado pelo nome canônico (`nomeCanonico` de `lib/legado.js`).
+2. `deduplicarChunks` percorre a lista de registros do arquivo legado, e interrompe quando o
+   próprio chunk já foi descartado por uma decisão anterior.
+3. `DIRETORIOS` usa `RAIZ_PRESERVADA` (`fontes/fontes-legadas`) em vez de `fontes-legadas`.
+4. `medir-dedup-t155.js`: `coletarChunks(arquivos, rotuloCanonico)` e checagem de violação por
+   nome canônico.
+5. `instrumentar-sobrevivente-t155.js`: `medirPorDigest` (critério 2 por digest sobre todos os
+   registros com par), `construirIndices` nos dois modos e os autotestes 4 e 5.
+6. `variante-b-todos-autoritativos.js`: mesma mudança de lista e nome canônico, para que A × B
+   continue regenerável.
+7. `snippet-rc-t-155-r2.js`: transcrição do script do parecer, com controle positivo.
+
+Nada foi promovido a `research/ferramentas/indexar-corpus.js`; a promoção é ato posterior e
+passa por revisão. O ferramentas vivo hoje **não** inclui `research/linhagens` nem deduplica.
+
+## S.6 Errata datada (2026-12-20) de R.3 item 1 e R.5 da reentrega 1
+
+O texto de R.3 item 1 (*"A variante A deixa 0. É a primeira vez que o critério 2 é exercitado
+contra o ramo `research`"*) e a leitura de R.5 que toma o contrafactual como evidência de que o
+ramo `research` se comporta como declarado **não se sustentam**: o instrumento contava decisões
+de fase, e 32 digests de `SRC-BRAIN-REGISTRY` sobreviviam em `fontes-legadas/` sem decisão
+(`RC-T-155-r2`, reproduzido aqui: 32 com a declaração antiga, 0 com a nova). O registro anterior
+fica preservado; esta errata o corrige. O critério 2 passa a ser lido na linha **por digest** da
+tabela de S.3.
+
+## S.7 Limitações
+
+- O corpus é vivo; tudo vale para `66d70a7d` e para o instante de cada saída.
+- Rótulo canônico (`--rotulo=canonico`) é só do instrumento de "antes". O indexador mantém o
+  caminho real no ponteiro (`fontes/fontes-legadas/…`); a decisão de fase usa o nome canônico só
+  na busca da origem legada. Autoteste 5 cobre o caso.
+- O ledger vivo não tem entidade migrada; o critério 2 só é exercitado pelo contrafactual.
+- Não regenerei o índice com Ollama: a tarefa mede contagem, não ranking.
+- Não conferi `research/ferramentas/indexar-corpus.js` vivo além do que o bundle congelou
+  (`research/ferramentas/indexar-corpus.js` em `arquivos/`).
+
+## S.8 Transferência
+
+**Não.** A estrutura é específica: um índice por chave que perde registros duplicados. A forma
+abstrata ("`Map` de um valor por chave quando a chave se repete") se aplica a qualquer
+`indicesX` do repositório, mas a transferência já está registrada como risco geral em
+`OP-1082`; a hipótese de que outros `Map.set` sobre chave repetida existem é testável com um
+`grep` por `\.set(` sobre os índices, custo de minutos, e não é desta tarefa.
+
 ---
 
 # T-155 — reentrega de 2026-10-06 (conserto de RC-T-155 / OP-738)

@@ -3,3 +3,6 @@
 {"ator":"agente-1","estado":"montando_contexto","recusa":true}
 {"ator":"sub-wf1210-5","estado":"bloqueada"}
 {"ator":"sub-wf1210-6","estado":"executando"}
+{"ator":"sub-wf1210-8","estado":"em_conformidade"}
+{"ator":"sub-wf1210-11","estado":"em_conformidade"}
+{"ator":"sub-wf1210-14","estado":"em_conformidade"}

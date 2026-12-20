@@ -3,5 +3,5 @@ escala | alpha_ref(baseline) | alpha_ref(ambas) | duplamente_restrito(ambas-base
 1e6 | 0.421589136822 | 0.420546241113 | -1.042896e-3 | 6.638792e-4 | 1.707e-3 | 1.707e+2 | FORA
 1e7 | 0.466648459047 | 0.463540331370 | -3.108128e-3 | -3.118020e-3 | 9.892e-6 | 9.892e-1 | DENTRO
 1e8 | 0.462246921987 | 0.463060808141 | 8.138862e-4 | -1.592786e-3 | 2.407e-3 | 2.407e+2 | FORA
-1e9 | (corrida ausente ou incompleta)
-pontos avaliados=3 fora_de_1e-5=2. Criterio de morte (todos os pontos dentro) NAO disparou (se n<4, a serie esta incompleta)
+1e9 | 0.462649210549 | 0.463698927340 | 1.049717e-3 | 1.326425e-3 | 2.767e-4 | 2.767e+1 | FORA
+pontos avaliados=4 fora_de_1e-5=3. Criterio de morte (todos os pontos dentro) NAO disparou (se n<4, a serie esta incompleta)

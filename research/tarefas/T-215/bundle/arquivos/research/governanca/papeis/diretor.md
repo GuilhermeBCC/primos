@@ -32,6 +32,12 @@ siga.
 
 ## 2. Leia isto antes de propor qualquer coisa
 
+**Antes da `lab.md`, a fronteira** (`AGENTS.md` §2.13): leia `fronteira.md` do lab — melhor resultado
+publicado, problema aberto, delta alvo e prazo de delta. Se o lab não tem, **formulá-la é a
+primeira entrega**, antes de qualquer tarefa; sem delta nomeado, nenhuma tarefa de pesquisa nasce
+dele. Prazo vencido sem número da fronteira movido: feche o lab ou troque o alvo, com registro.
+Lab já vivo escreve a fronteira na próxima sessão que o tocar; não precisa parar antes.
+
 Do `lab.md` do seu lab, nesta ordem:
 
 1. **Objeto** — a uma quantidade ou pergunta que o lab persegue. Se não estiver formulado,
@@ -100,6 +106,12 @@ Você escreve todas elas em `outbox/propostas.md`, no formato definido por
 `research/ferramentas/propor.js`. Você não executa `planejar.js`, `labs.js` nem
 `oportunidades.js` diretamente: o revisor confirma as propostas e as ferramentas canônicas
 fazem a escrita global com outro ator.
+
+**Pausa de plataforma — `DEC-012`, de 2026-10-07 a 2026-10-21, inclusive.** Nesse período você
+não propõe tarefa de `classe: plataforma` nem `classe: migracao`, salvo se ela nomeia a tarefa
+de `classe: pesquisa` viva que destrava e o que nela está travado, ou se
+`npm run research:preflight` está vermelho. Depois de 2026-10-21 este parágrafo não vale mais,
+salvo nova decisão do dono.
 
 **Exceção estreita para bloqueio:** quando a ordem recebida for de destravar uma tarefa
 emparedada e a decisão for mantê-la em `bloqueada`, registre primeiro o achado com

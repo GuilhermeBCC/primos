@@ -2,6 +2,8 @@
 baseline 1e6 wall_s=2.398 cpu_user_s(bash time, subcontabiliza no MSYS)=0.015 total_primos=78498 amostras=1130 sha256_saida_lf=20e7266172573210e534b14f38874955b8d571eda0c911f802ab65bf2bb8c8f9
 baseline 1e7 wall_s=22.274 cpu_user_s(bash time, subcontabiliza no MSYS)=0.015 total_primos=664579 amostras=1162 sha256_saida_lf=13033081fbe0ee6de7bb9447505dc261e3c26a47656a174ff65b2c6e5c225d95
 baseline 1e8 wall_s=256.595 cpu_user_s(bash time, subcontabiliza no MSYS)=0.000 total_primos=5761455 amostras=1180 sha256_saida_lf=b5eb79fb2ff8b61762a79c69aa3d0648b5e387a556b31febd1e37bf981f5b9c9
+baseline 1e9 wall_s=2483.179 cpu_user_s(bash time, subcontabiliza no MSYS)=0.015 total_primos=50847534 amostras=1188 sha256_saida_lf=2a565d57f8c9365843d7b70d974390d1fe18bc817419074ba59ac0419f00465c
 ambas 1e6 wall_s=2.564 cpu_user_s(bash time, subcontabiliza no MSYS)=0.015 total_primos=78498 amostras=956 sha256_saida_lf=5d9f4d0aab9eda5142d4198634ee49672614c3f8075b8e64b7249ebc0c23ae10
 ambas 1e7 wall_s=23.293 cpu_user_s(bash time, subcontabiliza no MSYS)=0.000 total_primos=664579 amostras=978 sha256_saida_lf=a4fd0e410683e9b67bae5d425ce6c60e0b876a07e3fecd1cb3dd7e23d29a689d
 ambas 1e8 wall_s=279.379 cpu_user_s(bash time, subcontabiliza no MSYS)=0.031 total_primos=5761455 amostras=989 sha256_saida_lf=230c814e8f0a34326931a29ec5d48785d75f3172230d7014245b8c76d10c6d99
+ambas 1e9 wall_s=2495.167 cpu_user_s(bash time, subcontabiliza no MSYS)=0.015 total_primos=50847534 amostras=994 sha256_saida_lf=7a1e69849a22f8c3b0ccd0889c1d3779174e9094efbc6e0e05402845673d39cb

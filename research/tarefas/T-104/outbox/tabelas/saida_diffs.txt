@@ -1,15 +1,7 @@
 # diffs de reproducao (saida de cada _repro contra a primeira corrida, sem as linhas de cabecalho/tempo)
-baseline 1e6: linhas_comparadas=1426 linhas_diferentes=1
-  linha 1423: Tempo total: 1.8s || Tempo total: 2.1s
-baseline 1e7: linhas_comparadas=1408 linhas_diferentes=1
-  linha 1405: Tempo total: 21.9s || Tempo total: 22.3s
-baseline 1e8: linhas_comparadas=1397 linhas_diferentes=1393
-  linha 4: ============================================================ || 
-  linha 5:   OP-011: M2 EC DETRENDING LOGARITMICO || undefined
-  linha 6:   y^2 = x^3 + 7 (secp256k1) | Escala: 1e+08 || undefined
-  linha 7:   Drift correto: C*log(X), NAO mu*pi(X) || undefined
-  linha 8: ============================================================ || undefined
-ambas 1e6: linhas_comparadas=1414 linhas_diferentes=1
-  linha 1411: Tempo total: 2.1s || Tempo total: 1.9s
-ambas 1e7: linhas_comparadas=1396 linhas_diferentes=1
-  linha 1393: Tempo total: 22.9s || Tempo total: 21.5s
+baseline 1e6: linhas_comparadas=1425 linhas_diferentes=0
+baseline 1e7: linhas_comparadas=1407 linhas_diferentes=0
+baseline 1e8: linhas_comparadas=1396 linhas_diferentes=0
+ambas 1e6: linhas_comparadas=1413 linhas_diferentes=0
+ambas 1e7: linhas_comparadas=1395 linhas_diferentes=0
+ambas 1e8: linhas_comparadas=1382 linhas_diferentes=0

@@ -1,0 +1,39 @@
+{
+  "gerado_por": "research/tarefas/T-155/outbox/codigo/medir-dedup-t155.js",
+  "gerado_em": "2026-12-20T20:00:55.596Z",
+  "git_head": "66d70a7d3686c0d2855aeda5c6f6f507c0347f27",
+  "corpus_e_vivo": "o repositorio muda entre corridas; este numero vale para o git_head acima.",
+  "universo": {
+    "arquivos_corpus_sem_linhagens": 2511,
+    "arquivos_linhagens": 548
+  },
+  "criterio_de_morte_1_reducao_de_chunks": {
+    "chunks_corpus_sem_linhagens": 19835,
+    "chunks_linhagens_brutos": 8622,
+    "chunks_ingenuo_a_mais_linhagens_sem_dedup": 28457,
+    "chunks_apos_dedup": 26680,
+    "reducao_fracao": 0.06244509259584641,
+    "reducao_pct": 6.2,
+    "limiar_exigido_pct": 30,
+    "passou": false,
+    "decomposicao_da_reducao": {
+      "removidos_em_grupos_que_tocam_linhagens": 850,
+      "removidos_em_grupos_sem_nenhum_chunk_de_linhagens": 927,
+      "aviso": "927 remocoes vem de duplicata PRE-EXISTENTE no corpus atual (nada a ver com research/linhagens); o dedup e global, entao a reducao medida mistura o conserto desta tarefa com uma limpeza incidental do corpus ja indexado.",
+      "reducao_pct_atribuivel_so_a_linhagens": 3,
+      "passaria_so_com_a_parte_atribuivel_a_linhagens": false
+    }
+  },
+  "criterio_de_morte_2_nenhuma_migrada_aponta_para_legado": {
+    "entidades_em_fase_migrada_hoje": 0,
+    "decisoes_de_dedup_envolvendo_par_propriedade": 0,
+    "violacoes": [],
+    "passou": true,
+    "observacao": "zero entidades estao em fase 'migrada' neste git_head ({\"preparada\":261,\"validada\":374}); o criterio passa por vacuidade — nao ha caso real para exercitar a regra ainda. Ver resultado.md, secao de limitacoes."
+  },
+  "decisoes_por_fase_amostra": [],
+  "total_decisoes_por_fase": 0,
+  "removidos_genericos": 1777,
+  "grupos_com_mais_de_um_autoritativo": 0,
+  "grupos_com_duplicata": 437
+}

@@ -3,20 +3,20 @@ id: research.projecao.fila-zeladoria
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-criado_em: 2026-12-10
-atualizado_em: 2026-12-10
+criado_em: 2026-12-20
+atualizado_em: 2026-12-20
 ---
 
 # Fila de zeladoria
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 0.** Esta fila termina toda rodada em zero — ver
+**Abertas: 1.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
 |---|---|---|
-| — | — | *fila zerada* |
+| Z-120 | `despertar.js` | despertar.js serve a mesma bloqueada de causa viva ao diretor sem freio: T-220 recebeu 11 ordens seguidas, cada uma remediu OP-849 e manteve bloqueada |
 
 ## Fechadas: 118
 

@@ -3,8 +3,8 @@ id: research.projecao.fila-oportunidades
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-criado_em: 2026-12-10
-atualizado_em: 2026-12-10
+criado_em: 2026-12-20
+atualizado_em: 2026-12-20
 ---
 
 # Fila de oportunidades — projeção
@@ -12,7 +12,7 @@ atualizado_em: 2026-12-10
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 1091.
+Total: 1092.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -88,6 +88,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-1092 | `defeito` | aberta | — | zeladoria Z-115 (rodada sub-orq1210-d) | 2026-12-10 | [[research/oportunidades/OP-1092-mover-o-app-da-raiz-brain-js-server-js-lib-public-test-para-]] |
 | OP-1093 | `registro` | aberta | — | T-289 | 2026-12-10 | [[research/oportunidades/OP-1093-t-289-h1-em-media-quadratica-esta-implicada-pelo-h1-pontual-]] |
 | OP-1094 | `registro` | aberta | — | T-330 proposta 2 (confirmada por sub-arq-k) | 2026-12-10 | [[research/oportunidades/OP-1094-lean-js-grava-arquivo-lean-relativo-ao-pai-do-diretorio-lean]] |
+| OP-1095 | `defeito` | aberta | — | T-155 | 2026-12-20 | [[research/oportunidades/OP-1095-o-criterio-de-morte-1-de-t-155-reducao-30-compara-uma-razao-]] |
 | OP-826 | `defeito` | aberta | — | T-216 (varredura ampla, tabelas/v0-menos-v2.md) | 2026-10-04 | [[research/oportunidades/OP-826-portao-precedencia-js-normalizar-troca-letra-grega-pelo-nome]] |
 | OP-828 | `defeito` | aberta | — | Z-092, promovido por agente-3 (zelador) em T-217, 2026-10-04 | 2026-10-04 | [[research/oportunidades/OP-828-o-ato-aceita-encerrada-que-t-217-escreve-para-o-revisor-inte]] |
 | OP-829 | `defeito` | aberta | — | Z-093 (promovido pelo zelador agente-2); achado em T-218 outbox/propostas.md proposta 2, leitura-56.tsv | 2026-10-05 | [[research/oportunidades/OP-829-transcrever-de-preparar-linhagem-js-toma-status-de-subsecao-]] |
@@ -248,7 +249,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-350 | `defeito` | aceita | ok | T-095 (RES-T-095 secao 7.5, confirmado por recontagem independente do critico) | 2026-08-21 | [[research/oportunidades/OP-350-o-ramo-d-do-criterio-de-morte-classifica-teorema-verdadeiro-]] |
 | OP-359 | `registro` | aceita | — | replicacao cega por harness externo (descobrir-algo-novo, claim_cspec_gauss.py e claim_cspec_dedekind.py), 2026-08-21 | 2026-08-24 | [[research/oportunidades/OP-359-a-constante-do-c-072-esta-errada-na-sexta-casa-0-726241-cont]] |
 | OP-365 | `pesquisa` | aceita | ok | RC-T-096 | 2026-08-24 | [[research/oportunidades/OP-365-o-contraste-ambas-baseline-e-comparado-entre-configuracoes-c]] |
-| OP-376 | `defeito` | aceita | ok | T-104 | 2026-08-25 | [[research/oportunidades/OP-376-t-104-executada-duas-vezes-em-paralelo-a-lease-de-agente-3-e]] |
+| OP-376 | `defeito` | aceita | **movida** | T-104 | 2026-08-25 | [[research/oportunidades/OP-376-t-104-executada-duas-vezes-em-paralelo-a-lease-de-agente-3-e]] |
 | OP-382 | `defeito` | aceita | ok | T-086 / RC-T-086 achado 2 | 2026-08-25 | [[research/oportunidades/OP-382-o-comparador-de-verificacao-kummer-estendida-py-e-igualdade-]] |
 | OP-389 | `defeito` | aceita | **movida** | T-086 | 2026-08-25 | [[research/oportunidades/OP-389-tempo-de-parede-da-mesma-execucao-deterministica-de-verifica]] |
 | OP-407 | `registro` | aceita | — | auditoria da familia espectral por harness externo (descobrir-algo-novo, claim_cspec_familia.py), 2026-08-22 | 2026-08-25 | [[research/oportunidades/OP-407-as-identidades-por-primo-do-c-101-sao-viete-disfarcado-decla]] |

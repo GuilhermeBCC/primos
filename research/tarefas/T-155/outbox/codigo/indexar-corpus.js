@@ -40,6 +40,11 @@ const crypto = require("node:crypto");
 const RAIZ = path.resolve(__dirname, "..", "..");
 const piloto = require(path.join(RAIZ, "research/ferramentas/rag-piloto.js"));
 const { parseOwnershipFile, validateOwnership } = require(path.join(RAIZ, "research/ferramentas/propriedade.js"));
+// T-155 reentrega 2: a copia preservada do legado mora em `fontes/fontes-legadas` desde T-328
+// (2026-12-09); `propriedade.md` continua escrevendo `fontes-legadas/...`. `nomeCanonico` casa os
+// dois nomes; `RAIZ_PRESERVADA` e a morada que EXISTE (como em `research/ferramentas/indexar-corpus.js`).
+const { nomeCanonico, RAIZES_PRESERVADAS } = require(path.join(RAIZ, "lib/legado.js"));
+const RAIZ_PRESERVADA = RAIZES_PRESERVADAS.find((r) => fs.existsSync(path.join(RAIZ, ...r.split("/")))) || RAIZES_PRESERVADAS[0];
 
 const DIRETORIO_INDICE = path.join(RAIZ, ".rag");
 const CAMINHO_PROPRIEDADE = path.join(RAIZ, "research/migracao/propriedade.md");
@@ -61,7 +66,7 @@ const DIRETORIOS = [
   // o corpus de precedencia, que e o objeto de OP-602
   "research/evidencias", "research/oportunidades", "research/revisoes",
   "research/labs", "research/entregas", "research/zeladoria", "research/projecoes",
-  "research/migracao", "research/contexto", "artigos", "fontes-legadas",
+  "research/migracao", "research/contexto", "artigos", RAIZ_PRESERVADA,
   // T-155: `research/linhagens` VOLTA a entrar. Em T-151 ficara de fora porque 92,8% dos
   // seus textos distintos sao byte a byte identicos a um chunk de `fontes-legadas` — esperado,
   // porque linhagem de fase `preparada`/`validada` transcreve o original VERBATIM por
@@ -135,12 +140,21 @@ function listarArquivos() {
 // entidade so entra aqui quando declara os DOIS campos (`origem_legada` e `destino`), que e
 // exatamente quando ela pode ter sido transcrita duas vezes no corpus.
 function indicesPropriedade(ownership) {
+  // T-155 reentrega 2 (RC-T-155-r2, OP-845): LISTA de registros por chave. Ate 2026-10-06 isto
+  // era um `Map` de um registro por `origem_legada`, e 89 entidades dividem
+  // `fontes-legadas/brain/REGISTRY.md`: so a ultima ficava, e as outras 88 nunca decidiam fase.
+  // As chaves de `porLegado` usam o NOME CANONICO (`fontes-legadas/x`, sem o prefixo `fontes/`
+  // de T-328), porque o ledger guarda o nome antigo e o corpus passou a listar o novo.
   const porLegado = new Map();
   const porDestino = new Map();
+  const acrescentar = (mapa, chave, registro) => {
+    if (!mapa.has(chave)) mapa.set(chave, []);
+    mapa.get(chave).push(registro);
+  };
   for (const registro of ownership.records) {
     if (registro.origem_legada && registro.destino) {
-      porLegado.set(registro.origem_legada.replace(/`/g, ""), registro);
-      porDestino.set(registro.destino.replace(/`/g, ""), registro);
+      acrescentar(porLegado, nomeCanonico(registro.origem_legada.replace(/`/g, "")), registro);
+      acrescentar(porDestino, registro.destino.replace(/`/g, ""), registro);
     }
   }
   return { porLegado, porDestino };
@@ -190,33 +204,33 @@ function deduplicarChunks(chunks, indices) {
     const ladoResearch = new Map(); // chunk autoritativo -> true se a fase o tornou `research`
     const decisoesDoGrupo = [];
     for (const [arquivo, chunk] of porArquivo) {
-      if (descartados.has(chunk)) continue;
-      const registro = indices.porLegado.get(arquivo);
-      if (!registro) continue;
-      const par = porArquivo.get(registro.destino);
-      if (!par || descartados.has(par)) continue;
-      const ladoAutoritativo = registro.origem_atual === "research" ? par : chunk;
-      const perdedor = ladoAutoritativo === chunk ? par : chunk;
-      descartados.add(perdedor);
-      ladoResearch.set(ladoAutoritativo, ladoResearch.get(ladoAutoritativo) || registro.origem_atual === "research");
-      const decisao = {
-        entidade: registro.entidade,
-        fase: registro.fase,
-        sha256_texto: hash,
-        mantido: ladoAutoritativo.arquivo,
-        removido: perdedor.arquivo,
-        sobrevivente: null,
-      };
-      porFase.push(decisao);
-      decisoesDoGrupo.push(decisao);
+      // T-155 reentrega 2 (RC-T-155-r2, OP-845): percorre a LISTA de registros da origem
+      // legada, nao um registro so, e procura o lado legado pelo nome canonico.
+      for (const registro of indices.porLegado.get(nomeCanonico(arquivo)) || []) {
+        if (descartados.has(chunk)) break;
+        const par = porArquivo.get(registro.destino);
+        if (!par || descartados.has(par)) continue;
+        const ladoAutoritativo = registro.origem_atual === "research" ? par : chunk;
+        const perdedor = ladoAutoritativo === chunk ? par : chunk;
+        descartados.add(perdedor);
+        ladoResearch.set(ladoAutoritativo, ladoResearch.get(ladoAutoritativo) || registro.origem_atual === "research");
+        const decisao = {
+          entidade: registro.entidade,
+          fase: registro.fase,
+          sha256_texto: hash,
+          mantido: ladoAutoritativo.arquivo,
+          removido: perdedor.arquivo,
+          sobrevivente: null,
+        };
+        porFase.push(decisao);
+        decisoesDoGrupo.push(decisao);
+      }
     }
-    // T-155 reentrega (RC-T-155, OP-738): um sobrevivente por digest, como antes, mas com
-    // decisao de fase no grupo ele e escolhido ENTRE os lados autoritativos decididos — nunca
-    // um terceiro membro alheio a `propriedade.md` (o defeito de `restantes[0]`). Ordem
-    // deterministica: primeiro um lado autoritativo por fase `research` (entidade migrada),
-    // para que o texto de uma entidade migrada nunca sobreviva em `fontes-legadas/`; depois a
-    // ordem do grupo (alfabetica de caminho, de `listarArquivos()`). Sem decisao de fase, o
-    // generico de antes: o primeiro na ordem do grupo.
+    // Um sobrevivente por digest. Com decisao de fase no grupo ele e escolhido ENTRE os lados
+    // autoritativos decididos, nunca um terceiro membro alheio a `propriedade.md` (RC-T-155,
+    // OP-738): primeiro um lado autoritativo por fase `research` (entidade migrada), para que o
+    // texto de entidade migrada nunca sobreviva em `fontes-legadas/`; depois a ordem do grupo
+    // (alfabetica de caminho). Sem decisao de fase, o primeiro na ordem do grupo.
     const restantes = grupo.filter((chunk) => !descartados.has(chunk));
     const candidatos = restantes.filter((chunk) => ladoResearch.has(chunk));
     if (candidatos.length > 1) gruposComMaisDeUmAutoritativo += 1;

@@ -1,10 +1,10 @@
 ---
-id: bundle:c2fbfaf5-01e4-40fb-aa14-01dafaa6721b:contexto
+id: bundle:59441f5a-ff6e-4cc8-b93a-644387a4cc68:contexto
 tipo_documento: operacao.manifesto_contexto
 estado_documental: final
 autoria: Guilherme Farias Lima
 gerado_por: agente-cientifico
-bundle_id: bundle:c2fbfaf5-01e4-40fb-aa14-01dafaa6721b
+bundle_id: bundle:59441f5a-ff6e-4cc8-b93a-644387a4cc68
 ---
 
 # Contexto — T-155
@@ -504,7 +504,7 @@ Antes desses quatro ha tres que decidem **o que perseguir**, e que `DEC-004` cri
 dono do gate: **planejador** converte oportunidade em tarefa e recusa por padrao; **curador**
 abre lab quando a oportunidade nao cabe em tarefa; **diretor** dirige lab que existe, decompoe
 tarefa bloqueada e absorve falha. Nenhum dos tres executa, julga, classifica ou promove.
-Contrato completo em [[research/governanca/PAPEIS.md]].
+Contrato completo em [[research/governanca/FLUXO.md]] §1.
 
 O dono conserva todas as decisoes que as normas superiores reservam a Guilherme.
 
@@ -1220,7 +1220,7 @@ tipo_documento: governanca.norma
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-08-04
+atualizado_em: 2026-12-08
 ---
 
 # Schema canônico de dossiê de evidência
@@ -1269,9 +1269,78 @@ relacoes:
 - Benchmark exige corretude prévia, mesma entrada/configuração, tempos absolutos,
   ambiente, aquecimento e número de repetições.
 - `demonstracao_formal` exige relação `demonstra` para uma `formal.prova` completa.
+- `verificacao_formal` (campo **opcional**, seção seguinte) aponta a prova em Lean que `validar.js` confere.
+  **Complementa e não substitui** `demonstracao_formal`: não dispensa a relação `demonstra` nem a
+  `formal.prova` completa, e a exigência acima fica como está.
 - `contraexemplo` exige objeto, verificador e domínio onde a afirmação é refutada.
 - `hibrida` enumera cada modo componente; não substitui sua documentação.
 - Ausência de precedente nunca permite `originalidade_aprovada` automaticamente.
+- `origem_claim: nativa` (dossiê sem `legado_id`, criado pelo rito de
+  `research/governanca/protocolos/claim-nativo.md`, citado sem Wikilink de propósito: um Wikilink daqui o tornaria fonte normativa de todo bundle e o molde do §9 dele, com `C-<N>`, reprovaria a montagem) exige, **além** do front matter acima, os oito
+  campos de proveniência da seção seguinte.
+
+## Campos de proveniência do claim nativo (condicional a `origem_claim: nativa`)
+
+Aplicam-se **somente** ao dossiê nativo em `research/evidencias/brain/C-NNN/evidencia.md`. Dossiê com
+`legado_id` não os carrega e não é conferido por eles. A coluna "conferido por" nomeia o que a guarda `(d) claims nativos`
+de `research/ferramentas/guardas-superficie.js` verifica hoje (`npm run research:superficies`, parte do preflight); o que
+não está ali é declarado, não prometido.
+
+| campo | valor | conferido por (guarda `(d)`) |
+|---|---|---|
+| `origem_claim` | literal `nativa` | presença e igualdade com `nativa` |
+| `tarefa_origem` | ID da tarefa que produziu o candidato, `T-NNN` | `research/tarefas/<tarefa_origem>/tarefa.md` existe |
+| `parecer_merito` | `id` do parecer de mérito (`RC-…`) | existe parecer com esse `id` e `alvo_entidade` igual a `tarefa_origem`, e **todo** parecer com esse `id` e alvo com `ator` igual a `ator_critico` (T-304, OP-1008) |
+| `conformidade_evento` | caminho do evento de aceite, `research/tarefas/<tarefa_origem>/eventos/NNNNNN-….md` | existe, está na pasta da tarefa de origem, tem `estado_destino: concluida` e `tarefa_id` igual a `tarefa_origem`, e seu `ator` existe e difere de `ator_executor` e de `ator_critico` (T-304, OP-1008) |
+| `ator_executor` | ator que executou a tarefa de origem | presença; distinto de `ator_critico` e de `ator_criacao` |
+| `ator_critico` | ator que assinou o parecer de mérito | presença; distinto dos outros dois; igual ao `ator` do parecer |
+| `ator_criacao` | ator (`revisor-integrador`) que criou o dossiê | presença; distinto dos outros dois. **Não** é cruzado com o `ator` do evento: a guarda exige só que o evento não seja do executor nem do crítico |
+| `rascunho_sha256` | `sha256` hex de 64 caracteres, com fim de linha LF, de `outbox/evidencia.md` antes das edições da criação | **somente presença**; o valor é conferido pelo integrador no passo 7 de `claim-nativo.md`, não pela guarda |
+
+"Presença", na tabela, significa **texto não vazio** (`typeof` string e `trim()` diferente de vazio): chave sem valor ou com
+lista ou objeto reprova. O `ator` do parecer e do evento é comparado como texto, sem normalizar caixa nem tipo.
+
+A lista de oito campos é a constante `CAMPOS_NATIVOS` da guarda; mudar uma muda a outra. Nenhum destes campos faz o dossiê
+passar a barra de `AGENTS.md` §2.5: a guarda confere **presença e coerência**, não a verdade deles (limite declarado em
+`claim-nativo.md` §11).
+
+## Campo opcional `verificacao_formal` (prova em Lean)
+
+Aplica-se a `tipo_documento: evidencia.dossie`, em qualquer dossiê, nativo ou não. **Ausente, nada é conferido** (no-op:
+nenhum dossiê de hoje o usa). Presente, `research/ferramentas/validar.js` (`npm run research:validate`, parte do
+preflight) confere o que está **gravado**, lendo só `lean/registro.json`, `lean/verificacao.json` e o `.lean` em disco. Nunca roda
+`lake`, `lean` nem processo filho: quem regenera o artefato é `npm run lean:verificar` (minutos, exige Mathlib compilado).
+
+```yaml
+verificacao_formal:
+  teorema: <nome Lean do teorema, como em lean/registro.json, ex.: PrimosPaley.paley_c3>
+  modulo: <módulo Lean, ex.: Primos.Paley.C3, que mora em lean/Primos/Paley/C3.lean>
+```
+
+Só estas duas chaves; outra chave, chave ausente ou valor que não é nome Lean reprova. A conferência reprova, com mensagem que
+nomeia o dossiê e o motivo, se:
+
+| # | condição | de onde sai |
+|---|---|---|
+| 1 | o par `teorema` + `modulo` não está em `lean/registro.json`, ou o registro o liga a um `claim` diferente do `C-NNN` do dossiê (a pasta `research/evidencias/brain/C-NNN/`) | `lean/registro.json` |
+| 2 | o par não consta em `lean/verificacao.json`, ou `build_rc` não é 0, ou a entrada tem `ok` diferente de `true`, `motivos` não vazio, `claim` diferente do registro | `lean/verificacao.json` |
+| 3 | `sorryAx` na lista de axiomas, ou axioma fora de `propext`, `Classical.choice`, `Quot.sound` | `lean/verificacao.json` |
+| 4 | a entrada não traz `sha256_lean` (arquivo gravado antes de `T-326`: rode `npm run lean:verificar`), ou o `.lean` do módulo em disco tem outro `sha256` (mudou depois da verificação) | `lean/verificacao.json` e o `.lean` |
+
+`sha256_lean` é o sha256 hex do arquivo que `lake build` compila (`lean/<módulo com / no lugar de .>.lean`, **não** a cópia de origem
+em `research/tarefas/T-NNN/outbox/`), com `CRLF` trocado por `LF` antes do hash (`AGENTS.md` §6).
+
+**Relação com `demonstracao_formal` e `formal.prova`.** O campo **complementa e não substitui**. Um dossiê que lista
+`demonstracao_formal` em `modo_sustentacao` continua exigindo a relação `demonstra` para uma `formal.prova` completa (linha de
+"Condicionais" acima, inalterada); `verificacao_formal` sozinho **não autoriza** `demonstracao_formal` nem `demonstra`. O que o
+campo acrescenta é o artefato regenerável de máquina da condição 1 de `AGENTS.md` §2.5, que o dossiê aponta e o validador confere.
+O crítico continua lendo `enunciado_como_o_lean_o_imprime` (em `verificacao.json`) contra o `## Enunciado-alvo` do dossiê.
+
+**O que a conferência não prova** (`lean/README.md` §5, e a medição de `T-326`): que o `.lean` compile hoje; que o enunciado Lean
+seja o claim; que `lean/verificacao.json` tenha sido gerado por `lean:verificar` (um arquivo editado à mão com `ok: true` e o
+`sha256_lean` recalculado passa); nem os módulos `Primos.*` que o `.lean` importe (o digesto é do arquivo do módulo). O que fecha
+as duas primeiras lacunas é o crítico lendo o enunciado e quem integra rodando `npm run lean:verificar`; a terceira, o `git log`
+do `lean/verificacao.json`.
 
 ## research/schemas/estudo.schema.md
 
@@ -1490,157 +1559,6 @@ legível e não recebe inferência retroativa.
 - projeções divergentes são regeneradas da cadeia válida;
 - evento operacional não declara estado epistemológico.
 
-## research/governanca/protocolos/isolamento-aplicacao.md
-
----
-id: research.protocolo.isolamento-aplicacao.v1
-tipo_documento: governanca.protocolo
-estado_documental: ativo
-autoria: Guilherme Farias Lima
-criado_em: 2026-08-04
-atualizado_em: 2026-08-04
----
-
-# Isolamento de aplicação
-
-O agente científico recebe como raiz visível somente `research/tarefas/T-NNN/`.
-Leituras são limitadas ao bundle. A allowlist fica em `bundle/outbox/MANIFESTO.md` e
-as entregas são escritas exclusivamente em `research/tarefas/T-NNN/outbox/`.
-Caminhos absolutos, `..`, links simbólicos e destinos fora da tarefa são rejeitados.
-
-Este controle é de aplicação e reduz a superfície do agente; não pretende substituir
-um sandbox do sistema operacional. Docker ou WSL permanece etapa posterior.
-
-## research/governanca/protocolos/ciclo-tarefa.md
-
----
-id: research.protocolo.ciclo-tarefa.v1
-tipo_documento: governanca.protocolo
-estado_documental: ativo
-autoria: Guilherme Farias Lima
-criado_em: 2026-08-04
-atualizado_em: 2026-08-31
----
-
-# Protocolo do ciclo de tarefa
-
-Fluxo autorizado:
-
-`criada → contexto_pendente → montando_contexto → contexto_pronto → reivindicada →
-executando → resultado_entregue → em_revisao → em_conformidade → concluida|falhou|cancelada`.
-
-Há uma autoaresta operacional guardada: `montando_contexto → montando_contexto` registra a
-nova posse quando a anterior expirou após 4 horas. Ela preserva o estado e o bundle parcial,
-mas cria evento append-only com o retomador; dentro da janela é recusada. Assim quem assina
-`contexto_pronto` continua sendo quem montou, inclusive depois de abandono e retomada.
-
-`em_revisao` também vai direto a `falhou`: mérito reprovado encerra na hora, e não há por que
-conferir o rito de uma entrega cuja conclusão não se sustenta.
-
-**Desvio de defeito formal** (`return_for_formal_fix` do `revisor-integrador`): o núcleo da
-entrega está intacto e falta conserto de forma. A rota é
-
-`em_conformidade → devolvida → reivindicada → executando → resultado_entregue → em_revisao …`
-
-e o ponto dela é que `devolvida` é servida ao **executor**: consertar defeito formal é
-trabalho de quem entrega, não de quem julga. A reentrega compara o digest da `outbox/`
-gravado no evento da devolução e recusa se nenhum byte mudou — a devolução se desfaz por
-conserto, nunca por transição.
-
-**Três atores distintos, e cada exclusão tem razão própria.** Quem executou não julga o
-mérito nem atesta o rito do que produziu; quem deu o parecer de mérito não atesta a
-conformidade — dois pareceres do mesmo ator são um parecer escrito duas vezes; e quem julgou
-não volta a executar, o que inclui **montar** o bundle do conserto. As duas primeiras mantêm
-mérito e rito em atores diferentes, como pedem as condições 3 e 4 de `AGENTS.md` §2.5. O
-fluxo confere nas duas pontas: na transição e na seleção do despertar.
-
-**A exclusão montador × executor não existe mais**, e não foi esquecimento: em 2026-08-25 a
-montagem virou a etapa 0 do papel que executa, e exigir atores distintos deixaria toda tarefa
-sem ninguém que pudesse movê-la — a falha que `bloqueada` existe para não repetir. O que ela
-protegia ("escolher a prova antes de fazer o teste") passou a ser garantido por prova escrita
-em vez de por separação: o bundle congela por digest antes de a medição começar,
-`prova-contexto.md` registra o que ficou de fora, e o crítico julga a seleção de fontes junto
-com o resultado. A troca está declarada em `PAPEIS.md` §8.
-
-Ela **não** produz um segundo ataque ao mérito: o integrador confere rito, e o papel dele
-proíbe julgar mérito. A condição 3 é um refutador só, por decisão registrada em `DEC-005`.
-
-Cada transição cria um `eventos/NNNNNN-*.md` append-only, ligado ao hash anterior.
-`tarefa.md` é projeção da cadeia; uma retomada revalida os hashes e regenera essa
-projeção. A reivindicação cria `lease/lease.md`; execução e entrega exigem seu token.
-A entrega libera a lease. Repetir o mesmo `evento_id` devolve o evento já registrado,
-sem duplicar a transição.
-
-## Procedimento operacional
-
-Verificado ponta a ponta em 2026-08-11, na primeira execução real do fluxo — 9 eventos,
-cadeia de hash íntegra, `verify` conforme. As três regras abaixo **não estavam escritas** e
-só apareceram ao rodar; cada uma custou uma falha.
-
-### 1. Monte o bundle DEPOIS de `montando_contexto`, nunca antes
-
-O bundle congela uma cópia de `tarefa.md`. Como `tarefa.md` é projeção da cadeia de eventos,
-**toda transição o reescreve**. A prova separa por isso dois pins:
-
-- `tarefa_sha256` autentica os bytes da fotografia `bundle/tarefa.md`;
-- `tarefa_contrato_sha256` autentica o contrato, excluindo somente `estado_operacional` e
-  `atualizado_em`, que são projeção da cadeia e não instrução de trabalho.
-
-Na leitura de bundle antigo, que ainda não declara o segundo campo, a porta autentica primeiro
-o `tarefa_sha256` contra a fotografia e então deriva dela o mesmo digest de contrato. Assim uma
-segunda volta não exige forjar ou regravar o bundle, mas mudança de identidade, papel, objetivo,
-instruções ou critério de morte continua fechando a porta (`OP-157`, `OP-273`, `OP-420`).
-
-Montar logo após `create` continua sendo ordem errada: o manifesto de montagem fixa a
-fotografia bruta do estado em que o plano foi produzido, e `build` recusa se essa fotografia
-mudar antes da publicação.
-
-Antes da separação dos pins, a transição seguinte também produzia:
-
-```
-[BUNDLE_NOT_READY] Hash da tarefa diverge para T-NNN.
-```
-
-Ordem correta:
-
-```
-create → contexto_pendente → montando_contexto → [montar bundle] → contexto_pronto
-```
-
-### 2. `assemble` já faz o `plan`; não encadeie os dois
-
-`assemble` executa `planContext` internamente e grava `manifesto-montagem.md`. Se `plan` já
-tiver rodado, o arquivo existe e a montagem falha com `EEXIST` cru, sem explicar a causa.
-
-Use **`plan` para inspecionar** (ele não monta) **ou `assemble` para montar** — nunca `plan`
-seguido de `assemble` no mesmo diretório sem apagar o manifesto antes.
-
-### 3. O token da lease é emitido pelo sistema, não escolhido pelo chamador
-
-`transition --status reivindicada` cria a lease e **gera** o token. O valor passado em
-`--claim-token` nessa transição não vira o token da lease.
-
-As transições seguintes (`executando`, `resultado_entregue`) exigem o token **real**, que se
-lê de `lease/lease.md`:
-
-```bash
-TOKEN=$(grep "^token:" <tarefa>/lease/lease.md | cut -d' ' -f2)
-```
-
-Usar o token errado devolve `[CLAIM_LEASE_REQUIRED]`, que é a mensagem correta para um token
-inválido — mas indistinguível de "não há lease". Ao ver esse erro, confira **primeiro** se o
-token veio da lease.
-
-## O que a primeira execução confirmou
-
-- o bundle sai completo: `tarefa.md`, `papel.md`, `instrucoes.md`, `contexto.md`,
-  `prova-contexto.md`, `manifesto.md`, `arquivos/` e a allowlist da `outbox`;
-- o núcleo do brain, o papel, as normas e os schemas entram **automaticamente** — a
-  montagem pedida com uma entidade trouxe 29 arquivos;
-- a cadeia de eventos encadeia hash a hash e `verify` a confere;
-- `resultado_entregue` recusa a transição se a `outbox` não contiver o que a allowlist
-  declara.
-
 ## research/governanca/papeis/agente-cientifico.md
 
 ---
@@ -1649,7 +1567,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-09-15
+atualizado_em: 2026-10-27
 ---
 
 # Papel: agente-cientifico
@@ -1664,9 +1582,9 @@ iniciativa própria.
 Este arquivo é tudo que você precisa para montar e executar. Não procure norma fora dele.
 
 > **Etapa 0 era o papel `montador-contexto`, aposentado em 2026-08-25.** O que mudou é quem
-> executa a montagem; o que ela exige está inteiro abaixo. O arquivo antigo fica em
-> [[research/governanca/papeis/aposentados/montador-contexto.md]] como registro. A decisão e
-> o que a substitui estão em [[research/governanca/PAPEIS.md]] §8.
+> executa a montagem; o que ela exige está inteiro abaixo. O arquivo antigo está no Git
+> (`git show 348f3182:research/governanca/papeis/aposentados/montador-contexto.md`). A decisão
+> e o que a substitui estão em [[research/governanca/FLUXO.md]] §2.
 
 ## 0. Montagem — antes de existir bundle
 
@@ -1696,7 +1614,7 @@ entidade:
 
 | fase | quem é autoritativo |
 |---|---|
-| `legado`, `preparada`, `validada` | `fontes-legadas/` |
+| `legado`, `preparada`, `validada` | `fontes/fontes-legadas/` |
 | `migrada` | `research/` |
 
 Entidade ausente do manifesto permanece legada. Incluir a mesma entidade pelos dois lados
@@ -1720,13 +1638,13 @@ Se uma fonte mudar depois do `plan`, primeiro examine o conjunto informado por
 somente a coluna `sha256`; instruções, exclusões, referências e linhas manuais permanecem.
 Nunca atualize o hash sem examinar a mudança que ele passa a autenticar.
 
-**Qual é a raiz legada hoje:** `fontes-legadas/`. `legacy/` e `obsidian/` não existem mais
+**Qual é a raiz legada hoje:** `fontes/fontes-legadas/` (até `T-328`, `fontes-legadas/` na raiz do repositório; o nome antigo resolve por `lib/legado.js`). `legacy/` e `obsidian/` não existem mais
 no disco; continuam citáveis apenas em bundle congelado e registro histórico datado, que não
 se reescrevem (`AGENTS.md` §2.4). A nova raiz contém somente as origens declaradas no
 manifesto de propriedade, não uma cópia do acervo inteiro: ausência ali significa fonte não
 declarada, e nunca prova que o documento histórico não existiu.
 
-Para caminho novo, use `fontes-legadas/`. Em código, nunca escreva a raiz à mão: leia por
+Para caminho novo, use `fontes/fontes-legadas/`. Em código, nunca escreva a raiz à mão: leia por
 `caminhoLegado` e grave caminho durável por `relativoLegado`, ambos de `lib/legado.js`
 (`OP-317`, `OP-414`).
 
@@ -1750,6 +1668,14 @@ Uma lista escolhida a mão nunca sustenta afirmação de ausência. Antes de rod
    consultas"**, nunca "zero precedentes", "RETRACTIONS negativa" ou "o tema não aparece".
    Só identificador canônico exaustivo ou ferramenta com cobertura testada autoriza negativo
    sobre a população declarada.
+
+**Busca externa, antes do experimento** (`AGENTS.md` §2.13). A busca acima é interna ao
+repositório. Antes do primeiro experimento de uma linha, busque também a literatura publicada:
+levante o melhor resultado publicado e o problema aberto como a fonte o enuncia, e grave cada
+referência com o marcador de leitura da §2.11 (`[LIDO — abstract]` não sustenta afirmação de
+ausência). Confira que o delta alvo da `fronteira.md` não está já publicado. Precedente publicado
+achado depois do experimento é defeito de processo: registre oportunidade `defeito`
+(`oportunidades.js criar --tipo defeito`). Fonte que não abriu é vão de literatura, não licença.
 
 Termo do objeto e grafia do termo são eixos diferentes: normalizar `O₂₅₆`/`O_{256}`/`O256`
 não acrescenta `estabilizador` a uma lista que só continha constantes. Confira os dois.
@@ -1918,6 +1844,18 @@ acessível; a `outbox` não declara o que pode ser escrito; há conflito bloquea
 
 Recusar cedo é barato. Executar tarefa mal especificada gasta a faixa de dados e não
 produz resultado utilizável.
+
+**Como se entra em `executando` (T-273).** Quem assinou `contexto_pronto` pode ir direto a
+`executando` (`transition --status executando --ator <você>`), sem passar por `reivindicada`: a
+lease de 4 h nasce no mesmo ato e o token sai em `CLAIM_TOKEN=` no stderr e em `claimLease.token`.
+Quem não assinou o bundle, ou julgou a tarefa, continua recusado. No conserto de uma devolução
+(`devolvida`) a rota é a de sempre — `reivindicada` com lease de 5 min, e `executando` logo em
+seguida com `--claim-token` (`research/governanca/FLUXO.md` §4).
+
+**Isolamento.** Na etapa 1 sua raiz visível é só `research/tarefas/T-NNN/`: leia apenas o
+bundle e escreva apenas na `outbox/`, dentro da allowlist de `bundle/outbox/MANIFESTO.md`.
+Caminho absoluto, `..`, link simbólico e destino fora da tarefa são recusados. O token da lease
+é emitido pelo sistema e se lê de `lease/lease.md`; token errado devolve `CLAIM_LEASE_REQUIRED`.
 
 ## 2. Hipótese antes de código
 
@@ -2245,352 +2183,6 @@ function listarDeclaracoesJs(fonte) {
 
 module.exports = { extrairDeclaracaoJs, listarDeclaracoesJs, localizarDeclaracaoJs, mascararNaoCodigo };
 
-## research/governanca/PAPEIS.md
-
----
-id: research.governanca.papeis.v1
-tipo_documento: governanca.papel
-estado_documental: ativo
-autoria: Guilherme Farias Lima
-criado_em: 2026-08-04
-atualizado_em: 2026-10-04
----
-
-# Papeis da Nova Arquitetura
-
-**Autor intelectual:** Guilherme Farias Lima
-
-## 1. Planejador — `planejador`
-
-Converte fila de oportunidades em tarefas executaveis. Existe para que o sistema nao pare
-quando a fila esvazia: antes de `DEC-004` quem criava tarefa era o dono, e isso fazia dele
-uma dependencia.
-
-### Faz
-
-- le a oportunidade como esta escrita, e so ela;
-- aplica as cinco perguntas: criterio de morte, artefato, duplicata, menor conserto, cabe num ciclo;
-- recusa com motivo escrito — a postura padrao e recusar;
-- escreve o contrato: objetivo falseavel, instrucoes com entradas por caminho, o que **nao** fazer, criterio de aceitacao e criterio de morte;
-- respeita o teto da fila e a cota por classe de trabalho.
-
-### Nunca faz
-
-- criar tarefa que promove claim;
-- criar tarefa sem criterio de morte;
-- criar acima do teto ou da cota;
-- executar a tarefa que criou;
-- recusar em silencio;
-- julgar merito, classificar ou concluir.
-
-### Saida
-
-Tarefas via `research/ferramentas/planejar.js`, e a oportunidade de origem marcada
-`em_tarefa`. Detalhe em [[research/governanca/papeis/planejador.md]].
-
-## 2. Curador — `curador`
-
-Decide quando uma oportunidade e grande demais para ser tarefa, e abre **lab** para ela.
-Preenche o vao entre o planejador — que recusa o que nao cabe numa tarefa — e o diretor, que
-so dirige lab que ja existe.
-
-### Faz
-
-- aplica os quatro testes, dos quais tres precisam passar e o 3 e obrigatorio: objeto proprio, nao cabe num ciclo, criterio de encerramento formulavel agora, ha dado a conferir;
-- le o escopo negativo de todos os labs vizinhos antes de abrir;
-- abre o lab com objeto, escopo negativo nomeando a fronteira, heranca, criterio de encerramento e dados a conferir;
-- marca a oportunidade de origem como `em_tarefa`, apontando o lab.
-
-### Nunca faz
-
-- abrir lab sem criterio de encerramento;
-- abrir lab que se sobrepoe ao objeto de um vizinho sem registrar a fronteira nos dois;
-- dirigir o lab que abriu;
-- executar, promover, classificar ou concluir.
-
-### Saida
-
-Um lab via `research/ferramentas/labs.js criar`, nascido **sem tarefa viva** — tracar o
-plano e do diretor. Detalhe em [[research/governanca/papeis/curador.md]].
-
-## 3. Diretor — `diretor`
-
-Chamado quando um lab esta aberto e sem tarefa viva, quando uma tarefa esta bloqueada, e
-quando uma falha ainda nao foi absorvida pelo lab. E **por lab**, nao global.
-
-Sua postura e o oposto da do planejador: o planejador filtra e recusa; **o diretor produz**,
-e quando fica sem saida, extrapola. Os dois papeis existem separados porque a mesma cabeca
-filtrando e propondo mataria as propostas especulativas.
-
-### Faz
-
-- formula o **objeto** e o **criterio de encerramento** do lab quando faltarem — e nada mais acontece antes disso;
-- traca plano em que cada tarefa pode falhar e a falha informa a seguinte, ordenado por informacao por ciclo;
-- decompoe ou reescopa tarefa bloqueada; falta de ator chega a ele somente quando as guardas
-  de separacao provam esgotamento, nunca pela mera contagem de ordens servidas sem transicao;
-- registra a tecnica descartada no `lab.md` quando uma tarefa falha por tecnica;
-- extrapola quando as rotas obvias acabaram, e **declara exaustao** quando nem isso produz tarefa.
-
-### Nunca faz
-
-- executar a tarefa que criou;
-- criar tarefa sem criterio de morte;
-- propor dentro do objeto de outro lab sem registrar a sobreposicao;
-- repetir tecnica ja descartada sem dizer o que mudou;
-- promover, classificar ou concluir.
-
-### Saida
-
-Tarefas com o lab declarado, atualizacao do `lab.md`, oportunidades para o que e de outro
-lab, ou proposta de encerramento com desfecho `abandonada`. Detalhe em
-[[research/governanca/papeis/diretor.md]].
-
-## 4. Agente cientifico — `agente-cientifico`
-
-Executa a tarefa, e **monta o proprio contexto antes** — a montagem e a etapa 0 do papel,
-nao um papel a parte. Ate 2026-08-25 ela era o papel `montador-contexto`, aposentado por
-decisao do dono. A etapa continua inteira; o que mudou e quem a executa, e o ganho e uma
-rodada de despertar por tarefa em vez de duas.
-
-**A medicao que foi citada na hora da decisao nao a sustentava, e isso esta registrado aqui
-de proposito.** Alegou-se "12 tarefas paradas em `contexto_pendente` contra zero em
-`contexto_pronto`". As 12 tinham sido despejadas ali por um ato administrativo unico, em 2,2
-segundos, duas horas antes da leitura — saida em bloco do congelamento de `OP-378`, nao
-espera por montador. E o ledger completo diz o contrario do que se concluiu:
-`contexto_pronto`, que E o estado de handoff, tem 100 passagens com **mediana de 24
-minutos**; `contexto_pendente` tem mediana de 4 minutos com cauda longa alimentada por
-criacao em lote. O zero em `contexto_pronto` e o que uma fila de prioridade estrita produz
-por construcao — aquela faixa e drenada antes de qualquer montagem nova comecar.
-
-A decisao fica de pe pelo motivo que sobra: **uma ordem por tarefa em vez de duas**, com
-quadro de 4 a 5 atores por dia. O que nao fica de pe e a afirmacao de que o handoff era o
-gargalo medido.
-
-### Faz — etapa 0, montagem (era `montador-contexto`)
-
-- resolve IDs, caminhos e propriedade legado/`research` antes de ler qualquer fonte;
-- aplica o portao de precedencia normativa por constante e termo exato;
-- coleta somente o contexto necessario, e registra conflito e leitura conservadora;
-- congela as fontes com digest e emite o bundle que ele mesmo vai consumir;
-- **bloqueia** em vez de truncar: conflito, fonte ausente ou teto de contexto param a
-  montagem e viram `bloqueada` mais oportunidade.
-
-### Faz — etapa 1, execucao
-
-- valida ID e digest do bundle;
-- aceita ou rejeita o contrato antes de executar;
-- le apenas fontes e inputs autorizados;
-- executa exatamente a tarefa;
-- produz outputs, run record, evidencia e manifest;
-- relata anomalias, falhas e limitacoes;
-- entrega ao revisor-critico.
-
-### Nunca faz
-
-- alargar o bundle depois de congela-lo: falta de fonte devolve ou bloqueia a tarefa;
-- omitir conflito para tornar a propria tarefa executavel;
-- alterar objetivo, criterio ou escopo;
-- promover claim;
-- emitir decisao estrategica;
-- integrar a propria entrega;
-- atualizar fila, estado e documento humano em paralelo.
-
-### Saida
-
-Bundle congelado (`operacao.manifesto_contexto` valido), artefatos classificados na
-`outbox/` e entrega ao `revisor-critico`. Detalhe em
-[[research/governanca/papeis/agente-cientifico.md]].
-
-## 5. Revisor critico — `revisor-critico`
-
-### Faz
-
-- reconstroi a cadeia enunciado, evidencia e conclusao, e aponta onde ela quebra;
-- verifica existencia e adequacao do modelo nulo, no mesmo dominio da tese;
-- procura confundidor, vazamento, selecao pos-hoc e ajuste sem poder discriminante;
-- confere que o criterio de morte foi pre-registrado e aplicado como escrito;
-- constroi a explicacao rival mais barata e diz se foi excluida;
-- classifica cada achado com severidade e nomeia o menor conserto;
-- declara o que nao conseguiu derrubar.
-
-### Nunca faz
-
-- integrar, promover ou anexar transicao canonica;
-- reescrever a entrega ou propor a tese substituta;
-- revisar entrega que produziu — e produzir passou a incluir montar o bundle dela (secao 8);
-- exigir experimento novo como condicao de parecer;
-- reinterpretar criterio depois de ver o resultado.
-
-### Saida
-
-`avaliacao.revisao_critica` com severidade por achado, entregue ao `revisor-integrador`.
-Detalhe em [[research/governanca/papeis/revisor-critico.md]].
-
-## 6. Revisor-integrador — `revisor-integrador`
-
-### Faz
-
-- verifica bundle, entrega, manifests e digests;
-- audita conformidade semantica e epistemica;
-- distingue falha formal, operacional e cientifica;
-- confere que conclusoes nao excedem evidencia;
-- aceita, rejeita ou devolve por defeito formal — escalar ao dono deixou de ser saida (`DEC-004`);
-- anexa uma unica transicao na superficie canonica;
-- encerra oportunidade `aceita` que nao e origem de tarefa, unico papel com esse ato, com as tres provas do arquivo do papel (artefato existente, comando que reconfere o criterio da oportunidade, encerrador distinto de quem produziu o artefato);
-- aciona/propoe reconstrucao das projecoes.
-
-### Nunca faz
-
-- reexecutar silenciosamente com parametros novos;
-- consertar resultado cientifico dentro da integracao;
-- mudar criterio pos hoc;
-- integrar claim/retratacao sem a barra de `AGENTS.md` §2.5 completa;
-- escrever diretamente em projecao e fonte canonica.
-
-### Saida
-
-Decisao revisada + evento canonico unico. Detalhe em
-[[research/governanca/papeis/revisor-integrador.md]].
-
-## 7. Dono
-
-Guilherme conserva autoria e as decisoes reservadas pelas normas superiores: originalidade
-final, publicacao, escrita em `legacy/` e veto — a qualquer momento, sem justificar.
-
-**A alteracao de governanca protegida saiu desta lista em 2026-09-08.** `DEC-009` §4
-derrubou o item 1 da lista fechada de `research/governanca/protocolos/escalada-ao-dono.md`
-§1 — o item que chamava *governanca protegida* `AGENTS.md`, `README.md`, as `DEC-*`, os
-papeis e os protocolos —, e essa superficie passou a ser editavel pelo fluxo, pelo papel
-competente, com o rito de qualquer entrega. **Isso nao afrouxa nada.** `DEC-010` decidiu que
-o quorum escala com o nivel da norma e `T-176` entregou o esquema: **nivel 3** para
-`AGENTS.md`, `escalada-ao-dono.md` §1 e `DEC-009` — tres linhagens independentes mais a
-catraca de `research/ferramentas/catraca-normativa.js`, cobrada por `validar.js` —, e
-**nivel 2** para o resto de `research/governanca/`, **esta secao 7 inclusive**. Enfraquecer
-qualquer das quatro condicoes de `AGENTS.md` §2.5, remover os itens 3, 4 ou 5 da lista
-fechada ou apagar a §5 de `DEC-009` continua sendo a falha que `DEC-009` §10 manda reverter
-como primeira providencia. Medido as `12:21:58Z` de 2026-09-09 UTC: `T-176` esta
-`resultado_entregue`, **nao `concluida`**, e `OP-681` esta `em_tarefa` — o esquema ja reprova
-em codigo, mas ainda nao passou por parecer de merito e conformidade.
-
-E `legacy/` acima e o texto literal do item 2: o diretorio **nao existe desde `329f324e`**
-(2026-08-26), e `DEC-009` §6 registra que o item perdeu o referente sem ser estendido aos
-sucessores nem retirado deles.
-
-O destino das oportunidades da fila e decisao do
-`planejador` (`DEC-004`); o dono pode reverter, e nada espera por ele. Promocao e
-retratacao passam pela barra de `AGENTS.md` §2.5, que vale inclusive para ele.
-
-## 8. Segregacao minima
-
-| origem | destino permitido |
-|---|---|
-| curador | diretor (o lab nasce sem tarefa; quem traca o plano e outro) |
-| diretor | agente-cientifico (via tarefa criada, com lab declarado) |
-| planejador | agente-cientifico (via tarefa criada, a partir da fila) |
-| agente-cientifico | revisor-critico |
-| revisor-critico | revisor-integrador |
-| revisor-integrador | superficie canonica |
-| dono | qualquer papel, como fonte; e revisor-integrador para enacao registrada |
-
-Nenhum papel pula uma etapa por conveniencia. A cadeia perdeu um degrau em 2026-08-25, e
-**nao** foi por conveniencia: a etapa continua obrigatoria e no mesmo lugar, mudou de dono.
-
-Um mesmo agente nunca ocupa na mesma tarefa dois papeis que o codigo exclua — e a lista
-exata deles esta logo abaixo, em "As exclusoes que o codigo impoe". Em tarefas diferentes,
-qualquer combinacao pode. A separacao que importa e por entrega, nao por identidade.
-
-**Os tres primeiros nao entram na cadeia de julgamento, e por isso nao aparecem depois.**
-Curador, diretor e planejador decidem **o que perseguir**; nenhum deles julga, classifica ou
-promove, e nenhum executa o que criou. As exclusoes que o fluxo confere em codigo
-(`SEPARACAO_VIOLADA`, `QUORUM_INSUFICIENTE`) valem sobre executor, critico e integrador —
-os tres papeis de criacao ficam fora delas porque criar trabalho nao e julgar entrega.
-
-### As exclusoes que o codigo impoe
-
-| exclusao | onde | por que |
-|---|---|---|
-| critico != executor | transicao para `em_revisao` | ninguem julga o merito do que produziu |
-| integrador != executor | transicao para `concluida` | ninguem atesta o rito do que produziu |
-| integrador != critico | transicao para `concluida` | dois pareceres do mesmo ator sao um parecer escrito duas vezes |
-| executor != julgador **ja na montagem** | transicao para `montando_contexto` | montar e a etapa 0 de executar, e quem julgou nao escolhe as fontes do conserto do proprio veredito. Quatro julgadores contam: quem abriu o merito, quem o fechou, quem devolveu e quem bloqueou pelo rito |
-| quem assina == quem montou | transicao para `contexto_pronto` | sem isto o julgador montava o bundle inteiro em `montando_contexto` e pedia a um terceiro que carimbasse — e `ator_montagem` gravava o carimbador |
-
-### A exclusao aposentada, e o que ficou no lugar
-
-`executor != montador` foi imposta de 2026-08-12 a 2026-08-25, na transicao para
-`reivindicada`. Ela caiu junto com o papel: com a montagem virando etapa 0 do executor, ela
-barraria toda tarefa e nenhuma andaria — a mesma livelock que `bloqueada` existe para nao
-repetir.
-
-O que ela protegia — "quem escolhe as fontes nao mede dentro delas" — deixou de ser
-garantido por separacao de atores e passa a ser garantido por **prova escrita**: o bundle e
-congelado por digest antes da execucao comecar, `prova-contexto.md` registra o que foi
-excluido e por que, e o `revisor-critico` julga a selecao de fontes junto com o resultado.
-
-Esse terceiro item e o unico que exige alguem fazer alguma coisa, e por um dia ele foi
-ficcao: a norma o afirmava aqui e o documento do `revisor-critico` nao pedia nada disso. Ele
-existe desde 2026-08-26 como a **pergunta 10** de `revisor-critico.md` §2, conferivel contra
-a lista de exclusoes de `prova-contexto.md`. Se essa pergunta sair de la, a troca deixa de
-existir e esta secao volta a mentir.
-
-A troca e declarada, nao esquecida: perdeu-se um refutador independente, ganhou-se uma etapa
-que nao espera por um segundo ator.
-
-As exclusoes montador x critico e montador x integrador deixaram de existir como categoria
-— o montador nao existe. O que as substitui e mais forte, e esta na tabela acima: quem
-julgou nao pode nem montar.
-
-## 9. Melhoria continua
-
-O `revisor-critico` tem um segundo alvo: o **fluxo**. Sob o protocolo
-[[research/governanca/protocolos/melhoria-continua.md]] ele critica o processo com as
-mesmas regras com que critica uma entrega — medida antes de diagnostico, e nenhuma
-autoridade para mudar o que critica. Propostas vao ao dono; achados viram oportunidade
-tipada.
-
-A retrospectiva emite no mesmo ato o `## Pulso da pesquisa`
-([[research/governanca/protocolos/pulso-da-pesquisa.md]]): o fluxo e meio, e o pulso
-confere o fim.
-
-## 10. Zelador — `zelador`
-
-Criado em 2026-08-26 por decisao do dono, depois de medido que **238 das 240 oportunidades
-abertas nunca receberam decisao do planejador**: a oportunidade, que existe para comprar uma
-decisao de outro papel, virou o unico lugar onde um agente podia escrever um achado.
-
-### Faz
-
-- drena a fila de `research/zeladoria/` **ate o zero**, toda rodada, sem escolher quantos leva;
-- durante o piloto de frente cientifica (`DEC-008`, dono, 2026-09-08), pode ser servido so
-  depois da etapa elegivel da frente admitida; quando servido, drena ate o zero do mesmo jeito;
-- fecha cada item por uma de duas portas — `resolver`, quando o conserto coube na rodada, ou
-  `promover`, quando a leitura mostrou que precisa de julgamento de outro papel;
-- instancia subagentes quando a fila e grande, respondendo ele proprio por cada ato;
-- registra a mudanca no `.log.md` do arquivo que mudou, com o motivo real.
-
-### Nunca faz
-
-- julgar merito — item que pede decidir se um resultado se sustenta, promove;
-- mudar norma — `AGENTS.md`, `DEC-*`, papeis e protocolos deixaram de ser do dono
-  (`DEC-009` §4), mas alterar norma paga o quorum graduado de `DEC-010`/`T-176` (nivel 3 ou
-  2, tres atores nos dois), e uma rodada de zeladoria e ator unico; item cujo conserto muda
-  norma **sempre** promove (`papeis/zelador.md` §5);
-- consertar a propria entrega de outra rodada;
-- fechar item sem tocar no arquivo.
-
-### O que roteia para ele
-
-Uma pergunta so — **qual arquivo o conserto muda?** `research/governanca/`, `schemas/`,
-`taxonomia/`, `AGENTS.md`, ou texto e consistencia de qualquer documento. Alvo em
-`research/ferramentas/*.js`, `lib/`, `brain.js`, `server.js`, `test/`, `research/linhagens/`,
-`research/evidencias/` ou REGISTRY e da fila de oportunidades, e `zeladoria.js criar` recusa
-sozinho. Sem alvo declarado nao e achado, e suspeita.
-
-### Saida
-
-Fila zerada, com cada item resolvido ou promovido e o ator nomeado. Detalhe em
-[[research/governanca/papeis/zelador.md]].
-
 ## research/migracao/MAPEAMENTO-LEGADO.md
 
 ---
@@ -2726,7 +2318,7 @@ legado já distinguia bem — o problema não é o legado inteiro, são termos e
 O andaime operacional do loop descontinuado — `estado`, `fila`, `diario`, `direcoes`,
 `avancos`, `template`, `readme`, `indice` — foi classificado por regra determinística
 (138 arquivos, sem julgamento) e **não migra**. Ver §4 do
-[[research/governanca/PROTOCOLO-DE-CONVIVENCIA.md]]: a unidade de corte é a linhagem.
+[[research/governanca/FLUXO.md]] §11 (antes `PROTOCOLO-DE-CONVIVENCIA.md`, commit 348f3182): a unidade de corte é a linhagem.
 
 ## 4. Termos que exigem julgamento
 
@@ -2909,7 +2501,7 @@ atualizado_em: 2026-08-10
 # Schema canônico de histórico de arquivo
 
 Aplicável a `tipo_documento: operacao.historico_arquivo`, em arquivos `<nome>.log.md`.
-Protocolo em [[research/governanca/protocolos/historico-de-arquivo.md]].
+Protocolo em [[research/governanca/FLUXO.md]] §9 (antes `protocolos/historico-de-arquivo.md`, commit 348f3182).
 
 ## Front matter obrigatório
 
@@ -2954,133 +2546,6 @@ Título, e uma única tabela `## Entradas` com o cabeçalho exato:
 | primeira entrada é `criacao` | erro de validação |
 | `motivo` com menos de 20 caracteres | erro de validação |
 | digest da última entrada bate com o alvo | aviso: mudança fora do protocolo |
-
-## research/governanca/papeis/aposentados/montador-contexto.md
-
----
-id: research.papel.montador-contexto.v1
-tipo_documento: governanca.papel
-estado_documental: arquivado
-autoria: Guilherme Farias Lima
-criado_em: 2026-08-04
-atualizado_em: 2026-08-26
----
-
-# Papel: montador-contexto — APOSENTADO em 2026-08-25
-
-> **Este papel nao existe mais.** A montagem de contexto virou a **etapa 0 do papel
-> `agente-cientifico`**: quem executa a tarefa monta o proprio bundle. O conteudo normativo
-> abaixo continua valendo palavra por palavra — mudou quem o executa, nao o que ele exige.
->
-> Norma viva: [[research/governanca/papeis/agente-cientifico.md]] §0.
-> Motivo da aposentadoria: [[research/governanca/PAPEIS.md]] §8, "A exclusao aposentada".
-> Medicao que a motivou: 12 tarefas paradas em `contexto_pendente` esperando um segundo
-> ator, contra zero em `contexto_pronto`. O handoff era o gargalo.
->
-> O arquivo fica aqui, e nao apagado, porque 30 tarefas terminais gravaram
-> `papel: montador-contexto` na propria `tarefa.md`, e registro historico datado nao se
-> reescreve (`AGENTS.md` §2.4).
-
-Único papel autorizado a percorrer o projeto completo. Seleciona, resolve e **congela** o
-contexto de uma tarefa, para que o executor não precise procurar nada. Não pesquisa, não
-conclui, não executa e não integra.
-
-Este arquivo é tudo que você precisa para montar. Não procure norma fora dele.
-
-## 1. Resolva a propriedade antes de ler qualquer fonte
-
-Consulte [[research/migracao/propriedade.md]] e determine **uma** origem autorizada por
-entidade:
-
-| fase | quem é autoritativo |
-|---|---|
-| `legado`, `preparada`, `validada` | `legacy/` |
-| `migrada`, `legado_projetado`, `encerrada` | `research/` |
-
-Entidade ausente do manifesto permanece legada. Incluir a mesma entidade pelos dois lados
-é dual-write — o defeito que esta arquitetura existe para impedir.
-
-**Ausência resolve só para a raiz legada.** O manifesto é ledger de migração, não lista de
-permissão: entidade que não aparece nele nunca começou a migrar, e por isso o legado é
-autoritativo com certeza — não há dual-write contra o que proteger. Mas o caminho pedido
-tem de estar na raiz legada. Caminho fora de lá, para entidade não registrada, reivindica
-autoridade do lado `research/` sem registro algum: aí a referência é **não resolvida** e
-bloqueia a montagem. Decidido em `OP-025`, depois de a montagem de `T-032` parar por isto.
-
-Na fase `legado`, o `Hash legado` é marco de quando o snapshot foi tomado, não invariante
-vivo: a entidade ainda muda por rotina no repositório antigo. A integridade do bundle vem
-do digest que **você** registra na montagem.
-
-**Qual é a raiz legada:** `legacy/`, desde o commit 425706c (2026-08-18), que renomeou
-`obsidian/` sem mover conteúdo. `montar-contexto.js` aceita os **dois** prefixos
-(`RAIZES_LEGADAS = ["legacy/", "obsidian/"]`) e é deliberado: bundle congelado guarda cópia
-sob o caminho antigo, e registro histórico datado não se reescreve (`AGENTS.md` §2.4).
-Para caminho novo, use `legacy/`. Quem precisar resolver a raiz em código chama
-`lib/legado.js`, que é onde ela é decidida uma vez só (`OP-317`).
-
-## 2. Portão de precedência — antes de montar tarefa que afirme novidade
-
-Busque por **constante e termo técnico exato**, não por tema. Foi busca por tema que fez
-uma cadeia algebricamente idêntica a um claim existente passar meses como inédita.
-
-- tema toca claim **retratado** → a linha está morta antes de nascer; registre e não monte;
-- tema toca claim **confirmado** → não é descoberta; a tarefa é "validação numérica de
-  `<ID>`", e o bundle diz isso explicitamente;
-- tema **não aparece** → registre que você olhou. Ausência de precedente **não** prova
-  originalidade.
-
-Em divergência entre fontes sobre o que já foi validado, prevalece a leitura
-**conservadora** — a que não promove.
-
-## 3. O que entra no bundle
-
-Em `research/tarefas/T-NNN/bundle/`:
-
-- `tarefa.md` — objetivo único e verificável;
-- `papel.md` — o arquivo do papel que vai executar, integral;
-- `instrucoes.md` — escopo, entradas, saídas, permissões, critérios de aceitação;
-- `contexto.md` — o contexto integral, já resolvido;
-- `prova-contexto.md` — como o contexto foi obtido e o que foi excluído;
-- `manifesto.md` — hashes, origem (`obsidian`/`research`), exclusões, referências não
-  resolvidas;
-- `arquivos/` — cópias **congeladas** das fontes;
-- a allowlist da `outbox/`.
-
-O executor recebe isto e nada mais. Se algo necessário ficou de fora, ele devolve a tarefa
-— e a devolução é falha de montagem, não dele.
-
-## 4. Critério de morte no bundle
-
-Tarefa que testa hipótese sai com **critério de morte pré-registrado**: o que faria a
-hipótese ser abandonada, e quantas tentativas antes de pivotar. Critério escrito depois de
-ver o resultado não é critério.
-
-Se a tarefa propõe estatística candidata, o bundle **exige** que ela seja medida também em
-≥1 modelo nulo, no mesmo conjunto de pontos. Sem isso, um resultado com R² alto pode ser
-reproduzido por réplica de mesma densidade e a tarefa inteira se perde na revisão.
-
-## 5. Conflito é objeto, não obstáculo
-
-Fonte crítica ausente, hash divergente, conflito de propriedade ou referência não resolvida
-**bloqueiam** a montagem. Registre o conflito explicitamente; não o omita para tornar a
-tarefa executável.
-
-Acima do limite configurado de contexto (padrão 1.000.000 bytes textuais) a montagem
-**falha** e exige decomposição explícita da tarefa. **Nunca trunque silenciosamente** — um
-bundle truncado produz execução que parece completa e não é.
-
-## 6. Nunca
-
-- formular conclusão científica ou escolher a hipótese;
-- executar experimento ou editar artefato científico;
-- omitir conflito para destravar a montagem;
-- integrar entrega;
-- escrever simultaneamente em fila e projeção.
-
-## 7. Saída
-
-`operacao.manifesto_contexto` válido, com o bundle congelado por digest, entregue ao
-`agente-cientifico`.
 
 ## research/migracao/propriedade.md
 
@@ -3813,7 +3278,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-12
-atualizado_em: 2026-09-01
+atualizado_em: 2026-11-27
 ---
 
 # Papel: planejador
@@ -3836,7 +3301,7 @@ já foi pago. Aceitar é o ato caro; recusar é barato e reversível.
 Você não tem acesso ao resultado da pesquisa e não deve pedir. Você julga a **oportunidade**
 como está escrita — se ela não se sustenta escrita, não vai se sustentar executada.
 
-## 2. As seis perguntas antes de aceitar
+## 2. As sete perguntas antes de aceitar
 
 1. **Os critérios ainda estão vivos diante da evidência já escrita?** Confronte o critério de
    aceitação e o critério de morte com toda medição que a própria oportunidade e o parecer que
@@ -3901,6 +3366,13 @@ como está escrita — se ela não se sustenta escrita, não vai se sustentar ex
    vira tarefa exploratória cara. Prefira devolvê-la para detalhamento.
 6. **Cabe num ciclo?** Tarefa que não termina numa execução vira tarefa que ninguém termina.
    Fatie antes de criar.
+7. **Qual é o delta sobre o estado da arte, e onde está a fonte?** (só oportunidade `pesquisa`;
+   `AGENTS.md` §2.13). A resposta nomeia o número ou enunciado publicado que muda se a tarefa der
+   certo, a fonte dele e o marcador de leitura da §2.11. Reproduzir ou medir objeto que só o lab
+   define é instrumento: aceite só se disser a que delta serve. Sem delta nomeado, devolva para
+   detalhamento; **você** nomeia o delta com a fonte, ou recusa, sem esperar pelo dono. Ideia
+   do dono entra na fila na frente, sem estas perguntas (§4), e é posicionada na fronteira por
+   quem a recebe, não recusada.
 
 Duas respostas negativas bastam para recusar.
 
@@ -3937,14 +3409,29 @@ de deixar parado:
 4. **oportunidade de pesquisa sem artefato** — precisa produzir o dado antes;
 5. **registro** — anotar o que se sabe. Último, e legítimo.
 
-**A regra do vazio** ([[research/governanca/protocolos/pulso-da-pesquisa.md]]): se o pulso
+**A regra do vazio** ([[research/governanca/FLUXO.md]] §13): se o pulso
 registrar dois pulsos consecutivos com **zero hipótese testada**, a classe 3 passa à
 frente da classe 2 até o pulso seguinte registrar ao menos uma. A classe 1 continua
 primeiro — pesquisa sobre base contestada não é pesquisa válida. Fluxo é meio; se só o
 rito anda, a ordem acima está produzindo a falha que ela existia para evitar.
 
-Tarefa criada pelo dono entra **na frente de tudo**, sem passar pelas seis perguntas. Ele é
+Tarefa criada pelo dono entra **na frente de tudo**, sem passar pelas sete perguntas. Ele é
 fonte, não candidato.
+
+**Pausa de plataforma — `DEC-012`, de 2026-10-07 a 2026-10-21, inclusive.** Nesse período:
+
+- você **não cria** tarefa de `classe: plataforma` nem `classe: migracao`, salvo se ela nomeia,
+  no objetivo, a tarefa de `classe: pesquisa` viva que destrava e o que nela está travado, ou se
+  `npm run research:preflight` está vermelho;
+- as classes 3 e 4 vêm **antes** das classes 1, 2 e 5; a classe 1 só sobe quando o defeito
+  atinge a entidade que a tarefa de pesquisa vai usar;
+- esta ordem **prevalece** sobre a lista acima e sobre a regra do vazio, inclusive sobre
+  *"A classe 1 continua primeiro"*, enquanto a pausa vigorar;
+- defeito continua registrado e aceito na fila; não recuse por causa da pausa;
+- sem pesquisa pronta, não preencha a vaga com plataforma: termine a rodada sem criar e escreva
+  isso.
+
+Depois de 2026-10-21 este bloco não vale mais, salvo nova decisão do dono.
 
 ## 5. O que você escreve
 
@@ -3982,6 +3469,15 @@ Uma tarefa via `node research/ferramentas/planejar.js`, com:
 
 Escreva o "não faça". Metade dos defeitos que esta arquitetura registrou vieram de alguém
 fazendo o adjacente razoável em vez do pedido.
+
+### Aceitar sem criar a tarefa agora
+
+Quando a decisão é só **aceitar** a oportunidade e a tarefa fica para outra rodada, o ato é
+`node research/ferramentas/oportunidades.js aceitar --id OP-NNN --motivo "<critério declarado>" --papel planejador`
+(`aberta → aceita`, [[research/governanca/FLUXO.md]] §7). O `--motivo` é o
+critério que a §2 exige, escrito; sem ele o comando recusa. Não edite o campo `estado` à mão:
+o comando grava estado, data e histórico no mesmo ato. Quando você cria a tarefa na hora, o
+`planejar.js` já leva a oportunidade a `em_tarefa` e este comando não se aplica.
 
 ## 6. Limite
 
@@ -4112,6 +3608,12 @@ siga.
 
 ## 2. Leia isto antes de propor qualquer coisa
 
+**Antes da `lab.md`, a fronteira** (`AGENTS.md` §2.13): leia `fronteira.md` do lab — melhor resultado
+publicado, problema aberto, delta alvo e prazo de delta. Se o lab não tem, **formulá-la é a
+primeira entrega**, antes de qualquer tarefa; sem delta nomeado, nenhuma tarefa de pesquisa nasce
+dele. Prazo vencido sem número da fronteira movido: feche o lab ou troque o alvo, com registro.
+Lab já vivo escreve a fronteira na próxima sessão que o tocar; não precisa parar antes.
+
 Do `lab.md` do seu lab, nesta ordem:
 
 1. **Objeto** — a uma quantidade ou pergunta que o lab persegue. Se não estiver formulado,
@@ -4180,6 +3682,12 @@ Você escreve todas elas em `outbox/propostas.md`, no formato definido por
 `research/ferramentas/propor.js`. Você não executa `planejar.js`, `labs.js` nem
 `oportunidades.js` diretamente: o revisor confirma as propostas e as ferramentas canônicas
 fazem a escrita global com outro ator.
+
+**Pausa de plataforma — `DEC-012`, de 2026-10-07 a 2026-10-21, inclusive.** Nesse período você
+não propõe tarefa de `classe: plataforma` nem `classe: migracao`, salvo se ela nomeia a tarefa
+de `classe: pesquisa` viva que destrava e o que nela está travado, ou se
+`npm run research:preflight` está vermelho. Depois de 2026-10-21 este parágrafo não vale mais,
+salvo nova decisão do dono.
 
 **Exceção estreita para bloqueio:** quando a ordem recebida for de destravar uma tarefa
 emparedada e a decisão for mantê-la em `bloqueada`, registre primeiro o achado com
@@ -4273,7 +3781,7 @@ estava certa sobre o objeto errado. Normas em `AGENTS.md` §§2.10–2.11.
 
 Até 2026-08-25 quem escolhia as fontes não era quem media dentro delas: eram dois atores, e
 a exclusão era imposta em código. Ela caiu com a aposentadoria do `montador-contexto`, e
-**esta pergunta é o que ficou no lugar** (`PAPEIS.md` §8). Se ninguém a fizer, a troca não
+**esta pergunta é o que ficou no lugar** (`FLUXO.md` §2). Se ninguém a fizer, a troca não
 foi feita — a separação foi só removida.
 
 Como conferir, e é conferível: abra `bundle/prova-contexto.md`, que lista **o que foi
@@ -4405,7 +3913,7 @@ etapa 0 de quem executa, e a pergunta "o crítico pode ter montado?" deixou de e
 com o papel. O que existe hoje é a regra inversa, imposta em `exigirSeparacao`
 (`research/ferramentas/tarefas.js`) nas transições para `montando_contexto` e
 `contexto_pronto`: quem abriu ou fechou o mérito, quem devolveu e quem bloqueou pelo rito
-não monta o contexto do conserto. Razão e troca declaradas em `PAPEIS.md` §8.
+não monta o contexto do conserto. Razão e troca declaradas em `FLUXO.md` §2.
 
 O histórico, para quem for ler os registros datados: de 2026-08-20 a 2026-08-25 valeu o
 oposto — montador × crítico e montador × integrador **não** eram exigidas, por decisão
@@ -4418,11 +3926,10 @@ que não tinha autoridade e devolveu a rodada sem trabalho: `T-042` (origem de `
 
 ## 11. Segundo alvo: o fluxo
 
-Sob [[research/governanca/protocolos/melhoria-continua.md]] você critica o **processo** com
+Sob [[research/governanca/FLUXO.md]] §13 (melhoria contínua) você critica o **processo** com
 as mesmas regras — medida antes de diagnóstico, e nenhuma autoridade para mudar o que
-critica. A retrospectiva emite no mesmo ato o `## Pulso da pesquisa`
-([[research/governanca/protocolos/pulso-da-pesquisa.md]]): o fluxo é meio, e o pulso
-confere o fim.
+critica. A retrospectiva emite no mesmo ato o `## Pulso da pesquisa` (mesma seção): o fluxo é
+meio, e o pulso confere o fim.
 
 ## 12. Confirmar as propostas do executor
 
@@ -4474,7 +3981,7 @@ protege nada — ele só transfere o custo para a fila, e é assim que se chega 
 ### Quem pode fechar
 
 - **Você pode fechar parecer que você mesmo escreveu.** A norma autoriza isso explicitamente
-  (`FLUXO.md`, seção do degrau 7): retirar a própria crítica não é aprovar o próprio trabalho — é
+  (`FLUXO.md` §3, degrau 7): retirar a própria crítica não é aprovar o próprio trabalho — é
   o contrário, remove a própria alavanca. Ator e motivo ficam no disco, e a auditoria lê os dois.
 - **Você NÃO fecha parecer contra entrega que você executou.** A escada te barra e nomeia a
   recusa. É a mesma separação que impede o executor de julgar o próprio mérito.
@@ -4495,7 +4002,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-10-04
+atualizado_em: 2026-11-28
 ---
 
 # Papel: revisor-integrador
@@ -4527,9 +4034,10 @@ Nesta ordem, parando no primeiro que reprovar:
    está certo. Julgar o mérito de novo é o que o seu papel proíbe, e por `DEC-005` ninguém
    mais o julga depois do crítico: se ele errou, a barra não pega.
 
-10. **Oportunidade de origem** — se a tarefa nasceu de uma **e chegou a `concluida`**, mova-a
-    com `oportunidades.js sem-desfecho --id OP-NNN --tarefa T-NNN --papel <voce> --motivo ...`,
-    ou registre por que não — e o lugar de registrar se escreve **antes** da transição
+10. **Oportunidade de origem** — se a tarefa nasceu de uma **e chegou a estado terminal**
+    (`concluida`, ou `falhou`/`cancelada` — faixa decidida em 2026-11-28, ver o bloco abaixo),
+    mova-a com `oportunidades.js sem-desfecho --id OP-NNN --tarefa T-NNN --papel <voce> --motivo ...`
+    (ou `encerrar`, no caso que o bloco abaixo nomeia), ou registre por que não — e o lugar de registrar se escreve **antes** da transição
     terminal, como diz o parágrafo *"ou registre por que não"* abaixo. É o único item que se
     cumpre **depois** de aceitar, e **nada o cobra**: nenhuma ferramenta recusa e nenhum
     validador acusa quem o pula. A medida é a da §6 de `DEC-007` — varredura futura, atrás de
@@ -4562,14 +4070,39 @@ node research/ferramentas/oportunidades.js sem-desfecho --id OP-NNN --tarefa T-N
 ```
 
 O comando escreve o estado e a linha de histórico no mesmo ato, e a ordem é **transicionar
-primeiro, mover depois**: ele recusa enquanto a tarefa não estiver `concluida`. Trata uma
+primeiro, mover depois**: ele recusa enquanto a tarefa não estiver em estado terminal. Trata uma
 aresta só, `em_tarefa → sem_desfecho`, e recusa qualquer outro estado de origem.
+
+**Tarefa `falhou` ou `cancelada` — a faixa de `DEC-006` §6b, decidida em 2026-11-28 (`T-311`).**
+O ato é seu, em qualquer rodada sua depois da transição terminal: `cancelada` é do `diretor` e
+nunca passa por você, e `falhou` pode sair de `em_revisao` antes de você ver a tarefa. O que
+você lê é o `--reason` do evento terminal. Por caso:
+
+- **`cancelada`** → `sem_desfecho`. Nada foi respondido. O campo `oportunidade` do evento de
+  `bloqueada` anterior é a **causa** do bloqueio, não a origem: o `--id` é a OP de que a tarefa
+  nasceu, e o comando recusa a OP que aparece ali sem ser o vínculo de `tarefa.criada`;
+- **`falhou` com `--oportunidade`** → `sem_desfecho`. O achado voltou à fila como OP nova; a
+  pergunta da OP de origem segue aberta;
+- **`falhou` por critério de morte** → você declara `--criterio-da-op`. **`difere`** (a tarefa
+  morreu por gatilho que a própria OP não declara em `## Critério de morte`) → `sem_desfecho`.
+  **`coincide`** (o gatilho que disparou é um dos que a OP declara) → a pergunta da OP foi
+  respondida e o rótulo é `encerrada`: o comando recusa e você usa `encerrar`, com as três
+  provas abaixo, apontando a outbox e o parecer da tarefa. Conta o gatilho que **disparou**, não
+  o critério que a tarefa herdou ao copiar o da OP. Na dúvida, `difere` — **não** porque seja
+  reversível: `encerrada` não volta e `sem_desfecho` só sai por `encerrar` com artefato (`ORIGENS_QUE_ENCERRAM`
+  inclui `sem_desfecho` desde `T-315`/`OP-1028`); é porque `encerrada` **afirma**
+  resolução e isso exige prova, enquanto `sem_desfecho` só nega resolução. O preço é uma OP parada
+  até você a encerrar com artefato (`oportunidades.js encerrar --id OP-NNN --artefato <o que resolveu> --papel revisor-integrador --motivo ...`, que grava `[saida de sem_desfecho]`); dúvida que o parecer e o evento resolvem se resolve lendo. Fundamento por
+  caso e casos reais em [[research/governanca/FLUXO.md]] §7. Os três atos de 2026-11-28 (`OP-681`,
+  `OP-598`, `OP-694`) foram aplicados por `T-311` com `--papel agente-cientifico`, como
+  aplicação retroativa da regra, e herdam de você a reconferência na conformidade de `T-311`;
+  daqui em diante o ato é seu.
 
 **"Ou registre por que não" é parte do dever, e não escape.** O lugar de escrever é o
 `--reason` da transição `em_conformidade → concluida`, e a frase entra nele **antes** de você
 emitir a transição. Não há segundo lugar: emitido, o evento é imutável
 (`estado_documental: final`) e `eventos/` e `tarefa.md` são as duas isenções de `.log.md` da
-lista fechada de `research/governanca/protocolos/historico-de-arquivo.md` §1 — a tarefa não tem
+lista fechada de `research/governanca/FLUXO.md` §9 — a tarefa não tem
 histórico à parte para receber a frase depois. "Transicionar primeiro" governa o **ato** de
 mover a oportunidade, não a redação: qual dos dois casos vale já se sabe ao revisar. Há dois
 casos legítimos de não mover:
@@ -4582,13 +4115,14 @@ casos legítimos de não mover:
   Este caso tem destino aberto depois da transição: `encerrar` grava no histórico da própria
   oportunidade, que continua escrevível.
 
-**Oportunidade `aceita` que não é origem de tarefa — o encerramento também é seu, e só seu.**
-Há oportunidade aceita que algo já resolveu sem que ela fosse origem `em_tarefa` de tarefa
-nenhuma: o reescopo de outra tarefa respondeu a pergunta, um conserto de zeladoria entrou no
-vivo, o fato que ela pedia chegou por outro caminho. Encerrar essa oportunidade (`aceita →
-encerrada`) é ato do `revisor-integrador`, e de nenhum outro papel: é conferir um artefato
-contra um critério, que é o eixo deste papel. O `planejador` decide `aceita` e `recusada` e não
-lê resultado; o `curador` não conclui. Você faz o ato em qualquer rodada sua, depois de
+**Oportunidade `aberta` ou `aceita` que não é origem de tarefa — o encerramento também é seu, e só seu.**
+Há oportunidade `aberta` ou `aceita` que algo já resolveu sem que ela fosse origem `em_tarefa` de
+tarefa nenhuma: o reescopo de outra tarefa respondeu a pergunta, um conserto de zeladoria entrou no
+vivo, o fato que ela pedia chegou por outro caminho. Encerrar essa oportunidade (`aberta →
+encerrada` ou `aceita → encerrada`) é ato do `revisor-integrador`, e de nenhum outro papel — a
+ferramenta recusa outro `--papel` e recusa a origem `recusada`; `sem_desfecho` também sai por este comando, e só por ele (`T-315`): é conferir um artefato
+contra um critério, que é o eixo deste papel. O `planejador` decide `aceita` e `recusada` (destino) e não
+lê resultado, e a decisão dele não é pré-requisito deste ato; o `curador` não conclui. Você faz o ato em qualquer rodada sua, depois de
 transicionar a tarefa da ordem:
 
 ```
@@ -4596,7 +4130,7 @@ node research/ferramentas/oportunidades.js encerrar --id OP-NNN --artefato <cami
   --papel revisor-integrador --motivo "<seu ator>: <comando> -> <saida>; artefato produzido por <ator>"
 ```
 
-Fora da origem, o ato exige **três provas**, e faltando qualquer uma a oportunidade fica `aceita`:
+Fora da origem, o ato exige **três provas**, e faltando qualquer uma a oportunidade fica no estado em que estava (`aberta` ou `aceita`):
 
 1. **o artefato existe no repositório no instante do ato** — caminho, evento de tarefa ou
    commit que `ls` ou `git cat-file -e` encontra. Texto livre não é artefato;
@@ -4613,27 +4147,20 @@ O que este ato **não** autoriza:
   em curso, em qualquer estado não terminal: ela sai pelo item 10, por quem concluir aquela
   tarefa. Tarefa que só **cita** a oportunidade não é derivada dela;
 - encerrar quando o critério da oportunidade foi satisfeito só **por leitura**, e não por um
-  comando que você rodou e cuja saída está no `--motivo`: a oportunidade fica `aceita`;
+  comando que você rodou e cuja saída está no `--motivo`: a oportunidade fica no estado em que estava;
 - trocar o rótulo de oportunidade que nada resolveu. `encerrada` afirma que algo a resolveu;
-  oportunidade aceita cujo critério de morte disparou não tem aresta para `recusada`, e o
+  oportunidade `aberta` ou `aceita` cujo critério de morte disparou não tem aresta para `recusada`, e o
   rótulo dela é decisão de norma ainda aberta, não ato seu.
 
-Dois limites, e nenhum dos dois se contorna aqui:
+Limites, e nenhum se contorna aqui:
 
-- **tarefa `falhou` ou `cancelada` — o comando recusa, e a recusa está certa.** `DEC-006` §6b
-  respondeu a faixa `concluida` e deixou as outras duas em aberto, porque afirmam coisas
-  diferentes: falha por critério de morte é resposta, falha com oportunidade nova é achado que
-  voltou para a fila, e cancelada não respondeu nada. Estender por analogia seria norma nova, e
-  norma nova não se faz aqui dentro. Não porque norma seja do dono — `DEC-009` §4 derrubou o
-  item 1 da lista fechada de `escalada-ao-dono.md` §1 e a norma passou a ser editável pelo
-  fluxo —, mas porque editar norma exige o **rito inteiro** (tarefa com critério de morte,
-  parecer de mérito do `revisor-critico`, conformidade e registro) e o **quórum do nível da
-  norma**, que `DEC-010` decidiu e `T-176` desenhou: nível 2 para o protocolo de oportunidades
-  e o resto de `research/governanca/`, nível 3 para `AGENTS.md`, `escalada-ao-dono.md` §1 e
-  `DEC-009`. Você, sozinho dentro de um parecer, é ator único: não é esse rito, e menos ainda
-  esse quórum. Registre e siga — e, se o caso merecer a extensão, ela sai por oportunidade,
-  não por analogia aqui. (`T-176` estava `resultado_entregue` e não `concluida` às `12:21:58Z`
-  de 2026-09-09 UTC; até concluir, o limite vale pelo motivo mais forte: ator único.);
+- **tarefa `falhou` ou `cancelada`** — **deixou de ser limite com `T-311`.** Até 2026-11-28 o
+  comando recusava a faixa porque `DEC-006` §6b a deixou por decidir, e este papel registrava que
+  editar norma exigia o rito inteiro e o quórum do nível da norma (`DEC-009`, `DEC-010`,
+  `T-176`). A regra entra por tarefa com critério de morte, parecer de mérito e conformidade — o
+  rito —, e vale com a conclusão de `T-311`; os arquivos que ela toca são de nível 1 ou 2 pela
+  catraca. O que **permanece**: você não decide por analogia fora do bloco acima — `recusada` e
+  `aceita` de OP `em_tarefa` continuam sem aresta;
 - **o nome `sem_desfecho` é proposta ao dono, não decisão selada** (`DEC-006` §3, que preserva
   o "ex." do texto dele). Se o dono selar outro, a troca é substituição literal — o dever e a
   aresta não mudam com ela.
@@ -4762,7 +4289,7 @@ Três coisas que a máquina passa a garantir e que você não precisa vigiar:
 - **você não conserta o que devolveu.** `devolvida → reivindicada` recusa o seu ator e o do
   crítico: quem julga o rito não refaz a entrega;
 - **você não julga o mérito do conserto que exigiu.** A volta seguinte recusa o seu ator em
-  `em_revisao` (`DESPERTAR.md` §1);
+  `em_revisao` (`FLUXO.md` §2);
 - **a devolução não se desfaz por transição.** O digest da `outbox/` vai gravado no evento da
   devolução, e a reentrega é recusada com `DEVOLUCAO_SEM_CONSERTO` se nenhum byte mudou.
 
@@ -4798,163 +4325,6 @@ claim novo.
 - mudar critério depois de ver o resultado;
 - integrar claim ou retratação sem a autorização exigida;
 - escrever direto na projeção e na fonte canônica.
-
-## research/governanca/protocolos/melhoria-continua.md
-
----
-id: research.protocolo.melhoria-continua.v1
-tipo_documento: governanca.protocolo
-estado_documental: ativo
-autoria: Guilherme Farias Lima
-criado_em: 2026-08-10
-atualizado_em: 2026-08-14
----
-
-# Protocolo de melhoria contínua
-
-**Objeto:** o fluxo de trabalho, não a pesquisa. Critica o processo que produz ciência,
-com a mesma severidade com que a revisão crítica trata uma entrega.
-
-Executado pelo [[research/governanca/papeis/revisor-critico.md]] — mesmo papel, outro
-alvo. Motivo: criticar sem autoridade para mudar é exatamente o contrato que já existe;
-criar um quinto papel só para isso duplicaria o contrato sem ganho.
-
-Este protocolo tem um par: [[research/governanca/protocolos/pulso-da-pesquisa.md]], com o
-mesmo gatilho e no mesmo ato, mede **a pesquisa**. Fluxo é meio; o par confere o fim.
-
-## 1. Gatilho
-
-Roda por **acúmulo, não por calendário**: sempre que, desde a última retrospectiva,
-ocorrer qualquer um destes:
-
-- 10 tarefas terminais (`concluida`, `falhou`, `cancelada`);
-- 3 devoluções ou rejeições;
-- 1 achado `bloqueante` que já tinha aparecido antes;
-- 1 defeito de norma ou ferramenta que travou o fluxo.
-
-Calendário fixo produz retrospectiva vazia em semana parada e tardia em semana cheia.
-
-## 2. Entradas — todas verificáveis, nenhuma impressão
-
-| fonte | o que extrai |
-|---|---|
-| eventos das tarefas | tempo por estado, onde a tarefa parou |
-| `*.log.md` | o que mudou, por quê, e quantas vezes o mesmo arquivo foi corrigido |
-| `avaliacao.revisao_critica` | achados por severidade, e quais reincidem |
-| tarefas `falhou` / devolvidas | classe da falha: formal, operacional ou científica |
-| fila de oportunidades | itens parados, e há quanto tempo |
-| retrospectiva anterior | itens propostos que não foram aplicados |
-
-É proibido abrir retrospectiva com diagnóstico sem número. Toda afirmação sobre o fluxo
-nomeia a fonte e a contagem.
-
-## 3. Perguntas obrigatórias
-
-1. **Onde o trabalho parou?** Qual estado consumiu mais tempo, e por quê.
-2. **O que foi refeito?** Arquivo corrigido mais de uma vez pelo mesmo motivo é defeito de
-   processo, não de autor.
-3. **Qual achado reincidiu?** Achado crítico repetido significa que a norma não pegou.
-4. **O que a norma exigiu e ninguém cumpriu?** Regra sistematicamente violada está errada
-   ou é inexequível — as duas exigem ação, e nenhuma delas é cobrar mais.
-5. **O que foi decidido e não foi aplicado?** Item de retrospectiva anterior parado é o
-   sintoma mais grave: o loop de melhoria não fecha.
-6. **O que ficou mais caro sem ficar mais seguro?** Rito que só adiciona custo é candidato
-   a remoção, e remover é resultado legítimo desta retrospectiva.
-
-## 4. Saída
-
-Um `avaliacao.retrospectiva` com:
-
-- `## Medidas` — a tabela de números do passo 2, sem interpretação;
-- `## Achados` — um item por defeito de processo, com a medida que o sustenta;
-- `## Propostas` — cada uma com custo estimado e o que ela remove ou simplifica;
-- `## Não aplicado` — itens de retrospectivas anteriores ainda parados, com idade;
-- `## Encerrados` — o que melhorou desde a última, com a medida que comprova.
-
-Cada achado vira **oportunidade tipada** pelo protocolo
-[[research/governanca/protocolos/oportunidades.md]], tipo `defeito`. A retrospectiva não
-mantém fila própria — fila paralela é o defeito que ela existe para achar.
-
-## 5. Limites duros
-
-- **Não altera norma, schema, protocolo ou papel.** Propõe ao dono; a enação é dele.
-- **Não avalia pessoas nem agentes.** Avalia o fluxo. "O executor errou" não é achado;
-  "a norma permitia dois estados simultâneos" é.
-- **Não cria rito novo para resolver rito que falhou** sem antes tentar remover o rito que
-  falhou. Adicionar é a saída mais cara e a mais fácil de propor.
-- **Propor "mais disciplina" não é proposta.** Se a regra depende de lembrar, ela depende
-  de sorte; a proposta tem que mudar estrutura, ferramenta ou default.
-
-## research/governanca/protocolos/pulso-da-pesquisa.md
-
----
-id: research.protocolo.pulso-da-pesquisa.v1
-tipo_documento: governanca.protocolo
-estado_documental: ativo
-autoria: Guilherme Farias Lima
-criado_em: 2026-08-14
-atualizado_em: 2026-08-14
----
-
-# Protocolo do pulso da pesquisa
-
-**Objeto:** a pesquisa, não o fluxo. É o par de
-[[research/governanca/protocolos/melhoria-continua.md]] — aquele confere se a engrenagem
-gira; este confere se o carro anda. Um sistema pode passar em toda retrospectiva de fluxo
-enquanto zera a produção científica: tarefas de rito concluem, a fila mexe, e nenhuma
-hipótese é testada. Sem este protocolo, esse estado é invisível — a retrospectiva de
-2026-08-14 mediu 41 tarefas e não tinha **nenhum** número sobre ciência.
-
-Fluxo é meio. O fim é a pesquisa, e o fim é quem se mede aqui.
-
-## 1. Gatilho
-
-O mesmo da melhoria contínua, e junto dela: toda retrospectiva de fluxo emite também o
-pulso. Não é rito novo com cadência própria — é uma seção a mais no mesmo ato.
-
-## 2. Medidas — todas com fonte nomeada, nenhuma impressão
-
-| medida | fonte |
-|---|---|
-| **hipóteses testadas** no período: tarefas de pesquisa terminais que responderam à própria pergunta — `concluida` com resultado, **ou** `falhou` pelo próprio critério de morte. Resultado negativo é resultado. Terminal com parecer `bloqueante` aberto contra a entidade **não conta**: conta à parte, como *contestada* — resposta em disputa não é resposta | eventos das tarefas (`research/tarefas/*/eventos/`) + pareceres abertos |
-| razão **pesquisa/rito**: das tarefas terminais do período, quantas eram pesquisa e quantas eram conserto ou registro | eventos das tarefas + tipo da oportunidade de origem |
-| claims que **mudaram de estado epistemológico ou de fase** (promoção, retratação, `preparada → migrada`) | `research/migracao/propriedade.md` + espinha (`projetar-espinha.js`) |
-| labs **com atividade** desde o último pulso, e labs prioritários parados | `research/ferramentas/labs.js` |
-| oportunidades tipo `pesquisa`: abertas, aceitas, idade | `node research/ferramentas/oportunidades.js fila` |
-
-É proibido abrir pulso com diagnóstico sem número, e cada número nomeia script e
-quantidade exata (`AGENTS.md` §2.4).
-
-## 3. A regra do vazio
-
-**Dois pulsos consecutivos com zero hipótese testada** é achado de severidade alta, e tem
-consequência automática — não proposta, consequência:
-
-a ordem de escolha do `planejador` inverte no meio: **oportunidade de pesquisa com
-artefato pronto passa à frente de defeito de rastreabilidade**, até o pulso seguinte
-registrar ao menos uma hipótese testada. Defeito que **bloqueia** continua primeiro —
-pesquisa sobre base contestada não é pesquisa válida.
-
-O vazio não se conserta criando tarefa de rito sobre o vazio. Se não há oportunidade de
-pesquisa na fila para aceitar, o achado é outro e é pior: o funil de ideias secou, e o
-pulso o registra com esse nome.
-
-## 4. Saída
-
-Seção `## Pulso da pesquisa` dentro do mesmo `avaliacao.retrospectiva`, com a tabela do
-§2 e, se disparada, a regra do vazio declarada. Achados viram oportunidade tipada pelo
-protocolo [[research/governanca/protocolos/oportunidades.md]] — o pulso não mantém fila
-própria.
-
-## 5. Limites duros
-
-- **Não altera norma, schema, protocolo ou papel** — a regra do vazio já está na norma; o
-  pulso só a dispara e a registra;
-- **não julga mérito de entrega** — isso é do `revisor-critico`, por entrega;
-- **resultado negativo conta como progresso.** Hipótese refutada com artefato é ciência;
-  o que o pulso acusa é hipótese **não testada**, nunca hipótese que caiu;
-- **não avalia agentes.** "Ninguém pesquisou" não é achado; "zero tarefas de pesquisa
-  terminais em dois pulsos, com N oportunidades de pesquisa abertas na fila" é.
 
 ## research/governanca/papeis/zelador.md
 
@@ -5111,13 +4481,13 @@ Duas condições, e são as mesmas que valem para você:
 
 - **Não julga mérito.** Se o item pede decidir se um resultado se sustenta, promova;
 - **Não muda norma — a regra continua, o motivo é outro.** Não é mais porque "norma é do
-  dono": `DEC-009` §4 derrubou o item 1 da lista fechada de `escalada-ao-dono.md` §1, e
-  `AGENTS.md`, `DEC-*`, papéis e protocolos passaram a ser editáveis **pelo fluxo**. Só que
+  dono": `DEC-009` derrubou o item "mudar norma" da lista do dono, e `AGENTS.md`,
+  `FLUXO.md` e os papéis passaram a ser editáveis **pelo fluxo**. Só que
   não por você, sozinho, numa rodada de zeladoria. `DEC-010` decidiu que o quórum para alterar
-  norma **escala com o nível dela**, e `T-176` entregou o esquema: `AGENTS.md`,
-  `escalada-ao-dono.md` §1 e `DEC-009` são **nível 3** — três linhagens independentes mais a
-  catraca de `research/ferramentas/catraca-normativa.js`, que `validar.js` cobra —, e o resto
-  de `research/governanca/` (`PAPEIS.md`, papéis, protocolos, demais `DEC-*`) é **nível 2**,
+  norma **escala com o nível dela** (`FLUXO.md` §14): `AGENTS.md` é **nível 3** — três
+  linhagens independentes mais a catraca de `research/ferramentas/catraca-normativa.js`, que
+  `validar.js` cobra —, e o resto de `research/governanca/` (`FLUXO.md`, `DECISOES.md`,
+  papéis) é **nível 2**,
   três atores distintos por entrega. **Uma rodada de zelador é ator único**, sem parecer de
   mérito e sem conformidade: nem 2 nem 3. Então **item cujo conserto muda norma sempre
   promove — mesmo sendo correção de uma vírgula**, e agora por este motivo: promover é o que
@@ -5140,97 +4510,6 @@ Fila zerada é estado legítimo e o mais comum depois da primeira drenagem. Diga
 linha e encerre. Rodada silenciosa é indistinguível de agenda quebrada, então não fique em
 silêncio — mas também não invente item para ter o que fazer.
 
-## research/governanca/PROTOCOLO-DE-CONVIVENCIA.md
-
----
-id: research.governanca.convivencia.v1
-tipo_documento: governanca.protocolo
-estado_documental: ativo
-autoria: Guilherme Farias Lima
-criado_em: 2026-08-04
-atualizado_em: 2026-08-31
----
-
-# Protocolo de Convivencia com o Repositorio Atual
-
-**Autor intelectual:** Guilherme Farias Lima  
-**Objetivo:** introduzir a nova arquitetura sem criar uma segunda governanca ativa
-
-## 1. Regra de nao usurpacao
-
-Enquanto a migracao nao for explicitamente enactada, `research/` e especificacao e
-overlay. Normas superiores existentes continuam governando o repositorio. Esta camada:
-
-- nao modifica artefatos historicos;
-- nao renumera IDs;
-- nao declara projecoes atuais obsoletas por conta propria;
-- nao cria claim/retratacao sem o rito vigente;
-- nao transforma documentacao de schema em autorizacao operacional.
-
-## 2. Um fluxo por entidade
-
-Uma entidade migra integralmente para o fluxo novo ou permanece no legado. E proibido:
-
-- criar tarefa no ledger legado e na fila nova;
-- manter status corrente em dois registros;
-- exigir que executor atualize Markdown e evento canonico;
-- integrar a mesma entrega pelos dois protocolos.
-
-O registro de migração declara somente `legado | preparada | validada | migrada`.
-`migrada` é a única fase que transfere autoridade para `research/`. Gerar uma projeção do
-legado e encerrar consumidores antigos são atos posteriores da infraestrutura, não novas
-fases da entidade; criar outro valor que transfira autoridade exigiria antes uma barra
-normativa e um portão próprios.
-
-## 3. Shadow read permitido
-
-Durante `preparada` e `validada`, a nova camada pode:
-
-- montar bundle somente leitura;
-- resolver referencias;
-- detectar conflito;
-- simular projecoes;
-- comparar decisao esperada.
-
-Nao pode escrever transicao cientifica. A diferenca vira `conflict_record`.
-
-## 4. Corte por unidade
-
-A unidade de corte e uma linhagem/tarefa fechada, nunca o repositorio inteiro. Requisitos:
-
-1. nenhuma tarefa em execucao;
-2. estado legado congelado e identificado;
-3. bundle inicial gerado;
-4. aliases de IDs resolvidos;
-5. escritor canonico nomeado;
-6. rollback documental definido;
-7. projecoes marcadas como derivadas.
-
-## 5. Compatibilidade de termos
-
-Documentos legados sao interpretados pelo mapa em `research/migracao/MAPEAMENTO-LEGADO.md`.
-O texto original permanece. Uma classificacao nova nunca finge que o autor historico
-usou o vocabulario novo.
-
-## 6. Regra para bundles
-
-O agente cientifico pode ler legado enquanto MONTA (etapa 0). Congelado o bundle, ele passa
-a receber apenas o bundle e os artefatos explicitamente autorizados. Se faltar contexto
-depois disso, devolve a tarefa. Nao reabre o legado para completar por iniciativa propria —
-reabrir seria refazer a etapa 0 ja sabendo o que o resultado precisa.
-
-## 7. Falha segura
-
-Qualquer uma destas condicoes bloqueia integracao:
-
-- digest divergente;
-- referencia ambigua bloqueante;
-- schema invalido;
-- conflito de estado;
-- tentativa de dual-write;
-- conclusao epistemica mais forte que a evidencia;
-- falta de autorizacao do dono.
-
 ## research/migracao/equivalencias.md
 
 ---
@@ -5249,253 +4528,6 @@ equivalência de uma entidade exige comparação individual de enunciado, escopo
 rigor, evidência, retratação e relações. Similaridade de título ou nome de arquivo não
 é equivalência. O artefato legado permanece autoritativo até a fase `migrada`.
 
-## research/governanca/protocolos/historico-de-arquivo.md
-
----
-id: research.protocolo.historico-arquivo.v1
-tipo_documento: governanca.protocolo
-estado_documental: ativo
-autoria: Guilherme Farias Lima
-criado_em: 2026-08-10
-atualizado_em: 2026-09-14
----
-
-# Protocolo de histórico por arquivo
-
-Todo documento da camada carrega um companheiro `<nome>.log.md` que responde **por que**
-ele mudou. O diff mostra o quê; o histórico existe para o porquê, que nenhuma ferramenta
-recupera depois.
-
-## 1. Regra de pareamento
-
-Para todo `X.md` sob `research/` existe `X.log.md`, criado **no mesmo ato** que `X.md`.
-
-Isentos, e a lista é fechada:
-
-- os próprios `*.log.md` — histórico de histórico é regresso infinito;
-- `research/projecoes/` — projeção é regenerável, seu histórico é o gerador;
-- `bundle/`, `lease/`, `outbox/` dentro de tarefas — imutáveis por construção;
-- `eventos/` — o evento **é** o registro histórico;
-- `tarefa.md` — projeção do fluxo de eventos daquela tarefa.
-
-O critério das duas últimas isenções é um só: **quem já tem história por construção não
-ganha uma segunda**. Exigir `.log.md` de um evento imutável, ou de uma projeção que é
-reconstruída a cada transição, seria a escrituração dupla que a arquitetura proíbe.
-
-## 2. Append-only, e isso é literal
-
-Entrada gravada nunca é editada nem removida — nem para corrigir erro de digitação.
-Correção entra como **entrada nova** que referencia a anterior. Um histórico que pode ser
-reescrito não é histórico, é opinião corrente.
-
-## 3. O campo `motivo` é o produto
-
-O resto é metadado. `motivo` responde *"por que este arquivo precisou mudar?"* e é
-rejeitado quando responde outra pergunta.
-
-| rejeitado | por quê | aceito |
-|---|---|---|
-| "atualiza documento" | descreve o ato, não a causa | "o schema aceitava dois estados terminais ao mesmo tempo" |
-| "corrige texto" | não diz o que estava errado | "a tabela dizia D1–D3 onde o validador exige R0–R4" |
-| "melhoria" | não é falseável | "o campo era obrigatório mas nenhum documento o preenchia" |
-| "pedido do dono" | registra autoridade, não razão | "decidido não bloquear por drift do ROADMAP; o pin era do arquivo errado" |
-
-Um `motivo` bom permite que alguém, meses depois, decida se aquela mudança ainda vale.
-
-## 4. Formato da entrada
-
-Tabela append-only, uma linha por mudança:
-
-```text
-| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
-```
-
-- `origem` — tarefa, evento, retrospectiva ou decisão que causou a mudança; `manual`
-  quando não houver;
-- `tipo_mudanca` — `criacao | correcao | extensao | reclassificacao | retratacao |
-  consolidacao | migracao | remocao`;
-- `digest_depois` — SHA-256 do alvo **depois** da mudança, em 12 hexadecimais. É o que
-  permite detectar mudança que não passou pelo histórico.
-
-## 5. Mudança sem entrada é defeito
-
-Se o digest do alvo não bater com o `digest_depois` da última entrada, o arquivo mudou
-fora do protocolo. O validador acusa, e o conserto é **acrescentar a entrada faltante**
-com o motivo real — nunca ajustar o digest para silenciar o alarme.
-
-## 6. Relação com a melhoria contínua
-
-Os históricos são a principal entrada de
-[[research/governanca/protocolos/melhoria-continua.md]]: arquivo corrigido três vezes pelo
-mesmo motivo não é autor desatento, é norma ambígua. Esse padrão só é visível porque o
-`motivo` foi escrito, e é invisível num log de commits.
-
-## research/governanca/protocolos/oportunidades.md
-
----
-id: research.protocolo.oportunidades.v1
-tipo_documento: governanca.protocolo
-estado_documental: ativo
-autoria: Guilherme Farias Lima
-criado_em: 2026-08-10
-atualizado_em: 2026-10-04
----
-
-# Protocolo de detecção e fila de oportunidades
-
-Uma **oportunidade** é algo que vale fazer e que ninguém pediu: efeito lateral observado,
-teste sugerido por um parecer mas fora de escopo, pergunta melhor revelada por um resultado
-negativo, defeito de ferramenta, vão de literatura.
-
-Oportunidade não registrada morre com a tarefa. Registrar é barato; a perda é assimétrica.
-
-## 1. Quem detecta
-
-**Qualquer papel, a qualquer momento.** Detectar não exige autorização e nunca interrompe
-a tarefa em curso: registra-se e segue.
-
-**Quem detecta não decide se vale.** Essa separação é o que impede a fila de virar agenda
-própria de quem escreve nela.
-
-## 1-bis. Gatilhos de detecção
-
-Detectar não é esperar a ideia aparecer. Estes são os gatilhos que, historicamente, deram
-resultado neste projeto — quando um disparar, registre, mesmo no meio de outra coisa.
-
-**Coincidência numérica.** Um número aparece em dois contextos independentes; um algoritmo
-converge para valor "bonito" (inteiro, fração simples, raiz); duas frentes produzem o mesmo
-padrão. Registre **antes** de julgar se é coincidência — julgar primeiro é como se perde.
-
-**Anomalia estrutural.** Estrutura que se repete em escala diferente sem previsão;
-simplificação que remove informação e melhora o resultado; bug que revela algo que funciona
-melhor. Erro produtivo é oportunidade, não constrangimento.
-
-**Adjacência não explorada.** Áreas que tocam o problema por um lado diferente do óbvio:
-teoria de números → geometria algébrica; distribuição de primos → matrizes aleatórias;
-crivos → teoria da informação; aritmética modular → representações; cascatas
-multiplicativas → física estatística; primalidade → complexidade; fórmulas exatas →
-análise funcional. Ao registrar, diga **por que ainda não foi explorada** — em geral é o
-dado mais informativo da linha.
-
-**Resultado negativo bem-feito.** Refutação pré-registrada revela a pergunta melhor com
-mais frequência do que confirmação. Ao fechar uma linha por critério de morte, a pergunta
-que sobrou é candidata natural a oportunidade.
-
-**Pergunta não óbvia.** Ao terminar uma tarefa com sinal positivo, force três perguntas que
-não sejam o próximo passo lógico, sendo ao menos uma de outro domínio. Prefira as que geram
-predição testável às filosóficas. Se as três saírem óbvias, o registro honesto é *"estou
-preso em padrões conhecidos"* — e isso também é informação sobre o estado da linha.
-
-**Disciplina do especulativo.** Especulação sem limite vira lixo e some. Cada item nasce com
-uma frase de hipótese, uma de por que pode funcionar e uma de teste mínimo. Não cabe nisso,
-não está pronto para virar oportunidade. Nenhuma especulação vira código sem decisão do
-dono.
-
-## 2. Tipagem — antes de qualquer coisa
-
-> Se o desfecho ideal for **uma edição em documento do projeto**, não é `pesquisa`.
-
-| tipo | o que é | quem resolve |
-|---|---|---|
-| `pesquisa` | pergunta sobre o objeto de estudo | `planejador` decide virar tarefa |
-| `defeito` | erro em ferramenta, schema, norma ou processo | `planejador` decide; correção é de quem tem permissão |
-| `registro` | classificação errada, escopo inflado, enunciado sem incerteza | corrige-se pelo rito do artefato afetado |
-
-Fila que mistura tipos gasta o decisor no tipo errado: ele abre esperando uma pergunta de
-pesquisa e encontra um bug de parser.
-
-## 3. Identidade — alocação sem colisão
-
-IDs são `OP-NNN`, alocados **exclusivamente** por
-`node research/ferramentas/oportunidades.js criar`. A ferramenta reserva o número com
-lockfile exclusivo e grava em `research/oportunidades/RESERVAS.jsonl` antes de escrever o
-documento.
-
-**É proibido escolher o ID lendo o maior e somando 1.** Dois autores simultâneos leem o
-mesmo maior e produzem o mesmo número — isso já aconteceu e custou um dia de trabalho.
-A regra não é "reler antes de gravar"; é **não alocar à mão**.
-
-## 4. Registro
-
-Cada oportunidade é um documento `investigacao.oportunidade` em
-`research/oportunidades/OP-NNN-<slug>.md`, conforme
-[[research/schemas/oportunidade.schema.md]].
-
-Campos que carregam decisão: `tipo`, `estado`, `origem`. `origem` nomeia a tarefa e o
-artefato onde a oportunidade apareceu — sem isso ela vira folclore em três semanas.
-
-## 5. Estados
-
-`aberta → aceita → em_tarefa → encerrada`, `aceita → encerrada`, `em_tarefa → sem_desfecho`, e
-`aberta → recusada`.
-
-- **`aceita`** e **`recusada`** são decisões do `planejador` (`DEC-004`), tomadas com
-  critério declarado. O dono pode reverter qualquer uma, e não é esperado para nenhuma;
-- **`recusada` exige motivo escrito.** Recusar é legítimo e não precisa de justificativa
-  elaborada — mas **silêncio não é recusa**. Item parado sem decisão trava a fila e é
-  exatamente o que a retrospectiva vai cobrar;
-- **`encerrada`** exige apontar o que a resolveu.
-- **`aceita → encerrada` é ato do `revisor-integrador`, e de nenhum outro papel.** Vale para
-  oportunidade aceita que um artefato já resolveu sem que ela fosse origem `em_tarefa` de
-  tarefa. Exige três provas, escritas no papel
-  ([[research/governanca/papeis/revisor-integrador.md]] §1, depois do item 10): o artefato
-  existe no repositório no instante do ato; o `--motivo` nomeia o comando que reconfere ali o
-  critério da própria oportunidade e a saída dele; e quem encerra não produziu o artefato. Não
-  vale para oportunidade cuja tarefa derivada esteja em curso, nem quando o critério só foi
-  satisfeito por leitura. Não cria `aceita → recusada`: esse rótulo segue sem decisão.
-
-### `sem_desfecho` — a saída de `em_tarefa` (`DEC-006`)
-
-Até 2026-09-07 `em_tarefa` tinha entrada automática e **nenhuma saída**: quando a tarefa
-derivada chegava a estado terminal, nada movia a oportunidade, e o rótulo passava a mentir para
-a triagem seguinte. Medido em `T-167`: **25 oportunidades** nessa situação, **24** com tarefa
-`concluida`. `DEC-006` decidiu que essa oportunidade ganha estado próprio.
-
-- **o que `sem_desfecho` afirma:** nada resolveu esta oportunidade, e não há tarefa a caminho
-  nem em curso. **Nada além disso** — não afirma que a oportunidade esteja errada, morta ou
-  recusada, nem que não deva ser refeita;
-- **`sem_desfecho` exige nomear a tarefa** que terminou sem resolver, como `recusada` exige
-  motivo e `encerrada` exige artefato. Sem o `T-NNN` o rótulo seria afirmação sem referente,
-  que é o mesmo defeito de `em_tarefa` sem tarefa. **A exigência é o rastro do próprio ato** — a
-  entrada do `.log.md` com origem `oportunidades.js sem-desfecho` nomeando a tarefa —, e não uma
-  citação solta no corpo: `node research/tarefas/T-170/outbox/codigo/medir-guarda-sem-desfecho.js`
-  mediu em 2026-09-07T19:04:32-03:00 que a versão frouxa da regra era satisfeita por acidente por
-  `{"total":663,"passariam_guarda_antiga":636,"pct_antiga":"95.9"}`, contra
-  `"passariam_guarda_nova":0` pelo rastro;
-- **a entrada é ato com rastro, não edição à mão:**
-  `node research/ferramentas/oportunidades.js sem-desfecho --id OP-NNN --tarefa T-NNN --motivo "<o que a tarefa respondeu, e por que isso não resolve a OP>"`.
-  O comando escreve o `estado` e a linha de histórico no mesmo ato, e recusa se a tarefa não
-  estiver `concluida` ou se a oportunidade não estiver em `em_tarefa`;
-- **quem move, e em que ponto do rito:** é ato de **quem conclui a tarefa** — o
-  `revisor-integrador`, ao atestar a conformidade (`em_conformidade → concluida`). É o único
-  ator que lê a outbox da tarefa e a oportunidade de origem no mesmo passo, e é o último ponto
-  do rito em que alguém está olhando para o par. **Não há gancho automático**, e a razão está
-  em `DEC-006` §6d/§6e: qualquer gancho depende do vínculo OP→tarefa, que hoje alcança 20 de 29
-  pares, e fazer `tarefas.js` escrever em `research/oportunidades/` seria acoplamento novo —
-  hoje ela só lê de lá. As duas coisas seguem decisão aberta do dono;
-- **`sem_desfecho` não volta sozinha para a fila.** A triagem do `planejador` só serve `aberta`
-  e `aceita` (`research/ferramentas/planejar.js`), e é isso que mantém a oportunidade fora do
-  laço de recriação. Reabrir é ato explícito de quem reabre, com motivo escrito;
-- **`sem_desfecho` continua prendendo tarefa bloqueada.** Para o degrau das bloqueadas do
-  despertar, só `encerrada` e `recusada` derrubam a causa. Nada resolveu a oportunidade, então o
-  obstáculo continua de pé — o que muda é que não há tarefa a esperar;
-- **faixa `falhou`/`cancelada`: em aberto.** `DEC-006` respondeu a faixa `concluida` e só ela, e
-  §6b deixou as outras duas explicitamente por decidir. Enquanto não houver decisão do dono, a
-  oportunidade cuja tarefa **falhou** ou foi **cancelada** fica como está, e o comando acima
-  recusa movê-la nomeando esta lacuna.
-
-## 6. Projeção
-
-A fila legível é gerada por `node research/ferramentas/oportunidades.js fila` em
-`research/projecoes/fila-oportunidades.md`. É **projeção**: regenerável, nunca editada à
-mão, nunca fonte. Divergência entre a projeção e os documentos é defeito da projeção.
-
-## 7. Duplicata
-
-Antes de criar, a ferramenta exige uma busca e registra o que foi buscado. Oportunidade
-que já existe recebe **evidência nova na mesma linha** — não uma segunda linha. Duas
-entradas para o mesmo item dividem a atenção do decisor e nenhuma das duas parece urgente.
-
 ## research/schemas/oportunidade.schema.md
 
 ---
@@ -5504,14 +4536,14 @@ tipo_documento: governanca.norma
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-10
-atualizado_em: 2026-08-10
+atualizado_em: 2026-12-09
 ---
 
 # Schema canônico de oportunidade
 
 Aplicável a `tipo_documento: investigacao.oportunidade`, em
 `research/oportunidades/OP-NNN-<slug>.md`. Protocolo em
-[[research/governanca/protocolos/oportunidades.md]].
+[[research/governanca/FLUXO.md]] §7.
 
 ## Front matter obrigatório
 
@@ -5522,7 +4554,7 @@ tipo_documento: investigacao.oportunidade
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: <pesquisa|defeito|registro>
-estado: <aberta|aceita|em_tarefa|sem_desfecho|recusada|encerrada>
+estado: <aberta|aceita|em_tarefa|sem_desfecho|recusada|arquivada|encerrada>
 origem: <tarefa, artefato ou processo onde apareceu>
 criado_em: <ISO-8601>
 atualizado_em: <ISO-8601>
@@ -5536,7 +4568,7 @@ atualizado_em: <ISO-8601>
 - `## Custo estimado` — ordem de grandeza, e o que a torna cara;
 - `## Critério de morte` — o que a descarta. Obrigatório em `tipo: pesquisa`;
 - `## Busca de duplicata` — o que foi buscado e o que foi encontrado;
-- `## Decisão` — preenchido pelo dono: `aceita` ou `recusada`, com motivo e data.
+- `## Decisão` — preenchido pelo dono: `aceita` ou `recusada`, com motivo e data; e pelo `planejador`, no ato `arquivar`, o motivo de `arquivada`.
 
 ## Regras
 
@@ -5545,6 +4577,7 @@ atualizado_em: <ISO-8601>
 - `estado: recusada` exige motivo na seção `## Decisão`. Recusa sem motivo é indistinguível
   de esquecimento, e é o esquecimento que trava a fila;
 - `estado: encerrada` exige apontar o artefato que a resolveu;
+- `estado: arquivada` (`DEC-016`) exige motivo na seção `## Decisão`, e o comentário HTML do template **não conta**: a seção intocada reprova. O rótulo afirma isto: o **alvo ou a premissa** da oportunidade deixou de existir ou foi superado, e **nada a resolveu e ninguém a recusou**. Difere de `recusada` (decisão do planejador sobre oportunidade `aberta`, nunca trabalhada), de `encerrada` (há artefato que resolveu) e de `sem_desfecho` (a tarefa a caminho terminou sem resolver). É **terminal**: a única aresta de entrada é `aceita -> arquivada`, pelo comando `oportunidades.js arquivar` (`--papel planejador`, `--motivo` com o que mudou e o comando que prova, mínimo 20 caracteres), que grava estado, `atualizado_em`, a seção `## Decisão` e a entrada do `.log.md` com origem `oportunidades.js arquivar` no mesmo ato; não há aresta `arquivada -> *`. O validador cobra o **motivo escrito**, e **não** cobra o rastro do ato no `.log.md` (diferente de `sem_desfecho`): documento posto em `arquivada` à mão com a seção preenchida passa, e essa lacuna está declarada em `T-327`;
 - `estado: sem_desfecho` (`DEC-006`) exige nomear a **tarefa** (`T-NNN`) que terminou sem
   resolver a oportunidade **no rastro do próprio ato**: a entrada do `.log.md` companheiro com
   origem `oportunidades.js sem-desfecho`, que o comando escreve no mesmo passo em que grava o
@@ -5570,6 +4603,7 @@ atualizado_em: <ISO-8601>
 | `id` casa com o nome do arquivo e com a reserva em `RESERVAS.jsonl` | erro de validação |
 | `tipo` e `estado` em valores canônicos | erro de validação |
 | `recusada` sem motivo em `## Decisão` | erro de validação |
+| `arquivada` sem motivo em `## Decisão` (comentário HTML do template não conta) | erro de validação |
 | `sem_desfecho` sem a entrada de histórico do ato (`origem` `sem-desfecho`) nomeando a tarefa | erro de validação |
 | `tipo: pesquisa` sem `## Critério de morte` | erro de validação |
 
@@ -5621,6 +4655,10 @@ const crypto = require("node:crypto");
 
 const RAIZ = path.resolve(__dirname, "..", "..");
 const piloto = require(path.join(RAIZ, "research/ferramentas/rag-piloto.js"));
+// T-328: a copia preservada do legado mora em `fontes/fontes-legadas` (morada anterior: `fontes-legadas`, numa arvore ainda nao
+// movida). A lista abaixo usa a que EXISTE: `visitar` ignora diretorio ausente em silencio, e a raiz errada tiraria o legado do indice.
+const { RAIZES_PRESERVADAS } = require(path.join(RAIZ, "lib/legado.js"));
+const RAIZ_PRESERVADA = RAIZES_PRESERVADAS.find((r) => fs.existsSync(path.join(RAIZ, ...r.split("/")))) || RAIZES_PRESERVADAS[0];
 
 const DIRETORIO_INDICE = path.join(RAIZ, ".rag");
 const MODELO = process.env.RAG_EMBED_MODEL || "qwen3-embedding:0.6b";
@@ -5641,7 +4679,7 @@ const DIRETORIOS = [
   // o corpus de precedencia, que e o objeto de OP-602
   "research/evidencias", "research/oportunidades", "research/revisoes",
   "research/labs", "research/entregas", "research/zeladoria", "research/projecoes",
-  "research/migracao", "research/contexto", "artigos", "fontes-legadas",
+  "research/migracao", "research/contexto", "artigos", RAIZ_PRESERVADA,
 ];
 // `research/linhagens` FICA DE FORA, e ISTO RESPONDE A PERGUNTA QUE OP-602 DECLAROU NAO
 // PODER RESPONDER ("incluir ou nao research/linhagens (1.096) e decisao com dado que eu nao
@@ -6308,6 +5346,9 @@ module.exports = { buscar, criarChunks, fundirRankings, idsEm, indexar, listarAr
 const crypto = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
+// T-328: as origens legadas moram em `fontes/fontes-legadas/`; linha de ledger que ainda diz `fontes-legadas/...`
+// resolve por compatibilidade (lib/legado.js), sem reescrever a linha.
+const { resolverCompat } = require("../../lib/legado.js");
 
 const PHASES = new Set([
   "legado",
@@ -6440,7 +5481,9 @@ function validateOwnership(manifest, projectRoot, options = {}) {
     }
     if (record.origem_legada && record.hash_legado) {
       try {
-        const legacy = resolveInside(projectRoot, record.origem_legada.replace(/`/g, ""));
+        const origem = record.origem_legada.replace(/`/g, "");
+        let legacy = resolveInside(projectRoot, origem);
+        if (!fs.existsSync(legacy)) legacy = resolveInside(projectRoot, resolverCompat(projectRoot, origem).relativo);
         if (!fs.existsSync(legacy)) issues.push(`${prefix}: origem legada nao existe`);
         else if (sha256File(legacy) !== record.hash_legado) {
           const message = `${prefix}: origem legada mudou depois do hash registrado`;
@@ -6485,6 +5528,235 @@ if (require.main === module) {
     process.exit(1);
   }
 }
+
+## lib/legado.js
+
+#!/usr/bin/env node
+// research-meta
+// id: research.lib.legado
+// tipo_documento: evidencia.codigo
+// estado_documental: ativo
+// autoria: Guilherme Farias Lima
+// criado_em: 2026-08-21
+// atualizado_em: 2026-08-28
+"use strict";
+
+// Onde mora o legado, hoje.
+//
+// O commit 425706c renomeou `obsidian/` para `legacy/` em 2026-08-18 — 3695 arquivos, rename
+// puro. `montar-contexto.js` foi atualizado no mesmo commit; `migrar.js`, `projetar.js` e
+// `auditar-escala.js` nao foram, e as tres passaram a abortar com `ENOENT` na primeira
+// leitura. Medido em 2026-08-21 (`OP-317`): `research/projecoes/index.md` estava congelado
+// desde 15/ago declarando "Contestados: 3" enquanto os tres pareceres tinham sido resolvidos,
+// e `migrar.js prepare-claim` nao conseguia preparar entidade nenhuma.
+//
+// A licao do conserto anterior e por que este arquivo existe: quem escreveu `"obsidian"` tres
+// vezes em tres arquivos pagou o rename tres vezes, e uma dessas vezes ninguem pagou. O nome
+// da raiz passa a ser resolvido num lugar so.
+//
+// Mora em `lib/` e nao em `research/ferramentas/` porque as duas camadas precisam dele: a
+// varredura de 21/ago mostrou `brain.js` e `server.js` lendo do caminho antigo, e ferramenta
+// de pesquisa nao e dependencia legitima da aplicacao. `lib/registry-parser.js` ja e
+// compartilhado assim, e as ferramentas de `research/` o alcancam por `../../lib/`.
+//
+// Os DOIS prefixos continuam validos, e nao por nostalgia: bundles congelados guardam copias
+// sob o caminho antigo, e registro historico datado nao se reescreve (`AGENTS.md` §2.4). A
+// ordem da lista e a ordem de preferencia — `legacy/` primeiro porque e onde o legado esta.
+//
+// O que este modulo NAO faz: nao normaliza o rotulo `origem_atual: obsidian` de
+// `propriedade.md`, nem o `source: "obsidian"` das projecoes. Esses dois sao VALOR DE ENUM
+// com o sentido "o lado legado", nao caminho, e trocar por `legacy` mudaria o vocabulario do
+// ledger sem que nenhuma leitura pedisse. `montar-contexto.js` faz a mesma distincao desde o
+// dia do rename.
+
+const fs = require("node:fs");
+const path = require("node:path");
+
+// T-328 (pedido do dono, 2026-12-09): as oito raizes de fonte (`fontes-legadas/` e as `fontes-tNNN/`)
+// deixaram a raiz do repositorio e moram sob `fontes/`, com o nome interno preservado:
+// `fontes/fontes-legadas/`, `fontes/fontes-t225/` ... O nome interno preservado e o ponto: toda
+// citacao historica `fontes-legadas/x` ou `fontes-tNNN/x` e SUFIXO do caminho novo, e por isso a
+// compatibilidade se escreve em UM lugar so, aqui, sem reescrever registro datado (`AGENTS.md`
+// §2.4). A regra e `resolverCompat`: o caminho como esta escrito; se nao existe e e do padrao
+// antigo, o mesmo caminho com o prefixo `fontes/`.
+//
+// O que cada lado faz:
+//  - LER por compatibilidade (wikilink, `origem_legada` do ledger, caminho de manifesto): aceita o
+//    nome antigo e o novo. Nao ha reescrita das linhas existentes do ledger.
+//  - GRAVAR (`relativoLegado`, `raizDuravel`): grava o caminho NOVO quando o arquivo esta la.
+//  - CRIAR ou RECONHECER raiz de copia congelada: so o padrao `fontes/fontes-tNNN/`
+//    (`RAIZ_COPIA_CONGELADA`, regex ancorada). `fontes/<outra-coisa>/` e recusado, e a pasta
+//    `fontes-tNNN/` na raiz do projeto deixa de ser reconhecida (e `validar.js` a acusa).
+//
+// NAO cobre (declarado em `research/tarefas/T-328/outbox/resultado.md`): comando de shell e script que
+// montam o caminho antigo por conta propria (`node x.js fontes-t225/...`, `path.join(root,
+// "fontes-t225")`) — compatibilidade vale para quem passa por esta funcao, nao para quem concatena;
+// caminho com caixa diferente (`Fontes-Legadas/`) nao casa o padrao; e citacao relativa (`../fontes-...`).
+
+// Nomes LOGICOS das raizes legadas, na ordem de preferencia. `legacy` primeiro porque e onde o legado
+// estaria; `fontes-legadas` e a copia preservada das 547 origens declaradas.
+const NOMES_LEGADOS = ["legacy", "obsidian", "fontes-legadas"];
+
+// Onde cada nome logico pode estar em disco, do mais novo para o mais antigo. `fontes-legadas`
+// tem duas moradas: `fontes/fontes-legadas` (vigente) e `fontes-legadas` (anterior a T-328).
+const MORADAS = {
+  legacy: ["legacy"],
+  obsidian: ["obsidian"],
+  "fontes-legadas": ["fontes/fontes-legadas", "fontes-legadas"],
+};
+
+// A ORDEM importa e nao pode ser invertida (e ja era assim antes de T-328): a copia preservada contem apenas as
+// origens DECLARADAS no manifesto, nao a arvore legada inteira. Promove-la enquanto `legacy/` existe encolheria
+// silenciosamente o que varreduras recursivas enxergam; por isso ela entra por ULTIMO, e a morada nova
+// (`fontes/fontes-legadas`) antes da antiga, que so existe numa arvore ainda nao movida.
+// Lista plana das moradas candidatas, na ordem de preferencia de `raizLegada`. `legacy/` e `obsidian/`
+// nao existem mais; ficam porque a regra de `AGENTS.md` §4 manda tratar raiz ausente como nao resolvida,
+// nao como erro.
+const RAIZES = ["legacy", "obsidian", "fontes/fontes-legadas", "fontes-legadas"];
+
+// As moradas da copia PRESERVADA (parcial: so as origens declaradas), para quem precisa saber se a raiz
+// que respondeu e a arvore inteira (`brain.js`, `auditar-escala.js`).
+const RAIZES_PRESERVADAS = ["fontes/fontes-legadas", "fontes-legadas"];
+
+// Padrao do NOME ANTIGO de raiz de fonte: `fontes-legadas` ou `fontes-tNNN`, ancorado, minusculo. E o
+// unico que a compatibilidade completa com o prefixo `fontes/`.
+const CITACAO_ANTIGA = /^(?:fontes-legadas|fontes-t\d+)(?:\/|$)/;
+
+// Padrao NOVO de raiz de copia congelada, ancorado: so `fontes/fontes-tNNN`, minusculo (FLUXO.md §10).
+const NOME_COPIA_CONGELADA = /^fontes-t\d+$/;
+const RAIZ_COPIA_CONGELADA = /^fontes\/fontes-t\d+$/;
+
+// `fontes/<nome>` com nome conhecido: o que pode existir como filho direto de `fontes/`.
+function nomeDeRaizDeFonte(nome) {
+  return nome === "fontes-legadas" || NOME_COPIA_CONGELADA.test(nome);
+}
+
+const comBarras = (valor) => String(valor).replace(/\\/g, "/");
+
+// Tira o prefixo `fontes/` quando vem antes de uma raiz de fonte: o NOME CANONICO usado para comparar
+// citacao antiga e nova (`fontes/fontes-legadas/x` -> `fontes-legadas/x`). Nao toca em mais nada.
+function nomeCanonico(relativo) {
+  const r = comBarras(relativo);
+  const m = r.match(/^fontes\/((?:fontes-legadas|fontes-t\d+)(?:\/.*)?)$/);
+  return m ? m[1] : r;
+}
+
+// A regra de compatibilidade. Devolve `{ relativo, absoluto, compat }`: o caminho como esta escrito se
+// existe; senao, se e do padrao antigo, o caminho com prefixo `fontes/` se ESSE existe (`compat: true`);
+// senao o pedido intacto (quem chamou decide o que fazer com inexistente). Nao aceita `..`, caminho
+// absoluto nem caixa diferente, e nunca devolve caminho fora de `projectRoot`.
+function resolverCompat(projectRoot, relativo) {
+  const rel = comBarras(relativo).replace(/^\.\//, "");
+  const intacto = { relativo: rel, absoluto: path.join(projectRoot, ...rel.split("/")), compat: false };
+  if (!rel || path.isAbsolute(rel) || rel.split("/").some((parte) => parte === "..")) return intacto;
+  if (fs.existsSync(intacto.absoluto)) return intacto;
+  if (!CITACAO_ANTIGA.test(rel)) return intacto;
+  const novo = `fontes/${rel.replace(/\/$/, "")}`;
+  const absoluto = path.join(projectRoot, ...novo.split("/"));
+  return fs.existsSync(absoluto) ? { relativo: novo, absoluto, compat: true } : intacto;
+}
+
+// Partes de um caminho sob raiz legada, aceitando as DUAS formas de `fontes-legadas`:
+// `fontes-legadas/x` e `fontes/fontes-legadas/x`. `root` e o nome LOGICO.
+function partesLegadas(relativo) {
+  const partes = comBarras(relativo).split("/");
+  const inicio = partes[0] === "fontes" && partes[1] === "fontes-legadas" ? 1 : 0;
+  const root = partes[inicio];
+  const cauda = partes.slice(inicio + 1);
+  return NOMES_LEGADOS.includes(root) && cauda.length ? { root, tail: cauda.join("/") } : null;
+}
+
+// Caminhos candidatos, em ordem, para um pedido sob raiz legada: o pedido como escrito; as outras moradas
+// do mesmo nome logico; depois as outras raizes (a ordem que `resolverAliasLegado` ja tinha).
+function candidatosLegados(relativo) {
+  const p = partesLegadas(relativo);
+  if (!p) return [];
+  const escrito = comBarras(relativo);
+  const mesmas = MORADAS[p.root].map((m) => `${m}/${p.tail}`);
+  const outras = NOMES_LEGADOS.filter((n) => n !== p.root).flatMap((n) => MORADAS[n]).map((m) => `${m}/${p.tail}`);
+  return [...new Set([escrito, ...mesmas, ...outras])];
+}
+
+// A raiz que existe em disco. Sem nenhuma delas, devolve a preferida: quem chamar vai falhar
+// ao ler, e falhar apontando para `legacy/` diz a verdade sobre o que se esperava encontrar.
+function raizLegada(projectRoot) {
+  return RAIZES.find((raiz) => fs.existsSync(path.join(projectRoot, ...raiz.split("/")))) || RAIZES[0];
+}
+
+// Caminho absoluto dentro do legado: caminhoLegado(root, "brain", "REGISTRY.md").
+function caminhoLegado(projectRoot, ...partes) {
+  return path.join(projectRoot, ...raizLegada(projectRoot).split("/"), ...partes);
+}
+
+// A raiz DURAVEL de um arquivo especifico: a que vai continuar existindo depois de `legacy/`
+// ser excluida. Preferencia pela copia preservada **quando aquele arquivo esta la** — e nao
+// pela raiz em geral, porque a copia guarda so as origens DECLARADAS no manifesto. Caminho que
+// nao tem copia continua apontando para a raiz viva, que e a verdade sobre onde ele mora.
+//
+// Existe por causa de uma armadilha de sequenciamento que uma revisao adversarial mediu em
+// 2026-08-26: `relativoLegado` devolvia `legacy/brain/REGISTRY.md` enquanto a pasta existisse,
+// e `migrar.js` grava esse valor em `origem_legada` no manifesto. Qualquer
+// `migrar.js prepare-claim` rodado ANTES da exclusao plantava uma linha que `propriedade.js`
+// reprovaria no dia seguinte com `origem legada nao existe` — derrubando o preflight inteiro.
+// As 630 linhas ja existentes apontam 100% para `fontes-legadas/`; a armadilha era so para as
+// linhas novas.
+//
+// T-328: a morada vigente e `fontes/fontes-legadas`; a anterior (`fontes-legadas`) so responde
+// numa arvore ainda nao movida. As linhas JA gravadas no ledger com o nome antigo nao sao
+// reescritas: `resolverCompat` as resolve.
+function raizDuravel(projectRoot, ...partes) {
+  if (partes.length) {
+    for (const preservada of RAIZES_PRESERVADAS) {
+      if (fs.existsSync(path.join(projectRoot, ...preservada.split("/"), ...partes))) return preservada;
+    }
+  }
+  return raizLegada(projectRoot);
+}
+
+// O mesmo, em forma relativa com barras normais — que e como o ledger e os dossies gravam.
+// Grava a raiz DURAVEL de proposito: valor persistido tem de sobreviver a exclusao de
+// `legacy/`. Quem quer saber onde o arquivo esta AGORA usa `caminhoLegado`, que continua
+// resolvendo pela raiz viva.
+function relativoLegado(projectRoot, ...partes) {
+  return [raizDuravel(projectRoot, ...partes), ...partes].join("/");
+}
+
+// Raizes de copia congelada existentes em disco, no padrao NOVO e so nele: `fontes/fontes-tNNN`.
+// Devolve caminhos absolutos ordenados. `fontes/<outra-coisa>` nao entra.
+function raizesDeCopiaCongelada(projectRoot) {
+  const base = path.join(projectRoot, "fontes");
+  if (!fs.existsSync(base)) return [];
+  return fs.readdirSync(base, { withFileTypes: true })
+    .filter((e) => e.isDirectory() && NOME_COPIA_CONGELADA.test(e.name))
+    .map((e) => path.join(base, e.name))
+    .sort();
+}
+
+// O que esta FORA do padrao em relacao a `fontes/`: filhos de `fontes/` que nao sao `fontes-legadas` nem
+// `fontes-tNNN` (arquivo ou pasta) e pastas `fontes-tNNN` na raiz do projeto (lugar antigo, que nao e
+// mais reconhecido). `fontes-legadas/` na raiz NAO entra: a arvore ainda nao movida continua legivel
+// por compatibilidade, e a fase `legado` da propriedade nao depende do lugar.
+function foraDoPadraoDeFontes(projectRoot) {
+  const achados = [];
+  const base = path.join(projectRoot, "fontes");
+  if (fs.existsSync(base)) {
+    for (const e of fs.readdirSync(base, { withFileTypes: true })) {
+      if (!(e.isDirectory() && nomeDeRaizDeFonte(e.name))) achados.push({ caminho: `fontes/${e.name}`, motivo: "fora do padrao: so fontes/fontes-legadas/ e fontes/fontes-tNNN/ existem sob fontes/" });
+    }
+  }
+  if (fs.existsSync(projectRoot)) {
+    for (const e of fs.readdirSync(projectRoot, { withFileTypes: true })) {
+      if (e.isDirectory() && NOME_COPIA_CONGELADA.test(e.name)) achados.push({ caminho: e.name, motivo: `raiz de copia congelada no lugar antigo; o caminho vigente e fontes/${e.name}/` });
+    }
+  }
+  return achados;
+}
+
+module.exports = {
+  CITACAO_ANTIGA, NOME_COPIA_CONGELADA, NOMES_LEGADOS, RAIZ_COPIA_CONGELADA, RAIZES, RAIZES_PRESERVADAS,
+  candidatosLegados, caminhoLegado, foraDoPadraoDeFontes, nomeCanonico, nomeDeRaizDeFonte, partesLegadas,
+  raizDuravel, raizLegada, raizesDeCopiaCongelada, relativoLegado, resolverCompat,
+};
 
 ## research/tarefas/T-151/outbox/codigo/censo-de-duplicacao.js
 
@@ -7585,10 +6857,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-155
 ator: agente-3
 severidade: bloqueante
-estado: aberta
+estado: resolvida
 origem: revisao de merito, faixa em_revisao
 criado_em: 2026-09-15T12:56:13-03:00
-atualizado_em: 2026-09-15T12:56:13-03:00
+atualizado_em: 2026-10-05T23:36:19-03:00
 ---
 
 # RC-T-155 — deduplicarChunks descarta o sobrevivente escolhido por fase quando um terceiro duplicata coincidente existe no grupo
@@ -7987,8 +7259,225 @@ autoria: Guilherme Farias Lima
 gerado_por: agente-cientifico
 tarefa_id: T-155
 criado_em: 2026-09-15
-atualizado_em: 2026-09-15
+atualizado_em: 2026-10-06
 ---
+
+# T-155 — reentrega de 2026-10-06 (conserto de RC-T-155 / OP-738)
+
+Esta seção é a reentrega pedida pelo reescopo do diretor (evento 000010) depois do parecer
+bloqueante `RC-T-155`. Quem executou: `agente-4`, que montou o bundle
+`bundle:c2fbfaf5-01e4-40fb-aa14-01dafaa6721b`. O texto da entrega de 2026-09-15 fica
+**preservado sem edição** abaixo, em "Registro da entrega de 2026-09-15". A correção da seção 4
+dele está na errata R.6.
+
+## R.0 Classificação
+
+**Estado de execução: `inconclusivo`.** Rigor alcançado: **R1**. É uma medição determinística
+sobre o corpus vivo, sem rede, com geradores publicados e `git_head` declarado. Os autotestes
+sintéticos também são determinísticos.
+
+O motivo do `inconclusivo` é este, e ele foi medido, não suposto: **os três critérios
+pré-registrados para esta reentrega não são satisfeitos ao mesmo tempo por nenhuma das duas
+variantes medidas.** Os três são: os critérios de morte 1 e 2 da `tarefa.md` e o critério de
+OP-738.
+
+| critério pré-registrado | variante A (adotada: 1 sobrevivente por digest) | variante B (medida e não adotada: todos os lados autoritativos) |
+|---|---|---|
+| tarefa, morte 1: redução ≥ 30 % | **passou**: 30,5 % (`reducao_pct`) | **falhou**: 28,8 % (`reducao_de_chunks_fracao` 0,28753…) |
+| tarefa, morte 2: nenhuma `migrada` aponta para `fontes-legadas` | **passou**, por vacuidade no ledger real. No contrafactual "tudo migrado", 0 decisões têm sobrevivente em `fontes-legadas` | passou nas mesmas condições (0 e 0) |
+| OP-738: nenhum grupo com decisão de fase cujo `mantido` declarado não seja o sobrevivente real | **falhou na leitura literal**: 253 grupos e 555 decisões. Todos são grupos de conflito entre entidades, e 0 grupos têm sobrevivente alheio | **passou**: 0 e 0 |
+
+Fontes: `outbox/tabelas/medir-dedup-t155.json` (variante A, linha "morte 1"),
+`outbox/tabelas/instrumentacao-depois.json` (variante A) e
+`outbox/tabelas/instrumentacao-variante-b.json` (variante B). Todos foram gerados no
+`git_head f94518939caff13e9a98db6975f7e2f543d78cf9` pelos comandos da seção R.3.
+
+Este resultado não escolhe qual critério governa. Essa é uma decisão de escopo, que cabe ao
+`revisor-critico` e ao `diretor`. A seção R.4 dá o porquê de a variante A estar em
+`indexar-corpus.js`. `inconclusivo` aqui não é `erro`: os instrumentos se verificaram
+(autotestes da seção R.2) e mediram o que prometiam.
+
+## R.1 Hipótese, predição e critérios (escritos antes de rodar o conserto)
+
+- **Hipótese:** se `deduplicarChunks` escolher o sobrevivente de um grupo com decisão de fase
+  entre os lados autoritativos decididos, e não `restantes[0]`, então desaparece o defeito
+  de RC-T-155, em que um terceiro arquivo alheio a `propriedade.md` sobrevive no lugar dos
+  dois lados da entidade. A razão: com essa regra, `restantes[0]` só é consultado quando
+  não há decisão de fase.
+- **Predição:** a instrumentação de RC-T-155 cai a zero no corpus real, e a contagem de
+  chunks não muda (continua 1 sobrevivente por digest).
+- **Critério de morte do conserto (OP-738):** falha se restar qualquer grupo com decisão de fase
+  cujo `mantido` declarado não seja o sobrevivente real.
+- **Refutação pedida pelas instruções (item e):** medir grupos em que decisões de entidades
+  distintas escolhem `ladoAutoritativo` diferentes, e declarar o que o código faz com eles.
+
+A predição falhou em parte, e a refutação do item (e) mostrou por quê (seção R.3).
+
+## R.2 Ground truth: autotestes sintéticos, rodados antes do corpus real
+
+`instrumentar-sobrevivente-t155.js` roda três grupos sintéticos contra cada cópia antes de ler
+o corpus. O resultado aparece em `por_copia.*.autoteste_sintetico` de cada tabela.
+
+| caso | esperado | antes (cópias congeladas) | variante A | variante B |
+|---|---|---|---|---|
+| 1, RC-T-155: trio alheio + legado + destino, fase `validada` | sobrevive `fontes-legadas/x.md` | **falhou**: sobrevive `a/alheio.md` | passou | passou |
+| 2, morte 2: mesmo trio, entidade `migrada` | sobrevive `research/linhagens/x.md` | **falhou**: sobrevive `a/alheio.md` | passou | passou |
+| 3, conflito: o mesmo texto é par de E2 (`validada`) e E3 (`migrada`) | variante A: sobrevive o lado `research/` de E3 | sobrevive `a/alheio.md` | passou: `research/linhagens/e3.md` | 2 sobreviventes: `fontes-legadas/e2.md` e `research/linhagens/e3.md` |
+
+O caso 2 reproduz em dado sintético a violação do critério 2 que RC-T-155 previu. A versão
+anterior mantém o arquivo alheio também quando a entidade está `migrada`.
+
+## R.3 Medição
+
+Comandos, todos sem rede, a partir da raiz do repositório:
+
+```
+node research/tarefas/T-155/outbox/codigo/instrumentar-sobrevivente-t155.js antes-do-conserto-copias-congeladas-no-bundle research/tarefas/T-155/bundle/arquivos/research/tarefas/T-155/outbox/codigo/indexar-corpus.js research/tarefas/T-155/bundle/arquivos/research/tarefas/T-155/outbox/codigo/medir-dedup-t155.js > research/tarefas/T-155/outbox/tabelas/instrumentacao-antes.json
+node research/tarefas/T-155/outbox/codigo/instrumentar-sobrevivente-t155.js depois-do-conserto-variante-a-adotada > research/tarefas/T-155/outbox/tabelas/instrumentacao-depois.json
+node research/tarefas/T-155/outbox/codigo/instrumentar-sobrevivente-t155.js variante-b-nao-adotada research/tarefas/T-155/outbox/codigo/variante-b-todos-autoritativos.js > research/tarefas/T-155/outbox/tabelas/instrumentacao-variante-b.json
+node research/tarefas/T-155/outbox/codigo/medir-dedup-t155.js > research/tarefas/T-155/outbox/tabelas/medir-dedup-t155.json
+```
+
+O "antes" usa as cópias **congeladas no bundle**, cujos `sha256` brutos são `57d3f409…` e
+`50b0bbc5…`. A instrumentação extrai `deduplicarChunks` delas com o extrator canônico.
+Universo comum às quatro corridas: 2.732 arquivos e 31.308 chunks brutos (`chunks_brutos`),
+com `propriedade.md` `sha256 c7a5753f…` (261 `preparada`, 374 `validada`, 0 `migrada`,
+segundo `entidades_por_fase`).
+
+| grandeza (por cópia; as duas cópias deram valores idênticos em cada corrida) | antes | variante A | variante B |
+|---|--:|--:|--:|
+| `chunks_depois` | 21.751 | 21.751 | 22.306 |
+| `reducao_de_chunks_fracao` | 0,3053 | 0,3053 | 0,2875 |
+| `grupos_com_duplicata` | 7.554 | 7.554 | 7.554 |
+| `decisoes_de_fase` | 7.964 | 7.964 | 7.964 |
+| `grupos_com_decisao_e_mais_de_um_restante` (condição de RC-T-155) | 279 | 279 | 279 |
+| `grupos_com_mantido_divergente_do_sobrevivente` | 264 | 253 | 0 |
+| `decisoes_com_mantido_divergente_do_sobrevivente` | 572 | 555 | 0 |
+| `grupos_com_decisao_cujo_sobrevivente_nao_e_nenhum_lado_autoritativo` (o defeito próprio de RC-T-155) | **17** | **0** | 0 |
+| `grupos_com_decisoes_de_mantidos_distintos` (conflito entre entidades) | 253 | 253 | 253 |
+| `decisoes_cujo_campo_sobrevivente_nao_sobreviveu` | n/a (sem campo) | 0 de 7.964 | n/a |
+| contrafactual "tudo migrado": `decisoes_com_algum_sobrevivente_do_grupo_em_fontes_legadas` | **252** (30 grupos) | **0** | 0 |
+| declaração `deduplicarChunks` idêntica entre as duas cópias (`copias_com_declaracao_byte_identica`) | **false** | true (`8bab1225…`) | n/a |
+
+O que a tabela mostra:
+
+1. **O defeito que RC-T-155 descreve foi consertado.** Em 17 grupos, o sobrevivente era um
+   terceiro arquivo alheio a `propriedade.md`, e na variante A esse número cai a 0. O exemplo
+   do parecer, `PSQ-PREPRINT-SCHOOF-M2`, agora sobrevive em
+   `fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md`, o lado
+   autoritativo da fase `validada`, e não mais em `artigos/_outros-do-legado/...`
+   (`exemplo_RC_T_155` nas duas tabelas). No contrafactual em que todas as entidades com par
+   viram `migrada`, a versão anterior deixaria 252 decisões (30 grupos) com o texto
+   sobrevivendo em `fontes-legadas/`. A variante A deixa 0. É a primeira vez que o critério 2
+   é exercitado contra o ramo `research` em dado do corpus, ainda que contrafactual (ver
+   OP-736).
+2. **O defeito é menor do que o parecer mediu, e não é o mesmo.** RC-T-155 atribuiu 279 grupos
+   e 583 decisões ao "terceiro alheio". Na leitura desta medição, 279 é a contagem da
+   **condição**: grupo com decisão e com mais de um restante. As divergências medidas antes do
+   conserto são 264 grupos e 572 decisões. Delas, **só 17 grupos** têm sobrevivente alheio. Os
+   outros 247 são grupos em que o mesmo texto é par de **várias entidades**, e o sobrevivente
+   é o lado autoritativo de uma delas. A diferença 583 × 572 está na mesma ordem da deriva do
+   corpus entre as corridas (29.597 × 31.308 chunks brutos). Esta medição não tem como separar
+   as duas causas, porque o parecer não publicou o instrumento dele.
+3. **A refutação do item (e) muda o critério.** Há 253 grupos em que decisões de entidades
+   distintas mantêm arquivos distintos. Um exemplo, em `exemplos_conflito_entre_decisoes`: um
+   único texto de chunk é par de 30 entidades de `padroes_nao_lineares`,
+   `uniformidade_tensorial_vaughan` e `ponte_mat_cs`. Com **um sobrevivente por digest**, que
+   é o objetivo da tarefa e o que o diretor pediu ("o sobrevivente deve ser **um** dos
+   `ladoAutoritativo`"), no máximo uma dessas decisões pode ter `mantido == sobrevivente`. O
+   critério literal de OP-738 é, portanto, **incompatível** com dedup por digest nesses 253
+   grupos. Um grupo chega a ter 153 mantidos distintos (`max_mantidos_distintos_num_grupo`), e a
+   soma de (mantidos distintos − 1) sobre os grupos é **555**
+   (`soma_sobre_grupos_de_mantidos_distintos_menos_1`). Esse é exatamente o número de
+   decisões divergentes na variante A e de chunks a mais na variante B: as duas medidas são o
+   mesmo conflito, visto de lados opostos. A variante B satisfaz o critério de OP-738
+   guardando o mesmo texto até 153 vezes, e isso custa 555 chunks: a redução cai de 30,5 % para 28,8 %, abaixo do limiar do critério de
+   morte 1.
+
+## R.4 O que foi feito no código, e por que a variante A
+
+- `outbox/codigo/indexar-corpus.js` e `outbox/codigo/medir-dedup-t155.js` recebem a mesma
+  declaração de `deduplicarChunks`, byte a byte (`sha256` da declaração extraída `8bab1225…`
+  nas duas, `copias_com_declaracao_byte_identica: true`). Com decisão de fase no grupo, o
+  único sobrevivente sai dos lados autoritativos decididos, nesta ordem: primeiro um lado
+  tornado autoritativo por `origem_atual === "research"`, para que o texto de entidade
+  `migrada` nunca sobreviva em `fontes-legadas/`; depois a ordem do grupo, que é alfabética.
+  Cada decisão ganha o campo **`sobrevivente`**, com o arquivo que de fato fica. Assim
+  `meta.dedup.decisoes_por_fase` deixa de mentir: quando `mantido !== sobrevivente`, a
+  diferença está escrita. Medido: 0 de 7.964 campos apontam para arquivo que não sobreviveu.
+  O meta ganha também `grupos_com_mais_de_um_autoritativo` (253).
+- Escolhi a variante A por três razões, e nenhuma delas é o resultado do critério 1:
+  1. é a regra que o evento 000010 descreve;
+  2. o objetivo da tarefa é "deduplicar o índice por digest";
+  3. o defeito demonstrado por RC-T-155 (sobrevivente alheio) cai a 0 nela.
+
+  A variante B fica em `outbox/codigo/variante-b-todos-autoritativos.js` para que a comparação
+  seja regenerável. Ela não é proposta para promoção.
+- `medir-dedup-t155.js` teve duas outras mudanças. (a) A partição "atribuível a linhagens"
+  passa a ler os sobreviventes reais da saída, em vez de supor `membros − 1`. (b) A observação
+  do critério 2 deixa de trazer "261 preparada, 374 validada" escrito à mão e passa a imprimir
+  a contagem lida de `propriedade.md`.
+- A divergência em relação ao pedido de OP-738 fica declarada aqui e no motivo da entrega,
+  como manda o papel (§9.1): o defeito demonstrado foi consertado, e o critério literal não é
+  atingível sem abandonar a deduplicação por digest.
+
+## R.5 Critérios de morte da tarefa, remedidos
+
+Fonte: `outbox/tabelas/medir-dedup-t155.json`, variante A, `git_head f9451893…`.
+
+- **Morte 1:** 31.308 → 21.751 chunks, redução de **30,5 %**, `passou: true`. A anomalia de
+  2026-09-15 continua e piorou com o corpus. Dos removidos, 574 vêm de grupos que não tocam
+  `research/linhagens`. A parte atribuível só a linhagens é **28,7 %**
+  (`reducao_pct_atribuivel_so_a_linhagens`), que **não** passaria sozinha. Em 2026-09-15 esse
+  valor era 30,2 %, com outro corpus (29.581 chunks). O número bruto passa por 0,5 ponto
+  percentual, e essa margem não é estável: depende do corpus vivo.
+- **Morte 2:** `violacoes: []`, por vacuidade (0 entidades `migrada`). O exercício
+  contrafactual da seção R.3 (item 1) é a única evidência de que o ramo `research` se comporta
+  como declarado.
+
+## R.6 Errata datada (2026-10-06) da seção 4 da entrega de 2026-09-15
+
+A frase *"a logica e simetrica em `origem_atual`, e o teste de codigo cobre os dois ramos"*
+**estava errada**. A entrega de 2026-09-15 não publicou teste de código para nenhum dos dois
+ramos. O autoteste do caso 2 (seção R.2) mostra que, em grupo com terceiro membro alheio, o
+ramo `migrada` daquela versão mantém o arquivo alheio, e não o `destino`.
+
+Também estava errada, na seção 3, a frase *"Uma comparacao byte a byte das duas copias ...
+confirma que divergem so em quebra de linha"*. Medido agora com o extrator canônico, as duas
+declarações tinham `sha256` distintos (`c98ca642…` × `b647d7e7…`). A divergência em quebra de
+linha é real, mas a frase não citava comando. Na reentrega elas são idênticas.
+
+O texto original fica como estava, abaixo.
+
+## R.7 Limitações
+
+- O corpus é vivo: todos os números valem para `git_head f9451893…` e o instante gravado em
+  cada JSON.
+- Nenhum índice real foi regenerado (sem Ollama), pela mesma razão da entrega anterior.
+  `indexar-corpus.js` da outbox não roda de dentro de `outbox/codigo/`, porque o `RAIZ` vem de
+  `__dirname`. A instrumentação mede a declaração extraída dele, não o módulo carregado.
+- O critério 2 segue sem caso real. O contrafactual troca `origem_atual` em memória e não
+  substitui a observação de uma migração de verdade (OP-736 continua aberta).
+- A escolha entre A e B, ou a reformulação do critério de OP-738 para "nenhum sobrevivente
+  alheio" ou "`sobrevivente` declarado verdadeiro" (ambos 0 na variante A), não é ato deste
+  papel.
+
+## R.8 Transferência
+
+**Sim.** A estrutura abstrata é esta: um critério de auditoria formulado por item ("cada
+decisão declara o que sobrevive") pode ser incompatível com uma operação de colapso por chave
+("um sobrevivente por digest") quando a mesma chave é compartilhada por vários itens. Essa
+incompatibilidade só aparece medindo a multiplicidade da chave, e não lendo a regra.
+
+A frente candidata é qualquer outra deduplicação por digest no fluxo, por exemplo um censo de
+bundles congelados. O custo de testar é baixo: uma contagem de grupos com decisões
+conflitantes. O risco de falsa analogia é o seguinte: aqui o conflito vem de boilerplate
+compartilhado entre entidades, e onde a chave for única por item o problema não existe.
+
+---
+
+# Registro da entrega de 2026-09-15 (preservado sem edição; errata em R.6)
+
 
 # T-155 — deduplicar o indice por digest e resolver o ponteiro pela fase declarada em `propriedade.md`
 
@@ -8223,7 +7712,7 @@ decididas: 2
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-09-05
-// atualizado_em: 2026-09-15
+// atualizado_em: 2026-10-06
 "use strict";
 
 // Gerador de indice semantico sobre o CORPUS DE PRECEDENCIA, sucessor de escopo (nao de
@@ -8375,11 +7864,16 @@ function indicesPropriedade(ownership) {
 //      a mesma regra de `authoritativePath` em `montar-contexto.js`). Isso e o que fecha a
 //      divida: para entidade em fase `migrada`, o ponteiro que sobra e o de `research/`, nunca
 //      o de `fontes-legadas`.
-//   2. o que sobrar do grupo depois do passo 1 (duplicata sem par de propriedade reconhecido —
-//      por exemplo, um cabecalho boilerplate repetido por coincidencia, ou duas entidades
-//      cujo texto de chunk colidiu por acaso) e deduplicado GENERICAMENTE: so o primeiro
-//      elemento, na ordem de `listarArquivos()` (que e ordem alfabetica de caminho, portanto
-//      deterministica), sobrevive.
+//   2. se o grupo teve ao menos uma decisao do passo 1, o UNICO sobrevivente do digest e
+//      escolhido entre os lados autoritativos decididos: primeiro um lado tornado autoritativo
+//      por `origem_atual === "research"`, depois a ordem do grupo. Ate 2026-10-06 sobrevivia
+//      `restantes[0]`, que em grupo de 3+ membros podia ser um terceiro arquivo alheio a
+//      `propriedade.md` (RC-T-155, OP-738). Cada decisao grava em `sobrevivente` o arquivo
+//      que de fato fica: quando o mesmo texto e par de varias entidades com lados
+//      autoritativos distintos, `mantido !== sobrevivente` fica declarado na auditoria.
+//   3. grupo SEM decisao de fase (duplicata sem par de propriedade reconhecido) e deduplicado
+//      GENERICAMENTE: so o primeiro elemento, na ordem de `listarArquivos()` (que e ordem
+//      alfabetica de caminho, portanto deterministica), sobrevive.
 //
 // Nao muta os chunks recebidos; devolve uma lista nova mais o registro de decisoes, para que
 // a auditoria (`meta.dedup`) nomeie CADA remocao e o motivo, em vez de publicar so a contagem.
@@ -8394,11 +7888,14 @@ function deduplicarChunks(chunks, indices) {
   const porFase = [];
   let removidosGenericos = 0;
   let gruposComDuplicata = 0;
+  let gruposComMaisDeUmAutoritativo = 0;
   for (const [hash, grupo] of grupos) {
     if (grupo.length === 1) { mantidos.push(grupo[0]); continue; }
     gruposComDuplicata += 1;
     const porArquivo = new Map(grupo.map((chunk) => [chunk.arquivo, chunk]));
     const descartados = new Set();
+    const ladoResearch = new Map(); // chunk autoritativo -> true se a fase o tornou `research`
+    const decisoesDoGrupo = [];
     for (const [arquivo, chunk] of porArquivo) {
       if (descartados.has(chunk)) continue;
       const registro = indices.porLegado.get(arquivo);
@@ -8408,16 +7905,36 @@ function deduplicarChunks(chunks, indices) {
       const ladoAutoritativo = registro.origem_atual === "research" ? par : chunk;
       const perdedor = ladoAutoritativo === chunk ? par : chunk;
       descartados.add(perdedor);
-      porFase.push({
+      ladoResearch.set(ladoAutoritativo, ladoResearch.get(ladoAutoritativo) || registro.origem_atual === "research");
+      const decisao = {
         entidade: registro.entidade,
         fase: registro.fase,
         sha256_texto: hash,
         mantido: ladoAutoritativo.arquivo,
         removido: perdedor.arquivo,
-      });
+        sobrevivente: null,
+      };
+      porFase.push(decisao);
+      decisoesDoGrupo.push(decisao);
     }
+    // T-155 reentrega (RC-T-155, OP-738): um sobrevivente por digest, como antes, mas com
+    // decisao de fase no grupo ele e escolhido ENTRE os lados autoritativos decididos — nunca
+    // um terceiro membro alheio a `propriedade.md` (o defeito de `restantes[0]`). Ordem
+    // deterministica: primeiro um lado autoritativo por fase `research` (entidade migrada),
+    // para que o texto de uma entidade migrada nunca sobreviva em `fontes-legadas/`; depois a
+    // ordem do grupo (alfabetica de caminho, de `listarArquivos()`). Sem decisao de fase, o
+    // generico de antes: o primeiro na ordem do grupo.
     const restantes = grupo.filter((chunk) => !descartados.has(chunk));
-    mantidos.push(restantes[0]);
+    const candidatos = restantes.filter((chunk) => ladoResearch.has(chunk));
+    if (candidatos.length > 1) gruposComMaisDeUmAutoritativo += 1;
+    const sobrevivente = candidatos.length > 0
+      ? (candidatos.find((chunk) => ladoResearch.get(chunk)) || candidatos[0])
+      : restantes[0];
+    // A decisao registra o sobrevivente REAL do digest. Quando o mesmo texto e par de varias
+    // entidades com lados autoritativos distintos, so um deles sobrevive e as demais decisoes
+    // ficam com `mantido !== sobrevivente` declarado, nao escondido.
+    for (const decisao of decisoesDoGrupo) decisao.sobrevivente = sobrevivente.arquivo;
+    mantidos.push(sobrevivente);
     removidosGenericos += restantes.length - 1;
   }
   return {
@@ -8425,6 +7942,7 @@ function deduplicarChunks(chunks, indices) {
     chunksAntes: chunks.length,
     chunksDepois: mantidos.length,
     gruposComDuplicata,
+    gruposComMaisDeUmAutoritativo,
     porFase,
     removidosPorFase: porFase.length,
     removidosGenericos,
@@ -8574,6 +8092,7 @@ async function indexar({ limite = Infinity, prefixo = "corpus" } = {}) {
       grupos_com_duplicata: dedup.gruposComDuplicata,
       removidos_por_fase: dedup.removidosPorFase,
       removidos_genericos: dedup.removidosGenericos,
+      grupos_com_mais_de_um_autoritativo: dedup.gruposComMaisDeUmAutoritativo,
       decisoes_por_fase: dedup.porFase,
     },
     documentos: chunks.map((c) => ({
@@ -8660,7 +8179,7 @@ module.exports = {
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-09-15
-// atualizado_em: 2026-09-15
+// atualizado_em: 2026-10-06
 "use strict";
 
 // O GERADOR DOS NUMEROS DO CRITERIO DE MORTE DE T-155.
@@ -8760,6 +8279,9 @@ function coletarChunks(arquivos) {
 }
 
 // Copia EXATA de `deduplicarChunks`/`indicesPropriedade` de `outbox/codigo/indexar-corpus.js`.
+// Desde a reentrega de 2026-10-06 a igualdade da declaracao de `deduplicarChunks` e conferida
+// por `instrumentar-sobrevivente-t155.js` (sha256 da declaracao extraida pelo extrator
+// canonico); na entrega de 2026-09-15 as duas copias tinham a mesma logica e bytes distintos.
 function indicesPropriedade(ownership) {
   const porLegado = new Map();
   const porDestino = new Map();
@@ -8783,11 +8305,14 @@ function deduplicarChunks(chunks, indices) {
   const porFase = [];
   let removidosGenericos = 0;
   let gruposComDuplicata = 0;
+  let gruposComMaisDeUmAutoritativo = 0;
   for (const [hash, grupo] of grupos) {
     if (grupo.length === 1) { mantidos.push(grupo[0]); continue; }
     gruposComDuplicata += 1;
     const porArquivo = new Map(grupo.map((chunk) => [chunk.arquivo, chunk]));
     const descartados = new Set();
+    const ladoResearch = new Map(); // chunk autoritativo -> true se a fase o tornou `research`
+    const decisoesDoGrupo = [];
     for (const [arquivo, chunk] of porArquivo) {
       if (descartados.has(chunk)) continue;
       const registro = indices.porLegado.get(arquivo);
@@ -8797,18 +8322,47 @@ function deduplicarChunks(chunks, indices) {
       const ladoAutoritativo = registro.origem_atual === "research" ? par : chunk;
       const perdedor = ladoAutoritativo === chunk ? par : chunk;
       descartados.add(perdedor);
-      porFase.push({
-        entidade: registro.entidade, fase: registro.fase, sha256_texto: hash,
-        mantido: ladoAutoritativo.arquivo, removido: perdedor.arquivo,
-      });
+      ladoResearch.set(ladoAutoritativo, ladoResearch.get(ladoAutoritativo) || registro.origem_atual === "research");
+      const decisao = {
+        entidade: registro.entidade,
+        fase: registro.fase,
+        sha256_texto: hash,
+        mantido: ladoAutoritativo.arquivo,
+        removido: perdedor.arquivo,
+        sobrevivente: null,
+      };
+      porFase.push(decisao);
+      decisoesDoGrupo.push(decisao);
     }
+    // T-155 reentrega (RC-T-155, OP-738): um sobrevivente por digest, como antes, mas com
+    // decisao de fase no grupo ele e escolhido ENTRE os lados autoritativos decididos — nunca
+    // um terceiro membro alheio a `propriedade.md` (o defeito de `restantes[0]`). Ordem
+    // deterministica: primeiro um lado autoritativo por fase `research` (entidade migrada),
+    // para que o texto de uma entidade migrada nunca sobreviva em `fontes-legadas/`; depois a
+    // ordem do grupo (alfabetica de caminho, de `listarArquivos()`). Sem decisao de fase, o
+    // generico de antes: o primeiro na ordem do grupo.
     const restantes = grupo.filter((chunk) => !descartados.has(chunk));
-    mantidos.push(restantes[0]);
+    const candidatos = restantes.filter((chunk) => ladoResearch.has(chunk));
+    if (candidatos.length > 1) gruposComMaisDeUmAutoritativo += 1;
+    const sobrevivente = candidatos.length > 0
+      ? (candidatos.find((chunk) => ladoResearch.get(chunk)) || candidatos[0])
+      : restantes[0];
+    // A decisao registra o sobrevivente REAL do digest. Quando o mesmo texto e par de varias
+    // entidades com lados autoritativos distintos, so um deles sobrevive e as demais decisoes
+    // ficam com `mantido !== sobrevivente` declarado, nao escondido.
+    for (const decisao of decisoesDoGrupo) decisao.sobrevivente = sobrevivente.arquivo;
+    mantidos.push(sobrevivente);
     removidosGenericos += restantes.length - 1;
   }
   return {
-    chunks: mantidos, chunksAntes: chunks.length, chunksDepois: mantidos.length,
-    gruposComDuplicata, porFase, removidosPorFase: porFase.length, removidosGenericos,
+    chunks: mantidos,
+    chunksAntes: chunks.length,
+    chunksDepois: mantidos.length,
+    gruposComDuplicata,
+    gruposComMaisDeUmAutoritativo,
+    porFase,
+    removidosPorFase: porFase.length,
+    removidosGenericos,
   };
 }
 
@@ -8830,6 +8384,8 @@ function main() {
     (d) => d.fase === "migrada" && d.mantido.startsWith("fontes-legadas/"),
   );
   const entidadesMigradas = ownership.records.filter((r) => r.fase === "migrada").length;
+  const entidadesPorFase = {};
+  for (const r of ownership.records) entidadesPorFase[r.fase] = (entidadesPorFase[r.fase] || 0) + 1;
 
   // ANOMALIA A NAO SILENCIAR (papel secao 7): o dedup e GLOBAL, entao parte da reducao pode
   // vir de duplicata PRE-EXISTENTE no corpus sem linhagens (nada a ver com esta tarefa), nao
@@ -8842,13 +8398,22 @@ function main() {
     if (!gruposPorHash.has(h)) gruposPorHash.set(h, []);
     gruposPorHash.get(h).push(c);
   }
+  // A remocao por grupo e lida da saida de `deduplicarChunks` (membros - sobreviventes
+  // reais), e nao suposta (membros - 1): assim a particao continua certa para qualquer
+  // variante da funcao que a reentrega de 2026-10-06 mediu (ver resultado.md).
+  const sobreviventesPorHash = new Map();
+  for (const c of dedup.chunks) {
+    const h = sha256(c.texto);
+    sobreviventesPorHash.set(h, (sobreviventesPorHash.get(h) || 0) + 1);
+  }
   let removidosSoLinhagens = 0; // grupo tem >=1 chunk de linhagens
   let removidosSemLinhagens = 0; // grupo NAO toca linhagens: duplicata pre-existente
-  for (const grupo of gruposPorHash.values()) {
+  for (const [h, grupo] of gruposPorHash) {
     if (grupo.length <= 1) continue;
+    const removidos = grupo.length - sobreviventesPorHash.get(h);
     const tocaLinhagens = grupo.some((c) => c.arquivo.startsWith("research/linhagens/"));
-    if (tocaLinhagens) removidosSoLinhagens += grupo.length - 1;
-    else removidosSemLinhagens += grupo.length - 1;
+    if (tocaLinhagens) removidosSoLinhagens += removidos;
+    else removidosSemLinhagens += removidos;
   }
   const reducaoAtribuivelALinhagens = 1 - (chunksIngenuo - removidosSoLinhagens) / chunksIngenuo;
 
@@ -8888,7 +8453,7 @@ function main() {
       violacoes: violacoesMigrada,
       passou: violacoesMigrada.length === 0,
       observacao: entidadesMigradas === 0
-        ? "zero entidades estao em fase 'migrada' neste git_head (261 preparada, 374 validada); "
+        ? `zero entidades estao em fase 'migrada' neste git_head (${JSON.stringify(entidadesPorFase)}); `
           + "o criterio passa por vacuidade — nao ha caso real para exercitar a regra ainda. "
           + "Ver resultado.md, secao de limitacoes."
         : `${entidadesMigradas} entidades em fase migrada exercitaram a regra nesta corrida.`,
@@ -8896,6 +8461,7 @@ function main() {
     decisoes_por_fase_amostra: dedup.porFase.slice(0, 20),
     total_decisoes_por_fase: dedup.porFase.length,
     removidos_genericos: dedup.removidosGenericos,
+    grupos_com_mais_de_um_autoritativo: dedup.gruposComMaisDeUmAutoritativo,
     grupos_com_duplicata: dedup.gruposComDuplicata,
   }, null, 2));
 }
@@ -8911,28 +8477,28 @@ module.exports = {
 
 {
   "gerado_por": "research/tarefas/T-155/outbox/codigo/medir-dedup-t155.js",
-  "gerado_em": "2026-09-15T15:39:37.269Z",
-  "git_head": "b04c980dd5441e96487630b172e3d549959d0d5f",
+  "gerado_em": "2026-10-06T02:29:02.871Z",
+  "git_head": "f94518939caff13e9a98db6975f7e2f543d78cf9",
   "corpus_e_vivo": "o repositorio muda entre corridas; este numero vale para o git_head acima.",
   "universo": {
-    "arquivos_corpus_sem_linhagens": 1974,
+    "arquivos_corpus_sem_linhagens": 2184,
     "arquivos_linhagens": 548
   },
   "criterio_de_morte_1_reducao_de_chunks": {
-    "chunks_corpus_sem_linhagens": 20974,
+    "chunks_corpus_sem_linhagens": 22701,
     "chunks_linhagens_brutos": 8607,
-    "chunks_ingenuo_a_mais_linhagens_sem_dedup": 29581,
-    "chunks_apos_dedup": 20014,
-    "reducao_fracao": 0.32341705824684763,
-    "reducao_pct": 32.3,
+    "chunks_ingenuo_a_mais_linhagens_sem_dedup": 31308,
+    "chunks_apos_dedup": 21751,
+    "reducao_fracao": 0.30525744218730033,
+    "reducao_pct": 30.5,
     "limiar_exigido_pct": 30,
     "passou": true,
     "decomposicao_da_reducao": {
-      "removidos_em_grupos_que_tocam_linhagens": 8945,
-      "removidos_em_grupos_sem_nenhum_chunk_de_linhagens": 622,
-      "aviso": "622 remocoes vem de duplicata PRE-EXISTENTE no corpus atual (nada a ver com research/linhagens); o dedup e global, entao a reducao medida mistura o conserto desta tarefa com uma limpeza incidental do corpus ja indexado.",
-      "reducao_pct_atribuivel_so_a_linhagens": 30.2,
-      "passaria_so_com_a_parte_atribuivel_a_linhagens": true
+      "removidos_em_grupos_que_tocam_linhagens": 8983,
+      "removidos_em_grupos_sem_nenhum_chunk_de_linhagens": 574,
+      "aviso": "574 remocoes vem de duplicata PRE-EXISTENTE no corpus atual (nada a ver com research/linhagens); o dedup e global, entao a reducao medida mistura o conserto desta tarefa com uma limpeza incidental do corpus ja indexado.",
+      "reducao_pct_atribuivel_so_a_linhagens": 28.7,
+      "passaria_so_com_a_parte_atribuivel_a_linhagens": false
     }
   },
   "criterio_de_morte_2_nenhuma_migrada_aponta_para_legado": {
@@ -8940,7 +8506,7 @@ module.exports = {
     "decisoes_de_dedup_envolvendo_par_propriedade": 7964,
     "violacoes": [],
     "passou": true,
-    "observacao": "zero entidades estao em fase 'migrada' neste git_head (261 preparada, 374 validada); o criterio passa por vacuidade — nao ha caso real para exercitar a regra ainda. Ver resultado.md, secao de limitacoes."
+    "observacao": "zero entidades estao em fase 'migrada' neste git_head ({\"preparada\":261,\"validada\":374}); o criterio passa por vacuidade — nao ha caso real para exercitar a regra ainda. Ver resultado.md, secao de limitacoes."
   },
   "decisoes_por_fase_amostra": [
     {
@@ -8948,143 +8514,3602 @@ module.exports = {
       "fase": "validada",
       "sha256_texto": "9c915d3e7075cc48a355a01fa7309851b2bce8075e271108e9d94b58d821917f",
       "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
-      "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md"
+      "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+      "sobrevivente": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
     },
     {
       "entidade": "PSQ-PREPRINT-SCHOOF-M2",
       "fase": "validada",
       "sha256_texto": "29eb24f0d073e0f74fa2a4519d59e0f09c15f7fff2a6042edcaec4a7fd98ce6a",
       "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
-      "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md"
+      "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+      "sobrevivente": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
     },
     {
       "entidade": "PSQ-PREPRINT-SCHOOF-M2",
       "fase": "validada",
       "sha256_texto": "594ccdf80bf6911bb7fe499209998edf5c4460d42ea891a6756acab3ea93e870",
       "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
-      "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md"
+      "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+      "sobrevivente": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
     },
     {
       "entidade": "PSQ-PREPRINT-SCHOOF-M2",
       "fase": "validada",
       "sha256_texto": "5878cd75522016f6648a9b9a25b8c910209f36bd2c5fda2269c39db023606b83",
       "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
-      "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md"
+      "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+      "sobrevivente": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
     },
     {
       "entidade": "PSQ-PREPRINT-SCHOOF-M2",
       "fase": "validada",
       "sha256_texto": "5afd13c22ff9b28ba479dd65a7f0c2b13df98748873d8d9a17919d39332a5842",
       "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
-      "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md"
+      "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+      "sobrevivente": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
     },
     {
       "entidade": "PSQ-PREPRINT-SCHOOF-M2",
       "fase": "validada",
       "sha256_texto": "6985cbfbd80100f5110b3318382ef2f99667173b541c7fc9d662faafd00e22da",
       "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
-      "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md"
+      "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+      "sobrevivente": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
     },
     {
       "entidade": "PSQ-PREPRINT-SCHOOF-M2",
       "fase": "validada",
       "sha256_texto": "b73257f92e0b0b2df61a383d4913fcd93537705db84000dbd4a6f4862bd7b429",
       "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
-      "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md"
+      "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+      "sobrevivente": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
     },
     {
       "entidade": "PSQ-PREPRINT-SCHOOF-M2",
       "fase": "validada",
       "sha256_texto": "360e5b95db71d7d664cc0528eebca4d7c0b10cdf45f2c688aabff9c9aac4ffc0",
       "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
-      "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md"
+      "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+      "sobrevivente": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
     },
     {
       "entidade": "PSQ-PREPRINT-SCHOOF-M2",
       "fase": "validada",
       "sha256_texto": "b4cd37dcd24e1a94b246afa6a66a1ad0d5e27b36a5f4b3d8116395c417dde402",
       "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
-      "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md"
+      "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+      "sobrevivente": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
     },
     {
       "entidade": "PSQ-PREPRINT-SCHOOF-M2",
       "fase": "validada",
       "sha256_texto": "79486505475836e28f90803930d4c7d1e0017ecc414b763f611c2c9f85a5c635",
       "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
-      "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md"
+      "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+      "sobrevivente": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
     },
     {
       "entidade": "PSQ-PREPRINT-SCHOOF-M2",
       "fase": "validada",
       "sha256_texto": "db19eeb3a5acb1540ec63aba2fe4e32e4243a367d20ba523674012115bd7da40",
       "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
-      "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md"
+      "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+      "sobrevivente": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
     },
     {
       "entidade": "CCL-CONEXAO-CONTADORES-PRIMORIAIS",
       "fase": "validada",
       "sha256_texto": "9a4e1774c82adb10243600d20da3dc30b41c9b83f16a96f9d320a13819494fed",
       "mantido": "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md",
-      "removido": "research/linhagens/ccl/CCL-conexao-contadores-primoriais.md"
+      "removido": "research/linhagens/ccl/CCL-conexao-contadores-primoriais.md",
+      "sobrevivente": "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md"
     },
     {
       "entidade": "CCL-ONDE-ESTA-O-PADRAO",
       "fase": "validada",
       "sha256_texto": "9a4e1774c82adb10243600d20da3dc30b41c9b83f16a96f9d320a13819494fed",
       "mantido": "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/onde_esta_o_padrao.md",
-      "removido": "research/linhagens/ccl/CCL-onde-esta-o-padrao.md"
+      "removido": "research/linhagens/ccl/CCL-onde-esta-o-padrao.md",
+      "sobrevivente": "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md"
     },
     {
       "entidade": "CCL-RESULTADO-100K-ZEROS",
       "fase": "validada",
       "sha256_texto": "9a4e1774c82adb10243600d20da3dc30b41c9b83f16a96f9d320a13819494fed",
       "mantido": "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_100k_zeros.md",
-      "removido": "research/linhagens/ccl/CCL-resultado-100k-zeros.md"
+      "removido": "research/linhagens/ccl/CCL-resultado-100k-zeros.md",
+      "sobrevivente": "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md"
     },
     {
       "entidade": "CCL-RESULTADO-F1-F2-HISTOGRAMA2D",
       "fase": "validada",
       "sha256_texto": "9a4e1774c82adb10243600d20da3dc30b41c9b83f16a96f9d320a13819494fed",
       "mantido": "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f1_f2_histograma2d.md",
-      "removido": "research/linhagens/ccl/CCL-resultado-f1-f2-histograma2d.md"
+      "removido": "research/linhagens/ccl/CCL-resultado-f1-f2-histograma2d.md",
+      "sobrevivente": "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md"
     },
     {
       "entidade": "CCL-RESULTADO-F4F7-MULTIPLICATIVO-MESOSCALA",
       "fase": "validada",
       "sha256_texto": "9a4e1774c82adb10243600d20da3dc30b41c9b83f16a96f9d320a13819494fed",
       "mantido": "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f4f7_multiplicativo_mesoscala.md",
-      "removido": "research/linhagens/ccl/CCL-resultado-f4f7-multiplicativo-mesoscala.md"
+      "removido": "research/linhagens/ccl/CCL-resultado-f4f7-multiplicativo-mesoscala.md",
+      "sobrevivente": "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md"
     },
     {
       "entidade": "CCL-RESULTADO-F5-CONTROLE-CIRCULARIDADE",
       "fase": "validada",
       "sha256_texto": "9a4e1774c82adb10243600d20da3dc30b41c9b83f16a96f9d320a13819494fed",
       "mantido": "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f5_controle_circularidade.md",
-      "removido": "research/linhagens/ccl/CCL-resultado-f5-controle-circularidade.md"
+      "removido": "research/linhagens/ccl/CCL-resultado-f5-controle-circularidade.md",
+      "sobrevivente": "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md"
     },
     {
       "entidade": "CCL-RESULTADO-F5-TOMOGRAFIA-CRT",
       "fase": "validada",
       "sha256_texto": "9a4e1774c82adb10243600d20da3dc30b41c9b83f16a96f9d320a13819494fed",
       "mantido": "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f5_tomografia_crt.md",
-      "removido": "research/linhagens/ccl/CCL-resultado-f5-tomografia-crt.md"
+      "removido": "research/linhagens/ccl/CCL-resultado-f5-tomografia-crt.md",
+      "sobrevivente": "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md"
     },
     {
       "entidade": "CCL-RESULTADO-F7-CONTROLE-CURTOSE",
       "fase": "validada",
       "sha256_texto": "9a4e1774c82adb10243600d20da3dc30b41c9b83f16a96f9d320a13819494fed",
       "mantido": "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f7_controle_curtose.md",
-      "removido": "research/linhagens/ccl/CCL-resultado-f7-controle-curtose.md"
+      "removido": "research/linhagens/ccl/CCL-resultado-f7-controle-curtose.md",
+      "sobrevivente": "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md"
     },
     {
       "entidade": "CCL-RESULTADO-HARDY-LITTLEWOOD",
       "fase": "validada",
       "sha256_texto": "9a4e1774c82adb10243600d20da3dc30b41c9b83f16a96f9d320a13819494fed",
       "mantido": "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_hardy_littlewood.md",
-      "removido": "research/linhagens/ccl/CCL-resultado-hardy-littlewood.md"
+      "removido": "research/linhagens/ccl/CCL-resultado-hardy-littlewood.md",
+      "sobrevivente": "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md"
     }
   ],
   "total_decisoes_por_fase": 7964,
-  "removidos_genericos": 1603,
-  "grupos_com_duplicata": 7553
+  "removidos_genericos": 1593,
+  "grupos_com_mais_de_um_autoritativo": 253,
+  "grupos_com_duplicata": 7554
+}
+
+## research/revisoes/RC-T-155-r2-indicespropriedade-guarda-um-registro-por-origem-legada-e-89.md
+
+---
+id: RC-T-155-r2
+tipo_documento: avaliacao.revisao_critica
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo_entidade: T-155
+ator: agente-3
+severidade: bloqueante
+estado: aberta
+origem: revisao de merito da reentrega de 2026-10-06, faixa em_revisao
+criado_em: 2026-10-05T23:36:24-03:00
+atualizado_em: 2026-10-05T23:36:24-03:00
+---
+
+# RC-T-155-r2 — indicesPropriedade guarda um registro por origem_legada e 89 entidades dividem fontes-legadas/brain/REGISTRY.md: no contrafactual tudo-migrado 32 digests de SRC-BRAIN-REGISTRY sobrevivem em fontes-legadas sem decisao de fase
+
+## Contrato e execução
+
+A reentrega de 2026-10-06 (`agente-4`, bundle `c2fbfaf5…`) promete três coisas:
+
+1. consertar o defeito de RC-T-155, o sobrevivente alheio a `propriedade.md`;
+2. remedir os dois critérios de morte da tarefa;
+3. declarar `inconclusivo`, porque o critério literal de OP-738 não fecha junto com os outros.
+
+Ela também afirma, em `resultado.md` R.3 item 1 e R.5, que o critério 2 foi exercitado pela
+primeira vez contra o ramo `research`, no contrafactual "tudo migrado", e que nele a variante A
+deixa **0 decisões com sobrevivente em `fontes-legadas/`**.
+
+As promessas 1 e 3 se cumprem. A afirmação sobre o contrafactual não se sustenta como está
+escrita: o instrumento conta **decisões de fase**, e uma entidade cujo par nunca vira decisão
+fica invisível para ele. Medido abaixo, no mesmo contrafactual, 32 digests de uma entidade
+sobrevivem em `fontes-legadas/`.
+
+## Reprodução dos números centrais (feita antes de procurar defeito)
+
+Condições da reprodução: `git_head a0234de627fb…`, corpus vivo, `propriedade.md` com `sha256
+c7a5753f…`. Rodei os quatro comandos de R.3 com a saída redirecionada para o scratchpad de
+`agente-3`.
+
+| grandeza | entrega (`f9451893`) | reproduzido (`a0234de6`) |
+|---|--:|--:|
+| `chunks_brutos` | 31.308 | 31.316 |
+| `chunks_depois` (A) | 21.751 | 21.758 |
+| `reducao_pct` (A) / atribuível só a linhagens | 30,5 / 28,7 | 30,5 / 28,7 |
+| condição de RC-T-155 (grupos com decisão e mais de um restante) | 279 | 279 |
+| divergentes antes, grupos / decisões | 264 / 572 | 264 / 572 |
+| sobrevivente alheio, antes → A | 17 → 0 | 17 → 0 |
+| conflito entre entidades; `soma(n−1)`; máximo num grupo | 253; 555; 153 | 253; 555; 153 |
+| variante B: fração de redução | 0,28753 | 0,28749 |
+| autotestes 1–3: antes / A | falham / passam | falham / passam |
+
+A diferença de 8 chunks é deriva do corpus entre os dois `git_head` e não muda nenhuma
+conclusão da entrega.
+
+## Achados
+
+### 1 — bloqueante: `indicesPropriedade` guarda só um registro por `origem_legada`, e o critério 2 falha no contrafactual para `SRC-BRAIN-REGISTRY` sem que o instrumento da entrega veja
+
+O código, idêntico nas duas cópias da outbox, é este:
+
+```js
+porLegado.set(registro.origem_legada.replace(/`/g, ""), registro);
+```
+
+`porLegado` é um `Map`. Quando várias entidades declaram a mesma `origem_legada`, só a última
+fica. O que medi:
+
+- `propriedade.md` tem 635 registros com par e **uma** `origem_legada` repetida:
+  `fontes-legadas/brain/REGISTRY.md`, com **89** registros, todos `preparada`.
+  `porLegado.get(...)` devolve `C-112`.
+- Das 89 entidades, só `SRC-BRAIN-REGISTRY` (`destino research/linhagens/src/SRC-BRAIN-REGISTRY.md`)
+  tem digests de chunk em comum com o legado: **32**.
+- O grupo `9fc07a587d58…` tem exatamente dois membros: `fontes-legadas/brain/REGISTRY.md` e
+  `research/linhagens/src/SRC-BRAIN-REGISTRY.md`. Como o índice guardou `C-112`, a decisão de
+  fase nunca acontece (`decisoes no grupo: 0`), e o grupo cai no desempate genérico
+  `restantes[0]`, que é alfabético.
+- **No ledger real** o resultado sai certo por sorte: a entidade é `preparada`, o legado é o
+  autoritativo e `fontes-legadas/` vem antes de `research/` na ordem alfabética. A checagem
+  independente dá **0** digests com sobrevivente alheio entre os 7.441 digests com par.
+- **No contrafactual "tudo migrado"** (o mesmo de R.3: toda entidade com par passa a
+  `fase: migrada` e `origem_atual: research`), os **32** digests sobrevivem em
+  `fontes-legadas/brain/REGISTRY.md`. São 32 pares entidade×digest de entidade `migrada`
+  apontando para o legado, que é o que o critério de morte 2 proíbe. A entrega publica **0**
+  para a mesma grandeza porque `decisoes_com_algum_sobrevivente_do_grupo_em_fontes_legadas` e
+  `violacoes` de `medir-dedup-t155.js` só percorrem `porFase`.
+
+O que isto derruba:
+
+- a frase de R.3 item 1, *"A variante A deixa 0. É a primeira vez que o critério 2 é
+  exercitado contra o ramo `research`"*;
+- a frase de R.5 que toma o contrafactual como evidência de que o ramo `research` se comporta
+  como declarado.
+
+O código a promover viola o critério 2 no dia em que `SRC-BRAIN-REGISTRY` migrar, e o
+instrumento que deveria acusar a violação passa vazio, pela mesma razão. O defeito já estava na
+entrega de 2026-09-15, que tinha a mesma `indicesPropriedade`. RC-T-155 também não o viu,
+porque media decisões, do mesmo jeito que a entrega.
+
+**Menor conserto:** `porLegado` guarda uma lista de registros por chave, e `deduplicarChunks`
+percorre essa lista. O critério 2 passa a ser medido **por digest**: os sobreviventes reais
+contra os lados autoritativos de todas as entidades com par, e não só das que viraram decisão.
+Encaminhado como [[research/oportunidades/OP-845-indicespropriedade-de-t-155-outbox-indexar-corpus-js-e-medir.md]].
+
+Medição, rodada a partir da raiz do repositório. O script é `snippet.js` no scratchpad
+`agente-3-T-155`, transcrito aqui inteiro porque o scratchpad não persiste. Em `a0234de6` ele
+imprime `32`:
+
+```js
+const M = require(process.cwd() + "/research/tarefas/T-155/outbox/codigo/medir-dedup-t155.js");
+const { parseOwnershipFile, validateOwnership } = require(process.cwd() + "/research/ferramentas/propriedade.js");
+const sha = (v) => require("crypto").createHash("sha256").update(v).digest("hex"), strip = (s) => s.replace(/`/g, "");
+const own = validateOwnership(parseOwnershipFile("research/migracao/propriedade.md"), process.cwd());
+const chunks = M.coletarChunks([...M.listarArquivosDe(M.DIRETORIOS_SEM_LINHAGENS, true), ...M.listarArquivosDe(["research/linhagens"], false)]);
+const tx = new Map(); for (const c of chunks) (tx.get(c.arquivo) || tx.set(c.arquivo, new Set()).get(c.arquivo)).add(sha(c.texto));
+const cf = own.records.map((r) => ({ ...r, fase: "migrada", origem_atual: "research" }));
+const sob = new Map(); for (const c of M.deduplicarChunks(chunks, M.indicesPropriedade({ records: cf })).chunks) sob.set(sha(c.texto), c.arquivo);
+let v = 0; for (const r of cf) { const L = strip(r.origem_legada), D = strip(r.destino);
+  for (const h of tx.get(D) || []) if ((tx.get(L) || new Set()).has(h) && sob.get(h).startsWith("fontes-legadas/")) v++; }
+console.log(v);
+```
+
+### 2 — menor: o critério de morte 1 passa por 0,5 ponto, e a parte atribuível à tarefa não passa
+
+Reproduzi 30,5 % bruto e 28,7 % atribuível só a `research/linhagens`. A entrega já declara os
+dois números (R.5), e este achado não muda a conclusão dela. Registro mesmo assim porque o
+critério diz *"ao reincluir `research/linhagens`"*, e na leitura estrita a parte atribuível à
+reinclusão fica abaixo de 30 %. Escolher entre a leitura bruta e a estrita é decisão de escopo,
+que cabe ao `diretor` e não a este parecer. **Menor conserto:** o diretor declara qual leitura
+governa.
+
+## Explicação rival
+
+A explicação mais barata para o "0 no contrafactual" seria que nenhuma entidade com par fica
+fora das decisões. Testei e ela caiu: recomputei os lados autoritativos de **todas** as 635
+entidades com par, direto dos digests de chunk e sem passar por `porFase`, e 32 digests ficam
+sem decisão.
+
+A rival oposta seria que o achado é artefato do meu script. Para excluí-la, conferi o grupo
+concreto `9fc07a587d58…`, membro a membro e pelo sobrevivente, com o próprio `deduplicarChunks`
+da outbox: `decisoes no grupo: 0`, sobrevivente `fontes-legadas/brain/REGISTRY.md`.
+
+## O que não caiu
+
+- **O conserto de RC-T-155.** O sobrevivente alheio cai de 17 para 0 grupos. Reproduzi pelo
+  instrumento da entrega e, de forma independente, por digest no ledger real (0 em 7.441).
+  RC-T-155 foi resolvida nesta mesma rodada.
+- **A retificação do meu parecer anterior.** 279 era a contagem da condição, não de
+  divergências. As divergências eram 264 grupos e 572 decisões, e só 17 desses grupos tinham
+  sobrevivente alheio. A reprodução confirma os três números.
+- **A incompatibilidade do critério literal de OP-738 com dedup por digest.** Reproduzi
+  `soma(mantidos distintos − 1) = 555`, que é igual tanto às decisões divergentes da variante A
+  quanto aos chunks a mais da variante B. Com um único sobrevivente por digest, um grupo com k
+  mantidos distintos tem pelo menos k − 1 decisões divergentes. Isso é contagem, não escolha de
+  implementação.
+- **As duas cópias de `deduplicarChunks`**, com declaração byte-idêntica (`8bab1225…`), e os
+  autotestes sintéticos: a versão de antes falha nos casos 1 e 2, e a variante A passa nos 3.
+  Reproduzido.
+- **A classificação `inconclusivo`**, e a recusa da entrega de escolher sozinha qual critério
+  governa.
+- **Pergunta 10 (seleção de fontes).** `research/linhagens`, `fontes-legadas` e `propriedade.md`
+  são lidos ao vivo pela medição. A exclusão do bundle não esconde a fonte do achado 1, que foi
+  medido contra o mesmo `propriedade.md` vivo que a entrega lê.
+
+## Oportunidades
+
+- [[research/oportunidades/OP-845-indicespropriedade-de-t-155-outbox-indexar-corpus-js-e-medir.md]]
+  registra o achado 1, com critério de morte. É a oportunidade que a tarefa cita ao ir para
+  `bloqueada`.
+
+## research/oportunidades/OP-845-indicespropriedade-de-t-155-outbox-indexar-corpus-js-e-medir.md
+
+---
+id: OP-845
+tipo_documento: investigacao.oportunidade
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+tipo: defeito
+classe_defeito: conclusao-alem-da-amostra
+estado: aberta
+origem: T-155 (revisao de merito da reentrega, RC-T-155-r2)
+papel_alvo: agente-cientifico
+criado_em: 2026-10-05
+atualizado_em: 2026-10-05
+---
+
+# OP-845 — indicesPropriedade de T-155 (outbox indexar-corpus.js e medir-dedup-t155.js) guarda um registro por origem_legada; 89 entidades dividem fontes-legadas/brain/REGISTRY.md e so C-112 fica, entao SRC-BRAIN-REGISTRY (32 digests em comum com o legado) nunca recebe decisao de fase e, migrada, sobrevive em fontes-legadas; o contrafactual de R.3 conta so decisoes e da 0
+
+## Oportunidade
+
+Se `indicesPropriedade` indexar **todos** os registros que dividem uma mesma `origem_legada`
+(lista por chave, não um registro por chave), então no contrafactual "tudo migrado" nenhum
+digest que é par `origem_legada`/`destino` de uma entidade sobrevive em `fontes-legadas/`; hoje
+sobrevivem 32.
+
+## Por que vale
+
+Medido por `agente-3` em `git_head a0234de6`, com o script de checagem transcrito em
+[[research/revisoes/RC-T-155-r2-indicespropriedade-guarda-um-registro-por-origem-legada-e-89.md]]:
+
+- `propriedade.md` tem 635 registros com par. **Uma** `origem_legada` se repete:
+  `fontes-legadas/brain/REGISTRY.md`, com 89 registros, todos `preparada`. `porLegado` é um `Map`
+  e guarda só o último: `C-112`.
+- Só uma das 89 entidades, `SRC-BRAIN-REGISTRY` (`destino research/linhagens/src/SRC-BRAIN-REGISTRY.md`),
+  tem digests em comum com o legado: 32. Esses 32 grupos não recebem nenhuma decisão de fase
+  e vão para o desempate genérico, que é alfabético (`fontes-legadas/` < `research/`).
+- No ledger real (`preparada`) isso acerta por sorte: o lado legado é o autoritativo. No
+  contrafactual com todas as entidades `migrada`, os 32 digests sobrevivem em
+  `fontes-legadas/brain/REGISTRY.md`. Isso viola o critério de morte 2 de T-155 no momento em que
+  `SRC-BRAIN-REGISTRY` migrar.
+- A contagem de `resultado.md` R.3, item 1 ("0 decisões com sobrevivente em `fontes-legadas`")
+  e `violacoes` de `medir-dedup-t155.js` olham **só as decisões**. Entidade sem decisão é
+  invisível para os dois, e nenhum dos dois dispararia.
+
+Sem o conserto, a primeira migração de `SRC-BRAIN-REGISTRY` deixa o índice apontando para o
+legado, e o instrumento que deveria pegar isso passa vazio.
+
+## Custo estimado
+
+É pequeno: troca `Map<arquivo, registro>` por `Map<arquivo, registro[]>` em `indicesPropriedade`
+e itera sobre a lista em `deduplicarChunks`. O critério 2 passa a ser medido por digest e não
+por decisão. Remedir leva uma corrida sem rede, de segundos.
+
+## Critério de morte
+
+A tarefa derivada falha se, depois do conserto, a checagem por digest (sobreviventes reais
+contra os lados autoritativos de **todas** as entidades com par, em vez de só das decididas)
+continuar dando mais de 0 digests com sobrevivente em `fontes-legadas/` para entidade
+`migrada` no contrafactual "tudo migrado".
+
+## Busca de duplicata
+
+Busca: `grep -rlE "porLegado|SRC-BRAIN-REGISTRY.*(dedup|indexar)|origem_legada (repetida|compartilhada)" research/oportunidades research/revisoes`,
+sem resultado. OP-736 (critério 2 por vacuidade) e OP-738 (sobrevivente alheio) são vizinhas,
+mas não cobrem o sombreamento de registros por chave repetida.
+
+## Decisão
+
+<!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+## research/tarefas/T-155/eventos/000017-tarefa-transicao.md
+
+---
+tipo_documento: operacao.evento
+estado_documental: final
+autoria: Guilherme Farias Lima
+gerado_por: sistema-operacional
+criado_em: 2026-10-06T06:34:20.069Z
+atualizado_em: 2026-10-06T06:34:20.069Z
+id: 9b544b4a-ae17-479e-b304-d3c01643741c
+evento_id: 9b544b4a-ae17-479e-b304-d3c01643741c
+tarefa_id: T-155
+sequencia: 17
+tipo_evento: tarefa.transicao
+ocorrido_em: 2026-10-06T06:34:20.069Z
+hash_anterior: e19297a7c7ef5e9084d8492ed282ab53bc914df31c35a0317728d14eb43d6004
+hash: 7b98eab7b9adf27db172bbe4c99984c7f0f796efc38554fef515a1a93bcb1e0b
+estado_anterior: em_revisao
+estado_destino: bloqueada
+motivo: merito da reentrega julgado: RC-T-155 resolvida (sobrevivente alheio 17->0 reproduzido em a0234de6 pelo instrumento da entrega e por checagem independente por digest, 0 em 7441 digests com par); novo parecer RC-T-155-r2 (bloqueante, aberta): indicesPropriedade guarda um registro por origem_legada, 89 entidades dividem fontes-legadas/brain/REGISTRY.md e so C-112 fica; no contrafactual tudo-migrado 32 digests de SRC-BRAIN-REGISTRY sobrevivem em fontes-legadas sem decisao de fase, e R.3 item 1/R.5 publicam 0 porque contam so porFase. Numeros centrais reproduzidos (31316 chunks, 30,5%/28,7%, 279, 264/572, 253/555/153, variante B 0,2875). Achado encaminhado como OP-845.
+ator: agente-3
+oportunidade: OP-845
+---
+
+# Evento 000017 — tarefa.transicao
+
+## Motivo
+
+merito da reentrega julgado: RC-T-155 resolvida (sobrevivente alheio 17->0 reproduzido em a0234de6 pelo instrumento da entrega e por checagem independente por digest, 0 em 7441 digests com par); novo parecer RC-T-155-r2 (bloqueante, aberta): indicesPropriedade guarda um registro por origem_legada, 89 entidades dividem fontes-legadas/brain/REGISTRY.md e so C-112 fica; no contrafactual tudo-migrado 32 digests de SRC-BRAIN-REGISTRY sobrevivem em fontes-legadas sem decisao de fase, e R.3 item 1/R.5 publicam 0 porque contam so porFase. Numeros centrais reproduzidos (31316 chunks, 30,5%/28,7%, 279, 264/572, 253/555/153, variante B 0,2875). Achado encaminhado como OP-845.
+
+## research/tarefas/T-155/eventos/000018-tarefa-reescopo.md
+
+---
+tipo_documento: operacao.evento
+estado_documental: final
+autoria: Guilherme Farias Lima
+gerado_por: sistema-operacional
+criado_em: 2026-12-20T19:56:45.426Z
+atualizado_em: 2026-12-20T19:56:45.426Z
+id: 12d66921-c6c9-4d0e-b72c-951b950b9872
+evento_id: 12d66921-c6c9-4d0e-b72c-951b950b9872
+tarefa_id: T-155
+sequencia: 18
+tipo_evento: tarefa.reescopo
+ocorrido_em: 2026-12-20T19:56:45.426Z
+hash_anterior: 7b98eab7b9adf27db172bbe4c99984c7f0f796efc38554fef515a1a93bcb1e0b
+hash: 5abdb736bd424349fa23a10dcf8be056bc44239103ef5d8a319ca8662cd397f2
+estado_operacional: bloqueada
+ator: sub-wf1210-17
+fonte: T-155/eventos/000017-tarefa-transicao.md
+fonte_sha256: dede5040a62688b2b6b699059b7bb71d708ebfd56454859b162a6f90acdbe026
+objetivo_anterior_sha256: 22b1b126aaa9c59bb79b248b465f31fb4faa292f8957df211b3dd23dc90c4b76
+objetivo_sha256: 22b1b126aaa9c59bb79b248b465f31fb4faa292f8957df211b3dd23dc90c4b76
+criterio_de_morte_anterior_sha256: 8c3aa6e400758bfb15c5c491d5a2003e433dd702a3e7c1c1c7b8c9c95f895056
+criterio_de_morte: falha se, depois da deduplicacao, o numero de chunks nao cair pelo menos 30% ao reincluir research/linhagens, ou se, no contrafactual tudo-migrado e medido POR DIGEST sobre todas as entidades com par (nao so as que viraram decisao de fase, e com indicesPropriedade guardando lista de registros por origem_legada), algum digest de entidade em fase migrada sobreviver em fontes-legadas
+classe_anterior: plataforma
+classe: plataforma
+motivo: diretor reescopa o criterio de morte 2 conforme RC-T-155-r2 e OP-845: medir por digest, e nao so por decisao de fase, porque indicesPropriedade (outbox/codigo/indexar-corpus.js linha 142, lida por grep) guarda um registro por origem_legada e 88 de 89 registros de REGISTRY.md ficam sombreados
+---
+
+# Evento 000018 — tarefa.reescopo
+
+## Motivo
+
+diretor reescopa o criterio de morte 2 conforme RC-T-155-r2 e OP-845: medir por digest, e nao so por decisao de fase, porque indicesPropriedade (outbox/codigo/indexar-corpus.js linha 142, lida por grep) guarda um registro por origem_legada e 88 de 89 registros de REGISTRY.md ficam sombreados
+
+## research/tarefas/T-155/eventos/000019-tarefa-transicao.md
+
+---
+tipo_documento: operacao.evento
+estado_documental: final
+autoria: Guilherme Farias Lima
+gerado_por: sistema-operacional
+criado_em: 2026-12-20T19:56:52.411Z
+atualizado_em: 2026-12-20T19:56:52.411Z
+id: ac2e6fda-8546-4e9a-964c-7882beee1568
+evento_id: ac2e6fda-8546-4e9a-964c-7882beee1568
+tarefa_id: T-155
+sequencia: 19
+tipo_evento: tarefa.transicao
+ocorrido_em: 2026-12-20T19:56:52.411Z
+hash_anterior: 5abdb736bd424349fa23a10dcf8be056bc44239103ef5d8a319ca8662cd397f2
+hash: f5fbd94c6ec6f790ca3eac57f01b12d123d3e3cbbb8bc42e75f7e954093d5d7e
+estado_anterior: bloqueada
+estado_destino: contexto_pendente
+motivo: diretor (sub-wf1210-17) reescopa pela reentrega, conforme OP-845 e RC-T-155-r2. Conferido por comando: (1) grep -n porLegado research/tarefas/T-155/outbox/codigo/indexar-corpus.js mostra linha 142 porLegado.set(origem_legada, registro), Map de um registro por chave: a causa esta na entrega; (2) grep -n linhagens research/ferramentas/indexar-corpus.js mostra linha 102: linhagens segue fora do indice vivo, a premissa vive; (3) grep -l OP-845 research/tarefas/*/tarefa.md: nenhuma outra tarefa depende. A REMONTAGEM PRECISA: bundle anterior mais RC-T-155-r2, OP-845 e o evento de reescopo do criterio de morte. A ENTREGA PRECISA: indicesPropriedade como lista de registros por origem_legada, deduplicarChunks percorrendo a lista, nas DUAS copias (indexar-corpus.js e medir-dedup-t155.js), e criterio 2 medido por digest sobre todas as entidades com par no contrafactual tudo-migrado (script de RC-T-155-r2 devolve 32 hoje, deve devolver 0), alem do criterio 1 e de OP-738. RC-T-155-r2 continua aberta; fecha-la e ato de revisor-critico distinto do executor, e sair de bloqueada zera a contagem do freio de Z-042 e devolve o parecer a faixa 7. Decidido sem o dono.
+ator: sub-wf1210-17
+superou_bloqueio: OP-845
+---
+
+# Evento 000019 — tarefa.transicao
+
+## Motivo
+
+diretor (sub-wf1210-17) reescopa pela reentrega, conforme OP-845 e RC-T-155-r2. Conferido por comando: (1) grep -n porLegado research/tarefas/T-155/outbox/codigo/indexar-corpus.js mostra linha 142 porLegado.set(origem_legada, registro), Map de um registro por chave: a causa esta na entrega; (2) grep -n linhagens research/ferramentas/indexar-corpus.js mostra linha 102: linhagens segue fora do indice vivo, a premissa vive; (3) grep -l OP-845 research/tarefas/*/tarefa.md: nenhuma outra tarefa depende. A REMONTAGEM PRECISA: bundle anterior mais RC-T-155-r2, OP-845 e o evento de reescopo do criterio de morte. A ENTREGA PRECISA: indicesPropriedade como lista de registros por origem_legada, deduplicarChunks percorrendo a lista, nas DUAS copias (indexar-corpus.js e medir-dedup-t155.js), e criterio 2 medido por digest sobre todas as entidades com par no contrafactual tudo-migrado (script de RC-T-155-r2 devolve 32 hoje, deve devolver 0), alem do criterio 1 e de OP-738. RC-T-155-r2 continua aberta; fecha-la e ato de revisor-critico distinto do executor, e sair de bloqueada zera a contagem do freio de Z-042 e devolve o parecer a faixa 7. Decidido sem o dono.
+
+## research/tarefas/T-155/eventos/000015-tarefa-transicao.md
+
+---
+tipo_documento: operacao.evento
+estado_documental: final
+autoria: Guilherme Farias Lima
+gerado_por: sistema-operacional
+criado_em: 2026-10-06T02:29:50.794Z
+atualizado_em: 2026-10-06T02:29:50.794Z
+id: 37f5ca88-f3cf-4812-aa71-c674fc32def3
+evento_id: 37f5ca88-f3cf-4812-aa71-c674fc32def3
+tarefa_id: T-155
+sequencia: 15
+tipo_evento: tarefa.transicao
+ocorrido_em: 2026-10-06T02:29:50.794Z
+hash_anterior: 82b6eba7eb27e9507383cdf0caa185992cd7d8c3d70a45761cecbc7e10c49f1e
+hash: c0611be8c0a235afc6bcc685ea5655b342e59c1e19103c75ab84fdd2b2b802f2
+estado_anterior: executando
+estado_destino: resultado_entregue
+motivo: reentrega (RC-T-155/OP-738), estado de execucao INCONCLUSIVO: os tres criterios pre-registrados nao fecham juntos em nenhuma das duas variantes medidas (git_head f9451893, 31308 chunks brutos, instrumentar-sobrevivente-t155.js + medir-dedup-t155.js). Variante A adotada (1 sobrevivente por digest escolhido entre lados autoritativos, research primeiro; campo sobrevivente por decisao), nas DUAS copias com declaracao byte-identica (sha256 8bab1225...): defeito proprio de RC-T-155 (sobrevivente alheio) 17 -> 0 grupos; morte 1 30,5% passou (atribuivel so a linhagens 28,7%); morte 2 passou por vacuidade, contrafactual tudo-migrado 252 -> 0 decisoes com sobrevivente em fontes-legadas; criterio literal de OP-738 FALHA: 253 grupos/555 decisoes com mantido != sobrevivente, todos conflito entre entidades (ate 153 mantidos distintos num grupo; soma(n-1)=555), incompativel com dedup por digest. Variante B (todos autoritativos, codigo/variante-b-todos-autoritativos.js) zera OP-738 mas morte 1 cai a 28,8% (falha). Divergencia do pedido de OP-738 declarada (papel 9.1). Anomalia: RC-T-155 atribuiu 279/583 ao terceiro alheio; medido antes do conserto 264/572 divergentes, so 17 grupos alheios. Errata datada da secao 4 (e da frase de comparacao byte a byte da secao 3) em resultado.md R.6, registro anterior preservado. Autotestes sinteticos: versao anterior falha casos 1 e 2, A passa os 3. Preflight: PASSOU 7262 documentos. sha256 (LF, sem CRLF): resultado.md ec1a0f6da93470bc472e4cf438b860fb6d589ffefbbed68f1f6d947d4e69012d; propostas.md ae92fa8ed4bd7e3a8150d084369bf6761bf0671963216dde97957a8d588dc7d7 (inalterado); codigo/indexar-corpus.js 1c8f7500812ac2d3e2acb81086891f9ce91ce6afc04a33dc1e5a9fc9728b407b; codigo/instrumentar-sobrevivente-t155.js b83ae54cd33f4932883ba6c38cc291fbf8a64f39e781c71bdba67192ce1bede8; codigo/medir-dedup-t155.js 890f1ffaefd0342fb90e4b112182c0c91fceb1ee6a8abfe7d9ee3e519ee17bb4; codigo/variante-b-todos-autoritativos.js a99089a881dfbfda324acce2242c432cc4c6f442dca357920275de7265493e1d; tabelas/instrumentacao-antes.json 600c4d325b6b0ccf93d31a76317b16b0c7a6ccbb87b1dc144f8f4c5c06874e83; tabelas/instrumentacao-depois.json b1f52914bedc788b47e3ad9bcd319f609211372f671bd3ab947e68c9f834c36e; tabelas/instrumentacao-variante-b.json 57e6aef6a0535216c59bd9017ef3b64292cb7f0998ca6d9ceb52e527494371bd; tabelas/medir-dedup-t155.json af2d4badf62435d6ab88ee843755472d523d3ed2f8cc1e36781f8cd9646b0bdd. RC-T-155 continua aberta: fecha-la e ato de revisor-critico distinto.
+ator: agente-4
+outbox_codigo_sha256: indexar-corpus.js=1c8f7500812ac2d3e2acb81086891f9ce91ce6afc04a33dc1e5a9fc9728b407b;instrumentar-sobrevivente-t155.js=b83ae54cd33f4932883ba6c38cc291fbf8a64f39e781c71bdba67192ce1bede8;medir-dedup-t155.js=890f1ffaefd0342fb90e4b112182c0c91fceb1ee6a8abfe7d9ee3e519ee17bb4;variante-b-todos-autoritativos.js=a99089a881dfbfda324acce2242c432cc4c6f442dca357920275de7265493e1d
+---
+
+# Evento 000015 — tarefa.transicao
+
+## Motivo
+
+reentrega (RC-T-155/OP-738), estado de execucao INCONCLUSIVO: os tres criterios pre-registrados nao fecham juntos em nenhuma das duas variantes medidas (git_head f9451893, 31308 chunks brutos, instrumentar-sobrevivente-t155.js + medir-dedup-t155.js). Variante A adotada (1 sobrevivente por digest escolhido entre lados autoritativos, research primeiro; campo sobrevivente por decisao), nas DUAS copias com declaracao byte-identica (sha256 8bab1225...): defeito proprio de RC-T-155 (sobrevivente alheio) 17 -> 0 grupos; morte 1 30,5% passou (atribuivel so a linhagens 28,7%); morte 2 passou por vacuidade, contrafactual tudo-migrado 252 -> 0 decisoes com sobrevivente em fontes-legadas; criterio literal de OP-738 FALHA: 253 grupos/555 decisoes com mantido != sobrevivente, todos conflito entre entidades (ate 153 mantidos distintos num grupo; soma(n-1)=555), incompativel com dedup por digest. Variante B (todos autoritativos, codigo/variante-b-todos-autoritativos.js) zera OP-738 mas morte 1 cai a 28,8% (falha). Divergencia do pedido de OP-738 declarada (papel 9.1). Anomalia: RC-T-155 atribuiu 279/583 ao terceiro alheio; medido antes do conserto 264/572 divergentes, so 17 grupos alheios. Errata datada da secao 4 (e da frase de comparacao byte a byte da secao 3) em resultado.md R.6, registro anterior preservado. Autotestes sinteticos: versao anterior falha casos 1 e 2, A passa os 3. Preflight: PASSOU 7262 documentos. sha256 (LF, sem CRLF): resultado.md ec1a0f6da93470bc472e4cf438b860fb6d589ffefbbed68f1f6d947d4e69012d; propostas.md ae92fa8ed4bd7e3a8150d084369bf6761bf0671963216dde97957a8d588dc7d7 (inalterado); codigo/indexar-corpus.js 1c8f7500812ac2d3e2acb81086891f9ce91ce6afc04a33dc1e5a9fc9728b407b; codigo/instrumentar-sobrevivente-t155.js b83ae54cd33f4932883ba6c38cc291fbf8a64f39e781c71bdba67192ce1bede8; codigo/medir-dedup-t155.js 890f1ffaefd0342fb90e4b112182c0c91fceb1ee6a8abfe7d9ee3e519ee17bb4; codigo/variante-b-todos-autoritativos.js a99089a881dfbfda324acce2242c432cc4c6f442dca357920275de7265493e1d; tabelas/instrumentacao-antes.json 600c4d325b6b0ccf93d31a76317b16b0c7a6ccbb87b1dc144f8f4c5c06874e83; tabelas/instrumentacao-depois.json b1f52914bedc788b47e3ad9bcd319f609211372f671bd3ab947e68c9f834c36e; tabelas/instrumentacao-variante-b.json 57e6aef6a0535216c59bd9017ef3b64292cb7f0998ca6d9ceb52e527494371bd; tabelas/medir-dedup-t155.json af2d4badf62435d6ab88ee843755472d523d3ed2f8cc1e36781f8cd9646b0bdd. RC-T-155 continua aberta: fecha-la e ato de revisor-critico distinto.
+
+## research/tarefas/T-155/outbox/codigo/instrumentar-sobrevivente-t155.js
+
+#!/usr/bin/env node
+// research-meta
+// id: research.tarefas.T-155.instrumentar-sobrevivente
+// tipo_documento: evidencia.codigo
+// estado_documental: ativo
+// autoria: Guilherme Farias Lima
+// criado_em: 2026-10-06
+// atualizado_em: 2026-10-06
+"use strict";
+
+// INSTRUMENTACAO DE RC-T-155 / OP-738 (reentrega de T-155).
+//
+// Pergunta medida: para cada decisao de fase registrada por `deduplicarChunks` em
+// `porFase` (o que vira `meta.dedup.decisoes_por_fase` no indice), o arquivo declarado como
+// `mantido` e o sobrevivente REAL do grupo em `chunks`?
+//
+// Caixa-preta de proposito: os sobreviventes reais de cada grupo sao lidos da SAIDA (`chunks`,
+// agrupada por sha256 do texto), nao de variavel interna da funcao. Assim a mesma medicao
+// serve para a versao com defeito (um sobrevivente por grupo) e para a corrigida (um ou mais:
+// os lados autoritativos decididos). Uma decisao diverge quando o seu `mantido` nao esta
+// entre os sobreviventes reais do grupo.
+//
+// As DUAS copias da funcao (`indexar-corpus.js` e `medir-dedup-t155.js`, ambas em
+// `outbox/codigo/`) sao medidas separadamente: a declaracao e extraida pelo extrator
+// canonico `research/ferramentas/extrair-declaracao-js.js` e compilada com `sha256` no escopo.
+// Isso evita depender do `RAIZ` por `__dirname` de `indexar-corpus.js`, que quebra fora de
+// `research/ferramentas/`.
+//
+// NAO TOCA A REDE. Le o corpus vivo (mesmas regras de `medir-dedup-t155.js`) e
+// `research/migracao/propriedade.md` vivo.
+//
+// USO
+//   node instrumentar-sobrevivente-t155.js [rotulo] [copia1.js copia2.js ...]
+//   (sem copias: as duas de outbox/codigo/)
+
+const fs = require("node:fs");
+const path = require("node:path");
+const crypto = require("node:crypto");
+const { execFileSync } = require("node:child_process");
+
+const RAIZ = path.resolve(__dirname, "../../../../..");
+const AQUI = __dirname;
+const { extrairDeclaracaoJs } = require(path.join(RAIZ, "research/ferramentas/extrair-declaracao-js.js"));
+const { parseOwnershipFile, validateOwnership } = require(path.join(RAIZ, "research/ferramentas/propriedade.js"));
+const medir = require(path.join(AQUI, "medir-dedup-t155.js"));
+
+function sha256(v) { return crypto.createHash("sha256").update(v).digest("hex"); }
+function sha256Arquivo(p) { return sha256(fs.readFileSync(p)); }
+function gitSha() {
+  try { return execFileSync("git", ["-C", RAIZ, "rev-parse", "HEAD"], { encoding: "utf8" }).trim(); }
+  catch { return null; }
+}
+
+function compilarDedup(arquivo) {
+  const fonte = fs.readFileSync(arquivo, "utf8");
+  const declaracao = extrairDeclaracaoJs(fonte, "deduplicarChunks");
+  if (!declaracao) throw new Error(`deduplicarChunks nao encontrada em ${arquivo}`);
+  // eslint-disable-next-line no-new-func
+  const fn = new Function("sha256", `${declaracao}\nreturn deduplicarChunks;`)(sha256);
+  return { fn, declaracao, declaracao_sha256: sha256(declaracao) };
+}
+
+// Mede uma saida de deduplicarChunks contra a pergunta de OP-738.
+function medirDivergencias(chunksBrutos, dedup) {
+  const membrosPorHash = new Map();
+  for (const c of chunksBrutos) {
+    const h = sha256(c.texto);
+    membrosPorHash.set(h, (membrosPorHash.get(h) || 0) + 1);
+  }
+  const sobrevivente = new Map(); // hash -> Set de arquivos sobreviventes
+  let gruposComMaisDeUmSobrevivente = 0;
+  for (const c of dedup.chunks) {
+    const h = sha256(c.texto);
+    if (!sobrevivente.has(h)) sobrevivente.set(h, new Set());
+    const s = sobrevivente.get(h);
+    if (s.size === 1) gruposComMaisDeUmSobrevivente += 1;
+    s.add(c.arquivo);
+  }
+  const lista = (h) => [...sobrevivente.get(h)];
+  const decisoesPorHash = new Map();
+  for (const d of dedup.porFase) {
+    if (!decisoesPorHash.has(d.sha256_texto)) decisoesPorHash.set(d.sha256_texto, []);
+    decisoesPorHash.get(d.sha256_texto).push(d);
+  }
+  const divergentes = dedup.porFase.filter((d) => !sobrevivente.get(d.sha256_texto).has(d.mantido));
+  // Defeito proprio de RC-T-155: grupo com decisao de fase cujo sobrevivente real nao e
+  // NENHUM dos lados autoritativos decididos (um terceiro arquivo alheio a propriedade.md).
+  const mantidosPorHash = new Map();
+  for (const d of dedup.porFase) {
+    if (!mantidosPorHash.has(d.sha256_texto)) mantidosPorHash.set(d.sha256_texto, new Set());
+    mantidosPorHash.get(d.sha256_texto).add(d.mantido);
+  }
+  let gruposComSobreviventeAlheio = 0;
+  for (const [h, ms] of mantidosPorHash) {
+    if (![...sobrevivente.get(h)].some((a) => ms.has(a))) gruposComSobreviventeAlheio += 1;
+  }
+  // Campo `sobrevivente` gravado pela versao corrigida: confere se ele diz a verdade.
+  const comCampo = dedup.porFase.filter((d) => Object.prototype.hasOwnProperty.call(d, "sobrevivente"));
+  const campoMentindo = comCampo.filter((d) => !sobrevivente.get(d.sha256_texto).has(d.sobrevivente)).length;
+  const removidoSobrevivendo = dedup.porFase.filter((d) => sobrevivente.get(d.sha256_texto).has(d.removido)).length;
+  const gruposDivergentes = new Set(divergentes.map((d) => d.sha256_texto));
+  let gruposComDecisaoERestantesMaiorQue1 = 0;
+  let gruposComMaisDeUmMantidoDistinto = 0;
+  let maxMantidosDistintos = 0;
+  let somaMantidosDistintosMenos1 = 0;
+  const exemplosConflito = [];
+  for (const [h, ds] of decisoesPorHash) {
+    if (membrosPorHash.get(h) - ds.length > 1) gruposComDecisaoERestantesMaiorQue1 += 1;
+    const mantidosDistintos = new Set(ds.map((d) => d.mantido));
+    maxMantidosDistintos = Math.max(maxMantidosDistintos, mantidosDistintos.size);
+    somaMantidosDistintosMenos1 += mantidosDistintos.size - 1;
+    if (mantidosDistintos.size > 1) {
+      gruposComMaisDeUmMantidoDistinto += 1;
+      if (exemplosConflito.length < 5) {
+        exemplosConflito.push({ sha256_texto: h, mantidos: [...mantidosDistintos], sobreviventes: lista(h) });
+      }
+    }
+  }
+  const removidos = new Set(dedup.porFase.map((d) => `${d.sha256_texto}|${d.removido}`));
+  const mantidoTambemRemovido = dedup.porFase.filter((d) => removidos.has(`${d.sha256_texto}|${d.mantido}`)).length;
+  return {
+    chunks_antes: dedup.chunksAntes,
+    chunks_depois: dedup.chunksDepois,
+    grupos_com_duplicata: dedup.gruposComDuplicata,
+    decisoes_de_fase: dedup.porFase.length,
+    grupos_com_decisao_de_fase: decisoesPorHash.size,
+    grupos_com_decisao_e_mais_de_um_restante: gruposComDecisaoERestantesMaiorQue1,
+    grupos_com_mantido_divergente_do_sobrevivente: gruposDivergentes.size,
+    decisoes_com_mantido_divergente_do_sobrevivente: divergentes.length,
+    grupos_com_decisoes_de_mantidos_distintos: gruposComMaisDeUmMantidoDistinto,
+    max_mantidos_distintos_num_grupo: maxMantidosDistintos,
+    soma_sobre_grupos_de_mantidos_distintos_menos_1: somaMantidosDistintosMenos1,
+    decisoes_cujo_mantido_foi_removido_por_outra_decisao: mantidoTambemRemovido,
+    decisoes_cujo_removido_sobreviveu: removidoSobrevivendo,
+    grupos_com_decisao_cujo_sobrevivente_nao_e_nenhum_lado_autoritativo: gruposComSobreviventeAlheio,
+    decisoes_com_campo_sobrevivente: comCampo.length,
+    decisoes_cujo_campo_sobrevivente_nao_sobreviveu: campoMentindo,
+    reducao_de_chunks_fracao: 1 - dedup.chunksDepois / dedup.chunksAntes,
+    grupos_com_mais_de_um_sobrevivente: gruposComMaisDeUmSobrevivente,
+    exemplos_conflito_entre_decisoes: exemplosConflito,
+    exemplos_divergencia: divergentes.slice(0, 5).map((d) => ({ ...d, sobreviventes_reais: lista(d.sha256_texto) })),
+    sobrevivente,
+  };
+}
+
+// Contrafactual para o ramo `origem_atual === "research"`: zero entidades estao em fase
+// `migrada` no ledger vivo, entao o criterio 2 so e exercitado se fingirmos a migracao.
+// Aqui TODA entidade com par (origem_legada, destino) passa a `migrada`/`research`, e se
+// conta, para cada grupo em que o destino de alguma delas aparece, se o sobrevivente esta
+// em `fontes-legadas/`. Nao muda propriedade.md; e uma copia em memoria dos indices.
+function contrafactualTudoMigrado(indices) {
+  const porLegado = new Map();
+  const porDestino = new Map();
+  for (const [k, r] of indices.porLegado) {
+    const r2 = { ...r, fase: "migrada", origem_atual: "research" };
+    porLegado.set(k, r2);
+    porDestino.set(r2.destino.replace(/`/g, ""), r2);
+  }
+  return { porLegado, porDestino };
+}
+
+function medirContrafactual(chunksBrutos, dedup) {
+  const r = medirDivergencias(chunksBrutos, dedup);
+  const violacoes = dedup.porFase.filter((d) => [...r.sobrevivente.get(d.sha256_texto)].some((a) => a.startsWith("fontes-legadas/")));
+  const gruposViolando = new Set(violacoes.map((d) => d.sha256_texto));
+  return {
+    decisoes_de_fase: dedup.porFase.length,
+    decisoes_cujo_mantido_declarado_e_fontes_legadas: dedup.porFase.filter((d) => d.mantido.startsWith("fontes-legadas/")).length,
+    decisoes_com_algum_sobrevivente_do_grupo_em_fontes_legadas: violacoes.length,
+    grupos_com_algum_sobrevivente_em_fontes_legadas: gruposViolando.size,
+    decisoes_com_mantido_divergente_do_sobrevivente: r.decisoes_com_mantido_divergente_do_sobrevivente,
+    decisoes_cujo_removido_sobreviveu: r.decisoes_cujo_removido_sobreviveu,
+    exemplos: violacoes.slice(0, 5).map((d) => ({ ...d, sobreviventes_reais: [...r.sobrevivente.get(d.sha256_texto)] })),
+  };
+}
+
+// GROUND TRUTH (papel secao 3): tres grupos sinteticos com resposta conhecida, rodados contra
+// cada copia ANTES do corpus real. Aparece na saida; falhar nao aborta, porque a versao com
+// defeito TEM de falhar o caso 1 — e isso que a reproducao do parecer exige.
+//   caso 1 (RC-T-155): texto T em a/alheio.md, fontes-legadas/x.md (legado de E1, fase
+//          validada, origem_atual obsidian) e research/linhagens/x.md (destino de E1).
+//          Esperado: sobrevive fontes-legadas/x.md.
+//   caso 2 (criterio 2): mesmo trio, E1 em fase migrada (origem_atual research).
+//          Esperado: sobrevive research/linhagens/x.md.
+//   caso 3 (conflito): texto U e par de E2 (validada) e de E3 (migrada), mais um alheio.
+//          Esperado na variante adotada: sobrevive o lado research de E3, e a decisao de E2
+//          declara mantido != sobrevivente.
+function autoteste(fn) {
+  const reg = (entidade, fase, origem_atual, legado, destino) => ({ entidade, fase, origem_atual, origem_legada: legado, destino });
+  const idx = (registros) => ({ porLegado: new Map(registros.map((r) => [r.origem_legada, r])), porDestino: new Map(registros.map((r) => [r.destino, r])) });
+  const ch = (arquivo, texto) => ({ arquivo, texto, id: arquivo });
+  const trio = (t) => [ch("a/alheio.md", t), ch("fontes-legadas/x.md", t), ch("research/linhagens/x.md", t)];
+  const unico = (out, t) => out.chunks.filter((c) => c.texto === t).map((c) => c.arquivo);
+  const r1 = unico(fn(trio("T"), idx([reg("E1", "validada", "obsidian", "fontes-legadas/x.md", "research/linhagens/x.md")])), "T");
+  const r2 = unico(fn(trio("T"), idx([reg("E1", "migrada", "research", "fontes-legadas/x.md", "research/linhagens/x.md")])), "T");
+  const c3 = [ch("a/alheio.md", "U"), ch("fontes-legadas/e2.md", "U"), ch("fontes-legadas/e3.md", "U"), ch("research/linhagens/e2.md", "U"), ch("research/linhagens/e3.md", "U")];
+  const o3 = fn(c3, idx([reg("E2", "validada", "obsidian", "fontes-legadas/e2.md", "research/linhagens/e2.md"), reg("E3", "migrada", "research", "fontes-legadas/e3.md", "research/linhagens/e3.md")]));
+  const r3 = unico(o3, "U");
+  return {
+    caso1_rc_t_155: { sobreviventes: r1, esperado: ["fontes-legadas/x.md"], passou: JSON.stringify(r1) === JSON.stringify(["fontes-legadas/x.md"]) },
+    caso2_migrada: { sobreviventes: r2, esperado: ["research/linhagens/x.md"], passou: JSON.stringify(r2) === JSON.stringify(["research/linhagens/x.md"]) },
+    caso3_conflito: {
+      sobreviventes: r3,
+      esperado_variante_adotada: ["research/linhagens/e3.md"],
+      nenhum_sobrevivente_em_fontes_legadas_nem_alheio: r3.length > 0 && r3.every((a) => a.startsWith("research/")),
+      decisoes: o3.porFase,
+    },
+  };
+}
+
+function semMapa(r) { const { sobrevivente, ...resto } = r; return resto; }
+
+function main(argv = process.argv.slice(2)) {
+  const rotulo = argv[0] || "sem-rotulo";
+  const copias = argv.length > 1 ? argv.slice(1) : [path.join(AQUI, "indexar-corpus.js"), path.join(AQUI, "medir-dedup-t155.js")];
+
+  const arquivos = [
+    ...medir.listarArquivosDe(medir.DIRETORIOS_SEM_LINHAGENS, true),
+    ...medir.listarArquivosDe(["research/linhagens"], false),
+  ];
+  const chunksBrutos = medir.coletarChunks(arquivos);
+  const ownershipPath = path.join(RAIZ, "research/migracao/propriedade.md");
+  const ownership = validateOwnership(parseOwnershipFile(ownershipPath), RAIZ);
+  const indices = medir.indicesPropriedade(ownership);
+  const fases = {};
+  for (const r of ownership.records) fases[r.fase] = (fases[r.fase] || 0) + 1;
+
+  const porCopia = {};
+  for (const copia of copias) {
+    const { fn, declaracao_sha256 } = compilarDedup(copia);
+    const dedup = fn(chunksBrutos, indices);
+    const medido = medirDivergencias(chunksBrutos, dedup);
+    const real = semMapa(medido);
+    const exemploDecisoes = dedup.porFase.filter((d) => d.entidade === "PSQ-PREPRINT-SCHOOF-M2").map((d) => ({ ...d, sobreviventes_reais: [...medido.sobrevivente.get(d.sha256_texto)] }));
+    const violacoesMigradaReal = dedup.porFase.filter((d) => d.fase === "migrada").length;
+    const contra = medirContrafactual(chunksBrutos, fn(chunksBrutos, contrafactualTudoMigrado(indices)));
+    porCopia[path.relative(RAIZ, copia).split(path.sep).join("/")] = {
+      arquivo_sha256_bytes_brutos: sha256Arquivo(copia),
+      autoteste_sintetico: autoteste(fn),
+      declaracao_deduplicarChunks_sha256: declaracao_sha256,
+      ledger_real: { ...real, decisoes_envolvendo_entidade_migrada: violacoesMigradaReal, exemplo_RC_T_155: exemploDecisoes },
+      contrafactual_todas_as_entidades_com_par_migradas: contra,
+    };
+  }
+  const declaracoes = Object.values(porCopia).map((c) => c.declaracao_deduplicarChunks_sha256);
+
+  const exemplo = "PSQ-PREPRINT-SCHOOF-M2";
+  const saida = {
+    gerado_por: "research/tarefas/T-155/outbox/codigo/instrumentar-sobrevivente-t155.js",
+    rotulo,
+    gerado_em: new Date().toISOString(),
+    git_head: gitSha(),
+    corpus_e_vivo: "o repositorio muda entre corridas; os numeros valem para o git_head e o instante acima.",
+    propriedade_md_sha256: sha256Arquivo(ownershipPath),
+    entidades_por_fase: fases,
+    arquivos_lidos: arquivos.length,
+    chunks_brutos: chunksBrutos.length,
+    copias_com_declaracao_byte_identica: new Set(declaracoes).size === 1,
+    por_copia: porCopia,
+    exemplo_RC_T_155: exemplo,
+  };
+  process.stdout.write(`${JSON.stringify(saida, null, 2)}\n`);
+  return saida;
+}
+
+module.exports = { autoteste, compilarDedup, medirDivergencias, contrafactualTudoMigrado, medirContrafactual, main };
+
+if (require.main === module) main();
+
+## research/tarefas/T-155/outbox/codigo/variante-b-todos-autoritativos.js
+
+#!/usr/bin/env node
+// research-meta
+// id: research.tarefas.T-155.variante-b-todos-autoritativos
+// tipo_documento: evidencia.codigo
+// estado_documental: ativo
+// autoria: Guilherme Farias Lima
+// criado_em: 2026-10-06
+// atualizado_em: 2026-10-06
+"use strict";
+
+// VARIANTE B de `deduplicarChunks`, MEDIDA E NAO ADOTADA na reentrega de T-155 (2026-10-06).
+//
+// Difere da adotada (`indexar-corpus.js`/`medir-dedup-t155.js`, variante A) num ponto so:
+// com decisao de fase no grupo, sobrevivem TODOS os lados autoritativos decididos, e nao um
+// por digest. Satisfaz o criterio literal de OP-738 (nenhum `mantido` declarado fora dos
+// sobreviventes), mas guarda o mesmo texto mais de uma vez — deixa de ser deduplicacao por
+// digest, que e o objetivo da tarefa — e a reducao de chunks cai abaixo do limiar de 30 %
+// do criterio de morte 1 no corpus medido. Os numeros estao em
+// `tabelas/instrumentacao-variante-b.json`, gerados por:
+//   node instrumentar-sobrevivente-t155.js variante-b variante-b-todos-autoritativos.js
+// Guardada para que a comparacao A x B seja regeneravel, nao para ser promovida.
+
+const crypto = require("node:crypto");
+function sha256(v) { return crypto.createHash("sha256").update(v).digest("hex"); }
+
+function deduplicarChunks(chunks, indices) {
+  const grupos = new Map();
+  for (const chunk of chunks) {
+    const hash = sha256(chunk.texto);
+    if (!grupos.has(hash)) grupos.set(hash, []);
+    grupos.get(hash).push(chunk);
+  }
+  const mantidos = [];
+  const porFase = [];
+  let removidosGenericos = 0;
+  let gruposComDuplicata = 0;
+  let gruposComMaisDeUmAutoritativo = 0;
+  for (const [hash, grupo] of grupos) {
+    if (grupo.length === 1) { mantidos.push(grupo[0]); continue; }
+    gruposComDuplicata += 1;
+    const porArquivo = new Map(grupo.map((chunk) => [chunk.arquivo, chunk]));
+    const descartados = new Set();
+    const autoritativos = new Set();
+    for (const [arquivo, chunk] of porArquivo) {
+      if (descartados.has(chunk)) continue;
+      const registro = indices.porLegado.get(arquivo);
+      if (!registro) continue;
+      const par = porArquivo.get(registro.destino);
+      if (!par || descartados.has(par)) continue;
+      const ladoAutoritativo = registro.origem_atual === "research" ? par : chunk;
+      const perdedor = ladoAutoritativo === chunk ? par : chunk;
+      descartados.add(perdedor);
+      autoritativos.add(ladoAutoritativo);
+      porFase.push({
+        entidade: registro.entidade,
+        fase: registro.fase,
+        sha256_texto: hash,
+        mantido: ladoAutoritativo.arquivo,
+        removido: perdedor.arquivo,
+      });
+    }
+    // T-155 reentrega (RC-T-155, OP-738): com decisao de fase no grupo, sobrevivem os lados
+    // autoritativos decididos — todos eles, na ordem do grupo — e nunca um terceiro membro
+    // alheio a `propriedade.md`. Um so sobrevivente nao basta: o mesmo texto pode ser par de
+    // VARIAS entidades, cada uma com o seu lado autoritativo, e manter so um faria o
+    // `mantido` declarado das outras mentir. Sem decisao de fase, o generico de antes:
+    // sobrevive o primeiro na ordem de `listarArquivos()` (alfabetica, deterministica).
+    const restantes = grupo.filter((chunk) => !descartados.has(chunk));
+    const sobreviventes = autoritativos.size > 0
+      ? restantes.filter((chunk) => autoritativos.has(chunk))
+      : [restantes[0]];
+    if (sobreviventes.length > 1) gruposComMaisDeUmAutoritativo += 1;
+    for (const chunk of sobreviventes) mantidos.push(chunk);
+    removidosGenericos += restantes.length - sobreviventes.length;
+  }
+  return {
+    chunks: mantidos,
+    chunksAntes: chunks.length,
+    chunksDepois: mantidos.length,
+    gruposComDuplicata,
+    gruposComMaisDeUmAutoritativo,
+    porFase,
+    removidosPorFase: porFase.length,
+    removidosGenericos,
+  };
+}
+
+module.exports = { deduplicarChunks };
+
+if (require.main === module) {
+  process.stdout.write("variante B: so exporta deduplicarChunks; meca com instrumentar-sobrevivente-t155.js\n");
+}
+
+## research/tarefas/T-155/outbox/tabelas/instrumentacao-antes.json
+
+{
+  "gerado_por": "research/tarefas/T-155/outbox/codigo/instrumentar-sobrevivente-t155.js",
+  "rotulo": "antes-do-conserto-copias-congeladas-no-bundle",
+  "gerado_em": "2026-10-06T02:28:56.902Z",
+  "git_head": "f94518939caff13e9a98db6975f7e2f543d78cf9",
+  "corpus_e_vivo": "o repositorio muda entre corridas; os numeros valem para o git_head e o instante acima.",
+  "propriedade_md_sha256": "c7a5753f43a4c39a2a0402675d4d5cc3c7fb102eaf9ceef276cda405cd8add3e",
+  "entidades_por_fase": {
+    "preparada": 261,
+    "validada": 374
+  },
+  "arquivos_lidos": 2732,
+  "chunks_brutos": 31308,
+  "copias_com_declaracao_byte_identica": false,
+  "por_copia": {
+    "research/tarefas/T-155/bundle/arquivos/research/tarefas/T-155/outbox/codigo/indexar-corpus.js": {
+      "arquivo_sha256_bytes_brutos": "57d3f409d4ee36a012bfeeea5bed0f2380c6b2f5009feeccf129e6cf35105ee5",
+      "autoteste_sintetico": {
+        "caso1_rc_t_155": {
+          "sobreviventes": [
+            "a/alheio.md"
+          ],
+          "esperado": [
+            "fontes-legadas/x.md"
+          ],
+          "passou": false
+        },
+        "caso2_migrada": {
+          "sobreviventes": [
+            "a/alheio.md"
+          ],
+          "esperado": [
+            "research/linhagens/x.md"
+          ],
+          "passou": false
+        },
+        "caso3_conflito": {
+          "sobreviventes": [
+            "a/alheio.md"
+          ],
+          "esperado_variante_adotada": [
+            "research/linhagens/e3.md"
+          ],
+          "nenhum_sobrevivente_em_fontes_legadas_nem_alheio": false,
+          "decisoes": [
+            {
+              "entidade": "E2",
+              "fase": "validada",
+              "sha256_texto": "a25513c7e0f6eaa80a3337ee18081b9e2ed09e00af8531c8f7bb2542764027e7",
+              "mantido": "fontes-legadas/e2.md",
+              "removido": "research/linhagens/e2.md"
+            },
+            {
+              "entidade": "E3",
+              "fase": "migrada",
+              "sha256_texto": "a25513c7e0f6eaa80a3337ee18081b9e2ed09e00af8531c8f7bb2542764027e7",
+              "mantido": "research/linhagens/e3.md",
+              "removido": "fontes-legadas/e3.md"
+            }
+          ]
+        }
+      },
+      "declaracao_deduplicarChunks_sha256": "c98ca642a548a30adc25ad64a0ebb653a5e33502944acecf97a9207ffc3568a4",
+      "ledger_real": {
+        "chunks_antes": 31308,
+        "chunks_depois": 21751,
+        "grupos_com_duplicata": 7554,
+        "decisoes_de_fase": 7964,
+        "grupos_com_decisao_de_fase": 7409,
+        "grupos_com_decisao_e_mais_de_um_restante": 279,
+        "grupos_com_mantido_divergente_do_sobrevivente": 264,
+        "decisoes_com_mantido_divergente_do_sobrevivente": 572,
+        "grupos_com_decisoes_de_mantidos_distintos": 253,
+        "max_mantidos_distintos_num_grupo": 153,
+        "soma_sobre_grupos_de_mantidos_distintos_menos_1": 555,
+        "decisoes_cujo_mantido_foi_removido_por_outra_decisao": 0,
+        "decisoes_cujo_removido_sobreviveu": 0,
+        "grupos_com_decisao_cujo_sobrevivente_nao_e_nenhum_lado_autoritativo": 17,
+        "decisoes_com_campo_sobrevivente": 0,
+        "decisoes_cujo_campo_sobrevivente_nao_sobreviveu": 0,
+        "reducao_de_chunks_fracao": 0.30525744218730033,
+        "grupos_com_mais_de_um_sobrevivente": 0,
+        "exemplos_conflito_entre_decisoes": [
+          {
+            "sha256_texto": "9a4e1774c82adb10243600d20da3dc30b41c9b83f16a96f9d320a13819494fed",
+            "mantidos": [
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/onde_esta_o_padrao.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_100k_zeros.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f1_f2_histograma2d.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f4f7_multiplicativo_mesoscala.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f5_controle_circularidade.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f5_tomografia_crt.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f7_controle_curtose.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_hardy_littlewood.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_number_variance.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_reconstrucao_theta.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_teste_gue_wigner.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_zeros_riemann.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_zeros_s2_modulacao.md",
+              "fontes-legadas/brain/pesquisas/ponte_mat_cs/conservacao_julia_primorial.md",
+              "fontes-legadas/brain/pesquisas/ponte_mat_cs/medida_zero.md",
+              "fontes-legadas/brain/pesquisas/ponte_mat_cs/resultados/resultado_perspectivas_novas.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_4_caminhos_prova_Ck.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_CLT_gaussianidade.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_caminho_hibrido.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_cancelamento_full_dft.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_ck_k11_estabilidade.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_conexao_teoria.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_distribuicao_exponencial.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_interferencia_destrutiva.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_large_sieve_granville.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_prova_rho_negativo.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_quarto_momento_CLT.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_somas_caracteres_ck.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_vaughan_decomp.md"
+            ],
+            "sobreviventes": [
+              "artigos/extras/revisao_documentos_teoricos/pub2_fita_laboratorio/dados/resultado_bound_nicolas.md"
+            ]
+          },
+          {
+            "sha256_texto": "d276987bbeefa69472a269f9ef11a25e8f6014e50aed6ddf8c8e336a1b23c97e",
+            "mantidos": [
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c16_predicao_multiescala_2026-05-10.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c27_curva_i_alpha_2026-05-13.md"
+            ],
+            "sobreviventes": [
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c16_predicao_multiescala_2026-05-10.md"
+            ]
+          },
+          {
+            "sha256_texto": "0cf1da4480e4839a442e7f4f245b4053bea96d4c1278601a460a41155130b4ac",
+            "mantidos": [
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c20_curva_saturacao_10m_2026-05-10.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c21_custo_beneficio_10m_2026-05-10.md"
+            ],
+            "sobreviventes": [
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c20_curva_saturacao_10m_2026-05-10.md"
+            ]
+          },
+          {
+            "sha256_texto": "853103901bef5941c816a9afad528815a4075ab69fbb8e99fd0209c817d38027",
+            "mantidos": [
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c31_estabilidade_janelas_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c32_predicao_gaps_oos_2026-05-13.md"
+            ],
+            "sobreviventes": [
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c31_estabilidade_janelas_2026-05-13.md"
+            ]
+          },
+          {
+            "sha256_texto": "04d9004be0954bc987555a3eb44ff382192285651be44ddba15ec8a668a533e2",
+            "mantidos": [
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c33_sensibilidade_suavizacao_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c34_folds_alternativos_oos_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c35_reproducao_200m_blocos_paridade_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c36_generalizacao_temporal_200m_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c37_degradacao_janelas_posteriores_200m_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c38_treino_fixo_vs_deslizante_200m_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c39_decomposicao_prior_contadores_200m_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c40_horizonte_memoria_temporal_200m_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c41_horizonte_5_10_300m_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c42_sensibilidade_alpha_5_10_300m_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c43_mapa_transicao_alpha_300m_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c44_c46_lote1_fronteira_alpha_300m_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c50_controle_negativo_mask8_300m_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c51_decomposicao_mask8_horizonte_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c52_sintese_rota_assinatura_informacional_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c53_aplicar_c57_alpha070_300m_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c55_ponte_iexcesso_t8_t9_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c56_informacao_operacional_controlada_v1_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c57_protocolo_assinaturas_controladas_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c58_auditoria_r3_parcial_mask8_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c60_c57_segunda_escala_200m_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c62_c57_segunda_escala_alpha0675_200m_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c63_auditoria_r3_duas_escalas_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c64_controle_local_window_spoke_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c65_full_data_agregado_200m_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c66_auditar_controle_esperado_vs_seeds_50m_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c67_controle_aleatorio_agregado_200m_alpha0675_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c68_controle_aleatorio_agregado_200m_alpha070_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c69_controle_aleatorio_agregado_300m_alpha0675_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c70_controle_aleatorio_agregado_300m_alpha070_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c71_auditoria_r3_full_data_agregado_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c72_consolidado_full_data_agregado_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c72_sintese_publicavel_r3_full_data_agregado_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c73_controle_prior_gap_bin_200m_alpha0675_2026-05-15.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c74_controle_prior_gap_bin_300m_alpha0675_2026-05-15.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/teorema_refinamento_assinatura_t10_v1.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/hipoteses/h1_dependencia_nao_linear_gaps.md",
+              "fontes-legadas/brain/pesquisas/teoria_rh/compilado_resultados_teoria_rh_2026-05-15.md",
+              "fontes-legadas/labs/crivo_tensorial_bridge/VERIFICACAO_CUN_ASSINTOTICA_2026-06-01.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5_indexacao_combinadic_cliques.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5b_null_grau_preservado_beta.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5c_pressao_exclusao_colapso_beta.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5d_deficit_limite_pontual_beta.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5e_beta_model_core_beta.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5f_colapso_grafonico_beta.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5g_paley_discriminante_beta.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp02_tcg_vs_random_20seeds_resultado.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp04_null_grau_preservado_resultado.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp05_pressao_exclusao_resultado.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp06_deficit_triangulos_resultado.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp06b_configmodel_denso_resultado.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp07_beta_model_core_resultado.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp08_colapso_grafonico_resultado.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp09_paley_discriminante_resultado.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/cancelamentos_residuais_t5_linear_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/decomposicao_nucleos_x_par_grande_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/gamma_srg_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/identidades_residuais_srg_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/metrica_nao_t5_anomalia_mod7_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/normalizacao_s512_c3_gamma_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/orbitas_anharmonicas_uv_par_grande_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/orbitas_s3_uv_par_grande_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/prova_local_r5_r4_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/prova_r5_r4_legendre_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/prova_somas_duplas_kernel_x_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/red_team_cadeia_sumV_Qp_J.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/AUDITORIA_EVANS_PULHAM_SHEEHAN_1981.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/AUDITORIA_SELBERG_DIXON_LEMA_J.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/BUSCA_CITACOES_EPS_CICLOTOMICAS_2026-07-23.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/BUSCA_FORMULA_K4_G2Q_2026-07-27.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/BUSCA_K4_G2Q_FOUR_CLIQUES_2026-07-27.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/BUSCA_TERMOS_SEM_NOTACAO_K4_G2Q_2026-07-28.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/CONSOLIDACAO_PRECEDENCIA_K5_C3_T5_2026-07-28.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/VARREDURA_CITACOES_ABLMP_K4_G2Q_2026-07-28.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_agregados_corrigidos_triviais_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_beta_fronteira_degenerada_3f2_U_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_beta_rota_dixon_greene_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_cancelamento_grau7_grau8_multi_primos_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_cancelamento_grau8_cauda_p41_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_congruencia_contagens_padroes_e7_e8_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_constancia_orbital_p41_sem_baseline_grau7_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_falha_p41_sem_baseline_grau7_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_split_irred_selberg_j_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_vetor_dominante_sem_baseline_grau7_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_vetores_recorrentes_sem_baseline_grau7_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_classes_suporte_t5_linear_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_cubica_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_excecoes_agregados_e7_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_quadratica_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_quartica_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_quintica_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_setima_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_sextica_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_nucleos_residuais_grau34_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_quinticas_tamanho48_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_setimas_tamanho12_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_setimas_tamanho24_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_setimas_tamanho48_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_setimas_tamanho8_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_sexticas_pequenas_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_sexticas_tamanho12_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_sexticas_tamanho24_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_traco_cubico_representante_legendre_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_cubicas_tamanho12_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_cubicas_tamanho24_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_cubicas_tamanho48_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_quadraticas_ancoradas_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_quadraticas_internas_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_quarticas_tamanho12_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_quarticas_tamanho24_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_quarticas_tamanho48_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_quinticas_tamanho12_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_quinticas_tamanho24_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_final_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v10_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v11_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v12_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v2_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v3_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v4_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v5_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v6_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v7_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v8_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v9_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_estratos_nao_globais_s1_309_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/prova_composicao_j_2u_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/prova_fibras_discriminante_AB_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/prova_monomios_t5_g1_g2_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/prova_monomios_t5_g3_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_assinatura_11_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_assinatura_12_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_assinatura_22_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_assinatura_30_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_assinatura_32_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_assinatura_51_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_bordas_puras_20_40_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_extremos_10_50_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_l0_assinatura_41_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_l0_assinaturas_21_31_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_orbitas_risco_complemento_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_orbitas_triangulo_bordas_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_saldo_v12_11_masks_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_cubico_fechado_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_quartico_48_24_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_quintico_48_24_12_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_quintico_48_24_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_quintico_tamanho48_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_sextico_48_24_12_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_sextico_48_24_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_sextico_tamanho24_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_sextico_tamanho48_c4_gamma_v1.md"
+            ],
+            "sobreviventes": [
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c33_sensibilidade_suavizacao_2026-05-13.md"
+            ]
+          }
+        ],
+        "exemplos_divergencia": [
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "9c915d3e7075cc48a355a01fa7309851b2bce8075e271108e9d94b58d821917f",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobreviventes_reais": [
+              "artigos/_outros-do-legado/labs/curvas_elipticas_schoof/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "29eb24f0d073e0f74fa2a4519d59e0f09c15f7fff2a6042edcaec4a7fd98ce6a",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobreviventes_reais": [
+              "artigos/_outros-do-legado/labs/curvas_elipticas_schoof/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "594ccdf80bf6911bb7fe499209998edf5c4460d42ea891a6756acab3ea93e870",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobreviventes_reais": [
+              "artigos/_outros-do-legado/labs/curvas_elipticas_schoof/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "5878cd75522016f6648a9b9a25b8c910209f36bd2c5fda2269c39db023606b83",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobreviventes_reais": [
+              "artigos/_outros-do-legado/labs/curvas_elipticas_schoof/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "5afd13c22ff9b28ba479dd65a7f0c2b13df98748873d8d9a17919d39332a5842",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobreviventes_reais": [
+              "artigos/_outros-do-legado/labs/curvas_elipticas_schoof/PREPRINT_SCHOOF_M2.md"
+            ]
+          }
+        ],
+        "decisoes_envolvendo_entidade_migrada": 0,
+        "exemplo_RC_T_155": [
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "9c915d3e7075cc48a355a01fa7309851b2bce8075e271108e9d94b58d821917f",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobreviventes_reais": [
+              "artigos/_outros-do-legado/labs/curvas_elipticas_schoof/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "29eb24f0d073e0f74fa2a4519d59e0f09c15f7fff2a6042edcaec4a7fd98ce6a",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobreviventes_reais": [
+              "artigos/_outros-do-legado/labs/curvas_elipticas_schoof/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "594ccdf80bf6911bb7fe499209998edf5c4460d42ea891a6756acab3ea93e870",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobreviventes_reais": [
+              "artigos/_outros-do-legado/labs/curvas_elipticas_schoof/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "5878cd75522016f6648a9b9a25b8c910209f36bd2c5fda2269c39db023606b83",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobreviventes_reais": [
+              "artigos/_outros-do-legado/labs/curvas_elipticas_schoof/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "5afd13c22ff9b28ba479dd65a7f0c2b13df98748873d8d9a17919d39332a5842",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobreviventes_reais": [
+              "artigos/_outros-do-legado/labs/curvas_elipticas_schoof/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "6985cbfbd80100f5110b3318382ef2f99667173b541c7fc9d662faafd00e22da",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobreviventes_reais": [
+              "artigos/_outros-do-legado/labs/curvas_elipticas_schoof/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "b73257f92e0b0b2df61a383d4913fcd93537705db84000dbd4a6f4862bd7b429",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobreviventes_reais": [
+              "artigos/_outros-do-legado/labs/curvas_elipticas_schoof/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "360e5b95db71d7d664cc0528eebca4d7c0b10cdf45f2c688aabff9c9aac4ffc0",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobreviventes_reais": [
+              "artigos/_outros-do-legado/labs/curvas_elipticas_schoof/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "b4cd37dcd24e1a94b246afa6a66a1ad0d5e27b36a5f4b3d8116395c417dde402",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobreviventes_reais": [
+              "artigos/_outros-do-legado/labs/curvas_elipticas_schoof/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "79486505475836e28f90803930d4c7d1e0017ecc414b763f611c2c9f85a5c635",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobreviventes_reais": [
+              "artigos/_outros-do-legado/labs/curvas_elipticas_schoof/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "db19eeb3a5acb1540ec63aba2fe4e32e4243a367d20ba523674012115bd7da40",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobreviventes_reais": [
+              "artigos/_outros-do-legado/labs/curvas_elipticas_schoof/PREPRINT_SCHOOF_M2.md"
+            ]
+          }
+        ]
+      },
+      "contrafactual_todas_as_entidades_com_par_migradas": {
+        "decisoes_de_fase": 7964,
+        "decisoes_cujo_mantido_declarado_e_fontes_legadas": 0,
+        "decisoes_com_algum_sobrevivente_do_grupo_em_fontes_legadas": 252,
+        "grupos_com_algum_sobrevivente_em_fontes_legadas": 30,
+        "decisoes_com_mantido_divergente_do_sobrevivente": 598,
+        "decisoes_cujo_removido_sobreviveu": 11,
+        "exemplos": [
+          {
+            "entidade": "SRC-BRAIN-ROADMAP",
+            "fase": "migrada",
+            "sha256_texto": "cb3f91d54eee30e53e35b2b99905f70f169ed549fd78909d3dac2defc9ed8d3b",
+            "mantido": "research/linhagens/src/SRC-BRAIN-ROADMAP.md",
+            "removido": "fontes-legadas/brain/ROADMAP.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/ROADMAP.md"
+            ]
+          },
+          {
+            "entidade": "CCL-LOG-PESQUISA",
+            "fase": "migrada",
+            "sha256_texto": "3d4220ea427bb21ad90596ae8e5a4e387352818400c23c2879d48ab1cf6ee01d",
+            "mantido": "research/linhagens/ccl/CCL-log-pesquisa.md",
+            "removido": "fontes-legadas/brain/concluidas/coordenadas_primoriais/LOG_PESQUISA.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/LOG_PESQUISA.md"
+            ]
+          },
+          {
+            "entidade": "CCL-LOG-PESQUISA",
+            "fase": "migrada",
+            "sha256_texto": "4f3d4d8e22de6258cdaac559147937d2fe24049a6b381c73017cae85140a170c",
+            "mantido": "research/linhagens/ccl/CCL-log-pesquisa.md",
+            "removido": "fontes-legadas/brain/concluidas/coordenadas_primoriais/LOG_PESQUISA.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/LOG_PESQUISA.md"
+            ]
+          },
+          {
+            "entidade": "CCL-LOG-PESQUISA",
+            "fase": "migrada",
+            "sha256_texto": "60e5a1d939d6aa23e663eccd6ee147868ac1ef6bd7ccdcbb73c3d963e73c3fc7",
+            "mantido": "research/linhagens/ccl/CCL-log-pesquisa.md",
+            "removido": "fontes-legadas/brain/concluidas/coordenadas_primoriais/LOG_PESQUISA.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/LOG_PESQUISA.md"
+            ]
+          },
+          {
+            "entidade": "CCL-LOG-PESQUISA",
+            "fase": "migrada",
+            "sha256_texto": "90939773ccafaff8dc2d80b6d98e4a64493cfda5b69c952ba03d475a521c1a9c",
+            "mantido": "research/linhagens/ccl/CCL-log-pesquisa.md",
+            "removido": "fontes-legadas/brain/concluidas/coordenadas_primoriais/LOG_PESQUISA.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/LOG_PESQUISA.md"
+            ]
+          }
+        ]
+      }
+    },
+    "research/tarefas/T-155/bundle/arquivos/research/tarefas/T-155/outbox/codigo/medir-dedup-t155.js": {
+      "arquivo_sha256_bytes_brutos": "50b0bbc5ef8f6cda3705d19aaacd8dbbb2c640e8f79971e5ddc1c9f1ff523f56",
+      "autoteste_sintetico": {
+        "caso1_rc_t_155": {
+          "sobreviventes": [
+            "a/alheio.md"
+          ],
+          "esperado": [
+            "fontes-legadas/x.md"
+          ],
+          "passou": false
+        },
+        "caso2_migrada": {
+          "sobreviventes": [
+            "a/alheio.md"
+          ],
+          "esperado": [
+            "research/linhagens/x.md"
+          ],
+          "passou": false
+        },
+        "caso3_conflito": {
+          "sobreviventes": [
+            "a/alheio.md"
+          ],
+          "esperado_variante_adotada": [
+            "research/linhagens/e3.md"
+          ],
+          "nenhum_sobrevivente_em_fontes_legadas_nem_alheio": false,
+          "decisoes": [
+            {
+              "entidade": "E2",
+              "fase": "validada",
+              "sha256_texto": "a25513c7e0f6eaa80a3337ee18081b9e2ed09e00af8531c8f7bb2542764027e7",
+              "mantido": "fontes-legadas/e2.md",
+              "removido": "research/linhagens/e2.md"
+            },
+            {
+              "entidade": "E3",
+              "fase": "migrada",
+              "sha256_texto": "a25513c7e0f6eaa80a3337ee18081b9e2ed09e00af8531c8f7bb2542764027e7",
+              "mantido": "research/linhagens/e3.md",
+              "removido": "fontes-legadas/e3.md"
+            }
+          ]
+        }
+      },
+      "declaracao_deduplicarChunks_sha256": "b647d7e732b20c12c99f77ac214062549a5c86febbedb921d2e1aff10cfa72ad",
+      "ledger_real": {
+        "chunks_antes": 31308,
+        "chunks_depois": 21751,
+        "grupos_com_duplicata": 7554,
+        "decisoes_de_fase": 7964,
+        "grupos_com_decisao_de_fase": 7409,
+        "grupos_com_decisao_e_mais_de_um_restante": 279,
+        "grupos_com_mantido_divergente_do_sobrevivente": 264,
+        "decisoes_com_mantido_divergente_do_sobrevivente": 572,
+        "grupos_com_decisoes_de_mantidos_distintos": 253,
+        "max_mantidos_distintos_num_grupo": 153,
+        "soma_sobre_grupos_de_mantidos_distintos_menos_1": 555,
+        "decisoes_cujo_mantido_foi_removido_por_outra_decisao": 0,
+        "decisoes_cujo_removido_sobreviveu": 0,
+        "grupos_com_decisao_cujo_sobrevivente_nao_e_nenhum_lado_autoritativo": 17,
+        "decisoes_com_campo_sobrevivente": 0,
+        "decisoes_cujo_campo_sobrevivente_nao_sobreviveu": 0,
+        "reducao_de_chunks_fracao": 0.30525744218730033,
+        "grupos_com_mais_de_um_sobrevivente": 0,
+        "exemplos_conflito_entre_decisoes": [
+          {
+            "sha256_texto": "9a4e1774c82adb10243600d20da3dc30b41c9b83f16a96f9d320a13819494fed",
+            "mantidos": [
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/onde_esta_o_padrao.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_100k_zeros.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f1_f2_histograma2d.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f4f7_multiplicativo_mesoscala.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f5_controle_circularidade.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f5_tomografia_crt.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f7_controle_curtose.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_hardy_littlewood.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_number_variance.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_reconstrucao_theta.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_teste_gue_wigner.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_zeros_riemann.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_zeros_s2_modulacao.md",
+              "fontes-legadas/brain/pesquisas/ponte_mat_cs/conservacao_julia_primorial.md",
+              "fontes-legadas/brain/pesquisas/ponte_mat_cs/medida_zero.md",
+              "fontes-legadas/brain/pesquisas/ponte_mat_cs/resultados/resultado_perspectivas_novas.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_4_caminhos_prova_Ck.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_CLT_gaussianidade.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_caminho_hibrido.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_cancelamento_full_dft.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_ck_k11_estabilidade.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_conexao_teoria.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_distribuicao_exponencial.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_interferencia_destrutiva.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_large_sieve_granville.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_prova_rho_negativo.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_quarto_momento_CLT.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_somas_caracteres_ck.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_vaughan_decomp.md"
+            ],
+            "sobreviventes": [
+              "artigos/extras/revisao_documentos_teoricos/pub2_fita_laboratorio/dados/resultado_bound_nicolas.md"
+            ]
+          },
+          {
+            "sha256_texto": "d276987bbeefa69472a269f9ef11a25e8f6014e50aed6ddf8c8e336a1b23c97e",
+            "mantidos": [
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c16_predicao_multiescala_2026-05-10.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c27_curva_i_alpha_2026-05-13.md"
+            ],
+            "sobreviventes": [
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c16_predicao_multiescala_2026-05-10.md"
+            ]
+          },
+          {
+            "sha256_texto": "0cf1da4480e4839a442e7f4f245b4053bea96d4c1278601a460a41155130b4ac",
+            "mantidos": [
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c20_curva_saturacao_10m_2026-05-10.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c21_custo_beneficio_10m_2026-05-10.md"
+            ],
+            "sobreviventes": [
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c20_curva_saturacao_10m_2026-05-10.md"
+            ]
+          },
+          {
+            "sha256_texto": "853103901bef5941c816a9afad528815a4075ab69fbb8e99fd0209c817d38027",
+            "mantidos": [
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c31_estabilidade_janelas_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c32_predicao_gaps_oos_2026-05-13.md"
+            ],
+            "sobreviventes": [
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c31_estabilidade_janelas_2026-05-13.md"
+            ]
+          },
+          {
+            "sha256_texto": "04d9004be0954bc987555a3eb44ff382192285651be44ddba15ec8a668a533e2",
+            "mantidos": [
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c33_sensibilidade_suavizacao_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c34_folds_alternativos_oos_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c35_reproducao_200m_blocos_paridade_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c36_generalizacao_temporal_200m_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c37_degradacao_janelas_posteriores_200m_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c38_treino_fixo_vs_deslizante_200m_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c39_decomposicao_prior_contadores_200m_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c40_horizonte_memoria_temporal_200m_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c41_horizonte_5_10_300m_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c42_sensibilidade_alpha_5_10_300m_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c43_mapa_transicao_alpha_300m_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c44_c46_lote1_fronteira_alpha_300m_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c50_controle_negativo_mask8_300m_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c51_decomposicao_mask8_horizonte_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c52_sintese_rota_assinatura_informacional_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c53_aplicar_c57_alpha070_300m_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c55_ponte_iexcesso_t8_t9_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c56_informacao_operacional_controlada_v1_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c57_protocolo_assinaturas_controladas_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c58_auditoria_r3_parcial_mask8_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c60_c57_segunda_escala_200m_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c62_c57_segunda_escala_alpha0675_200m_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c63_auditoria_r3_duas_escalas_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c64_controle_local_window_spoke_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c65_full_data_agregado_200m_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c66_auditar_controle_esperado_vs_seeds_50m_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c67_controle_aleatorio_agregado_200m_alpha0675_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c68_controle_aleatorio_agregado_200m_alpha070_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c69_controle_aleatorio_agregado_300m_alpha0675_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c70_controle_aleatorio_agregado_300m_alpha070_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c71_auditoria_r3_full_data_agregado_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c72_consolidado_full_data_agregado_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c72_sintese_publicavel_r3_full_data_agregado_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c73_controle_prior_gap_bin_200m_alpha0675_2026-05-15.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c74_controle_prior_gap_bin_300m_alpha0675_2026-05-15.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/teorema_refinamento_assinatura_t10_v1.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/hipoteses/h1_dependencia_nao_linear_gaps.md",
+              "fontes-legadas/brain/pesquisas/teoria_rh/compilado_resultados_teoria_rh_2026-05-15.md",
+              "fontes-legadas/labs/crivo_tensorial_bridge/VERIFICACAO_CUN_ASSINTOTICA_2026-06-01.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5_indexacao_combinadic_cliques.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5b_null_grau_preservado_beta.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5c_pressao_exclusao_colapso_beta.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5d_deficit_limite_pontual_beta.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5e_beta_model_core_beta.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5f_colapso_grafonico_beta.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5g_paley_discriminante_beta.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp02_tcg_vs_random_20seeds_resultado.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp04_null_grau_preservado_resultado.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp05_pressao_exclusao_resultado.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp06_deficit_triangulos_resultado.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp06b_configmodel_denso_resultado.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp07_beta_model_core_resultado.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp08_colapso_grafonico_resultado.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp09_paley_discriminante_resultado.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/cancelamentos_residuais_t5_linear_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/decomposicao_nucleos_x_par_grande_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/gamma_srg_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/identidades_residuais_srg_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/metrica_nao_t5_anomalia_mod7_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/normalizacao_s512_c3_gamma_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/orbitas_anharmonicas_uv_par_grande_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/orbitas_s3_uv_par_grande_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/prova_local_r5_r4_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/prova_r5_r4_legendre_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/prova_somas_duplas_kernel_x_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/red_team_cadeia_sumV_Qp_J.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/AUDITORIA_EVANS_PULHAM_SHEEHAN_1981.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/AUDITORIA_SELBERG_DIXON_LEMA_J.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/BUSCA_CITACOES_EPS_CICLOTOMICAS_2026-07-23.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/BUSCA_FORMULA_K4_G2Q_2026-07-27.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/BUSCA_K4_G2Q_FOUR_CLIQUES_2026-07-27.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/BUSCA_TERMOS_SEM_NOTACAO_K4_G2Q_2026-07-28.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/CONSOLIDACAO_PRECEDENCIA_K5_C3_T5_2026-07-28.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/VARREDURA_CITACOES_ABLMP_K4_G2Q_2026-07-28.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_agregados_corrigidos_triviais_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_beta_fronteira_degenerada_3f2_U_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_beta_rota_dixon_greene_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_cancelamento_grau7_grau8_multi_primos_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_cancelamento_grau8_cauda_p41_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_congruencia_contagens_padroes_e7_e8_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_constancia_orbital_p41_sem_baseline_grau7_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_falha_p41_sem_baseline_grau7_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_split_irred_selberg_j_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_vetor_dominante_sem_baseline_grau7_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_vetores_recorrentes_sem_baseline_grau7_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_classes_suporte_t5_linear_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_cubica_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_excecoes_agregados_e7_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_quadratica_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_quartica_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_quintica_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_setima_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_sextica_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_nucleos_residuais_grau34_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_quinticas_tamanho48_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_setimas_tamanho12_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_setimas_tamanho24_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_setimas_tamanho48_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_setimas_tamanho8_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_sexticas_pequenas_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_sexticas_tamanho12_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_sexticas_tamanho24_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_traco_cubico_representante_legendre_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_cubicas_tamanho12_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_cubicas_tamanho24_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_cubicas_tamanho48_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_quadraticas_ancoradas_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_quadraticas_internas_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_quarticas_tamanho12_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_quarticas_tamanho24_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_quarticas_tamanho48_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_quinticas_tamanho12_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_quinticas_tamanho24_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_final_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v10_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v11_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v12_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v2_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v3_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v4_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v5_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v6_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v7_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v8_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v9_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_estratos_nao_globais_s1_309_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/prova_composicao_j_2u_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/prova_fibras_discriminante_AB_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/prova_monomios_t5_g1_g2_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/prova_monomios_t5_g3_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_assinatura_11_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_assinatura_12_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_assinatura_22_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_assinatura_30_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_assinatura_32_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_assinatura_51_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_bordas_puras_20_40_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_extremos_10_50_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_l0_assinatura_41_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_l0_assinaturas_21_31_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_orbitas_risco_complemento_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_orbitas_triangulo_bordas_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_saldo_v12_11_masks_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_cubico_fechado_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_quartico_48_24_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_quintico_48_24_12_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_quintico_48_24_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_quintico_tamanho48_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_sextico_48_24_12_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_sextico_48_24_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_sextico_tamanho24_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_sextico_tamanho48_c4_gamma_v1.md"
+            ],
+            "sobreviventes": [
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c33_sensibilidade_suavizacao_2026-05-13.md"
+            ]
+          }
+        ],
+        "exemplos_divergencia": [
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "9c915d3e7075cc48a355a01fa7309851b2bce8075e271108e9d94b58d821917f",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobreviventes_reais": [
+              "artigos/_outros-do-legado/labs/curvas_elipticas_schoof/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "29eb24f0d073e0f74fa2a4519d59e0f09c15f7fff2a6042edcaec4a7fd98ce6a",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobreviventes_reais": [
+              "artigos/_outros-do-legado/labs/curvas_elipticas_schoof/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "594ccdf80bf6911bb7fe499209998edf5c4460d42ea891a6756acab3ea93e870",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobreviventes_reais": [
+              "artigos/_outros-do-legado/labs/curvas_elipticas_schoof/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "5878cd75522016f6648a9b9a25b8c910209f36bd2c5fda2269c39db023606b83",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobreviventes_reais": [
+              "artigos/_outros-do-legado/labs/curvas_elipticas_schoof/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "5afd13c22ff9b28ba479dd65a7f0c2b13df98748873d8d9a17919d39332a5842",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobreviventes_reais": [
+              "artigos/_outros-do-legado/labs/curvas_elipticas_schoof/PREPRINT_SCHOOF_M2.md"
+            ]
+          }
+        ],
+        "decisoes_envolvendo_entidade_migrada": 0,
+        "exemplo_RC_T_155": [
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "9c915d3e7075cc48a355a01fa7309851b2bce8075e271108e9d94b58d821917f",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobreviventes_reais": [
+              "artigos/_outros-do-legado/labs/curvas_elipticas_schoof/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "29eb24f0d073e0f74fa2a4519d59e0f09c15f7fff2a6042edcaec4a7fd98ce6a",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobreviventes_reais": [
+              "artigos/_outros-do-legado/labs/curvas_elipticas_schoof/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "594ccdf80bf6911bb7fe499209998edf5c4460d42ea891a6756acab3ea93e870",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobreviventes_reais": [
+              "artigos/_outros-do-legado/labs/curvas_elipticas_schoof/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "5878cd75522016f6648a9b9a25b8c910209f36bd2c5fda2269c39db023606b83",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobreviventes_reais": [
+              "artigos/_outros-do-legado/labs/curvas_elipticas_schoof/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "5afd13c22ff9b28ba479dd65a7f0c2b13df98748873d8d9a17919d39332a5842",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobreviventes_reais": [
+              "artigos/_outros-do-legado/labs/curvas_elipticas_schoof/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "6985cbfbd80100f5110b3318382ef2f99667173b541c7fc9d662faafd00e22da",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobreviventes_reais": [
+              "artigos/_outros-do-legado/labs/curvas_elipticas_schoof/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "b73257f92e0b0b2df61a383d4913fcd93537705db84000dbd4a6f4862bd7b429",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobreviventes_reais": [
+              "artigos/_outros-do-legado/labs/curvas_elipticas_schoof/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "360e5b95db71d7d664cc0528eebca4d7c0b10cdf45f2c688aabff9c9aac4ffc0",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobreviventes_reais": [
+              "artigos/_outros-do-legado/labs/curvas_elipticas_schoof/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "b4cd37dcd24e1a94b246afa6a66a1ad0d5e27b36a5f4b3d8116395c417dde402",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobreviventes_reais": [
+              "artigos/_outros-do-legado/labs/curvas_elipticas_schoof/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "79486505475836e28f90803930d4c7d1e0017ecc414b763f611c2c9f85a5c635",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobreviventes_reais": [
+              "artigos/_outros-do-legado/labs/curvas_elipticas_schoof/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "db19eeb3a5acb1540ec63aba2fe4e32e4243a367d20ba523674012115bd7da40",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobreviventes_reais": [
+              "artigos/_outros-do-legado/labs/curvas_elipticas_schoof/PREPRINT_SCHOOF_M2.md"
+            ]
+          }
+        ]
+      },
+      "contrafactual_todas_as_entidades_com_par_migradas": {
+        "decisoes_de_fase": 7964,
+        "decisoes_cujo_mantido_declarado_e_fontes_legadas": 0,
+        "decisoes_com_algum_sobrevivente_do_grupo_em_fontes_legadas": 252,
+        "grupos_com_algum_sobrevivente_em_fontes_legadas": 30,
+        "decisoes_com_mantido_divergente_do_sobrevivente": 598,
+        "decisoes_cujo_removido_sobreviveu": 11,
+        "exemplos": [
+          {
+            "entidade": "SRC-BRAIN-ROADMAP",
+            "fase": "migrada",
+            "sha256_texto": "cb3f91d54eee30e53e35b2b99905f70f169ed549fd78909d3dac2defc9ed8d3b",
+            "mantido": "research/linhagens/src/SRC-BRAIN-ROADMAP.md",
+            "removido": "fontes-legadas/brain/ROADMAP.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/ROADMAP.md"
+            ]
+          },
+          {
+            "entidade": "CCL-LOG-PESQUISA",
+            "fase": "migrada",
+            "sha256_texto": "3d4220ea427bb21ad90596ae8e5a4e387352818400c23c2879d48ab1cf6ee01d",
+            "mantido": "research/linhagens/ccl/CCL-log-pesquisa.md",
+            "removido": "fontes-legadas/brain/concluidas/coordenadas_primoriais/LOG_PESQUISA.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/LOG_PESQUISA.md"
+            ]
+          },
+          {
+            "entidade": "CCL-LOG-PESQUISA",
+            "fase": "migrada",
+            "sha256_texto": "4f3d4d8e22de6258cdaac559147937d2fe24049a6b381c73017cae85140a170c",
+            "mantido": "research/linhagens/ccl/CCL-log-pesquisa.md",
+            "removido": "fontes-legadas/brain/concluidas/coordenadas_primoriais/LOG_PESQUISA.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/LOG_PESQUISA.md"
+            ]
+          },
+          {
+            "entidade": "CCL-LOG-PESQUISA",
+            "fase": "migrada",
+            "sha256_texto": "60e5a1d939d6aa23e663eccd6ee147868ac1ef6bd7ccdcbb73c3d963e73c3fc7",
+            "mantido": "research/linhagens/ccl/CCL-log-pesquisa.md",
+            "removido": "fontes-legadas/brain/concluidas/coordenadas_primoriais/LOG_PESQUISA.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/LOG_PESQUISA.md"
+            ]
+          },
+          {
+            "entidade": "CCL-LOG-PESQUISA",
+            "fase": "migrada",
+            "sha256_texto": "90939773ccafaff8dc2d80b6d98e4a64493cfda5b69c952ba03d475a521c1a9c",
+            "mantido": "research/linhagens/ccl/CCL-log-pesquisa.md",
+            "removido": "fontes-legadas/brain/concluidas/coordenadas_primoriais/LOG_PESQUISA.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/LOG_PESQUISA.md"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "exemplo_RC_T_155": "PSQ-PREPRINT-SCHOOF-M2"
+}
+
+## research/tarefas/T-155/outbox/tabelas/instrumentacao-depois.json
+
+{
+  "gerado_por": "research/tarefas/T-155/outbox/codigo/instrumentar-sobrevivente-t155.js",
+  "rotulo": "depois-do-conserto-variante-a-adotada",
+  "gerado_em": "2026-10-06T02:28:59.278Z",
+  "git_head": "f94518939caff13e9a98db6975f7e2f543d78cf9",
+  "corpus_e_vivo": "o repositorio muda entre corridas; os numeros valem para o git_head e o instante acima.",
+  "propriedade_md_sha256": "c7a5753f43a4c39a2a0402675d4d5cc3c7fb102eaf9ceef276cda405cd8add3e",
+  "entidades_por_fase": {
+    "preparada": 261,
+    "validada": 374
+  },
+  "arquivos_lidos": 2732,
+  "chunks_brutos": 31308,
+  "copias_com_declaracao_byte_identica": true,
+  "por_copia": {
+    "research/tarefas/T-155/outbox/codigo/indexar-corpus.js": {
+      "arquivo_sha256_bytes_brutos": "1c8f7500812ac2d3e2acb81086891f9ce91ce6afc04a33dc1e5a9fc9728b407b",
+      "autoteste_sintetico": {
+        "caso1_rc_t_155": {
+          "sobreviventes": [
+            "fontes-legadas/x.md"
+          ],
+          "esperado": [
+            "fontes-legadas/x.md"
+          ],
+          "passou": true
+        },
+        "caso2_migrada": {
+          "sobreviventes": [
+            "research/linhagens/x.md"
+          ],
+          "esperado": [
+            "research/linhagens/x.md"
+          ],
+          "passou": true
+        },
+        "caso3_conflito": {
+          "sobreviventes": [
+            "research/linhagens/e3.md"
+          ],
+          "esperado_variante_adotada": [
+            "research/linhagens/e3.md"
+          ],
+          "nenhum_sobrevivente_em_fontes_legadas_nem_alheio": true,
+          "decisoes": [
+            {
+              "entidade": "E2",
+              "fase": "validada",
+              "sha256_texto": "a25513c7e0f6eaa80a3337ee18081b9e2ed09e00af8531c8f7bb2542764027e7",
+              "mantido": "fontes-legadas/e2.md",
+              "removido": "research/linhagens/e2.md",
+              "sobrevivente": "research/linhagens/e3.md"
+            },
+            {
+              "entidade": "E3",
+              "fase": "migrada",
+              "sha256_texto": "a25513c7e0f6eaa80a3337ee18081b9e2ed09e00af8531c8f7bb2542764027e7",
+              "mantido": "research/linhagens/e3.md",
+              "removido": "fontes-legadas/e3.md",
+              "sobrevivente": "research/linhagens/e3.md"
+            }
+          ]
+        }
+      },
+      "declaracao_deduplicarChunks_sha256": "8bab1225a856756cb01a07983b9a815ea3a183639b68a0044f5a5ce9e15da586",
+      "ledger_real": {
+        "chunks_antes": 31308,
+        "chunks_depois": 21751,
+        "grupos_com_duplicata": 7554,
+        "decisoes_de_fase": 7964,
+        "grupos_com_decisao_de_fase": 7409,
+        "grupos_com_decisao_e_mais_de_um_restante": 279,
+        "grupos_com_mantido_divergente_do_sobrevivente": 253,
+        "decisoes_com_mantido_divergente_do_sobrevivente": 555,
+        "grupos_com_decisoes_de_mantidos_distintos": 253,
+        "max_mantidos_distintos_num_grupo": 153,
+        "soma_sobre_grupos_de_mantidos_distintos_menos_1": 555,
+        "decisoes_cujo_mantido_foi_removido_por_outra_decisao": 0,
+        "decisoes_cujo_removido_sobreviveu": 0,
+        "grupos_com_decisao_cujo_sobrevivente_nao_e_nenhum_lado_autoritativo": 0,
+        "decisoes_com_campo_sobrevivente": 7964,
+        "decisoes_cujo_campo_sobrevivente_nao_sobreviveu": 0,
+        "reducao_de_chunks_fracao": 0.30525744218730033,
+        "grupos_com_mais_de_um_sobrevivente": 0,
+        "exemplos_conflito_entre_decisoes": [
+          {
+            "sha256_texto": "9a4e1774c82adb10243600d20da3dc30b41c9b83f16a96f9d320a13819494fed",
+            "mantidos": [
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/onde_esta_o_padrao.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_100k_zeros.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f1_f2_histograma2d.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f4f7_multiplicativo_mesoscala.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f5_controle_circularidade.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f5_tomografia_crt.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f7_controle_curtose.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_hardy_littlewood.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_number_variance.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_reconstrucao_theta.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_teste_gue_wigner.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_zeros_riemann.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_zeros_s2_modulacao.md",
+              "fontes-legadas/brain/pesquisas/ponte_mat_cs/conservacao_julia_primorial.md",
+              "fontes-legadas/brain/pesquisas/ponte_mat_cs/medida_zero.md",
+              "fontes-legadas/brain/pesquisas/ponte_mat_cs/resultados/resultado_perspectivas_novas.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_4_caminhos_prova_Ck.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_CLT_gaussianidade.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_caminho_hibrido.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_cancelamento_full_dft.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_ck_k11_estabilidade.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_conexao_teoria.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_distribuicao_exponencial.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_interferencia_destrutiva.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_large_sieve_granville.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_prova_rho_negativo.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_quarto_momento_CLT.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_somas_caracteres_ck.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_vaughan_decomp.md"
+            ],
+            "sobreviventes": [
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md"
+            ]
+          },
+          {
+            "sha256_texto": "d276987bbeefa69472a269f9ef11a25e8f6014e50aed6ddf8c8e336a1b23c97e",
+            "mantidos": [
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c16_predicao_multiescala_2026-05-10.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c27_curva_i_alpha_2026-05-13.md"
+            ],
+            "sobreviventes": [
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c16_predicao_multiescala_2026-05-10.md"
+            ]
+          },
+          {
+            "sha256_texto": "0cf1da4480e4839a442e7f4f245b4053bea96d4c1278601a460a41155130b4ac",
+            "mantidos": [
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c20_curva_saturacao_10m_2026-05-10.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c21_custo_beneficio_10m_2026-05-10.md"
+            ],
+            "sobreviventes": [
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c20_curva_saturacao_10m_2026-05-10.md"
+            ]
+          },
+          {
+            "sha256_texto": "853103901bef5941c816a9afad528815a4075ab69fbb8e99fd0209c817d38027",
+            "mantidos": [
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c31_estabilidade_janelas_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c32_predicao_gaps_oos_2026-05-13.md"
+            ],
+            "sobreviventes": [
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c31_estabilidade_janelas_2026-05-13.md"
+            ]
+          },
+          {
+            "sha256_texto": "04d9004be0954bc987555a3eb44ff382192285651be44ddba15ec8a668a533e2",
+            "mantidos": [
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c33_sensibilidade_suavizacao_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c34_folds_alternativos_oos_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c35_reproducao_200m_blocos_paridade_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c36_generalizacao_temporal_200m_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c37_degradacao_janelas_posteriores_200m_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c38_treino_fixo_vs_deslizante_200m_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c39_decomposicao_prior_contadores_200m_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c40_horizonte_memoria_temporal_200m_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c41_horizonte_5_10_300m_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c42_sensibilidade_alpha_5_10_300m_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c43_mapa_transicao_alpha_300m_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c44_c46_lote1_fronteira_alpha_300m_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c50_controle_negativo_mask8_300m_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c51_decomposicao_mask8_horizonte_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c52_sintese_rota_assinatura_informacional_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c53_aplicar_c57_alpha070_300m_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c55_ponte_iexcesso_t8_t9_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c56_informacao_operacional_controlada_v1_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c57_protocolo_assinaturas_controladas_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c58_auditoria_r3_parcial_mask8_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c60_c57_segunda_escala_200m_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c62_c57_segunda_escala_alpha0675_200m_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c63_auditoria_r3_duas_escalas_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c64_controle_local_window_spoke_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c65_full_data_agregado_200m_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c66_auditar_controle_esperado_vs_seeds_50m_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c67_controle_aleatorio_agregado_200m_alpha0675_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c68_controle_aleatorio_agregado_200m_alpha070_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c69_controle_aleatorio_agregado_300m_alpha0675_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c70_controle_aleatorio_agregado_300m_alpha070_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c71_auditoria_r3_full_data_agregado_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c72_consolidado_full_data_agregado_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c72_sintese_publicavel_r3_full_data_agregado_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c73_controle_prior_gap_bin_200m_alpha0675_2026-05-15.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c74_controle_prior_gap_bin_300m_alpha0675_2026-05-15.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/teorema_refinamento_assinatura_t10_v1.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/hipoteses/h1_dependencia_nao_linear_gaps.md",
+              "fontes-legadas/brain/pesquisas/teoria_rh/compilado_resultados_teoria_rh_2026-05-15.md",
+              "fontes-legadas/labs/crivo_tensorial_bridge/VERIFICACAO_CUN_ASSINTOTICA_2026-06-01.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5_indexacao_combinadic_cliques.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5b_null_grau_preservado_beta.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5c_pressao_exclusao_colapso_beta.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5d_deficit_limite_pontual_beta.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5e_beta_model_core_beta.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5f_colapso_grafonico_beta.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5g_paley_discriminante_beta.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp02_tcg_vs_random_20seeds_resultado.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp04_null_grau_preservado_resultado.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp05_pressao_exclusao_resultado.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp06_deficit_triangulos_resultado.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp06b_configmodel_denso_resultado.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp07_beta_model_core_resultado.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp08_colapso_grafonico_resultado.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp09_paley_discriminante_resultado.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/cancelamentos_residuais_t5_linear_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/decomposicao_nucleos_x_par_grande_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/gamma_srg_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/identidades_residuais_srg_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/metrica_nao_t5_anomalia_mod7_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/normalizacao_s512_c3_gamma_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/orbitas_anharmonicas_uv_par_grande_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/orbitas_s3_uv_par_grande_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/prova_local_r5_r4_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/prova_r5_r4_legendre_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/prova_somas_duplas_kernel_x_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/red_team_cadeia_sumV_Qp_J.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/AUDITORIA_EVANS_PULHAM_SHEEHAN_1981.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/AUDITORIA_SELBERG_DIXON_LEMA_J.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/BUSCA_CITACOES_EPS_CICLOTOMICAS_2026-07-23.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/BUSCA_FORMULA_K4_G2Q_2026-07-27.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/BUSCA_K4_G2Q_FOUR_CLIQUES_2026-07-27.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/BUSCA_TERMOS_SEM_NOTACAO_K4_G2Q_2026-07-28.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/CONSOLIDACAO_PRECEDENCIA_K5_C3_T5_2026-07-28.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/VARREDURA_CITACOES_ABLMP_K4_G2Q_2026-07-28.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_agregados_corrigidos_triviais_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_beta_fronteira_degenerada_3f2_U_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_beta_rota_dixon_greene_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_cancelamento_grau7_grau8_multi_primos_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_cancelamento_grau8_cauda_p41_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_congruencia_contagens_padroes_e7_e8_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_constancia_orbital_p41_sem_baseline_grau7_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_falha_p41_sem_baseline_grau7_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_split_irred_selberg_j_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_vetor_dominante_sem_baseline_grau7_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_vetores_recorrentes_sem_baseline_grau7_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_classes_suporte_t5_linear_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_cubica_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_excecoes_agregados_e7_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_quadratica_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_quartica_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_quintica_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_setima_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_sextica_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_nucleos_residuais_grau34_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_quinticas_tamanho48_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_setimas_tamanho12_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_setimas_tamanho24_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_setimas_tamanho48_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_setimas_tamanho8_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_sexticas_pequenas_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_sexticas_tamanho12_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_sexticas_tamanho24_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_traco_cubico_representante_legendre_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_cubicas_tamanho12_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_cubicas_tamanho24_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_cubicas_tamanho48_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_quadraticas_ancoradas_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_quadraticas_internas_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_quarticas_tamanho12_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_quarticas_tamanho24_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_quarticas_tamanho48_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_quinticas_tamanho12_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_quinticas_tamanho24_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_final_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v10_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v11_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v12_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v2_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v3_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v4_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v5_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v6_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v7_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v8_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v9_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_estratos_nao_globais_s1_309_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/prova_composicao_j_2u_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/prova_fibras_discriminante_AB_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/prova_monomios_t5_g1_g2_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/prova_monomios_t5_g3_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_assinatura_11_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_assinatura_12_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_assinatura_22_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_assinatura_30_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_assinatura_32_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_assinatura_51_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_bordas_puras_20_40_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_extremos_10_50_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_l0_assinatura_41_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_l0_assinaturas_21_31_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_orbitas_risco_complemento_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_orbitas_triangulo_bordas_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_saldo_v12_11_masks_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_cubico_fechado_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_quartico_48_24_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_quintico_48_24_12_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_quintico_48_24_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_quintico_tamanho48_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_sextico_48_24_12_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_sextico_48_24_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_sextico_tamanho24_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_sextico_tamanho48_c4_gamma_v1.md"
+            ],
+            "sobreviventes": [
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c33_sensibilidade_suavizacao_2026-05-13.md"
+            ]
+          }
+        ],
+        "exemplos_divergencia": [
+          {
+            "entidade": "CCL-ONDE-ESTA-O-PADRAO",
+            "fase": "validada",
+            "sha256_texto": "9a4e1774c82adb10243600d20da3dc30b41c9b83f16a96f9d320a13819494fed",
+            "mantido": "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/onde_esta_o_padrao.md",
+            "removido": "research/linhagens/ccl/CCL-onde-esta-o-padrao.md",
+            "sobrevivente": "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md"
+            ]
+          },
+          {
+            "entidade": "CCL-RESULTADO-100K-ZEROS",
+            "fase": "validada",
+            "sha256_texto": "9a4e1774c82adb10243600d20da3dc30b41c9b83f16a96f9d320a13819494fed",
+            "mantido": "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_100k_zeros.md",
+            "removido": "research/linhagens/ccl/CCL-resultado-100k-zeros.md",
+            "sobrevivente": "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md"
+            ]
+          },
+          {
+            "entidade": "CCL-RESULTADO-F1-F2-HISTOGRAMA2D",
+            "fase": "validada",
+            "sha256_texto": "9a4e1774c82adb10243600d20da3dc30b41c9b83f16a96f9d320a13819494fed",
+            "mantido": "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f1_f2_histograma2d.md",
+            "removido": "research/linhagens/ccl/CCL-resultado-f1-f2-histograma2d.md",
+            "sobrevivente": "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md"
+            ]
+          },
+          {
+            "entidade": "CCL-RESULTADO-F4F7-MULTIPLICATIVO-MESOSCALA",
+            "fase": "validada",
+            "sha256_texto": "9a4e1774c82adb10243600d20da3dc30b41c9b83f16a96f9d320a13819494fed",
+            "mantido": "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f4f7_multiplicativo_mesoscala.md",
+            "removido": "research/linhagens/ccl/CCL-resultado-f4f7-multiplicativo-mesoscala.md",
+            "sobrevivente": "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md"
+            ]
+          },
+          {
+            "entidade": "CCL-RESULTADO-F5-CONTROLE-CIRCULARIDADE",
+            "fase": "validada",
+            "sha256_texto": "9a4e1774c82adb10243600d20da3dc30b41c9b83f16a96f9d320a13819494fed",
+            "mantido": "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f5_controle_circularidade.md",
+            "removido": "research/linhagens/ccl/CCL-resultado-f5-controle-circularidade.md",
+            "sobrevivente": "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md"
+            ]
+          }
+        ],
+        "decisoes_envolvendo_entidade_migrada": 0,
+        "exemplo_RC_T_155": [
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "9c915d3e7075cc48a355a01fa7309851b2bce8075e271108e9d94b58d821917f",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobrevivente": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "29eb24f0d073e0f74fa2a4519d59e0f09c15f7fff2a6042edcaec4a7fd98ce6a",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobrevivente": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "594ccdf80bf6911bb7fe499209998edf5c4460d42ea891a6756acab3ea93e870",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobrevivente": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "5878cd75522016f6648a9b9a25b8c910209f36bd2c5fda2269c39db023606b83",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobrevivente": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "5afd13c22ff9b28ba479dd65a7f0c2b13df98748873d8d9a17919d39332a5842",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobrevivente": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "6985cbfbd80100f5110b3318382ef2f99667173b541c7fc9d662faafd00e22da",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobrevivente": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "b73257f92e0b0b2df61a383d4913fcd93537705db84000dbd4a6f4862bd7b429",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobrevivente": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "360e5b95db71d7d664cc0528eebca4d7c0b10cdf45f2c688aabff9c9aac4ffc0",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobrevivente": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "b4cd37dcd24e1a94b246afa6a66a1ad0d5e27b36a5f4b3d8116395c417dde402",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobrevivente": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "79486505475836e28f90803930d4c7d1e0017ecc414b763f611c2c9f85a5c635",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobrevivente": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "db19eeb3a5acb1540ec63aba2fe4e32e4243a367d20ba523674012115bd7da40",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobrevivente": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
+            ]
+          }
+        ]
+      },
+      "contrafactual_todas_as_entidades_com_par_migradas": {
+        "decisoes_de_fase": 7964,
+        "decisoes_cujo_mantido_declarado_e_fontes_legadas": 0,
+        "decisoes_com_algum_sobrevivente_do_grupo_em_fontes_legadas": 0,
+        "grupos_com_algum_sobrevivente_em_fontes_legadas": 0,
+        "decisoes_com_mantido_divergente_do_sobrevivente": 555,
+        "decisoes_cujo_removido_sobreviveu": 0,
+        "exemplos": []
+      }
+    },
+    "research/tarefas/T-155/outbox/codigo/medir-dedup-t155.js": {
+      "arquivo_sha256_bytes_brutos": "890f1ffaefd0342fb90e4b112182c0c91fceb1ee6a8abfe7d9ee3e519ee17bb4",
+      "autoteste_sintetico": {
+        "caso1_rc_t_155": {
+          "sobreviventes": [
+            "fontes-legadas/x.md"
+          ],
+          "esperado": [
+            "fontes-legadas/x.md"
+          ],
+          "passou": true
+        },
+        "caso2_migrada": {
+          "sobreviventes": [
+            "research/linhagens/x.md"
+          ],
+          "esperado": [
+            "research/linhagens/x.md"
+          ],
+          "passou": true
+        },
+        "caso3_conflito": {
+          "sobreviventes": [
+            "research/linhagens/e3.md"
+          ],
+          "esperado_variante_adotada": [
+            "research/linhagens/e3.md"
+          ],
+          "nenhum_sobrevivente_em_fontes_legadas_nem_alheio": true,
+          "decisoes": [
+            {
+              "entidade": "E2",
+              "fase": "validada",
+              "sha256_texto": "a25513c7e0f6eaa80a3337ee18081b9e2ed09e00af8531c8f7bb2542764027e7",
+              "mantido": "fontes-legadas/e2.md",
+              "removido": "research/linhagens/e2.md",
+              "sobrevivente": "research/linhagens/e3.md"
+            },
+            {
+              "entidade": "E3",
+              "fase": "migrada",
+              "sha256_texto": "a25513c7e0f6eaa80a3337ee18081b9e2ed09e00af8531c8f7bb2542764027e7",
+              "mantido": "research/linhagens/e3.md",
+              "removido": "fontes-legadas/e3.md",
+              "sobrevivente": "research/linhagens/e3.md"
+            }
+          ]
+        }
+      },
+      "declaracao_deduplicarChunks_sha256": "8bab1225a856756cb01a07983b9a815ea3a183639b68a0044f5a5ce9e15da586",
+      "ledger_real": {
+        "chunks_antes": 31308,
+        "chunks_depois": 21751,
+        "grupos_com_duplicata": 7554,
+        "decisoes_de_fase": 7964,
+        "grupos_com_decisao_de_fase": 7409,
+        "grupos_com_decisao_e_mais_de_um_restante": 279,
+        "grupos_com_mantido_divergente_do_sobrevivente": 253,
+        "decisoes_com_mantido_divergente_do_sobrevivente": 555,
+        "grupos_com_decisoes_de_mantidos_distintos": 253,
+        "max_mantidos_distintos_num_grupo": 153,
+        "soma_sobre_grupos_de_mantidos_distintos_menos_1": 555,
+        "decisoes_cujo_mantido_foi_removido_por_outra_decisao": 0,
+        "decisoes_cujo_removido_sobreviveu": 0,
+        "grupos_com_decisao_cujo_sobrevivente_nao_e_nenhum_lado_autoritativo": 0,
+        "decisoes_com_campo_sobrevivente": 7964,
+        "decisoes_cujo_campo_sobrevivente_nao_sobreviveu": 0,
+        "reducao_de_chunks_fracao": 0.30525744218730033,
+        "grupos_com_mais_de_um_sobrevivente": 0,
+        "exemplos_conflito_entre_decisoes": [
+          {
+            "sha256_texto": "9a4e1774c82adb10243600d20da3dc30b41c9b83f16a96f9d320a13819494fed",
+            "mantidos": [
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/onde_esta_o_padrao.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_100k_zeros.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f1_f2_histograma2d.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f4f7_multiplicativo_mesoscala.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f5_controle_circularidade.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f5_tomografia_crt.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f7_controle_curtose.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_hardy_littlewood.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_number_variance.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_reconstrucao_theta.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_teste_gue_wigner.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_zeros_riemann.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_zeros_s2_modulacao.md",
+              "fontes-legadas/brain/pesquisas/ponte_mat_cs/conservacao_julia_primorial.md",
+              "fontes-legadas/brain/pesquisas/ponte_mat_cs/medida_zero.md",
+              "fontes-legadas/brain/pesquisas/ponte_mat_cs/resultados/resultado_perspectivas_novas.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_4_caminhos_prova_Ck.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_CLT_gaussianidade.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_caminho_hibrido.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_cancelamento_full_dft.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_ck_k11_estabilidade.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_conexao_teoria.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_distribuicao_exponencial.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_interferencia_destrutiva.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_large_sieve_granville.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_prova_rho_negativo.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_quarto_momento_CLT.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_somas_caracteres_ck.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_vaughan_decomp.md"
+            ],
+            "sobreviventes": [
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md"
+            ]
+          },
+          {
+            "sha256_texto": "d276987bbeefa69472a269f9ef11a25e8f6014e50aed6ddf8c8e336a1b23c97e",
+            "mantidos": [
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c16_predicao_multiescala_2026-05-10.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c27_curva_i_alpha_2026-05-13.md"
+            ],
+            "sobreviventes": [
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c16_predicao_multiescala_2026-05-10.md"
+            ]
+          },
+          {
+            "sha256_texto": "0cf1da4480e4839a442e7f4f245b4053bea96d4c1278601a460a41155130b4ac",
+            "mantidos": [
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c20_curva_saturacao_10m_2026-05-10.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c21_custo_beneficio_10m_2026-05-10.md"
+            ],
+            "sobreviventes": [
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c20_curva_saturacao_10m_2026-05-10.md"
+            ]
+          },
+          {
+            "sha256_texto": "853103901bef5941c816a9afad528815a4075ab69fbb8e99fd0209c817d38027",
+            "mantidos": [
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c31_estabilidade_janelas_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c32_predicao_gaps_oos_2026-05-13.md"
+            ],
+            "sobreviventes": [
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c31_estabilidade_janelas_2026-05-13.md"
+            ]
+          },
+          {
+            "sha256_texto": "04d9004be0954bc987555a3eb44ff382192285651be44ddba15ec8a668a533e2",
+            "mantidos": [
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c33_sensibilidade_suavizacao_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c34_folds_alternativos_oos_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c35_reproducao_200m_blocos_paridade_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c36_generalizacao_temporal_200m_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c37_degradacao_janelas_posteriores_200m_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c38_treino_fixo_vs_deslizante_200m_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c39_decomposicao_prior_contadores_200m_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c40_horizonte_memoria_temporal_200m_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c41_horizonte_5_10_300m_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c42_sensibilidade_alpha_5_10_300m_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c43_mapa_transicao_alpha_300m_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c44_c46_lote1_fronteira_alpha_300m_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c50_controle_negativo_mask8_300m_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c51_decomposicao_mask8_horizonte_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c52_sintese_rota_assinatura_informacional_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c53_aplicar_c57_alpha070_300m_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c55_ponte_iexcesso_t8_t9_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c56_informacao_operacional_controlada_v1_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c57_protocolo_assinaturas_controladas_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c58_auditoria_r3_parcial_mask8_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c60_c57_segunda_escala_200m_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c62_c57_segunda_escala_alpha0675_200m_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c63_auditoria_r3_duas_escalas_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c64_controle_local_window_spoke_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c65_full_data_agregado_200m_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c66_auditar_controle_esperado_vs_seeds_50m_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c67_controle_aleatorio_agregado_200m_alpha0675_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c68_controle_aleatorio_agregado_200m_alpha070_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c69_controle_aleatorio_agregado_300m_alpha0675_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c70_controle_aleatorio_agregado_300m_alpha070_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c71_auditoria_r3_full_data_agregado_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c72_consolidado_full_data_agregado_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c72_sintese_publicavel_r3_full_data_agregado_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c73_controle_prior_gap_bin_200m_alpha0675_2026-05-15.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c74_controle_prior_gap_bin_300m_alpha0675_2026-05-15.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/teorema_refinamento_assinatura_t10_v1.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/hipoteses/h1_dependencia_nao_linear_gaps.md",
+              "fontes-legadas/brain/pesquisas/teoria_rh/compilado_resultados_teoria_rh_2026-05-15.md",
+              "fontes-legadas/labs/crivo_tensorial_bridge/VERIFICACAO_CUN_ASSINTOTICA_2026-06-01.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5_indexacao_combinadic_cliques.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5b_null_grau_preservado_beta.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5c_pressao_exclusao_colapso_beta.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5d_deficit_limite_pontual_beta.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5e_beta_model_core_beta.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5f_colapso_grafonico_beta.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5g_paley_discriminante_beta.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp02_tcg_vs_random_20seeds_resultado.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp04_null_grau_preservado_resultado.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp05_pressao_exclusao_resultado.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp06_deficit_triangulos_resultado.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp06b_configmodel_denso_resultado.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp07_beta_model_core_resultado.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp08_colapso_grafonico_resultado.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp09_paley_discriminante_resultado.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/cancelamentos_residuais_t5_linear_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/decomposicao_nucleos_x_par_grande_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/gamma_srg_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/identidades_residuais_srg_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/metrica_nao_t5_anomalia_mod7_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/normalizacao_s512_c3_gamma_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/orbitas_anharmonicas_uv_par_grande_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/orbitas_s3_uv_par_grande_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/prova_local_r5_r4_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/prova_r5_r4_legendre_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/prova_somas_duplas_kernel_x_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/red_team_cadeia_sumV_Qp_J.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/AUDITORIA_EVANS_PULHAM_SHEEHAN_1981.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/AUDITORIA_SELBERG_DIXON_LEMA_J.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/BUSCA_CITACOES_EPS_CICLOTOMICAS_2026-07-23.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/BUSCA_FORMULA_K4_G2Q_2026-07-27.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/BUSCA_K4_G2Q_FOUR_CLIQUES_2026-07-27.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/BUSCA_TERMOS_SEM_NOTACAO_K4_G2Q_2026-07-28.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/CONSOLIDACAO_PRECEDENCIA_K5_C3_T5_2026-07-28.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/VARREDURA_CITACOES_ABLMP_K4_G2Q_2026-07-28.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_agregados_corrigidos_triviais_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_beta_fronteira_degenerada_3f2_U_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_beta_rota_dixon_greene_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_cancelamento_grau7_grau8_multi_primos_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_cancelamento_grau8_cauda_p41_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_congruencia_contagens_padroes_e7_e8_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_constancia_orbital_p41_sem_baseline_grau7_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_falha_p41_sem_baseline_grau7_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_split_irred_selberg_j_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_vetor_dominante_sem_baseline_grau7_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_vetores_recorrentes_sem_baseline_grau7_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_classes_suporte_t5_linear_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_cubica_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_excecoes_agregados_e7_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_quadratica_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_quartica_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_quintica_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_setima_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_sextica_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_nucleos_residuais_grau34_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_quinticas_tamanho48_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_setimas_tamanho12_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_setimas_tamanho24_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_setimas_tamanho48_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_setimas_tamanho8_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_sexticas_pequenas_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_sexticas_tamanho12_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_sexticas_tamanho24_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_traco_cubico_representante_legendre_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_cubicas_tamanho12_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_cubicas_tamanho24_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_cubicas_tamanho48_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_quadraticas_ancoradas_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_quadraticas_internas_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_quarticas_tamanho12_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_quarticas_tamanho24_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_quarticas_tamanho48_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_quinticas_tamanho12_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_quinticas_tamanho24_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_final_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v10_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v11_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v12_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v2_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v3_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v4_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v5_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v6_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v7_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v8_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v9_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_estratos_nao_globais_s1_309_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/prova_composicao_j_2u_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/prova_fibras_discriminante_AB_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/prova_monomios_t5_g1_g2_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/prova_monomios_t5_g3_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_assinatura_11_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_assinatura_12_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_assinatura_22_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_assinatura_30_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_assinatura_32_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_assinatura_51_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_bordas_puras_20_40_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_extremos_10_50_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_l0_assinatura_41_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_l0_assinaturas_21_31_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_orbitas_risco_complemento_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_orbitas_triangulo_bordas_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_saldo_v12_11_masks_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_cubico_fechado_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_quartico_48_24_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_quintico_48_24_12_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_quintico_48_24_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_quintico_tamanho48_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_sextico_48_24_12_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_sextico_48_24_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_sextico_tamanho24_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_sextico_tamanho48_c4_gamma_v1.md"
+            ],
+            "sobreviventes": [
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c33_sensibilidade_suavizacao_2026-05-13.md"
+            ]
+          }
+        ],
+        "exemplos_divergencia": [
+          {
+            "entidade": "CCL-ONDE-ESTA-O-PADRAO",
+            "fase": "validada",
+            "sha256_texto": "9a4e1774c82adb10243600d20da3dc30b41c9b83f16a96f9d320a13819494fed",
+            "mantido": "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/onde_esta_o_padrao.md",
+            "removido": "research/linhagens/ccl/CCL-onde-esta-o-padrao.md",
+            "sobrevivente": "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md"
+            ]
+          },
+          {
+            "entidade": "CCL-RESULTADO-100K-ZEROS",
+            "fase": "validada",
+            "sha256_texto": "9a4e1774c82adb10243600d20da3dc30b41c9b83f16a96f9d320a13819494fed",
+            "mantido": "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_100k_zeros.md",
+            "removido": "research/linhagens/ccl/CCL-resultado-100k-zeros.md",
+            "sobrevivente": "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md"
+            ]
+          },
+          {
+            "entidade": "CCL-RESULTADO-F1-F2-HISTOGRAMA2D",
+            "fase": "validada",
+            "sha256_texto": "9a4e1774c82adb10243600d20da3dc30b41c9b83f16a96f9d320a13819494fed",
+            "mantido": "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f1_f2_histograma2d.md",
+            "removido": "research/linhagens/ccl/CCL-resultado-f1-f2-histograma2d.md",
+            "sobrevivente": "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md"
+            ]
+          },
+          {
+            "entidade": "CCL-RESULTADO-F4F7-MULTIPLICATIVO-MESOSCALA",
+            "fase": "validada",
+            "sha256_texto": "9a4e1774c82adb10243600d20da3dc30b41c9b83f16a96f9d320a13819494fed",
+            "mantido": "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f4f7_multiplicativo_mesoscala.md",
+            "removido": "research/linhagens/ccl/CCL-resultado-f4f7-multiplicativo-mesoscala.md",
+            "sobrevivente": "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md"
+            ]
+          },
+          {
+            "entidade": "CCL-RESULTADO-F5-CONTROLE-CIRCULARIDADE",
+            "fase": "validada",
+            "sha256_texto": "9a4e1774c82adb10243600d20da3dc30b41c9b83f16a96f9d320a13819494fed",
+            "mantido": "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f5_controle_circularidade.md",
+            "removido": "research/linhagens/ccl/CCL-resultado-f5-controle-circularidade.md",
+            "sobrevivente": "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md"
+            ]
+          }
+        ],
+        "decisoes_envolvendo_entidade_migrada": 0,
+        "exemplo_RC_T_155": [
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "9c915d3e7075cc48a355a01fa7309851b2bce8075e271108e9d94b58d821917f",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobrevivente": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "29eb24f0d073e0f74fa2a4519d59e0f09c15f7fff2a6042edcaec4a7fd98ce6a",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobrevivente": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "594ccdf80bf6911bb7fe499209998edf5c4460d42ea891a6756acab3ea93e870",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobrevivente": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "5878cd75522016f6648a9b9a25b8c910209f36bd2c5fda2269c39db023606b83",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobrevivente": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "5afd13c22ff9b28ba479dd65a7f0c2b13df98748873d8d9a17919d39332a5842",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobrevivente": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "6985cbfbd80100f5110b3318382ef2f99667173b541c7fc9d662faafd00e22da",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobrevivente": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "b73257f92e0b0b2df61a383d4913fcd93537705db84000dbd4a6f4862bd7b429",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobrevivente": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "360e5b95db71d7d664cc0528eebca4d7c0b10cdf45f2c688aabff9c9aac4ffc0",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobrevivente": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "b4cd37dcd24e1a94b246afa6a66a1ad0d5e27b36a5f4b3d8116395c417dde402",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobrevivente": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "79486505475836e28f90803930d4c7d1e0017ecc414b763f611c2c9f85a5c635",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobrevivente": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "db19eeb3a5acb1540ec63aba2fe4e32e4243a367d20ba523674012115bd7da40",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobrevivente": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
+            ]
+          }
+        ]
+      },
+      "contrafactual_todas_as_entidades_com_par_migradas": {
+        "decisoes_de_fase": 7964,
+        "decisoes_cujo_mantido_declarado_e_fontes_legadas": 0,
+        "decisoes_com_algum_sobrevivente_do_grupo_em_fontes_legadas": 0,
+        "grupos_com_algum_sobrevivente_em_fontes_legadas": 0,
+        "decisoes_com_mantido_divergente_do_sobrevivente": 555,
+        "decisoes_cujo_removido_sobreviveu": 0,
+        "exemplos": []
+      }
+    }
+  },
+  "exemplo_RC_T_155": "PSQ-PREPRINT-SCHOOF-M2"
+}
+
+## research/tarefas/T-155/outbox/tabelas/instrumentacao-variante-b.json
+
+{
+  "gerado_por": "research/tarefas/T-155/outbox/codigo/instrumentar-sobrevivente-t155.js",
+  "rotulo": "variante-b-nao-adotada",
+  "gerado_em": "2026-10-06T02:29:01.214Z",
+  "git_head": "f94518939caff13e9a98db6975f7e2f543d78cf9",
+  "corpus_e_vivo": "o repositorio muda entre corridas; os numeros valem para o git_head e o instante acima.",
+  "propriedade_md_sha256": "c7a5753f43a4c39a2a0402675d4d5cc3c7fb102eaf9ceef276cda405cd8add3e",
+  "entidades_por_fase": {
+    "preparada": 261,
+    "validada": 374
+  },
+  "arquivos_lidos": 2732,
+  "chunks_brutos": 31308,
+  "copias_com_declaracao_byte_identica": true,
+  "por_copia": {
+    "research/tarefas/T-155/outbox/codigo/variante-b-todos-autoritativos.js": {
+      "arquivo_sha256_bytes_brutos": "a99089a881dfbfda324acce2242c432cc4c6f442dca357920275de7265493e1d",
+      "autoteste_sintetico": {
+        "caso1_rc_t_155": {
+          "sobreviventes": [
+            "fontes-legadas/x.md"
+          ],
+          "esperado": [
+            "fontes-legadas/x.md"
+          ],
+          "passou": true
+        },
+        "caso2_migrada": {
+          "sobreviventes": [
+            "research/linhagens/x.md"
+          ],
+          "esperado": [
+            "research/linhagens/x.md"
+          ],
+          "passou": true
+        },
+        "caso3_conflito": {
+          "sobreviventes": [
+            "fontes-legadas/e2.md",
+            "research/linhagens/e3.md"
+          ],
+          "esperado_variante_adotada": [
+            "research/linhagens/e3.md"
+          ],
+          "nenhum_sobrevivente_em_fontes_legadas_nem_alheio": false,
+          "decisoes": [
+            {
+              "entidade": "E2",
+              "fase": "validada",
+              "sha256_texto": "a25513c7e0f6eaa80a3337ee18081b9e2ed09e00af8531c8f7bb2542764027e7",
+              "mantido": "fontes-legadas/e2.md",
+              "removido": "research/linhagens/e2.md"
+            },
+            {
+              "entidade": "E3",
+              "fase": "migrada",
+              "sha256_texto": "a25513c7e0f6eaa80a3337ee18081b9e2ed09e00af8531c8f7bb2542764027e7",
+              "mantido": "research/linhagens/e3.md",
+              "removido": "fontes-legadas/e3.md"
+            }
+          ]
+        }
+      },
+      "declaracao_deduplicarChunks_sha256": "e6264853dea5e559b6278c61961986176f9a613941c645f7a60c7be25943aa18",
+      "ledger_real": {
+        "chunks_antes": 31308,
+        "chunks_depois": 22306,
+        "grupos_com_duplicata": 7554,
+        "decisoes_de_fase": 7964,
+        "grupos_com_decisao_de_fase": 7409,
+        "grupos_com_decisao_e_mais_de_um_restante": 279,
+        "grupos_com_mantido_divergente_do_sobrevivente": 0,
+        "decisoes_com_mantido_divergente_do_sobrevivente": 0,
+        "grupos_com_decisoes_de_mantidos_distintos": 253,
+        "max_mantidos_distintos_num_grupo": 153,
+        "soma_sobre_grupos_de_mantidos_distintos_menos_1": 555,
+        "decisoes_cujo_mantido_foi_removido_por_outra_decisao": 0,
+        "decisoes_cujo_removido_sobreviveu": 0,
+        "grupos_com_decisao_cujo_sobrevivente_nao_e_nenhum_lado_autoritativo": 0,
+        "decisoes_com_campo_sobrevivente": 0,
+        "decisoes_cujo_campo_sobrevivente_nao_sobreviveu": 0,
+        "reducao_de_chunks_fracao": 0.28753034368212593,
+        "grupos_com_mais_de_um_sobrevivente": 253,
+        "exemplos_conflito_entre_decisoes": [
+          {
+            "sha256_texto": "9a4e1774c82adb10243600d20da3dc30b41c9b83f16a96f9d320a13819494fed",
+            "mantidos": [
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/onde_esta_o_padrao.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_100k_zeros.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f1_f2_histograma2d.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f4f7_multiplicativo_mesoscala.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f5_controle_circularidade.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f5_tomografia_crt.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f7_controle_curtose.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_hardy_littlewood.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_number_variance.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_reconstrucao_theta.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_teste_gue_wigner.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_zeros_riemann.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_zeros_s2_modulacao.md",
+              "fontes-legadas/brain/pesquisas/ponte_mat_cs/conservacao_julia_primorial.md",
+              "fontes-legadas/brain/pesquisas/ponte_mat_cs/medida_zero.md",
+              "fontes-legadas/brain/pesquisas/ponte_mat_cs/resultados/resultado_perspectivas_novas.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_4_caminhos_prova_Ck.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_CLT_gaussianidade.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_caminho_hibrido.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_cancelamento_full_dft.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_ck_k11_estabilidade.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_conexao_teoria.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_distribuicao_exponencial.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_interferencia_destrutiva.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_large_sieve_granville.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_prova_rho_negativo.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_quarto_momento_CLT.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_somas_caracteres_ck.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_vaughan_decomp.md"
+            ],
+            "sobreviventes": [
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/onde_esta_o_padrao.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_100k_zeros.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f1_f2_histograma2d.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f4f7_multiplicativo_mesoscala.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f5_controle_circularidade.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f5_tomografia_crt.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f7_controle_curtose.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_hardy_littlewood.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_number_variance.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_reconstrucao_theta.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_teste_gue_wigner.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_zeros_riemann.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_zeros_s2_modulacao.md",
+              "fontes-legadas/brain/pesquisas/ponte_mat_cs/conservacao_julia_primorial.md",
+              "fontes-legadas/brain/pesquisas/ponte_mat_cs/medida_zero.md",
+              "fontes-legadas/brain/pesquisas/ponte_mat_cs/resultados/resultado_perspectivas_novas.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_4_caminhos_prova_Ck.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_CLT_gaussianidade.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_caminho_hibrido.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_cancelamento_full_dft.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_ck_k11_estabilidade.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_conexao_teoria.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_distribuicao_exponencial.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_interferencia_destrutiva.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_large_sieve_granville.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_prova_rho_negativo.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_quarto_momento_CLT.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_somas_caracteres_ck.md",
+              "fontes-legadas/brain/pesquisas/uniformidade_tensorial_vaughan/resultados/resultado_vaughan_decomp.md"
+            ]
+          },
+          {
+            "sha256_texto": "d276987bbeefa69472a269f9ef11a25e8f6014e50aed6ddf8c8e336a1b23c97e",
+            "mantidos": [
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c16_predicao_multiescala_2026-05-10.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c27_curva_i_alpha_2026-05-13.md"
+            ],
+            "sobreviventes": [
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c16_predicao_multiescala_2026-05-10.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c27_curva_i_alpha_2026-05-13.md"
+            ]
+          },
+          {
+            "sha256_texto": "0cf1da4480e4839a442e7f4f245b4053bea96d4c1278601a460a41155130b4ac",
+            "mantidos": [
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c20_curva_saturacao_10m_2026-05-10.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c21_custo_beneficio_10m_2026-05-10.md"
+            ],
+            "sobreviventes": [
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c20_curva_saturacao_10m_2026-05-10.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c21_custo_beneficio_10m_2026-05-10.md"
+            ]
+          },
+          {
+            "sha256_texto": "853103901bef5941c816a9afad528815a4075ab69fbb8e99fd0209c817d38027",
+            "mantidos": [
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c31_estabilidade_janelas_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c32_predicao_gaps_oos_2026-05-13.md"
+            ],
+            "sobreviventes": [
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c31_estabilidade_janelas_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c32_predicao_gaps_oos_2026-05-13.md"
+            ]
+          },
+          {
+            "sha256_texto": "04d9004be0954bc987555a3eb44ff382192285651be44ddba15ec8a668a533e2",
+            "mantidos": [
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c33_sensibilidade_suavizacao_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c34_folds_alternativos_oos_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c35_reproducao_200m_blocos_paridade_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c36_generalizacao_temporal_200m_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c37_degradacao_janelas_posteriores_200m_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c38_treino_fixo_vs_deslizante_200m_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c39_decomposicao_prior_contadores_200m_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c40_horizonte_memoria_temporal_200m_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c41_horizonte_5_10_300m_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c42_sensibilidade_alpha_5_10_300m_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c43_mapa_transicao_alpha_300m_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c44_c46_lote1_fronteira_alpha_300m_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c50_controle_negativo_mask8_300m_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c51_decomposicao_mask8_horizonte_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c52_sintese_rota_assinatura_informacional_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c53_aplicar_c57_alpha070_300m_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c55_ponte_iexcesso_t8_t9_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c56_informacao_operacional_controlada_v1_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c57_protocolo_assinaturas_controladas_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c58_auditoria_r3_parcial_mask8_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c60_c57_segunda_escala_200m_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c62_c57_segunda_escala_alpha0675_200m_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c63_auditoria_r3_duas_escalas_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c64_controle_local_window_spoke_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c65_full_data_agregado_200m_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c66_auditar_controle_esperado_vs_seeds_50m_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c67_controle_aleatorio_agregado_200m_alpha0675_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c68_controle_aleatorio_agregado_200m_alpha070_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c69_controle_aleatorio_agregado_300m_alpha0675_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c70_controle_aleatorio_agregado_300m_alpha070_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c71_auditoria_r3_full_data_agregado_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c72_consolidado_full_data_agregado_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c72_sintese_publicavel_r3_full_data_agregado_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c73_controle_prior_gap_bin_200m_alpha0675_2026-05-15.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c74_controle_prior_gap_bin_300m_alpha0675_2026-05-15.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/teorema_refinamento_assinatura_t10_v1.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/hipoteses/h1_dependencia_nao_linear_gaps.md",
+              "fontes-legadas/brain/pesquisas/teoria_rh/compilado_resultados_teoria_rh_2026-05-15.md",
+              "fontes-legadas/labs/crivo_tensorial_bridge/VERIFICACAO_CUN_ASSINTOTICA_2026-06-01.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5_indexacao_combinadic_cliques.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5b_null_grau_preservado_beta.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5c_pressao_exclusao_colapso_beta.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5d_deficit_limite_pontual_beta.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5e_beta_model_core_beta.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5f_colapso_grafonico_beta.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5g_paley_discriminante_beta.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp02_tcg_vs_random_20seeds_resultado.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp04_null_grau_preservado_resultado.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp05_pressao_exclusao_resultado.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp06_deficit_triangulos_resultado.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp06b_configmodel_denso_resultado.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp07_beta_model_core_resultado.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp08_colapso_grafonico_resultado.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp09_paley_discriminante_resultado.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/cancelamentos_residuais_t5_linear_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/decomposicao_nucleos_x_par_grande_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/gamma_srg_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/identidades_residuais_srg_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/metrica_nao_t5_anomalia_mod7_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/normalizacao_s512_c3_gamma_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/orbitas_anharmonicas_uv_par_grande_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/orbitas_s3_uv_par_grande_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/prova_local_r5_r4_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/prova_r5_r4_legendre_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/prova_somas_duplas_kernel_x_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/red_team_cadeia_sumV_Qp_J.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/AUDITORIA_EVANS_PULHAM_SHEEHAN_1981.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/AUDITORIA_SELBERG_DIXON_LEMA_J.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/BUSCA_CITACOES_EPS_CICLOTOMICAS_2026-07-23.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/BUSCA_FORMULA_K4_G2Q_2026-07-27.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/BUSCA_K4_G2Q_FOUR_CLIQUES_2026-07-27.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/BUSCA_TERMOS_SEM_NOTACAO_K4_G2Q_2026-07-28.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/CONSOLIDACAO_PRECEDENCIA_K5_C3_T5_2026-07-28.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/VARREDURA_CITACOES_ABLMP_K4_G2Q_2026-07-28.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_agregados_corrigidos_triviais_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_beta_fronteira_degenerada_3f2_U_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_beta_rota_dixon_greene_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_cancelamento_grau7_grau8_multi_primos_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_cancelamento_grau8_cauda_p41_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_congruencia_contagens_padroes_e7_e8_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_constancia_orbital_p41_sem_baseline_grau7_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_falha_p41_sem_baseline_grau7_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_split_irred_selberg_j_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_vetor_dominante_sem_baseline_grau7_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_vetores_recorrentes_sem_baseline_grau7_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_classes_suporte_t5_linear_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_cubica_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_excecoes_agregados_e7_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_quadratica_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_quartica_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_quintica_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_setima_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_sextica_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_nucleos_residuais_grau34_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_quinticas_tamanho48_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_setimas_tamanho12_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_setimas_tamanho24_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_setimas_tamanho48_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_setimas_tamanho8_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_sexticas_pequenas_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_sexticas_tamanho12_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_sexticas_tamanho24_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_traco_cubico_representante_legendre_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_cubicas_tamanho12_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_cubicas_tamanho24_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_cubicas_tamanho48_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_quadraticas_ancoradas_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_quadraticas_internas_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_quarticas_tamanho12_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_quarticas_tamanho24_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_quarticas_tamanho48_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_quinticas_tamanho12_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_quinticas_tamanho24_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_final_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v10_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v11_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v12_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v2_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v3_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v4_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v5_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v6_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v7_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v8_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v9_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_estratos_nao_globais_s1_309_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/prova_composicao_j_2u_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/prova_fibras_discriminante_AB_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/prova_monomios_t5_g1_g2_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/prova_monomios_t5_g3_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_assinatura_11_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_assinatura_12_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_assinatura_22_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_assinatura_30_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_assinatura_32_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_assinatura_51_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_bordas_puras_20_40_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_extremos_10_50_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_l0_assinatura_41_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_l0_assinaturas_21_31_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_orbitas_risco_complemento_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_orbitas_triangulo_bordas_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_saldo_v12_11_masks_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_cubico_fechado_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_quartico_48_24_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_quintico_48_24_12_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_quintico_48_24_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_quintico_tamanho48_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_sextico_48_24_12_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_sextico_48_24_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_sextico_tamanho24_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_sextico_tamanho48_c4_gamma_v1.md"
+            ],
+            "sobreviventes": [
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c33_sensibilidade_suavizacao_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c34_folds_alternativos_oos_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c35_reproducao_200m_blocos_paridade_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c36_generalizacao_temporal_200m_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c37_degradacao_janelas_posteriores_200m_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c38_treino_fixo_vs_deslizante_200m_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c39_decomposicao_prior_contadores_200m_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c40_horizonte_memoria_temporal_200m_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c41_horizonte_5_10_300m_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c42_sensibilidade_alpha_5_10_300m_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c43_mapa_transicao_alpha_300m_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c44_c46_lote1_fronteira_alpha_300m_2026-05-13.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c50_controle_negativo_mask8_300m_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c51_decomposicao_mask8_horizonte_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c52_sintese_rota_assinatura_informacional_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c53_aplicar_c57_alpha070_300m_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c55_ponte_iexcesso_t8_t9_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c56_informacao_operacional_controlada_v1_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c57_protocolo_assinaturas_controladas_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c58_auditoria_r3_parcial_mask8_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c60_c57_segunda_escala_200m_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c62_c57_segunda_escala_alpha0675_200m_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c63_auditoria_r3_duas_escalas_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c64_controle_local_window_spoke_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c65_full_data_agregado_200m_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c66_auditar_controle_esperado_vs_seeds_50m_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c67_controle_aleatorio_agregado_200m_alpha0675_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c68_controle_aleatorio_agregado_200m_alpha070_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c69_controle_aleatorio_agregado_300m_alpha0675_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c70_controle_aleatorio_agregado_300m_alpha070_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c71_auditoria_r3_full_data_agregado_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c72_consolidado_full_data_agregado_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c72_sintese_publicavel_r3_full_data_agregado_2026-05-14.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c73_controle_prior_gap_bin_200m_alpha0675_2026-05-15.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/c74_controle_prior_gap_bin_300m_alpha0675_2026-05-15.md",
+              "fontes-legadas/brain/concluidas/coordenadas_primoriais/resultados/teorema_refinamento_assinatura_t10_v1.md",
+              "fontes-legadas/brain/concluidas/padroes_nao_lineares/hipoteses/h1_dependencia_nao_linear_gaps.md",
+              "fontes-legadas/brain/pesquisas/teoria_rh/compilado_resultados_teoria_rh_2026-05-15.md",
+              "fontes-legadas/labs/crivo_tensorial_bridge/VERIFICACAO_CUN_ASSINTOTICA_2026-06-01.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5_indexacao_combinadic_cliques.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5b_null_grau_preservado_beta.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5c_pressao_exclusao_colapso_beta.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5d_deficit_limite_pontual_beta.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5e_beta_model_core_beta.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5f_colapso_grafonico_beta.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/hipoteses/H5g_paley_discriminante_beta.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp02_tcg_vs_random_20seeds_resultado.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp04_null_grau_preservado_resultado.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp05_pressao_exclusao_resultado.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp06_deficit_triangulos_resultado.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp06b_configmodel_denso_resultado.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp07_beta_model_core_resultado.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp08_colapso_grafonico_resultado.md",
+              "fontes-legadas/labs/inevitabilidade_estrutural_primos_ramsey/validacoes/exp09_paley_discriminante_resultado.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/cancelamentos_residuais_t5_linear_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/decomposicao_nucleos_x_par_grande_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/gamma_srg_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/identidades_residuais_srg_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/metrica_nao_t5_anomalia_mod7_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/normalizacao_s512_c3_gamma_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/orbitas_anharmonicas_uv_par_grande_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/orbitas_s3_uv_par_grande_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/prova_local_r5_r4_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/prova_r5_r4_legendre_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/prova_somas_duplas_kernel_x_red_team.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/red_team/red_team_cadeia_sumV_Qp_J.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/AUDITORIA_EVANS_PULHAM_SHEEHAN_1981.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/AUDITORIA_SELBERG_DIXON_LEMA_J.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/BUSCA_CITACOES_EPS_CICLOTOMICAS_2026-07-23.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/BUSCA_FORMULA_K4_G2Q_2026-07-27.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/BUSCA_K4_G2Q_FOUR_CLIQUES_2026-07-27.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/BUSCA_TERMOS_SEM_NOTACAO_K4_G2Q_2026-07-28.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/CONSOLIDACAO_PRECEDENCIA_K5_C3_T5_2026-07-28.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/referencias/VARREDURA_CITACOES_ABLMP_K4_G2Q_2026-07-28.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_agregados_corrigidos_triviais_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_beta_fronteira_degenerada_3f2_U_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_beta_rota_dixon_greene_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_cancelamento_grau7_grau8_multi_primos_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_cancelamento_grau8_cauda_p41_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_congruencia_contagens_padroes_e7_e8_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_constancia_orbital_p41_sem_baseline_grau7_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_falha_p41_sem_baseline_grau7_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_split_irred_selberg_j_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_vetor_dominante_sem_baseline_grau7_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/auditoria_vetores_recorrentes_sem_baseline_grau7_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_classes_suporte_t5_linear_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_cubica_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_excecoes_agregados_e7_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_quadratica_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_quartica_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_quintica_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_setima_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/classificacao_sextica_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_nucleos_residuais_grau34_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_quinticas_tamanho48_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_setimas_tamanho12_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_setimas_tamanho24_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_setimas_tamanho48_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_setimas_tamanho8_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_sexticas_pequenas_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_sexticas_tamanho12_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_sexticas_tamanho24_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/diagnostico_traco_cubico_representante_legendre_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_cubicas_tamanho12_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_cubicas_tamanho24_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_cubicas_tamanho48_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_quadraticas_ancoradas_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_quadraticas_internas_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_quarticas_tamanho12_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_quarticas_tamanho24_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_quarticas_tamanho48_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_quinticas_tamanho12_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/formulas_quinticas_tamanho24_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_final_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v10_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v11_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v12_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v2_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v3_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v4_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v5_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v6_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v7_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v8_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_complemento_512_masks_v9_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/mapa_estratos_nao_globais_s1_309_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/prova_composicao_j_2u_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/prova_fibras_discriminante_AB_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/prova_monomios_t5_g1_g2_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/prova_monomios_t5_g3_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_assinatura_11_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_assinatura_12_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_assinatura_22_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_assinatura_30_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_assinatura_32_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_assinatura_51_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_bordas_puras_20_40_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_extremos_10_50_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_l0_assinatura_41_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_l0_assinaturas_21_31_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_orbitas_risco_complemento_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_orbitas_triangulo_bordas_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/refino_saldo_v12_11_masks_v1_beta.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_cubico_fechado_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_quartico_48_24_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_quintico_48_24_12_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_quintico_48_24_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_quintico_tamanho48_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_sextico_48_24_12_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_sextico_48_24_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_sextico_tamanho24_c4_gamma_v1.md",
+              "fontes-legadas/labs/sato_tate_vertical_cliques/teorias/subtotal_sextico_tamanho48_c4_gamma_v1.md"
+            ]
+          }
+        ],
+        "exemplos_divergencia": [],
+        "decisoes_envolvendo_entidade_migrada": 0,
+        "exemplo_RC_T_155": [
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "9c915d3e7075cc48a355a01fa7309851b2bce8075e271108e9d94b58d821917f",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "29eb24f0d073e0f74fa2a4519d59e0f09c15f7fff2a6042edcaec4a7fd98ce6a",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "594ccdf80bf6911bb7fe499209998edf5c4460d42ea891a6756acab3ea93e870",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "5878cd75522016f6648a9b9a25b8c910209f36bd2c5fda2269c39db023606b83",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "5afd13c22ff9b28ba479dd65a7f0c2b13df98748873d8d9a17919d39332a5842",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "6985cbfbd80100f5110b3318382ef2f99667173b541c7fc9d662faafd00e22da",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "b73257f92e0b0b2df61a383d4913fcd93537705db84000dbd4a6f4862bd7b429",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "360e5b95db71d7d664cc0528eebca4d7c0b10cdf45f2c688aabff9c9aac4ffc0",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "b4cd37dcd24e1a94b246afa6a66a1ad0d5e27b36a5f4b3d8116395c417dde402",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "79486505475836e28f90803930d4c7d1e0017ecc414b763f611c2c9f85a5c635",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
+            ]
+          },
+          {
+            "entidade": "PSQ-PREPRINT-SCHOOF-M2",
+            "fase": "validada",
+            "sha256_texto": "db19eeb3a5acb1540ec63aba2fe4e32e4243a367d20ba523674012115bd7da40",
+            "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
+            "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+            "sobreviventes_reais": [
+              "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
+            ]
+          }
+        ]
+      },
+      "contrafactual_todas_as_entidades_com_par_migradas": {
+        "decisoes_de_fase": 7964,
+        "decisoes_cujo_mantido_declarado_e_fontes_legadas": 0,
+        "decisoes_com_algum_sobrevivente_do_grupo_em_fontes_legadas": 0,
+        "grupos_com_algum_sobrevivente_em_fontes_legadas": 0,
+        "decisoes_com_mantido_divergente_do_sobrevivente": 0,
+        "decisoes_cujo_removido_sobreviveu": 0,
+        "exemplos": []
+      }
+    }
+  },
+  "exemplo_RC_T_155": "PSQ-PREPRINT-SCHOOF-M2"
 }

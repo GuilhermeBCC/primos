@@ -1,27 +1,27 @@
 {
   "gerado_por": "research/tarefas/T-155/outbox/codigo/medir-dedup-t155.js",
-  "gerado_em": "2026-09-15T15:39:37.269Z",
-  "git_head": "b04c980dd5441e96487630b172e3d549959d0d5f",
+  "gerado_em": "2026-10-06T02:29:02.871Z",
+  "git_head": "f94518939caff13e9a98db6975f7e2f543d78cf9",
   "corpus_e_vivo": "o repositorio muda entre corridas; este numero vale para o git_head acima.",
   "universo": {
-    "arquivos_corpus_sem_linhagens": 1974,
+    "arquivos_corpus_sem_linhagens": 2184,
     "arquivos_linhagens": 548
   },
   "criterio_de_morte_1_reducao_de_chunks": {
-    "chunks_corpus_sem_linhagens": 20974,
+    "chunks_corpus_sem_linhagens": 22701,
     "chunks_linhagens_brutos": 8607,
-    "chunks_ingenuo_a_mais_linhagens_sem_dedup": 29581,
-    "chunks_apos_dedup": 20014,
-    "reducao_fracao": 0.32341705824684763,
-    "reducao_pct": 32.3,
+    "chunks_ingenuo_a_mais_linhagens_sem_dedup": 31308,
+    "chunks_apos_dedup": 21751,
+    "reducao_fracao": 0.30525744218730033,
+    "reducao_pct": 30.5,
     "limiar_exigido_pct": 30,
     "passou": true,
     "decomposicao_da_reducao": {
-      "removidos_em_grupos_que_tocam_linhagens": 8945,
-      "removidos_em_grupos_sem_nenhum_chunk_de_linhagens": 622,
-      "aviso": "622 remocoes vem de duplicata PRE-EXISTENTE no corpus atual (nada a ver com research/linhagens); o dedup e global, entao a reducao medida mistura o conserto desta tarefa com uma limpeza incidental do corpus ja indexado.",
-      "reducao_pct_atribuivel_so_a_linhagens": 30.2,
-      "passaria_so_com_a_parte_atribuivel_a_linhagens": true
+      "removidos_em_grupos_que_tocam_linhagens": 8983,
+      "removidos_em_grupos_sem_nenhum_chunk_de_linhagens": 574,
+      "aviso": "574 remocoes vem de duplicata PRE-EXISTENTE no corpus atual (nada a ver com research/linhagens); o dedup e global, entao a reducao medida mistura o conserto desta tarefa com uma limpeza incidental do corpus ja indexado.",
+      "reducao_pct_atribuivel_so_a_linhagens": 28.7,
+      "passaria_so_com_a_parte_atribuivel_a_linhagens": false
     }
   },
   "criterio_de_morte_2_nenhuma_migrada_aponta_para_legado": {
@@ -29,7 +29,7 @@
     "decisoes_de_dedup_envolvendo_par_propriedade": 7964,
     "violacoes": [],
     "passou": true,
-    "observacao": "zero entidades estao em fase 'migrada' neste git_head (261 preparada, 374 validada); o criterio passa por vacuidade — nao ha caso real para exercitar a regra ainda. Ver resultado.md, secao de limitacoes."
+    "observacao": "zero entidades estao em fase 'migrada' neste git_head ({\"preparada\":261,\"validada\":374}); o criterio passa por vacuidade — nao ha caso real para exercitar a regra ainda. Ver resultado.md, secao de limitacoes."
   },
   "decisoes_por_fase_amostra": [
     {
@@ -37,143 +37,164 @@
       "fase": "validada",
       "sha256_texto": "9c915d3e7075cc48a355a01fa7309851b2bce8075e271108e9d94b58d821917f",
       "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
-      "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md"
+      "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+      "sobrevivente": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
     },
     {
       "entidade": "PSQ-PREPRINT-SCHOOF-M2",
       "fase": "validada",
       "sha256_texto": "29eb24f0d073e0f74fa2a4519d59e0f09c15f7fff2a6042edcaec4a7fd98ce6a",
       "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
-      "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md"
+      "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+      "sobrevivente": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
     },
     {
       "entidade": "PSQ-PREPRINT-SCHOOF-M2",
       "fase": "validada",
       "sha256_texto": "594ccdf80bf6911bb7fe499209998edf5c4460d42ea891a6756acab3ea93e870",
       "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
-      "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md"
+      "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+      "sobrevivente": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
     },
     {
       "entidade": "PSQ-PREPRINT-SCHOOF-M2",
       "fase": "validada",
       "sha256_texto": "5878cd75522016f6648a9b9a25b8c910209f36bd2c5fda2269c39db023606b83",
       "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
-      "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md"
+      "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+      "sobrevivente": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
     },
     {
       "entidade": "PSQ-PREPRINT-SCHOOF-M2",
       "fase": "validada",
       "sha256_texto": "5afd13c22ff9b28ba479dd65a7f0c2b13df98748873d8d9a17919d39332a5842",
       "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
-      "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md"
+      "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+      "sobrevivente": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
     },
     {
       "entidade": "PSQ-PREPRINT-SCHOOF-M2",
       "fase": "validada",
       "sha256_texto": "6985cbfbd80100f5110b3318382ef2f99667173b541c7fc9d662faafd00e22da",
       "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
-      "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md"
+      "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+      "sobrevivente": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
     },
     {
       "entidade": "PSQ-PREPRINT-SCHOOF-M2",
       "fase": "validada",
       "sha256_texto": "b73257f92e0b0b2df61a383d4913fcd93537705db84000dbd4a6f4862bd7b429",
       "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
-      "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md"
+      "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+      "sobrevivente": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
     },
     {
       "entidade": "PSQ-PREPRINT-SCHOOF-M2",
       "fase": "validada",
       "sha256_texto": "360e5b95db71d7d664cc0528eebca4d7c0b10cdf45f2c688aabff9c9aac4ffc0",
       "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
-      "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md"
+      "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+      "sobrevivente": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
     },
     {
       "entidade": "PSQ-PREPRINT-SCHOOF-M2",
       "fase": "validada",
       "sha256_texto": "b4cd37dcd24e1a94b246afa6a66a1ad0d5e27b36a5f4b3d8116395c417dde402",
       "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
-      "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md"
+      "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+      "sobrevivente": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
     },
     {
       "entidade": "PSQ-PREPRINT-SCHOOF-M2",
       "fase": "validada",
       "sha256_texto": "79486505475836e28f90803930d4c7d1e0017ecc414b763f611c2c9f85a5c635",
       "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
-      "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md"
+      "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+      "sobrevivente": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
     },
     {
       "entidade": "PSQ-PREPRINT-SCHOOF-M2",
       "fase": "validada",
       "sha256_texto": "db19eeb3a5acb1540ec63aba2fe4e32e4243a367d20ba523674012115bd7da40",
       "mantido": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md",
-      "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md"
+      "removido": "research/linhagens/psq/PSQ-preprint-schoof-m2.md",
+      "sobrevivente": "fontes-legadas/brain/pesquisas/primos_curva_eliptica/PREPRINT_SCHOOF_M2.md"
     },
     {
       "entidade": "CCL-CONEXAO-CONTADORES-PRIMORIAIS",
       "fase": "validada",
       "sha256_texto": "9a4e1774c82adb10243600d20da3dc30b41c9b83f16a96f9d320a13819494fed",
       "mantido": "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md",
-      "removido": "research/linhagens/ccl/CCL-conexao-contadores-primoriais.md"
+      "removido": "research/linhagens/ccl/CCL-conexao-contadores-primoriais.md",
+      "sobrevivente": "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md"
     },
     {
       "entidade": "CCL-ONDE-ESTA-O-PADRAO",
       "fase": "validada",
       "sha256_texto": "9a4e1774c82adb10243600d20da3dc30b41c9b83f16a96f9d320a13819494fed",
       "mantido": "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/onde_esta_o_padrao.md",
-      "removido": "research/linhagens/ccl/CCL-onde-esta-o-padrao.md"
+      "removido": "research/linhagens/ccl/CCL-onde-esta-o-padrao.md",
+      "sobrevivente": "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md"
     },
     {
       "entidade": "CCL-RESULTADO-100K-ZEROS",
       "fase": "validada",
       "sha256_texto": "9a4e1774c82adb10243600d20da3dc30b41c9b83f16a96f9d320a13819494fed",
       "mantido": "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_100k_zeros.md",
-      "removido": "research/linhagens/ccl/CCL-resultado-100k-zeros.md"
+      "removido": "research/linhagens/ccl/CCL-resultado-100k-zeros.md",
+      "sobrevivente": "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md"
     },
     {
       "entidade": "CCL-RESULTADO-F1-F2-HISTOGRAMA2D",
       "fase": "validada",
       "sha256_texto": "9a4e1774c82adb10243600d20da3dc30b41c9b83f16a96f9d320a13819494fed",
       "mantido": "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f1_f2_histograma2d.md",
-      "removido": "research/linhagens/ccl/CCL-resultado-f1-f2-histograma2d.md"
+      "removido": "research/linhagens/ccl/CCL-resultado-f1-f2-histograma2d.md",
+      "sobrevivente": "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md"
     },
     {
       "entidade": "CCL-RESULTADO-F4F7-MULTIPLICATIVO-MESOSCALA",
       "fase": "validada",
       "sha256_texto": "9a4e1774c82adb10243600d20da3dc30b41c9b83f16a96f9d320a13819494fed",
       "mantido": "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f4f7_multiplicativo_mesoscala.md",
-      "removido": "research/linhagens/ccl/CCL-resultado-f4f7-multiplicativo-mesoscala.md"
+      "removido": "research/linhagens/ccl/CCL-resultado-f4f7-multiplicativo-mesoscala.md",
+      "sobrevivente": "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md"
     },
     {
       "entidade": "CCL-RESULTADO-F5-CONTROLE-CIRCULARIDADE",
       "fase": "validada",
       "sha256_texto": "9a4e1774c82adb10243600d20da3dc30b41c9b83f16a96f9d320a13819494fed",
       "mantido": "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f5_controle_circularidade.md",
-      "removido": "research/linhagens/ccl/CCL-resultado-f5-controle-circularidade.md"
+      "removido": "research/linhagens/ccl/CCL-resultado-f5-controle-circularidade.md",
+      "sobrevivente": "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md"
     },
     {
       "entidade": "CCL-RESULTADO-F5-TOMOGRAFIA-CRT",
       "fase": "validada",
       "sha256_texto": "9a4e1774c82adb10243600d20da3dc30b41c9b83f16a96f9d320a13819494fed",
       "mantido": "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f5_tomografia_crt.md",
-      "removido": "research/linhagens/ccl/CCL-resultado-f5-tomografia-crt.md"
+      "removido": "research/linhagens/ccl/CCL-resultado-f5-tomografia-crt.md",
+      "sobrevivente": "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md"
     },
     {
       "entidade": "CCL-RESULTADO-F7-CONTROLE-CURTOSE",
       "fase": "validada",
       "sha256_texto": "9a4e1774c82adb10243600d20da3dc30b41c9b83f16a96f9d320a13819494fed",
       "mantido": "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_f7_controle_curtose.md",
-      "removido": "research/linhagens/ccl/CCL-resultado-f7-controle-curtose.md"
+      "removido": "research/linhagens/ccl/CCL-resultado-f7-controle-curtose.md",
+      "sobrevivente": "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md"
     },
     {
       "entidade": "CCL-RESULTADO-HARDY-LITTLEWOOD",
       "fase": "validada",
       "sha256_texto": "9a4e1774c82adb10243600d20da3dc30b41c9b83f16a96f9d320a13819494fed",
       "mantido": "fontes-legadas/brain/concluidas/padroes_nao_lineares/resultados/resultado_hardy_littlewood.md",
-      "removido": "research/linhagens/ccl/CCL-resultado-hardy-littlewood.md"
+      "removido": "research/linhagens/ccl/CCL-resultado-hardy-littlewood.md",
+      "sobrevivente": "fontes-legadas/brain/concluidas/padroes_nao_lineares/documentos/conexao_contadores_primoriais.md"
     }
   ],
   "total_decisoes_por_fase": 7964,
-  "removidos_genericos": 1603,
-  "grupos_com_duplicata": 7553
+  "removidos_genericos": 1593,
+  "grupos_com_mais_de_um_autoritativo": 253,
+  "grupos_com_duplicata": 7554
 }

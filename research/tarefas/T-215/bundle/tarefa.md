@@ -10,7 +10,7 @@ classe: pesquisa
 prioridade: 3
 criterio_de_morte: falha se, em todos os n medidos, a razao var_empirica/V ficar dentro do intervalo que o nulo do proprio modelo (>= 200 sementes, mesmos k) produz em 95 por cento das realizacoes; falha por ma formacao se a grade de k e de n nao tiver sha256 impresso na saida da contagem antes de contar
 criado_em: 2026-10-04T20:57:48.498Z
-atualizado_em: 2026-10-05T03:33:14.532Z
+atualizado_em: 2026-12-20T19:52:49.656Z
 ---
 
 # T-215 — medir se a variancia de omega_p<=raiz(nk) de C(nk,k) sobre k bate com a Poisson-binomial do modelo de independencia…

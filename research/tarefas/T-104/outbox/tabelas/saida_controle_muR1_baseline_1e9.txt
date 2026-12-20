@@ -1,0 +1,11 @@
+# T-104 controle mu=R1 baseline 1e9
+sha256_ddR1_cpp=a63d6d8784af692067013419314dfe55447a5e9299afdb573c67b5f21bac0ab6
+sha256_copia_editada=a63d6d8784af692067013419314dfe55447a5e9299afdb573c67b5f21bac0ab6
+  MU_R1_intacta          = 0.126523399642
+  MU_R2_incremento       = 0.126039709105
+  MU_R3_media_de_razoes  = 0.138172764197
+  mu_linear = 0.12652340
+  Log fit: S2 ~ 2649.5747 * ln(X) + (-23506.7590)  R2=0.547943
+  REFINO LINEAR   0.454938734684 0.454876448575 1.110223e-16    60 refinado
+Tempo total: 2113.4s
+fim=2026-12-20T19:32:31Z

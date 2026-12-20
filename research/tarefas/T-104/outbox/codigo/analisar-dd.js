@@ -1,4 +1,6 @@
 // T-104: le as saidas saida_dd_*.txt e gera tabelas. Uso: node analisar-dd.js <pasta-tabelas>
+// Interface: main() executa a rotina; o arquivo so roda sozinho sob require.main === module.
+function main(){
 const fs=require("fs"),path=require("path"),crypto=require("crypto"),cp=require("child_process");
 const dir=process.argv[2]; const here=__dirname;
 const esc=["1e6","1e7","1e8","1e9"];
@@ -52,3 +54,6 @@ const strip=t=>t.split(/\r?\n/).filter(l=>!/^(sha256_binario|sha256_copia_editad
 for(const v of["baseline","ambas"])for(const e of esc){const a=rd(v,e),b=rd(v,e,"_repro");if(!a||!b)continue;const A=strip(a),B=strip(b);let nd=0;const ex=[];for(let i=0;i<Math.max(A.length,B.length);i++)if(A[i]!==B[i]){nd++;if(ex.length<5)ex.push(`  linha ${i}: ${A[i]} || ${B[i]}`);}L(`${v} ${e}: linhas_comparadas=${A.length} linhas_diferentes=${nd}`);ex.forEach(x=>L(x));}
 fs.writeFileSync(path.join(dir,"saida_diffs.txt"),o);
 console.log("ok",fs.readFileSync(path.join(dir,"tabela_serie_dd.txt"),"utf8"));
+}
+module.exports={main};
+if (require.main === module) main();

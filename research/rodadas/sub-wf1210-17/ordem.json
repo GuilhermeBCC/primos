@@ -1,0 +1,55 @@
+{
+  "ator": "sub-wf1210-17",
+  "servida_em": "2026-12-20T19:56:09.338Z",
+  "token": "23d4a719-c2fb-4f11-8364-df6dadb3e940",
+  "ordem": {
+    "tarefa": "T-155",
+    "lab": null,
+    "titulo": "decompor ou reescopar T-155, bloqueada por OP-845 (aberta) com OP-738 ainda aceita",
+    "papel": "diretor",
+    "arquivo_do_papel": "research/governanca/papeis/diretor.md",
+    "pasta": "research/tarefas/T-155",
+    "estado_atual": "bloqueada",
+    "proximo_estado": null,
+    "oportunidade": "OP-845",
+    "estado_da_oportunidade": "aberta",
+    "bloqueio_caiu": false,
+    "causas_anteriores_abertas": [],
+    "causas_anteriores_vivas": [
+      {
+        "id": "OP-738",
+        "estado": "aceita"
+      }
+    ],
+    "pareceres_bloqueantes": [
+      "research/revisoes/RC-T-155-r2-indicespropriedade-guarda-um-registro-por-origem-legada-e-89.md"
+    ],
+    "pareceres_sem_critico_elegivel": [
+      "research/revisoes/RC-T-155-r2-indicespropriedade-guarda-um-registro-por-origem-legada-e-89.md"
+    ],
+    "atores_que_esgotaram_a_faixa_do_parecer": [
+      "agente-3",
+      "agente-1"
+    ],
+    "porque": "OP-845 segue aberta: decompor ou reescopar; sair para contexto_pendente exige --superar-bloqueio true com --ator e --reason (portao BLOQUEIO_AINDA_ABERTO de OP-418) ATENCAO, e isto nao esta no menu acima: research/revisoes/RC-T-155-r2-indicespropriedade-guarda-um-registro-por-origem-legada-e-89.md ja foi(ram) servido(s) a agente-3, agente-1 sem fechar, e o freio de Z-042 tirou o parecer da faixa 7 — a UNICA que o serve ao 'revisor-critico', que e o unico papel autorizado a fecha-lo. Enquanto T-155 ficar parada em 'bloqueada', nenhum critico volta a receber o parecer e ele nao pode ser fechado por ninguem. Mover T-155 para fora de 'bloqueada' zera a contagem da visita corrente e devolve o parecer ao alcance de um critico na rodada seguinte; se voce reescopar ou decompor, saiba que a contagem do freio — e nao so o merito — e parte do que essa decisao destrava.",
+    "ator": "sub-wf1210-17"
+  },
+  "recusadas": [
+    {
+      "id": "T-066",
+      "motivo": "frente terminal em 'concluida' sem lab declarado em piloto-frente-admitida.md; sem etapa elegivel"
+    },
+    {
+      "id": "RC-T-155-r2",
+      "motivo": "agente-3, agente-1 receberam T-155 sem que o parecer fechasse; sai do degrau para nao esfomear a fila"
+    },
+    {
+      "id": "T-078",
+      "motivo": "bundle montado e assinado por sub-agente-1-ad; a etapa 0 pertence ao mesmo ator que executa, e sub-wf1210-17 nao pode reivindicar contexto escolhido por outro"
+    },
+    {
+      "id": "T-215",
+      "motivo": "bundle montado e assinado por sub-wf1210-16; a etapa 0 pertence ao mesmo ator que executa, e sub-wf1210-17 nao pode reivindicar contexto escolhido por outro"
+    }
+  ]
+}

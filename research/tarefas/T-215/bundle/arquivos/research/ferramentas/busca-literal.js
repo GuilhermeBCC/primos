@@ -5,7 +5,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-09-05
-// atualizado_em: 2026-09-05
+// atualizado_em: 2026-10-08
 "use strict";
 
 // Caminho unico da BUSCA LITERAL do fluxo. Existe porque montar `grep` na mao produziu um
@@ -76,6 +76,19 @@
 //   e. RC-T-150 achado 6 — `resolverMotor("auto")` fazia sonda de versao por `spawnSync` a
 //      CADA chamada de `buscar`, mediana de 41,1 ms medida nesta maquina (0,0 ms com
 //      `--motor node`). A resolucao agora e memoizada por processo.
+//
+// ## O que T-204 consertou (OP-770)
+//
+//   f. `--em` e `--arquivo` sao resolvidos contra `projectRoot`, cujo default e
+//      `PROJECT_ROOT = path.resolve(__dirname, "..", "..")` — a raiz da COPIA, nao o cwd.
+//      Numa copia congelada em `bundle/arquivos/research/ferramentas/`, isso e
+//      `bundle/arquivos/`, e o comando rodado da raiz do repositorio saia com
+//      `CORPUS_VAZIO` listando so os caminhos pedidos, sem dizer contra que raiz foram
+//      resolvidos. A resolucao NAO mudou (resolver contra o cwd mudaria o significado de
+//      todo caminho relativo ja gravado em chamadas e testes); a mensagem agora nomeia a raiz
+//      absoluta, o erro carrega `raiz`, e, quando algum caminho pedido existe relativo ao cwd
+//      e nao a raiz, a mensagem diz isso. A recusa continua: corpus vazio segue saindo com
+//      `CORPUS_VAZIO` e exit 2, nunca com zero.
 
 const fs = require("node:fs");
 const path = require("node:path");
@@ -505,7 +518,17 @@ function buscar({
     ...arquivos.map((a) => resolver(a, projectRoot)).filter((a) => fs.existsSync(a)),
   ];
   const corpus = [...new Set(alvos)].sort();
-  if (!corpus.length) throw erro("CORPUS_VAZIO", `nenhum arquivo sob ${JSON.stringify([...raizes, ...arquivos])}`);
+  if (!corpus.length) {
+    // OP-770: nomeia a raiz contra a qual `--em`/`--arquivo` foram resolvidos. A raiz e a da
+    // copia (`__dirname/../..`) e nao o cwd; numa copia de bundle isso surpreende.
+    const raiz = path.resolve(projectRoot), pedidos = [...raizes, ...arquivos];
+    const cwd = process.cwd();
+    const noCwd = cwd === raiz ? [] : pedidos.filter((p) => { try { return !path.isAbsolute(p) && fs.existsSync(path.resolve(cwd, p)); } catch { return false; } });
+    const dica = noCwd.length
+      ? `; ${JSON.stringify(noCwd)} existe(m) relativo ao cwd ${JSON.stringify(cwd)}, mas a resolucao e contra a raiz acima, nao contra o cwd: passe o caminho relativo a ela`
+      : "";
+    throw erro("CORPUS_VAZIO", `nenhum arquivo sob ${JSON.stringify(pedidos)} resolvidos contra a raiz ${JSON.stringify(raiz)}${dica}`, { raiz, pedidos, existem_no_cwd: noCwd });
+  }
 
   const motor = resolverMotor(motorPedido);
   const ilegiveis = corpus.filter((a) => lerUtf8(a) === null).map((a) => relativizar(a, projectRoot));

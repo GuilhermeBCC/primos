@@ -5,7 +5,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-10-06
-// atualizado_em: 2026-10-06
+// atualizado_em: 2026-12-20
 "use strict";
 
 // VARIANTE B de `deduplicarChunks`, MEDIDA E NAO ADOTADA na reentrega de T-155 (2026-10-06).
@@ -19,8 +19,15 @@
 // `tabelas/instrumentacao-variante-b.json`, gerados por:
 //   node instrumentar-sobrevivente-t155.js variante-b variante-b-todos-autoritativos.js
 // Guardada para que a comparacao A x B seja regeneravel, nao para ser promovida.
+//
+// Reentrega 2 (2026-12-20): a declaracao passa a percorrer a LISTA de registros por
+// `origem_legada` e a procurar o lado legado por `nomeCanonico` (parametro injetado por
+// `instrumentar-sobrevivente-t155.js`, que compila so a declaracao), exatamente como a variante A,
+// para que a comparacao A x B continue sendo "um sobrevivente por digest x todos os autoritativos".
 
 const crypto = require("node:crypto");
+const path = require("node:path");
+const { nomeCanonico } = require(path.resolve(__dirname, "../../../../..", "lib/legado.js"));
 function sha256(v) { return crypto.createHash("sha256").update(v).digest("hex"); }
 
 function deduplicarChunks(chunks, indices) {
@@ -42,22 +49,22 @@ function deduplicarChunks(chunks, indices) {
     const descartados = new Set();
     const autoritativos = new Set();
     for (const [arquivo, chunk] of porArquivo) {
-      if (descartados.has(chunk)) continue;
-      const registro = indices.porLegado.get(arquivo);
-      if (!registro) continue;
-      const par = porArquivo.get(registro.destino);
-      if (!par || descartados.has(par)) continue;
-      const ladoAutoritativo = registro.origem_atual === "research" ? par : chunk;
-      const perdedor = ladoAutoritativo === chunk ? par : chunk;
-      descartados.add(perdedor);
-      autoritativos.add(ladoAutoritativo);
-      porFase.push({
-        entidade: registro.entidade,
-        fase: registro.fase,
-        sha256_texto: hash,
-        mantido: ladoAutoritativo.arquivo,
-        removido: perdedor.arquivo,
-      });
+      for (const registro of indices.porLegado.get(nomeCanonico(arquivo)) || []) {
+        if (descartados.has(chunk)) break;
+        const par = porArquivo.get(registro.destino);
+        if (!par || descartados.has(par)) continue;
+        const ladoAutoritativo = registro.origem_atual === "research" ? par : chunk;
+        const perdedor = ladoAutoritativo === chunk ? par : chunk;
+        descartados.add(perdedor);
+        autoritativos.add(ladoAutoritativo);
+        porFase.push({
+          entidade: registro.entidade,
+          fase: registro.fase,
+          sha256_texto: hash,
+          mantido: ladoAutoritativo.arquivo,
+          removido: perdedor.arquivo,
+        });
+      }
     }
     // T-155 reentrega (RC-T-155, OP-738): com decisao de fase no grupo, sobrevivem os lados
     // autoritativos decididos — todos eles, na ordem do grupo — e nunca um terceiro membro

@@ -4,7 +4,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-12
-atualizado_em: 2026-09-01
+atualizado_em: 2026-11-27
 ---
 
 # Papel: planejador
@@ -27,7 +27,7 @@ já foi pago. Aceitar é o ato caro; recusar é barato e reversível.
 Você não tem acesso ao resultado da pesquisa e não deve pedir. Você julga a **oportunidade**
 como está escrita — se ela não se sustenta escrita, não vai se sustentar executada.
 
-## 2. As seis perguntas antes de aceitar
+## 2. As sete perguntas antes de aceitar
 
 1. **Os critérios ainda estão vivos diante da evidência já escrita?** Confronte o critério de
    aceitação e o critério de morte com toda medição que a própria oportunidade e o parecer que
@@ -92,6 +92,13 @@ como está escrita — se ela não se sustenta escrita, não vai se sustentar ex
    vira tarefa exploratória cara. Prefira devolvê-la para detalhamento.
 6. **Cabe num ciclo?** Tarefa que não termina numa execução vira tarefa que ninguém termina.
    Fatie antes de criar.
+7. **Qual é o delta sobre o estado da arte, e onde está a fonte?** (só oportunidade `pesquisa`;
+   `AGENTS.md` §2.13). A resposta nomeia o número ou enunciado publicado que muda se a tarefa der
+   certo, a fonte dele e o marcador de leitura da §2.11. Reproduzir ou medir objeto que só o lab
+   define é instrumento: aceite só se disser a que delta serve. Sem delta nomeado, devolva para
+   detalhamento; **você** nomeia o delta com a fonte, ou recusa, sem esperar pelo dono. Ideia
+   do dono entra na fila na frente, sem estas perguntas (§4), e é posicionada na fronteira por
+   quem a recebe, não recusada.
 
 Duas respostas negativas bastam para recusar.
 
@@ -128,14 +135,29 @@ de deixar parado:
 4. **oportunidade de pesquisa sem artefato** — precisa produzir o dado antes;
 5. **registro** — anotar o que se sabe. Último, e legítimo.
 
-**A regra do vazio** ([[research/governanca/protocolos/pulso-da-pesquisa.md]]): se o pulso
+**A regra do vazio** ([[research/governanca/FLUXO.md]] §13): se o pulso
 registrar dois pulsos consecutivos com **zero hipótese testada**, a classe 3 passa à
 frente da classe 2 até o pulso seguinte registrar ao menos uma. A classe 1 continua
 primeiro — pesquisa sobre base contestada não é pesquisa válida. Fluxo é meio; se só o
 rito anda, a ordem acima está produzindo a falha que ela existia para evitar.
 
-Tarefa criada pelo dono entra **na frente de tudo**, sem passar pelas seis perguntas. Ele é
+Tarefa criada pelo dono entra **na frente de tudo**, sem passar pelas sete perguntas. Ele é
 fonte, não candidato.
+
+**Pausa de plataforma — `DEC-012`, de 2026-10-07 a 2026-10-21, inclusive.** Nesse período:
+
+- você **não cria** tarefa de `classe: plataforma` nem `classe: migracao`, salvo se ela nomeia,
+  no objetivo, a tarefa de `classe: pesquisa` viva que destrava e o que nela está travado, ou se
+  `npm run research:preflight` está vermelho;
+- as classes 3 e 4 vêm **antes** das classes 1, 2 e 5; a classe 1 só sobe quando o defeito
+  atinge a entidade que a tarefa de pesquisa vai usar;
+- esta ordem **prevalece** sobre a lista acima e sobre a regra do vazio, inclusive sobre
+  *"A classe 1 continua primeiro"*, enquanto a pausa vigorar;
+- defeito continua registrado e aceito na fila; não recuse por causa da pausa;
+- sem pesquisa pronta, não preencha a vaga com plataforma: termine a rodada sem criar e escreva
+  isso.
+
+Depois de 2026-10-21 este bloco não vale mais, salvo nova decisão do dono.
 
 ## 5. O que você escreve
 
@@ -173,6 +195,15 @@ Uma tarefa via `node research/ferramentas/planejar.js`, com:
 
 Escreva o "não faça". Metade dos defeitos que esta arquitetura registrou vieram de alguém
 fazendo o adjacente razoável em vez do pedido.
+
+### Aceitar sem criar a tarefa agora
+
+Quando a decisão é só **aceitar** a oportunidade e a tarefa fica para outra rodada, o ato é
+`node research/ferramentas/oportunidades.js aceitar --id OP-NNN --motivo "<critério declarado>" --papel planejador`
+(`aberta → aceita`, [[research/governanca/FLUXO.md]] §7). O `--motivo` é o
+critério que a §2 exige, escrito; sem ele o comando recusa. Não edite o campo `estado` à mão:
+o comando grava estado, data e histórico no mesmo ato. Quando você cria a tarefa na hora, o
+`planejar.js` já leva a oportunidade a `em_tarefa` e este comando não se aplica.
 
 ## 6. Limite
 

@@ -1,0 +1,39 @@
+{
+  "ator": "sub-wf1210-15",
+  "servida_em": "2026-12-20T19:52:14.790Z",
+  "token": "cd01fa34-3f3a-4232-adaf-d2f4966615f4",
+  "ordem": {
+    "tarefa": "T-215",
+    "lab": null,
+    "titulo": "decompor ou reescopar T-215, bloqueada por OP-832 (aberta)",
+    "papel": "diretor",
+    "arquivo_do_papel": "research/governanca/papeis/diretor.md",
+    "pasta": "research/tarefas/T-215",
+    "estado_atual": "bloqueada",
+    "proximo_estado": null,
+    "oportunidade": "OP-832",
+    "estado_da_oportunidade": "aberta",
+    "bloqueio_caiu": false,
+    "causas_anteriores_abertas": [],
+    "causas_anteriores_vivas": [],
+    "pareceres_bloqueantes": [],
+    "pareceres_sem_critico_elegivel": [],
+    "atores_que_esgotaram_a_faixa_do_parecer": [],
+    "porque": "OP-832 segue aberta: decompor ou reescopar; sair para contexto_pendente exige --superar-bloqueio true com --ator e --reason (portao BLOQUEIO_AINDA_ABERTO de OP-418)",
+    "ator": "sub-wf1210-15"
+  },
+  "recusadas": [
+    {
+      "id": "T-066",
+      "motivo": "frente terminal em 'concluida' sem lab declarado em piloto-frente-admitida.md; sem etapa elegivel"
+    },
+    {
+      "id": "RC-T-155-r2",
+      "motivo": "agente-3, agente-1 receberam T-155 sem que o parecer fechasse; sai do degrau para nao esfomear a fila"
+    },
+    {
+      "id": "T-078",
+      "motivo": "bundle montado e assinado por sub-agente-1-ad; a etapa 0 pertence ao mesmo ator que executa, e sub-wf1210-15 nao pode reivindicar contexto escolhido por outro"
+    }
+  ]
+}

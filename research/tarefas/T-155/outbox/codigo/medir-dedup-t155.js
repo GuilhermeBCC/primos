@@ -44,6 +44,11 @@ const { execFileSync } = require("node:child_process");
 const RAIZ = path.resolve(__dirname, "../../../../..");
 const piloto = require(path.join(RAIZ, "research/ferramentas/rag-piloto.js"));
 const { parseOwnershipFile, validateOwnership } = require(path.join(RAIZ, "research/ferramentas/propriedade.js"));
+// Reentrega 2: raiz legada que EXISTE (T-328: `fontes/fontes-legadas`) e nome canonico para casar
+// com o ledger, que guarda `fontes-legadas/...`. Antes disto a lista abaixo apontava para uma pasta
+// que nao existe mais na raiz e `listarArquivosDe` a ignorava em silencio (medido: 6,2 % de reducao).
+const { nomeCanonico, RAIZES_PRESERVADAS } = require(path.join(RAIZ, "lib/legado.js"));
+const RAIZ_PRESERVADA = RAIZES_PRESERVADAS.find((r) => fs.existsSync(path.join(RAIZ, ...r.split("/")))) || RAIZES_PRESERVADAS[0];
 
 function gitSha() {
   try { return execFileSync("git", ["-C", RAIZ, "rev-parse", "HEAD"], { encoding: "utf8" }).trim(); }
@@ -60,7 +65,7 @@ const DIRETORIOS_SEM_LINHAGENS = [
   "research/governanca", "research/taxonomia", "research/schemas", "research/ferramentas",
   "research/evidencias", "research/oportunidades", "research/revisoes",
   "research/labs", "research/entregas", "research/zeladoria", "research/projecoes",
-  "research/migracao", "research/contexto", "artigos", "fontes-legadas",
+  "research/migracao", "research/contexto", "artigos", RAIZ_PRESERVADA,
 ];
 const PREFIXOS_EXCLUIDOS = [
   "research/governanca/papeis/aposentados/",
@@ -94,12 +99,15 @@ function listarArquivosDe(diretorios, comArquivosRaiz) {
   return [...achados].sort();
 }
 
-function coletarChunks(arquivos) {
+// `rotuloCanonico` (padrao false) rotula o chunk pelo nome canonico (`fontes-legadas/x`, sem o
+// `fontes/` de T-328), que e como a medicao de 2026-10-06 e RC-T-155-r2 rotulavam. So o
+// instrumento de "antes" usa true; o indexador real mantem o caminho verdadeiro no ponteiro.
+function coletarChunks(arquivos, rotuloCanonico = false) {
   const chunks = [];
   for (const rel of arquivos) {
     let texto;
     try { texto = fs.readFileSync(path.join(RAIZ, rel), "utf8"); } catch { continue; }
-    for (const c of piloto.criarChunks(rel, texto)) chunks.push(c);
+    for (const c of piloto.criarChunks(rotuloCanonico ? nomeCanonico(rel) : rel, texto)) chunks.push(c);
   }
   return chunks;
 }
@@ -109,12 +117,21 @@ function coletarChunks(arquivos) {
 // por `instrumentar-sobrevivente-t155.js` (sha256 da declaracao extraida pelo extrator
 // canonico); na entrega de 2026-09-15 as duas copias tinham a mesma logica e bytes distintos.
 function indicesPropriedade(ownership) {
+  // T-155 reentrega 2 (RC-T-155-r2, OP-845): LISTA de registros por chave. Ate 2026-10-06 isto
+  // era um `Map` de um registro por `origem_legada`, e 89 entidades dividem
+  // `fontes-legadas/brain/REGISTRY.md`: so a ultima ficava, e as outras 88 nunca decidiam fase.
+  // As chaves de `porLegado` usam o NOME CANONICO (`fontes-legadas/x`, sem o prefixo `fontes/`
+  // de T-328), porque o ledger guarda o nome antigo e o corpus passou a listar o novo.
   const porLegado = new Map();
   const porDestino = new Map();
+  const acrescentar = (mapa, chave, registro) => {
+    if (!mapa.has(chave)) mapa.set(chave, []);
+    mapa.get(chave).push(registro);
+  };
   for (const registro of ownership.records) {
     if (registro.origem_legada && registro.destino) {
-      porLegado.set(registro.origem_legada.replace(/`/g, ""), registro);
-      porDestino.set(registro.destino.replace(/`/g, ""), registro);
+      acrescentar(porLegado, nomeCanonico(registro.origem_legada.replace(/`/g, "")), registro);
+      acrescentar(porDestino, registro.destino.replace(/`/g, ""), registro);
     }
   }
   return { porLegado, porDestino };
@@ -140,33 +157,33 @@ function deduplicarChunks(chunks, indices) {
     const ladoResearch = new Map(); // chunk autoritativo -> true se a fase o tornou `research`
     const decisoesDoGrupo = [];
     for (const [arquivo, chunk] of porArquivo) {
-      if (descartados.has(chunk)) continue;
-      const registro = indices.porLegado.get(arquivo);
-      if (!registro) continue;
-      const par = porArquivo.get(registro.destino);
-      if (!par || descartados.has(par)) continue;
-      const ladoAutoritativo = registro.origem_atual === "research" ? par : chunk;
-      const perdedor = ladoAutoritativo === chunk ? par : chunk;
-      descartados.add(perdedor);
-      ladoResearch.set(ladoAutoritativo, ladoResearch.get(ladoAutoritativo) || registro.origem_atual === "research");
-      const decisao = {
-        entidade: registro.entidade,
-        fase: registro.fase,
-        sha256_texto: hash,
-        mantido: ladoAutoritativo.arquivo,
-        removido: perdedor.arquivo,
-        sobrevivente: null,
-      };
-      porFase.push(decisao);
-      decisoesDoGrupo.push(decisao);
+      // T-155 reentrega 2 (RC-T-155-r2, OP-845): percorre a LISTA de registros da origem
+      // legada, nao um registro so, e procura o lado legado pelo nome canonico.
+      for (const registro of indices.porLegado.get(nomeCanonico(arquivo)) || []) {
+        if (descartados.has(chunk)) break;
+        const par = porArquivo.get(registro.destino);
+        if (!par || descartados.has(par)) continue;
+        const ladoAutoritativo = registro.origem_atual === "research" ? par : chunk;
+        const perdedor = ladoAutoritativo === chunk ? par : chunk;
+        descartados.add(perdedor);
+        ladoResearch.set(ladoAutoritativo, ladoResearch.get(ladoAutoritativo) || registro.origem_atual === "research");
+        const decisao = {
+          entidade: registro.entidade,
+          fase: registro.fase,
+          sha256_texto: hash,
+          mantido: ladoAutoritativo.arquivo,
+          removido: perdedor.arquivo,
+          sobrevivente: null,
+        };
+        porFase.push(decisao);
+        decisoesDoGrupo.push(decisao);
+      }
     }
-    // T-155 reentrega (RC-T-155, OP-738): um sobrevivente por digest, como antes, mas com
-    // decisao de fase no grupo ele e escolhido ENTRE os lados autoritativos decididos — nunca
-    // um terceiro membro alheio a `propriedade.md` (o defeito de `restantes[0]`). Ordem
-    // deterministica: primeiro um lado autoritativo por fase `research` (entidade migrada),
-    // para que o texto de uma entidade migrada nunca sobreviva em `fontes-legadas/`; depois a
-    // ordem do grupo (alfabetica de caminho, de `listarArquivos()`). Sem decisao de fase, o
-    // generico de antes: o primeiro na ordem do grupo.
+    // Um sobrevivente por digest. Com decisao de fase no grupo ele e escolhido ENTRE os lados
+    // autoritativos decididos, nunca um terceiro membro alheio a `propriedade.md` (RC-T-155,
+    // OP-738): primeiro um lado autoritativo por fase `research` (entidade migrada), para que o
+    // texto de entidade migrada nunca sobreviva em `fontes-legadas/`; depois a ordem do grupo
+    // (alfabetica de caminho). Sem decisao de fase, o primeiro na ordem do grupo.
     const restantes = grupo.filter((chunk) => !descartados.has(chunk));
     const candidatos = restantes.filter((chunk) => ladoResearch.has(chunk));
     if (candidatos.length > 1) gruposComMaisDeUmAutoritativo += 1;
@@ -207,7 +224,7 @@ function main() {
 
   const reducao = 1 - dedup.chunksDepois / chunksIngenuo;
   const violacoesMigrada = dedup.porFase.filter(
-    (d) => d.fase === "migrada" && d.mantido.startsWith("fontes-legadas/"),
+    (d) => d.fase === "migrada" && nomeCanonico(d.mantido).startsWith("fontes-legadas/"),
   );
   const entidadesMigradas = ownership.records.filter((r) => r.fase === "migrada").length;
   const entidadesPorFase = {};

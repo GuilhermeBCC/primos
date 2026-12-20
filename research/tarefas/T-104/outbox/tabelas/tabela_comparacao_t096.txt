@@ -3,8 +3,9 @@ escala | ambas-baseline duplamente restrito | restrito T-096 | livre T-094 (seca
 1e6 | -1.042896e-3 | 6.638792e-4 | 6.638792e-4
 1e7 | -3.108128e-3 | -3.118020e-3 | -3.050803e-3
 1e8 | 8.138862e-4 | -1.592786e-3 | 1.833662e-3
-1e9 | ausente | 1.326425e-3 | 4.989895e-4
+1e9 | 1.049717e-3 | 1.326425e-3 | 4.989895e-4
 NIVEL: alpha_ref LINEAR baseline/ambas duplamente restrito vs T-096 (restrito):
 1e6 | baseline dd 0.421589136822 vs T096 0.414918165457 (dif 6.671e-3) | ambas dd 0.420546241113 vs T096 0.415582044617 (dif 4.964e-3)
 1e7 | baseline dd 0.466648459047 vs T096 0.474195881933 (dif -7.547e-3) | ambas dd 0.463540331370 vs T096 0.471077861798 (dif -7.538e-3)
 1e8 | baseline dd 0.462246921987 vs T096 0.455760473621 (dif 6.486e-3) | ambas dd 0.463060808141 vs T096 0.454167687886 (dif 8.893e-3)
+1e9 | baseline dd 0.462649210549 vs T096 0.454876448575 (dif 7.773e-3) | ambas dd 0.463698927340 vs T096 0.456202873555 (dif 7.496e-3)

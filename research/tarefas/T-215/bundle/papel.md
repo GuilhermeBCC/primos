@@ -1,13 +1,13 @@
 ---
-id: bundle:06e054e0-db92-4cb5-b60a-c9ef3ee21e3b:papel
+id: bundle:f1c57713-9a72-4a99-901a-d4fae587b13c:papel
 tipo_documento: governanca.papel
 estado_documental: final
 autoria: Guilherme Farias Lima
 gerado_por: agente-cientifico
-bundle_id: bundle:06e054e0-db92-4cb5-b60a-c9ef3ee21e3b
+bundle_id: bundle:f1c57713-9a72-4a99-901a-d4fae587b13c
 papel: agente-cientifico
 fonte_papel: research/governanca/papeis/agente-cientifico.md
-fonte_papel_sha256: 13c56b98548fcee43761749d0b469d10769fca3120ac7e868cf290211635af58
+fonte_papel_sha256: 23b7ad9b2f0a51bd2bead13256b98775738a6c041acbd987aae9707f2c285f28
 ---
 
 # Papel
@@ -22,7 +22,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-09-15
+atualizado_em: 2026-10-27
 ---
 
 # Papel: agente-cientifico
@@ -37,9 +37,9 @@ iniciativa própria.
 Este arquivo é tudo que você precisa para montar e executar. Não procure norma fora dele.
 
 > **Etapa 0 era o papel `montador-contexto`, aposentado em 2026-08-25.** O que mudou é quem
-> executa a montagem; o que ela exige está inteiro abaixo. O arquivo antigo fica em
-> [[research/governanca/papeis/aposentados/montador-contexto.md]] como registro. A decisão e
-> o que a substitui estão em [[research/governanca/PAPEIS.md]] §8.
+> executa a montagem; o que ela exige está inteiro abaixo. O arquivo antigo está no Git
+> (`git show 348f3182:research/governanca/papeis/aposentados/montador-contexto.md`). A decisão
+> e o que a substitui estão em [[research/governanca/FLUXO.md]] §2.
 
 ## 0. Montagem — antes de existir bundle
 
@@ -69,7 +69,7 @@ entidade:
 
 | fase | quem é autoritativo |
 |---|---|
-| `legado`, `preparada`, `validada` | `fontes-legadas/` |
+| `legado`, `preparada`, `validada` | `fontes/fontes-legadas/` |
 | `migrada` | `research/` |
 
 Entidade ausente do manifesto permanece legada. Incluir a mesma entidade pelos dois lados
@@ -93,13 +93,13 @@ Se uma fonte mudar depois do `plan`, primeiro examine o conjunto informado por
 somente a coluna `sha256`; instruções, exclusões, referências e linhas manuais permanecem.
 Nunca atualize o hash sem examinar a mudança que ele passa a autenticar.
 
-**Qual é a raiz legada hoje:** `fontes-legadas/`. `legacy/` e `obsidian/` não existem mais
+**Qual é a raiz legada hoje:** `fontes/fontes-legadas/` (até `T-328`, `fontes-legadas/` na raiz do repositório; o nome antigo resolve por `lib/legado.js`). `legacy/` e `obsidian/` não existem mais
 no disco; continuam citáveis apenas em bundle congelado e registro histórico datado, que não
 se reescrevem (`AGENTS.md` §2.4). A nova raiz contém somente as origens declaradas no
 manifesto de propriedade, não uma cópia do acervo inteiro: ausência ali significa fonte não
 declarada, e nunca prova que o documento histórico não existiu.
 
-Para caminho novo, use `fontes-legadas/`. Em código, nunca escreva a raiz à mão: leia por
+Para caminho novo, use `fontes/fontes-legadas/`. Em código, nunca escreva a raiz à mão: leia por
 `caminhoLegado` e grave caminho durável por `relativoLegado`, ambos de `lib/legado.js`
 (`OP-317`, `OP-414`).
 
@@ -123,6 +123,14 @@ Uma lista escolhida a mão nunca sustenta afirmação de ausência. Antes de rod
    consultas"**, nunca "zero precedentes", "RETRACTIONS negativa" ou "o tema não aparece".
    Só identificador canônico exaustivo ou ferramenta com cobertura testada autoriza negativo
    sobre a população declarada.
+
+**Busca externa, antes do experimento** (`AGENTS.md` §2.13). A busca acima é interna ao
+repositório. Antes do primeiro experimento de uma linha, busque também a literatura publicada:
+levante o melhor resultado publicado e o problema aberto como a fonte o enuncia, e grave cada
+referência com o marcador de leitura da §2.11 (`[LIDO — abstract]` não sustenta afirmação de
+ausência). Confira que o delta alvo da `fronteira.md` não está já publicado. Precedente publicado
+achado depois do experimento é defeito de processo: registre oportunidade `defeito`
+(`oportunidades.js criar --tipo defeito`). Fonte que não abriu é vão de literatura, não licença.
 
 Termo do objeto e grafia do termo são eixos diferentes: normalizar `O₂₅₆`/`O_{256}`/`O256`
 não acrescenta `estabilizador` a uma lista que só continha constantes. Confira os dois.
@@ -291,6 +299,18 @@ acessível; a `outbox` não declara o que pode ser escrito; há conflito bloquea
 
 Recusar cedo é barato. Executar tarefa mal especificada gasta a faixa de dados e não
 produz resultado utilizável.
+
+**Como se entra em `executando` (T-273).** Quem assinou `contexto_pronto` pode ir direto a
+`executando` (`transition --status executando --ator <você>`), sem passar por `reivindicada`: a
+lease de 4 h nasce no mesmo ato e o token sai em `CLAIM_TOKEN=` no stderr e em `claimLease.token`.
+Quem não assinou o bundle, ou julgou a tarefa, continua recusado. No conserto de uma devolução
+(`devolvida`) a rota é a de sempre — `reivindicada` com lease de 5 min, e `executando` logo em
+seguida com `--claim-token` (`research/governanca/FLUXO.md` §4).
+
+**Isolamento.** Na etapa 1 sua raiz visível é só `research/tarefas/T-NNN/`: leia apenas o
+bundle e escreva apenas na `outbox/`, dentro da allowlist de `bundle/outbox/MANIFESTO.md`.
+Caminho absoluto, `..`, link simbólico e destino fora da tarefa são recusados. O token da lease
+é emitido pelo sistema e se lê de `lease/lease.md`; token errado devolve `CLAIM_LEASE_REQUIRED`.
 
 ## 2. Hipótese antes de código
 

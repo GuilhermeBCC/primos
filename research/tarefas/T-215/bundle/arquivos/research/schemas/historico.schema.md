@@ -10,7 +10,7 @@ atualizado_em: 2026-08-10
 # Schema canônico de histórico de arquivo
 
 Aplicável a `tipo_documento: operacao.historico_arquivo`, em arquivos `<nome>.log.md`.
-Protocolo em [[research/governanca/protocolos/historico-de-arquivo.md]].
+Protocolo em [[research/governanca/FLUXO.md]] §9 (antes `protocolos/historico-de-arquivo.md`, commit 348f3182).
 
 ## Front matter obrigatório
 

@@ -6,10 +6,10 @@ autoria: Guilherme Farias Lima
 alvo_entidade: T-155
 ator: agente-3
 severidade: bloqueante
-estado: aberta
+estado: resolvida
 origem: revisao de merito, faixa em_revisao
 criado_em: 2026-09-15T12:56:13-03:00
-atualizado_em: 2026-09-15T12:56:13-03:00
+atualizado_em: 2026-10-05T23:36:19-03:00
 ---
 
 # RC-T-155 — deduplicarChunks descarta o sobrevivente escolhido por fase quando um terceiro duplicata coincidente existe no grupo

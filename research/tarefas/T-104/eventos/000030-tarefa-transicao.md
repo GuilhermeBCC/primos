@@ -1,0 +1,29 @@
+---
+tipo_documento: operacao.evento
+estado_documental: final
+autoria: Guilherme Farias Lima
+gerado_por: sistema-operacional
+criado_em: 2026-12-20T19:45:04.860Z
+atualizado_em: 2026-12-20T19:45:04.860Z
+id: 547e94fa-afe2-4256-85e9-1d1e4058e5cf
+evento_id: 547e94fa-afe2-4256-85e9-1d1e4058e5cf
+tarefa_id: T-104
+sequencia: 30
+tipo_evento: tarefa.transicao
+ocorrido_em: 2026-12-20T19:45:04.860Z
+hash_anterior: c89c9e76db2eb54f14f1cc40372bd6d4e8cebc26a0ca2a1603fe9445b848c93a
+hash: 537a084688e2a7def128e5dcbb257752df7908a80c148e195862666c373a6e10
+estado_anterior: em_conformidade
+estado_destino: devolvida
+motivo: Defeito formal em outbox/resultado.md, itens 5 e 7 do papel (consistencia e linguagem; conclusao excede a evidencia), coincidente com RC-T-104-r2 (maior, aberto, nao bloqueante). Conferi com meus olhos vivo@codigo (outbox/codigo/m2_ec_logdetrend_dd.cpp linhas 232-252, copia da outbox, que e a lida): mu_R1 = S2/total_p (razao global desde 0) e mu_R2 = (last->s2r - first->s2r)/(last->pi_x - first->pi_x) (incremento entre os extremos da uniao de janelas). R2 nao e so 'mesmas amostras restritas': troca o estimador. tabelas/saida_dd_baseline_1e6.txt linha 24: MU_JANELA amostras_na_uniao=1130 X_primeira=503 X_ultima=993683 e A,B de baseline 1e6 identicos aos de T-096 em tabela_coeficientes.txt, logo a 1e6 a restricao de janelas e no-op e mu_R2 difere de mu_R1 em 0.15% mesmo assim. Afirmacoes que falharam: (1) resultado.md §0, 'o deslocamento e atribuivel ao residuo 3, e atribuivel por um unico coeficiente'; (2) §4 ultimo paragrafo, 'mu e parte do residuo 3 (o ajuste sobre as janelas em vez da faixa inteira, R2 contra R1)'; e a conclusao de §0 'o residuo 3 contribui via mu'. O controle mu=R1 prova que o deslocamento vem de mu (R2 contra R1), nao que vem de restringir amostras a janelas; o efeito de janelas separado do efeito do estimador nao foi medido (explicacao rival de RC-T-104-r2 nao excluida). (3) §5.1 'efeito de ordem 1e-3 a 8e-3 no nivel': tabelas/tabela_comparacao_t096.txt mostra difs de 4.964e-3 a 8.893e-3 em modulo; 1e-3 nao aparece. Mantem-se de pe, e nao pede nova medicao: criterio de morte aplicado como escrito (nao disparou), nulo via A e B no LINEAR, aparato, §3.1, limitacao LOGFIT. Sugestao NAO vinculante, o executor mede de novo antes de aplicar: reescrever §0 e §4 para 'o deslocamento vem de mu; R2 e outro estimador (incremento entre extremos) e nao so restricao de janelas; o efeito de janelas separado do de estimador nao foi medido; A e B nao entram no LINEAR (medido, 12 digitos)', escrever as duas conclusoes com forca diferente (a de A/B isola janelas, a de mu nao), e corrigir §5.1 para 5e-3 a 9e-3. Se o executor preferir fechar o escopo medindo o controle que falta (razao global restrita as janelas), e escolha dele e fica registrada na reentrega. Oportunidade de origem: nao movida agora, a tarefa nao e terminal (devolvida); o item 10 cabe a quem concluir.
+ator: sub-wf1210-11
+outbox_sha256: d68ad77c2afb4bce31e8b574b44f17ccdaef69795bd72d0a4611446533f7713e
+outbox_markdown_sha256: resultado.md=2c0201974b069f57ba9647d442759cb108103b89e1be56769b890ed1c6a968c8
+outbox_codigo_sha256: analisar-dd.js=b387c60b6840053c317e14d6c9ac65c141ccc4a53f0de1b754e72eb9f0139bb3;curvatura.js=fc17586fb4fb233346bec04490207e4230575d97ac1ad6acee49efed0727542d;passo3-detrending-restrito.js=5534e31c881dfab11eea337a803afe116617b279c4e1235791e163e3a886fd4a;tabela-controle-muR1.js=75c9ab9890a720fbcca4afdec57bb6810228e53a3f26e9b03d7b0f10e9dd4fb3
+---
+
+# Evento 000030 — tarefa.transicao
+
+## Motivo
+
+Defeito formal em outbox/resultado.md, itens 5 e 7 do papel (consistencia e linguagem; conclusao excede a evidencia), coincidente com RC-T-104-r2 (maior, aberto, nao bloqueante). Conferi com meus olhos vivo@codigo (outbox/codigo/m2_ec_logdetrend_dd.cpp linhas 232-252, copia da outbox, que e a lida): mu_R1 = S2/total_p (razao global desde 0) e mu_R2 = (last->s2r - first->s2r)/(last->pi_x - first->pi_x) (incremento entre os extremos da uniao de janelas). R2 nao e so 'mesmas amostras restritas': troca o estimador. tabelas/saida_dd_baseline_1e6.txt linha 24: MU_JANELA amostras_na_uniao=1130 X_primeira=503 X_ultima=993683 e A,B de baseline 1e6 identicos aos de T-096 em tabela_coeficientes.txt, logo a 1e6 a restricao de janelas e no-op e mu_R2 difere de mu_R1 em 0.15% mesmo assim. Afirmacoes que falharam: (1) resultado.md §0, 'o deslocamento e atribuivel ao residuo 3, e atribuivel por um unico coeficiente'; (2) §4 ultimo paragrafo, 'mu e parte do residuo 3 (o ajuste sobre as janelas em vez da faixa inteira, R2 contra R1)'; e a conclusao de §0 'o residuo 3 contribui via mu'. O controle mu=R1 prova que o deslocamento vem de mu (R2 contra R1), nao que vem de restringir amostras a janelas; o efeito de janelas separado do efeito do estimador nao foi medido (explicacao rival de RC-T-104-r2 nao excluida). (3) §5.1 'efeito de ordem 1e-3 a 8e-3 no nivel': tabelas/tabela_comparacao_t096.txt mostra difs de 4.964e-3 a 8.893e-3 em modulo; 1e-3 nao aparece. Mantem-se de pe, e nao pede nova medicao: criterio de morte aplicado como escrito (nao disparou), nulo via A e B no LINEAR, aparato, §3.1, limitacao LOGFIT. Sugestao NAO vinculante, o executor mede de novo antes de aplicar: reescrever §0 e §4 para 'o deslocamento vem de mu; R2 e outro estimador (incremento entre extremos) e nao so restricao de janelas; o efeito de janelas separado do de estimador nao foi medido; A e B nao entram no LINEAR (medido, 12 digitos)', escrever as duas conclusoes com forca diferente (a de A/B isola janelas, a de mu nao), e corrigir §5.1 para 5e-3 a 9e-3. Se o executor preferir fechar o escopo medindo o controle que falta (razao global restrita as janelas), e escolha dele e fica registrada na reentrega. Oportunidade de origem: nao movida agora, a tarefa nao e terminal (devolvida); o item 10 cabe a quem concluir.

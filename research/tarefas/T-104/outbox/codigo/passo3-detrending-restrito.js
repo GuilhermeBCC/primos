@@ -1,3 +1,5 @@
+// Interface: main() executa a rotina; o arquivo so roda sozinho sob require.main === module.
+function main(){
 const fs=require("fs");
 let s=fs.readFileSync("nw4.cpp","utf8");
 const once=(a,b)=>{const n=s.split(a).length-1; if(n!==1) throw new Error("ocorrencias "+n+" de: "+a); s=s.replace(a,()=>b);};
@@ -34,3 +36,6 @@ fs.writeFileSync("dd.cpp",s);
 const cnt=(a)=>s.split(a).length-1;
 const chk=[["double mu = S2 / total_p;  // linear drift per prime",0],["double mu = mu_R2;",1],["MU_R2_incremento",1],["if(s.X<5e2||s.X>5e6)continue;",1],["w<NW;w++",0],["w<NW_CV;w++",3],["wi<NW;wi++",1],["int NW=7;",1]];
 for(const [a,e] of chk) console.log(cnt(a)===e?"OK":"FALHA",cnt(a),e,a);
+}
+module.exports={main};
+if (require.main === module) main();

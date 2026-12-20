@@ -1,0 +1,6 @@
+# controle mu=R1: alpha_ref LINEAR (12 digitos) contra T-096:resultado (restrito) e contra a serie dd com mu=R2
+escala | baseline R1 | T096 baseline | igual(12 dig) | ambas R1 | T096 ambas | igual(12 dig) | ambas-baseline R1 | ambas-baseline R2 (dd)
+1e6 | 0.414918165457 | 0.414918165457 | true | 0.415582044617 | 0.415582044617 | true | 6.638792e-4 | -1.042896e-3
+1e7 | 0.474195881933 | 0.474195881933 | true | 0.471077861798 | 0.471077861798 | true | -3.118020e-3 | -3.108128e-3
+1e8 | 0.455760473621 | 0.455760473621 | true | 0.454167687886 | 0.454167687886 | true | -1.592786e-3 | 8.138862e-4
+1e9 | 0.454876448575 | 0.454876448575 | true | 0.456202873555 | 0.456202873555 | true | 1.326425e-3 | 1.049717e-3

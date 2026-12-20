@@ -1,0 +1,39 @@
+{
+  "ator": "sub-wf1210-30",
+  "servida_em": "2026-12-20T20:24:13.395Z",
+  "token": "45fc3c10-62fb-4e33-8b59-29b094a91fa9",
+  "ordem": {
+    "tarefa": "T-220",
+    "lab": null,
+    "titulo": "decompor ou reescopar T-220, bloqueada por OP-849 (aberta)",
+    "papel": "diretor",
+    "arquivo_do_papel": "research/governanca/papeis/diretor.md",
+    "pasta": "research/tarefas/T-220",
+    "estado_atual": "bloqueada",
+    "proximo_estado": null,
+    "oportunidade": "OP-849",
+    "estado_da_oportunidade": "aberta",
+    "bloqueio_caiu": false,
+    "causas_anteriores_abertas": [],
+    "causas_anteriores_vivas": [],
+    "pareceres_bloqueantes": [],
+    "pareceres_sem_critico_elegivel": [],
+    "atores_que_esgotaram_a_faixa_do_parecer": [],
+    "porque": "OP-849 segue aberta: decompor ou reescopar; sair para contexto_pendente exige --superar-bloqueio true com --ator e --reason (portao BLOQUEIO_AINDA_ABERTO de OP-418)",
+    "ator": "sub-wf1210-30"
+  },
+  "recusadas": [
+    {
+      "id": "T-066",
+      "motivo": "frente terminal em 'concluida' sem lab declarado em piloto-frente-admitida.md; sem etapa elegivel"
+    },
+    {
+      "id": "T-078",
+      "motivo": "bundle montado e assinado por sub-agente-1-ad; a etapa 0 pertence ao mesmo ator que executa, e sub-wf1210-30 nao pode reivindicar contexto escolhido por outro"
+    },
+    {
+      "id": "T-215",
+      "motivo": "bundle montado e assinado por sub-wf1210-16; a etapa 0 pertence ao mesmo ator que executa, e sub-wf1210-30 nao pode reivindicar contexto escolhido por outro"
+    }
+  ]
+}

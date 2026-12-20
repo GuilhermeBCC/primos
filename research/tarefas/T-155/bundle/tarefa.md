@@ -8,9 +8,9 @@ estado_operacional: montando_contexto
 papel: agente-cientifico
 classe: plataforma
 prioridade: 3
-criterio_de_morte: falha se, depois da deduplicacao, o numero de chunks nao cair pelo menos 30% ao reincluir `research/linhagens`, ou se alguma entidade em fase `migrada` continuar apontando para `fontes-legadas`.
+criterio_de_morte: falha se, depois da deduplicacao, o numero de chunks nao cair pelo menos 30% ao reincluir research/linhagens, ou se, no contrafactual tudo-migrado e medido POR DIGEST sobre todas as entidades com par (nao so as que viraram decisao de fase, e com indicesPropriedade guardando lista de registros por origem_legada), algum digest de entidade em fase migrada sobreviver em fontes-legadas
 criado_em: 2026-09-05T03:58:38.124Z
-atualizado_em: 2026-10-06T02:13:33.010Z
+atualizado_em: 2026-12-20T19:57:06.511Z
 ---
 
 # T-155 — deduplicar o indice por digest e resolver o ponteiro pela fase declarada em `propriedade.md`
@@ -21,4 +21,4 @@ hoje `research/linhagens` fica FORA do indice porque 92,8% dos seus chunks sao b
 
 ## Instrucoes
 
-Proposta pelo executor de T-151, confirmada por agente-2. Motivo declarado: e a divida que T-151 declarou em vez de esconder. Sem ela, quem usar a busca precisa resolver propriedade a mao antes de citar, e a §0.1 do papel diz que incluir a mesma entidade pelos dois lados e dual-write. CRITERIO DE MORTE: falha se, depois da deduplicacao, o numero de chunks nao cair pelo menos 30% ao reincluir `research/linhagens`, ou se alguma entidade em fase `migrada` continuar apontando para `fontes-legadas`. NAO promover claim e nao escrever em legacy/ (a raiz legada, chamada obsidian/ ate 2026-08-18).
+Proposta pelo executor de T-151, confirmada por agente-2. Motivo declarado: e a divida que T-151 declarou em vez de esconder. Sem ela, quem usar a busca precisa resolver propriedade a mao antes de citar, e a §0.1 do papel diz que incluir a mesma entidade pelos dois lados e dual-write. CRITERIO DE MORTE: falha se, depois da deduplicacao, o numero de chunks nao cair pelo menos 30% ao reincluir research/linhagens, ou se, no contrafactual tudo-migrado e medido POR DIGEST sobre todas as entidades com par (nao so as que viraram decisao de fase, e com indicesPropriedade guardando lista de registros por origem_legada), algum digest de entidade em fase migrada sobreviver em fontes-legadas NAO promover claim e nao escrever em legacy/ (a raiz legada, chamada obsidian/ ate 2026-08-18).

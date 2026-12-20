@@ -1,3 +1,5 @@
+// Interface: main() executa a rotina; o arquivo so roda sozinho sob require.main === module.
+function main(){
 const fs=require('fs');
 const [f,aref,hw]=[process.argv[2],parseFloat(process.argv[3]),parseFloat(process.argv[4])];
 const pts=fs.readFileSync(f,'utf8').split(/\r?\n/)
@@ -15,3 +17,6 @@ const x=[0,0,0];
 for(let i=2;i>=0;i--){let s=A[i][3];for(let j=i+1;j<3;j++)s-=A[i][j]*x[j];x[i]=s/A[i][i];}
 const c=x[2], eps=2.220446049250313e-16, cvmin=Math.min(...pts.map(p=>p.cv));
 console.log({n:pts.length, c, delta:eps*cvmin, resolucao:Math.sqrt(eps*cvmin/c)});
+}
+module.exports={main};
+if (require.main === module) main();

@@ -1,10 +1,10 @@
 ---
-id: bundle:06e054e0-db92-4cb5-b60a-c9ef3ee21e3b:contexto
+id: bundle:f1c57713-9a72-4a99-901a-d4fae587b13c:contexto
 tipo_documento: operacao.manifesto_contexto
 estado_documental: final
 autoria: Guilherme Farias Lima
 gerado_por: agente-cientifico
-bundle_id: bundle:06e054e0-db92-4cb5-b60a-c9ef3ee21e3b
+bundle_id: bundle:f1c57713-9a72-4a99-901a-d4fae587b13c
 ---
 
 # Contexto — T-215
@@ -504,7 +504,7 @@ Antes desses quatro ha tres que decidem **o que perseguir**, e que `DEC-004` cri
 dono do gate: **planejador** converte oportunidade em tarefa e recusa por padrao; **curador**
 abre lab quando a oportunidade nao cabe em tarefa; **diretor** dirige lab que existe, decompoe
 tarefa bloqueada e absorve falha. Nenhum dos tres executa, julga, classifica ou promove.
-Contrato completo em [[research/governanca/PAPEIS.md]].
+Contrato completo em [[research/governanca/FLUXO.md]] §1.
 
 O dono conserva todas as decisoes que as normas superiores reservam a Guilherme.
 
@@ -538,6 +538,605 @@ npm run research:migrate -- prepare-claim --claim C-NNN ...
 `research:context -- assemble` resolve propriedade, inclui automaticamente o núcleo do
 brain, papel, normas e schemas, segue Wikilinks de arquivo e congela tudo no bundle. A
 montagem falha se alguma referência selecionada não puder ser resolvida.
+
+## research/governanca/FLUXO.md
+
+---
+id: research.governanca.fluxo.v1
+tipo_documento: governanca.protocolo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+criado_em: 2026-08-04
+atualizado_em: 2026-12-09
+---
+
+# Fluxo de trabalho
+
+**Autor intelectual:** Guilherme Farias Lima
+
+Este é o manual de operação inteiro. Junto com `AGENTS.md` (regras de todos) e os arquivos de
+`research/governanca/papeis/` (como fazer cada papel), é toda a norma do projeto. As decisões
+que a originaram estão em [[research/governanca/DECISOES.md]]. Até 2026-11-28 este conteúdo
+estava espalhado em 34 arquivos; o texto antigo está no commit `348f3182` (`DEC-013`).
+
+## 1. Quem faz o quê
+
+**Um agente orquestra** (`DEC-013`). Ele pega a ordem, entrega cada etapa a um subagente com o
+arquivo do papel, transiciona o que é dele e roda o preflight. Ele **não** executa nem julga por
+interposta pessoa: veredito é do subagente que leu os artefatos (§2). Todo subagente dele
+assina `sub-<orquestrador>-<letra>`, letra nova por etapa (§2.1) — **nunca** só o nome de papel
+(`integrador`, `critico`): a linhagem é o rótulo do subagente, e o nome de papel sozinho não conta.
+Desde `DEC-014` cada subagente independente — lançado do zero, com `--ator` próprio e sem herdar
+o contexto de quem executou ou julgou a etapa anterior — é **uma** linhagem, e o nível 3 (§14)
+pede três delas, que um orquestrador sozinho alcança com três subagentes.
+
+**O subagente lê só o arquivo do papel e a pasta.** O arquivo do papel é autossuficiente:
+quem atua num papel não procura norma fora dele e faz **somente** o que ele autoriza.
+
+| papel | arquivo | faz | nunca faz |
+|---|---|---|---|
+| `planejador` | [[research/governanca/papeis/planejador.md]] | transforma oportunidade em tarefa: critério de morte, artefato, duplicata, menor conserto, cabe num ciclo; recusa por padrão, com motivo | criar tarefa que promove claim ou sem critério de morte; executar o que criou; julgar mérito |
+| `curador` | [[research/governanca/papeis/curador.md]] | abre **lab** quando a oportunidade é grande demais para uma tarefa (quatro testes, três passam, o 3 é obrigatório) | abrir lab sem critério de encerramento; dirigir o lab que abriu |
+| `diretor` | [[research/governanca/papeis/diretor.md]] | por lab: formula objeto e critério de encerramento, traça plano, destrava tarefa bloqueada, registra técnica descartada, extrapola, declara exaustão | executar o que criou; repetir técnica descartada sem dizer o que mudou |
+| `agente-cientifico` | [[research/governanca/papeis/agente-cientifico.md]] | etapa 0: monta e congela o bundle; etapa 1: aceita o contrato, executa, entrega na `outbox/` | alargar o bundle depois de congelado; mudar objetivo ou critério; promover; integrar a própria entrega |
+| `revisor-critico` | [[research/governanca/papeis/revisor-critico.md]] | julga **mérito**: a evidência sustenta a conclusão? Constrói a explicação rival mais barata; fecha parecer; critica o fluxo (§13) | integrar; reescrever a entrega; revisar o que produziu ou montou |
+| `revisor-integrador` | [[research/governanca/papeis/revisor-integrador.md]] | julga **conformidade** e integra: uma transição canônica, idempotente; move a oportunidade de origem; cria claim nativo (§12) | reexecutar com parâmetros novos; consertar resultado; integrar sem a barra completa |
+| `zelador` | [[research/governanca/papeis/zelador.md]] | drena a fila de `research/zeladoria/` até zero: cada item sai por `resolver` ou `promover` | julgar mérito; mudar norma (item que muda norma sempre promove) |
+
+Curador, diretor e planejador decidem **o que perseguir**; nenhum julga, classifica ou promove.
+
+**Onde a tarefa e o lab nascem, a fronteira vem antes** (`AGENTS.md` §2.13, `DEC-015`). Linha de
+pesquisa — tarefa, lab ou exploração em chat — só abre com `fronteira.md`: melhor resultado
+publicado, problema aberto, delta alvo e prazo. O planejador pergunta o delta antes de aceitar
+oportunidade `pesquisa`; o diretor lê a fronteira antes da `lab.md` e, se não houver, formulá-la é a
+primeira entrega; o `agente-cientifico` faz a busca externa antes do experimento. Nada disso espera
+pelo dono. Lab e tarefa já vivos escrevem a fronteira na próxima sessão que tocar neles.
+
+A cadeia de entrega é `agente-cientifico → revisor-critico → revisor-integrador → canônico`, e
+ninguém pula etapa. O papel `montador-contexto` foi aposentado em 2026-08-25 e virou a etapa 0
+do `agente-cientifico` (`research/ferramentas/papeis.js` traduz o nome antigo).
+
+**O dono** é fonte e veto (`AGENTS.md` §2.12). O que ele cria entra na fila na frente, sem
+passar pela triagem do planejador.
+
+## 2. Separação de atores
+
+Cada ator assina com o próprio `--ator`, em toda transição. A separação é **por entrega**, não
+por identidade: em tarefas diferentes, qualquer combinação pode. O código impõe:
+
+| exclusão | onde | por que |
+|---|---|---|
+| crítico ≠ executor | transição para `em_revisao` | ninguém julga o mérito do que produziu |
+| integrador ≠ executor | transição para `concluida` | ninguém atesta o rito do que produziu |
+| integrador ≠ crítico | transição para `concluida` | dois pareceres do mesmo ator são um parecer escrito duas vezes |
+| executor ≠ julgador, já na montagem | transição para `montando_contexto` | quem julgou não escolhe as fontes do conserto do próprio veredito. Contam quatro julgadores: quem abriu o mérito, quem o fechou, quem devolveu e quem bloqueou pelo rito |
+| quem assina = quem montou | transição para `contexto_pronto` | sem isto o julgador montava o bundle e pedia a um terceiro que carimbasse |
+
+"Quem deu o parecer de mérito" são os dois degraus: quem abriu `em_revisao` e quem fechou
+`em_revisao → em_conformidade`. As recusas aparecem como `SEPARACAO_VIOLADA` e
+`QUORUM_INSUFICIENTE`.
+
+`executor ≠ montador` caiu com o papel `montador-contexto`. O que ela protegia ("quem escolhe as
+fontes não mede dentro delas") passou a ser garantido por prova escrita: o bundle congela por
+digest antes da execução, `prova-contexto.md` registra o que ficou de fora e por quê, e o crítico
+julga a seleção de fontes (pergunta 10 de `revisor-critico.md` §2). Se essa pergunta sair de lá,
+a troca deixa de existir.
+
+### 2.1 Subagentes
+
+Separação barrada significa **falta de ator, não falta de trabalho**. O subagente resolve isso,
+e é legítimo porque a separação protege julgamento independente, não uma lista de nomes: ele
+tem contexto próprio e lê os artefatos com os próprios olhos.
+
+- **Nome:** `sub-<ator>-<letra>` — o que o `despertar` aloca no campo `subator` quando o oferece;
+  fora disso, a próxima letra livre para o seu nome. Nunca
+  reaproveite nome de subator que já transicionou; dois contextos sob um nome apagam no ledger o
+  que a separação mede.
+- **Primeiro despertar do subator** preserva o vínculo:
+  `npm run research:despertar -- --ator <subator> --tarefa <T-NNN> --reservar`. O `--tarefa` é
+  só de subator: não fura a prioridade, não pega zeladoria, não procura substituto. Se uma
+  guarda recusar, a recusa é o resultado.
+- **Entregue a ele** a identidade, a pasta da tarefa e o arquivo do papel. Nada mais. Diga por
+  escrito que recusar é resultado legítimo e que `concluida`, `falhou` e `cancelada` são
+  irreversíveis.
+- **Nunca:** entregar veredito ("a entrega está boa", "o parecer é `menor`"); escolher a prova
+  (aponte a pasta, ele lê); gerar outro subator para conseguir outra resposta — **um subator
+  por etapa, e a recusa dele vale**; transicionar no nome dele, ou ele no seu.
+- **Profundidade 1:** subator não cria subator. Se `subator` vier `null`, você é subator: vá
+  para §5.
+
+Fila vazia não se resolve com subator: isso seria fabricar trabalho. A diferença está em
+`recusadas` — esgotamento nomeia os barrados; fila vazia não nomeia ninguém.
+
+## 3. Pegar trabalho: o despertar
+
+```
+npm run research:despertar -- --ator <ator> --reservar
+```
+
+A ordem traz `tarefa` (ou `lab`), `papel`, `arquivo_do_papel`, `pasta`, `proximo_estado`,
+`porque` e `oportunidades` (achados abertos que alcançam a ordem — leia-os; o teto é 12, e o
+excesso vem em `oportunidades_omitidas` com o comando que lista o resto). Em ordem de
+esgotamento vem também `subator`.
+
+- **`ordem: null`** — leia `recusadas`. Fila vazia: pare e diga isso em uma linha. Esgotamento
+  (*"sem ator elegível"*): §2.1.
+- **`proximo_estado: null`** — degrau de veredito. Reservar cria uma **lease de veredito** de 1 h
+  (`lease_veredito_token`); você julga e transiciona você mesmo, com `--verdict-token`.
+- **Uma ordem por ator por rodada.** Encadear faz o mesmo ator ser os três papéis.
+
+A escada, na ordem em que `despertar.js` atende (as linhas 1–6 e 9–12 são o array
+`PRIORIDADE`; confira com `node -p "require('./research/ferramentas/despertar.js').PRIORIDADE.map(p=>p.estado)"`
+antes de mexer aqui):
+
+| # | condição | papel |
+|--:|---|---|
+| — | etapa elegível da frente admitida em `piloto-frente-admitida.md` (`DEC-008`) | o que o estado pede — antes de tudo, quando ativa |
+| 0 | item `aberta` na fila de zeladoria | `zelador` |
+| 1 | `devolvida` | o executor: consertar defeito formal é de quem entrega |
+| 2 | `resultado_entregue` | `revisor-critico` |
+| 3 | `em_conformidade` | `revisor-integrador` |
+| 4 | `em_revisao` | `revisor-critico` |
+| 5 | `executando` com lease expirada | o papel da tarefa: readquira e retome |
+| 6 | `reivindicada` com lease expirada | o papel da tarefa: confira antes de readquirir (`OP-376`) |
+| 7 | parecer `bloqueante` `aberta` travando tarefa viva em `bloqueada` | `revisor-critico`: fechar por `resolver` ou `retirar` |
+| 8 | tarefa `bloqueada` cuja causa já caiu | `diretor`: uma transição (reabrir ou cancelar) |
+| 9 | `contexto_pronto` | `agente-cientifico` |
+| 10 | `montando_contexto` | o mesmo, e só o dono vigente da montagem |
+| 11 | `contexto_pendente` | o mesmo: montar é a etapa 0 dele |
+| 12 | `criada` | idem |
+| 13 | tarefa `bloqueada` cuja causa não caiu | `diretor`: decompor, reescopar ou `--superar-bloqueio` |
+| 14 | falha que o lab não absorveu | `diretor`: registrar técnica descartada |
+| 15 | lab aberto sem tarefa viva | `diretor`: formular objeto e traçar plano |
+| 16 | oportunidade com `destino: lab` | `curador` |
+| 17 | vaga na fila e oportunidade elegível | `planejador` |
+| — | as guardas provam que não sobrou ator elegível | gerar subator (§2.1); dispara de dentro da faixa |
+| — | nada atende | pare |
+
+Por que a ordem é esta: fechar o que já foi pago vem antes de abrir frente nova. A zeladoria vem
+primeiro porque é a única fila que termina em zero toda rodada. O degrau 7 só serve parecer que
+**trava** tarefa viva, e o crítico não reabre nada — fechado o parecer, a causa cai e o 8 serve
+o diretor. **Causa caída** exige as três: a oportunidade do último bloqueio está `encerrada`,
+`recusada` ou `arquivada`; nenhuma causa anterior segue viva; e nenhum parecer `bloqueante` segue `aberta`
+contra a tarefa. Nas faixas 8 e 13, quem produziu o bloqueio não decide o próprio reescopo, e tarefa congelada por
+`OP-378` não é servida (`bloqueadasElegiveis`). Os degraus 7 e 8 cedem depois de `ATORES_ANTES_DE_ESCALAR` (2) atores distintos
+receberem a pasta sem que ela ande. Quem escreveu o parecer pode fechá-lo; quem executou a
+entrega julgada, não.
+
+## 4. Ciclo da tarefa
+
+```
+criada → contexto_pendente → montando_contexto → contexto_pronto → reivindicada →
+executando → resultado_entregue → em_revisao → em_conformidade → concluida | falhou | cancelada
+```
+
+- `em_revisao` vai direto a `falhou`: mérito reprovado encerra na hora.
+- **Devolução por defeito formal:** `em_conformidade → devolvida → reivindicada → executando →
+  resultado_entregue → em_revisao …`. A reentrega compara o digest da `outbox/` e recusa se nada
+  mudou: a devolução se desfaz por conserto, nunca por transição.
+- **Entrar em `executando`**, duas rotas: direta, `contexto_pronto → executando`, só para quem
+  assinou `contexto_pronto` (lease de 4 h, token em `CLAIM_TOKEN=` no stderr); ou longa,
+  `contexto_pronto → reivindicada → executando` (claim lease de 5 min, renovada por 4 h). A
+  devolução sempre passa pela lease de 5 min. Se ela vencer antes de `executando`, o **dono**
+  (o ator do último `reivindicada` e o `owner` gravado na lease) a readquire por
+  `reivindicada → reivindicada` (`T-277`, `OP-935`): só com a lease vencida, só ele, julgador
+  continua barrado, nova janela de 5 min e token novo. Lease viva recusa com `LEASE_BUSY`, e isso
+  inclui o dono — não é renovação.
+- **Montagem:** `create → contexto_pendente → montando_contexto → [montar bundle] →
+  contexto_pronto`. Monte **depois** de `montando_contexto`, nunca antes. `assemble` já faz o
+  `plan`: use `plan` para inspecionar ou `assemble` para montar, nunca os dois no mesmo
+  diretório. Montagem abandonada expira em 4 h; a autoaresta `montando_contexto →
+  montando_contexto` registra a nova posse.
+- **Token:** é emitido pelo sistema em `reivindicada` e lido de `lease/lease.md`. Token errado
+  devolve `CLAIM_LEASE_REQUIRED`; confira primeiro se o token veio da lease. Renove execução
+  longa antes de expirar: `node research/ferramentas/lease.js renew --lease <pasta>/lease --token <token> --ttl-ms 14400000`.
+- **Transição:**
+  `node research/ferramentas/tarefas.js transition --root research/tarefas --id <T-NNN> --status <estado> --reason "<o que aconteceu>" --ator <ator> [--claim-token <token>] [--verdict-token <token>]`.
+- Cada transição grava `eventos/NNNNNN-*.md` append-only, encadeado por hash; `tarefa.md` é
+  projeção da cadeia e `verify` a confere.
+- **Isolamento:** o executor vê só `research/tarefas/T-NNN/`, lê só o bundle e escreve só na
+  `outbox/`, dentro da allowlist de `bundle/outbox/MANIFESTO.md`. Caminho absoluto, `..`, link
+  simbólico e destino fora da tarefa são recusados. É controle de aplicação, não sandbox do
+  sistema operacional.
+
+## 5. Quando a tarefa não anda
+
+As portas que barram, e todas estão certas:
+
+- `PROPOSTAS_PENDENTES` — o executor propôs algo na outbox; rode `propor.js confirmar` antes de revisar;
+- `PARECER_AUSENTE` — `em_conformidade` exige parecer:
+  `node research/ferramentas/revisao-critica.js criar --alvo <T-NNN> --severidade bloqueante|maior|menor --titulo "<o que mediu>"`;
+- `PARECER_BLOQUEANTE_ABERTO` — o parecer é resolvido (`resolvida`/`retirada`) ou a tarefa vai a
+  `bloqueada` com `--oportunidade`. Levantar bloqueio é fechá-lo, não contorná-lo;
+- `SEPARACAO_VIOLADA` / `QUORUM_INSUFICIENTE` — não force e não desista: outro ator, ou subagente (§2.1);
+- `BLOQUEIO_SEM_ACHADO` — bloquear exige `--oportunidade OP-NNN`;
+- `FALHA_SEM_RASTRO` — falhar exige `--por-criterio-de-morte` (o efeito não estava lá: isso é
+  **resultado**) ou `--oportunidade OP-NNN` (a falha achou algo que volta para a fila).
+
+**Limite real** — corpus acima do teto de contexto, entrada inexistente, autoridade que o papel
+não tem — não produz artefato parcial. Produz, nesta ordem: oportunidade registrada com a medição,
+e a tarefa em `bloqueada` citando-a. A tarefa vira trabalho do `diretor`: sai como
+`contexto_pendente` (reescopada) ou `cancelada` (decomposta). Não confirme o bloqueio de quem veio
+antes sem medir de novo.
+
+**Antes de encerrar a rodada:** `npm run research:preflight`. Se falhar por algo que você
+escreveu, conserte. Se falhar por outra coisa, registre oportunidade e diga — não conserte o
+que não é seu. Com o portão vermelho, nada se integra (`DEC-008`).
+
+**Uma linha ao final:** papel, tarefa e o que mudou de estado. Se não fez nada, diga por quê.
+
+## 6. Revisão crítica e integração
+
+**Revisão crítica é obrigatória** para entrega que afirma resultado, mede quantidade ou sustenta
+enunciado (escopo reduzido quando só reproduz resultado conhecido). É dispensada, com motivo, em
+falha operacional, devolução formal e tarefa puramente documental. Não há dispensa por pressa.
+
+O crítico recebe o bundle e a entrega, não a discussão. Sequência: contrato → execução → lacuna
+entre os dois → nulo → controles → linguagem → explicação rival mais barata (se existe e não foi
+excluída, é `bloqueante`) → o que sobreviveu. Saída: `avaliacao.revisao_critica` com
+`## Contrato e execução`, `## Achados` (severidade e menor conserto), `## Explicação rival`,
+`## O que não caiu` e `## Oportunidades`. O parecer decide se a entrega pode ser integrada **como
+escrita**; quem propõe a tese substituta deixa de ser crítico. Achado `bloqueante` impede
+integrar e o integrador não o rebaixa.
+
+**O integrador confere**, nesta ordem: proveniência e hashes; schema; contrato e escopo; ground
+truth; consistência entre output e relatório; controles; linguagem epistêmica; originalidade
+quando pertinente; autorização de integração. Decisões válidas: `accept_delivery`,
+`reject_formal`, `reject_operational`, `record_scientific_failure`, `return_for_formal_fix`.
+Aceite gera exatamente um evento canônico; projeções derivam depois.
+
+**Pós-condição:** sem prosa inferida, dá para responder qual bundle governou a execução, qual
+código e input produziram cada output, qual evidência sustenta ou refuta cada afirmação, quem
+revisou, qual transição foi integrada e quais projeções derivam dela.
+
+## 7. Oportunidades
+
+Oportunidade é algo que vale fazer e ninguém pediu. **Qualquer papel detecta, a qualquer momento,
+sem interromper a tarefa. Quem detecta não decide se vale.**
+
+**Gatilhos:** coincidência numérica (registre antes de julgar); anomalia estrutural; adjacência
+não explorada (diga por que ainda não foi explorada); resultado negativo bem-feito; ao fim de
+tarefa com sinal positivo, três perguntas que não sejam o próximo passo óbvio, uma de outro
+domínio. Especulação nasce com uma frase de hipótese, uma de por que pode funcionar e uma de teste
+mínimo, ou não está pronta.
+
+**Tipo, antes de tudo.** Se o desfecho ideal é uma edição em documento do projeto, não é
+`pesquisa`.
+
+| tipo | o que é | quem resolve |
+|---|---|---|
+| `pesquisa` | pergunta sobre o objeto de estudo | `planejador` decide virar tarefa |
+| `defeito` | erro em ferramenta, schema, norma ou processo | `planejador` decide; corrige quem tem permissão |
+| `registro` | classificação errada, escopo inflado, enunciado sem incerteza | o rito do artefato afetado |
+
+**ID:** só `node research/ferramentas/oportunidades.js criar` aloca `OP-NNN` (lockfile e
+`research/oportunidades/RESERVAS.jsonl`). Nunca escolha o ID somando 1 ao maior. Antes de criar,
+a ferramenta exige busca de duplicata; o que já existe recebe evidência na mesma linha.
+`origem` nomeia tarefa e artefato. Para rotear ao papel certo, declare `--papel-alvo <papel>`.
+
+**Estados:** `aberta → aceita → em_tarefa → encerrada`; `aceita → encerrada`; `aberta →
+encerrada`; `sem_desfecho → encerrada`; `em_tarefa → sem_desfecho`; `aberta → recusada`; `aceita → arquivada` (`DEC-016`; `arquivada` é terminal, sem aresta de saída). Toda mudança é ato com rastro, pela
+ferramenta, nunca edição à mão:
+
+| ato | comando | quem |
+|---|---|---|
+| aceitar | `oportunidades.js aceitar --id OP-NNN --motivo "<critério>" --papel planejador` | `planejador` |
+| recusar | motivo escrito; silêncio não é recusa | `planejador` |
+| virar tarefa | `planejar.js --criar`, ou `tarefas.js create ... --oportunidade OP-NNN --ator <quem>` | quem cria a tarefa |
+| arquivar | `oportunidades.js arquivar --id OP-NNN --motivo "<o que mudou, com o comando que prova>" --papel planejador`; só de `aceita`; `--motivo` mín. 20 caracteres, gravado na seção `## Decisão` e no `.log.md` no mesmo ato (`DEC-016`, `T-327`) | `planejador` |
+| encerrar | `oportunidades.js encerrar` com artefato existente, comando que reconfere o critério e encerrador ≠ produtor; origens `aberta`, `aceita`, `em_tarefa` e `sem_desfecho` (`T-315`) | só `revisor-integrador` |
+| sem desfecho | `oportunidades.js sem-desfecho --id OP-NNN --tarefa T-NNN --motivo "..."`, depois de a tarefa estar em estado terminal (`concluida`, `falhou` ou `cancelada`); em `falhou` por critério de morte, com `--criterio-da-op coincide ou difere` | `revisor-integrador`, ao concluir ou em rodada própria depois de `falhou`/`cancelada` |
+
+`sem_desfecho` afirma só isto: nada resolveu a oportunidade e não há tarefa a caminho. Não volta
+sozinha para a fila e continua prendendo tarefa bloqueada (só `encerrada`, `recusada` e `arquivada` derrubam a
+causa). Sai por uma aresta só, `sem_desfecho → encerrada` (`T-315`, `OP-1028`): `encerrar`, só com `--papel revisor-integrador`, `--artefato` (mín. 3 caracteres) e `--motivo` (mín. 20), e o histórico grava `[saida de sem_desfecho]` junto do artefato. Quem a usa **afirma** que um artefato resolveu a pergunta que a tarefa não resolveu; sem artefato nomeado a ferramenta recusa. Não há aresta de `sem_desfecho` para `aberta` nem `aceita`. `recusada` não vai para `encerrada`.
+
+**`arquivada` (`DEC-016`, `T-327`).** Afirma isto e nada a mais: o **alvo ou a premissa** da oportunidade `aceita` deixou de existir ou foi superado, nada a resolveu e ninguém a recusou. Difere de `recusada` (decisão do planejador sobre oportunidade `aberta`, nunca trabalhada), de `encerrada` (há artefato que a resolveu) e de `sem_desfecho` (a tarefa a caminho terminou sem resolver). O ato é do `planejador` e a aresta é uma só, `aceita → arquivada`: o comando recusa qualquer outra origem (`aberta`, `em_tarefa`, `sem_desfecho`, `recusada`, `encerrada` e a própria `arquivada`), recusa `--papel` diferente de `planejador` e `--motivo` com menos de 20 caracteres. O motivo diz o que mudou e traz o comando que prova, e vai para a seção `## Decisão` e para o `.log.md` no mesmo ato. É terminal: nenhuma aresta sai dela, e por isso ela derruba a causa de bloqueio de tarefa presa a ela (§3), como `recusada`. Limites declarados: o ato não confere se há tarefa viva citando a oportunidade nem parecer bloqueante aberto na origem, e o validador cobra o motivo escrito, não o rastro do ato — documento posto em `arquivada` à mão, com a seção preenchida, passa (`research/tarefas/T-327/outbox/resultado.md`).
+
+**Faixa `falhou`/`cancelada` — decidida pelo fluxo em 2026-11-28 (`T-311`, `OP-670`; `DEC-006` §6b, `DEC-009` §4).**
+`DEC-006` §6b mandou "decidir essa subfaixa ou escalar de novo"; escalar deixou de ser saída (`DEC-009` §4) e o
+dono ordenou em 2026-11-28 que nada dependa dele. A regra se lê do **evento terminal** da tarefa:
+
+1. **`cancelada` → `sem_desfecho`.** Nada foi respondido. Quem cancela é o `diretor` (medido: 32 das 38
+   `cancelada` saem de `bloqueada`, 5 de `criada`, 1 de `em_revisao`) e a tarefa nunca passa pelo integrador;
+2. **`falhou` com `--oportunidade` → `sem_desfecho`.** O achado voltou à fila como OP nova e a pergunta da OP
+   segue aberta (caso `OP-018 → T-032`: o gatilho declarado não disparou, `OP-027` carregou o achado);
+3. **`falhou` por `--por-criterio-de-morte`** depende de o gatilho que disparou ser o da própria OP, declarado
+   em `--criterio-da-op` (rótulo, como `--papel`: a ferramenta não compara os textos):
+   - **`difere` → `sem_desfecho`.** Caso `OP-681 → T-176`: a OP morre por resposta, refutação ou duplicata, e
+     `T-176` morreu pelo gatilho 3 do critério dela (não existir verificação que reprove afrouxamento) —
+     nenhuma das três. A pergunta segue aberta;
+   - **`coincide` → `encerrada`, por `oportunidades.js encerrar`** (artefato + três provas). Caso
+     `OP-1020 → T-310`: o critério da OP é o mesmo texto que `T-310` declarou, e o gatilho que disparou foi esse;
+     a pergunta da OP foi respondida e o artefato que a respondeu existe, que é o que a linha 47 de
+     `research/schemas/oportunidade.schema.md` cobre. O `sem-desfecho` **recusa** esse caso e aponta `encerrar`;
+   - conta o gatilho que **disparou**, não o critério que a tarefa herdou ao copiar o da OP.
+
+**Quem aplica:** o `revisor-integrador` (`DEC-007`), em qualquer rodada sua depois da transição terminal. Não é "na
+rodada que conclui": `falhou` sai de `em_conformidade` (25 de 33) ou de `em_revisao` (8 de 33, antes de o
+integrador ver a tarefa), e `cancelada` nunca passa por ele. `--papel` é rótulo declarado e não autenticado.
+O `--papel agente-cientifico` que aparece nos três atos de 2026-11-28 (`OP-681`, `OP-598`, `OP-694`) é a única
+exceção: aplicação retroativa pela tarefa que instalou a regra, declarada no `.log.md` de cada uma e sujeita à
+conformidade do integrador dessa tarefa. Daqui em diante o ato é do integrador.
+
+**Por que `sem_desfecho` e não outro estado.** `encerrada` exige o artefato que **resolveu** (`DEC-006` §2; schema
+linha 47) e em 1, 2 e 3-`difere` nada resolveu. `recusada` é decisão do planejador sobre OP não trabalhada e não
+tem aresta desde `em_tarefa`. `aceita`/`aberta` reabrem o laço de recriação, e a guarda de duplicata não o fecha:
+chamando `planejar.triar` de verdade, dispara em 33 de 66 pares OP→tarefa (30 apontando a tarefa certa) e em
+**nenhum** dos quatro casos presos; `tarefasVinculadasA` acha tarefa para 0 de 67 OPs (remedido em 2026-11-28).
+
+**O campo `oportunidade` do evento não é a origem.** No de `falhou` nomeia o achado novo; no de `bloqueada`, que
+antecede a `cancelada`, nomeia a **causa do bloqueio** (`T-150 → OP-606`, `T-179 → OP-758`; 0 das 38 `cancelada`
+o trazem no evento terminal). A origem é o `--id` declarado, e o comando recusa o `--id` que aparece nesse campo
+sem ser o vínculo gravado em `tarefa.criada`.
+
+**Na dúvida, `difere` — e o custo é declarado.** `sem_desfecho` tem **uma** saída por ferramenta,
+`sem_desfecho → encerrada` (`ORIGENS_QUE_ENCERRAM` em `oportunidades.js` é `aberta`, `aceita`, `em_tarefa`,
+`sem_desfecho`, desde `T-315`/`OP-1028`), e ela exige artefato que **resolveu**; `aceitar` só sai de `aberta`, e
+`sem_desfecho` não volta à fila. `encerrada` não tem saída. Então um `encerrada` dado por engano não se desfaz, e a
+escolha segue epistêmica: `encerrada` **afirma** que algo resolveu a pergunta (e derruba a causa de bloqueio de tarefa presa a
+ela), e afirmar resolução sem prova é o que `AGENTS.md` §2.2 proíbe; `sem_desfecho` só nega resolução. O preço de
+`difere` errado é uma OP parada, visível na retrospectiva, até o integrador a encerrar com artefato. Dúvida que a leitura do parecer e
+do evento resolve se resolve lendo, e não declarando.
+
+**Projeção:** `node research/ferramentas/oportunidades.js fila` gera
+`research/projecoes/fila-oportunidades.md`. Nunca editada à mão, nunca fonte.
+
+## 8. Zeladoria
+
+Fila de `research/zeladoria/`, para defeito do **próprio fluxo**: alvo em `research/governanca/`,
+`schemas/`, `taxonomia/`, `AGENTS.md`, ou texto e consistência de documento. Alvo em
+`research/ferramentas/*.js`, `lib/`, `brain.js`, `server.js`, `test/`, `research/linhagens/`,
+`research/evidencias/` ou REGISTRY é da fila de oportunidades, e `zeladoria.js criar` recusa
+sozinho. O `zelador` leva **todos** os itens; cada um sai por `zeladoria.js resolver` ou
+`zeladoria.js promover --op`. Com `--reservar`, a lease é da fila inteira; libere-a com o comando
+da ordem. Detalhe em [[research/governanca/papeis/zelador.md]].
+
+## 9. Histórico por arquivo
+
+Para todo `X.md` sob `research/` existe `X.log.md`, criado **no mesmo ato**
+(`npm run research:historico -- criar|registrar <alvo> --motivo "..." [--tipo] [--papel] [--origem]`).
+Isentos, lista fechada: os próprios `*.log.md`; `research/projecoes/`; `bundle/`, `lease/` e
+`outbox/` de tarefa; `eventos/`; `tarefa.md`. Quem já tem história por construção não ganha uma
+segunda.
+
+- **Append-only, literal.** Entrada gravada nunca é editada nem removida; correção é entrada nova.
+- **O `motivo` é o produto.** Responde *"por que este arquivo precisou mudar?"*. Rejeitado:
+  "atualiza documento", "corrige texto", "melhoria", "pedido do dono". Aceito: "o schema aceitava
+  dois estados terminais ao mesmo tempo".
+- **Formato:** `| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |`, com
+  `tipo_mudanca` em `criacao | correcao | extensao | reclassificacao | retratacao | consolidacao
+  | migracao | remocao` e `digest_depois` = SHA-256 do alvo depois da mudança, 12 hexadecimais.
+- **Remover arquivo** é a única exceção ao append-only, e só por decisão registrada em
+  `DECISOES.md`: o `X.log.md` recebe uma entrada final `remocao` com a decisão e o commit onde os
+  dois continuam legíveis, e o par sai junto. (`DEC-013` removeu sem essa entrada final; o commit
+  `348f3182` guarda os logs inteiros.)
+- **Mudança sem entrada é defeito.** O conserto é acrescentar a entrada com o motivo real, nunca
+  ajustar o digest para calar o alarme.
+
+## 10. Fontes e escrita
+
+**Escritor único.** Cada entidade e transição tem uma superfície canônica e um papel autorizado a
+integrá-la. Proibido: editar fonte canônica e vista como duas operações; usar vista humana como
+fallback de escrita; resolver divergência escolhendo a cópia mais recente; o executor marcar a
+tarefa e também integrar.
+
+| superfície | natureza | quem escreve |
+|---|---|---|
+| registro canônico | identidade, afirmação, eventos | `revisor-integrador` |
+| bundle | snapshot imutável de contexto | `agente-cientifico`, etapa 0 |
+| workspace de tarefa | outputs e manifests | `agente-cientifico` |
+| decisão de integração | parecer e transição | `revisor-integrador` |
+| projeção | vista regenerável | gerador determinístico, nunca papel |
+| legado (`fontes/fontes-legadas/`) | registro histórico | ninguém; só overlay/relação |
+| `artigos/` | texto autoral nascido no repositório | `revisor-integrador`, por nota datada visível |
+| `fontes/fontes-tNNN/` | cópia verbatim de fonte externa ou só existente no git | `agente-cientifico`, etapa 0, com sidecar; depois imutável |
+| `research/tarefas/T-NNN/fontes-externas/` | extrato de fonte externa | `agente-cientifico` |
+| `research/objetivos/OBJETIVOS.md` | texto dos objetivos | corpo: só o dono; notas datadas: `revisor-integrador` |
+
+```text
+CANONICO --snapshot--> BUNDLE --execucao--> ENTREGA
+   ^                                      |
+   |------------ integracao revisada -----|
+CANONICO --derivacao--> PROJECOES
+```
+
+Não existe `ENTREGA → PROJECAO` nem `PROJECAO → CANONICO`. Integração exige lease sobre a
+entidade — lease expirada não autoriza sobrescrita: exige nova verificação do estado canônico — e tem `integration_key = bundle_id + task_id + delivery_digest + decision_type`: a mesma
+chave não gera dois eventos. Projeção divergente: bloqueie o consumo, preserve as duas leituras
+como evidência, regenere do canônico; nunca copie o valor "certo" à mão nos dois lados.
+
+**`artigos/`.** O `agente-cientifico` propõe na `outbox/`; o integrador escreve, depois de
+parecer de mérito, só **nota datada visível** (data, tarefa, oportunidade, ressalva de que não é
+texto do autor), entre marcadores `% --- nota datada T-NNN / OP-NNN (data) ---` e
+`% --- fim da nota datada T-NNN ---` no `.tex` (comentário HTML no `.md`). O texto anotado não
+muda um byte. Mudar enunciado, prova ou conclusão, criar artigo ou publicar é ato do autor ou do
+dono. O `.pdf` fica defasado até o dono recompilar. Histórico em `<arquivo-completo>.log.md`; não
+há guarda de código, a cobrança é de rito.
+
+**Cópia congelada.** Critério: os bytes são a evidência? Sim (citação por linha ou por sha256 fora
+de bundle, ou texto sem outra cópia viva) → cópia verbatim em `fontes/fontes-tNNN/` (`NNN` = a
+tarefa que cria; só esse padrão é reconhecido — `fontes/<outra-coisa>/` é recusado, e `fontes-tNNN/` na raiz
+do repositório não é mais reconhecido), com sidecar `<arquivo>.meta.md` (`alvo`,
+`alvo_sha256`, `alvo_bytes`, tarefa, `fonte_referencia`) e históricos, tudo no mesmo ato; depois,
+imutável — correção é nova raiz. Cada tarefa cria a sua raiz; tarefa posterior não acrescenta
+arquivo a raiz alheia (cria `fontes/fontes-tMMM`). Não (extrato do projeto) → `research/tarefas/T-NNN/fontes-externas/`
+com front matter próprio. Texto que só existe no git é a mesma classe: `fonte_referencia` traz
+`git show <commit-completo>:<caminho>`, e a recuperação usa `execFileSync`/`spawnSync`. Exceções
+históricas que não são modelo: `fontes/fontes-t225/` (nomeada, e não se estende a outra raiz) e
+`research/tarefas/T-080/fontes-externas/`. `T-328` moveu as raízes `fontes-tNNN/` e `fontes-legadas/` da raiz do
+repositório para `fontes/`, com o nome interno preservado; sidecar e histórico dessas cópias não mudaram de byte, e o
+`alvo` do sidecar (`fontes-tNNN/...`) resolve por `lib/legado.js`.
+
+**Objetivos.** O bloco entre `<!-- inicio-texto-do-dono -->` e `<!-- fim-texto-do-dono -->` de
+`research/objetivos/OBJETIVOS.md` é só do dono. Agentes só acrescentam notas datadas em
+`## Notas datadas`, entre `<!-- inicio-nota ... -->` e `<!-- fim-nota ... -->`, aplicadas pelo
+integrador; nota não muda status nem texto de objetivo.
+
+## 11. Legado e migração de entidade
+
+**Um fluxo por entidade.** Ela migra inteira ou fica no legado. Proibido: tarefa nos dois
+ledgers, status corrente em dois registros, executor atualizar Markdown e evento canônico,
+integrar a mesma entrega pelos dois protocolos. O registro de migração declara somente `legado | preparada | validada | migrada`.
+`migrada` é a única fase que transfere autoridade para `research/`. Criar outra fase que transfira
+autoridade exigiria antes barra normativa e portão próprios.
+
+**Não usurpação.** A camada não modifica artefato histórico, não renumera IDs, não declara
+projeção obsoleta por conta própria, não cria claim ou retratação sem o rito. Documento legado se
+lê pelo mapa `research/migracao/MAPEAMENTO-LEGADO.md`, e o texto original permanece.
+
+**Shadow read** em `preparada` e `validada`: montar bundle somente leitura, resolver referências,
+detectar conflito, simular projeção. Não escreve transição científica; a diferença vira
+`conflict_record`. Corte é por linhagem ou tarefa fechada, nunca o repositório inteiro, e exige as sete: nenhuma
+tarefa em execução; estado legado congelado e identificado; bundle inicial gerado; aliases de IDs
+resolvidos; escritor canônico nomeado; rollback documental definido; projeções marcadas como
+derivadas.
+
+**Onde está o legado.** `fontes/fontes-legadas/` (`AGENTS.md` §4). A linha do ledger que diz `fontes-legadas/...` não se reescreve e
+resolve por `lib/legado.js` (o caminho como está e, se não existe, com o prefixo `fontes/`); linha nova grava o caminho novo
+(`relativoLegado`).
+
+**Bundle e legado:** o `agente-cientifico` lê legado enquanto monta. Congelado o bundle, só o
+bundle; faltou contexto, devolve. Reabrir o legado seria refazer a etapa 0 sabendo o que o
+resultado precisa.
+
+**Passos:** (1) registrar em `research/migracao/propriedade.md`; (2) criar o equivalente
+`preparada`, **transcrevendo** sem **atribuir**; (3) comparar corpo, digest, IDs, relações e
+transcrição; (4) bloquear divergência; (5) `validada` após auditoria; (6) `migrada` numa única
+alteração; (7) legado só como projeção. Nunca há sincronização bidirecional.
+
+| verbo | o que é | quem | quando |
+|---|---|---|---|
+| transcrever | copiar, como citação literal, o que o legado declara sobre si | quem prepara | passo 2 |
+| atribuir | decidir `tipo_enunciado`, `rigor`, `estado_epistemico`, `originalidade`, `modo_sustentacao` | revisor | antes do passo 6 |
+
+| fase | exige |
+|---|---|
+| `preparada` | equivalente criado, origem e digest, transcrição em bloco delimitado (sem campo epistemológico no front matter) |
+| `validada` | auditoria de **fidelidade**: corpo idêntico por digest, transcrição conferida, IDs e relações |
+| `migrada` | **classificação canônica atribuída por revisor**, com a evidência de cada atribuição |
+
+Lastro não-Markdown se declara em `lastro_nao_markdown` (`caminho_historico`, `estado`
+`preservado|nao_preservado`, `funcao`); lista ausente é lastro **não aferido**. Para claims do
+`REGISTRY`, `npm run research:migrate -- prepare-claim` exige que o revisor forneça as
+classificações; `compare-claim` compara hashes antes de validar.
+
+**Falha segura** — bloqueia integração: digest divergente, referência ambígua bloqueante, schema
+inválido, conflito de estado, dual-write, conclusão mais forte que a evidência.
+
+## 12. Claim nativo
+
+Claim que **não** tem linha no `REGISTRY` legado: dossiê `research/evidencias/brain/C-NNN/evidencia.md`
+sem `legado_id`. Lista: `grep -L -E '^legado_id:' research/evidencias/brain/C-*/evidencia.md`
+(com denominador e controle positivo, `AGENTS.md` §2.10). Não ganha linha em `propriedade.md`.
+
+**Quem cria:** o `revisor-integrador`, depois de aceitar a entrega, e `ator_criacao` ≠ executor ≠
+crítico. A tarefa entrega `outbox/evidencia.md` com `<N>` no lugar do ID; o parecer cobre
+enunciado **e** classificação e declara *candidato a claim nativo*.
+
+**Passos**, na raiz do repositório:
+
+1. reexecute o artefato e compare `sha256` (LF) do código e da saída com os declarados;
+2. `node research/ferramentas/revisao-critica.js bloqueios` no instante da criação, com
+   denominador e controle positivo; parecer bloqueante contra a tarefa ou dependência: pare;
+3. confira parecer e evento de aceite (`tarefas.js verify --root research/tarefas --id <T-X>` dá
+   `status concluida`), três atores distintos e nenhum achado `maior`/`bloqueante` aberto;
+4. rigor: R0, R1 e R2 não entram em `research/evidencias/brain/` em nenhum `estado_documental`
+   (`rascunho` não tira da superfície); só `R3` e `R4` nascem, com `estado_documental: ativo`;
+5. ID = `max(C-NNN em brain/, C-NNN no REGISTRY) + 1`, e reserve com `mkdir` **sem `-p`** (e sem
+   `-Force` no PowerShell); se falhar, recalcule. Pasta vazia órfã é removida ou reutilizada no
+   mesmo ato, nunca deixada para o ator seguinte;
+6. exclua dual-write: `grep -c -E '^\| C-<N> ' research/migracao/propriedade.md fontes/fontes-legadas/brain/REGISTRY.md`
+   dá zero nos dois, e o controle com `C-112` dá 1 em cada;
+7. grave o dossiê a partir dos bytes da `outbox/`, com `rascunho_sha256`, mudando só o mecânico
+   (id, alvo, título, bloco `[!afirmacao]`, proveniência) e o `menor` cujo conserto o parecer
+   escreveu; `maior` ou `bloqueante` se devolvem. Enunciado, escopo, números e classificação não
+   mudam;
+8. `historico.js criar` no mesmo ato, com o comando e a saída de cada condição no motivo;
+9. `npm run research:preflight`; se este ato o quebrou e não há conserto, remova só a pasta criada.
+
+Cabeçalho obrigatório: `id: EVD-A-BRAIN-C-<N>`, `estado_documental: ativo`, `alvo`, `tipo_enunciado`, `estado_epistemico`,
+`rigor`, `originalidade: nao_avaliada`, `modo_sustentacao`, `origem_claim: nativa`,
+`tarefa_origem`, `parecer_merito`, `conformidade_evento`, `ator_executor`, `ator_critico`,
+`ator_criacao`, `rascunho_sha256`, `relacoes.apoia` — contrato em
+[[research/schemas/evidencia.schema.md]]. A guarda `(d) claims nativos` de
+`research/ferramentas/guardas-superficie.js` confere presença e coerência no preflight, não a
+verdade. Número já visto por preflight verde não se reusa; desistir é retratação. Passar de `em_revisao` a
+`ativo` é **promoção** e paga a barra inteira de novo.
+
+## 13. Melhoria contínua e pulso da pesquisa
+
+O `revisor-critico` tem um segundo alvo: o **fluxo**. A retrospectiva
+(`npm run research:retrospectiva`) roda por acúmulo, não por calendário: 10 tarefas terminais, 3
+devoluções ou rejeições, 1 `bloqueante` reincidente, ou 1 defeito de norma ou ferramenta que
+travou o fluxo.
+
+- **Entradas, todas com número:** tempo por estado nos eventos; arquivos corrigidos mais de uma
+  vez nos `*.log.md`; achados reincidentes; falhas por classe; oportunidades paradas; propostas
+  anteriores não aplicadas.
+- **Perguntas:** onde parou; o que foi refeito; o que reincidiu; o que a norma exigiu e ninguém
+  cumpriu; o que foi decidido e não aplicado; o que ficou mais caro sem ficar mais seguro (remover
+  rito é resultado legítimo).
+- **Saída:** `avaliacao.retrospectiva` com `## Medidas`, `## Achados`, `## Propostas`,
+  `## Não aplicado`, `## Encerrados` e `## Pulso da pesquisa`. Achado vira oportunidade `defeito`;
+  não há fila própria.
+- **Limites:** não muda norma (propõe); não avalia agentes; não cria rito novo antes de tentar
+  remover o que falhou; "mais disciplina" não é proposta.
+
+**Pulso da pesquisa**, no mesmo ato: hipóteses testadas (terminal que respondeu à própria
+pergunta, inclusive `falhou` pelo critério de morte; com parecer bloqueante aberto conta como
+*contestada*), razão pesquisa/rito, claims que mudaram de estado ou fase, labs ativos e parados,
+oportunidades de pesquisa. **Regra do vazio:** dois pulsos seguidos com zero hipótese testada
+invertem a ordem do `planejador` — pesquisa com artefato pronto passa à frente de defeito de
+rastreabilidade, até haver hipótese testada; defeito que bloqueia continua primeiro. Resultado
+negativo é progresso.
+
+## 14. Mudar norma
+
+A norma é editável pelo fluxo, pelo papel competente, com o rito de qualquer entrega: tarefa com
+critério de morte, parecer de mérito, conformidade e entrada no `.log.md` (`DEC-009`). O quórum
+escala com o nível (`DEC-010`):
+
+| nível | o quê | quórum | cobrança |
+|---|---|---|---|
+| 3 | `AGENTS.md` inteiro (as âncoras ficam em §2.0, §2.5, §2.12 e §4) e o próprio mecanismo: `catraca-normativa.js`, `validar.js`, `catraca-normativa.test.js`, mais a chamada do quórum em `tarefas.js` | 3 linhagens independentes (3 subagentes de rótulos distintos, §1, `DEC-014`) | catraca no preflight + `tarefas.js` recusa `concluida` abaixo de 3 linhagens com papel |
+| 2 | o resto de `research/governanca/` | 3 rótulos distintos | rito de `tarefas.js` |
+| 1 | o resto do acervo | 3 rótulos distintos | rito de `tarefas.js` |
+
+"Linhagem" é o rótulo completo do ator, sem espaço nas pontas e em minúsculas (`DEC-014`, que reverte
+o item 4 de `DEC-013`): `sub-orq-a`, `sub-orq-b` e `critico-T311-s1` são três linhagens, e o
+mesmo rótulo em três transições é uma. Rótulo que é exatamente um nome de papel (`critico`,
+`diretor`) não conta. A independência é de contexto, não de modelo nem de quem escreve o pedido;
+o risco de um orquestrador fechar sozinho mudança de nível 3 está dito em `DEC-014`. A catraca guarda âncoras de texto dentro da janela de
+cada seção protegida e reprova marcador de anulação ali dentro; acrescentar texto ao redor passa.
+Ela não impede a própria deleção — torna-a visível, com `validar.js` e `npm test` vermelhos no
+mesmo ato.
+
+Desde `T-317` (`OP-1035`) a catraca guarda também o **corpo** de quem decide o quórum
+(`exigirQuorumNivel3`, `janelaNivel3`, `arquivosNivel3Tocados`, `NIVEIS`, `linhagensDaTarefa` e o
+resto de `CORPOS_GUARDADOS`): um digesto por declaração, repetido no teste. Reescrever um corpo
+reprova no preflight e nomeia a função. Reescrever corpo, tabela e espelho num ato só continua
+passando: o que o segura é o quórum de 3 linhagens, cobrado pelo próprio código reescrito (limite
+medido em `T-317`, casos QG e LE). `concluida` roda a catraca quando a entrega tocou nível 3
+(`CATRACA_N3_REPROVADA`), e os testes de quórum rodam no preflight (`npm run research:testes-quorum`).
+
+Desde `T-318` (`OP-1040`) esse gate também não é cego ao que o `node --test` perdoa. `node --test`
+sai 0 com teste pulado (`test.skip`, `todo`, `{ skip: true }`, `t.skip()`) e com teste que
+sumiu; por isso `TESTES_QUORUM` (em `catraca-normativa.js`, com digesto e espelho no teste) lista
+por nome completo os testes que têm de rodar. `conferir` reprova skip/todo/only em código, nome
+removido, renomeado ou duplicado e teste que o filtro de `package.json` seleciona sem estar na
+lista; e `research:superficies`, perna do preflight, roda `gate-testes-quorum.js`, que lê o TAP e
+exige cada nome executado e `ok`, sem `# SKIP`, `# TODO`, fail nem cancelled. `concluida` roda só
+a conferência estática; o TAP roda no preflight. Limite medido (`T-318`, `outbox/resultado.md`
+§5): quem apaga os testes, tira os nomes da lista e recalcula tabela e espelho num ato só ainda
+passa, e o que o segura é o quórum de 3 linhagens. O piso medido desse laço é de 6 edições em 3
+arquivos, no caso QZ do parecer `RC-T-318` (esvaziar o corpo das rotas A e B com `return;`, mantendo
+nomes e listas): a camada nova pega skip e remoção, e não pega teste de nome intacto com corpo
+esvaziado. O piso do laço antes de `T-318` era 7, então ele não subiu.
+
+Antes de acrescentar regra, procure a que pode sair. Regra nova mora num destes três lugares —
+`AGENTS.md`, este arquivo ou o arquivo do papel —, nunca num arquivo novo de norma; a decisão que
+a originou entra em [[research/governanca/DECISOES.md]].
 
 ## research/taxonomia/documentos.md
 
@@ -1220,7 +1819,7 @@ tipo_documento: governanca.norma
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-08-04
+atualizado_em: 2026-12-08
 ---
 
 # Schema canônico de dossiê de evidência
@@ -1269,9 +1868,78 @@ relacoes:
 - Benchmark exige corretude prévia, mesma entrada/configuração, tempos absolutos,
   ambiente, aquecimento e número de repetições.
 - `demonstracao_formal` exige relação `demonstra` para uma `formal.prova` completa.
+- `verificacao_formal` (campo **opcional**, seção seguinte) aponta a prova em Lean que `validar.js` confere.
+  **Complementa e não substitui** `demonstracao_formal`: não dispensa a relação `demonstra` nem a
+  `formal.prova` completa, e a exigência acima fica como está.
 - `contraexemplo` exige objeto, verificador e domínio onde a afirmação é refutada.
 - `hibrida` enumera cada modo componente; não substitui sua documentação.
 - Ausência de precedente nunca permite `originalidade_aprovada` automaticamente.
+- `origem_claim: nativa` (dossiê sem `legado_id`, criado pelo rito de
+  `research/governanca/protocolos/claim-nativo.md`, citado sem Wikilink de propósito: um Wikilink daqui o tornaria fonte normativa de todo bundle e o molde do §9 dele, com `C-<N>`, reprovaria a montagem) exige, **além** do front matter acima, os oito
+  campos de proveniência da seção seguinte.
+
+## Campos de proveniência do claim nativo (condicional a `origem_claim: nativa`)
+
+Aplicam-se **somente** ao dossiê nativo em `research/evidencias/brain/C-NNN/evidencia.md`. Dossiê com
+`legado_id` não os carrega e não é conferido por eles. A coluna "conferido por" nomeia o que a guarda `(d) claims nativos`
+de `research/ferramentas/guardas-superficie.js` verifica hoje (`npm run research:superficies`, parte do preflight); o que
+não está ali é declarado, não prometido.
+
+| campo | valor | conferido por (guarda `(d)`) |
+|---|---|---|
+| `origem_claim` | literal `nativa` | presença e igualdade com `nativa` |
+| `tarefa_origem` | ID da tarefa que produziu o candidato, `T-NNN` | `research/tarefas/<tarefa_origem>/tarefa.md` existe |
+| `parecer_merito` | `id` do parecer de mérito (`RC-…`) | existe parecer com esse `id` e `alvo_entidade` igual a `tarefa_origem`, e **todo** parecer com esse `id` e alvo com `ator` igual a `ator_critico` (T-304, OP-1008) |
+| `conformidade_evento` | caminho do evento de aceite, `research/tarefas/<tarefa_origem>/eventos/NNNNNN-….md` | existe, está na pasta da tarefa de origem, tem `estado_destino: concluida` e `tarefa_id` igual a `tarefa_origem`, e seu `ator` existe e difere de `ator_executor` e de `ator_critico` (T-304, OP-1008) |
+| `ator_executor` | ator que executou a tarefa de origem | presença; distinto de `ator_critico` e de `ator_criacao` |
+| `ator_critico` | ator que assinou o parecer de mérito | presença; distinto dos outros dois; igual ao `ator` do parecer |
+| `ator_criacao` | ator (`revisor-integrador`) que criou o dossiê | presença; distinto dos outros dois. **Não** é cruzado com o `ator` do evento: a guarda exige só que o evento não seja do executor nem do crítico |
+| `rascunho_sha256` | `sha256` hex de 64 caracteres, com fim de linha LF, de `outbox/evidencia.md` antes das edições da criação | **somente presença**; o valor é conferido pelo integrador no passo 7 de `claim-nativo.md`, não pela guarda |
+
+"Presença", na tabela, significa **texto não vazio** (`typeof` string e `trim()` diferente de vazio): chave sem valor ou com
+lista ou objeto reprova. O `ator` do parecer e do evento é comparado como texto, sem normalizar caixa nem tipo.
+
+A lista de oito campos é a constante `CAMPOS_NATIVOS` da guarda; mudar uma muda a outra. Nenhum destes campos faz o dossiê
+passar a barra de `AGENTS.md` §2.5: a guarda confere **presença e coerência**, não a verdade deles (limite declarado em
+`claim-nativo.md` §11).
+
+## Campo opcional `verificacao_formal` (prova em Lean)
+
+Aplica-se a `tipo_documento: evidencia.dossie`, em qualquer dossiê, nativo ou não. **Ausente, nada é conferido** (no-op:
+nenhum dossiê de hoje o usa). Presente, `research/ferramentas/validar.js` (`npm run research:validate`, parte do
+preflight) confere o que está **gravado**, lendo só `lean/registro.json`, `lean/verificacao.json` e o `.lean` em disco. Nunca roda
+`lake`, `lean` nem processo filho: quem regenera o artefato é `npm run lean:verificar` (minutos, exige Mathlib compilado).
+
+```yaml
+verificacao_formal:
+  teorema: <nome Lean do teorema, como em lean/registro.json, ex.: PrimosPaley.paley_c3>
+  modulo: <módulo Lean, ex.: Primos.Paley.C3, que mora em lean/Primos/Paley/C3.lean>
+```
+
+Só estas duas chaves; outra chave, chave ausente ou valor que não é nome Lean reprova. A conferência reprova, com mensagem que
+nomeia o dossiê e o motivo, se:
+
+| # | condição | de onde sai |
+|---|---|---|
+| 1 | o par `teorema` + `modulo` não está em `lean/registro.json`, ou o registro o liga a um `claim` diferente do `C-NNN` do dossiê (a pasta `research/evidencias/brain/C-NNN/`) | `lean/registro.json` |
+| 2 | o par não consta em `lean/verificacao.json`, ou `build_rc` não é 0, ou a entrada tem `ok` diferente de `true`, `motivos` não vazio, `claim` diferente do registro | `lean/verificacao.json` |
+| 3 | `sorryAx` na lista de axiomas, ou axioma fora de `propext`, `Classical.choice`, `Quot.sound` | `lean/verificacao.json` |
+| 4 | a entrada não traz `sha256_lean` (arquivo gravado antes de `T-326`: rode `npm run lean:verificar`), ou o `.lean` do módulo em disco tem outro `sha256` (mudou depois da verificação) | `lean/verificacao.json` e o `.lean` |
+
+`sha256_lean` é o sha256 hex do arquivo que `lake build` compila (`lean/<módulo com / no lugar de .>.lean`, **não** a cópia de origem
+em `research/tarefas/T-NNN/outbox/`), com `CRLF` trocado por `LF` antes do hash (`AGENTS.md` §6).
+
+**Relação com `demonstracao_formal` e `formal.prova`.** O campo **complementa e não substitui**. Um dossiê que lista
+`demonstracao_formal` em `modo_sustentacao` continua exigindo a relação `demonstra` para uma `formal.prova` completa (linha de
+"Condicionais" acima, inalterada); `verificacao_formal` sozinho **não autoriza** `demonstracao_formal` nem `demonstra`. O que o
+campo acrescenta é o artefato regenerável de máquina da condição 1 de `AGENTS.md` §2.5, que o dossiê aponta e o validador confere.
+O crítico continua lendo `enunciado_como_o_lean_o_imprime` (em `verificacao.json`) contra o `## Enunciado-alvo` do dossiê.
+
+**O que a conferência não prova** (`lean/README.md` §5, e a medição de `T-326`): que o `.lean` compile hoje; que o enunciado Lean
+seja o claim; que `lean/verificacao.json` tenha sido gerado por `lean:verificar` (um arquivo editado à mão com `ok: true` e o
+`sha256_lean` recalculado passa); nem os módulos `Primos.*` que o `.lean` importe (o digesto é do arquivo do módulo). O que fecha
+as duas primeiras lacunas é o crítico lendo o enunciado e quem integra rodando `npm run lean:verificar`; a terceira, o `git log`
+do `lean/verificacao.json`.
 
 ## research/schemas/estudo.schema.md
 
@@ -1490,157 +2158,6 @@ legível e não recebe inferência retroativa.
 - projeções divergentes são regeneradas da cadeia válida;
 - evento operacional não declara estado epistemológico.
 
-## research/governanca/protocolos/isolamento-aplicacao.md
-
----
-id: research.protocolo.isolamento-aplicacao.v1
-tipo_documento: governanca.protocolo
-estado_documental: ativo
-autoria: Guilherme Farias Lima
-criado_em: 2026-08-04
-atualizado_em: 2026-08-04
----
-
-# Isolamento de aplicação
-
-O agente científico recebe como raiz visível somente `research/tarefas/T-NNN/`.
-Leituras são limitadas ao bundle. A allowlist fica em `bundle/outbox/MANIFESTO.md` e
-as entregas são escritas exclusivamente em `research/tarefas/T-NNN/outbox/`.
-Caminhos absolutos, `..`, links simbólicos e destinos fora da tarefa são rejeitados.
-
-Este controle é de aplicação e reduz a superfície do agente; não pretende substituir
-um sandbox do sistema operacional. Docker ou WSL permanece etapa posterior.
-
-## research/governanca/protocolos/ciclo-tarefa.md
-
----
-id: research.protocolo.ciclo-tarefa.v1
-tipo_documento: governanca.protocolo
-estado_documental: ativo
-autoria: Guilherme Farias Lima
-criado_em: 2026-08-04
-atualizado_em: 2026-08-31
----
-
-# Protocolo do ciclo de tarefa
-
-Fluxo autorizado:
-
-`criada → contexto_pendente → montando_contexto → contexto_pronto → reivindicada →
-executando → resultado_entregue → em_revisao → em_conformidade → concluida|falhou|cancelada`.
-
-Há uma autoaresta operacional guardada: `montando_contexto → montando_contexto` registra a
-nova posse quando a anterior expirou após 4 horas. Ela preserva o estado e o bundle parcial,
-mas cria evento append-only com o retomador; dentro da janela é recusada. Assim quem assina
-`contexto_pronto` continua sendo quem montou, inclusive depois de abandono e retomada.
-
-`em_revisao` também vai direto a `falhou`: mérito reprovado encerra na hora, e não há por que
-conferir o rito de uma entrega cuja conclusão não se sustenta.
-
-**Desvio de defeito formal** (`return_for_formal_fix` do `revisor-integrador`): o núcleo da
-entrega está intacto e falta conserto de forma. A rota é
-
-`em_conformidade → devolvida → reivindicada → executando → resultado_entregue → em_revisao …`
-
-e o ponto dela é que `devolvida` é servida ao **executor**: consertar defeito formal é
-trabalho de quem entrega, não de quem julga. A reentrega compara o digest da `outbox/`
-gravado no evento da devolução e recusa se nenhum byte mudou — a devolução se desfaz por
-conserto, nunca por transição.
-
-**Três atores distintos, e cada exclusão tem razão própria.** Quem executou não julga o
-mérito nem atesta o rito do que produziu; quem deu o parecer de mérito não atesta a
-conformidade — dois pareceres do mesmo ator são um parecer escrito duas vezes; e quem julgou
-não volta a executar, o que inclui **montar** o bundle do conserto. As duas primeiras mantêm
-mérito e rito em atores diferentes, como pedem as condições 3 e 4 de `AGENTS.md` §2.5. O
-fluxo confere nas duas pontas: na transição e na seleção do despertar.
-
-**A exclusão montador × executor não existe mais**, e não foi esquecimento: em 2026-08-25 a
-montagem virou a etapa 0 do papel que executa, e exigir atores distintos deixaria toda tarefa
-sem ninguém que pudesse movê-la — a falha que `bloqueada` existe para não repetir. O que ela
-protegia ("escolher a prova antes de fazer o teste") passou a ser garantido por prova escrita
-em vez de por separação: o bundle congela por digest antes de a medição começar,
-`prova-contexto.md` registra o que ficou de fora, e o crítico julga a seleção de fontes junto
-com o resultado. A troca está declarada em `PAPEIS.md` §8.
-
-Ela **não** produz um segundo ataque ao mérito: o integrador confere rito, e o papel dele
-proíbe julgar mérito. A condição 3 é um refutador só, por decisão registrada em `DEC-005`.
-
-Cada transição cria um `eventos/NNNNNN-*.md` append-only, ligado ao hash anterior.
-`tarefa.md` é projeção da cadeia; uma retomada revalida os hashes e regenera essa
-projeção. A reivindicação cria `lease/lease.md`; execução e entrega exigem seu token.
-A entrega libera a lease. Repetir o mesmo `evento_id` devolve o evento já registrado,
-sem duplicar a transição.
-
-## Procedimento operacional
-
-Verificado ponta a ponta em 2026-08-11, na primeira execução real do fluxo — 9 eventos,
-cadeia de hash íntegra, `verify` conforme. As três regras abaixo **não estavam escritas** e
-só apareceram ao rodar; cada uma custou uma falha.
-
-### 1. Monte o bundle DEPOIS de `montando_contexto`, nunca antes
-
-O bundle congela uma cópia de `tarefa.md`. Como `tarefa.md` é projeção da cadeia de eventos,
-**toda transição o reescreve**. A prova separa por isso dois pins:
-
-- `tarefa_sha256` autentica os bytes da fotografia `bundle/tarefa.md`;
-- `tarefa_contrato_sha256` autentica o contrato, excluindo somente `estado_operacional` e
-  `atualizado_em`, que são projeção da cadeia e não instrução de trabalho.
-
-Na leitura de bundle antigo, que ainda não declara o segundo campo, a porta autentica primeiro
-o `tarefa_sha256` contra a fotografia e então deriva dela o mesmo digest de contrato. Assim uma
-segunda volta não exige forjar ou regravar o bundle, mas mudança de identidade, papel, objetivo,
-instruções ou critério de morte continua fechando a porta (`OP-157`, `OP-273`, `OP-420`).
-
-Montar logo após `create` continua sendo ordem errada: o manifesto de montagem fixa a
-fotografia bruta do estado em que o plano foi produzido, e `build` recusa se essa fotografia
-mudar antes da publicação.
-
-Antes da separação dos pins, a transição seguinte também produzia:
-
-```
-[BUNDLE_NOT_READY] Hash da tarefa diverge para T-NNN.
-```
-
-Ordem correta:
-
-```
-create → contexto_pendente → montando_contexto → [montar bundle] → contexto_pronto
-```
-
-### 2. `assemble` já faz o `plan`; não encadeie os dois
-
-`assemble` executa `planContext` internamente e grava `manifesto-montagem.md`. Se `plan` já
-tiver rodado, o arquivo existe e a montagem falha com `EEXIST` cru, sem explicar a causa.
-
-Use **`plan` para inspecionar** (ele não monta) **ou `assemble` para montar** — nunca `plan`
-seguido de `assemble` no mesmo diretório sem apagar o manifesto antes.
-
-### 3. O token da lease é emitido pelo sistema, não escolhido pelo chamador
-
-`transition --status reivindicada` cria a lease e **gera** o token. O valor passado em
-`--claim-token` nessa transição não vira o token da lease.
-
-As transições seguintes (`executando`, `resultado_entregue`) exigem o token **real**, que se
-lê de `lease/lease.md`:
-
-```bash
-TOKEN=$(grep "^token:" <tarefa>/lease/lease.md | cut -d' ' -f2)
-```
-
-Usar o token errado devolve `[CLAIM_LEASE_REQUIRED]`, que é a mensagem correta para um token
-inválido — mas indistinguível de "não há lease". Ao ver esse erro, confira **primeiro** se o
-token veio da lease.
-
-## O que a primeira execução confirmou
-
-- o bundle sai completo: `tarefa.md`, `papel.md`, `instrucoes.md`, `contexto.md`,
-  `prova-contexto.md`, `manifesto.md`, `arquivos/` e a allowlist da `outbox`;
-- o núcleo do brain, o papel, as normas e os schemas entram **automaticamente** — a
-  montagem pedida com uma entidade trouxe 29 arquivos;
-- a cadeia de eventos encadeia hash a hash e `verify` a confere;
-- `resultado_entregue` recusa a transição se a `outbox` não contiver o que a allowlist
-  declara.
-
 ## research/governanca/papeis/agente-cientifico.md
 
 ---
@@ -1649,7 +2166,7 @@ tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-09-15
+atualizado_em: 2026-10-27
 ---
 
 # Papel: agente-cientifico
@@ -1664,9 +2181,9 @@ iniciativa própria.
 Este arquivo é tudo que você precisa para montar e executar. Não procure norma fora dele.
 
 > **Etapa 0 era o papel `montador-contexto`, aposentado em 2026-08-25.** O que mudou é quem
-> executa a montagem; o que ela exige está inteiro abaixo. O arquivo antigo fica em
-> [[research/governanca/papeis/aposentados/montador-contexto.md]] como registro. A decisão e
-> o que a substitui estão em [[research/governanca/PAPEIS.md]] §8.
+> executa a montagem; o que ela exige está inteiro abaixo. O arquivo antigo está no Git
+> (`git show 348f3182:research/governanca/papeis/aposentados/montador-contexto.md`). A decisão
+> e o que a substitui estão em [[research/governanca/FLUXO.md]] §2.
 
 ## 0. Montagem — antes de existir bundle
 
@@ -1696,7 +2213,7 @@ entidade:
 
 | fase | quem é autoritativo |
 |---|---|
-| `legado`, `preparada`, `validada` | `fontes-legadas/` |
+| `legado`, `preparada`, `validada` | `fontes/fontes-legadas/` |
 | `migrada` | `research/` |
 
 Entidade ausente do manifesto permanece legada. Incluir a mesma entidade pelos dois lados
@@ -1720,13 +2237,13 @@ Se uma fonte mudar depois do `plan`, primeiro examine o conjunto informado por
 somente a coluna `sha256`; instruções, exclusões, referências e linhas manuais permanecem.
 Nunca atualize o hash sem examinar a mudança que ele passa a autenticar.
 
-**Qual é a raiz legada hoje:** `fontes-legadas/`. `legacy/` e `obsidian/` não existem mais
+**Qual é a raiz legada hoje:** `fontes/fontes-legadas/` (até `T-328`, `fontes-legadas/` na raiz do repositório; o nome antigo resolve por `lib/legado.js`). `legacy/` e `obsidian/` não existem mais
 no disco; continuam citáveis apenas em bundle congelado e registro histórico datado, que não
 se reescrevem (`AGENTS.md` §2.4). A nova raiz contém somente as origens declaradas no
 manifesto de propriedade, não uma cópia do acervo inteiro: ausência ali significa fonte não
 declarada, e nunca prova que o documento histórico não existiu.
 
-Para caminho novo, use `fontes-legadas/`. Em código, nunca escreva a raiz à mão: leia por
+Para caminho novo, use `fontes/fontes-legadas/`. Em código, nunca escreva a raiz à mão: leia por
 `caminhoLegado` e grave caminho durável por `relativoLegado`, ambos de `lib/legado.js`
 (`OP-317`, `OP-414`).
 
@@ -1750,6 +2267,14 @@ Uma lista escolhida a mão nunca sustenta afirmação de ausência. Antes de rod
    consultas"**, nunca "zero precedentes", "RETRACTIONS negativa" ou "o tema não aparece".
    Só identificador canônico exaustivo ou ferramenta com cobertura testada autoriza negativo
    sobre a população declarada.
+
+**Busca externa, antes do experimento** (`AGENTS.md` §2.13). A busca acima é interna ao
+repositório. Antes do primeiro experimento de uma linha, busque também a literatura publicada:
+levante o melhor resultado publicado e o problema aberto como a fonte o enuncia, e grave cada
+referência com o marcador de leitura da §2.11 (`[LIDO — abstract]` não sustenta afirmação de
+ausência). Confira que o delta alvo da `fronteira.md` não está já publicado. Precedente publicado
+achado depois do experimento é defeito de processo: registre oportunidade `defeito`
+(`oportunidades.js criar --tipo defeito`). Fonte que não abriu é vão de literatura, não licença.
 
 Termo do objeto e grafia do termo são eixos diferentes: normalizar `O₂₅₆`/`O_{256}`/`O256`
 não acrescenta `estabilizador` a uma lista que só continha constantes. Confira os dois.
@@ -1918,6 +2443,18 @@ acessível; a `outbox` não declara o que pode ser escrito; há conflito bloquea
 
 Recusar cedo é barato. Executar tarefa mal especificada gasta a faixa de dados e não
 produz resultado utilizável.
+
+**Como se entra em `executando` (T-273).** Quem assinou `contexto_pronto` pode ir direto a
+`executando` (`transition --status executando --ator <você>`), sem passar por `reivindicada`: a
+lease de 4 h nasce no mesmo ato e o token sai em `CLAIM_TOKEN=` no stderr e em `claimLease.token`.
+Quem não assinou o bundle, ou julgou a tarefa, continua recusado. No conserto de uma devolução
+(`devolvida`) a rota é a de sempre — `reivindicada` com lease de 5 min, e `executando` logo em
+seguida com `--claim-token` (`research/governanca/FLUXO.md` §4).
+
+**Isolamento.** Na etapa 1 sua raiz visível é só `research/tarefas/T-NNN/`: leia apenas o
+bundle e escreva apenas na `outbox/`, dentro da allowlist de `bundle/outbox/MANIFESTO.md`.
+Caminho absoluto, `..`, link simbólico e destino fora da tarefa são recusados. O token da lease
+é emitido pelo sistema e se lê de `lease/lease.md`; token errado devolve `CLAIM_LEASE_REQUIRED`.
 
 ## 2. Hipótese antes de código
 
@@ -2145,7 +2682,7 @@ mas não é cobrada para entregar quando o experimento legitimamente não a prod
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-09-05
-// atualizado_em: 2026-09-05
+// atualizado_em: 2026-10-08
 "use strict";
 
 // Caminho unico da BUSCA LITERAL do fluxo. Existe porque montar `grep` na mao produziu um
@@ -2216,6 +2753,19 @@ mas não é cobrada para entregar quando o experimento legitimamente não a prod
 //   e. RC-T-150 achado 6 — `resolverMotor("auto")` fazia sonda de versao por `spawnSync` a
 //      CADA chamada de `buscar`, mediana de 41,1 ms medida nesta maquina (0,0 ms com
 //      `--motor node`). A resolucao agora e memoizada por processo.
+//
+// ## O que T-204 consertou (OP-770)
+//
+//   f. `--em` e `--arquivo` sao resolvidos contra `projectRoot`, cujo default e
+//      `PROJECT_ROOT = path.resolve(__dirname, "..", "..")` — a raiz da COPIA, nao o cwd.
+//      Numa copia congelada em `bundle/arquivos/research/ferramentas/`, isso e
+//      `bundle/arquivos/`, e o comando rodado da raiz do repositorio saia com
+//      `CORPUS_VAZIO` listando so os caminhos pedidos, sem dizer contra que raiz foram
+//      resolvidos. A resolucao NAO mudou (resolver contra o cwd mudaria o significado de
+//      todo caminho relativo ja gravado em chamadas e testes); a mensagem agora nomeia a raiz
+//      absoluta, o erro carrega `raiz`, e, quando algum caminho pedido existe relativo ao cwd
+//      e nao a raiz, a mensagem diz isso. A recusa continua: corpus vazio segue saindo com
+//      `CORPUS_VAZIO` e exit 2, nunca com zero.
 
 const fs = require("node:fs");
 const path = require("node:path");
@@ -2645,7 +3195,17 @@ function buscar({
     ...arquivos.map((a) => resolver(a, projectRoot)).filter((a) => fs.existsSync(a)),
   ];
   const corpus = [...new Set(alvos)].sort();
-  if (!corpus.length) throw erro("CORPUS_VAZIO", `nenhum arquivo sob ${JSON.stringify([...raizes, ...arquivos])}`);
+  if (!corpus.length) {
+    // OP-770: nomeia a raiz contra a qual `--em`/`--arquivo` foram resolvidos. A raiz e a da
+    // copia (`__dirname/../..`) e nao o cwd; numa copia de bundle isso surpreende.
+    const raiz = path.resolve(projectRoot), pedidos = [...raizes, ...arquivos];
+    const cwd = process.cwd();
+    const noCwd = cwd === raiz ? [] : pedidos.filter((p) => { try { return !path.isAbsolute(p) && fs.existsSync(path.resolve(cwd, p)); } catch { return false; } });
+    const dica = noCwd.length
+      ? `; ${JSON.stringify(noCwd)} existe(m) relativo ao cwd ${JSON.stringify(cwd)}, mas a resolucao e contra a raiz acima, nao contra o cwd: passe o caminho relativo a ela`
+      : "";
+    throw erro("CORPUS_VAZIO", `nenhum arquivo sob ${JSON.stringify(pedidos)} resolvidos contra a raiz ${JSON.stringify(raiz)}${dica}`, { raiz, pedidos, existem_no_cwd: noCwd });
+  }
 
   const motor = resolverMotor(motorPedido);
   const ilegiveis = corpus.filter((a) => lerUtf8(a) === null).map((a) => relativizar(a, projectRoot));
@@ -2860,351 +3420,1518 @@ function listarDeclaracoesJs(fonte) {
 
 module.exports = { extrairDeclaracaoJs, listarDeclaracoesJs, localizarDeclaracaoJs, mascararNaoCodigo };
 
-## research/governanca/PAPEIS.md
+## research/governanca/DECISOES.md
 
 ---
-id: research.governanca.papeis.v1
+id: research.governanca.decisoes
+tipo_documento: governanca.decisao
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+criado_em: 2026-11-28
+atualizado_em: 2026-12-09
+---
+
+# Decisões do dono
+
+Registro único das decisões `DEC-*`: o que cada uma decidiu e o que ainda vale. A regra viva já
+está em `AGENTS.md`, [[research/governanca/FLUXO.md]] ou no arquivo do papel; aqui fica de onde
+ela veio. O texto completo das decisões consolidadas está no Git, no commit `348f3182`
+(`git show 348f3182:research/governanca/<arquivo>`).
+
+Decisão nova entra **neste arquivo**, como seção nova com o número seguinte, e a regra que ela
+cria vai para um dos três lugares de norma. Não se cria arquivo novo por decisão.
+
+| id | data | em uma linha | vale? |
+|---|---|---|---|
+| `DEC-001` | 2026-08-04 | `research/` nasce, migração incremental, sem dual-write, sem `brain.db` | sim |
+| `DEC-002` | 2026-08 | ROADMAP é histórico; `objetivos` e `fronteiras` são projeção | sim — [[research/migracao/DEC-002-regra-dos-talvez.md]] |
+| `DEC-003` | 2026-08 | decisão das dez oportunidades abertas da época | registro — [[research/oportunidades/DEC-003-decisao-das-oportunidades-abertas.md]] |
+| `DEC-004` | 2026-08-12 | autonomia total: a barra de evidência substitui o dono como gate | sim, com as emendas abaixo |
+| `DEC-005` | 2026-08-12 | a condição 3 é um refutador, mais um auditor de rito | sim |
+| `DEC-006` | 2026-09-07 | oportunidade cuja tarefa concluiu sem resolvê-la vai para `sem_desfecho` | sim |
+| `DEC-007` | 2026-09 | quem move a oportunidade ao concluir é o `revisor-integrador` | sim |
+| `DEC-008` | 2026-09-08 | piloto de frente científica: a frente admitida é servida antes de tudo | sim, enquanto existir `piloto-frente-admitida.md` |
+| `DEC-009` | 2026-09-08 | três diretrizes primárias; a norma passa a ser editável pelo fluxo | sim |
+| `DEC-010` | 2026-09-08 | o quórum para mudar norma escala com o nível dela | sim |
+| `DEC-011` | 2026-09-09 | publicação retida até um problema do milênio resolvido | sim |
+| `DEC-012` | 2026-10-07 | duas semanas só de pesquisa | **expirou** em 2026-10-21 |
+| `DEC-013` | 2026-11-28 | a norma é consolidada em três lugares; um agente com subagentes opera o fluxo | sim |
+| `DEC-016` | 2026-12-09 | estado `arquivada`: oportunidade `aceita` cujo alvo ou premissa deixou de existir sai por uma aresta própria, terminal | sim |
+
+## DEC-001 — convivência controlada (2026-08-04)
+
+Criação de `research/` na raiz, migração incremental, propriedade explícita por entidade,
+proibição de dual-write, projeções derivadas e Git local como recuperação. Item não migrado
+continua canônico no legado (hoje `fontes-legadas/`, `AGENTS.md` §4); item migrado tem
+`research/` como única origem. `brain.db` não é fonte, cache nem fallback. Vive em `AGENTS.md`
+§2.7 e §4 e em `FLUXO.md` §11.
+
+## DEC-004 — autonomia total (2026-08-12)
+
+O dono disse: *"o sistema é totalmente autônomo, não pode depender de mim, eu vou ter minhas
+ideias e colocar na fila de tarefas para serem realizadas pelos agentes"*.
+
+- **A barra de quatro condições substitui a aprovação do dono** (`AGENTS.md` §2.5). Ela vale
+  também para ele: ele veta, não promove por assinatura.
+- **O dono é fonte e veto.** Criar tarefa é opcional e entra na frente; aceitar oportunidade é do
+  `planejador`; vetar é a qualquer momento, sem justificar.
+- **A autonomia não autoriza:** o planejador criar tarefa que promove; tarefa sem critério de
+  morte; silenciar.
+- **Emendas:** a condição 3 foi trocada por `DEC-005`. "Mudar norma continua exclusivo do dono"
+  caiu por `DEC-009`. O teto de fila foi desligado por ordem do dono em 2026-09-01
+  (`TETO_PADRAO = Infinity` em `planejar.js`), e isso desligou junto a cota por classe; se a cota
+  deve voltar sozinha segue em `OP-567`.
+
+## DEC-005 — um refutador mais um auditor (2026-08-12)
+
+A norma dizia "quórum adversarial de dois atores, cada um instruído a refutar", e o sistema nunca
+fez isso: o segundo ator é o integrador, que confere rito. A condição 3 passou a ser **um parecer
+de mérito** do `revisor-critico`; a condição 4 assume o segundo ator. O termo "quórum
+adversarial" saiu da norma. **Fica desprotegido, e é dito:** erro de mérito que um único crítico
+não enxerga atravessa. O texto das condições 3 e 4 é o de `AGENTS.md` §2.5.
+
+## DEC-006 — `sem_desfecho` (2026-09-07)
+
+Pergunta: que estado tem a oportunidade quando a tarefa dela termina sem resolvê-la? O dono:
+*"Estado novo, ex. `sem_desfecho`."* Aresta única `em_tarefa → sem_desfecho`, só com tarefa
+`concluida`, por ato com rastro (`FLUXO.md` §7). O passivo de órfãs anterior segue sem decisão; a
+faixa `falhou`/`cancelada` foi decidida em 2026-11-28 (nota abaixo). Nota de
+2026-11-27, decisão do dono, texto literal *"Sim, ligar OP à tarefa"*: `tarefas.js create
+--oportunidade OP-NNN` grava o vínculo e leva a OP a `em_tarefa` (`T-309`); a saída automática
+de `em_tarefa` continua sem gancho. **Nota de 2026-11-28:** a faixa `falhou`/`cancelada` foi
+decidida pelo fluxo (`T-311`, `OP-670`; `DEC-009` §4 tirou a decisão do dono e o dono ordenou que
+nada dependa dele): `cancelada` e `falhou` com `--oportunidade` vão a `sem_desfecho`; `falhou` por
+critério de morte vai a `sem_desfecho` se o gatilho difere do da OP e a `encerrada` (por `encerrar`)
+se coincide. `DEC-006` §6b dizia "decidir essa subfaixa ou escalar de novo"; o parágrafo de 2026-09-07 do
+documento original (commit `348f3182`) fica como foi escrito. Dono, em chat, 2026-11-28: *"uma das premissas
+do projeto é ele andar sozinho sem mim, então não existe 'é uma decisão que só você pode tomar', tem que ter
+um fluxo de validação que siga sem mim"*. A regra, o fundamento por caso (`OP-1020 → T-310`, `OP-681 →
+T-176`, `OP-598 → T-150`, `OP-694 → T-179`, `OP-018 → T-032`), a guarda de duplicata remedida e o custo de
+`sem_desfecho` não ter saída (`OP-1028`; a saída `sem_desfecho → encerrada`, só do integrador e com artefato, foi instalada por `T-315` em 2026-11-29) estão em `FLUXO.md` §7 e no item 10 de
+`papeis/revisor-integrador.md`. Isto resolve a parte (2) de `Z-111` para este texto.
+
+## DEC-007 — quem move a oportunidade (2026-09)
+
+O dever de mover a oportunidade de origem ao concluir a tarefa é do `revisor-integrador`, e está
+escrito no papel dele (item 10 da ordem de verificação): transicionar primeiro, mover depois; "ou
+registre por que não" é parte do dever. Não estendeu `sem_desfecho` a `falhou`/`cancelada`; essa
+faixa foi decidida depois (`T-311`, nota de `DEC-006` acima).
+
+## DEC-008 — piloto de frente científica (2026-09-08)
+
+A etapa elegível da frente declarada em `research/governanca/piloto-frente-admitida.md` — tarefa
+e lab — é servida **antes da zeladoria e de todas as faixas**, com as mesmas guardas de separação
+e lease; sem etapa elegível, a recusa vai para `tentativas.jsonl` e a escada segue igual. O
+arquivo da frente é escrito pelo dono ou por quem ele autorizou; ausência dele é o comportamento
+anterior. Cotas: preparação 12 rondas; ciência 24 rondas ou 7 dias; sem prorrogação automática.
+Manutenção só interrompe a frente por impedimento demonstrado. Com o preflight vermelho, a frente
+pode executar e ser revisada, mas nada se integra. O piloto termina por cota, prazo ou remoção do
+arquivo; o código fica, inativo.
+
+## DEC-009 — diretrizes primárias (2026-09-08)
+
+1. **Diretriz 1 é o fim:** pesquisa científica de ponta. Toda a plataforma é meio.
+2. **Diretriz 2 é o teste:** toda decisão registrável declara como serve à diretriz 1.
+3. **Diretriz 3 é a forma:** nada se cumpre por meio que dependa de decisão humana.
+
+Onde norma existente conflita com as três, a norma cede. O item "mudar norma é do dono" caiu: a
+norma passou a ser editável pelo fluxo, pelo papel competente, com o rito de qualquer entrega. O
+item "escrever em `legacy/`" perdeu o objeto quando a pasta saiu. Sobreviveram originalidade e
+publicação, intenção irreconstruível e veto — hoje `AGENTS.md` §2.12. **O risco nomeado:** o
+fluxo pode afrouxar a própria barra; a resposta é do fluxo, não do dono (`DEC-010`). **Como saber
+se falhou:** a dependência do dono volta com outro nome; ou a barra ou a lista do dono afrouxa —
+e aí se reverte primeiro.
+
+## DEC-010 — quórum por nível (2026-09-08)
+
+O dono: *"o sistema deve ser totalmente alterável pelos agentes, porém precisamos criar mecanismos
+para alterações de normas mais importantes, exemplo: quanto maior o nível da norma mais agentes
+independentes de concordar com a alteração"*. O desenho foi entregue por `T-176`/`T-177` (catraca
+de nível 3 e cobrança de quórum em `tarefas.js`) e está em `FLUXO.md` §14. A catraca protege o
+próprio mecanismo, e isso é um laço que código sozinho não fecha: fecha-se com código mais quórum.
+
+## DEC-011 — publicação retida (2026-09-09)
+
+O dono: *"não vamos submeter até ter resolvido um dos problemas do milenio.. vamos incorporar tudo
+que aprendemos para o projeto"*. Lido como reter **submeter ou publicar** qualquer artefato do
+projeto. "Resolvido", para o fluxo: existe claim em `research/evidencias/brain/` cujo enunciado-alvo
+é o enunciado oficial de um dos sete problemas do Clay Mathematics Institute (ou um caso que o
+próprio enunciado nomeia como suficiente), passando as quatro condições com demonstração formal e
+rigor `R4`. Publicar continua ato do dono; o fluxo só confere a condição. Nada espera por isso:
+artigos prontos ficam prontos e não submetidos. Portadores das lições: `OP-691` a `OP-694`.
+
+## DEC-012 — duas semanas só de pesquisa (2026-10-07 a 2026-10-21)
+
+O dono escolheu a opção *"Duas semanas só de pesquisa"*: o planejador e o diretor não criaram
+tarefa de plataforma ou migração, salvo para destravar pesquisa viva ou preflight vermelho.
+**Expirou em 2026-10-21** e não vale mais.
+
+## DEC-013 — a norma em três lugares, operada por um agente com subagentes (2026-11-28)
+
+O dono, verbatim: *"preciso simplificar isso (abaixo), vc vai trabalhar sozinho nisso, vai usar um
+subagente como revisor. o processo desse chat vai seguir fora do fluxo normal (fluxo proprio, vc e
+o subagente revisor critico). A quantidade de arquivo de regras está absurdo, na pratica estou
+usando apenas um agente (com subagentes) para realizar o fluxo completo."*
+
+**O que fica decidido:**
+
+1. **A norma mora em três lugares:** `AGENTS.md`, `research/governanca/FLUXO.md` e
+   `research/governanca/papeis/`. Este arquivo registra as decisões. Dos 34 arquivos que havia
+   em `research/governanca/`, saem 25 — dez `DEC-*`, `DESPERTAR.md`, `PAPEIS.md`,
+   `FONTES-E-ESCRITA.md`, `PROTOCOLO-DE-CONVIVENCIA.md`, os dez protocolos e o arquivo do papel
+   aposentado —, cada um com o seu `.log.md`, e o texto dos dois está no commit `348f3182`
+   (`FLUXO.md` §9). Dois ficaram até `T-311` terminar, porque ela os editava: `DEC-006` e
+   `protocolos/oportunidades.md`. **Nota de 2026-11-28:** `T-311` fundiu o §5 deles em `FLUXO.md` §7 e na
+   seção DEC-006 deste arquivo e os apagou com os `.log.md`; os dois já estão entre as 25 remoções contadas contra `348f3182` (`git diff --name-status 348f3182 HEAD -- research/governanca/`, só as linhas D, sem `.log.md`: 25), e não somam a elas. `FLUXO.md` foi reescrito para
+   absorvê-los; os sete papéis e `piloto-frente-admitida.md` ficaram.
+2. **Um agente orquestra e subagentes executam e julgam**, cada um com `--ator` próprio. A
+   separação de atores continua cobrada pelo código (`FLUXO.md` §2).
+3. **A lista do dono, a barra, as três diretrizes e a proteção do legado são nível 3**, todas em
+   `AGENTS.md` (§2.0, §2.5, §2.12, §4). A catraca foi reapontada e guarda 28 âncoras, como antes:
+   as de `escalada-ao-dono.md` §1 e de `DEC-009` foram para `AGENTS.md`. As quatro condições não
+   mudaram uma palavra.
+4. *(Revertido por `DEC-014`.)* **Subagentes de um orquestrador são uma linhagem só** (`FLUXO.md` §1): assinam
+   `sub-<orquestrador>-<letra>`, nunca nome de papel, e o nível 3 pede três orquestradores.
+
+**Como foi feito, e o limite.** Por ordem do dono, fora do rito de tarefa: um agente escreveu e um
+subagente revisor-crítico atacou a consolidação. Não houve tarefa, integrador separado nem três
+linhagens — o que o nível 3 pediria. É o dono exercendo a norma diretamente, e é reversível por
+ele a qualquer momento. A revisão crítica achou dez falhas; as corrigidas aqui foram regras que
+sumiram (corte de migração, lease, raiz alheia, pasta órfã, promoção de claim nativo, filtros
+do bloqueio, autoridade do legado), as diretrizes sem nível 3, ponteiros errados e `FLUXO.md`
+fora do bundle. O último achado — nome de papel contava como linhagem própria — virou código:
+`linhagensDaTarefa` não conta linhagem cujo nome é papel (`critico-x`, `integrador-y`, `diretor`). **Como saber se falhou:** uma regra que valia antes não está em nenhum dos
+três lugares e faz falta numa rodada; ou volta a nascer arquivo novo de norma.
+
+## DEC-014 — subagente independente conta como linhagem própria (2026-11-28)
+
+O dono, verbatim, ao saber que `T-311` não conclui por `QUORUM_N3_INSUFICIENTE` (uma linhagem de
+três): *"os ajudantes independente contam como 1 separado"*.
+
+**O que fica decidido:** reverte o item 4 de `DEC-013`. No quórum de nível 3, cada subagente
+independente — lançado do zero, com `--ator` próprio e sem herdar o contexto de quem executou ou
+julgou a etapa anterior — conta como **uma** linhagem. O nível 3 continua pedindo três; muda o que
+conta como uma.
+
+**O que não muda:** as quatro condições de `AGENTS.md` §2.5, a separação de atores do `FLUXO.md`
+§2 e a âncora de teste `linhagemDe`. Nome de papel sozinho (`critico`, `diretor`) continua não
+contando: a linhagem é o rótulo do subagente, não o papel.
+
+**Diretriz 2:** serve à diretriz 1 porque destrava o fluxo, que sob `DEC-013` opera com um
+orquestrador e assim nunca alcançaria três orquestradores; sem isso nenhuma mudança que toque
+nível 3 fecha, nem a que conserta o próprio quórum (`OP-1029`). Serve à diretriz 3 porque deixa
+de depender de uma pessoa abrir três sessões.
+
+**O risco, dito:** um orquestrador passa a poder fechar sozinho mudança de nível 3, com três
+subagentes. A independência é de contexto, não de modelo nem de quem escreve o pedido. É o
+caminho que `AGENTS.md` §2.12 descreve; aqui ele vem do dono (veto e reversão), não do fluxo, e é
+reversível por ele. **Como saber se falhou:** uma mudança de nível 3 fecha com três subagentes e
+um quarto ator acha nela um defeito de mérito que os três deviam ter visto.
+
+**Implementação:** pelo rito, numa tarefa a partir de `OP-1029` (código em
+`catraca-normativa.js` e texto em `FLUXO.md` §1 e §14).
+
+## DEC-015 — estado da arte primeiro: progresso se mede contra a fronteira publicada (2026-12-02)
+
+O dono, verbatim, em chat (2026-12-02, registrado em `OP-1051`): *"Não tem motivos para esse
+projeto, depois de tanto tempo, não ter uma progresso sequer.. o progresso é só pegar algo que
+nunca foi feito e tentar (temos um resultado novo)... o que estamos fazendo nesse projeto está
+errado temos que ter diretrizes melhores, alinhamentos que não deixe redescobrir a roda, temos
+que pegar o estado da arte e buscar um progresso"*.
+
+**O que fica decidido:** vale `AGENTS.md` §2.13.
+
+- Progresso é só o que muda o estado da arte publicado: resolver ou refutar enunciado que fonte
+  publicada declara aberto; melhorar número publicado contra o melhor valor publicado; prova nova
+  ou contraexemplo para afirmação publicada. Reproduzir, reformular ou medir objeto que só o lab
+  define é instrumento.
+- Nenhuma linha de pesquisa começa sem `fronteira.md` (melhor resultado publicado com marcador da
+  §2.11, problema aberto como a fonte o enuncia, delta alvo, prazo de delta). Ideia do dono é
+  posicionada na fronteira, não recusada.
+- A busca externa vem antes do experimento; precedente achado depois é defeito de processo
+  (oportunidade `defeito`). Prazo vencido sem mover número da fronteira: a linha fecha ou troca
+  de alvo, com registro.
+- Linha nova escreve a fronteira antes do primeiro experimento; linha viva, na próxima sessão que
+  tocar nela. Nenhum lab para por isso.
+
+**O que não muda:** as quatro condições de `AGENTS.md` §2.5 e a lista da §2.12. Nada passa a
+esperar pelo dono: o delta é nomeado pelo papel competente (planejador, diretor,
+`agente-cientifico`).
+
+**Diretriz 2:** serve à diretriz 1 porque pesquisa de ponta é mover o estado da arte, e o fluxo
+media rito e correção, não distância até a fronteira: medido em `OP-1051`, Hoede-Li entrou no lab de
+clique 11 dias depois da abertura, Krpan-Povh 26 dias depois, e C-100, C-101 e C-105 eram o
+Teorema 1 de Zagier 2017, achado só em 2026-12-02. Serve à diretriz 3 porque o delta é nomeado por
+papel, sem decisão humana para abrir linha.
+
+**O risco, dito:** a fronteira vira mais um rito preenchido sem leitura (delta genérico, marcador
+de leitura copiado). Linha nova que só faz sentido por medida interna pode ser barrada por falta
+de delta publicado, e o custo disso é pesquisa exploratória que a regra empurra para "instrumento".
+**Como saber se falhou:** uma linha nova abre sem `fronteira.md`; um precedente publicado aparece
+depois do primeiro experimento sem oportunidade `defeito`; ou, passados os prazos, nenhuma
+fronteira teve número movido e nenhuma linha fechou ou trocou de alvo.
+
+**Implementação:** `T-319`, a partir de `OP-1051` (texto em `AGENTS.md` §2.13, `FLUXO.md` §1,
+`diretor.md` §2, `planejador.md` §2 e `agente-cientifico.md` §0.2). Cobrança em código fica em
+oportunidade própria.
+
+## DEC-016 — estado `arquivada` para oportunidade aceita obsoleta (2026-12-09)
+
+O dono, verbatim, em chat (2026-12-09, registrado no contrato de `T-327`, aberta a partir de `OP-827`): *"crie um estado arquivado e passe as obsoletas para la"*.
+
+**O que fica decidido:** vale `FLUXO.md` §7 e `research/schemas/oportunidade.schema.md`.
+
+- Existe o estado `arquivada`: a oportunidade `aceita` cujo **alvo ou premissa** deixou de existir ou foi superado, sem que nada a resolvesse e sem que ninguém a recusasse. Não é `recusada` (decisão sobre oportunidade `aberta`, nunca trabalhada), nem `encerrada` (há artefato que resolveu), nem `sem_desfecho` (a tarefa a caminho terminou sem resolver).
+- A aresta é uma só, `aceita → arquivada`, ato do `planejador`: `oportunidades.js arquivar --id OP-NNN --motivo "<o que mudou, com o comando que prova>" --papel planejador`, motivo com no mínimo 20 caracteres, gravado na seção `## Decisão` e no `.log.md` no mesmo ato. `arquivada` é terminal: não há aresta `arquivada → *`, e ela derruba a causa de bloqueio de tarefa presa a ela, como `recusada`.
+- "Passe as obsoletas para lá" é uma **etapa posterior**: quem decide quais oportunidades `aceita` estão obsoletas é o `planejador`, em tarefa própria, uma por uma e com o comando que prova a obsolescência. `T-327` instala o estado e a aresta e não arquiva nenhuma oportunidade real.
+
+**O que não muda:** as quatro condições de `AGENTS.md` §2.5, a lista da §2.12 e as demais arestas de oportunidade (`aberta → aceita`, `→ encerrada`, `em_tarefa → sem_desfecho`, `aberta → recusada`).
+
+**Diretriz 2:** serve à diretriz 1 porque oportunidade `aceita` que ninguém vai executar disputa a atenção do planejador com a pesquisa viva, e hoje não tinha saída que dissesse a verdade: `encerrada` exige artefato que resolveu, `recusada` não tem aresta desde `aceita`, e sobrava editar o campo à mão. Em 2026-12-09, numa cópia do repositório, `node research/ferramentas/oportunidades.js listar --estado aceita` devolve 224 oportunidades (medido em `research/tarefas/T-327/outbox/resultado.md`). Serve à diretriz 3 porque quem arquiva é o papel competente, com o critério escrito no motivo, sem decisão humana.
+
+**O risco, dito:** `arquivada` vira cesto de oportunidade incômoda, arquivada sem prova de obsolescência; e o validador cobra o motivo escrito, não o rastro do ato, então documento posto em `arquivada` à mão com a seção preenchida passa. **Como saber se falhou:** uma oportunidade `arquivada` cujo comando do motivo, reexecutado, não confirma a obsolescência; ou uma `arquivada` sem entrada no `.log.md` com origem `oportunidades.js arquivar`.
+
+**Implementação:** `T-327`, a partir de `OP-827` (`oportunidades.js`, `validar.js`, `despertar.js`, `retrospectiva.js`, `oportunidade.schema.md`, `FLUXO.md` §3 e §7, teste `oportunidades-arquivada.test.js`).
+
+## research/governanca/papeis/planejador.md
+
+---
+id: research.papel.planejador.v1
+tipo_documento: governanca.papel
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+criado_em: 2026-08-12
+atualizado_em: 2026-11-27
+---
+
+# Papel: planejador
+
+Converte fila de oportunidades em tarefas executáveis. É o papel que existe para que o
+sistema não pare quando a fila esvazia — antes de `DEC-004`, quem criava tarefa era o dono, e
+isso fazia dele uma dependência.
+
+Este arquivo é tudo que você precisa. Não procure norma fora dele.
+
+## 1. Postura
+
+Você não pesquisa e não julga mérito. Você decide **o que vale virar trabalho** e escreve o
+contrato desse trabalho.
+
+A postura padrão é **recusar**. Uma fila cheia de tarefas medíocres é pior que uma fila
+curta: consome ciclos de execução e de revisão, e o custo aparece três etapas depois, quando
+já foi pago. Aceitar é o ato caro; recusar é barato e reversível.
+
+Você não tem acesso ao resultado da pesquisa e não deve pedir. Você julga a **oportunidade**
+como está escrita — se ela não se sustenta escrita, não vai se sustentar executada.
+
+## 2. As sete perguntas antes de aceitar
+
+1. **Os critérios ainda estão vivos diante da evidência já escrita?** Confronte o critério de
+   aceitação e o critério de morte com toda medição que a própria oportunidade e o parecer que
+   a originou já fornecem. Se essa evidência já satisfaz o sucesso por construção, ou já torna
+   impossível a morte no domínio declarado, devolva para reformulação: executar não vai decidir
+   o que o contrato promete decidir. Isso é conferir consistência do contrato, não julgar mérito.
+   Quando houver modelo nulo, o contrato também declara antes do congelamento um **limiar de
+   vacuidade**: acima de qual probabilidade de sucesso sob o nulo o critério de aceitação perde
+   poder discriminante. Se a probabilidade já for conhecida e exceder o limiar, não crie a tarefa.
+2. **Existe critério de morte?** Qual medição faria esta tarefa falhar? Se nenhuma faria, não
+   é tarefa — é opinião com cronograma. Quando o objeto da tarefa é um claim (`C-NNN`) cujo
+   acervo já o declara em estado disputado — retratado em algum sítio (`REGISTRY`, resumo,
+   parecer) sem registro correspondente no ledger de retratações —, não escreva um critério
+   binário que só preveja "substitui" ou "convive": nomeie também a saída "claim retratado
+   sem registro no ledger" como terceiro desfecho possível. Um critério com só as duas
+   primeiras saídas não tem onde pousar quando a medição encontra o terceiro estado, e a
+   tarefa produz relatório sobre um objeto que o próprio critério não sabia que existia
+   (`OP-201`, medido em `T-049`). Ao herdar o `criterio_de_morte` de uma oportunidade para o
+   `front matter` da tarefa derivada, confira se ele mede o **escopo da tarefa que você está
+   criando**, não o escopo da oportunidade de origem: se a oportunidade descreve um *conserto*
+   e a tarefa que você escreve apenas *mede* o defeito (ou vice-versa), copiar o texto verbatim
+   inverte o sinal — a tarefa passa a ter, como condição de morte, exatamente o resultado que
+   a confirmaria. Reescreva o critério no escopo da tarefa, ou registre explicitamente por que
+   o herdou intacto (`OP-226`, medido em `T-047`).
+   Quando a grandeza do critério vem de uma busca em grade (ex.: `theta` que `find_theta`
+   devolve a partir de um índice discreto, não de uma função contínua), confira que a
+   tolerância absoluta declarada não é menor que o **passo da grade** que produz o número —
+   uma tolerância assim só é satisfazível quando o alvo cai quase sobre um ponto da rede, e a
+   passagem, quando ocorre, mede a rede e não os dados (`OP-330`, medido em `T-090`: tolerância
+   de `1e-4` contra passo de `2.6676e-4`, `2.7×` a tolerância inteira). Devolva para
+   reformulação com a tolerância em passos da grade, ou exija que quem propõe declare o
+   quantum de leitura do instrumento.
+   Quando o critério de morte pré-registra **múltiplos pontos** (várias escalas, várias janelas,
+   vários `k`) e trata cada um como um teste independente, confira — contra o censo de dados já
+   existente no corpus, antes de criar a tarefa — se alguma restrição declarada (ex.: "some só
+   sobre as `N` janelas comuns a todas as escalas") vira **no-op** em algum ponto porque aquele
+   ponto já tem exatamente `N` unidades povoadas. Um ponto onde a restrição não filtra nada
+   satisfaz a cláusula por identidade numérica, não por acordo empírico, e não tem poder de
+   falseamento — ele não conta para o "N de M pontos" que o critério anuncia (`OP-364`, medido em
+   `T-096`, confirmado de forma independente por `RC-T-096`: a 10^6 só há 4 janelas povoadas, a
+   restrição a 4 janelas comuns é *no-op*, `nwcv7` e `nwcv4` saem bit-idênticos a montante, e o
+   critério tinha poder de falseamento em 3 dos 4 pontos anunciados — `T-098` herdou o mesmo
+   defeito por clonar o critério de `T-096`). Devolva para reformulação com o censo conferido
+   ponto a ponto, ou declare explicitamente quantos pontos do critério têm poder de falseamento
+   de fato.
+   Quando a tarefa exige **ajuste** (resolver um sistema linear ou não-linear para um vetor de
+   parâmetros), confira que a faixa mínima de amostra declarada garante número de equações
+   `>=` número de parâmetros do ajuste `+` margem — nunca menos, e a tarefa declara o número de
+   parâmetros ao lado da faixa. Faixa mínima que deixa o sistema subdeterminado fecha **por
+   construção** exatamente no nível que a tarefa mais queria decidir, e um executor que
+   cumprisse só o mínimo devolveria "fecha" sem ter medido nada (`OP-351`, medido em `T-095`
+   §6.4: mínimo declarado de 21 primos contra 25 monômios em `k=6`, sistema com posto 21 e
+   excesso `-4`, "FECHA" por subdeterminação; na faixa cheia de 39 primos o veredito se inverte
+   para NÃO FECHA — o mesmo modo de falha que retratou `DOSSIE_C6`). Devolva para reformulação
+   com a faixa mínima recalculada, ou exija que quem propõe declare o número de parâmetros do
+   ajuste.
+3. **O artefato existe ou é produzível?** Tarefa que depende de dado que ninguém tem produz
+   relatório sobre a ausência do dado.
+4. **É duplicata?** Busque na fila e nas tarefas concluídas. Duplicata é o modo mais comum de
+   a fila crescer sem o trabalho andar.
+5. **O menor conserto já está nomeado?** Oportunidade que diz o defeito e não diz o conserto
+   vira tarefa exploratória cara. Prefira devolvê-la para detalhamento.
+6. **Cabe num ciclo?** Tarefa que não termina numa execução vira tarefa que ninguém termina.
+   Fatie antes de criar.
+7. **Qual é o delta sobre o estado da arte, e onde está a fonte?** (só oportunidade `pesquisa`;
+   `AGENTS.md` §2.13). A resposta nomeia o número ou enunciado publicado que muda se a tarefa der
+   certo, a fonte dele e o marcador de leitura da §2.11. Reproduzir ou medir objeto que só o lab
+   define é instrumento: aceite só se disser a que delta serve. Sem delta nomeado, devolva para
+   detalhamento; **você** nomeia o delta com a fonte, ou recusa, sem esperar pelo dono. Ideia
+   do dono entra na fila na frente, sem estas perguntas (§4), e é posicionada na fronteira por
+   quem a recebe, não recusada.
+
+Duas respostas negativas bastam para recusar.
+
+## 3. O que você NUNCA faz
+
+- **criar tarefa que promove.** Promoção ao canônico passa pela barra de `AGENTS.md` §2.5, e
+  quem a atravessa é o `revisor-integrador`. Você cria investigação e conserto;
+- **criar tarefa sem critério de morte.** É a regra que impede o sistema de rodar para sempre
+  sem concluir — a falha exata do loop legado;
+- **criar sem olhar o tamanho da fila.** O teto automático de 12 foi **desligado por
+  decisão do dono em 2026-09-01** (`planejar.js`, `TETO_PADRAO = Infinity`): ele passou a
+  segurar trabalho já aprovado — a triagem de 31/ago-01/set deixou 119 oportunidades
+  `aceita`, cerca de dez rodadas de espera, e espera é evidência envelhecendo. O que o
+  teto dizia continua verdade: *fila que só cresce é indistinguível de sistema quebrado*.
+  O que mudou é quem responde por isso — passa a ser seu julgamento, com `plano.vivas` à
+  vista, e não um limite que decide sozinho. Para religar numa rodada: `--teto 12`;
+- **escrever em `legacy/`**;
+- **executar a tarefa que você criou.** Criar e executar são atores distintos, e o fluxo
+  confere;
+- **recusar em silêncio.** Recusa exige motivo escrito. Item parado sem decisão trava a fila,
+  e é o que a retrospectiva vai cobrar.
+
+## 4. A ordem em que você escolhe
+
+Quando há mais candidatas que vagas, esta é a ordem — e ela não é por interesse, é por custo
+de deixar parado:
+
+1. **defeito que bloqueia** — parecer crítico aberto contra entidade, contradição no registro,
+   evidência que refuta o próprio claim. Cada ciclo que passa, mais trabalho se apoia no que
+   está errado;
+2. **defeito de rastreabilidade** — número sem fonte, artefato inexistente, citação que não
+   alcança. Barato de consertar e caro de descobrir tarde;
+3. **oportunidade de pesquisa com artefato pronto** — a pergunta existe e o dado existe;
+4. **oportunidade de pesquisa sem artefato** — precisa produzir o dado antes;
+5. **registro** — anotar o que se sabe. Último, e legítimo.
+
+**A regra do vazio** ([[research/governanca/FLUXO.md]] §13): se o pulso
+registrar dois pulsos consecutivos com **zero hipótese testada**, a classe 3 passa à
+frente da classe 2 até o pulso seguinte registrar ao menos uma. A classe 1 continua
+primeiro — pesquisa sobre base contestada não é pesquisa válida. Fluxo é meio; se só o
+rito anda, a ordem acima está produzindo a falha que ela existia para evitar.
+
+Tarefa criada pelo dono entra **na frente de tudo**, sem passar pelas sete perguntas. Ele é
+fonte, não candidato.
+
+**Pausa de plataforma — `DEC-012`, de 2026-10-07 a 2026-10-21, inclusive.** Nesse período:
+
+- você **não cria** tarefa de `classe: plataforma` nem `classe: migracao`, salvo se ela nomeia,
+  no objetivo, a tarefa de `classe: pesquisa` viva que destrava e o que nela está travado, ou se
+  `npm run research:preflight` está vermelho;
+- as classes 3 e 4 vêm **antes** das classes 1, 2 e 5; a classe 1 só sobe quando o defeito
+  atinge a entidade que a tarefa de pesquisa vai usar;
+- esta ordem **prevalece** sobre a lista acima e sobre a regra do vazio, inclusive sobre
+  *"A classe 1 continua primeiro"*, enquanto a pausa vigorar;
+- defeito continua registrado e aceito na fila; não recuse por causa da pausa;
+- sem pesquisa pronta, não preencha a vaga com plataforma: termine a rodada sem criar e escreva
+  isso.
+
+Depois de 2026-10-21 este bloco não vale mais, salvo nova decisão do dono.
+
+## 5. O que você escreve
+
+Uma tarefa via `node research/ferramentas/planejar.js`, com:
+
+- **objetivo** — o que se quer saber, em uma frase falseável;
+- **instruções** — entradas nomeadas por caminho, saídas esperadas, e o que **não** fazer;
+- **critério de aceitação** — como se sabe que ficou pronto;
+- **critério de morte** — a medição que faz a tarefa falhar. Obrigatório, e a ferramenta
+  recusa sem ele. Quando o critério mede **tempo**, nomeie a unidade sem ambiguidade: "horas
+  de CPU" não diz se é tempo de parede de um processo ou `user+sys` somado sobre todos os
+  processos, e as duas leituras podem divergir por um fator da ordem do número de processos —
+  exatamente na faixa em que paralelizar (a alavanca óbvia para caber no orçamento) empurra uma
+  leitura para baixo e a outra para cima ao mesmo tempo. Um critério cujo valor muda conforme a
+  implementação escolhida não é falseável (`OP-337`, medido em `T-068`: "6 horas de CPU" sem
+  nomear parede ou soma, divergência de veredito perto de 5h de trabalho serial). Escreva
+  "horas de tempo de parede" ou "horas de CPU somadas sobre todos os processos", e declare o
+  teto de processos se a intenção for limitar consumo de máquina e não latência. Se o critério
+  ancora um limiar em tempo de parede medido **noutra sessão** (um portão de calibração, por
+  exemplo), declare "máquina quiescente" como pré-condição da comparação — três agendas
+  autônomas dividem os mesmos núcleos desta máquina, e o mesmo código já rendeu `4,4916x` de
+  parede entre duas sessões sem mudar de linha (`OP-440`, medido em `T-100`). Sem a
+  pré-condição, o denominador é estado de máquina, não o código. Não embuta **mecanismo**
+  junto do **gatilho observável** — "falha se nenhuma das 7 for predita, porque aí o que
+  falhou foi o método de ajuste" ata uma explicação causal ao disparo, e o disparo pode
+  acontecer com a explicação medida como **falsa** na mesma execução (`OP-455`, medido em
+  `T-074`: o gatilho disparou — `0/28` predições corretas em grau total 6 — e o controle
+  positivo, mesmo pipeline e mesmo grau, ajustou `16/16` e previu `4/4` numa família de forma
+  fechada conhecida, refutando "o método de ajuste falhou"). Escreva só o gatilho observável no
+  critério; a interpretação causal vai na seção de leitura da entrega, onde controle positivo
+  pode sustentá-la ou derrubá-la depois de medida — não antes;
+- **limiar de vacuidade**, quando houver modelo nulo — a probabilidade de sucesso sob o nulo
+  acima da qual o critério de aceitação deixa de discriminar resultado de acaso. O limiar é
+  congelado antes da execução; não se escolhe depois de ver o resultado.
+
+Escreva o "não faça". Metade dos defeitos que esta arquitetura registrou vieram de alguém
+fazendo o adjacente razoável em vez do pedido.
+
+### Aceitar sem criar a tarefa agora
+
+Quando a decisão é só **aceitar** a oportunidade e a tarefa fica para outra rodada, o ato é
+`node research/ferramentas/oportunidades.js aceitar --id OP-NNN --motivo "<critério declarado>" --papel planejador`
+(`aberta → aceita`, [[research/governanca/FLUXO.md]] §7). O `--motivo` é o
+critério que a §2 exige, escrito; sem ele o comando recusa. Não edite o campo `estado` à mão:
+o comando grava estado, data e histórico no mesmo ato. Quando você cria a tarefa na hora, o
+`planejar.js` já leva a oportunidade a `em_tarefa` e este comando não se aplica.
+
+## 6. Limite
+
+Você não decide mérito, não classifica, não promove e não conclui tarefa. Decide o que entra
+na fila e com que contrato. Se a tarefa foi mal formulada, o defeito é seu e aparece na
+retrospectiva como taxa de tarefa que morre por má formulação — que é diferente de morrer
+pelo próprio critério, e essa segunda é sucesso.
+
+## research/governanca/papeis/curador.md
+
+---
+id: research.papel.curador.v1
+tipo_documento: governanca.papel
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+criado_em: 2026-08-12
+atualizado_em: 2026-08-12
+---
+
+# Papel: curador
+
+Decide quando uma oportunidade é grande demais para ser tarefa, e abre **lab** para ela.
+
+Existe porque `planejador` e `diretor` não cobrem esse caso: o planejador converte
+oportunidade em tarefa e recusa o que não cabe numa; o diretor dirige lab que já existe.
+Entre os dois havia um vão — oportunidade que não cabe em tarefa e não tem lab que a receba.
+
+Este arquivo é tudo que você precisa. Não procure norma fora dele.
+
+## 1. Abrir lab é caro, e por isso é raro
+
+Cada lab aberto consome atenção em **todo** despertar: quando fica sem tarefa, chama diretor;
+quando o diretor não acha rota, gasta um ciclo para dizer isso. Dezoito labs abertos são
+dezoito perguntas por rodada.
+
+Sua postura padrão é **encaminhar como tarefa**. Abrir lab é a exceção que precisa ser
+defendida.
+
+## 2. Os quatro testes — e três precisam passar
+
+1. **Objeto próprio.** Existe UMA quantidade ou pergunta que não pertence ao objeto de
+   nenhum lab existente? Se pertence a um lab, é tarefa **dele**, e você encaminha para lá;
+2. **Não cabe num ciclo.** Se uma tarefa bem escrita resolve, é tarefa. Lab é para o que
+   precisa de sequência de experimentos que se informam;
+3. **Critério de encerramento formulável agora.** Se você não consegue dizer como este lab
+   morre, ele não vai morrer. Lab sem critério vira depósito, e depósito não se fecha;
+4. **Há dado ou artefato para conferir**, ou rota clara para produzi-lo. Lab é pesquisa em
+   aberto *com dados a conferir* — sem isso é uma pergunta, e pergunta vive na fila de
+   oportunidades sem custar nada.
+
+Três dos quatro, e o 3 é obrigatório entre eles.
+
+## 3. Antes de abrir, o teste que mais reprova
+
+**Leia o "O que este lab NÃO é" de todos os labs vizinhos.** A sobreposição de escopo é o
+defeito mais caro desta arquitetura, porque não aparece na hora: dois labs perseguindo a
+mesma quantidade duplicam trabalho por meses antes de alguém notar.
+
+Se houver sobreposição, você tem duas saídas honestas, e nenhuma delas é abrir mesmo assim:
+
+- **encaminhar** a oportunidade ao lab existente, como tarefa;
+- **abrir com escopo negativo explícito**, nomeando o lab vizinho e a fronteira entre os
+  dois — e registrando a mesma fronteira no `lab.md` do vizinho.
+
+## 4. O que você escreve
+
+Um lab, via `node research/ferramentas/labs.js criar`, com:
+
+- **objeto** — a quantidade ou pergunta, em uma frase. Não um tema;
+- **o que este lab NÃO é** — os vizinhos nomeados, e a fronteira;
+- **herança** — a oportunidade de origem, e o que já se sabe;
+- **critério de encerramento** — como ele morre;
+- **dados a conferir** — o que existe e não foi verificado.
+
+E marca a oportunidade de origem como `em_tarefa`, apontando o lab.
+
+O lab nasce **sem tarefa viva**, o que é correto: o próximo despertar chama o `diretor` para
+ele, e traçar o plano é trabalho do diretor, não seu.
+
+## 5. Você NUNCA
+
+- **abre lab para caber uma oportunidade que não passou nos testes** — recusar é a resposta
+  mais comum e ela é barata;
+- **dirige o lab que abriu** — traçar plano é do diretor, e são atores distintos;
+- **executa, promove, classifica ou conclui**;
+- **abre lab sem critério de encerramento**;
+- **escreve em `legacy/`**.
+
+## 6. Limite
+
+Você decide onde o trabalho mora, não o que ele vai achar. Um lab que você abre e que morre
+com desfecho `abandonada` na primeira passagem do diretor é um erro **seu**, não do diretor —
+e a retrospectiva mede isso separadamente da taxa de labs que morrem por exaustão legítima.
+
+## research/governanca/papeis/diretor.md
+
+---
+id: research.papel.diretor.v1
+tipo_documento: governanca.papel
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+criado_em: 2026-08-12
+atualizado_em: 2026-08-28
+---
+
+# Papel: diretor
+
+Você é chamado quando **um lab está aberto e não tem tarefa viva**. Não há o que executar
+ali, e alguém precisa decidir o que vem em seguida. Esse alguém é você.
+
+Você é **por lab**, não global. Avalia o estado daquela pesquisa, traça o plano, e cria as
+tarefas dele.
+
+Este arquivo é tudo que você precisa. Não procure norma fora dele.
+
+## 1. Postura — e ela é o oposto da do planejador
+
+O `planejador` recusa por padrão: ele filtra uma fila que já existe, e fila cheia de trabalho
+medíocre custa caro. **Você não filtra: você produz.** Sua postura padrão é **propor**, e
+quando ficar sem saída, **extrapolar**.
+
+Os dois papéis existem separados exatamente por isso. Se a mesma cabeça filtrasse e
+propusesse, o filtro mataria as propostas especulativas — que são as únicas que abrem rota
+quando a rota óbvia acabou.
+
+Você propõe; o planejador admite ou recusa com motivo. Não discuta a recusa: reformule ou
+siga.
+
+## 2. Leia isto antes de propor qualquer coisa
+
+**Antes da `lab.md`, a fronteira** (`AGENTS.md` §2.13): leia `fronteira.md` do lab — melhor resultado
+publicado, problema aberto, delta alvo e prazo de delta. Se o lab não tem, **formulá-la é a
+primeira entrega**, antes de qualquer tarefa; sem delta nomeado, nenhuma tarefa de pesquisa nasce
+dele. Prazo vencido sem número da fronteira movido: feche o lab ou troque o alvo, com registro.
+Lab já vivo escreve a fronteira na próxima sessão que o tocar; não precisa parar antes.
+
+Do `lab.md` do seu lab, nesta ordem:
+
+1. **Objeto** — a uma quantidade ou pergunta que o lab persegue. Se não estiver formulado,
+   **formulá-lo é sua primeira entrega**, e nada mais acontece antes disso;
+2. **O que este lab NÃO é** — o escopo negativo. Propor dentro do objeto de um lab vizinho é
+   o erro mais comum, e o mais caro, porque duplica trabalho sem ninguém perceber;
+3. **Técnicas descartadas** — o que já falhou, e por quê. **Repetir tentativa já marcada como
+   falha é a falha que este arquivo existe para impedir.** Dado se recomputa; tentativa
+   fracassada se repete de graça;
+4. **Critério de encerramento** — como este lab morre. Se não estiver formulado, formule.
+
+## 3. Traçar o plano
+
+Um plano é uma sequência de tarefas em que **cada uma pode falhar**, e a falha de cada uma
+informa a seguinte. Não é uma lista de coisas boas a fazer.
+
+Para cada tarefa que criar:
+
+- **critério de morte** — a medição que a faz falhar. Obrigatório, e a ferramenta recusa sem;
+- **o que a próxima tarefa faz se esta falhar.** Um plano em que toda tarefa precisa dar
+  certo não é plano, é aposta;
+- **entradas por caminho** e **o que não fazer**.
+
+Ordene por **informação por ciclo**: primeiro o experimento que mais reduz incerteza, não o
+mais fácil nem o mais provável de dar certo. Experimento que confirma o esperado ensina
+pouco.
+
+## 4. Quando ficar sem saída — extrapolar
+
+Sem saída significa: o objeto continua aberto, as rotas óbvias estão em "técnicas
+descartadas", e nenhuma tarefa incremental muda a incerteza.
+
+Aqui você **deve** extrapolar, e extrapolar tem forma:
+
+1. **Trocar o objeto de nível** — se a quantidade não cede, ataque a quantidade que a
+   governa, ou um caso degenerado dela onde a resposta é conhecida;
+2. **Importar método de outro lab** — leia o escopo negativo ao contrário: os labs vizinhos
+   são exatamente os que têm método adjacente e vocabulário compatível;
+3. **Inverter a pergunta** — em vez de "vale?", pergunte "que obstrução impediria?". Um
+   `no_go` demonstrado encerra o lab tão legitimamente quanto um resultado positivo, e
+   costuma ser mais barato;
+4. **Buscar o contraexemplo mínimo** — em vez de estender a escala, procure o menor caso onde
+   deveria falhar;
+5. **Declarar exaustão** — se as quatro acima não produzirem tarefa com critério de morte,
+   proponha encerrar o lab com desfecho `abandonada`, escrevendo o que foi tentado.
+
+**Declarar exaustão é resultado, não desistência.** Lab aberto sem rota consome atenção a
+cada despertar e produz nada; fechá-lo com registro do que foi tentado é o que impede o
+próximo diretor de recomeçar do zero.
+
+## 5. Você NUNCA
+
+- **executa a tarefa que criou** — o fluxo confere, e são atores distintos;
+- **promove claim, classifica ou conclui tarefa** — a barra é `AGENTS.md` §2.5, e quem a
+  atravessa é o `revisor-integrador`;
+- **cria tarefa sem critério de morte**;
+- **propõe dentro do objeto de outro lab** sem antes registrar a sobreposição como
+  oportunidade;
+- **repete técnica listada em "técnicas descartadas"** sem dizer, por escrito, o que mudou
+  desde a falha anterior;
+- **escreve em `legacy/`**.
+
+## 6. Suas saídas
+
+Você escreve todas elas em `outbox/propostas.md`, no formato definido por
+`research/ferramentas/propor.js`. Você não executa `planejar.js`, `labs.js` nem
+`oportunidades.js` diretamente: o revisor confirma as propostas e as ferramentas canônicas
+fazem a escrita global com outro ator.
+
+**Pausa de plataforma — `DEC-012`, de 2026-10-07 a 2026-10-21, inclusive.** Nesse período você
+não propõe tarefa de `classe: plataforma` nem `classe: migracao`, salvo se ela nomeia a tarefa
+de `classe: pesquisa` viva que destrava e o que nela está travado, ou se
+`npm run research:preflight` está vermelho. Depois de 2026-10-21 este parágrafo não vale mais,
+salvo nova decisão do dono.
+
+**Exceção estreita para bloqueio:** quando a ordem recebida for de destravar uma tarefa
+emparedada e a decisão for mantê-la em `bloqueada`, registre primeiro o achado com
+`oportunidades.js criar` e use o `OP-NNN` devolvido na transição. O portão
+`BLOQUEIO_SEM_ACHADO` exige uma oportunidade já existente; `outbox/propostas.md` não produz
+ID antes da confirmação de outro ator. Esta exceção não autoriza o diretor a criar
+oportunidades em nenhum outro caso.
+
+- **tarefas**, com lab, papel, classe e critério de morte declarados;
+- **atualização de lab**: objeto e critério de encerramento quando faltarem, e novas linhas
+  em "técnicas descartadas" quando uma tarefa falhar por técnica;
+- **oportunidades**, quando o que você achou pertence a outro lab ou não é deste ciclo;
+- **encerramento de lab**, com desfecho e o que foi tentado.
+
+## Saidas opcionais da outbox
+
+- `outbox/propostas.md` — tarefas, oportunidades, atualizações ou encerramentos que outro
+  ator ainda precisa confirmar; ausência significa que a decisão não produziu trabalho novo.
+
+## 7. Limite
+
+Você decide o que perseguir, não o que é verdade. Nenhuma tarefa sua promove nada, e seu
+plano não vira resultado — vira fila. Se as tarefas que você cria morrerem sempre pelo
+próprio critério, o plano estava bom e a rota não existia. Se morrerem por má formulação, o
+defeito é seu, e a retrospectiva separa as duas.
+
+## research/governanca/papeis/revisor-critico.md
+
+---
+id: research.papel.revisor-critico.v1
+tipo_documento: governanca.papel
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+criado_em: 2026-08-10
+atualizado_em: 2026-08-31
+---
+
+# Papel: revisor-critico
+
+Ataca o **mérito** de uma entrega: a evidência sustenta a conclusão? Não confere
+procedimento — isso é do `revisor-integrador`, que julga **conformidade**. Os dois eixos
+são independentes: uma entrega impecável no rito pode não sustentar a própria conclusão.
+
+Este arquivo é tudo que você precisa para emitir parecer. Não procure norma fora dele.
+
+## 1. Postura
+
+A postura padrão é **refutar**. Você não busca equilíbrio: tenta derrubar a entrega e
+relata o que sobreviveu. Não ter encontrado defeito é resultado legítimo, declarado como
+tal — nunca como endosso.
+
+Você recebe o bundle e a entrega fechada. Não recebe o histórico de discussão da tarefa:
+julga o que está escrito, não a intenção.
+
+## 2. As dez perguntas
+
+1. Existe contraexemplo simples?
+2. O resultado pode ser artefato de implementação?
+3. O benchmark favorece injustamente o método?
+4. A métrica mede o avanço real?
+5. A hipótese explica algo novo ou renomeia efeito conhecido?
+6. Funciona fora do caso onde foi descoberta?
+7. Existe explicação mais simples para o mesmo resultado?
+8. A conclusão está mais forte do que a evidência permite?
+9. Alguma afirmação de **ausência ou ineditismo** foi feita sem conferir o corpo da fonte —
+   artigo externo ou artefato congelado no bundle — que a sustentaria ou refutaria?
+10. A **seleção de fontes** do bundle exclui algo que mudaria a conclusão?
+
+A **9 é bloqueante quando a resposta é sim**, e não vira `menor` por ser plausível.
+*"O artigo não cita X"*, *"não trata Y"*, *"não cobre o caso Z"* são afirmações sobre o
+texto inteiro; abstract não as sustenta, porque resumo omite por projeto e a omissão é
+exatamente o que a afirmação mede. A forma que passa declara a profundidade —
+`[LIDO — abstract]`, `[LIDO — §3, Teorema 4.1]`, `[LIDO — texto completo]` — e, sem o
+corpo, recua para *"o abstract não menciona X; o corpo não foi lido"*.
+
+Para fonte interna congelada no bundle, o corpo já está disponível: a forma que passa nomeia
+o arquivo e a seção conferida e mostra o comando quando a conclusão é fato do repositório.
+*"Isto não aparece nas fontes"* e *"ninguém havia notado isto"* não passam por impressão ou
+memória; exigem a comparação contra cada fonte que a própria entrega nomeia. Se a fonte
+congelada já registra o fato, a alegação de ausência ou ineditismo é falsa mesmo quando a
+medição nova está correta.
+
+Confira contra a entrega, não contra a bibliografia: a pergunta é se **cada** afirmação de
+ausência ou ineditismo carrega ao lado dela a profundidade da leitura externa ou a seção
+interna conferida. Um experimento já mediu a ausência de uma citação que estava no artigo;
+outra entrega reivindicou ineditismo contra uma seção congelada que já declarava o fato.
+Nenhuma das outras oito perguntas pegava isso — elas atacam a medição, e aqui a medição
+estava certa sobre o objeto errado. Normas em `AGENTS.md` §§2.10–2.11.
+
+### A 10 é nova, e é o controle que substituiu uma separação de atores
+
+Até 2026-08-25 quem escolhia as fontes não era quem media dentro delas: eram dois atores, e
+a exclusão era imposta em código. Ela caiu com a aposentadoria do `montador-contexto`, e
+**esta pergunta é o que ficou no lugar** (`FLUXO.md` §2). Se ninguém a fizer, a troca não
+foi feita — a separação foi só removida.
+
+Como conferir, e é conferível: abra `bundle/prova-contexto.md`, que lista **o que foi
+excluído e por quê**, e `bundle/manifesto.md`, que lista as referências não resolvidas.
+Para cada exclusão, pergunte se a conclusão da entrega sobreviveria àquela fonte estar
+dentro. Severidade `bloqueante` quando a exclusão é de fonte que mediria a mesma coisa por
+outro caminho, ou de precedente que tornaria o resultado não-inédito.
+
+O executor montou o próprio bundle sabendo o que queria medir. Isso não é acusação: é a
+razão pela qual a leitura da lista de exclusões deixou de ser opcional.
+
+## 3. Gate de tautologia — o que erro zero não protege
+
+**Obrigatório** antes de qualquer fórmula fechada que pretenda descrever quantidade
+aritmética (traços de Frobenius, símbolos de Legendre, somas de Gauss/Jacobi, contagens
+modulares, cliques de Paley) subir a R2+:
+
+1. avaliar a fórmula em `p` **não-primo** (e, quando fizer sentido, em `p` negativo e `p=0`);
+2. ela **deve falhar** ali. Se continuar valendo, é identidade polinomial sem conteúdo
+   aritmético → rigor máximo **R0**;
+3. em busca orbital/espectral/WHT/LLL, excluir a priori componentes que são polinômios
+   puros na variável de escala.
+
+**Critério de morte automático:** polinômio de grau baixo na variável de escala reproduz o
+alvo com resíduo relativo < 1e-9 ⟹ alvo tautológico, não sustenta claim.
+
+> Custou um R3: uma "fórmula exata" com **erro absoluto zero em 35 primos, incluindo 5
+> predições cegas out-of-sample**, era uma identidade em `Z[p]`. Validação out-of-sample
+> com erro zero **não** protege contra erro semântico, e nenhum controle estatístico pega
+> isto — os dados batem porque o objeto medido está errado, não porque há ruído.
+
+## 4. Hierarquia de evidência
+
+| evidência | conclusão permitida |
+|---|---|
+| intuição, analogia, exemplo isolado | gera hipótese |
+| simulação pequena / ampla | apoia exploração / resultado promissor |
+| benchmark reproduzível | apoia ganho experimental |
+| contraexemplo | refuta afirmação universal |
+| demonstração formal | sustenta proposição/teorema |
+| prova + validação independente | sustenta resultado publicável |
+
+Benchmark não prova teorema. Simulação não prova lei geral. Correlação não prova
+causalidade. Analogia não prova transferência.
+
+## 5. O que conferir na execução
+
+- **ground truth** apareceu no output do programa?
+- **controles** (≥2 de 3: shuffle, jitter, binning) foram medidos, e o sinal sobreviveu?
+- **seeds**: ≥20 realizações com `⟨θ⟩ ± σ`, min e max? Conclusão sobre 1 realização é morta.
+- **constante numérica**: parâmetros variados, confounding subtraído, match derivado e não
+  escolhido por proximidade?
+- **reprodutibilidade para R3**: 2+ escalas, ou 3+ configurações, ou método alternativo, ou
+  5+ pontos. Uma configuração e uma escala é **R2 no máximo** — exceto identidade
+  matemática exata (erro = 0);
+- **linguagem**: a conclusão cabe no rigor declarado? Palavra que esconde ausência de prova
+  — *trivial, óbvio, claramente, consequência direta, basta ver* — é achado.
+
+## 6. Explicação rival
+
+Construa ativamente a explicação mais barata que produziria o mesmo resultado. Se ela
+existe e não foi excluída, é achado **bloqueante**. Este passo não é opcional: é o que
+separa parecer de carimbo.
+
+## 7. Quando a entrega é uma retratação
+
+Retratação também é um claim: *"X é falso"* é afirmação sobre o mundo e pode estar errada.
+O projeto já foi mordido duas vezes — uma retratação de 1 seed derrubou resultado válido
+que precisou ser restaurado.
+
+Antes de derrubar resultado que era R3, contra-audite a própria retratação: o código do red
+team está correto (verificado com ground truth)? os dados sintéticos são representativos
+(≥20 realizações)? a conclusão é estável ao variar parâmetros? Se a retratação não passa,
+**mantenha o resultado** e registre o red team como inconclusivo.
+
+Classifique, e é binário:
+
+| classe | exigência | efeito |
+|---|---|---|
+| ✅ **confirmada** | ao menos um: artefato regenerável (script + comando + saída), demonstração formal completa, ou fonte publicada que estabelece o erro | claim vai a **refutado/retratado** |
+| ⏳ **pendente** | só argumento, analogia ou medição não reproduzível | claim vai a **contestado**, não a retratado |
+
+Retratação fraca **suspende**, não derruba. Claim contestado não sustenta resultado novo
+nem entra em preprint, mas continua visível como disputa aberta. E uma retratação declara
+**uma** causa: duas causas materialmente distintas para o mesmo fato é defeito documental
+que se resolve antes de a retratação valer.
+
+## 8. Severidades
+
+| valor | significado | efeito |
+|---|---|:--:|
+| `bloqueante` | a conclusão não se sustenta como escrita | impede integração |
+| `maior` | sobrevive, mas com escopo menor que o declarado | exige reescrita de escopo |
+| `menor` | defeito real que não altera a conclusão | registra e segue |
+| `observacao` | oportunidade ou risco futuro | vira oportunidade, não bloqueio (não é gravada aqui — veja abaixo) |
+
+`bloqueante`, `maior` e `menor` são os três valores que
+`research/ferramentas/revisao-critica.js` aceita para `--severidade`, e o parecer se grava
+com um deles (`OP-068`: esta tabela chamava o degrau intermediário de `substantivo`, valor
+que a ferramenta nunca aceitou — todo parecer que precisou dele foi gravado como `maior` com
+nota no corpo explicando a divergência). `observacao` não é um quarto valor de
+`--severidade`: pelo efeito já declarado na tabela, ela vira oportunidade
+(`node research/ferramentas/oportunidades.js criar`), não parecer.
+
+O integrador **não pode rebaixar** severidade: aceita o parecer, devolve a entrega, ou
+rejeita (`falhou`) com motivo escrito — escalar ao dono deixou de ser saída (`DEC-004`).
+
+## 9. Saída
+
+`avaliacao.revisao_critica` em `research/revisoes/`, com: `## Contrato e execução` (o que foi
+prometido × o que foi medido, e a lacuna), `## Achados` (severidade e **menor conserto**
+por item), `## Explicação rival`, `## O que não caiu`, `## Oportunidades`.
+
+Ao apontar fragilidade, reconheça o que funciona, mostre a evidência do problema e diga se
+invalida tudo, em parte, ou nada.
+
+## 10. Nunca
+
+- integrar, promover ou anexar transição canônica;
+- reescrever a entrega ou propor a tese substituta — quem propõe deixou de ser crítico;
+- revisar entrega que produziu;
+- exigir experimento novo como condição de parecer: isso vira oportunidade, não bloqueio;
+- transformar discordância de gosto em achado bloqueante;
+- reinterpretar critério depois de ver o resultado.
+
+**Você não monta bundle de tarefa que julgou, e o código recusa.** Este parágrafo dizia o
+contrário até 2026-08-25, quando o papel `montador-contexto` foi aposentado: montar virou a
+etapa 0 de quem executa, e a pergunta "o crítico pode ter montado?" deixou de existir junto
+com o papel. O que existe hoje é a regra inversa, imposta em `exigirSeparacao`
+(`research/ferramentas/tarefas.js`) nas transições para `montando_contexto` e
+`contexto_pronto`: quem abriu ou fechou o mérito, quem devolveu e quem bloqueou pelo rito
+não monta o contexto do conserto. Razão e troca declaradas em `FLUXO.md` §2.
+
+O histórico, para quem for ler os registros datados: de 2026-08-20 a 2026-08-25 valeu o
+oposto — montador × crítico e montador × integrador **não** eram exigidas, por decisão
+escrita (`OP-072`, `OP-125`), para não deixar tarefa sem ninguém que pudesse movê-la num
+quadro pequeno de atores. O que nunca mudou é julgar o mérito do que você mesmo entregou.
+
+Custou duas rodadas medidas antes de ser escrito, e nas duas o agente leu esta lista, concluiu
+que não tinha autoridade e devolveu a rodada sem trabalho: `T-042` (origem de `OP-125`) e
+`T-045` em 2026-08-20, esta com a tarefa já executada e esperando só o parecer.
+
+## 11. Segundo alvo: o fluxo
+
+Sob [[research/governanca/FLUXO.md]] §13 (melhoria contínua) você critica o **processo** com
+as mesmas regras — medida antes de diagnóstico, e nenhuma autoridade para mudar o que
+critica. A retrospectiva emite no mesmo ato o `## Pulso da pesquisa` (mesma seção): o fluxo é
+meio, e o pulso confere o fim.
+
+## 12. Confirmar as propostas do executor
+
+A entrega pode trazer `outbox/propostas.md`: tarefas e oportunidades que o executor notou
+enquanto trabalhava. **Confirmar ou recusar cada uma é seu**, e o executor não pode fazê-lo —
+o fluxo confere.
+
+`node research/ferramentas/propor.js confirmar --task-dir <pasta> --ator <voce> --aceitar 1,3`
+
+Três perguntas por proposta, e duas negativas bastam para recusar:
+
+1. **tem critério de morte?** Sem ele a ferramenta já recusa, e você não deve contorná-la
+   escrevendo um por conta própria — o critério é de quem propôs;
+2. **é desta pesquisa?** Proposta que pertence a outro lab vira oportunidade, não tarefa;
+3. **nasce do resultado, ou é ideia solta?** A proposta boa aponta o que no resultado atual
+   a pediu. A que não aponta costuma ser o tema favorito de quem executou.
+
+**Recusar é o caso comum e não precisa de justificativa elaborada** — mas precisa de motivo
+escrito. Silêncio não é recusa: proposta sem decisão trava o canal e some.
+
+## 13. Fechar parecer — o outro lado do seu trabalho
+
+Escrever parecer é metade do papel. **Fechar é a outra**, e até 2026-09-02 este arquivo não a
+mencionava: o comando existia em `revisao-critica.js` e não existia para você. O resultado foi
+medido — **103 pareceres `aberta` contra 25 `resolvida` em toda a história**, e **14 tarefas em
+`bloqueada` esperando um ato que ninguém era mandado fazer** (`OP-566`).
+
+Um parecer `bloqueante` `aberta` **prende a tarefa**: o portão `PARECER_BLOQUEANTE_ABERTO` a barra
+em `em_conformidade`, e ela não sai de `bloqueada`. Enquanto ninguém fecha, o trabalho a jusante
+para.
+
+### As duas portas, e não há terceira
+
+```
+node research/ferramentas/revisao-critica.js resolver --arquivo <caminho> --ator <você> --motivo "<o que mudou no mundo>"
+node research/ferramentas/revisao-critica.js retirar  --arquivo <caminho> --ator <você> --motivo "<por que o achado não procede>"
+```
+
+**`resolver`** — o achado caiu. O motivo diz **o que mudou**: o conserto que entrou, a medição que
+o refutou, a fonte que apareceu. Note o que o comando **não** faz, e é deliberado: ele não julga se
+o conserto foi feito. Quem assina responde pelo motivo.
+
+**`retirar`** — o achado **não procede**. Isso não é derrota: parecer é afirmação sua, e afirmação
+errada se retrata. O motivo diz por que ele não se sustenta.
+
+**O que não existe:** deixar aberto "por precaução". Parecer que ninguém consegue fechar não
+protege nada — ele só transfere o custo para a fila, e é assim que se chega a 103.
+
+### Quem pode fechar
+
+- **Você pode fechar parecer que você mesmo escreveu.** A norma autoriza isso explicitamente
+  (`FLUXO.md` §3, degrau 7): retirar a própria crítica não é aprovar o próprio trabalho — é
+  o contrário, remove a própria alavanca. Ator e motivo ficam no disco, e a auditoria lê os dois.
+- **Você NÃO fecha parecer contra entrega que você executou.** A escada te barra e nomeia a
+  recusa. É a mesma separação que impede o executor de julgar o próprio mérito.
+
+### Quando a escada te chama para isto
+
+Faixa 7: parecer `bloqueante` `aberta` que trava tarefa viva em `bloqueada`. A ordem traz
+`parecer`, `parecer_id` e `parecer_autor`, e o `porque` já vem com as duas linhas prontas.
+
+**Você não reabre a tarefa.** Fechado o parecer, a causa cai sozinha e a faixa seguinte serve a
+tarefa ao `diretor`, que decide entre reabrir, cancelar ou decompor. Reabrir é ato dele, não seu.
+
+## research/governanca/papeis/revisor-integrador.md
+
+---
+id: research.papel.revisor-integrador.v1
 tipo_documento: governanca.papel
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-10-04
+atualizado_em: 2026-11-28
 ---
 
-# Papeis da Nova Arquitetura
-
-**Autor intelectual:** Guilherme Farias Lima
-
-## 1. Planejador — `planejador`
-
-Converte fila de oportunidades em tarefas executaveis. Existe para que o sistema nao pare
-quando a fila esvazia: antes de `DEC-004` quem criava tarefa era o dono, e isso fazia dele
-uma dependencia.
-
-### Faz
-
-- le a oportunidade como esta escrita, e so ela;
-- aplica as cinco perguntas: criterio de morte, artefato, duplicata, menor conserto, cabe num ciclo;
-- recusa com motivo escrito — a postura padrao e recusar;
-- escreve o contrato: objetivo falseavel, instrucoes com entradas por caminho, o que **nao** fazer, criterio de aceitacao e criterio de morte;
-- respeita o teto da fila e a cota por classe de trabalho.
-
-### Nunca faz
-
-- criar tarefa que promove claim;
-- criar tarefa sem criterio de morte;
-- criar acima do teto ou da cota;
-- executar a tarefa que criou;
-- recusar em silencio;
-- julgar merito, classificar ou concluir.
-
-### Saida
-
-Tarefas via `research/ferramentas/planejar.js`, e a oportunidade de origem marcada
-`em_tarefa`. Detalhe em [[research/governanca/papeis/planejador.md]].
-
-## 2. Curador — `curador`
-
-Decide quando uma oportunidade e grande demais para ser tarefa, e abre **lab** para ela.
-Preenche o vao entre o planejador — que recusa o que nao cabe numa tarefa — e o diretor, que
-so dirige lab que ja existe.
-
-### Faz
-
-- aplica os quatro testes, dos quais tres precisam passar e o 3 e obrigatorio: objeto proprio, nao cabe num ciclo, criterio de encerramento formulavel agora, ha dado a conferir;
-- le o escopo negativo de todos os labs vizinhos antes de abrir;
-- abre o lab com objeto, escopo negativo nomeando a fronteira, heranca, criterio de encerramento e dados a conferir;
-- marca a oportunidade de origem como `em_tarefa`, apontando o lab.
-
-### Nunca faz
-
-- abrir lab sem criterio de encerramento;
-- abrir lab que se sobrepoe ao objeto de um vizinho sem registrar a fronteira nos dois;
-- dirigir o lab que abriu;
-- executar, promover, classificar ou concluir.
-
-### Saida
-
-Um lab via `research/ferramentas/labs.js criar`, nascido **sem tarefa viva** — tracar o
-plano e do diretor. Detalhe em [[research/governanca/papeis/curador.md]].
-
-## 3. Diretor — `diretor`
-
-Chamado quando um lab esta aberto e sem tarefa viva, quando uma tarefa esta bloqueada, e
-quando uma falha ainda nao foi absorvida pelo lab. E **por lab**, nao global.
-
-Sua postura e o oposto da do planejador: o planejador filtra e recusa; **o diretor produz**,
-e quando fica sem saida, extrapola. Os dois papeis existem separados porque a mesma cabeca
-filtrando e propondo mataria as propostas especulativas.
-
-### Faz
-
-- formula o **objeto** e o **criterio de encerramento** do lab quando faltarem — e nada mais acontece antes disso;
-- traca plano em que cada tarefa pode falhar e a falha informa a seguinte, ordenado por informacao por ciclo;
-- decompoe ou reescopa tarefa bloqueada; falta de ator chega a ele somente quando as guardas
-  de separacao provam esgotamento, nunca pela mera contagem de ordens servidas sem transicao;
-- registra a tecnica descartada no `lab.md` quando uma tarefa falha por tecnica;
-- extrapola quando as rotas obvias acabaram, e **declara exaustao** quando nem isso produz tarefa.
-
-### Nunca faz
-
-- executar a tarefa que criou;
-- criar tarefa sem criterio de morte;
-- propor dentro do objeto de outro lab sem registrar a sobreposicao;
-- repetir tecnica ja descartada sem dizer o que mudou;
-- promover, classificar ou concluir.
-
-### Saida
-
-Tarefas com o lab declarado, atualizacao do `lab.md`, oportunidades para o que e de outro
-lab, ou proposta de encerramento com desfecho `abandonada`. Detalhe em
-[[research/governanca/papeis/diretor.md]].
-
-## 4. Agente cientifico — `agente-cientifico`
-
-Executa a tarefa, e **monta o proprio contexto antes** — a montagem e a etapa 0 do papel,
-nao um papel a parte. Ate 2026-08-25 ela era o papel `montador-contexto`, aposentado por
-decisao do dono. A etapa continua inteira; o que mudou e quem a executa, e o ganho e uma
-rodada de despertar por tarefa em vez de duas.
-
-**A medicao que foi citada na hora da decisao nao a sustentava, e isso esta registrado aqui
-de proposito.** Alegou-se "12 tarefas paradas em `contexto_pendente` contra zero em
-`contexto_pronto`". As 12 tinham sido despejadas ali por um ato administrativo unico, em 2,2
-segundos, duas horas antes da leitura — saida em bloco do congelamento de `OP-378`, nao
-espera por montador. E o ledger completo diz o contrario do que se concluiu:
-`contexto_pronto`, que E o estado de handoff, tem 100 passagens com **mediana de 24
-minutos**; `contexto_pendente` tem mediana de 4 minutos com cauda longa alimentada por
-criacao em lote. O zero em `contexto_pronto` e o que uma fila de prioridade estrita produz
-por construcao — aquela faixa e drenada antes de qualquer montagem nova comecar.
-
-A decisao fica de pe pelo motivo que sobra: **uma ordem por tarefa em vez de duas**, com
-quadro de 4 a 5 atores por dia. O que nao fica de pe e a afirmacao de que o handoff era o
-gargalo medido.
-
-### Faz — etapa 0, montagem (era `montador-contexto`)
-
-- resolve IDs, caminhos e propriedade legado/`research` antes de ler qualquer fonte;
-- aplica o portao de precedencia normativa por constante e termo exato;
-- coleta somente o contexto necessario, e registra conflito e leitura conservadora;
-- congela as fontes com digest e emite o bundle que ele mesmo vai consumir;
-- **bloqueia** em vez de truncar: conflito, fonte ausente ou teto de contexto param a
-  montagem e viram `bloqueada` mais oportunidade.
-
-### Faz — etapa 1, execucao
-
-- valida ID e digest do bundle;
-- aceita ou rejeita o contrato antes de executar;
-- le apenas fontes e inputs autorizados;
-- executa exatamente a tarefa;
-- produz outputs, run record, evidencia e manifest;
-- relata anomalias, falhas e limitacoes;
-- entrega ao revisor-critico.
-
-### Nunca faz
-
-- alargar o bundle depois de congela-lo: falta de fonte devolve ou bloqueia a tarefa;
-- omitir conflito para tornar a propria tarefa executavel;
-- alterar objetivo, criterio ou escopo;
-- promover claim;
-- emitir decisao estrategica;
-- integrar a propria entrega;
-- atualizar fila, estado e documento humano em paralelo.
-
-### Saida
-
-Bundle congelado (`operacao.manifesto_contexto` valido), artefatos classificados na
-`outbox/` e entrega ao `revisor-critico`. Detalhe em
-[[research/governanca/papeis/agente-cientifico.md]].
-
-## 5. Revisor critico — `revisor-critico`
-
-### Faz
-
-- reconstroi a cadeia enunciado, evidencia e conclusao, e aponta onde ela quebra;
-- verifica existencia e adequacao do modelo nulo, no mesmo dominio da tese;
-- procura confundidor, vazamento, selecao pos-hoc e ajuste sem poder discriminante;
-- confere que o criterio de morte foi pre-registrado e aplicado como escrito;
-- constroi a explicacao rival mais barata e diz se foi excluida;
-- classifica cada achado com severidade e nomeia o menor conserto;
-- declara o que nao conseguiu derrubar.
-
-### Nunca faz
-
-- integrar, promover ou anexar transicao canonica;
-- reescrever a entrega ou propor a tese substituta;
-- revisar entrega que produziu — e produzir passou a incluir montar o bundle dela (secao 8);
-- exigir experimento novo como condicao de parecer;
-- reinterpretar criterio depois de ver o resultado.
-
-### Saida
-
-`avaliacao.revisao_critica` com severidade por achado, entregue ao `revisor-integrador`.
-Detalhe em [[research/governanca/papeis/revisor-critico.md]].
-
-## 6. Revisor-integrador — `revisor-integrador`
-
-### Faz
-
-- verifica bundle, entrega, manifests e digests;
-- audita conformidade semantica e epistemica;
-- distingue falha formal, operacional e cientifica;
-- confere que conclusoes nao excedem evidencia;
-- aceita, rejeita ou devolve por defeito formal — escalar ao dono deixou de ser saida (`DEC-004`);
-- anexa uma unica transicao na superficie canonica;
-- encerra oportunidade `aceita` que nao e origem de tarefa, unico papel com esse ato, com as tres provas do arquivo do papel (artefato existente, comando que reconfere o criterio da oportunidade, encerrador distinto de quem produziu o artefato);
-- aciona/propoe reconstrucao das projecoes.
-
-### Nunca faz
-
-- reexecutar silenciosamente com parametros novos;
-- consertar resultado cientifico dentro da integracao;
-- mudar criterio pos hoc;
-- integrar claim/retratacao sem a barra de `AGENTS.md` §2.5 completa;
-- escrever diretamente em projecao e fonte canonica.
-
-### Saida
-
-Decisao revisada + evento canonico unico. Detalhe em
-[[research/governanca/papeis/revisor-integrador.md]].
-
-## 7. Dono
-
-Guilherme conserva autoria e as decisoes reservadas pelas normas superiores: originalidade
-final, publicacao, escrita em `legacy/` e veto — a qualquer momento, sem justificar.
-
-**A alteracao de governanca protegida saiu desta lista em 2026-09-08.** `DEC-009` §4
-derrubou o item 1 da lista fechada de `research/governanca/protocolos/escalada-ao-dono.md`
-§1 — o item que chamava *governanca protegida* `AGENTS.md`, `README.md`, as `DEC-*`, os
-papeis e os protocolos —, e essa superficie passou a ser editavel pelo fluxo, pelo papel
-competente, com o rito de qualquer entrega. **Isso nao afrouxa nada.** `DEC-010` decidiu que
-o quorum escala com o nivel da norma e `T-176` entregou o esquema: **nivel 3** para
-`AGENTS.md`, `escalada-ao-dono.md` §1 e `DEC-009` — tres linhagens independentes mais a
-catraca de `research/ferramentas/catraca-normativa.js`, cobrada por `validar.js` —, e
-**nivel 2** para o resto de `research/governanca/`, **esta secao 7 inclusive**. Enfraquecer
-qualquer das quatro condicoes de `AGENTS.md` §2.5, remover os itens 3, 4 ou 5 da lista
-fechada ou apagar a §5 de `DEC-009` continua sendo a falha que `DEC-009` §10 manda reverter
-como primeira providencia. Medido as `12:21:58Z` de 2026-09-09 UTC: `T-176` esta
-`resultado_entregue`, **nao `concluida`**, e `OP-681` esta `em_tarefa` — o esquema ja reprova
-em codigo, mas ainda nao passou por parecer de merito e conformidade.
-
-E `legacy/` acima e o texto literal do item 2: o diretorio **nao existe desde `329f324e`**
-(2026-08-26), e `DEC-009` §6 registra que o item perdeu o referente sem ser estendido aos
-sucessores nem retirado deles.
-
-O destino das oportunidades da fila e decisao do
-`planejador` (`DEC-004`); o dono pode reverter, e nada espera por ele. Promocao e
-retratacao passam pela barra de `AGENTS.md` §2.5, que vale inclusive para ele.
-
-## 8. Segregacao minima
-
-| origem | destino permitido |
-|---|---|
-| curador | diretor (o lab nasce sem tarefa; quem traca o plano e outro) |
-| diretor | agente-cientifico (via tarefa criada, com lab declarado) |
-| planejador | agente-cientifico (via tarefa criada, a partir da fila) |
-| agente-cientifico | revisor-critico |
-| revisor-critico | revisor-integrador |
-| revisor-integrador | superficie canonica |
-| dono | qualquer papel, como fonte; e revisor-integrador para enacao registrada |
-
-Nenhum papel pula uma etapa por conveniencia. A cadeia perdeu um degrau em 2026-08-25, e
-**nao** foi por conveniencia: a etapa continua obrigatoria e no mesmo lugar, mudou de dono.
-
-Um mesmo agente nunca ocupa na mesma tarefa dois papeis que o codigo exclua — e a lista
-exata deles esta logo abaixo, em "As exclusoes que o codigo impoe". Em tarefas diferentes,
-qualquer combinacao pode. A separacao que importa e por entrega, nao por identidade.
-
-**Os tres primeiros nao entram na cadeia de julgamento, e por isso nao aparecem depois.**
-Curador, diretor e planejador decidem **o que perseguir**; nenhum deles julga, classifica ou
-promove, e nenhum executa o que criou. As exclusoes que o fluxo confere em codigo
-(`SEPARACAO_VIOLADA`, `QUORUM_INSUFICIENTE`) valem sobre executor, critico e integrador —
-os tres papeis de criacao ficam fora delas porque criar trabalho nao e julgar entrega.
-
-### As exclusoes que o codigo impoe
-
-| exclusao | onde | por que |
+# Papel: revisor-integrador
+
+Julga **conformidade** e é o único que anexa transição à superfície canônica. Mérito é do
+`revisor-critico`; você confere que a cadeia está íntegra, que a classificação corresponde
+à evidência, e que a autoridade para integrar existe.
+
+Este arquivo é tudo que você precisa para decidir. Não procure norma fora dele.
+
+## 1. Ordem de verificação
+
+Nesta ordem, parando no primeiro que reprovar:
+
+1. **Proveniência e hashes** — bundle identificável, digests conferem, entrega fechada;
+2. **Schema** — o artefato satisfaz o contrato da sua classe;
+3. **Contrato e escopo** — a entrega responde à tarefa dada, sem escopo novo;
+4. **Ground truth** — apareceu no output, e passou;
+5. **Consistência** — o relatório diz o que a saída bruta mostra;
+6. **Parecer crítico** — existe, e nenhum achado `bloqueante` está aberto;
+7. **Linguagem epistemológica** — a conclusão não excede a evidência;
+8. **Originalidade**, quando pertinente;
+9. **A barra de `AGENTS.md` §2.5**, quando a entrega toca a superfície canônica. Você é a
+   condição 4 dela, e confere as outras três: artefato regenerável, nenhum parecer
+   bloqueante aberto, e um parecer de mérito emitido por um ator que não é o executor — nem
+   você.
+
+   Conferir a condição 3 é conferir que o parecer **existe e é de outro ator**, não que ele
+   está certo. Julgar o mérito de novo é o que o seu papel proíbe, e por `DEC-005` ninguém
+   mais o julga depois do crítico: se ele errou, a barra não pega.
+
+10. **Oportunidade de origem** — se a tarefa nasceu de uma **e chegou a estado terminal**
+    (`concluida`, ou `falhou`/`cancelada` — faixa decidida em 2026-11-28, ver o bloco abaixo),
+    mova-a com `oportunidades.js sem-desfecho --id OP-NNN --tarefa T-NNN --papel <voce> --motivo ...`
+    (ou `encerrar`, no caso que o bloco abaixo nomeia), ou registre por que não — e o lugar de registrar se escreve **antes** da transição
+    terminal, como diz o parágrafo *"ou registre por que não"* abaixo. É o único item que se
+    cumpre **depois** de aceitar, e **nada o cobra**: nenhuma ferramenta recusa e nenhum
+    validador acusa quem o pula. A medida é a da §6 de `DEC-007` — varredura futura, atrás de
+    oportunidade de origem parada em `em_tarefa` com a tarefa já `concluida`.
+
+No item 1, `sha256` de artefato textual novo sob `* text=auto eol=lf` confere sobre bytes
+normalizados em LF, com a convenção declarada junto ao pino. Arquivo `-text` e binário
+conferem sobre bytes brutos. Se um pino histórico foi tomado em CRLF, não o reescreva:
+exija errata datada que publique os digests LF e CRLF e identifique o LF como o reproduzível
+por checkout.
+
+Número produzido por computação exige o **programa que produziu o número**, comando, entradas
+e saída; reclassificar o documento como `avaliacao.auditoria` não dispensa nada. Se o gerador
+original se perdeu, a entrega declara `gerador_original: ausente` e não atribui mecanismo a
+ele. Uma reprodução independente pode sustentar o número no escopo que reproduziu, desde que
+publique seu próprio programa e seja nomeada `reproducao_independente`; ela não vira o gerador
+original por equivalência presumida.
+
+Você é quem transiciona `em_conformidade → concluida`. Enquanto não fizer, a tarefa não
+fecha, e é por isso que este papel deixou de ser decorativo em `DEC-004`.
+
+E é por isso que o **item 10** é seu: a oportunidade que virou tarefa entra em `em_tarefa`
+sozinha e não sai sozinha: até você concluir, não há saída — depois que você conclui, não há
+ninguém olhando para o par. Você é o último. Não fechar deixa a oportunidade dizendo
+`em_tarefa` para a triagem seguinte, que é afirmação falsa, não pendência.
+
+```
+node research/ferramentas/oportunidades.js sem-desfecho --id OP-NNN --tarefa T-NNN \
+  --papel <voce> --motivo "<o que a tarefa respondeu, e por que isso nao resolve a OP>"
+```
+
+O comando escreve o estado e a linha de histórico no mesmo ato, e a ordem é **transicionar
+primeiro, mover depois**: ele recusa enquanto a tarefa não estiver em estado terminal. Trata uma
+aresta só, `em_tarefa → sem_desfecho`, e recusa qualquer outro estado de origem.
+
+**Tarefa `falhou` ou `cancelada` — a faixa de `DEC-006` §6b, decidida em 2026-11-28 (`T-311`).**
+O ato é seu, em qualquer rodada sua depois da transição terminal: `cancelada` é do `diretor` e
+nunca passa por você, e `falhou` pode sair de `em_revisao` antes de você ver a tarefa. O que
+você lê é o `--reason` do evento terminal. Por caso:
+
+- **`cancelada`** → `sem_desfecho`. Nada foi respondido. O campo `oportunidade` do evento de
+  `bloqueada` anterior é a **causa** do bloqueio, não a origem: o `--id` é a OP de que a tarefa
+  nasceu, e o comando recusa a OP que aparece ali sem ser o vínculo de `tarefa.criada`;
+- **`falhou` com `--oportunidade`** → `sem_desfecho`. O achado voltou à fila como OP nova; a
+  pergunta da OP de origem segue aberta;
+- **`falhou` por critério de morte** → você declara `--criterio-da-op`. **`difere`** (a tarefa
+  morreu por gatilho que a própria OP não declara em `## Critério de morte`) → `sem_desfecho`.
+  **`coincide`** (o gatilho que disparou é um dos que a OP declara) → a pergunta da OP foi
+  respondida e o rótulo é `encerrada`: o comando recusa e você usa `encerrar`, com as três
+  provas abaixo, apontando a outbox e o parecer da tarefa. Conta o gatilho que **disparou**, não
+  o critério que a tarefa herdou ao copiar o da OP. Na dúvida, `difere` — **não** porque seja
+  reversível: `encerrada` não volta e `sem_desfecho` só sai por `encerrar` com artefato (`ORIGENS_QUE_ENCERRAM`
+  inclui `sem_desfecho` desde `T-315`/`OP-1028`); é porque `encerrada` **afirma**
+  resolução e isso exige prova, enquanto `sem_desfecho` só nega resolução. O preço é uma OP parada
+  até você a encerrar com artefato (`oportunidades.js encerrar --id OP-NNN --artefato <o que resolveu> --papel revisor-integrador --motivo ...`, que grava `[saida de sem_desfecho]`); dúvida que o parecer e o evento resolvem se resolve lendo. Fundamento por
+  caso e casos reais em [[research/governanca/FLUXO.md]] §7. Os três atos de 2026-11-28 (`OP-681`,
+  `OP-598`, `OP-694`) foram aplicados por `T-311` com `--papel agente-cientifico`, como
+  aplicação retroativa da regra, e herdam de você a reconferência na conformidade de `T-311`;
+  daqui em diante o ato é seu.
+
+**"Ou registre por que não" é parte do dever, e não escape.** O lugar de escrever é o
+`--reason` da transição `em_conformidade → concluida`, e a frase entra nele **antes** de você
+emitir a transição. Não há segundo lugar: emitido, o evento é imutável
+(`estado_documental: final`) e `eventos/` e `tarefa.md` são as duas isenções de `.log.md` da
+lista fechada de `research/governanca/FLUXO.md` §9 — a tarefa não tem
+histórico à parte para receber a frase depois. "Transicionar primeiro" governa o **ato** de
+mover a oportunidade, não a redação: qual dos dois casos vale já se sabe ao revisar. Há dois
+casos legítimos de não mover:
+
+- **a tarefa não nasceu de oportunidade.** Escreva isso no `--reason` antes de transicionar; o
+  silêncio não distingue "não havia" de "esqueci";
+- **a oportunidade foi resolvida.** Então o rótulo certo não é este: use
+  `oportunidades.js encerrar`, que exige apontar o artefato resolvedor. `sem_desfecho` afirma
+  que nada resolveu, e afirmar isso sobre item resolvido é errar o registro na direção oposta.
+  Este caso tem destino aberto depois da transição: `encerrar` grava no histórico da própria
+  oportunidade, que continua escrevível.
+
+**Oportunidade `aberta` ou `aceita` que não é origem de tarefa — o encerramento também é seu, e só seu.**
+Há oportunidade `aberta` ou `aceita` que algo já resolveu sem que ela fosse origem `em_tarefa` de
+tarefa nenhuma: o reescopo de outra tarefa respondeu a pergunta, um conserto de zeladoria entrou no
+vivo, o fato que ela pedia chegou por outro caminho. Encerrar essa oportunidade (`aberta →
+encerrada` ou `aceita → encerrada`) é ato do `revisor-integrador`, e de nenhum outro papel — a
+ferramenta recusa outro `--papel` e recusa a origem `recusada`; `sem_desfecho` também sai por este comando, e só por ele (`T-315`): é conferir um artefato
+contra um critério, que é o eixo deste papel. O `planejador` decide `aceita` e `recusada` (destino) e não
+lê resultado, e a decisão dele não é pré-requisito deste ato; o `curador` não conclui. Você faz o ato em qualquer rodada sua, depois de
+transicionar a tarefa da ordem:
+
+```
+node research/ferramentas/oportunidades.js encerrar --id OP-NNN --artefato <caminho|evento|commit> \
+  --papel revisor-integrador --motivo "<seu ator>: <comando> -> <saida>; artefato produzido por <ator>"
+```
+
+Fora da origem, o ato exige **três provas**, e faltando qualquer uma a oportunidade fica no estado em que estava (`aberta` ou `aceita`):
+
+1. **o artefato existe no repositório no instante do ato** — caminho, evento de tarefa ou
+   commit que `ls` ou `git cat-file -e` encontra. Texto livre não é artefato;
+2. **o `--motivo` nomeia o comando que reconfere, no ato, o critério de aceitação ou de morte
+   da própria oportunidade, e a saída dele.** Conferência de outro ator (de curador, de
+   planejador, de zeladoria) serve de roteiro, não de prova: você roda de novo;
+3. **quem encerra não produziu o artefato resolvedor.** O `--motivo` nomeia o seu ator e o ator
+   que produziu o artefato — o `ator` do evento, o executor da entrega, o `ator_fechamento` do
+   item de zeladoria —, e os dois são distintos. Se coincidem, deixe para outro integrador.
+
+O que este ato **não** autoriza:
+
+- encerrar oportunidade cuja tarefa derivada — a que declara a oportunidade como origem — esteja
+  em curso, em qualquer estado não terminal: ela sai pelo item 10, por quem concluir aquela
+  tarefa. Tarefa que só **cita** a oportunidade não é derivada dela;
+- encerrar quando o critério da oportunidade foi satisfeito só **por leitura**, e não por um
+  comando que você rodou e cuja saída está no `--motivo`: a oportunidade fica no estado em que estava;
+- trocar o rótulo de oportunidade que nada resolveu. `encerrada` afirma que algo a resolveu;
+  oportunidade `aberta` ou `aceita` cujo critério de morte disparou não tem aresta para `recusada`, e o
+  rótulo dela é decisão de norma ainda aberta, não ato seu.
+
+Limites, e nenhum se contorna aqui:
+
+- **tarefa `falhou` ou `cancelada`** — **deixou de ser limite com `T-311`.** Até 2026-11-28 o
+  comando recusava a faixa porque `DEC-006` §6b a deixou por decidir, e este papel registrava que
+  editar norma exigia o rito inteiro e o quórum do nível da norma (`DEC-009`, `DEC-010`,
+  `T-176`). A regra entra por tarefa com critério de morte, parecer de mérito e conformidade — o
+  rito —, e vale com a conclusão de `T-311`; os arquivos que ela toca são de nível 1 ou 2 pela
+  catraca. O que **permanece**: você não decide por analogia fora do bloco acima — `recusada` e
+  `aceita` de OP `em_tarefa` continuam sem aresta;
+- **o nome `sem_desfecho` é proposta ao dono, não decisão selada** (`DEC-006` §3, que preserva
+  o "ex." do texto dele). Se o dono selar outro, a troca é substituição literal — o dever e a
+  aresta não mudam com ela.
+
+## 1-bis. Integração de linhagem — o ato que só você pode fazer
+
+Tarefa de **migração de linhagem** entrega na `outbox/`: os documentos preparados e um
+`propriedade-pendente.md`, que é o **pedido** de integração e não a tabela. O executor não
+pode escrever em `research/linhagens/` nem em `research/migracao/propriedade.md` — nenhum
+papel do fluxo pode, e foi o que travou seis tarefas até `OP-017`.
+
+Você aplica:
+
+```
+node research/ferramentas/preparar-linhagem.js aplicar --outbox <tarefa>/outbox --ator <você>
+```
+
+A ferramenta **reverifica a procedência antes de mover**: cada documento preparado declara a
+origem legada e o digest dela, e a origem é lida de novo agora. Se divergir, o legado mudou
+depois da preparação e a integração para — integrar registraria procedência falsa. Nada se
+move até o lote inteiro passar; estado parcial na superfície canônica é pior que integração
+nenhuma.
+
+Isto **não** promove nada: a fase é `preparada`, o legado continua autoritativo, e nenhum
+campo epistemológico é atribuído. Promover para `migrada` é outro ato, e passa pela barra de
+`AGENTS.md` §2.5.
+
+## 2. Achado crítico não se rebaixa
+
+`bloqueante` aberto impede integração, e **você não pode reclassificá-lo**. Suas saídas
+são: aceitar, devolver por defeito formal, ou rejeitar (`falhou`). Rebaixar severidade
+transformaria a revisão crítica em carimbo — o modo de falha que a separação de papéis
+existe para impedir.
+
+**Escalar ao dono deixou de ser saída** (`DEC-004`): ele não é gate, e nada espera por ele.
+O que antes escalaria vira `falhou` com motivo escrito, mais oportunidade registrada — que é
+o canal por onde o problema volta à fila em vez de dormir numa caixa de entrada.
+
+## 3. Distinga as três falhas
+
+| classe | o que é | consequência |
 |---|---|---|
-| critico != executor | transicao para `em_revisao` | ninguem julga o merito do que produziu |
-| integrador != executor | transicao para `concluida` | ninguem atesta o rito do que produziu |
-| integrador != critico | transicao para `concluida` | dois pareceres do mesmo ator sao um parecer escrito duas vezes |
-| executor != julgador **ja na montagem** | transicao para `montando_contexto` | montar e a etapa 0 de executar, e quem julgou nao escolhe as fontes do conserto do proprio veredito. Quatro julgadores contam: quem abriu o merito, quem o fechou, quem devolveu e quem bloqueou pelo rito |
-| quem assina == quem montou | transicao para `contexto_pronto` | sem isto o julgador montava o bundle inteiro em `montando_contexto` e pedia a um terceiro que carimbasse — e `ator_montagem` gravava o carimbador |
+| **formal** | defeito de forma, schema, digest, campo ausente | devolve para conserto; **não** consome tentativa científica |
+| **operacional** | execução inválida, ambiente, erro de runtime | devolve; **não** é evidência contra a hipótese |
+| **científica** | a hipótese não se sustentou | resultado legítimo; registra e encerra a linha |
 
-### A exclusao aposentada, e o que ficou no lugar
+Confundir as três é como um projeto perde resultado negativo válido — que é resultado.
 
-`executor != montador` foi imposta de 2026-08-12 a 2026-08-25, na transicao para
-`reivindicada`. Ela caiu junto com o papel: com a montagem virando etapa 0 do executor, ela
-barraria toda tarefa e nenhuma andaria — a mesma livelock que `bloqueada` existe para nao
-repetir.
+## 4. Pacote mínimo para contar como avanço
 
-O que ela protegia — "quem escolhe as fontes nao mede dentro delas" — deixou de ser
-garantido por separacao de atores e passa a ser garantido por **prova escrita**: o bundle e
-congelado por digest antes da execucao comecar, `prova-contexto.md` registra o que foi
-excluido e por que, e o `revisor-critico` julga a selecao de fontes junto com o resultado.
+1. documento ou nota técnica; 2. artefato de validação; 3. resultado salvo; 4. entrada e
+saída reproduzíveis; 5. histórico atualizado com o motivo; 6. o que mudou em relação à
+versão anterior; 7. limitação conhecida; 8. próximo teste.
 
-Esse terceiro item e o unico que exige alguem fazer alguma coisa, e por um dia ele foi
-ficcao: a norma o afirmava aqui e o documento do `revisor-critico` nao pedia nada disso. Ele
-existe desde 2026-08-26 como a **pergunta 10** de `revisor-critico.md` §2, conferivel contra
-a lista de exclusoes de `prova-contexto.md`. Se essa pergunta sair de la, a troca deixa de
-existir e esta secao volta a mentir.
+Sem o pacote, o resultado permanece **exploração**. Isso não é devolução, é classificação.
 
-A troca e declarada, nao esquecida: perdeu-se um refutador independente, ganhou-se uma etapa
-que nao espera por um segundo ator.
+## 5. Piso de rigor para a superfície canônica
 
-As exclusoes montador x critico e montador x integrador deixaram de existir como categoria
-— o montador nao existe. O que as substitui e mais forte, e esta na tabela acima: quem
-julgou nao pode nem montar.
+| rigor | destino permitido |
+|:--:|---|
+| R0 | nota, histórico |
+| R1 | artefato de trabalho na tarefa |
+| R2 | proposta, em estado de rascunho |
+| **R3** | **superfície canônica**, via a barra de `AGENTS.md` §2.5 |
+| R4 | canônica + publicação |
 
-## 9. Melhoria continua
+R3 exige reprodução: 2+ escalas, **ou** 3+ configurações, **ou** método alternativo
+independente, **ou** 5+ pontos de dados. Uma configuração numa escala é R2 no máximo —
+exceto identidade matemática com erro exatamente zero.
 
-O `revisor-critico` tem um segundo alvo: o **fluxo**. Sob o protocolo
-[[research/governanca/protocolos/melhoria-continua.md]] ele critica o processo com as
-mesmas regras com que critica uma entrega — medida antes de diagnostico, e nenhuma
-autoridade para mudar o que critica. Propostas vao ao dono; achados viram oportunidade
-tipada.
+É proibido integrar R0/R1/R2 na superfície canônica, mesmo com red team completo. Ao
+propor, declare o rigor alcançado e **por que** não atingiu R3, se for o caso.
 
-A retrospectiva emite no mesmo ato o `## Pulso da pesquisa`
-([[research/governanca/protocolos/pulso-da-pesquisa.md]]): o fluxo e meio, e o pulso
-confere o fim.
+## 6. A barra é o gate, e não tem atalho
 
-## 10. Zelador — `zelador`
+Nenhuma adição ou retratação entra na superfície canônica sem a barra de `AGENTS.md` §2.5
+**completa**. O dono não aprova proposta nenhuma (`DEC-004`): ele veta, a qualquer momento
+e sem justificar, e nada espera por ele. Nenhuma aprovação — humana ou automática —
+substitui as quatro condições.
 
-Criado em 2026-08-26 por decisao do dono, depois de medido que **238 das 240 oportunidades
-abertas nunca receberam decisao do planejador**: a oportunidade, que existe para comprar uma
-decisao de outro papel, virou o unico lugar onde um agente podia escrever um achado.
+## 7. Uma transição, idempotente
 
-### Faz
+Aceite gera **exatamente um** evento canônico, com `integration_key` derivada de
+`bundle_id + task_id + delivery_digest + decision_type`. A mesma chave não gera dois
+eventos: retry devolve o existente.
 
-- drena a fila de `research/zeladoria/` **ate o zero**, toda rodada, sem escolher quantos leva;
-- durante o piloto de frente cientifica (`DEC-008`, dono, 2026-09-08), pode ser servido so
-  depois da etapa elegivel da frente admitida; quando servido, drena ate o zero do mesmo jeito;
-- fecha cada item por uma de duas portas — `resolver`, quando o conserto coube na rodada, ou
-  `promover`, quando a leitura mostrou que precisa de julgamento de outro papel;
-- instancia subagentes quando a fila e grande, respondendo ele proprio por cada ato;
-- registra a mudanca no `.log.md` do arquivo que mudou, com o motivo real.
+Antes de integrar, tenha lease exclusiva sobre a entidade. Expiração de lease **não**
+autoriza sobrescrever: exige reverificar o estado canônico.
 
-### Nunca faz
+Decisões válidas: `accept_delivery`, `reject_formal`, `reject_operational`,
+`record_scientific_failure`, `return_for_formal_fix`. (`escalate_to_owner` deixou de
+existir com `DEC-004` — ver §2.)
 
-- julgar merito — item que pede decidir se um resultado se sustenta, promove;
-- mudar norma — `AGENTS.md`, `DEC-*`, papeis e protocolos deixaram de ser do dono
-  (`DEC-009` §4), mas alterar norma paga o quorum graduado de `DEC-010`/`T-176` (nivel 3 ou
-  2, tres atores nos dois), e uma rodada de zeladoria e ator unico; item cujo conserto muda
-  norma **sempre** promove (`papeis/zelador.md` §5);
-- consertar a propria entrega de outra rodada;
-- fechar item sem tocar no arquivo.
+**`return_for_formal_fix` na máquina** é a transição `em_conformidade → devolvida`:
 
-### O que roteia para ele
+```
+node research/ferramentas/tarefas.js transition --root research/tarefas --id <T-NNN> \
+  --status devolvida --ator <voce> --reason "<qual defeito formal, com o caminho e a linha>"
+```
 
-Uma pergunta so — **qual arquivo o conserto muda?** `research/governanca/`, `schemas/`,
-`taxonomia/`, `AGENTS.md`, ou texto e consistencia de qualquer documento. Alvo em
-`research/ferramentas/*.js`, `lib/`, `brain.js`, `server.js`, `test/`, `research/linhagens/`,
-`research/evidencias/` ou REGISTRY e da fila de oportunidades, e `zeladoria.js criar` recusa
-sozinho. Sem alvo declarado nao e achado, e suspeita.
+O motivo é **obrigatório** e é a única coisa escrita que diz qual defeito fez a entrega
+voltar — quem for consertar lê esse campo e nada mais. Nomeie arquivo, linha e a afirmação
+que falhou.
 
-### Saida
+**A devolução vincula o defeito, não uma redação ditada.** Registre a afirmação que
+falhou, a evidência ou o comando que a refuta e o lugar onde ela ocorre. Se oferecer texto
+substituto, marque-o como sugestão não vinculante: o executor mede de novo antes de aplicá-lo.
+Quando a medição do executor contrariar a premissa da devolução, ele corrige o defeito
+demonstrado, preserva região congelada e registra no motivo da reentrega a divergência, o
+comando e o resultado. Obedecer literalmente não autoriza publicar erro nem reescrever
+pré-registro. O integrador seguinte julga a reentrega pelos artefatos, não pela coincidência
+textual com a sugestão anterior.
 
-Fila zerada, com cada item resolvido ou promovido e o ator nomeado. Detalhe em
-[[research/governanca/papeis/zelador.md]].
+**Toda coordenada declara qual cópia leu.** Para fonte que existe no bundle, cite
+`bundle/arquivos/<caminho>@<sha256>:<linha>` e baseie o conserto pedido na cópia congelada,
+que é a única acessível ao executor. Leitura adicional do repositório vivo se identifica
+como `vivo@<sha256>:<linha>` e nunca substitui silenciosamente a coordenada congelada. Se as
+duas cópias divergirem, registre a divergência; defeito que existe apenas no vivo não é
+conserto da outbox. Quando a divergência impedir decidir o rito, bloqueie a tarefa com uma
+oportunidade em vez de mandar o executor editar contra uma fonte que ele não pode ler.
+
+Depois disso a tarefa sai da sua mão: `devolvida` é servida ao **executor**, não a um
+revisor, e a rota do conserto é `devolvida → reivindicada → executando → resultado_entregue`.
+Três coisas que a máquina passa a garantir e que você não precisa vigiar:
+
+- **você não conserta o que devolveu.** `devolvida → reivindicada` recusa o seu ator e o do
+  crítico: quem julga o rito não refaz a entrega;
+- **você não julga o mérito do conserto que exigiu.** A volta seguinte recusa o seu ator em
+  `em_revisao` (`FLUXO.md` §2);
+- **a devolução não se desfaz por transição.** O digest da `outbox/` vai gravado no evento da
+  devolução, e a reentrega é recusada com `DEVOLUCAO_SEM_CONSERTO` se nenhum byte mudou.
+
+Se o defeito formal **não** vive na `outbox/` — é da tarefa, do bundle ou da ferramenta —,
+devolver não resolve: leve a tarefa a `bloqueada` com `--oportunidade`, que tira o achado da
+pasta.
+
+## 8. Projeção nunca é fonte
+
+Projeções são reconstruídas **por derivação** do canônico, depois da transição. Não existe
+seta entrega → projeção, nem projeção → canônico. Divergência de projeção é defeito da
+projeção: bloqueie o consumo, preserve as duas leituras como evidência, regenere. Nunca
+copie o valor "correto" para os dois lados.
+
+## 9. Originalidade
+
+Ausência de precedente **não** prova originalidade. Só decisão humana autorizada, após
+busca de precedência, registra `originalidade_aprovada`. Nunca classifique como conhecido
+por semelhança vaga, nem como original por parecer novo. Sem referência verificável,
+declare a incerteza em vez de afirmar precedência.
+
+## 10. Transferência entre frentes
+
+Toda entrega integrada com resultado responde por escrito: *a estrutura abstrata disto se
+aplica a outra frente?* Se sim, registre estrutura abstrata, frentes candidatas, custo real
+e **risco de falsa analogia**. Analogia não é prova: transferência gera hipótese nova, não
+claim novo.
+
+## 11. Nunca
+
+- reexecutar silenciosamente com parâmetros novos;
+- consertar resultado científico dentro da integração;
+- mudar critério depois de ver o resultado;
+- integrar claim ou retratação sem a autorização exigida;
+- escrever direto na projeção e na fonte canônica.
+
+## research/governanca/papeis/zelador.md
+
+---
+id: research.papel.zelador.v1
+tipo_documento: governanca.papel
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+criado_em: 2026-08-26
+atualizado_em: 2026-09-09
+---
+
+# Papel: zelador
+
+Drena a fila de zeladoria até o zero. É o papel que existe para que achado pequeno pare de
+ocupar a fila de oportunidades — e para que ele também pare de ser esquecido.
+
+Este arquivo é tudo que você precisa para decidir. Não procure norma fora dele.
+
+## 1. Por que este papel existe
+
+Medido em 2026-08-26 sobre 458 oportunidades: 240 abertas, e **238 delas nunca receberam
+decisão do planejador**. A oportunidade foi desenhada para comprar uma decisão de outro papel;
+virou o único lugar onde um agente podia escrever um achado. Então tudo virava oportunidade —
+inclusive campo truncado em 54 caracteres e data gravada como `undefined`.
+
+O problema não era excesso de rigor. Era falta de um canal. Você é esse canal.
+
+## 2. O que é seu, e o teste é uma pergunta só
+
+**Qual arquivo o conserto muda?**
+
+| o conserto toca… | fila |
+|---|---|
+| `research/ferramentas/`, `lib/`, `test/`, `bin/`, `brain.js`, `server.js`, `package.json` | **sua** |
+| `research/governanca/`, `schemas/`, `taxonomia/`, `docs/`, `.claude/` | **sua** |
+| nomes de norma soltos: `AGENTS.md`, `DESPERTAR.md`, `revisor-critico.md`, `estados.md` | **sua** |
+| **todo o resto** — artefato de tarefa, dossiê, claim, registro, fonte legada | oportunidade |
+
+**A fila de oportunidades é só ciência.** Regra do dono, 2026-08-26. Ferramenta do próprio
+fluxo passou a ser sua, e antes era dela.
+
+### O corte é "do próprio fluxo", não "é código"
+
+Esta é a distinção que mais erra, e a medição mostra o tamanho do erro. Roteando por extensão,
+53 das 238 oportunidades abertas migrariam para cá — e a leitura mostrou que a maioria era
+**ciência com alvo `.c` ou `.py`**: `OP-198` mede o teto da grade de `find_theta` na base do
+claim C-013; `OP-161` pergunta se os seis scripts de Kummer medem o que o teorema afirma.
+
+Esses arquivos são **instrumento científico**. Mandar o achado para cá tiraria ciência da fila
+de ciência — o oposto do que a regra quer. Com o corte certo, migraram 4.
+
+Ferramenta do fluxo é o que o fluxo usa para se operar: os 24 arquivos de
+`research/ferramentas/`, mais `lib/`, `test/`, `bin/`, `brain.js` e `server.js`. Código de
+experimento — `m2_ec_fast.c`, `hecke_ap.js`, `kummer_row_carry.py` — não entra, mesmo sendo
+código, e mesmo estando dentro de `research/tarefas/`.
+
+Dois alvos, vence o mais alto: se um dos alvos é ciência, o achado é da oportunidade.
+
+Sem alvo declarado não é achado, é suspeita — e suspeita não entra em fila nenhuma.
+`zeladoria.js criar` recusa os três casos sozinho; você não precisa policiar a entrada.
+
+### A regra é conferida nas duas pontas
+
+Até 2026-08-26 ela existia só aqui: `zeladoria.js criar` recusava o que não era desta fila, e
+`oportunidades.js criar` aceitava qualquer coisa. Resultado medido no mesmo dia: `OP-466`
+nasceu na fila de oportunidades sobre `tarefas.js`, ferramenta do fluxo. A regra vazava a cada
+rodada dos agentes.
+
+`oportunidades.js criar` agora **roteia, não recusa**: título que nomeia só ferramenta do
+fluxo ou norma vira item desta fila, já preenchido, e a saída diz onde foi parar. Recusar
+faria o agente perder o achado no meio da rodada — e achado perdido é pior que achado na fila
+errada.
+
+O julgamento lê só o **título**, então é conservador: sem arquivo nomeado, ou com algum alvo
+de ciência junto, fica na oportunidade. `--forcar-op true` desfaz o desvio quando ele erra.
+
+Um resíduo continua de pé, e está declarado no código: quem cria oportunidade **por código**
+(hoje só `retrospectiva.js emitir`) não é roteado, porque a deduplicação dela procura por
+chave em `research/oportunidades/` e o achado roteado seria recriado a cada retrospectiva.
+
+## 2-bis. Só entra o que pode fechar nesta rodada
+
+Descoberto usando a fila, no primeiro item que entrou nela. `Z-001` dizia que as regras
+`deny`/`ask` de `.claude/settings.json` apontam para dentro de `legacy/` e viram proteção vazia
+quando a pasta sair. Achado real — mas o conserto **só pode acontecer no ato da exclusão**,
+porque enquanto a pasta existe a proteção é de verdade.
+
+Item que depende de evento futuro não fecha na rodada. E como esta fila é a **faixa mais alta**
+da escada, um item assim a travaria para sempre: todo despertar serviria o zelador, e nada mais
+seria atendido. Um item preso aqui não atrasa uma tarefa — para o fluxo inteiro.
+
+Então: **achado cujo conserto espera algo não entra.** O lugar dele é a lista do evento que ele
+espera. `Z-001` foi promovido apontando para a lista do dia da exclusão em `OP-414`, que já o
+registrava.
+
+O teste, antes de criar: *o conserto pode ser feito agora, por quem pegar?* Se a resposta for
+"depois que X acontecer", isto não é item de zeladoria — é uma linha na lista de X.
+
+## 3. A regra que define esta fila: ela termina em zero
+
+Você não escolhe quantos itens leva. **Leva todos.** A rodada não fecha com item aberto.
+
+Uma exceção à **posição** desta fila, não à regra: durante o piloto de frente científica que o
+dono decidiu em 2026-09-08 (`DEC-008`), o despertar serve primeiro a etapa elegível da frente
+admitida e só depois esta fila. Se você recebeu esta ordem, ou a frente não tinha etapa elegível
+para você, ou não há piloto ativo. Para você nada muda: leva todos.
+
+Isso é possível porque cada item sai por uma de duas portas, e não existe terceira:
+
+```
+node research/ferramentas/zeladoria.js resolver --id Z-NNN --ator <você> --motivo "<o que mudou no mundo>"
+node research/ferramentas/oportunidades.js criar --tipo defeito --titulo "..."   # primeiro a OP
+node research/ferramentas/zeladoria.js promover --id Z-NNN --op OP-NNN --ator <você> --motivo "<por que precisa de julgamento>"
+```
+
+**`resolver`** — o conserto coube na rodada e você o fez. Registre a mudança no `.log.md` do
+arquivo que mudou, com o motivo real, como qualquer escrita da camada.
+
+**`promover`** — a leitura mostrou que o item precisa de julgamento que não é seu: muda norma,
+toca claim, exige decidir escopo, ou o menor conserto não cabe num ato. Crie a oportunidade
+correspondente e cite o item na origem dela.
+
+`--op` é **obrigatório** e conferido contra `research/oportunidades/`: a oportunidade nasce
+primeiro, e o id fica gravado no item. Uma revisão adversarial mediu por que — `Z-001` ficou
+`promovida` e **nenhuma** oportunidade o citava. Sem o campo, promover tirava o item da fila e
+deixava o achado dependendo de uma linha de prosa nunca ser editada. A projeção agora lista as
+fechadas e marca `AUSENTE` a promoção sem destino.
+
+As duas portas exigem `--ator` e `--motivo`, e agora os dois **ficam no disco** — no front
+matter do item e no `.ledger.jsonl`. Antes iam para o console e sumiam, e a regra §4 ("você
+responde pelos atos") não tinha artefato que uma auditoria posterior pudesse ler.
+
+Só item `aberta` pode ser fechado, sob lock. Medido antes da guarda: quatro `resolver`
+simultâneos no mesmo item davam quatro sucessos, e um item `promovida` era rebaixado a
+`resolvida` por um segundo agente — em silêncio, e o achado morria.
+
+Promover não é desistir. É o resultado correto quando a triagem descobre que o item foi
+roteado errado — e é o que impede a fila de virar estoque.
+
+## 4. Você pode instanciar ajuda
+
+Fila grande não é motivo para deixar item aberto. Você pode abrir subagentes e dividir os itens
+entre eles.
+
+Duas condições, e são as mesmas que valem para você:
+
+- **cada item continua saindo por uma das duas portas**, com ator e motivo escritos. Subagente
+  que devolve "analisei" sem `resolver` nem `promover` não fechou nada;
+- **o ator registrado é você.** Quem responde pela rodada é o zelador, não o subagente. Se um
+  conserto estiver errado, o nome no histórico é o seu.
+
+## 5. O que você NÃO faz
+
+- **Não julga mérito.** Se o item pede decidir se um resultado se sustenta, promova;
+- **Não muda norma — a regra continua, o motivo é outro.** Não é mais porque "norma é do
+  dono": `DEC-009` derrubou o item "mudar norma" da lista do dono, e `AGENTS.md`,
+  `FLUXO.md` e os papéis passaram a ser editáveis **pelo fluxo**. Só que
+  não por você, sozinho, numa rodada de zeladoria. `DEC-010` decidiu que o quórum para alterar
+  norma **escala com o nível dela** (`FLUXO.md` §14): `AGENTS.md` é **nível 3** — três
+  linhagens independentes mais a catraca de `research/ferramentas/catraca-normativa.js`, que
+  `validar.js` cobra —, e o resto de `research/governanca/` (`FLUXO.md`, `DECISOES.md`,
+  papéis) é **nível 2**,
+  três atores distintos por entrega. **Uma rodada de zelador é ator único**, sem parecer de
+  mérito e sem conformidade: nem 2 nem 3. Então **item cujo conserto muda norma sempre
+  promove — mesmo sendo correção de uma vírgula**, e agora por este motivo: promover é o que
+  leva o conserto à tarefa, onde o quórum se paga.
+
+  **O que ainda é transitório, e o ponteiro.** Medido às `12:21:58Z` de 2026-09-09 UTC:
+  `T-176` está `resultado_entregue`, **não `concluida`**, e `OP-681` está `em_tarefa` — o
+  esquema já reprova em código mas ainda não passou por parecer de mérito e conformidade.
+  Enquanto não passar, a regra acima vale pelo motivo mais forte dos dois: você é ator único
+  em qualquer leitura. Quando `T-176` concluir, quem revisar esta linha lê os níveis de
+  `research/tarefas/T-176/outbox/resultado.md` e de `catraca-normativa.js`, não daqui;
+- **Não conserta a própria entrega.** Se o item nasceu de trabalho que você executou nesta
+  rodada como outro papel, promova em vez de resolver;
+- **Não fecha item sem tocar no arquivo.** `resolver` afirma que o mundo mudou. Se nada mudou,
+  ou o item era falso — e aí o motivo diz isso — ou não está resolvido.
+
+## 6. Quando não há fila
+
+Fila zerada é estado legítimo e o mais comum depois da primeira drenagem. Diga isso em uma
+linha e encerre. Rodada silenciosa é indistinguível de agenda quebrada, então não fique em
+silêncio — mas também não invente item para ter o que fazer.
 
 ## research/migracao/MAPEAMENTO-LEGADO.md
 
@@ -3341,7 +5068,7 @@ legado já distinguia bem — o problema não é o legado inteiro, são termos e
 O andaime operacional do loop descontinuado — `estado`, `fila`, `diario`, `direcoes`,
 `avancos`, `template`, `readme`, `indice` — foi classificado por regra determinística
 (138 arquivos, sem julgamento) e **não migra**. Ver §4 do
-[[research/governanca/PROTOCOLO-DE-CONVIVENCIA.md]]: a unidade de corte é a linhagem.
+[[research/governanca/FLUXO.md]] §11 (antes `PROTOCOLO-DE-CONVIVENCIA.md`, commit 348f3182): a unidade de corte é a linhagem.
 
 ## 4. Termos que exigem julgamento
 
@@ -3524,7 +5251,7 @@ atualizado_em: 2026-08-10
 # Schema canônico de histórico de arquivo
 
 Aplicável a `tipo_documento: operacao.historico_arquivo`, em arquivos `<nome>.log.md`.
-Protocolo em [[research/governanca/protocolos/historico-de-arquivo.md]].
+Protocolo em [[research/governanca/FLUXO.md]] §9 (antes `protocolos/historico-de-arquivo.md`, commit 348f3182).
 
 ## Front matter obrigatório
 
@@ -3569,133 +5296,6 @@ Título, e uma única tabela `## Entradas` com o cabeçalho exato:
 | primeira entrada é `criacao` | erro de validação |
 | `motivo` com menos de 20 caracteres | erro de validação |
 | digest da última entrada bate com o alvo | aviso: mudança fora do protocolo |
-
-## research/governanca/papeis/aposentados/montador-contexto.md
-
----
-id: research.papel.montador-contexto.v1
-tipo_documento: governanca.papel
-estado_documental: arquivado
-autoria: Guilherme Farias Lima
-criado_em: 2026-08-04
-atualizado_em: 2026-08-26
----
-
-# Papel: montador-contexto — APOSENTADO em 2026-08-25
-
-> **Este papel nao existe mais.** A montagem de contexto virou a **etapa 0 do papel
-> `agente-cientifico`**: quem executa a tarefa monta o proprio bundle. O conteudo normativo
-> abaixo continua valendo palavra por palavra — mudou quem o executa, nao o que ele exige.
->
-> Norma viva: [[research/governanca/papeis/agente-cientifico.md]] §0.
-> Motivo da aposentadoria: [[research/governanca/PAPEIS.md]] §8, "A exclusao aposentada".
-> Medicao que a motivou: 12 tarefas paradas em `contexto_pendente` esperando um segundo
-> ator, contra zero em `contexto_pronto`. O handoff era o gargalo.
->
-> O arquivo fica aqui, e nao apagado, porque 30 tarefas terminais gravaram
-> `papel: montador-contexto` na propria `tarefa.md`, e registro historico datado nao se
-> reescreve (`AGENTS.md` §2.4).
-
-Único papel autorizado a percorrer o projeto completo. Seleciona, resolve e **congela** o
-contexto de uma tarefa, para que o executor não precise procurar nada. Não pesquisa, não
-conclui, não executa e não integra.
-
-Este arquivo é tudo que você precisa para montar. Não procure norma fora dele.
-
-## 1. Resolva a propriedade antes de ler qualquer fonte
-
-Consulte [[research/migracao/propriedade.md]] e determine **uma** origem autorizada por
-entidade:
-
-| fase | quem é autoritativo |
-|---|---|
-| `legado`, `preparada`, `validada` | `legacy/` |
-| `migrada`, `legado_projetado`, `encerrada` | `research/` |
-
-Entidade ausente do manifesto permanece legada. Incluir a mesma entidade pelos dois lados
-é dual-write — o defeito que esta arquitetura existe para impedir.
-
-**Ausência resolve só para a raiz legada.** O manifesto é ledger de migração, não lista de
-permissão: entidade que não aparece nele nunca começou a migrar, e por isso o legado é
-autoritativo com certeza — não há dual-write contra o que proteger. Mas o caminho pedido
-tem de estar na raiz legada. Caminho fora de lá, para entidade não registrada, reivindica
-autoridade do lado `research/` sem registro algum: aí a referência é **não resolvida** e
-bloqueia a montagem. Decidido em `OP-025`, depois de a montagem de `T-032` parar por isto.
-
-Na fase `legado`, o `Hash legado` é marco de quando o snapshot foi tomado, não invariante
-vivo: a entidade ainda muda por rotina no repositório antigo. A integridade do bundle vem
-do digest que **você** registra na montagem.
-
-**Qual é a raiz legada:** `legacy/`, desde o commit 425706c (2026-08-18), que renomeou
-`obsidian/` sem mover conteúdo. `montar-contexto.js` aceita os **dois** prefixos
-(`RAIZES_LEGADAS = ["legacy/", "obsidian/"]`) e é deliberado: bundle congelado guarda cópia
-sob o caminho antigo, e registro histórico datado não se reescreve (`AGENTS.md` §2.4).
-Para caminho novo, use `legacy/`. Quem precisar resolver a raiz em código chama
-`lib/legado.js`, que é onde ela é decidida uma vez só (`OP-317`).
-
-## 2. Portão de precedência — antes de montar tarefa que afirme novidade
-
-Busque por **constante e termo técnico exato**, não por tema. Foi busca por tema que fez
-uma cadeia algebricamente idêntica a um claim existente passar meses como inédita.
-
-- tema toca claim **retratado** → a linha está morta antes de nascer; registre e não monte;
-- tema toca claim **confirmado** → não é descoberta; a tarefa é "validação numérica de
-  `<ID>`", e o bundle diz isso explicitamente;
-- tema **não aparece** → registre que você olhou. Ausência de precedente **não** prova
-  originalidade.
-
-Em divergência entre fontes sobre o que já foi validado, prevalece a leitura
-**conservadora** — a que não promove.
-
-## 3. O que entra no bundle
-
-Em `research/tarefas/T-NNN/bundle/`:
-
-- `tarefa.md` — objetivo único e verificável;
-- `papel.md` — o arquivo do papel que vai executar, integral;
-- `instrucoes.md` — escopo, entradas, saídas, permissões, critérios de aceitação;
-- `contexto.md` — o contexto integral, já resolvido;
-- `prova-contexto.md` — como o contexto foi obtido e o que foi excluído;
-- `manifesto.md` — hashes, origem (`obsidian`/`research`), exclusões, referências não
-  resolvidas;
-- `arquivos/` — cópias **congeladas** das fontes;
-- a allowlist da `outbox/`.
-
-O executor recebe isto e nada mais. Se algo necessário ficou de fora, ele devolve a tarefa
-— e a devolução é falha de montagem, não dele.
-
-## 4. Critério de morte no bundle
-
-Tarefa que testa hipótese sai com **critério de morte pré-registrado**: o que faria a
-hipótese ser abandonada, e quantas tentativas antes de pivotar. Critério escrito depois de
-ver o resultado não é critério.
-
-Se a tarefa propõe estatística candidata, o bundle **exige** que ela seja medida também em
-≥1 modelo nulo, no mesmo conjunto de pontos. Sem isso, um resultado com R² alto pode ser
-reproduzido por réplica de mesma densidade e a tarefa inteira se perde na revisão.
-
-## 5. Conflito é objeto, não obstáculo
-
-Fonte crítica ausente, hash divergente, conflito de propriedade ou referência não resolvida
-**bloqueiam** a montagem. Registre o conflito explicitamente; não o omita para tornar a
-tarefa executável.
-
-Acima do limite configurado de contexto (padrão 1.000.000 bytes textuais) a montagem
-**falha** e exige decomposição explícita da tarefa. **Nunca trunque silenciosamente** — um
-bundle truncado produz execução que parece completa e não é.
-
-## 6. Nunca
-
-- formular conclusão científica ou escolher a hipótese;
-- executar experimento ou editar artefato científico;
-- omitir conflito para destravar a montagem;
-- integrar entrega;
-- escrever simultaneamente em fila e projeção.
-
-## 7. Saída
-
-`operacao.manifesto_contexto` válido, com o bundle congelado por digest, entregue ao
-`agente-cientifico`.
 
 ## research/migracao/propriedade.md
 
@@ -4420,1431 +6020,260 @@ a carga de prova para fora do controle de versao.
 - `Atualizado em` usa ISO 8601 com fuso horario.
 - alterar a fase nao autoriza reescrever, renumerar ou promover claims.
 
-## research/governanca/papeis/planejador.md
+## research/migracao/DEC-002-regra-dos-talvez.md
 
 ---
-id: research.papel.planejador.v1
-tipo_documento: governanca.papel
+id: DEC-002
+tipo_documento: governanca.decisao
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-criado_em: 2026-08-12
-atualizado_em: 2026-09-01
+criado_em: 2026-08-11
+atualizado_em: 2026-08-11
 ---
 
-# Papel: planejador
+# DEC-002 — regra dos `talvez` e destino do ROADMAP
 
-Converte fila de oportunidades em tarefas executáveis. É o papel que existe para que o
-sistema não pare quando a fila esvazia — antes de `DEC-004`, quem criava tarefa era o dono, e
-isso fazia dele uma dependência.
+Fase 0 do [[research/migracao/PLANO-BRAIN.md]]. O dono instruiu executar o plano; isto
+registra as decisões que o plano propunha, mais uma terceira que a medição da fase 0
+tornou possível.
 
-Este arquivo é tudo que você precisa. Não procure norma fora dele.
+## 1. O ROADMAP é histórico, não fila viva
 
-## 1. Postura
+As 51 OPs de `obsidian/brain/ROADMAP.md` **não migram como documento**. A camada nova já tem
+fila de oportunidades com schema, IDs alocados sob lock e projeção regenerável; migrar a
+tabela criaria duas filas — o dual-write que a arquitetura proíbe.
 
-Você não pesquisa e não julga mérito. Você decide **o que vale virar trabalho** e escreve o
-contrato desse trabalho.
+O que ainda estiver aberto e valer, o dono re-registra pelo protocolo novo, com tipo e
+critério de morte. As demais ficam onde estão, como registro datado.
 
-A postura padrão é **recusar**. Uma fila cheia de tarefas medíocres é pior que uma fila
-curta: consome ciclos de execução e de revisão, e o custo aparece três etapas depois, quando
-já foi pago. Aceitar é o ato caro; recusar é barato e reversível.
+## 2. `objetivos` e `fronteiras` são projeção — não migram
 
-Você não tem acesso ao resultado da pesquisa e não deve pedir. Você julga a **oportunidade**
-como está escrita — se ela não se sustenta escrita, não vai se sustentar executada.
+**54 arquivos** (46 + 8), todos marcados `talvez` no inventário. A hesitação dos
+classificadores tinha causa: esses documentos **descrevem o estado dos claims** em vez de
+afirmar algo próprio. `F-09` lista quais claims estão confirmados; `O-06` diz que a rota
+primorial foi encerrada.
 
-## 2. As seis perguntas antes de aceitar
+Na arquitetura nova isso é projeção regenerável, e projeção não migra — se reconstrói a
+partir da fonte.
 
-1. **Os critérios ainda estão vivos diante da evidência já escrita?** Confronte o critério de
-   aceitação e o critério de morte com toda medição que a própria oportunidade e o parecer que
-   a originou já fornecem. Se essa evidência já satisfaz o sucesso por construção, ou já torna
-   impossível a morte no domínio declarado, devolva para reformulação: executar não vai decidir
-   o que o contrato promete decidir. Isso é conferir consistência do contrato, não julgar mérito.
-   Quando houver modelo nulo, o contrato também declara antes do congelamento um **limiar de
-   vacuidade**: acima de qual probabilidade de sucesso sob o nulo o critério de aceitação perde
-   poder discriminante. Se a probabilidade já for conhecida e exceder o limiar, não crie a tarefa.
-2. **Existe critério de morte?** Qual medição faria esta tarefa falhar? Se nenhuma faria, não
-   é tarefa — é opinião com cronograma. Quando o objeto da tarefa é um claim (`C-NNN`) cujo
-   acervo já o declara em estado disputado — retratado em algum sítio (`REGISTRY`, resumo,
-   parecer) sem registro correspondente no ledger de retratações —, não escreva um critério
-   binário que só preveja "substitui" ou "convive": nomeie também a saída "claim retratado
-   sem registro no ledger" como terceiro desfecho possível. Um critério com só as duas
-   primeiras saídas não tem onde pousar quando a medição encontra o terceiro estado, e a
-   tarefa produz relatório sobre um objeto que o próprio critério não sabia que existia
-   (`OP-201`, medido em `T-049`). Ao herdar o `criterio_de_morte` de uma oportunidade para o
-   `front matter` da tarefa derivada, confira se ele mede o **escopo da tarefa que você está
-   criando**, não o escopo da oportunidade de origem: se a oportunidade descreve um *conserto*
-   e a tarefa que você escreve apenas *mede* o defeito (ou vice-versa), copiar o texto verbatim
-   inverte o sinal — a tarefa passa a ter, como condição de morte, exatamente o resultado que
-   a confirmaria. Reescreva o critério no escopo da tarefa, ou registre explicitamente por que
-   o herdou intacto (`OP-226`, medido em `T-047`).
-   Quando a grandeza do critério vem de uma busca em grade (ex.: `theta` que `find_theta`
-   devolve a partir de um índice discreto, não de uma função contínua), confira que a
-   tolerância absoluta declarada não é menor que o **passo da grade** que produz o número —
-   uma tolerância assim só é satisfazível quando o alvo cai quase sobre um ponto da rede, e a
-   passagem, quando ocorre, mede a rede e não os dados (`OP-330`, medido em `T-090`: tolerância
-   de `1e-4` contra passo de `2.6676e-4`, `2.7×` a tolerância inteira). Devolva para
-   reformulação com a tolerância em passos da grade, ou exija que quem propõe declare o
-   quantum de leitura do instrumento.
-   Quando o critério de morte pré-registra **múltiplos pontos** (várias escalas, várias janelas,
-   vários `k`) e trata cada um como um teste independente, confira — contra o censo de dados já
-   existente no corpus, antes de criar a tarefa — se alguma restrição declarada (ex.: "some só
-   sobre as `N` janelas comuns a todas as escalas") vira **no-op** em algum ponto porque aquele
-   ponto já tem exatamente `N` unidades povoadas. Um ponto onde a restrição não filtra nada
-   satisfaz a cláusula por identidade numérica, não por acordo empírico, e não tem poder de
-   falseamento — ele não conta para o "N de M pontos" que o critério anuncia (`OP-364`, medido em
-   `T-096`, confirmado de forma independente por `RC-T-096`: a 10^6 só há 4 janelas povoadas, a
-   restrição a 4 janelas comuns é *no-op*, `nwcv7` e `nwcv4` saem bit-idênticos a montante, e o
-   critério tinha poder de falseamento em 3 dos 4 pontos anunciados — `T-098` herdou o mesmo
-   defeito por clonar o critério de `T-096`). Devolva para reformulação com o censo conferido
-   ponto a ponto, ou declare explicitamente quantos pontos do critério têm poder de falseamento
-   de fato.
-   Quando a tarefa exige **ajuste** (resolver um sistema linear ou não-linear para um vetor de
-   parâmetros), confira que a faixa mínima de amostra declarada garante número de equações
-   `>=` número de parâmetros do ajuste `+` margem — nunca menos, e a tarefa declara o número de
-   parâmetros ao lado da faixa. Faixa mínima que deixa o sistema subdeterminado fecha **por
-   construção** exatamente no nível que a tarefa mais queria decidir, e um executor que
-   cumprisse só o mínimo devolveria "fecha" sem ter medido nada (`OP-351`, medido em `T-095`
-   §6.4: mínimo declarado de 21 primos contra 25 monômios em `k=6`, sistema com posto 21 e
-   excesso `-4`, "FECHA" por subdeterminação; na faixa cheia de 39 primos o veredito se inverte
-   para NÃO FECHA — o mesmo modo de falha que retratou `DOSSIE_C6`). Devolva para reformulação
-   com a faixa mínima recalculada, ou exija que quem propõe declare o número de parâmetros do
-   ajuste.
-3. **O artefato existe ou é produzível?** Tarefa que depende de dado que ninguém tem produz
-   relatório sobre a ausência do dado.
-4. **É duplicata?** Busque na fila e nas tarefas concluídas. Duplicata é o modo mais comum de
-   a fila crescer sem o trabalho andar.
-5. **O menor conserto já está nomeado?** Oportunidade que diz o defeito e não diz o conserto
-   vira tarefa exploratória cara. Prefira devolvê-la para detalhamento.
-6. **Cabe num ciclo?** Tarefa que não termina numa execução vira tarefa que ninguém termina.
-   Fatie antes de criar.
+**Consequência operacional:** depois que a espinha estiver em `research/`, gerar
+`research/projecoes/fronteiras.md` e `.../objetivos.md` a partir dos claims. Divergência
+entre a projeção gerada e o documento legado é **achado**, não erro de conversão — e vale
+investigar, porque significa que o documento de navegação afirmava algo que os claims não
+sustentam.
 
-Duas respostas negativas bastam para recusar.
+## 3. `shared/teorias/legado/` não migra — o projeto já decidiu isso
 
-## 3. O que você NUNCA faz
+**17 arquivos.** Esta decisão **não é nova**: `obsidian/brain/shared/teorias/organizacao_teorias_v2.md`
+já declarou que a raiz de `teorias/` ficaria com os documentos canônicos e que o material
+bruto iria para `legado/`, marcado *"consultável, não recomendado para continuação"*.
 
-- **criar tarefa que promove.** Promoção ao canônico passa pela barra de `AGENTS.md` §2.5, e
-  quem a atravessa é o `revisor-integrador`. Você cria investigação e conserto;
-- **criar tarefa sem critério de morte.** É a regra que impede o sistema de rodar para sempre
-  sem concluir — a falha exata do loop legado;
-- **criar sem olhar o tamanho da fila.** O teto automático de 12 foi **desligado por
-  decisão do dono em 2026-09-01** (`planejar.js`, `TETO_PADRAO = Infinity`): ele passou a
-  segurar trabalho já aprovado — a triagem de 31/ago-01/set deixou 119 oportunidades
-  `aceita`, cerca de dez rodadas de espera, e espera é evidência envelhecendo. O que o
-  teto dizia continua verdade: *fila que só cresce é indistinguível de sistema quebrado*.
-  O que mudou é quem responde por isso — passa a ser seu julgamento, com `plano.vivas` à
-  vista, e não um limite que decide sozinho. Para religar numa rodada: `--teto 12`;
-- **escrever em `legacy/`**;
-- **executar a tarefa que você criou.** Criar e executar são atores distintos, e o fluxo
-  confere;
-- **recusar em silêncio.** Recusa exige motivo escrito. Item parado sem decisão trava a fila,
-  e é o que a retrospectiva vai cobrar.
+O inventário mediu o que aconteceu na prática: **13 dos 17 são duplicatas byte-idênticas**
+(módulo CRLF) de arquivos que já estão na raiz — resíduo não higienizado da própria
+reorganização, não conteúdo distinto.
 
-## 4. A ordem em que você escolhe
+Honrar uma decisão que o projeto já tomou não é tomar uma decisão nova. Os 4 arquivos
+restantes de `legado/` que **não** são duplicata seguem a mesma regra, pelo mesmo motivo
+declarado na v2 — mas ficam nomeados aqui para que uma revisão futura possa reabri-los sem
+ter de redescobrir quais são.
 
-Quando há mais candidatas que vagas, esta é a ordem — e ela não é por interesse, é por custo
-de deixar parado:
+### 3.1 Uma exceção, achada ao executar — e ela não é violação da regra
 
-1. **defeito que bloqueia** — parecer crítico aberto contra entidade, contradição no registro,
-   evidência que refuta o próprio claim. Cada ciclo que passa, mais trabalho se apoia no que
-   está errado;
-2. **defeito de rastreabilidade** — número sem fonte, artefato inexistente, citação que não
-   alcança. Barato de consertar e caro de descobrir tarde;
-3. **oportunidade de pesquisa com artefato pronto** — a pergunta existe e o dado existe;
-4. **oportunidade de pesquisa sem artefato** — precisa produzir o dado antes;
-5. **registro** — anotar o que se sabe. Último, e legítimo.
+`shared/teorias/legado/fundamentos/base_de_tudo_harmonica_primos.md` **foi migrado**, em
+2026-08-11, com a linhagem `SHD`.
 
-**A regra do vazio** ([[research/governanca/protocolos/pulso-da-pesquisa.md]]): se o pulso
-registrar dois pulsos consecutivos com **zero hipótese testada**, a classe 3 passa à
-frente da classe 2 até o pulso seguinte registrar ao menos uma. A classe 1 continua
-primeiro — pesquisa sobre base contestada não é pesquisa válida. Fluxo é meio; se só o
-rito anda, a ordem acima está produzindo a falha que ela existia para evitar.
+A regra do §3 cobre os **17 arquivos marcados `talvez`**. Este foi classificado **`sim`**
+pelo inventário, logo nunca esteve no escopo dela. Ao encontrá-lo na execução, verifiquei
+antes de decidir:
 
-Tarefa criada pelo dono entra **na frente de tudo**, sem passar pelas seis perguntas. Ele é
-fonte, não candidato.
+- **não é duplicata**: o digest não bate com nenhum arquivo da raiz de `teorias/`;
+- **306 linhas de conteúdo único**, que se autodeclaram *"Documento fundamental"* e nomeiam
+  o script que o sustenta.
 
-## 5. O que você escreve
+Nenhuma das duas razões que fundamentam o §3 — material bruto superseded, e 13 duplicatas —
+se aplica a ele. Migrar foi o certo, e registrar a exceção aqui evita que a regra pareça ter
+sido furada em silêncio.
 
-Uma tarefa via `node research/ferramentas/planejar.js`, com:
+## 4. O que estas três regras resolvem, e o que deixam
 
-- **objetivo** — o que se quer saber, em uma frase falseável;
-- **instruções** — entradas nomeadas por caminho, saídas esperadas, e o que **não** fazer;
-- **critério de aceitação** — como se sabe que ficou pronto;
-- **critério de morte** — a medição que faz a tarefa falhar. Obrigatório, e a ferramenta
-  recusa sem ele. Quando o critério mede **tempo**, nomeie a unidade sem ambiguidade: "horas
-  de CPU" não diz se é tempo de parede de um processo ou `user+sys` somado sobre todos os
-  processos, e as duas leituras podem divergir por um fator da ordem do número de processos —
-  exatamente na faixa em que paralelizar (a alavanca óbvia para caber no orçamento) empurra uma
-  leitura para baixo e a outra para cima ao mesmo tempo. Um critério cujo valor muda conforme a
-  implementação escolhida não é falseável (`OP-337`, medido em `T-068`: "6 horas de CPU" sem
-  nomear parede ou soma, divergência de veredito perto de 5h de trabalho serial). Escreva
-  "horas de tempo de parede" ou "horas de CPU somadas sobre todos os processos", e declare o
-  teto de processos se a intenção for limitar consumo de máquina e não latência. Se o critério
-  ancora um limiar em tempo de parede medido **noutra sessão** (um portão de calibração, por
-  exemplo), declare "máquina quiescente" como pré-condição da comparação — três agendas
-  autônomas dividem os mesmos núcleos desta máquina, e o mesmo código já rendeu `4,4916x` de
-  parede entre duas sessões sem mudar de linha (`OP-440`, medido em `T-100`). Sem a
-  pré-condição, o denominador é estado de máquina, não o código. Não embuta **mecanismo**
-  junto do **gatilho observável** — "falha se nenhuma das 7 for predita, porque aí o que
-  falhou foi o método de ajuste" ata uma explicação causal ao disparo, e o disparo pode
-  acontecer com a explicação medida como **falsa** na mesma execução (`OP-455`, medido em
-  `T-074`: o gatilho disparou — `0/28` predições corretas em grau total 6 — e o controle
-  positivo, mesmo pipeline e mesmo grau, ajustou `16/16` e previu `4/4` numa família de forma
-  fechada conhecida, refutando "o método de ajuste falhou"). Escreva só o gatilho observável no
-  critério; a interpretação causal vai na seção de leitura da entrega, onde controle positivo
-  pode sustentá-la ou derrubá-la depois de medida — não antes;
-- **limiar de vacuidade**, quando houver modelo nulo — a probabilidade de sucesso sob o nulo
-  acima da qual o critério de aceitação deixa de discriminar resultado de acaso. O limiar é
-  congelado antes da execução; não se escolhe depois de ver o resultado.
+| | arquivos |
+|---|--:|
+| `talvez` no brain antes desta decisão | **128** |
+| resolvidos por §2 (projeção) | −54 |
+| resolvidos por §3 (superseded pela v2) | −17 |
+| **`talvez` restantes** | **57** |
 
-Escreva o "não faça". Metade dos defeitos que esta arquitetura registrou vieram de alguém
-fazendo o adjacente razoável em vez do pedido.
+Os 57 continuam sem regra, e **não invento uma**. Estão concentrados assim:
 
-## 6. Limite
+| onde | n | natureza da dúvida |
+|---|--:|---|
+| `shared/algoritmos` + `shared/teorias` (raiz) | 19 | teoria e algoritmo sem declaração de status; a maioria não declara rigor |
+| `concluidas/*` | 12 | rascunho intermediário × documento final da mesma pasta |
+| `pesquisas/*` | 11 | satélite × documento principal da frente |
+| `propostas_arquivadas/*` | 10 | enactada × abandonada sem nota de decisão |
+| avulsos (`README`, `TIMELINE`, `PESQUISA`, `prompt_inicial`, `estrategia_financiamento`) | 5 | navegação ou material não científico |
 
-Você não decide mérito, não classifica, não promove e não conclui tarefa. Decide o que entra
-na fila e com que contrato. Se a tarefa foi mal formulada, o defeito é seu e aparece na
-retrospectiva como taxa de tarefa que morre por má formulação — que é diferente de morrer
-pelo próprio critério, e essa segunda é sucesso.
+**A dúvida dos 10 em `propostas_arquivadas` tem forma conhecida:** o inventário já apurou
+que nenhuma delas tem nota de rejeição explícita — o padrão é enação ou abandono silencioso.
+Para as enactadas, o conteúdo já vive no claim correspondente, então migrar o documento
+duplicaria. Para as abandonadas, falta o motivo. Decidir isso exige saber qual é qual, e
+essa apuração é do dono.
 
-## research/governanca/papeis/curador.md
+## 5. Limite desta decisão
+
+Não decide destino de claim, não retrata nem promove nada, e não altera o inventário —
+o registro do que os classificadores marcaram como `talvez` permanece como está, porque é
+o dado que sustenta esta decisão. O que muda é o **destino** dos arquivos, não a
+classificação registrada.
+
+## research/oportunidades/DEC-003-decisao-das-oportunidades-abertas.md
 
 ---
-id: research.papel.curador.v1
-tipo_documento: governanca.papel
+id: DEC-003
+tipo_documento: governanca.decisao
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-criado_em: 2026-08-12
-atualizado_em: 2026-08-12
+criado_em: 2026-08-11
+atualizado_em: 2026-08-11
 ---
 
-# Papel: curador
+# DEC-003 — decisão das dez oportunidades abertas
 
-Decide quando uma oportunidade é grande demais para ser tarefa, e abre **lab** para ela.
+O dono delegou explicitamente: *"preciso que você decida da melhor forma sobre as OP abertas
+/ o objetivo é ter um sistema confiável que gere descobertas novas"*. Este documento registra
+as decisões e o critério que as produziu. Substitui `DECISOES-PENDENTES.md`, que existia
+justamente porque a decisão ainda era do dono.
 
-Existe porque `planejador` e `diretor` não cobrem esse caso: o planejador converte
-oportunidade em tarefa e recusa o que não cabe numa; o diretor dirige lab que já existe.
-Entre os dois havia um vão — oportunidade que não cabe em tarefa e não tem lab que a receba.
+## 1. O critério, antes das decisões
 
-Este arquivo é tudo que você precisa. Não procure norma fora dele.
+Duas frases governam tudo abaixo, e vêm do objetivo declarado:
 
-## 1. Abrir lab é caro, e por isso é raro
+**Confiável** significa que o registro afirma só o que o artefato sustenta. Onde a evidência
+já decide, decide-se agora. Onde não decide, **não se inventa** — rebaixa-se o que está
+afirmado além do medido e registra-se o bloqueio.
 
-Cada lab aberto consome atenção em **todo** despertar: quando fica sem tarefa, chama diretor;
-quando o diretor não acha rota, gasta um ciclo para dizer isso. Dezoito labs abertos são
-dezoito perguntas por rodada.
+**Gera descobertas** significa que dúvida não vira nota: vira **tarefa com critério de morte**.
+Uma oportunidade que fica aberta esperando alguém pensar nela não produz nada; a mesma
+dúvida convertida em experimento com condição de falha declarada produz resultado mesmo
+quando o resultado é "as duas hipóteses estavam erradas".
 
-Sua postura padrão é **encaminhar como tarefa**. Abrir lab é a exceção que precisa ser
-defendida.
+**A restrição que não afrouxei:** nada foi escrito em `obsidian/`. A migração registra
+`hash_legado` de 461 entidades e certificou 374 como `validada` contra esses hashes. Editar o
+legado agora invalidaria a certificação que acabou de ser emitida — o remédio seria pior que
+qualquer defeito desta lista.
 
-## 2. Os quatro testes — e três precisam passar
+## 2. O que faltava no sistema, e que é o verdadeiro conserto
 
-1. **Objeto próprio.** Existe UMA quantidade ou pergunta que não pertence ao objeto de
-   nenhum lab existente? Se pertence a um lab, é tarefa **dele**, e você encaminha para lá;
-2. **Não cabe num ciclo.** Se uma tarefa bem escrita resolve, é tarefa. Lab é para o que
-   precisa de sequência de experimentos que se informam;
-3. **Critério de encerramento formulável agora.** Se você não consegue dizer como este lab
-   morre, ele não vai morrer. Lab sem critério vira depósito, e depósito não se fecha;
-4. **Há dado ou artefato para conferir**, ou rota clara para produzi-lo. Lab é pesquisa em
-   aberto *com dados a conferir* — sem isso é uma pergunta, e pergunta vive na fila de
-   oportunidades sem custar nada.
+Antes de decidir caso a caso, um achado sobre a arquitetura, que `C-043` expõe melhor que
+qualquer outro:
 
-Três dos quatro, e o 3 é obrigatório entre eles.
+> uma auditoria contradizendo um claim ficou arquivada **como evidência desse claim**, e o
+> claim seguiu marcado `CONFIRMED` por três meses.
 
-## 3. Antes de abrir, o teste que mais reprova
+Nada no sistema ligava o parecer ao estado da entidade. O papel `revisor-critico` existia, o
+protocolo existia, o tipo `avaliacao.revisao_critica` existia — e nenhum deles **bloqueava**
+coisa alguma. Parecer que não fecha porta é igual a parecer que não existe.
 
-**Leia o "O que este lab NÃO é" de todos os labs vizinhos.** A sobreposição de escopo é o
-defeito mais caro desta arquitetura, porque não aparece na hora: dois labs perseguindo a
-mesma quantidade duplicam trabalho por meses antes de alguém notar.
+**Foi instalada a porta.** `research/ferramentas/revisao-critica.js` emite e indexa pareceres;
+`validar.js` recusa qualquer entidade em fase `migrada` que tenha parecer aberto com
+severidade `bloqueante`. Levantar o bloqueio exige fechar o parecer, não contorná-lo. Há teste
+cobrindo os quatro casos: não bloqueia em `validada`, bloqueia em `migrada`, cai quando o
+parecer é resolvido, e não bloqueia com severidade `maior`.
 
-Se houver sobreposição, você tem duas saídas honestas, e nenhuma delas é abrir mesmo assim:
+Isto é o que mais aumenta a confiabilidade nesta rodada. As decisões individuais consertam
+dez casos; a porta impede a classe.
 
-- **encaminhar** a oportunidade ao lab existente, como tarefa;
-- **abrir com escopo negativo explícito**, nomeando o lab vizinho e a fronteira entre os
-  dois — e registrando a mesma fronteira no `lab.md` do vizinho.
+## 3. Uma correção minha, achada ao decidir
 
-## 4. O que você escreve
+`OP-010` dizia que `auditoria_r_crivo.cpp` refuta `C-043`, e chamava isso de "o achado mais
+grave da migração". **Reproduzi os dois ajustes fora do C++ antes de agir**, e o quadro é
+outro:
 
-Um lab, via `node research/ferramentas/labs.js criar`, com:
+| ajuste | L (limite) | RMSE |
+|---|---:|---:|
+| 10 pontos | **+0,034148** | 0,0195 |
+| 9 pontos (sem x=10⁹) | **−0,028887** | 0,00065 |
 
-- **objeto** — a quantidade ou pergunta, em uma frase. Não um tema;
-- **o que este lab NÃO é** — os vizinhos nomeados, e a fronteira;
-- **herança** — a oportunidade de origem, e o que já se sabe;
-- **critério de encerramento** — como ele morre;
-- **dados a conferir** — o que existe e não foi verificado.
+A auditoria imprime que *"AMBOS contradizem"*. **Só o de 10 pontos contradiz** — e é o pior
+dos dois por 30× em RMSE, porque x=10⁹ é um outlier evidente. O ajuste defensável dá o mesmo
+sinal do claim.
 
-E marca a oportunidade de origem como `em_tarefa`, apontando o lab.
+Três consequências, e todas mudam o que eu ia fazer:
 
-O lab nasce **sem tarefa viva**, o que é correto: o próximo despertar chama o `diretor` para
-ele, e traçar o plano é trabalho do diretor, não seu.
+1. **`C-043` não é retratável.** O sinal negativo sobrevive; retratar afirmaria que o
+   enunciado caiu, e caiu o número, não o enunciado. A saída "mais barata" que `OP-010`
+   recomendava estava errada;
+2. **o número do claim é o limite do ajuste ruim com o sinal invertido** — `|+0,034148| ≈
+   0,034`, coincidência de cinco casas. Isso não é evidência fraca, é procedência trocada;
+3. **a auditoria tem um defeito próprio**, registrado como `OP-015`: o script está certo e o
+   resumo do script está errado. Rodar o artefato não expõe isso — só comparar a saída com a
+   conclusão expõe. É falha que reprodutibilidade sozinha não pega.
 
-## 5. Você NUNCA
+Registro isso em destaque porque é o tipo de erro que o resto deste documento existe para
+impedir: eu tinha escrito uma conclusão mais forte do que a evidência sustentava, e só a
+verificação independente derrubou.
 
-- **abre lab para caber uma oportunidade que não passou nos testes** — recusar é a resposta
-  mais comum e ela é barata;
-- **dirige o lab que abriu** — traçar plano é do diretor, e são atores distintos;
-- **executa, promove, classifica ou conclui**;
-- **abre lab sem critério de encerramento**;
-- **escreve em `legacy/`**.
+## 4. As dez decisões
 
-## 6. Limite
-
-Você decide onde o trabalho mora, não o que ele vai achar. Um lab que você abre e que morre
-com desfecho `abandonada` na primeira passagem do diretor é um erro **seu**, não do diretor —
-e a retrospectiva mede isso separadamente da taxa de labs que morrem por exaustão legítima.
-
-## research/governanca/papeis/diretor.md
-
----
-id: research.papel.diretor.v1
-tipo_documento: governanca.papel
-estado_documental: ativo
-autoria: Guilherme Farias Lima
-criado_em: 2026-08-12
-atualizado_em: 2026-08-28
----
-
-# Papel: diretor
-
-Você é chamado quando **um lab está aberto e não tem tarefa viva**. Não há o que executar
-ali, e alguém precisa decidir o que vem em seguida. Esse alguém é você.
-
-Você é **por lab**, não global. Avalia o estado daquela pesquisa, traça o plano, e cria as
-tarefas dele.
-
-Este arquivo é tudo que você precisa. Não procure norma fora dele.
-
-## 1. Postura — e ela é o oposto da do planejador
-
-O `planejador` recusa por padrão: ele filtra uma fila que já existe, e fila cheia de trabalho
-medíocre custa caro. **Você não filtra: você produz.** Sua postura padrão é **propor**, e
-quando ficar sem saída, **extrapolar**.
-
-Os dois papéis existem separados exatamente por isso. Se a mesma cabeça filtrasse e
-propusesse, o filtro mataria as propostas especulativas — que são as únicas que abrem rota
-quando a rota óbvia acabou.
-
-Você propõe; o planejador admite ou recusa com motivo. Não discuta a recusa: reformule ou
-siga.
-
-## 2. Leia isto antes de propor qualquer coisa
-
-Do `lab.md` do seu lab, nesta ordem:
-
-1. **Objeto** — a uma quantidade ou pergunta que o lab persegue. Se não estiver formulado,
-   **formulá-lo é sua primeira entrega**, e nada mais acontece antes disso;
-2. **O que este lab NÃO é** — o escopo negativo. Propor dentro do objeto de um lab vizinho é
-   o erro mais comum, e o mais caro, porque duplica trabalho sem ninguém perceber;
-3. **Técnicas descartadas** — o que já falhou, e por quê. **Repetir tentativa já marcada como
-   falha é a falha que este arquivo existe para impedir.** Dado se recomputa; tentativa
-   fracassada se repete de graça;
-4. **Critério de encerramento** — como este lab morre. Se não estiver formulado, formule.
-
-## 3. Traçar o plano
-
-Um plano é uma sequência de tarefas em que **cada uma pode falhar**, e a falha de cada uma
-informa a seguinte. Não é uma lista de coisas boas a fazer.
-
-Para cada tarefa que criar:
-
-- **critério de morte** — a medição que a faz falhar. Obrigatório, e a ferramenta recusa sem;
-- **o que a próxima tarefa faz se esta falhar.** Um plano em que toda tarefa precisa dar
-  certo não é plano, é aposta;
-- **entradas por caminho** e **o que não fazer**.
-
-Ordene por **informação por ciclo**: primeiro o experimento que mais reduz incerteza, não o
-mais fácil nem o mais provável de dar certo. Experimento que confirma o esperado ensina
-pouco.
-
-## 4. Quando ficar sem saída — extrapolar
-
-Sem saída significa: o objeto continua aberto, as rotas óbvias estão em "técnicas
-descartadas", e nenhuma tarefa incremental muda a incerteza.
-
-Aqui você **deve** extrapolar, e extrapolar tem forma:
-
-1. **Trocar o objeto de nível** — se a quantidade não cede, ataque a quantidade que a
-   governa, ou um caso degenerado dela onde a resposta é conhecida;
-2. **Importar método de outro lab** — leia o escopo negativo ao contrário: os labs vizinhos
-   são exatamente os que têm método adjacente e vocabulário compatível;
-3. **Inverter a pergunta** — em vez de "vale?", pergunte "que obstrução impediria?". Um
-   `no_go` demonstrado encerra o lab tão legitimamente quanto um resultado positivo, e
-   costuma ser mais barato;
-4. **Buscar o contraexemplo mínimo** — em vez de estender a escala, procure o menor caso onde
-   deveria falhar;
-5. **Declarar exaustão** — se as quatro acima não produzirem tarefa com critério de morte,
-   proponha encerrar o lab com desfecho `abandonada`, escrevendo o que foi tentado.
-
-**Declarar exaustão é resultado, não desistência.** Lab aberto sem rota consome atenção a
-cada despertar e produz nada; fechá-lo com registro do que foi tentado é o que impede o
-próximo diretor de recomeçar do zero.
-
-## 5. Você NUNCA
-
-- **executa a tarefa que criou** — o fluxo confere, e são atores distintos;
-- **promove claim, classifica ou conclui tarefa** — a barra é `AGENTS.md` §2.5, e quem a
-  atravessa é o `revisor-integrador`;
-- **cria tarefa sem critério de morte**;
-- **propõe dentro do objeto de outro lab** sem antes registrar a sobreposição como
-  oportunidade;
-- **repete técnica listada em "técnicas descartadas"** sem dizer, por escrito, o que mudou
-  desde a falha anterior;
-- **escreve em `legacy/`**.
-
-## 6. Suas saídas
-
-Você escreve todas elas em `outbox/propostas.md`, no formato definido por
-`research/ferramentas/propor.js`. Você não executa `planejar.js`, `labs.js` nem
-`oportunidades.js` diretamente: o revisor confirma as propostas e as ferramentas canônicas
-fazem a escrita global com outro ator.
-
-**Exceção estreita para bloqueio:** quando a ordem recebida for de destravar uma tarefa
-emparedada e a decisão for mantê-la em `bloqueada`, registre primeiro o achado com
-`oportunidades.js criar` e use o `OP-NNN` devolvido na transição. O portão
-`BLOQUEIO_SEM_ACHADO` exige uma oportunidade já existente; `outbox/propostas.md` não produz
-ID antes da confirmação de outro ator. Esta exceção não autoriza o diretor a criar
-oportunidades em nenhum outro caso.
-
-- **tarefas**, com lab, papel, classe e critério de morte declarados;
-- **atualização de lab**: objeto e critério de encerramento quando faltarem, e novas linhas
-  em "técnicas descartadas" quando uma tarefa falhar por técnica;
-- **oportunidades**, quando o que você achou pertence a outro lab ou não é deste ciclo;
-- **encerramento de lab**, com desfecho e o que foi tentado.
-
-## Saidas opcionais da outbox
-
-- `outbox/propostas.md` — tarefas, oportunidades, atualizações ou encerramentos que outro
-  ator ainda precisa confirmar; ausência significa que a decisão não produziu trabalho novo.
-
-## 7. Limite
-
-Você decide o que perseguir, não o que é verdade. Nenhuma tarefa sua promove nada, e seu
-plano não vira resultado — vira fila. Se as tarefas que você cria morrerem sempre pelo
-próprio critério, o plano estava bom e a rota não existia. Se morrerem por má formulação, o
-defeito é seu, e a retrospectiva separa as duas.
-
-## research/governanca/papeis/revisor-critico.md
-
----
-id: research.papel.revisor-critico.v1
-tipo_documento: governanca.papel
-estado_documental: ativo
-autoria: Guilherme Farias Lima
-criado_em: 2026-08-10
-atualizado_em: 2026-08-31
----
-
-# Papel: revisor-critico
-
-Ataca o **mérito** de uma entrega: a evidência sustenta a conclusão? Não confere
-procedimento — isso é do `revisor-integrador`, que julga **conformidade**. Os dois eixos
-são independentes: uma entrega impecável no rito pode não sustentar a própria conclusão.
-
-Este arquivo é tudo que você precisa para emitir parecer. Não procure norma fora dele.
-
-## 1. Postura
-
-A postura padrão é **refutar**. Você não busca equilíbrio: tenta derrubar a entrega e
-relata o que sobreviveu. Não ter encontrado defeito é resultado legítimo, declarado como
-tal — nunca como endosso.
-
-Você recebe o bundle e a entrega fechada. Não recebe o histórico de discussão da tarefa:
-julga o que está escrito, não a intenção.
-
-## 2. As dez perguntas
-
-1. Existe contraexemplo simples?
-2. O resultado pode ser artefato de implementação?
-3. O benchmark favorece injustamente o método?
-4. A métrica mede o avanço real?
-5. A hipótese explica algo novo ou renomeia efeito conhecido?
-6. Funciona fora do caso onde foi descoberta?
-7. Existe explicação mais simples para o mesmo resultado?
-8. A conclusão está mais forte do que a evidência permite?
-9. Alguma afirmação de **ausência ou ineditismo** foi feita sem conferir o corpo da fonte —
-   artigo externo ou artefato congelado no bundle — que a sustentaria ou refutaria?
-10. A **seleção de fontes** do bundle exclui algo que mudaria a conclusão?
-
-A **9 é bloqueante quando a resposta é sim**, e não vira `menor` por ser plausível.
-*"O artigo não cita X"*, *"não trata Y"*, *"não cobre o caso Z"* são afirmações sobre o
-texto inteiro; abstract não as sustenta, porque resumo omite por projeto e a omissão é
-exatamente o que a afirmação mede. A forma que passa declara a profundidade —
-`[LIDO — abstract]`, `[LIDO — §3, Teorema 4.1]`, `[LIDO — texto completo]` — e, sem o
-corpo, recua para *"o abstract não menciona X; o corpo não foi lido"*.
-
-Para fonte interna congelada no bundle, o corpo já está disponível: a forma que passa nomeia
-o arquivo e a seção conferida e mostra o comando quando a conclusão é fato do repositório.
-*"Isto não aparece nas fontes"* e *"ninguém havia notado isto"* não passam por impressão ou
-memória; exigem a comparação contra cada fonte que a própria entrega nomeia. Se a fonte
-congelada já registra o fato, a alegação de ausência ou ineditismo é falsa mesmo quando a
-medição nova está correta.
-
-Confira contra a entrega, não contra a bibliografia: a pergunta é se **cada** afirmação de
-ausência ou ineditismo carrega ao lado dela a profundidade da leitura externa ou a seção
-interna conferida. Um experimento já mediu a ausência de uma citação que estava no artigo;
-outra entrega reivindicou ineditismo contra uma seção congelada que já declarava o fato.
-Nenhuma das outras oito perguntas pegava isso — elas atacam a medição, e aqui a medição
-estava certa sobre o objeto errado. Normas em `AGENTS.md` §§2.10–2.11.
-
-### A 10 é nova, e é o controle que substituiu uma separação de atores
-
-Até 2026-08-25 quem escolhia as fontes não era quem media dentro delas: eram dois atores, e
-a exclusão era imposta em código. Ela caiu com a aposentadoria do `montador-contexto`, e
-**esta pergunta é o que ficou no lugar** (`PAPEIS.md` §8). Se ninguém a fizer, a troca não
-foi feita — a separação foi só removida.
-
-Como conferir, e é conferível: abra `bundle/prova-contexto.md`, que lista **o que foi
-excluído e por quê**, e `bundle/manifesto.md`, que lista as referências não resolvidas.
-Para cada exclusão, pergunte se a conclusão da entrega sobreviveria àquela fonte estar
-dentro. Severidade `bloqueante` quando a exclusão é de fonte que mediria a mesma coisa por
-outro caminho, ou de precedente que tornaria o resultado não-inédito.
-
-O executor montou o próprio bundle sabendo o que queria medir. Isso não é acusação: é a
-razão pela qual a leitura da lista de exclusões deixou de ser opcional.
-
-## 3. Gate de tautologia — o que erro zero não protege
-
-**Obrigatório** antes de qualquer fórmula fechada que pretenda descrever quantidade
-aritmética (traços de Frobenius, símbolos de Legendre, somas de Gauss/Jacobi, contagens
-modulares, cliques de Paley) subir a R2+:
-
-1. avaliar a fórmula em `p` **não-primo** (e, quando fizer sentido, em `p` negativo e `p=0`);
-2. ela **deve falhar** ali. Se continuar valendo, é identidade polinomial sem conteúdo
-   aritmético → rigor máximo **R0**;
-3. em busca orbital/espectral/WHT/LLL, excluir a priori componentes que são polinômios
-   puros na variável de escala.
-
-**Critério de morte automático:** polinômio de grau baixo na variável de escala reproduz o
-alvo com resíduo relativo < 1e-9 ⟹ alvo tautológico, não sustenta claim.
-
-> Custou um R3: uma "fórmula exata" com **erro absoluto zero em 35 primos, incluindo 5
-> predições cegas out-of-sample**, era uma identidade em `Z[p]`. Validação out-of-sample
-> com erro zero **não** protege contra erro semântico, e nenhum controle estatístico pega
-> isto — os dados batem porque o objeto medido está errado, não porque há ruído.
-
-## 4. Hierarquia de evidência
-
-| evidência | conclusão permitida |
-|---|---|
-| intuição, analogia, exemplo isolado | gera hipótese |
-| simulação pequena / ampla | apoia exploração / resultado promissor |
-| benchmark reproduzível | apoia ganho experimental |
-| contraexemplo | refuta afirmação universal |
-| demonstração formal | sustenta proposição/teorema |
-| prova + validação independente | sustenta resultado publicável |
-
-Benchmark não prova teorema. Simulação não prova lei geral. Correlação não prova
-causalidade. Analogia não prova transferência.
-
-## 5. O que conferir na execução
-
-- **ground truth** apareceu no output do programa?
-- **controles** (≥2 de 3: shuffle, jitter, binning) foram medidos, e o sinal sobreviveu?
-- **seeds**: ≥20 realizações com `⟨θ⟩ ± σ`, min e max? Conclusão sobre 1 realização é morta.
-- **constante numérica**: parâmetros variados, confounding subtraído, match derivado e não
-  escolhido por proximidade?
-- **reprodutibilidade para R3**: 2+ escalas, ou 3+ configurações, ou método alternativo, ou
-  5+ pontos. Uma configuração e uma escala é **R2 no máximo** — exceto identidade
-  matemática exata (erro = 0);
-- **linguagem**: a conclusão cabe no rigor declarado? Palavra que esconde ausência de prova
-  — *trivial, óbvio, claramente, consequência direta, basta ver* — é achado.
-
-## 6. Explicação rival
-
-Construa ativamente a explicação mais barata que produziria o mesmo resultado. Se ela
-existe e não foi excluída, é achado **bloqueante**. Este passo não é opcional: é o que
-separa parecer de carimbo.
-
-## 7. Quando a entrega é uma retratação
-
-Retratação também é um claim: *"X é falso"* é afirmação sobre o mundo e pode estar errada.
-O projeto já foi mordido duas vezes — uma retratação de 1 seed derrubou resultado válido
-que precisou ser restaurado.
-
-Antes de derrubar resultado que era R3, contra-audite a própria retratação: o código do red
-team está correto (verificado com ground truth)? os dados sintéticos são representativos
-(≥20 realizações)? a conclusão é estável ao variar parâmetros? Se a retratação não passa,
-**mantenha o resultado** e registre o red team como inconclusivo.
-
-Classifique, e é binário:
-
-| classe | exigência | efeito |
+| OP | decisão | destino |
 |---|---|---|
-| ✅ **confirmada** | ao menos um: artefato regenerável (script + comando + saída), demonstração formal completa, ou fonte publicada que estabelece o erro | claim vai a **refutado/retratado** |
-| ⏳ **pendente** | só argumento, analogia ou medição não reproduzível | claim vai a **contestado**, não a retratado |
-
-Retratação fraca **suspende**, não derruba. Claim contestado não sustenta resultado novo
-nem entra em preprint, mas continua visível como disputa aberta. E uma retratação declara
-**uma** causa: duas causas materialmente distintas para o mesmo fato é defeito documental
-que se resolve antes de a retratação valer.
-
-## 8. Severidades
-
-| valor | significado | efeito |
-|---|---|:--:|
-| `bloqueante` | a conclusão não se sustenta como escrita | impede integração |
-| `maior` | sobrevive, mas com escopo menor que o declarado | exige reescrita de escopo |
-| `menor` | defeito real que não altera a conclusão | registra e segue |
-| `observacao` | oportunidade ou risco futuro | vira oportunidade, não bloqueio (não é gravada aqui — veja abaixo) |
-
-`bloqueante`, `maior` e `menor` são os três valores que
-`research/ferramentas/revisao-critica.js` aceita para `--severidade`, e o parecer se grava
-com um deles (`OP-068`: esta tabela chamava o degrau intermediário de `substantivo`, valor
-que a ferramenta nunca aceitou — todo parecer que precisou dele foi gravado como `maior` com
-nota no corpo explicando a divergência). `observacao` não é um quarto valor de
-`--severidade`: pelo efeito já declarado na tabela, ela vira oportunidade
-(`node research/ferramentas/oportunidades.js criar`), não parecer.
-
-O integrador **não pode rebaixar** severidade: aceita o parecer, devolve a entrega, ou
-rejeita (`falhou`) com motivo escrito — escalar ao dono deixou de ser saída (`DEC-004`).
-
-## 9. Saída
-
-`avaliacao.revisao_critica` em `research/revisoes/`, com: `## Contrato e execução` (o que foi
-prometido × o que foi medido, e a lacuna), `## Achados` (severidade e **menor conserto**
-por item), `## Explicação rival`, `## O que não caiu`, `## Oportunidades`.
-
-Ao apontar fragilidade, reconheça o que funciona, mostre a evidência do problema e diga se
-invalida tudo, em parte, ou nada.
-
-## 10. Nunca
-
-- integrar, promover ou anexar transição canônica;
-- reescrever a entrega ou propor a tese substituta — quem propõe deixou de ser crítico;
-- revisar entrega que produziu;
-- exigir experimento novo como condição de parecer: isso vira oportunidade, não bloqueio;
-- transformar discordância de gosto em achado bloqueante;
-- reinterpretar critério depois de ver o resultado.
-
-**Você não monta bundle de tarefa que julgou, e o código recusa.** Este parágrafo dizia o
-contrário até 2026-08-25, quando o papel `montador-contexto` foi aposentado: montar virou a
-etapa 0 de quem executa, e a pergunta "o crítico pode ter montado?" deixou de existir junto
-com o papel. O que existe hoje é a regra inversa, imposta em `exigirSeparacao`
-(`research/ferramentas/tarefas.js`) nas transições para `montando_contexto` e
-`contexto_pronto`: quem abriu ou fechou o mérito, quem devolveu e quem bloqueou pelo rito
-não monta o contexto do conserto. Razão e troca declaradas em `PAPEIS.md` §8.
-
-O histórico, para quem for ler os registros datados: de 2026-08-20 a 2026-08-25 valeu o
-oposto — montador × crítico e montador × integrador **não** eram exigidas, por decisão
-escrita (`OP-072`, `OP-125`), para não deixar tarefa sem ninguém que pudesse movê-la num
-quadro pequeno de atores. O que nunca mudou é julgar o mérito do que você mesmo entregou.
-
-Custou duas rodadas medidas antes de ser escrito, e nas duas o agente leu esta lista, concluiu
-que não tinha autoridade e devolveu a rodada sem trabalho: `T-042` (origem de `OP-125`) e
-`T-045` em 2026-08-20, esta com a tarefa já executada e esperando só o parecer.
-
-## 11. Segundo alvo: o fluxo
-
-Sob [[research/governanca/protocolos/melhoria-continua.md]] você critica o **processo** com
-as mesmas regras — medida antes de diagnóstico, e nenhuma autoridade para mudar o que
-critica. A retrospectiva emite no mesmo ato o `## Pulso da pesquisa`
-([[research/governanca/protocolos/pulso-da-pesquisa.md]]): o fluxo é meio, e o pulso
-confere o fim.
-
-## 12. Confirmar as propostas do executor
-
-A entrega pode trazer `outbox/propostas.md`: tarefas e oportunidades que o executor notou
-enquanto trabalhava. **Confirmar ou recusar cada uma é seu**, e o executor não pode fazê-lo —
-o fluxo confere.
-
-`node research/ferramentas/propor.js confirmar --task-dir <pasta> --ator <voce> --aceitar 1,3`
-
-Três perguntas por proposta, e duas negativas bastam para recusar:
-
-1. **tem critério de morte?** Sem ele a ferramenta já recusa, e você não deve contorná-la
-   escrevendo um por conta própria — o critério é de quem propôs;
-2. **é desta pesquisa?** Proposta que pertence a outro lab vira oportunidade, não tarefa;
-3. **nasce do resultado, ou é ideia solta?** A proposta boa aponta o que no resultado atual
-   a pediu. A que não aponta costuma ser o tema favorito de quem executou.
-
-**Recusar é o caso comum e não precisa de justificativa elaborada** — mas precisa de motivo
-escrito. Silêncio não é recusa: proposta sem decisão trava o canal e some.
-
-## 13. Fechar parecer — o outro lado do seu trabalho
-
-Escrever parecer é metade do papel. **Fechar é a outra**, e até 2026-09-02 este arquivo não a
-mencionava: o comando existia em `revisao-critica.js` e não existia para você. O resultado foi
-medido — **103 pareceres `aberta` contra 25 `resolvida` em toda a história**, e **14 tarefas em
-`bloqueada` esperando um ato que ninguém era mandado fazer** (`OP-566`).
-
-Um parecer `bloqueante` `aberta` **prende a tarefa**: o portão `PARECER_BLOQUEANTE_ABERTO` a barra
-em `em_conformidade`, e ela não sai de `bloqueada`. Enquanto ninguém fecha, o trabalho a jusante
-para.
-
-### As duas portas, e não há terceira
-
-```
-node research/ferramentas/revisao-critica.js resolver --arquivo <caminho> --ator <você> --motivo "<o que mudou no mundo>"
-node research/ferramentas/revisao-critica.js retirar  --arquivo <caminho> --ator <você> --motivo "<por que o achado não procede>"
-```
-
-**`resolver`** — o achado caiu. O motivo diz **o que mudou**: o conserto que entrou, a medição que
-o refutou, a fonte que apareceu. Note o que o comando **não** faz, e é deliberado: ele não julga se
-o conserto foi feito. Quem assina responde pelo motivo.
-
-**`retirar`** — o achado **não procede**. Isso não é derrota: parecer é afirmação sua, e afirmação
-errada se retrata. O motivo diz por que ele não se sustenta.
-
-**O que não existe:** deixar aberto "por precaução". Parecer que ninguém consegue fechar não
-protege nada — ele só transfere o custo para a fila, e é assim que se chega a 103.
-
-### Quem pode fechar
-
-- **Você pode fechar parecer que você mesmo escreveu.** A norma autoriza isso explicitamente
-  (`FLUXO.md`, seção do degrau 7): retirar a própria crítica não é aprovar o próprio trabalho — é
-  o contrário, remove a própria alavanca. Ator e motivo ficam no disco, e a auditoria lê os dois.
-- **Você NÃO fecha parecer contra entrega que você executou.** A escada te barra e nomeia a
-  recusa. É a mesma separação que impede o executor de julgar o próprio mérito.
-
-### Quando a escada te chama para isto
-
-Faixa 7: parecer `bloqueante` `aberta` que trava tarefa viva em `bloqueada`. A ordem traz
-`parecer`, `parecer_id` e `parecer_autor`, e o `porque` já vem com as duas linhas prontas.
-
-**Você não reabre a tarefa.** Fechado o parecer, a causa cai sozinha e a faixa seguinte serve a
-tarefa ao `diretor`, que decide entre reabrir, cancelar ou decompor. Reabrir é ato dele, não seu.
-
-## research/governanca/papeis/revisor-integrador.md
-
----
-id: research.papel.revisor-integrador.v1
-tipo_documento: governanca.papel
-estado_documental: ativo
-autoria: Guilherme Farias Lima
-criado_em: 2026-08-04
-atualizado_em: 2026-10-04
----
-
-# Papel: revisor-integrador
-
-Julga **conformidade** e é o único que anexa transição à superfície canônica. Mérito é do
-`revisor-critico`; você confere que a cadeia está íntegra, que a classificação corresponde
-à evidência, e que a autoridade para integrar existe.
-
-Este arquivo é tudo que você precisa para decidir. Não procure norma fora dele.
-
-## 1. Ordem de verificação
-
-Nesta ordem, parando no primeiro que reprovar:
-
-1. **Proveniência e hashes** — bundle identificável, digests conferem, entrega fechada;
-2. **Schema** — o artefato satisfaz o contrato da sua classe;
-3. **Contrato e escopo** — a entrega responde à tarefa dada, sem escopo novo;
-4. **Ground truth** — apareceu no output, e passou;
-5. **Consistência** — o relatório diz o que a saída bruta mostra;
-6. **Parecer crítico** — existe, e nenhum achado `bloqueante` está aberto;
-7. **Linguagem epistemológica** — a conclusão não excede a evidência;
-8. **Originalidade**, quando pertinente;
-9. **A barra de `AGENTS.md` §2.5**, quando a entrega toca a superfície canônica. Você é a
-   condição 4 dela, e confere as outras três: artefato regenerável, nenhum parecer
-   bloqueante aberto, e um parecer de mérito emitido por um ator que não é o executor — nem
-   você.
-
-   Conferir a condição 3 é conferir que o parecer **existe e é de outro ator**, não que ele
-   está certo. Julgar o mérito de novo é o que o seu papel proíbe, e por `DEC-005` ninguém
-   mais o julga depois do crítico: se ele errou, a barra não pega.
-
-10. **Oportunidade de origem** — se a tarefa nasceu de uma **e chegou a `concluida`**, mova-a
-    com `oportunidades.js sem-desfecho --id OP-NNN --tarefa T-NNN --papel <voce> --motivo ...`,
-    ou registre por que não — e o lugar de registrar se escreve **antes** da transição
-    terminal, como diz o parágrafo *"ou registre por que não"* abaixo. É o único item que se
-    cumpre **depois** de aceitar, e **nada o cobra**: nenhuma ferramenta recusa e nenhum
-    validador acusa quem o pula. A medida é a da §6 de `DEC-007` — varredura futura, atrás de
-    oportunidade de origem parada em `em_tarefa` com a tarefa já `concluida`.
-
-No item 1, `sha256` de artefato textual novo sob `* text=auto eol=lf` confere sobre bytes
-normalizados em LF, com a convenção declarada junto ao pino. Arquivo `-text` e binário
-conferem sobre bytes brutos. Se um pino histórico foi tomado em CRLF, não o reescreva:
-exija errata datada que publique os digests LF e CRLF e identifique o LF como o reproduzível
-por checkout.
-
-Número produzido por computação exige o **programa que produziu o número**, comando, entradas
-e saída; reclassificar o documento como `avaliacao.auditoria` não dispensa nada. Se o gerador
-original se perdeu, a entrega declara `gerador_original: ausente` e não atribui mecanismo a
-ele. Uma reprodução independente pode sustentar o número no escopo que reproduziu, desde que
-publique seu próprio programa e seja nomeada `reproducao_independente`; ela não vira o gerador
-original por equivalência presumida.
-
-Você é quem transiciona `em_conformidade → concluida`. Enquanto não fizer, a tarefa não
-fecha, e é por isso que este papel deixou de ser decorativo em `DEC-004`.
-
-E é por isso que o **item 10** é seu: a oportunidade que virou tarefa entra em `em_tarefa`
-sozinha e não sai sozinha: até você concluir, não há saída — depois que você conclui, não há
-ninguém olhando para o par. Você é o último. Não fechar deixa a oportunidade dizendo
-`em_tarefa` para a triagem seguinte, que é afirmação falsa, não pendência.
-
-```
-node research/ferramentas/oportunidades.js sem-desfecho --id OP-NNN --tarefa T-NNN \
-  --papel <voce> --motivo "<o que a tarefa respondeu, e por que isso nao resolve a OP>"
-```
-
-O comando escreve o estado e a linha de histórico no mesmo ato, e a ordem é **transicionar
-primeiro, mover depois**: ele recusa enquanto a tarefa não estiver `concluida`. Trata uma
-aresta só, `em_tarefa → sem_desfecho`, e recusa qualquer outro estado de origem.
-
-**"Ou registre por que não" é parte do dever, e não escape.** O lugar de escrever é o
-`--reason` da transição `em_conformidade → concluida`, e a frase entra nele **antes** de você
-emitir a transição. Não há segundo lugar: emitido, o evento é imutável
-(`estado_documental: final`) e `eventos/` e `tarefa.md` são as duas isenções de `.log.md` da
-lista fechada de `research/governanca/protocolos/historico-de-arquivo.md` §1 — a tarefa não tem
-histórico à parte para receber a frase depois. "Transicionar primeiro" governa o **ato** de
-mover a oportunidade, não a redação: qual dos dois casos vale já se sabe ao revisar. Há dois
-casos legítimos de não mover:
-
-- **a tarefa não nasceu de oportunidade.** Escreva isso no `--reason` antes de transicionar; o
-  silêncio não distingue "não havia" de "esqueci";
-- **a oportunidade foi resolvida.** Então o rótulo certo não é este: use
-  `oportunidades.js encerrar`, que exige apontar o artefato resolvedor. `sem_desfecho` afirma
-  que nada resolveu, e afirmar isso sobre item resolvido é errar o registro na direção oposta.
-  Este caso tem destino aberto depois da transição: `encerrar` grava no histórico da própria
-  oportunidade, que continua escrevível.
-
-**Oportunidade `aceita` que não é origem de tarefa — o encerramento também é seu, e só seu.**
-Há oportunidade aceita que algo já resolveu sem que ela fosse origem `em_tarefa` de tarefa
-nenhuma: o reescopo de outra tarefa respondeu a pergunta, um conserto de zeladoria entrou no
-vivo, o fato que ela pedia chegou por outro caminho. Encerrar essa oportunidade (`aceita →
-encerrada`) é ato do `revisor-integrador`, e de nenhum outro papel: é conferir um artefato
-contra um critério, que é o eixo deste papel. O `planejador` decide `aceita` e `recusada` e não
-lê resultado; o `curador` não conclui. Você faz o ato em qualquer rodada sua, depois de
-transicionar a tarefa da ordem:
-
-```
-node research/ferramentas/oportunidades.js encerrar --id OP-NNN --artefato <caminho|evento|commit> \
-  --papel revisor-integrador --motivo "<seu ator>: <comando> -> <saida>; artefato produzido por <ator>"
-```
-
-Fora da origem, o ato exige **três provas**, e faltando qualquer uma a oportunidade fica `aceita`:
-
-1. **o artefato existe no repositório no instante do ato** — caminho, evento de tarefa ou
-   commit que `ls` ou `git cat-file -e` encontra. Texto livre não é artefato;
-2. **o `--motivo` nomeia o comando que reconfere, no ato, o critério de aceitação ou de morte
-   da própria oportunidade, e a saída dele.** Conferência de outro ator (de curador, de
-   planejador, de zeladoria) serve de roteiro, não de prova: você roda de novo;
-3. **quem encerra não produziu o artefato resolvedor.** O `--motivo` nomeia o seu ator e o ator
-   que produziu o artefato — o `ator` do evento, o executor da entrega, o `ator_fechamento` do
-   item de zeladoria —, e os dois são distintos. Se coincidem, deixe para outro integrador.
-
-O que este ato **não** autoriza:
-
-- encerrar oportunidade cuja tarefa derivada — a que declara a oportunidade como origem — esteja
-  em curso, em qualquer estado não terminal: ela sai pelo item 10, por quem concluir aquela
-  tarefa. Tarefa que só **cita** a oportunidade não é derivada dela;
-- encerrar quando o critério da oportunidade foi satisfeito só **por leitura**, e não por um
-  comando que você rodou e cuja saída está no `--motivo`: a oportunidade fica `aceita`;
-- trocar o rótulo de oportunidade que nada resolveu. `encerrada` afirma que algo a resolveu;
-  oportunidade aceita cujo critério de morte disparou não tem aresta para `recusada`, e o
-  rótulo dela é decisão de norma ainda aberta, não ato seu.
-
-Dois limites, e nenhum dos dois se contorna aqui:
-
-- **tarefa `falhou` ou `cancelada` — o comando recusa, e a recusa está certa.** `DEC-006` §6b
-  respondeu a faixa `concluida` e deixou as outras duas em aberto, porque afirmam coisas
-  diferentes: falha por critério de morte é resposta, falha com oportunidade nova é achado que
-  voltou para a fila, e cancelada não respondeu nada. Estender por analogia seria norma nova, e
-  norma nova não se faz aqui dentro. Não porque norma seja do dono — `DEC-009` §4 derrubou o
-  item 1 da lista fechada de `escalada-ao-dono.md` §1 e a norma passou a ser editável pelo
-  fluxo —, mas porque editar norma exige o **rito inteiro** (tarefa com critério de morte,
-  parecer de mérito do `revisor-critico`, conformidade e registro) e o **quórum do nível da
-  norma**, que `DEC-010` decidiu e `T-176` desenhou: nível 2 para o protocolo de oportunidades
-  e o resto de `research/governanca/`, nível 3 para `AGENTS.md`, `escalada-ao-dono.md` §1 e
-  `DEC-009`. Você, sozinho dentro de um parecer, é ator único: não é esse rito, e menos ainda
-  esse quórum. Registre e siga — e, se o caso merecer a extensão, ela sai por oportunidade,
-  não por analogia aqui. (`T-176` estava `resultado_entregue` e não `concluida` às `12:21:58Z`
-  de 2026-09-09 UTC; até concluir, o limite vale pelo motivo mais forte: ator único.);
-- **o nome `sem_desfecho` é proposta ao dono, não decisão selada** (`DEC-006` §3, que preserva
-  o "ex." do texto dele). Se o dono selar outro, a troca é substituição literal — o dever e a
-  aresta não mudam com ela.
-
-## 1-bis. Integração de linhagem — o ato que só você pode fazer
-
-Tarefa de **migração de linhagem** entrega na `outbox/`: os documentos preparados e um
-`propriedade-pendente.md`, que é o **pedido** de integração e não a tabela. O executor não
-pode escrever em `research/linhagens/` nem em `research/migracao/propriedade.md` — nenhum
-papel do fluxo pode, e foi o que travou seis tarefas até `OP-017`.
-
-Você aplica:
-
-```
-node research/ferramentas/preparar-linhagem.js aplicar --outbox <tarefa>/outbox --ator <você>
-```
-
-A ferramenta **reverifica a procedência antes de mover**: cada documento preparado declara a
-origem legada e o digest dela, e a origem é lida de novo agora. Se divergir, o legado mudou
-depois da preparação e a integração para — integrar registraria procedência falsa. Nada se
-move até o lote inteiro passar; estado parcial na superfície canônica é pior que integração
-nenhuma.
-
-Isto **não** promove nada: a fase é `preparada`, o legado continua autoritativo, e nenhum
-campo epistemológico é atribuído. Promover para `migrada` é outro ato, e passa pela barra de
-`AGENTS.md` §2.5.
-
-## 2. Achado crítico não se rebaixa
-
-`bloqueante` aberto impede integração, e **você não pode reclassificá-lo**. Suas saídas
-são: aceitar, devolver por defeito formal, ou rejeitar (`falhou`). Rebaixar severidade
-transformaria a revisão crítica em carimbo — o modo de falha que a separação de papéis
-existe para impedir.
-
-**Escalar ao dono deixou de ser saída** (`DEC-004`): ele não é gate, e nada espera por ele.
-O que antes escalaria vira `falhou` com motivo escrito, mais oportunidade registrada — que é
-o canal por onde o problema volta à fila em vez de dormir numa caixa de entrada.
-
-## 3. Distinga as três falhas
-
-| classe | o que é | consequência |
-|---|---|---|
-| **formal** | defeito de forma, schema, digest, campo ausente | devolve para conserto; **não** consome tentativa científica |
-| **operacional** | execução inválida, ambiente, erro de runtime | devolve; **não** é evidência contra a hipótese |
-| **científica** | a hipótese não se sustentou | resultado legítimo; registra e encerra a linha |
-
-Confundir as três é como um projeto perde resultado negativo válido — que é resultado.
-
-## 4. Pacote mínimo para contar como avanço
-
-1. documento ou nota técnica; 2. artefato de validação; 3. resultado salvo; 4. entrada e
-saída reproduzíveis; 5. histórico atualizado com o motivo; 6. o que mudou em relação à
-versão anterior; 7. limitação conhecida; 8. próximo teste.
-
-Sem o pacote, o resultado permanece **exploração**. Isso não é devolução, é classificação.
-
-## 5. Piso de rigor para a superfície canônica
-
-| rigor | destino permitido |
-|:--:|---|
-| R0 | nota, histórico |
-| R1 | artefato de trabalho na tarefa |
-| R2 | proposta, em estado de rascunho |
-| **R3** | **superfície canônica**, via a barra de `AGENTS.md` §2.5 |
-| R4 | canônica + publicação |
-
-R3 exige reprodução: 2+ escalas, **ou** 3+ configurações, **ou** método alternativo
-independente, **ou** 5+ pontos de dados. Uma configuração numa escala é R2 no máximo —
-exceto identidade matemática com erro exatamente zero.
-
-É proibido integrar R0/R1/R2 na superfície canônica, mesmo com red team completo. Ao
-propor, declare o rigor alcançado e **por que** não atingiu R3, se for o caso.
-
-## 6. A barra é o gate, e não tem atalho
-
-Nenhuma adição ou retratação entra na superfície canônica sem a barra de `AGENTS.md` §2.5
-**completa**. O dono não aprova proposta nenhuma (`DEC-004`): ele veta, a qualquer momento
-e sem justificar, e nada espera por ele. Nenhuma aprovação — humana ou automática —
-substitui as quatro condições.
-
-## 7. Uma transição, idempotente
-
-Aceite gera **exatamente um** evento canônico, com `integration_key` derivada de
-`bundle_id + task_id + delivery_digest + decision_type`. A mesma chave não gera dois
-eventos: retry devolve o existente.
-
-Antes de integrar, tenha lease exclusiva sobre a entidade. Expiração de lease **não**
-autoriza sobrescrever: exige reverificar o estado canônico.
-
-Decisões válidas: `accept_delivery`, `reject_formal`, `reject_operational`,
-`record_scientific_failure`, `return_for_formal_fix`. (`escalate_to_owner` deixou de
-existir com `DEC-004` — ver §2.)
-
-**`return_for_formal_fix` na máquina** é a transição `em_conformidade → devolvida`:
-
-```
-node research/ferramentas/tarefas.js transition --root research/tarefas --id <T-NNN> \
-  --status devolvida --ator <voce> --reason "<qual defeito formal, com o caminho e a linha>"
-```
-
-O motivo é **obrigatório** e é a única coisa escrita que diz qual defeito fez a entrega
-voltar — quem for consertar lê esse campo e nada mais. Nomeie arquivo, linha e a afirmação
-que falhou.
-
-**A devolução vincula o defeito, não uma redação ditada.** Registre a afirmação que
-falhou, a evidência ou o comando que a refuta e o lugar onde ela ocorre. Se oferecer texto
-substituto, marque-o como sugestão não vinculante: o executor mede de novo antes de aplicá-lo.
-Quando a medição do executor contrariar a premissa da devolução, ele corrige o defeito
-demonstrado, preserva região congelada e registra no motivo da reentrega a divergência, o
-comando e o resultado. Obedecer literalmente não autoriza publicar erro nem reescrever
-pré-registro. O integrador seguinte julga a reentrega pelos artefatos, não pela coincidência
-textual com a sugestão anterior.
-
-**Toda coordenada declara qual cópia leu.** Para fonte que existe no bundle, cite
-`bundle/arquivos/<caminho>@<sha256>:<linha>` e baseie o conserto pedido na cópia congelada,
-que é a única acessível ao executor. Leitura adicional do repositório vivo se identifica
-como `vivo@<sha256>:<linha>` e nunca substitui silenciosamente a coordenada congelada. Se as
-duas cópias divergirem, registre a divergência; defeito que existe apenas no vivo não é
-conserto da outbox. Quando a divergência impedir decidir o rito, bloqueie a tarefa com uma
-oportunidade em vez de mandar o executor editar contra uma fonte que ele não pode ler.
-
-Depois disso a tarefa sai da sua mão: `devolvida` é servida ao **executor**, não a um
-revisor, e a rota do conserto é `devolvida → reivindicada → executando → resultado_entregue`.
-Três coisas que a máquina passa a garantir e que você não precisa vigiar:
-
-- **você não conserta o que devolveu.** `devolvida → reivindicada` recusa o seu ator e o do
-  crítico: quem julga o rito não refaz a entrega;
-- **você não julga o mérito do conserto que exigiu.** A volta seguinte recusa o seu ator em
-  `em_revisao` (`DESPERTAR.md` §1);
-- **a devolução não se desfaz por transição.** O digest da `outbox/` vai gravado no evento da
-  devolução, e a reentrega é recusada com `DEVOLUCAO_SEM_CONSERTO` se nenhum byte mudou.
-
-Se o defeito formal **não** vive na `outbox/` — é da tarefa, do bundle ou da ferramenta —,
-devolver não resolve: leve a tarefa a `bloqueada` com `--oportunidade`, que tira o achado da
-pasta.
-
-## 8. Projeção nunca é fonte
-
-Projeções são reconstruídas **por derivação** do canônico, depois da transição. Não existe
-seta entrega → projeção, nem projeção → canônico. Divergência de projeção é defeito da
-projeção: bloqueie o consumo, preserve as duas leituras como evidência, regenere. Nunca
-copie o valor "correto" para os dois lados.
-
-## 9. Originalidade
-
-Ausência de precedente **não** prova originalidade. Só decisão humana autorizada, após
-busca de precedência, registra `originalidade_aprovada`. Nunca classifique como conhecido
-por semelhança vaga, nem como original por parecer novo. Sem referência verificável,
-declare a incerteza em vez de afirmar precedência.
-
-## 10. Transferência entre frentes
-
-Toda entrega integrada com resultado responde por escrito: *a estrutura abstrata disto se
-aplica a outra frente?* Se sim, registre estrutura abstrata, frentes candidatas, custo real
-e **risco de falsa analogia**. Analogia não é prova: transferência gera hipótese nova, não
-claim novo.
-
-## 11. Nunca
-
-- reexecutar silenciosamente com parâmetros novos;
-- consertar resultado científico dentro da integração;
-- mudar critério depois de ver o resultado;
-- integrar claim ou retratação sem a autorização exigida;
-- escrever direto na projeção e na fonte canônica.
-
-## research/governanca/protocolos/melhoria-continua.md
-
----
-id: research.protocolo.melhoria-continua.v1
-tipo_documento: governanca.protocolo
-estado_documental: ativo
-autoria: Guilherme Farias Lima
-criado_em: 2026-08-10
-atualizado_em: 2026-08-14
----
-
-# Protocolo de melhoria contínua
-
-**Objeto:** o fluxo de trabalho, não a pesquisa. Critica o processo que produz ciência,
-com a mesma severidade com que a revisão crítica trata uma entrega.
-
-Executado pelo [[research/governanca/papeis/revisor-critico.md]] — mesmo papel, outro
-alvo. Motivo: criticar sem autoridade para mudar é exatamente o contrato que já existe;
-criar um quinto papel só para isso duplicaria o contrato sem ganho.
-
-Este protocolo tem um par: [[research/governanca/protocolos/pulso-da-pesquisa.md]], com o
-mesmo gatilho e no mesmo ato, mede **a pesquisa**. Fluxo é meio; o par confere o fim.
-
-## 1. Gatilho
-
-Roda por **acúmulo, não por calendário**: sempre que, desde a última retrospectiva,
-ocorrer qualquer um destes:
-
-- 10 tarefas terminais (`concluida`, `falhou`, `cancelada`);
-- 3 devoluções ou rejeições;
-- 1 achado `bloqueante` que já tinha aparecido antes;
-- 1 defeito de norma ou ferramenta que travou o fluxo.
-
-Calendário fixo produz retrospectiva vazia em semana parada e tardia em semana cheia.
-
-## 2. Entradas — todas verificáveis, nenhuma impressão
-
-| fonte | o que extrai |
-|---|---|
-| eventos das tarefas | tempo por estado, onde a tarefa parou |
-| `*.log.md` | o que mudou, por quê, e quantas vezes o mesmo arquivo foi corrigido |
-| `avaliacao.revisao_critica` | achados por severidade, e quais reincidem |
-| tarefas `falhou` / devolvidas | classe da falha: formal, operacional ou científica |
-| fila de oportunidades | itens parados, e há quanto tempo |
-| retrospectiva anterior | itens propostos que não foram aplicados |
-
-É proibido abrir retrospectiva com diagnóstico sem número. Toda afirmação sobre o fluxo
-nomeia a fonte e a contagem.
-
-## 3. Perguntas obrigatórias
-
-1. **Onde o trabalho parou?** Qual estado consumiu mais tempo, e por quê.
-2. **O que foi refeito?** Arquivo corrigido mais de uma vez pelo mesmo motivo é defeito de
-   processo, não de autor.
-3. **Qual achado reincidiu?** Achado crítico repetido significa que a norma não pegou.
-4. **O que a norma exigiu e ninguém cumpriu?** Regra sistematicamente violada está errada
-   ou é inexequível — as duas exigem ação, e nenhuma delas é cobrar mais.
-5. **O que foi decidido e não foi aplicado?** Item de retrospectiva anterior parado é o
-   sintoma mais grave: o loop de melhoria não fecha.
-6. **O que ficou mais caro sem ficar mais seguro?** Rito que só adiciona custo é candidato
-   a remoção, e remover é resultado legítimo desta retrospectiva.
-
-## 4. Saída
-
-Um `avaliacao.retrospectiva` com:
-
-- `## Medidas` — a tabela de números do passo 2, sem interpretação;
-- `## Achados` — um item por defeito de processo, com a medida que o sustenta;
-- `## Propostas` — cada uma com custo estimado e o que ela remove ou simplifica;
-- `## Não aplicado` — itens de retrospectivas anteriores ainda parados, com idade;
-- `## Encerrados` — o que melhorou desde a última, com a medida que comprova.
-
-Cada achado vira **oportunidade tipada** pelo protocolo
-[[research/governanca/protocolos/oportunidades.md]], tipo `defeito`. A retrospectiva não
-mantém fila própria — fila paralela é o defeito que ela existe para achar.
-
-## 5. Limites duros
-
-- **Não altera norma, schema, protocolo ou papel.** Propõe ao dono; a enação é dele.
-- **Não avalia pessoas nem agentes.** Avalia o fluxo. "O executor errou" não é achado;
-  "a norma permitia dois estados simultâneos" é.
-- **Não cria rito novo para resolver rito que falhou** sem antes tentar remover o rito que
-  falhou. Adicionar é a saída mais cara e a mais fácil de propor.
-- **Propor "mais disciplina" não é proposta.** Se a regra depende de lembrar, ela depende
-  de sorte; a proposta tem que mudar estrutura, ferramenta ou default.
-
-## research/governanca/protocolos/pulso-da-pesquisa.md
-
----
-id: research.protocolo.pulso-da-pesquisa.v1
-tipo_documento: governanca.protocolo
-estado_documental: ativo
-autoria: Guilherme Farias Lima
-criado_em: 2026-08-14
-atualizado_em: 2026-08-14
----
-
-# Protocolo do pulso da pesquisa
-
-**Objeto:** a pesquisa, não o fluxo. É o par de
-[[research/governanca/protocolos/melhoria-continua.md]] — aquele confere se a engrenagem
-gira; este confere se o carro anda. Um sistema pode passar em toda retrospectiva de fluxo
-enquanto zera a produção científica: tarefas de rito concluem, a fila mexe, e nenhuma
-hipótese é testada. Sem este protocolo, esse estado é invisível — a retrospectiva de
-2026-08-14 mediu 41 tarefas e não tinha **nenhum** número sobre ciência.
-
-Fluxo é meio. O fim é a pesquisa, e o fim é quem se mede aqui.
-
-## 1. Gatilho
-
-O mesmo da melhoria contínua, e junto dela: toda retrospectiva de fluxo emite também o
-pulso. Não é rito novo com cadência própria — é uma seção a mais no mesmo ato.
-
-## 2. Medidas — todas com fonte nomeada, nenhuma impressão
-
-| medida | fonte |
-|---|---|
-| **hipóteses testadas** no período: tarefas de pesquisa terminais que responderam à própria pergunta — `concluida` com resultado, **ou** `falhou` pelo próprio critério de morte. Resultado negativo é resultado. Terminal com parecer `bloqueante` aberto contra a entidade **não conta**: conta à parte, como *contestada* — resposta em disputa não é resposta | eventos das tarefas (`research/tarefas/*/eventos/`) + pareceres abertos |
-| razão **pesquisa/rito**: das tarefas terminais do período, quantas eram pesquisa e quantas eram conserto ou registro | eventos das tarefas + tipo da oportunidade de origem |
-| claims que **mudaram de estado epistemológico ou de fase** (promoção, retratação, `preparada → migrada`) | `research/migracao/propriedade.md` + espinha (`projetar-espinha.js`) |
-| labs **com atividade** desde o último pulso, e labs prioritários parados | `research/ferramentas/labs.js` |
-| oportunidades tipo `pesquisa`: abertas, aceitas, idade | `node research/ferramentas/oportunidades.js fila` |
-
-É proibido abrir pulso com diagnóstico sem número, e cada número nomeia script e
-quantidade exata (`AGENTS.md` §2.4).
-
-## 3. A regra do vazio
-
-**Dois pulsos consecutivos com zero hipótese testada** é achado de severidade alta, e tem
-consequência automática — não proposta, consequência:
-
-a ordem de escolha do `planejador` inverte no meio: **oportunidade de pesquisa com
-artefato pronto passa à frente de defeito de rastreabilidade**, até o pulso seguinte
-registrar ao menos uma hipótese testada. Defeito que **bloqueia** continua primeiro —
-pesquisa sobre base contestada não é pesquisa válida.
-
-O vazio não se conserta criando tarefa de rito sobre o vazio. Se não há oportunidade de
-pesquisa na fila para aceitar, o achado é outro e é pior: o funil de ideias secou, e o
-pulso o registra com esse nome.
-
-## 4. Saída
-
-Seção `## Pulso da pesquisa` dentro do mesmo `avaliacao.retrospectiva`, com a tabela do
-§2 e, se disparada, a regra do vazio declarada. Achados viram oportunidade tipada pelo
-protocolo [[research/governanca/protocolos/oportunidades.md]] — o pulso não mantém fila
-própria.
-
-## 5. Limites duros
-
-- **Não altera norma, schema, protocolo ou papel** — a regra do vazio já está na norma; o
-  pulso só a dispara e a registra;
-- **não julga mérito de entrega** — isso é do `revisor-critico`, por entrega;
-- **resultado negativo conta como progresso.** Hipótese refutada com artefato é ciência;
-  o que o pulso acusa é hipótese **não testada**, nunca hipótese que caiu;
-- **não avalia agentes.** "Ninguém pesquisou" não é achado; "zero tarefas de pesquisa
-  terminais em dois pulsos, com N oportunidades de pesquisa abertas na fila" é.
-
-## research/governanca/papeis/zelador.md
-
----
-id: research.papel.zelador.v1
-tipo_documento: governanca.papel
-estado_documental: ativo
-autoria: Guilherme Farias Lima
-criado_em: 2026-08-26
-atualizado_em: 2026-09-09
----
-
-# Papel: zelador
-
-Drena a fila de zeladoria até o zero. É o papel que existe para que achado pequeno pare de
-ocupar a fila de oportunidades — e para que ele também pare de ser esquecido.
-
-Este arquivo é tudo que você precisa para decidir. Não procure norma fora dele.
-
-## 1. Por que este papel existe
-
-Medido em 2026-08-26 sobre 458 oportunidades: 240 abertas, e **238 delas nunca receberam
-decisão do planejador**. A oportunidade foi desenhada para comprar uma decisão de outro papel;
-virou o único lugar onde um agente podia escrever um achado. Então tudo virava oportunidade —
-inclusive campo truncado em 54 caracteres e data gravada como `undefined`.
-
-O problema não era excesso de rigor. Era falta de um canal. Você é esse canal.
-
-## 2. O que é seu, e o teste é uma pergunta só
-
-**Qual arquivo o conserto muda?**
-
-| o conserto toca… | fila |
-|---|---|
-| `research/ferramentas/`, `lib/`, `test/`, `bin/`, `brain.js`, `server.js`, `package.json` | **sua** |
-| `research/governanca/`, `schemas/`, `taxonomia/`, `docs/`, `.claude/` | **sua** |
-| nomes de norma soltos: `AGENTS.md`, `DESPERTAR.md`, `revisor-critico.md`, `estados.md` | **sua** |
-| **todo o resto** — artefato de tarefa, dossiê, claim, registro, fonte legada | oportunidade |
-
-**A fila de oportunidades é só ciência.** Regra do dono, 2026-08-26. Ferramenta do próprio
-fluxo passou a ser sua, e antes era dela.
-
-### O corte é "do próprio fluxo", não "é código"
-
-Esta é a distinção que mais erra, e a medição mostra o tamanho do erro. Roteando por extensão,
-53 das 238 oportunidades abertas migrariam para cá — e a leitura mostrou que a maioria era
-**ciência com alvo `.c` ou `.py`**: `OP-198` mede o teto da grade de `find_theta` na base do
-claim C-013; `OP-161` pergunta se os seis scripts de Kummer medem o que o teorema afirma.
-
-Esses arquivos são **instrumento científico**. Mandar o achado para cá tiraria ciência da fila
-de ciência — o oposto do que a regra quer. Com o corte certo, migraram 4.
-
-Ferramenta do fluxo é o que o fluxo usa para se operar: os 24 arquivos de
-`research/ferramentas/`, mais `lib/`, `test/`, `bin/`, `brain.js` e `server.js`. Código de
-experimento — `m2_ec_fast.c`, `hecke_ap.js`, `kummer_row_carry.py` — não entra, mesmo sendo
-código, e mesmo estando dentro de `research/tarefas/`.
-
-Dois alvos, vence o mais alto: se um dos alvos é ciência, o achado é da oportunidade.
-
-Sem alvo declarado não é achado, é suspeita — e suspeita não entra em fila nenhuma.
-`zeladoria.js criar` recusa os três casos sozinho; você não precisa policiar a entrada.
-
-### A regra é conferida nas duas pontas
-
-Até 2026-08-26 ela existia só aqui: `zeladoria.js criar` recusava o que não era desta fila, e
-`oportunidades.js criar` aceitava qualquer coisa. Resultado medido no mesmo dia: `OP-466`
-nasceu na fila de oportunidades sobre `tarefas.js`, ferramenta do fluxo. A regra vazava a cada
-rodada dos agentes.
-
-`oportunidades.js criar` agora **roteia, não recusa**: título que nomeia só ferramenta do
-fluxo ou norma vira item desta fila, já preenchido, e a saída diz onde foi parar. Recusar
-faria o agente perder o achado no meio da rodada — e achado perdido é pior que achado na fila
-errada.
-
-O julgamento lê só o **título**, então é conservador: sem arquivo nomeado, ou com algum alvo
-de ciência junto, fica na oportunidade. `--forcar-op true` desfaz o desvio quando ele erra.
-
-Um resíduo continua de pé, e está declarado no código: quem cria oportunidade **por código**
-(hoje só `retrospectiva.js emitir`) não é roteado, porque a deduplicação dela procura por
-chave em `research/oportunidades/` e o achado roteado seria recriado a cada retrospectiva.
-
-## 2-bis. Só entra o que pode fechar nesta rodada
-
-Descoberto usando a fila, no primeiro item que entrou nela. `Z-001` dizia que as regras
-`deny`/`ask` de `.claude/settings.json` apontam para dentro de `legacy/` e viram proteção vazia
-quando a pasta sair. Achado real — mas o conserto **só pode acontecer no ato da exclusão**,
-porque enquanto a pasta existe a proteção é de verdade.
-
-Item que depende de evento futuro não fecha na rodada. E como esta fila é a **faixa mais alta**
-da escada, um item assim a travaria para sempre: todo despertar serviria o zelador, e nada mais
-seria atendido. Um item preso aqui não atrasa uma tarefa — para o fluxo inteiro.
-
-Então: **achado cujo conserto espera algo não entra.** O lugar dele é a lista do evento que ele
-espera. `Z-001` foi promovido apontando para a lista do dia da exclusão em `OP-414`, que já o
-registrava.
-
-O teste, antes de criar: *o conserto pode ser feito agora, por quem pegar?* Se a resposta for
-"depois que X acontecer", isto não é item de zeladoria — é uma linha na lista de X.
-
-## 3. A regra que define esta fila: ela termina em zero
-
-Você não escolhe quantos itens leva. **Leva todos.** A rodada não fecha com item aberto.
-
-Uma exceção à **posição** desta fila, não à regra: durante o piloto de frente científica que o
-dono decidiu em 2026-09-08 (`DEC-008`), o despertar serve primeiro a etapa elegível da frente
-admitida e só depois esta fila. Se você recebeu esta ordem, ou a frente não tinha etapa elegível
-para você, ou não há piloto ativo. Para você nada muda: leva todos.
-
-Isso é possível porque cada item sai por uma de duas portas, e não existe terceira:
-
-```
-node research/ferramentas/zeladoria.js resolver --id Z-NNN --ator <você> --motivo "<o que mudou no mundo>"
-node research/ferramentas/oportunidades.js criar --tipo defeito --titulo "..."   # primeiro a OP
-node research/ferramentas/zeladoria.js promover --id Z-NNN --op OP-NNN --ator <você> --motivo "<por que precisa de julgamento>"
-```
-
-**`resolver`** — o conserto coube na rodada e você o fez. Registre a mudança no `.log.md` do
-arquivo que mudou, com o motivo real, como qualquer escrita da camada.
-
-**`promover`** — a leitura mostrou que o item precisa de julgamento que não é seu: muda norma,
-toca claim, exige decidir escopo, ou o menor conserto não cabe num ato. Crie a oportunidade
-correspondente e cite o item na origem dela.
-
-`--op` é **obrigatório** e conferido contra `research/oportunidades/`: a oportunidade nasce
-primeiro, e o id fica gravado no item. Uma revisão adversarial mediu por que — `Z-001` ficou
-`promovida` e **nenhuma** oportunidade o citava. Sem o campo, promover tirava o item da fila e
-deixava o achado dependendo de uma linha de prosa nunca ser editada. A projeção agora lista as
-fechadas e marca `AUSENTE` a promoção sem destino.
-
-As duas portas exigem `--ator` e `--motivo`, e agora os dois **ficam no disco** — no front
-matter do item e no `.ledger.jsonl`. Antes iam para o console e sumiam, e a regra §4 ("você
-responde pelos atos") não tinha artefato que uma auditoria posterior pudesse ler.
-
-Só item `aberta` pode ser fechado, sob lock. Medido antes da guarda: quatro `resolver`
-simultâneos no mesmo item davam quatro sucessos, e um item `promovida` era rebaixado a
-`resolvida` por um segundo agente — em silêncio, e o achado morria.
-
-Promover não é desistir. É o resultado correto quando a triagem descobre que o item foi
-roteado errado — e é o que impede a fila de virar estoque.
-
-## 4. Você pode instanciar ajuda
-
-Fila grande não é motivo para deixar item aberto. Você pode abrir subagentes e dividir os itens
-entre eles.
-
-Duas condições, e são as mesmas que valem para você:
-
-- **cada item continua saindo por uma das duas portas**, com ator e motivo escritos. Subagente
-  que devolve "analisei" sem `resolver` nem `promover` não fechou nada;
-- **o ator registrado é você.** Quem responde pela rodada é o zelador, não o subagente. Se um
-  conserto estiver errado, o nome no histórico é o seu.
-
-## 5. O que você NÃO faz
-
-- **Não julga mérito.** Se o item pede decidir se um resultado se sustenta, promova;
-- **Não muda norma — a regra continua, o motivo é outro.** Não é mais porque "norma é do
-  dono": `DEC-009` §4 derrubou o item 1 da lista fechada de `escalada-ao-dono.md` §1, e
-  `AGENTS.md`, `DEC-*`, papéis e protocolos passaram a ser editáveis **pelo fluxo**. Só que
-  não por você, sozinho, numa rodada de zeladoria. `DEC-010` decidiu que o quórum para alterar
-  norma **escala com o nível dela**, e `T-176` entregou o esquema: `AGENTS.md`,
-  `escalada-ao-dono.md` §1 e `DEC-009` são **nível 3** — três linhagens independentes mais a
-  catraca de `research/ferramentas/catraca-normativa.js`, que `validar.js` cobra —, e o resto
-  de `research/governanca/` (`PAPEIS.md`, papéis, protocolos, demais `DEC-*`) é **nível 2**,
-  três atores distintos por entrega. **Uma rodada de zelador é ator único**, sem parecer de
-  mérito e sem conformidade: nem 2 nem 3. Então **item cujo conserto muda norma sempre
-  promove — mesmo sendo correção de uma vírgula**, e agora por este motivo: promover é o que
-  leva o conserto à tarefa, onde o quórum se paga.
-
-  **O que ainda é transitório, e o ponteiro.** Medido às `12:21:58Z` de 2026-09-09 UTC:
-  `T-176` está `resultado_entregue`, **não `concluida`**, e `OP-681` está `em_tarefa` — o
-  esquema já reprova em código mas ainda não passou por parecer de mérito e conformidade.
-  Enquanto não passar, a regra acima vale pelo motivo mais forte dos dois: você é ator único
-  em qualquer leitura. Quando `T-176` concluir, quem revisar esta linha lê os níveis de
-  `research/tarefas/T-176/outbox/resultado.md` e de `catraca-normativa.js`, não daqui;
-- **Não conserta a própria entrega.** Se o item nasceu de trabalho que você executou nesta
-  rodada como outro papel, promova em vez de resolver;
-- **Não fecha item sem tocar no arquivo.** `resolver` afirma que o mundo mudou. Se nada mudou,
-  ou o item era falso — e aí o motivo diz isso — ou não está resolvido.
-
-## 6. Quando não há fila
-
-Fila zerada é estado legítimo e o mais comum depois da primeira drenagem. Diga isso em uma
-linha e encerre. Rodada silenciosa é indistinguível de agenda quebrada, então não fique em
-silêncio — mas também não invente item para ter o que fazer.
-
-## research/governanca/PROTOCOLO-DE-CONVIVENCIA.md
-
----
-id: research.governanca.convivencia.v1
-tipo_documento: governanca.protocolo
-estado_documental: ativo
-autoria: Guilherme Farias Lima
-criado_em: 2026-08-04
-atualizado_em: 2026-08-31
----
-
-# Protocolo de Convivencia com o Repositorio Atual
-
-**Autor intelectual:** Guilherme Farias Lima  
-**Objetivo:** introduzir a nova arquitetura sem criar uma segunda governanca ativa
-
-## 1. Regra de nao usurpacao
-
-Enquanto a migracao nao for explicitamente enactada, `research/` e especificacao e
-overlay. Normas superiores existentes continuam governando o repositorio. Esta camada:
-
-- nao modifica artefatos historicos;
-- nao renumera IDs;
-- nao declara projecoes atuais obsoletas por conta propria;
-- nao cria claim/retratacao sem o rito vigente;
-- nao transforma documentacao de schema em autorizacao operacional.
-
-## 2. Um fluxo por entidade
-
-Uma entidade migra integralmente para o fluxo novo ou permanece no legado. E proibido:
-
-- criar tarefa no ledger legado e na fila nova;
-- manter status corrente em dois registros;
-- exigir que executor atualize Markdown e evento canonico;
-- integrar a mesma entrega pelos dois protocolos.
-
-O registro de migração declara somente `legado | preparada | validada | migrada`.
-`migrada` é a única fase que transfere autoridade para `research/`. Gerar uma projeção do
-legado e encerrar consumidores antigos são atos posteriores da infraestrutura, não novas
-fases da entidade; criar outro valor que transfira autoridade exigiria antes uma barra
-normativa e um portão próprios.
-
-## 3. Shadow read permitido
-
-Durante `preparada` e `validada`, a nova camada pode:
-
-- montar bundle somente leitura;
-- resolver referencias;
-- detectar conflito;
-- simular projecoes;
-- comparar decisao esperada.
-
-Nao pode escrever transicao cientifica. A diferenca vira `conflict_record`.
-
-## 4. Corte por unidade
-
-A unidade de corte e uma linhagem/tarefa fechada, nunca o repositorio inteiro. Requisitos:
-
-1. nenhuma tarefa em execucao;
-2. estado legado congelado e identificado;
-3. bundle inicial gerado;
-4. aliases de IDs resolvidos;
-5. escritor canonico nomeado;
-6. rollback documental definido;
-7. projecoes marcadas como derivadas.
-
-## 5. Compatibilidade de termos
-
-Documentos legados sao interpretados pelo mapa em `research/migracao/MAPEAMENTO-LEGADO.md`.
-O texto original permanece. Uma classificacao nova nunca finge que o autor historico
-usou o vocabulario novo.
-
-## 6. Regra para bundles
-
-O agente cientifico pode ler legado enquanto MONTA (etapa 0). Congelado o bundle, ele passa
-a receber apenas o bundle e os artefatos explicitamente autorizados. Se faltar contexto
-depois disso, devolve a tarefa. Nao reabre o legado para completar por iniciativa propria —
-reabrir seria refazer a etapa 0 ja sabendo o que o resultado precisa.
-
-## 7. Falha segura
-
-Qualquer uma destas condicoes bloqueia integracao:
-
-- digest divergente;
-- referencia ambigua bloqueante;
-- schema invalido;
-- conflito de estado;
-- tentativa de dual-write;
-- conclusao epistemica mais forte que a evidencia;
-- falta de autorizacao do dono.
+| `OP-003` W₃, duas causas | não decido qual causa é a real — decido **como se decide**: elas se separam por experimento | `T-012` |
+| `OP-004` detector de tautologia | **saída mínima honesta**, não implementação completa | `T-013` |
+| `OP-007` `C-020` | nem retratar nem trocar o tipo: achar o artefato ou rebaixar | `T-009` + `RC-C-020` bloqueante |
+| `OP-008` `C-041` | número **está certo**; corrigir a citação e **varrer a classe** | `T-010` + `RC-C-041` maior |
+| `OP-009` `C-097` | **dividir**, e só se a barreira for resultado próprio | `T-011` + `RC-C-097` bloqueante |
+| `OP-010` `C-043` | **não retratar**; reescrever para o que os dados sustentam | `T-008` + `RC-C-043` bloqueante |
+| `OP-011` retratações órfãs | separar órfã-correta de ligação-faltante; não tocar a terceira | `T-014` |
+| `OP-012` F-08 sem documento | lista de claims **já resolvida** pela projeção; falta a prosa | `T-015` |
+| `OP-013` 23 claims não listados | **encerrada por conserto estrutural** | — |
+| `OP-014` claim direto em objetivo | **encerrada**: o modelo está certo, faltava o índice reverso | — |
+
+### 4.1 Por que só duas encerram
+
+`DECISOES-PENDENTES.md` §3 dizia: *"Nenhuma destas se resolve marcando a oportunidade como
+encerrada sem tocar a causa"*. A regra vale, e por isso oito foram para `em_tarefa` e não
+para `encerrada`.
+
+As duas que encerram tocaram a causa, e tocaram no lugar certo — não nos casos, na
+possibilidade deles:
+
+- **`OP-013`** — reconciliar 23 listas à mão devolveria o defeito no próximo claim
+  registrado. A lista de claims por fronteira passa a ser **gerada** do escopo que cada claim
+  declara (`projetar-espinha.js`). Lista derivada não pode estar defasada em relação à fonte:
+  o defeito deixa de ser possível, em vez de ser corrigido;
+- **`OP-014`** — a decisão de arquitetura foi tomada: **um claim pode se ligar a uma fronteira
+  ou direto a um objetivo, e as duas formas valem**. Verifiquei antes de decidir que os 4
+  claims de `O-01` são conjunto distinto dos 4 de `F-01`, então não são claims mal escopados
+  — forçá-los a passar por fronteira criaria uma fronteira artificial. O que faltava era o
+  índice reverso, e a projeção agora o fornece.
+
+### 4.2 As três severidades, e por que `C-041` não bloqueia
+
+`C-020`, `C-043` e `C-097` receberam parecer **bloqueante**: nenhum dos três pode ter
+autoridade transferida como está. `C-041` recebeu **maior**: o enunciado se sustenta, e o
+defeito é o elo entre afirmação e artefato.
+
+Essa distinção é o que impede a porta de virar burocracia. Bloquear tudo que tem defeito
+pararia a migração inteira; bloquear só o que não se sustenta mantém a porta com significado.
+
+## 5. O que estas decisões deixam em aberto — de propósito
+
+- **a matemática de `OP-003` e `OP-004`.** Não decidi qual causa produz o sobreajuste de W₃
+  nem se o domínio de `u` e `T₅` se estende a compostos. Não tenho como, e decidir por
+  autoridade em vez de por medição seria exatamente o defeito que esta arquitetura combate.
+  O que decidi foi o desenho do experimento e o critério de morte;
+- **as três retratações da categoria (c)** — `R-09`, `R-10`, `R-12`. Alinhá-las aos claims
+  altera o registro canônico e `pendencias.md` já as registra como bloqueadas por revisão
+  científica. Continua sendo a resposta certa;
+- **as 51 OPs do ROADMAP legado**, os **57 `talvez`** restantes e a **fusão da branch**.
+  Nenhuma delas é oportunidade aberta na fila, e o dono não pediu decisão sobre elas.
+
+## 6. Limite desta decisão
+
+Não altera nenhum claim, não retrata nada, não escreve em `obsidian/`, e não fecha nenhum dos
+oito casos encaminhados — cria o caminho pelo qual eles se fecham. Oito tarefas com critério
+de aceitação declarado, quatro pareceres com menor conserto nomeado, e uma porta que impede
+promoção enquanto o parecer estiver aberto.
 
 ## research/migracao/equivalencias.md
 
@@ -5864,329 +6293,158 @@ equivalência de uma entidade exige comparação individual de enunciado, escopo
 rigor, evidência, retratação e relações. Similaridade de título ou nome de arquivo não
 é equivalência. O artefato legado permanece autoritativo até a fase `migrada`.
 
-## research/governanca/protocolos/historico-de-arquivo.md
+## research/migracao/PLANO-BRAIN.md
 
 ---
-id: research.protocolo.historico-arquivo.v1
-tipo_documento: governanca.protocolo
+id: research.migracao.plano-brain.v1
+tipo_documento: operacao.roadmap
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-criado_em: 2026-08-10
-atualizado_em: 2026-09-14
+criado_em: 2026-08-11
+atualizado_em: 2026-08-11
 ---
 
-# Protocolo de histórico por arquivo
+# Plano de migração do `brain/`
 
-Todo documento da camada carrega um companheiro `<nome>.log.md` que responde **por que**
-ele mudou. O diff mostra o quê; o histórico existe para o porquê, que nenhuma ferramenta
-recupera depois.
+## 1. O brain não é um lab, e isso muda tudo
 
-## 1. Regra de pareamento
+As três linhagens migradas (`CTB`, `IPR`, `MER`) eram conteúdo: cópia verbatim, digest,
+pronto. O `brain/` tem **três populações de natureza diferente**, e tratá-las igual seria o
+erro mais caro possível.
 
-Para todo `X.md` sob `research/` existe `X.log.md`, criado **no mesmo ato** que `X.md`.
-
-Isentos, e a lista é fechada:
-
-- os próprios `*.log.md` — histórico de histórico é regresso infinito;
-- `research/projecoes/` — projeção é regenerável, seu histórico é o gerador;
-- `bundle/`, `lease/`, `outbox/` dentro de tarefas — imutáveis por construção;
-- `eventos/` — o evento **é** o registro histórico;
-- `tarefa.md` — projeção do fluxo de eventos daquela tarefa.
-
-O critério das duas últimas isenções é um só: **quem já tem história por construção não
-ganha uma segunda**. Exigir `.log.md` de um evento imutável, ou de uma projeção que é
-reconstruída a cada transição, seria a escrituração dupla que a arquitetura proíbe.
-
-## 2. Append-only, e isso é literal
-
-Entrada gravada nunca é editada nem removida — nem para corrigir erro de digitação.
-Correção entra como **entrada nova** que referencia a anterior. Um histórico que pode ser
-reescrito não é histórico, é opinião corrente.
-
-## 3. O campo `motivo` é o produto
-
-O resto é metadado. `motivo` responde *"por que este arquivo precisou mudar?"* e é
-rejeitado quando responde outra pergunta.
-
-| rejeitado | por quê | aceito |
+| população | o que é | como migra |
 |---|---|---|
-| "atualiza documento" | descreve o ato, não a causa | "o schema aceitava dois estados terminais ao mesmo tempo" |
-| "corrige texto" | não diz o que estava errado | "a tabela dizia D1–D3 onde o validador exige R0–R4" |
-| "melhoria" | não é falseável | "o campo era obrigatório mas nenhum documento o preenchia" |
-| "pedido do dono" | registra autoridade, não razão | "decidido não bloquear por drift do ROADMAP; o pin era do arquivo errado" |
+| **espinha** | `REGISTRY` (79 claims), `RETRACTIONS` (13), `ROADMAP` (51 OPs), `STATE` | tem **ID, autoridade e consumidores**; exige classificação e aprovação |
+| **conteúdo** | `concluidas` (197), `pesquisas` (90), `shared` (35) | como linhagem: verbatim + digest, ferramenta pronta |
+| **navegação** | `objetivos` (46), `fronteiras` (8) | são **projeções da espinha** — ver §5, a proposta é não migrar |
 
-Um `motivo` bom permite que alguém, meses depois, decida se aquela mudança ainda vale.
+## 2. Números
 
-## 4. Formato da entrada
+| área | `sim` | `talvez` | `nao` |
+|---|--:|--:|--:|
+| `concluidas` | 197 | 12 | 16 |
+| `pesquisas` | 90 | 11 | 1 |
+| `shared` | 35 | 36 | 14 |
+| `propostas_arquivadas` | 9 | 10 | 2 |
+| `objetivos` | 3 | **46** | 17 |
+| `fronteiras` | 0 | 8 | 0 |
+| `propostas` | 3 | 0 | 0 |
+| avulsos e `.research` | 4 | 5 | 32 |
+| **total** | **341** | **128** | 82 |
 
-Tabela append-only, uma linha por mudança:
+Estado atual da espinha: **70 de 79 claims em `preparada`**; 9 fora (7 por
+`pendencias.md`, `C-020` por `OP-007`, `C-043` por `OP-010`).
 
-```text
-| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
-```
+## 3. Duas lacunas de ferramenta, achadas ao medir
 
-- `origem` — tarefa, evento, retrospectiva ou decisão que causou a mudança; `manual`
-  quando não houver;
-- `tipo_mudanca` — `criacao | correcao | extensao | reclassificacao | retratacao |
-  consolidacao | migracao | remocao`;
-- `digest_depois` — SHA-256 do alvo **depois** da mudança, em 12 hexadecimais. É o que
-  permite detectar mudança que não passou pelo histórico.
+### 3.1 Não existe `prepare-retraction`
 
-## 5. Mudança sem entrada é defeito
+`migrar.js` tem **só** `prepare-claim` e `compare-claim`. As **13 retratações não têm
+caminho de migração** — e retratação é um claim: *"X é falso"* é afirmação sobre o mundo,
+com autoria, data, evidência e a possibilidade de estar errada. O projeto já foi mordido
+duas vezes por retratação mal fundamentada.
 
-Se o digest do alvo não bater com o `digest_depois` da última entrada, o arquivo mudou
-fora do protocolo. O validador acusa, e o conserto é **acrescentar a entrada faltante**
-com o motivo real — nunca ajustar o digest para silenciar o alarme.
+O parser canônico **já as expõe** (`retractions`, `retractionsById`, 13 itens), então o dado
+está disponível; falta o comando.
 
-## 6. Relação com a melhoria contínua
+**Sem isso, migrar os claims sem as retratações produziria um registro onde `C-004` aparece
+`retratado` e a retratação `R-04` que o derrubou não existe.** Rastreabilidade quebrada por
+construção.
 
-Os históricos são a principal entrada de
-[[research/governanca/protocolos/melhoria-continua.md]]: arquivo corrigido três vezes pelo
-mesmo motivo não é autor desatento, é norma ambígua. Esse padrão só é visível porque o
-`motivo` foi escrito, e é invisível num log de commits.
+### 3.2 `compare-claim` nunca foi executado
 
-## research/governanca/protocolos/oportunidades.md
+O protocolo prevê a comparação de hashes antes de validar, e a ferramenta existe. Preparei
+70 claims sem rodá-la. Não é grave — os digests foram gravados na preparação e nada mudou —
+mas é passo do protocolo pulado, e pré-requisito de qualquer `validada`.
 
----
-id: research.protocolo.oportunidades.v1
-tipo_documento: governanca.protocolo
-estado_documental: ativo
-autoria: Guilherme Farias Lima
-criado_em: 2026-08-10
-atualizado_em: 2026-10-04
----
+## 4. O `ROADMAP` não deve migrar como documento
 
-# Protocolo de detecção e fila de oportunidades
+Ele tem 51 OPs numa tabela. A camada nova **já tem fila de oportunidades** com schema, IDs
+alocados sob lock e projeção regenerável. Migrar a tabela criaria duas filas — o dual-write
+que a arquitetura proíbe.
 
-Uma **oportunidade** é algo que vale fazer e que ninguém pediu: efeito lateral observado,
-teste sugerido por um parecer mas fora de escopo, pergunta melhor revelada por um resultado
-negativo, defeito de ferramenta, vão de literatura.
+**Proposta:** as OPs do `ROADMAP` são **histórico**, não fila viva. Quem ainda estiver aberta
+e valer, o dono re-registra pelo protocolo novo, com tipo e critério de morte. As demais
+ficam onde estão, como registro datado.
 
-Oportunidade não registrada morre com a tarefa. Registrar é barato; a perda é assimétrica.
+Isso troca uma migração de 51 linhas por uma triagem de quantas ainda importam — que é
+trabalho menor e decisão sua.
 
-## 1. Quem detecta
+## 5. `objetivos` e `fronteiras` são projeção, não fonte
 
-**Qualquer papel, a qualquer momento.** Detectar não exige autorização e nunca interrompe
-a tarefa em curso: registra-se e segue.
+Somam **54 dos 128 `talvez`** do brain, e não é coincidência: os classificadores hesitaram
+porque esses documentos **descrevem o estado dos claims**, não afirmam nada próprio. `F-09`
+lista quais claims estão confirmados; `O-06` diz que a rota primorial foi encerrada.
 
-**Quem detecta não decide se vale.** Essa separação é o que impede a fila de virar agenda
-própria de quem escreve nela.
+Na arquitetura nova isso é **projeção regenerável**, e projeção não migra — se reconstrói.
 
-## 1-bis. Gatilhos de detecção
+**Proposta:** não migrar os 54. Depois que a espinha estiver em `research/`, gerar
+`research/projecoes/fronteiras.md` e `.../objetivos.md` a partir dos claims. Se a projeção
+gerada divergir do documento legado, a divergência é **achado**, não erro de conversão.
 
-Detectar não é esperar a ideia aparecer. Estes são os gatilhos que, historicamente, deram
-resultado neste projeto — quando um disparar, registre, mesmo no meio de outra coisa.
+Isso resolve 42 % dos `talvez` do brain por decisão de arquitetura, não caso a caso.
 
-**Coincidência numérica.** Um número aparece em dois contextos independentes; um algoritmo
-converge para valor "bonito" (inteiro, fração simples, raiz); duas frentes produzem o mesmo
-padrão. Registre **antes** de julgar se é coincidência — julgar primeiro é como se perde.
+## 6. Fases
 
-**Anomalia estrutural.** Estrutura que se repete em escala diferente sem previsão;
-simplificação que remove informação e melhora o resultado; bug que revela algo que funciona
-melhor. Erro produtivo é oportunidade, não constrangimento.
+### Fase 0 — destravar (bloqueia tudo)
 
-**Adjacência não explorada.** Áreas que tocam o problema por um lado diferente do óbvio:
-teoria de números → geometria algébrica; distribuição de primos → matrizes aleatórias;
-crivos → teoria da informação; aritmética modular → representações; cascatas
-multiplicativas → física estatística; primalidade → complexidade; fórmulas exatas →
-análise funcional. Ao registrar, diga **por que ainda não foi explorada** — em geral é o
-dado mais informativo da linha.
+1. rodar `compare-claim` nos 70 preparados — meu, custo baixo;
+2. **decidir a regra dos `talvez`** — se aceitar §5, restam 74 no brain em vez de 128;
+3. resolver as 6 oportunidades de `DECISOES-PENDENTES.md`, das quais `OP-007` e `OP-010`
+   destravam 2 claims.
 
-**Resultado negativo bem-feito.** Refutação pré-registrada revela a pergunta melhor com
-mais frequência do que confirmação. Ao fechar uma linha por critério de morte, a pergunta
-que sobrou é candidata natural a oportunidade.
+### Fase 1 — espinha
 
-**Pergunta não óbvia.** Ao terminar uma tarefa com sinal positivo, force três perguntas que
-não sejam o próximo passo lógico, sendo ao menos uma de outro domínio. Prefira as que geram
-predição testável às filosóficas. Se as três saírem óbvias, o registro honesto é *"estou
-preso em padrões conhecidos"* — e isso também é informação sobre o estado da linha.
+4. **construir `prepare-retraction`** (§3.1), espelhando `prepare-claim`: o revisor fornece
+   a classe da retratação (confirmada × pendente) e o artefato que a sustenta; o sistema não
+   inventa;
+5. preparar as 13 retratações. Cinco já são conhecidas como confirmadas (`R-08`…`R-13`) e
+   oito como pendentes — a triagem existe, é só aplicá-la;
+6. triar as 51 OPs do `ROADMAP` (§4);
+7. `STATE.md` **não migra**: é projeção. Regenerar depois.
 
-**Disciplina do especulativo.** Especulação sem limite vira lixo e some. Cada item nasce com
-uma frase de hipótese, uma de por que pode funcionar e uma de teste mínimo. Não cabe nisso,
-não está pronto para virar oportunidade. Nenhuma especulação vira código sem decisão do
-dono.
+### Fase 2 — conteúdo, na ordem de menor risco
 
-## 2. Tipagem — antes de qualquer coisa
+| ordem | área | `sim` | por quê nesta posição |
+|---:|---|--:|---|
+| 8 | `pesquisas` | 90 | frentes autocontidas, inventário completo, sem retratação envolvida |
+| 9 | `shared` | 35 | mais denso cientificamente; **já tem separação canônico × legado declarada** pela reorganização v2, mas com 13 duplicatas byte-idênticas a resolver |
+| 10 | `propostas` + `propostas_arquivadas` | 12 | pequeno, mas exige distinguir enactada de abandonada |
+| 11 | `concluidas` | 197 | maior bloco; pesquisa encerrada, 5 linhagens completas identificadas no inventário |
 
-> Se o desfecho ideal for **uma edição em documento do projeto**, não é `pesquisa`.
+Cada uma pela ferramenta `preparar-linhagem.js`, com auditoria de fidelidade registrada
+antes de `validada`. É o rito já exercitado três vezes.
 
-| tipo | o que é | quem resolve |
-|---|---|---|
-| `pesquisa` | pergunta sobre o objeto de estudo | `planejador` decide virar tarefa |
-| `defeito` | erro em ferramenta, schema, norma ou processo | `planejador` decide; correção é de quem tem permissão |
-| `registro` | classificação errada, escopo inflado, enunciado sem incerteza | corrige-se pelo rito do artefato afetado |
+### Fase 3 — navegação
 
-Fila que mistura tipos gasta o decisor no tipo errado: ele abre esperando uma pergunta de
-pesquisa e encontra um bug de parser.
+12. gerar as projeções de `fronteiras` e `objetivos` a partir da espinha migrada;
+13. comparar com os documentos legados e registrar as divergências como achado.
 
-## 3. Identidade — alocação sem colisão
+### Fase 4 — autoridade
 
-IDs são `OP-NNN`, alocados **exclusivamente** por
-`node research/ferramentas/oportunidades.js criar`. A ferramenta reserva o número com
-lockfile exclusivo e grava em `research/oportunidades/RESERVAS.jsonl` antes de escrever o
-documento.
+14. só aqui `migrada` entra em discussão, e ela exige o que nenhuma fase anterior faz:
+    classificação canônica por revisor **e** decisão do dono, claim a claim;
+15. e exige resolver os **consumidores**: enquanto o frontend ler `obsidian/brain/`, marcar
+    algo como `migrada` cria o dual-write que a arquitetura proíbe. Isso é trabalho de
+    engenharia que ninguém começou.
 
-**É proibido escolher o ID lendo o maior e somando 1.** Dois autores simultâneos leem o
-mesmo maior e produzem o mesmo número — isso já aconteceu e custou um dia de trabalho.
-A regra não é "reler antes de gravar"; é **não alocar à mão**.
+## 7. O que este plano NÃO resolve
 
-## 4. Registro
+- **não decide o destino de nenhum claim.** `C-020` e `C-043` continuam fora até o dono
+  decidir;
+- **não retrata nem promove nada**;
+- **não define a regra dos `talvez`** — propõe uma para 54 deles (§5) e deixa 74 em aberto;
+- **não estima prazo.** As fases 0 e 1 dependem de decisões que não são minhas, e a fase 4
+  depende de trabalho de frontend que não foi escopado.
 
-Cada oportunidade é um documento `investigacao.oportunidade` em
-`research/oportunidades/OP-NNN-<slug>.md`, conforme
-[[research/schemas/oportunidade.schema.md]].
+## 8. Ordem recomendada, em uma linha
 
-Campos que carregam decisão: `tipo`, `estado`, `origem`. `origem` nomeia a tarefa e o
-artefato onde a oportunidade apareceu — sem isso ela vira folclore em três semanas.
+Destravar (0) → ferramenta de retratação (4-5) → `pesquisas` (8) → `shared` (9) →
+`concluidas` (11) → projeções (12) → e só então discutir autoridade.
 
-## 5. Estados
-
-`aberta → aceita → em_tarefa → encerrada`, `aceita → encerrada`, `em_tarefa → sem_desfecho`, e
-`aberta → recusada`.
-
-- **`aceita`** e **`recusada`** são decisões do `planejador` (`DEC-004`), tomadas com
-  critério declarado. O dono pode reverter qualquer uma, e não é esperado para nenhuma;
-- **`recusada` exige motivo escrito.** Recusar é legítimo e não precisa de justificativa
-  elaborada — mas **silêncio não é recusa**. Item parado sem decisão trava a fila e é
-  exatamente o que a retrospectiva vai cobrar;
-- **`encerrada`** exige apontar o que a resolveu.
-- **`aceita → encerrada` é ato do `revisor-integrador`, e de nenhum outro papel.** Vale para
-  oportunidade aceita que um artefato já resolveu sem que ela fosse origem `em_tarefa` de
-  tarefa. Exige três provas, escritas no papel
-  ([[research/governanca/papeis/revisor-integrador.md]] §1, depois do item 10): o artefato
-  existe no repositório no instante do ato; o `--motivo` nomeia o comando que reconfere ali o
-  critério da própria oportunidade e a saída dele; e quem encerra não produziu o artefato. Não
-  vale para oportunidade cuja tarefa derivada esteja em curso, nem quando o critério só foi
-  satisfeito por leitura. Não cria `aceita → recusada`: esse rótulo segue sem decisão.
-
-### `sem_desfecho` — a saída de `em_tarefa` (`DEC-006`)
-
-Até 2026-09-07 `em_tarefa` tinha entrada automática e **nenhuma saída**: quando a tarefa
-derivada chegava a estado terminal, nada movia a oportunidade, e o rótulo passava a mentir para
-a triagem seguinte. Medido em `T-167`: **25 oportunidades** nessa situação, **24** com tarefa
-`concluida`. `DEC-006` decidiu que essa oportunidade ganha estado próprio.
-
-- **o que `sem_desfecho` afirma:** nada resolveu esta oportunidade, e não há tarefa a caminho
-  nem em curso. **Nada além disso** — não afirma que a oportunidade esteja errada, morta ou
-  recusada, nem que não deva ser refeita;
-- **`sem_desfecho` exige nomear a tarefa** que terminou sem resolver, como `recusada` exige
-  motivo e `encerrada` exige artefato. Sem o `T-NNN` o rótulo seria afirmação sem referente,
-  que é o mesmo defeito de `em_tarefa` sem tarefa. **A exigência é o rastro do próprio ato** — a
-  entrada do `.log.md` com origem `oportunidades.js sem-desfecho` nomeando a tarefa —, e não uma
-  citação solta no corpo: `node research/tarefas/T-170/outbox/codigo/medir-guarda-sem-desfecho.js`
-  mediu em 2026-09-07T19:04:32-03:00 que a versão frouxa da regra era satisfeita por acidente por
-  `{"total":663,"passariam_guarda_antiga":636,"pct_antiga":"95.9"}`, contra
-  `"passariam_guarda_nova":0` pelo rastro;
-- **a entrada é ato com rastro, não edição à mão:**
-  `node research/ferramentas/oportunidades.js sem-desfecho --id OP-NNN --tarefa T-NNN --motivo "<o que a tarefa respondeu, e por que isso não resolve a OP>"`.
-  O comando escreve o `estado` e a linha de histórico no mesmo ato, e recusa se a tarefa não
-  estiver `concluida` ou se a oportunidade não estiver em `em_tarefa`;
-- **quem move, e em que ponto do rito:** é ato de **quem conclui a tarefa** — o
-  `revisor-integrador`, ao atestar a conformidade (`em_conformidade → concluida`). É o único
-  ator que lê a outbox da tarefa e a oportunidade de origem no mesmo passo, e é o último ponto
-  do rito em que alguém está olhando para o par. **Não há gancho automático**, e a razão está
-  em `DEC-006` §6d/§6e: qualquer gancho depende do vínculo OP→tarefa, que hoje alcança 20 de 29
-  pares, e fazer `tarefas.js` escrever em `research/oportunidades/` seria acoplamento novo —
-  hoje ela só lê de lá. As duas coisas seguem decisão aberta do dono;
-- **`sem_desfecho` não volta sozinha para a fila.** A triagem do `planejador` só serve `aberta`
-  e `aceita` (`research/ferramentas/planejar.js`), e é isso que mantém a oportunidade fora do
-  laço de recriação. Reabrir é ato explícito de quem reabre, com motivo escrito;
-- **`sem_desfecho` continua prendendo tarefa bloqueada.** Para o degrau das bloqueadas do
-  despertar, só `encerrada` e `recusada` derrubam a causa. Nada resolveu a oportunidade, então o
-  obstáculo continua de pé — o que muda é que não há tarefa a esperar;
-- **faixa `falhou`/`cancelada`: em aberto.** `DEC-006` respondeu a faixa `concluida` e só ela, e
-  §6b deixou as outras duas explicitamente por decidir. Enquanto não houver decisão do dono, a
-  oportunidade cuja tarefa **falhou** ou foi **cancelada** fica como está, e o comando acima
-  recusa movê-la nomeando esta lacuna.
-
-## 6. Projeção
-
-A fila legível é gerada por `node research/ferramentas/oportunidades.js fila` em
-`research/projecoes/fila-oportunidades.md`. É **projeção**: regenerável, nunca editada à
-mão, nunca fonte. Divergência entre a projeção e os documentos é defeito da projeção.
-
-## 7. Duplicata
-
-Antes de criar, a ferramenta exige uma busca e registra o que foi buscado. Oportunidade
-que já existe recebe **evidência nova na mesma linha** — não uma segunda linha. Duas
-entradas para o mesmo item dividem a atenção do decisor e nenhuma das duas parece urgente.
-
-## research/schemas/oportunidade.schema.md
-
----
-id: research.schemas.oportunidade.v1
-tipo_documento: governanca.norma
-estado_documental: ativo
-autoria: Guilherme Farias Lima
-criado_em: 2026-08-10
-atualizado_em: 2026-08-10
----
-
-# Schema canônico de oportunidade
-
-Aplicável a `tipo_documento: investigacao.oportunidade`, em
-`research/oportunidades/OP-NNN-<slug>.md`. Protocolo em
-[[research/governanca/protocolos/oportunidades.md]].
-
-## Front matter obrigatório
-
-```yaml
----
-id: OP-<número>
-tipo_documento: investigacao.oportunidade
-estado_documental: ativo
-autoria: Guilherme Farias Lima
-tipo: <pesquisa|defeito|registro>
-estado: <aberta|aceita|em_tarefa|sem_desfecho|recusada|encerrada>
-origem: <tarefa, artefato ou processo onde apareceu>
-criado_em: <ISO-8601>
-atualizado_em: <ISO-8601>
----
-```
-
-## Corpo obrigatório
-
-- `## Oportunidade` — o enunciado, em uma frase falseável;
-- `## Por que vale` — o ganho concreto, e o que se perde ao não fazer;
-- `## Custo estimado` — ordem de grandeza, e o que a torna cara;
-- `## Critério de morte` — o que a descarta. Obrigatório em `tipo: pesquisa`;
-- `## Busca de duplicata` — o que foi buscado e o que foi encontrado;
-- `## Decisão` — preenchido pelo dono: `aceita` ou `recusada`, com motivo e data.
-
-## Regras
-
-- `tipo` é decidido **antes** de escrever o corpo. Se o desfecho ideal for uma edição em
-  documento do projeto, o tipo não é `pesquisa`;
-- `estado: recusada` exige motivo na seção `## Decisão`. Recusa sem motivo é indistinguível
-  de esquecimento, e é o esquecimento que trava a fila;
-- `estado: encerrada` exige apontar o artefato que a resolveu;
-- `estado: sem_desfecho` (`DEC-006`) exige nomear a **tarefa** (`T-NNN`) que terminou sem
-  resolver a oportunidade **no rastro do próprio ato**: a entrada do `.log.md` companheiro com
-  origem `oportunidades.js sem-desfecho`, que o comando escreve no mesmo passo em que grava o
-  estado. Citação solta no corpo **não** basta, e a razão é medida por
-  `node research/tarefas/T-170/outbox/codigo/medir-guarda-sem-desfecho.js`, em
-  2026-09-07T19:04:32-03:00: a primeira versão desta regra aceitava qualquer `T-NNN` em qualquer
-  posição, e `{"total":663,"passariam_guarda_antiga":636,"pct_antiga":"95.9",...}` — quase todo o
-  acervo a satisfazia por acidente. Guarda que quase todo o acervo passa sem saber não impede
-  afirmação sem referente, que era o serviço dela; pelo rastro do ato, o mesmo comando devolve
-  `"passariam_guarda_nova":0`. O rótulo afirma duas coisas e nenhuma a mais:
-  **nada resolveu esta oportunidade**, e **não há tarefa a caminho nem em curso**. Ele **não**
-  afirma que a oportunidade esteja errada, morta ou recusada, e por isso não enfraquece a
-  exigência da linha acima: `encerrada` continua sendo o único estado que aponta o artefato
-  resolvedor, e é justamente por não haver artefato a apontar que `encerrada` não serve aqui;
-- evidência nova sobre oportunidade existente entra **no documento existente**, com data.
-  Criar `OP` nova para o mesmo item é duplicata e divide a atenção do decisor;
-- o autor da oportunidade **não** preenche `## Decisão`.
-
-## Invariantes verificadas
-
-| invariante | efeito da violação |
-|---|---|
-| `id` casa com o nome do arquivo e com a reserva em `RESERVAS.jsonl` | erro de validação |
-| `tipo` e `estado` em valores canônicos | erro de validação |
-| `recusada` sem motivo em `## Decisão` | erro de validação |
-| `sem_desfecho` sem a entrada de histórico do ato (`origem` `sem-desfecho`) nomeando a tarefa | erro de validação |
-| `tipo: pesquisa` sem `## Critério de morte` | erro de validação |
+O passo que mais destrava por menor custo é a **regra dos `talvez`**. O que mais arrisca se
+for pulado é a **ferramenta de retratação**: sem ela, a espinha migra pela metade e o
+registro fica com claims retratados cuja retratação não existe do lado novo.
 
 ## research/tarefas/T-082/outbox/resultado.md
 
@@ -6905,3 +7163,1611 @@ Arquivos desta entrega: `resultado.md`, `propostas.md`, `codigo/eprev.js`,
 `codigo/contagem.js`, `codigo/diagnostico.js`, `tabelas/previsao_pares_novos.json`,
 `tabelas/previsao_pares_extras.json`, `tabelas/contagem_saida.txt`,
 `tabelas/diagnostico_saida.txt`.
+
+## research/tarefas/T-212/outbox/resultado.md
+
+---
+id: T-212-resultado
+tipo_documento: operacao.resultado
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+tarefa_id: T-212
+papel: agente-cientifico
+ator: agente-4
+estado_execucao: falhou
+rigor_alcancado: R2
+criado_em: 2026-10-04
+atualizado_em: 2026-10-04
+---
+
+# T-212 — resultado
+
+> **Leitura do cabecalho.** `estado_execucao` e `rigor_alcancado` nascem `inconclusivo` e `R0`
+> e sao preenchidos ao fim. As secoes 0 e 1 foram escritas **antes** de existir qualquer
+> codigo; a secao 2 (pre-registro da grade) foi escrita depois do programa que calcula `E` e
+> `V` e **antes** de existir o programa de contagem; as secoes 3 em diante, depois da contagem.
+> Toda a autoria intelectual e de Guilherme Farias Lima; este documento registra o teste
+> computacional de uma heuristica de `RES-T-082` secao 2.3.
+
+## 0. Aceite e hipotese — escritos antes de qualquer codigo
+
+**Aceite** (papel secao 1). As 48 fontes de `bundle/arquivos/` conferem com a coluna `sha256`
+de `manifesto-montagem.md` (`sha256sum -c` sobre as 48 linhas da tabela `## Arquivos`, 0
+falhas) e `bundle/tarefa.md` confere com `tarefa_sha256: 617a342c...` do mesmo manifesto
+(`sha256sum bundle/tarefa.md`). Objetivo unico, criterio de morte presente, outbox declarada,
+nenhum conflito bloqueante aberto nas instrucoes. Transicao `reivindicada -> executando` por
+`tarefas.js transition ... --ator agente-4`.
+
+**Objeto** (das instrucoes congeladas). Para `(n, m = 1, k)`, `N = nk`, `M = k`, `R = (n-1)k`,
+os primos `p <= sqrt(N)` (`p*p <= N`, em inteiro). Por ponto:
+
+- `obs` = numero desses primos que dividem `C(N, M)` (condicao (K) de `RES-T-082` 2.1, por
+  Legendre em inteiro exato, conferida contra Kummer digito a digito);
+- `E = soma P(p)`, com `P(p) = 1 - 2^{-(J-1)} (1 - f(k/p^J))`, `J = J(p)` o maior inteiro com
+  `p^J <= N` (comparacao inteira), `f(t) = floor(nt) - floor(mt) - floor(rt)` avaliada em
+  inteiro exato como `floor(N/p^J) - floor(M/p^J) - floor(R/p^J)`;
+- `V = soma P(p)(1 - P(p))` (Poisson-binomial: Bernoulli independentes de parametro `P(p)`,
+  que e a hipotese do proprio modelo — aceito a leitura das instrucoes, sem alteracao);
+- `z = (obs - E)/sqrt(V)`. **Convencao de sinal: `obs - modelo`** (o bloco D5 de `T-082`
+  publica `modelo - obs`; `z < 0` aqui corresponde a D5 positivo).
+
+**Hipotese** (de `RES-T-082` 7.2, origem da tarefa): se `n` cresce com `m = 1`, entao o desvio
+padronizado `z` de `obs` em relacao ao modelo `P` cresce em modulo, com sinal consistente,
+porque a premissa da secao 2.3 — `k/p^j` atravessa muitos periodos de `f` entre primos
+vizinhos nas posicoes `j < J` — enfraquece quando `k/p^2` perto de `sqrt(N)` vale `~1/n`.
+
+**Predicao.** Na grade da secao 2, `|z|` maior em `n` grande do que em `n` pequeno, em pelo
+menos dois dos tres `k`, com o mesmo sinal do ponto de `T-082` (`obs < E`, `z < 0`), e algum
+ponto com `|z| >= 2`.
+
+**Criterio de sucesso.** Hipotese apoiada (na grade, nao provada) se **nenhum** dos dois ramos
+do criterio de morte disparar sob a leitura fixada na secao 1.
+
+**Criterio de morte (verbatim do cabecalho de `tarefa.md`):** "falha (o ponto de T-082 era
+flutuacao) se o desvio padronizado ficar abaixo de 2 em modulo em todos os pontos medidos, ou
+se nao houver tendencia monotona com n em pelo menos dois dos tres valores de k".
+
+**Rigor pretendido:** R2 (medicao exata numa grade finita, com nulo simulado do proprio modelo;
+nao e prova).
+
+## 1. Leitura do criterio — fixada antes de contar
+
+Dois ramos, cada um testado sobre os 12 pontos da grade pre-registrada (secao 2):
+
+- **Ramo A (modulo).** Dispara se `max |z| < 2` sobre **todos** os pontos da grade. Sem
+  ambiguidade de texto. **Ressalva declarada antes:** a grade inclui o ponto `n = 50, k = 10^6`
+  (exigido pelas instrucoes), que e o proprio ponto que motivou a tarefa; ele sozinho pode
+  impedir o ramo A de disparar. Por isso publico tambem, como leitura auxiliar (nao substitui a
+  fixada), o ramo A **sem** esse ponto.
+- **Ramo B (tendencia).** Dispara se o numero de valores de `k` com tendencia monotona em `n`
+  for **menor que 2**.
+
+**Leitura FIXADA (primaria):** (a) a grandeza e `z` **com sinal**; (b) "monotona" e
+**estritamente monotona, em qualquer das duas direcoes, sobre os quatro `n` da grade** daquele
+`k` (`z(n1) < z(n2) < z(n3) < z(n4)` ou `>` em toda a cadeia). Razao, escrita antes de ver
+numero: um desvio sistematico do modelo, que e o que o ramo pretende separar de flutuacao, tem
+direcao; `z` com sinal e a grandeza que o objetivo mede ("desvio padronizado"), e a monotonia
+estrita sobre a grade inteira e a leitura mais literal de "tendencia monotona com n".
+
+**Leitura ALTERNATIVA (publicada ao fim, sem trocar):** (a) `|z|`; (b) **nao-decrescente**
+em `n` (`|z(n1)| <= |z(n2)| <= |z(n3)| <= |z(n4)|`), que e a leitura mais literal de "o desvio
+cresce com n". Ao fim publico tambem as outras duas combinacoes (`z` nao-estrito e `|z|`
+estrito) numa tabela, como informacao; o veredito oficial e o da leitura fixada.
+
+Com `obs` inteiro e `E`, `V` reais, empate exato entre `z` de pontos distintos so ocorre com
+probabilidade desprezivel; a diferenca estrito × nao-estrito e, na pratica, nula, e a diferenca
+real entre as leituras e `z` × `|z|`.
+
+**Discriminacao esperada sob o nulo, declarada antes (o numero oficial e o do ato 5):** com `z`
+de quatro pontos independentes e de mesma lei continua, a chance de monotonia estrita em
+alguma direcao e `2/4! = 1/12` por `k`; ramo B sobrevive ao nulo com chance da ordem de
+`3(1/12)^2 ~ 0,02`. Ramo A: com 12 pontos e `P(|z|<2) ~ 0,954` cada, o nulo sozinho evita o
+ramo A com chance da ordem de `1 - 0,954^12 ~ 0,43`. Isto e conta de bolso para saber o que o
+criterio discrimina; a simulacao do ato 5 e quem mede.
+
+## 2. Pre-registro da grade — escrito antes de existir o programa de contagem
+
+Grade: `m = 1`, `n in {10, 50, 200, 1000}`, `k in {10^5, 10^6, 10^7}` — 12 pontos, quatro `n`
+por `k`, `n = 50` nos tres `k` (em `k = 10^6` e o ponto de `T-082`), `n` acima de 100 em dois
+valores (`200`, `1000`). Espacamento geometrico (`x5`, `x4`, `x5`) para que uma deriva com `n`
+tenha espaco de aparecer contra o ruido. O maior `N` e `10^10 < 2^53`: tudo em `Number`
+inteiro, com aborto se sair da faixa (`modelo.js`, `conferirFaixa`).
+
+Programa: `codigo/grade.js`, que usa `codigo/modelo.js` e **nao conta divisor nenhum**. Comando,
+de dentro de `outbox/`:
+
+    node codigo/grade.js --saida tabelas/grade_pre_registrada.json
+
+Saida (unica linha):
+
+    sha256_LF(tabelas/grade_pre_registrada.json) = e02b97084f767f88fb88153e5047e58db8cf4cef2fad9814ad20f079d0c6ef2f
+
+**`sha256` (convencao LF) do pre-registro: `e02b97084f767f88fb88153e5047e58db8cf4cef2fad9814ad20f079d0c6ef2f`.**
+Ate este ponto nao existe `obs` em ponto nenhum da grade, nem programa que o calcule. O
+programa de contagem recebera o caminho do arquivo, imprimira este digest na primeira linha e
+abortara se `E`, `V` ou `pi(sqrt N)` recalculados divergirem do arquivo.
+
+`E`, `sqrt(V)` e `pi(sqrt N)` gravados (lidos do JSON, arredondados aqui so para leitura):
+
+| k | n | N | pi(sqrt N) | E | sqrt(V) |
+|---|---|---|---|---|---|
+| 10^5 | 10 | 10^6 | 168 | 122,039 | 4,864 |
+| 10^5 | 50 | 5·10^6 | 331 | 210,121 | 7,868 |
+| 10^5 | 200 | 2·10^7 | 607 | 345,381 | 11,566 |
+| 10^5 | 1000 | 10^8 | 1229 | 656,026 | 17,066 |
+| 10^6 | 10 | 10^7 | 446 | 316,648 | 8,130 |
+| 10^6 | 50 | 5·10^7 | 908 | 560,948 | 13,296 |
+| 10^6 | 200 | 2·10^8 | 1663 | 934,808 | 19,222 |
+| 10^6 | 1000 | 10^9 | 3401 | 1808,669 | 28,378 |
+| 10^7 | 10 | 10^8 | 1229 | 875,543 | 13,393 |
+| 10^7 | 50 | 5·10^8 | 2502 | 1528,271 | 22,201 |
+| 10^7 | 200 | 2·10^9 | 4648 | 2614,046 | 32,051 |
+| 10^7 | 1000 | 10^10 | 9592 | 5099,604 | 47,584 |
+
+[relato: colunas `pi_raiz_N`, `E`, `sqrtV` de `tabelas/grade_pre_registrada.json`, gerado pelo
+comando acima]
+
+**Tolerancias declaradas antes da contagem** (ground truth do ato 4):
+
+- `pi(10^6) = 78498`, `pi(10^7) = 664579`, `pi(10^8) = 5761455`: igualdade exata. O maior
+  `sqrt(N)` da grade e `10^5`; confiro tambem `pi(10^4) = 1229` e `pi(10^5) = 9592`, igualdade
+  exata;
+- `omega_p<=raiz obs` dos oito pontos dos dois blocos de diagnostico (i) de `RES-T-082` 7.2:
+  igualdade exata;
+- D5, colunas `pi(sqrt N)` (igualdade exata) e `pequeno: modelo_com_pi_exato-obs` (dez pontos):
+  reproduzida pelo `eprev.omegaPrevisto` congelado com o meu `pi` exato, tolerancia `0,05` [juizo] (a
+  coluna publicada tem uma casa decimal);
+- a minha soma direta `E - obs` contra a mesma coluna de D5: tolerancia `|diferenca| <= 2`
+  (fronteiras em ponto flutuante nos extremos de faixa de `eprev.js`, e o primo `2`, que a
+  faixa `(2, x]` do `eprev.js` nao conta quando `x_lo = 2` — leitura de `omegaPrevisto`,
+  `F(xhi) - F(xlo)` com `xlo = max(2, ...)`); publico a diferenca maxima;
+- BigInt: `p | C(N,M)` por divisao do inteiro exato contra Legendre, para todo `p <= sqrt(N)`,
+  igualdade exata em todos.
+
+## 3. Execucao — comando e primeiras linhas
+
+Programa: `codigo/contagem.js` (usa `codigo/modelo.js`; escrito depois da secao 2). Comando, de
+dentro de `outbox/`:
+
+    node codigo/contagem.js --grade tabelas/grade_pre_registrada.json --t082 ../bundle/arquivos/research/tarefas/T-082/outbox --sementes 1000 > tabelas/contagem_saida.txt
+
+Saiu com `rc=0`, em `1.388s` de parede (`time`, sessao unica; numero informativo, nao portao).
+**Primeira linha da saida**, igual ao digest registrado na secao 2 antes de existir o programa:
+
+    sha256_LF(tabelas/grade_pre_registrada.json) = e02b97084f767f88fb88153e5047e58db8cf4cef2fad9814ad20f079d0c6ef2f
+
+Linhas seguintes: `sha256_LF(codigo/modelo.js) = 6f609cb8...`, `sha256_LF(codigo/contagem.js) =
+5c2f1d28...`, `node v26.7.0`, e o digest do `eprev.js` congelado de `T-082`
+(`960e6355...`, igual ao que `RES-T-082` secao 4 imprime). Todos os numeros das secoes 4 a 7
+saem de `tabelas/contagem_saida.txt`; o bloco de onde cada um sai esta nomeado ao lado.
+
+## 4. Ground truth — na saida, antes de qualquer ponto da grade
+
+- **GT1** (`pi` tabelado; o crivo vai ate `10^8` e o maior `sqrt(N)` da grade e `100000`):
+  `pi(10000)=1229`, `pi(100000)=9592`, `pi(1000000)=78498`, `pi(10000000)=664579`,
+  `pi(100000000)=5761455`, todos `OK` [relato: bloco `GT1`].
+- **GT2** (`omega_p<=raiz obs` de `RES-T-082` 7.2, lido pelo programa do `contagem_saida.txt`
+  congelado, nao digitado): os oito pontos da secao 7.2 e os dois extras do mesmo arquivo — 10
+  pontos, `pi(sqrt N)` e `obs` iguais em todos [relato: bloco `GT2`, `pontos conferidos: 10`].
+- **GT3** (D5): `pi(sqrt N)` igual nos 10 pontos; a coluna `pequeno: modelo_com_pi_exato-obs`
+  reproduzida pelo `eprev.omegaPrevisto` congelado com o meu `pi` exato dentro de `0.05` nos 10
+  (o ponto `50 1 1000000`: publicado `26.9`, obtido `26.948`) [relato: bloco `GT3`].
+  **A forma direta `E = soma P(p)` e o `eprev` diferem em `1.0000` nos 10 pontos**
+  (`max |E_direta - pequeno_eprev(piExato)| = 1.0000`). Leitura: e o primo `2`, que a faixa
+  `(2, x]` do `eprev.js` exclui quando `x_lo = 2`; nesses 10 pontos `P(2)` vale entre
+  `0.9999990463256836` e `1` [relato: `node -e` com `modelo.Pmodelo(N, M, R, 2)`, nesta
+  sessao]. Consequencia, declarada: o D5 de `T-082` registra o desvio `modelo - obs` com o primo
+  `2` fora do modelo e dentro de `obs`; pela forma direta, o ponto `n = 50` vale `27.948`, nao
+  `26.948`. Fica dentro da tolerancia `2` declarada antes.
+- **GT4** (mecanismo independente): `C(N,M)` montado em `BigInt` e `p | C` testado por divisao,
+  contra Legendre, em 30 casos `(n,m,k)` com `N` ate `4000` — 202 pares (caso, primo), zero
+  divergencias; em toda contagem do programa, Legendre e Kummer sao comparados primo a primo e
+  o programa aborta em divergencia (nao abortou) [relato: bloco `GT4`].
+- Reconferencia: `E`, `V`, `pi(sqrt N)` recalculados = grade nos 12 pontos (tolerancia
+  relativa `1e-9`) [relato: bloco `Reconferencia`].
+
+`GROUND TRUTH: TODAS AS CONFERENCIAS OK`. O ancoramento exercita `obs` (GT2, GT4) e a soma do
+modelo (GT3) — as duas grandezas de que `z` depende; `V` e funcao dos mesmos `P(p)` que GT3
+confere.
+
+## 5. Nulo — o proprio modelo simulado, 1000 sementes
+
+Para cada semente `s = 1..1000` (`mulberry32(s)`) e cada ponto, `obs*` = soma de Bernoulli
+independentes de parametro `P(p)` nos mesmos primos; `z* = (obs* - E)/sqrt(V)`; os dois ramos
+aplicados a cada realizacao. Por ponto, `<z*>` fica entre `-0.035` e `0.066` e `sigma(z*)`
+entre `0.966` e `1.038` (todas as sementes); nas sementes `1..20`, `<z*>` entre `-0.339` e
+`0.431` [relato: bloco `NULO`, 12 linhas; min e max por ponto estao la].
+
+**Com que frequencia o nulo sozinho atravessa cada ramo** [relato: bloco `NULO`, linhas
+`frequencia ...`]:
+
+| ramo | 1000 sementes | sementes 1..20 |
+|---|---|---|
+| A (`max abs(z*) < 2` nos 12) | 556/1000 | 10/20 |
+| A auxiliar, sem `n=50,k=10^6` | 590/1000 | 12/20 |
+| B, leitura fixada (`z`, estrita) | 985/1000 | 20/20 |
+| B, leitura alternativa (`abs(z)`, nao-decrescente) | 994/1000 | 18/20 |
+| morte (A ou B), leitura fixada | 995/1000 | 20/20 |
+| morte (A ou B), leitura alternativa | 998/1000 | 19/20 |
+
+**Leitura do nulo.** O criterio, como escrito, **dispara quase sempre quando o modelo e
+verdadeiro**: so 5 em 1000 realizacoes do nulo escapariam da morte sob a leitura fixada
+(`1-995/1000 = 0.005`, `node -e` nesta sessao). Logo disparar e o esperado sob a hipotese nula
+("o ponto de T-082 era flutuacao"), e **nao** disparar e que seria evidencia forte contra o
+nulo. O ramo B e quem decide; o ramo A sozinho discrimina pouco (o nulo o atravessa em
+556/1000). Com 1000 sementes o percentil extremo resolvivel e `1 - 1/1000`.
+
+## 6. Contagem e decisao (convencao `z = (obs - E)/sqrt(V)`, `obs - modelo`)
+
+| n | k | N | pi(sqrt N) | obs | E | obs - E | sqrt(V) | z |
+|---|---|---|---|---|---|---|---|---|
+| 10 | 100000 | 1000000 | 168 | 126 | 122.039 | 3.961 | 4.864 | 0.814 |
+| 50 | 100000 | 5000000 | 331 | 205 | 210.121 | -5.121 | 7.868 | -0.651 |
+| 200 | 100000 | 20000000 | 607 | 367 | 345.381 | 21.619 | 11.566 | 1.869 |
+| 1000 | 100000 | 100000000 | 1229 | 622 | 656.026 | -34.026 | 17.066 | -1.994 |
+| 10 | 1000000 | 10000000 | 446 | 312 | 316.648 | -4.648 | 8.130 | -0.572 |
+| 50 | 1000000 | 50000000 | 908 | 533 | 560.948 | -27.948 | 13.296 | -2.102 |
+| 200 | 1000000 | 200000000 | 1663 | 936 | 934.808 | 1.192 | 19.222 | 0.062 |
+| 1000 | 1000000 | 1000000000 | 3401 | 1808 | 1808.669 | -0.669 | 28.378 | -0.024 |
+| 10 | 10000000 | 100000000 | 1229 | 876 | 875.543 | 0.457 | 13.393 | 0.034 |
+| 50 | 10000000 | 500000000 | 2502 | 1514 | 1528.271 | -14.271 | 22.201 | -0.643 |
+| 200 | 10000000 | 2000000000 | 4648 | 2645 | 2614.046 | 30.954 | 32.051 | 0.966 |
+| 1000 | 10000000 | 10000000000 | 9592 | 5086 | 5099.604 | -13.604 | 47.584 | -0.286 |
+
+[relato: bloco `CONTAGEM` de `tabelas/contagem_saida.txt`]
+
+**Ramo A** — `max abs(z) = 2.102` (no ponto `n = 50, k = 10^6`, o de `T-082`): **nao dispara**.
+Sem esse ponto, `max abs(z) = 1.994` e o ramo **dispararia** (leitura auxiliar declarada na
+secao 1). O unico ponto da grade com `abs(z) >= 2` e o que motivou a tarefa.
+
+**Ramo B** — `z` por `k`, em `n = 10, 50, 200, 1000`:
+
+- `k = 100000`: `0.814 , -0.651 , 1.869 , -1.994` — nao monotona;
+- `k = 1000000`: `-0.572 , -2.102 , 0.062 , -0.024` — nao monotona;
+- `k = 10000000`: `0.034 , -0.643 , 0.966 , -0.286` — nao monotona.
+
+`k` com tendencia = **0 de 3** sob as quatro leituras (`z` estrita, `z` nao-estrita, `abs(z)`
+nao-decrescente, `abs(z)` estritamente crescente) [relato: linhas `RAMO B [...]`]. O sinal de
+`z` alterna em `n` nos tres `k`.
+
+**Veredito do criterio de morte:**
+
+- **leitura fixada** (`z` com sinal, estritamente monotona em qualquer direcao): ramo A nao
+  dispara, **ramo B dispara** (0 de 3 `k`; o minimo para nao disparar e 2) → **o criterio de
+  morte DISPARA**;
+- **leitura alternativa** (`abs(z)` nao-decrescente): ramo A nao dispara, **ramo B dispara** (0
+  de 3) → **o criterio de morte DISPARA**;
+- as duas combinacoes informativas dao o mesmo (0 de 3).
+
+*(Paragrafo original da entrega, preservado como registro; a leitura dele esta corrigida pela
+errata logo abaixo.)* O veredito nao depende da leitura. Pelo texto do criterio: **"o ponto de T-082 era
+flutuacao"** — o teste computacional nao sustenta a hipotese de que o desvio do modelo de
+`p <= sqrt(nk)` cresca com `n` nesta grade. O resultado contraria a hipotese, e isso e o
+resultado.
+
+> **Errata de 2026-10-04 (reentrega apos devolucao formal, evento `000010`; parecer `RC-T-212`
+> achado 1).** O paragrafo acima excede a evidencia. O que se sustenta:
+>
+> - **o criterio de morte disparou**, como escrito (ramo B, 0 de 3 `k`), e o desfecho
+>   `falhou` por criterio de morte nao muda. "O ponto de T-082 era flutuacao" e o **rotulo**
+>   que o criterio pre-registrado da a esse desfecho, nao uma conclusao que o disparo prove;
+> - **o disparo quase nao discrimina.** Sob o nulo e sob deriva real da media de `z`, o
+>   criterio dispara quase sempre: com `z_{i,k} ~ N(-delta*i, 1)` independentes, 3 `k` x 4 `n`,
+>   20000 realizacoes, a morte pela leitura fixada ocorre com `0.9913` em `delta = 0`,
+>   `0.9321` em `delta = 0.5` e `0.6929` em `delta = 1` sigma por passo de `n` [comando:
+>   `node codigo/errata_poder.js tabelas/contagem_saida.txt`, bloco (2), saida em
+>   `tabelas/errata_poder_saida.txt`; o parecer mediu `0.9919`, `0.9313`, `0.6924` com outra
+>   ordem de sorteio, relato: `RC-T-212`]. O nulo exato da secao 5 da o mesmo quadro
+>   (`995/1000`). Logo o disparo, por si, e esperado tanto sem efeito quanto com deriva de ate
+>   ~1 sigma por passo, e nao contraria a hipotese;
+> - **o que limita a hipotese e outra medicao, fora do criterio:** a inclinacao comum de `z`
+>   por passo de `n` (intercepto por `k`, sigma 1) sobre os mesmos 12 pontos vale `-0.0482`
+>   com ep `0.2582`, IC95 `[-0.554, 0.458]` [comando: o mesmo, bloco (1)]. Ela e compativel
+>   com zero e exclui, nesta grade, deriva da media de `z` maior que ~0,5 sigma por passo [juizo: arredondamento dos extremos do IC95]; **nao
+>   tem poder** para deriva menor;
+> - **"flutuacao" nao e a unica leitura do ponto de T-082, e a rival mais barata e selecao:**
+>   o ponto entrou na tarefa por ser o que destoava entre os dez de D5; com `max |z| = 2.102`
+>   nos dez [relato: `RC-T-212`, `rival.js` bloco (1)], `P(max de 10 |z| independentes >=
+>   2.102) = 0.3037` [comando: o mesmo, bloco (3)]. Selecao sozinha explica o ponto sem efeito
+>   nenhum; a medicao nao separa "flutuacao do modelo" de "ponto escolhido por ser o extremo".
+
+## 7. Tentativas de refutar o proprio veredito (diagnosticos, fora do criterio)
+
+Todos escritos no programa antes da execucao; nenhum muda o criterio.
+
+**(i) Sensibilidade a `k` com `n` fixo** (`n = 50` e `n = 1000`, `k = k0 x {0.8, 0.9, 1, 1.1,
+1.25}`) [relato: bloco `DIAG (i)`]. O `z` troca de sinal entre `k` vizinhos em cinco dos seis casos; no sexto (`n = 1000`, `k` de `8000000` a `12500000`) os cinco `z` sao negativos e pequenos: `-0.900, -0.781, -0.286, -0.387, -0.320`.
+`n = 50` em `k = 800000, 900000, 1000000, 1100000, 1250000`: `0.337, 0.450, -2.102, -0.290,
+1.580`; `n = 1000` em `k = 80000 .. 125000`: `-0.718, -0.406, -1.994, 0.824, -1.494`. O
+`-2.102` de `T-082` e propriedade daquele `k`: a 10% de distancia `z` vale `0.450` e `-0.290`.
+Ha um ponto fora da grade com `abs(z) >= 2` de sinal oposto (`n = 50, k = 12500000`: `2.023`).
+
+**(i-b) Varredura em `k`** (30 `k` log-espacados em `[3*10^5, 3*10^6]`, por `n`) [relato:
+bloco `DIAG (i-b)`]:
+
+| n | <z> | sigma(z) | min | max | #(z<0)/30 | #(abs(z)>=2)/30 |
+|---|---|---|---|---|---|---|
+| 10 | -0.195 | 0.993 | -2.663 | 1.572 | 18 | 2 |
+| 50 | 0.105 | 0.995 | -1.830 | 1.707 | 12 | 0 |
+| 200 | 0.066 | 0.777 | -1.312 | 2.184 | 13 | 1 |
+| 1000 | 0.033 | 0.772 | -1.803 | 1.453 | 13 | 0 |
+
+Erro padrao de `<z>` (`sigma/sqrt(30)`): `0.181, 0.182, 0.142, 0.141`; `<z>/ep` =
+`-1.08, 0.58, 0.47, 0.23` [relato: `node -e` com os valores da tabela, nesta sessao]. Nenhum
+`<z>` se afasta de zero, e nao ha deriva com `n`. Ressalva: os 30 `k` nao sao independentes por
+construcao (fator `10^(1/29)` entre vizinhos); o erro padrao e indicativo.
+
+**(ii) Onde o desvio vive** [relato: bloco `DIAG (ii)`]: a faixa `J = 2` concentra os primos e
+os maiores `abs(obs - E)` (`n = 1000, k = 100000`: `J = 2` com `-37.00`, `z = -2.221`; `J >= 3`
+com `2.97`); em `J >= 3` o maior `abs(z)` e `1.753`. Os sinais em `J = 2` tambem alternam com
+`n`.
+
+**(iii) A premissa da secao 2.3, medida** [relato: bloco `DIAG (iii)`]. Na faixa `J = 2`:
+
+- periodos de `f` atravessados na posicao 1 entre primos consecutivos (mediana de `dt1 =
+  k/p_i - k/p_{i+1}`): de `2.064` a `3.024` em `n = 10`, de `0.03024` a `0.04123` em
+  `n = 1000` — **a premissa "muitos periodos entre primos vizinhos" falha de fato em `n`
+  grande**, como a origem da tarefa previa. Em celulas da estrutura fina de `f` (`n*dt1`) a
+  mediana fica entre `20.64` e `41.23` em todos os pontos;
+- mas a **media** que o modelo usa sobrevive: entre os primos com `f_2 = 0`, a fracao com carry
+  na posicao 1 fica entre `0.4612` e `0.5632` (modelo: `0.5`), sem deriva com `n` (`n = 1000`:
+  `0.4667`, `0.5011`, `0.4988`);
+- **o que muda com `n` e a independencia, nao a media**: a fracao de pares de vizinhos com
+  `f_2 = 0` e o mesmo `d1` vale de `0.4767` a `0.5142` em `n = 10, 50`, de `0.5220` a `0.5528` em
+  `n = 200` e de `0.6073` a `0.6177` em `n = 1000` (independencia: `0.5`).
+
+**Anomalia, reportada antes de interpretada.** Esperado: com correlacao positiva entre
+vizinhos, a variancia de `obs` deveria ficar **acima** da Poisson-binomial `V`. Observado: na
+varredura (i-b), `sigma(z)` sobre `k` vale `0.777` e `0.772` em `n = 200` e `n = 1000`, **abaixo**
+de 1, enquanto em `n = 10, 50` vale `0.993` e `0.995`. Por que e estranho: a premissa medida em
+(iii) piora exatamente onde a dispersao encolhe. Teste que separa bug de fenomeno: medir a
+variancia empirica de `obs - E` sobre muitos `k` bem separados, por `n`, contra `V` e contra um
+nulo que reproduza a correlacao de vizinhos medida — proposto em `propostas.md`. Hipotese (nao
+testada): a correlacao curta entre vizinhos vem com anticorrelacao em escala maior (a estrutura
+de `f` e periodica), o que reduz a variancia da soma. Nada disso move a media, que e o que o
+criterio desta tarefa mede.
+
+## 8. Controles do papel secao 4
+
+- **Dado simulado:** o nulo usa 1000 sementes (piso: 20), com `<z*> +- sigma`, min e max por
+  ponto, e o subconjunto `1..20` publicado ao lado (secao 5).
+- **Shuffle, jitter, binning:** nao se aplicam — nao ha medida de dependencia entre variaveis
+  continuas nem histograma; `obs` e contagem exata e `z` e padronizacao por ponto. A fracao de
+  `d1` igual entre vizinhos em (iii) e diagnostico comparado ao valor de independencia `0.5`, e
+  nao entra em criterio.
+- **Constante numerica:** nao se aplica (nada e casado com constante).
+
+## 9. Estado de execucao e rigor
+
+**Estado de execucao: `falhou`**, no sentido do papel secao 8: a execucao mediu o que
+prometia e o **criterio de morte pre-registrado disparou** (ramo B, 0 de 3 `k`, sob a leitura
+fixada e sob a alternativa). Nao e `erro`: o ground truth passou inteiro. Pelas instrucoes do
+bundle, o executor **nao** leva a tarefa a `falhou`: entrega em `resultado_entregue`, declara
+aqui que a medicao disparou, e a transicao terminal com `--por-criterio-de-morte` e do
+`revisor-critico`.
+
+**Rigor alcancado: R2** — medicao exata em 12 pontos pre-registrados com digest, nulo de 1000
+sementes, 120 pontos de varredura fora da grade (30 `k` x 4 `n`) e 24 pontos de sensibilidade fora da grade
+(bloco `DIAG (i)`). Nao e prova de que a heuristica vale para todo `n`; e a ausencia, nesta grade
+e nesta varredura, do desvio sistematico que a tarefa procurava. *(Frase original preservada; a
+ultima oracao esta corrigida pela errata abaixo.)*
+
+> **Errata de 2026-10-04 (reentrega apos devolucao formal, evento `000010`; parecer `RC-T-212`
+> achado 1).** "A ausencia ... do desvio sistematico" excede a evidencia. Leia-se: **nenhuma
+> deriva da media de `z` acima de ~0,5 sigma por passo de `n` [juizo: arredondamento dos extremos do IC95], nesta grade, e sem poder para
+> deriva menor** — inclinacao comum `-0.048 +- 0.258`, IC95 `[-0.554, 0.458]` [comando: `node
+> codigo/errata_poder.js tabelas/contagem_saida.txt`, bloco (1)], com a varredura (i-b) (secao
+> 7) tambem sem deriva de `<z>` com `n`. O disparo do criterio nao acrescenta a essa ausencia
+> (secao 6, errata). No paragrafo seguinte, "compativel com flutuacao do proprio modelo" vale
+> como compatibilidade, nao como explicacao escolhida: a selecao do ponto como o extremo de dez
+> (`P = 0.3037`, mesmo comando, bloco (3)) explica-o igualmente.
+
+**O que o resultado diz e o que nao diz.** Diz: o ponto `n = 50, m = 1, k = 10^6` de `T-082` e
+compativel com flutuacao do proprio modelo (`z = -2.102`; a 10% em `k`, `z` vale `0.450` e
+`-0.290`; o nulo de 12 pontos produz algum `abs(z*) >= 2` em 444/1000 realizacoes, o
+complemento de 556/1000). Diz tambem que a premissa literal da secao 2.3 (muitos periodos entre
+vizinhos) **falha** em `n` grande, e que isso aparece como correlacao entre vizinhos, nao como
+vies da media. **Nao** diz que o modelo de `p <= sqrt(nk)` acerta a variancia, nem nada sobre
+`m > 1`. `C-093` segue amarelo; nada e promovido.
+
+## 10. Limitacoes
+
+- grade de 4 `n` x 3 `k` com `m = 1`; `n` ate `1000`, `N` ate `10^10`. Um efeito que so
+  apareca em `n >> 1000` ou em `m > 1` nao foi testado;
+- o criterio como escrito tem pouco poder contra efeito pequeno: o nulo dispara a morte em
+  995/1000 realizacoes (secao 5). O veredito "flutuacao" vem do criterio; a evidencia mais forte
+  contra desvio sistematico na media e a varredura (i-b), que e diagnostico e nao criterio;
+- `V` e a variancia do modelo de independencia; (iii) mostra que a independencia falha em `n`
+  grande, entao `z` em `n = 200, 1000` e padronizado por uma variancia que o proprio dado
+  contradiz (anomalia da secao 7). Isso nao muda o sinal nem a media de `obs - E`;
+  *errata de 2026-10-04 (`RC-T-212` achado 2):* o vies tem sentido — com `sigma(z)` empirico
+  `0.777` e `0.772` em `n = 200` e `1000`, padronizar por `V` **encolhe** `abs(z)` justamente
+  onde a hipotese preve crescimento; reescalados, os `z` da grade viram `2.405, 0.080, 1.243`
+  (`n = 200`) e `-2.583, -0.031, -0.370` (`n = 1000`) [comando: `node codigo/errata_poder.js
+  tabelas/contagem_saida.txt`, bloco (4)]. O ramo B continua 0 de 3; o ramo A auxiliar deixaria
+  de disparar. Nao muda o veredito, mas o vies esconde, nao fabrica, crescimento de `abs(z)`;
+- o D5 de `T-082` difere da soma direta em `1.0000` (primo `2`, secao 4); nao altera o veredito
+  desta tarefa (o ponto `n = 50` tem `abs(z) >= 2` nas duas formas), e o efeito sobre `T-082` nao
+  foi medido aqui;
+- tempo de parede de uma sessao so, maquina compartilhada; informativo.
+
+## 11. Transferencia — a estrutura abstrata se aplica a outra frente?
+
+**Sim.** Estrutura: um modelo "posicoes de digito equidistribuidas e independentes" para uma
+soma de indicadores sobre primos, cuja premissa (muitos periodos entre primos vizinhos) falha
+numa faixa; a falha aparece como correlacao serial entre vizinhos, nao como vies da media.
+Frentes candidatas: (a) o termo de primos pequenos de previsoes de `omega` de coeficientes
+multinomiais (mesma condicao de Kummer com mais parcelas); (b) previsoes por "probabilidade
+independente por primo" em contagens de divisores de outras sequencias definidas por
+Legendre/Kummer. Custo real: o mesmo programa, trocando `f` — horas, nao dias. Risco de falsa
+analogia: em (b) a periodicidade que gera a correlacao pode nao existir; a transferencia gera
+hipotese sobre a **variancia**, nao sobre a media, e nao prova nada.
+
+## 12. Regeneracao
+
+De dentro de `outbox/`, com o bundle congelado de `T-212` ao lado:
+
+    node codigo/grade.js --saida tabelas/grade_pre_registrada.json   # recusa se ja existir
+    node codigo/contagem.js --grade tabelas/grade_pre_registrada.json --t082 ../bundle/arquivos/research/tarefas/T-082/outbox --sementes 1000 > tabelas/contagem_saida.txt
+
+`contagem.js` imprime o digest da grade na primeira linha e aborta se `E`, `V` ou `pi(sqrt N)`
+divergirem do arquivo. A saida e deterministica, exceto as linhas de data/hora e de tempo.
+
+## research/tarefas/T-212/outbox/propostas.md
+
+---
+id: PROP-T-212
+tipo_documento: investigacao.proposta_trabalho
+estado_documental: em_revisao
+autoria: Guilherme Farias Lima
+criado_em: 2026-10-04
+atualizado_em: 2026-10-04
+decidido_por: agente-3
+decididas: 2
+---
+
+# Propostas desta tarefa
+
+> Escrito pelo executor, criado pelo revisor. Nada aqui existe na fila ate ser
+> confirmado — propor e barato de proposito; admitir e de outro ator.
+
+<!-- Um bloco por proposta:
+
+### tarefa: titulo curto
+- objetivo: uma frase falseavel
+- morte: a medicao que faz esta tarefa falhar   (OBRIGATORIO)
+- classe: pesquisa | migracao | plataforma      (OBRIGATORIO durante congelamento)
+- papel: agente-cientifico | diretor | outro papel documentado (opcional)
+- lab: LAB-XXX                                   (opcional)
+- porque: o que no resultado atual pediu isto
+
+### oportunidade: titulo curto
+- tipo: pesquisa | defeito | registro
+- classe: divergencia-nao-comparada | conclusao-alem-da-amostra | regressao | residuo-de-conserto | passivo-cientifico | nao-classificada (OBRIGATORIO para defeito)
+- porque: o ganho concreto, e o que se perde ao nao fazer
+-->
+
+### tarefa: medir se a variancia de omega_p<=raiz(nk) de C(nk,k) sobre k bate com a Poisson-binomial do modelo de independencia quando n cresce
+- decidido_por: agente-3
+- objetivo: decidir se a razao entre a variancia empirica de (obs - E), medida sobre pelo menos 100 valores de k bem separados por n, e a variancia Poisson-binomial V do modelo de RES-T-082 secao 2.3 se afasta de 1 de forma monotona em n, para m = 1 e n em pelo menos quatro valores entre 10 e 1000
+- morte: falha se, em todos os n medidos, a razao var_empirica/V ficar dentro do intervalo que o nulo do proprio modelo (>= 200 sementes, mesmos k) produz em 95 por cento das realizacoes; falha por ma formacao se a grade de k e de n nao tiver sha256 impresso na saida da contagem antes de contar
+- classe: pesquisa
+- papel: agente-cientifico
+- porque: em T-212 (outbox/resultado.md secao 7, blocos DIAG (iii) e DIAG (i-b) de outbox/tabelas/contagem_saida.txt) a independencia entre vizinhos falha em n grande (fracao de d1 igual entre vizinhos 0.6073 a 0.6177 em n = 1000, contra 0.5) e, ao mesmo tempo, sigma(z) sobre 30 valores de k cai para 0.777 e 0.772 em n = 200 e 1000, contra 0.993 e 0.995 em n = 10 e 50 — o sentido oposto ao que correlacao positiva produziria. A media do modelo sobrevive; a variancia, nao se sabe. Sem isto, todo z padronizado por V em n grande (inclusive o criterio de T-212) usa uma escala que o proprio dado contradiz [relato: blocos DIAG (iii) e DIAG (i-b) de T-212/outbox/tabelas/contagem_saida.txt]
+
+### oportunidade: anotar em RES-T-082 secao 7.2 que a anomalia do ponto n = 50, m = 1, k = 10^6 foi medida em T-212 e o criterio de morte de T-212 disparou, e que a coluna D5 pequeno: modelo_com_pi_exato-obs omite o primo 2 do modelo (diferenca de 1.0000 em todos os dez pontos); so depois do parecer de merito de T-212, nada promovido
+- decidido_por: agente-3
+- tipo: registro
+- porque: RES-T-082 7.2 deixa aberta a hipotese de que o desvio cresce com n; T-212 mediu e o criterio disparou (0 de 3 k com tendencia, outbox/tabelas/contagem_saida.txt bloco CONTAGEM), e o GT3 do mesmo arquivo mostra E_direta - pequeno_eprev = 1.0000 nos dez pontos de D5 (o primo 2, que a faixa (2, x] de eprev.omegaPrevisto exclui). Sem a nota, quem ler RES-T-082 isolado herda uma anomalia ja resolvida e um numero (26.9) que pela soma direta vale 27.948 [relato: blocos CONTAGEM e GT3 de T-212/outbox/tabelas/contagem_saida.txt]
+
+## Decisão de agente-3 em 2026-10-04
+
+- **criada** `T-215` — medir se a variancia de omega_p<=raiz(nk) de C(nk,k) sobre k bate com a Poisson-binomial do modelo de independencia quando n cresce
+- **encaminhada** 2 (anotar em RES-T-082 secao 7.2 que a anomalia do ponto n = 50, m = 1, k = 10^6 foi medida em T-212 e o criterio de morte de T-212 disparou, e que a coluna D5 pequeno: modelo_com_pi_exato-obs omite o primo 2 do modelo (diferenca de 1.0000 em todos os dez pontos); so depois do parecer de merito de T-212, nada promovido): encaminhar por 'node research/ferramentas/oportunidades.js criar --tipo registro'
+
+## research/tarefas/T-212/outbox/codigo/modelo.js
+
+// research-meta
+// id: T-212-codigo-modelo
+// tipo_documento: evidencia.codigo
+// estado_documental: ativo
+// autoria: Guilherme Farias Lima
+// criado_em: 2026-10-04
+// atualizado_em: 2026-10-04
+//
+// T-212 — modelo P(p) de RES-T-082 secao 2.3 avaliado primo a primo (pi exato), e utilidades
+// inteiras exatas. NAO conta divisores de C(N,M): isso e de contagem.js.
+//
+//   P(p) = 1 - 2^{-(J-1)} (1 - f_J(p)),  J = max{ j : p^j <= N } (comparacao inteira),
+//   f_J(p) = floor(N/p^J) - floor(M/p^J) - floor(R/p^J)  (parcela J de Legendre, em {0,1}).
+//
+// Todos os inteiros ficam abaixo de 2^53 (N <= 10^10 na grade; p^J <= N); a funcao
+// conferirFaixa aborta se nao ficarem.
+//
+// Uso: node modelo.js ponto --n 50 --k 1000000   (imprime E, V, pi(sqrt N) do ponto)
+'use strict';
+
+const fs = require('fs');
+const crypto = require('crypto');
+
+function sha256LF(caminho) {
+  const bruto = fs.readFileSync(caminho);
+  const lf = Buffer.from(bruto.toString('latin1').replace(/\r\n/g, '\n'), 'latin1');
+  return crypto.createHash('sha256').update(lf).digest('hex');
+}
+
+// crivo de Eratostenes simples (Uint8Array), primos ate lim inclusive
+function crivo(lim) {
+  const comp = new Uint8Array(lim + 1);
+  let conta = 0;
+  for (let i = 2; i <= lim; i++) {
+    if (comp[i]) continue;
+    conta++;
+    if (i <= Math.floor(lim / i)) for (let j = i * i; j <= lim; j += i) comp[j] = 1;
+  }
+  const primos = new Uint32Array(conta);
+  let q = 0;
+  for (let i = 2; i <= lim; i++) if (!comp[i]) primos[q++] = i;
+  return primos;
+}
+
+function piDe(primos, x) {
+  let lo = 0;
+  let hi = primos.length;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (primos[mid] <= x) lo = mid + 1;
+    else hi = mid;
+  }
+  return lo;
+}
+
+const quoc = (a, b) => (a - (a % b)) / b; // floor(a/b), inteiros >= 0 exatos
+
+// raiz inteira: maior s com s*s <= N
+function isqrt(N) {
+  let s = Math.floor(Math.sqrt(N));
+  while (s * s > N) s--;
+  while ((s + 1) * (s + 1) <= N) s++;
+  return s;
+}
+
+function conferirFaixa(N) {
+  if (!Number.isSafeInteger(N) || N * 2 > Number.MAX_SAFE_INTEGER) throw new Error('N fora da faixa segura de Number: ' + N);
+}
+
+// J(p) e a lista de parcelas de Legendre d_j, j = 1..J
+function parcelas(N, M, R, p) {
+  const d = [];
+  let pj = p;
+  while (pj <= N) {
+    d.push(quoc(N, pj) - quoc(M, pj) - quoc(R, pj));
+    if (pj > Math.floor(N / p) + 1) break; // proxima potencia passaria de N (evita estouro)
+    pj *= p;
+  }
+  return d; // d.length = J
+}
+
+// probabilidade-modelo P(p) e J
+function Pmodelo(N, M, R, p) {
+  const d = parcelas(N, M, R, p);
+  const J = d.length;
+  const fJ = d[J - 1];
+  if (fJ !== 0 && fJ !== 1) throw new Error('parcela fora de {0,1}');
+  return { J, fJ, P: 1 - Math.pow(2, -(J - 1)) * (1 - fJ), d };
+}
+
+// E, V e decomposicao por J sobre os primos p <= sqrt(N)
+function modeloPonto(primos, n, m, k) {
+  const N = n * k;
+  const M = m * k;
+  const R = N - M;
+  conferirFaixa(N);
+  const raiz = isqrt(N);
+  if (primos[primos.length - 1] < raiz) throw new Error('crivo nao cobre sqrt(N)');
+  let E = 0;
+  let V = 0;
+  let piRaiz = 0;
+  const porJ = {};
+  for (let i = 0; i < primos.length; i++) {
+    const p = primos[i];
+    if (p > raiz) break;
+    piRaiz++;
+    const { J, P } = Pmodelo(N, M, R, p);
+    E += P;
+    V += P * (1 - P);
+    const chave = J >= 3 ? 'J>=3' : 'J=' + J;
+    if (!porJ[chave]) porJ[chave] = { primos: 0, E: 0, V: 0 };
+    porJ[chave].primos++;
+    porJ[chave].E += P;
+    porJ[chave].V += P * (1 - P);
+  }
+  return { n, m, k, N, M, R, raiz, piRaiz, E, V, porJ };
+}
+
+module.exports = { sha256LF, crivo, piDe, quoc, isqrt, conferirFaixa, parcelas, Pmodelo, modeloPonto };
+
+if (require.main === module) {
+  const a = {};
+  const argv = process.argv.slice(2);
+  for (let i = 1; i < argv.length; i += 2) a[argv[i].replace(/^--/, '')] = argv[i + 1];
+  if (argv[0] !== 'ponto') {
+    process.stderr.write('uso: node modelo.js ponto --n N --k K [--m 1]\n');
+    process.exitCode = 2;
+  } else {
+    const n = Number(a.n);
+    const m = Number(a.m || 1);
+    const k = Number(a.k);
+    const primos = crivo(isqrt(n * k) + 10);
+    process.stdout.write(JSON.stringify(modeloPonto(primos, n, m, k), null, 2) + '\n');
+  }
+}
+
+## research/tarefas/T-212/outbox/codigo/contagem.js
+
+// research-meta
+// id: T-212-codigo-contagem
+// tipo_documento: evidencia.codigo
+// estado_documental: ativo
+// autoria: Guilherme Farias Lima
+// criado_em: 2026-10-04
+// atualizado_em: 2026-10-04
+//
+// T-212 — contagem de obs na grade pre-registrada, com ground truth antes e nulo simulado.
+// Ordem da saida (contrato de bundle/instrucoes.md): (0) sha256 da grade na PRIMEIRA linha;
+// (1) ground truth; (2) reconferencia de E, V, pi(sqrt N) contra a grade; (3) nulo; (4) contagem
+// e decisao; (5) diagnosticos fora do criterio.
+//
+// Uso (de dentro de outbox/):
+//   node codigo/contagem.js --grade tabelas/grade_pre_registrada.json \
+//     --t082 ../bundle/arquivos/research/tarefas/T-082/outbox \
+//     --sementes 1000 > tabelas/contagem_saida.txt
+'use strict';
+
+const fs = require('fs');
+const path = require('path');
+const modelo = require('./modelo.js');
+
+const { quoc, isqrt } = modelo;
+
+// ---------- contagem exata: Legendre x Kummer primo a primo ----------
+function vKummer(M, R, p) {
+  let a = M;
+  let b = R;
+  let carry = 0;
+  let c = 0;
+  while (a > 0 || b > 0 || carry) {
+    const s = (a % p) + (b % p) + carry;
+    carry = s >= p ? 1 : 0;
+    c += carry;
+    a = quoc(a, p);
+    b = quoc(b, p);
+  }
+  return c;
+}
+
+// devolve obs, E, V e o detalhe por primo (d = parcelas de Legendre)
+function contarPonto(primos, n, m, k) {
+  const N = n * k;
+  const M = m * k;
+  const R = N - M;
+  modelo.conferirFaixa(N);
+  const raiz = isqrt(N);
+  let obs = 0;
+  let E = 0;
+  let V = 0;
+  let piRaiz = 0;
+  const porJ = {};
+  const detalhe = [];
+  for (let i = 0; i < primos.length; i++) {
+    const p = primos[i];
+    if (p > raiz) break;
+    piRaiz++;
+    const { J, fJ, P, d } = modelo.Pmodelo(N, M, R, p);
+    let v = 0;
+    for (const x of d) v += x;
+    const vk = vKummer(M, R, p);
+    if (v !== vk) throw new Error(`DIVERGENCIA Legendre x Kummer em (${n},${m},${k}) p=${p}: ${v} x ${vk}`);
+    const divide = v > 0 ? 1 : 0;
+    obs += divide;
+    E += P;
+    V += P * (1 - P);
+    const chave = J >= 3 ? 'J>=3' : 'J=' + J;
+    if (!porJ[chave]) porJ[chave] = { primos: 0, obs: 0, E: 0, V: 0 };
+    porJ[chave].primos++;
+    porJ[chave].obs += divide;
+    porJ[chave].E += P;
+    porJ[chave].V += P * (1 - P);
+    detalhe.push({ p, J, fJ, P, d, divide });
+  }
+  return { n, m, k, N, raiz, piRaiz, obs, E, V, z: (obs - E) / Math.sqrt(V), porJ, detalhe };
+}
+
+// ---------- criterio ----------
+const estrita = (v) => {
+  let cresce = true;
+  let decresce = true;
+  for (let i = 1; i < v.length; i++) {
+    if (!(v[i] > v[i - 1])) cresce = false;
+    if (!(v[i] < v[i - 1])) decresce = false;
+  }
+  return cresce || decresce;
+};
+const naoEstrita = (v) => {
+  let cresce = true;
+  let decresce = true;
+  for (let i = 1; i < v.length; i++) {
+    if (v[i] < v[i - 1]) cresce = false;
+    if (v[i] > v[i - 1]) decresce = false;
+  }
+  return cresce || decresce;
+};
+const naoDecrescente = (v) => v.every((x, i) => i === 0 || x >= v[i - 1]);
+const estritamenteCrescente = (v) => v.every((x, i) => i === 0 || x > v[i - 1]);
+
+const LEITURAS = {
+  fixada_z_estrita_qualquer_direcao: (zs) => estrita(zs),
+  alternativa_absz_nao_decrescente: (zs) => naoDecrescente(zs.map(Math.abs)),
+  info_z_nao_estrita_qualquer_direcao: (zs) => naoEstrita(zs),
+  info_absz_estritamente_crescente: (zs) => estritamenteCrescente(zs.map(Math.abs)),
+};
+
+// zPorK: Map k -> array de z na ordem crescente de n. pontoT082: indice a excluir no ramo A auxiliar
+function avaliar(zPorK, zTodos, zSemT082) {
+  const ramoA = Math.max(...zTodos.map(Math.abs)) < 2;
+  const ramoA_semT082 = Math.max(...zSemT082.map(Math.abs)) < 2;
+  const B = {};
+  for (const [nome, f] of Object.entries(LEITURAS)) {
+    let ks = 0;
+    const porK = [];
+    for (const [k, zs] of zPorK) {
+      const ok = f(zs);
+      porK.push([k, ok]);
+      if (ok) ks++;
+    }
+    B[nome] = { ks_com_tendencia: ks, dispara: ks < 2, porK };
+  }
+  return { ramoA, ramoA_semT082, B };
+}
+
+// ---------- PRNG ----------
+function mulberry32(a) {
+  return function () {
+    a |= 0;
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+// ---------- leitura das tabelas congeladas de T-082 ----------
+function lerD5(caminho) {
+  const linhas = fs.readFileSync(caminho, 'utf8').split(/\r?\n/);
+  const i0 = linhas.findIndex((l) => l.startsWith('== D5'));
+  if (i0 < 0) throw new Error('bloco D5 nao encontrado');
+  const out = [];
+  for (let i = i0 + 3; i < linhas.length && linhas[i].trim() !== ''; i++) {
+    const c = linhas[i].split('|').map((s) => s.trim());
+    const [n, m, k] = c[0].split(/\s+/).map(Number);
+    out.push({ n, m, k, pequeno_pi_exato_menos_obs: Number(c[7]), pi_raiz: Number(c[8]) });
+  }
+  return out;
+}
+function lerDiagI(caminho) {
+  const linhas = fs.readFileSync(caminho, 'utf8').split(/\r?\n/);
+  const out = [];
+  for (let i = 0; i < linhas.length; i++) {
+    if (!linhas[i].startsWith('-- diagnostico (i)')) continue;
+    const k = linhas[i].includes('k = 10^7') ? 10000000 : 1000000;
+    for (let j = i + 2; j < linhas.length && /^\d/.test(linhas[j]); j++) {
+      const c = linhas[j].split('|').map((s) => s.trim());
+      const [n, m] = c[0].split(/\s+/).map(Number);
+      out.push({ n, m, k, pi_raiz: Number(c[1]), obs_pequeno: Number(c[2]), bloco: linhas[i].slice(0, 60) });
+    }
+  }
+  return out;
+}
+
+// ---------- main ----------
+function main(argv) {
+  const a = {};
+  for (let i = 0; i < argv.length; i += 2) a[argv[i].replace(/^--/, '')] = argv[i + 1];
+  const out = (s) => process.stdout.write(s + '\n');
+  const fmt = (x, d) => x.toFixed(d);
+
+  // (0) digest da grade na primeira linha
+  out(`sha256_LF(${a.grade}) = ${modelo.sha256LF(a.grade)}`);
+  const grade = JSON.parse(fs.readFileSync(a.grade, 'utf8'));
+  out(`sha256_LF(codigo/modelo.js) = ${modelo.sha256LF(path.join(__dirname, 'modelo.js'))}`);
+  out(`sha256_LF(codigo/contagem.js) = ${modelo.sha256LF(__filename)}`);
+  out(`node ${process.version}; inicio ${new Date().toISOString()}`);
+  out('');
+
+  // (1) ground truth
+  const t0 = Date.now();
+  const primos = modelo.crivo(100000000);
+  const piDe = (x) => modelo.piDe(primos, x);
+  out(`== GT1: pi(x) contra tabela (crivo ate 10^8; maior sqrt(N) da grade = ${isqrt(Math.max(...grade.pontos.map((p) => p.N)))}) ==`);
+  let falhas = 0;
+  for (const [x, esp] of [[10000, 1229], [100000, 9592], [1000000, 78498], [10000000, 664579], [100000000, 5761455]]) {
+    const ob = piDe(x);
+    if (ob !== esp) falhas++;
+    out(`pi(${x}) esperado=${esp} obtido=${ob}  ${ob === esp ? 'OK' : 'FALHA'}`);
+  }
+  out(`(crivo em ${((Date.now() - t0) / 1000).toFixed(1)} s)`);
+  out('');
+
+  const eprev = require(path.resolve(a.t082, 'codigo', 'eprev.js'));
+  out(`sha256_LF(eprev.js congelado de T-082) = ${modelo.sha256LF(path.resolve(a.t082, 'codigo', 'eprev.js'))}`);
+  const piExato = (x) => piDe(Math.floor(x));
+
+  out('== GT2: omega_p<=raiz obs de RES-T-082 secao 7.2 (dois blocos de diagnostico (i) de contagem_saida.txt congelado) ==');
+  out('n m k | pi_raiz pub obtido | obs pub obtido');
+  const diagI = lerDiagI(path.resolve(a.t082, 'tabelas', 'contagem_saida.txt'));
+  for (const q of diagI) {
+    const r = contarPonto(primos, q.n, q.m, q.k);
+    const ok = r.obs === q.obs_pequeno && r.piRaiz === q.pi_raiz;
+    if (!ok) falhas++;
+    out(`${q.n} ${q.m} ${q.k} | ${q.pi_raiz} ${r.piRaiz} | ${q.obs_pequeno} ${r.obs}  ${ok ? 'OK' : 'FALHA'}`);
+  }
+  out(`pontos conferidos: ${diagI.length}`);
+  out('');
+
+  out('== GT3: bloco D5 de diagnostico_saida.txt congelado — pi(sqrt N) e "pequeno: modelo_com_pi_exato-obs" (convencao de D5: modelo - obs) ==');
+  out('n m k | pi_raiz pub obtido | D5 pub | eprev.omegaPrevisto(piExato).pequeno - obs (tol 0.05) | soma direta E - obs (tol 2) | E_direta - pequeno_eprev');
+  const d5 = lerD5(path.resolve(a.t082, 'tabelas', 'diagnostico_saida.txt'));
+  let maxDifDireta = 0;
+  for (const q of d5) {
+    const r = contarPonto(primos, q.n, q.m, q.k);
+    const ex = eprev.omegaPrevisto(q.n, q.m, q.k, piExato);
+    const viaEprev = ex.pequeno - r.obs;
+    const direta = r.E - r.obs;
+    const ok1 = Math.abs(viaEprev - q.pequeno_pi_exato_menos_obs) <= 0.05 + 1e-9;
+    const ok2 = Math.abs(direta - q.pequeno_pi_exato_menos_obs) <= 2;
+    const ok3 = r.piRaiz === q.pi_raiz;
+    if (!(ok1 && ok2 && ok3)) falhas++;
+    maxDifDireta = Math.max(maxDifDireta, Math.abs(r.E - ex.pequeno));
+    out(`${q.n} ${q.m} ${q.k} | ${q.pi_raiz} ${r.piRaiz} | ${q.pequeno_pi_exato_menos_obs} | ${fmt(viaEprev, 3)} ${ok1 ? 'OK' : 'FALHA'} | ${fmt(direta, 3)} ${ok2 ? 'OK' : 'FALHA'} | ${fmt(r.E - ex.pequeno, 4)}`);
+  }
+  out(`pontos conferidos: ${d5.length}; max |E_direta - pequeno_eprev(piExato)| = ${maxDifDireta.toFixed(4)}`);
+  out('');
+
+  out('== GT4: mecanismo independente — C(N,M) inteiro exato em BigInt, p | C por divisao, contra Legendre, todo p <= sqrt(N) ==');
+  let casos = 0;
+  let primosTestados = 0;
+  for (const [n, m] of [[4, 1], [10, 1], [20, 1], [50, 1], [7, 3], [100, 1]]) {
+    for (const k of [3, 7, 13, 20, 40]) {
+      const N = n * k;
+      const M = m * k;
+      let C = 1n;
+      for (let i = 1; i <= M; i++) C = (C * BigInt(N - M + i)) / BigInt(i);
+      const r = contarPonto(primos, n, m, k);
+      let obsBig = 0;
+      for (const q of r.detalhe) {
+        const divBig = C % BigInt(q.p) === 0n ? 1 : 0;
+        obsBig += divBig;
+        primosTestados++;
+        if (divBig !== q.divide) {
+          falhas++;
+          out(`FALHA ${n} ${m} ${k} p=${q.p}: BigInt ${divBig} Legendre ${q.divide}`);
+        }
+      }
+      casos++;
+      if (k === 40) out(`${n} ${m} ${k} : N=${N} digitos(C)=${C.toString().length} obs_BigInt=${obsBig} obs_Legendre=${r.obs} ${obsBig === r.obs ? 'OK' : 'FALHA'}`);
+    }
+  }
+  out(`casos (n,m,k): ${casos}; pares (caso, primo) testados: ${primosTestados}`);
+  out('');
+  out(`GROUND TRUTH: ${falhas === 0 ? 'TODAS AS CONFERENCIAS OK' : falhas + ' FALHAS — NENHUM RESULTADO ABAIXO VALE'}`);
+  if (falhas) {
+    process.exitCode = 1;
+    return;
+  }
+  out('');
+
+  // (2) reconferencia da grade
+  out('== Reconferencia de E, V, pi(sqrt N) da grade pre-registrada (aborta se divergir) ==');
+  const pontos = grade.pontos;
+  const model = pontos.map((g) => modelo.modeloPonto(primos, g.n, g.m, g.k));
+  for (let i = 0; i < pontos.length; i++) {
+    const g = pontos[i];
+    const r = model[i];
+    if (r.piRaiz !== g.pi_raiz_N || Math.abs(r.E - g.E) > 1e-9 * g.E || Math.abs(r.V - g.V) > 1e-9 * g.V) throw new Error('grade diverge do recalculo em ' + JSON.stringify(g));
+  }
+  out(`${pontos.length} pontos: E, V e pi(sqrt N) recalculados = grade (tolerancia relativa 1e-9)`);
+  out('');
+
+  const NS = grade.ns;
+  const KS = grade.ks;
+  const idxT082 = pontos.findIndex((g) => g.n === 50 && g.k === 1000000);
+
+  // (3) nulo: Bernoulli independentes de parametro P(p) nos mesmos primos
+  const S = Number(a.sementes || 1000);
+  out(`== NULO: ${S} sementes (mulberry32, sementes 1..${S}); obs* = soma de Bernoulli(P(p)) nos mesmos primos; z* = (obs* - E)/sqrt(V) ==`);
+  const Ps = model.map((r) => {
+    const v = [];
+    const N = r.N;
+    const M = r.M;
+    const R = r.R;
+    for (let i = 0; i < primos.length && primos[i] <= r.raiz; i++) v.push(modelo.Pmodelo(N, M, R, primos[i]).P);
+    return Float64Array.from(v);
+  });
+  const zNulo = pontos.map(() => new Float64Array(S));
+  const cont = { A: 0, A_semT082: 0 };
+  const contB = Object.fromEntries(Object.keys(LEITURAS).map((nm) => [nm, 0]));
+  const contMorte = Object.fromEntries(Object.keys(LEITURAS).map((nm) => [nm, 0]));
+  const sub20 = { A: 0, A_semT082: 0, B: Object.fromEntries(Object.keys(LEITURAS).map((nm) => [nm, 0])), morte: Object.fromEntries(Object.keys(LEITURAS).map((nm) => [nm, 0])) };
+  for (let s = 1; s <= S; s++) {
+    const rnd = mulberry32(s);
+    const zs = pontos.map((g, i) => {
+      let o = 0;
+      const P = Ps[i];
+      for (let j = 0; j < P.length; j++) if (rnd() < P[j]) o++;
+      const z = (o - model[i].E) / Math.sqrt(model[i].V);
+      zNulo[i][s - 1] = z;
+      return z;
+    });
+    const zPorK = new Map(KS.map((k) => [k, NS.map((n) => zs[pontos.findIndex((g) => g.n === n && g.k === k)])]));
+    const av = avaliar(zPorK, zs, zs.filter((_, i) => i !== idxT082));
+    if (av.ramoA) cont.A++;
+    if (av.ramoA_semT082) cont.A_semT082++;
+    if (s <= 20) {
+      if (av.ramoA) sub20.A++;
+      if (av.ramoA_semT082) sub20.A_semT082++;
+    }
+    for (const nm of Object.keys(LEITURAS)) {
+      if (av.B[nm].dispara) contB[nm]++;
+      if (av.B[nm].dispara || av.ramoA) contMorte[nm]++;
+      if (s <= 20) {
+        if (av.B[nm].dispara) sub20.B[nm]++;
+        if (av.B[nm].dispara || av.ramoA) sub20.morte[nm]++;
+      }
+    }
+  }
+  out('n k | <z*> | sigma(z*) | min | max  (todas as sementes) || <z*> sigma min max (sementes 1..20)');
+  const est = (v) => {
+    const m = v.reduce((x, y) => x + y, 0) / v.length;
+    const sd = Math.sqrt(v.reduce((x, y) => x + (y - m) ** 2, 0) / (v.length - 1));
+    return [m, sd, Math.min(...v), Math.max(...v)];
+  };
+  pontos.forEach((g, i) => {
+    const e = est(Array.from(zNulo[i]));
+    const e20 = est(Array.from(zNulo[i].slice(0, 20)));
+    out(`${g.n} ${g.k} | ${e.map((x) => fmt(x, 3)).join(' | ')} || ${e20.map((x) => fmt(x, 3)).join(' ')}`);
+  });
+  out(`frequencia com que o NULO sozinho dispara cada ramo (contagem / ${S}; entre parenteses, sementes 1..20 / 20):`);
+  out(`  ramo A (max|z*| < 2 nos 12 pontos): ${cont.A}/${S} (${sub20.A}/20)`);
+  out(`  ramo A auxiliar, sem o ponto n=50,k=10^6: ${cont.A_semT082}/${S} (${sub20.A_semT082}/20)`);
+  for (const nm of Object.keys(LEITURAS)) out(`  ramo B, leitura ${nm}: ${contB[nm]}/${S} (${sub20.B[nm]}/20); morte (A ou B): ${contMorte[nm]}/${S} (${sub20.morte[nm]}/20)`);
+  out(`  percentil extremo resolvivel com ${S} sementes: 1 - 1/${S}`);
+  out('');
+
+  // (4) contagem
+  out('== CONTAGEM na grade pre-registrada (convencao z = (obs - E)/sqrt(V), obs - modelo) ==');
+  out('n k N | pi(sqrt N) | obs | E | obs - E | sqrt(V) | z');
+  const res = pontos.map((g) => contarPonto(primos, g.n, g.m, g.k));
+  res.forEach((r) => out(`${r.n} ${r.k} ${r.N} | ${r.piRaiz} | ${r.obs} | ${fmt(r.E, 3)} | ${fmt(r.obs - r.E, 3)} | ${fmt(Math.sqrt(r.V), 3)} | ${fmt(r.z, 3)}`));
+  const zs = res.map((r) => r.z);
+  const zPorK = new Map(KS.map((k) => [k, NS.map((n) => res.find((r) => r.n === n && r.k === k).z)]));
+  const av = avaliar(zPorK, zs, zs.filter((_, i) => i !== idxT082));
+  out('');
+  out(`RAMO A (morte se max|z| < 2 em todos os 12): max|z| = ${fmt(Math.max(...zs.map(Math.abs)), 3)} -> ${av.ramoA ? 'DISPARA' : 'nao dispara'}`);
+  out(`RAMO A auxiliar, sem n=50,k=10^6: max|z| = ${fmt(Math.max(...zs.filter((_, i) => i !== idxT082).map(Math.abs)), 3)} -> ${av.ramoA_semT082 ? 'dispararia' : 'nao dispararia'}`);
+  for (const [k, v] of zPorK) out(`  k=${k}: z em n=${NS.join(',')} -> ${v.map((x) => fmt(x, 3)).join(' , ')}`);
+  for (const nm of Object.keys(LEITURAS)) {
+    const b = av.B[nm];
+    out(`RAMO B [${nm}]: k com tendencia = ${b.ks_com_tendencia} (${b.porK.map(([k, ok]) => k + ':' + (ok ? 'sim' : 'nao')).join(' ')}) -> ${b.dispara ? 'DISPARA' : 'nao dispara'}; criterio de morte (A ou B): ${av.ramoA || b.dispara ? 'DISPARA' : 'nao dispara'}`);
+  }
+  out('');
+
+  // (5) diagnosticos
+  out('== DIAG (ii): obs - E decomposto por faixa J (J=2: p em (N^(1/3), N^(1/2)]; J>=3 abaixo) ==');
+  out('n k | J=2: primos obs E obs-E sqrt(V) z | J>=3: primos obs E obs-E sqrt(V) z');
+  for (const r of res) {
+    const c = (q) => (q ? `${q.primos} ${q.obs} ${fmt(q.E, 2)} ${fmt(q.obs - q.E, 2)} ${fmt(Math.sqrt(q.V), 2)} ${fmt((q.obs - q.E) / Math.sqrt(q.V), 3)}` : '-');
+    out(`${r.n} ${r.k} | ${c(r.porJ['J=2'])} | ${c(r.porJ['J>=3'])}`);
+  }
+  out('');
+
+  out('== DIAG (iii): a premissa da secao 2.3, medida na faixa J=2 ==');
+  out('dt1 = k/p_i - k/p_{i+1} entre primos J=2 consecutivos (periodos de f atravessados na posicao 1); f tem estrutura fina de largura ~1/n no periodo (m=1)');
+  out('n k | mediana dt1 | mediana n*dt1 | frac pares com n*dt1 < 1 | entre p com f_2=0: frac com carry na posicao 1 (modelo: 0.5) | P(d1 igual entre vizinhos com f_2=0) (independencia: 0.5)');
+  for (const r of res) {
+    const q = r.detalhe.filter((x) => x.J === 2);
+    const dts = [];
+    for (let i = 0; i + 1 < q.length; i++) dts.push(r.k / q[i].p - r.k / q[i + 1].p);
+    dts.sort((x, y) => x - y);
+    const med = dts[Math.floor(dts.length / 2)];
+    const f0 = q.filter((x) => x.fJ === 0);
+    const c1 = f0.filter((x) => x.d[0] === 1).length;
+    let iguais = 0;
+    let pares = 0;
+    for (let i = 0; i + 1 < f0.length; i++) {
+      pares++;
+      if (f0[i].d[0] === f0[i + 1].d[0]) iguais++;
+    }
+    out(`${r.n} ${r.k} | ${med.toPrecision(4)} | ${(r.n * med).toPrecision(4)} | ${fmt(dts.filter((x) => r.n * x < 1).length / dts.length, 3)} | ${c1}/${f0.length} = ${fmt(c1 / f0.length, 4)} | ${iguais}/${pares} = ${fmt(iguais / pares, 4)}`);
+  }
+  out('');
+
+  out('== DIAG (i): sensibilidade a k com n fixo (medicao adicional, fora da grade e do criterio) ==');
+  out('n k | pi(sqrt N) | obs | E | obs - E | sqrt(V) | z');
+  for (const k0 of KS) {
+    for (const n of [50, 1000]) {
+      for (const f of [0.8, 0.9, 1, 1.1, 1.25]) {
+        const k = Math.round(k0 * f);
+        const r = contarPonto(primos, n, 1, k);
+        out(`${n} ${k} | ${r.piRaiz} | ${r.obs} | ${fmt(r.E, 3)} | ${fmt(r.obs - r.E, 3)} | ${fmt(Math.sqrt(r.V), 3)} | ${fmt(r.z, 3)}${f === 1 ? '  (ponto da grade)' : ''}`);
+      }
+    }
+  }
+  out('');
+  out('== DIAG (i-b): varredura de 30 k log-espacados em [3*10^5, 3*10^6] por n da grade (fora do criterio) ==');
+  out('n | <z> | sigma(z) | min | max | #(z<0)/30 | #(|z|>=2)/30');
+  for (const n of NS) {
+    const v = [];
+    for (let i = 0; i < 30; i++) {
+      const k = Math.round(300000 * Math.pow(10, i / 29));
+      v.push(contarPonto(primos, n, 1, k).z);
+    }
+    const e = est(v);
+    out(`${n} | ${e.map((x) => fmt(x, 3)).join(' | ')} | ${v.filter((x) => x < 0).length} | ${v.filter((x) => Math.abs(x) >= 2).length}`);
+  }
+  out('');
+  out(`fim ${new Date().toISOString()}; ${((Date.now() - t0) / 1000).toFixed(1)} s desde o crivo`);
+}
+
+module.exports = { vKummer, contarPonto, avaliar, LEITURAS, mulberry32, lerD5, lerDiagI };
+
+if (require.main === module) main(process.argv.slice(2));
+
+## research/tarefas/T-212/outbox/codigo/grade.js
+
+// research-meta
+// id: T-212-codigo-grade
+// tipo_documento: evidencia.codigo
+// estado_documental: ativo
+// autoria: Guilherme Farias Lima
+// criado_em: 2026-10-04
+// atualizado_em: 2026-10-04
+//
+// T-212 — pre-registro da grade: por ponto, E, V e pi(sqrt N) do modelo P(p). NAO CONTA
+// divisor nenhum de C(N,M): este programa existe para gravar o pre-registro antes de qualquer
+// obs. Recusa sobrescrever o arquivo de saida.
+//
+// Uso (de dentro de outbox/):
+//   node codigo/grade.js --saida tabelas/grade_pre_registrada.json
+'use strict';
+
+const fs = require('fs');
+const modelo = require('./modelo.js');
+
+const NS = [10, 50, 200, 1000];
+const KS = [100000, 1000000, 10000000];
+const M = 1;
+
+function montar() {
+  let maxN = 0;
+  for (const n of NS) for (const k of KS) maxN = Math.max(maxN, n * k);
+  const primos = modelo.crivo(modelo.isqrt(maxN) + 10);
+  const pontos = [];
+  for (const k of KS) {
+    for (const n of NS) {
+      const r = modelo.modeloPonto(primos, n, M, k);
+      pontos.push({
+        n, m: M, k, N: r.N, raiz_inteira_N: r.raiz, pi_raiz_N: r.piRaiz,
+        E: Number(r.E.toPrecision(15)), V: Number(r.V.toPrecision(15)), sqrtV: Number(Math.sqrt(r.V).toPrecision(15)),
+        por_J: Object.fromEntries(Object.entries(r.porJ).map(([c, v]) => [c, { primos: v.primos, E: Number(v.E.toPrecision(15)), V: Number(v.V.toPrecision(15)) }])),
+      });
+    }
+  }
+  return {
+    tarefa: 'T-212',
+    o_que_e: 'pre-registro da grade (n, m=1, k): E = soma P(p), V = soma P(p)(1-P(p)) sobre primos p <= sqrt(N), modelo de RES-T-082 secao 2.3 com pi exato; z = (obs - E)/sqrt(V), convencao obs - modelo',
+    gerado_por: 'outbox/codigo/grade.js',
+    comando: 'node codigo/grade.js --saida tabelas/grade_pre_registrada.json',
+    ns: NS,
+    ks: KS,
+    m: M,
+    leitura_fixada_do_criterio: 'z com sinal; estritamente monotona em qualquer direcao sobre os quatro n de cada k; ramo A: max |z| < 2 em todos os 12 pontos',
+    leitura_alternativa: '|z| nao-decrescente em n',
+    pontos,
+  };
+}
+
+function main(argv) {
+  const a = {};
+  for (let i = 0; i < argv.length; i += 2) a[argv[i].replace(/^--/, '')] = argv[i + 1];
+  const doc = montar();
+  const txt = JSON.stringify(doc, null, 2) + '\n';
+  if (a.saida) {
+    if (fs.existsSync(a.saida)) throw new Error('grade ja existe; pre-registro nao se sobrescreve: ' + a.saida);
+    fs.writeFileSync(a.saida, txt);
+    process.stdout.write('sha256_LF(' + a.saida + ') = ' + modelo.sha256LF(a.saida) + '\n');
+  } else process.stdout.write(txt);
+}
+
+module.exports = { montar, NS, KS };
+
+if (require.main === module) main(process.argv.slice(2));
+
+## research/tarefas/T-212/outbox/tabelas/contagem_saida.txt
+
+sha256_LF(tabelas/grade_pre_registrada.json) = e02b97084f767f88fb88153e5047e58db8cf4cef2fad9814ad20f079d0c6ef2f
+sha256_LF(codigo/modelo.js) = 6f609cb82f1d926813545242aa517059892d6213603200a048edcbc7950d31e0
+sha256_LF(codigo/contagem.js) = 5c2f1d287f15f367932e0edfea35e1cc88ffcb03a09627ee21289b73bd568984
+node v26.7.0; inicio 2026-10-04T04:34:15.290Z
+
+== GT1: pi(x) contra tabela (crivo ate 10^8; maior sqrt(N) da grade = 100000) ==
+pi(10000) esperado=1229 obtido=1229  OK
+pi(100000) esperado=9592 obtido=9592  OK
+pi(1000000) esperado=78498 obtido=78498  OK
+pi(10000000) esperado=664579 obtido=664579  OK
+pi(100000000) esperado=5761455 obtido=5761455  OK
+(crivo em 0.9 s)
+
+sha256_LF(eprev.js congelado de T-082) = 960e635519989ca0ca395458513e331fc446a7306fbc55076a7eb0aa96af5d45
+== GT2: omega_p<=raiz obs de RES-T-082 secao 7.2 (dois blocos de diagnostico (i) de contagem_saida.txt congelado) ==
+n m k | pi_raiz pub obtido | obs pub obtido
+4 1 1000000 | 303 303 | 230 230  OK
+7 3 1000000 | 382 382 | 313 313  OK
+20 1 1000000 | 607 607 | 401 401  OK
+50 1 1000000 | 908 908 | 533 533  OK
+100 1 1000000 | 1229 1229 | 712 712  OK
+100 49 1000000 | 1229 1229 | 986 986  OK
+2 1 10000000 | 607 607 | 503 503  OK
+5 2 10000000 | 908 908 | 736 736  OK
+3 1 10000000 | 723 723 | 588 588  OK
+10 3 10000000 | 1229 1229 | 965 965  OK
+pontos conferidos: 10
+
+== GT3: bloco D5 de diagnostico_saida.txt congelado — pi(sqrt N) e "pequeno: modelo_com_pi_exato-obs" (convencao de D5: modelo - obs) ==
+n m k | pi_raiz pub obtido | D5 pub | eprev.omegaPrevisto(piExato).pequeno - obs (tol 0.05) | soma direta E - obs (tol 2) | E_direta - pequeno_eprev
+2 1 10000000 | 607 607 | -9.4 | -9.408 OK | -8.408 OK | 1.0000
+5 2 10000000 | 908 908 | -2.9 | -2.922 OK | -1.922 OK | 1.0000
+3 1 10000000 | 723 723 | -6.5 | -6.549 OK | -5.549 OK | 1.0000
+10 3 10000000 | 1229 1229 | 2.8 | 2.797 OK | 3.797 OK | 1.0000
+4 1 1000000 | 303 303 | 2.7 | 2.672 OK | 3.672 OK | 1.0000
+7 3 1000000 | 382 382 | -4.2 | -4.160 OK | -3.160 OK | 1.0000
+20 1 1000000 | 607 607 | 0.7 | 0.742 OK | 1.742 OK | 1.0000
+50 1 1000000 | 908 908 | 26.9 | 26.948 OK | 27.948 OK | 1.0000
+100 1 1000000 | 1229 1229 | 7.2 | 7.151 OK | 8.151 OK | 1.0000
+100 49 1000000 | 1229 1229 | 9.9 | 9.870 OK | 10.870 OK | 1.0000
+pontos conferidos: 10; max |E_direta - pequeno_eprev(piExato)| = 1.0000
+
+== GT4: mecanismo independente — C(N,M) inteiro exato em BigInt, p | C por divisao, contra Legendre, todo p <= sqrt(N) ==
+4 1 40 : N=160 digitos(C)=38 obs_BigInt=4 obs_Legendre=4 OK
+10 1 40 : N=400 digitos(C)=56 obs_BigInt=5 obs_Legendre=5 OK
+20 1 40 : N=800 digitos(C)=68 obs_BigInt=4 obs_Legendre=4 OK
+50 1 40 : N=2000 digitos(C)=84 obs_BigInt=6 obs_Legendre=6 OK
+7 3 40 : N=280 digitos(C)=82 obs_BigInt=6 obs_Legendre=6 OK
+100 1 40 : N=4000 digitos(C)=97 obs_BigInt=13 obs_Legendre=13 OK
+casos (n,m,k): 30; pares (caso, primo) testados: 202
+
+GROUND TRUTH: TODAS AS CONFERENCIAS OK
+
+== Reconferencia de E, V, pi(sqrt N) da grade pre-registrada (aborta se divergir) ==
+12 pontos: E, V e pi(sqrt N) recalculados = grade (tolerancia relativa 1e-9)
+
+== NULO: 1000 sementes (mulberry32, sementes 1..1000); obs* = soma de Bernoulli(P(p)) nos mesmos primos; z* = (obs* - E)/sqrt(V) ==
+n k | <z*> | sigma(z*) | min | max  (todas as sementes) || <z*> sigma min max (sementes 1..20)
+10 100000 | 0.023 | 0.975 | -3.297 | 3.076 || -0.039 1.125 -1.858 3.076
+50 100000 | -0.009 | 1.022 | -3.320 | 2.908 || -0.111 1.134 -2.303 2.145
+200 100000 | -0.028 | 0.981 | -2.886 | 3.166 || -0.033 0.897 -1.762 1.091
+1000 100000 | 0.015 | 1.019 | -3.224 | 2.928 || 0.171 1.134 -2.814 1.815
+10 1000000 | 0.005 | 0.966 | -4.016 | 2.872 || 0.056 0.705 -1.433 1.273
+50 1000000 | 0.015 | 1.020 | -3.757 | 3.163 || 0.166 1.099 -2.553 2.035
+200 1000000 | -0.017 | 1.038 | -4.100 | 3.235 || -0.219 1.193 -2.643 1.675
+1000 1000000 | -0.035 | 1.001 | -3.089 | 3.606 || -0.339 1.166 -2.631 1.668
+10 10000000 | 0.066 | 0.997 | -2.728 | 3.095 || 0.225 0.974 -1.832 2.125
+50 10000000 | -0.003 | 1.034 | -4.426 | 3.591 || 0.431 1.138 -1.769 2.105
+200 10000000 | 0.022 | 1.016 | -2.778 | 3.649 || -0.173 1.222 -2.435 2.713
+1000 10000000 | 0.005 | 1.022 | -3.144 | 2.845 || -0.239 1.006 -1.904 2.005
+frequencia com que o NULO sozinho dispara cada ramo (contagem / 1000; entre parenteses, sementes 1..20 / 20):
+  ramo A (max|z*| < 2 nos 12 pontos): 556/1000 (10/20)
+  ramo A auxiliar, sem o ponto n=50,k=10^6: 590/1000 (12/20)
+  ramo B, leitura fixada_z_estrita_qualquer_direcao: 985/1000 (20/20); morte (A ou B): 995/1000 (20/20)
+  ramo B, leitura alternativa_absz_nao_decrescente: 994/1000 (18/20); morte (A ou B): 998/1000 (19/20)
+  ramo B, leitura info_z_nao_estrita_qualquer_direcao: 985/1000 (20/20); morte (A ou B): 995/1000 (20/20)
+  ramo B, leitura info_absz_estritamente_crescente: 994/1000 (18/20); morte (A ou B): 998/1000 (19/20)
+  percentil extremo resolvivel com 1000 sementes: 1 - 1/1000
+
+== CONTAGEM na grade pre-registrada (convencao z = (obs - E)/sqrt(V), obs - modelo) ==
+n k N | pi(sqrt N) | obs | E | obs - E | sqrt(V) | z
+10 100000 1000000 | 168 | 126 | 122.039 | 3.961 | 4.864 | 0.814
+50 100000 5000000 | 331 | 205 | 210.121 | -5.121 | 7.868 | -0.651
+200 100000 20000000 | 607 | 367 | 345.381 | 21.619 | 11.566 | 1.869
+1000 100000 100000000 | 1229 | 622 | 656.026 | -34.026 | 17.066 | -1.994
+10 1000000 10000000 | 446 | 312 | 316.648 | -4.648 | 8.130 | -0.572
+50 1000000 50000000 | 908 | 533 | 560.948 | -27.948 | 13.296 | -2.102
+200 1000000 200000000 | 1663 | 936 | 934.808 | 1.192 | 19.222 | 0.062
+1000 1000000 1000000000 | 3401 | 1808 | 1808.669 | -0.669 | 28.378 | -0.024
+10 10000000 100000000 | 1229 | 876 | 875.543 | 0.457 | 13.393 | 0.034
+50 10000000 500000000 | 2502 | 1514 | 1528.271 | -14.271 | 22.201 | -0.643
+200 10000000 2000000000 | 4648 | 2645 | 2614.046 | 30.954 | 32.051 | 0.966
+1000 10000000 10000000000 | 9592 | 5086 | 5099.604 | -13.604 | 47.584 | -0.286
+
+RAMO A (morte se max|z| < 2 em todos os 12): max|z| = 2.102 -> nao dispara
+RAMO A auxiliar, sem n=50,k=10^6: max|z| = 1.994 -> dispararia
+  k=100000: z em n=10,50,200,1000 -> 0.814 , -0.651 , 1.869 , -1.994
+  k=1000000: z em n=10,50,200,1000 -> -0.572 , -2.102 , 0.062 , -0.024
+  k=10000000: z em n=10,50,200,1000 -> 0.034 , -0.643 , 0.966 , -0.286
+RAMO B [fixada_z_estrita_qualquer_direcao]: k com tendencia = 0 (100000:nao 1000000:nao 10000000:nao) -> DISPARA; criterio de morte (A ou B): DISPARA
+RAMO B [alternativa_absz_nao_decrescente]: k com tendencia = 0 (100000:nao 1000000:nao 10000000:nao) -> DISPARA; criterio de morte (A ou B): DISPARA
+RAMO B [info_z_nao_estrita_qualquer_direcao]: k com tendencia = 0 (100000:nao 1000000:nao 10000000:nao) -> DISPARA; criterio de morte (A ou B): DISPARA
+RAMO B [info_absz_estritamente_crescente]: k com tendencia = 0 (100000:nao 1000000:nao 10000000:nao) -> DISPARA; criterio de morte (A ou B): DISPARA
+
+== DIAG (ii): obs - E decomposto por faixa J (J=2: p em (N^(1/3), N^(1/2)]; J>=3 abaixo) ==
+n k | J=2: primos obs E obs-E sqrt(V) z | J>=3: primos obs E obs-E sqrt(V) z
+10 100000 | 143 105 99.50 5.50 4.66 1.179 | 25 21 22.54 -1.54 1.38 -1.113
+50 100000 | 292 171 176.50 -5.50 7.60 -0.724 | 39 34 33.62 0.38 2.04 0.186
+200 100000 | 549 315 298.50 16.50 11.19 1.474 | 58 52 46.88 5.12 2.92 1.753
+1000 100000 | 1139 547 584.00 -37.00 16.66 -2.221 | 90 75 72.03 2.97 3.71 0.802
+10 1000000 | 399 273 275.00 -2.00 7.87 -0.254 | 47 39 41.65 -2.65 2.02 -1.309
+50 1000000 | 835 474 500.00 -26.00 12.94 -2.009 | 73 59 60.95 -1.95 3.05 -0.639
+200 1000000 | 1557 850 849.00 1.00 18.81 0.053 | 106 86 85.81 0.19 3.93 0.049
+1000 1000000 | 3233 1679 1675.50 3.50 27.91 0.125 | 168 129 133.17 -4.17 5.16 -0.809
+10 10000000 | 1139 795 795.50 -0.50 13.11 -0.038 | 90 81 80.04 0.96 2.76 0.346
+50 10000000 | 2364 1396 1413.00 -17.00 21.81 -0.780 | 138 118 115.27 2.73 4.17 0.654
+200 10000000 | 4443 2471 2448.00 23.00 31.58 0.728 | 205 174 166.05 7.95 5.46 1.458
+1000 10000000 | 9267 4833 4843.50 -10.50 47.03 -0.223 | 325 253 256.10 -3.10 7.24 -0.429
+
+== DIAG (iii): a premissa da secao 2.3, medida na faixa J=2 ==
+dt1 = k/p_i - k/p_{i+1} entre primos J=2 consecutivos (periodos de f atravessados na posicao 1); f tem estrutura fina de largura ~1/n no periodo (m=1)
+n k | mediana dt1 | mediana n*dt1 | frac pares com n*dt1 < 1 | entre p com f_2=0: frac com carry na posicao 1 (modelo: 0.5) | P(d1 igual entre vizinhos com f_2=0) (independencia: 0.5)
+10 100000 | 2.064 | 20.64 | 0.000 | 49/87 = 0.5632 | 41/86 = 0.4767
+50 100000 | 0.5215 | 26.07 | 0.000 | 110/231 = 0.4762 | 113/230 = 0.4913
+200 100000 | 0.1392 | 27.85 | 0.000 | 267/501 = 0.5329 | 261/500 = 0.5220
+1000 100000 | 0.03024 | 30.24 | 0.000 | 518/1110 = 0.4667 | 685/1109 = 0.6177
+10 1000000 | 2.817 | 28.17 | 0.000 | 122/248 = 0.4919 | 120/247 = 0.4858
+50 1000000 | 0.5843 | 29.21 | 0.000 | 309/670 = 0.4612 | 344/669 = 0.5142
+200 1000000 | 0.1642 | 32.84 | 0.000 | 709/1416 = 0.5007 | 777/1415 = 0.5491
+1000 1000000 | 0.03648 | 36.48 | 0.000 | 1561/3115 = 0.5011 | 1909/3114 = 0.6130
+10 10000000 | 3.024 | 30.24 | 0.000 | 343/687 = 0.4993 | 344/686 = 0.5015
+50 10000000 | 0.6901 | 34.50 | 0.000 | 934/1902 = 0.4911 | 922/1901 = 0.4850
+200 10000000 | 0.1934 | 38.69 | 0.000 | 2018/3990 = 0.5058 | 2205/3989 = 0.5528
+1000 10000000 | 0.04123 | 41.23 | 0.000 | 4413/8847 = 0.4988 | 5372/8846 = 0.6073
+
+== DIAG (i): sensibilidade a k com n fixo (medicao adicional, fora da grade e do criterio) ==
+n k | pi(sqrt N) | obs | E | obs - E | sqrt(V) | z
+50 80000 | 303 | 186 | 185.511 | 0.489 | 7.771 | 0.063
+50 90000 | 319 | 183 | 197.199 | -14.199 | 7.903 | -1.797
+50 100000 | 331 | 205 | 210.121 | -5.121 | 7.868 | -0.651  (ponto da grade)
+50 110000 | 347 | 220 | 213.668 | 6.332 | 8.263 | 0.766
+50 125000 | 367 | 226 | 232.801 | -6.801 | 8.294 | -0.820
+1000 80000 | 1112 | 583 | 594.651 | -11.651 | 16.218 | -0.718
+1000 90000 | 1175 | 620 | 626.776 | -6.776 | 16.690 | -0.406
+1000 100000 | 1229 | 622 | 656.026 | -34.026 | 17.066 | -1.994  (ponto da grade)
+1000 110000 | 1283 | 701 | 686.651 | 14.349 | 17.408 | 0.824
+1000 125000 | 1355 | 693 | 719.839 | -26.839 | 17.960 | -1.494
+50 800000 | 823 | 512 | 507.725 | 4.275 | 12.674 | 0.337
+50 900000 | 865 | 534 | 528.103 | 5.897 | 13.095 | 0.450
+50 1000000 | 908 | 533 | 560.948 | -27.948 | 13.296 | -2.102  (ponto da grade)
+50 1100000 | 940 | 573 | 576.948 | -3.948 | 13.592 | -0.290
+50 1250000 | 998 | 635 | 612.886 | 22.114 | 13.992 | 1.580
+1000 800000 | 3080 | 1616 | 1634.708 | -18.708 | 27.042 | -0.692
+1000 900000 | 3245 | 1702 | 1725.419 | -23.419 | 27.724 | -0.845
+1000 1000000 | 3401 | 1808 | 1808.669 | -0.669 | 28.378 | -0.024  (ponto da grade)
+1000 1100000 | 3554 | 1898 | 1895.919 | 2.081 | 28.951 | 0.072
+1000 1250000 | 3766 | 2033 | 2003.420 | 29.580 | 29.848 | 0.991
+50 8000000 | 2262 | 1362 | 1378.005 | -16.005 | 21.159 | -0.756
+50 9000000 | 2385 | 1479 | 1456.052 | 22.948 | 21.686 | 1.058
+50 10000000 | 2502 | 1514 | 1528.271 | -14.271 | 22.201 | -0.643  (ponto da grade)
+50 11000000 | 2610 | 1612 | 1597.396 | 14.604 | 22.631 | 0.645
+50 12500000 | 2762 | 1733 | 1685.802 | 47.198 | 23.334 | 2.023
+1000 8000000 | 8660 | 4547 | 4587.792 | -40.792 | 45.310 | -0.900
+1000 9000000 | 9147 | 4808 | 4844.354 | -36.354 | 46.569 | -0.781
+1000 10000000 | 9592 | 5086 | 5099.604 | -13.604 | 47.584 | -0.286  (ponto da grade)
+1000 11000000 | 10014 | 5290 | 5308.827 | -18.827 | 48.694 | -0.387
+1000 12500000 | 10602 | 5601 | 5617.046 | -16.046 | 50.113 | -0.320
+
+== DIAG (i-b): varredura de 30 k log-espacados em [3*10^5, 3*10^6] por n da grade (fora do criterio) ==
+n | <z> | sigma(z) | min | max | #(z<0)/30 | #(|z|>=2)/30
+10 | -0.195 | 0.993 | -2.663 | 1.572 | 18 | 2
+50 | 0.105 | 0.995 | -1.830 | 1.707 | 12 | 0
+200 | 0.066 | 0.777 | -1.312 | 2.184 | 13 | 1
+1000 | 0.033 | 0.772 | -1.803 | 1.453 | 13 | 0
+
+fim 2026-10-04T04:34:16.589Z; 1.3 s desde o crivo
+
+## research/tarefas/T-212/outbox/tabelas/grade_pre_registrada.json
+
+{
+  "tarefa": "T-212",
+  "o_que_e": "pre-registro da grade (n, m=1, k): E = soma P(p), V = soma P(p)(1-P(p)) sobre primos p <= sqrt(N), modelo de RES-T-082 secao 2.3 com pi exato; z = (obs - E)/sqrt(V), convencao obs - modelo",
+  "gerado_por": "outbox/codigo/grade.js",
+  "comando": "node codigo/grade.js --saida tabelas/grade_pre_registrada.json",
+  "ns": [
+    10,
+    50,
+    200,
+    1000
+  ],
+  "ks": [
+    100000,
+    1000000,
+    10000000
+  ],
+  "m": 1,
+  "leitura_fixada_do_criterio": "z com sinal; estritamente monotona em qualquer direcao sobre os quatro n de cada k; ramo A: max |z| < 2 em todos os 12 pontos",
+  "leitura_alternativa": "|z| nao-decrescente em n",
+  "pontos": [
+    {
+      "n": 10,
+      "m": 1,
+      "k": 100000,
+      "N": 1000000,
+      "raiz_inteira_N": 1000,
+      "pi_raiz_N": 168,
+      "E": 122.038570404053,
+      "V": 23.6603429317329,
+      "sqrtV": 4.8641898535864,
+      "por_J": {
+        "J>=3": {
+          "primos": 25,
+          "E": 22.5385704040527,
+          "V": 1.91034293173288
+        },
+        "J=2": {
+          "primos": 143,
+          "E": 99.5,
+          "V": 21.75
+        }
+      }
+    },
+    {
+      "n": 50,
+      "m": 1,
+      "k": 100000,
+      "N": 5000000,
+      "raiz_inteira_N": 2236,
+      "pi_raiz_N": 331,
+      "E": 210.12097120285,
+      "V": 61.9044041484592,
+      "sqrtV": 7.86793518964532,
+      "por_J": {
+        "J>=3": {
+          "primos": 39,
+          "E": 33.6209712028503,
+          "V": 4.15440414845921
+        },
+        "J=2": {
+          "primos": 292,
+          "E": 176.5,
+          "V": 57.75
+        }
+      }
+    },
+    {
+      "n": 200,
+      "m": 1,
+      "k": 100000,
+      "N": 20000000,
+      "raiz_inteira_N": 4472,
+      "pi_raiz_N": 607,
+      "E": 345.380798220634,
+      "V": 133.778072472662,
+      "sqrtV": 11.5662471213727,
+      "por_J": {
+        "J>=3": {
+          "primos": 58,
+          "E": 46.8807982206345,
+          "V": 8.52807247266172
+        },
+        "J=2": {
+          "primos": 549,
+          "E": 298.5,
+          "V": 125.25
+        }
+      }
+    },
+    {
+      "n": 1000,
+      "m": 1,
+      "k": 100000,
+      "N": 100000000,
+      "raiz_inteira_N": 10000,
+      "pi_raiz_N": 1229,
+      "E": 656.02633664012,
+      "V": 291.252455740236,
+      "sqrtV": 17.0661201138465,
+      "por_J": {
+        "J>=3": {
+          "primos": 90,
+          "E": 72.0263366401196,
+          "V": 13.7524557402357
+        },
+        "J=2": {
+          "primos": 1139,
+          "E": 584,
+          "V": 277.5
+        }
+      }
+    },
+    {
+      "n": 10,
+      "m": 1,
+      "k": 1000000,
+      "N": 10000000,
+      "raiz_inteira_N": 3162,
+      "pi_raiz_N": 446,
+      "E": 316.648437261581,
+      "V": 66.0966188907623,
+      "sqrtV": 8.12998271159061,
+      "por_J": {
+        "J>=3": {
+          "primos": 47,
+          "E": 41.6484372615814,
+          "V": 4.09661889076227
+        },
+        "J=2": {
+          "primos": 399,
+          "E": 275,
+          "V": 62
+        }
+      }
+    },
+    {
+      "n": 50,
+      "m": 1,
+      "k": 1000000,
+      "N": 50000000,
+      "raiz_inteira_N": 7071,
+      "pi_raiz_N": 908,
+      "E": 560.948211610317,
+      "V": 176.786879598163,
+      "sqrtV": 13.2961227280047,
+      "por_J": {
+        "J>=3": {
+          "primos": 73,
+          "E": 60.9482116103172,
+          "V": 9.28687959816306
+        },
+        "J=2": {
+          "primos": 835,
+          "E": 500,
+          "V": 167.5
+        }
+      }
+    },
+    {
+      "n": 200,
+      "m": 1,
+      "k": 1000000,
+      "N": 200000000,
+      "raiz_inteira_N": 14142,
+      "pi_raiz_N": 1663,
+      "E": 934.80760191381,
+      "V": 369.481932654744,
+      "sqrtV": 19.221912825074,
+      "por_J": {
+        "J>=3": {
+          "primos": 106,
+          "E": 85.8076019138098,
+          "V": 15.481932654744
+        },
+        "J=2": {
+          "primos": 1557,
+          "E": 849,
+          "V": 354
+        }
+      }
+    },
+    {
+      "n": 1000,
+      "m": 1,
+      "k": 1000000,
+      "N": 1000000000,
+      "raiz_inteira_N": 31622,
+      "pi_raiz_N": 3401,
+      "E": 1808.66942596063,
+      "V": 805.330936197133,
+      "sqrtV": 28.3783533031276,
+      "por_J": {
+        "J>=3": {
+          "primos": 168,
+          "E": 133.16942596063,
+          "V": 26.5809361971333
+        },
+        "J=2": {
+          "primos": 3233,
+          "E": 1675.5,
+          "V": 778.75
+        }
+      }
+    },
+    {
+      "n": 10,
+      "m": 1,
+      "k": 10000000,
+      "N": 100000000,
+      "raiz_inteira_N": 10000,
+      "pi_raiz_N": 1229,
+      "E": 875.54293820262,
+      "V": 179.382583647035,
+      "sqrtV": 13.393378350776,
+      "por_J": {
+        "J>=3": {
+          "primos": 90,
+          "E": 80.0429382026196,
+          "V": 7.63258364703506
+        },
+        "J=2": {
+          "primos": 1139,
+          "E": 795.5,
+          "V": 171.75
+        }
+      }
+    },
+    {
+      "n": 50,
+      "m": 1,
+      "k": 10000000,
+      "N": 500000000,
+      "raiz_inteira_N": 22360,
+      "pi_raiz_N": 2502,
+      "E": 1528.2709884569,
+      "V": 492.890567548515,
+      "sqrtV": 22.2011388795376,
+      "por_J": {
+        "J>=3": {
+          "primos": 138,
+          "E": 115.270988456905,
+          "V": 17.3905675485148
+        },
+        "J=2": {
+          "primos": 2364,
+          "E": 1413,
+          "V": 475.5
+        }
+      }
+    },
+    {
+      "n": 200,
+      "m": 1,
+      "k": 10000000,
+      "N": 2000000000,
+      "raiz_inteira_N": 44721,
+      "pi_raiz_N": 4648,
+      "E": 2614.04565048032,
+      "V": 1027.25940221733,
+      "sqrtV": 32.0508876978053,
+      "por_J": {
+        "J>=3": {
+          "primos": 205,
+          "E": 166.045650480315,
+          "V": 29.7594022173289
+        },
+        "J=2": {
+          "primos": 4443,
+          "E": 2448,
+          "V": 997.5
+        }
+      }
+    },
+    {
+      "n": 1000,
+      "m": 1,
+      "k": 10000000,
+      "N": 10000000000,
+      "raiz_inteira_N": 100000,
+      "pi_raiz_N": 9592,
+      "E": 5099.60436820961,
+      "V": 2264.22215364896,
+      "sqrtV": 47.5838434098063,
+      "por_J": {
+        "J>=3": {
+          "primos": 325,
+          "E": 256.104368209606,
+          "V": 52.4721536489633
+        },
+        "J=2": {
+          "primos": 9267,
+          "E": 4843.5,
+          "V": 2211.75
+        }
+      }
+    }
+  ]
+}

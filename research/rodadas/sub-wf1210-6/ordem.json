@@ -1,16 +1,16 @@
 {
   "ator": "sub-wf1210-6",
-  "servida_em": "2026-12-11T01:15:39.394Z",
-  "token": "f65c2c8e-7c3c-4946-9763-7c629ab4e963",
+  "servida_em": "2026-12-20T17:55:07.581Z",
+  "token": "2937ec00-22b9-4101-b429-633e7264d46e",
   "ordem": {
     "tarefa": "T-104",
     "titulo": "separar o residuo do detrending, ajustando tambem os coeficientes so nas 4 janelas comuns",
     "papel": "agente-cientifico",
     "arquivo_do_papel": "research/governanca/papeis/agente-cientifico.md",
     "pasta": "research/tarefas/T-104",
-    "estado_atual": "montando_contexto",
-    "proximo_estado": "montando_contexto",
-    "porque": "contexto pendente de montagem: monte o proprio bundle antes de executar",
+    "estado_atual": "executando",
+    "proximo_estado": null,
+    "porque": "execucao abandonada: a lease expirou e ninguem segura mais a tarefa; readquira com lease.js acquire e retome de onde a outbox parou",
     "ator": "sub-wf1210-6",
     "oportunidades": [
       {
@@ -97,14 +97,6 @@
     {
       "id": "T-066",
       "motivo": "frente terminal em 'concluida' sem lab declarado em piloto-frente-admitida.md; sem etapa elegivel"
-    },
-    {
-      "id": "RC-T-155-r2",
-      "motivo": "agente-3, agente-1 receberam T-155 sem que o parecer fechasse; sai do degrau para nao esfomear a fila"
-    },
-    {
-      "id": "T-078",
-      "motivo": "bundle montado e assinado por sub-agente-1-ad; a etapa 0 pertence ao mesmo ator que executa, e sub-wf1210-6 nao pode reivindicar contexto escolhido por outro"
     }
   ]
 }

@@ -11,14 +11,14 @@ atualizado_em: 2026-12-20
 
 > Projecao regeneravel por `node research/ferramentas/zeladoria.js fila`. Nao edite.
 
-**Abertas: 1.** Esta fila termina toda rodada em zero — ver
+**Abertas: 0.** Esta fila termina toda rodada em zero — ver
 [[research/governanca/papeis/zelador.md]].
 
 | item | alvo do conserto | titulo |
 |---|---|---|
-| Z-120 | `despertar.js` | despertar.js serve a mesma bloqueada de causa viva ao diretor sem freio: T-220 recebeu 11 ordens seguidas, cada uma remediu OP-849 e manteve bloqueada |
+| — | — | *fila zerada* |
 
-## Fechadas: 118
+## Fechadas: 120
 
 Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 
@@ -142,3 +142,5 @@ Ficam listadas para que `promovida` sem oportunidade seja visivel — ver `F6`.
 | Z-117 | promovida | `OP-1088` |
 | Z-118 | resolvida | — |
 | Z-119 | resolvida | — |
+| Z-120 | promovida | `OP-1096` |
+| Z-121 | promovida | `OP-1096` |

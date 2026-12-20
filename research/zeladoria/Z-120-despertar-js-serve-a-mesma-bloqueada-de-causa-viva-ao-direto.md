@@ -3,9 +3,11 @@ id: Z-120
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-estado: aberta
+estado: promovida
 alvo: despertar.js
 origem: workflow wf_f7b1c4a5-0fe, ordens 20 a 30 (2026-12-20)
+ator_fechamento: sub-wf1220-1
+op: OP-1096
 criado_em: 2026-12-20
 atualizado_em: 2026-12-20
 ---

@@ -235,3 +235,6 @@
 {"numero":119,"id":"Z-119","evento":"reserva","em":"2026-12-11T00:28:38.150Z"}
 {"numero":null,"id":"Z-119","evento":"resolvida","de":"aberta","ator":"sub-wf1210-1","motivo":"Reproduzido (plan em copia de T-330 + refresh: ENOENT em fontes-legadas/brain/REGISTRY.md). refreshManifest agora resolve via resolverAliasLegado; refresh na mesma copia sai 0 sem mudancas.","op":null,"em":"2026-12-11T01:01:51.026Z"}
 {"numero":120,"id":"Z-120","evento":"reserva","em":"2026-12-20T20:26:47.296Z"}
+{"numero":121,"id":"Z-121","evento":"reserva","em":"2026-12-20T20:28:25.688Z"}
+{"numero":null,"id":"Z-120","evento":"promovida","de":"aberta","ator":"sub-wf1220-1","motivo":"o conserto escolhe N, condicao de retorno e destino da tarefa retirada da faixa (decisao de desenho da escada, pode tocar FLUXO.md nivel 2), e uma rodada de zelador e ator unico","op":"OP-1096","em":"2026-12-20T20:29:08.856Z"}
+{"numero":null,"id":"Z-121","evento":"promovida","de":"aberta","ator":"sub-wf1220-1","motivo":"duplicata de Z-120, criada por engano pelo roteamento de oportunidades.js criar; mesmo achado, mesma OP","op":"OP-1096","em":"2026-12-20T20:29:08.990Z"}

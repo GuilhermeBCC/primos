@@ -207,3 +207,7 @@ C1000.9 nas 8 sementes e não passa. Nenhum número desta página se moveu.
 
 **Estado em 2026-12-10 (2).** C500.9 baixado e medido: a mesma busca para em 57 (o chão) nas 8 sementes, e 6 delas
 acham o mesmo clique, que não admite troca 1-por-1. Nenhum número desta página se moveu.
+
+**Estado em 2026-12-20.** Avaliação de raio j em [[research/labs/clique-maximo-espacos/chute-avaliacao-2026-12-20.md]]:
+os três 57 de C500.9 e cinco dos sete 68 de C1000.9 são ótimos até trocas de 4 vértices (exato, com corte de 240 s);
+um clique de 58 em C500.9, se existir, divide no máximo 52 vértices com cada um deles. Nenhum número desta página se moveu.

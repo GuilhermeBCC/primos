@@ -1,0 +1,19 @@
+---
+id: research.historico.labs-clique-maximo-espacos-chute-avaliacao-2026-12-20
+tipo_documento: operacao.historico_arquivo
+estado_documental: ativo
+autoria: Guilherme Farias Lima
+alvo: research/labs/clique-maximo-espacos/chute-avaliacao-2026-12-20.md
+criado_em: 2026-12-20
+atualizado_em: 2026-12-20
+---
+
+# Histórico — chute-avaliacao-2026-12-20.md
+
+Append-only. Protocolo: `research/governanca/FLUXO.md` §9.
+
+## Entradas
+
+| # | data | papel | origem | tipo_mudanca | motivo | digest_depois |
+|--:|------|-------|--------|--------------|--------|---------------|
+| 1 | 2026-12-20 | arquiteto | pedido do Guilherme em chat (Sim, seguir), 2026-12-20 | criacao | Lê Lavnikevich 2017 (a troca (1,k) não sai de um clique de falta 1 zero) e mede a avaliação de raio j exata: os cliques do chão de C500.9 e C1000.9 não melhoram com trocas de até 4 vértices, o que afasta qualquer clique maior a pelo menos 5 trocas. Instrumento. | 5e9245a3df60 |

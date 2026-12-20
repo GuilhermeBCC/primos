@@ -6,3 +6,28 @@ clique#2 k=68 j=1 |F_j|=4 falta=[0,4] omega_sub=68 nos=1 ms=0
 clique#2 k=68 j=2 |F_j|=25 falta=[0,4,21] omega_sub=68 nos=2 ms=0
 clique#2 k=68 j=3 |F_j|=75 falta=[0,4,21,50] omega_sub=68 nos=158 ms=4
 clique#2 k=68 j=4 |F_j|=155 falta=[0,4,21,50,80] omega_sub=68 nos=709998 ms=13555
+clique#2 k=68 j=5 |F_j|=294 falta=[0,4,21,50,80,139] omega_sub=68 corte nos=10143744 ms=240025
+clique#3 k=68 j=1 |F_j|=4 falta=[0,4] omega_sub=68 nos=1 ms=0
+clique#3 k=68 j=2 |F_j|=24 falta=[0,4,20] omega_sub=68 nos=1 ms=0
+clique#3 k=68 j=3 |F_j|=83 falta=[0,4,20,59] omega_sub=68 nos=505 ms=11
+clique#3 k=68 j=4 |F_j|=168 falta=[0,4,20,59,85] omega_sub=68 nos=4968892 ms=90077
+clique#3 k=68 j=5 |F_j|=293 falta=[0,4,20,59,85,125] omega_sub=68 corte nos=11470848 ms=240021
+clique#4 k=68 j=1 |F_j|=5 falta=[0,5] omega_sub=68 nos=1 ms=0
+clique#4 k=68 j=2 |F_j|=25 falta=[0,5,20] omega_sub=68 nos=2 ms=0
+clique#4 k=68 j=3 |F_j|=68 falta=[0,5,20,43] omega_sub=68 nos=170 ms=3
+clique#4 k=68 j=4 |F_j|=168 falta=[0,5,20,43,100] omega_sub=68 nos=3812448 ms=54818
+clique#4 k=68 j=5 |F_j|=297 falta=[0,5,20,43,100,129] omega_sub=68 corte nos=13379584 ms=240006
+clique#5 k=68 j=1 |F_j|=3 falta=[0,3] omega_sub=68 nos=1 ms=0
+clique#5 k=68 j=2 |F_j|=26 falta=[0,3,23] omega_sub=68 nos=4 ms=0
+clique#5 k=68 j=3 |F_j|=82 falta=[0,3,23,56] omega_sub=68 nos=262 ms=2
+clique#5 k=68 j=4 |F_j|=180 falta=[0,3,23,56,98] omega_sub=68 corte nos=16787456 ms=240002
+clique#6 k=68 j=1 |F_j|=2 falta=[0,2] omega_sub=68 nos=1 ms=0
+clique#6 k=68 j=2 |F_j|=19 falta=[0,2,17] omega_sub=68 nos=1 ms=0
+clique#6 k=68 j=3 |F_j|=66 falta=[0,2,17,47] omega_sub=68 nos=58 ms=1
+clique#6 k=68 j=4 |F_j|=148 falta=[0,2,17,47,82] omega_sub=68 nos=281135 ms=3815
+clique#6 k=68 j=5 |F_j|=293 falta=[0,2,17,47,82,145] omega_sub=68 corte nos=13393920 ms=240010
+clique#7 k=68 j=1 |F_j|=3 falta=[0,3] omega_sub=68 nos=1 ms=0
+clique#7 k=68 j=2 |F_j|=23 falta=[0,3,20] omega_sub=68 nos=2 ms=0
+clique#7 k=68 j=3 |F_j|=81 falta=[0,3,20,58] omega_sub=68 nos=808 ms=9
+clique#7 k=68 j=4 |F_j|=160 falta=[0,3,20,58,79] omega_sub=68 nos=2798065 ms=37742
+clique#7 k=68 j=5 |F_j|=289 falta=[0,3,20,58,79,129] omega_sub=68 corte nos=14881792 ms=240013

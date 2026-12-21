@@ -44,3 +44,4 @@ Translating all of it by hand is not realistic: the bulk is frozen history. So t
 - 2026-12-20: plan written; tier 1 translated (`en/README.md`, `en/AGENTS.md`, `en/FUNCIONAMENTO.md`).
 - 2026-12-20: tier 2 translated: MANIFESTO, governanca (FLUXO, DECISOES, piloto, 7 papeis), objetivos/OBJETIVOS, 9 schemas, 5 taxonomia files. Next: tier 3 (artigos, docs, avaliacoes, evidencias).
 - 2026-12-21: tier 3 part 1: artigos/README, INDEX, 06 README, 10_rh_primorial_obstructions (README, theorem1_proof, literatura_17, 2 experiments), docs/historico (README, LEIA-ME-WORKTREE, CLASSIFICACAO). Next: research/avaliacoes (10 md) and research/evidencias dossiers (C-NNN first).
+- 2026-12-21: tier 3 part 2: research/evidencias/brain dossiers C-100, C-101, C-105..C-114 (C-113 and C-114 in full). Remaining in evidencias: C-001..C-099 (mostly short transcription dossiers, plus long C-020, C-074, C-091), R-01..R-13, externas/, dados/, _templates/. Then research/avaliacoes.

@@ -1,21 +1,26 @@
 ---
-id: bundle:9e30d092-20e7-43c5-a159-012e40d7c786:instrucoes
+id: bundle:63d79954-5177-475c-9075-43d072c33347:instrucoes
 tipo_documento: operacao.briefing
 estado_documental: final
 autoria: Guilherme Farias Lima
 gerado_por: agente-cientifico
-bundle_id: bundle:9e30d092-20e7-43c5-a159-012e40d7c786
+bundle_id: bundle:63d79954-5177-475c-9075-43d072c33347
 ---
 
 # Instrucoes
 
-Proposta pelo executor de T-147, confirmada por agente-2. Motivo declarado: decisão registrada em `outbox/resultado.md` desta tarefa. Resumo: os quatro achados de OP-581 são reais (confirmados por leitura direta de `despertar.js`), moram na mesma vizinhança de código, e o achado 2 é pré-condição do achado 1 — por isso permanecem uma tarefa só, na ordem (b) depende de (a) primeiro. CRITERIO DE MORTE: o `criterio_de_morte` de `T-147`, verbatim — simular a fila real numa cópia descartável e mostrar que a escada alcança o degrau 15 em vez de repetir a mesma pasta mais de `ATORES_ANTES_DE_ESCALAR` vezes seguidas; cada teste novo tem de falhar contra o código de hoje (freio do degrau 13, contadores independentes, filtros herdados, `porque` condicional, separação de atores do degrau 7 — critério (a) de `OP-566`); `npm test` e `validar.js` verdes; tabela de `FLUXO.md` conferida contra o array `PRIORIDADE` por script. Teste adicional que este diretor acrescenta, porque mede exatamente o que tornou o achado 2 caro: servir a ordem de parecer (`servirParecerQueTrava`) `ATORES_ANTES_DE_ESCALAR` vezes para uma tarefa que TAMBÉM está elegível ao degrau 13 por causa viva, e confirmar que o freio do parecer dispara sem consumir nem ser consumido pelo orçamento do degrau 13 (e vice-versa) — se as duas contagens se somarem ou uma silenciar a outra, o achado 2 não foi fechado, só disfarçado. NAO promover claim e nao escrever em legacy/ (a raiz legada, chamada obsidian/ ate 2026-08-18).
+Proposta pelo executor de T-147, confirmada por agente-2. Motivo declarado: decisão registrada em `outbox/resultado.md` desta tarefa. Resumo: os quatro achados de OP-581 são reais (confirmados por leitura direta de `despertar.js`), moram na mesma vizinhança de código, e o achado 2 é pré-condição do achado 1 — por isso permanecem uma tarefa só, na ordem (b) depende de (a) primeiro. CRITERIO DE MORTE: Morre se, contra o despertar.js vivo de hoje, os testes novos de (a), (c) e (d) NAO falharem antes do conserto (o defeito nao existe mais), ou se, depois dele, o freio do parecer e o freio por assinatura da faixa 13 se somarem ou um silenciar o outro (servir a ordem de parecer ATORES_ANTES_DE_ESCALAR vezes para tarefa tambem elegivel a faixa 13 por causa viva: o freio do parecer dispara sem consumir nem ser consumido pelo da faixa 13, e vice-versa); ou se npm test ou validar.js ficarem vermelhos por causa do conserto; ou se a tabela de FLUXO.md divergir do array PRIORIDADE (conferir por script). NAO promover claim e nao escrever em legacy/ (a raiz legada, chamada obsidian/ ate 2026-08-18).
 
 Use somente o bundle. Nao leia o repositorio nem escreva fora da outbox. Se faltar contexto, registre a lacuna sem pesquisar por conta propria.
 
-Nota da montagem (agente-3, 2026-10-06): `test/run.js` nao entra no bundle (sem propriedade resolvida). Transcrito dele: o runner lista os arquivos de teste no array `ARQUIVOS`, um caminho relativo a raiz por linha (ex.: `"research/testes/frente-cientifica.test.js",`), e roda `node --test` sobre os presentes; arquivo ausente e pulado com aviso, e a suite falha se `research/projecoes/` mudar durante a execucao. A proposta de registro do teste novo e uma linha nesse array, apontando para o caminho onde o integrador o instalar. Escrita no vivo: `tarefa.md` nao autoriza por escrito alterar `research/ferramentas/despertar.js`; o conserto e entregue em `outbox/codigo/` (copia de despertar.js consertada e teste novo), cada script com `module.exports` e `require.main`.
+Nota da montagem (sub-wf1221-4, 2026-12-21): bundle remontado depois do reescopo do diretor (evento 000013): o escopo caiu para (a), (c) e (d) sobre o despertar.js VIVO, que ja traz o freio da faixa 13 por assinatura (T-331). A copia antiga de outbox/codigo/despertar.js (2012 linhas) e anterior a T-331 e NAO se instala. O bundle traz despertar.js e operacao.test.js vivos (molde de fixture e testes Z-041/Z-056/T-331 que tocam a faixa 13) e T-331/outbox como entrada. Classe plataforma: a tarefa autoriza editar os vivos research/ferramentas/despertar.js, research/testes/operacao.test.js, o paragrafo de research/governanca/FLUXO.md; o diff vai tambem em outbox/tabelas. Nao tocar T-325, T-328, AGENTS.md, catraca-normativa.js.
 
+## Equivalencias de caminhos legados
 
+- `fontes-legadas/brain/.research/RETRACTIONS.md` -> `fontes/fontes-legadas/brain/.research/RETRACTIONS.md` (sha256 `662e222bdca8dd60c6e7493c003e7a18c0b2a4b24e7710212c0568f8ecda902d`)
+- `fontes-legadas/brain/.research/STATE.md` -> `fontes/fontes-legadas/brain/.research/STATE.md` (sha256 `1abcb23d25b020939d75ddcf6ea497a8451f168bea10069d5873b6b5168127ab`)
+- `fontes-legadas/brain/REGISTRY.md` -> `fontes/fontes-legadas/brain/REGISTRY.md` (sha256 `c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26`)
+- `obsidian/brain/REGISTRY.md` -> `fontes/fontes-legadas/brain/REGISTRY.md` (sha256 `c11f467aa6b202896c0e98fabcc194c3334f7157416689329385ae68a0085c26`)
 
 Afirmacao sobre o estado do repositorio nomeia o comando que a produziu (AGENTS.md 2.10): o script que rodou, o grep, o teste que passou. Se veio de LER e nao de RODAR, escreva como leitura ('lendo X, parece que...'). Isso vale para o que voce apresenta como fato — o que um arquivo contem, o que uma ferramenta faz, se algo existe, se um defeito reproduz —, nao para juizo nem para hipotese declarada. Afirmacao sem comando e nao-verificada e nao sustenta conclusao.
 

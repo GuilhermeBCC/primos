@@ -214,5 +214,10 @@ um clique de 58 em C500.9, se existir, divide no máximo 52 vértices com cada u
 
 **Estado em 2026-12-21.** A poda por cliques achados foi medida antes de implementar e descartada: o raio 4 exclui
 menos de 1% do esperado. A conta de primeiro momento falhou perto de um clique conhecido (previu 10^4.22, o exato deu
-zero), o que enfraquece o `[hipótese]` do alvo §7.3. Próxima leitura: Marino-Parisi arXiv:2209.04824. Nenhum número
+zero), o que enfraquece o `[hipótese]` do alvo §7.3. Próxima leitura: Marino-Kirkpatrick arXiv:2209.04824. Nenhum número
 desta página se moveu.
+
+**Estado em 2026-12-21 (2).** Leitura de Marino-Kirkpatrick (Sci Rep 2023) em
+[[research/labs/clique-maximo-espacos/literatura-marino-kirkpatrick-2026-12-21.md]]. A cota de segundo momento não
+concentra em p = 0.9 nesses n, então o `[hipótese]` da §7.3 fica **sem apoio** (não refutado); o alvo 58/69 segue como
+o número que esta linha pode mover. Próximo experimento: SM0 → iter[SMi] do artigo, a partir dos cliques achados.

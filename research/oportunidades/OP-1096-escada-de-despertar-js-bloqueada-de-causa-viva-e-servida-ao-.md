@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: em_tarefa
+estado: encerrada
 origem: Z-120
 papel_alvo: diretor
 criado_em: 2026-12-20
-atualizado_em: 2026-12-20
+atualizado_em: 2026-12-21
 ---
 
 # OP-1096 — escada de despertar.js: bloqueada de causa viva e servida ao diretor sem freio por visitas sem efeito (T-220 recebeu 11 ordens por OP-849; T-215 ficou sem ser servida)

@@ -1,0 +1,48 @@
+{
+  "ator": "sub-wf1221-3",
+  "servida_em": "2026-12-21T14:50:09.583Z",
+  "token": "761d4103-ba3c-493a-a5eb-be144e03698e",
+  "ordem": {
+    "tarefa": "T-189",
+    "lab": null,
+    "titulo": "decompor ou reescopar T-189, bloqueada por OP-853 (aberta) com OP-764 ainda aceita",
+    "papel": "diretor",
+    "arquivo_do_papel": "research/governanca/papeis/diretor.md",
+    "pasta": "research/tarefas/T-189",
+    "estado_atual": "bloqueada",
+    "proximo_estado": null,
+    "oportunidade": "OP-853",
+    "estado_da_oportunidade": "aberta",
+    "bloqueio_caiu": false,
+    "causas_anteriores_abertas": [],
+    "causas_anteriores_vivas": [
+      {
+        "id": "OP-764",
+        "estado": "aceita"
+      }
+    ],
+    "pareceres_bloqueantes": [],
+    "pareceres_sem_critico_elegivel": [],
+    "atores_que_esgotaram_a_faixa_do_parecer": [],
+    "porque": "OP-853 segue aberta: decompor ou reescopar; sair para contexto_pendente exige --superar-bloqueio true com --ator e --reason (portao BLOQUEIO_AINDA_ABERTO de OP-418)",
+    "ator": "sub-wf1221-3"
+  },
+  "recusadas": [
+    {
+      "id": "T-066",
+      "motivo": "frente terminal em 'concluida' sem lab declarado em piloto-frente-admitida.md; sem etapa elegivel"
+    },
+    {
+      "id": "T-220",
+      "motivo": "sub-wf1210-20, sub-wf1210-21, sub-wf1210-22, sub-wf1210-23, sub-wf1210-25, sub-wf1210-26, sub-wf1210-28, sub-wf1210-29, sub-wf1210-30, sub-wf1220-2, sub-wf1220-3, sub-wf1220-4 receberam a faixa de bloqueio caido e a tarefa nao andou; sai da faixa para nao esfomear a fila e continua servivel no degrau de bloqueio"
+    },
+    {
+      "id": "T-078",
+      "motivo": "bundle montado e assinado por sub-agente-1-ad; a etapa 0 pertence ao mesmo ator que executa, e sub-wf1221-3 nao pode reivindicar contexto escolhido por outro"
+    },
+    {
+      "id": "T-215",
+      "motivo": "bundle montado e assinado por sub-wf1210-16; a etapa 0 pertence ao mesmo ator que executa, e sub-wf1221-3 nao pode reivindicar contexto escolhido por outro"
+    }
+  ]
+}

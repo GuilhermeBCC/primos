@@ -94,7 +94,7 @@ Pedido do Guilherme: "Sim, seguir" para a proposta da §3.
 - não achei poda exata que exclua a vizinhança de cliques já achados `[NÃO LIDO — só resultados de busca]`;
 - o mais próximo é a barreira de sobreposição (OGP): cliques grandes de G(n,1/2) se sobrepõem pouco ou muito, nunca
   no meio (Gamarnik, PNAS 2021, arXiv:2109.14409) `[NÃO LIDO — só resultado de busca]`;
-- Marino e Parisi, arXiv:2209.04824, estudam a OGP do clique em n finito. Pelo resultado de busca, dizem que retrocesso
+- Marino e Kirkpatrick, arXiv:2209.04824, estudam a OGP do clique em n finito. Pelo resultado de busca, dizem que retrocesso
   simples passa um pouco do limite da OGP `[NÃO LIDO — só resultado de busca]`. **É a próxima leitura.**
 
 **Medição.** `node experimentos/perfil-sobreposicao.js` (saída em `experimentos/perfil-sobreposicao.saida.txt`).
@@ -119,4 +119,4 @@ s vértices com K.
 
 **O que isto muda na linha.** O "avaliar o chute" tem agora duas peças: a falta 1 (barata e heurística) e o raio
 fechado (exato e caro). Nenhuma das duas aponta onde está um clique maior. Pela OGP, ele estaria longe de tudo que a
-busca local acha, e o próximo passo é ler Marino-Parisi antes de qualquer experimento novo.
+busca local acha, e o próximo passo é ler Marino-Kirkpatrick antes de qualquer experimento novo.

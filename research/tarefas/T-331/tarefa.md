@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-331
-estado_operacional: em_revisao
+estado_operacional: concluida
 papel: agente-cientifico
 classe: plataforma
 prioridade: 2
 criterio_de_morte: Morre se, reproduzida a corrida em raiz sintetica com 3 atores ineditos sobre uma bloqueada de causa viva, a segunda faixa em diante ja deixar de servir a mesma tarefa (freio existente que a leitura nao viu), ou se OP-632/T-189 entregarem freio que cubra a faixa. Vale para o escopo desta tarefa, que e o conserto (nao so a medicao).
 criado_em: 2026-12-20T20:34:28.744Z
-atualizado_em: 2026-12-21T14:44:06.860Z
+atualizado_em: 2026-12-21T14:49:56.683Z
 ---
 
 # T-331 — Freio na faixa de bloqueadas de causa viva de despertar.js para visitas sem efeito

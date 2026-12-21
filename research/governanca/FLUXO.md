@@ -163,10 +163,12 @@ entrega julgada, não.
 O degrau 7 herda os dois filtros de `bloqueadasElegiveis` (`T-189`): tarefa congelada por `OP-378` não é servida, e quem
 produziu o bloqueio vigente não fecha o parecer da tarefa que bloqueou — exceto o **autor do parecer**, que a regra
 acima já autoriza. Os contadores são independentes: a ordem de parecer grava a tentativa com `chave_tentativa:
-bloqueada:parecer` (o `estado_atual` segue `bloqueada`) e o freio do parecer lê só essa chave; o da faixa 8 lê as linhas
-sem chave e o da faixa 13 a assinatura do bloqueio. O teto de `ATORES_ANTES_DE_ESCALAR` vale **por pasta e por degrau**:
+bloqueada:parecer` (o `estado_atual` segue `bloqueada`) e o freio do parecer lê só essa chave; a ordem da faixa 13 grava
+`chave_tentativa: bloqueada:causa-viva` mais a assinatura do bloqueio, e o freio dela lê a assinatura (que não coincide com a de uma
+ordem da faixa 8, de causa caída); o da faixa 8 lê só as linhas sem chave, de modo que as visitas da faixa 13 não o consomem. O teto de `ATORES_ANTES_DE_ESCALAR` vale **por pasta e por degrau**:
 a mesma pasta pode ser servida até duas vezes no 7 e mais duas no 13 antes de ceder nos dois. Linhas gravadas antes de
-`T-189` não têm chave e contam no orçamento do diretor.
+`T-189` não têm chave e contam no orçamento da faixa 8 (as de ordem de parecer e as da faixa 13 de `T-331`); o freio da faixa 13
+as lê pela assinatura, como antes.
 
 **O degrau 13 também cede (`T-331`, `OP-1096`).** Tarefa `bloqueada` de causa viva que `ATORES_ANTES_DE_ESCALAR`
 (2) diretores distintos já receberam **sem fato novo** sai do degrau e fica nomeada em `recusadas`; a rodada segue

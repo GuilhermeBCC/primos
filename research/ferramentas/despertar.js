@@ -346,6 +346,12 @@ const ATORES_ANTES_DE_ESCALAR = 2;
 // e os agentes leem `estado_atual` como estado), e cada freio le so as linhas da propria chave. Linha sem chave e a
 // do diretor; ver `atoresQueBateram`.
 const CHAVE_TENTATIVA_PARECER = "bloqueada:parecer";
+// T-189 (reentrega, defeito do par 13 x 8): a ordem do diretor da faixa 13 (causa viva) tambem grava chave propria. Sem ela a
+// linha da faixa 13 ficava sem chave e o freio da faixa 8 (linhas sem chave) a contava: dois diretores na causa viva
+// esgotavam o orcamento da faixa 8 da mesma pasta. O freio da faixa 13 segue lendo a ASSINATURA do bloqueio (T-331), que
+// nao coincide com a de uma ordem da faixa 8 (a causa caida tem OP terminal e a viva nao), por isso aceita tambem as
+// linhas de T-331 gravadas sem chave.
+const CHAVE_TENTATIVA_CAUSA_VIVA = "bloqueada:causa-viva";
 const VEREDITO_TTL_MS = 3_600_000;
 
 // Z-063 — a guarda de `DESPERTAR.md` secao 7, "uma rodada, uma ordem".
@@ -1900,7 +1906,9 @@ async function despertar(options = {}) {
         // T-189: a ordem de parecer grava a chave propria e NAO a assinatura (nao conta para a faixa 13).
         registrarTentativa(path.resolve(PROJECT_ROOT, root, ordem.tarefa), ator, ordem.estado_atual,
           ordem.chave_tentativa ? { chave_tentativa: ordem.chave_tentativa }
-            : ordem.estado_atual === "bloqueada" ? { bloqueio: assinaturaDaOrdem(ordem) } : null);
+            : ordem.estado_atual === "bloqueada"
+              ? { bloqueio: assinaturaDaOrdem(ordem), ...(ordem.bloqueio_caiu === false ? { chave_tentativa: CHAVE_TENTATIVA_CAUSA_VIVA } : {}) }
+              : null);
       }
       break;
     }

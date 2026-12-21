@@ -82,3 +82,18 @@ o arquivo inteiro, por isso `tests 211`; as linhas `T-189` estao nos dois arquiv
 **Sim.** Estrutura: dois freios que leem o mesmo contador por coincidencia de estado se consomem; separa-se por um campo da linha, nao pelo estado, quando o estado e lido como estado da tarefa por terceiros.
 Frente candidata: `servirEtapaDaFrente` (`DEC-008`) grava tentativa `bloqueada` pela mesma chave sem freio proprio. Custo de testar: uma fixture igual a `T-189 (a)`. Risco de falsa analogia: a frente tem prioridade
 por decisao do dono e talvez nao deva ter freio (decisao de norma).
+
+## 6. Reentrega (devolucao 000021, executor sub-wf1221-7)
+
+Defeito demonstrado por `RC-T-189-r2` achado 1 e lido por mim no codigo (`grep -n "atoresQueBateram" research/ferramentas/despertar.js`): a ordem da faixa 13 gravava `bloqueio` e nao `chave_tentativa`, e o freio da faixa 8
+(`atoresQueBateram(dir, "bloqueada")`, chave `null`) contava toda linha sem chave. Dois diretores na causa viva esgotavam o orcamento da faixa 8 da mesma pasta. A sugestao do devolvente (chave propria para a 13) foi seguida.
+
+Conserto: `CHAVE_TENTATIVA_CAUSA_VIVA = "bloqueada:causa-viva"`; a linha de tentativa de ordem `bloqueada` com `bloqueio_caiu === false` leva essa chave alem da assinatura. O freio da faixa 13
+segue lendo a assinatura (aceita tambem as linhas de `T-331` sem chave); a assinatura de uma ordem da faixa 8 (causa caida, OP terminal) nao coincide com a de uma da faixa 13, entao nao ha consumo cruzado nesse sentido.
+Teste novo `T-189 (a): par faixa 13 x faixa 8` (dois diretores na faixa 13, o terceiro cede pelo freio da 13, a OP encerra e um quarto diretor e servido pela faixa 8). Mutante: com a chave desligada o teste falha
+em "a linha da faixa 13 leva chave propria"; a falha do lado da faixa 8 em si nao foi reproduzida por mim (a asserção anterior para antes), so pelo critico.
+`FLUXO.md` §3 corrigido (paragrafo dos contadores) e entrada 37 do `FLUXO.log.md`. Residuo declarado: linhas de `T-331` sem chave seguem contando no orcamento da faixa 8 (OP-851).
+
+Medicoes: `node --test research/testes/operacao.test.js --test-name-pattern "^T-189"` (`tabelas/execucao-depois.txt`); `npm test` `tests 660, pass 652, fail 0, skipped 8` (`tabelas/npm-test.txt`);
+`node research/ferramentas/validar.js`: `PASSOU: 10249 documentos`; `conferir-fluxo-prioridade.js`: `ok: true`. `diff-vivos.txt` regenerado (`git diff a2cdc030`).
+Rito de nivel 2 (FLUXO §14): rotulos ja nas transicoes: sub-wf1221-4, -5, -6, e agora -7 (executor). Os tres rotulos distintos de papel sao cobrados por `tarefas.js` na conclusao.

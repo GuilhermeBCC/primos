@@ -2029,6 +2029,35 @@ test("T-189 (a): fechado o parecer, a faixa 8 serve a tarefa de causa caida ao d
   assert.equal(r.ordem.bloqueio_caiu, true);
 });
 
+test("T-189 (a): par faixa 13 x faixa 8: dois diretores na causa viva nao consomem o orcamento da faixa 8, e a linha da faixa 13 leva chave propria", async (t) => {
+  // RC-T-189-r2 achado 1: a linha da faixa 13 tinha 'bloqueio' mas nao chave, e o freio da faixa 8 contava toda linha sem chave.
+  const raiz = temporaryRoot(t), root = path.join(raiz, "research", "tarefas");
+  const oportunidades = path.join(raiz, "research", "oportunidades");
+  fs.mkdirSync(oportunidades, { recursive: true });
+  escreverOportunidade(oportunidades, "OP-1894", "aberta");
+  await bloquearParaTeste(root, "T-894", "montador-a4", "OP-1894", "2026-12-01T10:00:00.000Z");
+  for (const a of ["diretor-d1", "diretor-d2"]) {
+    const r = await despertar({ root, ator: a, reservar: true });
+    assert.equal(r.ordem?.tarefa, "T-894");
+    assert.equal(r.ordem.bloqueio_caiu, false, "faixa 13: causa viva");
+  }
+  const linhas = linhasDeTentativa(root, "T-894").filter((l) => l.estado === "bloqueada" && /^diretor-d/.test(l.ator));
+  assert.equal(linhas.length, 2);
+  for (const l of linhas) {
+    assert.equal(l.chave_tentativa, "bloqueada:causa-viva", "a linha da faixa 13 leva chave propria");
+    assert.ok(l.bloqueio, "e continua levando a assinatura que o freio da faixa 13 le");
+  }
+  // O terceiro diretor cede pelo freio da faixa 13 (T-331): o freio dela segue armado com a chave nova.
+  const r3 = await despertar({ root, ator: "diretor-d3" });
+  assert.notEqual(r3.ordem?.tarefa, "T-894");
+  assert.ok(r3.recusadas.some((x) => x.id === "T-894" && /diretor-d1, diretor-d2/.test(x.motivo) && /nada mudou/.test(x.motivo)), JSON.stringify(r3.recusadas));
+  // A causa cai (OP encerrada): a faixa 8 serve a pasta a um diretor inedito; as duas visitas da faixa 13 nao a esgotaram.
+  escreverOportunidade(oportunidades, "OP-1894", "encerrada");
+  const r4 = await despertar({ root, ator: "diretor-d4" });
+  assert.equal(r4.ordem?.tarefa, "T-894", `faixa 8 servida: ${JSON.stringify(r4.ordem)} ${JSON.stringify(r4.recusadas)}`);
+  assert.equal(r4.ordem.bloqueio_caiu, true);
+});
+
 test("T-189 (c): a ordem do parecer so promete que a causa cai quando ela cai de fato, e nomeia o que fica de pe", async (t) => {
   // OP-581 achado 3: a frase fixa era falsa em 9 de 13 bloqueadas reais.
   const raiz = temporaryRoot(t), root = path.join(raiz, "research", "tarefas");

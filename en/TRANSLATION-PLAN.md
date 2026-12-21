@@ -22,7 +22,7 @@ Translating all of it by hand is not realistic: the bulk is frozen history. So t
 |---|---|---|---|
 | 1 | Root docs: `README.md`, `AGENTS.md`, `FUNCIONAMENTO.md` | [estimate] | **done** (README, AGENTS, FUNCIONAMENTO) |
 | 2 | Governance: `research/MANIFESTO.md`, `research/governanca/**`, `research/objetivos/**`, `research/schemas/**`, `research/taxonomia/**` | [estimate] | **done**, except `.log.md` histories (see note) |
-| 3 | Articles and docs: `artigos/**`, `docs/**`, `research/avaliacoes/**`, `research/evidencias/**` (non-data) | [estimate] | **in progress**: artigos `.md` and docs/historico `.md` done; avaliacoes and evidencias pending; `.tex` papers and raw logs/outputs deferred (see 6b) |
+| 3 | Articles and docs: `artigos/**`, `docs/**`, `research/avaliacoes/**`, `research/evidencias/**` (non-data) | [estimate] | **done for prose Markdown**: artigos `.md` and docs/historico `.md` done; avaliacoes and evidencias pending; `.tex` papers and raw logs/outputs deferred (see 6b) |
 | 4 | Labs: `research/labs/**` (README, status, frontier, logs) | 3.88 MB | pending |
 | 5 | Queues and reviews: `research/oportunidades`, `revisoes`, `linhagens`, `zeladoria`, `entregas`, `migracao` | [estimate] | pending |
 | 6 | Frozen history: `research/tarefas/**`, `fontes/**` | [estimate] | **proposed to skip**: they are byte-exact frozen copies (AGENTS.md §2.4) and mostly duplicate files already in tiers 1–5 |
@@ -47,3 +47,4 @@ Translating all of it by hand is not realistic: the bulk is frozen history. So t
 - 2026-12-21: tier 3 part 2: research/evidencias/brain dossiers C-100, C-101, C-105..C-114 (C-113 and C-114 in full). Remaining in evidencias: C-001..C-099 (mostly short transcription dossiers, plus long C-020, C-074, C-091), R-01..R-13, externas/, dados/, _templates/. Then research/avaliacoes.
 - 2026-12-21: tier 3 part 3: ALL research/evidencias/brain dossiers translated (C-001..C-114, R-01..R-13; short ones generated from a template with the variable text translated by hand). Remaining in evidencias: externas/ (7 files), dados/TO-7, _templates/ (3). Then research/avaliacoes.
 - 2026-12-21: tier 3 part 4: research/evidencias complete (externas/ 7 files, dados/TO-7, _templates/ 3 files; MED-C081 and TO-7 had their numeric tables and generator code spliced from the original by script). Remaining in tier 3: research/avaliacoes (10 md).
+- 2026-12-21: tier 3 part 5: research/avaliacoes complete (10 md: arxiv-labs, precedencia-candidatos, revisao-op-aceitas, estudo-prova-rh, pequalnp impacto, e-ou-e-menos-1, fluxo-ciencia x4). Tier 3 prose Markdown is DONE. Deferred inside tier 3: artigos/**/*.tex papers, raw outputs/logs/html (data), .log.md histories. Next: tier 4 (research/labs).

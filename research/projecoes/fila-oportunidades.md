@@ -3,8 +3,8 @@ id: research.projecao.fila-oportunidades
 tipo_documento: operacao.fila
 estado_documental: ativo
 autoria: Guilherme Farias Lima
-criado_em: 2026-12-20
-atualizado_em: 2026-12-20
+criado_em: 2026-12-21
+atualizado_em: 2026-12-21
 ---
 
 # Fila de oportunidades — projeção
@@ -12,7 +12,7 @@ atualizado_em: 2026-12-20
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 1093.
+Total: 1094.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -89,7 +89,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-1093 | `registro` | aberta | — | T-289 | 2026-12-10 | [[research/oportunidades/OP-1093-t-289-h1-em-media-quadratica-esta-implicada-pelo-h1-pontual-]] |
 | OP-1094 | `registro` | aberta | — | T-330 proposta 2 (confirmada por sub-arq-k) | 2026-12-10 | [[research/oportunidades/OP-1094-lean-js-grava-arquivo-lean-relativo-ao-pai-do-diretorio-lean]] |
 | OP-1095 | `defeito` | aberta | — | T-155 | 2026-12-20 | [[research/oportunidades/OP-1095-o-criterio-de-morte-1-de-t-155-reducao-30-compara-uma-razao-]] |
-| OP-1096 | `defeito` | aberta | — | Z-120 | 2026-12-20 | [[research/oportunidades/OP-1096-escada-de-despertar-js-bloqueada-de-causa-viva-e-servida-ao-]] |
+| OP-1097 | `defeito` | aberta | — | T-331 | 2026-12-21 | [[research/oportunidades/OP-1097-faixa-7-tira-bloqueada-de-causa-caida-e-a-faixa-13-filtra-ca]] |
 | OP-826 | `defeito` | aberta | — | T-216 (varredura ampla, tabelas/v0-menos-v2.md) | 2026-10-04 | [[research/oportunidades/OP-826-portao-precedencia-js-normalizar-troca-letra-grega-pelo-nome]] |
 | OP-828 | `defeito` | aberta | — | Z-092, promovido por agente-3 (zelador) em T-217, 2026-10-04 | 2026-10-04 | [[research/oportunidades/OP-828-o-ato-aceita-encerrada-que-t-217-escreve-para-o-revisor-inte]] |
 | OP-829 | `defeito` | aberta | — | Z-093 (promovido pelo zelador agente-2); achado em T-218 outbox/propostas.md proposta 2, leitura-56.tsv | 2026-10-05 | [[research/oportunidades/OP-829-transcrever-de-preparar-linhagem-js-toma-status-de-subsecao-]] |
@@ -111,7 +111,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-846 | `defeito` | aberta | — | T-153 (parecer de merito, agente-3) | 2026-10-06 | [[research/oportunidades/OP-846-busca-literal-js-com-motor-auto-rg-harness-e-regex-ancorada-]] |
 | OP-847 | `defeito` | aberta | — | T-153 (integracao por agente-2, RC-T-153 achado 3) | 2026-10-06 | [[research/oportunidades/OP-847-agents-md-2-10-clausula-de-ausencia-integrada-por-t-153-item]] |
 | OP-848 | `defeito` | aberta | — | revisao adversarial do conserto de Z-095 (revisor-arquiteto-z095, 2026-10-06) | 2026-10-06 | [[research/oportunidades/OP-848-o-campo-motivo-do-front-matter-de-evento-nao-e-coberto-pelo-]] |
-| OP-849 | `defeito` | aberta | — | T-220 (montagem, agente-4, 2026-10-06) | 2026-10-06 | [[research/oportunidades/OP-849-t-220-exige-o-enunciado-oficial-da-hipotese-de-riemann-clay-]] |
 | OP-850 | `defeito` | aberta | — | T-189 | 2026-10-06 | [[research/oportunidades/OP-850-com-contadores-independentes-t-189-a-mesma-pasta-pode-ser-se]] |
 | OP-851 | `defeito` | aberta | — | T-189 | 2026-10-06 | [[research/oportunidades/OP-851-tentativas-jsonl-vivos-trazem-linhas-bloqueada-gravadas-por-]] |
 | OP-852 | `defeito` | aberta | — | T-189 | 2026-10-06 | [[research/oportunidades/OP-852-pontos-5-a-7-de-op-581-z-047-ficaram-fora-de-t-189-ator-mont]] |
@@ -382,6 +381,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-825 | `registro` | aceita | — | T-214 (parecer de merito de agente-1) | 2026-10-04 | [[research/oportunidades/OP-825-a-fronteira-de-token-de-t-214-tira-do-portao-de-precedencia-]] |
 | OP-985 | `registro` | aceita | — | T-292 | 2026-11-23 | [[research/oportunidades/OP-985-vao-de-literatura-corpos-de-ma-wu-period-math-hung-83-2021-e]] |
 | OP-992 | `pesquisa` | aceita | — | T-295 | 2026-11-23 | [[research/oportunidades/OP-992-vaughan-com-u-v-d-1-6-so-a-algebra-dos-secundarios-foi-confe]] |
+| OP-1096 | `defeito` | em_tarefa | — | Z-120 | 2026-12-20 | [[research/oportunidades/OP-1096-escada-de-despertar-js-bloqueada-de-causa-viva-e-servida-ao-]] |
 | OP-692 | `pesquisa` | em_tarefa | — | DEC-011, licao 4 (programa antes do enxame) | 2026-09-09 | [[research/oportunidades/OP-692-o-acervo-nao-declara-qual-problema-do-milenio-mira-nem-a-rot]] |
 
 ## Sem desfecho (a tarefa terminou e nada as resolveu)
@@ -1080,6 +1080,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-818 | `defeito` | encerrada | — | Z-091 (zeladoria, agente-3, 2026-10-02), promovido por mudar norma de papel (nivel 2) | 2026-10-02 | [[research/oportunidades/OP-818-nenhum-papel-autoriza-por-escrito-encerrar-oportunidade-acei]] |
 | OP-824 | `defeito` | encerrada | — | T-214 (parecer de merito de agente-1) | 2026-10-04 | [[research/oportunidades/OP-824-portao-precedencia-js-pos-t-214-perde-hits-legitimos-em-late]] |
 | OP-843 | `defeito` | encerrada | — | T-077 | 2026-10-05 | [[research/oportunidades/OP-843-o-evento-000060-de-t-077-declara-errado-tambem-o-digest-depo]] |
+| OP-849 | `defeito` | encerrada | — | T-220 (montagem, agente-4, 2026-10-06) | 2026-10-06 | [[research/oportunidades/OP-849-t-220-exige-o-enunciado-oficial-da-hipotese-de-riemann-clay-]] |
 | OP-867 | `registro` | encerrada | — | RC-T-222 | 2026-10-08 | [[research/oportunidades/OP-867-para-o-pre-registro-de-t-223-no-mesmo-conjunto-de-120-primos]] |
 | OP-876 | `pesquisa` | encerrada | — | openai/math CONTENTS.md (2026-10-06/07), filtrado em 2026-10-09 com grep -i -E sobre 372 familias | 2026-10-09 | [[research/oportunidades/OP-876-vao-de-literatura-release-openai-math-2026-10-toca-labs-ativ]] |
 | OP-877 | `registro` | encerrada | — | T-225 | 2026-10-09 | [[research/oportunidades/OP-877-rebaixar-k-crit-0-43-pi-b-2-validado-analiticamente-iwaniec-]] |

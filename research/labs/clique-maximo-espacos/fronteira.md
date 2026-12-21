@@ -221,3 +221,7 @@ desta página se moveu.
 [[research/labs/clique-maximo-espacos/literatura-marino-kirkpatrick-2026-12-21.md]]. A cota de segundo momento não
 concentra em p = 0.9 nesses n, então o `[hipótese]` da §7.3 fica **sem apoio** (não refutado); o alvo 58/69 segue como
 o número que esta linha pode mover. Próximo experimento: SM0 → iter[SMi] do artigo, a partir dos cliques achados.
+
+**Estado em 2026-12-21 (3).** SM2 completo e SM0 → iter[SM4] de Marino-Kirkpatrick em
+[[research/labs/clique-maximo-espacos/sm-iter-2026-12-21.md]]: SM2 fica abaixo da busca local (56 e 66); o iter[SM4]
+volta a 57 e 68, sempre perto do clique de partida. Três métodos param no mesmo chão. Nenhum número desta página se moveu.

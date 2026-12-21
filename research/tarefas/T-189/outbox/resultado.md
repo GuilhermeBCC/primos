@@ -4,126 +4,81 @@ tipo_documento: evidencia.resultado_experimental
 estado_documental: em_revisao
 autoria: Guilherme Farias Lima
 tarefa_id: T-189
-criado_em: 2026-10-06
-atualizado_em: 2026-10-06
+criado_em: 2026-12-21
+atualizado_em: 2026-12-21
 ---
 
-# T-189 — resultado: freio no degrau 13, contador do parecer separado, `porque` condicional e filtros herdados (OP-581, achados 1 a 4)
+# T-189 — resultado: contadores independentes do parecer e do diretor, `porque` condicional e filtros herdados (OP-581, achados 1 a 4, sobre o `despertar.js` vivo)
 
-Executor: `agente-3` (etapa 0 e execucao). Bundle `bundle:9e30d092-20e7-43c5-a159-012e40d7c786`,
-`totalBytes` 988976 (saida de `montar-contexto.js build`, repetida em `bundle/prova-contexto.md` linha 107), 55 fontes conferidas por `sha256sum -c`
-(55 OK). Tudo abaixo foi lido ou executado sobre o bundle; nada do repositorio vivo foi alterado.
+Executor: `sub-wf1221-4` (etapa 0 e execucao, papel `agente-cientifico`). Bundle remontado depois do reescopo do diretor
+(evento 000013): `totalBytes` 894331 de 1000000 (`bundle/prova-contexto.md`). Tarefa de **plataforma** e **instrumento**: nenhum claim,
+nenhum delta sobre o estado da arte. Estado de execucao: **passou** o criterio pre-registrado; `passou` nao e mérito. Parecer é do
+`revisor-critico`, conformidade e promocao do `revisor-integrador`.
 
-**Estado de execucao: `passou`** para o que foi pre-registrado como mensuravel nesta execucao
-(`outbox/tabelas/preregistro.txt`, escrito antes de qualquer teste; sha256 no motivo da entrega).
-**Nao** e conserto instalado: `tarefa.md` nao autoriza escrita em `research/ferramentas/`, entao o
-conserto e entregue como copia (`outbox/codigo/despertar.js`) e diff (`outbox/tabelas/despertar.diff.txt`).
-Rigor alcancado: R2 (testes regeneraveis com controle antes/depois e um mutante).
+A copia antiga de `outbox/codigo/despertar.js` (2012 linhas, anterior a T-331) **foi removida desta outbox** e **nao se instala**: sobrescreveria o
+freio de T-331 (OP-853, premissa caida). Os arquivos antigos desta outbox seguem no Git (`git log -- research/tarefas/T-189/outbox`).
 
-## 1. O que mudou em `despertar.js` (diff completo em `outbox/tabelas/despertar.diff.txt`)
+## 1. Pre-registro e criterio de morte
 
-| item do objetivo | mudanca |
-|---|---|
-| (a) chave propria do degrau 7 | `CHAVE_TENTATIVA_PARECER = "bloqueada:parecer"`. A ordem de `servirParecerQueTrava` ganha `chave_tentativa`, e `despertar` grava a tentativa com `ordem.chave_tentativa \|\| ordem.estado_atual`. `freioDoParecer` e `pareceresQueTravam` leem a chave nova. |
-| (a), detalhe que o objetivo nao previa | `tentativasDaVisitaCorrente` passou a separar **visita** (estado-base, o que vem antes de `:`) de **chave** (a string inteira). Sem isso, cada linha `bloqueada:parecer` encerraria a visita de `bloqueada` e vice-versa: os dois freios se zerariam um ao outro — "uma silenciar a outra", que o teste adicional do diretor proibe. |
-| (b) freio do degrau 13 | `bloqueadas[0]` virou `.find()` com `atoresQueBateram(dir, "bloqueada") < ATORES_ANTES_DE_ESCALAR`; a pasta freada sai com recusa nomeada e a candidata seguinte e avaliada. |
-| (c) `porque` condicional | `paredesAposFechar(causa, parecer)` lista o que fica de pe depois de fechar este parecer (OP do ultimo bloqueio nao fechada, causa anterior viva, outro parecer bloqueante, bloqueio sem OP). Vazia → a frase antiga ("fechado o parecer, a causa cai..."); nao vazia → a ordem diz que fechar NAO reabre e nomeia as paredes. Campos novos: `fechar_reabre`, `paredes_apos_fechar`. |
-| (d) filtros herdados | Os dois filtros sairam de `bloqueadasElegiveis` para `filtroDoBloqueio` e sao lidos tambem por `pareceresQueTravam`: OP-378 recusa a tarefa; "quem produziu o bloqueio" recusa o parecer **salvo se o ator for o autor do parecer** — desvio declarado na secao 4. |
-| recusa que mentia (OP-581 achado 2, segunda mentira) | A recusa da faixa de bloqueio caido dizia "continua servivel no degrau de bloqueio"; o degrau 13 filtra `!b.causa.caiu`, entao nao continuava. O texto agora diz que a tarefa fica nomeada em `recusadas` ate alguem move-la. O comentario Z-042 com a mesma afirmacao foi corrigido. |
+`outbox/tabelas/preregistro.txt`, escrito antes de editar o codigo e de escrever os testes (bases: `despertar.js` sha256 `66594d99...`, `operacao.test.js` `bf05d40e...`,
+`FLUXO.md` `020e768d...`, por `sha256sum`). Baseline: `node --test research/testes/operacao.test.js` -> `tests 206, pass 206, fail 0`.
 
-`estado_atual` da ordem do parecer continua `"bloqueada"` (o objetivo sugeria, como exemplo,
-trocar o proprio `estado_atual`). Escolha: o campo e lido pelos agentes como o estado da tarefa
-(`DESPERTAR.md` §2) e por `ESTADOS_DE_VEREDITO.has(ordem.estado_atual)` no laco de reserva; um
-valor que nao e estado mentiria ali. A chave propria vive em `chave_tentativa`.
+| predicao | antes (despertar.js base, restaurado do bundle) | depois |
+|---|---|---|
+| P-a1 diretores nao consomem o freio do parecer; a linha do parecer leva `chave_tentativa` e nao leva `bloqueio` | falha (o critico recebeu ordem de diretor) | passa |
+| P-a2 (controle) criticos nao consomem a faixa 13; a faixa 13 cede pelo freio proprio | passa (a assinatura de T-331 ja separava esse sentido) | passa |
+| P-a3 fechado o parecer, a faixa 8 serve o diretor depois de dois criticos | falha (`ordem.tarefa` null: a tarefa ficava orfa) | passa |
+| P-c1/c2 a ordem so promete "a causa cai" quando cai (`fechar_derruba_a_causa`, `paredes_apos_fechar`); controle com OP encerrada mantem a frase | falha | passa |
+| P-d1/d2 OP-378 nao e servida ao critico; quem produziu o bloqueio e nao e autor nao recebe; o autor recebe; executor da entrega segue recusado | falha | passa |
 
-`PRIORIDADE` nao mudou. `node --check outbox/codigo/despertar.js`: sem erro.
+`outbox/tabelas/execucao-antes.txt`: `tests 211, pass 207, fail 4` (os 4 testes novos que nao sao controle). `outbox/tabelas/execucao-depois.txt`:
+`tests 211, pass 211, fail 0`. Comando: `node --test research/testes/operacao.test.js --test-name-pattern "^T-189"` (o filtro de nome do `node --test` roda
+o arquivo inteiro, por isso `tests 211`; as linhas `T-189` estao nos dois arquivos). "Antes" = o `despertar.js` do bundle posto no lugar do vivo por minutos e restaurado
+(sha256 `66594d99...` ao entrar, `0092bc44...` ao sair, igual ao do conserto).
 
-## 2. Hipotese, predicoes e o que foi medido
+**Mutante**: com a excecao do autor removida (`&& !(autorDoParecer && autorDoParecer === ator)` apagado de `filtroDoBloqueio`), o teste de (d) falha em
+"o autor do parecer fecha o proprio parecer"; restaurado, passa. O teste nao e decorativo para a excecao.
 
-Pre-registro integral em `outbox/tabelas/preregistro.txt`. Teste: `outbox/codigo/despertar-freio-t189.test.js`
-(7 testes, P1–P6). Ambiente: copia de `research/ferramentas` do bundle num diretorio do
-scratchpad, com **stubs** para os cinco modulos excluidos do bundle (`catraca-normativa.js`
-com `noEscopo() = false`, `evidencia.js`, `retrospectiva.js`, `oportunidades.js`,
-`montar-contexto.js` com `sha256` real e `lerAllowlist` que lanca). `TMP`/`TEMP` apontados ao
-scratchpad. Comando, por variante: `node --test research/testes/despertar-freio-t189.test.js`.
-Saidas resumidas em `outbox/tabelas/execucao-testes.txt`.
+## 2. O que mudou (diff: `outbox/tabelas/diff-vivos.txt`, `git diff a2cdc030 -- <os tres arquivos>`)
 
-| predicao | antes (congelado) | depois (outbox) | o que a falha "antes" mostra |
-|---|---|---|---|
-| P1 degrau 15 alcancado, sem repetir pasta+degrau > 2x | ✖ | ✔ | 40 rodadas: `T-9101#7` x2 e depois `T-9101#13` x38 — a anatomia de Z-047 (T-080 35 rodadas) reproduzida em fixture |
-| P2a parecer 2x nao consome o degrau 13 | ✖ | ✔ | sem freio no 13, o quinto diretor ainda recebe a pasta |
-| P2b degrau 13 2x nao consome o parecer | ✖ | ✔ | o parecer novo nao chega ao critico: as linhas `bloqueada` do diretor ja armaram o freio do parecer |
-| P3 sem orfa depois de fechar o parecer | ✖ | ✔ | recusa literal: "c1, c2 receberam a faixa de bloqueio caido ... e continua servivel no degrau de bloqueio" — c1/c2 eram criticos, e a tarefa nao era servida em lugar nenhum |
-| P4 `porque` condicional | ✖ | ✔ | com OP aberta a ordem prometia "fechado o parecer, a causa cai" |
-| P5 filtros herdados | ✖ | ✔ | tarefa congelada por OP-378 servida no degrau 7 |
-| P6 separacao do degrau 7 (criterio (a) de OP-566) | ✔ | ✔ | — (ver abaixo) |
+`research/ferramentas/despertar.js`:
 
-Placar: antes 1 pass / 6 fail; depois 7 pass / 0 fail.
+- **(a)** `CHAVE_TENTATIVA_PARECER = "bloqueada:parecer"`. A ordem de `servirParecerQueTrava` traz `chave_tentativa` e `despertar` grava a linha de tentativa com
+  `chave_tentativa` (e **sem** `bloqueio`); `estado_atual` continua `"bloqueada"` (os agentes e o laco de reserva leem esse campo como estado da tarefa). Escolha que
+  simplifica o desenho previsto no objetivo: como o `estado` da linha **nao muda**, `tentativasDaVisitaCorrente` nao precisou separar estado-base de chave
+  (a ressalva da tarefa sobre "encerrar a visita a cada linha de estado diferente" nao se aplica). `atoresQueBateram(dir, estado, chave = null)` conta so as linhas da chave
+  pedida; `freioDoParecer` e `pareceresQueTravam` pedem a chave do parecer; a faixa 8 pede `null` (linhas sem chave); a faixa 13 ja contava por assinatura.
+- **(c)** `paredesAposFechar(causa, parecer)` espelha `causaDoBloqueio.caiu` com este parecer tirado da conta. Lista vazia -> a frase antiga fica; nao vazia -> a ordem diz que fechar
+  NAO derruba a causa e nomeia a parede. Campos novos: `fechar_derruba_a_causa`, `paredes_apos_fechar`, `chave_tentativa`.
+- **(d)** `filtroDoBloqueio` (extraido de `bloqueadasElegiveis`, comportamento da faixa 8/13 intacto) e lido por `pareceresQueTravam`: OP-378 recusa a tarefa; quem produziu
+  o bloqueio vigente nao recebe o parecer. **Decisao escrita:** o **autor do parecer fica excecao**, porque `FLUXO.md` §3 ja diz "quem escreveu o parecer pode fecha-lo" e o bloqueio pelo rito
+  e tipicamente do proprio critico-autor; sem a excecao o filtro barraria o unico ator que a norma autoriza. O filtro de OP-378 nao tem excecao.
 
-**P6 passa contra o codigo de hoje, e isso e esperado, nao achado escondido:** o filtro de
-executores ja existe; o criterio "cada teste novo tem de falhar contra o codigo de hoje" nao e
-atingivel para uma guarda que ja esta la. Para mostrar que o teste nao e decorativo: um mutante
-da versao consertada com o filtro desligado (`if (false && executores.includes(ator))`) faz P6
-falhar ("quem executou nao fecha parecer contra a propria entrega"). Primeira versao do teste
-usava o executor como bloqueador e **passava contra o mutante** — o filtro novo de (d) tambem o
-barrava; a fixture agora usa bloqueador distinto (medido, nao suposto).
+`research/testes/operacao.test.js`: cinco testes `T-189 (a|c|d)` (sem arquivo novo, para nao tocar `test/run.js`). `research/governanca/FLUXO.md` §3 e `FLUXO.log.md` (entrada 36): ver §4.
 
-**P5 contra o codigo de hoje** falha na primeira assercao (OP-378); as assercoes do bloqueador e
-do autor nao foram exercitadas isoladamente contra o congelado.
+## 3. Medicoes de fechamento
 
-**Tabela de `FLUXO.md` x `PRIORIDADE`**, por `outbox/codigo/conferir-fluxo-prioridade.js`
-contra o `FLUXO.md` do bundle: as 10 linhas de estado da tabela batem na ordem com o array, em
-ambas as versoes, e os degraus 7 e 8 ficam imediatamente antes de `contexto_pronto` (linha 9)
-— `ok: true`, saida em `outbox/tabelas/conferencia-fluxo-prioridade.txt`.
+- `npm test` (`outbox/tabelas/npm-test.txt`): `tests 659, pass 651, fail 0, skipped 8` (os 8 pulados sao anteriores; [relato: T-331/outbox/resultado.md §3 registra 654 testes, 646 pass, 8 skipped; leitura do arquivo], mais os 5 novos).
+- `node research/ferramentas/validar.js`: `[RESEARCH] PASSOU: 10240 documentos`, 24 avisos de "mudou fora do protocolo" em arquivos que nao sao meus.
+- Tabela de `FLUXO.md` x array `PRIORIDADE`: `node research/tarefas/T-189/outbox/codigo/conferir-fluxo-prioridade.js` -> `ok: true` (`outbox/tabelas/conferencia-fluxo-prioridade.txt`).
+- OP-853: `node --test research/testes/operacao.test.js --test-name-pattern Z-056` passa no vivo (a linha `✔ Z-056: armado o freio da faixa 7...`); a premissa de OP-853 (instalar a copia da outbox) caiu com o reescopo.
 
-**Regressao no teste modelo do bundle** (`frente-cientifica.test.js`, 14 testes) no mesmo
-harness: 6 pass / 8 fail **nas duas versoes, mesmo conjunto**. As 8 falhas sao do harness: 6
-chamam o `lerAllowlist` do stub (modulo excluido) e 2 exigem `git show` de um commit. Isso nao
-e evidencia de ausencia de regressao nesses 8; e evidencia de que o conserto nao mudou o
-resultado de nenhum dos 14 neste ambiente.
+## 4. Anomalias e limites (reportados antes de interpretar)
 
-## 3. O que NAO foi medido (declarado no pre-registro, antes de medir)
+1. **Norma de nivel 2.** `FLUXO.md` §3 mudou (entrada 36 do historico, assinada so por mim). O rito de tres rotulos (`FLUXO.md` §14) **nao foi cumprido**; so o executor assina.
+2. **Teto "por pasta e por degrau" (OP-850).** Escrevi em `FLUXO.md` §3 que o teto vale por pasta e por degrau (ate 2 no degrau 7 e mais 2 no 13). E uma leitura, nao encerramento de OP-850: a
+   letra do criterio de T-147 ("mais de ATORES_ANTES_DE_ESCALAR vezes seguidas") e o teste de independencia nao cabem juntos, e o segundo prevaleceu. Quem decide OP-850 pode reverter a leitura.
+3. **Linhas herdadas (OP-851).** Linhas `bloqueada` sem `chave_tentativa` gravadas por ordens de parecer antes de T-189 passam a contar no orcamento da faixa 8 (nao na 13, que exige `bloqueio`) e deixam de contar no
+   do parecer. Nao medi a fila viva depois da instalacao; leitura do codigo, nao comando.
+4. **`ator_montagem_em_curso` sem efeito (OP-852 ponto 5, nao e escopo).** Ao montar o controle do executor, o executor "em montagem" **nao** foi recusado no degrau do parecer: o campo so existe em `montando_contexto` e a
+   tarefa esta `bloqueada`. O controle passou a usar `ator_entrega` (entrega + `em_revisao` + `bloqueada`). E a medicao do ponto 5 de OP-852; nao mexi.
+5. **Recusa da faixa 8 ainda diz "continua servivel no degrau de bloqueio"** (frase de `despertar.js`, faixa de causa caida), falsa porque o degrau 13 filtra `!caiu`. Ja registrado no achado lateral de T-331 (`T-331/outbox/propostas.md`);
+   fora de (a), (c), (d), nao alterei.
+6. **Nao medido:** simulacao de 82 rodadas sobre copia da fila real (o criterio de T-147/OP-581); os testes sao fixtures sinteticas. O freio de T-331 ja cobre o degrau 13 em fixture; a fila real nao foi simulada aqui.
+   O fixture dos testes le `research/labs` do repositorio real (a ordem de lab aparece em mensagens de falha), sem efeito nas asercoes.
 
-- **Simulacao sobre a fila REAL.** A fila viva esta fora do bundle; P1 e fila sintetica (4
-  bloqueadas de causa viva, uma com parecer, um lab sem tarefa viva). O criterio de morte de
-  T-147 pede a fila real numa copia descartavel — fica para quem instalar.
-- **`npm test` e `validar.js` verdes no repositorio vivo**, e a suite completa
-  (`operacao.test.js`, 418158 B por `wc -c` na etapa 0, fora do bundle por teto). Fica para quem instalar.
-- Comportamento dos modulos stubados: o quorum de nivel 3 (`catraca-normativa`) esteve desligado
-  em todos os testes.
+## 5. A estrutura abstrata se aplica a outra frente?
 
-## 4. Desvios e anomalias (reportados antes de interpretar)
-
-1. **Excecao do autor em (d).** O objetivo pede herdar "ator que produziu o bloqueio vigente".
-   `FLUXO.md` (degrau 7, "a autorizacao explicita") diz que o autor do parecer pode fecha-lo, e o
-   caso comum de bloqueio pelo rito e o critico-autor bloqueando. Herdar sem excecao barraria o
-   unico ator que a norma autoriza. Implementei a excecao e a declarei como proposta de registro;
-   remove-la e apagar uma condicao.
-2. **Tensao no criterio de morte.** Com contadores independentes, a mesma pasta e servida ate
-   `2 x ATORES_ANTES_DE_ESCALAR` = 4 vezes seguidas (dois no degrau 7, dois no 13) — medido em P1
-   (`T-9101#7 T-9101#7 T-9101#13 T-9101#13`). A letra do criterio de T-147 diz "mesma pasta mais
-   de ATORES_ANTES_DE_ESCALAR vezes"; o teste adicional do diretor exige independencia. As duas
-   juntas nao cabem; P1 afirma <= 2 por pasta+degrau e <= 4 por pasta, e a tensao foi proposta como
-   oportunidade.
-3. **Faixa 8 continua sem saida depois do proprio freio.** Tarefa de causa caida servida a dois
-   diretores sai da faixa 8, e o degrau 13 nao a pega (so causa viva). Antes isso era escondido por
-   uma frase falsa; agora a recusa diz o que acontece. Nao mudei o roteamento: nao esta em (a)-(d).
-4. **Linhas antigas.** `tentativas.jsonl` vivos ja tem linhas `bloqueada` gravadas por ordens do
-   degrau 7; depois de instalar, elas contam para o diretor. Proposta registrada.
-
-## 5. Instalacao proposta (para o integrador; nada disto foi feito)
-
-1. `outbox/codigo/despertar.js` → `research/ferramentas/despertar.js` (o diff mostra o que muda; a base e o sha256 `fd6d43d6...` congelado — se o vivo andou, reaplicar o diff);
-2. `outbox/codigo/despertar-freio-t189.test.js` → `research/testes/despertar-freio-t189.test.js`;
-3. em `test/run.js`, no array `ARQUIVOS`, a linha `"research/testes/despertar-freio-t189.test.js",` depois de `"research/testes/frente-cientifica.test.js",`;
-4. rodar `npm test`, `validar.js`, e a simulacao sobre copia da fila real (secao 3).
-
-## 6. A estrutura abstrata se aplica a outra frente?
-
-**Sim.** Estrutura: *dois freios que leem o mesmo contador por coincidencia de nome se consomem
-mutuamente; separar a chave nao basta se a fronteira de "visita" for a chave — ela tem de ser o
-estado*. Frentes candidatas: qualquer outro par de degraus que compartilhe `estado_atual` sem
-transicionar (hoje, lendo o bundle, a faixa da frente bloqueada de `servirEtapaDaFrente` grava
-tentativa como `bloqueada` e serve via `servirBloqueada`, sem freio). Custo de testar: uma
-fixture igual a P2. Risco de falsa analogia: baixo para o mecanismo, mas a frente tem prioridade
-por decisao do dono (`DEC-008`) e talvez nao deva ter freio — decisao de norma, nao de codigo.
+**Sim.** Estrutura: dois freios que leem o mesmo contador por coincidencia de estado se consomem; separa-se por um campo da linha, nao pelo estado, quando o estado e lido como estado da tarefa por terceiros.
+Frente candidata: `servirEtapaDaFrente` (`DEC-008`) grava tentativa `bloqueada` pela mesma chave sem freio proprio. Custo de testar: uma fixture igual a `T-189 (a)`. Risco de falsa analogia: a frente tem prioridade
+por decisao do dono e talvez nao deva ter freio (decisao de norma).

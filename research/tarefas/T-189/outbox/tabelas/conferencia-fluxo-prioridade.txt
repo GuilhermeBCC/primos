@@ -1,0 +1,18 @@
+{
+  "prioridade": [
+    "devolvida",
+    "resultado_entregue",
+    "em_conformidade",
+    "em_revisao",
+    "executando",
+    "reivindicada",
+    "contexto_pronto",
+    "montando_contexto",
+    "contexto_pendente",
+    "criada"
+  ],
+  "linhas_da_tabela": 18,
+  "divergencias": [],
+  "ordem_do_array_bate": true,
+  "ok": true
+}

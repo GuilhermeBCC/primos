@@ -2089,12 +2089,17 @@ test("T-189 (d): o degrau do parecer herda OP-378 e 'produziu o bloqueio vigente
   const barrado = await despertar({ root, ator: "bloqueador-e", excluirTarefas: ["T-896"] });
   assert.notEqual(barrado.ordem?.parecer_id, "RC-T-897", `quem produziu o bloqueio nao fecha o parecer: ${JSON.stringify(barrado.ordem)}`);
   assert.ok(barrado.recusadas.some((x) => /bloqueador-e/.test(x.motivo) && /bloqueio/.test(x.motivo)), JSON.stringify(barrado.recusadas));
-  // CONTROLE (separacao de OP-566, ja existia): o executor continua recusado.
-  const exec = await despertar({ root, ator: "montador-e2", excluirTarefas: ["T-896"] });
-  assert.notEqual(exec.ordem?.parecer_id, "RC-T-897");
-  assert.ok(exec.recusadas.some((x) => /montador-e2 executou/.test(x.motivo)), JSON.stringify(exec.recusadas));
+  // CONTROLE (separacao de OP-566, ja existia): o executor da ENTREGA julgada continua recusado. `ator_montagem_em_curso` nao
+  // serve de controle aqui (so existe em montando_contexto e a tarefa esta bloqueada: OP-852 ponto 5), entao o executor vem de uma entrega.
+  await entregar(root, "T-899", "Entrega bloqueada pelo rito", "executor-e5");
+  await transitionTask(root, "T-899", "em_revisao", { ator: "critico-autor" });
+  await transitionTask(root, "T-899", "bloqueada", { ator: "critico-autor", reason: "parecer bloqueante", oportunidade: "OP-1897", at: "2026-12-01T13:00:00.000Z" });
+  escreverParecerBloqueante(raiz, "T-899", "critico-autor");
+  const exec = await despertar({ root, ator: "executor-e5", excluirTarefas: ["T-896", "T-897", "T-898"] });
+  assert.notEqual(exec.ordem?.parecer_id, "RC-T-899", JSON.stringify(exec.ordem));
+  assert.ok(exec.recusadas.some((x) => /executor-e5 executou T-899/.test(x.motivo)), JSON.stringify(exec.recusadas));
   // Um terceiro critico recebe.
-  assert.equal((await despertar({ root, ator: "critico-e3", excluirTarefas: ["T-896"] })).ordem.parecer_id, "RC-T-897");
+  assert.equal((await despertar({ root, ator: "critico-e3", excluirTarefas: ["T-896", "T-899"] })).ordem.parecer_id, "RC-T-897");
 
   // EXCECAO escrita: o autor do parecer que tambem produziu o bloqueio (bloqueio pelo rito) pode fecha-lo.
   await createTask(root, { id: "T-898", title: "Bloqueada pelo autor", role: "agente-cientifico", objective: "teste", instructions: "teste", morte: "falha se a excecao do autor sumir" });
@@ -2102,7 +2107,7 @@ test("T-189 (d): o degrau do parecer herda OP-378 e 'produziu o bloqueio vigente
   await transitionTask(root, "T-898", "montando_contexto", { ator: "montador-e4" });
   await transitionTask(root, "T-898", "bloqueada", { ator: "critico-autor", reason: "causa medida", oportunidade: "OP-1897", at: "2026-12-01T12:00:00.000Z" });
   escreverParecerBloqueante(raiz, "T-898", "critico-autor");
-  const autor = await despertar({ root, ator: "critico-autor", excluirTarefas: ["T-896", "T-897"] });
+  const autor = await despertar({ root, ator: "critico-autor", excluirTarefas: ["T-896", "T-897", "T-899"] });
   assert.equal(autor.ordem?.parecer_id, "RC-T-898", `o autor do parecer fecha o proprio parecer: ${JSON.stringify(autor.ordem)} ${JSON.stringify(autor.recusadas)}`);
 });
 

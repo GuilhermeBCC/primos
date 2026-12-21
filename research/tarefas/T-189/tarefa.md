@@ -4,13 +4,13 @@ tipo_documento: operacao.tarefa
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 tarefa_id: T-189
-estado_operacional: executando
+estado_operacional: em_revisao
 papel: agente-cientifico
 classe: plataforma
 prioridade: 3
 criterio_de_morte: Morre se, contra o despertar.js vivo de hoje, os testes novos de (a), (c) e (d) NAO falharem antes do conserto (o defeito nao existe mais), ou se, depois dele, o freio do parecer e o freio por assinatura da faixa 13 se somarem ou um silenciar o outro (servir a ordem de parecer ATORES_ANTES_DE_ESCALAR vezes para tarefa tambem elegivel a faixa 13 por causa viva: o freio do parecer dispara sem consumir nem ser consumido pelo da faixa 13, e vice-versa); ou se npm test ou validar.js ficarem vermelhos por causa do conserto; ou se a tabela de FLUXO.md divergir do array PRIORIDADE (conferir por script).
 criado_em: 2026-09-14T23:26:11.791Z
-atualizado_em: 2026-12-21T14:54:26.805Z
+atualizado_em: 2026-12-21T15:17:57.588Z
 ---
 
 # T-189 — freio no degrau 13 com contador independente do parecer, porque condicional e filtros herdados (OP-581, achados 1 a 4)

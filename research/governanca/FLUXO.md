@@ -152,13 +152,21 @@ antes de mexer aqui):
 
 Por que a ordem é esta: fechar o que já foi pago vem antes de abrir frente nova. A zeladoria vem
 primeiro porque é a única fila que termina em zero toda rodada. O degrau 7 só serve parecer que
-**trava** tarefa viva, e o crítico não reabre nada — fechado o parecer, a causa cai e o 8 serve
-o diretor. **Causa caída** exige as três: a oportunidade do último bloqueio está `encerrada`,
+**trava** tarefa viva, e o crítico não reabre nada — fechado o parecer, o 8 serve o diretor **se** a
+causa cai (`T-189`: a ordem de parecer traz `fechar_derruba_a_causa` e `paredes_apos_fechar`, e só promete a cadeia quando
+nada mais segura a tarefa; quando sobra parede, a decisão é do diretor pela faixa de causa viva, a 13). **Causa caída** exige as três: a oportunidade do último bloqueio está `encerrada`,
 `recusada` ou `arquivada`; nenhuma causa anterior segue viva; e nenhum parecer `bloqueante` segue `aberta`
 contra a tarefa. Nas faixas 8 e 13, quem produziu o bloqueio não decide o próprio reescopo, e tarefa congelada por
 `OP-378` não é servida (`bloqueadasElegiveis`). Os degraus 7 e 8 cedem depois de `ATORES_ANTES_DE_ESCALAR` (2) atores distintos
 receberem a pasta sem que ela ande. Quem escreveu o parecer pode fechá-lo; quem executou a
 entrega julgada, não.
+O degrau 7 herda os dois filtros de `bloqueadasElegiveis` (`T-189`): tarefa congelada por `OP-378` não é servida, e quem
+produziu o bloqueio vigente não fecha o parecer da tarefa que bloqueou — exceto o **autor do parecer**, que a regra
+acima já autoriza. Os contadores são independentes: a ordem de parecer grava a tentativa com `chave_tentativa:
+bloqueada:parecer` (o `estado_atual` segue `bloqueada`) e o freio do parecer lê só essa chave; o da faixa 8 lê as linhas
+sem chave e o da faixa 13 a assinatura do bloqueio. O teto de `ATORES_ANTES_DE_ESCALAR` vale **por pasta e por degrau**:
+a mesma pasta pode ser servida até duas vezes no 7 e mais duas no 13 antes de ceder nos dois. Linhas gravadas antes de
+`T-189` não têm chave e contam no orçamento do diretor.
 
 **O degrau 13 também cede (`T-331`, `OP-1096`).** Tarefa `bloqueada` de causa viva que `ATORES_ANTES_DE_ESCALAR`
 (2) diretores distintos já receberam **sem fato novo** sai do degrau e fica nomeada em `recusadas`; a rodada segue

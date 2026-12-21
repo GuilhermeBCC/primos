@@ -1,0 +1,295 @@
+✔ OP-415/OP-416: gate declara semantica existencial e fixa os corpos de representacao multipla (5.378ms)
+✔ OP-437: montagem pina saida textual de programa em LF (17.2445ms)
+✔ OP-098: montagem transcodifica UTF-16 com digests de origem e congelado distintos (16.2553ms)
+✔ OP-253: portao normaliza grafias, prova controles e limita a triagem (17.7089ms)
+✔ OP-804/T-214: portao casa termo por fronteira de token, nao por prefixo de palavra (17.0905ms)
+✔ OP-824/T-216: normalizar separa comando LaTeX do vizinho, e a fronteira de token volta a casar (6.5857ms)
+✔ OP-109: auditoria computacional nao esconde gerador ausente (1.0615ms)
+✔ OP-242: devolvedores inclui a rota legada sem confundir entrega normal (0.3673ms)
+✔ lease documental usa lease/lease.md, token, renovacao e expiracao (62.4045ms)
+✔ tarefa cria estrutura completa e percorre apenas o plano operacional exato (331.7259ms)
+✔ salto de estado e adulteracao da cadeia falham fechados (67.3536ms)
+✔ Z-007: motivo de varias linhas volta inteiro e nao corrompe a cadeia (45.5159ms)
+✔ Z-095: --reason com espaco nas pontas e aparado antes de assinar e a cadeia continua legivel (45.7681ms)
+✔ Z-095: evento legado assinado com o motivo cru volta a reconferir, e adulteracao continua falhando (66.9737ms)
+✔ retomada repara projecao apos crash e entrega evento idempotente (94.9348ms)
+✔ montagem publica bundle completo; OP-104: totalBytes tem decomposicao unica (176.5593ms)
+✔ OP-590: bundle novo preserva fonte Markdown CRLF e todos os pinos conferem (180.327ms)
+✔ OP-534/OP-538/OP-542: ENTRADAS POR CAMINHO nao congelada aparece na prova de contexto, e coberta nao aparece (190.1975ms)
+✔ OP-534/OP-538/OP-542: sem entrada nomeada fora do bundle, a secao de gaps nao aparece (173.9947ms)
+✔ OP-233: caminho obsidian congelado resolve pela raiz legada atual e declara a equivalencia com digest (206.4249ms)
+✔ OP-464: remontagem recusa substituir bundle existente e preserva suas fontes (290.9653ms)
+✔ OP-486 portao 1: manifesto antigo aceita mudanca operacional somente com fotografia de contrato identico (184.3105ms)
+✔ montagem nao trunca e rejeita hash, propriedade e destino divergentes antes de publicar (213.7436ms)
+✔ OP-427: build relata todas as fontes com hash divergente numa unica tentativa (35.701ms)
+✔ OP-113: refresh atualiza somente hashes e preserva o trabalho manual do manifesto (184.0947ms)
+✔ OP-231: conferir transicao percorre a porta sem evento, projecao ou claim lease (367.5658ms)
+✔ OP-394: ferramenta congelada fecha transitivamente os requires relativos e carrega (376.2573ms)
+✔ OP-117: imports Python e ESM entram no fecho e manifesto manual nao pode omiti-los (441.7475ms)
+✔ planejador monta automaticamente nucleo, papel, normas e fonte pedida (7172.085ms)
+✔ OP-143, OP-196 e OP-213: bundle entrega papel, precedentes e ferramenta da saida (8062.098ms)
+✔ CLIs sao invocaveis e persistem somente Markdown (606.7344ms)
+✔ OP-460: quem monta e assina o contexto e quem reivindica a execucao (420.0708ms)
+✔ OP-218: planejar e labs compartilham estados vivos, incluindo conformidade e devolucao (3882.4068ms)
+✔ OP-157, OP-273 e OP-420: pin separa fotografia do contrato e permite segunda volta (307.387ms)
+✔ separacao executor/critico: quem entrega nao revisa (333.4648ms)
+✔ transicao terminal sem ator e recusada: identidade nao conferivel e o mesmo que sem separacao (55.6251ms)
+✔ despertar prioriza revisao pendente, e recusa devolve-la a quem entregou (1177.9839ms)
+✔ OP-227 e OP-327: duas reservas continuam a montagem antes de abrir outra tarefa (368.0142ms)
+✔ planejador: fila vazia de tarefas vira ordem de planejamento, e o teto segura (37.5045ms)
+✔ triagem do planejador recusa oportunidade sem criterio de morte e duplicata (0.5259ms)
+✔ OP-114: planejador nao classifica conserto como pesquisa e pulso corrige o legado pela origem (28.4508ms)
+✔ OP-353: preflight tolera somente a janela curta de publicacao do historico (165.2136ms)
+✔ OP-362: briefing entrega morte ao critico e CLI aceita a bandeira documentada (1.2527ms)
+✔ lab aberto sem tarefa viva chama o diretor, e o diretor vem antes do planejador (50.9348ms)
+✔ OP-348 e OP-432: confirmacao e unica por proposta e aceita uma segunda rodada (139.8243ms)
+✔ Z-024: sem --aceitar a confirmacao para, e 'nenhuma' recusa todas explicitamente (65.1616ms)
+✔ OP-067: campo '- tipo:' dentro de um bloco oportunidade nao abre a fila ao executor (36.3023ms)
+✔ OP-138: campos de proposta acumulam continuacao sem engolir o campo seguinte nem listas (22.8897ms)
+✔ OP-222: montagem em curso fica com o ator que entrou na faixa (245.8834ms)
+✔ OP-291: classe do defeito viaja da proposta ao comando de encaminhamento (21.0157ms)
+✔ OP-443: classe default de tarefa e declarada ao confirmar (52.9877ms)
+✔ OP-470: recusa por gate encerrado volta ao diretor e sai por decisao append-only (37.6468ms)
+✔ OP-399 e OP-400: T-085 corrige razão, quatro caminhos e direção da subcontagem (1.0456ms)
+✔ OP-309 OP-310 OP-325: errata distingue programa, teto e contagem sem reescrever legado (1.0455ms)
+✔ OP-215 e OP-558: oportunidade selecionada e encaminhada; nao selecionada e recusada (59.4931ms)
+✔ OP-558: lote somente de oportunidades exige decisao explicita e grava a recusa (47.9431ms)
+✔ OP-261: root implicito de propostas independe do cwd (1.3631ms)
+✔ OP-548: iniciar corrige o preambulo errado copiado de tarefa vizinha, sem tocar nos blocos ja escritos (26.3128ms)
+✔ OP-272: secoes do template de parecer coincidem com a saida normativa (0.3662ms)
+✔ OP-418: oportunidade aberta prende a saida de bloqueada salvo superacao explicita (153.2061ms)
+✔ Z-034: o portao de bloqueio le as oportunidades pela mesma raiz que despertar.js, fora do cwd (110.3276ms)
+✔ OP-564: o degrau das bloqueadas serve primeiro a tarefa cuja oportunidade ja fechou e nomeia a causa (377.8912ms)
+✔ OP-564: bloqueada por OP-378 continua fora do degrau, mesmo com a ordenacao nova (1102.9659ms)
+✔ Z-035: bloqueio so 'caiu' quando NENHUMA causa anterior segue aberta, e a ordem nomeia a que ainda barra (311.2645ms)
+✔ Z-036: causa anterior 'aceita' tambem impede o 'caiu', e a ordem diz que o portao nao barra mas o obstaculo continua (267.6604ms)
+✔ Z-041: parecer bloqueante aberto e a segunda parede, e tira a tarefa da faixa barata (292.0679ms)
+✔ Z-041: bloqueada com causa caida vence o estoque de montagem, e a de causa viva nao (539.8441ms)
+✔ Z-045: parecer que trava tarefa bloqueada e servido ao critico, com o comando que a ferramenta aceita (141.4462ms)
+✔ Z-045: o degrau nao serve parecer de tarefa terminal, e nao passa a frente de entrega esperando parecer (258.934ms)
+✔ Z-042: a faixa 7 cede depois de dois atores sem transicao, em vez de esfomear a fila (314.0933ms)
+✔ Z-056: armado o freio da faixa 7, a ordem do diretor nomeia o parecer e o caminho de volta (284.3412ms)
+✔ T-331/OP-1096: bloqueada de causa viva visitada por ATORES_ANTES_DE_ESCALAR diretores sem fato novo sai da faixa, e volta com fato novo (321.4246ms)
+✔ T-331/OP-1096: linha de tentativa anterior ao campo 'bloqueio' nao conta para o freio, e linha de outra assinatura tambem nao (253.2661ms)
+✖ T-189 (a): visitas de diretor nao consomem o freio do parecer, e a ordem do parecer grava chave propria sem 'bloqueio' (164.6931ms)
+✔ T-189 (a): as ordens de parecer nao consomem o freio da faixa 13 e o da faixa 13 nao consome o do parecer (201.343ms)
+✖ T-189 (a): fechado o parecer, a faixa 8 serve a tarefa de causa caida ao diretor mesmo depois de dois criticos (172.9223ms)
+✖ T-189 (c): a ordem do parecer so promete que a causa cai quando ela cai de fato, e nomeia o que fica de pe (191.1247ms)
+✖ T-189 (d): o degrau do parecer herda OP-378 e 'produziu o bloqueio vigente'; o autor do parecer fica excecao, o executor segue recusado (93.5432ms)
+✔ Z-042: modo vinculado nao recebe ordem de bloqueio pela faixa 7 (95.6851ms)
+✔ OP-378: congelamento barra proposta de pesquisa na admissao e preserva plataforma (43.3271ms)
+✔ tarefa criada por admissao invalida pode ser cancelada sem estados ficticios (47.1854ms)
+✔ proposta sem decisao barra a revisao, e falha sem rastro barra o encerramento (280.2851ms)
+✔ historia e fato, NEXT e politica: mudar a maquina nao pode invalidar tarefa concluida (2.2389ms)
+✔ retrospectiva: 'encerrados' lista o que caiu E nomeia o que subiu (Z-043) (15.5811ms)
+✔ Z-044: todo achado que a ferramenta EMITE declara papel_alvo que existe como papel (1.6274ms)
+✔ Z-043: emitir passa papel_alvo e classe, os dois campos que createOpportunity exige (0.6453ms)
+✔ Z-044: a oportunidade emitida sobrevive a triagem do planejador (0.2979ms)
+✔ Z-044: 'passivo-crescendo' conta FRENTES, e ruido colinear nao dispara (0.4145ms)
+✔ retrospectiva: 'nao aplicado' acha achado antigo cuja tarefa ja morreu (13.7325ms)
+✔ retrospectiva separa morte pelo criterio de ma formulacao (0.2886ms)
+✔ pulso: a regra do vazio exige dois zeros MEDIDOS, e funil seco e achado proprio (0.2638ms)
+✔ OP-453: esgotamento sobe ao diretor sem esconder a fila de quem ainda e elegivel (978.5813ms)
+✔ OP-452: reescopo restaura contrato bloqueado e ancora a fonte (138.2536ms)
+✔ Z-097: reescopo troca o CRITERIO DE MORTE embutido no corpo, e anota quando nao ha coincidencia exata (316.3621ms)
+✔ isencao de criterio de morte exige motivo e fica registrada no evento de criacao (62.3325ms)
+✔ cota de migracao: lote de linhagem acima da cota nao ocupa vaga de planejamento (1699.0918ms)
+✔ prioridade ordena o atendimento, e o envelhecimento impede que a baixa passe fome (241.1011ms)
+✔ vazao mede espera por estado e o que esta preso agora, e sao medidas diferentes (65.4903ms)
+✔ Z-040: a vazao separa desfecho e classe, e 'concluidas' nao conta cancelada nem falhou (196.5509ms)
+✔ integracao de linhagem recusa lote cuja proveniencia divergiu do legado (18.1296ms)
+✔ vizinhanca externa marca o claim sem tocar em status, e denuncia entidade inexistente (673.3549ms)
+✔ section do bundle nao trunca instrucao multilinha (1.1005ms)
+✔ portas 4 e 5: em_conformidade exige parecer, e parecer bloqueante barra o degrau (357.7825ms)
+✔ parecer de lote cobre as tarefas da faixa que nomeia (0.692ms)
+✔ tres despertares seguidos nao levam a tarefa da entrega ao terminal (468.2236ms)
+✔ transcricao de linhagem le as quatro formas que o legado usa para declarar estado (4.542ms)
+✔ allowlist da outbox separa o que pode ser escrito do que tem de ser entregue (182.053ms)
+✔ as saidas opcionais do bundle saem do documento do papel, e nao de uma lista no codigo (1.2245ms)
+✔ OP-249 OP-251 OP-344: allowlist aceita artefatos tipados e extensao concreta sem abrir subarvores (196.5375ms)
+✔ OP-174: bundle congela codigo e dados somente de outbox concluida (281.1921ms)
+✔ OP-336 OP-445 OP-448 OP-458: outbox mutavel exige estado declarado e aceita qualquer extensao (601.1312ms)
+✔ OP-370: executor recebe a pergunta de transferencia antes de entregar (176.4528ms)
+✔ a ordem entrega oportunidades por papel, tarefa exata ou mencao de artefato (34.1967ms)
+✔ o cruzamento acha as seis fontes que o bundle de T-032 omitiu, pelos tres sinais (557.938ms)
+✔ OP-483: artefato de tarefa terminal leva seus pareceres ao aviso do bundle (207.4099ms)
+✔ OP-430: ID derivado marca toda elisao e incorpora o slug completo no sufixo (1.5331ms)
+✔ OP-477/Z-012: dois despertares nao recebem a mesma zeladoria e o perdedor segue a fila (256.1894ms)
+✔ OP-482: entrega JS exige interface importavel e main protegido (58.0992ms)
+✔ OP-571: reentrega depois de devolvida por defeito de texto pula CODIGO_SEM_INTERFACE so para o .js byte-identico ao que a devolucao gravou (457.6562ms)
+ℹ OP-698 2026-12-21T15:05:40.053Z: CODIGO_SEM_INTERFACE preservou lease byte a byte e 6 eventos
+✔ OP-716: reentrega que volta por bloqueada pula CODIGO_SEM_INTERFACE so para o .js byte-identico ao do ultimo resultado_entregue (608.3817ms)
+✔ OP-773: reentrega de cadeia sem fotografia outbox_codigo_sha256 deriva a referencia do blob git do commit do ultimo resultado_entregue, e falha fechada fora dele (2944.7932ms)
+✔ intencao de recorte do inventario viaja no cabecalho, e a preparacao nao recorta (39.7824ms)
+✔ a transcricao nao afirma ausencia: a negativa fala da varredura, nao do original (23.0787ms)
+✔ OP-073: preparacao torna lastro nao-Markdown perdido explicitamente visivel (38.0046ms)
+✔ historico: a data tem padrao e o escape de barra nao reinicia a numeracao (43.5349ms)
+✔ OP-077: em_conformidade devolve por defeito formal, com motivo e sem autodevolucao do executor (495.9544ms)
+✔ o integrador que devolveu nao vira o critico da volta seguinte, nem servido nem transicionado (618.0872ms)
+✔ quem FECHA o degrau de merito tambem e critico: nao integra nem devolve a mesma tarefa (519.4496ms)
+✔ OP-081: em_revisao bloqueia com --oportunidade, e o despertar para de oferece-la ao critico (249.7309ms)
+✔ OP-714: quem julgou tira de contexto_pendente por bloqueada com --oportunidade, e cancelada direta continua fechada (368.1931ms)
+✔ OP-354: em_conformidade bloqueia defeito externo somente com oportunidade (286.3652ms)
+✔ OP-487: diretor pode registrar somente o achado exigido para bloquear (0.7735ms)
+✔ OP-378: bloqueio de pesquisa congelada nao esconde bloqueio operacional seguinte (176.3856ms)
+✔ OP-312: executor que tambem montou pode retomar devolvida sem afrouxar a primeira reivindicacao (673.5579ms)
+✔ quem julgou a entrega nao monta o contexto do conserto (328.9106ms)
+✔ OP-466: quem bloqueia partindo de em_revisao nao executa o proprio veredito (318.9189ms)
+✔ nenhum dos quatro julgadores monta: quem abre, quem fecha, quem devolve, quem bloqueia (408.8608ms)
+✔ OP-523/OP-524: montagem expirada reatribui posse uma vez e preserva a assinatura (689.4286ms)
+✔ a ordem cabe 12 oportunidades e DIZ quantas ficaram de fora (45.5207ms)
+✔ listar filtra por papel-alvo e estado, e traduz papel aposentado (439.9862ms)
+✔ papel aposentado nao entra por variacao de grafia nem por caminho (61.1793ms)
+✔ quem bloqueou pelo rito tambem nao monta o conserto (304.7959ms)
+✔ OP-221, OP-241, OP-338, OP-383, OP-387, OP-390, OP-413 e OP-454: separacao sem barrar o executor original (1496.2871ms)
+✔ diretor nao recebe o bloqueio vigente que ele proprio produziu (167.9379ms)
+✔ OP-378 aberta ativa a restricao de despacho de pesquisa (22.0767ms)
+✔ OP-434: congelamento barra estoque de pesquisa e preserva plataforma (353.574ms)
+✔ OP-099/OP-514: historico sem progresso nao vira ordem impossivel de diretor (546.4018ms)
+✔ OP-070: planContext deriva o companheiro .log.md de cada linhagens/<pfx>/<id>.md como outbox_opcional (6293.2218ms)
+✔ OP-095: crescimento de propriedade.md nao move totalBytes, so o hash-pin muda (317.0361ms)
+✔ OP-071: criado_em do preparado data o ato de preparacao, nao a origem, e a divergencia fica explicita no bloco de citacao (23.2467ms)
+✔ OP-075: transcricao de cabecalho acumula o paragrafo inteiro ate a linha em branco, nao so a primeira linha fisica (0.4646ms)
+✔ OP-079: quando o rotulo casa sem valor na mesma linha, a transcricao busca o valor no bloco cercado logo abaixo (1.2696ms)
+✔ OP-158: transcreve nivel_rigor e status_global declarados dentro da mesma cerca (0.2242ms)
+✔ OP-552: escalada por esgotamento num degrau de veredito nao cunha lease em nome do pai, e o subator consegue reservar (583.2742ms)
+✔ OP-552: degrau de veredito NORMAL (sem escalada) continua protegido pela lease (434.5317ms)
+✔ esgotamento: nao esconde a fila servivel, chega ao diretor e nao se realimenta (707.0454ms)
+✔ regra do vazio: pesquisa com artefato passa a frente do defeito de rastreabilidade, e o bloqueante nao sai da frente (3.22ms)
+✔ devolucao por defeito formal: a segunda volta nao deixa o executor se passar por integrador (460.1702ms)
+✔ OP-139: a ordem nomeia parecer ja escrito, autor e transicao pendente (649.754ms)
+✔ cada formato tem UM parser: copia divergente e a classe de defeito que reaparece (10.7952ms)
+✔ todo bundle entrega a regra 2.10, porque o papel manda nao ler AGENTS.md (180.0051ms)
+✔ OP-403: papel exige Git sem shell e guarda antes/depois distinto (0.6236ms)
+✔ OP-495: pergunta 9 alcança ausência e ineditismo contra fonte congelada (0.5758ms)
+✔ OP-511: extrator canônico ignora delimitadores em comentário e acusa mutação (1039.6727ms)
+✔ OP-417: só migrada transfere autoridade; fases órfãs são recusadas (3.0142ms)
+✔ totalBytes nao conta duas vezes o arquivo que e fonte E manifesto de propriedade (247.8514ms)
+✔ devolucao por defeito formal so e desfeita por conserto: outbox intocada barra a reentrada, outbox mudada libera (774.7739ms)
+✔ OP-471: reentrega atualiza somente o Markdown alterado (363.5177ms)
+✔ OP-108, OP-245, OP-357 e OP-380: parecer tem ator, conferencia sem escrita e IDs por rodada (466.84ms)
+✔ OP-391, OP-392, OP-393 e OP-395: lab nasce pareado e encerra atomicamente uma vez (279.6442ms)
+✔ as cinco secoes do lab sao trocaveis, inclusive a ultima do arquivo, sem tocar nas vizinhas (359.7831ms)
+✔ OP-220: as trancas de separacao lembram das voltas anteriores, nao so da corrente (699.1132ms)
+✔ OP-220: a projecao expoe os juizes de TODAS as voltas, nao so a ultima (443.6381ms)
+✔ OP-406: o executor de uma rodada ANTERIOR nao fecha em_conformidade -> concluida (444.7385ms)
+✔ OP-435 e OP-442: procuracao nao apaga o executor real da separacao (353.6511ms)
+✔ OP-404: em_conformidade sem ator elegivel sai por bloqueada, e nao vira insolvel (280.8749ms)
+✔ OP-404: tarefa sem ator elegivel escala ao diretor, em vez de sumir da fila (692.8353ms)
+✔ OP-412: evidencia movida barra a triagem, e recertificar destrava (3.5447ms)
+✔ Z-073: recertificar nunca regrava linha em migrada, e conta as que pulou (0.3651ms)
+✔ Z-006: bloqueio anterior ainda aberto nao passa escondido atras do mais recente (222.9484ms)
+✔ Z-006: uma causa aberta sozinha ainda passa por --superar-bloqueio true (168.9376ms)
+✔ Z-005: o gatilho da retrospectiva e medido, e os itens manuais nao se inferem sozinhos (4.7057ms)
+✔ Z-005: a projecao declara qual item do gatilho a produziu (3559.7864ms)
+✔ Z-003: encerrar oportunidade nomeia os pareceres bloqueantes abertos da origem (63.5512ms)
+✔ Z-003: encerrar exige id valido e motivo com substancia (1.2493ms)
+✔ Z-065: encerrar exige o artefato que resolveu, e o grava na linha do ato (34.5822ms)
+✔ Z-065: validar cobra o artefato de 'encerrada' no ato novo, e nao reprova o acervo (78.9792ms)
+✔ Z-004: criterio de morte que nomeia faixa exige orcamento declarado com numero (0.6798ms)
+✔ o titulo que nomeia so ferramenta do fluxo ou norma e roteado para a zeladoria (1.5558ms)
+✔ o roteamento nao desvia ciencia, nem titulo ambiguo, nem titulo sem arquivo (0.4089ms)
+✔ Z-058: papel-alvo cientifico declarado bloqueia o desvio que o titulo sozinho faria (0.4188ms)
+✔ Z-010: porta batida no --reservar devolve a ordem sem reserva, e nao mata o despertar (530.4509ms)
+✔ OP-112: perdedor de duas reservas concorrentes recebe a proxima tarefa (926.8948ms)
+✔ Z-063: a segunda chamada do mesmo ator devolve a MESMA ordem, nao uma segunda (730.8632ms)
+✔ Z-063: ordem que nao reservou nao consome a rodada (588.3285ms)
+✔ Z-071: depois de uma porta, a chamada seguinte re-serve a mesma tarefa, nao outra ordem (653.4133ms)
+✔ Z-071: tarefa vinculada que nao serve mais este ator encerra a rodada, sem outra ordem (594.8515ms)
+✔ OP-358: duas reservas de veredito nao entregam a mesma tarefa (753.6817ms)
+✔ OP-381: terceiro ator nao fecha veredito reservado (600.4502ms)
+✔ subator: a ordem de esgotamento aloca o proximo nome livre, e o pai nao escolhe (853.1237ms)
+✔ OP-475/OP-485/OP-497/OP-498: subator usa tarefa vinculada e papel derivado do estado atual (444.1215ms)
+✔ OP-268/Z-021/OP-514: telemetria conta somente a visita corrente e nao bloqueia (474.537ms)
+✔ DEC-006/T-170: sem_desfecho e canonico, fica fora da triagem, prende bloqueio e nao e descrito como tarefa a caminho (793.1791ms)
+✔ T-177: a cobranca de quorum de nivel 3 e estreita — tarefa que nao toca arquivo ancorado transiciona como sempre (284.4958ms)
+✔ T-177: entrega que toca arquivo ancorado so fecha com 3 linhagens com papel (1142.1361ms)
+✔ T-307/T-315: encerrar so aceita aberta, aceita, em_tarefa e sem_desfecho, e so do revisor-integrador (FLUXO.md §7) (115.7204ms)
+✔ T-308: aceitar so sai de aberta, so do planejador, com motivo, e escreve estado e historico no mesmo ato (FLUXO.md §7) (194.1223ms)
+✔ T-309: create --oportunidade vincula no evento e move a OP aberta/aceita para em_tarefa; recusas nao deixam rastro (615.1538ms)
+✔ T-277: o dono readquire a claim vencida (devolvida -> reivindicada -> 6 min -> reivindicada -> executando) e a janela segue de 5 min (377.4363ms)
+✔ T-277: a readquirida recusa quem nao e o dono, o julgador, lease viva, sem ator, lease ausente e a corrida (484.7768ms)
+✔ T-277: a aresta nao vaza para fora de reivindicada (187.8856ms)
+ℹ tests 211
+ℹ suites 0
+ℹ pass 207
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 85628.6376
+
+✖ failing tests:
+
+test at research\testes\operacao.test.js:1962:1
+✖ T-189 (a): visitas de diretor nao consomem o freio do parecer, e a ordem do parecer grava chave propria sem 'bloqueio' (164.6931ms)
+  AssertionError [ERR_ASSERTION]: diretores nao consomem o orcamento do parecer: {"tarefa":"T-891","lab":null,"titulo":"decompor ou reescopar T-891, bloqueada por OP-1891 (aberta)","papel":"diretor","arquivo_do_papel":"research/governanca/papeis/diretor.md","pasta":"C:/Users/guilh/AppData/Local/Temp/research-operacao-h22sAS/research/tarefas/T-891","estado_atual":"bloqueada","proximo_estado":null,"oportunidade":"OP-1891","estado_da_oportunidade":"aberta","bloqueio_caiu":false,"causas_anteriores_abertas":[],"causas_anteriores_vivas":[],"pareceres_bloqueantes":["research/revisoes/RC-T-891-achado.md"],"pareceres_sem_critico_elegivel":["research/revisoes/RC-T-891-achado.md"],"atores_que_esgotaram_a_faixa_do_parecer":["diretor-a1","diretor-a2"],"porque":"OP-1891 segue aberta: decompor ou reescopar; sair para contexto_pendente exige --superar-bloqueio true com --ator e --reason (portao BLOQUEIO_AINDA_ABERTO de OP-418) ATENCAO, e isto nao esta no menu acima: research/revisoes/RC-T-891-achado.md ja foi(ram) servido(s) a diretor-a1, diretor-a2 sem fechar, e o freio de Z-042 tirou o parecer da faixa 7 — a UNICA que o serve ao 'revisor-critico', que e o unico papel autorizado a fecha-lo. Enquanto T-891 ficar parada em 'bloqueada', nenhum critico volta a receber o parecer e ele nao pode ser fechado por ninguem. Mover T-891 para fora de 'bloqueada' zera a contagem da visita corrente e devolve o parecer ao alcance de um critico na rodada seguinte; se voce reescopar ou decompor, saiba que a contagem do freio — e nao so o merito — e parte do que essa decisao destrava.","ator":"critico-a1"} [{"id":"RC-T-891","motivo":"diretor-a1, diretor-a2 receberam T-891 sem que o parecer fechasse; sai do degrau para nao esfomear a fila"}]
+  + actual - expected
+  
+  + 'diretor'
+  - 'revisor-critico'
+  
+      at TestContext.<anonymous> (C:\Users\guilh\projects\javascript\primos\research\testes\operacao.test.js:1978:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'diretor',
+    expected: 'revisor-critico',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at research\testes\operacao.test.js:2016:1
+✖ T-189 (a): fechado o parecer, a faixa 8 serve a tarefa de causa caida ao diretor mesmo depois de dois criticos (172.9223ms)
+  AssertionError [ERR_ASSERTION]: a faixa 8 serve o diretor: {"tarefa":null,"lab":"LAB-CLIQUE-MAXIMO-ESPACOS","titulo":"dirigir LAB-CLIQUE-MAXIMO-ESPACOS: pesquisa aberta sem tarefa viva","papel":"diretor","arquivo_do_papel":"research/governanca/papeis/diretor.md","pasta":"research/labs/clique-maximo-espacos","estado_atual":"aberta","proximo_estado":null,"porque":"lab aberto sem tarefa viva: avaliar o estado da pesquisa, tracar o plano e criar as tarefas dele","labs_parados":11,"ator":"diretor-c1"} [{"id":"T-893","motivo":"critico-c1, critico-c2 receberam a faixa de bloqueio caido e a tarefa nao andou; sai da faixa para nao esfomear a fila e continua servivel no degrau de bloqueio"}]
+  
+  null !== 'T-893'
+  
+      at TestContext.<anonymous> (C:\Users\guilh\projects\javascript\primos\research\testes\operacao.test.js:2027:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'T-893',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at research\testes\operacao.test.js:2032:1
+✖ T-189 (c): a ordem do parecer so promete que a causa cai quando ela cai de fato, e nomeia o que fica de pe (191.1247ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - false
+  
+      at TestContext.<anonymous> (C:\Users\guilh\projects\javascript\primos\research\testes\operacao.test.js:2047:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at research\testes\operacao.test.js:2069:1
+✖ T-189 (d): o degrau do parecer herda OP-378 e 'produziu o bloqueio vigente'; o autor do parecer fica excecao, o executor segue recusado (93.5432ms)
+  AssertionError [ERR_ASSERTION]: OP-378: o parecer nao e servido: {"tarefa":"T-896","lab":null,"titulo":"fechar RC-T-896, que trava T-896 em 'bloqueada'","papel":"revisor-critico","arquivo_do_papel":"research/governanca/papeis/revisor-critico.md","pasta":"C:/Users/guilh/AppData/Local/Temp/research-operacao-z0xeBD/research/tarefas/T-896","estado_atual":"bloqueada","proximo_estado":null,"parecer":"research/revisoes/RC-T-896-achado.md","parecer_id":"RC-T-896","parecer_autor":"critico-autor","porque":"RC-T-896 esta 'aberta' e 'bloqueante' contra T-896, e enquanto estiver a tarefa nao sai de 'bloqueada' — o portao PARECER_BLOQUEANTE_ABERTO a barra em 'em_conformidade'. O ato e SEU e tem duas portas, nao tres: 'node research/ferramentas/revisao-critica.js resolver --arquivo research/revisoes/RC-T-896-achado.md --ator critico-e1 --motivo \"<o que mudou no mundo>\"' quando o achado caiu, ou '... retirar --arquivo research/revisoes/RC-T-896-achado.md --ator critico-e1 --motivo \"<por que o achado nao procede>\"' quando ele nao procede. Nao reabra a tarefa: fechado o parecer, a causa cai e a faixa seguinte a serve ao diretor na rodada seguinte.","ator":"critico-e1"}
+      at TestContext.<anonymous> (C:\Users\guilh\projects\javascript\primos\research\testes\operacao.test.js:2080:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'RC-T-896',
+    expected: 'RC-T-896',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }

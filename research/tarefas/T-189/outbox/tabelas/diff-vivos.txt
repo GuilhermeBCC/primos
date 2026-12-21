@@ -1,0 +1,370 @@
+diff --git a/research/ferramentas/despertar.js b/research/ferramentas/despertar.js
+index 8cc646b4..6322369f 100644
+--- a/research/ferramentas/despertar.js
++++ b/research/ferramentas/despertar.js
+@@ -340,6 +340,12 @@ function falhasNaoAbsorvidas(root) {
+ // literalmente o que aconteceu, com `agente-3` escrevendo "nada mudou desde a confirmacao de
+ // agente-2".
+ const ATORES_ANTES_DE_ESCALAR = 2;
++// T-189 (OP-581 achado 2): a ordem de parecer (faixa 7) e a ordem de diretor (faixas 8 e 13) gravam a tentativa no
++// MESMO estado, `bloqueada`, e antes cada uma queimava o orcamento da outra. A ordem de parecer passa a gravar
++// tambem `chave_tentativa`: o estado continua sendo o da tarefa (a visita de `tentativasDaVisitaCorrente` e a mesma
++// e os agentes leem `estado_atual` como estado), e cada freio le so as linhas da propria chave. Linha sem chave e a
++// do diretor; ver `atoresQueBateram`.
++const CHAVE_TENTATIVA_PARECER = "bloqueada:parecer";
+ const VEREDITO_TTL_MS = 3_600_000;
+ 
+ // Z-063 — a guarda de `DESPERTAR.md` secao 7, "uma rodada, uma ordem".
+@@ -496,9 +502,12 @@ function atoresBarrados(dir, estado) {
+   return atores;
+ }
+ 
+-function atoresQueBateram(dir, estado) {
++// `chave` separa contadores que dividem o mesmo estado (T-189): sem ela (null) conta as linhas SEM chave, que sao as
++// de toda ordem comum; com ela, so as linhas daquela chave. As linhas gravadas antes de T-189 nao tem chave, e as
++// de ordem de parecer entre elas passam a contar no orcamento do diretor (OP-851, residuo declarado).
++function atoresQueBateram(dir, estado, chave = null) {
+   const atores = new Set();
+-  for (const t of tentativasDaVisitaCorrente(dir, estado)) if (!t.recusa) atores.add(t.ator);
++  for (const t of tentativasDaVisitaCorrente(dir, estado)) if (!t.recusa && (t.chave_tentativa || null) === chave) atores.add(t.ator);
+   return atores;
+ }
+ 
+@@ -867,7 +876,7 @@ function freioDaBloqueadaViva(tarefasRoot, { tarefa, causa }) {
+ 
+ function freioDoParecer(tarefasRoot, tarefaId, causa) {
+   if (!causa.pareceres_bloqueantes?.length) return null;
+-  const atores = [...atoresQueBateram(path.resolve(PROJECT_ROOT, tarefasRoot, tarefaId), "bloqueada")];
++  const atores = [...atoresQueBateram(path.resolve(PROJECT_ROOT, tarefasRoot, tarefaId), "bloqueada", CHAVE_TENTATIVA_PARECER)];
+   if (atores.length < ATORES_ANTES_DE_ESCALAR) return null;
+   return { pareceres: causa.pareceres_bloqueantes, atores };
+ }
+@@ -889,16 +898,29 @@ function avisoDoFreio(tarefaId, freio) {
+ // `listTasks` novo: a versao anterior relia o disco aqui e ignorava as duas exclusoes, entao um
+ // subator vinculado a UMA tarefa podia receber outra bloqueada (o que OP-475 existe para
+ // impedir), e a candidata perdida de OP-112 voltava pela porta dos fundos.
++// T-189 (OP-581 achado 4): os dois filtros de bloqueio moram aqui para que as faixas 8 e 13 e o degrau do parecer
++// leiam a MESMA regra, e nao tres copias que divergem. Devolve null (passa) ou { tipo, motivo }.
++// `autorDoParecer` so e passado pelo degrau do parecer: ali o autor do parecer e EXCECAO ao filtro de quem produziu o
++// bloqueio, porque FLUXO.md §3 autoriza quem escreveu o parecer a fecha-lo (retirar a propria critica remove a propria
++// alavanca) e o bloqueio pelo rito e tipicamente do proprio critico-autor; sem a excecao o filtro barraria o unico ator
++// que a norma autoriza. O filtro de OP-378 nao tem excecao.
++function filtroDoBloqueio(root, tarefaId, ator, { autorDoParecer = null } = {}) {
++  const bloqueio = ultimoBloqueio(root, tarefaId);
++  if (bloqueio?.payload?.ator === ator && !(autorDoParecer && autorDoParecer === ator)) {
++    return { tipo: "produtor", motivo: `${ator} produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto` };
++  }
++  if (bloqueio?.payload?.oportunidade === "OP-378") {
++    return { tipo: "op-378", motivo: "pesquisa nova congelada por OP-378; nao reconsiderar enquanto o passivo operacional estiver priorizado" };
++  }
++  return null;
++}
++
+ function bloqueadasElegiveis(root, ator, candidatas, recusadas, mapaPareceres = null) {
+   return candidatas.filter((t) => {
+     if (t.status !== "bloqueada") return false;
+-    const bloqueio = ultimoBloqueio(root, t.id);
+-    if (bloqueio?.payload?.ator === ator) {
+-      recusadas.push({ id: t.id, motivo: `${ator} produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto` });
+-      return false;
+-    }
+-    if (bloqueio?.payload?.oportunidade !== "OP-378") return true;
+-    recusadas.push({ id: t.id, motivo: "pesquisa nova congelada por OP-378; nao reconsiderar enquanto o passivo operacional estiver priorizado" });
++    const recusa = filtroDoBloqueio(root, t.id, ator);
++    if (!recusa) return true;
++    recusadas.push({ id: t.id, motivo: recusa.motivo });
+     return false;
+   }).map((tarefa) => {
+     const causa = causaDoBloqueio(root, tarefa.id, mapaPareceres);
+@@ -1037,6 +1059,11 @@ function pareceresQueTravam(root, ator, recusadas, candidatas, mapaPareceres, ra
+   const bloqueadas = candidatas.filter((t) => t.status === "bloqueada");
+   const saida = [];
+   for (const tarefa of bloqueadas) {
++    // T-189 (d): congelamento por OP-378 vale aqui como nas faixas 8 e 13 (era servida ao critico).
++    if (filtroDoBloqueio(root, tarefa.id, null)?.tipo === "op-378") {
++      if ((mapaPareceres.get(tarefa.id) || []).length) recusadas.push({ id: tarefa.id, motivo: filtroDoBloqueio(root, tarefa.id, null).motivo });
++      continue;
++    }
+     for (const parecer of mapaPareceres.get(tarefa.id) || []) {
+       // A raiz e a MESMA com que `bloqueios()` montou o mapa (`parecer.arquivo` e relativo a ela),
+       // e nao `PROJECT_ROOT`: com `--root` de teste os dois divergem, e juntar com o errado
+@@ -1054,8 +1081,13 @@ function pareceresQueTravam(root, ator, recusadas, candidatas, mapaPareceres, ra
+         recusadas.push({ id: parecer.id, motivo: `${ator} executou ${tarefa.id} e nao fecha parecer contra a propria entrega; aguarda ator distinto` });
+         continue;
+       }
++      // T-189 (d): quem produziu o bloqueio vigente nao fecha o parecer da tarefa que ele bloqueou, salvo o AUTOR do parecer.
++      if (filtroDoBloqueio(root, tarefa.id, ator, { autorDoParecer: meta.ator || null })?.tipo === "produtor") {
++        recusadas.push({ id: parecer.id, motivo: `${ator} produziu o bloqueio vigente de ${tarefa.id} e nao e o autor de ${parecer.id}; aguarda ator distinto ou o autor do parecer` });
++        continue;
++      }
+       const dirTarefa = path.resolve(PROJECT_ROOT, root, tarefa.id);
+-      const bateram = atoresQueBateram(dirTarefa, "bloqueada");
++      const bateram = atoresQueBateram(dirTarefa, "bloqueada", CHAVE_TENTATIVA_PARECER);
+       if (bateram.size >= ATORES_ANTES_DE_ESCALAR) {
+         recusadas.push({ id: parecer.id, motivo: `${[...bateram].join(", ")} receberam ${tarefa.id} sem que o parecer fechasse; sai do degrau para nao esfomear a fila` });
+         continue;
+@@ -1067,7 +1099,20 @@ function pareceresQueTravam(root, ator, recusadas, candidatas, mapaPareceres, ra
+   return saida.sort((a, b) => String(a.tarefa.atualizado_em).localeCompare(String(b.tarefa.atualizado_em)));
+ }
+ 
+-function servirParecerQueTrava(root, ator, recusadas, { tarefa, parecer, autor }) {
++// T-189 (OP-581 achado 3): o que fica de pe DEPOIS de fechar este parecer. Espelha a regra de `causaDoBloqueio.caiu`
++// (OP do ultimo bloqueio fechada, nenhuma causa anterior viva, nenhum parecer bloqueante aberto) com este parecer
++// ja tirado da conta. Lista vazia = fechar derruba a causa, e so entao a ordem pode prometer a cadeia.
++function paredesAposFechar(causa, parecer) {
++  if (!causa.oportunidade) return ["sem oportunidade registrada no evento de bloqueio: nao ha causa a que o fechamento possa dar baixa"];
++  const paredes = [];
++  if (!causa.ultima_fechou) paredes.push(`${causa.oportunidade} esta ${causa.estado || "em estado desconhecido"}`);
++  for (const c of causa.anteriores_vivas || []) paredes.push(`${c.id} (causa anterior de bloqueio) esta ${c.estado || "nao localizada"}`);
++  for (const outro of (causa.pareceres_bloqueantes || []).filter((a) => a !== parecer.arquivo)) paredes.push(`${outro} (outro parecer bloqueante) segue aberta`);
++  return paredes;
++}
++
++function servirParecerQueTrava(root, ator, recusadas, { tarefa, parecer, autor }, mapaPareceres = null) {
++  const paredes = paredesAposFechar(causaDoBloqueio(root, tarefa.id, mapaPareceres), parecer);
+   const resultado = {
+     ordem: {
+       tarefa: tarefa.id,
+@@ -1081,7 +1126,12 @@ function servirParecerQueTrava(root, ator, recusadas, { tarefa, parecer, autor }
+       parecer: parecer.arquivo,
+       parecer_id: parecer.id,
+       parecer_autor: autor,
+-      porque: `${parecer.id} esta 'aberta' e 'bloqueante' contra ${tarefa.id}, e enquanto estiver a tarefa nao sai de 'bloqueada' — o portao PARECER_BLOQUEANTE_ABERTO a barra em 'em_conformidade'. O ato e SEU e tem duas portas, nao tres: 'node research/ferramentas/revisao-critica.js resolver --arquivo ${parecer.arquivo} --ator ${ator} --motivo "<o que mudou no mundo>"' quando o achado caiu, ou '... retirar --arquivo ${parecer.arquivo} --ator ${ator} --motivo "<por que o achado nao procede>"' quando ele nao procede. Nao reabra a tarefa: fechado o parecer, a causa cai e a faixa seguinte a serve ao diretor na rodada seguinte.`,
++      chave_tentativa: CHAVE_TENTATIVA_PARECER,
++      fechar_derruba_a_causa: paredes.length === 0,
++      paredes_apos_fechar: paredes,
++      porque: `${parecer.id} esta 'aberta' e 'bloqueante' contra ${tarefa.id}, e enquanto estiver a tarefa nao sai de 'bloqueada' — o portao PARECER_BLOQUEANTE_ABERTO a barra em 'em_conformidade'. O ato e SEU e tem duas portas, nao tres: 'node research/ferramentas/revisao-critica.js resolver --arquivo ${parecer.arquivo} --ator ${ator} --motivo "<o que mudou no mundo>"' quando o achado caiu, ou '... retirar --arquivo ${parecer.arquivo} --ator ${ator} --motivo "<por que o achado nao procede>"' quando ele nao procede. ${paredes.length === 0
++        ? `Nao reabra a tarefa: fechado o parecer, a causa cai e a faixa seguinte a serve ao diretor na rodada seguinte.`
++        : `Fechar o parecer NAO derruba a causa deste bloqueio: ${paredes.join("; ")}. Depois de fechar, ${tarefa.id} continua em 'bloqueada' e o que sobra e decisao do diretor, nao sua: nao reabra a tarefa.`}`,
+       ator,
+     },
+     recusadas,
+@@ -1260,7 +1310,7 @@ function selecionar(root, ator, options = {}) {
+       // Depois dos quatro degraus de julgamento e das duas retomadas de lease, porque julgamento
+       // NOVO tem precedencia sobre fechamento de julgamento velho (criterio (b) de OP-566).
+       const travando = pareceresQueTravam(root, ator, recusadas, todas, pareceresDaRodada(), path.resolve(PROJECT_ROOT, root, "..", ".."));
+-      if (travando.length) return servirParecerQueTrava(root, ator, recusadas, travando[0]);
++      if (travando.length) return servirParecerQueTrava(root, ator, recusadas, travando[0], pareceresDaRodada());
+       // Z-042, FOME: a ordem de bloqueio nao pega lease, nao muda estado e nao grava recusa —
+       // nada expira e nada escala. Enquanto a faixa era o degrau 12 isso custava zero, porque
+       // nada ficava atras dela; em 7 ela tem a fila de montagem inteira atras, e 8 rodadas
+@@ -1847,8 +1897,10 @@ async function despertar(options = {}) {
+       // transicao continua registrada; escalada por esgotamento, que ja traz os barrados,
+       // nao duplica telemetria.
+       if (ordem.tipo_ordem !== "escalada_esgotamento") {
++        // T-189: a ordem de parecer grava a chave propria e NAO a assinatura (nao conta para a faixa 13).
+         registrarTentativa(path.resolve(PROJECT_ROOT, root, ordem.tarefa), ator, ordem.estado_atual,
+-          ordem.estado_atual === "bloqueada" ? { bloqueio: assinaturaDaOrdem(ordem) } : null);
++          ordem.chave_tentativa ? { chave_tentativa: ordem.chave_tentativa }
++            : ordem.estado_atual === "bloqueada" ? { bloqueio: assinaturaDaOrdem(ordem) } : null);
+       }
+       break;
+     }
+diff --git a/research/governanca/FLUXO.md b/research/governanca/FLUXO.md
+index 11ed392c..dce68ea3 100644
+--- a/research/governanca/FLUXO.md
++++ b/research/governanca/FLUXO.md
+@@ -152,13 +152,21 @@ antes de mexer aqui):
+ 
+ Por que a ordem é esta: fechar o que já foi pago vem antes de abrir frente nova. A zeladoria vem
+ primeiro porque é a única fila que termina em zero toda rodada. O degrau 7 só serve parecer que
+-**trava** tarefa viva, e o crítico não reabre nada — fechado o parecer, a causa cai e o 8 serve
+-o diretor. **Causa caída** exige as três: a oportunidade do último bloqueio está `encerrada`,
++**trava** tarefa viva, e o crítico não reabre nada — fechado o parecer, o 8 serve o diretor **se** a
++causa cai (`T-189`: a ordem de parecer traz `fechar_derruba_a_causa` e `paredes_apos_fechar`, e só promete a cadeia quando
++nada mais segura a tarefa; quando sobra parede, a decisão é do diretor pela faixa de causa viva, a 13). **Causa caída** exige as três: a oportunidade do último bloqueio está `encerrada`,
+ `recusada` ou `arquivada`; nenhuma causa anterior segue viva; e nenhum parecer `bloqueante` segue `aberta`
+ contra a tarefa. Nas faixas 8 e 13, quem produziu o bloqueio não decide o próprio reescopo, e tarefa congelada por
+ `OP-378` não é servida (`bloqueadasElegiveis`). Os degraus 7 e 8 cedem depois de `ATORES_ANTES_DE_ESCALAR` (2) atores distintos
+ receberem a pasta sem que ela ande. Quem escreveu o parecer pode fechá-lo; quem executou a
+ entrega julgada, não.
++O degrau 7 herda os dois filtros de `bloqueadasElegiveis` (`T-189`): tarefa congelada por `OP-378` não é servida, e quem
++produziu o bloqueio vigente não fecha o parecer da tarefa que bloqueou — exceto o **autor do parecer**, que a regra
++acima já autoriza. Os contadores são independentes: a ordem de parecer grava a tentativa com `chave_tentativa:
++bloqueada:parecer` (o `estado_atual` segue `bloqueada`) e o freio do parecer lê só essa chave; o da faixa 8 lê as linhas
++sem chave e o da faixa 13 a assinatura do bloqueio. O teto de `ATORES_ANTES_DE_ESCALAR` vale **por pasta e por degrau**:
++a mesma pasta pode ser servida até duas vezes no 7 e mais duas no 13 antes de ceder nos dois. Linhas gravadas antes de
++`T-189` não têm chave e contam no orçamento do diretor.
+ 
+ **O degrau 13 também cede (`T-331`, `OP-1096`).** Tarefa `bloqueada` de causa viva que `ATORES_ANTES_DE_ESCALAR`
+ (2) diretores distintos já receberam **sem fato novo** sai do degrau e fica nomeada em `recusadas`; a rodada segue
+diff --git a/research/testes/operacao.test.js b/research/testes/operacao.test.js
+index 14d2421f..39aa0b79 100644
+--- a/research/testes/operacao.test.js
++++ b/research/testes/operacao.test.js
+@@ -1942,6 +1942,175 @@ test("T-331/OP-1096: linha de tentativa anterior ao campo 'bloqueio' nao conta p
+   assert.equal((await despertar({ root, ator: "diretor-g4" })).ordem.tarefa, "T-998", "assinatura nova, nenhuma visita com ela");
+ });
+ 
++// T-189 (OP-581, achados 1 a 4; OP-850, OP-851): os contadores do parecer (faixa 7) e do diretor (faixas 8 e 13)
++// moravam na mesma chave `bloqueada`. A ordem do parecer grava a tentativa com `chave_tentativa: "bloqueada:parecer"`
++// (estado_atual segue "bloqueada"), e cada freio le so as linhas da propria chave.
++function escreverParecerBloqueante(raiz, alvo, ator = "critico-autor") {
++  const revisoes = path.join(raiz, "research", "revisoes");
++  fs.mkdirSync(revisoes, { recursive: true });
++  const arquivo = path.join(revisoes, `RC-${alvo}-achado.md`);
++  fs.writeFileSync(arquivo, `---\nid: RC-${alvo}\ntipo_documento: avaliacao.revisao_critica\nalvo_entidade: ${alvo}\nseveridade: bloqueante\nestado: aberta\nator: ${ator}\n---\n\n# RC-${alvo}\n`);
++  return arquivo;
++}
++function fecharParecerParaTeste(arquivo) {
++  fs.writeFileSync(arquivo, fs.readFileSync(arquivo, "utf8").replace("estado: aberta", "estado: resolvida"));
++}
++function linhasDeTentativa(root, id) {
++  return fs.readFileSync(path.join(root, id, "tentativas.jsonl"), "utf8").trim().split(/\r?\n/).map((l) => JSON.parse(l));
++}
++
++test("T-189 (a): visitas de diretor nao consomem o freio do parecer, e a ordem do parecer grava chave propria sem 'bloqueio'", async (t) => {
++  const raiz = temporaryRoot(t), root = path.join(raiz, "research", "tarefas");
++  const oportunidades = path.join(raiz, "research", "oportunidades");
++  fs.mkdirSync(oportunidades, { recursive: true });
++  escreverOportunidade(oportunidades, "OP-1891", "aberta");
++  await bloquearParaTeste(root, "T-891", "montador-a1", "OP-1891", "2026-12-01T10:00:00.000Z");
++  const parecer = escreverParecerBloqueante(raiz, "T-891");
++
++  // Dois diretores visitam a faixa 13? Nao: a faixa 7 vem ANTES e serve o parecer ao critico. Para os diretores
++  // visitarem a pasta primeiro, o parecer entra depois (fato novo para a faixa 13 tambem).
++  fs.rmSync(parecer);
++  for (const a of ["diretor-a1", "diretor-a2"]) assert.equal((await despertar({ root, ator: a, reservar: true })).ordem.tarefa, "T-891");
++  escreverParecerBloqueante(raiz, "T-891");
++
++  // Antes de T-189 as duas linhas de diretor armavam o freio do parecer: o critico nunca o recebia.
++  const c1 = await despertar({ root, ator: "critico-a1", reservar: true });
++  assert.equal(c1.ordem?.papel, "revisor-critico", `diretores nao consomem o orcamento do parecer: ${JSON.stringify(c1.ordem)} ${JSON.stringify(c1.recusadas)}`);
++  assert.equal(c1.ordem.estado_atual, "bloqueada", "estado_atual continua o estado da tarefa");
++  assert.equal(c1.ordem.chave_tentativa, "bloqueada:parecer");
++  const ultima = linhasDeTentativa(root, "T-891").pop();
++  assert.equal(ultima.ator, "critico-a1");
++  assert.equal(ultima.estado, "bloqueada", "a visita continua sendo a de bloqueada");
++  assert.equal(ultima.chave_tentativa, "bloqueada:parecer");
++  assert.equal(ultima.bloqueio, undefined, "a linha do parecer nao leva assinatura de bloqueio: nao conta para a faixa 13");
++  const c2 = await despertar({ root, ator: "critico-a2", reservar: true });
++  assert.equal(c2.ordem?.papel, "revisor-critico", "o segundo critico ainda alcanca o parecer");
++  // Freio do parecer armado por DOIS CRITICOS, e so por eles.
++  const c3 = await despertar({ root, ator: "critico-a3" });
++  assert.notEqual(c3.ordem?.papel, "revisor-critico");
++  assert.ok(c3.recusadas.some((x) => x.id === "RC-T-891" && /critico-a1, critico-a2/.test(x.motivo)), JSON.stringify(c3.recusadas));
++});
++
++test("T-189 (a): as ordens de parecer nao consomem o freio da faixa 13 e o da faixa 13 nao consome o do parecer", async (t) => {
++  const raiz = temporaryRoot(t), root = path.join(raiz, "research", "tarefas");
++  const oportunidades = path.join(raiz, "research", "oportunidades");
++  fs.mkdirSync(oportunidades, { recursive: true });
++  escreverOportunidade(oportunidades, "OP-1892", "aberta");
++  await bloquearParaTeste(root, "T-892", "montador-a2", "OP-1892", "2026-12-01T10:00:00.000Z");
++  escreverParecerBloqueante(raiz, "T-892");
++
++  for (const a of ["critico-b1", "critico-b2"]) assert.equal((await despertar({ root, ator: a, reservar: true })).ordem.papel, "revisor-critico");
++  // Cedido o parecer, a faixa 13 serve a pasta a DOIS diretores, inteiros: as duas visitas de critico nao contam para ela.
++  for (const a of ["diretor-b1", "diretor-b2"]) {
++    const r = await despertar({ root, ator: a, reservar: true });
++    assert.equal(r.ordem?.tarefa, "T-892", `${a}: a faixa 13 ainda nao foi consumida pelos criticos`);
++    assert.equal(r.ordem.papel, "diretor");
++    assert.deepEqual(r.ordem.pareceres_sem_critico_elegivel, ["research/revisoes/RC-T-892-achado.md"], "e o aviso do freio do parecer nomeia o parecer");
++  }
++  // O terceiro diretor cede pelo freio proprio da faixa 13 (T-331), nao pelo do parecer.
++  const r3 = await despertar({ root, ator: "diretor-b3" });
++  assert.notEqual(r3.ordem?.tarefa, "T-892");
++  assert.ok(r3.recusadas.some((x) => x.id === "T-892" && /diretor-b1, diretor-b2/.test(x.motivo) && /nada mudou/.test(x.motivo)), JSON.stringify(r3.recusadas));
++});
++
++test("T-189 (a): fechado o parecer, a faixa 8 serve a tarefa de causa caida ao diretor mesmo depois de dois criticos", async (t) => {
++  // OP-581 achado 2: os dois criticos queimavam a cota da faixa 8 e a tarefa ficava orfa (a 8 a recusava e a 13 so serve causa viva).
++  const raiz = temporaryRoot(t), root = path.join(raiz, "research", "tarefas");
++  const oportunidades = path.join(raiz, "research", "oportunidades");
++  fs.mkdirSync(oportunidades, { recursive: true });
++  escreverOportunidade(oportunidades, "OP-1893", "encerrada");
++  await bloquearParaTeste(root, "T-893", "montador-a3", "OP-1893", "2026-12-01T10:00:00.000Z");
++  const parecer = escreverParecerBloqueante(raiz, "T-893");
++  for (const a of ["critico-c1", "critico-c2"]) assert.equal((await despertar({ root, ator: a, reservar: true })).ordem.papel, "revisor-critico");
++  fecharParecerParaTeste(parecer);
++  const r = await despertar({ root, ator: "diretor-c1" });
++  assert.equal(r.ordem?.tarefa, "T-893", `a faixa 8 serve o diretor: ${JSON.stringify(r.ordem)} ${JSON.stringify(r.recusadas)}`);
++  assert.equal(r.ordem.papel, "diretor");
++  assert.equal(r.ordem.bloqueio_caiu, true);
++});
++
++test("T-189 (c): a ordem do parecer so promete que a causa cai quando ela cai de fato, e nomeia o que fica de pe", async (t) => {
++  // OP-581 achado 3: a frase fixa era falsa em 9 de 13 bloqueadas reais.
++  const raiz = temporaryRoot(t), root = path.join(raiz, "research", "tarefas");
++  const oportunidades = path.join(raiz, "research", "oportunidades");
++  fs.mkdirSync(oportunidades, { recursive: true });
++  escreverOportunidade(oportunidades, "OP-1894", "aberta");
++  escreverOportunidade(oportunidades, "OP-1895", "encerrada");
++  escreverOportunidade(oportunidades, "OP-1896", "aceita");
++  await bloquearParaTeste(root, "T-894", "montador-d1", "OP-1894", "2026-12-01T10:00:00.000Z");
++  await bloquearParaTeste(root, "T-895", "montador-d2", "OP-1895", "2026-12-01T11:00:00.000Z");
++  escreverParecerBloqueante(raiz, "T-894");
++  escreverParecerBloqueante(raiz, "T-895");
++
++  const viva = await despertar({ root, ator: "critico-d1" });
++  assert.equal(viva.ordem.tarefa, "T-894");
++  assert.equal(viva.ordem.fechar_derruba_a_causa, false);
++  assert.doesNotMatch(viva.ordem.porque, /fechado o parecer, a causa cai/);
++  assert.match(viva.ordem.porque, /OP-1894/, "nomeia a parede que sobra");
++  assert.match(viva.ordem.porque, /NAO/, "diz que fechar nao reabre a tarefa");
++  assert.deepEqual(viva.ordem.paredes_apos_fechar.map((p) => p.replace(/\s.*$/, "")), ["OP-1894"]);
++
++  // CONTROLE: OP encerrada, nenhuma causa anterior viva e nenhum outro parecer bloqueante -> a promessa e verdadeira e fica.
++  const fecha = await despertar({ root, ator: "critico-d2", tarefa: undefined, excluirTarefas: ["T-894"] });
++  assert.equal(fecha.ordem.tarefa, "T-895");
++  assert.equal(fecha.ordem.fechar_derruba_a_causa, true);
++  assert.deepEqual(fecha.ordem.paredes_apos_fechar, []);
++  assert.match(fecha.ordem.porque, /fechado o parecer, a causa cai/);
++
++  // Segundo parecer bloqueante contra a mesma tarefa: fechar UM nao derruba a causa.
++  const revisoes = path.join(raiz, "research", "revisoes");
++  fs.writeFileSync(path.join(revisoes, "RC-T-895-outro.md"), "---\nid: RC-T-895-B\ntipo_documento: avaliacao.revisao_critica\nalvo_entidade: T-895\nseveridade: bloqueante\nestado: aberta\nator: critico-autor\n---\n\n# RC-T-895-B\n");
++  const dois = await despertar({ root, ator: "critico-d3", excluirTarefas: ["T-894"] });
++  assert.equal(dois.ordem.tarefa, "T-895");
++  assert.equal(dois.ordem.fechar_derruba_a_causa, false, "outro parecer bloqueante aberto segura a causa");
++  assert.match(dois.ordem.porque, /RC-T-895/);
++});
++
++test("T-189 (d): o degrau do parecer herda OP-378 e 'produziu o bloqueio vigente'; o autor do parecer fica excecao, o executor segue recusado", async (t) => {
++  // OP-581 achado 4: a tarefa congelada por OP-378 era servida ao critico.
++  const raiz = temporaryRoot(t), root = path.join(raiz, "research", "tarefas");
++  const oportunidades = path.join(raiz, "research", "oportunidades");
++  fs.mkdirSync(oportunidades, { recursive: true });
++  escreverOportunidade(oportunidades, "OP-378", "aceita");
++  escreverOportunidade(oportunidades, "OP-1897", "encerrada");
++  // Congelada por OP-378.
++  await bloquearParaTeste(root, "T-896", "montador-e1", "OP-378", "2026-12-01T10:00:00.000Z");
++  escreverParecerBloqueante(raiz, "T-896");
++  const congelada = await despertar({ root, ator: "critico-e1" });
++  assert.notEqual(congelada.ordem?.parecer_id, "RC-T-896", `OP-378: o parecer nao e servido: ${JSON.stringify(congelada.ordem)}`);
++  assert.ok(congelada.recusadas.some((x) => /OP-378/.test(x.motivo)), JSON.stringify(congelada.recusadas));
++
++  // Bloqueio produzido por um ator que NAO executou nem escreveu o parecer: ele nao fecha o parecer da tarefa que ele bloqueou.
++  await createTask(root, { id: "T-897", title: "Bloqueada por terceiro", role: "agente-cientifico", objective: "teste", instructions: "teste", morte: "falha se o filtro nao for herdado" });
++  await transitionTask(root, "T-897", "contexto_pendente");
++  await transitionTask(root, "T-897", "montando_contexto", { ator: "montador-e2" });
++  await transitionTask(root, "T-897", "bloqueada", { ator: "bloqueador-e", reason: "causa medida", oportunidade: "OP-1897", at: "2026-12-01T11:00:00.000Z" });
++  escreverParecerBloqueante(raiz, "T-897", "critico-autor");
++  const barrado = await despertar({ root, ator: "bloqueador-e", excluirTarefas: ["T-896"] });
++  assert.notEqual(barrado.ordem?.parecer_id, "RC-T-897", `quem produziu o bloqueio nao fecha o parecer: ${JSON.stringify(barrado.ordem)}`);
++  assert.ok(barrado.recusadas.some((x) => /bloqueador-e/.test(x.motivo) && /bloqueio/.test(x.motivo)), JSON.stringify(barrado.recusadas));
++  // CONTROLE (separacao de OP-566, ja existia): o executor da ENTREGA julgada continua recusado. `ator_montagem_em_curso` nao
++  // serve de controle aqui (so existe em montando_contexto e a tarefa esta bloqueada: OP-852 ponto 5), entao o executor vem de uma entrega.
++  await entregar(root, "T-899", "Entrega bloqueada pelo rito", "executor-e5");
++  await transitionTask(root, "T-899", "em_revisao", { ator: "critico-autor" });
++  await transitionTask(root, "T-899", "bloqueada", { ator: "critico-autor", reason: "parecer bloqueante", oportunidade: "OP-1897", at: "2026-12-01T13:00:00.000Z" });
++  escreverParecerBloqueante(raiz, "T-899", "critico-autor");
++  const exec = await despertar({ root, ator: "executor-e5", excluirTarefas: ["T-896", "T-897", "T-898"] });
++  assert.notEqual(exec.ordem?.parecer_id, "RC-T-899", JSON.stringify(exec.ordem));
++  assert.ok(exec.recusadas.some((x) => /executor-e5 executou T-899/.test(x.motivo)), JSON.stringify(exec.recusadas));
++  // Um terceiro critico recebe.
++  assert.equal((await despertar({ root, ator: "critico-e3", excluirTarefas: ["T-896", "T-899"] })).ordem.parecer_id, "RC-T-897");
++
++  // EXCECAO escrita: o autor do parecer que tambem produziu o bloqueio (bloqueio pelo rito) pode fecha-lo.
++  await createTask(root, { id: "T-898", title: "Bloqueada pelo autor", role: "agente-cientifico", objective: "teste", instructions: "teste", morte: "falha se a excecao do autor sumir" });
++  await transitionTask(root, "T-898", "contexto_pendente");
++  await transitionTask(root, "T-898", "montando_contexto", { ator: "montador-e4" });
++  await transitionTask(root, "T-898", "bloqueada", { ator: "critico-autor", reason: "causa medida", oportunidade: "OP-1897", at: "2026-12-01T12:00:00.000Z" });
++  escreverParecerBloqueante(raiz, "T-898", "critico-autor");
++  const autor = await despertar({ root, ator: "critico-autor", excluirTarefas: ["T-896", "T-897", "T-899"] });
++  assert.equal(autor.ordem?.parecer_id, "RC-T-898", `o autor do parecer fecha o proprio parecer: ${JSON.stringify(autor.ordem)} ${JSON.stringify(autor.recusadas)}`);
++});
++
+ test("Z-042: modo vinculado nao recebe ordem de bloqueio pela faixa 7", async (t) => {
+   // A guarda de OP-475 protege o rodape, e a faixa 7 mora DENTRO do laco, antes dela. Sem a
+   // guarda propria, um subator cunhado para um degrau especifico recebia ordem de diretor.

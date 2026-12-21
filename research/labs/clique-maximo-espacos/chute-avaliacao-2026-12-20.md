@@ -84,3 +84,39 @@ O raio 5 (F_5 entre 201 e 297 vértices) bateu o corte em todos os casos em que 
   K, com raio r fechado, proíbe todo conjunto que divida mais de |K| − r − 1 vértices com ele. Somando as proibições
   de vários cliques, sobra menos espaço onde um clique de 58 pode estar. Isto é uma forma de "avaliação" do conjunto
   de chutes, e não do chute isolado, e precisa de busca de precedente antes.
+
+## 4. A poda por cliques achados, medida antes de implementar (2026-12-21)
+
+Pedido do Guilherme: "Sim, seguir" para a proposta da §3.
+
+**Precedente.** Busca estendida e busca normal, em 2026-12-21:
+
+- não achei poda exata que exclua a vizinhança de cliques já achados `[NÃO LIDO — só resultados de busca]`;
+- o mais próximo é a barreira de sobreposição (OGP): cliques grandes de G(n,1/2) se sobrepõem pouco ou muito, nunca
+  no meio (Gamarnik, PNAS 2021, arXiv:2109.14409) `[NÃO LIDO — só resultado de busca]`;
+- Marino e Parisi, arXiv:2209.04824, estudam a OGP do clique em n finito. Pelo resultado de busca, dizem que retrocesso
+  simples passa um pouco do limite da OGP `[NÃO LIDO — só resultado de busca]`. **É a próxima leitura.**
+
+**Medição.** `node experimentos/perfil-sobreposicao.js` (saída em `experimentos/perfil-sobreposicao.saida.txt`).
+Para um k-clique K fixo, E_s = C(k,s)·C(n−k,k+1−s)·p^(C(k+1,2)−C(s,2)) é o número esperado de (k+1)-cliques que dividem
+s vértices com K.
+
+| instância | log₁₀ E total | s mais provável | log₁₀ E em s = k − 4 | fração que o raio 4 exclui |
+|---|---|---|---|---|
+| C500.9 (k = 57) | 7.24 | 44 | 4.22 | 1.18e-3 |
+| C1000.9 (k = 68) | 6.14 | 57 | 3.74 | 5.20e-3 |
+
+**Duas leituras.**
+
+1. **A poda tira pouco**, mesmo tomando a conta ao pé da letra: menos de 1% do esperado está no raio 4. Somar vários
+   cliques achados não muda a ordem de grandeza enquanto forem poucos. `[juízo]` Não vale implementar como poda.
+2. **A conta é inútil perto de um clique conhecido.** Ela prevê 10^4.22 cliques de 58 com sobreposição 53 em C500.9,
+   e o exato da §2 provou que há **zero**. O primeiro momento condicionado a K ser clique é dominado por grafos raros,
+   em que muitos subconjuntos de K têm vizinhança comum grande ao mesmo tempo; no grafo típico isso não acontece.
+   `[hipótese]` A mesma fraqueza pode valer para a conta incondicional da nota de 2026-12-10 §3 ("dezenas de 58
+   esperados"): em n = 500 e p = 0.9 ninguém garante que o segundo momento concentre. **A hipótese de que o chão de
+   C500.9 está um abaixo do ω fica enfraquecida**, não refutada.
+
+**O que isto muda na linha.** O "avaliar o chute" tem agora duas peças: a falta 1 (barata e heurística) e o raio
+fechado (exato e caro). Nenhuma das duas aponta onde está um clique maior. Pela OGP, ele estaria longe de tudo que a
+busca local acha, e o próximo passo é ler Marino-Parisi antes de qualquer experimento novo.

@@ -1,0 +1,56 @@
+{
+  "passos": [
+    {
+      "ator": "diretor-r1",
+      "tarefa": "T-801",
+      "papel": "diretor",
+      "recusadas": []
+    },
+    {
+      "ator": "diretor-r2",
+      "tarefa": "T-801",
+      "papel": "diretor",
+      "recusadas": []
+    },
+    {
+      "ator": "diretor-r3",
+      "tarefa": "T-801",
+      "papel": "diretor",
+      "recusadas": []
+    },
+    {
+      "ator": "diretor-r4",
+      "tarefa": "T-801",
+      "papel": "diretor",
+      "recusadas": []
+    },
+    {
+      "ator": "diretor-r5 (depois de OP-8001 aberta -> aceita)",
+      "tarefa": "T-801",
+      "papel": "diretor",
+      "recusadas": []
+    }
+  ],
+  "tentativas_T801": [
+    {
+      "ator": "diretor-r1",
+      "estado": "bloqueada"
+    },
+    {
+      "ator": "diretor-r2",
+      "estado": "bloqueada"
+    },
+    {
+      "ator": "diretor-r3",
+      "estado": "bloqueada"
+    },
+    {
+      "ator": "diretor-r4",
+      "estado": "bloqueada"
+    },
+    {
+      "ator": "diretor-r5",
+      "estado": "bloqueada"
+    }
+  ]
+}

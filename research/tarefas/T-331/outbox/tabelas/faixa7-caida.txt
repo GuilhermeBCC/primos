@@ -1,0 +1,30 @@
+[
+  {
+    "ator": "d1",
+    "tarefa": "T-811",
+    "titulo": "reabrir, cancelar ou decompor T-811, bloqueada por OP-8002 ja encerrada",
+    "recusadas": []
+  },
+  {
+    "ator": "d2",
+    "tarefa": "T-811",
+    "titulo": "reabrir, cancelar ou decompor T-811, bloqueada por OP-8002 ja encerrada",
+    "recusadas": []
+  },
+  {
+    "ator": "d3",
+    "tarefa": null,
+    "titulo": "dirigir LAB-CLIQUE-MAXIMO-ESPACOS: pesquisa aberta sem tarefa viva",
+    "recusadas": [
+      "d1, d2 receberam a faixa de bloqueio caido e a tarefa nao andou; sai da faixa para nao esfomear a fila e continua servivel no degrau de bloqueio"
+    ]
+  },
+  {
+    "ator": "d4",
+    "tarefa": null,
+    "titulo": "dirigir LAB-CLIQUE-MAXIMO-ESPACOS: pesquisa aberta sem tarefa viva",
+    "recusadas": [
+      "d1, d2 receberam a faixa de bloqueio caido e a tarefa nao andou; sai da faixa para nao esfomear a fila e continua servivel no degrau de bloqueio"
+    ]
+  }
+]

@@ -4,7 +4,7 @@ tipo_documento: governanca.protocolo
 estado_documental: ativo
 autoria: Guilherme Farias Lima
 criado_em: 2026-08-04
-atualizado_em: 2026-12-09
+atualizado_em: 2026-12-20
 ---
 
 # Fluxo de trabalho
@@ -159,6 +159,14 @@ contra a tarefa. Nas faixas 8 e 13, quem produziu o bloqueio não decide o próp
 `OP-378` não é servida (`bloqueadasElegiveis`). Os degraus 7 e 8 cedem depois de `ATORES_ANTES_DE_ESCALAR` (2) atores distintos
 receberem a pasta sem que ela ande. Quem escreveu o parecer pode fechá-lo; quem executou a
 entrega julgada, não.
+
+**O degrau 13 também cede (`T-331`, `OP-1096`).** Tarefa `bloqueada` de causa viva que `ATORES_ANTES_DE_ESCALAR`
+(2) diretores distintos já receberam **sem fato novo** sai do degrau e fica nomeada em `recusadas`; a rodada segue
+para os degraus de baixo. "Fato novo" é mudança na assinatura do bloqueio que a ferramenta grava em
+`tentativas.jsonl` a cada visita a `bloqueada` (campo `bloqueio`: a OP do último bloqueio e o estado dela, as causas
+anteriores ainda vivas e os pareceres bloqueantes abertos): quando ela muda, ou quando a tarefa anda, a tarefa volta
+ao degrau. A visita anterior ao campo (linha sem `bloqueio`) não conta. A tarefa não ganha estado nem tarefa nova:
+continua `bloqueada`, só deixa de ser servida a quem nada tem a decidir.
 
 ## 4. Ciclo da tarefa
 

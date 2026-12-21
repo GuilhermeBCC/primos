@@ -4,7 +4,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-04
-// atualizado_em: 2026-11-28
+// atualizado_em: 2026-12-20
 "use strict";
 
 const assert = require("node:assert/strict");
@@ -1871,10 +1871,75 @@ test("Z-056: armado o freio da faixa 7, a ordem do diretor nomeia o parecer e o 
     const passo = await despertar({ root: rootSP, ator: a, reservar: true });
     assert.equal(passo.ordem.tarefa, "T-992", `${a} recebe a bloqueada de causa viva`);
   }
+  // T-331: a faixa 13 ganhou freio por visita sem efeito, entao o terceiro ator com a MESMA
+  // assinatura de bloqueio nao recebe mais T-992 (teste proprio abaixo). O controle precisa do
+  // terceiro servido com a contagem de Z-056 intacta (dois atores na visita), e isso se obtem com
+  // fato novo: a OP de bloqueio anda de 'aberta' para 'aceita' e continua VIVA.
+  escreverOportunidade(opsSP, "OP-9702", "aceita");
   const limpa = await despertar({ root: rootSP, ator: "diretor-w3" });
-  assert.equal(limpa.ordem.tarefa, "T-992", "a faixa 13 nao tem freio: a tarefa continua servida");
+  assert.equal(limpa.ordem.tarefa, "T-992", "com fato novo a tarefa volta a ser servida, e a contagem de Z-056 segue em dois atores");
   assert.deepEqual(limpa.ordem.pareceres_sem_critico_elegivel, [], "sem parecer, nao ha freio a denunciar");
   assert.doesNotMatch(limpa.ordem.porque, /ATENCAO/, "e a frase nao aparece");
+});
+
+test("T-331/OP-1096: bloqueada de causa viva visitada por ATORES_ANTES_DE_ESCALAR diretores sem fato novo sai da faixa, e volta com fato novo", async (t) => {
+  // Medido em T-220 (research/tarefas/T-220/tentativas.jsonl): doze diretores ineditos receberam a
+  // mesma pasta por OP-849 enquanto as tarefas abaixo dela na escada nao eram servidas. A faixa 13
+  // servia bloqueadas[0] sem nenhum freio por visita sem efeito.
+  const raiz = temporaryRoot(t), root = path.join(raiz, "research", "tarefas");
+  const oportunidades = path.join(raiz, "research", "oportunidades");
+  fs.mkdirSync(oportunidades, { recursive: true });
+  escreverOportunidade(oportunidades, "OP-9601", "aberta");
+  escreverOportunidade(oportunidades, "OP-9602", "aberta");
+  // T-996 e a mais antiga: sem freio, bloqueadas[0] a serviria a todos. T-997 e a que ela esfomeia.
+  await bloquearParaTeste(root, "T-996", "montador-t331a", "OP-9601", "2026-12-01T10:00:00.000Z");
+  await bloquearParaTeste(root, "T-997", "montador-t331b", "OP-9602", "2026-12-01T11:00:00.000Z");
+
+  const bateu = async (ator) => despertar({ root, ator, reservar: true });
+  assert.equal((await bateu("diretor-f1")).ordem.tarefa, "T-996", "primeira visita: a mais antiga");
+  assert.equal((await bateu("diretor-f2")).ordem.tarefa, "T-996", "segunda visita ainda confirma (ATORES_ANTES_DE_ESCALAR = 2)");
+
+  // Terceiro e quarto atores ineditos: T-996 sai da faixa, nomeada em recusadas, e a fila anda.
+  for (const a of ["diretor-f3", "diretor-f4"]) {
+    const r = await despertar({ root, ator: a });
+    assert.notEqual(r.ordem?.tarefa, "T-996", `${a}: a faixa nao serve mais a pasta sem fato novo`);
+    assert.ok(r.recusadas.some((x) => x.id === "T-996" && /diretor-f1, diretor-f2/.test(x.motivo) && /nada mudou/.test(x.motivo)),
+      `a recusa nomeia a pasta, quem visitou e o motivo: ${JSON.stringify(r.recusadas)}`);
+  }
+  assert.equal((await bateu("diretor-f3")).ordem.tarefa, "T-997", "a tarefa de baixo deixa de ser esfomeada");
+
+  // A telemetria carrega a assinatura do bloqueio.
+  const linhas = fs.readFileSync(path.join(root, "T-996", "tentativas.jsonl"), "utf8").trim().split(/\r?\n/).map((l) => JSON.parse(l));
+  assert.ok(linhas.every((l) => l.estado === "bloqueada" && /^op=OP-9601;estado=aberta;/.test(l.bloqueio)), JSON.stringify(linhas));
+
+  // Fato novo 1: a OP de bloqueio anda (aberta -> aceita) e continua viva. A tarefa volta, e o freio rearma sobre a assinatura nova.
+  escreverOportunidade(oportunidades, "OP-9601", "aceita");
+  assert.equal((await bateu("diretor-f5")).ordem.tarefa, "T-996", "fato novo: a visita deixa de ser sem efeito");
+  assert.equal((await bateu("diretor-f6")).ordem.tarefa, "T-996", "segunda visita da assinatura nova");
+  const r7 = await despertar({ root, ator: "diretor-f7" });
+  assert.notEqual(r7.ordem?.tarefa, "T-996", "rearmou: dois atores na assinatura nova");
+  assert.ok(r7.recusadas.some((x) => x.id === "T-996" && /diretor-f5, diretor-f6/.test(x.motivo)), JSON.stringify(r7.recusadas));
+
+});
+
+test("T-331/OP-1096: linha de tentativa anterior ao campo 'bloqueio' nao conta para o freio, e linha de outra assinatura tambem nao", async (t) => {
+  // Sem a assinatura nao ha como saber o que prendia a tarefa na hora da visita, e contar a linha
+  // como 'mesma assinatura' apagaria a condicao de retorno que o freio promete.
+  const raiz = temporaryRoot(t), root = path.join(raiz, "research", "tarefas");
+  const oportunidades = path.join(raiz, "research", "oportunidades");
+  fs.mkdirSync(oportunidades, { recursive: true });
+  escreverOportunidade(oportunidades, "OP-9611", "aberta");
+  await bloquearParaTeste(root, "T-998", "montador-t331c", "OP-9611", "2026-12-01T10:00:00.000Z");
+  const arquivo = path.join(root, "T-998", "tentativas.jsonl");
+  fs.writeFileSync(arquivo, ["a", "b", "c"].map((x) => JSON.stringify({ ator: `legado-${x}`, estado: "bloqueada" })).join("\n") + "\n");
+  assert.equal((await despertar({ root, ator: "diretor-g1", reservar: true })).ordem.tarefa, "T-998", "legado nao freia");
+  assert.equal((await despertar({ root, ator: "diretor-g2", reservar: true })).ordem.tarefa, "T-998");
+  assert.notEqual((await despertar({ root, ator: "diretor-g3" })).ordem?.tarefa, "T-998", "dois atores com assinatura freiam, os legados nao contaram");
+
+  // Linha de assinatura diferente da vigente nao conta.
+  fs.appendFileSync(arquivo, JSON.stringify({ ator: "diretor-g9", estado: "bloqueada", bloqueio: "op=OP-9611;estado=outra;vivas=;pareceres=" }) + "\n");
+  escreverOportunidade(oportunidades, "OP-9611", "em_tarefa");
+  assert.equal((await despertar({ root, ator: "diretor-g4" })).ordem.tarefa, "T-998", "assinatura nova, nenhuma visita com ela");
 });
 
 test("Z-042: modo vinculado nao recebe ordem de bloqueio pela faixa 7", async (t) => {

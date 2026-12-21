@@ -5,7 +5,7 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: residuo-de-conserto
-estado: aberta
+estado: em_tarefa
 origem: Z-120
 papel_alvo: diretor
 criado_em: 2026-12-20
@@ -39,5 +39,7 @@ Morre se, reproduzida a corrida em raiz sintetica com 3 atores ineditos sobre um
 Lido (sem comando de ausencia): `OP-581` e `OP-632` tratam o mesmo desenho; `OP-632` e `aceita` e a propria morte dela declara quando vira duplicata de `OP-626`. Busca por abertas com "degrau 13|bloqueada...freio" achou `OP-632` entre outras; nao ha OP aberta especifica da faixa de bloqueada de causa viva por visita sem efeito. Diretor decide se funde em `OP-632`.
 
 ## Decisão
+
+**Aceita pelo planejador em 2026-12-20 por `sub-wf1220op-1`.** Encaminhada para `T-331`.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->

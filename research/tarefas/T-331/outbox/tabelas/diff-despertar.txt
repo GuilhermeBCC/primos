@@ -1,0 +1,234 @@
+diff --git a/research/ferramentas/despertar.js b/research/ferramentas/despertar.js
+index 5c72bf03..8cc646b4 100644
+--- a/research/ferramentas/despertar.js
++++ b/research/ferramentas/despertar.js
+@@ -5,7 +5,7 @@
+ // estado_documental: ativo
+ // autoria: Guilherme Farias Lima
+ // criado_em: 2026-08-11
+-// atualizado_em: 2026-12-09
++// atualizado_em: 2026-12-20
+ "use strict";
+ 
+ // Ponto de entrada do fluxo. Responde a UMA pergunta: "acordei — o que eu faco agora?"
+@@ -414,10 +414,16 @@ const arquivoTentativas = (dir) => path.join(dir, "tentativas.jsonl");
+ 
+ // Tentativa e "recebi esta ordem e o estado nao mudou". Fica no diretorio da tarefa, fora da
+ // cadeia de eventos de proposito: evento e ato, e receber ordem sem conseguir agir nao e ato.
+-function registrarTentativa(dir, ator, estado) {
++//
++// T-331 (OP-1096): a visita a uma tarefa `bloqueada` grava tambem `bloqueio`, a ASSINATURA do que a
++// prende no momento da ordem (`assinaturaDoBloqueio`). E o que deixa o freio da faixa de causa viva
++// distinguir "visita sem efeito" de "o mundo mudou desde a ultima visita": as linhas antigas guardavam so
++// `ator` e `estado`, e a OP de bloqueio nao deixava rastro. Campo extra e aditivo: leitor que o ignora
++// (`atoresQueBateram`, `atoresBarrados`) le a mesma linha de antes.
++function registrarTentativa(dir, ator, estado, extra = null) {
+   try {
+     fs.mkdirSync(dir, { recursive: true });
+-    fs.appendFileSync(arquivoTentativas(dir), `${JSON.stringify({ ator, estado })}\n`, "utf8");
++    fs.appendFileSync(arquivoTentativas(dir), `${JSON.stringify({ ator, estado, ...(extra || {}) })}\n`, "utf8");
+   } catch { /* tentativa e telemetria: nunca deve impedir a ordem de sair */ }
+ }
+ 
+@@ -496,6 +502,29 @@ function atoresQueBateram(dir, estado) {
+   return atores;
+ }
+ 
++// T-331 (OP-1096): a assinatura do que prende uma tarefa `bloqueada`. Muda quando muda QUALQUER um dos
++// quatro fatos que `causaDoBloqueio` le: a oportunidade do ultimo bloqueio, o estado dela, as causas
++// anteriores ainda vivas (com o estado de cada uma) e os pareceres bloqueantes abertos. Estado de OP que
++// anda (aberta -> aceita), OP nova num reescopo, causa anterior que fecha, parecer que abre ou fecha: todos
++// sao fato novo, e a assinatura deixa de bater com a das visitas anteriores. Ordenada, para a ordem em que
++// a ferramenta lista as causas nao fabricar mudanca.
++function assinaturaDoBloqueio({ oportunidade, estado, anterioresVivas, pareceres }) {
++  const vivas = (anterioresVivas || []).map((c) => `${c.id}:${c.estado || "?"}`).sort();
++  const abertos = [...(pareceres || [])].sort();
++  return `op=${oportunidade || "-"};estado=${estado || "-"};vivas=${vivas.join(",")};pareceres=${abertos.join(",")}`;
++}
++const assinaturaDaCausa = (causa) => assinaturaDoBloqueio({ oportunidade: causa.oportunidade, estado: causa.estado, anterioresVivas: causa.anteriores_vivas, pareceres: causa.pareceres_bloqueantes });
++const assinaturaDaOrdem = (ordem) => assinaturaDoBloqueio({ oportunidade: ordem.oportunidade, estado: ordem.estado_da_oportunidade, anterioresVivas: ordem.causas_anteriores_vivas, pareceres: ordem.pareceres_bloqueantes });
++
++// Atores distintos que receberam esta tarefa na visita corrente de `bloqueada` COM a assinatura dada.
++// Linha sem `bloqueio` (anterior a T-331) nao conta: nao ha como saber o que prendia a tarefa naquela
++// hora, e contar a linha como "mesma assinatura" apagaria a condicao de retorno que o freio promete.
++function atoresQueBateramComAssinatura(dir, assinatura) {
++  const atores = new Set();
++  for (const t of tentativasDaVisitaCorrente(dir, "bloqueada")) if (!t.recusa && t.bloqueio === assinatura) atores.add(t.ator);
++  return atores;
++}
++
+ function arquivoDePapel(papel) {
+   const alvo = path.join(PROJECT_ROOT, PAPEIS, `${papel}.md`);
+   return fs.existsSync(alvo) ? path.join(PAPEIS, `${papel}.md`).split(path.sep).join("/") : null;
+@@ -821,6 +850,21 @@ function porqueDaBloqueada(causa) {
+ // O freio e propriedade da TAREFA, nao do ator que acorda: `atoresQueBateram` conta a visita
+ // corrente inteira, entao a leitura aqui e a mesma que `pareceresQueTravam` faz na faixa 7. A
+ // recusa por execucao propria e por-ator e nao entra nisto — ela nao esfomeia ninguem.
++// T-331 (OP-1096): o freio da faixa 13 (bloqueada de causa VIVA). A faixa 13 serve `bloqueadas[0]` a todo
++// diretor inedito e nada a esvazia: medido em T-220, 9 atores de um workflow mais 3 de outro receberam a
++// mesma pasta, cada um com o mesmo resultado, enquanto T-215 esperava atras (`tentativas.jsonl`). A visita
++// que nao muda nada e telemetria, nao trabalho. Armado quando ATORES_ANTES_DE_ESCALAR diretores distintos
++// ja receberam a tarefa COM a assinatura atual do bloqueio; a tarefa sai da faixa e fica nomeada em
++// `recusadas`. Volta sozinha no instante em que a assinatura muda (OP de bloqueio mudou de estado ou foi
++// trocada, causa anterior fechou, parecer abriu ou fechou) ou a tarefa anda (a visita recomeca em
++// `tentativasDaVisitaCorrente`). Nao ha tarefa nova nem estado novo: o destino de quem sai e continuar
++// `bloqueada`, fora da faixa, ate haver fato novo.
++function freioDaBloqueadaViva(tarefasRoot, { tarefa, causa }) {
++  const assinatura = assinaturaDaCausa(causa);
++  const atores = [...atoresQueBateramComAssinatura(path.resolve(PROJECT_ROOT, tarefasRoot, tarefa.id), assinatura)];
++  return atores.length >= ATORES_ANTES_DE_ESCALAR ? { atores, assinatura } : null;
++}
++
+ function freioDoParecer(tarefasRoot, tarefaId, causa) {
+   if (!causa.pareceres_bloqueantes?.length) return null;
+   const atores = [...atoresQueBateram(path.resolve(PROJECT_ROOT, tarefasRoot, tarefaId), "bloqueada")];
+@@ -1500,8 +1544,17 @@ function selecionar(root, ator, options = {}) {
+   // as recusas da primeira chamada, e repeti-las nao muda o diagnostico: a lista e por motivo,
+   // nao por ocorrencia.
+   const bloqueadas = bloqueadasElegiveis(root, ator, todas, recusadas, pareceresDaRodada()).filter((b) => !b.causa.caiu);
+-  if (bloqueadas.length) {
+-    return servirBloqueada(root, ator, recusadas, bloqueadas[0]);
++  // T-331 (OP-1096): sem freio, esta faixa servia `bloqueadas[0]` para sempre enquanto a causa seguisse
++  // viva. `freioDaBloqueadaViva` tira da faixa a tarefa ja visitada por ATORES_ANTES_DE_ESCALAR diretores
++  // sem fato novo, e a rodada segue para o que vem depois.
++  const servivelViva = bloqueadas.find((b) => {
++    const freio = freioDaBloqueadaViva(root, b);
++    if (!freio) return true;
++    recusadas.push({ id: b.tarefa.id, motivo: `${freio.atores.join(", ")} receberam a faixa de bloqueio de causa viva (${b.causa.oportunidade || "sem oportunidade registrada"}, ${b.causa.estado || "estado desconhecido"}) e nada mudou desde a primeira visita; sai da faixa para nao esfomear a fila e volta quando a oportunidade de bloqueio, as causas anteriores ou os pareceres bloqueantes mudarem, ou quando a tarefa andar` });
++    return false;
++  });
++  if (servivelViva) {
++    return servirBloqueada(root, ator, recusadas, servivelViva);
+   }
+ 
+   const naoAbsorvidas = falhasNaoAbsorvidas(root);
+@@ -1794,7 +1847,8 @@ async function despertar(options = {}) {
+       // transicao continua registrada; escalada por esgotamento, que ja traz os barrados,
+       // nao duplica telemetria.
+       if (ordem.tipo_ordem !== "escalada_esgotamento") {
+-        registrarTentativa(path.resolve(PROJECT_ROOT, root, ordem.tarefa), ator, ordem.estado_atual);
++        registrarTentativa(path.resolve(PROJECT_ROOT, root, ordem.tarefa), ator, ordem.estado_atual,
++          ordem.estado_atual === "bloqueada" ? { bloqueio: assinaturaDaOrdem(ordem) } : null);
+       }
+       break;
+     }
+diff --git a/research/governanca/FLUXO.md b/research/governanca/FLUXO.md
+index 91c5b41f..11ed392c 100644
+--- a/research/governanca/FLUXO.md
++++ b/research/governanca/FLUXO.md
+@@ -4,7 +4,7 @@ tipo_documento: governanca.protocolo
+ estado_documental: ativo
+ autoria: Guilherme Farias Lima
+ criado_em: 2026-08-04
+-atualizado_em: 2026-12-09
++atualizado_em: 2026-12-20
+ ---
+ 
+ # Fluxo de trabalho
+@@ -160,6 +160,14 @@ contra a tarefa. Nas faixas 8 e 13, quem produziu o bloqueio não decide o próp
+ receberem a pasta sem que ela ande. Quem escreveu o parecer pode fechá-lo; quem executou a
+ entrega julgada, não.
+ 
++**O degrau 13 também cede (`T-331`, `OP-1096`).** Tarefa `bloqueada` de causa viva que `ATORES_ANTES_DE_ESCALAR`
++(2) diretores distintos já receberam **sem fato novo** sai do degrau e fica nomeada em `recusadas`; a rodada segue
++para os degraus de baixo. "Fato novo" é mudança na assinatura do bloqueio que a ferramenta grava em
++`tentativas.jsonl` a cada visita a `bloqueada` (campo `bloqueio`: a OP do último bloqueio e o estado dela, as causas
++anteriores ainda vivas e os pareceres bloqueantes abertos): quando ela muda, ou quando a tarefa anda, a tarefa volta
++ao degrau. A visita anterior ao campo (linha sem `bloqueio`) não conta. A tarefa não ganha estado nem tarefa nova:
++continua `bloqueada`, só deixa de ser servida a quem nada tem a decidir.
++
+ ## 4. Ciclo da tarefa
+ 
+ ```
+diff --git a/research/testes/operacao.test.js b/research/testes/operacao.test.js
+index 75ce2c6d..14d2421f 100644
+--- a/research/testes/operacao.test.js
++++ b/research/testes/operacao.test.js
+@@ -4,7 +4,7 @@
+ // estado_documental: ativo
+ // autoria: Guilherme Farias Lima
+ // criado_em: 2026-08-04
+-// atualizado_em: 2026-11-28
++// atualizado_em: 2026-12-20
+ "use strict";
+ 
+ const assert = require("node:assert/strict");
+@@ -1871,12 +1871,77 @@ test("Z-056: armado o freio da faixa 7, a ordem do diretor nomeia o parecer e o
+     const passo = await despertar({ root: rootSP, ator: a, reservar: true });
+     assert.equal(passo.ordem.tarefa, "T-992", `${a} recebe a bloqueada de causa viva`);
+   }
++  // T-331: a faixa 13 ganhou freio por visita sem efeito, entao o terceiro ator com a MESMA
++  // assinatura de bloqueio nao recebe mais T-992 (teste proprio abaixo). O controle precisa do
++  // terceiro servido com a contagem de Z-056 intacta (dois atores na visita), e isso se obtem com
++  // fato novo: a OP de bloqueio anda de 'aberta' para 'aceita' e continua VIVA.
++  escreverOportunidade(opsSP, "OP-9702", "aceita");
+   const limpa = await despertar({ root: rootSP, ator: "diretor-w3" });
+-  assert.equal(limpa.ordem.tarefa, "T-992", "a faixa 13 nao tem freio: a tarefa continua servida");
++  assert.equal(limpa.ordem.tarefa, "T-992", "com fato novo a tarefa volta a ser servida, e a contagem de Z-056 segue em dois atores");
+   assert.deepEqual(limpa.ordem.pareceres_sem_critico_elegivel, [], "sem parecer, nao ha freio a denunciar");
+   assert.doesNotMatch(limpa.ordem.porque, /ATENCAO/, "e a frase nao aparece");
+ });
+ 
++test("T-331/OP-1096: bloqueada de causa viva visitada por ATORES_ANTES_DE_ESCALAR diretores sem fato novo sai da faixa, e volta com fato novo", async (t) => {
++  // Medido em T-220 (research/tarefas/T-220/tentativas.jsonl): doze diretores ineditos receberam a
++  // mesma pasta por OP-849 enquanto as tarefas abaixo dela na escada nao eram servidas. A faixa 13
++  // servia bloqueadas[0] sem nenhum freio por visita sem efeito.
++  const raiz = temporaryRoot(t), root = path.join(raiz, "research", "tarefas");
++  const oportunidades = path.join(raiz, "research", "oportunidades");
++  fs.mkdirSync(oportunidades, { recursive: true });
++  escreverOportunidade(oportunidades, "OP-9601", "aberta");
++  escreverOportunidade(oportunidades, "OP-9602", "aberta");
++  // T-996 e a mais antiga: sem freio, bloqueadas[0] a serviria a todos. T-997 e a que ela esfomeia.
++  await bloquearParaTeste(root, "T-996", "montador-t331a", "OP-9601", "2026-12-01T10:00:00.000Z");
++  await bloquearParaTeste(root, "T-997", "montador-t331b", "OP-9602", "2026-12-01T11:00:00.000Z");
++
++  const bateu = async (ator) => despertar({ root, ator, reservar: true });
++  assert.equal((await bateu("diretor-f1")).ordem.tarefa, "T-996", "primeira visita: a mais antiga");
++  assert.equal((await bateu("diretor-f2")).ordem.tarefa, "T-996", "segunda visita ainda confirma (ATORES_ANTES_DE_ESCALAR = 2)");
++
++  // Terceiro e quarto atores ineditos: T-996 sai da faixa, nomeada em recusadas, e a fila anda.
++  for (const a of ["diretor-f3", "diretor-f4"]) {
++    const r = await despertar({ root, ator: a });
++    assert.notEqual(r.ordem?.tarefa, "T-996", `${a}: a faixa nao serve mais a pasta sem fato novo`);
++    assert.ok(r.recusadas.some((x) => x.id === "T-996" && /diretor-f1, diretor-f2/.test(x.motivo) && /nada mudou/.test(x.motivo)),
++      `a recusa nomeia a pasta, quem visitou e o motivo: ${JSON.stringify(r.recusadas)}`);
++  }
++  assert.equal((await bateu("diretor-f3")).ordem.tarefa, "T-997", "a tarefa de baixo deixa de ser esfomeada");
++
++  // A telemetria carrega a assinatura do bloqueio.
++  const linhas = fs.readFileSync(path.join(root, "T-996", "tentativas.jsonl"), "utf8").trim().split(/\r?\n/).map((l) => JSON.parse(l));
++  assert.ok(linhas.every((l) => l.estado === "bloqueada" && /^op=OP-9601;estado=aberta;/.test(l.bloqueio)), JSON.stringify(linhas));
++
++  // Fato novo 1: a OP de bloqueio anda (aberta -> aceita) e continua viva. A tarefa volta, e o freio rearma sobre a assinatura nova.
++  escreverOportunidade(oportunidades, "OP-9601", "aceita");
++  assert.equal((await bateu("diretor-f5")).ordem.tarefa, "T-996", "fato novo: a visita deixa de ser sem efeito");
++  assert.equal((await bateu("diretor-f6")).ordem.tarefa, "T-996", "segunda visita da assinatura nova");
++  const r7 = await despertar({ root, ator: "diretor-f7" });
++  assert.notEqual(r7.ordem?.tarefa, "T-996", "rearmou: dois atores na assinatura nova");
++  assert.ok(r7.recusadas.some((x) => x.id === "T-996" && /diretor-f5, diretor-f6/.test(x.motivo)), JSON.stringify(r7.recusadas));
++
++});
++
++test("T-331/OP-1096: linha de tentativa anterior ao campo 'bloqueio' nao conta para o freio, e linha de outra assinatura tambem nao", async (t) => {
++  // Sem a assinatura nao ha como saber o que prendia a tarefa na hora da visita, e contar a linha
++  // como 'mesma assinatura' apagaria a condicao de retorno que o freio promete.
++  const raiz = temporaryRoot(t), root = path.join(raiz, "research", "tarefas");
++  const oportunidades = path.join(raiz, "research", "oportunidades");
++  fs.mkdirSync(oportunidades, { recursive: true });
++  escreverOportunidade(oportunidades, "OP-9611", "aberta");
++  await bloquearParaTeste(root, "T-998", "montador-t331c", "OP-9611", "2026-12-01T10:00:00.000Z");
++  const arquivo = path.join(root, "T-998", "tentativas.jsonl");
++  fs.writeFileSync(arquivo, ["a", "b", "c"].map((x) => JSON.stringify({ ator: `legado-${x}`, estado: "bloqueada" })).join("\n") + "\n");
++  assert.equal((await despertar({ root, ator: "diretor-g1", reservar: true })).ordem.tarefa, "T-998", "legado nao freia");
++  assert.equal((await despertar({ root, ator: "diretor-g2", reservar: true })).ordem.tarefa, "T-998");
++  assert.notEqual((await despertar({ root, ator: "diretor-g3" })).ordem?.tarefa, "T-998", "dois atores com assinatura freiam, os legados nao contaram");
++
++  // Linha de assinatura diferente da vigente nao conta.
++  fs.appendFileSync(arquivo, JSON.stringify({ ator: "diretor-g9", estado: "bloqueada", bloqueio: "op=OP-9611;estado=outra;vivas=;pareceres=" }) + "\n");
++  escreverOportunidade(oportunidades, "OP-9611", "em_tarefa");
++  assert.equal((await despertar({ root, ator: "diretor-g4" })).ordem.tarefa, "T-998", "assinatura nova, nenhuma visita com ela");
++});
++
+ test("Z-042: modo vinculado nao recebe ordem de bloqueio pela faixa 7", async (t) => {
+   // A guarda de OP-475 protege o rodape, e a faixa 7 mora DENTRO do laco, antes dela. Sem a
+   // guarda propria, um subator cunhado para um degrau especifico recebia ordem de diretor.

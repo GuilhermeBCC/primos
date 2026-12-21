@@ -1,0 +1,55 @@
+{
+  "passos": [
+    {
+      "ator": "diretor-r1",
+      "tarefa": "T-801",
+      "papel": "diretor",
+      "recusadas": []
+    },
+    {
+      "ator": "diretor-r2",
+      "tarefa": "T-801",
+      "papel": "diretor",
+      "recusadas": []
+    },
+    {
+      "ator": "diretor-r3",
+      "tarefa": null,
+      "papel": "diretor",
+      "recusadas": [
+        "diretor-r1, diretor-r2 receberam a faixa de bloqueio de causa viva (OP-8001, aberta) e nada mudou desde a primeira visita; sai da faixa para nao esfomear a fila e volta quando a oportunidade de bloqueio, as causas anteriores ou os pareceres bloqueantes mudarem, ou quando a tarefa andar"
+      ]
+    },
+    {
+      "ator": "diretor-r4",
+      "tarefa": null,
+      "papel": "diretor",
+      "recusadas": [
+        "diretor-r1, diretor-r2 receberam a faixa de bloqueio de causa viva (OP-8001, aberta) e nada mudou desde a primeira visita; sai da faixa para nao esfomear a fila e volta quando a oportunidade de bloqueio, as causas anteriores ou os pareceres bloqueantes mudarem, ou quando a tarefa andar"
+      ]
+    },
+    {
+      "ator": "diretor-r5 (depois de OP-8001 aberta -> aceita)",
+      "tarefa": "T-801",
+      "papel": "diretor",
+      "recusadas": []
+    }
+  ],
+  "tentativas_T801": [
+    {
+      "ator": "diretor-r1",
+      "estado": "bloqueada",
+      "bloqueio": "op=OP-8001;estado=aberta;vivas=;pareceres="
+    },
+    {
+      "ator": "diretor-r2",
+      "estado": "bloqueada",
+      "bloqueio": "op=OP-8001;estado=aberta;vivas=;pareceres="
+    },
+    {
+      "ator": "diretor-r5",
+      "estado": "bloqueada",
+      "bloqueio": "op=OP-8001;estado=aceita;vivas=;pareceres="
+    }
+  ]
+}

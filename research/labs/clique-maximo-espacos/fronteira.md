@@ -211,3 +211,8 @@ acham o mesmo clique, que não admite troca 1-por-1. Nenhum número desta págin
 **Estado em 2026-12-20.** Avaliação de raio j em [[research/labs/clique-maximo-espacos/chute-avaliacao-2026-12-20.md]]:
 os três 57 de C500.9 e cinco dos sete 68 de C1000.9 são ótimos até trocas de 4 vértices (exato, com corte de 240 s);
 um clique de 58 em C500.9, se existir, divide no máximo 52 vértices com cada um deles. Nenhum número desta página se moveu.
+
+**Estado em 2026-12-21.** A poda por cliques achados foi medida antes de implementar e descartada: o raio 4 exclui
+menos de 1% do esperado. A conta de primeiro momento falhou perto de um clique conhecido (previu 10^4.22, o exato deu
+zero), o que enfraquece o `[hipótese]` do alvo §7.3. Próxima leitura: Marino-Parisi arXiv:2209.04824. Nenhum número
+desta página se moveu.

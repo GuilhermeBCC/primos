@@ -5,7 +5,7 @@
 // estado_documental: ativo
 // autoria: Guilherme Farias Lima
 // criado_em: 2026-08-11
-// atualizado_em: 2026-12-09
+// atualizado_em: 2026-12-20
 "use strict";
 
 // Ponto de entrada do fluxo. Responde a UMA pergunta: "acordei — o que eu faco agora?"
@@ -414,10 +414,16 @@ const arquivoTentativas = (dir) => path.join(dir, "tentativas.jsonl");
 
 // Tentativa e "recebi esta ordem e o estado nao mudou". Fica no diretorio da tarefa, fora da
 // cadeia de eventos de proposito: evento e ato, e receber ordem sem conseguir agir nao e ato.
-function registrarTentativa(dir, ator, estado) {
+//
+// T-331 (OP-1096): a visita a uma tarefa `bloqueada` grava tambem `bloqueio`, a ASSINATURA do que a
+// prende no momento da ordem (`assinaturaDoBloqueio`). E o que deixa o freio da faixa de causa viva
+// distinguir "visita sem efeito" de "o mundo mudou desde a ultima visita": as linhas antigas guardavam so
+// `ator` e `estado`, e a OP de bloqueio nao deixava rastro. Campo extra e aditivo: leitor que o ignora
+// (`atoresQueBateram`, `atoresBarrados`) le a mesma linha de antes.
+function registrarTentativa(dir, ator, estado, extra = null) {
   try {
     fs.mkdirSync(dir, { recursive: true });
-    fs.appendFileSync(arquivoTentativas(dir), `${JSON.stringify({ ator, estado })}\n`, "utf8");
+    fs.appendFileSync(arquivoTentativas(dir), `${JSON.stringify({ ator, estado, ...(extra || {}) })}\n`, "utf8");
   } catch { /* tentativa e telemetria: nunca deve impedir a ordem de sair */ }
 }
 
@@ -493,6 +499,29 @@ function atoresBarrados(dir, estado) {
 function atoresQueBateram(dir, estado) {
   const atores = new Set();
   for (const t of tentativasDaVisitaCorrente(dir, estado)) if (!t.recusa) atores.add(t.ator);
+  return atores;
+}
+
+// T-331 (OP-1096): a assinatura do que prende uma tarefa `bloqueada`. Muda quando muda QUALQUER um dos
+// quatro fatos que `causaDoBloqueio` le: a oportunidade do ultimo bloqueio, o estado dela, as causas
+// anteriores ainda vivas (com o estado de cada uma) e os pareceres bloqueantes abertos. Estado de OP que
+// anda (aberta -> aceita), OP nova num reescopo, causa anterior que fecha, parecer que abre ou fecha: todos
+// sao fato novo, e a assinatura deixa de bater com a das visitas anteriores. Ordenada, para a ordem em que
+// a ferramenta lista as causas nao fabricar mudanca.
+function assinaturaDoBloqueio({ oportunidade, estado, anterioresVivas, pareceres }) {
+  const vivas = (anterioresVivas || []).map((c) => `${c.id}:${c.estado || "?"}`).sort();
+  const abertos = [...(pareceres || [])].sort();
+  return `op=${oportunidade || "-"};estado=${estado || "-"};vivas=${vivas.join(",")};pareceres=${abertos.join(",")}`;
+}
+const assinaturaDaCausa = (causa) => assinaturaDoBloqueio({ oportunidade: causa.oportunidade, estado: causa.estado, anterioresVivas: causa.anteriores_vivas, pareceres: causa.pareceres_bloqueantes });
+const assinaturaDaOrdem = (ordem) => assinaturaDoBloqueio({ oportunidade: ordem.oportunidade, estado: ordem.estado_da_oportunidade, anterioresVivas: ordem.causas_anteriores_vivas, pareceres: ordem.pareceres_bloqueantes });
+
+// Atores distintos que receberam esta tarefa na visita corrente de `bloqueada` COM a assinatura dada.
+// Linha sem `bloqueio` (anterior a T-331) nao conta: nao ha como saber o que prendia a tarefa naquela
+// hora, e contar a linha como "mesma assinatura" apagaria a condicao de retorno que o freio promete.
+function atoresQueBateramComAssinatura(dir, assinatura) {
+  const atores = new Set();
+  for (const t of tentativasDaVisitaCorrente(dir, "bloqueada")) if (!t.recusa && t.bloqueio === assinatura) atores.add(t.ator);
   return atores;
 }
 
@@ -821,6 +850,21 @@ function porqueDaBloqueada(causa) {
 // O freio e propriedade da TAREFA, nao do ator que acorda: `atoresQueBateram` conta a visita
 // corrente inteira, entao a leitura aqui e a mesma que `pareceresQueTravam` faz na faixa 7. A
 // recusa por execucao propria e por-ator e nao entra nisto — ela nao esfomeia ninguem.
+// T-331 (OP-1096): o freio da faixa 13 (bloqueada de causa VIVA). A faixa 13 serve `bloqueadas[0]` a todo
+// diretor inedito e nada a esvazia: medido em T-220, 9 atores de um workflow mais 3 de outro receberam a
+// mesma pasta, cada um com o mesmo resultado, enquanto T-215 esperava atras (`tentativas.jsonl`). A visita
+// que nao muda nada e telemetria, nao trabalho. Armado quando ATORES_ANTES_DE_ESCALAR diretores distintos
+// ja receberam a tarefa COM a assinatura atual do bloqueio; a tarefa sai da faixa e fica nomeada em
+// `recusadas`. Volta sozinha no instante em que a assinatura muda (OP de bloqueio mudou de estado ou foi
+// trocada, causa anterior fechou, parecer abriu ou fechou) ou a tarefa anda (a visita recomeca em
+// `tentativasDaVisitaCorrente`). Nao ha tarefa nova nem estado novo: o destino de quem sai e continuar
+// `bloqueada`, fora da faixa, ate haver fato novo.
+function freioDaBloqueadaViva(tarefasRoot, { tarefa, causa }) {
+  const assinatura = assinaturaDaCausa(causa);
+  const atores = [...atoresQueBateramComAssinatura(path.resolve(PROJECT_ROOT, tarefasRoot, tarefa.id), assinatura)];
+  return atores.length >= ATORES_ANTES_DE_ESCALAR ? { atores, assinatura } : null;
+}
+
 function freioDoParecer(tarefasRoot, tarefaId, causa) {
   if (!causa.pareceres_bloqueantes?.length) return null;
   const atores = [...atoresQueBateram(path.resolve(PROJECT_ROOT, tarefasRoot, tarefaId), "bloqueada")];
@@ -1500,8 +1544,17 @@ function selecionar(root, ator, options = {}) {
   // as recusas da primeira chamada, e repeti-las nao muda o diagnostico: a lista e por motivo,
   // nao por ocorrencia.
   const bloqueadas = bloqueadasElegiveis(root, ator, todas, recusadas, pareceresDaRodada()).filter((b) => !b.causa.caiu);
-  if (bloqueadas.length) {
-    return servirBloqueada(root, ator, recusadas, bloqueadas[0]);
+  // T-331 (OP-1096): sem freio, esta faixa servia `bloqueadas[0]` para sempre enquanto a causa seguisse
+  // viva. `freioDaBloqueadaViva` tira da faixa a tarefa ja visitada por ATORES_ANTES_DE_ESCALAR diretores
+  // sem fato novo, e a rodada segue para o que vem depois.
+  const servivelViva = bloqueadas.find((b) => {
+    const freio = freioDaBloqueadaViva(root, b);
+    if (!freio) return true;
+    recusadas.push({ id: b.tarefa.id, motivo: `${freio.atores.join(", ")} receberam a faixa de bloqueio de causa viva (${b.causa.oportunidade || "sem oportunidade registrada"}, ${b.causa.estado || "estado desconhecido"}) e nada mudou desde a primeira visita; sai da faixa para nao esfomear a fila e volta quando a oportunidade de bloqueio, as causas anteriores ou os pareceres bloqueantes mudarem, ou quando a tarefa andar` });
+    return false;
+  });
+  if (servivelViva) {
+    return servirBloqueada(root, ator, recusadas, servivelViva);
   }
 
   const naoAbsorvidas = falhasNaoAbsorvidas(root);
@@ -1794,7 +1847,8 @@ async function despertar(options = {}) {
       // transicao continua registrada; escalada por esgotamento, que ja traz os barrados,
       // nao duplica telemetria.
       if (ordem.tipo_ordem !== "escalada_esgotamento") {
-        registrarTentativa(path.resolve(PROJECT_ROOT, root, ordem.tarefa), ator, ordem.estado_atual);
+        registrarTentativa(path.resolve(PROJECT_ROOT, root, ordem.tarefa), ator, ordem.estado_atual,
+          ordem.estado_atual === "bloqueada" ? { bloqueio: assinaturaDaOrdem(ordem) } : null);
       }
       break;
     }

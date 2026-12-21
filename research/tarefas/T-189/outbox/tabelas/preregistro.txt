@@ -1,37 +1,25 @@
-T-189 — pre-registro (agente-3, 2026-10-06, escrito antes de qualquer execucao de teste ou simulacao)
-Bundle: bundle:9e30d092-20e7-43c5-a159-012e40d7c786 (despertar.js congelado sha256 fd6d43d63721300d3f6b76fc1806349fb749f2c39fc49028419687b8c6669808)
+PRE-REGISTRO T-189 (reescopo 2026-12-21), escrito por sub-wf1221-4 ANTES de editar despertar.js ou escrever os testes.
+Base medida: despertar.js sha256 66594d99368533be6521fbe8d0bd45e48be22c5946baa279c0888812ad8c423c (sha256sum, bytes do disco),
+operacao.test.js sha256 bf05d40eba6439d21243c3f7dfde3be0f7a90de317d6e214bfdc755db140bb27, FLUXO.md 020e768da49c6c21166525d718ba4a3a5be251a465b38e1bf4448d1fcf5e28f4.
+Baseline: node --test research/testes/operacao.test.js -> tests 206, pass 206, fail 0.
 
-Hipotese: se (a) o degrau 7 gravar tentativa numa chave propria ("bloqueada:parecer") que nao
-reinicia a visita de "bloqueada", (b) o degrau 13 ganhar o freio atoresQueBateram(dir,"bloqueada")
->= ATORES_ANTES_DE_ESCALAR, (c) o porque do degrau 7 so prometer a cadeia quando fechar o parecer
-derruba a ultima parede, e (d) pareceresQueTravam herdar os filtros de bloqueadasElegiveis, entao a
-escada deixa de repetir a mesma pasta e alcanca o degrau 15 numa fila sintetica, porque cada
-degrau passa a ter orcamento proprio e finito.
+Hipotese: se a ordem de parecer (faixa 7) gravar a tentativa com chave propria ("bloqueada:parecer", campo chave_tentativa, estado_atual
+continua "bloqueada") e freioDoParecer/pareceresQueTravam lerem so essa chave, enquanto a faixa 8 e a leitura geral de atoresQueBateram
+leem so as linhas sem chave, entao as visitas de critico e as de diretor deixam de se consumir, porque hoje todas gravam estado "bloqueada"
+e atoresQueBateram(dir,"bloqueada") soma tudo.
 
-Predicoes (cada uma vira um teste em outbox/codigo/freio-degrau-13.test.js):
- P1 fila sintetica (bloqueadas de causa viva + lab sem tarefa viva), atores distintos com --reservar:
-    alguma rodada serve "dirigir <lab>" (degrau 15) e nenhuma pasta e servida mais de
-    ATORES_ANTES_DE_ESCALAR vezes seguidas.
- P2 contadores independentes, dois sentidos: parecer servido 2x nao tira a tarefa do degrau 13;
-    degrau 13 servido 2x nao tira o parecer do degrau 7.
- P3 orfa de OP-581 achado 2: OP encerrada + parecer servido 2x e depois fechado -> a faixa de
-    bloqueio caido (8) serve a tarefa ao diretor.
- P4 porque condicional: com OP aberta o porque NAO promete "a causa cai" e nomeia a OP; com OP
-    encerrada e parecer unico, promete.
- P5 filtros herdados: tarefa bloqueada por OP-378 nao e servida no degrau 7; o ator que produziu
-    o bloqueio nao recebe o parecer, salvo se for o autor do parecer (FLUXO.md degrau 7).
- P6 separacao do degrau 7 (criterio (a) de OP-566): executor barrado, autor servido.
-
-Criterio de sucesso: P1-P5 passam contra a copia consertada E falham contra a copia congelada
-(despertar.js do bundle, inalterado); P6 passa nas duas e falha contra um mutante sem o filtro de
-executores (prova de que nao e decorativo). Ambiente: copia de research/ferramentas do bundle em
-scratchpad, com stubs para os cinco modulos excluidos (catraca-normativa, evidencia, retrospectiva,
-oportunidades, montar-contexto), declarados no resultado.
-
-Criterio de morte (de T-147, verbatim no bundle): se depois do conserto a simulacao servir a mesma
-pasta mais de ATORES_ANTES_DE_ESCALAR vezes seguidas, ou algum teste novo (P1-P5) passar contra o
-codigo de hoje, a tarefa falhou. Nao mensuravel nesta execucao (declarado antes): simulacao sobre a
-fila REAL (fora do bundle), `npm test` e `validar.js` no repositorio vivo, e a tabela de FLUXO.md
-contra PRIORIDADE do codigo vivo — ficam para quem instalar o conserto. A tabela sera conferida
-contra o PRIORIDADE da copia congelada por script.
-Rigor pretendido: R2 (testes regeneraveis com controle antes/depois e mutante).
+Predicoes (cada teste novo tem de FALHAR contra o despertar.js de hoje; o teste de controle pode passar):
+ P-a1  2 diretores visitam a faixa 13 (causa viva, com parecer bloqueante aberto); depois um critico novo ainda recebe o parecer.     hoje: falha (os 2 diretores armam o freio do parecer).
+ P-a2  2 criticos recebem o parecer; o diretor da faixa 13 continua recebendo a pasta na faixa 13 (2 visitas) e so cede pelo freio proprio.  hoje: passa pela assinatura de T-331 (controle).
+ P-a3  2 criticos recebem o parecer; o parecer e fechado (resolvida); o diretor de causa CAIDA ainda recebe a pasta na faixa 8.         hoje: falha (a faixa 8 soma as linhas dos criticos: tarefa orfa).
+ P-c1  ordem de parecer com OP de bloqueio ainda 'aberta' NAO afirma que fechar derruba a causa, e nomeia a parede.                      hoje: falha.
+ P-c2  controle: OP 'encerrada', sem causa anterior viva e sem outro parecer: a frase antiga permanece e fechar_derruba_a_causa=true.     hoje: passa (a frase existe).
+ P-d1  tarefa congelada por OP-378 nao e servida ao critico no degrau do parecer.                                                         hoje: falha.
+ P-d2  ator que produziu o bloqueio vigente, e nao e o autor do parecer, nao recebe o parecer; o autor do parecer que produziu o bloqueio RECEBE (excecao escrita).  hoje: o primeiro falha.
+ P-d3  controle: executor da entrega continua recusado.                                                                                    hoje: passa.
+Criterio de morte (do tarefa.md): morre se P-a1, P-a3, P-c1, P-d1 ou P-d2 (primeira metade) NAO falharem antes do conserto;
+ou se depois dele o freio do parecer e o da faixa 13 se somarem ou um silenciar o outro; ou se npm test / validar.js ficarem vermelhos
+por causa do conserto; ou se a tabela de FLUXO.md divergir de PRIORIDADE (conferir por script).
+Decisao escrita (d): o autor do parecer fica EXCECAO ao filtro "produziu o bloqueio vigente", porque FLUXO.md §3 diz "Quem escreveu o parecer pode fecha-lo"
+e o bloqueio pelo rito e tipicamente do proprio critico-autor; barra-lo barraria o unico ator que a norma autoriza. O filtro OP-378 nao tem excecao.
+Rigor pretendido: R2 (testes regeneraveis, controle antes/depois, mutante).

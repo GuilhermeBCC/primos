@@ -1942,6 +1942,170 @@ test("T-331/OP-1096: linha de tentativa anterior ao campo 'bloqueio' nao conta p
   assert.equal((await despertar({ root, ator: "diretor-g4" })).ordem.tarefa, "T-998", "assinatura nova, nenhuma visita com ela");
 });
 
+// T-189 (OP-581, achados 1 a 4; OP-850, OP-851): os contadores do parecer (faixa 7) e do diretor (faixas 8 e 13)
+// moravam na mesma chave `bloqueada`. A ordem do parecer grava a tentativa com `chave_tentativa: "bloqueada:parecer"`
+// (estado_atual segue "bloqueada"), e cada freio le so as linhas da propria chave.
+function escreverParecerBloqueante(raiz, alvo, ator = "critico-autor") {
+  const revisoes = path.join(raiz, "research", "revisoes");
+  fs.mkdirSync(revisoes, { recursive: true });
+  const arquivo = path.join(revisoes, `RC-${alvo}-achado.md`);
+  fs.writeFileSync(arquivo, `---\nid: RC-${alvo}\ntipo_documento: avaliacao.revisao_critica\nalvo_entidade: ${alvo}\nseveridade: bloqueante\nestado: aberta\nator: ${ator}\n---\n\n# RC-${alvo}\n`);
+  return arquivo;
+}
+function fecharParecerParaTeste(arquivo) {
+  fs.writeFileSync(arquivo, fs.readFileSync(arquivo, "utf8").replace("estado: aberta", "estado: resolvida"));
+}
+function linhasDeTentativa(root, id) {
+  return fs.readFileSync(path.join(root, id, "tentativas.jsonl"), "utf8").trim().split(/\r?\n/).map((l) => JSON.parse(l));
+}
+
+test("T-189 (a): visitas de diretor nao consomem o freio do parecer, e a ordem do parecer grava chave propria sem 'bloqueio'", async (t) => {
+  const raiz = temporaryRoot(t), root = path.join(raiz, "research", "tarefas");
+  const oportunidades = path.join(raiz, "research", "oportunidades");
+  fs.mkdirSync(oportunidades, { recursive: true });
+  escreverOportunidade(oportunidades, "OP-1891", "aberta");
+  await bloquearParaTeste(root, "T-891", "montador-a1", "OP-1891", "2026-12-01T10:00:00.000Z");
+  const parecer = escreverParecerBloqueante(raiz, "T-891");
+
+  // Dois diretores visitam a faixa 13? Nao: a faixa 7 vem ANTES e serve o parecer ao critico. Para os diretores
+  // visitarem a pasta primeiro, o parecer entra depois (fato novo para a faixa 13 tambem).
+  fs.rmSync(parecer);
+  for (const a of ["diretor-a1", "diretor-a2"]) assert.equal((await despertar({ root, ator: a, reservar: true })).ordem.tarefa, "T-891");
+  escreverParecerBloqueante(raiz, "T-891");
+
+  // Antes de T-189 as duas linhas de diretor armavam o freio do parecer: o critico nunca o recebia.
+  const c1 = await despertar({ root, ator: "critico-a1", reservar: true });
+  assert.equal(c1.ordem?.papel, "revisor-critico", `diretores nao consomem o orcamento do parecer: ${JSON.stringify(c1.ordem)} ${JSON.stringify(c1.recusadas)}`);
+  assert.equal(c1.ordem.estado_atual, "bloqueada", "estado_atual continua o estado da tarefa");
+  assert.equal(c1.ordem.chave_tentativa, "bloqueada:parecer");
+  const ultima = linhasDeTentativa(root, "T-891").pop();
+  assert.equal(ultima.ator, "critico-a1");
+  assert.equal(ultima.estado, "bloqueada", "a visita continua sendo a de bloqueada");
+  assert.equal(ultima.chave_tentativa, "bloqueada:parecer");
+  assert.equal(ultima.bloqueio, undefined, "a linha do parecer nao leva assinatura de bloqueio: nao conta para a faixa 13");
+  const c2 = await despertar({ root, ator: "critico-a2", reservar: true });
+  assert.equal(c2.ordem?.papel, "revisor-critico", "o segundo critico ainda alcanca o parecer");
+  // Freio do parecer armado por DOIS CRITICOS, e so por eles.
+  const c3 = await despertar({ root, ator: "critico-a3" });
+  assert.notEqual(c3.ordem?.papel, "revisor-critico");
+  assert.ok(c3.recusadas.some((x) => x.id === "RC-T-891" && /critico-a1, critico-a2/.test(x.motivo)), JSON.stringify(c3.recusadas));
+});
+
+test("T-189 (a): as ordens de parecer nao consomem o freio da faixa 13 e o da faixa 13 nao consome o do parecer", async (t) => {
+  const raiz = temporaryRoot(t), root = path.join(raiz, "research", "tarefas");
+  const oportunidades = path.join(raiz, "research", "oportunidades");
+  fs.mkdirSync(oportunidades, { recursive: true });
+  escreverOportunidade(oportunidades, "OP-1892", "aberta");
+  await bloquearParaTeste(root, "T-892", "montador-a2", "OP-1892", "2026-12-01T10:00:00.000Z");
+  escreverParecerBloqueante(raiz, "T-892");
+
+  for (const a of ["critico-b1", "critico-b2"]) assert.equal((await despertar({ root, ator: a, reservar: true })).ordem.papel, "revisor-critico");
+  // Cedido o parecer, a faixa 13 serve a pasta a DOIS diretores, inteiros: as duas visitas de critico nao contam para ela.
+  for (const a of ["diretor-b1", "diretor-b2"]) {
+    const r = await despertar({ root, ator: a, reservar: true });
+    assert.equal(r.ordem?.tarefa, "T-892", `${a}: a faixa 13 ainda nao foi consumida pelos criticos`);
+    assert.equal(r.ordem.papel, "diretor");
+    assert.deepEqual(r.ordem.pareceres_sem_critico_elegivel, ["research/revisoes/RC-T-892-achado.md"], "e o aviso do freio do parecer nomeia o parecer");
+  }
+  // O terceiro diretor cede pelo freio proprio da faixa 13 (T-331), nao pelo do parecer.
+  const r3 = await despertar({ root, ator: "diretor-b3" });
+  assert.notEqual(r3.ordem?.tarefa, "T-892");
+  assert.ok(r3.recusadas.some((x) => x.id === "T-892" && /diretor-b1, diretor-b2/.test(x.motivo) && /nada mudou/.test(x.motivo)), JSON.stringify(r3.recusadas));
+});
+
+test("T-189 (a): fechado o parecer, a faixa 8 serve a tarefa de causa caida ao diretor mesmo depois de dois criticos", async (t) => {
+  // OP-581 achado 2: os dois criticos queimavam a cota da faixa 8 e a tarefa ficava orfa (a 8 a recusava e a 13 so serve causa viva).
+  const raiz = temporaryRoot(t), root = path.join(raiz, "research", "tarefas");
+  const oportunidades = path.join(raiz, "research", "oportunidades");
+  fs.mkdirSync(oportunidades, { recursive: true });
+  escreverOportunidade(oportunidades, "OP-1893", "encerrada");
+  await bloquearParaTeste(root, "T-893", "montador-a3", "OP-1893", "2026-12-01T10:00:00.000Z");
+  const parecer = escreverParecerBloqueante(raiz, "T-893");
+  for (const a of ["critico-c1", "critico-c2"]) assert.equal((await despertar({ root, ator: a, reservar: true })).ordem.papel, "revisor-critico");
+  fecharParecerParaTeste(parecer);
+  const r = await despertar({ root, ator: "diretor-c1" });
+  assert.equal(r.ordem?.tarefa, "T-893", `a faixa 8 serve o diretor: ${JSON.stringify(r.ordem)} ${JSON.stringify(r.recusadas)}`);
+  assert.equal(r.ordem.papel, "diretor");
+  assert.equal(r.ordem.bloqueio_caiu, true);
+});
+
+test("T-189 (c): a ordem do parecer so promete que a causa cai quando ela cai de fato, e nomeia o que fica de pe", async (t) => {
+  // OP-581 achado 3: a frase fixa era falsa em 9 de 13 bloqueadas reais.
+  const raiz = temporaryRoot(t), root = path.join(raiz, "research", "tarefas");
+  const oportunidades = path.join(raiz, "research", "oportunidades");
+  fs.mkdirSync(oportunidades, { recursive: true });
+  escreverOportunidade(oportunidades, "OP-1894", "aberta");
+  escreverOportunidade(oportunidades, "OP-1895", "encerrada");
+  escreverOportunidade(oportunidades, "OP-1896", "aceita");
+  await bloquearParaTeste(root, "T-894", "montador-d1", "OP-1894", "2026-12-01T10:00:00.000Z");
+  await bloquearParaTeste(root, "T-895", "montador-d2", "OP-1895", "2026-12-01T11:00:00.000Z");
+  escreverParecerBloqueante(raiz, "T-894");
+  escreverParecerBloqueante(raiz, "T-895");
+
+  const viva = await despertar({ root, ator: "critico-d1" });
+  assert.equal(viva.ordem.tarefa, "T-894");
+  assert.equal(viva.ordem.fechar_derruba_a_causa, false);
+  assert.doesNotMatch(viva.ordem.porque, /fechado o parecer, a causa cai/);
+  assert.match(viva.ordem.porque, /OP-1894/, "nomeia a parede que sobra");
+  assert.match(viva.ordem.porque, /NAO/, "diz que fechar nao reabre a tarefa");
+  assert.deepEqual(viva.ordem.paredes_apos_fechar.map((p) => p.replace(/\s.*$/, "")), ["OP-1894"]);
+
+  // CONTROLE: OP encerrada, nenhuma causa anterior viva e nenhum outro parecer bloqueante -> a promessa e verdadeira e fica.
+  const fecha = await despertar({ root, ator: "critico-d2", tarefa: undefined, excluirTarefas: ["T-894"] });
+  assert.equal(fecha.ordem.tarefa, "T-895");
+  assert.equal(fecha.ordem.fechar_derruba_a_causa, true);
+  assert.deepEqual(fecha.ordem.paredes_apos_fechar, []);
+  assert.match(fecha.ordem.porque, /fechado o parecer, a causa cai/);
+
+  // Segundo parecer bloqueante contra a mesma tarefa: fechar UM nao derruba a causa.
+  const revisoes = path.join(raiz, "research", "revisoes");
+  fs.writeFileSync(path.join(revisoes, "RC-T-895-outro.md"), "---\nid: RC-T-895-B\ntipo_documento: avaliacao.revisao_critica\nalvo_entidade: T-895\nseveridade: bloqueante\nestado: aberta\nator: critico-autor\n---\n\n# RC-T-895-B\n");
+  const dois = await despertar({ root, ator: "critico-d3", excluirTarefas: ["T-894"] });
+  assert.equal(dois.ordem.tarefa, "T-895");
+  assert.equal(dois.ordem.fechar_derruba_a_causa, false, "outro parecer bloqueante aberto segura a causa");
+  assert.match(dois.ordem.porque, /RC-T-895/);
+});
+
+test("T-189 (d): o degrau do parecer herda OP-378 e 'produziu o bloqueio vigente'; o autor do parecer fica excecao, o executor segue recusado", async (t) => {
+  // OP-581 achado 4: a tarefa congelada por OP-378 era servida ao critico.
+  const raiz = temporaryRoot(t), root = path.join(raiz, "research", "tarefas");
+  const oportunidades = path.join(raiz, "research", "oportunidades");
+  fs.mkdirSync(oportunidades, { recursive: true });
+  escreverOportunidade(oportunidades, "OP-378", "aceita");
+  escreverOportunidade(oportunidades, "OP-1897", "encerrada");
+  // Congelada por OP-378.
+  await bloquearParaTeste(root, "T-896", "montador-e1", "OP-378", "2026-12-01T10:00:00.000Z");
+  escreverParecerBloqueante(raiz, "T-896");
+  const congelada = await despertar({ root, ator: "critico-e1" });
+  assert.notEqual(congelada.ordem?.parecer_id, "RC-T-896", `OP-378: o parecer nao e servido: ${JSON.stringify(congelada.ordem)}`);
+  assert.ok(congelada.recusadas.some((x) => /OP-378/.test(x.motivo)), JSON.stringify(congelada.recusadas));
+
+  // Bloqueio produzido por um ator que NAO executou nem escreveu o parecer: ele nao fecha o parecer da tarefa que ele bloqueou.
+  await createTask(root, { id: "T-897", title: "Bloqueada por terceiro", role: "agente-cientifico", objective: "teste", instructions: "teste", morte: "falha se o filtro nao for herdado" });
+  await transitionTask(root, "T-897", "contexto_pendente");
+  await transitionTask(root, "T-897", "montando_contexto", { ator: "montador-e2" });
+  await transitionTask(root, "T-897", "bloqueada", { ator: "bloqueador-e", reason: "causa medida", oportunidade: "OP-1897", at: "2026-12-01T11:00:00.000Z" });
+  escreverParecerBloqueante(raiz, "T-897", "critico-autor");
+  const barrado = await despertar({ root, ator: "bloqueador-e", excluirTarefas: ["T-896"] });
+  assert.notEqual(barrado.ordem?.parecer_id, "RC-T-897", `quem produziu o bloqueio nao fecha o parecer: ${JSON.stringify(barrado.ordem)}`);
+  assert.ok(barrado.recusadas.some((x) => /bloqueador-e/.test(x.motivo) && /bloqueio/.test(x.motivo)), JSON.stringify(barrado.recusadas));
+  // CONTROLE (separacao de OP-566, ja existia): o executor continua recusado.
+  const exec = await despertar({ root, ator: "montador-e2", excluirTarefas: ["T-896"] });
+  assert.notEqual(exec.ordem?.parecer_id, "RC-T-897");
+  assert.ok(exec.recusadas.some((x) => /montador-e2 executou/.test(x.motivo)), JSON.stringify(exec.recusadas));
+  // Um terceiro critico recebe.
+  assert.equal((await despertar({ root, ator: "critico-e3", excluirTarefas: ["T-896"] })).ordem.parecer_id, "RC-T-897");
+
+  // EXCECAO escrita: o autor do parecer que tambem produziu o bloqueio (bloqueio pelo rito) pode fecha-lo.
+  await createTask(root, { id: "T-898", title: "Bloqueada pelo autor", role: "agente-cientifico", objective: "teste", instructions: "teste", morte: "falha se a excecao do autor sumir" });
+  await transitionTask(root, "T-898", "contexto_pendente");
+  await transitionTask(root, "T-898", "montando_contexto", { ator: "montador-e4" });
+  await transitionTask(root, "T-898", "bloqueada", { ator: "critico-autor", reason: "causa medida", oportunidade: "OP-1897", at: "2026-12-01T12:00:00.000Z" });
+  escreverParecerBloqueante(raiz, "T-898", "critico-autor");
+  const autor = await despertar({ root, ator: "critico-autor", excluirTarefas: ["T-896", "T-897"] });
+  assert.equal(autor.ordem?.parecer_id, "RC-T-898", `o autor do parecer fecha o proprio parecer: ${JSON.stringify(autor.ordem)} ${JSON.stringify(autor.recusadas)}`);
+});
+
 test("Z-042: modo vinculado nao recebe ordem de bloqueio pela faixa 7", async (t) => {
   // A guarda de OP-475 protege o rodape, e a faixa 7 mora DENTRO do laco, antes dela. Sem a
   // guarda propria, um subator cunhado para um degrau especifico recebia ordem de diretor.

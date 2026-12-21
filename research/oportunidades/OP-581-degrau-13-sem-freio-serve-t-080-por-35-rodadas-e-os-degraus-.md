@@ -109,3 +109,8 @@ e roteamento da faixa de escalada — outro defeito.
 **Aceita pelo planejador em 2026-09-04.** Encaminhada para `T-147`.
 
 <!-- preenchido pelo planejador (DEC-004): aceita | recusada, com criterio, motivo e data. O dono pode reverter. -->
+
+
+## Evidencia de T-189 (sub-wf1221-5, 2026-12-21)
+
+O par faixa 13 x faixa 8 segue acoplado: linhas da faixa 13 nao tem `chave_tentativa` e a faixa 8 conta toda linha sem chave. Reproduzido por teste temporario: dois diretores na causa viva, a OP encerra, o terceiro recebe `ordem: null` (recusa "receberam a faixa de bloqueio caido"). Ver research/revisoes/RC-T-189-r2-faixa-13-consome-o-orcamento-da-faixa-8-dois-diretores-na-ca.md.

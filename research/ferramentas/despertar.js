@@ -340,6 +340,12 @@ function falhasNaoAbsorvidas(root) {
 // literalmente o que aconteceu, com `agente-3` escrevendo "nada mudou desde a confirmacao de
 // agente-2".
 const ATORES_ANTES_DE_ESCALAR = 2;
+// T-189 (OP-581 achado 2): a ordem de parecer (faixa 7) e a ordem de diretor (faixas 8 e 13) gravam a tentativa no
+// MESMO estado, `bloqueada`, e antes cada uma queimava o orcamento da outra. A ordem de parecer passa a gravar
+// tambem `chave_tentativa`: o estado continua sendo o da tarefa (a visita de `tentativasDaVisitaCorrente` e a mesma
+// e os agentes leem `estado_atual` como estado), e cada freio le so as linhas da propria chave. Linha sem chave e a
+// do diretor; ver `atoresQueBateram`.
+const CHAVE_TENTATIVA_PARECER = "bloqueada:parecer";
 const VEREDITO_TTL_MS = 3_600_000;
 
 // Z-063 — a guarda de `DESPERTAR.md` secao 7, "uma rodada, uma ordem".
@@ -496,9 +502,12 @@ function atoresBarrados(dir, estado) {
   return atores;
 }
 
-function atoresQueBateram(dir, estado) {
+// `chave` separa contadores que dividem o mesmo estado (T-189): sem ela (null) conta as linhas SEM chave, que sao as
+// de toda ordem comum; com ela, so as linhas daquela chave. As linhas gravadas antes de T-189 nao tem chave, e as
+// de ordem de parecer entre elas passam a contar no orcamento do diretor (OP-851, residuo declarado).
+function atoresQueBateram(dir, estado, chave = null) {
   const atores = new Set();
-  for (const t of tentativasDaVisitaCorrente(dir, estado)) if (!t.recusa) atores.add(t.ator);
+  for (const t of tentativasDaVisitaCorrente(dir, estado)) if (!t.recusa && (t.chave_tentativa || null) === chave) atores.add(t.ator);
   return atores;
 }
 
@@ -867,7 +876,7 @@ function freioDaBloqueadaViva(tarefasRoot, { tarefa, causa }) {
 
 function freioDoParecer(tarefasRoot, tarefaId, causa) {
   if (!causa.pareceres_bloqueantes?.length) return null;
-  const atores = [...atoresQueBateram(path.resolve(PROJECT_ROOT, tarefasRoot, tarefaId), "bloqueada")];
+  const atores = [...atoresQueBateram(path.resolve(PROJECT_ROOT, tarefasRoot, tarefaId), "bloqueada", CHAVE_TENTATIVA_PARECER)];
   if (atores.length < ATORES_ANTES_DE_ESCALAR) return null;
   return { pareceres: causa.pareceres_bloqueantes, atores };
 }
@@ -889,16 +898,29 @@ function avisoDoFreio(tarefaId, freio) {
 // `listTasks` novo: a versao anterior relia o disco aqui e ignorava as duas exclusoes, entao um
 // subator vinculado a UMA tarefa podia receber outra bloqueada (o que OP-475 existe para
 // impedir), e a candidata perdida de OP-112 voltava pela porta dos fundos.
+// T-189 (OP-581 achado 4): os dois filtros de bloqueio moram aqui para que as faixas 8 e 13 e o degrau do parecer
+// leiam a MESMA regra, e nao tres copias que divergem. Devolve null (passa) ou { tipo, motivo }.
+// `autorDoParecer` so e passado pelo degrau do parecer: ali o autor do parecer e EXCECAO ao filtro de quem produziu o
+// bloqueio, porque FLUXO.md §3 autoriza quem escreveu o parecer a fecha-lo (retirar a propria critica remove a propria
+// alavanca) e o bloqueio pelo rito e tipicamente do proprio critico-autor; sem a excecao o filtro barraria o unico ator
+// que a norma autoriza. O filtro de OP-378 nao tem excecao.
+function filtroDoBloqueio(root, tarefaId, ator, { autorDoParecer = null } = {}) {
+  const bloqueio = ultimoBloqueio(root, tarefaId);
+  if (bloqueio?.payload?.ator === ator && !(autorDoParecer && autorDoParecer === ator)) {
+    return { tipo: "produtor", motivo: `${ator} produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto` };
+  }
+  if (bloqueio?.payload?.oportunidade === "OP-378") {
+    return { tipo: "op-378", motivo: "pesquisa nova congelada por OP-378; nao reconsiderar enquanto o passivo operacional estiver priorizado" };
+  }
+  return null;
+}
+
 function bloqueadasElegiveis(root, ator, candidatas, recusadas, mapaPareceres = null) {
   return candidatas.filter((t) => {
     if (t.status !== "bloqueada") return false;
-    const bloqueio = ultimoBloqueio(root, t.id);
-    if (bloqueio?.payload?.ator === ator) {
-      recusadas.push({ id: t.id, motivo: `${ator} produziu o bloqueio vigente e nao pode decidir o proprio reescopo como diretor; aguarda ator distinto` });
-      return false;
-    }
-    if (bloqueio?.payload?.oportunidade !== "OP-378") return true;
-    recusadas.push({ id: t.id, motivo: "pesquisa nova congelada por OP-378; nao reconsiderar enquanto o passivo operacional estiver priorizado" });
+    const recusa = filtroDoBloqueio(root, t.id, ator);
+    if (!recusa) return true;
+    recusadas.push({ id: t.id, motivo: recusa.motivo });
     return false;
   }).map((tarefa) => {
     const causa = causaDoBloqueio(root, tarefa.id, mapaPareceres);
@@ -1037,6 +1059,11 @@ function pareceresQueTravam(root, ator, recusadas, candidatas, mapaPareceres, ra
   const bloqueadas = candidatas.filter((t) => t.status === "bloqueada");
   const saida = [];
   for (const tarefa of bloqueadas) {
+    // T-189 (d): congelamento por OP-378 vale aqui como nas faixas 8 e 13 (era servida ao critico).
+    if (filtroDoBloqueio(root, tarefa.id, null)?.tipo === "op-378") {
+      if ((mapaPareceres.get(tarefa.id) || []).length) recusadas.push({ id: tarefa.id, motivo: filtroDoBloqueio(root, tarefa.id, null).motivo });
+      continue;
+    }
     for (const parecer of mapaPareceres.get(tarefa.id) || []) {
       // A raiz e a MESMA com que `bloqueios()` montou o mapa (`parecer.arquivo` e relativo a ela),
       // e nao `PROJECT_ROOT`: com `--root` de teste os dois divergem, e juntar com o errado
@@ -1054,8 +1081,13 @@ function pareceresQueTravam(root, ator, recusadas, candidatas, mapaPareceres, ra
         recusadas.push({ id: parecer.id, motivo: `${ator} executou ${tarefa.id} e nao fecha parecer contra a propria entrega; aguarda ator distinto` });
         continue;
       }
+      // T-189 (d): quem produziu o bloqueio vigente nao fecha o parecer da tarefa que ele bloqueou, salvo o AUTOR do parecer.
+      if (filtroDoBloqueio(root, tarefa.id, ator, { autorDoParecer: meta.ator || null })?.tipo === "produtor") {
+        recusadas.push({ id: parecer.id, motivo: `${ator} produziu o bloqueio vigente de ${tarefa.id} e nao e o autor de ${parecer.id}; aguarda ator distinto ou o autor do parecer` });
+        continue;
+      }
       const dirTarefa = path.resolve(PROJECT_ROOT, root, tarefa.id);
-      const bateram = atoresQueBateram(dirTarefa, "bloqueada");
+      const bateram = atoresQueBateram(dirTarefa, "bloqueada", CHAVE_TENTATIVA_PARECER);
       if (bateram.size >= ATORES_ANTES_DE_ESCALAR) {
         recusadas.push({ id: parecer.id, motivo: `${[...bateram].join(", ")} receberam ${tarefa.id} sem que o parecer fechasse; sai do degrau para nao esfomear a fila` });
         continue;
@@ -1067,7 +1099,20 @@ function pareceresQueTravam(root, ator, recusadas, candidatas, mapaPareceres, ra
   return saida.sort((a, b) => String(a.tarefa.atualizado_em).localeCompare(String(b.tarefa.atualizado_em)));
 }
 
-function servirParecerQueTrava(root, ator, recusadas, { tarefa, parecer, autor }) {
+// T-189 (OP-581 achado 3): o que fica de pe DEPOIS de fechar este parecer. Espelha a regra de `causaDoBloqueio.caiu`
+// (OP do ultimo bloqueio fechada, nenhuma causa anterior viva, nenhum parecer bloqueante aberto) com este parecer
+// ja tirado da conta. Lista vazia = fechar derruba a causa, e so entao a ordem pode prometer a cadeia.
+function paredesAposFechar(causa, parecer) {
+  if (!causa.oportunidade) return ["sem oportunidade registrada no evento de bloqueio: nao ha causa a que o fechamento possa dar baixa"];
+  const paredes = [];
+  if (!causa.ultima_fechou) paredes.push(`${causa.oportunidade} esta ${causa.estado || "em estado desconhecido"}`);
+  for (const c of causa.anteriores_vivas || []) paredes.push(`${c.id} (causa anterior de bloqueio) esta ${c.estado || "nao localizada"}`);
+  for (const outro of (causa.pareceres_bloqueantes || []).filter((a) => a !== parecer.arquivo)) paredes.push(`${outro} (outro parecer bloqueante) segue aberta`);
+  return paredes;
+}
+
+function servirParecerQueTrava(root, ator, recusadas, { tarefa, parecer, autor }, mapaPareceres = null) {
+  const paredes = paredesAposFechar(causaDoBloqueio(root, tarefa.id, mapaPareceres), parecer);
   const resultado = {
     ordem: {
       tarefa: tarefa.id,
@@ -1081,7 +1126,12 @@ function servirParecerQueTrava(root, ator, recusadas, { tarefa, parecer, autor }
       parecer: parecer.arquivo,
       parecer_id: parecer.id,
       parecer_autor: autor,
-      porque: `${parecer.id} esta 'aberta' e 'bloqueante' contra ${tarefa.id}, e enquanto estiver a tarefa nao sai de 'bloqueada' — o portao PARECER_BLOQUEANTE_ABERTO a barra em 'em_conformidade'. O ato e SEU e tem duas portas, nao tres: 'node research/ferramentas/revisao-critica.js resolver --arquivo ${parecer.arquivo} --ator ${ator} --motivo "<o que mudou no mundo>"' quando o achado caiu, ou '... retirar --arquivo ${parecer.arquivo} --ator ${ator} --motivo "<por que o achado nao procede>"' quando ele nao procede. Nao reabra a tarefa: fechado o parecer, a causa cai e a faixa seguinte a serve ao diretor na rodada seguinte.`,
+      chave_tentativa: CHAVE_TENTATIVA_PARECER,
+      fechar_derruba_a_causa: paredes.length === 0,
+      paredes_apos_fechar: paredes,
+      porque: `${parecer.id} esta 'aberta' e 'bloqueante' contra ${tarefa.id}, e enquanto estiver a tarefa nao sai de 'bloqueada' — o portao PARECER_BLOQUEANTE_ABERTO a barra em 'em_conformidade'. O ato e SEU e tem duas portas, nao tres: 'node research/ferramentas/revisao-critica.js resolver --arquivo ${parecer.arquivo} --ator ${ator} --motivo "<o que mudou no mundo>"' quando o achado caiu, ou '... retirar --arquivo ${parecer.arquivo} --ator ${ator} --motivo "<por que o achado nao procede>"' quando ele nao procede. ${paredes.length === 0
+        ? `Nao reabra a tarefa: fechado o parecer, a causa cai e a faixa seguinte a serve ao diretor na rodada seguinte.`
+        : `Fechar o parecer NAO derruba a causa deste bloqueio: ${paredes.join("; ")}. Depois de fechar, ${tarefa.id} continua em 'bloqueada' e o que sobra e decisao do diretor, nao sua: nao reabra a tarefa.`}`,
       ator,
     },
     recusadas,
@@ -1260,7 +1310,7 @@ function selecionar(root, ator, options = {}) {
       // Depois dos quatro degraus de julgamento e das duas retomadas de lease, porque julgamento
       // NOVO tem precedencia sobre fechamento de julgamento velho (criterio (b) de OP-566).
       const travando = pareceresQueTravam(root, ator, recusadas, todas, pareceresDaRodada(), path.resolve(PROJECT_ROOT, root, "..", ".."));
-      if (travando.length) return servirParecerQueTrava(root, ator, recusadas, travando[0]);
+      if (travando.length) return servirParecerQueTrava(root, ator, recusadas, travando[0], pareceresDaRodada());
       // Z-042, FOME: a ordem de bloqueio nao pega lease, nao muda estado e nao grava recusa —
       // nada expira e nada escala. Enquanto a faixa era o degrau 12 isso custava zero, porque
       // nada ficava atras dela; em 7 ela tem a fila de montagem inteira atras, e 8 rodadas
@@ -1847,8 +1897,10 @@ async function despertar(options = {}) {
       // transicao continua registrada; escalada por esgotamento, que ja traz os barrados,
       // nao duplica telemetria.
       if (ordem.tipo_ordem !== "escalada_esgotamento") {
+        // T-189: a ordem de parecer grava a chave propria e NAO a assinatura (nao conta para a faixa 13).
         registrarTentativa(path.resolve(PROJECT_ROOT, root, ordem.tarefa), ator, ordem.estado_atual,
-          ordem.estado_atual === "bloqueada" ? { bloqueio: assinaturaDaOrdem(ordem) } : null);
+          ordem.chave_tentativa ? { chave_tentativa: ordem.chave_tentativa }
+            : ordem.estado_atual === "bloqueada" ? { bloqueio: assinaturaDaOrdem(ordem) } : null);
       }
       break;
     }

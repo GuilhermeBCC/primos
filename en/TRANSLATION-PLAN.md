@@ -22,7 +22,7 @@ Translating all of it by hand is not realistic: the bulk is frozen history. So t
 |---|---|---|---|
 | 1 | Root docs: `README.md`, `AGENTS.md`, `FUNCIONAMENTO.md` | [estimate] | **done** (README, AGENTS, FUNCIONAMENTO) |
 | 2 | Governance: `research/MANIFESTO.md`, `research/governanca/**`, `research/objetivos/**`, `research/schemas/**`, `research/taxonomia/**` | [estimate] | **done**, except `.log.md` histories (see note) |
-| 3 | Articles and docs: `artigos/**`, `docs/**`, `research/avaliacoes/**`, `research/evidencias/**` (non-data) | [estimate] | pending |
+| 3 | Articles and docs: `artigos/**`, `docs/**`, `research/avaliacoes/**`, `research/evidencias/**` (non-data) | [estimate] | **in progress**: artigos `.md` and docs/historico `.md` done; avaliacoes and evidencias pending; `.tex` papers and raw logs/outputs deferred (see 6b) |
 | 4 | Labs: `research/labs/**` (README, status, frontier, logs) | 3.88 MB | pending |
 | 5 | Queues and reviews: `research/oportunidades`, `revisoes`, `linhagens`, `zeladoria`, `entregas`, `migracao` | [estimate] | pending |
 | 6 | Frozen history: `research/tarefas/**`, `fontes/**` | [estimate] | **proposed to skip**: they are byte-exact frozen copies (AGENTS.md §2.4) and mostly duplicate files already in tiers 1–5 |
@@ -36,9 +36,11 @@ Translating all of it by hand is not realistic: the bulk is frozen history. So t
 4. Authorship rule (AGENTS.md §2.1) is preserved: all ideas are Guilherme Farias Lima's.
 5. The `en/` tree is a read-only translation: nothing in `en/` is read by the validator or tools. Checked on 2026-12-20: `npm run research:validate` scans only `research/` (`validar.js`) and reported PASSOU with no error mentioning `en/`; no exclusion needed. `npm run research:preflight` was not run in full.
 5b. `X.log.md` histories (append-only records of why each file changed) are **not translated** in tiers 1-3: they are dated history, every entry has a digest, and the Portuguese `.log.md` remains the record. Revisit after tier 5 if wanted.
+5c. Tier 3 split: prose Markdown first. LaTeX papers (`artigos/**/*.tex`) are separate work: articles 01-05 and `coordenadas_primoriais` already have an `en/` version of their own in the repository, and the rest can be translated later. Raw tool output (`*.saida.txt`, `scratch-*/log-*.txt`, `*.pdf.txt`, `mapa.html`) is data, not prose, and is not translated.
 6. Each translated file ends up as a faithful translation, with no summaries. Where a file is skipped, `en/` has no file (no stubs).
 
 ## Progress log
 
 - 2026-12-20: plan written; tier 1 translated (`en/README.md`, `en/AGENTS.md`, `en/FUNCIONAMENTO.md`).
 - 2026-12-20: tier 2 translated: MANIFESTO, governanca (FLUXO, DECISOES, piloto, 7 papeis), objetivos/OBJETIVOS, 9 schemas, 5 taxonomia files. Next: tier 3 (artigos, docs, avaliacoes, evidencias).
+- 2026-12-21: tier 3 part 1: artigos/README, INDEX, 06 README, 10_rh_primorial_obstructions (README, theorem1_proof, literatura_17, 2 experiments), docs/historico (README, LEIA-ME-WORKTREE, CLASSIFICACAO). Next: research/avaliacoes (10 md) and research/evidencias dossiers (C-NNN first).

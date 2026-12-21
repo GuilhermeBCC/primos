@@ -5,11 +5,11 @@ estado_documental: ativo
 autoria: Guilherme Farias Lima
 tipo: defeito
 classe_defeito: passivo-cientifico
-estado: aberta
+estado: encerrada
 origem: T-220 (montagem, agente-4, 2026-10-06)
 papel_alvo: planejador
 criado_em: 2026-10-06
-atualizado_em: 2026-10-06
+atualizado_em: 2026-12-21
 ---
 
 # OP-849 — T-220 exige o enunciado oficial da Hipotese de Riemann (Clay) verbatim com fonte para aplicar o gate de enunciado ao artigo 10, e o acervo so tem a URL (referencias.md l.18): a montagem nao pode congelar a fonte e a rede esta fora do papel

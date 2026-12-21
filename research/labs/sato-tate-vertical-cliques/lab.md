@@ -7,7 +7,7 @@ estado_lab: aberta
 origem_legada: legacy/labs/sato_tate_vertical_cliques/
 origem: migracao do conceito de lab, a partir de obsidian/labs
 criado_em: 2026-08-12
-atualizado_em: 2026-08-31
+atualizado_em: 2026-12-21
 ---
 
 # LAB-SATO-TATE-VERTICAL-CLIQUES — sato_tate_vertical_cliques
@@ -91,6 +91,10 @@ originalidade e o mesmo padrão de rigor vale para provar impossibilidade.
   identidade formal é do diretor, não fechada aqui — qualquer reuso de
   `mapa_estratos_nao_globais_s1_309.py` deve ler fechamento com esta ressalva antes de tratá-lo
   como sinal.
+
+- ajustar c4(Gamma_p) no modulo p^i*{1,u,u^2,T5} (i<=5) acrescido do terceiro momento torcido M3(p)=sum_{x=2}^{p-1} chi(x)chi(x-1)a_x^3, falhou em T-223 porque c4 NAO FECHA em nenhum d=0..5 nos 120 primos p=1 mod 4 em [5,1601] (posto([A|y])=posto(A)+1 em todos; M3 e independente do modulo, posto sobe d+1, mas nao gera o que falta; fonte: T-223/outbox/tabelas/saida-t223.txt via t223.js). Nao repetir M3 como unico gerador novo; o proximo gerador precisa ser distinto de M3 e pre-registrado com gate em q composto
+
+- c4(Gamma_p) contra B2 (duas variaveis), b2 (coeficiente de eta(2z)^4 eta(4z)^4) e b3 (coeficiente de eta(2z)^12), cada um sozinho e os tres juntos, acrescidos a p^i*{1,u,u^2,T5} (i<=5), falhou em T-224 porque c4 NAO FECHA em nenhum d=0..5 nos 120 primos p=1 mod 4 em [5,1601]; alem disso b2(p) = -4 - T5(p) exatamente nos 120 primos (falha em 170 de 170 q compostos), logo G2 e colinear com T5 e nao e gerador novo (fonte: T-224/outbox/tabelas/saida-t224.txt via t224.js). Nao repetir B2, b2 ou b3; o proximo gerador precisa ser distinto e pre-registrado com gate em q composto
 
 ## Dados a conferir
 

@@ -1,0 +1,36 @@
+{
+  "ator": "sub-wf1221-12",
+  "servida_em": "2026-12-21T15:43:48.115Z",
+  "token": "828c3688-86ed-4b2e-bed8-c98fe48c987c",
+  "ordem": {
+    "tarefa": "T-224",
+    "lab": "LAB-SATO-TATE-VERTICAL-CLIQUES",
+    "titulo": "absorver a falha de T-224 em LAB-SATO-TATE-VERTICAL-CLIQUES",
+    "papel": "diretor",
+    "arquivo_do_papel": "research/governanca/papeis/diretor.md",
+    "pasta": "research/tarefas/T-224",
+    "estado_atual": "falhou",
+    "proximo_estado": null,
+    "porque": "tarefa falhou e o lab ainda nao registrou a tecnica descartada; o sistema pagou pela informacao e nao guardou",
+    "como": "node research/ferramentas/labs.js atualizar --lab <slug> --descartar \"<tecnica>, falhou em T-224 porque <motivo>\"",
+    "ator": "sub-wf1221-12"
+  },
+  "recusadas": [
+    {
+      "id": "T-066",
+      "motivo": "frente terminal em 'concluida' sem lab declarado em piloto-frente-admitida.md; sem etapa elegivel"
+    },
+    {
+      "id": "T-220",
+      "motivo": "sub-wf1210-20, sub-wf1210-21, sub-wf1210-22, sub-wf1210-23, sub-wf1210-25, sub-wf1210-26, sub-wf1210-28, sub-wf1210-29, sub-wf1210-30, sub-wf1220-2, sub-wf1220-3, sub-wf1220-4 receberam a faixa de bloqueio caido e a tarefa nao andou; sai da faixa para nao esfomear a fila e continua servivel no degrau de bloqueio"
+    },
+    {
+      "id": "T-078",
+      "motivo": "bundle montado e assinado por sub-agente-1-ad; a etapa 0 pertence ao mesmo ator que executa, e sub-wf1221-12 nao pode reivindicar contexto escolhido por outro"
+    },
+    {
+      "id": "T-215",
+      "motivo": "bundle montado e assinado por sub-wf1210-16; a etapa 0 pertence ao mesmo ator que executa, e sub-wf1221-12 nao pode reivindicar contexto escolhido por outro"
+    }
+  ]
+}

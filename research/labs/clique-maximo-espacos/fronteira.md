@@ -229,3 +229,9 @@ volta a 57 e 68, sempre perto do clique de partida. Três métodos param no mesm
 **Estado em 2026-12-21 (4).** DLS-MC (Pullan e Hoos 2006) reimplementado e calibrado em
 [[research/labs/clique-maximo-espacos/dls-mc-2026-12-21.md]]: chega a 57 e 68 em segundos e, com alvo 58 e 69 por
 2·10⁸ e 1.5·10⁸ passos em 4 sementes, não passa. Quatro métodos param no mesmo chão. Nenhum número desta página se moveu.
+
+**Estado em 2026-12-22: o lado do chão da linha §7 fecha sem delta.** Decisão do Guilherme em chat ("Sim, voltar ao
+teto"). Quatro métodos de busca local, conferidos contra os controles e contra o artigo de referência (DLS-MC), param
+em 57 e 68; nenhum número moveu. O que fica: a avaliação de raio j (`raio-j.js`) e a proposição de que todo clique
+maior divide no máximo |K| − j − 1 vértices com um clique K de raio j fechado. O esforço volta ao teto: alvo
+secundário C500.9 ≤ 72 (§3).

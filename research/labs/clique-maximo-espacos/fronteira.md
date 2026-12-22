@@ -235,3 +235,8 @@ teto"). Quatro métodos de busca local, conferidos contra os controles e contra 
 em 57 e 68; nenhum número moveu. O que fica: a avaliação de raio j (`raio-j.js`) e a proposição de que todo clique
 maior divide no máximo |K| − j − 1 vértices com um clique K de raio j fechado. O esforço volta ao teto: alvo
 secundário C500.9 ≤ 72 (§3).
+
+**Estado em 2026-12-22 (2).** Escala de C500.9 ≤ 72 medida em
+[[research/labs/clique-maximo-espacos/arvore-c500-plano-2026-12-22.md]]: a árvore com ramificação de Tomita (prefixo
+com theta como teto) estima de 274000 a 347060 thetas nas folhas, cerca de 2 a 3 dias em 11 workers `[juízo]`. Próximo:
+piloto em 20 nós de vértice. Nenhum número desta página se moveu.

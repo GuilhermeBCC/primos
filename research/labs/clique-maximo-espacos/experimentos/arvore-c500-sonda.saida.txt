@@ -1,0 +1,5 @@
+n=500 ALVO=73 a=71 nos_vertice=500 livres=75 max=432 p90=398 mediana=227 min_nao_livre=72
+faixas {"<=71":75,"72-200":145,"201-300":115,"301-400":119,">400":46}
+no v=412 |S|=432 dsatur=142 lam=79.1043 certificado_lt72=false it=1500 ms=12159
+no v=243 |S|=398 dsatur=136 lam=77.3381 certificado_lt72=false it=1500 ms=11269
+no v=408 |S|=335 dsatur=122 lam=72.4720 certificado_lt72=false it=1500 ms=7728

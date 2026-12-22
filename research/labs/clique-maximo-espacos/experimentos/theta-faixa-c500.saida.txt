@@ -1,0 +1,6 @@
+m=50 dsatur=24 lam=20.4959 it=undefined ms=487
+m=100 dsatur=41 lam=32.9664 it=undefined ms=2408
+m=150 dsatur=59 lam=42.2631 it=undefined ms=3031
+m=200 dsatur=75 lam=50.9365 it=undefined ms=3743
+m=250 dsatur=91 lam=57.8678 it=undefined ms=4865
+m=300 dsatur=106 lam=64.5342 it=undefined ms=5539

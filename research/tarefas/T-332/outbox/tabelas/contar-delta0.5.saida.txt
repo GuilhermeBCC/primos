@@ -1,0 +1,7 @@
+instância: n 500, arestas 112332, densidade 0.9005
+ALVO 73 (a de vértice 71) DELTA 0.5 | nós contados 15655053
+a=71 livre 75 dsatur 96 theta 183 ramifica 146 | bandas {"ramifica:400":48,"ramifica:350":59,"ramifica:300":39,"theta:300":20,"theta:250":58,"theta:200":57,"theta:150":48}
+a=70 livre 10937 dsatur 13833 theta 24765 ramifica 5572 | bandas {"ramifica:350":1022,"ramifica:300":4550,"theta:300":704,"theta:250":8395,"theta:200":8330,"theta:150":7336}
+a=69 livre 413124 dsatur 526047 theta 861422 ramifica 41213 | bandas {"ramifica:300":25280,"ramifica:250":15933,"theta:250":244987,"theta:200":323714,"theta:150":292721}
+a=68 livre 3013517 dsatur 3868296 theta 5615360 ramifica 4425 | bandas {"ramifica:250":4425,"theta:250":901398,"theta:200":2446441,"theta:150":2267521}
+a=67 livre 320689 dsatur 405987 theta 529366 ramifica 0 | bandas {"theta:250":7010,"theta:200":259326,"theta:150":257785,"theta:100":5245}

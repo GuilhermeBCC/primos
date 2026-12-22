@@ -1,0 +1,10 @@
+  theta: media 9.65000e+0 ep 1.857e-1
+  falhou: media 3.64563e+3 ep 8.852e+2
+  grande: media 2.02419e+2 ep 5.216e+1
+  dsatur: media 7.20012e+2 ep 5.081e+1
+  livre: media 3.18948e+4 ep 7.244e+3
+  chamadas nao triviais de processaNo por replica: media 13.7 | soma 16496 | ms reais somados das chamadas 2695878
+  custo total em ms: media 3.33079e+4 | relogio em 11 workers (h): 0.001 IC95 normal [0.001, 0.001] boot [0.001, 0.001] meia largura relativa 0.1104
+  cauda de nos por replica: min 60 mediana 361 p99 642615 max 5339212 | max/media 146.39 | fracao da soma na maior replica 0.1220
+  GATE: exato 51977 | erro relativo da media -0.2983 | exato dentro do IC95 normal true | dentro do bootstrap true
+parede 247.2 s

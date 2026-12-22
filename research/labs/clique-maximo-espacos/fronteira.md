@@ -225,3 +225,7 @@ o número que esta linha pode mover. Próximo experimento: SM0 → iter[SMi] do 
 **Estado em 2026-12-21 (3).** SM2 completo e SM0 → iter[SM4] de Marino-Kirkpatrick em
 [[research/labs/clique-maximo-espacos/sm-iter-2026-12-21.md]]: SM2 fica abaixo da busca local (56 e 66); o iter[SM4]
 volta a 57 e 68, sempre perto do clique de partida. Três métodos param no mesmo chão. Nenhum número desta página se moveu.
+
+**Estado em 2026-12-21 (4).** DLS-MC (Pullan e Hoos 2006) reimplementado e calibrado em
+[[research/labs/clique-maximo-espacos/dls-mc-2026-12-21.md]]: chega a 57 e 68 em segundos e, com alvo 58 e 69 por
+2·10⁸ e 1.5·10⁸ passos em 4 sementes, não passa. Quatro métodos param no mesmo chão. Nenhum número desta página se moveu.

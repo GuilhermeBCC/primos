@@ -30,3 +30,4 @@ Append-only. Protocolo: `research/governanca/FLUXO.md` §9.
 | 12 | 2026-12-21 | arquiteto | research/labs/clique-maximo-espacos/chute-avaliacao-2026-12-20.md | extensao | Registra que a poda por sobreposição foi descartada por medição e que a hipótese do alvo §7.3 ficou mais fraca | f1846610564f |
 | 13 | 2026-12-21 | arquiteto | research/labs/clique-maximo-espacos/literatura-marino-kirkpatrick-2026-12-21.md | extensao | Corrige o coautor (Kirkpatrick, não Parisi) e registra que a hipótese do alvo §7.3 ficou sem apoio pela cota de segundo momento | c3b6546884b4 |
 | 14 | 2026-12-21 | arquiteto | research/labs/clique-maximo-espacos/sm-iter-2026-12-21.md | extensao | Registra que SM2 e iter[SM4] também param no chão 57/68; nenhum número moveu | 89684aaa5cc1 |
+| 15 | 2026-12-21 | arquiteto | research/labs/clique-maximo-espacos/dls-mc-2026-12-21.md | extensao | Registra que o DLS-MC também para em 57/68; nenhum número moveu | 93add435f7ec |

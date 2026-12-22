@@ -1,0 +1,10 @@
+GRAFO n 500 arestas 112332 densidade 0.9005 aRaiz 71 | CONFIG ITMAX 3000 R 40 K 140 EST0 41.77 EST1 0.0925 MARGEM 0.5 WBIN 4
+  nivel 0 170/500 | 61 s
+NIVEL 0 a=71: nos 500 theta 196 falhou 0 grande 140 dsatur 89 livre 75 custo_ms 1013140 | nao certificados 140 | fronteira seguinte (filhos) 53192 | TETO 500
+ESTAGIO 1 (TETO 500): topo exato 500 nos (theta 196 falhou 0 grande 140 dsatur 89 livre 75) custo_ms 1013140 | niveis 1 | unidades 140 | completo false | parede 92.3 s
+  replicas 1/140 | 198 s
+  replicas 11/140 | 264 s
+  replicas 12/140 | 403 s
+  replicas 18/140 | 475 s
+  replicas 23/140 | 659 s
+  replicas 27/140 | 720 s

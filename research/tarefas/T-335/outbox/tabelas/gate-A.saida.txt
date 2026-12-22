@@ -1,0 +1,24 @@
+GRAFO n 120 arestas 6415 densidade 0.8985 aRaiz 33 | CONFIG ITMAX 3000 R 40 K 140 EST0 0 EST1 0 MARGEM 0.5 WBIN 4
+NIVEL 0 a=33: nos 120 theta 43 falhou 3 grande 0 dsatur 39 livre 35 custo_ms 102208 | nao certificados 3 | fronteira seguinte (filhos) 283 | TETO 500
+NIVEL 1 a=32: nos 283 theta 60 falhou 2 grande 0 dsatur 119 livre 102 custo_ms 43342 | nao certificados 2 | fronteira seguinte (filhos) 159 | TETO 500
+NIVEL 2 a=31: nos 159 theta 5 falhou 3 grande 0 dsatur 84 livre 67 custo_ms 12837 | nao certificados 3 | fronteira seguinte (filhos) 192 | TETO 500
+NIVEL 3 a=30: nos 192 theta 0 falhou 3 grande 0 dsatur 93 livre 96 custo_ms 3984 | nao certificados 3 | fronteira seguinte (filhos) 160 | TETO 500
+NIVEL 4 a=29: nos 160 theta 0 falhou 4 grande 0 dsatur 64 livre 92 custo_ms 1816 | nao certificados 4 | fronteira seguinte (filhos) 176 | TETO 500
+NIVEL 5 a=28: nos 176 theta 0 falhou 8 grande 0 dsatur 49 livre 119 custo_ms 1315 | nao certificados 8 | fronteira seguinte (filhos) 289 | TETO 500
+NIVEL 6 a=27: nos 289 theta 0 falhou 13 grande 0 dsatur 44 livre 232 custo_ms 1105 | nao certificados 13 | fronteira seguinte (filhos) 423 | TETO 500
+NIVEL 7 a=26: nos 423 theta 0 falhou 14 grande 0 dsatur 47 livre 362 custo_ms 709 | nao certificados 14 | fronteira seguinte (filhos) 428 | TETO 500
+NIVEL 8 a=25: nos 428 theta 0 falhou 14 grande 0 dsatur 45 livre 369 custo_ms 379 | nao certificados 14 | fronteira seguinte (filhos) 406 | TETO 500
+NIVEL 9 a=24: nos 406 theta 0 falhou 23 grande 0 dsatur 29 livre 354 custo_ms 213 | nao certificados 23 | fronteira seguinte (filhos) 617 | TETO 500
+ESTAGIO 1 (TETO 500): topo exato 2636 nos (theta 108 falhou 87 grande 0 dsatur 613 livre 1828) custo_ms 167908 | niveis 10 | unidades 23 | completo false | parede 38.3 s
+estimar-aleatorio TETO 500 RU 2000 semente 20261221 | unidades 23 | replicas por unidade 2000 | topo exato 2636 nos | estimativa de nos 2.29522e+4 ep 7.779e+2 IC95 normal [2.143e+4, 2.448e+4] boot [2.142e+4, 2.449e+4] meia largura relativa 0.0664
+  theta: topo 108 total 1.08000e+2 ep 0.000e+0
+  falhou: topo 87 total 1.87408e+3 ep 8.244e+1
+  grande: topo 0 total 8.91920e+1 ep 4.729e+0
+  dsatur: topo 613 total 8.73005e+2 ep 3.238e+0
+  livre: topo 1828 total 2.00079e+4 ep 6.908e+2
+  chamadas nao triviais de processaNo no estagio 2: 108014 | ms reais somados 378381
+  custo (ms de processaNo): total 1.69976e+5 ep 4.648e+1 | relogio em 11 workers (h): 0.0043 IC95 normal [0.0043, 0.0043] boot [0.0043, 0.0043] meia largura relativa 0.0005
+  variancia de nos por unidade (top 5, fracao da total): u9:0.1797 u8:0.1700 u19:0.1295 u1:0.0882 u20:0.0789
+  maior replica: 254272 nos (unidade 8) | fracao da soma das replicas 0.0063
+  GATE: exato 22983 | erro relativo da estimativa -0.0013 | exato dentro do IC95 normal true | dentro do bootstrap true
+parede 84.5 s

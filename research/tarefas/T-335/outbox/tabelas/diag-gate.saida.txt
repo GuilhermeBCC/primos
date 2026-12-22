@@ -1,0 +1,13 @@
+gate-A.tsv: 46000 replicas, 23 unidades
+  u8: N 2000 media 1925.6 mediana 106 p99 78928 max 254272 max/media 132.1 fracao da soma na maior 0.0660 fracao com >1000 nos 0.0750
+  u9: N 2000 media 1820.3 mediana 106 p99 78928 max 254272 max/media 139.7 fracao da soma na maior 0.0698 fracao com >1000 nos 0.0860
+  u19: N 2000 media 1422.5 mediana 106 p99 8728 max 254272 max/media 178.8 fracao da soma na maior 0.0894 fracao com >1000 nos 0.0740
+  u20: N 2000 media 1167.6 mediana 106 p99 8464 max 142216 max/media 121.8 fracao da soma na maior 0.0609 fracao com >1000 nos 0.0665
+  u21: N 2000 media 1119.0 mediana 79 p99 52627 max 94819 max/media 84.7 fracao da soma na maior 0.0424 fracao com >1000 nos 0.0590
+  u1: N 2000 media 1113.7 mediana 27 p99 5919 max 169791 max/media 152.5 fracao da soma na maior 0.0762 fracao com >1000 nos 0.0600
+  u22: N 2000 media 1065.7 mediana 27 p99 29103 max 52719 max/media 49.5 fracao da soma na maior 0.0247 fracao com >1000 nos 0.0635
+  u13: N 2000 media 997.1 mediana 102 p99 35178 max 63306 max/media 63.5 fracao da soma na maior 0.0317 fracao com >1000 nos 0.0815
+gate-B.tsv: 1500 replicas, 3 unidades
+  u1: N 500 media 1480.8 mediana 175 p99 24127 max 238957 max/media 161.4 fracao da soma na maior 0.3228 fracao com >1000 nos 0.0760
+  u0: N 500 media 97.0 mediana 97 p99 97 max 97 max/media 1.0 fracao da soma na maior 0.0020 fracao com >1000 nos 0.0000
+  u2: N 500 media 92.0 mediana 92 p99 92 max 92 max/media 1.0 fracao da soma na maior 0.0020 fracao com >1000 nos 0.0000

@@ -12,7 +12,7 @@ atualizado_em: 2026-12-21
 **Gerado por** `node research/ferramentas/oportunidades.js fila`. Não editar à mão:
 divergência entre esta projeção e os documentos é defeito da projeção.
 
-Total: 1094.
+Total: 1095.
 
 A coluna **evidência** compara os digests de `medido_em` com os arquivos no disco de
 hoje: `ok` = intacta, `movida` = o que a oportunidade mediu mudou depois de ela ser
@@ -90,6 +90,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-1094 | `registro` | aberta | — | T-330 proposta 2 (confirmada por sub-arq-k) | 2026-12-10 | [[research/oportunidades/OP-1094-lean-js-grava-arquivo-lean-relativo-ao-pai-do-diretorio-lean]] |
 | OP-1095 | `defeito` | aberta | — | T-155 | 2026-12-20 | [[research/oportunidades/OP-1095-o-criterio-de-morte-1-de-t-155-reducao-30-compara-uma-razao-]] |
 | OP-1097 | `defeito` | aberta | — | T-331 | 2026-12-21 | [[research/oportunidades/OP-1097-faixa-7-tira-bloqueada-de-causa-caida-e-a-faixa-13-filtra-ca]] |
+| OP-1098 | `defeito` | aberta | — | T-332 outbox/propostas.md, confirmada por sub-wf1221-16; comando do piloto: EST0=41.77 EST1=0.0925 ITMAX=3000 WORKERS=11 timeout 1500 node arvore-c500.js rodar 73 ../tabelas/piloto-alvo73.tsv; saida em outbox/tabelas/piloto-alvo73.saida.txt termina com fila 1013544 e 17421 nos feitos; projecao de 4,7 a 11,6 milhoes de nos theta em outbox/tabelas/projecao.saida.txt; tamanho da fila em C1000.9 nao medido; corrigir (profundidade ou filhos preguicosos) antes de rodada de dezenas de horas | 2026-12-21 | [[research/oportunidades/OP-1098-o-driver-arvore-c1000-js-e-a-variante-arvore-c500-js-guarda-]] |
 | OP-826 | `defeito` | aberta | — | T-216 (varredura ampla, tabelas/v0-menos-v2.md) | 2026-10-04 | [[research/oportunidades/OP-826-portao-precedencia-js-normalizar-troca-letra-grega-pelo-nome]] |
 | OP-828 | `defeito` | aberta | — | Z-092, promovido por agente-3 (zelador) em T-217, 2026-10-04 | 2026-10-04 | [[research/oportunidades/OP-828-o-ato-aceita-encerrada-que-t-217-escreve-para-o-revisor-inte]] |
 | OP-829 | `defeito` | aberta | — | Z-093 (promovido pelo zelador agente-2); achado em T-218 outbox/propostas.md proposta 2, leitura-56.tsv | 2026-10-05 | [[research/oportunidades/OP-829-transcrever-de-preparar-linhagem-js-toma-status-de-subsecao-]] |
@@ -381,7 +382,6 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-825 | `registro` | aceita | — | T-214 (parecer de merito de agente-1) | 2026-10-04 | [[research/oportunidades/OP-825-a-fronteira-de-token-de-t-214-tira-do-portao-de-precedencia-]] |
 | OP-985 | `registro` | aceita | — | T-292 | 2026-11-23 | [[research/oportunidades/OP-985-vao-de-literatura-corpos-de-ma-wu-period-math-hung-83-2021-e]] |
 | OP-992 | `pesquisa` | aceita | — | T-295 | 2026-11-23 | [[research/oportunidades/OP-992-vaughan-com-u-v-d-1-6-so-a-algebra-dos-secundarios-foi-confe]] |
-| OP-1096 | `defeito` | em_tarefa | — | Z-120 | 2026-12-20 | [[research/oportunidades/OP-1096-escada-de-despertar-js-bloqueada-de-causa-viva-e-servida-ao-]] |
 | OP-692 | `pesquisa` | em_tarefa | — | DEC-011, licao 4 (programa antes do enxame) | 2026-09-09 | [[research/oportunidades/OP-692-o-acervo-nao-declara-qual-problema-do-milenio-mira-nem-a-rot]] |
 
 ## Sem desfecho (a tarefa terminou e nada as resolveu)
@@ -671,6 +671,7 @@ não aferível por declaração. `movida` bloqueia a triagem até alguém reler 
 | OP-1076 | `pesquisa` | encerrada | — | T-324 (concluida, RC-T-324 maior nao bloqueante) e pedido do Guilherme em chat 2026-12-07 'Sim, fechar H1' | 2026-12-08 | [[research/oportunidades/OP-1076-emendar-c-114-trocar-h1-teorema-de-higham-nao-lido-pela-prov]] |
 | OP-108 | `defeito` | encerrada | — | OP-083 | 2026-08-15 | [[research/oportunidades/OP-108-revisao-critica-js-grava-ator-undefined-quando-criar-e-chama]] |
 | OP-109 | `defeito` | encerrada | **movida** | T-043 (agente-1, montador-contexto) | 2026-08-16 | [[research/oportunidades/OP-109-med-c108-troca-a-celula-de-evidencia-de-um-claim-confirmado-]] |
+| OP-1096 | `defeito` | encerrada | — | Z-120 | 2026-12-20 | [[research/oportunidades/OP-1096-escada-de-despertar-js-bloqueada-de-causa-viva-e-servida-ao-]] |
 | OP-111 | `defeito` | encerrada | **movida** | T-040 (agente-3, despertar de 2026-08-16T13:27Z) | 2026-08-16 | [[research/oportunidades/OP-111-devolucao-por-defeito-formal-reentra-em-resultado-entregue-i]] |
 | OP-112 | `defeito` | encerrada | **movida** | T-034 (agente-2, revisor-critico, despertar de 2026-08-16T13:27Z) | 2026-08-16 | [[research/oportunidades/OP-112-duas-agendas-concorrentes-leem-o-mesmo-resultado-entregue-e-]] |
 | OP-113 | `defeito` | encerrada | ok | T-044 (agente-1, montador-contexto) | 2026-08-16 | [[research/oportunidades/OP-113-fonte-legada-viva-muda-entre-plan-e-build-e-derruba-a-montag]] |

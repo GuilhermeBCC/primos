@@ -1,0 +1,41 @@
+GRAFO n 120 arestas 6415 densidade 0.8985 aRaiz 33 | CONFIG ITMAX 3000 R 40 K 140 EST0 0 EST1 0 MARGEM 0.5 WBIN 4
+NIVEL 0 a=33: nos 120 theta 43 falhou 3 grande 0 dsatur 39 livre 35 custo_ms 99942 | nao certificados 3 | fronteira seguinte (filhos) 283 | TETO 100
+ESTAGIO 1 (TETO 100): topo exato 120 nos (theta 43 falhou 3 grande 0 dsatur 39 livre 35) custo_ms 99942 | niveis 1 | unidades 3 | completo false | parede 15.0 s
+  replicas 52/1500 | 63 s
+  replicas 113/1500 | 123 s
+  replicas 172/1500 | 186 s
+  replicas 230/1500 | 247 s
+  replicas 282/1500 | 308 s
+  replicas 341/1500 | 368 s
+  replicas 398/1500 | 429 s
+  replicas 460/1500 | 489 s
+  replicas 513/1500 | 550 s
+  replicas 569/1500 | 610 s
+  replicas 623/1500 | 671 s
+  replicas 675/1500 | 731 s
+  replicas 732/1500 | 792 s
+  replicas 786/1500 | 853 s
+  replicas 835/1500 | 913 s
+  replicas 893/1500 | 973 s
+  replicas 955/1500 | 1040 s
+  replicas 1018/1500 | 1103 s
+  replicas 1078/1500 | 1167 s
+  replicas 1135/1500 | 1227 s
+  replicas 1187/1500 | 1288 s
+  replicas 1232/1500 | 1348 s
+  replicas 1291/1500 | 1408 s
+  replicas 1340/1500 | 1469 s
+  replicas 1396/1500 | 1536 s
+  replicas 1459/1500 | 1600 s
+estimar-aleatorio TETO 100 RU 500 semente 20261222 | unidades 3 | replicas por unidade 500 | topo exato 120 nos | estimativa de nos 1.78976e+3 ep 5.344e+2 IC95 normal [7.423e+2, 2.837e+3] boot [9.825e+2, 3.068e+3] meia largura relativa 0.5853
+  theta: topo 43 total 1.07734e+2 ep 3.917e-1
+  falhou: topo 3 total 3.74520e+1 ep 1.624e+1
+  grande: topo 0 total 0.00000e+0 ep 0.000e+0
+  dsatur: topo 39 total 5.17512e+2 ep 7.455e+1
+  livre: topo 35 total 1.12706e+3 ep 4.484e+2
+  chamadas nao triviais de processaNo no estagio 2: 24971 | ms reais somados 18065526
+  custo (ms de processaNo): total 1.90234e+5 ep 4.788e+3 | relogio em 11 workers (h): 0.0048 IC95 normal [0.0046, 0.0050] boot [0.0046, 0.0051] meia largura relativa 0.0493
+  variancia de nos por unidade (top 5, fracao da total): u1:1.0000 u0:0.0000 u2:0.0000
+  maior replica: 238957 nos (unidade 1) | fracao da soma das replicas 0.2862
+  GATE: exato 22983 | erro relativo da estimativa -0.9221 | exato dentro do IC95 normal false | dentro do bootstrap false
+parede 1668.0 s

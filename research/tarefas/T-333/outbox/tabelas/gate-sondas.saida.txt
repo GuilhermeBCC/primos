@@ -1,0 +1,46 @@
+GRAFO n 120 arestas 6415 densidade 0.8985 aRaiz 33 | CONFIG ITMAX 3000 R 40 K 140 EST0 0 EST1 0 MARGEM 0.5
+  250/20000 sondas | 67 s
+  750/20000 sondas | 146 s
+  1150/20000 sondas | 206 s
+  1450/20000 sondas | 271 s
+  1950/20000 sondas | 345 s
+  2250/20000 sondas | 405 s
+  2650/20000 sondas | 468 s
+  3100/20000 sondas | 531 s
+  3500/20000 sondas | 591 s
+  3950/20000 sondas | 660 s
+  4500/20000 sondas | 726 s
+  4800/20000 sondas | 787 s
+  5150/20000 sondas | 853 s
+  6100/20000 sondas | 965 s
+  6550/20000 sondas | 1031 s   6900/20000 sondas | 1108 s   7550/20000 sondas | 1191 s   8150/20000 sondas | 1252 s   8500/20000 sondas | 1333 s   9000/20000 sondas | 1400 s   9450/20000 sondas | 1485 s
+  9900/20000 sondas | 1557 s
+  10400/20000 sondas | 1630 s
+  11100/20000 sondas | 1712 s
+  11600/20000 sondas | 1777 s
+  12250/20000 sondas | 1840 s
+  12750/20000 sondas | 1905 s
+  13200/20000 sondas | 1967 s
+  13900/20000 sondas | 2029 s
+  14300/20000 sondas | 2103 s
+  14850/20000 sondas | 2171 s
+  15350/20000 sondas | 2232 s
+  15850/20000 sondas | 2294 s
+  16150/20000 sondas | 2356 s
+  16500/20000 sondas | 2420 s
+  17000/20000 sondas | 2491 s
+  17750/20000 sondas | 2581 s
+  18200/20000 sondas | 2648 s
+  18650/20000 sondas | 2711 s
+  19150/20000 sondas | 2773 s
+  19550/20000 sondas | 2850 s
+  19950/20000 sondas | 2913 s
+sondar-aleatorio semente 1 sondar-aleatorio semente 1 | sondas 20000 | nos: media 8.12340e+2 IC95 normal [5.427e+2, 1.082e+3] boot [5.633e+2, 1.127e+3] meia largura relativa 0.3319
+  theta: media 1.04376e+2 ep 5.895e+0
+  falhou: media 8.11200e+0 ep 1.714e+0
+  grande: media 0.00000e+0 ep 0.000e+0
+  dsatur: media 4.74168e+2 ep 1.205e+2
+  livre: media 2.25684e+2 ep 6.266e+1
+  custo total em ms: media 4.37342e+5 | relogio em 11 workers (h): 0.011 IC95 normal [0.007, 0.015] boot [0.008, 0.015] meia largura relativa 0.3399
+  cauda de nos por sonda: min 120 mediana 120 p99 11400 max 925080 | max/media 1138.8 | fracao da soma na maior sonda 0.0569
+parede 2909.2 s

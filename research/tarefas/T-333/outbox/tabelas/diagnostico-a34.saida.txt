@@ -1,0 +1,6 @@
+DIAGNOSTICO (nao pre-registrado como gate; pos-gate): G(120;0,9) semente 20261221, aRaiz 34, EST0 41.77 EST1 0.0925 (nenhum no vai ao theta: so livre, dsatur e grande)
+ENUMERACAO EXATA enumerar-aleatorio: nos 26868 theta 0 falhou 0 grande 358 dsatur 14034 livre 12476 custo_ms 1409 relogio_11_workers_h 0.000036 | parede 1.06 s
+sondar-aleatorio semente 1 | sondas 20000 | nos: media 2.34764e+4 IC95 normal [2.170e+4, 2.525e+4] boot [2.176e+4, 2.520e+4] meia largura relativa 0.0757
+  cauda de nos por sonda: min 120 mediana 120 p99 861480 max 966240 | max/media 41.2 | fracao da soma na maior sonda 0.0021
+sondar-aleatorio semente 2 | sondas 400000 | nos: media 2.77294e+4 IC95 normal [2.608e+4, 2.937e+4] boot [2.610e+4, 2.934e+4] meia largura relativa 0.0593
+  cauda de nos por sonda: min 120 mediana 120 p99 870360 max 66136440 | max/media 2385.1 | fracao da soma na maior sonda 0.0060

@@ -1,0 +1,36 @@
+{
+  "ator": "sub-wf1221-24",
+  "servida_em": "2026-12-21T20:40:07.429Z",
+  "token": "ccd42636-0fae-4fd3-b862-6b90e3343953",
+  "ordem": {
+    "tarefa": null,
+    "lab": "LAB-CLIQUE-MAXIMO-ESPACOS",
+    "titulo": "dirigir LAB-CLIQUE-MAXIMO-ESPACOS: pesquisa aberta sem tarefa viva",
+    "papel": "diretor",
+    "arquivo_do_papel": "research/governanca/papeis/diretor.md",
+    "pasta": "research/labs/clique-maximo-espacos",
+    "estado_atual": "aberta",
+    "proximo_estado": null,
+    "porque": "lab aberto sem tarefa viva: avaliar o estado da pesquisa, tracar o plano e criar as tarefas dele",
+    "labs_parados": 11,
+    "ator": "sub-wf1221-24"
+  },
+  "recusadas": [
+    {
+      "id": "T-066",
+      "motivo": "frente terminal em 'concluida' sem lab declarado em piloto-frente-admitida.md; sem etapa elegivel"
+    },
+    {
+      "id": "T-220",
+      "motivo": "sub-wf1210-20, sub-wf1210-21, sub-wf1210-22, sub-wf1210-23, sub-wf1210-25, sub-wf1210-26, sub-wf1210-28, sub-wf1210-29, sub-wf1210-30, sub-wf1220-2, sub-wf1220-3, sub-wf1220-4 receberam a faixa de bloqueio caido e a tarefa nao andou; sai da faixa para nao esfomear a fila e continua servivel no degrau de bloqueio"
+    },
+    {
+      "id": "T-078",
+      "motivo": "bundle montado e assinado por sub-agente-1-ad; a etapa 0 pertence ao mesmo ator que executa, e sub-wf1221-24 nao pode reivindicar contexto escolhido por outro"
+    },
+    {
+      "id": "T-215",
+      "motivo": "bundle montado e assinado por sub-wf1210-16; a etapa 0 pertence ao mesmo ator que executa, e sub-wf1221-24 nao pode reivindicar contexto escolhido por outro"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+estrat2.js e09a3222fc5fe3b5249486e39bfb73370b0aee61f104a004b1f8a0c020046f96 (LF, 0 CR) - versao rodada nos bracos A e B do gate; qualquer edicao posterior sera declarada em errata no preregistro.

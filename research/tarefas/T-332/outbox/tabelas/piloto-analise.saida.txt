@@ -1,0 +1,25 @@
+linhas de dados 17421; soma de ms de worker 16291575 (16292 s de worker)
+a=70 faixa=0 livre | n 2056 | ms medio 0 | ms max 0 | it medio 0
+a=70 faixa=100 dsatur | n 2238 | ms medio 1 | ms max 3 | it medio 0
+a=70 faixa=100 theta | n 18 | ms medio 154 | ms max 166 | it medio 1
+a=70 faixa=150 dsatur | n 200 | ms medio 1 | ms max 3 | it medio 0
+a=70 faixa=150 theta | n 2070 | ms medio 272 | ms max 812 | it medio 3
+a=70 faixa=200 theta | n 2280 | ms medio 1011 | ms max 1875 | it medio 20
+a=70 faixa=250 theta | n 2431 | ms medio 3243 | ms max 10503 | it medio 64
+a=70 faixa=300 grande | n 1906 | ms medio 4 | ms max 14 | it medio 0
+a=70 faixa=300 theta | n 540 | ms medio 8969 | ms max 15748 | it medio 175
+a=70 faixa=350 grande | n 968 | ms medio 5 | ms max 15 | it medio 0
+a=70 faixa=50 dsatur | n 1270 | ms medio 0 | ms max 2 | it medio 0
+a=70 faixa=50 livre | n 944 | ms medio 0 | ms max 0 | it medio 0
+a=71 faixa=0 livre | n 51 | ms medio 0 | ms max 0 | it medio 0
+a=71 faixa=100 dsatur | n 56 | ms medio 1 | ms max 3 | it medio 0
+a=71 faixa=150 dsatur | n 2 | ms medio 2 | ms max 2 | it medio 0
+a=71 faixa=150 theta | n 55 | ms medio 250 | ms max 608 | it medio 3
+a=71 faixa=200 theta | n 57 | ms medio 1058 | ms max 1669 | it medio 22
+a=71 faixa=250 theta | n 58 | ms medio 4459 | ms max 10857 | it medio 96
+a=71 faixa=300 grande | n 33 | ms medio 4 | ms max 5 | it medio 0
+a=71 faixa=300 theta | n 26 | ms medio 13220 | ms max 23916 | it medio 340
+a=71 faixa=350 grande | n 59 | ms medio 5 | ms max 8 | it medio 0
+a=71 faixa=400 grande | n 48 | ms medio 15 | ms max 35 | it medio 0
+a=71 faixa=50 dsatur | n 31 | ms medio 0 | ms max 1 | it medio 0
+a=71 faixa=50 livre | n 24 | ms medio 0 | ms max 0 | it medio 0

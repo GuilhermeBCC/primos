@@ -1,0 +1,9 @@
+MEDIR nó de vértice 394 (posição 4): |S| 430 | a 71 | falhou | dsatur 145 | λ 78.8993 | iterações 3000 | 34702 ms
+MEDIR nó de vértice 282 (posição 106): |S| 350 | a 71 | falhou | dsatur 126 | λ 73.6949 | iterações 3000 | 24652 ms
+MEDIR nó de vértice 284 (posição 200): |S| 270 | a 71 | theta | dsatur 104 | λ 71.7792 | iterações 96 | 1604 ms
+MEDIR nó de vértice 387 (posição 291): |S| 190 | a 71 | theta | dsatur 86 | λ 71.8287 | iterações 5 | 124 ms
+MEDIR nó de vértice 137 (posição 393): |S| 100 | a 71 | dsatur | dsatur 52 | λ - | iterações - | 0 ms
+
+real	1m1.265s
+user	0m0.015s
+sys	0m0.000s

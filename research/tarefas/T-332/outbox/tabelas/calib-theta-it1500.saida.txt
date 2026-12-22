@@ -1,0 +1,13 @@
+CALIB vértice 242 (posição 371) |S| 120 dsatur 60 | λ após 1500 it 50.1653 | 7527 ms
+CALIB vértice 45 (posição 326) |S| 160 dsatur 74 | λ após 1500 it 55.9956 | 12694 ms
+CALIB vértice 363 (posição 280) |S| 200 dsatur 91 | λ após 1500 it 60.6008 | 16692 ms
+CALIB vértice 229 (posição 235) |S| 240 dsatur 98 | λ após 1500 it 63.9695 | 13530 ms
+CALIB vértice 350 (posição 189) |S| 280 dsatur 112 | λ após 1500 it 68.3605 | 19398 ms
+CALIB vértice 460 (posição 141) |S| 320 dsatur 120 | λ após 1500 it 71.8423 | 21297 ms
+CALIB vértice 250 (posição 94) |S| 360 dsatur 131 | λ após 1500 it 75.0728 | 23050 ms
+CALIB vértice 314 (posição 46) |S| 400 dsatur 134 | λ após 1500 it 76.6361 | 29292 ms
+CALIB vértice 394 (posição 4) |S| 430 dsatur 145 | λ após 1500 it 78.8993 | 34193 ms
+
+real	2m57.910s
+user	0m0.000s
+sys	0m0.015s

@@ -1,0 +1,3 @@
+DELTA 0: nós theta 4687761 (81.3 h), ramificam 32795 a 5 ms (0.0 h), dsatur 3080473 a 10 ms (0.8 h) | TOTAL 82.1 h de relógio em 11 workers | células sem amostra: nenhuma
+DELTA 0.5: nós theta 7031096 (117.8 h), ramificam 51356 a 5 ms (0.0 h), dsatur 4814259 a 10 ms (1.2 h) | TOTAL 119.0 h de relógio em 11 workers | células sem amostra: nenhuma
+DELTA 1: nós theta 11553815 (185.6 h), ramificam 89549 a 5 ms (0.0 h), dsatur 8363440 a 10 ms (2.1 h) | TOTAL 187.8 h de relógio em 11 workers | células sem amostra: nenhuma

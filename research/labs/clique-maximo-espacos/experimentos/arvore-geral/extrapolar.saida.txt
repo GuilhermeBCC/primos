@@ -1,0 +1,3 @@
+raizes_nao_livres 425 maior 432
+cpu_h_por_faixa {">400":143.3,"351-400":43,"301-350":2.4,"<=300":0.1}
+TOTAL cpu_h 188.7 dias_11_workers 0.71

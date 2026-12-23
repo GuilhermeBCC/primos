@@ -33,3 +33,4 @@ Append-only. Protocolo: `research/governanca/FLUXO.md` §9.
 | 15 | 2026-12-21 | arquiteto | research/labs/clique-maximo-espacos/dls-mc-2026-12-21.md | extensao | Registra que o DLS-MC também para em 57/68; nenhum número moveu | 93add435f7ec |
 | 16 | 2026-12-22 | arquiteto | decisão do Guilherme em chat, 2026-12-22 (Sim, voltar ao teto) | extensao | Fecha o lado do chão da linha chute + avaliação sem delta, depois de quatro métodos parados em 57/68, e volta o esforço para o teto C500.9 <= 72 | ece97a9a0c01 |
 | 17 | 2026-12-22 | arquiteto | research/labs/clique-maximo-espacos/arvore-c500-plano-2026-12-22.md | extensao | Registra a escala medida de C500.9 <= 72 e o piloto como próximo passo | dcffd544d5bc |
+| 18 | 2026-12-23 | arquiteto | research/labs/clique-maximo-espacos/arvore-c500-piloto-2026-12-23.md | extensao | Registra o piloto da árvore de C500.9 <= 72 e o disparo da rodada inteira | c7b8cbdc10f5 |

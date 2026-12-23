@@ -1,0 +1,14 @@
+CONTROLE gnp:40:0.9:1 omega=18 ALVO=19 todos exit=0 nos=40 | FIM alvo 19 todos: raízes certificadas 40; status {"dsatur":21,"livre":19}; por raiz {"1":{"nos":1,"nth":0,"s
+CONTROLE gnp:40:0.9:1 omega=18 ALVO=18 todos exit=3 nos=24896 | NAO CERTIFICADO: nó 16/4/6/12/14/15/17/18/23/25/26/27/28/29/33/34/38 com a = 0 ramifica
+CONTROLE gnp:40:0.9:1 omega=18 ALVO=19 prefixo exit=0 nos=40 | FIM alvo 19 prefixo: raízes certificadas 40; status {"dsatur":21,"livre":19}; por raiz {"1":{"nos":1,"nth":0,
+CONTROLE gnp:40:0.9:1 omega=18 ALVO=18 prefixo exit=3 nos=61 | NAO CERTIFICADO: nó 4/40/39/38/34/33/29/28/27/26/25/23/18/17/15/14/12 com a = 0 ramifica
+CONTROLE gnp:60:0.9:2 omega=24 ALVO=25 todos exit=0 nos=60 | FIM alvo 25 todos: raízes certificadas 60; status {"dsatur":32,"livre":26,"theta":2}; por raiz {"1":{"nos":1,
+CONTROLE gnp:60:0.9:2 omega=24 ALVO=24 todos exit=3 nos=1342 | NAO CERTIFICADO: nó 33/3/44/9/39/40/27/50/4/29/34/42/5/6/8/11/17/20/26/31/35/36/47 com a = 0 ramifica
+CONTROLE gnp:60:0.9:2 omega=24 ALVO=25 prefixo exit=0 nos=60 | FIM alvo 25 prefixo: raízes certificadas 60; status {"dsatur":32,"livre":26,"theta":2}; por raiz {"1":{"nos":
+CONTROLE gnp:60:0.9:2 omega=24 ALVO=24 prefixo exit=3 nos=271 | NAO CERTIFICADO: nó 33/59/47/36/35/31/26/20/17/11/8/6/5/42/34/29/4/50/27/40/39/9/44 com a = 0 ramifica
+CONTROLE gnp:80:0.85:3 omega=23 ALVO=24 todos exit=0 nos=80 | FIM alvo 24 todos: raízes certificadas 80; status {"theta":22,"dsatur":34,"livre":24}; por raiz {"1":{"nos":1
+CONTROLE gnp:80:0.85:3 omega=23 ALVO=23 todos exit=3 nos=1197 | NAO CERTIFICADO: nó 8/11/26/61/78/79/53/67/69/5/24/43/56/59/15/37/50/72/73/10/71/76 com a = 0 ramifica
+CONTROLE gnp:80:0.85:3 omega=23 ALVO=24 prefixo exit=0 nos=80 | FIM alvo 24 prefixo: raízes certificadas 80; status {"theta":22,"dsatur":34,"livre":24}; por raiz {"1":{"nos"
+CONTROLE gnp:80:0.85:3 omega=23 ALVO=23 prefixo exit=3 nos=205 | NAO CERTIFICADO: nó 8/80/71/76/10/73/72/50/37/15/59/56/43/24/5/69/67/53/79/78/61/26 com a = 0 ramifica
+CONTROLE dados/C125.9.clq omega=34 ALVO=35 todos exit=0 nos=1597 | FIM alvo 35 todos: raízes certificadas 125; status {"theta":379,"ramifica":15,"dsatur":654,"livre":549}; por 
+CONTROLE dados/C125.9.clq omega=34 ALVO=35 prefixo exit=0 nos=301 | FIM alvo 35 prefixo: raízes certificadas 125; status {"theta":193,"ramifica":27,"dsatur":46,"livre":35}; por 

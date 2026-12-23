@@ -240,3 +240,7 @@ secundário C500.9 ≤ 72 (§3).
 [[research/labs/clique-maximo-espacos/arvore-c500-plano-2026-12-22.md]]: a árvore com ramificação de Tomita (prefixo
 com theta como teto) estima de 274000 a 347060 thetas nas folhas, cerca de 2 a 3 dias em 11 workers `[juízo]`. Próximo:
 piloto em 20 nós de vértice. Nenhum número desta página se moveu.
+
+**Estado em 2026-12-23.** O piloto em 20 raízes de C500.9 ≤ 72 certificou as 20, e o custo extrapolado caiu para
+0.71 dia em 11 workers ([[research/labs/clique-maximo-espacos/arvore-c500-piloto-2026-12-23.md]]). A rodada inteira
+foi disparada. Nenhum número desta página se moveu.

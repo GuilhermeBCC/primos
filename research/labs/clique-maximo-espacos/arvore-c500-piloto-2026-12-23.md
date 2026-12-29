@@ -84,3 +84,17 @@ Disparada em 2026-12-23 reaproveitando os nós do piloto (mesmas chaves e parâm
 com o log em `experimentos/arvore-geral/rodada-c500-alvo73.saida.txt`. A rodada se retoma pelo `.tsv`. O resultado
 entra numa nota própria. Se ela terminar com `FIM`, o passo seguinte é a conferência independente das folhas, como
 foi feito para C-114, e depois o rito de claim.
+
+## 6. Interrupção e retomada (2026-12-29)
+
+A rodada morreu em 2026-12-23 às 18:44 (hora local), depois de 19870 s, sem linha de erro no log
+(`rodada-c500-alvo73.saida.txt`) e sem a linha `exit=` que o comando acrescentaria. A causa não foi determinada; o
+padrão é de processo encerrado de fora `[juízo]`. Até ali, o `.tsv` tinha 16131 nós e 69.6 h de CPU contadas, piloto
+incluído (`awk` sobre a coluna `ms`). A fila tinha 53312 nós pendentes.
+
+**A árvore é maior que a extrapolação da §4.** As 69.6 h de CPU já gastas, com 53312 nós ainda na fila e cerca de
+15.6 s de CPU por nó, apontam para um total acima das 188.7 h estimadas `[juízo]`. A parede estimada passa de 0.71
+dia para algo acima de 1.2 dia em 11 workers `[juízo]`.
+
+Retomada em 2026-12-29 por `Start-Process`, desacoplada da sessão, com o log em
+`experimentos/arvore-geral/rodada-c500-alvo73-retomada1.saida.txt`. A calibração saiu idêntica à da primeira rodada.
